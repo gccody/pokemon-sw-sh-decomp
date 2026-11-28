@@ -21,10 +21,6 @@ void Unk_2433018::vf7() {
 }
 
 // 0x710138fe20
-// NON_MATCHING: the original calls the read template's instantiation named
-// for Unk_1390560_T (0x7101390560), which only this function calls: it's this
-// block's type, but the families file names it apart (the key is a constant,
-// not a global, so nothing tied the two together).
 void Unk_2433018::vf8() {
     Unk_24ba4e0_Type* owner = Unk_24ba4e0;
     int which = 0;

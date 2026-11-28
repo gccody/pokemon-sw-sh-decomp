@@ -20,7 +20,6 @@ struct Unk_1362800_T;
 struct Unk_1363ac0_T;
 struct Unk_1364a00_T;
 struct Unk_1366540_T;
-struct Unk_1368ee0_T;
 struct Unk_136b2b0_T;
 struct Unk_136c4d0_T;
 struct Unk_136e4e0_T;
@@ -52,7 +51,6 @@ struct Unk_1388b10_T;
 struct Unk_1389190_T;
 struct Unk_1389810_T;
 struct Unk_138a200_T;
-struct Unk_138c060_T;
 struct Unk_138c7c0_T;
 struct Unk_138c9e0_T;
 struct Unk_138d0c0_T;
@@ -62,7 +60,6 @@ struct Unk_138dd20_T;
 struct Unk_138e570_T;
 struct Unk_138f3c0_T;
 struct Unk_138fce0_T;
-struct Unk_1390560_T;
 struct Unk_1390910_T;
 struct Unk_1390a50_T;
 struct Unk_1390cd0_T;
@@ -160,8 +157,8 @@ template bool Unk_13471e0_Store::Unk_13456e0<Unk_1366540_T>(const u32&,
                                                             Unk_1366540_T* const&,
                                                             const u64&);
 // 0x7101368ee0
-template Unk_1346860_Result Unk_13471e0_Store::Unk_1346030<Unk_1368ee0_T>(const u32&,
-                                                                          Unk_1368ee0_T* const&,
+template Unk_1346860_Result Unk_13471e0_Store::Unk_1346030<Unk_1366540_T>(const u32&,
+                                                                          Unk_1366540_T* const&,
                                                                           const u64&);
 // 0x710136b2b0 (and 0x710136b8c0, 0x710136bb10)
 template bool Unk_13471e0_Store::Unk_13456e0<Unk_136b2b0_T>(const u32&,
@@ -308,8 +305,8 @@ template bool Unk_13471e0_Store::Unk_13456e0<Unk_138a200_T>(const u32&,
                                                             Unk_138a200_T* const&,
                                                             const u64&);
 // 0x710138c060
-template Unk_1346860_Result Unk_13471e0_Store::Unk_1346030<Unk_138c060_T>(const u32&,
-                                                                          Unk_138c060_T* const&,
+template Unk_1346860_Result Unk_13471e0_Store::Unk_1346030<Unk_138a200_T>(const u32&,
+                                                                          Unk_138a200_T* const&,
                                                                           const u64&);
 // 0x710138c7c0 (and 0x710138cc60, 0x710138ceb0)
 template bool Unk_13471e0_Store::Unk_13456e0<Unk_138c7c0_T>(const u32&,
@@ -356,8 +353,8 @@ template bool Unk_13471e0_Store::Unk_13456e0<Unk_138fce0_T>(const u32&,
                                                             Unk_138fce0_T* const&,
                                                             const u64&);
 // 0x7101390560
-template Unk_1346860_Result Unk_13471e0_Store::Unk_1346030<Unk_1390560_T>(const u32&,
-                                                                          Unk_1390560_T* const&,
+template Unk_1346860_Result Unk_13471e0_Store::Unk_1346030<Unk_138fce0_T>(const u32&,
+                                                                          Unk_138fce0_T* const&,
                                                                           const u64&);
 // 0x7101390910 (and 0x7101390ef0, 0x7101391140)
 template bool Unk_13471e0_Store::Unk_13456e0<Unk_1390910_T>(const u32&,
