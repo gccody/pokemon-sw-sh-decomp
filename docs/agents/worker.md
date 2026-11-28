@@ -237,6 +237,12 @@ vtable emitted in your TU), take the class over:
 
 1. Declare it in one of your files with its bases, and put
    `// claims Unk_<hex>` on the line right above `class Unk_<hex> ... {`.
+   A library class a generator names by its RTTI (`lib/nx_middleware/class`,
+   `lib/pia/gen`, a namespaced class in `src/unsorted/ctor`) is claimed by its
+   qualified name, `// claims nn::nex::IORequestContext`, and declared in its
+   namespaces (`namespace nn { namespace nex { class IORequestContext ... {`);
+   a global one as `// claims ::Foo`. A placeholder claim (`Unk_<hex>`)
+   takes the class in whatever namespace a generated file has it.
 2. Run `python tools/claims.py apply`. It takes the class out of every
    generated file (its members' definitions, and its declaration where
    nothing else there names it) and prints what it took out. Those members
@@ -248,8 +254,8 @@ vtable emitted in your TU), take the class over:
 3. Check them all with `check.py`: what `apply` took out was matching, and
    must match again from your file.
 
-`vtables.py write` and `typegen.py write` leave a claimed class to its file
-from then on. Commit only your own files: like retypes, the coordinator's
+`vtables.py write`, `typegen.py write`, `leafgen.py members` and
+`piagen.py write` leave a claimed class to its file from then on. Commit only your own files: like retypes, the coordinator's
 `tools/integrate.py` runs `claims.py apply` again on the stack and commits
 the generated files it changes. Claim only what your unit needs, and a
 class no other file claims (lint fails on a class claimed twice, and while

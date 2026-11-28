@@ -232,3 +232,123 @@ def test_defined_addresses_needs_the_definition_right_after_the_comment():
     assert T.defined_addresses(text) == {0x6c27e0, 0x500}
     assert T.defined_addresses(text, every=True) == {0x6c27e0, 0x500, 0x510}
     assert T.defined_addresses(text, inline=True, every=True) == {0x6c27e0, 0x500, 0x510, 0x600, 0x610}
+
+
+LIBRARY = """\
+// Scope: common
+// Small virtual functions of a library class (tools/leafgen.py members): placeholder
+// member names vf<slot>, placeholder structs. The class's name is its RTTI's.
+// RTTI: N2nn3nex16IORequestContextE
+#include <types.h>
+
+void Unk_15f9a00(void* p);
+
+namespace nn {
+namespace nex {
+class IORequestContext {
+public:
+    void vf3();
+    u32 vf4();
+};
+PKMN_SIZE_ASSERT(IORequestContext, 0x8);
+
+class Other {
+public:
+    void vf3();
+};
+}  // namespace nex
+}  // namespace nn
+
+// 0x71015f9500
+void nn::nex::IORequestContext::vf3() {
+    Unk_15f9a00(this);
+}
+
+// 0x71015f9510
+u32 nn::nex::IORequestContext::vf4() {
+    return 0;
+}
+
+// 0x71015f9520
+void nn::nex::Other::vf3() {
+}
+"""
+
+
+def test_claim_re_takes_rtti_names():
+    text = ("// claims Unk_2399648\n// claims nn::nex::IORequestContext\n// claims ::CallContext\n"
+            "// claims nn::pia::Unk_165fb30\n// claims that\n// claims nn::\n")
+    assert [c.removeprefix("::") for c in C.CLAIM_RE.findall(text)] == [
+        "Unk_2399648", "nn::nex::IORequestContext", "CallContext", "nn::pia::Unk_165fb30"]
+    assert C.is_claimed("nn::nex::IORequestContext", {"nn::nex::IORequestContext"})
+    assert not C.is_claimed("IORequestContext", {"nn::nex::IORequestContext"})   # another (global) class
+    assert not C.is_claimed("nn::pia::IORequestContext", {"nn::nex::IORequestContext"})
+    assert C.is_claimed("nn::pia::Unk_165fb30", {"Unk_165fb30"})   # a placeholder is unique: wherever it is
+    assert not C.is_claimed("Unk_165fb30", {"nn::pia::Unk_165fb30"})
+
+
+def test_declared_classes():
+    text = ("namespace nn {\nnamespace nex {\n// class Commented {\nclass IORequestContext : public RootObject {\n"
+            "public:\n    struct Inner {\n        u32 x;\n    };\n    void f() {}\n};\nclass Forward;\n}  // namespace nex\n"
+            "}  // namespace nn\nstruct Unk_1 final : Unk_2 {\n};\nnamespace a::b {\nclass C\n{\n};\n}\n")
+    assert C.declared_classes(text) == {"nn::nex::IORequestContext", "nn::nex::IORequestContext::Inner", "Unk_1",
+                                        "a::b::C"}
+
+
+def test_strip_a_namespaced_class():
+    s = C.strip(LIBRARY, {"nn::nex::IORequestContext"})
+    assert s.addresses == ["71015f9500", "71015f9510"] and len(s.removed) == 2
+    # the class, its assert and the callee only it used go; the other class and the namespaces stay
+    code = s.text.split("#include <types.h>")[1]   # (the RTTI comment at the top stays)
+    assert "IORequestContext" not in code and "Unk_15f9a00" not in code
+    assert "namespace nn {\nnamespace nex {\nclass Other {" in s.text and "void nn::nex::Other::vf3() {" in s.text
+    # with nothing else in them, the namespaces go too; with no definition left, the file
+    s = C.strip(LIBRARY, {"nn::nex::Other"})
+    assert "Other" not in s.text and "class IORequestContext {" in s.text
+    lone = LIBRARY.replace("class Other {\npublic:\n    void vf3();\n};\n", "") \
+        .replace("\n// 0x71015f9520\nvoid nn::nex::Other::vf3() {\n}\n", "")
+    s = C.strip(lone.replace("class IORequestContext {", "class Kept {")
+                .replace("PKMN_SIZE_ASSERT(IORequestContext", "PKMN_SIZE_ASSERT(Kept"), {"nn::nex::Kept"})
+    assert s.removed == [] and s.kept_decl == [] and not s.changed   # (its members are another class's)
+    s = C.strip(lone, {"nn::nex::IORequestContext"})
+    assert s.text is None
+    t = C.strip(lone + "\n// 0x71015f9600\nvoid Unk_15f9600() {\n}\n", {"nn::nex::IORequestContext"})
+    assert "namespace" not in t.text and "// 0x71015f9600\nvoid Unk_15f9600() {" in t.text
+    # the same name in another namespace isn't claimed
+    assert not C.strip(LIBRARY, {"nn::pia::IORequestContext"}).changed
+    # definitions in the namespace, qualified by the class only
+    inside = ("namespace nn {\nnamespace nex {\nclass IORequestContext {\n    void vf3();\n};\n\n"
+              "// 0x71015f9500\nvoid IORequestContext::vf3() {\n}\n}  // namespace nex\n}  // namespace nn\n"
+              "\n// 0x71015f9600\nvoid Unk_15f9600() {\n}\n")
+    assert C.strip(inside, {"nn::nex::IORequestContext"}).text == "// 0x71015f9600\nvoid Unk_15f9600() {\n}\n"
+
+
+def test_claims_apply_and_lint_rtti_names(tmp_path):
+    (tmp_path / "lib/nx_middleware/class").mkdir(parents=True)
+    (tmp_path / "lib/nex").mkdir(parents=True)
+    gen = tmp_path / "lib/nx_middleware/class/nn_nex_IORequestContext.cpp"
+    gen.write_text(LIBRARY)
+    hand = tmp_path / "lib/nex/IORequestContext.cpp"
+    hand.write_text("// claims nn::nex::IORequestContext\nnamespace nn {\nnamespace nex {\n"
+                    "class IORequestContext : public RootObject {\n};\n}  // namespace nex\n}  // namespace nn\n")
+    assert C.claims(tmp_path) == {"nn::nex::IORequestContext": ["lib/nex/IORequestContext.cpp"]}
+    assert C.lint(tmp_path) == [
+        "lib/nx_middleware/class/nn_nex_IORequestContext.cpp: defines 2 members of claimed classes: "
+        "run tools/claims.py apply"]
+    C.apply(tmp_path)
+    assert "IORequestContext::" not in gen.read_text() and "nn::nex::Other::vf3" in gen.read_text()
+    assert C.lint(tmp_path) == []
+    # declared in another namespace (or not at all): lint says so; claimed twice too
+    hand.write_text("// claims nn::nex::IORequestContext\nnamespace nn {\nclass IORequestContext {\n};\n}\n")
+    (tmp_path / "lib/nex/Other.h").write_text("// claims nn::nex::IORequestContext\n")
+    errors = C.lint(tmp_path)
+    assert "lib/nex/IORequestContext.cpp: claims nn::nex::IORequestContext but doesn't declare it " \
+           "(`class IORequestContext : ... {` in namespace nn::nex)" in errors
+    assert any(e.startswith("nn::nex::IORequestContext is claimed by lib/nex/IORequestContext.cpp, ") for e in errors)
+
+
+def test_generators_take_a_qualified_placeholder_claim(tmp_path):
+    out = tmp_path / "types"
+    out.mkdir()
+    taken, declared = T.taken_classes(tmp_path, out, claimed={"nn::pia::Unk_7", "nn::nex::Foo"})
+    assert "Unk_7" in taken and "Unk_7" in declared

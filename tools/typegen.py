@@ -495,6 +495,8 @@ def taken_classes(root: Path, out_dir: Path = OUT_DIR,
     if claimed is None:  # (the repository's, when root is its src/)
         import claims
         claimed = claims.claimed_classes() if root.resolve() == (ROOT / "src").resolve() else set()
+    # its classes are placeholders, whatever namespace a claim puts one in
+    claimed = {c.rsplit("::", 1)[-1] for c in claimed}
     inline = set(header_getters(root)) | vf_type_classes(root, out_dir)
     return vf_type_classes(root, out_dir, inline=False) | (inline - written_classes(out_dir)) | claimed, \
         inline | claimed

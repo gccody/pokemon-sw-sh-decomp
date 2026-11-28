@@ -2988,8 +2988,9 @@ def cmd_write(m: Model, args) -> None:
     skipped = HANDWRITTEN | family | {v.addr for v in m.vtables if class_name(v) in ctor_classes}
     # A class a hand-written file claims (tools/claims.py) is that file's:
     # not declared here, none of its own slots written.
+    # (Its classes are placeholders, whatever namespace a claim puts one in.)
     import claims
-    claimed = claims.claimed_classes()
+    claimed = {claims.last(c) for c in claims.claimed_classes()}
     skipped |= {v.group for v in m.vtables if class_name(by_addr[v.group]) in claimed}
 
     # The type getters tools/typegen.py writes (src/unsorted/types) are its, and

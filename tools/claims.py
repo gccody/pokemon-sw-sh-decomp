@@ -19,11 +19,25 @@ A hand-written source *claims* a class with a comment line of its own,
     // claims Unk_2399648
     class Unk_2399648 : public Unk_2399708 {
 
-and declares the class there with its bases. Then:
+and declares the class there with its bases. A class the generators name
+by its RTTI (leafgen.py members' lib/nx_middleware/class, piagen.py's
+lib/pia/gen, a namespaced base in src/unsorted/ctor) is claimed by its
+qualified name and declared in its namespaces:
+
+    // claims nn::nex::IORequestContext
+    namespace nn {
+    namespace nex {
+    class IORequestContext : public RootObject {
+
+(`// claims ::Foo` for a global one). A placeholder claim takes the class
+in whatever namespace a generated file declares it (placeholders are
+unique); a qualified one only the class of that name in those namespaces.
+Then:
 
 - `apply` takes the class out of every generated file: the definitions of
   its members (their address comments with them), the declaration when
-  nothing else in that file names the class (else the declaration stays: it
+  nothing else in that file names the class (and the namespaces around it
+  when that leaves them empty) (else the declaration stays: it
   defines nothing, so it emits nothing; a header's always stays), the
   structs named after it (`<class>_...`) that nothing else uses, and the
   placeholder callees and globals only those definitions used. A file left
@@ -31,10 +45,11 @@ and declares the class there with its bases. Then:
   members are the claiming file's to write now, under the same names (their
   generated text is a ready draft). It is idempotent.
 - the generators that read claims leave the class to its file from then
-  on: `vtables.py write` doesn't declare it or write its own slots, and
+  on: `vtables.py write` doesn't declare it or write its own slots,
   `typegen.py write` treats it as taken (as when a hand-written source
-  defines its vf_type). The others (viewgen, creategen, familygen, ...)
-  don't read claims yet: `list` shows a claimed class any generated file
+  defines its vf_type), and `leafgen.py members` and `piagen.py write` don't
+  write an RTTI-named class claimed by its qualified name. The others
+  (viewgen, creategen, familygen, ...) don't read claims yet: `list` shows a claimed class any generated file
   still has, and lint fails on it.
 
 So a claim is an input to the generators, like a hand-written definition,
@@ -55,7 +70,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT  # noqa: E402
 
-CLAIM_RE = re.compile(r"^// claims (Unk_[0-9a-f]+)\s*$", re.M)
+# `Unk_<hex>` (a placeholder, in whatever namespace a generated file puts it),
+# a qualified RTTI name (`nn::nex::IORequestContext`), or a global one (`::Foo`).
+CLAIM_RE = re.compile(r"^// claims ((?:\w+::)*Unk_[0-9a-f]+|(?:\w+::)+\w+|::\w+)\s*$", re.M)
 ADDR_LINE = re.compile(r"^// (?:sword:? ?)?0x71[0-9a-f]{8}\b", re.I)
 SECTION_HEADERS = ("// Called by forwarders.", "// Tail-called by lifted functions.",
                    "// Globals other TUs define", "// Lifted through their own placeholder structs")
@@ -83,12 +100,51 @@ def claims(root: Path = ROOT) -> dict[str, list[str]]:
         text = p.read_text(encoding="utf-8", errors="replace")
         if "// claims " in text:
             for c in CLAIM_RE.findall(text):
-                out.setdefault(c, []).append(rel)
+                out.setdefault(c.removeprefix("::"), []).append(rel)
     return out
 
 
 def claimed_classes(root: Path = ROOT) -> set[str]:
     return set(claims(root))
+
+
+def last(name: str) -> str:
+    """`nn::nex::Foo` -> `Foo`."""
+    return name.rsplit("::", 1)[-1]
+
+
+def is_claimed(cls: str, classes: set[str]) -> bool:
+    """Whether the class a generated file names `cls` (qualified by the
+    namespaces it's in there) is one of the claimed `classes`: the same
+    qualified name, or a claimed placeholder `Unk_<hex>` (unique wherever it
+    is) as its last part."""
+    if cls in classes:
+        return True
+    tail = last(cls)
+    return tail != cls and tail.startswith("Unk_") and tail in classes
+
+
+def declared_classes(text: str) -> set[str]:
+    """The classes text declares with a body (`class Foo : B {`), qualified by
+    the namespaces and classes they're in: `nn::nex::Foo`."""
+    code = re.sub(r"//[^\n]*|/\*.*?\*/", " ", text, flags=re.S)
+    code = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', code)
+    out: set[str] = set()
+    stack: list[str | None] = []
+    tok = re.compile(r"\bnamespace\s+((?:\w+::)*\w+)\s*\{|\b(?:class|struct)\s+(\w+)\b(?:\s+final\b)?"
+                     r"(?:\s*:[^;{}()]*)?\s*\{|[{}]")
+    for m in tok.finditer(code):
+        name = m[1] or m[2]
+        if name:
+            scope = [x for x in stack if x]
+            if m[2]:
+                out.add("::".join([*scope, name]))
+            stack.append(name)
+        elif m[0] == "{":
+            stack.append(None)
+        elif stack:
+            stack.pop()
+    return out
 
 
 # --------------------------------------------------------------------------- the text (tested)
@@ -98,7 +154,8 @@ class Block:
     start: int
     end: int
     kind: str           # "class" (with its asserts), "def" (an out-of-line definition), "decl" (one line), "other"
-    name: str = ""      # the class, the defined function's qualified name, or the declared name
+    name: str = ""      # the class, the defined function's qualified name, or the declared name (a class's
+                        # and a definition's qualified by the namespaces the file has them in: `nn::nex::Foo`)
     lead: int = 0       # where its comment lines start (<= start)
 
 
@@ -122,16 +179,28 @@ def _brace_end(lines: list[str], i: int) -> int:
 
 CLASS_HEAD = re.compile(r"^(?:class|struct) (\w+)\b")
 # (a lookahead: a constructor or destructor starts with its class, at column 0)
-DEF_HEAD = re.compile(r"^(?=[^\s/#]).*?\b(\w+)::(~?\w+)\s*\(")
+DEF_HEAD = re.compile(r"^(?=[^\s/#]).*?\b((?:\w+::)*\w+)::(~?\w+)\s*\(")
+NAMESPACE_OPEN = re.compile(r"^namespace (\w+(?:::\w+)*) \{\s*(?://.*)?$")
+NAMESPACE_CLOSE = re.compile(r"^\}\s*(?://.*)?$")
 DECL_LINE = re.compile(r"^(?:extern )?[\w:<>*& ]+?[ *&](\w+)\s*(?:\(.*\))?;$")
 
 
 def blocks(text: str) -> list[Block]:
     lines = text.split("\n")
     out: list[Block] = []
+    ns: list[str] = []  # the namespaces line i is in (their contents aren't indented)
     i = 0
     while i < len(lines):
         ln = lines[i]
+        n = NAMESPACE_OPEN.match(ln)
+        if n:
+            ns.append(n[1])
+            i += 1
+            continue
+        if ns and NAMESPACE_CLOSE.match(ln):
+            ns.pop()
+            i += 1
+            continue
         if not ln or ln[0] in " \t}" or ln.startswith(("//", "#")):
             i += 1
             continue
@@ -141,15 +210,16 @@ def blocks(text: str) -> list[Block]:
         m = CLASS_HEAD.match(ln)
         if m and ("{" in ln or (not ln.rstrip().endswith(";") and i + 1 < len(lines) and lines[i + 1].startswith("{"))):
             end = _brace_end(lines, i)
-            while end < len(lines) and re.match(rf"PKMN_(?:SIZE|OFFSET)_ASSERT\({m[1]}\b", lines[end]):
+            while end < len(lines) and re.match(rf"PKMN_(?:SIZE|OFFSET)_ASSERT\((?:\w+::)*{m[1]}\b", lines[end]):
                 end += 1
-            out.append(Block(i, end, "class", m[1], lead))
+            out.append(Block(i, end, "class", "::".join([*ns, m[1]]), lead))
             i = end
             continue
         d = DEF_HEAD.match(ln)
         if d and not ln.rstrip().endswith(";"):
             end = _brace_end(lines, i)
-            out.append(Block(i, end, "def", f"{d[1]}::{d[2]}", lead))
+            q = d[1] if not ns or d[1].startswith(ns[0] + "::") else "::".join([*ns, d[1]])
+            out.append(Block(i, end, "def", f"{q}::{d[2]}", lead))
             i = end
             continue
         e = DECL_LINE.match(ln)
@@ -193,23 +263,23 @@ def strip(text: str, classes: set[str], header: bool = False) -> Strip:
         return "\n".join(lines[b.lead:b.end])
 
     for k, b in enumerate(bs):
-        if b.kind == "def" and b.name.split("::")[0] in classes:
+        if b.kind == "def" and is_claimed(b.name.rsplit("::", 1)[0], classes):
             drop.add(k)
             res.removed.append(body(b))
             res.addresses += re.findall(r"0x(71[0-9a-f]{8})", "\n".join(lines[b.lead:b.start]))
-    if not drop and not any(b.kind == "class" and b.name in classes for b in bs):
+    if not drop and not any(b.kind == "class" and is_claimed(b.name, classes) for b in bs):
         return res
 
     def rest(skip: set[int]) -> str:
         return "\n".join(body(b) for k, b in enumerate(bs) if k not in skip)
 
     for k, b in enumerate(bs):
-        if b.kind != "class" or b.name not in classes:
+        if b.kind != "class" or not is_claimed(b.name, classes):
             continue
         if header:
             res.kept_decl.append(f"{b.name}: declared in a generated header (its includers may use it)")
             continue
-        if _named(rest(drop | {k}), b.name):
+        if _named(rest(drop | {k}), last(b.name)):
             res.kept_decl.append(f"{b.name}: still named by other code in the file")
             continue
         drop.add(k)
@@ -217,8 +287,8 @@ def strip(text: str, classes: set[str], header: bool = False) -> Strip:
     while True:
         gone = "\n".join(body(bs[k]) for k in drop)
         more = {k for k, b in enumerate(bs) if k not in drop and (
-            (b.kind == "class" and any(b.name.startswith(c + "_") for c in classes) and not header)
-            or b.kind == "decl") and _named(gone, b.name) and not _named(rest(drop | {k}), b.name)}
+            (b.kind == "class" and any(last(b.name).startswith(last(c) + "_") for c in classes) and not header)
+            or b.kind == "decl") and _named(gone, last(b.name)) and not _named(rest(drop | {k}), last(b.name))}
         if not more:
             break
         drop |= more
@@ -238,11 +308,12 @@ def strip(text: str, classes: set[str], header: bool = False) -> Strip:
             if k >= len(new) or not new[k].strip():
                 j = k
                 continue
-        if not new[j].strip() and out and not out[-1].strip():
+        if not new[j].strip() and out and (not out[-1].strip() or NAMESPACE_OPEN.match(out[-1])):
             j += 1
             continue
         out.append(new[j])
         j += 1
+    out = _drop_empty_namespaces(out)
     while out and not out[-1].strip():
         out.pop()
     result = "\n".join(out) + "\n"
@@ -253,6 +324,25 @@ def strip(text: str, classes: set[str], header: bool = False) -> Strip:
     return res
 
 
+def _drop_empty_namespaces(lines: list[str]) -> list[str]:
+    """lines without the `namespace X {` ... `}` wrappers left with nothing in
+    them but blank lines (a class taken out of `namespace nn { namespace nex {`)."""
+    while True:
+        for j, ln in enumerate(lines):
+            if not NAMESPACE_OPEN.match(ln):
+                continue
+            k = j + 1
+            while k < len(lines) and not lines[k].strip():
+                k += 1
+            if k < len(lines) and NAMESPACE_CLOSE.match(lines[k]):
+                lines = lines[:j] + lines[k + 1:]
+                if j < len(lines) and not lines[j].strip() and (j == 0 or not lines[j - 1].strip()):
+                    del lines[j]
+                break
+        else:
+            return lines
+
+
 # --------------------------------------------------------------------------- the tree
 def pending(root: Path = ROOT, classes: set[str] | None = None) -> dict[str, Strip]:
     """Generated file -> what `apply` would change in it."""
@@ -260,7 +350,7 @@ def pending(root: Path = ROOT, classes: set[str] | None = None) -> dict[str, Str
     out = {}
     if not classes:
         return out
-    pat = re.compile(r"\b(?:" + "|".join(sorted(classes)) + r")\b")
+    pat = re.compile(r"\b(?:" + "|".join(sorted({last(c) for c in classes})) + r")\b")
     for rel, p, generated in _sources(root):
         if not generated:
             continue
@@ -322,8 +412,10 @@ def lint(root: Path = ROOT) -> list[str]:
         if len(files) > 1:
             errors.append(f"{c} is claimed by {', '.join(files)}: one file declares it")
         for f in files:
-            if not re.search(rf"^(?:class|struct) {c}\b[^;]*$", (root / f).read_text(encoding="utf-8"), re.M):
-                errors.append(f"{f}: claims {c} but doesn't declare it (`class {c} : ... {{`)")
+            if not any(d == c or last(d) == c and c.startswith("Unk_")
+                       for d in declared_classes((root / f).read_text(encoding="utf-8"))):
+                where = f" in namespace {c.rsplit('::', 1)[0]}" if "::" in c else ""
+                errors.append(f"{f}: claims {c} but doesn't declare it (`class {last(c)} : ... {{`{where})")
     for rel, s in pending(root, set(cs)).items():
         what = "has no definition left" if s.text is None else f"defines {len(s.removed)} members of claimed classes"
         errors.append(f"{rel}: {what}: run tools/claims.py apply")

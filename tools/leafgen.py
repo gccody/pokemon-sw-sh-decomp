@@ -3275,8 +3275,11 @@ def cmd_members(args) -> int:
     extra: dict[tuple, tuple] = {}  # class -> (declarations before it, its RTTI name)
     prior: set[int] = set()  # members an earlier run wrote: they keep their slots
     why: Counter = Counter()
-    # placeholder classes defined anywhere else under src/ aren't ours to write
+    # placeholder classes defined anywhere else under src/ aren't ours to write,
+    # nor the classes hand-written files claim (tools/claims.py: RTTI names too)
     taken = V.defined_classes(ROOT / "src", skip=args.out)
+    import claims
+    claimed = claims.claimed_classes()
     own = V.owners(m.vtables)
     if any(in_area("game", a) or a in ("gflib3", "gflnet3", "startup") for a in args.area):
         # game code: the owners vtables.py gives (the stored vtable's, an empty D2's root)
@@ -3313,6 +3316,9 @@ def cmd_members(args) -> int:
             cls = [V.class_name(g)]
         if cls is None:
             why["class name"] += 1
+            continue
+        if claims.is_claimed("::".join(cls), claimed):
+            why["class claimed"] += 1  # a hand-written file's (tools/claims.py)
             continue
         if game and len(cls) == 1 and cls[0] in taken:  # (a library's class may be a game class's base there)
             why["class written elsewhere"] += 1  # by vtables.py, by hand, ...
