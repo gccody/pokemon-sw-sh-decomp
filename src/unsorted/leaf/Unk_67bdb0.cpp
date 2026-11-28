@@ -55,7 +55,7 @@ PKMN_OFFSET_ASSERT(Unk_67be10, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_67be10, field_7a, 0x7a);
 PKMN_OFFSET_ASSERT(Unk_67be10, field_7c, 0x7c);
 
-u32 Unk_67c120(u64, u64, u16);
+u32 Unk_67c120(u64, u64, u32);
 
 // 0x710067be10
 u32 Unk_67be10_call(Unk_67be10* self, const Unk_67be10_arg1* value) {
@@ -80,7 +80,7 @@ PKMN_OFFSET_ASSERT(Unk_67be60, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_67be60, field_7a, 0x7a);
 PKMN_OFFSET_ASSERT(Unk_67be60, field_7c, 0x7c);
 
-u32 Unk_67c120(u64, u64, u16);
+u32 Unk_67c120(u64, u64, u32);
 
 // 0x710067be60
 u32 Unk_67be60_call(Unk_67be60* self, u64 value) {

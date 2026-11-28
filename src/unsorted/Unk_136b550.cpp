@@ -4,7 +4,7 @@
 
 // 0x710067c120 (src/unsorted/leaf/Unk_67bdb0.cpp): copies a string of u16
 // units.
-u32 Unk_67c120(u64, u64, u16);
+u32 Unk_67c120(u64, u64, u32);
 
 // 0x710067c270: whether two strings of u16 units are equal.
 bool Unk_67c270(const u16* a, const u16* b);
