@@ -1188,42 +1188,6 @@ const Unk_239a418_Type* Unk_23d7a10::vf_type() {
     return Unk_GetType();
 }
 
-class Unk_23d7ad8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual u8 vf12();
-    virtual u8 vf13();
-    u8 _8[0x370];
-    u8 field_378;
-    u8 field_379;
-};
-PKMN_OFFSET_ASSERT(Unk_23d7ad8, field_378, 0x378);
-PKMN_OFFSET_ASSERT(Unk_23d7ad8, field_379, 0x379);
-
-// 0x7100bff6e0
-void Unk_23d7ad8::vf10() {}
-
-// 0x7100c02330
-u8 Unk_23d7ad8::vf12() {
-    return field_378;
-}
-
-// 0x7100c02340
-u8 Unk_23d7ad8::vf13() {
-    return field_379;
-}
-
 class Unk_23d7bc0 {
 public:
     virtual ~Unk_23d7bc0();
