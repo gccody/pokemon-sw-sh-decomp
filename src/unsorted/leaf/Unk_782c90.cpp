@@ -91,8 +91,9 @@ u16 Unk_785fe0_get(const Unk_785fe0* self) {
     return self->field_160->field_6;
 }
 
+struct Unk_7863b0_Accessor;
 // 0x7100786410
-void Unk_786410() {}
+void Unk_786410(Unk_7863b0_Accessor*) {}
 
 struct Unk_786b30_0 {
     u8 _0[0x1d];

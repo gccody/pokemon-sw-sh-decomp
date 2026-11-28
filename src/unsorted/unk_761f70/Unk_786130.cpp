@@ -228,8 +228,6 @@ u16 Unk_7860a0(u64 self, u16 index) {
 }
 
 // 0x7100785c80
-// NON_MATCHING: the call to 0x7100786410, named without its parameter
-// (_Z10Unk_786410v); otherwise identical.
 u32 Unk_785c80(u64 self, u16 id, u32 field) {
     u32 value = 0;
     if (id != 0) {
@@ -242,8 +240,6 @@ u32 Unk_785c80(u64 self, u16 id, u32 field) {
 }
 
 // 0x7100785d40
-// NON_MATCHING: the call to 0x7100786410, named without its parameter
-// (_Z10Unk_786410v); otherwise identical.
 u32 Unk_785d40(u64 self, u16 id) {
     Unk_7863b0_Accessor accessor;
     Unk_7863b0(&accessor, id);
@@ -257,8 +253,6 @@ u32 Unk_785d40(u64 self, u16 id) {
 }
 
 // 0x7100785ee0
-// NON_MATCHING: the call to 0x7100786410, named without its parameter
-// (_Z10Unk_786410v); otherwise identical.
 u16 Unk_785ee0(u64 self, u16 id) {
     Unk_7863b0_Accessor accessor;
     Unk_7863b0(&accessor, id);
@@ -272,8 +266,6 @@ u16 Unk_785ee0(u64 self, u16 id) {
 }
 
 // 0x7100785f60
-// NON_MATCHING: the call to 0x7100786410, named without its parameter
-// (_Z10Unk_786410v); otherwise identical.
 s32 Unk_785f60(u64 self, u16 id) {
     Unk_7863b0_Accessor accessor;
     Unk_7863b0(&accessor, id);
@@ -283,8 +275,6 @@ s32 Unk_785f60(u64 self, u16 id) {
 }
 
 // 0x7100786050
-// NON_MATCHING: the call to 0x7100786410, named without its parameter
-// (_Z10Unk_786410v); otherwise identical.
 u32 Unk_786050(u64 self, u16 id) {
     Unk_7863b0_Accessor accessor;
     Unk_7863b0(&accessor, id);
@@ -294,8 +284,6 @@ u32 Unk_786050(u64 self, u16 id) {
 }
 
 // 0x71007860e0
-// NON_MATCHING: the call to 0x7100786410, named without its parameter
-// (_Z10Unk_786410v); otherwise identical.
 bool Unk_7860e0(u64 self, u16 id, u8 value) {
     Unk_7863b0_Accessor accessor;
     Unk_7863b0(&accessor, id);
