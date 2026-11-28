@@ -108,6 +108,24 @@ runner that starts a fresh agent from a prompt):
 - Keep the follow-ups workers report (renames across generated files,
   shared headers, generator bugs) in one list, and turn repeated ones into a
   tooling change rather than one-off fixes.
+- Fix-ups that are still the coordinator's (swarm run 4), each committed on
+  the batch before `finish`:
+  - A `RENAME` that changes the number of parameters (a type getter named
+    `Unk_<addr>(void*)` that never reads x0): `retype.py <addr> <name>
+    --arity --apply`, then make the unit's source call it the new way and
+    drop its `NON_MATCHING` and sidecar status. A worker that recorded an
+    arity change as a sidecar retype stops integrate.py's retype step: apply
+    it with `--arity` on the batch and take it out of the sidecar.
+  - A constructor whose parameters a generated derived constructor must pass
+    on (`retype.py --arity` refuses a derived constructor that builds its
+    base implicitly): rewrite that generated constructor by hand to pass
+    them, rename both with `funcs.py name`, check it still matches.
+  - A callable's operations that the original keeps file-local but
+    `src/unsorted/leaf` has as global placeholders: the worker writes them in
+    an anonymous namespace (`..._GLOBAL__N_...@<stem>` names); rename the
+    rows with `funcs.py name` and delete leafgen's copies.
+  A claimed class's own renames (its `vf_type`, the thunks of it, its type
+  getter) need nothing: integrate.py applies them (above).
 
 ## The brief
 
