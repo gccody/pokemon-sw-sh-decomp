@@ -38,6 +38,100 @@ struct Unk_27dbd10 {
 
 struct Unk_cfa610_Model;
 
+// A joint's local transform: its translation at +0x20 (0x710065cd90 sets it).
+struct Unk_65cd90 {
+    Unk_cfa610_Vector field_0;
+    Unk_cfa610_Vector field_10;
+    Unk_cfa610_Vector field_20;
+};
+PKMN_SIZE_ASSERT(Unk_65cd90, 0x30);
+
+// What 0x710065cd90 sets the translation to.
+struct Unk_65cd90_arg1 {
+    float32x4_t value;
+};
+PKMN_SIZE_ASSERT(Unk_65cd90_arg1, 0x10);
+
+void Unk_65cd90_set(Unk_65cd90* self, const Unk_65cd90_arg1* value);
+
+// What a joint is made from: its name's hash, its index and its parent's, and
+// the masks (one word per word of the model's) of the joints that move with it.
+struct Unk_cfa610_JointData {
+    u64 field_0;
+    u8 _8[0x38];
+    s32 field_40;
+    s32 field_44;
+    u8 _48[0x80];
+    const u32* field_c8;
+};
+PKMN_OFFSET_ASSERT(Unk_cfa610_JointData, field_40, 0x40);
+PKMN_OFFSET_ASSERT(Unk_cfa610_JointData, field_44, 0x44);
+PKMN_OFFSET_ASSERT(Unk_cfa610_JointData, field_c8, 0xc8);
+
+// A joint of a model, 0x130 bytes: its local transform, its matrix (rows, the
+// last the translation) and the model it's in.
+struct Unk_cfa610_Joint {
+    u8 _0[0x30];
+    Unk_65cd90 field_30;
+    u8 _60[0x40];
+    float32x4_t field_a0[4];
+    u8 _e0[0x40];
+    Unk_cfa610_Model* field_120;
+    const Unk_cfa610_JointData* field_128;
+};
+PKMN_SIZE_ASSERT(Unk_cfa610_Joint, 0x130);
+PKMN_OFFSET_ASSERT(Unk_cfa610_Joint, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_cfa610_Joint, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_cfa610_Joint, field_120, 0x120);
+
+// 0x7100612ef0, not decompiled: the index of the model's joint of that name, or
+// -1. NON_MATCHING callers: its name (_Z10Unk_612ef0m) has one parameter.
+s32 Unk_612ef0(const Unk_cfa610_Model* model, const Unk_5cfaf0_Name& name);
+// 0x7100612f70, not decompiled: brings the joint's matrix up to date.
+void Unk_612f70(Unk_cfa610_Model* model, s32 index);
+
+// A model: its matrix (rows, the last the translation), its joints and the
+// words of the joints whose matrices are out of date.
+struct Unk_cfa610_Model {
+    u8 _0[0x60];
+    float32x4_t field_60[4];
+    u8 _a0[0x118];
+    Unk_cfa610_Joint* field_1b8;
+    Unk_cfa610_Joint* field_1c0;
+    u8 _1c8[0x20];
+    u32* field_1e8;
+    u32* field_1f0;
+};
+PKMN_OFFSET_ASSERT(Unk_cfa610_Model, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_cfa610_Model, field_1b8, 0x1b8);
+PKMN_OFFSET_ASSERT(Unk_cfa610_Model, field_1e8, 0x1e8);
+
+// A row times a matrix's rotation (its first three rows).
+static inline float32x4_t Unk_Rotate(float32x4_t row, const float32x4_t* m) {
+    float32x4_t r = vmulq_laneq_f32(m[0], row, 0);
+    r = vfmaq_laneq_f32(r, m[1], row, 1);
+    return vfmaq_laneq_f32(r, m[2], row, 2);
+}
+
+// The rotation of a joint's matrix in the model's space: its rows times the
+// model's.
+static inline void Unk_JointRotation(Unk_cfa610_Model* model, s32 index, float32x4_t* rows) {
+    Unk_612f70(model, index);
+    const float32x4_t* joint = model->field_1b8[index].field_a0;
+    for (int i = 0; i < 3; ++i)
+        rows[i] = Unk_Rotate(joint[i], model->field_60);
+}
+
+// Moves a joint, and marks the joints that move with it out of date.
+static inline void Unk_SetTranslation(Unk_cfa610_Model* model,
+                                      s32 index,
+                                      const Unk_65cd90_arg1& value) {
+    Unk_65cd90_set(&model->field_1b8[index].field_30, &value);
+    const Unk_cfa610_JointData* data = model->field_1b8[index].field_128;
+    for (u64 i = 0; i < static_cast<u64>(model->field_1f0 - model->field_1e8); ++i)
+        model->field_1e8[i] |= data->field_c8[i];
+}
+
 // What 0x7100cfb4d0 gives back: two rotations.
 struct Unk_cfb4d0_Result {
     Unk_cfa610_Vector field_0;
@@ -113,6 +207,34 @@ void Unk_23e4fa0::vf9() {
 // 0x7100cfa890
 void Unk_23e4fa0::vf10() {
     field_71 = false;
+}
+
+// 0x7100cfa8a0
+// NON_MATCHING: Unk_612ef0's name has one parameter (a u64), where it takes
+// the model and the name. Besides the call, the rotation's registers and the
+// transpose's zips are allocated and ordered differently (the same operations).
+void Unk_23e4fa0::vf11(Unk_cfa610_Model* model, f32 step) {
+    if (!vf8())
+        return;
+    s32 index = Unk_612ef0(model, Unk_5cfaf0_Name("Waist"));
+    if (index < 0)
+        return;
+    Unk_cfa610_Joint& joint = model->field_1b8[index];
+    const Unk_cfa610_Joint& parent = model->field_1b8[joint.field_128->field_44];
+    float32x4_t rows[3];
+    Unk_JointRotation(parent.field_120, parent.field_128->field_40, rows);
+    // The offset, from the parent's space (the rotation's transpose, its last
+    // row zero).
+    float32x4_t zero = vdupq_n_f32(0.0f);
+    float32x4_t a = vzip1q_f32(rows[0], rows[2]);
+    float32x4_t b = vzip1q_f32(rows[1], zero);
+    float32x4_t c = vzip2q_f32(rows[0], rows[2]);
+    float32x4_t d = vzip2q_f32(rows[1], zero);
+    float32x4_t transpose[3] = {vzip1q_f32(a, b), vzip2q_f32(a, b), vzip1q_f32(c, d)};
+    float32x4_t offset = Unk_Rotate(field_60.value, transpose);
+    Unk_65cd90_arg1 translation = {
+        vaddq_f32(joint.field_30.field_20.value, vmulq_n_f32(offset, step))};
+    Unk_SetTranslation(joint.field_120, joint.field_128->field_40, translation);
 }
 
 // The type between Unk_27dbd10's and Unk_23e5078's (its class isn't known yet).
