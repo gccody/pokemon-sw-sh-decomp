@@ -48,6 +48,9 @@ public:
         m_ptr = nullptr;
         return p;
     }
+    // The object, as a pointer. Reading it through this (not m_ptr) keeps it
+    // a pointer: a null one stores as xzr (Unk_242be70::Unk_12adc20).
+    T* Get() const { return m_ptr; }
 
     T* m_ptr;
 };
@@ -77,6 +80,8 @@ public:
         m_ptr = nullptr;
         return p;
     }
+    // The object, as a pointer (as Unk_239a418_Ref::Get).
+    T* Get() const { return m_ptr; }
 
     T* m_ptr;
 };
