@@ -3,11 +3,12 @@
 // constructed by 0x7100f60df0), 0x690 bytes, on the views' common base
 // Unk_27e15e0 (src/unsorted/Unk_f67230.h). Its type's parent is 0x71027e15d0,
 // whose parent is Unk_27e15e0's: a class between the two, shared with
-// Unk_23ffe00 (vtable 0x71023ffe10), isn't declared yet. Its slots 10, 11, 12,
-// 15, 16, 21 and 22 (0x7100f6bd20-0x7100f6c980) are in both vtables. Its
-// destructor isn't in them, though: each class releases its references
-// itself, so they're declared here. Placeholder names: rename once the
-// classes are known.
+// Unk_23ffe00 (vtable 0x71023ffe10), isn't declared yet. Its slots 10, 15,
+// 16, 21 and 22 are in both vtables, and its slots 11 and 12 (0x7100f6c620,
+// 0x7100f6c6f0) are what both classes' overrides call first. The destructor
+// isn't shared: each class's stores its own vtables and releases the
+// references at +0x678 and +0x680, so they're declared here. Placeholder
+// names: rename once the classes are known.
 //
 // Its slots 11 and 12 take arguments where Unk_23f4660's header declares
 // none, so they're written as free functions over the object.
