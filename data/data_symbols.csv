@@ -70,6 +70,7 @@ Sword,Shield,Size,Name
 0x7101f06038,0x7101f06038,,_length_code
 0x7101f07288,0x7101f07288,,Unk_1f07288
 0x7101f072e0,0x7101f072e0,,Unk_1f072e0
+0x7101f07b40,0x7101f07b40,,Unk_1f07b40
 0x7101f07bd0,0x7101f07bd0,,Unk_1f07bd0
 0x7101f0821c,0x7101f0821c,4,_ZZN6gflnet3p2p4sync4ping2pb32protobuf_AssignDesc_ping_2eprotoEvE13Ping_offsets_@ping.pb
 0x7101f08220,0x7101f08220,4,_ZZN6gflnet3p2p4sync4ping2pb32protobuf_AssignDesc_ping_2eprotoEvE18PingReply_offsets_@ping.pb
@@ -7295,6 +7296,10 @@ Sword,Shield,Size,Name
 0x71027e0c48,0x71027e0c48,,_ZGVZN11Unk_23d742011Unk_GetTypeEvE4type
 0x71027e0c50,0x71027e0c50,,_ZZN11Unk_23f7f6011Unk_GetTypeEvE4type
 0x71027e0c58,0x71027e0c58,,_ZGVZN11Unk_23f7f6011Unk_GetTypeEvE4type
+0x71027e0c60,0x71027e0c60,,Unk_27e0c60
+0x71027e0c70,0x71027e0c70,,Unk_27e0c70
+0x71027e0c80,0x71027e0c80,,Unk_27e0c80
+0x71027e0c90,0x71027e0c90,,Unk_27e0c90
 0x71027e0ca0,0x71027e0ca0,,_ZZN11Unk_23f81c011Unk_GetTypeEvE4type
 0x71027e0ca8,0x71027e0ca8,,_ZGVZN11Unk_23f81c011Unk_GetTypeEvE4type
 0x71027e0cb8,0x71027e0cb8,,_ZZN11Unk_23f836011Unk_GetTypeEvE4type
