@@ -1,5 +1,5 @@
 // Scope: common
-// NEX 4.6.8: the order of lib/nex/socket/Unk_1611690.h's set, the D0 of
+// NEX 4.6.8: the order of lib/nex/socket/Unk_1611690.h's map, the D0 of
 // DummyPacketEncDec, and the destroy functions of two
 // libc++ trees (std::map/std::set with NEX's allocator: the trees aren't
 // known, so they are placeholders over their nodes, which free a subtree).
