@@ -3,8 +3,68 @@
 // its listener. Placeholder names: rename once the class is known.
 #include "unsorted/unk_fd7eb0/Unk_fd7eb0.h"
 
+#include "unsorted/Unk_112dd40.h"
+
 u32 Unk_67c120(u64, u64, u32);
 u32 Unk_7c2af0(u8 kind, bool flag);
+
+// Its base (vtable 0x71023f4318's group), as in src/unsorted/Unk_23f43c8.h,
+// with its constructor.
+class Unk_23f4318 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    Unk_23f4318();  // 0x7100e7c210
+    ~Unk_23f4318() override;
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
+};
+static_assert(sizeof(Unk_23f4318) == 0x60, "Unk_23f4318");
+
+// The object itself (vtable 0x7102404b68), whose fields the free functions
+// here read through Unk_fd7eb0's mirror of them. Its destructor is its key
+// function: its vtables and thunks are emitted here.
+// claims Unk_2404b58
+class Unk_2404b58 : public Unk_23f4318 {
+public:
+    // Too big to be inlined: vf_type and its thunks tail-call it (0x7100fc7b20).
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f4318::Unk_GetType());
+        return &type;
+    }
+
+    Unk_2404b58();
+    ~Unk_2404b58() override;
+    const Unk_239a418_Type* vf_type() override;
+
+    Unk_fd7eb0_60* field_60 = nullptr;
+    Unk_fd7eb0_68* field_68 = nullptr;
+    Unk_fd7eb0_Ref field_70;
+    // The hash of its name (Unk_fd8060_setName), "first" to start with.
+    u64 field_78 = Unk_112dd40_Hash("first");
+    Unk_fd7eb0_Info field_80{0, 0, -1};
+    bool field_98 = false;
+};
+static_assert(sizeof(Unk_2404b58) == 0xa0, "Unk_2404b58");
+PKMN_OFFSET_ASSERT(Unk_2404b58, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_2404b58, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_2404b58, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_2404b58, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_2404b58, field_98, 0x98);
+
+// 0x7100fd7eb0
+Unk_2404b58::Unk_2404b58() {}
+
+// 0x7100fd87d0, 0x7100fd8830 (D0), thunks 0x7100fd88a0/0x7100fd8900 (+0x48)
+// and 0x7100fd8980/0x7100fd89e0 (+0x50)
+Unk_2404b58::~Unk_2404b58() {}
+
+// 0x7100fd8890, thunks 0x7100fd8960 (+0x48) and 0x7100fd8970 (+0x50)
+const Unk_239a418_Type* Unk_2404b58::vf_type() {
+    return Unk_GetType();
+}
 
 // 0x7100fd8150
 // NON_MATCHING: the two compares fold into a range check (sub, cmp, cset) here;
