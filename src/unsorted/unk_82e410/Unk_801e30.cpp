@@ -2,6 +2,7 @@
 // Looking up the entries of the table (src/unsorted/unk_82e410/Unk_801e30.h)
 // by side and kind, resetting them all and swapping two sides' entries.
 #include "unsorted/unk_82e410/Unk_801e30.h"
+#include "unsorted/unk_82e410/Unk_801e30_Table.h"
 
 // src/battle/battle_engine/Unk_7f9a10.cpp
 bool Unk_7fa9c0(u8 position);
@@ -43,4 +44,35 @@ bool Unk_8021d0(void* self, u8 pos1, u8 pos2, u32 kind) {
 // 0x71008022b0
 Unk_8022b0_Entry* Unk_8022b0(u64 self, u8 pos, u32 kind) {
     return Unk_Find(reinterpret_cast<const Unk_8022b0_Table*>(self), pos, kind);
+}
+
+// 0x7100801930
+Unk_23ac9b8::Unk_23ac9b8(Unk_239a418_Allocator* allocator) {
+    Unk_801980(this, allocator);
+}
+
+// 0x7100801980
+void Unk_801980(Unk_23ac9b8* self, Unk_239a418_Allocator* allocator) {
+    for (u32 pos = 0; pos < 2; ++pos) {
+        for (u32 kind = 0; kind < 0x16; ++kind)
+            self->field_8[pos][kind] = Unk_2771620_MakeUnique<Unk_23ac9d8>(allocator, kind);
+    }
+}
+
+// 0x7100801b90, 0x7100801cb0
+Unk_23ac9b8::~Unk_23ac9b8() {
+    for (u32 pos = 0; pos < 2; ++pos) {
+        for (u32 kind = 0; kind < 0x16; ++kind)
+            field_8[pos][kind].reset();
+    }
+}
+
+// 0x7100801ce0
+void Unk_801ce0(Unk_23ac9b8* self, const Unk_23ac9b8* other) {
+    for (u32 pos = 0; pos < 2; ++pos) {
+        for (u32 kind = 0; kind < 0x16; ++kind) {
+            Unk_802350(reinterpret_cast<Unk_8022b0_Entry*>(self->field_8[pos][kind].get()),
+                       reinterpret_cast<const Unk_8022b0_Entry*>(other->field_8[pos][kind].get()));
+        }
+    }
 }
