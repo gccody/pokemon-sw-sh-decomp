@@ -71,8 +71,15 @@ runner that starts a fresh agent from a prompt):
   name-conflict check, as it should. If the rename is right, commit it on the
   batch first (`tools/funcs.py name`, plus whatever generated file defined
   the old name: a generator that sees the hand-written definition would drop
-  it too), then `finish` again. Parameter-type fixes go through the sidecar
-  (`units.py record retype`) and need nothing from the coordinator.
+  it too), then `finish` again. Parameter-type fixes need nothing from the
+  coordinator: `retype.py --apply` in a worker's worktree records itself in
+  the sidecar's `retypes`, and integrate.py takes a sidecar *name* that only
+  changes the parameter types of the name the unit's base had (same scope,
+  identifier and constness) as a retype too. A rename to another identity
+  still stops.
+- `finish --next <unit>` (and `start <unit>`) check the unit first: a typo,
+  a unit with no work left or one a worker already has stops before
+  anything is integrated (about 7 s: it builds the unit list).
 - To end a run: `finish` the last units without `--next` (the worktrees are
   torn down), then `swarm.py open` for the partial batch.
 - Keep the follow-ups workers report (renames across generated files,
@@ -174,7 +181,9 @@ of docs/agents/worker.md).
   `u32`, a variadic callee named with fixed parameters), and the callee's own
   instructions say what the types are, fix the signature yourself if
   `tools/retype.py` is there (see its docstring and the "Retyping a callee"
-  section of docs/agents/worker.md); otherwise submit m/M and put
+  section of docs/agents/worker.md): `{PY} tools/units.py record retype
+  <addr> <mangled>` (a `retype.py --apply` records itself in the sidecar
+  too; `record name` is for names, not types); otherwise submit m/M and put
   `RENAME <addr> <current mangled> -> <proposed mangled>` in your report.
 
 **Never** run `check.py --update`, commit `data/functions.csv` or
@@ -245,6 +254,10 @@ python tools/retype.py <addr> <new mangled name>                # dry run: the r
 python tools/units.py record retype <addr> <new mangled name>   # apply it, and record it in the sidecar
 ```
 
+Running `retype.py --apply` directly works the same: in a worktree with a
+unit sidecar it records the retype there itself. Record a retype as a retype,
+not with `record name`.
+
 `retype.py` renames the function in functions.csv, rewrites every
 declaration of it by its old prototype (in the generated directories too:
 the one change there a worker may make, and only through this tool) and its
@@ -264,7 +277,7 @@ the coordinator's (`retype.py --arity`, which rewrites generated forwarding
 calls and lists the hand-written calls to change first).
 
 Commit only your own files. The coordinator's `tools/integrate.py` applies
-the sidecar's retypes on the stack with `retype.py --apply --no-check`
-before its full check, and commits the declarations it rewrote with the
+the sidecar's retypes on the stack with `retype.py --apply --no-check
+--no-record` before its full check, and commits the declarations it rewrote with the
 data. A retype whose function has been renamed since (neither the name the
 worker saw nor the new one) stops the integration like a name conflict.
