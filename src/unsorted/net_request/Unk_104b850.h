@@ -42,6 +42,14 @@ struct Unk_104b850_Context {
         return nullptr;
     }
 
+    // Writes a byte at the offset and marks it written, if there are bytes.
+    void Write(u64 offset, u8 value, u64 index) {
+        if (m_data != nullptr) {
+            m_data[offset] = value;
+            Mark(index);
+        }
+    }
+
     u8* m_data;
     u64 m_size;
     u8 m_own[N];

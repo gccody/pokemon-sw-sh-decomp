@@ -32,32 +32,44 @@ Unk_6c2200_Optional<Unk_240b0a8> Unk_104b950(const Unk_240b178_Base& message) {
     return Unk_240b0a8(Unk_104b850_Inner(message.vf2()), message.vf3());
 }
 
+// NON_MATCHING: the same instructions, laid out differently: the original
+// marks the inner message's bytes written in line after the size check (here
+// it's moved after the empty return), and loads the message's value flag
+// again after storing the result (here it's kept in a register), as in
+// src/gflnet3/src/p2p/sync/ping/Unk_6c2200.cpp's Unk_6c2450.
 // 0x710104ba50
 Unk_6c2200_Optional<Unk_240b178> Unk_104ba50(const Unk_106c9a0_Source& source, u8 arg) {
     Unk_240b178 message;
     Unk_104b850_Context<1> context(message.field_8, sizeof(message.field_8));
-    *context.Bytes(0, 1, 0) = 0;
+    context.Write(0, 0, 0);
     Unk_6c2200_Optional<Unk_240ca78> inner = Unk_106c9a0(source, arg);
-    if (!inner)
-        return {};
-    Unk_104b850_Context<11> innerContext(context.Bytes(1, sizeof(message.field_8) - 1, 1),
-                                         sizeof(Unk_240ca78::field_8));
-    Unk_106c6c0(*inner, &innerContext);
-    return message;
+    if (inner) {
+        Unk_104b850_Context<11> innerContext(context.Bytes(1, sizeof(message.field_8) - 1, 1),
+                                             sizeof(Unk_240ca78::field_8));
+        Unk_106c6c0(*inner, &innerContext);
+        return message;
+    }
+    return {};
 }
 
+// NON_MATCHING: the same instructions, laid out differently: the original
+// marks the inner message's bytes written in line after the size check (here
+// it's moved after the empty return), and loads the message's value flag
+// again after storing the result (here it's kept in a register), as in
+// src/gflnet3/src/p2p/sync/ping/Unk_6c2200.cpp's Unk_6c2450.
 // 0x710104bc30
 Unk_6c2200_Optional<Unk_240b178> Unk_104bc30(const Unk_104a100& buffer, u64 index) {
     Unk_240b178 message;
     Unk_104b850_Context<1> context(message.field_8, sizeof(message.field_8));
-    *context.Bytes(0, 1, 0) = 1;
+    context.Write(0, 1, 0);
     Unk_6c2200_Optional<Unk_240b078> inner = Unk_104af20(buffer, index);
-    if (!inner)
-        return {};
-    Unk_104b850_Context<1> innerContext(context.Bytes(1, sizeof(message.field_8) - 1, 1),
-                                        sizeof(Unk_240b078::field_8));
-    Unk_104adb0(*inner, &innerContext);
-    return message;
+    if (inner) {
+        Unk_104b850_Context<1> innerContext(context.Bytes(1, sizeof(message.field_8) - 1, 1),
+                                            sizeof(Unk_240b078::field_8));
+        Unk_104adb0(*inner, &innerContext);
+        return message;
+    }
+    return {};
 }
 
 // Its destructor, 0x710104bc10 (and the deleting one, 0x710104be80), and
