@@ -52,10 +52,7 @@ void Unk_165d860(Unk_165d8e0_arg0* self) {
 
 // 0x710165d8e0
 Unk_165d9b0_arg0* Unk_165d8e0(Unk_165d8e0_arg0* self, s32 index) {
-    if (static_cast<u32>(index) >= 12) {
-        return nullptr;
-    }
-    return &self->m_Entries[index];
+    return static_cast<u32>(index) < 12 ? &self->m_Entries[index] : nullptr;
 }
 
 // 0x710165d940
@@ -83,12 +80,8 @@ void Unk_165da20(Unk_165d9b0_arg0* self, s64 value) {
     if (!self->m_Enabled) {
         return;
     }
-    if (value < self->m_Min) {
-        self->m_Min = value;
-    }
-    if (value > self->m_Max) {
-        self->m_Max = value;
-    }
+    self->m_Max = self->m_Max > value ? self->m_Max : value;
+    self->m_Min = self->m_Min < value ? self->m_Min : value;
     self->m_Last = value;
     self->m_Count++;
 }
