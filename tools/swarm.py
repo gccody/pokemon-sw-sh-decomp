@@ -16,6 +16,9 @@ main checkout other sessions use), with the batch branch checked out:
 
 `finish` does what the coordinator did by hand in run 1, as one step:
 
+0. `--next` is checked first (unit_problem: the ID of a unit with work
+   left that no worker has), so a typo stops before anything is
+   integrated. `start` checks its unit the same way.
 1. `tools/integrate.py swarm-unit/<unit>` onto the batch branch (it keeps
    its checks: name conflicts, regressions, the base, lint/pytest/ruff/
    clang-format). If it fails, the batch branch goes back to where it was
@@ -349,6 +352,9 @@ def worktree_setup(*argv: str) -> None:
 def cmd_start(args) -> int:
     s = load_state()
     ensure_batch_worktree(s)
+    why = unit_problem(args.unit)
+    if why:
+        raise SystemExit(f"start {args.unit}: {why}")
     wt = Path(args.path).resolve() if args.path else default_worktree(args.unit)
     worktree_setup("create", str(wt), "--branch", f"{UNIT_BRANCH}{args.unit}", "--unit", args.unit,
                    "--base", "HEAD", "--workers", str(args.workers))
@@ -357,10 +363,43 @@ def cmd_start(args) -> int:
     return 0
 
 
+def known_units() -> set[str]:
+    """The IDs of the units with work left (U, m or M), as `units.py list`
+    and `list --mm` build them (it reads the original executable)."""
+    import units
+
+    return {u.id for u in units.load_units("UmM")[0]}
+
+
+def unit_problem(unit: str, finishing: str | None = None, known=None) -> str | None:
+    """Why a worker can't be given `unit` (None: it can): not a unit ID, the
+    unit being finished, one a worker has (its branch exists), or no unit
+    with work left."""
+    import units
+
+    try:
+        uid = units.unit_id(units.parse_unit_id(unit))
+    except SystemExit as e:
+        return str(e)
+    if uid != unit:
+        return f"{unit!r}: write it as {uid}"
+    if unit == finishing:
+        return f"{unit} is the unit being finished"
+    if git("branch", "--list", f"{UNIT_BRANCH}{unit}"):
+        return f"{UNIT_BRANCH}{unit} exists: a worker has {unit}"
+    if unit not in (known or known_units)():
+        return f"no unit {unit} with work left (tools/units.py list, list --mm)"
+    return None
+
+
 def cmd_finish(args) -> int:
     t0 = time.time()
     s = load_state()
     ensure_batch_worktree(s)
+    if args.next:
+        why = unit_problem(args.next, args.unit)
+        if why:
+            raise SystemExit(f"--next {args.next}: {why}; nothing integrated")
     import integrate
 
     branch = f"{UNIT_BRANCH}{args.unit}"
