@@ -145,6 +145,8 @@ public:
         }
     }
 
+    // 0x71015b79f0: copies nothing (the copy keeps its own mutex).
+    CriticalSection& operator=(const CriticalSection& other);
     // 0x71015b9300 (D2), 0x71015b7a00 (D0)
     ~CriticalSection() override;
     virtual void vf2();
@@ -164,6 +166,11 @@ PKMN_SIZE_ASSERT(CriticalSection, 0x48);
 // of ~MutexPrimitive's `this` between them, which stops that fold (-g0 gives
 // the original's code).
 CriticalSection::~CriticalSection() {}
+
+// 0x71015b79f0
+CriticalSection& CriticalSection::operator=(const CriticalSection& /*other*/) {
+    return *this;
+}
 
 }  // namespace nex
 }  // namespace nn

@@ -23,5 +23,17 @@ public:
 };
 PKMN_SIZE_ASSERT(RootObject, 0x8);
 
+// NEX's allocator for a class without a vtable (a placeholder: RootObject's
+// operator new and delete without its virtual destructor). The classes that
+// allocate through 0x71015b6dc0 and free through 0x71015b6e10 but have no
+// vtable derive from it. RootObject's own destructor may well be trivial in
+// the original too: RefCountedObject's destructors only match with a base whose
+// destructor is (<nn/nex/RefCountedObject.h>).
+class Unk_15b6dc0_Object {
+public:
+    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+    static void operator delete(void* p) { Unk_15b6e10(p); }
+};
+
 }  // namespace nex
 }  // namespace nn

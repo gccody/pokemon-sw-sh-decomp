@@ -78,9 +78,8 @@ namespace nn {
 namespace nex {
 
 // 0x71015d4990 (D2), 0x71015d49b0 (D0)
-// NON_MATCHING: the original inlines Job's and RefCountedObject's destructors
-// (a store of RefCountedObject's vtable); RefCountedObject's is out of line in
-// RefCountedObject.h, Job's in another unit.
+// NON_MATCHING: the original inlines Job's destructor (and RefCountedObject's:
+// a store of its vtable); Job's is in another unit.
 JobSignalCallContext::~JobSignalCallContext() {}
 
 // A call context's new state and result.

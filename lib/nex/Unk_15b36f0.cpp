@@ -9,9 +9,6 @@
 using nn::nex::ReadField;
 using nn::nex::ReadLength;
 
-// 0x71015bab00: assigns another String.
-void Unk_15bab00(nn::nex::String* self, const nn::nex::String& other);
-
 // 0x71015b36f0
 void Unk_15b36f0(Unk_244e758* self, nn::nex::ByteStream* s) {
     Unk_15b2f20_read(s, *self);
@@ -53,7 +50,7 @@ Unk_244e308::~Unk_244e308() {}
 
 // 0x71015b38d0
 void Unk_15b38d0(Unk_15b2f20* self, const nn::nex::String& value) {
-    Unk_15bab00(&self->field_38, value);
+    self->field_38 = value;
 }
 
 // 0x71015b38f0
@@ -68,7 +65,7 @@ Unk_15b2f20& Unk_15b38f0(Unk_15b2f20* self, const Unk_15b2f20& other) {
     self->field_28 = other.field_28;
     self->field_2c = other.field_2c;
     self->field_30 = other.field_30;
-    Unk_15bab00(&self->field_38, other.field_38);
+    self->field_38 = other.field_38;
     return *self;
 }
 

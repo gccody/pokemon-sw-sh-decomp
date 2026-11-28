@@ -3,10 +3,6 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
-// 0x71015b79f0
-void Unk_15b79f0_update(u64 /*unused*/, u64 /*unused*/) {
-}
-
 struct Unk_15b7a70 {
     u64 field_0;
 };

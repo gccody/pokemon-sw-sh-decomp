@@ -1,21 +1,55 @@
 #pragma once
+#include <atomic>
 #include <nn/nex/RootObject.h>
+#include <nn/nex/SharedPtr.h>
 
 namespace nn {
 namespace nex {
 
-// N2nn3nex16RefCountedObjectE: the base of NEX's reference-counted objects.
-// Its destructor's body is empty but still stores the class's vtable, which an
-// empty body only does when a member isn't trivially destroyed in clang's
-// sense: the anonymous union models that (the members aren't known).
-class RefCountedObject : public RootObject {
+// N2nn3nex16RefCountedObjectE: the base of NEX's reference-counted objects: a
+// reference count, and whether the object is being deleted.
+//
+// Its constructor and destructor are inline: the derived classes' constructors
+// store its vtable and the count's 1 (a release store) before their own vtable,
+// and their destructors (Buffer's 0x71015c8140, Job's, Key's 0x71015ce560 ...)
+// end with its vtable store; its own D2 and D0 (0x71015a98f0, 0x71015a9910)
+// are the linker's copies from one of those TUs.
+//
+// Its RTTI's base is N2nn3nex10RootObjectE, but RootObject's destructor must be
+// trivial here: with <nn/nex/RootObject.h>'s inline virtual one, clang replaces
+// this inline destructor with RootObject's (an alias), and the derived
+// classes' destructors lose its vtable store, which the original's keep. Its
+// operator new and delete are RootObject's (Unk_15b6dc0_Object's).
+class RefCountedObject : public Unk_15b6dc0_Object {
 public:
-    virtual ~RefCountedObject();
+    RefCountedObject() {
+        m_count = 1;
+        m_deleting = false;
+    }
+    // A copy is another object, with its own count (the code here only
+    // copies the derived classes' values: Key returned by value).
+    RefCountedObject(const RefCountedObject&) : RefCountedObject() {}
+    virtual ~RefCountedObject() {}
 
+    void AddRef() {
+        s32 count = m_count.load();
+        while (!m_count.compare_exchange_weak(count, count + 1)) {
+        }
+    }
+    void Release() {
+        if (Decrement(m_count) == 0 && !m_deleting) {
+            m_deleting = true;
+            delete this;
+        }
+    }
+
+    // (an anonymous union: the empty destructor still stores the vtable)
     union {
-        u8 _8[0x8];
+        std::atomic<s32> m_count;
     };
+    bool m_deleting;
 };
+PKMN_OFFSET_ASSERT(RefCountedObject, m_deleting, 0xc);
 PKMN_SIZE_ASSERT(RefCountedObject, 0x10);
 
 // N2nn3nex7qBufferE: a byte buffer, freed with NEX's allocator.

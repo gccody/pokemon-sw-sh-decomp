@@ -7,9 +7,6 @@
 namespace nn {
 namespace nex {
 
-// 0x71015a98f0 (D2), 0x71015a9910 (D0)
-RefCountedObject::~RefCountedObject() {}
-
 // 0x71015cf3c0 (D2), 0x71015cf410 (D0)
 qBuffer::~qBuffer() {
     if (m_data != nullptr) {
@@ -19,11 +16,20 @@ qBuffer::~qBuffer() {
 
 class Key : public RefCountedObject {
 public:
+    // 0x71015ce160: a key of `size` bytes at `data`.
+    Key(const u8* data, size_t size);
     virtual ~Key();
 
     qVector<u8> m_data;
 };
 PKMN_OFFSET_ASSERT(Key, m_data, 0x10);
+
+// 0x71015ce160
+Key::Key(const u8* data, size_t size) : m_data(size) {
+    for (size_t i = 0; i < size; i++) {
+        m_data[i] = data[i];
+    }
+}
 
 // 0x71015ce560 (D2), 0x71015ce5b0 (D0)
 Key::~Key() {}
