@@ -390,3 +390,44 @@ def test_main_arity(tmp_path, functions_csv, monkeypatch, capsys):
     assert R.main(["0x71005cbcf0", "_Z10Unk_5cbcf0v", "--arity", "--hand-callers-fixed", "--apply"]) == 0
     assert "Unk_5cbcf0(nullptr)" in hand.read_text() and "Unk_5cbcf0(this)" in gen.read_text()  # the comment
     assert gen.read_text().count("    Unk_5cbcf0();") == 2
+
+
+def test_apply_records_in_a_unit_sidecar(tmp_path, functions_csv, monkeypatch):
+    """--apply in a worker's worktree (it has .swarm/sidecar.json) records the retype there."""
+    import json
+
+    _tree(tmp_path, functions_csv, monkeypatch)
+    new = "_Z15Unk_7cd220_callPK10Unk_7cd220h"
+    sc = tmp_path / ".swarm" / "sidecar.json"
+    # no sidecar (the main checkout, a coordinator's worktree): nothing written
+    assert R.main(["0x71007cd220", new, "--apply", "--no-check"]) == 0
+    assert not sc.exists()
+    R.main(["0x71007cd220", "_Z15Unk_7cd220_callPK10Unk_7cd220j", "--apply", "--no-check"])   # back
+    sc.parent.mkdir()
+    sc.write_text('{"unit": "u7cd220", "base": "abc", "names": [], "statuses": [], "report": ""}', encoding="utf-8")
+    assert R.main(["0x71007cd220", new, "--apply", "--no-check", "--no-record"]) == 0   # integrate.py's run
+    assert json.loads(sc.read_text())["names"] == [] and "retypes" not in json.loads(sc.read_text())
+    R.main(["0x71007cd220", "_Z15Unk_7cd220_callPK10Unk_7cd220j", "--apply", "--no-check", "--no-record"])
+    # a rollback records nothing; a kept retype is recorded
+    monkeypatch.setattr(R, "run_check", lambda addrs, update=False, build=True: (True, "", {0x7cd220: False}))
+    assert R.main(["0x71007cd220", new, "--apply"]) == 1
+    assert "retypes" not in json.loads(sc.read_text())
+    monkeypatch.setattr(R, "run_check", lambda addrs, update=False, build=True: (True, "", {0x7cd220: True}))
+    assert R.main(["0x71007cd220", new, "--apply"]) == 0
+    old = "_Z15Unk_7cd220_callPK10Unk_7cd220j"
+    assert json.loads(sc.read_text())["retypes"] == [{"addr": "0x71007cd220", "name": new, "old": old}]
+    # again, to other types: still from the name the stack has
+    assert R.main(["0x71007cd220", "_Z15Unk_7cd220_callPK10Unk_7cd220t", "--apply"]) == 0
+    assert json.loads(sc.read_text())["retypes"] == [
+        {"addr": "0x71007cd220", "name": "_Z15Unk_7cd220_callPK10Unk_7cd220t", "old": old}]
+    assert json.loads(sc.read_text())["unit"] == "u7cd220"
+
+
+def test_same_identity():
+    assert R.same_identity("_Z1fj", "_Z1fh")
+    assert R.same_identity("_ZNK3Foo3barEj", "_ZNK3Foo3barEPv")
+    assert not R.same_identity("_Z1fj", "_Z1gj")            # another identifier
+    assert not R.same_identity("_ZNK3Foo3barEj", "_ZN3Foo3barEj")   # constness
+    assert not R.same_identity("_Z1fj", "_Z1fjj")           # another number of parameters
+    assert not R.same_identity("_Z1fj", "_Z1fj")            # the same name
+    assert not R.same_identity("_Z1fj", "f")                # not one it reads

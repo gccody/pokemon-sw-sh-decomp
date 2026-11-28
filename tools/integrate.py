@@ -17,7 +17,9 @@ uncommitted changes to tracked files. Steps:
    must never be committed (FORBIDDEN) stops everything: units don't edit
    functions.csv, the sidecar carries what belongs there.
 3. Apply the sidecar (the unit worktree's `.swarm/sidecar.json` unless
-   `--sidecar` names one): names through `tools/funcs.py name --from-file`,
+   `--sidecar` names one): names through `tools/funcs.py name --from-file`
+   (a name that only changes the parameter types of the name the unit's
+   base had is a retype: split_names),
    retypes (`units.py record retype`) through `tools/retype.py --from-file
    --apply --no-check`, which also rewrites the declarations the stack has of
    them (committed with the data), then m/M statuses through `tools/funcs.py
@@ -147,6 +149,64 @@ def name_conflicts(names: list[dict], rows: list[Function]) -> list[str]:
     return out
 
 
+def split_names(names: list[dict], retypes: list[dict], rows: list[Function],
+                base_names: dict[str, str] | None = None) -> tuple[list[dict], list[dict], list[str]]:
+    """The sidecar's (names, retypes), with the names that are retypes moved
+    to the retypes, and what was moved, as notes.
+
+    A name for a function the unit's base had already named, that spells the
+    same function with other parameter types (tools/retype.py's
+    same_identity), is a retype recorded as a name (`units.py record name`
+    after changing the types by hand): it becomes a retype from the base's
+    name, so the stack's declarations follow it. A name that repeats the
+    unit's retype of the function is dropped. A name for a function the base
+    hadn't named, or of another identity, stays a name, and name_conflicts
+    stops it if the stack names the function otherwise. `base_names` maps
+    `0x71...` Sword addresses to the base's names (None: the base isn't
+    known, so the stack's name is taken as the base's)."""
+    import retype
+
+    retypes = list(retypes)
+    by_sword = {f"0x{r.sword + BASE:x}": r for r in rows if r.sword is not None}
+    retyped = {t["addr"].lower(): t for t in retypes}
+    kept, notes = [], []
+    for n in names:
+        a = n["addr"].lower()
+        t = retyped.get(a)
+        if t is not None and t["name"] == n["name"]:
+            notes.append(f"{n['addr']}: the name {n['name']} repeats its retype: dropped")
+            continue
+        r = by_sword.get(a)
+        old = base_names.get(a, "") if base_names is not None else (r.name if r is not None else "")
+        if t is None and r is not None and r.name and r.name != n["name"] and old \
+                and retype.same_identity(old, n["name"]):
+            retypes.append({"addr": n["addr"], "name": n["name"], "old": old})
+            notes.append(f"{n['addr']}: the name {n['name']} retypes {old}: applied as a retype")
+            continue
+        kept.append(n)
+    return kept, retypes, notes
+
+
+def names_at(commit: str) -> dict[str, str] | None:
+    """data/functions.csv's names at a commit, by `0x71...` Sword address
+    (None if git can't show it)."""
+    import csv
+    import io
+
+    from common import _addr
+
+    r = subprocess.run(["git", "show", f"{commit}:{FUNCTIONS_CSV}"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        return None
+    text = r.stdout
+    out = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        a = _addr(r["Sword"])
+        if a is not None and r["Name"]:
+            out[f"0x{a + BASE:x}"] = r["Name"]
+    return out
+
+
 def retype_conflicts(retypes: list[dict], rows: list[Function]) -> list[str]:
     """The sidecar's retypes whose row has neither the name the worker
     retyped nor the new one (someone renamed it since)."""
@@ -227,14 +287,18 @@ def main(argv: list[str] | None = None) -> int:
     sidecar = json.loads(sidecar_path.read_text(encoding="utf-8")) if sidecar_path.exists() else {}
     unit = sidecar.get("unit") or args.branch.rsplit("/", 1)[-1]
 
-    conflicts = name_conflicts(sidecar.get("names", []), read_functions_csv())
-    conflicts += retype_conflicts(sidecar.get("retypes", []), read_functions_csv())
+    base = args.base or sidecar.get("base")
+    rows = read_functions_csv()
+    names, retypes, notes = split_names(sidecar.get("names", []), sidecar.get("retypes", []), rows,
+                                        names_at(base) if base else None)
+    for note in notes:
+        print(f"sidecar: {note}")
+    conflicts = name_conflicts(names, rows) + retype_conflicts(retypes, rows)
     if conflicts:
         raise SystemExit("names another unit gave first (make the unit's declarations follow them, or "
                          "rename together with their callers):\n  " + "\n  ".join(conflicts))
 
     # 2. the unit's commits
-    base = args.base or sidecar.get("base")
     if base:
         commits = git("rev-list", "--reverse", "--no-merges", f"{base}..{args.branch}").split()
     else:
@@ -260,18 +324,18 @@ def main(argv: list[str] | None = None) -> int:
     import units as U
 
     before = read_functions_csv()
-    if sidecar.get("names"):
+    if names:
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as tf:
-            tf.write(names_csv(sidecar["names"], before))
+            tf.write(names_csv(names, before))
         code, out = run([py, "tools/funcs.py", "name", "--from-file", tf.name])
         Path(tf.name).unlink()
         if code:
             raise SystemExit(f"funcs.py name failed:\n{out}\n(back: git reset --hard {orig})")
     retyped: list[str] = []
-    if sidecar.get("retypes"):
+    if retypes:
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as tf:
-            tf.write("Address,Name\n" + "".join(f"{t['addr']},{t['name']}\n" for t in sidecar["retypes"]))
-        code, out = run([py, "tools/retype.py", "--from-file", tf.name, "--apply", "--no-check"])
+            tf.write("Address,Name\n" + "".join(f"{t['addr']},{t['name']}\n" for t in retypes))
+        code, out = run([py, "tools/retype.py", "--from-file", tf.name, "--apply", "--no-check", "--no-record"])
         Path(tf.name).unlink()
         if code:
             raise SystemExit(f"retype.py failed:\n{out}\n(back: git reset --hard {orig})")
@@ -333,8 +397,8 @@ def main(argv: list[str] | None = None) -> int:
         subject = (f"data: unit {unit}: {len(summary.matched)} functions match"
                    + (f", {len(summary.nonmatching)} m/M" if summary.nonmatching else ""))
         body = [summary.text(), "", "Statuses from tools/check.py --update; names from the unit's sidecar."]
-        if sidecar.get("retypes"):
-            body += ["", f"Retyped {len(sidecar['retypes'])} callees (tools/retype.py), rewriting "
+        if retypes:
+            body += ["", f"Retyped {len(retypes)} callees (tools/retype.py), rewriting "
                      + ", ".join(p for p in retyped if p not in claimed) + "."]
         if claimed:
             body += ["", "Took the classes the unit claims out of " + ", ".join(claimed) + " (tools/claims.py)."]
