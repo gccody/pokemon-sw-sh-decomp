@@ -52,7 +52,7 @@ public:
 
     u32 field_90;
     bool field_94;
-    u8 _98[0x8];
+    u64 field_98;  // not set by the constructor
     Unk_239a418_Ref<Unk_239a418> field_a0;
     bool field_a8;
     u64 field_b0;
