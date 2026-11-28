@@ -76,8 +76,8 @@ static_assert(__builtin_offsetof(Unk_e36820_Manager, field_b0) == 0xb0, "field_b
 
 extern Unk_e36820_Manager* Unk_27d6158;
 
-// 0x7100d05ee0: the region's type. Its name says it takes a void*, which it never
-// reads: the original calls it with x0 left as it was.
+// 0x7100d05ee0: the region's type. It takes no parameter: the original calls it
+// with x0 left as it was.
 const Unk_239a418_Type* Unk_d05ee0();
 
 // A region of the field (its type getter is vtable 0x71023e7178's vf6): whether the
@@ -184,8 +184,7 @@ bool HaxeFieldFunc::IsPlayerSquat() {
     return Unk_d46b10(player) || Unk_d46b80(player);
 }
 
-// NON_MATCHING: matches once 0x7100d05ee0 is renamed _Z10Unk_d05ee0v (it takes no
-// parameter). The flag is a byte, not a bool: the original tests all of it.
+// The flag is a byte, not a bool: the original tests all of it.
 // 0x7100e36ac0
 bool HaxeFieldFunc::IsPlayerRegionIn(const char* name) {
     u64 hash = HashName(name);
