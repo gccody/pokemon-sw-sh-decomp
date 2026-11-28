@@ -86,12 +86,24 @@ inline void Unk_241b570_Add(Unk_241b640* self, u64 hash, Unk_23d4470_Callable&& 
     Unk_11631c0(self, key, std::move(callable));
 }
 
-// 0x7101161f80: an entry under each of two hashes.
+// 0x7101161f80: an entry under each of two hashes. One callable for both: the
+// original computes its storage's address once, for both entries (as
+// Unk_241e4c8's vf7, src/contents/pokecamp/source/Unk_119ea90.cpp).
+// NON_MATCHING: register allocation: the original keeps the storage's address
+// in x19 and `this` in x20, the other way round here (two separate calls
+// instead of the loop keep `sp` in a register and add 0x20 at each use).
 void Unk_241b570::vf7() {
-    Unk_241b570_Add(this, 0x7812cfa83cd0147f,
-                    Unk_241b570_Callable(Unk_241b570_Bound{this, &Unk_241b570::Unk_1162090}));
-    Unk_241b570_Add(this, 0xcb2087a9d0717484,
-                    Unk_241b570_Callable(Unk_241b570_Bound{this, &Unk_241b570::Unk_11620a0}));
+    struct Entry {
+        u64 hash;
+        Unk_1f2da68_Value (Unk_241b570::*function)(u64 arg);
+    };
+    const Entry entries[] = {
+        {0x7812cfa83cd0147f, &Unk_241b570::Unk_1162090},
+        {0xcb2087a9d0717484, &Unk_241b570::Unk_11620a0},
+    };
+    for (const Entry& entry : entries)
+        Unk_241b570_Add(this, entry.hash,
+                        Unk_241b570_Callable(Unk_241b570_Bound{this, entry.function}));
 }
 
 // 0x7101162090
