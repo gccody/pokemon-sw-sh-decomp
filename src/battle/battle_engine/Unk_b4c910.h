@@ -10,9 +10,11 @@
 //   (Unk_236d228) with the records, reached through a static pointer of its
 //   own while it lives.
 //
-// Also two more outer classes' constructors (Unk_23d0618 and Unk_23d0680,
-// 20 and 16 records: their other functions are in ub54690's range) and the
-// constructor of the inner class of another one (Unk_23cff68, 28 records).
+// Also two more pairs (Unk_23d0618 and Unk_23d0680, 20 and 16 records:
+// their outer constructors are in Unk_b4c910.cpp, the rest of the first
+// pair and most of the second's in Unk_b54690.cpp and Unk_b54ea0.cpp) and
+// the constructor of the inner class of another one (Unk_23cff68, 28
+// records).
 #include "battle/battle_engine/Unk_b50940.h"
 
 class Unk_23cfe98;
@@ -116,12 +118,22 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23cff68, m_entries, 0x8);
 PKMN_SIZE_ASSERT(Unk_23cff68, 0x388);
 
-// The inner classes of Unk_23d0618 and Unk_23d0680, as far as their outer
-// constructors need them (their constructors are 0x7100b54940 and
-// 0x7100b55370, in ub54690's range).
+// The inner classes of Unk_23d0618 and Unk_23d0680 (20 and 16 records).
+// Their destructors are out of line: the outer D2s call them.
+class Unk_23d0650;
+// 0x71027d86b8: the inner object, while it lives.
+extern Unk_23d0650* Unk_27d86b8;
+
 class Unk_23d0650 : public Unk_236d228 {
 public:
+    // 0x7100b54940 (Unk_b54690.cpp)
     Unk_23d0650();
+    // 0x7100b54ea0 (emitted in Unk_b54690.cpp, for the outer D2)
+    ~Unk_23d0650() {
+        Unk_27d86b8 = nullptr;
+        for (Unk_7be720_Entry& record : m_entries)
+            Unk_7be720_Release(record);
+    }
     u32 vf0() override;
     void* vf1(u64 index) override;
     void* vf2(u64 index) override;
@@ -132,9 +144,16 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23d0650, m_entries, 0x8);
 PKMN_SIZE_ASSERT(Unk_23d0650, 0x288);
 
+class Unk_23d06b8;
+// 0x71027d86c0: the inner object, while it lives.
+extern Unk_23d06b8* Unk_27d86c0;
+
 class Unk_23d06b8 : public Unk_236d228 {
 public:
+    // 0x7100b55370 (Unk_b54ea0.cpp)
     Unk_23d06b8();
+    // 0x7100b55890
+    ~Unk_23d06b8();
     u32 vf0() override;
     void* vf1(u64 index) override;
     void* vf2(u64 index) override;
@@ -154,6 +173,10 @@ public:
     virtual void vf3();
     virtual bool vf4();
 
+    // 0x7100b550c0 (Unk_b54ea0.cpp): takes a handle to each record's
+    // resource.
+    void Unk_b550c0();
+
     bool m_loaded;
     Unk_23d0650 m_inner;
     Unk_7c2da0 m_handles[20];
@@ -171,6 +194,31 @@ public:
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     virtual void vf3();
     virtual bool vf4();
+
+    // 0x7100b55a50: takes a handle to each record's resource.
+    void Unk_b55a50();
+
+    // vf3's body (0x7100b55670), inline here for the destructors
+    // (Unk_b54ea0.cpp), which inline vf3: vf3 itself is in ub55670's range.
+    void Unk_b55670_Body() {
+        if (!m_loaded)
+            return;
+        for (u64 i = 0; i < 16; i++) {
+            Unk_7be720_Entry& record = Unk_27d86c0->m_entries[i];
+            if (record.field_0) {
+                record.field_0->~Unk_239f910();
+                record.field_0 = nullptr;
+                record.field_8->vf3(record.field_10, record.field_18, 8);
+                record.field_10 = nullptr;
+                record.field_18 = 0;
+                record.field_8 = nullptr;
+            }
+            Unk_7c2da0 handle;
+            Unk_7c2da0_set(&handle);
+            m_handles[i] = handle;
+        }
+        m_loaded = false;
+    }
 
     bool m_loaded;
     Unk_23d06b8 m_inner;
