@@ -128,8 +128,8 @@ static_assert(sizeof(Unk_23d3130) == 0x5e0, "Unk_23d3130");
 PKMN_OFFSET_ASSERT(Unk_23d3130, field_5d0, 0x5d0);
 PKMN_OFFSET_ASSERT(Unk_23d3130, field_5d8, 0x5d8);
 
-// Its slots 10, 14, 16, 17 and 18 (0x7100ba64a0, 0x7100ba64d0, 0x7100ba66b0,
-// 0x7100ba6770, 0x7100ba6920) are its own too: not declared here yet.
+// Unk_23f4660 declares slots 10, 14 and 16 without their arguments: those
+// are free functions over it (Unk_ba5d90.cpp, Unk_ba6c40.cpp).
 // claims Unk_23d3008
 class Unk_23d3008 : public Unk_23d3130 {
 public:
@@ -140,12 +140,27 @@ public:
 
     ~Unk_23d3008() override;
     const Unk_239a418_Type* vf_type() override;
+    void vf17() override;
+
+    void Unk_ba5d90(const Unk_23d3008_Callable& second,
+                    const Unk_23d3008_Callable& third,
+                    const Unk_23d3008_Callable& first);
+    void Unk_ba60d0(const Unk_23d3008_Callable& first);
+    void Unk_ba61a0(const Unk_23d3008_Callable& second, const Unk_23d3008_Callable& first);
 
     Unk_23d3008_Callable field_5e0;
     Unk_23d3008_Callable field_660;
     Unk_23d3008_Callable field_6e0;
+    // Counts frames down to running +0x6e0 (slot 16); starts at 90.
+    s32 field_760;
 };
-static_assert(sizeof(Unk_23d3008) == 0x760, "Unk_23d3008");
+static_assert(sizeof(Unk_23d3008) == 0x770, "Unk_23d3008");
 PKMN_OFFSET_ASSERT(Unk_23d3008, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_23d3008, field_660, 0x660);
 PKMN_OFFSET_ASSERT(Unk_23d3008, field_6e0, 0x6e0);
+PKMN_OFFSET_ASSERT(Unk_23d3008, field_760, 0x760);
+
+// Its slots 10, 14 and 16.
+void Unk_ba64a0(Unk_23d3008* self, u64 arg, u64 key);
+void Unk_ba64d0(Unk_23d3008* self, Unk_23f4660_Name* layout, Unk_23f4660_Name* uikit);
+bool Unk_ba66b0(Unk_23d3008* self, const void* input);
