@@ -1,21 +1,23 @@
 // Scope: common
 //
-// The end of the colour globals' TU (src/unsorted/Unk_ee3500.cpp): a
-// callback that writes a target's block of data into its mapped buffer and
-// has Unk_24ba320's delegate fill it in, and the weak handle the delegate
-// reads the colour from (Unk_27e0c60), with its static initialiser.
+// The end of the colour globals' TU (src/unsorted/Unk_ee3500.cpp): the
+// call of the delegate that fills a block of data with the colours, a
+// callback that writes a target's block into its mapped buffer and has
+// Unk_24ba320's delegate fill it in, and the weak handle the first colour is
+// read from (Unk_27e0c60), with its static initialiser.
 // Placeholder names: rename once the classes are known.
-#include <types.h>
+#include "unsorted/Unk_ee3500.h"
 
-#include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_Lock.h"
 #include "nx_middleware/gfx/gfx.h"
 
-// The handle of the object the colour comes from, while it lives.
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_27e0c60;
 
 // The block of data a target writes into its buffer.
 struct Unk_ee3f80_Data {
-    u64 field_0[6];
+    f32 field_0[4];
+    f32 field_10[4];
+    f32 field_20[4];
 };
 static_assert(sizeof(Unk_ee3f80_Data) == 0x30, "Unk_ee3f80_Data");
 
@@ -94,4 +96,55 @@ bool Unk_ee3f80(Unk_ee3f80_Self* self) {
     Unk_1787c10(reinterpret_cast<unsigned long>(&buffer->field_0));
     Unk_17c02e0(self);
     return true;
+}
+
+// The type the handle is locked as (as in src/unsorted/locks/Unk_ee3d90.cpp,
+// whose instance of the lock 0x7100ee3d90 is): its colour at +0x80.
+class Unk_239ebc8 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    u8 _60[0x80 - 0x60];
+    float32x4_t field_80;
+};
+PKMN_OFFSET_ASSERT(Unk_239ebc8, field_80, 0x80);
+extern template Unk_239a418_Ref<Unk_239ebc8> Unk_Lock<Unk_239ebc8>(Unk_239a418_Handle*);
+
+// The locked object's colour.
+inline float32x4_t Unk_ee3ca0_LockedColor() {
+    Unk_239a418_Ref<Unk_239ebc8> object = Unk_27e0c60.m_ptr != nullptr
+                                              ? Unk_Lock<Unk_239ebc8>(Unk_27e0c60.m_ptr)
+                                              : Unk_239a418_Ref<Unk_239ebc8>();
+    return object.m_ptr->field_80;
+}
+
+// A colour's x, y and z, with a w of 0.
+inline void Unk_ee3ca0_SetXYZ(f32* out, const float32x4_t& color) {
+    out[0] = color[0];
+    out[1] = color[1];
+    out[2] = color[2];
+    out[3] = 0.0f;
+}
+
+// A colour.
+inline void Unk_ee3ca0_Set(f32* out, float32x4_t color) {
+    for (int i = 0; i < 4; ++i)
+        out[i] = color[i];
+}
+
+// 0x7100ee3ca0: the call of the delegate Unk_ee3920 sets (not decompiled):
+// the locked object's colour (the first global's while there is none),
+// without its w, then the two other colours.
+void Unk_ee3ca0(void* callable, Unk_ee3f80_Data** args) {
+    Unk_ee3f80_Data* data = *args;
+    Unk_239a418_Handle* handle = Unk_27e0c60.m_ptr;
+    if (handle != nullptr && handle->field_54.load() != 0)
+        Unk_ee3ca0_SetXYZ(data->field_0, Unk_ee3ca0_LockedColor());
+    else
+        Unk_ee3ca0_SetXYZ(data->field_0, Unk_27e0c70.value);
+    Unk_ee3ca0_Set(data->field_10, Unk_27e0c80.value);
+    Unk_ee3ca0_Set(data->field_20, Unk_27e0c90.value);
 }
