@@ -74,13 +74,9 @@ u8* Unk_23f5d00::vf5() {
 
 namespace {
 
-// The file vf5 names, as `self`'s holder loads it.
-inline Unk_239a418_Ref<Unk_239a418> Unk_LoadFile(Unk_23f5d00* self,
-                                                 u32 arg1,
-                                                 void* heap,
-                                                 void* arg5) {
-    const Unk_11069b0_String& name = *reinterpret_cast<const Unk_11069b0_String*>(self->vf5());
-    return Unk_5dd790(Unk_24ba738, arg1, Unk_8c2c10(name), 0, heap, arg5);
+// The file name vf5 gives.
+inline const Unk_11069b0_String& Unk_FileName(Unk_23f5d00* self) {
+    return *reinterpret_cast<const Unk_11069b0_String*>(self->vf5());
 }
 
 // Locks the weak reference (field_170: the header has it as a reference to
@@ -111,10 +107,16 @@ inline bool Unk_HasOwnFile(Unk_23f5d00* self) {
 }  // namespace
 
 // 0x7100ead3a0
+// NON_MATCHING: register allocation. The original keeps the loaded object in
+// x21 and its +0x48 interface pointer in x20, and drops the copy's reference
+// through [x20]; this swaps them and loads the vtable through [object, #0x48]
+// (as Unk_ea92e0_load, src/unsorted/Unk_ea92e0.cpp). Without the Unk_5e26a0
+// call the same code matches (Unk_ead4e0, below).
 void Unk_ead3a0(Unk_23f5d00* self, void* heap, void* arg) {
+    Unk_23f4660_Name name = Unk_8c2c10(Unk_FileName(self));
     Unk_236d618& holder = self->field_60;
-    holder.field_8 = Unk_LoadFile(self, 0, heap, arg);
-    Unk_239a418_Ref<Unk_239a418> data(holder.field_8);
+    holder.field_8 = Unk_5dd790(Unk_24ba738, 0, name, 0, heap, arg);
+    Unk_239a418_Ref2<Unk_239a418> data(holder.field_8);
     if (data.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)
             Unk_5e2930(data.m_ptr, &holder, true);
@@ -124,9 +126,10 @@ void Unk_ead3a0(Unk_23f5d00* self, void* heap, void* arg) {
 
 // 0x7100ead4e0
 void Unk_ead4e0(Unk_23f5d00* self, void* heap, void* arg) {
+    Unk_23f4660_Name name = Unk_8c2c10(Unk_FileName(self));
     Unk_236d618& holder = self->field_60;
-    holder.field_8 = Unk_LoadFile(self, 1, heap, arg);
-    Unk_239a418_Ref<Unk_239a418> data(holder.field_8);
+    holder.field_8 = Unk_5dd790(Unk_24ba738, 1, name, 0, heap, arg);
+    Unk_239a418_Ref2<Unk_239a418> data(holder.field_8);
     if (data.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)
             Unk_5e2930(data.m_ptr, &holder, true);
