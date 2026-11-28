@@ -18,9 +18,9 @@ void Unk_7e8c70(Unk_7e8a20* self,
                 u32 arg2,
                 u32 arg3,
                 u32 arg4,
-                u32 arg5,
+                u8 arg5,
                 void* arg6,
-                u32 arg7) {
+                u8 arg7) {
     Unk_7eadb0(const_cast<Unk_7eaf40*>(Unk_7fe240_getField88(self->field_8)), arg1, arg2, arg3,
                arg4, arg5, arg6, arg7, self->field_78);
 }
