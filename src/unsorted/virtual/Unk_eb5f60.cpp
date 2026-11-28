@@ -6,7 +6,6 @@
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_ec3210(void* self);
-void Unk_ec65c0(void* self);
 void Unk_ec71b0(void* self);
 
 class Unk_23f5fa8 {
@@ -196,40 +195,8 @@ public:
     virtual void vf16();
 };
 
-// 0x7100ec6410
-void Unk_23f6de0::vf6() {
-    Unk_ec65c0(this);
-}
-
 // 0x7100ec6340
 void Unk_23f6de0::vf10() {}
-
-class Unk_23f6e78 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100ec64e0
-void Unk_23f6e78::vf5() {
-    Unk_ec65c0(this);
-}
-
-class Unk_23f6eb8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100ec64f0
-void Unk_23f6eb8::vf0() {
-    Unk_ec65c0(this);
-}
 
 class Unk_23f6ee8 {
 public:
