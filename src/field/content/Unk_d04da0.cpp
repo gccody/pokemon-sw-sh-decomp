@@ -143,6 +143,11 @@ bool Unk_135a1a0(Unk_239a418* object, u64 value);
 // Its vtable, D0 (0x7100d052e0) and thunks (0x7100d05390/0x7100d05430 for
 // +0x48, 0x7100d054f0/0x7100d05590 for +0x50) are emitted with its key
 // function, vf19.
+// NON_MATCHING: the +0x50 thunks (0x7100d054f0, 0x7100d05590) keep the
+// incoming pointer in a register of its own and address the members from it
+// (+0x400 for field_450), where the original addresses them from the adjusted
+// one (+0x450); the +0x48 thunks match. An out-of-line destructor compiles the
+// same.
 class Unk_d04da0_Object : public Unk_23dd0b8 {
 public:
     Unk_d04da0_Object(Unk_239a418_Allocator* allocator,
