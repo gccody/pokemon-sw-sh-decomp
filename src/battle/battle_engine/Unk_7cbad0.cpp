@@ -6,67 +6,10 @@
 // Placeholder names: rename once the class is known.
 #include <types.h>
 
-// The battle's setup (Unk_7c2d80.cpp has more of it).
-struct Unk_7c2d80_Setup {
-    u32 field_0;
-    u8 _4[0x3a5 - 0x4];
-    u8 field_3a5;
-    u8 _3a6;
-    u8 field_3a7;
-    u8 _3a8[0xa60 - 0x3a8];
-    u32 field_a60;
-    u8 _a64[0xa68 - 0xa64];
-    f32 field_a68;
-    u8 _a6c[0xa70 - 0xa6c];
-    u8 field_a70;
-    u8 _a71[0xad4 - 0xa71];
-    u32 field_ad4;
-    u8 _ad8[0xada - 0xad8];
-    u8 field_ada;
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_3a5, 0x3a5);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_a60, 0xa60);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_a68, 0xa68);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_ad4, 0xad4);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_ada, 0xada);
+#include "battle/battle_engine/Unk_7c2d80.h"
 
-// What the main module holds for each client at +0x198 (0x71007d3a10's).
-struct Unk_7d3a10_Client;
-bool Unk_7d3a10(const Unk_7d3a10_Client* self);
-
-struct Unk_7fe1d0;
-
-struct Unk_7c2d80_Main {
-    u8 _0[0x88];
-    Unk_7c2d80_Setup* field_88;
-    u8 _90[0x150 - 0x90];
-    u32 field_150;
-    u32 field_154;
-    u32 field_158;
-    u32 field_15c;
-    u8 _160[0x164 - 0x160];
-    u16 field_164;
-    u8 _166[0x16c - 0x166];
-    u32 field_16c;
-    u32 field_170;
-    u8 field_174;
-    u8 _175[0x183 - 0x175];
-    u8 field_183;
-    u8 _184[0x198 - 0x184];
-    const Unk_7d3a10_Client* field_198[4];
-    u8 _1b8[0x5c0 - 0x1b8];
-    u8 field_5c0[2];
-    u8 _5c2[0x5f0 - 0x5c2];
-    const Unk_7fe1d0* field_5f0;
-    u8 _5f8[0x610 - 0x5f8];
-    const Unk_7fe1d0* field_610;
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_164, 0x164);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_183, 0x183);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_198, 0x198);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_5c0, 0x5c0);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_610, 0x610);
+// Reads a client's object (+0x198 of the main module).
+bool Unk_7d3a10(const Unk_7d0c10* self);
 
 // A battle Pokemon (Unk_7ee6b0.h has more of it).
 struct Unk_7ee6b0 {
