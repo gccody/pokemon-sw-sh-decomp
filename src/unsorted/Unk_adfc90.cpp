@@ -3,6 +3,10 @@
 // Members of Unk_23ca2e0 (src/unsorted/Unk_adfc90.h): its slot 17 and what
 // shows its matchmaking icon. Placeholder names: rename once the classes are
 // known.
+//
+// Its setup, 0x7100adfc90, isn't written yet: it binds Unk_23c9470's member
+// 0x7100ad0aa0 into its first slot's callable (a pointer to member, which
+// src/unsorted/Unk_23c9470.h doesn't declare).
 #include "unsorted/Unk_adfc90.h"
 
 struct Unk_ace0c0;
