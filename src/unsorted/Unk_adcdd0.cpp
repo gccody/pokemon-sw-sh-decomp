@@ -53,7 +53,7 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23ca1a8_5f8, field_2e8, 0x2e8);
 
 // claims Unk_23ca1a8
-class alignas(16) Unk_23ca1a8 : public Unk_23f5fa8 {
+class Unk_23ca1a8 : public Unk_23f5fa8 {
 public:
     // Its type, whose parent is Unk_23f4660's. Too big to be inlined into
     // vf_type: its copy is 0x7100add5d0.
@@ -82,7 +82,7 @@ public:
     u32 field_604;
     u32 field_608;
     Unk_2444f50* field_610;
-};
+} __attribute__((aligned(16)));  // as its creator allocates it (the +0x48 thunks depend on it)
 static_assert(sizeof(Unk_23ca1a8) == 0x620, "Unk_23ca1a8");
 PKMN_OFFSET_ASSERT(Unk_23ca1a8, field_5e8, 0x5e8);
 PKMN_OFFSET_ASSERT(Unk_23ca1a8, field_5f0, 0x5f0);
