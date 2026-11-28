@@ -109,6 +109,7 @@ PKMN_SIZE_ASSERT(Unk_23e15a8, 0x40);
 
 // The base, 0x80 bytes. Its destructors (D2 0x7100ccb410; D0 0x7100ccb490, a
 // trap: the class is abstract) and vf14 (0x7100ccb4a0) are inline.
+// claims Unk_23e14a8
 class Unk_23e14a8 {
 public:
     virtual ~Unk_23e14a8() {}
