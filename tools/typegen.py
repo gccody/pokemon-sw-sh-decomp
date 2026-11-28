@@ -941,6 +941,9 @@ def load(game: str = "sword") -> Types:
     rows = {f.sword: f for f in read_functions_csv() if f.sword is not None}
     t = Types(m, rows, read_data_names())
     t.hand = handwritten_addresses()
+    # The destructors and thunks tools/stepgen.py writes (src/unsorted/steps): its, as a hand-written file's.
+    import stepgen
+    t.hand |= stepgen.written_addresses()
     return t
 
 

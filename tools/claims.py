@@ -47,8 +47,9 @@ Then:
 - the generators that read claims leave the class to its file from then
   on: `vtables.py write` doesn't declare it or write its own slots,
   `typegen.py write` treats it as taken (as when a hand-written source
-  defines its vf_type), and `leafgen.py members` and `piagen.py write` don't
-  write an RTTI-named class claimed by its qualified name. The others
+  defines its vf_type), `leafgen.py members` and `piagen.py write` don't
+  write an RTTI-named class claimed by its qualified name, and `stepgen.py
+  write` doesn't write it. The others
   (viewgen, creategen, familygen, ...) don't read claims yet: `list` shows a claimed class any generated file
   still has, and lint fails on it.
 

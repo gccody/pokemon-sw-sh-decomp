@@ -3003,6 +3003,9 @@ def cmd_write(m: Model, args) -> None:
     # by hand, under the name write gave it, keeps it. (A member defined in its
     # class is inline: the copy written here is the one that matches.)
     typed |= typegen.handwritten_addresses(every=True)
+    # The steps and objects tools/stepgen.py writes (src/unsorted/steps) are its.
+    import stepgen
+    typed |= stepgen.written_addresses()
 
     def kept(f: int) -> bool:
         return written(f) and f not in handwritten and f not in typed \
