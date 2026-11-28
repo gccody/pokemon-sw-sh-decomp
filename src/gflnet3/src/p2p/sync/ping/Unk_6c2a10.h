@@ -167,9 +167,11 @@ public:
     void Unk_6c3a00(const Unk_239a418_Ref<Unk_239a418>& ref);
     void Unk_6c3a70(const Unk_239a418_Ref<Unk_239a418>& ref);
 
-    u8 _2e8[0x2fa - 0x2e8];
-    std::atomic<bool> field_2fa;  // done
-    u8 _2fb[0x580 - 0x2fb];
+    // What the thread runs: slot 8 of its vtable (0x71006c3ae0), pure in
+    // its base's.
+    void vf8() override;
+
+    u8 _300[0x580 - 0x300];
 };
 PKMN_OFFSET_ASSERT(Unk_23a3e08, field_2fa, 0x2fa);
 PKMN_SIZE_ASSERT(Unk_23a3e08, 0x580);
