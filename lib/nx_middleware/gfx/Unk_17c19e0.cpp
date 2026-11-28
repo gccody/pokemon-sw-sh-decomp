@@ -63,6 +63,9 @@ static inline f32 Unk_17c1a10_Length(float32x4_t v) {
 }
 
 // 0x71017c1a10
+// NON_MATCHING: scheduling and registers: the original loads field_120 (and
+// multiplies it) before the field_c0 store, and puts each 1.0f in the register
+// below the one used here. Same instructions otherwise.
 void Unk_17c1a10(Unk_17c1a10_T* self, const Unk_17c1a10_Matrix* matrix) {
     self->field_60 = *matrix;
     f32 x = Unk_17c1a10_Length(matrix->row[0]);
