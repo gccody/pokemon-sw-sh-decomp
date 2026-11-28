@@ -33,16 +33,14 @@ PKMN_OFFSET_ASSERT(Unk_e7eb10_Object, field_60, 0x60);
 Unk_239a418_Ref<Unk_e7eb10_Object> Unk_e7eb10(u64 owner, u32 id);
 
 // 0x71012adc20
-// NON_MATCHING: where the parts have no object, the original stores xzr, this
-// the register that holds the zero it loaded. The reference's pointer is read
-// straight into the store here, and clang turns that load into an integer one,
-// so the null isn't propagated; a raw-pointer accessor on the reference
-// (gflib3/Unk_239a418.h has none) stores xzr.
+// Where the parts have no object, it stores xzr: the pointer is read through
+// Get(), which keeps it a pointer (read as m_ptr, clang turns the load into
+// an integer one and stores the register holding the zero it loaded).
 void Unk_242be70::Unk_12adc20() {
     {
         Unk_239a418_Ref2<Unk_242be70_Parts> parts = Body()->field_1b0;
         Unk_239a418_Ref2<Unk_239a418> object = parts.m_ptr->field_2e0;
-        field_5d0 = object.m_ptr;
+        field_5d0 = object.Get();
     }
     vf18();
 }
