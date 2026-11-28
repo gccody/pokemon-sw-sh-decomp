@@ -5,7 +5,7 @@
 // also listens (the interface at +0x38, vtable 0x71024162a8) for how its
 // request went. Its update (vf2) signs up with the network manager, asks it
 // with the object's value at +0x60 and its data at +0x70, and tells its
-// target how that went. The simple getters are in
+// target how that went. The base's simple getters are in
 // src/unsorted/virtual/Unk_10e4810.cpp. Placeholder types: rename and move
 // once the classes are known.
 #include <types.h>
@@ -134,16 +134,17 @@ PKMN_OFFSET_ASSERT(Unk_2416318, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_2416318, field_30, 0x30);
 static_assert(sizeof(Unk_2416318) == 0x38, "Unk_2416318");
 
+// claims Unk_2416218
 class Unk_2416218 final : public Unk_2416318, public Unk_10e45f0_Listener {
 public:
     bool vf2() override;
-    // 0x71010e4830 (src/unsorted/virtual/Unk_10e4810.cpp)
+    // 0x71010e4830 (src/unsorted/net_request/Unk_10e4810.cpp)
     u32 vf3() override;
     Unk_10e45f0_Callable* vf11() override {
         Unk_10e45f0_Callable* target = Unk_2416318::vf11();
         return target != nullptr ? target : &field_30;
     }
-    // 0x71010e4840 (src/unsorted/virtual/Unk_10e4810.cpp)
+    // 0x71010e4840 (src/unsorted/net_request/Unk_10e4810.cpp)
     void vf12(u32 code) override;
     void vf13(const Unk_15bbd10_arg1& value, u32 code) override;
 
