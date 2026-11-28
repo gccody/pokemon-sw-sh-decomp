@@ -5,25 +5,7 @@
 // Placeholder names: rename once the class is known.
 #include <types.h>
 
-#include "gflib3/Unk_239a418.h"
-#include "unsorted/families/Unk_13471e0.h"
-
-// The base (vtable 0x7102431858), as in src/unsorted/Unk_136af10.h. Its
-// destructor is inline: Unk_2432608's destructors store the vtables of
-// Unk_239a418 themselves.
-class Unk_2431de8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    ~Unk_2431de8() override {}
-    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-};
+#include "unsorted/Unk_2431de8.h"
 
 // An entry's key: a class of its own (its setter copies it whole, not a u64).
 // The block's constructor (0x710136bf90) zeroes every key and nothing else;
