@@ -111,7 +111,7 @@ u8 Unk_786b30_get(const Unk_786b30* self) {
 }
 
 extern u64 Unk_27cecf0;
-void Unk_785d40(u64, u32);
+void Unk_785d40(u64, u16);
 
 // 0x7100786b40
 void Unk_786b40_call(u32 self) {
@@ -159,7 +159,7 @@ bool Unk_786bf0_check(const Unk_786bf0* self, u8 value) {
 }
 
 extern u64 Unk_27cecf0;
-void Unk_785ee0(u64, u32);
+void Unk_785ee0(u64, u16);
 
 // 0x7100786c10
 void Unk_786c10_call(u32 self) {

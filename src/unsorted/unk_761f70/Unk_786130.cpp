@@ -59,6 +59,32 @@ static_assert(sizeof(Unk_23a7ca0) == 0x170, "Unk_23a7ca0");
 static_assert(__builtin_offsetof(Unk_23a7ca0, field_50) == 0x50, "Unk_23a7ca0::field_50");
 static_assert(__builtin_offsetof(Unk_23a7ca0, field_160) == 0x160, "Unk_23a7ca0::field_160");
 
+// A view of the entry of an id (0x71007863b0 makes it, 0x7100786410 is its
+// destructor, which does nothing): the entry Unk_785ce0 finds and the id.
+struct Unk_7863b0_Accessor {
+    const Unk_23a7ca0_Entry* field_0;
+    u32 field_8;
+};
+static_assert(sizeof(Unk_7863b0_Accessor) == 0x10, "Unk_7863b0_Accessor");
+static_assert(__builtin_offsetof(Unk_7863b0_Accessor, field_8) == 0x8,
+              "Unk_7863b0_Accessor::field_8");
+
+void Unk_7863b0(Unk_7863b0_Accessor* self, u32 id);
+void Unk_786410(Unk_7863b0_Accessor* self);
+// One of 26 fields of the entry (or the id), by number.
+u32 Unk_786420(const Unk_7863b0_Accessor* self, u32 field);
+
+// Queries of an accessor, each named over a self type of its own
+// (src/unsorted/leaf/Unk_782c90.cpp, src/unsorted/unk_761f70/Unk_786ad0.cpp).
+struct Unk_786b30;
+struct Unk_786bd0;
+struct Unk_786bf0;
+struct Unk_786ca0;
+u8 Unk_786b30_get(const Unk_786b30* self);
+bool Unk_786bd0_check(const Unk_786bd0* self);
+bool Unk_786bf0_check(const Unk_786bf0* self, u8 value);
+s32 Unk_786ca0_get(const Unk_786ca0* self);
+
 namespace {
 
 const Unk_23a7ca0_Data* GetData(u64 self) {
@@ -149,6 +175,83 @@ u16 Unk_7860a0(u64 self, u16 index) {
     if (index >= 16)
         nn::diag::detail::AbortImpl("", "", "", 0);
     return GetData(self)->field_20[index];
+}
+
+// 0x7100785c80
+// NON_MATCHING: the call to 0x7100786410, named without its parameter
+// (_Z10Unk_786410v); otherwise identical.
+u32 Unk_785c80(u64 self, u16 id, u32 field) {
+    u32 value = 0;
+    if (id != 0) {
+        Unk_7863b0_Accessor accessor;
+        Unk_7863b0(&accessor, id);
+        value = Unk_786420(&accessor, field);
+        Unk_786410(&accessor);
+    }
+    return value;
+}
+
+// 0x7100785d40
+// NON_MATCHING: the call to 0x7100786410, named without its parameter
+// (_Z10Unk_786410v); otherwise identical.
+u32 Unk_785d40(u64 self, u16 id) {
+    Unk_7863b0_Accessor accessor;
+    Unk_7863b0(&accessor, id);
+    u32 value;
+    if (Unk_786bf0_check(reinterpret_cast<const Unk_786bf0*>(&accessor), 1))
+        value = Unk_786b30_get(reinterpret_cast<const Unk_786b30*>(&accessor)) + 1;
+    else
+        value = 0;
+    Unk_786410(&accessor);
+    return value;
+}
+
+// 0x7100785ee0
+// NON_MATCHING: the call to 0x7100786410, named without its parameter
+// (_Z10Unk_786410v); otherwise identical.
+u16 Unk_785ee0(u64 self, u16 id) {
+    Unk_7863b0_Accessor accessor;
+    Unk_7863b0(&accessor, id);
+    u16 value;
+    if (Unk_786bd0_check(reinterpret_cast<const Unk_786bd0*>(&accessor)))
+        value = GetPairs(GetData(self))[static_cast<u8>(Unk_786420(&accessor, 23))].field_2;
+    else
+        value = 0;
+    Unk_786410(&accessor);
+    return value;
+}
+
+// 0x7100785f60
+// NON_MATCHING: the call to 0x7100786410, named without its parameter
+// (_Z10Unk_786410v); otherwise identical.
+s32 Unk_785f60(u64 self, u16 id) {
+    Unk_7863b0_Accessor accessor;
+    Unk_7863b0(&accessor, id);
+    s32 value = Unk_786ca0_get(reinterpret_cast<const Unk_786ca0*>(&accessor));
+    Unk_786410(&accessor);
+    return value;
+}
+
+// 0x7100786050
+// NON_MATCHING: the call to 0x7100786410, named without its parameter
+// (_Z10Unk_786410v); otherwise identical.
+u32 Unk_786050(u64 self, u16 id) {
+    Unk_7863b0_Accessor accessor;
+    Unk_7863b0(&accessor, id);
+    u32 value = Unk_786420(&accessor, 4);
+    Unk_786410(&accessor);
+    return value;
+}
+
+// 0x71007860e0
+// NON_MATCHING: the call to 0x7100786410, named without its parameter
+// (_Z10Unk_786410v); otherwise identical.
+bool Unk_7860e0(u64 self, u16 id, u8 value) {
+    Unk_7863b0_Accessor accessor;
+    Unk_7863b0(&accessor, id);
+    bool result = Unk_786bf0_check(reinterpret_cast<const Unk_786bf0*>(&accessor), value);
+    Unk_786410(&accessor);
+    return result;
 }
 
 // 0x7100786130, its D0
