@@ -207,21 +207,25 @@ static T* Unk_17b8310_Add(Unk_179cc10_List* list, const char* name, bool owned) 
     return info;
 }
 
+// NON_MATCHING: the name copy's trailing strlen loop: the original keeps it guarded (rotated), clang here makes it one post-increment loop
 // 0x71017b8310
 nn::ui2d::ResourceTextureInfo* Unk_17b8310(Unk_179cc10_List* list, const char* name) {
     return Unk_17b8310_Add<nn::ui2d::ResourceTextureInfo>(list, name, true);
 }
 
+// NON_MATCHING: the name copy's trailing strlen loop: the original keeps it guarded (rotated), clang here makes it one post-increment loop
 // 0x71017b8420
 Unk_24430f0* Unk_17b8420(Unk_179cc10_List* list, const char* name, bool owned) {
     return Unk_17b8310_Add<Unk_24430f0>(list, name, owned);
 }
 
+// NON_MATCHING: the name copy's trailing strlen loop: the original keeps it guarded (rotated), clang here makes it one post-increment loop
 // 0x71017b8540
 nn::ui2d::RenderTargetTextureInfo* Unk_17b8540(Unk_179cc10_List* list, const char* name, bool owned) {
     return Unk_17b8310_Add<nn::ui2d::RenderTargetTextureInfo>(list, name, owned);
 }
 
+// NON_MATCHING: the original keeps the erase's end() check after the match; clang folds it here, as the loop condition implies it
 // 0x71017b8680
 void Unk_17b8680(Unk_179cc10_List* list, Unk_17b8310_TextureInfo* info) {
     for (Unk_179cc10_ListNode* node = list->begin(); list->end() != node; node = node->next) {
@@ -234,6 +238,7 @@ void Unk_17b8680(Unk_179cc10_List* list, Unk_17b8310_TextureInfo* info) {
     }
 }
 
+// NON_MATCHING: where &info->field_8 is computed: the original adds it in the call's block (into the vptr load), clang here in the check's
 // 0x71017b86d0: calls `callback` for the owned infos without a slot.
 void Unk_17b86d0(Unk_179cc10_List* list, Unk_17b8310_Callback callback, void* userData) {
     for (Unk_179cc10_ListNode* node = list->begin(); list->end() != node; node = node->next) {
@@ -245,6 +250,7 @@ void Unk_17b86d0(Unk_179cc10_List* list, Unk_17b8310_Callback callback, void* us
     }
 }
 
+// NON_MATCHING: where &info->field_8 is computed: the original adds it in the call's block (into the vptr load), clang here in the check's
 // 0x71017b8770: calls `callback` for the owned infos with a slot, and clears
 // their slots.
 void Unk_17b8770(Unk_179cc10_List* list, Unk_17b8310_Callback callback, void* userData) {
