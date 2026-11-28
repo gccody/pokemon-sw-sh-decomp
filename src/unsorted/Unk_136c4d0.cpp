@@ -15,6 +15,28 @@ extern const u32 Unk_1f340d0[] __attribute__((visibility("hidden")));
 
 static const u64 kMagic = 0x0cf9069c673b98d1;
 
+// The global whose +0x90 object 0x7100e913f0 takes (as in src/unsorted/Unk_ccac00.cpp).
+struct Unk_24ba5a8_Type {
+    u8 _0[0x90];
+    Unk_239a418_Ref2<Unk_239a418> field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_90, 0x90);
+
+extern Unk_24ba5a8_Type* Unk_24ba5a8;
+
+// 0x7100e913f0
+void Unk_e913f0(Unk_239a418* object);
+
+// 0x710136c410
+void Unk_2432608::vf7() {
+    Unk_136c150();
+    {
+        Unk_239a418_Ref2<Unk_239a418> object = Unk_24ba5a8->field_90;
+        Unk_e913f0(object.m_ptr);
+    }
+    Unk_2432608::vf9();
+}
+
 // 0x710136c610
 // NON_MATCHING: the original tests the result's flag as a byte (tst #0xff),
 // as if Unk_1346860_Result::field_0 were a u8, not the header's bool.
