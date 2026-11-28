@@ -10,7 +10,6 @@
 void Unk_b426b0(void* self);
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_7c2db0(void*, u32);
 void Unk_b3b9f0(void*, u32, u64);
 
 // Lifted through their own placeholder structs (cast_member).
@@ -1481,82 +1480,6 @@ void* Unk_23d06b8::vf2(u64 index) {
 // 0x7100b55870
 void Unk_23d06b8::vf3(u64 index) {
     if (Unk_23d06b8_Obj* obj = m_entries[index].field_8)
-        obj->vf16(m_entries[index].field_10);
-}
-
-class Unk_23d06e8 {
-public:
-    virtual ~Unk_23d06e8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    u8 _8[0x30];
-    u8 field_38;
-};
-PKMN_OFFSET_ASSERT(Unk_23d06e8, field_38, 0x38);
-
-// 0x7100b55fa0
-void Unk_23d06e8::vf4() {
-    Unk_7c2db0(&field_38, 0);
-}
-
-class Unk_23d0720_Obj {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16(u64 value);
-};
-
-struct Unk_23d0720_Entry {
-    void* field_0;
-    Unk_23d0720_Obj* field_8;
-    u64 field_10;
-    u8 _18[0x8];
-};
-PKMN_SIZE_ASSERT(Unk_23d0720_Entry, 0x20);
-
-class Unk_23d0720 {
-public:
-    virtual u32 vf0();
-    virtual void* vf1(u64 index);
-    virtual void* vf2(u64 index);
-    virtual void vf3(u64 index);
-    Unk_23d0720_Entry m_entries[1];
-};
-PKMN_OFFSET_ASSERT(Unk_23d0720, m_entries, 0x8);
-
-// 0x7100b55fb0
-u32 Unk_23d0720::vf0() {
-    return 1;
-}
-
-// 0x7100b55fc0
-void* Unk_23d0720::vf1(u64 index) {
-    return m_entries[index].field_0;
-}
-
-// 0x7100b55fd0
-void* Unk_23d0720::vf2(u64 index) {
-    return m_entries[index].field_8;
-}
-
-// 0x7100b55fe0
-void Unk_23d0720::vf3(u64 index) {
-    if (Unk_23d0720_Obj* obj = m_entries[index].field_8)
         obj->vf16(m_entries[index].field_10);
 }
 
