@@ -30,6 +30,12 @@ public:
     MemAllocator(const MemAllocator<U>&) {}
     T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
     void deallocate(T* p, size_t) { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    // A construct() of its own: libc++'s vector then moves its elements one
+    // by one when it grows (as the executable's do), not with memcpy.
+    template <class U, class... Args>
+    void construct(U* p, Args&&... args) {
+        ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
+    }
     template <class U>
     bool operator==(const MemAllocator<U>&) const {
         return true;
@@ -72,7 +78,8 @@ struct Unk_10e3b00_Item {
 };
 static_assert(sizeof(Unk_10e3b00_Item) == 0x28, "Unk_10e3b00_Item");
 
-// The interface at +0x38: what it hears (slots 11 and 12).
+// The interface at +0x38: what it hears (slots 11 and 12, named after the
+// step's slots that override them, 12 and 13).
 class Unk_10e3b00_Listener {
 public:
     // The other slots are named apart from the step's (none of them is
@@ -88,8 +95,8 @@ public:
     virtual void Unk_vf8();
     virtual void Unk_vf9();
     virtual void Unk_vf10();
-    virtual void vf11(const std::vector<Unk_10e3b00_Item>& items);
-    virtual void vf12(const Unk_15bbd10_arg1& value, u32 code);
+    virtual void vf12(const std::vector<Unk_10e3b00_Item>& items);
+    virtual void vf13(const Unk_15bbd10_arg1& value, u32 code);
     virtual void Unk_vf13();
 };
 
@@ -138,8 +145,8 @@ public:
     bool vf2() override;
     u32 vf3() override;
     Unk_10e3b00_Callable* vf11() override;
-    void vf11(const std::vector<Unk_10e3b00_Item>& items) override;
-    void vf12(const Unk_15bbd10_arg1& value, u32 code) override;
+    void vf12(const std::vector<Unk_10e3b00_Item>& items) override;
+    void vf13(const Unk_15bbd10_arg1& value, u32 code) override;
 
     u8 field_40;
     u8 field_41;
@@ -178,7 +185,7 @@ Unk_10e3b00_Callable* Unk_24160a8::vf11() {
 Unk_2415fa8::~Unk_2415fa8() {}
 
 // 0x71010e3b30 (its thunk: 0x71010e3bf0)
-void Unk_2415fa8::vf11(const std::vector<Unk_10e3b00_Item>& items) {
+void Unk_2415fa8::vf12(const std::vector<Unk_10e3b00_Item>& items) {
     size_t count = items.size();
     for (size_t i = 0; count > i; i++)
         Unk_Lock<Unk_2415d40>(field_28.m_ptr).m_ptr->field_60[i] = items[i].field_20;
@@ -187,7 +194,7 @@ void Unk_2415fa8::vf11(const std::vector<Unk_10e3b00_Item>& items) {
 }
 
 // 0x71010e3cb0 (its thunk: 0x71010e3d10)
-void Unk_2415fa8::vf12(const Unk_15bbd10_arg1& value, u32 code) {
+void Unk_2415fa8::vf13(const Unk_15bbd10_arg1& value, u32 code) {
     if (!Unk_1047680(code))
         Unk_104c0e0(Unk_24ba150, value);
     field_44 = code;
