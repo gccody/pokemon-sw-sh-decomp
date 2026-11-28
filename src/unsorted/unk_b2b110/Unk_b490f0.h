@@ -10,18 +10,71 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23f4660.h"
 
-// What 0x7100599d40 returns: whether it found the key, and where.
+// What 0x7100599d40 returns: whether it found the key (a byte its callers
+// test against zero), and where.
 struct Unk_599d40_Result {
-    bool field_0 = false;
+    u8 field_0 = 0;
     u32 field_4;
 };
 static_assert(sizeof(Unk_599d40_Result) == 0x8, "Unk_599d40_Result");
 
 Unk_599d40_Result Unk_599d40(void* self, const u64* key);
 
+// The tail of a description, copied as a block.
+struct Unk_b49990_140 {
+    u32 field_0[15];
+};
+static_assert(sizeof(Unk_b49990_140) == 0x3c, "Unk_b49990_140");
+
 // The description the objects are made from: an object, a key into it and
-// references, copied whole into each object.
+// references, copied whole into each object. Its copy constructor is written
+// out: the original copies the scalars one by one (an implicit one copies
+// each run of them as a block). Its references test the pointer they stored
+// (Unk_239a418_Ref2).
 struct Unk_b49990 {
+    Unk_b49990(const Unk_b49990& other)
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18),
+          field_20(other.field_20),
+          field_28(other.field_28),
+          field_30(other.field_30),
+          field_38(other.field_38),
+          field_40(other.field_40),
+          field_48(other.field_48),
+          field_50(other.field_50),
+          field_58(other.field_58),
+          field_60(other.field_60),
+          field_68(other.field_68),
+          field_70(other.field_70),
+          field_78(other.field_78),
+          field_80(other.field_80),
+          field_88(other.field_88),
+          field_90(other.field_90),
+          field_98(other.field_98),
+          field_a0(other.field_a0),
+          field_a8(other.field_a8),
+          field_b0(other.field_b0),
+          field_b8(other.field_b8),
+          field_c0(other.field_c0),
+          field_c8(other.field_c8),
+          field_d0(other.field_d0),
+          field_d8(other.field_d8),
+          field_e0(other.field_e0),
+          field_e8(other.field_e8),
+          field_f0(other.field_f0),
+          field_f8(other.field_f8),
+          field_100(other.field_100),
+          field_108(other.field_108),
+          field_110(other.field_110),
+          field_118(other.field_118),
+          field_120(other.field_120),
+          field_128(other.field_128),
+          field_130(other.field_130),
+          field_138(other.field_138),
+          field_140(other.field_140) {}
+
     // Whether the object has the key (0x7100b498e0).
     bool Unk_b498e0() const;
 
@@ -29,57 +82,50 @@ struct Unk_b49990 {
     u64 field_8;
     u64 field_10;
     u64 field_18;
-    Unk_239a418_Ref<Unk_239a418> field_20;
+    Unk_239a418_Ref2<Unk_239a418> field_20;
     u64 field_28;
     u64 field_30;
     u64 field_38;
-    Unk_239a418_Ref<Unk_239a418> field_40;
+    Unk_239a418_Ref2<Unk_239a418> field_40;
     u64 field_48;
     u64 field_50;
     u64 field_58;
-    Unk_239a418_Ref<Unk_239a418> field_60;
+    Unk_239a418_Ref2<Unk_239a418> field_60;
     u64 field_68;
     u64 field_70;
     u64 field_78;
-    Unk_239a418_Ref<Unk_239a418> field_80;
+    Unk_239a418_Ref2<Unk_239a418> field_80;
     u32 field_88;
     u64 field_90;
     u64 field_98;
     u64 field_a0;
-    Unk_239a418_Ref<Unk_239a418> field_a8;
+    Unk_239a418_Ref2<Unk_239a418> field_a8;
     u32 field_b0;
     u64 field_b8;
     u64 field_c0;
     u64 field_c8;
-    Unk_239a418_Ref<Unk_239a418> field_d0;
+    Unk_239a418_Ref2<Unk_239a418> field_d0;
     u64 field_d8;
     u64 field_e0;
     u64 field_e8;
-    Unk_239a418_Ref<Unk_239a418> field_f0;
+    Unk_239a418_Ref2<Unk_239a418> field_f0;
     u64 field_f8;
     u64 field_100;
     u64 field_108;
-    Unk_239a418_Ref<Unk_239a418> field_110;
+    Unk_239a418_Ref2<Unk_239a418> field_110;
     u64 field_118;
     u64 field_120;
     u64 field_128;
-    Unk_239a418_Ref<Unk_239a418> field_130;
+    Unk_239a418_Ref2<Unk_239a418> field_130;
     u64 field_138;
-    u64 field_140;
-    u64 field_148;
-    u64 field_150;
-    u64 field_158;
-    u64 field_160;
-    u64 field_168;
-    u64 field_170;
-    u32 field_178;
+    Unk_b49990_140 field_140;
 };
 PKMN_OFFSET_ASSERT(Unk_b49990, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_b49990, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_b49990, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_b49990, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_b49990, field_130, 0x130);
-PKMN_OFFSET_ASSERT(Unk_b49990, field_178, 0x178);
+PKMN_OFFSET_ASSERT(Unk_b49990, field_140, 0x140);
 static_assert(sizeof(Unk_b49990) == 0x180, "Unk_b49990");
 
 // An object made from a description (vtable 0x71023cfd98).

@@ -14,6 +14,12 @@ struct Unk_b4a450;
 void Unk_b4a380_set(Unk_b4a380* self, bool value);
 void Unk_b4a450_setField8(Unk_b4a450* self, u64 value);
 
+// NON_MATCHING: ordering. The original zeroes the three objects one by one
+// (+0x20, +0x40, +0x60, each as two 16-byte stores); here they are one
+// 0x60-byte memset, stored from the end. Its row is still named
+// _ZN11Unk_23cfd38C2Ev, but it takes the arguments its base's constructor
+// stores (0x7100b3d9b0 passes them through Unk_23d19a8's constructor): with
+// the right name, only those stores differ.
 // 0x7100b491e0
 Unk_23cfd38::Unk_23cfd38(Unk_239a418_Allocator* allocator, u64 arg1, u64 arg2)
     : Unk_23cfd68(allocator, arg1, arg2) {}
@@ -46,11 +52,11 @@ void Unk_23cfd38::vf3(u64 value) {
 void Unk_23cfd38::Unk_b494a0(Unk_239a418_Allocator* allocator, const Unk_b49990& description) {
     if (!description.Unk_b498e0())
         return;
-    for (Object& object : field_20) {
-        if (!object) {
-            object =
+    for (int i = 0; i < 3; i++) {
+        if (!field_20[i]) {
+            field_20[i] =
                 Unk_2771620_MakeUnique<Unk_23cfd98>(allocator, allocator, field_8, description);
-            Unk_b4a380_set(reinterpret_cast<Unk_b4a380*>(object.get()), field_18);
+            Unk_b4a380_set(reinterpret_cast<Unk_b4a380*>(field_20[i].get()), field_18);
             return;
         }
     }
