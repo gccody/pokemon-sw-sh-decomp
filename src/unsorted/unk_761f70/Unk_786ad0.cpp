@@ -47,7 +47,7 @@ PKMN_OFFSET_ASSERT(Unk_786c30, field_8, 0x8);
 extern u64 Unk_27cecf0;
 
 const Unk_785ce0_Entry* Unk_785ce0(u64 self, u16 id);
-u16 Unk_785ee0(u64 self, u32 value);
+u16 Unk_785ee0(u64 self, u16 value);
 u16 Unk_785fe0_get(const Unk_785fe0* self);
 
 namespace {
