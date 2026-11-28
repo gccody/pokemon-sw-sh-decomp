@@ -4,12 +4,13 @@
 // test of a pair of them (slot 21), and pushing a pair of them apart (slot
 // 19), written as free functions over its layout (Unk_241b710_Self). Its
 // constructor, destructors and type getter are members of the class, declared
-// below with its bases.
+// below on its bases (src/unsorted/Unk_1163f80_Bases.h).
 #include <arm_neon.h>
 #include <types.h>
 #include <cfloat>
 
 #include "unsorted/Unk_1163f80.h"
+#include "unsorted/Unk_1163f80_Bases.h"
 
 struct Unk_112e3d0;
 // Whether the object takes part (its +0x75 flag).
@@ -148,90 +149,6 @@ bool Unk_1164240(Unk_241b710_Self* self, Unk_241b710_Self* other) {
 void Unk_11644f0(Unk_241b710_Self* self, const Unk_241b710_Callable& other) {
     self->field_c0 = other;
 }
-
-// The bases of Unk_241b710, from its destructor: it stores the vtables of
-// Unk_2399bf0 (0x7102399c00) and then of Unk_23c1b18 (0x71023c1b28) as it
-// goes down, releasing a reference at each level (+0x68, then +0x58).
-//
-// Unk_23c1b18 is the shape of Unk_239a418 (src/gflib3/Unk_239a418.h), not a
-// class on it: its interface at +0x48 has 12 slots (Unk_239a458's 6, then 6
-// pure ones), where a class on Unk_239a418 can't add any to its +0x48
-// vtable, and its destructor stores no Unk_239a418 vtable. Its slots 2-5 are
-// Unk_239a418's functions emitted again for it (src/unsorted/Unk_9782c0.cpp).
-// Its destructor (0x7100979270) and constructor (0x71005db220) are another
-// TU's; the destructor is spelled out here, as Unk_241b710's inlines it.
-class Unk_23c1b18_Interface : public Unk_239a458 {
-public:
-    // Named after the primary slots of Unk_2399bf0 that override them.
-    virtual u32 vf7() = 0;
-    virtual u32 vf8() = 0;
-    virtual void vf9() = 0;
-    virtual u8 vf10() = 0;
-    virtual void vf12() = 0;
-    virtual void vf13() = 0;
-};
-
-class Unk_23c1b18 : public Unk_239a418_Base, public Unk_23c1b18_Interface, public Unk_239a498 {
-public:
-    ~Unk_23c1b18() override {}
-    Unk_239a418_Ref<Unk_239a418_Handle> vf2() override;
-    void vf3() override;
-    void vf4() override;
-    void vf5() override;
-
-    Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
-};
-PKMN_SIZE_ASSERT(Unk_23c1b18, 0x60);
-PKMN_OFFSET_ASSERT(Unk_23c1b18, m_handle, 0x58);
-
-// Unk_2399bf0 (vtable 0x7102399c00, 14 slots): its constructor 0x71005db1b0
-// takes a byte it stores at +0x62 (the other three bytes from +0x60 are
-// 0x80); slots 7-10 return +0x60 and +0x70, set and get +0x74.
-class Unk_2399bf0 : public Unk_23c1b18 {
-public:
-    explicit Unk_2399bf0(u8 arg);
-    ~Unk_2399bf0() override {}
-    const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    u32 vf8() override;
-    void vf9() override;
-    u8 vf10() override;
-    virtual void vf11();
-    void vf12() override;
-    void vf13() override;
-
-    u32 field_60;
-    Unk_239a418_Ref<Unk_239a418> field_68;
-    u32 field_70;
-    u8 field_74;
-};
-PKMN_OFFSET_ASSERT(Unk_2399bf0, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_2399bf0, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_2399bf0, field_74, 0x74);
-
-// The class of the type 0x71027d8f98 (its getter is out of line), the base
-// of Unk_241b710 and Unk_2419550 (vtable 0x7102419560): both constructors
-// pass Unk_2399bf0 0xff and set +0x75 and +0x78 the same way. Its slots
-// 12-18 are the ones both vtables share (0x710112e420...). Its destructor
-// has nothing to do.
-class Unk_27d8f98 : public Unk_2399bf0 {
-public:
-    static const Unk_239a418_Type* Unk_GetType();
-
-    Unk_27d8f98() : Unk_2399bf0(0xff), field_75(1), field_78(0) {}
-    void vf12() override;
-    void vf13() override;
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-
-    u8 field_75;
-    u32 field_78;
-};
-PKMN_OFFSET_ASSERT(Unk_27d8f98, field_75, 0x75);
-PKMN_OFFSET_ASSERT(Unk_27d8f98, field_78, 0x78);
 
 // Unk_241b710 (vtable 0x710241b720), the layout of Unk_241b710_Self. Its
 // destructor is the key function: the vtables, the D0 and the destructor
