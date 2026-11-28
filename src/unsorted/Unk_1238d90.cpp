@@ -12,12 +12,12 @@
 // canceled): most send one on and make another class what the object hands
 // out next (field_70, or field_78 while something else has the turn).
 //
-// Nine of the twelve are here: the seven a function of their own makes,
-// Unk_2425728 (made by the shared vf17, 0x710123a080) and Unk_2425830 (by
-// Unk_2425728's vf14). The others are made inside functions that aren't
-// decompiled yet: Unk_2425b48, Unk_2425c50 and Unk_2425d58 each by the vf8 of
-// the one before (from Unk_2425a40's, 0x710123e690). Most vf8s are not
-// decompiled either.
+// Ten of the twelve are here: the seven a function of their own makes,
+// Unk_2425728 (made by the shared vf17, 0x710123a080), Unk_2425830 (by
+// Unk_2425728's vf14) and Unk_2425b48 (by Unk_2425a40's vf8, 0x710123e690).
+// Unk_2425c50 (made by Unk_2425b48's vf8) and Unk_2425d58 (by Unk_2425c50's)
+// are in Unk_123f920.h, included after Unk_2425b48. Most vf8s are not
+// decompiled yet.
 #include "gflib3/Unk_239a418_Make.h"
 #include "unsorted/Unk_1127d00.h"
 #include "unsorted/Unk_1240830_2423d30.h"
@@ -369,7 +369,25 @@ public:
     }
 };
 
+// vtable 0x7102425b48: what Unk_2425a40's vf8 makes.
+class Unk_2425b48 : public Unk_1238d90_Base {
+public:
+    Unk_2425b48() : Unk_1238d90_Base() { field_60 = 2; }
+
+    UNK_1238D90_TYPE()
+    Unk_239a418_Ref<Unk_239a418> vf8() override;  // 0x710123f110
+    // 0x710123f520
+    void vf11() override {
+        Unk_123b880(this, "OnCookingRequestFirstReceived", false, false);
+        Unk_Assign(field_70, Unk_1239180_Made(field_8));
+        static_cast<Unk_2423ec8*>(field_70.m_ptr)->Unk_1216550(Unk_1239500_Made(field_8));
+    }
+};
+
 }  // namespace
+
+// Unk_2425c50 and Unk_2425d58, the classes after Unk_2425b48.
+#include "unsorted/Unk_123f920.h"
 
 // 0x710123a080: keeps a callable under a name's hash (folded), makes the
 // next object by field_80 and has the owner take it.
@@ -438,6 +456,63 @@ Unk_1239180_Made::Unk_1239180_Made(Unk_239a418_Allocator* allocator)
 // 0x7101239500
 Unk_1239500_Made::Unk_1239500_Made(Unk_239a418_Allocator* allocator)
     : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_2425a40>(allocator)) {}
+
+// Not decompiled yet: 0x71012101e0, given what Unk_12165b0_get gives.
+struct Unk_12101e0_Self;
+void Unk_12101e0(Unk_12101e0_Self* self);
+
+// 0x710123e690: makes Unk_2425b48 the next object when a name's callable is
+// taken out (its hash folded), then Unk_2425308 on "OnQuitSelected" and
+// Unk_2425410 on "NoBerryMessage", each unless the next object is closing.
+// The next object, or this one.
+// NON_MATCHING: the address of field_70 is kept in a register of its own
+// (x22) where the original addresses it from `this` each time, and `this` is
+// tested for null before the reference to it is made (the original knows it
+// isn't): the same as Unk_2425b48's vf8 below and Unk_1238d90_Base's vf17.
+Unk_239a418_Ref<Unk_239a418> Unk_2425a40::vf8() {
+    Unk_12165d0(this);
+    if (Unk_12164a0()->field_60->Unk_Take(0xc554692e5686862e) &&
+        !Unk_123f920_IsClosing(field_70.m_ptr)) {
+        Unk_Assign(field_70, Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_2425b48>(field_8)));
+        static_cast<Unk_2423ec8*>(field_70.m_ptr)->Unk_1216550(Unk_1239500_Made(field_8));
+    }
+    if (Unk_123a6b0(this, "OnQuitSelected") && !Unk_123f920_IsClosing(field_70.m_ptr))
+        Unk_Assign(field_70, Unk_123a7d0_Made(field_8));
+    if (Unk_123a6b0(this, "NoBerryMessage") && !Unk_123f920_IsClosing(field_70.m_ptr)) {
+        Unk_Assign(field_70, Unk_123a990_Made(field_8));
+        static_cast<Unk_2423ec8*>(field_70.m_ptr)->Unk_1216550(Unk_1239500_Made(field_8));
+    }
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x710123f110: makes Unk_2425c50 the next object (telling what
+// Unk_12165b0_get gives first), then Unk_2425a40, each when a name's callable
+// is taken out (the names' hashes are folded) and the next object isn't
+// closing. The next object, or this one.
+// NON_MATCHING: `this` is tested for null before the reference to it is made
+// (+28 bytes, an epilogue of its own); the rest is the same. In the IR the
+// last load of field_70 is from a phi of two GEPs of it (one merged, one
+// chained off the field_70 the store goes through), so LazyValueInfo doesn't
+// see `this` dereferenced on the path where neither name was taken out.
+// Tried: a reference to field_70 (kept in a register all along), the closing
+// test taking it by reference, `field_70 = ...`, storing before clearing the
+// temporary (drops the test but loads field_70 again).
+Unk_239a418_Ref<Unk_239a418> Unk_2425b48::vf8() {
+    if (Unk_12164a0()->field_60->Unk_Take(0xbaa046a2066759ee) &&
+        !Unk_123f920_IsClosing(field_70.m_ptr)) {
+        Unk_12101e0(reinterpret_cast<Unk_12101e0_Self*>(
+            Unk_12165b0_get(reinterpret_cast<const Unk_12165b0*>(this))));
+        Unk_Assign(field_70, Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_2425c50>(field_8)));
+    }
+    if (Unk_12164a0()->field_60->Unk_Take(0x44b3013f578e8a70) &&
+        !Unk_123f920_IsClosing(field_70.m_ptr))
+        Unk_Assign(field_70, Unk_1239500_Made(field_8));
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
 
 // What the owner's handle (Unk_23f43c8::field_68) refers to, when it's an
 // Unk_241cb78: what Unk_2423ec8::Unk_12164a0 finds through its owner.
