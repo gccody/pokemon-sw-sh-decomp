@@ -6,31 +6,7 @@
 // Unk_138fc70.cpp). Placeholder names: rename once the classes are known.
 #include <types.h>
 
-#include "gflib3/Unk_239a418.h"
-#include "unsorted/families/Unk_13471e0.h"
-
-// The base (vtable 0x7102431858), as in src/unsorted/Unk_1392d70.h, with its
-// destructor inline: these classes' destructors inline it.
-class Unk_2431de8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    ~Unk_2431de8() override {}
-    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-};
-
-// The owner of the block stores (src/unsorted/Unk_1298270.h).
-struct Unk_24ba4e0_Type;
-extern Unk_24ba4e0_Type* Unk_24ba4e0;
-
-// 0x710137e480: one of its two stores.
-Unk_13471e0_Store* Unk_137e480(Unk_24ba4e0_Type* self, const int& which);
+#include "unsorted/Unk_2431de8.h"
 
 // Unk_2432f50's block: what goes to the store. Its reset puts an FNV-1a basis
 // (the hash of "") in field_8.
