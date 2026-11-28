@@ -72,3 +72,8 @@ void Unk_fd8600_setName(Unk_fd7eb0* self, const u16* name, u8 kind) {
     Unk_67c120(reinterpret_cast<u64>(self->field_60->field_168), reinterpret_cast<u64>(name), 11);
     self->field_60->field_184 = Unk_7c2af0(kind, false);
 }
+
+// 0x7100fd87b0
+Unk_fd7eb0_Ref Unk_fd87b0_getRef(const Unk_fd7eb0* self) {
+    return self->field_68->field_ee8;
+}
