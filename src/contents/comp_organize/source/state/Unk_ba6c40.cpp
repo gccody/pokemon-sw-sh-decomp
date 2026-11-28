@@ -47,8 +47,8 @@ PKMN_OFFSET_ASSERT(Unk_ba7240, field_0, 0x0);
 // 0x7100ba7240
 void Unk_ba7240_call(Unk_ba7240* self) {
     Unk_23d3008_Callable& callable = self->field_0->field_5e0;
-    if (callable.field_0 != nullptr)
-        callable.field_0(callable.field_20);
+    if (callable.field_0.field_0 != nullptr)
+        callable.field_0.field_0(callable.field_20);
 }
 
 // 0x7100ba7290
