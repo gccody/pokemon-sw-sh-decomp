@@ -20,6 +20,7 @@ const Unk_239a418_Type* Unk_23f8c20::vf_type() {
 }
 
 // 0x7100eef900
-void Unk_eef900(Unk_eef950_Set* self, u8 index, bool on) {
-    self->field_8.set(index, on);
+// Allows a value or not (as Unk_eef950 tests it).
+void Unk_eef900(Unk_eef950_Set* self, s32 value, bool on) {
+    self->field_8.set(static_cast<u8>(value), on);
 }
