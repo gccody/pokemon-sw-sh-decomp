@@ -45,6 +45,7 @@ and 7 (19.6 KB), as it already was; the rest are in byte order.
 | 10 | Static unique_ptr releases | `cd2b286bed6e` 42x360 | 15 KB (42) | game | `Unk_b2cdf0(void*)`-style functions (21 named) that call a virtual destructor through each of several globals and clear them: the exit-time counterpart of `initgen.py`'s static initialisers. |
 | 11 | Deleting destructors `bl D2 ; b operator delete` | `a5422d3b9e82` 260x36 | 9 KB (260) | middleware, game | D0s whose D2 isn't written yet. `vtables.py` writes them once the D2 is. |
 | 12 | Serialize a protobuf message into a buffer | `f67606cabe42` 20x364 | 7 KB (20) | game, gflnet3 | `Unk_23a3578::Unk_6b8c00<Msg>` (5 named): a scope allocator, `MessageLite::SerializeToArray`, returning `unique_ptr<u8[]>`. One template over the message types. |
+| 13 | net_request's request steps and the objects they wait on | step bases' `vf4`/`vf11` (`shapes.py members 0x71010a0760`: 41, 20 U), their D2s and trapping D0s, derived steps' D2/D0/`vf11`, objects' D2/D0 and 6 thunks | 148 written | game/net_request | Done (2026-11-28, `tools/stepgen.py`, `src/unsorted/steps`, docs/game_code.md "Request steps and the objects they wait on"): all 148 match. Left: the derived steps' `vf2` (the requests, hand work), 4 derived steps with a second base, 3 with a member destroyed out of line, 3 objects with a longer type chain. |
 
 ## The 20 largest single groups
 
@@ -140,6 +141,9 @@ page gave, each with a check.py count on its own base:
   variables, lifted from their instructions (shape groups miss them: they
   differ in immediates). Add a callee to its `CALLEES` table (with its
   declaration) to cover more; `census` ranks what's missing.
+- Family 13, net_request's steps (`tools/stepgen.py`, `src/unsorted/steps`,
+  +148): the step bases' D2/D0/`vf4`/`vf11`, the derived steps' D2/D0/`vf11`
+  and the objects' destructors and thunks, read from the vtables; all match.
 - Claims (`tools/claims.py`): classes a hand-written file declares with
   their bases, which the generators leave to it; `vtables.py write --keep`
   close to reproducible (item 1 below).
