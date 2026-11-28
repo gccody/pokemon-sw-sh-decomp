@@ -135,26 +135,6 @@ public:
 // 0x71005ece00
 void Unk_239aa40::vf5() {}
 
-class Unk_239ab90 {
-public:
-    virtual ~Unk_239ab90();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x71005ed4a0
-void Unk_239ab90::vf3() {
-    Unk_5ed4a0* self = reinterpret_cast<Unk_5ed4a0*>(this);
-    Unk_5ed4a0_8* v0 = self->field_8;
-    u64 v1 = self->field_10;
-    u64 v2 = self->field_18;
-    u64 v3 = self->field_20;
-    self->vf0();
-    v0->vf3(v1, v2, v3);
-}
-
 class Unk_239ac50 {
 public:
     virtual void vf0();
