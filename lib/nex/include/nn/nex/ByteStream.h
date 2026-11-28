@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <cstring>
 #include <nn/nex/RefCountedObject.h>
 
 // 0x71015c8ad0: appends `size` bytes at `data` to the stream's buffer.
@@ -7,13 +8,19 @@ bool Unk_15c8ad0(void* stream, u64 data, u64 size);
 
 // 0x71015c7dc0: a Buffer's default capacity.
 u64 Unk_15c7dc0_get();
+// 0x71015b8dc0: reports an error (the file and line of the check, the code).
+void Unk_15b8dc0(const char* file, u32 line, u32 code, u32 arg);
 
 namespace nn {
 namespace nex {
 
+class String;
+
 // N2nn3nex6BufferE (vtable 0x710244f8e8): bytes from m_data + m_offset, m_size
 // of them, in an allocation of m_capacity. Its constructors are inline
-// (RefCountedObject's vtable and count stores, then its own vtable's).
+// (RefCountedObject's vtable and count stores, then its own vtable's). Its TU
+// is lib/nex/Unk_15c84a0.cpp: the assert in its inline read names
+// OnlineCore/src/Core/Buffer.cpp.
 // NEX is built with strict aliasing, and its inlined reads keep m_size across
 // any store but a 64-bit one, but load m_data and m_offset again after every
 // store, as if they could alias anything: the anonymous unions model that
@@ -21,14 +28,43 @@ namespace nex {
 class Buffer : public RefCountedObject {
 public:
     Buffer() { Unk_15c7dd0(Unk_15c7dc0_get(), false); }
-    Buffer(size_t capacity, bool arg) { Unk_15c7dd0(capacity, arg); }
+    Buffer(size_t capacity, u8 flags) { Unk_15c7dd0(capacity, flags); }
     // 0x71015c8140 (D2)
     ~Buffer() override;
 
-    // 0x71015c7dd0: an empty buffer of `capacity` bytes.
-    void Unk_15c7dd0(size_t capacity, bool arg);
+    // 0x71015c7dd0: an empty buffer of `capacity` bytes. (`flags` is a byte:
+    // it is stored without a bool's masking.)
+    void Unk_15c7dd0(size_t capacity, u8 flags);
     // 0x71015c7e10: allocates `size` bytes.
     u8* Unk_15c7e10(size_t size);
+
+    u8* GetData() const { return m_data + m_offset; }
+
+    // Copies `size` bytes from `pos`.
+    void Read(size_t pos, void* dst, size_t size) const {
+        if (pos + size > m_size) {
+            Unk_15b8dc0("C:/home/ws/hac-appor/Pack/7923402a/OnlineCore/src/Core/Buffer.cpp", 232,
+                        0xe0000019, 0);
+        } else {
+            memcpy(dst, GetData() + pos, size);
+        }
+    }
+
+    // Empties the buffer.
+    void Clear() {
+        m_size = 0;
+        m_offset = 0;
+        field_30 &= 4;
+        field_31 = 0;
+        field_32 = 0;
+    }
+
+    // 0x71015c84a0: appends the checksum of the bytes (from `seed`).
+    void Unk_15c84a0(u8 seed);
+    // 0x71015c85d0: whether the last byte is the checksum of the others.
+    bool Unk_15c85d0(u8 seed) const;
+    // 0x71015c8730: the bytes in hexadecimal.
+    String Unk_15c8730() const;
 
     union {
         u8* m_data;
@@ -38,9 +74,7 @@ public:
     union {
         size_t m_offset;  // where the data starts in m_data
     };
-    u8 field_30_0 : 2;
-    u8 field_30_2 : 1;  // cleared by 0x71015c7e10
-    u8 field_30_3 : 5;
+    u8 field_30;  // flags (bit 2: cleared by 0x71015c7e10, kept by Clear)
     u8 field_31;
     u8 field_32;
 };
@@ -49,16 +83,28 @@ PKMN_OFFSET_ASSERT(Buffer, m_offset, 0x28);
 PKMN_OFFSET_ASSERT(Buffer, field_31, 0x31);
 PKMN_SIZE_ASSERT(Buffer, 0x38);
 
-// N2nn3nex10ByteStreamE: (de)serialises NEX's types into a Buffer.
+// N2nn3nex10ByteStreamE (vtable 0x710244f918): (de)serialises NEX's types
+// into a Buffer.
 class ByteStream : public RootObject {
 public:
+    // 0x71015c8790
+    ByteStream();
+    // 0x71015c8830
+    explicit ByteStream(Buffer* buffer);
+    // 0x71015c88c0 (D2), 0x71015c89a0 (D0)
+    ~ByteStream() override;
+
     bool Write(const void* data, size_t size) { return Unk_15c8ad0(this, (u64)data, size); }
     template <class T>
     bool Write(const T& v) {
         return Write(&v, sizeof(T));
     }
+    // 0x71015c8a70: empties the buffer.
+    void Unk_15c8a70();
     // 0x71015c8aa0: moves the write position (the buffer's size).
     bool Unk_15c8aa0(size_t pos);
+    // 0x71015c8af0: reads `size` bytes (what is left, if fewer).
+    bool Unk_15c8af0(void* dst, size_t size);
 
     bool m_error;
     Buffer* m_buffer;
