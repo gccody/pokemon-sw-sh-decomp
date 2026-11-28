@@ -321,6 +321,9 @@ def cmd_write(args) -> int:
     def refuse(why: str) -> None:
         refused[why] = refused.get(why, 0) + 1
 
+    import claims
+    claimed = claims.claimed_classes()
+
     for f, r in sorted(rows.items()):
         if not PIA_START <= f < PIA_END or r.sword_size not in (56, 60, 84, 88):
             continue
@@ -346,6 +349,9 @@ def cmd_write(args) -> int:
         cls = _type_name(rtti) if rtti else None
         if cls is None:
             refuse("class name")
+            continue
+        if claims.is_claimed("::".join(cls), claimed):
+            refuse("class claimed")  # a hand-written file's (tools/claims.py)
             continue
         x = Member(f + BASE, slot, "create" if c else "destroy" if d else "result")
         if r.name and r.name != x.mangled(cls) or not r.name and r.status != "U":
