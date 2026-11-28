@@ -5,7 +5,6 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_eee3a0(void* self);
 void Unk_ef2c60(void* self);
 void Unk_efe300(void* self);
 
@@ -129,48 +128,6 @@ void* Unk_23f8a08::vf2(u64 index) {
 void Unk_23f8a08::vf3(u64 index) {
     if (Unk_23f8a08_Obj* obj = m_entries[index].field_8)
         obj->vf16(m_entries[index].field_10);
-}
-
-class Unk_23f8c20 {
-public:
-    virtual ~Unk_23f8c20();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-// 0x7100eef890
-void Unk_23f8c20::vf6() {
-    Unk_eee3a0(this);
-}
-
-class Unk_23f8c68 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100eef8c0
-void Unk_23f8c68::vf5() {
-    Unk_eee3a0(this);
-}
-
-class Unk_23f8ca8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100eef8d0
-void Unk_23f8ca8::vf0() {
-    Unk_eee3a0(this);
 }
 
 class Unk_23f8de0 {
