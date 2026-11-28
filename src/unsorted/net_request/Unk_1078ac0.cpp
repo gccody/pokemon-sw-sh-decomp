@@ -102,6 +102,10 @@ public:
 PKMN_OFFSET_ASSERT(Unk_240cc58, field_b8, 0xb8);
 static_assert(sizeof(Unk_240cc58) == 0xc0, "Unk_240cc58");
 
+// NON_MATCHING: the original falls from the request's destruction at the
+// end of case 0 into the shared `return false` block; this build puts that
+// block after case 1 and duplicates its `mov w0, wzr` into case 0, ahead of
+// the last flag store. The rest, stack slots included, is the same.
 // 0x7101078ac0
 bool Unk_240cc58::vf2() {
     Unk_10786c0_Callable* target = vf11();
