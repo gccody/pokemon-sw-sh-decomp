@@ -1071,11 +1071,11 @@ u64 Unk_7f7120_get() {
     return Unk_27ced28;
 }
 
-extern u8 Unk_27ced04 __attribute__((visibility("hidden")));
-void Unk_787000(void*, u64, u8);
+extern bool Unk_27ced04 __attribute__((visibility("hidden")));
+void Unk_787000(u8, u8, bool);
 
 // 0x71007f7130
-void Unk_7f7130_call(void* self, u64 value) {
+void Unk_7f7130_call(u8 self, u8 value) {
     Unk_787000(self, value, Unk_27ced04);
 }
 

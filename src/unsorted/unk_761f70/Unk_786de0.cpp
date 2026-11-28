@@ -87,11 +87,6 @@ u32 Unk_786f60(u16 id) {
     return FindEntry(id)->field_10 >> 7;
 }
 
-// NON_MATCHING: only by name. This matches (checked) as
-// _Z10Unk_787000hhb, but the name it has, _Z10Unk_787000Pvmh, spells
-// (void*, u64, u8). The rename needs its caller Unk_7f7130_call (a generated
-// leaf) retyped to (u8, u8) with the global it passes, Unk_27ced04, declared
-// bool: that also matches (checked).
 // 0x7100787000
 u32 Unk_787000(u8 a, u8 b, bool flag) {
     if (a == 18 || b == 18)
