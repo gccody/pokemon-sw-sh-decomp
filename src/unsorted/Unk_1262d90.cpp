@@ -7,8 +7,8 @@
 // 16-bit characters) and a pane it finds in the view's layout, and runs two
 // callables: one when the view is done, one queued to follow it. Its small
 // getters and setters are leaves (src/unsorted/leaf/Unk_1262fa0.cpp). Its
-// destructor is its key function: the vtable is emitted here. Placeholder
-// names: rename once the classes are known.
+// destructor is inline: no key function, the vtable is emitted with the
+// constructor. Placeholder names: rename once the classes are known.
 #include <array>
 
 #include <types.h>
@@ -52,6 +52,8 @@ static_assert(sizeof(Unk_2427f68_CallableOps) == 0x20, "Unk_2427f68_CallableOps"
 // other's function and takes its functions.
 class Unk_2427f68_Callable {
 public:
+    // Empty: the functions zeroed, the storage left as it is.
+    Unk_2427f68_Callable() : field_0() {}
     ~Unk_2427f68_Callable() { Reset(); }
 
     Unk_2427f68_Callable& operator=(const Unk_2427f68_Callable& other) {
@@ -157,8 +159,9 @@ struct Unk_14e3680_Value {
 static_assert(sizeof(Unk_14e3680_Value) == 0x8, "Unk_14e3680_Value");
 
 // What 0x7100eb8990 shows (as src/unsorted/Unk_eb7a20.cpp has it): the
-// messages, a style and a kind, a hashed name and three values.
-struct Unk_eb8990_Params {
+// messages, a style and a kind, a hashed name and three values. Aligned to 16
+// bytes: 0x7101263640's frame has it at the bottom, below its other local.
+struct alignas(16) Unk_eb8990_Params {
     Unk_eb8990_Params()
         : field_0(),
           field_38(0),
@@ -206,7 +209,10 @@ bool Unk_14e4180_check(const Unk_14e4180* self);
 class Unk_2427f68 {
 public:
     explicit Unk_2427f68(Unk_239a418_Allocator* allocator);
-    virtual ~Unk_2427f68();
+    // 0x7101263ae0, 0x7101263b80 (D0). Inline: inlining field_40's destructor
+    // (0x7101263cd0) into the D2 is deferred, for the D2 to be inlined into
+    // the D0 (LLVM's inliner defers only for inline callers).
+    virtual ~Unk_2427f68() {}
 
     void Unk_1262fb0(u32 mode);
     void Unk_1263070(const Unk_239a418_Ref<Unk_2427f68_30>& owner);
@@ -296,8 +302,6 @@ Unk_2427f68::Unk_2427f68(Unk_239a418_Allocator* allocator)
       field_80(0),
       field_88(-1),
       field_8c(true),
-      field_90(),
-      field_110(),
       field_190(0) {
     field_38 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(allocator, 0x400));
     for (auto& text : field_40)
@@ -358,9 +362,10 @@ Unk_239a418* Unk_2427f68::Unk_1263300() {
 
 // 0x7101263340
 void Unk_2427f68::Unk_1263340(const u64& hash) {
+    const Unk_239a418_Ref<Unk_67be60>& text = field_40[field_80];
     u64 key = hash;
     if (field_30.m_ptr != nullptr) {
-        SetText(&key, field_40[field_80]);
+        SetText(&key, text);
         field_80++;
     }
 }
@@ -404,20 +409,25 @@ bool Unk_2427f68::Unk_1263620() {
 }
 
 // 0x7101263640
+// NON_MATCHING: block layout of the show calls: the original tail-merges the
+// null view's path (mov x0, xzr before the mode test) into mode 0's, this
+// repeats the call blocks
 void Unk_2427f68::Unk_1263640() {
-    u64 count = field_80;
     Unk_eb8930_Params params;
     params.field_0 = field_38.m_ptr;
-    params.field_8 = count != 0 ? 0 : (field_190 > 0.0f ? 2 : 1);
+    params.field_8 = field_80 != 0 ? 0 : (field_190 > 0.0f ? 2 : 1);
     params.field_c = static_cast<u32>(field_190 / (1.0f / 30.0f));
+    params.field_10 = true;
     Unk_eb8990_Params style;
-    for (u64 i = 0; i < count; i++)
+    for (u64 i = 0; i < field_80; i++)
         style.field_0[i] = field_40[i].m_ptr;
+    bool plain = style.field_0[0] == nullptr;
     field_80 = 0;
-    if (style.field_0[0] == nullptr)
-        View()->Unk_eb8930(params);
+    Unk_23f6218* view = View();
+    if (plain)
+        view->Unk_eb8930(params);
     else
-        Unk_eb8990(View(), params, style);
+        Unk_eb8990(view, params, style);
     Unk_ViewE807f0(View(), true);
     field_8c = false;
     field_190 = 0;
@@ -466,6 +476,3 @@ void Unk_2427f68::Unk_1263a40(const Unk_2427f68_Callable& callable) {
     if (!callable)
         field_90.Reset();
 }
-
-// 0x7101263ae0, 0x7101263b80 (D0); 0x7101263cd0 is field_40's destructor
-Unk_2427f68::~Unk_2427f68() {}
