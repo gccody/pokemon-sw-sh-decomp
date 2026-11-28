@@ -121,7 +121,8 @@ def _brace_end(lines: list[str], i: int) -> int:
 
 
 CLASS_HEAD = re.compile(r"^(?:class|struct) (\w+)\b")
-DEF_HEAD = re.compile(r"^[^\s/#].*?\b(\w+)::(~?\w+)\s*\(")
+# (a lookahead: a constructor or destructor starts with its class, at column 0)
+DEF_HEAD = re.compile(r"^(?=[^\s/#]).*?\b(\w+)::(~?\w+)\s*\(")
 DECL_LINE = re.compile(r"^(?:extern )?[\w:<>*& ]+?[ *&](\w+)\s*(?:\(.*\))?;$")
 
 

@@ -115,6 +115,64 @@ def test_blocks():
     assert lines[bs[2].lead] == "// 0x71005d51a0"
 
 
+XTORS = """\
+// Scope: common
+#include <types.h>
+
+class Unk_23ac998 {
+public:
+    Unk_23ac998();
+    virtual ~Unk_23ac998();
+    u64 field_8;
+};
+
+class Unk_23ac998_helper {
+public:
+    Unk_23ac998_helper();
+};
+
+class Unk_23ac9d8 {
+public:
+    using Inner = u64;
+    virtual ~Unk_23ac9d8();
+};
+
+// 0x7100801700
+Unk_23ac998::Unk_23ac998()
+    : field_8(0) {}
+
+// 0x7100801750, 0x7100801760
+Unk_23ac998::~Unk_23ac998() {}
+
+// 0x7100801770
+Unk_23ac998_helper::Unk_23ac998_helper() {}
+
+// 0x7100802330, 0x7100802340
+Unk_23ac9d8::~Unk_23ac9d8() {}
+
+// 0x7100802400
+Unk_23ac9d8::Inner Unk_802400(Unk_23ac9d8* p) {
+    return 0;
+}
+"""
+
+
+def test_strip_constructors_and_destructors_at_column_0():
+    assert [(b.kind, b.name) for b in C.blocks(XTORS) if b.kind == "def"] == [
+        ("def", "Unk_23ac998::Unk_23ac998"), ("def", "Unk_23ac998::~Unk_23ac998"),
+        ("def", "Unk_23ac998_helper::Unk_23ac998_helper"), ("def", "Unk_23ac9d8::~Unk_23ac9d8")]
+    s = C.strip(XTORS, {"Unk_23ac998"})
+    assert s.addresses == ["7100801700", "7100801750", "7100801760"]
+    assert "Unk_23ac998::" not in s.text and "class Unk_23ac998 {" not in s.text
+    assert "Unk_23ac998_helper::Unk_23ac998_helper() {}" in s.text   # another class, though its name starts so
+    # a qualified line of a claimed class that isn't one of its members stays
+    s = C.strip(XTORS, {"Unk_23ac9d8"})
+    assert s.addresses == ["7100802330", "7100802340"]
+    assert "Unk_23ac9d8::~Unk_23ac9d8" not in s.text
+    assert "Unk_23ac9d8::Inner Unk_802400(Unk_23ac9d8* p) {" in s.text
+    assert s.kept_decl == ["Unk_23ac9d8: still named by other code in the file"]
+
+
 def test_new_name():
     old = "// 0x71005d5130\nx\n// 0x71005d8510\ny\n"
     assert C.new_name("src/unsorted/virtual/Unk_5d5130.cpp", old, "// 0x71005d8510\ny\n") == \

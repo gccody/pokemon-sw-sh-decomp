@@ -472,7 +472,7 @@ def written_classes(out_dir: Path = OUT_DIR) -> set[str]:
     """The classes whose members (vf_type, a slot's vf<k>) src/unsorted/types defines."""
     out = set()
     for p in out_dir.glob("*.cpp") if out_dir.exists() else ():
-        out |= set(re.findall(r"^\S.*?\b(\w+)::vf(?:_type|\d+)\(\) \{", p.read_text(encoding="utf-8"), re.M))
+        out |= set(re.findall(r"^(?=\S).*?\b(\w+)::vf(?:_type|\d+)\(\) \{", p.read_text(encoding="utf-8"), re.M))
     return out
 
 
