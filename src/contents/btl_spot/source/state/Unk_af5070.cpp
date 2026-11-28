@@ -14,7 +14,10 @@
 // so it's written as a free function over the object (as the mystery gift
 // views', src/unsorted/Unk_f67230.h). Placeholder names: rename once the
 // classes are known.
+#include <functional>
 #include <utility>
+
+#include <nn/os.h>
 
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23c9470.h"
@@ -29,6 +32,119 @@ void Unk_ace0e0_call(Unk_ace0e0* self);
 struct Unk_acf300;
 void Unk_acf300_set(const Unk_acf300* self, bool value);
 
+// Unk_23c9470's: show a help message, set a slot's callable, a step after.
+void Unk_ace460(void* self, const char* message);
+void Unk_ace570(void* self, u32 slot, std::function<void(Unk_239a418_Ref<Unk_239a418>)> callback);
+void Unk_ace620(void* self);
+
+// Shows (1) or hides (0) a pane.
+void Unk_14e1a00(void* pane, u32 value);
+
+// What Unk_f0cc60 looks for: a pane by its name's hash, stored to field_0
+// when found.
+struct Unk_f0cc60_Query {
+    Unk_239a418** field_0;
+    u64 field_8;
+};
+static_assert(sizeof(Unk_f0cc60_Query) == 0x10, "Unk_f0cc60_Query");
+
+// Looks for a pane under the root (also deeper, when the flag is set).
+void Unk_f0cc60(Unk_239a418* root, Unk_f0cc60_Query* query, bool recursive);
+
+// A type-erased callable, 0x80 bytes, like Unk_989900_Callable
+// (src/unsorted/Unk_989900.cpp): an invoker (+0x0) that takes the storage
+// (+0x20), what disposes of it (+0x8), what copies it (+0x10) and what moves
+// it (+0x18). Its functions were matched first as functions of their own
+// (src/unsorted/leaf), so Set takes them.
+class Unk_af5070_Callable {
+public:
+    using Invoke = void (*)(void* storage);
+    using Dispose = void (*)(void* storage);
+    using Copy = void (*)(const void* from, void* to);
+
+    struct Ops {
+        Invoke field_0;
+        Dispose field_8;
+        Copy field_10;
+        Copy field_18;
+    };
+
+    Unk_af5070_Callable() : field_0() {}
+    ~Unk_af5070_Callable() { Reset(); }
+
+    Unk_af5070_Callable& operator=(const Unk_af5070_Callable& other) {
+        Reset();
+        if (other.field_0.field_10) {
+            other.field_0.field_10(other.field_20, field_20);
+            field_0 = other.field_0;
+        }
+        return *this;
+    }
+
+    // Holds a callable that captures one pointer.
+    template <class A, class B, class C, class D>
+    void Set(void* captured, A invoke, B dispose, C copy, D move) {
+        field_0.field_0 = reinterpret_cast<Invoke>(invoke);
+        field_0.field_8 = reinterpret_cast<Dispose>(dispose);
+        field_0.field_10 = reinterpret_cast<Copy>(copy);
+        field_0.field_18 = reinterpret_cast<Copy>(move);
+        *reinterpret_cast<void**>(field_20) = captured;
+    }
+
+    Ops field_0;
+    alignas(16) u8 field_20[0x60];
+
+private:
+    void Reset() {
+        if (Dispose dispose = field_0.field_8) {
+            field_0.field_18 = nullptr;
+            field_0.field_10 = nullptr;
+            field_0.field_8 = nullptr;
+            field_0.field_0 = nullptr;
+            dispose(field_20);
+        }
+    }
+};
+static_assert(sizeof(Unk_af5070_Callable) == 0x80, "Unk_af5070_Callable");
+
+// What Unk_23c9470's +0x840 is to these functions: the callable at +0x160.
+struct Unk_af5070_840 {
+    u8 _0[0x160];
+    Unk_af5070_Callable field_160;
+};
+PKMN_OFFSET_ASSERT(Unk_af5070_840, field_160, 0x160);
+
+// Unk_23c9470's +0x840 (aborts when there's none).
+Unk_af5070_840* Unk_ace100(void* self);
+
+// What the state's +0x4c0 points to: the root of its panes.
+struct Unk_af5070_4c0 {
+    u8 _0[0x58];
+    Unk_239a418_Ref<Unk_239a418> field_58;
+};
+PKMN_OFFSET_ASSERT(Unk_af5070_4c0, field_58, 0x58);
+
+// Unk_23f4660's +0x100 member (Unk_23f4760, opaque in its header) as these
+// functions read it.
+struct Unk_af5070_Body {
+    u8 _0[0x3c0];
+    Unk_af5070_4c0* field_3c0;
+};
+PKMN_OFFSET_ASSERT(Unk_af5070_Body, field_3c0, 0x3c0);
+
+// The callable's functions: this TU's (reached with adrp + add, not through
+// the GOT), as a lambda's would be, so hidden.
+struct Unk_af5c20;
+struct Unk_af5c20_arg1;
+struct Unk_af5c30;
+struct Unk_af5c30_arg1;
+void Unk_af5ba0(void* storage, void* arg, const u32& event) __attribute__((visibility("hidden")));
+void Unk_af5c10_update() __attribute__((visibility("hidden")));
+void Unk_af5c20_set(const Unk_af5c20* self, Unk_af5c20_arg1* value)
+    __attribute__((visibility("hidden")));
+void Unk_af5c30_set(const Unk_af5c30* self, Unk_af5c30_arg1* value)
+    __attribute__((visibility("hidden")));
+
 // claims Unk_23ccd60
 class Unk_23ccd60 : public Unk_23c9470 {
 public:
@@ -41,6 +157,18 @@ public:
     const Unk_239a418_Type* vf_type() override;
     u32 vf18() override;
     void vf19() override;
+
+    void Unk_af5070(u32 mode);
+
+    // The pane of that name's hash.
+    Unk_239a418* Unk_FindPane(u64 hash) {
+        Unk_239a418_Ref<Unk_239a418> root =
+            reinterpret_cast<Unk_af5070_Body*>(&field_100)->field_3c0->field_58;
+        Unk_239a418* pane = nullptr;
+        Unk_f0cc60_Query query = {&pane, hash};
+        Unk_f0cc60(root.m_ptr, &query, false);
+        return pane;
+    }
 
     u64 field_848;
     Unk_239a418_Ref<Unk_239a418> field_850;
@@ -83,6 +211,44 @@ struct Unk_af5940_Call {
     void (Unk_239a418::*m_method)(u32 a1, u64 a2, u32 a3);
 };
 static_assert(sizeof(Unk_af5940_Call) == 0x18, "Unk_af5940_Call");
+
+// NON_MATCHING: register allocation at the end. The callable's storage address
+// (sp + 0x20) is kept in a callee-saved register across the calls, where the
+// original computes it again at each call (mov x9, sp; add x0, x9, #0x20), so
+// one more register is saved and the stores around the call to Unk_ace100 are
+// scheduled differently. Everything up to the callable matches. The same
+// difference as Unk_989900's callable (src/unsorted/Unk_989900.cpp).
+// 0x7100af5070
+void Unk_23ccd60::Unk_af5070(u32 mode) {
+    if (mode != 0)
+        return;
+    Unk_ace460(this, "msg_ui_btlspot_help_08");
+    Unk_ace570(this, 0, [this](Unk_239a418_Ref<Unk_239a418> object) {
+        Unk_239a418* target = field_5e0.m_ptr;
+        u64 key = 0xd79d81f0c1ba5aa9;
+        Unk_67d450(target, &key, object.m_ptr);
+    });
+    Unk_ace570(this, 1, [this](Unk_239a418_Ref<Unk_239a418> object) {
+        Unk_239a418* target = field_5e0.m_ptr;
+        u64 key = 0xd79d80f0c1ba58f6;
+        Unk_67d450(target, &key, object.m_ptr);
+    });
+    Unk_ace620(this);
+
+    Unk_239a418* pane = Unk_FindPane(0xecf72d521d07fad7);
+    if (pane == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    Unk_14e1a00(pane, 0);
+    pane = Unk_FindPane(0xecf72e521d07fc8a);
+    if (pane == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    Unk_14e1a00(pane, 0);
+    Unk_14e1a00(Unk_ace100(this), 1);
+
+    Unk_af5070_Callable callable;
+    callable.Set(this, &Unk_af5ba0, &Unk_af5c10_update, &Unk_af5c20_set, &Unk_af5c30_set);
+    Unk_ace100(this)->field_160 = callable;
+}
 
 // 0x7100af5310 (slot 15)
 void Unk_af5310(Unk_23ccd60*, Unk_af5310_Layout* layout) {
