@@ -72,16 +72,15 @@ PKMN_OFFSET_ASSERT(Unk_1616a50_Address, m_port, 0x8);
 
 // What a socket call returns (the result codes the driver's callers know).
 inline u32 Unk_1616a50_Result(s32 error) {
-    if (error == 100) {
-        return 4;
-    }
-    if (error == 11) {  // EAGAIN
+    switch (error) {
+    case 11:  // EAGAIN
         return 2;
-    }
-    if (error == 9) {  // EBADF
+    case 9:  // EBADF
+    case 100:
         return 4;
+    default:
+        return 1;
     }
-    return 1;
 }
 
 namespace nn {
@@ -219,7 +218,7 @@ public:
         virtual void vf2();
         virtual bool vf3(u16* port) = 0;
         virtual u32 vf4(void* buffer, size_t size, Unk_1616a50_Address* from, u64* received,
-                        bool nonblocking) = 0;
+                        u32 flags) = 0;
         virtual u32 vf5(const void* buffer, size_t size, const Unk_1616a50_Address* to,
                         u64* sent) = 0;
         virtual bool vf6() = 0;
@@ -229,7 +228,7 @@ public:
         virtual u32 vf10() = 0;
         virtual u32 vf11();
         virtual u32 vf12(Unk_1616a50_Address* from, Socket** accepted);
-        virtual u32 vf13(void* buffer, size_t size, u64* received, bool nonblocking);
+        virtual u32 vf13(void* buffer, size_t size, u64* received, u32 flags);
         virtual u32 vf14(const void* buffer, size_t size, u64* sent) = 0;
         virtual u32 vf15();
         virtual bool vf16(u8 value);
@@ -268,7 +267,7 @@ public:
     void vf2() override;
     bool vf3(u16* port) override;
     u32 vf4(void* buffer, size_t size, Unk_1616a50_Address* from, u64* received,
-            bool nonblocking) override;
+            u32 flags) override;
     u32 vf5(const void* buffer, size_t size, const Unk_1616a50_Address* to, u64* sent) override;
     bool vf6() override;
     u32 vf7(const Unk_1616a50_Address* to) override;
@@ -277,7 +276,7 @@ public:
     u32 vf10() override;
     u32 vf11() override;
     u32 vf12(Unk_1616a50_Address* from, Socket** accepted) override;
-    u32 vf13(void* buffer, size_t size, u64* received, bool nonblocking) override;
+    u32 vf13(void* buffer, size_t size, u64* received, u32 flags) override;
     u32 vf14(const void* buffer, size_t size, u64* sent) override;
     u32 vf15() override;
     bool vf16(u8 value) override;
