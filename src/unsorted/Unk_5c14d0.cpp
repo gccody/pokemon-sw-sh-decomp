@@ -1,6 +1,6 @@
 // Scope: common
 //
-// Two classes on Unk_239a360 (src/gflib3/Unk_5e2700_Task.h): Unk_2399080
+// Two classes on Unk_239a360 (src/gflib3/Unk_239a360.h): Unk_2399080
 // (vtable 0x7102399090) and Unk_2398fc0 (vtable 0x7102398fd0), whose type's
 // parent is Unk_2399080's. Unk_2399080 adds a buffer at +0x190, which slot 8
 // allocates (the size at +0x180, 0x80-aligned) before Unk_239a360's slot
@@ -18,6 +18,7 @@
 #include <nn/os.h>
 #include <types.h>
 
+#include "gflib3/Unk_239a360.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5e2700_Task.h"
 
@@ -48,10 +49,6 @@ PKMN_OFFSET_ASSERT(Unk_2399080_Self, field_190, 0x190);
 class Unk_2398fc0_Self : public Unk_2399080_Self {};
 PKMN_SIZE_ASSERT(Unk_2398fc0_Self, 0x1b0);
 
-nn::Result Unk_5e2750(Unk_239a360_Self* self);
-void Unk_5e2830(Unk_239a360_Self* self);
-nn::Result Unk_5e2850(Unk_239a360_Self* self, void* data, s64 size);
-
 // 0x71005c15a0: Unk_2398fc0's slot 7.
 nn::Result Unk_5c15a0(Unk_2398fc0_Self* self) {
     Unk_5e2750(self);
@@ -78,47 +75,6 @@ nn::Result Unk_5c19b0(Unk_2399080_Self* self) {
     Unk_5e2830(self);
     return result;
 }
-
-// Unk_239a360 (vtable 0x710239a370), declared with its bases for the
-// destructors below: its destructor is another TU's (0x71005e2ee0). Its
-// members are Unk_239a360_Self's (src/gflib3/Unk_5e2700_Task.h). They're
-// spelled out, not a byte array: the thunks address the deleter from the
-// adjusted `this` only when its offsets don't land in an array.
-class Unk_239a360 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    ~Unk_239a360() override;
-    const Unk_239a418_Type* vf_type() override;
-
-    u64 field_60;
-    u64 field_68;
-    u64 field_70;
-    u64 field_78;
-    Unk_239a418_Ref<Unk_239a418> field_80;
-    u32 field_88;
-    Unk_239a360_Field90 field_90;
-    Unk_239a418_Ref<Unk_239a418> field_a8;
-    Unk_239a360_Listeners field_b0;
-    Unk_239a360_Listeners field_e0;
-    nn::os::MutexType field_110;
-    nn::os::MutexType field_130;
-    nn::os::ConditionVariableType field_150;
-    u64 field_158;
-    Unk_239a360_Weak field_160;
-    bool field_170;  // done
-    bool field_171;
-    u64 field_178;
-    u64 field_180;
-    u64 field_188;
-};
-PKMN_SIZE_ASSERT(Unk_239a360, 0x190);
-PKMN_OFFSET_ASSERT(Unk_239a360, field_110, 0x110);
-PKMN_OFFSET_ASSERT(Unk_239a360, field_160, 0x160);
-PKMN_OFFSET_ASSERT(Unk_239a360, field_188, 0x188);
 
 // Its slots 7 and 8 are Unk_5c19b0 and Unk_5c15e0 above. Its destructor is
 // the key function: the vtable, the D0 and the destructor thunks are this
