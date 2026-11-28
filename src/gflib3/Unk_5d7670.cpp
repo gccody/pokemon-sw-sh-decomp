@@ -66,8 +66,10 @@ static_assert(__builtin_offsetof(Unk_2399708, field_290) == 0x290, "Unk_2399708:
 static_assert(__builtin_offsetof(Unk_2399708, field_298) == 0x298, "Unk_2399708::field_298");
 static_assert(__builtin_offsetof(Unk_2399708, field_29c) == 0x29c, "Unk_2399708::field_29c");
 
-// What a node's handle is to, as its lock sees it: any object of gflib3.
-class Unk_2399708_Object : public Unk_239a418 {
+// What a node's handle is to, as its lock sees it: a gflib3 object through
+// its two interfaces (+0x48 and +0x50 of Unk_239a418), the reference holding
+// the first.
+class Unk_2399708_Object : public Unk_239a458, public Unk_239a498 {
 public:
     static const Unk_239a418_Type* Unk_GetType() { return Unk_239a418_GetType(); }
 };
@@ -78,10 +80,10 @@ void Unk_2399708::Unk_5d55f0(Unk_2399590_Arg* arg) {
     Unk_239a418_Ref<Unk_2399708_Object> object = field_290.m_ptr != nullptr
                                                      ? Unk_Lock<Unk_2399708_Object>(field_290.m_ptr)
                                                      : Unk_239a418_Ref<Unk_2399708_Object>();
-    if (object.m_ptr == nullptr && field_29c)
-        return;
-    field_168.Unk_5d2a90(arg);
-    vf8(arg);
+    if (!field_29c || object.m_ptr != nullptr) {
+        field_168.Unk_5d2a90(arg);
+        vf8(arg);
+    }
 }
 
 // 0x71005d57d0
