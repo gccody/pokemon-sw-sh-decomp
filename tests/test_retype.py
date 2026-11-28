@@ -48,8 +48,8 @@ def test_parse_name():
     assert (s.scope, s.ident, s.params, s.codes) == (["Foo"], "bar", ["const Foo*", "u8"], "PKS_h")
     s = R.parse_name("_ZN2nn3pia11Unk_165fb30C2Ev")
     assert (s.scope, s.ident, s.xtor, s.params) == (["nn", "pia", "Unk_165fb30"], "Unk_165fb30", "C2", [])
-    for bad in ("_ZN3FooplEc", "_Z3fooRK3Bar", "_ZNSt3__16vectorIiE9push_backEv", "_Z3fooN2nn3BarE", "foo",
-                "_Z3foo"):
+    for bad in ("_ZN3FooplEc", "_Z3fooFvvE", "_Z3fooRv", "_ZNSt3__16vectorIiE9push_backEv", "_Z3fooN2nn3BarE",
+                "foo", "_Z3foo"):
         with pytest.raises(R.RetypeError):
             R.parse_name(bad)
 
@@ -63,6 +63,12 @@ def test_check_rename():
     with pytest.raises(R.RetypeError, match="number"):
         R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd220jh")
     R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd220jh", force_name=True)
+    R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd220jh", arity=True)
+    with pytest.raises(R.RetypeError, match="identity"):    # --arity changes the number only
+        R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd221jh", arity=True)
+    with pytest.raises(R.RetypeError, match="free function"):   # a member's calls can't be found
+        R.check_rename("_ZN3Foo3barEj", "_ZN3Foo3barEv", arity=True)
+    R.check_rename("_ZN3Foo3barEj", "_ZN3Foo3barEh", arity=True)   # the same number: as without it
     with pytest.raises(R.RetypeError, match="same"):
         R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd220j")
 
@@ -239,3 +245,148 @@ def test_no_forward_declaration_of_builtins_or_old_types():
     old, new = R.check_rename("_Z10Unk_67be60P10Unk_67be60m", "_Z10Unk_67be60P10Unk_67be60PKt")
     out, e = R.edit_text("void Unk_67be60(Unk_67be60* self, u64 value);\n", old, new, generated=False)
     assert out == "void Unk_67be60(Unk_67be60* self, const u16* value);\n"
+
+
+def test_parse_references():
+    """R, O and K of a pointer: `const Foo&`, `Foo&&`, `Foo* const`; their substitutions."""
+    for name, params in (
+            ("_Z11Unk_112e920P11Unk_239a418RK16Unk_241c218_Pair", ["Unk_239a418*", "const Unk_241c218_Pair&"]),
+            ("_ZNK3Foo3barERKS_", ["const Foo&"]),               # its class, by reference
+            ("_Z3fooRKPK3Bar", ["const Bar* const&"]),
+            ("_Z3fooPKP3Bar", ["Bar* const*"]),
+            ("_Z3fooO3Bar", ["Bar&&"]),
+            ("_Z3fooR3BarS0_S_", ["Bar&", "Bar&", "Bar"]),      # S_ = Bar, S0_ = Bar&
+            ("_Z3fooRKhRKj", ["const u8&", "const u32&"]),
+            ("_Z3fooRPv", ["void*&"])):
+        s = R.parse_name(name)
+        assert s.params == params, name
+        assert s.prefix + s.codes == name
+
+
+def test_reference_prototypes():
+    assert R.param_type("const Unk_241c218_Pair& arg") == ("const Unk_241c218_Pair&", " arg")
+    assert R.prototype_codes("Unk_239a418* self, const Unk_241c218_Pair& arg", []) == \
+        "P11Unk_239a418RK16Unk_241c218_Pair"
+    assert R.prototype_codes("const Bar *const &x, Bar &y", []) == "RKPK3BarRS_"
+    assert R.prototype_codes("const Bar&", []) == "RK3Bar"
+
+
+PAIR = """\
+#include "contents/pokecamp/source/Unk_1172690.h"
+
+bool Unk_1174640(Unk_241c3c0* self);
+void Unk_112e920(Unk_239a418* self, const Unk_241c218_Pair& arg);
+
+// 0x7101172eb0
+void Unk_1172eb0(Unk_241c218_Self* self) {
+    Unk_112e920(self->field_0, self->field_1a0);
+}
+"""
+
+
+def test_edit_reference_parameter():
+    """From a reference to one of another type, a forward declaration of it; and back."""
+    old, new = R.check_rename("_Z11Unk_112e920P11Unk_239a418RK16Unk_241c218_Pair",
+                              "_Z11Unk_112e920P11Unk_239a418RK15Unk_241c218_Vec")
+    out, e = R.edit_text(PAIR, old, new, generated=False)
+    assert e.rewrote == [4]
+    assert "\nstruct Unk_241c218_Vec;\nvoid Unk_112e920(Unk_239a418* self, const Unk_241c218_Vec& arg);\n" in out
+    assert "    Unk_112e920(self->field_0, self->field_1a0);" in out   # the call isn't a prototype
+    back, e2 = R.edit_text(out, new, old, generated=False)
+    assert "void Unk_112e920(Unk_239a418* self, const Unk_241c218_Pair& arg);" in back and e2.rewrote == [5]
+    # to a pointer and to a value
+    _, ptr = R.check_rename(old.prefix + old.codes, "_Z11Unk_112e920P11Unk_239a418PK16Unk_241c218_Pair")
+    out, _ = R.edit_text(PAIR, old, ptr, generated=False)
+    assert "void Unk_112e920(Unk_239a418* self, const Unk_241c218_Pair* arg);" in out
+
+
+FORWARDERS = """\
+// Scope: common
+#include <types.h>
+
+// Called by forwarders. Placeholders: their real signatures aren't known.
+void Unk_5cbcf0(void* self);
+
+// 0x71005cbb80
+void Unk_23991b0::vf6() {
+    Unk_5cbcf0(this);
+}
+
+// 0x71005cbc30: calls Unk_5cbcf0(this) (a comment, not a call)
+void Unk_2399200::vf5() {
+    Unk_5cbcf0(this);
+}
+"""
+
+GETTER = """\
+const Unk_Type* Unk_5cbcf0(void* self);
+
+struct Unk_Object {
+    static const Unk_Type* Unk_GetType() { return Unk_5cbcf0(nullptr); }
+};
+
+// 0x7100ce3aa0
+bool Unk_ce3a10_Object::vf69() {
+    return p->Unk_5cbcf0(x) && Unk_5cbcf0(nullptr) != nullptr;
+}
+"""
+
+
+def test_arity_rewrites_forwarders_and_lists_hand_calls():
+    old, new = R.check_rename("_Z10Unk_5cbcf0Pv", "_Z10Unk_5cbcf0v", arity=True)
+    out, e = R.edit_text(FORWARDERS, old, new, generated=True, calls=True)
+    assert "void Unk_5cbcf0();\n" in out and out.count("    Unk_5cbcf0();\n") == 2
+    assert "calls Unk_5cbcf0(this) (a comment" in out
+    assert e.rewrote == [5] and e.calls == [9, 14] and not e.bad_calls
+    # without --arity the calls stay
+    out0, e0 = R.edit_text(FORWARDERS, old, new, generated=True)
+    assert out0.count("Unk_5cbcf0(this);") == 2 and not e0.calls
+    # hand-written: the declaration, never a call (listed); a member's call isn't this function's
+    out, e = R.edit_text(GETTER, old, new, generated=False, calls=True)
+    assert out.startswith("const Unk_Type* Unk_5cbcf0();\n") and out.count("Unk_5cbcf0(nullptr)") == 2
+    assert e.hand_calls == [(4, 1), (9, 1)] and not e.calls
+    # ... and once they're fixed, nothing to list
+    fixed = GETTER.replace("Unk_5cbcf0(nullptr)", "Unk_5cbcf0()")
+    _, e = R.edit_text(fixed, old, new, generated=False, calls=True)
+    assert not e.hand_calls and e.rewrote == [1]
+    # a generated call it can't drop an argument of, or one that would need one more
+    _, e = R.edit_text(FORWARDERS.replace("Unk_5cbcf0(this);\n}\n\n//", "Unk_5cbcf0(f(this));\n}\n\n//"),
+                       old, new, generated=True, calls=True)
+    assert e.bad_calls == [(9, 1)] and e.calls == [14]
+    more_old, more_new = R.check_rename("_Z10Unk_5cbcf0Pv", "_Z10Unk_5cbcf0Pvh", arity=True)
+    out, e = R.edit_text(FORWARDERS, more_old, more_new, generated=True, calls=True)
+    assert "void Unk_5cbcf0(void* self, u8);" in out and e.bad_calls == [(9, 1), (14, 1)]
+
+
+def test_main_arity(tmp_path, functions_csv, monkeypatch, capsys):
+    (tmp_path / "src" / "unsorted" / "virtual").mkdir(parents=True)
+    (tmp_path / "src" / "field").mkdir(parents=True)
+    gen = tmp_path / "src" / "unsorted" / "virtual" / "Unk_59e460.cpp"
+    hand = tmp_path / "src" / "field" / "Unk_ce3a10.cpp"
+    gen.write_text(FORWARDERS, encoding="utf-8")
+    hand.write_text(GETTER, encoding="utf-8")
+    csv = functions_csv("0x00000071005cbb80,4,0x00000071005cbb80,4,common,O,_ZN11Unk_23991b03vf6Ev",
+                        "0x00000071005cbcf0,296,0x00000071005cbcf0,296,common,U,_Z10Unk_5cbcf0Pv",
+                        "0x0000007100ce3aa0,64,0x0000007100ce3aa0,64,common,M,_ZN17Unk_ce3a10_Object4vf69Ev")
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    monkeypatch.setattr(R, "FUNCTIONS_CSV", csv)
+    monkeypatch.setattr(R, "run_check", lambda addrs, update=False, build=True:
+                        (True, "", {0x5cbb80: True, 0xce3aa0: False}))
+    before = csv.read_text()
+    assert R.main(["0x71005cbcf0", "_Z10Unk_5cbcf0v", "--apply"]) == 2         # another number: --arity
+    assert R.main(["0x71005cbcf0", "_Z10Unk_5cbcf0v", "--arity", "--apply"]) == 1   # the hand-written calls
+    out = capsys.readouterr().out
+    assert "src/field/Unk_ce3a10.cpp:4: a hand-written call with 1 argument" in out
+    assert csv.read_text() == before and gen.read_text() == FORWARDERS and hand.read_text() == GETTER
+    # fixed by hand: it applies, the forwarders' calls rewritten
+    hand.write_text(GETTER.replace("Unk_5cbcf0(nullptr)", "Unk_5cbcf0()"), encoding="utf-8")
+    assert R.main(["0x71005cbcf0", "_Z10Unk_5cbcf0v", "--arity", "--apply"]) == 0
+    assert gen.read_text().count("Unk_5cbcf0();") == 3 and hand.read_text().startswith("const Unk_Type* Unk_5cbcf0();")
+    assert {f.sword: f.name for f in read_functions_csv(csv)}[0x5cbcf0] == "_Z10Unk_5cbcf0v"
+    # or left as they are with --hand-callers-fixed (the build judges them)
+    gen.write_text(FORWARDERS, encoding="utf-8")
+    hand.write_text(GETTER, encoding="utf-8")
+    csv.write_text(before)
+    assert R.main(["0x71005cbcf0", "_Z10Unk_5cbcf0v", "--arity", "--hand-callers-fixed", "--apply"]) == 0
+    assert "Unk_5cbcf0(nullptr)" in hand.read_text() and "Unk_5cbcf0(this)" in gen.read_text()  # the comment
+    assert gen.read_text().count("    Unk_5cbcf0();") == 2
