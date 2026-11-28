@@ -1,10 +1,9 @@
 #pragma once
 // gflib3's object Unk_23c1b18 (vtable 0x71023c1b28) and the class on it
 // Unk_2399bf0 (vtable 0x7102399c00), whose vtable, constructors and
-// destructors are src/gflib3/Unk_5db1b0.cpp's. The declarations are those of
-// src/unsorted/Unk_1163f80_Bases.h (which can include this header instead of
-// its copies), with the constructors this TU defines. Placeholder names:
-// rename once the classes are known.
+// destructors are src/gflib3/Unk_5db1b0.cpp's. The classes on it include
+// this (src/unsorted/Unk_1163f80_Bases.h, src/unsorted/Unk_c1c7a0.cpp).
+// Placeholder names: rename once the classes are known.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
