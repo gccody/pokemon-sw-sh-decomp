@@ -4,6 +4,10 @@
 // functions, so their vtables and destructor thunks are emitted here.
 #include "contents/comp_organize/source/state/Unk_ba6c40.h"
 
+// Unk_c46830 and moving a name (Unk_27e15e0_MoveName), as the mystery gift
+// app's slot 15 uses them.
+#include "unsorted/Unk_f67230.h"
+
 struct Unk_14abe00_Parts;
 struct Unk_e7f7c0;
 
@@ -15,6 +19,7 @@ u64 Unk_e7f7c0_get(const Unk_e7f7c0* self);
 void Unk_67d450(Unk_239a418* object, u64* arg1, Unk_239a418* arg2);
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg);
 void Unk_1315b90(void* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
+bool Unk_ea4740(const void* input, u64 mask);
 
 // What Unk_e7eb10 returns a reference to: a reference of its own.
 class Unk_e7eb10_Object : public Unk_239a418 {
@@ -35,6 +40,37 @@ Unk_23d3008::~Unk_23d3008() {}
 // 0x7100ba6d30, thunks 0x7100ba6f80 (+0x48) and 0x7100ba6ff0 (+0x50)
 const Unk_239a418_Type* Unk_23d3008::vf_type() {
     return Unk_GetType();
+}
+
+// 0x7100ba64d0 (slot 14): its layout's files.
+void Unk_ba64d0(Unk_23d3008*, Unk_23f4660_Name* layout, Unk_23f4660_Name* uikit) {
+    {
+        const char* path =
+            "bin/appli/competition_organize/bin/competition_organize_regulation_00_lyt.bin";
+        Unk_27e15e0_MoveName(*layout, Unk_c46830(path));
+    }
+    {
+        const char* path =
+            "bin/appli/competition_organize/bin/uikit_competition_organize_regulation_00.bin";
+        Unk_27e15e0_MoveName(*uikit, Unk_c46830(path));
+    }
+}
+
+// 0x7100ba66b0 (slot 16): with all three inputs held, runs the third callable
+// every 90 frames.
+bool Unk_ba66b0(Unk_23d3008* self, const void* input) {
+    if (Unk_ea4740(input, 0x80) && Unk_ea4740(input, 0x40) && Unk_ea4740(input, 0x10)) {
+        if (--self->field_760 <= 0) {
+            self->field_760 = 90;
+            if (self->field_6e0.field_0.field_0 == nullptr)
+                return false;
+            self->field_6e0.field_0.field_0(self->field_6e0.field_20);
+            return true;
+        }
+        return false;
+    }
+    self->field_760 = 90;
+    return false;
 }
 
 // The invoker of a callable whose storage holds an Unk_23d3008: runs that

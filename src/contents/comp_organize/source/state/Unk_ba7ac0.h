@@ -56,6 +56,10 @@ static_assert(sizeof(Unk_23d3240_Name) == 100, "Unk_23d3240_Name");
 // show.
 class Unk_23d3240_Parts {
 public:
+    // Without a prefix: value-initialise it (`Unk_23d3240_Parts parts{}`) to
+    // have none.
+    Unk_23d3240_Parts() = default;
+
     explicit Unk_23d3240_Parts(const Unk_23d3240_Name& prefix) {
         char str[100] = {};
         snprintf(str, sizeof(str), "%s", prefix.field_0);
