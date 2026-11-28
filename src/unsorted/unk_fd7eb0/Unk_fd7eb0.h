@@ -177,7 +177,11 @@ struct Unk_fd7eb0_68 {
     u8 field_8c;
     u8 _8d[0xd80 - 0x8d];
     Unk_fd7eb0_d80* field_d80;
-    u8 _d88[0xee8 - 0xd88];
+    u8 _d88[0xd98 - 0xd88];
+    Unk_fd7eb0_Ref field_d98;
+    u8 _da0[0x8];
+    Unk_fd7eb0_Ref field_da8;
+    u8 _db0[0xee8 - 0xdb0];
     Unk_fd7eb0_Ref field_ee8;
     Unk_fd7eb0_ef0* field_ef0;
     Unk_fd7eb0_Optional<Unk_fd7eb0_Entries> field_ef8;
@@ -186,6 +190,8 @@ struct Unk_fd7eb0_68 {
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_8c, 0x8c);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_d80, 0xd80);
+PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_d98, 0xd98);
+PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_da8, 0xda8);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_ee8, 0xee8);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_ef0, 0xef0);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_68, field_ef8, 0xef8);
@@ -196,6 +202,9 @@ class Unk_fd7eb0_Listener {
 public:
     virtual void vf0();
     virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
 };
 
 // A pointer that is only used while its handle's count isn't zero.
@@ -216,9 +225,18 @@ struct Unk_fd7eb0_Slot {
     u8 field_1a;
     u8 field_1b;
     u32 field_1c;
-    u32 field_20;
+    bool field_20;
+    u8 _21[3];
 };
 PKMN_SIZE_ASSERT(Unk_fd7eb0_Slot, 0x24);
+PKMN_OFFSET_ASSERT(Unk_fd7eb0_Slot, field_20, 0x20);
+
+// Two bytes, stored together at an odd offset of what the object holds at +0x60.
+struct Unk_fd7eb0_Pair {
+    u8 field_0;
+    u8 field_1;
+};
+PKMN_SIZE_ASSERT(Unk_fd7eb0_Pair, 0x2);
 
 // What the object holds at +0x60.
 struct Unk_fd7eb0_60 {
@@ -230,13 +248,15 @@ struct Unk_fd7eb0_60 {
     u16 field_168[11];
     u8 _17e[0x184 - 0x17e];
     u32 field_184;
-    u8 _188[0x198 - 0x188];
+    u8 _188[0x18f - 0x188];
+    Unk_fd7eb0_Pair field_18f[4];
     Unk_fd7eb0_Weak field_198;
 };
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_60, field_54, 0x54);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_60, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_60, field_168, 0x168);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_60, field_184, 0x184);
+PKMN_OFFSET_ASSERT(Unk_fd7eb0_60, field_18f, 0x18f);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0_60, field_198, 0x198);
 
 // The object.

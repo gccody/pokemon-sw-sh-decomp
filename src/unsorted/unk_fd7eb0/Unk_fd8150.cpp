@@ -73,6 +73,44 @@ void Unk_fd8600_setName(Unk_fd7eb0* self, const u16* name, u8 kind) {
     self->field_60->field_184 = Unk_7c2af0(kind, false);
 }
 
+// 0x7100fd8660
+void Unk_fd8660_notify(Unk_fd7eb0* self) {
+    if (Unk_fd7eb0_Listener* listener = self->field_60->field_198.Get())
+        listener->vf3();
+}
+
+// 0x7100fd8690
+void Unk_fd8690_setSlotFlag(Unk_fd7eb0* self, u8 index, bool flag) {
+    self->field_60->field_b8[index].field_20 = flag;
+}
+
+// 0x7100fd86b0
+void Unk_fd86b0_setPair(Unk_fd7eb0* self, u8 index, Unk_fd7eb0_Pair pair) {
+    self->field_60->field_18f[index] = pair;
+}
+
+// 0x7100fd86e0
+void Unk_fd86e0_notify(Unk_fd7eb0* self) {
+    if (Unk_fd7eb0_Listener* listener = self->field_60->field_198.Get())
+        listener->vf2();
+}
+
+// 0x7100fd8720
+void Unk_fd8720_notify(Unk_fd7eb0* self) {
+    if (Unk_fd7eb0_Listener* listener = self->field_60->field_198.Get())
+        listener->vf4();
+}
+
+// 0x7100fd8750
+Unk_fd7eb0_Ref Unk_fd8750_getRef(const Unk_fd7eb0* self) {
+    return self->field_68->field_d98;
+}
+
+// 0x7100fd8780
+Unk_fd7eb0_Ref Unk_fd8780_getRef(const Unk_fd7eb0* self) {
+    return self->field_68->field_da8;
+}
+
 // 0x7100fd87b0
 Unk_fd7eb0_Ref Unk_fd87b0_getRef(const Unk_fd7eb0* self) {
     return self->field_68->field_ee8;
