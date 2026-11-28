@@ -5,7 +5,6 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_add5d0(void* self);
 void Unk_ae43b0(void* self);
 void Unk_15b6e10(void* self);
 
@@ -243,11 +242,6 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23ca1a8, field_5f0, 0x5f0);
 
-// 0x7100add3c0
-void Unk_23ca1a8::vf6() {
-    Unk_add5d0(this);
-}
-
 // 0x7100add260
 u32 Unk_23ca1a8::vf16() {
     return 0;
@@ -256,33 +250,6 @@ u32 Unk_23ca1a8::vf16() {
 // 0x7100add3d0
 void Unk_23ca1a8::vf17() {
     field_5f0->field_58 = field_5f0->field_58 & 0xfe;
-}
-
-class Unk_23ca248 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100add4d0
-void Unk_23ca248::vf5() {
-    Unk_add5d0(this);
-}
-
-class Unk_23ca288 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100add4e0
-void Unk_23ca288::vf0() {
-    Unk_add5d0(this);
 }
 
 class Unk_23ca420 {
