@@ -40,25 +40,30 @@ PKMN_OFFSET_ASSERT(Unk_87e3b0_Entry, get, 0x8);
 PKMN_SIZE_ASSERT(Unk_87e3b0_Entry, 0x10);
 extern const Unk_87e3b0_Entry Unk_23b6e70[0xfb] __attribute__((visibility("hidden")));
 
-static Unk_87e3b0_Getter Unk_87e3b0_Find(u16 key) {
+static const Unk_87e3b0_Entry* Unk_87e3b0_Find(u16 key) {
     for (u32 i = 0; i < 0xfb; i++) {
         if (Unk_23b6e70[i].key == key)
-            return Unk_23b6e70[i].get;
+            return &Unk_23b6e70[i];
     }
     return nullptr;
 }
 
+// NON_MATCHING: Unk_7e8c70's owner and count parameters are bytes (it
+// passes them on to Unk_7eadb0 and a strb; this function passes w23 and the
+// count's unmasked register), but its placeholder name has them as u32, so
+// they get zero-extended here (two extra `and`s). Declared with u8 there, it
+// matches.
 // 0x710087e3b0
 void Unk_87e3b0(void* self, Unk_7ee6b0* poke) {
     u32 value = Unk_7eef50(poke, 0x12);
-    Unk_87e3b0_Getter get = Unk_87e3b0_Find(value);
-    if (get == nullptr)
+    const Unk_87e3b0_Entry* entry = Unk_87e3b0_Find(value);
+    if (entry == nullptr)
         return;
     u32 info;
-    const u8* handlers = get(&info);
+    const u8* handlers = entry->get(&info);
     if (handlers == nullptr)
         return;
-    u8 owner = Unk_7ee6b0_getField7d(poke);
+    u32 owner = Unk_7ee6b0_getField7d(poke);
     u16 arg4 = Unk_7ef3d0(poke, 0xc);
     u32 arg3 = info >> 16;
     if (arg3 == 0)
@@ -107,8 +112,8 @@ void Unk_87e5f0(void* self, u8 pokeId, u32 index) {
         return;
     Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), index, 0);
     Unk_840b50_Arg arg;
-    arg.field_0 = pokeId;
     arg.field_1 = 1;
+    arg.field_0 = pokeId;
     Unk_803d20_set(reinterpret_cast<Unk_803d20*>(&arg.field_4), 2, 0x114);
     Unk_803d60(&arg.field_4, target);
     Unk_803e10_set(reinterpret_cast<Unk_803e10*>(&arg.field_4));
