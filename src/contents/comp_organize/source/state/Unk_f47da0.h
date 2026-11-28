@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_23f43c8.h"
 
 // A container allocator, 0x18 bytes: allocates through slot 2 of its
 // allocator (slot 23 when that fails) and frees through slot 3, both with an
@@ -154,3 +155,106 @@ public:
 };
 static_assert(sizeof(Unk_23fdc28) == 0xf0, "Unk_23fdc28");
 PKMN_OFFSET_ASSERT(Unk_23fdc28, field_60, 0x60);
+
+// The live tournament state (Unk_23fda38, vtable 0x71023fda48), 0x118 bytes:
+// a state (Unk_23f43c8) with four interfaces after it, at +0x78, +0x80, +0x88
+// and +0x90, then six references and its flags. Its overrides of the
+// interfaces' functions get slots 11 to 17 of its primary vtable; their
+// thunks (with the bodies inlined) are named after the interfaces' vtables in
+// src/unsorted/virtual, so they're declared here as functions of its own.
+
+// The interface at +0x78 (vtable 0x71023fdb50, 10 slots).
+class Unk_23fda38_Base78 {
+public:
+    virtual ~Unk_23fda38_Base78() {}
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+};
+
+// The interface at +0x80 (vtable 0x71023fdbb0, 8 slots, no destructor).
+class Unk_23fda38_Base80 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+};
+
+// The interface at +0x88 (vtable 0x71023fdc00, 2 slots).
+class Unk_23fda38_Base88 {
+public:
+    virtual void vf0(u64 arg1, u64 arg2);
+    virtual void vf1();
+};
+
+// The interface at +0x90 (vtable 0x71023fdc20, 1 slot).
+class Unk_23fda38_Base90 {
+public:
+    virtual void vf0(u32 arg1);
+};
+
+// What the reference at +0xe8 holds: slot 15 reads +0x2a0 of it.
+class Unk_23fda38_e8 : public Unk_239a418 {
+public:
+    u8 _60[0x240];
+    u64 field_2a0;
+};
+PKMN_OFFSET_ASSERT(Unk_23fda38_e8, field_2a0, 0x2a0);
+
+// claims Unk_23fda38
+class Unk_23fda38 : public Unk_23f43c8,
+                    public Unk_23fda38_Base78,
+                    public Unk_23fda38_Base80,
+                    public Unk_23fda38_Base88,
+                    public Unk_23fda38_Base90 {
+public:
+    // Too big to be inlined: vf_type and its thunks tail-call it (0x7100f48700).
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f43c8::Unk_GetType());
+        return &type;
+    }
+
+    ~Unk_23fda38() override;
+    const Unk_239a418_Type* vf_type() override;
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15(u64 /*unused*/, u64 arg2);
+    virtual void vf16();
+    virtual void vf17();
+    // 0x7100f47920
+    void Unk_f47920();
+
+    Unk_239a418_Ref<Unk_239a418> field_98;
+    Unk_239a418_Ref<Unk_239a418> field_a0;
+    u8 _a8[0x2c];
+    u32 field_d4;
+    u8 field_d8;
+    u8 _d9[0x7];
+    u32 field_e0;
+    Unk_239a418_Ref<Unk_23fda38_e8> field_e8;
+    Unk_239a418_Ref<Unk_239a418> field_f0;
+    u8 field_f8;
+    Unk_239a418_Ref<Unk_239a418> field_100;
+    u64 field_108;
+    Unk_239a418_Ref<Unk_239a418> field_110;
+};
+static_assert(sizeof(Unk_23fda38) == 0x118, "Unk_23fda38");
+PKMN_OFFSET_ASSERT(Unk_23fda38, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_23fda38, field_d4, 0xd4);
+PKMN_OFFSET_ASSERT(Unk_23fda38, field_d8, 0xd8);
+PKMN_OFFSET_ASSERT(Unk_23fda38, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_23fda38, field_e8, 0xe8);
+PKMN_OFFSET_ASSERT(Unk_23fda38, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_23fda38, field_110, 0x110);

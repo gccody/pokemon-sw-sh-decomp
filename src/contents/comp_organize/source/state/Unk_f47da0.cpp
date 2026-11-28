@@ -34,3 +34,69 @@ Unk_23fdc28::~Unk_23fdc28() {}
 
 // 0x7100f48c70
 template Unk_23fdc28* Unk_New::Create<Unk_23fdc28>(Unk_239a418_Allocator*);
+
+// Tail-called by slot 15. A placeholder.
+void Unk_6d7ac0(u64, u64, u32);
+
+// 0x7100f479f0
+void Unk_23fda38::vf11() {
+    if (field_e0 == 8) {
+        field_e0 = 9;
+        field_d8 = 0;
+        return;
+    }
+    field_d4 = 0x14;
+    field_d8 = 0;
+}
+
+// 0x7100f47ab0
+void Unk_23fda38::vf13() {}
+
+// 0x7100f47ad0
+void Unk_23fda38::vf14() {
+    field_f8 = 1;
+}
+
+// 0x7100f47af0
+void Unk_23fda38::vf15(u64 /*unused*/, u64 arg2) {
+    if (field_e8.Get() != nullptr)
+        Unk_6d7ac0(field_e8.Get()->field_2a0, arg2, 1);
+}
+
+// 0x7100f47fe0, 0x7100f480d0 (D0), thunks 0x7100f480f0/0x7100f48100 (+0x48),
+// 0x7100f48130/0x7100f48140 (+0x50) and 0x7100f48150/0x7100f48160 (+0x78).
+Unk_23fda38::~Unk_23fda38() {}
+
+// 0x7100f480e0, thunks 0x7100f48110 (+0x48) and 0x7100f48120 (+0x50).
+const Unk_239a418_Type* Unk_23fda38::vf_type() {
+    return Unk_GetType();
+}
+
+// The state and its handle (what a callable of the state keeps).
+struct Unk_f48ad0 {
+    Unk_23fda38* field_0;
+    Unk_239a418_Handle* field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_f48ad0, field_8, 0x8);
+
+// 0x7100f48ad0: while the state is alive, clears its +0xd8 flag.
+void Unk_f48ad0_call(const Unk_f48ad0* self) {
+    Unk_23fda38* target = self->field_0;
+    if (self->field_8 != nullptr && self->field_8->field_54.load() != 0)
+        target->field_d8 = 0;
+}
+
+struct Unk_f48b90 {
+    Unk_23fda38* field_0;
+    Unk_239a418_Handle* field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_f48b90, field_8, 0x8);
+
+// 0x7100f48b90: the same, after 0x7100f47920.
+void Unk_f48b90_call(const Unk_f48b90* self) {
+    Unk_23fda38* target = self->field_0;
+    if (self->field_8 != nullptr && self->field_8->field_54.load() != 0) {
+        target->Unk_f47920();
+        target->field_d8 = 0;
+    }
+}
