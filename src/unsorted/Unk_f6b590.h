@@ -23,15 +23,6 @@ struct Unk_27e15d0 {
     }
 };
 
-// Unk_27e15e0's state (+0x5e0), a flag (cleared by the constructor) and a
-// handle (+0x5e8).
-struct Unk_23ff740_5e0 {
-    u32 field_0;
-    bool field_4;
-    u64 field_8;
-};
-static_assert(sizeof(Unk_23ff740_5e0) == 0x10, "Unk_23ff740_5e0");
-
 // claims Unk_23ff740
 class Unk_23ff740 : public Unk_27e15e0 {
 public:
@@ -45,12 +36,11 @@ public:
     virtual void vf21();
     virtual void vf22();
 
-    // Unk_27e15e0's members from field_5e0 on, as its header doesn't declare
-    // them all (its _5e4).
-    Unk_23ff740_5e0& field_5e0_() { return reinterpret_cast<Unk_23ff740_5e0&>(field_5e0); }
-    const Unk_23ff740_5e0& field_5e0_() const {
-        return reinterpret_cast<const Unk_23ff740_5e0&>(field_5e0);
-    }
+    // Unk_27e15e0's members after field_5e0, not declared in its header (its
+    // _5e4): a flag (cleared by the constructor) and a handle at +0x5e8.
+    bool& field_5e4() { return reinterpret_cast<bool&>(_5e4[0]); }
+    bool field_5e4() const { return reinterpret_cast<const bool&>(_5e4[0]); }
+    u64 field_5e8() const { return *reinterpret_cast<const u64*>(&_5e4[4]); }
 
     u64 field_5f0;
     u8 _5f8[0x78];

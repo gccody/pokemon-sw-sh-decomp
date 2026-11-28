@@ -10,6 +10,14 @@ void Unk_e80580(u64 view, u32 arg1, u32 arg2);
 struct Unk_e807f0;
 void Unk_e807f0_call(Unk_e807f0* self, bool value);
 
+// What Unk_14e6550 reads through its second argument: two u32s (it
+// multiplies one by a width and adds the other, as a cell's column and row).
+struct Unk_14e6550_Cell {
+    u32 field_0;
+    u32 field_4;
+};
+static_assert(sizeof(Unk_14e6550_Cell) == 8, "Unk_14e6550_Cell");
+
 // What slot 12 hands the forwarded-to object in state 2: five (kind, object)
 // entries, the unused ones of kind 8.
 struct Unk_f6b600_Entry {
@@ -21,11 +29,11 @@ static_assert(sizeof(Unk_f6b600_Entry) == 0x10, "Unk_f6b600_Entry");
 // 0x7100f6b590
 void Unk_f6b590(Unk_23ff740* self, u32 state) {
     Unk_f6c620(self, state);
-    Unk_23ff740_5e0& state_ = self->field_5e0_();
-    state_.field_0 = -1;
-    state_.field_4 = false;
-    u64 arg = 0;
-    Unk_14e6550(state_.field_8, &arg, 1, 0);
+    self->field_5e0 = -1;
+    self->field_5e4() = false;
+    u64 handle = self->field_5e8();
+    Unk_14e6550_Cell cell = {0, 0};
+    Unk_14e6550(handle, &cell, 1, 0);
     if (state == 3 && self->field_5d8)
         self->field_5d8->vf1();
 }
@@ -57,10 +65,9 @@ void Unk_f6b600(Unk_23ff740* self, u32 state) {
 
 // 0x7100f6b6e0
 u32 Unk_f6b6e0(const Unk_23ff740* self) {
-    const Unk_23ff740_5e0& state = self->field_5e0_();
-    if (state.field_4)
+    if (self->field_5e4())
         return 1;
-    switch (state.field_0) {
+    switch (self->field_5e0) {
         case 0:
             return 2;
         case 1:
