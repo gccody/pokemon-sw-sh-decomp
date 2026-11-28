@@ -1,13 +1,18 @@
 // Scope: common
 // NEX 4.6.8's PseudoGlobalVariableRoot (RTTI: N2nn3nex24PseudoGlobalVariableRootE):
 // its destructor, which the variables' D2s call (it isn't inlined: another TU),
-// and the list of the variables. Then the instance index's setter and qBuffer's
-// (N2nn3nex7qBufferE) constructors, assignment and appends, as free functions
-// over its fields (PseudoGlobalVariableRootBuffer.h).
+// and the list of the variables. PseudoSingleton's constructor and D0
+// (N2nn3nex15PseudoSingletonE, derived from N2nn3nex15InstanceControlE, whose
+// constructor and destructor are inline here: the original's TU is
+// OnlineCore/src/Core/InstantiationContext.cpp, which defines them). Then the
+// instance index's setter and qBuffer's (N2nn3nex7qBufferE) constructors,
+// assignment and appends, as free functions over its fields
+// (PseudoGlobalVariableRootBuffer.h).
 #include <cstring>
 #include <new>
 
 #include <nn/nex/PseudoGlobalVariable.h>
+#include <nn/nex/qVector.h>
 
 #include "PseudoGlobalVariableRootBuffer.h"
 
@@ -25,6 +30,131 @@ namespace nex {
 
 // 0x71015cefa0 (D2), 0x71015cefb0 (D0)
 PseudoGlobalVariableRoot::~PseudoGlobalVariableRoot() {}
+
+}  // namespace nex
+}  // namespace nn
+
+#define UNK_INSTANTIATION_CONTEXT_FILE \
+    "C:/home/ws/hac-appor/Pack/7923402a/OnlineCore/src/Core/InstantiationContext.cpp"
+
+// 0x71015b8dc0: reports an error (source file, line, result code).
+void Unk_15b8dc0(const char* file, u32 line, u32 code, u32 arg);
+// 0x71006a5230: the calling thread's instance index, in a thread-local table.
+u32* Unk_6a5230(void* key);
+
+namespace nn {
+namespace nex {
+
+class InstanceControl;
+
+// N2nn3nex15CriticalSectionE (as lib/nex/Unk_15b9290.cpp declares it):
+// vf2 enters it, vf4 leaves it.
+class CriticalSection : public RootObject {
+public:
+    ~CriticalSection() override;
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual u32 vf5();
+    virtual u32 vf6();
+
+    u8 _8[0x40];
+};
+PKMN_SIZE_ASSERT(CriticalSection, 0x48);
+
+}  // namespace nex
+}  // namespace nn
+
+// 0x71027f3840: the lock of the instances' table.
+extern nn::nex::CriticalSection Unk_27f3840;
+
+// The lock held for the scope.
+class Unk_ScopedLock {
+public:
+    explicit Unk_ScopedLock(nn::nex::CriticalSection* cs) : m_cs(cs) { m_cs->vf2(); }
+    ~Unk_ScopedLock() { m_cs->vf4(); }
+
+    nn::nex::CriticalSection* m_cs;
+};
+
+// 0x71027f3770: each instance's pseudo-singletons (by their ID), the default
+// instance's and each thread's (as lib/nex/Unk_15b9290.cpp declares it).
+struct Unk_27f3770_Entry {
+    u8 _0[0x8];
+    nn::nex::InstanceControl* m_singletons[17];
+};
+struct Unk_27f3770_t {
+    u8 _0[0x10];
+    nn::nex::InstanceControl* m_singletons[17];
+    u8 _98[0x8];
+    nn::nex::qVector<Unk_27f3770_Entry*>* m_threads;
+};
+PKMN_OFFSET_ASSERT(Unk_27f3770_t, m_threads, 0xa0);
+extern Unk_27f3770_t Unk_27f3770;
+
+// 0x71015cdc00: puts an instance control in the table (for instance `index`),
+// false if it can't.
+bool Unk_15cdc00(Unk_27f3770_t* table, nn::nex::InstanceControl* control, u32 id, u32 index);
+
+// The calling thread's instance index (0: the default instance).
+inline u32 Unk_CurrentInstanceIndex() {
+    return Unk_27f3838 ? *Unk_6a5230(Unk_27f3830) : 0;
+}
+
+namespace nn {
+namespace nex {
+
+// N2nn3nex15InstanceControlE: an object registered in the instances' table
+// under an ID. Its destructor is 0x71015cdd00 (D2) and 0x71015cddc0 (D0).
+class InstanceControl : public RootObject {
+public:
+    InstanceControl(u32 id, u32 index) {
+        Unk_ScopedLock lock(&Unk_27f3840);
+        m_registered = false;
+        if (Unk_15cdc00(&Unk_27f3770, this, id, index)) {
+            m_index = index;
+            m_id = id;
+            field_10 = 0;
+            m_registered = true;
+        }
+    }
+    ~InstanceControl() override {
+        Unk_ScopedLock lock(&Unk_27f3840);
+        if (m_registered) {
+            if (m_index == 0) {
+                if (m_id >= 17) {
+                    Unk_15b8dc0(UNK_INSTANTIATION_CONTEXT_FILE, 85, 0xe0000003, 0);
+                } else {
+                    Unk_27f3770.m_singletons[m_id] = nullptr;
+                }
+            } else {
+                if (m_id >= 17) {
+                    Unk_15b8dc0(UNK_INSTANTIATION_CONTEXT_FILE, 85, 0xe0000003, 0);
+                } else {
+                    (*Unk_27f3770.m_threads)[m_index]->m_singletons[m_id] = nullptr;
+                }
+            }
+        }
+    }
+
+    u32 m_index;
+    u32 m_id;
+    u64 field_10;
+    bool m_registered;
+};
+PKMN_OFFSET_ASSERT(InstanceControl, m_registered, 0x18);
+PKMN_SIZE_ASSERT(InstanceControl, 0x20);
+
+// N2nn3nex15PseudoSingletonE
+// (its implicit destructor: the D0 0x71015cf090, emitted with the vtable;
+// the D2 is InstanceControl's)
+class PseudoSingleton : public InstanceControl {
+public:
+    PseudoSingleton(u32 id);
+};
+
+// 0x71015cefc0
+PseudoSingleton::PseudoSingleton(u32 id) : InstanceControl(id, Unk_CurrentInstanceIndex()) {}
 
 }  // namespace nex
 }  // namespace nn
