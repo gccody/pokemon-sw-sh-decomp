@@ -47,6 +47,14 @@ PKMN_SIZE_ASSERT(Unk_241b710_CallableOps, 0x20);
 // A callable, the shape of Unk_2399928_Callable (src/gflib3/Unk_5d7670.cpp):
 // its functions, then the storage (+0x20).
 struct Unk_241b710_Callable {
+    Unk_241b710_Callable() : field_0() {}
+    ~Unk_241b710_Callable() {
+        if (void (*dispose)(void*) = field_0.field_8) {
+            field_0 = Unk_241b710_CallableOps();
+            dispose(field_20);
+        }
+    }
+
     bool operator()(Unk_241b710_Self* arg) { return field_0.field_0(field_20, arg); }
 
     // Whether it accepts `arg`: an empty one does.
