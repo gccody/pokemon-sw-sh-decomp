@@ -3064,6 +3064,63 @@ for scalars (a 300-byte write, 556-byte overwrite and 508-byte add per type,
 ... for u8, u16, u32, s16, ...) and are shared by the types of one code, as
 are their typed writers, which aren't decompiled.
 
+### The block store's classes (`tools/blockgen.py`, 2026-11-28)
+
+The classes that own one block of the store derive from `Unk_2431de8`
+(vtable 0x7102431858, now declared once in `src/unsorted/Unk_2431de8.h`,
+which the hand-written headers `Unk_13630d0.h`, `Unk_136af10.h`,
+`Unk_136c4d0.h`, `Unk_138f100.h` and `Unk_1392d70.h` include instead of a
+copy each): vf7 resets the block (and writes it), vf8 reads it from the
+store, vf9 writes it. 32 vtable groups have the base's `vf_type` in slot 6
+(three vtables each, the object's interfaces at +0x48 and +0x50). Much of
+their code is one template but for the block's size, its key and the store
+instances it calls, so `tools/blockgen.py` writes them, one TU per class in
+`src/unsorted/blocks` (`Unk_<vtable start>.cpp`), from what it reads in the
+instructions:
+
+- the destructor, always: it's the key function, and D2, D0 and the four
+  thunks are the object's inline destructor, the same code in every class
+  (the generator takes the shapes most of the family has as the standard).
+  A class whose slot 0 is Unk_239a418's own D2 (its destructor was implicit
+  in the original) gets an out-of-line one all the same, as
+  `Unk_2433018` did by hand: its D0 and thunks come out the same and its D2
+  has no row to compare.
+- `X() : field_60() {}` when the constructor is the object's constructor,
+  the vptrs and a memset of the block (its size is the memset's);
+- vf8 and vf9 when they're the plain read and write (the owner's store,
+  then one store instance), and vf7 when it is a memset of the block, then
+  the write (`field_60 = T(); Unk_Write(this);`).
+
+Three spellings come from the code. The key is a global when it's a GOT
+load (`extern const u32 Unk_<addr>`, recorded with `--record-data`), a
+constant of the TU when it's an `adrp`+`add` (a file-scope `static const
+u32`, compared by its bytes), and a local constant when it's built on the
+stack with `movz`/`movk` (`const u32 key = ...;`). When the store's `int`
+argument and the block's pointer share a stack slot, the `int` was a
+temporary (`Unk_137e480(Unk_24ba4e0, 0)`), else a named local. The block is
+`u8 _0[size]` under the write instance's type (else the read's, else
+`Unk_<class>_T`).
+
+It also applies the same-key rule (docs/agents/generators.md, "Next" item
+2): a read instance whose type was a placeholder of its own
+(`Unk_<its address>_T`) while its class's vf9 writes the same key through
+another type now reads that type. The rename is a name to give and an edit
+of `src/unsorted/families/Unk_13456e0.cpp`'s explicit instantiation; it runs
+over hand-written classes too (`Unk_2433018`'s vf8, M until then, matches).
+
+Written: 14 classes (73 destructors and thunks, 4 constructors, 2 of them
+with the block's type from the reads and writes and 2 from their memset
+alone, 4 reads, 4 writes, 1 reset), and all 86 match in both games, plus `Unk_2433018::vf8`: check.py
+62,027 -> 62,114 matching, not matching 1,088 -> 1,087. Not written: 16
+classes another file declares (hand-written ones, and `Unk_2432458` and
+`Unk_2433278`, which `vtables.py write` declares without their bases), one
+whose destructor has members to destroy (`Unk_2432798`), and `Unk_2432928`,
+whose members `src/unsorted/Unk_1373180.h` declares under the name
+`Unk_2432938`. Three hand-written classes declare a destructor that nothing
+defines (`Unk_2432c78`, `Unk_2432ae0`, `Unk_2432938`): `X::~X() {}` in their
+file gives the D0 and four thunks of each, as here. `vtables.py write`
+leaves the generated classes alone (with what they define).
+
 ### Containers on Unk_2771620's allocator (2026-11-19)
 
 Two more families of the shape groups are libc++ templates on the container
