@@ -1,7 +1,8 @@
 // Scope: common
 //
 // Unk_23d3240's setters and detail switches (Unk_ba7ac0.h), after Unk_23d3130's
-// functions in their TU.
+// functions in their TU. The three detail switches differ only in their
+// layout: each writes it out (a shared helper wouldn't be inlined into three).
 #include "contents/comp_organize/source/state/Unk_ba7ac0.h"
 
 // Placeholders: the signatures are what the calls pass.
@@ -37,37 +38,30 @@ void Unk_ba7db0(u64 self) {
     view->field_6f0.Reset();
 }
 
-// Plays the layout's detail switch and hands its pane on.
-static inline void Unk_ShowDetail(Unk_23d3240* self, Unk_23d3240_Name layout) {
-    char anime[100] = {};
-    if (layout.field_0[0] != '\0')
-        snprintf(anime, sizeof(anime), "anime_%s_%s", layout.field_0, "detail_switch");
-    else
-        snprintf(anime, sizeof(anime), "anime_%s", "detail_switch");
-    u64 animeKey = Unk_5cfaf0_Name::Hash(anime);
-    Unk_e83930(&self->field_100, animeKey, 4.0f);
-
-    char pane[100] = {};
-    if (layout.field_0[0] != '\0')
-        snprintf(pane, sizeof(pane), "pane_%s_%s", layout.field_0, "T_co_detail_l_13");
-    else
-        snprintf(pane, sizeof(pane), "pane_%s", "T_co_detail_l_13");
-    u64 paneKey = Unk_5cfaf0_Name::Hash(pane);
-    u64 key = 0xac46749f13ab9fbe;
-    self->Unk_ba7840(reinterpret_cast<u64>(&paneKey), &key);
-}
-
+// Plays the layout's detail switch, then hands its pane on.
 // 0x7100ba7e40
 void Unk_23d3240::Unk_ba7e40() {
-    Unk_ShowDetail(this, Unk_23d3240_Name(Unk_23d3240_Name("L_co_top_detail_00").field_0));
+    Unk_23d3240_Parts parts("L_co_top_detail_00");
+    Unk_e83930(&field_100, parts.Anime("detail_switch"), 4.0f);
+    u64 pane = parts.Pane("T_co_detail_l_13");
+    u64 key = 0xac46749f13ab9fbe;  // a hashed name (its string isn't in the executable)
+    Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
 }
 
 // 0x7100ba8110
 void Unk_23d3240::Unk_ba8110() {
-    Unk_ShowDetail(this, Unk_23d3240_Name(Unk_23d3240_Name("L_co_top_detail_01").field_0));
+    Unk_23d3240_Parts parts("L_co_top_detail_01");
+    Unk_e83930(&field_100, parts.Anime("detail_switch"), 4.0f);
+    u64 pane = parts.Pane("T_co_detail_l_13");
+    u64 key = 0xac46749f13ab9fbe;  // a hashed name (its string isn't in the executable)
+    Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
 }
 
 // 0x7100ba83e0
 void Unk_23d3240::Unk_ba83e0() {
-    Unk_ShowDetail(this, Unk_23d3240_Name(Unk_23d3240_Name("L_co_top_detail_02").field_0));
+    Unk_23d3240_Parts parts("L_co_top_detail_02");
+    Unk_e83930(&field_100, parts.Anime("detail_switch"), 4.0f);
+    u64 pane = parts.Pane("T_co_detail_l_13");
+    u64 key = 0xac46749f13ab9fbe;  // a hashed name (its string isn't in the executable)
+    Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
 }

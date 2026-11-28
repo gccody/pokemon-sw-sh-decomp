@@ -2,8 +2,8 @@
 // Unk_23d3240 (vtable 0x71023d3250, game/comp_organize), 0x780 bytes: a view
 // on Unk_23d3130 (its type's parent; it keeps Unk_23d3130's slot 8) with three
 // callables of its own. Its destructor (0x7100bacdc0) inlines Unk_23d3130's.
-// The setters and the detail switches are in Unk_ba7ac0.cpp and
-// Unk_ba8110.cpp. Placeholder names: rename once the class is known.
+// Its setters and detail switches are in Unk_ba7ac0.cpp. Placeholder names:
+// rename once the class is known.
 #include <stdio.h>
 #include <types.h>
 
@@ -34,13 +34,51 @@ PKMN_OFFSET_ASSERT(Unk_23d3240, field_670, 0x670);
 PKMN_OFFSET_ASSERT(Unk_23d3240, field_6f0, 0x6f0);
 PKMN_OFFSET_ASSERT(Unk_23d3240, field_770, 0x770);
 
-// A name of up to 99 characters, zeroed and then formatted: the detail
-// switches build their layout's part names with it.
+// A name of up to 99 characters, made from a string with snprintf (zeroed
+// first). One left uninitialised (a member assigned later) isn't zeroed.
 struct Unk_23d3240_Name {
-    explicit Unk_23d3240_Name(const char* str) : field_0() {
-        snprintf(field_0, sizeof(field_0), "%s", str);
+    Unk_23d3240_Name() = default;
+    Unk_23d3240_Name(const char* str) : field_0() { snprintf(field_0, sizeof(field_0), "%s", str); }
+
+    Unk_23d3240_Name& operator=(const char* str) {
+        *this = Unk_23d3240_Name(str);
+        return *this;
     }
 
     char field_0[100];
 };
 static_assert(sizeof(Unk_23d3240_Name) == 100, "Unk_23d3240_Name");
+
+// The parts of a layout, by their names' hashes: "<kind>_<prefix>_<name>",
+// or "<kind>_<name>" without a prefix. The prefix is copied through a
+// character array: the original's strings share that array's stack slot
+// (the inliner merges same-typed arrays), which the detail switches' frames
+// show.
+class Unk_23d3240_Parts {
+public:
+    explicit Unk_23d3240_Parts(const Unk_23d3240_Name& prefix) {
+        char str[100] = {};
+        snprintf(str, sizeof(str), "%s", prefix.field_0);
+        field_0 = str;
+    }
+
+    u64 Anime(const char* name) const {
+        char str[100] = {};
+        if (field_0.field_0[0] != '\0')
+            snprintf(str, sizeof(str), "anime_%s_%s", field_0.field_0, name);
+        else
+            snprintf(str, sizeof(str), "anime_%s", name);
+        return Unk_5cfaf0_Name::Hash(str);
+    }
+
+    u64 Pane(const char* name) const {
+        char str[100] = {};
+        if (field_0.field_0[0] != '\0')
+            snprintf(str, sizeof(str), "pane_%s_%s", field_0.field_0, name);
+        else
+            snprintf(str, sizeof(str), "pane_%s", name);
+        return Unk_5cfaf0_Name::Hash(str);
+    }
+
+    Unk_23d3240_Name field_0;
+};
