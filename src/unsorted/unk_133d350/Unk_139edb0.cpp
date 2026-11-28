@@ -15,9 +15,6 @@ public:
     ~Unk_24336d0() override;
     void vf8() override;
 
-    u64 field_2e8;
-    u64 field_2f0;
-    u64 field_2f8;
     u64 field_300;
     u64 field_308;
     u64 field_310;
@@ -40,7 +37,7 @@ public:
     ~Unk_2433788() override;
     void vf8() override;
 
-    u8 _2e8[0x308 - 0x2e8];
+    u8 _300[0x308 - 0x300];
     Unk_23f4660_Name field_308;
     u8 _338[0x340 - 0x338];
     nn::os::Mutex field_340;
@@ -57,9 +54,6 @@ public:
     ~Unk_2433870() override;
     void vf8() override;
 
-    u64 field_2e8;
-    u64 field_2f0;
-    u64 field_2f8;
     u64 field_300;
     u64 field_308;
     u64 field_310;
@@ -80,7 +74,7 @@ public:
     ~Unk_2433928() override;
     void vf8() override;
 
-    u8 _2e8[0x308 - 0x2e8];
+    u8 _300[0x308 - 0x300];
     Unk_23f4660_Name field_308;
     u8 _338[0x340 - 0x338];
     nn::os::Mutex field_340;
