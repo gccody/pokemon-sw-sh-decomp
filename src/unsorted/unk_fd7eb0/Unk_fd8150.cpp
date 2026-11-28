@@ -3,7 +3,7 @@
 // its listener. Placeholder names: rename once the class is known.
 #include "unsorted/unk_fd7eb0/Unk_fd7eb0.h"
 
-u32 Unk_67c120(u64, u64, u16);
+u32 Unk_67c120(u64, u64, u32);
 u32 Unk_7c2af0(u8 kind, bool flag);
 
 // 0x7100fd8150
