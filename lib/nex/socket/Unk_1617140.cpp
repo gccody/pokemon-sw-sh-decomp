@@ -86,11 +86,12 @@ u32 BerkeleySocketDriver::BerkeleySocket::vf12(Unk_1616a50_Address* from, Socket
 
 // 0x7101617530: slot 13, receives from the stream (4: it was closed).
 u32 BerkeleySocketDriver::BerkeleySocket::vf13(void* buffer, size_t size, u64* received,
-                                               bool nonblocking) {
+                                               u32 flags) {
     if (m_fd == -1) {
         return 4;
     }
-    long n = nn::socket::Recv(m_fd, buffer, size, nonblocking ? 0x80 : 0);  // MSG_DONTWAIT
+    // (flags & 1: without blocking, MSG_DONTWAIT)
+    long n = nn::socket::Recv(m_fd, buffer, size, (flags & 1) ? 0x80 : 0);
     if (n == 0) {
         return 4;
     }

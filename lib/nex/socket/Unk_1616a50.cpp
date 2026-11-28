@@ -5,12 +5,24 @@
 // of a multi-send. The slots' names are placeholders (vf<slot>).
 #include "Unk_1616a50.h"
 
+// The port a socket is bound to (0 if that can't be read; an inline helper,
+// the name isn't the executable's).
+static u16 Unk_1616cd0_GetPort(s32 fd) {
+    Unk_1616a50_SockAddrIn address;
+    u32 length = sizeof(address);
+    if (nn::socket::GetSockName(fd, reinterpret_cast<sockaddr*>(&address), &length) < 0) {
+        return 0;
+    }
+    return nn::socket::InetNtohs(address.sin_port);
+}
+
 namespace nn {
 namespace nex {
 
-// 0x7101616c00: slot 22, frees the socket.
+// 0x7101616c00: slot 22, frees the socket (its destructor is trivial; the
+// original has no null check, so it isn't a delete expression).
 void BerkeleySocketDriver::BerkeleySocket::vf22() {
-    delete this;
+    operator delete(this);
 }
 
 // 0x7101616c10: slot 0, opens a UDP (0) or TCP (1) socket that doesn't block.
@@ -20,11 +32,12 @@ bool BerkeleySocketDriver::BerkeleySocket::vf0(s32 type) {
     } else if (type == 1) {
         m_fd = nn::socket::Socket(2, 1, 6);  // AF_INET, SOCK_STREAM, IPPROTO_TCP
     }
-    if (m_fd == -1) {
+    s32 fd = m_fd;
+    if (fd == -1) {
         return false;
     }
-    s32 flags = nn::socket::Fcntl(m_fd, 3, 0);              // F_GETFL
-    if (nn::socket::Fcntl(m_fd, 4, flags | 0x800) == 0) {  // F_SETFL, O_NONBLOCK
+    s32 flags = nn::socket::Fcntl(fd, 3, 0);              // F_GETFL
+    if (nn::socket::Fcntl(fd, 4, flags | 0x800) == 0) {  // F_SETFL, O_NONBLOCK
         field_28 = false;
     }
     m_type = type;
@@ -42,14 +55,7 @@ bool BerkeleySocketDriver::BerkeleySocket::vf3(u16* port) {
         return false;
     }
     if (*port == 0) {
-        s32 fd = m_fd;
-        Unk_1616a50_SockAddrIn bound;
-        u32 length = sizeof(bound);
-        if (nn::socket::GetSockName(fd, reinterpret_cast<sockaddr*>(&bound), &length) < 0) {
-            *port = 0;
-        } else {
-            *port = nn::socket::InetNtohs(bound.sin_port);
-        }
+        *port = Unk_1616cd0_GetPort(m_fd);
     }
     return true;
 }
@@ -57,14 +63,15 @@ bool BerkeleySocketDriver::BerkeleySocket::vf3(u16* port) {
 // 0x7101616ee0: slot 4, receives a datagram (and who sent it).
 u32 BerkeleySocketDriver::BerkeleySocket::vf4(void* buffer, size_t size,
                                               Unk_1616a50_Address* from, u64* received,
-                                              bool nonblocking) {
+                                              u32 flags) {
     if (m_fd == -1) {
         return 4;
     }
     Unk_1616a50_SockAddrIn address;
     u32 length = sizeof(address);
     Unk_27f91a4++;
-    long n = nn::socket::RecvFrom(m_fd, buffer, size, nonblocking ? 0x80 : 0,  // MSG_DONTWAIT
+    // (flags & 1: without blocking, MSG_DONTWAIT)
+    long n = nn::socket::RecvFrom(m_fd, buffer, size, (flags & 1) ? 0x80 : 0,
                                   reinterpret_cast<sockaddr*>(&address), &length);
     if (n < 0) {
         return Unk_1616a50_Result(nn::socket::GetLastErrno());
@@ -156,6 +163,7 @@ bool Unk_1616da0(Unk_1616da0_PollEntry* entries, u32 count, s32 timeout) {
                 entries[i].m_result |= 2;
             }
         }
+        return true;
     }
-    return n > 0;
+    return false;
 }
