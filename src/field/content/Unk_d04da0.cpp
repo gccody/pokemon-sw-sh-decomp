@@ -205,13 +205,17 @@ void Unk_d04da0_Object::vf19() {
     field_c0 = 1;
 }
 
+// NON_MATCHING: Unk_13f67a0 is a type getter named with a void* parameter it
+// doesn't read; the original calls it with nothing set up, this passes null
+// (a mov x0, xzr).
 // 0x7100d05060: what Unk_d5fbb0 gives for the first field object of the
 // manager's that is an Unk_13f67a0_Object with this object's field_1f0 and
 // isn't gone (for null when there is none).
 Unk_239a418_Ref<Unk_239a418> Unk_d04da0_Object::Unk_d05060() {
-    for (Unk_13f1360_Object* object : Unk_27d6158->field_b0) {
+    u64 key = field_1f0;
+    for (Unk_13f1360_Object*& object : Unk_27d6158->field_b0) {
         Unk_13f67a0_Object* found = object->Unk_Cast<Unk_13f67a0_Object>();
-        if (found != nullptr && found->field_390 == field_1f0 && !object->vf17())
+        if (found != nullptr && found->field_390 == key && !object->vf17())
             return Unk_d5fbb0(found);
     }
     return Unk_d5fbb0(nullptr);
