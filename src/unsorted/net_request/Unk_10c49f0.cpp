@@ -58,8 +58,6 @@ public:
     // The key function: the vtables, the destructor thunks at +0x48 and +0x50
     // and vf_type's come from here. The D0 deletes nothing (the family's
     // operator delete is empty).
-    // Inlined in its factory (src/gflib3/families/Unk_1085320.cpp).
-    explicit Unk_2413960(const Unk_239a418_Ref<Unk_239a418>& handle);
     ~Unk_2413960() override;
 
     static const Unk_239a418_Type* Unk_GetType() {
@@ -102,6 +100,13 @@ void Unk_2413960::vf8(const Unk_15bbd10_arg1& value) {
 // 0x71010c5020, 0x71010c50b0 (+0x48), 0x71010c5160, 0x71010c51f0 (+0x50)
 Unk_2413960::~Unk_2413960() {}
 
+// Its factory: 0x71010c5690, instantiated in src/gflib3/families/Unk_1085320.cpp
+// (with the constructor, which takes the owner's handle).
+template <>
+Unk_2413960* Unk_New::Create<Unk_2413960, const Unk_239a418_Ref<Unk_239a418>&>(
+    Unk_239a418_Allocator* allocator,
+    const Unk_239a418_Ref<Unk_239a418>& handle);
+
 // An object it doesn't keep alive: the handle it counts in, and the object.
 // Null once the handle's count is down to zero.
 template <class T>
@@ -121,6 +126,12 @@ struct Unk_10c49f0_Weak {
     Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
     T* m_ptr;
 };
+
+// A weak reference to an object, as `ptr` (one of its interfaces).
+template <class T>
+inline Unk_10c49f0_Weak<T> Unk_10c49f0_MakeWeak(Unk_239a418* object, T* ptr) {
+    return Unk_10c49f0_Weak<T>(object->vf2(), ptr);
+}
 
 // A flag the listener may set, cleared when it goes.
 struct Unk_10c49f0_Flag {
@@ -224,6 +235,11 @@ Unk_10c49f0_Listener* Unk_2413a58::vf11() {
 // 0x71010c4af0: the step's update. 0: make the object, give the session its
 // weak reference and send the request; 1: wait for the object's result; 2: tell
 // the listener.
+// NON_MATCHING: as Unk_24175f0::vf2 (src/unsorted/net_request/Unk_10f17b0.cpp):
+// on the path where the object's handle is null, the original carries a flag
+// for the weak reference's last release (w22, tbnz) where this carries the
+// pointer (cbz), so the registers differ from there and it's 4 instructions
+// shorter; everything before it matches.
 bool Unk_2413a58::vf2() {
     Unk_10c49f0_Listener* listener = Unk_2413a58::vf11();
     switch (field_14) {
@@ -251,8 +267,7 @@ bool Unk_2413a58::vf2() {
                 return false;
             }
             Unk_2413960* object = field_38.m_ptr;
-            Unk_2413a20* heard = object;
-            Unk_10c49f0_Weak<Unk_2413a20> weak(static_cast<Unk_239a418*>(object)->vf2(), heard);
+            Unk_10c49f0_Weak<Unk_2413a20> weak = Unk_10c49f0_MakeWeak<Unk_2413a20>(object, object);
             Unk_6a5940(session, weak);
             field_14 = Unk_6a5df0(session, owner.m_ptr->field_68) ? 1 : 2;
             return false;
