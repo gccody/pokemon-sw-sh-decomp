@@ -65,10 +65,8 @@ void Unk_1129500(Unk_2419550* self) {
     }
 }
 
-// NON_MATCHING: the entry's copy (+0x280): the original copies the hashes as
-// a block and the voice field by field, as Unk_112dd40 with an assignment of
-// its own (field by field, like its copy constructor) compiles to; without
-// one in src/unsorted/Unk_112dd40.h the whole entry is copied as one block.
+// The entry's copy (+0x280) copies the hashes as a block and the voice field
+// by field: Unk_112dd40's own assignment.
 // 0x71011296c0: plays the voice of the sound or motion `name`, or keeps the
 // voice and motions of the sound to play with the motion. Whether it has one.
 bool Unk_11296c0(Unk_2419550* self, const Unk_5cfaf0_Name& name) {

@@ -24,6 +24,14 @@ struct Unk_112dd40 {
     constexpr Unk_112dd40(const char (&str)[N])
         : hash(Unk_112dd40_Hash(str)), str(str), len(N - 1) {}
     Unk_112dd40(const Unk_112dd40& other) : hash(other.hash), str(other.str), len(other.len) {}
+    // Member by member, as the copy is (0x71011296c0 copies a table entry's
+    // voice this way, each load after the store before it).
+    Unk_112dd40& operator=(const Unk_112dd40& other) {
+        hash = other.hash;
+        str = other.str;
+        len = other.len;
+        return *this;
+    }
 
     u64 hash;
     const char* str;
