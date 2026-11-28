@@ -13,6 +13,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/net_request/Unk_109fbe0.h"
 
 struct Unk_15bbc70;
 
@@ -101,19 +102,6 @@ PKMN_OFFSET_ASSERT(Unk_24107e8, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_24107e8, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_24107e8, field_78, 0x78);
 
-// What the step's target is told when it fails: a kind and a code.
-struct Unk_10a30a0_Error {
-    u32 field_0;
-    u32 field_4;
-};
-
-// What the steps call: slot 0 when it's done, slot 1 when it failed.
-class Unk_10a30a0_Callable {
-public:
-    virtual void vf0();
-    virtual void vf1(Unk_10a30a0_Error error);
-};
-
 // The network system (gflib3) and its connection.
 struct Unk_6a41e0;
 struct Unk_6a9270;
@@ -147,7 +135,7 @@ public:
     virtual u8 vf8();
     virtual void vf9(u32 value);
     virtual u32 vf10();
-    virtual Unk_10a30a0_Callable* vf11();
+    virtual Unk_109fbe0_Callable* vf11();
 
     u64 field_8;
     u8 field_10;
@@ -155,7 +143,7 @@ public:
     u32 field_14;
     // A weak reference: the handle and its object.
     Unk_239a418_Ref<Unk_239a418_Handle> field_18;
-    Unk_10a30a0_Callable* field_20;
+    Unk_109fbe0_Callable* field_20;
     // A weak reference to the owner the object is made for.
     Unk_239a418_Ref<Unk_239a418_Handle> field_28;
 };
@@ -172,9 +160,9 @@ public:
     ~Unk_24108f0() override;
     bool vf2() override;
     u32 vf3() override;
-    Unk_10a30a0_Callable* vf11() override;
+    Unk_109fbe0_Callable* vf11() override;
 
-    Unk_10a30a0_Callable field_30;
+    Unk_109fbe0_Callable field_30;
     Unk_239a418_Ref<Unk_24107e8> field_38;
     bool field_40;
     u8 field_41;
@@ -208,7 +196,7 @@ void Unk_24107e8::vf5(const Unk_15bbc70* result) {
 
 // 0x71010a3260
 bool Unk_24108f0::vf2() {
-    Unk_10a30a0_Callable* target = vf11();
+    Unk_109fbe0_Callable* target = vf11();
     bool done = false;
     switch (field_14) {
         case 0: {
@@ -268,7 +256,7 @@ bool Unk_24108f0::vf2() {
             if (field_41) {
                 target->vf0();
             } else {
-                Unk_10a30a0_Error error = {
+                Unk_109fbe0_Error error = {
                     1, field_38.m_ptr != nullptr ? field_38.m_ptr->field_78 : 0};
                 target->vf1(error);
             }
@@ -279,8 +267,8 @@ bool Unk_24108f0::vf2() {
 }
 
 // 0x71010a3520
-Unk_10a30a0_Callable* Unk_24108f0::vf11() {
-    Unk_10a30a0_Callable* target = Unk_2410960::vf11();
+Unk_109fbe0_Callable* Unk_24108f0::vf11() {
+    Unk_109fbe0_Callable* target = Unk_2410960::vf11();
     return target != nullptr ? target : &field_30;
 }
 
@@ -301,7 +289,7 @@ void Unk_2410960::vf4() {
 Unk_2410960::~Unk_2410960() = default;
 
 // 0x71010a3c60
-Unk_10a30a0_Callable* Unk_2410960::vf11() {
+Unk_109fbe0_Callable* Unk_2410960::vf11() {
     Unk_239a418_Handle* handle = field_18.m_ptr;
     if (handle != nullptr && handle->field_54.load() != 0)
         return field_20;

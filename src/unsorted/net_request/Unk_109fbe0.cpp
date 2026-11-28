@@ -11,6 +11,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/net_request/Unk_109fbe0.h"
 
 struct Unk_15bbc70;
 
@@ -101,19 +102,6 @@ static_assert(sizeof(Unk_2410140) == 0x80, "Unk_2410140");
 PKMN_OFFSET_ASSERT(Unk_2410140, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_2410140, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_2410140, field_78, 0x78);
-
-// What the step's target is told when it fails: a kind and a code.
-struct Unk_109fbe0_Error {
-    u32 field_0;
-    u32 field_4;
-};
-
-// What the steps call: slot 0 when it's done, slot 1 when it failed.
-class Unk_109fbe0_Callable {
-public:
-    virtual void vf0();
-    virtual void vf1(Unk_109fbe0_Error error);
-};
 
 // The network system (gflib3), as its getter at 0x71006a4480 takes it, and
 // its connection.
