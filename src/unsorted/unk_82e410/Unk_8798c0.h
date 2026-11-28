@@ -12,9 +12,6 @@ u64 Unk_7f87a0(u8 index, u8 b);
 void Unk_877630(void* self, u8 pokeId, u8 otherId);
 
 // What the handlers of 0x710087a0a0-0x710087a8c4 call.
-struct Unk_8197a0;
-// Named (..., u32); 0x710087a0a0 passes it a u8 without extending it.
-u8 Unk_8197a0_call(const Unk_8197a0* self, u8 value);
 u16 Unk_7ef200(const Unk_7ee6b0* self);
 u32 Unk_7f05d0(void* object);
 u32 Unk_7f79e0(Unk_7ee6b0* self, u32 divisor, bool check);

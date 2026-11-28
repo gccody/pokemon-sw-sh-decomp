@@ -6,11 +6,8 @@
 
 struct Unk_7e9ba0;
 struct Unk_803c70;
-struct Unk_819790;
 u32 Unk_7e9830(void* self, u16 label);
 u16 Unk_7e9ba0_getField38(const Unk_7e9ba0* self);
-// Defined as void; they return what their calls give.
-u32 Unk_819790_call(const Unk_819790* self);
 void Unk_803c70_set(Unk_803c70* self);
 
 // 0x710087d460

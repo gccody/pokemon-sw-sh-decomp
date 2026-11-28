@@ -2290,6 +2290,30 @@ hand-written TUs instantiate (they match but `Unk_a7bb80<Unk_23f5fa8>`, from
 original calls it), and 3 whose T's getter is named as a vtables.py
 forwarder's callee.
 
+### Event-variable handlers (`tools/eventgen.py`, 2026-11-28)
+
+Many of the battle event handlers of `game/unk_82e410` (`void f(void* self,
+u8 pokeId)`) only read the event's variables through the handler object's
+leaf accessors (`0x7100819600`-`0x7100819a70`, declared in
+`src/unsorted/unk_82e410/Params.h`) and set others: "when variable 3 is this
+Pokemon and variable 0x16 is 2, set variable 0x34 to 0x14cd", one shape for
+many constants. Shape groups don't find them (`shapes.py` keeps immediates),
+so `tools/eventgen.py` reads each one symbolically: `self` in x0, the Pokemon
+in w1, calls of known callees (the accessors, a few of the battle state's
+helpers and, through `Unk_8196d0`, the battle Pokemon's accessors) with
+constants, the Pokemon or earlier results as arguments, tests (`cmp`, `cbz`,
+`tbz`) leading to an epilogue as `if (...) return;`, a skipped block as an
+`if`, a tail call as the last statement. A result used twice is a local
+variable. Two spellings matter: an ordering (not `==`/`!=`) tested last is
+the action's condition (`if (v <= 0x3c) set(...);`: the early-return form
+puts the action out of line), and a signed compare of two results casts
+both. A select (two paths joining before one call) and `||`/`&&` chains
+aren't written. The handlers go in `src/unsorted/events`, one file per run of
+neighbours (they don't call each other), named `Unk_<addr>` (`Pvh`). 121
+written, all match (both games): check.py 62,027 -> 62,148 matching. `census`
+lists what stops the rest: mostly other code (loads, stores, arithmetic),
+then callees not in its table.
+
 ### Static initialisers that store constants (`tools/initgen.py`, 2026-11-21)
 
 A TU's static initialiser is one function, and for many TUs it only stores

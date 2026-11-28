@@ -135,6 +135,11 @@ page gave, each with a check.py count on its own base:
 - Family 4 (#431, `tools/viewgen.py`, `src/unsorted/views`, +135): 135 of
   141 match.
 - Lone `b` D0s on hand-written bases (#429, +105, with 84 family-7 thunks).
+- `game/unk_82e410`'s event-variable handlers (`tools/eventgen.py`,
+  `src/unsorted/events`, +121): handlers that only test and set event
+  variables, lifted from their instructions (shape groups miss them: they
+  differ in immediates). Add a callee to its `CALLEES` table (with its
+  declaration) to cover more; `census` ranks what's missing.
 - Claims (`tools/claims.py`): classes a hand-written file declares with
   their bases, which the generators leave to it; `vtables.py write --keep`
   close to reproducible (item 1 below).

@@ -15,7 +15,6 @@ u16 Unk_7f09c0_getField76(const Unk_7f09c0* self);
 u8 Unk_7e9a60_getField3b(const Unk_7e9a60* self);
 bool Unk_7eb330(u16 move);
 bool Unk_81bba0(u32 id);
-bool Unk_81acc0(const Unk_819600_Self* self, u8 pokeId);
 void Unk_81bd40(const Unk_819600_Self* self, u8 pokeId, u8 count, u8 value);
 void Unk_819850(const Unk_819600_Self* self);
 void Unk_884a50(void* self, u8 pokeId, u32 stat, u8 amount);
