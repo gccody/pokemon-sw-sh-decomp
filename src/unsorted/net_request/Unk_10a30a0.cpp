@@ -85,6 +85,10 @@ public:
     void vf5(const Unk_15bbc70* result) override;
 
     Unk_24107e8_State GetState() const { return field_68; }
+    // A weak reference to it.
+    Unk_239a418_Ref2<Unk_239a418_Handle> GetHandle() {
+        return Unk_239a418_Ref2<Unk_239a418_Handle>(static_cast<Unk_239a418*>(this)->vf2());
+    }
 
     // Read and written whole: the step loads both flags at once.
     Unk_24107e8_State field_68;
@@ -202,23 +206,32 @@ void Unk_24107e8::vf5(const Unk_15bbc70* result) {
     field_68 = {1, 0};
 }
 
+// NON_MATCHING: the original keeps whether the object's weak handle is held
+// in a flag (w22, set on both paths) and tests it before dropping the handle;
+// this tests the handle's pointer again. The rest, stack slots included, is
+// the same.
 // 0x71010a3260
 bool Unk_24108f0::vf2() {
     Unk_10a30a0_Callable* target = vf11();
+    bool done = false;
     switch (field_14) {
         case 0: {
             Unk_6a41e0* system = Unk_2778bf8;
             field_40 = Unk_6a4160(system);
             if (!field_40) {
                 field_14 = 2;
-                return false;
+                break;
             }
             Unk_239a418_Ref<Unk_240e528> owner = field_28.m_ptr != nullptr
                                                      ? Unk_Lock<Unk_240e528>(field_28.m_ptr)
                                                      : Unk_239a418_Ref<Unk_240e528>();
-            if (owner.m_ptr == nullptr || owner.m_ptr->field_60 == nullptr) {
+            if (owner.m_ptr == nullptr) {
                 field_14 = 2;
-                return false;
+                break;
+            }
+            if (owner.m_ptr->field_60 == nullptr) {
+                field_14 = 2;
+                break;
             }
             Unk_6a9270* connection = Unk_6a41e0_getFieldc8(system);
             // The factory's instance takes the handle as a reference to an
@@ -237,13 +250,13 @@ bool Unk_24108f0::vf2() {
             }
             if (object == nullptr) {
                 field_14 = 2;
-                return false;
+                break;
             }
             Unk_24108a8* listener = object;
-            Unk_239a418_Ref2<Unk_239a418_Handle> handle(static_cast<Unk_239a418*>(object)->vf2());
+            Unk_239a418_Ref2<Unk_239a418_Handle> handle = object->GetHandle();
             Unk_6a96f0(connection, Unk_6a96f0_Arg(handle, listener));
             field_14 = Unk_6a9750(connection, owner.m_ptr->field_68) ? 1 : 2;
-            return false;
+            break;
         }
         case 1: {
             Unk_24107e8_State state = field_38.m_ptr->GetState();
@@ -251,7 +264,7 @@ bool Unk_24108f0::vf2() {
                 field_41 = state.field_1;
                 field_14 = 2;
             }
-            return false;
+            break;
         }
         case 2:
             if (field_40)
@@ -263,9 +276,10 @@ bool Unk_24108f0::vf2() {
                     1, field_38.m_ptr != nullptr ? field_38.m_ptr->field_78 : 0};
                 target->vf1(error);
             }
-            return true;
+            done = true;
+            break;
     }
-    return false;
+    return done;
 }
 
 // 0x71010a3520
