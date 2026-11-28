@@ -2628,126 +2628,126 @@ void Unk_860f20_call(void* self, u32 value) {
     Unk_81b6e0(static_cast<const Unk_819600_Self*>(self), value);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x71008610a0
 void Unk_8610a0_call(void* self, u64 value) {
     Unk_861190(self, value, 9);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x71008612a0
 void Unk_8612a0_call(void* self, u64 value) {
     Unk_861190(self, value, 0xa);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861330
 void Unk_861330_call(void* self, u64 value) {
     Unk_861190(self, value, 0xc);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x71008613c0
 void Unk_8613c0_call(void* self, u64 value) {
     Unk_861190(self, value, 0xb);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861450
 void Unk_861450_call(void* self, u64 value) {
     Unk_861190(self, value, 0xe);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x71008614e0
 void Unk_8614e0_call(void* self, u64 value) {
     Unk_861190(self, value, 1);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861570
 void Unk_861570_call(void* self, u64 value) {
     Unk_861190(self, value, 3);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861600
 void Unk_861600_call(void* self, u64 value) {
     Unk_861190(self, value, 4);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861690
 void Unk_861690_call(void* self, u64 value) {
     Unk_861190(self, value, 2);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861720
 void Unk_861720_call(void* self, u64 value) {
     Unk_861190(self, value, 0xd);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x71008617b0
 void Unk_8617b0_call(void* self, u64 value) {
     Unk_861190(self, value, 6);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861840
 void Unk_861840_call(void* self, u64 value) {
     Unk_861190(self, value, 5);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x71008618d0
 void Unk_8618d0_call(void* self, u64 value) {
     Unk_861190(self, value, 7);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861960
 void Unk_861960_call(void* self, u64 value) {
     Unk_861190(self, value, 0xf);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x71008619f0
 void Unk_8619f0_call(void* self, u64 value) {
     Unk_861190(self, value, 0x10);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861a80
 void Unk_861a80_call(void* self, u64 value) {
     Unk_861190(self, value, 8);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861b10
 void Unk_861b10_call(void* self, u64 value) {
     Unk_861190(self, value, 0);
 }
 
-void Unk_861190(void*, u64, u32);
+void Unk_861190(void*, u8, u8);
 
 // 0x7100861b90
 void Unk_861b90_call(void* self, u64 value) {
