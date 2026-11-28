@@ -265,12 +265,9 @@ void Unk_23f3728::Unk_e72560(bool value) {
 }
 
 // 0x7100e725a0
-// NON_MATCHING: the second argument is a bool (the original negates it with
-// mvn+and, what clang makes of !value for a bool; a u32's !(out & 1) is a
-// cset), but the callers in src/unsorted/leaf/Unk_e71990.cpp name it u32.
-void Unk_e725a0(u64 self, u32 out) {
+void Unk_e725a0(u64 self, bool out) {
     Unk_23f4760* body = &reinterpret_cast<Unk_23f3728*>(self)->field_100;
     Unk_e83a40(body);
-    Unk_e837c0(body, (out & 1) ? "anime_f_out" : "anime_f_in");
-    Unk_eb6230(reinterpret_cast<void*>(self), !(out & 1));
+    Unk_e837c0(body, out ? "anime_f_out" : "anime_f_in");
+    Unk_eb6230(reinterpret_cast<void*>(self), !out);
 }
