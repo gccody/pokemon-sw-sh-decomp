@@ -144,8 +144,10 @@ Unk_165e060 Unk_165dee0(s32 id);
 }  // namespace pia
 }  // namespace nn
 
-extern bool Unk_27fc0b8 __attribute__((visibility("hidden")));  // the heap's created
-extern bool Unk_27fc0b9 __attribute__((visibility("hidden")));
+// Whether the heap's created, and a second flag. File-local: their getters
+// (0x71017363e0, 0x71017363f0) come after these functions.
+static bool Unk_27fc0b8 = false;
+static bool Unk_27fc0b9 = false;
 
 Unk_165e060 Unk_1736280();
 
