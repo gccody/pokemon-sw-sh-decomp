@@ -66,8 +66,10 @@ def test_check_rename():
     R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd220jh", arity=True)
     with pytest.raises(R.RetypeError, match="identity"):    # --arity changes the number only
         R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd221jh", arity=True)
-    with pytest.raises(R.RetypeError, match="free function"):   # a member's calls can't be found
-        R.check_rename("_ZN3Foo3barEj", "_ZN3Foo3barEv", arity=True)
+    R.check_rename("_ZN3Foo3barEj", "_ZN3Foo3barEv", arity=True)       # a member: its calls are looked for
+    R.check_rename("_ZN3FooC2Ev", "_ZN3FooC2EPv", arity=True)           # a constructor too
+    with pytest.raises(R.RetypeError, match="destructor"):
+        R.check_rename("_ZN3FooD2Ev", "_ZN3FooD2Ej", arity=True)
     R.check_rename("_ZN3Foo3barEj", "_ZN3Foo3barEh", arity=True)   # the same number: as without it
     with pytest.raises(R.RetypeError, match="same"):
         R.check_rename("_Z10Unk_7cd220j", "_Z10Unk_7cd220j")
@@ -431,3 +433,151 @@ def test_same_identity():
     assert not R.same_identity("_Z1fj", "_Z1fjj")           # another number of parameters
     assert not R.same_identity("_Z1fj", "_Z1fj")            # the same name
     assert not R.same_identity("_Z1fj", "f")                # not one it reads
+
+
+MEMBERS = """\
+// Scope: common
+#include <types.h>
+
+class Unk_2399bf0 {
+public:
+    virtual void vf13(u32 arg);
+    virtual void vf14() = 0;
+    void vf15();
+    u32 field_8;
+};
+
+class Unk_23d9ab8 : public Unk_2399bf0 {
+public:
+    void vf13(u32 arg) override;
+};
+
+class Other {
+public:
+    void vf13(u32 arg);
+    void Run(Unk_2399bf0* p);
+};
+
+void vf13(u32 arg);
+
+// 0x7100000100
+void Unk_2399bf0::vf15() {
+    vf13(field_8);
+    this->vf13(0);
+}
+
+// 0x7100000200
+void Unk_23d9ab8::vf13(u32 arg) {
+    Unk_2399bf0::vf13(arg);
+}
+
+// 0x7100000300
+void Other::Run(Unk_2399bf0* p) {
+    p->vf13(1);
+    vf13(2);
+}
+
+// 0x7100000400
+void Free() {
+    vf13(3);
+}
+"""
+
+
+def test_member_calls():
+    """Which calls of a member are its class's for certain, which may be, and which aren't."""
+    old, _ = R.check_rename("_ZN11Unk_2399bf04vf13Ej", "_ZN11Unk_2399bf04vf13Ev", arity=True)
+    calls = {c.line: c.ours for c in R.find_member_calls(MEMBERS, old)}
+    # its own code (unqualified, this->), qualified by its class: its; another object's, another
+    # class's code: maybe; a free function's call elsewhere: not; declarations (an override's): not calls
+    assert calls == {27: True, 28: True, 33: True, 38: False, 39: False}
+    assert R.find_overrides(MEMBERS, old) == [(14, "Unk_23d9ab8")]
+    # a pure virtual declaration is a prototype
+    assert [m.line for m in R.find_prototypes(MEMBERS, R.parse_name("_ZN11Unk_2399bf04vf14Ev"))] == [7]
+
+
+def test_member_arity_edit():
+    old, new = R.check_rename("_ZN11Unk_2399bf04vf13Ej", "_ZN11Unk_2399bf04vf13Ev", arity=True)
+    out, e = R.edit_text(MEMBERS, old, new, generated=True, calls=True)
+    assert "    virtual void vf13();\n" in out and "    void vf13(u32 arg) override;" in out   # the override stays
+    assert "    vf13();\n    this->vf13();\n" in out           # its own forwarding calls, rewritten
+    assert "    Unk_2399bf0::vf13();\n" in out and e.bad_calls == [] and e.calls == [27, 28, 33]
+    assert e.maybe_calls == [(38, 1), (39, 1)] and e.overrides == [(14, "Unk_23d9ab8")]
+    assert "    vf13(3);" in out and "void vf13(u32 arg);" in out   # the free function's
+    # hand-written: listed, not rewritten
+    _, e = R.edit_text(MEMBERS, old, new, generated=False, calls=True)
+    assert e.hand_calls == [(27, 1), (28, 1), (33, 1)] and not e.calls
+    # a file that doesn't name the class has none of its calls
+    _, e = R.edit_text("void Other::Run() {\n    vf13(2);\n}\n", old, new, generated=True, calls=True)
+    assert not (e.calls or e.maybe_calls or e.bad_calls)
+
+
+CTORS = """\
+// Scope: common
+class Unk_2459e98 {
+public:
+    Unk_2459e98();
+    virtual ~Unk_2459e98();
+};
+
+class Unk_2459708 : public Unk_2459e98 {
+public:
+    Unk_2459708();
+    ~Unk_2459708() override;
+};
+
+class Unk_2459710 : public Unk_2459e98 {
+public:
+    Unk_2459710(void* arg) : Unk_2459e98(arg) {}
+};
+
+// 0x7101685480
+Unk_2459708::Unk_2459708() {}
+
+// 0x7101685490
+void* Unk_1685490() {
+    return new Unk_2459e98;
+}
+"""
+
+
+def test_constructor_calls():
+    """A constructor's calls: initializers, `new`, and the derived constructors that call it implicitly."""
+    old, new = R.check_rename("_ZN11Unk_2459e98C2Ev", "_ZN11Unk_2459e98C2EPv", arity=True)
+    calls = sorted((c.line, len(c.args), c.implicit) for c in R.find_member_calls(CTORS, old))
+    assert calls == [(16, 1, False), (20, 0, True), (24, 0, False)]
+    out, e = R.edit_text(CTORS, old, new, generated=True, calls=True)
+    assert "    Unk_2459e98(void*);\n" in out and "    virtual ~Unk_2459e98();" in out
+    # a value it can't make up: the derived constructor's implicit call, `new` without arguments
+    assert e.bad_calls == [(20, 0), (24, 0)] and e.rewrote == [4]
+    # the other way, the initializer's argument goes
+    back, e = R.edit_text(out.replace("Unk_2459708() {}", "Unk_2459708() : Unk_2459e98(nullptr) {}")
+                          .replace("new Unk_2459e98;", "new Unk_2459e98(nullptr);"), new, old,
+                          generated=True, calls=True)
+    assert "Unk_2459708() : Unk_2459e98() {}" in back and "new Unk_2459e98();" in back
+    assert "    Unk_2459710(void* arg) : Unk_2459e98() {}" in back and sorted(e.calls) == [16, 20, 24]
+
+
+def test_main_member_arity(tmp_path, functions_csv, monkeypatch, capsys, write_csv):
+    (tmp_path / "src" / "unsorted" / "virtual").mkdir(parents=True)
+    gen = tmp_path / "src" / "unsorted" / "virtual" / "Unk_100.cpp"
+    gen.write_text(MEMBERS.replace("    p->vf13(1);\n    vf13(2);\n", ""), encoding="utf-8")
+    csv = functions_csv("0x0000007100000100,8,0x0000007100000100,8,common,M,_ZN11Unk_2399bf04vf15Ev",
+                        "0x0000007100000200,8,0x0000007100000200,8,common,O,_ZN11Unk_23d9ab84vf13Ej",
+                        "0x0000007100000500,8,0x0000007100000500,8,common,U,_ZN11Unk_2399bf04vf13Ej")
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    monkeypatch.setattr(R, "FUNCTIONS_CSV", csv)
+    monkeypatch.setattr(R, "run_check", lambda addrs, update=False, build=True:
+                        (True, "", {0x100: True, 0x200: True, 0x500: True}))
+    before = gen.read_text()
+    # its override has the old parameters: retype both, in one run
+    assert R.main(["0x7100000500", "_ZN11Unk_2399bf04vf13Ev", "--arity", "--apply"]) == 1
+    assert "Unk_23d9ab8::vf13 overrides it" in capsys.readouterr().out and gen.read_text() == before
+    req = write_csv("retypes.csv", "Address,Name\n0x7100000500,_ZN11Unk_2399bf04vf13Ev\n"
+                                   "0x7100000200,_ZN11Unk_23d9ab84vf13Ev\n")
+    assert R.main(["--from-file", str(req), "--arity", "--apply", "--hand-callers-fixed"]) == 0
+    out = gen.read_text()
+    assert "    virtual void vf13();" in out and "    void vf13() override;" in out
+    assert "void Unk_23d9ab8::vf13() {\n    Unk_2399bf0::vf13();\n}" in out
+    assert "    vf13();\n    this->vf13();\n" in out
+    assert {f.sword: f.name for f in read_functions_csv(csv)}[0x500] == "_ZN11Unk_2399bf04vf13Ev"
