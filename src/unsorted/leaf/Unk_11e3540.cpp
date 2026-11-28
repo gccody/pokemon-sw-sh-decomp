@@ -201,7 +201,7 @@ void Unk_11e46f0_set(const Unk_11e46f0* self, Unk_11e46f0_arg1* value) {
     value->field_0 = self->field_0;
 }
 
-void Unk_112e3e0(void*, u32);
+void Unk_112e3e0(void*, bool);
 
 // 0x71011e4c30
 void Unk_11e4c30_call(void* self) {

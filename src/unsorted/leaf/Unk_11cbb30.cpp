@@ -3,7 +3,7 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
-void Unk_112e3e0(void*, u32);
+void Unk_112e3e0(void*, bool);
 
 // 0x71011cbb30
 void Unk_11cbb30_call(void* self) {
