@@ -31,40 +31,6 @@ PKMN_OFFSET_ASSERT(Unk_1130cb0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1130cb0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_1130cb0, field_20, 0x20);
 
-class Unk_2419550 {
-public:
-    virtual ~Unk_2419550();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-};
-
-// 0x710112daf0
-void Unk_2419550::vf14() {}
-
-// 0x710112db00
-void Unk_2419550::vf16() {}
-
-// 0x710112e560
-void Unk_2419550::vf17() {}
-
-// 0x710112e570
-void Unk_2419550::vf18() {}
-
 class Unk_241f3f0 {
 public:
     virtual ~Unk_241f3f0();
