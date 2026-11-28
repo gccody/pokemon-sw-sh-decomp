@@ -3,6 +3,8 @@
 // holds at +0x58: references to gflib3 objects, handed out as references
 // (none when it holds nothing). Placeholder names: rename once the classes
 // are known.
+#include <arm_neon.h>
+
 #include "gflib3/Unk_239a418.h"
 
 class Unk_239bd80;
@@ -33,13 +35,11 @@ PKMN_OFFSET_ASSERT(Unk_ee72b0_Object, field_148, 0x148);
 // What the object at +0x190 holds at +0x1a8.
 struct Unk_ee72b0_1a8 {
     u8 field_0[0xe0];
-    u64 field_e0[2];
-    u64 field_f0;
-    u64 field_f8;
+    float32x4_t field_e0;
+    float32x4_t field_f0;
 };
 PKMN_OFFSET_ASSERT(Unk_ee72b0_1a8, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_ee72b0_1a8, field_f0, 0xf0);
-PKMN_OFFSET_ASSERT(Unk_ee72b0_1a8, field_f8, 0xf8);
 
 // The object at +0x190: its references are added and dropped inline (its
 // class's slots are known), on its handle.
