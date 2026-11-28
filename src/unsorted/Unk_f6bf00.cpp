@@ -1,0 +1,40 @@
+// Scope: common
+// Unk_27e15d0, the class the mystery gift views Unk_23ff740 and Unk_23ffe00
+// share (src/unsorted/Unk_f6bf00.h): its slot 11.
+#include "unsorted/Unk_f6bf00.h"
+
+// Its grid (+0x5e8): the cell it is on.
+struct Unk_14e6d50;
+struct Unk_14e6d50_Pair {
+    s32 field_0;
+    s32 field_4;
+};
+Unk_14e6d50_Pair Unk_14e6d50_split(const Unk_14e6d50* self);
+void Unk_14e6550(u64 handle, void* arg, u32 arg2, u32 arg3);
+
+void Unk_e80580(u64 view, u32 arg1, u32 arg2);
+void Unk_e80810(u64 view);
+
+// 0x7100f6c620
+void Unk_f6c620(Unk_27e15d0* self, u32 state) {
+    Unk_f677c0(self, state);
+    switch (state) {
+        case 0:
+        case 2: {
+            Unk_14e6d50_Pair cell =
+                Unk_14e6d50_split(reinterpret_cast<const Unk_14e6d50*>(self->field_5e8()));
+            Unk_14e6550(self->field_5e8(), &cell, 1, 0);
+            Unk_e80580(reinterpret_cast<u64>(self), 0, 1);
+            self->field_670 = -1;
+            self->vf22();
+            break;
+        }
+        case 1:
+        case 3:
+            Unk_e80580(reinterpret_cast<u64>(self), 0, 1);
+            self->field_670 = -1;
+            self->vf22();
+            Unk_e80810(reinterpret_cast<u64>(self));
+            break;
+    }
+}
