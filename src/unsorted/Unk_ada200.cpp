@@ -48,6 +48,8 @@ void Unk_23c9da0::vf8() {
 }
 
 // 0x7100ada3d0
+// NON_MATCHING: stack slots: the original keeps the two hashes' temporaries
+// apart from the name's; here the first hash's shares the name's slot.
 void Unk_23c9da0::Unk_ada3d0() {
     if (field_5e0.m_ptr) {
         Unk_8f19b0(&field_100, 0x4504040e1d712292, field_5e0, 0x40865424ba805bc0, 10);
