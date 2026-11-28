@@ -78,7 +78,7 @@ u32 BerkeleySocketDriver::BerkeleySocket::vf12(Unk_1616a50_Address* from, Socket
     if (fd == -1) {
         return Unk_1616a50_Result(nn::socket::GetLastErrno());
     }
-    *accepted = new BerkeleySocket(fd, m_type);
+    *accepted = new BerkeleySocket(fd, *this);
     from->m_address = nn::socket::InetNtohl(address.sin_addr);
     from->m_port = nn::socket::InetNtohs(address.sin_port);
     return 0;
