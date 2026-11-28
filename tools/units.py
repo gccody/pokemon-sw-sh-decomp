@@ -61,6 +61,8 @@ workers never commit that file: tools/integrate.py re-applies the sidecar on
 top of the stack, where check.py --update decides the statuses. `record
 retype` (a callee's parameter types) runs tools/retype.py --apply here and
 records it only if that succeeds; integrate.py runs it again on the stack.
+tools/retype.py --apply run by hand in a worktree with a sidecar records
+the retype there itself, so either way works.
 """
 from __future__ import annotations
 
@@ -578,9 +580,15 @@ def sidecar_name(data: dict, addr: str, name: str, evidence: str = "") -> None:
 
 
 def sidecar_retype(data: dict, addr: str, name: str, old: str) -> None:
+    """Record a retype. Retyping the same function again keeps the first old
+    name (the one the stack has); retyping it back drops the entry."""
     data.setdefault("retypes", [])
+    prev = next((r for r in data["retypes"] if r["addr"] == addr), None)
+    if prev is not None:
+        old = prev.get("old") or old
     data["retypes"] = [r for r in data["retypes"] if r["addr"] != addr]
-    data["retypes"].append({"addr": addr, "name": name, "old": old})
+    if name != old:
+        data["retypes"].append({"addr": addr, "name": name, "old": old})
 
 
 def sidecar_status(data: dict, addr: str, status: str, reason: str) -> None:
@@ -892,10 +900,13 @@ def cmd_record(args) -> int:
         old = rows.get(int(addr, 16) - BASE)
         if old is None or not old.name:
             raise SystemExit(f"{addr}: no named function starts there")
+        write_sidecar(data)   # retype.py records it in an existing sidecar
         r = subprocess.run([sys.executable, str(ROOT / "tools" / "retype.py"), addr, args.value, "--apply"])
         if r.returncode:
             raise SystemExit("retype.py didn't apply it: nothing recorded")
-        sidecar_retype(data, addr, args.value, old.name)
+        data = read_sidecar()
+        if not any(t["addr"] == addr and t["name"] == args.value for t in data["retypes"]):
+            sidecar_retype(data, addr, args.value, old.name)
     elif args.what == "status":
         addr = norm_addr(args.addr)
         sidecar_status(data, addr, args.value, args.reason or "")

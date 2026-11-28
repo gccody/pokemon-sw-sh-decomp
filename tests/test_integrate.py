@@ -74,3 +74,50 @@ def test_retype_conflicts():
         f"0x{BASE + 0x40:x}: retyped, but it isn't a Sword function start"]
     # a retype isn't a name conflict: the names list stays the sidecar's names only
     assert integrate.name_conflicts([], rows) == []
+
+
+def test_split_names_turns_same_identity_renames_into_retypes():
+    a = [f"0x{BASE + o:x}" for o in (0x10, 0x20, 0x30, 0x40, 0x50, 0x60)]
+    rows = [fn(0x10, "O", "_Z1fj"), fn(0x20, "U", "_Z1gj"), fn(0x30, "U", "_Z1hv"), fn(0x40, "U", "_Z1kj"),
+            fn(0x50, "U", "_Z1mj"), fn(0x60, "U", "_Z1pj")]
+    base = {a[0]: "_Z1fj", a[1]: "_Z1gj", a[2]: "_Z1hv", a[4]: "_Z1mj", a[5]: "_Z1pj"}   # 0x40: unnamed at the base
+    names = [{"addr": a[0], "name": "_Z1fh"},      # record name after a retype: a retype
+             {"addr": a[1], "name": "_Z1g2Xyj"},   # another identity (other arity): stays a name
+             {"addr": a[2], "name": "_Z1hv"},      # the name it has
+             {"addr": a[3], "name": "_Z1kh"},      # the base hadn't named it: another unit named it, a conflict
+             {"addr": a[4], "name": "_Z1mh"},      # repeats the recorded retype
+             {"addr": a[5], "name": "_Z1qj"}]   # another identifier
+    retypes = [{"addr": a[4], "name": "_Z1mh", "old": "_Z1mj"}]
+    kept, ret, notes = integrate.split_names(names, retypes, rows, base)
+    assert [n["addr"] for n in kept] == [a[1], a[2], a[3], a[5]]
+    assert ret == [{"addr": a[4], "name": "_Z1mh", "old": "_Z1mj"}, {"addr": a[0], "name": "_Z1fh", "old": "_Z1fj"}]
+    assert len(notes) == 2 and "applied as a retype" in notes[0] and "dropped" in notes[1]
+    assert integrate.retype_conflicts(ret, rows) == []
+    # the real conflicts still stop: other identities, and a name another unit gave first
+    assert [c.split(":")[0] for c in integrate.name_conflicts(kept, rows)] == [a[1], a[3], a[5]]
+    # the stack retyped it since the unit's base: a retype conflict, not a silent override
+    moved = [fn(0x10, "O", "_Z1ft")] + rows[1:]
+    _, ret, _ = integrate.split_names(names[:1], [], moved, base)
+    assert integrate.retype_conflicts(ret, moved) == [f"{a[0]}: sidecar retypes _Z1fj -> _Z1fh, functions.csv _Z1ft"]
+    # without the base, the stack's name is the old one
+    _, ret, _ = integrate.split_names(names[:1], [], rows, None)
+    assert ret == [{"addr": a[0], "name": "_Z1fh", "old": "_Z1fj"}]
+
+
+def test_names_at(tmp_path, monkeypatch):
+    import subprocess
+
+    def g(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    g("init", "-q")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "functions.csv").write_text(
+        "Sword,SwordSize,Shield,ShieldSize,Scope,Status,Name\n"
+        "0x0000007100000010,8,0x0000007100000010,8,common,U,_Z1fj\n"
+        "0x0000007100000020,8,0x0000007100000020,8,common,U,\n", encoding="utf-8")
+    g("add", ".")
+    g("-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "x")
+    monkeypatch.setattr(integrate, "ROOT", tmp_path)
+    assert integrate.names_at("HEAD") == {f"0x{BASE + 0x10:x}": "_Z1fj"}
+    assert integrate.names_at("0123abcd") is None

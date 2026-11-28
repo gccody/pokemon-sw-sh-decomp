@@ -2,6 +2,8 @@
 on hand-built rows (no game files)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 import units as U
 from common import BASE, Function, read_areas_csv
@@ -344,3 +346,12 @@ def test_exe_links():
     assert lk.members == {0x110: {0x20}}
     assert lk.taken == {0x20}
     assert lk.callers == {0x10: {0x0}} and lk.referrers == {0x110: {0x0}}
+
+
+def test_sidecar_retype_keeps_the_first_old_name():
+    data = U.read_sidecar(Path("/nonexistent/sidecar.json"))
+    U.sidecar_retype(data, "0x7100000010", "_Z1fh", "_Z1fj")
+    U.sidecar_retype(data, "0x7100000010", "_Z1ft", "_Z1fh")   # retyped again: the stack still has _Z1fj
+    assert data["retypes"] == [{"addr": "0x7100000010", "name": "_Z1ft", "old": "_Z1fj"}]
+    U.sidecar_retype(data, "0x7100000010", "_Z1fj", "_Z1ft")   # and back: nothing to do on the stack
+    assert data["retypes"] == []

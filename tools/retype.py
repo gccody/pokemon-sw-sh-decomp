@@ -29,6 +29,13 @@ compile against, and that's what this does:
    everything goes back as it was (`--keep` keeps it). `--update` then
    records the statuses through `check.py --update`, never by hand.
 
+In a worker's worktree (one with a unit sidecar, `.swarm/sidecar.json`),
+`--apply` also records each retype it keeps in the sidecar's `retypes`
+(`{"addr", "name", "old"}`, as `tools/units.py record retype` does), so
+`tools/integrate.py` replays it on the stack: the rename is in this
+checkout's data/functions.csv only, which workers never commit.
+`--no-record` leaves the sidecar alone (integrate.py's own run).
+
 It changes types, not identity: the new name must spell the same function
 (scope, name, constness) with as many parameters, unless `--force-name`;
 and no other row may have it. Without `--apply`/`--update` (or with
@@ -176,6 +183,16 @@ def check_rename(old: str, new: str, force_name: bool = False, arity: bool = Fal
     if old == new:
         raise RetypeError(f"{old}: the same name")
     return o, n
+
+
+def same_identity(old: str, new: str) -> bool:
+    """Whether two names are one function with other parameter types (what
+    check_rename allows without --force-name/--arity)."""
+    try:
+        check_rename(old, new)
+    except RetypeError:
+        return False
+    return True
 
 
 # --------------------------------------------------------------------------- source rewriting (tested)
@@ -547,6 +564,28 @@ def find_row(funcs, addr: str):
     return row
 
 
+def sidecar_path() -> Path:
+    return ROOT / ".swarm" / "sidecar.json"
+
+
+def record(done: list, skip: bool = False) -> None:
+    """Record the applied retypes ((row, old name) pairs) in this worktree's
+    unit sidecar, if it has one: data/functions.csv isn't committed there."""
+    path = sidecar_path()
+    if skip or not path.exists():
+        return
+    import units
+
+    data = units.read_sidecar(path)
+    for row, old in done:
+        if row.sword is None:
+            print(f"  {row.shield_str}: no Sword function: not recorded in the sidecar")
+            continue
+        units.sidecar_retype(data, f"0x{row.sword + BASE:x}", row.name, old)
+    units.write_sidecar(data, path)
+    print(f"recorded in {path.relative_to(ROOT).as_posix()} (tools/integrate.py replays it on the stack)")
+
+
 def _args(k: int) -> str:
     return f"{k} argument" + ("" if k == 1 else "s")
 
@@ -561,6 +600,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--update", action="store_true", help="--apply, then record the statuses (check.py --update)")
     ap.add_argument("--no-check", action="store_true", help="with --apply: don't re-check (tools/integrate.py "
                                                             "checks everything afterwards)")
+    ap.add_argument("--no-record", action="store_true", help="don't record the retypes in this worktree's unit "
+                                                              "sidecar (tools/integrate.py's run)")
     ap.add_argument("--keep", action="store_true", help="keep the changes even if something that matched doesn't")
     ap.add_argument("--force-name", action="store_true", help="allow a name of another identity or arity")
     ap.add_argument("--arity", action="store_true",
@@ -659,6 +700,7 @@ def main(argv: list[str] | None = None) -> int:
     for e in changed:
         e.path.write_text(e.new, encoding="utf-8", newline="\n")
     if args.no_check:
+        record([(row, old_names[row.key]) for row, _, _ in todo], args.no_record)
         print("applied (not re-checked)")
         return 0
 
@@ -684,6 +726,7 @@ def main(argv: list[str] | None = None) -> int:
         tail = "\n".join(log.splitlines()[-30:]) if not done else ""
         print(f"retype: {why}; everything is back as it was (--keep keeps it)\n{tail}", file=sys.stderr)
         return 1
+    record([(row, old_names[row.key]) for row, _, _ in todo], args.no_record)
     if args.update:
         _, log, _ = run_check(sorted(affected), update=True, build=False)
         print(next((ln for ln in log.splitlines() if ln.startswith("updated ")), "no status changes"))
