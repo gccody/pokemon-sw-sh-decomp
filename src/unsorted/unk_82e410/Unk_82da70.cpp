@@ -2,6 +2,7 @@
 // Unk_23ace38's functions (the TU of 0x710082da70-0x710082dd00), see
 // Handler.h.
 #include "unsorted/unk_82e410/Handler.h"
+#include "unsorted/unk_82e410/Params.h"
 
 struct Unk_7ee6b0;
 struct Unk_811d90_Self;
@@ -12,8 +13,6 @@ bool Unk_7ef2b0_call(void* self);
 void Unk_80f880(void* self, const Unk_7ee6b0* poke, u8 arg2, u8 arg3);
 void Unk_80f7a0(void* self, const Unk_7ee6b0* poke, u32 arg2);
 void Unk_811fe0(const Unk_811d90_Self* self, u8 pokeId, bool flag);
-struct Unk_803c60;
-void Unk_803c60_set(Unk_803c60* self);
 
 // What Unk_82c6b0 gets back.
 struct Unk_819c80_Out {
@@ -61,12 +60,6 @@ PKMN_OFFSET_ASSERT(Unk_82db80_Param, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_82db80_Param, field_2c, 0x2c);
 PKMN_SIZE_ASSERT(Unk_82db80_Param, 0x50);
 void Unk_82c6b0(void* self, Unk_819c80_Out* out, const void* in);
-
-// What Unk_82dd30 (Unk_23ace58's) takes.
-struct Unk_82dd30_Arg {
-    u8 field_0;
-};
-void Unk_82dd30(Unk_23ace58* self, Unk_23acc98_Result& result, const Unk_82dd30_Arg& arg);
 
 // What Unk_82dab0 takes.
 struct Unk_82dab0_Arg {

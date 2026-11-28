@@ -9,11 +9,6 @@ bool Unk_803560(void* self, u8 pokeId);
 void Unk_811fe0(const Unk_811d90_Self* self, u8 pokeId, bool flag);
 void Unk_80e1f0(void* self, void* object, u16 id);
 
-// What Unk_82dd30 takes.
-struct Unk_82dd30_Arg {
-    u8 field_0;
-};
-
 // 0x710082dd30
 void Unk_82dd30(Unk_23ace58* self, Unk_23acc98_Result& /*result*/, const Unk_82dd30_Arg& arg) {
     if (!Unk_803560(

@@ -8,9 +8,6 @@
 #include "unsorted/unk_82e410/Unk_886280.h"
 
 u32 Unk_7f79e0(Unk_7ee6b0* self, u32 divisor, bool check);
-u8 Unk_81a310(const Unk_819600_Self* self);
-void Unk_819a80(const Unk_819600_Self* self, u8 pokeId);
-void Unk_819ac0(const Unk_819600_Self* self, u8 pokeId);
 
 void Unk_88f960(void* self, u8 pokeId, u8 arg2, u8 arg3);
 // Named (void*, u64, u32); its code takes two bytes (see below).

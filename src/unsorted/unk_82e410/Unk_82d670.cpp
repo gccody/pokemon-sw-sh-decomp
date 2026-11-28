@@ -4,6 +4,7 @@
 // are in Unk_82d930.cpp, which these call.
 #include <string.h>
 #include <types.h>
+#include "unsorted/unk_82e410/Params.h"
 
 // What 0x7100803c60 clears: the record's second half.
 struct Unk_803c60 {
@@ -18,7 +19,6 @@ struct Unk_803c60 {
 PKMN_OFFSET_ASSERT(Unk_803c60, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_803c60, field_24, 0x24);
 PKMN_SIZE_ASSERT(Unk_803c60, 0x30);
-void Unk_803c60_set(Unk_803c60* self);
 
 struct Unk_82d680_Data {
     u64 field_0;

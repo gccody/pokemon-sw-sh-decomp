@@ -134,8 +134,6 @@ void Unk_87d7f0(void* self, u32 id) {
     }
 }
 
-u8 Unk_81a310(const Unk_819600_Self* self);
-
 // 0x710087d880
 void Unk_87d880(void* self, u8) {
     if (Unk_81a310(static_cast<const Unk_819600_Self*>(self)) != 5)

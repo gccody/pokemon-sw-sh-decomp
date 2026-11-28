@@ -3,24 +3,12 @@
 // What the battle event handlers of 0x7100880870-0x7100880f10 call, and the
 // parameter block they give Unk_819c80. Placeholder names.
 #include "battle/battle_engine/Unk_81b200.h"
+#include "unsorted/unk_82e410/Params.h"
 
 // The leaf accessors of the event variables, each with its own placeholder
 // type for the handler object.
-struct Unk_819600;
-struct Unk_819640;
-struct Unk_8196a0;
-struct Unk_8196b0;
-u32 Unk_819600_call(const Unk_819600* self, u32 value);
-bool Unk_819640_call(const Unk_819640* self, u32 value, u32 arg2);
-u32 Unk_8196a0_call(const Unk_8196a0* self, u32 value);
-void Unk_8196b0_call(const Unk_8196b0* self, u32 value, u32 arg2);
-bool Unk_81b7e0(const Unk_819600_Self* self, u8 pokeId, u32 value);
 // Named (void*, u64, u32); it takes a u8 (0x7100880b40 keeps only w1).
 void Unk_880b40(void* self, u8 pokeId, u32 index);
-
-struct Unk_803c60;
-void Unk_803c60_set(Unk_803c60* self);
-u8 Unk_819c80(const Unk_819600_Self* self, const void* arg);
 
 // What 0x7100880b40 and 0x7100880e30 give Unk_819c80 (field_0 and field_8
 // the Pokemon, field_4 a value).

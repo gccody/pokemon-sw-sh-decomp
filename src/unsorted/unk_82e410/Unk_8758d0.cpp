@@ -15,41 +15,6 @@ u32 Unk_7f2520_getField34c(const Unk_7f2520* self);
 u8 Unk_7f0540(const Unk_7ee6b0* poke, u32 stat);
 s32 Unk_7f0130(const Unk_7ee6b0* poke, u8 value);
 
-// What 0x71008758d0 gives Unk_81a510 (field_0 and field_1 two Pokemon), with
-// a message list at +0xc. As in Unk_86dd10.h, with +0x8 split into bytes
-// (0x71008758d0 sets +0x9 as a byte).
-struct Unk_838f90_Arg {
-    u8 field_0;
-    u8 field_1;
-    u16 field_2;
-    u8 field_4;
-    u8 field_5;
-    u8 field_6;
-    u8 field_7;
-    u8 field_8;
-    u8 field_9;
-    u8 _a[2];
-    Unk_840b50_List field_c;
-
-    Unk_838f90_Arg()
-        : field_0(0x1f),
-          field_1(0x1f),
-          field_2(0),
-          field_4(0),
-          field_5(0),
-          field_6(0x1f),
-          field_7(0),
-          field_8(0),
-          field_9(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_838f90_Arg, field_6, 0x6);
-PKMN_OFFSET_ASSERT(Unk_838f90_Arg, field_9, 0x9);
-PKMN_OFFSET_ASSERT(Unk_838f90_Arg, field_c, 0xc);
-PKMN_SIZE_ASSERT(Unk_838f90_Arg, 0x30);
-bool Unk_81a510(const Unk_819600_Self* self, const Unk_838f90_Arg& arg);
-
 // What 0x71008758d0 gives Unk_81a600: two Pokemon, an item and two values.
 struct Unk_857770_Arg {
     u8 field_0;

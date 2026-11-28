@@ -5,7 +5,6 @@
 // to the battle state's handler objects (Unk_85c190.h). Placeholder names.
 #include "unsorted/unk_82e410/Unk_85c190.h"
 
-u8 Unk_819810(const Unk_819600_Self* self);
 u8 Unk_7cc000(void* self, u8 index);
 bool Unk_81ad70(const Unk_819600_Self* self, u8 pokeId);
 

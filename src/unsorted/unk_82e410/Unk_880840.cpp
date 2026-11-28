@@ -4,10 +4,6 @@
 // (src/unsorted/leaf/Unk_819600.cpp) and set others. Placeholder names.
 #include "unsorted/unk_82e410/Unk_880840.h"
 
-u8 Unk_81a350(const Unk_819600_Self* self, u8 arg);
-Unk_7ee6b0* Unk_8196d0(const Unk_819600_Self* self, u8 pokeId);
-u8 Unk_819a80(const Unk_819600_Self* self, u8 arg);
-u8 Unk_819ac0(const Unk_819600_Self* self, u8 arg);
 bool Unk_7ef4c0(const Unk_7ee6b0* object, u32 index);
 bool Unk_7f7db0(u8 value);
 bool Unk_7f7c40(s32 condition);

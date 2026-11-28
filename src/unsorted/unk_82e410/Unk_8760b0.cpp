@@ -5,8 +5,6 @@
 // to the battle state's handler objects (Unk_8758d0.h). Placeholder names.
 #include "unsorted/unk_82e410/Unk_8758d0.h"
 
-// Defined as void; they return what their tail calls give.
-Unk_840b50_List* Unk_819680_call(const Unk_819680* self, u32 value);
 struct Unk_819830;
 struct Unk_819830_Value {
     u16 field_0;
@@ -14,8 +12,6 @@ struct Unk_819830_Value {
 };
 const Unk_819830_Value* Unk_819830_call(const Unk_819830* self);
 
-u8 Unk_819810(const Unk_819600_Self* self);
-u8 Unk_8198c0(const Unk_819600_Self* self, u8 pokeId);
 u8 Unk_81ab90(const Unk_819600_Self* self, u8 pokeId, u32 move);
 struct Unk_7f0b70;
 bool Unk_7f0b70_check(const Unk_7f0b70* self);
@@ -78,29 +74,6 @@ PKMN_OFFSET_ASSERT(Unk_856990_Arg, field_7, 0x7);
 PKMN_OFFSET_ASSERT(Unk_856990_Arg, field_8, 0x8);
 PKMN_SIZE_ASSERT(Unk_856990_Arg, 0x2c);
 void Unk_81aa40(const Unk_819600_Self* self, const Unk_856990_Arg& arg);
-
-// As in Unk_8798c0.h: the parameter block of 0x7100836520 (through
-// Unk_819d00), with +0x14 split into bytes (0x71008761c0 sets +0x15 as a
-// byte) and a message list at +0x18.
-struct Unk_836520_Arg {
-    u8 field_0 = 0x1f;
-    u8 field_1 = 0x1f;
-    u32 field_4 = 0;
-    u64 field_8 = 0;
-    u8 field_10 = 0;
-    u8 field_11 = 0;
-    u16 field_12 = 0;
-    u8 field_14 = 1;
-    u8 field_15 = 0;
-    u16 field_16 = 0;
-    Unk_840b50_List field_18;
-
-    Unk_836520_Arg() { Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_18)); }
-};
-PKMN_SIZE_ASSERT(Unk_836520_Arg, 0x40);
-PKMN_OFFSET_ASSERT(Unk_836520_Arg, field_15, 0x15);
-PKMN_OFFSET_ASSERT(Unk_836520_Arg, field_18, 0x18);
-bool Unk_819d00(const Unk_819600_Self* self, const Unk_836520_Arg& arg);
 
 // 0x71008760b0
 void Unk_8760b0(void* self, u8 pokeId) {
@@ -198,7 +171,8 @@ void Unk_876400(void* self, u8 pokeId) {
     if (Unk_819600_call(static_cast<const Unk_819600*>(self), 2) != pokeId)
         return;
     u32 move = Unk_819600_call(static_cast<const Unk_819600*>(self), 0x12);
-    Unk_840b50_List* list = Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44);
+    Unk_840b50_List* list =
+        static_cast<Unk_840b50_List*>(Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44));
     Unk_803d20_set(reinterpret_cast<Unk_803d20*>(list), 1, 0x89);
     Unk_803d60(list, move);
     Unk_819640_call(static_cast<const Unk_819640*>(self), 0x59, 1);
@@ -238,7 +212,8 @@ void Unk_876490(void* self, u8 pokeId) {
 void Unk_876560(void* self, u8 pokeId) {
     if (Unk_819600_call(static_cast<const Unk_819600*>(self), 2) != pokeId)
         return;
-    Unk_840b50_List* list = Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44);
+    Unk_840b50_List* list =
+        static_cast<Unk_840b50_List*>(Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44));
     Unk_803d20_set(reinterpret_cast<Unk_803d20*>(list), 1, 0x8a);
     Unk_803d60(list, Unk_819600_call(static_cast<const Unk_819600*>(self), 0x12));
     Unk_819640_call(static_cast<const Unk_819640*>(self), 0x59, 1);

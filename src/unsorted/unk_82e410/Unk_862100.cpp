@@ -5,8 +5,6 @@
 // to the battle state's handler objects (Unk_85c190.h). Placeholder names.
 #include "unsorted/unk_82e410/Unk_85c190.h"
 
-u8 Unk_819810(const Unk_819600_Self* self);
-bool Unk_819970(const Unk_819600_Self* self, u32 effect);
 void Unk_8627f0(void* self, u8 pokeId);
 
 // Shows the effect of `pokeId` (0x7100819a10, then 0x710081a5c0).

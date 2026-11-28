@@ -1,6 +1,7 @@
 // Scope: common
 // Unk_23b1340's function (the TU of 0x7100864040-0x7100864170).
 #include "unsorted/unk_82e410/Handler.h"
+#include "unsorted/unk_82e410/Params.h"
 
 struct Unk_7fe250;
 struct Unk_811d90_Self;
@@ -8,13 +9,6 @@ struct Unk_7ee6b0;
 u64 Unk_7fe250_getFielda8(const Unk_7fe250* self);
 bool Unk_803560(void* self, u8 pokeId);
 void Unk_810a90(const Unk_811d90_Self* self, const Unk_7ee6b0* poke);
-
-// What Unk_819600's queries of a byte pass.
-struct Unk_819600_Byte {
-    u8 field_0;
-    u8 _1[7];
-};
-PKMN_SIZE_ASSERT(Unk_819600_Byte, 0x8);
 
 // 0x7100864070
 // The result is a Unk_23acc98_Result: the name (from its caller,

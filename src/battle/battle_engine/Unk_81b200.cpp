@@ -3,6 +3,7 @@
 // variables and the Pokemon, which set other variables or add the Pokemon to
 // the current entry's list (Unk_81b200.h). Placeholder names.
 #include "battle/battle_engine/Unk_81b200.h"
+#include "unsorted/unk_82e410/Params.h"
 
 struct Unk_7f0b70;
 bool Unk_7f0b70_check(const Unk_7f0b70* self);
@@ -17,33 +18,6 @@ bool Unk_7ef2b0_call(void* self);
 u32 Unk_7e9a00(u64 self, u8 index);
 void Unk_7e9a10(u64 self, u8 index, u32 value);
 
-// The parameter block of Unk_840b50 (0x710081a030 passes one): a Pokemon and
-// a list of up to eight values, with a kind and their count in a bitfield
-// (Unk_803d20_set, Unk_803d60).
-struct Unk_840b50_List {
-    u16 field_0;
-    u16 field_2;
-    u32 field_4[8];
-};
-PKMN_SIZE_ASSERT(Unk_840b50_List, 0x24);
-struct Unk_803c60;
-void Unk_803c60_set(Unk_803c60* self);
-struct Unk_803d20;
-void Unk_803d20_set(Unk_803d20* self, u32 value, u16 arg2);
-void Unk_803d60(Unk_840b50_List* self, u32 value);
-
-struct Unk_840b50_Arg {
-    u8 field_0;
-    u8 field_1;
-    u8 _2[2];
-    Unk_840b50_List field_4;
-
-    Unk_840b50_Arg() : field_0(0x1f), field_1(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_4));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_840b50_Arg, field_4, 0x4);
-PKMN_SIZE_ASSERT(Unk_840b50_Arg, 0x28);
 void Unk_840b50(Unk_23adad8* self, Unk_23acc98_Result& result, const Unk_840b50_Arg& arg);
 
 static inline Unk_7ecc90_Con* Unk_81b200_Con(const Unk_819600_Self* self) {

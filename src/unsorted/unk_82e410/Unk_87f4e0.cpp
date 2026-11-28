@@ -110,8 +110,6 @@ PKMN_SIZE_ASSERT(Unk_87fa00_Target, 0x8);
 struct Unk_7f8cf0;
 struct Unk_7f98e0_Arg;
 void Unk_7f8cf0_set(Unk_7f8cf0* self, u32 value, u8 arg2);
-u8 Unk_81c1b0(const Unk_819600_Self* self, const Unk_7f98e0_Arg* arg, void* out);
-u8 Unk_8198c0(const Unk_819600_Self* self, u8 pokeId);
 
 // Whether another Pokemon of pokeId's side has the value.
 static bool Unk_87fa00_OtherHas(const Unk_819600_Self* flow, u8 pokeId, u32 value) {
