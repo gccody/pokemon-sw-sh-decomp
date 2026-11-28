@@ -19,7 +19,7 @@
 //   size         version 0: 0x2d0, version 1: 0x320
 //
 // Version 1's constructor (inlined into 0x7101574820, the DataStore client's
-// GetObject; not written here) is StepSequenceJob(2, Unk_15c5880_arg())
+// GetObject, and written there: lib/nex/Unk_1574820.cpp) is StepSequenceJob(2, Unk_15c5880_arg())
 // (0x71015cbfc0), then m_callId = 0, field_b0/field_b8 = 0, field_c0 = true,
 // field_c8..field_e8 and m_listener/field_f8 = 0, m_context(nullptr)
 // (0x7101633be0), the parameter's and the info's default constructors (all 0,
@@ -55,6 +55,9 @@ void Unk_15bab00(nn::nex::String* self, const nn::nex::String& other);
 void Unk_15ba6a0(const nn::nex::String& string, char** out);
 // 0x71015ba780
 void Unk_15ba780(char* chars);
+// 0x71015cf190: a qBuffer of `capacity` bytes, its data starting `offset` in
+// (qBuffer's constructor, named as a free function).
+void Unk_15cf190(nn::nex::qBuffer* self, size_t capacity, size_t offset);
 // 0x71015c90e0: cancels the call context (lib/nex: a void* in its other
 // callers).
 void Unk_15c90e0(void* context);
@@ -81,9 +84,12 @@ public:
     // 0x7101633d10: holds `object` instead (the reference moved).
     void Unk_1633d10(RefCountedObject* object);
 
-    u8 _0[0xb8];
+    u8 _0[0x18];
+    u32 m_callId;  // the call's ID (its jobs find the context by it)
+    u8 _1c[0x9c];
     RefCountedObject* field_b8;
 };
+PKMN_OFFSET_ASSERT(ProtocolCallContext, m_callId, 0x18);
 PKMN_OFFSET_ASSERT(ProtocolCallContext, field_b8, 0xb8);
 PKMN_SIZE_ASSERT(ProtocolCallContext, 0xc0);
 
@@ -201,6 +207,8 @@ public:
 // more.
 class _DDL_DataStoreReqGetInfo : public RootObject {
 public:
+    // (field_50 is left as it is)
+    _DDL_DataStoreReqGetInfo() : field_8(0), field_70(0) {}
     ~_DDL_DataStoreReqGetInfo() override {}
     _DDL_DataStoreReqGetInfo& operator=(const _DDL_DataStoreReqGetInfo& other) {
         field_8 = other.field_8;
@@ -233,16 +241,22 @@ public:
     ~DataStoreReqGetInfo() override {}
 };
 
-// N2nn3nex34_DDL_DataStoreReqGetAdditionalMetaE
+// N2nn3nex34_DDL_DataStoreReqGetAdditionalMetaE. The qBuffer is constructed
+// and destroyed by hand (the anonymous union keeps C++ from doing it: its
+// constructors aren't declared).
 class _DDL_DataStoreReqGetAdditionalMeta : public RootObject {
 public:
-    ~_DDL_DataStoreReqGetAdditionalMeta() override {}
+    // (the other scalars are left as they are)
+    _DDL_DataStoreReqGetAdditionalMeta() : field_8(0) { Unk_15cf190(&m_20, 0, 0); }
+    ~_DDL_DataStoreReqGetAdditionalMeta() override { m_20.~qBuffer(); }
 
     u8 field_8;
     u64 field_10;
     u16 field_18;
     u16 field_1a;
-    qBuffer m_20;
+    union {
+        qBuffer m_20;
+    };
 };
 PKMN_OFFSET_ASSERT(_DDL_DataStoreReqGetAdditionalMeta, field_10, 0x10);
 PKMN_OFFSET_ASSERT(_DDL_DataStoreReqGetAdditionalMeta, field_1a, 0x1a);
@@ -263,6 +277,7 @@ public:
 // (vtable 0x71023a2850).
 class Unk_23a2850 : public nn::nex::RootObject {
 public:
+    Unk_23a2850() : field_8(0), field_10(0), field_18(0xffff) {}
     ~Unk_23a2850() override {}
     Unk_23a2850& operator=(const Unk_23a2850& other) {
         field_8 = other.field_8;
@@ -281,6 +296,7 @@ PKMN_SIZE_ASSERT(Unk_23a2850, 0x20);
 // 0x71023a2830 (D2 0x71006a76f0, D0 0x71006a8470)
 class Unk_23a2830 : public nn::nex::RootObject {
 public:
+    Unk_23a2830() : field_8(0), field_10(0), field_18(0), field_40(0) {}
     ~Unk_23a2830() override {}
     Unk_23a2830& operator=(const Unk_23a2830& other) {
         field_8 = other.field_8;
@@ -406,6 +422,8 @@ public:
     typedef typename Traits::Unk_Param Param;
     typedef typename Traits::Unk_ReqGetInfo ReqGetInfo;
 
+    // version 1's: inlined into 0x7101574820 (lib/nex/Unk_1574820.cpp)
+    JobDataStoreGetObject();
     ~JobDataStoreGetObject() override;
     // the call's arguments (version 1: 0x71015809d0)
     virtual Unk_15bbc10 vf13(u32 callId, void* arg2, const Param& param, u32 arg4, bool arg5,
