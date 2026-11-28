@@ -175,9 +175,9 @@ Unk_7e9b00_Node* Unk_7eadb0(void* self,
                             u32 arg2,
                             u32 arg3,
                             u32 arg4,
-                            u32 arg5,
+                            u8 arg5,
                             void* arg6,
-                            u32 arg7,
+                            u8 arg7,
                             u16 depth) {
     Unk_7eaac0_Pool* pool = static_cast<Unk_7eaac0_Pool*>(self);
     Unk_7e9b00_Node* node = pool->field_1590;

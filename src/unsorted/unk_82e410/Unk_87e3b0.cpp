@@ -18,14 +18,8 @@ const Unk_7eaac0_Pool* Unk_7e8c60_call(const Unk_7e8c60* self);
 Unk_7e9b00_Node* Unk_7eafc0(const Unk_7eaac0_Pool* self, u8 kind, u8 owner);
 u32 Unk_7e9a00(u64 self, u8 index);
 void Unk_7e8d00(void* self, void* node);
-Unk_7e9b00_Node* Unk_7e8c70(Unk_7e8a20* self,
-                            u32 arg1,
-                            u32 arg2,
-                            u32 arg3,
-                            u32 arg4,
-                            u32 arg5,
-                            void* arg6,
-                            u32 arg7);
+Unk_7e9b00_Node*
+Unk_7e8c70(Unk_7e8a20* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u8 arg5, void* arg6, u8 arg7);
 u16 Unk_7ef3d0(Unk_7ee6b0* self, u32 index);
 
 // The handler tables, by a value of the Pokemon (Unk_7eef50(poke, 0x12)).
@@ -48,11 +42,6 @@ static const Unk_87e3b0_Entry* Unk_87e3b0_Find(u16 key) {
     return nullptr;
 }
 
-// NON_MATCHING: Unk_7e8c70's owner and count parameters are bytes (it
-// passes them on to Unk_7eadb0 and a strb; this function passes w23 and the
-// count's unmasked register), but its placeholder name has them as u32, so
-// they get zero-extended here (two extra `and`s). Declared with u8 there, it
-// matches.
 // 0x710087e3b0
 void Unk_87e3b0(void* self, Unk_7ee6b0* poke) {
     u32 value = Unk_7eef50(poke, 0x12);

@@ -115,9 +115,9 @@ void Unk_7eadb0(void* self,
                 u32 arg2,
                 u32 arg3,
                 u32 arg4,
-                u32 arg5,
+                u8 arg5,
                 void* arg6,
-                u32 arg7,
+                u8 arg7,
                 u16 depth);
 
 // Declared as src/unsorted/leaf/Unk_7e89c0.cpp declares them (its callers

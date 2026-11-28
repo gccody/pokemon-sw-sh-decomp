@@ -19,14 +19,8 @@ const Unk_7eaac0_Pool* Unk_7e8c60_call(const Unk_7e8c60* self);
 Unk_7e9b00_Node* Unk_7eafc0(const Unk_7eaac0_Pool* self, u8 kind, u8 owner);
 Unk_7e9b00_Node* Unk_7eb050(const Unk_7eaac0_Pool* self, Unk_7e9b00_Node* node, bool arg2);
 void Unk_7e8d00(void* self, void* node);
-Unk_7e9b00_Node* Unk_7e8c70(Unk_7e8a20* self,
-                            u32 arg1,
-                            u32 arg2,
-                            u32 arg3,
-                            u32 arg4,
-                            u32 arg5,
-                            void* arg6,
-                            u32 arg7);
+Unk_7e9b00_Node*
+Unk_7e8c70(Unk_7e8a20* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u8 arg5, void* arg6, u8 arg7);
 // The predicate 0x7100890ac0 hands Unk_819840 (as in Unk_885b20.cpp).
 struct Unk_81bdd0_Arg;
 bool Unk_81bdd0(const Unk_81bdd0_Arg* arg);
