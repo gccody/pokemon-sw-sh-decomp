@@ -10,6 +10,7 @@
 #include <nn/os.h>
 
 #include "gflib3/Unk_2399590.h"
+#include "gflib3/Unk_5ecfa0.h"
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_2771620.h"
 
@@ -194,34 +195,11 @@ void Unk_2399928::vf8(Unk_2399590_Arg* arg) {
 // and 0x71005d7b00/0x71005d7ba0 (+0x50).
 Unk_2399928::~Unk_2399928() {}
 
-// A listener: run through its slot 1.
-class Unk_5d7c40_Listener {
-public:
-    virtual void vf0();
-    virtual void vf1();
-};
-
-// A list of listeners, added to under a lock (+0x90) by 0x71005ed5e0.
-struct Unk_5d7c40_List {
-    // Runs its listeners.
-    void Run() {
-        for (Unk_5d7c40_Listener* listener : field_60)
-            listener->vf1();
-    }
-
-    u8 _0[0x60];
-    std::vector<Unk_5d7c40_Listener*, Unk_2771620_Allocator<Unk_5d7c40_Listener*>> field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_5d7c40_List, field_60, 0x60);
-
-// 0x71005ed5e0 (not decompiled yet): adds a listener to the list.
-void Unk_5ed5e0(Unk_5d7c40_List* list, Unk_5d7c40_Listener* listener);
-
 // What holds five lists of listeners, for five of the applet's notification
 // messages.
 struct Unk_5d7c40_Self {
     u8 _0[0x50];
-    Unk_5d7c40_List* field_50[5];
+    Unk_239aab0* field_50[5];
 };
 PKMN_OFFSET_ASSERT(Unk_5d7c40_Self, field_50, 0x50);
 
@@ -232,8 +210,8 @@ bool TryPopNotificationMessage(u32* message);
 }  // namespace nn
 
 // 0x71005d7c40: adds a listener to one of the lists.
-void Unk_5d7c40(Unk_5d7c40_Self* self, s32 index, Unk_5d7c40_Listener* listener) {
-    Unk_5ed5e0(self->field_50[index], listener);
+void Unk_5d7c40(Unk_5d7c40_Self* self, s32 index, Unk_5edec0* listener) {
+    self->field_50[index]->vf6(listener);
 }
 
 // 0x71005d7c50: takes the applet's next notification message, if there is
@@ -245,19 +223,19 @@ void Unk_5d7c50(Unk_5d7c40_Self* self) {
         return;
     switch (message) {
         case 4:
-            self->field_50[4]->Run();
+            self->field_50[4]->vf8();
             break;
         case 15:
-            self->field_50[0]->Run();
+            self->field_50[0]->vf8();
             break;
         case 16:
-            self->field_50[1]->Run();
+            self->field_50[1]->vf8();
             break;
         case 30:
-            self->field_50[2]->Run();
+            self->field_50[2]->vf8();
             break;
         case 31:
-            self->field_50[3]->Run();
+            self->field_50[3]->vf8();
             break;
     }
 }
