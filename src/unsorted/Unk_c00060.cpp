@@ -15,68 +15,7 @@
 
 #include <types.h>
 
-#include "gflib3/Unk_Lock.h"
-#include "unsorted/Unk_23d4470.h"
-
-// vtable 0x71023d7e10, 0x380 bytes, with the fields its constructor sets
-// (src/demo/Unk_bc27d0.cpp). Its slots 9, 12 and 13 (0x7100c02310,
-// 0x7100c02330, 0x7100c02340) are also Unk_23d7ad8's; its vtable and
-// destructor come out with its vf_type (src/unsorted/virtual/Unk_bbbff0.cpp).
-class Unk_23d7e00 : public Unk_23d4470 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23d4470::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type() override;
-    void vf7(u64 stream, const Unk_23d4470_Desc& desc) override;
-    u32 vf8() override;
-    virtual Unk_239a418_Ref<Unk_239a418_Handle> vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual bool vf12();
-    virtual bool vf13();
-
-    u64 field_348;
-    u64 field_350;
-    u64 field_358;
-    u64 field_360;
-    s32 field_368;
-    u32 field_36c;
-    Unk_239a418_Ref<Unk_239a418> field_370;
-    bool field_378;
-    bool field_379;
-    u8 field_37a;
-    u8 field_37b;
-    u8 field_37c;
-};
-static_assert(sizeof(Unk_23d7e00) == 0x380, "Unk_23d7e00");
-PKMN_OFFSET_ASSERT(Unk_23d7e00, field_370, 0x370);
-PKMN_OFFSET_ASSERT(Unk_23d7e00, field_378, 0x378);
-PKMN_OFFSET_ASSERT(Unk_23d7e00, field_379, 0x379);
-
-// claims Unk_23d7ad8
-class Unk_23d7ad8 : public Unk_23d7e00 {
-public:
-    ~Unk_23d7ad8() override;
-    // In src/unsorted/Unk_c00180.cpp.
-    const Unk_239a418_Type* vf_type() override;
-    void vf7(u64 stream, const Unk_23d4470_Desc& desc) override;
-    u32 vf8() override;
-    void vf10() override;
-    void vf11() override;
-    // Unk_23d7e00's slots in the executable (shared by both vtables): written
-    // here under the names they were matched with.
-    bool vf12() override;
-    bool vf13() override;
-
-    u32 field_380;
-    Unk_239a418_Ref<Unk_239a418> field_388;
-};
-static_assert(sizeof(Unk_23d7ad8) == 0x390, "Unk_23d7ad8");
-PKMN_OFFSET_ASSERT(Unk_23d7ad8, field_380, 0x380);
-PKMN_OFFSET_ASSERT(Unk_23d7ad8, field_388, 0x388);
+#include "unsorted/Unk_c00060.h"
 
 // 0x7100c00060 (D2)
 // 0x7100c000f0 (D0)
@@ -113,22 +52,6 @@ extern Unk_c005d0_Global* Unk_24ba5a8;
 // Out of line: its x8 is the result of Unk_b56610, which it tail-calls.
 Unk_239a418_Ref<Unk_b33500_Self> Unk_b4c060_call(const Unk_b4c060* self);
 bool Unk_b335e0(const Unk_b33500_Self* self, Unk_239a418_Ref<Unk_239a418> ref);
-
-// Locked out of line (src/unsorted/locks/Unk_bca8b0.cpp).
-class Unk_23d9690 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    u8 _60[0x598 - sizeof(Unk_239a418)];
-    // How many there are isn't known.
-    Unk_239a418_Ref<Unk_239a418> field_598[1];
-};
-PKMN_OFFSET_ASSERT(Unk_23d9690, field_598, 0x598);
-
-extern template Unk_239a418_Ref<Unk_23d9690> Unk_Lock<Unk_23d9690>(Unk_239a418_Handle*);
 
 struct Unk_c005d0_0 {
     // A reference to the item, taken from the locked object: the lock is
