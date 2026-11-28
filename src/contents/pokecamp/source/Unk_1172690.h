@@ -114,6 +114,8 @@ public:
         u64 field_18;
     };
 
+    // Empty: no functions (0x7101220150 passes one).
+    Unk_241c218_Callable() : header() {}
     Unk_241c218_Callable(Unk_241c218_Callable&& other) : header() { Take(other); }
     ~Unk_241c218_Callable() { Clear(); }
 

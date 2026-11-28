@@ -131,6 +131,30 @@ void Unk_12200d0(const Unk_121ff70_Bound* self, Unk_121ff70_Bound* out) {
     new (out) Unk_121ff70_Bound(*self);
 }
 
+// Not decompiled yet: hands the camp object a callable (0x7101174a00).
+void Unk_1174a00(Unk_241c3c0* self, Unk_241c218_Callable callable);
+
+// Out of line in the original (0x7101198980, src/unsorted/types/
+// Unk_11977c0.cpp). Declared as a specialization so it isn't instantiated
+// here: the original calls it.
+template <>
+bool Unk_61a530<Unk_241c3c0>(Unk_239a498* object);
+
+// The storage of the fourth callable (0x7101220150): a weak reference, by
+// reference.
+struct Unk_1220150_Bound {
+    const Unk_239a418_Ref<Unk_239a418>* weak;
+};
+
+// 0x7101220150: unless the weak reference's object is the camp object it's
+// given, hands that one an empty callable.
+bool Unk_1220150(const Unk_1220150_Bound* bound, Unk_241c3c0* const* object) {
+    Unk_241c3c0* target = *object;
+    if (Unk_DynamicCast<Unk_241c3c0>(Unk_HandleObject(*bound->weak)) != target)
+        Unk_1174a00(target, Unk_241c218_Callable());
+    return false;
+}
+
 // The storage of the third callable: a reference, by reference.
 struct Unk_1220220_Bound {
     const Unk_239a418_Ref2<Unk_239a418>* ref;
