@@ -5,13 +5,20 @@
 // vtable is another TU's).
 #include <types.h>
 
-class Unk_245f4a8 {
+// RTTI N2nn3pia7session18JoinSessionSettingE (vtable 0x710245f4a8).
+namespace nn {
+namespace pia {
+namespace session {
+class JoinSessionSetting {
 public:
-    Unk_245f4a8();
-    virtual ~Unk_245f4a8();
+    JoinSessionSetting();
+    virtual ~JoinSessionSetting();
 };
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
-class Unk_24573a8 : public Unk_245f4a8 {
+class Unk_24573a8 : public nn::pia::session::JoinSessionSetting {
 public:
     Unk_24573a8();
     ~Unk_24573a8() override;
