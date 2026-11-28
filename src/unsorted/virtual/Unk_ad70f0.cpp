@@ -211,47 +211,6 @@ void Unk_23ca160::vf5() {
     ::operator delete(this);
 }
 
-struct Unk_23ca1a8_5f0 {
-    u8 _0[0x58];
-    u8 field_58;
-};
-PKMN_OFFSET_ASSERT(Unk_23ca1a8_5f0, field_58, 0x58);
-
-class Unk_23ca1a8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual u32 vf16();
-    virtual void vf17();
-    u8 _8[0x5e8];
-    Unk_23ca1a8_5f0* field_5f0;
-};
-PKMN_OFFSET_ASSERT(Unk_23ca1a8, field_5f0, 0x5f0);
-
-// 0x7100add260
-u32 Unk_23ca1a8::vf16() {
-    return 0;
-}
-
-// 0x7100add3d0
-void Unk_23ca1a8::vf17() {
-    field_5f0->field_58 = field_5f0->field_58 & 0xfe;
-}
-
 class Unk_23ca420 {
 public:
     virtual ~Unk_23ca420();
