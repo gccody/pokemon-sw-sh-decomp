@@ -57,13 +57,16 @@ u32 Unk_3795c0(Unk_379440_T* self, Unk_378d40_Obj* obj, void** a2, Unk_3795c0_Ta
         found->key->field_74++;
     }
     if (target->field_0 != nullptr) {
-        u32 kind = target->field_10;
-        if (kind == 4 || kind == 5) {
-            Unk_366460(reinterpret_cast<Unk_366110_T*>(target->field_0), &found->item,
-                       obj->field_10->field_10, *a2);
-        } else if (kind == 2) {
+        switch (target->field_10) {
+        case 2:
             Unk_382ed0(static_cast<Unk_382ed0_T*>(target->field_0), &found->item,
                        obj->field_10->field_10, *a2, true);
+            break;
+        case 4:
+        case 5:
+            Unk_366460(reinterpret_cast<Unk_366110_T*>(target->field_0), &found->item,
+                       obj->field_10->field_10, *a2);
+            break;
         }
     }
     return 1;
@@ -138,7 +141,11 @@ void Unk_3798c0(Unk_379440_T* self) {
         (*it).item.RemoveAll();
 }
 
-// 0x71003798e0
+// 0x71003798e0: the values of the bits of `mask`: with the source of the
+// objects that follow one, and at the object's level and the source's (or
+// its own) for the others
+// NON_MATCHING: the original tests `source` again where clang knows it is
+// null, and lays the blocks out the other way around
 void Unk_3798e0(Unk_379440_T* self, const u64* mask, Unk_379820_Pair* sourceValues,
                 Unk_379820_Pair* values, void** sources, u32* sourceCount, u32* count) {
     u32 numSources = 0;
@@ -150,20 +157,18 @@ void Unk_3798e0(Unk_379440_T* self, const u64* mask, Unk_379820_Pair* sourceValu
             if (((1ULL << (*v).field_8) & *mask) == 0)
                 continue;
             Unk_378d40_Obj* obj = (*it).key;
-            void* source = nullptr;
-            if (obj->field_50 != nullptr && obj->field_78 != 0)
-                source = obj->field_50->field_0;
-            if (source != nullptr) {
-                if (numSources < *sourceCount) {
-                    sources[numSources] = source;
-                    sourceValues[numSources] = *reinterpret_cast<Unk_379820_Pair*>(&*v);
-                    numSources++;
-                }
-            } else if (num < *count) {
+            void* source =
+                obj->field_50 != nullptr && obj->field_78 != 0 ? obj->field_50->field_0 : nullptr;
+            if (numSources < *sourceCount && source != nullptr) {
+                sources[numSources] = source;
+                sourceValues[numSources] = *reinterpret_cast<Unk_379820_Pair*>(&*v);
+                numSources++;
+            } else if (source == nullptr && num < *count) {
+                f32 level = obj->field_70;
                 Unk_379820_Pair* value = &values[num++];
-                value->field_0 = (*v).field_0 + (*v).field_4 * obj->field_70;
+                value->field_0 = (*v).field_0 + (*v).field_4 * level;
                 Unk_378d40_Obj* o = (*it).key;
-                f32 level = o->field_50 != nullptr ? o->field_50->field_c : o->field_70;
+                level = o->field_50 != nullptr ? o->field_50->field_c : o->field_70;
                 value->field_4 = (*v).field_0 + (*v).field_4 * level;
             }
         }
@@ -174,11 +179,14 @@ void Unk_3798e0(Unk_379440_T* self, const u64* mask, Unk_379820_Pair* sourceValu
 
 // 0x7100379a00: the product of the values of the bits of `mask`
 f32 Unk_379a00(Unk_379440_T* self, const u64* mask) {
+    u64 bits = *mask;
     f32 result = 1.0f;
     for (auto it = self->field_0.Begin(); it != self->field_0.End(); ++it) {
         for (auto v = (*it).item.Begin(); v != (*it).item.End(); ++v) {
-            if ((1ULL << (*v).field_8) & *mask)
-                result *= (*v).field_0 + (*v).field_4 * (*it).key->field_70;
+            if ((1ULL << (*v).field_8) & bits) {
+                f32 level = (*it).key->field_70;
+                result *= (*v).field_0 + (*v).field_4 * level;
+            }
         }
     }
     return result;
@@ -186,10 +194,11 @@ f32 Unk_379a00(Unk_379440_T* self, const u64* mask) {
 
 // 0x7100379a70: the same with the level of the source an object follows
 f32 Unk_379a70(Unk_379440_T* self, const u64* mask) {
+    u64 bits = *mask;
     f32 result = 1.0f;
     for (auto it = self->field_0.Begin(); it != self->field_0.End(); ++it) {
         for (auto v = (*it).item.Begin(); v != (*it).item.End(); ++v) {
-            if ((1ULL << (*v).field_8) & *mask) {
+            if ((1ULL << (*v).field_8) & bits) {
                 Unk_378d40_Obj* obj = (*it).key;
                 f32 level = obj->field_50 != nullptr ? obj->field_50->field_10 : obj->field_70;
                 result *= (*v).field_0 + (*v).field_4 * level;
