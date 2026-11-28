@@ -177,3 +177,35 @@ void Unk_b164f0_call(const Unk_b164f0* self, const Unk_b164f0_Arg* arg) {
         }
     }
 }
+
+// What the callable at 0x7100b07700 sets: a value and the flag that says it's
+// set (the state of src/contents/btl_spot/source/state/Unk_b06cf0.cpp).
+struct Unk_b07700_Target {
+    u8 _0[0x9c];
+    bool field_9c;
+    u32 field_a0;
+};
+PKMN_OFFSET_ASSERT(Unk_b07700_Target, field_9c, 0x9c);
+PKMN_OFFSET_ASSERT(Unk_b07700_Target, field_a0, 0xa0);
+
+// The state, its value, the optional the result goes in and the state's
+// handle.
+struct Unk_b07700 {
+    Unk_b07700_Target* field_0;
+    u32 field_8;
+    Unk_23cdf58_Optional<Unk_b077d0_Result>* field_10;
+    Unk_239a418_Handle* field_18;
+};
+PKMN_OFFSET_ASSERT(Unk_b07700, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_b07700, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_b07700, field_18, 0x18);
+
+// 0x7100b07700
+void Unk_b07700_call(const Unk_b07700* self, const void* arg) {
+    Unk_b07700_Target* target = self->field_0;
+    if (self->field_18 != nullptr && self->field_18->field_54.load() != 0) {
+        *self->field_10 = Unk_b077d0(arg);
+        target->field_a0 = self->field_8;
+        target->field_9c = true;
+    }
+}
