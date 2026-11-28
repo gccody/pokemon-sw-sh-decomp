@@ -8,7 +8,9 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/families/Unk_13471e0.h"
 
-// The base (vtable 0x7102431858), as in src/unsorted/virtual/Unk_1345f20.cpp.
+// The base (vtable 0x7102431858), as in src/unsorted/Unk_136af10.h. Its
+// destructor is inline: Unk_2432608's destructors store the vtables of
+// Unk_239a418 themselves.
 class Unk_2431de8 : public Unk_239a418 {
 public:
     static const Unk_239a418_Type* Unk_GetType() {
@@ -16,7 +18,7 @@ public:
         return &type;
     }
 
-    ~Unk_2431de8() override;
+    ~Unk_2431de8() override {}
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
     virtual void vf7();
     virtual void vf8();
@@ -24,7 +26,11 @@ public:
 };
 
 // An entry's key: a class of its own (its setter copies it whole, not a u64).
+// The block's constructor (0x710136bf90) zeroes every key and nothing else;
+// 0xcbf29ce484222645, what the reset stores, is the 64-bit FNV-1a offset basis.
 struct Unk_136c4d0_Key {
+    Unk_136c4d0_Key() : field_0(0) {}
+
     u64 field_0;
 };
 PKMN_SIZE_ASSERT(Unk_136c4d0_Key, 0x8);
@@ -47,19 +53,24 @@ PKMN_OFFSET_ASSERT(Unk_136c4d0_Entry, field_11, 0x11);
 // The block: what goes to the store.
 struct Unk_136c4d0_T {
     Unk_136c4d0_Entry field_0[110];
-    u8 _a50[0x10];
+    u64 field_a50;
+    u64 field_a58;
     u16 field_a60;
     u8 _a62[0x6];
 };
 PKMN_SIZE_ASSERT(Unk_136c4d0_T, 0xa68);
+PKMN_OFFSET_ASSERT(Unk_136c4d0_T, field_a50, 0xa50);
 PKMN_OFFSET_ASSERT(Unk_136c4d0_T, field_a60, 0xa60);
 
 class Unk_2432608 : public Unk_2431de8 {
 public:
+    Unk_2432608();
     ~Unk_2432608() override;
-    void vf7() override;
+    void vf7() override;  // reset the block and write it
     void vf8() override;  // read the block from the store
     void vf9() override;  // write it
+
+    void Unk_136c150();  // reset the block
 
     u32 Unk_136c700(const int& index);
     void Unk_136c720(const int& index, const Unk_136c4d0_Key& value);
@@ -80,3 +91,4 @@ public:
     Unk_136c4d0_T field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_2432608, field_60, 0x60);
+PKMN_SIZE_ASSERT(Unk_2432608, 0xac8);
