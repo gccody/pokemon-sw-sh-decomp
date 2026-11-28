@@ -1,6 +1,8 @@
 // Scope: common
-// Unk_HashListBare::Reserve for three kinds of item. Placeholder names.
+// Unk_HashListBare::Reserve for three kinds of item, and the array of the
+// objects of Unk_378d40.h. Placeholder names.
 #include "Unk_HashList.h"
+#include "Unk_378d40.h"
 
 struct Unk_378d40_Item {
     u8 _0[0x10];
@@ -64,3 +66,22 @@ struct Unk_399620_Policy {
 
 // 0x7100399620
 template u32 Unk_HashList<Unk_399620_Item, Unk_399620_Policy>::Reserve(u32);
+
+// 0x71003790e0: lets go of the objects and frees the array
+void Unk_3790e0(Unk_378d40_Array* self) {
+    for (auto it = self->Begin(); it != self->End(); ++it) {
+        (*it)->field_74--;
+        (*it)->Release();
+    }
+    self->field_8 = 0;
+    self->Term();
+}
+
+// 0x71003792b0: adds an object, with a reference to it
+void Unk_3792b0(Unk_378d40_Array* self, Unk_378d40_Obj* obj) {
+    Unk_378d40_Obj** p = self->AddLastGrow(obj);
+    if (p != nullptr) {
+        obj->AddRef();
+        (*p)->field_74++;
+    }
+}
