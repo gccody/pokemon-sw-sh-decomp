@@ -151,6 +151,14 @@ this kind has. `Unk_7e0080` holds all 239 of these objects
 (`src/unsorted/unk_82e410/Handler.h`). Their callees are the battle
 engine's accessors (`0x71007ee6b0`, the battler's byte at `0x7d`, and the
 like), so it is battle code, but which part is still unnamed.
+The battle event handlers further on (`0x710085c190`-`0x7100890c10`) give
+those objects parameter blocks through the helpers of `0x7100819600`-
+`0x710081c3a0`. A block more than one unit sends is declared once, in
+`src/unsorted/unk_82e410/Params.h`, named after the receiving function and
+laid out as the receiver reads it (a byte it loads with `ldrb` is a `u8`),
+with the event variables' leaf accessors and the shared helpers. Include
+it rather than redeclaring a block, and move a unit's own block there once
+a second unit needs it.
 
 `game/unk_8bf520` starts with a table of 129 conditions (`0x71023bad58`,
 in the segment `0x71008c26c0`-`0x71008c6550`): each takes a context and an

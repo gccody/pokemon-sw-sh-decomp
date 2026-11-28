@@ -70,7 +70,8 @@ void Unk_8602d0(void* self, u8 pokeId) {
 void Unk_860320(void* self, u8 pokeId) {
     if (Unk_819600_call(static_cast<const Unk_819600*>(self), 3) != pokeId)
         return;
-    Unk_7f8a20(Unk_819680_call(static_cast<const Unk_819680*>(self), 0x1f), true);
+    Unk_7f8a20(static_cast<u64*>(Unk_819680_call(static_cast<const Unk_819680*>(self), 0x1f)),
+               true);
 }
 
 // 0x7100860370

@@ -5,8 +5,6 @@
 // to the battle state's handler objects (Unk_85c190.h). Placeholder names.
 #include "unsorted/unk_82e410/Unk_85c190.h"
 
-u8 Unk_819810(const Unk_819600_Self* self);
-
 // Sets variable 0x34 to 0x14cd when the event's variable 3 is `pokeId`, its
 // variable 0x16 is `kind` and its value 0 is 1.
 static inline void Unk_861b20_Set(void* self, u8 pokeId, u8 kind) {

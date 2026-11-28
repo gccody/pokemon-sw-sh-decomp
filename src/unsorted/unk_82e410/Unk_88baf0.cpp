@@ -5,12 +5,7 @@
 // to the battle state's handler objects (Unk_890010.h). Placeholder names.
 #include "unsorted/unk_82e410/Unk_890010.h"
 
-struct Unk_819630;
-u32 Unk_819630_call(const Unk_819630* self);
 bool Unk_7ebb10(u16 value);
-u8 Unk_819810(const Unk_819600_Self* self);
-bool Unk_819d40(const Unk_819600_Self* self, u8 pokeId, u32 id, u32 other);
-bool Unk_81be40(const Unk_819600_Self* self);
 
 // What 0x710088bc70 gives Unk_819c80, as Unk_85cfe0_Arg (Unk_85c190.h, which
 // can't be included with Unk_890010.h): field_0 and field_8 the Pokemon,

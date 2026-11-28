@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include "unsorted/unk_82e410/Params.h"
 
 // A 400-entry ring buffer: `head` is the slot the next push writes. The
 // scans walk back from the newest entry and stop at an empty one
@@ -118,11 +119,8 @@ static const Unk_803a90_Entry sUnk_803a90_Table[] = {
 };
 
 struct Unk_7ee6b0;
-struct Unk_803d20;
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
-void Unk_803d20_set(Unk_803d20* self, u32 value, u16 arg2);
 struct Unk_840b50_List;
-void Unk_803d60(Unk_840b50_List* self, u32 value);
 u16 Unk_7f89e0(const u64* self);
 
 // The table is searched by kind; clang unrolls the loop into a switch and a

@@ -3,29 +3,11 @@
 // parameter block to one of the battle state's handler objects, with a result
 // on the stack, and returns the result's flag. Placeholder names.
 #include "battle/battle_engine/Unk_81a030.h"
+#include "unsorted/unk_82e410/Params.h"
 
-struct Unk_803c60;
-void Unk_803c60_set(Unk_803c60* self);
 bool Unk_82d990_call(u32 self);
 u64 Unk_7f8820(u8 arg0, u16 arg1);
 
-// The parameter block of Unk_23ad2b8 (Unk_7e0080::field_9a0), 0x7100836520.
-struct Unk_836520_Arg {
-    u8 field_0 = 0x1f;
-    u8 field_1 = 0x1f;
-    u32 field_4 = 0;
-    u64 field_8 = 0;
-    u8 field_10 = 0;
-    u8 field_11 = 0;
-    u16 field_12 = 0;
-    u32 field_14 = 1;
-    Unk_23acc98_Message field_18;
-
-    Unk_836520_Arg() { Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_18)); }
-};
-PKMN_SIZE_ASSERT(Unk_836520_Arg, 0x40);
-PKMN_OFFSET_ASSERT(Unk_836520_Arg, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_836520_Arg, field_18, 0x18);
 void Unk_836520(Unk_23ad2b8* self, Unk_23acc98_Result& result, const Unk_836520_Arg& arg);
 
 // The other handler objects' functions (game/unk_82e410).

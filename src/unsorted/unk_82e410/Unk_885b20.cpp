@@ -8,10 +8,6 @@
 bool Unk_7f05a0(const Unk_7ee6b0* self, u32 flag);
 bool Unk_7ef5d0(Unk_7ee6b0* self, u32 flag);
 u32 Unk_7f79e0(Unk_7ee6b0* self, u32 divisor, bool check);
-void Unk_819a80(const Unk_819600_Self* self, u8 pokeId);
-void Unk_819ac0(const Unk_819600_Self* self, u8 pokeId);
-bool Unk_81b5b0(const Unk_819600_Self* self, u8 pokeId);
-u8 Unk_81bf40(const Unk_819600_Self* self, u8 pokeId);
 struct Unk_803dd0;
 void Unk_803dd0_update(Unk_803dd0* self, u32 value);
 
@@ -26,25 +22,6 @@ PKMN_SIZE_ASSERT(Unk_885dd0_Target, 0x8);
 struct Unk_7f8cf0;
 struct Unk_7f98e0_Arg;
 void Unk_7f8cf0_set(Unk_7f8cf0* self, u32 value, u8 arg2);
-u8 Unk_81c1b0(const Unk_819600_Self* self, const Unk_7f98e0_Arg* arg, void* out);
-
-// What 0x710081a0e0 and 0x710081a120 are given: a Pokemon and a value.
-struct Unk_856390_Arg {
-    u8 field_0;
-    u8 _1[3];
-    u32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_856390_Arg, field_4, 0x4);
-PKMN_SIZE_ASSERT(Unk_856390_Arg, 0x8);
-void Unk_81a0e0(const Unk_819600_Self* self, const Unk_856390_Arg& arg);
-struct Unk_857530_Arg {
-    u8 field_0;
-    u8 _1[3];
-    u32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_857530_Arg, field_4, 0x4);
-PKMN_SIZE_ASSERT(Unk_857530_Arg, 0x8);
-void Unk_81a120(const Unk_819600_Self* self, const Unk_857530_Arg& arg);
 
 // The predicate 0x7100886100 hands Unk_819840.
 struct Unk_81bdd0_Arg;

@@ -6,7 +6,6 @@
 // Placeholder names.
 #include "unsorted/unk_82e410/Unk_886280.h"
 
-bool Unk_819970(const Unk_819600_Self* self, u32 effect);
 bool Unk_81bf90(const Unk_819600_Self* self, u8 pokeId);
 u32 Unk_7f79e0(Unk_7ee6b0* self, u32 divisor, bool check);
 

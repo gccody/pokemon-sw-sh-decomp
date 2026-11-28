@@ -5,12 +5,7 @@
 // to the battle state's handler objects (Unk_886280.h). Placeholder names.
 #include "unsorted/unk_82e410/Unk_886280.h"
 
-struct Unk_819680;
 bool Unk_780ec0(u32 move);
-
-// Declared void in src/unsorted/leaf: it returns what 0x71007e9910 returns,
-// a message list.
-Unk_840b50_List* Unk_819680_call(const Unk_819680* self, u32 value);
 
 bool Unk_885af0(const Unk_886f30_Self* self);
 
@@ -36,7 +31,8 @@ void Unk_8855a0(void* self, u8 pokeId) {
     if (!Unk_819640_call(static_cast<const Unk_819640*>(self), 0x47, 1))
         return;
     Unk_819640_call(static_cast<const Unk_819640*>(self), 0x76, 1);
-    Unk_840b50_List* list = Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44);
+    Unk_840b50_List* list =
+        static_cast<Unk_840b50_List*>(Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44));
     Unk_803d20_set(reinterpret_cast<Unk_803d20*>(list), 2, 0x120);
     Unk_803d60(list, target);
 }

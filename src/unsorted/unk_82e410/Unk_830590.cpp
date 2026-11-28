@@ -1,14 +1,13 @@
 // Scope: common
 // Unk_23acff8's functions (the TU of 0x7100830560-0x7100830880).
 #include "unsorted/unk_82e410/Handler.h"
+#include "unsorted/unk_82e410/Params.h"
 
 struct Unk_7ee6b0;
 struct Unk_7fe2a0;
-struct Unk_803c60;
 struct Unk_82d670;
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 void* Unk_7fe2a0_getField148(const Unk_7fe2a0* self);
-void Unk_803c60_set(Unk_803c60* self);
 void Unk_82d670_set(Unk_82d670* self);
 s32 Unk_7eef50(void* self, u32 index);
 bool Unk_7ef4c0(const Unk_7ee6b0* object, u32 index);

@@ -117,6 +117,12 @@ struct Unk_23acc98_Message {
 };
 PKMN_SIZE_ASSERT(Unk_23acc98_Message, 0x24);
 
+// --- Unk_23ace58, 0x710082dd30
+struct Unk_82dd30_Arg {
+    u8 field_0;
+};
+void Unk_82dd30(Unk_23ace58* self, Unk_23acc98_Result& result, const Unk_82dd30_Arg& arg);
+
 // --- Unk_23aceb8 (Unk_7e0080::field_16e0), 0x710082ec20
 struct Unk_82ec20_Arg {
     u8 field_0;

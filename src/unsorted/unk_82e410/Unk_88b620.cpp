@@ -6,8 +6,6 @@
 // Placeholder names.
 #include "unsorted/unk_82e410/Unk_890010.h"
 
-struct Unk_819690;
-u16 Unk_819690_call(const Unk_819690* self);
 bool Unk_786d90(u16 id);
 bool Unk_780ec0(u32 move);
 
@@ -27,7 +25,6 @@ struct Unk_88b640_Arg : Unk_82ec20_Arg {
     }
 };
 PKMN_SIZE_ASSERT(Unk_88b640_Arg, 0x30);
-bool Unk_819b00(const Unk_819600_Self* self, const Unk_82ec20_Arg& arg);
 
 // What 0x710088b770 gives Unk_819fb0 (field_0 the Pokemon).
 struct Unk_862a90_Arg {

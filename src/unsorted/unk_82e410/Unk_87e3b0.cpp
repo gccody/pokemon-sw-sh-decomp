@@ -120,7 +120,6 @@ PKMN_SIZE_ASSERT(Unk_87e6d0_Target, 0x8);
 struct Unk_7f8cf0;
 struct Unk_7f98e0_Arg;
 void Unk_7f8cf0_set(Unk_7f8cf0* self, u32 value, u8 arg2);
-u8 Unk_81c1b0(const Unk_819600_Self* self, const Unk_7f98e0_Arg* arg, void* out);
 
 // 0x710087e6d0
 void Unk_87e6d0(void* self, u8 pokeId) {

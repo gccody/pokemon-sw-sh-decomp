@@ -5,28 +5,6 @@
 // to the battle state's handler objects (Unk_85c190.h). Placeholder names.
 #include "unsorted/unk_82e410/Unk_85c190.h"
 
-// 0x7100819d00's parameter block (as in battle/battle_engine/Unk_819bc0.cpp,
-// whose u16 at +0x12 is two bytes here: these handlers set the one at +0x13).
-struct Unk_836520_Arg {
-    u8 field_0 = 0x1f;
-    u8 field_1 = 0x1f;
-    u32 field_4 = 0;
-    u64 field_8 = 0;
-    u8 field_10 = 0;
-    u8 field_11 = 0;
-    u8 field_12 = 0;
-    u8 field_13 = 0;
-    u32 field_14 = 1;
-    Unk_23acc98_Message field_18;
-
-    Unk_836520_Arg() { Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_18)); }
-};
-PKMN_SIZE_ASSERT(Unk_836520_Arg, 0x40);
-PKMN_OFFSET_ASSERT(Unk_836520_Arg, field_13, 0x13);
-PKMN_OFFSET_ASSERT(Unk_836520_Arg, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_836520_Arg, field_18, 0x18);
-bool Unk_819d00(const Unk_819600_Self* self, const Unk_836520_Arg& arg);
-
 u64 Unk_7f88a0(u8 index);
 // 0x71007f78c0 takes a kind (w0) and a Pokemon (w1, as 0x71007f88a0's).
 u64 Unk_7f78c0(u32 kind, u8 index);

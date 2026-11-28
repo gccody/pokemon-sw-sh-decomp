@@ -6,15 +6,12 @@
 
 struct Unk_7e9ba0;
 struct Unk_803c70;
-struct Unk_819680;
 struct Unk_819790;
 u32 Unk_7e9830(void* self, u16 label);
 u16 Unk_7e9ba0_getField38(const Unk_7e9ba0* self);
 // Defined as void; they return what their calls give.
 u32 Unk_819790_call(const Unk_819790* self);
-Unk_803c70* Unk_819680_call(const Unk_819680* self, u32 value);
 void Unk_803c70_set(Unk_803c70* self);
-bool Unk_819970(const Unk_819600_Self* self, u32 effect);
 
 // 0x710087d460
 void Unk_87d460(void* self, u8 pokeId) {
@@ -26,7 +23,8 @@ void Unk_87d460(void* self, u8 pokeId) {
         return;
     if (Unk_819790_call(static_cast<const Unk_819790*>(self)) != 2)
         return;
-    Unk_803c70_set(Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44));
+    Unk_803c70_set(
+        static_cast<Unk_803c70*>(Unk_819680_call(static_cast<const Unk_819680*>(self), 0x44)));
 }
 
 // 0x710087d4e0
