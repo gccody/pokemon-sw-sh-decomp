@@ -97,13 +97,13 @@ public:
 };
 
 // The type getter of the objects Unk_d05060 looks for (0x71013f67a0, not
-// decompiled): it doesn't read its argument.
-const Unk_239a418_Type* Unk_13f67a0(void* self);
+// decompiled).
+const Unk_239a418_Type* Unk_13f67a0();
 
 // The field objects Unk_d05060 looks for, as it uses them.
 class Unk_13f67a0_Object : public Unk_13f1360_Object {
 public:
-    static const Unk_239a418_Type* Unk_GetType() { return Unk_13f67a0(nullptr); }
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_13f67a0(); }
 
     u8 _1a8[0x390 - 0x1a8];
     u64 field_390;
@@ -210,9 +210,6 @@ void Unk_d04da0_Object::vf19() {
     field_c0 = 1;
 }
 
-// NON_MATCHING: Unk_13f67a0 is a type getter named with a void* parameter it
-// doesn't read; the original calls it with nothing set up, this passes null
-// (a mov x0, xzr).
 // 0x7100d05060: what Unk_d5fbb0 gives for the first field object of the
 // manager's that is an Unk_13f67a0_Object with this object's field_1f0 and
 // isn't gone (for null when there is none).
