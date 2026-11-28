@@ -10,29 +10,12 @@
 #include <nn/nex/SharedPtr.h>
 #include <nn/nex/qVector.h>
 
-// 0x71015b79f0: CriticalSection's copy assignment (it does nothing; see the
-// report: its leaf placeholder name takes two u64s).
-void Unk_15b79f0_update(u64 self, u64 other);
-
-// An empty base of the NEX classes that aren't polymorphic, which delete
-// through NEX's allocator like RootObject and have a placement new of their
-// own (the original checks what it returns for null, which the global one
-// doesn't get). A placeholder: the executable has no name for it.
-// SendMultiParameter and its lock both have it, and two of its subobjects
-// can't share an address: so the lock is at 8.
-class Unk_16221b0_Base {
-public:
-    static void* operator new(size_t, void* p) noexcept { return p; }
-    static void operator delete(void* p) { Unk_15b6e10(p); }
-    static void operator delete(void*, void*) noexcept {}
-};
-
 namespace nn {
 namespace nex {
 
 // N2nn3nex15CriticalSectionE: only what this code uses (lib/nex/Unk_15c64b0.h
 // declares it too, without the base).
-class CriticalSection : public Unk_16221b0_Base {
+class CriticalSection : public Unk_15b6dc0_Object {
 public:
     // 0x71015b78f0
     CriticalSection(u32 arg, bool recursive);
@@ -44,10 +27,8 @@ public:
     virtual void vf3();
     virtual void vf4();
 
-    CriticalSection& operator=(const CriticalSection& other) {
-        Unk_15b79f0_update(reinterpret_cast<u64>(this), reinterpret_cast<u64>(&other));
-        return *this;
-    }
+    // 0x71015b79f0: copies nothing (the copy keeps its own mutex).
+    CriticalSection& operator=(const CriticalSection& other);
 
     u8 _8[0x40];
 };
@@ -65,7 +46,7 @@ PKMN_SIZE_ASSERT(ForcedCriticalSection, 0x48);
 // N2nn3nex14qReservedQueueIhEE ...: a queue (only what the counter's slot 2
 // destroys).
 template <class T>
-class qReservedQueue : public Unk_16221b0_Base {
+class qReservedQueue : public Unk_15b6dc0_Object {
 public:
     u64 field_0;
     qVector<T> m_data;
@@ -80,7 +61,7 @@ template class SharedCounter<qReservedQueue<u8>, qReservedQueue<u8>,
 }  // namespace nn
 
 // SendMultiParameter (in the global namespace): a lock and the parameters.
-class SendMultiParameter : public Unk_16221b0_Base {
+class SendMultiParameter : public nn::nex::Unk_15b6dc0_Object {
 public:
     SendMultiParameter() : m_lock(0x20000000, true), field_50(0), field_54(), field_144(0) {}
 

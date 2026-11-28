@@ -46,10 +46,6 @@ struct Unk_15c5880_arg {
     ~Unk_15c5880_arg() {}
 };
 
-// 0x71015bab00: a String's assignment. It's String::operator=: the code that
-// calls it evaluates the right operand first, as C++17 does for `a = b` with
-// an overloaded operator=, so the callers here read the right one first too.
-void Unk_15bab00(nn::nex::String* self, const nn::nex::String& other);
 // 0x71015ba6a0: a copy of the string's characters, allocated (freed by
 // 0x71015ba780).
 void Unk_15ba6a0(const nn::nex::String& string, char** out);
@@ -177,8 +173,7 @@ public:
     ~_DDL_DataStoreReqGetInfoV1() override {}
     _DDL_DataStoreReqGetInfoV1& operator=(const _DDL_DataStoreReqGetInfoV1& other) {
         field_8 = other.field_8;
-        const String& string = other.m_10;  // the right operand first (see above)
-        Unk_15bab00(&m_10, string);
+        m_10 = other.m_10;
         m_38 = other.m_38;
         field_50 = other.field_50;
         m_58 = other.m_58;
@@ -212,8 +207,7 @@ public:
     ~_DDL_DataStoreReqGetInfo() override {}
     _DDL_DataStoreReqGetInfo& operator=(const _DDL_DataStoreReqGetInfo& other) {
         field_8 = other.field_8;
-        const String& string = other.m_10;  // the right operand first (see above)
-        Unk_15bab00(&m_10, string);
+        m_10 = other.m_10;
         m_38 = other.m_38;
         field_50 = other.field_50;
         m_58 = other.m_58;
