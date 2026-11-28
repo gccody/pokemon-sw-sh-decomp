@@ -183,15 +183,21 @@ PKMN_SIZE_ASSERT(Unk_12202f0_Bound, 0x8);
 // The product of two rotations (b's applied after a's).
 static inline float32x4_t Unk_12202f0_Mul(float32x4_t a, float32x4_t b) {
     const float32x4_t sign = {1.0f, 1.0f, 1.0f, -1.0f};
-    float32x4_t r = a * __builtin_shufflevector(b, b, 3, 3, 3, 3);
-    r += sign *
-         (__builtin_shufflevector(b, b, 0, 1, 2, 0) * __builtin_shufflevector(a, a, 3, 3, 3, 0));
-    r += sign *
-         (__builtin_shufflevector(b, b, 1, 2, 0, 1) * __builtin_shufflevector(a, a, 2, 0, 1, 1));
-    r -= __builtin_shufflevector(b, b, 2, 0, 1, 2) * __builtin_shufflevector(a, a, 1, 2, 0, 2);
-    return r;
+    float32x4_t r = vmulq_f32(a, __builtin_shufflevector(b, b, 3, 3, 3, 3));
+    r = vfmaq_f32(r, sign,
+                  vmulq_f32(__builtin_shufflevector(b, b, 0, 1, 2, 0),
+                            __builtin_shufflevector(a, a, 3, 3, 3, 0)));
+    r = vfmaq_f32(r, sign,
+                  vmulq_f32(__builtin_shufflevector(b, b, 1, 2, 0, 1),
+                            __builtin_shufflevector(a, a, 2, 0, 1, 1)));
+    return vfmsq_f32(r, __builtin_shufflevector(b, b, 2, 0, 1, 2),
+                     __builtin_shufflevector(a, a, 1, 2, 0, 2));
 }
 
+// NON_MATCHING: the original builds each shuffled operand of the products from
+// two 2-lane halves (tbl lookups with masks it keeps in d8-d13 across the
+// call); clang makes them 4-lane shuffles (ext/zip/uzp/dup). The arithmetic
+// (fmul, two fmla with the sign vector, fmls) is the same.
 // 0x71012202f0
 void Unk_12202f0(const Unk_12202f0_Bound* bound, float32x4_t** position, float32x4_t** rotation) {
     **position = bound->object->field_1a8->field_f0 + bound->object->field_1a8->field_100;
