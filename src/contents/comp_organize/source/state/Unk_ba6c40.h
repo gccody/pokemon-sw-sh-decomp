@@ -1,0 +1,132 @@
+#pragma once
+// Two views on Unk_23f4660 (game/comp_organize):
+// Unk_23d3130 (vtable 0x71023d3140), 0x5e0 bytes, which keeps two references
+// (+0x5d0: what it sets numbers in, +0x5d8: the object it hands
+// a key to), and Unk_23d3008 (vtable 0x71023d3018) on it, with three callables.
+// Their TU is 0x7100ba5d90-0x7100ba7bc0: Unk_23d3008's destructors inline
+// Unk_23d3130's, and its slot 8 inlines 0x7100ba7290. Placeholder names:
+// rename once the classes are known.
+#include <types.h>
+
+#include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_23f4660.h"
+
+// A callable, 0x80 bytes (the shape of Unk_242be70_Callable,
+// src/unsorted/Unk_12adc20.h): an invoker (+0x0) run on the storage (+0x20),
+// and when it holds one, a manager (+0x8) that disposes of the storage.
+// Resetting it zeroes the four words first.
+class Unk_23d3008_Callable {
+public:
+    ~Unk_23d3008_Callable() { Reset(); }
+
+    void Reset() {
+        if (void (*manager)(void*) = field_8) {
+            field_18 = 0;
+            field_10 = 0;
+            field_8 = nullptr;
+            field_0 = nullptr;
+            manager(field_20);
+        }
+    }
+
+    void (*field_0)(void*);
+    void (*field_8)(void*);
+    u64 field_10;
+    u64 field_18;
+    alignas(16) u8 field_20[0x60];
+};
+static_assert(sizeof(Unk_23d3008_Callable) == 0x80, "Unk_23d3008_Callable");
+
+// The parts that +0x100's +0x1b0 refers to, as these functions read them: two
+// references.
+class Unk_23d3130_Parts : public Unk_239a418 {
+public:
+    u8 _60[0x2e0 - 0x60];
+    Unk_239a418_Ref<Unk_239a418> field_2e0;
+    Unk_239a418_Ref<Unk_239a418> field_2e8;
+};
+PKMN_OFFSET_ASSERT(Unk_23d3130_Parts, field_2e0, 0x2e0);
+PKMN_OFFSET_ASSERT(Unk_23d3130_Parts, field_2e8, 0x2e8);
+
+// Unk_23f4660's +0x100 member (Unk_23f4760, opaque in its header) as these
+// functions read it: the parts.
+struct Unk_23d3130_Body {
+    u8 _0[0x1b0];
+    Unk_239a418_Ref<Unk_23d3130_Parts> field_1b0;
+};
+PKMN_OFFSET_ASSERT(Unk_23d3130_Body, field_1b0, 0x1b0);
+
+// What Unk_23f4660's +0x60 is to these functions: what Unk_e7eb10 looks in
+// is at +0xb0.
+struct Unk_23d3130_Owner {
+    u8 _0[0xb0];
+    u64 field_b0;
+};
+PKMN_OFFSET_ASSERT(Unk_23d3130_Owner, field_b0, 0xb0);
+
+// What the number setters read: a 4-digit number (+0x0) and
+// four 2-digit ones (+0x2..+0x5).
+struct Unk_ba7540_Arg {
+    s16 field_0;
+    s8 field_2;
+    s8 field_3;
+    s8 field_4;
+    s8 field_5;
+};
+PKMN_OFFSET_ASSERT(Unk_ba7540_Arg, field_2, 0x2);
+PKMN_OFFSET_ASSERT(Unk_ba7540_Arg, field_5, 0x5);
+
+// claims Unk_23d3130
+class Unk_23d3130 : public Unk_23f4660 {
+public:
+    // Too big to be inlined: the copy the others call is 0x7100ba5440.
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f4660::Unk_GetType());
+        return &type;
+    }
+
+    ~Unk_23d3130() override;
+    const Unk_239a418_Type* vf_type() override;
+    void vf8() override;
+    virtual void vf17();
+    virtual void vf18();
+
+    void Unk_ba7290(bool visible);
+    Unk_239a418_Ref<Unk_239a418> Unk_ba72e0(u32 index);
+    void Unk_ba73d0();
+    void Unk_ba7540(const Unk_ba7540_Arg& arg);
+    void Unk_ba7630(const Unk_ba7540_Arg& arg);
+    void Unk_ba76a0(const Unk_ba7540_Arg& arg);
+    void Unk_ba7750(const Unk_ba7540_Arg& first, const Unk_ba7540_Arg& second);
+    void Unk_ba7840(u64 key, u64* arg);
+
+    Unk_23d3130_Body* Body() { return reinterpret_cast<Unk_23d3130_Body*>(&field_100); }
+
+    Unk_239a418_Ref<Unk_239a418> field_5d0;
+    Unk_239a418_Ref<Unk_239a418> field_5d8;
+};
+static_assert(sizeof(Unk_23d3130) == 0x5e0, "Unk_23d3130");
+PKMN_OFFSET_ASSERT(Unk_23d3130, field_5d0, 0x5d0);
+PKMN_OFFSET_ASSERT(Unk_23d3130, field_5d8, 0x5d8);
+
+// Its slots 10, 14, 16, 17 and 18 (0x7100ba64a0, 0x7100ba64d0, 0x7100ba66b0,
+// 0x7100ba6770, 0x7100ba6920) are its own too: not declared here yet.
+// claims Unk_23d3008
+class Unk_23d3008 : public Unk_23d3130 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23d3130::Unk_GetType());
+        return &type;
+    }
+
+    ~Unk_23d3008() override;
+    const Unk_239a418_Type* vf_type() override;
+
+    Unk_23d3008_Callable field_5e0;
+    Unk_23d3008_Callable field_660;
+    Unk_23d3008_Callable field_6e0;
+};
+static_assert(sizeof(Unk_23d3008) == 0x760, "Unk_23d3008");
+PKMN_OFFSET_ASSERT(Unk_23d3008, field_5e0, 0x5e0);
+PKMN_OFFSET_ASSERT(Unk_23d3008, field_660, 0x660);
+PKMN_OFFSET_ASSERT(Unk_23d3008, field_6e0, 0x6e0);
