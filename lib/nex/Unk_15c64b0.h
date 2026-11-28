@@ -67,7 +67,7 @@ PKMN_OFFSET_ASSERT(Unk_15c64b0_Md5Context, m_done, 0x70);
 
 // 0x71015c3ee0: writes `size` bytes at `data` into the buffer at `pos` (-1:
 // its end).
-bool Unk_15c3ee0(u64 buffer, void* data, u32 size, u64 pos);
+bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
 // 0x71015c4e00: copies another buffer.
 void Unk_15c4e00(nn::nex::Buffer* self, const nn::nex::Buffer& other);
 
