@@ -7,6 +7,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_New.h"
 
 // What the callables set: a value and the flag that says it's set.
 struct Unk_b1dc90_Target {
@@ -85,5 +86,101 @@ void Unk_b1e110_call(const Unk_b1e110* self, const Unk_b1e110_Arg* arg) {
             target->field_a0 = self->field_c;
             target->field_9c = true;
         }
+    }
+}
+
+// What the state at 0x7100b1ddc0 makes: an object on gflib3's object, 0xa8
+// bytes, made from the callable's argument (a value at +0xc and a vector of
+// 0x18-byte elements at +0x10). Its constructor and destructor are out of line.
+struct Unk_ac15f0_Arg;
+
+class Unk_ac15f0 : public Unk_239a418 {
+public:
+    explicit Unk_ac15f0(const Unk_ac15f0_Arg& arg);  // 0x7100ac15f0
+    ~Unk_ac15f0() override;
+
+    u8 _60[0x48];
+};
+static_assert(sizeof(Unk_ac15f0) == 0xa8, "Unk_ac15f0");
+
+// The battle spot's state class (src/contents/btl_spot/source/state/
+// Unk_afb530.cpp), as far as it's used here: its type getter, out of line
+// (0x7100ac5b50), and the getter of its third reference.
+class Unk_23cd4a8 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+    Unk_239a418_Ref<Unk_239a418> Unk_afb6e0() const;
+};
+
+// What 0x7100ac4880 looks up from the state's third reference: the allocator
+// at +0x8.
+struct Unk_b1ddc0_Owner {
+    u8 _0[0x8];
+    Unk_239a418_Allocator* field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_b1ddc0_Owner, field_8, 0x8);
+
+Unk_b1ddc0_Owner* Unk_ac4880(void* ref);
+
+// What the callable at 0x7100b1ddc0 sets: the handle of its state at +0x68
+// (which keeps the object's interface at +0x50), then the value.
+struct Unk_b1ddc0_Target {
+    u8 _0[0x68];
+    Unk_239a418_Handle* field_68;
+    u8 _70[0x2c];
+    bool field_9c;
+    u8 _9d[0x3];
+    u32 field_a0;
+};
+PKMN_OFFSET_ASSERT(Unk_b1ddc0_Target, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_b1ddc0_Target, field_9c, 0x9c);
+PKMN_OFFSET_ASSERT(Unk_b1ddc0_Target, field_a0, 0xa0);
+
+// The target, its value, where the made object goes and the state's handle.
+struct Unk_b1ddc0 {
+    Unk_b1ddc0_Target* field_0;
+    u32 field_8;
+    Unk_239a418_Ref<Unk_ac15f0>* field_10;
+    Unk_239a418_Handle* field_18;
+};
+PKMN_OFFSET_ASSERT(Unk_b1ddc0, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_b1ddc0, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_b1ddc0, field_18, 0x18);
+
+// The state as a Unk_23cd4a8, or null when it isn't one.
+static inline Unk_23cd4a8* Unk_b1ddc0_AsState(Unk_239a498* object) {
+    const Unk_239a418_Type* type = object->vf_type();
+    const Unk_239a418_Type* kind = Unk_23cd4a8::Unk_GetType();
+    for (; type != nullptr; type = type->field_0)
+        if (type == kind)
+            return static_cast<Unk_23cd4a8*>(object);
+    return nullptr;
+}
+
+// NON_MATCHING: the tail. The original keeps whether the made object is null
+// in a flag across the old reference's release (and tests it to drop the new
+// one); this tests the pointer again. Everything before is the same.
+// 0x7100b1ddc0
+void Unk_b1ddc0_call(const Unk_b1ddc0* self, const Unk_ac15f0_Arg& arg) {
+    Unk_b1ddc0_Target* target = self->field_0;
+    if (self->field_18 != nullptr && self->field_18->field_54.load() != 0) {
+        Unk_239a418_Handle* handle = target->field_68;
+        if (handle != nullptr && handle->field_60 != nullptr) {
+            Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
+            if (Unk_23cd4a8* state = Unk_b1ddc0_AsState(object)) {
+                Unk_b1ddc0_Owner* owner;
+                {
+                    Unk_239a418_Ref<Unk_239a418> ref = state->Unk_afb6e0();
+                    owner = Unk_ac4880(&ref);
+                }
+                if (owner != nullptr && owner->field_8 != nullptr) {
+                    Unk_239a418_Ref<Unk_ac15f0> made(
+                        Unk_New().Create<Unk_ac15f0>(owner->field_8, arg));
+                    *self->field_10 = made;
+                }
+            }
+        }
+        target->field_a0 = self->field_8;
+        target->field_9c = true;
     }
 }
