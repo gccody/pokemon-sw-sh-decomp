@@ -332,3 +332,98 @@ def test_start_refuses_a_used_worktree(repo, monkeypatch):
     with pytest.raises(SystemExit, match="start u9: .*another unit's branch swarm-unit/ua"):
         swarm.main(["start", "u9", "--path", str(repo.parent / "swarm-w-u9")])
     assert calls == []
+
+
+def test_rebase_blockers():
+    porcelain = (" M data/functions.csv\n M data/data_symbols.csv\n M src/unsorted/leaf/Unk_1.cpp\n"
+                 " M src/unsorted/Unk_2.cpp\nM  tools/x.py\n")
+    assert swarm.rebase_blockers(porcelain) == ["src/unsorted/Unk_2.cpp", "tools/x.py"]
+    assert swarm.rebase_blockers("") == []
+
+
+def _unit_worktree(repo: Path, unit: str) -> tuple[Path, str]:
+    """A worker worktree on swarm-unit/<unit> at the batch's HEAD, with its sidecar."""
+    wt = repo.parent / f"swarm-w-{unit}"
+    _git(repo, "worktree", "add", "-q", "-b", f"swarm-unit/{unit}", str(wt))
+    base = _git(repo, "rev-parse", "HEAD")
+    (wt / ".swarm").mkdir()
+    (wt / ".swarm" / "sidecar.json").write_text(json.dumps({"unit": unit, "base": base}), encoding="utf-8")
+    return wt, base
+
+
+def _fake_integrate(repo: Path, calls: list):
+    """integrate.py's replay step: cherry-pick base..branch (--base, else the sidecar's)."""
+    import subprocess
+
+    def run(argv, cwd=None):
+        calls.append(argv)
+        branch = argv[1]
+        wt = repo.parent / f"swarm-w-{branch.rsplit('/', 1)[-1]}"
+        base = argv[argv.index("--base") + 1] if "--base" in argv else json.loads(
+            (wt / ".swarm" / "sidecar.json").read_text(encoding="utf-8"))["base"]
+        r = subprocess.run(["git", "cherry-pick", f"{base}..{branch}"], cwd=repo, capture_output=True, text=True)
+        if r.returncode:
+            return 1, f"cherry-pick of {branch} failed (aborted):\n{r.stdout}{r.stderr}"
+        (repo / ".swarm" / "integrate-u9.md").write_text(SECTION, encoding="utf-8")
+        _commit(repo, "d.csv", f"{len(calls)}\n", "data: unit u9: 9 functions match, 2 m/M")
+        return 0, "summary for the PR: .swarm/integrate-u9.md"
+    return run
+
+
+def test_unit_base(repo):
+    swarm.main(["init"])
+    wt, base = _unit_worktree(repo, "u9")
+    _commit(wt, "u.cpp", "1\n", "pokecamp: Unk_9")
+    _commit(repo, "b.cpp", "b\n", "battle: another unit")
+    assert swarm.unit_base("swarm-unit/u9", base) == base       # not rebased: the sidecar's
+    assert swarm.unit_base("swarm-unit/u9", None) is None
+    _git(wt, "rebase", "-q", "swarm/batch-1")
+    head = _git(repo, "rev-parse", "HEAD")
+    assert swarm.unit_base("swarm-unit/u9", base) == head       # rebased onto the batch: the merge-base
+
+
+def test_finish_rebases_a_conflicting_unit(repo, monkeypatch):
+    """The batch already has one of the unit's changes (a fix-up made it there): the cherry-pick of
+    that commit comes out empty and stops; rebasing the unit branch drops it, and the replay works."""
+    import integrate
+
+    monkeypatch.setattr(swarm, "gh", FakeGh())
+    swarm.main(["init"])
+    wt, base = _unit_worktree(repo, "u9")
+    monkeypatch.setattr(integrate, "worktree_of", lambda branch: wt)
+    monkeypatch.setattr(swarm, "worktree_setup", lambda *a: None)
+    _commit(wt, "h.h", "shared\n", "pokecamp: Unk_9's header")
+    _commit(wt, "u.cpp", "1\n", "pokecamp: Unk_9")
+    (wt / "a.txt").write_text("local names\n", encoding="utf-8")   # stands in for data/functions.csv
+    monkeypatch.setattr(swarm, "rebase_blockers", lambda porcelain: [])
+    _commit(repo, "h.h", "shared\n", "pokecamp: the header Unk_9 needs (fix-up)")
+    before = _git(repo, "rev-parse", "HEAD")
+    calls = []
+    monkeypatch.setattr(swarm, "run_tool", _fake_integrate(repo, calls))
+    assert swarm.main(["finish", "u9", "--no-auto", "--keep-branch"]) == 0
+    assert len(calls) == 2 and "--base" not in calls[0] and calls[1][-2:] == ["--base", before]
+    assert _git(repo, "log", "--format=%s", f"{before}..HEAD").splitlines() == [
+        "data: unit u9: 9 functions match, 2 m/M", "pokecamp: Unk_9"]
+    assert (wt / "a.txt").read_text(encoding="utf-8") == "local names\n"   # the autostash came back
+    assert _git(repo, "stash", "list") == ""
+
+
+def test_finish_rebase_conflict_stops(repo, monkeypatch):
+    import integrate
+
+    monkeypatch.setattr(swarm, "gh", FakeGh())
+    swarm.main(["init"])
+    wt, base = _unit_worktree(repo, "u9")
+    monkeypatch.setattr(integrate, "worktree_of", lambda branch: wt)
+    _commit(wt, "h.h", "mine\n", "pokecamp: Unk_9's header")
+    _commit(repo, "h.h", "theirs\n", "pokecamp: a retype rewrote it")
+    before = _git(repo, "rev-parse", "HEAD")
+    calls = []
+    monkeypatch.setattr(swarm, "run_tool", _fake_integrate(repo, calls))
+    with pytest.raises(SystemExit, match="integration of u9 failed"):
+        swarm.main(["finish", "u9", "--no-auto"])
+    assert len(calls) == 1 and _git(repo, "rev-parse", "HEAD") == before
+    assert _git(wt, "status", "--porcelain", "--untracked-files=no") == "" and (wt / "h.h").read_text(encoding="utf-8") == "mine\n"
+    with pytest.raises(SystemExit):
+        swarm.main(["finish", "u9", "--no-auto", "--no-rebase"])
+    assert len(calls) == 2
