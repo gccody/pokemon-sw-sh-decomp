@@ -1,11 +1,180 @@
 // Scope: common
 #include "pia/common/Unk_165e060.h"
 
+#include <nn/os.h>  // nn::util::ReferSymbol
+
+// The SDK's zlib, whose version string Pia passes to deflateInit2_.
+#include "curl/zlib/zlib.h"
+
 extern s32 Unk_27fb084;    // the stack's depth
-extern s32 Unk_27fb018[];  // a stack of ids
+extern s32 Unk_27fb018[];  // a stack of ids (27)
+
+// zlib's allocation for Unk_165dad0's stream (opaque: the compressor): up to
+// 5 blocks, one after the other in the compressor's work memory; freeing only
+// counts them.
+voidpf Unk_165da60(voidpf opaque, uInt items, uInt size);
+void Unk_165dab0(voidpf opaque, voidpf address);
 
 namespace nn {
 namespace pia {
+
+// A deflate compressor (placeholder name: its constructor's address) over
+// work memory it's given, writing into an output buffer it's given.
+class Unk_165dad0 {
+public:
+    Unk_165dad0();
+
+    Unk_165e060 Unk_165daf0(void* memory, u32 size);
+    Unk_165e060 Unk_165dbb0(void* output, u32 outputSize, s32 level, s32 windowBits, s32 memLevel);
+    void Unk_165dd10();
+    Unk_165e060 Unk_165dd40(const void* input, u32 size);
+    Unk_165e060 Unk_165de10(u32* compressedSize);
+
+    u8* m_Memory;
+    u32 m_MemorySize;
+    s32 m_AllocCount;
+    u32 m_Used;
+    u64 m_Margin;  // deflateBound's margin for 128 bytes, less the 128
+    z_stream m_Stream;
+};
+PKMN_OFFSET_ASSERT(Unk_165dad0, m_AllocCount, 0xc);
+PKMN_OFFSET_ASSERT(Unk_165dad0, m_Used, 0x10);
+PKMN_OFFSET_ASSERT(Unk_165dad0, m_Margin, 0x18);
+PKMN_OFFSET_ASSERT(Unk_165dad0, m_Stream, 0x20);
+PKMN_SIZE_ASSERT(Unk_165dad0, 0x90);
+
+}  // namespace pia
+}  // namespace nn
+
+// 0x710165da60
+voidpf Unk_165da60(voidpf opaque, uInt items, uInt size) {
+    nn::pia::Unk_165dad0* self = static_cast<nn::pia::Unk_165dad0*>(opaque);
+    if (self->m_AllocCount > 4) {
+        return nullptr;
+    }
+    u32 used = self->m_Used;
+    u32 end = used + items * size;
+    if (end > self->m_MemorySize) {
+        return nullptr;
+    }
+    self->m_AllocCount++;
+    self->m_Used = end;
+    return self->m_Memory + used;
+}
+
+// 0x710165dab0
+void Unk_165dab0(voidpf opaque, voidpf /*address*/) {
+    nn::pia::Unk_165dad0* self = static_cast<nn::pia::Unk_165dad0*>(opaque);
+    if (self->m_AllocCount > 0) {
+        self->m_AllocCount--;
+    }
+}
+
+namespace nn {
+namespace pia {
+
+// 0x710165dad0
+Unk_165dad0::Unk_165dad0() : m_Memory(nullptr), m_MemorySize(0), m_AllocCount(0), m_Used(0), m_Margin(0) {}
+
+// 0x710165daf0
+Unk_165e060 Unk_165dad0::Unk_165daf0(void* memory, u32 size) {
+    if (memory == nullptr || (reinterpret_cast<uintptr_t>(memory) & 3) != 0 || size < 0x1750) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (m_Memory != nullptr) {
+        return Unk_165e060Value<0x10c02>();
+    }
+    m_Memory = static_cast<u8*>(memory);
+    m_MemorySize = size;
+    return Unk_165e060Value<0>();
+}
+
+// 0x710165dbb0
+Unk_165e060 Unk_165dad0::Unk_165dbb0(void* output, u32 outputSize, s32 level, s32 windowBits,
+                                     s32 memLevel) {
+    if (output == nullptr || outputSize == 0 || static_cast<u32>(level) >= 10 ||
+        (windowBits & ~7) != 8 || static_cast<u32>(memLevel - 1) >= 9) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (m_Used != 0 || m_Memory == nullptr) {
+        return Unk_165e060Value<0x10c08>();
+    }
+    m_Stream.zalloc = Unk_165da60;
+    m_Stream.zfree = Unk_165dab0;
+    m_Stream.opaque = this;
+    int ret = deflateInit2(&m_Stream, level, Z_DEFLATED, windowBits, memLevel, Z_DEFAULT_STRATEGY);
+    if (ret == Z_MEM_ERROR) {
+        return Unk_165e060Value<0x10c01>();
+    }
+    if (ret != Z_OK) {
+        return Unk_165e060Value<0xc0b>();
+    }
+    m_Margin = deflateBound(&m_Stream, 0x80) - 0x80;
+    m_Stream.next_out = static_cast<Bytef*>(output);
+    m_Stream.avail_out = outputSize;
+    return Unk_165e060Value<0>();
+}
+
+// 0x710165dd10
+void Unk_165dad0::Unk_165dd10() {
+    deflateEnd(&m_Stream);
+    m_Used = 0;
+}
+
+// 0x710165dd40
+Unk_165e060 Unk_165dad0::Unk_165dd40(const void* input, u32 size) {
+    if (input == nullptr || size == 0) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (m_Margin + size + 6 > m_Stream.avail_out) {
+        return Unk_165e060Value<0x10c04>();
+    }
+    m_Stream.next_in = static_cast<Bytef*>(const_cast<void*>(input));
+    m_Stream.avail_in = size;
+    if (deflate(&m_Stream, Z_SYNC_FLUSH) != Z_OK || m_Stream.avail_in != 0) {
+        return Unk_165e060Value<0xc0b>();
+    }
+    return Unk_165e060Value<0>();
+}
+
+// 0x710165de10
+Unk_165e060 Unk_165dad0::Unk_165de10(u32* compressedSize) {
+    if (compressedSize == nullptr) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (m_Stream.total_out == 0 || m_Stream.avail_in != 0) {
+        return Unk_165e060Value<0x10c08>();
+    }
+    if (deflate(&m_Stream, Z_FINISH) != Z_STREAM_END) {
+        return Unk_165e060Value<0xc0b>();
+    }
+    *compressedSize = m_Stream.total_out;
+    return Unk_165e060Value<0>();
+}
+
+// 0x710165ded0
+void Unk_165ded0() {
+    nn::util::ReferSymbol("SDK MW+Nintendo+Pia-5_18_0");
+}
+
+// 0x710165dee0
+Unk_165e060 Unk_165dee0(s32 id) {
+    if (static_cast<u32>(id - 2) >= 25) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (Unk_27fb084 >= 27) {
+        return Unk_165e060Value<0x10c08>();
+    }
+    if (Unk_27fb084 == 0) {
+        if (id != 2) {
+            return Unk_165e060Value<0x10c08>();
+        }
+    } else if (Unk_27fb018[Unk_27fb084 - 1] > id) {
+        return Unk_165e060Value<0x10c08>();
+    }
+    Unk_27fb018[Unk_27fb084++] = id;
+    return Unk_165e060Value<0>();
+}
 
 // 0x710165dfb0
 Unk_165e060 Unk_165dfb0(s32 id) {
