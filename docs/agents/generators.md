@@ -135,15 +135,57 @@ page gave, each with a check.py count on its own base:
 - Family 4 (#431, `tools/viewgen.py`, `src/unsorted/views`, +135): 135 of
   141 match.
 - Lone `b` D0s on hand-written bases (#429, +105, with 84 family-7 thunks).
+- Claims (`tools/claims.py`): classes a hand-written file declares with
+  their bases, which the generators leave to it; `vtables.py write --keep`
+  close to reproducible (item 1 below).
 
 Next, by expected yield:
 
-1. Make `vtables.py write` reproducible on master. Swarm fixes were applied
-   by hand to its generated files, and it re-writes members workers defined
-   by hand under its names (e.g. `0x7101392f50`). Until it is, typegen.py's
-   renames stay off (`--no-renames`), which blocks 114 family-2 functions,
-   and the classes that need their secondary bases (family 1's leftovers,
-   family 7's thunks) can't be declared there.
+1. Make `vtables.py write` reproducible on master: mostly done (2026-11-28,
+   `speedup/generator-bases`). Measured on master after #441: a plain
+   re-run changed 111 of its 1,095 files (380 new U candidates, which change
+   layouts and file splits, 41 functions hand-written sources define, 21
+   matched members dropped, 52 definitions changed). Now `write --keep` (no
+   new functions: what's named stays) skips what hand-written sources define
+   out of line, with the thunks their address comment names, and skips the
+   classes hand-written files claim (`tools/claims.py`, below), and it
+   differs from master in 6 files only. Those are hand fixes made to its
+   output: 5 files of retypes (tools/retype.py rewrote the generated
+   declarations: `u32` to `u16`/`u8` parameters, a `key` parameter name, and
+   3 members whose tail callee was retyped since, which the lifter now
+   drops), and `Unk_2400128` (vtable 0x7102400128), declared by hand in
+   `src/unsorted/Unk_f794c0.h` and removed from the generated file by hand.
+   It can't simply be claimed: typegen.py's matched `vf_type` for it would
+   have to move into the hand-written TU. What's left to make it exact:
+   lift a member with the parameter types its functions.csv name gives
+   (the retypes), and check whether `Unk_2400128`'s `vf_type` still matches
+   in `Unk_f794c0.h`'s TU. `typegen.py write --keep --no-renames` already
+   reproduces master exactly. Its renames stay off until vtables.py's
+   forwarders can be re-written (the 114 family-2 functions).
+
+   Classes declared without their real bases, the most common reason swarm
+   workers skipped functions (destructor thunks, multi-base constructors,
+   a vtable emitted in a generated file), are now a worker's to take:
+   a hand-written file *claims* a class (`// claims Unk_<hex>` right above
+   `class Unk_<hex> : public <its bases> {`), `tools/claims.py apply` takes
+   it out of every generated file and prints the members to write by hand,
+   and `vtables.py write` and `typegen.py write` leave it alone from then on
+   (lint fails while a generated file still defines a claimed class's
+   members). Proved on two of the run-3 cases: `Unk_2399648`
+   (`src/gflib3/Unk_5d7670.cpp`: vf8, vf_type, its D0 and the four
+   destructor thunks, plus `Unk_2399708`'s D2 copy) and `Unk_2416118`
+   (`src/unsorted/net_request/Unk_10e4280.cpp`: the thunk `0x71010e4440`).
+   Writable now the same way, in their units: `Unk_2398fc0`/`Unk_2399080`
+   (u5c14d0, 11 destructors and thunks; first declare `Unk_239a360`, which
+   only the generated `src/unsorted/locks/Unk_e840.cpp` declares, and its D2
+   `0x71005e2ee0`), `Unk_2404b58` (ufd7eb0: its constructor `0x7100fd7eb0`
+   and 6 destructors and thunks on `Unk_23f4318`, whose constructor
+   `0x7100e7c210` `src/unsorted/Unk_23f43c8.h` doesn't declare yet; the
+   member at +0x70 is optional-like, engaged at +0x90), and the class at
+   `0x7101163f80` (u1163f80). The other generators (viewgen, creategen,
+   familygen, lockgen, ...) don't read claims yet: `apply` still takes a
+   claimed class's members out of their files, but a re-run of one of them
+   would put them back.
 2. familygen.py's store templates: a block's read and write instances got
    two placeholder types when the key is a stack local (units u137af00 and
    u138f100 each lost a match to it). Fix the same-key rule, then rename.

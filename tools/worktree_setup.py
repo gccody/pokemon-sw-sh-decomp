@@ -33,7 +33,10 @@ The build dirs stay, so the next build only recompiles what changed.
 
 `teardown` and `reuse` refuse the main checkout, and a worktree with changes to tracked
 files other than data/functions.csv and data/data_symbols.csv (which a worker
-changes but never commits) unless `--force` is given.
+changes but never commits) unless `--force` is given. `reuse` also takes
+changes to the generators' directories (what retype.py and claims.py apply
+rewrote there, which tools/integrate.py does again on the stack) and puts
+them back.
 """
 from __future__ import annotations
 
@@ -114,16 +117,37 @@ def cmake_args(game: str, jobs: int, launcher: str | None) -> list[str]:
     return args
 
 
-def unexpected_changes(porcelain: str, allowed=LOCAL_CHANGES) -> list[str]:
-    """Tracked files changed in a `git status --porcelain` listing, other than `allowed`."""
+def unexpected_changes(porcelain: str, allowed=LOCAL_CHANGES, generated: bool = False) -> list[str]:
+    """Tracked files changed in a `git status --porcelain` listing, other than
+    `allowed` (and, with `generated`, other than files in the generators'
+    directories, which a worker's tools rewrite without committing them:
+    retype.py, claims.py apply; tools/integrate.py does that again)."""
+    import units
+
     out = []
     for line in porcelain.splitlines():
         if not line or line.startswith("??"):
             continue
         path = line[3:].split(" -> ")[-1].strip('"')
-        if path not in allowed:
+        if path not in allowed and not (generated and units.is_generated(path)):
             out.append(path)
     return out
+
+
+def generated_changes(porcelain: str) -> tuple[list[str], list[str]]:
+    """(changed tracked files, untracked files) of a `git status --porcelain`
+    listing that are in the generators' directories."""
+    import units
+
+    tracked, untracked = [], []
+    for line in porcelain.splitlines():
+        if not line:
+            continue
+        for path in line[3:].split(" -> "):
+            path = path.strip('"')
+            if units.is_generated(path):
+                (untracked if line.startswith("??") else tracked).append(path)
+    return tracked, untracked
 
 
 # --------------------------------------------------------------------------- commands
@@ -216,11 +240,18 @@ def cmd_reuse(args) -> int:
     path = Path(args.path).resolve()
     if path == main_checkout().resolve():
         raise SystemExit("refusing to reuse the main checkout")
-    changed = unexpected_changes(git("status", "--porcelain", cwd=path))
+    status = git("status", "--porcelain", cwd=path)
+    changed = unexpected_changes(status, generated=True)
     if changed:
         raise SystemExit(f"{path} has uncommitted changes to {', '.join(changed[:5])}: commit them first")
     base = git("rev-parse", args.base)  # resolved here: the stack tip of the checkout running this
     git("checkout", "--", *LOCAL_CHANGES, cwd=path)
+    # what retype.py and claims.py rewrote in generated files (integrate.py did it again on the stack)
+    tracked, untracked = generated_changes(status)
+    if tracked:
+        git("checkout", "HEAD", "--", *tracked, cwd=path)
+    for rel in untracked:
+        (path / rel).unlink(missing_ok=True)
     git("switch", "-q", "-c", args.branch, base, cwd=path)
     swarm = path / ".swarm"
     sc = swarm / "sidecar.json"
