@@ -229,6 +229,12 @@ static inline bool Unk_SameResolvedID(const Unk_b6f8c0& ids, s32 index, u64 id) 
 }
 
 // 0x7100c213f0
+// NON_MATCHING: the constant hoisting pass keeps kUnsetID in a callee-saved
+// register (the original builds it again at each compare), and the blocks are
+// laid out differently: the original makes the unset ID's path the
+// fall-through and duplicates the next field's read into it. The logic is the
+// same; no spelling tried (ifs, an && chain, helpers that read the field, a
+// loop over the fields) changes either.
 bool Unk_c213f0(const Unk_Table* table, const Unk_b6f8c0& ids) {
     u64 id = table->Get<u64>(0x1e, 0);
     if (id != kUnsetID && !Unk_SameID(ids.field_8[9], id))
