@@ -567,7 +567,7 @@ struct Unk_b48270 {
 };
 PKMN_OFFSET_ASSERT(Unk_b48270, field_90, 0x90);
 
-void Unk_b49620(u64, u32);
+void Unk_b49620(u64, bool);
 
 // 0x7100b48270
 void Unk_b48270_call(const Unk_b48270* self, bool value) {
