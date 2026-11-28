@@ -5,7 +5,6 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_eb7ce0(void* self);
 void Unk_ec3210(void* self);
 void Unk_ec65c0(void* self);
 void Unk_ec71b0(void* self);
@@ -58,38 +57,6 @@ public:
     virtual void vf15();
     virtual void vf16();
 };
-
-// 0x7100eb7950
-void Unk_23f6118::vf6() {
-    Unk_eb7ce0(this);
-}
-
-class Unk_23f61b0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100eb7a20
-void Unk_23f61b0::vf5() {
-    Unk_eb7ce0(this);
-}
-
-class Unk_23f61f0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100eb7a30
-void Unk_23f61f0::vf0() {
-    Unk_eb7ce0(this);
-}
 
 class Unk_23bca18 {
 public:
