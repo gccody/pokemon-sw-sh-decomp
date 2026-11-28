@@ -22,8 +22,9 @@ bool Unk_eef950(const Unk_eef950_Set* self, s32 value) {
 }
 
 // 0x7100eef9d0
-s32 Unk_eef9d0(const Unk_eef950_Set* self) {
-    s32 count = 0;
+// How many values the set allows.
+u8 Unk_eef9d0(const Unk_eef950_Set* self) {
+    u8 count = 0;
     for (u32 i = 0; i < 8; i++)
         count += self->field_8[i];
     return count;
