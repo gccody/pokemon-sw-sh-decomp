@@ -271,3 +271,30 @@ def test_finish(repo, monkeypatch):
     assert s.units[0].commits == ["data: unit u9: 9 functions match, 2 m/M", "pokecamp: Unk_9"]
     ev = swarm.read_events()
     assert [(e["event"], e.get("ok")) for e in ev if e["event"] == "finish"] == [("finish", False), ("finish", True)]
+
+
+def test_unit_problem(repo):
+    known = lambda: {"u10b89d0", "u7c3a40"}   # noqa: E731
+    assert swarm.unit_problem("u10b89d0", "u7c3a40", known) is None
+    assert "isn't a unit ID" in swarm.unit_problem("u10b89d0x", None, known)
+    assert "write it as u10b89d0" in swarm.unit_problem("U10B89D0", None, known)
+    assert "being finished" in swarm.unit_problem("u7c3a40", "u7c3a40", known)
+    assert "no unit u10b89d1" in swarm.unit_problem("u10b89d1", None, known)
+    _git(repo, "branch", "swarm-unit/u7c3a40")
+    assert "a worker has u7c3a40" in swarm.unit_problem("u7c3a40", None, known)
+
+
+def test_finish_checks_next_before_integrating(repo, monkeypatch):
+    monkeypatch.setattr(swarm, "gh", FakeGh())
+    monkeypatch.setattr(swarm, "known_units", lambda: {"u9", "ua"})
+    swarm.main(["init"])
+    calls = []
+    monkeypatch.setattr(swarm, "run_tool", lambda argv, cwd=None: calls.append(argv) or (1, ""))
+    with pytest.raises(SystemExit, match="--next u10b89d0x: .*nothing integrated"):
+        swarm.main(["finish", "u9", "--next", "u10b89d0x", "--no-auto"])
+    with pytest.raises(SystemExit, match="no unit ub with work left"):
+        swarm.main(["finish", "u9", "--next", "ub", "--no-auto"])
+    assert calls == []
+    with pytest.raises(SystemExit, match="start ub: no unit ub"):
+        swarm.main(["start", "ub"])
+    assert calls == []
