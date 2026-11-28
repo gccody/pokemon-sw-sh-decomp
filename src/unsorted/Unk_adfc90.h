@@ -42,6 +42,8 @@ public:
     u32 vf18() override;
     void vf19() override;
 
+    // Sets up its first slot's callable, its panes and its rank.
+    void Unk_adfc90();
     // Shows the matchmaking icon, once both of its flags are clear.
     void Unk_ae0370();
 
@@ -57,3 +59,16 @@ static_assert(__builtin_offsetof(Unk_23ca2e0, field_850) == 0x850, "Unk_23ca2e0:
 static_assert(__builtin_offsetof(Unk_23ca2e0, field_860) == 0x860, "Unk_23ca2e0::field_860");
 static_assert(__builtin_offsetof(Unk_23ca2e0, field_868) == 0x868, "Unk_23ca2e0::field_868");
 static_assert(__builtin_offsetof(Unk_23ca2e0, field_878) == 0x878, "Unk_23ca2e0::field_878");
+
+// What the callable keeps in its storage: a member function of the object's
+// (Unk_23c9470's) and the object, as Unk_23ca2e0::Unk_adfc90 binds them.
+struct Unk_ae0bd0_Bound {
+    bool (Unk_23c9470::*function)(u32 kind, Unk_239a418_Ref<Unk_239a418> object);
+    Unk_23ca2e0* object;
+};
+static_assert(sizeof(Unk_ae0bd0_Bound) == 0x18, "Unk_ae0bd0_Bound");
+
+// Its call (0x7100ae0bd0, src/unsorted/Unk_ae03e0.cpp).
+bool Unk_ae0bd0(const Unk_ae0bd0_Bound* self,
+                const u32& kind,
+                Unk_239a418_Ref<Unk_239a418>&& object);

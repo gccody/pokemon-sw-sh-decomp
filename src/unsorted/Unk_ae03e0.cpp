@@ -43,14 +43,6 @@ void Unk_23ca2e0::vf19() {
 // (+0x48) and 0x7100ae0a90/0x7100ae0b30 (+0x50)
 Unk_23ca2e0::~Unk_23ca2e0() {}
 
-// What the callable keeps in its storage: a member function of the object's
-// and the object.
-struct Unk_ae0bd0_Bound {
-    bool (Unk_23c9470::*function)(u32 kind, Unk_239a418_Ref<Unk_239a418> object);
-    Unk_23ca2e0* object;
-};
-static_assert(sizeof(Unk_ae0bd0_Bound) == 0x18, "Unk_ae0bd0_Bound");
-
 // 0x7100ae0bd0
 bool Unk_ae0bd0(const Unk_ae0bd0_Bound* self,
                 const u32& kind,
