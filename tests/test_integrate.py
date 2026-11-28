@@ -121,3 +121,87 @@ def test_names_at(tmp_path, monkeypatch):
     monkeypatch.setattr(integrate, "ROOT", tmp_path)
     assert integrate.names_at("HEAD") == {f"0x{BASE + 0x10:x}": "_Z1fj"}
     assert integrate.names_at("0123abcd") is None
+
+
+def test_mangled_class():
+    mc = integrate.mangled_class
+    assert mc("_ZN11Unk_23f61187vf_typeEv") == "Unk_23f6118"
+    assert mc("_ZNK11Unk_23f61183vf6Ev") == "Unk_23f6118"
+    assert mc("_ZThn72_N11Unk_23f61187vf_typeEv") == "Unk_23f6118"
+    assert mc("_ZN11Unk_23f611811Unk_GetTypeEv") == "Unk_23f6118"
+    assert mc("_ZN11Unk_23cfd38C2EP21Unk_239a418_Allocatormm") == "Unk_23cfd38"
+    assert mc("_ZN2nn3nex6StringaSERKS1_") == "String"
+    assert mc("_Z10Unk_ec65c0Pv") is None
+
+
+GENERATED = """// Scope: common
+#include <types.h>
+
+// Called by forwarders. Placeholders: their real signatures aren't known.
+void Unk_ec3210(void* self);
+void Unk_ec65c0(void* self);
+
+class Unk_23f6de0 {
+public:
+    virtual void vf6();
+    virtual u32 vf10();
+};
+
+// 0x7100ec6410
+void Unk_23f6de0::vf6() {
+    Unk_ec65c0(this);
+}
+
+// 0x7100ec6420
+u32 Unk_23f6de0::vf10() {
+    return 0;
+}
+
+class Unk_23f6e78 {
+public:
+    virtual void vf0();
+    virtual void vf5();
+};
+
+// 0x7100ec64e0
+void Unk_23f6e78::vf5() {
+    Unk_ec65c0(this);
+}
+
+class Unk_23f6f00 {
+public:
+    virtual void vf0();
+};
+
+// 0x7100ec6600
+void Unk_23f6f00::vf0() {
+    Unk_ec3210(this);
+}
+"""
+
+
+def test_drop_stale():
+    renames = [{"addr": "0x7100ec6410", "name": "_ZN11Unk_23f6de07vf_typeEv", "old": "_ZN11Unk_23f6de03vf6Ev"},
+               {"addr": "0x7100ec64e0", "name": "_ZThn72_N11Unk_23f6de07vf_typeEv", "old": "_ZN11Unk_23f6e783vf5Ev"},
+               {"addr": "0x7100ec65c0", "name": "_ZN11Unk_23f6de011Unk_GetTypeEv", "old": "_Z10Unk_ec65c0Pv"}]
+    out = integrate.drop_stale(GENERATED, renames)
+    assert "Unk_ec65c0" not in out and "0x7100ec6410" not in out and "0x7100ec64e0" not in out
+    assert "class Unk_23f6e78" not in out           # left with nothing: dropped
+    assert "class Unk_23f6de0" in out and "// 0x7100ec6420" in out   # still has a member (claims.py's)
+    assert "void Unk_ec3210(void* self);" in out and "Unk_23f6f00::vf0" in out
+
+
+def test_claim_renames():
+    rows = [fn(0xec6410, "O", "_ZN11Unk_23f6de03vf6Ev", 4), fn(0xec64e0, "O", "_ZN11Unk_23f6e783vf5Ev", 4),
+            fn(0xec65c0, "U", "_Z10Unk_ec65c0Pv", 296), fn(0xec7000, "U", "_Z10Unk_ec7000Pv", 8),
+            fn(0xec7100, "O", "_ZN11Unk_23f6de04vf11Ev", 8)]
+    names = [{"addr": "0x7100ec6410", "name": "_ZN11Unk_23f6de07vf_typeEv"},
+             {"addr": "0x7100ec64e0", "name": "_ZThn72_N11Unk_23f6de07vf_typeEv"},
+             {"addr": "0x7100ec65c0", "name": "_ZN11Unk_23f6de011Unk_GetTypeEv"},
+             {"addr": "0x7100ec7000", "name": "_ZN11Unk_99999994vf12Ev"},       # not a claimed class
+             {"addr": "0x7100ec7100", "name": "_ZN11Unk_23f6de04vf12Ev"}]       # hand-written there
+    got = integrate.claim_renames(names, rows, {"Unk_23f6de0"}, {"0x7100ec7100"})
+    assert [(g["addr"], g["old"]) for g in got] == [
+        ("0x7100ec6410", "_ZN11Unk_23f6de03vf6Ev"), ("0x7100ec64e0", "_ZN11Unk_23f6e783vf5Ev"),
+        ("0x7100ec65c0", "_Z10Unk_ec65c0Pv")]
+    assert integrate.claim_renames(names, rows, set(), set()) == []

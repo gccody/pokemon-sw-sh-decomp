@@ -23,7 +23,10 @@ uncommitted changes to tracked files. Steps:
    retypes (`units.py record retype`) through `tools/retype.py --from-file
    --apply --no-check`, which also rewrites the declarations the stack has of
    them (committed with the data), then m/M statuses through `tools/funcs.py
-   status`, for functions that are still U. Classes the unit's files claim
+   status`, for functions that are still U. A sidecar name that makes a
+   function a member of a class the unit claims (its vf_type, the thunks of
+   it, its type getter: claim_renames) is a rename, not a conflict, and the
+   generators' definitions under the old names go (drop_stale). Classes the unit's files claim
    (`// claims Unk_<hex>`) are taken out of the generated files with
    `tools/claims.py apply` (also committed with the data).
 4. `tools/check.py --update --record-data` (it builds both games), so every
@@ -149,6 +152,72 @@ def name_conflicts(names: list[dict], rows: list[Function]) -> list[str]:
     return out
 
 
+def mangled_class(name: str) -> str | None:
+    """The class a mangled member's name belongs to (its innermost scope), for
+    members and their thunks: `_ZN11Unk_23f61187vf_typeEv` and
+    `_ZThn72_N11Unk_23f61187vf_typeEv` -> `Unk_23f6118`; None for anything
+    else (a free function)."""
+    m = re.match(r"_ZTh[nv]\d+(?:_n?\d+)?_", name)
+    rest = name[m.end():] if m else (name[2:] if name.startswith("_Z") else "")
+    if not rest.startswith("N"):
+        return None
+    rest = rest[1:].lstrip("KVr")
+    parts = []
+    while (m := re.match(r"\d+", rest)):
+        n = int(m.group(0))
+        parts.append(rest[m.end():m.end() + n])
+        rest = rest[m.end() + n:]
+    if parts and (rest[:2] in ("C1", "C2", "D0", "D1", "D2") or rest[:1].islower()):
+        return parts[-1]  # a constructor, destructor or operator: no name of its own
+    return parts[-2] if len(parts) >= 2 else None
+
+
+def claim_renames(names: list[dict], rows: list[Function], claimed: set[str],
+                  hand_addrs: set[str]) -> list[dict]:
+    """The sidecar names that rename what a generator wrote for a class the
+    unit claims: the new name is a member (or a thunk of one) of a claimed
+    class, and no hand-written source defines the address. When a unit
+    claims a class, its `vf_type`, the thunks of it and its type getter
+    stop being the generators' placeholders (`Unk_<vtable>::vf6`, a stand-in
+    class's `vf5`, `Unk_<addr>(void*)`) and get the class's names; those
+    renames are the claim's, not a conflict with another unit. Each gets
+    the address's current name as `old`."""
+    claimed = {c.rsplit("::", 1)[-1] for c in claimed}
+    by_sword = {f"0x{r.sword + BASE:x}": r for r in rows if r.sword is not None}
+    out = []
+    for n in names:
+        a = n["addr"].lower()
+        r = by_sword.get(a)
+        if r is None or not r.name or r.name == n["name"] or a in hand_addrs:
+            continue
+        if mangled_class(n["name"]) in claimed:
+            out.append({"addr": n["addr"], "name": n["name"], "old": r.name})
+    return out
+
+
+def drop_stale(text: str, renames: list[dict]) -> str:
+    """A generated file's text without the definitions it has, under their
+    old names, of the functions `renames` renames (the `// 0x71...` block
+    each starts with), the free functions only those called (`void
+    Unk_<addr>(void* self);`), and the placeholder classes left with no
+    definition and no other mention."""
+    classes = set()
+    for rn in renames:
+        blk = re.compile(r"// " + re.escape(rn["addr"].lower()) + r"\n[^\n]*\{\n(?:    [^\n]*\n)*\}\n(?:\n|$)")
+        text, k = blk.subn("", text, count=1)
+        if k and (c := mangled_class(rn["old"])):
+            classes.add(c)
+    for decl in re.findall(r"^\w[\w:<>*& ]* (\w+)\(void\* self\);\n", text, re.M):
+        if text.count(f"{decl}(") == 1:
+            text = re.sub(r"^\w[\w:<>*& ]* " + decl + r"\(void\* self\);\n", "", text, count=1, flags=re.M)
+    for c in sorted(classes):
+        body = re.compile(r"(?:^// [^\n]*\n)*^(?:class|struct) " + c + r"\b[^\n]*\{\n(?:[^\n]*\n)*?\};\n\n?", re.M)
+        m = body.search(text)
+        if m and not re.search(r"\b" + c + r"\b", text[:m.start()] + text[m.end():]):
+            text = text[:m.start()] + text[m.end():]
+    return text
+
+
 def split_names(names: list[dict], retypes: list[dict], rows: list[Function],
                 base_names: dict[str, str] | None = None) -> tuple[list[dict], list[dict], list[str]]:
     """The sidecar's (names, retypes), with the names that are retypes moved
@@ -204,6 +273,41 @@ def names_at(commit: str) -> dict[str, str] | None:
         a = _addr(r["Sword"])
         if a is not None and r["Name"]:
             out[f"0x{a + BASE:x}"] = r["Name"]
+    return out
+
+
+def U_generated(path: str) -> bool:
+    import units
+
+    return units.is_generated(path)
+
+
+ADDR_COMMENT_GREP = r"^[[:space:]]*// (sword:? ?)?0x71[0-9a-f]{8}"
+
+
+def hand_defined() -> set[str]:
+    """`0x71...` Sword addresses a hand-written source (not a generator's)
+    has an address comment for."""
+    hand = set()
+    for line in git("grep", "-n", "-i", "-E", ADDR_COMMENT_GREP, "--", "src", "lib", check=False).splitlines():
+        path, _, rest = line.partition(":")
+        if not U_generated(path):
+            hand.add(rest.split(":", 1)[-1].strip()[3:].split()[-1].lower())
+    return hand
+
+
+def unit_claims(branch: str, base: str | None) -> set[str]:
+    """The classes the unit's files claim (`// claims <class>`), read from the
+    unit branch's version of the files its commits touch."""
+    import claims
+
+    rng = f"{base}..{branch}" if base else branch
+    paths = set(git("log", "--format=", "--name-only", rng, check=False).splitlines()) if base else set()
+    out = set()
+    for p in sorted(x for x in paths if x):
+        r = subprocess.run(["git", "show", f"{branch}:{p}"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0:
+            out |= set(claims.CLAIM_RE.findall(r.stdout))
     return out
 
 
@@ -293,6 +397,10 @@ def main(argv: list[str] | None = None) -> int:
                                         names_at(base) if base else None)
     for note in notes:
         print(f"sidecar: {note}")
+    claim_names = claim_renames(names, rows, unit_claims(args.branch, base), hand_defined())
+    for rn in claim_names:
+        print(f"sidecar: {rn['addr']}: {rn['old']} -> {rn['name']}: a class the unit claims")
+    names = [n for n in names if n["addr"].lower() not in {c["addr"].lower() for c in claim_names}]
     conflicts = name_conflicts(names, rows) + retype_conflicts(retypes, rows)
     if conflicts:
         raise SystemExit("names another unit gave first (make the unit's declarations follow them, or "
@@ -331,6 +439,10 @@ def main(argv: list[str] | None = None) -> int:
         Path(tf.name).unlink()
         if code:
             raise SystemExit(f"funcs.py name failed:\n{out}\n(back: git reset --hard {orig})")
+    for rn in claim_names:
+        code, out = run([py, "tools/funcs.py", "name", rn["addr"], rn["name"]])
+        if code:
+            raise SystemExit(f"funcs.py name failed:\n{out}\n(back: git reset --hard {orig})")
     retyped: list[str] = []
     if retypes:
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as tf:
@@ -345,6 +457,15 @@ def main(argv: list[str] | None = None) -> int:
     stripped = claims.apply()
     claimed = sorted({*stripped, *(s.renamed_to for s in stripped.values() if s.renamed_to)})
     retyped += [p for p in claimed if p not in retyped]
+    if claim_names:  # the generators' definitions under the old names go
+        for p in git("grep", "-l", "-i", "-E", "|".join(f"^// {c['addr']}" for c in claim_names),
+                     check=False).splitlines():
+            if U_generated(p) and (ROOT / p).exists():
+                text = (ROOT / p).read_text(encoding="utf-8")
+                new_text = drop_stale(text, claim_names)
+                if new_text != text:
+                    (ROOT / p).write_text(new_text, encoding="utf-8", newline="\n")
+                    retyped += [p] if p not in retyped else []
     rows_now = {f"0x{r.sword + BASE:x}": r for r in read_functions_csv() if r.sword is not None}
     for s in sidecar.get("statuses", []):
         r = rows_now.get(s["addr"].lower())

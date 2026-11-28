@@ -77,6 +77,14 @@ runner that starts a fresh agent from a prompt):
   changes the parameter types of the name the unit's base had (same scope,
   identifier and constness) as a retype too. A rename to another identity
   still stops.
+  One kind of identity rename is integrate.py's own: a unit that claims a
+  class names that class's `vf_type`, the thunks of it and its type getter
+  (`Unk_<vtable>::vf6`, a stand-in class's `vf5`, `Unk_<addr>(void*)` until
+  then). A sidecar name that makes a function a member (or a thunk of one)
+  of a class the unit's files claim, at an address no hand-written source
+  defines, is applied as a rename, and the generators' definitions under the
+  old names go from their files (with the placeholder classes and
+  `Unk_<addr>(void*)` declarations left unused), committed with the data.
 - `finish --next <unit>` (and `start <unit>`) check the unit first: a typo,
   a unit with no work left or one a worker already has stops before
   anything is integrated (about 7 s: it builds the unit list).
