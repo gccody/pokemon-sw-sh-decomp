@@ -114,6 +114,10 @@ struct Unk_10c49f0_Weak {
     Unk_10c49f0_Weak() : m_ptr(nullptr) {}
     Unk_10c49f0_Weak(const Unk_239a418_Ref<Unk_239a418_Handle>& handle, T* ptr)
         : m_handle(handle), m_ptr(ptr) {}
+    // To `object`, as `ptr` (one of its interfaces).
+    Unk_10c49f0_Weak(Unk_239a418* object, T* ptr)
+        : m_handle(Unk_239a418_HoldHandle<Unk_239a418_Ref<Unk_239a418_Handle>>(object)),
+          m_ptr(ptr) {}
 
     T* Get() const {
         if (m_handle.m_ptr == nullptr)
@@ -130,7 +134,7 @@ struct Unk_10c49f0_Weak {
 // A weak reference to an object, as `ptr` (one of its interfaces).
 template <class T>
 inline Unk_10c49f0_Weak<T> Unk_10c49f0_MakeWeak(Unk_239a418* object, T* ptr) {
-    return Unk_10c49f0_Weak<T>(object->vf2(), ptr);
+    return Unk_10c49f0_Weak<T>(object, ptr);
 }
 
 // A flag the listener may set, cleared when it goes.
@@ -235,11 +239,7 @@ Unk_10c49f0_Listener* Unk_2413a58::vf11() {
 // 0x71010c4af0: the step's update. 0: make the object, give the session its
 // weak reference and send the request; 1: wait for the object's result; 2: tell
 // the listener.
-// NON_MATCHING: as Unk_24175f0::vf2 (src/unsorted/net_request/Unk_10f17b0.cpp):
-// on the path where the object's handle is null, the original carries a flag
-// for the weak reference's last release (w22, tbnz) where this carries the
-// pointer (cbz), so the registers differ from there and it's 4 instructions
-// shorter; everything before it matches.
+// The owner's two tests are apart: as one (||), their failures share a block.
 bool Unk_2413a58::vf2() {
     Unk_10c49f0_Listener* listener = Unk_2413a58::vf11();
     switch (field_14) {
@@ -254,7 +254,11 @@ bool Unk_2413a58::vf2() {
                 field_28.m_ptr != nullptr
                     ? Unk_Lock<Unk_2412bd8>(reinterpret_cast<Unk_239a418_Handle*>(field_28.m_ptr))
                     : Unk_239a418_Ref<Unk_2412bd8>();
-            if (owner.m_ptr == nullptr || owner.m_ptr->field_60 == nullptr) {
+            if (owner.m_ptr == nullptr) {
+                field_14 = 2;
+                return false;
+            }
+            if (owner.m_ptr->field_60 == nullptr) {
                 field_14 = 2;
                 return false;
             }

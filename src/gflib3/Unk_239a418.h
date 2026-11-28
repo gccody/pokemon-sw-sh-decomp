@@ -306,6 +306,17 @@ public:
 static_assert(sizeof(Unk_239a418) == 0x60, "Unk_239a418");
 static_assert(__builtin_offsetof(Unk_239a418, m_handle) == 0x58, "Unk_239a418::m_handle");
 
+// What a weak reference to `object` keeps of the handle its count is in (what
+// vf2 gives): a reference of its own (R, the reference type it's kept as), or
+// none when the object has no handle. The request steps that hand a weak
+// reference on (src/unsorted/net_request) show the test: where the handle is
+// null, they carry whether one is held as a flag, not the pointer.
+template <class R>
+inline R Unk_239a418_HoldHandle(Unk_239a418* object) {
+    Unk_239a418_Ref<Unk_239a418_Handle> handle = object->vf2();
+    return handle.m_ptr != nullptr ? R(handle.m_ptr) : R(nullptr);
+}
+
 template <class T>
 Unk_239a418_Ref<T>::Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
     if (m_ptr)

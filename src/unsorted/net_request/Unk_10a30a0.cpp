@@ -87,7 +87,7 @@ public:
     Unk_24107e8_State GetState() const { return field_68; }
     // A weak reference to it.
     Unk_239a418_Ref2<Unk_239a418_Handle> GetHandle() {
-        return Unk_239a418_Ref2<Unk_239a418_Handle>(static_cast<Unk_239a418*>(this)->vf2());
+        return Unk_239a418_HoldHandle<Unk_239a418_Ref2<Unk_239a418_Handle>>(this);
     }
 
     // Read and written whole: the step loads both flags at once.
@@ -206,10 +206,6 @@ void Unk_24107e8::vf5(const Unk_15bbc70* result) {
     field_68 = {1, 0};
 }
 
-// NON_MATCHING: the original keeps whether the object's weak handle is held
-// in a flag (w22, set on both paths) and tests it before dropping the handle;
-// this tests the handle's pointer again. The rest, stack slots included, is
-// the same.
 // 0x71010a3260
 bool Unk_24108f0::vf2() {
     Unk_10a30a0_Callable* target = vf11();
