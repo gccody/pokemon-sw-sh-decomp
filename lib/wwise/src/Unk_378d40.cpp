@@ -69,9 +69,11 @@ template u32 Unk_HashList<Unk_399620_Item, Unk_399620_Policy>::Reserve(u32);
 
 // 0x71003790e0: lets go of the objects and frees the array
 void Unk_3790e0(Unk_378d40_Array* self) {
-    for (auto it = self->Begin(); it != self->End(); ++it) {
-        (*it)->field_74--;
-        (*it)->Release();
+    if (!self->IsEmpty()) {
+        for (auto it = self->Begin(); it != self->End(); ++it) {
+            (*it)->field_74--;
+            (*it)->Release();
+        }
     }
     self->field_8 = 0;
     self->Term();
@@ -84,4 +86,29 @@ void Unk_3792b0(Unk_378d40_Array* self, Unk_378d40_Obj* obj) {
         obj->AddRef();
         (*p)->field_74++;
     }
+}
+
+// 0x71003791b0: makes `self` a copy of `other`, with references of its own
+Unk_378d40_Array* Unk_3791b0(Unk_378d40_Array* self, const Unk_378d40_Array* other) {
+    if (!self->IsEmpty()) {
+        for (auto it = self->Begin(); it != self->End(); ++it) {
+            (*it)->field_74--;
+            (*it)->Release();
+        }
+    }
+    self->field_8 = 0;
+    if (self->Reserve(other->Length()) == 1) {
+        for (auto it = other->Begin(); it != other->End(); ++it)
+            Unk_3792b0(self, *it);
+    }
+    return self;
+}
+
+// 0x7100379400: whether the array has `obj`
+bool Unk_379400(const Unk_378d40_Array* self, const Unk_378d40_Obj* obj) {
+    for (auto it = self->Begin(), end = self->End(); it != end; ++it) {
+        if (*it == obj)
+            return true;
+    }
+    return false;
 }
