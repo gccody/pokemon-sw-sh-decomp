@@ -81,12 +81,8 @@ u32 Unk_f6b6e0(const Unk_23ff740* self) {
 
 // 0x7100f6b710 (D2), 0x7100f6b790 (D0) and thunks for +0x48 (0x7100f6b8c0,
 // 0x7100f6b940), +0x50 (0x7100f6bb20, 0x7100f6bba0) and +0x5d0 (0x7100f6bc20,
-// 0x7100f6bca0).
-// NON_MATCHING: the +0x48 thunks (0x7100f6b8c0, 0x7100f6b940) only: after the
-// first release the original addresses the second reference from the object
-// (one saved register), this from the thunk's pointer, keeping both. The same
-// source matches the +0x50 and +0x5d0 thunks; an implicit destructor and raw
-// pointers released in the body compile the same.
+// 0x7100f6bca0). The +0x48 thunks match since the class is on Unk_27e15d0 (not
+// on Unk_27e15e0 directly: src/unsorted/Unk_f6bf00.h).
 Unk_23ff740::~Unk_23ff740() {}
 
 // 0x7100f6b810
