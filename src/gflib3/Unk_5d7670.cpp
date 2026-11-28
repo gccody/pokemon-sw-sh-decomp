@@ -50,6 +50,9 @@ public:
     // 0x71005d54c0 (Unk_5d5470.cpp).
     Unk_2399708(Unk_2399708_Arg* arg, bool flag);
 
+    // Out of line: 0x71005eca40.
+    static const Unk_239a418_Type* Unk_GetType();
+
     void vf7(Unk_2399590_Arg* arg) override;
     // 0x71005d5870 (a type-getter TU's copy).
     const Unk_239a418_Type* vf_type() override;
@@ -99,13 +102,22 @@ void Unk_2399708::vf7(Unk_2399590_Arg* arg) {
     Unk_2399590::vf7(arg);
 }
 
-// A node on Unk_2399708 (vtable 0x7102399658) whose slot 8 (0x71005d5130)
-// runs what it's registered with. Its destructor is inline: its D2 is
-// Unk_2399708's. Its vtable's key function is in a generated TU
-// (src/unsorted/virtual, src/unsorted/types, where it's declared without its
-// base), so its D0 and thunks aren't emitted here.
+// 0x71005d4350 (not decompiled yet): marks what a node is registered with
+// as run (+0x160), and goes on if it's waiting for that (+0x161).
+void Unk_5d4350(void* registry);
+
+// A node on Unk_2399708 (vtable 0x7102399658) whose slot 8 runs what it's
+// registered with. Its destructor is implicit: its D2 is Unk_2399708's.
+// vf_type is the key function: its vtable, its D0 and the destructor thunks
+// are this TU's.
+// claims Unk_2399648
 class Unk_2399648 : public Unk_2399708 {
 public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399708::Unk_GetType());
+        return &type;
+    }
+
     explicit Unk_2399648(void* registry);
 
     const Unk_239a418_Type* vf_type() override;
@@ -119,10 +131,16 @@ Unk_2399648::Unk_2399648(void* registry) : Unk_2399708(registry) {
     field_298 = 0;
 }
 
-// 0x71005d5140: Unk_2399648's D0 (its operator delete is empty), as a
-// function until its vtable can be emitted here.
-void Unk_5d5140(Unk_2399648* self) {
-    self->Unk_2399648::~Unk_2399648();
+// 0x71005d5130
+void Unk_2399648::vf8(Unk_2399590_Arg*) {
+    Unk_5d4350(field_160);
+}
+
+// 0x71005d51a0, thunks 0x71005d52d0 (+0x48) and 0x71005d5340 (+0x50); with
+// the vtable, the D0 0x71005d5140 and the destructor thunks 0x71005d5210,
+// 0x71005d5270 (+0x48), 0x71005d53b0 and 0x71005d5410 (+0x50).
+const Unk_239a418_Type* Unk_2399648::vf_type() {
+    return Unk_GetType();
 }
 
 // A callable, the shape of Unk_2399590_Callable: what calls it (+0x0) and

@@ -151,6 +151,7 @@ PKMN_OFFSET_ASSERT(Unk_2415f38, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_2415f38, field_30, 0x30);
 static_assert(sizeof(Unk_2415f38) == 0x38, "Unk_2415f38");
 
+// claims Unk_2416118
 class Unk_2416118 final : public Unk_2415f38, public Unk_10e4280_Listener {
 public:
     bool vf2() override;
@@ -159,7 +160,6 @@ public:
         Unk_10e4280_Callable* target = Unk_2415f38::vf11();
         return target != nullptr ? target : &field_30;
     }
-    // 0x71010e4420 (src/unsorted/virtual/Unk_10e4410.cpp)
     void vf12() override;
     void vf13(const Unk_15bbd10_arg1& value, u32 code) override;
 
@@ -215,6 +215,17 @@ bool Unk_2416118::vf2() {
         }
     }
     return false;
+}
+
+// 0x71010e4410
+u32 Unk_2416118::vf3() {
+    return 1;
+}
+
+// 0x71010e4420 (its thunk: 0x71010e4440)
+void Unk_2416118::vf12() {
+    field_42 = 1;
+    field_14 = 2;
 }
 
 // 0x71010e4460 (its thunk: 0x71010e44c0)

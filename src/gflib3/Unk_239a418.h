@@ -155,6 +155,7 @@ inline const Unk_239a418_Type* Unk_239a418_GetType() {
 // overwrites the allocator, after the constructor. The constructor is
 // inline, defined with the stack (src/unsorted/Unk_2771620.h): what
 // constructs an object includes that.
+// claims Unk_236d378
 class Unk_236d378 {
 public:
     Unk_236d378();
