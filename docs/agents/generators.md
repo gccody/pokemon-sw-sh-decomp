@@ -144,6 +144,12 @@ page gave, each with a check.py count on its own base:
 - Family 13, net_request's steps (`tools/stepgen.py`, `src/unsorted/steps`,
   +148): the step bases' D2/D0/`vf4`/`vf11`, the derived steps' D2/D0/`vf11`
   and the objects' destructors and thunks, read from the vtables; all match.
+- The block store's classes (`tools/blockgen.py`, `src/unsorted/blocks`,
+  +87): the destructors (D0 and thunks, the key function), constructors,
+  reads, writes and resets of 14 classes on `Unk_2431de8` (11 of family 1's
+  `Unk_2431848` row among them), all matching, and the same-key rule of
+  item 2 below for their read instances (docs/game_code.md, "The block
+  store's classes").
 - Claims (`tools/claims.py`): classes a hand-written file declares with
   their bases, which the generators leave to it; `vtables.py write --keep`
   close to reproducible (item 1 below).
@@ -197,7 +203,11 @@ Next, by expected yield:
    would put them back.
 2. familygen.py's store templates: a block's read and write instances got
    two placeholder types when the key is a stack local (units u137af00 and
-   u138f100 each lost a match to it). Fix the same-key rule, then rename.
+   u138f100 each lost a match to it). Done for the classes on
+   `Unk_2431de8` whose vf8 and vf9 are the plain read and write
+   (`tools/blockgen.py` renames the read instance, 3 so far): a class whose
+   reads and writes are several blocks in one function (`Unk_2432390`,
+   `Unk_2432860`, ...) isn't covered yet.
 3. The family 3 idiom (above), and the 448 D0s whose own D2 is unwritten:
    they come with hand units, so units of classes with many D0s first.
 4. Name `0x7100c46830` (family 6) and `0x71005dfda0` (what family 11's

@@ -2434,6 +2434,7 @@ CTOR_DIR = ROOT / "src" / "unsorted" / "ctor"
 # Header-only class families written by hand (src/unsorted/families): write
 # leaves their classes, and every function of their vtables, to them.
 FAMILY_DIR = ROOT / "src" / "unsorted" / "families"
+BLOCK_DIR = ROOT / "src" / "unsorted" / "blocks"   # tools/blockgen.py's
 
 
 def ctor_pattern(m: Model, f: int, size: int) -> str:
@@ -2992,12 +2993,17 @@ def cmd_write(m: Model, args) -> None:
     import claims
     claimed = {claims.last(c) for c in claims.claimed_classes()}
     skipped |= {v.group for v in m.vtables if class_name(by_addr[v.group]) in claimed}
+    # The block store's classes tools/blockgen.py writes (src/unsorted/blocks)
+    # are its, with what it defines (below); what they inherit isn't.
+    skipped |= family_groups(m.vtables, BLOCK_DIR)
 
     # The type getters tools/typegen.py writes (src/unsorted/types) are its, and
     # the copies tools/clonegen.py writes (src/unsorted/clone).
     import clonegen
     import typegen
-    typed = typegen.written_addresses() | typegen.written_addresses(clonegen.OUT_DIR)
+    import blockgen
+    typed = typegen.written_addresses() | typegen.written_addresses(clonegen.OUT_DIR) \
+        | blockgen.written_addresses(BLOCK_DIR)
     # What a hand-written source defines out of line is its (typegen's rule),
     # with the thunks its address comment names: a worker who wrote a member
     # by hand, under the name write gave it, keeps it. (A member defined in its
