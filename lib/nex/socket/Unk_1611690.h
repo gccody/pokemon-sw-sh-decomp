@@ -1,9 +1,11 @@
 #pragma once
-// A std::set (with NEX's allocator) of InetAddresses with a byte and a u64,
+// A std::map (with NEX's allocator) from an InetAddress and a byte to a u64,
 // ordered by 0x7101611690, as lib/nex/socket/Unk_1611690.cpp and
-// Unk_1611790.cpp use it. The set isn't known: its value and compare types
-// are placeholders.
-#include <set>
+// Unk_1611790.cpp use it. The map isn't known: its key, value and compare
+// types are placeholders. (The nodes' values are copied member by member, the
+// key's byte, then the u64: a pair's members, not one struct's, which clang
+// would copy together.)
+#include <map>
 
 #include <nn/nex/qVector.h>
 
@@ -12,10 +14,9 @@
 struct Unk_1611690_Key {
     nn::nex::InetAddress m_address;
     u8 field_90;
-    u64 field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_1611690_Key, field_90, 0x90);
-PKMN_SIZE_ASSERT(Unk_1611690_Key, 0xa0);
+PKMN_SIZE_ASSERT(Unk_1611690_Key, 0x98);
 
 // 0x7101611690: the order: by the address and port, then field_88, then
 // field_90.
@@ -27,5 +28,6 @@ struct Unk_1611690_Less {
     }
 };
 
-typedef std::set<Unk_1611690_Key, Unk_1611690_Less, nn::nex::MemAllocator<Unk_1611690_Key>>
-    Unk_1611690_Set;
+typedef std::map<Unk_1611690_Key, u64, Unk_1611690_Less,
+                 nn::nex::MemAllocator<std::pair<const Unk_1611690_Key, u64>>>
+    Unk_1611690_Map;
