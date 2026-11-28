@@ -6,6 +6,7 @@ main checkout other sessions use), with the batch branch checked out:
 
     python tools/swarm.py init                      # start swarm/batch-1 at origin/master here
     python tools/swarm.py start u7c3a40             # worker worktree ../swarm-w-u7c3a40 + its brief
+    python tools/swarm.py start u7c3a40 --path ../swarm-w-u7c3a40b   # ... elsewhere (an existing worktree is refused)
     python tools/swarm.py brief u7c3a40 --worktree ../swarm-w-u7c3a40   # the brief again
     python tools/swarm.py finish u7c3a40 --next u7c3b00   # integrate, record, reuse the worktree
     python tools/swarm.py finish u7c3b00            # ... or tear it down (no --next)
@@ -349,6 +350,39 @@ def worktree_setup(*argv: str) -> None:
         raise SystemExit(f"worktree_setup.py {argv[0]} failed")
 
 
+def worktrees() -> dict[Path, str]:
+    """Every worktree of the repository: its resolved path and the branch it
+    has checked out ("" for a detached HEAD)."""
+    out: dict[Path, str] = {}
+    cur = None
+    for line in git("worktree", "list", "--porcelain").splitlines():
+        if line.startswith("worktree "):
+            cur = Path(line[len("worktree "):]).resolve()
+            out[cur] = ""
+        elif line.startswith("branch refs/heads/") and cur is not None:
+            out[cur] = line[len("branch refs/heads/"):]
+    return out
+
+
+def path_problem(path: Path, unit: str, trees: dict[Path, str] | None = None) -> str | None:
+    """Why `start` can't create `unit`'s worktree at `path` (None: it can).
+    A path that is already a worktree is refused whatever it holds: worker
+    folders keep the name of the first unit they held (`finish --next` reuses
+    them), so ../swarm-w-<unit> may be another worker's, with uncommitted
+    names and claims, and worktree_setup.py would re-configure it in place."""
+    trees = worktrees() if trees is None else trees
+    path = path.resolve()
+    if path in trees:
+        held = trees[path]
+        what = (f"another unit's branch {held}" if held.startswith(UNIT_BRANCH) and held != f"{UNIT_BRANCH}{unit}"
+                else f"branch {held}" if held else "a detached HEAD")
+        return (f"{path} is already a worktree, with {what}; pass --path with a fresh directory "
+                f"(e.g. {path.parent / (path.name + 'b')})")
+    if path.exists() and any(path.iterdir()):
+        return f"{path} exists and isn't empty; pass --path with a fresh directory"
+    return None
+
+
 def cmd_start(args) -> int:
     s = load_state()
     ensure_batch_worktree(s)
@@ -356,6 +390,9 @@ def cmd_start(args) -> int:
     if why:
         raise SystemExit(f"start {args.unit}: {why}")
     wt = Path(args.path).resolve() if args.path else default_worktree(args.unit)
+    why = path_problem(wt, args.unit)
+    if why:
+        raise SystemExit(f"start {args.unit}: {why}")
     worktree_setup("create", str(wt), "--branch", f"{UNIT_BRANCH}{args.unit}", "--unit", args.unit,
                    "--base", "HEAD", "--workers", str(args.workers))
     log_event("start", unit=args.unit, worktree=str(wt))

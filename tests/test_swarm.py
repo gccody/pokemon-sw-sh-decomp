@@ -298,3 +298,37 @@ def test_finish_checks_next_before_integrating(repo, monkeypatch):
     with pytest.raises(SystemExit, match="start ub: no unit ub"):
         swarm.main(["start", "ub"])
     assert calls == []
+
+
+def test_path_problem(tmp_path):
+    held = tmp_path / "swarm-w-u7c3a40"
+    held.mkdir()
+    trees = {held.resolve(): "swarm-unit/u10b89d0", (tmp_path / "det").resolve(): ""}
+    why = swarm.path_problem(held, "u7c3a40", trees)
+    assert "another unit's branch swarm-unit/u10b89d0" in why and "swarm-w-u7c3a40b" in why
+    assert "detached HEAD" in swarm.path_problem(tmp_path / "det", "u7c3a40", trees)
+    (tmp_path / "full").mkdir()
+    (tmp_path / "full" / "x").write_text("x", encoding="utf-8")
+    assert "isn't empty" in swarm.path_problem(tmp_path / "full", "u7c3a40", trees)
+    (tmp_path / "empty").mkdir()
+    assert swarm.path_problem(tmp_path / "empty", "u7c3a40", trees) is None
+    assert swarm.path_problem(tmp_path / "new", "u7c3a40", trees) is None
+
+
+def test_worktrees(repo):
+    _git(repo, "worktree", "add", "-q", "-b", "swarm-unit/u9", str(repo.parent / "w9"))
+    _git(repo, "worktree", "add", "-q", "--detach", str(repo.parent / "wd"))
+    trees = swarm.worktrees()
+    assert trees[(repo.parent / "w9").resolve()] == "swarm-unit/u9"
+    assert trees[(repo.parent / "wd").resolve()] == ""
+
+
+def test_start_refuses_a_used_worktree(repo, monkeypatch):
+    monkeypatch.setattr(swarm, "known_units", lambda: {"u9", "ua"})
+    swarm.main(["init"])
+    _git(repo, "worktree", "add", "-q", "-b", "swarm-unit/ua", str(repo.parent / "swarm-w-u9"))
+    calls = []
+    monkeypatch.setattr(swarm, "run_tool", lambda argv, cwd=None: calls.append(argv) or (0, ""))
+    with pytest.raises(SystemExit, match="start u9: .*another unit's branch swarm-unit/ua"):
+        swarm.main(["start", "u9", "--path", str(repo.parent / "swarm-w-u9")])
+    assert calls == []
