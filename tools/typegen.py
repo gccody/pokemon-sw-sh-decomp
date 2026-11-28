@@ -65,7 +65,8 @@ classes into files where it never is. What it writes, in src/unsorted/types:
 Getters in vtable slots that return one type are in files of their own (in
 one file, the type's getter would have two callers and not be inlined into
 either), unless they're in one file now. What a hand-written source
-defines out of line is never written here (`handwritten_addresses`).
+defines out of line is never written here (`handwritten_addresses`), nor a
+class a hand-written file claims (tools/claims.py).
 
 A class whose vtable group is the object's with only vf_type added (slot 6,
 and its thunks), and whose D0 and destructor thunks are copies of the
@@ -475,7 +476,8 @@ def written_classes(out_dir: Path = OUT_DIR) -> set[str]:
     return out
 
 
-def taken_classes(root: Path, out_dir: Path = OUT_DIR) -> tuple[set[str], set[str]]:
+def taken_classes(root: Path, out_dir: Path = OUT_DIR,
+                  claimed: set[str] | None = None) -> tuple[set[str], set[str]]:
     """The classes left to src/'s other files, and those it declares.
 
     Taken (not written here): those another file defines vf_type out of line
@@ -487,19 +489,30 @@ def taken_classes(root: Path, out_dir: Path = OUT_DIR) -> tuple[set[str], set[st
 
     Declared (all of those, written here or not): their vtable, D0 and
     thunks belong to the other file's class, so `emitted_dtors` doesn't
-    apply to them here."""
+    apply to them here.
+
+    A class a hand-written file claims (tools/claims.py) is both."""
+    if claimed is None:  # (the repository's, when root is its src/)
+        import claims
+        claimed = claims.claimed_classes() if root.resolve() == (ROOT / "src").resolve() else set()
     inline = set(header_getters(root)) | vf_type_classes(root, out_dir)
-    return vf_type_classes(root, out_dir, inline=False) | (inline - written_classes(out_dir)), inline
+    return vf_type_classes(root, out_dir, inline=False) | (inline - written_classes(out_dir)) | claimed, \
+        inline | claimed
 
 
 HAND_ADDR_RE = re.compile(r"^// (?:sword:? ?)?0x(71[0-9a-f]{8})\b", re.M | re.I)
+INLINE_ADDR_RE = re.compile(r"^[ \t]+// (?:sword:? ?)?0x(71[0-9a-f]{8})\b", re.M | re.I)
+LINE_ADDR_RE = re.compile(r"\b0x(71[0-9a-f]{8})\b", re.I)
 
 
-def handwritten_addresses(root: Path = ROOT) -> set[int]:
+def handwritten_addresses(root: Path = ROOT, inline: bool = False, every: bool = False) -> set[int]:
     """The functions that sources outside the generators' directories define
     out of line (an address comment at the start of a line), relative to BASE.
     A member defined in its class (an indented comment) is inline: only its
-    TU's vtable emits it, so a generator's copy is what matches."""
+    TU's vtable emits it, so a generator's copy is what matches; `inline` adds
+    those too. `every`: every address the comment's first line names (a
+    definition's thunks, `// 0x71010a9050, its thunk 0x71010a9070`), not just
+    its first."""
     import units
 
     out = set()
@@ -509,21 +522,37 @@ def handwritten_addresses(root: Path = ROOT) -> set[int]:
             if p.suffix not in units.SOURCE_SUFFIXES or units.is_generated(rel) \
                     or any(rel.startswith(d + "/") for d in units.UNSCANNED_DIRS) or not p.is_file():
                 continue
-            out |= defined_addresses(p.read_text(encoding="utf-8", errors="replace"))
+            out |= defined_addresses(p.read_text(encoding="utf-8", errors="replace"), inline, every)
     return out
 
 
-def defined_addresses(text: str) -> set[int]:
+def defined_addresses(text: str, inline: bool = False, every: bool = False) -> set[int]:
     """The addresses of a source's out-of-line definitions: an address comment
     at the start of a line, followed by a function's body (a `{` before any
-    `;`), not by a declaration or a class."""
+    `;`), not by a declaration or a class. The definition follows the comment
+    directly (more comment lines between them, but no blank line):
+    `// 0x... is in another file.` then a blank line names a function, it
+    doesn't define one. `inline`: also those in a class (an
+    indented address comment), `every`: every address on the comment's line."""
     out = set()
-    for m in HAND_ADDR_RE.finditer(text):
-        rest = text[m.end():]
-        code = "\n".join(ln for ln in rest.split("\n")[1:8] if not ln.lstrip().startswith("//"))
-        brace, semi = code.find("{"), code.find(";")
-        if brace >= 0 and (semi < 0 or brace < semi) and not re.match(r"\s*(?:class|struct|union|namespace)\b", code):
-            out.add(int(m.group(1), 16) - BASE)
+    pats = (HAND_ADDR_RE, INLINE_ADDR_RE) if inline else (HAND_ADDR_RE,)
+    for pat in pats:
+        for m in pat.finditer(text):
+            rest = text[m.end():]
+            code_lines = []
+            for ln in rest.split("\n")[1:8]:
+                s = ln.lstrip()
+                if not s:
+                    break
+                if not s.startswith("//"):
+                    code_lines.append(ln)
+            code = "\n".join(code_lines)
+            brace, semi = code.find("{"), code.find(";")
+            if brace >= 0 and (semi < 0 or brace < semi) and not re.match(r"\s*(?:class|struct|union|namespace)\b", code):
+                line = text[m.start():text.find("\n", m.start()) if "\n" in text[m.start():] else len(text)]
+                # (not a Shield address: `// 0x7100ea5d80 (Shield 0x7100ea5db0)`)
+                addrs = LINE_ADDR_RE.findall(re.sub(r"(?i)shield:? ?0x\w+", "", line)) if every else [m.group(1)]
+                out |= {int(a, 16) - BASE for a in addrs}
     return out
 
 

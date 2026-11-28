@@ -7,6 +7,7 @@
     python tools/vtables.py of 0x7100dee870             # the vtables a function is in, and its slot
     python tools/vtables.py csv vtables.csv             # one row per vtable
     python tools/vtables.py write --names n.csv         # placeholder classes for simple virtual functions
+    python tools/vtables.py write --names n.csv --keep  # a re-run: only what's named already (reproducible)
     python tools/vtables.py ctors --names n.csv         # constructors that only call their base's
 
 Game Freak's code has no RTTI (docs/game_code.md), so a class's name can't
@@ -2928,7 +2929,16 @@ def cmd_ctors(m: Model, args) -> None:
 
 
 def cmd_write(m: Model, args) -> None:
-    """Placeholder classes for the simple virtual functions of game code."""
+    """Placeholder classes for the simple virtual functions of game code.
+
+    What it writes is the binary's, read with what functions.csv names (a
+    member named by an earlier write is written again) and what the other
+    sources have: it leaves out what a hand-written source defines out of
+    line (with the thunks its address comment names), what typegen.py and
+    clonegen.py write, and the classes hand-written files claim
+    (tools/claims.py). `--keep` writes nothing new, so a re-run gives back
+    what's there; the hand fixes it can't reproduce yet are retypes made to
+    its output (docs/agents/generators.md, "Next, by expected yield")."""
     from common import in_area, read_functions_csv
 
     rows = {f.sword: f for f in read_functions_csv() if f.sword is not None}
@@ -2964,6 +2974,8 @@ def cmd_write(m: Model, args) -> None:
 
     # --only: of the functions not named yet, only these (the ones that matched in a trial run).
     only = {int(x, 16) - BASE for x in args.only.read_text(encoding="utf-8").split()} if args.only else None
+    if args.keep:  # a re-run: of the unnamed functions, none (what's written stays, under its names)
+        only = set()
 
     # The functions of the hand-written classes' vtables are theirs, whatever
     # vtable the owner heuristic gives them to.
@@ -2974,12 +2986,22 @@ def cmd_write(m: Model, args) -> None:
     # is, by the classes that own it.)
     ctor_classes = defined_classes(CTOR_DIR) if CTOR_DIR.exists() else set()
     skipped = HANDWRITTEN | family | {v.addr for v in m.vtables if class_name(v) in ctor_classes}
+    # A class a hand-written file claims (tools/claims.py) is that file's:
+    # not declared here, none of its own slots written.
+    import claims
+    claimed = claims.claimed_classes()
+    skipped |= {v.group for v in m.vtables if class_name(by_addr[v.group]) in claimed}
 
     # The type getters tools/typegen.py writes (src/unsorted/types) are its, and
     # the copies tools/clonegen.py writes (src/unsorted/clone).
     import clonegen
     import typegen
     typed = typegen.written_addresses() | typegen.written_addresses(clonegen.OUT_DIR)
+    # What a hand-written source defines out of line is its (typegen's rule),
+    # with the thunks its address comment names: a worker who wrote a member
+    # by hand, under the name write gave it, keeps it. (A member defined in its
+    # class is inline: the copy written here is the one that matches.)
+    typed |= typegen.handwritten_addresses(every=True)
 
     def kept(f: int) -> bool:
         return written(f) and f not in handwritten and f not in typed \
@@ -3127,6 +3149,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, default=ROOT / "src" / "unsorted" / "virtual")
     p.add_argument("--names", type=Path, required=True, help="where to write Name,Sword,Shield")
     p.add_argument("--only", type=Path, help="file of Sword addresses: of the unnamed functions, write only these")
+    p.add_argument("--keep", action="store_true",
+                   help="a re-run: write only what earlier writes named (no new functions)")
     p.add_argument("--no-forward", action="store_true", help="leave out forwarders (b T)")
     p.add_argument("--no-lift", action="store_true", help="leave out what leafgen.py lifts")
     p.add_argument("--no-elements", action="store_true", help="leave out element members (entry arrays)")

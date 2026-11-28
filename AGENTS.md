@@ -71,6 +71,7 @@ python tools/funcs.py patterns --area game --status U --max 8   # group by patte
 python tools/segments.py game/pokecamp                   # TU runs between static initialisers + their evidence
 python tools/leafgen.py scan --max 32                    # straight-line leaf functions it can write as C++
 python tools/vtables.py show 0x7102418858                # a vtable group: slots, owners, base guess, ctors
+python tools/claims.py apply                             # classes a file claims (`// claims Unk_<hex>`) out of generated files
 python tools/funcs.py show 0x7100bc0b00                  # original asm (both games if diverged)
 python tools/funcs.py name 0x7100bc0b00 _ZN4pkmn3FooEv   # assign a mangled name
 python tools/check.py _ZN4pkmn3FooEv --diff              # build both games, compare, show diff

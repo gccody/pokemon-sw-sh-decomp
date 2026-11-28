@@ -127,9 +127,11 @@ tools rewrite their files. Before you declare a callee, check
 name shared callees too) and grep the sources for its address comment (it may
 already be defined, e.g. in `src/unsorted/leaf`). Slots of classes a generator
 declares (`lib/*/class`, `src/unsorted/virtual`, ...) or a shared header you
-can't edit may be written as placeholder free functions over self structs;
-destructor thunks of multiply-inherited classes need the class declared with
-its bases: skip those with that reason.
+can't edit may be written as placeholder free functions over self structs.
+Destructor thunks of multiply-inherited classes, and anything else that needs
+a class a generator declares without its real bases, need the class declared
+with its bases: claim it (the "Claiming a class from the generators" section
+of docs/agents/worker.md).
 
 **For each function, smallest first:**
 
@@ -195,10 +197,41 @@ budget, move on.
 matched, what's m/M and why, what you skipped and why, and anything that
 would help later: a struct to recover first, or a repeated pattern that
 should become a generator (docs/agents/generators.md). Make sure everything
-is committed (`git status` shows only data/functions.csv and
-data/data_symbols.csv modified). Then reply with the counts (matched / m/M /
+is committed (`git status` shows only data/functions.csv,
+data/data_symbols.csv and generated files `retype.py` or `claims.py apply`
+rewrote modified). Then reply with the counts (matched / m/M /
 skipped), the one-line reasons for m/M and skips, and the branch's last
 commit hash.
+
+## Claiming a class from the generators
+
+A generator declares each class it writes members of in its own files,
+often without the class's bases (`src/unsorted/virtual` on nothing,
+`src/unsorted/types` on gflib3's object). When your unit needs the class
+with its bases (its destructor thunks, a multi-base constructor, its
+vtable emitted in your TU), take the class over:
+
+1. Declare it in one of your files with its bases, and put
+   `// claims Unk_<hex>` on the line right above `class Unk_<hex> ... {`.
+2. Run `python tools/claims.py apply`. It takes the class out of every
+   generated file (its members' definitions, and its declaration where
+   nothing else there names it) and prints what it took out. Those members
+   are yours now: write them in your file under the same names (the printed
+   text is a draft: give them the parameters their base's slots have, and
+   rename with `units.py record name` when that changes the mangled name).
+   `python tools/claims.py show Unk_<hex>` shows what the generated files
+   have of a class before you claim it.
+3. Check them all with `check.py`: what `apply` took out was matching, and
+   must match again from your file.
+
+`vtables.py write` and `typegen.py write` leave a claimed class to its file
+from then on. Commit only your own files: like retypes, the coordinator's
+`tools/integrate.py` runs `claims.py apply` again on the stack and commits
+the generated files it changes. Claim only what your unit needs, and a
+class no other file claims (lint fails on a class claimed twice, and while
+a generated file still defines a claimed class's members). Examples:
+`src/gflib3/Unk_5d7670.cpp` (`Unk_2399648`) and
+`src/unsorted/net_request/Unk_10e4280.cpp` (`Unk_2416118`).
 
 ## Retyping a callee
 

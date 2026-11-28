@@ -53,6 +53,16 @@ def test_unexpected_changes():
     assert W.unexpected_changes(" M data/functions.csv\n M data/data_symbols.csv") == []
 
 
+def test_generated_changes_are_a_workers_tools():
+    porcelain = (" M src/unsorted/virtual/Unk_1.cpp\n D src/unsorted/types/Unk_2.cpp\n"
+                 "?? src/unsorted/virtual/Unk_3.cpp\n M src/a.cpp\n M data/functions.csv")
+    assert W.unexpected_changes(porcelain) == ["src/unsorted/virtual/Unk_1.cpp", "src/unsorted/types/Unk_2.cpp",
+                                               "src/a.cpp"]
+    assert W.unexpected_changes(porcelain, generated=True) == ["src/a.cpp"]
+    assert W.generated_changes(porcelain) == (["src/unsorted/virtual/Unk_1.cpp", "src/unsorted/types/Unk_2.cpp"],
+                                              ["src/unsorted/virtual/Unk_3.cpp"])
+
+
 def test_archived_sidecar_never_overwrites(tmp_path):
     assert W.archived_sidecar(tmp_path, "u10").name == "sidecar-u10.json"
     (tmp_path / "sidecar-u10.json").write_text("{}")

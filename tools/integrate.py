@@ -21,7 +21,9 @@ uncommitted changes to tracked files. Steps:
    retypes (`units.py record retype`) through `tools/retype.py --from-file
    --apply --no-check`, which also rewrites the declarations the stack has of
    them (committed with the data), then m/M statuses through `tools/funcs.py
-   status`, for functions that are still U.
+   status`, for functions that are still U. Classes the unit's files claim
+   (`// claims Unk_<hex>`) are taken out of the generated files with
+   `tools/claims.py apply` (also committed with the data).
 4. `tools/check.py --update --record-data` (it builds both games), so every
    status comes from check.py. A function that was O and isn't any more
    (REGRESSION or STALE) stops before anything is committed.
@@ -274,6 +276,11 @@ def main(argv: list[str] | None = None) -> int:
         if code:
             raise SystemExit(f"retype.py failed:\n{out}\n(back: git reset --hard {orig})")
         retyped = [p for p in git("diff", "--name-only").splitlines() if p not in DATA_FILES]
+    # Classes the unit claimed (tools/claims.py): out of the generated files.
+    import claims
+    stripped = claims.apply()
+    claimed = sorted({*stripped, *(s.renamed_to for s in stripped.values() if s.renamed_to)})
+    retyped += [p for p in claimed if p not in retyped]
     rows_now = {f"0x{r.sword + BASE:x}": r for r in read_functions_csv() if r.sword is not None}
     for s in sidecar.get("statuses", []):
         r = rows_now.get(s["addr"].lower())
@@ -326,9 +333,11 @@ def main(argv: list[str] | None = None) -> int:
         subject = (f"data: unit {unit}: {len(summary.matched)} functions match"
                    + (f", {len(summary.nonmatching)} m/M" if summary.nonmatching else ""))
         body = [summary.text(), "", "Statuses from tools/check.py --update; names from the unit's sidecar."]
-        if retyped:
+        if sidecar.get("retypes"):
             body += ["", f"Retyped {len(sidecar['retypes'])} callees (tools/retype.py), rewriting "
-                     + ", ".join(retyped) + "."]
+                     + ", ".join(p for p in retyped if p not in claimed) + "."]
+        if claimed:
+            body += ["", "Took the classes the unit claims out of " + ", ".join(claimed) + " (tools/claims.py)."]
         msg = subject + "\n\n" + "\n".join(body) + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
         subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=msg, text=True, check=True)
     totals = next((ln for ln in reversed(out.splitlines()) if re.match(r"\d+ matching, \d+ not matching", ln)), "")

@@ -357,6 +357,8 @@ def main(argv: list[str] | None = None) -> int:
     errors += lint_foreign(args.data / "foreign_copies.csv", names, absent)
     errors += lint_areas(args.data / "areas.csv", functions)
     errors += lint_source_paths(args.data / "source_paths.csv", ROOT)
+    import claims
+    errors += claims.lint(ROOT)
     if args.no_git:
         errors += lint_physx_v342(args.data / "physx_v342.csv", ROOT / "lib/physx/.gitignore")
     if not args.no_git:
