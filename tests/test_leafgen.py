@@ -639,6 +639,14 @@ def test_decode_params():
     assert leafgen.encode_params(["Unk_2409118*"], ["Unk_2409118"]) == "PS_"
     for bad in ("RK3Foo", "N2nn3BarE", "vj", "S0_", "Pz", "5Unk"):
         assert leafgen.decode_params(bad) is None
+    # references (tools/retype.py's), only when asked for
+    for codes, types in (("RK3Foo", ["const Foo&"]), ("O3FooS_", ["Foo&&", "Foo"]), ("RKPK3Foo", ["const Foo* const&"]),
+                         ("PKPvS0_", ["void* const*", "void* const"]), ("PKvRS_", ["const void*", "const void&"])):
+        assert leafgen.decode_params(codes, refs=True) == types
+        assert leafgen.encode_params(types, refs=True) == codes
+    assert leafgen.encode_params(["const Foo&"]) is None and leafgen.encode_params(["Foo* const"]) is None
+    assert leafgen.decode_params("Rv", refs=True) is None
+    assert leafgen.decode_params("PKP3Foo") == ["const Foo**"]   # without refs, as it always spelled it
 
 
 def test_code_references():

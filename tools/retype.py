@@ -5,6 +5,7 @@
     python tools/retype.py 0x71007cd220 _Z15Unk_7cd220_callPK10Unk_7cd220h --apply  # write, then re-check
     python tools/retype.py 0x71007cd220 _Z15Unk_7cd220_callPK10Unk_7cd220h --update # ... and record statuses
     python tools/retype.py --from-file retypes.csv --apply                         # Address,Name rows
+    python tools/retype.py 0x71005cbcf0 _Z10Unk_5cbcf0v --arity                     # another number of parameters
 
 A callee named with the wrong parameter types (a `u32` that is a `u8`:
 `j` -> `h`) can't be called the way the original calls it, so its callers
@@ -33,12 +34,29 @@ It changes types, not identity: the new name must spell the same function
 and no other row may have it. Without `--apply`/`--update` (or with
 `--dry-run`) it only prints the rename and the diff.
 
+`--arity` (the coordinator's option, not a worker's) lets a free function
+take another number of parameters (a type getter named `Unk_<T>(void*)` that
+never reads its argument: `Pv` -> `v`). Its declarations get the new list
+(the parameters past the new count go; new ones come unnamed after the
+others), and so do its calls, but only the ones a generator wrote as plain
+forwarding calls: in a generated file, a call passing as many arguments as
+the old parameters, dropping only plain ones (a name, `this`, a literal:
+vtables.py's `Unk_<T>(this);`). Every other call of the wrong count is
+listed and stops it: a hand-written one is a human's to change (then run it
+again: a call already of the new count is left alone), or
+`--hand-callers-fixed` applies anyway and lets the build judge; a generated
+one it can't rewrite (an argument with an effect, or one more parameter: a
+value it can't make up) needs its generator. A member function's calls
+can't be told from another class's, so `--arity` takes free functions only.
+
 Mangled names are read with leafgen.py's helpers (decode_params,
-encode_params): free functions (`_Z<n><name><params>`) and nested names of
-plain source names (`_ZN[K]<n><scope>...<n><name>E<params>`, constructors
-and destructors too), with parameters of builtins, source-name types,
-pointers, const and substitutions. It says so and stops for anything else
-(templates, operators, references, nested parameter types, `std::`).
+encode_params, with `refs=True`): free functions (`_Z<n><name><params>`)
+and nested names of plain source names (`_ZN[K]<n><scope>...<n><name>E<params>`,
+constructors and destructors too), with parameters of builtins, source-name
+types, pointers, references (`R`, `O`: `const Foo&`, `Foo&&`), const (`K`:
+`const Foo`, and `Foo* const` for a const pointer) and substitutions. It says
+so and stops for anything else (templates, operators, nested parameter
+types, function pointers, `std::`).
 """
 from __future__ import annotations
 
@@ -78,7 +96,7 @@ class Sig:
     def codes(self) -> str:
         import leafgen
 
-        return leafgen.encode_params(self.params, self.subs)
+        return leafgen.encode_params(self.params, self.subs, refs=True)
 
     @property
     def qualified(self) -> str:
@@ -131,26 +149,30 @@ def parse_name(name: str) -> Sig:
         raise RetypeError(f"{name}: a name part isn't an identifier")
     if not rest:
         raise RetypeError(f"{name}: no parameter types (a variable?)")
-    params = leafgen.decode_params(rest, subs)
-    if params is None or leafgen.encode_params(params, subs) != rest:
-        raise RetypeError(f"{name}: can't read the parameter types {rest!r} (references, nested or template "
-                          "types aren't handled)")
+    params = leafgen.decode_params(rest, subs, refs=True)
+    if params is None or leafgen.encode_params(params, subs, refs=True) != rest:
+        raise RetypeError(f"{name}: can't read the parameter types {rest!r} (nested or template types, "
+                          "function pointers and std:: aren't handled)")
     prefix = name[:len(name) - len(rest)]
     ident = parts[-1]
     return Sig(prefix, parts if xtor else parts[:-1], ident, params, subs, xtor)
 
 
-def check_rename(old: str, new: str, force_name: bool = False) -> tuple[Sig, Sig]:
+def check_rename(old: str, new: str, force_name: bool = False, arity: bool = False) -> tuple[Sig, Sig]:
     """(old, new) Sigs, or RetypeError when the new name isn't the same
-    function with other parameter types."""
+    function with other parameter types (`arity`: or another number of
+    them, for a free function)."""
     o, n = parse_name(old), parse_name(new)
     if not force_name:
         if (o.prefix, o.xtor) != (n.prefix, n.xtor):
             raise RetypeError(f"{new} is another function than {old} ({n.qualified} vs {o.qualified}): "
                               "retype changes parameter types, not identity (--force-name)")
-        if len(o.params) != len(n.params):
+        if len(o.params) != len(n.params) and not arity:
             raise RetypeError(f"{new} takes {len(n.params)} parameters, {old} {len(o.params)}: "
-                              "retype changes their types, not their number (--force-name)")
+                              "retype changes their types, not their number (--arity)")
+    if arity and len(o.params) != len(n.params) and (o.scope or o.xtor):
+        raise RetypeError(f"{old}: --arity changes a free function's parameters only (a member's calls "
+                          "can't be told from other classes')")
     if old == new:
         raise RetypeError(f"{old}: the same name")
     return o, n
@@ -197,6 +219,8 @@ def param_type(param: str) -> tuple[str, str]:
 def _norm(t: str) -> str:
     t = re.sub(r"\s+", " ", t.strip())
     t = re.sub(r"\s*\*", "*", t)
+    t = re.sub(r"\s*&", "&", t)
+    t = re.sub(r"\*const\b", "* const", t)
     t = re.sub(r"^struct |^class ", "", t)
     return t.replace("const struct ", "const ")
 
@@ -210,20 +234,22 @@ def prototype_codes(params_text: str, subs: list[str]) -> str | None:
     if [p.strip() for p in params] in ([], ["void"]):
         return "v"
     types = [_norm(param_type(p)[0]) for p in params]
-    return leafgen.encode_params(types, subs)
+    return leafgen.encode_params(types, subs, refs=True)
 
 
 def rewrite_params(params_text: str, new_types: list[str]) -> str:
     """params_text with each parameter's type replaced by new_types' (names,
-    comments and spacing kept)."""
+    comments and spacing kept). With fewer new types the last parameters go,
+    with more the new ones come unnamed after the others (`--arity`)."""
     params = split_params(params_text)
     if [p.strip() for p in params] in ([], ["void"]):
-        return params_text
+        return ", ".join(new_types) if new_types else params_text
     out = []
     for p, t in zip(params, new_types):
         lead = p[:len(p) - len(p.lstrip())]
         old_t, rest = param_type(p)
         out.append(f"{lead}{t}{rest}")
+    out += [f" {t}" for t in new_types[len(params):]]
     return ",".join(out)
 
 
@@ -285,6 +311,46 @@ def find_prototypes(text: str, sig: Sig) -> list[Match]:
     return out
 
 
+_LITERAL = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
+# an argument a call can drop without losing an effect: a name, `this`, a literal
+_PLAIN_ARG = re.compile(r"(?:this|nullptr|true|false|[A-Za-z_]\w*|0[xX][0-9a-fA-F]+[uUlL]*|\d+[uUlL]*)")
+
+
+def _blank_comments(text: str) -> str:
+    """text with its comments and string and character literals blanked
+    (spaces, newlines kept): the same length, so positions carry over."""
+    return _LITERAL.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
+
+
+@dataclass
+class Call:
+    start: int          # of the argument list's text
+    end: int
+    args: list[str]     # as written
+    line: int
+
+
+def find_calls(text: str, sig: Sig) -> list[Call]:
+    """The calls of a free function in text (`f(a, b)`, not `x.f(...)`,
+    `x->f(...)` or a declaration), outside comments and strings."""
+    plain = _blank_comments(text)
+    protos = {m.start for m in find_prototypes(plain, sig)}
+    out = []
+    for m in re.finditer(r"(?<![\w.~])(?<!->)" + re.escape(sig.ident) + r"\s*\(", plain):
+        start = m.end()
+        if start in protos:
+            continue
+        depth, i = 1, start
+        while i < len(plain) and depth:
+            depth += {"(": 1, ")": -1}.get(plain[i], 0)
+            i += 1
+        if depth:
+            continue
+        args = [a.strip() for a in split_params(text[start:i - 1])]
+        out.append(Call(start, i - 1, args, text.count("\n", 0, m.start()) + 1))
+    return out
+
+
 @dataclass
 class FileEdit:
     path: Path
@@ -294,14 +360,25 @@ class FileEdit:
     already: list[int] = field(default_factory=list)       # ... already of the new types
     other: list[int] = field(default_factory=list)         # ... of the identifier with other types
     hand_definition: list[int] = field(default_factory=list)
+    calls: list[int] = field(default_factory=list)         # lines of the calls rewritten (--arity)
+    hand_calls: list[tuple[int, int]] = field(default_factory=list)  # (line, arguments) for a human to fix
+    bad_calls: list[tuple[int, int]] = field(default_factory=list)   # ... generated ones it can't rewrite
 
 
-def edit_text(text: str, old: Sig, new: Sig, generated: bool) -> tuple[str, FileEdit]:
+def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = False,
+              hand_definitions: bool = False) -> tuple[str, FileEdit]:
     """text with the function's prototypes of the old types rewritten to the
-    new ones (a definition only when `generated`), plus forward declarations
-    of the structs the new types name that the file doesn't declare."""
+    new ones (a definition only when `generated` or `hand_definitions`), plus forward declarations
+    of the structs the new types name that the file doesn't declare.
+
+    `calls` (`--arity`, a free function whose parameters change in number):
+    its calls too. In a generated file, a call passing as many arguments as
+    the old parameters loses the ones past the new count when they're plain
+    (a name, `this`, a literal: a forwarder's `Unk_<T>(this)`); any other
+    call of the old count is listed (bad_calls, hand_calls), never rewritten.
+    A call already of the new count is left as it is."""
     e = FileEdit(Path(), text, text)
-    pieces, pos = [], 0
+    edits: list[tuple[int, int, str]] = []
     old_codes, new_codes = old.codes, new.codes
     for m in find_prototypes(text, old):
         codes = prototype_codes(text[m.start:m.end], old.subs)
@@ -311,18 +388,40 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool) -> tuple[str, File
         if codes != old_codes:
             e.other.append(m.line)
             continue
-        if m.definition and not generated:
+        if m.definition and not (generated or hand_definitions):
             e.hand_definition.append(m.line)
             continue
-        pieces += [text[pos:m.start], rewrite_params(text[m.start:m.end], new.params)]
-        pos = m.end
+        edits.append((m.start, m.end, rewrite_params(text[m.start:m.end], new.params)))
         e.rewrote.append(m.line)
+    n_old, n_new = len(old.params), len(new.params)
+    if calls and n_old != n_new:
+        for c in find_calls(text, old):
+            if len(c.args) == n_new:
+                continue
+            if generated and len(c.args) == n_old and n_new < n_old and \
+                    all(_PLAIN_ARG.fullmatch(a) for a in c.args[n_new:]):
+                edits.append((c.start, c.end, ",".join(split_params(text[c.start:c.end])[:n_new])))
+                e.calls.append(c.line)
+            elif generated:
+                e.bad_calls.append((c.line, len(c.args)))
+            else:
+                e.hand_calls.append((c.line, len(c.args)))
+    pieces, pos = [], 0
+    for a, b, t in sorted(edits):
+        pieces += [text[pos:a], t]
+        pos = b
     out = "".join(pieces) + text[pos:]
     if e.rewrote:
         import leafgen
 
         def names(params: list[str]) -> set[str]:
-            return {re.sub(r"^const |\*+$", "", t).strip() for t in params if t.endswith("*")}
+            """The types pointed or referred to (a declaration is enough for those)."""
+            out = set()
+            for t in params:
+                words = re.sub(r"\bconst\b|[*&]", " ", t).split()
+                if ("*" in t or "&" in t) and len(words) == 1:
+                    out.add(words[0])
+            return out
 
         builtin = set(leafgen._BUILTIN.values()) | {"void"}
         structs = sorted(names(new.params) - names(old.params) - builtin)  # the new ones, not u16 or void
@@ -364,10 +463,11 @@ def source_files(root: Path | None = None) -> list[Path]:
 
 
 def plan(old: Sig, new: Sig, files: list[Path], texts: dict[Path, str] | None = None,
-         root: Path | None = None, hand: bool = False) -> tuple[list[FileEdit], list[Path]]:
+         root: Path | None = None, hand: bool = False, calls: bool = False) -> tuple[list[FileEdit], list[Path]]:
     """The edits for one rename, and every file that mentions the identifier
     (whose functions may compile differently). `texts`: the files already
-    edited by an earlier rename of the same run, as they are now."""
+    edited by an earlier rename of the same run, as they are now. `calls`:
+    edit_text's (--arity)."""
     edits, mentions = [], []
     word = re.compile(r"\b" + re.escape(old.ident) + r"\b")
     for p in files:
@@ -377,9 +477,9 @@ def plan(old: Sig, new: Sig, files: list[Path], texts: dict[Path, str] | None = 
         if not word.search(text):
             continue
         mentions.append(p)
-        out, e = edit_text(text, old, new, hand or is_generated(p.relative_to(root or ROOT).as_posix()))
+        out, e = edit_text(text, old, new, is_generated(p.relative_to(root or ROOT).as_posix()), calls, hand)
         e.path = p
-        if out != text or e.other or e.hand_definition or e.already:
+        if out != text or e.other or e.hand_definition or e.already or e.hand_calls or e.bad_calls:
             edits.append(e)
     return edits, mentions
 
@@ -447,6 +547,10 @@ def find_row(funcs, addr: str):
     return row
 
 
+def _args(k: int) -> str:
+    return f"{k} argument" + ("" if k == 1 else "s")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("addr", nargs="?", help="the function's address (either game's)")
@@ -459,6 +563,12 @@ def main(argv: list[str] | None = None) -> int:
                                                             "checks everything afterwards)")
     ap.add_argument("--keep", action="store_true", help="keep the changes even if something that matched doesn't")
     ap.add_argument("--force-name", action="store_true", help="allow a name of another identity or arity")
+    ap.add_argument("--arity", action="store_true",
+                    help="allow another number of parameters (a free function): rewrites the declarations and "
+                         "the generated forwarding calls, lists the other calls (not for workers)")
+    ap.add_argument("--hand-callers-fixed", action="store_true",
+                    help="with --arity: apply although calls with another number of arguments are left (the "
+                         "build says whether they're right)")
     ap.add_argument("--hand-definitions", action="store_true",
                     help="rewrite a hand-written definition's parameter types too (not for workers)")
     args = ap.parse_args(argv)
@@ -479,7 +589,7 @@ def main(argv: list[str] | None = None) -> int:
             other = by_name.get(new)
             if other is not None and other is not row:
                 raise RetypeError(f"{new} is already the name of {other.sword_str or other.shield_str}")
-            old_sig, new_sig = check_rename(row.name, new, args.force_name)
+            old_sig, new_sig = check_rename(row.name, new, args.force_name, args.arity)
             todo.append((row, old_sig, new_sig))
     except RetypeError as e:
         print(f"retype: {e}", file=sys.stderr)
@@ -494,7 +604,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{row.sword_str or row.shield_str}: {row.name} -> {n.prefix}{n.codes}")
         print(f"  ({', '.join(o.params) or 'void'}) -> ({', '.join(n.params) or 'void'})")
         # each rename's edits apply on top of the previous ones' (two renames in one file)
-        es, ms = plan(o, n, files, {p: e.new for p, e in edits.items()}, hand=args.hand_definitions)
+        es, ms = plan(o, n, files, {p: e.new for p, e in edits.items()}, hand=args.hand_definitions,
+                      calls=args.arity)
         mentions |= set(ms)
         for e in es:
             rel = e.path.relative_to(ROOT).as_posix()
@@ -505,9 +616,23 @@ def main(argv: list[str] | None = None) -> int:
                                 "(retype rewrites generated definitions only)")
             for ln in e.already:
                 print(f"  {rel}:{ln}: already the new types")
+            for ln, k in e.bad_calls:
+                problems.append(f"{rel}:{ln}: a generated call with {_args(k)} that isn't a plain forwarding "
+                                f"one: {o.ident} takes {len(n.params)} now (fix the generator, or change the call by "
+                                "hand and run again)")
+            for ln, k in e.hand_calls:
+                msg = f"{rel}:{ln}: a hand-written call with {_args(k)}: {o.ident} takes {len(n.params)} now"
+                if args.hand_callers_fixed:
+                    print(f"  {msg} (--hand-callers-fixed: left as it is)")
+                else:
+                    problems.append(msg + " (change it by hand, then run again; --hand-callers-fixed "
+                                          "applies anyway)")
+            for ln in e.calls:
+                print(f"  {rel}:{ln}: a forwarding call, rewritten")
             if e.path in edits:
                 edits[e.path].new = e.new
                 edits[e.path].rewrote += e.rewrote
+                edits[e.path].calls += e.calls
             else:
                 edits[e.path] = e
     for p in problems:
@@ -516,7 +641,9 @@ def main(argv: list[str] | None = None) -> int:
     text = diff(changed)
     if text:
         print(text, end="")
-    print(f"{len(changed)} files to rewrite, {sum(len(e.rewrote) for e in changed)} prototypes")
+    n_calls = sum(len(e.calls) for e in changed)
+    print(f"{len(changed)} files to rewrite, {sum(len(e.rewrote) for e in changed)} prototypes"
+          + (f", {n_calls} calls" if n_calls else ""))
     if problems:
         print("retype: not applied", file=sys.stderr)
         return 1

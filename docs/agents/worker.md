@@ -221,9 +221,14 @@ if one that matched no longer does or the build fails. `record retype`
 records it only if that worked. Only retype what the callee's own
 instructions support (a `uxtb`/`and #0xff`/`strb`/`cmp ..., uxtb` of that
 register; for a register it only passes on, what its own callee does with
-it), not just a caller passing a byte. When it refuses (a hand-written
-definition, a name it can't read: templates, operators, references), submit
-the caller as m/M with the `RENAME` line in the report.
+it), not just a caller passing a byte. It reads reference parameters
+(`RK<type>`: `const Foo&`) like pointers. When it refuses (a hand-written
+definition, a name it can't read: templates, operators, nested types), or
+the callee takes another number of parameters than its name says (a type
+getter named `Unk_<T>(void*)` that never reads its argument), submit the
+caller as m/M with the `RENAME` line in the report: changing the number is
+the coordinator's (`retype.py --arity`, which rewrites generated forwarding
+calls and lists the hand-written calls to change first).
 
 Commit only your own files. The coordinator's `tools/integrate.py` applies
 the sidecar's retypes on the stack with `retype.py --apply --no-check`

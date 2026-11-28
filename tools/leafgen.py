@@ -471,17 +471,26 @@ def _seq_id(i: int) -> str:
             return f"S{digits}_"
 
 
-def _encode_type(t: str, subs: list[str]) -> str | None:
+def _encode_type(t: str, subs: list[str], refs: bool = False) -> str | None:
     t = t.strip()
     if t in subs:
         return _seq_id(subs.index(t))
     if t != "void*" and t in CALL_CODES or t in _BUILTIN_CODES and not t.endswith("*"):
         return _BUILTIN_CODES[t]   # a builtin type: never a substitution candidate
-    if t.endswith("*"):
-        inner = _encode_type(t[:-1], subs)
+    if refs and t.endswith("&&"):
+        inner = _encode_type(t[:-2], subs, refs)
+        code = None if inner is None else "O" + inner
+    elif refs and t.endswith("&"):
+        inner = _encode_type(t[:-1], subs, refs)
+        code = None if inner is None else "R" + inner
+    elif t.endswith("*"):
+        inner = _encode_type(t[:-1], subs, refs)
         code = None if inner is None else "P" + inner
+    elif refs and t.endswith(" const"):   # a const pointer: `Foo* const`
+        inner = _encode_type(t[:-6], subs, refs)
+        code = None if inner is None else "K" + inner
     elif t.startswith("const "):
-        inner = _encode_type(t[6:], subs)
+        inner = _encode_type(t[6:], subs, refs)
         code = None if inner is None else "K" + inner
     elif _TYPE_NAME.match(t):
         code = f"{len(t)}{t}"
@@ -492,14 +501,16 @@ def _encode_type(t: str, subs: list[str]) -> str | None:
     return code
 
 
-def encode_params(types: list[str], subs: list[str] | None = None) -> str | None:
+def encode_params(types: list[str], subs: list[str] | None = None, refs: bool = False) -> str | None:
     """The Itanium encoding of a parameter list of leafgen's types (builtins,
     struct names, pointers and const), with its substitutions: `(void*,
     void*)` is `PvS_`, `(Unk_1*, const Unk_1*)` `P5Unk_1PKS_`. None for a
     type it doesn't spell. `subs`: the candidates the function's own name
-    made first (a member's class: `_ZN5Unk_13fooEPS_` takes an `Unk_1*`)."""
+    made first (a member's class: `_ZN5Unk_13fooEPS_` takes an `Unk_1*`).
+    `refs` (tools/retype.py's): references too, `const Foo&` (`RK3Foo`),
+    `Foo&&` (`O3Foo`), and a const pointer spelled `Foo* const` (`KP3Foo`)."""
     subs = list(subs or [])
-    codes = [_encode_type(t, subs) for t in types]
+    codes = [_encode_type(t, subs, refs) for t in types]
     if any(c is None for c in codes):
         return None
     return "".join(codes) or "v"
@@ -512,11 +523,12 @@ GUARDS = ("cbz", "cbnz", "tbz", "tbnz", *(f"b.{c}" for c in ("eq", "ne", "hi", "
 CODE_TYPES = {v: k for k, v in CALL_CODES.items()}
 
 
-def decode_params(codes: str, subs: list[str] | None = None) -> list[str] | None:
+def decode_params(codes: str, subs: list[str] | None = None, refs: bool = False) -> list[str] | None:
     """encode_params backwards: leafgen's spellings of the parameter types an
     Itanium parameter encoding spells (builtins, source names, `P`, `K` and
-    substitutions), or None for anything else (references, nested or template
-    types, function types...). `subs` as for encode_params."""
+    substitutions), or None for anything else (references unless `refs`,
+    nested or template types, function types...). `subs` and `refs` as for
+    encode_params (with `refs`, `K` of a pointer is spelled `Foo* const`)."""
     subs = list(subs or [])
     if codes == "v":
         return []
@@ -527,12 +539,21 @@ def decode_params(codes: str, subs: list[str] | None = None) -> list[str] | None
         if pos >= len(codes):
             return None
         c = codes[pos]
-        if c in "PK":
+        if c in "PK" or refs and c in "RO":
             pos += 1
             inner = one()
-            if inner is None:
+            if inner is None or inner == "void" and c in "RO":
                 return None
-            t = inner + "*" if c == "P" else "const " + inner
+            if c == "P":
+                t = inner + "*"
+            elif c == "R":
+                t = inner + "&"
+            elif c == "O":
+                t = inner + "&&"
+            elif refs and inner.endswith(("*", "&")):
+                t = inner + " const"
+            else:
+                t = "const " + inner
         elif c.isdigit():
             n = int(re.match(r"\d+", codes[pos:]).group())
             pos += len(str(n))
