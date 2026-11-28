@@ -210,6 +210,8 @@ void Unk_d04da0_Object::vf19() {
     field_c0 = 1;
 }
 
+// NON_MATCHING: block layout: the original sets x8 before the null return and
+// duplicates the loop's tail branch; this one shares it (188 vs 184 bytes).
 // 0x7100d05060: what Unk_d5fbb0 gives for the first field object of the
 // manager's that is an Unk_13f67a0_Object with this object's field_1f0 and
 // isn't gone (for null when there is none).
