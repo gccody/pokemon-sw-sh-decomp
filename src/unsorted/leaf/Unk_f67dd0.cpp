@@ -281,14 +281,14 @@ void Unk_f71c50_set(const Unk_f71c50* self, Unk_f71c50_arg1* value) {
     value->field_0 = self->field_0;
 }
 
-void Unk_f6c850(void*, u32, u32);
+void Unk_f6c850(void*, s32, bool);
 
 // 0x7100f74240
 void Unk_f74240_call(void* self, bool value) {
     Unk_f6c850(self, 4, value);
 }
 
-void Unk_f6c850(void*, u32, u32);
+void Unk_f6c850(void*, s32, bool);
 
 // 0x7100f74250
 void Unk_f74250_call(void* self, bool value) {
