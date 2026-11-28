@@ -2,21 +2,19 @@
 // The class of vtable 0x710241b720 (Unk_241b710, src/unsorted/types/
 // Unk_1161a30.cpp), a gflib3 object of the camp (game/pokecamp): a list of
 // keyed shapes (+0x80), the one selected (+0xb0), a weight (+0xb8) and a
-// callable (+0xc0) that its slot 21 asks. Its bases aren't recovered, so its
-// functions are written as free functions over this layout. Placeholder
-// names: rename once the classes are known.
+// callable (+0xc0) that its slot 21 asks. Its bases between gflib3's object
+// and it aren't recovered, so its functions are written as free functions
+// over this layout. Placeholder names: rename once the classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include <utility>
 #include <vector>
 
 #include "unsorted/Unk_2771620.h"
 
-// A vector of four floats, 16-byte aligned.
-struct alignas(16) Unk_241b710_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
+// A vector of four floats.
+struct Unk_241b710_Vec {
+    float32x4_t v;
 };
 PKMN_SIZE_ASSERT(Unk_241b710_Vec, 0x10);
 
@@ -76,15 +74,9 @@ struct Unk_241b710_Callable {
 };
 PKMN_SIZE_ASSERT(Unk_241b710_Callable, 0x80);
 
-class Unk_241b710_Self {
+class Unk_241b710_Self : public Unk_239a418 {
 public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    const Unk_239a418_Type* vf_type() override;
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
@@ -101,7 +93,7 @@ public:
     virtual void vf20(u64 key, const Unk_241b710_Shape& shape);
     virtual bool vf21(Unk_241b710_Self* other);
 
-    u8 _8[0x78];
+    u8 _60[0x20];
     Unk_241b710_List field_80;
     Unk_241b710_Shape* field_b0;
     f32 field_b8;
