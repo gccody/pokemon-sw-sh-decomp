@@ -11,6 +11,7 @@
 #include <nn/os.h>
 
 #include "unsorted/Unk_23a7ca0_Base.h"
+#include "unsorted/Unk_23f4660.h"
 
 // An entry, 0x30 bytes (its fields: src/unsorted/unk_761f70/Unk_786ad0.cpp).
 struct Unk_23a7ca0_Entry {
@@ -46,11 +47,22 @@ static_assert(__builtin_offsetof(Unk_23a7ca0_Data, field_20) == 0x20, "Unk_23a7c
 static_assert(__builtin_offsetof(Unk_23a7ca0_Data, field_40) == 0x40, "Unk_23a7ca0_Data::field_40");
 static_assert(__builtin_offsetof(Unk_23a7ca0_Data, field_44) == 0x44, "Unk_23a7ca0_Data::field_44");
 
+// What the holder holds: an object on gflib3's reference-counted one, with
+// the table at +0x190.
+class Unk_23a7ca0_Object : public Unk_239a418 {
+public:
+    u8 _60[0x130];
+    const Unk_23a7ca0_Data* field_190;
+};
+PKMN_OFFSET_ASSERT(Unk_23a7ca0_Object, field_190, 0x190);
+
 class Unk_23a7ca0 : public Unk_23a7ca0_Primary, public Unk_23a7ca0_Interface {
 public:
     ~Unk_23a7ca0() override;
     void vf2() override;
     void vf3() override;
+
+    void Unk_785b40(void* heap);
 
     Unk_236d3d8 field_50;
     const Unk_23a7ca0_Data* field_160;
@@ -68,6 +80,21 @@ struct Unk_7863b0_Accessor {
 static_assert(sizeof(Unk_7863b0_Accessor) == 0x10, "Unk_7863b0_Accessor");
 static_assert(__builtin_offsetof(Unk_7863b0_Accessor, field_8) == 0x8,
               "Unk_7863b0_Accessor::field_8");
+
+// The name of the table's file (0x710076d030, not decompiled).
+Unk_23f4660_Name Unk_76d030();
+// Loads the data `name` names (0x71005dd790, not decompiled).
+Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void* loader,
+                                        u32 arg1,
+                                        const Unk_23f4660_Name& name,
+                                        u32 arg3,
+                                        void* heap,
+                                        void* arg5);
+// Registers a holder of the object with it (0x71005e2930, not decompiled).
+void Unk_5e2930(Unk_239a418* object, void* holder, bool arg);
+void Unk_5e26a0(void* object);
+// What loads the data (0x71024ba738).
+extern void* Unk_24ba738;
 
 void Unk_7863b0(Unk_7863b0_Accessor* self, u32 id);
 void Unk_786410(Unk_7863b0_Accessor* self);
@@ -99,6 +126,19 @@ const u16* GetLists(const Unk_23a7ca0_Data* data) {
     return reinterpret_cast<const u16*>(GetPairs(data) + 200);
 }
 
+// Loads the data `name` names into the holder and registers the holder with
+// it when either callable is set (Unk_277a1a0_Entry::Unk_Load's shape,
+// src/unsorted/unk_761f70/Unk_7814e0.cpp).
+void Load(Unk_236d3d8& holder, const Unk_23f4660_Name& name, void* heap) {
+    holder.field_8 = Unk_5dd790(Unk_24ba738, 0, name, 0, heap, nullptr);
+    Unk_239a418_Ref<Unk_239a418> object(holder.field_8);
+    if (object.m_ptr) {
+        if (holder.field_10.field_0 || holder.field_90.field_0)
+            Unk_5e2930(object.m_ptr, &holder, true);
+        Unk_5e26a0(object.m_ptr);
+    }
+}
+
 // The index of the entry of `id`: aborts without a table, or when the id or
 // its index is out of range.
 u16 GetIndex(const Unk_23a7ca0_Data* data, u16 id) {
@@ -118,6 +158,16 @@ void Unk_23a7ca0::vf2() {
         Unk_5e2bc0(field_50.field_8.m_ptr, &field_50);
     field_50.field_8.Reset();
     field_160 = nullptr;
+}
+
+// 0x7100785b40
+// NON_MATCHING: register allocation, as Unk_7814e0 (src/unsorted/unk_761f70/
+// Unk_7814e0.cpp). The original keeps the object in x21 and its +0x48
+// interface pointer in x20, and drops the copy's reference through [x20];
+// this swaps them and drops it through [object, #0x48].
+void Unk_23a7ca0::Unk_785b40(void* heap) {
+    Load(field_50, Unk_76d030(), heap);
+    field_160 = static_cast<Unk_23a7ca0_Object*>(field_50.field_8.m_ptr)->field_190;
 }
 
 // 0x7100785ce0
