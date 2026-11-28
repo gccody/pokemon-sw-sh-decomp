@@ -163,8 +163,6 @@ void Unk_87d900(void* self, u8) {
 // call's u32.
 u32 Unk_7f7130_call(u8 kind, u8 arg2);
 
-// NON_MATCHING: only by name. It calls Unk_7f7130_call as (u8, u8), which
-// its name _Z15Unk_7f7130_callPvm spells (void*, u64); the rest matches.
 // 0x710087d980
 void Unk_87d980(void* self, u8) {
     if (Unk_81a310(static_cast<const Unk_819600_Self*>(self)) != 7)
@@ -176,8 +174,6 @@ void Unk_87d980(void* self, u8) {
         Unk_819640_call(static_cast<const Unk_819640*>(self), 0x3d, 7);
 }
 
-// NON_MATCHING: only by name. It calls Unk_7f7130_call as (u8, u8), which
-// its name _Z15Unk_7f7130_callPvm spells (void*, u64); the rest matches.
 // 0x710087da00
 void Unk_87da00(void* self, u8) {
     const Unk_819600_Self* flow = static_cast<const Unk_819600_Self*>(self);
