@@ -7,25 +7,12 @@
 // the classes are known.
 #include <types.h>
 
+#include "battle/battle_engine/Unk_7c2d80.h"
 #include "battle/battle_engine/Unk_7fc210.h"
 #include "battle/battle_engine/Unk_8139c0.h"
 #include "gflib3/Unk_239a418.h"
 
 struct Unk_7e88f0;
-
-// What the battle's setup holds (src/battle/battle_engine/Unk_7c2d80.cpp).
-struct Unk_7c2d80_Setup {
-    u8 _0[0xa6d];
-    u8 field_a6d;
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_a6d, 0xa6d);
-
-// The battle's main module (src/battle/battle_engine/Unk_7c2d80.cpp).
-struct Unk_7c2d80_Main {
-    u8 _0[0x88];
-    const Unk_7c2d80_Setup* field_88;
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_88, 0x88);
 
 // A message being built: its id, then its arguments (Unk_8aabb0, Unk_8aabe0).
 struct Unk_7dc850_Message {

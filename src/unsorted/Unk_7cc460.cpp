@@ -4,50 +4,11 @@
 // Placeholder names: rename once the class is known.
 #include <types.h>
 
-// The battle's setup, as far as these functions read it.
-struct Unk_7cc460_Setup {
-    u8 _0[0x3a5];
-    u8 field_3a5;
-    u8 _3a6;
-    u8 field_3a7;
-};
-PKMN_OFFSET_ASSERT(Unk_7cc460_Setup, field_3a5, 0x3a5);
-PKMN_OFFSET_ASSERT(Unk_7cc460_Setup, field_3a7, 0x3a7);
+#include "battle/battle_engine/Unk_7c2d80.h"
 
 // A client's object (src/unsorted/leaf/Unk_7ce130.cpp names its functions
 // after placeholder structs of their own).
-struct Unk_7d0c10;
 struct Unk_7d3a50;
-struct Unk_7fe1d0;
-struct Unk_7e37b0_Self;
-
-struct Unk_7c2d80_Main {
-    u8 _0[0x88];
-    Unk_7cc460_Setup* field_88;
-    u8 _90[0xb8 - 0x90];
-    u64 field_b8;
-    u8 _c0[0x150 - 0xc0];
-    u32 field_150;
-    u8 _154[0x16c - 0x154];
-    u32 field_16c;
-    u8 _170[0x174 - 0x170];
-    u8 field_174;
-    u8 _175[0x188 - 0x175];
-    Unk_7e37b0_Self* field_188;
-    u8 _190[0x198 - 0x190];
-    Unk_7d0c10* field_198[5];
-    u8 _1c0[0x5f0 - 0x1c0];
-    Unk_7fe1d0* field_5f0;
-    u8 _5f8[0x610 - 0x5f8];
-    Unk_7fe1d0* field_610;
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_16c, 0x16c);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_188, 0x188);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_198, 0x198);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_5f0, 0x5f0);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_610, 0x610);
 
 bool Unk_7faf80(u32 rule, u8 arg1, u32 client);
 // Returns its flag as a bool (tested with tbz).

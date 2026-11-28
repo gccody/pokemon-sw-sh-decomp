@@ -2,27 +2,11 @@
 // Getters of the battle's main module's clients (0x71007cca80 to 0x71007cd0c0):
 // what it holds at +0x1e8 for each of them, and its setup's per-client values.
 // Placeholder names: rename once the class is known.
+#include "battle/battle_engine/Unk_7c2d80.h"
 #include "battle/battle_logic/source/netwatch/Unk_8a9570.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_136af10.h"
-
-// The battle's setup, as far as these functions read it.
-struct Unk_7cca80_Setup {
-    u32 field_0;
-    u8 _4[0x3a4 - 0x4];
-    u8 field_3a4;
-    u8 field_3a5;
-    u8 _3a6[0x9f8 - 0x3a6];
-    u16 field_9f8[5];
-    u8 _a02[0xa60 - 0xa02];
-    u32 field_a60;
-    u32 field_a64;
-};
-PKMN_OFFSET_ASSERT(Unk_7cca80_Setup, field_3a4, 0x3a4);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Setup, field_9f8, 0x9f8);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Setup, field_a60, 0xa60);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Setup, field_a64, 0xa64);
 
 // What a client's entry makes at +0x8 (0x80 bytes): its constructor is
 // 0x710067b990.
@@ -33,51 +17,6 @@ public:
     u8 _60[0x20];
 };
 PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
-
-// What the main module holds at +0x1e8 for each client.
-struct Unk_7cca80_Client {
-    Unk_239a418_Ref<Unk_2432540> field_0;
-    Unk_7c2d80_Ref field_8;
-    Unk_7c2d80_Ref field_10;
-    Unk_7c2d80_Ref field_18;
-    Unk_7c2d80_Ref field_20;
-    u16 field_28;
-    u16 field_2a;
-    u8 field_2c;
-    u8 field_2d;
-    u8 _2e[0x30 - 0x2e];
-    u32 field_30;
-    u16 field_34[4];
-    u64 field_40;
-    u8 field_48;
-    u8 _49;
-    u16 field_4a;
-    u16 field_4c;
-    u8 _4e[0x50 - 0x4e];
-    Unk_8a9570_Name field_50;
-};
-PKMN_SIZE_ASSERT(Unk_7cca80_Client, 0x70);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Client, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Client, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Client, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Client, field_4a, 0x4a);
-PKMN_OFFSET_ASSERT(Unk_7cca80_Client, field_50, 0x50);
-
-struct Unk_7c2d80_Main {
-    u8 _0[0x60];
-    Unk_239a418_Allocator* field_60;
-    u8 _68[0x88 - 0x68];
-    Unk_7cca80_Setup* field_88;
-    u8 _90[0x150 - 0x90];
-    u32 field_150;
-    u8 _154[0x174 - 0x154];
-    u8 field_174;
-    u8 _175[0x1e8 - 0x175];
-    Unk_7cca80_Client field_1e8[4];
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_174, 0x174);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_1e8, 0x1e8);
 
 // src/unsorted/leaf. Unk_7fa500 returns a client (a byte): its callers here keep it
 // zero-extended, and Unk_67bdc0_getField7a's is compared as 32 bits.

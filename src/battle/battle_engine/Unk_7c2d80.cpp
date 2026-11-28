@@ -2,102 +2,14 @@
 // Getters of the battle's main module (0x71007c2d80 to 0x71007cdac0): its
 // rule (+0x150), its setup (+0x88) and the objects it holds by reference.
 // Placeholder names: rename once the class is known.
+#include "battle/battle_engine/Unk_7c2d80.h"
 #include "battle/battle_engine/Unk_7ee6b0.h"
 #include "gflib3/Unk_239a418.h"
 
-using Unk_7c2d80_Ref = Unk_239a418_Ref<Unk_239a418>;
-
-// What the setup holds at +0x350.
-struct Unk_7caed0_Data {
-    Unk_7caed0_Data(const Unk_7caed0_Data& other)
-        : field_0(other.field_0),
-          field_8(other.field_8),
-          field_10(other.field_10),
-          field_18(other.field_18) {}
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    Unk_7c2d80_Ref field_18;
-};
-
-// A party's entry in the setup.
-struct Unk_7ca150_Entry {
-    u8 _0[0x120];
-};
-
-// The battle's setup.
-struct Unk_7c2d80_Setup {
-    u8 _0[0x350];
-    Unk_7caed0_Data field_350;
-    u8 _370[0x3a5 - 0x370];
-    u8 field_3a5;
-    u8 _3a6;
-    u8 field_3a7;
-    u8 _3a8[0x430 - 0x3a8];
-    Unk_7ca150_Entry field_430[4];
-    u8 _8b0[0xa30 - 0x8b0];
-    void* field_a30;
-    void* field_a38;
-    u8 _a40[0xae8 - 0xa40];
-    void* field_ae8;
-    u8 _af0[0xb2f - 0xaf0];
-    u8 field_b2f[1];
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_3a5, 0x3a5);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_a30, 0xa30);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Setup, field_b2f, 0xb2f);
-
-// What the main module holds at +0x1e8 for each client.
-struct Unk_7ca170_Client {
-    Unk_7c2d80_Ref field_0;
-    u8 _8[0x70 - 0x8];
-};
-PKMN_SIZE_ASSERT(Unk_7ca170_Client, 0x70);
-
-struct Unk_7fe1d0;
 struct Unk_7ecc90_Con;
 Unk_7ecc90_Con* Unk_7fe1d0_getField8(const Unk_7fe1d0* self);
 Unk_7ee6b0* Unk_7ecc90(Unk_7ecc90_Con* self, u8 pokeId);
 void Unk_7eff50(const Unk_7ee6b0* self, Unk_7ee6b0* other);
-
-struct Unk_7c2d80_Main {
-    u8 _0[0x88];
-    Unk_7c2d80_Setup* field_88;
-    u8 _90[0xe8 - 0x90];
-    Unk_7c2d80_Ref field_e8[5];
-    Unk_7c2d80_Ref field_110[5];
-    u8 _138[0x140 - 0x138];
-    Unk_7c2d80_Ref field_140;
-    u8 _148[0x150 - 0x148];
-    u32 field_150;
-    u8 _154[0x158 - 0x154];
-    u32 field_158;
-    u8 _15c[0x16c - 0x15c];
-    u32 field_16c;
-    u32 field_170;
-    u8 field_174;
-    u8 _175[0x183 - 0x175];
-    u8 field_183;
-    u8 _184[0x1e8 - 0x184];
-    Unk_7ca170_Client field_1e8[4];
-    u8 _3a8[0x418 - 0x3a8];
-    Unk_7c2d80_Ref field_418[5];
-    u8 _440[0x5c0 - 0x440];
-    u8 field_5c0[2];
-    u8 _5c2[0x5c8 - 0x5c2];
-    Unk_7c2d80_Ref field_5c8;
-    u8 _5d0[0x5f0 - 0x5d0];
-    const Unk_7fe1d0* field_5f0;
-    u8 _5f8[0x610 - 0x5f8];
-    const Unk_7fe1d0* field_610;
-    u8 _618[0x750 - 0x618];
-    void* field_750;
-    void* field_758;
-};
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_1e8, 0x1e8);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_5c0, 0x5c0);
-PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_750, 0x750);
 
 // Leaf functions with their own placeholder types (src/unsorted/leaf).
 struct Unk_894fa0;
