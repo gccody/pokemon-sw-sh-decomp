@@ -23,7 +23,16 @@ main checkout other sessions use), with the batch branch checked out:
 1. `tools/integrate.py swarm-unit/<unit>` onto the batch branch (it keeps
    its checks: name conflicts, regressions, the base, lint/pytest/ruff/
    clang-format). If it fails, the batch branch goes back to where it was
-   and the worker's worktree is left as it is, to fix there.
+   and the worker's worktree is left as it is, to fix there. When the
+   replay (a cherry-pick) conflicts with something the batch has (a retype
+   that rewrote a line of the unit's file, a fix-up that already made one
+   of its changes), the unit branch is rebased onto the batch in its
+   worktree (`git rebase --autostash`, which drops commits the batch
+   already has) and integrated again from there; `--no-rebase` stops
+   instead. A rebase that conflicts too is aborted, and the message gives
+   the command to resolve it by hand. A unit branch rebased onto the batch,
+   by finish or by hand, is replayed from its merge-base with the batch
+   (unit_base), so `--base` is no longer needed for that.
 2. The unit's PR section (`.swarm/integrate-<unit>.md`) is kept in the batch
    state, so `open` can write the PR body.
 3. The worker's worktree gets the next unit (`--next`, reusing its build
@@ -429,6 +438,66 @@ def unit_problem(unit: str, finishing: str | None = None, known=None) -> str | N
     return None
 
 
+def is_ancestor(a: str, b: str, cwd: Path | None = None) -> bool:
+    return subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=cwd or ROOT,
+                          capture_output=True).returncode == 0
+
+
+def unit_base(branch: str, sidecar_base: str | None, head: str = "HEAD") -> str | None:
+    """The commit to replay `branch` from. The sidecar's base (where the
+    worktree was created), unless the branch has been rebased onto the batch
+    since: then the sidecar's base is an ancestor of the branch's merge-base
+    with the batch, and replaying from it would replay batch commits too, so
+    the merge-base it is. (After a `sync` rewrote the batch, the merge-base
+    is older than the sidecar's base, which stays.)"""
+    if not sidecar_base:
+        return None
+    mb = git("merge-base", head, branch, check=False)
+    if mb and not mb.startswith(sidecar_base) and is_ancestor(sidecar_base, mb):
+        return mb
+    return sidecar_base
+
+
+def rebase_blockers(porcelain: str) -> list[str]:
+    """Uncommitted tracked files (`git status --porcelain` lines) that a
+    rebase with --autostash shouldn't carry: anything but the data files a
+    worker never commits and the generated files retype.py or claims.py
+    rewrote, which integrate.py makes again from the sidecar."""
+    import units
+    import worktree_setup
+
+    out = []
+    for line in porcelain.splitlines():
+        path = line[3:].split(" -> ")[-1].strip().strip('"')
+        if path and path not in worktree_setup.LOCAL_CHANGES and not units.is_generated(path):
+            out.append(path)
+    return out
+
+
+def rebase_unit(wt: Path, onto: str, base: str) -> tuple[bool, str]:
+    """Rebase the unit's commits after `base` onto `onto` (the batch's head),
+    in the worker's worktree, with --autostash. On a conflict the rebase is
+    aborted, so the worktree is as it was; the message says what conflicted
+    and the command to resolve it by hand."""
+    blockers = rebase_blockers(git("status", "--porcelain", "--untracked-files=no", cwd=wt))
+    if blockers:
+        return False, (f"{wt} has uncommitted changes that aren't data or generated files: "
+                       f"{', '.join(blockers)}; commit them first")
+    cmd = ["git", "rebase", "--autostash", "--onto", onto, base]
+    r = subprocess.run(cmd, cwd=wt, capture_output=True, text=True)
+    if r.returncode == 0:
+        note = ""
+        if "autostash resulted in conflicts" in (r.stdout + r.stderr).lower():
+            note = (" (its uncommitted data/generated changes didn't apply on top and are in `git stash list`: "
+                    "integrate.py makes them again from the sidecar)")
+        return True, f"rebased {wt.name}'s commits onto {onto[:10]}{note}"
+    conflicts = git("diff", "--name-only", "--diff-filter=U", cwd=wt, check=False).split()
+    subprocess.run(["git", "rebase", "--abort"], cwd=wt, capture_output=True)
+    return False, (f"rebasing the unit in {wt} onto the batch conflicts too ({', '.join(conflicts) or 'see git'}); "
+                   f"resolve it there by hand: cd {wt} && {' '.join(cmd)}, then `finish` again "
+                   "(it replays from the new merge-base by itself)")
+
+
 def cmd_finish(args) -> int:
     t0 = time.time()
     s = load_state()
@@ -442,17 +511,42 @@ def cmd_finish(args) -> int:
     branch = f"{UNIT_BRANCH}{args.unit}"
     wt = integrate.worktree_of(branch)
     before = git("rev-parse", "HEAD")
-    argv = [str(ROOT / "tools" / "integrate.py"), branch]
-    if args.sidecar:
-        argv += ["--sidecar", args.sidecar]
-    if args.base:
-        argv += ["--base", args.base]
-    code, out = run_tool(argv)
-    print("\n".join(ln for ln in out.splitlines() if not ln.startswith("warning")))
-    section = ROOT / ".swarm" / f"integrate-{args.unit}.md"
-    if code or "summary for the PR" not in out or not section.exists():
+    sidecar = Path(args.sidecar) if args.sidecar else (wt / ".swarm" / "sidecar.json" if wt else None)
+    sidecar_base = None
+    if sidecar is not None and sidecar.exists():
+        sidecar_base = json.loads(sidecar.read_text(encoding="utf-8")).get("base")
+    base = args.base or unit_base(branch, sidecar_base)
+    if base and base != (args.base or sidecar_base):
+        print(f"{branch} was rebased onto the batch: replaying from the merge-base {base[:10]}")
+
+    def integrate_once(base: str | None) -> tuple[int, str]:
+        argv = [str(ROOT / "tools" / "integrate.py"), branch]
+        if args.sidecar:
+            argv += ["--sidecar", args.sidecar]
+        if base and base != sidecar_base:
+            argv += ["--base", base]
+        code, out = run_tool(argv)
+        print("\n".join(ln for ln in out.splitlines() if not ln.startswith("warning")))
+        return code, out
+
+    def back_out() -> None:
         subprocess.run(["git", "cherry-pick", "--abort"], cwd=ROOT, capture_output=True)
         git("reset", "-q", "--hard", before)
+
+    section = ROOT / ".swarm" / f"integrate-{args.unit}.md"
+    code, out = integrate_once(base)
+    failed = code or "summary for the PR" not in out or not section.exists()
+    if failed and "cherry-pick of" in out and wt is not None and base and not args.no_rebase:
+        # the unit's commits conflict with a change the batch has (a retype, a fix-up): rebase the
+        # unit branch onto the batch in its worktree, then replay it from there
+        back_out()
+        ok, msg = rebase_unit(wt, before, base)
+        print(msg)
+        if ok:
+            code, out = integrate_once(before)
+            failed = code or "summary for the PR" not in out or not section.exists()
+    if failed:
+        back_out()
         log_event("finish", unit=args.unit, ok=False, seconds=round(time.time() - t0, 1))
         raise SystemExit(f"integration of {args.unit} failed: {s.branch} is back at {before[:10]}; "
                          f"fix it in {wt or 'the worker worktree'} and finish again")
@@ -633,6 +727,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--next", help="give the worker's worktree this unit next")
     p.add_argument("--sidecar", help="the unit's sidecar (default: its worktree's)")
     p.add_argument("--base", help="the commit the unit branch started from (default: the sidecar's)")
+    p.add_argument("--no-rebase", action="store_true",
+                   help="on a cherry-pick conflict, stop instead of rebasing the unit branch onto the batch")
     p.add_argument("--keep-worktree", action="store_true")
     p.add_argument("--keep-branch", action="store_true")
     p.add_argument("--no-auto", action="store_true", help="don't sync or open the batch PR afterwards")

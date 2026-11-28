@@ -86,6 +86,15 @@ runner that starts a fresh agent from a prompt):
   non-empty directory) and suggests a fresh one: pass `--path`. Before any
   git command in a worker folder, see what it holds: `git -C <dir> branch
   --show-current`.
+- When integrate.py's replay of a unit's commits conflicts with the batch
+  (a retype the batch applied rewrote a line in the unit's file, a fix-up
+  already made one of its changes), `finish` rebases the unit branch onto
+  the batch in the worker's worktree (`--autostash`: the worker's local
+  functions.csv rides along) and integrates again; `--no-rebase` turns that
+  off. If the rebase conflicts too, it's aborted and `finish` prints the
+  rebase command to finish by hand in that worktree; then `finish` again
+  (a branch rebased onto the batch is replayed from its merge-base, no
+  `--base` needed).
 - To end a run: `finish` the last units without `--next` (the worktrees are
   torn down), then `swarm.py open` for the partial batch.
 - Keep the follow-ups workers report (renames across generated files,
