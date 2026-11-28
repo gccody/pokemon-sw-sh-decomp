@@ -80,6 +80,12 @@ runner that starts a fresh agent from a prompt):
 - `finish --next <unit>` (and `start <unit>`) check the unit first: a typo,
   a unit with no work left or one a worker already has stops before
   anything is integrated (about 7 s: it builds the unit list).
+- Worker folders keep the name of the *first* unit they held (`finish
+  --next` reuses them), so `../swarm-w-<unit>` may be another worker's
+  worktree. `start` refuses a path that is already a worktree (or a
+  non-empty directory) and suggests a fresh one: pass `--path`. Before any
+  git command in a worker folder, see what it holds: `git -C <dir> branch
+  --show-current`.
 - To end a run: `finish` the last units without `--next` (the worktrees are
   torn down), then `swarm.py open` for the partial batch.
 - Keep the follow-ups workers report (renames across generated files,
