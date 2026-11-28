@@ -26,18 +26,18 @@ u32 Unk_67bfc0(void* string) {
     return length;
 }
 
-// 0x710067c010
+// 0x710067c010: copies a string of at most 0x800 units; returns its length.
 u32 Unk_67c010(u16* dst, const u16* src) {
     u32 length = 0;
     for (;;) {
         u16 unit = *src;
         *dst = unit;
         if (unit == kTag) {
-            u32 size = src[1] + 2;
-            for (u32 i = 0; i < size; i++) {
+            const u16* end = src + (src[1] + 2);
+            length += end - src;
+            while (src != end) {
                 *++dst = *++src;
             }
-            length += size;
         }
         if (*dst == 0) {
             break;
@@ -53,32 +53,34 @@ u32 Unk_67c010(u16* dst, const u16* src) {
     return length;
 }
 
-// 0x710067c120
-u32 Unk_67c120(u64 dstAddress, u64 srcAddress, u16 size) {
+// 0x710067c120: copies at most `size` units of a string (a tag whole or not at
+// all), always terminated; returns the length copied.
+u32 Unk_67c120(u64 dstAddress, u64 srcAddress, u32 size) {
     u16* dst = reinterpret_cast<u16*>(dstAddress);
     const u16* src = reinterpret_cast<const u16*>(srcAddress);
     u32 length = 0;
-    for (u32 rest = size; rest != 0;) {
+    while (size != 0) {
         u16 unit = *src;
         *dst = unit;
         if (unit == kTag) {
             u32 tag = src[1] + 2;
-            if (rest <= tag) {
+            if (size <= tag) {
                 *dst = 0;
                 return length;
             }
-            rest -= tag;
-            for (u32 i = 0; i < tag; i++) {
+            size -= tag;
+            length += tag;
+            u32 count = tag;
+            while (count-- != 0) {
                 *++dst = *++src;
             }
-            length += tag;
         } else if (unit == 0) {
             return length;
         } else {
             dst++;
             src++;
             length++;
-            rest--;
+            size--;
         }
     }
     if (length != 0) {
@@ -88,18 +90,18 @@ u32 Unk_67c120(u64 dstAddress, u64 srcAddress, u16 size) {
     return length;
 }
 
-// 0x710067c270
+// 0x710067c270: whether two strings are equal.
 bool Unk_67c270(const u16* a, const u16* b) {
     if (*a != *b) {
         return false;
     }
     for (;;) {
         if (*a == kTag) {
-            u32 size = a[1] + 2;
-            const u16* p = a;
-            a += size;
-            for (u32 i = 0; i < size; i++) {
-                if (*++p != *++b) {
+            const u16* end = a + (a[1] + 2);
+            while (a != end) {
+                ++a;
+                ++b;
+                if (*a != *b) {
                     return false;
                 }
             }
