@@ -7,35 +7,6 @@
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_6d7ac0(u64, u64, u32);
 
-class Unk_23d3130 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-};
-
-// 0x7100ba7a30
-void Unk_23d3130::vf17() {}
-
-// 0x7100ba7a40
-void Unk_23d3130::vf18() {}
-
 class Unk_23d3240 {
 public:
     virtual void vf0();
