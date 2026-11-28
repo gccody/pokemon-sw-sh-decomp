@@ -41,9 +41,10 @@ It changes types, not identity: the new name must spell the same function
 and no other row may have it. Without `--apply`/`--update` (or with
 `--dry-run`) it only prints the rename and the diff.
 
-`--arity` (the coordinator's option, not a worker's) lets a free function
-take another number of parameters (a type getter named `Unk_<T>(void*)` that
-never reads its argument: `Pv` -> `v`). Its declarations get the new list
+`--arity` (the coordinator's option, not a worker's) lets a function take
+another number of parameters (a type getter named `Unk_<T>(void*)` that
+never reads its argument: `Pv` -> `v`; a member or constructor that reads
+one its name doesn't have). Its declarations get the new list
 (the parameters past the new count go; new ones come unnamed after the
 others), and so do its calls, but only the ones a generator wrote as plain
 forwarding calls: in a generated file, a call passing as many arguments as
@@ -53,8 +54,23 @@ listed and stops it: a hand-written one is a human's to change (then run it
 again: a call already of the new count is left alone), or
 `--hand-callers-fixed` applies anyway and lets the build judge; a generated
 one it can't rewrite (an argument with an effect, or one more parameter: a
-value it can't make up) needs its generator. A member function's calls
-can't be told from another class's, so `--arity` takes free functions only.
+value it can't make up) needs its generator.
+
+A member function's or constructor's calls are looked for in the files that
+name its class (any other call of it can't compile once every declaration
+in its class has the new parameters: the build says so, and everything goes
+back). One qualified by its class (`Cls::f(x)`, an initializer `: Cls(x)`,
+`new Cls(x)`) or made from the class's own code (unqualified or `this->`, in
+its body or its members' definitions) is its; one through another object
+(`p->f(x)`) or from another class's code may be, and is listed (maybe
+another class's: change it by hand if it's this one's, then run again, or
+`--hand-callers-fixed`). A constructor's calls nothing spells, a derived
+class's constructor that doesn't initialise it and `new Cls`, are listed as
+calls it can't rewrite when the new count isn't 0. A derived class's
+declaration of the member with the old parameters (an override, if it's
+virtual: another number of parameters would make it another function) stops
+it too, unless that one is retyped in the same run (`--from-file`). A
+destructor takes no parameters.
 
 Mangled names are read with leafgen.py's helpers (decode_params,
 encode_params, with `refs=True`): free functions (`_Z<n><name><params>`)
@@ -177,9 +193,8 @@ def check_rename(old: str, new: str, force_name: bool = False, arity: bool = Fal
         if len(o.params) != len(n.params) and not arity:
             raise RetypeError(f"{new} takes {len(n.params)} parameters, {old} {len(o.params)}: "
                               "retype changes their types, not their number (--arity)")
-    if arity and len(o.params) != len(n.params) and (o.scope or o.xtor):
-        raise RetypeError(f"{old}: --arity changes a free function's parameters only (a member's calls "
-                          "can't be told from other classes')")
+    if arity and len(o.params) != len(n.params) and o.xtor.startswith("D"):
+        raise RetypeError(f"{old}: a destructor takes no parameters")
     if old == new:
         raise RetypeError(f"{old}: the same name")
     return o, n
@@ -295,14 +310,15 @@ def _spans(text: str, pattern: str) -> list[tuple[int, int]]:
     return out
 
 
-def find_prototypes(text: str, sig: Sig) -> list[Match]:
+def find_prototypes(text: str, sig: Sig, anywhere: bool = False) -> list[Match]:
     """Where text declares or defines the function (identifier, and for a
     nested name the enclosing class or namespace, or its qualification): the
-    parameter lists, whatever their types."""
+    parameter lists, whatever their types. `anywhere`: those of the
+    identifier in any class or namespace."""
     ident = ("~" if sig.xtor.startswith("D") else "") + sig.ident
     pat = re.compile(r"^[ \t]*((?:[\w:<>,]+[ \t*&]+)*?)((?:\w+::)*)" + re.escape(ident)
                      + r"\(([^()]*)\)[ \t]*(?:const[ \t]*)?(?:noexcept[ \t]*)?(?:override[ \t]*)?"
-                     + r"(?:final[ \t]*)?(;|\{|:|$)", re.M)
+                     + r"(?:final[ \t]*)?(?:=[ \t]*(?:0|default|delete)[ \t]*)?(;|\{|:|$)", re.M)
     if sig.scope:
         last = re.escape(sig.scope[-1])
         inside = _spans(text, rf"\b(?:struct|class)\s+{last}\b[^;{{()]*\{{") + \
@@ -312,7 +328,9 @@ def find_prototypes(text: str, sig: Sig) -> list[Match]:
         head, qual = m.group(1), m.group(2)
         if set(re.findall(r"\w+", head)) & _STATEMENT or not (head.strip() or sig.xtor):
             continue  # a call: `return f(x);`, `f(x);`
-        if sig.scope:
+        if anywhere:
+            pass
+        elif sig.scope:
             if qual:
                 if qual.rstrip(":").split("::")[-1] != sig.scope[-1]:
                     continue
@@ -320,7 +338,7 @@ def find_prototypes(text: str, sig: Sig) -> list[Match]:
                 continue
         elif qual:
             continue
-        if sig.xtor and not qual and not any(a <= m.start() < b for a, b in inside):
+        if sig.xtor and not qual and not anywhere and not any(a <= m.start() < b for a, b in inside):
             continue
         tail = m.group(4)
         out.append(Match(m.start(3), m.end(3), tail in ("{", ":") or tail == "" and
@@ -345,6 +363,8 @@ class Call:
     end: int
     args: list[str]     # as written
     line: int
+    ours: bool = True   # a member's: its class's for certain (else only maybe: another receiver)
+    implicit: bool = False  # a constructor's, with no text: a derived class's constructor that doesn't name it
 
 
 def find_calls(text: str, sig: Sig) -> list[Call]:
@@ -368,6 +388,169 @@ def find_calls(text: str, sig: Sig) -> list[Call]:
     return out
 
 
+def _bodies(plain: str, cls: str) -> list[tuple[int, int]]:
+    """Where the code of `cls`'s own members is: its class bodies and the bodies
+    of its out-of-line member definitions (`... Cls::f(...) ... { ... }`)."""
+    out = _spans(plain, rf"\b(?:struct|class)\s+{re.escape(cls)}\b[^;{{()]*\{{")
+    for m in re.finditer(rf"\b{re.escape(cls)}::~?\w+\s*\(", plain):
+        depth, i = 1, m.end()
+        while i < len(plain) and depth:
+            depth += {"(": 1, ")": -1}.get(plain[i], 0)
+            i += 1
+        j = i
+        while j < len(plain) and plain[j] not in ";{}":
+            if plain[j] == "(":   # an initializer list's `field_8(x)`
+                k, d = j + 1, 1
+                while k < len(plain) and d:
+                    d += {"(": 1, ")": -1}.get(plain[k], 0)
+                    k += 1
+                j = k
+                continue
+            j += 1
+        if j < len(plain) and plain[j] == "{":
+            out.append((j, _close(plain, j)))
+    return out
+
+
+def _close(plain: str, i: int) -> int:
+    """The position of the brace that closes the one at i."""
+    depth = 0
+    while i < len(plain):
+        depth += {"{": 1, "}": -1}.get(plain[i], 0)
+        if depth == 0:
+            return i
+        i += 1
+    return len(plain)
+
+
+def _args_at(text: str, plain: str, start: int) -> tuple[int, list[str]] | None:
+    """(the position of its `)`, the arguments) of the argument list at start."""
+    depth, i = 1, start
+    while i < len(plain) and depth:
+        depth += {"(": 1, ")": -1}.get(plain[i], 0)
+        i += 1
+    if depth:
+        return None
+    return i - 1, [a.strip() for a in split_params(text[start:i - 1])]
+
+
+def find_member_calls(text: str, sig: Sig) -> list[Call]:
+    """The calls of a member function or constructor in text, outside comments
+    and strings. A member's call is certainly its class's (`ours`) when it's
+    qualified by the class (`Cls::f(x)`) or made from the class's own code
+    (unqualified or `this->f(x)` in its body or its members' definitions);
+    through another object (`p->f(x)`, `o.f(x)`) or from another class's code
+    it may be (`ours` False); elsewhere, unqualified, it's another function.
+    A constructor's are `Cls(x)` (an initializer, a temporary, `new Cls(x)`),
+    `new Cls` and, with no text (`implicit`), a derived class's constructor
+    definition that doesn't initialise it."""
+    plain = _blank_comments(text)
+    # (any class's: an override's declaration isn't a call)
+    protos = {m.start for m in find_prototypes(plain, sig, anywhere=not sig.xtor)}
+    cls = sig.scope[-1]
+    own = _bodies(plain, cls)
+    out = []
+
+    def line(pos: int) -> int:
+        return text.count("\n", 0, pos) + 1
+
+    for m in re.finditer(r"(?<![\w~])" + re.escape(sig.ident) + r"\s*\(", plain):
+        start = m.end()
+        if start in protos:
+            continue
+        got = _args_at(text, plain, start)
+        if got is None:
+            continue
+        end, args = got
+        before = plain[:m.start()].rstrip()
+        if sig.xtor:
+            q = re.search(r"(\w+)\s*::\s*$", before)
+            if q and q.group(1) != cls:
+                continue   # another class's `Other::Cls(...)`?
+            out.append(Call(start, end, args, line(m.start())))
+            continue
+        q = re.search(r"(\w+)\s*::\s*$", before)
+        if q:
+            if q.group(1) == cls:
+                out.append(Call(start, end, args, line(m.start())))
+            elif q.group(1)[:1].isupper() or q.group(1).startswith("Unk_"):
+                out.append(Call(start, end, args, line(m.start()), ours=False))   # a derived class's name?
+            continue
+        inside = any(a <= m.start() < b for a, b in own)
+        if before.endswith(("->", ".")):
+            ours = inside and re.search(r"\bthis\s*->$", before) is not None
+            out.append(Call(start, end, args, line(m.start()), ours=ours))
+        elif inside:
+            out.append(Call(start, end, args, line(m.start())))
+        elif _in_member(plain, m.start()):
+            out.append(Call(start, end, args, line(m.start()), ours=False))   # an inherited member's?
+    if sig.xtor:
+        for m in re.finditer(r"\bnew\s+(?:\w+::)*" + re.escape(cls) + r"\b(?!\s*[(:<])", plain):
+            out.append(Call(m.end(), m.end(), [], line(m.start())))
+        out += _implicit_base_calls(text, plain, cls)
+    return sorted(out, key=lambda c: c.start)
+
+
+def find_overrides(text: str, sig: Sig) -> list[tuple[int, str]]:
+    """(line, class) of the declarations of the member with its parameter
+    types in the bodies of classes derived from its class (directly, in text):
+    its overrides, if it's virtual, which another number of parameters would
+    make other functions."""
+    plain = _blank_comments(text)
+    cls = sig.scope[-1]
+    bodies = []
+    for d in re.finditer(r"\b(?:struct|class)\s+(\w+)\b(?:\s+final\b)?\s*:([^;{]*)\{", plain):
+        if re.search(rf"\b{re.escape(cls)}\b", d.group(2)):
+            bodies.append((d.end(), _close(plain, d.end() - 1), d.group(1)))
+    out = []
+    for m in find_prototypes(plain, sig, anywhere=True):
+        if prototype_codes(text[m.start:m.end], sig.subs) != sig.codes:
+            continue
+        for a, b, name in bodies:
+            if a <= m.start < b:
+                out.append((m.line, name))
+    return out
+
+
+def _in_member(plain: str, pos: int) -> bool:
+    """Whether pos is in a class's code: a class body or a member's definition."""
+    for m in re.finditer(r"^[^\n;{}]*?\b(\w+)::~?\w+\s*\([^;{}]*\{|\b(?:struct|class)\s+\w+\b[^;{()]*\{",
+                         plain[:pos], re.M):
+        if _close(plain, m.end() - 1) > pos:
+            return True
+    return False
+
+
+def _implicit_base_calls(text: str, plain: str, cls: str) -> list[Call]:
+    """A constructor's calls nothing spells: those of the constructors that
+    classes derived from it define without an initializer of it."""
+    out = []
+    for d in re.finditer(r"\b(?:struct|class)\s+(\w+)\b(?:\s+final\b)?\s*:([^;{]*)\{", plain):
+        if not re.search(rf"\b{re.escape(cls)}\b", d.group(2)):
+            continue
+        derived = d.group(1)
+        body = (d.end() - 1, _close(plain, d.end() - 1))
+        heads = [m for m in re.finditer(rf"(?<![\w~:])(?:\b{re.escape(derived)}\s*::\s*)?{re.escape(derived)}"
+                                        r"\s*\(", plain)
+                 if (plain[:m.start()].rstrip().endswith(f"{derived}::") or plain[m.start():].startswith(derived + "::")
+                     or body[0] < m.start() < body[1])]
+        for m in heads:
+            got = _args_at(text, plain, m.end())
+            if got is None:
+                continue
+            end, _ = got
+            j = end + 1
+            while j < len(plain) and plain[j] not in ";{":
+                j += 1
+            if j >= len(plain) or plain[j] != "{" or "=" in plain[end + 1:j]:
+                continue   # a declaration (`= default` too: the build judges it)
+            inits = plain[end + 1:j]
+            if re.search(rf"\b{re.escape(cls)}\s*\(", inits):
+                continue   # it calls it: find_member_calls has that call
+            out.append(Call(j, j, [], text.count("\n", 0, m.start()) + 1, implicit=True))
+    return out
+
+
 @dataclass
 class FileEdit:
     path: Path
@@ -380,6 +563,8 @@ class FileEdit:
     calls: list[int] = field(default_factory=list)         # lines of the calls rewritten (--arity)
     hand_calls: list[tuple[int, int]] = field(default_factory=list)  # (line, arguments) for a human to fix
     bad_calls: list[tuple[int, int]] = field(default_factory=list)   # ... generated ones it can't rewrite
+    maybe_calls: list[tuple[int, int]] = field(default_factory=list)  # a member's through another receiver
+    overrides: list[tuple[int, str]] = field(default_factory=list)   # (line, derived class) of its overrides
 
 
 def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = False,
@@ -388,12 +573,15 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
     new ones (a definition only when `generated` or `hand_definitions`), plus forward declarations
     of the structs the new types name that the file doesn't declare.
 
-    `calls` (`--arity`, a free function whose parameters change in number):
-    its calls too. In a generated file, a call passing as many arguments as
-    the old parameters loses the ones past the new count when they're plain
-    (a name, `this`, a literal: a forwarder's `Unk_<T>(this)`); any other
-    call of the old count is listed (bad_calls, hand_calls), never rewritten.
-    A call already of the new count is left as it is."""
+    `calls` (`--arity`, a function whose parameters change in number): its
+    calls too. In a generated file, a call passing as many arguments as the
+    old parameters loses the ones past the new count when they're plain (a
+    name, `this`, a literal: a forwarder's `Unk_<T>(this)`); any other call
+    of the old count is listed (bad_calls, hand_calls), never rewritten. A
+    call already of the new count is left as it is. A member's or
+    constructor's calls are looked for only in a file that names its class
+    (find_member_calls); one through another receiver, that may be another
+    class's, is listed apart (maybe_calls)."""
     e = FileEdit(Path(), text, text)
     edits: list[tuple[int, int, str]] = []
     old_codes, new_codes = old.codes, new.codes
@@ -411,11 +599,18 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
         edits.append((m.start, m.end, rewrite_params(text[m.start:m.end], new.params)))
         e.rewrote.append(m.line)
     n_old, n_new = len(old.params), len(new.params)
-    if calls and n_old != n_new:
-        for c in find_calls(text, old):
+    member = bool(old.scope)
+    if calls and n_old != n_new and (not member or re.search(rf"\b{re.escape(old.scope[-1])}\b", text)):
+        if member and not old.xtor:
+            e.overrides = find_overrides(text, old)
+        for c in find_member_calls(text, old) if member else find_calls(text, old):
             if len(c.args) == n_new:
                 continue
-            if generated and len(c.args) == n_old and n_new < n_old and \
+            if not c.ours:
+                if len(c.args) == n_old:
+                    e.maybe_calls.append((c.line, len(c.args)))
+                continue
+            if generated and not c.implicit and len(c.args) == n_old and n_new < n_old and \
                     all(_PLAIN_ARG.fullmatch(a) for a in c.args[n_new:]):
                 edits.append((c.start, c.end, ",".join(split_params(text[c.start:c.end])[:n_new])))
                 e.calls.append(c.line)
@@ -496,7 +691,8 @@ def plan(old: Sig, new: Sig, files: list[Path], texts: dict[Path, str] | None = 
         mentions.append(p)
         out, e = edit_text(text, old, new, is_generated(p.relative_to(root or ROOT).as_posix()), calls, hand)
         e.path = p
-        if out != text or e.other or e.hand_definition or e.already or e.hand_calls or e.bad_calls:
+        if out != text or e.other or e.hand_definition or e.already or e.hand_calls or e.bad_calls \
+                or e.maybe_calls or e.overrides:
             edits.append(e)
     return edits, mentions
 
@@ -605,11 +801,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--keep", action="store_true", help="keep the changes even if something that matched doesn't")
     ap.add_argument("--force-name", action="store_true", help="allow a name of another identity or arity")
     ap.add_argument("--arity", action="store_true",
-                    help="allow another number of parameters (a free function): rewrites the declarations and "
-                         "the generated forwarding calls, lists the other calls (not for workers)")
+                    help="allow another number of parameters (a free function, member or constructor): rewrites "
+                         "the declarations and the generated forwarding calls, lists the other calls (not for "
+                         "workers)")
     ap.add_argument("--hand-callers-fixed", action="store_true",
-                    help="with --arity: apply although calls with another number of arguments are left (the "
-                         "build says whether they're right)")
+                    help="with --arity: apply although calls with another number of arguments (or a member's "
+                         "that may be another class's) are left (the build says whether they're right)")
     ap.add_argument("--hand-definitions", action="store_true",
                     help="rewrite a hand-written definition's parameter types too (not for workers)")
     args = ap.parse_args(argv)
@@ -641,6 +838,7 @@ def main(argv: list[str] | None = None) -> int:
     edits: dict[Path, FileEdit] = {}
     mentions: set[Path] = set()
     problems = []
+    retyped = {(n.scope[-1], n.ident) for _, _, n in todo if n.scope}  # (an override retyped with it)
     for row, o, n in todo:
         print(f"{row.sword_str or row.shield_str}: {row.name} -> {n.prefix}{n.codes}")
         print(f"  ({', '.join(o.params) or 'void'}) -> ({', '.join(n.params) or 'void'})")
@@ -658,9 +856,11 @@ def main(argv: list[str] | None = None) -> int:
             for ln in e.already:
                 print(f"  {rel}:{ln}: already the new types")
             for ln, k in e.bad_calls:
-                problems.append(f"{rel}:{ln}: a generated call with {_args(k)} that isn't a plain forwarding "
-                                f"one: {o.ident} takes {len(n.params)} now (fix the generator, or change the call by "
-                                "hand and run again)")
+                what = "a default construction (a derived class's constructor that doesn't initialise it, or " \
+                    "`new` without arguments)" if o.xtor and k == 0 else \
+                    f"a generated call with {_args(k)} that isn't a plain forwarding one"
+                problems.append(f"{rel}:{ln}: {what}: {o.ident} takes {len(n.params)} now (fix the generator, or "
+                                "change the call by hand and run again)")
             for ln, k in e.hand_calls:
                 msg = f"{rel}:{ln}: a hand-written call with {_args(k)}: {o.ident} takes {len(n.params)} now"
                 if args.hand_callers_fixed:
@@ -668,6 +868,18 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     problems.append(msg + " (change it by hand, then run again; --hand-callers-fixed "
                                           "applies anyway)")
+            for ln, derived in e.overrides:
+                if (derived, o.ident) not in retyped:
+                    problems.append(f"{rel}:{ln}: {derived}::{o.ident} overrides it, if it's virtual, with "
+                                    f"{_args(len(o.params))}: retype it in the same run (--from-file)")
+            for ln, k in e.maybe_calls:
+                msg = (f"{rel}:{ln}: a call of {o.ident} with {_args(k)} through another object or from another "
+                       f"class: {o.qualified}'s, if it is, takes {len(n.params)} now")
+                if args.hand_callers_fixed:
+                    print(f"  {msg} (--hand-callers-fixed: left as it is)")
+                else:
+                    problems.append(msg + " (if it's this function's, change it by hand and run again; "
+                                          "--hand-callers-fixed applies anyway)")
             for ln in e.calls:
                 print(f"  {rel}:{ln}: a forwarding call, rewritten")
             if e.path in edits:
