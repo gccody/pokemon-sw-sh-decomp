@@ -39,6 +39,11 @@ const Unk_Table* Unk_b57cc0(void* self, const u64& key) {
 
 // 0x7100b57db0: the entry whose field 8 is `b` and whose field 0x2c is `a`
 // (any, for -1).
+// NON_MATCHING: the loop is unswitched on `a == -1` as in the original, but
+// the original tests the entry count itself for an empty vector (and shifts it
+// in each copy of the loop) where this tests count * 4, and its `a == -1` copy
+// addresses the entries from the vector's pointer. An index loop, a separate
+// emptiness test and two written-out loops were each further off.
 const Unk_Table* Unk_b57db0(void* self, s32 a, s32 b) {
     const Unk_e3b230_Tables* tables =
         Unk_e3b230_GetRequired<Unk_e3b230_Tables>(Unk_e3b230_Root(Unk_ead710(self)), 4);
@@ -88,6 +93,10 @@ u8* Unk_23d07e0::vf5() {
 }
 
 // Whether a vector of u64s of the root table holds `key`.
+// NON_MATCHING (Unk_b58180, Unk_b58260): the original keeps the path where
+// the vector field isn't stored, reading its size from a null pointer, and
+// peels the search's first element. Here clang drops that path as undefined
+// (a load from null), and the loop is shaped differently.
 static bool Unk_b57be0_Contains(void* self, u16 field, const u64& key) {
     const Unk_Table* root = Unk_e3b230_Root(Unk_ead710(self));
     if (root == nullptr) {

@@ -68,6 +68,12 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23d0770, field_180, 0x180);
 PKMN_SIZE_ASSERT(Unk_23d0770, 0x1a0);
 
+// NON_MATCHING (the six makers): the original splits the constructor's call
+// on the allocation's null test (LLVM's call site splitting: one call with a
+// null pointer after the allocator's failure hook) and keeps both calls out of
+// line. Here, with the constructor only declared, nothing is split; defined in
+// this TU, it is inlined and still not split. As Unk_New::Create<Unk_23f7780>
+// in src/unsorted/Unk_ed9250.cpp.
 // 0x7100b573d0
 template Unk_23d07e0* Unk_New::Create<Unk_23d07e0>(Unk_239a418_Allocator*);
 
