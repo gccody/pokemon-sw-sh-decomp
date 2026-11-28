@@ -257,9 +257,9 @@ public:
     BerkeleySocket()
         : m_fd(-1), m_type(-1), field_14(false), field_15(false), m_thread(nullptr),
           m_parameter(&Unk_1616a50_GetParameter()) {}
-    // An accepted connection.
-    BerkeleySocket(s32 fd, s32 type)
-        : m_fd(fd), m_type(type), field_14(false), field_15(true), field_28(false),
+    // A connection `listener` accepted.
+    BerkeleySocket(s32 fd, const BerkeleySocket& listener)
+        : m_fd(fd), m_type(listener.m_type), field_14(false), field_15(true), field_28(false),
           m_thread(nullptr), m_parameter(&Unk_1616a50_GetParameter()) {}
 
     bool vf0(s32 type) override;
