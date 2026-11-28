@@ -36,27 +36,6 @@ void Unk_23f5fa8::vf10() {
     field_5e0 = 1;
 }
 
-class Unk_23f6118 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
 class Unk_23bca18 {
 public:
     virtual ~Unk_23bca18();
@@ -173,30 +152,6 @@ public:
 void Unk_23f6d58::vf0() {
     Unk_ec3210(this);
 }
-
-class Unk_23f6de0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
-// 0x7100ec6340
-void Unk_23f6de0::vf10() {}
 
 class Unk_23f6ee8 {
 public:
