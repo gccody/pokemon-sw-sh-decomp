@@ -149,6 +149,10 @@ struct Unk_10f17b0_Weak {
     Unk_10f17b0_Weak() : m_ptr(nullptr) {}
     Unk_10f17b0_Weak(const Unk_239a418_Ref<Unk_239a418_Handle>& handle, T* ptr)
         : m_handle(handle), m_ptr(ptr) {}
+    // To `object`, as `ptr` (one of its interfaces).
+    Unk_10f17b0_Weak(Unk_239a418* object, T* ptr)
+        : m_handle(Unk_239a418_HoldHandle<Unk_239a418_Ref<Unk_239a418_Handle>>(object)),
+          m_ptr(ptr) {}
 
     T* Get() const {
         if (m_handle.m_ptr == nullptr)
@@ -272,10 +276,10 @@ Unk_10f17b0_Listener* Unk_24175f0::vf11() {
 // 0x71010f1850: the step's update. 0: make the object, give the session its
 // weak reference and send the request; 1: wait for the object's result; 2: tell
 // the listener.
-// NON_MATCHING: on the path where the object's handle is null, the original
-// carries a flag for the weak reference's last release (w27, tbnz) where this
-// carries the pointer (a phi: mov x23, xzr / x27, then cbz), which shifts the
-// registers from there (x28 for the interface in the original).
+// NON_MATCHING: block layout: after the listener's vf0 the original returns
+// on its own (mov w0, #1; b), where this branches to the return after vf1's
+// (the same code otherwise, registers included: 4 bytes shorter). The same
+// statements match in Unk_2413a58::vf2 (src/unsorted/net_request/Unk_10c49f0.cpp).
 bool Unk_24175f0::vf2() {
     Unk_10f17b0_Listener* listener = Unk_24175f0::vf11();
     switch (field_14) {
@@ -307,7 +311,7 @@ bool Unk_24175f0::vf2() {
             }
             Unk_24174f0* object = field_58.m_ptr;
             Unk_24175b0* heard = object;
-            Unk_10f17b0_Weak<Unk_24175b0> weak(static_cast<Unk_239a418*>(object)->vf2(), heard);
+            Unk_10f17b0_Weak<Unk_24175b0> weak(object, heard);
             Unk_6a6530(session, weak);
             Unk_2417660 request;
             request.field_9 = type;

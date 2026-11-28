@@ -55,9 +55,12 @@ void Unk_2411318::vf5(const Unk_15bbc70* result) {
     SetResult(Unk_15bbc70_check(result, &code));
 }
 
-// NON_MATCHING: control flow and registers: the original keeps the result in
-// a callee-saved register up to one return, a flag for whether the handle is
-// held, and duplicates the vf1 call; the logic and the calls are the same.
+// NON_MATCHING: case 2's control flow and registers: the original keeps the
+// result in a callee-saved register (w20, set before the vf1 call) up to one
+// return and duplicates the vf1 call into both arms of the code's test, which
+// moves the target to x21; the rest (case 0 to the handle's release) is the
+// same. Unk_24108f0::vf2 (src/unsorted/net_request/Unk_10a30a0.cpp) matches
+// with the same statements.
 // 0x71010a9130
 bool Unk_2411420::vf2() {
     Unk_10a9050_Callable* target = vf11();
@@ -86,7 +89,8 @@ bool Unk_2411420::vf2() {
                 break;
             }
             Unk_24108a8* listener = object;
-            Unk_239a418_Ref2<Unk_239a418_Handle> handle(static_cast<Unk_239a418*>(object)->vf2());
+            Unk_239a418_Ref2<Unk_239a418_Handle> handle =
+                Unk_239a418_HoldHandle<Unk_239a418_Ref2<Unk_239a418_Handle>>(object);
             Unk_6a96f0(connection, Unk_6a96f0_Arg(handle, listener));
             field_14 = Unk_6aa010(connection, value) ? 1 : 2;
             break;
