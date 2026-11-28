@@ -3340,6 +3340,65 @@ Still left from the list above:
 - the finders under a spinlock, `0x71005ca410` and `0x71005d0130`: not
   looked at in this round.
 
+### Request steps and the objects they wait on (`tools/stepgen.py`, 2026-11-28)
+
+game/net_request runs a request as a *step*: a step base of 12 slots (its
+D2, a D0 that traps since vf2 and vf3 are pure, `vf4`, which drops the weak
+reference at `+0x18` and forgets the callable at `+0x20`, six accessors that
+are in src/unsorted/virtual, and `vf11`, which returns that callable while
+the reference's handle is alive) and a step derived from it (`vf2` runs the
+request, `vf3` returns a constant, `vf11` falls back to a callable member).
+Every request has a base and a derived step of its own, with the same code:
+swarm run 3 wrote five such pairs by hand (src/unsorted/net_request:
+`Unk_109fbe0`, `Unk_10a30a0`, `Unk_10a5af0`, `Unk_10a9a10`, `Unk_109da90`),
+each with the object the step makes and waits on, a class on gflib3's object
+with an interface at `+0x60` that's told the result. What differs between
+them is `vf2` (the system calls and the request's arguments) and the
+object's interface slots; the rest is mechanical, and `tools/stepgen.py`
+writes it from the vtables, one file per class in `src/unsorted/steps`:
+
+- a step base: D2, D0, `vf4` and `vf11`, when `vf4` and `vf11` have the
+  hand-written pair's code and the D2 drops the reference at `+0x18` (and
+  one at `+0x28`, which some bases have and some don't: a `u64` there);
+- the steps derived from it with no other base: their D2 (their own
+  references dropped, then the base's D2 inlined), D0, and `vf11` (the
+  callable member is at `+0x30`, or later: `0x2f0` in one). A step with
+  nothing to drop has no D2 of its own: clang aliases it to the base's,
+  defined in the same TU, and its D0 inlines the base's D2. `vf2` is only
+  declared;
+- an object: a class with the object's three vtables and the interface's
+  (four in all) whose D2 drops references and nothing else: its D2, D0, the
+  four destructor thunks (`+0x48`, `+0x50`) and the two `vf_type` thunks.
+  As in the hand-written files, `vf_type` is defined in the class (the
+  original's is inline, emitted with the vtable: `sub x0, x0, #N ; b
+  vf_type`; a strong definition in the TU makes clang drop the adjustment),
+  with typegen.py's getter for the class (whose file keeps the strong
+  copy). The other slots are only declared, as many as the vtables have: the
+  vptrs the D2 stores are placeholder vtables' addresses plus an offset,
+  which check.py compares, and an override of an interface slot gets an
+  entry of its own in the primary vtable just as a new function does, so the
+  layout comes out right without knowing which is which. The interface's
+  slots 2-5 take a parameter (unknown) so that the object's own `vf2`-`vf5`
+  don't override them.
+
+The destructor is each file's key function. The steps' callable and the
+error they report (`Unk_109fbe0_Callable`, `Unk_109fbe0_Error`) are in
+`src/unsorted/net_request/Unk_109fbe0.h`, shared with the three hand-written
+pairs that declared the same ones (`Unk_10a9a10` and `Unk_109da90` tell
+theirs other types). vtables.py and typegen.py leave the functions stepgen
+writes alone (its address comments, as for clonegen).
+
+All 148 functions written match in both games (23 files: 20 step bases with
+their 23 derived steps, 11 objects), on the first trial: check.py 62,027 ->
+62,175 matching, not matching 1,088 -> 1,088. `stepgen.py census` lists
+what's left, by why: 4 derived steps with a second base (26 U functions of
+their own), 3 objects whose type getter isn't the one-level one stepgen
+copies (24), 3 derived steps whose D2 destroys a member with an
+out-of-line destructor (13), and 2 classes another file has. The derived
+steps' `vf2` (a request each, 92 to 1,556 bytes) are hand work: with the
+classes declared here, a unit only writes the request (declare the step's
+classes as the generated file does, define `vf2`).
+
 ## What's left of the small functions
 
 After these batches (check.py: 25,626 matching), most of game code's
