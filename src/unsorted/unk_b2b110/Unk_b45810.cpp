@@ -7,17 +7,19 @@
 // Unk_b45be0, which hands a locked Unk_23cf990 an object. tools/vtables.py
 // gave some of its own slots (10, 11, 14, 34-43) to Unk_23cf3c0, whose vtable
 // comes first: they keep those names (src/unsorted/virtual/Unk_b327a0.cpp).
-// Slot 25 (0x7100b45810) isn't written yet: it calls slot 23 with a
-// std::function of a lambda that keeps its argument's address, whose call is
-// 0x7100b46330 (vtable 0x71023cf958, Unk_23cf948 in src/unsorted/clone):
-// both belong in one TU, as a real lambda.
+// Slot 25 (0x7100b45810) calls slot 23 with a std::function of a lambda
+// that keeps its argument's address, whose call is 0x7100b46330 (vtable
+// 0x71023cf948; its other slots are the Unk_23cf948 placeholders in
+// src/unsorted/clone and src/unsorted/virtual).
 // Placeholder names: rename once the classes are known.
+#include <algorithm>
 #include <functional>
 #include <vector>
 
 #include <types.h>
 
 #include "contents/common/cast.h"
+#include "gflib3/Unk_2399590.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_239bd80.h"
 #include "gflib3/Unk_Lock.h"
@@ -52,12 +54,44 @@ struct Unk_27d8528 {
     }
 };
 
-// What Unk_619060 and Unk_6191c0 take: an Unk_239ca40 object.
+// The type 0x71027d6980 of Unk_23982a8 (vtable 0x71023982b8), what slot 25's lambda looks
+// for.
+class Unk_23982a8 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
+};
+
+// What Unk_619060 and Unk_6191c0 take: an Unk_239ca40 object. Two lists of
+// objects (kept by their +0x48 interface) under a lock.
 struct Unk_619060_0 : public Unk_239a418 {
-    u8 _60[0x2c0];
+    u8 _60[0x80];
+    Unk_2399590_Lock field_e0;
+    u8 _f8[0x18];
+    std::vector<Unk_239a458*> field_110;
+    u8 _128[0x18];
+    std::vector<Unk_239a458*> field_140;
+    u8 _158[0x1c8];
     std::vector<void*> field_320;
 };
+PKMN_OFFSET_ASSERT(Unk_619060_0, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_619060_0, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_619060_0, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_619060_0, field_320, 0x320);
+
+// What slot 25 is given: a callable (the shape of Unk_2399590_Callable),
+// whose invoker (+0x0) is called with its storage (+0x20).
+struct Unk_23cf760_Callback {
+    void (*field_0)(const void* storage, Unk_23982a8* const& object);
+    void (*field_8)(void*);
+    u64 field_10;
+    u64 field_18;
+    alignas(16) u8 field_20[0x60];
+};
+PKMN_SIZE_ASSERT(Unk_23cf760_Callback, 0x80);
+PKMN_OFFSET_ASSERT(Unk_23cf760_Callback, field_20, 0x20);
 
 // vtable 0x71023cf9a0 (its functions are in src/unsorted/types/Unk_b32a60.cpp).
 class Unk_23cf990 : public Unk_239a418 {
@@ -101,9 +135,9 @@ public:
     // The handle of the Unk_239ca40 object slots 28-30 act on.
     virtual Unk_239a418_Ref<Unk_239a418_Handle> vf21();
     virtual void vf22();
-    virtual void vf23(const std::function<void(Unk_619060_0*)>& callback);
+    virtual void vf23(const std::function<bool(Unk_619060_0*)>& callback);
     virtual void vf24();
-    virtual void vf25();
+    virtual void vf25(const Unk_23cf760_Callback& callback);
     virtual Unk_239a418_Ref<Unk_239a418> vf26();
     virtual Unk_239a418_Ref<Unk_239a418> vf27();
     virtual void vf28(const Unk_239a418_Ref<Unk_239a418_Handle>& weak);
@@ -182,6 +216,31 @@ u32 Unk_23cf760::vf16() {
 // 0x7100b453d0
 u32 Unk_23cf760::vf17() {
     return 1;
+}
+
+// 0x7100b45810
+// Hands `callback` each Unk_23982a8 of the target's lists (+0x140, then
+// +0x110, unless the first changed), under its lock. The lambda's call is
+// 0x7100b46330 (it returns false).
+// NON_MATCHING (0x7100b46330): the original keeps each entry's +0x50
+// interface (entry + 8) and passes it less 0x50; here the two constant
+// offsets fold into entry - 0x48, so the entry stays live instead and the
+// registers shift.
+void Unk_23cf760::vf25(const Unk_23cf760_Callback& callback) {
+    vf23([&callback](Unk_619060_0* target) {
+        auto visit = [&callback](Unk_239a458* entry) {
+            Unk_239a498& object = static_cast<Unk_239a418&>(*entry);
+            if (Unk_61a530<Unk_23982a8>(&object))
+                callback.field_0(callback.field_20, &static_cast<Unk_23982a8&>(object));
+            return false;
+        };
+        target->field_e0.Lock();
+        if (std::find_if(target->field_140.begin(), target->field_140.end(), visit) ==
+            target->field_140.end())
+            std::find_if(target->field_110.begin(), target->field_110.end(), visit);
+        target->field_e0.Unlock();
+        return false;
+    });
 }
 
 // 0x7100b45880
