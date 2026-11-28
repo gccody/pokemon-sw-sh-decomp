@@ -19,12 +19,14 @@
 //   size         version 0: 0x2d0, version 1: 0x320
 //
 // Version 1's constructor (inlined into 0x7101574820, the DataStore client's
-// GetObject) is StepSequenceJob(2, Unk_15c5880_arg()) (0x71015cbfc0), then
-// m_callId = 0, field_b0/field_b8 = 0, field_c0 = true, field_c8..field_e8 and
-// m_listener/field_f8 = 0, m_context(nullptr) (0x7101633be0), the parameter's
-// and the info's default constructors (m_param.m_target.field_18 = 0xffff, the
-// strings empty), m_meta (its qBuffer by 0x71015cf190(&m_20, 0, 0)), the tail
-// fields 0 and field_2a = true.
+// GetObject; not written here) is StepSequenceJob(2, Unk_15c5880_arg())
+// (0x71015cbfc0), then m_callId = 0, field_b0/field_b8 = 0, field_c0 = true,
+// field_c8..field_e8 and m_listener/field_f8 = 0, m_context(nullptr)
+// (0x7101633be0), the parameter's and the info's default constructors (all 0,
+// m_param.field_20.field_18 = 0xffff, the String empty), m_meta (its qBuffer by
+// 0x71015cf190(&m_20, 0, 0): qBuffer's constructor, named as a free function),
+// the tail fields 0 and field_2a = true. 0x7101574820 then builds a parameter
+// on the stack the same way and calls vf13 (slot 13) with it.
 #include <stdlib.h>
 
 #include <nn/nex/InstanceTable.h>
