@@ -44,7 +44,9 @@ struct Unk_15c5880_arg {
     ~Unk_15c5880_arg() {}
 };
 
-// 0x71015bab00: a String's assignment.
+// 0x71015bab00: a String's assignment. It's String::operator=: the code that
+// calls it evaluates the right operand first, as C++17 does for `a = b` with
+// an overloaded operator=, so the callers here read the right one first too.
 void Unk_15bab00(nn::nex::String* self, const nn::nex::String& other);
 // 0x71015ba6a0: a copy of the string's characters, allocated (freed by
 // 0x71015ba780).
@@ -122,8 +124,9 @@ PKMN_SIZE_ASSERT(StepSequenceJob, 0xa0);
 
 // The DDL data classes: each _DDL_X holds a structure's fields and X derives
 // from it (lib/nex/ddl/Classes.cpp has their destructors; here they're inline,
-// as the jobs' destructors inline them). The String members are assigned
-// through 0x71015bab00, so the copy assignments that have one are written out.
+// as the jobs' destructors inline them). Their copy assignments are written
+// out: they copy one field at a time (an implicit one copies runs of scalar
+// fields with their padding), and the Strings through 0x71015bab00.
 
 // N2nn3nex22_DDL_DataStoreKeyValueE (lib/nex/DataStoreDDLDeclarations.cpp)
 class _DDL_DataStoreKeyValue : public RootObject {
@@ -166,7 +169,8 @@ public:
     ~_DDL_DataStoreReqGetInfoV1() override {}
     _DDL_DataStoreReqGetInfoV1& operator=(const _DDL_DataStoreReqGetInfoV1& other) {
         field_8 = other.field_8;
-        Unk_15bab00(&m_10, other.m_10);
+        const String& string = other.m_10;  // the right operand first (see above)
+        Unk_15bab00(&m_10, string);
         m_38 = other.m_38;
         field_50 = other.field_50;
         m_58 = other.m_58;
@@ -198,7 +202,8 @@ public:
     ~_DDL_DataStoreReqGetInfo() override {}
     _DDL_DataStoreReqGetInfo& operator=(const _DDL_DataStoreReqGetInfo& other) {
         field_8 = other.field_8;
-        Unk_15bab00(&m_10, other.m_10);
+        const String& string = other.m_10;  // the right operand first (see above)
+        Unk_15bab00(&m_10, string);
         m_38 = other.m_38;
         field_50 = other.field_50;
         m_58 = other.m_58;
@@ -257,6 +262,12 @@ public:
 class Unk_23a2850 : public nn::nex::RootObject {
 public:
     ~Unk_23a2850() override {}
+    Unk_23a2850& operator=(const Unk_23a2850& other) {
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        field_18 = other.field_18;
+        return *this;
+    }
 
     u8 field_8;
     u64 field_10;
@@ -269,6 +280,15 @@ PKMN_SIZE_ASSERT(Unk_23a2850, 0x20);
 class Unk_23a2830 : public nn::nex::RootObject {
 public:
     ~Unk_23a2830() override {}
+    Unk_23a2830& operator=(const Unk_23a2830& other) {
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        field_18 = other.field_18;
+        field_20 = other.field_20;
+        field_40 = other.field_40;
+        field_48 = other.field_48;
+        return *this;
+    }
 
     u8 field_8;
     u64 field_10;
