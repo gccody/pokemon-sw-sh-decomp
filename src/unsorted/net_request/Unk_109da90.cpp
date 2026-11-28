@@ -155,7 +155,7 @@ struct Unk_109da90_Optional {
 class Unk_109da90_Callable {
 public:
     virtual void vf0();
-    virtual void vf1(const Unk_109da90_Optional& error);
+    virtual void vf1(Unk_109da90_Optional error);
 };
 
 // The network system (gflib3), as its getter at 0x71006a4480 takes it, and
@@ -176,18 +176,27 @@ struct Unk_6aae80_Arg {
 // 0x71023a2bb0): the list it carries is freed by its destructor.
 class Unk_23a2ba0 {
 public:
+    // The values are set in the body: they're stored after the list.
+    Unk_23a2ba0() : field_8(0) {
+        field_c = 0;
+        field_10 = 0;
+    }
     virtual ~Unk_23a2ba0();
 
-    u8 field_8 = 0;
-    u32 field_c = 0;
-    u32 field_10 = 0;
+    u8 field_8;
+    u32 field_c;
+    u32 field_10;
     nn::nex::qVector<u64> field_18;
 };
 
 // The request the connection is handed (vtable 0x71023a2b90).
 class Unk_23a2b80 : public Unk_23a2ba0 {
 public:
-    Unk_23a2b80() { field_18 = {}; }
+    // Takes the list it carries (none, by default): the copy goes through
+    // the vector's assign, out of line.
+    explicit Unk_23a2b80(const nn::nex::qVector<u64>& values = nn::nex::qVector<u64>()) {
+        field_18 = values;
+    }
     ~Unk_23a2b80() override;
 };
 static_assert(sizeof(Unk_23a2b80) == 0x30, "Unk_23a2b80");
@@ -333,8 +342,7 @@ bool Unk_240fe28::vf2() {
             if (field_41) {
                 target->vf0();
             } else {
-                Unk_109da90_Optional error;
-                target->vf1(error);
+                target->vf1(Unk_109da90_Optional());
             }
             done = true;
             break;
