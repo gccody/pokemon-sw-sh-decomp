@@ -102,7 +102,7 @@ public:
 PKMN_OFFSET_ASSERT(Unk_24430f0, field_10, 0x10);
 PKMN_SIZE_ASSERT(Unk_24430f0, 0x18);
 
-// A texture view and a color target view: their constructors and
+// A texture view and a viewport scissor state: their constructors and
 // destructors are other TUs' (lib/nx_middleware/leaf/Unk_1787320.cpp).
 struct Unk_1790df0;
 struct Unk_1790130;
@@ -110,6 +110,9 @@ void Unk_1790df0_set(Unk_1790df0* self);
 void Unk_1790e10_update(u64 self);
 void Unk_1790130_set(Unk_1790130* self);
 void Unk_1790150_update(u64 self);
+
+// What RenderTargetTextureInfo is set up from (lib/nx_middleware/gfx/Unk_17b8a10.cpp).
+struct Unk_17b8a10_Info;
 
 struct Unk_17b8310_TextureView {
     Unk_17b8310_TextureView() { Unk_1790df0_set(reinterpret_cast<Unk_1790df0*>(this)); }
@@ -119,32 +122,35 @@ struct Unk_17b8310_TextureView {
 };
 PKMN_SIZE_ASSERT(Unk_17b8310_TextureView, 0x48);
 
-struct Unk_17b8310_ColorTargetView {
-    Unk_17b8310_ColorTargetView() { Unk_1790130_set(reinterpret_cast<Unk_1790130*>(this)); }
-    ~Unk_17b8310_ColorTargetView() { Unk_1790150_update(reinterpret_cast<u64>(this)); }
+struct Unk_17b8310_ViewportScissorState {
+    Unk_17b8310_ViewportScissorState() { Unk_1790130_set(reinterpret_cast<Unk_1790130*>(this)); }
+    ~Unk_17b8310_ViewportScissorState() { Unk_1790150_update(reinterpret_cast<u64>(this)); }
 
     u64 field_0[9];
 };
-PKMN_SIZE_ASSERT(Unk_17b8310_ColorTargetView, 0x48);
+PKMN_SIZE_ASSERT(Unk_17b8310_ViewportScissorState, 0x48);
 
 namespace nn {
 namespace ui2d {
 class RenderTargetTextureInfo : public Unk_24430f0 {
 public:
     RenderTargetTextureInfo()
-        : field_18(0), field_20(0), field_28(0), field_30(0), field_38(0), field_d0(0), field_d4(-1) {}
+        : field_18(0), field_20(0), field_28(nullptr), field_30(0), field_38(0), field_d0(0), field_d4(-1) {}
 
     void vf0() override;
     ~RenderTargetTextureInfo() override;
     void vf3(const Unk_1791080_Device* device) override;
+    void Unk_17b8a10(const Unk_1791080_Device* device, u64 arg, const Unk_17b8a10_Info* info,
+                     s32 arg2);
 
     u64 field_18;
     u64 field_20;
-    u64 field_28;
+    // Its first word is the texture's descriptor slot.
+    Unk_17b8310_Slot* field_28;
     u64 field_30;
     u64 field_38;
     Unk_17b8310_TextureView field_40;
-    Unk_17b8310_ColorTargetView field_88;
+    Unk_17b8310_ViewportScissorState field_88;
     u32 field_d0;
     s32 field_d4;
 };
