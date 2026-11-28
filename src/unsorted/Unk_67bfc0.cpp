@@ -13,9 +13,9 @@ u32 Unk_67bfc0(void* string) {
     u32 length = 0;
     do {
         if (*p == kTag) {
-            u32 size = p[1] + 2;
-            p += size;
-            length += size;
+            const u16* end = p + (p[1] + 2);
+            length += end - p;
+            p = end;
         } else if (*p == 0) {
             break;
         } else {
