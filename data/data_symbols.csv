@@ -178,6 +178,13 @@ Sword,Shield,Size,Name
 0x7101f26328,0x7101f26328,,Unk_1f26328
 0x7101f26488,0x7101f26488,,Unk_1f26488
 0x7101f26528,0x7101f26528,,Unk_1f26528
+0x7101f26b70,0x7101f26b70,,Unk_1f26b70
+0x7101f26b78,0x7101f26b78,,Unk_1f26b78
+0x7101f26b84,0x7101f26b84,,Unk_1f26b84
+0x7101f26b90,0x7101f26b90,,Unk_1f26b90
+0x7101f26ba8,0x7101f26ba8,,Unk_1f26ba8
+0x7101f26d28,0x7101f26d28,,Unk_1f26d28
+0x7101f26e68,0x7101f26e68,,Unk_1f26e68
 0x7101f29a74,0x7101f29a74,4,_ZZN12net_contents6battle4live16protocol_buffers47protobuf_AssignDesc_live_5fstart_5fsync_2eprotoEvE22LiveStartSync_offsets_@live_start_sync.pb
 0x7101f29b60,0x7101f29b60,4,_ZZN12net_contents6battle4live16protocol_buffers40protobuf_AssignDesc_live_5fempty_2eprotoEvE18LiveEmpty_offsets_@live_empty.pb
 0x7101f29b64,0x7101f29b64,4,_ZZN12net_contents6battle4live16protocol_buffers45protobuf_AssignDesc_live_5fregulation_2eprotoEvE23LiveRegulation_offsets_@live_regulation.pb
@@ -3048,6 +3055,7 @@ Sword,Shield,Size,Name
 0x71023f8a08,0x71023f8a08,,_ZTV11Unk_23f8a08
 0x71023f8a38,0x71023f8a38,,_ZTV11Unk_23f8a38
 0x71023f8b08,0x71023f8b08,,_ZTV11Unk_23f8b08
+0x71023f8c20,0x71023f8c20,,_ZTV11Unk_23f8c20
 0x71023f8d10,0x71023f8d10,,_ZTV11Unk_23f8d10
 0x71023f8de0,0x71023f8de0,,_ZTV11Unk_23f8de0
 0x71023f8e20,0x71023f8e20,,_ZTV11Unk_23f8e20
@@ -7361,6 +7369,8 @@ Sword,Shield,Size,Name
 0x71027e0d08,0x71027e0d08,,Unk_27e0d08
 0x71027e0d10,0x71027e0d10,,_ZZN11Unk_23f888011Unk_GetTypeEvE4type
 0x71027e0d18,0x71027e0d18,,_ZGVZN11Unk_23f888011Unk_GetTypeEvE4type
+0x71027e0d20,0x71027e0d20,,_ZZN11Unk_23f8c2011Unk_GetTypeEvE4type
+0x71027e0d28,0x71027e0d28,,_ZGVZN11Unk_23f8c2011Unk_GetTypeEvE4type
 0x71027e0d30,0x71027e0d30,,_ZZN11Unk_23f8a3811Unk_GetTypeEvE4type
 0x71027e0d38,0x71027e0d38,,_ZGVZN11Unk_23f8a3811Unk_GetTypeEvE4type
 0x71027e0d40,0x71027e0d40,,_ZZN11Unk_23f8b0811Unk_GetTypeEvE4type
