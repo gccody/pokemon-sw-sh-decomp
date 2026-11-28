@@ -17,7 +17,7 @@ struct Unk_e719a0 {
 PKMN_OFFSET_ASSERT(Unk_e719a0, field_1c, 0x1c);
 PKMN_OFFSET_ASSERT(Unk_e719a0, field_20, 0x20);
 
-void Unk_e725a0(u64, u32);
+void Unk_e725a0(u64, bool);
 
 // 0x7100e719a0
 void Unk_e719a0_call(Unk_e719a0* self) {
@@ -34,7 +34,7 @@ struct Unk_e719c0 {
 PKMN_OFFSET_ASSERT(Unk_e719c0, field_1c, 0x1c);
 PKMN_OFFSET_ASSERT(Unk_e719c0, field_20, 0x20);
 
-void Unk_e725a0(u64, u32);
+void Unk_e725a0(u64, bool);
 
 // 0x7100e719c0
 void Unk_e719c0_call(Unk_e719c0* self) {
