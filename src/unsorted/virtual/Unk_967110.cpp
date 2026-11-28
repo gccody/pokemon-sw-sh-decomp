@@ -775,27 +775,6 @@ u8 Unk_23982a8::vf10() {
     return field_74;
 }
 
-class Unk_2399bf0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-};
-
-// 0x71009788d0
-void Unk_2399bf0::vf11() {}
-
 class Unk_2398328 {
 public:
     virtual void vf0();
