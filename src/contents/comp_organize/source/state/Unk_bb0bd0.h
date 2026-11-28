@@ -137,12 +137,11 @@ public:
     }
 
     T* erase(T* first, T* last) {
-        T* p = m_data + (first - m_data);
         if (first != last) {
-            T* e = Move(p + (last - first), end(), p);
-            m_size -= end() - e;
+            Move(last, end(), first);
+            m_size -= last - first;
         }
-        return p;
+        return first;
     }
 
     Unk_bb0bd0_Allocator<T> m_allocator;
