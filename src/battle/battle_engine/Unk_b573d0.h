@@ -14,12 +14,21 @@
 
 // A resource's file name, as vf5 returns it: its hash (64-bit FNV-1a), the
 // string, its length and a reference (added when the name is copied).
-// Unk_e3b230_Name is the same layout, for the statics.
+// Unk_e3b230_Name is the same layout, for the statics. The copy is written
+// out: a defaulted one copies the first three fields as one block (clang's
+// memcpy of trivially copyable members), where the original copies them one
+// at a time, each loaded and then stored.
 struct Unk_b573d0_Name {
+    Unk_b573d0_Name(const Unk_b573d0_Name& other)
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18) {}
+
     u64 field_0;
     const char* field_8;
     u64 field_10;
-    Unk_239a418_Ref<Unk_239a418> field_18;
+    Unk_239a418_Ref2<Unk_239a418> field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_b573d0_Name, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_b573d0_Name, field_10, 0x10);
