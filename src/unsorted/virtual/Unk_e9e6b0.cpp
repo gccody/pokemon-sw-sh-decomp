@@ -76,39 +76,6 @@ void Unk_23f5258::vf8() {
     Unk_ea01d0(this, field_2a0);
 }
 
-class Unk_23d99a8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual u32 vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual u32 vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-};
-
-// 0x7100ea0970
-u32 Unk_23d99a8::vf7() {
-    return 1;
-}
-
-// 0x7100ea09a0
-u32 Unk_23d99a8::vf11() {
-    return 1;
-}
-
 class Unk_23aa1b8 {
 public:
     virtual void vf0();
