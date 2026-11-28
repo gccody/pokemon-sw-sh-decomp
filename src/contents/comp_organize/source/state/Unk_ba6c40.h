@@ -11,28 +11,47 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23f4660.h"
 
+// What a callable runs: an invoker (+0x0) run on the storage, a manager
+// (+0x8) that disposes of it and a copier (+0x10) that copies it into
+// another's. Assigning a callable copies them as one.
+struct Unk_23d3008_Ops {
+    void (*field_0)(void*);
+    void (*field_8)(void*);
+    void (*field_10)(const void* from, void* to);
+    u64 field_18;
+};
+static_assert(sizeof(Unk_23d3008_Ops) == 0x20, "Unk_23d3008_Ops");
+
 // A callable, 0x80 bytes (the shape of Unk_242be70_Callable,
-// src/unsorted/Unk_12adc20.h): an invoker (+0x0) run on the storage (+0x20),
-// and when it holds one, a manager (+0x8) that disposes of the storage.
-// Resetting it zeroes the four words first.
+// src/unsorted/Unk_12adc20.h): its functions (+0x0) and the storage (+0x20)
+// they run on. When it holds one, resetting it zeroes the four words, then
+// has the manager dispose of the storage. Assigning one (Unk_23d3240's
+// setters, Unk_ba7ac0.cpp) resets it, then has the other's copier copy the
+// storage and takes its functions.
 class Unk_23d3008_Callable {
 public:
     ~Unk_23d3008_Callable() { Reset(); }
 
+    Unk_23d3008_Callable& operator=(const Unk_23d3008_Callable& other) {
+        Reset();
+        if (other.field_0.field_10 != nullptr) {
+            other.field_0.field_10(other.field_20, field_20);
+            field_0 = other.field_0;
+        }
+        return *this;
+    }
+
     void Reset() {
-        if (void (*manager)(void*) = field_8) {
-            field_18 = 0;
-            field_10 = 0;
-            field_8 = nullptr;
-            field_0 = nullptr;
+        if (void (*manager)(void*) = field_0.field_8) {
+            field_0.field_18 = 0;
+            field_0.field_10 = nullptr;
+            field_0.field_8 = nullptr;
+            field_0.field_0 = nullptr;
             manager(field_20);
         }
     }
 
-    void (*field_0)(void*);
-    void (*field_8)(void*);
-    u64 field_10;
-    u64 field_18;
+    Unk_23d3008_Ops field_0;
     alignas(16) u8 field_20[0x60];
 };
 static_assert(sizeof(Unk_23d3008_Callable) == 0x80, "Unk_23d3008_Callable");
