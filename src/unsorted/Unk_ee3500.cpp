@@ -4,28 +4,12 @@
 // with their setters and resets, and the per-slot colour tables of an object
 // whose entries are looked up by name. Placeholder names: rename once the
 // classes are known.
-#include <arm_neon.h>
+#include "unsorted/Unk_ee3500.h"
 
 #include <algorithm>
 #include <vector>
 
-#include <types.h>
-
-#include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_d0c0.h"
-
-// Four floats, copied as a whole.
-struct Unk_ee3500_Color {
-    float32x4_t value;
-};
-static_assert(sizeof(Unk_ee3500_Color) == 0x10, "Unk_ee3500_Color");
-
-extern Unk_239a418_Ref<Unk_239a418_Handle> Unk_27e0c60;
-extern Unk_ee3500_Color Unk_27e0c70;
-extern Unk_ee3500_Color Unk_27e0c80;
-extern Unk_ee3500_Color Unk_27e0c90;
-// The colour the two others are reset to (all ones).
-extern const Unk_ee3500_Color Unk_ee3500_One;
 
 // An entry of the object at +0x218's table: the names its colours go by.
 struct Unk_ee3500_Entry {
@@ -120,7 +104,7 @@ void Unk_ee3c20(void* color) {
 
 // 0x7100ee3c40
 void Unk_ee3c40() {
-    Unk_27e0c80 = Unk_ee3500_One;
+    Unk_27e0c80 = Unk_1f07b40;
 }
 
 // 0x7100ee3c60
@@ -130,7 +114,7 @@ void Unk_ee3c60(void* color) {
 
 // 0x7100ee3c80
 void Unk_ee3c80() {
-    Unk_27e0c90 = Unk_ee3500_One;
+    Unk_27e0c90 = Unk_1f07b40;
 }
 
 // The object Unk_24ba5a8 holds at +0x88: counted as gflib3's Unk_239a4c0
