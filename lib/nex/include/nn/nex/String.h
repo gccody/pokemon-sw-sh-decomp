@@ -3,6 +3,16 @@
 
 namespace nn {
 namespace nex {
+class String;
+}  // namespace nex
+}  // namespace nn
+
+// 0x71015bc1e0: copies at most `length` characters of `str` (all of it for
+// -1) into the string, growing its buffer when needed.
+void Unk_15bc1e0(nn::nex::String* self, const char* str, size_t length);
+
+namespace nn {
+namespace nex {
 
 // N2nn3nex6StringE: a string with a 16-byte inline buffer. Its vtable (and
 // its inline destructors) are the copies of gflnet3, which comes first in
@@ -10,8 +20,23 @@ namespace nex {
 class String : public RootObject {
 public:
     String() : m_ptr(m_buf), m_capacity(sizeof(m_buf)) { m_buf[0] = '\0'; }
+    // The copies libc++'s vector<String> makes (0x7101598d30) inline it.
+    String(const String& other) : String() { Unk_15bc1e0(this, other.m_ptr, static_cast<size_t>(-1)); }
+    // noexcept: libc++'s vector<String> moves its elements when it grows
+    // (0x7101598d30 swaps them), which it only does with a move that doesn't throw.
+    String(String&& other) noexcept : String() {
+        if (this != &other) {
+            Unk_15ac280(other);
+        }
+    }
     virtual ~String() { Unk_15bc310(); }
 
+    // 0x71015bab00: its callers evaluate the right operand first (C++17's order
+    // for an overloaded `a = b`).
+    String& operator=(const String& other);
+
+    // 0x71015ac280: swaps the two strings (each keeps its own inline buffer).
+    void Unk_15ac280(String& other);
     // 0x71015bc310: frees a heap buffer (one that isn't m_buf).
     void Unk_15bc310();
 

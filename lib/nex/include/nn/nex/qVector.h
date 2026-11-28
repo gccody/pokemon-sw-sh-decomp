@@ -39,7 +39,10 @@ public:
 // nn::nex::qVector<T> (RTTI: SharedPtr<qVector<SocketDriver::PollInfo>> ...): a
 // std::vector with NEX's allocator.
 template <class T>
-class qVector : public std::vector<T, MemAllocator<T>> {};
+class qVector : public std::vector<T, MemAllocator<T>> {
+public:
+    using std::vector<T, MemAllocator<T>>::vector;
+};
 
 }  // namespace nex
 }  // namespace nn

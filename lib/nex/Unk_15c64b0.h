@@ -5,15 +5,13 @@
 // N2nn3nex19EncryptionAlgorithmE, N2nn3nex13RC4EncryptionE) and the Key they
 // take (N2nn3nex3KeyE), as lib/nex/Unk_15c64b0.cpp and Unk_15c6c50.cpp use them.
 //
-// The algorithms' constructors and destructors inline RefCountedObject's and
-// Key's (the vtable stores, the reference count's release store), which
-// <nn/nex/RefCountedObject.h> and lib/nex/Unk_1630ba0.h declare out of line:
-// this header declares the two with inline ones instead, and doesn't include
-// those.
-#include <atomic>
+// The algorithms' constructors and destructors inline Key's (the vtable
+// stores), which lib/nex/Unk_1630ba0.h declares out of line: this header
+// declares it with inline ones instead, and doesn't include that one.
 #include <cstring>
 
 #include <nn/nex/ByteStream.h>
+#include <nn/nex/RefCountedObject.h>
 #include <nn/nex/qVector.h>
 
 // The SDK's MD5 (imports of `main`).
@@ -113,37 +111,12 @@ PKMN_OFFSET_ASSERT(Unk_15c6560_Digest, m_size, 0x10);
 namespace nn {
 namespace nex {
 
-// N2nn3nex16RefCountedObjectE (see the top of the file). Its RTTI's base is
-// N2nn3nex10RootObjectE, but RootObject's destructor is trivial here: with
-// <nn/nex/RootObject.h>'s inline virtual one, clang replaces this inline
-// destructor with RootObject's (an alias), and the derived classes'
-// destructors lose its vtable store, which the original's keep (Key's
-// 0x71015ce560, EncryptionAlgorithm's 0x71015c6b50). Its operator new and
-// delete are RootObject's.
-class RefCountedObject {
-public:
-    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
-    static void operator delete(void* p) { Unk_15b6e10(p); }
-
-    RefCountedObject() {
-        m_count = 1;
-        m_deleting = false;
-    }
-    virtual ~RefCountedObject() {}
-
-    // (an anonymous union: the empty destructor still stores the vtable)
-    union {
-        std::atomic<s32> m_count;
-    };
-    bool m_deleting;
-};
-PKMN_OFFSET_ASSERT(RefCountedObject, m_deleting, 0xc);
-PKMN_SIZE_ASSERT(RefCountedObject, 0x10);
-
 // N2nn3nex3KeyE
 class Key : public RefCountedObject {
 public:
     Key() {}
+    // 0x71015ce160: a key of `size` bytes at `data`.
+    Key(const u8* data, size_t size);
     ~Key() override {}
     Key& operator=(const Key& other) {
         m_data = other.m_data;
@@ -172,7 +145,7 @@ public:
     virtual u32 vf5(const void* data, size_t size);
     // a 32-bit checksum of `count` blocks
     virtual u32 vf6(const void* const* data, const size_t* sizes, size_t count) = 0;
-    virtual u32 vf7() = 0;
+    virtual u8 vf7() = 0;
 
     u64 field_8;
     u8 field_10;
@@ -191,7 +164,7 @@ public:
              Unk_15c6560_Digest* out) override;
     u32 vf4() override;
     u32 vf6(const void* const* data, const size_t* sizes, size_t count) override;
-    u32 vf7() override;
+    u8 vf7() override;
 };
 PKMN_SIZE_ASSERT(MD5Checksum, 0x18);
 
@@ -224,7 +197,7 @@ public:
              Unk_15c6560_Digest* out) override;
     u32 vf4() override;
     u32 vf6(const void* const* data, const size_t* sizes, size_t count) override;
-    u32 vf7() override;
+    u8 vf7() override;
 };
 PKMN_SIZE_ASSERT(MD5ChecksumWithKey, 0x50);
 

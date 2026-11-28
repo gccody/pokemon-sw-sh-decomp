@@ -37,7 +37,10 @@ the `pkmn_library_settings(lib/nex ...)` entry of `CMakeLists.txt`.
   the DDL declarations above). Its slot 2, which allocates the instances,
   isn't written.
 - `core/RefCountedObject.cpp` (`include/nn/nex/RefCountedObject.h`):
-  `RefCountedObject`, `qBuffer` and `Key`.
+  `qBuffer` and `Key`. `RefCountedObject`'s constructor and destructor are
+  inline (the header says why it doesn't derive from `RootObject`), and so
+  are `Buffer`'s constructors (`ByteStream.h`) and `String`'s copy and move
+  constructors (`String.h`).
 - `socket/InetAddress.cpp`: `InetAddress`'s constructor and reset, the
   evidence for `-fno-builtin` (`docs/compiler.md`).
 - `ddl/Streams.h`, `ddl/Streams.cpp`: the DDL stream functions, written by

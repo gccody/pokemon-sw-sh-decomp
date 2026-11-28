@@ -17,6 +17,11 @@ namespace nex {
 // N2nn3nex15CriticalSectionE (vf<slot>: placeholder names of its virtual functions).
 class CriticalSection : public RootObject {
 public:
+    // 0x71015b7960
+    CriticalSection(const CriticalSection& other);
+    // 0x71015b79f0: copies nothing (the copy keeps its own mutex): the implicit
+    // copy assignments of the classes with one call it.
+    CriticalSection& operator=(const CriticalSection& other);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();

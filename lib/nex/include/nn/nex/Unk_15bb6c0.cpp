@@ -1,7 +1,7 @@
 // Scope: common
 // NEX 4.6.8: the end of OnlineCore's Platform/Core/Result.cpp (the result
 // constructors, which name it in __FILE__) and the functions linked before
-// it: a String assignment, a byte ring buffer, a random generator's seeding
+// it: String's assignments, a byte ring buffer, a random generator's seeding
 // and rapidjson 1.1 object lookups. Everything the executable doesn't name
 // keeps a placeholder.
 #include <string.h>
@@ -9,9 +9,13 @@
 #include <nn/nex/Call.h>
 #include <nn/nex/String.h>
 
-// 0x71015bc1e0: copies at most `length` characters of `str` (all of it for
-// -1) into the string, growing its buffer when needed.
-void Unk_15bc1e0(nn::nex::String* self, const char* str, size_t length);
+// 0x71015bab00
+nn::nex::String& nn::nex::String::operator=(const String& other) {
+    if (this != &other) {
+        Unk_15bc1e0(this, other.m_ptr, static_cast<size_t>(-1));
+    }
+    return *this;
+}
 
 // 0x71015bb6c0
 nn::nex::String* Unk_15bb6c0(nn::nex::String* self, const char* str) {

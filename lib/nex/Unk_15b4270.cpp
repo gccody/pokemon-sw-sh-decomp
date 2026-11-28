@@ -44,7 +44,6 @@ nn::nex::ClientProtocol* Unk_15b4320(nn::nex::ClientProtocol* self) {
 // name is a String member.
 class Unk_244e6e8 : public Unk_244e598 {
 public:
-    u8 _98[0x8];
     nn::nex::String field_a0;
 };
 PKMN_OFFSET_ASSERT(Unk_244e6e8, field_a0, 0xa0);

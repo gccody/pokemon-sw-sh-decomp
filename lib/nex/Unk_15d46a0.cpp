@@ -6,32 +6,14 @@
 // (N2nn3nex19CallContextRegisterE, N2nn3nex20SystemComponentGroupE): whether
 // the object is of the class named, by the names of its class and bases. The
 // members without a name in the executable are placeholders.
-#include <atomic>
 #include <cstring>
+
+#include <nn/nex/RefCountedObject.h>
 
 #include "Unk_15d4120.h"
 
 namespace nn {
 namespace nex {
-
-// N2nn3nex16RefCountedObjectE, with the inline destructor Job's inlines
-// (<nn/nex/RefCountedObject.h> declares it out of line; lib/nex/Unk_15c64b0.h
-// explains why it doesn't derive from RootObject here). Its operator new and
-// delete are RootObject's.
-class RefCountedObject {
-public:
-    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
-    static void operator delete(void* p) { Unk_15b6e10(p); }
-
-    virtual ~RefCountedObject() {}
-
-    // (an anonymous union: the empty destructor still stores the vtable)
-    union {
-        std::atomic<s32> m_count;
-    };
-    bool m_deleting;
-};
-PKMN_SIZE_ASSERT(RefCountedObject, 0x10);
 
 // N2nn3nex3JobE: only its slots (lib/nex/Unk_15d48b0.h has its members).
 class Job : public RefCountedObject {
