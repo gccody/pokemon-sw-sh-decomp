@@ -2562,7 +2562,7 @@ const u8* Unk_88cd70_update(Unk_88cd70* self) {
     return Unk_23b6860;
 }
 
-void Unk_88cec0(void*, u32);
+void Unk_88cec0(void*, u8);
 
 // 0x710088cde0
 void Unk_88cde0_call(void* self, u32 value) {
