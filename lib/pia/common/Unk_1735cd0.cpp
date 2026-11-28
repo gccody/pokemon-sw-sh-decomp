@@ -27,7 +27,8 @@ u8 Unk_1735cd0(const Unk_1734ed0* self, u32* values) {
             }
         }
         if (!found) {
-            values[count++] = value;
+            values[count] = value;
+            count++;
         }
     }
     return count;
