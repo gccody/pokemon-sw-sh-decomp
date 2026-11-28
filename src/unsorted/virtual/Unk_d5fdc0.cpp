@@ -5,7 +5,7 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_13f67a0(void* self);
+void Unk_13f67a0();
 
 class Unk_23ec6d0 {
 public:
@@ -62,7 +62,7 @@ public:
 
 // 0x7100d5fdc0
 void Unk_23ec6d0::vf6() {
-    Unk_13f67a0(this);
+    Unk_13f67a0();
 }
 
 class Unk_23ec870 {
@@ -77,7 +77,7 @@ public:
 
 // 0x7100d5fdf0
 void Unk_23ec870::vf5() {
-    Unk_13f67a0(this);
+    Unk_13f67a0();
 }
 
 class Unk_23ec8b0 {
@@ -89,5 +89,5 @@ public:
 
 // 0x7100d5fe00
 void Unk_23ec8b0::vf0() {
-    Unk_13f67a0(this);
+    Unk_13f67a0();
 }
