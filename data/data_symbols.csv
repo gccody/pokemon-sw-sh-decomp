@@ -2285,6 +2285,7 @@ Sword,Shield,Size,Name
 0x71023b6e10,0x71023b6e10,,Unk_23b6e10
 0x71023b6e30,0x71023b6e30,,Unk_23b6e30
 0x71023b6e50,0x71023b6e50,,Unk_23b6e50
+0x71023b7e20,0x71023b7e20,,Unk_23b7e20
 0x71023b8650,0x71023b8650,216,_ZTVN3btl3net16protocol_buffers10RaidActionE
 0x71023b8728,0x71023b8728,216,_ZTVN3btl3net16protocol_buffers12EmptyCommandE
 0x71023b8800,0x71023b8800,216,_ZTVN3btl3net16protocol_buffers13BattleCommandE
