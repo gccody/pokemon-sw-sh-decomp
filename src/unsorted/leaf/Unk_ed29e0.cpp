@@ -258,10 +258,10 @@ struct Unk_ed3650 {
 };
 PKMN_OFFSET_ASSERT(Unk_ed3650, field_148, 0x148);
 
-void Unk_ed3660(void*, void*, u64);
+void Unk_ed3660(void*, void*, u32);
 
 // 0x7100ed3650
-void Unk_ed3650_call(const Unk_ed3650* self, void* value, u64 arg2) {
+void Unk_ed3650_call(const Unk_ed3650* self, void* value, u32 arg2) {
     Unk_ed3660(self->field_148, value, arg2);
 }
 

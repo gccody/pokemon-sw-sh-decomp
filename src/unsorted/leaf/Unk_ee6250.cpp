@@ -24,7 +24,7 @@ struct Unk_ee7580 {
 };
 PKMN_OFFSET_ASSERT(Unk_ee7580, field_58, 0x58);
 
-void Unk_ee7590(void*, void*, u64, void*, u64);
+void Unk_ee7590(void*, void*, u32, void*, u32);
 
 // 0x7100ee7580
 void Unk_ee7580_call(const Unk_ee7580* self, void* value, u64 arg2, void* arg3, u64 arg4) {
