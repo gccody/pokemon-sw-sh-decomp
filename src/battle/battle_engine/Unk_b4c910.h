@@ -119,7 +119,7 @@ PKMN_OFFSET_ASSERT(Unk_23cff68, m_entries, 0x8);
 PKMN_SIZE_ASSERT(Unk_23cff68, 0x388);
 
 // The inner classes of Unk_23d0618 and Unk_23d0680 (20 and 16 records).
-// Their destructors are out of line: the outer D2s call them.
+// The outer D2s call their destructors, which aren't inlined there.
 class Unk_23d0650;
 // 0x71027d86b8: the inner object, while it lives.
 extern Unk_23d0650* Unk_27d86b8;
@@ -152,8 +152,12 @@ class Unk_23d06b8 : public Unk_236d228 {
 public:
     // 0x7100b55370 (Unk_b54ea0.cpp)
     Unk_23d06b8();
-    // 0x7100b55890
-    ~Unk_23d06b8();
+    // 0x7100b55890 (emitted in Unk_b54ea0.cpp, for the outer D2)
+    ~Unk_23d06b8() {
+        Unk_27d86c0 = nullptr;
+        for (Unk_7be720_Entry& record : m_entries)
+            Unk_7be720_Release(record);
+    }
     u32 vf0() override;
     void* vf1(u64 index) override;
     void* vf2(u64 index) override;
