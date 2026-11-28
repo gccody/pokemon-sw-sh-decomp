@@ -1,10 +1,47 @@
 // Scope: common
-// NEX 4.6.8: OnlineCore's Buffer (its checksum and hexadecimal form) and
-// ByteStream (its constructors and destructors and its raw reads and writes).
-#include "Unk_15c84a0.h"
+// NEX 4.6.8: OnlineCore's Buffer (its default capacity, its initialisation and
+// destructor, its checksum and hexadecimal form) and ByteStream (its
+// constructors and destructors and its raw reads and writes).
+#include <nn/nex/ByteStream.h>
+#include <nn/nex/String.h>
+
+// 0x71015c3ee0: writes `size` bytes at `data` into the buffer at `pos` (-1:
+// its end).
+bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
+// 0x71015b9390: frees a block of NEX's allocator.
+void Unk_15b9390(u64 p);
+// 0x71015bca80: makes room for `size` characters in the string.
+void Unk_15bca80(nn::nex::String* self, size_t size);
+// 0x71015bd5f0: writes `size` bytes as hexadecimal digits to `out`, and
+// returns how many characters it wrote.
+u32 Unk_15bd5f0(const u8* data, char* out, size_t size);
+
+// A Buffer's default capacity.
+extern u64 Unk_244f8e0 __attribute__((visibility("hidden")));
+
+// 0x71015c7dc0
+u64 Unk_15c7dc0_get() {
+    return Unk_244f8e0;
+}
 
 namespace nn {
 namespace nex {
+
+// 0x71015c7dd0
+void Buffer::Unk_15c7dd0(size_t capacity, u8 flags) {
+    m_size = 0;
+    m_capacity = capacity;
+    m_offset = 0;
+    field_30 = flags;
+    m_data = Unk_15c7e10(m_capacity);
+    field_31 = 0;
+    field_32 = 0;
+}
+
+// 0x71015c8140
+Buffer::~Buffer() {
+    Unk_15b9390(reinterpret_cast<u64>(m_data));
+}
 
 // The checksum of `size` bytes: the sum of the bytes of the sum of the 32-bit
 // words, then of the bytes after the last word, from `seed` (an inline helper;
@@ -114,7 +151,9 @@ using nn::nex::ByteStream;
 
 // 0x71015c8ad0
 bool Unk_15c8ad0(void* stream, u64 data, u64 size) {
-    return static_cast<ByteStream*>(stream)->Write(reinterpret_cast<const void*>(data), size);
+    Unk_15c3ee0(reinterpret_cast<u64>(static_cast<ByteStream*>(stream)->m_buffer),
+                reinterpret_cast<void*>(data), size, ~0ull);
+    return true;
 }
 
 // 0x71015c8ba0: writes a 64-bit value, little-endian.

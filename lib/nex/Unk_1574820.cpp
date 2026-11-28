@@ -13,21 +13,6 @@ bool Unk_15c5370(nn::nex::ProtocolCallContext* ctx);
 // 0x71015c5460: starts a job on the core.
 void Unk_15c5460(Unk_Core* core, nn::nex::Job* job, bool arg);
 
-// The reference count a RefCountedObject keeps in its first member
-// (lib/nex/include/nn/nex/RefCountedObject.h leaves them unknown).
-struct Unk_RefCount {
-    std::atomic<s32> m_count;
-    bool m_deleting;
-};
-
-inline void Unk_Release(nn::nex::RefCountedObject* object) {
-    Unk_RefCount* count = reinterpret_cast<Unk_RefCount*>(object->_8);
-    if (nn::nex::Decrement(count->m_count) == 0 && !count->m_deleting) {
-        count->m_deleting = true;
-        delete object;
-    }
-}
-
 // The result's safe bool (as lib/nex/include/nn/nex/Unk_15bbcf0.cpp has it).
 struct Unk_15bbd30_Bool {
     void Unk_6a5220() const;
@@ -85,7 +70,7 @@ bool Unk_1574820(Unk_244ade8* self, nn::nex::ProtocolCallContext* ctx, void* arg
         }
         Unk_15c5460(core, job, false);
     } else {
-        Unk_Release(job);
+        job->Release();
         Unk_15c9360(ctx, result);
     }
     return true;
