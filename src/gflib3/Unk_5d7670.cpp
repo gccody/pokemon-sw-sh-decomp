@@ -1,7 +1,8 @@
 // Scope: common
 //
 // A gflib3 node that runs a callable (Unk_2399928, vtable 0x7102399938), on
-// the abstract node Unk_2399708 (vtable 0x7102399718), and two functions
+// the abstract node Unk_2399708 (vtable 0x7102399718, gflib3/Unk_2399708.h:
+// vf7 is its key function, defined here), and two functions
 // over an object with five lists of listeners, which the second runs for the
 // applet's notification messages. Placeholder names: rename once the classes
 // are known.
@@ -10,18 +11,10 @@
 #include <nn/os.h>
 
 #include "gflib3/Unk_2399590.h"
+#include "gflib3/Unk_2399708.h"
 #include "gflib3/Unk_5ecfa0.h"
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_2771620.h"
-
-// The abstract node on Unk_2399590 that 74 functions store the vtable of:
-// a reference to a handle (+0x290), a count (+0x298, 1 to start with) and a
-// flag its constructor takes. Its destructor is inline (its out-of-line copy
-// is 0x71005ec610), its slot 8 pure. vf7 is the key function: its vtable,
-// its D0 (a trap, the class being abstract) and their thunks are this TU's.
-// Its constructors are in Unk_5d5470.cpp.
-// What Unk_2399708's constructor takes its reference from (its slot 4).
-class Unk_2399708_Arg;
 
 // What a node's argument starts with (the first word of Unk_2399590_Arg,
 // which its header doesn't name yet): slot 0 gives the entry of a node's
@@ -43,32 +36,6 @@ bool Unk_5d2760(Unk_2399590* node, Unk_2399590_Arg* arg);
 // 0x71005d4e50 (not decompiled yet): runs the node in what it's registered
 // with.
 void Unk_5d4e50(void* registry, Unk_2399590* node, Unk_2399590_Arg* arg);
-
-class Unk_2399708 : public Unk_2399590 {
-public:
-    // 0x71005d5470 (Unk_5d5470.cpp).
-    explicit Unk_2399708(void* registry);
-    // 0x71005d54c0 (Unk_5d5470.cpp).
-    Unk_2399708(Unk_2399708_Arg* arg, bool flag);
-
-    // Out of line: 0x71005eca40.
-    static const Unk_239a418_Type* Unk_GetType();
-
-    void vf7(Unk_2399590_Arg* arg) override;
-    // 0x71005d5870 (a type-getter TU's copy).
-    const Unk_239a418_Type* vf_type() override;
-    virtual void vf8(Unk_2399590_Arg* arg) = 0;
-
-    void Unk_5d55f0(Unk_2399590_Arg* arg);
-
-    Unk_239a418_Ref<Unk_239a418_Handle> field_290;
-    u32 field_298 = 1;
-    bool field_29c;
-};
-static_assert(sizeof(Unk_2399708) == 0x2a0, "Unk_2399708");
-static_assert(__builtin_offsetof(Unk_2399708, field_290) == 0x290, "Unk_2399708::field_290");
-static_assert(__builtin_offsetof(Unk_2399708, field_298) == 0x298, "Unk_2399708::field_298");
-static_assert(__builtin_offsetof(Unk_2399708, field_29c) == 0x29c, "Unk_2399708::field_29c");
 
 // What a node's handle is to, as its lock sees it: a gflib3 object through
 // its two interfaces (+0x48 and +0x50 of Unk_239a418), the reference holding

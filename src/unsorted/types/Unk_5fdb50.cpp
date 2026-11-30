@@ -52,45 +52,6 @@ struct Unk_239b8d8 {
     }
 };
 
-// vtable 0x710239baa8: vf_type and its thunks 0x7100601340 (+0x48), 0x71006013b0 (+0x50).
-// Its base and its other functions aren't written here.
-class Unk_239ba98 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399708::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_239ba98() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
-// vtable 0x710239b9e8: vf_type and its thunks 0x7100600070 (+0x48), 0x7100600120 (+0x50).
-// Its base and its other functions aren't written here.
-class Unk_239b9d8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239ba98::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_239b9d8() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
-// vtable 0x710239be88: vf_type and its thunks 0x7100603ef0 (+0x48), 0x7100603fa0 (+0x50).
-// Its base and its other functions aren't written here.
-class Unk_239be78 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239ba98::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_239be78() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
 // vtable 0x710239c110: vf_type and its thunks 0x710060a320 (+0x48), 0x710060a3d0 (+0x50).
 // Its base and its other functions aren't written here.
 class Unk_239c100 : public Unk_239a418 {
@@ -114,19 +75,6 @@ public:
     }
 
     ~Unk_239c310() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
-// vtable 0x710239c3e0: vf_type and its thunks 0x710060c9b0 (+0x48), 0x710060ca20 (+0x50).
-// Its base and its other functions aren't written here.
-class Unk_239c3d0 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399708::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_239c3d0() override;
     const Unk_239a418_Type* vf_type() override;
 };
 
@@ -163,27 +111,6 @@ const Unk_239a418_Type* Unk_239b5e8::vf_type() {
     return Unk_GetType();
 }
 
-// 0x71005fff00
-// 0x7100600070
-// 0x7100600120
-const Unk_239a418_Type* Unk_239b9d8::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x7100601210
-// 0x7100601340
-// 0x71006013b0
-const Unk_239a418_Type* Unk_239ba98::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x7100603d80
-// 0x7100603ef0
-// 0x7100603fa0
-const Unk_239a418_Type* Unk_239be78::vf_type() {
-    return Unk_GetType();
-}
-
 // 0x710060a0d0
 // 0x710060a320
 // 0x710060a3d0
@@ -195,13 +122,6 @@ const Unk_239a418_Type* Unk_239c100::vf_type() {
 // 0x710060c340
 // 0x710060c3b0
 const Unk_239a418_Type* Unk_239c310::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x710060c7d0
-// 0x710060c9b0
-// 0x710060ca20
-const Unk_239a418_Type* Unk_239c3d0::vf_type() {
     return Unk_GetType();
 }
 
