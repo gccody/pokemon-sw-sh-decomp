@@ -20,49 +20,34 @@
 template <class T>
 bool Unk_61a530(Unk_239a498* object);
 
-// A field object the commands look up: its type is asked through its +0x50
-// interface (out of line), the object itself cast.
-class Unk_13ec650_Object : public Unk_13f1360_Object {
-public:
-    template <class T>
-    T* Unk_Cast() {
-        Unk_239a498* object = this;
-        return Unk_61a530<T>(object) ? static_cast<T*>(object) : nullptr;
-    }
-};
-
-// The objects the commands find by their id (type 0x71027f0328).
-class Unk_23ec020 : public Unk_13ec650_Object {};
-
-// The player's object (type 0x71027f0000).
-class Unk_23ea168 : public Unk_13ec650_Object {};
-
-// What the commands look the objects up in: Unk_27d6158 (Unk_13f1360.h)
-// seen with the lookup above.
-struct Unk_13ec650_Manager {
-    u8 _0[0xb0];
-    std::vector<Unk_13ec650_Object*> field_b0;
-};
-static_assert(__builtin_offsetof(Unk_13ec650_Manager, field_b0) == 0xb0, "field_b0");
-
-static Unk_13ec650_Manager* Objects() {
-    return reinterpret_cast<Unk_13ec650_Manager*>(Unk_27d6158);
+// The object as a T, or null when it isn't one: its type is asked through its
+// +0x50 interface (out of line), the interface cast back.
+template <class T>
+static T* Cast(Unk_13f1360_Object& object) {
+    Unk_239a498* base = &object;
+    return Unk_61a530<T>(base) ? static_cast<T*>(base) : nullptr;
 }
 
-// The first object of the id that isn't gone.
-static Unk_23ec020* FindObject(s64 id) {
-    for (auto& object : Objects()->field_b0) {
-        Unk_23ec020* found = object->Unk_Cast<Unk_23ec020>();
+// The objects the commands find by their id (type 0x71027f0328).
+class Unk_23ec020 : public Unk_13f1360_Object {};
+
+// The player's object (type 0x71027f0000).
+class Unk_23ea168 : public Unk_13f1360_Object {};
+
+// The first object of the id in the manager's list that isn't gone.
+static Unk_23ec020* FindObject(Unk_13f1360_Manager* manager, s64 id) {
+    for (auto& object : manager->field_b0) {
+        Unk_23ec020* found = Cast<Unk_23ec020>(*object);
         if (found != nullptr && found->field_1a0 == id && !object->vf17())
             return found;
     }
     return nullptr;
 }
 
-// The first player object that isn't gone.
-static Unk_23ea168* FindPlayer() {
-    for (auto& object : Objects()->field_b0) {
-        Unk_23ea168* found = object->Unk_Cast<Unk_23ea168>();
+// The first player object in the manager's list that isn't gone.
+static Unk_23ea168* FindPlayer(Unk_13f1360_Manager* manager) {
+    for (auto& object : manager->field_b0) {
+        Unk_23ea168* found = Cast<Unk_23ea168>(*object);
         if (found != nullptr && !object->vf17())
             return found;
     }
@@ -155,9 +140,13 @@ Unk_239a418_Ref<Unk_239a418> Unk_d74aa0(Unk_239a418_Ref2<Unk_13ec650_Field68> ow
 Unk_239a418_Ref<Unk_239a418> Unk_d75500(Unk_239a418_Ref2<Unk_13ec650_Field68> owner);
 
 // The manager Unk_24ba6f8: what it holds at +0x50 is given to its requests.
+struct Unk_24ba6f8_Queue {
+    u8 _0;
+};
+
 struct Unk_24ba6f8_Type {
     u8 _0[0x50];
-    u8 field_50[1];
+    Unk_24ba6f8_Queue field_50;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba6f8_Type, field_50, 0x50);
 
@@ -181,16 +170,19 @@ s32 Unk_787130(u8 a, u8 b, bool flag);
 
 // 0x71013ec650
 s64 Unk_13ec650(Unk_66efd0* self, const Unk_13f1360_Args* args) {
-    Unk_23ec020* object = FindObject(args->field_8);
+    s64 id = args->field_8;
+    s32 value = args->field_10;
+    Unk_13f1360_Manager* manager = Unk_27d6158;
+    Unk_23ec020* object = FindObject(manager, id);
     if (object == nullptr)
         return 0;
-    Unk_d5bb20(object, &FindPlayer()->field_b0, args->field_10);
+    Unk_d5bb20(object, &FindPlayer(manager)->field_b0, value);
     return 0;
 }
 
 // 0x71013ec740
 s64 Unk_13ec740(Unk_66efd0* self, const Unk_13f1360_Args* args) {
-    Unk_23ec020* object = FindObject(args->field_8);
+    Unk_23ec020* object = FindObject(Unk_27d6158, args->field_8);
     if (object == nullptr)
         return 0;
     Unk_d5bc60(object);
@@ -199,7 +191,7 @@ s64 Unk_13ec740(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 
 // 0x71013ec7d0
 s64 Unk_13ec7d0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
-    Unk_23ec020* object = FindObject(args->field_8);
+    Unk_23ec020* object = FindObject(Unk_27d6158, args->field_8);
     if (object == nullptr)
         return 0;
     Unk_caa7b0(Unk_249f330, 2, object->vf2());
@@ -229,7 +221,7 @@ s64 Unk_13ecae0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 
 // 0x71013ecb50
 s64 Unk_13ecb50(Unk_66efd0* self, const Unk_13f1360_Args* args) {
-    Unk_d789d0(Unk_24ba6f8->field_50, nullptr);
+    Unk_d789d0(&Unk_24ba6f8->field_50, nullptr);
     Refresh(Unk_ce39d0(), Unk_ce39f0());
     return 1;
 }
@@ -252,7 +244,8 @@ s64 Unk_13ecc90(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 s64 Unk_13eccc0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     Unk_d74aa0_Request request;
     request.field_8 = args->field_8;
-    Unk_d78de0(&request, Unk_24ba6f8->field_50, args->field_10 != 0);
+    bool flag = args->field_10 != 0;
+    Unk_d78de0(&request, &Unk_24ba6f8->field_50, flag);
     Refresh(Unk_ce39d0(), Unk_ce39f0());
     return 1;
 }
