@@ -24,6 +24,7 @@
 template <class T>
 class Unk_23ce160_Optional {
 public:
+    Unk_23ce160_Optional() : m_engaged(false) {}
     ~Unk_23ce160_Optional() { Reset(); }
 
     void Reset() {
@@ -130,6 +131,8 @@ static_assert(sizeof(Unk_23ce160_70) == 0x70, "Unk_23ce160_70");
 // claims Unk_23ce160
 class Unk_23ce160 : public Unk_23c93a0 {
 public:
+    // 0x7100acbc70 (src/contents/btl_spot/source/state/Unk_acb8e0.cpp)
+    Unk_23ce160(Unk_239a418_Ref<Unk_239a418> field_60, Unk_239a418_Ref<Unk_239a418> field_68);
     ~Unk_23ce160() override;
     void vf7() override;  // 0x7100b191f0
     u32 vf8() override;   // 0x7100b19490
