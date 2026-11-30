@@ -77,7 +77,10 @@ public:
 PKMN_SIZE_ASSERT(Unk_241a148, 0x68);
 PKMN_OFFSET_ASSERT(Unk_241a148, field_60, 0x60);
 
-// 0x710113edb0
+// 0x710113edb0. Its maker, Unk_New::Create<Unk_241a148> (0x7101146440, not
+// this unit's), is emitted here too and doesn't match yet: LLVM splits the
+// inlined constructor's first call on the allocation's null test (the null
+// path then ends unreachable), where the original doesn't.
 template Unk_239a418_Ref<Unk_241a148> Unk_113edb0<Unk_241a148>(Unk_239a418_Allocator* allocator,
                                                                Unk_241a068*&& owner);
 
