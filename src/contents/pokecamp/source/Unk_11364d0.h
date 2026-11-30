@@ -60,27 +60,48 @@ inline float32x4_t Unk_11364d0_JointPosition(const Unk_11364d0_Joint* joint) {
     return model->field_1b8[index].field_a0[3];
 }
 
+// A vector of four floats (a rotation: w last), as its lanes or as a whole.
+struct Unk_11364d0_Vector {
+    union {
+        f32 f[4];
+        float32x4_t v;
+    };
+};
+PKMN_SIZE_ASSERT(Unk_11364d0_Vector, 0x10);
+
 class Unk_11364d0_Self : public Unk_239a418 {
 public:
     u8 _60[0x2a8];
     u32 field_308;
-    u8 _30c[0x54];
+    bool field_30c;
+    bool field_30d;
+    u8 _30e[0x2];
+    Unk_11364d0_Vector field_310;
+    u8 _320[0x10];
+    f32 field_330;
+    u8 _334[0x2c];
     Unk_1178b20* field_360;
-    u8 _368[0x3a8];
+    u8 _368[0x8];
+    u8 field_370[0xe0];
+    u8 _450[0x2c0];
     Unk_1108720* field_710;
     u8 _718[0x8];
     Unk_11364d0_Joint* field_720;
     std::vector<Unk_11364d0_Joint*> field_728;
     u8 _740[0x20];
-    Unk_241c218_Vec field_760;
-    Unk_241c218_Vec field_770;
+    Unk_11364d0_Vector field_760;
+    Unk_11364d0_Vector field_770;
     bool field_780;
     u32 field_784;
     u8 _788[0x8];
     Unk_241c218_Callable field_790;
 };
 PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_308, 0x308);
+PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_30c, 0x30c);
+PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_310, 0x310);
+PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_330, 0x330);
 PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_360, 0x360);
+PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_370, 0x370);
 PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_710, 0x710);
 PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_720, 0x720);
 PKMN_OFFSET_ASSERT(Unk_11364d0_Self, field_728, 0x728);
@@ -138,21 +159,21 @@ inline const Unk_11364d0_Table* Unk_11364d0_Root(Unk_11364d0_Resource* resource)
 // The object's position (0x710112ea00), scale (0x710112e660) and rotation
 // (0x710112e830): its transform's, as Unk_241b710_Self's (src/unsorted/
 // Unk_1163f80.cpp).
-const Unk_241c218_Vec& Unk_112ea00(Unk_241b710_Self* self);
+const Unk_11364d0_Vector& Unk_112ea00(Unk_241b710_Self* self);
 const float32x4_t& Unk_112e660(Unk_241b710_Self* self);
 const float32x4_t& Unk_112e830(Unk_241b710_Self* self);
 
 inline Unk_241b710_Self* Unk_11364d0_Transform(Unk_11364d0_Self* self) {
     return reinterpret_cast<Unk_241b710_Self*>(self);
 }
-inline const Unk_241c218_Vec& Unk_11364d0_Position(Unk_11364d0_Self* self) {
+inline const Unk_11364d0_Vector& Unk_11364d0_Position(Unk_11364d0_Self* self) {
     return Unk_112ea00(Unk_11364d0_Transform(self));
 }
 
 // The vector math of these functions, done with four-lane vectors (as
 // HaxeVector3's, src/field/content/Unk_deda20.cpp).
-inline float32x4_t Unk_11364d0_Load(const Unk_241c218_Vec& v) {
-    return vld1q_f32(&v.x);
+inline float32x4_t Unk_11364d0_Load(const Unk_11364d0_Vector& v) {
+    return v.v;
 }
 
 // The sum of the lanes.
@@ -206,6 +227,22 @@ inline float32x4_t Unk_11364d0_Mul(float32x4_t a, float32x4_t b) {
                      Unk_11364d0_Swizzle(a, Unk_11364d0_Lanes(1, 2), Unk_11364d0_Lanes(0, 2)));
 }
 
+// A rotation's inverse: its conjugate over its squared length (two Newton
+// steps from the estimate), or the conjugate if that's 0.
+inline float32x4_t Unk_11364d0_Inverse(float32x4_t q) {
+    const float32x4_t conjugate = {-1.0f, -1.0f, -1.0f, 1.0f};
+    float32x4_t c = vmulq_f32(q, conjugate);
+    float32x4_t sq = vmulq_f32(q, q);
+    float32x2_t sum = vadd_f32(vget_high_f32(sq), vget_low_f32(sq));
+    sum = vpadd_f32(sum, sum);
+    float32x4_t lengthSq = vcombine_f32(sum, sum);
+    float32x4_t recip = vrecpeq_f32(lengthSq);
+    recip = vmulq_f32(recip, vrecpsq_f32(recip, lengthSq));
+    recip = vmulq_f32(recip, vrecpsq_f32(recip, lengthSq));
+    uint32x4_t zero = vceqq_f32(lengthSq, vdupq_n_f32(0.0f));
+    return vbslq_f32(zero, c, vmulq_f32(c, recip));
+}
+
 // A vector rotated by a rotation: q^-1 v q, its w cleared.
 inline float32x4_t Unk_11364d0_Rotate(float32x4_t v, float32x4_t q) {
     const float32x4_t conjugate = {-1.0f, -1.0f, -1.0f, 1.0f};
@@ -219,11 +256,11 @@ inline float32x4_t Unk_11364d0_Rotate(float32x4_t v, float32x4_t q) {
 inline float32x4_t Unk_11364d0_ToWorld(Unk_11364d0_Self* self,
                                        const float32x4_t& rotation,
                                        float32x4_t local) {
-    const float32x4_t& scale = Unk_112e660(Unk_11364d0_Transform(self));
-    float32x4_t scaled =
-        vcombine_f32(float32x2_t{vgetq_lane_f32(local, 0) * vgetq_lane_f32(scale, 0),
-                                 vgetq_lane_f32(local, 1) * vgetq_lane_f32(scale, 1)},
-                     float32x2_t{vgetq_lane_f32(local, 2) * vgetq_lane_f32(scale, 2), 0.0f});
-    float32x4_t offset = Unk_11364d0_Rotate(scaled, rotation);
+    float32x4_t scale = Unk_112e660(Unk_11364d0_Transform(self));
+    f32 x = vgetq_lane_f32(local, 0) * vgetq_lane_f32(scale, 0);
+    f32 y = vgetq_lane_f32(local, 1) * vgetq_lane_f32(scale, 1);
+    f32 z = vgetq_lane_f32(local, 2) * vgetq_lane_f32(scale, 2);
+    float32x4_t offset =
+        Unk_11364d0_Rotate(vcombine_f32(float32x2_t{x, y}, float32x2_t{z, 0.0f}), rotation);
     return Unk_11364d0_Load(Unk_11364d0_Position(self)) + offset;
 }
