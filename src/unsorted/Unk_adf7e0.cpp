@@ -18,63 +18,24 @@ void Unk_8f19b0(void* self,
 void Unk_1500c40(u64);
 
 // 0x7100adf7e0
-// NON_MATCHING: where an object is null, the original passes xzr (to
-// Unk_67d450 and Unk_67bdb0_getField58); this passes the register its
-// reference's copy loaded (as src/unsorted/Unk_ae3230.cpp's Unk_ae3230).
 void Unk_adf7e0(Unk_23ca2e0* self, u32 value) {
-    {
-        Unk_239a418* target = self->field_5e0.m_ptr;
-        u64 hash = 0x6ebef06bc30fc531;
-        Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2e8;
-        Unk_67d450(target, &hash, object.Get());
-    }
+    Unk_adf320_SetText(self, 0x6ebef06bc30fc531);
     Unk_adf320(self, value, 7);
-    Unk_23f4760* body = &self->field_100;
-    Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
-    Unk_e83ac0(body, "pane_T_matchmake_r_05",
-               reinterpret_cast<void*>(
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.Get()))),
-               10);
+    Unk_adf320_SetPane(self, "pane_T_matchmake_r_05");
 }
 
 // 0x7100adf910
-// NON_MATCHING: where an object is null, the original passes xzr (to
-// Unk_67d450 and Unk_67bdb0_getField58); this passes the register its
-// reference's copy loaded (as src/unsorted/Unk_ae3230.cpp's Unk_ae3230).
 void Unk_adf910(Unk_23ca2e0* self, u32 value) {
-    {
-        Unk_239a418* target = self->field_5e0.m_ptr;
-        u64 hash = 0x6ebef46bc30fcbfd;
-        Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2e8;
-        Unk_67d450(target, &hash, object.Get());
-    }
+    Unk_adf320_SetText(self, 0x6ebef46bc30fcbfd);
     Unk_adf320(self, value, 7);
-    Unk_23f4760* body = &self->field_100;
-    Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
-    Unk_e83ac0(body, "pane_T_matchmake_r_09",
-               reinterpret_cast<void*>(
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.Get()))),
-               10);
+    Unk_adf320_SetPane(self, "pane_T_matchmake_r_09");
 }
 
 // 0x7100adfa40
-// NON_MATCHING: where an object is null, the original passes xzr (to
-// Unk_67d450 and Unk_67bdb0_getField58); this passes the register its
-// reference's copy loaded (as src/unsorted/Unk_ae3230.cpp's Unk_ae3230).
 void Unk_adfa40(Unk_23ca2e0* self, u32 value) {
-    {
-        Unk_239a418* target = self->field_5e0.m_ptr;
-        u64 hash = 0x6ebeee6bc30fc1cb;
-        Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2e8;
-        Unk_67d450(target, &hash, object.Get());
-    }
+    Unk_adf320_SetText(self, 0x6ebeee6bc30fc1cb);
     Unk_adf320(self, value, 4);
-    Unk_23f4760* body = &self->field_100;
-    Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
-    Unk_e83ac0(body, "pane_T_matchmake_r_07",
-               reinterpret_cast<void*>(
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.Get()))),
-               10);
+    Unk_adf320_SetPane(self, "pane_T_matchmake_r_07");
 }
 
 // What the card's +0x5d0 holds, as Unk_adfb70 reads it.
