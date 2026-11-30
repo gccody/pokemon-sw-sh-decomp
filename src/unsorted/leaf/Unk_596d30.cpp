@@ -966,7 +966,7 @@ void Unk_59d590_set(Unk_59d590* self, const Unk_59d590_arg1* value) {
 void Unk_5ac1f0(void*, void*);
 
 // 0x710059d690
-void Unk_59d690_call(void* self, void* value) {
+void Unk_59d690_call(void* self, void* value, f32) {
     Unk_5ac1f0(value, self);
 }
 
