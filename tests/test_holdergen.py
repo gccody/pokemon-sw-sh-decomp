@@ -39,7 +39,8 @@ def load_global(pc: int) -> list[int]:
     return [adrp(pc, GOT), ldr(8, 8, GOT & 0xFFF)]
 
 
-def build(n: int = N, helper: bool = True, inner_d2: bool = True, lock: bool = False):
+def build(n: int = N, helper: bool = True, inner_d2: bool = True, lock: bool = False,
+          outer_ctor: bool = False):
     """An outer vtable (5 slots, start 0x1ff0) and its inner one (4 slots,
     start 0x2030) over n records, with the functions each pair has."""
     img = bytearray(0x4000)
@@ -59,6 +60,8 @@ def build(n: int = N, helper: bool = True, inner_d2: bool = True, lock: bool = F
 
     sizes: dict[int, int] = {}
     put("ctor", lambda a: [*load_global(a), movz(2, n * H.RECORD), RET])
+    if outer_ctor:
+        put("outer_ctor", lambda a: [bl(a, f["ctor"]), *(bl(a + 4 + 4 * k, H.HANDLE_RESET) for k in range(n)), RET])
     put("vf0", lambda a: [movz(0, n), RET])
     put("vf1", lambda a: [0x8B011008, 0xF9400500, RET])
     put("vf2i", lambda a: [0x8B011008, 0xF9400900, RET])
@@ -95,6 +98,8 @@ def build(n: int = N, helper: bool = True, inner_d2: bool = True, lock: bool = F
     vts, tables = V.find_vtables(bytes(img), slots, set(sizes), DATA, GOT)
     by = {v.start: v for v in vts}
     by[0x2030].referrers = {f["ctor"], f["d2"]} | ({f["inner_d2"]} if inner_d2 else set())
+    if outer_ctor:
+        by[0x1FF0].referrers.add(f["outer_ctor"])
     m = V.Model("sword", bytes(img), sorted(sizes.items()), vts, tables, sizes, {}, {}, lambda a: AREA, None,
                 {GOT: GLOBAL})
     seeds = (f["vf1"], f["vf2i"], f["vf3i"])
@@ -141,9 +146,13 @@ def test_a_pair_with_everything_inlined():
     [u] = H.candidates(m, seeds).pairs
     assert (u.helper, u.inner_d2, u.d2_inlines_base) == (None, None, True)
     assert set(u.funcs) == {f["d2"], f["d0"], f["vf2"], f["vf3"], f["vf4"], f["ctor"]}
-    text = H.render(u)
-    assert "// NON_MATCHING: the D2" in text
-    assert f"void Unk_{f['vf2']:x}_Handles() {{" in text and f"    Unk_{f['vf2']:x}_Handles();" in text
+    text, cpp = H.render_header(u), H.render(u)
+    # a D2 that inlines Unk_236d228's stays out of line, with vf3 (inline, its D0 would inline it)
+    assert not H.inline_d2(u)
+    assert "    virtual ~Unk_1ff0();" in text and "    virtual void vf3();" in text and "NON_MATCHING" not in text
+    assert "// NON_MATCHING: the D2" in cpp
+    assert "Unk_1ff0::~Unk_1ff0() {\n    vf3();\n}" in cpp and "void Unk_1ff0::vf3() {\n    if (!m_loaded)" in cpp
+    assert f"void Unk_{f['vf2']:x}_Handles() {{" in text and f"    Unk_{f['vf2']:x}_Handles();" in cpp
 
 
 def test_the_inner_class_needs_the_seeds_shapes():
@@ -174,7 +183,8 @@ def test_select():
 def test_render():
     m, seeds, f = build()
     [u] = H.candidates(m, seeds).pairs
-    text = H.render(u)
+    text = H.render_header(u)
+    assert text.startswith("#pragma once\n")
     assert f'#include "{H.HEADER}"' in text
     assert f"extern Unk_2030* Unk_{GLOBAL:x};" in text
     assert "class Unk_2030 : public Unk_236d228 {" in text
@@ -183,10 +193,61 @@ def test_render():
     assert f"    void Unk_{f['helper']:x}() {{" in text
     assert "PKMN_OFFSET_ASSERT(Unk_1ff0, m_handles, 0x118);" in text
     assert "PKMN_SIZE_ASSERT(Unk_1ff0, 0x198);" in text
-    assert f"Unk_2030::Unk_2030() : m_entries() {{\n    Unk_{GLOBAL:x} = this;\n}}" in text
-    assert "Unk_1ff0::~Unk_1ff0() {\n    vf3();\n}" in text
+    # the D2 and vf3 inline (what holds the outer object inlines them), vf2 the key function
+    assert H.inline_d2(u)
+    assert "    virtual ~Unk_1ff0() {\n        vf3();\n    }" in text
+    assert "    virtual void vf3() {\n        if (!m_loaded)" in text
+    assert "    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);" in text
     assert "NON_MATCHING" not in text
+    cpp = H.render(u)
+    assert f'#include "unsorted/holders/{H.header_name(u)}"' in cpp
+    assert f"Unk_2030::Unk_2030() : m_entries() {{\n    Unk_{GLOBAL:x} = this;\n}}" in cpp
+    assert "void Unk_1ff0::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {" in cpp
+    assert "bool Unk_1ff0::vf4() {" in cpp
+    assert "~Unk_1ff0" not in cpp and "class " not in cpp
     assert H.file_name(u) == f"Unk_{min(u.funcs):x}.cpp"
+    assert H.header_name(u) == f"Unk_{min(u.funcs):x}.h"
+    assert H.render_ctors([u]) is None                                     # no outer constructor
+
+
+def test_the_outer_constructor():
+    m, seeds, f = build(outer_ctor=True)
+    [u] = H.candidates(m, seeds).pairs
+    assert u.outer_ctor == f["outer_ctor"]
+    assert u.funcs[f["outer_ctor"]] == "_ZN8Unk_1ff0C2Ev"
+    # the pair's file keeps its name: the constructor is in CTORS_FILE
+    assert H.file_name(u) == f"Unk_{min(a for a in u.funcs if a != f['outer_ctor']):x}.cpp"
+    assert f"    // 0x{f['outer_ctor'] + BASE:x} ({H.CTORS_FILE})\n    Unk_1ff0();" in H.render_header(u)
+    text = H.render_ctors([u])
+    assert f'#include "unsorted/holders/{H.header_name(u)}"' in text
+    assert ("Unk_1ff0::Unk_1ff0() : m_loaded(false) {\n    for (Unk_7c2da0& handle : m_handles)\n"
+            "        Unk_7c2da0_set(&handle);\n}") in text
+
+
+def test_an_outer_constructor_needs_the_inner_one_out_of_line():
+    m, seeds, f = build(outer_ctor=True)
+    m.vtables[[v.start for v in m.vtables].index(0x2030)].referrers.discard(f["ctor"])
+    [u] = H.candidates(m, seeds).pairs
+    assert (u.inner_ctor, u.outer_ctor) == (None, None)
+
+
+def test_write(tmp_path, monkeypatch):
+    m, seeds, f = build(outer_ctor=True)
+    p = H.candidates(m, seeds)
+    rows = rows_for(p.pairs[0].funcs, "O", named=True)
+    monkeypatch.setattr(H, "OUT_DIR", tmp_path / "holders")
+    monkeypatch.setattr(H, "load", lambda: (m, rows))
+    monkeypatch.setattr(H, "candidates", lambda m: p)
+    monkeypatch.setattr(H, "_context", lambda: (set(), set()))
+    monkeypatch.setattr("common.clang_format", lambda paths: True)
+    (tmp_path / "holders").mkdir()
+    (tmp_path / "holders" / "Unk_old.h").write_text("stale", encoding="utf-8")
+    names = tmp_path / "n.csv"
+    H.main(["write", "--names", str(names)])
+    u = p.pairs[0]
+    got = sorted(x.name for x in (tmp_path / "holders").iterdir())
+    assert got == sorted([H.CTORS_FILE, H.file_name(u), H.header_name(u)])
+    assert "_ZN8Unk_1ff0C2Ev" in names.read_text(encoding="utf-8")
 
 
 def test_hand_declared(tmp_path):

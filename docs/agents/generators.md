@@ -163,6 +163,13 @@ page gave, each with a check.py count on its own base:
   loop, as the hand-written pairs'). Left: `Unk_23cff30` (5 U), whose
   inner class `src/battle/battle_engine/Unk_b4c910.h` claims for its
   constructor; it can be written the same way in that unit.
+  Each pair's classes are in a header next to its TU
+  (`src/unsorted/holders/Unk_<x>.h`), so hand-written files can hold or
+  build the outer objects: include it, don't declare the class again. The
+  outer constructors that call the inner one out of line are generated too
+  (`holders/Constructors.cpp`, +7). The outer D2 and vf3 are inline in the
+  header (Unk_23cfe40's D2 inlines them), except the 5 M D2s, which it
+  calls (inline, their D0 would inline them).
 - Family 9, gflib3's path joins and makers (`tools/pathgen.py`, `src/unsorted/paths`,
   +107, and +2 in `src/unsorted/Unk_5e20.cpp`): a maker with its join, one TU each,
   found from the hand-written pair's shapes (`0x7100005e20`, `0x7100010530`), the

@@ -25,6 +25,17 @@ explains them; Unk_b4c910.h, Unk_b55e90.h have more):
   it's inlined into vf2 (written in vf2 itself, its stack slots come out in
   another order).
 
+Each pair's classes are written to a header (`holders/Unk_<x>.h`, next to
+its TU `Unk_<x>.cpp`) that hand-written files include to hold or build the
+outer objects (Unk_23cfe40, battle/battle_engine/Unk_137c470_Unk_23cfdd8.h).
+The outer D2 and vf3 are inline there, as what holds the outer objects
+inlines them, except a D2 that inlines Unk_236d228's (below): that one is
+called, and inline, its D0 would inline it too. vf2 stays the key function.
+The outer constructor (the flag, the inner constructor called out of line,
+each handle reset) is the outer vtable's other referrer that calls only
+those two; they're all in `holders/Constructors.cpp`, since the pair's TU
+would inline the inner constructor.
+
 Everything else (which loops are unrolled, what is inlined into the D2) is
 clang's: one source text for every N. The inner D2's loop is by index: a
 range-for over the records is fully unrolled for 28 of them, where the
@@ -72,6 +83,8 @@ AREA = "game/unk_b2b110"
 SEED_INNER = (0xB50D20, 0xB50D30, 0xB50D40)    # Unk_23d02a8::vf1, vf2, vf3
 LOCK = 0x65F110                                 # Unk_65f110(): what Unk_236d228's D2 inlined calls first
 HANDLE_SET = 0x7C2D90                           # Unk_7c2d90_set: what the handle loop calls, inlined into vf2
+HANDLE_RESET = 0x7C2DA0                         # Unk_7c2da0_set(handle): what the outer constructor calls per handle
+CTORS_FILE = "Constructors.cpp"                 # the outer constructors, out of the pairs' TUs
 RECORD = 0x20                                   # sizeof(Unk_7be720_Entry)
 HANDLE = 0x10                                   # sizeof(Unk_7c2da0)
 INNER_AT = 0x10                                 # the inner object in the outer one
@@ -172,6 +185,7 @@ class Pair:
     helper: int | None = None         # the handle loop, when it's out of line
     inner_d2: int | None = None       # the inner D2, when it's out of line
     inner_ctor: int | None = None     # the inner constructor, when the TU has it
+    outer_ctor: int | None = None     # the outer constructor (calls the inner one), in CTORS_FILE
     d2_inlines_base: bool = False     # the outer D2 inlines Unk_236d228's D2 (NON_MATCHING)
     funcs: dict[int, str] = field(default_factory=dict)
 
@@ -245,6 +259,11 @@ def candidates(m, seeds: tuple[int, ...] = SEED_INNER, area: str = AREA) -> Plan
                 pair.inner_d2 = r
             elif zeroes(m, r, n * RECORD) and m.sizes.get(r, 0) < 0x200:
                 pair.inner_ctor = r
+        if pair.inner_ctor is not None:
+            for r in sorted(v.referrers - own):
+                if set(calls_and_statics(m, r)[0]) == {pair.inner_ctor, HANDLE_RESET} \
+                        and m.sizes.get(r, 0) < 0x200:
+                    pair.outer_ctor = r
         calls = sorted({c for c in calls_and_statics(m, vf2)[0] if c != HANDLE_SET})
         if len(calls) > 1:
             p.skipped.append((cls, "its vf2 calls more than the handle loop", own))
@@ -259,6 +278,8 @@ def candidates(m, seeds: tuple[int, ...] = SEED_INNER, area: str = AREA) -> Plan
             pair.funcs[pair.inner_d2] = member_name(icls, "D2")
         if pair.inner_ctor is not None:
             pair.funcs[pair.inner_ctor] = member_name(icls, "C2")
+        if pair.outer_ctor is not None:
+            pair.funcs[pair.outer_ctor] = member_name(cls, "C2")
         p.pairs.append(pair)
     return p
 
@@ -301,66 +322,121 @@ def select(p: Plan, rows: dict, hand: set[int], taken: set[str], only: set[int] 
 
 
 # --------------------------------------------------------------------------- rendering
-def render(u: Pair) -> str:
+def _hex(a: int) -> str:
+    return f"0x{a + BASE:x}"
+
+
+VF3_BODY = ["if (!m_loaded)", "    return;", "for (u64 i = 0; i < {n}; i++) {{",
+            "    Unk_7be720_Entry& record = {g}->m_entries[i];", "    if (record.field_0) {{",
+            "        record.field_0->~Unk_239f910();", "        record.field_0 = nullptr;",
+            "        record.field_8->vf3(record.field_10, record.field_18, 8);",
+            "        record.field_10 = nullptr;", "        record.field_18 = 0;", "        record.field_8 = nullptr;",
+            "    }}", "    Unk_7c2da0 handle;", "    Unk_7c2da0_set(&handle);", "    m_handles[i] = handle;", "}}",
+            "m_loaded = false;"]
+
+
+def inline_d2(u: Pair) -> bool:
+    """Whether the outer D2 and vf3 are inline in the header: what holds the
+    outer object (Unk_23cfe40's D2) inlines those D2s, and the vf3s of 16 and
+    20 records. Not a D2 that inlines Unk_236d228's (NON_MATCHING): that
+    one's called, and inline its D0 would inline it too."""
+    return not u.d2_inlines_base
+
+
+def render_header(u: Pair) -> str:
+    """The pair's classes, for its .cpp and for hand-written files that hold
+    or build the outer class (vf2 stays the key function)."""
     o, i, g, n = u.outer, u.inner, symbol(u.glob), u.n
-    hex_ = lambda a: f"0x{a + BASE:x}"  # noqa: E731
-    out = ["// Scope: common", "//",
-           f"// A resource holder (vtable {hex_(u.outer_vt)}) and its {n} record{'s' if n > 1 else ''} "
-           f"(vtable {hex_(u.inner_vt)}),",
+    d2, d0, vf2, vf3, vf4 = u.slots
+    out = ["#pragma once",
+           f"// A resource holder (vtable {_hex(u.outer_vt)}) and its {n} record{'s' if n > 1 else ''} "
+           f"(vtable {_hex(u.inner_vt)}),",
            "// like the hand-written pairs of battle/battle_engine/Unk_b50940.h.",
            "// Written by tools/holdergen.py: regenerate, don't edit. Placeholder names",
            "// (classes after their vtables): rename them once the classes are known.",
            f'#include "{HEADER}"', "",
-           f"class {i};", f"// {hex_(u.glob)}: the inner object, while it lives.", f"extern {i}* {g};", "",
+           f"class {i};", f"// {_hex(u.glob)}: the inner object, while it lives.", f"extern {i}* {g};", "",
            "// The records: a registered object. Its slots are src/unsorted/virtual's.",
            f"class {i} : public Unk_236d228 {{", "public:"]
     if u.inner_ctor is not None:
+        out.append(f"    // {_hex(u.inner_ctor)} ({file_name(u)})")
         out.append(f"    {i}();")
     if u.inner_d2 is not None:
-        out.append(f"    // {hex_(u.inner_d2)}")
+        out.append(f"    // {_hex(u.inner_d2)}")
     out += [f"    ~{i}() {{", f"        {g} = nullptr;", f"        for (u64 i = 0; i < {n}; i++)",
             "            Unk_7be720_Release(m_entries[i]);", "    }",
             "    u32 vf0() override;", "    void* vf1(u64 index) override;", "    void* vf2(u64 index) override;",
             "    void vf3(u64 index) override;", "", f"    Unk_7be720_Entry m_entries[{n}];", "};",
             f"PKMN_OFFSET_ASSERT({i}, m_entries, 0x8);", f"PKMN_SIZE_ASSERT({i}, 0x{8 + n * RECORD:x});", "",
             "// The holder: a flag, the records and a handle to each record's resource.",
-            f"class {o} {{", "public:", f"    virtual ~{o}();",
-            f"    virtual void vf2({CALLBACK}* callback, u64 arg0, u64 arg1);", "    virtual void vf3();",
-            "    virtual bool vf4();", ""]
+            f"class {o} {{", "public:"]
+    if u.outer_ctor is not None:
+        out += [f"    // {_hex(u.outer_ctor)} ({CTORS_FILE})", f"    {o}();"]
+    where = "" if inline_d2(u) else f" ({file_name(u)})"
+    out += [f"    // {_hex(d2)}, {_hex(d0)} (D0){where}"]
+    if inline_d2(u):
+        out += [f"    virtual ~{o}() {{", "        vf3();", "    }"]
+    else:
+        out += [f"    virtual ~{o}();"]
+    out += [f"    // {_hex(vf2)} ({file_name(u)})", f"    virtual void vf2({CALLBACK}* callback, u64 arg0, u64 arg1);",
+            f"    // {_hex(vf3)}{where}"]
+    if inline_d2(u):
+        out += ["    virtual void vf3() {"] + ["        " + x.format(n=n, g=g) for x in VF3_BODY] + ["    }"]
+    else:
+        out += ["    virtual void vf3();"]
+    out += [f"    // {_hex(vf4)} ({file_name(u)})", "    virtual bool vf4();", ""]
     take = [f"for (u64 i = 0; i < {n}; i++) {{",
             f"    if (Unk_239f910* resource = {g}->m_entries[i].field_0) {{",
             "        Unk_7c2d90 handle;",
             "        Unk_7c2d90_set(&handle, reinterpret_cast<u64>(resource));",
             "        m_handles[i] = reinterpret_cast<Unk_7c2da0&>(handle);", "    }", "}"]
     helper = helper_name(u)
-    out += [f"    // {hex_(u.helper)}: takes a handle to each record's resource." if u.helper is not None
+    out += [f"    // {_hex(u.helper)}: takes a handle to each record's resource." if u.helper is not None
             else "    // Takes a handle to each record's resource (inlined into vf2).",
             f"    void {helper}() {{"] + [f"        {x}" for x in take] + ["    }", ""]
     out += ["    bool m_loaded;", f"    {i} m_inner;", f"    Unk_7c2da0 m_handles[{n}];", "};",
             f"PKMN_OFFSET_ASSERT({o}, m_loaded, 0x8);", f"PKMN_OFFSET_ASSERT({o}, m_inner, 0x{INNER_AT:x});",
             f"PKMN_OFFSET_ASSERT({o}, m_handles, 0x{u.handles_at:x});", f"PKMN_SIZE_ASSERT({o}, 0x{u.size:x});"]
-    if u.inner_ctor is not None:
-        out += ["", f"// {hex_(u.inner_ctor)}", f"{i}::{i}() : m_entries() {{", f"    {g} = this;", "}"]
+    return "\n".join(out) + "\n"
+
+
+def render(u: Pair) -> str:
+    """The pair's TU: the inner constructor and the outer slots that aren't
+    inline (the inline ones are emitted here too, with the vtable)."""
+    o, i, g, n = u.outer, u.inner, symbol(u.glob), u.n
     d2, d0, vf2, vf3, vf4 = u.slots
-    out += ["", f"// {hex_(d2)}, {hex_(d0)} (D0)"]
-    if u.d2_inlines_base:
-        out += DTOR_NOTE.split("\n")
-    out += [f"{o}::~{o}() {{", "    vf3();", "}", "",
-            f"// {hex_(vf2)}", f"void {o}::vf2({CALLBACK}* callback, u64 arg0, u64 arg1) {{",
-            "    if (m_loaded)", "        return;", "    (*callback)(arg0, arg1);"]
-    out += [f"    {helper}();"]
-    out += ["    m_loaded = true;", "}", "",
-            f"// {hex_(vf3)}", f"void {o}::vf3() {{", "    if (!m_loaded)", "        return;",
-            f"    for (u64 i = 0; i < {n}; i++) {{", f"        Unk_7be720_Entry& record = {g}->m_entries[i];",
-            "        if (record.field_0) {", "            record.field_0->~Unk_239f910();",
-            "            record.field_0 = nullptr;",
-            "            record.field_8->vf3(record.field_10, record.field_18, 8);",
-            "            record.field_10 = nullptr;", "            record.field_18 = 0;",
-            "            record.field_8 = nullptr;", "        }", "        Unk_7c2da0 handle;",
-            "        Unk_7c2da0_set(&handle);", "        m_handles[i] = handle;", "    }", "    m_loaded = false;",
-            "}", "",
-            f"// {hex_(vf4)}", f"bool {o}::vf4() {{", "    bool ok = true;",
+    out = ["// Scope: common", "//", f"// The functions of {o} and {i} ({header_name(u)}).",
+           "// Written by tools/holdergen.py: regenerate, don't edit.",
+           f'#include "{include_path(u)}"']
+    if u.inner_ctor is not None:
+        out += ["", f"// {_hex(u.inner_ctor)}", f"{i}::{i}() : m_entries() {{", f"    {g} = this;", "}"]
+    if not inline_d2(u):
+        out += ["", f"// {_hex(d2)}, {_hex(d0)} (D0)", *DTOR_NOTE.split("\n"), f"{o}::~{o}() {{", "    vf3();", "}"]
+    out += ["", f"// {_hex(vf2)}", f"void {o}::vf2({CALLBACK}* callback, u64 arg0, u64 arg1) {{",
+            "    if (m_loaded)", "        return;", "    (*callback)(arg0, arg1);",
+            f"    {helper_name(u)}();", "    m_loaded = true;", "}"]
+    if not inline_d2(u):
+        out += ["", f"// {_hex(vf3)}", f"void {o}::vf3() {{"] + ["    " + x.format(n=n, g=g) for x in VF3_BODY] + ["}"]
+    out += ["",
+            f"// {_hex(vf4)}", f"bool {o}::vf4() {{", "    bool ok = true;",
             "    for (Unk_7c2da0& handle : m_handles)", "        ok &= Unk_7c2db0(&handle, 0);", "    return ok;", "}"]
+    return "\n".join(out) + "\n"
+
+
+def render_ctors(units: list[Pair]) -> str | None:
+    """The outer constructors, in a TU of their own: they call the inner
+    constructor out of line (in the pair's TU it would be inlined)."""
+    us = sorted((u for u in units if u.outer_ctor is not None), key=lambda u: u.outer_ctor)
+    if not us:
+        return None
+    out = ["// Scope: common", "//", "// The outer resource holders' constructors (unsorted/holders/*.h): out of",
+           "// the pairs' TUs, which inline the inner constructor they call.",
+           "// Written by tools/holdergen.py: regenerate, don't edit."]
+    out += [f'#include "{include_path(u)}"' for u in sorted(us, key=include_path)]
+    for u in us:
+        o = u.outer
+        out += ["", f"// {_hex(u.outer_ctor)}", f"{o}::{o}() : m_loaded(false) {{",
+                "    for (Unk_7c2da0& handle : m_handles)", "        Unk_7c2da0_set(&handle);", "}"]
     return "\n".join(out) + "\n"
 
 
@@ -371,7 +447,17 @@ def helper_name(u: Pair) -> str:
 
 
 def file_name(u: Pair) -> str:
-    return f"Unk_{min(u.funcs):x}.cpp"
+    """The pair's TU, after its lowest address (the outer constructor's
+    file is CTORS_FILE)."""
+    return f"Unk_{min(a for a in u.funcs if a != u.outer_ctor):x}.cpp"
+
+
+def header_name(u: Pair) -> str:
+    return file_name(u)[:-len(".cpp")] + ".h"
+
+
+def include_path(u: Pair) -> str:
+    return f"unsorted/holders/{header_name(u)}"
 
 
 DECL_RE = re.compile(r"^\s*(?:class|struct)\s+(Unk_[0-9a-f]+)\b[^;{]*\{", re.M)
@@ -413,12 +499,17 @@ def cmd_write(args) -> None:
     only = {int(x, 16) - BASE for x in args.only.read_text(encoding="utf-8").split()} if args.only else None
     units, _ = select(candidates(m), rows, hand, taken, only, args.all)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for p in OUT_DIR.glob("*.cpp"):
+    for p in [*OUT_DIR.glob("*.cpp"), *OUT_DIR.glob("*.h")]:
         p.unlink()
     paths = []
     for u in units:
-        path = OUT_DIR / file_name(u)
-        path.write_text(render(u), encoding="utf-8", newline="\n")
+        for path, text in ((OUT_DIR / header_name(u), render_header(u)), (OUT_DIR / file_name(u), render(u))):
+            path.write_text(text, encoding="utf-8", newline="\n")
+            paths.append(path)
+    ctors = render_ctors(units)
+    if ctors is not None:
+        path = OUT_DIR / CTORS_FILE
+        path.write_text(ctors, encoding="utf-8", newline="\n")
         paths.append(path)
     if paths and not clang_format(paths):
         print("clang-format isn't on PATH: format the written files before committing them", file=sys.stderr)
