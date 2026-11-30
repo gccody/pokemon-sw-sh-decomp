@@ -237,6 +237,26 @@ def test_init_open_sync(repo, monkeypatch):
     assert [e["event"] for e in swarm.read_events()][-2:] == ["landed", "sync"]
 
 
+def test_rebase_onto_other_prs(repo, monkeypatch):
+    monkeypatch.setattr(swarm, "gh", FakeGh())
+    assert swarm.main(["init"]) == 0
+    _commit(repo, "u1.cpp", "x\n", "pokecamp: Unk_1's members")
+    assert swarm.main(["rebase", "--no-check"]) == 0  # nothing new on master
+    _git(repo, "switch", "-q", "--detach", "origin/master")
+    _commit(repo, "gen.py", "g\n", "somegen.py: a generator landed")
+    _git(repo, "push", "-q", "origin", "HEAD:master")
+    _git(repo, "switch", "-q", "swarm/batch-1")
+    assert swarm.main(["rebase", "--no-check"]) == 0
+    s = swarm.load_state()
+    assert s.base == _git(repo, "rev-parse", "origin/master")
+    assert _git(repo, "log", "--format=%s", "origin/master..HEAD").splitlines() == ["pokecamp: Unk_1's members"]
+    assert swarm.read_events()[-1]["event"] == "rebase"
+    s.open.append(swarm.OpenBatch(1, 9, "u", "abc", ["u1"], 0.0))
+    swarm.save_state(s)
+    with pytest.raises(SystemExit, match="is open"):
+        swarm.main(["rebase", "--no-check"])
+
+
 def test_refuses_main_checkout(repo, monkeypatch):
     monkeypatch.setattr(swarm, "main_checkout", lambda: repo)
     with pytest.raises(SystemExit, match="main checkout"):

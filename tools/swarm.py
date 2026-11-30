@@ -678,6 +678,47 @@ def do_sync(s: State) -> int:
     return 0
 
 
+def do_rebase(s: State, check: bool) -> int:
+    """Rebase the batch onto origin/master when other PRs (tooling, generators) landed.
+
+    Only with no batch PR open: `sync` replays the batch onto master from the open PR's
+    head, which a rebase here would rewrite. Updates the batch's base, so the next PR's
+    body lists only the batch's own commits. With `check`, runs a full check.py after.
+    """
+    if s.open:
+        raise SystemExit(f"batch PR #{s.open[0].pr} is open: `sync` rebases the batch once it lands")
+    t0 = time.time()
+    git("fetch", "-q", "origin")
+    if git("status", "--porcelain", "--untracked-files=no"):
+        raise SystemExit("uncommitted changes to tracked files: commit them before rebasing")
+    new = git("log", "--oneline", f"{s.branch}..origin/master")
+    if not new:
+        print(f"{s.branch} is already on origin/master")
+        return 0
+    r = subprocess.run(["git", "rebase", "-q", "origin/master", s.branch], cwd=ROOT,
+                       capture_output=True, text=True)
+    if r.returncode:
+        subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
+        raise SystemExit(f"rebasing {s.branch} onto origin/master failed (aborted):\n{r.stdout}{r.stderr}")
+    s.base = git("rev-parse", "origin/master")
+    save_state(s)
+    print(f"{s.branch} rebased onto origin/master ({s.base[:10]}), past:\n{new}")
+    if check:
+        out = subprocess.run([venv_python(), "tools/check.py"], cwd=ROOT, capture_output=True, text=True).stdout
+        summary = [ln for ln in out.splitlines() if ln.endswith("not matching")]
+        log = STATE.parent / f"check-rebase-{s.base[:10]}.log"
+        log.write_text(out, encoding="utf-8")
+        print(f"check.py: {summary[-1] if summary else 'no summary'} (full output: {log.name})")
+    log_event("rebase", seconds=round(time.time() - t0, 1))
+    return 0
+
+
+def cmd_rebase(args) -> int:
+    s = load_state()
+    ensure_batch_worktree(s)
+    return do_rebase(s, not args.no_check)
+
+
 def cmd_open(args) -> int:
     s = load_state()
     ensure_batch_worktree(s)
@@ -757,6 +798,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--title")
     p.add_argument("--dry-run", action="store_true", help="write the body, push nothing")
     sub.add_parser("sync", help="rebase the batch onto origin/master after the open batch PR landed")
+    p = sub.add_parser("rebase", help="rebase the batch onto origin/master after other PRs landed (no batch PR open)")
+    p.add_argument("--no-check", action="store_true", help="don't run a full check.py afterwards")
     sub.add_parser("status", help="the batch, its PR and the workers")
     p = sub.add_parser("metrics", help="rates from .swarm/metrics.jsonl (and CI runs from gh)")
     p.add_argument("--since", help="only events from this local time (YYYY-MM-DDTHH:MM) or epoch second on: "
@@ -764,7 +807,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-ci", action="store_true")
     args = ap.parse_args(argv)
     return {"init": cmd_init, "brief": cmd_brief, "start": cmd_start, "finish": cmd_finish, "open": cmd_open,
-            "sync": cmd_sync, "status": cmd_status, "metrics": cmd_metrics}[args.cmd](args)
+            "sync": cmd_sync, "rebase": cmd_rebase, "status": cmd_status, "metrics": cmd_metrics}[args.cmd](args)
 
 
 if __name__ == "__main__":
