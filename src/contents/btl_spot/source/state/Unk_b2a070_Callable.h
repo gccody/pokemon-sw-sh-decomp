@@ -53,7 +53,7 @@ template <class T>
 class Unk_b2a070_Optional {
 public:
     Unk_b2a070_Optional() : m_has(false) {}
-    explicit Unk_b2a070_Optional(const T& value) : m_has(true), m_value(value) {}
+    explicit Unk_b2a070_Optional(T value) : m_value(value) { m_has = true; }
     ~Unk_b2a070_Optional() {
         if (m_has)
             m_has = false;
