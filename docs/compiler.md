@@ -2028,7 +2028,8 @@ and sessions, the game's `prog/network`) was built like gflib3, with the
 protobuf runtime's headers and the generated ones on its include path.**
 `src/gflnet3`, `src/network` and the directories with the other subsystems'
 channels (`src/battle/battle_logic`, `src/contents/btl_spot`,
-`src/contents/comp_organize`) share one `pkmn_library_settings` entry
+`src/contents/comp_organize`, `src/contents/pokecamp/source`) share one
+`pkmn_library_settings` entry
 (`CMakeLists.txt`, after the generated code's): gflib3's defines and libc++
 headers, protobuf's `HAVE_PTHREAD` and `GOOGLE_PROTOBUF_NO_RTTI` (the headers
 read them), and `INCLUDES lib/protobuf` plus every directory with `.proto`
