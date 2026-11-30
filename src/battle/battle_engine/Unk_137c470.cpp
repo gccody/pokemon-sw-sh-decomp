@@ -1,6 +1,8 @@
 // Scope: common
-// The virtual functions of Unk_2432c78 and the bits of its two tables.
+// The virtual functions of Unk_2432c78 and the bits of its two tables, and
+// the destructor of Unk_23cfdd8 (Unk_137c470_Unk_23cfdd8.h).
 #include "battle/battle_engine/Unk_137c470.h"
+#include "battle/battle_engine/Unk_137c470_Unk_23cfdd8.h"
 
 // The object field_60 comes from (0x7100b4c070 hands out what it holds at
 // +0x3830), as Unk_24ba5a8 holds it.
@@ -178,4 +180,33 @@ void Unk_2432c78::Unk_137cb80(s32 index, u32 bit, bool value) {
     u8 old = bits;
     u8 mask = 1 << (bit % 8);
     bits = value ? old & ~mask : old | mask;
+}
+
+// 0x7100b4b920, 0x7100b4bf50 (D0), 0x7100b4bed0 and 0x7100b4bfd0 (thunks)
+// NON_MATCHING: the thunks. The original addresses the deleter's fields from
+// the object's start (this - 0x48, kept with a writeback store of the
+// vptr), the owned pointer and field_58 from the thunk's own `this`; clang
+// folds them all into the thunk's `this`. The D2 and D0 match.
+Unk_23cfdd8::~Unk_23cfdd8() {
+    field_58.Unk_b59e20();
+}
+
+// 0x7100b56650: the handle of what the owned object holds.
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_b56650(void* self);
+
+// Runs 0x7100b5ec00 on what the handle holds, if it's still there.
+static void Unk_RunLocked(Unk_239a418_Handle* handle) {
+    Unk_239a418_Ref<Unk_23d08c0> object =
+        handle != nullptr ? Unk_Lock<Unk_23d08c0>(handle) : Unk_239a418_Ref<Unk_23d08c0>();
+    object.m_ptr->Unk_b5ec00();
+}
+
+// 0x7100b4c090
+bool Unk_23cfdd8::Unk_b4c090(u32 value) {
+    bool done = field_58.Unk_b58b50(value);
+    if (done) {
+        Unk_239a418_Ref<Unk_239a418_Handle> handle = Unk_b56650(field_3830.get());
+        Unk_RunLocked(handle.m_ptr);
+    }
+    return done;
 }
