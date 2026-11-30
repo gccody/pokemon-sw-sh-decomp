@@ -8,6 +8,10 @@
 // copies of one body, as operator delete is empty. Placeholder names: rename
 // once the classes are known.
 #include <functional>
+#include <memory>
+#include <new>
+#include <utility>
+#include <vector>
 
 #include <types.h>
 
@@ -105,4 +109,155 @@ void Unk_23d8a10::vf11() {
         Unk_6194a0(target, 4);
     };
     Unk_b46790(object.m_ptr, callback);
+}
+
+// The functions of the callables vf8 makes, by the callable they go in: what
+// it calls (the first two in src/unsorted/Unk_c0b2b0.cpp, the next two in
+// src/unsorted/Unk_c0b7b0.cpp and src/unsorted/Unk_c0bb10.cpp), then three
+// written as leaves (src/unsorted/leaf). Hidden, as in
+// src/unsorted/Unk_c00060.cpp: the original takes their addresses with
+// adrp/add.
+struct Unk_c0b480_arg0;
+struct Unk_c0b580_arg0;
+struct Unk_c0b7c0_arg0;
+struct Unk_c0bb20_arg0;
+struct Unk_c0be80_arg0;
+bool Unk_c0b480(const Unk_c0b480_arg0* self) __attribute__((visibility("hidden")));
+void Unk_c0b580(const Unk_c0b580_arg0* self) __attribute__((visibility("hidden")));
+void Unk_c0b7c0(const Unk_c0b7c0_arg0* self) __attribute__((visibility("hidden")));
+void Unk_c0bb20(const Unk_c0bb20_arg0* self) __attribute__((visibility("hidden")));
+void Unk_c0be80(const Unk_c0be80_arg0* self) __attribute__((visibility("hidden")));
+
+void Unk_c0b550_update() __attribute__((visibility("hidden")));
+void Unk_c0b6d0_update() __attribute__((visibility("hidden")));
+void Unk_c0b9b0_update() __attribute__((visibility("hidden")));
+void Unk_c0bd10_update() __attribute__((visibility("hidden")));
+void Unk_c0bfa0_update() __attribute__((visibility("hidden")));
+
+struct Unk_c0b560;
+struct Unk_c0b560_arg1;
+void Unk_c0b560_set(const Unk_c0b560* self, Unk_c0b560_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0b570;
+struct Unk_c0b570_arg1;
+void Unk_c0b570_set(const Unk_c0b570* self, Unk_c0b570_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0b7a0;
+struct Unk_c0b7a0_arg1;
+void Unk_c0b7a0_set(const Unk_c0b7a0* self, Unk_c0b7a0_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0b7b0;
+struct Unk_c0b7b0_arg1;
+void Unk_c0b7b0_set(const Unk_c0b7b0* self, Unk_c0b7b0_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0bb00;
+struct Unk_c0bb00_arg1;
+void Unk_c0bb00_set(const Unk_c0bb00* self, Unk_c0bb00_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0bb10;
+struct Unk_c0bb10_arg1;
+void Unk_c0bb10_set(const Unk_c0bb10* self, Unk_c0bb10_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0be60;
+struct Unk_c0be60_arg1;
+void Unk_c0be60_set(const Unk_c0be60* self, Unk_c0be60_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0be70;
+struct Unk_c0be70_arg1;
+void Unk_c0be70_set(const Unk_c0be70* self, Unk_c0be70_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0c050;
+struct Unk_c0c050_arg1;
+void Unk_c0c050_set(const Unk_c0c050* self, Unk_c0c050_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_c0c060;
+struct Unk_c0c060_arg1;
+void Unk_c0c060_set(const Unk_c0c060* self, Unk_c0c060_arg1* value)
+    __attribute__((visibility("hidden")));
+
+// A callable that holds the command: what it holds goes in first, then its
+// functions.
+class Unk_23d8a10_Callable : public Unk_23d4470_Callable {
+public:
+    template <class Call, class Destroy, class Copy, class Move>
+    Unk_23d8a10_Callable(Unk_23d8a10* command,
+                         Call* call,
+                         Destroy* destroy,
+                         Copy* copy,
+                         Move* move) {
+        *reinterpret_cast<Unk_23d8a10**>(field_20) = command;
+        field_0 = reinterpret_cast<u64>(call);
+        field_8 = reinterpret_cast<void (*)(void*)>(destroy);
+        field_10 = reinterpret_cast<u64>(copy);
+        field_18 = reinterpret_cast<u64>(move);
+    }
+};
+
+// Puts a callable of type T in place of what `callable` holds, disposing of
+// that first.
+template <class T, class... Args>
+void Unk_23d4470_Emplace(Unk_23d4470_Callable& callable, Args&&... args) {
+    callable.~Unk_23d4470_Callable();
+    ::new (static_cast<void*>(&callable)) T(std::forward<Args>(args)...);
+}
+
+// A callable allocated on its own: made zeroed, storage and all.
+class Unk_bff150_Slot : public Unk_23d4470_Callable {};
+
+using Unk_bff150_SlotPtr = std::unique_ptr<Unk_bff150_Slot, Unk_23f4660_Deleter>;
+
+// An entry of the list: a flag and two callables.
+struct Unk_bff150_Entry {
+    bool field_0;
+    Unk_bff150_SlotPtr field_8;
+    Unk_bff150_SlotPtr field_28;
+};
+static_assert(sizeof(Unk_bff150_Entry) == 0x48, "Unk_bff150_Entry");
+PKMN_OFFSET_ASSERT(Unk_bff150_Entry, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_bff150_Entry, field_28, 0x28);
+
+using Unk_bff150_EntryPtr = std::unique_ptr<Unk_bff150_Entry, Unk_23f4660_Deleter>;
+
+// What a command's +0x340 is: a list of those entries, with its allocator.
+class Unk_bff150_List : public Unk_239a418 {
+public:
+    std::vector<Unk_bff150_EntryPtr, Unk_2771620_Allocator<Unk_bff150_EntryPtr>> field_60;
+};
+PKMN_OFFSET_ASSERT(Unk_bff150_List, field_60, 0x60);
+
+// Allocates a T from `allocator` and constructs it, zeroed, with the
+// allocator current: Unk_2771620_MakeUnique, but the unique_ptr is made
+// before the allocator stops being current (the scope ends after the return
+// value is made). Kept in a local, its stores come before the scope's end.
+template <class T>
+std::unique_ptr<T, Unk_23f4660_Deleter> Unk_bff150_Make(Unk_239a418_Allocator* allocator) {
+    void* p = allocator->vf2(sizeof(T), alignof(T));
+    Unk_2771620_Scope scope(allocator);
+    return std::unique_ptr<T, Unk_23f4660_Deleter>(
+        ::new (p) T(), Unk_23f4660_Deleter{allocator, sizeof(T), alignof(T)});
+}
+
+// 0x7100c0a530
+u32 Unk_23d8a10::vf8() {
+    {
+        Unk_239a418_Ref<Unk_bff150_List> list(static_cast<Unk_bff150_List*>(field_340.m_ptr));
+        Unk_bff150_EntryPtr entry = Unk_bff150_Make<Unk_bff150_Entry>(list.m_ptr->field_8);
+        entry->field_0 = false;
+        entry->field_8 = Unk_bff150_Make<Unk_bff150_Slot>(list.m_ptr->field_8);
+        Unk_23d4470_Emplace<Unk_23d8a10_Callable>(*entry->field_8, this, &Unk_c0b480,
+                                                  &Unk_c0b550_update, &Unk_c0b560_set,
+                                                  &Unk_c0b570_set);
+        entry->field_28 = Unk_bff150_Make<Unk_bff150_Slot>(list.m_ptr->field_8);
+        Unk_23d4470_Emplace<Unk_23d8a10_Callable>(*entry->field_28, this, &Unk_c0b580,
+                                                  &Unk_c0b6d0_update, &Unk_c0b7a0_set,
+                                                  &Unk_c0b7b0_set);
+        list.m_ptr->field_60.push_back(std::move(entry));
+    }
+    Unk_23d4470_Emplace<Unk_23d8a10_Callable>(field_c0, this, &Unk_c0b7c0, &Unk_c0b9b0_update,
+                                              &Unk_c0bb00_set, &Unk_c0bb10_set);
+    Unk_23d4470_Emplace<Unk_23d8a10_Callable>(field_240, this, &Unk_c0bb20, &Unk_c0bd10_update,
+                                              &Unk_c0be60_set, &Unk_c0be70_set);
+    Unk_23d4470_Emplace<Unk_23d8a10_Callable>(field_2c0, this, &Unk_c0be80, &Unk_c0bfa0_update,
+                                              &Unk_c0c050_set, &Unk_c0c060_set);
+    return 1;
 }
