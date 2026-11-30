@@ -128,11 +128,14 @@ struct Unk_241b570_Target {
 };
 PKMN_OFFSET_ASSERT(Unk_241b570_Target, field_68, 0x68);
 
-// Something the owner finds (0x7100b44bb0), whose +0x401 flag vf9 and vf10
-// clear and set back. The second argument isn't read: an empty tag.
-struct Unk_b44bb0_Tag {};
-struct Unk_b44bb0_Found;
-Unk_b44bb0_Found* Unk_b44bb0(Unk_27771c8* owner, const Unk_b44bb0_Tag& tag);
+// What the owner finds (src/unsorted/Unk_59bee0.h: the lookup by type, its
+// instance 0x7100b44bb0 is tools/findgen.py's), whose +0x401 flag vf9 and vf10
+// clear and set back. Only declared here, so this TU doesn't instantiate it.
+struct Unk_23982a8;
+template <class T>
+struct Unk_59bee0_Tag {};
+template <class T>
+T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
 struct Unk_59a520;
 struct Unk_59a530;
 void Unk_59a520_set(Unk_59a520* self, bool value);
@@ -149,7 +152,7 @@ static Unk_27771c8* Unk_241b570_Owner(Unk_241b640* self) {
 
 // 0x71011620b0: clears the flag, if it's set, and remembers it did.
 void Unk_241b570::vf9() {
-    Unk_b44bb0_Found* found = Unk_b44bb0(Unk_241b570_Owner(this), {});
+    Unk_23982a8* found = Unk_59bee0<Unk_23982a8>(Unk_241b570_Owner(this), {});
     if (found != nullptr && Unk_59a530_getField401(reinterpret_cast<const Unk_59a530*>(found))) {
         Unk_59a520_set(reinterpret_cast<Unk_59a520*>(found), false);
         field_a1 = true;
@@ -158,7 +161,7 @@ void Unk_241b570::vf9() {
 
 // 0x71011621c0: sets the flag back, if vf9 cleared it.
 void Unk_241b570::vf10() {
-    Unk_b44bb0_Found* found = Unk_b44bb0(Unk_241b570_Owner(this), {});
+    Unk_23982a8* found = Unk_59bee0<Unk_23982a8>(Unk_241b570_Owner(this), {});
     if (field_a1) {
         if (found != nullptr)
             Unk_59a520_set(reinterpret_cast<Unk_59a520*>(found), true);
