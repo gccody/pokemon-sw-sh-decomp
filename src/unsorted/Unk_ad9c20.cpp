@@ -59,10 +59,19 @@ public:
         return static_cast<Unk_ad9c20_5f8*>(field_5f8.m_ptr);
     }
 
+    // Sets a text of the owner's message by its hash.
+    void Unk_ad9c20_SetText(u64 text) {
+        Unk_239a418* target = field_5e0.m_ptr;
+        u64 hash = text;
+        Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
+        Unk_67d450(target, &hash, object.m_ptr);
+    }
+
     // Sets the title pane from the owner's reference.
     void Unk_ad9c20_SetPane(const char* name) {
+        Unk_23f4760* body = &field_100;
         Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-        Unk_e83ac0(&field_100, name,
+        Unk_e83ac0(body, name,
                    reinterpret_cast<void*>(
                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.m_ptr))),
                    10);
@@ -84,119 +93,57 @@ void Unk_23c9c78::vf17() {
 }
 
 // 0x7100ad9c70
-// NON_MATCHING: block layout: the original repeats each case's hash store,
-// owner load and null test (only cases sharing a hash's top bits share a
-// tail); here every case joins at the store.
 void Unk_23c9c78::Unk_ad9c70(u32 title) {
     switch (title) {
-        case 0: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xe191bd648c1fb775;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 0:
+            Unk_ad9c20_SetText(0xe191bd648c1fb775);
             break;
-        }
-        case 1: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xcfb45c7f00dd6aab;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 1:
+            Unk_ad9c20_SetText(0xcfb45c7f00dd6aab);
             break;
-        }
-        case 2: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xcfb4617f00dd732a;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 2:
+            Unk_ad9c20_SetText(0xcfb4617f00dd732a);
             break;
-        }
-        case 3: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xcfb45d7f00dd6c5e;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 3:
+            Unk_ad9c20_SetText(0xcfb45d7f00dd6c5e);
             break;
-        }
-        case 4: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xcfb45b7f00dd68f8;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 4:
+            Unk_ad9c20_SetText(0xcfb45b7f00dd68f8);
             break;
-        }
-        case 5: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xe47884fb36f5007c;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 5:
+            Unk_ad9c20_SetText(0xe47884fb36f5007c);
             break;
-        }
-        case 6: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xcfb45e7f00dd6e11;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 6:
+            Unk_ad9c20_SetText(0xcfb45e7f00dd6e11);
             break;
-        }
-        case 7: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xe47885fb36f5022f;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 7:
+            Unk_ad9c20_SetText(0xe47885fb36f5022f);
             break;
-        }
-        case 8: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xd2ad522562d55552;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 8:
+            Unk_ad9c20_SetText(0xd2ad522562d55552);
             break;
-        }
-        case 9: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0x06be62e255098f43;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 9:
+            Unk_ad9c20_SetText(0x06be62e255098f43);
             break;
-        }
-        case 10: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0x7f17439186370fff;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 10:
+            Unk_ad9c20_SetText(0x7f17439186370fff);
             break;
-        }
-        case 11: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xfcf7518483c19f9f;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 11:
+            Unk_ad9c20_SetText(0xfcf7518483c19f9f);
             break;
-        }
     }
     Unk_ad9c20_SetPane("pane_T_btlspot_title_00");
 }
 
 // 0x7100ad9f00
-// NON_MATCHING: block layout: the original repeats each case's hash store,
-// owner load and null test (only cases sharing a hash's top bits share a
-// tail); here every case joins at the store.
 void Unk_23c9c78::Unk_ad9f00(u32 title) {
     switch (title) {
-        case 0: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xcfb45f7f00dd6fc4;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 0:
+            Unk_ad9c20_SetText(0xcfb45f7f00dd6fc4);
             break;
-        }
-        case 1: {
-            Unk_239a418* target = field_5e0.m_ptr;
-            u64 hash = 0xcfb4627f00dd74dd;
-            Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
-            Unk_67d450(target, &hash, object.m_ptr);
+        case 1:
+            Unk_ad9c20_SetText(0xcfb4627f00dd74dd);
             break;
-        }
     }
     Unk_ad9c20_SetPane("pane_T_btlspot_title_01");
 }
