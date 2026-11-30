@@ -647,6 +647,19 @@ def test_decode_params():
     assert leafgen.encode_params(["const Foo&"]) is None and leafgen.encode_params(["Foo* const"]) is None
     assert leafgen.decode_params("Rv", refs=True) is None
     assert leafgen.decode_params("PKP3Foo") == ["const Foo**"]   # without refs, as it always spelled it
+    # class templates' specializations (refs): the template's name, its arguments, then the specialization
+    # are substitution candidates
+    ref = "Unk_239a418_Ref<Unk_239a418>"
+    for codes, subs, types in (
+            ("Pv15Unk_239a418_RefI11Unk_239a418ES3_S3_mm", ["Unk_23dc940"], ["void*", ref, ref, ref, "u64", "u64"]),
+            ("P17Unk_d047b0_ObjectPv15Unk_239a418_RefI11Unk_239a418ES4_", [], ["Unk_d047b0_Object*", "void*", ref, ref]),
+            ("RK3FooIP3BarS1_E", [], ["const Foo<Bar*, Bar*>&"]),
+            ("3FooI3BarES_IS1_E", [], ["Foo<Bar>", "Foo<Foo<Bar>>"])):
+        assert leafgen.decode_params(codes, subs, refs=True) == types
+        assert leafgen.encode_params(types, subs, refs=True) == codes
+    assert leafgen.encode_params(["Foo< Bar >"], refs=True) == "3FooI3BarE"
+    assert leafgen.decode_params("3FooI3BarE") is None and leafgen.encode_params(["Foo<Bar>"]) is None
+    assert leafgen.decode_params("3FooIE", refs=True) is None and leafgen.decode_params("3FooI3Bar", refs=True) is None
 
 
 def test_code_references():
