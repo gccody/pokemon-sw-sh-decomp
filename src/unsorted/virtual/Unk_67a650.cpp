@@ -148,33 +148,3 @@ void Unk_23a0f38::vf16() {}
 u32 Unk_23a0f38::vf17() {
     return 0;
 }
-
-class Unk_23a10b8 {
-public:
-    virtual ~Unk_23a10b8();
-    virtual void vf2();
-    virtual void vf3();
-};
-
-// 0x7100681630
-void Unk_23a10b8::vf2() {}
-
-class Unk_23a10e8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-};
-
-// 0x71006816b0
-void Unk_23a10e8::vf0() {}
-
-class Unk_23a1108 : public Unk_239a4c0 {
-public:
-    ~Unk_23a1108() override;
-    u8 _54[0xc];
-    Unk_239a418_Ref<Unk_239a418> field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_23a1108, field_60, 0x60);
-
-// 0x7100681a50: its key function
-Unk_23a1108::~Unk_23a1108() {}
