@@ -37,14 +37,19 @@ PKMN_OFFSET_ASSERT(Unk_12f9ef0_Info, field_18, 0x18);
 void Unk_12f9ef0(Unk_12f9ef0_Info* info, const Unk_762fd0* pokemon);
 
 // An entry of the table: a bit per form in each of field_0 (which one by the
-// info's field_8 and field_c; bit 63 when its field_14 is 2), and a bit per
-// value of 0x7100762fd0 in field_20_2.
+// info's field_8 and field_c; bit 63 when its field_14 is 2), a bit per
+// value of 0x7100762fd0 in field_20_2, then the form number (field_20_15), a
+// flag that Unk_1379170's field_14 == 2 sets (field_20_28), and its field_8
+// (field_20_29) and field_c (field_20_31).
 struct Unk_2432ae0_Entry {
     u64 field_0[4];
     u32 field_20_0 : 1;
     u32 field_20_1 : 1;
     u32 field_20_2 : 13;
-    u32 _20_15 : 17;  // unknown: the original reads the bits as a whole word
+    u32 field_20_15 : 13;
+    u32 field_20_28 : 1;
+    u32 field_20_29 : 2;
+    u32 field_20_31 : 1;
     u32 field_24;
     u8 _28[0x8];
 };
@@ -60,27 +65,32 @@ PKMN_SIZE_ASSERT(Unk_2432ae0_Record, 0x20);
 // The block: what goes to the store.
 struct Unk_2432ae0_T {
     Unk_2432ae0_Entry field_0[400];
-    u8 _4b00[0x2];
+    u16 field_4b00;
     u8 field_4b02;
     u8 field_4b03;
     u8 _4b04[0x4];
     Unk_2432ae0_Record field_4b08[4];
-    u64 field_4b88;
+    u64 field_4b88 = 0;
     bool field_4b90;
     u8 _4b91[0x7];
     u64 field_4b98;
-    u8 _4ba0[0x10];
+    u8 _4ba0[0x8];
+    bool field_4ba8;
+    u8 _4ba9[0x7];
 };
 PKMN_SIZE_ASSERT(Unk_2432ae0_T, 0x4bb0);
+PKMN_OFFSET_ASSERT(Unk_2432ae0_T, field_4b00, 0x4b00);
 PKMN_OFFSET_ASSERT(Unk_2432ae0_T, field_4b02, 0x4b02);
 PKMN_OFFSET_ASSERT(Unk_2432ae0_T, field_4b08, 0x4b08);
 PKMN_OFFSET_ASSERT(Unk_2432ae0_T, field_4b88, 0x4b88);
 PKMN_OFFSET_ASSERT(Unk_2432ae0_T, field_4b90, 0x4b90);
 PKMN_OFFSET_ASSERT(Unk_2432ae0_T, field_4b98, 0x4b98);
+PKMN_OFFSET_ASSERT(Unk_2432ae0_T, field_4ba8, 0x4ba8);
 
 class Unk_2432ae0 : public Unk_2431de8 {
 public:
     Unk_2432ae0();
+    Unk_2432ae0(const Unk_2432ae0& other);
     ~Unk_2432ae0() override;
     void vf7() override;
     void vf8() override;
