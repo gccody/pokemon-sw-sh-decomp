@@ -116,7 +116,7 @@ with what each one is. Sizes are in bytes.
 | `296547a67418`, `222ff6e7f996`, `37eca2161ff2` | 36x100, 19x168, 17x344 | `vf_type`s and guarded static type getters | typegen's (TG5) |
 | `1bfe058727dd`, `5c30bf8cce24`, `205edf23deec`, `4ac03d6b68b5` | 34x92, 30x76, 30x88, 27x16 | net_request's callables' operations (call, destroy, copy, invoke of a lambda holding two refs; seeds `Unk_1086cf0_call`, ...) | file-local in the original: they come with their builders (hand units) |
 | `2117cc22591b`, `8ee38cff5422` | 21x36, 21x16 | `std::__function::__func` operations of lambdas | the same |
-| `2f425629d004` | 32x260 | makers of the 0x720-byte objects above: `Unk_New::Create<T>` out of line (the call at +0x24, a different T each), then `Unk_c386f0` and `Unk_672c10` (both U, unnamed) with the object's refs at +0x70/+0x78 | a hand seed first (the two callees and the class), then a generator: +32 |
+| `2f425629d004` | 32x260 | makers of objects (mostly 0x720 bytes): `Unk_New::Create<T>` out of line (the call at +0x24, a different T each), then `Unk_c386f0` and `Unk_672c10` with the object's refs at +0x70/+0x78 | done: `tools/makergen.py` (`Unk_1253b10_Make<T>`, src/unsorted/Unk_1253b10.h, +27); left: 3 whose `Create<T>` stores no vtable alone, 1 a second `Create` of a class another makes |
 | `221fe221b37f` | 30x28 | a pointer-to-member call through a bound object (`ldp x8, x2, [x0]` ...), 2 O seeds | probably callables' operations again: hand |
 | `03edb9a45052`, `6ac1feb02d76`, `470af4b940b7`, `b9cc1075ec51`, ... | 32, 23, 23, 22 x8 | family 7 thunks with other adjustments | waits on their targets |
 | the `0x7100899xxx` cluster: `ce24c75aa884`, `3913c6a54df2`, `0257eb00b832`, `500cf4a1b47a`, ... (about 25 shapes x 10) | ~250 | one class template instantiated 10 times in game/battle_logic (vtable group `0x71023b8138`: 5 vtables, a 14-slot primary, D2/D0, slots 7-13, thunks), with `10540ae9217f` (10x1108) and `fb811352ea2f` (23x480) next to it. No instance is written. | the biggest single target left: one hand-written instance, then a clone generator |
@@ -244,6 +244,11 @@ page gave, each with a check.py count on its own base:
   every U member of the four seeds' shapes, the paths read from the ADRP + ADD before
   each call of `Unk_c46830`. `Unk_27e15e0_Layout` (src/unsorted/Unk_f67230.h) now has
   its second name as `field_30`.
+- Objects made on an allocator and added to a manager (`tools/makergen.py`,
+  `src/unsorted/makers`, +27, 2026-11-30): `Unk_1253b10_Make<T>`'s
+  instances, spawngen's kind with the allocator passed in and the
+  handle from slot 2. Whether an instance takes the allocator reference
+  (26 do) is read from its `Create<T>` (it reads x2 before its first call).
 - Steps made and added to their manager (`tools/spawngen.py`, `src/unsorted/spawns`, +37):
   shape `080af53fb2d0` (41x276, listed as a lookup through a global manager) is
   `Unk_8e1ef0<T>(Unk_8e1ef0_Manager*)` (src/unsorted/Unk_8e1ef0.h; hand-written instance
