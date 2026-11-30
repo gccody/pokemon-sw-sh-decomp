@@ -5,37 +5,6 @@
 
 #include "gflib3/Unk_239a418.h"
 
-// 0x710111aa90
-void Unk_111aa90_update() {}
-
-struct Unk_111aaa0 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_111aaa0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_111aaa0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_111aaa0, field_10, 0x10);
-
-// 0x710111aaa0
-void Unk_111aaa0_set(const Unk_111aaa0* self, Unk_111aaa0* value) {
-    *value = *self;
-}
-
-struct Unk_111aac0 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_111aac0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_111aac0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_111aac0, field_10, 0x10);
-
-// 0x710111aac0
-void Unk_111aac0_set(const Unk_111aac0* self, Unk_111aac0* value) {
-    *value = *self;
-}
-
 struct Unk_111bb10 {
     Unk_239a418* field_0;
 };
