@@ -318,3 +318,64 @@ void Unk_b07630_call(const Unk_b07460* self) {
     if (self->field_10 != nullptr && self->field_10->field_54.load() != 0)
         target->field_98 = self->field_8;
 }
+
+// What the optional at +0xac of Unk_23cdd28 holds (0x40 bytes, aligned to 4).
+struct Unk_23cdd28_B0 {
+    u32 field_0[0x10];
+};
+static_assert(sizeof(Unk_23cdd28_B0) == 0x40, "Unk_23cdd28_B0");
+
+// A state (vtable 0x71023cdd28, its vf7 and vf8 0x7100b0fcf0 and
+// 0x7100b10130), 0x108 bytes.
+// claims Unk_23cdd28
+class Unk_23cdd28 : public Unk_23c93a0 {
+public:
+    // 0x7100accd70
+    Unk_23cdd28(Unk_239a418_Ref<Unk_239a418> field_60, Unk_239a418_Ref<Unk_239a418> field_68)
+        : Unk_23c93a0(field_60, field_68),
+          field_88(0x18),
+          field_8c(false),
+          field_94(false),
+          field_98(),
+          field_a0(false),
+          field_a8(false),
+          field_f0(0),
+          field_f8(),
+          field_100() {}
+    ~Unk_23cdd28() override;
+    void vf7() override;
+    u32 vf8() override;
+    void vf9() override;
+
+    u32 field_88;
+    bool field_8c;
+    u32 field_90;
+    bool field_94;
+    Unk_239a418_Ref<Unk_239a418> field_98;
+    bool field_a0;
+    u32 field_a4;
+    bool field_a8;
+    Unk_23cd6f8_Optional<Unk_23cdd28_B0> field_ac;
+    u64 field_f0;
+    Unk_239a418_Ref<Unk_239a418> field_f8;
+    Unk_239a418_Ref<Unk_239a418> field_100;
+};
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_8c, 0x8c);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_94, 0x94);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_ac, 0xac);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_f0, 0xf0);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_23cdd28, field_100, 0x100);
+PKMN_SIZE_ASSERT(Unk_23cdd28, 0x108);
+
+// 0x7100b10120
+void Unk_23cdd28::vf9() {}
+
+// 0x7100accc50
+template Unk_23cdd28* Unk_New::Create<Unk_23cdd28>(Unk_239a418_Allocator*,
+                                                   Unk_239a418_Ref<Unk_239a418>&&,
+                                                   Unk_239a418_Ref<Unk_239a418>&&);
