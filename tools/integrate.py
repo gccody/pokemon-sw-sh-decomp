@@ -426,6 +426,11 @@ def worktree_of(branch: str) -> Path | None:
     return None
 
 
+def formatted_sources(paths: list[str]) -> list[str]:
+    """The paths clang-format applies to (C/C++ under src/; lib/ keeps upstream formatting) that exist."""
+    return [p for p in paths if p.startswith("src/") and p.endswith(FORMATTED) and (ROOT / p).exists()]
+
+
 def clang_format_exe() -> str | None:
     return shutil.which("clang-format") or next(
         (str(p) for p in (ROOT / ".venv" / "bin" / "clang-format", ROOT / ".venv" / "Scripts" / "clang-format.exe")
@@ -541,6 +546,12 @@ def main(argv: list[str] | None = None) -> int:
     for p in leafgen.adopt():
         rel = p.relative_to(ROOT).as_posix()
         retyped += [rel] if rel not in retyped else []
+    # The tools' rewrites (a claimed class or a stale definition cut out) can leave a blank
+    # line clang-format wants gone: format them, as CI checks every tracked file.
+    rewritten = formatted_sources(retyped)
+    cf = clang_format_exe()
+    if rewritten and cf:
+        run([cf, "-i", *rewritten])
     rows_now = {f"0x{r.sword + BASE:x}": r for r in read_functions_csv() if r.sword is not None}
     for s in sidecar.get("statuses", []):
         r = rows_now.get(s["addr"].lower())
@@ -574,7 +585,7 @@ def main(argv: list[str] | None = None) -> int:
     # 5. tests
     if not args.skip_tests:
         changed = git("diff", "--name-only", f"{orig}..HEAD").splitlines()
-        fmt = [p for p in changed if p.startswith("src/") and p.endswith(FORMATTED) and (ROOT / p).exists()]
+        fmt = formatted_sources([*changed, *(p for p in retyped if p not in changed)])
         steps = [[py, "tools/lint.py"], [py, "-m", "pytest", "-q", "-x"], [py, "-m", "ruff", "check", "."]]
         cf = clang_format_exe()
         if fmt and cf:
