@@ -81,15 +81,7 @@ Unk_5cfaf0_Name Unk_d0c0_String::Unk_5cfaf0() const {
 }
 
 // 0x71005cfb90
-// NON_MATCHING: store order. The original initialises +0x58, +0x60 and +0x68
-// in Unk_2399470's own default constructor (the empty string's hash, "" and
-// 0), before this class's vptrs; src/unsorted/Unk_d0c0.h doesn't declare one.
-// With `Unk_2399470() : field_58(0xcbf29ce484222645), field_60(""),
-// field_68(0) {}` there and the three assignments gone, this matches.
 Unk_2399408::Unk_2399408(const char* str) {
-    field_68 = 0;
-    field_58 = Unk_5cfaf0_Name::Hash("");
-    field_60 = "";
     Unk_239a418_Allocator* allocator = Unk_24ba100->field_8;
     size_t length = strlen(str);
     field_70 = static_cast<char*>(allocator->vf2(length + 1, 8));
