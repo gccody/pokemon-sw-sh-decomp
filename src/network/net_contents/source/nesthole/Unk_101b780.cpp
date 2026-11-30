@@ -32,7 +32,6 @@ class Unk_24086f8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::NestholeAsyncDataHolder>;
 
-    ~Unk_24086f8() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_10202d0(const pb::NestholeTimeLimit& nestholeTimeLimit,

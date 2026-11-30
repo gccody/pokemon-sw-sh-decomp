@@ -28,7 +28,6 @@ class Unk_23d3a80 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::CompOrganizeDataHolder>;
 
-    ~Unk_23d3a80() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_bb7eb0(const messages::Regulation& regulation, Unk_239a418_Allocator* heap);

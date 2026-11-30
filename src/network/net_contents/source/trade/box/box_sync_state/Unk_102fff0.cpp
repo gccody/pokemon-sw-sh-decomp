@@ -26,7 +26,6 @@ class Unk_2409a48 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BoxSyncStateDataHolder>;
 
-    ~Unk_2409a48() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_1035480(const pb::BoxSendPokemon& boxSendPokemon, Unk_239a418_Allocator* heap);

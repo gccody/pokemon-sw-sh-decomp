@@ -25,7 +25,6 @@ class Unk_240a7e0 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::SyncSaveDataHolder>;
 
-    ~Unk_240a7e0() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_1041a10(const pb::SyncCommand& syncCommand, Unk_239a418_Allocator* heap);

@@ -29,11 +29,11 @@ public:
 };
 
 // The block channel (vtable 0x71023a34c8).
+// claims Unk_23a34b8
 class Unk_23a34b8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BlockDataHolder>;
 
-    ~Unk_23a34b8() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     bool Unk_6b7820(const pb::Result& result, u64 peer);
@@ -88,6 +88,11 @@ PKMN_OFFSET_ASSERT(Unk_23a33b8, field_168, 0x168);
 // 0x71006b7820
 bool Unk_23a34b8::Unk_6b7820(const pb::Result& result, u64 peer) {
     return Unk_6b89b0(Unk_6b8ad0(result, field_8), peer);
+}
+
+// 0x71006b8010
+u16 Unk_23a3578::vf7() {
+    return field_160;
 }
 
 // 0x71006b8020

@@ -28,7 +28,6 @@ class Unk_24056f8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::NetLiveAsyncDataHolder>;
 
-    ~Unk_24056f8() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_fea630(const pb::LiveStartSync& liveStartSync, Unk_239a418_Allocator* heap);
@@ -49,7 +48,6 @@ class Unk_24059d8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::NetLiveDataHolder>;
 
-    ~Unk_24059d8() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_fea2c0(const pb::LiveRegulation& liveRegulation, Unk_239a418_Allocator* heap);
