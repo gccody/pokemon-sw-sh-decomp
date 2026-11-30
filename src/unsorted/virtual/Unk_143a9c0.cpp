@@ -4,13 +4,6 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-// Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_1439d80(void* self);
-void Unk_1440750(void* self);
-void Unk_1443030(void* self);
-void Unk_1449740(void* self);
-void Unk_144c2d0(void* self);
-
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_eb8e80(u64);
 
@@ -66,48 +59,6 @@ PKMN_OFFSET_ASSERT(Unk_243b730, field_78, 0x78);
 // 0x710143bb10
 bool Unk_243b730::vf8() {
     return field_78->field_5cc != 0;
-}
-
-class Unk_243b980 {
-public:
-    virtual ~Unk_243b980();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-// 0x710143dc20
-void Unk_243b980::vf6() {
-    Unk_1439d80(this);
-}
-
-class Unk_243b9c8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x710143dc50
-void Unk_243b9c8::vf5() {
-    Unk_1439d80(this);
-}
-
-class Unk_243ba08 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x710143dc60
-void Unk_243ba08::vf0() {
-    Unk_1439d80(this);
 }
 
 class Unk_243ba30 {
@@ -237,48 +188,6 @@ u32 Unk_243bcf0::vf25() {
     return 1;
 }
 
-class Unk_243bc40 {
-public:
-    virtual ~Unk_243bc40();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-// 0x7101440100
-void Unk_243bc40::vf6() {
-    Unk_1440750(this);
-}
-
-class Unk_243bc88 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7101440130
-void Unk_243bc88::vf5() {
-    Unk_1440750(this);
-}
-
-class Unk_243bcc8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7101440140
-void Unk_243bcc8::vf0() {
-    Unk_1440750(this);
-}
-
 class Unk_243be38 {
 public:
     virtual ~Unk_243be38();
@@ -377,93 +286,9 @@ public:
     virtual void vf16();
 };
 
-// 0x7101442e80
-void Unk_243bf78::vf6() {
-    Unk_1443030(this);
-}
-
 // 0x71014420a0
 u32 Unk_243bf78::vf7() {
     return 1;
-}
-
-class Unk_243c010 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7101442f50
-void Unk_243c010::vf5() {
-    Unk_1443030(this);
-}
-
-class Unk_243c050 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7101442f60
-void Unk_243c050::vf0() {
-    Unk_1443030(this);
-}
-
-class Unk_243c120 {
-public:
-    virtual ~Unk_243c120();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
-// 0x71014496d0
-void Unk_243c120::vf6() {
-    Unk_1449740(this);
-}
-
-class Unk_243c1b8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7101449700
-void Unk_243c1b8::vf5() {
-    Unk_1449740(this);
-}
-
-class Unk_243c1f8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7101449710
-void Unk_243c1f8::vf0() {
-    Unk_1449740(this);
 }
 
 class Unk_243c338 {
@@ -580,46 +405,4 @@ u32 Unk_243c458::vf20() {
 // 0x710144be40
 u32 Unk_243c458::vf25() {
     return 1;
-}
-
-class Unk_243c3a8 {
-public:
-    virtual ~Unk_243c3a8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-// 0x710144c260
-void Unk_243c3a8::vf6() {
-    Unk_144c2d0(this);
-}
-
-class Unk_243c3f0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x710144c290
-void Unk_243c3f0::vf5() {
-    Unk_144c2d0(this);
-}
-
-class Unk_243c430 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x710144c2a0
-void Unk_243c430::vf0() {
-    Unk_144c2d0(this);
 }

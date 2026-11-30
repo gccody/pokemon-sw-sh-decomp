@@ -2242,12 +2242,29 @@ emitted with them, +36 in both games (63,108 matching, 1,149 not), none lost. `0
 them (`Unk_23e6640::Unk_GetType`, the vtable's name; the hand-written file's
 `M` copy is gone).
 
-The other 66 don't match: clang inlines the getter into `vf_type` (100-odd
-bytes) where the original tail-calls it. The original's inliner had more
-callers of the getter in its TU (`shouldBeDeferred`, "Type getters and kind
-tests" above); nothing here gives it those. `typegen.py weak` lists what's
-left (76 getters, 21 KB): the getter, the rename it needs, why it isn't
-written, and its callers.
+The other 66 didn't match: clang inlined the getter into `vf_type` (100-odd
+bytes) where the original tail-calls it. `typegen.py weak` lists what's
+left: the getter, the rename it needs, why it isn't written, and its callers.
+
+Most of those were in a file with other classes whose getters inline the
+same parents (2026-11-30): six forwarder classes on `Unk_23f4660`, say. There
+the parent's getter has six callers and clang calls it instead of inlining it
+into each; each class's getter, a level smaller, is then inlined into its
+`vf_type`. The original emitted each getter in its class's own TU, its chain
+inlined. So `partition(apart=...)` keeps a forwarder class out of a file
+with another class that inlines a type of its chain, unless they're in one
+file now (what matched together stays together). And `write` takes the
+forwarders it now writes out of vtables.py's files itself (`claims.drop`,
+the address-level `claims.py apply`: what a re-run of vtables.py, which skips
+them, would leave), so the renames no longer need `vtables.py write`. A trial
+of the 63 selected classes (renames on, `--only` their functions), then only
+those that matched whole, alone: 33 classes, +58 in both games (33 getters,
+25 destructors and thunks emitted with them; their 99 `vf_type`s and thunks,
+matched as forwarders before, renamed), none lost (63,472 matching, 1,165 not,
+on master at d5f976f0; 63,530 and 1,165 after). `typegen.py write --keep`
+reproduces the result. 41 forwarder classes' getters are left (11 KB): 30
+selected that still inline into `vf_type` alone in a file, 7 whose getter's
+chain or name isn't spelled, 4 declared with a `vf_type` elsewhere.
 Two fixes for the classes #420 gave emitted destructors (`emitted_dtors`):
 their `vf_type` thunks, written U on purpose, no longer drop the class from
 an `--only` rewrite, and a bare class whose thunks had matched isn't given

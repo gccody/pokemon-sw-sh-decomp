@@ -63,6 +63,42 @@ public:
     const Unk_239a418_Type* vf_type() override;
 };
 
+// The type 0x71027f1840.
+struct Unk_27f1840 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+
+// vtable 0x7102445600: vf_type and its thunks 0x71014f5160 (+0x48), 0x71014f5170 (+0x50).
+// Its getter is too big to be inlined: vf_type and the thunks tail-call it (0x71014f5220).
+// vf_type is its key function, so its vtable is emitted here, with the D0 and the
+// destructor thunks below: its destructor is implicit, and they are copies of the
+// object's D2.
+// 0x71014f5000
+// 0x71014f50c0
+// 0x71014f5110
+// 0x71014f5180
+// 0x71014f51d0
+// Its other virtual functions are declared only (written elsewhere, or not yet).
+class Unk_24455f0 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27f1840::Unk_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override;
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+};
+
 // vtable 0x7102445a48: vf_type and its thunks 0x71014fb880 (+0x48), 0x71014fb930 (+0x50).
 // Its base and its other functions aren't written here.
 class Unk_2445a38 : public Unk_239a418 {
@@ -126,6 +162,13 @@ const Unk_239a418_Type* Unk_2444f50::vf_type() {
 // 0x71014ecb50
 // 0x71014ecbc0
 const Unk_239a418_Type* Unk_24450e8::vf_type() {
+    return Unk_GetType();
+}
+
+// 0x71014f5050
+// 0x71014f5160
+// 0x71014f5170
+const Unk_239a418_Type* Unk_24455f0::vf_type() {
     return Unk_GetType();
 }
 
