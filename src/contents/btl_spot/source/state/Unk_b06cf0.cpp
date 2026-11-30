@@ -12,7 +12,9 @@
 
 #include <types.h>
 
+#include "contents/btl_spot/source/state/Unk_b182f0.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_New.h"
 #include "unsorted/Unk_23f43c8.h"
 
 // A value that may be there: a flag, then the value. Going clears the flag
@@ -43,6 +45,21 @@ public:
 // What 0x7100b077d0 makes (0x850 bytes, src/contents/btl_spot/source/state/
 // Unk_b15ef0.cpp): trivially destroyed.
 struct Unk_23cd6f8_Result {
+    // As the state's constructor (0x7100acca80) makes the one at +0xb8.
+    Unk_23cd6f8_Result()
+        : field_0(0),
+          field_4(0),
+          field_8(0),
+          field_c(0),
+          field_10(),
+          field_28(1),
+          field_2c(1),
+          field_30(0),
+          field_38(0),
+          field_40(0),
+          field_48(),
+          field_848(0) {}
+
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -67,40 +84,54 @@ struct Unk_23cd6f8_70 {
 static_assert(sizeof(Unk_23cd6f8_70) == 0x70, "Unk_23cd6f8_70");
 
 // 16 bytes the callables are given (as a pointer and a size), kept at +0xa8
-// and handed to the object of the state's object. Aligned to 4: the optional
+// and handed to the object of the state's object: two pairs of a flag and a
+// value (the constructor sets each by itself). Aligned to 4: the optional
 // that holds it has it at +4.
 struct Unk_23cd6f8_Value {
-    u32 field_0[4];
+    Unk_23cd6f8_Value() : field_0(0), field_4(0), field_8(0), field_c(0) {}
+
+    u8 field_0;
+    u32 field_4;
+    u8 field_8;
+    u32 field_c;
 };
 static_assert(sizeof(Unk_23cd6f8_Value) == 0x10, "Unk_23cd6f8_Value");
 
-// Its base, a class on Unk_23f43c8 (src/unsorted/virtual/Unk_acb730.cpp),
-// with the two values its constructor zeroes (part of 0x7100acca80, before
-// the derived vptrs are stored).
-class Unk_23c93a0 : public Unk_23f43c8 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23f43c8::Unk_GetType());
-        return &type;
-    }
+// A flag, and a value the constructor leaves alone.
+struct Unk_23cd6f8_Flagged {
+    Unk_23cd6f8_Flagged() : m_set(false) {}
 
-    const Unk_239a418_Type* vf_type() override;
-
-    u64 field_78;
-    u64 field_80;
+    bool m_set;
+    u32 m_value;
 };
-static_assert(sizeof(Unk_23c93a0) == 0x88, "Unk_23c93a0");
+static_assert(sizeof(Unk_23cd6f8_Flagged) == 0x8, "Unk_23cd6f8_Flagged");
 
+// The state, on Unk_23c93a0 (src/contents/btl_spot/source/state/
+// Unk_b182f0.h).
 // claims Unk_23cd6f8
 class Unk_23cd6f8 : public Unk_23c93a0 {
 public:
+    // 0x7100acca80
+    Unk_23cd6f8(Unk_239a418_Ref<Unk_239a418> field_60, Unk_239a418_Ref<Unk_239a418> field_68)
+        : Unk_23c93a0(field_60, field_68),
+          field_88(),
+          field_90(0),
+          field_98(0),
+          field_9c(false),
+          field_a4(0),
+          field_2ae0(false),
+          field_2b68(false),
+          field_2b78(false),
+          field_2b79(false),
+          field_2b7c(),
+          field_2b84() {}
     ~Unk_23cd6f8() override;
     void vf7() override;  // 0x7100b02720
     u32 vf8() override;   // 0x7100b02950
     void vf9() override;
 
     Unk_239a418_Ref<Unk_239a418> field_88;
-    u8 _90[0x8];
+    u64 field_90;
     // Set by the callables: a value, and another with the flag that says
     // it's set.
     u32 field_98;
@@ -108,22 +139,47 @@ public:
     u32 field_a0;
     u32 field_a4;
     Unk_23cd6f8_Value field_a8;
-    u8 _b8[0x850];
-    Unk_23cd6f8_Optional<Unk_23cd6f8_Result> field_908[4];
+    Unk_23cd6f8_Result field_b8;
+    Unk_23cd6f8_Optional<Unk_23cd6f8_Result> field_908;
+    Unk_23cd6f8_Optional<Unk_23cd6f8_Result> field_1160;
+    Unk_23cd6f8_Optional<Unk_23cd6f8_Result> field_19b8;
+    Unk_23cd6f8_Optional<Unk_23cd6f8_Result> field_2210;
     Unk_23cd6f8_Optional<Unk_23cd6f8_70> field_2a68;
-    u8 _2ae0[0x10];
+    // Flags, each with a value after it the constructor leaves alone.
+    bool field_2ae0;
+    u64 field_2ae8;
     Unk_23cd6f8_Optional<Unk_23cd6f8_70> field_2af0;
-    // The constructor sets fields up to +0x2b84: the size isn't known.
-    u8 _2b68[0x20];
+    bool field_2b68;
+    u64 field_2b70;
+    bool field_2b78;
+    bool field_2b79;
+    Unk_23cd6f8_Flagged field_2b7c;
+    Unk_23cd6f8_Flagged field_2b84;
 };
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_9c, 0x9c);
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_a4, 0xa4);
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_908, 0x908);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_1160, 0x1160);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_19b8, 0x19b8);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2210, 0x2210);
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2a68, 0x2a68);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2ae0, 0x2ae0);
 PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2af0, 0x2af0);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2b68, 0x2b68);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2b78, 0x2b78);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2b7c, 0x2b7c);
+PKMN_OFFSET_ASSERT(Unk_23cd6f8, field_2b84, 0x2b84);
+PKMN_SIZE_ASSERT(Unk_23cd6f8, 0x2b90);
+
+// 0x7100acc960
+template Unk_23cd6f8* Unk_New::Create<Unk_23cd6f8>(Unk_239a418_Allocator*,
+                                                   Unk_239a418_Ref<Unk_239a418>&&,
+                                                   Unk_239a418_Ref<Unk_239a418>&&);
 
 // 0x7100b06cf0, 0x7100b06db0 (D0), thunks 0x7100b06e70/0x7100b06f30 (+0x48)
 // and 0x7100b06ff0/0x7100b070b0 (+0x50)
