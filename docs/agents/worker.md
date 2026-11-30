@@ -174,7 +174,7 @@ You may also:
 Don't edit other files, not even shared headers. If you need a declaration,
 write it in your own file. Never touch generated directories
 (`src/unsorted/{leaf,virtual,ctor,types,clone,families,init,locks,registry,views,events,steps,blocks,holders,paths,finds,layouts,spawns,releases,guards}`,
-`src/gflib3/families`, `lib/*/leaf`, `lib/*/class`, `lib/pia/gen`,
+`src/gflib3/families`, `src/gflnet3/src/p2p/framework/gen`, `lib/*/leaf`, `lib/*/class`, `lib/pia/gen`,
 `lib/nex/ddl`, and any other listed in `tools/units.py` `GENERATED_DIRS`):
 tools rewrite their files. Before you declare a callee, check
 `data/functions.csv` (if it's named, use that name's signature: other workers
