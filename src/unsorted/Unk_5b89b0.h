@@ -4,13 +4,15 @@
 // float, a bool or a trigger) with the one its table gives, and a tree of
 // them combines the results. The table, name and weak reference types are
 // shared with src/unsorted/Unk_5b9680.cpp. Placeholder names: rename once
-// the classes are known.
+// the classes are known. The weak reference (Unk_5b9680_Weak) is
+// src/gflib3/Unk_5b4370.h's.
 #include <cstring>
 #include <memory>
 
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_5b4370.h"
 #include "unsorted/Unk_23f4660.h"
 
 // A flatbuffers table: its vtable (the table's start less the offset there),
@@ -75,23 +77,6 @@ struct Unk_5b9680_Name {
     Unk_239a418_Ref<Unk_239a418> field_18;
 };
 PKMN_SIZE_ASSERT(Unk_5b9680_Name, 0x20);
-
-// A weak reference: the handle the object's count is in, and what's kept of
-// it. Its destructor is declared: it's copied, not moved, out of what makes
-// one.
-struct Unk_5b9680_Weak {
-    Unk_5b9680_Weak() : field_8(0), field_c(false) {}
-    ~Unk_5b9680_Weak() = default;
-
-    Unk_239a418_Ref<Unk_239a418_Handle> field_0;
-    u32 field_8;
-    bool field_c;
-    u32 field_10;
-};
-PKMN_SIZE_ASSERT(Unk_5b9680_Weak, 0x18);
-PKMN_OFFSET_ASSERT(Unk_5b9680_Weak, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5b9680_Weak, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_5b9680_Weak, field_10, 0x10);
 
 // What finds the weak reference (slot 6).
 class Unk_5b9680_Source {

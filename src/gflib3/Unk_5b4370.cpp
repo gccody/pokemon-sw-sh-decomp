@@ -14,7 +14,7 @@
 Unk_5b9680_Weak::Unk_5b9680_Weak(Unk_239a418_Ref<Unk_239a418_Handle> handle,
                                  u32 kind,
                                  Unk_2398848_Id id)
-    : field_0(handle), field_8(kind), field_c(id) {}
+    : field_0(handle.Get()), field_8(kind), field_c(id) {}
 
 // 0x71005b4730
 bool Unk_5b4730(const void* weak) {

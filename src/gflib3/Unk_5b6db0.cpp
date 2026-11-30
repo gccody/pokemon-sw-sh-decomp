@@ -6,6 +6,9 @@
 // Placeholder names: rename once the classes are known.
 #include "gflib3/Unk_5b6340.h"
 
+#include "gflib3/Unk_5b79e0.h"
+#include "unsorted/Unk_5b89b0.h"
+
 // The node driver's (src/unsorted/Unk_5b9680.cpp), the tree node's
 // (src/gflib3/Unk_5ac2f0.cpp: adds a child) and the default the driver is
 // given when the motion object has nothing at +0x18 or +0x20.
@@ -50,6 +53,14 @@ bool Unk_5b6eb0(void* motion) {
     }
     return false;
 }
+
+// 0x71005b6f20: the moves' growth (the constructor, 0x71005b57a0, adds them).
+// NON_MATCHING: inlining. The original keeps the element's destroy
+// (0x71005b5590: the move's destructor and its deleter) out of line, here
+// and in the motion object's destructor, and inlines ~__split_buffer; clang
+// inlines the destroy into ~__split_buffer and keeps that out of line.
+template void Unk_5b57a0::Vector<Unk_5b8120>::__push_back_slow_path<Unk_5b57a0::Ptr<Unk_5b8120>>(
+    Unk_5b57a0::Ptr<Unk_5b8120>&& move);
 
 // 0x71005b7130: the children's growth (the constructor, 0x71005b57a0, adds
 // them).
