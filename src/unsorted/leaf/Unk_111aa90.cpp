@@ -60,19 +60,6 @@ u32 Unk_1120d00_getField908(const Unk_1120d00* self) {
     return self->field_908;
 }
 
-struct Unk_1121220 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1121220, field_0, 0x0);
-
-// 0x7101121220
-void Unk_1121220_call(Unk_1121220* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
-}
-
 struct Unk_1121260 {
     Unk_239a418* field_0;
 };
