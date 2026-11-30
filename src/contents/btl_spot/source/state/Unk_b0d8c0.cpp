@@ -20,12 +20,13 @@ public:
     virtual void vf0(const pb::BtlSpotMathingOK& btlSpotMathingOK, u64 peer);
 };
 
-// The The battle spot's channel (vtable 0x71023cdac8).
+// The battle spot's channel (vtable 0x71023cdac8). It declares no destructor:
+// the base's is inline, so vf8 is the key function and this TU emits the D0
+// (0x7100b0d820) and the destructor thunks (0x7100b0da60/db00, 0x7100b0dba0/dc40).
 class Unk_23cdab8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BtlSpotDataHolder>;
 
-    ~Unk_23cdab8() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_b0ddf0(const pb::BtlSpotMathingOK& btlSpotMathingOK, Unk_239a418_Allocator* heap);
