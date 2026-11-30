@@ -143,6 +143,34 @@ runner that starts a fresh agent from a prompt):
   the old one, and stops (nothing committed) if not. A rename of a row a
   hand-written file outside the unit defines or calls by its old name still
   stops at the name-conflict check: that's still the coordinator's.
+  - A `RENAME` of a callee whose definition is hand-written (a handle taken
+    by value, not `const&`; the instructions say so): `retype.py <addr>
+    <name> --hand-definitions --apply` on the batch (it rewrites the
+    hand-written definition's parameter types too), or `funcs.py name` and
+    the definition by hand when retype can't read it. A worker's call that
+    spans lines can make `--arity` list it as unrewritable: add
+    `--hand-callers-fixed` once you've seen it's right.
+  - A worker that needs a small change to a shared header (a constructor
+    declared, a destructor made inline, a duplicate class merged) gets it as
+    a "Coordinator note" on its *next* unit's brief, with the files it may
+    edit and "re-check every function in their includers". Run 5 turned
+    ~30 m/M into matches that way without coordinator edits.
+- Between batch PRs, when tooling or generator PRs land on master:
+  `swarm.py rebase` (no batch PR open) rebases the batch, fixes its base and
+  runs a full check. When a batch PR conflicts with master after it opened
+  (a generator landed rows it also touched), rebase that batch by hand in
+  the coordinator worktree (detached at the PR's head; on a
+  `data/functions.csv` conflict take the batch's rows, then `check.py
+  --update --record-data`, compare every O row of master against the result,
+  restore master's names where the batch's rows are empty), force-push it,
+  set its `open[0].head` in `.swarm/batch.json`, and `git rebase --onto` the
+  next batch onto it.
+- Tooling slots (swarm run 5): keep up to 3 agents on generators and
+  shared-base fixes for the whole run, not only at the start. In run 5 they
+  matched ~1,450 functions (framegen +257, dtorgen +138, layoutgen +106,
+  pathgen +109, the p2p channel's inline destructor +104, typegen +129,
+  holdergen +89, ...) against ~750 from the units in the other 3 slots.
+  docs/agents/generators.md's "By function count" table is the queue.
 
 ## The brief
 
