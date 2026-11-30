@@ -92,7 +92,7 @@ Unk_239b2b0::Unk_239b2b0() : Unk_239b2b0(nullptr, nullptr, Unk_27736f0->field_10
 Unk_239b2b0::Unk_239b2b0(void*, Unk_239a418_Allocator*, Unk_5f2480_Self* arg3) : field_1a0(arg3) {}
 
 // 0x71005faf70: Unk_239b2b0's slot 9.
-Unk_239b4d0_Ref Unk_5faf70(Unk_239b2b0_Self* self) {
+Unk_239b460_Ref Unk_5faf70(Unk_239b2b0_Self* self) {
     Unk_239a418_Allocator* allocator =
         self->field_178 ? reinterpret_cast<Unk_239a418_Allocator*>(self->field_178) : self->field_8;
     self->field_198 = Unk_239b4d0_Ref(Unk_New().Create<Unk_239b4d0>(allocator));
@@ -165,7 +165,7 @@ const Unk_239a418_Type* Unk_239b2b0::vf_type() {
 
 // 0x71005fb560: Unk_239b398's slot 8, Unk_239b2b0's too.
 nn::Result Unk_5fb560(Unk_239b398_Self* self) {
-    Unk_239b4d0* object = self->field_190.m_ptr;
+    Unk_239b460* object = self->field_190.m_ptr;
     Unk_239a418_Allocator* allocator =
         self->field_178 ? reinterpret_cast<Unk_239a418_Allocator*>(self->field_178) : self->field_8;
     u64 size = self->field_180;
@@ -175,6 +175,13 @@ nn::Result Unk_5fb560(Unk_239b398_Self* self) {
     return Unk_5e2850(self, self->field_190->field_58.get(), self->field_180);
 }
 
+// NON_MATCHING: the thunks 0x71005fbc90/0x71005fbcf0 (+0x48) and
+// 0x71005fbd70/0x71005fbdd0 (+0x50): the original clears field_190 through the
+// adjusted `this` (one register), this build through the thunk's own (two).
+// The adjusted `this` lands in Unk_239a360's field_150 (+0x48) and field_130
+// (+0x50), nn::os::ConditionVariableType and MutexType, which include/nn/os.h
+// declares as byte arrays, so clang folds the offsets back to the thunk's
+// `this`. With ConditionVariableType as { u8; u32; } the +0x48 thunks match.
 // 0x71005fbb60 (D2), 0x71005fbbc0 (D0), thunks 0x71005fbc90/0x71005fbcf0 (+0x48)
 // and 0x71005fbd70/0x71005fbdd0 (+0x50).
 Unk_239b398::~Unk_239b398() {}
