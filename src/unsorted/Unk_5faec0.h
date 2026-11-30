@@ -2,12 +2,13 @@
 // Two classes on Unk_239a360 (src/gflib3/Unk_239a360.h) that load a shader
 // file: Unk_239b398 (vtable 0x710239b3a8) and Unk_239b2b0 (vtable
 // 0x710239b2c0) on it. Slot 9 makes the object the file is loaded into
-// (Unk_239b4d0, below), slot 7 keeps it (+0x190) before Unk_239a360's slot 8
-// is done, and slot 8 allocates the file's buffer in it (the size at +0x180,
-// 0x1000-aligned) before Unk_239a360's 0x71005e2850 fills it. Unk_239b2b0
-// keeps the object at +0x198 too, and its slot 7 then sets the shader
-// container in the file up (0x71005fb120): every shader variation gets the
-// scratch memory its program needs, from what's at +0x1a0.
+// (Unk_239b460, below; Unk_239b2b0's makes an Unk_239b4d0, on it), slot 7
+// keeps it (+0x190) before Unk_239a360's slot 8 is done, and slot 8 allocates
+// the file's buffer in it (the size at +0x180, 0x1000-aligned) before
+// Unk_239a360's 0x71005e2850 fills it. Unk_239b2b0 keeps the object at +0x198
+// too, and its slot 7 then sets the shader container in the file up
+// (0x71005fb120): every shader variation gets the scratch memory its program
+// needs, from what's at +0x1a0.
 //
 // The classes are declared below with their bases, for their constructors and
 // destructors. Slots 7, 8 and 9 are written as placeholder free functions over
@@ -100,37 +101,60 @@ struct Unk_5f2480_Self;
 // 0x71005f2480: a block of `size` bytes, `alignment`-aligned, from pool `index`.
 Unk_5faec0_Block Unk_5f2480(Unk_5f2480_Self* self, s32 index, u64 size, s64 alignment);
 
-// The object the shader file is loaded into (vtable 0x710239b4d0, 0xb0 bytes,
-// made by Unk_New::Create, 0x71005fc270): the file's buffer, the scratch
-// memory of each shader variation, and the file once it's relocated.
-class Unk_239b4d0 : public Unk_239a4c0 {
+// The object Unk_239b398 loads the shader file into (vtable 0x710239b460,
+// 0x78 bytes, made by Unk_New::Create, 0x71005fbf60): the file's buffer. Its
+// destructor (0x71005fc0f0, not written yet) frees the buffer, then calls its
+// base's out of line, 0x71005f71b0: the original has a class between
+// Unk_239a4c0 and this one, with that destructor, slot 2 (0x71005f71c0) and
+// slot 5 (0x71005ece00). It isn't declared yet, so slot 5 is declared here.
+class Unk_239b460 : public Unk_239a4c0 {
 public:
-    Unk_239b4d0() : field_a8(nullptr) {}
     virtual void vf5();
 
     std::unique_ptr<void, Unk_5faec0_Deleter> field_58;
+};
+PKMN_SIZE_ASSERT(Unk_239b460, 0x78);
+PKMN_OFFSET_ASSERT(Unk_239b460, field_58, 0x58);
+
+// The one Unk_239b2b0 loads it into (vtable 0x710239b4d0, 0xb0 bytes, made by
+// Unk_New::Create, 0x71005fc270): with the scratch memory of each shader
+// variation, and the file once it's relocated.
+class Unk_239b4d0 : public Unk_239b460 {
+public:
+    Unk_239b4d0() : field_a8(nullptr) {}
+    // Its slot 5 is Unk_239b460's base's (above). Declared here, it keeps the
+    // vtable, and so the destructors (0x71005fc3c0 and its D0 and thunks,
+    // which need that base class), out of this file.
+    void vf5() override;
+
     std::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>> field_78;
     nn::util::BinaryFileHeader* field_a8;
 };
 PKMN_SIZE_ASSERT(Unk_239b4d0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_239b4d0, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_239b4d0, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_239b4d0, field_a8, 0xa8);
 
-// A reference to an Unk_239b4d0: adds one when copied (slot 2 of the +0x48
+// A reference to one of them: adds one when copied (slot 2 of the +0x48
 // vtable), drops it when it goes (slot 3).
-class Unk_239b4d0_Ref {
+template <class T>
+class Unk_5faec0_Ref {
 public:
-    Unk_239b4d0_Ref() : m_ptr(nullptr) {}
-    explicit Unk_239b4d0_Ref(Unk_239b4d0* ptr) : m_ptr(ptr) {
+    Unk_5faec0_Ref() : m_ptr(nullptr) {}
+    explicit Unk_5faec0_Ref(T* ptr) : m_ptr(ptr) {
         if (m_ptr)
             static_cast<Unk_239a4f8*>(m_ptr)->vf3();
     }
-    Unk_239b4d0_Ref(const Unk_239b4d0_Ref& other) : m_ptr(other.m_ptr) {
+    Unk_5faec0_Ref(const Unk_5faec0_Ref& other) : m_ptr(other.m_ptr) {
         if (m_ptr)
             static_cast<Unk_239a4f8*>(m_ptr)->vf3();
     }
-    ~Unk_239b4d0_Ref() {
+    // A reference to the derived one, as one to its base.
+    template <class U>
+    Unk_5faec0_Ref(const Unk_5faec0_Ref<U>& other) : m_ptr(other.m_ptr) {
+        if (m_ptr)
+            static_cast<Unk_239a4f8*>(m_ptr)->vf3();
+    }
+    ~Unk_5faec0_Ref() {
         if (m_ptr) {
             static_cast<Unk_239a4f8*>(m_ptr)->vf4();
             m_ptr = nullptr;
@@ -138,7 +162,7 @@ public:
     }
 
     // Takes over the other's reference, letting go of its own first.
-    Unk_239b4d0_Ref& operator=(Unk_239b4d0_Ref&& other) {
+    Unk_5faec0_Ref& operator=(Unk_5faec0_Ref&& other) {
         if (m_ptr) {
             static_cast<Unk_239a4f8*>(m_ptr)->vf4();
             m_ptr = nullptr;
@@ -148,10 +172,13 @@ public:
         return *this;
     }
 
-    Unk_239b4d0* operator->() const { return m_ptr; }
+    T* operator->() const { return m_ptr; }
 
-    Unk_239b4d0* m_ptr;
+    T* m_ptr;
 };
+
+using Unk_239b460_Ref = Unk_5faec0_Ref<Unk_239b460>;
+using Unk_239b4d0_Ref = Unk_5faec0_Ref<Unk_239b4d0>;
 
 // The layouts, for the slots.
 class Unk_239b398_Self : public Unk_239a360_Self {
@@ -159,9 +186,9 @@ public:
     const Unk_239a418_Type* vf_type() override;
     virtual nn::Result vf7();
     virtual nn::Result vf8();
-    virtual Unk_239b4d0_Ref vf9();
+    virtual Unk_239b460_Ref vf9();
 
-    Unk_239b4d0_Ref field_190;
+    Unk_239b460_Ref field_190;
 };
 PKMN_SIZE_ASSERT(Unk_239b398_Self, 0x198);
 PKMN_OFFSET_ASSERT(Unk_239b398_Self, field_190, 0x190);
@@ -188,9 +215,9 @@ public:
     const Unk_239a418_Type* vf_type() override;
     virtual nn::Result vf7();
     virtual nn::Result vf8();
-    virtual Unk_239b4d0_Ref vf9();
+    virtual Unk_239b460_Ref vf9();
 
-    Unk_239b4d0_Ref field_190;
+    Unk_239b460_Ref field_190;
 };
 PKMN_SIZE_ASSERT(Unk_239b398, 0x198);
 PKMN_OFFSET_ASSERT(Unk_239b398, field_190, 0x190);
@@ -212,7 +239,7 @@ public:
     ~Unk_239b2b0() override;
     const Unk_239a418_Type* vf_type() override;
     nn::Result vf7() override;
-    Unk_239b4d0_Ref vf9() override;
+    Unk_239b460_Ref vf9() override;
 
     Unk_239b4d0_Ref field_198;
     Unk_5f2480_Self* field_1a0;
