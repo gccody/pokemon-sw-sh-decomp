@@ -4,10 +4,6 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-// Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_f6ed70(void* self);
-void Unk_f75ac0(void* self);
-
 class Unk_23ff270 {
 public:
     virtual void vf0();
@@ -64,41 +60,9 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23ff9f0, field_98, 0x98);
 
-// 0x7100f6e8c0
-void Unk_23ff9f0::vf6() {
-    Unk_f6ed70(this);
-}
-
 // 0x7100f6de90
 void Unk_23ff9f0::vf9() {
     field_98->field_648 = 0;
-}
-
-class Unk_23ffa68 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100f6ea50
-void Unk_23ffa68::vf5() {
-    Unk_f6ed70(this);
-}
-
-class Unk_23ffaa8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100f6ea60
-void Unk_23ffaa8::vf0() {
-    Unk_f6ed70(this);
 }
 
 class Unk_23fff88 {
@@ -117,11 +81,6 @@ public:
     virtual void vf11();
 };
 
-// 0x7100f75770
-void Unk_23fff88::vf6() {
-    Unk_f75ac0(this);
-}
-
 // 0x7100f755c0
 void Unk_23fff88::vf9() {}
 
@@ -135,30 +94,3 @@ public:
 
 // 0x7100f755e0
 void Unk_2400060::vf0() {}
-
-class Unk_23ffff8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100f75900
-void Unk_23ffff8::vf5() {
-    Unk_f75ac0(this);
-}
-
-class Unk_2400038 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100f75910
-void Unk_2400038::vf0() {
-    Unk_f75ac0(this);
-}

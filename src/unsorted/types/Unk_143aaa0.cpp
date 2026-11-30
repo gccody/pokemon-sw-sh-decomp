@@ -24,6 +24,14 @@ struct Unk_23f41d0 {
     }
 };
 
+// The type 0x71027e0580.
+struct Unk_23f4318 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+
 // The type 0x71027e0590.
 // Unk_23f43c8 (unsorted/Unk_23f43c8.h), as far as this file needs it: its destructor is out of
 // line (its D2, which the D0s and thunks of the classes on it tail-call).
@@ -102,6 +110,20 @@ public:
     void vf7() override;
     u32 vf8() override;
     void vf9() override;
+};
+
+// vtable 0x710243b990: vf_type and its thunks 0x710143dc50 (+0x48), 0x710143dc60 (+0x50).
+// Its getter is too big to be inlined: vf_type and the thunks tail-call it (0x7101439d80).
+// Its base and its other functions aren't written here.
+class Unk_243b980 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f4318::Unk_GetType());
+        return &type;
+    }
+
+    ~Unk_243b980() override;
+    const Unk_239a418_Type* vf_type() override;
 };
 
 // vtable 0x710243ba40: vf_type and its thunks 0x710143ea20 (+0x48), 0x710143ea90 (+0x50).
@@ -188,6 +210,13 @@ const Unk_239a418_Type* Unk_243b490::vf_type() {
 // 0x710143bc20
 // 0x710143bc90
 const Unk_239a418_Type* Unk_243b730::vf_type() {
+    return Unk_GetType();
+}
+
+// 0x710143dc20
+// 0x710143dc50
+// 0x710143dc60
+const Unk_239a418_Type* Unk_243b980::vf_type() {
     return Unk_GetType();
 }
 

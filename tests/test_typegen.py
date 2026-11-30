@@ -358,6 +358,25 @@ def test_partition_one_caller():
     assert len(T.partition(t, expr, [plan(0x300), plan(0x310)])) == 1
 
 
+def test_partition_apart():
+    # Forwarder classes (weak getters) inlining a type of one chain: apart,
+    # from each other and from other classes inlining it, unless in one file now.
+    t = fake({}, {})
+    expr = {0xA008: "Unk_A::Unk_GetType()", 0xA018: "Unk_B::Unk_GetType()", 0xA028: "Unk_P::Unk_GetType()",
+            0xA038: "Unk_C::Unk_GetType()", 0xA048: "Unk_D::Unk_GetType()"}
+    a = T.ClassPlan("Unk_A", 1, 0x300, [], 0xA008, [0xA008, 0xA028], ("zero",), forward=0x900)
+    b = T.ClassPlan("Unk_B", 2, 0x310, [], 0xA018, [0xA018, 0xA028], ("zero",), forward=0x910)
+    c = T.ClassPlan("Unk_C", 3, 0x320, [], 0xA038, [0xA038, 0xA028], ("zero",))   # not a forwarder
+    d = T.ClassPlan("Unk_D", 4, 0x330, [], 0xA048, [0xA048], ("zero",), forward=0x930)  # another chain
+    names = lambda parts: [[x.name for x in p] for p in parts]  # noqa: E731
+    assert names(T.partition(t, expr, [a, b, c, d])) == [["Unk_A", "Unk_B", "Unk_C", "Unk_D"]]
+    assert names(T.partition(t, expr, [a, b, c, d], apart={})) == [["Unk_A", "Unk_D"], ["Unk_B"], ["Unk_C"]]
+    assert names(T.partition(t, expr, [c, a], apart={})) == [["Unk_C"], ["Unk_A"]]
+    now = {0x300: "Unk_300.cpp", 0x310: "Unk_300.cpp", 0x320: "Unk_300.cpp"}
+    assert names(T.partition(t, expr, [a, b, c, d], apart=now)) == [["Unk_A", "Unk_B", "Unk_C", "Unk_D"]]
+    assert T.weak(a) and not T.weak(c) and not T.weak(T.ClassPlan("Unk_E", 5, 0x340, [], 0xA008, forward=1, fwd=True))
+
+
 def test_written_files(tmp_path):
     (tmp_path / "Unk_1.cpp").write_text("// 0x7100000300\ncode\n")
     (tmp_path / "Unk_2.cpp").write_text("// 0x7100000310\n// 0x7100000320\n")

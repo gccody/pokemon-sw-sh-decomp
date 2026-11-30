@@ -4,10 +4,6 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-// Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_ec3210(void* self);
-void Unk_ec71b0(void* self);
-
 class Unk_23f5fa8 {
 public:
     virtual ~Unk_23f5fa8();
@@ -104,58 +100,6 @@ bool Unk_23f65d0::vf17() {
     return (field_6a8->field_58 & 1) == 0;
 }
 
-class Unk_23f6c80 {
-public:
-    virtual ~Unk_23f6c80();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
-// 0x7100ec31a0
-void Unk_23f6c80::vf6() {
-    Unk_ec3210(this);
-}
-
-class Unk_23f6d18 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100ec31d0
-void Unk_23f6d18::vf5() {
-    Unk_ec3210(this);
-}
-
-class Unk_23f6d58 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100ec31e0
-void Unk_23f6d58::vf0() {
-    Unk_ec3210(this);
-}
-
 class Unk_23f6ee8 {
 public:
     virtual void vf0();
@@ -177,37 +121,5 @@ public:
     virtual void vf16();
 };
 
-// 0x7100ec6f80
-void Unk_23f6ee8::vf6() {
-    Unk_ec71b0(this);
-}
-
 // 0x7100ec69c0
 void Unk_23f6ee8::vf10() {}
-
-class Unk_23f6f80 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100ec7090
-void Unk_23f6f80::vf5() {
-    Unk_ec71b0(this);
-}
-
-class Unk_23f6fc0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100ec70a0
-void Unk_23f6fc0::vf0() {
-    Unk_ec71b0(this);
-}

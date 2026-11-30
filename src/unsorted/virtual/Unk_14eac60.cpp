@@ -6,8 +6,6 @@
 #include "gflib3/Unk_239a4c0.h"
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_14f5220(void* self);
-void Unk_14f90c0(void* self);
 void Unk_1500210(void* self);
 
 // Lifted through their own placeholder structs (cast_member).
@@ -201,11 +199,6 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_24455f0, field_68, 0x68);
 
-// 0x71014f5050
-void Unk_24455f0::vf6() {
-    Unk_14f5220(this);
-}
-
 // 0x71014f5060
 u32 Unk_24455f0::vf8() {
     return 0;
@@ -229,33 +222,6 @@ bool Unk_24455f0::vf12() {
 // 0x71014f50a0
 u32 Unk_24455f0::vf13() {
     return (field_68 == 3) | (field_68 == 0);
-}
-
-class Unk_2445670 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x71014f5160
-void Unk_2445670::vf5() {
-    Unk_14f5220(this);
-}
-
-class Unk_24456b0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x71014f5170
-void Unk_24456b0::vf0() {
-    Unk_14f5220(this);
 }
 
 class Unk_24456d8 {
@@ -313,11 +279,6 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_24458e0, field_68, 0x68);
 
-// 0x71014f8f20
-void Unk_24458e0::vf6() {
-    Unk_14f90c0(this);
-}
-
 // 0x71014f8be0
 u32 Unk_24458e0::vf8() {
     Unk_14f8be0* self = reinterpret_cast<Unk_14f8be0*>(this);
@@ -353,33 +314,6 @@ bool Unk_24458e0::vf12() {
 // 0x71014f8f40
 u32 Unk_24458e0::vf13() {
     return (field_68 == 0xb) | (field_68 == 4);
-}
-
-class Unk_2445960 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x71014f9000
-void Unk_2445960::vf5() {
-    Unk_14f90c0(this);
-}
-
-class Unk_24459a0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x71014f9010
-void Unk_24459a0::vf0() {
-    Unk_14f90c0(this);
 }
 
 class Unk_24459c8 {

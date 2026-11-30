@@ -5,10 +5,6 @@
 #include <types.h>
 #include "unsorted/Unk_23f43c8.h"
 
-// Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_8d3f10(void* self);
-void Unk_8da520(void* self);
-
 // Lifted through their own placeholder structs (cast_member).
 struct Unk_8d2390_700 {
     u8 _0[0x8c];
@@ -72,111 +68,6 @@ public:
 
 // 0x71008d5c00
 void Unk_23bbc80::vf9() {}
-
-class Unk_23bbd50 {
-public:
-    virtual ~Unk_23bbd50();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
-// 0x71008d8670
-void Unk_23bbd50::vf6() {
-    Unk_8d3f10(this);
-}
-
-class Unk_23bbde8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x71008d86a0
-void Unk_23bbde8::vf5() {
-    Unk_8d3f10(this);
-}
-
-class Unk_23bbe28 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x71008d86b0
-void Unk_23bbe28::vf0() {
-    Unk_8d3f10(this);
-}
-
-class Unk_23bbe68 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
-// 0x71008da230
-void Unk_23bbe68::vf6() {
-    Unk_8da520(this);
-}
-
-class Unk_23bbf00 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x71008da3a0
-void Unk_23bbf00::vf5() {
-    Unk_8da520(this);
-}
-
-class Unk_23bbf40 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x71008da3b0
-void Unk_23bbf40::vf0() {
-    Unk_8da520(this);
-}
 
 class Unk_23bc050 : public Unk_23f43c8 {
 public:

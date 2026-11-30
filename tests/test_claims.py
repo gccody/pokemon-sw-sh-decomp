@@ -203,6 +203,72 @@ def test_claims_apply_and_lint(tmp_path):
     assert C.apply(tmp_path) == {}
 
 
+FORWARDERS = """\
+// Scope: common
+#include <types.h>
+
+// Called by forwarders. Placeholders: their real signatures aren't known.
+void Unk_14a7d00(void* self);
+void Unk_14a8000(void* self);
+
+class Unk_2441dc0 {
+public:
+    virtual void vf0();
+    virtual void vf6();
+};
+
+// 0x71014a7a10
+void Unk_2441dc0::vf6() {
+    Unk_14a7d00(this);
+}
+
+class Unk_2441e58 {
+public:
+    virtual void vf5();
+    virtual void vf7();
+};
+
+// 0x71014a7b80
+void Unk_2441e58::vf5() {
+    Unk_14a7d00(this);
+}
+
+// 0x71014a7b88
+void Unk_2441e58::vf7() {
+    Unk_14a8000(this);
+}
+"""
+
+
+def test_strip_by_address():
+    s = C.strip(FORWARDERS, set(), addresses={0x71014a7a10, 0x71014a7b80})
+    assert s.addresses == ["71014a7a10", "71014a7b80"]
+    assert "Unk_2441dc0" not in s.text            # its only definition went: its declaration too
+    assert "class Unk_2441e58 {" in s.text        # a definition of it is left
+    assert "::vf5()" not in s.text and "Unk_2441e58::vf7()" in s.text
+    assert "Unk_14a7d00" not in s.text            # only the dropped forwarders called it
+    assert "void Unk_14a8000(void* self);" in s.text
+    assert not C.strip(s.text, set(), addresses={0x71014a7a10, 0x71014a7b80}).changed
+    # a definition goes only when all of its address comments are given
+    two = FORWARDERS.replace("// 0x71014a7a10\n", "// 0x71014a7a10\n// 0x71014a7a20\n")
+    assert "Unk_2441dc0::vf6" in C.strip(two, set(), addresses={0x71014a7a10}).text
+    assert not C.strip(FORWARDERS, set(), addresses={0x7100000000}).changed
+
+
+def test_drop(tmp_path):
+    d = tmp_path / "src/unsorted/virtual"
+    d.mkdir(parents=True)
+    (d / "Unk_14a7a10.cpp").write_text(FORWARDERS)
+    (d / "Unk_1.cpp").write_text("// Scope: common\n\n// 0x7100000010\nvoid Unk_1::vf0() {}\n")
+    changes = C.drop({0x71014a7a10, 0x7100000010}, d, tmp_path)
+    assert changes["src/unsorted/virtual/Unk_14a7a10.cpp"].renamed_to == "src/unsorted/virtual/Unk_14a7b80.cpp"
+    assert changes["src/unsorted/virtual/Unk_1.cpp"].text is None
+    assert sorted(p.name for p in d.iterdir()) == ["Unk_14a7b80.cpp"]
+    assert "Unk_2441dc0" not in (d / "Unk_14a7b80.cpp").read_text()
+    assert C.drop({0x71014a7a10, 0x7100000010}, d, tmp_path) == {}
+    assert C.drop(set(), d, tmp_path) == {}
+
+
 def test_lint_a_claim_without_its_class_and_a_class_claimed_twice(tmp_path):
     _tree(tmp_path, "// claims Unk_2399648\nclass Unk_2399648;\n")
     (tmp_path / "src/gflib3/Other.h").write_text("// claims Unk_2399648\nclass Unk_2399648 : public B {\n};\n")

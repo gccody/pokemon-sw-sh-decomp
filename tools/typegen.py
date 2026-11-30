@@ -101,8 +101,11 @@ addresses and minus the cut getters whose definitions didn't work out
 (keep_list): run `keep` again on the rewrite's check until nothing more is
 dropped. Renaming vtables.py's functions (a forwarder class's slots to
 vf_type and its thunks, a forwarder's callee `Unk_<G>(void*)` to its type's
-getter) needs `vtables.py write` run afterwards; `--no-renames` leaves them
-alone, for when it can't be.
+getter) used to need `vtables.py write` run afterwards; `write` now takes
+the forwarders it writes out of vtables.py's files itself (`claims.drop`:
+what a re-run of vtables.py, which skips them, would leave), so the
+renames are safe on a tree vtables.py doesn't reproduce. `--no-renames`
+leaves vtables.py's functions alone.
 
 `weak` lists the forwarder classes whose getter isn't matched yet: the
 out-of-line weak copy of the class's inline getter (`Unk_<G>(void*)`, named
@@ -127,6 +130,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import BASE, ROOT  # noqa: E402
 
 OUT_DIR = ROOT / "src" / "unsorted" / "types"
+VIRTUAL_DIR = ROOT / "src" / "unsorted" / "virtual"  # vtables.py write's
 TYPE = "const Unk_239a418_Type*"
 OBJECT_HEADER = "gflib3/Unk_239a418.h"
 # The object's own getter and the root type, in the object's header.
@@ -1211,15 +1215,30 @@ def selection(t: Types, only: set[int] | None):
         blocked |= now
 
 
+def weak(c) -> bool:
+    """A forwarder class: its vf_type and thunks tail-call its getter, the
+    class's inline getter emitted out of line (a weak copy)."""
+    return getattr(c, "forward", None) is not None and not getattr(c, "fwd", False)
+
+
 def partition(t: Types, expr: dict[int, str], classes: list[ClassPlan],
-              one_caller: dict[int, str] | None = None) -> list[list[ClassPlan]]:
+              one_caller: dict[int, str] | None = None,
+              apart: dict[int, str] | None = None) -> list[list[ClassPlan]]:
     """Classes in files where no type is both inlined and only declared, and
     no struct is declared twice. `one_caller` (address -> the file that has it
     now): nor two of them return the same type (its getter would have two
     callers there, and clang would call it rather than inline it into either),
-    unless they're in one file now (and matched that way)."""
-    def together(x, c) -> bool:
-        return one_caller.get(key(x)) is not None and one_caller.get(key(x)) == one_caller.get(key(c))
+    unless they're in one file now (and matched that way). `apart` (the
+    same): nor a forwarder class (`weak`) with a class that inlines a type of
+    its getter's chain, unless they're in one file now. The original emitted
+    a forwarder class's getter in the class's own TU, its chain inlined;
+    next to another getter of that chain, the chain's getters have two
+    callers and clang calls them, and the getter, smaller, is inlined into
+    vf_type."""
+    def together(x, c, now=one_caller) -> bool:
+        return now.get(key(x)) is not None and now.get(key(x)) == now.get(key(c))
+
+    chain: dict[int, set[int]] = {}  # id(class) -> the types it inlines
 
     files: list[tuple[list[ClassPlan], set[int], set[int], dict[str, int]]] = []
     for c in classes:
@@ -1234,8 +1253,12 @@ def partition(t: Types, expr: dict[int, str], classes: list[ClassPlan],
             names[cut_class(expr, t, end)] = t.getters[end[1]].top
         if c.name in names and names[c.name] != c.top:
             continue
+        chain[id(c)] = inl
         for cs, i, d, n in files:
             tops = {x.name: x.top for x in cs}
+            if apart is not None and any((weak(x) or weak(c)) and chain[id(x)] & inl
+                                         and not together(x, c, apart) for x in cs):
+                continue
             # a forwarder's struct is its own: no other plan of its name in the file
             if any(x.name == c.name and (getattr(x, "fwd", False) or getattr(c, "fwd", False)) for x in cs):
                 continue
@@ -1357,7 +1380,7 @@ def cmd_write(t: Types, args) -> None:
         bare = [c for c in cs if getattr(c, "bare", False) and c.thunks]
         loose = [c for c in cs if getattr(c, "bare", False) and not c.thunks]
         rest = [c for c in cs if not getattr(c, "bare", False)]
-        for part in [*partition(t, expr, sorted(rest, key=key)), *partition(t, expr, sorted(bare, key=key)),
+        for part in [*partition(t, expr, sorted(rest, key=key), apart=now), *partition(t, expr, sorted(bare, key=key)),
                      *partition(t, expr, sorted(loose, key=key), one_caller=now),
                      *partition(t, expr, sorted(named, key=key))]:
             (OUT_DIR / f"Unk_{key(part[0]):x}.cpp").write_text(render(t, expr, part), encoding="utf-8",
@@ -1369,6 +1392,15 @@ def cmd_write(t: Types, args) -> None:
             names.update(ns)
     if not clang_format(sorted(OUT_DIR.glob("Unk_*.cpp"))):
         print("clang-format isn't on PATH: format the written files before committing them", file=sys.stderr)
+    # vtables.py's forwarders written here now (a forwarder class's vf_type and
+    # its thunks, renamed): out of its files, as its re-run would leave them
+    # (it skips what this tool writes), without re-running it.
+    import claims
+    gone = claims.drop({a + BASE for a in written_addresses()}, VIRTUAL_DIR)
+    if gone:
+        n = sum(len(x.removed) for x in gone.values())
+        print(f"{n} of vtables.py's definitions taken out of {len(gone)} of its files (written here now)",
+              file=sys.stderr)
     with open(args.names, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("Name,Sword,Shield\n")
         for f, n in sorted(names.items()):

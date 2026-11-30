@@ -53,6 +53,12 @@ Then:
   (viewgen, creategen, familygen, ...) don't read claims yet: `list` shows a claimed class any generated file
   still has, and lint fails on it.
 
+`drop(addresses, out_dir)` is `apply` by address instead of by class: it
+takes the definitions of given functions out of one generator's files (with
+a class declaration, callee or global only they used), for another
+generator that writes those functions itself now (typegen.py's forwarder
+classes, whose `vf_type` and thunks vtables.py wrote as forwarders).
+
 So a claim is an input to the generators, like a hand-written definition,
 not an edit to their output that a re-run would undo. A worker runs
 `apply` in its own worktree and commits only its own files;
@@ -257,8 +263,18 @@ def _named(text: str, name: str) -> bool:
     return re.search(rf"\b{re.escape(name)}\b", code) is not None
 
 
-def strip(text: str, classes: set[str], header: bool = False) -> Strip:
-    """`text` without what it has of `classes` (see the module docstring)."""
+def def_addresses(lines: list[str], b: Block) -> set[int]:
+    """The addresses of a definition's address comments (`// 0x71...` lines
+    before it)."""
+    return {int(m[1], 16) for ln in lines[b.lead:b.start]
+            if (m := re.match(r"^// (?:sword:? ?)?0x(71[0-9a-f]{8})\b", ln, re.I))}
+
+
+def strip(text: str, classes: set[str], header: bool = False, addresses: set[int] = frozenset()) -> Strip:
+    """`text` without what it has of `classes` (see the module docstring),
+    and without the definitions all of whose address comments are in
+    `addresses` (another generator writes those functions now, `drop`): a
+    class whose definitions all went that way goes as a claimed one does."""
     lines = text.split("\n")
     bs = blocks(text)
     drop: set[int] = set()  # block indices
@@ -267,11 +283,19 @@ def strip(text: str, classes: set[str], header: bool = False) -> Strip:
     def body(b: Block) -> str:
         return "\n".join(lines[b.lead:b.end])
 
+    emptied: set[str] = set()  # classes some of whose definitions went by address
     for k, b in enumerate(bs):
-        if b.kind == "def" and is_claimed(b.name.rsplit("::", 1)[0], classes):
+        if b.kind != "def":
+            continue
+        own = def_addresses(lines, b) if addresses else set()
+        if is_claimed(b.name.rsplit("::", 1)[0], classes) or own and own <= addresses:
             drop.add(k)
             res.removed.append(body(b))
             res.addresses += re.findall(r"0x(71[0-9a-f]{8})", "\n".join(lines[b.lead:b.start]))
+            if not is_claimed(b.name.rsplit("::", 1)[0], classes):
+                emptied.add(b.name.rsplit("::", 1)[0])
+    # ... and only those: a class with a definition left keeps its declaration
+    emptied -= {b.name.rsplit("::", 1)[0] for k, b in enumerate(bs) if b.kind == "def" and k not in drop}
     if not drop and not any(b.kind == "class" and is_claimed(b.name, classes) for b in bs):
         return res
 
@@ -279,7 +303,7 @@ def strip(text: str, classes: set[str], header: bool = False) -> Strip:
         return "\n".join(body(b) for k, b in enumerate(bs) if k not in skip)
 
     for k, b in enumerate(bs):
-        if b.kind != "class" or not is_claimed(b.name, classes):
+        if b.kind != "class" or not (is_claimed(b.name, classes) or b.name in emptied):
             continue
         if header:
             res.kept_decl.append(f"{b.name}: declared in a generated header (its includers may use it)")
@@ -390,7 +414,30 @@ def apply(root: Path = ROOT, dry_run: bool = False, classes: set[str] | None = N
     """Strip the claimed classes from the generated files. The result maps each
     file changed to its Strip, and a renamed file's new path to a Strip with
     `renamed_from` set."""
-    changes = pending(root, classes)
+    return _write(root, pending(root, classes), dry_run)
+
+
+def drop(addresses: set[int], out_dir: Path, root: Path = ROOT, dry_run: bool = False) -> dict[str, Strip]:
+    """Take the definitions of `addresses` (0x71... as their address comments
+    spell them) out of the generated files in `out_dir` (those whose address
+    comments are all among them), with what
+    only they used, as `apply` takes a claimed class's: for a generator that
+    writes those functions itself now (typegen.py, a forwarder class's
+    vf_type and thunks, which vtables.py wrote as forwarders). A re-run of
+    the generator of `out_dir` that skips them writes the same. Renames and
+    removals as `apply`'s."""
+    changes: dict[str, Strip] = {}
+    if not addresses or not out_dir.exists():
+        return {}
+    for p in sorted(out_dir.glob("*.cpp")):
+        text = p.read_text(encoding="utf-8")
+        s = strip(text, set(), addresses=addresses)
+        if s.changed:
+            changes[p.relative_to(root).as_posix()] = s
+    return _write(root, changes, dry_run)
+
+
+def _write(root: Path, changes: dict[str, Strip], dry_run: bool) -> dict[str, Strip]:
     out: dict[str, Strip] = {}
     for rel, s in changes.items():
         p = root / rel
