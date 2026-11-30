@@ -46,6 +46,9 @@ public:
 
     // The table's field 6.
     s32 Kind() const { return field_10->Get<s32>(6, 0); }
+    // Its weight: the node driver's, when it has a table; else 1.0 when the
+    // active child is done.
+    inline f32 Weight() const;
 
     void* field_0;
     u64 field_8;
@@ -98,4 +101,14 @@ inline bool Unk_5b57a0_HasTable(const Unk_5b9680* driver) {
 }
 inline Unk_5ac520* Unk_5b57a0_Node(const Unk_5b9680* driver) {
     return Unk_5b9aa0_getField40(reinterpret_cast<const Unk_5b9aa0*>(driver));
+}
+
+f32 Unk_5b9ad0(const Unk_5b9680* self);
+
+inline f32 Unk_5b57a0::Weight() const {
+    if (Unk_5b57a0_HasTable(field_f0.get()))
+        return Unk_5b9ad0(field_f0.get());
+    if (field_110 != nullptr && field_110->field_120)
+        return 1.0f;
+    return 0.0f;
 }
