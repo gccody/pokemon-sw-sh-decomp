@@ -5,6 +5,8 @@
     python tools/leafgen.py write --max 32              # into src/unsorted/leaf
     python tools/leafgen.py names --out map.csv         # after a build: the mangled names, for funcs.py
     python tools/leafgen.py widen --names map.csv       # what's written, with the parameters the code says
+    python tools/leafgen.py locals -v                   # the copies of a TU's own functions, by builder
+    python tools/leafgen.py adopt                       # drop the copies a hand-written file defines file-local
 
 A *leaf* here is a function with no branch other than its final `ret` (or a
 final tail call `b T`, see below) but one `cbz`/`cbnz` that skips the rest
@@ -36,6 +38,12 @@ about semantics: only about how the source spelled them.
 Like batch 1 (src/unsorted/leaf/), the functions between two static
 initialisers go in one file, named after the first one, because such a run
 is one or more whole TUs (tools/segments.py).
+
+A TU's own functions (segment_local: a lambda's or callable's operations,
+whose addresses only code of the segment takes) aren't written any more,
+but earlier runs wrote thousands (`locals` counts them). Once a hand-written
+file defines one in an anonymous namespace, as the original has it, and its
+row has that name, `adopt` drops the leaf copy (tools/integrate.py runs it).
 """
 from __future__ import annotations
 
@@ -2473,6 +2481,24 @@ def segment_local(addr: int, takers: set[int], callers: set[int], in_data: set[i
     return all(seg_of(x) == seg for x in (*takers, *callers))
 
 
+def references(mod, nso, dyn) -> tuple[dict[int, set[int]], dict[int, set[int]], object]:
+    """code_references over the executable, and seg_of: a function's segment
+    (tools/segments.py), by the first function after its static initialiser."""
+    import bisect
+
+    import segments
+
+    takers, callers = code_references(mod["image"], mod["functions"])
+    inits = set(segments.init_array_targets(segments.dynamic_tags(mod["image"], nso.mod0.dynamic), dyn.slots))
+    starts = [s for s, _ in mod["functions"]]
+    seg_starts = sorted({starts[i + 1] for i, s in enumerate(starts[:-1]) if s in inits} | {0})
+
+    def seg_of(a: int) -> int:
+        return seg_starts[bisect.bisect_right(seg_starts, a) - 1]
+
+    return takers, callers, seg_of
+
+
 def candidates(args) -> list[tuple[int, bytes]]:
     """Common, unnamed, U functions in the area, reached the ways `--reach` lists
     (funcs.reference_kind; default only through B/BL), that end in ret with no
@@ -2521,15 +2547,7 @@ def candidates(args) -> list[tuple[int, bytes]]:
 
     DATA_AT = _data_at
     in_vtable = {t for v in vts for t in v.slots if isinstance(t, int)}
-    import bisect
-
-    takers, callers = code_references(img, mod["functions"])
-    inits = set(segments.init_array_targets(segments.dynamic_tags(img, nso.mod0.dynamic), dyn.slots))
-    starts = [s for s, _ in mod["functions"]]
-    seg_starts = sorted({starts[i + 1] for i, s in enumerate(starts[:-1]) if s in inits} | {0})
-
-    def seg_of(a: int) -> int:
-        return seg_starts[bisect.bisect_right(seg_starts, a) - 1]
+    takers, callers, seg_of = references(mod, nso, dyn)
 
     local = 0
     out = []
@@ -2587,6 +2605,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--names", type=Path, required=True, help="Name,Sword,Shield of the renamed functions")
     p.add_argument("--report", type=Path, help="CSV of every function narrower than its code says")
     p.add_argument("--only", type=Path, help="file of the leaf addresses that may change; default all")
+    p = sub.add_parser("locals", help="the leaf copies of a TU's own functions, by builder (cmd_locals)")
+    p.add_argument("-v", "--verbose", action="store_true", help="list the sets whose builder isn't matched")
+    p = sub.add_parser("adopt", help="drop the leaf copies a hand-written file now defines file-local (adopt)")
+    p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("names", help="mangled names of the leaf functions in a build, as Name,Sword,Shield")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--dir", type=Path, default=ROOT / "src" / "unsorted" / "leaf", help="the sources' directory")
@@ -2594,6 +2616,10 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "names":
         return cmd_names(args)
+    if args.cmd == "locals":
+        return cmd_locals(args)
+    if args.cmd == "adopt":
+        return cmd_adopt(args)
     if args.cmd == "members":
         return cmd_members(args)
     if args.cmd == "member-names":
@@ -3647,6 +3673,169 @@ def parse_file(text: str) -> list[tuple[int, str, str]]:
         out.append((int(m.group(1), 16), structs + "\n" if structs else "", "\n".join(func) + "\n"))
         pending = []
     return out
+
+
+# --------------------------------------------------------------------------- a TU's own functions
+LOCAL_NAME = "_GLOBAL__N_"   # what an anonymous namespace puts in a mangled name
+
+
+def written(root: Path | None = None) -> dict[int, Path]:
+    """The functions the leaf sources define (absolute address -> file)."""
+    out = {}
+    for d in leaf_dirs() if root is None else [root / "src" / "unsorted" / "leaf", *sorted((root / "lib").glob("*/leaf"))]:
+        for p in sorted(d.glob("*.cpp")) if d.exists() else ():
+            for a, _, _ in parse_file(p.read_text(encoding="utf-8")):
+                out[a] = p
+    return out
+
+
+def _item_names(item: str) -> set[str]:
+    """What one declaration of a block's struct part declares: a struct's
+    name, or a function's."""
+    names = set(re.findall(r"^(?:struct|class|union)\s+(\w+)", item, re.M))
+    if not names and (m := re.match(r"^[\w:<>*& ]*?\b(\w+)\(", item.strip())):
+        names.add(m.group(1))
+    return names
+
+
+def drop_entries(text: str, addrs: set[int]) -> str | None:
+    """A leaf file's text without the functions at `addrs` (absolute), with
+    the structs and declarations only they used; None when nothing is left
+    (the file goes). Each function's block is the structs before its `//
+    0x<addr>` line and the function (parse_file); a struct or declaration of
+    a dropped block that the rest still names stays."""
+    if "#include <types.h>" not in text:
+        return text
+    head, body = text.split("#include <types.h>", 1)
+    head += "#include <types.h>"
+    lines = body.split("\n")
+    blocks: list[tuple[int | None, list[str], list[str]]] = []   # (addr, struct lines, function lines)
+    pending: list[str] = []
+    i = 0
+    while i < len(lines):
+        m = re.match(r"^// 0x([0-9a-f]+)$", lines[i])
+        if not m:
+            pending.append(lines[i])
+            i += 1
+            continue
+        func = [lines[i]]
+        i += 1
+        while i < len(lines):
+            func.append(lines[i])
+            i += 1
+            if func[-1] == "}" or func[-1].endswith("{}"):
+                break
+        blocks.append((int(m.group(1), 16), pending, func))
+        pending = []
+    tail = pending
+    if not any(a in addrs for a, _, _ in blocks):
+        return text
+    kept = [b for b in blocks if b[0] not in addrs]
+    if not kept:
+        return None
+    rest = "\n".join([head] + [ln for _, st, fn in kept for ln in st + fn] + tail)
+    out = [head]
+    for a, st, fn in blocks:
+        if a not in addrs:
+            out += st + fn
+            continue
+        # the dropped block's declarations that the rest still uses
+        items, cur = [], []
+        for ln in st:
+            if ln.strip():
+                cur.append(ln)
+            elif cur:
+                items.append(cur)
+                cur = []
+        if cur:
+            items.append(cur)
+        for it in items:
+            item = "\n".join(it)
+            if any(re.search(r"\b" + n + r"\b", rest) for n in _item_names(item)):
+                out += ["", *it]
+    out += tail
+    text = "\n".join(out)
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
+def adopted(rows, hand: set[int], leaf: dict[int, Path]) -> dict[Path, set[int]]:
+    """The leaf copies to drop, by file: functions a hand-written source
+    defines (`hand`, relative addresses) whose row has a name in an
+    anonymous namespace. A TU's own function (a lambda's or callable's
+    operations, segment_local) that leafgen wrote as a global placeholder,
+    once the TU's file defines it as the original has it, file-local."""
+    out: dict[Path, set[int]] = {}
+    for r in rows:
+        if r.sword is None or LOCAL_NAME not in (r.name or "") or r.sword not in hand:
+            continue
+        p = leaf.get(r.sword + BASE)
+        if p is not None:
+            out.setdefault(p, set()).add(r.sword + BASE)
+    return out
+
+
+def adopt(root: Path = ROOT, dry_run: bool = False) -> dict[Path, set[int]]:
+    """Drop the leaf copies `adopted` lists from their files (a file left
+    empty goes). What it dropped, by file."""
+    import typegen
+    from common import read_functions_csv
+
+    todo = adopted(read_functions_csv(root / "data" / "functions.csv"), typegen.handwritten_addresses(root),
+                   written(root))
+    for p, addrs in sorted(todo.items()):
+        if dry_run:
+            continue
+        new = drop_entries(p.read_text(encoding="utf-8"), addrs)
+        if new is None:
+            p.unlink()
+        else:
+            p.write_text(new, encoding="utf-8", newline="\n")
+    return todo
+
+
+def cmd_adopt(args) -> int:
+    done = adopt(dry_run=args.dry_run)
+    for p, addrs in sorted(done.items()):
+        rel = p.relative_to(ROOT).as_posix()
+        print(f"{rel}: {'would drop' if args.dry_run else 'dropped'} " + " ".join(f"0x{a:x}" for a in sorted(addrs)))
+    if not done:
+        print("nothing to adopt")
+    return 0
+
+
+def cmd_locals(args) -> int:
+    """The leaf copies of a TU's own functions (segment_local), grouped by
+    the functions whose code takes their addresses (their builders)."""
+    from common import load_module, nso_path, read_functions_csv
+    from nx.module import DynInfo
+    from nx.nso import Nso
+
+    mod = load_module("sword")
+    nso = Nso(nso_path("sword").read_bytes())
+    dyn = DynInfo(nso, mod["image"], mod["text_end"])
+    in_data = {v for v in dyn.slots.values() if isinstance(v, int)}
+    takers, callers, seg_of = references(mod, nso, dyn)
+    rows = {f.sword: f for f in read_functions_csv() if f.sword is not None}
+    leaf = written()
+    local = [a - BASE for a in leaf if segment_local(a - BASE, takers.get(a - BASE, set()),
+                                                      callers.get(a - BASE, set()), in_data, seg_of)]
+    by_builder: dict[tuple[int, ...], list[int]] = {}
+    for a in local:
+        by_builder.setdefault(tuple(sorted(takers[a])), []).append(a)
+    status = Counter(rows[a].status for a in local if a in rows)
+    open_sets = {b: fs for b, fs in by_builder.items() if any(rows.get(t) is None or rows[t].status != "O"
+                                                              for t in b)}
+    sizes = Counter(len(fs) for fs in by_builder.values())
+    print(f"{len(leaf)} leaf functions, {len(local)} local to their segment ({dict(status)}), "
+          f"taken by {len(by_builder)} sets of builders (functions per set: "
+          + ", ".join(f"{k}: {v}" for k, v in sorted(sizes.items())) + ")")
+    print(f"{len(open_sets)} sets whose builder isn't matched yet, {sum(len(f) for f in open_sets.values())} "
+          "functions: a hand unit writing the builder writes these in its file (leafgen.py adopt)")
+    if args.verbose:
+        for b, fs in sorted(open_sets.items()):
+            print("  " + ",".join(f"0x{t + BASE:x}" for t in b) + ": "
+                  + " ".join(f"0x{a + BASE:x}" for a in sorted(fs)))
+    return 0
 
 
 if __name__ == "__main__":

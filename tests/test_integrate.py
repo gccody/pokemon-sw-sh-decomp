@@ -207,6 +207,20 @@ def test_claim_renames():
     assert integrate.claim_renames(names, rows, set(), set()) == []
 
 
+def test_local_renames():
+    """A leaf copy renamed into an anonymous namespace of the unit's file is the unit's rename."""
+    rows = [fn(0xee3d80, "O", "_Z17Unk_ee3d80_updatev"), fn(0xee3f60, "O", "_Z17Unk_ee3f60_updatev"),
+            fn(0xee3f70, "O", "_Z17Unk_ee3f70_updatev"), fn(0xee3f80, "U", "")]
+    local = "_ZN12_GLOBAL__N_117Unk_ee3d80_updateEv@Unk_ee3500"
+    names = [{"addr": "0x7100ee3d80", "name": local},
+             {"addr": "0x7100ee3f60", "name": "_Z3foov"},                           # not file-local
+             {"addr": "0x7100ee3f70", "name": "_ZN12_GLOBAL__N_13barEv@Unk_ee3500"},  # not a leaf copy
+             {"addr": "0x7100ee3f80", "name": "_ZN12_GLOBAL__N_13bazEv@Unk_ee3500"}]  # unnamed: a name
+    leaf = {"0x7100ee3d80", "0x7100ee3f60", "0x7100ee3f80"}
+    assert integrate.local_renames(names, rows, leaf) == [
+        {"addr": "0x7100ee3d80", "name": local, "old": "_Z17Unk_ee3d80_updatev"}]
+
+
 def test_arity_changes():
     """A sidecar retype that changes the number of parameters goes to retype.py with --arity."""
     a = [f"0x{BASE + o:x}" for o in (0x10, 0x20, 0x30, 0x40, 0x50)]

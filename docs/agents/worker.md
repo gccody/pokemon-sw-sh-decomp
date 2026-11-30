@@ -124,11 +124,12 @@ runner that starts a fresh agent from a prompt):
     on (`retype.py --arity` refuses a derived constructor that builds its
     base implicitly): rewrite that generated constructor by hand to pass
     them, rename both with `funcs.py name`, check it still matches.
-  - A callable's operations that the original keeps file-local but
-    `src/unsorted/leaf` has as global placeholders: the worker writes them in
-    an anonymous namespace (`..._GLOBAL__N_...@<stem>` names); rename the
-    rows with `funcs.py name` and delete leafgen's copies.
-  A claimed class's own renames (its `vf_type`, the thunks of it, its type
+  A callable's operations that the original keeps file-local but
+  `src/unsorted/leaf` has as global placeholders need nothing either: the
+  worker writes them in an anonymous namespace and records the
+  `_ZN12_GLOBAL__N_1...@<stem>` names, and integrate.py takes those renames
+  as the unit's (`local_renames`) and drops the leaf copies (`leafgen.py
+  adopt`). A claimed class's own renames (its `vf_type`, the thunks of it, its type
   getter) need nothing: integrate.py applies them (above).
 
 ## The brief
@@ -217,6 +218,16 @@ of docs/agents/worker.md).
 **Lessons from earlier runs:**
 
 - A callee in the same TU gets inlined (above).
+- A lambda's or callable's operations (the functions your code takes the
+  addresses of with `adrp`+`add`, often 3 or 4 in a row after the function)
+  are file-local in the original. If `src/unsorted/leaf` has them as global
+  placeholders, write them in your file in an anonymous namespace (`namespace
+  { ... }`) with their address comments, record their new names
+  (`_ZN12_GLOBAL__N_1<name>@<your file's stem>`, how check.py names a
+  file-local function) with `units.py record name`, and run `{PY}
+  tools/leafgen.py adopt`: it drops the leaf copies of what your file now
+  defines file-local. Commit only your own files: integrate.py renames the
+  rows and drops the copies again on the stack.
 - Return types aren't in the mangled name. If a callee declared elsewhere as
   `u32` really returns a 0/1 flag, declare it `bool` in your file when the
   original's code says so (a tail call where a `cmp`/`cset` would otherwise

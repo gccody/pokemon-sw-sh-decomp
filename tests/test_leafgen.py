@@ -703,3 +703,83 @@ def test_decl_line_is_not_a_call():
     assert leafgen._decl_line("u8 Unk_7fa580(u32, u8, u8);", "Unk_7fa580") is not None
     assert leafgen._decl_line("    return Unk_7fa580(rule, a, b);", "Unk_7fa580") is None
     assert leafgen._decl_line("    else Unk_7fa580(rule, a, b);", "Unk_7fa580") is None
+
+
+LEAF_FILE = """// Scope: common
+// Directly called leaf functions between two static initialisers (one or more
+// TUs). Placeholder types: rename and move once the owning classes are known.
+#include <types.h>
+
+// 0x7101241f30
+void Unk_1241f30_update() {}
+
+struct Unk_1242df0_arg1 {
+    u64 field_0;
+};
+PKMN_OFFSET_ASSERT(Unk_1242df0_arg1, field_0, 0x0);
+
+void Unk_1300000(void* arg0);
+
+struct Unk_1242df0 {
+    u64 field_0;
+};
+PKMN_OFFSET_ASSERT(Unk_1242df0, field_0, 0x0);
+
+// 0x7101242df0
+void Unk_1242df0_set(const Unk_1242df0* self, Unk_1242df0_arg1* value) {
+    value->field_0 = self->field_0;
+}
+
+// 0x7101242e00
+void Unk_1242e00_call(void* self) {
+    Unk_1300000(self);
+}
+"""
+
+
+def test_drop_entries():
+    # the function and the structs only it used go; the declaration a later function uses stays
+    out = leafgen.drop_entries(LEAF_FILE, {0x7101242df0})
+    assert "Unk_1242df0" not in out
+    assert "void Unk_1300000(void* arg0);\n\n// 0x7101242e00" in out
+    assert "// 0x7101241f30\nvoid Unk_1241f30_update() {}\n" in out
+    assert [a for a, _, _ in leafgen.parse_file(out)] == [0x7101241f30, 0x7101242e00]
+    assert "\n\n\n" not in out
+    out = leafgen.drop_entries(LEAF_FILE, {0x7101241f30})
+    assert "Unk_1241f30" not in out and "#include <types.h>\n\nstruct Unk_1242df0_arg1" in out
+    assert leafgen.drop_entries(LEAF_FILE, {0x7101241f30, 0x7101242df0, 0x7101242e00}) is None
+    assert leafgen.drop_entries(LEAF_FILE, {0x7100000000}) == LEAF_FILE
+
+
+def test_adopted(tmp_path):
+    from common import Function
+
+    p = tmp_path / "Unk_1241f30.cpp"
+    leaf = {0x7101241f30: p, 0x7101242df0: p, 0x7101242e00: p}
+    local = "_ZN12_GLOBAL__N_118Unk_1241f30_updateEv@Unk_1240830"
+    rows = [Function(0x1241f30, 0x1241f60, 4, 4, "common", "O", local),
+            Function(0x1242df0, 0x1242e20, 12, 12, "common", "O", "_Z15Unk_1242df0_setv"),   # leafgen's name
+            Function(0x1242e00, 0x1242e30, 12, 12, "common", "O", "_ZN12_GLOBAL__N_13fooEv@Unk_1240830")]
+    # only what a hand-written file defines under an anonymous-namespace name
+    assert leafgen.adopted(rows, {0x1241f30, 0x1242df0}, leaf) == {p: {0x7101241f30}}
+    assert leafgen.adopted(rows, set(), leaf) == {}
+
+
+def test_adopt(tmp_path):
+    leaf_dir = tmp_path / "src" / "unsorted" / "leaf"
+    leaf_dir.mkdir(parents=True)
+    (tmp_path / "lib").mkdir()
+    (tmp_path / "data").mkdir()
+    (leaf_dir / "Unk_1241f30.cpp").write_text(LEAF_FILE, encoding="utf-8")
+    (tmp_path / "src" / "unsorted" / "Unk_1240830.cpp").write_text(
+        "// Scope: common\nnamespace {\n// 0x7101241f30\nvoid Unk_1241f30_update() {}\n}  // namespace\n",
+        encoding="utf-8")
+    (tmp_path / "data" / "functions.csv").write_text(
+        "Sword,SwordSize,Shield,ShieldSize,Scope,Status,Name\n"
+        "0x0000007101241f30,4,0x0000007101241f60,4,common,O,_ZN12_GLOBAL__N_118Unk_1241f30_updateEv@Unk_1240830\n"
+        "0x0000007101242df0,12,0x0000007101242e20,12,common,O,_Z15Unk_1242df0_setv\n", encoding="utf-8")
+    assert leafgen.adopt(tmp_path, dry_run=True) == {leaf_dir / "Unk_1241f30.cpp": {0x7101241f30}}
+    assert "Unk_1241f30_update" in (leaf_dir / "Unk_1241f30.cpp").read_text(encoding="utf-8")
+    leafgen.adopt(tmp_path)
+    assert "Unk_1241f30_update" not in (leaf_dir / "Unk_1241f30.cpp").read_text(encoding="utf-8")
+    assert leafgen.adopt(tmp_path) == {}
