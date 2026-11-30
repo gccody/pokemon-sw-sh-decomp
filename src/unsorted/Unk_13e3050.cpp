@@ -1,13 +1,14 @@
 // Scope: common
 //
-// A gflib3 object that keeps the scripts under a mount (vtable 0x7102435e88):
-// an allocator, an array of references to its scripts (Unk_2436008) and the
-// mount's prefix ("<name>:/"). Its constructor, destructor (its key function:
-// the vtable, the D0 and the thunks are emitted here), the functions that
-// make a script and add it, find one by its name, drop the ones of a name and
-// visit them all. Unk_24ba5a8's +0xb8 object holds one at +0x1c0
-// (src/unsorted/Unk_13e2790.cpp). Placeholder names: rename once the classes
-// are known.
+// A gflib3 object that keeps scripts (vtable 0x7102435e88): an allocator, an
+// array of references to its scripts (Unk_2436008, on Unk_2435f38: a
+// boost::container::vector-like array, Unk_131fb20_Array) and a mount's prefix
+// ("<name>:/"). Its constructor, destructor (its key function: the vtable, the
+// D0 and the thunks are emitted here), the functions that make a script and
+// add it, find one by its name (making it when it's missing and not under the
+// mount), drop the ones of a name and visit them all. Unk_24ba5a8's +0xb8
+// object holds one at +0x1c0 (src/unsorted/Unk_13e2790.cpp). Placeholder
+// names: rename once the classes are known.
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
