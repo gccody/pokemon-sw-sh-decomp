@@ -37,7 +37,7 @@ public:
 
     void Reset() {
         if (m_engaged) {
-            m_value.~T();
+            m_value.T::~T();
             m_engaged = false;
         }
     }
@@ -58,9 +58,9 @@ static_assert(sizeof(Unk_23ce230_Value) == 0x10, "Unk_23ce230_Value");
 // What's in the optional at +0x998 (16 bytes): two pairs of a flag and a
 // value.
 struct Unk_23ce230_998 {
-    bool field_0;
+    u8 field_0;
     u32 field_4;
-    bool field_8;
+    u8 field_8;
     u32 field_c;
 };
 static_assert(sizeof(Unk_23ce230_998) == 0x10, "Unk_23ce230_998");

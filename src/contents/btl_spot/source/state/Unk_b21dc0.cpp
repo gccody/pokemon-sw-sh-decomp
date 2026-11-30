@@ -121,3 +121,192 @@ void Unk_b22330(Unk_23ce230* self, Unk_8e0040* const& source, u32 value_4, u32 v
     else
         Unk_1386da0(reinterpret_cast<Unk_1386be0_T*>(&data));
 }
+
+// The battle spot's state class (src/contents/btl_spot/source/state/
+// Unk_afb530.cpp), as far as it's used here: its type getter, out of line
+// (0x7100ac5b50), and a getter of a handle (its +0x60 is the interface at
+// +0x50 of the object it counts, as the state's +0x68's is).
+class Unk_23cd4a8 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+    Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb8c0();
+};
+
+// What that handle counts: the object the state's app keeps, and the type
+// getter it's tested with, out of line.
+const Unk_239a418_Type* Unk_afa5a0();
+
+// The object's optional values (+0x18f8).
+Unk_23ce230_Optional<Unk_23ce230_998> Unk_abb780(const Unk_abb7d0* self);
+
+// The state a handle counts, or null when there's none or it isn't one.
+static inline Unk_23cd4a8* Unk_b21dc0_AsState(Unk_239a418_Handle* handle) {
+    if (handle == nullptr || handle->field_60 == nullptr)
+        return nullptr;
+    Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
+    const Unk_239a418_Type* type = object->vf_type();
+    const Unk_239a418_Type* kind = Unk_23cd4a8::Unk_GetType();
+    for (; type != nullptr; type = type->field_0)
+        if (type == kind)
+            return static_cast<Unk_23cd4a8*>(object);
+    return nullptr;
+}
+
+// The same for the object.
+static inline const Unk_abb7d0* Unk_b21dc0_AsObject(Unk_239a418_Handle* handle) {
+    if (handle == nullptr || handle->field_60 == nullptr)
+        return nullptr;
+    Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
+    const Unk_239a418_Type* type = object->vf_type();
+    const Unk_239a418_Type* kind = Unk_afa5a0();
+    for (; type != nullptr; type = type->field_0)
+        if (type == kind)
+            return reinterpret_cast<const Unk_abb7d0*>(static_cast<Unk_239a418*>(object));
+    return nullptr;
+}
+
+// The state's app's object (unchecked: a missing one is null).
+static inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_b21dc0_ObjectRef(Unk_23ce230* self) {
+    return Unk_b21dc0_AsState(reinterpret_cast<Unk_239a418_Handle*>(self->field_68.m_ptr))
+        ->Unk_afb8c0();
+}
+
+// The callables' functions (src/contents/btl_spot/source/state/Unk_b22560.cpp
+// has their siblings; copies and destructors in
+// src/unsorted/leaf/Unk_b227a0.cpp). In the original they are this TU's own
+// (its lambdas), so their addresses aren't loaded through the GOT: hidden.
+struct Unk_b23160;
+struct Unk_b23280;
+struct Unk_b232c0;
+struct Unk_b232c0_arg1;
+struct Unk_b232f0;
+struct Unk_b232f0_arg1;
+void Unk_b23160_call(const Unk_b23160* self) __attribute__((visibility("hidden")));
+void Unk_b23280_call(Unk_b23280* self) __attribute__((visibility("hidden")));
+void Unk_b232c0_call(const Unk_b232c0* self, Unk_b232c0_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b232f0_call(const Unk_b232f0* self, Unk_b232f0_arg1* to)
+    __attribute__((visibility("hidden")));
+struct Unk_b23320;
+struct Unk_b23350;
+struct Unk_b23390;
+struct Unk_b23390_arg1;
+struct Unk_b233c0;
+struct Unk_b233c0_arg1;
+void Unk_b23320_call(const Unk_b23320* self) __attribute__((visibility("hidden")));
+void Unk_b23350_call(Unk_b23350* self) __attribute__((visibility("hidden")));
+void Unk_b23390_call(const Unk_b23390* self, Unk_b23390_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b233c0_call(const Unk_b233c0* self, Unk_b233c0_arg1* to)
+    __attribute__((visibility("hidden")));
+
+// A type-erased callable, 0x80 bytes (as src/contents/btl_spot/source/state/
+// Unk_b16c90.cpp has it): an invoker (+0x0) that takes the storage (+0x20)
+// and references to the arguments, what disposes of the storage (+0x8), and
+// what copies and moves it. Made from what it stores (a copy of it) and its
+// four functions.
+template <class Signature>
+class Unk_b16c90_Callable;
+
+template <class R, class... Args>
+class Unk_b16c90_Callable<R(Args...)> {
+public:
+    using Invoke = R (*)(void* storage, Args&&... args);
+    using Dispose = void (*)(void* storage);
+    using Copy = void (*)(const void* from, void* to);
+
+    template <class F, class I, class D, class C, class M>
+    Unk_b16c90_Callable(const F& function, I invoke, D dispose, C copy, M move)
+        : field_0(nullptr), field_8(nullptr), field_10(nullptr), field_18(nullptr) {
+        ::new (static_cast<void*>(field_20)) F(function);
+        field_0 = reinterpret_cast<Invoke>(invoke);
+        field_8 = reinterpret_cast<Dispose>(dispose);
+        field_10 = reinterpret_cast<Copy>(copy);
+        field_18 = reinterpret_cast<Copy>(move);
+    }
+
+    ~Unk_b16c90_Callable() {
+        if (Dispose dispose = field_8) {
+            field_18 = nullptr;
+            field_10 = nullptr;
+            field_8 = nullptr;
+            field_0 = nullptr;
+            dispose(field_20);
+        }
+    }
+
+    Invoke field_0;
+    Dispose field_8;
+    Copy field_10;
+    Copy field_18;
+    alignas(16) u8 field_20[0x60];
+};
+static_assert(sizeof(Unk_b16c90_Callable<void()>) == 0x80, "Unk_b16c90_Callable");
+
+// What the callables store: the state, the value they set and the state's
+// handle (they do nothing once the state is gone).
+struct Unk_b21dc0_Capture {
+    Unk_23ce230* m_state;
+    u32 m_value;
+    Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
+};
+
+// What 0x71010eb5b0 sends: a block of the state's data.
+struct Unk_10eb5b0_Data {
+    u32 field_0;
+    const void* field_8;
+    u64 field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_10eb5b0_Data, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_10eb5b0_Data, field_10, 0x10);
+
+bool Unk_10eb5b0(u32 arg,
+                 const Unk_10eb5b0_Data& data,
+                 const Unk_b16c90_Callable<void()>& done,
+                 const Unk_b16c90_Callable<void()>& failed);
+
+// Sends the state's +0x998 (the object's values, with the flag and the
+// result's first value put in the slot the object's kind names): the state
+// goes to `next` when it's sent, to `failed` when it can't be; the callables
+// set `value` or `failed` when it's done.
+// 0x7100b21dc0
+void Unk_b21dc0(Unk_23ce230* self, u32 next, u32 value, u32 failed, u8 flag) {
+    Unk_23ce230_Optional<Unk_23ce230_998> current =
+        Unk_abb780(Unk_b21dc0_AsObject(Unk_b21dc0_ObjectRef(self).m_ptr));
+    if (!current.m_engaged) {
+        self->field_88 = failed;
+        return;
+    }
+    if (!self->field_a8.m_engaged) {
+        self->field_88 = failed;
+        return;
+    }
+    self->field_998 = current.m_value;
+    u32 kind = Unk_abb7d0_getField190c(Unk_b21dc0_AsObject(Unk_b21dc0_ObjectRef(self).m_ptr));
+    // The flag goes in the kind's pair, then the result's first value.
+    u32* slot;
+    switch (kind) {
+        case 1:
+            self->field_998.m_value.field_0 = flag;
+            slot = &self->field_998.m_value.field_4;
+            break;
+        case 2:
+            self->field_998.m_value.field_8 = flag;
+            slot = &self->field_998.m_value.field_c;
+            break;
+        default:
+            self->field_88 = failed;
+            return;
+    }
+    *slot = self->field_a8.m_value.field_0;
+    Unk_10eb5b0_Data data = {0, &self->field_998.m_value, sizeof(Unk_23ce230_998)};
+    Unk_239a418_Ref<Unk_239a418_Handle> handle = self->vf2();
+    Unk_b21dc0_Capture done = {self, value, handle};
+    Unk_b21dc0_Capture not_done = {self, failed, handle};
+    bool ok = Unk_10eb5b0(1, data,
+                          Unk_b16c90_Callable<void()>(done, Unk_b23160_call, Unk_b23280_call,
+                                                      Unk_b232c0_call, Unk_b232f0_call),
+                          Unk_b16c90_Callable<void()>(not_done, Unk_b23320_call, Unk_b23350_call,
+                                                      Unk_b23390_call, Unk_b233c0_call));
+    self->field_88 = ok ? next : failed;
+}
