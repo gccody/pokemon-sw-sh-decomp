@@ -15,7 +15,11 @@ Snapshot: 2026-11-28, `master` at 5916bb64 (59,906 functions matching). U
 functions only; `yebis` has none left. 15,241 of the 43,343 U functions
 (2.28 MB of 14.64 MB) are in a group of two or more, in 2,917 groups. The
 previous snapshot (2026-11-24, 741a521f, 56,559 matching) had 16,728 of
-46,908 in 3,126 groups.
+46,908 in 3,126 groups. Re-run 2026-11-30 (`master` at 1761d67c, 63,756
+matching): 12,434 of the 39,166 U functions (1.83 MB of 13.94 MB) are in
+2,624 groups. The tables below keep the 2026-11-28 numbers. "By function
+count" (after them) is the 2026-11-30 ranking, with what each group turned
+out to be.
 
 How it was computed: `shapes.executable_groups("U")` over the whole
 executable, then over each area (the same as `shapes.py groups --area <area>`
@@ -43,8 +47,8 @@ and 7 (19.6 KB), as it already was; the rest are in byte order.
 | 8 | `vector<Unk_239a418_Ref2<...>>` growth | `c38c4bfe4547` 55x384 | 21 KB (55) | game | Checked (2026-11-30): not a vector's growth but familygen.py's creators (`Unk_790260_Owner::Create<T>`, creategen.py named all 55) whose factory (`Unk_New::Create<T>`) isn't inlined: the 384 bytes are the creator with the vector's fast path, and a call of the factory (the call at +0x48). Hand work first: 47 of the factories are U, the objects familygen's walk can't read (their constructors make virtual or other out-of-line calls; that is why clang keeps them out of line). The 8 whose factory is O (`src/gflib3/families/Unk_1085320.cpp`, `0x7100ac5da0`...) are named `Create<T, void* const&, const u64&, const u64&>`, so the creator passes three const lvalues on the stack. Instantiated in that file with familygen's creator body (owner, `name`'s own slot and a copy of `field_a8`), it is the original but for the stack slots: the original's factory object is above `name`'s spilled slot, which looks like the allocas of an inlined helper. Not found yet; then +8. |
 | 9 | `strlen`/`strcat` path joins | `79e2510e815a` 55x128, `aa3986308156` 52x304 | ~23 KB (107) | game, startup | Done (2026-11-30, `tools/pathgen.py`, `src/unsorted/paths`, +107; the hand-written pair in `src/unsorted/Unk_5e20.cpp` m -> O, +2): the join (a VLA of `strlen(a) + strlen(b) + 1`, two `strcat`s, `Unk_d0c0_String(buf)`) and the function that makes a path (`Unk_5e20_Path`, `src/unsorted/Unk_5e20.h`) with it outside the `data:/` mount, copied into every TU that uses them (the join's stack buffer keeps clang from inlining it into its maker). The one-register difference that had kept the hand-written pair `m` was the name's reference assignment: copy and swap, not add-then-release. Left: 4 joins (200 bytes) that inline the string's constructor (`0x710000d0c0`, U), named for their makers' calls. |
 | 10 | Static arrays' destructors | `cd2b286bed6e` 42x360 | 15 KB (42) | game | Done (2026-11-30, `tools/releasegen.py`, `src/unsorted/releases`, +40): not unique_ptrs but the destructor of a static array of 12 files (`Unk_dedc60_Resource`, src/unsorted/Unk_dedc60.h: hash, path, length, resource), registered with `__cxa_atexit` by its initialiser, its resources released last to first, as the hand-written `Unk_dedc60` (src/field/content/Unk_deda20.cpp). The array is reached through the symbol its initialiser's file declares (src/unsorted/init), else a data symbol at it (20 recorded). The other two are hand-written. |
-| 11 | Deleting destructors `bl D2 ; b operator delete` | `a5422d3b9e82` 260x36 | 9 KB (260) | middleware, game | D0s whose D2 isn't written yet. `vtables.py` writes them once the D2 is. |
-| 12 | Serialize a protobuf message into a buffer | `f67606cabe42` 20x364 | 7 KB (20) | game, gflnet3 | `Unk_23a3578::Unk_6b8c00<Msg>`, defined in src/gflnet3/src/p2p/Unk_6b8c00.h (2026-11-30, +8): the message's size, bytes from the channel's heap cleared with it current (`if (size != 0) memset`), `SerializeToArray`, null when that fails. The definition is apart from Unk_23a3578.h so the channels' `Unk_6b8d70<T>` TUs call it rather than inline it. The 8 whose message type is known (5 named, 3 from their callers' names) match, each in a file of its own next to its channel. Left (hand work, one explicit instantiation each once T is known): 12 whose callers are unnamed (`shapes.py members 0x71006b8c00`); T is the data holder their channel's `vf8` parses. |
+| 11 | Deleting destructors `bl D2 ; b operator delete` | `a5422d3b9e82` 260x36 | 9 KB (260) | middleware, game | D0s whose D2 isn't written yet. `vtables.py` writes them once the D2 is. Checked (2026-11-30, 242 left, 137 in middleware): 209 call a U function, so their D2 comes first. Those D2s have no common shape: of the 145 D0s whose callee is their own slot 0, 139 have U D2s in about 130 shapes, the largest 7x400 (`0x71015c03c0`) and 6x204 (nex, `0x7101638220`). The other 33 call an O function. 11 of those are a 4-byte `ret` that the linker folded with other empty functions (`Unk_2399bf0::vf12`/`vf13`, `Unk_2399140`'s D2). The rest are a base's D2 (pia and nex jobs, `pead::Thread`, `nn::font::Font`, `Unk_23cfd38`, ...): D0s of empty derived destructors, which only the class's vtable TU emits (vtables.py's). No generator. |
+| 12 | Serialize a protobuf message into a buffer | `f67606cabe42` 20x364 | 7 KB (20) | game, gflnet3 | `Unk_23a3578::Unk_6b8c00<Msg>`, defined in src/gflnet3/src/p2p/Unk_6b8c00.h (2026-11-30, +8): the message's size, bytes from the channel's heap cleared with it current (`if (size != 0) memset`), `SerializeToArray`, null when that fails. The definition is apart from Unk_23a3578.h so the channels' `Unk_6b8d70<T>` TUs call it rather than inline it. The 8 whose message type is known (5 named, 3 from their callers' names) match, each in a file of its own next to its channel. Left (hand work, one explicit instantiation each once T is known): 12 whose callers are unnamed (`shapes.py members 0x71006b8c00`); T is the data holder their channel's `vf8` parses. The sending side, `Unk_23a3578::Unk_6b89b0<T>` (shape `1309f15abfe2`, 16x284: the size with the heap current, `Unk_6b8c00<T>` called, the bytes through `field_60` with the peer and `vf7()`), is in src/gflnet3/src/p2p/Unk_6b89b0.h (#498, +4: block, sync ping, sync data, battle commands). Its other 12 wait on the same message types: instantiate both templates once a channel's T is known. |
 | 13 | net_request's request steps and the objects they wait on | step bases' `vf4`/`vf11` (`shapes.py members 0x71010a0760`: 41, 20 U), their D2s and trapping D0s, derived steps' D2/D0/`vf11`, objects' D2/D0 and 6 thunks | 148 written | game/net_request | Done (2026-11-28, `tools/stepgen.py`, `src/unsorted/steps`, docs/game_code.md "Request steps and the objects they wait on"): all 148 match. Left: the derived steps' `vf2` (the requests, hand work), 4 derived steps with a second base, 3 with a member destroyed out of line, 3 objects with a longer type chain. |
 
 ## The 20 largest single groups
@@ -96,6 +100,40 @@ The share of each area's U bytes that is in a group, and its largest group:
 what's left; `wwise` (1.5%) and `game/unk_82e410` (1.8%) are nearly all
 one-off code, for hand-written units.
 
+## By function count (2026-11-30)
+
+The U groups with the most functions on 1761d67c, without families 1-13,
+with what each one is. Sizes are in bytes.
+
+| Shape(s) | Functions | What it is | Status |
+|---|--:|---|---|
+| `7c81366dadf4`, `4383c7a895a5`, ... | 1,125 + 959 + ... | family 7's thunks | waits on their targets |
+| (lone `b`) `e3ce0998e1db` | 964 | the lone `b` table below | |
+| `7297a60401a8` | 117x4 | a trap word alone (`0xe7ffdefe`), 116 of them reached from vtables: trapping slots and D0s | `vtables.py`'s / `fix_traps.py`'s |
+| `505ac36e360e` | 63x4 | `ret` alone: 42 in vtables, the rest called (some linker-folded) | hand work, by their classes |
+| `991b919c7614`, `8ed4e2c083e5` | 29x76, 11x48 | guarded initialisers of template statics | done: `tools/guardgen.py` (#496, +40) |
+| `fae1b9e15069`, `a8483873fae0`, `77570e816d72` | 43, 43, 22 x156 | copies of the p2p channels' base destructor (`0x71006b7de0`, slot 0 of the vtable group `0x71023a34c8` that `Unk_23a3578` derives from) and its two thunks, one per class: family 1's kind | TG5 (typegen/vtables) |
+| `296547a67418`, `222ff6e7f996`, `37eca2161ff2` | 36x100, 19x168, 17x344 | `vf_type`s and guarded static type getters | typegen's (TG5) |
+| `1bfe058727dd`, `5c30bf8cce24`, `205edf23deec`, `4ac03d6b68b5` | 34x92, 30x76, 30x88, 27x16 | net_request's callables' operations (call, destroy, copy, invoke of a lambda holding two refs; seeds `Unk_1086cf0_call`, ...) | file-local in the original: they come with their builders (hand units) |
+| `2117cc22591b`, `8ee38cff5422` | 21x36, 21x16 | `std::__function::__func` operations of lambdas | the same |
+| `2f425629d004` | 32x260 | makers of the 0x720-byte objects above: `Unk_New::Create<T>` out of line (the call at +0x24, a different T each), then `Unk_c386f0` and `Unk_672c10` (both U, unnamed) with the object's refs at +0x70/+0x78 | a hand seed first (the two callees and the class), then a generator: +32 |
+| `221fe221b37f` | 30x28 | a pointer-to-member call through a bound object (`ldp x8, x2, [x0]` ...), 2 O seeds | probably callables' operations again: hand |
+| `03edb9a45052`, `6ac1feb02d76`, `470af4b940b7`, `b9cc1075ec51`, ... | 32, 23, 23, 22 x8 | family 7 thunks with other adjustments | waits on their targets |
+| the `0x7100899xxx` cluster: `ce24c75aa884`, `3913c6a54df2`, `0257eb00b832`, `500cf4a1b47a`, ... (about 25 shapes x 10) | ~250 | one class template instantiated 10 times in game/battle_logic (vtable group `0x71023b8138`: 5 vtables, a 14-slot primary, D2/D0, slots 7-13, thunks), with `10540ae9217f` (10x1108) and `fb811352ea2f` (23x480) next to it. No instance is written. | the biggest single target left: one hand-written instance, then a clone generator |
+| `294a2c49c015` | 20x12 | `return &static;` 15 are vtable slots (a class's static object returned, like typegen's getters), 5 are called | typegen's / hand |
+| `9b3067113f3e`, `61628b51e422`, `d26e5e487c27` (50); `b9d16bd9a2a0`, `48ff4962cfe1`, `456aff636c95` (48); `50833faf6059`, `61a24c3ee9e8` (32); `6351fbef1a20`, `1a41c29e61c7` (32); `cc79eb0c15d1`, `309fb16047e9` (24); `c9f5d3488be6`, `2c1fc50f2879` (22); `46bc42c5f455` (11) | ~220 | family 1's kind on other written bases (`Unk_23c44f8`, `Unk_2399648`, `Unk_2399bf0`, `Unk_ce3a10_Object`, `Unk_2398fc0`, `Unk_23f16c8`, `Unk_23c8460`): D2/D0 and thunks of derived classes that inline the base's D2. Each derived class's own slot (`Unk_23c32e0`'s `vf7`, `0x71009902c0`, ...) is U, and that slot is the key function. | TG5 (vtables) |
+| `91e6d3c4e696`, `15efd652c564` | 15x52, 11x48 | battle server command handlers of `src/battle/battle_engine/Unk_7cdac0.cpp`'s TU (26 O seeds there); each callee's parameter types come from that file | hand work in that file |
+| `971f4c1ac23d` | 15x288 | "send X to every peer" (seed `Unk_23b7ee8_148::Unk_896b10`, O): each instance is its own channel's make function plus `Unk_6b89b0<T>` | hand, once the channel's T is known |
+| `17acd7d14e9f`, `68ca75902140`, `fc5c415a3078`, `eb05e2d821ca`, `24997bec3809` | 18x20, 11x68, 10x52, 18x56, 10x60 | D2s, D0s and constructors (store the vptr, then call or release) | `vtables.py`'s |
+
+`tools/leafgen.py scan --max 32` lifts 103 more, but a re-run's `write` (65
+that compile) matched none: the callers go into the segment files that
+define their tail-call targets, so clang inlines the targets, and a few
+need a frame the lift doesn't give (`0x710059b0a0`). Teaching `write` to
+keep a caller out of its callee's file would be needed first.
+`funcs.py patterns --status U --max 8` shows the same small shapes as above
+(2,269 thunks, 959 `b`, 116 traps, 63 `ret`, 90 `add x0, x0, #N ; b T`).
+
 ## Lone `b` functions
 
 1,027 U functions are a single `b T` (4 bytes; shape groups don't show them,
@@ -114,6 +152,17 @@ Of the D0s in the first row, 63 tail-call a hand-written base's D2 (`b <base D2>
 
 The coordinator's run-1 counts (268 forwarders, 186 `b operator delete`, ~80
 D2s) used other buckets: a D2's `b base D2` is a same-slot forward too.
+
+What those 448 D2s look like (2026-11-30, from `vtables.py`'s slots: slot 1 a
+4-byte `b` slot 0): 375 different shapes, so no generator for them. The
+largest are `baabba70f497` (19x412) and `ce24c75aa884` (10x488).
+`baabba70f497` covers 0x720-byte objects on `Unk_23f41d0` (three vptrs,
+members at +0x550 and +0x578). Their D2 inlines `Unk_236d228`'s D2, the
+search loop that's M everywhere it was tried (holdergen's 5 M D2s,
+`Unk_236d228::~Unk_236d228`), so they'd land M at best. `ce24c75aa884` is
+the `0x7100899xxx` class template (below). Members-only destructors are
+already `vtables.py`'s (its `ref_members*` patterns), and what's left
+doesn't fit them.
 
 ## Where to start
 
