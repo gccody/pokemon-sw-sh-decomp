@@ -250,3 +250,8 @@ def test_formatted_sources(tmp_path, monkeypatch):
         (tmp_path / p).write_text("", encoding="utf-8")
     paths = ["src/unsorted/virtual/Unk_1.cpp", "src/a.h", "lib/lua/x.c", "data/functions.csv", "src/gone.cpp"]
     assert integrate.formatted_sources(paths) == ["src/unsorted/virtual/Unk_1.cpp", "src/a.h"]
+
+
+def test_has_definitions():
+    assert integrate.has_definitions("// 0x71005b2eb0\nvoid Unk_5b2eb0() {}\n")
+    assert not integrate.has_definitions('#include "types.h"\n\nstruct Unk_1;\n')

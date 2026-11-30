@@ -222,6 +222,11 @@ def local_renames(names: list[dict], rows: list[Function], leaf_addrs: set[str])
     return out
 
 
+def has_definitions(text: str) -> bool:
+    """Whether a generated file still defines a function (its `// 0x71...` address comments)."""
+    return re.search(r"^// 0x71[0-9a-f]+", text, re.M | re.I) is not None
+
+
 def drop_stale(text: str, renames: list[dict]) -> str:
     """A generated file's text without the definitions it has, under their
     old names, of the functions `renames` renames (the `// 0x71...` block
@@ -540,7 +545,10 @@ def main(argv: list[str] | None = None) -> int:
                 text = (ROOT / p).read_text(encoding="utf-8")
                 new_text = drop_stale(text, claim_names)
                 if new_text != text:
-                    (ROOT / p).write_text(new_text, encoding="utf-8", newline="\n")
+                    if has_definitions(new_text):
+                        (ROOT / p).write_text(new_text, encoding="utf-8", newline="\n")
+                    else:  # nothing of its own left: a re-run of its generator wouldn't write it
+                        (ROOT / p).unlink()
                     retyped += [p] if p not in retyped else []
     # Leaf copies of what the unit's files now define file-local: out of src/unsorted/leaf.
     for p in leafgen.adopt():
