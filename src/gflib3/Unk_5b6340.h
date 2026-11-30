@@ -67,7 +67,10 @@ public:
     Unk_5b8120* field_118;
     bool field_120;
     f32 field_124;
-    u8 _128[0x28];
+    // Its speed (1.0 from the constructor), multiplied down the active
+    // children (0x71005b7cc0).
+    f32 field_128;
+    u8 _12c[0x24];
 };
 PKMN_SIZE_ASSERT(Unk_5b57a0, 0x150);
 PKMN_OFFSET_ASSERT(Unk_5b57a0, field_10, 0x10);
@@ -83,6 +86,7 @@ PKMN_OFFSET_ASSERT(Unk_5b57a0, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_5b57a0, field_118, 0x118);
 PKMN_OFFSET_ASSERT(Unk_5b57a0, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_5b57a0, field_124, 0x124);
+PKMN_OFFSET_ASSERT(Unk_5b57a0, field_128, 0x128);
 
 // The node driver's accessors (src/unsorted/leaf/Unk_596d30.cpp, with
 // placeholder types): whether it has a table, and its node.
