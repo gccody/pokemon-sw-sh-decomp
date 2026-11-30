@@ -289,17 +289,6 @@ void Unk_2398e40::vf7() {
 // 0x71005be2c0
 void Unk_2398e40::vf9() {}
 
-class Unk_2399140 {
-public:
-    virtual ~Unk_2399140();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-};
-
-// 0x71005c6850, 0x71005c6860
-Unk_2399140::~Unk_2399140() {}
-
 class Unk_2399320 {
 public:
     virtual ~Unk_2399320();
