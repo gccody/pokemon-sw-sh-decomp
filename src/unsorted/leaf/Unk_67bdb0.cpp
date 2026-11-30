@@ -347,8 +347,9 @@ u8* Unk_681620_getField58Ptr(Unk_681620* self) {
     return &self->field_58;
 }
 
+struct Unk_23a1170;
 // 0x7100681fa0
-void Unk_681fa0() {}
+void Unk_681fa0(Unk_23a1170*) {}
 
 struct Unk_683670_arg1 {
     u64 field_0;

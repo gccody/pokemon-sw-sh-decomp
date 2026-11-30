@@ -308,12 +308,6 @@ public:
     ~Unk_23a10b8() override;
     void vf3() override;
 };
-extern Unk_23a10b8* Unk_24ba130;
-
-// 0x7100681640, its thunk from +0x48 0x71006816c0
-void Unk_23a10b8::vf3() {
-    Unk_7c20_Reset(Unk_24ba130);
-}
 
 class Unk_23a21c8 : public Unk_7c20_Base, public Unk_7c20_Interface {
 public:
