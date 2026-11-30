@@ -447,8 +447,12 @@ def test_based_dtors_on_a_base_with_an_out_of_line_d2():
     assert decls == ["    u32 vf7() override;", "    virtual void vf9();"]
     # an override from a class in between, a parameter that isn't a scalar, a D2 of its own
     assert T.based_dtors(m, "Unk_X", lay, e, base, lambda f: f != 0x307) is None
-    e2 = SimpleNamespace(slot=e.slot, params=lambda i: "Unk_Arg*")
+    e2 = SimpleNamespace(slot=e.slot, params=lambda i: "const Unk_Arg&")
     assert T.based_dtors(m, "Unk_X", lay, e2, base, lambda f: True) is None
+    # a pointer to a class is declared as the base declares it (the class forward-declared)
+    e3 = SimpleNamespace(slot=e.slot, params=lambda i: "Unk_Arg*")
+    assert T.based_dtors(m, "Unk_X", lay, e3, base, lambda f: f >= 0x300)[1] == \
+        ["    u32 vf7(Unk_Arg*) override;", "    virtual void vf9();"]
     assert T.based_dtors(m, "Unk_X", {**lay, 0: [0x300, *lay[0][1:]]}, e, base, lambda f: True) is None
 
 
@@ -457,8 +461,21 @@ def test_stub_base_declares_its_destructor_and_slots():
                         params=lambda i: "s32" if i == 7 else "")
     assert T.stub_base(e) == ["    ~Unk_B() override;", "    const Unk_239a418_Type* vf_type() override;",
                               "    virtual u32 vf7(s32);"]
-    e = SimpleNamespace(name="Unk_B", slots=((7, "void", "vf7", "Unk_Arg*"),), params=lambda i: "Unk_Arg*")
+    e = SimpleNamespace(name="Unk_B", slots=((7, "void", "vf7", "const Unk_Arg&"),), params=lambda i: "const Unk_Arg&")
     assert T.stub_base(e) is None
+    e = SimpleNamespace(name="Unk_B", slots=((7, "void", "vf7", "Unk_Arg*"), (8, "u32", "vf8", "Unk_Arg*, u8*")),
+                        params=lambda i: {7: "Unk_Arg*", 8: "Unk_Arg*, u8*"}[i])
+    assert T.stub_base(e) == ["    ~Unk_B() override;", "    virtual void vf7(Unk_Arg*);",
+                              "    virtual u32 vf8(Unk_Arg*, u8*);"]
+    assert T.param_classes(e) == ["Unk_Arg"]
+
+
+def test_pointee():
+    assert T.pointee("Unk_Ctx*") == "Unk_Ctx"
+    assert T.pointee(" Unk_Ctx* ") == "Unk_Ctx"
+    assert T.pointee("u8*") is None and T.pointee("s32") is None
+    assert T.pointee("const Unk_Ctx&") is None and T.pointee("Unk_Ctx**") is None
+    assert T.declarable("") and T.declarable("s32, Unk_Ctx*") and not T.declarable("Unk_Ctx")
 
 
 def test_render_declares_the_base_stub_before_its_class():
@@ -472,6 +489,20 @@ def test_render_declares_the_base_stub_before_its_class():
     assert stub < src.index("class Unk_C : public Unk_B {")
     assert "    const Unk_239a418_Type* vf_type() override;\n    virtual void vf7();\n};" in src
     assert "~Unk_C()" not in src and "// 0x7100000101\n" in src
+
+
+def test_render_forward_declares_what_the_base_stub_points_to():
+    t = fake({}, {0xA008: ("zero",)})
+    expr = {0xA008: "Unk_C::Unk_GetType()"}
+    e = SimpleNamespace(name="Unk_B", header="unsorted/Unk_B.h",
+                        slots=((6, T.TYPE, "vf_type"), (7, "u32", "vf7", "Unk_B_Context*")),
+                        params=lambda i: "Unk_B_Context*" if i == 7 else "")
+    c = T.ClassPlan("Unk_C", 0x5000, 0x300, [(0x48, 0x310), (0x50, 0x320)], 0xA008, [0xA008], ("zero",),
+                    dtors=[(0x101, "_ZN5Unk_CD0Ev")], base=e, decls=["    u32 vf7(Unk_B_Context*) override;"])
+    src = T.render(t, expr, [c])
+    assert src.count("struct Unk_B_Context;\n") == 1
+    assert src.index("struct Unk_B_Context;") < src.index("class Unk_B : public Unk_239a418 {")
+    assert "    virtual u32 vf7(Unk_B_Context*);\n};" in src
 
 
 def test_weak_copies():
