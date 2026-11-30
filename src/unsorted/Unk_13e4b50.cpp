@@ -16,6 +16,11 @@ void Unk_1307dd0_call(void* self, void* value, bool arg2);
 struct Unk_13083a0;
 bool Unk_13083a0_check(const Unk_13083a0* self);
 
+// NON_MATCHING: Unk_New::Create<Unk_242f498> is inlined here, where the original
+// calls it (0x7100c4ac70). Its instance there has the constructor's call split
+// in two (call site splitting), which makes it too big to inline; that split
+// isn't reproduced for a constructor out of line with no arguments (the
+// 224-byte Create instances, 0x7100b573d0..., are M for it too).
 // 0x71013e4b60
 Unk_239a418_Ref<Unk_242f498> Unk_13e4b60(Unk_13e4b50_Cache* cache,
                                          Unk_239a418_Allocator* allocator,
@@ -31,7 +36,7 @@ Unk_239a418_Ref<Unk_242f498> Unk_13e4b60(Unk_13e4b50_Cache* cache,
     }
     Unk_239a418_Ref<Unk_242f498> resource(Unk_New().Create<Unk_242f498>(allocator));
     Unk_1307dd0_call(resource.m_ptr, const_cast<Unk_5cfaf0_Name*>(&name), load);
-    Unk_13e4b50_Entry entry = {resource, 1, keep};
+    Unk_13e4b50_Entry entry(resource, 1, keep);
     map[hash] = entry;
     return resource;
 }
@@ -43,6 +48,8 @@ Unk_239a418_Ref<Unk_242f498> Unk_13e4d60(Unk_13e4b50_Cache* cache,
     return Unk_13e4b60(cache, Unk_27f02d0->field_108, name, load, true);
 }
 
+// NON_MATCHING: the name's copy loads its last two fields as one ldp, where the
+// original has two ldr (and the stp); the rest is the same.
 // 0x71013e4d90
 Unk_239a418_Ref<Unk_242f498> Unk_13e4d90(Unk_13e4b50_Cache* cache,
                                          Unk_239a418_Allocator* allocator,
@@ -52,6 +59,8 @@ Unk_239a418_Ref<Unk_242f498> Unk_13e4d90(Unk_13e4b50_Cache* cache,
     return Unk_13e4b60(cache, allocator, found, true, false);
 }
 
+// NON_MATCHING: the name's copy loads its last two fields as one ldp, where the
+// original has two ldr (and the stp); the rest is the same.
 // 0x71013e4ea0
 Unk_239a418_Ref<Unk_242f498> Unk_13e4ea0(Unk_13e4b50_Cache* cache, const Unk_5cfaf0_Name& name) {
     Unk_239a418_Ref<Unk_13a2960_Table> table = Unk_13e4580_GetTable();

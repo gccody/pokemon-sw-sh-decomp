@@ -15,8 +15,13 @@
 #include "unsorted/Unk_2771620.h"
 
 // A resource in the cache: the resource, how many hold it and whether it's
-// kept loaded (what 0x71013e52f0 waits for).
+// kept loaded (what 0x71013e52f0 waits for). The map's operator[] (0x71013e54e0)
+// makes a new one field by field, not with its padding zeroed.
 struct Unk_13e4b50_Entry {
+    Unk_13e4b50_Entry() : field_8(0), field_c(false) {}
+    Unk_13e4b50_Entry(const Unk_239a418_Ref<Unk_242f498>& resource, s32 count, bool keep)
+        : field_0(resource), field_8(count), field_c(keep) {}
+
     Unk_239a418_Ref<Unk_242f498> field_0;
     s32 field_8;
     bool field_c;
