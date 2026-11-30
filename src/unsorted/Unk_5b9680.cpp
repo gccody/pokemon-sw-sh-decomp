@@ -207,8 +207,6 @@ Unk_5b9680::Unk_5b9680(Unk_239a418_Allocator* allocator,
 }
 
 // 0x71005b9ab0
-// NON_MATCHING: matches, but as _Z10Unk_5b9ab0Pvf: its name in functions.csv
-// (_Z10Unk_5b9ab0Pv) has no float, which it takes in s0 and passes on.
 void Unk_5b9ab0(void* self, f32 weight) {
     Unk_5ac2f0_setField40(
         reinterpret_cast<Unk_5ac2f0*>(static_cast<Unk_5b9680*>(self)->field_40.get()), weight);
