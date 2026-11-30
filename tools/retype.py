@@ -753,20 +753,8 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
                    and not re.search(rf"\b{re.escape(s)}\s*;\s*$", out, re.M)]
         if missing:
             lines = out.split("\n")
-            at = e.rewrote[0] - 1
-            # not in a class's body (that would declare a nested struct): before the class
-            pos = sum(len(x) + 1 for x in lines[:at])
-            plain = _blank_comments(out)
-            bodies = [(c.start(), _close(plain, c.end() - 1))
-                      for c in re.finditer(r"^[ \t]*(?:struct|class)\s+\w+\b[^;{()]*\{", plain, re.M)]
-            outer = [a for a, b in bodies if a <= pos <= b]
-            in_class = bool(outer)
-            if outer:
-                at = plain.count("\n", 0, min(outer))
-            # before the first rewritten prototype's line (or the comment block right above it)
-            while at > 0 and lines[at - 1].lstrip().startswith("//"):
-                at -= 1
-            gap = [""] if in_class and at > 0 and not lines[at - 1].strip() else []
+            at, in_block = forward_declaration_line(out, e.rewrote[0] - 1)
+            gap = [""] if in_block and at > 0 and not lines[at - 1].strip() else []
             lines[at:at] = [f"struct {s};" for s in missing] + gap
             out = "\n".join(lines)
         typedefs = {w for t in new.params for w in re.findall(r"\w+", t)} & \
@@ -782,6 +770,46 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
             out = "\n".join(lines)
     e.new = out
     return out, e
+
+
+_FORWARD = re.compile(r"^(?:struct|class|union)\s+\w+\s*;\s*$")
+
+
+def forward_declaration_line(text: str, line: int) -> tuple[int, bool]:
+    """The line (0-based) to put forward declarations at, for a declaration
+    on `line`: before it (and the comment block right above it) when it's at
+    file scope; inside a class or namespace, at file scope before the
+    outermost block that holds it (a struct declared in a class body would be
+    a nested one, another type), right after the file's forward declarations
+    above that block if it has some. The types a mangled name spells without
+    a scope are global. Also whether it moved out of a block."""
+    lines = text.split("\n")
+    pos = sum(len(ln) + 1 for ln in lines[:line])
+    plain = re.sub(r"(?m)^[ \t]*#.*$", lambda m: " " * len(m.group()), _blank_comments(text))
+    plain_lines = plain.split("\n")
+    stack: list[int] = []
+    top = [True]    # per line: whether it starts at file scope
+    for i, ch in enumerate(plain[:pos]):
+        if ch == "{":
+            stack.append(i)
+        elif ch == "}" and stack:
+            stack.pop()
+        elif ch == "\n":
+            top.append(not stack)
+    if stack:
+        brace = stack[0]
+        head = max(plain.rfind(c, 0, brace) for c in ";{}") + 1
+        while head < brace and plain[head].isspace():
+            head += 1
+        at = plain.count("\n", 0, head)
+        fwd = [i for i in range(at) if top[i] and _FORWARD.match(plain_lines[i])]
+        if fwd:
+            return fwd[-1] + 1, True
+    else:
+        at = line
+    while at > 0 and lines[at - 1].lstrip().startswith("//"):
+        at -= 1
+    return at, bool(stack)
 
 
 def address_comments(text: str) -> list[int]:
