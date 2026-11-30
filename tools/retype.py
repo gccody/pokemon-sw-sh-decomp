@@ -41,7 +41,8 @@ It changes types, not identity: the new name must spell the same function
 and no other row may have it. Without `--apply`/`--update` (or with
 `--dry-run`) it only prints the rename and the diff.
 
-`--arity` (the coordinator's option, not a worker's) lets a function take
+`--arity` (a worker's when it lists nothing to change outside the unit's
+files: tools/integrate.py replays it with `--arity`) lets a function take
 another number of parameters (a type getter named `Unk_<T>(void*)` that
 never reads its argument: `Pv` -> `v`; a member or constructor that reads
 one its name doesn't have). Its declarations get the new list
@@ -802,8 +803,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force-name", action="store_true", help="allow a name of another identity or arity")
     ap.add_argument("--arity", action="store_true",
                     help="allow another number of parameters (a free function, member or constructor): rewrites "
-                         "the declarations and the generated forwarding calls, lists the other calls (not for "
-                         "workers)")
+                         "the declarations and the generated forwarding calls, lists the other calls (a worker "
+                         "applies it only when it lists nothing outside the unit's files)")
     ap.add_argument("--hand-callers-fixed", action="store_true",
                     help="with --arity: apply although calls with another number of arguments (or a member's "
                          "that may be another class's) are left (the build says whether they're right)")

@@ -22,7 +22,9 @@ uncommitted changes to tracked files. Steps:
    base had is a retype: split_names),
    retypes (`units.py record retype`) through `tools/retype.py --from-file
    --apply --no-check`, which also rewrites the declarations the stack has of
-   them (committed with the data), then m/M statuses through `tools/funcs.py
+   them (committed with the data; with `--arity` when one changes the number
+   of parameters: arity_changes. That stops, saying what to change, on a call
+   it can't rewrite, such as a hand-written one outside the unit), then m/M statuses through `tools/funcs.py
    status`, for functions that are still U. A sidecar name that makes a
    function a member of a class the unit claims (its vf_type, the thunks of
    it, its type getter: claim_renames) is a rename, not a conflict, and the
@@ -325,6 +327,41 @@ def retype_conflicts(retypes: list[dict], rows: list[Function]) -> list[str]:
     return out
 
 
+def arity_changes(retypes: list[dict], rows: list[Function]) -> list[dict]:
+    """The sidecar's retypes that change the number of parameters of the name
+    the stack has (`retype.py --arity`'s, which a worker may have run: a
+    getter named `Unk_<T>(void*)` that never reads x0, a member that reads one
+    its name doesn't have), each with that name as "old"."""
+    import retype
+
+    by_addr = {r.sword: r for r in rows if r.sword is not None}
+    out = []
+    for t in retypes:
+        r = by_addr.get(int(t["addr"], 16) - BASE)
+        if r is None or not r.name or r.name == t["name"]:
+            continue
+        try:
+            o, n = retype.parse_name(r.name), retype.parse_name(t["name"])
+        except retype.RetypeError:
+            continue   # retype.py says what it can't read
+        if len(o.params) != len(n.params):
+            out.append({**t, "old": r.name})
+    return out
+
+
+def retype_failure(out: str, arity: list[dict], orig: str) -> str:
+    """integrate's message when the sidecar's retypes don't apply."""
+    msg = f"retype.py failed:\n{out}"
+    if arity:
+        msg += ("\nThe number of parameters changes (--arity) for: "
+                + ", ".join(f"{t['addr']} {t['old']} -> {t['name']}" for t in arity)
+                + ".\nIt rewrites the declarations and the generated forwarding calls itself; what it lists "
+                  "above it can't: make the hand-written calls (outside the unit, whose files already call it "
+                  "the new way) and the overrides follow on the batch, commit, and integrate again (or "
+                  "`retype.py <addr> <name> --arity --apply` on the batch, then take it out of the sidecar).")
+    return msg + f"\n(back: git reset --hard {orig})"
+
+
 def check_lines(log: str, funcs: list[Function]) -> list[str]:
     """check.py's result lines, with their detail lines, for the given functions
     (found by the `[sword:0x..., shield:0x...]` addresses it prints)."""
@@ -447,10 +484,14 @@ def main(argv: list[str] | None = None) -> int:
     if retypes:
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as tf:
             tf.write("Address,Name\n" + "".join(f"{t['addr']},{t['name']}\n" for t in retypes))
-        code, out = run([py, "tools/retype.py", "--from-file", tf.name, "--apply", "--no-check", "--no-record"])
+        arity = arity_changes(retypes, before)
+        for t in arity:
+            print(f"sidecar: {t['addr']}: {t['old']} -> {t['name']} takes another number of parameters: --arity")
+        code, out = run([py, "tools/retype.py", "--from-file", tf.name, "--apply", "--no-check", "--no-record",
+                         *(["--arity"] if arity else [])])
         Path(tf.name).unlink()
         if code:
-            raise SystemExit(f"retype.py failed:\n{out}\n(back: git reset --hard {orig})")
+            raise SystemExit(retype_failure(out, arity, orig))
         retyped = [p for p in git("diff", "--name-only").splitlines() if p not in DATA_FILES]
     # Classes the unit claimed (tools/claims.py): out of the generated files.
     import claims
