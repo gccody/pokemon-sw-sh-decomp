@@ -175,13 +175,6 @@ nn::Result Unk_5fb560(Unk_239b398_Self* self) {
     return Unk_5e2850(self, self->field_190->field_58.get(), self->field_180);
 }
 
-// NON_MATCHING: the thunks 0x71005fbc90/0x71005fbcf0 (+0x48) and
-// 0x71005fbd70/0x71005fbdd0 (+0x50): the original clears field_190 through the
-// adjusted `this` (one register), this build through the thunk's own (two).
-// The adjusted `this` lands in Unk_239a360's field_150 (+0x48) and field_130
-// (+0x50), nn::os::ConditionVariableType and MutexType, which include/nn/os.h
-// declares as byte arrays, so clang folds the offsets back to the thunk's
-// `this`. With ConditionVariableType as { u8; u32; } the +0x48 thunks match.
 // 0x71005fbb60 (D2), 0x71005fbbc0 (D0), thunks 0x71005fbc90/0x71005fbcf0 (+0x48)
 // and 0x71005fbd70/0x71005fbdd0 (+0x50).
 Unk_239b398::~Unk_239b398() {}
