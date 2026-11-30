@@ -22,7 +22,8 @@ decompiled from the executable.
   written by `tools/piagen.py write` (one file per class: the families of
   small members it recognises, the network factories' create and destroy
   members and the members that return a fixed result); don't edit it by
-  hand, rerun the tool.
+  hand, rerun the tool. `dtors/` is `tools/dtorgen.py write`'s: classes'
+  out-of-line empty destructors (one file per class, its bases from its typeinfo).
 - **Result.** Most functions return `nn::pia::Unk_165e060`, Pia's result
   type (`common/Unk_165e060.h`): a 32-bit value and an
   `nn::err::ErrorResultVariant`. A function that returns a fixed value
