@@ -83,6 +83,11 @@ u32 Unk_2398848::vf7() {
 }
 
 // 0x71005b0cc0, 0x71005b0ef0 (its thunk from +0x48)
+// NON_MATCHING: block layout only. The original keeps three return blocks
+// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
+// #1` there); this branches from the empty test into the not-found return and
+// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
+// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf8(const Unk_8a9570_Name& name) {
     return Unk_Find(field_68, name);
 }
@@ -94,15 +99,23 @@ const Unk_8a9570_Name& Unk_2398848::vf9(const Unk_2398848_Id& id) {
 
 // 0x71005b1140, 0x71005b1390 (its thunk from +0x48)
 // The value is kept between the entry's table's fields 6 and 8 (its bounds).
+// NON_MATCHING: the test that the table's vtable has field 6: the original
+// tests `cmp #6, b.ls`, this `cmp #7, b.lo` (the same test); field 8's matches.
+// Tried the bounds read in either order, after the value, and the table's
+// read written as nested ifs: no change.
 void Unk_2398848::vf10(const Unk_2398848_Id& id, s32 value) {
     Unk_2398848_Entry<u32>& entry = field_68.at(id.field_4);
     s32 before = entry.field_28;
     const Unk_5b4150_Table* table = static_cast<const Unk_5b4150_Table*>(entry.field_0);
     s32 min = table->Get<s32>(6, 0);
     s32 max = table->Get<s32>(8, 0);
-    entry.field_28 = std::max(min, std::min(max, value));
+    if (value > max)
+        value = max;
+    if (value < min)
+        value = min;
+    entry.field_28 = value;
     s32 after = field_68.at(id.field_4).field_28;
-    if (before != after && field_130) {
+    if (field_130 && before != after) {
         Unk_2398848_Change<s32> change(Unk_2398848::vf9(id), id, before, after);
         field_130(&change);
     }
@@ -119,6 +132,11 @@ u32 Unk_2398848::vf12() {
 }
 
 // 0x71005b0d50, 0x71005b1430 (its thunk from +0x48)
+// NON_MATCHING: block layout only. The original keeps three return blocks
+// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
+// #1` there); this branches from the empty test into the not-found return and
+// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
+// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf13(const Unk_8a9570_Name& name) {
     return Unk_Find(field_98, name);
 }
@@ -129,11 +147,21 @@ const Unk_8a9570_Name& Unk_2398848::vf14(const Unk_2398848_Id& id) {
 }
 
 // 0x71005b0dc0, 0x71005b1970 (its thunk from +0x48)
+// NON_MATCHING: block layout only. The original keeps three return blocks
+// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
+// #1` there); this branches from the empty test into the not-found return and
+// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
+// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf18(const Unk_8a9570_Name& name) {
     return Unk_Find(field_c8, name);
 }
 
 // 0x71005b0e30, 0x71005b1e70 (its thunk from +0x48)
+// NON_MATCHING: block layout only. The original keeps three return blocks
+// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
+// #1` there); this branches from the empty test into the not-found return and
+// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
+// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf23(const Unk_8a9570_Name& name) {
     return Unk_Find(field_f8, name);
 }
