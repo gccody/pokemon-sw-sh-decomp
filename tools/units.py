@@ -106,6 +106,7 @@ GENERATED_DIRS = (
     "src/unsorted/blocks", "src/unsorted/holders", "src/unsorted/paths",
     "src/unsorted/finds", "src/unsorted/layouts", "src/unsorted/spawns", "src/unsorted/releases",
     "src/unsorted/guards", "src/gflnet3/src/p2p/framework/gen", "src/unsorted/makers",
+    "src/unsorted/scalars",
 )
 # Directories of vendored code compiled from upstream source: not scanned for address comments.
 UNSCANNED_DIRS = ("lib/physx", "lib/yebis", "lib/protobuf", "lib/lua", "lib/curl", "lib/freetype",
