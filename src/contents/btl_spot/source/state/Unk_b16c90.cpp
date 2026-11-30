@@ -398,10 +398,11 @@ Unk_23c8928* Unk_b16b50(Unk_23ce028* self) {
 }
 
 // NON_MATCHING: block layout and tail merging (the shared "move the app to a
-// state" tails, the state stores), the stack slots of the callables, and the
-// count's flag test (as in Unk_b18230). The logic follows the original.
-// The update: a state machine// The update: a state machine on +0x90 (+0x98 is the next state,
-// taken when +0x94 is set). Returns whether it moved the app to another state. 0x7100b16c90
+// state" tails, the state stores) and the stack slots of the callables. The
+// logic follows the original.
+// The update: a state machine on +0x90 (+0x98 is the next state, taken when
+// +0x94 is set). Returns whether it moved the app to another state.
+// 0x7100b16c90
 u32 Unk_23ce028::vf8() {
     u32 state;
     if (field_94) {
@@ -427,7 +428,7 @@ u32 Unk_23ce028::vf8() {
                 }
                 Unk_b18230_Count count =
                     Unk_aba670_getField1908(reinterpret_cast<const Unk_aba670*>(data));
-                if (count.m_has == 0) {
+                if (!count.m_has) {
                     field_90 = 0x11;
                     return 0;
                 }
@@ -555,7 +556,7 @@ u32 Unk_23ce028::vf8() {
                 break;
             }
             Unk_b18230_Count count = Unk_b18230(this);
-            if (count.m_has == 0) {
+            if (!count.m_has) {
                 field_90 = 0x11;
             } else if (Unk_ad32d0(view, 7)) {
                 field_b0 = value.m_value;
@@ -726,8 +727,6 @@ Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
     return Unk_239a418_Ref<Unk_67be60>();
 }
 
-// NON_MATCHING: the first count's flag is tested as 64 bits (`tst x0, #0xff`);
-// the original tests 32 (`tst w0, #0xff`). Everything else is the same.
 // 0x7100b18230
 Unk_b18230_Count Unk_b18230(Unk_23ce028* self) {
     Unk_23c8928* data = Unk_b16b50(self);
@@ -735,7 +734,7 @@ Unk_b18230_Count Unk_b18230(Unk_23ce028* self) {
         return Unk_b18230_Count();
     if (const u8* info = Unk_ab9ea0_get(reinterpret_cast<const Unk_ab9ea0*>(data))) {
         Unk_b18230_Count count = Unk_aba670_getField1908(reinterpret_cast<const Unk_aba670*>(data));
-        if (count.m_has == 0)
+        if (!count.m_has)
             return Unk_b18230_Count();
         u32 mode = *reinterpret_cast<const u32*>(info + 0xad4);
         if (mode == 3 || mode == 0) {
