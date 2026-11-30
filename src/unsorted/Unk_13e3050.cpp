@@ -23,19 +23,20 @@
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_5e20.h"
 
-// A script (vtable 0x7102436008, 0x190 bytes; its destructor 0x71013e5ee0 is
-// its key function): its state (+0x60), its name's string (+0x68), what it
-// runs (+0x78) and a holder (+0x80). Slot 7 whether it's done. Only what this
-// file's functions use of it is spelled out.
-class Unk_2436008 : public Unk_239a418 {
+// What a script is on (vtable 0x7102435f38, abstract: slots 7 and 8 are
+// pure; its D2 0x71013e4580, which the script's tail-calls): its state
+// (+0x60, what slot 10 gives), its name's string (+0x68) and what it runs
+// (+0x78). Slot 7 whether it's done. Only what this file's functions use of
+// it is spelled out.
+class Unk_2435f38 : public Unk_239a418 {
 public:
-    explicit Unk_2436008(u32 state = 0) : field_60(state), field_64(0), field_70(0) {}
-    ~Unk_2436008() override;
+    explicit Unk_2435f38(u32 state) : field_60(state), field_64(0), field_70(0) {}
+    ~Unk_2435f38() override;
     const Unk_239a418_Type* vf_type() override;
-    virtual bool vf7();
-    virtual u64 vf8();
+    virtual bool vf7() = 0;
+    virtual u64 vf8() = 0;
     virtual void vf9();
-    virtual u64 vf10();
+    virtual u32 vf10();
 
     // Its name's hash (the empty string's when it has none).
     const u64& NameHash() const { return field_68.m_ptr ? field_68.m_ptr->field_58 : Unk_1b14200; }
@@ -45,16 +46,31 @@ public:
     Unk_5e20_StringRef field_68;
     u32 field_70;
     Unk_239a418_Ref<Unk_239a418> field_78;
+};
+static_assert(sizeof(Unk_2435f38) == 0x80, "Unk_2435f38");
+PKMN_OFFSET_ASSERT(Unk_2435f38, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_2435f38, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_2435f38, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_2435f38, field_78, 0x78);
+
+// A script (vtable 0x7102436008, 0x190 bytes; its destructor 0x71013e5ee0 is
+// its key function): a holder (+0x80) on its base.
+class Unk_2436008 : public Unk_2435f38 {
+public:
+    explicit Unk_2436008(u32 state = 0) : Unk_2435f38(state) {}
+    ~Unk_2436008() override;
+    const Unk_239a418_Type* vf_type() override;
+    bool vf7() override;
+    u64 vf8() override;
+    void vf9() override;
+    u32 vf10() override;
+
     Unk_236d618 field_80;
 };
 static_assert(sizeof(Unk_2436008) == 0x190, "Unk_2436008");
-PKMN_OFFSET_ASSERT(Unk_2436008, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_2436008, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_2436008, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_2436008, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_2436008, field_80, 0x80);
 
-using Unk_2435e88_Ref = Unk_239a418_Ref<Unk_2436008>;
+using Unk_2435e88_Ref = Unk_239a418_Ref<Unk_2435f38>;
 using Unk_2435e88_Array = Unk_131fb20_Array<Unk_2435e88_Ref>;
 
 // 0x71013e5d60, 0x71013e5be0: name the script (from the name's characters) and
@@ -62,8 +78,8 @@ using Unk_2435e88_Array = Unk_131fb20_Array<Unk_2435e88_Ref>;
 const u64& Unk_13e5d60(Unk_2436008* script, const Unk_5cfaf0_Name& name);
 const u64& Unk_13e5be0(Unk_2436008* script, const Unk_5cfaf0_Name& name);
 // 0x71013e46d0, 0x71013e4800: what the owner does to each of its scripts.
-void Unk_13e46d0(Unk_2436008* script);
-void Unk_13e4800(Unk_2436008* script);
+void Unk_13e46d0(Unk_2435f38* script);
+void Unk_13e4800(Unk_2435f38* script);
 // 0x71013e3fe0: moves the array into `buffer` (`capacity` references), with
 // `count` references taken from `values` inserted at `pos`.
 void Unk_13e3fe0(Unk_2435e88_Array* array,
@@ -101,11 +117,12 @@ struct Unk_2435e88_Iter {
 namespace {
 
 // Makes a T on `allocator`, as Unk_New::Create does (src/gflib3/Unk_New.h),
-// local to the TU.
+// local to the TU and with the allocation tested as a void*: the
+// constructor's call isn't split (its base's constructor is out of line).
 template <class T, class... Args>
-T* Unk_Create(Unk_239a418_Allocator* allocator, Args&&... args) {
+inline T* Unk_Create(Unk_239a418_Allocator* allocator, Args&&... args) {
     Unk_2771620_Scope scope(allocator);
-    T* p = static_cast<T*>(allocator->vf2(sizeof(T), alignof(T)));
+    void* p = allocator->vf2(sizeof(T), alignof(T));
     if (p == nullptr)
         allocator->vf23();
     T* object = ::new (p) T(std::forward<Args>(args)...);
@@ -223,10 +240,11 @@ Unk_2435e88::~Unk_2435e88() {
 // object meanwhile.
 u64 Unk_13e32b0(u64 self, void* allocator, u32 state, void* name) {
     Unk_2435e88* owner = reinterpret_cast<Unk_2435e88*>(self);
-    Unk_2435e88_Ref script(
-        Unk_Create<Unk_2436008>(static_cast<Unk_239a418_Allocator*>(allocator), state));
+    Unk_2436008* created =
+        Unk_Create<Unk_2436008>(static_cast<Unk_239a418_Allocator*>(allocator), state);
+    Unk_2435e88_Ref script(created);
     Unk_239a418_Ref<Unk_239a418> scenes = Unk_24ba5a8->field_b8;
-    u64 hash = Unk_13e5d60(script.Get(), *static_cast<const Unk_5cfaf0_Name*>(name));
+    u64 hash = Unk_13e5d60(created, *static_cast<const Unk_5cfaf0_Name*>(name));
     Unk_13e41f0(&owner->field_b0, std::move(script));
     return hash;
 }
@@ -234,9 +252,10 @@ u64 Unk_13e32b0(u64 self, void* allocator, u32 state, void* name) {
 // 0x71013e3450: makes a script in that state and adds it.
 u64 Unk_13e3450(u64 self, void* allocator, u32 state, void* name) {
     Unk_2435e88* owner = reinterpret_cast<Unk_2435e88*>(self);
-    Unk_2435e88_Ref script(
-        Unk_Create<Unk_2436008>(static_cast<Unk_239a418_Allocator*>(allocator), state));
-    u64 hash = Unk_13e5be0(script.Get(), *static_cast<const Unk_5cfaf0_Name*>(name));
+    Unk_2436008* created =
+        Unk_Create<Unk_2436008>(static_cast<Unk_239a418_Allocator*>(allocator), state);
+    Unk_2435e88_Ref script(created);
+    u64 hash = Unk_13e5be0(created, *static_cast<const Unk_5cfaf0_Name*>(name));
     Unk_13e41f0(&owner->field_b0, std::move(script));
     return hash;
 }
@@ -253,16 +272,16 @@ Unk_2435e88_Ref Unk_2435e88::Unk_13e3690(const Unk_5cfaf0_Name& name) {
 
 // 0x71013e3740: the script of that name, made (and added) when there's none
 // and the name is under the mount.
-Unk_239a418_Ref<Unk_2436008> Unk_13e3740(Unk_239a418* object, const Unk_5cfaf0_Name& name) {
+Unk_239a418_Ref<Unk_2435f38> Unk_13e3740(Unk_239a418* object, const Unk_5cfaf0_Name& name) {
     Unk_2435e88* owner = static_cast<Unk_2435e88*>(object);
-    Unk_2435e88_Ref found = owner->Find(name);
-    if (found.m_ptr)
-        return found;
-    if (strncmp(name.field_8, owner->field_110, strlen(owner->field_110)) != 0)
-        return Unk_2435e88_Ref();
-    Unk_2435e88_Ref script(Unk_Create<Unk_2436008>(owner->field_60));
-    Unk_13e5d60(script.Get(), name);
-    Unk_13e41f0(&owner->field_b0, script);
+    Unk_2435e88_Ref script = owner->Find(name);
+    if (script.m_ptr == nullptr &&
+        strncmp(name.field_8, owner->field_110, strlen(owner->field_110)) == 0) {
+        Unk_2436008* created = Unk_Create<Unk_2436008>(owner->field_60);
+        script = Unk_2435e88_Ref(created);
+        Unk_13e5d60(created, name);
+        Unk_13e41f0(&owner->field_b0, script);
+    }
     return script;
 }
 
@@ -301,16 +320,16 @@ bool Unk_2435e88::Unk_13e3cc0(const Unk_5cfaf0_Name& name) {
 
 // 0x71013e3db0
 void Unk_2435e88::Unk_13e3db0() {
-    for (Unk_2435e88_Ref* p = field_b0.m_data; p != field_b0.m_data + field_b0.m_size; ++p) {
-        Unk_2435e88_Ref script = *p;
+    for (Unk_2435e88_Iter it = begin(), last = end(); it != last; ++it) {
+        Unk_2435e88_Ref script = *it;
         Unk_13e46d0(script.Get());
     }
 }
 
 // 0x71013e3e40
 void Unk_2435e88::Unk_13e3e40() {
-    for (Unk_2435e88_Ref* p = field_b0.m_data; p != field_b0.m_data + field_b0.m_size; ++p) {
-        Unk_2435e88_Ref script = *p;
+    for (Unk_2435e88_Iter it = begin(), last = end(); it != last; ++it) {
+        Unk_2435e88_Ref script = *it;
         Unk_13e4800(script.Get());
     }
 }
