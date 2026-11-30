@@ -207,6 +207,14 @@ page gave, each with a check.py count on its own base:
 - Family 10, static arrays' destructors (`tools/releasegen.py`, `src/unsorted/releases`,
   +40): all 40 U members of `Unk_dedc60`'s shape, `for (int i = 11; i >= 0; i--)
   array[i].~Unk_dedc60_Resource();` over the array their initialiser fills.
+- Guarded initialisers of template statics (`tools/guardgen.py`, `src/unsorted/guards`,
+  +40): shapes `991b919c7614` (29x76) and `8ed4e2c083e5` (11x48), the shapes of the
+  hand-written `Unk_21f0_init` and `Unk_1ef0_init` (src/unsorted/Unk_21f0.cpp,
+  Unk_1ef0.cpp). A template's static data member gets an init of its own behind a guard
+  (both statics through the GOT): one registers the destructor of a constant-initialised
+  static (`Unk_<d>_call(Unk_<d>*)`, every one already O in src/unsorted/leaf), the other
+  stores boost's `core_typeid_<T>::ti_` (its name read from `.rodata`, written with
+  src/unsorted/Unk_1ec0.h's macros). All 40 U members match; 51 statics recorded.
 - Callables' operations that leafgen wrote as globals (`leafgen.py locals`,
   `adopt`): leafgen leaves a TU's own functions out since 7a1179ef
   (`segment_local`), but 6,114 earlier copies (all O, 915 sets by builder,
