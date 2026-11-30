@@ -37,7 +37,8 @@ original calls or inlines vf3).
 The outer constructor (the flag, the inner constructor called out of line,
 each handle reset) is the outer vtable's other referrer that calls only
 those two; they're all in `holders/Constructors.cpp`, since the pair's TU
-would inline the inner constructor.
+would inline the inner constructor. A pair without them out of line has
+both inline in the header (Unk_23cfe40's constructor inlines them).
 
 Everything else (which loops are unrolled, what is inlined into the D2) is
 clang's: one source text for every N. The inner D2's loop is by index: a
@@ -338,6 +339,9 @@ VF3_BODY = ["if (!m_loaded)", "    return;", "for (u64 i = 0; i < {n}; i++) {{",
             "m_loaded = false;"]
 
 
+INLINE_CTOR = "    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it."
+
+
 def inline_d2(u: Pair) -> bool:
     """Whether the outer D2 and vf3 are inline in the header: what holds the
     outer object (Unk_23cfe40's D2) inlines those D2s, and the vf3s of 16 and
@@ -364,6 +368,8 @@ def render_header(u: Pair) -> str:
     if u.inner_ctor is not None:
         out.append(f"    // {_hex(u.inner_ctor)} ({file_name(u)})")
         out.append(f"    {i}();")
+    else:
+        out += [INLINE_CTOR, f"    {i}() : m_entries() {{", f"        {g} = this;", "    }"]
     if u.inner_d2 is not None:
         out.append(f"    // {_hex(u.inner_d2)}")
     out += [f"    ~{i}() {{", f"        {g} = nullptr;", f"        for (u64 i = 0; i < {n}; i++)",
@@ -375,6 +381,9 @@ def render_header(u: Pair) -> str:
             f"class {o} {{", "public:"]
     if u.outer_ctor is not None:
         out += [f"    // {_hex(u.outer_ctor)} ({CTORS_FILE})", f"    {o}();"]
+    else:
+        out += [INLINE_CTOR, f"    {o}() : m_loaded(false) {{", "        for (Unk_7c2da0& handle : m_handles)",
+                "            Unk_7c2da0_set(&handle);", "    }"]
     where = "" if inline_d2(u) else f" ({file_name(u)})"
     out += [f"    // {_hex(d2)}, {_hex(d0)} (D0){where}"]
     if inline_d2(u):

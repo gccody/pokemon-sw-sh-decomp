@@ -24,6 +24,8 @@ extern Unk_23cfe98* Unk_27d8628;
 // claims Unk_23cfe98
 class Unk_23cfe98 : public Unk_236d228 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23cfe98() : m_entries() { Unk_27d8628 = this; }
     ~Unk_23cfe98() {
         Unk_27d8628 = nullptr;
         for (Unk_7be720_Entry& record : m_entries)
@@ -42,6 +44,11 @@ PKMN_SIZE_ASSERT(Unk_23cfe98, 0x28);
 // claims Unk_23cfe60
 class Unk_23cfe60 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23cfe60() : m_loaded(false) {
+        for (Unk_7c2da0& handle : m_handles)
+            Unk_7c2da0_set(&handle);
+    }
     virtual ~Unk_23cfe60();
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     virtual void vf3();
@@ -63,6 +70,8 @@ extern Unk_23cff00* Unk_24ba760;
 // claims Unk_23cff00
 class Unk_23cff00 : public Unk_236d228 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23cff00() : m_entries() { Unk_24ba760 = this; }
     // 0x7100b4d330
     ~Unk_23cff00() {
         Unk_24ba760 = nullptr;
@@ -81,6 +90,11 @@ PKMN_SIZE_ASSERT(Unk_23cff00, 0x128);
 
 class Unk_23cfec8 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23cfec8() : m_loaded(false) {
+        for (Unk_7c2da0& handle : m_handles)
+            Unk_7c2da0_set(&handle);
+    }
     // 0x7100b4ce60, 0x7100b4cea0 (D0, Unk_b4c910.cpp), inline: Unk_23cfe40's
     // D2 inlines it.
     virtual ~Unk_23cfec8() { Unk_23cfec8::vf3(); }

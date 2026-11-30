@@ -12,6 +12,8 @@ extern Unk_23d0448* Unk_27d8690;
 // The records: a registered object. Its slots are src/unsorted/virtual's.
 class Unk_23d0448 : public Unk_236d228 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d0448() : m_entries() { Unk_27d8690 = this; }
     ~Unk_23d0448() {
         Unk_27d8690 = nullptr;
         for (u64 i = 0; i < 3; i++)
@@ -30,6 +32,11 @@ PKMN_SIZE_ASSERT(Unk_23d0448, 0x68);
 // The holder: a flag, the records and a handle to each record's resource.
 class Unk_23d0410 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d0410() : m_loaded(false) {
+        for (Unk_7c2da0& handle : m_handles)
+            Unk_7c2da0_set(&handle);
+    }
     // 0x7100b51d50, 0x7100b51ef0 (D0) (Unk_b51d50.cpp)
     virtual ~Unk_23d0410();
     // 0x7100b51f20 (Unk_b51d50.cpp)
