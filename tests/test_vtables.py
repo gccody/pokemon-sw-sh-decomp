@@ -1649,3 +1649,41 @@ def test_family_groups(tmp_path):
            V.Vtable(0x2010, 0, None, [3], group=0x2010)]
     assert V.family_groups(vts, tmp_path) == {0x1010}
     assert V.family_groups(vts, tmp_path / "missing") == set()
+
+
+def _ext_ctor(pc: int, base: int) -> list[int]:
+    """EXT_CTOR_PATTERN at pc: call the base's constructor, then store the
+    primary vptr and the one at +0x48."""
+    bl = 0x94000000 | (((base - (pc + 16)) >> 2) & 0x3FFFFFF)
+    return [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, bl,  # str x19 ; stp ; add x29 ; mov x19, x0 ; bl
+            0x90000008, 0xF9401108, 0x91004109, 0x91014108,      # adrp x8 ; ldr x8, [x8, #0x20] ; add x9 ; add x8
+            0xF9000269, 0xF9002668,                              # str x9, [x19] ; str x8, [x19, #0x48]
+            0xA9417BFD, 0xF84207F3, RET]                         # ldp ; ldr x19, [sp], #0x20 ; ret
+
+
+def test_ext_ctor():
+    """A class on a hand-written base whose constructor (0x200) only calls the
+    base's (0x300) and stores its vptrs: `Cls() {}`, written with its D2."""
+    img = bytearray(0x1100)
+    code = {0x100: [RET], 0x200: _ext_ctor(0x200, 0x300), 0x240: _ext_ctor(0x240, 0x340),
+            0x300: [RET], 0x340: [RET]}
+    for a, w in code.items():
+        struct.pack_into(f"<{len(w)}I", img, a, *w)
+    sizes = {a: 4 * len(w) for a, w in code.items()}
+    v = V.Vtable(0x1010, 0, None, [0x100, 0x110], referrers={0x200, 0x240})
+    m = V.Model("sword", bytes(img), sorted(sizes.items()), [v], [], sizes, {}, {}, lambda a: "game", DELETE)
+    e = V.ExternalBase(0x2010, "Unk_E", "unsorted/Unk_E.h", (), None, "Unk_E::Unk_GetType", ())
+    spec = V.ClassSpec(v, [V.Member(0, 0x100, "d2")], None, ext=e, explicit_dtor=True)
+    assert V.EXT_CTOR_PATTERN == m.pattern(0x200)
+    # 0x240 calls another constructor than the base's
+    assert V.ext_ctor(m, spec, 0x300, lambda f: True, lambda f: 0) == 0x200
+    assert V.ext_ctor(m, spec, 0x300, lambda f: f != 0x200, lambda f: 0) is None   # not ours to write
+    assert V.ext_ctor(m, spec, 0x300, lambda f: True, lambda f: f) is None          # another segment than its D2's
+    assert V.ext_ctor(m, spec, None, lambda f: True, lambda f: 0) is None           # the base's isn't named
+    spec.members.append(V.Member(0, 0x200, "ext_ctor"))
+    decl, names, defs = V.render_external(m, spec, spec.members)
+    cls = spec.name
+    assert f"    {cls}();\n    ~{cls}() override;\n" in decl
+    assert f"// 0x7100000200\n{cls}::{cls}() {{}}" in defs
+    assert (0x200, f"_ZN{len(cls)}{cls}C2Ev") in names
+    assert V.mangle(cls, "C2") == f"_ZN{len(cls)}{cls}C2Ev"

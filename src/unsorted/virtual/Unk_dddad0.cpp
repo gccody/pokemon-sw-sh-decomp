@@ -21,11 +21,15 @@ void Unk_23f0920::vf7() {}
 
 class Unk_23f0d10 : public Unk_23f5d00 {
 public:
+    Unk_23f0d10();
     ~Unk_23f0d10() override;
     u8* vf5() override;
     Unk_23f5d00_Member<void> field_180;
 };
 PKMN_OFFSET_ASSERT(Unk_23f0d10, field_180, 0x180);
+
+// 0x7100de4c80
+Unk_23f0d10::Unk_23f0d10() {}
 
 // 0x7100de4cc0: its key function
 Unk_23f0d10::~Unk_23f0d10() {}

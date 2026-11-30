@@ -807,7 +807,7 @@ def class_name(v: Vtable) -> str:
 def mangle(cls: str, member: str, params: str = "v") -> str:
     """Itanium name of a member, vfN or D0/D2 for the destructors, with its
     parameters' codes (`v` for none)."""
-    m = member if member in ("D0", "D2") else f"{len(member)}{member}"
+    m = member if member in ("D0", "D2", "C2") else f"{len(member)}{member}"
     return f"_ZN{len(cls)}{cls}{m}E{params}"
 
 
@@ -2230,6 +2230,11 @@ def render_external(m: Model, spec: ClassSpec, here: list[Member]) -> tuple[str,
         decl += [f"    static {TYPE} Unk_GetType() {{", f"        static Unk_239a418_Type type({parent}());",
                  "        return &type;", "    }", ""]
     inline_type = any(x.kind == "ext_type" and x.value is None for x in spec.members)
+    ctor = next((x.addr for x in spec.members if x.kind == "ext_ctor"), None)
+    if ctor is not None:
+        decl.append(f"    {cls}();")
+        if any(x.addr == ctor for x in here):
+            defs.append(f"// 0x{ctor + BASE:x}\n{cls}::{cls}() {{}}")
     if spec.explicit_dtor:
         decl.append(f"    ~{cls}() override;")
         d2 = next((x.addr for x in here if x.kind == "d2"), None)
@@ -2258,6 +2263,8 @@ def render_external(m: Model, spec: ClassSpec, here: list[Member]) -> tuple[str,
     for x in sorted(here, key=lambda x: (x.kind != "ext_getter", x.addr)):  # the getter before its use
         if x.kind == "d2":
             names.append((x.addr, mangle(cls, "D2")))
+        elif x.kind == "ext_ctor":
+            names.append((x.addr, mangle(cls, "C2")))
         elif x.kind == "d0":
             names.append((x.addr, mangle(cls, "D0")))
         elif x.kind == "ext_thunk":
@@ -2432,6 +2439,11 @@ CTOR_PATTERN = ("str x19, [sp, #N]! ; stp x29, x30, [sp, #N] ; add x29, sp, #N ;
                 "adrp x8, #N ; ldr x8, [x8, #N] ; add x8, x8, #N ; str x8, [x19] ; ldp x29, x30, [sp, #N] ; "
                 "ldr x19, [sp], #N ; ret")
 ROOT_CTOR_PATTERN = "adrp x8, #N ; ldr x8, [x8, #N] ; add x8, x8, #N ; str x8, [x0] ; ret"  # no base
+# A constructor of a class on a hand-written base with one secondary vptr
+# (+0x48): the base's, then its two vptrs (ext_ctor).
+EXT_CTOR_PATTERN = ("str x19, [sp, #N]! ; stp x29, x30, [sp, #N] ; add x29, sp, #N ; mov x19, x0 ; bl T ; "
+                    "adrp x8, #N ; ldr x8, [x8, #N] ; add x9, x8, #N ; add x8, x8, #N ; str x9, [x19] ; "
+                    "str x8, [x19, #N] ; ldp x29, x30, [sp, #N] ; ldr x19, [sp], #N ; ret")
 CTOR_DIR = ROOT / "src" / "unsorted" / "ctor"
 # Header-only class families written by hand (src/unsorted/families): write
 # leaves their classes, and every function of their vtables, to them.
@@ -3087,6 +3099,19 @@ def cmd_ctors(m: Model, args) -> None:
           f"{len(names)} names in {args.names}", file=sys.stderr)
 
 
+def ext_ctor(m: Model, spec: ClassSpec, base_c2: int | None, ok, seg) -> int | None:
+    """The constructor of a class on a hand-written base, when it only calls
+    the base's (`base_c2`, its default constructor) and stores the class's
+    vptrs: `Cls() {}`, emitted in its D2's file, the one its vtable is in.
+    One referrer of its vtable only, in its D2's segment, that `ok` takes."""
+    d2 = next((x.addr for x in spec.members if x.kind == "d2"), None)
+    if base_c2 is None or d2 is None or not spec.explicit_dtor:
+        return None
+    found = [f for f in sorted(spec.v.referrers) if f in m.sizes and m.pattern(f) == EXT_CTOR_PATTERN
+             and branch_target(m, f) == base_c2 and seg(f) == seg(d2) and ok(f)]
+    return found[0] if len(found) == 1 else None
+
+
 def cmd_write(m: Model, args) -> None:
     """Placeholder classes for the simple virtual functions of game code.
 
@@ -3246,6 +3271,23 @@ def cmd_write(m: Model, args) -> None:
         if not picked[a]:
             del picked[a]
     specs = class_specs(m, picked, own, seg, kept, getter_ok)
+    # Their constructors, where they only call the hand-written base's.
+    c2_of = {n: a for a, n in m.names.items()}
+
+    def ctor_ok(spec: ClassSpec):
+        def ok(f: int) -> bool:
+            r = rows.get(f)
+            named = r is not None and r.scope == "common" and r.shield is not None \
+                and r.name == mangle(spec.name, "C2")
+            return (pickable(f) or named) and f not in handwritten and f not in typed \
+                and (only is None or f in only or named)
+        return ok
+
+    for spec in specs.values():
+        if spec.ext is not None:
+            f = ext_ctor(m, spec, c2_of.get(mangle(spec.ext.name, "C2")), ctor_ok(spec), seg)
+            if f is not None:
+                spec.members.append(Member(0, f, "ext_ctor"))
     # One file per static-initialiser segment, like src/unsorted/leaf: a class
     # whose functions span segments is declared in each of their files.
     # A class derived from a hand-written base with a type getter of its own
