@@ -33,30 +33,3 @@ PKMN_OFFSET_ASSERT(Unk_11a6410, field_10, 0x10);
 void Unk_11a6410_set(const Unk_11a6410* self, Unk_11a6410* value) {
     *value = *self;
 }
-
-// 0x71011a6490
-void Unk_11a6490_update() {}
-
-struct Unk_11a64a0 {
-    u64 field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_11a64a0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_11a64a0, field_8, 0x8);
-
-// 0x71011a64a0
-void Unk_11a64a0_set(const Unk_11a64a0* self, Unk_11a64a0* value) {
-    *value = *self;
-}
-
-struct Unk_11a64b0 {
-    u64 field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_11a64b0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_11a64b0, field_8, 0x8);
-
-// 0x71011a64b0
-void Unk_11a64b0_set(const Unk_11a64b0* self, Unk_11a64b0* value) {
-    *value = *self;
-}
