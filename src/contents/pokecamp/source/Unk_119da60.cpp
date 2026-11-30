@@ -179,7 +179,7 @@ void Unk_1164020(Unk_241b710_Self* self, const u64& key, const Unk_241b710_Vec& 
 void Unk_11640a0(Unk_241b710_Self* self, const u64& key);
 struct Unk_1164120;
 void Unk_1164120_setFieldb8(Unk_1164120* self, f32 value);
-void Unk_11644f0(Unk_241b710_Self* self, const Unk_241b710_Callable& other);
+void Unk_11644f0(Unk_241b710_Self* self, Unk_241b710_Callable other);
 struct Unk_1164140;
 struct Unk_1164140_arg1;
 void Unk_1164140_set(Unk_1164140* self, const Unk_1164140_arg1* value);
@@ -277,11 +277,6 @@ inline Unk_241b710_Callable Unk_119da60_Test() {
 
 // 0x710119da60: once its base is ready, a shape named "tent" at the tent,
 // selected, with no limit and a test.
-// NON_MATCHING: the original keeps the callable in a frame slot of its own
-// (at sp, the names' temporaries at sp+0x80): it's passed by value, an
-// argument temporary without lifetime markers. Unk_11644f0 is named with a
-// const reference (src/unsorted/Unk_1163f80.cpp), so the temporary here shares
-// the names' slot. With a by-value declaration everything else matches.
 bool Unk_241e1f8::vf21() {
     if (!Unk_2419800::vf21())
         return false;
