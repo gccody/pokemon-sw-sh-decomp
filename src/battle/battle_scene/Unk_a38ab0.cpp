@@ -523,9 +523,9 @@ void Unk_a41370(void* seq, Unk_23c4ef0_Owner* owner, const u64*) {
             continue;
         Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = owner->field_548[pos];
         float32x4_t scale = poke.m_ptr->field_400;
-        poke.m_ptr->field_3f0 =
-            Unk_23c4ef0_MakeVec(1.0f / vgetq_lane_f32(scale, 0), 1.0f / vgetq_lane_f32(scale, 1),
-                                1.0f / vgetq_lane_f32(scale, 2));
+        vst1q_f32(&poke.m_ptr->field_3f0.x, Unk_23c4ef0_MakeVec(1.0f / vgetq_lane_f32(scale, 0),
+                                                                1.0f / vgetq_lane_f32(scale, 1),
+                                                                1.0f / vgetq_lane_f32(scale, 2)));
     }
 }
 
@@ -951,7 +951,7 @@ void Unk_a5efc0(void* seq, Unk_23c4ef0_Owner* owner, const u64*) {
     Unk_23c4ef0_ReadS32(seq, &id);
     Unk_23c4ef0_ReadBool(seq, &arg);
     u32 pos = owner->Unk_952670(id, 0);
-    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_993ba0>(
+    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_23c4088>(
         static_cast<Unk_239a418_Allocator*>(owner->field_d8), owner, pos));
     Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_538;
     list.m_ptr->Unk_142a660(object, 0x40);
@@ -967,7 +967,7 @@ void Unk_a5f5e0(void* seq, Unk_23c4ef0_Owner* owner, const u64*) {
     Unk_23c4ef0_ReadBool(seq, &arg);
     u32 pos1 = owner->Unk_952670(id1, 0);
     u32 pos2 = owner->Unk_952670(id2, 0);
-    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_993c90>(
+    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_23c4088>(
         static_cast<Unk_239a418_Allocator*>(owner->field_d8), owner, pos1, pos2));
     Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_538;
     list.m_ptr->Unk_142a660(object, 0x40);
@@ -987,7 +987,7 @@ void Unk_a5fba0(void* seq, Unk_23c4ef0_Owner* owner, const u64*) {
         return;
     if (poke.m_ptr->vf50())
         return;
-    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_994030>(
+    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_23c4140>(
         static_cast<Unk_239a418_Allocator*>(owner->field_d8), owner, pos, arg));
     Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_538;
     list.m_ptr->Unk_142a660(object, 0x40);
@@ -1005,7 +1005,7 @@ void Unk_a5fd80(void* seq, Unk_23c4ef0_Owner* owner, const u64*) {
         return;
     if (!poke.m_ptr->vf50())
         return;
-    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_9941c0>(
+    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_23c41f8>(
         static_cast<Unk_239a418_Allocator*>(owner->field_d8), owner, pos));
     Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_538;
     list.m_ptr->Unk_142a660(object, 0x40);
@@ -1026,7 +1026,7 @@ void Unk_a5f7a0(void* seq, Unk_23c4ef0_Owner* owner, const u64*) {
     info.field_0 = arg1;
     info.field_4 = arg2;
     info.field_14 = arg3;
-    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_993d80>(
+    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_New<Unk_23c4088>(
         static_cast<Unk_239a418_Allocator*>(owner->field_d8), owner, pos, &info));
     Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_538;
     list.m_ptr->Unk_142a660(object, 0x40);

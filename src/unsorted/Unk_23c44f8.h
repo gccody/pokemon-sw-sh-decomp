@@ -30,6 +30,9 @@ public:
     // signed count and compares it with a limit.
     virtual void vf7(s32 arg);
 
+    // Sets field_74: what the derived classes' vf7 call when they're done.
+    void Unk_142a1b0();
+
     Unk_239a418_Ref<Unk_239a418> field_60;
     Unk_239a418_Ref<Unk_239a418> field_68;
     u32 field_70;  // the constructor zeroes 0x70-0x74
