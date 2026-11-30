@@ -15,6 +15,14 @@ without a row, autoname.py takes the unnamed rows of the same size and shape
 compares each with check.py's own compare(), in both games. A name is
 proposed only when exactly one row matches in every game the row is in.
 
+Functions of one shape can't tell their rows apart that way: every abstract
+class's deleting destructor is the same trap word, every empty override a
+`ret`. A compiled function that one of the objects' vtables (`_ZTV...`) holds
+gets its row from the original vtable instead: the vtable is found in each
+game from the slots whose functions have rows (or from its own row in
+data/data_symbols.csv, or a placeholder class's name, `Unk_<Sword address>`),
+and the row is what the original holds in the same slot. It's still compared.
+
 Absent, unidentified and foreign functions and aliases are left out, the same
 as check.py does. Run it after a build (`check.py` builds); it doesn't build.
 """
@@ -45,6 +53,86 @@ def unique_matches(candidates: dict[str, list[Function]], ok) -> dict[str, Funct
             if len(claimed[r.sword if r.sword is not None else -1 - (r.shield or 0)]) == 1}
 
 
+def compiled_vtables(objects) -> dict[str, list[tuple[int, str]]]:
+    """`_ZTV` name -> its (offset, symbol) slots, for the vtables the objects
+    define (the first object's copy of a weak one). `objects` are (ObjFile,
+    source) pairs. A slot that refers to a section symbol is the function that
+    starts at that section offset."""
+    from check import _symbol_name
+
+    out: dict[str, list[tuple[int, str]]] = {}
+    for elf, source in objects:
+        syms = elf.symbols
+        names = [_symbol_name(x, source) for x in syms]
+        funcs = {(x.shndx, x.value): names[i] for i, x in enumerate(syms) if x.type == "STT_FUNC"}
+        for i, x in enumerate(syms):
+            if x.type != "STT_OBJECT" or not x.name.startswith("_ZTV") or not isinstance(x.shndx, int):
+                continue
+            if names[i] in out:
+                continue
+            slots = []
+            for off, _typ, si, addend in elf.relocations.get(x.shndx, []):
+                if not x.value <= off < x.value + x.size:
+                    continue
+                t = syms[si]
+                if t.type == "STT_SECTION":
+                    name = funcs.get((t.shndx, addend))
+                elif t.type in ("STT_FUNC", "STT_NOTYPE") and addend == 0:
+                    name = names[si]
+                else:
+                    name = None
+                if name:
+                    slots.append((off - x.value, name))
+            out[names[i]] = sorted(slots)
+    return out
+
+
+def locate_vtable(slots: list[tuple[int, str]], known: dict[str, int | str],
+                  orig_slots: dict[int, int | str], by_target: dict[int | str, list[int]],
+                  start: int | None = None) -> int | None:
+    """Where a compiled vtable (`slots`, as compiled_vtables gives them) starts
+    in the original: the one address where every slot whose function is
+    `known` (name -> address, or an import's name) holds it. `orig_slots` are
+    the original's relocated words (address -> target), `by_target` the same
+    inverted. `start`, when given (a data symbol, a placeholder's name), is
+    only checked. None unless there's exactly one and a function anchors it."""
+    anchors = [(off, known[n]) for off, n in slots if n in known]
+    if start is None:
+        ints = [(off, a) for off, a in anchors if isinstance(a, int)]
+        if not ints:
+            return None
+        off, a = min(ints, key=lambda oa: len(by_target.get(oa[1], ())))
+        starts = {p - off for p in by_target.get(a, ())}
+    else:
+        starts = {start}
+    good = [st for st in starts if all(orig_slots.get(st + off) == a for off, a in anchors)]
+    return good[0] if len(good) == 1 else None
+
+
+def vtable_rows(vtables: dict[str, list[tuple[int, str]]], known: dict[str, int | str],
+                orig_slots: dict[int, int | str], given: dict[str, int],
+                rows_at: dict[int, object], wanted) -> dict[str, object]:
+    """Compiled name -> the row the original vtable holds in its slot, for the
+    names `wanted` accepts, in one game. `given` are vtable starts known by
+    name (data symbols, placeholders); `rows_at` maps an address to its row."""
+    by_target: dict[int | str, list[int]] = defaultdict(list)
+    for p, t in orig_slots.items():
+        by_target[t].append(p)
+    out: dict[str, object] = {}
+    for vt, slots in vtables.items():
+        st = locate_vtable(slots, known, orig_slots, by_target, given.get(vt))
+        if st is None:
+            continue
+        for off, name in slots:
+            if name in known or not wanted(name):
+                continue
+            t = orig_slots.get(st + off)
+            row = rows_at.get(t) if isinstance(t, int) else None
+            if row is not None:
+                out[name] = row
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, help="write Name,Sword,Shield of the proposed names")
@@ -69,13 +157,41 @@ def main(argv: list[str] | None = None) -> int:
         if f.status == "U" and not f.name and f.sword is not None and f.sword_size:
             pool[(f.sword_size, shape(img[f.sword:f.sword + f.sword_size]))].append(f)
 
+    def wanted(name: str) -> bool:
+        cf = compiled["sword"].get(name)
+        return cf is not None and not (name in by_name or name in skip or name in aliases
+                                       or any(a in by_name for a in cf.aliases))
+
     candidates: dict[str, list[Function]] = {}
     for name, cf in compiled["sword"].items():
-        if name in by_name or name in skip or name in aliases or any(a in by_name for a in cf.aliases):
+        if not wanted(name):
             continue
         rows = pool.get((len(cf.code), shape(cf.code)), [])
         if rows:
             candidates[name] = rows
+
+    # Rows found through the vtables replace the shape's candidates: in both
+    # games (where the vtable is found in both) the same unnamed row.
+    unnamed = {id(f) for rows in pool.values() for f in rows}
+    objects = {cf.obj: (cf.elf, cf.source) for cf in compiled["sword"].values() if cf.elf is not None}
+    vtables = compiled_vtables(objects.values())
+    by_vt: dict[str, dict[str, Function]] = {}
+    for v in VERSIONS:
+        known: dict[str, int | str] = {n: f.addr(v) for n, f in syms[0].items() if f.addr(v) is not None}
+        known["__cxa_pure_virtual"] = "__cxa_pure_virtual"
+        given = {n: a for n, a in syms[2][v].items() if n.startswith("_ZTV")}
+        for n in vtables:
+            a = C.placeholder_vtable(n, v, origs[v].text_end, len(origs[v].img))
+            if a is not None:
+                given.setdefault(n, a)
+        rows_at = {f.addr(v): f for rows in pool.values() for f in rows if f.addr(v) is not None}
+        by_vt[v] = vtable_rows(vtables, known, origs[v].dyn.slots, given, rows_at, wanted)
+    for name in set(by_vt["sword"]) | set(by_vt["shield"]):
+        found = {id(r): r for r in (by_vt["sword"].get(name), by_vt["shield"].get(name)) if r is not None}
+        if len(found) == 1:
+            row = next(iter(found.values()))
+            if id(row) in unnamed:
+                candidates[name] = [row]
 
     def ok(name: str, row: Function) -> bool:
         trial = Function(row.sword, row.shield, row.sword_size, row.shield_size, row.scope, row.status, name)

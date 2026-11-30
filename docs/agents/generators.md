@@ -109,7 +109,7 @@ with what each one is. Sizes are in bytes.
 |---|--:|---|---|
 | `7c81366dadf4`, `4383c7a895a5`, ... | 1,125 + 959 + ... | family 7's thunks | waits on their targets |
 | (lone `b`) `e3ce0998e1db` | 964 | the lone `b` table below | |
-| `7297a60401a8` | 117x4 | a trap word alone (`0xe7ffdefe`), 116 of them reached from vtables: trapping slots and D0s | `vtables.py`'s / `fix_traps.py`'s |
+| `7297a60401a8` | 117x4 | a trap word alone (`0xe7ffdefe`), 116 of them reached from vtables: the D0s of abstract classes (a vtable with a pure slot) and their thunks. Clang emits one wherever the class's destructor is defined out of line, so it comes with that TU. All alike, so `autoname.py` names them through the vtables (the compiled `_ZTV`'s slot against the original's), with the other compiled-but-unnamed slots: 2026-11-30, +83 (4 traps). 109 left, each waiting on its class (46 in nex/pia) | with each class |
 | `505ac36e360e` | 63x4 | `ret` alone: 42 in vtables, the rest called (some linker-folded) | hand work, by their classes |
 | `991b919c7614`, `8ed4e2c083e5` | 29x76, 11x48 | guarded initialisers of template statics | done: `tools/guardgen.py` (#496, +40) |
 | `fae1b9e15069`, `a8483873fae0`, `77570e816d72` | 43, 43, 22 x156 | copies of the p2p channels' base destructor (`0x71006b7de0`, slot 0 of the vtable group `0x71023a34c8` that `Unk_23a3578` derives from) and its two thunks, one per class: family 1's kind | TG5 (typegen/vtables) |

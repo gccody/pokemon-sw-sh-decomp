@@ -59,3 +59,7 @@ void Unk_23bb160::Unk_8c65f0(const void* data, u64 size) {
 // 0x71008c6710
 Unk_23bb228::Unk_23bb228(u8 arg1, u32 first, u32 last, u32 mask)
     : field_54(first), field_58(last), field_5c(14), field_60(mask), field_64(arg1) {}
+
+// 0x71008c67d0, 0x71008c67f0 (D0, a trap: the class is abstract), its thunks
+// for +0x48 0x71008c67e0 (D1) and 0x71008c6800 (D0)
+Unk_23bb228::~Unk_23bb228() {}
