@@ -164,4 +164,3 @@ PKMN_OFFSET_ASSERT(Unk_2419ad0, field_a0, 0xa0);
 void Unk_2419ad0::vf23(bool value) {
     Unk_68ef10(field_a0, value, 0);
 }
-
