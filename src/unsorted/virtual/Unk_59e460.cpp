@@ -4,8 +4,6 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-// Called by forwarders. Placeholders: their real signatures aren't known.
-
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_5ac270(u64);
 
@@ -290,45 +288,6 @@ void Unk_2398e40::vf7() {
 
 // 0x71005be2c0
 void Unk_2398e40::vf9() {}
-
-class Unk_2398ea0 {
-public:
-    virtual ~Unk_2398ea0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void* vf7();
-    virtual void vf8();
-    virtual void vf9();
-};
-
-// 0x71005be7c0
-void Unk_2398ea0::vf2() {}
-
-// 0x71005be7d0
-void Unk_2398ea0::vf3() {}
-
-// 0x71005be7e0
-void Unk_2398ea0::vf4() {}
-
-// 0x71005be7f0
-void Unk_2398ea0::vf5() {}
-
-// 0x71005be810
-void Unk_2398ea0::vf6() {}
-
-// 0x71005be800
-void* Unk_2398ea0::vf7() {
-    return nullptr;
-}
-
-// 0x71005be820
-void Unk_2398ea0::vf8() {}
-
-// 0x71005be830
-void Unk_2398ea0::vf9() {}
 
 class Unk_2399140 {
 public:
