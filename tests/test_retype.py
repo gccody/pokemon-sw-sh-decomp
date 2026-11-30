@@ -581,3 +581,99 @@ def test_main_member_arity(tmp_path, functions_csv, monkeypatch, capsys, write_c
     assert "void Unk_23d9ab8::vf13() {\n    Unk_2399bf0::vf13();\n}" in out
     assert "    vf13();\n    this->vf13();\n" in out
     assert {f.sword: f.name for f in read_functions_csv(csv)}[0x500] == "_ZN11Unk_2399bf04vf13Ev"
+
+
+FWD_CTORS = """\
+// Scope: common
+// Constructors that call their base's and set the vptr: `Unk_D::Unk_D() {}`.
+
+class Unk_23cfd38 {
+public:
+    Unk_23cfd38();
+    virtual ~Unk_23cfd38();
+};
+
+class Unk_23d19a8 : public Unk_23cfd38 {
+public:
+    Unk_23d19a8();
+    ~Unk_23d19a8() override;
+};
+
+// 0x7100b84370
+Unk_23d19a8::Unk_23d19a8() {}
+"""
+
+
+def test_forwarding_constructors():
+    """A generated derived constructor that builds its base implicitly passes
+    the base's new parameters on: retyped with it, its definition named."""
+    assert R.forwarding_ctors(FWD_CTORS, "Unk_23cfd38", 0) == [("Unk_23d19a8", 0xb84370)]
+    assert R.forwarding_ctors(FWD_CTORS, "Unk_23cfd38", 1) == []
+    fw = {"Unk_23d19a8": "Unk_23cfd38"}
+    old, new = R.check_rename("_ZN11Unk_23cfd38C2Ev", "_ZN11Unk_23cfd38C2EP21Unk_239a418_Allocatormm", arity=True)
+    out, e = R.edit_text(FWD_CTORS, old, new, generated=True, calls=True)
+    assert e.bad_calls == [(17, 0)]                              # without the derived one's rename: refused
+    out, e = R.edit_text(FWD_CTORS, old, new, generated=True, calls=True, forward=fw)
+    assert e.bad_calls == []
+    old, new = R.check_rename("_ZN11Unk_23d19a8C2Ev", "_ZN11Unk_23d19a8C2EP21Unk_239a418_Allocatormm", arity=True)
+    out, e = R.edit_text(out, old, new, generated=True, calls=True, forward=fw)
+    assert out == """\
+// Scope: common
+// Constructors that call their base's and set the vptr: `Unk_D::Unk_D() {}`.
+#include <types.h>
+
+struct Unk_239a418_Allocator;
+
+class Unk_23cfd38 {
+public:
+    Unk_23cfd38(Unk_239a418_Allocator* allocator, u64 arg1, u64 arg2);
+    virtual ~Unk_23cfd38();
+};
+
+class Unk_23d19a8 : public Unk_23cfd38 {
+public:
+    Unk_23d19a8(Unk_239a418_Allocator* allocator, u64 arg1, u64 arg2);
+    ~Unk_23d19a8() override;
+};
+
+// 0x7100b84370
+Unk_23d19a8::Unk_23d19a8(Unk_239a418_Allocator* allocator, u64 arg1, u64 arg2) : Unk_23cfd38(allocator, arg1, arg2) {}
+"""
+    # passing them on again, down the chain (and its zeroed fields kept)
+    assert R.forwarding_ctors(out, "Unk_23cfd38", 3) == [("Unk_23d19a8", 0xb84370)]
+    o2, n2 = R.check_rename("_ZN11Unk_23d19a8C2EP21Unk_239a418_Allocatormm", "_ZN11Unk_23d19a8C2EP21Unk_239a418_Allocatorm",
+                            arity=True)
+    text = out.replace("{}\n", "{}\n", 1).replace(": Unk_23cfd38(allocator, arg1, arg2) {}",
+                                                ": Unk_23cfd38(allocator, arg1, arg2), field_8(0) {}")
+    got, _ = R.edit_text(text, o2, n2, generated=True, calls=True, forward=fw)
+    assert got.endswith("(Unk_239a418_Allocator* allocator, u64 arg1) : Unk_23cfd38(allocator, arg1), field_8(0) {}\n")
+    # one that passes something else on isn't one
+    assert R.forwarding_ctors(out.replace("(allocator, arg1, arg2) {}", "(allocator, arg2, arg1) {}"),
+                              "Unk_23cfd38", 3) == []
+
+
+def test_forwarding_renames(tmp_path, functions_csv):
+    """--arity on a constructor adds the generated ones that pass its
+    parameters on, renamed from the rows their address comments name."""
+    d = tmp_path / "src" / "unsorted" / "ctor"
+    d.mkdir(parents=True)
+    (d / "Unk_b84370.cpp").write_text(FWD_CTORS, encoding="utf-8")
+    path = functions_csv("0x0000007100b491e0,80,0x0000007100b491e0,80,common,m,_ZN11Unk_23cfd38C2Ev",
+                         "0x0000007100b84370,48,0x0000007100b84370,48,common,O,_ZN11Unk_23d19a8C2Ev")
+    funcs = read_functions_csv(path)
+    o, n = R.check_rename("_ZN11Unk_23cfd38C2Ev", "_ZN11Unk_23cfd38C2EP21Unk_239a418_Allocatormm", arity=True)
+    todo = [(funcs[0], o, n)]
+    fw = R.forwarding_renames(todo, funcs, [d / "Unk_b84370.cpp"], root=tmp_path)
+    assert fw == {"Unk_23d19a8": "Unk_23cfd38"}
+    assert [(r.sword, x.prefix + x.codes) for r, _, x in todo] == [
+        (0xb491e0, "_ZN11Unk_23cfd38C2EP21Unk_239a418_Allocatormm"),
+        (0xb84370, "_ZN11Unk_23d19a8C2EP21Unk_239a418_Allocatormm")]
+
+
+def test_forward_declaration_goes_before_the_class():
+    """A member's new parameter type is declared at namespace scope, not in
+    the class's body (where it would be a nested struct)."""
+    text = "#include <types.h>\n\nstruct Unk_1 {\n    void f(void* p);\n};\n"
+    old, new = R.check_rename("_ZN5Unk_11fEPv", "_ZN5Unk_11fEP5Unk_2")
+    out, _ = R.edit_text(text, old, new, generated=True)
+    assert out == "#include <types.h>\n\nstruct Unk_2;\n\nstruct Unk_1 {\n    void f(Unk_2* p);\n};\n"

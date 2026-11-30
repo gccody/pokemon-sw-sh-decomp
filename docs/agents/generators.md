@@ -178,6 +178,18 @@ Next, by expected yield:
    reproduces master exactly. Its renames stay off until vtables.py's
    forwarders can be re-written (the 114 family-2 functions).
 
+   `vtables.py ctors` (src/unsorted/ctor) now gives a derived constructor
+   the parameters its base's constructor is named with (2026-11-30): the
+   derived one leaves x1..xn alone up to its `bl` (read from its
+   instructions), so it takes them and passes them on,
+   `Unk_D::Unk_D(T arg0) : Unk_B(arg0) {}`. And `retype.py --arity` on a
+   base constructor retypes the generated constructors that pass its
+   parameters on along with it (renamed from their address comments, down
+   the chain) instead of refusing the implicit base call. Run 4's hand fix
+   (`Unk_b84370.cpp`, unit ub490f0) is what both now write; pia's
+   `0x7101688a70` (`Unk_2459e98`, one parameter it stores at +0x60) is
+   writable the same way: retype it with `--arity` and `0x7101685480` follows.
+
    Classes declared without their real bases, the most common reason swarm
    workers skipped functions (destructor thunks, multi-base constructors,
    a vtable emitted in a generated file), are now a worker's to take:
