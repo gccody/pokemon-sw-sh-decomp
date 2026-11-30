@@ -31,40 +31,24 @@ public:
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-// The type chain of the object field_550's handle holds: Unk_23dcdd0's
-// getter is out of line here (0x71013a6920).
-struct Unk_23dd820 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
-        return &type;
-    }
-};
-
-struct Unk_23e4758 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dd820::Unk_GetType());
-        return &type;
-    }
-};
-
 // The object field_550's handle holds (vtable 0x71023ecd28), as the members
-// use it: a count, a name (a character array) and a flag.
+// use it: a count, a name (a character array) and a flag. Its type getter is
+// in Unk_d57370.cpp.
 class Unk_23ecd18 : public Unk_239a418 {
 public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23e4758::Unk_GetType());
-        return &type;
-    }
-
     u8 _60[0x590];
     u32 field_5f0;
     char field_5f4[0x34];
     u8 _628[0x90];
-    bool field_6b8;
+    u8 field_6b8;
 };
 PKMN_OFFSET_ASSERT(Unk_23ecd18, field_5f0, 0x5f0);
 PKMN_OFFSET_ASSERT(Unk_23ecd18, field_5f4, 0x5f4);
 PKMN_OFFSET_ASSERT(Unk_23ecd18, field_6b8, 0x6b8);
+
+// 0x7100d57370 (Unk_d57370.cpp): the object as an Unk_23ecd18, or null when
+// it isn't one.
+Unk_23ecd18* Unk_d57370(Unk_239a498& object);
 
 // 0x7100c9dcd0 (not decompiled): the object a weak reference's handle holds,
 // while it is alive (its type is on Unk_27771d8's, as Unk_23c1a68's is).
@@ -96,7 +80,7 @@ public:
     void Unk_d57130(bool flag);
     Unk_5cfaf0_Name Unk_d572b0();
     u32 Unk_d574a0();
-    bool Unk_d57510();
+    u8 Unk_d57510();
 
     Unk_239a418_Ref<Unk_239a418_Handle> field_550;
     bool field_558;
@@ -153,9 +137,9 @@ void Unk_d56dd0_Object::Unk_d57130(bool flag) {
     field_558 = flag;
     // A byte: Unk_23dc940.h has the member as a word.
     *reinterpret_cast<u8*>(&field_238) = flag;
-    if (owner == nullptr)
-        return;
-    Unk_239a418_Ref<Unk_239a418_Handle> handle = owner->field_80;
+    Unk_239a418_Ref<Unk_239a418_Handle> handle;
+    if (owner != nullptr)
+        handle = owner->field_80;
     Unk_d56e60_SetFlag(handle, flag);
 }
 
@@ -176,16 +160,6 @@ void Unk_d56dd0_Object::vf19() {
     field_c0 = 1;
 }
 
-// 0x7100d57370: the object as an Unk_23ecd18, or null when it isn't one.
-Unk_23ecd18* Unk_d57370(Unk_239a498& object) {
-    const Unk_239a418_Type* type = object.vf_type();
-    const Unk_239a418_Type* kind = Unk_23ecd18::Unk_GetType();
-    for (; type != nullptr; type = type->field_0)
-        if (type == kind)
-            return static_cast<Unk_23ecd18*>(&object);
-    return nullptr;
-}
-
 // 0x7100d572b0: the name of the object field_550's handle holds.
 Unk_5cfaf0_Name Unk_d56dd0_Object::Unk_d572b0() {
     Unk_23ecd18* object = Unk_d57370(*Unk_c9dcd0(field_550).m_ptr);
@@ -204,9 +178,9 @@ u32 Unk_d56dd0_Object::Unk_d574a0() {
 }
 
 // 0x7100d57510: the flag of the object field_550's handle holds.
-bool Unk_d56dd0_Object::Unk_d57510() {
+u8 Unk_d56dd0_Object::Unk_d57510() {
     Unk_23ecd18* object = Unk_d57370(*Unk_c9dcd0(field_550).m_ptr);
     if (object == nullptr)
-        return false;
+        return 0;
     return object->field_6b8;
 }

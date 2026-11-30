@@ -4,6 +4,7 @@
 // Unk_23dcdd0, Unk_23ddd68 (with its member Unk_23dd610) and
 // Unk_ce3a10_Object, and what the objects are made from. Placeholder names:
 // rename once the classes are known.
+#include <arm_neon.h>
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -36,10 +37,23 @@ public:
     const Unk_239a418_Type* vf_type() override;
     virtual bool vf69();
 
-    u8 _4b0[0x80];
+    // What its constructor stores from the table: words and vectors.
+    u32 field_4b0;
+    f32 field_4b4;
+    float32x4_t field_4c0;
+    float32x4_t field_4d0;
+    float32x4_t field_4e0;
+    u32 field_4f0;
+    f32 field_4f4;
+    float32x4_t field_500;
+    float32x4_t field_510;
+    float32x4_t field_520;
     Unk_23dd610 field_530;
 };
 static_assert(sizeof(Unk_23ddd68) == 0x550, "Unk_23ddd68");
+PKMN_OFFSET_ASSERT(Unk_23ddd68, field_4c0, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_23ddd68, field_4f0, 0x4f0);
+PKMN_OFFSET_ASSERT(Unk_23ddd68, field_500, 0x500);
 PKMN_OFFSET_ASSERT(Unk_23ddd68, field_530, 0x530);
 
 class Unk_ce3a10_Object : public Unk_23ddd68 {
