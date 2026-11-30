@@ -150,6 +150,17 @@ page gave, each with a check.py count on its own base:
   `Unk_2431848` row among them), all matching, and the same-key rule of
   item 2 below for their read instances (docs/game_code.md, "The block
   store's classes").
+- game/unk_b2b110's resource holders (`tools/holdergen.py`,
+  `src/unsorted/holders`, +82, 5 M): the outer/inner class pairs run 4's
+  units wrote by hand eight times (src/battle/battle_engine/Unk_b50940.h,
+  Unk_b4c910.h, Unk_b55e90.h), which differ only in the record count, the
+  two vtables and the inner object's global. One TU per pair, read from the
+  outer vtable: its D2, D0, vf2, vf3, vf4, the handle loop when it's out of
+  line, the inner D2 and constructor when the TU has them (13 pairs, 3 to
+  28 records). The 5 D2s that inline Unk_236d228's D2 are M (its search
+  loop, as the hand-written pairs'). Left: `Unk_23cff30` (5 U), whose
+  inner class `src/battle/battle_engine/Unk_b4c910.h` claims for its
+  constructor; it can be written the same way in that unit.
 - Claims (`tools/claims.py`): classes a hand-written file declares with
   their bases, which the generators leave to it; `vtables.py write --keep`
   close to reproducible (item 1 below).
