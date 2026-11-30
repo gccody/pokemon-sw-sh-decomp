@@ -17,6 +17,24 @@ struct LocationName {
 };
 static_assert(sizeof(LocationName) == 0x24, "LocationName");
 
+// Inline in the SDK, out of line where it's used (0x71005c6540): the names
+// compared as strings of at most 0x24 characters (the difference of the
+// first characters that differ or end, or 0, tested for zero).
+// NON_MATCHING: the last character. The original tests it with a select (the
+// name ending there or not), this branches to a `return true` of its own.
+inline bool operator==(const LocationName& lhs, const LocationName& rhs) {
+    auto compare = [](const char* a, const char* b, int count) {
+        for (int i = 0; i < count; ++i) {
+            char l = a[i];
+            char r = b[i];
+            if (l == '\0' || l != r)
+                return l - r;
+        }
+        return 0;
+    };
+    return compare(lhs._value, rhs._value, sizeof(lhs._value)) == 0;
+}
+
 // What ToCalendarTime gives besides the calendar time: 0x18 bytes on
 // 0x71005c63d0's stack.
 struct CalendarAdditionalInfo {
