@@ -26,7 +26,7 @@ python tools/swarm.py start <unit>               # ../swarm-w-<unit> + the fille
 python tools/swarm.py finish <unit> --next <next unit>   # integrate + reuse its worktree + next brief
 python tools/swarm.py finish <unit>              # ... or tear the worktree down
 python tools/swarm.py status                     # batch, open PR, workers
-python tools/swarm.py metrics                    # functions/h, units/h, coordinator min/unit, CI runs
+python tools/swarm.py metrics --since <run start>   # functions/h, units/h, coordinator min/unit, CI runs of its batches
 ```
 
 `finish` is the whole per-unit step: `integrate.py` onto the batch (with its

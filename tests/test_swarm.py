@@ -117,6 +117,18 @@ def test_metrics():
     assert swarm.metrics(ev, since=3500)["units"] == 1
 
 
+def test_metrics_ci_runs_of_the_window_only():
+    ev = [{"event": "open", "t": 10, "batch": 22, "pr": 5, "units": ["u0"]},
+          {"event": "start", "t": 100, "unit": "u1"},
+          {"event": "finish", "t": 1900, "unit": "u1", "ok": True, "matched": 12},
+          {"event": "open", "t": 2000, "batch": 23, "pr": 8, "units": ["u1"]},
+          {"event": "landed", "t": 2500, "batch": 23, "pr": 8, "units": ["u1"]}]
+    branches = ["swarm/batch-22", "swarm/batch-22", "swarm/batch-23", "speedup/x", "swarm/batch-230"]
+    assert swarm.batch_ci_runs(ev, branches) == 3
+    m = swarm.metrics(ev, ci_runs=branches, since=100)
+    assert m["ci_runs"] == 1 and m["ci_runs_per_landed_unit"] == 1.0
+
+
 def test_log_and_read_events(tmp_path):
     p = tmp_path / "m.jsonl"
     swarm.log_event("start", p, now=1.0, unit="u1")

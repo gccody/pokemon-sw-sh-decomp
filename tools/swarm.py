@@ -273,9 +273,25 @@ def extra_commits(log: str, unit_subjects: set[str]) -> list[str]:
     return out
 
 
-def metrics(events: list[dict], ci_runs: int | None = None, since: float | None = None) -> dict:
-    """Rates over the finished units in the window (from `since`, else the first start)."""
+def batch_ci_runs(events: list[dict], branches: list[str]) -> int:
+    """How many of the CI runs (their head branches) were for the batches opened in `events`.
+
+    `gh run list` returns the runs of every swarm, so counting each `swarm/batch-*` run
+    would charge a run's window with the CI runs of earlier runs' batches.
+    """
+    opened = {f"{BRANCH_PREFIX}{e['batch']}" for e in events if e["event"] == "open" and "batch" in e}
+    return sum(1 for b in branches if b in opened)
+
+
+def metrics(events: list[dict], ci_runs: int | list[str] | None = None, since: float | None = None) -> dict:
+    """Rates over the finished units in the window (from `since`, else the first start).
+
+    `ci_runs` is a count, or the head branches of CI runs: then only the runs of the
+    batches the window opened count.
+    """
     ev = [e for e in events if since is None or e["t"] >= since]
+    if isinstance(ci_runs, list):
+        ci_runs = batch_ci_runs(ev, ci_runs)
     fin = [e for e in ev if e["event"] == "finish" and e.get("ok", True)]
     starts = [e["t"] for e in ev if e["event"] in ("start", "finish")]
     if not fin or not starts:
@@ -695,12 +711,13 @@ def cmd_metrics(args) -> int:
     events = read_events()
     since = None
     if args.since:
-        since = time.mktime(time.strptime(args.since, "%Y-%m-%dT%H:%M"))
+        since = float(args.since) if args.since.replace(".", "", 1).isdigit() else \
+            time.mktime(time.strptime(args.since, "%Y-%m-%dT%H:%M"))
     ci = None
     if not args.no_ci:
         out = gh("run", "list", "--workflow", "ci.yml", "--limit", "500", "--json", "headBranch,event", check=False)
         if out:
-            ci = sum(1 for r in json.loads(out) if r["headBranch"].startswith(BRANCH_PREFIX))
+            ci = [r["headBranch"] for r in json.loads(out)]
     print(json.dumps(metrics(events, ci, since), indent=2))
     return 0
 
@@ -742,7 +759,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("sync", help="rebase the batch onto origin/master after the open batch PR landed")
     sub.add_parser("status", help="the batch, its PR and the workers")
     p = sub.add_parser("metrics", help="rates from .swarm/metrics.jsonl (and CI runs from gh)")
-    p.add_argument("--since", help="only events from this local time on (YYYY-MM-DDTHH:MM)")
+    p.add_argument("--since", help="only events from this local time (YYYY-MM-DDTHH:MM) or epoch second on: "
+                   "a run's first start; CI runs count only for the batches opened since")
     p.add_argument("--no-ci", action="store_true")
     args = ap.parse_args(argv)
     return {"init": cmd_init, "brief": cmd_brief, "start": cmd_start, "finish": cmd_finish, "open": cmd_open,
