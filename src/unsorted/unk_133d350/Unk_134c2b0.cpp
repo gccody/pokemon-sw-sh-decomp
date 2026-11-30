@@ -1,60 +1,10 @@
 // Scope: common
-// The block store's writes of a u32 and a u8 by key (src/unsorted/families/
-// Unk_13471e0.h: as its Unk_13456e0, with the value's own functions), and the
-// functions of the object Unk_24ba4e0 holds at +0x290
+// The functions of the object Unk_24ba4e0 holds at +0x290
 // (src/unsorted/unk_133d350/Unk_134c2b0.h). Placeholder names: rename once
 // the classes are known.
 #include "unsorted/unk_133d350/Unk_134c2b0.h"
 
 #include "unsorted/families/Unk_13471e0.h"
-
-// 0x710134ddb0, 0x710134e4a0: whether an entry holds a u32 (a u8).
-bool Unk_134ddb0(Unk_13471e0_Store* self, const Unk_13471e0_Entry* entry);
-bool Unk_134e4a0(Unk_13471e0_Store* self, const Unk_13471e0_Entry* entry);
-// 0x710134df00, 0x710134e5f0: write over an entry (as Unk_1347350).
-bool Unk_134df00(Unk_13471e0_Store* self, Unk_13471e0_Entry* entry, const u32& value);
-bool Unk_134e5f0(Unk_13471e0_Store* self, Unk_13471e0_Entry* entry, const u8& value);
-// 0x710134e130, 0x710134e820: add an entry (as Unk_13475a0).
-bool Unk_134e130(Unk_13471e0_Store* self, const u32& key, const u32& value);
-bool Unk_134e820(Unk_13471e0_Store* self, const u32& key, const u8& value);
-
-// 0x710134c2b0: writes a u32.
-bool Unk_134c2b0(Unk_13471e0_Store* self, const u32& key, const u32& value) {
-    nn::os::LockMutex(&self->field_78);
-    bool ok;
-    if (self->field_98.load()) {
-        if (self->field_58 != nullptr)
-            self->field_58->vf12();
-        ok = false;
-    } else if (Unk_13471e0_Entry* entry = self->Unk_Find(key)) {
-        if (!Unk_134ddb0(self, entry) && self->field_58 != nullptr)
-            self->field_58->vf11(&key);
-        ok = Unk_134df00(self, entry, value);
-    } else {
-        ok = Unk_134e130(self, key, value);
-    }
-    nn::os::UnlockMutex(&self->field_78);
-    return ok;
-}
-
-// 0x710134c3e0: writes a u8.
-bool Unk_134c3e0(Unk_13471e0_Store* self, const u32& key, const u8& value) {
-    nn::os::LockMutex(&self->field_78);
-    bool ok;
-    if (self->field_98.load()) {
-        if (self->field_58 != nullptr)
-            self->field_58->vf12();
-        ok = false;
-    } else if (Unk_13471e0_Entry* entry = self->Unk_Find(key)) {
-        if (!Unk_134e4a0(self, entry) && self->field_58 != nullptr)
-            self->field_58->vf11(&key);
-        ok = Unk_134e5f0(self, entry, value);
-    } else {
-        ok = Unk_134e820(self, key, value);
-    }
-    nn::os::UnlockMutex(&self->field_78);
-    return ok;
-}
 
 // 0x710134c510
 s32 Unk_134c510(Unk_13b09f0_Object* self, s32 index) {
