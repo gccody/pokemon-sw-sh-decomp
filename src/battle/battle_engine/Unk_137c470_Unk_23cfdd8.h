@@ -12,6 +12,7 @@
 #include "battle/battle_engine/Unk_b55e90.h"
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_b4c130.h"
 #include "unsorted/holders/Unk_b4dc30.h"
 #include "unsorted/holders/Unk_b4e2e0.h"
@@ -35,11 +36,15 @@
 // which their headers have inline.
 class Unk_23cfe40 {
 public:
+    // 0x7100b4a960 (Unk_137c470.cpp)
+    Unk_23cfe40();
     // 0x7100b4b9a0, 0x7100b4cab0 (D0) (Unk_137c470.cpp)
     virtual ~Unk_23cfe40();
 
     // 0x7100b58b50: true at once when field_8 is `value`.
     bool Unk_b58b50(u32 value);
+    // 0x7100b58900: what the constructor of Unk_23cfdd8 calls with its allocator.
+    void Unk_b58900(Unk_239a418_Allocator* allocator);
     // 0x7100b59e20
     void Unk_b59e20();
 
@@ -103,6 +108,8 @@ PKMN_SIZE_ASSERT(Unk_23cfe40, 0x37d8);
 // it directly (final: no other class derives from it).
 class Unk_23d0750 final {
 public:
+    // 0x7100b56000
+    explicit Unk_23d0750(Unk_239a418_Allocator* allocator);
     virtual ~Unk_23d0750();
 
     u8 _8[0x40];
@@ -125,6 +132,8 @@ extern template Unk_239a418_Ref<Unk_23d08c0> Unk_Lock<Unk_23d08c0>(Unk_239a418_H
 
 class Unk_23cfdd8 : public Unk_239a4c0 {
 public:
+    // 0x7100b4a7a0 (Unk_137c470.cpp)
+    explicit Unk_23cfdd8(Unk_239a418_Allocator* allocator);
     ~Unk_23cfdd8() override;
 
     bool Unk_b4c090(u32 value);

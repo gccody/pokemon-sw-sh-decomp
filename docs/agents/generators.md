@@ -173,7 +173,9 @@ page gave, each with a check.py count on its own base:
   `Outer::vf3()` qualified: in a TU without the outer vtable a plain
   `vf3()` stays virtual once inlined. The hand-written pairs whose D2
   Unk_23cfe40's inlines (Unk_23cfec8, Unk_23d0270, Unk_23d0618,
-  Unk_23d0680) have it inline the same way.
+  Unk_23d0680) have it inline the same way. The inner and outer
+  constructors that aren't out of line are inline in the headers (hand
+  and generated), for Unk_23cfe40's constructor 0x7100b4a960.
 - Family 9, gflib3's path joins and makers (`tools/pathgen.py`, `src/unsorted/paths`,
   +107, and +2 in `src/unsorted/Unk_5e20.cpp`): a maker with its join, one TU each,
   found from the hand-written pair's shapes (`0x7100005e20`, `0x7100010530`), the

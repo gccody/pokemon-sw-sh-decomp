@@ -31,6 +31,8 @@ extern Unk_23d02a8* Unk_27d8670;
 // claims Unk_23d02a8
 class Unk_23d02a8 : public Unk_236d228 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d02a8() : m_entries() { Unk_27d8670 = this; }
     // 0x7100b50d60
     ~Unk_23d02a8() {
         Unk_27d8670 = nullptr;
@@ -49,6 +51,11 @@ PKMN_SIZE_ASSERT(Unk_23d02a8, 0xe8);
 
 class Unk_23d0270 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d0270() : m_loaded(false) {
+        for (Unk_7c2da0& handle : m_handles)
+            Unk_7c2da0_set(&handle);
+    }
     // 0x7100b50940, 0x7100b50980 (D0, Unk_b50940.cpp), inline: Unk_23cfe40's
     // D2 inlines it.
     virtual ~Unk_23d0270() { Unk_23d0270::vf3(); }
@@ -83,6 +90,8 @@ extern Unk_23d0310* Unk_27d8678;
 // claims Unk_23d0310
 class Unk_23d0310 : public Unk_236d228 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d0310() : m_entries() { Unk_27d8678 = this; }
     ~Unk_23d0310() {
         Unk_27d8678 = nullptr;
         for (Unk_7be720_Entry& record : m_entries)
@@ -100,6 +109,11 @@ PKMN_SIZE_ASSERT(Unk_23d0310, 0x88);
 
 class Unk_23d02d8 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d02d8() : m_loaded(false) {
+        for (Unk_7c2da0& handle : m_handles)
+            Unk_7c2da0_set(&handle);
+    }
     virtual ~Unk_23d02d8();
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     virtual void vf3();
@@ -132,6 +146,8 @@ extern Unk_23d0378* Unk_27d8680;
 // claims Unk_23d0378
 class Unk_23d0378 : public Unk_236d228 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d0378() : m_entries() { Unk_27d8680 = this; }
     ~Unk_23d0378() {
         Unk_27d8680 = nullptr;
         for (Unk_7be720_Entry& record : m_entries)
@@ -149,6 +165,11 @@ PKMN_SIZE_ASSERT(Unk_23d0378, 0x88);
 
 class Unk_23d0340 {
 public:
+    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines it.
+    Unk_23d0340() : m_loaded(false) {
+        for (Unk_7c2da0& handle : m_handles)
+            Unk_7c2da0_set(&handle);
+    }
     virtual ~Unk_23d0340();
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     virtual void vf3();

@@ -1,6 +1,7 @@
 // Scope: common
 // The virtual functions of Unk_2432c78 and the bits of its two tables, and
-// the destructors of Unk_23cfdd8 and Unk_23cfe40 (Unk_137c470_Unk_23cfdd8.h).
+// the constructors and destructors of Unk_23cfdd8 and Unk_23cfe40
+// (Unk_137c470_Unk_23cfdd8.h).
 #include "battle/battle_engine/Unk_137c470.h"
 #include "battle/battle_engine/Unk_137c470_Unk_23cfdd8.h"
 
@@ -188,6 +189,19 @@ void Unk_2432c78::Unk_137cb80(s32 index, u32 bit, bool value) {
 Unk_23cfdd8::~Unk_23cfdd8() {
     field_58.Unk_b59e20();
 }
+
+// 0x7100b4a7a0
+Unk_23cfdd8::Unk_23cfdd8(Unk_239a418_Allocator* allocator) {
+    field_58.Unk_b58900(allocator);
+    // The owned object comes from the first resource of Unk_23cfec8's records
+    // (field_58.field_58's inner object, through its global): a heap
+    // (Unk_239f910), whose slots are an allocator's.
+    auto* heap = reinterpret_cast<Unk_239a418_Allocator*>(Unk_24ba760->m_entries[0].field_0);
+    field_3830 = Unk_2771620_MakeUnique<Unk_23d0750>(heap, heap);
+}
+
+// 0x7100b4a960
+Unk_23cfe40::Unk_23cfe40() : field_8(0), field_21e8(0), field_21f0(0), field_21f8(0) {}
 
 // 0x7100b4b9a0, 0x7100b4cab0 (D0)
 Unk_23cfe40::~Unk_23cfe40() {}

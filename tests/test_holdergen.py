@@ -209,6 +209,19 @@ def test_render():
     assert H.file_name(u) == f"Unk_{min(u.funcs):x}.cpp"
     assert H.header_name(u) == f"Unk_{min(u.funcs):x}.h"
     assert H.render_ctors([u]) is None                                     # no outer constructor
+    # ... so it's inline, for Unk_23cfe40's constructor; the inner one is out of line
+    assert "    Unk_1ff0() : m_loaded(false) {\n        for (Unk_7c2da0& handle : m_handles)" in text
+    assert "    Unk_2030();\n" in text and "Unk_2030() : m_entries()" not in text
+
+
+def test_inline_constructors():
+    m, seeds, f = build(n=3, helper=False, inner_d2=False, lock=True)
+    m.vtables[[v.start for v in m.vtables].index(0x2030)].referrers.discard(f["ctor"])
+    [u] = H.candidates(m, seeds).pairs
+    text, cpp = H.render_header(u), H.render(u)
+    assert f"    Unk_2030() : m_entries() {{\n        Unk_{GLOBAL:x} = this;\n    }}" in text
+    assert "    Unk_1ff0() : m_loaded(false) {" in text
+    assert "Unk_2030::Unk_2030()" not in cpp
 
 
 def test_the_outer_constructor():
