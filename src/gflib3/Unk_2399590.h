@@ -24,8 +24,10 @@ class Unk_2399590;
 struct Unk_2399590_Arg {
     u8 _0[0x8];
     u32 field_8;
+    s32 field_c;
 };
 PKMN_OFFSET_ASSERT(Unk_2399590_Arg, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_2399590_Arg, field_c, 0xc);
 
 // A callable, 0x80 bytes: when it holds one, its manager (+0x8) disposes of
 // the storage (+0x20). Clearing it zeroes the four words first. Its storage
@@ -76,7 +78,12 @@ public:
         Unk_5cf8e0(&field_4.field_0);
     }
 
-    u32 field_0;
+    // Nothing initializes these four bytes (the group's constructor starts
+    // at the event). Bytes, not a scalar: the +0x48 destructor thunks of a
+    // 0x2b0-byte class on the node (Unk_239c3d0, src/gflib3/Unk_60c840.cpp)
+    // address its members from their own `this`, as the original's do, only
+    // when +0x268 of the node isn't a scalar.
+    u8 field_0[4];
     Unk_2399590_LightEvent field_4;
     std::atomic<nn::os::ThreadType*> field_10;
 };
