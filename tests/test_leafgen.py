@@ -796,3 +796,47 @@ def test_adopt(tmp_path):
     leafgen.adopt(tmp_path)
     assert "Unk_1241f30_update" not in (leaf_dir / "Unk_1241f30.cpp").read_text(encoding="utf-8")
     assert leafgen.adopt(tmp_path) == {}
+
+
+def test_last_call_in_a_frame_returns_its_result_narrowed():
+    """stp x29, x30, [sp, #-0x10]! ; mov x29, sp ; ldr x0, [x0, #0x98] ; bl T ;
+    ldp x29, x30, [sp], #0x10 ; ret: a void function would make the last call a
+    tail call. A u8 returned from a u32 result isn't one (the trunc), and needs
+    no instruction. The same for a virtual call."""
+    frame, unframe = (0xA9BF7BFD, 0x910003FD), 0xA8C17BFD
+    structs, func = leafgen.generate(ADDR, code(*frame, ldr_x(0, 0, 0x98), BL_0 | 0x40, unframe, RET))
+    assert "u32 Unk_12355c(u64);" in structs
+    assert func == ("u8 Unk_123450_call(const Unk_123450* self) {\n    u32 r0 = Unk_12355c(self->field_98);\n"
+                    "    return r0;\n}\n")
+    words = (*frame, ldr_x(0, 0, 0x270), ldr_x(8, 0, 0), ldr_x(8, 8, 0x48), 0xD63F0100, unframe, RET)
+    structs, func = leafgen.generate(ADDR, code(*words))
+    assert "    virtual u32 vf9();\n" in structs
+    assert func == "u8 Unk_123450_call(const Unk_123450* self) {\n    u32 r0 = self->field_270->vf9();\n    return r0;\n}\n"
+    # a store after the call: the call isn't last, nothing returned
+    words = (0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, BL_0 | 0x40, str_w(31, 19, 0), 0xA9417BFD,
+             0xF84207F3, RET)
+    _, func = leafgen.generate(ADDR, code(*words))
+    assert func.startswith("void Unk_123450_call(")
+
+
+def test_place_keeps_a_caller_out_of_its_callees_file(tmp_path):
+    """A new function goes in its segment's file, unless it calls one the file
+    defines (clang would inline it): then into another file of the segment, or
+    one of its own. A file whose first function changes is renamed."""
+    old = tmp_path / "Unk_100.cpp"
+    files = {old: [(ADDR + 0x100, "", "u8 Unk_123550_get(const Unk_123550* self) {\n    return 1;\n}\n")]}
+    new = {ADDR: ("", "void Unk_123450_call(const Unk_123450* self) {\n    Unk_123550_get(self->field_8);\n}\n"),
+           ADDR + 0x10: ("", "void Unk_123460_set(Unk_123460* self) {\n    self->field_0 = 1;\n}\n"),
+           ADDR + 0x20: ("", "void Unk_123470_call(const Unk_123470* self) {\n    Unk_123550_get(self->field_8);\n}\n")}
+    seg = {a: 0 for a in [*new, ADDR + 0x100]}
+    placed, gone = leafgen.place(files, new, seg, tmp_path)
+    # the setter joins the segment's file (renamed after it), the callers share another
+    assert sorted(placed) == [tmp_path / "Unk_123450.cpp", tmp_path / "Unk_123460.cpp"]
+    assert [e[0] for e in placed[tmp_path / "Unk_123460.cpp"]] == [ADDR + 0x10, ADDR + 0x100]
+    assert [e[0] for e in placed[tmp_path / "Unk_123450.cpp"]] == [ADDR, ADDR + 0x20]
+    assert gone == {old}
+    assert leafgen.called(new[ADDR][1]) == {ADDR + 0x100}
+    # and a callee joining a file whose function calls it goes elsewhere too
+    placed, gone = leafgen.place({tmp_path / "Unk_123450.cpp": [(ADDR, "", new[ADDR][1])]},
+                                 {ADDR + 0x100: ("", files[old][0][2])}, seg, tmp_path)
+    assert sorted(placed) == [tmp_path / "Unk_123550.cpp"] and not gone

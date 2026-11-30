@@ -37,7 +37,11 @@ about semantics: only about how the source spelled them.
 
 Like batch 1 (src/unsorted/leaf/), the functions between two static
 initialisers go in one file, named after the first one, because such a run
-is one or more whole TUs (tools/segments.py).
+is one or more whole TUs (tools/segments.py). Except a caller of a function
+that file defines (`place`): the original didn't inline the callee, so it
+was in another TU, and the caller goes in another file of the segment.
+A framed last call with only the epilogue after it isn't a tail call in the
+original, so it's written as returning the callee's u32 result as u8.
 
 A TU's own functions (segment_local: a lambda's or callable's operations,
 whose addresses only code of the segment takes) aren't written any more,
@@ -450,6 +454,7 @@ class Lifted:
     load_seq: dict = field(default_factory=dict)  # Load -> the set of store counts it was loaded after
     stores_done: int = 0      # store instructions in all
     pairs: bool = False       # whether it loads with ldp (a struct copy, see Emitter.copy)
+    ret_narrow: str | None = None  # the last call's result, returned as this narrower type (not a tail call)
 
 
 CALL_CODES = {"void*": "Pv", "bool": "b", "u8": "h", "s8": "a", "u16": "t", "s16": "s", "u32": "j", "s32": "i",
@@ -1123,6 +1128,17 @@ def lift(code: bytes, addr: int | None = None, path: list | None = None, split: 
             return out
         # After a call, x0 is what the function returns only if it wrote it since.
         written = since
+        j = len(out.calls) - 1
+        if not since and framed and path is None and shape is None and not out.splits \
+                and out.calls[j].seq == out.stores_done - 1:
+            # The last call, then only the epilogue: a void function would have
+            # made it a tail call. LLVM doesn't when the caller returns the
+            # result narrowed (`u8 f() { return g(); }` with g's u32: a trunc
+            # the AAPCS64 needs no instruction for), so that's the guess.
+            out.ret = CallRet(j)
+            out.ret_width[j] = 4
+            out.ret_narrow = "u8"
+            return out
     if tail is not None:
         if any(("f", i) in written for i in range(8)):
             raise LiftError("floating-point tail-call argument")
@@ -1975,7 +1991,7 @@ class Emitter:
                 ft = self.stored_type(lf.ret.base, lf.ret.offset)
                 if ft.endswith("*"):
                     rt = ft
-            ret_type = rt
+            ret_type = lf.ret_narrow or rt
             body.append(f"    return {rhs};")
         for i, test in self.early:
             if ret_type != "void" and not lf.zero_else:
@@ -3621,39 +3637,82 @@ def keep_compiling(lifted: dict[int, tuple[str, str]], clang: Path) -> dict[int,
     return {a: v for a, v in lifted.items() if a not in dropped}
 
 
+CALLED = re.compile(r"\bUnk_([0-9a-f]+)(?:_[a-z]\w*)?\(")
+
+
+def called(func: str) -> set[int]:
+    """The functions a written function's body calls (absolute addresses, from
+    their placeholder names: `Unk_<T>(...)`, or a leaf function's
+    `Unk_<T>_get(...)`)."""
+    body = func.split("{", 1)[1] if "{" in func else ""
+    return {int(m, 16) + BASE for m in CALLED.findall(body)}
+
+
+def place(files: dict[Path, list[tuple[int, str, str]]], new: dict[int, tuple[str, str]], seg: dict[int, int],
+          out_dir: Path) -> tuple[dict[Path, list[tuple[int, str, str]]], set[Path]]:
+    """Where the new functions go: (path -> all its entries, for the files that
+    change, named after their first function; the old files that are now
+    named otherwise).
+
+    A segment's functions go in one file, unless one calls a function that
+    file defines (or is called by one of it): clang would inline the callee,
+    a leaf of a few instructions, where the original calls it, so the two
+    were in different TUs. Such a caller goes in another file of its segment
+    (the first one that defines none of its callees and keeps its
+    declarations consistent), or a file of its own. `seg` maps every
+    address, the files' and the new ones, to its segment."""
+    buckets: dict[int, list[list]] = {}   # segment -> [[old path or None, entries, changed]]
+    for path, entries in sorted(files.items()):
+        if entries:
+            buckets.setdefault(seg[entries[0][0]], []).append([path, list(entries), False])
+    for a in sorted(new):
+        entry = (a, *new[a])
+        calls = called(entry[2])
+        for b in buckets.setdefault(seg[a], []):
+            defined = {e[0] for e in b[1]}
+            if calls & defined or any(a in called(e[2]) for e in b[1]):
+                continue
+            if len(consistent_declarations(b[1] + [entry], quiet=True)) != len(b[1]) + 1:
+                continue
+            b[1].append(entry)
+            b[2] = True
+            break
+        else:
+            buckets[seg[a]].append([None, [entry], True])
+    out, gone = {}, set()
+    for bs in buckets.values():
+        for old, entries, changed in bs:
+            if changed:
+                path = out_dir / f"Unk_{min(e[0] for e in entries) - BASE:x}.cpp"
+                out[path] = sorted(entries)
+                if old is not None and old != path:
+                    gone.add(old)
+    return out, gone
+
+
 def write_files(out_dir: Path, lifted: dict[int, tuple[str, str]]) -> None:
     """Merge the lifted functions into out_dir's per-segment files (one per run of
-    functions between two static initialisers, named after its first function)."""
-    seg = segment_of(list(lifted))
-    existing = {}
+    functions between two static initialisers, named after its first function;
+    a caller of a function such a file defines goes in another: place)."""
+    files = {}
     for p in out_dir.glob("Unk_*.cpp"):
-        addrs = [int(m, 16) for m in re.findall(r"^// 0x([0-9a-f]+)$", p.read_text(encoding="utf-8"), re.M)]
-        if addrs:
-            existing[p] = addrs
-    by_seg: dict[int, list[int]] = {}
-    for a in lifted:
-        by_seg.setdefault(seg[a], []).append(a)
-    seg_of_existing = segment_of([a for addrs in existing.values() for a in addrs])
-    file_for_seg: dict[int, Path] = {}
-    for p, addrs in existing.items():
-        file_for_seg[seg_of_existing[addrs[0]]] = p
+        entries = parse_file(p.read_text(encoding="utf-8"))
+        if entries:
+            files[p] = entries
+    seg = segment_of([*lifted, *(e[0] for es in files.values() for e in es)])
     from common import clang_format
 
+    placed, gone = place(files, lifted, seg, out_dir)
+    for p in gone:
+        p.unlink()  # rewritten under its new first function's name
     written = []
-    for s, addrs in sorted(by_seg.items()):
-        entries = [(a, *lifted[a]) for a in addrs]
-        old = file_for_seg.get(s)
-        if old is not None:
-            entries = parse_file(old.read_text(encoding="utf-8")) + entries
-            old.unlink()
+    for path, entries in sorted(placed.items()):
         entries = consistent_declarations(entries)
-        first = min(a for a, _, _ in entries)
-        path = out_dir / f"Unk_{first - BASE:x}.cpp"
         path.write_text(render_file(entries), encoding="utf-8", newline="\n")
         written.append(path)
     if not clang_format(written):
         print("clang-format isn't on PATH: format the written files before committing them", file=sys.stderr)
-    print(f"wrote {len(lifted)} functions into {len(by_seg)} files", file=sys.stderr)
+    print(f"wrote {len(lifted)} functions into {len(written)} files", file=sys.stderr)
 
 
 STRUCT_NAME = re.compile(r"\bstruct (Unk_\w+)")
