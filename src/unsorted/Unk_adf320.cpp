@@ -57,41 +57,15 @@ void Unk_adf510(Unk_23ca2e0* self, bool visible) {
 }
 
 // 0x7100adf580
-// NON_MATCHING: where an object is null, the original passes xzr (to
-// Unk_67d450 and Unk_67bdb0_getField58); this passes the register its
-// reference's copy loaded (as src/unsorted/Unk_ae3230.cpp's Unk_ae3230).
 void Unk_adf580(Unk_23ca2e0* self, u32 value) {
-    {
-        Unk_239a418* target = self->field_5e0.m_ptr;
-        u64 hash = 0x6ebef46bc30fcbfd;
-        Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2e8;
-        Unk_67d450(target, &hash, object.Get());
-    }
+    Unk_adf320_SetText(self, 0x6ebef46bc30fcbfd);
     Unk_adf320(self, value, 7);
-    Unk_23f4760* body = &self->field_100;
-    Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
-    Unk_e83ac0(body, "pane_T_matchmake_r_01",
-               reinterpret_cast<void*>(
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.Get()))),
-               10);
+    Unk_adf320_SetPane(self, "pane_T_matchmake_r_01");
 }
 
 // 0x7100adf6b0
-// NON_MATCHING: where an object is null, the original passes xzr (to
-// Unk_67d450 and Unk_67bdb0_getField58); this passes the register its
-// reference's copy loaded (as src/unsorted/Unk_ae3230.cpp's Unk_ae3230).
 void Unk_adf6b0(Unk_23ca2e0* self, u32 value) {
-    {
-        Unk_239a418* target = self->field_5e0.m_ptr;
-        u64 hash = 0x6ebef26bc30fc897;
-        Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2e8;
-        Unk_67d450(target, &hash, object.Get());
-    }
+    Unk_adf320_SetText(self, 0x6ebef26bc30fc897);
     Unk_adf320(self, value, 7);
-    Unk_23f4760* body = &self->field_100;
-    Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
-    Unk_e83ac0(body, "pane_T_matchmake_r_03",
-               reinterpret_cast<void*>(
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.Get()))),
-               10);
+    Unk_adf320_SetPane(self, "pane_T_matchmake_r_03");
 }
