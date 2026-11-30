@@ -225,4 +225,3 @@ public:
 void Unk_2419d58::vf0() {
     Unk_113d0f0(this);
 }
-
