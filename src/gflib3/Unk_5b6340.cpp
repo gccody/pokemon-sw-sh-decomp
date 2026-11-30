@@ -51,18 +51,12 @@ Unk_5ac520* Unk_5b6540(Unk_5b57a0* motion) {
     return Unk_5b57a0_Node(motion->field_f0.get());
 }
 
-f32 Unk_5b9ad0(const Unk_5b9680* self);
 f32 Unk_5b9b20(const Unk_5b9680* self);
 u32 Unk_5b9b50(const Unk_5b9680* self);
 
 // 0x71005b6550
 f32 Unk_5b6550(const void* motion) {
-    const Unk_5b57a0* self = static_cast<const Unk_5b57a0*>(motion);
-    if (Unk_5b57a0_HasTable(self->field_f0.get()))
-        return Unk_5b9ad0(self->field_f0.get());
-    if (self->field_110 != nullptr && self->field_110->field_120)
-        return 1.0f;
-    return 0.0f;
+    return static_cast<const Unk_5b57a0*>(motion)->Weight();
 }
 
 // 0x71005b65b0
