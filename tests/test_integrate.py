@@ -241,3 +241,12 @@ def test_arity_changes():
     assert "src/x.cpp:4" in msg and "--arity" in msg and msg.endswith("(back: git reset --hard abc123)")
     assert f"{a[0]} _Z11Unk_1162eb0v -> _Z11Unk_1162eb0P11Unk_241b640" in msg
     assert "--arity" not in integrate.retype_failure("boom", [], "abc123")
+
+
+def test_formatted_sources(tmp_path, monkeypatch):
+    monkeypatch.setattr(integrate, "ROOT", tmp_path)
+    for p in ("src/unsorted/virtual/Unk_1.cpp", "src/a.h", "lib/lua/x.c", "data/functions.csv"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text("", encoding="utf-8")
+    paths = ["src/unsorted/virtual/Unk_1.cpp", "src/a.h", "lib/lua/x.c", "data/functions.csv", "src/gone.cpp"]
+    assert integrate.formatted_sources(paths) == ["src/unsorted/virtual/Unk_1.cpp", "src/a.h"]
