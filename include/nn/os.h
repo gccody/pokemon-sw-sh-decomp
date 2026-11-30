@@ -6,8 +6,10 @@
 // import's mangled name (e.g. _ZN2nn2os15InitializeMutexEPNS0_9MutexTypeEbi).
 // Return types aren't part of a mangled name; they follow from how the callers
 // use the result. They're noexcept, as the SDK declares its API: PhysX's
-// RAII locks around them leave no unwind cleanup. Struct layouts are only what the callers show
-// (sizes and the offsets they touch), so the fields are placeholders.
+// RAII locks around them leave no unwind cleanup. Struct layouts are what the
+// callers show (sizes and the offsets they touch) or, for the mutex and the
+// condition variable, what the SDK module's own exports (the `sdk` NSO) read
+// and write; the field names are placeholders.
 
 #include <stddef.h>
 #include <stdint.h>
@@ -30,17 +32,44 @@ static_assert(sizeof(Result) == 0x4, "Result");
 
 namespace os {
 
+struct ThreadType;
+
 // 0x20 bytes: PhysX's MutexImpl (0x28 bytes) keeps its owner right after it.
+// The fields are the SDK's own accesses (sdk module): InitializeMutex stores
+// 1 to field_0 (FinalizeMutex stores 0), `recursive` to field_1, `lockLevel`
+// to field_4, zeroes field_8 and field_10 and initialises the internal
+// critical section at field_18 (a 32-bit word: `str wzr` / `ldaxr w`).
+// LockMutex/UnlockMutex count field_8 and keep the owning thread in field_10
+// (the TLS word GetCurrentThread returns); recursion is tested on field_1.
+// Real fields, not bytes, matter for matching: with a byte array clang folds a
+// destructor thunk's adjusted `this` back into the incoming one.
 struct MutexType {
-    uint8_t field_0[0x20];
+    uint8_t field_0;
+    bool field_1;
+    int32_t field_4;
+    int32_t field_8;
+    ThreadType* field_10;
+    uint32_t field_18;
 };
 static_assert(sizeof(MutexType) == 0x20, "MutexType");
+static_assert(alignof(MutexType) == 0x8, "MutexType");
+static_assert(offsetof(MutexType, field_1) == 0x1, "MutexType::field_1");
+static_assert(offsetof(MutexType, field_4) == 0x4, "MutexType::field_4");
+static_assert(offsetof(MutexType, field_8) == 0x8, "MutexType::field_8");
+static_assert(offsetof(MutexType, field_10) == 0x10, "MutexType::field_10");
+static_assert(offsetof(MutexType, field_18) == 0x18, "MutexType::field_18");
 
-// 8 bytes: PhysX's SyncImpl keeps a MutexType right after it.
+// 8 bytes: PhysX's SyncImpl keeps a MutexType right after it. The SDK's
+// InitializeConditionVariable stores 1 to field_0 (FinalizeConditionVariable
+// stores 0) and initialises the internal condition variable at field_4 (a
+// 32-bit word), which Broadcast/Wait pass on.
 struct ConditionVariableType {
-    uint8_t field_0[8];
+    uint8_t field_0;
+    uint32_t field_4;
 };
 static_assert(sizeof(ConditionVariableType) == 0x8, "ConditionVariableType");
+static_assert(alignof(ConditionVariableType) == 0x4, "ConditionVariableType");
+static_assert(offsetof(ConditionVariableType, field_4) == 0x4, "ConditionVariableType::field_4");
 
 // 0x1a8 bytes: PhysX's ThreadImpl keeps its own fields from 0x1a8 on. Before
 // creating the thread, PhysX stores the priority it passes to CreateThread at
