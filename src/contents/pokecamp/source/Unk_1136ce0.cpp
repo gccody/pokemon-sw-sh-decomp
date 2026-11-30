@@ -5,6 +5,9 @@
 // known.
 #include <types.h>
 
+#include <utility>
+
+#include "contents/pokecamp/source/Unk_11364d0.h"
 #include "contents/pokecamp/source/Unk_1139f10.h"
 #include "contents/pokecamp/source/Unk_1172690.h"
 #include "gflib3/Unk_239a418.h"
@@ -78,4 +81,22 @@ void Unk_1137090(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& own
 void Unk_1137360(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner) {
     self->field_504 = 2;
     Unk_1137120(self, owner);
+}
+
+// NON_MATCHING: the target's two words are copied high one first, each load
+// after the other's store (as in 0x7101136c50). The rest matches.
+// 0x7101136ce0: also whether the target is ahead of the object (+0x780).
+void Unk_1136ce0(Unk_11364d0_Self* self,
+                 const Unk_241c218_Vec& target,
+                 Unk_241c218_Callable callable) {
+    self->field_760 = target;
+    self->field_770 = Unk_11364d0_Position(self);
+    self->field_790 = std::move(callable);
+    self->field_784 = 1;
+    const Unk_241c218_Vec& position = Unk_11364d0_Position(self);
+    float32x4_t direction =
+        Unk_11364d0_Normalize(Unk_11364d0_Load(self->field_760) - Unk_11364d0_Load(position));
+    const float32x4_t forward = {0.0f, 0.0f, 1.0f, 0.0f};
+    float32x4_t facing = Unk_11364d0_Rotate(forward, Unk_112e830(Unk_11364d0_Transform(self)));
+    self->field_780 = Unk_11364d0_Sum(direction * facing) > 0.0f;
 }
