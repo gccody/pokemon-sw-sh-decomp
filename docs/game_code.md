@@ -2262,9 +2262,54 @@ those that matched whole, alone: 33 classes, +58 in both games (33 getters,
 25 destructors and thunks emitted with them; their 99 `vf_type`s and thunks,
 matched as forwarders before, renamed), none lost (63,472 matching, 1,165 not,
 on master at d5f976f0; 63,530 and 1,165 after). `typegen.py write --keep`
-reproduces the result. 41 forwarder classes' getters are left (11 KB): 30
-selected that still inline into `vf_type` alone in a file, 7 whose getter's
-chain or name isn't spelled, 4 declared with a `vf_type` elsewhere.
+reproduces the result.
+
+Then the classes written as forwarders only (typegen's plain members, `fwd`,
+in one file with their chain's classes) were kept together by "in one file
+now", and those whose chain ends in a getter named another way (`named`) were
+partitioned without the rule: `apart` now holds for both, and "in one file
+now" counts only for a forwarder class whose getter matched there
+(`settled`). A trial of the 29 left, then the whole ones alone: 10 classes,
++35 (63,716 -> 63,751 matching, 1,157 not, none lost; 10 getters, their
+`vf_type`s and thunks renamed, 25 destructors and thunks).
+
+What's left (`typegen.py weak`: 30 getters, 7.8 KB), and why:
+
+- 6 classes (`Unk_23c1bf0`, `Unk_23c2378`, ... in game/unk_967110) match in a
+  trial with `Unk_23c1688` but not without it: `Unk_23c1688`'s getter, named
+  as vtables.py's forwarders' callee (`_Z10Unk_96c4a0Pv`) and U, is blocked
+  from its rename while its forwarders stay vtables.py's, and then its type
+  has no expression and their chains, which run through it, aren't spelled.
+  `Unk_23c1688` itself doesn't match alone (its getter is inlined).
+- 12 with a getter of three statics (232 and 236 bytes): clang inlines it
+  into an out-of-line `vf_type` even alone in a file, and into an inline one
+  emitted with the class's vtable too (the thunks' deferral, below, isn't
+  enough for a getter that small). What keeps it out of line is a second
+  caller in the TU: with a kind test of the type next to `vf_type`, clang
+  calls the getter from both (tried on `Unk_239f770`). Each of them has one
+  in the original, next to its `vf_type`: a function of the class's own TU
+  that inlines the kind test (0x71006595c0 for `Unk_239f770`, 0x7100690b10
+  for `Unk_23a1be8`, all U), except `Unk_23e7560` and `Unk_23eaf68`, whose
+  getter the `vf_type` of a class on them calls (their cut, typegen's,
+  0x7100d07ff0 and 0x7100d50ea0): written in one file with that class
+  (render without the cut's declared struct), the getter stays out of line
+  and both `vf_type`s call it. typegen.py doesn't do that yet (partition
+  keeps a cut and its definition apart).
+- 7 whose getter's chain or name isn't spelled, 4 declared with a `vf_type`
+  elsewhere in src/.
+
+For the classes whose `vf_type` is inline in the original and emitted with
+the vtable in the class's own TU (the D2, D0, `vf_type`, the thunks, then the
+getter, in that order: `Unk_2441dc0`, 0x71014a78b0..0x71014a7d00), that is
+also how a hand-written file gets them: `vf_type` and the getter defined in
+the class, the vtable emitted there (its key function defined in the file).
+`vf_type` is then linkonce, its thunks call it, and LLVM 7's inliner defers
+the getter rather than make `vf_type` too big to be inlined into them
+(`shouldBeDeferred`): `vf_type` and the thunks come out as `b <getter>`, the
+getter out of line (checked on `Unk_2441dc0` with a stub key function). A
+worker writing a class whose `vf_type` is `b` to its own getter, or a
+function that calls such a getter out of line, should define the getter
+inline in the class (claim it, `tools/claims.py`), not call a declared one.
 Two fixes for the classes #420 gave emitted destructors (`emitted_dtors`):
 their `vf_type` thunks, written U on purpose, no longer drop the class from
 an `--only` rewrite, and a bare class whose thunks had matched isn't given

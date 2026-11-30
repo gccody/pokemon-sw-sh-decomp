@@ -1230,13 +1230,21 @@ def partition(t: Types, expr: dict[int, str], classes: list[ClassPlan],
     callers there, and clang would call it rather than inline it into either),
     unless they're in one file now (and matched that way). `apart` (the
     same): nor a forwarder class (`weak`) with a class that inlines a type of
-    its getter's chain, unless they're in one file now. The original emitted
+    its getter's chain, unless they're in one file now and its getter matched
+    there (`settled`). The original emitted
     a forwarder class's getter in the class's own TU, its chain inlined;
     next to another getter of that chain, the chain's getters have two
     callers and clang calls them, and the getter, smaller, is inlined into
     vf_type."""
     def together(x, c, now=one_caller) -> bool:
         return now.get(key(x)) is not None and now.get(key(x)) == now.get(key(c))
+
+    def settled(x) -> bool:
+        """Not a forwarder class, or one whose getter matched (where it is now):
+        a forwarder class whose file now has only its forwarders (typegen's
+        plain members, `fwd`) isn't kept there."""
+        r = t.rows.get(x.forward) if weak(x) else None
+        return not weak(x) or r is not None and r.status == "O"
 
     chain: dict[int, set[int]] = {}  # id(class) -> the types it inlines
 
@@ -1257,7 +1265,7 @@ def partition(t: Types, expr: dict[int, str], classes: list[ClassPlan],
         for cs, i, d, n in files:
             tops = {x.name: x.top for x in cs}
             if apart is not None and any((weak(x) or weak(c)) and chain[id(x)] & inl
-                                         and not together(x, c, apart) for x in cs):
+                                         and not (together(x, c, apart) and settled(x) and settled(c)) for x in cs):
                 continue
             # a forwarder's struct is its own: no other plan of its name in the file
             if any(x.name == c.name and (getattr(x, "fwd", False) or getattr(c, "fwd", False)) for x in cs):
@@ -1382,7 +1390,7 @@ def cmd_write(t: Types, args) -> None:
         rest = [c for c in cs if not getattr(c, "bare", False)]
         for part in [*partition(t, expr, sorted(rest, key=key), apart=now), *partition(t, expr, sorted(bare, key=key)),
                      *partition(t, expr, sorted(loose, key=key), one_caller=now),
-                     *partition(t, expr, sorted(named, key=key))]:
+                     *partition(t, expr, sorted(named, key=key), apart=now)]:
             (OUT_DIR / f"Unk_{key(part[0]):x}.cpp").write_text(render(t, expr, part), encoding="utf-8",
                                                                 newline="\n")
             written |= {c.name for c in part}
