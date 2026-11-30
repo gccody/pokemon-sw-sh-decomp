@@ -319,3 +319,11 @@ def test_drop_generated(tmp_path, monkeypatch):
     text = (leaf / "Unk_1121200.cpp").read_text()
     assert "Unk_1121220" not in text and "// 0x7101121230" in text
     assert not (leaf / "Unk_1146010.cpp").exists()
+
+
+def test_rename_problems_local_names():
+    rn = [{"addr": "0x7100c53800", "name": "__cxx_global_array_dtor.20@Unk_c60270", "old": "_Z17Unk_c53800_updatev"}]
+    defined = {"__cxx_global_array_dtor.20": {"src/unsorted/Unk_c60270.cpp", "src/unsorted/Unk_other.cpp"}}
+    assert integrate.rename_problems(rn, defined, {}, {"src/unsorted/Unk_c60270.cpp"}) == []
+    assert integrate.rename_problems(rn, {"__cxx_global_array_dtor.20": {"src/unsorted/Unk_other.cpp"}}, {},
+                                     {"src/unsorted/Unk_other.cpp"})
