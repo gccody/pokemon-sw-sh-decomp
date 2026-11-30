@@ -62,7 +62,12 @@ public:
     virtual u32 vf10();
     virtual u8 vf11() { return field_1e0; }
     virtual u32 vf12();
-    virtual void vf13();
+    virtual void vf13(void*,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      u64,
+                      u64);
     virtual u8 vf14() { return field_1e1; }
     virtual u8 vf15() { return field_1e2; }
     virtual void vf16() {

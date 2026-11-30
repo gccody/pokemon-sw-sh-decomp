@@ -117,8 +117,6 @@ bool Unk_c85770(Unk_23ddd68* self,
                 u64 field_2a8,
                 u64 field_348);
 
-// NON_MATCHING: slot 53 is called with a name and a flag, and
-// Unk_23dcdd0.h declares vf53 without them; it's called without them here.
 // 0x7100d047f0: slot 13, as a free function (Unk_23dc940.h declares vf13
 // without its parameters): the base's, and when that took, the flag named
 // "pc_birthday_bool" set from what the second singleton's object says about
@@ -138,10 +136,7 @@ bool Unk_d047f0(Unk_d047b0_Object* self,
     if (object.m_ptr != nullptr) {
         bool flag = Unk_135a1a0(object.m_ptr, 0x67f239d261a2c946) &&
                     Unk_135a1a0(object.m_ptr, 0x9bb0c46855b1a4fe);
-        // self->vf53(Unk_5cfaf0_Name("pc_birthday_bool"), flag), once vf53
-        // is declared with its parameters.
-        static_cast<void>(flag);
-        self->vf53();
+        self->vf53(Unk_5cfaf0_Name("pc_birthday_bool"), flag);
     }
     return true;
 }

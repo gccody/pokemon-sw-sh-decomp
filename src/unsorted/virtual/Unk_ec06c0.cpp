@@ -5,6 +5,9 @@
 #include <types.h>
 #include "unsorted/Unk_23f6328.h"
 
+struct Unk_eb8930_Params;
+struct Unk_eb8ec0_Params;
+
 class Unk_23f6a68 : public Unk_23f6328 {
 public:
     static const Unk_239a418_Type* Unk_GetType() {
@@ -15,7 +18,7 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
     void vf14() override;
-    void vf17() override;
+    void vf17(const Unk_eb8930_Params&, const Unk_eb8ec0_Params&) override;
     u32 vf18() override;
 };
 

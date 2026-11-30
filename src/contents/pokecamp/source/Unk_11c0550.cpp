@@ -10,6 +10,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_239a4c0.h"
 #include "unsorted/Unk_2771620.h"
 
 // Unk_2419350 (vtable 0x7102419350, src/unsorted/Unk_2419350.h), declared
@@ -36,48 +37,6 @@ PKMN_OFFSET_ASSERT(Unk_2419350, field_60, 0x60);
 
 // 0x71011c0b10
 Unk_2419350::Unk_2419350(Unk_239a418* arg1, Unk_239a418* arg2) : field_58(arg1), field_60(arg2) {}
-
-// A reference to one of gflib3's other objects (src/gflib3/Unk_239a4c0.h):
-// it adds one through the +0x48 interface (vf3) and drops it (vf4).
-template <class T>
-class Unk_239a4c0_Ref {
-public:
-    Unk_239a4c0_Ref(const Unk_239a4c0_Ref& other) : m_ptr(other.m_ptr) {
-        if (m_ptr)
-            static_cast<Unk_239a4f8*>(m_ptr)->vf3();
-    }
-    Unk_239a4c0_Ref(Unk_239a4c0_Ref&& other) : m_ptr(other.Release()) {}
-    ~Unk_239a4c0_Ref() {
-        if (m_ptr) {
-            static_cast<Unk_239a4f8*>(m_ptr)->vf4();
-            m_ptr = nullptr;
-        }
-    }
-
-    Unk_239a4c0_Ref& operator=(Unk_239a4c0_Ref&& other) {
-        if (m_ptr) {
-            static_cast<Unk_239a4f8*>(m_ptr)->vf4();
-            m_ptr = nullptr;
-        }
-        m_ptr = other.Release();
-        return *this;
-    }
-
-    // Lets go of the object: cleared first, then released.
-    void Reset() {
-        T* p = m_ptr;
-        m_ptr = nullptr;
-        if (p)
-            static_cast<Unk_239a4f8*>(p)->vf4();
-    }
-    T* Release() {
-        T* p = m_ptr;
-        m_ptr = nullptr;
-        return p;
-    }
-
-    T* m_ptr;
-};
 
 // One of what Unk_241ff00 holds, and a flag (set once its vf6 said so).
 struct Unk_241ff00_Entry {

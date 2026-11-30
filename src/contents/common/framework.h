@@ -105,19 +105,17 @@ inline void Unk_e80580(Unk_23f4660* view, u32 arg1, u32 arg2) {
     Unk_e80580(reinterpret_cast<u64>(view), arg1, arg2);
 }
 
-// Functions of the option bars: tools/leafgen.py's placeholders, with the
-// bar as a u64.
+// Functions of the option bars (src/unsorted/Unk_eb7390.cpp): two of
+// tools/leafgen.py's placeholders, with the bar as a u64, and whether the bar
+// is done.
 void Unk_eb7730(u64 bar);
 void Unk_eb77f0(u64 bar);
-bool Unk_eb7830(u64 bar);
+bool Unk_eb7830(void* bar);
 inline void Unk_eb7730(Unk_23f6118* bar) {
     Unk_eb7730(reinterpret_cast<u64>(bar));
 }
 inline void Unk_eb77f0(Unk_23f6118* bar) {
     Unk_eb77f0(reinterpret_cast<u64>(bar));
-}
-inline bool Unk_eb7830(Unk_23f6118* bar) {
-    return Unk_eb7830(reinterpret_cast<u64>(bar));
 }
 
 // What a system message view shows (0x18 bytes): the message, and flags.
