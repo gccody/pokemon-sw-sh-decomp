@@ -48,6 +48,8 @@ static Unk_5b57a0* Unk_5b57a0_FindKind(Unk_5b57a0* motion, s32 kind) {
 
 // The parent's child under a name.
 static Unk_5b57a0* Unk_5b57a0_FindChild(Unk_5b57a0* motion, const Unk_5b4150_Name& name) {
+    if (motion->field_88->field_90.size() == 0)
+        return nullptr;
     for (auto& child : motion->field_88->field_90) {
         if (child->field_28.field_0 == name.field_0)
             return child.get();
@@ -57,6 +59,8 @@ static Unk_5b57a0* Unk_5b57a0_FindChild(Unk_5b57a0* motion, const Unk_5b4150_Nam
 
 // The first of its moves that starts, the others stopped.
 static Unk_5b8120* Unk_5b57a0_FindMove(Unk_5b57a0* motion, f32 before, f32 after) {
+    if (motion->field_c0.size() == 0)
+        return nullptr;
     bool first = motion->Kind() == 1;
     bool busy = motion->field_88->field_118 != nullptr;
     for (auto& move : motion->field_c0) {
@@ -77,6 +81,11 @@ void Unk_5b6650(Unk_5b57a0* motion, f32 frame) {
 }
 
 // 0x71005b6690
+// NON_MATCHING: the last test only (everything up to the target's kind
+// matches). The original computes `Kind() == 0` as a bool on both of the
+// table's paths and loads the children's count before branching on either;
+// here clang branches on the reloaded kind first. Tried a bool local, the
+// count first, one kind local.
 void Unk_5b6690(Unk_5b57a0* motion, f32 frame, bool moves) {
     if (Unk_5b57a0_HasTable(motion->field_f0.get()))
         Unk_5b9d90(motion->field_f0.get(), frame);
@@ -110,14 +119,13 @@ void Unk_5b6690(Unk_5b57a0* motion, f32 frame, bool moves) {
     if (!Unk_5b79a0(move) && to == motion)
         return;
 
-    s32 kind = to->Kind();
-    if (kind == 2) {
+    if (to->Kind() == 2) {
         if (motion->field_88->field_88 == nullptr ||
             motion->field_88->field_88->field_118 == nullptr)
             motion->field_120 = true;
         return;
     }
-    if (kind == 0 && to->field_90.size() == 0)
+    if (to->Kind() == 0 && to->field_90.size() == 0)
         Unk_5b8170_call(reinterpret_cast<const Unk_5b8170*>(move));
     to->field_120 = false;
     motion->field_88->field_118 = move;
