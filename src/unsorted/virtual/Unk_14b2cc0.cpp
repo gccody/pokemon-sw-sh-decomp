@@ -11,7 +11,7 @@ void Unk_14b8030(void* self);
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_685c60(u64, u32);
 void Unk_14a9520(void*, u32);
-void Unk_14ab040(u64, u64, u32);
+void Unk_14ab040(u64, const u64&, u32);
 void Unk_14ab080(u64, u64);
 void Unk_14ab0c0(u64, u64);
 void Unk_14ab200(u64, u64);
@@ -33,7 +33,7 @@ public:
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10(u64 value, bool arg2);
+    virtual void vf10(const u64& value, bool arg2);
     virtual void vf11(u64 key);
     virtual void vf12(u64 key);
     virtual void vf13(u64 key);
@@ -57,7 +57,7 @@ public:
 PKMN_OFFSET_ASSERT(Unk_24422d8, field_58, 0x58);
 
 // 0x71014b2cc0
-void Unk_24422d8::vf10(u64 value, bool arg2) {
+void Unk_24422d8::vf10(const u64& value, bool arg2) {
     Unk_14ab040(field_58, value, arg2);
 }
 

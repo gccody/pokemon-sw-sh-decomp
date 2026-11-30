@@ -101,7 +101,7 @@ bool Unk_59b060_check(const Unk_59b060* self);
 Unk_ed0960_Handle Unk_59b090_call(const Unk_59b090* self, u64 key);
 void Unk_59b0c0_call(const Unk_59b0c0* self, u64 handle, u64 value);
 Unk_ed0960_Handle Unk_59b100_call(const Unk_59b100* self, u64 key);
-void Unk_59b130_call(const Unk_59b130* self, u64 handle);
+void Unk_59b130_call(const Unk_59b130* self, u64 handle, f32);
 Unk_ed0960_Handle Unk_59b170_call(const Unk_59b170* self, u64 key);
 void Unk_59b1a0_call(const Unk_59b1a0* self, u64 handle, bool value);
 Unk_ed0960_Handle Unk_59b1f0_call(const Unk_59b1f0* self, u64 key);
@@ -121,17 +121,14 @@ void Unk_ed0960(Unk_59b060* object, u64 key, u32 value) {
     }
 }
 
-// NON_MATCHING: Unk_59b130_call's name has no float parameter, and the
-// original passes `value` on to it in s0.
 // 0x7100ed09c0
 void Unk_ed09c0(Unk_59b060* object, u64 key, f32 value) {
     if (object != nullptr && Unk_59b060_check(object)) {
         Unk_ed0960_Handle handle =
             Unk_59b100_call(reinterpret_cast<const Unk_59b100*>(object), key);
         if (handle.field_0) {
-            (void)value;
             Unk_59b130_call(reinterpret_cast<const Unk_59b130*>(object),
-                            reinterpret_cast<u64>(&handle));
+                            reinterpret_cast<u64>(&handle), value);
         }
     }
 }

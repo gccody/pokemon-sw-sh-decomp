@@ -4,9 +4,10 @@
 // 0x7100b3b0b0) and Unk_23d2970 (vtable 0x71023d2980) derive from: its
 // destructors, its type getter, and its slots 26-30 (what it does with a weak
 // reference and the Unk_239ca40 object its slot 21 gives a handle of); and
-// Unk_b45be0, which hands a locked Unk_23cf990 an object. tools/vtables.py
-// gave some of its own slots (10, 11, 14, 34-43) to Unk_23cf3c0, whose vtable
-// comes first: they keep those names (src/unsorted/virtual/Unk_b327a0.cpp).
+// Unk_b45be0, which hands a locked Unk_23cf990 an object, and its slots
+// 34-43 (in this TU's range: tools/vtables.py had given them to Unk_23cf3c0).
+// Slots 10, 11 and 14 are its too, but emitted in Unk_23cf3c0's TU (inline?):
+// they keep Unk_23cf3c0's names (src/unsorted/virtual/Unk_b327a0.cpp).
 // Slot 25 (0x7100b45810) calls slot 23 with a std::function of a lambda
 // that keeps its argument's address, whose call is 0x7100b46330 (vtable
 // 0x71023cf948; its other slots are the Unk_23cf948 placeholders in
@@ -147,15 +148,15 @@ public:
     virtual void vf32();
     virtual void vf33();
     virtual void vf34();
-    virtual void vf35();
+    virtual u32 vf35();
     virtual void vf36();
     virtual void vf37();
     virtual void vf38();
     virtual void vf39();
-    virtual void vf40();
+    virtual u32 vf40();
     virtual void vf41();
     virtual void vf42();
-    virtual void vf43();
+    virtual u32 vf43();
     virtual void* vf44();
     virtual void* vf45();
 
@@ -293,6 +294,42 @@ void Unk_23cf760::vf32() {}
 
 // 0x7100b45b10
 void Unk_23cf760::vf33() {}
+
+// 0x7100b45b20
+void Unk_23cf760::vf34() {}
+
+// 0x7100b45b30
+u32 Unk_23cf760::vf35() {
+    return 1;
+}
+
+// 0x7100b45b40
+void Unk_23cf760::vf36() {}
+
+// 0x7100b45b50
+void Unk_23cf760::vf37() {}
+
+// 0x7100b45b60
+void Unk_23cf760::vf38() {}
+
+// 0x7100b45b70
+void Unk_23cf760::vf39() {}
+
+// 0x7100b45b80
+u32 Unk_23cf760::vf40() {
+    return 0;
+}
+
+// 0x7100b45b90
+void Unk_23cf760::vf41() {}
+
+// 0x7100b45ba0
+void Unk_23cf760::vf42() {}
+
+// 0x7100b45bb0
+u32 Unk_23cf760::vf43() {
+    return 1;
+}
 
 // 0x7100b45bc0
 void* Unk_23cf760::vf44() {
