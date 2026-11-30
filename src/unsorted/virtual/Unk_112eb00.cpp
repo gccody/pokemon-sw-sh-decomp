@@ -99,6 +99,8 @@ u32 Unk_2419690::vf22() {
     return 1;
 }
 
+struct Unk_23c1b18_Context;
+
 class Unk_2419800 {
 public:
     virtual ~Unk_2419800();
@@ -115,7 +117,7 @@ public:
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
+    virtual void vf15(const Unk_23c1b18_Context&);
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
@@ -127,7 +129,7 @@ public:
 };
 
 // 0x7101130b50
-void Unk_2419800::vf15() {}
+void Unk_2419800::vf15(const Unk_23c1b18_Context&) {}
 
 class Unk_2419ad0 {
 public:
