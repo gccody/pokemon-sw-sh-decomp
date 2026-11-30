@@ -295,6 +295,12 @@ page gave, each with a check.py count on its own base:
   (an `s64` passed to the `u64` writer). Left: the bool writes' overs and adds (704 and
   672 bytes, the writer inlined; named). The writes' callers declare them under address
   comments; the generator doesn't count a comment above a declaration as hand-written.
+  The reads (`speedup/r5-store-reads`, +16): 8 reads of one value (508/516 bytes, the
+  store's `Unk_1346030` for one value) and their readers (a type byte, then the value
+  if it's the type), `Unk_1345aa0_Value<T>` (`Unk_137af00.h`'s `Unk_2432ba8_Value`).
+  The reader declares the value's local before the type's (the stack slots). Left: the
+  type-16 read `0x710135fa10` and its reader `0x710135fc10` (other code: with `f32`
+  the reader matches but for an x8/x9 swap).
 - Steps made and added to their manager (`tools/spawngen.py`, `src/unsorted/spawns`, +37):
   shape `080af53fb2d0` (41x276, listed as a lookup through a global manager) is
   `Unk_8e1ef0<T>(Unk_8e1ef0_Manager*)` (src/unsorted/Unk_8e1ef0.h; hand-written instance

@@ -234,3 +234,46 @@ def test_declared_only():
         "bool Unk_1358150(void) { return true; }",
     ])
     assert G.declared_only(text) == {0x1345AA0}
+
+
+def test_read_read(consts):
+    im = Image()
+    # A read of a u16 (type 9) and one of a u64 (type 15, the longer read).
+    for f, r, t, width, size in ((0x100, 0x400, 9, 2, 508), (0x1000, 0x1400, 15, 8, 516)):
+        im.put(f, size, [call(LOCK), call(LOCK), call(UNLOCK), call(r), call(UNLOCK), call(GEN)])
+        im.put(r, 324 if width < 8 else 320, [orr_wzr(1, 0), cmp_w8(t), movz(1, width)])
+    # Its reader calls something: not one. Another function of the size: None.
+    im.put(0x2000, 508, [call(LOCK), call(LOCK), call(UNLOCK), call(0x2400), call(UNLOCK), call(GEN)])
+    im.put(0x2400, 324, [call(LOCK)])
+    im.put(0x3000, 508, [call(LOCK)])
+    # A u16 read the size of a u64's.
+    im.put(0x4000, 516, [call(LOCK), call(LOCK), call(UNLOCK), call(0x400), call(UNLOCK), call(GEN)])
+    x = im.exe()
+    r = G.read_read(x, 0x100)
+    assert (r.reader, r.type, r.width) == (0x400, 9, 2)
+    r = G.read_read(x, 0x1000)
+    assert (r.reader, r.type, r.width) == (0x1400, 15, 8)
+    assert "isn't one" in G.read_read(x, 0x2000)
+    assert G.read_read(x, 0x3000) is None
+    assert "width" in G.read_read(x, 0x4000)
+
+
+def test_reads_typed_and_rendered():
+    w = inst(0x100, 0x900, value_width=2, type_=9, copy=False)
+    insts = [w]
+    G.assign_types(insts, {0x100: G.write_name(0x100, "u16")})
+    reads = [G.Read(0x200, 0x300, 9, 2), G.Read(0x400, 0x500, 12, 1)]
+    G.type_reads(reads, insts)
+    assert [r.value for r in reads] == ["u16", "u8"]
+    rows = {f: row(f) for f in (0x200, 0x300, 0x400, 0x500)}
+    plan, _ = G.select([], rows, hand=set(), everything=True, reads=reads)
+    assert plan.write == {0x200, 0x300, 0x400, 0x500}
+    assert plan.names()[0x200] == "_Z7Unk_200P17Unk_13471e0_StoreRKj"
+    assert plan.names()[0x300] == "_Z7Unk_300P11Unk_2431910"
+    out = G.files(plan)
+    one = out["Unk_200.cpp"]
+    assert "Unk_1345aa0_Value<u16> Unk_200(Unk_13471e0_Store* self, const u32& key) {" in one
+    assert "Unk_1345aa0_Value<u16> Unk_300(Unk_2431910* self) {" in one
+    assert "static const u8 kType = 9;" in one
+    # The value's local comes before the type's (the original's stack slots).
+    assert one.index("    u16 value;") < one.index("    u8 type;")

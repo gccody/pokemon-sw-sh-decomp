@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The block store's writes of one fixed-size value: Unk_1345aa0's instances.
+"""The block store's writes and reads of one fixed-size value: Unk_1345aa0's instances.
 
     python tools/scalargen.py census                      # the instances, and what isn't written
     python tools/scalargen.py write --names n.csv         # src/unsorted/scalars, and the names to give
@@ -33,6 +33,15 @@ instances that pass their value straight to it. An instance that copies its
 value first has the other signedness of the writer's type (the copy is the
 temporary a reference to another type needs). Placeholder names (free
 functions `Unk_<address>`): rename them once the classes are known.
+
+The reads (the store's Unk_1346030 for one value, 508 bytes; 516 for 8
+bytes) are found by their calls: the lock, the find and a reader's read of
+the type byte and the value (324 or 320 bytes: `cmp w8, #<type>`, then
+`mov w1, #<width>`), which returns `Unk_1345aa0_Value<T>` (whether it read
+it, and the value). T is the type of the writes' writer of that type byte,
+else the width's unsigned type. Each read and its reader are one file
+(`Unk_<read>.cpp`). The reader of type 16 is other code (it keeps the value
+only when it read it; with an f32 it matches but for two registers): left.
 
 One file per type (`Unk_<test>.cpp`: the test and the writer) and one per
 instance (`Unk_<write>.cpp`: the write, the over and the add), so that the
@@ -68,6 +77,8 @@ CHECK_SIZE = 328
 OVER_SIZES = {556: False, 564: True}   # size -> the value is copied first
 ADD_SIZES = {508: False, 516: True}
 WRITER_SIZES = (352, 356)
+READ_SIZES = (508, 516)                # the read of a value of up to 4 bytes, of 8
+READER_SIZES = (320, 324)
 
 # C++ type -> (mangling, width, signed)
 TYPES = {
@@ -111,6 +122,14 @@ def check_name(addr: int) -> str:
 
 def writer_name(addr: int, t: str) -> str:
     return f"_Z{_len(fn(addr))}P11Unk_24319f0RK{TYPES[t][0]}"
+
+
+def read_name(addr: int) -> str:
+    return f"_Z{_len(fn(addr))}P17Unk_13471e0_StoreRKj"
+
+
+def reader_name(addr: int) -> str:
+    return f"_Z{_len(fn(addr))}P11Unk_2431910"
 
 
 WRITE_RE = re.compile(r"_Z\d+Unk_[0-9a-f]+P17Unk_13471e0_StoreRKj(?:S2_|RK(\w))")
@@ -222,6 +241,54 @@ def read_instance(x: Exe, w: int) -> Instance | str:
     return Instance(w, check, over, add, writer, t, size - 1, copy)
 
 
+@dataclass
+class Read:
+    read: int                           # relative to BASE
+    reader: int
+    type: int
+    width: int
+    value: str = ""
+
+
+def first_cmp(code: bytes) -> int | None:
+    """The immediate of the first `cmp w<n>, #imm`."""
+    for w in words(code):
+        if (w & 0xFFC0001F) == 0x7100001F:
+            return (w >> 10) & 0xFFF
+    return None
+
+
+def movs(code: bytes, reg: int) -> list[int]:
+    """The immediates of every `mov w<reg>, #imm` (MOVZ or ORR with wzr)."""
+    from blockgen import bitmask_imm
+
+    out = []
+    for w in words(code):
+        if (w & 0xFFE0001F) == (0x52800000 | reg):
+            out.append((w >> 5) & 0xFFFF)
+        elif (w & 0xFF8003FF) == (0x320003E0 | reg):
+            out.append(bitmask_imm((w >> 22) & 1, (w >> 16) & 0x3F, (w >> 10) & 0x3F, 32))
+    return out
+
+
+def read_read(x: Exe, f: int) -> Read | str | None:
+    """A read of a value (the store's Unk_1346030 for one value) from its
+    calls, why it isn't one when its reader isn't, or None for another function."""
+    c = calls(x.code(f), f)
+    if len(c) != 6 or c[:3] != [LOCK, LOCK, UNLOCK] or c[4:] != [UNLOCK, GENERATOR]:
+        return None
+    r = c[3]
+    if x.sizes.get(r) not in READER_SIZES or calls(x.code(r), r):
+        return f"its reader 0x{r + BASE:x} isn't one (the type-16 one isn't: hand work)"
+    t = first_cmp(x.code(r))
+    sizes = movs(x.code(r), 1)
+    if t is None or not 8 <= t < 18 or len(sizes) != 2 or sizes[0] != 1 or sizes[1] not in UNSIGNED:
+        return f"its reader 0x{r + BASE:x} reads no known type"
+    if (x.sizes[f] == READ_SIZES[1]) != (sizes[1] == 8):
+        return f"its size doesn't fit its reader's width {sizes[1]}"
+    return Read(f, r, t, sizes[1])
+
+
 def assign_types(insts: list[Instance], names: dict[int, str]) -> list[tuple[int, str]]:
     """The C++ types of the values and the writers' (see the docstring);
     what can't be typed is dropped from `insts` and returned."""
@@ -260,6 +327,7 @@ def assign_types(insts: list[Instance], names: dict[int, str]) -> list[tuple[int
 @dataclass
 class Plan:
     instances: list[Instance]
+    reads: list[Read] = field(default_factory=list)
     write: set[int] = field(default_factory=set)  # the functions to define
     name: set[int] = field(default_factory=set)   # callees only named (a bool's over and add)
 
@@ -272,6 +340,9 @@ class Plan:
             out[i.add] = add_name(i.add, i.value)
             if i.writer is not None:
                 out[i.writer] = writer_name(i.writer, i.writer_value)
+        for r in self.reads:
+            out[r.read] = read_name(r.read)
+            out[r.reader] = reader_name(r.reader)
         return out
 
     def callees_only(self) -> set[int]:
@@ -279,8 +350,8 @@ class Plan:
 
 
 def select(insts: list[Instance], rows: dict, hand: set[int], everything: bool = False,
-           only: set[int] | None = None) -> tuple[Plan, list[tuple[int, str]]]:
-    plan = Plan(insts)
+           only: set[int] | None = None, reads: list[Read] | None = None) -> tuple[Plan, list[tuple[int, str]]]:
+    plan = Plan(insts, list(reads or []))
     skipped = []
     callees = plan.callees_only()
     for f, n in plan.names().items():
@@ -451,8 +522,59 @@ def render_instance(i: Instance, write: set[int]) -> str | None:
     return "\n".join(out).rstrip("\n") + "\n"
 
 
+def render_read(r: Read, write: set[int], reader_here: bool) -> str | None:
+    """A read and (unless another read's file has it) its reader, or None if neither is written."""
+    reader = reader_here and r.reader in write
+    if r.read not in write and not reader:
+        return None
+    v = f"Unk_1345aa0_Value<{r.value}>"
+    out = _head(f"A read of a type-{r.type} value, {_an(r.value)}", r, reader)
+    out += [f"{v} {fn(r.reader)}(Unk_2431910* self);", ""]
+    if r.read in write:
+        out += [
+            f"// {_a(r.read)}: reads the value, if its block is there.",
+            f"{v} {fn(r.read)}(Unk_13471e0_Store* self, const u32& key) {{",
+            "    nn::os::LockMutex(&self->field_78);",
+            "    if (self->field_58 != nullptr)",
+            "        self->field_58->vf5(&key);",
+            f"    {v} result;",
+            "    result.field_0 = false;",
+            "    if (Unk_13471e0_Entry* entry = self->Unk_Find(key)) {",
+            "        Unk_2431910 reader = Unk_13471e0_Store::Unk_Reader(entry);",
+            f"        result = {fn(r.reader)}(&reader);",
+            "    }",
+            "    nn::os::UnlockMutex(&self->field_78);",
+            "    return result;",
+            "}",
+            "",
+        ]
+    if reader:
+        out += [
+            f"// {_a(r.reader)}: reads the type byte and, if it's the type, the value.",
+            f"{v} {fn(r.reader)}(Unk_2431910* self) {{",
+            f"    {v} result;",
+            "    result.field_0 = false;",
+            f"    {r.value} value;",
+            "    u8 type;",
+            "    if (Unk_1345aa0_Read(self, &type, sizeof(type)) && type == kType) {",
+            "        result.field_0 = Unk_1345aa0_Read(self, &value, sizeof(value));",
+            "        result.field_value = value;",
+            "    }",
+            "    return result;",
+            "}",
+            "",
+        ]
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
 def files(plan: Plan) -> dict[str, str]:
     out = {}
+    readers: set[int] = set()
+    for r in plan.reads:
+        text = render_read(r, plan.write, r.reader not in readers)
+        readers.add(r.reader)
+        if text is not None:
+            out[f"Unk_{r.read:x}.cpp"] = text
     for i in plan.instances:
         if f"Unk_{i.check:x}.cpp" not in out:
             text = render_type(i, plan.write)
@@ -516,15 +638,31 @@ def load():
         got = read_instance(x, w)
         (skipped.append((w, got)) if isinstance(got, str) else insts.append(got))
     skipped += assign_types(insts, {a: r.name for a, r in rows.items()})
-    return insts, skipped, rows
+    reads = []
+    for f in sorted(a for a, s in x.sizes.items() if s in READ_SIZES):
+        got = read_read(x, f)
+        if isinstance(got, Read):
+            reads.append(got)
+        elif got is not None:
+            skipped.append((f, got))
+    type_reads(reads, insts)
+    return insts, reads, skipped, rows
+
+
+def type_reads(reads: list[Read], insts: list[Instance]) -> None:
+    """A read's value has the type of its type byte's writer, else the width's unsigned type."""
+    by_type = {i.type: i.writer_value for i in insts if i.writer is not None}
+    for r in reads:
+        t = by_type.get(r.type, UNSIGNED[r.width])
+        r.value = t if TYPES[t][1] == r.width else UNSIGNED[r.width]
 
 
 def cmd_write(args) -> None:
     from common import clang_format
 
-    insts, _, rows = load()
+    insts, reads, _, rows = load()
     only = {int(a, 16) - BASE for a in args.only.read_text(encoding="utf-8").split()} if args.only else None
-    plan, _ = select(insts, rows, hand_written(), args.all, only)
+    plan, _ = select(insts, rows, hand_written(), args.all, only, reads)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for p in OUT_DIR.glob("*.cpp"):
         p.unlink()
@@ -549,14 +687,16 @@ def cmd_write(args) -> None:
 
 
 def cmd_census(args) -> None:
-    insts, skipped, rows = load()
-    plan, why = select(insts, rows, hand_written(), everything=True)
-    print(f"{len(insts)} instances, {len({i.check for i in insts})} types; "
+    insts, reads, skipped, rows = load()
+    plan, why = select(insts, rows, hand_written(), everything=True, reads=reads)
+    print(f"{len(insts)} instances, {len({i.check for i in insts})} types, {len(reads)} reads; "
           f"writable: {len(plan.write)} functions")
     for i in insts:
         print(f"  {_a(i.write)} type {i.type:2} {i.value:4} -> {i.writer_value or '(inlined)':4}"
               f"{' copy' if i.copy else ''}  test {_a(i.check)} over {_a(i.over)} add {_a(i.add)}"
               + (f" writer {_a(i.writer)}" if i.writer is not None else ""))
+    for r in reads:
+        print(f"  {_a(r.read)} type {r.type:2} {r.value:4} read, reader {_a(r.reader)}")
     for a, reason in skipped + why:
         print(f"  not written: {_a(a)} {reason}")
 
