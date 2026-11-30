@@ -957,6 +957,9 @@ def load(game: str = "sword") -> Types:
     # The destructors and thunks tools/stepgen.py writes (src/unsorted/steps): its, as a hand-written file's.
     import stepgen
     t.hand |= stepgen.written_addresses()
+    # gflnet3's framework object's instances (tools/framegen.py), its too.
+    import framegen
+    t.hand |= framegen.written_addresses()
     return t
 
 

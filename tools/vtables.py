@@ -3168,6 +3168,9 @@ def cmd_write(m: Model, args) -> None:
     # The steps and objects tools/stepgen.py writes (src/unsorted/steps) are its.
     import stepgen
     typed |= stepgen.written_addresses()
+    # So are gflnet3's framework object's instances (tools/framegen.py).
+    import framegen
+    typed |= framegen.written_addresses()
 
     def kept(f: int) -> bool:
         return written(f) and f not in handwritten and f not in typed \
