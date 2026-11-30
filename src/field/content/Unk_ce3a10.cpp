@@ -55,14 +55,17 @@ struct Unk_ce3aa0_Owner {
 };
 PKMN_OFFSET_ASSERT(Unk_ce3aa0_Owner, field_80, 0x80);
 
-// The type getter of the object vf69 looks for (0x71005cbcf0, not decompiled):
-// it doesn't read its argument.
-const Unk_239a418_Type* Unk_5cbcf0(void* self);
+// The class whose type getter (0x71005cbcf0, src/gflib3/Unk_5cb760.cpp) vf69's
+// object has: an out-of-line copy of the inline getter.
+class Unk_23991b0 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+};
 
 // The object vf69 looks for, as it uses it.
 class Unk_ce3aa0_Object : public Unk_239a418 {
 public:
-    static const Unk_239a418_Type* Unk_GetType() { return Unk_5cbcf0(nullptr); }
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_23991b0::Unk_GetType(); }
 
     u8 _60[0x100];
     void* field_160;
@@ -94,7 +97,7 @@ Unk_ce3a10_Object::Unk_ce3a10_Object(Unk_239a418_Allocator* allocator,
     field_378 |= 2;
 }
 
-// NON_MATCHING: the original calls Unk_5cbcf0 with nothing set up (it's a type
+// NON_MATCHING: the original calls Unk_23991b0::Unk_GetType (a type
 // getter: its name's void* parameter isn't read), and it tests the handle's
 // object for null nowhere, where Unk_DynamicCast does first.
 // 0x7100ce3aa0: whether the object field_350's handle holds (while it's
