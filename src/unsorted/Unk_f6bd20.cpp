@@ -8,7 +8,7 @@ void Unk_f6bd20(Unk_27e15e0*, Unk_27e15e0_Layout* layout) {
     Unk_27e15e0_MoveName(layout->field_0,
                          Unk_c46830("bin/appli/mystery/bin/mystery_top_00_lyt.bin"));
     // A second name after the first.
-    Unk_27e15e0_MoveName(reinterpret_cast<Unk_23f4660_Name&>(layout->_30),
+    Unk_27e15e0_MoveName(layout->field_30,
                          Unk_c46830("bin/appli/mystery/bin/uikit_mystery_top_00.bin"));
     layout->field_60 = false;
 }

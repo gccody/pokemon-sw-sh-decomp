@@ -95,12 +95,13 @@ public:
     void Unk_f67a60();
 };
 
-// What slot 15 fills in: the layout's file name (and a flag it clears).
+// What slot 15 fills in: the layout's file names (and a flag it clears).
 struct Unk_27e15e0_Layout {
     Unk_23f4660_Name field_0;
-    u8 _30[0x30];
+    Unk_23f4660_Name field_30;
     bool field_60;
 };
+PKMN_OFFSET_ASSERT(Unk_27e15e0_Layout, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_27e15e0_Layout, field_60, 0x60);
 
 // Shows or hides a view (and its children).
