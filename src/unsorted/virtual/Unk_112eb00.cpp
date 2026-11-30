@@ -6,7 +6,6 @@
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_113d0f0(void* self);
-void Unk_113d1e0(void* self);
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_68ef10(u64, u32, u32);
@@ -227,45 +226,3 @@ void Unk_2419d58::vf0() {
     Unk_113d0f0(this);
 }
 
-class Unk_2419fb8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-// 0x710113d550
-void Unk_2419fb8::vf6() {
-    Unk_113d1e0(this);
-}
-
-class Unk_241a000 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x710113d660
-void Unk_241a000::vf5() {
-    Unk_113d1e0(this);
-}
-
-class Unk_241a040 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x710113d670
-void Unk_241a040::vf0() {
-    Unk_113d1e0(this);
-}
