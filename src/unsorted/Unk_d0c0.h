@@ -23,6 +23,8 @@
 // Unk_5cfaf0_Name's), the characters and their count.
 class Unk_2399470 : public Unk_239a4c0 {
 public:
+    Unk_2399470() : field_58(0xcbf29ce484222645), field_60(""), field_68(0) {}
+
     void vf2() override;
 
     u64 field_58;
