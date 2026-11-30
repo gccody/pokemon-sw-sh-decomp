@@ -6,6 +6,9 @@
 // 6 classes derive from it without a destructor of their own: their D2 is
 // this one, their D0s and thunks tail-call it (the family's operator delete
 // is empty). Their constructors allocate 0x700 bytes with alignment 0x10.
+// Its destructor is inline (vf_type is its key function): those D0s and
+// thunks still tail-call it, and Unk_23ca420's D2 (0x7100ae3d20, btl_spot)
+// has all of it inlined.
 // Placeholder names: rename once the classes are known.
 #include <memory>
 
@@ -92,7 +95,7 @@ public:
         return &type;
     }
 
-    ~Unk_23f6328() override;
+    ~Unk_23f6328() override {}
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
     u32 vf9() override;
