@@ -157,6 +157,9 @@ struct Unk_b1ce20_Entry {
 };
 
 struct Unk_b1ce20_arg1 {
+    const Unk_b1ce20_Entry* begin() const { return field_0; }
+    const Unk_b1ce20_Entry* end() const { return field_8; }
+
     const Unk_b1ce20_Entry* field_0;
     const Unk_b1ce20_Entry* field_8;
 };
@@ -175,8 +178,10 @@ PKMN_OFFSET_ASSERT(Unk_b1ce20, field_10, 0x10);
 void Unk_b1ce20_call(const Unk_b1ce20* self, const Unk_b1ce20_arg1* entries) {
     Unk_23ce160* target = self->field_0;
     if (self->field_10 != nullptr && self->field_10->field_54.load() != 0) {
-        for (const Unk_b1ce20_Entry* entry = entries->field_0; entry != entries->field_8; ++entry)
-            target->field_a8.push_back(Unk_b077d0(entry));
+        for (const Unk_b1ce20_Entry& entry : *entries) {
+            Unk_b077d0_Result result = Unk_b077d0(&entry);
+            target->field_a8.push_back(result);
+        }
         target->field_a0 = self->field_8;
         target->field_9c = true;
     }
