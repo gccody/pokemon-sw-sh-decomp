@@ -5,7 +5,6 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_cdc0d0(void* self);
 void Unk_d54e90(void* self);
 
 // Globals other TUs define, named after their addresses.
@@ -73,11 +72,6 @@ public:
     virtual bool vf46();
 };
 
-// 0x7100d55ba0
-void Unk_23ebb88::vf6() {
-    Unk_cdc0d0(this);
-}
-
 // 0x7100d54e80
 void Unk_23ebb88::vf8() {
     Unk_d54e90(this);
@@ -127,31 +121,4 @@ void Unk_23ebb88::vf45() {
 // 0x7100d55c70
 bool Unk_23ebb88::vf46() {
     return Unk_27dcddc > 4;
-}
-
-class Unk_23ebd10 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100d55e10
-void Unk_23ebd10::vf5() {
-    Unk_cdc0d0(this);
-}
-
-class Unk_23ebd50 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100d55e20
-void Unk_23ebd50::vf0() {
-    Unk_cdc0d0(this);
 }

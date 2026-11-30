@@ -4,13 +4,13 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-// Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_d0f0c0(void* self);
+// Globals other TUs define, named after their addresses.
+extern u32 Unk_27dcbd8;
+extern u32 Unk_27dcbdc;
 
-class Unk_23e7b38 {
+class Unk_23ead78 {
 public:
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_23ead78();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -52,43 +52,45 @@ public:
     virtual void vf40();
     virtual void vf41();
     virtual void vf42();
-    virtual void vf43();
+    virtual bool vf43();
     virtual void vf44();
     virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
+    virtual bool vf46();
 };
 
-// 0x7100d0ee50
-void Unk_23e7b38::vf6() {
-    Unk_d0f0c0(this);
+// 0x7100d50f10
+void Unk_23ead78::vf40() {
+    Unk_27dcbd8 = Unk_27dcbd8 + 1;
 }
 
-class Unk_23e7cd8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100d0ef80
-void Unk_23e7cd8::vf5() {
-    Unk_d0f0c0(this);
+// 0x7100d50f30
+void Unk_23ead78::vf41() {
+    if (Unk_27dcbd8 != 0) {
+        Unk_27dcbd8 = Unk_27dcbd8 - 1;
+    }
 }
 
-class Unk_23e7d18 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
+// 0x7100d50f50
+void Unk_23ead78::vf42() {
+    Unk_27dcbd8 = 0;
+}
 
-// 0x7100d0ef90
-void Unk_23e7d18::vf0() {
-    Unk_d0f0c0(this);
+// 0x7100d50f60
+bool Unk_23ead78::vf43() {
+    return Unk_27dcbd8 > 9;
+}
+
+// 0x7100d50f80
+void Unk_23ead78::vf44() {
+    Unk_27dcbdc = Unk_27dcbdc + 1;
+}
+
+// 0x7100d50fa0
+void Unk_23ead78::vf45() {
+    Unk_27dcbdc = 0;
+}
+
+// 0x7100d50fb0
+bool Unk_23ead78::vf46() {
+    return Unk_27dcbdc > 9;
 }

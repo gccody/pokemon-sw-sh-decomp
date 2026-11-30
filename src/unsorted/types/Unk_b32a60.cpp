@@ -11,6 +11,11 @@ struct Unk_2399bf0 {
     static const Unk_239a418_Type* Unk_GetType();
 };
 
+// The type 0x71027d8518: its getter is out of line.
+struct Unk_23cf760 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
 // The type 0x71027d6250.
 struct Unk_2399d08 {
     static const Unk_239a418_Type* Unk_GetType() {
@@ -49,10 +54,18 @@ public:
     const Unk_239a418_Type* vf_type() override;
 };
 
-// The type 0x71027d8528.
-struct Unk_27d8528 {
+// The type 0x71027d8538.
+struct Unk_27d8538 {
     static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
+        static Unk_239a418_Type type(Unk_23cf760::Unk_GetType());
+        return &type;
+    }
+};
+
+// The type 0x71027d8578.
+struct Unk_23cf3c0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27d8538::Unk_GetType());
         return &type;
     }
 };
@@ -109,3 +122,6 @@ template bool Unk_61a530<Unk_2399e38>(Unk_239a498* object);
 
 // 0x7100b449e0
 template bool Unk_61a530<Unk_23f8090>(Unk_239a498* object);
+
+// 0x7100b490f0
+template bool Unk_61a530<Unk_23cf3c0>(Unk_239a498* object);

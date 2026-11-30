@@ -6,7 +6,6 @@
 #include "unsorted/Unk_23f43c8.h"
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_f019e0(void* self);
 void Unk_f0e420();
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
@@ -51,48 +50,6 @@ void Unk_23f9c00::vf21() {}
 
 // 0x7100f00620
 void Unk_23f9c00::vf22() {}
-
-class Unk_23f9b50 {
-public:
-    virtual ~Unk_23f9b50();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-// 0x7100f01860
-void Unk_23f9b50::vf6() {
-    Unk_f019e0(this);
-}
-
-class Unk_23f9b98 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100f01890
-void Unk_23f9b98::vf5() {
-    Unk_f019e0(this);
-}
-
-class Unk_23f9bd8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100f018a0
-void Unk_23f9bd8::vf0() {
-    Unk_f019e0(this);
-}
 
 class Unk_23fa1a0 : public Unk_23f43c8 {
 public:

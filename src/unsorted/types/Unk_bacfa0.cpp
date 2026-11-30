@@ -16,11 +16,6 @@ struct Unk_23d3130 {
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-// The type 0x71027ce9f8: its getter is out of line.
-struct Unk_27ce9f8 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-
 // vtable 0x71023d3250: vf_type and its thunks 0x7100bad1f0 (+0x48), 0x7100bad260 (+0x50).
 // Its base and its other functions aren't written here.
 class Unk_23d3240 : public Unk_239a418 {

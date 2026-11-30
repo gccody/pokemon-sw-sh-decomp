@@ -5,7 +5,6 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_ae43b0(void* self);
 void Unk_15b6e10(void* self);
 
 class Unk_23c98b0 {
@@ -209,60 +208,6 @@ void Unk_23ca160::vf4() {}
 // 0x7100adcba0
 void Unk_23ca160::vf5() {
     ::operator delete(this);
-}
-
-class Unk_23ca420 {
-public:
-    virtual ~Unk_23ca420();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-};
-
-// 0x7100ae4150
-void Unk_23ca420::vf6() {
-    Unk_ae43b0(this);
-}
-
-class Unk_23ca4c8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100ae4180
-void Unk_23ca4c8::vf5() {
-    Unk_ae43b0(this);
-}
-
-class Unk_23ca508 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100ae4190
-void Unk_23ca508::vf0() {
-    Unk_ae43b0(this);
 }
 
 struct Unk_23ca530_8 {
