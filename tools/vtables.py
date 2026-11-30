@@ -2473,10 +2473,74 @@ CTOR_PARAMS = {
 }
 
 
-def ctor_name(cls: str, root: str | None = None) -> str:
+def ctor_name(cls: str, root: str | None = None, params: tuple[str, ...] = ()) -> str:
     """The base-object constructor (C2; the complete one, C1, is its alias),
-    with the parameter of `root`'s constructor if it has one (CTOR_PARAMS)."""
+    with the parameter of `root`'s constructor if it has one (CTOR_PARAMS),
+    or the parameters it passes on to its base's (`params`, leafgen's
+    spellings: ctor_params)."""
+    if params:
+        import leafgen
+
+        return f"_ZN{len(cls)}{cls}C2E{leafgen.encode_params(list(params), [cls], refs=True)}"
     return f"_ZN{len(cls)}{cls}C2E{CTOR_PARAMS[root].mangled if root in CTOR_PARAMS else 'v'}"
+
+
+def ctor_params(name: str, cls: str) -> tuple[str, ...] | None:
+    """The parameter types (leafgen's spellings) of `name` if it's a name of
+    cls's base-object constructor (`_ZN<n><cls>C2E<params>`) retype.py can
+    read, else None."""
+    import retype
+
+    if not name.startswith(f"_ZN{len(cls)}{cls}C2E"):
+        return None
+    try:
+        sig = retype.parse_name(name)
+    except retype.RetypeError:
+        return None
+    return tuple(sig.params) if sig.xtor == "C2" and sig.scope == [cls] else None
+
+
+# The argument registers a constructor can pass on (x1..x7: x0 is `this`).
+FORWARD_REGS = 7
+
+
+def forwards_args(m: Model, f: int, n: int) -> bool:
+    """Whether the constructor at f passes its first n parameters on to the
+    base constructor it calls first unchanged: x1..x<n> aren't written before
+    its first `bl` (CTOR_PATTERN's and ctor_fields' shapes never do: the
+    parameters come from the base constructor's name, the registers from the
+    instructions)."""
+    import leafgen as L
+
+    if n > FORWARD_REGS:
+        return False
+    size = m.sizes.get(f, 0)
+    try:
+        insns = L.disassemble(m.img[f:f + size], f + BASE)
+    except L.LiftError:
+        return False
+    regs = {f"{w}{i}" for i in range(1, n + 1) for w in "xw"}
+    for mn, ops in insns:
+        if mn == "bl":
+            return True
+        if mn not in ("str", "stp", "stur") and ops and ops[0] in regs:
+            return False   # a write of x1..xn (a load, a mov, arithmetic)
+        if mn == "ldp" and len(ops) > 1 and ops[1] in regs:
+            return False
+    return False
+
+
+def ctor_arg_names(types: tuple[str, ...] | list[str]) -> list[str]:
+    """The names a generated constructor gives its parameters: `allocator` for
+    gflib3's allocator (the first one), `arg<i>` for the others."""
+    import retype
+
+    return retype.ctor_arg_names(list(types))
+
+
+def ctor_param_list(types: tuple[str, ...]) -> str:
+    """`Unk_239a418_Allocator* allocator, u64 arg1`: types with ctor_arg_names'."""
+    return ", ".join(f"{t} {n}" for t, n in zip(types, ctor_arg_names(types)))
 
 
 def is_ctor_name(name: str, cls: str) -> bool:
@@ -2518,6 +2582,7 @@ class Ctor:
     cls: str
     base: str | None
     fields: tuple = ()  # ((offset, type), ...): the fields it zeroes, after the base
+    params: tuple = ()  # the parameter types it passes on to the base's constructor (ctor_params)
 
 
 ZERO_STORES = {("str", "xzr"): ("u64",), ("str", "wzr"): ("u32",), ("strh", "wzr"): ("u16",),
@@ -2566,7 +2631,15 @@ def find_ctors(m: Model, rows: dict, taken: set[str]) -> list[Ctor]:
     the function a referrer of one vtable group only (its class's) and the base
     constructor of another; neither group with a secondary vtable, a
     hand-written base, or a class defined elsewhere (`taken`). Both are
-    unnamed and U, or named as constructors already (by an earlier run)."""
+    unnamed and U, or named as constructors already (by an earlier run). A
+    base defined elsewhere is fine for a constructor an earlier run named
+    (it was written before the base was).
+
+    A base constructor named with parameters (by retype.py --arity, or a
+    hand-written one) gets them from each constructor below it, which takes
+    the same ones and passes them on (`params`): the instructions leave their
+    registers alone up to the call (forwards_args). One whose name says
+    otherwise, or that doesn't, is left out."""
 
     by = {v.addr: v for v in m.vtables}
     refs: dict[int, set[int]] = defaultdict(set)
@@ -2600,12 +2673,14 @@ def find_ctors(m: Model, rows: dict, taken: set[str]) -> list[Ctor]:
             continue
         (d,), (b,) = refs[f], refs[t]
         cls, base = class_name(by[d]), class_name(by[b])
-        if d == b or {d, b} & (secondary | HANDWRITTEN) or {cls, base} & taken:
+        if d == b or {d, b} & (secondary | HANDWRITTEN) or cls in taken:
             continue
         # unnamed and undecompiled, or named so by an earlier run
-        if not (is_ctor_name(r.name, cls) or not r.name and r.status == "U"):
+        if not (ctor_params(r.name, cls) is not None or not r.name and r.status == "U"):
             continue
-        if not (is_ctor_name(rt.name, base) or not rt.name and rt.status == "U"):
+        if base in taken and ctor_params(r.name, cls) is None:
+            continue
+        if not (ctor_params(rt.name, base) is not None or not rt.name and rt.status == "U"):
             continue
         out.append(Ctor(f, t, cls, base, fields))
     # A class with more than one constructor (a copy constructor too, say) can't
@@ -2617,7 +2692,45 @@ def find_ctors(m: Model, rows: dict, taken: set[str]) -> list[Ctor]:
         if c.base is not None:
             called[c.base].add(c.base_ctor)
     two = {b for b, ts in called.items() if len(ts) > 1}
-    return [c for c in out if n[c.cls] == 1 and c.base not in two and called.get(c.cls, {c.addr}) == {c.addr}]
+    out = [c for c in out if n[c.cls] == 1 and c.base not in two and called.get(c.cls, {c.addr}) == {c.addr}]
+    return _ctor_params(m, rows, out)
+
+
+def _ctor_params(m: Model, rows: dict, ctors: list[Ctor]) -> list[Ctor]:
+    """ctors with the parameters each passes on (Ctor.params): its base
+    constructor's, from the base's own Ctor here, else from its name. A
+    constructor whose own name has other parameters, or whose code doesn't
+    leave their registers alone, is left out, and so is every one below it.
+    The families of CTOR_PARAMS keep theirs (render_ctor_file)."""
+    import dataclasses
+
+    of = {c.cls: c for c in ctors}
+    base_of = {c.cls: c.base for c in ctors if c.base is not None}
+    memo: dict[str, tuple | None] = {}
+
+    def params(c: Ctor, depth: int = 0) -> tuple | None:
+        if c.cls in memo:
+            return memo[c.cls]
+        memo[c.cls] = None   # (a cycle)
+        if c.base is None or ctor_root(c.cls, base_of) in CTOR_PARAMS or depth > 32:
+            got: tuple | None = ()
+        elif c.base in of:
+            got = params(of[c.base], depth + 1)
+        else:
+            got = ctor_params(rows[c.base_ctor].name, c.base) if rows[c.base_ctor].name else ()
+        if got is not None and c.base is not None and ctor_root(c.cls, base_of) not in CTOR_PARAMS:
+            own = ctor_params(rows[c.addr].name, c.cls) if rows[c.addr].name else None
+            if own is not None and own != got or got and not forwards_args(m, c.addr, len(got)):
+                got = None
+        memo[c.cls] = got
+        return got
+
+    out = []
+    for c in ctors:
+        p = params(c)
+        if p is not None:
+            out.append(dataclasses.replace(c, params=p) if p else c)
+    return out
 
 
 def branch_target_at(m: Model, at: int) -> int | None:
@@ -2754,16 +2867,19 @@ def ctor_layout(base_of: dict[str, str], fields_of: dict[str, tuple]) -> dict[st
 
 
 def ctor_classes(need: list[str], base_of: dict[str, str], fields_of: dict[str, tuple],
-                 implicit: set[str], inline: set[str]) -> list[str]:
+                 implicit: set[str], inline: set[str], params_of: dict[str, tuple] | None = None) -> list[str]:
     """The definitions of the classes in `need`, in that order (bases first):
-    each the same way wherever it's written."""
+    each the same way wherever it's written. `params_of`: the parameters of
+    the constructors that take some (Ctor.params)."""
     from leafgen import WIDTH
 
     out: list[str] = []
     layout = ctor_layout(base_of, fields_of)
+    params_of = params_of or {}
     for c in need:
         root = ctor_root(c, base_of)
-        decl = f"    {c}({CTOR_PARAMS[root].param} arg);" if root in CTOR_PARAMS else f"    {c}();"
+        decl = f"    {c}({CTOR_PARAMS[root].param} arg);" if root in CTOR_PARAMS else \
+            f"    {c}({ctor_param_list(params_of[c])});" if params_of.get(c) else f"    {c}();"
         fs = fields_of.get(c, ())
         members = list(CTOR_PARAMS[c].members) if c in CTOR_PARAMS else []
         pos = layout[base_of[c]] if c in base_of else CTOR_PARAMS[c].size if c in CTOR_PARAMS else 8
@@ -2800,17 +2916,45 @@ def ctor_need(classes: list[str], base_of: dict[str, str]) -> list[str]:
     return need
 
 
+def ctor_params_of(ctors: list[Ctor]) -> dict[str, tuple]:
+    """class -> the parameters its constructor takes (Ctor.params): the
+    constructors' classes and the bases they pass them on to."""
+    out: dict[str, tuple] = {}
+    for c in ctors:
+        if c.params:
+            out[c.cls] = c.params
+            if c.base is not None:
+                out[c.base] = c.params
+    return out
+
+
+def _param_structs(params: tuple[str, ...]) -> list[str]:
+    """The struct names parameter types point or refer to (forward-declared)."""
+    import leafgen
+
+    builtin = set(leafgen._BUILTIN.values()) | {"void"}
+    out = []
+    for t in params:
+        words = re.sub(r"\bconst\b|[*&]", " ", t).split()
+        if len(words) == 1 and words[0] not in builtin and ("*" in t or "&" in t) and words[0] not in out:
+            out.append(words[0])
+    return out
+
+
 def render_ctor_file(ctors: list[Ctor], base_of: dict[str, str], fields_of: dict[str, tuple] | None = None,
                      implicit: set[str] = frozenset(), inline: set[str] = frozenset(),
-                     header_dir: str | None = None) -> str:
+                     header_dir: str | None = None, params_of: dict[str, tuple] | None = None) -> str:
     """One TU of constructors, with the classes they need declared: each the
     same way in every file (from base_of and fields_of), bases first. The
     classes in `implicit` have implicit destructors (no key function: their
     vtables and D0s are emitted here), the roots in `inline` an empty inline
     one (implicit_dtors). The classes below a root of CTOR_PARAMS come from
     its header (render_family_header) in `header_dir` (an include path), if
-    given."""
+    given. A constructor with parameters (Ctor.params; `params_of`, every
+    file's, ctor_params_of) takes them and passes them on:
+    `Unk_D::Unk_D(T arg0) : Unk_B(arg0) {}`."""
     fields_of = fields_of or {}
+    params_of = ctor_params_of(ctors) if params_of is None else params_of
     out = ["// Scope: common",
            "// Constructors that call their base's and set the vptr: `Unk_D::Unk_D() {}`.",
            "// Placeholder classes, named after their vtables: only what the constructors",
@@ -2825,18 +2969,28 @@ def render_ctor_file(ctors: list[Ctor], base_of: dict[str, str], fields_of: dict
     params = {c for c in need if roots[c] in CTOR_PARAMS}
     headers = sorted({roots[c] for c in params}) if header_dir is not None else []
     local = [c for c in need if roots[c] not in headers]
-    if any(c in fields_of for c in local) or any(roots[c] in CTOR_PARAMS for c in local):
+    forwarded = [t for c in local for t in params_of.get(c, ())]
+    import leafgen
+
+    if any(c in fields_of for c in local) or any(roots[c] in CTOR_PARAMS for c in local) or \
+            any(w in leafgen.WIDTH for t in forwarded for w in re.findall(r"\w+", t)):
         out[-1:] = ["#include <types.h>", ""]
     for r in headers:
         out[-1:] = [f'#include "{header_dir}/{r}.h"', ""]
     for r in sorted({roots[c] for c in local if roots[c] in CTOR_PARAMS}):
         out += [*CTOR_PARAMS[r].arg, ""]
-    out += ctor_classes(local, base_of, fields_of, implicit, inline)
+    structs = [s for s in _param_structs(tuple(forwarded)) if s not in local]
+    if structs:
+        out += [f"struct {s};" for s in structs] + [""]
+    out += ctor_classes(local, base_of, fields_of, implicit, inline, params_of)
     for c in sorted(ctors, key=lambda x: x.addr):
         inits = [f"{c.base}(arg)"] if c.cls in params and c.base is not None else []
+        if c.params and c.cls not in params:
+            inits.append(f"{c.base}({', '.join(ctor_arg_names(c.params))})")
         inits += [f"field_{off:x}(0)" for off, _ in c.fields]
         init = ", ".join(inits)
-        param = f"{CTOR_PARAMS[roots[c.cls]].param} arg" if c.cls in params else ""
+        param = f"{CTOR_PARAMS[roots[c.cls]].param} arg" if c.cls in params else \
+            ctor_param_list(c.params) if c.params else ""
         out += [f"// {c.addr + BASE:#x}", f"{c.cls}::{c.cls}({param}){' : ' + init if init else ''} {{}}", ""]
     return "\n".join(out[:-1]) + "\n"
 
@@ -2907,18 +3061,20 @@ def cmd_ctors(m: Model, args) -> None:
     for r in sorted(roots):
         (args.out / f"{r}.h").write_text(render_family_header(r, ctors, base_of, fields_of, implicit, inline),
                                          encoding="utf-8", newline="\n")
+    params_of = ctor_params_of(ctors)
     for cs in files.values():
         name = f"Unk_{min(c.addr for c in cs):x}.cpp"
-        (args.out / name).write_text(render_ctor_file(cs, base_of, fields_of, implicit, inline, header_dir),
-                                     encoding="utf-8", newline="\n")
+        (args.out / name).write_text(render_ctor_file(cs, base_of, fields_of, implicit, inline, header_dir,
+                                                      params_of), encoding="utf-8", newline="\n")
     from common import clang_format
     if not clang_format(sorted([*args.out.glob("*.cpp"), *args.out.glob("*.h")])):
         print("clang-format isn't on PATH: format the written files before committing them", file=sys.stderr)
     names: dict[int, str] = {}
     for c in ctors:
-        names[c.addr] = ctor_name(c.cls, ctor_root(c.cls, base_of))
-        if c.base is not None and (not rows[c.base_ctor].name or is_ctor_name(rows[c.base_ctor].name, c.base)):
-            names[c.base_ctor] = ctor_name(c.base, ctor_root(c.base, base_of))
+        names[c.addr] = ctor_name(c.cls, ctor_root(c.cls, base_of), c.params)
+        if c.base is not None and (not rows[c.base_ctor].name or is_ctor_name(rows[c.base_ctor].name, c.base)
+                                   or ctor_params(rows[c.base_ctor].name, c.base) == c.params):
+            names[c.base_ctor] = ctor_name(c.base, ctor_root(c.base, base_of), c.params)
     names.update(dtor_names)
     with open(args.names, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("Name,Sword,Shield\n")

@@ -67,7 +67,13 @@ its body or its members' definitions) is its; one through another object
 another class's: change it by hand if it's this one's, then run again, or
 `--hand-callers-fixed`). A constructor's calls nothing spells, a derived
 class's constructor that doesn't initialise it and `new Cls`, are listed as
-calls it can't rewrite when the new count isn't 0. A derived class's
+calls it can't rewrite when the new count isn't 0, except a generated
+constructor that passes its parameters on (`D::D() {}` when the old count is
+0, `D::D(T a) : Cls(a) {}`; vtables.py ctors writes them for constructors
+that leave the argument registers alone): that one is retyped with it, to
+take the new parameters and pass them on (`D::D(T arg0) : Cls(arg0) {}`,
+renamed in functions.csv: its row is the one its address comment names), and
+so are the ones that pass theirs on to it, down the chain. A derived class's
 declaration of the member with the old parameters (an override, if it's
 virtual: another number of parameters would make it another function) stops
 it too, unless that one is retyped in the same run (`--from-file`). A
@@ -366,6 +372,7 @@ class Call:
     line: int
     ours: bool = True   # a member's: its class's for certain (else only maybe: another receiver)
     implicit: bool = False  # a constructor's, with no text: a derived class's constructor that doesn't name it
+    caller: str = ""        # ... the derived class (implicit), or the constructor whose initializer it's in
 
 
 def find_calls(text: str, sig: Sig) -> list[Call]:
@@ -468,7 +475,8 @@ def find_member_calls(text: str, sig: Sig) -> list[Call]:
             q = re.search(r"(\w+)\s*::\s*$", before)
             if q and q.group(1) != cls:
                 continue   # another class's `Other::Cls(...)`?
-            out.append(Call(start, end, args, line(m.start())))
+            head = re.search(r"\b(\w+)\s*::\s*\1\s*\([^;{}]*\)\s*:[^;{}]*$", plain[max(0, m.start() - 2000):m.start()])
+            out.append(Call(start, end, args, line(m.start()), caller=head.group(1) if head else ""))
             continue
         q = re.search(r"(\w+)\s*::\s*$", before)
         if q:
@@ -548,7 +556,85 @@ def _implicit_base_calls(text: str, plain: str, cls: str) -> list[Call]:
             inits = plain[end + 1:j]
             if re.search(rf"\b{re.escape(cls)}\s*\(", inits):
                 continue   # it calls it: find_member_calls has that call
-            out.append(Call(j, j, [], text.count("\n", 0, m.start()) + 1, implicit=True))
+            out.append(Call(j, j, [], text.count("\n", 0, m.start()) + 1, implicit=True, caller=derived))
+    return out
+
+
+def ctor_arg_names(types: list[str]) -> list[str]:
+    """The names a generated constructor gives its parameters (vtables.py's
+    constructors, and the ones retype makes pass theirs on): `allocator` for
+    the first of gflib3's allocator, `arg<i>` (i its position) otherwise."""
+    out = []
+    for i, t in enumerate(types):
+        out.append("allocator" if _norm(t) == "Unk_239a418_Allocator*" and "allocator" not in out else f"arg{i}")
+    return out
+
+
+def ctor_param_list(types: list[str]) -> str:
+    return ", ".join(f"{t} {n}" for t, n in zip(types, ctor_arg_names(types)))
+
+
+def _ctor_heads(plain: str, cls: str) -> list[tuple[int, int, int, int]]:
+    """(the parameter list's start, its end, the `{`, the line) of the
+    constructor definitions of cls in plain (`Cls::Cls(...) ... {`, or
+    `Cls(...) ... {` in its class body)."""
+    body = _spans(plain, rf"\b(?:struct|class)\s+{re.escape(cls)}\b[^;{{()]*\{{")
+    out = []
+    for m in re.finditer(rf"(?<![\w~:])(?:\b{re.escape(cls)}\s*::\s*)?{re.escape(cls)}\s*\(", plain):
+        qualified = plain[m.start():m.end()].count("::") == 1
+        if not qualified and not any(a <= m.start() < b for a, b in body):
+            continue
+        if not qualified and plain[:m.start()].rstrip().endswith("::"):
+            continue
+        got = _args_at(plain, plain, m.end())
+        if got is None:
+            continue
+        end = got[0]
+        j = end + 1
+        while j < len(plain) and plain[j] not in ";{":
+            if plain[j] == "(":
+                got2 = _args_at(plain, plain, j + 1)
+                if got2 is None:
+                    break
+                j = got2[0] + 1
+                continue
+            j += 1
+        if j < len(plain) and plain[j] == "{" and "=" not in plain[end + 1:j]:
+            out.append((m.end(), end, j, plain.count("\n", 0, m.start()) + 1))
+    return out
+
+
+def forwarding_ctors(text: str, base: str, params: int) -> list[tuple[str, int]]:
+    """(derived class, the Sword offset its address comment names) of the
+    constructors in text, of classes derived from `base`, that pass their
+    `params` parameters on to base's unchanged: `D::D() {}` (none, base's
+    built implicitly) or `D::D(T a, U b) : Base(a, b) {}`. Each needs the
+    comment (`// 0x71...`) right above it."""
+    plain = _blank_comments(text)
+    out = []
+    for d in re.finditer(r"\b(?:struct|class)\s+(\w+)\b(?:\s+final\b)?\s*:([^;{]*)\{", plain):
+        if not re.search(rf"\b{re.escape(base)}\b", d.group(2)):
+            continue
+        derived = d.group(1)
+        for start, end, brace, line in _ctor_heads(plain, derived):
+            own = [param_type(x)[1].strip() for x in split_params(text[start:end])]
+            if [x.strip() for x in split_params(text[start:end])] in ([], ["void"]):
+                own = []
+            if len(own) != params or not all(re.fullmatch(r"[A-Za-z_]\w*", x) for x in own):
+                continue
+            inits = plain[end + 1:brace].strip()
+            calls = [i.strip() for i in split_params(inits[1:])] if inits.startswith(":") else []
+            mine = [c for c in calls if re.match(rf"{re.escape(base)}\s*\(", c)]
+            if mine:
+                args = [a.strip() for a in split_params(mine[0][mine[0].index("(") + 1:mine[0].rindex(")")])]
+                if args != own:
+                    continue
+            elif params:
+                continue
+            above = text.split("\n")[line - 2] if line >= 2 else ""
+            a = re.fullmatch(r"\s*//\s*(0x71[0-9a-fA-F]{8})\b.*", above)
+            if a:
+                out.append((derived, int(a.group(1), 16) - BASE))
     return out
 
 
@@ -569,7 +655,7 @@ class FileEdit:
 
 
 def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = False,
-              hand_definitions: bool = False) -> tuple[str, FileEdit]:
+              hand_definitions: bool = False, forward: dict[str, str] | None = None) -> tuple[str, FileEdit]:
     """text with the function's prototypes of the old types rewritten to the
     new ones (a definition only when `generated` or `hand_definitions`), plus forward declarations
     of the structs the new types name that the file doesn't declare.
@@ -582,7 +668,15 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
     call already of the new count is left as it is. A member's or
     constructor's calls are looked for only in a file that names its class
     (find_member_calls); one through another receiver, that may be another
-    class's, is listed apart (maybe_calls)."""
+    class's, is listed apart (maybe_calls).
+
+    `forward` (derived class -> base): the generated constructors retyped in
+    the same run because they pass their parameters on to their base's
+    (forwarding_ctors). Their calls of the base's aren't listed, and a
+    rename of one of them rewrites its definition to take the new
+    parameters, named (ctor_arg_names), and pass them on; the prototypes of
+    these constructors and of their bases' get named parameters too."""
+    forward = forward or {}
     e = FileEdit(Path(), text, text)
     edits: list[tuple[int, int, str]] = []
     old_codes, new_codes = old.codes, new.codes
@@ -597,7 +691,21 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
         if m.definition and not (generated or hand_definitions):
             e.hand_definition.append(m.line)
             continue
-        edits.append((m.start, m.end, rewrite_params(text[m.start:m.end], new.params)))
+        named = generated and old.xtor.startswith("C") and \
+            (old.ident in forward or old.ident in forward.values())
+        if named and m.definition and old.ident in forward:
+            plain = _blank_comments(text)
+            brace = plain.find("{", m.end)
+            inits = plain[m.end + 1:brace].strip()
+            rest = [i.strip() for i in split_params(text[m.end + 1:brace].strip()[1:])] \
+                if inits.startswith(":") else []
+            base = forward[old.ident]
+            rest = [i for i in rest if not re.match(rf"{re.escape(base)}\s*\(", i)]
+            init = ", ".join([f"{base}({', '.join(ctor_arg_names(new.params))})", *rest])
+            edits.append((m.start, brace, f"{ctor_param_list(new.params)}) : {init} "))
+        else:
+            edits.append((m.start, m.end, ctor_param_list(new.params) if named
+                          else rewrite_params(text[m.start:m.end], new.params)))
         e.rewrote.append(m.line)
     n_old, n_new = len(old.params), len(new.params)
     member = bool(old.scope)
@@ -607,6 +715,8 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
         for c in find_member_calls(text, old) if member else find_calls(text, old):
             if len(c.args) == n_new:
                 continue
+            if old.xtor and c.caller in forward and forward[c.caller] == old.ident:
+                continue   # a forwarding constructor's: its own rename rewrites it
             if not c.ours:
                 if len(c.args) == n_old:
                     e.maybe_calls.append((c.line, len(c.args)))
@@ -644,10 +754,31 @@ def edit_text(text: str, old: Sig, new: Sig, generated: bool, calls: bool = Fals
         if missing:
             lines = out.split("\n")
             at = e.rewrote[0] - 1
+            # not in a class's body (that would declare a nested struct): before the class
+            pos = sum(len(x) + 1 for x in lines[:at])
+            plain = _blank_comments(out)
+            bodies = [(c.start(), _close(plain, c.end() - 1))
+                      for c in re.finditer(r"^[ \t]*(?:struct|class)\s+\w+\b[^;{()]*\{", plain, re.M)]
+            outer = [a for a, b in bodies if a <= pos <= b]
+            in_class = bool(outer)
+            if outer:
+                at = plain.count("\n", 0, min(outer))
             # before the first rewritten prototype's line (or the comment block right above it)
             while at > 0 and lines[at - 1].lstrip().startswith("//"):
                 at -= 1
-            lines[at:at] = [f"struct {s};" for s in missing]
+            gap = [""] if in_class and at > 0 and not lines[at - 1].strip() else []
+            lines[at:at] = [f"struct {s};" for s in missing] + gap
+            out = "\n".join(lines)
+        typedefs = {w for t in new.params for w in re.findall(r"\w+", t)} & \
+            (set(leafgen._BUILTIN.values()) - {"bool", "char"})
+        if typedefs and generated and not re.search(r"^\s*#\s*include\b", out, re.M) and \
+                not re.search(r"\b(?:typedef|using)\b[^;]*\b(?:" + "|".join(sorted(typedefs)) + r")\b", out):
+            # (a generated file with no include to bring u64 and its kind in): <types.h> after its opening comment
+            lines = out.split("\n")
+            at = 0
+            while at < len(lines) and lines[at].lstrip().startswith("//"):
+                at += 1
+            lines[at:at] = ["#include <types.h>"] + ([""] if at < len(lines) and lines[at].strip() else [])
             out = "\n".join(lines)
     e.new = out
     return out, e
@@ -676,7 +807,8 @@ def source_files(root: Path | None = None) -> list[Path]:
 
 
 def plan(old: Sig, new: Sig, files: list[Path], texts: dict[Path, str] | None = None,
-         root: Path | None = None, hand: bool = False, calls: bool = False) -> tuple[list[FileEdit], list[Path]]:
+         root: Path | None = None, hand: bool = False, calls: bool = False,
+         forward: dict[str, str] | None = None) -> tuple[list[FileEdit], list[Path]]:
     """The edits for one rename, and every file that mentions the identifier
     (whose functions may compile differently). `texts`: the files already
     edited by an earlier rename of the same run, as they are now. `calls`:
@@ -690,7 +822,8 @@ def plan(old: Sig, new: Sig, files: list[Path], texts: dict[Path, str] | None = 
         if not word.search(text):
             continue
         mentions.append(p)
-        out, e = edit_text(text, old, new, is_generated(p.relative_to(root or ROOT).as_posix()), calls, hand)
+        out, e = edit_text(text, old, new, is_generated(p.relative_to(root or ROOT).as_posix()), calls, hand,
+                           forward)
         e.path = p
         if out != text or e.other or e.hand_definition or e.already or e.hand_calls or e.bad_calls \
                 or e.maybe_calls or e.overrides:
@@ -783,6 +916,50 @@ def record(done: list, skip: bool = False) -> None:
     print(f"recorded in {path.relative_to(ROOT).as_posix()} (tools/integrate.py replays it on the stack)")
 
 
+def forwarding_renames(todo: list, funcs, files: list[Path], root: Path | None = None) -> dict[str, str]:
+    """For --arity: add to `todo` ((row, old Sig, new Sig), in place) the
+    generated constructors that pass a retyped constructor's parameters on
+    (forwarding_ctors), with the new ones, and theirs down the chain. Returns
+    derived class -> base for them (edit_text's `forward`)."""
+    root = root or ROOT
+    rows = {f.sword: f for f in funcs if f.sword is not None}
+    texts: dict[Path, str] = {}
+    forward: dict[str, str] = {}
+    seen = {row.key for row, _, _ in todo}
+    i = 0
+    while i < len(todo):
+        _, o, n = todo[i]
+        i += 1
+        if not o.xtor.startswith("C") or len(o.params) == len(n.params):
+            continue
+        word = re.compile(r"\b" + re.escape(o.ident) + r"\b")
+        for p in files:
+            if not is_generated(p.relative_to(root).as_posix()):
+                continue
+            if p not in texts:
+                texts[p] = p.read_text(encoding="utf-8", errors="replace")
+            if not word.search(texts[p]):
+                continue
+            for derived, addr in forwarding_ctors(texts[p], o.ident, len(o.params)):
+                row = rows.get(addr)
+                if row is None or not row.name or row.key in seen:
+                    continue
+                try:
+                    old = parse_name(row.name)
+                except RetypeError:
+                    continue
+                if old.xtor != "C2" or old.scope != [derived] or old.params != o.params:
+                    continue
+                import leafgen
+
+                new_name = old.prefix + leafgen.encode_params(n.params, old.subs, refs=True)
+                old_sig, new_sig = check_rename(row.name, new_name, arity=True)
+                todo.append((row, old_sig, new_sig))
+                seen.add(row.key)
+                forward[derived] = o.ident
+    return forward
+
+
 def _args(k: int) -> str:
     return f"{k} argument" + ("" if k == 1 else "s")
 
@@ -830,6 +1007,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise RetypeError(f"{new} is already the name of {other.sword_str or other.shield_str}")
             old_sig, new_sig = check_rename(row.name, new, args.force_name, args.arity)
             todo.append((row, old_sig, new_sig))
+        forward = forwarding_renames(todo, funcs, files) if args.arity else {}
     except RetypeError as e:
         print(f"retype: {e}", file=sys.stderr)
         return 2
@@ -844,8 +1022,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{row.sword_str or row.shield_str}: {row.name} -> {n.prefix}{n.codes}")
         print(f"  ({', '.join(o.params) or 'void'}) -> ({', '.join(n.params) or 'void'})")
         # each rename's edits apply on top of the previous ones' (two renames in one file)
+        if o.ident in forward and o.xtor.startswith("C"):
+            print(f"  (passes its parameters on to {forward[o.ident]}'s constructor: retyped with it)")
         es, ms = plan(o, n, files, {p: e.new for p, e in edits.items()}, hand=args.hand_definitions,
-                      calls=args.arity)
+                      calls=args.arity, forward=forward)
         mentions |= set(ms)
         for e in es:
             rel = e.path.relative_to(ROOT).as_posix()

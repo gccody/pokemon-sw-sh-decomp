@@ -486,6 +486,67 @@ def test_constructors_with_a_parameter(monkeypatch):
     assert "class Unk_1000 : public Unk_1040 {\npublic:\n    Unk_1000(const Unk_1040_Arg& arg);\n" in header
 
 
+def _ctor_model():
+    """test_constructors' image: Unk_1000's constructor (0x200, CTOR_PATTERN)
+    calls Unk_1040's (0x300, a class without a base)."""
+    from types import SimpleNamespace
+
+    img = bytearray(0x1100)
+    bl = 0x94000000 | ((0x300 - 0x210) >> 2)
+    ctor = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, bl,
+            0x90000008, 0xF9405108, 0x91004108, 0xF9000268, 0xA9417BFD, 0xF84207F3, RET]
+    struct.pack_into("<12I", img, 0x200, *ctor)
+    struct.pack_into("<5I", img, 0x300, 0x90000008, 0xF9405508, 0x91004108, 0xF9000008, RET)
+    struct.pack_into("<I", img, 0x400, RET)
+    vts, tables = V.find_vtables(bytes(img), {0x1010: 0x400, 0x1050: 0x400}, {0x200, 0x300, 0x400}, DATA, len(img))
+    vts[0].referrers, vts[1].referrers = {0x200}, {0x300}
+    sizes = {0x200: 48, 0x300: 20, 0x400: 4}
+    m = V.Model("sword", bytes(img), sorted(sizes.items()), vts, tables, sizes, {}, {}, lambda a: "game", DELETE)
+    rows = {a: SimpleNamespace(name="", status="U", scope="common", shield=a) for a in sizes}
+    return m, rows
+
+
+def test_constructors_that_pass_the_base_constructors_parameters_on():
+    """The base constructor named with parameters (retype.py --arity, or a
+    hand-written one): the derived one, which leaves x1.. alone up to its
+    call, takes them and passes them on."""
+    m, rows = _ctor_model()
+    rows[0x300].name = "_ZN8Unk_1040C2EP21Unk_239a418_Allocatormm"
+    rows[0x300].status = "m"
+    params = ("Unk_239a418_Allocator*", "u64", "u64")
+    ctors = V.find_ctors(m, rows, set())
+    assert ctors == [V.Ctor(0x200, 0x300, "Unk_1000", "Unk_1040", params=params)]
+    assert V.ctor_name("Unk_1000", None, params) == "_ZN8Unk_1000C2EP21Unk_239a418_Allocatormm"
+    assert V.ctor_params("_ZN8Unk_1000C2EP21Unk_239a418_Allocatormm", "Unk_1000") == params
+    assert V.ctor_params("_ZN8Unk_1000C2Ev", "Unk_1000") == ()
+    assert V.ctor_params("_ZN8Unk_1040C2Ev", "Unk_1000") is None
+    text = V.render_ctor_file(ctors, {"Unk_1000": "Unk_1040"})
+    assert "#include <types.h>\n\nstruct Unk_239a418_Allocator;\n\nclass Unk_1040 {\npublic:\n" \
+           "    Unk_1040(Unk_239a418_Allocator* allocator, u64 arg1, u64 arg2);\n" in text
+    assert "    Unk_1000(Unk_239a418_Allocator* allocator, u64 arg1, u64 arg2);\n" in text
+    assert text.endswith("// 0x7100000200\nUnk_1000::Unk_1000(Unk_239a418_Allocator* allocator, u64 arg1, "
+                         "u64 arg2) : Unk_1040(allocator, arg1, arg2) {}\n")
+    # named so by an earlier run: kept, even with the base defined elsewhere now
+    rows[0x200].name, rows[0x200].status = "_ZN8Unk_1000C2EP21Unk_239a418_Allocatormm", "O"
+    assert V.find_ctors(m, rows, {"Unk_1040"}) == ctors
+    rows[0x200].name = "_ZN8Unk_1000C2Ev"                        # its name says otherwise: left out
+    assert V.find_ctors(m, rows, set()) == []
+    rows[0x200].name, rows[0x200].status = "", "U"
+    assert V.find_ctors(m, rows, {"Unk_1040"}) == []             # a new one on a base defined elsewhere: no
+
+
+def test_forwards_args():
+    """x1..xn left alone up to the first bl; `mov x1, x19` before it writes x1."""
+    img = bytearray(0x100)
+    words = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0x94000010, RET]   # ... mov x19, x0 ; bl
+    struct.pack_into("<6I", img, 0, *words)
+    struct.pack_into("<6I", img, 0x40, *words[:3], 0xAA1303E1, 0x94000010, RET)  # mov x1, x19 ; bl
+    sizes = {0: 24, 0x40: 24}
+    m = V.Model("sword", bytes(img), sorted(sizes.items()), [], [], sizes, {}, {}, lambda a: "game", DELETE)
+    assert V.forwards_args(m, 0, 3) and not V.forwards_args(m, 0, 8)
+    assert not V.forwards_args(m, 0x40, 1) and V.forwards_args(m, 0x40, 0)
+
+
 def test_derived_class_lifted_members_use_the_base_fields():
     """B derives from A: B's lifted members, left out to derive it, are added
     back with their fields declared by A (the same offsets in the object)."""
