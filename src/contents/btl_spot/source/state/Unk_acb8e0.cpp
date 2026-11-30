@@ -8,6 +8,7 @@
 
 #include "contents/btl_spot/source/state/Unk_b182f0.h"
 #include "contents/btl_spot/source/state/Unk_b1ca10.h"
+#include "contents/btl_spot/source/state/Unk_b2a070.h"
 #include "gflib3/Unk_New.h"
 
 using Unk_Ref = Unk_239a418_Ref<Unk_239a418>;
@@ -81,35 +82,6 @@ inline Unk_23ce160::Unk_23ce160(Unk_Ref field_60, Unk_Ref field_68)
 
 // 0x7100acbb50
 template Unk_23ce160* Unk_New::Create<Unk_23ce160>(Unk_239a418_Allocator*, Unk_Ref&&, Unk_Ref&&);
-
-// A state (vtable 0x71023ce650), 0xb0 bytes.
-// claims Unk_23ce640
-class Unk_23ce640 : public Unk_23c93a0 {
-public:
-    // 0x7100acbf90
-    Unk_23ce640(Unk_Ref field_60, Unk_Ref field_68)
-        : Unk_23c93a0(field_60, field_68),
-          field_88(0),
-          field_90(0),
-          field_98(0),
-          field_a0(0),
-          field_a4(false) {}
-    ~Unk_23ce640() override;
-    void vf7() override;
-    u32 vf8() override;
-    void vf9() override;
-
-    u64 field_88;
-    u32 field_90;
-    u64 field_98;
-    u32 field_a0;
-    bool field_a4;
-    u8 _a5[0xb];
-};
-PKMN_OFFSET_ASSERT(Unk_23ce640, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_23ce640, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_23ce640, field_a4, 0xa4);
-PKMN_SIZE_ASSERT(Unk_23ce640, 0xb0);
 
 // 0x7100b2a060
 void Unk_23ce640::vf9() {}
