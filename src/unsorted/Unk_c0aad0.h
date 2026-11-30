@@ -13,7 +13,7 @@ public:
     ~Unk_23d8a10() override;
     // In src/unsorted/Unk_c0b030.cpp.
     const Unk_239a418_Type* vf_type() override;
-    // 0x7100c0a4f0, 0x7100c0a530: not written yet.
+    // 0x7100c0a4f0 (in src/unsorted/Unk_c0a160.cpp), 0x7100c0a530.
     void vf7(u64 stream, const Unk_23d4470_Desc& desc) override;
     u32 vf8() override;
     void vf10() override;
