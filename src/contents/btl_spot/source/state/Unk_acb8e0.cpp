@@ -14,7 +14,8 @@
 using Unk_Ref = Unk_239a418_Ref<Unk_239a418>;
 
 // A state (vtable 0x71023ce3e0), 0xc0 bytes: flags, each with a value after
-// it the constructor leaves alone.
+// it the constructor leaves alone, and two references its vf7 takes from the
+// app (src/contents/btl_spot/source/state/Unk_b26330.h has the rest).
 // claims Unk_23ce3d0
 class Unk_23ce3d0 : public Unk_23c93a0 {
 public:
@@ -25,8 +26,8 @@ public:
           field_8c(false),
           field_94(false),
           field_9c(false),
-          field_a8(0),
-          field_b0(0),
+          field_a8(),
+          field_b0(),
           field_b8(false) {}
     ~Unk_23ce3d0() override;
     void vf7() override;
@@ -39,17 +40,21 @@ public:
     bool field_94;
     u32 field_98;
     bool field_9c;
-    u64 field_a0;
-    u64 field_a8;
-    u64 field_b0;
+    u32 field_a0;
+    Unk_Ref field_a8;
+    Unk_Ref field_b0;
     bool field_b8;
+    bool field_b9;
 };
 PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_8c, 0x8c);
 PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_94, 0x94);
 PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_9c, 0x9c);
+PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_b8, 0xb8);
+PKMN_OFFSET_ASSERT(Unk_23ce3d0, field_b9, 0xb9);
 PKMN_SIZE_ASSERT(Unk_23ce3d0, 0xc0);
 
 // 0x7100b25570
