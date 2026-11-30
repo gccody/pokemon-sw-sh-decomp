@@ -9,17 +9,17 @@
 #include "unsorted/Unk_12538b0.h"
 
 // 0x71012538b0
-u32 Unk_2426e88::vf7() {
+u32 Unk_2426e88::vf7(Unk_23f4e40_Context* /*context*/) {
     return 1;
 }
 
 // 0x71012538c0
-void Unk_2426e88::vf8() {
+void Unk_2426e88::vf8(Unk_23f4e40_Context* /*context*/) {
     field_68 = 0;
 }
 
 // 0x7101253c20: runs the target's callable, if it has one.
-void Unk_2426e88::vf10() {
+void Unk_2426e88::vf10(Unk_23f4e40_Context* /*context*/) {
     Unk_2426e88_Target* target = field_90;
     if (target->field_80.field_0 != nullptr)
         target->field_80.field_0(target->field_a0);

@@ -41,11 +41,11 @@ public:
 
     ~Unk_2426e88() override;
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
     // Not written yet: it takes an argument the base's slot doesn't declare.
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 
     Unk_239a418_Ref<Unk_239a418> field_88;
     Unk_2426e88_Target* field_90;
