@@ -134,20 +134,6 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_b33500_Ask(const Unk_b33500* self,
     return Unk_b33500_call(self, kind, const_cast<Unk_b33500_Arg*>(&arg));
 }
 
-// A handle's reference, kept as an object's: taken over, not added to.
-static Unk_239a418_Ref<Unk_239a418> Unk_c0caf0_TakeRef(
-    Unk_239a418_Ref<Unk_239a418_Handle>&& handle) {
-    Unk_239a418_Ref<Unk_239a418> ref;
-    ref.m_ptr = reinterpret_cast<Unk_239a418*>(handle.Release());
-    return ref;
-}
-
-// What the command's handle (+0x90) locks to, or null without one.
-inline Unk_239a418_Ref<Unk_23d9690> Unk_c0caf0_Object(const Unk_23d4470* command) {
-    Unk_239a418_Handle* handle = reinterpret_cast<Unk_239a418_Handle*>(command->field_90.m_ptr);
-    return handle != nullptr ? Unk_Lock<Unk_23d9690>(handle) : Unk_239a418_Ref<Unk_23d9690>();
-}
-
 // The command's entry in what its handle locks to, the lock dropped as it
 // returns.
 inline Unk_c0caf0_Entry Unk_c0caf0_GetEntry(const Unk_23d8db0* command) {
@@ -156,24 +142,14 @@ inline Unk_c0caf0_Entry Unk_c0caf0_GetEntry(const Unk_23d8db0* command) {
         command->field_380));
 }
 
-// The command's item: a reference taken from what its handle locks to, the
-// lock dropped as it returns. A Ref2: its copy tests the pointer it stored,
-// which stays a pointer, so the item's release at the end of vf10 needs no
-// test after vf10 calls through it (a Ref's copy leaves an integer there).
-inline Unk_239a418_Ref2<Unk_bc6eb0> Unk_c0caf0_Item(const Unk_23d4470* command) {
-    return Unk_239a418_Ref2<Unk_bc6eb0>(
-        Unk_c0caf0_Object(command)
-            .m_ptr->field_a0[*reinterpret_cast<const s32*>(&command->_60[0])]);
-}
-
 // 0x7100c0caf0
 void Unk_23d8db0::vf10() {
-    u64 value_70 = Unk_23d9690_Field70(Unk_c0caf0_Object(this).m_ptr);
-    u64 value_78 = Unk_23d9690_Field78(Unk_c0caf0_Object(this).m_ptr);
+    u64 value_70 = Unk_23d9690_Field70(Unk_Object().m_ptr);
+    u64 value_78 = Unk_23d9690_Field78(Unk_Object().m_ptr);
     Unk_239a418_Ref<Unk_b33500> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
     u64 value = *Unk_b334c0(system.m_ptr, Unk_c19590(field_368));
     Unk_b33500_Ask(
         system.m_ptr, 1,
         Unk_b33500_Arg(field_8, Unk_c0caf0_GetEntry(this), value, 1,
-                       Unk_c0caf0_TakeRef(Unk_c0caf0_Item(this).m_ptr->vf2()), value_70, value_78));
+                       Unk_23d8db0_TakeRef(Unk_Item().m_ptr->vf2()), value_70, value_78));
 }
