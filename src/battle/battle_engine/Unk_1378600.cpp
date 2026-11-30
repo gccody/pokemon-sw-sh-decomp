@@ -1,5 +1,5 @@
 // Scope: common
-// Unk_2432ae0 (src/battle/battle_engine/Unk_1379600.h): its constructor,
+// Unk_2432ae0 (src/battle/battle_engine/Unk_1379600.h): its constructors,
 // destructors, vf7 and vf8, and a copy of its block. The destructor is its key
 // function: its vtables and thunks are emitted here.
 #include "battle/battle_engine/Unk_1378600.h"
@@ -51,12 +51,13 @@ struct Unk_1378600_Bool {
 Unk_1378600_Bool Unk_135e220(Unk_13471e0_Store* self, const u32& key);
 
 // 0x7101378820
-// NON_MATCHING: the original's memset isn't a tail call (bl, then ret), as if
-// MemCpyOpt made it (from merged stores or a cleared temporary's copy); this
-// one is. No natural source found that clears the block so (its records'
-// initialisers give -1 in field_18).
 Unk_2432ae0::Unk_2432ae0() {
     std::memset(&field_60, 0, sizeof(field_60));
+}
+
+// 0x7101378870
+Unk_2432ae0::Unk_2432ae0(const Unk_2432ae0& other) {
+    std::memcpy(&field_60, &other.field_60, sizeof(field_60));
 }
 
 // 0x7101378970: copies another's block.

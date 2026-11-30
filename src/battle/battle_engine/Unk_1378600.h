@@ -6,24 +6,7 @@
 
 #include "battle/battle_engine/Unk_1379600.h"
 
-// A view of Unk_2432ae0_Entry with the bits of field_20 that header keeps as
-// one unknown field (_20_15): the form number (bits 15-27), a flag that
-// field_14 == 2 of Unk_1379170 sets (bit 28), and Unk_1379170's field_8 (bits
-// 29-30) and field_c (bit 31). Fold it back into the header.
-struct Unk_1378600_Entry {
-    u64 field_0[4];
-    u32 field_20_0 : 1;
-    u32 field_20_1 : 1;
-    u32 field_20_2 : 13;
-    u32 field_20_15 : 13;
-    u32 field_20_28 : 1;
-    u32 field_20_29 : 2;
-    u32 field_20_31 : 1;
-    u32 field_24;
-    u8 _28[0x8];
-};
-PKMN_SIZE_ASSERT(Unk_1378600_Entry, sizeof(Unk_2432ae0_Entry));
-PKMN_OFFSET_ASSERT(Unk_1378600_Entry, field_24, 0x24);
+using Unk_1378600_Entry = Unk_2432ae0_Entry;
 
 // The records and what follows them up to +0x4ba8: vf8 and vf9 read and write
 // the 0xa0 bytes under one key.
@@ -38,11 +21,10 @@ struct Unk_1378600_Records {
 PKMN_SIZE_ASSERT(Unk_1378600_Records, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_1378600_Records, field_90, 0x90);
 
-// A view of Unk_2432ae0_T with the fields that header keeps as padding: the
-// u16 at +0x4b00 and the flag at +0x4ba8, which vf8 and vf9 read and write
-// under keys of their own. Fold it back into the header.
+// A view of Unk_2432ae0_T with the records and what follows them as one part,
+// as vf8 and vf9 read and write them under one key.
 struct Unk_1378600_T {
-    Unk_1378600_Entry field_0[400];
+    Unk_2432ae0_Entry field_0[400];
     u16 field_4b00;
     u8 field_4b02;
     u8 field_4b03;
