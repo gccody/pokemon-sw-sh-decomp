@@ -88,10 +88,11 @@ static inline Unk_abc650* Unk_b2a070_Owner(Unk_23cd4a8* app) {
     return Unk_ac4880(&ref);
 }
 
-// A flag, and a value if there is one: what 0x7100b2a8b0 gives.
+// A flag, and a value if there is one (0 when there's none): what
+// 0x7100b2a8b0 gives. Both are bytes vf8 tests whole, not bools.
 struct Unk_b2a8b0_Result {
-    bool m_has;
-    bool m_value;
+    u8 m_has;
+    u8 m_value;
 };
 
 Unk_b2a8b0_Result Unk_b2a8b0(Unk_23ce640* self);
@@ -192,23 +193,23 @@ void Unk_b2ac30_call(const Unk_b2ac30_Closure* self, const void* const* arg1, co
     state->field_a4 = true;
 }
 
+// Why the fetch failed: 1 sends the block instead.
 // 0x7100b2ad90
 void Unk_b2ad90_call(const Unk_b2ad90_Closure* self, const u32* arg) {
     u32 error = *arg;
     Unk_23ce640* state = self->m_state;
     if (!self->Alive())
         return;
-    switch (error) {
-        case 1:
-            state->field_a8 = 7;
-            break;
-        default:
-            state->field_a8 = 9;
-            break;
+    if (error == 1) {
+        state->field_a8 = 7;
+        state->field_a4 = true;
+        return;
     }
+    state->field_a8 = 9;
     state->field_a4 = true;
 }
 
+// The block was sent: kept by the object too.
 // 0x7100b2ae70
 void Unk_b2ae70_call(const Unk_b2ae70_Closure* self) {
     Unk_23ce640* state = self->m_state;
@@ -219,6 +220,7 @@ void Unk_b2ae70_call(const Unk_b2ae70_Closure* self) {
     Unk_b2a070_Store(state);
 }
 
+// It couldn't be sent.
 // 0x7100b2afa0
 void Unk_b2afa0_call(const Unk_b2afa0_Closure* self) {
     Unk_23ce640* state = self->m_state;
@@ -246,8 +248,10 @@ u32 Unk_23ce640::vf8() {
     Unk_afd680_Object* view = Unk_afd680(&field_98);
     switch (field_a0) {
         case 0: {
+            // The value is false when there's none.
             Unk_b2a8b0_Result result = Unk_b2a8b0(this);
-            field_a0 = result.m_has ? (result.m_value ? 1 : 4) : 9;
+            u32 next = result.m_value != 0 ? 1 : 4;
+            field_a0 = result.m_has ? next : 9;
             return 0;
         }
         case 1:
@@ -265,17 +269,12 @@ u32 Unk_23ce640::vf8() {
         case 3: {
             u32 kind = Unk_aba700_getField1904(reinterpret_cast<const Unk_aba700*>(
                 Unk_b2a070_As<Unk_23c8928>(Unk_b2a070_App(this)->Unk_afb840().Get())));
-            switch (kind) {
-                case 2:
-                    field_a0 = 4;
-                    break;
-                case 1:
-                    field_a0 = 5;
-                    break;
-                default:
-                    field_a0 = 0;
-                    break;
-            }
+            if (kind == 1)
+                field_a0 = 5;
+            else if (kind == 2)
+                field_a0 = 4;
+            else
+                field_a0 = 0;
             return 0;
         }
         case 4: {
@@ -295,7 +294,7 @@ u32 Unk_23ce640::vf8() {
                     reinterpret_cast<const Unk_aba670*>(Unk_b2a070_Data(this)));
                 Unk_b2a070_Optional<u64> value =
                     Unk_aba770_get(reinterpret_cast<const Unk_aba770*>(Unk_b2a070_Data(this)));
-                if (count.m_has != 0 && value.m_has) {
+                if (count.m_has && value.m_has) {
                     field_a8 = 0xb;
                     field_a4 = true;
                 } else {
@@ -314,7 +313,10 @@ u32 Unk_23ce640::vf8() {
             }
             break;
         case 7: {
-            Unk_10eb5b0_Data sent = {0, &field_88, sizeof(field_88)};
+            Unk_10eb5b0_Data sent;
+            sent.field_0 = 0;
+            sent.field_10 = sizeof(field_88);
+            sent.field_8 = &field_88;
             Unk_239a418_Ref<Unk_239a418_Handle> handle = vf2();
             Unk_b2ae70_Closure done = {this, handle};
             Unk_b2afa0_Closure failed = {this, handle};
@@ -359,13 +361,17 @@ u32 Unk_23ce640::vf8() {
 }
 
 // Whether the app's object has a value (and which): its +0x1d0's kind 4.
+// NON_MATCHING: the original keeps the call's flag as it is until the
+// reference is released and only then extends and shifts it into the result
+// (and/lsl after the release); here that's done right after the call, so the
+// registers differ. The rest is the same.
 // 0x7100b2a8b0
 Unk_b2a8b0_Result Unk_b2a8b0(Unk_23ce640* self) {
     Unk_239a418_Ref<Unk_239a418> owner = Unk_ab95a0_get(reinterpret_cast<const Unk_ab95a0*>(
         Unk_b2a070_As<Unk_23c8928>(Unk_b2a070_App(self)->Unk_afb840().Get())));
     if (owner.Get() == nullptr)
-        return Unk_b2a8b0_Result{false, false};
-    return Unk_b2a8b0_Result{true, Unk_8e0730(reinterpret_cast<Unk_8e0670_Owner*>(owner.Get()), 4)};
+        return Unk_b2a8b0_Result{0, 0};
+    return Unk_b2a8b0_Result{1, Unk_8e0730(reinterpret_cast<Unk_8e0670_Owner*>(owner.Get()), 4)};
 }
 
 // 0x7100b2a9f0, 0x7100b2aa50 (D0), thunks 0x7100b2aab0/0x7100b2ab10 (+0x48)
