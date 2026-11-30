@@ -8,7 +8,7 @@ struct Unk_e83430;
 // Placeholders: the signatures are what the calls pass.
 void Unk_eb6230(void* view, u32 arg);
 u32 Unk_e83430_call(const Unk_e83430* self, void* key);
-void Unk_14ab040(u64 self, u64 key, u32 arg);
+void Unk_14ab040(u64 self, const u64& key, u32 arg);
 u32 Unk_7c2af0(u8 kind, bool flag);
 void Unk_1313430(Unk_239a418* self, u32 index, u64 value, u32 arg3, u32 arg4, u32 arg5);
 
@@ -17,7 +17,7 @@ void Unk_f4a370(void* self, u64 first, u64 second);
 // Unk_14ab040 as it's called here: the parts and a key, taken by reference
 // (the callers pass a literal).
 static inline void Unk_f4a0f0_Send(Unk_f498d0_Parts* parts, const u64& key, u32 arg) {
-    Unk_14ab040(reinterpret_cast<u64>(parts), reinterpret_cast<u64>(&key), arg);
+    Unk_14ab040(reinterpret_cast<u64>(parts), key, arg);
 }
 
 // 0x7100f4a0f0

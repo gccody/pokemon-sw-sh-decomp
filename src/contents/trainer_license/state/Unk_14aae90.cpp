@@ -56,15 +56,15 @@ void Unk_14aafc0(Unk_14aaec0_Parts* self, const u64& key, const Unk_14aae90_Vec2
     part->field_58 |= 0x10;
 }
 
-// 0x71014ab040 to 0x71014ab440 keep the u64 placeholder signatures of their
+// 0x71014ab080 to 0x71014ab440 keep the u64 placeholder signatures of their
 // callers (the views' forwarders, src/unsorted/virtual/Unk_14b2cc0.cpp), with
 // the key's address as a u64. The forwarders pass the key through, so all of
 // them take it; the names given before without it need the second u64.
+// 0x71014ab040 takes the key by reference, as its forwarder does.
 
 // 0x71014ab040
-void Unk_14ab040(u64 self, u64 key, u32 flag) {
-    Unk_14aaec0_Part* part =
-        reinterpret_cast<Unk_14aaec0_Parts*>(self)->Unk_GetPart(*reinterpret_cast<const u64*>(key));
+void Unk_14ab040(u64 self, const u64& key, u32 flag) {
+    Unk_14aaec0_Part* part = reinterpret_cast<Unk_14aaec0_Parts*>(self)->Unk_GetPart(key);
     part->field_58 = (part->field_58 & ~1) | (flag & 1);
 }
 

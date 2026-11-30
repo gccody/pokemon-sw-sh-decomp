@@ -265,42 +265,6 @@ void Unk_23cf3c0::vf31(u64 value, u64 arg2) {
     }
 }
 
-// 0x7100b45b20
-void Unk_23cf3c0::vf34() {}
-
-// 0x7100b45b30
-u32 Unk_23cf3c0::vf35() {
-    return 1;
-}
-
-// 0x7100b45b40
-void Unk_23cf3c0::vf36() {}
-
-// 0x7100b45b50
-void Unk_23cf3c0::vf37() {}
-
-// 0x7100b45b60
-void Unk_23cf3c0::vf38() {}
-
-// 0x7100b45b70
-void Unk_23cf3c0::vf39() {}
-
-// 0x7100b45b80
-u32 Unk_23cf3c0::vf40() {
-    return 0;
-}
-
-// 0x7100b45b90
-void Unk_23cf3c0::vf41() {}
-
-// 0x7100b45ba0
-void Unk_23cf3c0::vf42() {}
-
-// 0x7100b45bb0
-u32 Unk_23cf3c0::vf43() {
-    return 1;
-}
-
 // 0x7100b40eb0
 u64 Unk_23cf3c0::vf45() {
     return field_148;

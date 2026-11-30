@@ -411,7 +411,7 @@ struct Unk_59b130 {
 PKMN_OFFSET_ASSERT(Unk_59b130, field_270, 0x270);
 
 // 0x710059b130
-void Unk_59b130_call(const Unk_59b130* self, u64 value) {
+void Unk_59b130_call(const Unk_59b130* self, u64 value, f32) {
     self->field_270->vf15(value);
 }
 
