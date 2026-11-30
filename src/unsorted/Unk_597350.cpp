@@ -231,22 +231,6 @@ template void Unk_2771620_Map<u64, Unk_96b680>::__table::rehash(size_t);
 // 0x710096b680
 template void Unk_2771620_Map<u64, Unk_96b680>::__table::__rehash(size_t);
 
-// The mapped type of the map whose __rehash is 0x7100bc6eb0.
-struct Unk_bc6eb0 {};  // its layout isn't known (nothing here reads it)
-
-// 0x7100bc6da0
-template void Unk_2771620_Map<u32, Unk_bc6eb0>::__table::rehash(size_t);
-// 0x7100bc6eb0
-template void Unk_2771620_Map<u32, Unk_bc6eb0>::__table::__rehash(size_t);
-
-// The mapped type of the map whose __rehash is 0x7100bc7280.
-struct Unk_bc7280 {};  // its layout isn't known (nothing here reads it)
-
-// 0x7100bc7170
-template void Unk_2771620_Map<u32, Unk_bc7280>::__table::rehash(size_t);
-// 0x7100bc7280
-template void Unk_2771620_Map<u32, Unk_bc7280>::__table::__rehash(size_t);
-
 // The mapped type of the map whose __rehash is 0x7100c111c0.
 struct Unk_c111c0 {};  // its layout isn't known (nothing here reads it)
 
