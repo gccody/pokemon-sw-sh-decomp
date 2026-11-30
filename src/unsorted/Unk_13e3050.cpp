@@ -191,14 +191,20 @@ public:
     Unk_2435e88_Iter begin() const { return Unk_2435e88_Iter(field_b0.m_data); }
     Unk_2435e88_Iter end() const { return Unk_2435e88_Iter(field_b0.m_data + field_b0.m_size); }
 
-    // Drops the scripts from `from` to the end.
-    void Erase(Unk_2435e88_Iter from) {
-        Unk_2435e88_Ref* first = from.ptr;
-        Unk_2435e88_Ref* last = field_b0.m_data + field_b0.m_size;
-        if (first == last)
-            return;
-        u64 n = last - first;
-        for (Unk_2435e88_Ref* p = first; p != last; ++p)
+    // Drops the scripts from `first` to `last` (as boost::container::vector's
+    // erase: what follows moves down, the last ones go).
+    void Erase(Unk_2435e88_Iter first, Unk_2435e88_Iter last) {
+        if (first != last) {
+            Unk_2435e88_Ref* old_end = field_b0.m_data + field_b0.m_size;
+            Unk_2435e88_Ref* new_end = std::move(last.ptr, old_end, first.ptr);
+            DestroyLast(old_end - new_end);
+        }
+    }
+
+    // Destroys the last `n` scripts.
+    void DestroyLast(u64 n) {
+        Unk_2435e88_Ref* p = field_b0.m_data + field_b0.m_size - n;
+        for (u64 i = n; i != 0; --i, ++p)
             p->~Unk_239a418_Ref();
         field_b0.m_size -= n;
     }
@@ -274,40 +280,43 @@ Unk_2435e88_Ref Unk_2435e88::Unk_13e3690(const Unk_5cfaf0_Name& name) {
 // and the name is under the mount.
 Unk_239a418_Ref<Unk_2435f38> Unk_13e3740(Unk_239a418* object, const Unk_5cfaf0_Name& name) {
     Unk_2435e88* owner = static_cast<Unk_2435e88*>(object);
-    Unk_2435e88_Ref script = owner->Find(name);
-    if (script.m_ptr == nullptr &&
-        strncmp(name.field_8, owner->field_110, strlen(owner->field_110)) == 0) {
-        Unk_2436008* created = Unk_Create<Unk_2436008>(owner->field_60);
-        script = Unk_2435e88_Ref(created);
-        Unk_13e5d60(created, name);
-        Unk_13e41f0(&owner->field_b0, script);
-    }
+    if (Unk_2435e88_Ref found = owner->Find(name); found.m_ptr != nullptr)
+        return found;
+    if (strncmp(name.field_8, owner->field_110, strlen(owner->field_110)) != 0)
+        return Unk_2435e88_Ref();
+    Unk_2436008* created = Unk_Create<Unk_2436008>(owner->field_60);
+    Unk_2435e88_Ref script(created);
+    Unk_13e5d60(created, name);
+    Unk_13e41f0(&owner->field_b0, script);
     return script;
 }
 
 // 0x71013e39a0: drops the scripts of that name, but those in states 1, 2 and 4.
 void Unk_2435e88::Unk_13e39a0(const Unk_5cfaf0_Name& name) {
     u64 hash = name.field_0;
-    Erase(std::remove_if(begin(), end(), [hash](const Unk_2435e88_Ref& script) {
-        if (script.m_ptr->NameHash() != hash)
-            return false;
-        switch (script.m_ptr->field_60) {
-            case 1:
-            case 2:
-            case 4:
-                return false;
-            default:
-                return true;
-        }
-    }));
+    Erase(std::remove_if(begin(), end(),
+                         [hash](const Unk_2435e88_Ref& script) {
+                             if (script.m_ptr->NameHash() != hash)
+                                 return false;
+                             switch (script.m_ptr->field_60) {
+                                 case 1:
+                                 case 2:
+                                 case 4:
+                                     return false;
+                                 default:
+                                     return true;
+                             }
+                         }),
+          end());
 }
 
 // 0x71013e3b40: drops the scripts of that name.
 void Unk_2435e88::Unk_13e3b40(const Unk_5cfaf0_Name& name) {
     u64 hash = name.field_0;
-    Erase(std::remove_if(begin(), end(), [hash](const Unk_2435e88_Ref& script) {
-        return script.m_ptr->NameHash() == hash;
-    }));
+    Erase(std::remove_if(
+              begin(), end(),
+              [hash](const Unk_2435e88_Ref& script) { return script.m_ptr->NameHash() == hash; }),
+          end());
 }
 
 // 0x71013e3cc0: whether the script of that name is done (or there's none).
@@ -321,7 +330,7 @@ bool Unk_2435e88::Unk_13e3cc0(const Unk_5cfaf0_Name& name) {
 // 0x71013e3db0
 void Unk_2435e88::Unk_13e3db0() {
     for (Unk_2435e88_Iter it = begin(), last = end(); it != last; ++it) {
-        Unk_2435e88_Ref script = *it;
+        Unk_2435e88_Ref script(it->Get());
         Unk_13e46d0(script.Get());
     }
 }
@@ -329,7 +338,7 @@ void Unk_2435e88::Unk_13e3db0() {
 // 0x71013e3e40
 void Unk_2435e88::Unk_13e3e40() {
     for (Unk_2435e88_Iter it = begin(), last = end(); it != last; ++it) {
-        Unk_2435e88_Ref script = *it;
+        Unk_2435e88_Ref script(it->Get());
         Unk_13e4800(script.Get());
     }
 }
