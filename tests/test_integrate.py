@@ -205,3 +205,21 @@ def test_claim_renames():
         ("0x7100ec6410", "_ZN11Unk_23f6de03vf6Ev"), ("0x7100ec64e0", "_ZN11Unk_23f6e783vf5Ev"),
         ("0x7100ec65c0", "_Z10Unk_ec65c0Pv")]
     assert integrate.claim_renames(names, rows, set(), set()) == []
+
+
+def test_arity_changes():
+    """A sidecar retype that changes the number of parameters goes to retype.py with --arity."""
+    a = [f"0x{BASE + o:x}" for o in (0x10, 0x20, 0x30, 0x40, 0x50)]
+    rows = [fn(0x10, "O", "_Z11Unk_1162eb0v"), fn(0x20, "U", "_Z1gj"), fn(0x30, "U", "_ZN11Unk_24198004vf15Ev"),
+            fn(0x40, "U", "_Z11Unk_1162eb0P11Unk_241b640"), fn(0x50, "U", "_Z1hIiEvv")]
+    retypes = [{"addr": a[0], "name": "_Z11Unk_1162eb0P11Unk_241b640", "old": "_Z11Unk_1162eb0v"},   # run 4's
+               {"addr": a[1], "name": "_Z1gh", "old": "_Z1gj"},                         # same number
+               {"addr": a[2], "name": "_ZN11Unk_24198004vf15ERK19Unk_23c1b18_Context", "old": "x"},
+               {"addr": a[3], "name": "_Z11Unk_1162eb0P11Unk_241b640", "old": "_Z11Unk_1162eb0v"},  # done
+               {"addr": a[4], "name": "_Z1hIiEvi", "old": "_Z1hIiEvv"}]                 # unreadable: retype says
+    got = integrate.arity_changes(retypes, rows)
+    assert [(t["addr"], t["old"]) for t in got] == [(a[0], "_Z11Unk_1162eb0v"), (a[2], "_ZN11Unk_24198004vf15Ev")]
+    msg = integrate.retype_failure("  src/x.cpp:4: a hand-written call with 0 arguments", got, "abc123")
+    assert "src/x.cpp:4" in msg and "--arity" in msg and msg.endswith("(back: git reset --hard abc123)")
+    assert f"{a[0]} _Z11Unk_1162eb0v -> _Z11Unk_1162eb0P11Unk_241b640" in msg
+    assert "--arity" not in integrate.retype_failure("boom", [], "abc123")

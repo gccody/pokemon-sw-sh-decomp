@@ -113,9 +113,13 @@ runner that starts a fresh agent from a prompt):
   - A `RENAME` that changes the number of parameters (a type getter named
     `Unk_<addr>(void*)` that never reads x0): `retype.py <addr> <name>
     --arity --apply`, then make the unit's source call it the new way and
-    drop its `NON_MATCHING` and sidecar status. A worker that recorded an
-    arity change as a sidecar retype stops integrate.py's retype step: apply
-    it with `--arity` on the batch and take it out of the sidecar.
+    drop its `NON_MATCHING` and sidecar status. An arity change a worker
+    recorded as a sidecar retype (`retype.py --arity --apply` in its
+    worktree) needs nothing: integrate.py applies it with `--arity`. It stops
+    only when `--arity` lists a call it can't rewrite (a hand-written one
+    outside the unit, an override, a generated call that would need one more
+    argument); the message says which: make those follow on the batch,
+    commit, and `finish` again.
   - A constructor whose parameters a generated derived constructor must pass
     on (`retype.py --arity` refuses a derived constructor that builds its
     base implicitly): rewrite that generated constructor by hand to pass
@@ -316,25 +320,28 @@ instructions support (a `uxtb`/`and #0xff`/`strb`/`cmp ..., uxtb` of that
 register; for a register it only passes on, what its own callee does with
 it), not just a caller passing a byte. It reads reference parameters
 (`RK<type>`: `const Foo&`) like pointers. When it refuses (a hand-written
-definition, a name it can't read: templates, operators, nested types), or
-the callee takes another number of parameters than its name says (a type
-getter named `Unk_<T>(void*)` that never reads its argument), submit the
-caller as m/M with the `RENAME` line in the report: changing the number is
-the coordinator's (`retype.py --arity`, which rewrites generated forwarding
-calls and lists the hand-written calls to change first). That goes for
-members and constructors too (a `vf13` named without the parameter its code
-reads, a constructor that needs one more): `--arity` rewrites every
-declaration of the member in its class's declarations, its generated
-definition, and the generated calls it can tell are its class's (qualified
-by it, or from its own code) and can drop arguments of; it lists the
-hand-written ones, the calls through another object that may be its
-class's, derived constructors that construct it implicitly (a value it
-can't make up), and overrides still of the old parameters (retype those in
-the same run, `--from-file`). Put the RENAME line in your report and say
-which.
+definition, a name it can't read: templates, operators, nested types),
+submit the caller as m/M with the `RENAME` line in the report.
+
+When the callee takes another number of parameters than its name says (a
+type getter named `Unk_<T>(void*)` that never reads its argument), use
+`retype.py <addr> <name> --arity` (a dry run first). That goes for members
+and constructors too (a `vf13` named without the parameter its code reads,
+a constructor that needs one more): `--arity` rewrites every declaration of
+the member in its class's declarations, its generated definition, and the
+generated calls it can tell are its class's (qualified by it, or from its
+own code) and can drop arguments of; it lists the hand-written ones, the
+calls through another object that may be its class's, derived constructors
+that construct it implicitly (a value it can't make up), and overrides
+still of the old parameters (retype those in the same run, `--from-file`).
+Change what it lists in your own unit's files the new way and run it again.
+When it lists nothing, apply it (`--arity --apply`): it re-checks, records
+itself in the sidecar like any retype, and integrate.py replays it with
+`--arity`. When it lists anything outside your unit's files, submit the
+caller as m/M with the `RENAME` line in your report and say which.
 
 Commit only your own files. The coordinator's `tools/integrate.py` applies
 the sidecar's retypes on the stack with `retype.py --apply --no-check
---no-record` before its full check, and commits the declarations it rewrote with the
-data. A retype whose function has been renamed since (neither the name the
+--no-record` (`--arity` when one changes the number of parameters) before its
+full check, and commits the declarations it rewrote with the data. A retype whose function has been renamed since (neither the name the
 worker saw nor the new one) stops the integration like a name conflict.
