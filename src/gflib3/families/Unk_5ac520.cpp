@@ -217,11 +217,6 @@ struct Unk_5e7430 : Unk_239a418 {};
 template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_5e7430>>::__push_back_slow_path<
     Unk_239a418_Ref2<Unk_5e7430>>(Unk_239a418_Ref2<Unk_5e7430>&&);
 
-// 0x71005e83e0
-struct Unk_5e83e0 : Unk_239a418 {};
-template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_5e83e0>>::__push_back_slow_path<
-    Unk_239a418_Ref2<Unk_5e83e0>>(Unk_239a418_Ref2<Unk_5e83e0>&&);
-
 // 0x71005ef250
 struct Unk_5ef250 : Unk_239a418 {};
 template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_5ef250>>::__push_back_slow_path<
@@ -358,10 +353,6 @@ template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_13fdd10>>::__push_back_slo
     Unk_239a418_Ref2<Unk_13fdd10>>(Unk_239a418_Ref2<Unk_13fdd10>&&);
 
 // reserve of vectors of references.
-
-// 0x71005e7880
-struct Unk_5e7880 : Unk_239a418 {};
-template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_5e7880>>::reserve(size_t);
 
 // 0x710061b490
 struct Unk_61b490 : Unk_239a418 {};
