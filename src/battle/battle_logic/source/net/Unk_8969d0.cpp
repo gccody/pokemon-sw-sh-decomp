@@ -5,15 +5,15 @@
 // (one or more TUs). Placeholder names: rename once the classes are known.
 #include "battle/battle_logic/source/net/Unk_8974a0.h"
 
+#include "gflnet3/src/p2p/Unk_23a3578.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 
 // The battle's command channel (Unk_89bca0.cpp), with what's used here.
-class Unk_23b84d0 {
+class Unk_23b84d0 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BtlCmdDataHolder>;
 
     Message Unk_89d700(const pb::TrainerAction& trainerAction, Unk_239a418_Allocator* heap);
-    bool Unk_89d340(const Message& message, u64 peer);
 };
 
 // An array of peers (pointer, count).
@@ -54,7 +54,7 @@ bool Unk_23b7ee8_148::Unk_896b10(const pb::TrainerAction& trainerAction) {
     for (u64 peer : session->field_40) {
         Unk_23b84d0* channel = field_2b0;
         Unk_23b84d0::Message message = channel->Unk_89d700(trainerAction, field_78);
-        channel->Unk_89d340(message, peer);
+        channel->Unk_6b89b0(message, peer);
     }
     return true;
 }
