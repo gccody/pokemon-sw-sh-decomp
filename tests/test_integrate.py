@@ -255,3 +255,67 @@ def test_formatted_sources(tmp_path, monkeypatch):
 def test_has_definitions():
     assert integrate.has_definitions("// 0x71005b2eb0\nvoid Unk_5b2eb0() {}\n")
     assert not integrate.has_definitions('#include "types.h"\n\nstruct Unk_1;\n')
+
+
+def test_generated_renames():
+    """A sidecar rename of a row only a generator defines (u113e530's leafgen
+    `Unk_1121220_call`, really a template's destructor), or one whose explicit
+    instantiation the unit's diff removes (uc0be70's `rehash` instances), is
+    the unit's; not when a hand-written file outside the unit defines the
+    address or calls the old name."""
+    dtor = "_ZN16Unk_113e530_WeakI11Unk_241bec8ED2Ev"
+    rows = [fn(0x1121220, "O", "_Z16Unk_1121220_callPv"), fn(0x1146010, "O", "_Z16Unk_1146010_callPv"),
+            fn(0x1133c50, "U", "_Z16Unk_1133c50_callPv"), fn(0xbc6da0, "O", "_ZN1M6rehashEm"),
+            fn(0x1146020, "U", "")]
+    names = [{"addr": "0x7101121220", "name": dtor},
+             {"addr": "0x7101146010", "name": "_ZN16Unk_113e530_WeakI11Unk_241a148ED2Ev"},  # hand-defined
+             {"addr": "0x7101133c50", "name": "_ZN16Unk_113e530_WeakI1XED2Ev"},  # a hand-written call
+             {"addr": "0x7100bc6da0", "name": "_ZN1N6rehashEm"},                 # not a generator's
+             {"addr": "0x7101146020", "name": "_Z3foov"}]                         # unnamed: a name
+    generated = {"0x7101121220", "0x7101146010", "0x7101133c50", "0x7101146020"}
+    hand, mentioned = {"0x7101146010"}, {"Unk_1133c50_call"}
+    assert integrate.generated_renames(names, rows, generated, hand, mentioned, False) == [
+        {"addr": "0x7101121220", "name": dtor, "old": "_Z16Unk_1121220_callPv"}]
+    got = integrate.generated_renames(names, rows, generated, hand, mentioned, True)
+    assert [g["addr"] for g in got] == ["0x7101121220", "0x7100bc6da0"]
+    assert integrate.free_identifier("_Z16Unk_1121220_callPv") == "Unk_1121220_call"
+    assert integrate.free_identifier("_ZN1M6rehashEm") is None
+    assert integrate.removes_instantiation("-template void M<u32, A>::rehash(unsigned long);\n")
+    assert integrate.removes_instantiation("-template class M<u32, A>;\n")
+    assert not integrate.removes_instantiation("+template void M<int, A>::rehash(unsigned long);\n"
+                                               "-template <typename T> void f(T);\n")
+
+
+def test_rename_problems():
+    """After the build: the unit's files define the new name, nothing defines
+    or calls the old one."""
+    rn = [{"addr": "0x7101121220", "name": "new", "old": "old"}]
+    unit = {"src/a/Unk_113e530.cpp"}
+    assert integrate.rename_problems(rn, {"new": {"src/a/Unk_113e530.cpp", "src/b.cpp"}}, {}, unit) == []
+    assert integrate.rename_problems(rn, {"new": {"src/b.cpp"}}, {}, unit) == [
+        "0x7101121220: the unit's files don't define new"]
+    assert integrate.rename_problems(rn, {"new": unit, "old": {"src/unsorted/leaf/x.cpp"}},
+                                     {"old": {"src/c.cpp"}}, unit) == [
+        "0x7101121220: old is still defined or called in src/c.cpp, src/unsorted/leaf/x.cpp"]
+
+
+def test_drop_generated(tmp_path, monkeypatch):
+    """The renamed functions' generated definitions go: a leaf file's block
+    with its structs (the file when nothing is left), another generator's
+    `// 0x...` block."""
+    leaf = tmp_path / "src" / "unsorted" / "leaf"
+    leaf.mkdir(parents=True)
+    (leaf / "Unk_1121200.cpp").write_text(
+        "// Scope: common\n#include <types.h>\n\nstruct Unk_1121220 {\n    u64 field_0;\n};\n\n"
+        "// 0x7101121220\nvoid Unk_1121220_call(Unk_1121220* self) {\n    self->field_0 = 0;\n}\n\n"
+        "// 0x7101121230\nvoid Unk_1121230_set(void* self) {}\n")
+    (leaf / "Unk_1146010.cpp").write_text(
+        "// Scope: common\n#include <types.h>\n\n// 0x7101146010\nvoid Unk_1146010_call(void* self) {}\n")
+    monkeypatch.setattr(integrate, "ROOT", tmp_path)
+    monkeypatch.setattr(integrate, "git", lambda *a, **k: "src/unsorted/leaf/Unk_1121200.cpp\n"
+                                                         "src/unsorted/leaf/Unk_1146010.cpp")
+    rn = [{"addr": "0x7101121220", "name": "a", "old": "b"}, {"addr": "0x7101146010", "name": "c", "old": "d"}]
+    assert integrate.drop_generated(rn) == ["src/unsorted/leaf/Unk_1121200.cpp", "src/unsorted/leaf/Unk_1146010.cpp"]
+    text = (leaf / "Unk_1121200.cpp").read_text()
+    assert "Unk_1121220" not in text and "// 0x7101121230" in text
+    assert not (leaf / "Unk_1146010.cpp").exists()
