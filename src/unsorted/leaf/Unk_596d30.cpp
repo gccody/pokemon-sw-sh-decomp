@@ -277,6 +277,31 @@ void Unk_59b090_call(const Unk_59b090* self, u64 value) {
     self->field_270->vf8(value);
 }
 
+struct Unk_59b0a0_270 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual u32 vf9();
+};
+
+struct Unk_59b0a0 {
+    u8 _0[0x270];
+    Unk_59b0a0_270* field_270;
+};
+PKMN_OFFSET_ASSERT(Unk_59b0a0, field_270, 0x270);
+
+// 0x710059b0a0
+u8 Unk_59b0a0_call(const Unk_59b0a0* self, void* /*unused*/) {
+    u32 r0 = self->field_270->vf9();
+    return r0;
+}
+
 struct Unk_59b0c0_270 {
     virtual void vf0();
     virtual void vf1();
@@ -383,6 +408,36 @@ PKMN_OFFSET_ASSERT(Unk_59b100, field_270, 0x270);
 // 0x710059b100
 void Unk_59b100_call(const Unk_59b100* self, u64 value) {
     self->field_270->vf13(value);
+}
+
+struct Unk_59b110_270 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual u32 vf14();
+};
+
+struct Unk_59b110 {
+    u8 _0[0x270];
+    Unk_59b110_270* field_270;
+};
+PKMN_OFFSET_ASSERT(Unk_59b110, field_270, 0x270);
+
+// 0x710059b110
+u8 Unk_59b110_call(const Unk_59b110* self, void* /*unused*/) {
+    u32 r0 = self->field_270->vf14();
+    return r0;
 }
 
 struct Unk_59b130_270 {
@@ -511,6 +566,41 @@ PKMN_OFFSET_ASSERT(Unk_59b170, field_270, 0x270);
 // 0x710059b170
 void Unk_59b170_call(const Unk_59b170* self, u64 value) {
     self->field_270->vf18(value);
+}
+
+struct Unk_59b180_270 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual u32 vf19();
+};
+
+struct Unk_59b180 {
+    u8 _0[0x270];
+    Unk_59b180_270* field_270;
+};
+PKMN_OFFSET_ASSERT(Unk_59b180, field_270, 0x270);
+
+// 0x710059b180
+u8 Unk_59b180_call(const Unk_59b180* self, void* /*unused*/) {
+    u32 r0 = self->field_270->vf19();
+    return r0;
 }
 
 struct Unk_59b1a0_270 {
