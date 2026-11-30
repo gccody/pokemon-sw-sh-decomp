@@ -49,7 +49,7 @@ u32 Unk_762930_call(const Unk_762930* self);
 u16 Unk_762940_call(const Unk_762940* self);
 
 // 0x7101367890
-bool Unk_1367890(void* self, u64 id, u32 arg2);
+bool Unk_1367890(void* self, u16 id, u32 arg2);
 
 // 0x7100ead110: a random seed (8 random bytes from the SDK).
 u64 Unk_ead110();
@@ -99,7 +99,7 @@ extern Unk_24ba5a8_Type* Unk_24ba5a8;
 
 // The chance (out of 101) that vf_134aa70 sets an entry's flag: by
 // Unk_134ad20's result, then Unk_1367890's.
-extern const u8 Unk_1aa1c40[2][2];
+extern const u8 Unk_1aa1c40[2][2] __attribute__((visibility("hidden")));
 
 // A slot: whether it's used, then the object written into it.
 struct Unk_134a4a0_Slot {
@@ -197,6 +197,9 @@ void Unk_2431a38::vf9() {
 }
 
 // 0x710134a6d0: how many slots of the entry are used.
+// NON_MATCHING: register allocation: the sum's operands are swapped (add w0,
+// w8, w9 where the original has w9, w8). The flags as u8 or bool, either order,
+// a counting loop and an s32 result all give the same; its inlined copies match.
 u8 Unk_2431a38::Unk_134a6d0(u32 index) {
     if (index < 2) {
         Unk_134a4a0_Entry& entry = field_60.field_0[index];
@@ -206,6 +209,12 @@ u8 Unk_2431a38::Unk_134a6d0(u32 index) {
 }
 
 // 0x710134a700: an object read from a slot.
+// NON_MATCHING: block order: the null return is laid out before the read (the
+// original's is after it, `cmp #2; b.hs`). With the read in the `if` and the
+// null return after it, the object is constructed in the return slot (its
+// store moves before vf5, which becomes a tail call); only `return
+// std::move(object)` there gives the original's code, with its compare as
+// `cmp #1; b.hi`.
 Unk_239a418_Ref<Unk_76f440> Unk_2431a38::Unk_134a700(Unk_239a418_Allocator* allocator,
                                                      u32 index,
                                                      u32 slot) {
@@ -293,7 +302,7 @@ void Unk_2431a38::Unk_134aa70(Unk_239a418_Allocator* allocator) {
         Unk_239a418_Ref<Unk_239a418> owner = Unk_24ba4e0->field_1d8;
         bool flag = Unk_1367890(owner.m_ptr, 0x277, 1);
         if (entry.field_2a0 == 0) {
-            bool result = Unk_134ad20(allocator, i);
+            u32 result = Unk_134ad20(allocator, i);
             if (Unk_24ba5a8->field_98->Unk_Below(101) < Unk_1aa1c40[result][flag]) {
                 entry.field_2a0 = 1;
                 entry.field_298 = Unk_ead110();
