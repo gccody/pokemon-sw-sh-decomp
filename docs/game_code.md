@@ -2182,6 +2182,47 @@ unchanged), none lost. 57 classes are new (slot getters apart, and `vf_type`s,
 kind tests and getters of classes no one had written; 81 in the trial), and
 9 cut getters are defined in their callers' files (21 files); 40 more
 cut definitions didn't work out.
+
+### Type getters' weak copies (`tools/typegen.py`, 2026-11-30)
+
+A forwarder class's `vf_type` and its two thunks are each a `b G`: G is the
+class's inline getter, emitted out of line (a weak copy: its statics through
+the GOT), and too big to be inlined into them. vtables.py wrote the three as
+forwarders to a placeholder `Unk_<G>(void*)`, which can't match: a static in
+a function that isn't inline is internal (`adrp`+`add`, not the GOT). Run 4's
+unit ud03d70 showed it on `0x7100d040c0` (`Unk_d03e70_Object`'s getter):
+written as the class's inline getter it compiles the same as the original.
+That's typegen's forwarder class (`vf_type` and the thunks returning the
+getter, defined inline in the class), which waited on its renames
+(vtables.py's forwarders to `vf_type`, the getter to its type's), off since
+vtables.py couldn't be re-run. `vtables.py write --keep` now reproduces
+master but for 19 files of hand fixes, so they can be on for these classes:
+
+1. `typegen.py write --keep --only <the forwarder classes' functions>`
+   (renames on), its names applied (`funcs.py name --from-file --force`);
+2. `vtables.py write --keep`: it leaves out the forwarders typegen now writes
+   (their address comments). In the files it doesn't reproduce, master's
+   text minus the blocks it dropped (here `Unk_d03a30.cpp` and
+   `Unk_f00600.cpp`, which keep their retyped `Unk_<G>()` forwarders);
+3. check, and keep only the classes all of whose functions matched (`keep`
+   isn't enough: a forwarder class's `vf_type`, matched under vtables.py's
+   name, counts as matched already); again until nothing regresses.
+
+On master at 4191a58c (63,072 matching, 1,150 not): 92 forwarder classes
+had their getter unmatched (90 U, 2 M); typegen selects 82. In a trial of
+all 82, 17 matched whole; written alone, all but one still do (it regressed
+next to them and was left out). With them: 16 getters, 54 `vf_type`s and
+thunks renamed (matched before, as forwarders) and 20 destructors and thunks
+emitted with them, +36 in both games (63,108 matching, 1,149 not), none lost. `0x7100d040c0` is one of
+them (`Unk_23e6640::Unk_GetType`, the vtable's name; the hand-written file's
+`M` copy is gone).
+
+The other 66 don't match: clang inlines the getter into `vf_type` (100-odd
+bytes) where the original tail-calls it. The original's inliner had more
+callers of the getter in its TU (`shouldBeDeferred`, "Type getters and kind
+tests" above); nothing here gives it those. `typegen.py weak` lists what's
+left (76 getters, 21 KB): the getter, the rename it needs, why it isn't
+written, and its callers.
 Two fixes for the classes #420 gave emitted destructors (`emitted_dtors`):
 their `vf_type` thunks, written U on purpose, no longer drop the class from
 an `--only` rewrite, and a bare class whose thunks had matched isn't given

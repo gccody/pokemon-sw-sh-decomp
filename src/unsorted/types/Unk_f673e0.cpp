@@ -50,14 +50,6 @@ public:
     const Unk_239a418_Type* vf_type() override;
 };
 
-// The type 0x71027e15d0.
-struct Unk_27e15d0 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27e15e0::Unk_GetType());
-        return &type;
-    }
-};
-
 // vtable 0x71023ffb88: vf_type and its thunks 0x7100f71770 (+0x48), 0x7100f717e0 (+0x50).
 // Its base and its other functions aren't written here.
 class Unk_23ffb78 : public Unk_239a418 {
@@ -69,6 +61,14 @@ public:
 
     ~Unk_23ffb78() override;
     const Unk_239a418_Type* vf_type() override;
+};
+
+// The type 0x71027e15d0.
+struct Unk_27e15d0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27e15e0::Unk_GetType());
+        return &type;
+    }
 };
 
 // vtable 0x71023ffe10: vf_type and its thunks 0x7100f74540 (+0x48), 0x7100f745f0 (+0x50).

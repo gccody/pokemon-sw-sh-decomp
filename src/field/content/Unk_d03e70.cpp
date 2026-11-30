@@ -4,12 +4,11 @@
 // the objects the classes on Unk_23e14a8 make (src/unsorted/Unk_23e14a8.h,
 // where it is declared by its size only), on Unk_23dea98 (vtable
 // 0x71023deaa8, redeclared here with its base, Unk_23dc940; its type getter
-// is generated, src/unsorted/types/Unk_c836d0.cpp): its constructor, its slots
-// 10, 12, 13, 18, 19 and 47, its D0 and thunks, and its type getter. Its slot
-// 6 and that slot's thunks are Unk_23e6640's and its secondary vtables'
-// (generated, src/unsorted/virtual/Unk_d03a30.cpp): the same class under its
-// vtables' names. Its D2 is Unk_23dc940's. Placeholder names: rename once the
-// classes are known.
+// is generated, in src/unsorted/types): its constructor, its slots 10, 12,
+// 13, 18, 19 and 47, its D0 and thunks. Its slot 6, that slot's thunks and its
+// type getter are Unk_23e6640's (generated, src/unsorted/types/Unk_d04050.cpp):
+// the same class under its vtable's name. Its D2 is Unk_23dc940's.
+// Placeholder names: rename once the classes are known.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -131,17 +130,8 @@ void Unk_d03e70_Object::vf47() {
     Unk_23dea98::vf47();
 }
 
-// NON_MATCHING: the original is the class's inline type getter
-// (Unk_d03e70_Object::Unk_GetType), emitted out of line: its type and guard
-// are weak, loaded through the GOT, where this function's own static is
-// addressed directly (adrp+add), and the fast path's blocks are laid out
-// differently. Written as that getter (inline, its statics in it), it compiles
-// the same as the original, but under the getter's name, with this function a
-// tail call to it: the name is the generated vf6's (0x7100d04050), so it stays.
-// 0x7100d040c0: its type, whose parent is Unk_23dea98's. Its slot 6
-// (0x7100d04050, generated as Unk_23e6640::vf6) and the thunks of that slot
-// call it.
-const Unk_239a418_Type* Unk_d040c0(void*) {
-    static Unk_239a418_Type type(Unk_23dea98::Unk_GetType());
-    return &type;
-}
+// Its type getter (0x7100d040c0, the class's inline Unk_GetType emitted out
+// of line), slot 6 and that slot's thunks, which tail-call it, are written by
+// tools/typegen.py under the vtable's name, Unk_23e6640
+// (src/unsorted/types/Unk_d04050.cpp): the getter is defined inline in the
+// class there, so its weak copy is emitted with them, as in the original.

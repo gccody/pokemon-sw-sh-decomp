@@ -6,6 +6,11 @@
 
 #include "gflib3/Unk_239a418.h"
 
+// The type 0x71027d6250: its getter is out of line.
+struct Unk_2399d08 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
 // The type 0x7102774038.
 struct Unk_2399590 {
     static const Unk_239a418_Type* Unk_GetType() {
@@ -28,17 +33,29 @@ public:
     const Unk_239a418_Type* vf_type() override;
 };
 
-// The type 0x7102777228.
-struct Unk_2399bf0 {
+// vtable 0x7102399e48: vf_type and its thunks 0x71005dd350 (+0x48), 0x71005dd3c0 (+0x50).
+// Its base and its other functions aren't written here.
+class Unk_2399e38 : public Unk_239a418 {
+public:
     static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
+        static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
         return &type;
     }
+
+    ~Unk_2399e38() override;
+    const Unk_239a418_Type* vf_type() override;
 };
 
 // 0x71005d5870
 // 0x71005d58f0
 // 0x71005d5900
 const Unk_239a418_Type* Unk_2399708::vf_type() {
+    return Unk_GetType();
+}
+
+// 0x71005dd2c0
+// 0x71005dd350
+// 0x71005dd3c0
+const Unk_239a418_Type* Unk_2399e38::vf_type() {
     return Unk_GetType();
 }

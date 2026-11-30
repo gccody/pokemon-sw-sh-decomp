@@ -448,3 +448,20 @@ def test_render_declares_the_base_stub_before_its_class():
     assert stub < src.index("class Unk_C : public Unk_B {")
     assert "    const Unk_239a418_Type* vf_type() override;\n    virtual void vf7();\n};" in src
     assert "~Unk_C()" not in src and "// 0x7100000101\n" in src
+
+
+def test_weak_copies():
+    """The forwarder classes whose getter isn't O, with what selection did."""
+    from types import SimpleNamespace
+
+    rows = {0x100: SimpleNamespace(status="U", name="_Z5Unk_1Pv"), 0x200: SimpleNamespace(status="O", name="g"),
+            0x300: SimpleNamespace(status="M", name="_Z5Unk_3Pv")}
+    t = SimpleNamespace(rows=rows)
+    a = T.ClassPlan("Unk_A", 1, 0x10, [(0x48, 0x14), (0x50, 0x18)], 7, forward=0x100)
+    b = T.ClassPlan("Unk_B", 2, 0x20, [], 8, forward=0x200)       # matched: not listed
+    c = T.ClassPlan("Unk_C", 3, 0x30, [], 9, forward=0x300)
+    d = T.ClassPlan("Unk_D", 4, 0x40, [], 9)                      # not a forwarder
+    ws = T.weak_copies(t, [a, b, c, d], {7: "Unk_A::Unk_GetType()"}, [(a, [])], ["Unk_C: its getter's chain or name"])
+    assert [(w.getter, w.rename, w.callers, w.why) for w in ws] == [
+        (0x100, "_ZN5Unk_A11Unk_GetTypeEv", [0x10, 0x14, 0x18], "selected (write writes it)"),
+        (0x300, None, [0x30], "its getter's chain or name")]

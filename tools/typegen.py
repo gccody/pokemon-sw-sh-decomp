@@ -7,6 +7,7 @@
     python tools/typegen.py write --names n.csv --keep  # a re-run: what's written stays as it is
     python tools/typegen.py keep --names trial.csv --log trial.log --base before.log --out keep.txt
     python tools/typegen.py write --no-renames ...      # vtables.py's functions keep their names
+    python tools/typegen.py weak                        # forwarder classes' getters not matched yet
 
 A class on gflib3's reference-counted object (src/gflib3/Unk_239a418.h)
 overrides the object's `vf_type`, which returns the class's type descriptor:
@@ -102,6 +103,14 @@ dropped. Renaming vtables.py's functions (a forwarder class's slots to
 vf_type and its thunks, a forwarder's callee `Unk_<G>(void*)` to its type's
 getter) needs `vtables.py write` run afterwards; `--no-renames` leaves them
 alone, for when it can't be.
+
+`weak` lists the forwarder classes whose getter isn't matched yet: the
+out-of-line weak copy of the class's inline getter (`Unk_<G>(void*)`, named
+by vtables.py's forwarders) and what it's renamed to, with why it isn't
+written (or that a trial with renames would write it). The renames are what
+matched for them: the getter defined inline in the class, vf_type and its
+thunks returning it, in one file here (docs/game_code.md, "Type getters'
+weak copies").
 """
 from __future__ import annotations
 
@@ -1263,6 +1272,55 @@ def cmd_census(t: Types, args) -> None:
         print(f"  left out: {k:5} {why}")
 
 
+@dataclass
+class WeakCopy:
+    """A forwarder class's getter not matched yet (cmd_weak)."""
+    getter: int
+    cls: str
+    status: str
+    name: str
+    rename: str | None   # its type's getter, what write names it (None: no expression for its type)
+    callers: list[int]   # vf_type and its two thunks (vtables.py's forwarders until write renames them)
+    why: str             # "selected", or why write leaves it out
+
+
+def weak_copies(t: Types, classes: list[ClassPlan], expr: dict[int, str], keep: list,
+                skipped: list[str]) -> list[WeakCopy]:
+    """The forwarder classes of plan() whose getter (c.forward) isn't O,
+    with what selection() did with them (`keep`, `skipped`)."""
+    kept = {c.name for c, _ in keep}
+    why: dict[str, str] = {}
+    for s in skipped:
+        n, _, w = s.partition(": ")
+        why.setdefault(n, w)
+    out = []
+    for c in classes:
+        r = t.rows.get(c.forward) if c.forward is not None else None
+        if r is None or r.status == "O":
+            continue
+        rename = getter_symbol(expr[c.top]) if c.top in expr else None
+        w = "selected (write writes it)" if c.name in kept else why.get(c.name, "not selected (a function of it isn't free)")
+        out.append(WeakCopy(c.forward, c.name, r.status, r.name, rename, [c.vf_type] + [a for _, a in c.thunks], w))
+    return sorted(out, key=lambda x: x.getter)
+
+
+def cmd_weak(t: Types, args) -> None:
+    from collections import Counter
+
+    taken, _ = taken_classes(ROOT / "src")
+    classes, expr, _ = plan(t, taken, set())
+    keep, _, skipped = selection(t, None)
+    ws = weak_copies(t, classes, expr, keep, skipped)
+    for w in ws:
+        callers = ", ".join(f"0x{a + BASE:x} {t.rows[a].name or '-'}" for a in w.callers if a in t.rows)
+        print(f"0x{w.getter + BASE:x} {t.m.sizes[w.getter]:4} {w.status} {w.name or '-'} -> {w.rename or '?'}  "
+              f"[{w.cls}: {w.why}]  callers: {callers}")
+    n = sum(t.m.sizes[w.getter] for w in ws)
+    print(f"{len(ws)} forwarder classes' getters not matched ({n} bytes)")
+    for why, k in Counter(w.why for w in ws).most_common():
+        print(f"  {k:5} {why}")
+
+
 def key(c) -> int:
     """Where a class's vf_type or a kind test is."""
     return c.addr if isinstance(c, KindPlan) else c.vf_type
@@ -1362,13 +1420,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("census")
+    sub.add_parser("weak", help="forwarder classes whose getter (a weak copy) isn't matched, and its rename")
     w = sub.add_parser("write")
     w.add_argument("--names", type=Path, required=True)
     w.add_argument("--only", type=Path)
     w.add_argument("--keep", action="store_true",
                    help="also keep what src/unsorted/types writes now (its address comments): "
                         "on its own, a re-run that changes nothing")
-    for p in (sub.choices["census"], w):
+    for p in (sub.choices["census"], sub.choices["weak"], w):
         p.add_argument("--no-renames", action="store_true",
                        help="leave vtables.py's functions alone: its forwarders and their callees keep their names "
                             "(when vtables.py write isn't run after this)")
@@ -1383,7 +1442,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     t = load()
     t.renames = not args.no_renames
-    {"census": cmd_census, "write": cmd_write}[args.cmd](t, args)
+    {"census": cmd_census, "weak": cmd_weak, "write": cmd_write}[args.cmd](t, args)
     return 0
 
 

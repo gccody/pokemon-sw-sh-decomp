@@ -79,8 +79,8 @@ void Unk_eb8cb0(Unk_23f6328* self);
 // The parts' functions (0x71014b70f0): sets their state.
 void Unk_14b70f0(void* self, u32 state);
 
-// The types 0x71027e0b00 and 0x71027e0af0 (as src/unsorted/types/Unk_eb85d0.cpp
-// has them): with their getters inlined, the test of the second is too big
+// The types 0x71027e0b00 and 0x71027e0af0 (as src/unsorted/types has them):
+// with their getters inlined, the test of the second is too big
 // to inline (0x7100eb85d0).
 struct Unk_2441f08 {
     static const Unk_239a418_Type* Unk_GetType();
