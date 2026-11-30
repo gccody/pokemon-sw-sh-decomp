@@ -283,11 +283,18 @@ def rename_problems(renames: list[dict], defined: dict[str, set[str]], reference
     defines or refers to. `defined`/`referenced` map symbol names to the
     (repository-relative) sources of the objects that define or refer to
     them."""
+    def sources(table: dict[str, set[str]], name: str) -> set[str]:
+        # A local symbol is named `<symbol>@<file stem>` (CONTRIBUTING.md): the objects
+        # define the bare symbol, in the file of that stem.
+        sym, at, stem = name.partition("@")
+        found = table.get(sym, set())
+        return {f for f in found if Path(f).stem == stem} if at else found
+
     out = []
     for rn in renames:
-        if not defined.get(rn["name"], set()) & unit_files:
+        if not sources(defined, rn["name"]) & unit_files:
             out.append(f"{rn['addr']}: the unit's files don't define {rn['name']}")
-        users = sorted(defined.get(rn["old"], set()) | referenced.get(rn["old"], set()))
+        users = sorted(sources(defined, rn["old"]) | sources(referenced, rn["old"]))
         if users:
             out.append(f"{rn['addr']}: {rn['old']} is still defined or called in {', '.join(users)}")
     return out
