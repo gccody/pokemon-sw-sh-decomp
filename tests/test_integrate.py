@@ -189,6 +189,10 @@ def test_drop_stale():
     assert "class Unk_23f6e78" not in out           # left with nothing: dropped
     assert "class Unk_23f6de0" in out and "// 0x7100ec6420" in out   # still has a member (claims.py's)
     assert "void Unk_ec3210(void* self);" in out and "Unk_23f6f00::vf0" in out
+    # an empty body on the definition's line goes too
+    text = GENERATED.replace("void Unk_23f6de0::vf6() {\n    Unk_ec65c0(this);\n}\n", "void Unk_23f6de0::vf6() {}\n")
+    out = integrate.drop_stale(text, renames[:1])
+    assert "0x7100ec6410" not in out and "vf6() {}" not in out and "// 0x7100ec6420\nu32 Unk_23f6de0::vf10()" in out
 
 
 def test_claim_renames():
