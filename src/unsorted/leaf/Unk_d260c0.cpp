@@ -12,7 +12,7 @@ u32 Unk_d260c0_call() {
 }
 
 // 0x7100d29850
-u32 Unk_d29850() {
+u32 Unk_d29850(const s64&) {
     return 0;
 }
 
