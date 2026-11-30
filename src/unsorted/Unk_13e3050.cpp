@@ -203,10 +203,17 @@ public:
 
     // Destroys the last `n` scripts.
     void DestroyLast(u64 n) {
-        Unk_2435e88_Ref* p = field_b0.m_data + field_b0.m_size - n;
-        for (u64 i = n; i != 0; --i, ++p)
-            p->~Unk_239a418_Ref();
+        Unk_2435e88_Ref* last = field_b0.m_data + field_b0.m_size;
+        DestroyN(last - n, n);
         field_b0.m_size -= n;
+    }
+
+    static void DestroyN(Unk_2435e88_Ref* p, u64 n) {
+        while (n) {
+            --n;
+            p->~Unk_239a418_Ref();
+            ++p;
+        }
     }
 
     Unk_239a418_Allocator* field_60;
@@ -273,24 +280,31 @@ Unk_2435e88_Ref Unk_2435e88::Unk_13e35e0(const Unk_5cfaf0_Name& name) {
 
 // 0x71013e3690
 Unk_2435e88_Ref Unk_2435e88::Unk_13e3690(const Unk_5cfaf0_Name& name) {
-    return Find(name);
+    Unk_2435e88_Iter it = std::find_if(begin(), end(), [&name](const Unk_2435e88_Ref& script) {
+        return script.m_ptr->NameHash() == name.field_0;
+    });
+    if (it == end())
+        return Unk_2435e88_Ref();
+    return Unk_2435e88_Ref(it->Get());
 }
 
-// 0x71013e3740: the script of that name, made (and added) when there's none
-// and the name is under the mount.
+// 0x71013e3740: the script of that name, made (and added) when there's none,
+// unless the name is under the mount.
 Unk_239a418_Ref<Unk_2435f38> Unk_13e3740(Unk_239a418* object, const Unk_5cfaf0_Name& name) {
     Unk_2435e88* owner = static_cast<Unk_2435e88*>(object);
     if (Unk_2435e88_Ref found = owner->Find(name); found.m_ptr != nullptr)
         return found;
-    if (strncmp(name.field_8, owner->field_110, strlen(owner->field_110)) != 0)
+    if (strncmp(name.field_8, owner->field_110, strlen(owner->field_110)) == 0)
         return Unk_2435e88_Ref();
     Unk_2436008* created = Unk_Create<Unk_2436008>(owner->field_60);
     Unk_2435e88_Ref script(created);
     Unk_13e5d60(created, name);
-    Unk_13e41f0(&owner->field_b0, script);
+    Unk_13e41f0(&owner->field_b0, Unk_2435e88_Ref(created));
     return script;
 }
 
+// NON_MATCHING: register allocation: the array's data and size swap registers (x8/x9),
+// so the two paths that update the size aren't kept apart.
 // 0x71013e39a0: drops the scripts of that name, but those in states 1, 2 and 4.
 void Unk_2435e88::Unk_13e39a0(const Unk_5cfaf0_Name& name) {
     u64 hash = name.field_0;
@@ -310,6 +324,8 @@ void Unk_2435e88::Unk_13e39a0(const Unk_5cfaf0_Name& name) {
           end());
 }
 
+// NON_MATCHING: register allocation: the array's data and size swap registers (x8/x9),
+// so the two paths that update the size aren't kept apart.
 // 0x71013e3b40: drops the scripts of that name.
 void Unk_2435e88::Unk_13e3b40(const Unk_5cfaf0_Name& name) {
     u64 hash = name.field_0;
