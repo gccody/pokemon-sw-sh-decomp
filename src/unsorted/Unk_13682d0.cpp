@@ -35,6 +35,43 @@ u32 Unk_786fe0_get(const Unk_786fe0* self);
 // 0x7101366cd0: tidies the table of `kind` and gives its count of entries.
 u32 Unk_1366cd0(Unk_2432458* self, s32 kind);
 
+// Moves the entry at `from` of the table of `kind` to `to`, shifting the
+// ones between.
+static inline void MoveEntry(Unk_2432458* self, s32 kind, u32 from, u32 to) {
+    if (from == to)
+        return;
+    u32 count;
+    Unk_1366540_Entry* table = Unk_13682d0_GetTable(self, kind, &count);
+    if (table == nullptr)
+        return;
+    if (from >= count || to >= count)
+        return;
+    Unk_1366540_Entry entry = table[from];
+    if (from < to) {
+        for (u32 i = from; i < to; i++)
+            table[i] = table[i + 1];
+    } else {
+        for (s32 i = from; i > static_cast<s32>(to); i--)
+            table[i] = table[i - 1];
+    }
+    table[to] = entry;
+}
+
+// 0x71013682d0: moves the flagged entries of `kind` with an id to the front,
+// in their order.
+void Unk_13682d0(Unk_2432458* self, s32 kind) {
+    u32 count;
+    const Unk_13682d0_Entry* table =
+        reinterpret_cast<const Unk_13682d0_Entry*>(Unk_13682d0_GetTable(self, kind, &count));
+    u32 moved = 0;
+    for (u32 i = 0; i < count; i++) {
+        if (table[i].field_0_31 && table[i].field_0 != 0) {
+            MoveEntry(self, kind, i, moved);
+            moved++;
+        }
+    }
+}
+
 // 0x71013687b0: sorts the entries of `kind` by their ids' Unk_786c50.
 void Unk_13687b0(Unk_2432458* self, s32 kind) {
     u32 count = Unk_1366cd0(self, kind);
