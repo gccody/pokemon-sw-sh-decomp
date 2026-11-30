@@ -4,11 +4,14 @@
 // the camp object this TU constructs. Placeholder names: rename once the
 // class is known.
 #include <bitset>
+#include <vector>
 
 #include <types.h>
 
 #include "contents/pokecamp/source/Unk_113e530.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflnet3/src/p2p/Unk_6b8ad0.h"
+#include "unsorted/Unk_2771620.h"
 
 struct Unk_113e990_Flags {
     u8 _0[0x8];
@@ -77,3 +80,23 @@ PKMN_OFFSET_ASSERT(Unk_241a148, field_60, 0x60);
 // 0x710113edb0
 template Unk_239a418_Ref<Unk_241a148> Unk_113edb0<Unk_241a148>(Unk_239a418_Allocator* allocator,
                                                                Unk_241a068*&& owner);
+
+// A protobuf message (its type isn't known: the vector only destroys it,
+// through its vtable).
+class Unk_113f020_Message {
+public:
+    virtual ~Unk_113f020_Message();
+};
+
+// What the camp object keeps in its vector at +0xc8 (0x30 bytes): a word (a
+// peer?) and a message with the heap it was made from.
+struct Unk_113f020_Entry {
+    u64 field_0;
+    Unk_6b8ad0_Message<Unk_113f020_Message> field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_113f020_Entry, field_8, 0x8);
+PKMN_SIZE_ASSERT(Unk_113f020_Entry, 0x30);
+
+// 0x710113f020
+template void std::vector<Unk_113f020_Entry, Unk_2771620_Allocator<Unk_113f020_Entry>>::reserve(
+    size_t);
