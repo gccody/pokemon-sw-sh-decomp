@@ -88,10 +88,8 @@ void Unk_23cfe98::vf3(u64 index) {
         resource->vf16(m_entries[index].field_10);
 }
 
-// 0x7100b4ce60, 0x7100b4cea0 (D0)
-Unk_23cfec8::~Unk_23cfec8() {
-    vf3();
-}
+// 0x7100b4ce60, 0x7100b4cea0 (D0): inline in the class, emitted here with
+// the vtable.
 
 // 0x7100b4cee0
 void Unk_23cfec8::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {

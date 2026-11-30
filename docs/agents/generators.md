@@ -169,7 +169,11 @@ page gave, each with a check.py count on its own base:
   outer constructors that call the inner one out of line are generated too
   (`holders/Constructors.cpp`, +7). The outer D2 and vf3 are inline in the
   header (Unk_23cfe40's D2 inlines them), except the 5 M D2s, which it
-  calls (inline, their D0 would inline them).
+  calls (inline, their D0 would inline them). An inline D2 calls
+  `Outer::vf3()` qualified: in a TU without the outer vtable a plain
+  `vf3()` stays virtual once inlined. The hand-written pairs whose D2
+  Unk_23cfe40's inlines (Unk_23cfec8, Unk_23d0270, Unk_23d0618,
+  Unk_23d0680) have it inline the same way.
 - Family 9, gflib3's path joins and makers (`tools/pathgen.py`, `src/unsorted/paths`,
   +107, and +2 in `src/unsorted/Unk_5e20.cpp`): a maker with its join, one TU each,
   found from the hand-written pair's shapes (`0x7100005e20`, `0x7100010530`), the

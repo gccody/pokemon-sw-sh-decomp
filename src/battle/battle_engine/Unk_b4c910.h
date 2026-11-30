@@ -81,7 +81,9 @@ PKMN_SIZE_ASSERT(Unk_23cff00, 0x128);
 
 class Unk_23cfec8 {
 public:
-    virtual ~Unk_23cfec8();
+    // 0x7100b4ce60, 0x7100b4cea0 (D0, Unk_b4c910.cpp), inline: Unk_23cfe40's
+    // D2 inlines it.
+    virtual ~Unk_23cfec8() { Unk_23cfec8::vf3(); }
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     virtual void vf3();
     virtual bool vf4();
@@ -172,9 +174,30 @@ class Unk_23d0618 {
 public:
     // 0x7100b4c910 (Unk_b4c910.cpp)
     Unk_23d0618();
-    virtual ~Unk_23d0618();
+    // 0x7100b54a40, 0x7100b54b10 (D0, Unk_b54690.cpp), inline: Unk_23cfe40's
+    // D2 inlines it.
+    virtual ~Unk_23d0618() { Unk_23d0618::vf3(); }
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
-    virtual void vf3();
+    // 0x7100b54c40 (Unk_b54690.cpp), inline: Unk_23cfe40's D2 inlines it.
+    virtual void vf3() {
+        if (!m_loaded)
+            return;
+        for (u64 i = 0; i < 20; i++) {
+            Unk_7be720_Entry& record = Unk_27d86b8->m_entries[i];
+            if (record.field_0) {
+                record.field_0->~Unk_239f910();
+                record.field_0 = nullptr;
+                record.field_8->vf3(record.field_10, record.field_18, 8);
+                record.field_10 = nullptr;
+                record.field_18 = 0;
+                record.field_8 = nullptr;
+            }
+            Unk_7c2da0 handle;
+            Unk_7c2da0_set(&handle);
+            m_handles[i] = handle;
+        }
+        m_loaded = false;
+    }
     virtual bool vf4();
 
     // 0x7100b550c0 (Unk_b54ea0.cpp): takes a handle to each record's
@@ -194,7 +217,9 @@ class Unk_23d0680 {
 public:
     // 0x7100b4c9f0 (Unk_b4c910.cpp)
     Unk_23d0680();
-    virtual ~Unk_23d0680();
+    // 0x7100b55470, 0x7100b55540 (D0, Unk_b54ea0.cpp), inline: Unk_23cfe40's
+    // D2 inlines it.
+    virtual ~Unk_23d0680() { Unk_b55670_Body(); }
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     virtual void vf3();
     virtual bool vf4();
@@ -202,8 +227,8 @@ public:
     // 0x7100b55a50: takes a handle to each record's resource.
     void Unk_b55a50();
 
-    // vf3's body (0x7100b55670), inline here for the destructors
-    // (Unk_b54ea0.cpp), which inline vf3: vf3 itself is in ub55670's range.
+    // vf3's body (0x7100b55670), inline here for the destructor, which
+    // inlines vf3 (vf3 itself is in Unk_b55670.cpp).
     void Unk_b55670_Body() {
         if (!m_loaded)
             return;

@@ -36,7 +36,7 @@ public:
     // 0x7100b4c690 (Constructors.cpp)
     Unk_23d04e0();
     // 0x7100b52cd0, 0x7100b52da0 (D0)
-    virtual ~Unk_23d04e0() { vf3(); }
+    virtual ~Unk_23d04e0() { Unk_23d04e0::vf3(); }
     // 0x7100b52e70 (Unk_b52bd0.cpp)
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     // 0x7100b52ed0

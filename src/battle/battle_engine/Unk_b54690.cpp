@@ -8,10 +8,8 @@ Unk_23d0650::Unk_23d0650() : m_entries() {
     Unk_27d86b8 = this;
 }
 
-// 0x7100b54a40, 0x7100b54b10 (D0)
-Unk_23d0618::~Unk_23d0618() {
-    vf3();
-}
+// 0x7100b54a40, 0x7100b54b10 (D0) and 0x7100b54c40 (vf3): inline in the
+// class, emitted here with the vtable.
 
 // 0x7100b54be0
 void Unk_23d0618::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {
@@ -20,27 +18,6 @@ void Unk_23d0618::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {
     (*callback)(arg0, arg1);
     Unk_b550c0();
     m_loaded = true;
-}
-
-// 0x7100b54c40
-void Unk_23d0618::vf3() {
-    if (!m_loaded)
-        return;
-    for (u64 i = 0; i < 20; i++) {
-        Unk_7be720_Entry& record = Unk_27d86b8->m_entries[i];
-        if (record.field_0) {
-            record.field_0->~Unk_239f910();
-            record.field_0 = nullptr;
-            record.field_8->vf3(record.field_10, record.field_18, 8);
-            record.field_10 = nullptr;
-            record.field_18 = 0;
-            record.field_8 = nullptr;
-        }
-        Unk_7c2da0 handle;
-        Unk_7c2da0_set(&handle);
-        m_handles[i] = handle;
-    }
-    m_loaded = false;
 }
 
 // 0x7100b54cf0
