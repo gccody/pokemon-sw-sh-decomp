@@ -143,3 +143,16 @@ struct Unk_1311c60;
 void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
 void Unk_1314a80(void* self, u32 index, void* words, u8 arg3, u8 arg4);
 void Unk_1315b90(void* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
+
+// Puts the message's words (field_700.field_30, field_38/3a) in the view's
+// text and its pane of the message's label.
+static inline void Unk_ae3230_SetWords(Unk_23ca420* self) {
+    Unk_239a418_Ref<Unk_239a418> words = self->field_b30;
+    const char* label = self->field_700.field_8;
+    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(self->field_b30.Get()), self->field_700.field_30);
+    Unk_1314a80(self->field_b38.m_ptr, 0, self->field_b30.m_ptr, self->field_700.field_38,
+                self->field_700.field_3a);
+    Unk_ae3230_SetPane(self->field_b28.m_ptr, Unk_5cfaf0_Name::Hash(label), self->field_b30);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(self->field_b38.m_ptr), words.m_ptr,
+                     self->field_b30.m_ptr);
+}
