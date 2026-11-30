@@ -71,6 +71,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT  # noqa: E402
 
+# attribute specifiers between a class key and its name: `class alignas(16) Unk_x`,
+# `struct [[nodiscard]] Foo`, `class __attribute__((visibility("hidden"))) Foo`
+CLASS_ATTRS = r"(?:(?:alignas\s*\([^()]*\)|\[\[[^\]]*\]\]|__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\))\s*)*"
 # `Unk_<hex>` (a placeholder, in whatever namespace a generated file puts it),
 # a qualified RTTI name (`nn::nex::IORequestContext`), or a global one (`::Foo`).
 CLAIM_RE = re.compile(r"^// claims ((?:\w+::)*Unk_[0-9a-f]+|(?:\w+::)+\w+|::\w+)\s*$", re.M)
@@ -132,7 +135,8 @@ def declared_classes(text: str) -> set[str]:
     code = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', code)
     out: set[str] = set()
     stack: list[str | None] = []
-    tok = re.compile(r"\bnamespace\s+((?:\w+::)*\w+)\s*\{|\b(?:class|struct)\s+(\w+)\b(?:\s+final\b)?"
+    tok = re.compile(r"\bnamespace\s+((?:\w+::)*\w+)\s*\{|\b(?:class|struct)\s+" + CLASS_ATTRS
+                     + r"(\w+)\b(?:\s+final\b)?"
                      r"(?:\s*:[^;{}()]*)?\s*\{|[{}]")
     for m in tok.finditer(code):
         name = m[1] or m[2]
@@ -178,7 +182,7 @@ def _brace_end(lines: list[str], i: int) -> int:
     return len(lines)
 
 
-CLASS_HEAD = re.compile(r"^(?:class|struct) (\w+)\b")
+CLASS_HEAD = re.compile(r"^(?:class|struct) " + CLASS_ATTRS + r"(\w+)\b")
 # (a lookahead: a constructor or destructor starts with its class, at column 0)
 DEF_HEAD = re.compile(r"^(?=[^\s/#]).*?\b((?:\w+::)*\w+)::(~?\w+)\s*\(")
 NAMESPACE_OPEN = re.compile(r"^namespace (\w+(?:::\w+)*) \{\s*(?://.*)?$")

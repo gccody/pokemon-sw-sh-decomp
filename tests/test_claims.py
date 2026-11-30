@@ -295,6 +295,18 @@ def test_declared_classes():
                                         "a::b::C"}
 
 
+def test_declared_classes_with_attributes(tmp_path):
+    """Attributes between the class key and the name (run 4's uadcdd0: `class alignas(16) Unk_<hex>`)."""
+    text = ("class alignas(16) Unk_23a9048 : public Unk_23f4660 {\n};\nstruct alignas(0x10) Unk_2 final {\n};\n"
+            'class __attribute__((visibility("hidden"))) Unk_3 {\n};\nstruct [[gnu::packed]] Unk_4 {\n};\n'
+            "struct __attribute__((aligned(16))) alignas(16) Unk_5 : B<int> {\n};\n")
+    assert C.declared_classes(text) == {"Unk_23a9048", "Unk_2", "Unk_3", "Unk_4", "Unk_5"}
+    assert [b.name for b in C.blocks(text) if b.kind == "class"] == ["Unk_23a9048", "Unk_2", "Unk_3", "Unk_4", "Unk_5"]
+    _tree(tmp_path, "// claims Unk_2399648\nclass alignas(16) Unk_2399648 : public Unk_2399708 {\n};\n")
+    C.apply(tmp_path)
+    assert C.lint(tmp_path) == []
+
+
 def test_strip_a_namespaced_class():
     s = C.strip(LIBRARY, {"nn::nex::IORequestContext"})
     assert s.addresses == ["71015f9500", "71015f9510"] and len(s.removed) == 2
