@@ -58,18 +58,9 @@ public:
 PKMN_OFFSET_ASSERT(Unk_2398af8_Callable, storage, 0x20);
 PKMN_SIZE_ASSERT(Unk_2398af8_Callable, 0x80);
 
-// The type 0x71027715a0, the parent of Unk_2398848's. Its getter is too big
-// to be inlined: the interfaces' vf_type tail-call it (0x71005b2f90).
-struct Unk_27715a0 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-};
-
 // What names an entry of one of Unk_2398848's vectors: whether it names one,
-// and its index (slots 24-28 take it by reference; slot 9, 0x71005b0cc0,
-// returns one, found or not).
+// and its index (each vector's find slot returns one, found or not; the
+// others take it by reference).
 struct Unk_2398848_Id {
     bool field_0;
     u32 field_4;
@@ -77,34 +68,38 @@ struct Unk_2398848_Id {
 PKMN_SIZE_ASSERT(Unk_2398848_Id, 0x8);
 PKMN_OFFSET_ASSERT(Unk_2398848_Id, field_4, 0x4);
 
-// The interface at +0x48: Unk_239a458's slots, then 28 of its own. The last
-// four set the callables Unk_2398848 keeps. Slots 24-29 are the ones on its
-// vector at +0xf8 (Unk_2398848_Trigger); the others' signatures aren't
-// written yet. Its vf_type is 0x71005b2f10
-// (named _ZN11Unk_2398af83vf5Ev by tools/typegen.py, src/unsorted/types/
-// Unk_5b2f10.cpp); the interface at +0x50's (0x71005b2f20) returns the same
-// type.
+// A weak reference to one of the values (src/gflib3/Unk_5b4370.h).
+struct Unk_5b9680_Weak;
+
+// The interface at +0x48: Unk_239a458's slots, then 28 of its own. Slot 6
+// makes a weak reference to a value from its name. Then each of Unk_2398848's
+// four vectors (u32s at +0x68, floats at +0x98, bools at +0xc8, triggers at
+// +0xf8) has five slots: its size, the id of the entry with a name, an
+// entry's name, set and get its value. The triggers' flag follows (set, get),
+// then slot 29 clears them, and the last four set the callables Unk_2398848
+// keeps. Its vf_type is 0x71005b2f10 (named _ZN11Unk_2398af83vf5Ev by
+// tools/typegen.py, src/unsorted/types/Unk_5b2f10.cpp).
 class Unk_2398af8 : public Unk_239a458 {
 public:
-    const Unk_239a418_Type* vf_type() override { return Unk_27715a0::Unk_GetType(); }
-    virtual void vf6() = 0;
-    virtual void vf7() = 0;
-    virtual void vf8() = 0;
-    virtual void vf9() = 0;
-    virtual void vf10() = 0;
-    virtual void vf11() = 0;
-    virtual void vf12() = 0;
-    virtual void vf13() = 0;
-    virtual void vf14() = 0;
-    virtual void vf15() = 0;
-    virtual void vf16() = 0;
-    virtual void vf17() = 0;
-    virtual void vf18() = 0;
-    virtual void vf19() = 0;
-    virtual void vf20() = 0;
-    virtual void vf21() = 0;
-    virtual void vf22() = 0;
-    virtual void vf23() = 0;
+    const Unk_239a418_Type* vf_type() override;
+    virtual Unk_5b9680_Weak vf6(const Unk_8a9570_Name& name) = 0;
+    virtual u32 vf7() = 0;
+    virtual Unk_2398848_Id vf8(const Unk_8a9570_Name& name) = 0;
+    virtual const Unk_8a9570_Name& vf9(const Unk_2398848_Id& id) = 0;
+    virtual void vf10(const Unk_2398848_Id& id, s32 value) = 0;
+    virtual s32 vf11(const Unk_2398848_Id& id) = 0;
+    virtual u32 vf12() = 0;
+    virtual Unk_2398848_Id vf13(const Unk_8a9570_Name& name) = 0;
+    virtual const Unk_8a9570_Name& vf14(const Unk_2398848_Id& id) = 0;
+    virtual void vf15(const Unk_2398848_Id& id, f32 value) = 0;
+    virtual f32 vf16(const Unk_2398848_Id& id) = 0;
+    virtual u32 vf17() = 0;
+    virtual Unk_2398848_Id vf18(const Unk_8a9570_Name& name) = 0;
+    virtual const Unk_8a9570_Name& vf19(const Unk_2398848_Id& id) = 0;
+    virtual void vf20(const Unk_2398848_Id& id, bool value) = 0;
+    virtual bool vf21(const Unk_2398848_Id& id) = 0;
+    virtual u32 vf22() = 0;
+    virtual Unk_2398848_Id vf23(const Unk_8a9570_Name& name) = 0;
     virtual const Unk_8a9570_Name& vf24(const Unk_2398848_Id& id) = 0;
     virtual void vf25(const Unk_2398848_Id& id, bool value) = 0;
     virtual bool vf26(const Unk_2398848_Id& id) = 0;
@@ -121,16 +116,35 @@ public:
 // (named _ZN11Unk_2398c183vf0Ev by tools/typegen.py).
 class Unk_2398c18 : public Unk_239a498 {
 public:
-    const Unk_239a418_Type* vf_type() override { return Unk_27715a0::Unk_GetType(); }
+    const Unk_239a418_Type* vf_type() override;
 };
 
-// The object: Unk_239a418's shape (the handle at +0x58), with Unk_2398af8 as
+// The type 0x71027715a0: both interfaces, as a weak reference locks the
+// object (src/gflib3/Unk_Lock.h, src/gflib3/Unk_5b4370.h). Its getter is too
+// big to be inlined: the interfaces' vf_type tail-call it (0x71005b2f90).
+class Unk_27715a0 : public Unk_2398af8, public Unk_2398c18 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+
+inline const Unk_239a418_Type* Unk_2398af8::vf_type() {
+    return Unk_27715a0::Unk_GetType();
+}
+
+inline const Unk_239a418_Type* Unk_2398c18::vf_type() {
+    return Unk_27715a0::Unk_GetType();
+}
+
+// The object: Unk_239a418's shape (the handle at +0x58), with Unk_27715a0 as
 // its interface at +0x48. Its D2 (0x71005b2e50) is inline: Unk_2398848's
 // (0x71005b2530) inlines it. vf4 is declared first, the key function
 // (src/gflib3/Unk_5b2810.cpp): the vtables come with it, and with them the D2,
 // the D0, their thunks and the handle getter's thunk. vf3 is 0x71005b27c0
 // (written as a free function, src/unsorted/virtual/Unk_59e460.cpp).
-class Unk_2398ab8 : public Unk_239a418_Base, public Unk_2398af8, public Unk_2398c18 {
+class Unk_2398ab8 : public Unk_239a418_Base, public Unk_27715a0 {
 public:
     ~Unk_2398ab8() override {}
     Unk_239a418_Ref<Unk_239a418_Handle> vf2() override { return m_handle; }
@@ -208,24 +222,24 @@ class Unk_2398848 : public Unk_2398ab8 {
 public:
     ~Unk_2398848() override;
     const Unk_239a418_Type* vf_type() override;
-    void vf6() override;
-    void vf7() override;
-    void vf8() override;
-    void vf9() override;
-    void vf10() override;
-    void vf11() override;
-    void vf12() override;
-    void vf13() override;
-    void vf14() override;
-    void vf15() override;
-    void vf16() override;
-    void vf17() override;
-    void vf18() override;
-    void vf19() override;
-    void vf20() override;
-    void vf21() override;
-    void vf22() override;
-    void vf23() override;
+    Unk_5b9680_Weak vf6(const Unk_8a9570_Name& name) override;
+    u32 vf7() override;
+    Unk_2398848_Id vf8(const Unk_8a9570_Name& name) override;
+    const Unk_8a9570_Name& vf9(const Unk_2398848_Id& id) override;
+    void vf10(const Unk_2398848_Id& id, s32 value) override;
+    s32 vf11(const Unk_2398848_Id& id) override;
+    u32 vf12() override;
+    Unk_2398848_Id vf13(const Unk_8a9570_Name& name) override;
+    const Unk_8a9570_Name& vf14(const Unk_2398848_Id& id) override;
+    void vf15(const Unk_2398848_Id& id, f32 value) override;
+    f32 vf16(const Unk_2398848_Id& id) override;
+    u32 vf17() override;
+    Unk_2398848_Id vf18(const Unk_8a9570_Name& name) override;
+    const Unk_8a9570_Name& vf19(const Unk_2398848_Id& id) override;
+    void vf20(const Unk_2398848_Id& id, bool value) override;
+    bool vf21(const Unk_2398848_Id& id) override;
+    u32 vf22() override;
+    Unk_2398848_Id vf23(const Unk_8a9570_Name& name) override;
     const Unk_8a9570_Name& vf24(const Unk_2398848_Id& id) override;
     void vf25(const Unk_2398848_Id& id, bool value) override;
     bool vf26(const Unk_2398848_Id& id) override;
