@@ -342,23 +342,6 @@ public:
 // 0x71005c6850, 0x71005c6860
 Unk_2399140::~Unk_2399140() {}
 
-class Unk_23991b0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-};
-
-// 0x71005cbb80
-void Unk_23991b0::vf6() {
-    Unk_5cbcf0(this);
-}
-
 class Unk_2399200 {
 public:
     virtual void vf0();
