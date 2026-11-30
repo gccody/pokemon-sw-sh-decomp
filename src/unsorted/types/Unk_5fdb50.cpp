@@ -31,19 +31,6 @@ struct Unk_239cfd0 {
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-// vtable 0x710239b2c0: vf_type and its thunks 0x71005fb720 (+0x48), 0x71005fb790 (+0x50).
-// Its base and its other functions aren't written here.
-class Unk_239b2b0 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239b398::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_239b2b0() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
 // vtable 0x710239b5f8: vf_type and its thunks 0x71005fdce0 (+0x48), 0x71005fdd50 (+0x50).
 // Its base and its other functions aren't written here.
 class Unk_239b5e8 : public Unk_239a418 {
@@ -181,13 +168,6 @@ public:
     ~Unk_239cde8() override;
     const Unk_239a418_Type* vf_type() override;
 };
-
-// 0x71005fb4f0
-// 0x71005fb720
-// 0x71005fb790
-const Unk_239a418_Type* Unk_239b2b0::vf_type() {
-    return Unk_GetType();
-}
 
 // 0x71005fdb50
 // 0x71005fdce0
