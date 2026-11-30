@@ -72,8 +72,59 @@ Unk_b077d0_Result Unk_b077d0(const void* arg);
 // bytes, the size of the one at +0x8f8 of Unk_b15ef0.cpp's state).
 struct Unk_23ce160_70 {
     u64 field_0;
-    u8 field_8[0x68];
+    u8 _8[0x44];
+    u32 field_4c;
+    u32 field_50;
+    u32 field_54;
+    u8 _58[0x18];
 };
+PKMN_OFFSET_ASSERT(Unk_23ce160_70, field_4c, 0x4c);
+PKMN_OFFSET_ASSERT(Unk_23ce160_70, field_54, 0x54);
+
+// A time as 0x7100abf970 makes it from a calendar time (struct tm's fields:
+// the minute at +4 to the year since 1900 at +0x14).
+struct Unk_abf970_Time {
+    s32 field_0[9];
+    u64 field_28;
+};
+static_assert(sizeof(Unk_abf970_Time) == 0x30, "Unk_abf970_Time");
+
+// What 0x7100abf970 makes (0x38 bytes, all cleared first): the time and a
+// value it leaves at 0.
+struct Unk_abf970_Result {
+    Unk_abf970_Time field_0;
+    u64 field_30;
+};
+static_assert(sizeof(Unk_abf970_Result) == 0x38, "Unk_abf970_Result");
+
+// What the state fills in for each side (0x2c bytes).
+struct Unk_23ce160_Side {
+    u32 field_0;
+    u32 field_4;
+    u32 field_8;
+    u32 field_c;
+    u8 _10[0x10];
+    u32 field_20;
+    u32 field_24;
+    u32 field_28;
+};
+static_assert(sizeof(Unk_23ce160_Side) == 0x2c, "Unk_23ce160_Side");
+PKMN_OFFSET_ASSERT(Unk_23ce160_Side, field_20, 0x20);
+
+// What the state's +0x90 holds: the values its helper (0x7100b1c2d0) fills
+// in from the results.
+class Unk_23ce160_90 : public Unk_239a418 {
+public:
+    u8 _60[0xc8];
+    u8 field_128;
+    Unk_abf970_Result field_130;
+    Unk_abf970_Result field_168;
+    Unk_23ce160_Side field_1a0[2];
+};
+PKMN_OFFSET_ASSERT(Unk_23ce160_90, field_128, 0x128);
+PKMN_OFFSET_ASSERT(Unk_23ce160_90, field_130, 0x130);
+PKMN_OFFSET_ASSERT(Unk_23ce160_90, field_168, 0x168);
+PKMN_OFFSET_ASSERT(Unk_23ce160_90, field_1a0, 0x1a0);
 static_assert(sizeof(Unk_23ce160_70) == 0x70, "Unk_23ce160_70");
 
 // claims Unk_23ce160
@@ -85,7 +136,7 @@ public:
     void vf9() override;
 
     Unk_239a418_Ref<Unk_239a418> field_88;
-    Unk_239a418_Ref<Unk_239a418> field_90;
+    Unk_239a418_Ref<Unk_23ce160_90> field_90;
     u32 field_98;
     // Set by the callables: a value and the flag that says it's set.
     bool field_9c;
