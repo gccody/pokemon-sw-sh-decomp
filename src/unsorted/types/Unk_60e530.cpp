@@ -19,20 +19,6 @@ struct Unk_239a360 {
     }
 };
 
-// vtable 0x710239b3a8: vf_type and its thunks 0x71005fbd50 (+0x48), 0x71005fbd60 (+0x50).
-// Its getter is too big to be inlined: vf_type and the thunks tail-call it (0x71005fbe30).
-// Its base and its other functions aren't written here.
-class Unk_239b398 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a360::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_239b398() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
 // The type 0x71027740c8.
 struct Unk_239bb58 {
     static const Unk_239a418_Type* Unk_GetType() {
@@ -70,13 +56,6 @@ struct Unk_239d108 {
         return &type;
     }
 };
-
-// 0x71005fbc20
-// 0x71005fbd50
-// 0x71005fbd60
-const Unk_239a418_Type* Unk_239b398::vf_type() {
-    return Unk_GetType();
-}
 
 // 0x710060e530
 // 0x710060e560
