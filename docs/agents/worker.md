@@ -26,6 +26,7 @@ python tools/swarm.py start <unit>               # ../swarm-w-<unit> + the fille
 python tools/swarm.py finish <unit> --next <next unit>   # integrate + reuse its worktree + next brief
 python tools/swarm.py finish <unit>              # ... or tear the worktree down
 python tools/swarm.py status                     # batch, open PR, workers
+python tools/swarm.py rebase                     # other PRs landed, no batch PR open: rebase + full check
 python tools/swarm.py metrics --since <run start>   # functions/h, units/h, coordinator min/unit, CI runs of its batches
 ```
 
