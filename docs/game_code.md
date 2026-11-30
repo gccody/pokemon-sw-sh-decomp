@@ -3303,6 +3303,27 @@ template. Two of LLVM's block duplications differ from the original's:
 
 check.py: 59,906 matching and 943 not matching (was 59,906 and 765).
 
+Checked again (2026-11-30) against run 4's unit ub6ee00, which matched a
+maker (`Unk_New::Create<Unk_23d1660>`, `0x7100b6ee00`) by defining T's
+constructors inline and leaving only the base's (`Unk_239a418`'s) out of
+line: clang then splits that call on the allocation's null test, as the
+original does. That idiom can't reach the wrappers. A wrapper calls its
+creator out of line (`bl 0x7100790260` in `0x7100790140`; the 178 are one
+shape, 288 bytes, whatever T is), and the creator is only declared in the
+wrappers' TU, so no constructor of T is in it to inline or split. Both of
+their differences are in the wrapper's own code (the parent's copy, the
+target's interface), so nothing was tried on them, and they stay `M`.
+
+The idiom is about the makers (`Unk_New::Create<T>`, src/gflib3/Unk_New.h:
+370 O, 12 m/M, 9 U), not the 178. Of the 12, `0x7100ed9250` and
+`0x7100ed9330` (src/unsorted/Unk_ed9250.cpp) and ub573d0's six
+(src/battle/battle_engine/Unk_b573d0.cpp) differ on the same call-site
+split, but there the call kept out of line is T's own constructor (its
+derived class's, not a base's). Defined in the TU it gets inlined, and
+declared only it isn't split. A base's constructor defined out of line,
+with T's inline, is ub6ee00's case; theirs would need T's constructor
+defined but not inlined.
+
 ### The objects' adders (`familygen.py`, 2026-11-20)
 
 65 functions of the network requests (`0x7101050c60` and 51 of its shape,
