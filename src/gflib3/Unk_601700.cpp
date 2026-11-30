@@ -68,10 +68,6 @@ Unk_239b460_Ref Unk_601810(Unk_239bc48_Self* self) {
     return self->field_198;
 }
 
-// NON_MATCHING: the original inlines Unk_239b398's destructor (its vtable
-// stored, field_190 dropped, then Unk_239a360's called); Unk_5faec0.h
-// declares it out of line, so this tail-calls it. Making it `{}` in the class
-// (and dropping its definition from Unk_5faec0.cpp) matches all six.
 // 0x71006018b0 (D2), 0x7100601940 (D0), thunks 0x7100601a40/0x7100601ad0 (+0x48)
 // and 0x7100601c40/0x7100601cd0 (+0x50).
 Unk_239bc48::~Unk_239bc48() {}
@@ -81,10 +77,6 @@ const Unk_239a418_Type* Unk_239bc48::vf_type() {
     return Unk_GetType();
 }
 
-// NON_MATCHING: D2 only: the original tail-calls Unk_239b130's destructor
-// (0x71005f71b0) after Unk_239b460's inlined one, the class between
-// Unk_239a4c0 and Unk_239b460 that Unk_5faec0.h doesn't declare yet; here the
-// bases' destructors are all inline and it returns.
 // 0x7100601f10 (D2), 0x7100601fe0 (D0), thunks 0x7100601ff0/0x7100602000 (+0x48).
 Unk_239bd10::~Unk_239bd10() {
     field_78.Unk_177c120(reinterpret_cast<Unk_246a5b8::Callback>(Unk_602010_call), this);

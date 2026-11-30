@@ -175,12 +175,13 @@ nn::Result Unk_5fb560(Unk_239b398_Self* self) {
     return Unk_5e2850(self, self->field_190->field_58.get(), self->field_180);
 }
 
-// 0x71005fbb60 (D2), 0x71005fbbc0 (D0), thunks 0x71005fbc90/0x71005fbcf0 (+0x48)
-// and 0x71005fbd70/0x71005fbdd0 (+0x50).
-Unk_239b398::~Unk_239b398() {}
-
 // 0x71005fbc20, thunks 0x71005fbd50 (+0x48) and 0x71005fbd60 (+0x50); with the
-// type getter 0x71005fbe30.
+// type getter 0x71005fbe30. The class's vtable comes with it, and so do its
+// (inline) destructors: 0x71005fbb60 (D2), 0x71005fbbc0 (D0), thunks
+// 0x71005fbc90/0x71005fbcf0 (+0x48) and 0x71005fbd70/0x71005fbdd0 (+0x50).
 const Unk_239a418_Type* Unk_239b398::vf_type() {
     return Unk_GetType();
 }
+
+// 0x71005f71b0 (D2), 0x71005f8cf0 (D0: the class is abstract, so it traps).
+Unk_239b130::~Unk_239b130() {}
