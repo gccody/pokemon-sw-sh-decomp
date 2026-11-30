@@ -130,6 +130,34 @@ def test_forward_declaration_of_a_new_struct():
     assert out.count("Unk_7ee6b0;") == 0 and out.count("struct Unk_7ee6b0") == 1
 
 
+def test_forward_declaration_outside_a_class_body():
+    """A member's new parameter type is declared at file scope, before the
+    class (or after the file's forward declarations): in the class body it
+    would be a nested struct, another type."""
+    old, new = R.check_rename("_ZN11Unk_24198004vf15Ev", "_ZN11Unk_24198004vf15ERK19Unk_23c1b18_Context",
+                              arity=True)
+    text = ("// Scope: common\n#include <types.h>\n\n// a generated class\n"
+            "class Unk_2419800 : public Unk_2419968 {\npublic:\n    virtual void vf15();\n};\n")
+    out, _ = R.edit_text(text, old, new, generated=True, calls=True)
+    assert out == ("// Scope: common\n#include <types.h>\n\nstruct Unk_23c1b18_Context;\n\n// a generated class\n"
+                   "class Unk_2419800 : public Unk_2419968 {\npublic:\n"
+                   "    virtual void vf15(const Unk_23c1b18_Context&);\n};\n")
+    # a forward-declaration block at file scope above it: the new one joins it
+    text2 = "struct Unk_1;\nstruct Unk_2;\n\nstruct Unk_3 {\n    u32 x;\n};\n\n" + text.split("\n\n", 1)[1]
+    out, _ = R.edit_text(text2, old, new, generated=True, calls=True)
+    assert out.startswith("struct Unk_1;\nstruct Unk_2;\nstruct Unk_23c1b18_Context;\n\nstruct Unk_3 {")
+    # nested in a namespace too: before the outermost block (the types are global); a forward
+    # declaration inside the namespace isn't a file-scope one
+    text3 = "namespace a {\nstruct Unk_9;\nnamespace b {\nclass Unk_2419800 {\n    void vf15();\n};\n}\n}\n"
+    out, _ = R.edit_text(text3, old, new, generated=True, calls=True)
+    assert out.startswith("struct Unk_23c1b18_Context;\nnamespace a {\nstruct Unk_9;\n")
+    # a constructor's, in its class body
+    old, new = R.check_rename("_ZN11Unk_23dc4a0C2Ev", "_ZN11Unk_23dc4a0C2EP11Unk_241b640", arity=True)
+    text4 = "class Unk_23dc4a0 {\npublic:\n    Unk_23dc4a0();\n};\n"
+    out, _ = R.edit_text(text4, old, new, generated=True, calls=True)
+    assert out == "struct Unk_241b640;\nclass Unk_23dc4a0 {\npublic:\n    Unk_23dc4a0(Unk_241b640*);\n};\n"
+
+
 def test_member_prototypes():
     text = """\
 struct Unk_2409118 {
