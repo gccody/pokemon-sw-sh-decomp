@@ -1,20 +1,7 @@
 // Scope: common
 // The first pair of the classes of Unk_b4c910.h with 20 records (outer
-// Unk_23d0618, inner Unk_23d0650), and the function of Unk_b54690.h's outer
-// class that takes the handles.
-#include "battle/battle_engine/Unk_b54690.h"
+// Unk_23d0618, inner Unk_23d0650).
 #include "battle/battle_engine/Unk_b4c910.h"
-
-// 0x7100b54690
-void Unk_23d05b0::Unk_b54690() {
-    for (u64 i = 0; i < 20; i++) {
-        if (Unk_239f910* resource = Unk_27d86b0->m_entries[i].field_0) {
-            Unk_7c2d90 handle;
-            Unk_7c2d90_set(&handle, reinterpret_cast<u64>(resource));
-            m_handles[i] = reinterpret_cast<Unk_7c2da0&>(handle);
-        }
-    }
-}
 
 // 0x7100b54940
 Unk_23d0650::Unk_23d0650() : m_entries() {
