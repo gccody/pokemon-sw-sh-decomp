@@ -1,8 +1,7 @@
 // Scope: common
-// The constructors of the outer resource holders of Unk_23cfe40
-// (battle/battle_engine/Unk_137c470_Unk_23cfdd8.h). Only Unk_23cff30's is
-// here: the others' classes are tools/holdergen.py's
-// (src/unsorted/holders), declared in their .cpp files only.
+// The constructor of Unk_23cff30, one of the outer resource holders of
+// Unk_23cfe40 (battle/battle_engine/Unk_137c470_Unk_23cfdd8.h). The others'
+// are tools/holdergen.py's (src/unsorted/holders/Constructors.cpp).
 #include "unsorted/Unk_b4c130.h"
 
 // 0x7100b4c130
