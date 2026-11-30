@@ -65,7 +65,7 @@ and 7 (19.6 KB), as it already was; the rest are in byte order.
 | `3aa21fa679bf` | 10 x 1320 | 13,200 | `0x7100c794a0` | 0x58-byte element array rebuild on the TLS allocator |
 | `7ebc2b49a270` | 157 x 80 | 12,560 | `0x71005b2f30` | 1 |
 | `c09fcbbed1eb` | 155 x 80 | 12,400 | `0x71005b2eb0` | 1 |
-| `080af53fb2d0` | 41 x 276 | 11,316 | `0x71007bc7a0` | lookup through a global manager (`+0x68`) |
+| `080af53fb2d0` | 41 x 276 | 11,316 | `0x71007bc7a0` | steps made and added to their manager, `Unk_8e1ef0<T>` (done: `tools/spawngen.py`, +37) |
 | `1d60ca677a5b` | 37 x 300 | 11,100 | `0x710096c590` | 2 |
 | `10540ae9217f` | 10 x 1108 | 11,080 | `0x71008947d0` | a state-machine switch on `+0x80` (named `Unk_8aea70(void*)`, ...) |
 | `fb811352ea2f` | 23 x 480 | 11,040 | `0x7100894db0` | the same states' update, net battle |
@@ -193,6 +193,15 @@ page gave, each with a check.py count on its own base:
   every U member of the four seeds' shapes, the paths read from the ADRP + ADD before
   each call of `Unk_c46830`. `Unk_27e15e0_Layout` (src/unsorted/Unk_f67230.h) now has
   its second name as `field_30`.
+- Steps made and added to their manager (`tools/spawngen.py`, `src/unsorted/spawns`, +37):
+  shape `080af53fb2d0` (41x276, listed as a lookup through a global manager) is
+  `Unk_8e1ef0<T>(Unk_8e1ef0_Manager*)` (src/unsorted/Unk_8e1ef0.h; hand-written instance
+  0x71013b14c0): a T made with `Unk_New::Create<T>` on the allocator at `Unk_24ba560+0x68`
+  and added to the manager. T is read from the vtable its `Create<T>` (or that one's
+  constructor) stores; the TU declares it as an empty step and `Create<T>` as a
+  specialization, and both are named. Left: 3 that call something else (`0x71007bd220`,
+  `0x7100d7ca20`, `0x71013ece20`) and `0x7100d6d5a0`, named `Unk_d6d5a0(void*)` by its
+  leaf caller (`src/unsorted/leaf/Unk_d6d590.cpp`).
 - Callables' operations that leafgen wrote as globals (`leafgen.py locals`,
   `adopt`): leafgen leaves a TU's own functions out since 7a1179ef
   (`segment_local`), but 6,114 earlier copies (all O, 915 sets by builder,
