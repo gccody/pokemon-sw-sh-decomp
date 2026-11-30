@@ -13,10 +13,10 @@ public:
     }
 
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
     u64 _88;
     u64 _90;
     u64 _98;
@@ -24,16 +24,17 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23eefd8, field_a0, 0xa0);
 
+struct Unk_23f4e40_Context;
 // 0x7100da6580
-u32 Unk_23eefd8::vf7() {
+u32 Unk_23eefd8::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 
 // 0x7100da6590
-void Unk_23eefd8::vf8() {}
+void Unk_23eefd8::vf8(Unk_23f4e40_Context*) {}
 
 // 0x7100da6af0
-void Unk_23eefd8::vf10() {}
+void Unk_23eefd8::vf10(Unk_23f4e40_Context*) {}
 
 // 0x7100da6bc0; its type 0x7100da6d70
 const Unk_239a418_Type* Unk_23eefd8::vf_type() {

@@ -62,10 +62,10 @@ class Unk_2402dc8 : public Unk_23f4e40 {
 public:
     ~Unk_2402dc8() override;
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 
     u64 field_88;
     Unk_239a418_Ref<Unk_2402dc8_90> field_90;

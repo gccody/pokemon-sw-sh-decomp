@@ -82,10 +82,10 @@ class Unk_23bc760 : public Unk_23f4e40 {
 public:
     ~Unk_23bc760() override;
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 
     u32 field_88;
     u32 field_8c;
@@ -203,7 +203,7 @@ Unk_23bc760::~Unk_23bc760() {
 }
 
 // 0x71008e2210
-void Unk_23bc760::vf8() {
+void Unk_23bc760::vf8(Unk_23f4e40_Context* /*context*/) {
     field_8c = 0;
     field_90 = field_1a0;
     {

@@ -16,10 +16,10 @@ class Unk_2433de0 : public Unk_23f4e40 {
 public:
     ~Unk_2433de0() override;
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 
     Unk_13a4f20 field_88;
     u64 field_4c0;
@@ -36,10 +36,10 @@ class Unk_2433eb0 : public Unk_23f4e40 {
 public:
     ~Unk_2433eb0() override;
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 
     Unk_23f4660_Name field_88;
     u64 field_b8;

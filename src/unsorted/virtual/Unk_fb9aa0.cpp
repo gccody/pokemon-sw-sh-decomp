@@ -5,6 +5,8 @@
 #include <types.h>
 #include "gflib3/Unk_239a4c0.h"
 
+struct Unk_23f4e40_Context;
+
 class Unk_2402dc8 {
 public:
     virtual ~Unk_2402dc8();
@@ -13,14 +15,14 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual u32 vf7();
+    virtual u32 vf7(Unk_23f4e40_Context*);
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
 };
 
 // 0x7100fb9aa0
-u32 Unk_2402dc8::vf7() {
+u32 Unk_2402dc8::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 
@@ -33,22 +35,22 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual u32 vf7();
-    virtual void vf8();
+    virtual u32 vf7(Unk_23f4e40_Context*);
+    virtual void vf8(Unk_23f4e40_Context*);
     virtual void vf9();
-    virtual void vf10();
+    virtual void vf10(Unk_23f4e40_Context*);
 };
 
 // 0x7100fc1c40
-u32 Unk_2402e98::vf7() {
+u32 Unk_2402e98::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 
 // 0x7100fc1c50
-void Unk_2402e98::vf8() {}
+void Unk_2402e98::vf8(Unk_23f4e40_Context*) {}
 
 // 0x7100fc1d10
-void Unk_2402e98::vf10() {}
+void Unk_2402e98::vf10(Unk_23f4e40_Context*) {}
 
 class Unk_2402f68 {
 public:
@@ -58,14 +60,14 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual u32 vf7();
+    virtual u32 vf7(Unk_23f4e40_Context*);
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
 };
 
 // 0x7100fc2d00
-u32 Unk_2402f68::vf7() {
+u32 Unk_2402f68::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 
