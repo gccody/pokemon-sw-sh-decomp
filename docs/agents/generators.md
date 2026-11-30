@@ -41,7 +41,7 @@ and 7 (19.6 KB), as it already was; the rest are in byte order.
 | 6 | Name keys built from a literal | `d35d42abc79b` 28x472, `c8645e4a084a` 33x268, `d0d168480cac` 25x272 | ~29 KB (86) | game | A string literal into a stack temporary, then `0x7100c46830` (U, unnamed): a hashed-name constructor, then a lookup. Name `0x7100c46830` first; the rest differ by the literal. |
 | 7 | Non-virtual thunks `sub x0, x0, #N ; b T` | `7c81366dadf4` 1201x8 (`#0x48`), `4383c7a895a5` 1034x8 (`#0x50`), 214 more with other N | ~20 KB (2,449) | game, gflib3 | The compiler emits each with its override, so a thunk matches only once its target is written in a class declared with its secondary bases (docs/game_code.md, "What's left of the small functions"). After family 1 (2026-11-28): 1,744 wait on a U target; 316 on a `vf_type` `typegen.py` writes strongly (the original's is inline, so its thunks keep the adjustment only in the constructor's TU; 60 of them now compile, as calls, and stay U); 317 on targets in hand-written files; 72 others. Family 1 unblocked none: its classes' thunks of other overrides need those overrides. |
 | 8 | `vector<Unk_239a418_Ref2<...>>` growth | `c38c4bfe4547` 55x384 | 21 KB (55) | game | libc++ `vector` reallocation on the game's TLS allocator (`GetTlsValue`, `AbortImpl` on failure): a template instance per element type, like `src/unsorted/families`. |
-| 9 | `strlen`/`strcat` path joins | `79e2510e815a` 55x128, `aa3986308156` 52x304 | ~23 KB (107) | game, startup | Two `strlen`s, two `strcat`s into a buffer, then `Unk_d0c0_String(const char*)`: an inline string-join helper. |
+| 9 | `strlen`/`strcat` path joins | `79e2510e815a` 55x128, `aa3986308156` 52x304 | ~23 KB (107) | game, startup | Done (2026-11-30, `tools/pathgen.py`, `src/unsorted/paths`, +107; the hand-written pair in `src/unsorted/Unk_5e20.cpp` m -> O, +2): the join (a VLA of `strlen(a) + strlen(b) + 1`, two `strcat`s, `Unk_d0c0_String(buf)`) and the function that makes a path (`Unk_5e20_Path`, `src/unsorted/Unk_5e20.h`) with it outside the `data:/` mount, copied into every TU that uses them (the join's stack buffer keeps clang from inlining it into its maker). The one-register difference that had kept the hand-written pair `m` was the name's reference assignment: copy and swap, not add-then-release. Left: 4 joins (200 bytes) that inline the string's constructor (`0x710000d0c0`, U), named for their makers' calls. |
 | 10 | Static unique_ptr releases | `cd2b286bed6e` 42x360 | 15 KB (42) | game | `Unk_b2cdf0(void*)`-style functions (21 named) that call a virtual destructor through each of several globals and clear them: the exit-time counterpart of `initgen.py`'s static initialisers. |
 | 11 | Deleting destructors `bl D2 ; b operator delete` | `a5422d3b9e82` 260x36 | 9 KB (260) | middleware, game | D0s whose D2 isn't written yet. `vtables.py` writes them once the D2 is. |
 | 12 | Serialize a protobuf message into a buffer | `f67606cabe42` 20x364 | 7 KB (20) | game, gflnet3 | `Unk_23a3578::Unk_6b8c00<Msg>` (5 named): a scope allocator, `MessageLite::SerializeToArray`, returning `unique_ptr<u8[]>`. One template over the message types. |
@@ -161,6 +161,13 @@ page gave, each with a check.py count on its own base:
   loop, as the hand-written pairs'). Left: `Unk_23cff30` (5 U), whose
   inner class `src/battle/battle_engine/Unk_b4c910.h` claims for its
   constructor; it can be written the same way in that unit.
+- Family 9, gflib3's path joins and makers (`tools/pathgen.py`, `src/unsorted/paths`,
+  +107, and +2 in `src/unsorted/Unk_5e20.cpp`): a maker with its join, one TU each,
+  found from the hand-written pair's shapes (`0x7100005e20`, `0x7100010530`), the
+  join being the maker's call at +0x4c. The path's classes moved to
+  `src/unsorted/Unk_5e20.h`, with the name's reference assigned by copy and swap
+  (what the original's null path stores, `str x20` and not `xzr`, comes from).
+  Left: the 4 joins that inline `Unk_d0c0_String`'s constructor, once it's written.
 - Callables' operations that leafgen wrote as globals (`leafgen.py locals`,
   `adopt`): leafgen leaves a TU's own functions out since 7a1179ef
   (`segment_local`), but 6,114 earlier copies (all O, 915 sets by builder,
