@@ -75,14 +75,23 @@ public:
 };
 static_assert(sizeof(Unk_23f4660_Name) == 0x30, "Unk_23f4660_Name");
 
-// A member with a destructor of its own (vtable 0x71023f4760).
+// A member with a destructor of its own (vtable 0x71023f4760). Unk_23f4660's
+// constructor (0x7100e7f820) builds it inline and zeroes a u16 at +0x490
+// (`strh wzr, [x19, #0x590]`). That field is spelled out for the +0x50
+// destructor thunks of the 0x5e0-byte classes on Unk_23f4660: their adjusted
+// `this` lands on it, and clang keeps addressing the members from that
+// adjusted pointer (as the original does) only when it lands on a scalar, not
+// inside a byte array.
 class Unk_23f4760 {
 public:
     virtual ~Unk_23f4760();
 
-    u8 _8[0x498];
+    u8 _8[0x488];
+    u16 field_490;
+    u8 _492[0xe];
 };
 static_assert(sizeof(Unk_23f4760) == 0x4a0, "Unk_23f4760");
+static_assert(__builtin_offsetof(Unk_23f4760, field_490) == 0x490, "Unk_23f4760::field_490");
 
 class Unk_23f4660 : public Unk_239a418 {
 public:

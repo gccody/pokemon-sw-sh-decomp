@@ -603,6 +603,31 @@ before the derived vptrs, are its own), the destructor's definition emits
 the `_ZThn8_` thunks, and they match. The 4,306 thunks of batch 4's
 "what's left" follow their destructors and overrides like that.
 
+A destructor thunk's code also depends on what sits at `sizeof(class) - N`,
+where N is its adjustment. clang 7 rewrites the adjusted `this` as an element
+of the class one object back. When that offset lands on a scalar field, the
+inlined destructor addresses the members from the adjusted `this`, as the
+original does (`str x9, [x19, #-0x50]!`). When it lands inside a byte array,
+the offsets fold back into the thunk's own `this`. So a placeholder array
+over that offset turns matching thunks into M. The fix is the real field
+there, never a guess. 10 thunks matched this way (2026-11-30):
+
+- `nn::os::MutexType`/`ConditionVariableType` (`include/nn/os.h`) were byte
+  arrays. They now have the fields the SDK module's own `InitializeMutex`/
+  `LockMutex`/`InitializeConditionVariable` touch, which matched
+  `Unk_239b398`'s four thunks (`Unk_239a360`'s mutex and condition variable).
+- A field each from a constructor's stores: `Unk_23f4760::field_490`
+  (`Unk_23f4660`'s constructor, matching `Unk_23d3130`'s and `Unk_23f6118`'s
+  +0x50 thunks) and `Unk_23dd0b8::field_410` (`Unk_d04da0_Object`'s). The
+  same happened to `Unk_23cfdd8`'s +0x48 thunks once `Unk_23cfe40`'s holders
+  were declared.
+- When the original folds and our build doesn't, the class is bigger than
+  declared. `Unk_2439d60` is 0xa90 bytes, not 0x5e0.
+
+Left: wwise's `Unk_237c628` thunks of `vf28`/`vf32` (0x710030d400,
+0x710030d630). They land at `Unk_2382488 + 0x28`, inside its `_20` array, and
+no constructor store says what's there yet.
+
 Next in this code: the pool resource's other virtual functions (25 slots
 in its primary vtable, most of them inherited from `0x710236d0c8`, and the
 leak dump `0x710065f360`), the TLSF pool itself (`0x710065ed00`, its

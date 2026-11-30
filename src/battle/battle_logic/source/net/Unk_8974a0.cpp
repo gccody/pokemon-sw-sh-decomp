@@ -156,10 +156,6 @@ bool Unk_23b7ee8::vf8() {
 }
 
 // 0x7100897580, its thunk from +0x60 0x7100897750
-// NON_MATCHING: the thunk (0x7100897750). It subtracts 0x60 from `this` up
-// front and loads the entries at their offsets from the object; here the
-// subtraction is folded into the loads' offsets and done for the store alone.
-// The function itself matches.
 void Unk_23b7ee8::vf11(u64 stationId) {
     field_190.Remove(stationId);
 }
