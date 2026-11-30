@@ -611,6 +611,49 @@ def test_main_member_arity(tmp_path, functions_csv, monkeypatch, capsys, write_c
     assert {f.sword: f.name for f in read_functions_csv(csv)}[0x500] == "_ZN11Unk_2399bf04vf13Ev"
 
 
+def test_main_member_arity_declared_overrides(tmp_path, functions_csv, monkeypatch, capsys):
+    """An override no function has the name of (a generator's declaration of a slot written under another
+    name) follows the base, with templates in the new parameters."""
+    (tmp_path / "src" / "unsorted" / "virtual").mkdir(parents=True)
+    gen = tmp_path / "src" / "unsorted" / "virtual" / "Unk_100.cpp"
+    gen.write_text("""\
+// Scope: common
+class Unk_2399bf0 {
+public:
+    virtual bool vf13();
+};
+
+class Unk_23d9ab8 : public Unk_2399bf0 {
+public:
+    bool vf13() override;
+};
+
+class Unk_23d9ac0 : public Unk_23d9ab8 {
+public:
+    bool vf13() override;
+};
+""", encoding="utf-8")
+    new = "_ZN11Unk_2399bf04vf13EPv15Unk_239a418_RefI11Unk_239a418ES3_m"
+    csv = functions_csv("0x0000007100000500,8,0x0000007100000500,8,common,U,_ZN11Unk_2399bf04vf13Ev")
+    monkeypatch.setattr(R, "ROOT", tmp_path)
+    monkeypatch.setattr(R, "FUNCTIONS_CSV", csv)
+    monkeypatch.setattr(R, "run_check", lambda addrs, update=False, build=True: (True, "", {0x500: False}))
+    assert R.main(["0x7100000500", new, "--arity", "--apply"]) == 0
+    out = capsys.readouterr().out
+    assert "Unk_23d9ab8::vf13 overrides it, declared only" in out and "Unk_23d9ac0::vf13" in out
+    text = gen.read_text()
+    params = "void*, Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>, u64"
+    assert f"    virtual bool vf13({params});" in text and text.count(f"    bool vf13({params}) override;") == 2
+    assert {f.sword: f.name for f in read_functions_csv(csv)}[0x500] == new
+    # one a function has the name of is a retype of its own (--from-file)
+    gen.write_text(gen.read_text().replace(params, ""), encoding="utf-8")
+    csv = functions_csv("0x0000007100000500,8,0x0000007100000500,8,common,U,_ZN11Unk_2399bf04vf13Ev",
+                        "0x0000007100000600,8,0x0000007100000600,8,common,U,_ZN11Unk_23d9ab84vf13Ev")
+    monkeypatch.setattr(R, "FUNCTIONS_CSV", csv)
+    assert R.main(["0x7100000500", new, "--arity", "--apply"]) == 1
+    assert "Unk_23d9ab8::vf13 overrides it, if it's virtual" in capsys.readouterr().out
+
+
 FWD_CTORS = """\
 // Scope: common
 // Constructors that call their base's and set the vptr: `Unk_D::Unk_D() {}`.

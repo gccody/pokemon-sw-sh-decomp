@@ -76,8 +76,11 @@ renamed in functions.csv: its row is the one its address comment names), and
 so are the ones that pass theirs on to it, down the chain. A derived class's
 declaration of the member with the old parameters (an override, if it's
 virtual: another number of parameters would make it another function) stops
-it too, unless that one is retyped in the same run (`--from-file`). A
-destructor takes no parameters.
+it too, unless that one is retyped in the same run (`--from-file`), or
+no function in functions.csv has its name (any parameters): then it's a
+declaration only (a generator's `void vf17() override;` for a slot written
+under another name, a free function over the class) and follows the base,
+with the overrides of its own. A destructor takes no parameters.
 
 Mangled names are read with leafgen.py's helpers (decode_params,
 encode_params, with `refs=True`): free functions (`_Z<n><name><params>`)
@@ -988,6 +991,20 @@ def forwarding_renames(todo: list, funcs, files: list[Path], root: Path | None =
     return forward
 
 
+def has_member_row(names, cls: str, ident: str) -> bool:
+    """Whether a function in functions.csv is the member cls::ident (any parameters)."""
+    heads = tuple(f"_ZN{k}{len(cls)}{cls}{len(ident)}{ident}E" for k in ("", "K"))
+    return any(name.startswith(heads) for name in names)
+
+
+def override_sig(sig: Sig, cls: str) -> Sig:
+    """sig's member as class cls's (an override's): its name, with cls's substitutions."""
+    import leafgen
+
+    head = f"_ZN{'K' if sig.prefix.startswith('_ZNK') else ''}{len(cls)}{cls}{len(sig.ident)}{sig.ident}E"
+    return parse_name(head + leafgen.encode_params(sig.params, [cls], refs=True))
+
+
 def _args(k: int) -> str:
     return f"{k} argument" + ("" if k == 1 else "s")
 
@@ -1046,9 +1063,11 @@ def main(argv: list[str] | None = None) -> int:
     mentions: set[Path] = set()
     problems = []
     retyped = {(n.scope[-1], n.ident) for _, _, n in todo if n.scope}  # (an override retyped with it)
-    for row, o, n in todo:
-        print(f"{row.sword_str or row.shield_str}: {row.name} -> {n.prefix}{n.codes}")
-        print(f"  ({', '.join(o.params) or 'void'}) -> ({', '.join(n.params) or 'void'})")
+    queue: list = list(todo)   # + (None, old, new): overrides only declared, retyped with it
+    for row, o, n in queue:
+        if row is not None:
+            print(f"{row.sword_str or row.shield_str}: {row.name} -> {n.prefix}{n.codes}")
+            print(f"  ({', '.join(o.params) or 'void'}) -> ({', '.join(n.params) or 'void'})")
         # each rename's edits apply on top of the previous ones' (two renames in one file)
         if o.ident in forward and o.xtor.startswith("C"):
             print(f"  (passes its parameters on to {forward[o.ident]}'s constructor: retyped with it)")
@@ -1078,7 +1097,16 @@ def main(argv: list[str] | None = None) -> int:
                     problems.append(msg + " (change it by hand, then run again; --hand-callers-fixed "
                                           "applies anyway)")
             for ln, derived in e.overrides:
-                if (derived, o.ident) not in retyped:
+                if (derived, o.ident) in retyped:
+                    continue
+                if args.arity and not has_member_row(by_name, derived, o.ident):
+                    # no function has its name: a declaration only (a generator's, of a slot written
+                    # under another name), which follows the base
+                    retyped.add((derived, o.ident))
+                    queue.append((None, override_sig(o, derived), override_sig(n, derived)))
+                    print(f"  {rel}:{ln}: {derived}::{o.ident} overrides it, declared only (no function has "
+                          "its name): retyped with it")
+                else:
                     problems.append(f"{rel}:{ln}: {derived}::{o.ident} overrides it, if it's virtual, with "
                                     f"{_args(len(o.params))}: retype it in the same run (--from-file)")
             for ln, k in e.maybe_calls:

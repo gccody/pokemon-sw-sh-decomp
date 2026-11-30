@@ -344,7 +344,10 @@ generated calls it can tell are its class's (qualified by it, or from its
 own code) and can drop arguments of; it lists the hand-written ones, the
 calls through another object that may be its class's, derived constructors
 that construct it implicitly (a value it can't make up), and overrides
-still of the old parameters (retype those in the same run, `--from-file`).
+still of the old parameters (retype those in the same run, `--from-file`;
+an override no function has the name of, a generator's declaration of a
+slot written under another name, follows by itself). Parameters may be
+class templates' specializations (`Unk_239a418_Ref<Unk_239a418>`).
 Change what it lists in your own unit's files the new way and run it again.
 When it lists nothing, apply it (`--arity --apply`): it re-checks, records
 itself in the sidecar like any retype, and integrate.py replays it with

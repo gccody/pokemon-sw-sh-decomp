@@ -502,11 +502,46 @@ def _encode_type(t: str, subs: list[str], refs: bool = False) -> str | None:
         code = None if inner is None else "K" + inner
     elif _TYPE_NAME.match(t):
         code = f"{len(t)}{t}"
+    elif refs and (m := _TEMPLATE.match(t)):
+        # a class template's specialization, `Name<A, B>`: the template's name is a candidate, then
+        # its arguments', then the specialization
+        name, given = m.group(1), _split_args(m.group(2))
+        t = f"{name}<{', '.join(given)}>"
+        if t in subs:
+            return _seq_id(subs.index(t))
+        code = _seq_id(subs.index(name)) if name in subs else f"{len(name)}{name}"
+        if name not in subs:
+            subs.append(name)
+        args = [_encode_type(a, subs, refs) for a in given]
+        if not args or any(a is None for a in args):
+            return None
+        code += "I" + "".join(args) + "E"
     else:
         return None
     if code is not None:
         subs.append(t)
     return code
+
+
+_TEMPLATE = re.compile(r"^([A-Za-z_]\w*)\s*<(.*)>$", re.S)
+
+
+def _split_args(text: str) -> list[str]:
+    """A template argument list's arguments, split at its top-level commas."""
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        if ch == "<":
+            depth += 1
+        elif ch == ">":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
 
 
 def encode_params(types: list[str], subs: list[str] | None = None, refs: bool = False) -> str | None:
@@ -534,13 +569,30 @@ CODE_TYPES = {v: k for k, v in CALL_CODES.items()}
 def decode_params(codes: str, subs: list[str] | None = None, refs: bool = False) -> list[str] | None:
     """encode_params backwards: leafgen's spellings of the parameter types an
     Itanium parameter encoding spells (builtins, source names, `P`, `K` and
-    substitutions), or None for anything else (references unless `refs`,
-    nested or template types, function types...). `subs` and `refs` as for
+    substitutions), or None for anything else (references and class
+    templates' specializations, `Name<A, B>`, unless `refs`; nested types,
+    function types...). `subs` and `refs` as for
     encode_params (with `refs`, `K` of a pointer is spelled `Foo* const`)."""
     subs = list(subs or [])
     if codes == "v":
         return []
     pos = 0
+
+    def template_args(name: str) -> str | None:
+        # a class template's specialization (`Name<A, B>`) at `I`: its arguments are candidates, then
+        # (the caller's) the specialization
+        nonlocal pos
+        pos += 1
+        args = []
+        while pos < len(codes) and codes[pos] != "E":
+            a = one()
+            if a is None or a == "void":
+                return None
+            args.append(a)
+        if pos >= len(codes) or not args:
+            return None
+        pos += 1
+        return f"{name}<{', '.join(args)}>"
 
     def one() -> str | None:
         nonlocal pos
@@ -569,13 +621,24 @@ def decode_params(codes: str, subs: list[str] | None = None, refs: bool = False)
             pos += n
             if not _TYPE_NAME.match(t) or len(t) != n:
                 return None
+            if refs and codes.startswith("I", pos):
+                subs.append(t)   # a class template's name: a candidate before its arguments
+                t = template_args(t)
+                if t is None:
+                    return None
         elif c == "S":
             m = re.match(r"S([0-9A-Z]*)_", codes[pos:])
             if m is None:
                 return None
             pos += m.end()
             k = 0 if not m.group(1) else int(m.group(1), 36) + 1
-            return subs[k] if k < len(subs) else None
+            if k >= len(subs):
+                return None
+            if not (refs and codes.startswith("I", pos)):
+                return subs[k]
+            t = template_args(subs[k])   # a template's name again, with other arguments
+            if t is None:
+                return None
         elif c in _BUILTIN or c == "v":
             pos += 1
             return "void" if c == "v" else _BUILTIN[c]
