@@ -225,12 +225,13 @@ def local_renames(names: list[dict], rows: list[Function], leaf_addrs: set[str])
 def drop_stale(text: str, renames: list[dict]) -> str:
     """A generated file's text without the definitions it has, under their
     old names, of the functions `renames` renames (the `// 0x71...` block
-    each starts with), the free functions only those called (`void
+    each starts with, an empty body `{}` on its line too), the free functions only those called (`void
     Unk_<addr>(void* self);`), and the placeholder classes left with no
     definition and no other mention."""
     classes = set()
     for rn in renames:
-        blk = re.compile(r"// " + re.escape(rn["addr"].lower()) + r"\n[^\n]*\{\n(?:    [^\n]*\n)*\}\n(?:\n|$)")
+        blk = re.compile(r"// " + re.escape(rn["addr"].lower())
+                         + r"\n(?:[^\n]*\{\}\n|[^\n]*\{\n(?:    [^\n]*\n)*\}\n)(?:\n|$)")
         text, k = blk.subn("", text, count=1)
         if k and (c := mangled_class(rn["old"])):
             classes.add(c)
