@@ -143,19 +143,6 @@ void Unk_1145d40_call(Unk_1145d40* self) {
     self->vf0();
 }
 
-struct Unk_1146010 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1146010, field_0, 0x0);
-
-// 0x7101146010
-void Unk_1146010_call(Unk_1146010* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
-}
-
 // 0x71011467f0
 void Unk_11467f0_update() {}
 
