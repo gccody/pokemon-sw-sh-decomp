@@ -172,11 +172,6 @@ void Unk_23d3130::Unk_ba7840(u64 key, u64* arg) {
 
 // 0x7100ba7940 (D1), 0x7100ba79b0 (D0), thunks 0x7100ba7a50/0x7100ba7ac0
 // (+0x48) and 0x7100ba7b50/0x7100ba7bc0 (+0x50)
-// NON_MATCHING: the +0x50 thunks. After the first call the original addresses
-// the members from the object's base (one register); clang folds them into the
-// adjusted `this` and keeps both. Unk_2439d60's thunks (same layout) fold in the
-// original, so it isn't Unk_23f4760's layout: a scalar at its +0x490 fixes these
-// two but breaks those.
 Unk_23d3130::~Unk_23d3130() {}
 
 // 0x7100ba7a20, thunks 0x7100ba7b30 (+0x48) and 0x7100ba7b40 (+0x50)

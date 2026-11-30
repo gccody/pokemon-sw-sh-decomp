@@ -48,11 +48,16 @@ public:
     // 0x7100c70a70 (not decompiled): its own slot.
     virtual void vf47();
 
-    u8 _390[0x418 - 0x390];
+    u8 _390[0x410 - 0x390];
+    // Zeroed by the constructor (`str xzr, [x20, #0x410]`). Spelled out, not
+    // in the array: the +0x50 destructor thunks of the class below land their
+    // adjusted `this` here and address the members from it.
+    u64 field_410;
     std::vector<u64, Unk_23c1a68_Allocator<u64>> field_418;
     u64 field_448;
 };
 static_assert(sizeof(Unk_23dd0b8) == 0x450, "Unk_23dd0b8");
+PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_410, 0x410);
 PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_418, 0x418);
 PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_448, 0x448);
 
@@ -143,11 +148,6 @@ bool Unk_135a1a0(Unk_239a418* object, u64 value);
 // Its vtable, D0 (0x7100d052e0) and thunks (0x7100d05390/0x7100d05430 for
 // +0x48, 0x7100d054f0/0x7100d05590 for +0x50) are emitted with its key
 // function, vf19.
-// NON_MATCHING: the +0x50 thunks (0x7100d054f0, 0x7100d05590) keep the
-// incoming pointer in a register of its own and address the members from it
-// (+0x400 for field_450), where the original addresses them from the adjusted
-// one (+0x450); the +0x48 thunks match. An out-of-line destructor compiles the
-// same.
 class Unk_d04da0_Object : public Unk_23dd0b8 {
 public:
     Unk_d04da0_Object(Unk_239a418_Allocator* allocator,

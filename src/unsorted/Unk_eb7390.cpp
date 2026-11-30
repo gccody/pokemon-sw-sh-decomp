@@ -55,9 +55,6 @@ bool IsDone(Unk_23f6118* self, u64 key) {
 
 // 0x7100eb7890, 0x7100eb78f0 (D0), thunks 0x7100eb7960/0x7100eb79c0 (+0x48)
 // and 0x7100eb7a40/0x7100eb7aa0 (+0x50)
-// NON_MATCHING: the +0x50 thunks. The original keeps only the adjusted this
-// (and zeroes +0x5d0 through it), where clang keeps both pointers, as in the
-// +0x48 thunks (which match, as do the D2 and D0).
 Unk_23f6118::~Unk_23f6118() {}
 
 // 0x7100eb7950

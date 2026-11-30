@@ -242,6 +242,15 @@ of docs/agents/worker.md).
   <addr> <mangled>` (a `retype.py --apply` records itself in the sidecar
   too; `record name` is for names, not types); otherwise submit m/M and put
   `RENAME <addr> <current mangled> -> <proposed mangled>` in your report.
+- A destructor thunk (`_ZThn72_`/`_ZThn80_...D1Ev`/`D0Ev`) that addresses
+  the members from the thunk's own `this` where the original keeps the
+  adjusted one (`str x9, [x19, #-0x50]!` and offsets from it): look at what
+  sits at `sizeof(class) - N` (N the thunk's adjustment). The original keeps
+  the adjusted `this` when that offset lands on a scalar field, and clang
+  folds it back when it lands inside a byte array (`u8 _390[...]`). Spell out
+  the field there from evidence (a constructor's store, an SDK type: e.g.
+  `nn::os::MutexType`'s fields) and the thunks match; when the original
+  folds, the class's size may be wrong (check what its `Create` allocates).
 
 **Never** run `check.py --update`, commit `data/functions.csv` or
 `data/data_symbols.csv`, run `ghidra.sh` or `analyzeHeadless`, push, open
