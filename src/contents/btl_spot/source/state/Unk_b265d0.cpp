@@ -79,6 +79,9 @@ void Unk_ab9800(Unk_23c8928* self, const Unk_b1d4a0_Result* values);
 
 // A value that may be there: a flag, then the value (not set when it isn't).
 struct Unk_b265d0_Optional {
+    Unk_b265d0_Optional() : m_has(false) {}
+    explicit Unk_b265d0_Optional(u16 value) : m_has(true), m_value(value) {}
+
     bool m_has;
     u16 m_value;
 };
@@ -92,20 +95,17 @@ struct Unk_b265d0_Value {
 static_assert(sizeof(Unk_b265d0_Value) == 8, "Unk_b265d0_Value");
 void Unk_aba680(Unk_23c8928* self, const Unk_b265d0_Value* value);
 
-static inline Unk_b265d0_Optional Unk_b265d0_Find(const std::map<u16, u32>& values, u16 key) {
-    Unk_b265d0_Optional result;
-    result.m_has = false;
-    if (values.count(key) != 0) {
-        result.m_has = true;
-        result.m_value = values.at(key);
-    }
-    return result;
-}
-
+// The map's values for 0x32 and 0x33, each if it has one.
 static inline Unk_b265d0_Value Unk_b265d0_Get(const std::map<u16, u32>& values) {
     Unk_b265d0_Value value;
-    value.field_0 = Unk_b265d0_Find(values, 0x32);
-    value.field_4 = Unk_b265d0_Find(values, 0x33);
+    if (values.count(0x32) != 0) {
+        value.field_0.m_value = values.at(0x32);
+        value.field_0.m_has = true;
+    }
+    if (values.count(0x33) != 0) {
+        value.field_4.m_value = values.at(0x33);
+        value.field_4.m_has = true;
+    }
     return value;
 }
 
@@ -122,6 +122,11 @@ using Unk_b26a80_Closure = Unk_b2a070_Capture<Unk_23ce3d0, 2>;
 using Unk_b26c30_Closure = Unk_b2a070_Capture<Unk_23ce3d0, 3>;
 
 // The values came: kept by the object.
+// NON_MATCHING: the two inlined map::at walks (std::__tree::__find_equal):
+// the original keeps &root (the map's +8) from its first load (`ldr x8,
+// [x19, #0x10]!`) and starts both walks from it, with the loops laid out
+// rotated the other way; here it's recomputed in each and the walks are 28
+// bytes longer. The packing of the two values and everything else match.
 // 0x7100b265d0
 void Unk_b265d0_call(const Unk_b265d0_Closure* self, const Unk_b265d0_arg1* arg) {
     Unk_23ce3d0* state = self->m_state;
