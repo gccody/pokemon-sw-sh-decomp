@@ -196,8 +196,32 @@ void Unk_1309a80_set(Unk_1309a80* self) {
     self->field_17a = 1;
 }
 
+u32 Unk_67c490();
+
+// 0x710130a6d0
+u8 Unk_130a6d0_call(void* /*unused*/) {
+    u32 r0 = Unk_67c490();
+    return r0;
+}
+
+u32 Unk_67c490();
+
+// 0x710130abb0
+u8 Unk_130abb0_call(void* /*unused*/) {
+    u32 r0 = Unk_67c490();
+    return r0;
+}
+
 // 0x710130abe0
 void Unk_130abe0() {}
+
+u32 Unk_67c490();
+
+// 0x710130abf0
+u32 Unk_130abf0_call(void* /*unused*/) {
+    u32 r0 = Unk_67c490();
+    return (r0 >> 8) & 0xff;
+}
 
 void Unk_67c4e0(void*, u32);
 
