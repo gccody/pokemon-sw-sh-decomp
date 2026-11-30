@@ -179,17 +179,42 @@ SCALARS = {"u8", "u16", "u32", "u64", "s8", "s16", "s32", "s64", "f32", "bool"}
 THUNK_SLOTS = ((0x48, 0), (0x48, 1), (0x50, 1), (0x50, 2))
 
 
+def pointee(param: str) -> str | None:
+    """The class a parameter points to (`Unk_Ctx*` -> `Unk_Ctx`), else None."""
+    t = param.strip()
+    return t[:-1] if t.endswith("*") and t[:-1].isidentifier() and t[:-1] not in SCALARS else None
+
+
+def declarable(params: str) -> bool:
+    """Whether a slot's parameters can be declared with forward declarations
+    only: scalars, pointers to them, and pointers to a class (`param_classes`)."""
+    return all(p.strip().removesuffix("*") in SCALARS or pointee(p) for p in params.split(",")) if params else True
+
+
+def param_classes(e) -> list[str]:
+    """The classes base e's own slots take pointers to, to forward-declare
+    before a stub of it or a class on it."""
+    out: list[str] = []
+    for i, *_ in e.slots:
+        for p in e.params(i).split(",") if i >= 6 and e.params(i) else ():
+            c = pointee(p)
+            if c and c not in out:
+                out.append(c)
+    return out
+
+
 def stub_base(e) -> list[str] | None:
     """What a file needs of hand-written base e (vtables.EXTERNAL_BASES) to
     declare a class on it: its destructor (out of line, not defined here),
     vf_type and its own virtual functions, declared. None if one takes a
-    parameter that isn't a scalar (its type would be needed too)."""
+    parameter that isn't a scalar or a pointer to a class (`param_classes`,
+    forward-declared before it: another type would be needed whole)."""
     out = [f"    ~{e.name}() override;"]
     for i, ret, name, *_ in e.slots:
         if i < 6:
             continue
         params = e.params(i)
-        if params and not all(p.strip() in SCALARS for p in params.split(",")):
+        if not declarable(params):
             return None
         out.append(f"    {TYPE} vf_type() override;" if i == 6 else f"    virtual {ret} {name}({params});")
     return out
@@ -227,7 +252,7 @@ def based_dtors(m, cls: str, layout: dict[int, list], e, base: dict[int, list], 
         if i < len(base[0]):
             ret, name = e.slot(i)
             params = e.params(i)
-            if params and not all(p.strip() in SCALARS for p in params.split(",")):
+            if not declarable(params):
                 return None
             decls.append(f"    {ret} {name}({params}) override;")
         else:
@@ -820,6 +845,9 @@ def render(t: Types, expr: dict[int, str], classes: list[ClassPlan]) -> str:
     # The hand-written bases (D2 out of line) of classes whose D0 is emitted
     # here: declared as far as this file needs, where their type's struct is.
     stubs = {c.base.name: c.base for c in classes if getattr(c, "base", None) is not None}
+    # the classes their slots take pointers to, forward-declared first
+    forwards = list(dict.fromkeys(c for e in stubs.values() for c in param_classes(e)))
+    out += [*(f"struct {c};" for c in forwards), *([""] if forwards else [])]
 
     def struct(name: str, body: list[str]) -> list[str]:
         if name not in stubs:
