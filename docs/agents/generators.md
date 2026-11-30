@@ -281,6 +281,20 @@ page gave, each with a check.py count on its own base:
   instances, spawngen's kind with the allocator passed in and the
   handle from slot 2. Whether an instance takes the allocator reference
   (26 do) is read from its `Create<T>` (it reads x2 before its first call).
+- The block store's writes of one value (`tools/scalargen.py`, `src/unsorted/scalars`,
+  +46 O and 12 M, 2026-11-30): game/unk_133d350's 16 writes of a 1, 2, 4 or 8-byte value
+  as a block of its own (a type byte, then the value), seed the u64 trio of
+  `src/unsorted/Unk_1365e80.cpp`. Every write (300 bytes) has one shape; it calls a test
+  of the block's type (one per type, `cmp w8, #<type>`), a write over the block and an
+  add (one each per instance; the adds M, as the store's `Unk_13475a0`), and those call
+  the writer's write (one per type, inlined for bool, type 3). Types 8-16 by width: 1, 2,
+  4, 8 bytes for 8-11 and 12-15, 4 for 16. The test only matches with the type read
+  through an inline function returning `u8` (`Unk_1345aa0_TypeOf`, src/unsorted/Unk_1345aa0.h):
+  compared where it's read, instcombine widens the compare to 64 bits. One instance
+  (`0x710135f380`) copies its value before the writer's call: a reference to another type
+  (an `s64` passed to the `u64` writer). Left: the bool writes' overs and adds (704 and
+  672 bytes, the writer inlined; named). The writes' callers declare them under address
+  comments; the generator doesn't count a comment above a declaration as hand-written.
 - Steps made and added to their manager (`tools/spawngen.py`, `src/unsorted/spawns`, +37):
   shape `080af53fb2d0` (41x276, listed as a lookup through a global manager) is
   `Unk_8e1ef0<T>(Unk_8e1ef0_Manager*)` (src/unsorted/Unk_8e1ef0.h; hand-written instance
