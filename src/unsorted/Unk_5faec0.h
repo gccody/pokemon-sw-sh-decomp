@@ -101,16 +101,24 @@ struct Unk_5f2480_Self;
 // 0x71005f2480: a block of `size` bytes, `alignment`-aligned, from pool `index`.
 Unk_5faec0_Block Unk_5f2480(Unk_5f2480_Self* self, s32 index, u64 size, s64 alignment);
 
+// The base of the objects the files are loaded into (vtable 0x710239b130, its
+// slot 5 0x71005ece00): its destructor (0x71005f71b0) is out of line, and its
+// deleting destructor (0x71005f8cf0) traps, so it's abstract. The original
+// makes it abstract with a seventh slot, pure; Unk_239b460's vtable has six,
+// so the class the objects derive from (whose empty destructor shares
+// 0x71005f71b0) can't have it: declared abstract through its destructor here.
+// claims Unk_239b130
+class Unk_239b130 : public Unk_239a4c0 {
+public:
+    ~Unk_239b130() override = 0;
+    virtual void vf5();
+};
+
 // The object Unk_239b398 loads the shader file into (vtable 0x710239b460,
 // 0x78 bytes, made by Unk_New::Create, 0x71005fbf60): the file's buffer. Its
-// destructor (0x71005fc0f0, not written yet) frees the buffer, then calls its
-// base's out of line, 0x71005f71b0: the original has a class between
-// Unk_239a4c0 and this one, with that destructor, slot 2 (0x71005f71c0) and
-// slot 5 (0x71005ece00). It isn't declared yet, so slot 5 is declared here.
-class Unk_239b460 : public Unk_239a4c0 {
+// destructor (0x71005fc0f0) frees the buffer, then calls its base's.
+class Unk_239b460 : public Unk_239b130 {
 public:
-    virtual void vf5();
-
     std::unique_ptr<void, Unk_5faec0_Deleter> field_58;
 };
 PKMN_SIZE_ASSERT(Unk_239b460, 0x78);
@@ -123,8 +131,8 @@ class Unk_239b4d0 : public Unk_239b460 {
 public:
     Unk_239b4d0() : field_a8(nullptr) {}
     // Its slot 5 is Unk_239b460's base's (above). Declared here, it keeps the
-    // vtable, and so the destructors (0x71005fc3c0 and its D0 and thunks,
-    // which need that base class), out of this file.
+    // vtable, and so the destructors (0x71005fc3c0 and its D0 and thunks),
+    // out of this file.
     void vf5() override;
 
     std::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>> field_78;
@@ -211,7 +219,7 @@ public:
         return &type;
     }
 
-    ~Unk_239b398() override;
+    ~Unk_239b398() override {}
     const Unk_239a418_Type* vf_type() override;
     virtual nn::Result vf7();
     virtual nn::Result vf8();
