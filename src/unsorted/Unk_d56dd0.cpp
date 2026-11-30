@@ -9,9 +9,14 @@
 // classes are known.
 #include "unsorted/Unk_d56dd0.h"
 
+#include <arm_neon.h>
 #include <types.h>
 
+#include <algorithm>
+#include <vector>
+
 #include "contents/common/cast.h"
+#include "gflib3/Unk_5b4370.h"
 #include "gflib3/Unk_5cbe20.h"
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_d0c0.h"
@@ -45,6 +50,84 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23ecd18, field_5f0, 0x5f0);
 PKMN_OFFSET_ASSERT(Unk_23ecd18, field_5f4, 0x5f4);
 PKMN_OFFSET_ASSERT(Unk_23ecd18, field_6b8, 0x6b8);
+
+// The camp's models, as src/contents/pokecamp/source/Unk_119da60.cpp has
+// them: a model's parts, each named by a hash.
+struct Unk_d57580_Part {
+    u64 field_0;
+    u8 _8[0x18];
+};
+PKMN_SIZE_ASSERT(Unk_d57580_Part, 0x20);
+
+// A model (0x4c0 bytes) and its parts (+0xd8).
+struct Unk_d57580_Model {
+    // The index of the part with the hash, -1 when there's none.
+    s32 Unk_FindPart(u64 hash) const {
+        auto it =
+            std::find_if(field_d8.begin(), field_d8.end(),
+                         [hash](const Unk_d57580_Part& part) { return part.field_0 == hash; });
+        if (it == field_d8.end())
+            return -1;
+        return static_cast<s32>(it - field_d8.begin());
+    }
+
+    u8 _0[0xd8];
+    std::vector<Unk_d57580_Part> field_d8;
+    u8 _f0[0x4c0 - 0xf0];
+};
+PKMN_SIZE_ASSERT(Unk_d57580_Model, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_d57580_Model, field_d8, 0xd8);
+
+struct Unk_d57580_Models {
+    u8 _0[0x290];
+    Unk_d57580_Model* field_290;
+};
+PKMN_OFFSET_ASSERT(Unk_d57580_Models, field_290, 0x290);
+
+// The models by name: what finds one's index (0x7100614680), and where they
+// are (+0x8).
+struct Unk_614680_Self {
+    u64 field_0;
+    Unk_d57580_Models* field_8;
+};
+PKMN_SIZE_ASSERT(Unk_614680_Self, 0x10);
+
+s32 Unk_614680(Unk_614680_Self* self, const Unk_5b4150_Name& name);
+
+// Where each model's parts are put (0xc8 bytes): a vector per part.
+struct Unk_d57580_Placement {
+    u8 _0[0x80];
+    std::vector<float32x4_t> field_80;
+    u8 _98[0xc8 - 0x98];
+};
+PKMN_SIZE_ASSERT(Unk_d57580_Placement, 0xc8);
+PKMN_OFFSET_ASSERT(Unk_d57580_Placement, field_80, 0x80);
+
+// The type 0x71027d6250 (its getter is out of line, 0x7100619640).
+class Unk_2399d08 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
+// The camp (the type 0x71027d6260), as Unk_d57580 uses it: its models and
+// where their parts are put.
+class Unk_239ca40 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
+        return &type;
+    }
+
+    u8 _60[0x210 - 0x60];
+    Unk_614680_Self field_210;
+    u8 _220[0x320 - 0x220];
+    std::vector<Unk_d57580_Placement> field_320;
+};
+PKMN_OFFSET_ASSERT(Unk_239ca40, field_210, 0x210);
+PKMN_OFFSET_ASSERT(Unk_239ca40, field_320, 0x320);
+
+// 0x7100d63430 (not decompiled): the vector the tent's cloth is put at.
+float32x4_t Unk_d63430(u32 arg);
 
 // 0x7100d57370 (Unk_d57370.cpp): the object as an Unk_23ecd18, or null when
 // it isn't one.
@@ -81,6 +164,7 @@ public:
     Unk_5cfaf0_Name Unk_d572b0();
     u32 Unk_d574a0();
     u8 Unk_d57510();
+    void Unk_d57580(u8 arg);
 
     Unk_239a418_Ref<Unk_239a418_Handle> field_550;
     bool field_558;
@@ -183,4 +267,24 @@ u8 Unk_d56dd0_Object::Unk_d57510() {
     if (object == nullptr)
         return 0;
     return object->field_6b8;
+}
+
+// NON_MATCHING: scheduling and pairing only: the original materializes the
+// name's hash and characters in two registers and stores them as a pair, and
+// loads the parts' begin and end apart (this pairs them).
+// 0x7100d57580: puts the cloth of the camp's tent (the object field_400's
+// handle holds) where Unk_d63430 says.
+void Unk_d56dd0_Object::Unk_d57580(u8 arg) {
+    Unk_239ca40* camp = nullptr;
+    if (field_400.m_ptr != nullptr)
+        camp = Unk_DynamicCast<Unk_239ca40>(reinterpret_cast<Unk_239a498*>(
+            reinterpret_cast<Unk_239a418_Handle*>(field_400.m_ptr)->field_60));
+    s32 index = Unk_614680(&camp->field_210, Unk_5b4150_Name("unit_obj_tent01_cloth01_01_01_bld"));
+    if (index < 0)
+        return;
+    s32 part = camp->field_210.field_8->field_290[index].Unk_FindPart(0x15083c3ab707041d);
+    if (part < 0)
+        return;
+    float32x4_t value = Unk_d63430(arg);
+    camp->field_320.at(index).field_80.at(part) = value;
 }
