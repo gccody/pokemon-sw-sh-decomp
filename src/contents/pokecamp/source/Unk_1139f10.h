@@ -85,7 +85,7 @@ inline Unk_239a418_Ref<T> Unk_1139f10_Lock(const Unk_239a418_Ref<Unk_239a418_Han
 // The base's functions (0x7101160d50, 0x7101160e20): its id (+0x180), and
 // what it's told with an id.
 Unk_241c218_Pair Unk_1160d50(Unk_239a418* self);
-void Unk_1160e20(Unk_239a418* self, const Unk_241c218_Pair& id, u32 arg);
+bool Unk_1160e20(Unk_239a418* self, const Unk_241c218_Pair& id, u32 arg);
 
 // What compares two ids (their first words), named by tools/leafgen.py.
 struct Unk_113e9c0;
