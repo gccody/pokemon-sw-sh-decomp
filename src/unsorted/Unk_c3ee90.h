@@ -21,9 +21,7 @@ inline Unk_239f910* Unk_c3ee90_Make(T* const& instance,
     if (entry->field_8)
         nn::diag::detail::AbortImpl("", "", "", 0);
     entry->field_0 = kind;
-    if (entry->field_0 >= 2)
-        abort();
-    Unk_7be720_Entry& record = instance->m_entries[entry->field_0];
+    Unk_7be720_Entry& record = instance->Record(entry->field_0);
     record.field_8 = resource;
     record.field_18 = size;
     record.field_10 = resource->vf2(size, 8);
@@ -43,9 +41,7 @@ inline Unk_239f910* Unk_c3ee90_Make(T* const& instance,
 // Destroys an entry's resource and frees its block.
 template <typename T>
 inline void Unk_c3ee90_Free(T* const& instance, Unk_7be640_Entry& entry) {
-    if (entry.field_0 >= 2)
-        abort();
-    Unk_7be720_Entry& record = instance->m_entries[entry.field_0];
+    Unk_7be720_Entry& record = instance->Record(entry.field_0);
     record.field_0->~Unk_239f910();
     record.field_0 = nullptr;
     record.field_8->vf3(record.field_10, record.field_18, 8);
@@ -99,6 +95,13 @@ public:
     void* vf2(u64 index) override;
     void vf3(u64 index) override;
 
+    // The record of an entry's kind.
+    Unk_7be720_Entry& Record(u32 kind) {
+        if (kind >= 2)
+            abort();
+        return m_entries[kind];
+    }
+
     Unk_7be720_Entry m_entries[2];
 };
 PKMN_OFFSET_ASSERT(Unk_23db118, m_entries, 0x8);
@@ -135,6 +138,7 @@ extern Unk_23db188* Unk_27d94a0;
 
 class Unk_23db188 : public Unk_236d228 {
 public:
+    // 0x7100c3f440 (emitted in Unk_c3ee90.cpp, for the outer constructor)
     Unk_23db188() : m_entries() { Unk_27d94a0 = this; }
     ~Unk_23db188() {
         Unk_27d94a0 = nullptr;
@@ -146,17 +150,34 @@ public:
     void* vf2(u64 index) override;
     void vf3(u64 index) override;
 
+    // The record of an entry's kind.
+    Unk_7be720_Entry& Record(u32 kind) {
+        if (kind >= 2)
+            abort();
+        return m_entries[kind];
+    }
+
     Unk_7be720_Entry m_entries[2];
 };
 PKMN_OFFSET_ASSERT(Unk_23db188, m_entries, 0x8);
 PKMN_SIZE_ASSERT(Unk_23db188, 0x48);
 
+// Its key function is vf2 (Unk_c3f5e0.cpp: its vtable, destructors, vf4 and
+// vf5 are emitted there); its constructor is inline, emitted in
+// Unk_c3ee90.cpp for the frame's.
 class Unk_23db148 : public Unk_23daca0 {
 public:
+    // 0x7100c3f360 (Unk_c3ee90.cpp)
+    Unk_23db148() = default;
+    // 0x7100c3f540, 0x7100c3f5e0 (D0)
+    // NON_MATCHING: the D0, which inlines Unk_236d228's D2 (see there: the
+    // search for `this`), as the registry family's D0s.
     ~Unk_23db148() override {}
     void* vf2(u64 size) override;
     u64 vf3() override;
+    // 0x7100c3f7e0
     bool vf4() override { return Unk_c3ee90_Free0(Unk_27d94a0, m_entry); }
+    // 0x7100c3f890
     bool vf5() override { return Unk_c3ee90_FreeAll(Unk_27d94a0, m_entries); }
 
     Unk_23db188 m_inner;
