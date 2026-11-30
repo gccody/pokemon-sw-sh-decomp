@@ -42,12 +42,6 @@ template bool Unk_IsKind<Unk_27e9f48>(const Unk_239a418_Type* type);
 // 0x710113c7c0
 Unk_2419c38_Entries::~Unk_2419c38_Entries() = default;
 
-// 0x710113cae0 (D2), 0x710113cd30 (D0)
-Unk_2419f78::~Unk_2419f78() = default;
-
-// 0x710113cb30 (D2), 0x710113cd80 (D0)
-Unk_2419f98::~Unk_2419f98() = default;
-
 // The camp object's class (vtable 0x7102419c48).
 struct Unk_2419c38 {
     static const Unk_239a418_Type* Unk_GetType() {
@@ -58,6 +52,6 @@ struct Unk_2419c38 {
 
 // 0x710113d0f0: Unk_2419c38's type, out of line (its vf_type and their
 // thunks call it).
-const Unk_239a418_Type* Unk_113d0f0(void*) {
+const Unk_239a418_Type* Unk_113d0f0() {
     return Unk_2419c38::Unk_GetType();
 }

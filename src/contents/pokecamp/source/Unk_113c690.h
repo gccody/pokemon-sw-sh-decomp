@@ -8,10 +8,12 @@
 #include "gflib3/Unk_239a418.h"
 
 // A reference with a vtable (0x7102419f88): its D2 0x710113cae0, D0
-// 0x710113cd30 (global operator delete).
+// 0x710113cd30 (global operator delete). Its destructor is inline: Unk_2419c38's
+// (src/contents/pokecamp/source/Unk_113c3d0.cpp) inlines it, and emits it
+// with the vtable.
 class Unk_2419f78 {
 public:
-    virtual ~Unk_2419f78();
+    virtual ~Unk_2419f78() {}
 
     Unk_239a418_Ref<Unk_239a418> field_8;
 };
@@ -21,7 +23,7 @@ PKMN_SIZE_ASSERT(Unk_2419f78, 0x10);
 // The same, vtable 0x7102419fa8: its D2 0x710113cb30, D0 0x710113cd80.
 class Unk_2419f98 {
 public:
-    virtual ~Unk_2419f98();
+    virtual ~Unk_2419f98() {}
 
     Unk_239a418_Ref<Unk_239a418> field_8;
 };
