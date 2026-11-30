@@ -34,6 +34,13 @@ uncommitted changes to tracked files. Steps:
    that moves a leaf copy into an anonymous namespace of the unit's file
    (a lambda's or callable's operations: local_renames) is a rename too,
    and `tools/leafgen.py adopt` drops the leaf copy (committed with the data).
+   So is a sidecar name for a row whose current definition is a
+   generator's (an address comment in a generated file, or an explicit
+   template instantiation the unit's diff removes: generated_renames),
+   unless a hand-written file outside the unit defines the address or one
+   calls the old name: the generated definition goes (drop_generated), and
+   after the build the unit's own objects must define the new name and no
+   object may define or call the old one (rename_problems).
 4. `tools/check.py --update --record-data` (it builds both games), so every
    status comes from check.py. A function that was O and isn't any more
    (REGRESSION or STALE) stops before anything is committed.
@@ -222,6 +229,70 @@ def local_renames(names: list[dict], rows: list[Function], leaf_addrs: set[str])
     return out
 
 
+def free_identifier(name: str) -> str | None:
+    """The identifier of a free function's mangled name (`_Z15Unk_1121220_callPv`
+    -> `Unk_1121220_call`), None for anything else (a member, a template)."""
+    m = re.match(r"_Z(\d+)", name)
+    if not m:
+        return None
+    ident = name[m.end():m.end() + int(m.group(1))]
+    return ident if len(ident) == int(m.group(1)) and re.fullmatch(r"\w+", ident) else None
+
+
+EXPLICIT_INSTANTIATION = re.compile(r"^-\s*template\s+(?!<)", re.M)
+
+
+def removes_instantiation(diff: str) -> bool:
+    """Whether a unit's diff (of hand-written files) removes an explicit
+    template instantiation (`template void X<T>::f();`, `template class X<T>;`)."""
+    return EXPLICIT_INSTANTIATION.search(diff) is not None
+
+
+def generated_renames(names: list[dict], rows: list[Function], generated: set[str], hand: set[str],
+                      mentioned: set[str], instantiation_removed: bool) -> list[dict]:
+    """The sidecar names that rename a row whose current definition is a
+    generator's: the address has an address comment in a generated file
+    (`generated`: a leafgen `Unk_<addr>_call` that is really a template
+    member's destructor), or the unit's diff removes an explicit template
+    instantiation (`instantiation_removed`: a `rehash` instance written with
+    the wrong key type). Not when a hand-written file outside the unit
+    defines the address (`hand`) or one calls the old name (`mentioned`:
+    the free identifiers hand-written files name, the unit's among them).
+    Each gets the address's current name as `old`; after the build,
+    rename_problems checks that the unit's own files define the new name
+    and that nothing defines or calls the old one any more."""
+    by_sword = {f"0x{r.sword + BASE:x}": r for r in rows if r.sword is not None}
+    out = []
+    for n in names:
+        a = n["addr"].lower()
+        r = by_sword.get(a)
+        if r is None or not r.name or r.name == n["name"] or a in hand:
+            continue
+        if a not in generated and not instantiation_removed:
+            continue
+        if free_identifier(r.name) in mentioned:
+            continue
+        out.append({"addr": n["addr"], "name": n["name"], "old": r.name})
+    return out
+
+
+def rename_problems(renames: list[dict], defined: dict[str, set[str]], referenced: dict[str, set[str]],
+                    unit_files: set[str]) -> list[str]:
+    """What's wrong with generated_renames' renames after the build: a new
+    name no object of the unit's files defines, an old name an object still
+    defines or refers to. `defined`/`referenced` map symbol names to the
+    (repository-relative) sources of the objects that define or refer to
+    them."""
+    out = []
+    for rn in renames:
+        if not defined.get(rn["name"], set()) & unit_files:
+            out.append(f"{rn['addr']}: the unit's files don't define {rn['name']}")
+        users = sorted(defined.get(rn["old"], set()) | referenced.get(rn["old"], set()))
+        if users:
+            out.append(f"{rn['addr']}: {rn['old']} is still defined or called in {', '.join(users)}")
+    return out
+
+
 def has_definitions(text: str) -> bool:
     """Whether a generated file still defines a function (its `// 0x71...` address comments)."""
     return re.search(r"^// 0x71[0-9a-f]+", text, re.M | re.I) is not None
@@ -318,15 +389,112 @@ def U_generated(path: str) -> bool:
 ADDR_COMMENT_GREP = r"^[[:space:]]*// (sword:? ?)?0x71[0-9a-f]{8}"
 
 
-def hand_defined() -> set[str]:
-    """`0x71...` Sword addresses a hand-written source (not a generator's)
-    has an address comment for."""
-    hand = set()
+def address_comments(generated: bool = False, skip: set[str] = frozenset()) -> set[str]:
+    """`0x71...` Sword addresses a hand-written source (not a generator's;
+    with `generated`, a generator's) has an address comment for, outside
+    the paths `skip` names."""
+    out = set()
     for line in git("grep", "-n", "-i", "-E", ADDR_COMMENT_GREP, "--", "src", "lib", check=False).splitlines():
         path, _, rest = line.partition(":")
-        if not U_generated(path):
-            hand.add(rest.split(":", 1)[-1].strip()[3:].split()[-1].lower())
-    return hand
+        if U_generated(path) == generated and path not in skip:
+            out.add(rest.split(":", 1)[-1].strip()[3:].split()[-1].lower())
+    return out
+
+
+def hand_defined(skip: set[str] = frozenset()) -> set[str]:
+    """`0x71...` Sword addresses a hand-written source (not a generator's)
+    has an address comment for."""
+    return address_comments(False, skip)
+
+
+def hand_mentions(idents: set[str], branch: str, touched: set[str]) -> set[str]:
+    """The identifiers of `idents` that a hand-written file names as a word:
+    the stack's files the unit doesn't touch, and the unit branch's
+    version of those it does."""
+    out = set()
+    for ident in sorted(idents):
+        here = git("grep", "-l", "-w", ident, "--", "src", "lib", check=False).splitlines()
+        theirs = git("grep", "-l", "-w", ident, branch, "--", *sorted(touched), check=False).splitlines() \
+            if touched else []
+        paths = [p for p in here if p not in touched] + [p.split(":", 1)[1] for p in theirs]
+        if any(not U_generated(p) for p in paths):
+            out.add(ident)
+    return out
+
+
+def object_symbols(build_dir: Path, wanted: set[str]) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """(name -> sources whose objects define it, name -> sources whose objects
+    refer to it, undefined) for the symbol names `wanted`, from the objects
+    compile_commands.json lists. Sources are repository-relative."""
+    import elfobj
+
+    defined: dict[str, set[str]] = {}
+    referenced: dict[str, set[str]] = {}
+    keys = [w.encode() for w in wanted]
+    cc = json.loads((build_dir / "compile_commands.json").read_text())
+    for e in cc:
+        if "output" not in e:
+            continue
+        obj = (Path(e["directory"]) / e["output"]).resolve()
+        if not obj.exists():
+            continue
+        buf = obj.read_bytes()
+        if not any(k in buf for k in keys):
+            continue
+        try:
+            src = Path(e["file"]).resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            src = e["file"]
+        elf = elfobj.parse(buf, keep_contents=lambda s: False, keep_relocations=lambda s: False)
+        for s in elf.symbols:
+            if s.name in wanted:
+                (referenced if s.shndx == "SHN_UNDEF" else defined).setdefault(s.name, set()).add(src)
+    return defined, referenced
+
+
+def sanctioned_renames(names: list[dict], rows: list[Function], branch: str, commits: list[str],
+                       touched: set[str]) -> list[dict]:
+    """generated_renames, with what it needs read from git: the generators'
+    and the hand-written address comments (outside the unit's files), the
+    free identifiers of the old names that hand-written files name, and
+    whether the unit's diff removes an explicit instantiation."""
+    by_sword = {f"0x{r.sword + BASE:x}": r for r in rows if r.sword is not None}
+    olds = {by_sword[n["addr"].lower()].name for n in names if n["addr"].lower() in by_sword}
+    idents = {i for i in map(free_identifier, filter(None, olds)) if i}
+    hand_paths = sorted(p for p in touched if not U_generated(p))
+    diff = git("diff", f"{commits[0]}^", commits[-1], "--", *hand_paths, check=False) \
+        if commits and hand_paths else ""
+    return generated_renames(names, rows, address_comments(True), hand_defined(touched),
+                             hand_mentions(idents, branch, touched), removes_instantiation(diff))
+
+
+def drop_generated(renames: list[dict]) -> list[str]:
+    """Take the generators' definitions of renamed functions out of their files
+    (a leaf file's with its structs, leafgen.drop_entries; others' with
+    drop_stale). A file left with no definition goes. The paths changed."""
+    import leafgen
+
+    out = []
+    if not renames:
+        return out
+    pattern = "|".join(f"^[[:space:]]*// (sword:? ?)?{rn['addr'].lower()}" for rn in renames)
+    for p in git("grep", "-l", "-i", "-E", pattern, "--", "src", "lib", check=False).splitlines():
+        if not U_generated(p) or not (ROOT / p).exists():
+            continue
+        text = (ROOT / p).read_text(encoding="utf-8")
+        if "/leaf/" in f"/{p}":
+            new_text = leafgen.drop_entries(text, {int(rn["addr"], 16) for rn in renames})
+        else:
+            new_text = drop_stale(text, renames)
+            new_text = new_text if has_definitions(new_text) else None
+        if new_text == text:
+            continue
+        if new_text is None:
+            (ROOT / p).unlink()
+        else:
+            (ROOT / p).write_text(new_text, encoding="utf-8", newline="\n")
+        out.append(p)
+    return out
 
 
 def unit_claims(branch: str, base: str | None) -> set[str]:
@@ -465,6 +633,15 @@ def main(argv: list[str] | None = None) -> int:
     unit = sidecar.get("unit") or args.branch.rsplit("/", 1)[-1]
 
     base = args.base or sidecar.get("base")
+    # the unit's commits (replayed in step 2)
+    if base:
+        commits = git("rev-list", "--reverse", "--no-merges", f"{base}..{args.branch}").split()
+    else:
+        commits = git("rev-list", "--reverse", "--no-merges", "--cherry-pick", "--right-only",
+                      f"HEAD...{args.branch}").split()
+    touched = []
+    for c in commits:
+        touched += git("diff-tree", "--no-commit-id", "--name-only", "-r", c).splitlines()
     rows = read_functions_csv()
     names, retypes, notes = split_names(sidecar.get("names", []), sidecar.get("retypes", []), rows,
                                         names_at(base) if base else None)
@@ -478,20 +655,16 @@ def main(argv: list[str] | None = None) -> int:
     for rn in leaf_names:
         print(f"sidecar: {rn['addr']}: {rn['old']} -> {rn['name']}: the unit's file defines leafgen's copy")
     names = [n for n in names if n["addr"].lower() not in {c["addr"].lower() for c in claim_names + leaf_names}]
+    gen_names = sanctioned_renames(names, rows, args.branch, commits, set(touched))
+    for rn in gen_names:
+        print(f"sidecar: {rn['addr']}: {rn['old']} -> {rn['name']}: a generator's definition the unit replaces")
+    names = [n for n in names if n["addr"].lower() not in {c["addr"].lower() for c in gen_names}]
     conflicts = name_conflicts(names, rows) + retype_conflicts(retypes, rows)
     if conflicts:
         raise SystemExit("names another unit gave first (make the unit's declarations follow them, or "
                          "rename together with their callers):\n  " + "\n  ".join(conflicts))
 
     # 2. the unit's commits
-    if base:
-        commits = git("rev-list", "--reverse", "--no-merges", f"{base}..{args.branch}").split()
-    else:
-        commits = git("rev-list", "--reverse", "--no-merges", "--cherry-pick", "--right-only",
-                      f"HEAD...{args.branch}").split()
-    touched = []
-    for c in commits:
-        touched += git("diff-tree", "--no-commit-id", "--name-only", "-r", c).splitlines()
     bad = bad_paths(sorted(set(touched)))
     if bad:
         raise SystemExit(f"{args.branch} commits paths a unit mustn't: {', '.join(bad)}")
@@ -516,7 +689,7 @@ def main(argv: list[str] | None = None) -> int:
         Path(tf.name).unlink()
         if code:
             raise SystemExit(f"funcs.py name failed:\n{out}\n(back: git reset --hard {orig})")
-    for rn in claim_names + leaf_names:
+    for rn in claim_names + leaf_names + gen_names:
         code, out = run([py, "tools/funcs.py", "name", rn["addr"], rn["name"]])
         if code:
             raise SystemExit(f"funcs.py name failed:\n{out}\n(back: git reset --hard {orig})")
@@ -550,6 +723,9 @@ def main(argv: list[str] | None = None) -> int:
                     else:  # nothing of its own left: a re-run of its generator wouldn't write it
                         (ROOT / p).unlink()
                     retyped += [p] if p not in retyped else []
+    # The generators' definitions the unit's sanctioned renames replace.
+    for rel in drop_generated(gen_names):
+        retyped += [rel] if rel not in retyped else []
     # Leaf copies of what the unit's files now define file-local: out of src/unsorted/leaf.
     for p in leafgen.adopt():
         rel = p.relative_to(ROOT).as_posix()
@@ -577,6 +753,13 @@ def main(argv: list[str] | None = None) -> int:
     if "matching," not in out:
         raise SystemExit(f"check.py didn't finish (see {log}):\n" + "\n".join(tail)
                          + f"\n(back: git reset --hard {orig})")
+    if gen_names:
+        defined, referenced = object_symbols(ROOT / "build" / "sword",
+                                             {s for rn in gen_names for s in (rn["name"], rn["old"])})
+        problems = rename_problems(gen_names, defined, referenced, set(touched))
+        if problems:
+            raise SystemExit("the unit's renames of generated definitions don't hold:\n  " + "\n  ".join(problems)
+                             + f"\nnothing committed (back: git reset --hard {orig})")
     after = read_functions_csv()
     try:
         units, _ = U.load_units("UmMO")

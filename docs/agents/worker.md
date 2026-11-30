@@ -132,6 +132,17 @@ runner that starts a fresh agent from a prompt):
   as the unit's (`local_renames`) and drops the leaf copies (`leafgen.py
   adopt`). A claimed class's own renames (its `vf_type`, the thunks of it, its type
   getter) need nothing: integrate.py applies them (above).
+  Nor does a rename of a function only a generator defines (a leafgen
+  `Unk_<addr>_call` that is really a template member's destructor, unit
+  u113e530), or one whose explicit template instantiation the unit's diff
+  removes (`rehash` instances instantiated with the wrong key type, unit
+  uc0be70: the unit deletes the stale `template ...;` lines itself):
+  integrate.py renames the row and drops the generated definition
+  (`generated_renames`, `drop_generated`), then checks after the build that
+  the unit's own objects define the new name and nothing defines or calls
+  the old one, and stops (nothing committed) if not. A rename of a row a
+  hand-written file outside the unit defines or calls by its old name still
+  stops at the name-conflict check: that's still the coordinator's.
 
 ## The brief
 
@@ -229,6 +240,15 @@ of docs/agents/worker.md).
   tools/leafgen.py adopt`: it drops the leaf copies of what your file now
   defines file-local. Commit only your own files: integrate.py renames the
   rows and drops the copies again on the stack.
+- When your files define a function under its real name (a template
+  member's destructor, an instance with the right key type) whose row has a
+  generator's placeholder name (`src/unsorted/leaf`, `virtual`, ...), record
+  the real name with `units.py record name`, and delete in your diff any
+  explicit `template ...;` instantiation of the old name. Leave the
+  generated copy: integrate.py renames the row and drops it. This doesn't
+  work if a hand-written file outside your unit defines the function or
+  calls the old name: then put `RENAME <addr> <current> -> <proposed>` in
+  your report.
 - Return types aren't in the mangled name. If a callee declared elsewhere as
   `u32` really returns a 0/1 flag, declare it `bool` in your file when the
   original's code says so (a tail call where a `cmp`/`cset` would otherwise
