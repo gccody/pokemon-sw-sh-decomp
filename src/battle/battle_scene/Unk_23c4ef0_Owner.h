@@ -32,6 +32,16 @@ struct Unk_23c4ef0_Vec {
 };
 static_assert(sizeof(Unk_23c4ef0_Vec) == 0x10, "Unk_23c4ef0_Vec");
 
+// Four floats with 4-byte alignment: copies go through two general
+// registers, the second word stored first.
+struct Unk_23c4ef0_Float4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+};
+static_assert(sizeof(Unk_23c4ef0_Float4) == 0x10, "Unk_23c4ef0_Float4");
+
 // What Unk_23c4ef0_Poke::vf68 returns.
 struct Unk_23c4ef0_Info {
     s32 field_0;
@@ -51,7 +61,7 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
+    virtual bool vf12();
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
@@ -109,22 +119,30 @@ public:
     virtual void vf67();
     virtual Unk_23c4ef0_Info vf68();
 
-    u8 _60[0x3d0 - 0x60];
+    u8 _60[0x3c0 - 0x60];
+    Unk_23c4ef0_Float4 field_3c0;
     Unk_23c4ef0_Vec field_3d0;
     u8 _3e0[0x3f0 - 0x3e0];
-    float32x4_t field_3f0;
+    Unk_23c4ef0_Float4 field_3f0;  // the scale
     float32x4_t field_400;
-    u8 _410[0x463 - 0x410];
+    u8 _410[0x440 - 0x410];
+    Unk_23c4ef0_Float4 field_440;
+    u8 _450[0x463 - 0x450];
     bool field_463;
     u8 _464[0x4a8 - 0x464];
     Unk_239a418_Ref<Unk_239a418> field_4a8;
     bool field_4b0;
+    u8 _4b1[0x4fc - 0x4b1];
+    u8 field_4fc;
 };
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3c0, 0x3c0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3d0, 0x3d0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3f0, 0x3f0);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_440, 0x440);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_463, 0x463);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4a8, 0x4a8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4b0, 0x4b0);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4fc, 0x4fc);
 
 // A pointer and a count, iterated as a range.
 template <class T>
@@ -521,6 +539,7 @@ public:
     // Its own functions (0x7100952670 ...), in the battle app's code.
     // The position of a target (an id: one position, or "all" with an index
     // under Unk_9526f0's count), 0xff if there's none.
+    void Unk_949300();
     u32 Unk_952670(u32 id, s32 index);
     s32 Unk_9526f0(bool arg1);
     void Unk_952940(u32 pos, s32 frames, s32 arg3);
@@ -551,6 +570,12 @@ public:
         if (pos == 0xff)
             return Unk_239a418_Ref<Unk_23c4ef0_Poke>();
         return field_548[pos];
+    }
+    // The second object at a position (+0x580), none for 0xff.
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> GetSecondPoke(u32 pos) const {
+        if (pos == 0xff)
+            return Unk_239a418_Ref<Unk_23c4ef0_Poke>();
+        return field_580[pos];
     }
     void Unk_95bc30(bool arg1);
     void Unk_961750(const Unk_239a418_Ref<Unk_23c4ef0_Poke>& poke,
@@ -595,7 +620,11 @@ public:
     u32 field_1754;
     u8 _1758[0x1760 - 0x1758];
     s32 field_1760;
-    u8 _1764[0x1f40 - 0x1764];
+    u8 _1764[0x17a0 - 0x1764];
+    // Set while a sequence object (src/battle/battle_scene/Unk_9901f0.cpp)
+    // moves a position's object, cleared when it's done.
+    bool field_17a0;
+    u8 _17a1[0x1f40 - 0x17a1];
     Unk_23c4ef0_Range field_1f40[3];
 };
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_58, 0x58);
@@ -615,4 +644,5 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_660, 0x660);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_6a0, 0x6a0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1754, 0x1754);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1760, 0x1760);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17a0, 0x17a0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f40, 0x1f40);

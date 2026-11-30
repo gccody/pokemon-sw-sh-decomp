@@ -10,6 +10,7 @@
 #include <types.h>
 
 #include "battle/battle_scene/Unk_23c4ef0_Owner.h"
+#include "unsorted/Unk_23c44f8.h"
 #include "unsorted/Unk_23c4ef0.h"
 #include "unsorted/Unk_d0c0.h"
 
@@ -82,47 +83,79 @@ struct Unk_23c4ef0_List : Unk_239a418 {
     void Unk_142a660(Unk_239a418_Ref<Unk_239a418> object, u32 arg2);
 };
 
-// Objects the sequence functions add to the view system's lists, by their
-// constructors' addresses (on Unk_239a418).
-class Unk_993ba0 : public Unk_239a418 {
-public:
-    Unk_993ba0(Unk_23c4ef0_Owner* owner, u32 pos);
+// Objects the sequence functions add to the view system's lists: classes on
+// Unk_23c44f8 (src/unsorted/Unk_23c44f8.h), named after their vtables. Each
+// one's vf7 (src/battle/battle_scene/Unk_9901f0.cpp) is its key function.
 
-    u8 _60[0xb8 - 0x60];
+// What Unk_23c4088 keeps of the info it's given (0x1c bytes, copied field by
+// field).
+struct Unk_23c4088_Arg {
+    s32 field_0;
+    u16 field_4;
+    s32 field_8;
+    u8 field_c;
+    u8 field_d;
+    s32 field_10;
+    s32 field_14;
+    s32 field_18;
 };
-static_assert(sizeof(Unk_993ba0) == 0xb8, "Unk_993ba0");
+static_assert(sizeof(Unk_23c4088_Arg) == 0x1c, "Unk_23c4088_Arg");
 
-class Unk_993c90 : public Unk_239a418 {
+// vtable 0x71023c4098: moves a position's object (or two), in steps.
+class Unk_23c4088 : public Unk_23c44f8 {
 public:
-    Unk_993c90(Unk_23c4ef0_Owner* owner, u32 pos1, u32 pos2);
+    // 0x7100993ba0
+    Unk_23c4088(Unk_23c4ef0_Owner* owner, u32 pos);
+    // 0x7100993c90
+    Unk_23c4088(Unk_23c4ef0_Owner* owner, u32 pos1, u32 pos2);
+    // 0x7100993d80
+    Unk_23c4088(Unk_23c4ef0_Owner* owner, u32 pos, const Unk_23c4ef0_Info* info);
 
-    u8 _60[0xb8 - 0x60];
+    void vf7(s32 arg) override;
+
+    Unk_23c4ef0_Owner* field_80;
+    s32 field_88;  // the step
+    u32 field_8c;  // the position
+    u32 field_90;  // the other position
+    bool field_94;
+    bool field_95;  // field_98 is set
+    Unk_23c4088_Arg field_98;
+    u8 field_b4;
 };
-static_assert(sizeof(Unk_993c90) == 0xb8, "Unk_993c90");
+static_assert(sizeof(Unk_23c4088) == 0xb8, "Unk_23c4088");
+PKMN_OFFSET_ASSERT(Unk_23c4088, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_23c4088, field_b4, 0xb4);
 
-class Unk_994030 : public Unk_239a418 {
+// vtable 0x71023c4150.
+class Unk_23c4140 : public Unk_23c44f8 {
 public:
-    Unk_994030(Unk_23c4ef0_Owner* owner, u32 pos, u64 arg3);
+    // 0x7100994030
+    Unk_23c4140(Unk_23c4ef0_Owner* owner, u32 pos, u64 arg3);
 
-    u8 _60[0x98 - 0x60];
+    void vf7(s32 arg) override;
+
+    Unk_23c4ef0_Owner* field_80;
+    s32 field_88;  // the step
+    u32 field_8c;  // the position
+    u64 field_90;
 };
-static_assert(sizeof(Unk_994030) == 0x98, "Unk_994030");
+static_assert(sizeof(Unk_23c4140) == 0x98, "Unk_23c4140");
+PKMN_OFFSET_ASSERT(Unk_23c4140, field_90, 0x90);
 
-class Unk_9941c0 : public Unk_239a418 {
+// vtable 0x71023c4208.
+class Unk_23c41f8 : public Unk_23c44f8 {
 public:
-    Unk_9941c0(Unk_23c4ef0_Owner* owner, u32 pos);
+    // 0x71009941c0
+    Unk_23c41f8(Unk_23c4ef0_Owner* owner, u32 pos);
 
-    u8 _60[0x90 - 0x60];
+    void vf7(s32 arg) override;
+
+    Unk_23c4ef0_Owner* field_80;
+    s32 field_88;  // the step
+    u32 field_8c;  // the position
 };
-static_assert(sizeof(Unk_9941c0) == 0x90, "Unk_9941c0");
-
-class Unk_993d80 : public Unk_239a418 {
-public:
-    Unk_993d80(Unk_23c4ef0_Owner* owner, u32 pos, const Unk_23c4ef0_Info* info);
-
-    u8 _60[0xb8 - 0x60];
-};
-static_assert(sizeof(Unk_993d80) == 0xb8, "Unk_993d80");
+static_assert(sizeof(Unk_23c41f8) == 0x90, "Unk_23c41f8");
+PKMN_OFFSET_ASSERT(Unk_23c41f8, field_8c, 0x8c);
 
 // What the view system holds at +0x5c8.
 struct Unk_23c4ef0_Scene {
