@@ -1,0 +1,38 @@
+// Scope: common
+//
+// A read of a type-14 value, a u32 (src/unsorted/Unk_1345aa0.h).
+// Written by tools/scalargen.py: regenerate, don't edit. Placeholder names:
+// rename them once the classes are known.
+#include "unsorted/Unk_1345aa0.h"
+
+static const u8 kType = 14;
+
+Unk_1345aa0_Value<u32> Unk_13588b0(Unk_2431910* self);
+
+// 0x71013586b0: reads the value, if its block is there.
+Unk_1345aa0_Value<u32> Unk_13586b0(Unk_13471e0_Store* self, const u32& key) {
+    nn::os::LockMutex(&self->field_78);
+    if (self->field_58 != nullptr)
+        self->field_58->vf5(&key);
+    Unk_1345aa0_Value<u32> result;
+    result.field_0 = false;
+    if (Unk_13471e0_Entry* entry = self->Unk_Find(key)) {
+        Unk_2431910 reader = Unk_13471e0_Store::Unk_Reader(entry);
+        result = Unk_13588b0(&reader);
+    }
+    nn::os::UnlockMutex(&self->field_78);
+    return result;
+}
+
+// 0x71013588b0: reads the type byte and, if it's the type, the value.
+Unk_1345aa0_Value<u32> Unk_13588b0(Unk_2431910* self) {
+    Unk_1345aa0_Value<u32> result;
+    result.field_0 = false;
+    u32 value;
+    u8 type;
+    if (Unk_1345aa0_Read(self, &type, sizeof(type)) && type == kType) {
+        result.field_0 = Unk_1345aa0_Read(self, &value, sizeof(value));
+        result.field_value = value;
+    }
+    return result;
+}

@@ -59,3 +59,21 @@ static inline u8 Unk_1345aa0_TypeOf(const Unk_13471e0_Entry* entry) {
     Unk_2431910 reader = Unk_13471e0_Store::Unk_Reader(entry);
     return Unk_13477b0(&reader).field_0;
 }
+
+// What a read of one value returns: whether it read the value, and the value
+// (src/battle/battle_engine/Unk_137af00.h's Unk_2432ba8_Value, the same).
+template <class T>
+struct Unk_1345aa0_Value {
+    u8 field_0;
+    T field_value;
+};
+
+// Reads `size` bytes at the reader's position and moves it past them.
+static inline bool Unk_1345aa0_Read(Unk_2431910* self, void* dst, u64 size) {
+    bool ok = false;
+    Unk_2431940* stream = self->vf3();
+    if (dst != nullptr && stream->vf5()->vf2(size, stream->field_8))
+        ok = stream->vf2(dst, size, 0);
+    self->vf2()->field_8 += size;
+    return ok;
+}
