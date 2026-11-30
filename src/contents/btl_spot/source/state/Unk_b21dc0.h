@@ -50,6 +50,8 @@ public:
 
 // A flag, then a value the callables set (nothing clears it).
 struct Unk_23ce230_Value {
+    Unk_23ce230_Value() : m_set(false) {}
+
     bool m_set;
     u64 m_value;
 };
@@ -81,6 +83,8 @@ struct Unk_23ce230_Deleter {
 // claims Unk_23ce230
 class Unk_23ce230 : public Unk_23c93a0 {
 public:
+    // 0x7100acd260 (src/contents/btl_spot/source/state/Unk_acced0.cpp)
+    Unk_23ce230(Unk_239a418_Ref<Unk_239a418> field_60, Unk_239a418_Ref<Unk_239a418> field_68);
     ~Unk_23ce230() override;
     void vf7() override;  // 0x7100b1e9f0
     u32 vf8() override;   // 0x7100b1f0d0

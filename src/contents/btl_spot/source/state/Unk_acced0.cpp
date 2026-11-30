@@ -16,6 +16,21 @@
 
 using Unk_Ref = Unk_239a418_Ref<Unk_239a418>;
 
+// 0x7100acd260
+inline Unk_23ce230::Unk_23ce230(Unk_Ref field_60, Unk_Ref field_68)
+    : Unk_23c93a0(field_60, field_68),
+      field_88(7),
+      field_8c(false),
+      field_98(),
+      field_a0(false),
+      field_9b0(),
+      field_9d0(0),
+      field_9d8(false),
+      field_9e0() {}
+
+// 0x7100acd140
+template Unk_23ce230* Unk_New::Create<Unk_23ce230>(Unk_239a418_Allocator*, Unk_Ref&&, Unk_Ref&&);
+
 // A state (vtable 0x71023cd878, its vf7 and vf8 0x7100b08d10 and
 // 0x7100b08f00), 0x910 bytes.
 // claims Unk_23cd878
