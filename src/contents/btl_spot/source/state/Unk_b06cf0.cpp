@@ -12,6 +12,7 @@
 
 #include <types.h>
 
+#include "contents/btl_spot/source/state/Unk_b06cf0_23cd558.h"
 #include "contents/btl_spot/source/state/Unk_b182f0.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
@@ -377,5 +378,13 @@ void Unk_23cdd28::vf9() {}
 
 // 0x7100accc50
 template Unk_23cdd28* Unk_New::Create<Unk_23cdd28>(Unk_239a418_Allocator*,
+                                                   Unk_239a418_Ref<Unk_239a418>&&,
+                                                   Unk_239a418_Ref<Unk_239a418>&&);
+
+// 0x7100afc4b0
+void Unk_23cd558::vf9() {}
+
+// 0x7100acc840
+template Unk_23cd558* Unk_New::Create<Unk_23cd558>(Unk_239a418_Allocator*,
                                                    Unk_239a418_Ref<Unk_239a418>&&,
                                                    Unk_239a418_Ref<Unk_239a418>&&);
