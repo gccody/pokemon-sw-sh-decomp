@@ -30,7 +30,7 @@ void Unk_1172eb0(Unk_241c218_Self* self, const Unk_241c218_Pair& arg) {
 }
 
 // 0x7101172f50
-void Unk_1172f50(Unk_241c218_Self* self, const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
+void Unk_1172f50(Unk_241c218_Self* self, Unk_239a418_Ref<Unk_239a418_Handle> handle) {
     Unk_241c218_Assign(self->field_98, handle);
 }
 

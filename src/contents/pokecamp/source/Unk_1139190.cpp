@@ -38,8 +38,38 @@ void Unk_1139190(Unk_1139f10_Self* self) {
     Unk_1131f60(found, Unk_1139900_KeyOf(7), 0.0f);
 }
 
-// 0x71011393a0 isn't written here: it tests what Unk_1160e20 returns, and
-// src/contents/pokecamp/source/Unk_1139f10.h declares that void.
+// Whether the object is in use (0x71011441c0).
+bool Unk_11441c0(Unk_239a418_Ref<Unk_239a418> object);
+
+// The owner's child of a type (src/contents/pokecamp/source/Unk_119e200.cpp),
+// and what's told the object's owner (0x710115b300).
+struct Unk_1127360_Arg {
+    u64 field_0;
+};
+Unk_239a418* Unk_1127360(Unk_27771c8* self, Unk_1127360_Arg* arg);
+void Unk_115b300(Unk_239a418* self, Unk_239a418_Ref<Unk_27771c8> owner);
+
+// An id: its first word, the second zero.
+inline Unk_241c218_Pair Unk_1139190_Id(u64 value) {
+    Unk_241c218_Pair id;
+    id.field_0 = value;
+    id.field_8 = 0;
+    return id;
+}
+
+// 0x71011393a0
+void Unk_11393a0(Unk_1139f10_Self* self) {
+    if (Unk_11441c0(Unk_239a418_Ref<Unk_239a418>(self)))
+        return;
+    if (!Unk_1160e20(self, Unk_1139190_Id(0x5d4ac55afe52e7c7), 0))
+        return;
+    if (Unk_27771c8* owner = Unk_1139900_TargetOwner(self).Get()) {
+        Unk_1127360_Arg arg;
+        Unk_239a418* child = Unk_1127360(owner, &arg);
+        Unk_115b300(child, Unk_1139f10_Lock<Unk_27771c8>(self->field_68));
+    }
+    self->SetState(0);
+}
 
 // What the object is called by the generated code (src/unsorted/leaf/
 // Unk_1129340.cpp): the same object.
@@ -51,11 +81,6 @@ void Unk_1172f50(Unk_241c218_Self* self, Unk_239a418_Ref<Unk_239a418_Handle> han
 void Unk_1161430(Unk_239a418* self, u64 id);
 bool Unk_1139720(Unk_1139f10_Self* self);
 
-// NON_MATCHING: Unk_1172f50 takes the handle by value in the original (the
-// copy's slot is live across the whole function, as an indirect argument's
-// is). With its name changed to
-// _Z11Unk_1172f50P16Unk_241c218_Self15Unk_239a418_RefI18Unk_239a418_HandleE,
-// which changes nothing in its own code, this matches.
 // 0x7101139610: takes the reference as its +0x4e0's other target, when it's
 // free and the object can be told so.
 void Unk_1139610(Unk_1134fa0* object, Unk_239a418_Ref2<Unk_239a418> ref) {
