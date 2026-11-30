@@ -37,6 +37,22 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23d3a80, field_168, 0x168);
 
+// A channel on the same base that has a type of its own (whose parent is the
+// base's) and ignores what it receives (vtable 0x71023d3b50). vf_type is its
+// key function: its vtable, D0 and destructor thunks are this TU's, and the
+// base's type getter is out of line here (0x7100bb7940).
+// claims Unk_23d3b40
+class Unk_23d3b40 : public Unk_23a3578 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23a3578::Unk_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override;
+    void vf8(const void* data, int size, u64 peer) override;
+};
+
 // 0x7100bb74e0
 void Unk_23d3a80::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
@@ -54,6 +70,14 @@ void Unk_23d3a80::vf8(const void* data, int size, u64 peer) {
             break;
     }
 }
+
+// 0x7100bb7ad0, its thunks 0x7100bb7c90 (+0x48) and 0x7100bb7d00 (+0x50)
+const Unk_239a418_Type* Unk_23d3b40::vf_type() {
+    return Unk_GetType();
+}
+
+// 0x7100bb7b40
+void Unk_23d3b40::vf8(const void* data, int size, u64 peer) {}
 
 // 0x7100bb7eb0
 Unk_23d3a80::Message Unk_23d3a80::Unk_bb7eb0(const messages::Regulation& regulation,
