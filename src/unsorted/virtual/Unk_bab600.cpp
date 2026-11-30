@@ -226,19 +226,3 @@ void Unk_23d3718::vf0(u64 /*unused*/, u64 arg2) {
         Unk_6d7ac0(field_30->field_2a0, arg2, 1);
     }
 }
-
-class Unk_23d3b40 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-};
-
-// 0x7100bb7b40
-void Unk_23d3b40::vf8() {}
