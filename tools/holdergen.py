@@ -31,6 +31,9 @@ outer objects (Unk_23cfe40, battle/battle_engine/Unk_137c470_Unk_23cfdd8.h).
 The outer D2 and vf3 are inline there, as what holds the outer objects
 inlines them, except a D2 that inlines Unk_236d228's (below): that one is
 called, and inline, its D0 would inline it too. vf2 stays the key function.
+The inline D2 calls `Outer::vf3()` qualified: where it's inlined the outer
+vtable isn't visible, and a plain `vf3()` stays a virtual call there (the
+original calls or inlines vf3).
 The outer constructor (the flag, the inner constructor called out of line,
 each handle reset) is the outer vtable's other referrer that calls only
 those two; they're all in `holders/Constructors.cpp`, since the pair's TU
@@ -375,7 +378,7 @@ def render_header(u: Pair) -> str:
     where = "" if inline_d2(u) else f" ({file_name(u)})"
     out += [f"    // {_hex(d2)}, {_hex(d0)} (D0){where}"]
     if inline_d2(u):
-        out += [f"    virtual ~{o}() {{", "        vf3();", "    }"]
+        out += [f"    virtual ~{o}() {{", f"        {o}::vf3();", "    }"]
     else:
         out += [f"    virtual ~{o}();"]
     out += [f"    // {_hex(vf2)} ({file_name(u)})", f"    virtual void vf2({CALLBACK}* callback, u64 arg0, u64 arg1);",

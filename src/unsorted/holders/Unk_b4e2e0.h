@@ -32,7 +32,7 @@ PKMN_SIZE_ASSERT(Unk_23d0038, 0x108);
 class Unk_23d0000 {
 public:
     // 0x7100b4e2e0, 0x7100b4e320 (D0)
-    virtual ~Unk_23d0000() { vf3(); }
+    virtual ~Unk_23d0000() { Unk_23d0000::vf3(); }
     // 0x7100b4e360 (Unk_b4e2e0.cpp)
     virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
     // 0x7100b4e3c0

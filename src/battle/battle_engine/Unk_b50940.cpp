@@ -3,10 +3,8 @@
 // pair's destructors.
 #include "battle/battle_engine/Unk_b50940.h"
 
-// 0x7100b50940, 0x7100b50980 (D0)
-Unk_23d0270::~Unk_23d0270() {
-    vf3();
-}
+// 0x7100b50940, 0x7100b50980 (D0): inline in the class, emitted here with
+// the vtable.
 
 // 0x7100b509c0
 void Unk_23d0270::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {

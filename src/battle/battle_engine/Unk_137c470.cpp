@@ -1,6 +1,6 @@
 // Scope: common
 // The virtual functions of Unk_2432c78 and the bits of its two tables, and
-// the destructor of Unk_23cfdd8 (Unk_137c470_Unk_23cfdd8.h).
+// the destructors of Unk_23cfdd8 and Unk_23cfe40 (Unk_137c470_Unk_23cfdd8.h).
 #include "battle/battle_engine/Unk_137c470.h"
 #include "battle/battle_engine/Unk_137c470_Unk_23cfdd8.h"
 
@@ -183,13 +183,14 @@ void Unk_2432c78::Unk_137cb80(s32 index, u32 bit, bool value) {
 }
 
 // 0x7100b4b920, 0x7100b4bf50 (D0), 0x7100b4bed0 and 0x7100b4bfd0 (thunks)
-// NON_MATCHING: the thunks. The original addresses the deleter's fields from
-// the object's start (this - 0x48, kept with a writeback store of the
-// vptr), the owned pointer and field_58 from the thunk's own `this`; clang
-// folds them all into the thunk's `this`. The D2 and D0 match.
+// (The thunks match since Unk_23cfe40's members and D2 are written. Before,
+// clang folded the deleter's fields into the thunk's `this`.)
 Unk_23cfdd8::~Unk_23cfdd8() {
     field_58.Unk_b59e20();
 }
+
+// 0x7100b4b9a0, 0x7100b4cab0 (D0)
+Unk_23cfe40::~Unk_23cfe40() {}
 
 // 0x7100b56650: the handle of what the owned object holds.
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_b56650(void* self);

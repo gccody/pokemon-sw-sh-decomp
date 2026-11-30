@@ -195,7 +195,8 @@ def test_render():
     assert "PKMN_SIZE_ASSERT(Unk_1ff0, 0x198);" in text
     # the D2 and vf3 inline (what holds the outer object inlines them), vf2 the key function
     assert H.inline_d2(u)
-    assert "    virtual ~Unk_1ff0() {\n        vf3();\n    }" in text
+    # vf3 qualified: the vtable is not visible where the D2 is inlined, the call must not be virtual
+    assert "    virtual ~Unk_1ff0() {\n        Unk_1ff0::vf3();\n    }" in text
     assert "    virtual void vf3() {\n        if (!m_loaded)" in text
     assert "    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);" in text
     assert "NON_MATCHING" not in text
