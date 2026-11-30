@@ -152,3 +152,28 @@ def test_render_file():
     assert "(D0, a trap: the class is abstract)" in text
     assert D.file_path(ks["nn::pia::transport::Protocol"]).name == "nn_pia_transport_Protocol.cpp"
     assert D.file_path(ks["nn::nex::HttpClient"]).parent == D.NEX_OUT
+
+
+def test_second_base_thunks():
+    m = model()
+    m.typeinfo[0x80] = D.TypeInfo("N2nn3pia6common12IPacketInputE", [])  # no vtable of its own
+    m.typeinfo[0x90] = D.TypeInfo("N2nn3pia3nex6StreamE", [(0x10, 2), (0x80, 2 | 0x18 << 8)])
+    m.vtables += [D.Vt(0x5800, 0x5800, 0x90, [P + 0x80, P + 0x90, P + 0x30]),
+                  D.Vt(0x5830, 0x5800, None, [P + 0xA0, P + 0xB0], -0x18)]
+    m.code[P + 0x80] = code(b(P + 0x80, P + 0x10))
+    m.code[P + 0x90] = call_d0(P + 0x90, P + 0x10, DELETE)
+    m.status.update({P + 0x80: "U", P + 0x90: "U", P + 0xA0: "U", P + 0xB0: "U"})
+    ks = {"::".join(k.decl.parts): k for k in D.plan(m)}
+    k = ks["nn::pia::nex::Stream"]
+    assert k.thunks == (P + 0xA0, P + 0xB0)
+    assert k.names[P + 0xA0] == "_ZThn24_N2nn3pia3nex6StreamD1Ev"
+    assert k.names[P + 0xB0] == "_ZThn24_N2nn3pia3nex6StreamD0Ev"
+    first, second = k.decl.bases
+    assert first.size == 0x18 and second.dtor == "inline"
+    text = D.render_file(k)
+    assert "    u8 _8[0x10];" in text and "    virtual ~IPacketInput() {}" in text
+    # another offset than the vtable's: refused
+    m.typeinfo[0x90] = D.TypeInfo("N2nn3pia3nex6StreamE", [(0x10, 2), (0x80, 2 | 0x20 << 8)])
+    refused: dict[str, int] = {}
+    assert "nn::pia::nex::Stream" not in {"::".join(k.decl.parts) for k in D.plan(m, refused)}
+    assert refused["secondary bases"] == 1

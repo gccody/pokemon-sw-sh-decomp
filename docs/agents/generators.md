@@ -155,9 +155,11 @@ class, the trap word. The class is declared with its bases from the typeinfo
 functions.csv name has, else it gets its RTTI name) and placeholder slots
 `vf<slot>` (pure where the vtable has `__cxa_pure_virtual`). 65 classes: 17
 `ret` D2s and 48 lone-`b` D2s; 14 lone-`b` D0s, 44 family-11 D0s and 7 traps;
-all match in both games. Left out (`dtorgen.py list` counts them): template
-classes (`LiteByteStream<N>`, `SharedCounter<...>`), classes with secondary
-vtables (their thunks), a D2 other classes' vtables share (an inline base
+all match in both games. A class with one polymorphic second base also gets
+its D1's and D0's thunks from that base's vtable (`NexOutputStream`,
+`LanSessionSearchCriteria`: +8). Left out (`dtorgen.py list` counts them): template
+classes (`LiteByteStream<N>`, `SharedCounter<...>`), classes with other secondary
+vtables, a D2 other classes' vtables share (an inline base
 destructor, `ISerializable`'s, `SafeStringBase<char>`'s: name it once the
 derived classes' vtable TUs are written), destructors named otherwise
 (`Unk_245b868`, `Unk_2460778`, ...: renames first), classes a hand-written

@@ -42,7 +42,11 @@ the file emits has the original's length and abstractness. An enclosing class
 in the RTTI name (`Packet::Header`) is written as a namespace: it mangles
 alike.
 
-Left out: classes with secondary vtables (their thunks), template classes,
+A class with a polymorphic second base (one secondary vtable) gets its D1's
+and D0's thunks from that vtable too (`_ZThn<offset>_...`); its first base is
+then given the size the second base's offset says.
+
+Left out: classes with other secondary vtables, template classes,
 a D2 another class's vtable holds too (an inline base destructor the linker
 kept one copy of), destructors named otherwise in functions.csv, classes a
 hand-written file declares or defines a destructor of (or claims,
@@ -164,6 +168,7 @@ class Vt:
     group: int
     typeinfo: int | None
     slots: list                           # function addresses (relative) or a pure virtual's name
+    offset_to_top: int = 0
 
 
 @dataclass
@@ -176,6 +181,7 @@ class Decl:
     slots: list[str] = field(default_factory=list)  # the defined class's placeholder slots
     root_object: bool = False             # NEX's RootObject (from its header)
     stand_in: bool = False                # RootObject's stand-in without the vtable
+    size: int = 0                         # the first base's size when a second base follows it (bytes)
 
 
 @dataclass
@@ -187,6 +193,7 @@ class Klass:
     d0: int
     nex: bool
     names: dict[int, str]                 # relative Sword address -> mangled name
+    thunks: tuple[int, ...] = ()          # the D1's and the D0's thunks, from a second base's vtable
 
 
 @dataclass
@@ -238,9 +245,15 @@ def plan(model: Model, refused: dict[str, int] | None = None) -> list[Klass]:
         if k2 is None or k0 is None:
             refuse("destructor shape")
             continue
-        if groups[v.addr] > 1:
-            refuse("secondary bases")
-            continue
+        secs = [s for s in model.vtables if s.group == v.addr and s is not v]
+        second = None
+        if secs:
+            s = secs[0]
+            if len(secs) > 1 or len(ti.bases) != 2 or ti.bases[1][1] >> 8 != -s.offset_to_top \
+                    or len(s.slots) < 2 or not all(isinstance(x, int) for x in s.slots[:2]):
+                refuse("secondary bases")
+                continue
+            second = -s.offset_to_top
         if slot0[d2] != {v.addr}:
             refuse("shared D2")
             continue
@@ -250,6 +263,9 @@ def plan(model: Model, refused: dict[str, int] | None = None) -> list[Klass]:
             refuse("abstract and D0 disagree")
             continue
         want = {d2: mangle(parts, "D2"), d0: mangle(parts, "D0")}
+        if second is not None:
+            want[secs[0].slots[0]] = f"_ZThn{second}_" + mangle(parts, "D1")[2:]
+            want[secs[0].slots[1]] = f"_ZThn{second}_" + mangle(parts, "D0")[2:]
         if any(model.names.get(f, n) != n or f not in model.names and model.status.get(f) != "U"
                for f, n in want.items()):
             refuse("named otherwise or done")
@@ -267,7 +283,7 @@ def plan(model: Model, refused: dict[str, int] | None = None) -> list[Klass]:
             continue
         names = dict(want)
         try:
-            bases = _bases(model, ti, by_ti, callee, names, top=True)
+            bases = _bases(model, ti, by_ti, callee, names, top=True, second=second)
         except ValueError as e:
             refuse(str(e))
             continue
@@ -283,14 +299,16 @@ def plan(model: Model, refused: dict[str, int] | None = None) -> list[Klass]:
         if _clash(decl):
             refuse("a name used twice")
             continue
-        out.append(Klass(decl, ti.name, v.addr, d2, d0, nex, names))
+        out.append(Klass(decl, ti.name, v.addr, d2, d0, nex, names,
+                         tuple(secs[0].slots[:2]) if second is not None else ()))
     return out
 
 
 def _bases(model: Model, ti: TypeInfo, by_ti: dict[int, Vt], callee: int | None, names: dict[int, str],
-           top: bool) -> list[Decl]:
+           top: bool, second: int | None = None) -> list[Decl]:
     """The Decls of ti's direct bases (and theirs). `callee` is the D2 a `b`
-    D2 calls: the first base's, out of line (only for the top class)."""
+    D2 calls: the first base's, out of line (only for the top class).
+    `second` is the offset of a polymorphic second base (the top class's)."""
     out = []
     for i, (bt, flags) in enumerate(ti.bases):
         if flags & 1:
@@ -298,8 +316,15 @@ def _bases(model: Model, ti: TypeInfo, by_ti: dict[int, Vt], callee: int | None,
         b = model.typeinfo.get(bt)
         if b is None or b.name is None:
             raise ValueError("a base's typeinfo")
-        if i > 0 and bt in by_ti:
-            raise ValueError("a polymorphic second base")
+        at_second = top and i == 1 and second is not None and flags >> 8 == second
+        if i > 0 and (bt in by_ti or at_second):
+            if not at_second:
+                raise ValueError("a polymorphic second base")
+            parts = rtti_parts(b.name)
+            if parts is None or b.bases:
+                raise ValueError("a second base with bases")
+            out.append(Decl(parts))
+            continue
         if b.name == ROOT_OBJECT:
             out.append(Decl(["nn", "nex", "RootObject"], dtor="none" if i else "inline",
                             root_object=not i, stand_in=bool(i)))
@@ -326,7 +351,21 @@ def _bases(model: Model, ti: TypeInfo, by_ti: dict[int, Vt], callee: int | None,
             else:
                 names[callee] = mangle(parts, "D2")
         out.append(Decl(parts, _bases(model, b, by_ti, None, names, False), dtor))
+        if i == 0 and top and second is not None:
+            if second <= 8 or second % 8 or _depth_size(out[0]) != 8:
+                raise ValueError("the first base's size")
+            out[0].size = second
     return out
+
+
+def _depth_size(d: Decl) -> int:
+    """The size the declarations give a class: a vptr (8) for a chain of
+    polymorphic classes without fields, else 0 (unknown)."""
+    if d.root_object:
+        return 8
+    if d.stand_in or d.dtor == "none" or d.size or len(d.bases) > 1:
+        return 0
+    return _depth_size(d.bases[0]) if d.bases else 8
 
 
 def _has_root_object(bases: list[Decl]) -> bool:
@@ -373,6 +412,8 @@ def _class_text(d: Decl) -> list[str]:
             "defined": f"    virtual ~{name}();"}[d.dtor]
     lines = [head, "public:", body]
     lines += [f"    {s};" for s in d.slots]
+    if d.size:
+        lines += ["", f"    u8 _8[{d.size - 8:#x}];"]
     lines.append("};")
     return lines
 
@@ -399,7 +440,10 @@ def render_file(k: Klass) -> str:
         out += _in_namespaces(d.parts, _class_text(d)) + [""]
     q = "::".join(k.decl.parts)
     what = "D0, a trap: the class is abstract" if _abstract(k.decl) else "D0"
-    out += [f"// 0x{k.d2 + BASE:x} (D2), 0x{k.d0 + BASE:x} ({what})", f"{q}::~{k.decl.parts[-1]}() {{}}"]
+    head = f"// 0x{k.d2 + BASE:x} (D2), 0x{k.d0 + BASE:x} ({what})"
+    if k.thunks:
+        head += f"; 0x{k.thunks[0] + BASE:x} and 0x{k.thunks[1] + BASE:x}, their thunks from the second base"
+    out += [head, f"{q}::~{k.decl.parts[-1]}() {{}}"]
     return "\n".join(out) + "\n"
 
 
@@ -478,7 +522,7 @@ def load() -> tuple[Model, dict]:
         ti = g.typeinfo
         if ti is not None:
             visit(ti)
-        vts.append(Vt(v.addr, v.group, ti if v.group == v.addr else None, v.slots))
+        vts.append(Vt(v.addr, v.group, ti if v.group == v.addr else None, v.slots, v.offset_to_top))
     funcs = dict(mod["functions"])
     code = {f: m.img[f:f + funcs[f]] for v in vts for f in v.slots[:2] if isinstance(f, int) and f in funcs}
     model = Model(vts, tis, code, {f: r.name for f, r in rows.items() if r.name},
