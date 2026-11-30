@@ -146,7 +146,7 @@ bool Unk_1164240(Unk_241b710_Self* self, Unk_241b710_Self* other) {
 }
 
 // 0x71011644f0: sets the callable to a copy of `other`.
-void Unk_11644f0(Unk_241b710_Self* self, const Unk_241b710_Callable& other) {
+void Unk_11644f0(Unk_241b710_Self* self, Unk_241b710_Callable other) {
     self->field_c0 = other;
 }
 
