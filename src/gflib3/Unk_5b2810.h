@@ -60,9 +60,12 @@ PKMN_SIZE_ASSERT(Unk_2398af8_Callable, 0x80);
 
 // What names an entry of one of Unk_2398848's vectors: whether it names one,
 // and its index (each vector's find slot returns one, found or not; the
-// others take it by reference).
+// others take it by reference). One that's default-constructed names none:
+// its flag is cleared and its index left alone (the move's constructor,
+// 0x71005b7360, stores the flag's byte alone, at +0x30 and in each of its
+// weak references).
 struct Unk_2398848_Id {
-    bool field_0;
+    bool field_0 = false;
     u32 field_4;
 };
 PKMN_SIZE_ASSERT(Unk_2398848_Id, 0x8);

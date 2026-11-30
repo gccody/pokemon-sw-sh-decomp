@@ -5,10 +5,9 @@
 // a name: the object's handle, which of its four vectors has the name (0 the
 // u32s, 1 the floats, 2 the bools, 3 the triggers) and the entry's id.
 //
-// The weak reference is also declared, without its constructor, in
-// src/unsorted/Unk_5b89b0.h (its field_0 a Unk_239a418_Ref there: what
-// copy-assigns one needs it); the two headers can't be included together.
-// Placeholder names: rename once the classes are known.
+// The conditions (src/unsorted/Unk_5b89b0.h) and the move between a motion
+// object's children (src/gflib3/Unk_5b79e0.h) keep one too. Placeholder
+// names: rename once the classes are known.
 #include <cstring>
 
 #include <types.h>
@@ -17,12 +16,17 @@
 #include "gflib3/Unk_Lock.h"
 
 // The weak reference: the handle the object's count is in, which vector
-// has the value, and the entry's id.
+// has the value, and the entry's id. Its destructor is declared: it's
+// copied, not moved, out of what makes one (the handle's reference added,
+// stored, the old one dropped, then the rest copied whole: 0x71005b89f0,
+// 0x71005b7360).
 struct Unk_5b9680_Weak {
     // One that holds nothing (what slot 6 makes when no vector has the name):
-    // value-initialized, it's zeroed whole, tail padding too.
+    // value-initialized, it's zeroed whole, tail padding too. A member is
+    // given the handle, the vector and the id's flag only.
     Unk_5b9680_Weak() = default;
     Unk_5b9680_Weak(Unk_239a418_Ref<Unk_239a418_Handle> handle, u32 kind, Unk_2398848_Id id);
+    ~Unk_5b9680_Weak() = default;
 
     // The object, if it's still alive.
     Unk_239a418_Ref<Unk_27715a0> Lock() const {
@@ -30,8 +34,8 @@ struct Unk_5b9680_Weak {
                                         : Unk_239a418_Ref<Unk_27715a0>();
     }
 
-    Unk_239a418_Ref2<Unk_239a418_Handle> field_0{nullptr};
-    u32 field_8;
+    Unk_239a418_Ref<Unk_239a418_Handle> field_0;
+    u32 field_8 = 0;
     Unk_2398848_Id field_c;
 };
 PKMN_SIZE_ASSERT(Unk_5b9680_Weak, 0x18);
@@ -86,8 +90,8 @@ struct Unk_5b4150_String {
 // Unk_5b2d50.cpp): its hash (64-bit FNV-1a), its characters and their count,
 // and a reference. The default one is "". Its copy constructor is written
 // out: the vector copies its words one at a time, and the reference holds the
-// other's object (its pointer tested once, as Unk_239a418_Ref2's copy). It's
-// assigned by moving: the old reference is dropped, then the new one taken.
+// other's object (its pointer tested once, as Unk_239a418_Ref2's copy).
+// Assigned by moving, the old reference is dropped, then the new one taken.
 struct Unk_5b4150_Name {
     static u64 Hash(const char* str) {
         u64 hash = 0xcbf29ce484222645;
@@ -105,6 +109,14 @@ struct Unk_5b4150_Name {
           field_10(other.field_10),
           field_18(other.field_18.m_ptr) {}
     Unk_5b4150_Name& operator=(Unk_5b4150_Name&& other) = default;
+    // Copied a word at a time, then the reference (0x71005b7910).
+    Unk_5b4150_Name& operator=(const Unk_5b4150_Name& other) {
+        field_0 = other.field_0;
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        field_18 = other.field_18;
+        return *this;
+    }
 
     u64 field_0;
     const char* field_8;

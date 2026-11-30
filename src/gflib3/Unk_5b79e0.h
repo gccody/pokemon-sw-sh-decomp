@@ -48,11 +48,22 @@ struct Unk_5b8120_Listener {
 };
 PKMN_OFFSET_ASSERT(Unk_5b8120_Listener, field_80, 0x80);
 
+class Unk_239a418_Allocator;
+class Unk_5b9680_Source;
+
 class Unk_5b8120 {
 public:
+    // 0x71005b7360: from its table, finding its values through `source`.
+    Unk_5b8120(Unk_239a418_Allocator* allocator,
+               Unk_5b9680_Source* source,
+               const Unk_5b4150_Table* table);
+
     const Unk_5b4150_Table* field_0;
     Unk_5b8120_Listener* field_8;
     Unk_5b4150_Name field_10;
+    // The value: an Unk_2398848_Id, it seems (the constructor clears its
+    // first byte only), but it's passed on as a u64 (0x71005b6340,
+    // 0x71005b7910 and the events, 0x71005b9580 and 0x71005b9600).
     u64 field_30;
     Unk_5b4150_Name field_38;
     std::unique_ptr<Unk_5b89b0_Node, Unk_23f4660_Deleter> field_58;
