@@ -26,7 +26,6 @@ class Unk_23a4978 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::SyncDataHolder>;
 
-    ~Unk_23a4978() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     bool Unk_6d1ba0(const pb::Data& data, u64 peer);

@@ -23,7 +23,6 @@ class Unk_23a3660 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::SyncPingDataHolder>;
 
-    ~Unk_23a3660() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     bool Unk_6ba1e0(const pb::Ping& ping, u64 peer);

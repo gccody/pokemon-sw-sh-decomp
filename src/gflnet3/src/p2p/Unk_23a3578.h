@@ -4,17 +4,30 @@
 // bytes it receives (slot 8) to its derived class, one per data holder
 // (gflnet3's block and ping channels, the game's ...). The derived classes
 // add no destructor and no type of their own: their vtables have the base's
-// D2 (0x71006b7de0) and vf_type (0x71006b7f20). Placeholder names: rename
-// once the classes are known.
+// D2 (0x71006b7de0) and vf_type (0x71006b7f20). The destructor and vf_type
+// are inline: a derived class's D0 and destructor thunks are copies of the
+// D2 (the two callables destroyed, then the object), emitted with its vtable
+// (its key function, vf8). vf7 is this class's key function, in the block
+// channel's TU (src/gflnet3/src/p2p/session/block/Unk_6b6550.cpp), with its
+// vtable, its trapping D0 and the thunks. Placeholder names: rename once the
+// classes are known.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 
+// claims Unk_23a3578
 class Unk_23a3578 : public Unk_239a418 {
 public:
-    ~Unk_23a3578() override;
-    const Unk_239a418_Type* vf_type() override;
+    // Its type, whose parent is the object's (inlined into vf_type).
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    ~Unk_23a3578() override {}
+    // 0x71006b7f20
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
     virtual u16 vf7();
     // Receives a message's bytes from a peer.
     virtual void vf8(const void* data, int size, u64 peer) = 0;

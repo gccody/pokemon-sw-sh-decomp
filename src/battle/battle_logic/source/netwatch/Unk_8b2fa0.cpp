@@ -26,7 +26,6 @@ class Unk_23b9f40 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BtlwatchDataHolder>;
 
-    ~Unk_23b9f40() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Unk_23b9f40_Listener* field_168;
@@ -52,7 +51,6 @@ class Unk_23ba000 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BtlwatchAsyncDataHolder>;
 
-    ~Unk_23ba000() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_8b3fb0(const pb::WatchSeq& watchSeq, Unk_239a418_Allocator* heap);

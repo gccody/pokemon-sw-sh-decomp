@@ -18,24 +18,7 @@ struct Unk_23a33b8 {
     const Unk_239a418_Type* vf_type();
 };
 
-// vtable 0x71023a34c8: vf_type (its thunks 0x71006b8340 (+0x48), 0x71006b8350 (+0x50) aren't
-// written: they call it, and the original's is inline, emitted with the class's vtable). Declared
-// without its bases or its vtable: vf_type doesn't use them.
-struct Unk_23a34b8 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type();
-};
-
 // 0x71006b7cd0
 const Unk_239a418_Type* Unk_23a33b8::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x71006b7f20
-const Unk_239a418_Type* Unk_23a34b8::vf_type() {
     return Unk_GetType();
 }

@@ -39,7 +39,6 @@ class Unk_24071f8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::NbrDataHolder>;
 
-    ~Unk_24071f8() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_1009710(const pb::Empty& empty, Unk_239a418_Allocator* heap);
@@ -80,7 +79,6 @@ class Unk_24072b8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::NbrAsyncDataHolder>;
 
-    ~Unk_24072b8() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_100a2e0(const pb::PlayerReadyAsync& playerReadyAsync, Unk_239a418_Allocator* heap);

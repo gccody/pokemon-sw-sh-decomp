@@ -28,7 +28,6 @@ class Unk_23b8410 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BtlDataHolder>;
 
-    ~Unk_23b8410() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_89d0e0(const pb::ServerVersion& serverVersion, Unk_239a418_Allocator* heap);
@@ -54,7 +53,6 @@ class Unk_23b84d0 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BtlCmdDataHolder>;
 
-    ~Unk_23b84d0() override;
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_89d460(const pb::RaidAction& raidAction, Unk_239a418_Allocator* heap);

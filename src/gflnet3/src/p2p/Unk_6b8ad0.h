@@ -65,6 +65,18 @@ class Unk_6b89b0_Callable;
 template <class R, class... Args>
 class Unk_6b89b0_Callable<R(Args...)> {
 public:
+    // The manager, if there is one, disposes of the storage once the four
+    // words are cleared (Unk_23a3578's inline destructor, 0x71006b7de0).
+    ~Unk_6b89b0_Callable() {
+        if (void (*manager)(void*) = field_8) {
+            field_18 = 0;
+            field_10 = 0;
+            field_8 = nullptr;
+            field_0 = nullptr;
+            manager(field_20);
+        }
+    }
+
     explicit operator bool() const { return field_0 != nullptr; }
     R operator()(Args... args) { return field_0(field_20, std::forward<Args>(args)...); }
 
