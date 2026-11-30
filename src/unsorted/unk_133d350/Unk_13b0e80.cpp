@@ -93,10 +93,10 @@ public:
 
     ~Unk_23eeaf0() override;
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 };
 
 class Unk_8e1ef0_Manager : public Unk_239a418 {};

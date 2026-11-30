@@ -14,10 +14,10 @@ public:
 
     ~Unk_23ed510() override;
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
     Unk_239a418_Ref<Unk_239a418> field_88;
     u8 _90[0x170];
     Unk_239a418_Ref<Unk_239a418> field_200;
@@ -45,8 +45,9 @@ PKMN_OFFSET_ASSERT(Unk_23ed510, field_290, 0x290);
 // 0x7100d6f3d0: its key function
 Unk_23ed510::~Unk_23ed510() {}
 
+struct Unk_23f4e40_Context;
 // 0x7100d6f540
-u32 Unk_23ed510::vf7() {
+u32 Unk_23ed510::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 

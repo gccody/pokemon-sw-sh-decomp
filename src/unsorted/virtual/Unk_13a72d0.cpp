@@ -4,6 +4,8 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
+struct Unk_23f4e40_Context;
+
 class Unk_2433fe8 {
 public:
     virtual ~Unk_2433fe8();
@@ -12,14 +14,14 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual u32 vf7();
+    virtual u32 vf7(Unk_23f4e40_Context*);
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
 };
 
 // 0x71013a72d0
-u32 Unk_2433fe8::vf7() {
+u32 Unk_2433fe8::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 

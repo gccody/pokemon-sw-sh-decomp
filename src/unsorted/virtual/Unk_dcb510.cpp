@@ -345,6 +345,8 @@ void Unk_23f06c0::vf9(bool value) {
     }
 }
 
+struct Unk_23f4e40_Context;
+
 class Unk_23f0738 {
 public:
     virtual ~Unk_23f0738();
@@ -353,19 +355,19 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual u32 vf7();
+    virtual u32 vf7(Unk_23f4e40_Context*);
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual void vf10(Unk_23f4e40_Context*);
 };
 
 // 0x7100dd8110
-u32 Unk_23f0738::vf7() {
+u32 Unk_23f0738::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 
 // 0x7100dd8780
-void Unk_23f0738::vf10() {}
+void Unk_23f0738::vf10(Unk_23f4e40_Context*) {}
 
 class Unk_23f0820 {
 public:

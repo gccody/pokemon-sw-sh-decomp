@@ -17,6 +17,8 @@ void Unk_2443000::vf2() {}
 // 0x7100f1dc70
 void Unk_2443000::vf3() {}
 
+struct Unk_23f4e40_Context;
+
 class Unk_23fb870 {
 public:
     virtual ~Unk_23fb870();
@@ -25,14 +27,14 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual u32 vf7();
+    virtual u32 vf7(Unk_23f4e40_Context*);
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
 };
 
 // 0x7100f1deb0
-u32 Unk_23fb870::vf7() {
+u32 Unk_23fb870::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 

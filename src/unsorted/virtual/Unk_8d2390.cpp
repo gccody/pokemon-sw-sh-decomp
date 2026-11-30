@@ -145,6 +145,8 @@ public:
 // 0x71008ddba0
 void Unk_23bc460::vf9() {}
 
+struct Unk_23f4e40_Context;
+
 class Unk_23bc760 {
 public:
     virtual ~Unk_23bc760();
@@ -153,16 +155,16 @@ public:
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual u32 vf7();
-    virtual void vf8();
+    virtual u32 vf7(Unk_23f4e40_Context*);
+    virtual void vf8(Unk_23f4e40_Context*);
     virtual void vf9();
-    virtual void vf10();
+    virtual void vf10(Unk_23f4e40_Context*);
 };
 
 // 0x71008e2200
-u32 Unk_23bc760::vf7() {
+u32 Unk_23bc760::vf7(Unk_23f4e40_Context*) {
     return 1;
 }
 
 // 0x71008e2330
-void Unk_23bc760::vf10() {}
+void Unk_23bc760::vf10(Unk_23f4e40_Context*) {}

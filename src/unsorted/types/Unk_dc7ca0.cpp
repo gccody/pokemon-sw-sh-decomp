@@ -6,6 +6,8 @@
 
 #include "gflib3/Unk_239a418.h"
 
+struct Unk_23f4e40_Context;
+
 // The type 0x71027d6230: its getter is out of line.
 struct Unk_23dcdd0 {
     static const Unk_239a418_Type* Unk_GetType();
@@ -25,10 +27,10 @@ public:
 
     ~Unk_23f4e40() override;
     const Unk_239a418_Type* vf_type() override;
-    virtual u32 vf7();
-    virtual void vf8();
-    virtual u32 vf9();
-    virtual void vf10();
+    virtual u32 vf7(Unk_23f4e40_Context*);
+    virtual void vf8(Unk_23f4e40_Context*);
+    virtual u32 vf9(Unk_23f4e40_Context*);
+    virtual void vf10(Unk_23f4e40_Context*);
 };
 
 // The type 0x71027de920: its getter is out of line.
@@ -120,10 +122,10 @@ public:
     }
 
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 };
 
 // vtable 0x71023f0830: vf_type and its thunks 0x7100ddb4c0 (+0x48), 0x7100ddb530 (+0x50).

@@ -6,6 +6,8 @@
 
 #include "gflib3/Unk_239a418.h"
 
+struct Unk_23f4e40_Context;
+
 // The type 0x71027d9318: its getter is out of line.
 // Unk_23f4e40 (unsorted/Unk_23f4e40.h), as far as this file needs it: its destructor is out of
 // line (its D2, which the D0s and thunks of the classes on it tail-call).
@@ -15,10 +17,10 @@ public:
 
     ~Unk_23f4e40() override;
     const Unk_239a418_Type* vf_type() override;
-    virtual u32 vf7();
-    virtual void vf8();
-    virtual u32 vf9();
-    virtual void vf10();
+    virtual u32 vf7(Unk_23f4e40_Context*);
+    virtual void vf8(Unk_23f4e40_Context*);
+    virtual u32 vf9(Unk_23f4e40_Context*);
+    virtual void vf10(Unk_23f4e40_Context*);
 };
 
 // vtable 0x71023ed2b0: vf_type and its thunks 0x7100d6d180 (+0x48), 0x7100d6d1f0 (+0x50).
@@ -39,10 +41,10 @@ public:
     }
 
     const Unk_239a418_Type* vf_type() override;
-    u32 vf7() override;
-    void vf8() override;
-    u32 vf9() override;
-    void vf10() override;
+    u32 vf7(Unk_23f4e40_Context*) override;
+    void vf8(Unk_23f4e40_Context*) override;
+    u32 vf9(Unk_23f4e40_Context*) override;
+    void vf10(Unk_23f4e40_Context*) override;
 };
 
 // 0x7100d6d0f0
