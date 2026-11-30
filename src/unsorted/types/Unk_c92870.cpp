@@ -1,0 +1,131 @@
+// Scope: common
+// Type getters of classes on gflib3's object (tools/typegen.py, generated: rewrite,
+// don't edit). Placeholder classes, named after their vtables, and types, named
+// after their type objects where no class is known: rename them once they are.
+#include <types.h>
+
+#include "gflib3/Unk_239a418.h"
+
+// The type 0x71027771d8: its getter is out of line.
+struct Unk_27771d8 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
+// The type 0x71027771c8.
+struct Unk_27771c8 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
+};
+
+// The type 0x71027d6130.
+struct Unk_23dc940 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
+        return &type;
+    }
+};
+
+// The type 0x71027d6230.
+// Unk_23dcdd0 (unsorted/Unk_23dcdd0.h), as far as this file needs it: its destructor is out of
+// line (its D2, which the D0s and thunks of the classes on it tail-call).
+class Unk_23dcdd0 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
+        return &type;
+    }
+
+    ~Unk_23dcdd0() override;
+    const Unk_239a418_Type* vf_type() override;
+    virtual void vf7();
+    virtual void vf8();
+    virtual u32 vf9();
+    virtual u32 vf10();
+    virtual u8 vf11();
+    virtual u32 vf12();
+    virtual void vf13();
+    virtual u8 vf14();
+    virtual u8 vf15();
+    virtual void vf16();
+    virtual bool vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual u32 vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual u32 vf36();
+    virtual void vf37();
+    virtual f32 vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual u32 vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual u32 vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual u32 vf68();
+};
+
+// vtable 0x71023dffe8: vf_type and its thunks 0x7100c928a0 (+0x48), 0x7100c928b0 (+0x50).
+// Its getter is too big to be inlined: vf_type and the thunks tail-call it (0x7100d51de0).
+// vf_type is its key function, so its vtable is emitted here, with the D0 and the
+// destructor thunks below: its destructor is implicit, and they tail-call its
+// base's D2 (out of line).
+// 0x7100c92860
+// 0x7100c92880
+// 0x7100c92890
+// 0x7100c928c0
+// 0x7100c928d0
+class Unk_23dffd8 : public Unk_23dcdd0 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override;
+};
+
+// 0x7100c92870
+// 0x7100c928a0
+// 0x7100c928b0
+const Unk_239a418_Type* Unk_23dffd8::vf_type() {
+    return Unk_GetType();
+}

@@ -6,459 +6,138 @@
 
 #include "gflib3/Unk_239a418.h"
 
-// The type 0x71027d6130: its getter is out of line.
+// The type 0x71027771d8: its getter is out of line.
+struct Unk_27771d8 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
+// The type 0x71027771c8.
+struct Unk_27771c8 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
+};
+
+// The type 0x71027d6130.
 struct Unk_23dc940 {
-    static const Unk_239a418_Type* Unk_GetType();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
+        return &type;
+    }
 };
 
-// vtable 0x71023ddb88: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23ddb78 {
+// The type 0x71027d6230.
+// Unk_23dcdd0 (unsorted/Unk_23dcdd0.h), as far as this file needs it: its destructor is out of
+// line (its D2, which the D0s and thunks of the classes on it tail-call).
+class Unk_23dcdd0 : public Unk_239a418 {
+public:
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
         return &type;
     }
 
-    const Unk_239a418_Type* vf6();
+    ~Unk_23dcdd0() override;
+    const Unk_239a418_Type* vf_type() override;
+    virtual void vf7();
+    virtual void vf8();
+    virtual u32 vf9();
+    virtual u32 vf10();
+    virtual u8 vf11();
+    virtual u32 vf12();
+    virtual void vf13();
+    virtual u8 vf14();
+    virtual u8 vf15();
+    virtual void vf16();
+    virtual bool vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual u32 vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual u32 vf36();
+    virtual void vf37();
+    virtual f32 vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual u32 vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual u32 vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual u32 vf68();
 };
 
-// vtable 0x71023de160: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23de150 {
+// vtable 0x71023dd830: vf_type and its thunks 0x7100c83750 (+0x48), 0x7100c83760 (+0x50).
+// Its getter is too big to be inlined: vf_type and the thunks tail-call it (0x71013b1c90).
+// vf_type is its key function, so its vtable is emitted here, with the D0 and the
+// destructor thunks below: its destructor is implicit, and they tail-call its
+// base's D2 (out of line).
+// 0x7100c836c0
+// 0x7100c83730
+// 0x7100c83740
+// 0x7100c83770
+// 0x7100c83780
+// Its other virtual functions are declared only (written elsewhere, or not yet).
+class Unk_23dd820 : public Unk_23dcdd0 {
+public:
     static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
+        static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
         return &type;
     }
 
-    const Unk_239a418_Type* vf6();
-};
-
-// vtable 0x71023de8b0: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23de8a0 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf6();
-};
-
-// vtable 0x71023deaa8: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23dea98 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf6();
-};
-
-// vtable 0x71023deca0: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23dec90 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf6();
-};
-
-// vtable 0x71023dfdf0: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23dfde0 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf6();
-};
-
-// vtable 0x71023e0288: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23e0278 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 6 of vtable 0x71023dd830: it tail-calls its
-// type's getter (0x71013b1c90, out of line). Declared without its bases or its vtable.
-struct Unk_23dd820 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023dd830: it tail-calls its
-// type's getter (0x71013b1c90, out of line). Declared without its bases or its vtable.
-struct Unk_23dda80 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023dd830: it tail-calls its
-// type's getter (0x71013b1c90, out of line). Declared without its bases or its vtable.
-struct Unk_23ddac0 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023ddd78: it tail-calls its
-// type's getter (0x710096c590, out of line). Declared without its bases or its vtable.
-struct Unk_23ddd68 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023ddd78: it tail-calls its
-// type's getter (0x710096c590, out of line). Declared without its bases or its vtable.
-struct Unk_23ddfa8 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023ddd78: it tail-calls its
-// type's getter (0x710096c590, out of line). Declared without its bases or its vtable.
-struct Unk_23ddfe8 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023de368: it tail-calls its
-// type's getter (0x7100cea850, out of line). Declared without its bases or its vtable.
-struct Unk_23de358 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023de368: it tail-calls its
-// type's getter (0x7100cea850, out of line). Declared without its bases or its vtable.
-struct Unk_23de598 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023de368: it tail-calls its
-// type's getter (0x7100cea850, out of line). Declared without its bases or its vtable.
-struct Unk_23de5d8 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023de610: it tail-calls its
-// type's getter (0x7100cff640, out of line). Declared without its bases or its vtable.
-struct Unk_23de600 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023de610: it tail-calls its
-// type's getter (0x7100cff640, out of line). Declared without its bases or its vtable.
-struct Unk_23de838 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023de610: it tail-calls its
-// type's getter (0x7100cff640, out of line). Declared without its bases or its vtable.
-struct Unk_23de878 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023dee98: it tail-calls its
-// type's getter (0x7100d03c40, out of line). Declared without its bases or its vtable.
-struct Unk_23dee88 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023dee98: it tail-calls its
-// type's getter (0x7100d03c40, out of line). Declared without its bases or its vtable.
-struct Unk_23df0c8 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023dee98: it tail-calls its
-// type's getter (0x7100d03c40, out of line). Declared without its bases or its vtable.
-struct Unk_23df108 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023df140: it tail-calls its
-// type's getter (0x7100d100d0, out of line). Declared without its bases or its vtable.
-struct Unk_23df130 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023df140: it tail-calls its
-// type's getter (0x7100d100d0, out of line). Declared without its bases or its vtable.
-struct Unk_23df368 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023df140: it tail-calls its
-// type's getter (0x7100d100d0, out of line). Declared without its bases or its vtable.
-struct Unk_23df3a8 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023df6a0: it tail-calls its
-// type's getter (0x7100d349d0, out of line). Declared without its bases or its vtable.
-struct Unk_23df690 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023df6a0: it tail-calls its
-// type's getter (0x7100d349d0, out of line). Declared without its bases or its vtable.
-struct Unk_23df8c8 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023df6a0: it tail-calls its
-// type's getter (0x7100d349d0, out of line). Declared without its bases or its vtable.
-struct Unk_23df908 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023dfb48: it tail-calls its
-// type's getter (0x7100d3bca0, out of line). Declared without its bases or its vtable.
-struct Unk_23dfb38 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023dfb48: it tail-calls its
-// type's getter (0x7100d3bca0, out of line). Declared without its bases or its vtable.
-struct Unk_23dfd78 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023dfb48: it tail-calls its
-// type's getter (0x7100d3bca0, out of line). Declared without its bases or its vtable.
-struct Unk_23dfdb8 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023dffe8: it tail-calls its
-// type's getter (0x7100d51de0, out of line). Declared without its bases or its vtable.
-struct Unk_23dffd8 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023dffe8: it tail-calls its
-// type's getter (0x7100d51de0, out of line). Declared without its bases or its vtable.
-struct Unk_23e0210 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023dffe8: it tail-calls its
-// type's getter (0x7100d51de0, out of line). Declared without its bases or its vtable.
-struct Unk_23e0250 {
-    const Unk_239a418_Type* vf0();
-};
-
-// A forwarder in slot 6 of vtable 0x71023e0478: it tail-calls its
-// type's getter (0x7100d5f290, out of line). Declared without its bases or its vtable.
-struct Unk_23e0468 {
-    static const Unk_239a418_Type* Unk_GetType();
-    const Unk_239a418_Type* vf6();
-};
-
-// A forwarder in slot 5 of vtable 0x71023e0478: it tail-calls its
-// type's getter (0x7100d5f290, out of line). Declared without its bases or its vtable.
-struct Unk_23e06a8 {
-    const Unk_239a418_Type* vf5();
-};
-
-// A forwarder in slot 0 of vtable 0x71023e0478: it tail-calls its
-// type's getter (0x7100d5f290, out of line). Declared without its bases or its vtable.
-struct Unk_23e06e8 {
-    const Unk_239a418_Type* vf0();
+    const Unk_239a418_Type* vf_type() override;
+    void vf8() override;
+    u32 vf10() override;
+    u32 vf12() override;
+    void vf13() override;
+    u8 vf14() override;
+    void vf32() override;
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
 };
 
 // 0x7100c836d0
-const Unk_239a418_Type* Unk_23dd820::vf6() {
-    return Unk_23dd820::Unk_GetType();
-}
-
 // 0x7100c83750
-const Unk_239a418_Type* Unk_23dda80::vf5() {
-    return Unk_23dd820::Unk_GetType();
-}
-
 // 0x7100c83760
-const Unk_239a418_Type* Unk_23ddac0::vf0() {
-    return Unk_23dd820::Unk_GetType();
-}
-
-// 0x7100c849a0
-const Unk_239a418_Type* Unk_23ddb78::vf6() {
+const Unk_239a418_Type* Unk_23dd820::vf_type() {
     return Unk_GetType();
-}
-
-// 0x7100c85b50
-const Unk_239a418_Type* Unk_23ddd68::vf6() {
-    return Unk_23ddd68::Unk_GetType();
-}
-
-// 0x7100c85c00
-const Unk_239a418_Type* Unk_23ddfa8::vf5() {
-    return Unk_23ddd68::Unk_GetType();
-}
-
-// 0x7100c85c10
-const Unk_239a418_Type* Unk_23ddfe8::vf0() {
-    return Unk_23ddd68::Unk_GetType();
-}
-
-// 0x7100c89570
-const Unk_239a418_Type* Unk_23de150::vf6() {
-    return Unk_GetType();
-}
-
-// 0x7100c8a1e0
-const Unk_239a418_Type* Unk_23de358::vf6() {
-    return Unk_23de358::Unk_GetType();
-}
-
-// 0x7100c8a290
-const Unk_239a418_Type* Unk_23de598::vf5() {
-    return Unk_23de358::Unk_GetType();
-}
-
-// 0x7100c8a2a0
-const Unk_239a418_Type* Unk_23de5d8::vf0() {
-    return Unk_23de358::Unk_GetType();
-}
-
-// 0x7100c8ac90
-const Unk_239a418_Type* Unk_23de600::vf6() {
-    return Unk_23de600::Unk_GetType();
-}
-
-// 0x7100c8ae60
-const Unk_239a418_Type* Unk_23de838::vf5() {
-    return Unk_23de600::Unk_GetType();
-}
-
-// 0x7100c8ae70
-const Unk_239a418_Type* Unk_23de878::vf0() {
-    return Unk_23de600::Unk_GetType();
-}
-
-// 0x7100c8b580
-const Unk_239a418_Type* Unk_23de8a0::vf6() {
-    return Unk_GetType();
-}
-
-// 0x7100c8be40
-const Unk_239a418_Type* Unk_23dea98::vf6() {
-    return Unk_GetType();
-}
-
-// 0x7100c8c5a0
-const Unk_239a418_Type* Unk_23dec90::vf6() {
-    return Unk_GetType();
-}
-
-// 0x7100c8d290
-const Unk_239a418_Type* Unk_23dee88::vf6() {
-    return Unk_23dee88::Unk_GetType();
-}
-
-// 0x7100c8d2c0
-const Unk_239a418_Type* Unk_23df0c8::vf5() {
-    return Unk_23dee88::Unk_GetType();
-}
-
-// 0x7100c8d2d0
-const Unk_239a418_Type* Unk_23df108::vf0() {
-    return Unk_23dee88::Unk_GetType();
-}
-
-// 0x7100c8e930
-const Unk_239a418_Type* Unk_23df130::vf6() {
-    return Unk_23df130::Unk_GetType();
-}
-
-// 0x7100c8e960
-const Unk_239a418_Type* Unk_23df368::vf5() {
-    return Unk_23df130::Unk_GetType();
-}
-
-// 0x7100c8e970
-const Unk_239a418_Type* Unk_23df3a8::vf0() {
-    return Unk_23df130::Unk_GetType();
-}
-
-// 0x7100c903b0
-const Unk_239a418_Type* Unk_23df690::vf6() {
-    return Unk_23df690::Unk_GetType();
-}
-
-// 0x7100c903e0
-const Unk_239a418_Type* Unk_23df8c8::vf5() {
-    return Unk_23df690::Unk_GetType();
-}
-
-// 0x7100c903f0
-const Unk_239a418_Type* Unk_23df908::vf0() {
-    return Unk_23df690::Unk_GetType();
-}
-
-// 0x7100c91620
-const Unk_239a418_Type* Unk_23dfb38::vf6() {
-    return Unk_23dfb38::Unk_GetType();
-}
-
-// 0x7100c916d0
-const Unk_239a418_Type* Unk_23dfd78::vf5() {
-    return Unk_23dfb38::Unk_GetType();
-}
-
-// 0x7100c916e0
-const Unk_239a418_Type* Unk_23dfdb8::vf0() {
-    return Unk_23dfb38::Unk_GetType();
-}
-
-// 0x7100c92560
-const Unk_239a418_Type* Unk_23dfde0::vf6() {
-    return Unk_GetType();
-}
-
-// 0x7100c92870
-const Unk_239a418_Type* Unk_23dffd8::vf6() {
-    return Unk_23dffd8::Unk_GetType();
-}
-
-// 0x7100c928a0
-const Unk_239a418_Type* Unk_23e0210::vf5() {
-    return Unk_23dffd8::Unk_GetType();
-}
-
-// 0x7100c928b0
-const Unk_239a418_Type* Unk_23e0250::vf0() {
-    return Unk_23dffd8::Unk_GetType();
-}
-
-// 0x7100c93480
-const Unk_239a418_Type* Unk_23e0278::vf6() {
-    return Unk_GetType();
-}
-
-// 0x7100c945d0
-const Unk_239a418_Type* Unk_23e0468::vf6() {
-    return Unk_23e0468::Unk_GetType();
-}
-
-// 0x7100c946c0
-const Unk_239a418_Type* Unk_23e06a8::vf5() {
-    return Unk_23e0468::Unk_GetType();
-}
-
-// 0x7100c946d0
-const Unk_239a418_Type* Unk_23e06e8::vf0() {
-    return Unk_23e0468::Unk_GetType();
 }
