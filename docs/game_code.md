@@ -1336,6 +1336,15 @@ hand-written file, and the leaf copies written here had to be removed when
 that file was written (swarm run 1). With `--reach call,none` that leaves out
 162 candidates at `--max 32` and 411 at `--max 64`.
 
+The copies written before that stay (they match), and `leafgen.py locals`
+counts them (2026-11-30): 6,114 of the 14,116 leaf functions, all O, in 915
+sets by the functions that take their addresses (3 or 4 per set most often:
+a callable's operations), 910 of whose builders don't match yet. A hand unit
+that writes a builder writes its set in an anonymous namespace of its file,
+and `leafgen.py adopt` drops the leaf copies of what a hand-written source
+defines under an anonymous-namespace name (tools/integrate.py runs it and
+takes those renames as the unit's).
+
 Two shapes of those copy operations needed the lifter to change:
 
 - **Struct copies.** A copy of x0's first 16, 24 or 32 bytes to x1 with

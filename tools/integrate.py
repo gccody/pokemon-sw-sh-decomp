@@ -30,7 +30,10 @@ uncommitted changes to tracked files. Steps:
    it, its type getter: claim_renames) is a rename, not a conflict, and the
    generators' definitions under the old names go (drop_stale). Classes the unit's files claim
    (`// claims Unk_<hex>`) are taken out of the generated files with
-   `tools/claims.py apply` (also committed with the data).
+   `tools/claims.py apply` (also committed with the data). A sidecar name
+   that moves a leaf copy into an anonymous namespace of the unit's file
+   (a lambda's or callable's operations: local_renames) is a rename too,
+   and `tools/leafgen.py adopt` drops the leaf copy (committed with the data).
 4. `tools/check.py --update --record-data` (it builds both games), so every
    status comes from check.py. A function that was O and isn't any more
    (REGRESSION or STALE) stops before anything is committed.
@@ -193,6 +196,28 @@ def claim_renames(names: list[dict], rows: list[Function], claimed: set[str],
         if r is None or not r.name or r.name == n["name"] or a in hand_addrs:
             continue
         if mangled_class(n["name"]) in claimed:
+            out.append({"addr": n["addr"], "name": n["name"], "old": r.name})
+    return out
+
+
+def local_renames(names: list[dict], rows: list[Function], leaf_addrs: set[str]) -> list[dict]:
+    """The sidecar names that take a leaf copy into the unit's file: the
+    leaf sources (tools/leafgen.py) define the address, under the name the
+    row has, and the new name is in an anonymous namespace
+    (`_ZN12_GLOBAL__N_1...@<stem>`). That's a TU's own function (a lambda's
+    or a callable's operations) that leafgen wrote as a global placeholder
+    before it knew to leave them out; the unit's file defines it file-local,
+    as the original has it, so the rename is the unit's, not a conflict,
+    and `leafgen.py adopt` drops the leaf copy. Each gets the address's
+    current name as `old`."""
+    by_sword = {f"0x{r.sword + BASE:x}": r for r in rows if r.sword is not None}
+    out = []
+    for n in names:
+        a = n["addr"].lower()
+        r = by_sword.get(a)
+        if r is None or not r.name or r.name == n["name"] or a not in leaf_addrs:
+            continue
+        if "_GLOBAL__N_" in n["name"] and "_GLOBAL__N_" not in r.name:
             out.append({"addr": n["addr"], "name": n["name"], "old": r.name})
     return out
 
@@ -437,7 +462,11 @@ def main(argv: list[str] | None = None) -> int:
     claim_names = claim_renames(names, rows, unit_claims(args.branch, base), hand_defined())
     for rn in claim_names:
         print(f"sidecar: {rn['addr']}: {rn['old']} -> {rn['name']}: a class the unit claims")
-    names = [n for n in names if n["addr"].lower() not in {c["addr"].lower() for c in claim_names}]
+    import leafgen
+    leaf_names = local_renames(names, rows, {f"0x{a:x}" for a in leafgen.written()})
+    for rn in leaf_names:
+        print(f"sidecar: {rn['addr']}: {rn['old']} -> {rn['name']}: the unit's file defines leafgen's copy")
+    names = [n for n in names if n["addr"].lower() not in {c["addr"].lower() for c in claim_names + leaf_names}]
     conflicts = name_conflicts(names, rows) + retype_conflicts(retypes, rows)
     if conflicts:
         raise SystemExit("names another unit gave first (make the unit's declarations follow them, or "
@@ -476,7 +505,7 @@ def main(argv: list[str] | None = None) -> int:
         Path(tf.name).unlink()
         if code:
             raise SystemExit(f"funcs.py name failed:\n{out}\n(back: git reset --hard {orig})")
-    for rn in claim_names:
+    for rn in claim_names + leaf_names:
         code, out = run([py, "tools/funcs.py", "name", rn["addr"], rn["name"]])
         if code:
             raise SystemExit(f"funcs.py name failed:\n{out}\n(back: git reset --hard {orig})")
@@ -507,6 +536,10 @@ def main(argv: list[str] | None = None) -> int:
                 if new_text != text:
                     (ROOT / p).write_text(new_text, encoding="utf-8", newline="\n")
                     retyped += [p] if p not in retyped else []
+    # Leaf copies of what the unit's files now define file-local: out of src/unsorted/leaf.
+    for p in leafgen.adopt():
+        rel = p.relative_to(ROOT).as_posix()
+        retyped += [rel] if rel not in retyped else []
     rows_now = {f"0x{r.sword + BASE:x}": r for r in read_functions_csv() if r.sword is not None}
     for s in sidecar.get("statuses", []):
         r = rows_now.get(s["addr"].lower())

@@ -161,6 +161,14 @@ page gave, each with a check.py count on its own base:
   loop, as the hand-written pairs'). Left: `Unk_23cff30` (5 U), whose
   inner class `src/battle/battle_engine/Unk_b4c910.h` claims for its
   constructor; it can be written the same way in that unit.
+- Callables' operations that leafgen wrote as globals (`leafgen.py locals`,
+  `adopt`): leafgen leaves a TU's own functions out since 7a1179ef
+  (`segment_local`), but 6,114 earlier copies (all O, 915 sets by builder,
+  910 builders still unmatched) kept units uba5d90 and uee3500 from writing
+  their builders and needed coordinator renames for ue71d00. A unit now
+  writes them in an anonymous namespace of its file, and `leafgen.py adopt`
+  (run by integrate.py, which takes the renames as the unit's) drops the
+  leaf copies. Nothing to drop up front: none of them is U.
 - Claims (`tools/claims.py`): classes a hand-written file declares with
   their bases, which the generators leave to it; `vtables.py write --keep`
   close to reproducible (item 1 below).
