@@ -19,6 +19,7 @@
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5b4370.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_2771620.h"
 
 // The node driver (src/unsorted/Unk_5b9680.cpp), the tree node it makes
 // (src/gflib3/Unk_5ac2f0.h) and what Unk_2398c40's +0x88 holds
@@ -39,7 +40,7 @@ public:
     template <class T>
     using Ptr = std::unique_ptr<T, Unk_23f4660_Deleter>;
     template <class T>
-    using Vector = std::vector<Ptr<T>, Unk_239a418_StdAllocator<Ptr<T>>>;
+    using Vector = std::vector<Ptr<T>, Unk_2771620_Allocator<Ptr<T>>>;
 
     explicit Unk_5b57a0(const Unk_5b57a0_Arg& arg);
     ~Unk_5b57a0();
@@ -60,9 +61,7 @@ public:
     Unk_5b4150_Name field_68;
     Unk_5b57a0* field_88;
     Vector<Unk_5b57a0> field_90;
-    u8 _b0[0x10];
     Vector<Unk_5b8120> field_c0;
-    u8 _e0[0x10];
     Ptr<Unk_5b9680> field_f0;
     Unk_5b57a0* field_110;
     Unk_5b8120* field_118;

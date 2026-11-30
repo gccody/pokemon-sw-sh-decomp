@@ -1,8 +1,9 @@
 // Scope: common
 // gflib3's motion object (src/gflib3/Unk_5b6340.h): starting a child (its
 // node driver started and its node added under the parent's), then its own
-// child of kind 1 (0x71005b6cf0, src/gflib3/Unk_5b6650.cpp). Placeholder
-// names: rename once the classes are known.
+// child of kind 1 (0x71005b6cf0, src/gflib3/Unk_5b6650.cpp); its speed,
+// whether a move is under way below it, and its children's growth.
+// Placeholder names: rename once the classes are known.
 #include "gflib3/Unk_5b6340.h"
 
 // The node driver's (src/unsorted/Unk_5b9680.cpp), the tree node's
@@ -30,3 +31,27 @@ void Unk_5b6db0(Unk_5b57a0* motion, f32 start, f32 frame) {
                Unk_5b57a0_Node(motion->field_f0.get()));
     Unk_5b6cf0(motion, frame);
 }
+
+f32 Unk_5b9ac0(const Unk_5b9680* self);
+
+// 0x71005b6e90
+f32 Unk_5b6e90(const void* motion) {
+    return Unk_5b9ac0(static_cast<const Unk_5b57a0*>(motion)->field_f0.get());
+}
+
+// 0x71005b6eb0
+bool Unk_5b6eb0(void* motion) {
+    Unk_5b57a0* self = static_cast<Unk_5b57a0*>(motion);
+    if (self->field_118 != nullptr)
+        return true;
+    for (auto& child : self->field_90) {
+        if (Unk_5b6eb0(child.get()))
+            return true;
+    }
+    return false;
+}
+
+// 0x71005b7130: the children's growth (the constructor, 0x71005b57a0, adds
+// them).
+template void Unk_5b57a0::Vector<Unk_5b57a0>::__push_back_slow_path<Unk_5b57a0::Ptr<Unk_5b57a0>>(
+    Unk_5b57a0::Ptr<Unk_5b57a0>&& child);
