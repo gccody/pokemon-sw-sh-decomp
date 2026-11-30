@@ -109,8 +109,8 @@ with what each one is. Sizes are in bytes.
 |---|--:|---|---|
 | `7c81366dadf4`, `4383c7a895a5`, ... | 1,125 + 959 + ... | family 7's thunks | waits on their targets |
 | (lone `b`) `e3ce0998e1db` | 964 | the lone `b` table below | |
-| `7297a60401a8` | 117x4 | a trap word alone (`0xe7ffdefe`), 116 of them reached from vtables: the D0s of abstract classes (a vtable with a pure slot) and their thunks. Clang emits one wherever the class's destructor is defined out of line, so it comes with that TU. All alike, so `autoname.py` names them through the vtables (the compiled `_ZTV`'s slot against the original's), with the other compiled-but-unnamed slots: 2026-11-30, +83 (4 traps). 109 left, each waiting on its class (46 in nex/pia) | with each class |
-| `505ac36e360e` | 63x4 | `ret` alone: 42 in vtables, the rest called (some linker-folded) | hand work, by their classes |
+| `7297a60401a8` | 117x4 | a trap word alone (`0xe7ffdefe`), 116 of them reached from vtables: the D0s of abstract classes (a vtable with a pure slot) and their thunks. Clang emits one wherever the class's destructor is defined out of line, so it comes with that TU. All alike, so `autoname.py` names them through the vtables (the compiled `_ZTV`'s slot against the original's), with the other compiled-but-unnamed slots: 2026-11-30, +83 (4 traps). 109 left, each waiting on its class (46 in nex/pia); `tools/dtorgen.py` (2026-11-30) wrote 7 nex/pia ones with their classes | with each class; nex/pia: dtorgen |
+| `505ac36e360e` | 63x4 | `ret` alone: 42 in vtables, the rest called (some linker-folded) | hand work, by their classes; 17 nex/pia empty D2s: `tools/dtorgen.py` |
 | `991b919c7614`, `8ed4e2c083e5` | 29x76, 11x48 | guarded initialisers of template statics | done: `tools/guardgen.py` (#496, +40) |
 | `fae1b9e15069`, `a8483873fae0`, `77570e816d72` | 43, 43, 22 x156 | copies of the p2p channels' base destructor (`0x71006b7de0`, slot 0 of the vtable group `0x71023a34c8` that `Unk_23a3578` derives from) and its two thunks, one per class: family 1's kind | TG5 (typegen/vtables) |
 | `296547a67418`, `222ff6e7f996`, `37eca2161ff2` | 36x100, 19x168, 17x344 | `vf_type`s and guarded static type getters | typegen's (TG5) |
@@ -141,6 +141,28 @@ The other 39 written don't match for lift guesses: store order, a guard's
 register width, `asr` vs `lsr` (signed differences), 16-byte returns.
 `funcs.py patterns --status U --max 8` shows the same small shapes as above
 (2,269 thunks, 959 `b`, 116 traps, 63 `ret`, 90 `add x0, x0, #N ; b T`).
+
+## NEX's and Pia's empty destructors (`tools/dtorgen.py`)
+
+`tools/dtorgen.py write --names n.csv` (2026-11-30, +130) writes, one file per
+class in `lib/nex/dtors` and `lib/pia/dtors`, the out-of-line empty
+destructor of each RTTI-named NEX/Pia class whose D2 and D0 only destroy its
+bases: the D2 a `ret` (every base's destructor inline) or a `b` to its first
+base's D2, the D0 a `b operator delete` (NEX's RootObject's, Pia's global
+one), a `bl D2 ; b operator delete` (family 11's shape) or, for an abstract
+class, the trap word. The class is declared with its bases from the typeinfo
+(si/vmi, recursively; the base a `b` D2 calls keeps the class its D2's
+functions.csv name has, else it gets its RTTI name) and placeholder slots
+`vf<slot>` (pure where the vtable has `__cxa_pure_virtual`). 65 classes: 17
+`ret` D2s and 48 lone-`b` D2s; 14 lone-`b` D0s, 44 family-11 D0s and 7 traps;
+all match in both games. Left out (`dtorgen.py list` counts them): template
+classes (`LiteByteStream<N>`, `SharedCounter<...>`), classes with secondary
+vtables (their thunks), a D2 other classes' vtables share (an inline base
+destructor, `ISerializable`'s, `SafeStringBase<char>`'s: name it once the
+derived classes' vtable TUs are written), destructors named otherwise
+(`Unk_245b868`, `Unk_2460778`, ...: renames first), classes a hand-written
+source declares or has a destructor of (those files' to write), and every
+other D2/D0 shape.
 
 ## Lone `b` functions
 

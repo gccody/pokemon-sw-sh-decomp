@@ -43,6 +43,9 @@ the `pkmn_library_settings(lib/nex ...)` entry of `CMakeLists.txt`.
   constructors (`String.h`).
 - `socket/InetAddress.cpp`: `InetAddress`'s constructor and reset, the
   evidence for `-fno-builtin` (`docs/compiler.md`).
+- `dtors/`: classes' out-of-line empty destructors (D2 and D0), one file per
+  class, with their bases from their typeinfo, written by
+  `tools/dtorgen.py write` (it writes Pia's into `lib/pia/dtors` too).
 - `ddl/Streams.h`, `ddl/Streams.cpp`: the DDL stream functions, written by
   `tools/nexddl.py streams --write lib/nex/ddl/Streams.cpp`. Each writes
   (`Unk_<addr>_write`) or reads (`Unk_<addr>_read`) one structure to or from
