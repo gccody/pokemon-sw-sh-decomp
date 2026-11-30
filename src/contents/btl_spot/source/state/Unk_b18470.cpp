@@ -1,10 +1,8 @@
 // Scope: common
 //
-// Callables of the battle spot's state Unk_23ce028 (src/contents/btl_spot/
-// source/state/Unk_b182f0.cpp), and the libc++ code its vf8 (0x7100b16c90)
-// uses out of line. Placeholder names: rename once the classes are known.
-#include <bitset>
-
+// A callable of the battle spot's state Unk_23ce028 (src/contents/btl_spot/
+// source/state/Unk_b182f0.cpp): its vf8 (Unk_b16c90.cpp) makes it. Placeholder
+// names: rename once the classes are known.
 #include <types.h>
 
 #include "contents/btl_spot/source/state/Unk_b182f0.h"
@@ -22,7 +20,3 @@ void Unk_b18c50_call(const Unk_b18c50* self) {
     if (self->field_8 != nullptr && self->field_8->field_54.load() != 0)
         target->field_a8 = true;
 }
-
-// 0x7100b18820, and the copy it calls, 0x7100b18970
-// (std::__copy_backward_unaligned): vf8 shifts a std::bitset<64>.
-template std::bitset<64>& std::bitset<64>::operator<<=(size_t pos) noexcept;
