@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <utility>
 
-#include "unsorted/Unk_1366680.h"
+#include "unsorted/Unk_13682d0.h"
 
 // A list of 16-bit ids (src/unsorted/leaf/Unk_14b9630.cpp).
 struct Unk_14b9630;
@@ -35,61 +35,11 @@ u32 Unk_786fe0_get(const Unk_786fe0* self);
 // 0x7101366cd0: tidies the table of `kind` and gives its count of entries.
 u32 Unk_1366cd0(Unk_2432458* self, s32 kind);
 
-// Unk_2432458::Unk_1366a40, which the original inlines here.
-static inline Unk_1366540_Entry* GetTable(Unk_2432458* self, s32 kind, u32* count) {
-    u32 n;
-    Unk_1366540_Entry* table;
-    switch (kind) {
-        case 0:
-            n = 60;
-            table = self->field_1358[0];
-            break;
-        case 1:
-            n = 30;
-            table = self->field_1358[1];
-            break;
-        case 2:
-            n = 20;
-            table = self->field_1358[2];
-            break;
-        case 3:
-            n = 80;
-            table = self->field_1358[3];
-            break;
-        case 4:
-            n = 550;
-            table = self->field_1358[4];
-            break;
-        case 5:
-            n = 210;
-            table = self->field_1358[5];
-            break;
-        case 6:
-            n = 100;
-            table = self->field_1358[6];
-            break;
-        case 7:
-            n = 100;
-            table = self->field_1358[7];
-            break;
-        case 8:
-            n = 64;
-            table = self->field_1358[8];
-            break;
-        default:
-            n = 0;
-            table = nullptr;
-            break;
-    }
-    *count = n;
-    return table;
-}
-
 // 0x71013687b0: sorts the entries of `kind` by their ids' Unk_786c50.
 void Unk_13687b0(Unk_2432458* self, s32 kind) {
     u32 count = Unk_1366cd0(self, kind);
     u32 size;
-    Unk_1366540_Entry* table = GetTable(self, kind, &size);
+    Unk_1366540_Entry* table = Unk_13682d0_GetTable(self, kind, &size);
     std::sort(table, table + count, [](const Unk_1366540_Entry& a, const Unk_1366540_Entry& b) {
         return Unk_786c50(a.field_0) < Unk_786c50(b.field_0);
     });
@@ -108,7 +58,7 @@ static inline u32 GetKey(u16 id) {
 void Unk_1368850(Unk_2432458* self, s32 kind) {
     u32 count = Unk_1366cd0(self, kind);
     u32 size;
-    Unk_1366540_Entry* table = GetTable(self, kind, &size);
+    Unk_1366540_Entry* table = Unk_13682d0_GetTable(self, kind, &size);
     std::sort(table, table + count, [](const Unk_1366540_Entry& a, const Unk_1366540_Entry& b) {
         return GetKey(a.field_0) < GetKey(b.field_0);
     });
