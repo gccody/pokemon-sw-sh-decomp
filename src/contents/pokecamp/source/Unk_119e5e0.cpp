@@ -80,8 +80,6 @@ public:
 PKMN_SIZE_ASSERT(Unk_241e360, 0x4b0);
 PKMN_OFFSET_ASSERT(Unk_241e360, field_490, 0x490);
 
-// NON_MATCHING: the base's vf15 (0x7101130b50) is named without the context
-// it's given (_ZN11Unk_24198004vf15Ev): the call is to the same address.
 // 0x710119e5e0
 void Unk_241e360::vf15(const Unk_23c1b18_Context& context) {
     Unk_2419800::vf15(context);
