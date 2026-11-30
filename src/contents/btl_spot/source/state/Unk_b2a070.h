@@ -4,10 +4,6 @@
 // Unk_23c93a0 (src/contents/btl_spot/source/state/Unk_b182f0.h) whose vf8
 // fetches or sends a 16-byte block (+0x88) and moves the app on. Placeholder
 // names: rename once the classes are known.
-//
-// Unk_acb8e0.cpp has this class too (with its constructor, from before its
-// fields were known: +0x88 and +0x90 as two values, +0x98 as a value): it
-// should include this header instead.
 #include <types.h>
 
 #include "contents/btl_spot/source/state/Unk_b182f0.h"
@@ -21,8 +17,17 @@ struct Unk_23ce640_88 {
 };
 static_assert(sizeof(Unk_23ce640_88) == 0x10, "Unk_23ce640_88");
 
+// claims Unk_23ce640
 class Unk_23ce640 : public Unk_23c93a0 {
 public:
+    // 0x7100acbf90 (out of line in Unk_New::Create's instance,
+    // src/contents/btl_spot/source/state/Unk_acb8e0.cpp)
+    Unk_23ce640(Unk_239a418_Ref<Unk_239a418> field_60, Unk_239a418_Ref<Unk_239a418> field_68)
+        : Unk_23c93a0(field_60, field_68),
+          field_88{0, 0},
+          field_98(),
+          field_a0(0),
+          field_a4(false) {}
     ~Unk_23ce640() override;
     void vf7() override;
     u32 vf8() override;
