@@ -8,9 +8,14 @@
 
 // Its base, a class on Unk_23f43c8 (src/unsorted/virtual/Unk_acb730.cpp),
 // with the two values its constructor zeroes (part of 0x7100acc200, before
-// the derived vptrs are stored).
+// the derived vptrs are stored). Its constructor is inlined into the
+// states' (0x7100acba00, ...): each reference is copied for it, and again for
+// Unk_23f43c8's.
 class Unk_23c93a0 : public Unk_23f43c8 {
 public:
+    Unk_23c93a0(Unk_239a418_Ref<Unk_239a418> field_60, Unk_239a418_Ref<Unk_239a418> field_68)
+        : Unk_23f43c8(field_60, field_68), field_78(0), field_80(0) {}
+
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_23f43c8::Unk_GetType());
         return &type;
@@ -42,6 +47,8 @@ public:
 // claims Unk_23ce028
 class Unk_23ce028 : public Unk_23c93a0, public Unk_23ce028_Base88 {
 public:
+    // 0x7100acc200 (src/contents/btl_spot/source/state/Unk_acc0e0.cpp)
+    Unk_23ce028(Unk_239a418_Ref<Unk_239a418> field_60, Unk_239a418_Ref<Unk_239a418> field_68);
     ~Unk_23ce028() override;
     void vf7() override;  // 0x7100b169a0
     u32 vf8() override;   // 0x7100b16c90
