@@ -1845,8 +1845,9 @@ void Unk_5c5e30_setField0(Unk_5c5e30* self, u64 value) {
     self->field_0 = value;
 }
 
+struct Unk_5c6180_Object;
 // 0x71005c6110
-void Unk_5c6110() {}
+void Unk_5c6110(Unk_5c6180_Object*) {}
 
 struct Unk_5c6120_arg1 {
     u8 _0[0x70];
@@ -1890,7 +1891,7 @@ PKMN_OFFSET_ASSERT(Unk_5c6120, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_5c6120, field_38, 0x38);
 
 // 0x71005c6120
-void Unk_5c6120_set(Unk_5c6120* self, const Unk_5c6120_arg1* value) {
+void Unk_5c6120_set(Unk_5c6120* self, const Unk_5c6120_arg1* value, const void*) {
     self->field_0 = value->field_a8;
     self->field_4 = value->field_a0;
     self->field_18 = value->field_98;
