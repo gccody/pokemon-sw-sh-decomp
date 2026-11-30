@@ -82,6 +82,10 @@ public:
     virtual void vf20();
     virtual void vf21();
 
+    // 0x7100ad0aa0: reads field_5e0/field_5e8. The battle spot classes on it
+    // bind it, with the object, into a callable (0x7100adfc90, 0x7100adb1e0).
+    bool Unk_ad0aa0(u32 kind, Unk_239a418_Ref<Unk_239a418> object);
+
     Unk_239a418_Ref<Unk_239a418> field_5d0;
     u8 field_5d8;
     Unk_239a418_Ref<Unk_239a418> field_5e0;

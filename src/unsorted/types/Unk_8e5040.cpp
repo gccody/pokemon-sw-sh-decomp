@@ -16,6 +16,9 @@ struct Unk_23f5318 {
     static const Unk_239a418_Type* Unk_GetType();
 };
 
+struct Unk_eb8930_Params;
+struct Unk_eb8ec0_Params;
+
 // Unk_23f6328 (unsorted/Unk_23f6328.h), as far as this file needs it: its destructor is out of
 // line (its D2, which the D0s and thunks of the classes on it tail-call).
 class Unk_23f6328 : public Unk_239a418 {
@@ -32,7 +35,7 @@ public:
     virtual void vf14();
     virtual void vf15();
     virtual u32 vf16();
-    virtual void vf17();
+    virtual void vf17(const Unk_eb8930_Params&, const Unk_eb8ec0_Params&);
     virtual u32 vf18();
 };
 
@@ -77,7 +80,7 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
     void vf14() override;
-    void vf17() override;
+    void vf17(const Unk_eb8930_Params&, const Unk_eb8ec0_Params&) override;
     u32 vf18() override;
 };
 

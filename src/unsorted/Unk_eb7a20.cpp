@@ -18,36 +18,11 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23f6218_Mode, field_6f4, 0x6f4);
 
-// The messages of a view's slot 17 (two, and five words): what it copies
-// on as one struct.
-struct Unk_eb8ec0_Messages {
-    Unk_239a418* field_0;
-    Unk_239a418* field_8;
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-    u64 field_30;
-};
-static_assert(sizeof(Unk_eb8ec0_Messages) == 0x38, "Unk_eb8ec0_Messages");
-
-// What a view's slot 17 shows with Unk_eb8930_Params (0x40 bytes): the
-// messages and three values it copies on.
-struct Unk_eb8ec0_Params {
-    Unk_eb8ec0_Messages field_0;
-    bool field_38;
-    u16 field_3a;
-    u16 field_3c;
-};
-static_assert(sizeof(Unk_eb8ec0_Params) == 0x40, "Unk_eb8ec0_Params");
-PKMN_OFFSET_ASSERT(Unk_eb8ec0_Params, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_eb8ec0_Params, field_3c, 0x3c);
-
 // What 0x7100eb8990 shows: slot 17's messages, a style and a kind, a hashed
 // name and slot 17's three values, as 0x7100eb8930 makes it by default. Its
 // makers' frames (0x80 bytes) hold more than 0x60 bytes: its tail isn't
 // known.
-struct Unk_eb8990_Params {
+struct alignas(16) Unk_eb8990_Params {
     Unk_eb8990_Params()
         : field_0(),
           field_38(0),

@@ -36,6 +36,9 @@ void Unk_23f5fa8::vf10() {
     field_5e0 = 1;
 }
 
+struct Unk_eb8930_Params;
+struct Unk_eb8ec0_Params;
+
 class Unk_23bca18 {
 public:
     virtual ~Unk_23bca18();
@@ -54,7 +57,7 @@ public:
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual void vf17(const Unk_eb8930_Params&, const Unk_eb8ec0_Params&);
     virtual u32 vf18();
 };
 

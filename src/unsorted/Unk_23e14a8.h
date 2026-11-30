@@ -51,7 +51,12 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual void vf13(void*,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      u64,
+                      u64);
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();

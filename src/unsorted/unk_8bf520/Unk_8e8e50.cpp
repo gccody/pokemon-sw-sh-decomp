@@ -94,10 +94,11 @@ void Unk_23bcec0::vf7() {
 }
 
 // 0x71008e9520
-// NON_MATCHING: Unk_eb7830 is declared bool (framework.h) and vf8 u32, so the
-// result is masked (and w0, #1) where the original tail-calls it.
+// NON_MATCHING: Unk_eb7830 returns a bool (its own code masks it) and vf8 a
+// u32, so the result is masked (and w0, #1) where the original tail-calls it:
+// the slot is probably a bool.
 u32 Unk_23bcec0::vf8() {
     if (Unk_eb6530(field_78.m_ptr))
         return 0;
-    return Unk_eb7830(static_cast<Unk_23f6118*>(field_90.m_ptr));
+    return Unk_eb7830(field_90.m_ptr);
 }

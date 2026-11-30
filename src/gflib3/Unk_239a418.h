@@ -180,7 +180,9 @@ public:
     u32 field_34;
     u64 field_38;
     u32 field_40;
-    u32 field_44;
+    // +0x44 is tail padding: a class on the root may put a member there
+    // (Unk_23f10b8, src/field/content/Unk_dedfa0.cpp, keeps a bool flag at
+    // +0x44). The root's constructor doesn't touch it.
 };
 static_assert(sizeof(Unk_236d378) == 0x48, "Unk_236d378");
 PKMN_OFFSET_ASSERT(Unk_236d378, field_30, 0x30);

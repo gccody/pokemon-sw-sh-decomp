@@ -26,3 +26,45 @@
 // The classes themselves are in src/gflib3/Unk_239a418.h: the handle
 // Unk_239a418 keeps its count in is on this object.
 #include "gflib3/Unk_239a418.h"
+
+// A reference to one of these objects (Unk_239a418_Ref's shape): it adds one
+// through the +0x48 interface (vf3) and drops it (vf4).
+template <class T>
+class Unk_239a4c0_Ref {
+public:
+    Unk_239a4c0_Ref(const Unk_239a4c0_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr)
+            static_cast<Unk_239a4f8*>(m_ptr)->vf3();
+    }
+    Unk_239a4c0_Ref(Unk_239a4c0_Ref&& other) : m_ptr(other.Release()) {}
+    ~Unk_239a4c0_Ref() {
+        if (m_ptr) {
+            static_cast<Unk_239a4f8*>(m_ptr)->vf4();
+            m_ptr = nullptr;
+        }
+    }
+
+    Unk_239a4c0_Ref& operator=(Unk_239a4c0_Ref&& other) {
+        if (m_ptr) {
+            static_cast<Unk_239a4f8*>(m_ptr)->vf4();
+            m_ptr = nullptr;
+        }
+        m_ptr = other.Release();
+        return *this;
+    }
+
+    // Lets go of the object: cleared first, then released.
+    void Reset() {
+        T* p = m_ptr;
+        m_ptr = nullptr;
+        if (p)
+            static_cast<Unk_239a4f8*>(p)->vf4();
+    }
+    T* Release() {
+        T* p = m_ptr;
+        m_ptr = nullptr;
+        return p;
+    }
+
+    T* m_ptr;
+};

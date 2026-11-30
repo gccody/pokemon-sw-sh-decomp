@@ -70,6 +70,8 @@ public:
     virtual ~Unk_23dcdd0_3c0();
 };
 
+struct Unk_5cfaf0_Name;
+
 class Unk_23dcdd0 : public Unk_23dc940 {
 public:
     // Its type (0x71027d6230), whose parent is Unk_23dc940's.
@@ -83,7 +85,12 @@ public:
     void vf8() override;
     u32 vf10() override;
     u32 vf12() override;
-    void vf13() override;
+    void vf13(void*,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              u64,
+              u64) override;
     void vf18() override;
     void vf19() override;
     u32 vf36() override;
@@ -94,7 +101,7 @@ public:
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
-    virtual void vf53();
+    virtual void vf53(const Unk_5cfaf0_Name&, bool);
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();

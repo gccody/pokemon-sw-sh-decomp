@@ -6,6 +6,8 @@
 
 #include "gflib3/Unk_239a418.h"
 
+struct Unk_5cfaf0_Name;
+
 // The type 0x71027d6230: its getter is out of line.
 // Unk_23dcdd0 (unsorted/Unk_23dcdd0.h), as far as this file needs it: its destructor is out of
 // line (its D2, which the D0s and thunks of the classes on it tail-call).
@@ -21,7 +23,12 @@ public:
     virtual u32 vf10();
     virtual u8 vf11();
     virtual u32 vf12();
-    virtual void vf13();
+    virtual void vf13(void*,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      Unk_239a418_Ref<Unk_239a418>,
+                      u64,
+                      u64);
     virtual u8 vf14();
     virtual u8 vf15();
     virtual void vf16();
@@ -61,7 +68,7 @@ public:
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
-    virtual void vf53();
+    virtual void vf53(const Unk_5cfaf0_Name&, bool);
     virtual void vf54();
     virtual void vf55();
     virtual void vf56();

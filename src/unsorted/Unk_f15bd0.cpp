@@ -55,6 +55,6 @@ void Unk_23fb720::Unk_f15ed0() {
 // 0x7100f15bd0 isn't written yet: its natural form needs two callees with
 // the parameters their code reads. 0x7100f0e420 is the out-of-line type getter
 // of the class on vtable 0x71023fb1e0 (Unk_DynamicCast of the frame's +0x60
-// object to it; named Unk_f0e420(void*), it takes none), and slot 17 of the
-// message view (0x7100eb7ef0, declared Unk_23f6328::vf17()) takes two
-// pointers: the message (Unk_eb8930_Params) and a 0x40-byte struct of its own.
+// object to it; named Unk_f0e420(void*), it takes none). Slot 17 of the
+// message view (0x7100eb7ef0) is declared with its parameters now
+// (Unk_23f6328::vf17, src/unsorted/Unk_23f6328.h).
