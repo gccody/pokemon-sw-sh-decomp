@@ -87,16 +87,6 @@ bool Unk_IsKind<Unk_27e9f48>(const Unk_239a418_Type* type);
 // A weak reference to the camp's object.
 extern Unk_239a418_Ref<Unk_239a418_Handle> Unk_27ea710;
 
-// An object's weak reference at +0x60, locked as an Unk_27771c8.
-Unk_239a418_Ref<Unk_27771c8> Unk_115f700(Unk_239a418* object);
-
-// The owner the object at +0x4f8 has, if it's alive.
-inline Unk_239a418_Ref<Unk_27771c8> Unk_1139c30_Owner(const Unk_1139f10_Self* self) {
-    if (self->field_4f8.m_ptr != nullptr && Unk_115f6b0(self->field_4f8.m_ptr))
-        return Unk_115f700(self->field_4f8.m_ptr);
-    return Unk_239a418_Ref<Unk_27771c8>();
-}
-
 // 0x7101139c30: whether the camp's owner is the one of the object at +0x4f8,
 // while the timer runs (as SetState starts it).
 bool Unk_1139c30(const Unk_1139f10_Self* self) {
@@ -107,7 +97,7 @@ bool Unk_1139c30(const Unk_1139f10_Self* self) {
     if (self->field_4f8.m_ptr == nullptr || !Unk_115f6b0(self->field_4f8.m_ptr) ||
         !(self->field_500 == 1 || self->field_500 == 3 || self->field_500 == 4))
         return false;
-    return owner.Get() == Unk_1139c30_Owner(self).Get();
+    return owner.Get() == Unk_1139900_TargetOwner(self).Get();
 }
 
 // The object's current id (0x7101160d60), under its lock.

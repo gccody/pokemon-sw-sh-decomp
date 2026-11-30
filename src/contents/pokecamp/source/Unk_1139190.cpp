@@ -38,6 +38,9 @@ void Unk_1139190(Unk_1139f10_Self* self) {
     Unk_1131f60(found, Unk_1139900_KeyOf(7), 0.0f);
 }
 
+// 0x71011393a0 isn't written here: it tests what Unk_1160e20 returns, and
+// src/contents/pokecamp/source/Unk_1139f10.h declares that void.
+
 // What the object is called by the generated code (src/unsorted/leaf/
 // Unk_1129340.cpp): the same object.
 struct Unk_1134fa0;

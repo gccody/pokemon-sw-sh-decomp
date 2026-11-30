@@ -55,6 +55,16 @@ inline Unk_27771c8* Unk_1139900_Owner(const Unk_1139f10_Self* self) {
     return Unk_DynamicCast<Unk_27771c8>(reinterpret_cast<Unk_239a498*>(handle->field_60));
 }
 
+// An object's weak reference at +0x60, locked as an Unk_27771c8.
+Unk_239a418_Ref<Unk_27771c8> Unk_115f700(Unk_239a418* object);
+
+// The owner the object at +0x4f8 has, if it's alive.
+inline Unk_239a418_Ref<Unk_27771c8> Unk_1139900_TargetOwner(const Unk_1139f10_Self* self) {
+    if (self->field_4f8.m_ptr != nullptr && Unk_115f6b0(self->field_4f8.m_ptr))
+        return Unk_115f700(self->field_4f8.m_ptr);
+    return Unk_239a418_Ref<Unk_27771c8>();
+}
+
 // A count of the object, in what Unk_1139f10.h leaves as padding: a value
 // (+0x820) and how many times it can still be taken (+0x828). 0x71011397d0
 // sets both, 0x7101139c00 takes from them.
