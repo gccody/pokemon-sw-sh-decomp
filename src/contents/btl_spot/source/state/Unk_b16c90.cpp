@@ -181,67 +181,80 @@ static inline Unk_abc650* Unk_b16c90_Owner(Unk_23cd4a8* app) {
 // vf8's callables: an invoker, what disposes of the storage, and what copies
 // and moves it, each a function of its own (src/unsorted/leaf/Unk_b18c80.cpp,
 // src/contents/btl_spot/source/state/Unk_b18470.cpp), on the state and its
-// handle (Unk_b16c90_Capture).
+// handle (Unk_b16c90_Capture). In the original they are this TU's own (its
+// lambdas), so their addresses aren't loaded through the GOT: hidden.
 struct Unk_b18c50;
 struct Unk_b18c80;
 struct Unk_b18cc0;
 struct Unk_b18cc0_arg1;
 struct Unk_b18cf0;
 struct Unk_b18cf0_arg1;
-void Unk_b18c50_call(const Unk_b18c50* self);
-void Unk_b18c80_call(Unk_b18c80* self);
-void Unk_b18cc0_call(const Unk_b18cc0* self, Unk_b18cc0_arg1* to);
-void Unk_b18cf0_call(const Unk_b18cf0* self, Unk_b18cf0_arg1* to);
+void Unk_b18c50_call(const Unk_b18c50* self) __attribute__((visibility("hidden")));
+void Unk_b18c80_call(Unk_b18c80* self) __attribute__((visibility("hidden")));
+void Unk_b18cc0_call(const Unk_b18cc0* self, Unk_b18cc0_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b18cf0_call(const Unk_b18cf0* self, Unk_b18cf0_arg1* to)
+    __attribute__((visibility("hidden")));
 struct Unk_b18d20;
 struct Unk_b18d50;
 struct Unk_b18d90;
 struct Unk_b18d90_arg1;
 struct Unk_b18dc0;
 struct Unk_b18dc0_arg1;
-void Unk_b18d20_call(const Unk_b18d20* self);
-void Unk_b18d50_call(Unk_b18d50* self);
-void Unk_b18d90_call(const Unk_b18d90* self, Unk_b18d90_arg1* to);
-void Unk_b18dc0_call(const Unk_b18dc0* self, Unk_b18dc0_arg1* to);
+void Unk_b18d20_call(const Unk_b18d20* self) __attribute__((visibility("hidden")));
+void Unk_b18d50_call(Unk_b18d50* self) __attribute__((visibility("hidden")));
+void Unk_b18d90_call(const Unk_b18d90* self, Unk_b18d90_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b18dc0_call(const Unk_b18dc0* self, Unk_b18dc0_arg1* to)
+    __attribute__((visibility("hidden")));
 struct Unk_b18df0;
 struct Unk_b18e30;
 struct Unk_b18e70;
 struct Unk_b18e70_arg1;
 struct Unk_b18ea0;
 struct Unk_b18ea0_arg1;
-void Unk_b18df0_call(const Unk_b18df0* self, bool* arg);
-void Unk_b18e30_call(Unk_b18e30* self);
-void Unk_b18e70_call(const Unk_b18e70* self, Unk_b18e70_arg1* to);
-void Unk_b18ea0_call(const Unk_b18ea0* self, Unk_b18ea0_arg1* to);
+void Unk_b18df0_call(const Unk_b18df0* self, bool* arg) __attribute__((visibility("hidden")));
+void Unk_b18e30_call(Unk_b18e30* self) __attribute__((visibility("hidden")));
+void Unk_b18e70_call(const Unk_b18e70* self, Unk_b18e70_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b18ea0_call(const Unk_b18ea0* self, Unk_b18ea0_arg1* to)
+    __attribute__((visibility("hidden")));
 struct Unk_b18ed0;
 struct Unk_b18f00;
 struct Unk_b18f40;
 struct Unk_b18f40_arg1;
 struct Unk_b18f70;
 struct Unk_b18f70_arg1;
-void Unk_b18ed0_call(const Unk_b18ed0* self);
-void Unk_b18f00_call(Unk_b18f00* self);
-void Unk_b18f40_call(const Unk_b18f40* self, Unk_b18f40_arg1* to);
-void Unk_b18f70_call(const Unk_b18f70* self, Unk_b18f70_arg1* to);
+void Unk_b18ed0_call(const Unk_b18ed0* self) __attribute__((visibility("hidden")));
+void Unk_b18f00_call(Unk_b18f00* self) __attribute__((visibility("hidden")));
+void Unk_b18f40_call(const Unk_b18f40* self, Unk_b18f40_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b18f70_call(const Unk_b18f70* self, Unk_b18f70_arg1* to)
+    __attribute__((visibility("hidden")));
 struct Unk_b18fa0;
 struct Unk_b18fe0;
 struct Unk_b19020;
 struct Unk_b19020_arg1;
 struct Unk_b19050;
 struct Unk_b19050_arg1;
-void Unk_b18fa0_call(const Unk_b18fa0* self);
-void Unk_b18fe0_call(Unk_b18fe0* self);
-void Unk_b19020_call(const Unk_b19020* self, Unk_b19020_arg1* to);
-void Unk_b19050_call(const Unk_b19050* self, Unk_b19050_arg1* to);
+void Unk_b18fa0_call(const Unk_b18fa0* self) __attribute__((visibility("hidden")));
+void Unk_b18fe0_call(Unk_b18fe0* self) __attribute__((visibility("hidden")));
+void Unk_b19020_call(const Unk_b19020* self, Unk_b19020_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b19050_call(const Unk_b19050* self, Unk_b19050_arg1* to)
+    __attribute__((visibility("hidden")));
 struct Unk_b19080;
 struct Unk_b190b0;
 struct Unk_b190f0;
 struct Unk_b190f0_arg1;
 struct Unk_b19120;
 struct Unk_b19120_arg1;
-void Unk_b19080_call(const Unk_b19080* self);
-void Unk_b190b0_call(Unk_b190b0* self);
-void Unk_b190f0_call(const Unk_b190f0* self, Unk_b190f0_arg1* to);
-void Unk_b19120_call(const Unk_b19120* self, Unk_b19120_arg1* to);
+void Unk_b19080_call(const Unk_b19080* self) __attribute__((visibility("hidden")));
+void Unk_b190b0_call(Unk_b190b0* self) __attribute__((visibility("hidden")));
+void Unk_b190f0_call(const Unk_b190f0* self, Unk_b190f0_arg1* to)
+    __attribute__((visibility("hidden")));
+void Unk_b19120_call(const Unk_b19120* self, Unk_b19120_arg1* to)
+    __attribute__((visibility("hidden")));
 // A type-erased callable, 0x80 bytes, as Unk_23e14a8_Callable
 // (src/unsorted/Unk_23e14a8.h): an invoker (+0x0) that takes the storage
 // (+0x20) and references to the arguments, what disposes of the storage
@@ -370,6 +383,9 @@ static inline s64 Unk_b16c90_Now() {
     return nn::os::ConvertToTimeSpan(nn::os::GetSystemTick()).field_0;
 }
 
+// NON_MATCHING: block layout. The original returns null from the early exits
+// through a return of their own (`mov x0, xzr`); here they share the block
+// that clears x19 with the null reference, and the end differs.
 // 0x7100b16b50
 Unk_23c8928* Unk_b16b50(Unk_23ce028* self) {
     if (Unk_23cd4a8* app = Unk_b16c90_App(self)) {
@@ -381,9 +397,11 @@ Unk_23c8928* Unk_b16b50(Unk_23ce028* self) {
     return nullptr;
 }
 
-// The update: a state machine on +0x90 (+0x98 is the next state, taken when
-// +0x94 is set). Returns whether it moved the app to another state.
-// 0x7100b16c90
+// NON_MATCHING: block layout and tail merging (the shared "move the app to a
+// state" tails, the state stores), the stack slots of the callables, and the
+// count's flag test (as in Unk_b18230). The logic follows the original.
+// The update: a state machine// The update: a state machine on +0x90 (+0x98 is the next state,
+// taken when +0x94 is set). Returns whether it moved the app to another state. 0x7100b16c90
 u32 Unk_23ce028::vf8() {
     u32 state;
     if (field_94) {
@@ -677,6 +695,10 @@ void Unk_b17ef0(Unk_23ce028* self) {
     Unk_abf400_get(reinterpret_cast<Unk_abf400*>(target));
 }
 
+// NON_MATCHING: the cleanup of `target`. The original keeps whether it made
+// the object in a flag (1 when it did) and releases `target` once; here the
+// flag is inverted and the made path releases it on its own. Everything before
+// is the same.
 // 0x7100b17fd0
 Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
     if (Unk_23cd4a8* app = Unk_b16c90_App(self)) {
@@ -704,6 +726,8 @@ Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
     return Unk_239a418_Ref<Unk_67be60>();
 }
 
+// NON_MATCHING: the first count's flag is tested as 64 bits (`tst x0, #0xff`);
+// the original tests 32 (`tst w0, #0xff`). Everything else is the same.
 // 0x7100b18230
 Unk_b18230_Count Unk_b18230(Unk_23ce028* self) {
     Unk_23c8928* data = Unk_b16b50(self);
