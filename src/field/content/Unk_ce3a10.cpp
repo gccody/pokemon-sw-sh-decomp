@@ -98,7 +98,7 @@ Unk_ce3a10_Object::Unk_ce3a10_Object(Unk_239a418_Allocator* allocator,
 }
 
 // NON_MATCHING: the original calls Unk_23991b0::Unk_GetType (a type
-// getter: its name's void* parameter isn't read), and it tests the handle's
+// getter called with nothing set up), and it tests the handle's
 // object for null nowhere, where Unk_DynamicCast does first.
 // 0x7100ce3aa0: whether the object field_350's handle holds (while it's
 // alive) has its field_160.
