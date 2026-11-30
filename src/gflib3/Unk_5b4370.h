@@ -11,6 +11,8 @@
 // constructor, and the slots of the object's interface at +0x48. Those
 // headers can't be included with this one. Placeholder names: rename once
 // the classes are known.
+#include <cstring>
+
 #include <types.h>
 
 #include "gflib3/Unk_Lock.h"
@@ -76,3 +78,71 @@ PKMN_OFFSET_ASSERT(Unk_5b9680_Weak, field_c, 0xc);
 
 // 0x71005b4a50 (src/unsorted/locks/Unk_5b4a50.cpp)
 extern template Unk_239a418_Ref<Unk_27715a0> Unk_Lock<Unk_27715a0>(Unk_239a418_Handle*);
+
+// A flatbuffers table (as Unk_5b9680_Table, src/unsorted/Unk_5b89b0.h): its
+// vtable (the table's start less the offset there), the offsets of its fields
+// (0 for one the vtable is too short for or doesn't have) and what they point
+// to.
+struct Unk_5b4150_Table {
+    template <class T>
+    static T Read(const u8* p) {
+        return *reinterpret_cast<const T*>(p);
+    }
+
+    const u8* VTable() const { return field_0 - Read<s32>(field_0); }
+    u16 Offset(u16 field) const {
+        const u8* vtable = VTable();
+        u16 size = Read<u16>(vtable);
+        return field < size ? Read<u16>(vtable + field) : 0;
+    }
+    template <class T>
+    const T* GetPointer(u16 field) const {
+        u16 offset = Offset(field);
+        if (offset == 0)
+            return nullptr;
+        const u8* p = field_0 + offset;
+        return reinterpret_cast<const T*>(p + Read<u32>(p));
+    }
+
+    u8 field_0[1];
+};
+
+// A flatbuffers string: its length, then its characters.
+struct Unk_5b4150_String {
+    const char* c_str() const { return field_4; }
+
+    u32 field_0;
+    char field_4[1];
+};
+
+// A hashed name (as Unk_8a9570_Name and Unk_5b3080_Name, src/gflib3/
+// Unk_5b2d50.cpp): its hash (64-bit FNV-1a), its characters and their count,
+// and a reference. The default one is "". Its copy constructor is written
+// out: the vector copies its words one at a time, and the reference holds the
+// other's object (its pointer tested once, as Unk_239a418_Ref2's copy). It's
+// assigned by moving: the old reference is dropped, then the new one taken.
+struct Unk_5b4150_Name {
+    static u64 Hash(const char* str) {
+        u64 hash = 0xcbf29ce484222645;
+        for (; *str != '\0'; ++str)
+            hash = (hash ^ static_cast<u8>(*str)) * 0x100000001b3;
+        return hash;
+    }
+
+    Unk_5b4150_Name() : field_0(0xcbf29ce484222645), field_8(""), field_10(0) {}  // the hash of ""
+    explicit Unk_5b4150_Name(const char* str) : Unk_5b4150_Name(str, strlen(str)) {}
+    Unk_5b4150_Name(const char* str, u64 len) : field_0(Hash(str)), field_8(str), field_10(len) {}
+    Unk_5b4150_Name(const Unk_5b4150_Name& other)
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18.m_ptr) {}
+    Unk_5b4150_Name& operator=(Unk_5b4150_Name&& other) = default;
+
+    u64 field_0;
+    const char* field_8;
+    u64 field_10;
+    Unk_239a418_Ref<Unk_239a418_Handle> field_18;
+};
+PKMN_SIZE_ASSERT(Unk_5b4150_Name, 0x20);
+PKMN_OFFSET_ASSERT(Unk_5b4150_Name, field_18, 0x18);
