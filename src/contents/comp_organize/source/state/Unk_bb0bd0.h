@@ -14,6 +14,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_bb0bd0_Allocator.h"
 
 // An entry: six words, then a flag (slot 9 drops the entries that have it
 // set). It isn't POD for the layout (a declared constructor): assigning one
@@ -32,30 +33,6 @@ struct Unk_23d3490_Entry {
 };
 static_assert(sizeof(Unk_23d3490_Entry) == 0x1c, "Unk_23d3490_Entry");
 PKMN_OFFSET_ASSERT(Unk_23d3490_Entry, field_18, 0x18);
-
-// A container allocator, 0x40 bytes: the allocator it allocates from, how
-// many elements fit in memory at most, and a callback (empty when made).
-template <class T>
-class Unk_bb0bd0_Allocator {
-public:
-    explicit Unk_bb0bd0_Allocator(Unk_239a418_Allocator* allocator)
-        : field_0(allocator), field_8(~0ull / sizeof(T)) {}
-
-    T* allocate(u64 n) { return static_cast<T*>(field_0->vf2(n * sizeof(T), alignof(T))); }
-    // Copies `value` into `p` with the allocator current.
-    void construct(T* p, const T& value) {
-        Unk_2771620_Scope scope(field_0);
-        ::new (p) T(value);
-    }
-    void deallocate(T* p, u64 n) {
-        field_0->vf3(reinterpret_cast<u64>(p), n * sizeof(T), alignof(T));
-    }
-
-    Unk_239a418_Allocator* field_0;
-    u64 field_8;
-    std::function<void()> field_10;
-};
-static_assert(sizeof(Unk_bb0bd0_Allocator<u64>) == 0x40, "Unk_bb0bd0_Allocator");
 
 // An array of trivially copyable elements on that allocator, 0x60 bytes (16-aligned for the
 // callback) (the shape of src/unsorted/Unk_131fb20_Array.h): the elements, how many there are and
