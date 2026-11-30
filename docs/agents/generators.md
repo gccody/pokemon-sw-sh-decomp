@@ -126,11 +126,19 @@ with what each one is. Sizes are in bytes.
 | `971f4c1ac23d` | 15x288 | "send X to every peer" (seed `Unk_23b7ee8_148::Unk_896b10`, O): each instance is its own channel's make function plus `Unk_6b89b0<T>` | hand, once the channel's T is known |
 | `17acd7d14e9f`, `68ca75902140`, `fc5c415a3078`, `eb05e2d821ca`, `24997bec3809` | 18x20, 11x68, 10x52, 18x56, 10x60 | D2s, D0s and constructors (store the vptr, then call or release) | `eb05e2d821ca`'s constructors of classes on the hand-written `Unk_23f5d00` (base constructor, then two vptrs): `vtables.py write` emits them with the class's D2 (`ext_ctor`), 2026-11-30 +16. The rest: classes whose group has a secondary vtable or a hand-written base, which `find_ctors` leaves out, and D2/D0s of nex/pia classes (17 of the 18 `17acd7d14e9f` are in middleware) |
 
-`tools/leafgen.py scan --max 32` lifts 103 more, but a re-run's `write` (65
-that compile) matched none: the callers go into the segment files that
-define their tail-call targets, so clang inlines the targets, and a few
-need a frame the lift doesn't give (`0x710059b0a0`). Teaching `write` to
-keep a caller out of its callee's file would be needed first.
+`tools/leafgen.py scan --max 32` lifts 99 more (2026-11-30). A re-run's
+`write` matched none of them at first, for two reasons, both fixed in
+`speedup/r5-leafgen-rerun` (+20): callers went into the segment files that
+define their tail-call targets, so clang inlined the targets (now `place`
+keeps a caller out of a file that defines a function it calls, since the
+original's caller and callee were in different TUs, and out of one whose
+declarations clash: into another file of its segment, or one of its own), and a
+framed last call (`bl T ; <epilogue> ; ret`, `0x710059b0a0`) was written as
+a void function's statement, which clang makes a tail call (now it's
+`u8 f() { return T(); }` with T's `u32`: the truncation is what keeps
+LLVM's call from being a tail call, like the hand-written `Unk_7cb490`).
+The other 39 written don't match for lift guesses: store order, a guard's
+register width, `asr` vs `lsr` (signed differences), 16-byte returns.
 `funcs.py patterns --status U --max 8` shows the same small shapes as above
 (2,269 thunks, 959 `b`, 116 traps, 63 `ret`, 90 `add x0, x0, #N ; b T`).
 
