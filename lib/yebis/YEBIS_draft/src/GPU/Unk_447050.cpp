@@ -162,7 +162,9 @@ const char* Unk_446b20(s32 format, char* buffer) {
 // one more of them: the original keeps the text's address in x21 (set again
 // in each block that uses it), the usage in x22 and the count in x23; here
 // the usage is in x21 and the address shares the count's and the usage's
-// registers.
+// registers. (Round 8: the buffer named directly, the sprintf target
+// inline, a bool for the count, the returns swapped: identical code; the
+// permuter, 2,700 iterations: nothing.)
 const char* Unk_446c40(u32 usage, bool shortNames, char* buffer) {
     static char Unk_24e1c30[0x100];
     char* text = Unk_24e1c30;
@@ -318,6 +320,13 @@ u32 Unk_446e60(s32 count) {
 // count's lower bound before its upper one) is the only one of ~600 tried
 // that keeps the jump table (316 bytes against 340); with the count first,
 // with `if`s or with `count == 0` the switch becomes a lookup table (~100).
+// (Round 8: the original's table index is `n & 0x7fffffff` and its count
+// above 15 branches straight to type 16, as when the switch's count still
+// goes through a select of its own: calling Unk_446e60 (its clamps inlined
+// again) instead of Unk_446e40 gives that mask and 332 bytes, but the
+// clamps here stay selects (dist 31-39). The switch written out with case 1
+// clearing the quality, and the lower bound, quality, upper bound split in
+// that order: no better.)
 s32 Unk_446eb0(s32 count, s32 quality, u32* outType, s32* outQuality) {
     s32 q = quality < 0 ? 16 : quality;
     q = q < 16 ? q : 16;

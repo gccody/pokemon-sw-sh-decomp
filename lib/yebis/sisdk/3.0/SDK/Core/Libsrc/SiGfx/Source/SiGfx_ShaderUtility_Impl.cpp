@@ -257,7 +257,9 @@ SiSDK3::SiString<char> Unk_4e4230(SiSDK3::SiString<char>* path) {
 // branches are the original's; after them the original searches for the
 // period with a pointer stepping down from the end (here an index), keeps
 // "no period" and "period at 0" apart (a csel of the count where this jumps
-// into the whole copy) and uses one stack slot for the two periods.
+// into the whole copy) and uses one stack slot for the two periods. Round 8:
+// Unk_FindLast's loop as a for, a while, a do/while or with a pointer is
+// worse here (203 to 267-302) and breaks Unk_4e5a60, which matches with it.
 SiSDK3::SiString<char> Unk_4e4400(SiSDK3::SiString<char>* path, bool withExtension) {
     SiSDK3::SiString<char> result(path->m_pAllocator);
     size_t length = path->field_10;

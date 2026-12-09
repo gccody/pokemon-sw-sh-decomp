@@ -230,11 +230,15 @@ static inline s32 Unk_NextLine(const Unk_TFXString* string, s32 start) {
 // 0x7100451900
 // NON_MATCHING: the loop over `quotes` keeps a `quoted |= match` (cset, orr)
 // in the original and its not-found exit doesn't clear the flag; every form
-// tried here (break, `&& !quoted`, a helper) gets it folded. The comment's
-// buffer is also 4 bytes higher in the frame.
+// tried here (break, `&& !quoted`, a helper) gets it folded.
 // (Round 5: the quote loop as `quoted |= match` with and without the loop's
 // `!quoted`, `quoted = match` with a break, a `while`, the match tested on
-// the quote's character: the same or worse.)
+// the quote's character: the same or worse. Round 8: an `s32` flag, the
+// flag alone in the loop with the quote set after it, the character read
+// before the loop and `quoted ? c : 0`, the quote assigned in every
+// iteration: worse.)
+// The comment's buffer has room for the terminator after 256 characters:
+// with 256 bytes it sits 4 bytes higher in the frame than the original's.
 Unk_TFXString Token(Unk_TFXString* string, const char* delimiters, const char* comment, const char* quotes, s32 delimLen,
                     s32 commentLength, s32 quoteLength) {
 #line 756
@@ -246,7 +250,7 @@ Unk_TFXString Token(Unk_TFXString* string, const char* delimiters, const char* c
     s32 commentLen = comment != nullptr ? commentLength : 0;
 #line 767
     assert(commentLen < 256);
-    char text[256];
+    char text[257];
     text[commentLen] = '\0';
     s32 length = string->field_0;
     s32 pos;

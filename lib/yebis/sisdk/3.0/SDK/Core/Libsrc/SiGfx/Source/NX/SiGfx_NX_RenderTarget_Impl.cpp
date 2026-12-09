@@ -382,10 +382,17 @@ bool SiGfxNXRenderTarget::Unk_5564a0() {
 }
 
 // 0x7100556730
-// NON_MATCHING: the loop's induction variables: the original steps the
-// formats' offset (`cmp x20, #0x20`) and a pointer to the colour, here the
-// colours' offset and a pointer to the format; and the depth's blocks are
-// laid out in another order (4 bytes more). The formats are read through
+// The colour's second pointer (field_18) is tested as null, with the test of
+// the third inside (the permuter's lead, round 8): with the three tests as
+// one else-if chain the loop steps the colours' offset and a pointer to the
+// format, and
+// the depth's blocks are in another order (4 bytes more). (`!p` for `p ==
+// nullptr` there gives that again; the third test as an if/else, the element
+// by reference, the format pointer outside the loop: no change.)
+// NON_MATCHING: the loop's two pointers, to the formats and to the colour,
+// are in each other's registers (x22, x21). Tried: s32/int/u32 indices
+// (s64/size_t/u64 give the old shape), `!= 8`, `+= 1`, the count first, the
+// format as a value. The formats are read through
 // pointers computed in each branch (the descriptions are of two types), which
 // gives the original's `add x8, x0, #4 ; ldr w8, [x8]` after the shared call.
 // (Round 3: the index as s32/s64/u32/size_t, `!= 8`, the format pointer
@@ -398,12 +405,13 @@ bool SiGfxNXRenderTarget::Unk_556730() {
         const u32* format;
         if (field_a0[i].field_8 != nullptr) {
             format = &field_a0[i].field_8->vf24(0)->vf17()->field_4;
-        } else if (field_a0[i].field_18 != nullptr) {
-            format = &field_a0[i].field_18->vf17()->field_4;
-        } else if (field_a0[i].field_20 != nullptr) {
+        } else if (field_a0[i].field_18 == nullptr) {
+            if (field_a0[i].field_20 == nullptr) {
+                continue;
+            }
             format = &field_a0[i].field_20->vf19()->field_4;
         } else {
-            continue;
+            format = &field_a0[i].field_18->vf17()->field_4;
         }
         field_298.field_4[i] = *format;
         field_298.field_0++;

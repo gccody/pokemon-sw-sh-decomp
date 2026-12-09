@@ -308,7 +308,12 @@ void SiIOVFS::vf6() {
 // read before the '/' test (which then becomes a select, not a switch with
 // the zero test). Tried the loop's test as `> 1`, `< 2` with break, `low + 1 <
 // high`, the find with separate tests, a local length, a local buffer, a for
-// loop for the pattern. vf14 is the same search for a directory.
+// loop for the pattern. vf14 is the same search for a directory. Round 8: the
+// original reads entries[mid] again after vf11 (`if (entries[mid]->vf11())
+// return nullptr; return entries[mid];`, no entry local), and entries[high]
+// and entries[low] again for their returns; written so, the vf11 call comes
+// out as the original's but the blocks are laid out further from it (dist
+// 181 to 234, also with else-if chains or a for(;;) with a break).
 SiIOVFSEntry* SiIOVFS::vf13(const char* path) {
     s64 high = field_148.m_itemCount - 1;
     if (static_cast<s64>(field_148.m_itemCount) <= 0) {

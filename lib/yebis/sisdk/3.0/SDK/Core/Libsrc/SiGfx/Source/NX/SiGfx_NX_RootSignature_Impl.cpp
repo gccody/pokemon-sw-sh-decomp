@@ -140,6 +140,11 @@ SiGfxNXRootSignature::SiGfxNXRootSignature(ISiAllocator* pAllocator, SiGfxNXDevi
 // breaks 20 to 30 matched array deletes elsewhere.)
 // (Round 3: the entry's destructor through a member helper, with an early
 // return, a local pointer, or destroying and freeing by hand: no change.)
+// (Round 8: any pointer form of SiCore_Memory.h's delete loop also stops it
+// being inlined into SiCore_Array.h's clear, so the clear's code changes
+// everywhere; the index loop is the one the other deletes need. `(p +
+// i)->~T()` is the same as `p[i].~T()`. The permuter can't reach header
+// code.)
 // 0x7100556db0 (D2), 0x7100556fb0 (D0)
 SiGfxNXRootSignature::~SiGfxNXRootSignature() {
     field_28.Unk_FreeAll();
@@ -271,6 +276,7 @@ bool SiGfxNXRootSignature::vf10(s32 count) {
 // outer condition, an inner if, its own return or a switch: the kind's test
 // is always hoisted before the flag's.
 // 0x71005574f0
+// (Round 8: the permuter, 600 s, 3.6k compiles: nothing.)
 bool SiGfxNXRootSignature::vf12(s32 index, u32 kind, u32 a3, u32 a4, u32 a5) {
     if (index < 0) {
         return false;

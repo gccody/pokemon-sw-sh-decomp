@@ -294,10 +294,12 @@ bool SiGfxImage::Unk_4f3700(s32 channel, s32 value, s32 index, s32 level) {
     s32 bytesPerPixel = Unk_4ed0c0(field_58.field_4);
     if (field_58.field_0 == 4 || field_58.field_0 == 5 || field_58.field_0 == 2) {
         for (s32 i = 0; i < static_cast<s32>(field_e0.m_itemCount); i++) {
-            if (index >= 0 && i / field_58.field_14 != index) {
+            s32 slice = i / field_58.field_14;
+            s32 mip = i % field_58.field_14;
+            if (index >= 0 && slice != index) {
                 continue;
             }
-            if (level < 0 || i % field_58.field_14 == level) {
+            if (level < 0 || mip == level) {
                 ImageData2D* data = &field_e0.m_pData[i];
                 s32 rowSize = data->field_1c;
                 u8* row = data->field_0;
@@ -313,23 +315,24 @@ bool SiGfxImage::Unk_4f3700(s32 channel, s32 value, s32 index, s32 level) {
         }
     } else if (field_58.field_0 == 3) {
         for (s32 i = 0; i < static_cast<s32>(field_130.m_itemCount); i++) {
-            if (level < 0 || i % field_58.field_14 == level) {
-                ImageData3D* data = &field_130.m_pData[i];
-                s32 rowSize = data->field_20;
-                s32 sliceSize = data->field_24;
-                u8* slice = data->field_0;
-                for (s32 z = 0; z < data->field_1c; z++) {
-                    u8* row = slice;
-                    for (s32 y = 0; y < data->field_18; y++) {
-                        u8* pixel = row + offset;
-                        for (s32 x = 0; x < data->field_14; x++) {
-                            memcpy(pixel, &value, size);
-                            pixel += bytesPerPixel;
-                        }
-                        row += rowSize;
+            if (level >= 0 && i % field_58.field_14 != level) {
+                continue;
+            }
+            ImageData3D* data = &field_130.m_pData[i];
+            s32 sliceSize = data->field_24;
+            u8* slice = data->field_0;
+            s32 rowSize = data->field_20;
+            for (s32 z = 0; z < data->field_1c; z++) {
+                u8* row = slice;
+                for (s32 y = 0; y < data->field_18; y++) {
+                    u8* pixel = row + offset;
+                    for (s32 x = 0; x < data->field_14; x++) {
+                        memcpy(pixel, &value, size);
+                        pixel += bytesPerPixel;
                     }
-                    slice += sliceSize;
+                    row += rowSize;
                 }
+                slice += sliceSize;
             }
         }
     }

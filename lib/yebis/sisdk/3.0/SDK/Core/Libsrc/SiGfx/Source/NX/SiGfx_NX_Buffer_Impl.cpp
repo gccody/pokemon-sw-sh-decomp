@@ -217,10 +217,9 @@ bool SiGfxNXBuffer::Unk_537b60(const Unk_MakeDesc* desc) {
     return true;
 }
 
-// NON_MATCHING: registers: the rounded total and the alignment less one
-// are exchanged between w24 and w25, and the failed nvnBufferInitialize sets
-// the result before its test instead of sharing the other failure's block
-// (0x7100538090 is the same code without the flush and matches).
+// Both rounded sizes are computed before the heap's reference is taken:
+// the negated alignment is then sunk into the initialisation's block and its
+// zero isn't shared with the result's, so both failures share one block.
 // 0x7100537df0
 bool SiGfxNXBuffer::Unk_537df0(const Unk_MakeDesc* desc) {
     void* device = Unk_NXDevice(field_20)->vf85();
@@ -248,6 +247,8 @@ bool SiGfxNXBuffer::Unk_537df0(const Unk_MakeDesc* desc) {
     if (desc->field_10 > 1) {
         total = desc->field_10 * size;
     }
+    s32 storageSize = (static_cast<s32>(total) + alignment - 1) & ~(alignment - 1);
+    s32 alignedSize = (size + alignment - 1) & ~(alignment - 1);
     if (desc->field_38 != nullptr) {
         field_108 = desc->field_38;
         field_108->vf2();
@@ -256,12 +257,10 @@ bool SiGfxNXBuffer::Unk_537df0(const Unk_MakeDesc* desc) {
     if (!Unk_5386d0(&total, &align, desc)) {
         return false;
     }
-    s32 storageSize = (static_cast<s32>(total) + alignment - 1) & ~(alignment - 1);
     nvnBufferBuilderSetStorage(builder, field_108->vf16(), field_118, storageSize);
     if (Unk_nvnBufferInitialize(field_d0, builder) != 1) {
         return false;
     }
-    s32 alignedSize = (size + alignment - 1) & ~(alignment - 1);
     field_100 = nvnBufferGetAddress(field_d0);
     u32 poolFlags = field_108->field_74;
     if (!(poolFlags & 1) && desc->field_30 != nullptr) {
@@ -292,6 +291,11 @@ bool SiGfxNXBuffer::Unk_537df0(const Unk_MakeDesc* desc) {
 // (Round 3: the flags in a u32 local, as a bool, `% 2`, `== 0`; the result in a
 // variable with one exit, nested tests, the initialisation's result in a
 // local: none changes either difference.)
+// (Round 8: the flags in a local, the aligned size computed before the
+// initialisation or after the address, the tests nested: the byte load
+// stays (DAG ReduceLoadWidth narrows it when its only use is the bit test),
+// and the failure's `mov w0, wzr` stays in the block before since that edge
+// isn't split.)
 // 0x7100538090
 bool SiGfxNXBuffer::Unk_538090(const Unk_MakeDesc* desc) {
     void* device = Unk_NXDevice(field_20)->vf85();

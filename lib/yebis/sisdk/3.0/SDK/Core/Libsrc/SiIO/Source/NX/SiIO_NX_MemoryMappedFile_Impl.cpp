@@ -43,6 +43,7 @@ SiIONXMemoryMappedFile::~SiIONXMemoryMappedFile() {
 // SimplifyCFG, whatever form the tests have; Reassociate then puts the mode's
 // test first. Also tried: the mode's test as a bool local shared with the 'r'
 // test, `return false` for the failed read, a u8 result.)
+// (Round 8: the permuter, 600 s, 5k compiles: nothing.)
 bool SiIONXMemoryMappedFile::vf5(const char* path, u32 mode) {
     vf6();
     {

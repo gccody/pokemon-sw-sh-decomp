@@ -286,6 +286,7 @@ inline void Unk_SetDepthInfo(SiGfxNXCanvas* self) {
 // reference, a pointer local, an s32/int index or the null store outside
 // its test.
 // 0x71004fc4d0
+// (Round 8: the permuter, 600 s: nothing.)
 bool SiGfxNXCanvas::Unk_4fc4d0() {
     if (field_140 != nullptr) {
         field_140->vf3();

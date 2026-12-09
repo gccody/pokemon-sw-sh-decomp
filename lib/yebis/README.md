@@ -1485,3 +1485,77 @@ more variants of the existing source. What decided matches and large drops:
 - `ldrb; tbz #0` on a flags field is a `u32` tested with `& 1`; a `bool` field
   gives `cbz`.
 - `bool keep = !(x < 0.0f); v = keep ? x : 1.0f;` gives `fcsel ..., pl`.
+
+### Seventh pass: declaration positions, inlined helpers, statement shapes
+
+- Named locals steer scheduling through their DBG_VALUEs beyond the FP
+  balancing pass: name several float products, not one (0x7100461f20,
+  0x7100412940, 0x71004b0db0, 0x71005006c0), and try every position of an
+  integer local's declaration (`s32 count = field_2f0;` after the float work
+  in 0x71004b4ab0, before the colour copy in 0x7100429460).
+- A named product declared as an `Unk_Float` element (`Unk_Float half = h *
+  0.5f;`) lets the FP rename happen while keeping the statement order
+  (0x7100471960). A named product before `fminf`/`fmaxf` changes the
+  `fminnm` register.
+- Phi and register order follow the locals' declaration order, also in
+  unswitched loop copies: try every order (0x71004af690, 0x71004f3700).
+- Call an existing function with constant or null arguments and let it
+  inline instead of writing its effect out: its body brings the original's
+  store schedule (`Unk_4afd80(0, 0, 0)` in 0x71004aa0d0,
+  `return Unk_4afae0(nullptr, nullptr) == 0;` in 0x71004b5ae0).
+- A new inline helper that computes each test into a local and returns
+  `a || b || c` changes the `or i1` operand order (the `bic` of
+  0x7100457f00). Changing an existing shared helper's body broke matched
+  functions: add a new one.
+- Ring-buffer "next index" helpers are statements with the start loaded
+  first, not a nested ternary, which lets JumpThreading copy the whole
+  index chain (0x7100435180: 848 instructions of difference to 0).
+- Locals scoped per axis (`{ sx, ox } { sy, oy }`) interleave the stores and
+  their computations as in the original (0x710047a380).
+- A loop bound read in the loop's test (`i < static_cast<s32>(a.m_itemCount)`)
+  keeps IndVars' sign extension in each unswitched copy's preheader; a count
+  local lets SimplifyCFG hoist it (0x7100573270).
+- A quotient and remainder computed into locals before the tests give the
+  `orr`/`ccmp` select form; inside `||` they stay branches (`srem` isn't
+  speculated, 0x71004f3700).
+- Rounded sizes (`(x + a - 1) & ~(a - 1)`) computed in a block before a
+  bool-returning failure test can be sunk; in the test's block the DAG
+  shares the `neg`'s 0 with the `false` (0x7100537df0).
+- A value read after a lock's destructor means the `return` is after the
+  lock's scope (0x71004e9dd0).
+- A SiPool member that every original caller calls out of line is an
+  explicit instantiation in `lib/yebis/instances` (`UNK_SIPOOL_FREE_ELSEWHERE`,
+  0x71004bde60).
+- `cbz w0` after a flag getter's call means it returns 32 bits (`u8` gives
+  `tst w0, #0xff`); a value kept 32-bit through a phi then `sxtw` means an
+  `int` return, not a truncated `size_t` (`nvnTextureGetStorageSize`).
+- `|` inside and `||` between groups picks the `fccmp` order: Reassociate
+  swaps an `or`'s two operands by rank but never regroups. Within `&&` the
+  first test becomes the `cmp`, the second the `ccmp`. One `cmp; ccmp`
+  branch for an `&&` means the `and` had a second use (visitBr splits a
+  single-use one).
+- `v = flag ? v : -v` gives `fcsel ..., ne`, `if (!flag) v = -v;` gives `eq`.
+  A `bool` local for `a || b` gives a select of ors; written in the `if` it
+  stays branches; `bool x = false; if (a || b) x = true;` gives phi constants.
+- `if (x == c) flag = true;` in a switch-fed path lets JumpThreading copy the
+  next call per case; `flag = x == c` becomes a lookup table and one call.
+- A "default if zero" fix-up (`if (f == 0) f = 2;`) after a neighbouring
+  if/else instead of in one branch gives GVN-PRE's address phi in a
+  callee-saved register (0x71004a7f60's frame size).
+- Values the original loads before a store (or before a struct's first
+  store) are read into locals first; loop-invariant fields go into a local
+  before a loop that stores through a pointer (the original unswitches).
+- The SDK's descriptor constructors (`Unk_NXMemoryHeapDesc`, `Unk_MakeDesc`)
+  explain zero-store pairs and `-1` memsets. A `char` buffer of N+1 can be
+  what fixes a frame offset.
+- Limits seen in the IR: GVN's MemoryDependence scan stops after 100
+  instructions (loads past it stay, with their stack arrays); LoopUnswitch's
+  budget is 100 CodeMetrics instructions (a `switch` costs less than an
+  if/else-if chain; probe with `-mllvm -loop-unswitch-threshold=N`).
+- `-mllvm -print-after-all -mllvm -filter-print-funcs=<mangled>` shows which
+  pass makes a difference. An uninitialized read can make a variant look
+  closer (the compiler drops the load): compile with `-Wuninitialized`.
+- A randomized source permuter (statement moves, commutes, if/else forms,
+  types, named intermediates, extracted helpers) ran about 30 times for 5 to
+  30 minutes each and pointed to one natural fix (0x71005006c0). Its other
+  wins needed meaningless temporaries.

@@ -282,18 +282,20 @@ UNK_REFCOUNT_DEFINE(SiSDK3::SiGfxShaderEffect::CompileRequestCallback, field_8.m
 // for the critical section's destructor in a register it spills (a frame 16
 // bytes larger); this one computes it again. Tried: a scope, the critical
 // section cast or in a local, `> 0`, the map by reference, the allocator read
-// first, the two tests joined.
+// first, the two tests joined. (Round 8) The allocator read after the entry
+// and both tested in one `&&` (or `||` and `continue`) is the closest (35
+// lines differ, 46 nested): what is left is the original keeping the count's
+// and the root's addresses in registers (x27, x28), spilling the lock's, and
+// building the file name and line again for each free.
 SiSDK3::SiGfxShaderEffect::ShaderProgramMap::~ShaderProgramMap() {
     Unk_596640 lock(field_18.Unk_Get(), true);
     while (field_48.m_count != 0) {
         ShaderProgramCompileEntry* entry = field_48.m_pRoot->m_value;
-        if (entry != nullptr) {
-            ISiAllocator* pAllocator = field_48.m_pAllocator;
-            if (pAllocator != nullptr) {
-                entry->~ShaderProgramCompileEntry();
+        ISiAllocator* pAllocator = field_48.m_pAllocator;
+        if (entry != nullptr && pAllocator != nullptr) {
+            entry->~ShaderProgramCompileEntry();
 #line 548
-                SI_FREE(pAllocator, entry);
-            }
+            SI_FREE(pAllocator, entry);
         }
     }
 }

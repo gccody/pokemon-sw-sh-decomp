@@ -611,9 +611,12 @@ s32 CDepthOfField::Unk_4af020(s32 mode, f32 fov, f32 distance, f32 width, f32 va
 }
 
 // 0x71004af690
-// NON_MATCHING: the same blocks, but LLVM threads and duplicates the tails
-// differently (the original keeps the first loads of field_3c8 and field_3d0
-// in registers and duplicates the final size computation per path).
+// The size or angle choice (Unk_PairSize's test) is written at each use, so the
+// field_3c4 load is the first instruction of both the last two cases and
+// SimplifyCFG hoists it (an inline helper taking the angle by reference puts
+// the angle's address first). value1 is declared before value0 (the phis'
+// registers), and the middle case reads value1 before the sizes (no reload
+// after tanf).
 f32 CDepthOfField::Unk_4af690(f32 angle, f32 distance, f32 width) {
     if (field_3bc <= 0.0f)
         return 0.0f;
@@ -621,31 +624,31 @@ f32 CDepthOfField::Unk_4af690(f32 angle, f32 distance, f32 width) {
         return field_3bc;
     if (angle <= 0.0f || distance <= 0.0f || width <= 0.0f)
         return -1.0f;
+    f32 value1;
     f32 value0;
     f32 size0;
+    f32 size1;
     f32 exponent;
     if (field_3c8 <= 0.0f) {
         value0 = field_3bc;
         exponent = field_3b8;
-        size0 = Unk_PairSize(field_3c0, distance, width);
+        size0 = field_3c4 ? field_3c0 : Unk_ViewSize(field_3c0, distance, width);
     } else {
-        f32 value1;
-        f32 size1;
         if (field_3d0 <= 0.0f) {
             value0 = field_3bc;
             size0 = Unk_ViewSize(field_3c0, distance, width);
             value1 = field_3c8;
-            size1 = Unk_PairSize(field_3cc, distance, width);
+            size1 = field_3c4 ? field_3cc : Unk_ViewSize(field_3cc, distance, width);
         } else if (field_198 < field_3c8) {
             value0 = field_3bc;
-            size0 = Unk_PairSize(field_3c0, distance, width);
             value1 = field_3c8;
-            size1 = Unk_PairSize(field_3cc, distance, width);
+            size0 = field_3c4 ? field_3c0 : Unk_ViewSize(field_3c0, distance, width);
+            size1 = field_3c4 ? field_3cc : Unk_ViewSize(field_3cc, distance, width);
         } else {
             value0 = field_3c8;
             value1 = field_3d0;
-            size0 = Unk_PairSize(field_3cc, distance, width);
-            size1 = Unk_PairSize(field_3d4, distance, width);
+            size0 = field_3c4 ? field_3cc : Unk_ViewSize(field_3cc, distance, width);
+            size1 = field_3c4 ? field_3d4 : Unk_ViewSize(field_3d4, distance, width);
         }
         f32 ratio = size1 / size0;
         exponent = 1.0f - logf(value1 / value0) / logf(ratio);
@@ -909,25 +912,10 @@ CRenderTexture* CDepthOfField::Unk_4b35a0(bool second, s32 index) {
     return second ? field_450[index] : field_448[index];
 }
 
-// 0x71004b5ae0
-// NON_MATCHING: the two tests of mode 0 are and-ed the other way round
-// (`and w0, w9, w8`).
+// 0x71004b5ae0: whether Unk_4afae0 gives 0, without the sizes (inlined: the
+// and of mode 0's two tests comes out in the original's operand order)
 bool CDepthOfField::Unk_4b5ae0() {
-    bool result = false;
-    switch (field_1c8) {
-    case 0: {
-        f32 a = field_1cc.field_0;
-        f32 b = field_1d0;
-        result = a != 0.0f && b != 0.0f;
-        break;
-    }
-    case 1:
-        if (field_1d8 < 0.0f)
-            return false;
-        result = true;
-        break;
-    }
-    return result;
+    return Unk_4afae0(nullptr, nullptr) == 0;
 }
 
 // 0x71004b4c40
@@ -1532,12 +1520,19 @@ static inline T* Unk_NewWith(A arg, const char* file, int line) {
 
 // 0x71004a7f60: the description's defaults, then the passes of the second kind
 // and their textures, the levels and theirs
-// The levels' and the passes' loop indices are `u32` (closer than `s32`).
-// NON_MATCHING: the same calls, branches and allocation lines; register
-// allocation and block placement differ (the texture utilities' creation
-// blocks and the levels' m_pResult texture are laid out elsewhere, `this` is
-// spilled in the pass loop), the frame is 0x10 bytes smaller, and the copies
-// to field_68/field_70 are scheduled after both of field_58/field_60's stores
+// The passes' loop index is `u32`, the levels' `s32` (each the closer one).
+// The levels' default (2 when field_10 is 0) is tested after the if/else
+// that sets field_70: written there, GVN PRE keeps field_10's address in a
+// callee-saved register as the original does and the frame matches (0x1c0;
+// tested inside the branch it is 0x10 smaller). The bokeh ratio is the
+// larger of the two sides (`x > y ? x : y`) taken before the scale.
+// NON_MATCHING: the same calls, branches and allocation lines and the same
+// frame; register allocation and block placement differ (the texture
+// utilities' creation blocks and the levels' m_pResult and
+// m_pResultMaskedBackground textures are laid out later in the original,
+// `this` is spilled in the pass loop), and the copies to field_68/field_70
+// are scheduled after both of field_58/field_60's stores. Swapping the
+// if/else or writing field_a0 as a ternary changes nothing
 s32 CDepthOfField::Unk_4a7f60() {
     if (field_c0.field_6d) {
         field_c0.field_18 = 5;
@@ -1547,9 +1542,9 @@ s32 CDepthOfField::Unk_4a7f60() {
         field_c0.field_70 = passes > 0 ? passes : 0;
     } else {
         field_c0.field_70 = -1;
-        if (field_c0.field_10 == 0) {
-            field_c0.field_10 = 2;
-        }
+    }
+    if (field_c0.field_10 == 0) {
+        field_c0.field_10 = 2;
     }
     if (field_c0.field_5c == 0) {
         field_c0.field_5c = 160;
@@ -1586,8 +1581,9 @@ s32 CDepthOfField::Unk_4a7f60() {
                 static_cast<f32>(static_cast<u32>(field_228->field_54));
         f32 y = static_cast<f32>(static_cast<u32>(field_c0.field_0[2] + 1)) /
                 static_cast<f32>(static_cast<u32>(field_228->field_58));
+        f32 ratio = x > y ? x : y;
         f32 scale = 1.0f / static_cast<f32>(static_cast<u32>(field_c0.field_68));
-        s32 count = static_cast<s32>(ceilf(logf(x > y ? x : y) / logf(scale))) - 1;
+        s32 count = static_cast<s32>(ceilf(logf(ratio) / logf(scale))) - 1;
         field_498 = count > 0 ? count : 0;
     }
     {
@@ -1756,7 +1752,7 @@ s32 CDepthOfField::Unk_4a7f60() {
     }
     CTextureUtil* util = Unk_GetTextureUtil();
     Unk_ReleaseTextureUtil();
-    for (u32 i = 0; i < field_c0.field_10; i++) {
+    for (s32 i = 0; i < field_c0.field_10; i++) {
         Unk_Level* level = &field_4a8[i];
         u32 width = level->field_0;
         u32 largeWidth = level->field_8;
@@ -1935,11 +1931,8 @@ s32 CDepthOfField::Unk_4a7f60() {
 }
 
 // 0x71004aa0d0
-// NON_MATCHING: the same instructions; two stores are scheduled the other way
-// round (field_3a8's before field_1d0's; the original has field_1d0's first).
-// With field_3a8 set first the load of field_c0.field_6d comes after the
-// third store, as in the original (set later, it comes first and swaps w8/w9).
-// No other order of these stores is closer (every move and swap tried).
+// (the lens is reset with Unk_4afd80(0, 0, 0), inlined: its three stores
+// schedule as the original's)
 s32 CDepthOfField::Initialize(CRenderTexture* source, const Unk_Desc* desc) {
     s32 result = ValidateInitParam(source, desc);
     if (result < 0) {
@@ -1954,15 +1947,13 @@ s32 CDepthOfField::Initialize(CRenderTexture* source, const Unk_Desc* desc) {
     field_c0 = *desc;
     field_2c = *desc;
     Unk_4a7f60();
+    Unk_4afd80(0.0f, 0.0f, 0.0f);
     field_3a8 = true;
-    field_1c8 = 0;
     field_3b8 = 0.75f;
     field_3bc = 0.0f;
     field_3c0 = 0.7853982f;
     field_3e8 = 0;
     field_3ec = 0.5f;
-    field_1cc = 0.0f;
-    field_1d0 = 0.0f;
     field_3b0 = 0;
     field_3c4 = false;
     field_3b4 = false;
@@ -2003,17 +1994,17 @@ static inline f32 Unk_Saturate(f32 value) {
 // from Unk_NearPosition testing `field_3e8 == 1 || m <= 0` (in that order);
 // the clamp of `next` is a minimum followed by its own zero test (one select
 // on each, no sign extension pulled into them).
-// NON_MATCHING: one instruction: `count - 1` is scheduled before the scale's
-// products here, after `index + 1` in the original (not the IR's order, which
-// was tried both ways, nor the minimum's spelling).
+// The count's local is declared after the position (read from the field
+// there): declared first, its DBG_VALUE schedules `count - 1` before the
+// products.
 f32 CDepthOfField::Unk_4b4ab0(bool near) {
     if (!near) {
         return field_27c;
     }
     f32 t = Unk_NearPosition(near);
-    s32 count = field_2f0;
-    f32 pos = (1.0f - t) * static_cast<f32>(count) * 0.9999f;
+    f32 pos = (1.0f - t) * static_cast<f32>(field_2f0) * 0.9999f;
     s32 index = static_cast<s32>(pos);
+    s32 count = field_2f0;
     s32 next = index + 1 > count - 1 ? count - 1 : index + 1;
     if (index + 1 < 0) {
         next = 0;
@@ -2597,8 +2588,8 @@ static inline f32 Unk_Ratio(f32 a, f32 b) {
 }
 
 // 0x71004b0db0
-// NON_MATCHING: registers: the near size's last product (the store of
-// constants->field_4) lands in s3 in the original, s0 here.
+// (the near size's two products are named locals: their DBG_VALUEs end the FP
+// load balancing pass's chains, which leaves the last product to be renamed)
 void CDepthOfField::Unk_4b0db0(bool near, bool far) {
     CTextureUtil* util = Unk_GetTextureUtil();
     Unk_ReleaseTextureUtil();
@@ -2614,7 +2605,9 @@ void CDepthOfField::Unk_4b0db0(bool near, bool far) {
         s32 mode = field_2ac;
         f32 size = field_2e0[mode];
         f32 scale = Unk_4b4ab0(true);
-        constants->field_4 = 1.0f / (size * (scale / 0.7853982f) * 0.87890625f) * 0.5f;
+        f32 width = size * (scale / 0.7853982f);
+        f32 diameter = width * 0.87890625f;
+        constants->field_4 = 1.0f / diameter * 0.5f;
         f32 depth = field_2b0;
         f32 a = powf(field_1b4.field_0 * 0.5f, field_2b8);
         f32 b = powf(field_19c * 4.0f, field_2b4);
@@ -3153,6 +3146,13 @@ s32 CDepthOfField::Unk_4b35f0(f32 scale, CRenderTexture* source, CRenderTexture*
 // `!visualize` as a bool (cset ne) for kind 0 and places the visualisation
 // right after it; here kind 0's test is threaded into the tail and the tail
 // follows kind 5's. Case order and the `!` forms of the flag change nothing.
+// Kind 5's small path sets the flag with `if (size == 9) visualize = true;`
+// after the call: JumpThreading then duplicates the call per size as the
+// original does (59 calls); `visualize = size == 9` becomes a table load
+// (SwitchToLookupTable) and one call. The original lays out kind 0's plain
+// blur, the visualisation, then kinds 2, 3, 4, the default, 1 and kind 5's
+// head (the taps falling through), then the else-parts; if/else forms, a
+// bool for the taps and kind 0's flag forms don't move the blocks.
 s32 CDepthOfField::Unk_4b19a0(s32 level, bool first, CRenderTexture* source, CRenderTexture* target,
                               CRenderTexture** list, CRenderTexture* extra, s32 mode) {
     bool flag = first ? (field_154 & 4) != 0 : (field_154 & 8) != 0;
@@ -3339,7 +3339,9 @@ s32 CDepthOfField::Unk_4b19a0(s32 level, bool first, CRenderTexture* source, CRe
                 }
             }
             result = util->Unk_493e20(1.0f, source, target, size, mode, &colour, false, false, 0, 0);
-            visualize = size == 9;
+            if (size == 9) {
+                visualize = true;
+            }
         }
         Unk_GetTexture(source)->vf15(filter);
         Unk_GetTexture(temp)->vf15(tempFilter);
@@ -3551,7 +3553,12 @@ s32 CDepthOfField::Unk_4b5b40() {
 // (field_a8) read before its test, both fade tests `&&`, the bias read
 // as an Unk_Float through the Unk_Float2 at field_d8 (integer loads and
 // stores) and the range written element by element, the target's size
-// converted where it is read.
+// converted where it is read. The original computes the source's products
+// before Unk_49d250 and the sums u1 + u0, v1 + v0 in the join after the
+// field_16c test (before the texture walk's loop, which stops MachineSink);
+// here MachineSink moves them after the call. Reading the bias before the
+// scale, or references to field_a8 / field_38 taken up front, change nothing
+// (the original's `ldr [field_dc]!` then field_d8 at -4 is not source order).
 s32 CDepthOfField::Unk_4b29b0(s32 level) {
     Unk_Level* levels = field_4a8;
     Unk_Level* item = &levels[level];

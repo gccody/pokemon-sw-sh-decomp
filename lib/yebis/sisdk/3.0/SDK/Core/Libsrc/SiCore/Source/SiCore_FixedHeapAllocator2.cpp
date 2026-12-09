@@ -6,6 +6,7 @@
 
 #define UNK_SIFIXEDHEAPALLOCATOR2_IMPL
 #define UNK_SIPOOL_CLEAR
+#define UNK_SIPOOL_FREE_ELSEWHERE
 #include <yebis/sisdk/3.0/SDK/Core/Include/SiCore/SiCore_FixedHeapAllocator2.h>
 
 // 0x71004c54a0, 0x71004c5520: string copies
@@ -20,11 +21,17 @@ namespace SiSDK3 {
 // Tried: every order of SiDirectLinkedList::Unk_SetAllocator's four stores,
 // its allocator as if/else, a swapped ternary, a local, or assigned then
 // tested; m_pAllocator or field_120 set first.
+// (Round 8: in the IR, JumpThreading has already given each allocator path
+// its own copy of the first list's stores (the allocator's store and a
+// 24-byte memset of the rest), and the second list takes a phi of the
+// argument and the second Unk_4bc640 call. The swap is where the machine
+// scheduler puts the phi's copy (`mov x0, x20`) among those stores. The code
+// is SiCore_Pool.h's, out of the permuter's reach.)
 template bool SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::vf2(size_t count);
 template bool SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::vf5(size_t count);
 template void SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::Unk_4bcfa0(ISiAllocator* pAllocator);
-template void SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::Unk_4be3f0(
-    SiFixedHeapAllocator2::MemoryBlockHeader* item);
+// (0x71004be3f0, Unk_4be3f0, is in lib/yebis/instances/SiPool_MemoryBlockHeader.cpp:
+// vf9 calls it out of line, as every other instance's callers do)
 // 0x71004be7d0
 template void SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::Unk_4be7d0();
 // 0x71004bf330
@@ -76,6 +83,11 @@ bool SiFixedHeapAllocator2::MemoryBlockHeaderPool::vf5(size_t count) {
 // NON_MATCHING: the order of the stores after the last call (the allocator, the
 // zeroes of field_48, field_240 and field_2a0, the pool's vtable): every
 // order of these statements tried leaves 11 to 25 instructions in other places.
+// (Round 8) The original keeps three store groups apart: field_2a0's zeros,
+// field_240's zeros and the pool's field_128 (0x238); here MemCpyOpt merges
+// 0x238..0x2c0 into one memset. No change (17 at best): loops or memsets in
+// the body for field_240/field_2a0 in every order (73 variants), the pool's
+// constructor empty with field_128 assigned in the body (126), the permuter.
 SiFixedHeapAllocator2::SiFixedHeapAllocator2(ISiAllocator* pAllocator)
     : field_8(pAllocator), field_18(nullptr), field_20(nullptr), field_28(0), field_30(0), field_38(0), field_40(0),
       field_44(0), field_48(), field_60(nullptr), field_68(0), field_70(0), field_78(0), field_80(nullptr),
@@ -298,12 +310,14 @@ void* SiFixedHeapAllocator2::vf8(size_t elementSize, size_t count, int alignment
 }
 
 // 0x71004bde60: frees the block of p, merged with free neighbours
-// NON_MATCHING: the original calls SiPool::Unk_4be3f0 out of line (three
-// calls); here clang inlines it (cost 210 to 220 of 250). With the calls kept
-// out of line the rest is two register choices away (the loop's free block).
-// The other SiPool instances' callers show the same thing (their members are
-// instantiated in files of their own here, lib/yebis/instances): the
-// original's Unk_4be3f0 must have cost 250 or more, with the same code.
+// NON_MATCHING: two register choices in the search for a free neighbour: the
+// original loads the front block's header into x9 and its field_58 into x8
+// (here the other way round), and the back block's next header into x9. The
+// original calls SiPool::Unk_4be3f0 out of line (three calls; inlined, its
+// cost is 210 to 220 of 250), as the other SiPool instances' callers do: its
+// instance is in lib/yebis/instances (UNK_SIPOOL_FREE_ELSEWHERE). Round 8:
+// the loop's headers through locals or read through the links again change
+// nothing.
 void SiFixedHeapAllocator2::vf9(void* p, const char*, int) {
     if (p == nullptr) {
         return;

@@ -262,6 +262,8 @@ bool SiGfxTextureUtility::vf17(void* texture, const char* path, u32 platform, u3
 // after the count's test, not before the calls. Tried: the locals' order,
 // the sizes' types and operand orders, the loops' counters and the
 // declarations' order (which placed the zeroed counters as the original's).
+// (Round 8) The 3D case's blocks across computed before its blocks down: the
+// width kept and the bytes per pixel spilled the other way, 13 lines.
 // 0x71004ebc60: the chunk of an image's texture: its name, the description
 // and the pixels of each level (copied in the order the texture has them:
 // the faces' or the images' levels one after the other). Only the 2D image's

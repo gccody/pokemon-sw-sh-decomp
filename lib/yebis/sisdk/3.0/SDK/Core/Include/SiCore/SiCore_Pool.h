@@ -205,6 +205,9 @@ void SiPool<T, ALIGN>::Unk_4bcfa0(ISiAllocator* pAllocator) {
     field_120 = false;
 }
 
+// UNK_SIPOOL_FREE_ELSEWHERE: for a file whose callers call it out of line
+// (its instance is in lib/yebis/instances)
+#ifndef UNK_SIPOOL_FREE_ELSEWHERE
 template <class T, int ALIGN>
 void SiPool<T, ALIGN>::Unk_4be3f0(T* item) {
     m_usedList.Remove(item);
@@ -213,6 +216,7 @@ void SiPool<T, ALIGN>::Unk_4be3f0(T* item) {
     size_t index = item->field_10 / field_110;
     m_blocks.m_pData[index]->field_c--;
 }
+#endif  // UNK_SIPOOL_FREE_ELSEWHERE
 
 #endif  // UNK_SIPOOL_WHOLE_ELEMENT
 

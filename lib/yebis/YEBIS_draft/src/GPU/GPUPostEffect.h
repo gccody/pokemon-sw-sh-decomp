@@ -32,9 +32,9 @@ u32 Unk_4b8b40_update(Unk_4b8b40* self, u32 value);
 f32 Unk_4b91f0_get(const Unk_4b91f0* self);
 f32 Unk_4b9200_get(const Unk_4b9200* self);
 // 0x71004b72c0 (lib/yebis/leaf/Unk_4afa90.cpp): the depth of field's flag
-// 0x12d
+// 0x12d (32 bits: EndPostEffectScene_PreProcess tests all of w0)
 struct Unk_4b72c0;
-u8 Unk_4b72c0_get(const Unk_4b72c0* self);
+u32 Unk_4b72c0_get(const Unk_4b72c0* self);
 // 0x7100440d50 (lib/yebis/leaf/Unk_43dc00.cpp)
 u32 Unk_440d50_get(u64 device, u32 arg);
 // 0x71024e09b8 (placeholder; GPUPostEffect.cpp): EndPostEffectScene_Process

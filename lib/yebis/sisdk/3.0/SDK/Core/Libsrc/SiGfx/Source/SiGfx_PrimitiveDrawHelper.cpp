@@ -109,7 +109,13 @@ void SiGfxPrimitiveDrawHelper::Unk_546b00() {
 // memset, 544 bytes); here the null allocator path joins the others before
 // the memset (524). Tried: the allocator read again at the allocation, the
 // free's allocator in a local, the free's flag test as an early return.
+// (Round 8: the threading is JumpThreading's PRE of the allocator's reload,
+// which needs exactly one predecessor without the value; here the null
+// allocator's path and the null buffer's merge before the reload, so there
+// are two. Unk_FreeBuffer as UNK_FREE, with &&, the pointer cleared inside
+// the allocator's test, an early return or a local allocator: no change.)
 // 0x7100546c60
+// (Round 8: the permuter, 600 s: nothing.)
 bool SiGfxPrimitiveDrawHelper::Unk_546c60(Unk_PrimitiveContext* pContext) {
     field_490 = pContext;
     Unk_PrimitiveDevice* pDevice = pContext->vf5();
@@ -1589,6 +1595,12 @@ bool SiGfxPrimitiveDrawHelper::Unk_54c070(Unk_PrimitiveTexture* pTexture, const 
 // after the call's (a split edge); here it is put before the branch, as for
 // the two tests before it (5 lines). Tried: if/else forms, the tests nested
 // or in one condition, the level's test negated, the call in each branch.
+// (Round 8: PHIElimination splits that edge only if the value coming in is a
+// register live out of the call's block and not live into the join, i.e. a
+// different virtual register from the texture's, which the code before
+// already has in a register; the view's vf26 written as an if, the level's
+// integer test in a local, a binding helper: no change. The permuter (600 s)
+// found nothing.)
 // 0x7100548640
 bool SiGfxPrimitiveDrawHelper::Unk_548640(Unk_PrimitiveTexture* pTexture, const Unk_PrimitiveTextureDesc* desc,
                                           const Unk_PrimitiveRect* dest, const Unk_PrimitiveRect* source) {

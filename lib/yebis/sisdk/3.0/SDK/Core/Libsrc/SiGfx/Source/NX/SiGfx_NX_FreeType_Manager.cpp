@@ -47,6 +47,11 @@ void SiGfxNXFreeTypeManager::vf6() {
 // result: one test of both (`!failed && !result`). Tried: the description
 // built before the vertex format, the free's test of the pointer instead of
 // the flag, the flag computed after the loop or after the buffer's call.
+// (Round 8, an analysis not tried yet) The 2 and the 1 are probably
+// MachineCSE's: it reuses a cheap constant only from the same block or an
+// immediate predecessor, so in the original the allocator's null test went
+// straight to the buffer's block (the edge split later: L_19c), which reuses
+// the first block's 2 (slot 19's argument) and 1 (the flag's phi).
 // 0x71005514c0
 bool SiGfxNXFreeTypeManager::Unk_5514c0() {
     ISiAllocator* pAllocator = field_8.m_pAllocator;
