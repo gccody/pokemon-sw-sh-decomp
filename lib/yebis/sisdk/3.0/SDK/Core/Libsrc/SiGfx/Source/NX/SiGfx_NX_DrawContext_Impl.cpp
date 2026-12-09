@@ -535,6 +535,7 @@ void SiGfxNXDrawContext::vf14(s32 count, const Unk_Viewport* viewports) {
 // counters, the rectangle's four stores or the whole loop in a static inline
 // helper (either parameter order, references or pointers).
 // 0x710053ca70
+// (Round 8: the permuter, 600 s, 3k compiles: nothing.)
 void SiGfxNXDrawContext::vf15(s32 count, const Unk_Scissor* scissors) {
     if (count < 0 || count > 15) {
         return;
@@ -911,7 +912,9 @@ static const u32 Unk_StageBits[33] = {1, 2, 4, 16, 8, 32};
 // sizes' address before the bit in the original), so the registers of the
 // loop's four pointers differ. (Round 6, no change) stages read before the
 // address, the other mark helpers (Unk_MarkBit*: 46), a single nested if,
-// the state or the address by reference, an s64 index.
+// the state or the address by reference, an s64 index. (Round 8) The
+// buffer's base read before its size: no change; the stages read in the
+// loop's test (also by reference): 4 bytes more.
 // 0x710053d8a0
 void SiGfxNXDrawContext::Unk_53d8a0(s32 index, ISiGfxResource* pResource, s32 offset, s32 size) {
     SiGfxNXRootSignature* pSignature;
@@ -1808,8 +1811,12 @@ u32 SiGfxNXDrawContext::vf28(s32 x, s32 y, s32 z) {
     return 0;
 }
 
-// NON_MATCHING: the barriers' bits are combined in another order (the 720
-// orders of the first six tests were tried: 22 instructions differ at best).
+// NON_MATCHING: the barriers' bits are combined in another order. (Round 8)
+// The original ors from's 0x800 with to's 0x2c, then to's 0x800 with to's 2,
+// and keeps from's 0x800 and to's 0x800 apart (two shifts). All 720 orders of
+// the first six tests with the 0xf0d0/0x50d0 test split in two (this one is
+// the closest, 24 instructions differ), the combined test in the best ones,
+// and the 0x300/0xa000 tests moved through this order: no closer.
 // 0x7100540440
 bool SiGfxNXDrawContext::vf30(ISiGfxResource* pResource, u32 from, u32 to) {
     if (from == to) {
@@ -1824,17 +1831,20 @@ bool SiGfxNXDrawContext::vf30(ISiGfxResource* pResource, u32 from, u32 to) {
         if (from & 0x2c) {
             barriers |= 1;
         }
-        if ((from & 0xf0d0) || (to & 0x50d0)) {
-            barriers |= 2;
-        }
-        if (to & 0x2c) {
-            barriers |= 1;
+        if (to & 0x800) {
+            barriers |= 8;
         }
         if (from & 0x800) {
             barriers |= 8;
         }
-        if (to & 0x800) {
-            barriers |= 8;
+        if (from & 0xf0d0) {
+            barriers |= 2;
+        }
+        if (to & 0x50d0) {
+            barriers |= 2;
+        }
+        if (to & 0x2c) {
+            barriers |= 1;
         }
         if (to & 2) {
             barriers |= 0x20;
@@ -1964,15 +1974,21 @@ bool SiGfxNXDrawContext::vf64(Unk_NXDrawQuery* query) {
 // sunk into a select of addresses. The kinds are a switch: the original's
 // blocks are in the cases' order (10, 1, 3) and its comparisons in their
 // values' (if-else chains are compared in the reverse of the source's order).
-// NON_MATCHING: for a texture whose size isn't given, the original keeps the
-// size in 32 bits through the join and sign-extends it after (`ldr w24`, `mov
-// w24, w0`, then `sxtw x2, w24`); an s64 size (as here) extends it at the load
-// and keeps the call's 64 bits, and an s32 one duplicates the invalidation's
-// call into both paths (the size from nvnTextureGetStorageSize is a truncated
-// size_t, its sign extension a shift pair that differs from the loaded
-// size's: 752 bytes). The texture's two rows' multiplications aren't merged
-// into one as the original's are (740 bytes for 736). Tried: the mapping as
-// helpers (either case), rows in a local, the empty surface's branch first.
+// For a texture whose size isn't given, the original keeps the size in 32
+// bits through the join and sign-extends it after (`ldr w24`, `mov w24, w0`,
+// then `sxtw x2, w24`): an s32 size and nvnTextureGetStorageSize returning int
+// (with a size_t one, the call's truncation is sign-extended at the join and
+// the invalidation is duplicated into both paths; an s64 size extends the
+// load).
+// NON_MATCHING: the texture's two rows' multiplications aren't merged into one
+// as the original's are (740 bytes for 736). Up to the post-RA passes the
+// code is the original's: the Control Flow Optimizer merges each case's two
+// `mul`s, then Tail Duplication copies the texture's back into its arms,
+// because the str block it shares with the surface's follows the surface's
+// `mul` (in the original, the texture's). Tried: the mapping as helpers
+// (either case), rows in a local or a ternary, the factors swapped in either
+// case (the texture's swapped gives 736 bytes but sinks the row's reload),
+// the empty surface's branch first.
 // 0x7100540990
 bool SiGfxNXDrawContext::vf69(ISiGfxResource* pResource, Unk_NXDrawFlush* pMap) {
     if (pResource == nullptr) {
@@ -2007,7 +2023,7 @@ bool SiGfxNXDrawContext::vf69(ISiGfxResource* pResource, Unk_NXDrawFlush* pMap) 
                     return false;
                 }
                 s64 offset = nvnTextureGetMemoryOffset(pTexture->field_328);
-                s64 size = pMap->field_8;
+                s32 size = pMap->field_8;
                 if (size < 0) {
                     size = nvnTextureGetStorageSize(pTexture->field_328);
                 }
@@ -2078,6 +2094,7 @@ bool SiGfxNXDrawContext::vf69(ISiGfxResource* pResource, Unk_NXDrawFlush* pMap) 
 // inline helper, if-else chains and switches in all six orders, an s32 kind,
 // the kind not in a local.
 // 0x7100540c70
+// (Round 8: the permuter, 600 s: nothing.)
 bool SiGfxNXDrawContext::vf70(ISiGfxResource* pResource, const Unk_NXDrawFlush* pFlush) {
     if (pResource == nullptr) {
         return false;
@@ -2599,8 +2616,14 @@ void SiGfxNXDrawContext::vf91(u32 a1, u32 stages, s32 slot, ISiGfxResource* pRes
 // reference (the README's dereferenceable case): still a tail call. (Codegen
 // only keeps the call if the IR has a load or another unspeculatable
 // instruction between it and the return, or the call isn't marked `tail`,
-// which an escaping local at TailCallElim would do.)
+// which an escaping local at TailCallElim would do.) Round 8: the marks as a
+// loop over a local table of the six stages (indexed or range-for) do keep
+// the call (the table is an alloca still there at TailCallElim), but the
+// loop is kept and LICM hoists `1 << slot` out of it (472 bytes for 532), so
+// the original's local, if any, isn't that; min/max helpers taking
+// references are inlined first and change nothing.
 // 0x7100542570
+// (Round 8: the permuter, 300 s: nothing.)
 void SiGfxNXDrawContext::vf92(u32 a1, u32 stages, s32 slot, ISiGfxResource* pResource) {
     if (pResource == nullptr) {
         return;

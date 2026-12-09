@@ -257,6 +257,7 @@ static inline bool Unk_MatchRest(const char* a, const char* b, bool caseSensitiv
 // other way round). Also tried: the increments before the compare, the loop
 // written with for-init pointers or an index, a case-sensitive helper of its
 // own (for/while forms), two outer loops, the case tests as ternaries.
+// (Round 8: the permuter, 600 s, 5k compiles: nothing.)
 s64 Unk_4c99a0(const SiSDK3::SiString<char>* self, const char* sub, size_t start, bool caseSensitive) {
     s64 result = -1;
     size_t length = self->field_10;
@@ -528,6 +529,8 @@ static inline void Unk_StringMove(SiSDK3::SiString<char>* self, size_t dst, size
 // the header; here LICM hoists &m_pBuffer into the preheader after the tail's
 // load, so the loads aren't sunk (with any m_pBuffer access before the loop
 // they are). toLength and the difference also swap callee-saved registers.
+// (Round 8) The node's step written first in a do-while (`node = node ?
+// node->m_pPrev : found.m_pTail`) is worse (149 lines).
 void Unk_4ca0b0(SiSDK3::SiString<char>* self, const char* from, const char* to, size_t start, size_t end,
                 bool caseSensitive) {
     if (end == 0) {

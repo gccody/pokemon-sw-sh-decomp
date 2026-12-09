@@ -255,10 +255,12 @@ static inline Unk_SiGfxRenderTargetEdit* Unk_EditTarget(const IGPUSurface* self)
 // 0x7100443ea0 (IGPUSurface::AttachSiGfxRenderTargetFromOtherSurface, its log
 // line says): makes `other`'s texture the attachment `index` of the surface's
 // render target, keeping the other attachments
-// NON_MATCHING: register allocation and spills (the texture stays in x20 and
-// the colour array is at sp+0x58 in the original; the two depth flags are
-// spilled separately and or-ed at each use there, here one flag is kept), and
-// the depth attachment's tail is kept in registers.
+// The depth attachment's reference is added with a call in each case (the
+// branch folder merges the calls' tails, as in the original).
+// NON_MATCHING: the two depth flags: the original loads both bytes at the top,
+// keeps them in two stack slots and ors them at each use (after the index
+// tests); here the `||` is computed once and kept (two locals or-ed at each
+// use get the or hoisted and kept too), which also moves some registers.
 s32 IGPUSurface::AttachSiGfxRenderTargetFromOtherSurface(s32 index, IGPUSurface* other) {
     if (other == nullptr) {
         return -6;
@@ -321,23 +323,18 @@ s32 IGPUSurface::AttachSiGfxRenderTargetFromOtherSurface(s32 index, IGPUSurface*
     Unk_SiGfxDepthAttachment depthAttachment;
     if (index >= 0 && index < 8 && hasDepth) {
         depthAttachment = *target->vf30();
-        Unk_SiGfxAttachment* attachment;
         switch (depthAttachment.field_0) {
         case 1:
-            attachment = depthAttachment.field_8;
+            depthAttachment.field_8->vf2();
             break;
         case 2:
-            attachment = depthAttachment.field_10;
+            depthAttachment.field_10->vf2();
             break;
         case 3:
-            attachment = depthAttachment.field_18;
+            depthAttachment.field_18->vf2();
             break;
-        default:
-            goto added;
         }
-        attachment->vf2();
     }
-added:
     Unk_EditTarget(this)->vf26();
     if (index >= 0 && index < 8) {
         if (Unk_EditTarget(this)->vf18()) {

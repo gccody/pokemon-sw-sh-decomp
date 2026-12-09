@@ -2847,10 +2847,16 @@ struct Unk_SiGfxWrappedTarget {
 
 // 0x71004229e0: CPostEffect::CreateInternalResource_SiGfx (its log lines name
 // it): SiGfx, its device, draw context and command list, made the first time
-// NON_MATCHING: the calls, tests and cleanup are the original's; the device
-// description's stores are merged and ordered differently (the original
-// doesn't seem to start from SiGfx's default constructor), and the frame
-// has 16 bytes less below the description (one stack slot is 4 bytes off).
+// NON_MATCHING: only register allocation is left (x23/x24/x25/x27 swapped
+// in the two pool loops and for `device`, two adrp pairs scheduled the other
+// way) and one 4-byte stack slot (the pools' sizes, 0xc8 below the frame
+// pointer in the original, 0xc4 here). The description's stores pair as in
+// the original only when the body assigns field_58, field_74, field_78 and
+// all six heap fields itself; the pools' sizes come from the NVN wrappers
+// (the argument is loaded before the procedure). The permuter reaches 7 only
+// with meaningless temporaries for desc->field_38 and for desc->field_18 in
+// the sampler pool's second nvnDeviceGetInteger (the order of those loads);
+// a named device local for every use of field_18 is worse (54 to 144).
 s32 CPostEffect::CreateInternalResource_SiGfx(void** device, const Unk_417b30_Desc* desc) {
     if (!field_1170) {
         Unk_4bc760(Unk_24e0008 == 0 ? ~0ul : (Unk_24e0008 == 1 ? 0 : 3));
@@ -2899,7 +2905,7 @@ s32 CPostEffect::CreateInternalResource_SiGfx(void** device, const Unk_417b30_De
             s32 first = Unk_238c2e4;
             s32 count = Unk_238c2e8;
             if (first < 0) {
-                first = reinterpret_cast<s32 (*)(void*)>(Unk_27fca10)(Unk_24e09d0) - count;
+                first = nvnTexturePoolGetSize(Unk_24e09d0) - count;
             }
             int reserved;
             nvnDeviceGetInteger(desc->field_18, 0x11, &reserved);
@@ -2918,7 +2924,7 @@ s32 CPostEffect::CreateInternalResource_SiGfx(void** device, const Unk_417b30_De
             s32 first = Unk_238c2e4;
             s32 count = Unk_238c2e8;
             if (first < 0) {
-                first = reinterpret_cast<s32 (*)(void*)>(Unk_27fca50)(Unk_24e09d8) - count;
+                first = nvnSamplerPoolGetSize(Unk_24e09d8) - count;
             }
             int reserved;
             nvnDeviceGetInteger(desc->field_18, 0x12, &reserved);
@@ -2937,16 +2943,22 @@ s32 CPostEffect::CreateInternalResource_SiGfx(void** device, const Unk_417b30_De
         deviceDesc.field_51 = 0;
         deviceDesc.field_52 = 0;
         deviceDesc.field_53 = 0;
+        deviceDesc.field_58 = 0x100;
         deviceDesc.field_5c = 0;
         deviceDesc.field_64 = 0;
         deviceDesc.field_68 = 0;
         deviceDesc.field_6c = 0x20;
         deviceDesc.field_70 = 0x400;
+        deviceDesc.field_74 = 0x100;
+        deviceDesc.field_78 = 0x100;
         deviceDesc.field_7c = 0;
         deviceDesc.field_80 = 0x100;
         deviceDesc.field_84 = 0;
+        deviceDesc.field_88 = 0;
         deviceDesc.field_8c = 0;
+        deviceDesc.field_90 = 0;
         deviceDesc.field_94 = 0;
+        deviceDesc.field_98 = 0;
         deviceDesc.field_a4 = 0x80000;
         deviceDesc.field_b5 = 0;
         if (!reinterpret_cast<SiSDK3::SiGfxNXDevice*>(field_11a0)
@@ -3011,7 +3023,10 @@ s32 CPostEffect::CreateInternalResource_SiGfx(void** device, const Unk_417b30_De
 // a texture wrapping them, a render target with it and a render pass with
 // the target)
 // NON_MATCHING: only the emplace's search loop is laid out differently
-// (the same difference as 0x710043b590's)
+// (the same difference as 0x710043b590's). Round 8 tried, with no change to
+// the loop: insert instead of emplace, the key in a named local, the map by
+// reference, and other comparator spellings (through a copy of the header):
+// the layout is libc++'s __find_equal.
 u64 CPostEffect::Unk_423160(u64 arg1, u64 arg2, void* context_) {
     if (arg1 == 0) {
         return 0;
@@ -3905,7 +3920,10 @@ static inline s32 Unk_SetTonemapBackend(PPFX::CPostEffect* self, f32 gamma, f32 
 // helper taking an Unk_Float (by value or reference), the maximum bound to a
 // reference of named locals (so that the member's store copies through the
 // selected pointer) and the arguments swapped: all give the float select.
-// The callers
+// Round 8: a ternary of Unk_Float prvalues (`exposure > lo ?
+// Unk_Float(exposure) : Unk_Float(lo)`) does give an integer phi, but as a
+// branch (JumpThreading threads the compare); named references and
+// temporaries give the float select again. The callers
 // (lib/yebis/leaf's Unk_418470_call and its game caller) don't pass the
 // floats yet.
 s32 Unk_4244a0(u64 self_, u32 tonemap, f32 exposure, f32 gamma, f32 factor, f32 dither) {
@@ -4875,7 +4893,8 @@ namespace PPFX {
 // Tried for the select: `x < 0 ? 1 : x`, an `if` from field_91c, a shared
 // `negative` flag, the field_59c test outside (nested `if`s), an if/else
 // with the default in the else, the scale test outside; for `has`: values
-// in every arrangement of the `if`s.
+// in every arrangement of the `if`s. Round 8's permuter (300 s) found only
+// `(!(field_93c <= 0) & (field_948 != 0)) && ...` (21 against 22).
 s32 CPostEffect::Unk_425750() {
     Unk_42a0f0();
     Unk_428220();
@@ -6872,7 +6891,12 @@ static inline bool Unk_428030_A(s32 format) {
 // original's two `cmp w0, #0x1a`). Before that (19 instructions): the
 // 16-bit test came out as a bitmap lookup returning true. Tried: the 16-bit
 // test nested around the last two tests, `||`, `&`, ternaries, int and u8
-// flags, the tests in other orders.
+// flags, the tests in other orders. The inline helper that gave
+// 0x7100457f00's bic (both flags into locals, then `f32 || f16 || format ==
+// 26`) gives it here too, but then the 16-bit test folds into a bitmap lookup
+// again (39-44 instructions); composed from Unk_4385e0 it isn't inlined. The
+// original's second `cmp w0, #0x1a` is CodeGenPrepare sinking the entry's
+// compare into the block that uses it.
 bool Unk_428030(s32 format) {
     bool is26 = format == 26;
     if (format == 0) {
@@ -7239,7 +7263,9 @@ static inline Unk_Vector3 Unk_WhiteRGB(f32 temperature, bool planck, const f32* 
 // Tried: z first, the scale inline, `scale * x`, an if for the select, the
 // select as a ternary, x or y converted to float in other places,
 // non-static `inline`, `const f32&` parameters, `1 - x - y` in a local first
-// or by `-=`, the result by elements.
+// or by `-=`, the result by elements; round 8 also swept named and unnamed
+// intermediates for every product and sum of Unk_XYZ (36 variants): none
+// closer.
 // 0x710043c690: the RGB colour, in a colour space, of white light of a
 // colour temperature (relative to 6500 K's) at a luminance (see Unk_43cae0),
 // optionally inverted, and an alpha (an out-of-line function: unlike
@@ -7298,34 +7324,43 @@ static inline f32 Unk_Sqrt(f32 x) {
 
 // 0x710042a590: what changed since the last frame's view: whether the eye
 // moved further than field_d08, whether it moved, whether the projection and
-// the rotation changed, and whether anything did
-// NON_MATCHING: 16 instructions, the entry block's schedule (the frustums'
-// arithmetic and the order of the three fccmps) and the registers after it.
-// What gave the original's shape: the bottoms, lefts and rights compared with
-// `|` (one fccmp chain), `||` the tops' comparison `|` the two NaN tests (a
-// block of its own, where the tops are computed); the second frustum computed
-// after the first one is stored; the rotation as `||`s of `!=` (the last
-// test's block at the end); `any` computed before the stores.
+// the rotation changed, and whether anything did. The frustums are those of
+// Unk_Perspective (the near and far planes are the same in both, so their
+// tests are NaN tests). What decided the shape: the field of view's product
+// with the aspect ratio and the two lens shifts in named locals (their
+// DBG_VALUEs keep the original's schedule), the far plane read before the
+// second frustum is stored, which is stored right, bottom, left, top; the
+// bottoms tested `|` the lefts' and rights' test (Reassociate only puts the
+// lower-ranked operand of each `or i1` first, and the backend's fccmp chain
+// follows the tree: `(b | l) | r` puts the rights first), `||` the tops' `|`
+// the NaN tests; the rotation as `||`s of `!=`; `any` before the stores.
 s32 CPostEffect::Unk_42a590(bool* far, bool* moved, bool* projection, bool* rotation, bool* any) {
     f32 scale = field_6c4;
-    f32 w = scale * (field_6d0 * field_420);
-    f32 xw = field_6d4 * w;
+    f32 tangentAspect = field_6d0 * field_420;
+    f32 w = scale * tangentAspect;
+    f32 shiftX = field_6d4;
+    f32 xw = shiftX * w;
     f32 h = scale * field_6d0;
-    f32 yh = h * field_6d8;
+    f32 shiftY = field_6d8;
+    f32 yh = h * shiftY;
     Unk_Frustum current;
     current.field_8 = w + xw;
     current.field_4 = xw - w;
     current.field_0 = yh - h;
     current.field_c = h + yh;
     f32 w2 = scale * (field_420 * field_6e8);
-    f32 xw2 = field_6ec * w2;
     f32 h2 = scale * field_6e8;
+    f32 xw2 = field_6ec * w2;
     f32 yh2 = h2 * field_6f0;
-    Unk_Frustum previous = {yh2 - h2, xw2 - w2, w2 + xw2, h2 + yh2};
-    bool projectionChanged = ((current.field_0 != previous.field_0) | (current.field_4 != previous.field_4) |
-                              (current.field_8 != previous.field_8)) ||
-                             ((current.field_c != previous.field_c) | (field_6c4 != field_6c4) |
-                              (field_6c8 != field_6c8));
+    f32 farZ = field_6c8;
+    Unk_Frustum previous;
+    previous.field_8 = w2 + xw2;
+    previous.field_0 = yh2 - h2;
+    previous.field_4 = xw2 - w2;
+    previous.field_c = h2 + yh2;
+    bool projectionChanged = ((current.field_0 != previous.field_0) |
+                              ((current.field_4 != previous.field_4) | (current.field_8 != previous.field_8))) ||
+                             ((current.field_c != previous.field_c) | (scale != scale) | (farZ != farZ));
     f32 dx = field_6f4.field_0[3][0] - field_774.field_0[3][0];
     f32 dy = field_6f4.field_0[3][1] - field_774.field_0[3][1];
     f32 dz = field_6f4.field_0[3][2] - field_774.field_0[3][2];
@@ -7743,7 +7778,8 @@ inline Unk_Float2 Unk_ShaftPosition(const CPostEffect* self, const Unk_Float2* s
 // assigned before `scale` from the factors (their registers, as in
 // 0x7100429460). 0x7100429460's fix for the same IV (the skip test as
 // `!on || x`) doesn't apply: the loop's skips have no stores and the item
-// isn't held in a reference across the calls.
+// isn't held in a reference across the calls. Round 8: with case 0 falling
+// into the default, each still gets its copy.
 bool CPostEffect::Unk_4291c0() {
     Unk_45eb90_Self* glare = field_198;
     field_c6d = false;
@@ -7835,16 +7871,15 @@ static inline s32 Unk_LightGhostKind(s32 kind) {
 }
 
 // 0x7100429460: the light ghosts handed to the glare (whether there are any)
-// NON_MATCHING: 2 instructions, the post-RA schedule of one load (the
-// colour's blue is loaded after the red's fcmp in the original). What decided
-// the rest: the colour copied into a local first (its loads come before
-// field_848's, so the `and`s take the original's operands) and the four tests
+// What decided it: the count read first (declared after the tests, its load
+// was scheduled before the colour's blue); the colour copied into a local
+// first (its loads come before field_848's, so the `and`s take the original's
+// operands) and the four tests
 // in one `&` chain from field_848's on; the skips as nested `if`s around the
 // drawing with one `else` store each (the proceeding block comes first in the
 // IR, so the skip test is `none | !on` and no `bic`; one test would make the
 // loop small enough for LoopUnswitch to split it on `none`); `scale` assigned
 // after `offset` from the factors (their registers); field_2c stored last.
-// Tried: all 120 `&` trees of the four tests and the 24 load orders.
 bool CPostEffect::Unk_429460() {
     Unk_45eb90_Self* glare = field_198;
     field_c6e = false;
@@ -7852,9 +7887,9 @@ bool CPostEffect::Unk_429460() {
     if (glare->field_114 >= 0) {
         glare->field_200 = 0;
     }
+    s32 count = field_524;
     Unk_Rect color = field_198->field_224;
     bool none = (field_848 <= 0.0f) & (color.field_0 <= 0.0f) & (color.field_4 <= 0.0f) & (color.field_8 <= 0.0f);
-    s32 count = field_524;
     s32 drawn = 0;
     for (s32 i = 0; i < count; i++) {
         const Unk_423ba0_Item& ghost = field_868[i];
@@ -8285,6 +8320,14 @@ static inline s32 Unk_DepthCastType(s32 source) {
 // inline Unk_DepthFactors (their array is the frame's top slot) kept in
 // locals for the falloff, the falloff's default set in both branches and its
 // range read into locals, and one FXDCT call for both depth cases.
+// Round 8: the jump table's four entries all go to the join (0x1c8), so at
+// isel each case still had a block of its own whose phi value was the
+// condition. A switch written here returning the case constants (in any
+// order, the default first, s8 or s64 results, or switching on an s64) lives
+// until the late SimplifyCFG, which forwards the condition to the phi, merges
+// the blocks and makes the csinv. Whatever kept the cases apart in the
+// original isn't found. 0x7100432570 keeps the same table;
+// 0x710042c300 and 0x7100433450 have the csinv.
 s32 CPostEffect::Unk_42be10() {
     if (!field_10da || field_10db) {
         return 0;
@@ -9665,11 +9708,23 @@ s32 CPostEffect::Unk_42f540(s32 kind, bool second, bool hdr, const Unk_42f540_Pa
     return result;
 }
 
+// the colour chart's part `kind` at `x`, `y`, mirrored horizontally in the
+// `width` wide area when `flip` is set
+static inline s32 Unk_430250_Part(CPostEffect* self, s32 kind, bool second, bool hdr,
+                                  const Unk_42f540_Params* params, f32 width, f32 height, bool flip, f32 x, f32 y,
+                                  f32 w, f32 h, f32 a, f32 b, f32 c, f32 d) {
+    if (flip) {
+        x = (width - w) - x;
+    }
+    return self->Unk_42f540(kind, second, hdr, params, width, height, x, y, w, h, a, b, c, d);
+}
+
 // 0x7100430250: the colour chart's parts (0x710042f540) laid out in the
 // `width` by `height` area from `x`, `y` (half size for an HDR output)
-// NON_MATCHING: a draft; the calls and their arguments are the original's,
-// the floating point registers and the order of the arithmetic are not yet
-// (about 250 instructions).
+// NON_MATCHING: the calls and their arguments are the original's; each part
+// goes through Unk_430250_Part (one mirror branch per call, as in the
+// original); left: the floating point registers and the order of the
+// arithmetic (dist 254). The permuter found nothing natural below that.
 s32 CPostEffect::Unk_430250(bool second, bool hdr, bool pq, bool flag, const Unk_42f540_Params* params, f32 x, f32 y,
                             f32 width, f32 height) {
     f32 scale = hdr ? 0.5f : 1.0f;
@@ -9688,46 +9743,31 @@ s32 CPostEffect::Unk_430250(bool second, bool hdr, bool pq, bool flag, const Unk
         top = height * 0.075f;
     }
     if (!pq) {
-        f32 left = margin + x;
-        f32 right = (width - boxW) - left;
-        Unk_42f540(0, second, hdr, params, width, height, flag ? right : left, y + top, boxW, boxH, 0.0f, 0.0f, 1.0f,
-                   1.0f);
+        Unk_430250_Part(this, 0, second, hdr, params, width, height, flag, margin + x, y + top, boxW, boxH, 0.0f,
+                        0.0f, 1.0f, 1.0f);
         top = scale * (height * 0.21f) + top;
     }
-    f32 left = margin + x;
-    f32 inner = width - boxW;
-    f32 right = inner - left;
     f32 line = boxH * 0.03125f;
-    Unk_42f540(0, second, hdr, params, width, height, flag ? right : left, y + top, boxW, line, 0.0f, 0.0f, 1.0f,
-               0.03125f);
+    Unk_430250_Part(this, 0, second, hdr, params, width, height, flag, margin + x, y + top, boxW, line, 0.0f, 0.0f,
+                    1.0f, 0.03125f);
     top = line + top;
-    Unk_42f540(pq ? 2 : 1, second, hdr, params, width, height, flag ? right : left, y + top, boxW, boxH, 0.0f, 0.0f,
-               1.0f, 1.0f);
+    Unk_430250_Part(this, pq ? 2 : 1, second, hdr, params, width, height, flag, margin + x, y + top, boxW, boxH,
+                    0.0f, 0.0f, 1.0f, 1.0f);
     if (pq) {
         f32 size = boxW * 0.8f;
         f32 dy = hdr ? -(size * 1.05f) : boxH * 1.1f;
-        f32 l = scale * margin0 + x;
-        f32 r = inner - l;
-        return Unk_42f540(5, second, hdr, params, width, height, flag ? r : l, y + (dy + top), boxW, size, 0.0f,
-                          0.8f, 1.0f, 0.0f);
+        return Unk_430250_Part(this, 5, second, hdr, params, width, height, flag, scale * margin0 + x,
+                               y + (dy + top), boxW, size, 0.0f, 0.8f, 1.0f, 0.0f);
     }
     f32 sign = hdr ? -1.0f : 1.0f;
     f32 t = sign * (boxH * 1.1f) + top;
     f32 q = scale * (width * 0.25f);
     f32 q2 = q * 1.05f;
     top = hdr ? t - q2 : t;
-    f32 a;
-    f32 b;
-    if (flag) {
-        Unk_42f540(3, second, hdr, params, width, height, (width - q) - left, top + y, q, q, 0.0f, 0.0f, 1.0f, 1.0f);
-        a = q * 0.25f + y;
-        b = (width - q * 0.75f) - (margin + (q2 + x));
-    } else {
-        Unk_42f540(3, second, hdr, params, width, height, left, top + y, q, q, 0.0f, 0.0f, 1.0f, 1.0f);
-        a = q * 0.25f + y;
-        b = margin + (q2 + x);
-    }
-    return Unk_42f540(4, second, hdr, params, width, height, b, top + a, q * 0.75f, q * 0.75f, 0.0f, 0.0f, 1.0f, 1.0f);
+    Unk_430250_Part(this, 3, second, hdr, params, width, height, flag, margin + x, top + y, q, q, 0.0f, 0.0f, 1.0f,
+                    1.0f);
+    return Unk_430250_Part(this, 4, second, hdr, params, width, height, flag, margin + (q2 + x), top + (q * 0.25f + y),
+                           q * 0.75f, q * 0.75f, 0.0f, 0.0f, 1.0f, 1.0f);
 }
 
 // 0x71004306b0: the colour chart (0x7100430250) drawn into `surface` with
@@ -10339,7 +10379,11 @@ s32 CPostEffect::Unk_4320b0(Unk_RenderTexture* source, Unk_RenderTexture* target
 // NON_MATCHING: the original keeps Unk_CheckDepthCastType's switch as a jump
 // table whose four entries all go to the join (here a select, as in
 // 0x710042be10), spills the texture util where this keeps it, and schedules
-// |field_d64|'s minimum next to the call: about 120 instructions.
+// |field_d64|'s minimum next to the call: about 120 instructions. Round 8:
+// the depth-8 branch read `depth` before setting it (undefined; clang dropped
+// the load, which made it look closer: 146 differing instructions against
+// 163); it now reads the depth texture's format after setting it, as the
+// original does (0x210-0x214).
 s32 CPostEffect::Unk_432570() {
     if (!field_10df) {
         return 0;
@@ -10362,8 +10406,8 @@ s32 CPostEffect::Unk_432570() {
     Unk_RenderTexture* depth;
     s32 type;
     if (depthSource == 8) {
-        type = FXDCT_GetDepthCastTypeFromDepthFormat(depth->field_38);
         depth = field_190->field_80[static_cast<s32>(field_190->field_94)];
+        type = FXDCT_GetDepthCastTypeFromDepthFormat(depth->field_38);
     } else {
         depth = own ? external : Unk_TextureAt(field_5e0);
         if (Unk_IsDepthFormat(depth->field_38)) {
@@ -10460,12 +10504,17 @@ s32 CPostEffect::Unk_432570() {
 
 // 0x7100433450: the motion blur of field_618's texture into field_620's, in
 // field_1078's way (2: from the velocity, made first when it has to be)
-// NON_MATCHING: a draft (about 230 of 554 instructions differ; the projections
-// go through the inline Unk_Perspective): the velocity mode's
-// depth selection and stack slots differ, and the recurrences' minimum is a
-// select here where the original keeps GetMaxMotionBlurCameraRecurrences's
-// branches; CTextureUtil::Unk_4845c0 is given the range through a cast (its
-// parameter is probably a const Unk_Float2*)
+// NON_MATCHING: about 240 of 554 instructions differ, mostly register and
+// spill-slot choices. The velocity mode's depth factors go through
+// Unk_DepthFactors into float locals as in Unk_42be10 (that fixed the frame:
+// d12 and the shared top slots). Left: the recurrences' minimum is a select
+// here where the original keeps GetMaxMotionBlurCameraRecurrences's branches
+// (its -1 is jump-threaded past the compare), and the not-own/own paths of
+// the scale and bias are selects here, branches jump-threaded from the depth
+// choice in the original (if/else-if forms give the same selects). Writing
+// the falloff as one Unk_Float2 makes it a 64-bit store (worse).
+// CTextureUtil::Unk_4845c0 is given the range through a cast (its parameter
+// is probably a const Unk_Float2*)
 s32 CPostEffect::Unk_433450() {
     if (!field_1075) {
         return 0;
@@ -10540,19 +10589,24 @@ s32 CPostEffect::Unk_433450() {
         }
         s32 from;
         if (device) {
-            bias = field_1014 ? 1.0f : bias;
-            scale = field_1014 ? -1.0f : scale;
+            if (field_1014) {
+                scale = -1.0f;
+                bias = 1.0f;
+            }
             from = 0;
+        } else if (own) {
+            from = 6;
         } else {
-            bias = own ? bias : 0.0f;
-            scale = own ? scale : 1.0f;
-            from = own ? 6 : 2;
+            scale = 1.0f;
+            bias = 0.0f;
+            from = 2;
         }
-        f32 factors[4];
-        Unk_428cc0(factors, from, 0, scale, bias);
-        Unk_Float2 depthScale(factors[0], factors[1]);
-        Unk_428cc0(factors, 0, 2, 1.0f, 0.0f);
-        Unk_Float2 linear(factors[0], factors[1]);
+        Unk_Rect factors = Unk_DepthFactors(from, 0, scale, bias);
+        f32 depthMul = factors.field_0;
+        f32 depthAdd = factors.field_4;
+        Unk_Float2 depthScale(depthMul, depthAdd);
+        Unk_Rect linearFactors = Unk_DepthFactors(0, 2, 1.0f, 0.0f);
+        Unk_Float2 linear(linearFactors.field_0, linearFactors.field_4);
         s32 type;
         if (device || Unk_IsDepthFormat(depth->field_38)) {
             type = FXDCT_GetDepthCastTypeFromDepthFormat(depth->field_38);
@@ -10571,11 +10625,13 @@ s32 CPostEffect::Unk_433450() {
         }
         Unk_Float2 falloff(1.0f, 0.0f);
         if (own && inside) {
-            Unk_428cc0(factors, 0, 2, 1.0f, 0.0f);
-            f32 a = depthScale.field_0[1].field_0 * factors[0] + factors[1];
-            f32 b = depthScale.field_0[0].field_0 * factors[0];
-            falloff.field_0[0] = b * range->field_0[0].field_0;
-            falloff.field_0[1] = a * range->field_0[0].field_0 + range->field_0[1].field_0;
+            Unk_Rect view = Unk_DepthFactors(0, 2, 1.0f, 0.0f);
+            f32 a = depthAdd * view.field_0 + view.field_4;
+            f32 b = depthMul * view.field_0;
+            f32 r0 = range->field_0[0].field_0;
+            f32 r1 = range->field_0[1].field_0;
+            falloff.field_0[0] = b * r0;
+            falloff.field_0[1] = a * r0 + r1;
             range = &falloff;
         }
         Unk_Float2 size(field_d24, field_d28);
@@ -10617,7 +10673,8 @@ s32 CPostEffect::Unk_433450() {
 // division in the original). With the colour read after `space`, as the
 // original's order suggests, `space` takes the register of field_96c's test
 // and its `mov w9, wzr` block goes (8 bytes shorter); read before it, the
-// diamond is the original's.
+// diamond is the original's. Round 8: all 24 orders of the colour, space,
+// surface and aspect reads, with and without a scope, give nothing closer.
 s32 CPostEffect::Unk_433d00(Unk_RenderTexture* source) {
     field_10e1 = false;
     s32 format;
@@ -10765,9 +10822,14 @@ s32 CPostEffect::Unk_434000(Unk_RenderTexture* source) {
 // 0x71004347e0: CPostEffect::EndPostEffectScene_Process (its log lines name
 // it): the pre-process, the passes (once more for the second eye), the copy
 // into the output and the post-process
-// NON_MATCHING: a draft; the calls, their arguments and the log lines are
-// the original's, the order of the second eye's saved fields and the copy's
-// texture selection are not yet (about 210 instructions).
+// NON_MATCHING: about 185 instructions differ, register and spill-slot
+// choices for the second eye's saved fields (the original keeps b, a and
+// gamma in w25 to w27 and spills the rest; field_78 is set after field_70,
+// and b, a and gamma are read before the matrices, which pairs the stores of
+// 1.0 as in the original), and the copy's output textures: the original
+// tests field_5d0 == 2 before the count (a nested `if` doesn't change it),
+// reloads the array's field_38 for the second one and keeps both in stack
+// slots.
 s32 CPostEffect::EndPostEffectScene_Process(u32 flags, s32 samples) {
     if (!field_0) {
 #line 30034
@@ -10816,21 +10878,21 @@ s32 CPostEffect::EndPostEffectScene_Process(u32 flags, s32 samples) {
         PPFX_ERROR("CPostEffect::EndPostEffectScene_Process(): EndPostEffectScene_InternalProcess() failed (0x%x: %s).\n", result, Unk_446df0(result));
     }
     if (field_5d0 == 2) {
-        field_78 = 1;
         Unk_RenderTexture* scene = field_70;
         Unk_RenderTexture* current = Unk_TextureAt(field_5d8);
         field_70 = scene != nullptr ? scene : current;
+        field_78 = 1;
         u32 toneMap = field_8c8;
         Unk_Float exposure = field_8c0;
         f32 scale = field_7fc;
         f32 luminance = field_7f8;
         f32 vignette = field_848;
         bool fade = field_eb8;
-        MATRIXT44 matrix0 = field_9b4[0];
-        MATRIXT44 matrix1 = field_9b4[1];
         f32 b = field_8d0;
         f32 a = field_8cc;
         Unk_Float gamma = field_8c4;
+        MATRIXT44 matrix0 = field_9b4[0];
+        MATRIXT44 matrix1 = field_9b4[1];
         field_8cc = 1.0f;
         field_8d0 = 1.0f;
         field_8c0 = 1.0f;
@@ -10884,18 +10946,20 @@ s32 CPostEffect::EndPostEffectScene_Process(u32 flags, s32 samples) {
         CRenderTexture* other = nullptr;
         if (reinterpret_cast<Unk_4a5d10_Self*>(outputs)->field_30 >= 1) {
             first = Unk_AsTexture(reinterpret_cast<Unk_4a5d10_Self*>(outputs)->field_38[0]);
-            if (field_5d0 == 2 && reinterpret_cast<Unk_4a5d10_Self*>(outputs)->field_30 != 1) {
-                other = Unk_AsTexture(reinterpret_cast<Unk_4a5d10_Self*>(outputs)->field_38[1]);
+            if (field_5d0 == 2) {
+                if (reinterpret_cast<Unk_4a5d10_Self*>(outputs)->field_30 != 1) {
+                    other = Unk_AsTexture(reinterpret_cast<Unk_4a5d10_Self*>(outputs)->field_38[1]);
+                }
             }
         }
         Unk_RenderTexture* source = field_5b8;
+        Unk_RenderTexture* source2 = field_5c0;
         if (source == nullptr) {
             source = Unk_TextureAt(field_5d8);
             if (field_70 != nullptr) {
                 source = field_70;
             }
         }
-        Unk_RenderTexture* source2 = field_5c0;
         if (source2 == nullptr) {
             source2 = Unk_TextureAt(field_5d8);
             if (field_70 != nullptr) {
@@ -10935,8 +10999,12 @@ s32 CPostEffect::EndPostEffectScene_Process(u32 flags, s32 samples) {
 // the render buffer's texture after `index` (field_5e0's first is field_5e4,
 // the last wraps round to field_5e0; inline)
 inline s32 CPostEffect::Unk_NextTexture(s32 index) const {
-    return index == field_5e0 ? field_5e4
-                              : (static_cast<u32>(index + 1) > field_5e4 + field_444 - 1 ? field_5e0 : index + 1);
+    u32 first = field_5e4;
+    if (index == field_5e0) {
+        return first;
+    }
+    u32 last = first + field_444 - 1;
+    return static_cast<u32>(index + 1) > last ? field_5e0 : index + 1;
 }
 
 // the depth of field's textures from `index` on (inline)
@@ -10958,10 +11026,11 @@ inline s32 CPostEffect::Unk_DepthOfFieldTextures(s32 index) {
 inline s32 CPostEffect::Unk_MotionBlurTextures(s32 index) {
     field_618 = index;
     if (field_1075) {
+        s32 views = field_107c;
         field_61c = index;
         field_624 = index;
         index = Unk_NextTexture(index);
-        if (field_107c >= 2) {
+        if (views >= 2) {
             field_61c = index;
             index = Unk_NextTexture(index);
         }
@@ -10978,12 +11047,11 @@ inline s32 CPostEffect::Unk_MotionBlurTextures(s32 index) {
 // (EndPostEffectScene_Process's log line names it): the frame numbers, the
 // viewport, which render buffer texture each effect uses this frame, and the
 // scene's depth resolved
-// NON_MATCHING: a draft (about 500 of 851 instructions differ): the
-// original threads the index chain's branches into far more copies
 s32 CPostEffect::EndPostEffectScene_PreProcess(u32 flags, s32 samples) {
     if (!field_8 && !field_67b) {
+        s32 view = field_298;
         for (s32 i = 0; i < field_400; i++) {
-            if (field_298 == 0x7fffffff || i == field_298) {
+            if (view == 0x7fffffff || i == view) {
                 field_290[i]++;
             }
         }
@@ -10995,11 +11063,13 @@ s32 CPostEffect::EndPostEffectScene_PreProcess(u32 flags, s32 samples) {
     field_18->vf10(0, &surface);
     s32 result;
     if (surface != nullptr) {
+        u32 width = surface->field_4c;
+        u32 height = surface->field_50;
         Unk_Viewport viewport;
         viewport.field_0 = 0;
         viewport.field_4 = 0;
-        viewport.field_8 = surface->field_4c;
-        viewport.field_c = surface->field_50;
+        viewport.field_8 = width;
+        viewport.field_c = height;
         viewport.field_10 = 0.0f;
         viewport.field_14 = 1.0f;
         result = field_18->vf16(&viewport);
@@ -11024,9 +11094,9 @@ s32 CPostEffect::EndPostEffectScene_PreProcess(u32 flags, s32 samples) {
             field_106c = false;
         }
     }
+    bool dofFirst = field_10d7;
     s32 index = field_106c ? field_5d8 : field_5e0;
     field_5ec = index;
-    bool dofFirst = field_10d7;
     field_67c = dofFirst;
     if (field_106d) {
         index = Unk_NextTexture(index);
@@ -11140,8 +11210,12 @@ s32 CPostEffect::EndPostEffectScene_PreProcess(u32 flags, s32 samples) {
             field_678 = true;
         }
         reinterpret_cast<CRenderTextureArray*>(field_190)->Unk_4a5ff0(1, 0x7fffffff);
-        result = reinterpret_cast<CRenderTextureArray*>(field_190)->Unk_4a65a0(
-            field_5d8, count < 0 ? field_5e8 : field_5dc, count, level, true, 1.0f);
+        s32 from = field_5dc;
+        if (count < 0) {
+            from = field_5e8;
+            count = 1;
+        }
+        result = reinterpret_cast<CRenderTextureArray*>(field_190)->Unk_4a65a0(field_5d8, from, count, level, true, 1.0f);
         field_5e8 = field_5d8;
     }
     if (field_1069 && !field_104e) {

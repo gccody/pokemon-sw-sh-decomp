@@ -988,7 +988,10 @@ static inline bool Unk_Small(f32 shape) {
 // branch, field_50's `pow * e`: Reassociate's ranks put the earlier value
 // first, and storing e into field_50 first adds a reload after powf; width
 // computed once after the branches is much worse); the rest is the
-// registers that follow.
+// registers that follow. Round 8: the fold is SimplifyCFG's (the test's
+// blocks are merged into one condition); the tests nested (`if (spread)`
+// around `if (field_50 < 0 && field_4 > 0)`) give the original's size but 77
+// differing instructions against 68, and a `negative` flag merges the same way.
 inline void Unk_4a2e20(Unk_4a3cc0_Self* self, Unk_4a2e20_Item* item) {
     Unk_4a2e20_Item empty;
     if (item == nullptr)

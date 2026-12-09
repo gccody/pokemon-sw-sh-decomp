@@ -60,8 +60,23 @@ static inline u32 Unk_MapAccess(s32 mode) {
     }
 }
 
-// what SiGfx's memory heap is made with (placeholder)
+// what SiGfx's memory heap is made with (placeholder): the SDK's
+// Unk_NXMemoryHeapDesc (SiGfx_NX/Unk_NXResource.h), with its constructor (the
+// original's pairs of zero stores up to field_24 are its memset)
 struct Unk_SiGfxHeapDesc {
+    explicit Unk_SiGfxHeapDesc(size_t size = 0, s32 count = 4)
+        : field_0(0), field_4(0), field_8(0), field_10(0), field_14(0), field_18(0), field_1c(0), field_20(0) {
+        field_0 = static_cast<u32>(size);
+        field_24 = count;
+        field_28 = 0;
+        field_30 = 0;
+        field_34 = 0;
+        field_38 = 0;
+        field_40 = 0;
+        field_48 = -1;
+        field_50 = -1;
+    }
+
     u32 field_0;  // the size
     u32 field_4;
     u64 field_8;
@@ -133,9 +148,15 @@ struct Unk_SiGfxBufferObject {
 
 // 0x7100448c60
 // NON_MATCHING: the original's loop is unswitched on the kind (a loop for
-// vertex buffers and one for the rest), this one is a little over
-// LoopUnswitch's budget; the descriptors' stores also come in another order.
-// The Map and Unmap at the end are inline.
+// vertex buffers and one for the rest). This one costs 101 against
+// LoopUnswitch's 100 (CodeMetrics: a switch is 1 where the if/else-if chain was
+// 102; at -loop-unswitch-threshold=101 the rest is 60 apart). The cost is the
+// two calls, the descriptors' stores and the heap fields' loads, none of which
+// can go; the SDK's descriptor constructor (Unk_MakeDesc: its -1s are a memset)
+// costs more, its other stores are only dead after DSE. Before the loop the
+// original stores field_1c and field_10 twice (zero, then phis at the join)
+// and tests the kind as (kind & ~1) == 8 with the 1 or 2 computed first. The
+// Map and Unmap at the end are inline.
 s32 IGPUBuffer::BuildBuffer(u32 size, u32 count, void* data) {
     field_20 = false;
     field_44 = size;
@@ -146,23 +167,7 @@ s32 IGPUBuffer::BuildBuffer(u32 size, u32 count, void* data) {
     }
     u32 usage = field_24;
     u32 kind = field_c;
-    Unk_SiGfxHeapDesc heap;
-    heap.field_0 = (size + 4) * count;
-    heap.field_4 = 0;
-    heap.field_8 = 0;
-    heap.field_10 = 0;
-    heap.field_14 = 0;
-    heap.field_18 = 0;
-    heap.field_1c = 0;
-    heap.field_20 = 0;
-    heap.field_24 = count;
-    heap.field_28 = 0;
-    heap.field_30 = 0;
-    heap.field_34 = 0;
-    heap.field_38 = 0;
-    heap.field_40 = 0;
-    heap.field_48 = -1;
-    heap.field_50 = -1;
+    Unk_SiGfxHeapDesc heap((size + 4) * count, count);
     if (usage & 0x200) {
         heap.field_1c = 0x10000;
         heap.field_10 = 2;
@@ -170,8 +175,10 @@ s32 IGPUBuffer::BuildBuffer(u32 size, u32 count, void* data) {
     if (usage & 0x800) {
         heap.field_10 = 1;
     }
-    if (kind == 8 || kind == 9) {
-        heap.field_18 = kind == 8 ? 1 : 2;
+    if (kind == 8) {
+        heap.field_18 = 1;
+    } else if (kind == 9) {
+        heap.field_18 = 2;
     }
     heap.field_30 = (Unk_563620(10, heap.field_10, heap.field_18, heap.field_1c) & ~7) | 2;
     field_a0 = nullptr;
@@ -192,12 +199,13 @@ s32 IGPUBuffer::BuildBuffer(u32 size, u32 count, void* data) {
     for (u64 i = 0; i < field_48; i++) {
         upload = false;
         Unk_SiGfxInterface** buffers = field_50;
-        if (kind == 8) {
+        Unk_SiGfxBufferDesc desc;
+        switch (kind) {
+        case 8: {
             Unk_SiGfxBufferObject* buffer =
                 reinterpret_cast<Unk_SiGfxBufferObject*>(field_18->field_38->vf59(nullptr, 0, nullptr));
             bool created = false;
             if (buffer != nullptr) {
-                Unk_SiGfxBufferDesc desc;
                 desc.field_0 = 0;
                 desc.field_4 = (size + 3) & ~3;
                 desc.field_8 = 4;
@@ -228,7 +236,9 @@ s32 IGPUBuffer::BuildBuffer(u32 size, u32 count, void* data) {
                 return -5;
             }
             buffers[i] = reinterpret_cast<Unk_SiGfxInterface*>(buffer);
-        } else if (kind == 9) {
+            break;
+        }
+        case 9: {
             Unk_SiGfxBufferObject* buffer =
                 reinterpret_cast<Unk_SiGfxBufferObject*>(field_18->field_38->vf59(nullptr, 0, nullptr));
             bool created = false;
@@ -236,7 +246,6 @@ s32 IGPUBuffer::BuildBuffer(u32 size, u32 count, void* data) {
                 s32 format = static_cast<IGPUIndexBuffer*>(this)->field_b0;
                 u32 stride = format == 0x2a ? 4 : 2;
                 u32 elements = format == 0x2a ? (size + 3) >> 2 : (size + 1) >> 1;
-                Unk_SiGfxBufferDesc desc;
                 desc.field_0 = format == 0x2a ? 0x2a : 0x39;
                 desc.field_4 = elements * stride;
                 desc.field_8 = stride;
@@ -267,6 +276,8 @@ s32 IGPUBuffer::BuildBuffer(u32 size, u32 count, void* data) {
                 return -5;
             }
             buffers[i] = reinterpret_cast<Unk_SiGfxInterface*>(buffer);
+            break;
+        }
         }
         Unk_43e600(field_18, field_44);
     }

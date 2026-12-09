@@ -483,6 +483,7 @@ SiGfxNXVolume* SiGfxNXTexture::vf29(s32 level) {
 // tail-duplicated after instruction selection. Tried: s32/s64/u64 indices, the
 // count's casts, the flags' order.
 // 0x71005611d0
+// (Round 8: the permuter, 600 s, 1.7k compiles: nothing.)
 bool SiGfxNXTexture::vf30(Unk_NXTextureDrawContext* pContext) {
     void* commandBuffer = pContext->vf102();
     bool first = field_3e8.m_itemCount == 0;
@@ -638,6 +639,15 @@ bool SiGfxNXTexture::Unk_5601b0() {
 // orders of the two tests with ||, && under !, nested ifs, | and &, a bool
 // local, the kind and the texture's kind in locals or a reference, the
 // format in a local.
+// (Round 8: with the image's test first, SimplifyCFG does make one `and`,
+// and Reassociate's order (the texture's compare, the reloaded image kind's)
+// is the one whose DAG gives the original's `cmp ; ccmp`. But
+// SelectionDAGBuilder::visitBr splits a branch on an and/or with one use whose
+// two compares are in the branch's block back into two branches (AArch64
+// jumps aren't expensive), which is what's left. The original's `and` must
+// have had a second use, or one compare made in an earlier block. The
+// permuter's dist 6 (for 8) wraps the rest of the function in the negated
+// size test; the volume's test nested or an s64 offset alone: no change.)
 // 0x71005604c0
 bool SiGfxNXTexture::vf23(const Unk_Desc* desc, SiGfxImage* image) {
     if (image->field_58.field_0 == 0) {
@@ -843,6 +853,16 @@ bool SiGfxNXTexture::vf39(u32 kind) {
 // flags or the size and view stores in helpers; (round 6) the access flags
 // as an if on an initialised local (=8 or =0 first), `== 0 ? 8 : 0`, the
 // depth by if/else or a local, the 3D flag by kind.
+// (Round 8) The two live ranges are within about an instruction of each
+// other (the 3D flag's ends at the depth's test, the access flags' at
+// field_21c), so the greedy allocator's order flips on small changes:
+// `field_1f0 = 0; if (volume) field_1f0 = ...` gives the original's registers
+// (alignment distance 3), but stores the depth twice where the original has
+// one store of a phi (`mov w0, wzr` before the test); `s64 array` also
+// gives them, with `mov x21, xzr` for `mov w21, wzr` (8 lines). No change
+// from: the kind/volume/array types (bool/u8/s32/u32) in each declaration
+// order, the switch's flags set before the kind, a `default`, the cases
+// reordered, field_1fc's product as a ternary or swapped, field_1f8 by an if.
 // 0x7100561ef0
 bool SiGfxNXTexture::vf44(void* texture, void* view) {
     if (texture == nullptr || view == nullptr) {

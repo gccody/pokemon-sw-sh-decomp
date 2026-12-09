@@ -230,6 +230,10 @@ const void* Unk_583410(SiSDK3::ISiAllocator* pAllocator, Unk_BlockHeader* header
 // buffer assigned first, u8*, the kind in a local, one result variable, an else.
 // (Round 3: the decompression in a static or non-static inline helper, with
 // an early or a nested test, the codec passed directly: no change.)
+// (Round 8: the permuter's dist 1 passes the allocation's size through a u32
+// local, a truncation the original doesn't have (it loads the 64 bits): the
+// extra instruction only moves the allocator's choice. The size in an
+// s64/size_t/s32 local, the codec tested first: no change.)
 const void* Unk_583580(SiSDK3::ISiAllocator* pAllocator, const Unk_BlockHeader* header, const void* data,
                        void** buffer, s64* size) {
     *buffer = nullptr;

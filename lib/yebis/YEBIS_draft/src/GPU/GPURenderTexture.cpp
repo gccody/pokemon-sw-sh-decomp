@@ -186,6 +186,10 @@ s32 CRenderTexture::Unk_49ab20(const Unk_49ab20_Desc* desc) {
 // unchanged). The name is the one GPUPostEffect.h, which calls it, gave it.
 // NON_MATCHING: 1 instruction: the original adds y and field_9c with the
 // operands the other way round (`add w9, w4, w9`; x's add has the load first).
+// Reassociate's canonicalizeOperands puts the argument (lower rank) first; a
+// reload of the field (forwarded by EarlyCSE), a local for the offset and a
+// reference parameter (selects, far worse) don't change that, nor did 600 s
+// of the permuter.
 s32 Unk_49ad30(PPFX::CRenderTexture* self, s32 width, s32 height, s32 x, s32 y) {
     using namespace PPFX;
     if (width == 0)
@@ -451,11 +455,14 @@ s32 CRenderTexture::Unk_49b230() {
 // 0x710049bb30: the render texture of an existing texture
 // NON_MATCHING: the description's reset: the original zeroes fields 0x4 to
 // 0xc with a 12-byte memset based on &field_2c (x23: stores at x23+0xc and
-// x23+4) and field 0 apart (here one 16-byte store), and it sets the -6 for
-// both null checks before the first. 12 bytes from x23+4 is what DSE leaves
-// of the 16-byte memset when a later `field_2c.field_0 = 0` overwrites its
-// start, but here the shortened memset's address is folded back into
-// this+0x30 and merged with the store of 1 (round 6: the reset followed by
+// x23+4) and field 0 apart (here one 16-byte store). 12 bytes from x23+4 is
+// what DSE leaves of the 16-byte memset when a later `field_2c.field_0 = 0`
+// overwrites its start, but here the shortened memset's address (still a GEP
+// on &field_2c + 4 after DSE) is folded back into this+0x30 by the next
+// InstCombine and merged with the store of 1 (round 8, -print-after-all).
+// (Round 8: the -6 set before both null checks needs the device read into a
+// local before the test of `texture`; field_50 is cleared after the
+// format's store.) (Round 6: the reset followed by
 // field_0 = 0 before or after the first load, field-by-field orders, a
 // reference to the description, the four-value constructor; the -6 as one
 // test, a result variable, or the body inside a non-null test).
@@ -479,9 +486,8 @@ s32 CRenderTexture::vf6(IGPUDevice* device, Unk_49b230_Object* texture) {
         }
         Unk_24e5408++;
     }
-    if (texture == nullptr)
-        return -6;
-    if (field_20 == nullptr)
+    IGPUDevice* current = field_20;
+    if (texture == nullptr || current == nullptr)
         return -6;
     field_a8 = texture;
     texture->vf0();
@@ -516,12 +522,12 @@ s32 CRenderTexture::vf6(IGPUDevice* device, Unk_49b230_Object* texture) {
         }
     }
     field_2c = Unk_49ab20_Desc();
-    field_50 = 0;
     u32 width = texture->field_4c;
     field_2c.field_4 = width;
     u32 height = texture->field_50;
     field_2c.field_8 = height;
     field_2c.field_c = texture->field_44;
+    field_50 = 0;
     field_2c.field_10 = field_98;
     field_9c = 0;
     f32 widthLog = logf(static_cast<f32>(width)) / 0.6931472f;
@@ -728,35 +734,37 @@ static inline void Unk_StoreViewports(CRenderTexture* self, bool current) {
 }
 
 // 0x710049d250
-// NON_MATCHING: the original's slot is unsigned (its indices are `uxtw`; the
-// declaration keeps the signed parameter its callers' names use), the tiling
-// flag and the 0x100000 bit are tested by two branches here, the bit first
-// (the original: `cmp` of the flag, `ccmp` of the bit, as from an i1 `and`
-// with the loaded test first, which Reassociate's rank order never keeps),
-// and `first` and `changed` swap their callee-saved register and stack slot.
+// NON_MATCHING: `first` and `changed` swap their callee-saved register and
+// stack slot (the original spills `first` at entry), and the last test is
+// `(changed | moved) == 1` before `first & 1` there (here `first` is tested
+// first and the or with cbz). The slot is unsigned in the original (`uxtw`;
+// a u32 slot only takes 4 off). The 0x100000 bit is written before the
+// tiling flag (that order gives the original's cmp/ccmp), `larger` starts
+// false and is set in an `if` (the original's two branches; a `||` value
+// selects its second test), and the viewport's values are computed before
+// it is built (the original loads them all before its first store).
 s32 CRenderTexture::Unk_49d250(s32 slot, u32 flags, s32 first, u32 level, s32 arg5) {
     Unk_49b230_Object* target = field_d0[field_a0][level];
+    s32 result = 0;
     bool done;
     if ((flags & 2) != 0 && !Unk_24e53e8) {
         done = false;
-    } else if (Unk_24e53e8 && (flags & 0x100000) == 0) {
-        s32 result = EndTiling(nullptr, 0, reinterpret_cast<s32*>(&done), nullptr, 1.0f);
-        if (result < 0)
-            return result;
+    } else if ((flags & 0x100000) == 0 && Unk_24e53e8) {
+        result = EndTiling(nullptr, 0, reinterpret_cast<s32*>(&done), nullptr, 1.0f);
     } else {
         done = false;
         CRenderTexture* current = Unk_24e53a0[slot];
         if (current != nullptr) {
-            s32 result = current->Unk_49cfa0(slot, Unk_238d228[slot], flags, flags, 1, false, nullptr, 0, nullptr, 0,
-                                             &done, 1.0f, 1.0f);
-            if (result < 0)
-                return result;
-            if ((flags & 0x100000) == 0) {
+            result = current->Unk_49cfa0(slot, Unk_238d228[slot], flags, flags, 1, false, nullptr, 0, nullptr, 0,
+                                         &done, 1.0f, 1.0f);
+            if ((flags & 0x100000) == 0 && result >= 0) {
                 Unk_24e53a0[slot] = nullptr;
                 Unk_238d228[slot] = 0;
             }
         }
     }
+    if (result < 0)
+        return result;
     bool changed;
     if (field_9c != 0) {
         changed = true;
@@ -768,8 +776,10 @@ s32 CRenderTexture::Unk_49d250(s32 slot, u32 flags, s32 first, u32 level, s32 ar
             changed = info->field_c != static_cast<u32>(field_58) >> level;
     }
     Unk_Viewport& viewport = Unk_Slot();
-    bool larger = static_cast<u32>(field_54) < viewport.field_0 || static_cast<u32>(field_58) < viewport.field_4;
-    s32 result = field_20->vf7(slot, target, arg5);
+    bool larger = false;
+    if (static_cast<u32>(field_54) < viewport.field_0 || static_cast<u32>(field_58) < viewport.field_4)
+        larger = true;
+    result = field_20->vf7(slot, target, arg5);
     if (result < 0)
         return result;
     Unk_24e53a0[slot] = this;
@@ -792,13 +802,11 @@ s32 CRenderTexture::Unk_49d250(s32 slot, u32 flags, s32 first, u32 level, s32 ar
     }
     if (changed | (field_70 != 0.0f || field_74 != 1.0f)) {
         if (first & 1) {
-            PPFX::Unk_Viewport rect;
-            rect.field_0 = (static_cast<u32>(field_5c) >> level) + field_9c;
-            rect.field_4 = (static_cast<u32>(field_60) >> level) + field_9c;
-            rect.field_8 = static_cast<u32>(field_54) >> level;
-            rect.field_c = static_cast<u32>(field_58) >> level;
-            rect.field_10 = field_70;
-            rect.field_14 = field_74;
+            s32 x = (static_cast<u32>(field_5c) >> level) + field_9c;
+            s32 y = (static_cast<u32>(field_60) >> level) + field_9c;
+            u32 width = static_cast<u32>(field_54) >> level;
+            u32 height = static_cast<u32>(field_58) >> level;
+            PPFX::Unk_Viewport rect = {x, y, width, height, field_70, field_74};
             result = field_20->vf16(&rect);
             if (result < 0)
                 return result;
@@ -949,9 +957,15 @@ s32 Unk_49ca70(void* selfArg, void* colorArg, u32 level) {
 namespace PPFX {
 
 // 0x710049da70
-// NON_MATCHING: same instructions, other callee-saved registers: the original
-// keeps the clear bits (arg4 & 0xff0) in a stack slot for the tiling's mode,
-// here they are tested again from arg4.
+// NON_MATCHING: other callee-saved registers, and the original branches on
+// the clear bits (arg4 & 0xff0) for the draw flags (a phi of 0x16 and 6, the
+// `or` tail-duplicated) and keeps them in a stack slot for the tiling's mode;
+// here the flags are a select and the mode's test is redone from arg4. The
+// depth format's test is a bool local (with the test inline, the two cases
+// stay branches; the original selects between the two ors). A permuter run
+// only got closer by making the first result unsigned (its early return then
+// dead); the loop's branches swapped, the target assigned in an `if`, the
+// tiling test nested and the mode's type change nothing.
 s32 Unk_49da70(s32 count, CRenderTexture** targets, Unk_49b230_Object* depth, Unk_49b230_Object* arg3, s32 arg4,
                void* arg5, s32 arg6, s32 arg7, s32 arg8, f32 arg9) {
     s32 result = Unk_49e3a0(0x1f, 0, 0, nullptr, nullptr, 0, nullptr, nullptr, 1.0f);
@@ -991,10 +1005,11 @@ s32 Unk_49da70(s32 count, CRenderTexture** targets, Unk_49b230_Object* depth, Un
     if (arg4 != 0) {
         u32 clearFlags = arg4 & ~3;
         if (depth != nullptr && (arg4 & 3) != 0) {
-            if (depth->field_44 == 0x14 || depth->field_44 == 0x2d)
-                clearFlags |= 3;
-            else
+            bool noStencil = depth->field_44 != 0x14 && depth->field_44 != 0x2d;
+            if (noStencil)
                 clearFlags |= 1;
+            else
+                clearFlags |= 3;
         }
         device->vf51(clearFlags, static_cast<const f32*>(arg5), arg9, arg6);
     }
@@ -1094,7 +1109,9 @@ s32 Unk_49e290(u32 flags, CRenderTexture* target, s32 arg2, bool* done, f32 arg4
 
 // NON_MATCHING: the same paths; the original keeps the depth target's call
 // (bit 4) out of line after the unrolled loop and merges the returns of the
-// unrolled loop with csel, and its callee-saved registers differ.
+// unrolled loop with csel, and its callee-saved registers differ. A result
+// variable carried through the loop (as the csel suggests) changes how the
+// loop is unrolled and unswitched and is much further off.
 // 0x710049e3a0: ends the targets in `mask` (bit 4: the depth target): their
 // tiling, or each one's drawing, and forgets them unless bit 20 of the flags
 // says to keep them

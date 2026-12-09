@@ -245,7 +245,10 @@ inline void nvnTexturePoolRegisterTexture(void* pool, int id, const void* textur
 extern NvnProc Unk_27fc9f8;  // nvnTexturePoolRegisterImage
 extern NvnProc Unk_27fca00;  // nvnTexturePoolGetMemoryPool
 extern NvnProc Unk_27fca08;  // nvnTexturePoolGetMemoryOffset
-extern NvnProc Unk_27fca10;  // nvnTexturePoolGetSize
+extern int (*Unk_27fca10)(const void* pool);  // nvnTexturePoolGetSize
+inline int nvnTexturePoolGetSize(const void* pool) {
+    return Unk_27fca10(pool);
+}
 extern NvnBoolean (*Unk_27fca18)(void* pool, void* memoryPool, s64 offset, int numDescriptors);  // nvnSamplerPoolInitialize
 inline NvnBoolean nvnSamplerPoolInitialize(void* pool, void* memoryPool, s64 offset, int numDescriptors) {
     return Unk_27fca18(pool, memoryPool, offset, numDescriptors);
@@ -262,7 +265,10 @@ inline void nvnSamplerPoolRegisterSampler(void* pool, int id, const void* sample
 extern NvnProc Unk_27fca38;  // nvnSamplerPoolRegisterSamplerBuilder
 extern NvnProc Unk_27fca40;  // nvnSamplerPoolGetMemoryPool
 extern NvnProc Unk_27fca48;  // nvnSamplerPoolGetMemoryOffset
-extern NvnProc Unk_27fca50;  // nvnSamplerPoolGetSize
+extern int (*Unk_27fca50)(const void* pool);  // nvnSamplerPoolGetSize
+inline int nvnSamplerPoolGetSize(const void* pool) {
+    return Unk_27fca50(pool);
+}
 extern void (*Unk_27fca58)(void* builder, void* device);  // nvnBufferBuilderSetDevice
 inline void nvnBufferBuilderSetDevice(void* builder, void* device) {
     Unk_27fca58(builder, device);
@@ -512,8 +518,11 @@ extern s64 (*Unk_27fcd80)(const void* texture);  // nvnTextureGetMemoryOffset
 inline s64 nvnTextureGetMemoryOffset(const void* texture) {
     return Unk_27fcd80(texture);
 }
-extern size_t (*Unk_27fcd88)(const void* texture);  // nvnTextureGetStorageSize
-inline size_t nvnTextureGetStorageSize(const void* texture) {
+// The result is 32-bit: SiGfxNXDrawContext::vf69 (0x7100540990) keeps it in a
+// w register through a join and sign-extends it after (a truncated 64-bit
+// result would be sign-extended at the join, as a shift pair).
+extern int (*Unk_27fcd88)(const void* texture);  // nvnTextureGetStorageSize
+inline int nvnTextureGetStorageSize(const void* texture) {
     return Unk_27fcd88(texture);
 }
 extern NvnProc Unk_27fcd90;  // nvnTextureCompare

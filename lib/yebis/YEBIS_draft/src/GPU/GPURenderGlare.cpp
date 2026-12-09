@@ -1620,6 +1620,13 @@ static inline bool Unk_IsFixedFormat(s32 format) {
     }
     return !((format == 26) | f32);
 }
+// whether a format is a floating-point one (inline; both tests made first:
+// the `or` of the 32-bit flag and the compare then becomes 0x7100457f00's bic)
+static inline bool Unk_IsFloatFormat(s32 format) {
+    bool f32 = Unk_IsFloat32Format(format);
+    bool f16 = Unk_IsFloat16Format(format);
+    return f32 || f16 || format == 26;
+}
 
 // whether a render texture has been made (inline)
 static inline bool Unk_TextureMade(const CGPUResourceManage* texture) {
@@ -2243,7 +2250,9 @@ s32 CRenderGlare::Unk_45a820() {
 // NON_MATCHING: the original keeps `weight` on the stack (an integer `csel`
 // for its clamp, reloaded after every call) and all eight constants in d8-d15;
 // here it is a register and three constants are spilled, so registers, the
-// loop's block order and the white colour's stores differ
+// loop's block order and the white colour's stores differ. Round 8: the clamp
+// as `weight = Unk_MinFloat(weight, four)` (an integer select through
+// Unk_Float) is still promoted to a float select by SROA (213 against 216).
 s32 CRenderGlare::Unk_458720() {
     CTextureUtil* util = Unk_GetTextureUtil();
     Unk_ReleaseTextureUtil();
@@ -3122,18 +3131,11 @@ s32 CRenderGlare::GenerateGlare_Composite() {
 // 0x7100457f00: `source` drawn into each of field_300's textures that is
 // narrower than the last one drawn (unless both are floating-point ones),
 // then the glare from the last of them
-// NON_MATCHING: one instruction: the original combines `format != 26` with the
-// negated 32-bit float test as `bic`, here `eor` then `and` (and the code
-// after it is 4 bytes later). Tried: the test as `&&`, `&`, a select, `>`, the
-// 16-bit test as a value, an int result for the 32-bit one, and 33 more forms
-// of Unk_IsFixedFormat. In IR, `or i1 %f32, %eq26` gives the bic; every
-// source form ends `or i1 %eq26, %f32` (Reassociate ranks the switch's phi
-// above the compare).
 s32 CRenderGlare::Unk_457f00(CRenderTexture* source, s32 arg2, CRenderTexture* arg3) {
     CTextureUtil* util = Unk_GetTextureUtil();
     Unk_ReleaseTextureUtil();
     if (field_308 >= 1 &&
-        (Unk_IsFixedFormat(source->field_2c.field_c) || !Unk_4385e0(field_300[0]->field_2c.field_c))) {
+        (!Unk_IsFloatFormat(source->field_2c.field_c) || !Unk_4385e0(field_300[0]->field_2c.field_c))) {
         bool drawn = false;
         CRenderTexture* current = source;
         CRenderTexture* target;

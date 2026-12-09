@@ -209,7 +209,8 @@ bool SiGfxFontDrawHelper::Unk_544010(void* font) {
 // left in its branch and FoldTwoEntryPHINode speculates it (selects); the
 // font in a scope of its own or at function scope keeps the branch but
 // loses the visible branch's cleanup select; `&` hoists the next
-// character's load instead of the conversion.
+// character's load instead of the conversion. (Round 8) The pen's next
+// position in a local per branch: 154 lines.
 // 0x7100544290
 bool SiGfxFontDrawHelper::Unk_544290(const char* text, Unk_Vec2* pSize, u32 flags, f32 scale) {
     *pSize = Unk_Vec2();

@@ -204,7 +204,11 @@ bool SiGfxFreeTypeFaceCache::Unk_531420(SiGfxFreeTypeGlyph* glyph) {
 // sum has its operands the other way round (`add w3, w11, w8` for `add w3,
 // w8, w9`). The original's sum probably isn't reassociated at all (a + b with
 // another use, so Reassociate doesn't break up the subtraction); 48 orders
-// of the declarations and the sums were tried.
+// of the declarations and the sums were tried. (Round 8, 50 to 54 lines:
+// the size tests as one `&&` with an if/else chain, the node's height read in
+// its test, the split's argument written (rect.y1 + node.y0) - rect.y0;
+// also 24 declaration orders by four forms of the argument and 384 orders of
+// the loads: 12 to 13 lines at best, all 4 bytes short.)
 template <class T>
 typename SiGfxQuadTree<T>::QuadNode* SiGfxQuadTree<T>::Unk_532ca0(QuadNode* node, const Unk_FaceCacheRect* rect) {
     if (node->field_54) {

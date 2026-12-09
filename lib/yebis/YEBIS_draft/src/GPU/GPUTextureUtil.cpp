@@ -162,14 +162,16 @@ void Unk_461e00(Unk_Float4* out, const Unk_Float2* position, const Unk_Float2* s
 }
 
 // 0x7100461f20: a cosine falloff to the edge, faded out from 0.8 on
-// NON_MATCHING: two registers of the cosine's argument are exchanged (s1/s4).
+// (the angle is a named local: its DBG_VALUE keeps the FP load balancing pass
+// from renaming the first product's register)
 void Unk_461f20(Unk_Float4* out, const Unk_Float2* position, const Unk_Float2* size, const f32* params) {
     f32 distance = Unk_Distance(position, size);
     f32 value;
     if (distance >= 1.0f) {
         value = 0.0f;
     } else {
-        value = (cosf(distance * 3.14159274f * params[0] + 3.14159274f) * params[1] + 1.0f) * 0.5f;
+        f32 angle = distance * 3.14159274f * params[0];
+        value = (cosf(angle + 3.14159274f) * params[1] + 1.0f) * 0.5f;
     }
     if (distance > 0.8f) {
         f32 fade = 0.0f;
@@ -196,12 +198,13 @@ struct Unk_462090_Params {
 PKMN_SIZE_ASSERT(Unk_462090_Params, 0x18);
 
 // 0x7100462090: a polygonal aperture's falloff
-// NON_MATCHING: as 0x7100461e00, the second coordinate's `scale - 1` is
-// computed before its product here; and the blade count's reload takes s3
-// for s1. The instructions are otherwise the original's.
 void Unk_462090(Unk_Float4* out, const Unk_Float2* position, const Unk_Float2* size, Unk_462090_Params* params) {
-    f32 x = Unk_Coord(position->field_0[0].field_0, size->field_0[0].field_0);
-    f32 y = Unk_Coord(position->field_0[1].field_0, size->field_0[1].field_0);
+    f32 scaleX = 1.0f / size->field_0[0].field_0;
+    f32 scaleY = 1.0f / size->field_0[1].field_0;
+    f32 halfX = size->field_0[0].field_0 * 0.5f;
+    f32 halfY = size->field_0[1].field_0 * 0.5f;
+    f32 x = scaleX * (position->field_0[0].field_0 - halfX) / (scaleX - 1.0f) * 2.0f - 1.0f;
+    f32 y = scaleY * (position->field_0[1].field_0 - halfY) / (scaleY - 1.0f) * 2.0f - 1.0f;
     f32 distance = Unk_Sqrt(x * x + y * y);
     f32 sector = 6.28318548f / static_cast<f32>(params->field_0);
     f32 half = sector * 0.5f;
@@ -224,7 +227,8 @@ void Unk_462090(Unk_Float4* out, const Unk_Float2* position, const Unk_Float2* s
         f32 rest = 1.0f - split;
         wave = -(powf(-sinf(((1.0f / rest) * (frac - split) + 1.0f) * 3.14159274f), 0.75f) * (rest / split));
     }
-    f32 curve = params->field_8 * (params->field_c * (wave / static_cast<f32>(params->field_0)));
+    f32 share = wave / static_cast<f32>(params->field_0);
+    f32 curve = params->field_8 * (params->field_c * share);
     f32 q = scale * (sinf(params->field_8 * 3.14159274f) * curve + 1.0f);
     f32 radius = q + (1.0f - q) * params->field_8;
     f32 ratio = distance / radius;
@@ -450,7 +454,9 @@ static inline bool Unk_IsLogMode(s32 mode) {
 // of the variants (12/13 to 2 as a select, 7 to 6, 9 to 8) and the two
 // tests, and threads the final switch into a bit test (0xb828) and two jump
 // tables (932 bytes against 640). The mapping as a switch, a conditional
-// and an if-chain, and computed once, were tried.
+// and an if-chain, and computed once, were tried; the log test as a switch
+// gives 612-624 bytes, the select (`mode == 12 || mode == 13 ? 2 : mode`, then
+// the 7/9 ifs) 724.
 f32 Unk_462c30(s32 mode, f32 x, f32 value, f32 scale) {
     if (Unk_IsLogMode(mode)) {
         f32 ratio = value / scale;
@@ -2783,10 +2789,10 @@ s32 CTextureUtil::Unk_471470(s32 sets, const Unk_Float2* from, const Unk_Float2*
 }
 
 // 0x7100471960
-// NON_MATCHING: the same instructions, but the corners' temporaries are in
-// other floating-point registers (the height's half and scale in s3 and s5
-// in the original, s2 and s5 here): no order of these eight statements gave
-// the original's allocation.
+// The height's half is an element (an Unk_Float: as a named f32 its debug
+// value sits between the product and the subtraction and keeps the A57 FP
+// balancing from renaming it), and the second corner's y is computed before
+// its x.
 s32 CTextureUtil::Unk_471960(f32 x, f32 y, f32 width, f32 height, u32 flags) {
     if (!(flags & 0x40000)) {
         field_20->vf41(-1, 1);
@@ -2804,14 +2810,13 @@ s32 CTextureUtil::Unk_471960(f32 x, f32 y, f32 width, f32 height, u32 flags) {
         targetWidth = static_cast<f32>(viewport.field_8);
         targetHeight = static_cast<f32>(viewport.field_c);
     }
-    f32 halfWidth = targetWidth * 0.5f;
-    f32 halfHeight = targetHeight * 0.5f;
+    f32 x0 = x - targetWidth * 0.5f;
     f32 scaleX = 2.0f / targetWidth;
-    f32 scaleY = 2.0f / targetHeight;
-    f32 x0 = x - halfWidth;
+    Unk_Float half = targetHeight * 0.5f;
     f32 x1 = x0 + width;
-    f32 y0 = y - halfHeight;
+    f32 y0 = y - half.field_0;
     f32 y1 = y0 + height;
+    f32 scaleY = 2.0f / targetHeight;
     s32 count;
     if (flags & 0x10000) {
         count = 4;
@@ -2824,8 +2829,9 @@ s32 CTextureUtil::Unk_471960(f32 x, f32 y, f32 width, f32 height, u32 flags) {
     f32 vertices[4][2];
     vertices[0][0] = scaleX * (x0 + offset);
     vertices[0][1] = scaleY * (y1 + offset);
+    f32 v = scaleY * (y0 + offset);
     vertices[1][0] = scaleX * (x0 + offset);
-    vertices[1][1] = scaleY * (y0 + offset);
+    vertices[1][1] = v;
     vertices[2][0] = scaleX * (x1 + offset);
     vertices[2][1] = scaleY * (y1 + offset);
     vertices[3][0] = scaleX * (x1 + offset);
@@ -3081,7 +3087,8 @@ s32 CTextureUtil::Unk_475150(CRenderTexture* source, CRenderTexture* target, boo
 // 0x7100475320
 // NON_MATCHING: the flags' mask (`and w, w, #1`) is before the loop that finds
 // the source's texture here and after it in the original, and the registers
-// of the parameters follow from that.
+// of the parameters follow from that. GVN merges every spelling of the test
+// (a bool local, static_cast<bool>, `!= 0`) into one `and` at the entry.
 s32 CTextureUtil::Unk_475320(f32 arg8, f32 arg9, CRenderTexture* source, CRenderTexture* target,
                              const Unk_Float4* arg3, const Unk_Float4* arg4, const Unk_Float4* arg5,
                              const Unk_Float4* arg6, u32 flags) {
@@ -4469,6 +4476,9 @@ s32 CTextureUtil::DrawRectGPU_TexCoordMadT1_Sn(f32 x, f32 y, f32 width, f32 heig
 // NON_MATCHING: the two tests of the vignette are one `ccmp` here (two
 // branches in the original), and AArch64StorePairSuppress keeps the first two
 // stores of each colour apart here (`stp s12, s12` in the original).
+// Reassociate in the caller ranks the arg12 compare first, which makes the
+// ccmp. Tried: nested ifs, `vignette &&` first, `!(arg12 <= 0)`, the tests as
+// inline helpers taking the rectangle first.
 s32 CTextureUtil::Unk_4780c0(f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0, f32 u1, f32 v1, f32 arg8, f32 arg9,
                              f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15,
                              Unk_GPUTexture* texture, s32 mode, void* rect, s32 index, s32 flags) {
@@ -4627,10 +4637,14 @@ s32 CTextureUtil::Unk_4797a0(f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0
 // vectors (1 / count each when there are none) and their sum after them, the
 // rectangle `left` to `bottom` mapped to the target, and with `scale`'s
 // first value nonzero a second set of techniques that rescales with it
+// The vf22 call's row count is named (written inline, the vtable slot's load
+// comes before the global's address).
 // NON_MATCHING: `left` and `bottom` have each other's callee-saved registers
 // (s13/s14), and in the rectangle the select of `bottomV` comes before the
 // division here (after the product in the original). Tried: the selects in
-// other orders, as one `if`, bottomV as `-sign` or at the call.
+// other orders, as one `if`, as three `if`s each reloading the flag (the
+// permuter's best, 10 lines, also swaps the 1.0/-1.0 materialisations but
+// not naturally), bottomV as `-sign` or at the call, the sign in the divisor.
 s32 CTextureUtil::Unk_479c30(f32 x, f32 y, f32 width, f32 height, f32 left, f32 top, f32 right, f32 bottom,
                              s32 count, Unk_GPUTexture** textures, const f32* scale, const Unk_Float4* weights,
                              Unk_GPUTexture* texture, s32 index, u32 flags) {
@@ -4687,7 +4701,8 @@ s32 CTextureUtil::Unk_479c30(f32 x, f32 y, f32 width, f32 height, f32 left, f32 
         rect[1].field_0[3].field_0 = -rect[1].field_0[1].field_0 / rect[1].field_0[0].field_0;
         rect[1].field_0[2].field_0 = 1.0f / rect[1].field_0[0].field_0;
     }
-    field_30.field_0->vf22(field_30.field_e0, Unk_24e4c18, scaled ? 2 : 1);
+    s32 rows = scaled ? 2 : 1;
+    field_30.field_0->vf22(field_30.field_e0, Unk_24e4c18, rows);
     Unk_Float4 range(1.0f, 1000.0f, 0.0f, 0.0f);
     field_30.field_0->vf20(field_30.field_a4, &range.field_0[0].field_0);
     return Unk_471c50(x, y, width, height, -1.0f, sign, 1.0f, bottomV, flags);
@@ -4696,10 +4711,8 @@ s32 CTextureUtil::Unk_479c30(f32 x, f32 y, f32 width, f32 height, f32 left, f32 
 // 0x710047a380: the motion blur's velocity, direction and depth with `count`
 // textures (1 to 8, tech_MotionBlurVelocityDirDepth(Innerscreen)(Clamp)T2_Sn,
 // the SM3 ones first; Clamp when `clamp` is positive) and their weights as
-// in Unk_479c30, the scale and offsets in seven vectors
-// NON_MATCHING: the instructions are the original's but for the schedule of
-// the fifth vector (its -1.0 and the z element are computed a little later
-// here)
+// in Unk_479c30, the scale and offsets in seven vectors (the fifth's scale and
+// offset as locals in a scope per axis, like the second's and third's)
 s32 CTextureUtil::Unk_47a380(f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0, f32 u1, f32 v1, f32 u2, f32 v2,
                              f32 u3, f32 v3, f32 arg12, f32 clamp, f32 arg14, f32 arg15, s32 count,
                              const Unk_Float4* scale, const Unk_Float2* arg2, const Unk_Float2* arg3,
@@ -4769,10 +4782,18 @@ s32 CTextureUtil::Unk_47a380(f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0
     v[4].field_0[1].field_0 = clamp;
     v[4].field_0[2].field_0 = arg14;
     v[4].field_0[3].field_0 = arg15;
-    v[5].field_0[0].field_0 = 2.0f / (u1 - u0);
-    v[5].field_0[2].field_0 = -1.0f - v[5].field_0[0].field_0 * u0;
-    v[5].field_0[1].field_0 = 2.0f / (v1 - v0);
-    v[5].field_0[3].field_0 = -1.0f - v[5].field_0[1].field_0 * v0;
+    {
+        f32 sx = 2.0f / (u1 - u0);
+        f32 ox = -1.0f - sx * u0;
+        v[5].field_0[2].field_0 = ox;
+        v[5].field_0[0].field_0 = sx;
+    }
+    {
+        f32 sy = 2.0f / (v1 - v0);
+        f32 oy = -1.0f - sy * v0;
+        v[5].field_0[3].field_0 = oy;
+        v[5].field_0[1].field_0 = sy;
+    }
     v[6].field_0[0] = arg4->field_0[0];
     v[6].field_0[1] = arg4->field_0[1];
     field_30.field_0->vf22(field_30.field_d4, Unk_24e4c18, 7);
@@ -4972,7 +4993,11 @@ s32 CTextureUtil::Unk_474e70(f32 arg9, f32 arg10, f32 arg11, CRenderTexture* tar
 // 0x71004784e0: an angle and two scales from a projection's numbers (by
 // `mode`); every output is optional
 // NON_MATCHING: `value` and `arg7` have each other's callee-saved registers
-// (s8/s9); the instructions are otherwise the original's.
+// (s8/s9); the instructions are otherwise the original's. Storing *valueOut
+// before the other outputs gives the original's registers (the live ranges'
+// lengths decide them) but reorders the stores. Tried: a local power, the ifs
+// in Ghidra's order, `*=`, a named half, commuted operands, `value * -1`;
+// permuter (20 min): no gain.
 s32 Unk_4784e0(s32 mode, f32* angleOut, f32* xOut, f32* yOut, f32* valueOut, f32 angle, f32 aspect, f32 value,
                f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     if (arg3 > 0.0f && arg3 <= 3.14159274f) {
@@ -5034,7 +5059,12 @@ s32 Unk_4784e0(s32 mode, f32* angleOut, f32* xOut, f32* yOut, f32* valueOut, f32
 // NON_MATCHING: the x and y coordinates' values have each other's registers
 // (s10/s11, s13/s14, s2/s12), and the position is loaded after the first
 // divisions (before them in the original). dy written before dx came
-// closest; the locals' declaration orders were tried.
+// closest; the locals' declaration orders were tried. The product before
+// fminf is named (inline, fminnm gets another register), each axis's scale
+// and centre are named (20 lines to 14) and oy is declared before ox (12).
+// Round 8: the position loaded whole (`Unk_Float2 p = *position`) gives the
+// load order but not the registers; ix/iy/dx/dy as Unk_Float, the results'
+// and offsets' assignment orders, `k < c` for the empty-then test: no change.
 Unk_Float2 Unk_4786d0(bool flag, const Unk_Float2* position, s32 mode, f32 angle, f32 aspect, f32 value, f32 arg3,
                       f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     f32 power = value;
@@ -5044,18 +5074,23 @@ Unk_Float2 Unk_4786d0(bool flag, const Unk_Float2* position, s32 mode, f32 angle
     Unk_4784e0(mode, &fov, &scaleX, &scaleY, &power, angle, aspect, value, arg3, arg4, arg5, arg6, arg7);
     f32 ix = 1.0f / (scaleX + scaleX);
     f32 iy = 1.0f / (scaleY + scaleY);
-    f32 dy = position->field_0[1].field_0 * (1.0f / iy) - 0.5f / iy;
-    f32 dx = position->field_0[0].field_0 * (1.0f / ix) - 0.5f / ix;
+    f32 sy = 1.0f / iy;
+    f32 cy = 0.5f / iy;
+    f32 dy = position->field_0[1].field_0 * sy - cy;
+    f32 sx = 1.0f / ix;
+    f32 cx = 0.5f / ix;
+    f32 dx = position->field_0[0].field_0 * sx - cx;
     f32 r = Unk_Sqrt(dx * dx + dy * dy);
-    f32 ox;
     f32 oy;
+    f32 ox;
     if (flag) {
         ox = 0.0f;
         oy = 0.0f;
         if (r > 0.0f) {
             f32 half = fov * 0.5f;
             f32 t = tanf(half);
-            f32 k = fminf(r * half, 1.5707947f);
+            f32 rh = r * half;
+            f32 k = fminf(rh, 1.5707947f);
             if (k >= 1.57079637f) {
             } else {
                 f32 m = (1.0f / t) * tanf(k);
@@ -7185,7 +7220,8 @@ s32 CTextureUtil::Unk_490570(CRenderTexture* target, CRenderTexture* a, CRenderT
 // 0x7100481540); arg18 reaches Unk_478890 because that one "uses" it.
 // NON_MATCHING: the source's coordinates are loaded after the target's size
 // here (before it in the original), and the products and conversions after
-// the call come in another order (v1's first in the original).
+// the call come in another order (v1's first in the original). GetCoords or
+// the target's size moved, and v's coordinates first, are further off.
 s32 CTextureUtil::Unk_481bc0(f32 arg0, f32 ratio, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
                              f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, CRenderTexture* source,
                              CRenderTexture* target, u32 arg14, bool arg15, bool arg16, bool arg17, s32 arg18,
@@ -7981,6 +8017,11 @@ s32 CTextureUtil::Unk_48ba10(CRenderTexture* source, CRenderTexture* target, con
 // after the corners' doublings) and store the arguments in another order.
 // Tried: the flips as ifs and selects in both orders, the corners declared
 // in other orders (the flips as ifs right after the corners are the closest).
+// Only the flips as conditionals (`b = flag ? b : -b`) give the original's
+// `fcsel ..., ne` (`if (!flag)` gives `eq`), but they interleave the fnegs
+// with the selects; with the corners computed inside the conditionals the
+// fnegs group but the block's schedule moves. The corners as an Unk_Float4,
+// an array or Unk_Floats: no change.
 s32 CTextureUtil::Unk_48bbc0(f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0, f32 u1, f32 v1, s32 channel,
                              s32 mode, const Unk_Float2* arg10, const Unk_Float2* size, Unk_GPUTexture* texture,
                              const Unk_Float2* offset, Unk_GPUTexture* texture2, f32 s0, f32 t0, f32 s1, f32 t1,
@@ -8726,6 +8767,8 @@ s32 CTextureUtil::Unk_48e9a0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, CRenderText
 // NON_MATCHING: register allocation only: arg0 and arg1 have each other's
 // registers (s8/s9), and the pointer is kept in x22 over the texture walk
 // where the original computes it again at the call (keeping `source`).
+// `&source->field_88` at the call makes it a pre-indexed load (360 bytes), as
+// does taking the pointer after Unk_GetTexture.
 s32 CTextureUtil::Unk_48edb0(f32 arg0, f32 arg1, CRenderTexture* target, CRenderTexture* source, const void* arg4,
                              bool clear) {
     if (field_20 == nullptr)
@@ -9024,7 +9067,8 @@ inline void Unk_BlurLevels(f32 length, f32 ratio, s32 count, s32 maxLevels, s32*
 // products: the original multiplies `scaleX * j` by the direction, here the
 // direction comes first (Reassociate ranks the outer loop's phi lower).
 // Tried: every order of the branches' assignments and the declarations, the
-// colour as four floats or a pointer, the products' spellings.
+// colour as four floats or a pointer, the products' spellings; permuter
+// (15 min): no gain.
 s32 CTextureUtil::Unk_4823b0(f32 ratio, CRenderTexture* source, void* target, void* temp, const Unk_Float2* offset,
                              s32 maxLevels, s32 index, void* color, bool clear) {
     f32 sourceWidth = static_cast<f32>(static_cast<u32>(source->field_54));
@@ -10558,7 +10602,8 @@ s32 CTextureUtil::Unk_491bb0(f32 arg0, f32 arg1, CRenderTexture* source, CRender
 // NON_MATCHING: only the guard path differs: it spills the arguments around
 // __cxa_guard_acquire to other slots (0x10 more frame here). The parameters'
 // order changes them (arg2 and arg3 after temp1 gives the original's frame
-// size, not its slots); tried every position of the four floats.
+// size, not its slots); tried every position of the four floats, the call's
+// argument inline, a named result, a named 2.0f.
 s32 CTextureUtil::Unk_4920b0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, CRenderTexture* source, CRenderTexture* target,
                              CRenderTexture* temp0, CRenderTexture* temp1, s32 arg8, s32 arg9, void* arg10,
                              void* arg11, void* arg12, bool arg13, s32 arg14, s32 arg15) {

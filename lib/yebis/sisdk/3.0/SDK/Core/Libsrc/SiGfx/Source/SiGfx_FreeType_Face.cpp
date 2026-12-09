@@ -35,6 +35,7 @@ namespace SiSDK3 {
 // computes it again there (4 bytes).
 // Also tried: the zeroes before or after the allocator's change, the scales
 // in the body, field_20 in the initialiser list, field_18 in the body.
+// (Round 8: the permuter, 600 s: nothing.)
 SiGfxFreeTypeFace::SiGfxFreeTypeFace(ISiAllocator* pAllocator)
     : field_8(nullptr), field_18(nullptr), field_60(nullptr), field_68(0), field_70(pAllocator), field_98(pAllocator, true),
       field_1c0(nullptr), field_1c8(0), field_1cc(0), field_1d0(0), field_1d4(0), field_1d8(0.0f), field_1dc(0.0f),
@@ -156,18 +157,10 @@ bool SiGfxFreeTypeFace::Unk_5005c0(const Unk_FontDesc* desc) {
     return true;
 }
 
-// NON_MATCHING: scheduling only, in the measures at the size: the original
-// converts both of the x products before storing the x scale and stores the
-// first two integers after the third (tried every order of the statements,
-// the scales in locals, the products both ways round).
-// Also tried (216 orders): the scales stored first, between or after the
-// products, each product from the member, the size's field or a local.
+// The size's products are named locals (their debug values are what gives
+// the original's schedule: any of them alone, the second one at least, does
+// it, and no order of the bare statements does).
 // 0x71005006c0
-// NON_MATCHING: the order of the size's products and their stores (the
-// original converts the first two products before it stores field_1d8 and
-// stores field_1d0 before field_1c8). Round 3: every order of the six
-// statements (79) and of eight with the two sizes in locals (2520): at best
-// 9 instructions differ.
 bool SiGfxFreeTypeFace::Unk_5006c0(s32 width, s32 height) {
     if (field_18 == nullptr) {
         return false;
@@ -190,10 +183,14 @@ bool SiGfxFreeTypeFace::Unk_5006c0(s32 width, s32 height) {
     if (size != nullptr) {
         field_1d8 = size->field_18;
         field_1dc = size->field_1a;
-        field_1c8 = static_cast<s32>(field_1d8 * field_1e0);
-        field_1cc = static_cast<s32>(field_1d8 * field_1e4);
-        field_1d0 = static_cast<s32>(field_1dc * field_1e8);
-        field_1d4 = static_cast<s32>(field_1dc * field_1ec);
+        f32 x0 = field_1d8 * field_1e0;
+        f32 x1 = field_1d8 * field_1e4;
+        f32 y0 = field_1dc * field_1e8;
+        f32 y1 = field_1dc * field_1ec;
+        field_1c8 = static_cast<s32>(x0);
+        field_1cc = static_cast<s32>(x1);
+        field_1d0 = static_cast<s32>(y0);
+        field_1d4 = static_cast<s32>(y1);
     }
     return true;
 }

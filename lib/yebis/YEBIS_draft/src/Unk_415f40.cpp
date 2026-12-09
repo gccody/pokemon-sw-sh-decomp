@@ -298,6 +298,9 @@ void Unk_40ffc0(Unk_Float4* out, const Unk_Float4* v, const MATRIXT44* m) {
 // NON_MATCHING: the same instructions in another order. The original does the
 // three elements side by side, as the four of Unk_40ffc0 come out; this does
 // them one after the other, and so did every other way of writing it.
+// (Round 8: all the products first, a loop over the elements, the rows in
+// locals: worse; a copy of the whole matrix into a local (`MATRIXT44 t = *m`)
+// comes closest (30 against 36) but is not how the original reads it.)
 void Unk_410070(Unk_Vector3* out, const Unk_Vector3* v, const MATRIXT44* m) {
     f32 x = m->field_0[0][0] * v->field_0[0] + m->field_0[1][0] * v->field_0[1] + m->field_0[2][0] * v->field_0[2] +
             m->field_0[3][0];
@@ -384,6 +387,9 @@ void Unk_410200(MATRIXT44* out, f32 x, f32 y, f32 z, f32 w) {
 // 0x71004102a0: a scale about the centre of the unit cube
 // NON_MATCHING: the three subtractions and the three multiplications of the
 // translation come in another order (the original: x, z, y and z, y, x).
+// Statement and declaration orders get to two instructions at best (the
+// subtractions x, y, z); the vector struct operators give 5, and building it
+// with Unk_40f660 (scale, then translation) 15-18.
 void Unk_4102a0(MATRIXT44* out, f32 x, f32 y, f32 z) {
     out->field_0[0][0] = x;
     out->field_0[1][1] = y;
@@ -1050,7 +1056,9 @@ MATRIXT44* Unk_411b00(MATRIXT44* out, const Unk_410f90_Point* red, const Unk_410
 // NON_MATCHING: two instructions: the even case's `(mode == 2) & count`
 // (cset; and) is a `csel` of `count & 1` and zero here; written as the `&`,
 // the outer select turns into `csel eq` with the operands swapped. Tried:
-// ternaries, switch, if/else chains, the even case in eleven spellings.
+// ternaries, switch, if/else chains, the even case in eleven spellings; in
+// round 8 about forty more (a `bool odd` local with `mode == 2 && odd`: 3
+// instructions; `(mode == 2 ? count : 0) & 1`: the same 2).
 void Unk_411c70(f32 size, f32 ratio, s32 base, s32 mode, s32 maxLevels, s32* outLevels, s32* outCount, f32* outScale) {
     f32 b = static_cast<f32>(base);
     if (ratio > 1.0f && b * ratio >= size) {
@@ -1371,8 +1379,8 @@ void Unk_412560(u32 width, u32 height, Unk_Float4* offsets, f32* weights, f32 sc
 
 // 0x7100412940: 24 samples (28 when `large`) of a fixed kernel, most of them
 // bilinear pairs, and their weights, which add up to 1
-// NON_MATCHING: register allocation only: the first pairs' weight is
-// multiplied through s22 here, in place in s17 in the original
+// (the two weights' products are named locals: their DBG_VALUEs keep the FP
+// load balancing pass from renaming the products' registers)
 void Unk_412940(u32 width, u32 height, Unk_Float4* offsets, f32* weights, bool large, f32 scale) {
     f32 dx = scale / static_cast<f32>(width);
     f32 dy = scale / static_cast<f32>(height);
@@ -1396,7 +1404,8 @@ void Unk_412940(u32 width, u32 height, Unk_Float4* offsets, f32* weights, bool l
     f32 b = large ? 1.85f : 1.9f;
     f32 pa = 8.0f - 1.0f / a;
     f32 pb = 3.0f - 1.0f / b;
-    f32 wab = a * 0.5f * (b * 0.5f) * 4.0f;
+    f32 area = a * 0.5f * (b * 0.5f);
+    f32 wab = area * 4.0f;
     offsets[8] = Unk_Float4(dx * -pa, dy * pb, 0.0f, 0.0f);
     weights[8] = wab;
     offsets[9] = Unk_Float4(dx * -pa, dy * -pb, 0.0f, 0.0f);
@@ -1416,7 +1425,8 @@ void Unk_412940(u32 width, u32 height, Unk_Float4* offsets, f32* weights, bool l
     f32 c = large ? 1.05f : 1.1f;
     f32 pc = 8.0f - 1.0f / c;
     f32 pa5 = 5.0f - 1.0f / a;
-    f32 wca = c * 0.5f * (a * 0.5f) * 4.0f * 0.9f;
+    f32 wca4 = c * 0.5f * (a * 0.5f) * 4.0f;
+    f32 wca = wca4 * 0.9f;
     offsets[16] = Unk_Float4(dx * -pc, dy * pa5, 0.0f, 0.0f);
     weights[16] = wca;
     offsets[17] = Unk_Float4(dx * -pc, dy * -pa5, 0.0f, 0.0f);
@@ -1610,8 +1620,9 @@ void Unk_413330(u32 width, u32 height, Unk_Float4* offsets, f32* weights, bool n
 // merged by Unk_412270), divided by sigma * sqrt(2 pi) (times 0.36) when `arg4`
 // and that is at least 1, else scaled to add up to 1
 // (the flag set, then cleared, as in Unk_414af0: that keeps the test a branch)
-// NON_MATCHING: three instructions: Unk_414af0's 2 sigma times sigma, and the
-// registers of two products after it
+// (the corner weight's square is a named local: its DBG_VALUE keeps the FP
+// load balancing pass from renaming it)
+// NON_MATCHING: one instruction: Unk_414af0's 2 sigma times sigma
 void Unk_4134d0(u32 width, u32 height, Unk_Float4* offsets, f32* weights, bool arg4, f32 sigma, f32 scale) {
     sigma = fmaxf(sigma, 1e-8f);
     bool scaled = false;
@@ -1634,7 +1645,8 @@ void Unk_4134d0(u32 width, u32 height, Unk_Float4* offsets, f32* weights, bool a
     Unk_412270(1.0f, 2.0f, e1, e2, &position, &weight);
     f32 negative = -position;
     f32 edge = weight + weight;
-    f32 corner = weight * weight * 4.0f;
+    f32 square = weight * weight;
+    f32 corner = square * 4.0f;
     offsets[1] = Unk_Float4(dx * negative, dy * 0.0f, 0.0f, 0.0f);
     weights[1] = edge;
     offsets[2] = Unk_Float4(dx * position, dy * 0.0f, 0.0f, 0.0f);
@@ -1786,9 +1798,23 @@ void Unk_413b10(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
     }
 }
 
+static inline f32 Unk_TapWeight(f32 scale, f32 k, s32 t) {
+    return scale * expf(-(k * static_cast<f32>(t * t)));
+}
+
+static inline f32 Unk_TapPosition(f32 step, s32 t) {
+    f32 p = step * static_cast<f32>(t < 0 ? -t : t);
+    return t < 0 ? -p : p;
+}
+
 // 0x7100413c60: Unk_413b10's body with 3 taps a side (seven taps as four
-// samples)
-// NON_MATCHING: Unk_413b10's differences (frame 0xa0 in the original)
+// samples): each pair's two taps are computed where they are merged, and a
+// tap at -t lies at -(step * t)
+// NON_MATCHING: Unk_414af0's 2 sigma times sigma; the original keeps the
+// samples' arrays on the stack (their stores stay although every load is
+// forwarded) and doesn't if-convert the scale's block (frame 0xa0). In
+// 0x7100413ea0 the stores stay because GVN's scan limit leaves the first
+// sample's loads: here the block is too short for that
 void Unk_413c60(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma, f32 x) {
     sigma = fmaxf(sigma, 1e-8f);
     f32 scale = 1.0f;
@@ -1801,17 +1827,12 @@ void Unk_413c60(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
     f32 step = x / static_cast<f32>(count);
     f32 w[4];
     f32 o[4];
-    f32 tw[7];
-    f32 tp[7];
-    for (s32 i = 0; i < 7; i++) {
-        s32 t = i - 3;
-        tw[i] = scale * expf(-(k * static_cast<f32>(t * t)));
-        tp[i] = t < 0 ? -(step * static_cast<f32>(-t)) : step * static_cast<f32>(t);
-    }
-    w[0] = tw[0];
-    o[0] = tp[0];
+    w[0] = Unk_TapWeight(scale, k, -3);
+    o[0] = Unk_TapPosition(step, -3);
     for (s32 i = 1; i < 4; i++) {
-        Unk_412270(tp[2 * i - 1], tp[2 * i], tw[2 * i - 1], tw[2 * i], &o[i], &w[i]);
+        s32 t = 2 * i - 4;
+        Unk_412270(Unk_TapPosition(step, t), Unk_TapPosition(step, t + 1), Unk_TapWeight(scale, k, t),
+                   Unk_TapWeight(scale, k, t + 1), &o[i], &w[i]);
         w[i] *= 2.0f;
     }
     if (!scaled) {
@@ -1837,8 +1858,13 @@ void Unk_413c60(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
 }
 
 // 0x7100413ea0: Unk_413b10's body with 5 taps a side (eleven taps as six
-// samples)
-// NON_MATCHING: Unk_413b10's differences
+// samples), the taps at step * t. The pairs are one block at GVN, whose scan
+// limit leaves the loads of the first sample (copied as integers at the end)
+// and so the arrays on the stack
+// NON_MATCHING: Unk_414af0's 2 sigma times sigma; the second pair's
+// positions come out as step * -2 (the original: -(2 step), 2 step being
+// shared with the fourth pair), the flag is tested with tbz (cbz) and the
+// registers after that
 void Unk_413ea0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma, f32 x) {
     sigma = fmaxf(sigma, 1e-8f);
     f32 scale = 1.0f;
@@ -1851,17 +1877,12 @@ void Unk_413ea0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
     f32 step = x / static_cast<f32>(count);
     f32 w[6];
     f32 o[6];
-    f32 tw[11];
-    f32 tp[11];
-    for (s32 i = 0; i < 11; i++) {
-        s32 t = i - 5;
-        tw[i] = scale * expf(-(k * static_cast<f32>(t * t)));
-        tp[i] = t < 0 ? -(step * static_cast<f32>(-t)) : step * static_cast<f32>(t);
-    }
-    w[0] = tw[0];
-    o[0] = tp[0];
+    w[0] = Unk_TapWeight(scale, k, -5);
+    o[0] = step * static_cast<f32>(-5);
     for (s32 i = 1; i < 6; i++) {
-        Unk_412270(tp[2 * i - 1], tp[2 * i], tw[2 * i - 1], tw[2 * i], &o[i], &w[i]);
+        s32 t = 2 * i - 6;
+        Unk_412270(step * static_cast<f32>(t), step * static_cast<f32>(t + 1), Unk_TapWeight(scale, k, t),
+                   Unk_TapWeight(scale, k, t + 1), &o[i], &w[i]);
         w[i] *= 2.0f;
     }
     if (!scaled) {
@@ -2251,6 +2272,9 @@ void Unk_415030(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
 // columns (x8 to x15) and loads each pivot-row element again where it is
 // used; here they are recomputed at each use and the scaled pivot row is
 // reused from the scaling. The stack layout and the control flow match.
+// (The original's row bases are eight `add`s in the prologue, indexed with a
+// shared `pi << 2`; row pointers taken in the loops or plain f32[4][4]
+// arrays compile exactly as this does.)
 void Unk_4155f0(MATRIXT44* out, const MATRIXT44* m) {
     MATRIXT44 a;
     MATRIXT44 b;

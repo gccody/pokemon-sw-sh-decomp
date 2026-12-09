@@ -34,7 +34,8 @@ SiSDK3::SiGfxNXDrawContext::Unk_States::~Unk_States() {}
 // the first ranges' bits' zeros among them, then stores the -1s and the other
 // zeros in pairs). Tried: the 120 orders of the first five statements, the
 // reset's three stores in all six orders (a local helper), one loop or four,
-// field_2760's reset before or after the loop.
+// field_2760's reset before or after the loop. (Round 8, 138 to 139 lines:
+// field_2760's reset after field_29b8's, after the memset, field_29b8 first.)
 // 0x710055ba30
 void Unk_55ba30(void* p) {
     SiSDK3::SiGfxNXDrawContext::Unk_States* states = static_cast<SiSDK3::SiGfxNXDrawContext::Unk_States*>(p);

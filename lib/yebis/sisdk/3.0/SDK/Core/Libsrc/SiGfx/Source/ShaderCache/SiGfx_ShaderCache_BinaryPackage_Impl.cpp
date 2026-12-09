@@ -313,7 +313,13 @@ inline s32 SiGfxShaderBinaryCachePackage::Unk_FindEntry(u32 hash) {
 // NON_MATCHING: the search's end. The original reads the entry again from its
 // index after the search (`ldr x22, [x8, w10, sxtw #3]`) and keeps the
 // search's bounds in other registers; here GVN takes the entry the search
-// compared. Written with an index set by the search and a break, the entry is
+// compared. (GVN's load PRE gives up when a predecessor of the index's merge
+// block has a second successor, so in the original the not-found -1 was
+// probably still an incoming value of the index's phi at GVN: the first
+// JumpThreading didn't thread it. Round 8: the lock in its own scope and the
+// success return after it, as the original reads field_28 after the unlock;
+// the search's form (members, operator[], a static or free helper, no value
+// local) changes nothing.) Written with an index set by the search and a break, the entry is
 // read again but the not-found result becomes a select (`csel`), which the
 // original doesn't have: it seems the not-found path was threaded to the null
 // return only after GVN there. (Here the first JumpThreading unfolds the
@@ -336,23 +342,25 @@ void* SiGfxShaderBinaryCachePackage::vf10(const void* a1, void* a2) {
         return nullptr;
     }
     Entry* entry = field_b8.m_pData[index];
-    Unk_596640 lock(&field_1e0, true);
-    if (entry->field_28 != nullptr) {
-        if (entry->field_28->vf5() != device) {
+    {
+        Unk_596640 lock(&field_1e0, true);
+        if (entry->field_28 != nullptr) {
+            if (entry->field_28->vf5() != device) {
+                return nullptr;
+            }
+            return entry->field_28;
+        }
+        entry->field_28 = reinterpret_cast<Unk_BinaryCacheObject*>(device->vf42(request->field_58, nullptr, 0, nullptr));
+        if (entry->field_28 == nullptr) {
             return nullptr;
         }
-        return entry->field_28;
-    }
-    entry->field_28 = reinterpret_cast<Unk_BinaryCacheObject*>(device->vf42(request->field_58, nullptr, 0, nullptr));
-    if (entry->field_28 == nullptr) {
-        return nullptr;
-    }
-    if (!entry->field_28->vf18(entry->field_c, entry->field_20, 0)) {
-        if (entry->field_28 != nullptr) {
-            entry->field_28->vf3();
-            entry->field_28 = nullptr;
+        if (!entry->field_28->vf18(entry->field_c, entry->field_20, 0)) {
+            if (entry->field_28 != nullptr) {
+                entry->field_28->vf3();
+                entry->field_28 = nullptr;
+            }
+            return nullptr;
         }
-        return nullptr;
     }
     return entry->field_28;
 }

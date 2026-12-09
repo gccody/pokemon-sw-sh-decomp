@@ -220,7 +220,7 @@ void SiIOCSVDocument::Unk_57eb50(ISiIOStream* stream, SiString<char>* line) {
 }
 
 // 0x710057edd0
-// NON_MATCHING: 24 bytes long. The separator's buffer and the loop that
+// NON_MATCHING: 12 bytes long. The separator's buffer and the loop that
 // measures it are the original's now: the buffer is zeroed, then given its
 // character (`char s[2] = {}; s[0] = c;` in the inline: GVN then doesn't
 // forward the terminator into the loop; with `{c, 0}` it does and the loop is
@@ -233,14 +233,22 @@ void SiIOCSVDocument::Unk_57eb50(ISiIOStream* stream, SiString<char>* line) {
 // original's. (Each cell is constructed in its branch: with the substring
 // returned by value, an inline that also constructs the string, the inliner
 // finds it 5 to 15 over its threshold at both calls.)
+// Round 8: the search as `for (;;)` with a break (dist 142 to 123; a test
+// before the loop and one at its end, or a do/while, are worse or the same).
+// The original's search loop also keeps `p = buffer + start` and `i` and
+// computes `start + i` at the exit (`adds; b.mi`); here LSR indexes the
+// buffer by `start + i` directly.
 bool SiIOCSVDocument::Unk_57edd0(SiString<char>* line) {
     if (line->field_10 == 0) {
         return false;
     }
     SiArray<SiString<char> > cells(field_8.m_pAllocator);
     s64 pos = 0;
-    s64 index;
-    while ((index = Unk_StringFind(line, ',', pos)) >= 0) {
+    for (;;) {
+        s64 index = Unk_StringFind(line, ',', pos);
+        if (index < 0) {
+            break;
+        }
         if (index > pos) {
             SiString<char> cell(field_8.m_pAllocator);
             Unk_StringMid(line, &cell, pos, index - pos);

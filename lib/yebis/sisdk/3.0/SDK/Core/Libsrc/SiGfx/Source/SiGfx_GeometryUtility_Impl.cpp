@@ -258,6 +258,8 @@ bool SiGfxGeometryUtility::vf5(SiGfxNXVertexFormat* pFormat, SiGfxNXBuffer* pVer
 // (tried: every block's destination as a local before/inside its test, one
 // array per block, the colour's alpha first/through a local, 8+8 or 16-byte
 // copies).
+// (Round 8: the permuter, 600 s; also tried: the colour's destination or alpha
+// in a local: nothing.)
 void SiGfxGeometryUtility::Unk_4d3d00(u8* vertex, s32 positionOffset, u32 positionFormat, const f32* position,
                                       s32 normalOffset, u32 normalFormat, const f32* normal, s32 texCoordOffset,
                                       u32 texCoordFormat, const f32* texCoord, s32 colorOffset, u32 colorFormat,
@@ -1136,6 +1138,7 @@ bool SiGfxGeometryUtility::vf9(SiGfxNXVertexFormat* pFormat, SiGfxNXBuffer* pVer
 // reloaded into each other's registers (w19, w21) and spill slots.
 // (Tried: every declaration order of the attributes and of the arrays,
 // separate declarations, an attribute array.)
+// (Round 8: the permuter, 600 s: nothing.)
 bool SiGfxGeometryUtility::vf10(SiGfxNXVertexFormat* pFormat, SiGfxNXBuffer* pVertexBuffer,
                                 SiGfxNXBuffer* pIndexBuffer, f32 width, f32 height, Unk_GeometryBounds* pBounds) {
     if (static_cast<s32>(pFormat->vf22()) < 0) {
@@ -1282,7 +1285,11 @@ bool SiGfxGeometryUtility::vf10(SiGfxNXVertexFormat* pFormat, SiGfxNXBuffer* pVe
 // field_18 and field_1c (8) as one 8-byte store, field_24 and field_28 as
 // one at 0x24, which a later 4-byte store only partly overwrites. Tried
 // (round 2): flags 8, the format and element size by if/else (SimplifyCFG
-// sinks the stores into selects before DSE, nothing changes).
+// sinks the stores into selects before DSE, nothing changes). Round 8: the
+// index loop's next vertex: the original keeps `segments - 1` from the loop
+// guard's `subs` and compares the index with it (`csinc w5, wzr, w3, eq`);
+// here it's `i + 1 == segments`. `i < segments - 1 ? i + 1 : 0` gives 187
+// (from 194), a `last` local or `!=` nothing.
 bool SiGfxGeometryUtility::vf11(SiGfxNXVertexFormat* pFormat, SiGfxNXBuffer* pVertexBuffer,
                                 SiGfxNXBuffer* pIndexBuffer, f32 radius, f32 height, s32 segments,
                                 Unk_GeometryBounds* pBounds) {

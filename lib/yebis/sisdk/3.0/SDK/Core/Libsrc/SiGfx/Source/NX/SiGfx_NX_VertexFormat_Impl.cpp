@@ -144,6 +144,7 @@ inline void SiGfxNXVertexFormat::Unk_UpdateTables() {
 // scheduled after it: 6 instructions instead of 1, in every order of the
 // stores and with the stream or the row in locals.)
 // 0x7100564ac0
+// (Round 8: the permuter, 600 s, 3.5k compiles: nothing.)
 bool SiGfxNXVertexFormat::vf17(s32 count, const Unk_Element* elements) {
     vf21();
     SiGfxNXDevice* device = field_20;
@@ -179,6 +180,7 @@ bool SiGfxNXVertexFormat::vf19(u32 a1, s32 a2, u32 a3, s32 a4, s32 a5, u32 a6, u
 
 // NON_MATCHING: see slot 17 (1 instruction)
 // 0x7100564ee0
+// (Round 8: the permuter, 600 s: nothing.)
 bool SiGfxNXVertexFormat::vf20() {
     field_78 = false;
     UNK_VERTEXFORMAT_OFFSETS();

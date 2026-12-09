@@ -45,6 +45,6 @@ struct Unk_4b72c0 {
 PKMN_OFFSET_ASSERT(Unk_4b72c0, field_12d, 0x12d);
 
 // 0x71004b72c0
-u8 Unk_4b72c0_get(const Unk_4b72c0* self) {
+u32 Unk_4b72c0_get(const Unk_4b72c0* self) {
     return self->field_12d;
 }

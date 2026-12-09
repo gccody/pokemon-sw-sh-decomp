@@ -1162,6 +1162,8 @@ ISiGfxShaderEffectPackage::ShaderEffectData* SiGfxShaderEffectPackage::vf20(s32 
 // guard is `count < 3`). Tried for the latch: the loop as do-while, for(;;)
 // with a break, `continue`s, the comparisons in other orders or with a key
 // local, the search as an inline helper.
+// (Round 8: the permuter, 600 s; also tried: the equal test first, nested >=/<=
+// tests, > first: nothing.)
 ISiGfxShaderEffectPackage::ShaderEffectData* SiGfxShaderEffectPackage::vf21(const char* name) {
     u32 hash = Unk_4c34a0(name);
     size_t count = field_190.m_itemCount;

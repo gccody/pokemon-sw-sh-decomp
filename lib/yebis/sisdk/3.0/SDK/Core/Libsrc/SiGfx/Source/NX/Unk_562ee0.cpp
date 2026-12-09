@@ -844,7 +844,10 @@ bool Unk_4ed120(u32 format);
 // multiplies a select of its own (`select(layers > 1, layers * 6, 6)`), which
 // InstCombine only distributes when the select has one use. Still to find:
 // why the original's second switch isn't narrowed and is skipped from the
-// cube's case (here it is tested there too).
+// cube's case (here it is tested there too). Round 8: the cube's depth as
+// cases 8 and 9 of the second switch (with `layers * 6` or the layers scaled
+// in the first switch), a signed target or a `default:` are worse or the
+// same (112 to 138-157).
 void Unk_563270(void* device, s32 kind, const Unk_563270_Desc* desc, void* builder) {
     s32 width = desc->field_10 > 1 ? desc->field_10 : 1;
     s32 height = desc->field_14 > 1 ? desc->field_14 : 1;

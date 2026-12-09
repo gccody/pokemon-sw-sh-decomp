@@ -151,12 +151,14 @@ s32 CTinyEffect::Unk_44afa0() {
 }
 
 // 0x710044b1d0
-// NON_MATCHING: in the search by semantic (the loop LLVM unswitches) the
-// original keeps the next index in the result's register and -1 in another;
-// here -1 is the result's register and the indices move into it. An `s64`
-// index gives the original's registers but 64-bit index arithmetic where the
-// original's is 32-bit (`sub w21`); a result variable with `break`, `while`,
-// the index outside the loop and the two tests as one `||` change nothing.
+// NON_MATCHING: 5 instructions (one short): with the `size_t` index the
+// registers are the original's, but the result's phi is 64-bit (`sub x21`,
+// `mov x21, xzr`, the count's `cbz x22` where the original has `sub w21`,
+// `mov w21, wzr` and a separate 32-bit `cbz w10` before the count's
+// zero-extension). A u32 index (10 instructions: -1 in the result's register
+// and the indices moved into it), s32, the size read in the loop's test, a
+// result variable with `break`, `while`, nested or `continue` forms of the
+// semantic test, and `static_cast<s32>(i)` returns are no better.
 s32 CTinyEffect::Unk_44b1d0(const char* name, bool semantic) {
     if (field_2f1) {
         if (field_328.empty()) {
@@ -181,7 +183,7 @@ s32 CTinyEffect::Unk_44b1d0(const char* name, bool semantic) {
         return middle;
     }
     u32 count = field_328.size();
-    for (u32 i = 0; i < count; i++) {
+    for (size_t i = 0; i < count; i++) {
         if (field_328[i]->field_8 == name) {
             return i;
         }
@@ -292,7 +294,10 @@ static inline Unk_TableItem* Unk_FindItem(const CManualProgramParameterTable* ta
 // keeps the name search's index check and the array's element loop in other
 // shapes; the loop over the parameters is probably the inlined iteration
 // functions of a Cg-like interface (the log lines' "cgParameter"), not this
-// one loop.
+// one loop. The original also keeps the early return at the end and loads
+// Unk_24e2808's three words one test at a time (here all three first, with
+// ldp); giving Unk_24e2808 external linkage doesn't change that and breaks
+// 0x710044ab80.
 s32 CTinyEffect::CreateParameter(Unk_TinyPass* pass, s32 programIndex) {
     if (pass->field_68) {
         return 0;
@@ -393,7 +398,10 @@ s32 CTinyEffect::CreateParameter(Unk_TinyPass* pass, s32 programIndex) {
 // NON_MATCHING: register allocation in the loop: the original keeps
 // `elements` on the stack and a down-counter of `count` in x19, the
 // first parameter in x28, and ends the loop on `i - count != 0`; the
-// instructions are otherwise the same.
+// instructions are otherwise the same. (Round 8: the down-counter is what
+// the else branch stores (count - i); writing it as `count - i`, a
+// `remaining` variable counted down, `i != count` or a u32 index makes LSR
+// merge it with the exit test instead (worse).)
 s32 CTinyEffect::CreateGlobalParameter(const Unk_TFXString& name, s32 type, s32 elements, bool find) {
 #line 6579
     PPFX_FX("CTinyEffect::CreateGlobalParameter():\nstrName: %s\neType: %d\nnElements: %d\n", name.field_8, type,
@@ -1365,7 +1373,8 @@ static inline void Unk_TransposeTo(u32* out, const Unk_TinyMatrix& matrix) {
 // source pointer by 0x20 here (`mov w9, #0x20`, loads at -0x20..0x18); the
 // original counts the byte offset from 0. Tried: the matrix as one or two
 // dimensional arrays, read through a pointer, memcpy, a reference, the
-// transposed copy into a local first.
+// transposed copy into a local first. (Round 8: an s64 or u32 index, a byte
+// offset and a pointer walking the matrix: worse.)
 // The check of the kinds is a value tested for being negative (the original
 // keeps `select(bad, sext(bad), result)`, csetm + csel), and the constants'
 // size goes to the device as the fourth argument (it is in w4 on both
@@ -1679,7 +1688,11 @@ struct Unk_TinySet : SiSDK3::ISiInterface {
 // arrays' addresses once; the slot/range bookkeeping of the descriptor set
 // is laid out differently. The texture and sampler numbers carried from one
 // item to the next are uninitialised in the original too (registers that
-// hold other values).
+// hold other values). `made` (the pass's field_c0) is read after the
+// program's four counts (closer: the registers of the counts line up).
+// Index/range types for vf9 and inner-loop forms only made it worse or
+// changed nothing; on the null-texture path the original passes the loaded
+// pointer where this passes `xzr`.
 s32 Unk_44f450(void* self) {
     using namespace PPFX;
     CTinyEffect* effect = static_cast<CTinyEffect*>(self);
@@ -1690,11 +1703,11 @@ s32 Unk_44f450(void* self) {
     }
     Unk_TinyPass* pass = effect->field_88.field_0;
     CManualProgramParameterTable* program = pass->field_88;
-    bool made = pass->field_c0;
     s32 vertexTextures = program->field_2c[0];
     s32 fragmentTextures = program->field_2c[1];
     s32 vertexSamplers = program->field_34[0];
     s32 fragmentSamplers = program->field_34[1];
+    bool made = pass->field_c0;
     if (vertexTextures != 0 && vertexSamplers != 0) {
         Unk_TinyTable* table;
         if (made) {
