@@ -417,17 +417,6 @@ public:
 static_assert(sizeof(Unk_23f4c70) == 0x70, "Unk_23f4c70");
 template Unk_23f4c70* Unk_New::Create<Unk_23f4c70>(Unk_239a418_Allocator*);
 
-// 0x7100f7c1a0
-class Unk_2408380 : public Unk_239a418 {
-public:
-    ~Unk_2408380() override;
-    virtual void vf6();
-
-    u64 field_60 = 0;
-};
-static_assert(sizeof(Unk_2408380) == 0x68, "Unk_2408380");
-template Unk_2408380* Unk_New::Create<Unk_2408380>(Unk_239a418_Allocator*);
-
 // 0x7100f7c700
 // Its vf_type is inline and its destructor implicit: with no key function, its
 // vtable comes out here, with vf_type (0x7100f7c8d0) and its thunks
