@@ -17,6 +17,21 @@ u32 Unk_23dc940::vf12() {
     return 1;
 }
 
+// 0x7100c628d0
+bool Unk_23dc940::vf13(void*,
+                       Unk_239a418_Ref<Unk_239a418>,
+                       Unk_239a418_Ref<Unk_239a418>,
+                       Unk_239a418_Ref<Unk_239a418>,
+                       u64 arg_5,
+                       u64 arg_6) {
+    field_2a8 = arg_5;
+    field_348 = arg_6;
+    field_1e1 = 1;
+    field_1e2 = 1;
+    field_374 = 0x18;
+    return true;
+}
+
 // 0x7100c63380
 void Unk_23dc940::vf24() {}
 

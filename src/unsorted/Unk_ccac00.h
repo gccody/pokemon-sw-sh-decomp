@@ -73,7 +73,7 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13(void*,
+    virtual bool vf13(void*,
                       Unk_239a418_Ref<Unk_239a418>,
                       Unk_239a418_Ref<Unk_239a418>,
                       Unk_239a418_Ref<Unk_239a418>,

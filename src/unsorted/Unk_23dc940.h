@@ -7,6 +7,11 @@
 
 #include "unsorted/Unk_23c1a68.h"
 
+// What the classes on it are made from (src/unsorted/Unk_23e14a8.h): the owner's
+// field_78 and a table of a serialized buffer (unsorted/Unk_Table.h).
+struct Unk_ccb8c0_Field78;
+struct Unk_Table;
+
 // A member of Unk_23dc940 (vtable 0x71023c1a48): a vector of references. Its
 // destructor is inline: its D2 (0x7100978e00) and D0 (0x7100978eb0) are
 // emitted with its vtable wherever Unk_23dc940's destructor is.
@@ -48,6 +53,10 @@ public:
         return &type;
     }
 
+    // 0x7100c622f0 (not decompiled): reads the table too.
+    Unk_23dc940(Unk_239a418_Allocator* allocator,
+                Unk_ccb8c0_Field78& field_78,
+                const Unk_Table* table);
     // Inline: its D2 (0x7100978cf0) is emitted in the TU of a class on it, its
     // D0 with its vtable. Written, not implicit: an implicit destructor is
     // `inline` to clang's inliner (a higher threshold), which then inlines the
@@ -62,7 +71,7 @@ public:
     virtual u32 vf10();
     virtual u8 vf11() { return field_1e0; }
     virtual u32 vf12();
-    virtual void vf13(void*,
+    virtual bool vf13(void*,
                       Unk_239a418_Ref<Unk_239a418>,
                       Unk_239a418_Ref<Unk_239a418>,
                       Unk_239a418_Ref<Unk_239a418>,
