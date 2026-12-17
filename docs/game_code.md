@@ -2509,6 +2509,16 @@ to its TU, so each class is declared `visibility("hidden")`. The fields are
 the ones slot 3 copies, with their widths; one after a gap is aligned to land
 where it is (a 16-byte aligned capture at +0x10). All 247 classes match (494
 functions, `src/unsorted/clone`). vtables.py skips what clonegen writes.
+
+A lambda that captures nothing still makes a 16-byte `__func` (the empty
+lambda and allocator after the vptr), but its slot 2 doesn't keep `this`
+(`frame ; mov w0, #0x10 ; bl operator new ; adrp/add ; str ; ret`) and
+neither slot copies a field, so clonegen missed it until 2026-12-17: its
+class now gets an empty member (`Unk_NoCapture field_8`, as the
+hand-written `Unk_23dc748` of `src/unsorted/Unk_c60270.cpp` has), 16 more
+classes (32 functions). clonegen leaves alone a class whose copies a
+hand-written file defines (`hand_written`: a `Unk_<n>::vf2() {` or
+`vf3(...) {` definition outside the generators' directories).
 ### 45 pairs of classes of one template (`tools/registrygen.py`, 2026-11-19)
 
 Eight shape groups of exactly 45 members each (72,360 bytes, all in game
@@ -3613,6 +3623,45 @@ out-of-line destructor (13), and 2 classes another file has. The derived
 steps' `vf2` (a request each, 92 to 1,556 bytes) are hand work: with the
 classes declared here, a unit only writes the request (declare the step's
 classes as the generated file does, define `vf2`).
+
+### Tail-call wrappers (`tools/tailgen.py`, 2026-12-17)
+
+A function that only sets up arguments and ends in `b T` is a wrapper
+`void Unk_<addr>(...) { T(...); }` once T has a name: the name spells T's
+parameters, so T can be declared exactly (`void T(<parameters>);`, with a
+`struct` for each placeholder type), and each parameter takes the register
+AAPCS64 gives it. `tools/tailgen.py` evaluates the set-up symbolically
+(register moves, constants, `add`/`sub` of an immediate, loads through the
+arguments, string literals) and writes the call (its docstring has the
+details). Loads become locals in the order the original makes them: a
+callable's call operation reads its by-reference arguments before its own
+fields (`ldr w1, [x1] ; ldr x0, [x0]`), and written as one call clang
+reads them the other way round.
+
+It refuses a set-up that writes a register T's name has no parameter for:
+placeholder names made from a function's own code leave out the parameters
+it doesn't use, so `Unk_694510()` can be called with `x0` set (or `s0`, for
+`Unk_64fe20`'s float), and redeclaring T with the parameter would change
+its name. Also refused: loads from data and data addresses other than
+strings (they need the data's name), `mov wN, wN` (a 32-bit value passed to
+a parameter T's name spells as 32-bit but that is 64-bit), and parameters
+with templates, function pointers or namespaces.
+
+Of the 3,731 unnamed U functions of up to 40 bytes ending in `b T`
+(2026-12-17), 1,335 go to a named T, and 260 of those set up the call with
+moves, constants, adds and loads only and go to a free function. 121 of
+them, in Game Freak's code (game/, gflib3, gflnet3, startup), passed the
+evaluation on the first trial; three were hand-written already (tailgen now
+takes only unnamed U functions and the ones its own files define), and 112
+of the other 118 match in both games (`src/unsorted/tails`, 61 files, one
+per static-initialiser segment). In three of the 6 that don't, the original
+loads a value into `x8`, loads another argument, then moves the first one
+to its register: the trial ordered the locals by the last write to each
+register, and tailgen now orders them by the instruction that makes the
+value (they're named now, so a retrial needs them back in a file of
+tailgen's). In the other three clang picks another register (`x8` for
+`x9`), orders two loads the other way round, or (`Unk_6bfa10`, five loads
+through three registers) both.
 
 ## What's left of the small functions
 
