@@ -98,7 +98,7 @@ common::Unk_165bb20_result LeaveSessionJob::SendMonitoringData() {
     Unk_16a7cc0_set(reinterpret_cast<Unk_16a7cc0*>(Unk_27fb2d8), false);
     Unk_16a7c70_set(reinterpret_cast<Unk_16a7c70*>(Unk_27fb2d8), true);
     SetStep(&LeaveSessionJob::CompleteProcess, "LeaveSessionJob::CompleteProcess");
-    return {4, 0, 50};
+    return {4, 50};
 }
 
 // 0x7101726760

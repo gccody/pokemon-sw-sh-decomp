@@ -17,13 +17,20 @@ public:
     ~Unk_245dcb8() override;
 };
 
-class Unk_245f278 {
+// RTTI N2nn3pia7session16CreateSessionJobE (vtable 0x710245f288).
+namespace nn {
+namespace pia {
+namespace session {
+class CreateSessionJob {
 public:
-    Unk_245f278();
-    virtual ~Unk_245f278();
+    CreateSessionJob();
+    virtual ~CreateSessionJob();
 };
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
-class Unk_245dec8 : public Unk_245f278 {
+class Unk_245dec8 : public nn::pia::session::CreateSessionJob {
 public:
     Unk_245dec8();
     ~Unk_245dec8() override;
@@ -40,13 +47,20 @@ PKMN_OFFSET_ASSERT(Unk_245dec8, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_245dec8, field_c8, 0xc8);
 PKMN_OFFSET_ASSERT(Unk_245dec8, field_d0, 0xd0);
 
-class Unk_245f368 {
+// RTTI N2nn3pia7session17DestroySessionJobE (vtable 0x710245f378).
+namespace nn {
+namespace pia {
+namespace session {
+class DestroySessionJob {
 public:
-    Unk_245f368();
-    virtual ~Unk_245f368();
+    DestroySessionJob();
+    virtual ~DestroySessionJob();
 };
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
-class Unk_245df48 : public Unk_245f368 {
+class Unk_245df48 : public nn::pia::session::DestroySessionJob {
 public:
     Unk_245df48();
     ~Unk_245df48() override;

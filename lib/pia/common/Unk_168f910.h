@@ -15,8 +15,9 @@
 //   session::UpdateSessionSettingJob.
 //
 // The base classes keep the placeholder names their constructors have (after
-// their vtables, Unk_<vtable start>), except session::BrowseMatchmakeJob,
-// whose members are in lib/pia/common/Unk_1722610.cpp, and
+// their vtables, Unk_<vtable start>), except session::DestroySessionJob
+// (lib/pia/common/Unk_1723400.cpp), session::BrowseMatchmakeJob, whose
+// members are in lib/pia/common/Unk_1722610.cpp, and
 // mesh::LeaveWithHostMigrationJob (lib/pia/common/Unk_16a3b70.cpp). The steps'
 // names are the strings stored with them ("Class::Function"); other names are
 // placeholders (lib/pia/README.md).
@@ -156,7 +157,6 @@ namespace common {
 // once, 1 ends the job, 5 waits.
 struct Unk_165bb20_result {
     u8 m_Kind;
-    u8 field_1;
     u16 field_2;
 };
 PKMN_SIZE_ASSERT(Unk_165bb20_result, 0x4);
@@ -204,29 +204,46 @@ PKMN_SIZE_ASSERT(StepSequenceJob, 0x58);
 }  // namespace pia
 }  // namespace nn
 
-// session::DestroySessionJob (RTTI N2nn3pia7session17DestroySessionJobE).
-class Unk_245f368 : public nn::pia::common::StepSequenceJob {
+// session::DestroySessionJob (RTTI N2nn3pia7session17DestroySessionJobE), as
+// lib/pia/common/Unk_168ef00.h declares it (its members are in
+// lib/pia/common/Unk_1723400.cpp).
+namespace nn {
+namespace pia {
+namespace session {
+
+class DestroySessionJob : public common::StepSequenceJob {
 public:
-    Unk_245f368();
-    ~Unk_245f368() override;
+    DestroySessionJob();
+    ~DestroySessionJob() override;
 
     void vf5() override;
-    virtual void vf6();
-    virtual nn::pia::Unk_165e060 vf7() = 0;
-    virtual void vf8() = 0;
-    virtual void vf9() = 0;
+    virtual void vf6();  // cancels
+    virtual Unk_165e060 vf7() = 0;
+    virtual void vf8() = 0;  // picks the step after DestroyMesh's
+    virtual void vf9() = 0;  // picks the step after MeshCleanup
 
-    nn::pia::common::Unk_165bb20_result SendMonitoringData();
-    nn::pia::common::Unk_165bb20_result MeshCleanup();
+    Unk_165e060 Unk_1723490(Unk_1655080* context);  // starts it
+    common::Unk_165bb20_result WaitForcedTerminatingOfJointSessionJob();
+    common::Unk_165bb20_result SendMonitoringData();
+    common::Unk_165bb20_result DestroyMesh();
+    common::Unk_165bb20_result WaitDestroyMesh();
+    common::Unk_165bb20_result MeshCleanup();
+    common::Unk_165bb20_result CompleteProcess();
 
     Unk_1655080* m_Context;
     Unk_1655080 field_60;
-    void* field_90;
+    u64 field_90;   // when it started (a tick)
+    bool field_98;  // DestroyMesh leaves the mesh as it is
 };
-PKMN_OFFSET_ASSERT(Unk_245f368, m_Context, 0x58);
-PKMN_OFFSET_ASSERT(Unk_245f368, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_245f368, field_90, 0x90);
-PKMN_SIZE_ASSERT(Unk_245f368, 0x98);
+PKMN_OFFSET_ASSERT(DestroySessionJob, m_Context, 0x58);
+PKMN_OFFSET_ASSERT(DestroySessionJob, field_60, 0x60);
+PKMN_OFFSET_ASSERT(DestroySessionJob, field_90, 0x90);
+PKMN_OFFSET_ASSERT(DestroySessionJob, field_98, 0x98);
+PKMN_SIZE_ASSERT(DestroySessionJob, 0xa0);
+
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
 // session::BrowseMatchmakeJob (RTTI N2nn3pia7session18BrowseMatchmakeJobE).
 namespace nn {
@@ -400,7 +417,7 @@ namespace nn {
 namespace pia {
 namespace local {
 
-class LocalMatchDestroySessionJob : public Unk_245f368 {
+class LocalMatchDestroySessionJob : public session::DestroySessionJob {
 public:
     void vf5() override;
     void vf6() override;
@@ -410,8 +427,6 @@ public:
 
     common::Unk_165bb20_result DestroyLocalNetwork();
     common::Unk_165bb20_result WaitDestroyLocalNetwork();
-
-    u8 _98[0xa0 - 0x98];
 };
 PKMN_SIZE_ASSERT(LocalMatchDestroySessionJob, 0xa0);
 

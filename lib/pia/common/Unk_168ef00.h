@@ -11,9 +11,10 @@
 //
 // The base classes keep the placeholder names their constructors have (after
 // their vtables, Unk_<vtable start>), as in lib/pia/common/Unk_168f910.h,
-// except session::LeaveSessionJob (lib/pia/common/Unk_1726390.cpp). The
-// steps' names are the strings stored with them ("Class::Function"); other
-// names are placeholders (lib/pia/README.md).
+// except session::LeaveSessionJob (lib/pia/common/Unk_1726390.cpp),
+// session::DestroySessionJob (Unk_1723400.cpp) and session::CreateSessionJob
+// (Unk_1722980.cpp). The steps' names are the strings stored with them
+// ("Class::Function"); other names are placeholders (lib/pia/README.md).
 #include "pia/common/Unk_16998e0.h"
 
 // One of the networks the object behind Unk_27fc0a8 runs (placeholder; the
@@ -76,6 +77,7 @@ namespace common {
 // The peers' list (lib/pia/common/Unk_1734ed0.h has its other members).
 class Unk_1734ed0 {
 public:
+    void Unk_1735690();
     s32 Unk_1735b90(u32 value) const;
 };
 
@@ -100,7 +102,7 @@ public:
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual nn::pia::Unk_165e060 vf4(Unk_27fc0a8_network* network);  // a create's mesh starts up
     virtual void vf5();  // the session is being left
 };
 
@@ -136,7 +138,7 @@ struct Unk_27fc0a8_type {
     u32 field_d4;  // the host migration's state
     u8 _d8[0x15d - 0xd8];
     bool field_15d;
-    u8 _15e[0x162 - 0x15e];
+    u16 field_15e[2];  // per network
     u8 field_162;
     Unk_27fc0a8_network* field_168[3];
     u32 field_180[3];
@@ -147,6 +149,7 @@ PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_d4, 0xd4);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_15d, 0x15d);
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_15e, 0x15e);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_162, 0x162);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_168, 0x168);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_180, 0x180);
@@ -161,6 +164,9 @@ void Unk_172e150(Unk_27fc0a8_type* self, u16 value);  // sets a 16-bit value of 
 bool Unk_172c120(Unk_27fc0a8_type* self);
 bool Unk_172c070(Unk_27fc0a8_type* self);
 void Unk_172a9f0(Unk_27fc0a8_type* self, u32 value);
+void Unk_172de30(Unk_27fc0a8_type* self);
+void Unk_172c670(Unk_27fc0a8_type* self, u32 state, u32 value, nn::pia::Unk_165e060 result);
+bool Unk_172cd70(Unk_27fc0a8_type* self);
 // Leaf getters of it (lib/nx_middleware/leaf/Unk_1721740.cpp), with types of
 // their own; callers use the low 16 bits.
 struct Unk_172be60;
@@ -195,6 +201,12 @@ void Unk_16a7cc0_set(Unk_16a7cc0* self, bool value);
 void Unk_16a7c70_set(Unk_16a7c70* self, bool value);
 nn::pia::Unk_165e060 Unk_16a6a80(Unk_16a8390* self, Unk_1655080* context);  // leaves, migrating the host
 nn::pia::Unk_165e060 Unk_16a7510(Unk_16a8390* self, Unk_1655080* context);  // leaves
+nn::pia::Unk_165e060 Unk_16a6490(Unk_16a8390* self, Unk_1655080* context);  // destroys it
+nn::pia::Unk_165e060 Unk_16a6200(Unk_16a8390* self, Unk_1655080* context);  // creates it
+struct Unk_16c16d0_arg0;
+Unk_16c16d0_arg0* Unk_16a8390_get(const Unk_16a8390* self);
+struct Unk_16c1b60;
+void Unk_16c1b60_set(Unk_16c1b60* self, u32 value);
 
 // The global Unk_27fac38 (lib/pia/common/Unk_174be20.h): how long the last
 // leave took, in milliseconds.
@@ -311,34 +323,84 @@ PKMN_OFFSET_ASSERT(LeaveSessionJob, field_98, 0x98);
 PKMN_OFFSET_ASSERT(LeaveSessionJob, field_a0, 0xa0);
 PKMN_SIZE_ASSERT(LeaveSessionJob, 0xa8);
 
+// RTTI N2nn3pia7session17DestroySessionJobE, vtable 0x710245f378 (members in
+// lib/pia/common/Unk_1723400.cpp; lib/pia/common/Unk_168f910.h declares it
+// too, for local::LocalMatchDestroySessionJob). Abstract: its slots 7 to 9 are
+// pure.
+// claims nn::pia::session::DestroySessionJob
+class DestroySessionJob : public common::StepSequenceJob {
+public:
+    DestroySessionJob();
+    ~DestroySessionJob() override;
+
+    void vf5() override;
+    virtual void vf6();  // cancels
+    virtual Unk_165e060 vf7() = 0;
+    virtual void vf8() = 0;  // picks the step after DestroyMesh's
+    virtual void vf9() = 0;  // picks the step after MeshCleanup
+
+    Unk_165e060 Unk_1723490(Unk_1655080* context);  // starts it
+    common::Unk_165bb20_result WaitForcedTerminatingOfJointSessionJob();
+    common::Unk_165bb20_result SendMonitoringData();
+    common::Unk_165bb20_result DestroyMesh();
+    common::Unk_165bb20_result WaitDestroyMesh();
+    common::Unk_165bb20_result MeshCleanup();
+    common::Unk_165bb20_result CompleteProcess();
+
+    Unk_1655080* m_Context;
+    Unk_1655080 field_60;
+    u64 field_90;   // when it started (a tick)
+    bool field_98;  // DestroyMesh leaves the mesh as it is
+};
+PKMN_OFFSET_ASSERT(DestroySessionJob, m_Context, 0x58);
+PKMN_OFFSET_ASSERT(DestroySessionJob, field_60, 0x60);
+PKMN_OFFSET_ASSERT(DestroySessionJob, field_90, 0x90);
+PKMN_OFFSET_ASSERT(DestroySessionJob, field_98, 0x98);
+PKMN_SIZE_ASSERT(DestroySessionJob, 0xa0);
+
 }  // namespace session
 }  // namespace pia
 }  // namespace nn
 
-// session::CreateSessionJob (RTTI N2nn3pia7session16CreateSessionJobE, vtable 0x710245f288).
-class Unk_245f278 : public nn::pia::common::StepSequenceJob {
+namespace nn {
+namespace pia {
+namespace session {
+
+// RTTI N2nn3pia7session16CreateSessionJobE, vtable 0x710245f288 (members in
+// lib/pia/common/Unk_1722980.cpp). Abstract: its slots 7 to 9 are pure.
+// claims nn::pia::session::CreateSessionJob
+class CreateSessionJob : public common::StepSequenceJob {
 public:
-    Unk_245f278();
-    ~Unk_245f278() override;
+    CreateSessionJob();
+    ~CreateSessionJob() override;
 
     void vf5() override;
-    virtual void vf6();
-    virtual nn::pia::Unk_165e060 vf7(const Unk_1723380* setting) = 0;
-    virtual void vf8() = 0;
-    virtual nn::pia::common::Unk_165bb20_result vf9(const nn::pia::Unk_165e060& result) = 0;
+    virtual void vf6();  // cancels
+    virtual Unk_165e060 vf7(const Unk_1723380* setting) = 0;
+    virtual void vf8() = 0;                                         // the mesh is created
+    virtual common::Unk_165bb20_result vf9(Unk_165e060 result) = 0;  // it failed
 
-    nn::pia::common::Unk_165bb20_result MeshStartup();
-    nn::pia::common::Unk_165bb20_result CompleteProcess();
-    void Unk_17231d0(u32 value);
+    Unk_165e060 Unk_1722a30(Unk_1655080* context, const Unk_1723380* setting);  // starts it
+    common::Unk_165bb20_result MeshStartup();
+    common::Unk_165bb20_result CompleteFailure();
+    common::Unk_165bb20_result CreateMesh();
+    common::Unk_165bb20_result WaitCreateMesh();
+    common::Unk_165bb20_result CompleteProcess();
+    void Unk_17231d0(u32 state);  // sets the session's host migration state
+    void Unk_17231f0(u32 state, u32 value, const Unk_165e060& result);
 
     Unk_1655080* m_Context;
     Unk_1655080 field_60;
-    nn::pia::Unk_165e060 field_90;
+    Unk_165e060 field_90;  // why it failed
 };
-PKMN_OFFSET_ASSERT(Unk_245f278, m_Context, 0x58);
-PKMN_OFFSET_ASSERT(Unk_245f278, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_245f278, field_90, 0x90);
-PKMN_SIZE_ASSERT(Unk_245f278, 0xa0);
+PKMN_OFFSET_ASSERT(CreateSessionJob, m_Context, 0x58);
+PKMN_OFFSET_ASSERT(CreateSessionJob, field_60, 0x60);
+PKMN_OFFSET_ASSERT(CreateSessionJob, field_90, 0x90);
+PKMN_SIZE_ASSERT(CreateSessionJob, 0xa0);
+
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
 namespace nn {
 namespace pia {
@@ -375,7 +437,7 @@ public:
 PKMN_OFFSET_ASSERT(LocalMatchLeaveSessionJob, m_Owner, 0xa8);
 PKMN_SIZE_ASSERT(LocalMatchLeaveSessionJob, 0xb0);
 
-class LocalMatchCreateSessionJob : public Unk_245f278 {
+class LocalMatchCreateSessionJob : public session::CreateSessionJob {
 public:
     explicit LocalMatchCreateSessionJob(Unk_168f1e0_arg1* owner);
     ~LocalMatchCreateSessionJob() override;
@@ -383,7 +445,7 @@ public:
     void vf6() override;
     Unk_165e060 vf7(const Unk_1723380* setting) override;
     void vf8() override;
-    common::Unk_165bb20_result vf9(const Unk_165e060& result) override;
+    common::Unk_165bb20_result vf9(Unk_165e060 result) override;
 
     common::Unk_165bb20_result CreateLocalNetwork();
     common::Unk_165bb20_result WaitCreateLocalNetwork();
