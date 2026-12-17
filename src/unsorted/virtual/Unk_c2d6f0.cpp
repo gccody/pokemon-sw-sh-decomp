@@ -153,25 +153,3 @@ void Unk_23daae0::vf4() {}
 void Unk_23daae0::vf5() {
     ::operator delete(this);
 }
-
-class Unk_23dab28 {
-public:
-    virtual ~Unk_23dab28();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual u32 vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-};
-
-// 0x7100c38050
-u32 Unk_23dab28::vf7() {
-    return 1;
-}
-
-// 0x7100c37d70
-void Unk_23dab28::vf10() {}

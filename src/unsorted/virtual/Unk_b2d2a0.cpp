@@ -94,26 +94,3 @@ void Unk_23ceb40::vf5() {
 void Unk_23ceb40::vf6() {
     field_c = 4;
 }
-
-class Unk_23ceba0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual u32 vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-};
-
-// 0x7100b2dd00
-u32 Unk_23ceba0::vf7() {
-    return 1;
-}
-
-// 0x7100b2dd10
-void Unk_23ceba0::vf8() {}
