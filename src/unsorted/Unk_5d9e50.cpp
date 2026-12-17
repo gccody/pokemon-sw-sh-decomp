@@ -44,6 +44,36 @@ void Unk_96f3a0_call(Unk_96f3a0_Bound* bound) {
     (bound->object->*bound->function)();
 }
 
+class Unk_a73340_Object;
+struct Unk_a73340_Bound {
+    Unk_a73340_Object* object;
+    void (Unk_a73340_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_a73340_Bound, 0x18);
+
+// 0x7100a73340
+void Unk_a73340_call(Unk_a73340_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
+}
+
+class Unk_a92a30_Object;
+struct Unk_a92a30_Bound {
+    Unk_a92a30_Object* object;
+    void (Unk_a92a30_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_a92a30_Bound, 0x18);
+
+// 0x7100a92a30
+void Unk_a92a30_call(Unk_a92a30_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
+}
+
 class Unk_aabd40_Object;
 struct Unk_aabd40_Bound {
     Unk_aabd40_Object* object;
@@ -54,6 +84,35 @@ PKMN_SIZE_ASSERT(Unk_aabd40_Bound, 0x18);
 // 0x7100aabd40
 void Unk_aabd40_call(Unk_aabd40_Bound* bound, u64 arg1, u64 arg2) {
     (bound->object->*bound->function)(arg1, arg2);
+}
+
+class Unk_aabf40_Object;
+struct Unk_aabf40_Bound {
+    Unk_aabf40_Object* object;
+    void (Unk_aabf40_Object::*function)(u32, u32);
+};
+PKMN_SIZE_ASSERT(Unk_aabf40_Bound, 0x18);
+
+// 0x7100aabf40
+void Unk_aabf40_call(Unk_aabf40_Bound* bound, const u32* arg1, const u32* arg2) {
+    u32 value1 = *arg1;
+    u32 value2 = *arg2;
+    (bound->object->*bound->function)(value1, value2);
+}
+
+class Unk_ab4840_Object;
+struct Unk_ab4840_Bound {
+    Unk_ab4840_Object* object;
+    void (Unk_ab4840_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_ab4840_Bound, 0x18);
+
+// 0x7100ab4840
+void Unk_ab4840_call(Unk_ab4840_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
 }
 
 class Unk_bc76a0_Object;
@@ -78,6 +137,21 @@ PKMN_SIZE_ASSERT(Unk_be8380_Bound, 0x18);
 // 0x7100be8380
 void Unk_be8380_call(Unk_be8380_Bound* bound) {
     (bound->object->*bound->function)();
+}
+
+class Unk_c32af0_Object;
+struct Unk_c32af0_Bound {
+    Unk_c32af0_Object* object;
+    void (Unk_c32af0_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_c32af0_Bound, 0x18);
+
+// 0x7100c32af0
+void Unk_c32af0_call(Unk_c32af0_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
 }
 
 class Unk_cfa340_Object;
@@ -139,6 +213,21 @@ PKMN_SIZE_ASSERT(Unk_ee9b80_Bound, 0x18);
 // 0x7100ee9b80
 void Unk_ee9b80_call(Unk_ee9b80_Bound* bound) {
     (bound->object->*bound->function)();
+}
+
+class Unk_ef7770_Object;
+struct Unk_ef7770_Bound {
+    Unk_ef7770_Object* object;
+    void (Unk_ef7770_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_ef7770_Bound, 0x18);
+
+// 0x7100ef7770
+void Unk_ef7770_call(Unk_ef7770_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
 }
 
 class Unk_f4bbc0_Object;
@@ -481,6 +570,20 @@ void Unk_122a360_call(Unk_122a360_Bound* bound) {
     (bound->object->*bound->function)();
 }
 
+class Unk_122cbb0_Object;
+struct Unk_122cbb0_Bound {
+    Unk_122cbb0_Object* object;
+    void (Unk_122cbb0_Object::*function)(u64, f32);
+};
+PKMN_SIZE_ASSERT(Unk_122cbb0_Bound, 0x18);
+
+// 0x710122cbb0
+void Unk_122cbb0_call(Unk_122cbb0_Bound* bound, const u64* arg1, const f32* arg2) {
+    u64 value1 = *arg1;
+    f32 value2 = *arg2;
+    (bound->object->*bound->function)(value1, value2);
+}
+
 class Unk_124c4d0_Object;
 struct Unk_124c4d0_Bound {
     Unk_124c4d0_Object* object;
@@ -554,6 +657,36 @@ void Unk_1275dc0_call(Unk_1275dc0_Bound* bound) {
     (bound->object->*bound->function)();
 }
 
+class Unk_1320570_Object;
+struct Unk_1320570_Bound {
+    Unk_1320570_Object* object;
+    void (Unk_1320570_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_1320570_Bound, 0x18);
+
+// 0x7101320570
+void Unk_1320570_call(Unk_1320570_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
+}
+
+class Unk_141edf0_Object;
+struct Unk_141edf0_Bound {
+    Unk_141edf0_Object* object;
+    void (Unk_141edf0_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_141edf0_Bound, 0x18);
+
+// 0x710141edf0
+void Unk_141edf0_call(Unk_141edf0_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
+}
+
 class Unk_1433880_Object;
 struct Unk_1433880_Bound {
     void (Unk_1433880_Object::*function)();
@@ -564,6 +697,21 @@ PKMN_OFFSET_ASSERT(Unk_1433880_Bound, object, 0x10);
 // 0x7101433880
 void Unk_1433880_call(Unk_1433880_Bound* bound) {
     (bound->object->*bound->function)();
+}
+
+class Unk_143d010_Object;
+struct Unk_143d010_Bound {
+    Unk_143d010_Object* object;
+    void (Unk_143d010_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_143d010_Bound, 0x18);
+
+// 0x710143d010
+void Unk_143d010_call(Unk_143d010_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
 }
 
 class Unk_144eb90_Object;
@@ -601,6 +749,51 @@ PKMN_SIZE_ASSERT(Unk_145b740_Bound, 0x18);
 // 0x710145b740
 void Unk_145b740_call(Unk_145b740_Bound* bound, u64 arg1, u64 arg2) {
     (bound->object->*bound->function)(arg1, arg2);
+}
+
+class Unk_1476d40_Object;
+struct Unk_1476d40_Bound {
+    Unk_1476d40_Object* object;
+    void (Unk_1476d40_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_1476d40_Bound, 0x18);
+
+// 0x7101476d40
+void Unk_1476d40_call(Unk_1476d40_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
+}
+
+class Unk_149f730_Object;
+struct Unk_149f730_Bound {
+    Unk_149f730_Object* object;
+    void (Unk_149f730_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_149f730_Bound, 0x18);
+
+// 0x710149f730
+void Unk_149f730_call(Unk_149f730_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
+}
+
+class Unk_14a5870_Object;
+struct Unk_14a5870_Bound {
+    Unk_14a5870_Object* object;
+    void (Unk_14a5870_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_14a5870_Bound, 0x18);
+
+// 0x71014a5870
+void Unk_14a5870_call(Unk_14a5870_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
 }
 
 class Unk_14a5930_Object;
@@ -641,6 +834,20 @@ void Unk_14d13a0_call(Unk_14d13a0_Bound* bound, const u64* arg1) {
     (bound->object->*bound->function)(value1);
 }
 
+class Unk_14f3110_Object;
+struct Unk_14f3110_Bound {
+    Unk_14f3110_Object* object;
+    void (Unk_14f3110_Object::*function)(f32, f32);
+};
+PKMN_SIZE_ASSERT(Unk_14f3110_Bound, 0x18);
+
+// 0x71014f3110
+void Unk_14f3110_call(Unk_14f3110_Bound* bound, const f32* arg1, const f32* arg2) {
+    f32 value1 = *arg1;
+    f32 value2 = *arg2;
+    (bound->object->*bound->function)(value1, value2);
+}
+
 class Unk_14f3190_Object;
 struct Unk_14f3190_Bound {
     Unk_14f3190_Object* object;
@@ -651,6 +858,21 @@ PKMN_SIZE_ASSERT(Unk_14f3190_Bound, 0x18);
 // 0x71014f3190
 void Unk_14f3190_call(Unk_14f3190_Bound* bound) {
     (bound->object->*bound->function)();
+}
+
+class Unk_152fd50_Object;
+struct Unk_152fd50_Bound {
+    Unk_152fd50_Object* object;
+    void (Unk_152fd50_Object::*function)(u32, u64, u32);
+};
+PKMN_SIZE_ASSERT(Unk_152fd50_Bound, 0x18);
+
+// 0x710152fd50
+void Unk_152fd50_call(Unk_152fd50_Bound* bound, const u32* arg1, const u64* arg2, const u32* arg3) {
+    u32 value1 = *arg1;
+    u64 value2 = *arg2;
+    u32 value3 = *arg3;
+    (bound->object->*bound->function)(value1, value2, value3);
 }
 
 class Unk_152fdd0_Object;
