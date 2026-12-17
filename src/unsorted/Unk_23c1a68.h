@@ -1,8 +1,10 @@
 #pragma once
-// A class on gflib3's reference-counted object (vtable 0x71023c1a68), 0x188
+// A class on gflib3's reference-counted object (vtable 0x71023c1a68), 0x190
 // bytes. Unk_23dc940 (src/unsorted/Unk_23dc940.h) is on it, and the
 // destructors of a few other classes call its destructor too. Placeholder
 // names: rename once the classes are known.
+#include <arm_neon.h>
+
 #include <vector>
 
 #include "gflib3/Unk_239a418.h"
@@ -50,13 +52,13 @@ public:
 static_assert(sizeof(Unk_23c1a68_Event) == 0xc, "Unk_23c1a68_Event");
 
 // A vector of four floats (src/unsorted/Unk_d10200.cpp's Unk_1f07bd0 holds
-// (1, 1, 1, 0)), kept as its two doublewords: Unk_23c1a68's field_a0 and
-// field_b0. Some objects copy it whole (src/unsorted/Unk_d10200.cpp), others
-// by its halves, the second first (src/field/content/Unk_d04da0.cpp,
-// src/unsorted/Unk_d56dd0.cpp), with field_c0 set after.
+// (1, 1, 1, 0)), a NEON vector: 16-byte aligned, which makes Unk_23c1a68 so
+// (its factory, src/gflib3/new/Unk_969e30.cpp, allocates 0x190 bytes aligned
+// to 16). Unk_23c1a68's field_a0 and field_b0, copied whole: as two
+// doublewords, the second first where the two objects may overlap
+// (src/field/content/Unk_d04da0.cpp, src/unsorted/Unk_d56dd0.cpp).
 struct Unk_23c1a68_Vec {
-    u64 field_0;
-    u64 field_8;
+    float32x4_t field_0;
 };
 static_assert(sizeof(Unk_23c1a68_Vec) == 0x10, "Unk_23c1a68_Vec");
 
@@ -114,7 +116,7 @@ public:
     Unk_239a418_Ref<Unk_239a418> field_178;
     u16 field_180;
 };
-static_assert(sizeof(Unk_23c1a68) == 0x188, "Unk_23c1a68");
+static_assert(sizeof(Unk_23c1a68) == 0x190, "Unk_23c1a68");
 static_assert(__builtin_offsetof(Unk_23c1a68, field_b0) == 0xb0, "Unk_23c1a68::field_b0");
 static_assert(__builtin_offsetof(Unk_23c1a68, field_e4) == 0xe4, "Unk_23c1a68::field_e4");
 static_assert(__builtin_offsetof(Unk_23c1a68, field_fc) == 0xfc, "Unk_23c1a68::field_fc");

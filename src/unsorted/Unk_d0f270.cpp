@@ -36,7 +36,9 @@ public:
 
     u8 _4b0[0x518 - 0x4b0];
 };
-static_assert(sizeof(Unk_23df130) == 0x518, "Unk_23df130");
+// 0x518 bytes, padded to 0x520 by the 16-byte alignment Unk_23c1a68's vectors
+// give it: the object's fields start in that padding, at 0x518.
+static_assert(sizeof(Unk_23df130) == 0x520, "Unk_23df130");
 
 // Unk_23dcdd0's function on the elements of its field_448 whose first word is
 // the name given (0x7100c6cf50, not decompiled; as src/unsorted/Unk_d10200.cpp

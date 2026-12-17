@@ -193,8 +193,7 @@ bool Unk_d04e30(Unk_d04da0_Object* self,
 }
 
 // 0x7100d04f50: the base's slot 19; then, while field_450's object is alive
-// and says so (its slot 14), its field_b0 is taken (by halves, the second
-// first) and field_c0 set.
+// and says so (its slot 14), its field_b0 is taken and field_c0 set.
 void Unk_d04da0_Object::vf19() {
     Unk_23dd0b8::vf19();
     if (!Unk_IsAlive())
@@ -205,8 +204,7 @@ void Unk_d04da0_Object::vf19() {
             Unk_DynamicCast<Unk_23e4758>(reinterpret_cast<Unk_239a498*>(field_450.m_ptr->field_60));
     if (!object->vf14())
         return;
-    field_b0.field_8 = object->field_b0.field_8;
-    field_b0.field_0 = object->field_b0.field_0;
+    field_b0 = object->field_b0;
     field_c0 = 1;
 }
 
