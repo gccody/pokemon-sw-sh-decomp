@@ -30,6 +30,17 @@ Unk_165e060 SocketStreamBase::Unk_165ffe0(void* value) {
     return Unk_165e060Value<0>();
 }
 
+// The base of what Pia writes into a buffer and reads back (RTTI
+// N2nn3pia6common13ISerializableE). Slots 2 to 4: write, read, size.
+class ISerializable {
+public:
+    virtual ~ISerializable() {}
+
+    virtual Unk_165e060 vf2(u8* buffer, u32* size, u32 bufferSize) const = 0;
+    virtual Unk_165e060 vf3(const u8* buffer, u32 bufferSize) = 0;
+    virtual u32 vf4() = 0;
+};
+
 namespace Packet {
 
 // Big-endian values in a buffer.
@@ -53,13 +64,15 @@ static inline u16 ReadU16(const u8* p) {
     return (p[0] << 8) | p[1];
 }
 
-// A packet's header: 0x20 bytes on the wire, big-endian.
-class Header {
+// A packet's header: 0x20 bytes on the wire, big-endian. Its destructor
+// is ISerializable's (its vtable's D2 is 0x71016609a0, as the other
+// serializables' are).
+class Header : public ISerializable {
 public:
-    virtual ~Header() {}
-    virtual Unk_165e060 vf2(u8* buffer, u32* size, u32 capacity);
-    virtual Unk_165e060 vf3(const u8* buffer, u32 size);
-    virtual u32 vf4();
+    ~Header() override {}
+    Unk_165e060 vf2(u8* buffer, u32* size, u32 capacity) const override;
+    Unk_165e060 vf3(const u8* buffer, u32 size) override;
+    u32 vf4() override;
 
     u32 field_8;
     u8 field_c;
@@ -76,7 +89,7 @@ PKMN_OFFSET_ASSERT(Header, field_18, 0x18);
 PKMN_SIZE_ASSERT(Header, 0x28);
 
 // 0x7101660070
-Unk_165e060 Header::vf2(u8* buffer, u32* size, u32 capacity) {
+Unk_165e060 Header::vf2(u8* buffer, u32* size, u32 capacity) const {
     if (buffer == nullptr || size == nullptr) {
         return Unk_165e060Value<0x10c07>();
     }

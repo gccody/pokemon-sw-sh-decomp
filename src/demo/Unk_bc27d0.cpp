@@ -659,6 +659,17 @@ PKMN_OFFSET_ASSERT(Unk_23d7778, field_5d8, 0x5d8);
 PKMN_OFFSET_ASSERT(Unk_23d7778, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_23d7778, field_5e8, 0x5e8);
 
+// Created by 0x7100bd0770. No virtual function of its own (its vtable,
+// 0x71023d4c48, is Unk_23d4470's but for the D0 and the destructor thunks),
+// so its vtable, its D0 (0x7100bd09e0) and the destructor thunks
+// (0x7100bd09f0, 0x7100bd0a00 at +0x48, 0x7100bd0a10, 0x7100bd0a20 at +0x50)
+// come with its constructor, here.
+class Unk_23d4c38 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+};
+static_assert(sizeof(Unk_23d4c38) == 0x350, "Unk_23d4c38");
+
 // Created by 0x7100bd0a30
 class Unk_23d6bb0 : public Unk_23d4470 {
 public:
@@ -1680,6 +1691,7 @@ template struct Unk_bc27d0_Creator<Unk_23d6af0>;  // 0x7100bcf850
 template struct Unk_bc27d0_Creator<Unk_23d94f0>;  // 0x7100bcf960
 template struct Unk_bc27d0_Creator<Unk_23d4b50>;  // 0x7100bcfb80
 template struct Unk_bc27d0_Creator<Unk_23d7778>;  // 0x7100bd05a0
+template struct Unk_bc27d0_Creator<Unk_23d4c38>;  // 0x7100bd0770
 template struct Unk_bc27d0_Creator<Unk_23d6bb0>;  // 0x7100bd0a30
 template struct Unk_bc27d0_Creator<Unk_23d8038>;  // 0x7100bd0bb0
 template struct Unk_bc27d0_Creator<Unk_23d4cf8>;  // 0x7100bd0d30

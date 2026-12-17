@@ -8,9 +8,6 @@
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_f0e420();
 
-// Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_f105b0(u64);
-
 class Unk_23f9c00 {
 public:
     virtual ~Unk_23f9c00();
@@ -248,28 +245,6 @@ public:
 // 0x7100f0e3f0
 void Unk_23fb258::vf0() {
     Unk_f0e420();
-}
-
-class Unk_23fb580 {
-public:
-    virtual ~Unk_23fb580();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    u8 _8[0x70];
-    u64 field_78;
-};
-PKMN_OFFSET_ASSERT(Unk_23fb580, field_78, 0x78);
-
-// 0x7100f139b0
-void Unk_23fb580::vf8() {
-    Unk_f105b0(field_78);
 }
 
 class Unk_23fb7f0 {

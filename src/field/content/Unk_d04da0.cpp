@@ -48,15 +48,32 @@ public:
     // 0x7100c70a70 (not decompiled): its own slot.
     virtual void vf47();
 
-    u8 _390[0x410 - 0x390];
+    // Read from the table by the constructor: a word, vectors (x, y and z
+    // in q registers) and two floats.
+    u32 field_390;
+    float32x4_t field_3a0;
+    float32x4_t field_3b0;
+    float32x4_t field_3c0;
+    f32 field_3d0;
+    float32x4_t field_3e0;
+    f32 field_3f0;
+    // Its own +0x50 destructor thunks (0x450 less 0x50) land their adjusted
+    // `this` on this vector and address the members from it.
+    float32x4_t field_400;
     // Zeroed by the constructor (`str xzr, [x20, #0x410]`). Spelled out, not
-    // in the array: the +0x50 destructor thunks of the class below land their
+    // in an array: the +0x50 destructor thunks of the class below land their
     // adjusted `this` here and address the members from it.
     u64 field_410;
     std::vector<u64, Unk_23c1a68_Allocator<u64>> field_418;
     u64 field_448;
 };
 static_assert(sizeof(Unk_23dd0b8) == 0x450, "Unk_23dd0b8");
+PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_390, 0x390);
+PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_3a0, 0x3a0);
+PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_3d0, 0x3d0);
+PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_3e0, 0x3e0);
+PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_3f0, 0x3f0);
+PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_400, 0x400);
 PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_410, 0x410);
 PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_418, 0x418);
 PKMN_OFFSET_ASSERT(Unk_23dd0b8, field_448, 0x448);

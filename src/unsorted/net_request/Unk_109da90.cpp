@@ -18,6 +18,7 @@
 
 void Unk_15b9390(u64 p);
 void* Unk_15b9340(size_t size);
+void Unk_15b6e10(void* p);
 
 namespace nn {
 namespace nex {
@@ -176,6 +177,10 @@ struct Unk_6aae80_Arg {
 // 0x71023a2bb0): the list it carries is freed by its destructor.
 class Unk_23a2ba0 {
 public:
+    // Its D0s free through NEX's allocator (0x71015b6e10, RootObject's
+    // operator delete in lib/nex/include/nn/nex/RootObject.h).
+    static void operator delete(void* p) { Unk_15b6e10(p); }
+
     // The values are set in the body: they're stored after the list.
     Unk_23a2ba0() : field_8(0) {
         field_c = 0;

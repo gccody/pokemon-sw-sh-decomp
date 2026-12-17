@@ -115,6 +115,14 @@ void LogDeviceConsole::Output(const char* text) {
 // N2nn3nex14MutexPrimitiveE (its RTTI has no base)
 class MutexPrimitive {
 public:
+    // Its D0 (0x71015b9e90) frees through NEX's allocator, inline as
+    // CriticalSection's does.
+    static void operator delete(void* p) {
+        if (p != nullptr) {
+            Unk_Free(p);
+        }
+    }
+
     // 0x71015b9e70
     virtual ~MutexPrimitive() { nn::os::FinalizeMutex(&m_mutex); }
 
