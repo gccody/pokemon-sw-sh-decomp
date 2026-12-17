@@ -1,0 +1,168 @@
+// Scope: common
+//
+// Unk_d0f270_Object (vtable 0x71023e7d40, Unk_23e7d40 where its type getter
+// and slot 33 are generated), one of the objects the classes on Unk_23e14a8
+// make (src/unsorted/Unk_23e14a8.cpp, where it is declared by its size only),
+// on Unk_23df130 (vtable 0x71023df140), on Unk_23dcdd0: its constructor, which
+// sets its values and names three of its elements, its slot 69, which tests
+// the object its owner's handle holds while its field_570 is set, and its
+// destructor's D0 and thunks. Its slots 19, 34 and 35 (0x7100d0f3e0,
+// 0x7100d0fc00, 0x7100d0fd40) aren't decompiled yet. Placeholder names:
+// rename once the classes are known.
+#include <types.h>
+
+#include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_23dcdd0.h"
+#include "unsorted/Unk_Table.h"
+
+// What the objects are made from: the owner's field_78 and the table the
+// class was made with (src/unsorted/Unk_23e14a8.h).
+struct Unk_ccb8c0_Field78;
+struct Unk_ccb8c0_Arg : Unk_Table {};
+
+// The class the object is on (Unk_23df130 where its type getter is generated,
+// src/unsorted/types/Unk_c8e930.cpp), as the object uses it: its constructor
+// (0x7100c8e520, not decompiled) reads the table in field 4 of the object's,
+// and its destructor is implicit (its D2 is Unk_23dcdd0's).
+class Unk_23df130 : public Unk_23dcdd0 {
+public:
+    Unk_23df130(Unk_239a418_Allocator* allocator,
+                Unk_ccb8c0_Field78& field_78,
+                const Unk_Table* table);
+
+    u8 _4b0[0x518 - 0x4b0];
+};
+static_assert(sizeof(Unk_23df130) == 0x518, "Unk_23df130");
+
+// Unk_23dcdd0's function on the elements of its field_448 whose first word is
+// the name given (0x7100c6cf50, not decompiled; as src/unsorted/Unk_d10200.cpp
+// declares it).
+void Unk_c6cf50(Unk_23dcdd0* self, const u64& name, s32 index);
+
+// What field_350 points to, as vf69 uses it: a reference to a handle.
+struct Unk_d0fb20_Owner {
+    u8 _0[0x80];
+    Unk_239a418_Ref<Unk_239a418_Handle> field_80;
+};
+PKMN_OFFSET_ASSERT(Unk_d0fb20_Owner, field_80, 0x80);
+
+// The class on Unk_5cbe20 (src/gflib3/Unk_5cb760.cpp) the owner's handle
+// holds, as vf69 uses it: its type getter is called out of line
+// (0x71005cbcf0).
+class Unk_23991b0 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+
+    u8 _60[0x100];
+    u64 field_160;
+};
+PKMN_OFFSET_ASSERT(Unk_23991b0, field_160, 0x160);
+
+// vf69, its own slot (the base has 69), is its key function: its vtable, its
+// D0 (0x7100d0ff20) and its destructor thunks (0x7100d0ffb0/0x7100d0ffc0 for
+// +0x48, 0x7100d100b0/0x7100d100c0 for +0x50) are emitted here. Each
+// tail-calls Unk_23dcdd0's D2. 16-byte aligned, as the objects are.
+class alignas(16) Unk_d0f270_Object : public Unk_23df130 {
+public:
+    Unk_d0f270_Object(Unk_239a418_Allocator* allocator,
+                      Unk_ccb8c0_Field78& field_78,
+                      Unk_ccb8c0_Arg* arg);
+    // Inline: the class has nothing of its own to destroy.
+    ~Unk_d0f270_Object() override {}
+    virtual bool vf69();
+
+    u32 field_518;
+    u16 field_51c;
+    bool field_51e;
+    u32 field_520;
+    s16 field_524;
+    u64 field_528;
+    u16 field_530[3];
+    u64 field_538;
+    u64 field_540;
+    u32 field_548;
+    u16 field_54c;
+    s16 field_54e[6];
+    u16 field_55a[2];
+    u16 field_55e;
+    u8 field_560;
+    u8 field_561;
+    u16 field_562;
+    u64 field_568;
+    bool field_570;
+    u32 field_574;
+    u8 _578[8];
+    u64 field_580;
+    u64 field_588;
+    bool field_590;
+};
+static_assert(sizeof(Unk_d0f270_Object) == 0x5a0, "Unk_d0f270_Object");
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_518, 0x518);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_528, 0x528);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_538, 0x538);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_54e, 0x54e);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_55e, 0x55e);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_568, 0x568);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_574, 0x574);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_580, 0x580);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_590, 0x590);
+
+// 0x7100d0f270
+// NON_MATCHING: the two bytes at 0x560 (0xff and 0) are one halfword store in
+// the original (strh, right after the run of -1s); here they're two byte
+// stores, the second one late. As a halfword field, it merges with the
+// halfword at 0x55e instead (one word store). The rest, the order of the
+// stores included, is the same.
+Unk_d0f270_Object::Unk_d0f270_Object(Unk_239a418_Allocator* allocator,
+                                     Unk_ccb8c0_Field78& field_78,
+                                     Unk_ccb8c0_Arg* arg)
+    : Unk_23df130(allocator, field_78, arg->GetPointer<Unk_Table>(4)),
+      field_518(0),
+      field_51c(0),
+      field_51e(true),
+      field_520(0),
+      field_524(-1),
+      field_528(0),
+      field_530(),
+      field_538(0),
+      field_540(0),
+      field_548(0),
+      field_54c(0),
+      field_54e{-1, -1, -1, -1, -1, -1},
+      field_55a(),
+      field_55e(0),
+      field_560(0xff),
+      field_561(0),
+      field_562(0),
+      field_568(0),
+      field_570(false),
+      field_574(0),
+      field_580(0),
+      field_588(0),
+      field_590(false) {
+    Unk_c6cf50(this, 0x5f17fc11021c480f, -1);
+    Unk_c6cf50(this, 0x0538b73ebb59bd5b, -1);
+    Unk_c6cf50(this, 0x4097643d8e475f13, -1);
+    field_378 |= 0x10;
+}
+
+// 0x7100d0fb20: while field_570 is set, whether the object field_350's handle
+// holds (while it's alive) has its field_160, as Unk_ce3a10_Object's.
+bool Unk_d0f270_Object::vf69() {
+    Unk_d0fb20_Owner* owner = reinterpret_cast<Unk_d0fb20_Owner*>(field_350);
+    Unk_239a418_Ref<Unk_239a418_Handle> handle;
+    if (owner != nullptr)
+        handle = owner->field_80;
+    if (!field_570)
+        return false;
+    if (handle.m_ptr == nullptr || handle.m_ptr->field_54.load() == 0)
+        return false;
+    // Its type is walked up to Unk_23991b0's without an end test, and it is
+    // cast as a reference (no null test), as in src/unsorted/Unk_12536b0.cpp.
+    Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle.m_ptr->field_60);
+    const Unk_239a418_Type* type = object->vf_type();
+    const Unk_239a418_Type* kind = Unk_23991b0::Unk_GetType();
+    while (type != kind)
+        type = type->field_0;
+    return static_cast<Unk_23991b0&>(*object).field_160 != 0;
+}
