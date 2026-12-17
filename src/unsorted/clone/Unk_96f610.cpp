@@ -6,6 +6,10 @@
 
 #include <types.h>
 
+// A lambda that captures nothing (and the std::allocator beside it): the
+// object still takes 16 bytes, but its copies have nothing to copy.
+struct Unk_NoCapture {};
+
 // vtable 0x71023c1608: what it holds is copied whole. Its vtable is
 // reached directly (adrp/add), not through the GOT: the callable's class is
 // local to its TU (a lambda's), so the vtable isn't preemptible.
@@ -27,6 +31,29 @@ Unk_23c15f8* Unk_23c15f8::vf2() {
 // 0x710096f650
 void Unk_23c15f8::vf3(Unk_23c15f8* p) {
     new (p) Unk_23c15f8(*this);
+}
+
+// vtable 0x71023c1650: what it holds is copied whole. Its vtable is
+// reached directly (adrp/add), not through the GOT: the callable's class is
+// local to its TU (a lambda's), so the vtable isn't preemptible.
+class __attribute__((visibility("hidden"))) Unk_23c1640 {
+public:
+    virtual ~Unk_23c1640();
+    virtual Unk_23c1640* vf2();
+    virtual void vf3(Unk_23c1640* p);
+
+    Unk_NoCapture field_8;
+};
+static_assert(sizeof(Unk_23c1640) == 0x10, "Unk_23c1640");
+
+// 0x710096f7b0
+Unk_23c1640* Unk_23c1640::vf2() {
+    return new Unk_23c1640(*this);
+}
+
+// 0x710096f7e0
+void Unk_23c1640::vf3(Unk_23c1640* p) {
+    new (p) Unk_23c1640(*this);
 }
 
 // vtable 0x71023c1fc0: what it holds is copied whole. Its vtable is
@@ -51,6 +78,29 @@ Unk_23c1fb0* Unk_23c1fb0::vf2() {
 // 0x7100985e00
 void Unk_23c1fb0::vf3(Unk_23c1fb0* p) {
     new (p) Unk_23c1fb0(*this);
+}
+
+// vtable 0x71023c2008: what it holds is copied whole. Its vtable is
+// reached directly (adrp/add), not through the GOT: the callable's class is
+// local to its TU (a lambda's), so the vtable isn't preemptible.
+class __attribute__((visibility("hidden"))) Unk_23c1ff8 {
+public:
+    virtual ~Unk_23c1ff8();
+    virtual Unk_23c1ff8* vf2();
+    virtual void vf3(Unk_23c1ff8* p);
+
+    Unk_NoCapture field_8;
+};
+static_assert(sizeof(Unk_23c1ff8) == 0x10, "Unk_23c1ff8");
+
+// 0x7100986610
+Unk_23c1ff8* Unk_23c1ff8::vf2() {
+    return new Unk_23c1ff8(*this);
+}
+
+// 0x7100986640
+void Unk_23c1ff8::vf3(Unk_23c1ff8* p) {
+    new (p) Unk_23c1ff8(*this);
 }
 
 // vtable 0x71023c2050: what it holds is copied whole. Its vtable is
