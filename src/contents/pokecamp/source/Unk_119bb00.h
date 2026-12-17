@@ -13,16 +13,6 @@
 #include "gflib3/Unk_5db1b0.h"
 #include "unsorted/Unk_241b640.h"
 
-// What the entries' functions return: the key of the entry to go on to, or
-// the 16 bytes at 0x7101f2da68.
-struct Unk_1f2da68_Value {
-    u64 field_0;
-    u64 field_8;
-};
-PKMN_SIZE_ASSERT(Unk_1f2da68_Value, 0x10);
-
-extern const Unk_1f2da68_Value Unk_1f2da68;
-
 // claims Unk_241e028
 class Unk_241e028 : public Unk_241df40 {
 public:

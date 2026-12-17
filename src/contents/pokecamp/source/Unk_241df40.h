@@ -11,6 +11,27 @@
 
 #include "unsorted/Unk_241b640.h"
 
+// What the entries' functions return: the key of the entry to go on to, or
+// the 16 bytes at 0x7101f2da68.
+struct Unk_1f2da68_Value {
+    u64 field_0;
+    u64 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_1f2da68_Value, 0x10);
+
+extern const Unk_1f2da68_Value Unk_1f2da68;
+
+// The key of an entry of Unk_241b640::field_60: a hash and a word.
+struct Unk_11631c0_Key {
+    u64 field_0;
+    u64 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_11631c0_Key, 0x10);
+
+// Adds an entry to Unk_241b640::field_60, the callable moved into it
+// (0x71011631c0).
+void Unk_11631c0(Unk_241b640* self, const Unk_11631c0_Key& key, Unk_23d4470_Callable&& callable);
+
 class Unk_241d190 : public Unk_241b640 {
 public:
     explicit Unk_241d190(u8 arg) : Unk_241b640(arg) {}

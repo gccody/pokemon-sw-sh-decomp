@@ -18,17 +18,6 @@
 #include "contents/pokecamp/source/Unk_119bb00.h"
 #include "unsorted/Unk_d0c0.h"
 
-// The key of an entry of Unk_241b640::field_60: a hash and a word.
-struct Unk_11631c0_Key {
-    u64 field_0;
-    u64 field_8;
-};
-PKMN_SIZE_ASSERT(Unk_11631c0_Key, 0x10);
-
-// Adds an entry to Unk_241b640::field_60, the callable moved into it
-// (0x71011631c0).
-void Unk_11631c0(Unk_241b640* self, const Unk_11631c0_Key& key, Unk_23d4470_Callable&& callable);
-
 // Of the object of the +0x98 weak reference: whether a name is set on it
 // (0x7101163060), its position (0x71011635b0) and its rotation
 // (0x7101163690); and a position handed to it (0x7101163860).
