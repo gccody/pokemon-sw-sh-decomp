@@ -150,14 +150,25 @@ void Unk_23d2138::vf32() {
     Unk_b93690(this, 0);
 }
 
-class Unk_23d24b0 {
+// The base whose D2 the classes below share (virtual/Unk_967110.cpp): its
+// destructor is empty and inline here, so their D0s are `b operator delete`.
+class Unk_23c1fb0 {
 public:
-    virtual ~Unk_23d24b0();
+    virtual ~Unk_23c1fb0() {}
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+};
+
+class Unk_23d24b0 : public Unk_23c1fb0 {
+public:
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100b99210
@@ -168,14 +179,13 @@ void Unk_23d24b0::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23d24f8 {
+class Unk_23d24f8 : public Unk_23c1fb0 {
 public:
-    virtual ~Unk_23d24f8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100b995a0
@@ -186,14 +196,13 @@ void Unk_23d24f8::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23d2540 {
+class Unk_23d2540 : public Unk_23c1fb0 {
 public:
-    virtual ~Unk_23d2540();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100b99930
@@ -204,14 +213,13 @@ void Unk_23d2540::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23d2588 {
+class Unk_23d2588 : public Unk_23c1fb0 {
 public:
-    virtual ~Unk_23d2588();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100b99e00
@@ -222,14 +230,13 @@ void Unk_23d2588::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23d25d0 {
+class Unk_23d25d0 : public Unk_23c1fb0 {
 public:
-    virtual ~Unk_23d25d0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100b9a030
@@ -240,14 +247,13 @@ void Unk_23d25d0::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23d2618 {
+class Unk_23d2618 : public Unk_23c1fb0 {
 public:
-    virtual ~Unk_23d2618();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100b9a260
@@ -258,14 +264,13 @@ void Unk_23d2618::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23d2660 {
+class Unk_23d2660 : public Unk_23c1fb0 {
 public:
-    virtual ~Unk_23d2660();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100b9a340

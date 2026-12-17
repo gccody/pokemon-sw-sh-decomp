@@ -186,14 +186,25 @@ void Unk_23dd820::vf71() {}
 // 0x7100c83720
 void Unk_23dd820::vf72() {}
 
-class Unk_23ddae8 {
+// The base whose D2 the classes below share (virtual/Unk_b327a0.cpp): its
+// destructor is empty and inline here, so their D0s are `b operator delete`.
+class Unk_23cf718 {
 public:
-    virtual ~Unk_23ddae8();
+    virtual ~Unk_23cf718() {}
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+};
+
+class Unk_23ddae8 : public Unk_23cf718 {
+public:
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100c839b0
@@ -204,14 +215,25 @@ void Unk_23ddae8::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23ddb30 {
+// The base whose D2 the classes below share (virtual/Unk_967110.cpp): its
+// destructor is empty and inline here, so their D0s are `b operator delete`.
+class Unk_23c1fb0 {
 public:
-    virtual ~Unk_23ddb30();
+    virtual ~Unk_23c1fb0() {}
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+};
+
+class Unk_23ddb30 : public Unk_23c1fb0 {
+public:
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100c83df0

@@ -13,11 +13,11 @@ class Unk_23f5720 {
 public:
     virtual ~Unk_23f5720();
     virtual void vf2();
-    virtual void* vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual u64 vf3();
+    virtual u8* vf4();
+    virtual u8* vf5();
+    virtual u8* vf6();
+    virtual u8* vf7();
     virtual u32 vf8();
     virtual void vf9();
     virtual void vf10();
@@ -31,8 +31,8 @@ Unk_23f5720::~Unk_23f5720() {}
 void Unk_23f5720::vf2() {}
 
 // 0x7100ea3d50
-void* Unk_23f5720::vf3() {
-    return nullptr;
+u64 Unk_23f5720::vf3() {
+    return 0;
 }
 
 // 0x7100ea3da0
@@ -51,19 +51,18 @@ u32 Unk_23f5720::vf11() {
     return 0;
 }
 
-class Unk_23f5790 {
+class Unk_23f5790 : public Unk_23f5720 {
 public:
-    virtual ~Unk_23f5790();
-    virtual void vf2();
-    virtual u64 vf3();
-    virtual u8* vf4();
-    virtual u8* vf5();
-    virtual u8* vf6();
-    virtual u8* vf7();
-    virtual u32 vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual u32 vf11();
+    void vf2() override;
+    u64 vf3() override;
+    u8* vf4() override;
+    u8* vf5() override;
+    u8* vf6() override;
+    u8* vf7() override;
+    u32 vf8() override;
+    void vf9() override;
+    void vf10() override;
+    u32 vf11() override;
     u64 field_8;
     u8 _10[0x8];
     u8 field_18;
@@ -117,28 +116,19 @@ u32 Unk_23f5790::vf11() {
     return 1;
 }
 
-class Unk_23f5800 {
+// Its vf11 is Unk_23f5790's.
+class Unk_23f5800 : public Unk_23f5790 {
 public:
-    virtual ~Unk_23f5800();
-    virtual void vf2();
-    virtual u64 vf3();
-    virtual u8* vf4();
-    virtual u8* vf5();
-    virtual u8* vf6();
-    virtual u8* vf7();
-    virtual u32 vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    u64 field_8;
-    u8 _10[0x8];
-    u8 field_18;
-    u8 _19[0x7];
-    u8 field_20;
+    void vf2() override;
+    u64 vf3() override;
+    u8* vf4() override;
+    u8* vf5() override;
+    u8* vf6() override;
+    u8* vf7() override;
+    u32 vf8() override;
+    void vf9() override;
+    void vf10() override;
 };
-PKMN_OFFSET_ASSERT(Unk_23f5800, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_23f5800, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_23f5800, field_20, 0x20);
 
 // 0x7100ea41c0
 void Unk_23f5800::vf2() {
@@ -178,28 +168,19 @@ u32 Unk_23f5800::vf8() {
 // 0x7100ea42f0
 void Unk_23f5800::vf9() {}
 
-class Unk_23f5870 {
+// Its vf11 is Unk_23f5790's.
+class Unk_23f5870 : public Unk_23f5790 {
 public:
-    virtual ~Unk_23f5870();
-    virtual void vf2();
-    virtual u64 vf3();
-    virtual u8* vf4();
-    virtual u8* vf5();
-    virtual u8* vf6();
-    virtual u8* vf7();
-    virtual u32 vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    u64 field_8;
-    u8 _10[0x8];
-    u8 field_18;
-    u8 _19[0x7];
-    u8 field_20;
+    u64 vf3() override;
+    void vf2() override;
+    u8* vf4() override;
+    u8* vf5() override;
+    u8* vf6() override;
+    u8* vf7() override;
+    u32 vf8() override;
+    void vf9() override;
+    void vf10() override;
 };
-PKMN_OFFSET_ASSERT(Unk_23f5870, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_23f5870, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_23f5870, field_20, 0x20);
 
 // 0x7100ea43b0
 u64 Unk_23f5870::vf3() {
@@ -234,28 +215,19 @@ u32 Unk_23f5870::vf8() {
 // 0x7100ea4420
 void Unk_23f5870::vf9() {}
 
-class Unk_23f58e0 {
+// Its vf11 is Unk_23f5790's.
+class Unk_23f58e0 : public Unk_23f5790 {
 public:
-    virtual ~Unk_23f58e0();
-    virtual void vf2();
-    virtual u64 vf3();
-    virtual u8* vf4();
-    virtual u8* vf5();
-    virtual u8* vf6();
-    virtual u8* vf7();
-    virtual u32 vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    u64 field_8;
-    u8 _10[0x8];
-    u8 field_18;
-    u8 _19[0x7];
-    u8 field_20;
+    void vf2() override;
+    u64 vf3() override;
+    u8* vf4() override;
+    u8* vf5() override;
+    u8* vf6() override;
+    u8* vf7() override;
+    u32 vf8() override;
+    void vf9() override;
+    void vf10() override;
 };
-PKMN_OFFSET_ASSERT(Unk_23f58e0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_23f58e0, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_23f58e0, field_20, 0x20);
 
 // 0x7100ea4440
 void Unk_23f58e0::vf2() {
@@ -298,28 +270,19 @@ void Unk_23f58e0::vf9() {}
 // 0x7100ea4580
 void Unk_23f58e0::vf10() {}
 
-class Unk_23f5950 {
+// Its vf11 is Unk_23f5790's.
+class Unk_23f5950 : public Unk_23f5790 {
 public:
-    virtual ~Unk_23f5950();
-    virtual void vf2();
-    virtual u64 vf3();
-    virtual u8* vf4();
-    virtual u8* vf5();
-    virtual u8* vf6();
-    virtual u8* vf7();
-    virtual u32 vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    u64 field_8;
-    u8 _10[0x8];
-    u8 field_18;
-    u8 _19[0x7];
-    u8 field_20;
+    u64 vf3() override;
+    void vf2() override;
+    u8* vf4() override;
+    u8* vf5() override;
+    u8* vf6() override;
+    u8* vf7() override;
+    u32 vf8() override;
+    void vf9() override;
+    void vf10() override;
 };
-PKMN_OFFSET_ASSERT(Unk_23f5950, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_23f5950, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_23f5950, field_20, 0x20);
 
 // 0x7100ea4630
 u64 Unk_23f5950::vf3() {
