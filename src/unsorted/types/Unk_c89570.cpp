@@ -33,17 +33,6 @@ struct Unk_23dfde0 {
     const Unk_239a418_Type* vf6();
 };
 
-// vtable 0x71023e0288: a type getter in its slot 6, whose class
-// isn't known: declared without its bases or its vtable, which it doesn't use.
-struct Unk_23e0278 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf6();
-};
-
 // 0x7100c89570
 const Unk_239a418_Type* Unk_23de150::vf6() {
     return Unk_GetType();
@@ -51,10 +40,5 @@ const Unk_239a418_Type* Unk_23de150::vf6() {
 
 // 0x7100c92560
 const Unk_239a418_Type* Unk_23dfde0::vf6() {
-    return Unk_GetType();
-}
-
-// 0x7100c93480
-const Unk_239a418_Type* Unk_23e0278::vf6() {
     return Unk_GetType();
 }
