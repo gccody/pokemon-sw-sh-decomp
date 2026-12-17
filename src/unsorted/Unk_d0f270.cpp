@@ -5,13 +5,16 @@
 // make (src/unsorted/Unk_23e14a8.cpp, where it is declared by its size only),
 // on Unk_23df130 (vtable 0x71023df140), on Unk_23dcdd0: its constructor, which
 // sets its values and names three of its elements, its slot 69, which tests
-// the object its owner's handle holds while its field_570 is set, and its
-// destructor's D0 and thunks. Its slots 19, 34 and 35 (0x7100d0f3e0,
-// 0x7100d0fc00, 0x7100d0fd40) aren't decompiled yet. Placeholder names:
-// rename once the classes are known.
+// the object its owner's handle holds while its field_570 is set, a random
+// draw of its field_574, and its destructor's D0 and thunks. Its slots 19, 34
+// and 35 (0x7100d0f3e0, 0x7100d0fc00, 0x7100d0fd40) aren't decompiled yet.
+// Placeholder names: rename once the classes are known.
 #include <types.h>
 
+#include <algorithm>
+
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_13630d0.h"
 #include "unsorted/Unk_23dcdd0.h"
 #include "unsorted/Unk_Table.h"
 
@@ -58,6 +61,15 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23991b0, field_160, 0x160);
 
+// The global generator (as src/field/content/Unk_e36970.cpp declares it).
+struct Unk_d0fad0_Owner {
+    u8 _0[0x98];
+    Unk_ead0f0_Random* field_98;
+};
+PKMN_OFFSET_ASSERT(Unk_d0fad0_Owner, field_98, 0x98);
+
+extern Unk_d0fad0_Owner* Unk_24ba5a8;
+
 // vf69, its own slot (the base has 69), is its key function: its vtable, its
 // D0 (0x7100d0ff20) and its destructor thunks (0x7100d0ffb0/0x7100d0ffc0 for
 // +0x48, 0x7100d100b0/0x7100d100c0 for +0x50) are emitted here. Each
@@ -70,6 +82,9 @@ public:
     // Inline: the class has nothing of its own to destroy.
     ~Unk_d0f270_Object() override {}
     virtual bool vf69();
+
+    // Called from 0x7100d4aaf0.
+    void Unk_d0fad0();
 
     u32 field_518;
     u16 field_51c;
@@ -165,4 +180,9 @@ bool Unk_d0f270_Object::vf69() {
     while (type != kind)
         type = type->field_0;
     return static_cast<Unk_23991b0&>(*object).field_160 != 0;
+}
+
+// 0x7100d0fad0: field_574 drawn from 90 to 150.
+void Unk_d0f270_Object::Unk_d0fad0() {
+    field_574 = std::uniform_int_distribution<u32>(90, 150)(*Unk_24ba5a8->field_98);
 }

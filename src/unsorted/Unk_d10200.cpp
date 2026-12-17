@@ -8,8 +8,9 @@
 // its table and names four of the base's elements, its slots 12 (whether
 // gflib3's system takes its handle) and 19 (which, while field_580 is set,
 // trades vectors with the player's object), what makes its two vectors the
-// base's, and its destructor's D0 and thunks. Its own slots 8, 10 and 13
-// (0x7100d11460, 0x7100d103d0, 0x7100d10750) aren't decompiled yet.
+// base's, its slot 8 (which hands gflib3's system its handle), and its
+// destructor's D0 and thunks. Its own slots 10 and 13 (0x7100d103d0,
+// 0x7100d10750) aren't decompiled yet.
 // Placeholder names: rename once the classes are known.
 #include "unsorted/Unk_d56dd0.h"
 
@@ -29,8 +30,9 @@ void Unk_c6cf50(Unk_23dcdd0* self, const u64& name, s32 index);
 void Unk_c6d400(Unk_23dcdd0* self, const u64& name, bool flag);
 
 // gflib3's system and what vf12 asks it (as src/unsorted/Unk_c00060.cpp
-// declares them): Unk_b33510 (src/unsorted/unk_b2b110/Unk_b33500.cpp) is
-// given the object's handle, taken over as an object's reference.
+// declares them): Unk_b33510 and Unk_b33700
+// (src/unsorted/unk_b2b110/Unk_b33500.cpp) are given the object's handle,
+// taken over as an object's reference.
 struct Unk_b4c060;
 class Unk_b33500_Self : public Unk_239a418 {};
 
@@ -44,6 +46,7 @@ extern Unk_d10680_Global* Unk_24ba5a8;
 
 Unk_239a418_Ref<Unk_b33500_Self> Unk_b4c060_call(const Unk_b4c060* self);
 bool Unk_b33510(const Unk_b33500_Self* self, Unk_239a418_Ref<Unk_239a418> ref);
+void Unk_b33700(const Unk_b33500_Self* self, Unk_239a418_Ref<Unk_239a418> ref);
 
 // A handle's reference, kept as an object's: taken over, not added to (as
 // src/unsorted/Unk_c0caf0.h's Unk_23d8db0_TakeRef).
@@ -69,7 +72,7 @@ Unk_23ea168* Unk_c9f940(Unk_c9f940_Manager* manager, const Unk_c9f940_Tag& tag);
 
 extern Unk_c9f940_Manager* Unk_27d6158;
 
-// Its slot 12 is its key function: its vtable, its D0 (0x7100d11520) and its
+// Its slot 8 is its key function: its vtable, its D0 (0x7100d11520) and its
 // destructor thunks (0x7100d115f0/0x7100d11640 for +0x48,
 // 0x7100d11870/0x7100d118c0 for +0x50) are emitted here. Its D2 is the base's
 // (inlined into them).
@@ -81,6 +84,7 @@ public:
                       Unk_ccb8c0_Arg* arg);
     // Inline: the class has nothing of its own to destroy.
     ~Unk_d10200_Object() override {}
+    void vf8() override;
     bool vf12() override;
     void vf19() override;
 
@@ -128,6 +132,14 @@ Unk_d10200_Object::Unk_d10200_Object(Unk_239a418_Allocator* allocator,
     Unk_c6cf50(this, 0xd73352b88c8b98c4, -1);
     Unk_c6d400(this, 0xb9dd6bd97cfbeb28, true);
     Unk_c6d400(this, 0xd73352b88c8b98c4, true);
+}
+
+// 0x7100d11460: the base's, then the object's handle handed to gflib3's
+// system.
+void Unk_d10200_Object::vf8() {
+    Unk_ce3a10_Object::vf8();
+    Unk_239a418_Ref<Unk_b33500_Self> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
+    Unk_b33700(system.m_ptr, Unk_d10680_TakeRef(vf2()));
 }
 
 // 0x7100d10680: the base's, and when that took, whether gflib3's system takes
