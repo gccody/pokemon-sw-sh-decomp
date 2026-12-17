@@ -142,7 +142,8 @@ public:
 }  // namespace
 
 // 0x7100e71d80
-Unk_23f3728::Unk_23f3728(void* a1, u64 a2, u64 a3) : Unk_23f4660(a1, a2, a3), field_5f0(false) {}
+Unk_23f3728::Unk_23f3728(void* a1, const char* name, u64 a3)
+    : Unk_23f4660(a1, name, a3), field_5f0(false) {}
 
 // 0x7100e72600, 0x7100e72680 (D0), thunks 0x7100e72710/0x7100e72790 (+0x48)
 // and 0x7100e72830/0x7100e728b0 (+0x50)

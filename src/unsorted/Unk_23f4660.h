@@ -104,9 +104,11 @@ public:
     }
 
     // 0x7100e7f820, not decompiled: the first argument goes to field_60 (a
-    // manager's creators pass the manager). The factories in
-    // src/gflib3/families construct derived classes through it.
-    Unk_23f4660(void* a1, u64 a2, u64 a3);
+    // manager's creators pass the manager), the second is the object's name
+    // (a string made of it at +0x5c0, "anonymous" when it's null or empty).
+    // The factories in src/gflib3/families construct derived classes through
+    // it.
+    Unk_23f4660(void* a1, const char* name, u64 a3);
     ~Unk_23f4660() override;
     // 0x7100e7fe20, not decompiled: the creators set the new object's
     // parent with it.

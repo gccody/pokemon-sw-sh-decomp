@@ -46,7 +46,7 @@ public:
         return &type;
     }
 
-    Unk_23f3728(void* a1, u64 a2, u64 a3);
+    Unk_23f3728(void* a1, const char* name, u64 a3);
     ~Unk_23f3728() override;
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
