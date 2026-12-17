@@ -82,7 +82,8 @@ void Unk_f67840(Unk_23f4660* self, u64 arg1, const Unk_5cfaf0_Name& name, u64 ar
         Unk_8f19b0(&self->field_100, arg1, object, arg3, 10);
 }
 
-// 0x7100f67aa0 (its D0; its D2 folds into Unk_23ff270's, 0x7100f673c0)
+// 0x7100f67aa0 (its D0; its D2 folds into Unk_23ff270's, 0x7100f673c0), and its
+// thunks, 0x7100f67b20-0x7100f67c50
 Unk_23ff3d0::~Unk_23ff3d0() {}
 
 // 0x7100f67910
