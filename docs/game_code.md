@@ -3663,6 +3663,83 @@ tailgen's). In the other three clang picks another register (`x8` for
 `x9`), orders two loads the other way round, or (`Unk_6bfa10`, five loads
 through three registers) both.
 
+### Factories of classes constructed out of line (`tools/newgen.py`, 2026-12-17)
+
+`Unk_New::Create<T>` (`src/gflib3/Unk_New.h`) allocates a T from an
+allocator made the thread's current one, calls the allocator's slot 23 if
+the allocation failed, constructs T and records the allocation in it (+8 to
++0x20 of its Unk_236d378). In about 230 instances T's constructor isn't
+inlined, and the original has two of everything after the null test: the
+constructor's call with the allocation, then the record; and, after slot 23,
+`mov x0, xzr ; bl T::T()` and the record's stores to constant addresses
+(8, 0x10, 0x18, 0x20). Before this, the 14 such factories written by hand
+were `M`: with the constructor only declared nothing was split, and defined
+in the TU it was inlined.
+
+The split is LLVM 7's call site splitting, which runs early in the module
+pipeline, before the inliner. It splits a call when:
+
+- its callee is a function defined in the TU (`isDeclaration()` callees are
+  skipped, C1 aliases included);
+- one of its arguments was compared with a constant on the way to it (the
+  constant goes into the copy on that edge);
+- what comes before it in its block costs less than 5 (code size). That part
+  is copied into each predecessor along with the call.
+
+So the record is now a call of its own, `Unk_New::Unk_Record<T>(void*,
+allocator)`, defined in the header, taking the tested `void*`. That call is
+what gets split, and the constructor's call and the cast before it are
+copied along with it. GVN then folds the cast in the null copy to `xzr`. A
+`Record(T*)` keeps the cast after the test and passes the allocation's
+register (`mov x0, x21`). A record that also constructs gets split for the
+inline constructors too, and breaks familygen's 273 factories. With this
+version they still match. When T's constructor takes arguments by value,
+they are built right before its call, the cost reaches 5 and nothing is
+split, as in the original. `Create<Unk_2446808, Unk_239a418_Allocator*&>`
+(0x7100c3f270), `M` until now because clang split it and the original
+doesn't, matches for the same reason.
+
+`tools/newgen.py` finds the factories in the instructions (its docstring
+has the rules): GetTlsValue first, the size and alignment in `w1`/`w2`, two
+calls of one function (one after `mov x0, xzr`, no other argument register
+set), and after the call with the allocation only the record's stores. It
+names T after the vtable that T's constructor stores last at `this`
+(`Unk_<_ZTV address>`), declares T on Unk_236d378 with its size, and
+declares the constructor. When the record isn't at +8, it adds a polymorphic
+placeholder base first, sized to put the record where the original has it (6
+classes). It then instantiates `Create<T>` in `src/gflib3/new`, one file per
+static-initialiser segment. Each factory gets its
+`_ZN7Unk_New6Create...` name, and each unnamed constructor gets T's `C2Ev`
+(179 of them; check.py takes a C1 call for the C2's row).
+
+A factory can also pass one constant in `w1` in both calls (`mov w1, wzr`,
+or `#1`), the same in both. That is a default argument, evaluated in the
+factory: the camp's 232-byte factories (0x710118f670 to 0x71011917b0)
+construct classes on Unk_241b640, whose constructor takes a `u8` (stored at
++0x90), and four of their constructors were already written and named
+`C2Eh`. newgen declares those as `explicit T(u8 arg = <n>)`. It takes the
+`u8` from the constructor's name, or for an unnamed constructor from a
+first call named `C2Eh` that the constructor passes `w1` to untouched. In
+six of the camp's constructors, `w1` is set to zero before the base's call,
+so their own parameter isn't used and its type is unknown. Those are left
+out.
+
+Of the U factories of this shape (2026-12-17), 247 are written (85 files),
+229 of them with no argument and 18 with a default one, and all 247 match
+in both games. The scan's refusals:
+
+| Refused | Count |
+|---|---|
+| not one function called twice | 81 |
+| more than the record after its constructor | 59 |
+| its constructor's argument isn't known | 6 |
+| other | 4 |
+
+The header change also made the 13 hand-written factories match, as well
+as `Unk_23bb2a0`'s constructor (0x71008c68c0), where `Create<Unk_23bab98>`
+is now called and not inlined. A 14th factory (0x7100681810) matched once
+its constructor was named.
+
 ## What's left of the small functions
 
 After these batches (check.py: 25,626 matching), most of game code's
