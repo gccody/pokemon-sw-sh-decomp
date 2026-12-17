@@ -6,7 +6,7 @@
 #include "pia/common/Unk_168f910.h"
 
 // What the job calls on the LAN matchmake session (placeholders).
-bool Unk_1667080(Unk_168fbe0_arg1* matchmake, void* arg, bool value);
+bool Unk_1667080(Unk_168fbe0_arg1* matchmake, void* entries, u8 count);
 void Unk_1667100(Unk_168fbe0_arg1* matchmake);
 
 namespace nn {
@@ -46,7 +46,7 @@ LanMatchBrowseMatchmakeJob::~LanMatchBrowseMatchmakeJob() {
 // 0x710166b180
 Unk_165e060 LanMatchBrowseMatchmakeJob::vf7(Unk_168fbe0_arg1* matchmake, void* arg) {
     m_Matchmake = matchmake;
-    if (Unk_1667080(matchmake, arg, true)) {
+    if (Unk_1667080(matchmake, arg, 1)) {
         SetStep(&LanMatchBrowseMatchmakeJob::BrowseMatchmake,
                 "LanMatchBrowseMatchmakeJob::BrowseMatchmake");
         return Unk_165e060Value<0>();

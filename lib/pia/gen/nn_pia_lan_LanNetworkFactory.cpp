@@ -52,12 +52,18 @@ public:
 }  // namespace pia
 }  // namespace nn
 
-class Unk_2457f28 {
+namespace nn {
+namespace pia {
+namespace lan {
+class LanMatchRandomMatchmakeJob {
 public:
-    Unk_2457f28();
+    LanMatchRandomMatchmakeJob();
 
     u8 _0[0x190];
 };
+}  // namespace lan
+}  // namespace pia
+}  // namespace nn
 
 namespace nn {
 namespace pia {
@@ -222,7 +228,7 @@ public:
     void vf54(Unk_1663020_arg1* object);
     nn::pia::lan::LanMatchCreateSessionJob* vf56();
     void vf64(Unk_16630a0_arg1* object);
-    Unk_2457f28* vf57();
+    nn::pia::lan::LanMatchRandomMatchmakeJob* vf57();
     void vf65(Unk_1663120_arg1* object);
     nn::pia::lan::LanMatchBrowseMatchmakeJob* vf58();
     void vf66(Unk_16631a0_arg1* object);
@@ -348,8 +354,8 @@ void nn::pia::lan::LanNetworkFactory::vf64(Unk_16630a0_arg1* object) {
 }
 
 // 0x71016630e0
-Unk_2457f28* nn::pia::lan::LanNetworkFactory::vf57() {
-    return new (Unk_1652bd0()) Unk_2457f28();
+nn::pia::lan::LanMatchRandomMatchmakeJob* nn::pia::lan::LanNetworkFactory::vf57() {
+    return new (Unk_1652bd0()) nn::pia::lan::LanMatchRandomMatchmakeJob();
 }
 
 // 0x7101663120

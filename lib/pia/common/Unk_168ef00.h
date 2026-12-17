@@ -17,6 +17,14 @@
 // ("Class::Function"); other names are placeholders (lib/pia/README.md).
 #include "pia/common/Unk_16998e0.h"
 
+namespace nn {
+namespace pia {
+namespace transport {
+class StationLocation;
+}  // namespace transport
+}  // namespace pia
+}  // namespace nn
+
 // One of the networks the object behind Unk_27fc0a8 runs (placeholder; the
 // slots lib/pia/common/Unk_168f910.h declares, and the ones these jobs call).
 class Unk_27fc0a8_network {
@@ -24,8 +32,8 @@ public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual nn::pia::Unk_165e060 vf3(Unk_1655080* context);  // finds a session to join
+    virtual bool vf4(u32* id, bool* host);                    // whether it's found
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -41,10 +49,10 @@ public:
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual nn::pia::Unk_165e060 vf20(Unk_1655080* context, u32 value);  // gets a station's location
+    virtual bool vf21(nn::pia::transport::StationLocation* location);     // whether it's got
+    virtual nn::pia::Unk_165e060 vf22(Unk_1655080* context, u32 id);  // requests the session's info
+    virtual bool vf23();                                               // whether it's got
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
@@ -78,6 +86,7 @@ namespace common {
 class Unk_1734ed0 {
 public:
     void Unk_1735690();
+    void Unk_1735840();
     s32 Unk_1735b90(u32 value) const;
 };
 
