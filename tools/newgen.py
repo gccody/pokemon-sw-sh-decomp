@@ -12,7 +12,7 @@ LLVM's call site splitting gives it two of everything after the test of
 the allocation: the constructor's call and the record with the allocation,
 and both again with a null pointer, the record's stores at constant
 addresses. tools/familygen.py writes the factories whose constructor is
-inlined; this tool writes these, about 230.
+inlined; this tool writes these, about 290.
 
 A factory is a U function (or one an earlier write wrote) whose code is
 
@@ -25,6 +25,12 @@ A factory is a U function (or one an earlier write wrote) whose code is
   in the factory. It is a u8 when C is named `C2Eh`, or (unnamed) when C
   passes w1 untouched to a first call named `C2Eh`, its base's constructor
   (the camp's classes on Unk_241b640). Other arguments are left out,
+- or one call of C, when C takes Unk_239a418_Ref<Unk_239a418>s by value: a
+  constructor with such parameters isn't split (its arguments are the
+  temporaries moved out of the factory's references, made before the
+  call). The factory saves x2.. (the references), moves each one's
+  pointer to a stack slot it clears, passes the slots in x1.. and drops
+  them after the call; the ref count is in the name (Create<T, Ref, ...>),
 - after the first call, only the record: `stp x20, x21, [x21, #<o>]` and the
   size and alignment stored after it (o - 8 is where T's Unk_236d378 is: 0,
   or 16 after another base of T's). A store of a vptr there means the
@@ -36,8 +42,9 @@ before it are its bases'). A factory or constructor named already must name
 that class. T is declared with what the factory needs: on Unk_236d378 (after
 a placeholder base of that many bytes when it isn't first), alignas(16) for
 a 16-aligned allocation, bytes to its size, and its default constructor,
-which stays undeclared here (another TU defines it), or the one taking
-the u8 with its default. Each factory is an explicit instantiation:
+which stays undeclared here (another TU defines it), the one taking
+the u8 with its default, or the one taking the references. Each factory
+is an explicit instantiation:
 
     template Unk_23aa4b8* Unk_New::Create<Unk_23aa4b8>(Unk_239a418_Allocator*);
 
@@ -64,7 +71,9 @@ OUT_DIR = ROOT / "src" / "gflib3" / "new"
 GET_TLS = 0x17E9010   # nn::os::GetTlsValue (PLT): the allocator stack's slot
 ABORT = 0x17E8FE0     # abort (PLT): the allocator stack's overflow
 ROOT_DSIZE = 0x44     # Unk_236d378's data size: a derived class's members start there
-FACTORY_NAME = "_ZN7Unk_New6CreateI{cls}JEEEPT_P21Unk_239a418_AllocatorDpOT0_"
+FACTORY_NAME = "_ZN7Unk_New6CreateI{cls}J{pack}EEEPT_P21Unk_239a418_AllocatorDpOT0_"
+REF = "Unk_239a418_Ref<Unk_239a418>"
+REF_CODE = "15Unk_239a418_RefI11Unk_239a418E"   # its mangling; later ones are substitutions
 XZR = 31
 
 
@@ -80,6 +89,7 @@ class Factory:
     ctor: int       # Sword offset of T's constructor
     base: int       # where T's Unk_236d378 is
     arg: int | None = None  # the constant both calls pass in w1, if any
+    refs: int = 0   # references the constructor takes by value, moved in from the factory's arguments
 
 
 @dataclass(frozen=True)
@@ -94,8 +104,9 @@ def _len_name(cls: str) -> str:
     return f"{len(cls)}{cls}"
 
 
-def factory_name(cls: str) -> str:
-    return FACTORY_NAME.format(cls=_len_name(cls))
+def factory_name(cls: str, refs: int = 0) -> str:
+    """Create<T>'s name; `refs`: references passed on to T's constructor (S4_ is the first one's type)."""
+    return FACTORY_NAME.format(cls=_len_name(cls), pack=(REF_CODE + "S4_" * (refs - 1)) if refs else "")
 
 
 def ctor_name(cls: str, params: str = "v") -> str:
@@ -118,7 +129,9 @@ def _writes_argument(mn: str, op: str) -> bool:
 
 
 def _params(f: Factory) -> str:
-    """How T's constructor's name spells its parameters."""
+    """How T's constructor's name spells its parameters (S2_: the first reference's type)."""
+    if f.refs:
+        return REF_CODE + "S2_" * (f.refs - 1)
     return "v" if f.arg is None else "h"
 
 
@@ -167,6 +180,8 @@ def parse_factory(addr: int, ins: list[tuple[int, str, str]]) -> Factory:
     if align not in (8, 16):
         raise Refused(f"aligned to {align}")
     ctors = [(k, t) for k, t in calls[1:] if t != ABORT]
+    if len(ctors) == 1:
+        return _parse_ref_factory(addr, ins, ctors[0], size, align)
     if len(ctors) != 2 or ctors[0][1] != ctors[1][1]:
         raise Refused("not one function called twice")
     ctor = ctors[0][1]
@@ -204,6 +219,62 @@ def parse_factory(addr: int, ins: list[tuple[int, str, str]]) -> Factory:
     if size % align or size < base + ROOT_DSIZE:
         raise Refused(f"size {size:#x}")
     return Factory(addr, size, align, ctor, base, arg)
+
+
+def _record_base(ins: list[tuple[int, str, str]], size: int, align: int) -> int:
+    """Where T's Unk_236d378 is, from the record's two stp (`stp x20, x21,
+    [x21, #o]` and the size and alignment 0x10 after it), else Refused."""
+    stps = [re.fullmatch(r"(x\d+), (x\d+), \[x21, #(\S+)\]", op) for _, mn, op in ins if mn == "stp"]
+    stps = [(m.group(1), m.group(2), _imm(m.group(3))) for m in stps if m]
+    if len(stps) != 2 or stps[0][:2] != ("x20", "x21") or stps[1][2] != stps[0][2] + 0x10:
+        raise Refused("not the record after its constructor")
+    base = stps[0][2] - 8
+    if base < 0 or base % 8:
+        raise Refused(f"its root at {base:#x}")
+    if size % align or size < base + ROOT_DSIZE:
+        raise Refused(f"size {size:#x}")
+    return base
+
+
+def _parse_ref_factory(addr: int, ins: list[tuple[int, str, str]], call: tuple[int, int], size: int,
+                       align: int) -> Factory:
+    """A factory whose constructor takes references by value: one call, not
+    split (the references, moved from the factory's arguments into temporaries
+    right before it, make it too costly to copy), each temporary dropped
+    after it, then the record."""
+    k, ctor = call
+    saved = {}                                    # callee-saved register -> the argument it keeps
+    for _, mn, op in ins[:k]:
+        m = re.fullmatch(r"x(\d+), x([2-7])", op) if mn == "mov" else None
+        if m and int(m.group(1)) >= 19:
+            saved[int(m.group(1))] = int(m.group(2))
+    j = k - 1
+    while j > 0 and not ins[j][1].startswith(("b", "cb", "ret")) and ins[j][1] != "blr":
+        j -= 1
+    loaded, slots, params, cleared = {}, {}, {}, set()
+    for _, mn, op in ins[j + 1:k]:
+        m = re.fullmatch(r"(x\d+|xzr), \[x(\d+)\]", op)
+        if mn == "ldr" and m and int(m.group(2)) in saved:
+            loaded[m.group(1)] = saved[int(m.group(2))]
+        elif mn == "str" and m and m.group(1) == "xzr" and int(m.group(2)) in saved:
+            cleared.add(saved[int(m.group(2))])
+        elif mn == "str" and (m := re.fullmatch(r"(x\d+), \[sp, #(\S+)\]", op)) and m.group(1) in loaded:
+            slots[_imm(m.group(2))] = loaded[m.group(1)]
+        elif mn == "add" and (m := re.fullmatch(r"x([1-7]), sp, #(\S+)", op)):
+            params[int(m.group(1))] = _imm(m.group(2))
+        elif mn == "mov" and op.startswith(("x0, x", "w8,", "x8,")):
+            continue
+        elif _writes_argument(mn, op) or mn in ("bl", "blr"):
+            raise Refused("not one function called twice")
+    refs = len(params)
+    if not refs or sorted(params) != list(range(1, refs + 1)) or cleared != set(range(2, refs + 2)) or any(
+            slots.get(params[n]) != n + 1 for n in params):
+        raise Refused("not one function called twice")
+    after = [(a, mn, op) for a, mn, op in ins[k + 1:]]
+    drops = sum(1 for _, mn, op in after if mn == "str" and re.fullmatch(r"xzr, \[sp, #\S+\]", op))
+    if drops != refs:
+        raise Refused("more than the references dropped after its constructor")
+    return Factory(addr, size, align, ctor, _record_base(after, size, align), refs=refs)
 
 
 def _sext(v: int, bits: int) -> int:
@@ -298,7 +369,10 @@ def declaration(e: Entry) -> str:
         bases = f"public {e.cls}_Base, public Unk_236d378"
     start = f.base + ROOT_DSIZE
     align = "alignas(16) " if f.align == 16 else ""
-    ctor = f"{e.cls}()" if f.arg is None else f"explicit {e.cls}(u8 arg = {f.arg})"
+    if f.refs:
+        ctor = f"{e.cls}(" + ", ".join(f"{REF} a{k}" for k in range(f.refs)) + ")"
+    else:
+        ctor = f"{e.cls}()" if f.arg is None else f"explicit {e.cls}(u8 arg = {f.arg})"
     lines.append(f"class {align}{e.cls} : {bases} {{\npublic:\n    {ctor};\n\n"
                  f"    u8 _{start:x}[{f.size - start:#x}];\n}};")
     lines.append(f"PKMN_SIZE_ASSERT({e.cls}, {f.size:#x});")
@@ -316,7 +390,8 @@ def render(entries: list[Entry]) -> str:
     for e in sorted(entries, key=lambda e: e.factory.addr):
         out += [declaration(e), "",
                 f"// {e.factory.addr + BASE:#x}",
-                f"template {e.cls}* Unk_New::Create<{e.cls}>(Unk_239a418_Allocator*);", ""]
+                f"template {e.cls}* Unk_New::Create<{e.cls}>(Unk_239a418_Allocator*"
+                + f", {REF}&&" * e.factory.refs + ");", ""]
     return "\n".join(out).rstrip("\n") + "\n"
 
 
@@ -352,8 +427,8 @@ def generate(only: set[int] | None):
         if not (r.status == "U" or a in mine) or (only is not None and a not in only and a not in mine):
             continue
         code = img[a:a + size]
-        if struct.unpack_from("<I", code, 0x20)[0] >> 26 != 0x25:   # a bl at +0x20, as every one has
-            continue
+        if not any(struct.unpack_from("<I", code, o)[0] >> 26 == 0x25 for o in (0x20, 0x30)):
+            continue                      # GetTlsValue's bl at +0x20, or +0x30 after more saves
         try:
             f = parse_factory(a, [(i.address, i.mnemonic, i.op_str) for i in md.disasm(code, a + BASE)])
             cr = rows.get(f.ctor)
@@ -361,7 +436,7 @@ def generate(only: set[int] | None):
                 raise Refused("its constructor has no row")
             ctor_code = img[f.ctor:f.ctor + cr.size("sword")]
             cls = class_of(own_vtable(f.ctor, ctor_code, got), img)
-            if name_class(r.name, "factory") not in (None, cls):
+            if r.name and r.name != factory_name(cls, f.refs):
                 raise Refused("the factory is named otherwise")
             if name_class(cr.name, "ctor", _params(f)) not in (None, cls):
                 raise Refused("its constructor is named otherwise")
@@ -419,7 +494,7 @@ def main(argv: list[str] | None = None) -> int:
     with open(args.names, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("Name,Sword,Shield\n")
         for e in sorted(written, key=lambda e: e.factory.addr):
-            fh.write(f"{factory_name(e.cls)},{e.row.sword_str},{e.row.shield_str}\n")
+            fh.write(f"{factory_name(e.cls, e.factory.refs)},{e.row.sword_str},{e.row.shield_str}\n")
             if not e.ctor_row.name and e.ctor_row.shield is not None:
                 fh.write(f"{ctor_name(e.cls, _params(e.factory))},{e.ctor_row.sword_str},{e.ctor_row.shield_str}\n")
     print(f"{len(written)} factories in {len(files)} files", file=sys.stderr)

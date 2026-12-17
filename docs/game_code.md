@@ -3726,14 +3726,30 @@ out.
 
 Of the U factories of this shape (2026-12-17), 247 are written (85 files),
 229 of them with no argument and 18 with a default one, and all 247 match
-in both games. The scan's refusals:
+in both games.
+
+A constructor that takes `Unk_239a418_Ref<Unk_239a418>`s by value isn't
+split: its arguments are temporaries moved out of the factory's references
+(`Create<T, Ref, Ref>(allocator, Ref&&, Ref&&)`), and making them before the
+call costs too much. Such a factory calls the constructor once. It saves
+`x2` (and `x3`), moves each reference's pointer to a stack slot that it
+clears in the reference, passes the slots in `x1` and `x2`, and drops them
+after the call. newgen reads that setup, counts the references, and
+declares `T(Unk_239a418_Ref<Unk_239a418> a0, ...)`. The constructor is named
+`C2E15Unk_239a418_RefI11Unk_239a418ES2_` (`S2_` repeats the type). That
+adds 45 factories (4 more files), 292 in all. The scan's refusals now:
 
 | Refused | Count |
 |---|---|
-| not one function called twice | 81 |
-| more than the record after its constructor | 59 |
+| not one function called twice | 152 |
+| not the record after its constructor | 33 |
+| more than the record after its constructor | 22 |
 | its constructor's argument isn't known | 6 |
-| other | 4 |
+| the factory is named otherwise | 2 |
+| other | 3 |
+
+The first count grew because the scan now also looks at factories whose
+GetTlsValue call is at +0x30 (those that save more registers).
 
 The header change also made the 13 hand-written factories match, as well
 as `Unk_23bb2a0`'s constructor (0x71008c68c0), where `Create<Unk_23bab98>`
