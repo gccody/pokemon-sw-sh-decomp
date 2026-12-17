@@ -105,7 +105,7 @@ common::Unk_165bb20_result LocalMatchBrowseMatchmakeJob::WaitBrowseMatchmake() {
         return {1};
     }
     if (m_BrowseContext.m_State == 2) {
-        SetStep(&Unk_245f0a8::CompleteProcess, "session::BrowseMatchmakeJob::CompleteProcess");
+        SetStep(&session::BrowseMatchmakeJob::CompleteProcess, "session::BrowseMatchmakeJob::CompleteProcess");
         return {0};
     }
     return {5};

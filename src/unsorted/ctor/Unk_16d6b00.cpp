@@ -46,13 +46,20 @@ public:
     virtual ~Unk_245d7a8();
 };
 
-class Unk_245b638 {
+// RTTI N2nn3pia4mesh13CreateMeshJobE (vtable 0x710245b648).
+namespace nn {
+namespace pia {
+namespace mesh {
+class CreateMeshJob {
 public:
-    Unk_245b638();
-    virtual ~Unk_245b638();
+    CreateMeshJob();
+    virtual ~CreateMeshJob();
 };
+}  // namespace mesh
+}  // namespace pia
+}  // namespace nn
 
-class Unk_245d898 : public Unk_245b638 {
+class Unk_245d898 : public nn::pia::mesh::CreateMeshJob {
 public:
     Unk_245d898();
     ~Unk_245d898() override;
