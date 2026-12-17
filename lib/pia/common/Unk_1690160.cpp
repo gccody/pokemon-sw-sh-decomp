@@ -102,7 +102,7 @@ common::Unk_165bb20_result LocalMatchBrowseMatchmakeJob::UpdateSessionInfo() {
 
 // 0x71016903a0
 void LocalMatchBrowseMatchmakeJob::vf6() {
-    Unk_245f0a8::vf6();
+    session::BrowseMatchmakeJob::vf6();
 }
 
 // 0x71016903c0

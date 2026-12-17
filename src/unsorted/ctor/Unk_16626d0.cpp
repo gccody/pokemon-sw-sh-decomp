@@ -87,13 +87,20 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_2457fe8, field_2a8, 0x2a8);
 
-class Unk_245b868 {
+// RTTI N2nn3pia4mesh25LeaveWithHostMigrationJobE (vtable 0x710245b878).
+namespace nn {
+namespace pia {
+namespace mesh {
+class LeaveWithHostMigrationJob {
 public:
-    Unk_245b868();
-    virtual ~Unk_245b868();
+    LeaveWithHostMigrationJob();
+    virtual ~LeaveWithHostMigrationJob();
 };
+}  // namespace mesh
+}  // namespace pia
+}  // namespace nn
 
-class Unk_24580c8 : public Unk_245b868 {
+class Unk_24580c8 : public nn::pia::mesh::LeaveWithHostMigrationJob {
 public:
     Unk_24580c8();
     ~Unk_24580c8() override;

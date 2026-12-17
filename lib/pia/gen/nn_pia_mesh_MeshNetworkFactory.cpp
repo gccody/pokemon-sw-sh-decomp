@@ -18,12 +18,18 @@ public:
     u8 _0[0x118];
 };
 
-class Unk_245b638 {
+namespace nn {
+namespace pia {
+namespace mesh {
+class CreateMeshJob {
 public:
-    Unk_245b638();
+    CreateMeshJob();
 
     u8 _0[0x60];
 };
+}  // namespace mesh
+}  // namespace pia
+}  // namespace nn
 
 class Unk_245b6a8 {
 public:
@@ -145,7 +151,7 @@ public:
     void vf17(Unk_16a8ab0_arg1* object);
     Unk_245bb18* vf16();
     void vf18(Unk_16a8b30_arg1* object);
-    Unk_245b638* vf37();
+    nn::pia::mesh::CreateMeshJob* vf37();
     void vf44(Unk_16a8bb0_arg1* object);
     Unk_245b6a8* vf38();
     void vf45(Unk_16a8c30_arg1* object);
@@ -197,8 +203,8 @@ void nn::pia::mesh::MeshNetworkFactory::vf18(Unk_16a8b30_arg1* object) {
 }
 
 // 0x71016a8b70
-Unk_245b638* nn::pia::mesh::MeshNetworkFactory::vf37() {
-    return new (Unk_1652bd0()) Unk_245b638();
+nn::pia::mesh::CreateMeshJob* nn::pia::mesh::MeshNetworkFactory::vf37() {
+    return new (Unk_1652bd0()) nn::pia::mesh::CreateMeshJob();
 }
 
 // 0x71016a8bb0

@@ -15,9 +15,11 @@
 //   session::UpdateSessionSettingJob.
 //
 // The base classes keep the placeholder names their constructors have (after
-// their vtables, Unk_<vtable start>). The steps' names are the strings stored
-// with them ("Class::Function"); other names are placeholders
-// (lib/pia/README.md).
+// their vtables, Unk_<vtable start>), except session::BrowseMatchmakeJob,
+// whose members are in lib/pia/common/Unk_1722610.cpp, and
+// mesh::LeaveWithHostMigrationJob (lib/pia/common/Unk_16a3b70.cpp). The steps'
+// names are the strings stored with them ("Class::Function"); other names are
+// placeholders (lib/pia/README.md).
 #include "pia/common/Unk_165e060.h"
 
 // What a job reports back to (placeholder type, after its constructor; also
@@ -27,6 +29,7 @@ struct Unk_1655080 {
     Unk_1655080();
 
     void Unk_1655110();                             // reset
+    void Unk_16551b0(nn::pia::Unk_165e060 result);  // state 2, callback
     void Unk_1655220(nn::pia::Unk_165e060 result);  // state 3, callback
 
     u32 m_State;
@@ -41,6 +44,9 @@ PKMN_OFFSET_ASSERT(Unk_1655080, m_CallbackArg, 0x20);
 PKMN_OFFSET_ASSERT(Unk_1655080, field_28, 0x28);
 PKMN_SIZE_ASSERT(Unk_1655080, 0x30);
 void Unk_1655170_update(u64 self);  // its destructor (empty)
+struct Unk_1655190;
+u32 Unk_1655190_update(Unk_1655190* self);  // state 1
+void Unk_1655290(void* self);               // state 4 (cancelled), callback
 
 // One of the networks the object behind Unk_27fc0a8 runs (placeholder).
 class Unk_27fc0a8_network {
@@ -223,22 +229,33 @@ PKMN_OFFSET_ASSERT(Unk_245f368, field_90, 0x90);
 PKMN_SIZE_ASSERT(Unk_245f368, 0x98);
 
 // session::BrowseMatchmakeJob (RTTI N2nn3pia7session18BrowseMatchmakeJobE).
-class Unk_245f0a8 : public nn::pia::common::StepSequenceJob {
+namespace nn {
+namespace pia {
+namespace session {
+
+// claims nn::pia::session::BrowseMatchmakeJob
+class BrowseMatchmakeJob : public common::StepSequenceJob {
 public:
-    Unk_245f0a8();
-    ~Unk_245f0a8() override;
+    BrowseMatchmakeJob();
+    ~BrowseMatchmakeJob() override;
 
     void vf5() override;
     virtual void vf6();
-    virtual nn::pia::Unk_165e060 vf7(Unk_168fbe0_arg1* matchmake, void* arg) = 0;
-    virtual nn::pia::Unk_165e060 vf8(Unk_168fbe0_arg1* matchmake) = 0;
+    virtual Unk_165e060 vf7(Unk_168fbe0_arg1* matchmake, void* arg) = 0;
+    virtual Unk_165e060 vf8(Unk_168fbe0_arg1* matchmake) = 0;
 
-    nn::pia::common::Unk_165bb20_result CompleteProcess();
+    Unk_165e060 Unk_1722670(Unk_1655080* context, Unk_168fbe0_arg1* matchmake, void* arg);  // starts it
+
+    common::Unk_165bb20_result CompleteProcess();
 
     Unk_1655080* m_Context;
 };
-PKMN_OFFSET_ASSERT(Unk_245f0a8, m_Context, 0x58);
-PKMN_SIZE_ASSERT(Unk_245f0a8, 0x60);
+PKMN_OFFSET_ASSERT(BrowseMatchmakeJob, m_Context, 0x58);
+PKMN_SIZE_ASSERT(BrowseMatchmakeJob, 0x60);
+
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
 // What LocalLeaveWithHostMigrationJobNew is created with (placeholder): the
 // object at its field_18 has an address at 0x2a0.
@@ -250,17 +267,25 @@ struct Unk_16903c0_arg1 {
 PKMN_OFFSET_ASSERT(Unk_16903c0_arg1, field_18, 0x18);
 
 // mesh::LeaveWithHostMigrationJob (RTTI N2nn3pia4mesh25LeaveWithHostMigrationJobE).
-class Unk_245b868 : public nn::pia::common::StepSequenceJob {
+namespace nn {
+namespace pia {
+namespace mesh {
+
+class LeaveWithHostMigrationJob : public common::StepSequenceJob {
 public:
-    Unk_245b868();
-    ~Unk_245b868() override;
+    LeaveWithHostMigrationJob();
+    ~LeaveWithHostMigrationJob() override;
 
     virtual u8 vf6();
     virtual void vf7();
 
     u8 _58[0x90 - 0x58];
 };
-PKMN_SIZE_ASSERT(Unk_245b868, 0x90);
+PKMN_SIZE_ASSERT(LeaveWithHostMigrationJob, 0x90);
+
+}  // namespace mesh
+}  // namespace pia
+}  // namespace nn
 
 // What a LocalMatchUpdateSessionSettingJob updates (placeholder).
 class Unk_16906c0_arg2 {
@@ -390,7 +415,7 @@ public:
 };
 PKMN_SIZE_ASSERT(LocalMatchDestroySessionJob, 0xa0);
 
-class LocalMatchBrowseMatchmakeJob : public Unk_245f0a8 {
+class LocalMatchBrowseMatchmakeJob : public session::BrowseMatchmakeJob {
 public:
     explicit LocalMatchBrowseMatchmakeJob(void* owner);
     ~LocalMatchBrowseMatchmakeJob() override;
@@ -416,7 +441,7 @@ PKMN_OFFSET_ASSERT(LocalMatchBrowseMatchmakeJob, m_BrowseContext, 0x68);
 PKMN_OFFSET_ASSERT(LocalMatchBrowseMatchmakeJob, m_Matchmake, 0x98);
 PKMN_SIZE_ASSERT(LocalMatchBrowseMatchmakeJob, 0xa0);
 
-class LocalLeaveWithHostMigrationJobNew : public Unk_245b868 {
+class LocalLeaveWithHostMigrationJobNew : public mesh::LeaveWithHostMigrationJob {
 public:
     explicit LocalLeaveWithHostMigrationJobNew(Unk_16903c0_arg1* owner);
     ~LocalLeaveWithHostMigrationJobNew() override;

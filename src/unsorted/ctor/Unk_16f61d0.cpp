@@ -52,13 +52,20 @@ public:
     ~Unk_245df48() override;
 };
 
-class Unk_245b868 {
+// RTTI N2nn3pia4mesh25LeaveWithHostMigrationJobE (vtable 0x710245b878).
+namespace nn {
+namespace pia {
+namespace mesh {
+class LeaveWithHostMigrationJob {
 public:
-    Unk_245b868();
-    virtual ~Unk_245b868();
+    LeaveWithHostMigrationJob();
+    virtual ~LeaveWithHostMigrationJob();
 };
+}  // namespace mesh
+}  // namespace pia
+}  // namespace nn
 
-class Unk_245e0f8 : public Unk_245b868 {
+class Unk_245e0f8 : public nn::pia::mesh::LeaveWithHostMigrationJob {
 public:
     Unk_245e0f8();
     ~Unk_245e0f8() override;
