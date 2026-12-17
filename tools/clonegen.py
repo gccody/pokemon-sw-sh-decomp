@@ -16,14 +16,20 @@ two copies it doesn't write are:
 
 Both are what an implicitly copied class does, so each class gets
 `return new Unk_C(*this);` and `new (p) Unk_C(*this);`, with as many u64
-fields as the copy moves. The vptr store references `_ZTV<n>Unk_C`, which
-check.py checks against the address the name gives. The classes are only
-declared here (their destructors aren't defined, so no vtable is emitted).
-vtables.py write skips the functions this writes (their address comments).
+fields as the copy moves. A lambda that captures nothing still makes a
+16-byte object (the empty lambda and allocator after the vptr), but slot 2
+doesn't keep `this` and neither copies a field: its class gets an empty
+member (`Unk_NoCapture field_8`). Classes whose copies a source outside
+the generators' directories defines are left to it. The vptr store
+references `_ZTV<n>Unk_C`, which check.py checks against the address the
+name gives. The classes are only declared here (their destructors aren't
+defined, so no vtable is emitted). vtables.py write skips the functions
+this writes (their address comments).
 """
 from __future__ import annotations
 
 import argparse
+import re
 import struct
 import sys
 from pathlib import Path
@@ -33,6 +39,10 @@ from common import BASE, ROOT  # noqa: E402
 
 OUT_DIR = ROOT / "src" / "unsorted" / "clone"
 NEW = "_Znwm"
+
+
+MOV_X19_X0 = 0xAA0003F3
+FRAME = (0xA9BF7BFD, 0x910003FD)  # stp x29, x30, [sp, #-0x10]! ; mov x29, sp
 
 
 def _b_target(pc: int, w: int) -> int:
@@ -63,16 +73,27 @@ def mov_w0(w: int) -> int | None:
 def clone_shape(img: bytes, f: int, size: int, new: int) -> tuple[int, int] | None:
     """(object size, vptr page/offset words' address) of slot 2's code:
     `str x19 ; frame ; mov x19, x0 ; mov w0, #size ; bl new ; adrp/add vptr ;
-    str ; copy fields ; ret`, or None."""
+    str ; copy fields ; ret`, or None. A class with nothing to copy after its
+    vptr (a lambda that captures nothing) doesn't keep `this`: `frame ;
+    mov w0, #size ; bl new ; adrp/add vptr ; str ; ret`."""
     w = struct.unpack_from(f"<{size // 4}I", img, f)
-    if len(w) < 8 or w[3] != 0xAA0003F3:            # mov x19, x0
+    if len(w) >= 8 and w[3] == MOV_X19_X0:
+        at = 4
+    elif len(w) >= 7 and w[:2] == FRAME:
+        at = 2
+    else:
         return None
-    size = mov_w0(w[4])
+    size = mov_w0(w[at])
     if size is None:
         return None
-    if (w[5] & 0xFC000000) != 0x94000000 or _b_target(f + 20, w[5]) != new:
+    if (w[at + 1] & 0xFC000000) != 0x94000000 or _b_target(f + 4 * (at + 1), w[at + 1]) != new:
         return None
-    return size, f + 24
+    return size, f + 4 * (at + 2)
+
+
+def keeps_this(img: bytes, f: int) -> bool:
+    """Whether slot 2 keeps `this` (`mov x19, x0`) to copy fields from."""
+    return struct.unpack_from("<I", img, f + 12)[0] == MOV_X19_X0
 
 
 def place_shape(img: bytes, f: int, size: int) -> int | None:
@@ -84,6 +105,7 @@ def place_shape(img: bytes, f: int, size: int) -> int | None:
 
 
 TYPES = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
+NO_CAPTURE = "Unk_NoCapture"
 
 
 def copied_fields(img: bytes, f: int, size: int) -> list[tuple[int, int]] | None:
@@ -156,7 +178,7 @@ def candidates(m, rows: dict) -> list[tuple[object, int, int, int]]:
         if adrp_add(m.img, s2[1]) != v.addr or adrp_add(m.img, p3) != v.addr:
             continue
         fields = copied_fields(m.img, f3, m.sizes[f3])
-        if fields is None:
+        if fields is None or (not fields) == keeps_this(m.img, f2) or (not fields and s2[0] != 0x10):
             continue
         out.append((v, f2, f3, s2[0], fields))
     return out
@@ -169,8 +191,12 @@ def render(classes: list[tuple]) -> str:
            "// (tools/clonegen.py, generated: rewrite, don't edit). Placeholder classes",
            "// named after their vtables, as tools/vtables.py names them.",
            "#include <new>", "", "#include <types.h>", ""]
+    if any(not copied for *_, copied in classes):
+        out += ["// A lambda that captures nothing (and the std::allocator beside it): the",
+                "// object still takes 16 bytes, but its copies have nothing to copy.",
+                f"struct {NO_CAPTURE} {{}};", ""]
     for name, vt_addr, f2, f3, size, copied in classes:
-        fields = field_lines(copied)
+        fields = field_lines(copied) if copied else [f"    {NO_CAPTURE} field_8;"]
         out += [f"// vtable 0x{vt_addr + BASE:x}: what it holds is copied whole. Its vtable is",
                 "// reached directly (adrp/add), not through the GOT: the callable's class is",
                 "// local to its TU (a lambda's), so the vtable isn't preemptible.",
@@ -182,7 +208,9 @@ def render(classes: list[tuple]) -> str:
     return "\n".join(out).rstrip("\n") + "\n"
 
 
-def selection(m, rows: dict, only: set[int] | None):
+def selection(m, rows: dict, only: set[int] | None, hand: set[str] = frozenset()):
+    """The candidates this writes: both copies common and unwritten (or its
+    own), of classes not written by hand (`hand`: their names)."""
     import vtables as vt
 
     def free(f: int, name: str) -> bool:
@@ -193,11 +221,32 @@ def selection(m, rows: dict, only: set[int] | None):
     keep = []
     for v, f2, f3, size, fields in candidates(m, rows):
         name = vt.class_name(v)
+        if name in hand:
+            continue
         n2, n3 = vt.mangle(name, "vf2"), vt.mangle(name, "vf3", "PS_")
         if not (free(f2, n2) and free(f3, n3)):
             continue
         keep.append(((name, v.addr, f2, f3, size, fields), [(f2, n2), (f3, n3)]))
     return keep
+
+
+HAND_COPY = re.compile(r"\b(Unk_[0-9a-f]+)::vf[23]\([^)]*\)\s*\{")
+
+
+def hand_written(root: Path = ROOT) -> set[str]:
+    """The classes whose copies a source outside the generators' directories
+    defines: those are written by hand (as src/unsorted/Unk_c60270.cpp's)."""
+    import units
+
+    out: set[str] = set()
+    for top in ("src", "lib"):
+        for p in sorted((root / top).rglob("*")):
+            rel = p.relative_to(root).as_posix()
+            if p.suffix not in units.SOURCE_SUFFIXES or units.is_generated(rel) \
+                    or any(rel.startswith(d + "/") for d in units.UNSCANNED_DIRS) or not p.is_file():
+                continue
+            out.update(HAND_COPY.findall(p.read_text(encoding="utf-8", errors="replace")))
+    return out
 
 
 def load():
@@ -225,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
     only = None
     if getattr(args, "only", None):
         only = {int(x, 16) - BASE for x in args.only.read_text(encoding="utf-8").split()}
-    keep = selection(m, rows, only)
+    keep = selection(m, rows, only, hand_written())
     if args.cmd == "census":
         n = sum(m.sizes[f] for _, names in keep for f, _ in names if rows[f].status != "O")
         print(f"{len(candidates(m, rows))} classes copy themselves; {len(keep)} writable, {n} bytes not matched yet")
