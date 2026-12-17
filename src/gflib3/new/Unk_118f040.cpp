@@ -40,6 +40,17 @@ PKMN_SIZE_ASSERT(Unk_241eca8, 0xf0);
 // 0x710118f670
 template Unk_241eca8* Unk_New::Create<Unk_241eca8>(Unk_239a418_Allocator*);
 
+class alignas(16) Unk_241e110 : public Unk_236d378 {
+public:
+    explicit Unk_241e110(u8 arg = 0);
+
+    u8 _44[0x9c];
+};
+PKMN_SIZE_ASSERT(Unk_241e110, 0xe0);
+
+// 0x710118f850
+template Unk_241e110* Unk_New::Create<Unk_241e110>(Unk_239a418_Allocator*);
+
 class Unk_241e768 : public Unk_236d378 {
 public:
     explicit Unk_241e768(u8 arg = 0);
@@ -94,6 +105,17 @@ PKMN_SIZE_ASSERT(Unk_241e028, 0xc0);
 
 // 0x710118fdf0
 template Unk_241e028* Unk_New::Create<Unk_241e028>(Unk_239a418_Allocator*);
+
+class Unk_241f618 : public Unk_236d378 {
+public:
+    explicit Unk_241f618(u8 arg = 0);
+
+    u8 _44[0x64];
+};
+PKMN_SIZE_ASSERT(Unk_241f618, 0xa8);
+
+// 0x710118ffd0
+template Unk_241f618* Unk_New::Create<Unk_241f618>(Unk_239a418_Allocator*);
 
 class Unk_241e680 : public Unk_236d378 {
 public:
