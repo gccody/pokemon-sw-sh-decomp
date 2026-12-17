@@ -4,12 +4,15 @@
 // src/unsorted/finds). Under the owner's lock it looks through two vectors of
 // objects (as their +0x48 interface), the one at +0x140 first, for the first
 // whose type is T's or derived from it (the kind test of contents/common/
-// cast.h), and returns it as a T, or null. The tag is only T: an empty
-// object the callers pass by reference. Placeholder names: rename once the
-// classes are known.
+// cast.h), and returns it as a T, or null: cast from that interface, so T can
+// be on gflib3's object or on Unk_23c1b18 (src/gflib3/Unk_5db1b0.h), which
+// both have it as a base. The tag is only T: an empty object the callers pass
+// by reference. Placeholder names: rename once the classes are known.
 //
 // Whether the kind test is inlined is clang's: it is with T's getter alone
-// inline (the next one out of line), it isn't with two getters inline. The
+// inline (the next one out of line), it isn't with two getters inline. With
+// T's getter too big to inline (inlining three more of its own), the test is
+// inlined and calls it: Unk_23e4ba0's (src/unsorted/Unk_cff770.cpp). The
 // test reaches the object's +0x50 interface from the +0x48 one by reference,
 // without a null test, as the original does.
 #include <algorithm>
@@ -70,11 +73,11 @@ T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>&) {
     auto it = std::find_if(objects->field_140.begin(), objects->field_140.end(), isKind);
     T* found = nullptr;
     if (it != objects->field_140.end()) {
-        found = static_cast<T*>(static_cast<Unk_239a418*>(*it));
+        found = static_cast<T*>(*it);
     } else {
         it = std::find_if(objects->field_110.begin(), objects->field_110.end(), isKind);
         if (it != objects->field_110.end())
-            found = static_cast<T*>(static_cast<Unk_239a418*>(*it));
+            found = static_cast<T*>(*it);
     }
     objects->Unlock();
     return found;
