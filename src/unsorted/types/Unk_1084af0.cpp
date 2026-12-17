@@ -106,66 +106,6 @@ struct Unk_240f100 {
     const Unk_239a418_Type* vf_type();
 };
 
-// vtable 0x710240f2e8: vf_type, its key function, so its vtable is emitted
-// here, with the D0 and the destructor thunks below: its destructor is implicit,
-// and they are copies of the object's D2. vf_type's thunks come out as calls:
-// the original's vf_type is inline (emitted with the vtable where the class is
-// constructed), and they tail-call it with the adjustment.
-// 0x71010979a0
-// 0x7101097ae0
-// 0x7101097b30
-// 0x7101097ba0
-// 0x7101097bf0
-class Unk_240f2d8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type() override;
-};
-
-// vtable 0x710240f6d8: vf_type, its key function, so its vtable is emitted
-// here, with the D0 and the destructor thunks below: its destructor is implicit,
-// and they are copies of the object's D2. vf_type's thunks come out as calls:
-// the original's vf_type is inline (emitted with the vtable where the class is
-// constructed), and they tail-call it with the adjustment.
-// 0x7101099ed0
-// 0x710109a010
-// 0x710109a060
-// 0x710109a0d0
-// 0x710109a120
-class Unk_240f6c8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type() override;
-};
-
-// vtable 0x710240fb28: vf_type, its key function, so its vtable is emitted
-// here, with the D0 and the destructor thunks below: its destructor is implicit,
-// and they are copies of the object's D2. vf_type's thunks come out as calls:
-// the original's vf_type is inline (emitted with the vtable where the class is
-// constructed), and they tail-call it with the adjustment.
-// 0x710109c790
-// 0x710109c8d0
-// 0x710109c920
-// 0x710109c990
-// 0x710109c9e0
-class Unk_240fb18 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type() override;
-};
-
 // 0x7101084af0
 // 0x7101084c80
 // 0x7101084c90
@@ -202,26 +142,5 @@ const Unk_239a418_Type* Unk_240ea28::vf_type() {
 
 // 0x7101096470
 const Unk_239a418_Type* Unk_240f100::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x71010979f0
-// 0x7101097b80
-// 0x7101097b90
-const Unk_239a418_Type* Unk_240f2d8::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x7101099f20
-// 0x710109a0b0
-// 0x710109a0c0
-const Unk_239a418_Type* Unk_240f6c8::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x710109c7e0
-// 0x710109c970
-// 0x710109c980
-const Unk_239a418_Type* Unk_240fb18::vf_type() {
     return Unk_GetType();
 }

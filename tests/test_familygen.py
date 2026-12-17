@@ -498,3 +498,46 @@ def test_creator_factory():
     assert F.creator_factory(m, at) == 0x9000
     m = fake_module(at, [bl(at + 4 * k, t) for k, t in enumerate(F.CREATOR_CALLS)], {})
     assert F.creator_candidates(m) == [at] and F.creator_factory(m, at) is None
+
+
+def test_inline_type():
+    """A class on the object whose one slot of its own is an inline vf_type:
+    declared with its getter and vf_type, no key function (its vtable is
+    emitted where it's constructed)."""
+    img = bytearray(0x600000)
+    vf_type, t48, t50 = 0x5E3400, 0x5E3500, 0x5E3510
+    for a in (F.OBJECT_TYPE_SEED, vf_type):          # the same code: ret ; nop
+        struct.pack_into("<2I", img, a, 0xD65F03C0, 0xD503201F)
+
+    def thunk(at: int, adj: int, target: int) -> None:
+        struct.pack_into("<2I", img, at, 0xD1000000 | (adj << 10),
+                         0x14000000 | (((target - at - 4) >> 2) & 0x3FFFFFF))
+
+    thunk(t48, 0x48, vf_type)
+    thunk(t50, 0x50, vf_type)
+    p = 0x2000 + 0x10
+    others = [0x5E3600 + 0x10 * k for k in range(5)]   # D0 and the destructor thunks
+    slots = {p: F.OBJECT_D2, p + 8: others[0], p + 0x30: vf_type, p + 0x70: t48, p + 0x88: t50,
+             p + 0x48: others[1], p + 0x50: others[2], p + 0x90: others[3], p + 0x98: others[4]}
+    rows = {a: SimpleNamespace(sword_size=8, status="O", name="")
+            for a in (F.OBJECT_TYPE_SEED, vf_type, t48, t50, F.OBJECT_D2, *others)}
+    m = F.Module(bytes(img), rows, slots)
+    f = F.ObjectFactory(0x5E3700, "Unk_2000", 0x60, 8, 1, False, [], [], F.OBJECT_BASES[F.OBJECT_CTOR])
+    assert F.inline_type(m, f) == (vf_type, t48, t50, *others)
+    f.inline_type = F.inline_type(m, f)
+    text = F.object_class(f)
+    assert "    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }" in text
+    assert "        static Unk_239a418_Type type(Unk_239a418_GetType());" in text
+    assert "~Unk_2000()" not in text and "vf6" not in text
+    assert "// vtable comes out here, with vf_type (0x71005e3400) and its thunks" in text
+    # a slot of its own past vf_type would be its key function
+    f.extra_slots = 2
+    assert F.inline_type(m, f) == ()
+    f.extra_slots = 1
+    # its own destructor
+    m.slots[p] = others[0]
+    assert F.inline_type(m, f) == ()
+    m.slots[p] = F.OBJECT_D2
+    # a thunk that's a copy (vf_type inlined into it): the original's vf_type is strong
+    struct.pack_into("<I", img, t48, 0xD503201F)
+    assert F.inline_type(F.Module(bytes(img), rows, slots), f) == ()
