@@ -45,6 +45,25 @@ public:
 };
 static_assert(sizeof(Unk_2399140) == 0x40, "Unk_2399140");
 
+// What an object's slot 34 makes (0x7100c634b0: gflib3's object, 0x120 bytes
+// and 16-byte aligned, from the allocator it's given) and slot 35 takes back
+// (0x7100c63630): the object's field_1a0 and its vectors (field_b0, then
+// field_d0, then field_a0). Each class on Unk_23dc940 keeps its own values in
+// field_a0, which starts zeroed.
+class Unk_23dc940_State : public Unk_239a418 {
+public:
+    u64 field_60;
+    Unk_23c1a68_Vec field_70;
+    Unk_23c1a68_Vec field_80;
+    Unk_23c1a68_Vec field_90;
+    u8 field_a0[0x80];
+};
+static_assert(sizeof(Unk_23dc940_State) == 0x120, "Unk_23dc940_State");
+static_assert(__builtin_offsetof(Unk_23dc940_State, field_70) == 0x70,
+              "Unk_23dc940_State::field_70");
+static_assert(__builtin_offsetof(Unk_23dc940_State, field_a0) == 0xa0,
+              "Unk_23dc940_State::field_a0");
+
 // 0x390 bytes, constructed by 0x7100c622f0.
 class Unk_23dc940 : public Unk_23c1a68 {
 public:
@@ -104,8 +123,8 @@ public:
     virtual void vf31();
     virtual void vf32();
     virtual u32 vf33() { return 0; }
-    virtual void vf34();
-    virtual void vf35();
+    virtual Unk_239a418_Ref<Unk_23dc940_State> vf34(Unk_239a418_Allocator* allocator);
+    virtual void vf35(Unk_239a418_Ref<Unk_23dc940_State> state);
     virtual u32 vf36() { return 0; }
     virtual void vf37() {}
     virtual f32 vf38() { return 0; }
