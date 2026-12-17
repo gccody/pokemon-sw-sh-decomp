@@ -6,7 +6,8 @@
 // and NexNetworkFactory's Mesh's (lib/pia/common/Unk_1662820.cpp,
 // Unk_168dfd0.cpp, Unk_16d6bc0.cpp) and LdnNetworkFactory's Local's
 // (lib/pia/common/Unk_167ca70.cpp). Placeholder member name vf<slot>
-// (lib/pia/README.md).
+// (lib/pia/README.md). Also its destructor: empty, and the class is abstract,
+// so its deleting destructor is a trap.
 // RTTI: N2nn3pia9transport14NetworkFactoryE
 #include <types.h>
 
@@ -15,11 +16,20 @@ namespace pia {
 namespace transport {
 class NetworkFactory {
 public:
-    bool vf7(u8 kind);
+    virtual ~NetworkFactory();
+    virtual void vf2() = 0;
+    virtual void vf3() = 0;
+    virtual void vf4() = 0;
+    virtual void vf5() = 0;
+    virtual void vf6() = 0;
+    virtual bool vf7(u8 kind);
 };
 }  // namespace transport
 }  // namespace pia
 }  // namespace nn
+
+// 0x7101739d10 (and 0x7101739d20, deleting)
+nn::pia::transport::NetworkFactory::~NetworkFactory() {}
 
 // 0x7101739d30
 bool nn::pia::transport::NetworkFactory::vf7(u8 kind) {
