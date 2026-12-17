@@ -50,6 +50,9 @@ namespace local {
 
 class LocalNetworkFactory : public transport::NetworkFactory {
 public:
+    u32 vf6();
+    u32 vf8();
+    u32 vf9();
     Unk_245bc18* vf15();
     Unk_245bb18* vf16();
     void vf17(Unk_168e090_arg1* object);
@@ -60,6 +63,9 @@ public:
     void vf26(Unk_16a8f30_arg1* object);
     void vf27(Unk_16a8fb0_arg1* object);
     void vf28(Unk_16a9030_arg1* object);
+    u32 vf30();
+    u32 vf33();
+    u32 vf34();
     u32 vf36();
     Unk_245b638* vf37();
     Unk_245b6a8* vf38();
@@ -78,6 +84,9 @@ public:
 
 class LdnNetworkFactory : public LocalNetworkFactory {
 public:
+    u32 vf6();
+    u32 vf8();
+    u32 vf9();
     Unk_2458be8* vf10();
     Unk_165e060 vf12();
     Unk_245bc18* vf15();
@@ -90,6 +99,9 @@ public:
     void vf26(Unk_16a8f30_arg1* object);
     void vf27(Unk_16a8fb0_arg1* object);
     void vf28(Unk_16a9030_arg1* object);
+    u32 vf30();
+    u32 vf33();
+    u32 vf34();
     u32 vf36();
     Unk_245b638* vf37();
     Unk_245b6a8* vf38();

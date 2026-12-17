@@ -61,6 +61,40 @@ PKMN_OFFSET_ASSERT(Unk_27fc2d8_object, field_38, 0x38);
 extern Unk_27fc2d8_object* Unk_27fc2d8;
 extern u32 Unk_1f452f4;
 
+// 0x710167c440 (D2: Unk_245a3d8's, LocalNetworkFactory's, tail-called),
+// 0x710167c450 (D0)
+Unk_2458be8::~Unk_2458be8() {}
+
+// 0x710167c4c0
+u32 nn::pia::local::LdnNetworkFactory::vf6() {
+    return LocalNetworkFactory::vf6();
+}
+
+// 0x710167c4e0
+u32 nn::pia::local::LdnNetworkFactory::vf8() {
+    return LocalNetworkFactory::vf8();
+}
+
+// 0x710167c4f0
+u32 nn::pia::local::LdnNetworkFactory::vf9() {
+    return LocalNetworkFactory::vf9();
+}
+
+// 0x710167c500
+u32 nn::pia::local::LdnNetworkFactory::vf30() {
+    return LocalNetworkFactory::vf30();
+}
+
+// 0x710167c530
+u32 nn::pia::local::LdnNetworkFactory::vf33() {
+    return LocalNetworkFactory::vf33();
+}
+
+// 0x710167c540
+u32 nn::pia::local::LdnNetworkFactory::vf34() {
+    return LocalNetworkFactory::vf34();
+}
+
 // 0x710167c580
 Unk_2458be8* nn::pia::local::LdnNetworkFactory::vf10() {
     return new (Unk_1652bd0()) Unk_2458be8();
