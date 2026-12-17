@@ -4,25 +4,16 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-class Unk_23f5fa8 {
+#include "unsorted/Unk_23f4660.h"
+
+// The attention view (src/unsorted/Unk_f794c0.h), on Unk_23f4660: its vf10 is
+// its key function, so its vtable, its D0 and the D0's and D1's thunks are
+// emitted here.
+class Unk_23f5fa8 : public Unk_23f4660 {
 public:
-    virtual ~Unk_23f5fa8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    u8 _8[0x5d8];
+    void vf10() override;
+
+    u64 _5d0[2];
     u8 field_5e0;
 };
 PKMN_OFFSET_ASSERT(Unk_23f5fa8, field_5e0, 0x5e0);
