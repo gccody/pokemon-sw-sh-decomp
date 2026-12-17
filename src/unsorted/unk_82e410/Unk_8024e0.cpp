@@ -59,6 +59,21 @@ u32 Unk_802530(s32 kind) {
     return 0;
 }
 
+// The counter Unk_8025a0 hands the blocks' ids out of: its constructor
+// clears it, and its destructor is empty.
+// claims Unk_23ac9f8
+class Unk_23ac9f8 {
+public:
+    Unk_23ac9f8();
+    virtual ~Unk_23ac9f8();
+
+    u32 field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_23ac9f8, field_8, 0x8);
+
+// 0x7100802560
+Unk_23ac9f8::Unk_23ac9f8() : field_8(0) {}
+
 struct Unk_8025a0_Counter {
     u8 _0[0x8];
     u32 field_8;
@@ -72,4 +87,13 @@ void Unk_8025a0(void* self, Unk_8306f0_Block* block) {
         counter->field_8 = 1;
     block->field_0 = counter->field_8;
     ++counter->field_8;
+}
+
+// 0x71008025d0, 0x71008025e0
+Unk_23ac9f8::~Unk_23ac9f8() {}
+
+// 0x7100802630
+void Unk_802630(u8* value) {
+    if (*value < 7)
+        ++*value;
 }

@@ -19,11 +19,3 @@ public:
 
 // 0x7100802330, 0x7100802340
 Unk_23ac9d8::~Unk_23ac9d8() {}
-
-class Unk_23ac9f8 {
-public:
-    virtual ~Unk_23ac9f8();
-};
-
-// 0x71008025d0, 0x71008025e0
-Unk_23ac9f8::~Unk_23ac9f8() {}

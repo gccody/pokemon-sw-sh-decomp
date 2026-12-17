@@ -547,6 +547,40 @@ void Unk_1377780_call(Unk_1377780* self) {
     self->field_318 = 0;
 }
 
+struct Unk_1377ba0_arg1 {
+    void* field_0;
+};
+PKMN_OFFSET_ASSERT(Unk_1377ba0_arg1, field_0, 0x0);
+
+struct Unk_1377ba0_arg2 {
+    u32 field_0;
+    u32 field_4;
+};
+PKMN_OFFSET_ASSERT(Unk_1377ba0_arg2, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_1377ba0_arg2, field_4, 0x4);
+
+struct Unk_1377ba0 {
+    u8 _0[0x60];
+    u8 field_60;
+    u8 _61[0x2af];
+    u32 field_310;
+    u32 field_314;
+};
+PKMN_OFFSET_ASSERT(Unk_1377ba0, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_1377ba0, field_310, 0x310);
+PKMN_OFFSET_ASSERT(Unk_1377ba0, field_314, 0x314);
+
+void Unk_76f7d0(void*, void*);
+
+// 0x7101377ba0
+void Unk_1377ba0_call(Unk_1377ba0* self,
+                      const Unk_1377ba0_arg1* value,
+                      const Unk_1377ba0_arg2* arg2) {
+    Unk_76f7d0(value->field_0, &self->field_60);
+    self->field_310 = arg2->field_0;
+    self->field_314 = arg2->field_4;
+}
+
 struct Unk_1377d30 {
     u8 _0[0x31f];
     u8 field_31f;

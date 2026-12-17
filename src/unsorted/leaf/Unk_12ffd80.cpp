@@ -204,6 +204,22 @@ u8 Unk_130a6d0_call(void* /*unused*/) {
     return r0;
 }
 
+struct Unk_130aa00 {
+    u16 field_0;
+};
+PKMN_OFFSET_ASSERT(Unk_130aa00, field_0, 0x0);
+
+u32 Unk_67c490();
+
+// 0x710130aa00
+bool Unk_130aa00_call(const Unk_130aa00* self) {
+    if (self->field_0 != 0x10) {
+        return false;
+    }
+    u32 r0 = Unk_67c490();
+    return (r0 & 0xff00) == 0x200;
+}
+
 u32 Unk_67c490();
 
 // 0x710130abb0

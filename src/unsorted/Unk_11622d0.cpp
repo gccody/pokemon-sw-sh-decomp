@@ -60,7 +60,11 @@ PKMN_SIZE_ASSERT(Unk_241b570_Bound, 0x18);
 // The callables' other functions: what calls the bound function (0x7101162bc0),
 // what disposes of the storage (nothing) and two that copy it
 // (src/unsorted/leaf/Unk_1160ce0.cpp).
-Unk_1f2da68_Value Unk_1162bc0(Unk_241b570_Bound* bound, u64 arg);
+// 0x7101162bc0
+Unk_1f2da68_Value Unk_1162bc0(Unk_241b570_Bound* bound, u64 arg) {
+    return (bound->object->*bound->function)(arg);
+}
+
 struct Unk_1162bf0;
 struct Unk_1162c10;
 void Unk_1162be0_update();
