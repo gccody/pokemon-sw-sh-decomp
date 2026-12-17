@@ -3911,6 +3911,32 @@ where the class is constructed when it has none.
 destructor thunks, already compiled in `Unk_13cfcd0.cpp`; check.py: 66,186
 matching, 1,192 not matching).
 
+Seven family objects with that vtable shape have a D2 of their own (members
+to destroy), and their D0 and four destructor thunks are copies of it with
+the D2 inlined. familygen writes members as scalars from the factory's
+stores, so it can't give them their destructor. Five are written by hand in
+`src/gflib3/Unk_108d500.cpp`, with their Create. They have no destructor
+declared and an inline `vf_type`, so 40 functions match, and their Creates
+still do:
+
+| Class | What its D2 destroys |
+|---|---|
+| `Unk_2414f88`, `Unk_2416f50` | a pointer at +0x70 that the object owns, given back to its allocator (`std::unique_ptr` with `Unk_23f4660_Deleter`) |
+| `Unk_2414c50` | the same at +0x98, owning a vector of 4-byte values on gflib3's allocator |
+| `Unk_240e2a0`, `Unk_240f100` | vectors on NEX's allocator (freed through 0x71015b9390) of objects of 0x98, 0x20 and 0x70 bytes, each destroyed through its vtable |
+
+The file claims them. `familygen.py` now leaves a claimed class to a file
+that instantiates its Create. A claim alone isn't enough, because a header
+claims `Unk_23f6118` for its destructor while familygen writes its creator.
+
+Two are left:
+
+- `Unk_2412e60` has a flag-first optional of a map with 2- and 4-byte
+  values on NEX's allocator. Its destroy (0x71006a6020) is shared with
+  NEX's code, and its key type isn't known yet.
+- `Unk_2408380`'s destructor has a body: when its reference at +0x60 is set,
+  it hands an empty reference to 0x7101049c20 on a global.
+
 ## What's left of the small functions
 
 After these batches (check.py: 25,626 matching), most of game code's
