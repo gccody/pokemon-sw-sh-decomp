@@ -1,16 +1,17 @@
 // Scope: common
 //
-// Five classes on gflib3's object (src/gflib3/Unk_239a418.h) that
+// Six classes on gflib3's object (src/gflib3/Unk_239a418.h) that
 // Unk_New::Create (src/gflib3/Unk_New.h) makes in the TU of
 // src/gflib3/families/Unk_1085320.cpp, with members of their own to destroy:
 // a pointer the object owns, given back to the allocator it came from, or
-// vectors of NEX objects. Neither their destructor (implicit) nor their
-// vf_type (inline) is a key function, so their vtable comes out where they're
-// constructed, here, and with it the D2, the D0, vf_type's two thunks (bare
-// `sub x0, x0, #N ; b <vf_type>`) and the destructor's four (the D2 inlined
-// into each). tools/familygen.py, which writes such members as scalars,
-// leaves a class claimed here to this file. Placeholder names: rename once
-// the classes are known.
+// vectors of NEX objects. Neither the first five's destructor (implicit) nor
+// their vf_type (inline) is a key function, so their vtable comes out where
+// they're constructed, here, and with it the D2, the D0, vf_type's two thunks
+// (bare `sub x0, x0, #N ; b <vf_type>`) and the destructor's four (the D2
+// inlined into each). Unk_2408380's destructor has a body: it is the key
+// function, defined here (in the original, in a TU of its own). tools/
+// familygen.py, which writes such members as scalars, leaves a class claimed
+// here to this file. Placeholder names: rename once the classes are known.
 #include <memory>
 #include <utility>
 #include <vector>
@@ -250,3 +251,36 @@ public:
 };
 static_assert(sizeof(Unk_2416f50) == 0x98, "Unk_2416f50");
 template Unk_2416f50* Unk_New::Create<Unk_2416f50>(Unk_239a418_Allocator*);
+
+// The value of the global 0x71027d92e8 (src/unsorted/guards/Unk_c380c0.cpp
+// registers its destructor): a system that keeps a reference
+// (src/unsorted/net_request/Unk_1049bd0.cpp).
+extern void* Unk_27d92e8;
+void Unk_1049c20(void* system, Unk_239a418_Ref<Unk_239a418> ref);
+
+// 0x7100f7c1a0 (Create)
+// claims Unk_2408380
+class Unk_2408380 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    // The key function: the D2 0x710101a430, the D0 0x710101a670, their thunks
+    // 0x710101a4f0, 0x710101a730 (+0x48), 0x710101a5b0, 0x710101a7f0 (+0x50).
+    ~Unk_2408380() override;
+    // 0x710101aa00, its thunks 0x710101aaf0 (+0x48) and 0x710101ab00 (+0x50).
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
+
+    Unk_239a418_Ref<Unk_239a418> field_60;
+};
+static_assert(sizeof(Unk_2408380) == 0x68, "Unk_2408380");
+template Unk_2408380* Unk_New::Create<Unk_2408380>(Unk_239a418_Allocator*);
+
+// 0x710101a430
+// It hands the system an empty reference when it holds one itself.
+Unk_2408380::~Unk_2408380() {
+    if (field_60.Get() != nullptr)
+        Unk_1049c20(Unk_27d92e8, Unk_239a418_Ref<Unk_239a418>());
+}

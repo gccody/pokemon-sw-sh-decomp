@@ -3929,13 +3929,17 @@ The file claims them. `familygen.py` now leaves a claimed class to a file
 that instantiates its Create. A claim alone isn't enough, because a header
 claims `Unk_23f6118` for its destructor while familygen writes its creator.
 
-Two are left:
+`Unk_2408380`'s destructor has a body. When its reference at +0x60 is set,
+it hands an empty reference to the system the global 0x71027d92e8 holds
+(`Unk_1049c20`). The destructor is the key function: in the original it's
+in a TU of its own (0x710101a430), apart from its Create. It's written in
+the same file, and so are the system's two reference setters
+(`src/unsorted/net_request/Unk_1049bd0.cpp`). `Unk_1049c20` takes its
+reference by value: 0x710101a8b0 passes it a copy of one it keeps.
 
-- `Unk_2412e60` has a flag-first optional of a map with 2- and 4-byte
-  values on NEX's allocator. Its destroy (0x71006a6020) is shared with
-  NEX's code, and its key type isn't known yet.
-- `Unk_2408380`'s destructor has a body: when its reference at +0x60 is set,
-  it hands an empty reference to 0x7101049c20 on a global.
+`Unk_2412e60` is left. It has a flag-first optional of a map with 2- and
+4-byte values on NEX's allocator. Its destroy (0x71006a6020) is shared with
+NEX's code, and its key type isn't known yet.
 
 ## What's left of the small functions
 
