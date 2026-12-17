@@ -303,12 +303,6 @@ void Unk_239b548::vf3() {
     Unk_7c20_Reset(Unk_2773fb8);
 }
 
-class Unk_23a10b8 : public Unk_7c20_Base, public Unk_7c20_Interface {
-public:
-    ~Unk_23a10b8() override;
-    void vf3() override;
-};
-
 class Unk_23a21c8 : public Unk_7c20_Base, public Unk_7c20_Interface {
 public:
     ~Unk_23a21c8() override;
