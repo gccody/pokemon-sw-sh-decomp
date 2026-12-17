@@ -4,10 +4,11 @@
 // and slot 33 are generated), one of the objects the classes on Unk_23e14a8
 // make (src/unsorted/Unk_23e14a8.cpp, where it is declared by its size only),
 // on Unk_23df130 (vtable 0x71023df140), on Unk_23dcdd0: its constructor, which
-// sets its values and names three of its elements, its slot 69, which tests
-// the object its owner's handle holds while its field_570 is set, a random
-// draw of its field_574, and its destructor's D0 and thunks. Its slots 19, 34
-// and 35 (0x7100d0f3e0, 0x7100d0fc00, 0x7100d0fd40) aren't decompiled yet.
+// sets its values (their types are the ones slots 34 and 35 save and restore)
+// and names three of its elements, its slot 69, which tests the object its
+// owner's handle holds while its field_570 is set, a random draw of its
+// field_574, and its destructor's D0 and thunks. Its slots 19, 34 and 35
+// (0x7100d0f3e0, 0x7100d0fc00, 0x7100d0fd40) aren't decompiled yet.
 // Placeholder names: rename once the classes are known.
 #include <types.h>
 
@@ -86,23 +87,57 @@ public:
     // Called from 0x7100d4aaf0.
     void Unk_d0fad0();
 
+    // Inline: the values the constructor and slot 35 (0x7100d0fd40, not
+    // decompiled) start from. field_560 is set last, as slot 35 stores it:
+    // set in its place, its halfword is merged with the zeros before it.
+    void Unk_Reset() {
+        field_518 = 0;
+        field_51c = 0;
+        field_51e = true;
+        field_520 = 0;
+        field_524 = -1;
+        field_528 = 0;
+        field_52c = 0;
+        field_530 = 0;
+        field_534 = 0;
+        field_538 = 0;
+        field_53c = 0;
+        field_540 = 0;
+        field_544 = 0;
+        field_548 = 0;
+        field_54c = 0;
+        field_54d = 0;
+        for (int i = 0; i < 6; ++i) {
+            field_54e[i] = -1;
+            field_55a[i] = 0;
+        }
+        field_562 = 0;
+        field_563 = false;
+        field_568 = 0;
+        field_560 = 0xff;
+    }
+
     u32 field_518;
     u16 field_51c;
     bool field_51e;
     u32 field_520;
     s16 field_524;
-    u64 field_528;
-    u16 field_530[3];
-    u64 field_538;
-    u64 field_540;
+    u32 field_528;
+    u32 field_52c;
+    u32 field_530;
+    u16 field_534;
+    u32 field_538;
+    u32 field_53c;
+    u32 field_540;
+    u32 field_544;
     u32 field_548;
-    u16 field_54c;
+    u8 field_54c;
+    u8 field_54d;
     s16 field_54e[6];
-    u16 field_55a[2];
-    u16 field_55e;
-    u8 field_560;
-    u8 field_561;
-    u16 field_562;
+    u8 field_55a[6];
+    u16 field_560;
+    u8 field_562;
+    bool field_563;
     u64 field_568;
     bool field_570;
     u32 field_574;
@@ -116,45 +151,24 @@ PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_518, 0x518);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_528, 0x528);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_538, 0x538);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_54e, 0x54e);
-PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_55e, 0x55e);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_55a, 0x55a);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_560, 0x560);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_568, 0x568);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_574, 0x574);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_580, 0x580);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Object, field_590, 0x590);
 
 // 0x7100d0f270
-// NON_MATCHING: the two bytes at 0x560 (0xff and 0) are one halfword store in
-// the original (strh, right after the run of -1s); here they're two byte
-// stores, the second one late. As a halfword field, it merges with the
-// halfword at 0x55e instead (one word store). The rest, the order of the
-// stores included, is the same.
 Unk_d0f270_Object::Unk_d0f270_Object(Unk_239a418_Allocator* allocator,
                                      Unk_ccb8c0_Field78& field_78,
                                      Unk_ccb8c0_Arg* arg)
-    : Unk_23df130(allocator, field_78, arg->GetPointer<Unk_Table>(4)),
-      field_518(0),
-      field_51c(0),
-      field_51e(true),
-      field_520(0),
-      field_524(-1),
-      field_528(0),
-      field_530(),
-      field_538(0),
-      field_540(0),
-      field_548(0),
-      field_54c(0),
-      field_54e{-1, -1, -1, -1, -1, -1},
-      field_55a(),
-      field_55e(0),
-      field_560(0xff),
-      field_561(0),
-      field_562(0),
-      field_568(0),
-      field_570(false),
-      field_574(0),
-      field_580(0),
-      field_588(0),
-      field_590(false) {
+    : Unk_23df130(allocator, field_78, arg->GetPointer<Unk_Table>(4)) {
+    Unk_Reset();
+    field_570 = false;
+    field_574 = 0;
+    field_580 = 0;
+    field_588 = 0;
+    field_590 = false;
     Unk_c6cf50(this, 0x5f17fc11021c480f, -1);
     Unk_c6cf50(this, 0x0538b73ebb59bd5b, -1);
     Unk_c6cf50(this, 0x4097643d8e475f13, -1);
