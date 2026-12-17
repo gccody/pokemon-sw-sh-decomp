@@ -45,6 +45,13 @@ public:
     Message Unk_114a200(const contents::pokecamp::pb::KwSyncData& kwSyncData,
                         Unk_239a418_Allocator* heap);
 
+    // Sends a CookingMatchingData to one peer (Unk_120f9f0.cpp, with the next).
+    bool Unk_120f9f0(const contents::pokecamp::pb::CookingMatchingData& cookingMatchingData,
+                     u64 peer);
+    // A message holding a CookingMatchingData.
+    Message Unk_1210de0(const contents::pokecamp::pb::CookingMatchingData& cookingMatchingData,
+                        Unk_239a418_Allocator* heap);
+
     Unk_241a360* field_168;
 };
 PKMN_OFFSET_ASSERT(Unk_241a398, field_168, 0x168);
