@@ -25,8 +25,16 @@ static_assert(sizeof(Unk_242ed68_Table) == 0x30, "Unk_242ed68_Table");
 
 class Unk_242ed68 : public Unk_239a418 {
 public:
+    // Its type, whose parent is the object's.
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
     ~Unk_242ed68() override;
-    const Unk_239a418_Type* vf_type() override;
+    // 0x71012f8a40, inline: it comes out with the vtable here, and so do its
+    // thunks (0x71012f8b50 at +0x48, 0x71012f8b60 at +0x50).
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     Unk_236d3d8 field_60;
     Unk_242ed68_Table field_170;
