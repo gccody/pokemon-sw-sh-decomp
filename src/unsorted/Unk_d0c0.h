@@ -65,6 +65,23 @@ public:
         }
     }
 
+    // The other's name, and its string object too: that reference added,
+    // stored, then the old one dropped (Unk_d02860_Object's constructor, which
+    // sets Unk_23dcdd0's field_3e0 from a literal: only the drop is left).
+    Unk_5cfaf0_Name& operator=(const Unk_5cfaf0_Name& other) {
+        field_0 = other.field_0;
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        Unk_2399470* string = other.field_18;
+        if (string)
+            static_cast<Unk_239a4f8*>(string)->vf3();
+        Unk_2399470* old = field_18;
+        field_18 = string;
+        if (old)
+            static_cast<Unk_239a4f8*>(old)->vf4();
+        return *this;
+    }
+
     bool operator==(const Unk_5cfaf0_Name& other) const { return field_0 == other.field_0; }
 
     u64 field_0;

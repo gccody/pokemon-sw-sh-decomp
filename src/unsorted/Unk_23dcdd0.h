@@ -11,6 +11,7 @@
 #include "unsorted/Unk_23d4470.h"
 #include "unsorted/Unk_23dc940.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_d0c0.h"
 
 // A class with two callables (vtable 0x71023c14c0: vf0 and vf1 invoke them,
 // 0x7100967200 and 0x7100967220) and a reference to an object, which its
@@ -70,8 +71,6 @@ public:
     virtual ~Unk_23dcdd0_3c0();
 };
 
-class Unk_5cfaf0_Name;
-
 class Unk_23dcdd0 : public Unk_23dc940 {
 public:
     // Its type (0x71027d6230), whose parent is Unk_23dc940's.
@@ -122,10 +121,7 @@ public:
                 Unk_23c1a68_Allocator<std::unique_ptr<Unk_23dcdd0_390, Unk_23f4660_Deleter>>>
         field_390;
     std::unique_ptr<Unk_23dcdd0_3c0, Unk_23f4660_Deleter> field_3c0;
-    u64 field_3e0;
-    const char* field_3e8;
-    u64 field_3f0;
-    Unk_239a418_Ref<Unk_239a418> field_3f8;
+    Unk_5cfaf0_Name field_3e0;
     Unk_239a418_Ref<Unk_239a418> field_400;
     std::vector<Unk_239a418_Ref<Unk_239a418>, Unk_23c1a68_Allocator<Unk_239a418_Ref<Unk_239a418>>>
         field_408;
@@ -140,7 +136,7 @@ public:
 static_assert(sizeof(Unk_23dcdd0) == 0x4b0, "Unk_23dcdd0");
 static_assert(__builtin_offsetof(Unk_23dcdd0, field_390) == 0x390, "Unk_23dcdd0::field_390");
 static_assert(__builtin_offsetof(Unk_23dcdd0, field_3c0) == 0x3c0, "Unk_23dcdd0::field_3c0");
-static_assert(__builtin_offsetof(Unk_23dcdd0, field_3f8) == 0x3f8, "Unk_23dcdd0::field_3f8");
+static_assert(__builtin_offsetof(Unk_23dcdd0, field_3e0) == 0x3e0, "Unk_23dcdd0::field_3e0");
 static_assert(__builtin_offsetof(Unk_23dcdd0, field_408) == 0x408, "Unk_23dcdd0::field_408");
 static_assert(__builtin_offsetof(Unk_23dcdd0, field_438) == 0x438, "Unk_23dcdd0::field_438");
 static_assert(__builtin_offsetof(Unk_23dcdd0, field_448) == 0x448, "Unk_23dcdd0::field_448");
