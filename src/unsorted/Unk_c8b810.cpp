@@ -62,7 +62,7 @@ bool Unk_23dea98::vf10(void* arg, bool flag) {
 }
 
 // 0x7100c8bb90
-u32 Unk_23dea98::vf12() {
+bool Unk_23dea98::vf12() {
     return Unk_23dc940::vf12();
 }
 

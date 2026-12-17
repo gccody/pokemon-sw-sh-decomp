@@ -49,6 +49,17 @@ public:
 };
 static_assert(sizeof(Unk_23c1a68_Event) == 0xc, "Unk_23c1a68_Event");
 
+// A vector of four floats (src/unsorted/Unk_d10200.cpp's Unk_1f07bd0 holds
+// (1, 1, 1, 0)), kept as its two doublewords: Unk_23c1a68's field_a0 and
+// field_b0. Some objects copy it whole (src/unsorted/Unk_d10200.cpp), others
+// by its halves, the second first (src/field/content/Unk_d04da0.cpp,
+// src/unsorted/Unk_d56dd0.cpp), with field_c0 set after.
+struct Unk_23c1a68_Vec {
+    u64 field_0;
+    u64 field_8;
+};
+static_assert(sizeof(Unk_23c1a68_Vec) == 0x10, "Unk_23c1a68_Vec");
+
 // The class whose type getter (0x7100967240, its type 0x71027771d8) is the
 // parent of Unk_23c1a68's: two below the object (its type's parent is
 // Unk_27771e8's, Unk_239c050's). Only its getter is known; it stays out of line.
@@ -81,10 +92,8 @@ public:
     u64 field_88;
     u64 field_90;
     u64 field_98;
-    u64 field_a0;
-    u64 field_a8;
-    u64 field_b0;
-    u64 field_b8;
+    Unk_23c1a68_Vec field_a0;
+    Unk_23c1a68_Vec field_b0;
     u8 field_c0;
     u64 field_c8;
     u64 field_d0;

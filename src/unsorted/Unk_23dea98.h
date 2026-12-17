@@ -34,7 +34,7 @@ public:
     ~Unk_23dea98() override {}
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
     bool vf10(void* arg, bool flag) override;
-    u32 vf12() override;
+    bool vf12() override;
     bool vf13(void* arg,
               Unk_239a418_Ref<Unk_239a418> a,
               Unk_239a418_Ref<Unk_239a418> b,

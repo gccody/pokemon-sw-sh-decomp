@@ -5,9 +5,11 @@
 // (src/unsorted/Unk_23e14a8.h, where it is declared by its size only), on
 // Unk_ce3a10_Object (src/field/content/Unk_ce3a10.cpp, declared in
 // src/unsorted/Unk_d56dd0.h): its constructor, which reads two values from
-// its table and names four of the base's elements, and its destructor's D0
-// and thunks. Its own slots 8, 10, 12, 13 and 19 (0x7100d11460, 0x7100d103d0,
-// 0x7100d10680, 0x7100d10750, 0x7100d10bd0) aren't decompiled yet.
+// its table and names four of the base's elements, its slots 12 (whether
+// gflib3's system takes its handle) and 19 (which, while field_580 is set,
+// trades vectors with the player's object), what makes its two vectors the
+// base's, and its destructor's D0 and thunks. Its own slots 8, 10 and 13
+// (0x7100d11460, 0x7100d103d0, 0x7100d10750) aren't decompiled yet.
 // Placeholder names: rename once the classes are known.
 #include "unsorted/Unk_d56dd0.h"
 
@@ -15,18 +17,8 @@
 
 #include "gflib3/Unk_239a418.h"
 
-// A vector of four floats, kept with 4-byte alignment (as
-// src/contents/pokecamp/source/Unk_1172690.h has it).
-struct Unk_d10200_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-};
-PKMN_SIZE_ASSERT(Unk_d10200_Vec, 0x10);
-
 // The scale (1, 1, 1, 0) a transform is reset to.
-extern const Unk_d10200_Vec Unk_1f07bd0;
+extern const Unk_23c1a68_Vec Unk_1f07bd0;
 
 // Unk_23dcdd0's functions on the elements of its field_448 whose first word
 // is the name given (0x7100c6cf50 and 0x7100c6d400, not decompiled): the
@@ -36,10 +28,51 @@ extern const Unk_d10200_Vec Unk_1f07bd0;
 void Unk_c6cf50(Unk_23dcdd0* self, const u64& name, s32 index);
 void Unk_c6d400(Unk_23dcdd0* self, const u64& name, bool flag);
 
-// Its destructor is inline and none of its slots is declared here, so its
-// vtable, its D0 (0x7100d11520) and its destructor thunks
-// (0x7100d115f0/0x7100d11640 for +0x48, 0x7100d11870/0x7100d118c0 for +0x50)
-// are emitted with its constructor. Its D2 is the base's (inlined into them).
+// gflib3's system and what vf12 asks it (as src/unsorted/Unk_c00060.cpp
+// declares them): Unk_b33510 (src/unsorted/unk_b2b110/Unk_b33500.cpp) is
+// given the object's handle, taken over as an object's reference.
+struct Unk_b4c060;
+class Unk_b33500_Self : public Unk_239a418 {};
+
+struct Unk_d10680_Global {
+    u8 _0[0x78];
+    const Unk_b4c060* field_78;
+};
+PKMN_OFFSET_ASSERT(Unk_d10680_Global, field_78, 0x78);
+
+extern Unk_d10680_Global* Unk_24ba5a8;
+
+Unk_239a418_Ref<Unk_b33500_Self> Unk_b4c060_call(const Unk_b4c060* self);
+bool Unk_b33510(const Unk_b33500_Self* self, Unk_239a418_Ref<Unk_239a418> ref);
+
+// A handle's reference, kept as an object's: taken over, not added to (as
+// src/unsorted/Unk_c0caf0.h's Unk_23d8db0_TakeRef).
+static Unk_239a418_Ref<Unk_239a418> Unk_d10680_TakeRef(
+    Unk_239a418_Ref<Unk_239a418_Handle>&& handle) {
+    Unk_239a418_Ref<Unk_239a418> ref;
+    ref.m_ptr = reinterpret_cast<Unk_239a418*>(handle.Release());
+    return ref;
+}
+
+// The player's object, as vf19 uses it (its type is the one
+// src/unsorted/Unk_cff770.cpp looks for).
+class Unk_23ea168 : public Unk_23c1a68 {};
+
+// The field objects' manager (src/unsorted/Unk_cff770.cpp) and its lookup of
+// the player's object (0x7100c9f940, not decompiled), which
+// src/unsorted/Unk_cff770.cpp has inlined: the first of its objects that is
+// an Unk_23ea168 and whose slot 17 gives false, or null. Its second argument
+// only names what it looks for (it isn't read).
+struct Unk_c9f940_Manager;
+struct Unk_c9f940_Tag {};
+Unk_23ea168* Unk_c9f940(Unk_c9f940_Manager* manager, const Unk_c9f940_Tag& tag);
+
+extern Unk_c9f940_Manager* Unk_27d6158;
+
+// Its slot 12 is its key function: its vtable, its D0 (0x7100d11520) and its
+// destructor thunks (0x7100d115f0/0x7100d11640 for +0x48,
+// 0x7100d11870/0x7100d118c0 for +0x50) are emitted here. Its D2 is the base's
+// (inlined into them).
 // 16-byte aligned, as the objects are.
 class alignas(16) Unk_d10200_Object : public Unk_ce3a10_Object {
 public:
@@ -48,13 +81,18 @@ public:
                       Unk_ccb8c0_Arg* arg);
     // Inline: the class has nothing of its own to destroy.
     ~Unk_d10200_Object() override {}
+    bool vf12() override;
+    void vf19() override;
+
+    // 0x7100d11430: field_560 and field_570 made the base's field_b0 and
+    // field_a0.
+    void Unk_d11430();
 
     f32 field_550;
     f32 field_554;
     u8 _558[8];
-    u64 field_560;
-    u64 field_568;
-    Unk_d10200_Vec field_570;
+    Unk_23c1a68_Vec field_560;
+    Unk_23c1a68_Vec field_570;
     bool field_580;
     u32 field_584;
 };
@@ -77,8 +115,7 @@ Unk_d10200_Object::Unk_d10200_Object(Unk_239a418_Allocator* allocator,
     : Unk_ce3a10_Object(allocator, field_78, arg),
       field_550(0.0f),
       field_554(0.0f),
-      field_560(0),
-      field_568(0),
+      field_560(),
       field_570(Unk_1f07bd0),
       field_580(false),
       field_584(0) {
@@ -91,4 +128,33 @@ Unk_d10200_Object::Unk_d10200_Object(Unk_239a418_Allocator* allocator,
     Unk_c6cf50(this, 0xd73352b88c8b98c4, -1);
     Unk_c6d400(this, 0xb9dd6bd97cfbeb28, true);
     Unk_c6d400(this, 0xd73352b88c8b98c4, true);
+}
+
+// 0x7100d10680: the base's, and when that took, whether gflib3's system takes
+// the object's handle.
+bool Unk_d10200_Object::vf12() {
+    if (!Unk_ce3a10_Object::vf12())
+        return false;
+    Unk_239a418_Ref<Unk_b33500_Self> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
+    return Unk_b33510(system.m_ptr, Unk_d10680_TakeRef(vf2()));
+}
+
+// 0x7100d10bd0: the base's, then, while field_580 is set, the player's
+// object's field_b0 made its own and its own field_a0 the player's.
+void Unk_d10200_Object::vf19() {
+    Unk_ce3a10_Object::vf19();
+    Unk_23ea168* player = Unk_c9f940(Unk_27d6158, Unk_c9f940_Tag());
+    if (field_580 && player != nullptr) {
+        field_b0 = player->field_b0;
+        field_c0 = 1;
+        player->field_a0 = field_a0;
+        player->field_c0 = 1;
+    }
+}
+
+// 0x7100d11430
+void Unk_d10200_Object::Unk_d11430() {
+    field_b0 = field_560;
+    field_a0 = field_570;
+    field_c0 = 1;
 }

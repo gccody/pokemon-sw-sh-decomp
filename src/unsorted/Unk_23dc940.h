@@ -73,7 +73,7 @@ public:
     // Unk_23dcdd0's passes both arguments on.
     virtual bool vf10(void* arg, bool flag);
     virtual u8 vf11() { return field_1e0; }
-    virtual u32 vf12();
+    virtual bool vf12();
     virtual bool vf13(void*,
                       Unk_239a418_Ref<Unk_239a418>,
                       Unk_239a418_Ref<Unk_239a418>,
@@ -151,8 +151,7 @@ public:
     u64 field_2c0;
     std::vector<u64, Unk_23c1a68_Allocator<u64>> field_2c8;
     u64 field_2f8;
-    u64 field_300;
-    u64 field_308;
+    Unk_23c1a68_Vec field_300;
     u64 field_310;
     u64 field_318;
     u64 field_320;

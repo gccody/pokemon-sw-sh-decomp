@@ -83,7 +83,7 @@ public:
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
     void vf8() override;
     bool vf10(void* arg, bool flag) override;
-    u32 vf12() override;
+    bool vf12() override;
     bool vf13(void*,
               Unk_239a418_Ref<Unk_239a418>,
               Unk_239a418_Ref<Unk_239a418>,
