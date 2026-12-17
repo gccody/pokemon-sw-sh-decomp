@@ -7,18 +7,28 @@
 // vtables, their members are what the creators store after Unk_23f4660's
 // constructor.
 // Written by tools/familygen.py: regenerate, don't edit.
+#include <utility>
+
 #include <nn/os.h>
 
 #include "gflib3/Unk_790260.h"
 #include "gflib3/Unk_New.h"
 
+// A new T, held. Inline: where the factory isn't inlined (a big T), the
+// Unk_New the factory is called on is this helper's, which the inliner puts
+// first on the creator's stack, above the name.
+template <class T, class... Args>
+inline Unk_239a418_Ref<T> Unk_790260_Make(Unk_239a418_Allocator* allocator, Args&&... args) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(allocator, std::forward<Args>(args)...));
+}
+
 template <class T>
 Unk_239a418_Ref<T> Unk_790260_Owner::Create(Unk_Ref parent, const char* name) {
     if (!parent.m_ptr)
         nn::diag::detail::AbortImpl("", "", "", 0);
-    // Unk_23f4660's constructor (not decompiled) is declared with a u64 there.
-    Unk_239a418_Ref<T> result(
-        Unk_New().Create<T>(field_8, this, reinterpret_cast<u64>(name), u64(field_a8)));
+    // The name is passed as it is (the factory, when it isn't inlined, gets
+    // the parameter's own place); the others are copies.
+    Unk_239a418_Ref<T> result = Unk_790260_Make<T>(field_8, this, name, u64(field_a8));
     // Through the result, not the new object: clang then computes the
     // object's interface again for the vector's reference, as the original does.
     result.m_ptr->Unk_e7fe20(parent);
@@ -379,6 +389,1548 @@ public:
 };
 static_assert(sizeof(Unk_23c7dd0) == 0x5e0, "Unk_23c7dd0");
 template Unk_239a418_Ref<Unk_23c7dd0> Unk_790260_Owner::Create<Unk_23c7dd0>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac5da0
+// 0x7100ac5f20: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23c9660_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9660_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23c9660 : public Unk_23c9660_Parent {
+public:
+    using Unk_23c9660_Parent::Unk_23c9660_Parent;
+    ~Unk_23c9660() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23c9660) == 0x850, "Unk_23c9660");
+template Unk_239a418_Ref<Unk_23c9660> Unk_790260_Owner::Create<Unk_23c9660>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac61b0
+// 0x7100ac6330: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23c9788_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9788_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23c9788 : public Unk_23c9788_Parent {
+public:
+    using Unk_23c9788_Parent::Unk_23c9788_Parent;
+    ~Unk_23c9788() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23c9788) == 0x850, "Unk_23c9788");
+template Unk_239a418_Ref<Unk_23c9788> Unk_790260_Owner::Create<Unk_23c9788>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac65c0
+// 0x7100ac6740: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23c9c78_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9c78_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23c9c78 : public Unk_23c9c78_Parent {
+public:
+    using Unk_23c9c78_Parent::Unk_23c9c78_Parent;
+    ~Unk_23c9c78() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23c9c78) == 0x850, "Unk_23c9c78");
+template Unk_239a418_Ref<Unk_23c9c78> Unk_790260_Owner::Create<Unk_23c9c78>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac69d0
+// 0x7100ac6b50: its factory, not inlined (emitted here)
+// Its first members are its parent's: they're stored before its vtable is loaded.
+class alignas(16) Unk_23cc148_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23cc148_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+};
+class alignas(16) Unk_23cc148 : public Unk_23cc148_Parent {
+public:
+    using Unk_23cc148_Parent::Unk_23cc148_Parent;
+    ~Unk_23cc148() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+
+    u64 field_848 = 0;
+    u64 field_850 = 0;
+    u64 field_858;
+};
+static_assert(sizeof(Unk_23cc148) == 0x860, "Unk_23cc148");
+template Unk_239a418_Ref<Unk_23cc148> Unk_790260_Owner::Create<Unk_23cc148>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac6df0
+// 0x7100ac6f70: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23c9028_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9028_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23c9028 : public Unk_23c9028_Parent {
+public:
+    using Unk_23c9028_Parent::Unk_23c9028_Parent;
+    ~Unk_23c9028() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23c9028) == 0x850, "Unk_23c9028");
+template Unk_239a418_Ref<Unk_23c9028> Unk_790260_Owner::Create<Unk_23c9028>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac7880
+// 0x7100ac7a00: its factory, not inlined (emitted here)
+// Its first members are its parent's: they're stored before its vtable is loaded.
+class alignas(16) Unk_23cbe10_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23cbe10_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+};
+class alignas(16) Unk_23cbe10 : public Unk_23cbe10_Parent {
+public:
+    using Unk_23cbe10_Parent::Unk_23cbe10_Parent;
+    ~Unk_23cbe10() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+
+    u64 field_848 = 0;
+    u64 field_850 = 0;
+    u64 field_858;
+};
+static_assert(sizeof(Unk_23cbe10) == 0x860, "Unk_23cbe10");
+template Unk_239a418_Ref<Unk_23cbe10> Unk_790260_Owner::Create<Unk_23cbe10>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac7ca0
+// 0x7100ac7e20: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23c9150_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9150_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23c9150 : public Unk_23c9150_Parent {
+public:
+    using Unk_23c9150_Parent::Unk_23c9150_Parent;
+    ~Unk_23c9150() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23c9150) == 0x850, "Unk_23c9150");
+template Unk_239a418_Ref<Unk_23c9150> Unk_790260_Owner::Create<Unk_23c9150>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac8310
+// 0x7100ac8490: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23cc7a0_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23cc7a0_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23cc7a0 : public Unk_23cc7a0_Parent {
+public:
+    using Unk_23cc7a0_Parent::Unk_23cc7a0_Parent;
+    ~Unk_23cc7a0() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23cc7a0) == 0x850, "Unk_23cc7a0");
+template Unk_239a418_Ref<Unk_23cc7a0> Unk_790260_Owner::Create<Unk_23cc7a0>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac8720
+// 0x7100ac88a0: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23c9278_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9278_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23c9278 : public Unk_23c9278_Parent {
+public:
+    using Unk_23c9278_Parent::Unk_23c9278_Parent;
+    ~Unk_23c9278() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23c9278) == 0x850, "Unk_23c9278");
+template Unk_239a418_Ref<Unk_23c9278> Unk_790260_Owner::Create<Unk_23c9278>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac91e0
+// 0x7100ac9360: its factory, not inlined (emitted here)
+// Its first members are its parent's: they're stored before its vtable is loaded.
+class alignas(16) Unk_23c9988_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9988_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+};
+class alignas(16) Unk_23c9988 : public Unk_23c9988_Parent {
+public:
+    using Unk_23c9988_Parent::Unk_23c9988_Parent;
+    ~Unk_23c9988() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+
+    u64 field_848 = 0;
+    u64 field_850 = 0;
+    u64 field_858;
+};
+static_assert(sizeof(Unk_23c9988) == 0x860, "Unk_23c9988");
+template Unk_239a418_Ref<Unk_23c9988> Unk_790260_Owner::Create<Unk_23c9988>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100ac9600
+// 0x7100ac9780: its factory, not inlined (emitted here)
+// Its first members are its parent's: they're stored before its vtable is loaded.
+class alignas(16) Unk_23cbbc8_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23cbbc8_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+};
+class alignas(16) Unk_23cbbc8 : public Unk_23cbbc8_Parent {
+public:
+    using Unk_23cbbc8_Parent::Unk_23cbbc8_Parent;
+    ~Unk_23cbbc8() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+
+    u64 field_848 = 0;
+    u64 field_850 = 0;
+    u64 field_858 = 0;
+    u64 field_860 = 0;
+    u64 field_868 = 0;
+};
+static_assert(sizeof(Unk_23cbbc8) == 0x870, "Unk_23cbbc8");
+template Unk_239a418_Ref<Unk_23cbbc8> Unk_790260_Owner::Create<Unk_23cbbc8>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100aca270
+// 0x7100aca3f0: its factory, not inlined (emitted here)
+// Its first members are its parent's: they're stored before its vtable is loaded.
+class alignas(16) Unk_23ca2e0_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23ca2e0_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848 = 0;
+};
+class alignas(16) Unk_23ca2e0 : public Unk_23ca2e0_Parent {
+public:
+    using Unk_23ca2e0_Parent::Unk_23ca2e0_Parent;
+    ~Unk_23ca2e0() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+
+    u64 field_850 = 0;
+    u64 field_858 = 0;
+    u64 field_860 = 0;
+    u64 field_868 = 0;
+    u64 field_870 = 0;
+    u64 field_878 = 0;
+};
+static_assert(sizeof(Unk_23ca2e0) == 0x880, "Unk_23ca2e0");
+template Unk_239a418_Ref<Unk_23ca2e0> Unk_790260_Owner::Create<Unk_23ca2e0>(Unk_Ref parent,
+                                                                            const char* name);
+
+// 0x7100aca6a0
+// 0x7100aca820: its factory, not inlined (emitted here)
+// Its members are its parent's: they're stored before its vptrs.
+class alignas(16) Unk_23c9ff0_Parent : public Unk_23f4660 {
+public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_23c9ff0_Parent() override;
+
+    u8 field_5cb;
+    u32 field_5cc;
+    u64 field_5d0 = 0;
+    u8 field_5d8 = 0x1;
+    u8 field_5d9;
+    u16 field_5da;
+    u32 field_5dc;
+    u64 field_5e0 = 0;
+    u64 field_5e8 = 0;
+    u64 field_5f0 = 0;
+    u64 field_5f8 = 0;
+    u64 field_600 = 0;
+    u32 field_608 = 0;
+    u32 field_60c;
+    u64 field_610 = 0;
+    u64 field_618 = 0;
+    u64 field_620 = 0;
+    u64 field_628 = 0;
+    u64 field_630 = 0;
+    u64 field_638 = 0;
+    u32 field_640 = 0x8;
+    u32 field_644;
+    u64 field_648;
+    u64 field_650;
+    u64 field_658;
+    u64 field_660;
+    u64 field_668;
+    u64 field_670 = 0;
+    u64 field_678;
+    u32 field_680 = 0x8;
+    u32 field_684;
+    u64 field_688;
+    u64 field_690;
+    u64 field_698;
+    u64 field_6a0;
+    u64 field_6a8;
+    u64 field_6b0 = 0;
+    u64 field_6b8;
+    u32 field_6c0 = 0x8;
+    u32 field_6c4;
+    u64 field_6c8;
+    u64 field_6d0;
+    u64 field_6d8;
+    u64 field_6e0;
+    u64 field_6e8;
+    u64 field_6f0 = 0;
+    u64 field_6f8;
+    u32 field_700 = 0x8;
+    u32 field_704;
+    u64 field_708;
+    u64 field_710;
+    u64 field_718;
+    u64 field_720;
+    u64 field_728;
+    u64 field_730 = 0;
+    u64 field_738;
+    u32 field_740 = 0x8;
+    u32 field_744;
+    u64 field_748;
+    u64 field_750;
+    u64 field_758;
+    u64 field_760;
+    u64 field_768;
+    u64 field_770 = 0;
+    u64 field_778;
+    u32 field_780 = 0x8;
+    u32 field_784;
+    u64 field_788;
+    u64 field_790;
+    u64 field_798;
+    u64 field_7a0;
+    u64 field_7a8;
+    u64 field_7b0 = 0;
+    u64 field_7b8;
+    u32 field_7c0 = 0x8;
+    u32 field_7c4;
+    u64 field_7c8;
+    u64 field_7d0;
+    u64 field_7d8;
+    u64 field_7e0;
+    u64 field_7e8;
+    u64 field_7f0 = 0;
+    u64 field_7f8;
+    u32 field_800 = 0x8;
+    u32 field_804;
+    u64 field_808;
+    u64 field_810;
+    u64 field_818;
+    u64 field_820;
+    u64 field_828;
+    u64 field_830 = 0;
+    u64 field_838;
+    u64 field_840 = 0;
+    u64 field_848;
+};
+class alignas(16) Unk_23c9ff0 : public Unk_23c9ff0_Parent {
+public:
+    using Unk_23c9ff0_Parent::Unk_23c9ff0_Parent;
+    ~Unk_23c9ff0() override;
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+};
+static_assert(sizeof(Unk_23c9ff0) == 0x850, "Unk_23c9ff0");
+template Unk_239a418_Ref<Unk_23c9ff0> Unk_790260_Owner::Create<Unk_23c9ff0>(Unk_Ref parent,
                                                                             const char* name);
 
 // 0x7100e617e0
