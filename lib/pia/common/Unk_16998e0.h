@@ -71,6 +71,8 @@ void Unk_1653900(void* self);                     // clears an Unk_1652c70
 // callback.
 struct Unk_1655190;
 struct Unk_1655080 {
+    Unk_1655080();
+
     void Unk_1655110();                                   // reset
     void Unk_16551b0(nn::pia::Unk_165e060 result);        // state 2, callback
     void Unk_1655220(nn::pia::Unk_165e060 result);        // state 3, callback
@@ -88,6 +90,7 @@ PKMN_OFFSET_ASSERT(Unk_1655080, field_28, 0x28);
 PKMN_SIZE_ASSERT(Unk_1655080, 0x30);
 void Unk_1655170_update(u64 self);              // its destructor (empty)
 u32 Unk_1655190_update(Unk_1655190* self);      // state 1
+void Unk_1655290(void* self);                   // state 4 (cancelled), callback
 
 // A list the protocol checks addresses against (placeholder: only its slot 6 is
 // called).
@@ -158,6 +161,8 @@ public:
     virtual ~Unk_1655760();
 
     void Unk_1655850(bool arg);  // starts it
+    bool Unk_16559c0();
+    u32 Unk_1655950();           // its state
     bool Unk_1655a80();          // whether it's running
 
     u8 _8[0x28 - 0x8];

@@ -26,15 +26,21 @@ public:
 }  // namespace pia
 }  // namespace nn
 
-class Unk_245f5f8 : public nn::pia::common::StepSequenceJob {
+namespace nn {
+namespace pia {
+namespace session {
+class LeaveSessionJob : public nn::pia::common::StepSequenceJob {
 public:
-    virtual ~Unk_245f5f8();
+    virtual ~LeaveSessionJob();
 };
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
 namespace nn {
 namespace pia {
 namespace nex {
-class NexMatchLeaveSessionJob : public Unk_245f5f8 {
+class NexMatchLeaveSessionJob : public nn::pia::session::LeaveSessionJob {
 public:
     virtual ~NexMatchLeaveSessionJob();
     virtual void vf2();

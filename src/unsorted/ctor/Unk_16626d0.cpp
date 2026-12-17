@@ -48,18 +48,6 @@ public:
     ~Unk_2457418() override;
 };
 
-class Unk_245f5f8 {
-public:
-    Unk_245f5f8();
-    virtual ~Unk_245f5f8();
-};
-
-class Unk_2457d08 : public Unk_245f5f8 {
-public:
-    Unk_2457d08();
-    ~Unk_2457d08() override;
-};
-
 class Unk_245f368 {
 public:
     Unk_245f368();
@@ -126,9 +114,6 @@ Unk_24573a8::Unk_24573a8() {}
 
 // 0x7101662760
 Unk_2457418::Unk_2457418() {}
-
-// 0x710166a5c0
-Unk_2457d08::Unk_2457d08() {}
 
 // 0x710166ae70
 Unk_2457e38::Unk_2457e38() {}

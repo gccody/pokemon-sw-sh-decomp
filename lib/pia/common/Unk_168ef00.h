@@ -10,7 +10,8 @@
 //   vtable 0x710245a8b8), from session::CreateSessionJob.
 //
 // The base classes keep the placeholder names their constructors have (after
-// their vtables, Unk_<vtable start>), as in lib/pia/common/Unk_168f910.h. The
+// their vtables, Unk_<vtable start>), as in lib/pia/common/Unk_168f910.h,
+// except session::LeaveSessionJob (lib/pia/common/Unk_1726390.cpp). The
 // steps' names are the strings stored with them ("Class::Function"); other
 // names are placeholders (lib/pia/README.md).
 #include "pia/common/Unk_16998e0.h"
@@ -47,7 +48,7 @@ public:
     virtual void vf25();
     virtual void vf26();
     virtual void vf27();
-    virtual void vf28();
+    virtual bool vf28();
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
@@ -68,23 +69,141 @@ public:
     virtual void vf46();
 };
 
+namespace nn {
+namespace pia {
+namespace common {
+
+// The peers' list (lib/pia/common/Unk_1734ed0.h has its other members).
+class Unk_1734ed0 {
+public:
+    s32 Unk_1735b90(u32 value) const;
+};
+
+}  // namespace common
+
+namespace session {
+
+// The session's status check (RTTI N2nn3pia7session21SessionStatusCheckJobE).
+class SessionStatusCheckJob : public common::StepSequenceJob {
+public:
+    Unk_165e060 Unk_1733f00();  // stops it
+};
+
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
+
+// What the object behind Unk_27fc0a8 tells about the session (placeholder).
+class Unk_27fc0a8_listener {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();  // the session is being left
+};
+
+// A job of the object behind Unk_27fc0a8 (placeholder): a leave stops it with
+// a result of its own.
+class Unk_27fc0a8_job : public nn::pia::common::StepSequenceJob {
+public:
+    void Unk_Stop(const nn::pia::Unk_165e060& result) {
+        field_fb = true;
+        field_100 = result;
+    }
+
+    u8 _58[0xfb - 0x58];
+    bool field_fb;
+    u8 _fc[0x100 - 0xfc];
+    nn::pia::Unk_165e060 field_100;
+};
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_job, field_fb, 0xfb);
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_job, field_100, 0x100);
+
 // The object behind the global Unk_27fc0a8 (as lib/pia/common/Unk_168f910.h
-// declares it): its networks, the current one's index and values per network.
+// declares it): its networks, the current one's index (the other one is the
+// buffer) and values per network.
 struct Unk_27fc0a8_type {
-    u8 _0[0x162];
+    u8 _0[0x8];
+    Unk_27fc0a8_listener* field_8;
+    nn::pia::session::SessionStatusCheckJob* field_10;
+    u8 _18[0x70 - 0x18];
+    Unk_27fc0a8_job* field_70;
+    u8 _78[0xb8 - 0x78];
+    nn::pia::common::Unk_1734ed0* field_b8;
+    u8 _c0[0xd4 - 0xc0];
+    u32 field_d4;  // the host migration's state
+    u8 _d8[0x15d - 0xd8];
+    bool field_15d;
+    u8 _15e[0x162 - 0x15e];
     u8 field_162;
     Unk_27fc0a8_network* field_168[3];
     u32 field_180[3];
 };
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_b8, 0xb8);
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_d4, 0xd4);
+PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_15d, 0x15d);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_162, 0x162);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_168, 0x168);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_type, field_180, 0x180);
 
 extern Unk_27fc0a8_type* Unk_27fc0a8;
 
+u32 Unk_172be20(void* self);                          // its state (0 to 9)
 void Unk_172e100(Unk_27fc0a8_type* self, u32 value);  // sets the current network's value
+void Unk_172e120(Unk_27fc0a8_type* self, u32 value);  // sets the other network's value
 void Unk_172e0d0(Unk_27fc0a8_type* self, u32 value);  // sets another value of the current network
 void Unk_172e150(Unk_27fc0a8_type* self, u16 value);  // sets a 16-bit value of the current network
+bool Unk_172c120(Unk_27fc0a8_type* self);
+bool Unk_172c070(Unk_27fc0a8_type* self);
+void Unk_172a9f0(Unk_27fc0a8_type* self, u32 value);
+// Leaf getters of it (lib/nx_middleware/leaf/Unk_1721740.cpp), with types of
+// their own; callers use the low 16 bits.
+struct Unk_172be60;
+struct Unk_172c050;
+struct Unk_1734ab0;
+u16 Unk_172be60_get(const Unk_172be60* self);
+u16 Unk_172c050_call(const Unk_172c050* self);
+void Unk_1734ab0_call(Unk_1734ab0* self);
+
+// What runs the jobs (the global Unk_27fa890, lib/pia/common/Unk_1654a80.h):
+// the tick it last ran them at.
+struct Unk_27fa890_type {
+    u8 _0[0x30];
+    u64 field_30;
+};
+PKMN_OFFSET_ASSERT(Unk_27fa890_type, field_30, 0x30);
+extern Unk_27fa890_type* Unk_27fa890;
+const s64* Unk_165c6b0();  // the ticks in a millisecond
+
+// The mesh (the object behind the global Unk_27fb2d8; placeholder type, after
+// its getter at 0x71016a8390). The leaf functions that read and set its fields
+// (lib/nx_middleware/leaf/Unk_168ab60.cpp) take it as types of their own.
+struct Unk_16a8390;
+extern Unk_16a8390* Unk_27fb2d8;
+struct Unk_16a7b10;
+struct Unk_16a6bd0;
+struct Unk_16a7cc0;
+struct Unk_16a7c70;
+bool Unk_16a7b10_check(const Unk_16a7b10* self);
+bool Unk_16a6bd0_get(const Unk_16a6bd0* self);
+void Unk_16a7cc0_set(Unk_16a7cc0* self, bool value);
+void Unk_16a7c70_set(Unk_16a7c70* self, bool value);
+nn::pia::Unk_165e060 Unk_16a6a80(Unk_16a8390* self, Unk_1655080* context);  // leaves, migrating the host
+nn::pia::Unk_165e060 Unk_16a7510(Unk_16a8390* self, Unk_1655080* context);  // leaves
+
+// The global Unk_27fac38 (lib/pia/common/Unk_174be20.h): how long the last
+// leave took, in milliseconds.
+struct Unk_27fac38_type {
+    u8 _0[0x2e4];
+    s32 field_2e4;
+};
+PKMN_OFFSET_ASSERT(Unk_27fac38_type, field_2e4, 0x2e4);
+extern Unk_27fac38_type Unk_27fac38;
 
 // What a LocalMatchCreateSessionJob is created with (placeholder).
 class Unk_168f1e0_arg1 {
@@ -138,15 +257,63 @@ PKMN_OFFSET_ASSERT(Unk_245f3e8, field_114, 0x114);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_120, 0x120);
 PKMN_SIZE_ASSERT(Unk_245f3e8, 0x138);
 
-// session::LeaveSessionJob (RTTI N2nn3pia7session15LeaveSessionJobE, vtable 0x710245f608).
-class Unk_245f5f8 : public nn::pia::common::StepSequenceJob {
-public:
-    Unk_245f5f8();
-    ~Unk_245f5f8() override;
+namespace nn {
+namespace pia {
+namespace session {
 
-    u8 _58[0xa8 - 0x58];
+// RTTI N2nn3pia7session15LeaveSessionJobE, vtable 0x710245f608 (members in
+// lib/pia/common/Unk_1726390.cpp). Abstract: its slot 11 is pure.
+class LeaveSessionJob : public common::StepSequenceJob {
+public:
+    LeaveSessionJob();
+    ~LeaveSessionJob() override;
+
+    void vf5() override;
+    virtual void vf6();   // leaves the mesh
+    virtual void vf7();   // cleans the mesh up
+    virtual void vf8();   // leaves the current matchmake session
+    virtual void vf9();   // sends the monitoring data
+    virtual void vf10();  // the same
+    virtual bool vf11() = 0;
+    virtual void vf12();
+    virtual void vf13();  // leaves the current matchmake session
+    // The host migration's timeout, in milliseconds. Inline in the original:
+    // the copy the vtables use is the LAN job's TU's
+    // (lib/pia/common/Unk_166a5c0.cpp).
+    virtual s32 vf14();
+    virtual void vf15();
+
+    Unk_165e060 Unk_1726430(Unk_1655080* context);  // starts it
+    common::Unk_165bb20_result WaitForcedTerminatingOfJointSessionJob();
+    common::Unk_165bb20_result SendMonitoringData();
+    common::Unk_165bb20_result LeaveMesh();
+    common::Unk_165bb20_result WaitLeaveMeshWithHostMigration();
+    common::Unk_165bb20_result WaitLeaveMesh();
+    common::Unk_165bb20_result WaitHostMigrated();
+    common::Unk_165bb20_result MeshCleanup();
+    common::Unk_165bb20_result LeaveCurrentMatchmakeSession();
+    common::Unk_165bb20_result WaitLeaveCurrentMatchmakeSession();
+    common::Unk_165bb20_result CompleteProcess();
+    common::Unk_165bb20_result LeaveBufferMatchmakeSession();
+    common::Unk_165bb20_result WaitLeaveBufferMatchmakeSession();
+    void Unk_1727330();  // cancels and resets
+
+    Unk_1655080* m_Context;
+    Unk_1655080 field_60;
+    u64 field_90;  // when the host migration times out (a tick)
+    bool field_98;  // the mesh is left with a host migration
+    u64 field_a0;  // when it started (a tick)
 };
-PKMN_SIZE_ASSERT(Unk_245f5f8, 0xa8);
+PKMN_OFFSET_ASSERT(LeaveSessionJob, m_Context, 0x58);
+PKMN_OFFSET_ASSERT(LeaveSessionJob, field_60, 0x60);
+PKMN_OFFSET_ASSERT(LeaveSessionJob, field_90, 0x90);
+PKMN_OFFSET_ASSERT(LeaveSessionJob, field_98, 0x98);
+PKMN_OFFSET_ASSERT(LeaveSessionJob, field_a0, 0xa0);
+PKMN_SIZE_ASSERT(LeaveSessionJob, 0xa8);
+
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
 // session::CreateSessionJob (RTTI N2nn3pia7session16CreateSessionJobE, vtable 0x710245f288).
 class Unk_245f278 : public nn::pia::common::StepSequenceJob {
@@ -194,10 +361,14 @@ PKMN_OFFSET_ASSERT(LocalMatchJoinSessionJob, m_Network, 0x138);
 PKMN_OFFSET_ASSERT(LocalMatchJoinSessionJob, m_Owner, 0x140);
 PKMN_SIZE_ASSERT(LocalMatchJoinSessionJob, 0x148);
 
-class LocalMatchLeaveSessionJob : public Unk_245f5f8 {
+class LocalMatchLeaveSessionJob : public session::LeaveSessionJob {
 public:
     explicit LocalMatchLeaveSessionJob(void* owner);
     ~LocalMatchLeaveSessionJob() override;
+
+    void vf5() override;
+    void vf10() override;
+    bool vf11() override;
 
     void* m_Owner;
 };
