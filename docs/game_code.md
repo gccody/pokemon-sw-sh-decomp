@@ -2789,9 +2789,10 @@ Facts that decided matches:
   `default_instance()` call each) in another order. No order of the cases,
   `if` chain, `default`, or local spelled out moves them.
 
-The sends per kind (`g15`, `g16`, `g23` shapes), the send to one peer and the
-serializer (member templates of the base, named here) and the channels' D0s
-are families of ten or more and aren't written.
+The sends per kind (`g15`, `g16`, `g23` shapes) and the channels' D0s are
+families of ten or more and aren't written. The send to one peer and the
+serializer (member templates of the base) are written for eleven holders:
+see "The channels' sends, holder by holder" below.
 ### The demo player's commands (`src/demo`, 2026-11-19)
 
 The 429 KB segment `0x7100bba3d0`-`0x7100c23050` (in `game/unk_bba3d0`) is
@@ -3793,6 +3794,93 @@ define under the same names: three split factories and a singleton's vf3
 function that had the name it would give, so a function now stays only if
 familygen's own files already define it (every address on their comment
 lines).
+
+### Creators with their factory out of line (`familygen.py`, 2026-12-17)
+
+`Unk_23f4660`'s constructor (0x7100e7f820) takes the object's name as its
+second argument: it tests the pointer and its first byte (`cbz x20 ; ldrb
+w8, [x20] ; cbz w8`) and makes a string of it at +0x5c0, or of
+`"anonymous"` when it's null or empty. It's declared `Unk_23f4660(void*,
+const char* name, u64)` now (the second was a `u64`), and `Unk_23f3728`'s
+constructor, which passes its own arguments on, is renamed to match.
+
+The creators (`0x7100790260`'s family) inline `Create<T>` but for 31 of
+them, which call it: `Create<T, Unk_790260_Owner*, const char*&, u64>`,
+the owner, the name the creator was given, and the owner's `+0xa8`. The
+creator passes the name's own stack slot, so the factory takes it by
+reference (`const char*&`); a cast to `u64` would be a temporary.
+`familygen.py` reads the call (the owner in `x1`, the slots of `x2` to `x4`
+holding `this`, the name and `+0xa8`), parses the factory as an object
+factory and writes the creator with the factory's name. 8 factories that
+already matched under the old signature are renamed. The call is made
+through a small inline helper (`Unk_790260_Make`, in the creators' header):
+the stack slots of an inlined callee come first in the caller's frame, which
+gives the name and the factory's temporary the original's slots (0x20 and
+0x28; called directly, they swap).
+
+An object factory of a class with a parent now splits the parent's members
+from T's own: the original stores the parent's before loading T's vtable
+(its GOT entry) and T's after, but the scheduler can hoist T's stores above
+the load. So T's members start at the lowest offset stored after the load
+(when the parent's start below it): every member from there on is T's.
+
+13 out-of-line creators and 5 factories match in both games, and one more
+object factory (`Unk_24458e0`, 0x71014e94b0). Not written: 18 creators that
+match but whose factories store T's members in another order than clang
+(`Unk_24039e0`, `Unk_23be158`, `Unk_23c0158`, ...), and 41 inline creators
+whose vptr and record stores are scheduled differently.
+
+### The channels' sends, holder by holder (2026-12-17)
+
+`Unk_23a3578::Unk_6b89b0<T>` (send a message to one peer) and `Unk_6b8c00<T>`
+(serialize it) have one instance per data holder. The code is the same for
+every T (`ByteSize` is a virtual call, `SerializeToArray` a call of
+`MessageLite`'s), so an instance's T comes from what its callers send:
+
+- a channel's send to one peer calls the channel's pack and then the
+  instance: `Unk_23b8590::Unk_89a730` (0x710089a730, also written) builds a
+  `CancelAccepted` in a `SequenceDataHolder`, so 0x710089a800 is that
+  holder's;
+- the "send to every peer" functions call a pack of the channel at +0x2b0
+  of a framework object in a loop over the session's peers (watch, link
+  battle, box trade);
+- a framework object's update function (1108 bytes, one per instance) sends
+  the message it keeps at +0x88 through the channel at +0x2a8. A function
+  that builds that message calls the content's pack and stores the result
+  at +0x88: 0x7100894db0 calls `Unk_23b8410`'s `ServerVersion` pack, so the
+  battle's framework keeps a `BtlDataHolder` and 0x710089cd60 is its send.
+  The same gives comp_organize's, live's, nbr's, pokemon_trade's and
+  sync_save's. framegen's placeholders (`Unk_89a1c0_Data`, ...) are those
+  holders; the generated files keep them until framegen learns this.
+
+22 instances are written, one explicit instantiation per file (in a file of
+its own, the serializer isn't inlined into the send, as in the original):
+`SequenceDataHolder`, `BtlDataHolder`, `BtlwatchAsyncDataHolder`,
+`CompOrganizeDataHolder` (namespace `ontents`, as the binary spells it),
+`NetLiveDataHolder`, `NbrDataHolder`, `NbrAsyncDataHolder`,
+`BoxSyncStateDataHolder`, `PokemonTradeDataHolder`, `SyncSaveDataHolder` and
+`PokecampDataHolder`. The watch's `BtlwatchDataHolder` pair (0x71008b3b10,
+0x71008b3c30) is left: nothing builds the watch framework's +0x88 message.
+
+The send-to-every-peer functions (288 bytes) are written for the battle's
+command channel (`RaidAction`, `BattleCommand`, `Timer`), the watch's async
+channel (its eight kinds), the link battle's async channel (two) and the box
+trade's (two), on placeholder structs for the framework objects
+(`Unk_23b7ee8_148`, `Unk_23b9c10_d8`, `Unk_2406a60`, `Unk_2409760`) and
+`src/gflnet3/src/p2p/Unk_6d7ab0.h` for the session's peers. They have to be
+in a TU apart from the packs: a pack doesn't use `this`, and with its
+definition in the TU clang passes `this` as undefined and drops the `mov x0`
+(the watch's came out 4 bytes short). The watch's, nbr's and box's channel
+classes moved to headers for this.
+
+`Unk_23b7ee8::Unk_895a30` sends a `BattleCommand` to one station. The
+original reads the station (a `const u64&`) before building the message, so
+it inlines a helper that takes the peer by value. As an inline member the
+helper costs 350 against the inline-hint threshold of 325 and isn't
+inlined; as a file-local function called once it gets the last-call bonus
+and is. Pokecamp's channel also gets its `KwSyncData` pack, its send to
+every peer (`Unk_6b8d70`), and a later TU's `CookingMatchingData` pack and
+send to one peer (0x710120f9f0, 0x7101210de0).
 
 ## What's left of the small functions
 
