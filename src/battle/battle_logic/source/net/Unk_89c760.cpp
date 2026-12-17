@@ -10,6 +10,11 @@
 
 namespace pb = gflnet::p2p::framework::pb;
 
+// 0x710089a730
+bool Unk_23b8590::Unk_89a730(const pb::CancelAccepted& cancelAccepted, u64 peer) {
+    return Unk_6b89b0(Unk_89a920(cancelAccepted, field_8), peer);
+}
+
 // 0x710089a920
 Unk_23b8590::Message Unk_23b8590::Unk_89a920(const pb::CancelAccepted& cancelAccepted,
                                              Unk_239a418_Allocator* heap) {

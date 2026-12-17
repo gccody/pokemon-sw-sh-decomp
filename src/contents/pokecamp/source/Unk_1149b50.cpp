@@ -42,3 +42,14 @@ void Unk_241a398::vf8(const void* data, int size, u64 peer) {
             break;
     }
 }
+
+// 0x710114a200 (Shield 0x710114a230)
+Unk_241a398::Message Unk_241a398::Unk_114a200(const pb::KwSyncData& kwSyncData,
+                                              Unk_239a418_Allocator* heap) {
+    Message message(heap);
+    message->mutable_kwsyncdata()->CopyFrom(kwSyncData);
+    return message;
+}
+
+// 0x710114a4a0 (Shield 0x710114a4d0)
+template bool Unk_23a3578::Unk_6b8d70(const Unk_241a398::Message& message);
