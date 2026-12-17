@@ -85,7 +85,7 @@ public:
     void vf8() override;
     u32 vf10() override;
     u32 vf12() override;
-    void vf13(void*,
+    bool vf13(void*,
               Unk_239a418_Ref<Unk_239a418>,
               Unk_239a418_Ref<Unk_239a418>,
               Unk_239a418_Ref<Unk_239a418>,
