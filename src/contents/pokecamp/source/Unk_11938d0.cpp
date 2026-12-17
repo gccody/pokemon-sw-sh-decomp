@@ -2,7 +2,7 @@
 //
 // Entries' functions that return the 16 bytes at 0x7101f2da68 (as
 // Unk_11622d0.cpp's Unk_241b570::Unk_1162090), from the {hash, member
-// function} tables of eight camp TUs. Collected here until the rest of
+// function} tables of six camp TUs. Collected here until the rest of
 // those TUs is written; their classes aren't known, so each is a free
 // function under a placeholder name.
 #include <types.h>
@@ -57,11 +57,6 @@ Unk_1f2da68_Value Unk_11a4990(u64) {
     return Unk_1f2da68;
 }
 
-// 0x71011a5360 (table 0x71024ad598[0])
-Unk_1f2da68_Value Unk_11a5360(u64) {
-    return Unk_1f2da68;
-}
-
 // 0x71011a7c30 (table 0x71024ad5f8[12])
 Unk_1f2da68_Value Unk_11a7c30(u64) {
     return Unk_1f2da68;
@@ -69,10 +64,5 @@ Unk_1f2da68_Value Unk_11a7c30(u64) {
 
 // 0x71011b4520 (table 0x71024ad7b8[6])
 Unk_1f2da68_Value Unk_11b4520(u64) {
-    return Unk_1f2da68;
-}
-
-// 0x71011b8170 (table 0x71024ad830[0])
-Unk_1f2da68_Value Unk_11b8170(u64) {
     return Unk_1f2da68;
 }
