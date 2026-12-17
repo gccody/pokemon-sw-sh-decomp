@@ -152,7 +152,7 @@ common::Unk_165bb20_result LocalMatchCreateSessionJob::StartLocalSession() {
         m_Context = nullptr;
         return {1};
     }
-    SetStep(&Unk_245f278::MeshStartup, "CreateSessionJob::MeshStartup");
+    SetStep(&session::CreateSessionJob::MeshStartup, "CreateSessionJob::MeshStartup");
     return {0};
 }
 
@@ -201,11 +201,11 @@ common::Unk_165bb20_result LocalMatchCreateSessionJob::WaitDestroyLocalNetwork()
 // 0x710168f7f0
 void LocalMatchCreateSessionJob::vf8() {
     m_Network->vf46();
-    SetStep(&Unk_245f278::CompleteProcess, "CreateSessionJob::CompleteProcess");
+    SetStep(&session::CreateSessionJob::CompleteProcess, "CreateSessionJob::CompleteProcess");
 }
 
 // 0x710168f840
-common::Unk_165bb20_result LocalMatchCreateSessionJob::vf9(const Unk_165e060& result) {
+common::Unk_165bb20_result LocalMatchCreateSessionJob::vf9(Unk_165e060 result) {
     m_Result = result;
     SetStep(&LocalMatchCreateSessionJob::StopLocalSession, "LocalMatchCreateSessionJob::StopLocalSession");
     return {0};
@@ -213,7 +213,7 @@ common::Unk_165bb20_result LocalMatchCreateSessionJob::vf9(const Unk_165e060& re
 
 // 0x710168f880
 void LocalMatchCreateSessionJob::vf6() {
-    Unk_245f278::vf6();
+    CreateSessionJob::vf6();
 }
 
 }  // namespace local

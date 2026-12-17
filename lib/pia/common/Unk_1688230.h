@@ -72,7 +72,6 @@ PKMN_SIZE_ASSERT(Unk_1655760, 0x28);
 // it apart): 0 runs the next step at once, 1 ends the job, 5 waits.
 struct Unk_165bb20_result {
     u8 m_Kind;
-    u8 field_1;
     u16 field_2;
 };
 PKMN_SIZE_ASSERT(Unk_165bb20_result, 0x4);

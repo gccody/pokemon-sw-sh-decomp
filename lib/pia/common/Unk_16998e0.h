@@ -170,10 +170,11 @@ public:
 
 // What a step returns (placeholder: StepSequenceJob's vf3, 0x710165bb20, takes
 // it apart): 0 runs the next step at once, 1 ends the job, 5 waits; field_2 is
-// a wait (in a step that waits for one).
+// a wait (in a step that waits for one). Byte 1 is padding: the steps that
+// return slot 9's result (session::CreateSessionJob's) copy it after the two
+// fields.
 struct Unk_165bb20_result {
     u8 m_Kind;
-    u8 field_1;
     u16 field_2;
 };
 PKMN_SIZE_ASSERT(Unk_165bb20_result, 0x4);

@@ -1,21 +1,27 @@
 // Scope: common
 // local::LocalMatchDestroySessionJob's destructors. lib/pia/common/Unk_168f910.h
 // declares the class without one, so this TU declares only what they need: the
-// class and its base (session::DestroySessionJob, placeholder Unk_245f368 after
-// its vtable).
+// class and its base (session::DestroySessionJob).
 #include <types.h>
 
-class Unk_245f368 {
+// RTTI N2nn3pia7session17DestroySessionJobE (vtable 0x710245f378).
+namespace nn {
+namespace pia {
+namespace session {
+class DestroySessionJob {
 public:
-    Unk_245f368();
-    virtual ~Unk_245f368();
+    DestroySessionJob();
+    virtual ~DestroySessionJob();
 };
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
 namespace nn {
 namespace pia {
 namespace local {
 
-class LocalMatchDestroySessionJob : public Unk_245f368 {
+class LocalMatchDestroySessionJob : public nn::pia::session::DestroySessionJob {
 public:
     ~LocalMatchDestroySessionJob() override;
 };

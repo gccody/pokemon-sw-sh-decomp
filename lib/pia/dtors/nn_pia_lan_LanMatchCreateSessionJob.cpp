@@ -26,15 +26,21 @@ public:
 }  // namespace pia
 }  // namespace nn
 
-class Unk_245f278 : public nn::pia::common::StepSequenceJob {
+namespace nn {
+namespace pia {
+namespace session {
+class CreateSessionJob : public nn::pia::common::StepSequenceJob {
 public:
-    virtual ~Unk_245f278();
+    virtual ~CreateSessionJob();
 };
+}  // namespace session
+}  // namespace pia
+}  // namespace nn
 
 namespace nn {
 namespace pia {
 namespace lan {
-class LanMatchCreateSessionJob : public Unk_245f278 {
+class LanMatchCreateSessionJob : public nn::pia::session::CreateSessionJob {
 public:
     virtual ~LanMatchCreateSessionJob();
     virtual void vf2();

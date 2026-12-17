@@ -259,7 +259,7 @@ common::Unk_165bb20_result LocalResendMessageJob::ResendMessage() {
     }
     Unk_1694530(m_Owner, m_Message);
     m_SentTick = CurrentTick();
-    return {4, 0, static_cast<u16>(m_Interval)};
+    return {4, static_cast<u16>(m_Interval)};
 }
 
 // 0x710169a700

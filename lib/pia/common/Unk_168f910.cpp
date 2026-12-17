@@ -41,7 +41,7 @@ common::Unk_165bb20_result LocalMatchDestroySessionJob::WaitDestroyLocalNetwork(
 
 // 0x710168fab0
 void LocalMatchDestroySessionJob::vf8() {
-    SetStep(&Unk_245f368::MeshCleanup, "DestroySessionJob::MeshCleanup");
+    SetStep(&session::DestroySessionJob::MeshCleanup, "DestroySessionJob::MeshCleanup");
 }
 
 // 0x710168fad0
@@ -51,7 +51,7 @@ void LocalMatchDestroySessionJob::vf9() {
 
 // 0x710168faf0
 void LocalMatchDestroySessionJob::vf6() {
-    Unk_245f368::vf6();
+    DestroySessionJob::vf6();
 }
 
 // 0x710168fb10
