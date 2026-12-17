@@ -12,15 +12,6 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23dc940.h"
 
-// What vf13 calls with the object, by the mode (not decompiled): 0x7100c70cc0
-// with one vector and the value, 0x7100c70dd0 with the three.
-bool Unk_c70cc0(Unk_23dc940* self, const float32x4_t& a, u32 flags, f32 value);
-bool Unk_c70dd0(Unk_23dc940* self,
-                const float32x4_t& a,
-                const float32x4_t& b,
-                const float32x4_t& c,
-                u32 flags);
-
 // vf13 is its key function: its vtable is emitted with it, with its D0
 // (0x7100c8c590), vf_type (0x7100c8c5a0) and its thunks (0x7100c8c640,
 // 0x7100c8c730), vf47 (0x7100c8c610) and its destructor thunks (0x7100c8c620,

@@ -70,7 +70,7 @@ public:
     virtual ~Unk_23dcdd0_3c0();
 };
 
-struct Unk_5cfaf0_Name;
+class Unk_5cfaf0_Name;
 
 class Unk_23dcdd0 : public Unk_23dc940 {
 public:
@@ -83,7 +83,7 @@ public:
     ~Unk_23dcdd0() override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
     void vf8() override;
-    u32 vf10() override;
+    bool vf10(void* arg, bool flag) override;
     u32 vf12() override;
     bool vf13(void*,
               Unk_239a418_Ref<Unk_239a418>,

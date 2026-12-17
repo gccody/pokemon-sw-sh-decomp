@@ -7,9 +7,9 @@
 #include "unsorted/Unk_23dc940.h"
 
 // 0x7100c628b0
-u32 Unk_23dc940::vf10() {
+bool Unk_23dc940::vf10(void*, bool) {
     field_1e0 = 1;
-    return 1;
+    return true;
 }
 
 // 0x7100c628c0

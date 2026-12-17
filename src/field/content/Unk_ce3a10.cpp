@@ -11,7 +11,6 @@
 // rename once the classes are known.
 #include <types.h>
 
-#include "contents/common/cast.h"
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23dcdd0.h"
 #include "unsorted/Unk_Table.h"
@@ -97,18 +96,23 @@ Unk_ce3a10_Object::Unk_ce3a10_Object(Unk_239a418_Allocator* allocator,
     field_378 |= 2;
 }
 
-// NON_MATCHING: the original calls Unk_23991b0::Unk_GetType (a type
-// getter called with nothing set up), and it tests the handle's
-// object for null nowhere, where Unk_DynamicCast does first.
 // 0x7100ce3aa0: whether the object field_350's handle holds (while it's
 // alive) has its field_160.
 bool Unk_ce3a10_Object::vf69() {
     Unk_ce3aa0_Owner* owner = reinterpret_cast<Unk_ce3aa0_Owner*>(field_350);
     if (owner == nullptr)
         return false;
-    Unk_239a418_Ref<Unk_239a418_Handle> handle = owner->field_80;
+    // A copy that tests the pointer it stored (Unk_239a418_Ref2): the handle's
+    // +0x48 interface stays in a register for the release.
+    Unk_239a418_Ref2<Unk_239a418_Handle> handle = owner->field_80;
     if (handle.m_ptr == nullptr || handle.m_ptr->field_54.load() == 0)
         return false;
+    // Its type is walked up to the object's without an end test, and it is
+    // cast as a reference (no null test), as in src/unsorted/Unk_12536b0.cpp.
     Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle.m_ptr->field_60);
-    return Unk_DynamicCast<Unk_ce3aa0_Object>(object)->field_160 != nullptr;
+    const Unk_239a418_Type* type = object->vf_type();
+    const Unk_239a418_Type* kind = Unk_ce3aa0_Object::Unk_GetType();
+    while (type != kind)
+        type = type->field_0;
+    return static_cast<Unk_ce3aa0_Object&>(*object).field_160 != nullptr;
 }
