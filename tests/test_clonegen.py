@@ -62,3 +62,33 @@ def test_fields():
     assert C.copied_fields(img, 0x200, len(p) * 4) == [(0x10, 8), (0x18, 8)]
     assert C.field_lines([(0x10, 8), (0x18, 8)]) == ["    alignas(16) u64 field_10;", "    u64 field_18;"]
     assert C.field_lines([(8, 4)]) == ["    u32 field_8;"]
+
+
+def test_no_capture():
+    # A lambda that captures nothing: slot 2 doesn't keep `this`, slot 3 only stores the vptr.
+    c = [0xA9BF7BFD, 0x910003FD, 0x321C03E0]
+    c.append(0x94000000 | (((NEW - (0x100 + 12)) >> 2) & 0x3FFFFFF))
+    c += adrp_add(8, 0x100 + 16, VT)
+    c += [0xF9000008, 0xA8C17BFD, 0xD65F03C0]
+    p = [*adrp_add(8, 0x200, VT), 0xF9000028, 0xD65F03C0]
+    img = image({0x100: c, 0x200: p})
+    size, at = C.clone_shape(img, 0x100, len(c) * 4, NEW)
+    assert size == 16 and C.adrp_add(img, at) == VT
+    assert not C.keeps_this(img, 0x100)
+    assert C.keeps_this(image({0x100: clone(0x100, 0x321C03E0)}), 0x100)
+    assert C.copied_fields(img, 0x200, len(p) * 4) == []
+    src = C.render([("Unk_5000", 0x5010, 0x100, 0x200, 0x10, [])])
+    assert src.count("struct Unk_NoCapture {};") == 1
+    assert "    Unk_NoCapture field_8;\n};" in src
+    assert 'static_assert(sizeof(Unk_5000) == 0x10, "Unk_5000");' in src
+
+
+def test_hand_written(tmp_path):
+    (tmp_path / "src" / "unsorted" / "clone").mkdir(parents=True)
+    (tmp_path / "lib").mkdir()
+    (tmp_path / "src" / "unsorted" / "Unk_1.cpp").write_text(
+        "// 0x7100000100 and 0x7100000200: the copies of Unk_5000 (a comment)\n"
+        "Unk_6000* Unk_6000::vf2() {\n    return new Unk_6000(*this);\n}\n")
+    (tmp_path / "src" / "unsorted" / "clone" / "Unk_2.cpp").write_text(
+        "Unk_7000* Unk_7000::vf2() {\n    return new Unk_7000(*this);\n}\n")
+    assert C.hand_written(tmp_path) == {"Unk_6000"}
