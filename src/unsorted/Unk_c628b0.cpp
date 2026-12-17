@@ -13,8 +13,8 @@ bool Unk_23dc940::vf10(void*, bool) {
 }
 
 // 0x7100c628c0
-u32 Unk_23dc940::vf12() {
-    return 1;
+bool Unk_23dc940::vf12() {
+    return true;
 }
 
 // 0x7100c628d0
@@ -37,7 +37,6 @@ void Unk_23dc940::vf24() {}
 
 // 0x7100c63390
 void Unk_23dc940::vf25() {
-    field_308 = field_b8;
     field_300 = field_b0;
 }
 

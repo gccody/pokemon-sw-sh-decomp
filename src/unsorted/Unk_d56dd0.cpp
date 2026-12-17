@@ -236,11 +236,11 @@ void Unk_d56dd0_Object::vf19() {
     if (object == nullptr || !Unk_61a530<Unk_23dc940>(object))
         return;
     Unk_23dc940* other = static_cast<Unk_23dc940*>(object);
-    field_b8 = other->field_b8;
-    field_b0 = other->field_b0;
+    field_b0.field_8 = other->field_b0.field_8;
+    field_b0.field_0 = other->field_b0.field_0;
     field_c0 = 1;
-    field_a8 = other->field_a8;
-    field_a0 = other->field_a0;
+    field_a0.field_8 = other->field_a0.field_8;
+    field_a0.field_0 = other->field_a0.field_0;
     field_c0 = 1;
 }
 

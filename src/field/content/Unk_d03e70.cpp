@@ -29,7 +29,7 @@ public:
                       Unk_ccb8c0_Arg* arg);
     ~Unk_d03e70_Object() override {}
     bool vf10(void* arg, bool flag) override;
-    u32 vf12() override;
+    bool vf12() override;
     bool vf13(void* arg,
               Unk_239a418_Ref<Unk_239a418> a,
               Unk_239a418_Ref<Unk_239a418> b,
@@ -59,7 +59,7 @@ bool Unk_d03e70_Object::vf10(void* arg, bool flag) {
 }
 
 // 0x7100d03f00
-u32 Unk_d03e70_Object::vf12() {
+bool Unk_d03e70_Object::vf12() {
     return Unk_23dea98::vf12();
 }
 
