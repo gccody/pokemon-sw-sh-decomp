@@ -3,6 +3,8 @@
 // slots. 16 classes derive from it without a destructor of their own (their
 // D2 is its D2, their D0s and thunks tail-call it), and 12 more tail-call it
 // from theirs. Placeholder names: rename once the classes are known.
+#include <arm_neon.h>
+
 #include <vector>
 
 #include "unsorted/Unk_23c1a68.h"
@@ -68,7 +70,8 @@ public:
     virtual void vf8() {}
     virtual u32 vf9() { return 0; }
     // Its key function (0x7100c628b0): the functions before it are inline.
-    virtual u32 vf10();
+    // Unk_23dcdd0's passes both arguments on.
+    virtual bool vf10(void* arg, bool flag);
     virtual u8 vf11() { return field_1e0; }
     virtual u32 vf12();
     virtual bool vf13(void*,
@@ -183,3 +186,13 @@ static_assert(__builtin_offsetof(Unk_23dc940, field_348) == 0x348, "Unk_23dc940:
 static_assert(__builtin_offsetof(Unk_23dc940, field_360) == 0x360, "Unk_23dc940::field_360");
 static_assert(__builtin_offsetof(Unk_23dc940, field_374) == 0x374, "Unk_23dc940::field_374");
 static_assert(__builtin_offsetof(Unk_23dc940, field_380) == 0x380, "Unk_23dc940::field_380");
+
+// What the vf13 of some of the classes on it (Unk_23dec90, Unk_23de8a0) call
+// to place the object, by the mode their table gives (not decompiled):
+// 0x7100c70cc0 with one vector and a value, 0x7100c70dd0 with three vectors.
+bool Unk_c70cc0(Unk_23dc940* self, const float32x4_t& a, u32 flags, f32 value);
+bool Unk_c70dd0(Unk_23dc940* self,
+                const float32x4_t& a,
+                const float32x4_t& b,
+                const float32x4_t& c,
+                u32 flags);
