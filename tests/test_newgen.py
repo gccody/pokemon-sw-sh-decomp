@@ -163,3 +163,51 @@ def test_render(tmp_path):
     assert "    explicit Unk_241eca8(u8 arg = 1);\n" in text
     (tmp_path / "Unk_74e0.cpp").write_text(text, encoding="utf-8")
     assert N.written_here(tmp_path) == {0x74E0, 0x75C0, 0x118F670}
+
+
+def ref_factory(refs: int = 2, cleared: bool = True) -> list[tuple[int, str, str]]:
+    """Create<T, Ref, Ref>: T's constructor takes the references by value (moved in), one call, not split."""
+    head = [("sub", "sp, sp, #0x50"), ("str", "x23, [sp, #0x10]"), ("stp", "x22, x21, [sp, #0x20]"),
+            ("stp", "x20, x19, [sp, #0x30]"), ("stp", "x29, x30, [sp, #0x40]"), ("add", "x29, sp, #0x40"),
+            ("adrp", "x8, #0x7102496000"), ("ldr", "x8, [x8, #0x820]"), ("ldr", "w0, [x8]"),
+            ("mov", "x22, x3"), ("mov", "x23, x2"), ("mov", "x20, x1"), ("bl", f"#{B + N.GET_TLS:#x}"),
+            ("ldr", "x8, [x0, #0x80]"), ("cmp", "x8, #0x10"), ("b.hs", "#0x7100acb5e4"),
+            ("str", "x20, [x0, x8, lsl #3]"), ("ldr", "x8, [x0, #0x80]"), ("add", "x8, x8, #1"),
+            ("str", "x8, [x0, #0x80]"), ("ldr", "x8, [x20]"), ("ldr", "x8, [x8, #0x10]"), ("mov", "x19, x0"),
+            ("mov", "w1, #0xa0"), ("mov", "w2, #8"), ("mov", "x0, x20"), ("blr", "x8"), ("mov", "x21, x0"),
+            ("cbnz", "x0, #0x7100acb554"), ("ldr", "x8, [x20]"), ("ldr", "x8, [x8, #0xb8]"), ("mov", "x0, x20"),
+            ("blr", "x8")]
+    setup = [("ldr", "x8, [x23]"), ("str", "xzr, [x23]") if cleared else ("nop", ""), ("str", "x8, [sp, #0x18]")]
+    if refs == 2:
+        setup += [("ldr", "x8, [x22]"), ("add", "x1, sp, #0x18"), ("add", "x2, sp, #8"), ("mov", "x0, x21"),
+                  ("str", "xzr, [x22]"), ("str", "x8, [sp, #8]")]
+    else:
+        setup += [("add", "x1, sp, #0x18"), ("mov", "x0, x21")]
+    drop = [("ldr", "x0, [sp, #8]"), ("cbz", "x0, #0x7100acb594"), ("ldr", "x8, [x0, #0x48]!"),
+            ("ldr", "x8, [x8, #0x18]"), ("blr", "x8"), ("str", "xzr, [sp, #8]")]
+    drops = (drop if refs == 2 else []) + [(mn, op.replace("#8]", "#0x18]")) for mn, op in drop]
+    tail = [("mov", "w8, #0xa0"), ("mov", "w9, #8"), ("mov", "x0, x21"), ("stp", "x20, x21, [x21, #8]"),
+            ("stp", "x8, x9, [x21, #0x18]"), ("ret", ""), ("bl", f"#{B + N.ABORT:#x}")]
+    body = head + setup + [("bl", f"#{B + CTOR:#x}")] + drops + tail
+    return [(B + 0xACB4D0 + 4 * k, mn, op) for k, (mn, op) in enumerate(body)]
+
+
+def test_parse_ref_factory():
+    f = N.parse_factory(0xACB4D0, ref_factory())
+    assert (f.size, f.align, f.ctor, f.base, f.refs) == (0xA0, 8, CTOR, 0, 2)
+    assert N.parse_factory(0xACB4D0, ref_factory(refs=1)).refs == 1
+    with pytest.raises(N.Refused, match="not one function called twice"):
+        N.parse_factory(0xACB4D0, ref_factory(cleared=False))
+
+
+def test_ref_names_and_render():
+    assert N.factory_name("Unk_23ce3d0", 2) == (
+        "_ZN7Unk_New6CreateI11Unk_23ce3d0J15Unk_239a418_RefI11Unk_239a418ES4_EEEPT_P21Unk_239a418_AllocatorDpOT0_")
+    assert N.factory_name("Unk_23ce3d0", 1) == (
+        "_ZN7Unk_New6CreateI11Unk_23ce3d0J15Unk_239a418_RefI11Unk_239a418EEEEPT_P21Unk_239a418_AllocatorDpOT0_")
+    f = N.Factory(0xACB4D0, 0xA0, 8, CTOR, 0, refs=2)
+    assert N.ctor_name("Unk_23cd628", N._params(f)) == "_ZN11Unk_23cd628C2E15Unk_239a418_RefI11Unk_239a418ES2_"
+    text = N.render([N.Entry(f, "Unk_23cd628", None, None)])
+    assert ("    Unk_23cd628(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_239a418> a1);\n") in text
+    assert ("template Unk_23cd628* Unk_New::Create<Unk_23cd628>(Unk_239a418_Allocator*, "
+            "Unk_239a418_Ref<Unk_239a418>&&, Unk_239a418_Ref<Unk_239a418>&&);") in text
