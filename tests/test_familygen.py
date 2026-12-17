@@ -541,3 +541,25 @@ def test_inline_type():
     # a thunk that's a copy (vf_type inlined into it): the original's vf_type is strong
     struct.pack_into("<I", img, t48, 0xD503201F)
     assert F.inline_type(F.Module(bytes(img), rows, slots), f) == ()
+
+
+def test_claimed_classes(tmp_path):
+    # A class a hand-written file claims and makes (its Create) is left to it;
+    # one it only claims isn't, and a generated file's comment isn't a claim.
+    own = tmp_path / "src" / "gflib3"
+    (own / "families").mkdir(parents=True)
+    (own / "Unk_108d500.cpp").write_text(
+        "// claims Unk_2414f88\nclass Unk_2414f88 : public Unk_239a418 {\n};\n"
+        "template Unk_2414f88* Unk_New::Create<Unk_2414f88>(Unk_239a418_Allocator*);\n"
+        "// claims Unk_2416f50\nclass Unk_2416f50 : public Unk_239a418 {\n};\n"
+        "template Unk_2416f50* Unk_New::Create<Unk_2416f50, u64>(Unk_239a418_Allocator*, u64&&);\n",
+        encoding="utf-8")
+    (tmp_path / "src" / "Unk_eb7390.h").write_text(
+        "// made by Unk_790260_Owner::Create<Unk_23f6118>\n"
+        "// claims Unk_23f6118\nclass Unk_23f6118 : public Unk_23f4660 {\n};\n", encoding="utf-8")
+    (own / "families" / "Unk_1085320.cpp").write_text(
+        "// claims Unk_240e2a0\nclass Unk_240e2a0 : public Unk_239a418 {\n};\n"
+        "template Unk_240e2a0* Unk_New::Create<Unk_240e2a0>(Unk_239a418_Allocator*);\n",
+        encoding="utf-8")
+    assert F.claimed_classes(tmp_path) == {"Unk_2414f88", "Unk_2416f50"}
+    assert F.CLAIMED == "claimed by a hand-written file"

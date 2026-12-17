@@ -48,10 +48,12 @@ Then:
   on: `vtables.py write` doesn't declare it or write its own slots,
   `typegen.py write` treats it as taken (as when a hand-written source
   defines its vf_type), `leafgen.py members` and `piagen.py write` don't
-  write an RTTI-named class claimed by its qualified name, and `stepgen.py
-  write` doesn't write it. The others
-  (viewgen, creategen, familygen, ...) don't read claims yet: `list` shows a claimed class any generated file
-  still has, and lint fails on it.
+  write an RTTI-named class claimed by its qualified name, `stepgen.py
+  write` doesn't write it, and `familygen.py write` doesn't write a class
+  (its factory, object or creator) whose Create the claiming file
+  instantiates. The others (viewgen, creategen, ...) don't read claims yet:
+  `list` shows a claimed class any generated file still has, and lint fails
+  on it.
 
 `drop(addresses, out_dir)` is `apply` by address instead of by class: it
 takes the definitions of given functions out of one generator's files (with

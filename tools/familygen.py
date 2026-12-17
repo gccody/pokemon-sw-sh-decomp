@@ -118,6 +118,13 @@ A row is kept (written again) when its name is the one written for it and
 check.py matched it; `--only` adds addresses, `--all` writes every
 candidate. A trial: `write --all`, name, check.py, then `write --only` with
 the trial's names minus check.py's BAD addresses.
+
+A class a hand-written file claims (`// claims Unk_<hex>`, tools/claims.py)
+and makes (it instantiates its Create) is that file's: its factory, object
+or creator isn't written here (nor its step), whatever its rows say. A class
+with members of its own to destroy (a D2 of its own) needs their real types,
+which the factories' stores don't give: src/gflib3/Unk_108d500.cpp writes
+five such, with their Create.
 """
 from __future__ import annotations
 
@@ -2476,6 +2483,26 @@ def written_here() -> set[int]:
     return _here
 
 
+CLAIMED = "claimed by a hand-written file"
+
+
+def claimed_classes(root: Path = ROOT) -> set[str]:
+    """The classes a hand-written file claims (tools/claims.py) and makes
+    itself: it instantiates their Create (`Create<T>` or `Create<T, ...>`).
+    Those are left to it. A claim alone doesn't take a class's Create from
+    here: src/unsorted/Unk_eb7390.h claims Unk_23f6118 for its destructor and
+    vf_type, and its creator is written here."""
+    import claims
+
+    out = set()
+    for cls, files in claims.claims(root).items():
+        made = re.compile(rf"\bCreate<{re.escape(cls)}\s*[,>]")
+        if any(made.search(re.sub(r"//[^\n]*", "", (root / f).read_text(encoding="utf-8")))
+               for f in files):
+            out.add(cls)
+    return out
+
+
 def kept(m: Module, a: int, name: str, only: set[int] | None, everything: bool) -> bool:
     r = m.rows[a]
     if a in written_elsewhere():
@@ -2511,8 +2538,11 @@ def plan(m: Module, only: set[int] | None = None, everything: bool = False) -> P
     fc = factory_candidates(m)
     p.candidates["factories"] = fc
     classes = set()
+    taken = claimed_classes()
     for a in fc:
         f = parse_factory(m, a)
+        if not isinstance(f, str) and f.cls in taken:
+            f = CLAIMED
         if isinstance(f, str):
             p.skipped.append(("factories", a, f))
             continue
@@ -2538,6 +2568,8 @@ def plan(m: Module, only: set[int] | None = None, everything: bool = False) -> P
         o = parse_object(m, a)
         if not isinstance(o, str) and o.base.args:
             o = "on Unk_23f4660, not a creator's"     # its arguments are the creators' (owner, name, u64)
+        if not isinstance(o, str) and o.cls in taken:
+            o = CLAIMED
         if isinstance(o, str):
             p.skipped.append(("objects", a, o))
             continue
@@ -2553,6 +2585,8 @@ def plan(m: Module, only: set[int] | None = None, everything: bool = False) -> P
     seed_tail = None if isinstance(seed, str) else seed.creator_tail
     for a in cc:
         c = parse_creator(m, a, seed_tail)
+        if not isinstance(c, str) and c.cls in taken:
+            c = CLAIMED
         if isinstance(c, str):
             p.skipped.append(("creators", a, c))
             continue
