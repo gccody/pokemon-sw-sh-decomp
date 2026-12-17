@@ -248,13 +248,12 @@ void Unk_23ca2e0::vf8() {
 }
 
 // 0x7100adefa0
-// NON_MATCHING: Unk_New::Create<Unk_24450e8> (0x71007a3c20) is inlined here,
-// twice; the original calls it (as src/unsorted/Unk_add4d0.cpp's
-// Unk_add740). Its constructor (0x71014ec620) is only declared in this TU, so
-// LLVM's call-site splitting doesn't split its call and Create stays small
-// enough to inline. The constructor would need its sound (+0x2b0) to be the
-// name Unk_5cfad0 returns (built in place), which the shared headers don't
-// give it. The rest has the original's shape.
+// NON_MATCHING: as src/unsorted/Unk_add4d0.cpp's Unk_add740, for each node:
+// the child's reference is stored to its slot as soon as Create returns (the
+// original stores it after the node's +0x60), and the slot's address is kept
+// in a callee-saved register, which moves the callable's stores around. The
+// rest has the original's shape, Create<Unk_24450e8> (0x71007a3c20) called
+// as there.
 // Appends two nodes to the panes' root, with a callable on the card each and
 // their sound.
 void Unk_adefa0(Unk_23ca2e0* self) {

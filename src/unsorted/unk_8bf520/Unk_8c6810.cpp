@@ -37,10 +37,6 @@ bool Unk_23bb228::Unk_8c68b0() const {
     return field_58 < field_5c;
 }
 
-// NON_MATCHING: clang inlines Create<Unk_23bab98>, which the original calls
-// (0x71008c1770; so do its siblings' constructors, 0x71008c1040 and
-// 0x71008c8380), and gives the fields' base another register; the rest
-// matches
 // 0x71008c68c0
 Unk_23bb2a0::Unk_23bb2a0(Unk_239a418_Allocator* allocator,
                          const Unk_8c6550_Ref<Unk_239a4c0>& arg2,

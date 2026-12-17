@@ -52,11 +52,6 @@ public:
 PKMN_SIZE_ASSERT(Unk_241c0d8, 0xf0);
 
 // 0x710113d780
-// NON_MATCHING: the original splits the constructor's call on the
-// allocation's null test (LLVM's call site splitting: one call with a null
-// pointer after the allocator's failure hook); with the constructor only
-// declared, nothing is split (as Unk_New::Create<Unk_23f7780>,
-// src/unsorted/Unk_ed9250.cpp).
 template Unk_241c0d8* Unk_New::Create<Unk_241c0d8>(Unk_239a418_Allocator*);
 
 // The class of vtable 0x710241c518 (src/unsorted/types/Unk_11777b0.cpp): its

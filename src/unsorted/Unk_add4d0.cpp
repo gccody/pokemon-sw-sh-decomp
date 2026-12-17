@@ -164,11 +164,12 @@ void Unk_add700(Unk_23c9028* self) {
 }
 
 // 0x7100add740
-// NON_MATCHING: Unk_New::Create<Unk_24450e8> (0x71007a3c20) is inlined here;
-// the original calls it. Its constructor (0x71014ec620) is only declared in
-// this TU, so LLVM's call-site splitting doesn't split its call and Create
-// stays small enough to inline (as Unk_New::Create<Unk_23f7780> in
-// src/unsorted/Unk_ed9250.cpp). The rest has the original's shape.
+// NON_MATCHING: the child's reference is stored to its stack slot as soon as
+// Create returns; the original stores it after the node's +0x60 (with its
+// reference added first). Here the slot's address is kept in a callee-saved
+// register for the callable's storage later (the original computes it again),
+// which moves the callable's stores around. The rest has the original's
+// shape, Create<Unk_24450e8> (0x71007a3c20) called as there.
 // Appends a node to the panes' root, with a callable on the state and its
 // sound.
 void Unk_add740(Unk_23c9028* self) {
