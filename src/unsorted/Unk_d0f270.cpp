@@ -7,12 +7,14 @@
 // sets its values (their types are the ones slots 34 and 35 save and restore)
 // and names three of its elements, its slot 69, which tests the object its
 // owner's handle holds while its field_570 is set, a random draw of its
-// field_574, and its destructor's D0 and thunks. Its slots 19, 34 and 35
-// (0x7100d0f3e0, 0x7100d0fc00, 0x7100d0fd40) aren't decompiled yet.
+// field_574, its slots 34 and 35, which save its values in the state and
+// restore them, and its destructor's D0 and thunks. Its slot 19
+// (0x7100d0f3e0) isn't decompiled yet.
 // Placeholder names: rename once the classes are known.
 #include <types.h>
 
 #include <algorithm>
+#include <cstring>
 
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_13630d0.h"
@@ -64,6 +66,45 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23991b0, field_160, 0x160);
 
+// What the object keeps in its state (Unk_23dc940_State's field_a0): its
+// values as halfwords (field_518 to field_544, its two arrays), field_568 and
+// field_562, then field_574 and field_570.
+struct Unk_d0f270_Values {
+    u16 field_0;
+    u16 field_2;
+    u16 field_4;
+    u16 field_6;
+    u16 field_8;
+    u16 field_a;
+    u16 field_c;
+    u16 field_e;
+    u16 field_10;
+    u16 field_12;
+    u16 field_14;
+    u16 field_16;
+    u64 field_18;
+    u8 field_20;
+    u8 field_21[0xf];
+    u16 field_30;
+    u16 field_32;
+    u16 field_34;
+    u16 field_36;
+    u16 field_38[6];
+    u16 field_44[6];
+};
+PKMN_SIZE_ASSERT(Unk_d0f270_Values, 0x50);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Values, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Values, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Values, field_44, 0x44);
+
+struct Unk_d0f270_Saved {
+    Unk_d0f270_Values field_0;
+    u32 field_50;
+    u8 field_54;
+};
+PKMN_OFFSET_ASSERT(Unk_d0f270_Saved, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_d0f270_Saved, field_54, 0x54);
+
 // The global generator (as src/field/content/Unk_e36970.cpp declares it).
 struct Unk_d0fad0_Owner {
     u8 _0[0x98];
@@ -84,18 +125,20 @@ public:
                       Unk_ccb8c0_Arg* arg);
     // Inline: the class has nothing of its own to destroy.
     ~Unk_d0f270_Object() override {}
+    Unk_239a418_Ref<Unk_23dc940_State> vf34(Unk_239a418_Allocator* allocator) override;
+    void vf35(Unk_239a418_Ref<Unk_23dc940_State> state) override;
     virtual bool vf69();
 
     // Called from 0x7100d4aaf0.
     void Unk_d0fad0();
 
-    // Inline: the values the constructor and slot 35 (0x7100d0fd40, not
-    // decompiled) start from. field_560 is set last, as slot 35 stores it:
-    // set in its place, its halfword is merged with the zeros before it.
+    // Inline: the values the constructor and slot 35 start from. field_560 is
+    // set last, as slot 35 stores it: set in its place, its halfword is merged
+    // with the zeros before it.
     void Unk_Reset() {
         field_518 = 0;
         field_51c = 0;
-        field_51e = true;
+        field_51e = 1;
         field_520 = 0;
         field_524 = -1;
         field_528 = 0;
@@ -119,9 +162,42 @@ public:
         field_560 = 0xff;
     }
 
+    // Inline: the values slot 34 keeps, in the order slot 35 reads them,
+    // returned by value: field_54e is copied whole into the returned struct
+    // (a 12-byte copy through the stack in slot 34), and its reserved bytes
+    // are cleared in their place (zeroed at the top, they are copied from the
+    // stack instead).
+    Unk_d0f270_Values Unk_Save() const {
+        Unk_d0f270_Values values;
+        values.field_0 = field_518;
+        values.field_2 = field_51c;
+        values.field_4 = field_51e;
+        values.field_6 = field_520;
+        values.field_8 = field_524;
+        values.field_a = field_528;
+        values.field_c = field_52c;
+        values.field_e = field_530;
+        values.field_10 = field_534;
+        values.field_12 = field_54d;
+        values.field_14 = field_563;
+        values.field_18 = field_568;
+        values.field_16 = field_560;
+        values.field_20 = field_562;
+        std::memset(values.field_21, 0, sizeof(values.field_21));
+        values.field_30 = field_538;
+        values.field_32 = field_53c;
+        values.field_34 = field_540;
+        values.field_36 = field_544;
+        for (int i = 0; i < 6; ++i)
+            values.field_38[i] = field_54e[i];
+        for (int i = 0; i < 6; ++i)
+            values.field_44[i] = field_55a[i];
+        return values;
+    }
+
     u32 field_518;
     u16 field_51c;
-    bool field_51e;
+    u8 field_51e;
     u32 field_520;
     s16 field_524;
     u32 field_528;
@@ -201,4 +277,49 @@ bool Unk_d0f270_Object::vf69() {
 // 0x7100d0fad0: field_574 drawn from 90 to 150.
 void Unk_d0f270_Object::Unk_d0fad0() {
     field_574 = std::uniform_int_distribution<u32>(90, 150)(*Unk_24ba5a8->field_98);
+}
+
+// 0x7100d0fc00: the base's state, with the object's values.
+Unk_239a418_Ref<Unk_23dc940_State> Unk_d0f270_Object::vf34(Unk_239a418_Allocator* allocator) {
+    Unk_239a418_Ref<Unk_23dc940_State> state = Unk_23df130::vf34(allocator);
+    Unk_d0f270_Saved* saved = reinterpret_cast<Unk_d0f270_Saved*>(state.m_ptr->field_a0);
+    saved->field_54 = field_570;
+    saved->field_50 = field_574;
+    saved->field_0 = Unk_Save();
+    return state;
+}
+
+// 0x7100d0fd40: the base's, then its values back from the state: the
+// constructor's first (the state doesn't keep field_548 and field_54c).
+void Unk_d0f270_Object::vf35(Unk_239a418_Ref<Unk_23dc940_State> state) {
+    Unk_23df130::vf35(state);
+    const Unk_d0f270_Saved* saved =
+        reinterpret_cast<const Unk_d0f270_Saved*>(state.m_ptr->field_a0);
+    const Unk_d0f270_Values& values = saved->field_0;
+    field_570 = saved->field_54 != 0;
+    field_574 = saved->field_50;
+    field_590 = true;
+    Unk_Reset();
+    field_518 = values.field_0;
+    field_51c = values.field_2;
+    field_51e = values.field_4;
+    field_520 = values.field_6;
+    field_524 = values.field_8;
+    field_528 = values.field_a;
+    field_52c = values.field_c;
+    field_530 = values.field_e;
+    field_534 = values.field_10;
+    field_54d = values.field_12;
+    field_563 = values.field_14 != 0;
+    field_568 = values.field_18;
+    field_560 = values.field_16;
+    field_562 = values.field_20;
+    field_538 = values.field_30;
+    field_53c = values.field_32;
+    field_540 = values.field_34;
+    field_544 = values.field_36;
+    for (int i = 0; i < 6; ++i) {
+        field_54e[i] = values.field_38[i];
+        field_55a[i] = values.field_44[i];
+    }
 }
