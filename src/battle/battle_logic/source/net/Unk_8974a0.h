@@ -167,8 +167,10 @@ class Unk_23b84d0;
 
 struct Unk_23b7ee8_148 {
     // Send a message to every peer through the channel at +0x2b0.
+    bool Unk_896890(const pb::RaidAction& raidAction);
     bool Unk_896b10(const pb::TrainerAction& trainerAction);
     bool Unk_8984b0(const pb::BattleCommand& battleCommand);
+    bool Unk_898740(const pb::Timer& timer);
 
     u8 _0[0x78];
     Unk_239a418_Allocator* field_78;
