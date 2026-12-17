@@ -29,7 +29,9 @@ PKMN_OFFSET_ASSERT(Unk_137c710_T, field_f04, 0xf04);
 class Unk_2432c78 : public Unk_2431de8 {
 public:
     Unk_2432c78();
-    ~Unk_2432c78() override;
+    // The key function: the vtables, the D0 and the destructor thunks are
+    // Unk_137c470.cpp's. The destructor is implicit (its D2 is
+    // Unk_239a418's).
     void vf7() override;  // reset the block and write it
     void vf8() override;  // read the block from the store
     void vf9() override;  // write it
