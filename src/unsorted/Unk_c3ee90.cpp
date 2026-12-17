@@ -71,16 +71,8 @@ PKMN_OFFSET_ASSERT(Unk_2446808, field_550, 0x550);
 PKMN_OFFSET_ASSERT(Unk_2446808, field_720, 0x720);
 PKMN_SIZE_ASSERT(Unk_2446808, 0x730);
 
-// 0x7100c3f270
-// NON_MATCHING: the original doesn't split the call of the frame's
-// constructor on the allocation's null test (after the allocator's failure
-// hook it goes on to the base constructor with the allocation); here LLVM's
-// call site splitting makes a second call of it with a null pointer. Its
-// inline constructor (an inherited one or not) is defined here, which is
-// what call site splitting needs; what keeps the original's from it isn't
-// known. The pair's maker Create<Unk_23db268> (0x7100c3e920) and the makers'
-// Creates (src/unsorted/makers) have the same unsplit shape. The rest
-// matches.
+// 0x7100c3f270: not split on the allocation's null test, its constructor's
+// argument being read right before its call (src/gflib3/Unk_New.h).
 template Unk_2446808* Unk_New::Create<Unk_2446808, Unk_239a418_Allocator*&>(
     Unk_239a418_Allocator* allocator,
     Unk_239a418_Allocator*& arg);

@@ -43,11 +43,6 @@ void Unk_2409608::vf5() {
 }
 
 // 0x710102e970: its constructor is 0x710102eb20.
-// NON_MATCHING: the null path. Call site splitting gives two calls of the
-// constructor (one with a null pointer), as in the original, but here the
-// allocation record stores stay in the block after them, so the two calls are
-// tail-merged into one; the original keeps one copy of each per path (the
-// null one storing to constant addresses).
 template Unk_2409528* Unk_New::Create<Unk_2409528>(Unk_239a418_Allocator*);
 
 // 0x710102ec30, 0x710102ecd0 (D0), thunks 0x710102eed0/0x710102ef70 (+0x48)

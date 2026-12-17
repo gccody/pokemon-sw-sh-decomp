@@ -14,22 +14,36 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
 
-// The allocation is tested as a T*: when the constructor isn't inlined, its
-// call is split in two, one of them with a null pointer (LLVM's call site
-// splitting needs the tested value to be the call's argument). With the
-// constructor inlined, a void* test gives the same code.
+// The record is a call of its own that takes the tested pointer. LLVM's call
+// site splitting (early, before inlining) splits a call whose argument was
+// compared with null on the way to it, if the callee is defined in the TU,
+// into one call with the pointer and one with null, and copies what comes
+// before it in its block along. So when T's constructor isn't inlined (another
+// TU defines it: about 230 instances, src/gflib3/new), its call is copied too,
+// the cast of the allocation to T* with it, which GVN folds to null in the
+// null copy: `mov x0, xzr ; bl T::T()`, then the record at constant
+// addresses. With T's constructor inlined, the null copy ends at its first
+// store to the object (a trap). Arguments T's constructor takes by value are
+// built right before its call, which then costs too much to be copied: those
+// factories aren't split, here as in the original.
 struct Unk_New {
     template <class T, class... Args>
     T* Create(Unk_239a418_Allocator* allocator, Args&&... args) {
         Unk_2771620_Scope scope(allocator);
-        T* p = static_cast<T*>(allocator->vf2(sizeof(T), alignof(T)));
+        void* p = allocator->vf2(sizeof(T), alignof(T));
         if (p == nullptr)
             allocator->vf23();
         T* object = ::new (p) T(std::forward<Args>(args)...);
+        Unk_Record<T>(p, allocator);
+        return object;
+    }
+
+    template <class T>
+    static void Unk_Record(void* p, Unk_239a418_Allocator* allocator) {
+        T* object = static_cast<T*>(p);
         object->field_8 = allocator;
         object->field_10 = reinterpret_cast<u64>(object);
         object->field_18 = sizeof(T);
         object->field_20 = alignof(T);
-        return object;
     }
 };

@@ -78,15 +78,9 @@ public:
 static_assert(sizeof(Unk_23f8680) == 0x270, "Unk_23f8680");
 
 // 0x7100ed9250
-// NON_MATCHING: the original's TU defines Unk_23f7780's constructor
-// (0x7100ed1cd0, not inlined), so LLVM's call-site splitting splits its call
-// on the null test (one call with a null pointer); it skips a callee that's
-// only declared, as here.
 template Unk_23f7780* Unk_New::Create<Unk_23f7780>(Unk_239a418_Allocator*);
 
 // 0x7100ed9330
-// NON_MATCHING: as Unk_New::Create<Unk_23f7780>: Unk_23f8680's constructor
-// (0x7100eeb420) isn't defined here.
 template Unk_23f8680* Unk_New::Create<Unk_23f8680>(Unk_239a418_Allocator*);
 
 // A member function to call and the object to call it on.

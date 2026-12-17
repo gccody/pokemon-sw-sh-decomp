@@ -10,9 +10,6 @@
 #include "unsorted/Unk_6818f0.h"
 
 // 0x7100681730, 0x7100681810
-// NON_MATCHING: the original splits the constructor's call in two (one with a
-// null pointer, after the allocator's slot 23), as LLVM's call site splitting
-// does; here it doesn't (the header's note: src/gflib3/Unk_New.h).
 template Unk_23a1170* Unk_New::Create<Unk_23a1170>(Unk_239a418_Allocator* allocator);
 template Unk_23a11d8* Unk_New::Create<Unk_23a11d8>(Unk_239a418_Allocator* allocator);
 // 0x71006818f0
