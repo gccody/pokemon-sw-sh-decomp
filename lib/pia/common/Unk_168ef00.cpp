@@ -1,6 +1,6 @@
 // Scope: common
 // local::LocalMatchJoinSessionJob's steps, local::LocalMatchLeaveSessionJob's
-// constructor and destructors, and local::LocalMatchCreateSessionJob
+// constructor, destructors and slots, and local::LocalMatchCreateSessionJob
 // (lib/pia/common/Unk_168ef00.h).
 #include "pia/common/Unk_168ef00.h"
 
@@ -64,6 +64,19 @@ LocalMatchLeaveSessionJob::LocalMatchLeaveSessionJob(void* owner) : m_Owner(owne
 LocalMatchLeaveSessionJob::~LocalMatchLeaveSessionJob() {
     m_Owner = nullptr;
 }
+
+// 0x710168f1b0
+void LocalMatchLeaveSessionJob::vf10() {
+    vf9();
+}
+
+// 0x710168f1c0
+bool LocalMatchLeaveSessionJob::vf11() {
+    return false;
+}
+
+// 0x710168f1d0
+void LocalMatchLeaveSessionJob::vf5() {}
 
 // 0x710168f1e0
 LocalMatchCreateSessionJob::LocalMatchCreateSessionJob(Unk_168f1e0_arg1* owner)

@@ -67,12 +67,18 @@ public:
     u8 _0[0x158];
 };
 
-class Unk_2457d08 {
+namespace nn {
+namespace pia {
+namespace lan {
+class LanMatchLeaveSessionJob {
 public:
-    Unk_2457d08();
+    LanMatchLeaveSessionJob();
 
     u8 _0[0xa8];
 };
+}  // namespace lan
+}  // namespace pia
+}  // namespace nn
 
 class Unk_2457e38 {
 public:
@@ -204,7 +210,7 @@ public:
     void vf66(Unk_16631a0_arg1* object);
     Unk_2457b58* vf59();
     void vf67(Unk_1663220_arg1* object);
-    Unk_2457d08* vf60();
+    nn::pia::lan::LanMatchLeaveSessionJob* vf60();
     void vf68(Unk_16632a0_arg1* object);
     Unk_2457e38* vf61();
     void vf69(Unk_1663320_arg1* object);
@@ -363,8 +369,8 @@ void nn::pia::lan::LanNetworkFactory::vf67(Unk_1663220_arg1* object) {
 }
 
 // 0x7101663260
-Unk_2457d08* nn::pia::lan::LanNetworkFactory::vf60() {
-    return new (Unk_1652bd0()) Unk_2457d08();
+nn::pia::lan::LanMatchLeaveSessionJob* nn::pia::lan::LanNetworkFactory::vf60() {
+    return new (Unk_1652bd0()) nn::pia::lan::LanMatchLeaveSessionJob();
 }
 
 // 0x71016632a0
