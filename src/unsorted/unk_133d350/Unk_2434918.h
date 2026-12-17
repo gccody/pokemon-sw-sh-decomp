@@ -19,11 +19,18 @@ class Unk_2434918 : public Unk_239a418 {
 public:
     Unk_2434918(u64 arg1, const u64* arg2);
 
-    static const Unk_239a418_Type* Unk_GetType();
+    // Its type, whose parent is the object's. A derived class's getter calls
+    // its copy 0x71013cbb80 where it doesn't inline it.
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
 
-    // The key function: declared before the type getter's override.
+    // 0x71013b24e0, inline: it comes out with the vtable, and so do its thunks
+    // (0x71013b2770 at +0x48, 0x71013b2780 at +0x50).
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
+    // The key function.
     virtual bool vf7(bool value);
-    const Unk_239a418_Type* vf_type() override;
     virtual void vf8(bool value);
     virtual u32 vf9();
     virtual u32 vf10();
