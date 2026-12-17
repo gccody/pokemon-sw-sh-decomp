@@ -165,6 +165,8 @@ bool Unk_172c120(Unk_27fc0a8_type* self);
 bool Unk_172c070(Unk_27fc0a8_type* self);
 void Unk_172a9f0(Unk_27fc0a8_type* self, u32 value);
 void Unk_172de30(Unk_27fc0a8_type* self);
+u32 Unk_172c170(Unk_27fc0a8_type* self);              // the other network's value
+void Unk_172e0e0(Unk_27fc0a8_type* self, u32 value);  // sets another value of the other network
 void Unk_172c670(Unk_27fc0a8_type* self, u32 state, u32 value, nn::pia::Unk_165e060 result);
 bool Unk_172cd70(Unk_27fc0a8_type* self);
 // Leaf getters of it (lib/nx_middleware/leaf/Unk_1721740.cpp), with types of

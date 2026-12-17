@@ -48,25 +48,6 @@ public:
     ~Unk_2457418() override;
 };
 
-// RTTI N2nn3pia7session17DestroySessionJobE (vtable 0x710245f378).
-namespace nn {
-namespace pia {
-namespace session {
-class DestroySessionJob {
-public:
-    DestroySessionJob();
-    virtual ~DestroySessionJob();
-};
-}  // namespace session
-}  // namespace pia
-}  // namespace nn
-
-class Unk_2457e38 : public nn::pia::session::DestroySessionJob {
-public:
-    Unk_2457e38();
-    ~Unk_2457e38() override;
-};
-
 class Unk_245f6a8 {
 public:
     Unk_245f6a8();
@@ -121,9 +102,6 @@ Unk_24573a8::Unk_24573a8() {}
 
 // 0x7101662760
 Unk_2457418::Unk_2457418() {}
-
-// 0x710166ae70
-Unk_2457e38::Unk_2457e38() {}
 
 // 0x710166cb00
 Unk_2457fe8::Unk_2457fe8() : field_2a8(0) {}
