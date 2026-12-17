@@ -59,6 +59,12 @@ in src/gflib3/families:
   was moved into a member. Members stored before the vtable is loaded are a
   parent's (`<T>_Parent`), as in `factories`. A derived class's members
   start at the base's data size: Unk_23f4660's tail padding (0x5cb) is used.
+  A factory with no arguments calls the base's constructor twice: it is split
+  on the allocation's null test (src/gflib3/Unk_New.h), and the walk takes
+  the allocation's way. If the whole object is zeroed before the base's
+  constructor (stores, or memset for a big one), the factory is `new T()` of
+  a class with no constructor of its own, and T is written without one.
+  Otherwise T gets an empty one, or `new T()` would zero it too.
 - `creators`: a template member of an owner (`Unk_790260_Owner::Create<T>`)
   that makes a T on Unk_23f4660 with the owner's allocator (the factory
   inlined: `construction` on the walk's events up to the result), sets its
@@ -673,12 +679,22 @@ class Walk:
     events: list = field(default_factory=list)
 
 
+NX_TRAP = 0xE7FFDEFE    # the originals' trap (tools/fix_traps.py): an `unreachable`, as after a null copy
+
+
 def disassemble(m: Module, a: int, size: int) -> list[tuple[int, str, list[str]]]:
     import capstone
     md = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
-    out = [(i.address, i.mnemonic, _split_ops(i.op_str)) for i in md.disasm(m.img[a:a + size], a)]
-    if len(out) != size // 4:
-        raise WalkError("undecodable word")
+    out = []
+    start = a
+    while start < a + size:
+        out += [(i.address, i.mnemonic, _split_ops(i.op_str)) for i in md.disasm(m.img[start:a + size], start)]
+        start = a + 4 * len(out)
+        if start < a + size:
+            if struct.unpack_from("<I", m.img, start)[0] != NX_TRAP:
+                raise WalkError("undecodable word")
+            out.append((start, "trap", []))
+            start += 4
     return out
 
 
@@ -876,6 +892,7 @@ def walk(m: Module, a: int, size: int, regs: dict[int, object], choose) -> Walk:
 OBJECT_CTOR = 0x5E2350      # Unk_239a418::Unk_239a418()
 OBJECT_SLOTS = 6            # its primary vtable's slots
 ABORT = 0x17E8FE0           # abort (PLT)
+MEMSET = 0x17E8F50          # memset (PLT): a big object's zeroing, `new T()`
 OBJECT_FILE = "Unk_1085320.cpp"
 # the functions the objects and creators call out of line, named as declared
 OUT_OF_LINE = {
@@ -920,11 +937,16 @@ class ObjectBase:
     size: int
     slots: int
     args: tuple = ()
+    overrides: tuple = ()       # what a derived class declares to be complete: the base's pure functions
 
 
 OBJECT_BASES = {
     OBJECT_CTOR: ObjectBase("Unk_239a418", OBJECT_CTOR, 0x60, OBJECT_SLOTS),
     0xE7F820: ObjectBase("Unk_23f4660", 0xE7F820, 0x5CB, 17, ("void*", "u64", "u64")),
+    # its steps, pure (src/unsorted/Unk_23f4e40.h); every class on it seen is made with `new T()`
+    0xE9D130: ObjectBase("Unk_23f4e40", 0xE9D130, 0x88, 11, (), (
+        "u32 vf7(Unk_23f4e40_Context* context) override;", "void vf8(Unk_23f4e40_Context* context) override;",
+        "u32 vf9(Unk_23f4e40_Context* context) override;", "void vf10(Unk_23f4e40_Context* context) override;")),
 }
 
 
@@ -940,6 +962,7 @@ class ObjectFactory:
     members: list
     base: ObjectBase = OBJECT_BASES[OBJECT_CTOR]
     parented: bool = False      # its members are a parent's: stored before its vptrs
+    zeroed: bool = False        # value-initialised: zeroed, then its implicit constructor
 
 
 def object_candidates(m: Module) -> list[int]:
@@ -950,7 +973,8 @@ def object_candidates(m: Module) -> list[int]:
         if r.status == "O" and not r.name.startswith("_ZN7Unk_New6Create"):
             continue
         calls = [t for t in (bl_target(p, w) for p, w in m.words(a, r.sword_size)) if t is not None]
-        if calls and calls[0] == GET_TLS and sum(calls.count(c) for c in OBJECT_BASES) == 1:
+        # twice: split on the allocation's null test (src/gflib3/Unk_New.h), the walk takes the other path
+        if calls and calls[0] == GET_TLS and sum(calls.count(c) for c in OBJECT_BASES) in (1, 2):
             out.append(a)
     return sorted(out)
 
@@ -1049,6 +1073,7 @@ def construction(a: int, ev: list, inherited: bool = False, allocator: Sym | Non
     drops: list = []
     stores: list = []
     vptrs: dict[int, tuple] = {}
+    zeroed: set[int] = set()     # bytes zeroed before the base's constructor
     for i, e in enumerate(ev):
         if e[0] == "load":
             base = e[1]
@@ -1070,7 +1095,10 @@ def construction(a: int, ev: list, inherited: bool = False, allocator: Sym | Non
             if not (isinstance(base, Sym) and base.ident() == oid):
                 return f"a store through {base!r}"
             if i < ctor:
-                return "a store to the object before its constructor"
+                if val != 0 or off is None:
+                    return "a store to the object before its constructor"
+                zeroed.update(range(off, off + width))
+                continue
             if off is None:
                 return "an indexed store to the object"
             record = {8: allocator, 0x10: obj, 0x18: alloc_size, 0x20: alloc_align}
@@ -1098,8 +1126,17 @@ def construction(a: int, ev: list, inherited: bool = False, allocator: Sym | Non
                 adds.setdefault((o.kind, o.key), []).append(i)
             else:
                 drops.append(((o.kind, o.key), i))
+        elif e[0] == "call" and e[1] == MEMSET and i < ctor:
+            dst, value, n = (e[2].get(k) for k in range(3))
+            if not (isinstance(dst, Sym) and dst.ident() == oid and not dst.delta) or value != 0 \
+                    or not isinstance(n, int):
+                return f"a call to {e[1] + BASE:#x}"
+            zeroed.update(range(n))
         elif e[0] == "call" and e[1] != GET_TLS and e[1] not in OBJECT_BASES:
             return f"a call to {e[1] + BASE:#x}"
+    # `new T()` for a class with no constructor of its own zeroes it first
+    if zeroed and (zeroed != set(range(alloc_size)) or ob.args or loads or clears or adds):
+        return "a store to the object before its constructor"
     # the vptrs: one vtable's, at 0, 0x48 and 0x50, and at 0x60 for an interface
     if not {0, 0x48, 0x50} <= set(vptrs) <= {0, 0x48, 0x50, 0x60} or len({v for v, _ in vptrs.values()}) != 1:
         return f"vptrs at {sorted(vptrs)}"
@@ -1140,7 +1177,7 @@ def construction(a: int, ev: list, inherited: bool = False, allocator: Sym | Non
     if parented and not ob.args and params:
         return "a parent's members from its parameters"
     return ObjectFactory(a, placeholder(vt), alloc_size, alloc_align, extra, 0x60 in d, params, members, ob,
-                         parented)
+                         parented, bool(zeroed))
 
 
 def _object_members(params, loads, stores, adds, drops, ctor, size, start) -> list[Member] | str:
@@ -1376,12 +1413,15 @@ def object_class(f: ObjectFactory, step: Step | None = None) -> str:
                 f"    ~{parent}() override;", ""] + fields + ["};"]
         bases, base, fields = f"public {parent}", parent, []
     out += [f"class {align}{f.cls} : {bases} {{", "public:"]
-    if f.base.args or f.parented:
+    if f.base.args or f.parented and f.zeroed:
         out.append(f"    using {base}::{base};")
-    else:
+    elif f.zeroed:
+        pass                          # its implicit constructor: `new T()` zeroes it first
+    else:                             # one of its own, or `new T()` would zero it
         ctor = f"    {f.cls}({', '.join(ps)})"
         out.append(ctor + (" : " + ", ".join(inits) if inits else "") + " {}")
     out.append(f"    ~{f.cls}() override;")
+    out += [f"    {d}" for d in f.base.overrides]
     if step:
         out += ["    virtual void vf6();", "    virtual u64 vf7();", "    virtual void vf8();",
                 "    void vf9() override;", f"    void vf10({step.owner.code} code) override;",
@@ -1401,8 +1441,9 @@ OBJECT_HEADER = """// Scope: common
 //
 // Unk_New::Create (src/gflib3/Unk_New.h) of classes derived directly from
 // gflib3's object (src/gflib3/Unk_239a418.h), its constructor out of line
-// (0x71005e2350) and theirs inline, and of classes on Unk_23f4660
-// (src/unsorted/Unk_23f4660.h), which inherit its constructor. The classes are named after their vtables;
+// (0x71005e2350) and theirs inline, of classes on Unk_23f4660
+// (src/unsorted/Unk_23f4660.h), which inherit its constructor, and of classes
+// on Unk_23f4e40 (src/unsorted/Unk_23f4e40.h). The classes are named after their vtables;
 // their constructors take what the factories read from the arguments: a
 // reference or a reference and a u64 (moved in, or copied from a const&), a
 // scalar by value, or a const& read after the base is constructed; their
@@ -1413,6 +1454,7 @@ OBJECT_HEADER = """// Scope: common
 
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_23f4e40.h"
 #include "unsorted/Unk_2771620.h"
 
 using Unk_Ref = Unk_239a418_Ref<Unk_239a418>;
@@ -2293,11 +2335,30 @@ def written_elsewhere(dirs=None) -> set[int]:
     return out
 
 
+OWN_COMMENT = re.compile(r"^// 0x71[0-9a-f]{8}\b.*$", re.M)
+_here: set[int] | None = None
+
+
+def written_here() -> set[int]:
+    """The functions this tool's files define now (the addresses of a
+    comment line that starts with one: a function, its thunks), relative to
+    BASE. A matched function stays only if it is one of them: a hand-written
+    file may define one of the same name."""
+    global _here
+    if _here is None:
+        _here = set()
+        for p in sorted(OUT_DIR.glob("*.cpp")):
+            for line in OWN_COMMENT.findall(p.read_text(encoding="utf-8")):
+                _here.update(int(x, 16) - BASE for x in re.findall(r"0x(71[0-9a-f]{8})\b", line))
+    return _here
+
+
 def kept(m: Module, a: int, name: str, only: set[int] | None, everything: bool) -> bool:
     r = m.rows[a]
     if a in written_elsewhere():
         return False
-    return everything or (only is not None and a in only) or (r.status == "O" and r.name == name)
+    return everything or (only is not None and a in only) or (
+        r.status == "O" and r.name == name and a in written_here())
 
 
 @dataclass
