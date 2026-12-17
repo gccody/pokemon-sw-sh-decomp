@@ -3882,6 +3882,35 @@ and is. Pokecamp's channel also gets its `KwSyncData` pack, its send to
 every peer (`Unk_6b8d70`), and a later TU's `CookingMatchingData` pack and
 send to one peer (0x710120f9f0, 0x7101210de0).
 
+### Inline `vf_type`s where the vtable comes out (2026-12-17)
+
+A `vf_type` whose two secondary thunks are the bare
+`sub x0, x0, #N ; b <vf_type>` was inline in the original. clang only
+branches straight to a target whose definition isn't exact (inline, or
+not in the TU). Defined out of line in the same TU, `vf_type` doesn't use
+`this`, so dead-argument elimination passes `this` as undefined and the
+thunk turns into a 20-byte frame and call. An inline `vf_type` comes out
+with the vtable, and so do its thunks: in the TU of the key function, or
+where the class is constructed when it has none.
+
+- Nine hand-written classes with their key function in their file
+  (`src/unsorted/unk_12ed1a0`, `unk_133d350`, `net_request/Unk_109f300.cpp`)
+  and `Unk_2434918` (its header) define their type getter and `vf_type`
+  inline. typegen's out-of-line copies of them go.
+- `familygen.py` (`inline_type`) checks the shape on the family objects:
+  the object's base constructor and D2 (so no destructor of their own and
+  no key function), one slot past the object's, no interface, a `vf_type`
+  shaped like the seed's getter, and both thunks bare. It then writes the
+  getter and `vf_type` inline and no destructor declaration. 13 classes in
+  `Unk_1085320.cpp` change.
+- `Unk_60cb50<T>`, the weak reference cast, gets 12 more instances. 4 are
+  still called by their placeholder names (`Unk_ac4880`, `Unk_ac4a90`,
+  `Unk_afd680`, `Unk_e71830`). Their callers would have to change first.
+
+62 functions (the 12 casts, 46 `vf_type` thunks, and `Unk_2435880`'s 4
+destructor thunks, already compiled in `Unk_13cfcd0.cpp`; check.py: 66,186
+matching, 1,192 not matching).
+
 ## What's left of the small functions
 
 After these batches (check.py: 25,626 matching), most of game code's
