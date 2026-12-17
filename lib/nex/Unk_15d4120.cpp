@@ -48,12 +48,18 @@ void ThreadSafeCallPolicy::vf6() {
 }  // namespace nex
 }  // namespace nn
 
-// A NEX thread (the base of the class of vtable 0x7102450888, which
-// WorkerThreads starts): the class isn't known.
-class Unk_244ef28 : public nn::nex::RootObject {};
+namespace nn {
+namespace nex {
+
+// A NEX thread (N2nn3nex16ObjectThreadRootE: the base of the class of vtable
+// 0x7102450888, which WorkerThreads starts).
+class ObjectThreadRoot : public RootObject {};
+
+}  // namespace nex
+}  // namespace nn
 
 // 0x71015ba7a0: waits for the thread to end (-1: without a timeout).
-bool Unk_15ba7a0(Unk_244ef28* thread, s32 timeout);
+bool Unk_15ba7a0(nn::nex::ObjectThreadRoot* thread, s32 timeout);
 
 // Holds a critical section for its scope (an inline helper; the name isn't
 // the executable's).
@@ -90,7 +96,7 @@ public:
     CriticalSection m_cs;
     // 0: running, 1: stopping, 2: stopped
     u32 m_state;
-    qVector<Unk_244ef28*> m_threads;
+    qVector<ObjectThreadRoot*> m_threads;
 };
 PKMN_OFFSET_ASSERT(WorkerThreads, m_state, 0x50);
 PKMN_OFFSET_ASSERT(WorkerThreads, m_threads, 0x58);

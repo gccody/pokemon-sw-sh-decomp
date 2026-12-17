@@ -164,24 +164,30 @@ inline SendMultiParameter& Unk_1616a50_GetParameter() {
     return Unk_27f91a8.m_value;
 }
 
-// A NEX thread: N2nn3nex16ObjectThreadRootE (lib/nex/Unk_15d4120.cpp's
-// placeholder for it, whose name the callees' names have).
-class Unk_244ef28 : public nn::nex::RootObject {
+namespace nn {
+namespace nex {
+
+// A NEX thread: N2nn3nex16ObjectThreadRootE (vtable 0x710244ef18, derived
+// from N2nn3nex10RootObjectE).
+class ObjectThreadRoot : public RootObject {
 public:
     // 0x71015b9ef0
-    Unk_244ef28(const nn::nex::String& name, u32 priority);
-    // 0x71015c03c0
-    ~Unk_244ef28() override;
+    ObjectThreadRoot(const String& name, u32 priority);
+    // 0x71015c03c0 (D2), 0x71015ba070 (D0)
+    ~ObjectThreadRoot() override;
 
     u8 _8[0x4c];
     s32 field_54;  // the core
 };
-PKMN_SIZE_ASSERT(Unk_244ef28, 0x58);
+PKMN_SIZE_ASSERT(ObjectThreadRoot, 0x58);
+
+}  // namespace nex
+}  // namespace nn
 
 // 0x71015ba370: starts the thread.
-void Unk_15ba370(Unk_244ef28* thread, u32 stackSize);
+void Unk_15ba370(nn::nex::ObjectThreadRoot* thread, u32 stackSize);
 // 0x71015ba7a0: waits for the thread to end (-1: without a timeout).
-bool Unk_15ba7a0(Unk_244ef28* thread, s32 timeout);
+bool Unk_15ba7a0(nn::nex::ObjectThreadRoot* thread, s32 timeout);
 
 // 0x71024533e8, 0x71024533ec: the priority and the core of the threads the
 // sockets connect in (0x80000000: the default core).
@@ -193,10 +199,10 @@ namespace nex {
 
 // N2nn3nex12ObjectThreadI...E: a thread that calls a member function.
 template <class T, class A>
-class ObjectThread : public Unk_244ef28 {
+class ObjectThread : public ObjectThreadRoot {
 public:
     ObjectThread(const String& name, u32 priority)
-        : Unk_244ef28(name, priority), m_function(nullptr), m_object(nullptr) {}
+        : ObjectThreadRoot(name, priority), m_function(nullptr), m_object(nullptr) {}
 
     void (T::*m_function)(A);
     T* m_object;
