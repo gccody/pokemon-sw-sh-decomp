@@ -16,11 +16,20 @@ public:
     virtual void vf0();
 };
 
-// As src/gflib3/families/Unk_1085320.cpp declares it (vtable 0x710240ff08).
+// As src/gflib3/families/Unk_1085320.cpp declares it (vtable 0x710240ff08),
+// with its type getter in slot 6, where that file has a vf6.
 class Unk_240ff08 : public Unk_239a418, public Unk_109f300_Interface {
 public:
+    // Its type, whose parent is the object's.
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
     ~Unk_240ff08() override;
-    virtual void vf6();
+    // 0x710109f0d0, inline: it comes out with the vtable here, and so do its
+    // thunks (0x710109f2e0 at +0x48, 0x710109f2f0 at +0x50).
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
     virtual void vf7();
     virtual void vf8();
 

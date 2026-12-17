@@ -17,8 +17,16 @@ static_assert(sizeof(Unk_2435cb8_Element) == 0x40, "Unk_2435cb8_Element");
 
 class Unk_2435cb8 : public Unk_239a418 {
 public:
+    // Its type, whose parent is the object's.
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
     ~Unk_2435cb8() override;
-    const Unk_239a418_Type* vf_type() override;
+    // 0x71013d3b80, inline: it comes out with the vtable here, and so do its
+    // thunks (0x71013d3e30 at +0x48, 0x71013d3e40 at +0x50).
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     std::vector<Unk_2435cb8_Element, Unk_239a418_StdAllocator<Unk_2435cb8_Element>> field_60;
 };

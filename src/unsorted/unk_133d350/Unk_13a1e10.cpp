@@ -27,8 +27,16 @@ static_assert(sizeof(Unk_2433ac0_Node) == 0x58, "Unk_2433ac0_Node");
 
 class Unk_2433ac0 : public Unk_239a418 {
 public:
+    // Its type, whose parent is the object's.
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
     ~Unk_2433ac0() override;
-    const Unk_239a418_Type* vf_type() override;
+    // 0x71013a2990, inline: it comes out with the vtable here, and so do its
+    // thunks (0x71013a2a80 at +0x48, 0x71013a2a90 at +0x50).
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     std::unique_ptr<Unk_236d3d8, Unk_23f4660_Deleter> field_60;
     Unk_2438308_Words<u64> field_80;

@@ -10,8 +10,16 @@
 
 class Unk_24370f8 : public Unk_239a418 {
 public:
+    // Its type, whose parent is the object's.
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
     ~Unk_24370f8() override;
-    const Unk_239a418_Type* vf_type() override;
+    // 0x71013fdc00, inline: it comes out with the vtable here, and so do its
+    // thunks (0x71013fdcf0 at +0x48, 0x71013fdd00 at +0x50).
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60;
     u64 field_68;
