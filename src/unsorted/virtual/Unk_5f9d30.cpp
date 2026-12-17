@@ -204,11 +204,13 @@ u32 Unk_239cc00::vf4() {
     return 1;
 }
 
-class Unk_239cc70 {
+// An abstract class on Unk_239c7a8 (its slot 6 is pure); Unk_239cc00 shares
+// its slots 2, 5 and 7 to 11. Its vf3 is its key function here, so its vtable
+// and its D0 (a trap) are emitted here.
+class Unk_239cc70 : public Unk_239c7a8 {
 public:
-    virtual ~Unk_239cc70();
-    virtual void vf2();
     virtual u32 vf3();
+    void vf2() override;
     virtual void vf4();
     virtual void vf5();
     virtual void vf6() = 0;
