@@ -6,10 +6,8 @@
 // (Unk_236d3d8's destructor, storing its vtable).
 #include "unsorted/Unk_236d3d8.h"
 
-// What the holders are constructed as (vtable 0x710236d618, with
-// Unk_236d3d8's slots): their destructor is Unk_236d3d8's. (As in
-// src/unsorted/Unk_23f5d00.h.)
-class Unk_236d618 : public Unk_236d3d8 {};
+// What the holders are constructed as: Unk_236d618 (vtable 0x710236d618,
+// with Unk_236d3d8's slots), whose destructor is Unk_236d3d8's.
 
 // 0x7100781300: __cxx_global_array_dtor
 // NON_MATCHING: addressing. The original clears field_8 in the destructor's

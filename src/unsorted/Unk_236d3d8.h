@@ -28,6 +28,10 @@ public:
 };
 static_assert(sizeof(Unk_236d3d8) == 0x110, "Unk_236d3d8");
 
+// The same with its own vtable (0x710236d618, Unk_236d3d8's slots), as
+// src/unsorted/Unk_23f5d00.h has it.
+class Unk_236d618 : public Unk_236d3d8 {};
+
 // vtable 0x710236d4d8: vf0 0x7100008db0, vf1 0x7100008dd0.
 class Unk_236d4d8 {
 public:
