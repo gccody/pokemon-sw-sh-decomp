@@ -5,6 +5,8 @@ from __future__ import annotations
 import struct
 from types import SimpleNamespace
 
+import pytest
+
 import familygen as F
 
 
@@ -402,3 +404,64 @@ def test_copied_reference_is_ref2():
 def test_written_elsewhere(tmp_path):
     (tmp_path / "a.cpp").write_text("// 0x71006157f0\nstruct X {};\n// not 0x7100000010\n")
     assert F.written_elsewhere([tmp_path]) == {0x6157F0}
+
+
+def zeroed_object_words(at: int, got: int) -> list[int]:
+    """`new T()` of a class on the object with no constructor of its own: 0x60
+    bytes allocated and zeroed (six stp xzr), the base's constructor, the vptrs,
+    the allocation recorded."""
+    words = [
+        0xAA0103F4, 0,                      # mov x20, x1 ; bl GetTlsValue
+        0xAA0003F3, 0xF9400288, 0xF9400908,  # mov x19, x0 ; ldr x8, [x20] ; ldr x8, [x8, #0x10]
+        0x52800C01, 0x52800102, 0xAA1403E0,  # mov w1, #0x60 ; mov w2, #8 ; mov x0, x20
+        0xD63F0100, 0xAA0003F5, 0xB50000A0,  # blr x8 ; mov x21, x0 ; cbnz x0, +0x14
+        0xF9400288, 0xF9405D08, 0xAA1403E0, 0xD63F0100,  # the allocator's slot 23
+        0xA9057EBF, 0xA9047EBF, 0xA9037EBF, 0xA9027EBF, 0xA9017EBF, 0xA9007EBF,  # stp xzr, xzr, [x21, #...]
+        0xAA1503E0, 0,                      # mov x0, x21 ; bl ctor
+        0, 0xF9400508,                      # adrp x8, <got> ; ldr x8, [x8, #8]
+        0x91004109, 0xF90002A9, 0x91014109, 0x9102410A, 0xA904AAA9,  # the vptrs
+        0x52800C08, 0x52800109, 0xA900D6B4, 0xA901A6A8,  # the allocation recorded
+        0xD65F03C0,                         # ret
+    ]
+    words[1] = bl(at + 4, F.GET_TLS)
+    words[22] = bl(at + 0x58, F.OBJECT_CTOR)
+    words[23] = adrp(8, at + 0x5C, got)
+    return words
+
+
+def test_parse_zeroed_object():
+    at, got, vt = 0x1000, 0x3008, 0x5000
+    words = zeroed_object_words(at, got)
+    f = F.parse_object(fake_module(at, words, {got: vt}), at)
+    assert isinstance(f, F.ObjectFactory), f
+    assert (f.cls, f.size, f.zeroed, f.params, f.members) == ("Unk_5000", 0x60, True, [], [])
+    text = F.object_class(f)
+    assert "    Unk_5000()" not in text and "using" not in text     # its implicit constructor
+    assert "    ~Unk_5000() override;" in text
+    # zeroed in part: not `new T()`
+    words[15] = 0xD503201F
+    assert F.parse_object(fake_module(at, words, {got: vt}), at) == "a store to the object before its constructor"
+
+
+def test_object_class_own_constructor():
+    f = F.ObjectFactory(0, "Unk_23d0cb0", 0xD0, 8, 0, False, [], [], parented=True)
+    text = F.object_class(f)
+    assert "class Unk_23d0cb0 : public Unk_23d0cb0_Parent {\npublic:\n    Unk_23d0cb0() {}" in text
+    f.zeroed = True
+    assert "    using Unk_23d0cb0_Parent::Unk_23d0cb0_Parent;" in F.object_class(f)
+
+
+def test_disassemble_trap():
+    at = 0x1000
+    m = fake_module(at, [0xD65F03C0, F.NX_TRAP, 0xD65F03C0], {})
+    assert [mn for _, mn, _ in F.disassemble(m, at, 12)] == ["ret", "trap", "ret"]
+    with pytest.raises(F.WalkError, match="undecodable"):
+        F.disassemble(fake_module(at, [0xD65F03C0, 0xFFFFFFFF], {}), at, 8)
+
+
+def test_written_here(tmp_path, monkeypatch):
+    (tmp_path / "a.cpp").write_text("// 0x7100007c20, its thunk from +0x48 0x7100007ca0\n"
+                                    "// The class (0x7100009000)\n// 0x71006157f0\n")
+    monkeypatch.setattr(F, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(F, "_here", None)
+    assert F.written_here() == {0x7C20, 0x7CA0, 0x6157F0}

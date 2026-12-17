@@ -3740,6 +3740,44 @@ as `Unk_23bb2a0`'s constructor (0x71008c68c0), where `Create<Unk_23bab98>`
 is now called and not inlined. A 14th factory (0x7100681810) matched once
 its constructor was named.
 
+### Objects made with `new T()` (`familygen.py`, 2026-12-17)
+
+familygen's `objects` family covers factories of classes whose constructor
+is inlined, on a base constructed out of line. Until now it took only
+factories that call the base's constructor once: those with arguments,
+which are loaded right before the call and make it too costly to split.
+Factories without arguments are split like newgen's, so the base's
+constructor is called a second time with a null pointer and then traps
+(the originals' trap word, 0xe7ffdefe, which the walker now decodes). They
+are candidates now, and the walk follows the allocation's path.
+
+61 of them zero the whole object before the base's constructor: 41 on
+Unk_239a418, 17 on Unk_23f4e40, 2 on Unk_2444570, 1 on Unk_23c44f8. They
+use stores for a small object and memset for a big one. This is `new T()`
+for a class with no constructor of its own: value-initialisation zeroes the
+object, then calls the implicit constructor. familygen now writes those
+classes without a constructor. A class that isn't zeroed needs an empty
+constructor of its own, because with `using Base::Base` its default
+constructor stays implicit and `new T()` zeroes it too.
+
+In the first trial, 32 more factories match, all on Unk_239a418. Unk_23f4e40
+is an object base now too: 0x88 bytes and 11 slots, with its four steps
+(vf7 to vf10) pure, so a derived class declares their overrides. That gives
+24 more, 21 without arguments and 3 with. The other two bases (3 factories)
+aren't added. Twelve no-argument factories whose members are a parent's
+don't match. On the null
+path, clang stores all the parent's members to constant addresses, where
+the original stops after a few. Two members (+0x60 and +0x90 in
+0x7100b6e130) are stored after the vptrs in the original: T's constructor
+body sets them, not the parent's initialisers.
+
+The wider candidates also brought in functions that hand-written files
+define under the same names: three split factories and a singleton's vf3
+(`Unk_23a10b8`, src/unsorted/Unk_6811a0.cpp). familygen kept every `O`
+function that had the name it would give, so a function now stays only if
+familygen's own files already define it (every address on their comment
+lines).
+
 ## What's left of the small functions
 
 After these batches (check.py: 25,626 matching), most of game code's
