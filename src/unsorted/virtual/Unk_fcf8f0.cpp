@@ -7,14 +7,25 @@
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_1500c40(u64);
 
-class Unk_2403830 {
+// The base whose D2 the classes below share (virtual/Unk_ad70f0.cpp): its
+// destructor is empty and inline here, so their D0s are `b operator delete`.
+class Unk_23c98b0 {
 public:
-    virtual ~Unk_2403830();
+    virtual ~Unk_23c98b0() {}
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+};
+
+class Unk_2403830 : public Unk_23c98b0 {
+public:
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100fcf8f0
@@ -25,14 +36,13 @@ void Unk_2403830::vf5() {
     ::operator delete(this);
 }
 
-class Unk_2403878 {
+class Unk_2403878 : public Unk_23c98b0 {
 public:
-    virtual ~Unk_2403878();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100fcf9e0
@@ -43,14 +53,13 @@ void Unk_2403878::vf5() {
     ::operator delete(this);
 }
 
-class Unk_24038c0 {
+class Unk_24038c0 : public Unk_23c98b0 {
 public:
-    virtual ~Unk_24038c0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100fcfad0
@@ -61,14 +70,13 @@ void Unk_24038c0::vf5() {
     ::operator delete(this);
 }
 
-class Unk_2403908 {
+class Unk_2403908 : public Unk_23c98b0 {
 public:
-    virtual ~Unk_2403908();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100fcfbc0
@@ -79,14 +87,13 @@ void Unk_2403908::vf5() {
     ::operator delete(this);
 }
 
-class Unk_2403950 {
+class Unk_2403950 : public Unk_23c98b0 {
 public:
-    virtual ~Unk_2403950();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100fcfcb0
@@ -97,14 +104,13 @@ void Unk_2403950::vf5() {
     ::operator delete(this);
 }
 
-class Unk_2403998 {
+class Unk_2403998 : public Unk_23c98b0 {
 public:
-    virtual ~Unk_2403998();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100fcfda0
@@ -260,20 +266,31 @@ void Unk_2403fd0::vf6() {
     field_8->field_b34 = 1;
 }
 
+// The base whose D2 the classes below share (virtual/Unk_ad70f0.cpp): its
+// destructor is empty and inline here, so their D0s are `b operator delete`.
+class Unk_23c9ab0 {
+public:
+    virtual ~Unk_23c9ab0() {}
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+};
+
 struct Unk_2404018_8 {
     u8 _0[0xb30];
     u32 field_b30;
 };
 PKMN_OFFSET_ASSERT(Unk_2404018_8, field_b30, 0xb30);
 
-class Unk_2404018 {
+class Unk_2404018 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404018();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404018_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404018, field_8, 0x8);
@@ -297,14 +314,13 @@ struct Unk_2404060_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404060_8, field_b30, 0xb30);
 
-class Unk_2404060 {
+class Unk_2404060 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404060();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404060_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404060, field_8, 0x8);
@@ -394,14 +410,13 @@ struct Unk_2404180_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404180_8, field_b30, 0xb30);
 
-class Unk_2404180 {
+class Unk_2404180 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404180();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404180_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404180, field_8, 0x8);
@@ -425,14 +440,13 @@ struct Unk_24041c8_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_24041c8_8, field_b30, 0xb30);
 
-class Unk_24041c8 {
+class Unk_24041c8 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_24041c8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_24041c8_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_24041c8, field_8, 0x8);
@@ -456,14 +470,13 @@ struct Unk_2404210_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404210_8, field_b30, 0xb30);
 
-class Unk_2404210 {
+class Unk_2404210 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404210();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404210_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404210, field_8, 0x8);
@@ -575,14 +588,13 @@ struct Unk_2404378_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404378_8, field_b30, 0xb30);
 
-class Unk_2404378 {
+class Unk_2404378 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404378();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404378_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404378, field_8, 0x8);
@@ -606,14 +618,13 @@ struct Unk_24043c0_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_24043c0_8, field_b30, 0xb30);
 
-class Unk_24043c0 {
+class Unk_24043c0 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_24043c0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_24043c0_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_24043c0, field_8, 0x8);
@@ -681,14 +692,13 @@ struct Unk_2404498_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404498_8, field_b30, 0xb30);
 
-class Unk_2404498 {
+class Unk_2404498 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404498();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404498_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404498, field_8, 0x8);
@@ -712,14 +722,13 @@ struct Unk_24044e0_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_24044e0_8, field_b30, 0xb30);
 
-class Unk_24044e0 {
+class Unk_24044e0 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_24044e0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_24044e0_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_24044e0, field_8, 0x8);
@@ -897,14 +906,13 @@ struct Unk_2404720_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404720_8, field_b30, 0xb30);
 
-class Unk_2404720 {
+class Unk_2404720 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404720();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404720_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404720, field_8, 0x8);
@@ -928,14 +936,13 @@ struct Unk_2404768_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404768_8, field_b30, 0xb30);
 
-class Unk_2404768 {
+class Unk_2404768 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404768();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404768_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404768, field_8, 0x8);
@@ -959,14 +966,13 @@ struct Unk_24047b0_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_24047b0_8, field_b30, 0xb30);
 
-class Unk_24047b0 {
+class Unk_24047b0 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_24047b0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_24047b0_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_24047b0, field_8, 0x8);
@@ -990,14 +996,13 @@ struct Unk_24047f8_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_24047f8_8, field_b30, 0xb30);
 
-class Unk_24047f8 {
+class Unk_24047f8 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_24047f8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_24047f8_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_24047f8, field_8, 0x8);
@@ -1021,14 +1026,13 @@ struct Unk_2404840_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404840_8, field_b30, 0xb30);
 
-class Unk_2404840 {
+class Unk_2404840 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404840();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404840_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404840, field_8, 0x8);
@@ -1052,14 +1056,13 @@ struct Unk_2404888_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404888_8, field_b30, 0xb30);
 
-class Unk_2404888 {
+class Unk_2404888 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404888();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404888_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404888, field_8, 0x8);
@@ -1105,14 +1108,13 @@ struct Unk_2404918_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404918_8, field_b30, 0xb30);
 
-class Unk_2404918 {
+class Unk_2404918 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404918();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404918_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404918, field_8, 0x8);
@@ -1136,14 +1138,13 @@ struct Unk_2404960_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404960_8, field_b30, 0xb30);
 
-class Unk_2404960 {
+class Unk_2404960 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404960();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404960_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404960, field_8, 0x8);
@@ -1167,14 +1168,13 @@ struct Unk_24049a8_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_24049a8_8, field_b30, 0xb30);
 
-class Unk_24049a8 {
+class Unk_24049a8 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_24049a8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_24049a8_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_24049a8, field_8, 0x8);
@@ -1242,14 +1242,13 @@ struct Unk_2404a80_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404a80_8, field_b30, 0xb30);
 
-class Unk_2404a80 {
+class Unk_2404a80 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404a80();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404a80_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404a80, field_8, 0x8);
@@ -1273,14 +1272,13 @@ struct Unk_2404ac8_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_2404ac8_8, field_b30, 0xb30);
 
-class Unk_2404ac8 {
+class Unk_2404ac8 : public Unk_23c9ab0 {
 public:
-    virtual ~Unk_2404ac8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     Unk_2404ac8_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2404ac8, field_8, 0x8);

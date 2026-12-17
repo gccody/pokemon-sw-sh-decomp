@@ -64,14 +64,25 @@ PKMN_OFFSET_ASSERT(Unk_d692e0, field_724, 0x724);
 PKMN_OFFSET_ASSERT(Unk_d692e0, field_725, 0x725);
 PKMN_OFFSET_ASSERT(Unk_d692e0, field_726, 0x726);
 
-class Unk_23ecc88 {
+// The base whose D2 the classes below share (virtual/Unk_967110.cpp): its
+// destructor is empty and inline here, so their D0s are `b operator delete`.
+class Unk_23c15f8 {
 public:
-    virtual ~Unk_23ecc88();
+    virtual ~Unk_23c15f8() {}
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+};
+
+class Unk_23ecc88 : public Unk_23c15f8 {
+public:
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100d68380
@@ -82,14 +93,13 @@ void Unk_23ecc88::vf5() {
     ::operator delete(this);
 }
 
-class Unk_23eccd0 {
+class Unk_23eccd0 : public Unk_23c15f8 {
 public:
-    virtual ~Unk_23eccd0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
 };
 
 // 0x7100d68640

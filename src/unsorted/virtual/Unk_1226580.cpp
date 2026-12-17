@@ -43,14 +43,25 @@ void Unk_24241b8::vf15() {
 // 0x7101226590
 void Unk_24241b8::vf16() {}
 
-class Unk_2424348 {
+// The base whose D2 the classes below share (virtual/Unk_b327a0.cpp): its
+// destructor is empty and inline here, so their D0s are `b operator delete`.
+class Unk_23cfb40 {
 public:
-    virtual ~Unk_2424348();
+    virtual ~Unk_23cfb40() {}
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+};
+
+class Unk_2424348 : public Unk_23cfb40 {
+public:
+    void vf4() override;
+    void vf2() override;
+    void vf3() override;
+    void vf5() override;
+    void vf6() override;
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
