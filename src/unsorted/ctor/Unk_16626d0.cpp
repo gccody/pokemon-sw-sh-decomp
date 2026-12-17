@@ -48,21 +48,6 @@ public:
     ~Unk_2457418() override;
 };
 
-class Unk_245f6a8 {
-public:
-    Unk_245f6a8();
-    virtual ~Unk_245f6a8();
-};
-
-class Unk_2457fe8 : public Unk_245f6a8 {
-public:
-    Unk_2457fe8();
-    ~Unk_2457fe8() override;
-    u8 _8[0x2a0];
-    u64 field_2a8;
-};
-PKMN_OFFSET_ASSERT(Unk_2457fe8, field_2a8, 0x2a8);
-
 // RTTI N2nn3pia4mesh25LeaveWithHostMigrationJobE (vtable 0x710245b878).
 namespace nn {
 namespace pia {
@@ -102,9 +87,6 @@ Unk_24573a8::Unk_24573a8() {}
 
 // 0x7101662760
 Unk_2457418::Unk_2457418() {}
-
-// 0x710166cb00
-Unk_2457fe8::Unk_2457fe8() : field_2a8(0) {}
 
 // 0x710166d3c0
 Unk_24580c8::Unk_24580c8() {}
