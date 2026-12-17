@@ -122,8 +122,8 @@ public:
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual nn::pia::Unk_165e060 vf22(Unk_1655080* context);  // requests the session's info
+    virtual bool vf23();                                       // whether it has come
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
