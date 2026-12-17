@@ -4,7 +4,7 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-class Unk_23eec98 {
+class Unk_23edc60 {
 public:
     virtual void vf0();
     virtual void vf1();
@@ -19,7 +19,5 @@ public:
     virtual void vf10();
 };
 
-// 0x7100da3b90
-u32 Unk_23eec98::vf7() {
-    return 1;
-}
+// 0x7100d81c20
+void Unk_23edc60::vf10() {}

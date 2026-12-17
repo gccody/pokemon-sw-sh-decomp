@@ -63,24 +63,3 @@ void Unk_23feb78::vf3(u64 index) {
     if (Unk_23feb78_Obj* obj = m_entries[index].field_8)
         obj->vf16(m_entries[index].field_10);
 }
-
-struct Unk_23f4e40_Context;
-
-class Unk_23feba8 {
-public:
-    virtual ~Unk_23feba8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual u32 vf7(Unk_23f4e40_Context*);
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-};
-
-// 0x7100f5a9f0
-u32 Unk_23feba8::vf7(Unk_23f4e40_Context*) {
-    return 1;
-}

@@ -21,10 +21,5 @@ public:
     virtual void vf10(Unk_23f4e40_Context*);
 };
 
-// 0x7100d76000
-u32 Unk_23ed920::vf7(Unk_23f4e40_Context*) {
-    return 1;
-}
-
 // 0x7100d79900
 void Unk_23ed920::vf10(Unk_23f4e40_Context*) {}
