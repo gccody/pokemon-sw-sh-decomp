@@ -3941,6 +3941,31 @@ reference by value: 0x710101a8b0 passes it a copy of one it keeps.
 4-byte values on NEX's allocator. Its destroy (0x71006a6020) is shared with
 NEX's code, and its key type isn't known yet.
 
+### The owners of a request's steps
+
+The steps in src/gflib3/families report to an owner: one of ten classes on
+`Unk_23a45c8`, 0x370 bytes (`src/unsorted/net_request/Unk_1053c70.cpp`).
+Each owner has 13 functions of its own: a creator, D2, D0, `vf_type`, the
+done function the steps call directly (slot 7), failed (8), cancelled (9),
+and six thunks. Their getters share an out-of-line copy of `Unk_23a45c8`'s
+(0x7101054250). Nine of the classes keep the same result; `Unk_240b8a8` keeps
+another. The code is the same in each, so the classes are written from
+inline templates. 120 functions match. The ten done functions are `m`:
+
+- The original keeps the size it tested for the last step (`cmp x8, #1`) in
+  registers on that path.
+- Clang propagates `size == 1` there instead, which costs four bytes.
+
+What made the rest match:
+
+- The callables are members of the class itself. In a struct of their own,
+  clang clears the struct's first callable through the struct's address (an
+  `add` before the stores), where the original stores at offsets from `this`.
+- The step's slots are 6 to 8, as in the family file. Its slot 7 returns a
+  `u64`, which the owner tests with `cbnz x0`.
+- The erase is a `static` template, so that clang inlines it into its single
+  caller.
+
 ## What's left of the small functions
 
 After these batches (check.py: 25,626 matching), most of game code's

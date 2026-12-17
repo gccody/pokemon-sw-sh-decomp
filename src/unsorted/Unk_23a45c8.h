@@ -46,6 +46,10 @@ PKMN_OFFSET_ASSERT(Unk_23a45c8_Array, field_40, 0x40);
 
 class Unk_23a45c8 : public Unk_239a418 {
 public:
+    // 0x71006ce110 (out of line): the allocator, and a name it doesn't keep
+    // (the derived classes' creators pass a string's address).
+    Unk_23a45c8(Unk_239a418_Allocator* allocator, const char* name);
+
     // Its type, whose parent is the object's (0x71006ce780). Inline in its TU,
     // where another function calls it too, so that it stays out of line;
     // only declared here: vf_type and the derived classes' getters call it.
