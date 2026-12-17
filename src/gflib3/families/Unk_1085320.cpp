@@ -827,48 +827,6 @@ template Unk_240e0f0* Unk_New::Create<Unk_240e0f0>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
-// 0x710108d500
-class Unk_240e2a0 : public Unk_239a418 {
-public:
-    ~Unk_240e2a0() override;
-    virtual void vf6();
-
-    u64 field_60 = 0;
-    u32 field_68 = 0x1;
-    u8 field_6c = 0;
-    u8 field_6d;
-    u16 field_6e;
-    u32 field_70;
-    u8 field_74 = 0;
-    u8 field_75;
-    u16 field_76;
-    u32 field_78;
-    u8 field_7c = 0;
-    u8 field_7d;
-    u16 field_7e;
-    u32 field_80;
-    u8 field_84 = 0;
-    u8 field_85;
-    u16 field_86;
-    u32 field_88;
-    u8 field_8c = 0;
-    u8 field_8d;
-    u16 field_8e;
-    u32 field_90;
-    u8 field_94 = 0;
-    u8 field_95;
-    u16 field_96;
-    u32 field_98;
-    u32 field_9c = 0;
-    u32 field_a0 = 0xa;
-    u32 field_a4;
-    u64 field_a8 = 0;
-    u64 field_b0 = 0;
-    u64 field_b8 = 0;
-};
-static_assert(sizeof(Unk_240e2a0) == 0xc0, "Unk_240e2a0");
-template Unk_240e2a0* Unk_New::Create<Unk_240e2a0>(Unk_239a418_Allocator*);
-
 // 0x710108dc90
 class Unk_240e350 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -998,23 +956,6 @@ static_assert(sizeof(Unk_240ef28) == 0x88, "Unk_240ef28");
 template Unk_240ef28* Unk_New::Create<Unk_240ef28>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
-
-// 0x71010960d0
-class Unk_240f100 : public Unk_239a418 {
-public:
-    ~Unk_240f100() override;
-    virtual void vf6();
-
-    u64 field_60 = 0;
-    u64 field_68 = 0;
-    u64 field_70 = 0;
-    u64 field_78 = 0;
-    u64 field_80 = 0;
-    u64 field_88 = 0;
-    u64 field_90 = 0;
-};
-static_assert(sizeof(Unk_240f100) == 0x98, "Unk_240f100");
-template Unk_240f100* Unk_New::Create<Unk_240f100>(Unk_239a418_Allocator*);
 
 // 0x7101096980
 class Unk_240f1b0 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
@@ -2004,45 +1945,6 @@ template Unk_24148b8* Unk_New::Create<Unk_24148b8>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
-// 0x71010d5500
-class Unk_2414c50 : public Unk_239a418 {
-public:
-    ~Unk_2414c50() override;
-    virtual void vf6();
-
-    u64 field_60 = 0;
-    u8 field_68 = 0;
-    u8 field_69;
-    u16 field_6a;
-    u32 field_6c;
-    u8 field_70 = 0;
-    u8 field_71;
-    u16 field_72;
-    u32 field_74;
-    u8 field_78 = 0;
-    u8 field_79;
-    u16 field_7a;
-    u32 field_7c;
-    u8 field_80 = 0;
-    u8 field_81;
-    u16 field_82;
-    u32 field_84;
-    u8 field_88 = 0;
-    u8 field_89;
-    u16 field_8a;
-    u32 field_8c;
-    u8 field_90 = 0;
-    u8 field_91;
-    u16 field_92;
-    u32 field_94;
-    u64 field_98 = 0;
-    u64 field_a0 = 0;
-    u64 field_a8 = 0;
-    u64 field_b0 = 0;
-};
-static_assert(sizeof(Unk_2414c50) == 0xb8, "Unk_2414c50");
-template Unk_2414c50* Unk_New::Create<Unk_2414c50>(Unk_239a418_Allocator*);
-
 // 0x71010d5c70
 class Unk_2414d00 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -2064,24 +1966,6 @@ static_assert(sizeof(Unk_2414d00) == 0x88, "Unk_2414d00");
 template Unk_2414d00* Unk_New::Create<Unk_2414d00>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
-
-// 0x71010d73e0
-class Unk_2414f88 : public Unk_239a418 {
-public:
-    ~Unk_2414f88() override;
-    virtual void vf6();
-
-    u64 field_60 = 0;
-    u64 field_68 = 0;
-    u64 field_70 = 0;
-    u64 field_78 = 0;
-    u64 field_80 = 0;
-    u64 field_88 = 0;
-    u64 field_90 = 0;
-    u32 field_98 = 0;
-};
-static_assert(sizeof(Unk_2414f88) == 0xa0, "Unk_2414f88");
-template Unk_2414f88* Unk_New::Create<Unk_2414f88>(Unk_239a418_Allocator*);
 
 // 0x71010d7fe0
 class Unk_2415100 : public Unk_239a418, public Unk_1085320_Step<u64> {
@@ -2353,26 +2237,6 @@ static_assert(sizeof(Unk_2416cc8) == 0xa8, "Unk_2416cc8");
 template Unk_2416cc8* Unk_New::Create<Unk_2416cc8>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_1085320_Words5&);
-
-// 0x71010ee020
-class Unk_2416f50 : public Unk_239a418 {
-public:
-    ~Unk_2416f50() override;
-    virtual void vf6();
-
-    u64 field_60 = 0;
-    u8 field_68 = 0;
-    u8 field_69;
-    u16 field_6a;
-    u32 field_6c;
-    u64 field_70 = 0;
-    u64 field_78 = 0;
-    u64 field_80 = 0;
-    u64 field_88 = 0;
-    u64 field_90 = 0;
-};
-static_assert(sizeof(Unk_2416f50) == 0x98, "Unk_2416f50");
-template Unk_2416f50* Unk_New::Create<Unk_2416f50>(Unk_239a418_Allocator*);
 
 // 0x71010eec20
 class Unk_24170c8 : public Unk_239a418, public Unk_1085320_Step<u64> {
