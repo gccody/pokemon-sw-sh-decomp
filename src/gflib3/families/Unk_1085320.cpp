@@ -2,17 +2,20 @@
 //
 // Unk_New::Create (src/gflib3/Unk_New.h) of classes derived directly from
 // gflib3's object (src/gflib3/Unk_239a418.h), its constructor out of line
-// (0x71005e2350) and theirs inline, and of classes on Unk_23f4660
-// (src/unsorted/Unk_23f4660.h), which inherit its constructor. The classes are named after their
-// vtables; their constructors take what the factories read from the arguments: a reference or a
-// reference and a u64 (moved in, or copied from a const&), a scalar by value, or a const& read
-// after the base is constructed; their members are what the factories store after the base: those
-// parameters and constants. Written by tools/familygen.py: regenerate, don't edit.
+// (0x71005e2350) and theirs inline, of classes on Unk_23f4660
+// (src/unsorted/Unk_23f4660.h), which inherit its constructor, and of classes
+// on Unk_23f4e40 (src/unsorted/Unk_23f4e40.h). The classes are named after their vtables;
+// their constructors take what the factories read from the arguments: a
+// reference or a reference and a u64 (moved in, or copied from a const&), a
+// scalar by value, or a const& read after the base is constructed; their
+// members are what the factories store after the base: those parameters and
+// constants. Written by tools/familygen.py: regenerate, don't edit.
 #include <memory>
 #include <utility>
 
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_23f4e40.h"
 #include "unsorted/Unk_2771620.h"
 
 using Unk_Ref = Unk_239a418_Ref<Unk_239a418>;
@@ -1031,6 +1034,34 @@ template Unk_23c9ff0* Unk_New::Create<Unk_23c9ff0>(Unk_239a418_Allocator*,
                                                    const u64&,
                                                    const u64&);
 
+// 0x7100ba1fb0
+class Unk_23d2cd8 : public Unk_239a418 {
+public:
+    ~Unk_23d2cd8() override;
+    virtual void vf6();
+
+    u32 field_60 = 0;
+    u32 field_64;
+    u64 field_68 = 0;
+    u32 field_70 = 0;
+    u32 field_74;
+    u64 field_78 = 0;
+    u32 field_80 = 0;
+};
+static_assert(sizeof(Unk_23d2cd8) == 0x88, "Unk_23d2cd8");
+template Unk_23d2cd8* Unk_New::Create<Unk_23d2cd8>(Unk_239a418_Allocator*);
+
+// 0x7100c18a60
+class Unk_23d9770 : public Unk_239a418 {
+public:
+    ~Unk_23d9770() override;
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+};
+static_assert(sizeof(Unk_23d9770) == 0x60, "Unk_23d9770");
+template Unk_23d9770* Unk_New::Create<Unk_23d9770>(Unk_239a418_Allocator*);
+
 // 0x7100cfc840
 class Unk_23e52a8 : public Unk_239a418 {
 public:
@@ -1043,6 +1074,355 @@ public:
 };
 static_assert(sizeof(Unk_23e52a8) == 0x68, "Unk_23e52a8");
 template Unk_23e52a8* Unk_New::Create<Unk_23e52a8>(Unk_239a418_Allocator*, const Unk_Ref&);
+
+// 0x7100d6c250
+class Unk_23ed100 : public Unk_23f4e40 {
+public:
+    Unk_23ed100(Unk_239a418_Ref2<Unk_239a418> a0) : field_88(a0) {}
+    ~Unk_23ed100() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    Unk_239a418_Ref2<Unk_239a418> field_88;
+    u64 field_90 = 0;
+};
+static_assert(sizeof(Unk_23ed100) == 0x98, "Unk_23ed100");
+template Unk_23ed100* Unk_New::Create<Unk_23ed100>(Unk_239a418_Allocator*, const Unk_Ref&);
+
+// 0x7100d6ca60
+class Unk_23ed1d0 : public Unk_23f4e40 {
+public:
+    Unk_23ed1d0(Unk_239a418_Ref2<Unk_239a418> a0, u64 a1) : field_88(a0), field_90(a1) {}
+    ~Unk_23ed1d0() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    Unk_239a418_Ref2<Unk_239a418> field_88;
+    u64 field_90;
+};
+static_assert(sizeof(Unk_23ed1d0) == 0x98, "Unk_23ed1d0");
+template Unk_23ed1d0* Unk_New::Create<Unk_23ed1d0>(Unk_239a418_Allocator*,
+                                                   const Unk_Ref&,
+                                                   const u64&);
+
+// 0x7100d6d280
+class Unk_23ed2a0 : public Unk_23f4e40 {
+public:
+    Unk_23ed2a0() {}
+    ~Unk_23ed2a0() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+};
+static_assert(sizeof(Unk_23ed2a0) == 0x88, "Unk_23ed2a0");
+template Unk_23ed2a0* Unk_New::Create<Unk_23ed2a0>(Unk_239a418_Allocator*);
+
+// 0x7100d6d360
+class Unk_23ed440 : public Unk_23f4e40 {
+public:
+    ~Unk_23ed440() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u32 field_88 = 0;
+    u32 field_8c;
+    u64 field_90 = 0;
+    u8 field_98 = 0;
+};
+static_assert(sizeof(Unk_23ed440) == 0xa0, "Unk_23ed440");
+template Unk_23ed440* Unk_New::Create<Unk_23ed440>(Unk_239a418_Allocator*);
+
+// 0x7100d711e0
+class Unk_23ed5e0 : public Unk_23f4e40 {
+public:
+    Unk_23ed5e0() {}
+    ~Unk_23ed5e0() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u64 field_a0 = 0;
+    u64 field_a8 = 0;
+};
+static_assert(sizeof(Unk_23ed5e0) == 0xb0, "Unk_23ed5e0");
+template Unk_23ed5e0* Unk_New::Create<Unk_23ed5e0>(Unk_239a418_Allocator*);
+
+// 0x7100d91dc0
+class Unk_23eef08 : public Unk_23f4e40 {
+public:
+    ~Unk_23eef08() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+};
+static_assert(sizeof(Unk_23eef08) == 0x88, "Unk_23eef08");
+template Unk_23eef08* Unk_New::Create<Unk_23eef08>(Unk_239a418_Allocator*);
+
+// 0x7100d91f40
+class Unk_23ef248 : public Unk_23f4e40 {
+public:
+    ~Unk_23ef248() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+};
+static_assert(sizeof(Unk_23ef248) == 0x88, "Unk_23ef248");
+template Unk_23ef248* Unk_New::Create<Unk_23ef248>(Unk_239a418_Allocator*);
+
+// 0x7100d94be0
+class Unk_23ee258 : public Unk_23f4e40 {
+public:
+    ~Unk_23ee258() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u32 field_90 = 0;
+};
+static_assert(sizeof(Unk_23ee258) == 0x98, "Unk_23ee258");
+template Unk_23ee258* Unk_New::Create<Unk_23ee258>(Unk_239a418_Allocator*);
+
+// 0x7100d964f0
+class alignas(16) Unk_23ee3f8 : public Unk_23f4e40 {
+public:
+    Unk_23ee3f8(Unk_239a418_Ref2<Unk_239a418> a0) : field_88(a0) {}
+    ~Unk_23ee3f8() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    Unk_239a418_Ref2<Unk_239a418> field_88;
+    u8 field_90 = 0;
+    u8 field_91;
+    u16 field_92;
+    u32 field_94 = 0;
+    u64 field_98;
+    u64 field_a0 = 0;
+    u64 field_a8 = 0;
+    u64 field_b0 = 0;
+    u64 field_b8 = 0;
+    u32 field_c0 = 0;
+    u32 field_c4;
+    u64 field_c8;
+};
+static_assert(sizeof(Unk_23ee3f8) == 0xd0, "Unk_23ee3f8");
+template Unk_23ee3f8* Unk_New::Create<Unk_23ee3f8>(Unk_239a418_Allocator*, const Unk_Ref&);
+
+// 0x7100d99cb0
+class Unk_23ee6e0 : public Unk_23f4e40 {
+public:
+    ~Unk_23ee6e0() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0x1010100000000;
+    u8 field_98 = 0;
+    u8 field_99;
+    u16 field_9a;
+    u32 field_9c;
+    u64 field_a0 = 0;
+};
+static_assert(sizeof(Unk_23ee6e0) == 0xa8, "Unk_23ee6e0");
+template Unk_23ee6e0* Unk_New::Create<Unk_23ee6e0>(Unk_239a418_Allocator*);
+
+// 0x7100d9bb60
+class Unk_23ee880 : public Unk_23f4e40 {
+public:
+    ~Unk_23ee880() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u64 field_a0 = 0;
+    u64 field_a8 = 0;
+    u64 field_b0 = 0;
+};
+static_assert(sizeof(Unk_23ee880) == 0xb8, "Unk_23ee880");
+template Unk_23ee880* Unk_New::Create<Unk_23ee880>(Unk_239a418_Allocator*);
+
+// 0x7100da3890
+class alignas(16) Unk_23eec98 : public Unk_23f4e40 {
+public:
+    ~Unk_23eec98() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90;
+    u64 field_98;
+    u64 field_a0;
+    u64 field_a8;
+    u32 field_b0 = 0;
+    u32 field_b4;
+    u64 field_b8;
+};
+static_assert(sizeof(Unk_23eec98) == 0xc0, "Unk_23eec98");
+template Unk_23eec98* Unk_New::Create<Unk_23eec98>(Unk_239a418_Allocator*);
+
+// 0x7100da7900
+class Unk_23ef0a8 : public Unk_23f4e40 {
+public:
+    ~Unk_23ef0a8() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u32 field_98 = 0;
+};
+static_assert(sizeof(Unk_23ef0a8) == 0xa0, "Unk_23ef0a8");
+template Unk_23ef0a8* Unk_New::Create<Unk_23ef0a8>(Unk_239a418_Allocator*);
+
+// 0x7100dd7f90
+class Unk_23f0738 : public Unk_23f4e40 {
+public:
+    Unk_23f0738() {}
+    ~Unk_23f0738() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u32 field_88 = 0;
+    u32 field_8c;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u64 field_a0 = 0x5ffffffff;
+    u64 field_a8 = 0x3ecccccd00000028;
+};
+static_assert(sizeof(Unk_23f0738) == 0xb0, "Unk_23f0738");
+template Unk_23f0738* Unk_New::Create<Unk_23f0738>(Unk_239a418_Allocator*);
+
+// 0x7100de2ab0
+class Unk_23f0b38 : public Unk_239a418 {
+public:
+    ~Unk_23f0b38() override;
+    virtual void vf6();
+    virtual void vf7();
+
+    u64 field_60 = 0;
+};
+static_assert(sizeof(Unk_23f0b38) == 0x68, "Unk_23f0b38");
+template Unk_23f0b38* Unk_New::Create<Unk_23f0b38>(Unk_239a418_Allocator*);
+
+// 0x7100e40830
+class Unk_23f1998 : public Unk_239a418 {
+public:
+    ~Unk_23f1998() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+    u64 field_70 = 0;
+    u64 field_78 = 0;
+    u64 field_80;
+    u64 field_88;
+    u64 field_90 = 0;
+};
+static_assert(sizeof(Unk_23f1998) == 0x98, "Unk_23f1998");
+template Unk_23f1998* Unk_New::Create<Unk_23f1998>(Unk_239a418_Allocator*);
+
+// 0x7100e97470
+class Unk_23f4c70 : public Unk_239a418 {
+public:
+    ~Unk_23f4c70() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+};
+static_assert(sizeof(Unk_23f4c70) == 0x70, "Unk_23f4c70");
+template Unk_23f4c70* Unk_New::Create<Unk_23f4c70>(Unk_239a418_Allocator*);
+
+// 0x7100f7c1a0
+class Unk_2408380 : public Unk_239a418 {
+public:
+    ~Unk_2408380() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+};
+static_assert(sizeof(Unk_2408380) == 0x68, "Unk_2408380");
+template Unk_2408380* Unk_New::Create<Unk_2408380>(Unk_239a418_Allocator*);
+
+// 0x7100f7c700
+class Unk_24004b0 : public Unk_239a418 {
+public:
+    ~Unk_24004b0() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+    u64 field_70 = 0x5dc;
+    u8 field_78 = 0;
+};
+static_assert(sizeof(Unk_24004b0) == 0x80, "Unk_24004b0");
+template Unk_24004b0* Unk_New::Create<Unk_24004b0>(Unk_239a418_Allocator*);
+
+// 0x7100fa7bb0
+class alignas(16) Unk_2402680 : public Unk_239a418 {
+public:
+    ~Unk_2402680() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+    u64 field_70 = 0;
+    u64 field_78 = 0;
+    u64 field_80;
+    u64 field_88;
+    u64 field_90;
+    u64 field_98;
+    u64 field_a0;
+    u64 field_a8;
+    u64 field_b0;
+    u64 field_b8;
+    u64 field_c0;
+    u64 field_c8;
+    u64 field_d0;
+    u64 field_d8;
+};
+static_assert(sizeof(Unk_2402680) == 0xe0, "Unk_2402680");
+template Unk_2402680* Unk_New::Create<Unk_2402680>(Unk_239a418_Allocator*);
+
+// 0x7100ff6120
+class Unk_24064e0 : public Unk_239a418 {
+public:
+    ~Unk_24064e0() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u32 field_68 = 0;
+};
+static_assert(sizeof(Unk_24064e0) == 0x70, "Unk_24064e0");
+template Unk_24064e0* Unk_New::Create<Unk_24064e0>(Unk_239a418_Allocator*);
 
 // 0x7101054340
 class Unk_240b658 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
@@ -1150,6 +1530,79 @@ public:
 };
 static_assert(sizeof(Unk_240be88) == 0x88, "Unk_240be88");
 template Unk_240be88* Unk_New::Create<Unk_240be88>(Unk_239a418_Allocator*, Unk_239a418_RefPair&&);
+
+// 0x710105c990
+class Unk_240c008 : public Unk_239a418 {
+public:
+    ~Unk_240c008() override;
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+};
+static_assert(sizeof(Unk_240c008) == 0x60, "Unk_240c008");
+template Unk_240c008* Unk_New::Create<Unk_240c008>(Unk_239a418_Allocator*);
+
+// 0x710105d1b0
+class Unk_240c200 : public Unk_239a418 {
+public:
+    ~Unk_240c200() override;
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+};
+static_assert(sizeof(Unk_240c200) == 0x60, "Unk_240c200");
+template Unk_240c200* Unk_New::Create<Unk_240c200>(Unk_239a418_Allocator*);
+
+// 0x7101060f90
+class Unk_240c928 : public Unk_239a418 {
+public:
+    ~Unk_240c928() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+    u64 field_70 = 0;
+    u64 field_78 = 0;
+    u64 field_80 = 0;
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u64 field_a0 = 0;
+    u64 field_a8 = 0;
+    u64 field_b0 = 0;
+    u64 field_b8 = 0;
+    u64 field_c0 = 0;
+    u64 field_c8 = 0;
+    u64 field_d0 = 0;
+    u64 field_d8 = 0;
+    u64 field_e0 = 0;
+    u64 field_e8 = 0;
+    u64 field_f0 = 0;
+    u64 field_f8 = 0;
+    u64 field_100 = 0;
+    u64 field_108 = 0;
+    u64 field_110 = 0;
+    u64 field_118 = 0;
+    u64 field_120 = 0;
+    u64 field_128 = 0;
+    u64 field_130 = 0;
+    u64 field_138 = 0;
+    u64 field_140 = 0;
+    u64 field_148 = 0;
+    u64 field_150 = 0;
+    u32 field_158 = 0;
+    u16 field_15c = 0;
+};
+static_assert(sizeof(Unk_240c928) == 0x160, "Unk_240c928");
+template Unk_240c928* Unk_New::Create<Unk_240c928>(Unk_239a418_Allocator*);
 
 // 0x7101085320
 class Unk_240d540 : public Unk_239a418, public Unk_1085320_Step<u64> {
@@ -1302,6 +1755,48 @@ template Unk_240e0f0* Unk_New::Create<Unk_240e0f0>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
+// 0x710108d500
+class Unk_240e2a0 : public Unk_239a418 {
+public:
+    ~Unk_240e2a0() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u32 field_68 = 0x1;
+    u8 field_6c = 0;
+    u8 field_6d;
+    u16 field_6e;
+    u32 field_70;
+    u8 field_74 = 0;
+    u8 field_75;
+    u16 field_76;
+    u32 field_78;
+    u8 field_7c = 0;
+    u8 field_7d;
+    u16 field_7e;
+    u32 field_80;
+    u8 field_84 = 0;
+    u8 field_85;
+    u16 field_86;
+    u32 field_88;
+    u8 field_8c = 0;
+    u8 field_8d;
+    u16 field_8e;
+    u32 field_90;
+    u8 field_94 = 0;
+    u8 field_95;
+    u16 field_96;
+    u32 field_98;
+    u32 field_9c = 0;
+    u32 field_a0 = 0xa;
+    u32 field_a4;
+    u64 field_a8 = 0;
+    u64 field_b0 = 0;
+    u64 field_b8 = 0;
+};
+static_assert(sizeof(Unk_240e2a0) == 0xc0, "Unk_240e2a0");
+template Unk_240e2a0* Unk_New::Create<Unk_240e2a0>(Unk_239a418_Allocator*);
+
 // 0x710108dc90
 class Unk_240e350 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -1432,6 +1927,23 @@ template Unk_240ef28* Unk_New::Create<Unk_240ef28>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
+// 0x71010960d0
+class Unk_240f100 : public Unk_239a418 {
+public:
+    ~Unk_240f100() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+    u64 field_70 = 0;
+    u64 field_78 = 0;
+    u64 field_80 = 0;
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+};
+static_assert(sizeof(Unk_240f100) == 0x98, "Unk_240f100");
+template Unk_240f100* Unk_New::Create<Unk_240f100>(Unk_239a418_Allocator*);
+
 // 0x7101096980
 class Unk_240f1b0 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -1454,6 +1966,23 @@ template Unk_240f1b0* Unk_New::Create<Unk_240f1b0>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
+// 0x7101097810
+class Unk_240f2d8 : public Unk_239a418 {
+public:
+    ~Unk_240f2d8() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68;
+    u32 field_70 = 0;
+    u32 field_74;
+    u64 field_78 = 0;
+    u64 field_80 = 0;
+    u64 field_88;
+};
+static_assert(sizeof(Unk_240f2d8) == 0x90, "Unk_240f2d8");
+template Unk_240f2d8* Unk_New::Create<Unk_240f2d8>(Unk_239a418_Allocator*);
+
 // 0x7101097c40
 class Unk_240f388 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -1475,6 +2004,20 @@ static_assert(sizeof(Unk_240f388) == 0x88, "Unk_240f388");
 template Unk_240f388* Unk_New::Create<Unk_240f388>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
+
+// 0x7101099d50
+class Unk_240f6c8 : public Unk_239a418 {
+public:
+    ~Unk_240f6c8() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68;
+    u64 field_70;
+    u64 field_78;
+};
+static_assert(sizeof(Unk_240f6c8) == 0x80, "Unk_240f6c8");
+template Unk_240f6c8* Unk_New::Create<Unk_240f6c8>(Unk_239a418_Allocator*);
 
 // 0x710109a750
 class Unk_240f840 : public Unk_239a418, public Unk_1085320_Step<u64> {
@@ -1518,6 +2061,19 @@ static_assert(sizeof(Unk_240f968) == 0x88, "Unk_240f968");
 template Unk_240f968* Unk_New::Create<Unk_240f968>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
+
+// 0x710109c620
+class Unk_240fb18 : public Unk_239a418 {
+public:
+    ~Unk_240fb18() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u32 field_68 = 0xa;
+    u8 field_6c = 0;
+};
+static_assert(sizeof(Unk_240fb18) == 0x70, "Unk_240fb18");
+template Unk_240fb18* Unk_New::Create<Unk_240fb18>(Unk_239a418_Allocator*);
 
 // 0x710109ca30
 class Unk_240fbc8 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
@@ -1586,6 +2142,20 @@ public:
 };
 static_assert(sizeof(Unk_2410140) == 0x80, "Unk_2410140");
 template Unk_2410140* Unk_New::Create<Unk_2410140>(Unk_239a418_Allocator*, const Unk_Ref&);
+
+// 0x71010a1a70
+class Unk_2410378 : public Unk_239a418, public Unk_1085320_Interface {
+public:
+    Unk_2410378() {}
+    ~Unk_2410378() override;
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+
+    u8 field_68 = 0;
+};
+static_assert(sizeof(Unk_2410378) == 0x70, "Unk_2410378");
+template Unk_2410378* Unk_New::Create<Unk_2410378>(Unk_239a418_Allocator*);
 
 // 0x71010a2f00
 class Unk_24105d0 : public Unk_239a418, public Unk_1085320_Interface {
@@ -1956,6 +2526,22 @@ public:
 static_assert(sizeof(Unk_2412528) == 0x88, "Unk_2412528");
 template Unk_2412528* Unk_New::Create<Unk_2412528>(Unk_239a418_Allocator*, Unk_239a418_RefPair&&);
 
+// 0x71010bc9a0
+class Unk_2412bd8 : public Unk_239a418 {
+public:
+    ~Unk_2412bd8() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u8 field_68 = 0;
+    u8 field_69;
+    u16 field_6a;
+    u32 field_6c;
+    u64 field_70 = 0;
+};
+static_assert(sizeof(Unk_2412bd8) == 0x78, "Unk_2412bd8");
+template Unk_2412bd8* Unk_New::Create<Unk_2412bd8>(Unk_239a418_Allocator*);
+
 // 0x71010bcdc0
 class Unk_2412c88 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -1977,6 +2563,25 @@ static_assert(sizeof(Unk_2412c88) == 0x88, "Unk_2412c88");
 template Unk_2412c88* Unk_New::Create<Unk_2412c88>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
+
+// 0x71010be0e0
+class Unk_2412e60 : public Unk_239a418 {
+public:
+    ~Unk_2412e60() override;
+    virtual void vf6();
+
+    u64 field_60;
+    u64 field_68 = 0;
+    u8 field_70 = 0;
+    u8 field_71;
+    u16 field_72;
+    u32 field_74;
+    u64 field_78;
+    u64 field_80;
+    u64 field_88;
+};
+static_assert(sizeof(Unk_2412e60) == 0x90, "Unk_2412e60");
+template Unk_2412e60* Unk_New::Create<Unk_2412e60>(Unk_239a418_Allocator*);
 
 // 0x71010be6e0
 class Unk_2412f10 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
@@ -2000,6 +2605,17 @@ template Unk_2412f10* Unk_New::Create<Unk_2412f10>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
+// 0x71010bf9e0
+class Unk_24130e8 : public Unk_239a418 {
+public:
+    ~Unk_24130e8() override;
+    virtual void vf6();
+
+    u32 field_60 = 0x1;
+};
+static_assert(sizeof(Unk_24130e8) == 0x68, "Unk_24130e8");
+template Unk_24130e8* Unk_New::Create<Unk_24130e8>(Unk_239a418_Allocator*);
+
 // 0x71010bfde0
 class Unk_2413198 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -2021,6 +2637,18 @@ static_assert(sizeof(Unk_2413198) == 0x88, "Unk_2413198");
 template Unk_2413198* Unk_New::Create<Unk_2413198>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
+
+// 0x71010c0ca0
+class Unk_24132c0 : public Unk_239a418 {
+public:
+    ~Unk_24132c0() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+};
+static_assert(sizeof(Unk_24132c0) == 0x70, "Unk_24132c0");
+template Unk_24132c0* Unk_New::Create<Unk_24132c0>(Unk_239a418_Allocator*);
 
 // 0x71010c10a0
 class Unk_2413370 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
@@ -2149,6 +2777,17 @@ public:
 static_assert(sizeof(Unk_24141d8) == 0x70, "Unk_24141d8");
 template Unk_24141d8* Unk_New::Create<Unk_24141d8>(Unk_239a418_Allocator*, const Unk_Ref&);
 
+// 0x71010cce30
+class Unk_2414368 : public Unk_239a418 {
+public:
+    ~Unk_2414368() override;
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+};
+static_assert(sizeof(Unk_2414368) == 0x60, "Unk_2414368");
+template Unk_2414368* Unk_New::Create<Unk_2414368>(Unk_239a418_Allocator*);
+
 // 0x71010ccf80
 class Unk_24142a0 : public Unk_239a418 {
 public:
@@ -2183,6 +2822,18 @@ public:
 };
 static_assert(sizeof(Unk_2414608) == 0x88, "Unk_2414608");
 template Unk_2414608* Unk_New::Create<Unk_2414608>(Unk_239a418_Allocator*, Unk_239a418_RefPair&&);
+
+// 0x71010d0fe0
+class Unk_2414708 : public Unk_239a418 {
+public:
+    ~Unk_2414708() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u8 field_68 = 0;
+};
+static_assert(sizeof(Unk_2414708) == 0x70, "Unk_2414708");
+template Unk_2414708* Unk_New::Create<Unk_2414708>(Unk_239a418_Allocator*);
 
 // 0x71010d13f0
 class Unk_24147b8 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
@@ -2225,6 +2876,45 @@ template Unk_24148b8* Unk_New::Create<Unk_24148b8>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
+// 0x71010d5500
+class Unk_2414c50 : public Unk_239a418 {
+public:
+    ~Unk_2414c50() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u8 field_68 = 0;
+    u8 field_69;
+    u16 field_6a;
+    u32 field_6c;
+    u8 field_70 = 0;
+    u8 field_71;
+    u16 field_72;
+    u32 field_74;
+    u8 field_78 = 0;
+    u8 field_79;
+    u16 field_7a;
+    u32 field_7c;
+    u8 field_80 = 0;
+    u8 field_81;
+    u16 field_82;
+    u32 field_84;
+    u8 field_88 = 0;
+    u8 field_89;
+    u16 field_8a;
+    u32 field_8c;
+    u8 field_90 = 0;
+    u8 field_91;
+    u16 field_92;
+    u32 field_94;
+    u64 field_98 = 0;
+    u64 field_a0 = 0;
+    u64 field_a8 = 0;
+    u64 field_b0 = 0;
+};
+static_assert(sizeof(Unk_2414c50) == 0xb8, "Unk_2414c50");
+template Unk_2414c50* Unk_New::Create<Unk_2414c50>(Unk_239a418_Allocator*);
+
 // 0x71010d5c70
 class Unk_2414d00 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -2246,6 +2936,24 @@ static_assert(sizeof(Unk_2414d00) == 0x88, "Unk_2414d00");
 template Unk_2414d00* Unk_New::Create<Unk_2414d00>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
+
+// 0x71010d73e0
+class Unk_2414f88 : public Unk_239a418 {
+public:
+    ~Unk_2414f88() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u64 field_68 = 0;
+    u64 field_70 = 0;
+    u64 field_78 = 0;
+    u64 field_80 = 0;
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u32 field_98 = 0;
+};
+static_assert(sizeof(Unk_2414f88) == 0xa0, "Unk_2414f88");
+template Unk_2414f88* Unk_New::Create<Unk_2414f88>(Unk_239a418_Allocator*);
 
 // 0x71010d7fe0
 class Unk_2415100 : public Unk_239a418, public Unk_1085320_Step<u64> {
@@ -2386,6 +3094,21 @@ template Unk_2415b68* Unk_New::Create<Unk_2415b68>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const u64&);
 
+// 0x71010e1e90
+class Unk_2415d40 : public Unk_239a418 {
+public:
+    ~Unk_2415d40() override;
+    virtual void vf6();
+
+    u64 field_60;
+    u64 field_68;
+    u64 field_70;
+    u64 field_78;
+    u64 field_80;
+};
+static_assert(sizeof(Unk_2415d40) == 0x88, "Unk_2415d40");
+template Unk_2415d40* Unk_New::Create<Unk_2415d40>(Unk_239a418_Allocator*);
+
 // 0x71010e22b0
 class Unk_2415df0 : public Unk_239a418, public Unk_1085320_Step<u64> {
 public:
@@ -2495,6 +3218,26 @@ template Unk_2416cc8* Unk_New::Create<Unk_2416cc8>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_1085320_Words5&);
 
+// 0x71010ee020
+class Unk_2416f50 : public Unk_239a418 {
+public:
+    ~Unk_2416f50() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u8 field_68 = 0;
+    u8 field_69;
+    u16 field_6a;
+    u32 field_6c;
+    u64 field_70 = 0;
+    u64 field_78 = 0;
+    u64 field_80 = 0;
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+};
+static_assert(sizeof(Unk_2416f50) == 0x98, "Unk_2416f50");
+template Unk_2416f50* Unk_New::Create<Unk_2416f50>(Unk_239a418_Allocator*);
+
 // 0x71010eec20
 class Unk_24170c8 : public Unk_239a418, public Unk_1085320_Step<u64> {
 public:
@@ -2576,6 +3319,30 @@ template Unk_2417870* Unk_New::Create<Unk_2417870>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
 
+// 0x71010f7f60
+class Unk_2418218 : public Unk_239a418 {
+public:
+    ~Unk_2418218() override;
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+};
+static_assert(sizeof(Unk_2418218) == 0x60, "Unk_2418218");
+template Unk_2418218* Unk_New::Create<Unk_2418218>(Unk_239a418_Allocator*);
+
+// 0x71011022c0
+class Unk_24183f0 : public Unk_239a418 {
+public:
+    ~Unk_24183f0() override;
+    virtual void vf6();
+
+    u64 field_60 = 0;
+    u8 field_68 = 0;
+};
+static_assert(sizeof(Unk_24183f0) == 0x70, "Unk_24183f0");
+template Unk_24183f0* Unk_New::Create<Unk_24183f0>(Unk_239a418_Allocator*);
+
 // 0x71011026d0
 class Unk_24184a0 : public Unk_239a418, public Unk_1085320_Step<const Unk_1085320_Optional<u32>*> {
 public:
@@ -2597,6 +3364,187 @@ static_assert(sizeof(Unk_24184a0) == 0x88, "Unk_24184a0");
 template Unk_24184a0* Unk_New::Create<Unk_24184a0>(Unk_239a418_Allocator*,
                                                    Unk_239a418_RefPair&&,
                                                    const Unk_Ref&);
+
+// 0x7101159e60
+class Unk_241b178 : public Unk_239a418 {
+public:
+    ~Unk_241b178() override;
+    virtual void vf6();
+};
+static_assert(sizeof(Unk_241b178) == 0x60, "Unk_241b178");
+template Unk_241b178* Unk_New::Create<Unk_241b178>(Unk_239a418_Allocator*);
+
+// 0x7101245090
+class Unk_24264f8 : public Unk_23f4e40 {
+public:
+    Unk_24264f8() {}
+    ~Unk_24264f8() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+};
+static_assert(sizeof(Unk_24264f8) == 0x98, "Unk_24264f8");
+template Unk_24264f8* Unk_New::Create<Unk_24264f8>(Unk_239a418_Allocator*);
+
+// 0x7101253fe0
+class Unk_2426e88 : public Unk_23f4e40 {
+public:
+    Unk_2426e88() {}
+    ~Unk_2426e88() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+};
+static_assert(sizeof(Unk_2426e88) == 0x98, "Unk_2426e88");
+template Unk_2426e88* Unk_New::Create<Unk_2426e88>(Unk_239a418_Allocator*);
+
+// 0x7101325e60
+class Unk_24302f0 : public Unk_23f4e40 {
+public:
+    Unk_24302f0() {}
+    ~Unk_24302f0() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u64 field_a0 = 0;
+};
+static_assert(sizeof(Unk_24302f0) == 0xa8, "Unk_24302f0");
+template Unk_24302f0* Unk_New::Create<Unk_24302f0>(Unk_239a418_Allocator*);
+
+// 0x71013ca6e0
+class Unk_23eebc0 : public Unk_23f4e40 {
+public:
+    ~Unk_23eebc0() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+};
+static_assert(sizeof(Unk_23eebc0) == 0x88, "Unk_23eebc0");
+template Unk_23eebc0* Unk_New::Create<Unk_23eebc0>(Unk_239a418_Allocator*);
+
+// 0x71013eae90
+class Unk_23ec918 : public Unk_23f4e40 {
+public:
+    ~Unk_23ec918() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u32 field_a0 = 0;
+    u32 field_a4;
+    u64 field_a8 = 0;
+    u16 field_b0 = 0;
+    u16 field_b2;
+    u32 field_b4 = 0x6;
+    u16 field_b8 = 0;
+    u16 field_ba;
+    u32 field_bc = 0;
+};
+static_assert(sizeof(Unk_23ec918) == 0xc0, "Unk_23ec918");
+template Unk_23ec918* Unk_New::Create<Unk_23ec918>(Unk_239a418_Allocator*);
+
+// 0x710142d030
+class Unk_243a4a8 : public Unk_239a418 {
+public:
+    ~Unk_243a4a8() override;
+    virtual void vf6();
+};
+static_assert(sizeof(Unk_243a4a8) == 0x60, "Unk_243a4a8");
+template Unk_243a4a8* Unk_New::Create<Unk_243a4a8>(Unk_239a418_Allocator*);
+
+// 0x7101454a30
+class Unk_243c9c8 : public Unk_23f4e40 {
+public:
+    ~Unk_243c9c8() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u16 field_a0 = 0x2;
+};
+static_assert(sizeof(Unk_243c9c8) == 0xa8, "Unk_243c9c8");
+template Unk_243c9c8* Unk_New::Create<Unk_243c9c8>(Unk_239a418_Allocator*);
+
+// 0x71014613c0
+class Unk_243d468 : public Unk_23f4e40 {
+public:
+    ~Unk_243d468() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+};
+static_assert(sizeof(Unk_243d468) == 0x90, "Unk_243d468");
+template Unk_243d468* Unk_New::Create<Unk_243d468>(Unk_239a418_Allocator*);
+
+// 0x7101482160
+class Unk_243f848 : public Unk_23f4e40 {
+public:
+    ~Unk_243f848() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+};
+static_assert(sizeof(Unk_243f848) == 0x90, "Unk_243f848");
+template Unk_243f848* Unk_New::Create<Unk_243f848>(Unk_239a418_Allocator*);
+
+// 0x7101485ec0
+class Unk_243fdf0 : public Unk_23f4e40 {
+public:
+    ~Unk_243fdf0() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+};
+static_assert(sizeof(Unk_243fdf0) == 0x90, "Unk_243fdf0");
+template Unk_243fdf0* Unk_New::Create<Unk_243fdf0>(Unk_239a418_Allocator*);
+
+// 0x7101507130
+class Unk_2446738 : public Unk_23f4e40 {
+public:
+    Unk_2446738() {}
+    ~Unk_2446738() override;
+    u32 vf7(Unk_23f4e40_Context* context) override;
+    void vf8(Unk_23f4e40_Context* context) override;
+    u32 vf9(Unk_23f4e40_Context* context) override;
+    void vf10(Unk_23f4e40_Context* context) override;
+
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u8 field_98 = 0;
+};
+static_assert(sizeof(Unk_2446738) == 0xa0, "Unk_2446738");
+template Unk_2446738* Unk_New::Create<Unk_2446738>(Unk_239a418_Allocator*);
 
 // The adders. An owner of such objects (a class on the object, with its
 // allocator at +0x60 and a list of references at +0xb0) makes one with a weak
