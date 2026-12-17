@@ -59,6 +59,9 @@ in src/gflib3/families:
   was moved into a member. Members stored before the vtable is loaded are a
   parent's (`<T>_Parent`), as in `factories`. A derived class's members
   start at the base's data size: Unk_23f4660's tail padding (0x5cb) is used.
+  When some members are stored after the vtable is loaded, those from the
+  first of them on are T's own, after the parent's (the scheduler hoists
+  some of T's above the load, never a parent's below it).
   A factory with no arguments calls the base's constructor twice: it is split
   on the allocation's null test (src/gflib3/Unk_New.h), and the walk takes
   the allocation's way. If the whole object is zeroed before the base's
@@ -71,7 +74,14 @@ in src/gflib3/families:
   parent (0x7100e7fe20), pushes a reference to it into the owner's vector
   (whose slow path is the `vectors` instance 0x7100790490) and returns one.
   Everything after the construction must do what the seed's (0x7100790260)
-  does, compared symbolically.
+  does, compared symbolically. For a big T the factory isn't inlined: the
+  creator calls it with the owner, the name (its parameter's own place: the
+  factory takes `const char*&`) and a copy of field_a8, and the factory is
+  read as an object (`parse_object`). It is written with its creator (the
+  objects skip it), emitted where the creator doesn't inline it, and named
+  `Create<T, Unk_790260_Owner*, const char*&, u64>`. The call is made in an
+  inline helper (`Unk_790260_Make`): the inliner puts the helper's Unk_New
+  first on the creator's stack, above the name, as in the original.
 - `adders`: a template member of the owners of some of those objects
   (`Unk_1050c60_Owner::Unk_Add<T>`, in the objects' file after the classes):
   unless a flag is set, make a T from the owner's allocator with a weak
@@ -675,7 +685,7 @@ INV_COND = {"eq": "ne", "ne": "eq", "hs": "lo", "lo": "hs", "hi": "ls", "ls": "h
 class Walk:
     """What one path through a function did, in order: `events` are
     ("store", base, offset, width, value), ("load", base, offset, width, value),
-    ("call", target), ("vcall", object, slot) and ("ret",)."""
+    ("call", target, registers, stack), ("vcall", object, slot) and ("ret",)."""
     events: list = field(default_factory=list)
 
 
@@ -841,7 +851,7 @@ def walk(m: Module, a: int, size: int, regs: dict[int, object], choose) -> Walk:
             continue
         if mn == "bl":
             t = _imm(ops[0])
-            w.events.append(("call", t, {n: r.get(n) for n in range(8)}))
+            w.events.append(("call", t, {n: r.get(n) for n in range(8)}, dict(stack)))
             clobber()
             r[0] = Sym("ret", (t, pc))
             continue
@@ -896,7 +906,7 @@ MEMSET = 0x17E8F50          # memset (PLT): a big object's zeroing, `new T()`
 OBJECT_FILE = "Unk_1085320.cpp"
 # the functions the objects and creators call out of line, named as declared
 OUT_OF_LINE = {
-    0xE7F820: "_ZN11Unk_23f4660C2EPvmm",
+    0xE7F820: "_ZN11Unk_23f4660C2EPvPKcm",
     0xE7FE20: "_ZN11Unk_23f466010Unk_e7fe20E15Unk_239a418_RefI11Unk_239a418E",
 }
 REF_ADD, REF_DROP = 0x10, 0x18      # the +0x48 interface's slots: add a reference, drop one
@@ -963,6 +973,8 @@ class ObjectFactory:
     base: ObjectBase = OBJECT_BASES[OBJECT_CTOR]
     parented: bool = False      # its members are a parent's: stored before its vptrs
     zeroed: bool = False        # value-initialised: zeroed, then its implicit constructor
+    own: int | None = None      # with a parent: T's own members from here (stored after its vtable's load)
+    factory: int | None = None  # a creator's: its factory, called out of line
 
 
 def object_candidates(m: Module) -> list[int]:
@@ -1177,7 +1189,16 @@ def construction(a: int, ev: list, inherited: bool = False, allocator: Sym | Non
     if parented and not ob.args and params:
         return "a parent's members from its parameters"
     return ObjectFactory(a, placeholder(vt), alloc_size, alloc_align, extra, 0x60 in d, params, members, ob,
-                         parented, bool(zeroed))
+                         parented, bool(zeroed), _own_members(stores, got) if parented else None)
+
+
+def _own_members(stores: list, got: int) -> int | None:
+    """Where T's own members start, after its parent's: at the first member stored
+    once its vtable is loaded (the scheduler may hoist a later one of T's above
+    the load, not one of the parent's below it)."""
+    after = [off for off, _, _, i in stores if i > got]
+    first = min((off for off, _, _, i in stores if i < got), default=None)
+    return min(after) if after and first is not None and min(after) > first else None
 
 
 def _object_members(params, loads, stores, adds, drops, ctor, size, start) -> list[Member] | str:
@@ -1408,10 +1429,12 @@ def object_class(f: ObjectFactory, step: Step | None = None) -> str:
     base = f.base.name
     if f.parented:
         parent = f"{f.cls}_Parent"
-        out += ["// Its members are its parent's: they're stored before its vptrs.",
+        own = [] if f.own is None else [t for s, t in zip(f.members, fields) if s.offset >= f.own]
+        out += ["// Its members are its parent's: they're stored before its vptrs."
+                if not own else "// Its first members are its parent's: they're stored before its vtable is loaded.",
                 f"class {align}{parent} : {bases} {{", "public:", f"    using {base}::{base};",
-                f"    ~{parent}() override;", ""] + fields + ["};"]
-        bases, base, fields = f"public {parent}", parent, []
+                f"    ~{parent}() override;", ""] + [t for t in fields if t not in own] + ["};"]
+        bases, base, fields = f"public {parent}", parent, own
     out += [f"class {align}{f.cls} : {bases} {{", "public:"]
     if f.base.args or f.parented and f.zeroed:
         out.append(f"    using {base}::{base};")
@@ -1520,6 +1543,8 @@ SET_PARENT = 0xE7FE20           # Unk_23f4660::Unk_e7fe20(Ref)
 ABORT_IMPL = 0x17E9BC0          # nn::diag::detail::AbortImpl (PLT)
 CREATOR_PUSH = 0x790490         # the owner's vector's __push_back_slow_path (vectors' Unk_790490)
 CREATOR_CALLS = (GET_TLS, 0xE7F820, SET_PARENT, GET_TLS, CREATOR_PUSH, ABORT, ABORT_IMPL)
+# the factory out of line (any function, first), then the same
+CREATOR_OOL_CALLS = (SET_PARENT, GET_TLS, CREATOR_PUSH, ABORT_IMPL, ABORT)
 OWNER = "Unk_790260_Owner"
 
 
@@ -1531,9 +1556,15 @@ def creator_candidates(m: Module) -> list[int]:
         if r.status == "O" and not r.name.startswith(f"_ZN{mangled_class(OWNER)}6Create"):
             continue
         calls = tuple(t for t in (bl_target(p, w) for p, w in m.words(a, r.sword_size)) if t is not None)
-        if calls == CREATOR_CALLS:
+        if calls == CREATOR_CALLS or calls[1:] == CREATOR_OOL_CALLS:
             out.append(a)
     return sorted(out)
+
+
+def creator_factory(m: Module, a: int) -> int | None:
+    """The factory a creator calls, when it isn't inlined."""
+    calls = [t for t in (bl_target(p, w) for p, w in m.words(a, m.rows[a].sword_size)) if t is not None]
+    return calls[0] if tuple(calls[1:]) == CREATOR_OOL_CALLS else None
 
 
 def abort_blocks(m: Module, a: int, size: int, targets: tuple) -> set[int]:
@@ -1553,14 +1584,16 @@ def abort_blocks(m: Module, a: int, size: int, targets: tuple) -> set[int]:
     return out
 
 
-def _creator_tail(ev: list, obj: Sym) -> list:
+def _creator_tail(ev: list, obj: Sym, factory: int | None = None) -> list:
     """What a creator does after the construction, for comparing with the seed's:
     calls, virtual calls and stores outside the stack, symbolically (the
-    object and stack addresses by kind, not by where they were made)."""
+    object and stack addresses by kind, not by where they were made). With
+    `factory`, the object is what that call returned."""
     def norm(v):
         if isinstance(v, Sym) and v.kind == "sp":
             return ("sp",)
-        if isinstance(v, Sym) and v.ident() == obj.ident():
+        if isinstance(v, Sym) and (v.ident() == obj.ident() or factory is not None and v.kind == "ret"
+                                   and v.key[0] == factory):
             return ("obj", v.delta)
         if isinstance(v, Sym) and v.kind == "mem":
             inner = Sym(v.key[0][0], v.key[0][1])
@@ -1598,13 +1631,34 @@ def parse_creator(m: Module, a: int, seed_tail: list | None = None) -> ObjectFac
     if cut is None:
         return "no result"
     allocator = Sym("mem", (("self", ()), 8, 8))
+    want = [Sym("self"), Sym("a2"), Sym("mem", (("self", ()), 0xA8, 8))]
+    factory = creator_factory(m, a)
+    if factory is not None:
+        # Unk_New::Create<T> called: the allocator, then where the owner, the
+        # name (the parameter's own place) and a copy of field_a8 are
+        call = next(e for e in ev if e[0] == "call")
+        f = parse_object(m, factory)
+        if isinstance(f, str):
+            return f"its factory: {f}"
+        if f.base.name != "Unk_23f4660" or f.interface:
+            return "not on Unk_23f4660"
+        regs, stack = call[2], call[3]
+        slots = [regs.get(k) for k in (2, 3, 4)]
+        if regs.get(1) != allocator or not all(isinstance(v, Sym) and v.kind == "sp" for v in slots) \
+                or [stack.get(v.delta) for v in slots] != want:
+            return "the factory's arguments aren't the owner's"
+        f.addr, f.factory = a, factory
+        tail = _creator_tail(ev[cut:], Sym("ret", (factory,)), factory)
+        if seed_tail is not None and tail != seed_tail:
+            return "the creator's tail differs"
+        f.creator_tail = tail
+        return f
     f = construction(a, ev[:cut], inherited=True, allocator=allocator)
     if isinstance(f, str):
         return f
     if f.base.name != "Unk_23f4660" or f.interface:
         return "not on Unk_23f4660"
     ctor = next(e for e in ev if e[0] == "call" and e[1] == f.base.ctor)
-    want = [Sym("self"), Sym("a2"), Sym("mem", (("self", ()), 0xA8, 8))]
     if [ctor[2].get(k) for k in (1, 2, 3)] != want:
         return "the base's arguments aren't the owner's"
     tail = _creator_tail(ev[cut:], ctor[2][0])
@@ -1619,11 +1673,19 @@ def creator_name(cls: str) -> str:
     return (f"_ZN{o}6CreateI{mangled_class(cls)}EE15Unk_239a418_RefIT_ES2_I11Unk_239a418EPKc")
 
 
+def creator_factory_name(cls: str) -> str:
+    """Unk_New::Create<T> as the creators call it: (owner, name as it is, a copy)."""
+    return (f"_ZN7Unk_New6CreateI{mangled_class(cls)}JP{mangled_class(OWNER)}RPKcmEEEPT_"
+            "P21Unk_239a418_AllocatorDpOT0_")
+
+
 def creator_class(f: ObjectFactory) -> str:
     text = object_class(f)
     lines = text.rstrip("\n").split("\n")
     assert lines[-1].startswith("template ")
     lines[-1] = (f"template Unk_239a418_Ref<{f.cls}> {OWNER}::Create<{f.cls}>(Unk_Ref parent, const char* name);")
+    if f.factory is not None:
+        lines[1:1] = [f"// 0x{f.factory + BASE:x}: its factory, not inlined (emitted here)"]
     return "\n".join(lines) + "\n"
 
 
@@ -1636,17 +1698,28 @@ CREATOR_HEADER = """// Scope: common
 // vtables, their members are what the creators store after Unk_23f4660's
 // constructor.
 // Written by tools/familygen.py: regenerate, don't edit.
+#include <utility>
+
 #include <nn/os.h>
 
 #include "gflib3/Unk_790260.h"
 #include "gflib3/Unk_New.h"
 
+// A new T, held. Inline: where the factory isn't inlined (a big T), the
+// Unk_New the factory is called on is this helper's, which the inliner puts
+// first on the creator's stack, above the name.
+template <class T, class... Args>
+inline Unk_239a418_Ref<T> Unk_790260_Make(Unk_239a418_Allocator* allocator, Args&&... args) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(allocator, std::forward<Args>(args)...));
+}
+
 template <class T>
 Unk_239a418_Ref<T> Unk_790260_Owner::Create(Unk_Ref parent, const char* name) {
     if (!parent.m_ptr)
         nn::diag::detail::AbortImpl("", "", "", 0);
-    // Unk_23f4660's constructor (not decompiled) is declared with a u64 there.
-    Unk_239a418_Ref<T> result(Unk_New().Create<T>(field_8, this, reinterpret_cast<u64>(name), u64(field_a8)));
+    // The name is passed as it is (the factory, when it isn't inlined, gets
+    // the parameter's own place); the others are copies.
+    Unk_239a418_Ref<T> result = Unk_790260_Make<T>(field_8, this, name, u64(field_a8));
     // Through the result, not the new object: clang then computes the
     // object's interface again for the vector's reference, as the original does.
     result.m_ptr->Unk_e7fe20(parent);
@@ -2406,10 +2479,15 @@ def plan(m: Module, only: set[int] | None = None, everything: bool = False) -> P
         if all(kept(m, a, n, only, everything) for a, n in ns.items()):
             p.singletons.append(s)
             p.names.update(ns)
-    oc = object_candidates(m)
+    cc = creator_candidates(m)
+    # factories the creators call out of line: written with them
+    ool = {f for f in (creator_factory(m, a) for a in cc) if f is not None}
+    oc = [a for a in object_candidates(m) if a not in ool]
     p.candidates["objects"] = oc
     for a in oc:
         o = parse_object(m, a)
+        if not isinstance(o, str) and o.base.args:
+            o = "on Unk_23f4660, not a creator's"     # its arguments are the creators' (owner, name, u64)
         if isinstance(o, str):
             p.skipped.append(("objects", a, o))
             continue
@@ -2419,8 +2497,7 @@ def plan(m: Module, only: set[int] | None = None, everything: bool = False) -> P
         classes.add(o.cls)
         p.objects.append(o)
         p.names[a] = n
-    cc = creator_candidates(m)
-    p.candidates["creators"] = cc
+    p.candidates["creators"] = sorted(cc + list(ool))
     seed = parse_creator(m, CREATOR_SEED)
     seed_tail = None if isinstance(seed, str) else seed.creator_tail
     for a in cc:
@@ -2431,6 +2508,11 @@ def plan(m: Module, only: set[int] | None = None, everything: bool = False) -> P
         n = creator_name(c.cls)
         if c.cls in classes or not kept(m, a, n, only, everything):
             continue
+        if c.factory is not None:
+            fn = creator_factory_name(c.cls)
+            if not kept(m, c.factory, fn, only, everything):
+                continue
+            p.names[c.factory] = fn
         classes.add(c.cls)
         p.creators.append(c)
         p.names[a] = n

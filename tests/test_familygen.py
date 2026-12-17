@@ -209,8 +209,10 @@ def test_object_names():
         "P21Unk_239a418_AllocatorDpOT0_")
     base = F.OBJECT_BASES[0xE7F820]
     f = factory("Unk_23c9028", [(t, False) for t in base.args], base)
-    assert F.object_name(f) == "_ZN7Unk_New6CreateI11Unk_23c9028JRKPvRKmS6_EEEPT_P21Unk_239a418_AllocatorDpOT0_"
     assert "    using Unk_23f4660::Unk_23f4660;" in F.object_class(f)
+    # made by a creator that doesn't inline it: (owner, the name as it is, a copy)
+    assert F.creator_factory_name("Unk_23c9660") == (
+        "_ZN7Unk_New6CreateI11Unk_23c9660JP16Unk_790260_OwnerRPKcmEEEPT_P21Unk_239a418_AllocatorDpOT0_")
     assert F.creator_name("Unk_23f5fa8") == (
         "_ZN16Unk_790260_Owner6CreateI11Unk_23f5fa8EE15Unk_239a418_RefIT_ES2_I11Unk_239a418EPKc")
     f.parented = True
@@ -219,6 +221,9 @@ def test_object_names():
     assert "class Unk_23c9028 : public Unk_23c9028_Parent {" in text
     assert F.creator_class(f).endswith(
         "template Unk_239a418_Ref<Unk_23c9028> Unk_790260_Owner::Create<Unk_23c9028>(Unk_Ref parent, const char* name);\n")
+    f.addr, f.factory = 0xAC6DF0, 0xAC6F70
+    assert F.creator_class(f).startswith(
+        "// 0x7100ac6df0\n// 0x7100ac6f70: its factory, not inlined (emitted here)\n")
 
 
 def test_adders():
@@ -465,3 +470,31 @@ def test_written_here(tmp_path, monkeypatch):
     monkeypatch.setattr(F, "OUT_DIR", tmp_path)
     monkeypatch.setattr(F, "_here", None)
     assert F.written_here() == {0x7C20, 0x7CA0, 0x6157F0}
+
+
+def test_own_members():
+    # (offset, width, value, event index), the vtable loaded at event 3
+    stores = [(0x830, 8, 0, 1), (0x840, 8, 0, 2), (0x850, 8, 0, 5), (0x848, 8, 0, 6)]
+    assert F._own_members(stores, 3) == 0x848
+    # one of T's hoisted above the load: T's start at the first stored after it
+    stores = [(0x830, 8, 0, 1), (0x848, 8, 0, 2), (0x840, 8, 0, 5), (0x850, 1, 0, 6)]
+    assert F._own_members(stores, 3) == 0x840
+    assert F._own_members([(0x830, 8, 0, 1)], 3) is None
+    f = F.ObjectFactory(0, "Unk_23cc148", 0x860, 16, 0, False, [],
+                        [F.Member(0x840, "u64", value=0), F.Member(0x848, "u64", value=0),
+                         F.Member(0x850, "u64", value=0), F.Member(0x858, "u64")],
+                        F.OBJECT_BASES[0xE7F820], parented=True, own=0x848)
+    parent, own = F.object_class(f).split("class alignas(16) Unk_23cc148 :")
+    assert "field_840 = 0;" in parent and "field_848" not in parent
+    assert "    u64 field_848 = 0;\n    u64 field_850 = 0;\n    u64 field_858;\n};" in own
+
+
+def test_creator_factory():
+    at = 0x1000
+    calls = [0x9000, F.SET_PARENT, F.GET_TLS, F.CREATOR_PUSH, F.ABORT_IMPL, F.ABORT]
+    words = [bl(at + 4 * k, t) for k, t in enumerate(calls)]
+    m = fake_module(at, words, {})
+    assert F.creator_candidates(m) == [at]
+    assert F.creator_factory(m, at) == 0x9000
+    m = fake_module(at, [bl(at + 4 * k, t) for k, t in enumerate(F.CREATOR_CALLS)], {})
+    assert F.creator_candidates(m) == [at] and F.creator_factory(m, at) is None
