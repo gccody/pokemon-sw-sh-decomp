@@ -125,12 +125,18 @@ public:
     u8 _0[0x1b8];
 };
 
-class Unk_2457fe8 {
+namespace nn {
+namespace pia {
+namespace lan {
+class LanMatchMeshLayerController {
 public:
-    Unk_2457fe8();
+    LanMatchMeshLayerController();
 
     u8 _0[0x2b8];
 };
+}  // namespace lan
+}  // namespace pia
+}  // namespace nn
 
 struct Unk_1662920_arg1 {
     virtual ~Unk_1662920_arg1();
@@ -244,7 +250,7 @@ public:
     void vf71(Unk_1663420_arg1* object);
     void vf75(Unk_16634b0_arg1* object);
     void vf76(Unk_1663530_arg1* object);
-    Unk_2457fe8* vf74();
+    nn::pia::lan::LanMatchMeshLayerController* vf74();
     void vf77(Unk_16635b0_arg1* object);
 };
 }  // namespace lan
@@ -461,8 +467,8 @@ void nn::pia::lan::LanNetworkFactory::vf76(Unk_1663530_arg1* object) {
 }
 
 // 0x7101663570
-Unk_2457fe8* nn::pia::lan::LanNetworkFactory::vf74() {
-    return new (Unk_1652bd0()) Unk_2457fe8();
+nn::pia::lan::LanMatchMeshLayerController* nn::pia::lan::LanNetworkFactory::vf74() {
+    return new (Unk_1652bd0()) nn::pia::lan::LanMatchMeshLayerController();
 }
 
 // 0x71016635b0
