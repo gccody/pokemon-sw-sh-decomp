@@ -39,16 +39,6 @@ void Unk_1163860(Unk_241b640* self, const float32x4_t& value);
 // The camp's owner it belongs to, locked (0x71011633e0).
 Unk_239a418_Ref<Unk_27771c8> Unk_11633e0(Unk_241b640* self);
 
-// What the base's TU has of the object of the weak reference, as the camp's
-// object it is (src/unsorted/virtual/Unk_11970a0.cpp's segment): it (or
-// null; 0x7101197110), its model's (0x7101197470), and two objects of its
-// (0x71011971b0, 0x7101197210).
-struct Unk_1108730;
-Unk_239a418* Unk_1197110(Unk_241b640* self);
-Unk_1108730* const* Unk_1197470(Unk_241b640* self);
-void* Unk_11971b0(Unk_241b640* self);
-void* Unk_1197210(Unk_241b640* self);
-
 // The model's sound: what's set on it (src/unsorted/leaf), an index of the
 // table of sound names (0x7101164e60: Unk_241b9d0, 0x18-byte names).
 struct Unk_765ab0;

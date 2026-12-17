@@ -1,6 +1,6 @@
 #pragma once
 // Unk_241e028 (vtable 0x710241e038), a class of the camp's on Unk_241df40
-// (src/unsorted/virtual/Unk_11970a0.cpp): two entries that each call one of
+// (src/contents/pokecamp/source/Unk_241df40.h): two entries that each call one of
 // its functions through a member pointer, given the frame's context, and
 // return the key of the entry to go on to. The callables' function that calls
 // them is 0x710119c5c0 (src/contents/pokecamp/source/Unk_119c5c0.cpp), their
@@ -9,6 +9,7 @@
 #include <types.h>
 
 #include "contents/pokecamp/source/Unk_11364d0.h"
+#include "contents/pokecamp/source/Unk_241df40.h"
 #include "gflib3/Unk_5db1b0.h"
 #include "unsorted/Unk_241b640.h"
 
@@ -21,31 +22,6 @@ struct Unk_1f2da68_Value {
 PKMN_SIZE_ASSERT(Unk_1f2da68_Value, 0x10);
 
 extern const Unk_1f2da68_Value Unk_1f2da68;
-
-// The bases, as src/unsorted/virtual/Unk_11970a0.cpp has them (their
-// vtables are other TUs'), with their constructors inline.
-class Unk_241d190 : public Unk_241b640 {
-public:
-    explicit Unk_241d190(u8 arg) : Unk_241b640(arg) {}
-
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_241b640::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type() override;
-    virtual u32 vf11();
-    virtual u32 vf12();
-    virtual void vf13();
-};
-
-class Unk_241df40 : public Unk_241d190 {
-public:
-    explicit Unk_241df40(u8 arg) : Unk_241d190(arg) {}
-
-    u32 vf12() override;
-    void vf13() override;
-};
 
 // claims Unk_241e028
 class Unk_241e028 : public Unk_241df40 {
