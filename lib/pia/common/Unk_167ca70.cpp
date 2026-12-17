@@ -116,6 +116,7 @@ namespace pia {
 namespace local {
 class LocalNetworkFactory {
 public:
+    bool vf7(u8 kind);
     Unk_245a928* vf61();
     void vf69(Unk_168e6c0_arg1* object);
     Unk_245aa88* vf62();
@@ -128,6 +129,7 @@ public:
 
 class LdnNetworkFactory : public LocalNetworkFactory {
 public:
+    bool vf7(u8 kind);
     Unk_245a928* vf61();
     void vf69(Unk_168e6c0_arg1* object);
     Unk_245aa88* vf62();
@@ -142,6 +144,11 @@ public:
 }  // namespace local
 }  // namespace pia
 }  // namespace nn
+
+// 0x710167c4d0
+bool nn::pia::local::LdnNetworkFactory::vf7(u8 kind) {
+    return LocalNetworkFactory::vf7(kind);
+}
 
 // 0x710167ca70
 Unk_245a928* nn::pia::local::LdnNetworkFactory::vf61() {
