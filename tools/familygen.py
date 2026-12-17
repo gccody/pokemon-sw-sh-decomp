@@ -127,6 +127,7 @@ import hashlib
 import re
 import struct
 import sys
+import textwrap
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -975,6 +976,7 @@ class ObjectFactory:
     zeroed: bool = False        # value-initialised: zeroed, then its implicit constructor
     own: int | None = None      # with a parent: T's own members from here (stored after its vtable's load)
     factory: int | None = None  # a creator's: its factory, called out of line
+    inline_type: tuple = ()     # its vf_type inline (`inline_type`): what its vtable emits here
 
 
 def object_candidates(m: Module) -> list[int]:
@@ -1405,6 +1407,41 @@ def object_name(f: ObjectFactory) -> str:
     return f"_ZN7Unk_New6CreateI{cls}J{pack}EEEPT_P21Unk_239a418_AllocatorDpOT0_"
 
 
+OBJECT_D2 = 0x5E32F0           # Unk_239a418's D2
+OBJECT_TYPE_SEED = 0x5E30F0    # Unk_239a360::vf_type: the getter of a type whose parent is the object's
+
+
+def inline_type(m: Module, f: ObjectFactory) -> tuple:
+    """What T's vtable emits, when its one slot of its own (slot 6) is a
+    `vf_type` the original has inline and its destructor is implicit: its
+    vtable holds the object's D2, its vf_type has the code of Unk_239a360's
+    (the getter of a type whose parent is the object's) and the thunks of
+    vf_type are `sub x0, x0, #N ; b vf_type`. Such a vtable comes out where T
+    is constructed, with vf_type, the D0 and the thunks: here. (A strong
+    vf_type would lose the thunks' adjustment: clang passes the unused `this`
+    as undefined.) Their addresses: vf_type, its two thunks, the D0 and the
+    four destructor thunks; none if T isn't such a class."""
+    if f.base.ctor != OBJECT_CTOR or f.extra_slots != 1 or f.interface or f.parented:
+        return ()
+    p = int(f.cls.removeprefix("Unk_"), 16) + 0x10
+    # the primary vtable's 7 slots, then the +0x48 one's 6, then the +0x50 one's 3
+    s48, s50 = p + 0x48, p + 0x88
+    slots = [m.slots.get(a) for a in (p, p + 8, p + 0x30, s48 + 0x28, s50, s48, s48 + 8, s50 + 8, s50 + 0x10)]
+    if not all(isinstance(t, int) and t in m.rows for t in slots):
+        return ()
+    d2, d0, vf_type, t48, t50 = slots[:5]
+    seed = m.rows[OBJECT_TYPE_SEED]
+    if d2 != OBJECT_D2 or m.rows[vf_type].sword_size != seed.sword_size \
+            or m.shape(vf_type) != m.shape(OBJECT_TYPE_SEED):
+        return ()
+    for adj, t in ((0x48, t48), (0x50, t50)):
+        w = m.word(t + 4)
+        if m.rows[t].sword_size != 8 or m.word(t) != 0xD1000000 | (adj << 10) or (w & 0xFC000000) != 0x14000000 \
+                or t + 4 + _sext(w & 0x3FFFFFF, 26) * 4 != vf_type:
+            return ()
+    return (vf_type, t48, t50, d0, *slots[5:])
+
+
 def object_class(f: ObjectFactory, step: Step | None = None) -> str:
     interface = f"Unk_1085320_Step<{step.owner.code}>" if step else "Unk_1085320_Interface"
     bases = f"public {f.base.name}" + (f", public {interface}" if f.interface else "")
@@ -1443,14 +1480,27 @@ def object_class(f: ObjectFactory, step: Step | None = None) -> str:
     else:                             # one of its own, or `new T()` would zero it
         ctor = f"    {f.cls}({', '.join(ps)})"
         out.append(ctor + (" : " + ", ".join(inits) if inits else "") + " {}")
-    out.append(f"    ~{f.cls}() override;")
-    out += [f"    {d}" for d in f.base.overrides]
-    if step:
-        out += ["    virtual void vf6();", "    virtual u64 vf7();", "    virtual void vf8();",
-                "    void vf9() override;", f"    void vf10({step.owner.code} code) override;",
-                "    void vf11() override;"]
+    if f.inline_type and not step:
+        a = [f"0x{x + BASE:x}" for x in f.inline_type]
+        text = (f"Its vf_type is inline and its destructor implicit: with no key function, its vtable "
+                f"comes out here, with vf_type ({a[0]}) and its thunks ({a[1]}, {a[2]}), the D0 ({a[3]}) "
+                f"and the destructor thunks ({', '.join(a[4:])}).")
+        out[1:1] = ["// " + line for line in textwrap.wrap(text, 77)]
+        out += ["    static const Unk_239a418_Type* Unk_GetType() {",
+                "        static Unk_239a418_Type type(Unk_239a418_GetType());",
+                "        return &type;",
+                "    }",
+                "",
+                "    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }"]
     else:
-        out += [f"    virtual void vf{f.base.slots + k}();" for k in range(f.extra_slots)]
+        out.append(f"    ~{f.cls}() override;")
+        out += [f"    {d}" for d in f.base.overrides]
+        if step:
+            out += ["    virtual void vf6();", "    virtual u64 vf7();", "    virtual void vf8();",
+                    "    void vf9() override;", f"    void vf10({step.owner.code} code) override;",
+                    "    void vf11() override;"]
+        else:
+            out += [f"    virtual void vf{f.base.slots + k}();" for k in range(f.extra_slots)]
     if fields:
         out += [""] + fields
     args = ", ".join(t if t.endswith("&") else t + "&&" for t in create_args(f))
@@ -2494,6 +2544,7 @@ def plan(m: Module, only: set[int] | None = None, everything: bool = False) -> P
         n = object_name(o)
         if o.cls in classes or not kept(m, a, n, only, everything):
             continue
+        o.inline_type = inline_type(m, o)
         classes.add(o.cls)
         p.objects.append(o)
         p.names[a] = n

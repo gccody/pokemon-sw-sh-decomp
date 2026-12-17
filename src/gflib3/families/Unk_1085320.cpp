@@ -429,10 +429,18 @@ static_assert(sizeof(Unk_2408380) == 0x68, "Unk_2408380");
 template Unk_2408380* Unk_New::Create<Unk_2408380>(Unk_239a418_Allocator*);
 
 // 0x7100f7c700
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x7100f7c8d0) and its thunks
+// (0x7100f7ca60, 0x7100f7ca70), the D0 (0x7100f7c880) and the destructor thunks
+// (0x7100f7c9c0, 0x7100f7ca10, 0x7100f7ca80, 0x7100f7cad0).
 class Unk_24004b0 : public Unk_239a418 {
 public:
-    ~Unk_24004b0() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u64 field_68 = 0;
@@ -618,10 +626,18 @@ static_assert(sizeof(Unk_240c200) == 0x60, "Unk_240c200");
 template Unk_240c200* Unk_New::Create<Unk_240c200>(Unk_239a418_Allocator*);
 
 // 0x7101060f90
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x7101061120) and its thunks
+// (0x71010612b0, 0x71010612c0), the D0 (0x71010610d0) and the destructor thunks
+// (0x7101061210, 0x7101061260, 0x71010612d0, 0x7101061320).
 class Unk_240c928 : public Unk_239a418 {
 public:
-    ~Unk_240c928() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u64 field_68 = 0;
@@ -1023,10 +1039,18 @@ template Unk_240f1b0* Unk_New::Create<Unk_240f1b0>(Unk_239a418_Allocator*,
                                                    const Unk_Ref&);
 
 // 0x7101097810
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x71010979f0) and its thunks
+// (0x7101097b80, 0x7101097b90), the D0 (0x71010979a0) and the destructor thunks
+// (0x7101097ae0, 0x7101097b30, 0x7101097ba0, 0x7101097bf0).
 class Unk_240f2d8 : public Unk_239a418 {
 public:
-    ~Unk_240f2d8() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u64 field_68;
@@ -1062,10 +1086,18 @@ template Unk_240f388* Unk_New::Create<Unk_240f388>(Unk_239a418_Allocator*,
                                                    const Unk_Ref&);
 
 // 0x7101099d50
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x7101099f20) and its thunks
+// (0x710109a0b0, 0x710109a0c0), the D0 (0x7101099ed0) and the destructor thunks
+// (0x710109a010, 0x710109a060, 0x710109a0d0, 0x710109a120).
 class Unk_240f6c8 : public Unk_239a418 {
 public:
-    ~Unk_240f6c8() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u64 field_68;
@@ -1119,10 +1151,18 @@ template Unk_240f968* Unk_New::Create<Unk_240f968>(Unk_239a418_Allocator*,
                                                    const Unk_Ref&);
 
 // 0x710109c620
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x710109c7e0) and its thunks
+// (0x710109c970, 0x710109c980), the D0 (0x710109c790) and the destructor thunks
+// (0x710109c8d0, 0x710109c920, 0x710109c990, 0x710109c9e0).
 class Unk_240fb18 : public Unk_239a418 {
 public:
-    ~Unk_240fb18() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u32 field_68 = 0xa;
@@ -1583,10 +1623,18 @@ static_assert(sizeof(Unk_2412528) == 0x88, "Unk_2412528");
 template Unk_2412528* Unk_New::Create<Unk_2412528>(Unk_239a418_Allocator*, Unk_239a418_RefPair&&);
 
 // 0x71010bc9a0
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x71010bcb70) and its thunks
+// (0x71010bcd00, 0x71010bcd10), the D0 (0x71010bcb20) and the destructor thunks
+// (0x71010bcc60, 0x71010bccb0, 0x71010bcd20, 0x71010bcd70).
 class Unk_2412bd8 : public Unk_239a418 {
 public:
-    ~Unk_2412bd8() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u8 field_68 = 0;
@@ -1662,10 +1710,18 @@ template Unk_2412f10* Unk_New::Create<Unk_2412f10>(Unk_239a418_Allocator*,
                                                    const Unk_Ref&);
 
 // 0x71010bf9e0
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x71010bfb90) and its thunks
+// (0x71010bfd20, 0x71010bfd30), the D0 (0x71010bfb40) and the destructor thunks
+// (0x71010bfc80, 0x71010bfcd0, 0x71010bfd40, 0x71010bfd90).
 class Unk_24130e8 : public Unk_239a418 {
 public:
-    ~Unk_24130e8() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u32 field_60 = 0x1;
 };
@@ -1695,10 +1751,18 @@ template Unk_2413198* Unk_New::Create<Unk_2413198>(Unk_239a418_Allocator*,
                                                    const Unk_Ref&);
 
 // 0x71010c0ca0
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x71010c0e50) and its thunks
+// (0x71010c0fe0, 0x71010c0ff0), the D0 (0x71010c0e00) and the destructor thunks
+// (0x71010c0f40, 0x71010c0f90, 0x71010c1000, 0x71010c1050).
 class Unk_24132c0 : public Unk_239a418 {
 public:
-    ~Unk_24132c0() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u64 field_68 = 0;
@@ -1880,10 +1944,18 @@ static_assert(sizeof(Unk_2414608) == 0x88, "Unk_2414608");
 template Unk_2414608* Unk_New::Create<Unk_2414608>(Unk_239a418_Allocator*, Unk_239a418_RefPair&&);
 
 // 0x71010d0fe0
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x71010d11a0) and its thunks
+// (0x71010d1330, 0x71010d1340), the D0 (0x71010d1150) and the destructor thunks
+// (0x71010d1290, 0x71010d12e0, 0x71010d1350, 0x71010d13a0).
 class Unk_2414708 : public Unk_239a418 {
 public:
-    ~Unk_2414708() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u8 field_68 = 0;
@@ -2151,10 +2223,18 @@ template Unk_2415b68* Unk_New::Create<Unk_2415b68>(Unk_239a418_Allocator*,
                                                    const u64&);
 
 // 0x71010e1e90
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x71010e2060) and its thunks
+// (0x71010e21f0, 0x71010e2200), the D0 (0x71010e2010) and the destructor thunks
+// (0x71010e2150, 0x71010e21a0, 0x71010e2210, 0x71010e2260).
 class Unk_2415d40 : public Unk_239a418 {
 public:
-    ~Unk_2415d40() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60;
     u64 field_68;
@@ -2388,10 +2468,18 @@ static_assert(sizeof(Unk_2418218) == 0x60, "Unk_2418218");
 template Unk_2418218* Unk_New::Create<Unk_2418218>(Unk_239a418_Allocator*);
 
 // 0x71011022c0
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x7101102480) and its thunks
+// (0x7101102610, 0x7101102620), the D0 (0x7101102430) and the destructor thunks
+// (0x7101102570, 0x71011025c0, 0x7101102630, 0x7101102680).
 class Unk_24183f0 : public Unk_239a418 {
 public:
-    ~Unk_24183f0() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     u64 field_60 = 0;
     u8 field_68 = 0;
@@ -2422,10 +2510,18 @@ template Unk_24184a0* Unk_New::Create<Unk_24184a0>(Unk_239a418_Allocator*,
                                                    const Unk_Ref&);
 
 // 0x7101159e60
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x710115a000) and its thunks
+// (0x710115a190, 0x710115a1a0), the D0 (0x7101159fb0) and the destructor thunks
+// (0x710115a0f0, 0x710115a140, 0x710115a1b0, 0x710115a200).
 class Unk_241b178 : public Unk_239a418 {
 public:
-    ~Unk_241b178() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 };
 static_assert(sizeof(Unk_241b178) == 0x60, "Unk_241b178");
 template Unk_241b178* Unk_New::Create<Unk_241b178>(Unk_239a418_Allocator*);
@@ -2518,10 +2614,18 @@ static_assert(sizeof(Unk_23ec918) == 0xc0, "Unk_23ec918");
 template Unk_23ec918* Unk_New::Create<Unk_23ec918>(Unk_239a418_Allocator*);
 
 // 0x710142d030
+// Its vf_type is inline and its destructor implicit: with no key function, its
+// vtable comes out here, with vf_type (0x710142d1d0) and its thunks
+// (0x710142d360, 0x710142d370), the D0 (0x710142d180) and the destructor thunks
+// (0x710142d2c0, 0x710142d310, 0x710142d380, 0x710142d3d0).
 class Unk_243a4a8 : public Unk_239a418 {
 public:
-    ~Unk_243a4a8() override;
-    virtual void vf6();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 };
 static_assert(sizeof(Unk_243a4a8) == 0x60, "Unk_243a4a8");
 template Unk_243a4a8* Unk_New::Create<Unk_243a4a8>(Unk_239a418_Allocator*);
