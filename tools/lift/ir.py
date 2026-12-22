@@ -1,0 +1,1033 @@
+"""AArch64 functions as SSA over their control-flow graph.
+
+`build(code, addr, env)` decodes a function and returns a `Func`: basic blocks
+of `Val`s (one per instruction result, memory access or call), registers
+replaced by the values they hold (phis where paths join, after Braun et al.,
+"Simple and Efficient Construction of SSA Form"), the frame (callee-saved
+saves and restores, x29, sp) recognised and dropped, and stack slots that
+nothing takes the address of promoted to values as well.
+
+What it doesn't model it refuses (`LiftError`): vectors, atomics, jump
+tables, results in x8. The caller decides what C++ to write from this
+(emit.py); check.py decides whether that was right.
+"""
+from __future__ import annotations
+
+import struct
+
+
+class LiftError(Exception):
+    """The function uses something the lifter doesn't model."""
+
+
+COND_INV = {"eq": "ne", "ne": "eq", "hi": "ls", "ls": "hi", "hs": "lo", "lo": "hs", "gt": "le", "le": "gt",
+            "ge": "lt", "lt": "ge", "mi": "pl", "pl": "mi", "vs": "vc", "vc": "vs"}
+CALLEE_SAVED = {f"x{i}" for i in range(19, 31)} | {f"d{i}" for i in range(8, 16)}
+
+
+class Val:
+    """One SSA value or effect. `op` says what it is, `a` its operands, `w`
+    its width in bytes (4 or 8; a call's result as it's read), `imm` what
+    else the op needs."""
+
+    __slots__ = ("op", "a", "w", "imm", "fp", "blk", "n", "uses", "pc", "snap", "sret")
+    counter = 0
+
+    def __init__(self, op, a=(), w=8, imm=None, fp=False, blk=None):
+        self.op, self.a, self.w, self.imm, self.fp, self.blk = op, list(a), w, imm, fp, blk
+        self.uses = []
+        self.pc = 0
+        self.snap = None
+        self.sret = None
+        Val.counter += 1
+        self.n = Val.counter
+
+    def __repr__(self):
+        return f"%{self.n}={self.op}.{self.w}({', '.join(f'%{x.n}' for x in self.a if x is not None)}" \
+               f"{'; ' + repr(self.imm) if self.imm is not None else ''})"
+
+
+class Block:
+    def __init__(self, addr):
+        self.addr = addr
+        self.insns = []
+        self.succ: list[Block] = []   # [fallthrough or only successor] or [taken, fallthrough]
+        self.pred: list[Block] = []
+        self.ops: list[Val] = []
+        self.phis: list[Val] = []
+        self.term = None              # ("goto",) ("cond", Val) ("ret", Val|None) ("tail", Val) ("noreturn",)
+        self.regs: dict[str, Val] = {}
+        self.sealed = False
+        self.incomplete: dict[str, Val] = {}
+        self.sp_in = None
+
+    def __repr__(self):
+        return f"<{self.addr:x}>"
+
+
+def _imm(s: str) -> int:
+    s = s.strip().lstrip("#")
+    return int(s, 0)
+
+
+class Func:
+    def __init__(self, addr: int, size: int):
+        self.addr, self.size = addr, size
+        self.blocks: list[Block] = []
+        self.entry: Block | None = None
+        self.args: dict[str, Val] = {}
+        self.locals: dict[int, int] = {}   # address-taken stack objects: sp offset -> size
+        self.ret_fp = False
+
+    def vals(self):
+        """Every value the effects and conditions reach (before clean-up: with copies)."""
+        seen, work = set(), []
+        for b in self.blocks:
+            work += b.ops
+            if b.term[0] == "cond":
+                work.append(b.term[1])
+        while work:
+            v = work.pop()
+            while v.op == "copy":
+                v = v.a[0]
+            if v.n in seen:
+                continue
+            seen.add(v.n)
+            v.a = [self.real(x) for x in v.a]
+            yield v
+            work += v.a
+
+    @staticmethod
+    def real(v):
+        while v.op == "copy":
+            v = v.a[0]
+        return v
+
+
+def split_ops(s: str) -> list[str]:
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in "[{":
+            depth += 1
+        elif ch in "]}":
+            depth -= 1
+        if ch == "," and not depth:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+_MD = None
+
+
+def disasm(code: bytes, addr: int):
+    import capstone
+    global _MD
+    if _MD is None:
+        _MD = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    return [(i.address, i.mnemonic, split_ops(i.op_str)) for i in _MD.disasm(code, addr)]
+
+
+TRAPS = (0xE7FFDEFE, 0xD4200020)
+
+
+class Builder:
+    """env: the executable's side: `env.signature(target)` -> list of parameter
+    registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
+    call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
+
+    def __init__(self, code: bytes, addr: int, env):
+        self.code, self.addr, self.env = code, addr, env
+        self.f = Func(addr, len(code))
+        self.const_memo = {}
+        self.slots: dict[int, int] = {}
+
+    # ---- CFG
+    def run(self) -> Func:
+        insns = disasm(self.code, self.addr)
+        end = self.addr + len(self.code)
+        n_words = len(self.code) // 4
+        traps = {}
+        if len(insns) < n_words:
+            # capstone stops at a trap word: decode around it
+            insns, pc = [], self.addr
+            while pc < end:
+                w = struct.unpack_from("<I", self.code, pc - self.addr)[0]
+                if w in TRAPS:
+                    traps[pc] = True
+                    insns.append((pc, "trap", []))
+                    pc += 4
+                    continue
+                got = disasm(self.code[pc - self.addr:pc - self.addr + 4], pc)
+                if not got:
+                    raise LiftError("undecoded word")
+                insns += got
+                pc += 4
+        leaders = {self.addr}
+        for pc, mn, ops in insns:
+            if mn == "b" or mn.startswith("b.") or mn in ("cbz", "cbnz", "tbz", "tbnz"):
+                t = _imm(ops[-1])
+                if self.addr <= t < end:
+                    leaders.add(t)
+                leaders.add(pc + 4)
+            elif mn in ("ret", "br", "trap") or mn == "bl" and self.env.noreturn(_imm(ops[0])):
+                leaders.add(pc + 4)
+        blocks = {}
+        cur = None
+        for ins in insns:
+            if ins[0] in leaders or cur is None:
+                cur = blocks[ins[0]] = Block(ins[0])
+            cur.insns.append(ins)
+        self.blocks = blocks
+        order = sorted(blocks)
+        for i, a in enumerate(order):
+            b = blocks[a]
+            pc, mn, ops = b.insns[-1]
+            nxt = blocks.get(order[i + 1]) if i + 1 < len(order) else None
+            if mn == "b":
+                t = _imm(ops[0])
+                if self.addr <= t < end:
+                    b.succ = [blocks[t]]
+            elif mn.startswith("b.") or mn in ("cbz", "cbnz", "tbz", "tbnz"):
+                t = _imm(ops[-1])
+                if t not in blocks or nxt is None:
+                    raise LiftError("conditional tail")
+                b.succ = [blocks[t], nxt]
+            elif mn in ("ret", "br", "trap"):
+                pass
+            else:
+                if mn == "bl" and self.env.noreturn(_imm(ops[0])):
+                    b.succ = []
+                elif nxt is None:
+                    if mn in ("bl", "blr"):
+                        b.insns.append((pc + 4, "trap", []))  # a call that doesn't return ends the function
+                    else:
+                        raise LiftError("falls off the end")
+                else:
+                    b.succ = [nxt]
+        # a noreturn call inside a block: cut
+        entry = blocks[self.addr]
+        seen, work = {entry}, [entry]
+        while work:
+            b = work.pop()
+            for s in b.succ:
+                s.pred.append(b)
+                if s not in seen:
+                    seen.add(s)
+                    work.append(s)
+        self.f.entry = entry
+        self.f.blocks = [blocks[a] for a in order if blocks[a] in seen]
+        for b in self.f.blocks:
+            b.pred = [p for p in b.pred if p in seen]
+        if entry.pred:
+            # a loop to the entry: give the function an entry of its own
+            e = Block(self.addr - 1)
+            e.succ = [entry]
+            entry.pred.insert(0, e)
+            self.f.entry = e
+            self.f.blocks.insert(0, e)
+        self.scan_stack()
+        self.ssa()
+        return self.f
+
+    # ---- the stack: which slots are address-taken
+    def scan_stack(self):
+        """sp at each block's start, and the stack addresses that escape."""
+        self.f.entry.sp_in = 0
+        work = [self.f.entry]
+        self.escapes = set()
+        self.saved = {}
+        self.low = 0
+        seen = set()
+        self.f.entry.fp_in = None
+        while work:
+            b = work.pop()
+            if b in seen:
+                continue
+            seen.add(b)
+            sp, fp = b.sp_in, b.fp_in
+            for _, mn, ops in b.insns:
+                if mn in ("add", "sub", "mov") and ops[0][0] == "x" and ops[0] != "x29" and ops[1] in ("sp", "x29"):
+                    at = sp if ops[1] == "sp" else fp
+                    if at is not None and (len(ops) == 2 or len(ops) == 3 and ops[2].startswith("#")):
+                        d = _imm(ops[2]) if len(ops) == 3 else 0
+                        self.escapes.add(at + (d if mn != "sub" else -d))
+                    elif at is not None:
+                        raise LiftError("indexed stack address")
+                if mn in ("sub", "add") and ops[0] == "sp" and ops[1] == "sp":
+                    sp += (_imm(ops[2]) if len(ops) == 3 else _imm(ops[2]) << 12) * (1 if mn == "add" else -1)
+                    self.low = min(self.low, sp)
+                elif mn in ("sub", "add", "mov") and ops[0] == "sp" and ops[1] == "x29":
+                    if fp is None:
+                        raise LiftError("sp from x29")
+                    d = 0 if mn == "mov" else _imm(ops[2])
+                    sp = fp + (d if mn == "add" else -d)
+                elif ops and ops[0] == "sp" and not mn.startswith(("st", "ld", "cmp")):
+                    raise LiftError("sp " + mn)
+                elif mn == "add" and ops[0] == "x29" and ops[1] == "sp":
+                    fp = sp + _imm(ops[2])
+                elif mn == "mov" and ops[0] == "x29" and ops[1] == "sp":
+                    fp = sp
+                for o in ops:
+                    if o.startswith("[sp"):
+                        o2 = o.rstrip("!")
+                        parts = o2.strip("[]").split(",")
+                        off = _imm(parts[1]) if len(parts) > 1 and "#" in parts[1] else 0
+                        if o.endswith("!"):
+                            sp += off
+                        elif len(ops) and ops[-1].startswith("#") and mn[:2] in ("st", "ld"):
+                            sp += _imm(ops[-1])
+                        self.low = min(self.low, sp)
+                        if mn[:2] == "st":
+                            at = sp + (0 if o.endswith("!") else off)
+                            for i, r in enumerate(ops[:-1] if ops[-1].startswith("[") else ops[:-2]):
+                                if r in CALLEE_SAVED and r not in self.saved:
+                                    self.saved[r] = at + 8 * i
+            for s in b.succ:
+                if s.sp_in is None:
+                    s.sp_in, s.fp_in = sp, fp
+                    work.append(s)
+                elif s.sp_in != sp:
+                    raise LiftError("sp differs at a join")
+
+    def object_at(self, off):
+        """The address-taken stack object an offset lies in: (start, extent), or None."""
+        import bisect
+        if not hasattr(self, "_starts"):
+            self._starts = sorted(self.escapes)
+            self._saves = sorted(self.saved.values())
+        i = bisect.bisect_right(self._starts, off) - 1
+        if i < 0:
+            return None
+        start = self._starts[i]
+        end = min([x for x in self._starts[i + 1:i + 2]] + [x for x in self._saves if x > start] + [0])
+        return (start, end - start) if off < end else None
+
+    def local(self, off):
+        """The value `&object` for the object at off."""
+        o = self.object_at(off)
+        if o is None:
+            raise LiftError("stack address")
+        v = self.f.locals.get(o[0])
+        if v is None:
+            v = self.f.locals[o[0]] = Val("local", (), 8, o)
+            v.blk = self.f.entry
+        return v, off - o[0]
+
+    # ---- SSA construction
+    def ssa(self):
+        done = set()
+        # reverse post-order
+        order, seen = [], set()
+
+        def dfs(b):
+            stack = [(b, iter(b.succ))]
+            seen.add(b)
+            while stack:
+                x, it = stack[-1]
+                for s in it:
+                    if s not in seen:
+                        seen.add(s)
+                        stack.append((s, iter(s.succ)))
+                        break
+                else:
+                    order.append(x)
+                    stack.pop()
+        dfs(self.f.entry)
+        order.reverse()
+        self.f.rpo = order
+        for b in order:
+            if all(p in done for p in b.pred):
+                self.seal(b)
+            self.block(b)
+            done.add(b)
+            for s in b.succ:
+                if not s.sealed and all(p in done for p in s.pred):
+                    self.seal(s)
+        for b in order:
+            if not b.sealed:
+                self.seal(b)
+
+    def write(self, b, r, v):
+        b.regs[r] = v
+
+    def read(self, b, r):
+        if r in b.regs:
+            return self.resolve(b.regs[r])
+        if not b.sealed:
+            v = Val("phi", w=8, imm=r, blk=b)
+            b.phis.append(v)
+            b.incomplete[r] = v
+        elif len(b.pred) == 1:
+            v = self.read(b.pred[0], r)
+        elif not b.pred:
+            v = self.initial(r)
+        else:
+            v = Val("phi", w=8, imm=r, blk=b)
+            b.phis.append(v)
+            b.regs[r] = v
+            v = self.phi_operands(b, r, v)
+        b.regs[r] = v
+        return v
+
+    def resolve(self, v):
+        while v.op == "copy":
+            v = v.a[0]
+        return v
+
+    def phi_operands(self, b, r, phi):
+        phi.a = [self.read(p, r) for p in b.pred]
+        return self.try_trivial(phi)
+
+    def try_trivial(self, phi):
+        same = None
+        for x in phi.a:
+            x = self.resolve(x)
+            if x is same or x is phi:
+                continue
+            if same is not None:
+                if same.op == "const" and x.op == "const" and same.imm == x.imm:
+                    continue
+                return phi
+            same = x
+        if same is None:
+            same = Val("undef", w=8)
+        users = [p for bb in self.f.blocks for p in bb.phis if p is not phi and p.op == "phi" and phi in p.a]
+        phi.op, phi.a = "copy", [same]
+        if phi in phi.blk.phis:
+            phi.blk.phis.remove(phi)
+        for u in users:
+            if u.op == "phi" and len(u.a) == len(u.blk.pred):
+                self.try_trivial(u)
+        return self.resolve(same)
+
+    def seal(self, b):
+        b.sealed = True
+        for r, phi in list(b.incomplete.items()):
+            self.phi_operands(b, r, phi)
+        b.incomplete = {}
+
+    def initial(self, r):
+        if r in self.f.args:
+            return self.f.args[r]
+        if r[0] == "x" and int(r[1:]) < 8 or r[0] == "d" and int(r[1:]) < 8:
+            v = Val("arg", w=8, imm=r, fp=r[0] == "d", blk=self.f.entry)
+        elif r in CALLEE_SAVED or r == "x30":
+            v = Val("init", w=8, imm=r, blk=self.f.entry)
+        elif r == "x8":
+            v = Val("sret", w=8, imm=r, blk=self.f.entry)
+        else:
+            v = Val("undef", w=8, imm=r, blk=self.f.entry)
+        self.f.args[r] = v
+        return v
+
+    # ---- register reads by operand
+    def new(self, op, a=(), w=8, imm=None, fp=False):
+        v = Val(op, a, w, imm, fp, self.cur)
+        v.pc = self.pc
+        return v
+
+    def const(self, value, w):
+        return Val("const", (), w, value & ((1 << (8 * w)) - 1), blk=None)
+
+    def get(self, o: str):
+        """The value of a register operand, at the operand's width."""
+        b = self.cur
+        if o in ("wzr", "xzr"):
+            return self.const(0, 4 if o[0] == "w" else 8)
+        if o == "sp":
+            return self.new("sp", imm=self.sp)
+        c, n = o[0], o[1:]
+        if o == "lr":
+            c, n = "x", "30"
+        if c in "wx" and n.isdigit():
+            v = self.read(b, "x" + n)
+            if c == "x":
+                return self.zext(v) if v.w == 4 else v
+            return self.trunc(v) if v.w == 8 else v
+        if c in "sd" and n.isdigit():
+            v = self.read(b, "d" + n)
+            w = 4 if c == "s" else 8
+            if v.w != w:
+                if v.op == "arg" or v.op == "phi" or v.op == "callres" or v.op == "undef":
+                    return self.new("fview", [v], w, fp=True)
+                raise LiftError("fp width mix")
+            return v
+        raise LiftError("operand " + o)
+
+    def zext(self, v):
+        if v.op == "const":
+            return self.const(v.imm, 8)
+        if v.op == "trunc" and v.a[0].op == "zext":
+            return v.a[0]
+        return self.new("zext", [v], 8)
+
+    def trunc(self, v):
+        if v.op == "const":
+            return self.const(v.imm, 4)
+        if v.op == "zext":
+            return v.a[0]
+        return self.new("trunc", [v], 4)
+
+    def put(self, o: str, v):
+        if o in ("wzr", "xzr"):
+            return
+        c, n = o[0], o[1:]
+        if c in "wx" and n.isdigit():
+            if v.op == "sp" and n != "29":
+                v, d = self.local(v.imm)
+                if d:
+                    v = self.new("add", [v, self.const(d, 8)], 8)
+            self.write(self.cur, "x" + n, v)
+        elif c in "sd" and n.isdigit():
+            self.write(self.cur, "d" + n, v)
+        else:
+            raise LiftError("writes " + o)
+
+    @staticmethod
+    def width(o):
+        return 4 if o[0] in "ws" else 8
+
+    def shifted(self, ops, i):
+        """Operand i with the shift or extension after it."""
+        v = self.get(ops[i]) if not ops[i].startswith("#") else None
+        if v is None:
+            raise LiftError("imm operand")
+        if len(ops) > i + 1:
+            v = self.modify(v, ops[i + 1], self.width(ops[0]))
+        return v
+
+    def modify(self, v, m, w):
+        parts = m.split()
+        kind = parts[0]
+        n = _imm(parts[1]) if len(parts) > 1 else 0
+        if kind in ("lsl", "lsr", "asr", "ror"):
+            return self.binop({"lsl": "shl", "lsr": "lshr", "asr": "ashr", "ror": "ror"}[kind], v, self.const(n, v.w)) \
+                if n else v
+        if kind in ("uxtb", "uxth", "sxtb", "sxth", "uxtw", "sxtw", "uxtx", "sxtx"):
+            v = self.extend(v, kind, w)
+            return self.binop("shl", v, self.const(n, v.w)) if n else v
+        raise LiftError("modifier " + m)
+
+    def extend(self, v, kind, w):
+        bits = {"b": 8, "h": 16, "w": 32, "x": 64}[kind[3]]
+        if bits == 64:
+            return v
+        if kind[0] == "u":
+            if bits == 32:
+                v = self.trunc(v) if v.w == 8 else v
+                return self.zext(v) if w == 8 else v
+            v = self.trunc(v) if v.w == 8 else v
+            v = self.binop("and", v, self.const((1 << bits) - 1, 4))
+            return self.zext(v) if w == 8 else v
+        v = self.trunc(v) if v.w == 8 else v
+        if bits == 32 and w == 4:
+            return v
+        return self.new("sext", [v], w, bits)
+
+    def binop(self, op, a, b):
+        w = a.w
+        if a.op == "const" and b.op == "const":
+            m = (1 << (8 * w)) - 1
+            x, y = a.imm, b.imm
+            r = {"add": x + y, "sub": x - y, "and": x & y, "or": x | y, "xor": x ^ y, "mul": x * y,
+                 "shl": x << (y & (8 * w - 1)), "lshr": x >> (y & (8 * w - 1))}.get(op)
+            if r is not None:
+                return self.const(r & m, w)
+        if op == "add" and b.op == "const" and a.op == "sp":
+            return self.new("sp", imm=a.imm + self.signed(b.imm, 8))
+        if op == "add" and b.op == "const" and a.op == "addr":
+            return self.new("addr", imm=a.imm + b.imm)
+        if op == "or" and b.op == "const" and (a.op == "local" and b.imm < 8 or a.op == "add" and a.a[0].op == "local"
+                                               and a.a[1].op == "const" and not a.a[1].imm & b.imm):
+            op = "add"      # an aligned address: nothing to carry
+        if op == "sub" and b.op == "const":
+            return self.binop("add", a, self.const(-b.imm, w))
+        if op == "or" and a.op == "const" and a.imm == 0:
+            return b
+        if op == "add" and a.op == "const" and a.imm == 0:
+            return b
+        if op == "add" and b.op == "const" and a.op == "add" and a.a[1].op == "const":
+            return self.binop("add", a.a[0], self.const(a.a[1].imm + b.imm, w))
+        if op in ("add", "or", "xor", "shl", "lshr", "ashr") and b.op == "const" and b.imm == 0:
+            return a
+        return self.new(op, [a, b], w)
+
+    @staticmethod
+    def signed(v, w):
+        return v - (1 << (8 * w)) if v >> (8 * w - 1) & 1 else v
+
+    # ---- one block
+    def block(self, b):
+        self.cur, self.sp = b, b.sp_in
+        for pc, mn, ops in b.insns:
+            self.pc = pc
+            if self.step(b, pc, mn, ops):
+                return
+        if len(b.succ) == 1:
+            b.term = ("goto",)
+        elif b.term is None:
+            if not b.succ:
+                b.term = ("noreturn",)
+            else:
+                raise LiftError("no terminator")
+
+    def effect(self, v):
+        self.cur.ops.append(v)
+        return v
+
+    def address(self, o, post=None):
+        """A memory operand: (base Val, byte offset, index Val or None); applies writeback."""
+        wb = o.endswith("!")
+        parts = split_ops(o.rstrip("!").strip("[]"))
+        base = self.get(parts[0])
+        off, idx = 0, None
+        if len(parts) > 1:
+            if parts[1].startswith("#"):
+                off = _imm(parts[1])
+            else:
+                idx = self.get(parts[1])
+                if len(parts) > 2:
+                    idx = self.modify(idx, parts[2], 8)
+                elif idx.w == 4:
+                    raise LiftError("w index")
+        breg = parts[0]
+        if wb or post is not None:
+            d = off if wb else _imm(post)
+            nv = self.binop("add", base, self.const(d, 8))
+            if breg == "sp":
+                self.sp += d
+            else:
+                self.put(breg, nv)
+        if base.op == "add" and base.a[1].op == "const" and idx is None:
+            off += self.signed(base.a[1].imm, 8)
+            base = base.a[0]
+        return base, off, idx
+
+    LOADS = {"ldr": None, "ldur": None, "ldrb": (1, 0), "ldurb": (1, 0), "ldrh": (2, 0), "ldurh": (2, 0),
+             "ldrsb": (1, 1), "ldursb": (1, 1), "ldrsh": (2, 1), "ldursh": (2, 1), "ldrsw": (4, 1),
+             "ldursw": (4, 1)}
+    STORES = {"str": None, "stur": None, "strb": 1, "sturb": 1, "strh": 2, "sturh": 2}
+
+    def load(self, reg, base, off, idx, size, sign):
+        fp = reg[0] in "sdq"
+        if reg[0] == "q" or reg[0] in "bh":
+            raise LiftError("vector load")
+        w = self.width(reg)
+        if base.op == "sp":
+            if self.object_at(base.imm + off) is None:
+                if idx is not None:
+                    raise LiftError("indexed stack slot")
+                return self.put(reg, self.slot_read(base.imm + off, reg, size, sign, w, fp))
+            base, off = self.local(base.imm + off)
+        if base.op == "addr" and idx is None:
+            a = base.imm + off
+            if fp and self.env.is_rodata(a):
+                return self.put(reg, self.new("fconst", (), w, self.env.float_at(a, w), fp=True))
+            g = self.env.got(a) if not fp and size == 8 else None
+            if g is not None:
+                return self.put(reg, self.new("got", (), 8, g))
+        v = self.new("load", [base] + ([idx] if idx is not None else []), w, (off, size, bool(sign)), fp)
+        self.effect(v)
+        self.put(reg, v)
+
+    def store(self, reg, base, off, idx, size):
+        if reg[0] in "qbh":
+            raise LiftError("vector store")
+        v = self.get(reg)
+        if base.op == "sp":
+            if self.object_at(base.imm + off) is None or v.op == "init":
+                if idx is not None:
+                    raise LiftError("indexed stack slot")
+                return self.slot_write(base.imm + off, v, size)
+            base, off = self.local(base.imm + off)
+        s = self.new("store", [base, v] + ([idx] if idx is not None else []), size, (off, size, False), v.fp)
+        self.effect(s)
+
+    def slot_read(self, off, reg, size, sign, w, fp):
+        key = f"s{off}"
+        v = self.read(self.cur, key)
+        if v.op == "init":
+            return v
+        if v.op == "undef":
+            raise LiftError("reads its stack")
+        if sign or size != w or v.fp != fp and v.op != "phi" or v.w != w and v.op != "phi":
+            raise LiftError("stack slot of mixed types")
+        return v
+
+    def slot_write(self, off, v, size):
+        if size != v.w:
+            raise LiftError("narrow stack store")
+        self.write(self.cur, f"s{off}", v)
+
+    def flags(self, kind, a, b):
+        self.cur.regs["nzcv"] = self.new("flags", [a, b], a.w, kind, a.fp)
+
+    def cond(self, cc):
+        f = self.read(self.cur, "nzcv")
+        if f.op != "flags":
+            raise LiftError("flags from elsewhere")
+        return self.cond_of(cc, f)
+
+    def cond_of(self, cc, f):
+        if f.imm == "ccmp":
+            prev, inner, nzcv = f.snap
+            c = self.cond_of(cc, inner)
+            if self.nzcv_holds(cc, nzcv):
+                return self.new("lor", [self.negate(prev), c], 4)
+            return self.new("land", [prev, c], 4)
+        return self.new("cond", [f.a[0], f.a[1]], 4, (cc, f.imm))
+
+    @staticmethod
+    def nzcv_holds(cc, v):
+        n, z, c, o = v >> 3 & 1, v >> 2 & 1, v >> 1 & 1, v & 1
+        t = {"eq": z, "hs": c, "mi": n, "vs": o, "hi": c and not z, "ge": n == o, "gt": not z and n == o}
+        return bool(t[cc]) if cc in t else not t[COND_INV[cc]]
+
+    def negate(self, c):
+        if c.op == "cond":
+            cc, k = c.imm
+            if k == "fcmp" and cc not in ("eq", "ne"):
+                return self.new("lnot", [c], 4)
+            return self.new("cond", c.a, 4, (COND_INV[cc], k))
+        if c.op == "bit":
+            return self.new("bit", c.a, 4, (c.imm[0], not c.imm[1]))
+        if c.op == "land":
+            return self.new("lor", [self.negate(x) for x in c.a], 4)
+        if c.op == "lor":
+            return self.new("land", [self.negate(x) for x in c.a], 4)
+        if c.op == "lnot":
+            return c.a[0]
+        return self.new("lnot", [c], 4)
+
+    def branch(self, b, c):
+        b.term = ("cond", c)
+        return True
+
+    def call_args(self, target):
+        """The values in the argument registers now (lazily typed: emit picks)."""
+        snap = {}
+        sig = self.env.signature(target) if target is not None else None
+        if sig is not None:
+            args = []
+            for r in sig:
+                v = self.get(r)
+                args.append(v)
+            return args, None
+        return [], snap
+
+    def do_call(self, target, ptr=None, tail=False, br=None, br_reg=None):
+        args, snap = self.call_args(target)
+        x8 = self.cur.regs.get("x8")
+        x8 = self.resolve(x8) if x8 is not None else None
+        c = self.new("call", args, 8, target)
+        if x8 is not None and x8.op in ("local", "sret") and (
+                self.env.takes_x8(target) if target is not None else br_reg not in (8, None)):
+            c.sret = x8
+        if target is None:
+            # all that may be arguments: which are is known once the phis are (shape.py, Shaper.vcalls)
+            c.snap = ("v", ptr, br, br_reg)
+            c.a = [ptr, self.get("x0")] + [self.read(self.cur, f"x{i}") for i in range(1, 8)] \
+                + [self.read(self.cur, f"d{i}") for i in range(8)]
+        self.effect(c)
+        regs = self.cur.regs
+        for i in range(1, 19):
+            regs[f"x{i}"] = Val("undef", w=8, imm=f"x{i}", blk=self.cur)
+        for i in list(range(8)) + list(range(16, 32)):
+            regs[f"d{i}"] = Val("undef", w=8, imm=f"d{i}", blk=self.cur)
+        regs["x0"] = self.new("callres", [c], 8, "x0")
+        regs["d0"] = self.new("callres", [c], 8, "d0", fp=True)
+        regs["nzcv"] = Val("undef")
+        return c
+
+    def step(self, b, pc, mn, ops):
+        get, put, const = self.get, self.put, self.const
+        W = self.width(ops[0]) if ops else 8
+        if mn in ("nop",):
+            return False
+        if mn in ("mov", "movz") and len(ops) == 2 or mn == "orr" and False:
+            d, s = ops
+            if d == "sp":
+                self.sp = self.sp_after(b, pc)
+                return False
+            if s.startswith("#"):
+                put(d, const(_imm(s), W))
+            elif d[0] in "wx" and s[0] in "wxs" and s != "sp" and s[0] != "s" or s == "sp":
+                v = get(s)
+                if d[0] == "w" and v.w == 4 and v.op == "trunc" and v.a[0].op == "zext":
+                    v = v.a[0].a[0]
+                put(d, v)
+            else:
+                raise LiftError("mov " + ",".join(ops))
+        elif mn == "movz":
+            put(ops[0], const(_imm(ops[1]) << _imm(ops[2].split()[1]), W))
+        elif mn == "movn":
+            sh = _imm(ops[2].split()[1]) if len(ops) > 2 else 0
+            put(ops[0], const(~(_imm(ops[1]) << sh), W))
+        elif mn == "movk":
+            v = get(ops[0])
+            if v.op != "const":
+                raise LiftError("movk")
+            sh = _imm(ops[2].split()[1]) if len(ops) > 2 else 0
+            put(ops[0], const(v.imm & ~(0xFFFF << sh) | _imm(ops[1]) << sh, W))
+        elif mn in ("adrp", "adr"):
+            put(ops[0], self.new("addr", imm=_imm(ops[1])))
+        elif mn in ("add", "sub", "adds", "subs"):
+            if ops[0] == "sp":
+                self.sp = self.sp_after(b, pc)
+                return False
+            a = get(ops[1])
+            if ops[2].startswith("#"):
+                v2 = const(_imm(ops[2]) << (_imm(ops[3].split()[1]) if len(ops) > 3 else 0), W)
+            else:
+                v2 = self.shifted([ops[0]] + ops[2:], 1)
+                if v2.w != W:
+                    raise LiftError("extend width")
+            if mn.endswith("s"):
+                if mn == "adds":
+                    raise LiftError("adds")
+                self.flags("sub", a, v2)
+            if a.op == "const" and a.imm == 0 and mn.startswith("sub"):
+                put(ops[0], self.new("neg", [v2], W))
+            else:
+                if a.op == "const" and mn.startswith("add") and v2.op != "const":
+                    a, v2 = v2, a
+                put(ops[0], self.binop(mn[:3], a, v2))
+        elif mn in ("cmp", "cmn"):
+            a = get(ops[0])
+            if ops[1].startswith("#"):
+                v2 = const(_imm(ops[1]) << (_imm(ops[2].split()[1]) if len(ops) > 2 else 0), W)
+            else:
+                v2 = self.shifted([ops[0]] + ops[1:], 1)
+            if mn == "cmn":
+                if v2.op != "const":
+                    raise LiftError("cmn")
+                v2 = const(-v2.imm, W)
+            self.flags("sub", a, v2)
+        elif mn in ("tst", "ands"):
+            i = 0 if mn == "tst" else 1
+            a = get(ops[i])
+            v2 = const(_imm(ops[i + 1]), W) if ops[i + 1].startswith("#") else self.shifted([ops[0]] + ops[i + 1:], 1)
+            self.flags("and", a, v2)
+            if mn == "ands":
+                put(ops[0], self.binop("and", a, v2))
+        elif mn in ("and", "orr", "eor", "bic", "orn", "eon", "mul", "udiv", "sdiv", "lsl", "lsr", "asr", "ror"):
+            if ops[0] == "sp":
+                raise LiftError("sp aligned")
+            a = get(ops[1])
+            v2 = const(_imm(ops[2]), W) if ops[2].startswith("#") else self.shifted([ops[0]] + ops[2:], 1)
+            if mn in ("bic", "orn", "eon"):
+                v2 = self.new("not", [v2], W) if v2.op != "const" else const(~v2.imm, W)
+            op = {"and": "and", "bic": "and", "orr": "or", "orn": "or", "eor": "xor", "eon": "xor", "lsl": "shl",
+                  "lsr": "lshr", "asr": "ashr"}.get(mn, mn)
+            put(ops[0], self.binop(op, a, v2))
+        elif mn == "mvn":
+            v2 = self.shifted(ops, 1)
+            put(ops[0], self.new("not", [v2], W))
+        elif mn == "neg":
+            put(ops[0], self.new("neg", [self.shifted(ops, 1)], W))
+        elif mn == "negs" or mn == "sbfx" and False:
+            raise LiftError(mn)
+        elif mn in ("madd", "msub"):
+            m = self.binop("mul", get(ops[1]), get(ops[2]))
+            c = get(ops[3])
+            put(ops[0], self.binop("add", c, m) if mn == "madd" else self.binop("sub", c, m))
+        elif mn == "mneg":
+            put(ops[0], self.new("neg", [self.binop("mul", get(ops[1]), get(ops[2]))], W))
+        elif mn in ("umull", "smull", "umaddl", "smaddl", "umsubl", "smsubl"):
+            s = mn[0] == "s"
+
+            def wide(o):
+                v = get(o)
+                return self.new("sext", [v], 8, 32) if s else self.zext(v)
+            m = self.binop("mul", wide(ops[1]), wide(ops[2]))
+            if len(ops) > 3:
+                m = self.binop("add" if "add" in mn else "sub", get(ops[3]), m)
+            put(ops[0], m)
+        elif mn in ("umulh", "smulh"):
+            put(ops[0], self.new(mn, [get(ops[1]), get(ops[2])], 8))
+        elif mn in ("sxtw", "sxth", "sxtb", "uxtb", "uxth", "uxtw"):
+            put(ops[0], self.extend(get(ops[1]), mn, W))
+        elif mn in ("ubfx", "sbfx", "ubfiz", "sbfiz"):
+            v, lsb, n = get(ops[1]), _imm(ops[2]), _imm(ops[3])
+            bits = 8 * W
+            if mn == "ubfx":
+                x = self.binop("lshr", v, const(lsb, W))
+                put(ops[0], x if lsb + n == bits else self.binop("and", x, const((1 << n) - 1, W)))
+            elif mn == "ubfiz":
+                x = self.binop("and", v, const((1 << n) - 1, W))
+                put(ops[0], self.binop("shl", x, const(lsb, W)))
+            elif mn == "sbfiz":
+                if n not in (8, 16, 32):
+                    raise LiftError("sbfiz")
+                x = self.new("sext", [self.trunc(v) if v.w == 8 else v], W, n)
+                put(ops[0], self.binop("shl", x, const(lsb, W)))
+            else:
+                x = self.binop("shl", v, const(bits - lsb - n, W))
+                put(ops[0], self.binop("ashr", x, const(bits - n, W)))
+        elif mn in ("bfi", "bfxil"):
+            d, v, lsb, n = get(ops[0]), get(ops[1]), _imm(ops[2]), _imm(ops[3])
+            mask = (1 << n) - 1
+            full = (1 << (8 * W)) - 1
+            if mn == "bfi":
+                hi = self.binop("and", d, const(full ^ (mask << lsb), W))
+                lo = self.binop("shl", self.binop("and", v, const(mask, W)), const(lsb, W))
+            else:
+                hi = self.binop("and", d, const(full ^ mask, W))
+                lo = self.binop("and", self.binop("lshr", v, const(lsb, W)), const(mask, W))
+            put(ops[0], self.binop("or", hi, lo))
+        elif mn in ("clz", "rev", "rbit", "rev16"):
+            put(ops[0], self.new(mn, [get(ops[1])], W))
+        elif mn in ("csel", "csinc", "csinv", "csneg", "fcsel"):
+            c = self.cond(ops[3])
+            x, y = get(ops[1]), get(ops[2])
+            if mn == "csinc":
+                y = self.binop("add", y, const(1, W))
+            elif mn == "csinv":
+                y = self.new("not", [y], W) if y.op != "const" else const(~y.imm, W)
+            elif mn == "csneg":
+                y = self.new("neg", [y], W)
+            put(ops[0], self.new("select", [c, x, y], W, fp=x.fp))
+        elif mn in ("cset", "csetm"):
+            c = self.cond(ops[1])
+            v = self.new("bool", [c], 4)
+            if mn == "csetm":
+                v = self.new("neg", [v], 4)
+            put(ops[0], self.zext(v) if W == 8 and mn == "cset" else v)
+            if mn == "csetm" and W == 8:
+                raise LiftError("csetm x")
+        elif mn in ("cinc", "cinv", "cneg"):
+            c = self.cond(ops[2])
+            x = get(ops[1])
+            y = self.binop("add", x, const(1, W)) if mn == "cinc" else \
+                self.new("not" if mn == "cinv" else "neg", [x], W)
+            put(ops[0], self.new("select", [c, y, x], W))
+        elif mn in ("ccmp", "ccmn"):
+            prev = self.cond(ops[3])
+            a = get(ops[0])
+            v2 = const(_imm(ops[1]) * (-1 if mn == "ccmn" else 1), W) if ops[1].startswith("#") else get(ops[1])
+            if mn == "ccmn" and v2.op != "const":
+                raise LiftError("ccmn")
+            inner = self.new("flags", [a, v2], a.w, "sub", False)
+            f = self.new("flags", [a, v2], a.w, "ccmp")
+            f.snap = (prev, inner, _imm(ops[2]))
+            self.cur.regs["nzcv"] = f
+        elif mn in ("fcmp", "fcmpe"):
+            a = get(ops[0])
+            v2 = self.new("fconst", (), W, 0.0, fp=True) if ops[1].startswith("#") else get(ops[1])
+            self.flags("fcmp", a, v2)
+        elif mn == "fmov":
+            d, s = ops
+            if s.startswith("#"):
+                put(d, self.new("fconst", (), W, float(s[1:]), fp=True))
+            elif s in ("wzr", "xzr"):
+                put(d, self.new("fconst", (), W, 0.0, fp=True))
+            elif d[0] in "sd" and s[0] in "sd":
+                put(d, get(s))
+            else:
+                put(d, self.new("bits", [get(s)], W, fp=d[0] in "sd"))
+        elif mn == "movi" and ops[0][0] == "d" and _imm(ops[1]) == 0:
+            put(ops[0], self.new("fconst", (), 8, 0.0, fp=True))
+        elif mn in ("fadd", "fsub", "fmul", "fdiv", "fmax", "fmin", "fmaxnm", "fminnm", "fnmul"):
+            put(ops[0], self.new(mn, [get(ops[1]), get(ops[2])], W, fp=True))
+        elif mn in ("fneg", "fabs", "fsqrt", "fcvt", "frintm", "frintp", "frintz", "frinta"):
+            put(ops[0], self.new(mn, [get(ops[1])], W, fp=True))
+        elif mn in ("scvtf", "ucvtf") and len(ops) == 2 and ops[1][0] in "wx":
+            put(ops[0], self.new(mn, [get(ops[1])], W, fp=True))
+        elif mn in ("fcvtzs", "fcvtzu") and len(ops) == 2 and ops[0][0] in "wx":
+            put(ops[0], self.new(mn, [get(ops[1])], W))
+        elif mn in self.LOADS:
+            size_sign = self.LOADS[mn] or (self.width(ops[0]), 0)
+            base, off, idx = self.address(ops[1], ops[2] if len(ops) > 2 else None)
+            self.load(ops[0], base, off, idx, *size_sign)
+        elif mn in self.STORES:
+            size = self.STORES[mn] or self.width(ops[0])
+            v0 = ops[0]
+            if ops[1].endswith("!") or len(ops) > 2:
+                # the value first: a pre-indexed store's base isn't it
+                pass
+            base, off, idx = self.address(ops[1], ops[2] if len(ops) > 2 else None)
+            self.store(v0, base, off, idx, size)
+        elif mn in ("ldp", "ldnp", "stp", "ldpsw"):
+            size = self.width(ops[0]) if mn != "ldpsw" else 4
+            base, off, idx = self.address(ops[2], ops[3] if len(ops) > 3 else None)
+            if mn == "stp":
+                self.store(ops[0], base, off, None, size)
+                self.store(ops[1], base, off + size, None, size)
+            else:
+                b0 = base
+                self.load(ops[0], b0, off, None, size, mn == "ldpsw")
+                self.load(ops[1], b0, off + size, None, size, mn == "ldpsw")
+        elif mn == "bl":
+            t = _imm(ops[0])
+            self.do_call(t)
+            if self.env.noreturn(t):
+                b.term = ("noreturn",)
+                b.succ = []
+                return True
+        elif mn == "blr":
+            self.do_call(None, get(ops[0]), br_reg=int(ops[0][1:]))
+        elif mn == "b":
+            t = _imm(ops[0])
+            if b.succ:
+                b.term = ("goto",)
+                return True
+            c = self.do_call(t, tail=True)
+            b.term = ("tail", c)
+            return True
+        elif mn == "br":
+            v = get(ops[0])
+            if v.op != "load":
+                raise LiftError("jump table")
+            c = self.do_call(None, v, tail=True, br=int(ops[0][1:]), br_reg=int(ops[0][1:]))
+            b.term = ("tail", c)
+            return True
+        elif mn == "ret":
+            b.term = ("ret", None)
+            b.ret_x0 = self.read(b, "x0")
+            b.ret_x1 = self.read(b, "x1")
+            b.ret_d0 = self.read(b, "d0")
+            return True
+        elif mn == "trap":
+            b.term = ("noreturn",)
+            return True
+        elif mn.startswith("b."):
+            return self.branch(b, self.cond(mn[2:]))
+        elif mn in ("cbz", "cbnz"):
+            v = get(ops[0])
+            return self.branch(b, self.new("cond", [v, const(0, v.w)], 4, ("eq" if mn == "cbz" else "ne", "sub")))
+        elif mn in ("tbz", "tbnz"):
+            v = get(ops[0])
+            return self.branch(b, self.new("bit", [v], 4, (_imm(ops[1]), mn == "tbnz")))
+        else:
+            raise LiftError(mn)
+        return False
+
+    def sp_after(self, b, pc):
+        """sp after the instruction at pc, replaying the block (scan_stack checked it)."""
+        sp, fp = b.sp_in, b.fp_in
+        for p, mn, ops in b.insns:
+            if mn in ("sub", "add") and ops[0] == "sp" and ops[1] == "sp":
+                sp += (_imm(ops[2]) if len(ops) == 3 else _imm(ops[2]) << 12) * (1 if mn == "add" else -1)
+            elif mn in ("sub", "add", "mov") and ops[0] == "sp" and ops[1] == "x29":
+                d = 0 if mn == "mov" else _imm(ops[2])
+                sp = fp + (d if mn == "add" else -d)
+            elif mn == "add" and ops[0] == "x29" and ops[1] == "sp":
+                fp = sp + _imm(ops[2])
+            elif mn == "mov" and ops[0] == "x29" and ops[1] == "sp":
+                fp = sp
+            for o in ops:
+                if o.startswith("[sp"):
+                    parts = o.rstrip("!").strip("[]").split(",")
+                    off = _imm(parts[1]) if len(parts) > 1 and "#" in parts[1] else 0
+                    if o.endswith("!"):
+                        sp += off
+                    elif ops[-1].startswith("#") and mn[:2] in ("st", "ld"):
+                        sp += _imm(ops[-1])
+            if p == pc:
+                return sp
+        raise LiftError("sp")

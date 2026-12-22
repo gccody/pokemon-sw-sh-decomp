@@ -3966,6 +3966,47 @@ What made the rest match:
 - The erase is a `static` template, so that clang inlines it into its single
   caller.
 
+### Whole functions, lifted (`tools/liftgen.py`, 2026-12-22)
+
+The generators above each know one shape. `liftgen.py` takes any function
+apart: `tools/lift/ir.py` makes SSA of the instructions (registers and stack
+slots gone, phis where paths join), `shape.py` structures the graph into
+`if`/`else`, loops and early returns, and `emit.py` gives values types
+(placeholder structs named by how they're reached, `Unk_<addr>_Self_90_10`)
+and prints C++. That text is a guess at how the source was spelled, so
+`search` compiles it alone, with the area's flags, in up to a dozen
+spellings (loads as locals or in place, which arm of an `if` comes first,
+loop forms, returns) and keeps what check.py's own comparison says matches in
+both games. Nothing is written on trust; what the lifter doesn't model
+(vector registers, atomics, jump tables, template callees, ...) it refuses
+with a reason, and `search` counts the reasons.
+
+```sh
+python tools/liftgen.py refine                                   # after a lifter change: extend inferred signatures
+python tools/liftgen.py search --area game --max 4096 --out found.pickle   # every spelling of every U function
+python tools/liftgen.py try 0x7100e6d280 --show --diff           # one function
+python tools/liftgen.py write found.pickle                       # src/unsorted/lifted + names in functions.csv
+python tools/check.py --update --record-data
+```
+
+`write` puts the matches in one file per static-initialiser segment (at most
+60 functions, never a function and its caller, and only functions whose
+declarations agree), compiles each file, and leaves out what no longer
+matches in it. An unnamed function's signature comes from the registers it
+reads and what its callers write (`Env.signatures`, cached in
+`build/cache/lift-signatures*.pickle`: the first run takes about 8 minutes).
+A function that stores a vtable group's address points into its `this`, and
+that no destructor calls, is written as that class's constructor
+(`Unk_<vtable>::Unk_<vtable>(...)`), with a placeholder base for each vptr or
+the base whose constructor it calls.
+
+The first search covered 14,500 of Game Freak's U functions of up to 4 KB:
+2,723 had a matching spelling, and 2,716 of them match in the files `write`
+made (`src/unsorted/lifted`, 460 files; check.py: 69,851 matching).
+
+The files are placeholders all through: when a class becomes known, move its
+functions out by hand and `claims.py` drops the generated copies.
+
 ## What's left of the small functions
 
 After these batches (check.py: 25,626 matching), most of game code's
