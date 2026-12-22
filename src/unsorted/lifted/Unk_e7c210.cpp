@@ -32,8 +32,8 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
 struct Unk_23f4318 : Unk_239a418 {
     virtual void vf6();
     void vf0();
-    Unk_23f4318();
+    Unk_23f4318(void*);
 };
 
 // 0x7100e7c210
-Unk_23f4318::Unk_23f4318() : Unk_239a418() {}
+Unk_23f4318::Unk_23f4318(void*) : Unk_239a418() {}

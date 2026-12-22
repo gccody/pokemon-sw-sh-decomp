@@ -120,7 +120,7 @@ PKMN_OFFSET_ASSERT(Unk_158c210, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_158c210, field_18, 0x18);
 
 struct Unk_158a0f0 {
-    u8 _0[0x8];
+    virtual ~Unk_158a0f0();
     u8 m_version;
     u8 _9[0x7];
     u64 field_10;
@@ -160,7 +160,7 @@ PKMN_OFFSET_ASSERT(Unk_158a0f0, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_158a0f0, field_1e8, 0x1e8);
 
 struct Unk_158a2d0 {
-    u8 _0[0x8];
+    virtual ~Unk_158a2d0();
     u8 m_version;
     u8 _9[0x7];
     u64 field_10;

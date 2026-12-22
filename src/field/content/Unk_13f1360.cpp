@@ -103,8 +103,6 @@ s64 Unk_13f1670_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     return object->field_6a8;
 }
 
-// NON_MATCHING: the second argument's slot is at sp+0x8, the original's at
-// sp+0xc (the stack layout only).
 // 0x71013f16f0
 s64 Unk_13f16f0_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     s64 id = args->field_8;
@@ -115,7 +113,7 @@ s64 Unk_13f16f0_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
         return 0;
     Unk_239a418_Ref<Unk_13f6c00_Object> ref(object);
     Unk_d00de0_arg1 arg1 = {static_cast<u32>(value)};
-    Unk_d00de0_arg2 arg2 = {static_cast<u32>(value2)};
+    Unk_d00de0_arg2 arg2 = static_cast<Unk_d00de0_arg2>(value2);
     Unk_d00de0_set(reinterpret_cast<Unk_d00de0*>(object), &arg1, &arg2);
     return 1;
 }

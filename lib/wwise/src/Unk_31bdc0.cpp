@@ -43,9 +43,9 @@ u32 Unk_31bdc0(Unk_31b990_T* self, s32 position) {
         self->field_68 = start - Unk_30b050(self) + offset;
     } else {
         Unk_309250_Arg arg;
+        arg.field_8 = false;
         arg.field_0 = 0;
         arg.field_4 = 4;
-        arg.field_8 = false;
         Unk_309250(reinterpret_cast<Unk_305720_Obj*>(self), &arg, 0);
     }
     Unk_308aa0(self);

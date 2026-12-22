@@ -84,12 +84,12 @@ namespace font {
 // 0x710177baf0
 ResFont::ResFont() {}
 
-// NON_MATCHING: the original's D2 (0x710177bb20) and D0 (0x710177bb40) store
-// ResFont's vtable before calling the base's D2. An empty body with nothing to
-// destroy lets clang skip that store (CanSkipVTablePointerInitialization), so
-// the original's destructor has a body or a member that compiles to nothing.
-// 0x710177bb20
-ResFont::~ResFont() {}
+// 0x710177bb20 (D2), 0x710177bb40 (D0): the body is a statement that compiles
+// to nothing (an assertion of the debug build's?): with an empty one, clang
+// wouldn't store the vtable before it calls the base's.
+ResFont::~ResFont() {
+    static_cast<void>(0);
+}
 
 // 0x710177bb80
 void ResFont::vf3(u64 arg) {

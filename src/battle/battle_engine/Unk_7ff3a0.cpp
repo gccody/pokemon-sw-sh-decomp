@@ -14,7 +14,7 @@ struct Unk_7ff3a0 {
     std::array<std::array<u64, 5>, 2> field_18;
     std::array<std::array<u64, 2>, 2> field_68;
 
-    u64* getField8(u8 side) { return side < 2 ? &field_8[side] : nullptr; }
+    u64* getField8(u8 side) { return side > 1 ? nullptr : &field_8[side]; }
     // The original compares `index` signed but indexes with it unsigned.
     u64* getField18(u8 side, u32 index) {
         if (side >= 1 || static_cast<s32>(index) >= 5)
@@ -48,12 +48,10 @@ u64 Unk_7ff460(void* self, u8 side) {
     return p != nullptr ? *p : 0;
 }
 
-// NON_MATCHING: the original keeps the getter's null select (csel) and branches
-// on the range check; here the select is folded away.
 // 0x71007ff480
 void Unk_7ff480(void* self, u8 side) {
     u64* p = static_cast<Unk_7ff3a0*>(self)->getField8(side);
-    if (p == nullptr)
+    if (side > 1)
         return;
     if (Unk_7ff480_max[side] > *p)
         ++*p;

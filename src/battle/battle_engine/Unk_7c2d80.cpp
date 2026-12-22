@@ -18,8 +18,8 @@ struct Unk_7eef40;
 u16 Unk_7eef40_getField70(const Unk_7eef40* self);
 
 // Declared as src/unsorted/leaf/Unk_7c2d90.cpp names them.
-u32 Unk_7fa500(u32 rule, u32 position);
-u32 Unk_7fa580(u32 rule, u8 arg1, u32 arg2);
+u8 Unk_7fa500(u32 rule, u32 position);
+u32 Unk_7fa580(u32 rule, u8 arg1, u8 client);
 u32 Unk_7fbd00(u32 rule, u8 arg1, u32 arg2, u8 arg3);
 
 u32 Unk_8048c0(u8 value);
@@ -43,15 +43,12 @@ bool Unk_7ca080(const Unk_7c2d80_Main* self) {
 }
 
 // 0x71007ca0a0
-// NON_MATCHING: the original keeps both clients zero-extended (Unk_7fa500 returning a byte) where
-// this compares them with eor/tst
 u8 Unk_7ca0a0(const Unk_7c2d80_Main* self, u8 position, u8 other) {
     if (position == other)
         return 0;
     u32 rule = self->field_150;
-    u8 client = Unk_7fa500(rule, position);
-    u8 otherClient = Unk_7fa500(rule, other);
-    if (client == otherClient)
+    u32 client = Unk_7fa500(rule, position);
+    if (client == Unk_7fa500(rule, other))
         return 2;
     return other < 2 ? 1 : 3;
 }
@@ -83,14 +80,14 @@ Unk_7c2d80_Ref Unk_7ca190(const Unk_7c2d80_Main* self, u8 client) {
 
 // 0x71007cac40
 u32 Unk_7cac40(const Unk_7c2d80_Main* self, u8 position) {
-    u32 client = Unk_7fa500(self->field_150, position);
+    u8 client = Unk_7fa500(self->field_150, position);
     return Unk_7fa580(self->field_150, self->field_88->field_3a5, client);
 }
 
 // 0x71007cacb0
 u32 Unk_7cacb0(const Unk_7c2d80_Main* self, u8 position) {
     u8 other = Unk_7fbd00(self->field_150, self->field_88->field_3a5, position, 0);
-    u32 client = Unk_7fa500(self->field_150, other);
+    u8 client = Unk_7fa500(self->field_150, other);
     return Unk_7fa580(self->field_150, self->field_88->field_3a5, client);
 }
 

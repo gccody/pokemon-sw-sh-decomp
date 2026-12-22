@@ -24,7 +24,7 @@ class Unk_237d8a8 {
 public:
     Unk_237d8a8()
         : field_8(0), field_10(0), field_14(1), field_18(0), field_1c(50000), field_20(),
-          field_30(0), field_38(nullptr) {}
+          field_38(nullptr) {}
     virtual ~Unk_237d8a8();  // 0x71003161e0
     virtual u32 vf2();
 
@@ -55,7 +55,10 @@ PKMN_SIZE_ASSERT(Unk_237d8a8, 0x40);
 // 0x140 bytes.
 class Unk_237bca0 : public Unk_237d540 {
 public:
-    explicit Unk_237bca0(u32 id) : Unk_237d540(id), field_138(false), field_139(1), field_13a(0) {
+    explicit Unk_237bca0(u32 id) : Unk_237d540(id), field_138(false) {
+        field_f8.field_30 = 0;
+        field_139 = 1;
+        field_13a = 0;
         field_13c = 0;
     }
 
@@ -86,7 +89,6 @@ PKMN_OFFSET_ASSERT(Unk_237bca0, field_f8, 0xf8);
 
 struct Unk_3476d0_Obj;
 
-// NON_MATCHING: two of the constructor's stores (0x128 and 0x138) come out in the other order
 // 0x7100307b70
 Unk_3476d0_Obj* Unk_307b70(u32 id) {
     Unk_237bca0* node = new (Unk_237e820) Unk_237bca0(id);

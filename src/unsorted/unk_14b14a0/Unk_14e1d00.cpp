@@ -6,10 +6,14 @@
 // Unk_14e19a0.cpp.
 #include "unsorted/unk_14b14a0/Unk_2444570.h"
 
-// The getter below, as its callers call it: it takes nothing (they leave x0
-// as it is). Its name still spells a parameter (RENAME 0x71014e1f30
-// _Z11Unk_14e1f30Pv -> _Z11Unk_14e1f30v), so until it's renamed, calls of
-// this declaration are to an unknown symbol.
+// The node's kind. The original has the node's inline getter's out-of-line
+// copy: its statics are weak.
+struct Unk_14e1f30_Kind {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
 const Unk_239a418_Type* Unk_14e1f30();
 
 // Whether an object's type is the node's or one derived from it.
@@ -22,14 +26,10 @@ static bool Unk_IsNode(Unk_239a498& object) {
     return false;
 }
 
-// 0x71014e1f30
-// NON_MATCHING: the original is the node's inline getter's out-of-line copy
-// (its statics are weak, loaded through the GOT): the node's vf_type and its
-// thunks (0x71014e1c70, 0x71014e1e40, 0x71014e1e50) call it, in generated
-// files here. Defined out of line, its statics are local (adrp/add).
-const Unk_239a418_Type* Unk_14e1f30(void*) {
-    static Unk_239a418_Type type(Unk_239a418_GetType());
-    return &type;
+// 0x71014e1f30: also what the node's vf_type and its thunks (0x71014e1c70,
+// 0x71014e1e40, 0x71014e1e50) call.
+const Unk_239a418_Type* Unk_14e1f30() {
+    return Unk_14e1f30_Kind::Unk_GetType();
 }
 
 // 0x71014e2020: hides the node (as vf10 shows one, telling it and then each
@@ -37,8 +37,6 @@ const Unk_239a418_Type* Unk_14e1f30(void*) {
 // The child and the sibling are held as references while they're walked:
 // Unk_239a418_Ref2's copy (it tests the pointer it stored), which lets the
 // null sibling's walk become a jump back to the top.
-// NON_MATCHING: only the call to the getter, whose name has a parameter it
-// doesn't take (see the declaration above); with it renamed, this matches.
 void Unk_14e2020(Unk_2444570* node, bool siblings) {
     Unk_239a498& object = *node;
     if (Unk_IsNode(object)) {
@@ -57,7 +55,6 @@ void Unk_14e2020(Unk_2444570* node, bool siblings) {
 }
 
 // 0x71014e21c0: the same walk, a copy of its own.
-// NON_MATCHING: as 0x71014e2020, only the getter's name.
 void Unk_14e21c0(Unk_2444570* node, bool siblings) {
     Unk_239a498& object = *node;
     if (Unk_IsNode(object)) {

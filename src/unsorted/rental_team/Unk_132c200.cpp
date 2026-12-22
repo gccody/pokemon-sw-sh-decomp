@@ -17,7 +17,7 @@ public:
         return &type;
     }
 
-    Unk_23f4318();  // 0x7100e7c210
+    Unk_23f4318(void*);  // 0x7100e7c210
     ~Unk_23f4318() override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 };
@@ -34,7 +34,7 @@ static_assert(sizeof(Unk_132c250_Refs) == 0x20, "Unk_132c250_Refs");
 
 class Unk_24308a8 : public Unk_23f4318 {
 public:
-    Unk_24308a8();
+    Unk_24308a8(void* a1);
     ~Unk_24308a8() override;
     const Unk_239a418_Type* vf_type() override;
 
@@ -66,7 +66,7 @@ void Unk_Copy(Unk_239a418_Ref<T>& to, const Unk_239a418_Ref<T>& from) {
 }  // namespace
 
 // 0x710132c200
-Unk_24308a8::Unk_24308a8() {}
+Unk_24308a8::Unk_24308a8(void* a1) : Unk_23f4318(a1) {}
 
 // 0x710132c3d0, 0x710132c470 (D0), thunks 0x710132c520/0x710132c5c0 (+0x48)
 // and 0x710132c680/0x710132c720 (+0x50)

@@ -16,7 +16,7 @@ public:
         return &type;
     }
 
-    Unk_23f4318();  // 0x7100e7c210
+    Unk_23f4318(void*);  // 0x7100e7c210
     ~Unk_23f4318() override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 };
@@ -33,7 +33,7 @@ public:
         return &type;
     }
 
-    Unk_23f8c20();
+    Unk_23f8c20(void* a1);
     const Unk_239a418_Type* vf_type() override;
 
     u32 field_60;

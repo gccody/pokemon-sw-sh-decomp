@@ -76,17 +76,16 @@ PKMN_OFFSET_ASSERT(Unk_2399140, field_10, 0x10);
 
 namespace {
 
-// The length of a vector, in every lane.
-float32x4_t Length(float32x4_t v) {
-    float32x4_t sq = vmulq_f32(v, v);
-    float32x2_t sum = vadd_f32(vget_high_f32(sq), vget_low_f32(sq));
-    sum = vpadd_f32(sum, sum);
-    return vsqrtq_f32(vcombine_f32(sum, sum));
-}
-
-// The distance between two points.
-f32 Distance(float32x4_t a, float32x4_t b) {
-    return vgetq_lane_f32(Length(vsubq_f32(a, b)), 0);
+// Whether `a` is longer than `b`.
+bool IsLonger(float32x4_t a, float32x4_t b) {
+    float32x4_t sqA = vmulq_f32(a, a);
+    float32x4_t sqB = vmulq_f32(b, b);
+    float32x2_t sumA = vadd_f32(vget_high_f32(sqA), vget_low_f32(sqA));
+    float32x2_t sumB = vadd_f32(vget_high_f32(sqB), vget_low_f32(sqB));
+    sumA = vpadd_f32(sumA, sumA);
+    sumB = vpadd_f32(sumB, sumB);
+    return vgetq_lane_f32(vsqrtq_f32(vcombine_f32(sumA, sumA)), 0) >
+           vgetq_lane_f32(vsqrtq_f32(vcombine_f32(sumB, sumB)), 0);
 }
 
 }  // namespace
@@ -107,15 +106,12 @@ void Unk_2399140::vf2() {
 }
 
 // 0x71005c6880
-// NON_MATCHING: instruction order only. The original computes both distances
-// interleaved after the flag test (with field_10's vector loaded before it);
-// here field_10's distance comes first, then the point's.
 void Unk_2399140::vf3(const Unk_2399140_Vec& origin,
                       const Unk_2399140_Vec& arg2,
                       const Unk_2399140_Vec& point,
                       u64 value) {
-    f32 nearest = Distance(field_10.field_0.field_0, origin.field_0);
-    if (field_8 && !(nearest > Distance(point.field_0, origin.field_0)))
+    float32x4_t toNearest = vsubq_f32(field_10.field_0.field_0, origin.field_0);
+    if (field_8 && !IsLonger(toNearest, vsubq_f32(point.field_0, origin.field_0)))
         return;
     field_10.field_0 = point;
     field_10.field_20 = value;

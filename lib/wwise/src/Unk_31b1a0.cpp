@@ -59,16 +59,25 @@ struct Unk_31b1a0_List : Unk_ListBare<Unk_31b1a0_Item> {
 
     // Removes and destroys the items of `owner` that vf2 accepts.
     void RemoveOwned(void* owner) {
-        IteratorEx it = BeginEx();
-        while (it.item != nullptr) {
-            Unk_31b1a0_Item* item = it.item;
-            if (item->vf2() == 1 && item->field_18 == owner) {
-                it = Erase(it);
-                Unk_Delete(item);
+        if (field_8 == nullptr)
+            return;
+        Unk_31b1a0_Item* prev = nullptr;
+        Unk_31b1a0_Item* item = field_8;
+        do {
+            Unk_31b1a0_Item* kept;
+            Unk_31b1a0_Item* next;
+            if (item->vf2() != 1 || item->field_18 != owner) {
+                next = item->next;
+                kept = item;
             } else {
-                ++it;
+                next = item->next;
+                RemoveItem(item, prev);
+                Unk_Delete(item);
+                kept = prev;
             }
-        }
+            item = next;
+            prev = kept;
+        } while (item != nullptr);
     }
 };
 
@@ -138,15 +147,11 @@ void Unk_31b2c0(Unk_237dba8* self) {
 }
 
 // 0x710031b340
-// NON_MATCHING: register allocation, as in Unk_31b420 (below), whose code it is.
 void Unk_31b340(Unk_237dba8* self, void* owner) {
     self->list.RemoveOwned(owner);
 }
 
 // 0x710031b420
-// NON_MATCHING: register allocation: the pool's address and the previous item
-// have each other's registers, and the item kept loads the next one into a
-// register of its own.
 void Unk_31b420(Unk_237dba8* self, void* owner) {
     self->list.RemoveOwned(owner);
 }

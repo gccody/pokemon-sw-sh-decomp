@@ -62,9 +62,6 @@ void Unk_23a3db8::Unk_6c3460(const Unk_23a3db8_Optional<Unk_165e060>& result) {
 }
 
 // 0x71006c3550
-// NON_MATCHING: ordering. The original loads the other value's flag before its
-// own (and tests its own first); here the loads come the other way round.
-// Testing the other one's first, in the assignment, swaps the branches too.
 void Unk_23a3db8::Unk_6c3550(const Unk_23a3db8_Optional<u32>& value) {
     Unk_23a3db8_Lock lock(field_188);
     field_17c = value;

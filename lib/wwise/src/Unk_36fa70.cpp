@@ -104,26 +104,61 @@ void Unk_39a100(Unk_2382c60* self, const Unk_3babc0_Key& key) {
 // has the code that sets a node's value once for all the levels inlined in a
 // function; here each level keeps its copy.
 
+// What every node starts with, whatever its level: its value.
+template <class Value>
+struct Unk_36fa70_ValueNode {
+    Value* SetValue() {
+        if (!field_10) {
+            Unk_PlacementNew(&field_8) Value();
+            field_10 = 1;
+        }
+        return &field_8;
+    }
+
+    void* vptr;
+    Value field_8;
+    u8 field_10;
+};
+
 // 0x710036b090 (and 0x7100370110, the Set of the second level)
 Unk_36fa70_Value* Unk_36b160_Root::Set(const Unk_36fa70_Key0& below) {
-    if (below.IsAny())
-        return this->SetValue();
-    Unk_23817a8* child = this->field_18.Set(below.field_0);
-    if (child == nullptr)
-        return nullptr;
-    return child->Set(below.field_8);
+    Unk_36fa70_ValueNode<Unk_36fa70_Value>* node;
+    if (!below.IsAny()) {
+        Unk_23817a8* child = this->field_18.Set(below.field_0);
+        if (child == nullptr)
+            return nullptr;
+        if (!below.field_8.IsAny()) {
+            auto* grandchild = child->field_18.Set(below.field_8.field_0);
+            if (grandchild == nullptr)
+                return nullptr;
+            return grandchild->Set(below.field_8.field_8);
+        }
+        node = reinterpret_cast<Unk_36fa70_ValueNode<Unk_36fa70_Value>*>(child);
+    } else {
+        node = reinterpret_cast<Unk_36fa70_ValueNode<Unk_36fa70_Value>*>(this);
+    }
+    return node->SetValue();
 }
 
 // 0x710039c830 (and 0x71003a1ec0)
 u32* Unk_39c830(Unk_2382c60* self, const Unk_3babc0_Key& key) {
-    Unk_2382c60* root = self;
     const Unk_36fa70_Key0& below = reinterpret_cast<const Unk_36fa70_Key0&>(key);
-    if (below.IsAny())
-        return root->SetValue();
-    Unk_2382c60_Item* child = root->field_18.Set(below.field_0);
-    if (child == nullptr)
-        return nullptr;
-    return child->Set(below.field_8);
+    Unk_36fa70_ValueNode<u32>* node;
+    if (!below.IsAny()) {
+        Unk_2382c60_Item* child = self->field_18.Set(below.field_0);
+        if (child == nullptr)
+            return nullptr;
+        if (!below.field_8.IsAny()) {
+            auto* grandchild = child->field_18.Set(below.field_8.field_0);
+            if (grandchild == nullptr)
+                return nullptr;
+            return grandchild->Set(below.field_8.field_8);
+        }
+        node = reinterpret_cast<Unk_36fa70_ValueNode<u32>*>(child);
+    } else {
+        node = reinterpret_cast<Unk_36fa70_ValueNode<u32>*>(self);
+    }
+    return node->SetValue();
 }
 
 // 0x7100371530

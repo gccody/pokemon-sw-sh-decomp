@@ -195,8 +195,6 @@ void Unk_15cf150(u32 index) {
 }
 
 // 0x71015cf190
-// NON_MATCHING: the allocation's arms store the data and end pointers separately in the
-// original, and the reset's offset test is a cmp/csel; here the stores and the test merge.
 void Unk_15cf190(qBuffer* self, size_t capacity, size_t offset) {
     ::new (self) qBuffer;
     qBufferFields& b = Fields(self);
@@ -205,7 +203,20 @@ void Unk_15cf190(qBuffer* self, size_t capacity, size_t offset) {
     b.m_write = nullptr;
     b.m_end = nullptr;
     b.m_offset = offset;
-    b.Allocate(capacity);
+    u64 data;
+    if (capacity == 0) {
+        b.m_data = nullptr;
+        b.m_end = nullptr;
+        data = 0;
+    } else {
+        size_t size = capacity > 10 ? capacity : 10;
+        data = reinterpret_cast<u64>(Unk_15b9340(size));
+        b.m_data = reinterpret_cast<u8*>(data);
+        b.m_end = reinterpret_cast<u8*>(data) + size;
+        offset = b.m_offset;
+    }
+    u64 start = offset == 0 ? data : reinterpret_cast<u64>(reinterpret_cast<u8*>(data) + offset);
+    b.m_read = b.m_write = reinterpret_cast<u8*>(start);
 }
 
 // 0x71015cf230
@@ -224,12 +235,13 @@ void Unk_15cf230(qBuffer* self, const qBuffer& other) {
 }
 
 // 0x71015cf360
-// NON_MATCHING: the reset's store is scheduled after the callee's arguments in the
-// original (and its pointer is in x9).
 qBuffer* Unk_15cf360(qBuffer* self, const qBuffer& other) {
     if (&other != self) {
-        Fields(self).Reset();
-        Unk_15cf600(self, Fields(other).m_read, Fields(other).m_write);
+        u8* start = reinterpret_cast<u8*>(Fields(self).GetStart());
+        u8* const& begin = Fields(other).m_read;
+        u8* const& end = Fields(other).m_write;
+        Fields(self).m_read = Fields(self).m_write = start;
+        Unk_15cf600(self, begin, end);
     }
     return self;
 }

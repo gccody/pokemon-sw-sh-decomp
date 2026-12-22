@@ -29,7 +29,7 @@ struct Unk_31b990_Ctx {
     u8 _10[8];
     u8 field_18[0x18];
     u64 field_30;
-    u8 field_38;
+    bool field_38;
     u8 _39[0x13];
     f32 field_4c;
 };

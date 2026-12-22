@@ -90,16 +90,14 @@ bool Unk_23b9048::vf271() {
 }
 
 // 0x71008a9460
-// NON_MATCHING: the original passes vf228's whole result on, so
-// Unk_7cad30_call takes a u8, where its name
-// (_Z15Unk_7cad30_callPK10Unk_7cad30j) says u32; the code is the original's.
 bool Unk_23b9048::vf272(s32 value) {
-    if (field_58 == nullptr)
-        return value < 2;
-    u8 position = vf228(value);
-    if (position == 5)
-        return false;
-    return Unk_7cad30_call(static_cast<const Unk_7cad30*>(field_58), position);
+    if (field_58 != nullptr) {
+        u32 position = vf228(value);
+        if (static_cast<u8>(position) == 5)
+            return false;
+        return Unk_7cad30_call(static_cast<const Unk_7cad30*>(field_58), position);
+    }
+    return value < 2;
 }
 
 // 0x71008a94d0

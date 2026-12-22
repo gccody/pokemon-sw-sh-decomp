@@ -43,9 +43,10 @@ void Unk_16307d0(nn::nex::ByteStream* s, void* v) {
     ReadLength(s, length);
 }
 
+// The constructor (0x710162fa40): inlined in the clone.
+inline Unk_162fa40::Unk_162fa40() : m_baseVersion(0) {}
+
 // 0x7101630860: a copy (the base's assignment, 0x7101630750, copies nothing).
-// NON_MATCHING: the original inlines the constructor (0x710162fa40, defined in this TU
-// originally); lib/nex/Unk_164e150.h declares it out of line, and it isn't in this file.
 Unk_162fa40* Unk_1630860(const Unk_162fa40* self) {
     return new Unk_162fa40;
 }

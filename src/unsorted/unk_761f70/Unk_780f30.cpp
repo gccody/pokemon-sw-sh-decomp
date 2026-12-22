@@ -86,16 +86,24 @@ s32 Unk_781040(u32 index) {
 }
 
 // 0x71007810b0
-// NON_MATCHING: Unk_781dc0's u8 return (Unk_7814e0.h) is masked before the
-// test, which also moves the blocks around; the original tests 32 bits
-// (cbz w0), so its callee returns a 32-bit type.
-u8 Unk_7810b0(u32 index, u32 kind, u32* out) {
-    if (kind > 2)
-        return 0;
-    Unk_277a178.field_0->Unk_7816f0(index);
-    u8 result = Unk_277a178.field_0->Unk_781dc0(kind);
-    if (result != 0)
-        *out = Unk_277a178.field_0->Unk_781ee0(kind);
+u32 Unk_7810b0(u32 index, u32 kind, u32* out) {
+    u32 result;
+    u32 value;
+    if (kind > 2) {
+        result = 0;
+        value = 0;
+    } else {
+        Unk_277a178.field_0->Unk_7816f0(index);
+        u32 found = Unk_277a178.field_0->Unk_781dc0(kind);
+        if (found != 0) {
+            result = found;
+            value = Unk_277a178.field_0->Unk_781ee0(kind);
+        } else {
+            result = found;
+            value = found;
+        }
+    }
+    *out = value;
     return result;
 }
 

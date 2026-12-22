@@ -19,7 +19,7 @@ bool Unk_7ee6c0_getField298(const Unk_7ee6c0* self);
 bool Unk_7ef4c0(const Unk_7ee6b0* poke, u32 condition);
 bool Unk_7f0aa0(const Unk_7ee6b0* poke, u32 flag);
 s32 Unk_7f7ae0_call(u16 self, u32 value);
-bool Unk_7f7ff0(u32 percent);
+u32 Unk_7f7ff0(u32 percent);
 bool Unk_82cd00(void* self, u8 pokeId);
 bool Unk_859570(void* self, u8 pokeId, u32 arg2, u32 arg3);
 

@@ -311,13 +311,42 @@ static inline s32 Unk_7ee6b0_GetStage(const Unk_7ee6b0* self, u32 stat) {
     return 0;
 }
 
+// A stage read through a reference (the loads of the function below don't
+// know their fields' alignment, so clang merges them into one).
+static inline s8 Unk_7ee6b0_Read(const s8& stage) {
+    return stage;
+}
+
 // 0x71007f0c00
-// NON_MATCHING: the stage is sign-extended with sxtb in the original
 bool Unk_7f0c00(const Unk_7ee6b0* self, u32 stat, s32 direction) {
-    s8 stage = Unk_7ee6b0_GetStage(self, stat);
-    if (direction > 0)
-        return stage < 12;
-    return stage > 0;
+    s8 stage;
+    switch (stat) {
+        case 1:
+            stage = Unk_7ee6b0_Read(self->field_2b4);
+            break;
+        default:
+            stage = 0;
+            break;
+        case 2:
+            stage = Unk_7ee6b0_Read(self->field_2b5);
+            break;
+        case 3:
+            stage = Unk_7ee6b0_Read(self->field_2b6);
+            break;
+        case 4:
+            stage = Unk_7ee6b0_Read(self->field_2b7);
+            break;
+        case 5:
+            stage = Unk_7ee6b0_Read(self->field_2b8);
+            break;
+        case 6:
+            stage = Unk_7ee6b0_Read(self->field_2b9);
+            break;
+        case 7:
+            stage = Unk_7ee6b0_Read(self->field_2ba);
+            break;
+    }
+    return direction > 0 ? stage < 12 : stage > 0;
 }
 
 // 0x71007f0c80
@@ -580,18 +609,27 @@ u8 Unk_7ef360(const Unk_7ee6b0* self) {
 }
 
 // 0x71007ef380
-// NON_MATCHING: register allocation and loop setup differ
 void Unk_7ef380(Unk_7ee6b0* self, u8 pokeId) {
-    u32 i;
     u8 count = self->field_60.field_1c5;
-    for (i = 0; i < count; i++) {
-        if (self->field_60.field_1c6[i] == pokeId)
+    u64 index;
+    u32 newCount;
+    if (count != 0) {
+        u32 i = 0;
+        do {
+            if (self->field_60.field_1c6[i] == pokeId)
+                return;
+            i++;
+            index = i;
+        } while (i < count);
+        if (i >= 0x1e)
             return;
+        newCount = count + 1;
+    } else {
+        index = 0;
+        newCount = 1;
     }
-    if (i >= 0x1e)
-        return;
-    self->field_60.field_1c6[i] = pokeId;
-    self->field_60.field_1c5 = count + 1;
+    self->field_60.field_1c6[index] = pokeId;
+    self->field_60.field_1c5 = newCount;
 }
 
 // 0x71007ef4c0

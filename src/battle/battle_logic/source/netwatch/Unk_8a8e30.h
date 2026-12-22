@@ -295,7 +295,7 @@ public:
     virtual void vf225();
     virtual u32 vf226();
     virtual void vf227();
-    virtual u8 vf228(u8 client);
+    virtual u32 vf228(u8 client);
     virtual void vf229();
     virtual void vf230();
     virtual void vf231();

@@ -47,6 +47,7 @@ Unk_23f6118* Unk_a7bb80_Views::Unk_a7bb80<Unk_23f6118>(const Unk_5cfaf0_Name& na
 // tools/leafgen.py's placeholders.
 bool Unk_eb6530(void* view);
 void Unk_eb6230(void* view, u32 arg);
+u32 Unk_eb7830(void* bar);  // whether the bar is done (src/unsorted/Unk_eb7390.cpp)
 struct Unk_8e6f20;
 void Unk_8e6f20_call(Unk_8e6f20* self);
 
@@ -94,9 +95,6 @@ void Unk_23bcec0::vf7() {
 }
 
 // 0x71008e9520
-// NON_MATCHING: Unk_eb7830 returns a bool (its own code masks it) and vf8 a
-// u32, so the result is masked (and w0, #1) where the original tail-calls it:
-// the slot is probably a bool.
 u32 Unk_23bcec0::vf8() {
     if (Unk_eb6530(field_78.m_ptr))
         return 0;

@@ -58,13 +58,13 @@ struct Unk_23f4318_50 {
 };
 struct Unk_23f4318 : Unk_23f4318_0, Unk_23f4318_48, Unk_23f4318_50 {
     void vf0();
-    Unk_23f4318();
+    Unk_23f4318(void*);
     u8 _58[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_23f4318, field_8, 0x8);
 struct Unk_23bb988_Base : Unk_23f4318 {
     void vf0();
-    Unk_23bb988_Base();
+    Unk_23bb988_Base(void*);
     u64 field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_23bb988_Base, field_60, 0x60);
@@ -447,12 +447,12 @@ u32 Unk_7847d0_getField88(const Unk_7847d0*);
 u32 Unk_762930_call(const Unk_762930*);
 bool Unk_8ddcc0(u16, u8);
 u32 Unk_762940_call(const Unk_762940*);
-inline Unk_23bb988_Base::Unk_23bb988_Base() : Unk_23f4318() {
+inline Unk_23bb988_Base::Unk_23bb988_Base(void* a1) : Unk_23f4318(a1) {
     field_60 = 0;
 }
 
 // 0x71008d0be0
-Unk_23bb988::Unk_23bb988(u64) : Unk_23bb988_Base() {
+Unk_23bb988::Unk_23bb988(u64 a1) : Unk_23bb988_Base(reinterpret_cast<void*>(a1)) {
     field_68 = false;
     field_70 = nullptr;
     new (reinterpret_cast<Unk_23bc530*>(field_78)) Unk_23bc530(reinterpret_cast<u64>(field_8));

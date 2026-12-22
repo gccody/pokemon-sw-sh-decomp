@@ -5,7 +5,7 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_14e1f30(void* self);
+void Unk_14e1f30();
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_14e65e0(void*, u32, u32, bool);
@@ -47,7 +47,7 @@ PKMN_OFFSET_ASSERT(Unk_2444570, field_85, 0x85);
 
 // 0x71014e1c70
 void Unk_2444570::vf6() {
-    Unk_14e1f30(this);
+    Unk_14e1f30();
 }
 
 // 0x71014e1ce0
@@ -95,7 +95,7 @@ public:
 
 // 0x71014e1e40
 void Unk_2444658::vf5() {
-    Unk_14e1f30(this);
+    Unk_14e1f30();
 }
 
 class Unk_2444698 {
@@ -107,7 +107,7 @@ public:
 
 // 0x71014e1e50
 void Unk_2444698::vf0() {
-    Unk_14e1f30(this);
+    Unk_14e1f30();
 }
 
 class Unk_24446c0 {

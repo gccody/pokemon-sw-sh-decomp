@@ -465,7 +465,7 @@ struct Unk_7cac90 {
 PKMN_OFFSET_ASSERT(Unk_7cac90, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_7cac90, field_150, 0x150);
 
-void Unk_7fa580(u32, u8, u32);
+void Unk_7fa580(u32, u8, u8);
 
 // 0x71007cac90
 void Unk_7cac90_call(const Unk_7cac90* self, u32 value) {

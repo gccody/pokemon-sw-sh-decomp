@@ -94,6 +94,7 @@ static_assert(sizeof(Unk_5cfaf0_Name) == 0x20, "Unk_5cfaf0_Name");
 // A name in static data, 0x18 bytes: a literal's hash, characters and count.
 // constexpr: one made from a literal is a constant.
 struct Unk_5cfad0_Literal {
+    Unk_5cfad0_Literal() {}
     template <size_t N>
     constexpr Unk_5cfad0_Literal(const char (&str)[N])
         : field_0(Unk_5cfaf0_Name::Hash(str)), field_8(str), field_10(N - 1) {}
