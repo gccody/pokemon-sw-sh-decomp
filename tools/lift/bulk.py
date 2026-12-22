@@ -1,0 +1,155 @@
+"""16-byte moves: structs copied or cleared whole, and runs of constants.
+
+ir.py keeps a q register's load as a load of 16 bytes and `movi v0.2d, #0` as
+a constant of 16. Nothing in the source reads such a value, so bulk() turns
+them and the stores that go with them into
+
+    copy16(dst, src; size)   `*dst = *src` of a struct
+    clear(dst; size)         memset(dst, 0, size)
+
+or, for other constants, into the stores of the four words they consist of.
+"""
+from __future__ import annotations
+
+import math
+import struct
+
+from .ir import LiftError, Val
+
+
+def plausible(w: int) -> bool:
+    """Whether a word looks like a float the source could contain."""
+    if w == 0:
+        return True
+    x = struct.unpack("<f", struct.pack("<I", w))[0]
+    return math.isfinite(x) and 1e-6 < abs(x) < 1e9
+
+
+def at(base, off, b):
+    """The address base + off."""
+    if not off:
+        return base
+    return Val("add", [base, Val("const", (), 8, off & (1 << 64) - 1)], 8, blk=b)
+
+
+def after(run, pairs, key):
+    """The run grown by the pairs next to it: contiguous, every load before every store."""
+    grown = True
+    while grown:
+        grown = False
+        lo, hi = min(key(p)[0] for p in run), max(sum(key(p)) for p in run)
+        for p in pairs:
+            if p in run:
+                continue
+            off, size = key(p)
+            if off != hi and off + size != lo and not lo < off < hi:
+                continue
+            both = [*run, p]
+            if max(ld.n for ld, _ in both) < min(st.n for _, st in both):
+                run.append(p)
+                grown = True
+                break
+    return run
+
+
+def bulk(f, real, tails=True):
+    """Rewrites the 16-byte values of f. `tails`: with the smaller moves next to them."""
+    users: dict[int, list] = {}
+    wide = False
+    for v in f.vals():
+        for x in v.a:
+            if x is not None:
+                users.setdefault(real(x).n, []).append(v)
+        wide |= v.w == 16
+    if not wide:
+        return
+    left_over(f, real)
+    for b in f.blocks:
+        for s in list(b.ops):
+            if s not in b.ops or s.op != "store" or real(s.a[1]).w != 16:
+                continue
+            v = real(s.a[1])
+            if len(s.a) != 2:
+                raise LiftError("indexed vector store")
+            dst = real(s.a[0])
+            if v.op == "load":
+                if len(users[v.n]) != 1 or v.blk is not b or len(v.a) != 1:
+                    raise LiftError("vector load")
+                src = real(v.a[0])
+                pairs = []
+                for t in b.ops:
+                    if t.op != "store" or len(t.a) != 2 or real(t.a[0]) is not dst:
+                        continue
+                    x = real(t.a[1])
+                    if x.op == "trunc" and len(users[x.n]) == 1:
+                        x = real(x.a[0])
+                    if x.op == "zext" and len(users[x.n]) == 1:
+                        x = real(x.a[0])
+                    if x.op == "load" and len(x.a) == 1 and real(x.a[0]) is src and x.blk is b and not x.imm[2] \
+                            and len(users[x.n]) == 1 and x.imm[1] == t.imm[1] \
+                            and t.imm[0] - x.imm[0] == s.imm[0] - v.imm[0] and (tails or x.w == 16):
+                        pairs.append((x, t))
+                run = after([(v, s)], pairs, lambda p: p[1].imm[:2])
+                lo, hi = min(t.imm[0] for _, t in run), max(t.imm[0] + t.imm[1] for _, t in run)
+                new = Val("copy16", [at(dst, lo, b), at(src, lo - s.imm[0] + v.imm[0], b)], hi - lo, hi - lo, blk=b)
+                gone = {x for p in run for x in p}
+            elif v.op == "const16":
+                if v.imm != bytes(16):
+                    words(b, s, v)
+                    continue
+                stores = [(t, t) for t in b.ops if t.op == "store" and len(t.a) == 2 and real(t.a[0]) is dst and (
+                    real(t.a[1]).op == "const16" and real(t.a[1]).imm == bytes(16) or tails
+                    and real(t.a[1]).op in ("const", "fconst") and not real(t.a[1]).imm)]
+                run = [(s, s)]
+                grown = True
+                while grown:
+                    grown = False
+                    hi = max(t.imm[0] + t.imm[1] for t, _ in run)
+                    lo = min(t.imm[0] for t, _ in run)
+                    for p in stores:
+                        o, z = p[0].imm[:2]
+                        if p not in run and (o <= hi < o + z or z == 16 and o < lo <= o + z):
+                            run.append(p)
+                            grown = True
+                            break
+                lo, hi = min(t.imm[0] for t, _ in run), max(t.imm[0] + t.imm[1] for t, _ in run)
+                new = Val("clear", [at(dst, lo, b)], hi - lo, hi - lo, blk=b)
+                gone = {t for t, _ in run}
+            else:
+                raise LiftError("vector " + v.op)
+            first = min((t for t in gone if t.op == "store"), key=lambda t: t.n)
+            new.n, new.pc = first.n, first.pc
+            i = b.ops.index(first)
+            b.ops[i:i + 1] = [new]
+            b.ops = [t for t in b.ops if t not in gone]
+    if any(v.w == 16 and v.op in ("load", "phi", "store") for b in f.blocks for v in b.ops):
+        raise LiftError("vector load")
+
+
+def left_over(f, real):
+    """A vector register that a return, a join or a call through a pointer still finds holds nothing they read."""
+    def undef(x):
+        return Val("undef", w=8, blk=f.entry) if x is not None and real(x).w == 16 else x
+    for v in list(f.vals()):
+        if v.op == "phi" or v.op == "call" and v.snap:
+            v.a = [undef(x) for x in v.a]
+        elif v.op == "call" and any(x is not None and real(x).w == 16 for x in v.a):
+            raise LiftError("vector argument")
+    for b in f.blocks:
+        if hasattr(b, "ret_d0"):
+            b.ret_d0 = undef(b.ret_d0)
+
+
+def words(b, s, v):
+    """The store s of the constant v as the stores of its words."""
+    ws = struct.unpack("<4I", v.imm)
+    fp = all(plausible(w) for w in ws)
+    i = b.ops.index(s)
+    new = []
+    for k, w in enumerate(ws):
+        c = Val("fconst", (), 4, struct.unpack("<f", struct.pack("<I", w))[0], True) if fp else \
+            Val("const", (), 4, w)
+        t = Val("store", [s.a[0], c], 4, (s.imm[0] + 4 * k, 4, False), fp, b)
+        t.n, t.pc = s.n + k / 8, s.pc
+        new.append(t)
+    b.ops[i:i + 1] = new

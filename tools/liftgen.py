@@ -35,12 +35,14 @@ import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift.emit import Emitter  # noqa: E402
 from lift.env import Env  # noqa: E402
+from lift import search  # noqa: E402, I001
 from lift.ir import Builder, LiftError  # noqa: E402
 
 ENV: Env | None = None
 SYMS = None
 ORIG = ORIG2 = None
 LAST = [None]     # the last Emitter
+GRAPHS = [None, None, None]     # the last function with a `mut`: its key, graph and Shaper
 FLAGS: dict[str, list[str]] = {}
 
 # area -> a source whose compile command the area's code uses
@@ -71,6 +73,8 @@ VARIANTS = [
     {"bytes": False},
     {"undup": False},
     {"neat": False, "orient": False},
+    {"pre": False},
+    {"tails": False},
 ]
 
 
@@ -127,8 +131,16 @@ def lift(addr: int, opts=None):
     code = ENV.img[addr - BASE:addr - BASE + size]
     opts = dict(opts or {})
     while True:
-        f = Builder(code, addr, ENV, opts.get("undup", True)).run()
-        LAST[0] = e = Emitter(f, ENV, opts)
+        # the graph is the same for every `mut`
+        key = (addr, tuple(sorted((k, v) for k, v in opts.items() if k != "mut")))
+        if GRAPHS[0] == key:
+            f, shape = GRAPHS[1:]
+        else:
+            GRAPHS[0] = None
+            f, shape = Builder(code, addr, ENV, opts.get("undup", True), opts.get("tails", True)).run(), None
+        LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
+        if opts.get("mut") and e.shape.ready is None:
+            GRAPHS[:] = key, f, e.shape
         try:
             return e.run()
         except LiftError as x:
@@ -138,6 +150,9 @@ def lift(addr: int, opts=None):
                 opts["unthread"] = True
             elif str(x).startswith("goto") and "dup" not in opts:
                 opts["dup"] = 60        # a longer shared tail: clang merges the copies
+            elif str(x).startswith(("goto", "loop exits")) and not opts.get("goto"):
+                opts["goto"] = True
+                opts["dup"] = 8
             else:
                 raise
 
@@ -169,112 +184,155 @@ def unnamed_row(symbol: str):
         return f if f is not None and not f.name else None
     # a constructor or destructor
     a = ENV.structor_names.get(symbol.replace("C1E", "C2E"))
+    if a is None and not symbol.startswith("_ZTh"):
+        a = ENV.structor_names.get(symbol.replace("D1E", "D2E"))
     return ENV.by_addr[a] if a is not None and not ENV.by_addr[a].name else None
 
 
 def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
-    """(matches, similarity, errors, compiled function)."""
+    """(matches, similarity, errors, compiled function). A destructor matches when all that
+    its definition compiles to does: the D2, the D0 and the thunks."""
     row = ENV.by_addr[addr - BASE]
-    by_name, by_addr, data = SYMS
     cfs = check.read_object(obj, "t.cpp")
-    extra = {}
     for cf in cfs:
-        for r in cf.relocs.values():
+        if (row.name in (cf.name, *cf.aliases)) if row.name else unnamed_row(cf.name) is row:
+            break
+    else:
+        return False, 0.0, ["no function compiled"], None
+    ok, sim, errors = compare_one(cf, row, cfs)
+    if ok and addr - BASE in ENV.destroys and "D2E" in cf.name:
+        _, syms = ENV.families[ENV.destroys[addr - BASE]]
+        by = {n: c for c in cfs for n in (c.name, *c.aliases)}
+        for name, a in syms.items():
+            if name not in by:
+                ok, errors = False, [f"{name} isn't compiled"]
+            elif a != addr - BASE:
+                ok, s, e = compare_one(by[name], ENV.by_addr[a], cfs)
+                if not ok:
+                    errors = [f"{name}: {x}" for x in e]
+            if not ok:
+                return False, 0.99, errors, cf
+    return ok, sim, errors, cf
+
+
+def compare_one(cf, row, cfs) -> tuple[bool, float, list[str]]:
+    by_name, by_addr, data = SYMS
+    extra = {}
+    for c in cfs:
+        for r in c.relocs.values():
             f = None if r.sym in by_name else unnamed_row(r.sym)
             if f is not None:
                 extra[r.sym] = f
-    best = None
-    for cf in cfs:
-        if row.name and row.name not in (cf.name, *cf.aliases):
-            continue
-        if not row.name and unnamed_row(cf.name) is not row:
-            continue
-        cf.code = cf.code.replace(_TRAP_BRK, _TRAP_NX)
-        res = check.compare(cf, row, ORIG, ({**by_name, **extra} if extra else by_name, by_addr, data), lambda n: n)
-        for name, a in res.unknown:
-            m = re.fullmatch(r"(?:_ZTV\d+)?Unk_([0-9a-f]+)", name)
-            if m and int(m.group(1), 16) != a:
-                res.ok = False
-                res.errors.append(f"{name} is at {a + BASE:#x}")
-        if res.ok and row.shield is not None:
-            r2 = check.compare(cf, row, ORIG2, ({**by_name, **extra} if extra else by_name, by_addr, data),
-                               lambda n: n)
-            if not r2.ok:
-                res.ok = False
-                res.errors = ["shield: " + x for x in r2.errors]
-        mine = struct.unpack(f"<{len(cf.code) // 4}I", cf.code)
-        o = ENV.img[addr - BASE:addr - BASE + row.sword_size]
-        theirs = struct.unpack(f"<{len(o) // 4}I", o)
-        sim = 1.0 if res.ok else difflib.SequenceMatcher(None, mine, theirs, autojunk=False).ratio()
-        if best is None or sim > best[1]:
-            best = (res.ok, sim, res.errors, cf)
-    return best or (False, 0.0, ["no function compiled"], None)
+    names = {**by_name, **extra} if extra else by_name
+    cf.code = cf.code.replace(_TRAP_BRK, _TRAP_NX)
+    res = check.compare(cf, row, ORIG, (names, by_addr, data), lambda n: n)
+    for name, a in res.unknown:
+        m = re.fullmatch(r"(?:_ZTV\d+)?Unk_([0-9a-f]+)", name)
+        if m and int(m.group(1), 16) != a:
+            res.ok = False
+            res.errors.append(f"{name} is at {a + BASE:#x}")
+    if res.ok and row.shield is not None:
+        r2 = check.compare(cf, row, ORIG2, (names, by_addr, data), lambda n: n)
+        if not r2.ok:
+            res.ok = False
+            res.errors = ["shield: " + x for x in r2.errors]
+    mine = struct.unpack(f"<{len(cf.code) // 4}I", cf.code)
+    o = ENV.img[row.sword:row.sword + row.sword_size]
+    theirs = struct.unpack(f"<{len(o) // 4}I", o)
+    return res.ok, 1.0 if res.ok else difflib.SequenceMatcher(None, mine, theirs, autojunk=False).ratio(), res.errors
 
 
-def attempt(addr: int, area: str, variants=None):
-    """Every variant of one function: (addr, best result). The variants one by one,
-    then those that improve on what a close one leaves."""
-    best = (False, -1.0, "", None)
-    seen = set()
-    tried = []
+ERRORS = (RecursionError, KeyError, IndexError, ValueError, AttributeError, TypeError, StopIteration)
+
+
+def attempt(addr: int, area: str, variants=None, budget: int = 0):
+    """Every variant of one function: (addr, (matches, similarity, why, text, options)).
+    A batch per compiler run, then what a small change of the best one brings (search.py),
+    up to `budget` spellings."""
+    why, seen, scored = "", set(), []
+    code = ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]]
+    target = search.Target(code)
+    cmd = model_command(area)
+
+    def lifted(opts):
+        """(text, emitter) of one variant."""
+        nonlocal why
+        try:
+            decls, func = lift(addr, opts)
+        except LiftError as e:
+            why = why or "lift: " + str(e)
+        except ERRORS as e:
+            why = why or f"bug: {type(e).__name__} {e}"
+        else:
+            return own_new(text_of(addr, decls, func), area), LAST[0], LAST[0].opts
+
     with tempfile.TemporaryDirectory(prefix="lift") as d:
         tmp = Path(d)
 
-        def one(opts):
-            """One variant's result, None if there's none or it's an earlier one's text."""
-            nonlocal best
-            if opts in tried:
-                return None
-            tried.append(opts)
-            why = ""
-            try:
-                decls, func = lift(addr, opts)
-            except LiftError as e:
-                why = "lift: " + str(e)
-            except (RecursionError, KeyError, IndexError, ValueError, AttributeError, TypeError, StopIteration) as e:
-                why = f"bug: {type(e).__name__} {e}"
-            if why:
-                if best[1] < 0 and not best[2]:
-                    best = (False, -1.0, why, None)
-                return None
-            text = own_new(text_of(addr, decls, func), area)
-            if text in seen:
-                return None
-            seen.add(text)
+        def codes(texts):
+            return [c and c.replace(_TRAP_BRK, _TRAP_NX) for c in search.batch(texts, cmd, area, tmp)]
+
+        def whole(text, opts):
+            """check.py's own comparison of one text."""
             obj, err = compile_text(text, area, tmp)
             if obj is None:
-                if best[1] < 0 and best[1] != -0.5:
-                    first = next((x for x in err.splitlines() if "error:" in x), err[:200])
-                    best = (False, -0.5, "compile: " + first.split("error:")[-1].strip(), text)
                 return None
             ok, sim, errors, _ = compare(obj, addr)
-            if ok:
-                best = (True, 1.0, "", text, opts)
-            elif sim > best[1]:
-                best = (False, sim, "; ".join(errors[:3]), text, opts)
-            return sim
+            return (ok, 1.0 if ok else min(sim, 0.999), "; ".join(errors[:3]), text, opts)
 
-        sims = []
-        for opts in variants or VARIANTS:
-            if len(seen) >= 4 and 0 <= best[1] < 0.45:
+        def run(group):
+            """Scores a group of options; the result, once one is complete."""
+            new = []
+            for opts in group:
+                r = lifted(opts)
+                if r is not None and r[0] not in seen:
+                    seen.add(r[0])
+                    new.append((r[2], *r[:2]))
+            for k in range(0, len(new), search.WIDTH):
+                part = new[k:k + search.WIDTH]
+                for (opts, text, e), cd in zip(part, codes([x[1] for x in part])):
+                    if cd is None:
+                        continue
+                    n = target.score(cd)
+                    if n == 1.0 and (r := whole(text, opts)) is not None:
+                        if r[0]:
+                            return r
+                        n = 0.999
+                    scored.append((n, cd, e, text, opts))
+            return None
+
+        group = variants or VARIANTS
+        for k, part in enumerate((group[:4], group[4:])):
+            r = run(part)
+            if r is not None:
+                return addr, r
+            if not k and not seen:
+                return addr, (False, -1.0, why, None)
+            if scored and max(x[0] for x in scored) < 0.45:
                 break               # not a question of spelling
-            sim = one(opts)
-            if best[0]:
-                return addr, best
-            if sim is not None:
-                sims.append((sim, opts))
+        if not scored:
+            text = next(iter(seen), None)
+            if text is None:
+                return addr, (False, -1.0, why, None)
+            _, err = compile_text(text, area, tmp)
+            first = next((x for x in err.splitlines() if "error:" in x), err[:200])
+            return addr, (False, -0.5, "compile: " + first.split("error:")[-1].strip(), text)
         # what changed something, on top of the best
         for _ in range(2):
-            if variants or best[1] < 0.6 or len(sims) < 2:
+            best = max(scored, key=lambda x: x[0])
+            if variants or best[0] < 0.6 or len(scored) < 2:
                 break
-            before, base = best[1], best[4]
-            for _, opts in sorted(sims, key=lambda x: -x[0]):
-                one({**base, **opts})
-                if best[0]:
-                    return addr, best
-            if best[1] == before:
+            r = run([{**best[4], **x[4]} for x in sorted(scored, key=lambda x: -x[0])[:24]])
+            if r is not None:
+                return addr, r
+            if max(x[0] for x in scored) == best[0]:
                 break
-    return addr, best
+        best = max(scored, key=lambda x: x[0])
+        n, cd, e, text, opts = best
+        if budget and n >= 0.7:
+            n, opts, text = search.climb(lifted, opts, (n, cd, e, addr, text), target, codes, budget)
+        r = whole(text, opts)
+        return addr, r or (False, n, "", text, opts)
 
 
 def _needs(addr):
@@ -410,6 +468,7 @@ def called_addresses(addr: int) -> set[int]:
 
 def cmd_write(args) -> int:
     """Files for the matches of `search` runs, and the names they need in functions.csv."""
+    import claims
     import leafgen as L
     from common import clang_format, write_functions_csv
     areas = AreaMap(read_areas_csv(), "sword")
@@ -418,6 +477,16 @@ def cmd_write(args) -> int:
         for a, r in pickle.loads(p.read_bytes()).items():
             if r[0] and ENV.by_addr[a - BASE].status == "U":
                 found.setdefault(a, r[4])
+    # a class some source claims (tools/claims.py) has its members written there
+    theirs = claims.claimed_classes()
+    for a in list(found):
+        try:
+            sig = ENV.own(a, found[a].get("plain"))
+        except LiftError:
+            continue
+        if sig.kind and sig.cls and claims.is_claimed(sig.cls, theirs):
+            print(f"{a:#x}: {sig.cls} is claimed by another source")
+            del found[a]
     # every function's name first, so that the files that call it agree on it
     given = {}
     by_name = SYMS[0]
@@ -536,9 +605,12 @@ def _check_file(x):
         return "", syms, {a: "" if (r := compare(obj, a))[0] else "; ".join(r[2][:2]) or "?" for a in addrs}
 
 
+BUDGET = [0]        # of `climb`, per function
+
+
 def _job(x):
     try:
-        return attempt(*x)
+        return attempt(x[0], x[1], None, BUDGET[0])
     except Exception as e:  # noqa: BLE001 (one function's failure mustn't end the run)
         return x[0], (False, -1.0, f"crash: {type(e).__name__} {e}", None)
 
@@ -555,6 +627,7 @@ def main(argv=None) -> int:
         p.add_argument("--only", type=Path, help="a file of addresses")
         p.add_argument("--skip", type=Path, action="append", help="a results pickle: not what it has")
         p.add_argument("--sample", type=int)
+        p.add_argument("--climb", type=int, default=0, help="spellings to try by small changes of a near miss")
         p.add_argument("--seed", type=int, default=0)
         p.add_argument("--jobs", type=int, default=os.cpu_count())
         p.add_argument("--out", type=Path)
@@ -613,6 +686,7 @@ def main(argv=None) -> int:
     for _, area in cands:
         model_command(area)
     results = {}
+    BUDGET[0] = args.climb
     with multiprocessing.Pool(args.jobs) as pool:
         for i, (a, r) in enumerate(pool.imap_unordered(_job, cands, chunksize=4)):
             results[a] = r

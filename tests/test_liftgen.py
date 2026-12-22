@@ -9,6 +9,7 @@ import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift.ir import Builder, LiftError
+from lift import search
 from lift.names import parse
 
 BASE = 0x7100000000
@@ -268,3 +269,63 @@ def test_placement_new_is_declared_where_there_is_no_libcxx():
     assert "<new>" not in liftgen.own_new(text, "middleware/pia")
     assert "operator new" in liftgen.own_new(text, "middleware/pia")
     assert liftgen.own_new(text, "game/pokecamp") == text
+
+
+def test_whole_copy_and_clear():
+    # ldr q0, [x1]; ldr x8, [x1, #0x10]; str x8, [x0, #0x10]; str q0, [x0]
+    words = [0x3DC00020, ldr_x(8, 1, 0x10), 0xF9000808, 0x3D800000, RET]
+    text, func = lift(words, ["void*", "void*"])
+    assert "Unk_Block<0x18>" in func and func.count("=") == 1 and "struct Unk_Block" in text
+    # without the smaller move next to it
+    f = Builder(struct.pack("<5I", *words), ADDR, Env(Sig("Unk_1000", ["void*", "void*"])), tails=False).run()
+    assert sorted(v.op for v in f.blocks[0].ops) == ["copy16", "load", "store"]
+    # movi v0.2d, #0; stp q0, q0, [x0, #0x20]
+    _, func = lift([0x6F00E400, 0xAD010000, RET], ["void*"])
+    assert "memset(" in func and ", 0, 0x20)" in func
+
+
+def test_float_minimum_and_multiply_add():
+    # fmadd s0, s0, s1, s2; str s0, [x0]
+    _, func = lift([0x1F010800, 0xBD000000, RET], ["void*", "f32", "f32", "f32"])
+    assert "a1 * a2 + a3" in func
+    # fminnm s0, s0, s1; str s0, [x0]: the second operand where the first is a NaN
+    _, func = lift([0x1E217800, 0xBD000000, RET], ["void*", "f32", "f32"])
+    assert "a1 < a2 ? a1 : a2" in func
+
+
+def test_reload_after_a_join_is_one_load():
+    # y = p->f0; if (y) { g(p); y = p->f0; } return y->f8;
+    words = [0xA9BF7BF3, 0xAA0003F3, ldr_x(8, 0, 0), 0xB4000088, 0xAA1303E0,
+             0x94000000 | (CALLEE - ADDR - 20) // 4, ldr_x(8, 19, 0), ldr_w(0, 8, 8), 0xA8C17BF3, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"])}}
+    after = lift(words, ["void*"], **env)[1].split("}\n")[1]
+    assert "(*self)->field_8" in after
+    before = lift(words, ["void*"], {"pre": False}, **env)[1].split("}\n")[1]
+    assert "(*self)" not in before
+
+
+def test_goto_only_when_asked():
+    # two paths that share the ends of each other's branches
+    words = [0x34000060, 0xB9000040, 0x35000061, 0xB9000440, 0x34000041, 0xB9000840, RET]
+    env = Env(Sig("Unk_1000", ["u32", "u32", "void*"]))
+
+    def func(**opts):
+        f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+        return Emitter(f, env, {"dup": 0, **opts}).run()[1]
+    with pytest.raises(LiftError, match="goto"):
+        func()
+    assert "goto " in func(goto=True)
+
+
+def test_score_masks_what_the_linker_fills_in():
+    a = struct.pack("<4I", 0x90000008, 0xF9400108, 0x94000010, RET)
+    b = struct.pack("<4I", 0xB0001238, 0xF9412308, 0x97FFFF00, RET)
+    c = struct.pack("<4I", 0x90000008, 0xF9400109, 0x94000010, RET)
+    assert search.norm(a)[2:] == search.norm(b)[2:]
+    t = search.Target(a)
+    assert t.score(struct.pack("<4I", 0xB0001228, 0xF9412308 & ~0x3E0 | 0x100, 0x97FFFF00, RET)) == 1.0
+    assert t.score(c) < 1.0 and 1 in t.near(c) and 3 not in t.near(a)
+
+
+def test_name_of_a_destructor():
+    assert mangle(Sig("~Unk_5000", [], "Unk_5000", kind="dtor")) == "_ZN8Unk_5000D2Ev"

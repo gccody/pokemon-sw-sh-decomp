@@ -195,6 +195,8 @@ def mangle(s: Sig) -> str:
     codes = "".join(code(p) for p in s.params) or "v"
     if s.kind == "ctor":
         return f"_ZN{len(s.cls)}{s.cls}C2E{codes}"
+    if s.kind == "dtor":
+        return f"_ZN{len(s.cls)}{s.cls}D2Ev"
     return f"_Z{len(s.name)}{s.name}{codes}"
 
 
@@ -244,6 +246,7 @@ class Env:
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
         self.structors()
+        self.destructors()
 
     # ---- classes, by their vtable groups
     def group_shapes(self):
@@ -373,13 +376,87 @@ class Env:
             self.ctors[a] = g
             self.structor_names[m] = a
 
+    def destructors(self):
+        """`destroys`: a D2 that isn't matched yet -> its class's group; `families`: the group ->
+        (table offset -> the destructor pair's first slot, {symbol: address} of what the one definition
+        compiles to: the D2, the D0 and the thunks to both)."""
+        p = CACHE / "lift-referrers.pickle"
+        if p.exists():
+            refs = pickle.loads(p.read_bytes())
+        else:
+            V.find_referrers(self.img, self.functions, self.vtables, self.dyn.slots)
+            refs = {}
+            for v in self.vtables:
+                refs.setdefault(v.group - 16, set()).update(v.referrers)
+            CACHE.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(pickle.dumps(refs))
+        tables, self.pure = {}, {}
+        for v in self.vtables:
+            tables.setdefault(v.group - 16, []).append(v)
+            self.pure[v.group - 16, -v.offset_to_top] = {i for i, f in enumerate(v.slots) if not isinstance(f, int)}
+        name = {f.sword: f for f in self.rows if f.sword is not None}
+        taken = {f.name: f.sword for f in self.rows if f.name}
+
+        def trap(a):
+            return struct.unpack_from("<I", self.img, a)[0] in (0xE7FFDEFE, 0xD4200020)
+
+        self.destroys, self.families, self.pairs = {}, {}, {}
+        for g, vs in tables.items():
+            vs.sort(key=lambda v: -v.offset_to_top)
+            if vs[0].offset_to_top:
+                continue
+            mine = refs.get(g, set())
+            sl = vs[0].slots
+            k = next((k for k in range(len(sl) - 1) if sl[k] in mine and isinstance(sl[k + 1], int) and (
+                sl[k + 1] in mine or trap(sl[k + 1]) or sl[k] in {t for _, t in self.branches(sl[k + 1])})), None)
+            if k is None and g in self.dtors:
+                k = 0
+            if k is None:
+                continue
+            d2, d0 = sl[k:k + 2]
+            c = self.class_name(g)
+            c = f"{len(c)}{c}"
+            pairs, syms = {0: k}, {f"_ZN{c}D2Ev": d2, f"_ZN{c}D0Ev": d0}
+            for v in vs[1:]:
+                off, sl = -v.offset_to_top, v.slots
+                for j in range(len(sl) - 1):
+                    x, y = sl[j:j + 2]
+                    if isinstance(x, int) and isinstance(y, int) and (x in mine or d2 in {t for _, t in self.branches(x)}) and (
+                            y in mine or trap(y) or {d0, d2} & {t for _, t in self.branches(y)}):
+                        pairs[off] = j
+                        syms[f"_ZThn{off}_N{c}D1Ev"] = x
+                        syms[f"_ZThn{off}_N{c}D0Ev"] = y
+                        break
+            self.pairs[g] = pairs
+            # a derived class with nothing of its own to destroy has the same D2
+            if name[d2].status == "O" or d2 not in mine or self.stored(d2)[:1] not in ([], [g]) or d2 in self.destroys:
+                continue
+            if any(taken.get(s, a) != a or name[a].name not in ("", s) for s, a in syms.items()):
+                continue
+            self.destroys[d2] = g
+            self.families[g] = pairs, syms
+            for s, a in syms.items():
+                self.structor_names[s] = a
+
+    def deletes(self, g):
+        """What the D0 of the class g calls when the object is destroyed: "" for nothing (an empty
+        operator delete), None for the global one (or an abstract class), else a function's address."""
+        d2, d0 = (self.families[g][1][f"_ZN{len(c)}{c}D{k}Ev"] for k in (2, 0) for c in [self.class_name(g)])
+        if struct.unpack_from("<I", self.img, d0)[0] in (0xE7FFDEFE, 0xD4200020):
+            return None
+        a, b = [t for _, t in self.branches(d2)], [t for _, t in self.branches(d0)]
+        if b and (b[-1] in self.by_addr and self.by_addr[b[-1]].name == "_ZdlPv" or self.dyn.plt.get(b[-1]) == "_ZdlPv"):
+            return None
+        if not b or b == a or b[-1] == d2:
+            return ""
+        return b[-1] + BASE
+
     # ---- signatures of functions without a name
     def signatures(self):
         """address (relative) -> parameter types, for every unnamed function: what its
         code reads and its callers write (tools/nx/argregs.py), then the
         floating-point registers it reads."""
-        p = CACHE / ("lift-signatures.pickle" if (CACHE / "lift-signatures.pickle").exists()
-                     else "lift-signatures0.pickle")
+        p = CACHE / "lift-signatures2.pickle"
         unnamed = {f.sword for f in self.rows if f.sword is not None and not f.name}
         have = {}
         if p.exists():
@@ -420,9 +497,17 @@ class Env:
     def fp_params(self, a):
         """The s/d registers read before they're written, along the straight code."""
         live, written = {}, set()
-        for _, mn, ops in A.decode(self.img, a, min(self.sizes[a], 0x2000), BASE):
+        insns = A.decode(self.img, a, min(self.sizes[a], 0x2000), BASE)
+        for k, (_, mn, ops) in enumerate(insns):
             if mn in ("bl", "blr"):
                 break
+            if mn == "mov" and (m := re.fullmatch(r"v(\d+)\.16b v([0-7])\.16b", " ".join(ops[:2]))):
+                # kept for later, all of the register: the first use of the copy tells its width
+                if m.group(2) not in written and m.group(2) not in live:
+                    use = next((o[0] for _, _, os in insns[k + 1:] for o in os if re.fullmatch(rf"[sd]{m.group(1)}", o)), "s")
+                    live[m.group(2)] = "f32" if use == "s" else "f64"
+                written.add(m.group(1))
+                continue
             store = mn.startswith("st") or mn.startswith("fcmp")
             for i, o in enumerate(ops):
                 m = re.fullmatch(r"([sd])([0-7])", o)
@@ -510,6 +595,9 @@ class Env:
         if a in self.ctors and a not in self.plain and not plain:
             c = self.class_name(self.ctors[a])
             return Sig(c, list(self.inferred[a][1:]), c, kind="ctor")
+        if a in self.destroys and not plain:
+            c = self.class_name(self.destroys[a])
+            return Sig(f"~{c}", [], c, kind="dtor")
         return Sig(f"Unk_{a:x}", list(self.inferred[a]))
 
     def symbol(self, addr: int, plain=False) -> str:

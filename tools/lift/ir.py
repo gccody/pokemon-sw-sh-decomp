@@ -13,7 +13,11 @@ tables, results in x8. The caller decides what C++ to write from this
 """
 from __future__ import annotations
 
+import re
 import struct
+
+
+VCOPY = re.compile(r"v(\d+)\.16b v(\d+)\.16b")
 
 
 class LiftError(Exception):
@@ -144,8 +148,8 @@ class Builder:
     registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
     call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
 
-    def __init__(self, code: bytes, addr: int, env, undup=True):
-        self.code, self.addr, self.env, self.undup = code, addr, env, undup
+    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True):
+        self.code, self.addr, self.env, self.undup, self.tails = code, addr, env, undup, tails
         self.f = Func(addr, len(code))
         self.const_memo = {}
         self.va = ()
@@ -247,6 +251,8 @@ class Builder:
             self.f.blocks.insert(0, e)
         self.scan_stack()
         self.ssa()
+        from .bulk import bulk
+        bulk(self.f, self.f.real, self.tails)
         return self.f
 
     @staticmethod
@@ -751,9 +757,16 @@ class Builder:
             if c == "x":
                 return self.zext(v) if v.w == 4 else v
             return self.trunc(v) if v.w == 8 else v
+        if c == "q" and n.isdigit():
+            v = self.read(b, "d" + n)
+            if v.w != 16:
+                raise LiftError("vector of " + v.op)
+            return v
         if c in "sd" and n.isdigit():
             v = self.read(b, "d" + n)
             w = 4 if c == "s" else 8
+            if v.w == 16 and v.op == "const16":
+                return self.new("fconst", (), w, struct.unpack_from("<f" if w == 4 else "<d", v.imm)[0], fp=True)
             if v.w != w:
                 if v.op == "arg" or v.op == "phi" or v.op == "callres" or v.op == "undef":
                     return self.new("fview", [v], w, fp=True)
@@ -785,14 +798,14 @@ class Builder:
                 if d:
                     v = self.new("add", [v, self.const(d, 8)], 8)
             self.write(self.cur, "x" + n, v)
-        elif c in "sd" and n.isdigit():
+        elif c in "sdq" and n.isdigit():
             self.write(self.cur, "d" + n, v)
         else:
             raise LiftError("writes " + o)
 
     @staticmethod
     def width(o):
-        return 4 if o[0] in "ws" else 8
+        return 4 if o[0] in "ws" else 16 if o[0] == "q" else 8
 
     def shifted(self, ops, i):
         """Operand i with the shift or extension after it."""
@@ -917,9 +930,14 @@ class Builder:
 
     def load(self, reg, base, off, idx, size, sign):
         fp = reg[0] in "sdq"
-        if reg[0] == "q" or reg[0] in "bh":
+        if reg[0] in "bh":
             raise LiftError("vector load")
         w = self.width(reg)
+        if w == 16:
+            fp = False
+            if base.op == "addr" and idx is None and self.env.is_rodata(base.imm + off):
+                a = base.imm + off - self.env.base
+                return self.put(reg, self.new("const16", (), 16, self.env.img[a:a + 16]))
         if base.op == "sp":
             if self.object_at(base.imm + off) is None:
                 if idx is not None:
@@ -937,8 +955,18 @@ class Builder:
         self.effect(v)
         self.put(reg, v)
 
+    def integer(self, v):
+        """The load v, into a floating-point register, of an integer."""
+        n = Val("load", v.a, v.w, v.imm, False, v.blk)
+        n.n, n.pc = v.n, v.pc
+        ops = v.blk.ops
+        if v in ops:
+            ops[ops.index(v)] = n
+            v.op, v.a = "bits", [n]
+        return n
+
     def store(self, reg, base, off, idx, size):
-        if reg[0] in "qbh":
+        if reg[0] in "bh":
             raise LiftError("vector store")
         v = self.get(reg)
         if base.op == "sp":
@@ -1129,6 +1157,8 @@ class Builder:
                 if d[0] == "w" and v.w == 4 and v.op == "trunc" and v.a[0].op == "zext":
                     v = v.a[0].a[0]
                 put(d, v)
+            elif (m := VCOPY.fullmatch(f"{d} {s}")) is not None:
+                self.write(b, "d" + m[1], self.read(b, "d" + m[2]))
             else:
                 raise LiftError("mov " + ",".join(ops))
         elif mn == "movz":
@@ -1296,16 +1326,49 @@ class Builder:
                 put(d, self.new("fconst", (), W, 0.0, fp=True))
             elif d[0] in "sd" and s[0] in "sd":
                 put(d, get(s))
+            elif d[0] in "sd" and (v := get(s)).op == "const":
+                put(d, self.new("fconst", (), W, struct.unpack("<f" if W == 4 else "<d", v.imm.to_bytes(W, "little"))[0],
+                                fp=True))
             else:
                 put(d, self.new("bits", [get(s)], W, fp=d[0] in "sd"))
         elif mn == "movi" and ops[0][0] == "d" and _imm(ops[1]) == 0:
             put(ops[0], self.new("fconst", (), 8, 0.0, fp=True))
+        elif mn == "movi" and ops[0][-3:] == ".2d" and _imm(ops[1]) == 0:
+            self.write(b, "d" + ops[0][1:-3], self.new("const16", (), 16, bytes(16)))
         elif mn in ("fadd", "fsub", "fmul", "fdiv", "fmax", "fmin", "fmaxnm", "fminnm", "fnmul"):
             put(ops[0], self.new(mn, [get(ops[1]), get(ops[2])], W, fp=True))
         elif mn in ("fneg", "fabs", "fsqrt", "fcvt", "frintm", "frintp", "frintz", "frinta"):
             put(ops[0], self.new(mn, [get(ops[1])], W, fp=True))
         elif mn in ("scvtf", "ucvtf") and len(ops) == 2 and ops[1][0] in "wx":
             put(ops[0], self.new(mn, [get(ops[1])], W, fp=True))
+        elif mn in ("scvtf", "ucvtf") and len(ops) == 2 and ops[1][0] in "sd":
+            v = get(ops[1])
+            if v.op == "load" and v.fp:
+                v = self.integer(v)         # an integer loaded to be converted
+            elif v.op == "bits":
+                v = v.a[0]
+            else:
+                raise LiftError(mn + " of a register")
+            put(ops[0], self.new(mn, [v], W, fp=True))
+        elif mn in ("fmadd", "fmsub", "fnmadd", "fnmsub"):
+            m, c = self.new("fmul", [get(ops[1]), get(ops[2])], W, fp=True), get(ops[3])
+            if mn == "fmadd":
+                v = self.new("fadd", [m, c], W, fp=True)
+            elif mn == "fnmadd":
+                v = self.new("fsub", [self.new("fneg", [m], W, fp=True), c], W, fp=True)
+            else:
+                v = self.new("fsub", [c, m] if mn == "fmsub" else [m, c], W, fp=True)
+            put(ops[0], v)
+        elif mn in ("fccmp", "fccmpe"):
+            prev = self.cond(ops[3])
+            a, v2 = get(ops[0]), get(ops[1])
+            f = self.new("flags", [a, v2], a.w, "ccmp")
+            f.snap = (prev, self.new("flags", [a, v2], a.w, "fcmp", True), _imm(ops[2]))
+            self.cur.regs["nzcv"] = f
+        elif mn in ("fcvtps", "fcvtpu", "fcvtms", "fcvtmu") and ops[0][0] in "wx":
+            x = get(ops[1])
+            x = self.new("frintp" if mn[4] == "p" else "frintm", [x], x.w, fp=True)
+            put(ops[0], self.new("fcvtz" + mn[5], [x], W))
         elif mn in ("fcvtzs", "fcvtzu") and len(ops) == 2 and ops[0][0] in "wx":
             put(ops[0], self.new(mn, [get(ops[1])], W))
         elif mn in self.LOADS:

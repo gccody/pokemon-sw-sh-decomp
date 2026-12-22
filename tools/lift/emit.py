@@ -73,10 +73,10 @@ class S:
 
 
 class Emitter:
-    def __init__(self, f, env, opts=None):
+    def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
-        self.shape = Shaper(f, env, opts)
+        self.shape = shape or Shaper(f, env, opts)
         self.t: dict[int, T] = {}
         self.names = {}
         self.decls = {}      # callee/global declarations, by text key
@@ -156,11 +156,16 @@ class Emitter:
             if v.op == "vinit":
                 g, off = v.imm
                 s = self.struct(v.a[0])
-                if self.ctor is not None and v is self.ctor[1]:
+                if self.ctor is not None and v is self.ctor[1] or self.layers is not None and self.layers[0][0][0] == g \
+                        and v.a[0] is self.f.args.get("x0"):
                     s.vt = tuple(o for o, _ in self.env.groups[g])
                 continue
             if v.op == "load" and v.imm[0] == 0 and v.imm[1] == 8 and self.is_vptr(v):
                 self.struct(v.a[0])
+                continue
+            if v.op in ("copy16", "clear"):
+                for x in v.a:
+                    self.node(x).ptr = True
                 continue
             if v.op == "getter":
                 self.struct(v).named = "Unk_239a418_Type"
@@ -400,7 +405,7 @@ class Emitter:
         return self.shape.is_vslot(v)
 
     def call_types(self, c):
-        if self.ctor is not None and c is self.ctor[0]:
+        if self.ctor is not None and c is self.ctor[0] or c is self.base_call:
             self.node(c.a[0]).ptr = True
             return
         res = self.shape.callres(c)
@@ -802,6 +807,8 @@ class Emitter:
 
     def inline(self, v):
         op, a, w = v.op, v.a, v.w
+        if v.n in self.comm and op in ("add", "mul", "and", "or", "xor", "fadd", "fmul"):
+            a = a[::-1]
         ex, p = self.ex, self.p
         if op == "arg":
             raise LiftError("unnamed argument")
@@ -834,6 +841,8 @@ class Emitter:
             b = self.ex(x, "void*")
             if b[2] != "u8*":
                 b = self.cast(b, "u8*") if b[2].endswith("*") else (f"reinterpret_cast<u8*>({b[0]})", 16, "u8*")
+            if v.n in self.comm:
+                return f"{p(self.num(y, 8), 12)} + {p(b, 13)}", 12, "u8*"
             return f"{p(b, 12)} + {p(self.num(y, 8), 13)}", 12, "u8*"
         if op in ("add", "sub") and w == 8 and a[1].op == "const" and op == "add":
             e = self.address(v)
@@ -936,10 +945,16 @@ class Emitter:
         if op == "fnmul":
             x, y = ex(a[0]), ex(a[1])
             return f"-({p(x, 13)} * {p(y, 14)})", 15, FT[w]
+        if op in ("fmin", "fmax", "fminnm", "fmaxnm") and w in (4, 8):
+            x, y = p(ex(a[0]), 10), p(ex(a[1]), 10)
+            if op.endswith("nm") == (v.n in self.comm):     # what it gives for a NaN: the second operand
+                x, y = y, x
+            return f"{x} {'<' if op[:4] == 'fmin' else '>'} {y} ? {x} : {y}", 3, FT[w]
         if op == "fneg":
             return f"-{p(ex(a[0]), 15)}", 15, FT[w]
-        if op in ("fabs", "fsqrt"):
-            fn = {"fabs": "__builtin_fabs", "fsqrt": "__builtin_sqrt"}[op] + ("f" if w == 4 else "")
+        if op in ("fabs", "fsqrt", "frintp", "frintm", "frintz", "frinta"):
+            fn = "__builtin_" + {"fabs": "fabs", "fsqrt": "sqrt", "frintp": "ceil", "frintm": "floor", "frintz": "trunc",
+                                 "frinta": "round"}[op] + ("f" if w == 4 else "")
             return f"{fn}({ex(a[0])[0]})", 16, FT[w]
         if op == "fcvt":
             return self.cast(ex(a[0]), FT[w])
@@ -1187,6 +1202,16 @@ class Emitter:
             return e
         cc, kind = c.imm
         x, y = a
+        if c.n in self.comm:
+            if y.op != "const" and kind in ("sub", "fcmp", "and") and cc not in ("mi", "pl", "vs", "vc"):
+                x, y = y, x
+                cc = {"lt": "gt", "gt": "lt", "le": "ge", "ge": "le", "hi": "lo", "lo": "hi", "hs": "ls", "ls": "hs"}.get(cc, cc)
+            elif y.op == "const" and kind == "sub" and cc in ("hi", "ls", "gt", "le") and y.imm + 1 < 1 << 8 * y.w - 1:
+                cc = {"hi": "hs", "ls": "lo", "gt": "ge", "le": "lt"}[cc]
+                y = Val("const", (), y.w, y.imm + 1)
+            elif y.op == "const" and kind == "sub" and cc in ("hs", "lo", "ge", "lt") and 0 < y.imm < 1 << 8 * y.w - 1:
+                cc = {"hs": "hi", "lo": "ls", "ge": "gt", "lt": "le"}[cc]
+                y = Val("const", (), y.w, y.imm - 1)
         if kind == "fcmp":
             if cc in FCMP:
                 return f"{p(ex(x), 9)} {FCMP[cc]} {p(ex(y), 10)}", 9 if cc not in ("eq", "ne") else 8, "bool"
@@ -1221,6 +1246,12 @@ class Emitter:
                 return e if cc == "ne" else (f"!{p(e, 15)}", 15, "bool")
             return f"{p(e, 9)} {CMP[cc]} 0", 8, "bool"
         pr = 8 if cc in ("eq", "ne") else 9
+        if cc in ("eq", "ne") and c.n not in self.comm:
+            for b, q in ((x, y), (y, x)):
+                if b.op == "add" and b.a[1].op == "const" and q.op == "load" and len(q.a) == 1 and q.a[0] is b.a[0] \
+                        and q.imm[0] == b.a[1].imm + 0x20:
+                    # std::function's test whether its callable is in its buffer
+                    return f"static_cast<void*>({ex(b)[0]}) {CMP[cc]} {p(ex(q), pr + 1)}", pr, "bool"
         if cc in ("eq", "ne") or cc not in SIGNED:
             ex1, ey = ex(x), ex(y)
             if ex1[2].endswith("*") and ey[2].endswith("*"):
@@ -1402,6 +1433,18 @@ class Emitter:
         self.counts[k] = self.counts.get(k, -1) + 1
         return f"{k}{self.counts[k]}"
 
+    def handed(self, v):
+        """Whether v is only counted with and passed as `void*`: the block an allocator gets back.
+        The source's cast makes it another value than the one a comparison reads."""
+        some = False
+        for u in v.uses:
+            if u.op in ("add", "sub") and u.a[1].op != "const":
+                continue
+            if u.op != "call" or not u.snap or u.a[1] is v or u.a[0] is v:
+                return False
+            some = True
+        return some
+
     def stmts(self, tree, path):
         out = []
         for i, s in enumerate(tree):
@@ -1446,6 +1489,8 @@ class Emitter:
                     e = self.cast(e, ty)
                 elif v.op not in ("load",) and ty in SIZE and SIZE.get(e[2], 0) == SIZE[ty]:
                     ty = e[2]
+                if v.op == "load" and ty.endswith("*") and self.opts.get("voids", True) and self.handed(v):
+                    ty = "void*"
                 nm = self.local(v)
                 self.names[v.n] = (nm, 16, ty)
                 self.where(nm, here, "def")
@@ -1476,6 +1521,14 @@ class Emitter:
                 out.append(("text", self.inline(v)[0] + ";", here))
             elif k == "store":
                 out.append(("text", self.store(s[1]) + ";", here))
+            elif k == "clear":
+                self.cleared = True
+                out.append(("text", f"memset({self.ex(s[1].a[0], 'void*')[0]}, 0, {s[1].imm:#x});", here))
+            elif k == "copy16":
+                self.blocks = True
+                ty = f"Unk_Block<{s[1].imm:#x}>*"
+                x, y = (self.p(self.cast(self.ex(a), ty), 15) for a in s[1].a)
+                out.append(("text", f"*{x} = *{y};", here))
             elif k == "call":
                 out.append(("text", self.call(s[1])[0] + ";", here))
             elif k == "eval":
@@ -1549,6 +1602,9 @@ class Emitter:
                 out.append(("while", c, body, here))
             elif k in ("break", "continue"):
                 out.append(("text", k + ";", here))
+            elif k in ("goto", "label"):
+                nm = self.marks.setdefault(s[1], f"label{len(self.marks)}")
+                out.append(("text", f"goto {nm};" if k == "goto" else f"{nm}:;", here))
             elif k == "trap":
                 last = out[-1] if out else None
                 if last is None or not (last[0] == "text" and self.is_noret(tree[i - 1])):
@@ -1717,15 +1773,22 @@ class Emitter:
         self.starts = {}
         self.result = None
         self.placement = False
+        self.cleared = self.blocks = False
         self.once = set()
+        self.comm = set()           # values whose operands come the other way round (search.py)
+        self.marks = {}             # block -> its label
         self.built = set()
         self.byvalue = set()        # classes passed by value: complete, and not copied as bits
         self.ctor = None            # (the base's constructor call or None, the vinit) of a constructor
         self.after_noreturn = False
-        tree = self.shape.run()
+        tree = self.shape.run(self.opts.get("mut", ()))
         sig = self.env.own(self.f.addr, self.opts.get("plain"))          # name, class, parameter types
+        self.base_call = None
+        self.layers = None          # a destructor's classes: [(group, its statements)] and its base's destructor
         if sig.kind == "ctor":
             tree = self.ctor_form(tree, sig)
+        elif sig.kind == "dtor" and self.f.addr - self.env.base in self.env.destroys:
+            tree = self.dtor_form(tree, sig)
         self.sig = sig
         self.params = sig.regs()
         for r, v in self.f.args.items():
@@ -1735,6 +1798,17 @@ class Emitter:
                          self.low_uses(v) or ("w" if all(u.op == "trunc" for u in v.uses) else "x"), v.w)
                 raise e
         self.infer()
+        at = {i: n for n, i in self.shape.rank.items()}
+        by = {v.n: v for v in self.shape.all}
+        for k, i, *_ in self.opts.get("mut", ()):
+            if k == "comm":
+                self.comm ^= {at[i]}
+            elif k == "sign":
+                t = self.node(by[at[i]])
+                t.signed = not t.signed
+            elif k == "bool":
+                t = self.node(by[at[i]])
+                t.isbool, t.notbool = not t.isbool, t.isbool
         self.assign_names()
         body, self.argtype = [], {}
         ptexts = []
@@ -1804,6 +1878,17 @@ class Emitter:
             self.fret = self.return_type()
         elif ret == "tail":
             self.fret = self.opts.get("tailret") or "void"
+        inner = ""
+        for g, stmts in (self.layers or ((), ()))[0][:0:-1]:
+            # a base's destructor that was inlined
+            x0 = self.f.args["x0"].n
+            mine = self.names[x0]
+            c = self.env.class_name(g)
+            self.names[x0] = (f"static_cast<{sig.cls}*>(this)", 16, sig.cls + "*")
+            ls = self.render(self.stmts(self.shape.strip(stmts), ()), [])
+            inner += f"inline {c}::~{c.rsplit('::')[-1]}() {{\n" + "\n".join(ls) + "\n}\n\n"
+            self.names[x0] = mine
+            self.places, self.once, self.marks = {}, set(), {}
         lines = self.render(self.stmts(tree, ()), body)
         if sig.cls:
             head = f"{self.fret + ' ' if not sig.kind else ''}{sig.cls}::{sig.name}({', '.join(ptexts)})" + (" const" if sig.const else "")
@@ -1847,6 +1932,96 @@ class Emitter:
         self.ctor = (base, vinit)
         # stores the scheduler moved over the vptrs'
         return pre + tree[i + 1:]
+
+    def dtor_form(self, tree, sig):
+        """A destructor's statements without what the classes do: the vptrs, the base's destructor.
+        Those after another class's vptrs are that base's destructor, inlined."""
+        this = self.f.args.get("x0")
+        base = self.base_call = None
+        while tree and tree[-1] == ("ret", None):
+            tree = tree[:-1]
+        if tree and tree[-1][0] in ("tail", "call"):
+            c = tree[-1][1]
+            cal = self.env.callee(c.imm) if not c.snap else None
+            if cal is not None and cal.kind == "dtor" and self.shape.resolve(c.a[0]) is this:
+                base, tree, self.base_call = cal, tree[:-1], c
+        layers, cur = [], []
+        for s in tree:
+            if s[0] == "vinit" and s[1].a[0] is this and not s[1].imm[1]:
+                g = s[1].imm[0]
+                if not layers:
+                    if self.env.class_name(g) != sig.cls or any(x[0] not in ("def", "store") for x in cur):
+                        raise LiftError("destructor without its class")
+                    layers.append((g, cur))
+                else:
+                    cur = []
+                    layers.append((g, cur))
+                continue
+            cur.append(s)
+        if not layers:
+            raise LiftError("destructor without its class")
+        if len({g for g, _ in layers}) < len(layers):
+            raise LiftError("destructor of one class twice")
+        self.layers = layers, base
+        return self.shape.strip(layers[0][1])
+
+    def dtor_classes(self, d):
+        """The classes of a destructor, each with its vtables, on the base whose destructor it calls."""
+        (layers, base), env = self.layers, self.env
+        names = [env.class_name(g) for g, _ in layers]
+        groups = [g for g, _ in layers]
+        if base is not None:
+            names.append(base.cls)
+            m = re.fullmatch(r"Unk_([0-9a-f]+)", base.cls)
+            g = int(m.group(1), 16) if m else None
+            groups.append(g if g in env.groups else None)
+        x = d.structs[names[0]]
+        self.vtables(x, groups[0])
+        items = dict(x.items)
+        for i, (nm, g) in enumerate(zip(names, groups)):
+            y = d.structs.get(nm)
+            if y is None:
+                y = d.structs[nm] = StructDecl()
+            z = d.structs[names[i - 1]] if i else None
+            y.vt = tuple(env.groups[g]) if g is not None else z.vt
+            y.dtor, y.family = True, True
+            y.pairs = env.pairs.get(g) or z.pairs
+            y.pure = {o: env.pure.get((g, o), set()) for o, _ in y.vt}
+            y.known = base is not None and i == len(names) - 1      # its destructor is elsewhere
+            y.items, y.extra = {}, []
+            y.methods = {k: v for k, v in y.methods.items() if not k.startswith("~")}
+            if i:
+                have = [o for o, _ in y.vt]
+                z.base, z.base_slots, z.base_pure = nm, y.vt[0][1], y.pure
+                z.extra = [(o, n) for o, n in z.vt if o not in have]
+                if z.vt[0][1] < y.vt[0][1] or not set(have) <= {o for o, _ in z.vt} or z.extra and z.extra[0][0] < have[-1]:
+                    raise LiftError("bases' vtables differ")
+                if z.extra:
+                    y.size = z.extra[0][0]
+        cs = [d.structs[n] for n in names]
+        # what a base has isn't known: the last of the classes written here gets every member it can
+        last = cs[len(layers) - 1]
+        end = cs[-1].vt[-1][0] + 8
+        for o, v in items.items():
+            for c in cs:
+                if c.extra and o >= c.extra[0][0]:
+                    if o < c.extra[-1][0] + 8:
+                        raise LiftError("member between bases")
+                    c.items[o] = v
+                    break
+            else:
+                (last if o >= end and not last.extra else cs[-1]).items[o] = v
+        if base is not None and not last.extra:
+            cs[-1].size = max(cs[-1].size, min(last.items, default=0) & ~7)
+        what = env.deletes(groups[0])
+        if what is not None:
+            x.methods["operator delete"] = "static void operator delete(void*) {}"
+            if what:
+                cal = env.callee(what)
+                if cal.cls or cal.params != ["void*"]:
+                    raise LiftError("operator delete")
+                d.raw[cal.name] = f"void {cal.name}(void*);"        # before the classes
+                x.methods["operator delete"] = f"static void operator delete(void* p) {{ {cal.name}(p); }}"
 
     def pointer_args(self):
         """The parameters declared u64 that the code dereferences (indices)."""
@@ -1909,6 +2084,12 @@ class Emitter:
             if nm in self.once and not decl[nm][1]:
                 raise LiftError("object built out of its scope")
         lines = []
+        done = set()
+        if self.marks:              # no `goto` may skip an initialisation
+            for nm in decl:
+                if nm not in self.once and nm in self.types:
+                    done.add(nm)
+                    lines.append(f"    {self.decl(self.types[nm], nm)};")
 
         def block(ss, ind, path):
             for s in ss:
@@ -1957,8 +2138,7 @@ class Emitter:
                     lines.append(f"{ind}while ({s[1]}) {{")
                     block(s[2], ind + "    ", here)
                     lines.append(ind + "}")
-        done = set()
-        lines += ["    " + x for x in head]
+        lines[:0] = ["    " + x for x in head]
         block(out, "    ", ())
         return lines
 
@@ -2006,6 +2186,8 @@ class Emitter:
             d.includes.add("<types.h>")
         if self.ctor is not None:
             self.ctor_class(d, sig.cls)
+        if self.layers is not None:
+            self.dtor_classes(d)
         for t, (cal, rt) in self.callees.items():
             nr = "[[noreturn]] " if self.env.noreturn(t) else ""
             if cal.cls:
@@ -2036,6 +2218,10 @@ class Emitter:
                 f = re.search(r"(\w+)\(", d.ext[key][d.ext[key].rindex("{") + 1 if "{" in d.ext[key] else 0:])
                 if f and re.search(rf"\b{f.group(1)}\(", k.text):
                     del d.ext[key]
+        if self.cleared:
+            d.includes.add("<string.h>")
+        if self.blocks:
+            d.raw["Unk_Block"] = "template <u32 N> struct Unk_Block { u32 words[N / 4]; };"
         if self.placement:
             d.includes.add("<new>")
         if d.ext.pop("abort", None):
@@ -2179,6 +2365,9 @@ class StructDecl:
     def __init__(self):
         self.slots, self.virt, self.methods, self.items, self.size, self.big = 0, {}, {}, {}, 0, False
         self.vt, self.dtor, self.base, self.inline, self.base_slots = (), False, None, False, 0
+        # of a class whose destructor is written: the destructors' first slot in each table, the pure slots
+        self.family, self.known, self.pairs, self.pure, self.base_pure = False, False, {}, {}, {}
+        self.extra = []         # the tables of further bases, after `base`
         self.copied = False
         self.needs = set()      # the classes that must be complete before it
 
@@ -2189,11 +2378,14 @@ class StructDecl:
         x.slots, x.big, x.copied = max(self.slots, o.slots), self.big or o.big, self.copied or o.copied
         if self.size and o.size and self.size != o.size:
             return None
-        if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor):
+        if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor or self.family != o.family
+                                 or self.known != o.known):
             return None
         a, b = (self, o) if self.vt else (o, self)
         x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
         x.base_slots = a.base_slots
+        x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
+        x.extra = a.extra
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
             return None
         x.size = self.size or o.size
@@ -2227,9 +2419,17 @@ class StructDecl:
 
     def slot(self, nm, k):
         """The declaration of virtual slot k of the primary vtable."""
-        if self.dtor and k < 2:
-            return f"virtual ~{nm}();" if k == 0 else None
-        return self.virt.get(k, f"virtual void vf{k}();")
+        at = self.pairs.get(0, 0)
+        if self.dtor and at <= k < at + 2:
+            return f"virtual ~{nm}(){' {}' if self.family else ';'}" if k == at else None
+        t = self.virt.get(k, f"virtual void vf{k}();")
+        return t[:-1] + " = 0;" if k in self.pure.get(0, ()) else t
+
+    def slots_of(self, nm, o, n):
+        """The declarations of the n slots of the vtable at o, a secondary one."""
+        at = self.pairs.get(o, -2)
+        return [f"virtual ~{nm}() {{}}" if k == at else f"virtual void vf{o:x}_{k}(){' = 0' if k in self.pure.get(o, ()) else ''};"
+                for k in range(n) if k != at + 1]
 
     def members(self, lines, pos, items, end, last):
         """Members from pos on, with padding, up to end."""
@@ -2249,13 +2449,13 @@ class StructDecl:
     def text(self, nm, bases=None):
         offs = sorted(self.items)
         asserts = [f"PKMN_OFFSET_ASSERT({nm}, field_{o:x}, {o:#x});" for o in offs] if "," not in nm else []
-        if self.vt and (self.base or len(self.vt) > 1):
+        if self.vt and (self.base or len(self.vt) > 1 or self.family):
             return "\n".join(self.derived(nm, offs, bases) + asserts)
         slots = self.vt[0][1] if self.vt else self.slots
         me = components(nm)[-1].split("<")[0]
         lines = [f"{'template <> ' if nm.endswith('>') else ''}struct {nm} {{"]
         lines += ["    " + t for k in range(slots) if (t := self.slot(me, k))]
-        lines += ["    " + m for m in self.methods.values()]
+        lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")]
         if self.inline:
             lines.append(f"    {me}() {{}}")
         if self.copied:
@@ -2273,32 +2473,52 @@ class StructDecl:
     def derived(self, nm, offs, bases):
         lines, parents = [], []
         slots = self.vt[0][1]
-        if not nm.isidentifier():
+        if "<" in nm:
             raise LiftError("vtables of a nested class")
+        flat, me = nm.replace("::", "_"), components(nm)[-1]
         if self.base:
             parents = [self.base]
             pos = (bases or {}).get(self.base) or self.vt[-1][0] + 8
+            for i, (o, n) in enumerate(self.extra):
+                r = f"{flat}_{o:x}"
+                parents.append(r)
+                end = self.extra[i + 1][0] if i + 1 < len(self.extra) else o + 8
+                lines += [f"struct {r} {{", *("    " + t for t in self.slots_of(r, o, n))]
+                if end > o + 8:
+                    lines.append(f"    u8 _{o + 8:x}[{end - o - 8:#x}];")
+                lines.append("};")
+                pos = o + 8
         else:
             for i, (o, n) in enumerate(self.vt):
-                r = f"{nm}_{o:x}"
+                r = f"{flat}_{o:x}"
                 parents.append(r)
                 lines.append(f"struct {r} {{")
                 if not i:
                     lines += ["    " + t for k in range(n) if (t := self.slot(r, k))]
                 else:
-                    lines += [f"    virtual void vf{o:x}_{k}();" for k in range(n)]
+                    lines += ["    " + t for t in self.slots_of(r, o, n)]
                 end = self.vt[i + 1][0] if i + 1 < len(self.vt) else o + 8
                 self.members(lines, o + 8, [x for x in offs if o + 8 <= x < end], end, False) if end > o + 8 else None
                 # members count from the base's start
                 lines.append("};")
             pos = self.vt[-1][0] + 8
         lines.append(f"struct {nm} : {', '.join(parents)} {{")
-        if self.base:
+        if self.family:             # the destructor first: the key function
+            lines.append(f"    ~{me}();")
+            for o, n in self.vt:
+                have, mine = self.base_pure.get(o, set()), self.pure.get(o, set())
+                for k in range(self.base_slots if not o else n) if self.base else ():
+                    if (k in have) != (k in mine):
+                        lines.append(f"    virtual void vf{f'{o:x}_' if o else ''}{k}(){' = 0' if k in mine else ''};")
+            if self.base:
+                lines += [f"    virtual void vf{k}(){' = 0' if k in self.pure.get(0, ()) else ''};" for k in range(self.base_slots, slots)]
+        elif self.base:
             lines += [f"    virtual void vf{k}();" for k in range(self.base_slots, slots)]
-        lines.append(f"    ~{nm}();" if self.dtor else "    void vf0();")
-        lines += ["    " + m for m in self.methods.values()]
+        if not self.family:
+            lines.append(f"    ~{me}();" if self.dtor else "    void vf0();")
+        lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")]
         if self.inline:
-            lines.append(f"    {nm}() {{}}")
+            lines.append(f"    {me}() {{}}")
         self.members(lines, pos, [x for x in offs if x >= pos], max(self.size, pos), True)
         lines.append("};")
         return lines

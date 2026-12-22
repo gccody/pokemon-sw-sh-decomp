@@ -24,8 +24,9 @@ PURE = {"rebase", "const", "add", "sub", "mul", "udiv", "sdiv", "and", "or", "xo
 CHEAP = {"local", "const", "arg", "phi", "addr", "got", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
-EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make")
+EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "copy16", "clear")
 CALLS = ("call", "made")
+TWICE = ("fmin", "fmax", "fminnm", "fmaxnm")       # written with their operands twice
 
 
 def is_effect(v) -> bool:
@@ -37,8 +38,10 @@ class Shaper(Temporaries):
         self.f, self.env = f, env
         self.o = {"inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
-                  "place": False, "unthread": False, "dup": 8, **(opts or {})}
+                  "place": False, "unthread": False, "dup": 8, "goto": False,
+                  "pre": True, "empties": True, "mut": (), **(opts or {})}
         self.flips = 0
+        self.ready = None           # the state before decide(), for the next `mut`
         self.memory = False         # the result is returned in memory (x8)
         self.returned = None        # and each return has its value (temps.py)
         self.result_class = None
@@ -88,6 +91,8 @@ class Shaper(Temporaries):
         for v in list(self.f.vals()):
             if v is base:
                 continue
+            if v.op in ("copy16", "clear"):
+                raise LiftError("bulk move in a thunk")
             if v.op in ("load", "store", "vinit", "atomic") and v.a[0] is x:
                 v.a[0] = base
                 v.imm = (v.imm[0], v.imm[1] + d) if v.op == "vinit" else (v.imm[0] + d, *v.imm[1:])
@@ -297,6 +302,24 @@ class Shaper(Temporaries):
                     s.pred = [a if p is b else p for p in s.pred]
                 self.f.blocks.remove(b)
 
+    def empties(self):
+        """Without the blocks that only go on to the next: what a tail merged call leaves."""
+        for b in list(self.f.blocks):
+            if b.term[0] != "goto" or b.ops or b.phis or b is self.f.entry or b.succ[0] is b or len(b.pred) < 2 \
+                    or b in b.pred or any(p.succ.count(b) != 1 or b.succ[0] in p.succ for p in b.pred):
+                continue
+            s = b.succ[0]
+            i = s.pred.index(b)
+            for phi in s.phis:
+                v = phi.a[i]
+                phi.a = phi.a[:i] + phi.a[i + 1:] + [v] * len(b.pred)
+                v.uses += [phi] * (len(b.pred) - 1)
+            s.pred = s.pred[:i] + s.pred[i + 1:] + b.pred
+            for p in b.pred:
+                p.succ[p.succ.index(b)] = s
+            self.f.blocks.remove(b)
+        self.order()
+
     # ---- idioms
     def kinds(self):
         """The walk up a type's parents (`for (; t; t = t->parent) if (t == kind) ...`) as one test:
@@ -394,6 +417,33 @@ class Shaper(Temporaries):
             self.clean()
             self.order()
 
+    def reloads(self):
+        """Undo the partial redundancy elimination of loads: where one path loads a member again and
+        the others still have its value, the source loads it once, after them."""
+        def held(v, m):
+            """Whether v is the member's value already: loaded, or just stored."""
+            if v.op == "load" and v.a[0] is m.a[0] and v.imm == m.imm:
+                return True
+            return any(u.op == "store" and u.a[1] is v and u.a[0] is m.a[0] and u.imm[:2] == m.imm[:2] for u in v.uses)
+        done = False
+        for b in self.f.blocks:
+            for phi in list(b.phis):
+                for v, p in zip(phi.a, b.pred):
+                    if v.op == "load" and v.uses == [phi] and v.blk is p and p.term[0] == "goto" and p is not b \
+                            and v.w == phi.w and not any(e.n > v.n and e.op in EFFECTS for e in p.ops) \
+                            and (v.a[0].blk is None or v.a[0].blk is not p and self.dominates(v.a[0].blk, b)) \
+                            and all(x is v or held(x, v) for x in phi.a):
+                        p.ops.remove(v)
+                        v.blk = b
+                        b.ops.append(v)
+                        b.ops.sort(key=lambda x: x.n)
+                        phi.op, phi.a = "copy", [v]
+                        done = True
+                        break
+        if done:
+            self.clean()
+            self.order()
+
     # ---- the arguments of virtual calls
     def vcalls(self):
         """Which of x1..x7, s0/d0..d7 a call through a pointer passes: up to the last
@@ -409,6 +459,7 @@ class Shaper(Temporaries):
                     out |= leaves(x, seen)
                 return out
             return {v}
+        mine = self.env.own(self.f.addr).regs()
         for b in self.f.blocks:
             for c in b.ops:
                 if c.op != "call" or not c.snap or len(c.a) != 17:
@@ -422,6 +473,7 @@ class Shaper(Temporaries):
                             break
                         ls = leaves(v, set())
                         if any(x.op in ("undef", "init") or x.op == "callres" and x.a[0].imm is None for x in ls) \
+                                or len(ls) > 1 and any(x.op == "arg" and x.imm not in mine for x in ls) \
                                 or not ls or all(x.op == "callres" for x in ls) and bank == "d" and i == 0 \
                                 and not self.fp_call(ls):
                             break
@@ -649,10 +701,12 @@ class Shaper(Temporaries):
         # where the cases meet: what every path that meets another gets to
         ends = [s for s in b.succ if any(y in sets[s] for y in shared)]
         follow = min((y for y in shared if all(y in sets[s] for s in ends)), key=lambda y: y.idx, default=None)
-        if follow is None and shared:
+        if follow is None and shared and not self.o["goto"]:
             raise LiftError("goto between cases")
         if stops and follow is not None and follow is not stops[0] and follow in stops:
-            raise LiftError("goto out of a switch")
+            if not self.o["goto"]:
+                raise LiftError("goto out of a switch")
+            follow = None
 
         def at(s):
             return (s.succ[0].addr if getattr(s, "edge", False) else s.addr), s.idx
@@ -670,6 +724,8 @@ class Shaper(Temporaries):
         if follow is None or stops and follow is stops[0]:
             return [node]
         if follow in self.emitted:
+            if self.o["goto"]:
+                return [node, *self.jump(follow)]
             raise LiftError("goto to a switch's end")
         return [node, *self.region(follow, stops, loop)]
 
@@ -716,7 +772,7 @@ class Shaper(Temporaries):
         """Whether all that b computes can be written inside its condition."""
         c = b.term[1]
         for v in b.ops:
-            if v.op in ("store", "vinit", "atomic", "getter"):
+            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear"):
                 return False
         inside = set()
 
@@ -970,7 +1026,7 @@ class Shaper(Temporaries):
             """(block, n) of the statement that ends up evaluating v, None if several."""
             if v.op == "phi":
                 return ("phi", end)
-            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit"):
+            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear"):
                 return (v.blk, v.n)
             if v.op == "call":
                 return (v.blk, v.n)
@@ -981,7 +1037,7 @@ class Shaper(Temporaries):
             return ps.pop() if len(ps) == 1 else None
 
         # in reverse program order, so that users are decided first
-        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const")), key=lambda v: -v.n)
+        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear")), key=lambda v: -v.n)
         for v in vals:
             if v.op == "rebase":
                 self.mat.add(v.n)
@@ -992,7 +1048,7 @@ class Shaper(Temporaries):
                 if self.o["objects"] and len(us) == 2:
                     # an object only called through: its vptr's load isn't a use in the source
                     us = [u for u in us if not (u.op == "load" and u.a[0] is v and self.is_vptr(u))]
-                ok = self.o["inline_loads"] and len(us) == 1 and us[0].op != "phi"
+                ok = self.o["inline_loads"] and len(us) == 1 and us[0].op not in ("phi", *TWICE)
                 if ok:
                     p = position(us[0]) if us[0].op != "call" else (us[0].blk, us[0].n)
                     ok = p is not None and p[0] is v.blk and not any(
@@ -1019,7 +1075,7 @@ class Shaper(Temporaries):
                 if c.n in self.forced and len(v.uses) == 1:
                     continue
                 ok = self.o["inline_calls"] and len(v.uses) == 1 and len(self.callres(c)) == 1 \
-                    and v.uses[0].op != "phi" or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret", "switch")
+                    and v.uses[0].op not in ("phi", *TWICE) or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret", "switch")
                                                   and v is c.blk.term[1])
                 if ok and v.uses:
                     p = position(v.uses[0])
@@ -1040,6 +1096,17 @@ class Shaper(Temporaries):
                 if v.op in ("cond", "bit", "land", "lor", "lnot"):
                     continue
                 self.mat.add(v.n)
+        # small changes (search.py), by the values' ranks
+        self.rank = {v.n: i for i, v in enumerate(sorted(self.all, key=lambda v: v.n))}
+        self.moves, self.placed = {}, []
+        for k, i, *d in self.o["mut"]:
+            if k == "mat":
+                v = next(v for v in self.all if self.rank[v.n] == i)
+                self.mat ^= {v.n}
+            elif k == "move":
+                self.moves[i] = self.moves.get(i, 0) + d[0]
+            elif k == "flip":
+                self.o["flip"] ^= 1 << i
 
     @staticmethod
     def latch(phi, v):
@@ -1080,7 +1147,24 @@ class Shaper(Temporaries):
         return False
 
     # ---- structuring
-    def run(self):
+    def run(self, mut=()):
+        """The statements of the function, with the small changes `mut` (search.py). Everything
+        before decide() is done once, and undone for another `mut`."""
+        if self.ready is None:
+            self.prepare()
+            keep = {k: x.copy() if isinstance(x, (set, dict, list)) else x for k, x in vars(self).items()}
+            self.ready = keep, [(v, list(v.uses)) for v in self.all]
+        else:
+            keep, uses = self.ready
+            for k, x in keep.items():
+                if k != "ready":
+                    setattr(self, k, x.copy() if isinstance(x, (set, dict, list)) else x)
+            for v, us in uses:
+                v.uses = list(us)
+        self.o["mut"] = mut
+        return self.tree()
+
+    def prepare(self):
         self.statics()
         self.kinds()
         self.vcalls()
@@ -1099,6 +1183,8 @@ class Shaper(Temporaries):
                     raise LiftError("reads " + v.op)
         self.forced = set()
         self.order()
+        if self.o["pre"]:
+            self.reloads()
         if self.parents:
             self.merge_chains()
             self.order()
@@ -1110,14 +1196,21 @@ class Shaper(Temporaries):
         self.split_returns()
         self.clean()
         self.order()
+        if self.o["empties"]:
+            self.empties()
         self.short_circuit()
         self.order()
         self.split_edges()
         self.order()
+
+    def tree(self):
         self.decide()
         self.emitted = set()
         self.budget = 5 * self.o["dup"]
+        self.jumps = set()          # the blocks some `goto` names
         tree = self.region(self.f.entry, [], None)
+        if self.jumps:
+            tree = self.labels(tree, set())
         tree = self.tidy(tree)
         if self.o["neat"]:
             tree = self.early(tree)
@@ -1204,10 +1297,15 @@ class Shaper(Temporaries):
                 and v.n not in self.forced]
         inlined = {v.a[0].n for v in self.all if v.op == "callres" and v.n not in self.mat}
         tail = b.term[1] if b.term[0] == "tail" else None
-        for v in sorted(vals, key=lambda v: v.n):
+        vals.sort(key=lambda v: v.n)
+        self.placed += [(self.rank[v.n], v.pc) for v in vals if len(vals) > 1]
+        for v in [v for v in vals if self.rank[v.n] in self.moves]:
+            i = vals.index(v)
+            vals.insert(max(0, min(len(vals), i + self.moves[self.rank[v.n]])), vals.pop(i))
+        for v in vals:
             if v is tail:
                 continue
-            if v.op in ("store", "vinit"):
+            if v.op in ("store", "vinit", "copy16", "clear"):
                 out.append((v.op, v))
             elif v.op == "make":
                 out.append(("make", v))
@@ -1242,6 +1340,8 @@ class Shaper(Temporaries):
             out += self.parallel(sets)
         if stops and s is stops[0]:
             return out
+        if self.o["goto"] and s in self.emitted and s in self.headers and not (loop is not None and s is loop[0]):
+            return out + self.jump(s)
         if loop is not None and s is loop[0]:
             return out + [("continue",)]
         if loop is not None and s is loop[1]:
@@ -1249,10 +1349,43 @@ class Shaper(Temporaries):
         if s in self.emitted or s in stops:
             n = self.size_of(s)
             self.budget -= n
-            if n > self.o["dup"] or self.budget < 0 or any(x in self.headers for x in [s]):
+            if n > self.o["dup"] or self.budget < 0 or s in self.headers:
+                if self.o["goto"]:
+                    return out + self.jump(s)
                 raise LiftError("goto")
             return out + self.region(s, stops, loop, dup=True)
         return out + self.region(s, stops, loop)
+
+    def jump(self, s):
+        self.jumps.add(s)
+        return [("goto", s)]
+
+    def labels(self, stmts, seen):
+        """Without the labels no `goto` names. Each of the others has one place."""
+        out = []
+        for s in stmts:
+            if s[0] == "label":
+                if s[1] not in self.jumps:
+                    continue
+                if s[1] in seen:
+                    raise LiftError("goto to two places")
+                seen.add(s[1])
+                out.append(s)
+            elif s[0] == "if":
+                out.append((*s[:2], self.labels(s[2], seen), self.labels(s[3], seen)))
+            elif s[0] == "loop":
+                out.append(("loop", self.labels(s[1], seen)))
+            elif s[0] == "switch":
+                out.append((*s[:2], [(k, self.labels(x, seen)) for k, x in s[2]]))
+            else:
+                out.append(s)
+        return out
+
+    @staticmethod
+    def has_label(stmts):
+        return any(s[0] == "label" or s[0] in ("if", "loop", "while", "dowhile", "switch") and any(
+            Shaper.has_label(x) for x in ([b for _, b in s[2]] if s[0] == "switch" else [y for y in s if isinstance(y, list)]))
+            for s in stmts)
 
     def parallel(self, sets):
         """Phi assignments of one edge, ordered so none reads one already set."""
@@ -1299,10 +1432,10 @@ class Shaper(Temporaries):
             # exits through edge blocks that meet in one place
             if getattr(follow, "edge", False) and len(exits) > 1:
                 follow = follow.succ[0]
-                if stops and follow is not stops[0] and follow in self.emitted:
+                if stops and follow is not stops[0] and follow in self.emitted and not self.o["goto"]:
                     raise LiftError("loop exits")
+        inner = self.block(h, [h, *([follow, *stops] if self.o["goto"] and follow is not None else [])], (h, follow))
         self.emitted.add(h)
-        inner = self.block(h, [h], (h, follow))
         out = [("loop", inner)]
         if follow is not None:
             if stops and follow is stops[0]:
@@ -1315,6 +1448,8 @@ class Shaper(Temporaries):
                 n = self.size_of(follow)
                 self.budget -= n
                 if n > self.o["dup"] or self.budget < 0:
+                    if self.o["goto"]:
+                        return out + self.jump(follow)
                     raise LiftError("goto after loop")
             out += self.region(follow, stops, outer)
         return out
@@ -1332,8 +1467,9 @@ class Shaper(Temporaries):
         return seen
 
     def block(self, b, stops, loop):
+        out = [("label", b)] if self.o["goto"] and b not in self.emitted else []
         self.emitted.add(b)
-        out = self.body(b)
+        out += self.body(b)
         t = b.term
         if t[0] == "goto":
             return out + self.go(b, b.succ[0], stops, loop)
@@ -1374,6 +1510,8 @@ class Shaper(Temporaries):
                 n = self.size_of(follow)
                 self.budget -= n
                 if n > self.o["dup"] or self.budget < 0:
+                    if self.o["goto"]:
+                        return out + self.jump(follow)
                     raise LiftError("goto to a follow")
             out += self.region(follow, stops, loop)
         return out
@@ -1385,7 +1523,7 @@ class Shaper(Temporaries):
         if not stmts:
             return False
         s = stmts[-1]
-        if s[0] in ("ret", "tail", "break", "continue", "trap"):
+        if s[0] in ("ret", "tail", "break", "continue", "trap", "goto"):
             return True
         if s[0] == "if":
             return Shaper.leaves(s[2]) and Shaper.leaves(s[3])
@@ -1420,8 +1558,11 @@ class Shaper(Temporaries):
         return False
 
     def tidy(self, stmts):
-        out = []
+        out, dead = [], False
         for s in stmts:
+            if dead and not self.has_label([s]):
+                continue
+            dead = False
             if s[0] == "if":
                 c, x, y = s[1], self.tidy(s[2]), self.tidy(s[3])
                 if not x and not y:
@@ -1432,8 +1573,7 @@ class Shaper(Temporaries):
                 if self.leaves(x) and y:
                     out.append(("if", c, x, []))
                     out += y
-                    if self.leaves(y):
-                        break
+                    dead = self.leaves(y)
                     continue
                 if self.leaves(y) and not self.leaves(x):
                     out.append(("if", self.negate(c), y, []))
@@ -1444,12 +1584,10 @@ class Shaper(Temporaries):
                 out.append(self.tidy_loop(self.tidy(s[1])))
             elif s[0] == "switch":
                 out.append((*s[:2], [(k, self.tidy(x)) for k, x in s[2]]))
-                if self.leaves(out[-1:]):
-                    break
+                dead = self.leaves(out[-1:])
             else:
                 out.append(s)
-                if s[0] in ("ret", "tail", "break", "continue", "trap"):
-                    break
+                dead = s[0] in ("ret", "tail", "break", "continue", "trap", "goto")
         if self.o["whiles"]:
             out = self.guards(out)
         return out
@@ -1536,6 +1674,6 @@ class Shaper(Temporaries):
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter"):
+        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))

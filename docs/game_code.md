@@ -3978,7 +3978,7 @@ and prints C++. That text is a guess at how the source was spelled, so
 spellings (loads as locals or in place, which arm of an `if` comes first,
 loop forms, returns) and keeps what check.py's own comparison says matches in
 both games. Nothing is written on trust; what the lifter doesn't model
-(vector registers, gotos, by-value classes, ...) it refuses with a reason,
+(vector arithmetic, by-value classes, ...) it refuses with a reason,
 and `search` counts the reasons.
 
 ```sh
@@ -4014,6 +4014,32 @@ the mangled name), and Pia's results (`nn::pia::Unk_165e060Value`, a value
 and an `nn::Result` built on the stack and copied out: `tools/lift/temps.py`).
 `attempt` also combines the best spelling's options with the others. It added
 2,985 functions (check.py: 72,836 matching).
+
+The third batch (check.py: 75,135 matching) added these:
+
+- **Destructor families.** A D2 whose vtable group is known is written as
+  `Unk_<vtable>::~Unk_<vtable>() {...}`, in a class with the group's bases and
+  slots. That one definition compiles to the D2, the D0 and every
+  `_ZThn<off>_` thunk, and counts as a match only when all of them do: up to
+  six functions each, 568 of the 868 families so far. The statements after a
+  second vptr store are the base's destructor, inlined, and are written there.
+- **Climbing** (`search --climb N`, `tools/lift/search.py`). A near miss
+  usually differs in one place: two statements swapped, a value with or
+  without a local, the operands of a comparison. `climb` tries those changes
+  one at a time, near the differing instructions first, and keeps what brings
+  the code closer. It solves about one near miss (0.7 and up) in six. It
+  can afford to because a dozen spellings go through the compiler in one run,
+  each in its own namespace.
+- **What clang had moved.** A phi of a member's old value and its reload on one
+  path is load PRE: the source loads the member once, after the join
+  (`Shaper.reloads`). A pointer only subtracted from and passed as `void*` is
+  a `void*` local (an allocator's block; the cast makes it another value in
+  the IR, which decides where its copy goes). `static_cast<void*>(buffer) ==
+  p` is how libc++'s `std::function` tests for its own buffer, and which
+  operand is the `void*` shows in the `cmp`.
+- **`goto`** as a last resort, when the graph has no structure without one.
+- Structs copied or cleared with q registers (`tools/lift/bulk.py`), and
+  `fmadd`, `fmin`/`fmax`, `fccmp` and conversions.
 
 The files are placeholders all through: when a class becomes known, move its
 functions out by hand and `claims.py` drops the generated copies.
