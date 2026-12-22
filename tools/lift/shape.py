@@ -58,7 +58,7 @@ from .spawns import Spawns
 from .successors import Successors
 from .splits import Splits
 from .statics import Statics
-from .temps import Temporaries
+from .temps import REGISTERED, Temporaries
 from .texts import Texts
 from .threads import Threads
 from .trees import Trees
@@ -125,6 +125,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.slots = {}             # the stack slots that hold references (refs.py)
         self.labelled = {}          # and hashed names (labels.py)
         self.hashed_objects = set()
+        self.name_copies = set()
         self.lapsed = {}             # the calls whose statements such a name's life ends with -> where it does
         self.counts = False         # whether some reference is an object
         self.scoped, self.bare = set(), set()
@@ -161,8 +162,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                     b.ops.remove(v)
 
     def registered(self):
-        """An inlined destructor of a registered object (src/unsorted/registry/Unk_236d228.h), from the
-        store of its vptr to the call that wakes who waits for the table's lock, as a call of it."""
+        """An inlined destructor (or constructor: the one that can abort) of a registered object
+        (src/unsorted/registry/Unk_236d228.h), from the store of its vptr to the call that wakes who waits for the table's lock, as a call of it."""
         for b in list(self.f.blocks):
             for v in list(b.ops):
                 if v.op == "vinit" and v.imm[0] == REGISTERED_VT and b in self.f.blocks and v in b.ops:
@@ -198,10 +199,13 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                 self.resolve(a).n in made for e in after for a in e.a):
             return
         obj = v.a[0]
+        adds = any(e.op == "call" and self.env.dyn.plt.get((e.imm or 0) - self.env.base) == "abort" for x in inside for e in x.ops)
+        if adds and (v.imm[1] or self.resolve(obj).op != "arg"):
+            return              # the constructor of a class in place
         if v.imm[1]:
             obj = Val("add", [obj, Val("const", (), 8, v.imm[1])], 8, blk=b)
             obj.n = v.n - 0.5
-        c = Val("call", [obj], 8, self.env.base + UNREGISTER, blk=b)
+        c = Val("call", [obj], 8, self.env.helper(REGISTERED, "") if adds else self.env.base + UNREGISTER, blk=b)
         c.n, c.pc = v.n, v.pc
         self.unregisters = True
         b.ops = [*b.ops[:i], c, *after]

@@ -6,6 +6,7 @@ import re
 import struct
 from pathlib import Path
 
+from .bases import Bases
 from .blocks import Blocks
 from .creators import Creators
 from .ctors import Ctors, built_in_place
@@ -157,7 +158,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs):
+class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -361,6 +362,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 continue
             if v.op == "once":
                 self.node(v).ptr = True
+                if (k := self.shape.once[v.imm][1]).__class__ is statics.Known:
+                    self.name_struct(self.struct(v), k.held)
                 continue
             if v.op == "memfn":
                 self.node(v.a[0]).ptr = True
@@ -908,6 +911,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 self.name_struct(self.struct(v.sret), NAME)
             if v.op == "load" and v.a[0].op == "made":
                 self.name_struct(self.struct(v.a[0]), NAME)
+            for x in v.a[1:] if v.op == "make" and v.imm == NAME else v.a if v.op == "temp" and v.imm == (NAME, "make") else ():
+                if self.copies_name(x):
+                    self.node(x).ptr = True
         self.classy = bool(sh.scoped - sh.hashed_objects or sh.counts or sh.taken)
         if not self.classy:
             return
@@ -1299,6 +1305,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if base.op == "made":       # of what a call returns
             s = self.struct(base)
             return f"{self.inline(base)[0]}.{self.fname(s, off, size)}", 16, self.ftype(s, off, size)
+        if base.op == "once" and (k := self.shape.once[base.imm][1]).__class__ is statics.Known and (m := k.member(off, size)):
+            b = self.ex(base)[0]
+            return (f"{b[1:]}.{m[0]}" if b[0] == "&" else f"{b}->{m[0]}"), 16, m[1]
         off -= self.starts.get(base.n, (0,))[0]
         t = self.node(base)
         s = self.sfind(t.st) if t.st is not None else None
@@ -1476,11 +1485,20 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             f = f"reinterpret_cast<void (*)(void*, void*)>({f})"
         return f"Unk_VisitAll<{most:#x}>({self.ex(v.a[0], 'void*')[0]}, {f}, {self.ex(v.a[1], 'void*')[0]})"
 
+    def known_static(self, k):
+        """The address of a class's static (KNOWN_STATICS), its class declared with the function that holds it."""
+        self.statics[k.cls] = k.text
+        if k.named:
+            self.shape.hashed_objects = True
+        else:
+            self.classy = True
+        return f"&{k.function}()", 15, k.held + "*"
+
     def static_of(self, at):
         """The address of the static at `at`, through the inline function that holds it."""
         ty, init, counter = self.shape.once[at]
-        if isinstance(init, tuple):
-            raise LiftError("static local of a class")
+        if isinstance(init, statics.Known):
+            return self.known_static(init)
         g = self.data(counter.imm)
         if g[0] != "sym" or "::" in g[1]:
             raise LiftError("static local's counter")
@@ -2431,6 +2449,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                             e = f"*static_cast<{c}*>({e})"
                         elif t not in ("void*", "const void*"):
                             e = f"{'static' if t.endswith('*') else 'reinterpret'}_cast<{t}>({e})"
+                elif x.op == "temp" and x.imm[1] == "make" and t in ("void*", "const void*"):
+                    self.helpers.add("Unk_Temporary")       # by reference, whatever the name says
+                    e = f"Unk_Temporary({e})"
                 texts.append(e)
                 continue
             if x.op == "rvalue" and x.imm is None:
@@ -2536,8 +2557,14 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             texts.append(e[0])
         return types, texts
 
+    def copies_name(self, v) -> bool:
+        """Whether a name made of v is a copy of the one there, not of a literal."""
+        return v.op != "addr" or not self.env.is_rodata(v.imm)
+
     def name_text(self, v) -> str:
         """The text at the address v, whatever else its bytes could be."""
+        if self.copies_name(v):
+            return "*" + self.p(self.cast(self.ex(v), f"const {NAME}*"), 15)
         at = v.imm - self.env.base
         raw = self.env.img[at:self.env.img.index(b"\0", at)]
         if not all(32 <= c < 127 for c in raw):
@@ -3402,6 +3429,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         lines = self.render(stmts, body)
         if self.clayers:
             lines = self.carried(lines)
+        for nm in self.aliases if self.ctor is not None and self.computed else ():         # only the base's argument used it
+            if sum(bool(re.search(rf"\b{nm}\b", x)) for x in lines) == 1:
+                lines = [x for x in lines if not re.search(rf"\b{nm}\b", x)]
         for nm, ty in self.types.items():
             if nm in self.objects.values() and ty not in SIZE and (ty in KNOWN or self.opts.get("scoped")):
                 lines = built_in_place(lines, nm, ty) if self.opts.get("declare", True) else lines
@@ -3912,8 +3942,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             i -= len(gone) - 1
         return lines
 
-    def outlined(self, lines):
-        """A call of an inline function with these lines, what a constructor does. Its parameters are
+    def outlined(self, lines, ret=None):
+        """A call of an inline function with these lines, what a constructor does, or that returns a `ret`. Its parameters are
         what they name of the function's locals and parameters."""
         text = "\n".join(lines)
         names = {nm: ty for nm, _, ty in self.names.values()}
@@ -3932,8 +3962,10 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 text, nm = re.sub(r"\bthis\b", "owner", text), "owner"
             params.append(self.decl(ty, nm))
         key = f"Unk_{self.f.addr - self.env.base:x}_Make" + (str(len(self.outlines)) if self.outlines else "")
-        self.outlines[key] = f"inline void {key}({', '.join(params)}) {{\n{text}\n}}\n"
-        return f"{key}({', '.join(args)});"
+        if ret is not None:
+            key = key.replace("_Make", "_Argument")
+        self.outlines[key] = f"inline {ret or 'void'} {key}({', '.join(params)}) {{\n{text}\n}}\n"
+        return f"{key}({', '.join(args)}){';' if ret is None else ''}"
 
     def slots_order(self, decl):
         """The declarations with the stack objects by their address: clang gives the first the highest."""
@@ -4190,6 +4222,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         self.pair_structs()
         d.raw.update(self.results)
         d.raw |= self.statics | self.empties
+        for nm in d.raw.keys() & {k.cls for k in statics.KNOWN_STATICS.values()}:
+            d.structs.pop(nm, None)
+            d.types.discard(nm)
         for nm in self.helpers:
             d.raw[nm] = HELPERS[nm]
         for nm in self.nodes:
@@ -4197,7 +4232,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if "Unk_CountBy" in self.helpers:
             d.includes.add("<atomic>")
         if self.shape.hashed_objects:
-            d.raw[NAME] = labels.CLASS
+            d.raw[NAME] = labels.declared(bool(self.shape.name_copies))
             if NAME in methods:
                 raise LiftError("a name's functions")
             d.structs.pop(NAME, None)
@@ -4377,6 +4412,7 @@ class StructDecl:
         # of a class whose destructor is written: the destructors' first slot in each table, the pure slots
         self.family, self.known, self.pairs, self.pure, self.base_pure = False, False, {}, {}, {}
         self.extra = []         # the tables of further bases, after `base`
+        self.sides = {}         # those that are classes of their own: offset -> (its name, its size)
         self.body = False       # its destructor is defined inline after it: not the key function
         self.union = False      # it stores its vptrs in a destructor whose body is empty
         self.holes = set()      # offsets that no array of unknown members may cover
@@ -4402,12 +4438,13 @@ class StructDecl:
             return None
         if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor or self.family != o.family
                                  or self.known != o.known or self.body != o.body or self.key != o.key
-                                 or self.implicit != o.implicit or self.twins != o.twins):
+                                 or self.implicit != o.implicit or self.twins != o.twins or self.sides != o.sides):
             return None
         a, b = (self, o) if self.vt else (o, self)
         x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
         x.base_slots = a.base_slots
         x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
+        x.sides = a.sides
         x.extra, x.body, x.holes = a.extra, a.body, self.holes | o.holes
         x.key, x.implicit, x.twins = a.key, a.implicit, a.twins
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
@@ -4583,6 +4620,10 @@ class StructDecl:
             parents = [self.base]
             pos = (bases or {}).get(self.base) or self.vt[-1][0] + 8
             for i, (o, n) in enumerate(self.extra):
+                if o in self.sides:
+                    parents.append(self.sides[o][0])
+                    pos = o + self.sides[o][1]
+                    continue
                 r = f"{flat}_{o:x}"
                 parents.append(r)
                 end = self.extra[i + 1][0] if i + 1 < len(self.extra) else o + 8
@@ -4654,7 +4695,7 @@ class StructDecl:
         elif self.base:
             lines += [f"    virtual void vf{k}();" for k in range(self.base_slots, slots)]
         if not self.family:
-            lines.append(f"    ~{me}();" if self.dtor else "    void vf0();")
+            lines.append(f"    ~{me}();" if self.dtor else f"    {self.virt.get(0, 'void vf0();').removeprefix('virtual ')}")
         lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")]
         if self.inline and f"{me}()" not in self.methods:
             lines.append(f"    {me}() {{}}")
@@ -4764,7 +4805,7 @@ class Decls:
         done = set()
         for n in order:
             x = structs[n]
-            t = x.text(n, {x.base: structs[x.base].end()} if x.base else None)
+            t = x.text(n, {x.base: structs[x.base].end() if x.base in structs else KNOWN[x.base].size} if x.base else None)
             for m in re.findall(r"\bUnk_\w+", t):
                 if m in structs and m not in done and m != n:
                     out.append(f"struct {m};")

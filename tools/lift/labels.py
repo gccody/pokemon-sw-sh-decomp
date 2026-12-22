@@ -38,9 +38,20 @@ CLASS = """struct Unk_5cfaf0_Name {
     void* field_18;
 };"""
 TYPES = {0: "u64", 8: "const char*", 0x10: "u64", OWNER: "void*"}
+COPIES = """    Unk_5cfaf0_Name(const Unk_5cfaf0_Name& other)
+        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10), field_18(other.field_18) {
+        if (other.field_18 != nullptr)
+            Unk_CountOf(other.field_18)->vf2();
+    }
+"""
 ADDRESS = """inline void* Unk_AddressOf(const Unk_5cfaf0_Name& name) {
     return const_cast<Unk_5cfaf0_Name*>(&name);
 }"""
+
+
+def declared(copied: bool) -> str:
+    """The class, with its copy constructor where one is needed."""
+    return CLASS.replace("    ~Unk_5cfaf0_Name()", COPIES + "    ~Unk_5cfaf0_Name()", 1) if copied else CLASS
 
 
 def fnv(text: bytes) -> int:
@@ -66,7 +77,9 @@ class Labels:
                 if v in b.ops and v.op == "store" and v.imm[1] == 8 and len(v.a) == 2 and self.resolve(v.a[1]).op == "const" \
                         and self.resolve(v.a[1]).imm >> 32 and self.frame(v.a[0]) is not None:
                     self.hashed_name(b, v)
-        if self.labelled:
+        self.copied_names()
+        if self.labelled or any(v.op == "call" and v.sret is not None and not v.snap and self.env.returned(v.imm) == NAME
+                                for b in self.f.blocks for v in b.ops):
             self.returned_names()
 
     def narrowed(self, v):
@@ -136,6 +149,55 @@ class Labels:
         b.ops[b.ops.index(last)] = m
         b.ops = [u for u in b.ops if u not in got.values()]
         self.labelled[at] = x
+
+    def copied_names(self):
+        """Every copy of a name to the stack, as one effect: its members, one after the other, then the count of the
+        string object's references behind its null check."""
+        self.name_copies = set()         # what's copied, by the values' numbers
+        for b in list(self.f.blocks):
+            r = self.null_test(b) if b in self.f.blocks else None
+            if r is None or r[0].op != "load" or r[0].w != 8 or r[1] is r[2]:
+                continue
+            q, a, j = r
+            if a.pred != [b] or a.term[0] != "goto" or a.succ[0] is not j or self.counted(a, q) != (2, None):
+                continue
+            if self.frame(q.a[0]) is not None:
+                continue
+            base, d = self.place(q.a[0], q.imm[0] - OWNER)
+            stores = {}
+            for v in reversed(b.ops):
+                if v.op == "load":
+                    continue
+                if v.op != "store" or len(v.a) != 2 or v.imm[1] != 8 or (f := self.frame(v.a[0])) is None:
+                    break
+                stores.setdefault(f + v.imm[0], v)
+            at = next((f - OWNER for f, v in stores.items() if self.resolve(v.a[1]) is q), None)
+            if at is None:
+                continue
+            parts = [stores.get(at + k) for k in (0, 8, 0x10, OWNER)]
+            if None in parts or any((x := self.resolve(v.a[1])).op != "load" or x.imm[1] != 8 or self.place(x.a[0], x.imm[0]) != (base, d + k)
+                                    for v, k in zip(parts, (0, 8, 0x10, OWNER))):
+                continue
+            x = self.resolve(parts[0].a[0])
+            i, i0 = j.pred.index(a), j.pred.index(b)
+            if x.op != "local" or parts[0].imm[0] or any(self.resolve(p.a[i]) is not self.resolve(p.a[i0]) for p in j.phis):
+                continue
+            source = self.resolve(q.a[0])
+            while source.n != base:
+                source = self.resolve(source.a[0])
+            if d:
+                source = Val("add", [source, Val("const", (), 8, d, blk=b)], 8, blk=b)
+            m = Val("make", [x, source], 8, NAME, blk=b)
+            last = max(parts, key=lambda v: v.n)
+            m.n, m.pc = last.n, last.pc
+            b.ops[b.ops.index(last)] = m
+            loads = {self.resolve(v.a[1]) for v in parts}
+            self.without(b, a, j)
+            b.ops = [v for v in b.ops if v not in parts]
+            read = {self.resolve(y).n for v in self.f.vals() if v.blk is None or v.blk in self.f.blocks for y in v.a}
+            b.ops = [v for v in b.ops if v not in loads or v.n in read]
+            self.labelled[at] = x
+            self.name_copies.add(m.n)
 
     def earlier_ends(self):
         """A name's end that comes after a join, where each way there made one: at the end of each way."""
