@@ -3978,8 +3978,8 @@ and prints C++. That text is a guess at how the source was spelled, so
 spellings (loads as locals or in place, which arm of an `if` comes first,
 loop forms, returns) and keeps what check.py's own comparison says matches in
 both games. Nothing is written on trust; what the lifter doesn't model
-(vector registers, atomics, jump tables, template callees, ...) it refuses
-with a reason, and `search` counts the reasons.
+(vector registers, gotos, by-value classes, ...) it refuses with a reason,
+and `search` counts the reasons.
 
 ```sh
 python tools/liftgen.py refine                                   # after a lifter change: extend inferred signatures
@@ -4003,6 +4003,17 @@ the base whose constructor it calls.
 The first search covered 14,500 of Game Freak's U functions of up to 4 KB:
 2,723 had a matching spelling, and 2,716 of them match in the files `write`
 made (`src/unsorted/lifted`, 460 files; check.py: 69,851 matching).
+
+The second batch searched every area. A library's matches go to its own
+`lib/<library>/lifted`, so they get that library's flags; `middleware` is NEX
+below 0x7101652940 and Pia from there on. New in the lifter: switches from
+jump tables, atomics (the exclusive loops, with the flag clang makes of a
+weak compare-exchange threaded away), function-local static getters, calls
+with a function pointer or a template function (`tools/lift/names.py` parses
+the mangled name), and Pia's results (`nn::pia::Unk_165e060Value`, a value
+and an `nn::Result` built on the stack and copied out: `tools/lift/temps.py`).
+`attempt` also combines the best spelling's options with the others. It added
+2,985 functions (check.py: 72,836 matching).
 
 The files are placeholders all through: when a class becomes known, move its
 functions out by hand and `claims.py` drops the generated copies.

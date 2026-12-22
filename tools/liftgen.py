@@ -44,7 +44,8 @@ LAST = [None]     # the last Emitter
 FLAGS: dict[str, list[str]] = {}
 
 # area -> a source whose compile command the area's code uses
-MODELS = {"": "src/unsorted/leaf/", "wwise": "lib/wwise/", "middleware": "lib/pia/", "middleware-nw": "lib/nx_middleware/"}
+MODELS = {"": "src/unsorted/leaf/", "wwise": "lib/wwise/", "middleware/nex": "lib/nex/",
+          "middleware/pia": "lib/pia/", "middleware-nw": "lib/nx_middleware/"}
 
 VARIANTS = [
     {},
@@ -59,7 +60,41 @@ VARIANTS = [
     {"ret": "x0"},
     {"ret": "void"},
     {"plain": True},
+    {"sink": False},
+    {"objects": False},
+    {"steps": False},
+    {"copies": True},
+    {"order": False},
+    {"consts": "wide"},
+    {"consts": "narrow"},
+    {"orient": False},
+    {"bytes": False},
+    {"undup": False},
+    {"neat": False, "orient": False},
 ]
+
+
+# The middleware area's two libraries: the first function of Pia, after the last of NEX.
+PIA = 0x7101652940
+NEW = "inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }"
+
+
+def area_at(areas, addr: int) -> str:
+    """The area of the function at addr, NEX and Pia told apart."""
+    a = areas.area_of(addr - BASE) or ""
+    return a if a != "middleware" else "middleware/pia" if addr >= PIA else "middleware/nex"
+
+
+def own_new(text: str, area: str) -> str:
+    """The placement new, declared by the file itself where the library has no libc++."""
+    if area.split("/")[0] in ("wwise", "middleware-nw") or area == "middleware/pia":
+        lines = text.splitlines(keepends=True)
+        if "#include <new>\n" in lines:
+            lines.remove("#include <new>\n")
+            k = max(i for i, x in enumerate(lines) if x.startswith("#include")) + 1
+            lines.insert(k, f"\n{NEW}\n")
+            text = "".join(lines)
+    return text
 
 
 def setup():
@@ -75,8 +110,8 @@ def model_command(area: str) -> list[str]:
     if area not in FLAGS:
         cc = json.loads((ROOT / "build" / "sword" / "compile_commands.json").read_text())
         top = area.split("/")[0]
-        want = str(ROOT / MODELS.get(area, MODELS.get(top, MODELS[""])))
-        e = next(e for e in cc if e["file"].startswith(want) and e["file"].endswith(".cpp"))
+        want = "/" + MODELS.get(area, MODELS.get(top, MODELS[""]))
+        e = next(e for e in cc if want in e["file"] and e["file"].endswith(".cpp"))
         cmd = shlex.split(e["command"])
         i = cmd.index("-o")
         del cmd[i:i + 2]
@@ -90,9 +125,21 @@ def lift(addr: int, opts=None):
     """(declarations, function) for the function at addr (absolute)."""
     size = ENV.sizes[addr - BASE]
     code = ENV.img[addr - BASE:addr - BASE + size]
-    f = Builder(code, addr, ENV).run()
-    LAST[0] = e = Emitter(f, ENV, opts)
-    return e.run()
+    opts = dict(opts or {})
+    while True:
+        f = Builder(code, addr, ENV, opts.get("undup", True)).run()
+        LAST[0] = e = Emitter(f, ENV, opts)
+        try:
+            return e.run()
+        except LiftError as x:
+            if str(x).startswith("object built") and not opts.get("place"):
+                opts["place"] = True    # built on several paths: in place, not where it's declared
+            elif str(x).startswith("goto") and "unthread" not in opts:
+                opts["unthread"] = True
+            elif str(x).startswith("goto") and "dup" not in opts:
+                opts["dup"] = 60        # a longer shared tail: clang merges the copies
+            else:
+                raise
 
 
 def text_of(addr: int, decls, func: str) -> str:
@@ -165,37 +212,68 @@ def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
 
 
 def attempt(addr: int, area: str, variants=None):
-    """Every variant of one function: (addr, best result)."""
+    """Every variant of one function: (addr, best result). The variants one by one,
+    then those that improve on what a close one leaves."""
     best = (False, -1.0, "", None)
     seen = set()
+    tried = []
     with tempfile.TemporaryDirectory(prefix="lift") as d:
         tmp = Path(d)
-        for opts in variants or VARIANTS:
+
+        def one(opts):
+            """One variant's result, None if there's none or it's an earlier one's text."""
+            nonlocal best
+            if opts in tried:
+                return None
+            tried.append(opts)
+            why = ""
             try:
                 decls, func = lift(addr, opts)
             except LiftError as e:
-                if best[1] < 0 and not best[2]:
-                    best = (False, -1.0, "lift: " + str(e), None)
-                continue
+                why = "lift: " + str(e)
             except (RecursionError, KeyError, IndexError, ValueError, AttributeError, TypeError, StopIteration) as e:
+                why = f"bug: {type(e).__name__} {e}"
+            if why:
                 if best[1] < 0 and not best[2]:
-                    best = (False, -1.0, f"bug: {type(e).__name__} {e}", None)
-                continue
-            text = text_of(addr, decls, func)
+                    best = (False, -1.0, why, None)
+                return None
+            text = own_new(text_of(addr, decls, func), area)
             if text in seen:
-                continue
+                return None
             seen.add(text)
             obj, err = compile_text(text, area, tmp)
             if obj is None:
                 if best[1] < 0 and best[1] != -0.5:
                     first = next((x for x in err.splitlines() if "error:" in x), err[:200])
                     best = (False, -0.5, "compile: " + first.split("error:")[-1].strip(), text)
-                continue
+                return None
             ok, sim, errors, _ = compare(obj, addr)
             if ok:
-                return addr, (True, 1.0, "", text, opts)
-            if sim > best[1]:
+                best = (True, 1.0, "", text, opts)
+            elif sim > best[1]:
                 best = (False, sim, "; ".join(errors[:3]), text, opts)
+            return sim
+
+        sims = []
+        for opts in variants or VARIANTS:
+            if len(seen) >= 4 and 0 <= best[1] < 0.45:
+                break               # not a question of spelling
+            sim = one(opts)
+            if best[0]:
+                return addr, best
+            if sim is not None:
+                sims.append((sim, opts))
+        # what changed something, on top of the best
+        for _ in range(2):
+            if variants or best[1] < 0.6 or len(sims) < 2:
+                break
+            before, base = best[1], best[4]
+            for _, opts in sorted(sims, key=lambda x: -x[0]):
+                one({**base, **opts})
+                if best[0]:
+                    return addr, best
+            if best[1] == before:
+                break
     return addr, best
 
 
@@ -206,6 +284,9 @@ def _needs(addr):
         ptrs = LAST[0].pointer_args()
         if ptrs:
             return addr, (ptrs, "deref", 8)
+        low = LAST[0].narrow_args()
+        if low:
+            return addr, (low, "narrow", 4)
     except LiftError as e:
         return addr, getattr(e, "arg", None)
     except Exception:  # noqa: BLE001
@@ -226,9 +307,9 @@ def refine(rounds: int = 6):
                 if need is None:
                     continue
                 r, kind, w = need
-                if kind == "deref":
+                if kind in ("deref", "narrow"):
                     for i in r:
-                        ENV.inferred[a - BASE][i] = "void*"
+                        ENV.inferred[a - BASE][i] = "void*" if kind == "deref" else "u32"
                     changed.append(a)
                     continue
                 sig = ENV.inferred[a - BASE]
@@ -266,7 +347,7 @@ def candidates(args):
             continue
         if not args.min <= f.sword_size <= args.max:
             continue
-        area = areas.area_of(f.sword) or ""
+        area = area_at(areas, f.sword + BASE)
         if args.area and not any(in_area(area, g) for g in args.area):
             continue
         out.append((f.sword + BASE, area))
@@ -282,9 +363,8 @@ HEAD = """// Scope: common
 
 
 def out_dir(area: str) -> Path:
-    top = area.split("/")[0]
-    return ROOT / {"wwise": "lib/wwise/lifted", "middleware-nw": "lib/nx_middleware/lifted"}.get(
-        top, "src/unsorted/lifted")
+    return ROOT / {"wwise": "lib/wwise/lifted", "middleware/nex": "lib/nex/lifted", "middleware/pia": "lib/pia/lifted",
+                   "middleware-nw": "lib/nx_middleware/lifted"}.get(area, "src/unsorted/lifted")
 
 
 class OutFile:
@@ -316,7 +396,7 @@ class OutFile:
         inc = "".join(f"#include {x}\n" for x in sorted(self.decls.includes))
         d = self.decls.text(fwd=True)
         d = "\n".join(x for x in d.splitlines() if not x.startswith("#include"))
-        return f"{HEAD}{inc}\n{d}\n\n{body}"
+        return own_new(f"{HEAD}{inc}\n{d}\n\n{body}", self.area)
 
 
 def called_addresses(addr: int) -> set[int]:
@@ -363,7 +443,7 @@ def cmd_write(args) -> int:
         if isinstance(lifted[a], str):
             print(f"{a:#x}: no longer lifts ({lifted[a]})")
             continue
-        area = areas.area_of(a - BASE) or ""
+        area = area_at(areas, a)
         d = out_dir(area)
         group = groups.setdefault((seg[a], d), [])
         calls = called_addresses(a)
@@ -494,7 +574,7 @@ def main(argv=None) -> int:
         return cmd_write(args)
     if args.cmd == "try":
         areas = AreaMap(read_areas_csv(), "sword")
-        area = areas.area_of(args.addr - BASE) or ""
+        area = area_at(areas, args.addr)
         _, r = attempt(args.addr, area, [args.opts] if args.opts else None)
         print(r[0], round(r[1], 3), r[2], r[4] if len(r) > 4 else "")
         if r[3]:

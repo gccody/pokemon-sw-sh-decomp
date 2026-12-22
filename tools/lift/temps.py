@@ -1,0 +1,428 @@
+"""Objects built for one use: `return Unk_165e060Value<0>();`, `f(Ref(x))`, `*p = g();`.
+
+The original builds such an object in a stack slot (or in the caller's result)
+and passes its address on. `Temporaries` (a part of shape.py's `Shaper`) finds
+the call that builds it and the one that uses it, and puts the first into the
+second's operands as an expression:
+
+    ("temp", [value], (class, "make"))    the class built from a value
+    ("temp", [address], (class, "copy"))  a copy of the object at an address
+    ("made", ...)                         a call that returns the object
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+from common import ROOT
+
+from .env import nontrivial
+from .ir import Block, LiftError, Val
+
+
+@dataclass
+class Known:
+    """A class whose definition is in the tree: used as it is, not declared again."""
+    header: str                 # as it's included
+    size: int
+    fields: dict                # (offset, size) -> name
+    provides: set = field(default_factory=set)
+    text: str = ""
+
+
+PIA_RESULT = "nn::pia::Unk_165e060"
+KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"})}
+VARIANT = "_ZN2nn3err18ErrorResultVariantC1Ev"
+ASSIGN = "_ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE"
+
+
+def provided(header: str, seen=None) -> tuple[set, str]:
+    """The classes a header (and the nn/ ones it includes) defines, and its text."""
+    seen = set() if seen is None else seen
+    p = next((q for d in ("include", "lib") if (q := ROOT / d / header).exists()), None)
+    if p is None or header in seen:
+        return set(), ""
+    seen.add(header)
+    names, text = set(), p.read_text(encoding="utf-8")
+    ns = []
+    for line in text.splitlines():
+        if m := re.match(r"namespace (\w+) \{", line):
+            ns.append(m.group(1))
+        elif line.startswith("}  // namespace"):
+            ns.pop()
+        elif m := re.match(r"(?:class|struct|enum(?: class)?) (\w+)", line):
+            names.add("::".join([*ns, m.group(1)]))
+    for h in re.findall(r"#include <(nn/\w+\.h)>", text):
+        n, t = provided(h, seen)
+        names |= n
+        text += t
+    return names, text
+
+
+def known(name: str):
+    k = KNOWN.get(name)
+    if k is not None and not k.text:
+        k.provides, k.text = provided(k.header)
+    return k
+
+
+class Temporaries:
+    """The part of `Shaper` that folds them."""
+
+    def frame(self, v):
+        """The frame offset a stack address is, None for others."""
+        v = self.resolve(v)
+        if v.op == "local":
+            return v.imm[0]
+        if v.op == "add" and v.a[1].op == "const" and (b := self.resolve(v.a[0])).op == "local":
+            k = v.a[1].imm
+            return b.imm[0] + (k if k < 1 << 63 else k - (1 << 64))
+        return None
+
+    def place(self, v, off=0):
+        """An address, comparable: a frame offset, or (value, offset)."""
+        v = self.resolve(v)
+        if (f := self.frame(v)) is not None:
+            return f + off
+        if v.op == "add" and v.a[1].op == "const":
+            k = v.a[1].imm
+            return self.resolve(v.a[0]).n, off + (k if k < 1 << 63 else k - (1 << 64))
+        return v.n, off
+
+    def callee_of(self, c):
+        if c.op not in ("call", "made") or c.snap or c.imm is None:
+            return None
+        try:
+            return self.env.callee(c.imm)
+        except LiftError:
+            return None
+
+    def imported(self, c):
+        return self.env.dyn.plt.get(c.imm - self.env.base) if c.op == "call" and not c.snap and c.imm else None
+
+    def copies(self, c):
+        """The class whose copy constructor c calls, None for another call."""
+        cal = self.callee_of(c)
+        return cal.cls if cal is not None and cal.kind == "ctor" and cal.params == [f"const {cal.cls}&"] else None
+
+    # ---- a return block that several paths share
+    def clone(self, b, i):
+        """A copy of the return block b for its i-th predecessor alone."""
+        nb = Block(b.addr)
+        new = {}
+
+        def of(v):
+            v = self.resolve(v)
+            if v is None or v.blk is not b:
+                return v
+            if v.op == "phi":
+                return self.resolve(v.a[i])
+            if v.n not in new:
+                x = new[v.n] = Val(v.op, (), v.w, v.imm, v.fp, nb)
+                x.pc, x.snap, x.va, x.moved = v.pc, v.snap, v.va, v.moved
+                x.a = [of(y) for y in v.a]
+                x.sret = of(v.sret) if v.sret is not None else None
+                if x.op == "trunc" and x.a[0].op == "const":
+                    x.op, x.imm, x.a = "const", x.a[0].imm & 0xFFFFFFFF, []
+            return new[v.n]
+        nb.ops = [of(v) for v in b.ops]
+        # in the block's order
+        for x, n in zip(nb.ops, sorted(x.n for x in nb.ops)):
+            x.n = n
+        nb.term = b.term
+        for k in ("ret_x0", "ret_x1", "ret_d0"):
+            if hasattr(b, k):
+                setattr(nb, k, of(getattr(b, k)))
+        nb.pred = [b.pred[i]]
+        return nb
+
+    def shared_tail(self, b):
+        """Whether the return block b ends building an object that its predecessors began."""
+        if b.term[0] != "ret" or len(b.pred) < 2 or len(b.ops) > 24:
+            return False
+        sr = self.f.args.get("x8")
+        if sr is not None and sr.op == "sret" and len(b.ops) <= 8 and not any(
+                (t := self.builder(v)) is not None and t[0] is sr for v in b.ops):
+            return True             # the result is built before
+        built, stored = set(), set()
+        for v in b.ops:
+            if v.op == "store" and len(v.a) == 2:
+                stored.add(self.place(v.a[0], v.imm[0]))
+                x = self.resolve(v.a[1])
+                x = self.resolve(x.a[0]) if x.op == "trunc" else x
+                if v.imm[1] == 4 and x.op == "phi" and x.blk is b and self.frame(v.a[0]) is not None:
+                    return True
+            if v.op != "call":
+                continue
+            for i, x in enumerate(v.a):
+                x = self.resolve(x)
+                if x.op == "phi" and x.blk is b and x.a and all(self.frame(y) is not None for y in x.a):
+                    return True
+                how = self.by_value(v, i) if x.op == "local" else None
+                if how is not None and how != "any" and how[0] == "value" and x.imm[0] not in built:
+                    return True
+            name = self.imported(v)
+            if name == VARIANT:
+                at = self.place(v.a[0])
+                built.add(at)
+                if (at - 4 if isinstance(at, int) else (at[0], at[1] - 4)) not in stored:
+                    return True
+            elif name == ASSIGN and self.place(v.a[0]) not in built:
+                return True
+            elif v.sret is not None and self.frame(v.sret) is not None:
+                built.add(self.frame(v.sret))
+            elif self.copies(v):
+                s = self.frame(v.a[1])
+                if self.resolve(v.a[1]).op == "phi" or s is not None and s not in built and s + 4 not in built:
+                    return True
+                built.add(self.place(v.a[0]))
+        return False
+
+    def split_tails(self):
+        done = False
+        work = list(self.f.blocks)
+        while work:
+            b = work.pop()
+            if b not in self.f.blocks or len(self.f.blocks) > 400 or not self.shared_tail(b):
+                continue
+            for i, p in enumerate(b.pred):
+                nb = self.clone(b, i)
+                self.f.blocks.append(nb)
+                p.succ[p.succ.index(b)] = nb
+                if p.term[0] == "goto" and p is not self.f.entry:
+                    self.append(p, nb)
+                    work.append(p)
+            self.f.blocks.remove(b)
+            done = True
+        return done
+
+    def append(self, a, b):
+        """b, whose only predecessor a goes nowhere else, as a's end."""
+        for v in self.f.vals():
+            if v.blk is b:
+                v.blk = a
+        a.ops += b.ops
+        a.term, a.succ, a.cases, a.default = b.term, b.succ, b.cases, b.default
+        for k in ("ret_x0", "ret_x1", "ret_d0"):
+            if hasattr(b, k):
+                setattr(a, k, getattr(b, k))
+        self.f.blocks.remove(b)
+
+    # ---- Pia's results
+    def results(self, b):
+        """The constructor of a Pia result, inlined: its value, the SDK error's constructor, and
+        that error's assignment from an empty `nn::Result`."""
+        for c in list(b.ops):
+            if self.imported(c) != ASSIGN:
+                continue
+            at, tmp = self.place(c.a[0]), self.place(c.a[1])
+            if not isinstance(tmp, int):
+                continue
+            start = at - 4 if isinstance(at, int) else (at[0], at[1] - 4)
+            i = b.ops.index(c)
+            ctor = value = empty = None
+            for v in reversed(b.ops[:i]):
+                if ctor is None and self.imported(v) == VARIANT and self.place(v.a[0]) == at:
+                    ctor = v
+                elif v.op == "store" and len(v.a) == 2 and v.imm[1] == 4:
+                    p = self.place(v.a[0], v.imm[0])
+                    if p == tmp and empty is None and self.resolve(v.a[1]).op == "const":
+                        empty = v
+                    elif p == start and value is None:
+                        value = v
+            if ctor is None or value is None or empty is None or self.resolve(empty.a[1]).imm:
+                continue
+            base, off = self.resolve(value.a[0]), value.imm[0]
+            if off:
+                base = Val("add", [base, Val("const", (), 8, off & (1 << 64) - 1)], 8, blk=b)
+            m = Val("make", [base, value.a[1]], 8, PIA_RESULT, blk=b)
+            m.n, m.pc = c.n, c.pc
+            b.ops[i] = m
+            for v in (ctor, value, empty):
+                b.ops.remove(v)
+
+    # ---- folding
+    def builder(self, v):
+        """What the effect v builds: (its address, its class or None), None for others."""
+        if v.op == "make":
+            return self.resolve(v.a[0]), v.imm
+        if v.op != "call":
+            return None
+        if v.sret is not None:
+            return self.resolve(v.sret), None
+        if (t := self.copies(v)) is not None:
+            return self.resolve(v.a[0]), t
+        return None
+
+    def expression(self, m):
+        """The builder m as an operand."""
+        if m.op == "make":
+            x = Val("temp", [m.a[1]], 8, (m.imm, "make"), blk=m.blk)
+        elif m.sret is not None:
+            x = Val("made", m.a, 8, m.imm, blk=m.blk)       # its class: the struct at .sret
+            x.snap, x.va, x.sret = m.snap, m.va, m.sret
+        else:
+            x = m.a[1]
+            t = self.copies(m)
+            if self.resolve(x).op in ("temp", "made"):
+                x = Val("temp", [x], 8, (t, "convert"), blk=m.blk)
+            else:
+                x = Val("temp", [x], 8, (t, "copy"), blk=m.blk)
+        x.n, x.pc = m.n, m.pc
+        return x
+
+    def users(self):
+        """frame offset -> [(block, effect)] of what reads or writes the object there."""
+        out = {}
+        for b in self.f.blocks:
+            for v in b.ops:
+                seen, work, fs = set(), [*v.a, *([v.sret] if v.sret is not None else [])], set()
+                while work:
+                    x = self.resolve(work.pop())
+                    if x.n in seen:
+                        continue
+                    seen.add(x.n)
+                    f = self.frame(x)
+                    if f is not None:
+                        fs.add(f)
+                    elif x not in b.ops and x.op not in ("load", "call", "callres", "atomic"):
+                        work += x.a
+                for f in fs:
+                    out.setdefault(f, []).append((b, v))
+        return out
+
+    def by_value(self, c, i):
+        """How c takes its i-th operand: "value", "ref" or None when it's neither."""
+        if c.op == "make":
+            return None
+        if c.snap:
+            return "any" if i > 1 or i == 1 and not self.is_vcall(c) else None
+        cal = self.callee_of(c)
+        if cal is None:
+            return None
+        k = i - (cal.cls is not None and not cal.static)
+        if k < 0 or k >= len(cal.params):
+            return None
+        p = cal.params[k]
+        if p.endswith("&&") or p.endswith("&") and p.startswith("const "):
+            return ("ref", p.rstrip("&").removeprefix("const "))
+        return ("value", p) if p[-1] not in "*&" and nontrivial(p) else None
+
+    def is_vcall(self, c):
+        p = self.resolve(c.a[0])
+        return p.op == "load" and self.resolve(p.a[0]).op == "load"
+
+    def temporaries(self):
+        """Fold every object that is built for one use in the same block."""
+        if not any(self.imported(v) == ASSIGN or v.op == "call" and (v.sret is not None or self.copies(v))
+                   for b in self.f.blocks for v in b.ops):
+            return
+        if self.split_tails():
+            self.order()
+            self.merge_chains(clean=False)
+            self.order()
+        for b in self.f.blocks:
+            self.results(b)
+        for b in self.f.blocks:
+            for c in list(b.ops):
+                if c.op == "call" and c in b.ops:
+                    for i in range(len(c.a) - 1, -1, -1):
+                        self.fold(b, c, i)
+        self.fold_returns()
+
+    def between(self, b, m, c):
+        """The effects from m to c that aren't loads."""
+        i, j = b.ops.index(m), b.ops.index(c)
+        return [v for v in b.ops[i + 1:j] if v.op != "load"]
+
+    def reaches(self, b, to, x, u=None):
+        """Whether control gets from the end of b to u in the block `to` with x as b left it."""
+        seen, work = set(), list(b.succ)
+        while work:
+            y = work.pop()
+            if y in seen:
+                continue
+            seen.add(y)
+            build = [v for v in y.ops if (t := self.builder(v)) is not None and t[0] is x]
+            if y is to and (u is None or not any(z.n <= u.n and z is not u for z in build) and u not in build):
+                return True
+            if not build:
+                work += y.succ
+        return False
+
+    def fold(self, b, c, i):
+        x = self.resolve(c.a[i])
+        if x.op != "local" or (how := self.by_value(c, i)) is None:
+            return
+        f = x.imm[0]
+        mine = [v for v in b.ops if (t := self.builder(v)) is not None and t[0] is x]
+        before = [m for m in mine if m.n < c.n]
+        if not before:
+            return
+        m = before[-1]
+        k = self.builder(m)[1]
+        if how != "any" and k is not None and k != how[1]:
+            return
+        if how != "any" and how[0] == "ref" and m.op == "call" and m.sret is None:
+            return              # a named copy
+        if self.between(b, m, c):
+            return
+        # its life ends with the call: what else touches it comes after another builder
+        dtors = []
+        users = self.users().get(f, ())
+        for ub, u in users:
+            if ub is not b or u is m or u is c or any(z.n <= u.n and (z.n > c.n or u.n < m.n) for z in mine):
+                continue
+            if u.n < m.n:
+                if self.reaches(b, b, x):
+                    return          # in a loop
+                continue
+            cal = self.callee_of(u)
+            if cal is None or cal.kind != "dtor":
+                return
+            dtors.append(u)
+        if not any(z.n > c.n for z in mine):
+            for ub, u in users:
+                if ub is not b and self.reaches(b, ub, x, u):
+                    return
+        e = self.expression(m)
+        c.a = list(c.a)
+        c.a[i] = e
+        if e.op == "temp":
+            self.temp_classes.add(e.imm[0])
+            if dtors:
+                self.destroyed.add(e.imm[0])
+        for u in [m, *dtors]:
+            b.ops.remove(u)
+
+    def fold_returns(self):
+        """`return <object>;` for the paths' objects built in the caller's result."""
+        sr = self.f.args.get("x8")
+        if sr is None or sr.op != "sret":
+            return
+        found = []
+        for b in self.f.blocks:
+            ms = [v for v in b.ops if (t := self.builder(v)) is not None and t[0] is sr]
+            if not ms:
+                continue
+            rest = b.ops[b.ops.index(ms[-1]) + 1:]
+            if len(ms) > 1 or b.term[0] not in ("ret", "tail") or any(
+                    v.op != "load" and ((cal := self.callee_of(v)) is None or cal.kind != "dtor"
+                                        or self.frame(v.a[0]) is None) for v in rest):
+                return
+            found.append((b, ms[0]))
+        rets = [b for b in self.f.blocks if b.term[0] in ("ret", "tail")]
+        if len(found) != len(rets) or not found:
+            return
+        ms = {m.n for _, m in found}
+        for b in self.f.blocks:
+            for v in b.ops:
+                if v.n not in ms and (sr in map(self.resolve, v.a) or v.sret is sr):
+                    return
+        self.returned = sr
+        for b, m in found:
+            e = self.expression(m)
+            if self.builder(m)[1]:
+                self.result_class = self.builder(m)[1]
+            b.ops.remove(m)
+            b.term = ("ret", e)

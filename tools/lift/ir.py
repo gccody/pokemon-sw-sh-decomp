@@ -30,7 +30,7 @@ class Val:
     its width in bytes (4 or 8; a call's result as it's read), `imm` what
     else the op needs."""
 
-    __slots__ = ("op", "a", "w", "imm", "fp", "blk", "n", "uses", "pc", "snap", "sret")
+    __slots__ = ("op", "a", "w", "imm", "fp", "blk", "n", "uses", "pc", "snap", "sret", "va", "moved")
     counter = 0
 
     def __init__(self, op, a=(), w=8, imm=None, fp=False, blk=None):
@@ -39,6 +39,8 @@ class Val:
         self.pc = 0
         self.snap = None
         self.sret = None
+        self.moved = None   # the width of the register move that kept it: "w" or "x"
+        self.va = ()        # the types of a call's variable arguments
         Val.counter += 1
         self.n = Val.counter
 
@@ -60,6 +62,8 @@ class Block:
         self.sealed = False
         self.incomplete: dict[str, Val] = {}
         self.sp_in = None
+        self.cases = None             # of a ("switch", value): each value's successor, as an index into succ
+        self.default = None           # the other values' successor, once it's known
 
     def __repr__(self):
         return f"<{self.addr:x}>"
@@ -84,7 +88,7 @@ class Func:
         seen, work = set(), []
         for b in self.blocks:
             work += b.ops
-            if b.term[0] == "cond":
+            if b.term[0] in ("cond", "switch"):
                 work.append(b.term[1])
         while work:
             v = work.pop()
@@ -140,10 +144,11 @@ class Builder:
     registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
     call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
 
-    def __init__(self, code: bytes, addr: int, env):
-        self.code, self.addr, self.env = code, addr, env
+    def __init__(self, code: bytes, addr: int, env, undup=True):
+        self.code, self.addr, self.env, self.undup = code, addr, env, undup
         self.f = Func(addr, len(code))
         self.const_memo = {}
+        self.va = ()
         self.slots: dict[int, int] = {}
 
     # ---- CFG
@@ -167,7 +172,9 @@ class Builder:
                     raise LiftError("undecoded word")
                 insns += got
                 pc += 4
-        leaders = {self.addr}
+        insns = self.atomics(insns)
+        tables = self.jump_tables(insns, end)
+        leaders = {self.addr, *(t for ts in tables.values() for t in ts)}
         for pc, mn, ops in insns:
             if mn == "b" or mn.startswith("b.") or mn in ("cbz", "cbnz", "tbz", "tbnz"):
                 t = _imm(ops[-1])
@@ -197,6 +204,9 @@ class Builder:
                 if t not in blocks or nxt is None:
                     raise LiftError("conditional tail")
                 b.succ = [blocks[t], nxt]
+            elif mn == "br" and pc in tables:
+                b.succ = list(dict.fromkeys(blocks[t] for t in tables[pc]))
+                b.cases = [b.succ.index(blocks[t]) for t in tables[pc]]
             elif mn in ("ret", "br", "trap"):
                 pass
             else:
@@ -209,8 +219,13 @@ class Builder:
                         raise LiftError("falls off the end")
                 else:
                     b.succ = [nxt]
-        # a noreturn call inside a block: cut
         entry = blocks[self.addr]
+        if any(mn == "cas" for _, mn, _ in insns):
+            self.known_flags(blocks)
+        if self.undup:
+            self.unduplicate(blocks, entry)
+            self.unmerge(blocks)
+            order = sorted(blocks)
         seen, work = {entry}, [entry]
         while work:
             b = work.pop()
@@ -234,6 +249,291 @@ class Builder:
         self.ssa()
         return self.f
 
+    @staticmethod
+    def known_flags(blocks):
+        """The result of an exclusive store as clang writes it: `mov w8, #1` or `mov w8, wzr` and
+        a test of w8 where the paths meet. Each path goes where the test sends it."""
+        def value(b, r):
+            """What b leaves in the register r, when it's a constant."""
+            for _, mn, ops in b.insns[::-1]:
+                if ops and ops[0][1:] == r[1:] and not mn.startswith(("st", "cb", "tb", "cmp", "tst")):
+                    if mn == "mov" and (ops[1].startswith("#") or ops[1][1:] == "zr"):
+                        return 0 if ops[1][1:] == "zr" else _imm(ops[1])
+                    return None
+                if mn in ("bl", "blr"):
+                    return None
+            return None
+
+        def way(j, v):
+            _, mn, ops = j.insns[-1]
+            t = v == 0 if mn == "cbz" else v != 0 if mn == "cbnz" else (v >> _imm(ops[1]) & 1) == (mn == "tbnz")
+            return j.succ[0] if t else j.succ[1]
+        again = True
+        while again:
+            again = False
+            for a in blocks.values():
+                if len(a.succ) == 2 and a.insns[-1][1] in ("cbz", "cbnz", "tbz", "tbnz"):
+                    pc, _, ops = a.insns[-1]
+                    b = Block(a.addr)
+                    b.insns = a.insns[:-1]
+                    v = value(b, ops[0])
+                    if v is not None:
+                        t = way(a, v)
+                        a.insns[-1] = (pc, "b", [f"#{t.addr:#x}"])
+                        a.succ = [t]
+                        again = True
+                elif len(a.succ) == 1:
+                    j = a.succ[0]
+                    if j is a or len(j.succ) != 2 or j.insns[-1][1] not in ("cbz", "cbnz", "tbz", "tbnz") \
+                            or any(mn != "mov" or ops[0][1:] == j.insns[-1][2][0][1:] for _, mn, ops in j.insns[:-1]):
+                        continue
+                    v = value(a, j.insns[-1][2][0])
+                    if v is None:
+                        continue
+                    t = way(j, v)
+                    if a.insns[-1][1] == "b":
+                        a.insns.pop()
+                    a.insns += [*j.insns[:-1], (j.insns[-1][0], "b", [f"#{t.addr:#x}"])]
+                    a.succ = [t]
+                    again = True
+
+    def jump_tables(self, insns, end):
+        """`br`s through a table of offsets -> their targets, one per index."""
+        out = {}
+        for i, (pc, mn, ops) in enumerate(insns):
+            if mn != "br":
+                continue
+            r, table, base = ops[0], None, None
+            back = insns[max(0, i - 40):i][::-1]
+            for _, m, o in back[:8]:
+                if m == "add" and o[0] == r and len(o) == 3 and base is None:
+                    base = o[1:]
+                elif m == "ldrsw" and base is not None and o[1].endswith("#2]"):
+                    table = o[1].strip("[]").split(",")[0]
+                    if table not in base:
+                        table = None
+                    break
+            if table is None:
+                continue
+            # the table's address: adrp and add, or in the code before
+            page = low = None
+            for _, m, o in insns[:i][::-1]:
+                if m == "add" and o[0] == o[1] == table and o[2].startswith("#") and low is None:
+                    low = _imm(o[2])
+                elif m == "adrp" and o[0] == table:
+                    page = _imm(o[1])
+                    break
+            n = None
+            for k, (_, m, _) in enumerate(back):
+                if m in ("b.hi", "b.hs"):
+                    c = next((x for x in back[k + 1:k + 6] if x[1] == "cmp"), None)
+                    if c is not None and c[2][1].startswith("#"):
+                        n = _imm(c[2][1]) + (m == "b.hi")
+                    break
+            if page is None or n is None or n > 1024:
+                raise LiftError("jump table's bounds")
+            at = page + (low or 0)
+            ts = [at + x for x in struct.unpack_from(f"<{n}i", self.env.img, at - self.env.base)]
+            if any(not self.addr <= t < end or t & 3 for t in ts):
+                raise LiftError("jump table's targets")
+            out[pc] = ts
+        return out
+
+    @staticmethod
+    def test(b):
+        """A conditional block's branch: (what it tests, successor when set, when clear)."""
+        _, mn, ops = b.insns[-1]
+        if len(b.succ) != 2 or b.succ[0] is b.succ[1]:
+            return None
+        t, f = b.succ
+        if mn in ("cbz", "cbnz"):
+            return ("cb", ops[0]), *((f, t) if mn == "cbz" else (t, f))
+        if mn in ("tbz", "tbnz"):
+            return ("tb", ops[0], ops[1]), *((f, t) if mn == "tbz" else (t, f))
+        cc = mn[2:]
+        if cc in ("ne", "hs", "hi", "ge", "gt", "pl", "vc"):
+            return ("b", COND_INV[cc]), f, t
+        return ("b", cc), t, f
+
+    def unduplicate(self, blocks, entry):
+        """Undo tail duplication: clang copies a short block that ends in a branch into the
+        predecessors that jump to it. Copies (one test, the same successors, the same
+        instructions before it) become one block again."""
+        # blocks of a `b` alone aren't there
+        for b in blocks.values():
+            for k, s in enumerate(b.succ):
+                seen = set()
+                while len(s.insns) == 1 and s.insns[0][1] == "b" and s.succ and s not in seen:
+                    seen.add(s)
+                    s = s.succ[0]
+                b.succ[k] = s
+        while True:
+            reach, work = {entry}, [entry]
+            while work:
+                for s in work.pop().succ:
+                    if s not in reach:
+                        reach.add(s)
+                        work.append(s)
+            groups: dict = {}
+            for a in sorted(blocks):
+                b = blocks[a]
+                if b in reach and (t := self.test(b)) is not None:
+                    groups.setdefault((t[0], t[1].addr, t[2].addr), []).append(b)
+            for (t, *_), g in groups.items():
+                if self.join(blocks, t, g):
+                    break
+            else:
+                return
+
+    def unmerge(self, blocks):
+        """Undo tail merging of virtual calls: `blr x8` alone is shared by the paths that loaded
+        different slots into x8. Each gets its own."""
+        for b in list(blocks.values()):
+            pred = [p for p in blocks.values() if b in p.succ]
+            if len(pred) < 2 or any(len(p.succ) != 1 for p in pred):
+                continue
+            written = set()
+            for i, (_, mn, ops) in enumerate(b.insns[:6]):
+                if mn == "bl":
+                    break
+                if mn in ("blr", "br"):
+                    if ops[0] in written:
+                        break
+                    if mn == "br" and len(b.insns) != i + 1:
+                        break
+                    if b.succ or mn == "br":
+                        for p in pred:
+                            if p.insns[-1][1] == "b":
+                                p.insns.pop()
+                            p.insns += b.insns[:i + 1]
+                            if mn == "br":
+                                p.succ = []
+                        b.insns = b.insns[i + 1:]
+                        if not b.insns and mn == "blr":
+                            b.insns = [(b.addr, "b", [f"#{b.succ[0].addr:#x}"])]
+                    break
+                if ops:
+                    written.add(ops[0].replace("w", "x"))
+
+    def join(self, blocks, t, g) -> bool:
+        for i, a in enumerate(g):
+            for b in g[i + 1:]:
+                x, y = [q[1:] for q in a.insns[:-1]], [q[1:] for q in b.insns[:-1]]
+                k = 0
+                while k < min(len(x), len(y)) and x[-1 - k] == y[-1 - k]:
+                    k += 1
+                if t[0] == "b" and not any(q[0] in ("cmp", "cmn", "tst", "ccmp", "ccmn", "fcmp", "subs", "ands")
+                                           for q in x[len(x) - k:]):
+                    continue
+                if any(q[0] in ("rmw", "cas") or "sp" in "".join(q[1]) and q[0] in ("add", "sub")
+                       for q in x[len(x) - k:]):
+                    continue
+                if k == len(x):
+                    a, b = b, a
+                if k == len(b.insns) - 1:
+                    m = b       # all of it: the block the others jump to
+                else:
+                    n = len(b.insns) - 1 - k
+                    m = Block(b.insns[n][0])
+                    m.insns, m.succ = b.insns[n:], b.succ
+                    b.insns = b.insns[:n]
+                    b.succ = [m]
+                    if m.addr in blocks:
+                        raise LiftError("tail at a block")
+                    blocks[m.addr] = m
+                n = len(a.insns) - 1 - k
+                if n:
+                    a.insns = a.insns[:n]
+                    a.succ = [m]
+                else:
+                    a.insns = [(a.addr, "b", [f"#{m.addr:#x}"])]
+                    a.succ = [m]
+                return True
+        return False
+
+    ORDERS = {("ldaxr", "stlxr"): "ACQ_REL", ("ldxr", "stxr"): "RELAXED", ("ldaxr", "stxr"): "ACQUIRE",
+              ("ldxr", "stlxr"): "RELEASE"}
+
+    def atomics(self, insns):
+        try:
+            return self.exclusives(insns)
+        except IndexError:
+            raise LiftError("exclusive access") from None
+
+    def exclusives(self, insns):
+        """The exclusive-access loops as one pseudo instruction each: `rmw` (order, size,
+        old, address, operation or None, its result, its operand) and `cas` (order, size, old,
+        address, expected, new, weak), whose flags are `eq` when it stored."""
+        out, i = [], 0
+        while i < len(insns):
+            pc, mn, ops = insns[i]
+            kind = mn[:-1] if mn[-1:] in "bh" else mn
+            if kind not in ("ldxr", "ldaxr"):
+                out.append(insns[i])
+                i += 1
+                continue
+            size = {"b": 1, "h": 2}.get(mn[-1]) or self.width(ops[0])
+            j = i + 1
+            early = []              # scheduled between the load and its test: they don't need it
+            while insns[j][1] in ("add", "sub", "mov", "orr", "and", "sxtw") and insns[j + 1][1] in (
+                    "cmp", "add", "sub", "mov", "orr", "and", "sxtw") and not any(
+                        ops[0][1:] == o[1:] for o in insns[j][2]):
+                early.append(insns[j])
+                j += 1
+            if early:
+                if insns[j][1] != "cmp":
+                    early, j = [], i + 1
+            zero = insns[j][1] == "cbnz" and insns[j][2][0][1:] == ops[0][1:] and insns[j + 1][1].startswith(("stxr", "stlxr"))
+            if zero:                # expected 0
+                insns = [*insns[:j], (insns[j][0], "cmp", [ops[0], ops[0][0] + "zr"]), (insns[j][0], "b.ne", insns[j][2][1:]),
+                         *insns[j + 1:]]
+            if insns[j][1] == "cmp" and insns[j][2][0][1:] == ops[0][1:] and insns[j + 1][1] == "b.ne":
+                cmp, fail, mid = insns[j], insns[j + 1], []
+                j += 2
+                while insns[j][1] in ("add", "sub", "mov", "orr", "and", "sxtw"):
+                    mid.append(insns[j])
+                    j += 1
+                st, br = insns[j], insns[j + 1]
+                if not st[1].startswith(("stxr", "stlxr")) or st[2][2] != ops[1] or br[1] not in ("cbz", "cbnz") \
+                        or br[2][0] != st[2][0]:
+                    raise LiftError(mn)
+                order = self.ORDERS[(kind, "stlxr" if st[1].startswith("stlxr") else "stxr")]
+                strong = br[1] == "cbnz" and _imm(br[2][1]) == pc
+                mid = early + mid       # what jumps to the load comes to the first of them
+                out += [(pc if k == 0 else x[0], *x[1:]) for k, x in enumerate(mid)]
+                ext = cmp[2][2:] if len(cmp[2]) > 2 else []
+                out.append((st[0] if mid else pc, "cas", [order, size, ops[0], ops[1], cmp[2][1], st[2][1], not strong, ext]))
+                if strong:
+                    out.append((br[0], "b.ne", fail[2]))
+                elif br[1] == "cbz":
+                    out.append((fail[0], "b.ne", fail[2]))
+                    out.append((fail[0] + 4, "b", [br[2][1]]))
+                else:
+                    out.append((br[0], "b.ne", fail[2]))
+                i = j + 2
+                continue
+            op = None
+            if not insns[j][1].startswith(("stxr", "stlxr")):
+                op = insns[j]
+                j += 1
+            st, br = insns[j], insns[j + 1]
+            if not st[1].startswith(("stxr", "stlxr")) or st[2][2] != ops[1] or br[1] != "cbnz" \
+                    or br[2][0] != st[2][0] or _imm(br[2][1]) != pc or op is not None and (
+                        op[2][0][1:] != st[2][1][1:] or op[2][1][1:] != ops[0][1:]):
+                raise LiftError(mn)
+            order = self.ORDERS[(kind, "stlxr" if st[1].startswith("stlxr") else "stxr")]
+            out.append((pc, "rmw", [order, size, ops[0], ops[1], op, st[2][1]]))
+            i = j + 2
+        return out
+
+    def atomic(self, kind, order, size, reg, mem, a=()):
+        base, off, idx = self.address(mem)
+        if base.op == "sp" or idx is not None:
+            raise LiftError("atomic on the stack")
+        w = max(4, size)
+        v = self.new("atomic", [base, *a], w, (off, size, kind, order))
+        return self.effect(v)
+
     # ---- the stack: which slots are address-taken
     def scan_stack(self):
         """sp at each block's start, and the stack addresses that escape."""
@@ -251,6 +551,8 @@ class Builder:
             seen.add(b)
             sp, fp = b.sp_in, b.fp_in
             for _, mn, ops in b.insns:
+                if mn in ("rmw", "cas"):
+                    continue
                 if mn in ("add", "sub", "mov") and ops[0][0] == "x" and ops[0] != "x29" and ops[1] in ("sp", "x29"):
                     at = sp if ops[1] == "sp" else fp
                     if at is not None and (len(ops) == 2 or len(ops) == 3 and ops[2].startswith("#")):
@@ -390,7 +692,7 @@ class Builder:
             if x is same or x is phi:
                 continue
             if same is not None:
-                if same.op == "const" and x.op == "const" and same.imm == x.imm:
+                if same.op == x.op and x.op in ("const", "got", "addr") and same.imm == x.imm:
                     continue
                 return phi
             same = x
@@ -717,16 +1019,41 @@ class Builder:
             for r in sig:
                 v = self.get(r)
                 args.append(v)
+            self.va = ()
+            k = self.env.variadic(target)
+            if k is not None:
+                fmt = self.address_of(args[k])
+                if fmt is None:
+                    raise LiftError("format that isn't a literal")
+                self.va = tuple(self.env.format_types(fmt))
+                x, d = len(args), 0
+                for t in self.va:
+                    if t == "f64":
+                        args.append(self.get(f"d{d}"))
+                        d += 1
+                    else:
+                        if x > 7:
+                            raise LiftError("variable arguments on the stack")
+                        args.append(self.get(("w" if t in ("u32", "s32") else "x") + str(x)))
+                        x += 1
+                if d > 8:
+                    raise LiftError("variable arguments on the stack")
             return args, None
         return [], snap
+
+    def address_of(self, v):
+        v = self.resolve(v)
+        return v.imm if v.op in ("got", "addr") else None
 
     def do_call(self, target, ptr=None, tail=False, br=None, br_reg=None):
         args, snap = self.call_args(target)
         x8 = self.cur.regs.get("x8")
         x8 = self.resolve(x8) if x8 is not None else None
         c = self.new("call", args, 8, target)
-        if x8 is not None and x8.op in ("local", "sret") and (
-                self.env.takes_x8(target) if target is not None else br_reg not in (8, None)):
+        if target is not None:
+            c.va = self.va
+        if x8 is not None and (self.env.takes_x8(target) and x8.op in ("local", "sret", "add", "arg", "load", "phi", "callres")
+                               if target is not None else br_reg not in (8, None) and x8.op in ("local", "sret")):
             c.sret = x8
         if target is None:
             # all that may be arguments: which are is known once the phis are (shape.py, Shaper.vcalls)
@@ -747,7 +1074,45 @@ class Builder:
     def step(self, b, pc, mn, ops):
         get, put, const = self.get, self.put, self.const
         W = self.width(ops[0]) if ops else 8
-        if mn in ("nop",):
+        if mn in ("nop", "clrex"):
+            return False
+        if mn in ("ldar", "ldarb", "ldarh"):
+            size = {"b": 1, "h": 2}.get(mn[-1]) or W
+            put(ops[0], self.atomic("load", "ACQUIRE", size, ops[0], ops[1]))
+            return False
+        if mn in ("stlr", "stlrb", "stlrh"):
+            self.atomic("store", "RELEASE", {"b": 1, "h": 2}.get(mn[-1]) or W, ops[0], ops[1], [get(ops[0])])
+            return False
+        if mn == "rmw":
+            order, size, old, mem, op, new = ops
+            if op is None:
+                put(old, self.atomic("exchange", order, size, old, mem, [get(new)]))
+                return False
+            _, m, o = op
+            kind = {"add": "add", "sub": "sub", "subs": "sub", "adds": "add", "and": "and", "orr": "or",
+                    "eor": "xor", "ands": "and"}.get(m)
+            if kind is None or len(o) > 3 or m == "adds":
+                raise LiftError("atomic " + m)
+            w = self.width(o[0])
+            y = const(_imm(o[2]), w) if o[2].startswith("#") else get(o[2])
+            v = self.atomic(kind, order, size, old, mem, [y])
+            put(old, v)
+            res = self.binop(kind, v, y)
+            put(o[0], res)
+            if m == "subs":
+                self.flags("sub", v, y)
+            elif m == "ands":
+                self.flags("and", v, y)
+            return False
+        if mn == "cas":
+            order, size, old, mem, want, new, weak, ext = ops
+            w = self.width(old)
+            x = const(_imm(want), w) if want.startswith("#") else get(want)
+            v = self.atomic("cas", order, size, old, mem, [x, get(new)])
+            v.imm = (*v.imm, weak)
+            ok = self.new("casok", [v], 4)
+            put(old, v)
+            self.flags("sub", ok, const(1, 4))
             return False
         if mn in ("mov", "movz") and len(ops) == 2 or mn == "orr" and False:
             d, s = ops
@@ -758,6 +1123,9 @@ class Builder:
                 put(d, const(_imm(s), W))
             elif d[0] in "wx" and s[0] in "wxs" and s != "sp" and s[0] != "s" or s == "sp":
                 v = get(s)
+                raw = v.a[0] if v.op == "trunc" else v
+                if raw.op in ("arg", "callres") and raw.moved != "x" and int(s[1:] if s[1:].isdigit() else 31) < 8:
+                    raw.moved = s[0]
                 if d[0] == "w" and v.w == 4 and v.op == "trunc" and v.a[0].op == "zext":
                     v = v.a[0].a[0]
                 put(d, v)
@@ -981,6 +1349,16 @@ class Builder:
             return True
         elif mn == "br":
             v = get(ops[0])
+            if b.cases is not None:
+                x = next((y for y in v.a if y.op in ("load", "sext")), None) if v.op == "add" else None
+                x = x.a[0] if x is not None and x.op == "sext" else x
+                if x is None or len(x.a) != 2:
+                    raise LiftError("jump table's index")
+                x = x.a[1]
+                if x.op != "shl" or x.a[1].imm != 2:
+                    raise LiftError("jump table's index")
+                b.term = ("switch", x.a[0])
+                return True
             if v.op != "load":
                 raise LiftError("jump table")
             c = self.do_call(None, v, tail=True, br=int(ops[0][1:]), br_reg=int(ops[0][1:]))
@@ -1011,6 +1389,8 @@ class Builder:
         """sp after the instruction at pc, replaying the block (scan_stack checked it)."""
         sp, fp = b.sp_in, b.fp_in
         for p, mn, ops in b.insns:
+            if mn in ("rmw", "cas"):
+                continue
             if mn in ("sub", "add") and ops[0] == "sp" and ops[1] == "sp":
                 sp += (_imm(ops[2]) if len(ops) == 3 else _imm(ops[2]) << 12) * (1 if mn == "add" else -1)
             elif mn in ("sub", "add", "mov") and ops[0] == "sp" and ops[1] == "x29":
