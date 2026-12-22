@@ -20,7 +20,7 @@ from common import ROOT
 from .env import CLASSES, nontrivial
 from .layouts import plain
 from .ir import RETS, Block, LiftError, Val
-from .labels import NAME
+from .labels import NAMES
 from .refs import REF
 from .webs import WIDTHS
 
@@ -776,7 +776,7 @@ class Temporaries:
         x = self.resolve(c.a[i])
         if x.op != "local":
             return
-        how = self.by_value(c, i) or (("ref", NAME) if x.n in self.hashed_objects else None)
+        how = self.by_value(c, i) or (("ref", self.hashed_objects[x.n]) if x.n in self.hashed_objects else None)
         if how is None:
             return
         f = x.imm[0]
@@ -788,7 +788,7 @@ class Temporaries:
         m = before[-1]
         new = self.builder(m) is None
         k = how[1] if new else self.builder(m)[1]
-        if how != "any" and k is not None and k != how[1] and not (k == NAME and how[0] == "ref"):
+        if how != "any" and k is not None and k != how[1] and not (k in NAMES and how[0] == "ref"):
             return
         if how != "any" and how[0] == "ref" and m.op == "call" and m.sret is None:
             return              # a named copy

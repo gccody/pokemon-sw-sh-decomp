@@ -28,12 +28,13 @@ from .members import MEMBER
 from .bitreads import READ
 from .pairs import Pairs
 from .hashes import BASIS, HASH
-from .labels import NAME
+from .labels import NAME, NAMES
+from .movednames import NAME as MOVED
 from .news import text as making
 from .sigs import EMPTY
 from .spawns import STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, current, labels, rings, safebool, statics, vectors
+from . import absent, argblocks, blank, current, labels, movednames, rings, safebool, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -472,8 +473,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             elif v.op == "temp" and v.imm[1] == "convert":
                 if v.a[0].op == "made":
                     self.name_struct(self.struct(v.a[0].sret), v.imm[0])
-            elif v.op == "release" and v.imm == NAME:
-                self.name_struct(self.struct(v.a[0]), NAME)
+            elif v.op == "release" and v.imm in NAMES:
+                self.name_struct(self.struct(v.a[0]), v.imm)
             elif v.op == "release":
                 self.reference(v.a[0])
             elif v.op == "local" and v.n in self.shape.argblocks:
@@ -910,13 +911,13 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         sh = self.shape
         for v in self.vals:
             if v.op in ("call", "made") and v.sret is not None and v.sret.n in sh.hashed_objects:
-                self.name_struct(self.struct(v.sret), NAME)
+                self.name_struct(self.struct(v.sret), sh.hashed_objects[v.sret.n])
             if v.op == "load" and v.a[0].op == "made":
                 self.name_struct(self.struct(v.a[0]), NAME)
             for x in v.a[1:] if v.op == "make" and v.imm == NAME else v.a if v.op == "temp" and v.imm == (NAME, "make") else ():
                 if self.copies_name(x):
                     self.node(x).ptr = True
-        self.classy = bool(sh.scoped - sh.hashed_objects or sh.counts or sh.taken)
+        self.classy = bool(sh.scoped - sh.hashed_objects.keys() or sh.counts or sh.taken)
         if not self.classy:
             return
         slots = [v for v in sh.all if v.n in sh.scoped and v.n not in sh.hashed_objects]
@@ -1037,8 +1038,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.find(self.struct(x.a[0]).fields.setdefault((x.imm[0], 1), T())).isbool = True
             if x.op == "made" and p.endswith("&") and not p.endswith("&&"):
                 self.name_struct(self.struct(x.sret), p[:-1].removeprefix("const "))
-            elif x.op == "made" and nontrivial(p):
-                self.name_struct(self.struct(x.sret), p)
+            elif x.op == "made" and (nontrivial(p) or p == MOVED + "&&"):
+                self.name_struct(self.struct(x.sret), p.rstrip("&"))
             if x.op in ("temp", "made", "either", "rvalue"):
                 continue
             if p and p[-1] in "*&" and x.op != "const":
@@ -1385,6 +1386,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return rings.links(self, s, o) + "*"
         if s.named == NAME and self.shape.hashed_objects and off in labels.TYPES:
             return labels.TYPES[off]
+        if s.named == MOVED and MOVED in self.shape.name_texts and off in movednames.TYPES:
+            return movednames.TYPES[off]
         t = self.find(s.fields[(off, size)])
         if size < 4:
             if size == 1 and t.isbool and not t.notbool:
@@ -2444,7 +2447,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     c = t.rstrip("&").removeprefix("const ")
                     if t.endswith("&&"):
                         raise LiftError("a name as " + t[:20])
-                    if c != NAME:
+                    if c != (NAME if x.op == "temp" else self.shape.hashed_objects[x.sret.n]):
                         self.addressed = True
                         e = f"Unk_AddressOf({e})"
                         if t.endswith("&"):
@@ -2468,7 +2471,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if x.op == "rvalue":
                 y = x.a[0]
                 e = self.ex(y, x.imm)
-                texts.append(e[0] if y.op in ("const", "fconst") else f"static_cast<{x.imm}>({e[0]})" if e[2] in SIZE else
+                texts.append(e[0] if y.op in ("const", "fconst") or e[2] == x.imm else f"static_cast<{x.imm}>({e[0]})" if e[2] in SIZE else
                              f"reinterpret_cast<{x.imm}>({e[0]})")
                 continue
             e = self.ex(x, t if t in SIZE or t.endswith("*") else None)
@@ -2486,7 +2489,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 w = self.env.byvalue(t)
                 e = (f"{t}{{{self.cast(e, w)[0] if x.op != 'const' else e[0]}}}", 16, t)
             elif t.endswith("&"):
-                e = self.ex(x, t.rstrip("&").replace("const ", "") + "*")
+                e = self.ex(x, (w[:-6] if (w := t.rstrip("&")).endswith("* const") else w.replace("const ", "")) + "*")
                 e = (e[0][1:], 16, t) if re.fullmatch(r"&\w+", e[0]) else (f"*{self.p(e, 15)}", 15, t)
                 if t.endswith("&&"):
                     e = (f"static_cast<{t}>({e[0]})", 16, t)
@@ -2722,7 +2725,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 out.append(("text", f"{current.NAME} {nm}({self.ex(s[1].a[1], 'void*')[0]});", here))
                 self.mention(out[-1][1], here)
                 continue
-            if k in ("make", "release") and s[1].imm == NAME:
+            if k in ("make", "release") and s[1].imm in NAMES:
                 if k == "release" or s[1].a[0].n not in self.shape.scoped:
                     raise LiftError("a name out of its scope")
                 nm = self.object(s[1].a[0])
@@ -4210,6 +4213,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.shape.spawned:
             d.raw |= self.shape.spawned
             d.raw["Unk_239a418_StepRefs"] = STEP
+        d.raw |= self.shape.name_texts
+        for nm in self.shape.name_texts:
+            d.structs.pop(nm, None)
+            d.types.discard(nm)
         if self.shape.newly:
             self.classy = True
             d.raw["Unk_e7c160_New"] = making(self.shape.newly)
@@ -4269,15 +4276,15 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.raw[nm] = rings.text(nm)
         if "Unk_CountBy" in self.helpers:
             d.includes.add("<atomic>")
-        if self.shape.hashed_objects:
+        if NAME in self.shape.hashed_objects.values():
             d.raw[NAME] = labels.declared(bool(self.shape.name_copies))
             if NAME in methods:
                 raise LiftError("a name's functions")
             d.structs.pop(NAME, None)
             d.types.discard(NAME)
-            if self.addressed:
-                d.raw["Unk_AddressOf"] = labels.ADDRESS
-        if self.classy or NAME in d.raw or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
+        if self.addressed:
+            d.raw["Unk_AddressOf"] = labels.ADDRESS
+        if self.classy or NAME in d.raw or MOVED in d.raw or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
             d.includes.add("<functional>")

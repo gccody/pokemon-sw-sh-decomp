@@ -14,8 +14,10 @@ from __future__ import annotations
 
 from .hashes import BASIS, PRIME
 from .ir import Val
+from .movednames import NAME as MOVED
 
 NAME = "Unk_5cfaf0_Name"
+NAMES = (NAME, MOVED)
 OWNER = 0x18                    # the string object's reference in a name
 CLASS = """struct Unk_5cfaf0_Name {
     static constexpr u64 Hash(const char* str) {
@@ -44,8 +46,9 @@ COPIES = """    Unk_5cfaf0_Name(const Unk_5cfaf0_Name& other)
             Unk_CountOf(other.field_18)->vf2();
     }
 """
-ADDRESS = """inline void* Unk_AddressOf(const Unk_5cfaf0_Name& name) {
-    return const_cast<Unk_5cfaf0_Name*>(&name);
+ADDRESS = """template <typename T>
+inline void* Unk_AddressOf(const T& name) {
+    return const_cast<T*>(&name);
 }"""
 
 
@@ -204,20 +207,20 @@ class Labels:
         def held(p, at):
             """Whether p leaves the name at `at` made."""
             for v in reversed(p.ops):
-                if v.op == "call" and v.sret is not None and self.frame(v.sret) == at or v.op == "make" and v.imm == NAME and self.frame(v.a[0]) == at:
+                if v.op == "call" and v.sret is not None and self.frame(v.sret) == at or v.op == "make" and v.imm in NAMES and self.frame(v.a[0]) == at:
                     return True
-                if v.op == "release" and v.imm == NAME and self.frame(v.a[0]) == at:
+                if v.op == "release" and v.imm in NAMES and self.frame(v.a[0]) == at:
                     return False
             return False
         work = [b for b in self.f.blocks if len(b.pred) > 1]
         while work:
             b = work.pop()
             v = next((v for v in b.ops if v.op != "load"), None)
-            if v is None or v.op != "release" or v.imm != NAME or any(p is b or p.term[0] != "goto" or not held(p, self.frame(v.a[0])) for p in b.pred):
+            if v is None or v.op != "release" or v.imm not in NAMES or any(p is b or p.term[0] != "goto" or not held(p, self.frame(v.a[0])) for p in b.pred):
                 continue
             b.ops.remove(v)
             for p in b.pred:
-                u = Val("release", list(v.a), 8, NAME, blk=p)
+                u = Val("release", list(v.a), 8, v.imm, blk=p)
                 u.n, u.pc = max(x.n for x in p.ops) + 0.5, v.pc
                 p.ops.append(u)
             work += [b, *(p for p in b.pred if len(p.pred) > 1)]

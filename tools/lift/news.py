@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from .ir import Val
 from .refs import REF
-from .spawns import Walk
+from .walks import Walk
 
 ALLOCATOR, NAME, RETURNED = "Unk_e7c160", "Unk_e7c160_New", "Unk_e7c160_Next"
 OTHER = 0x2c8       # where a state has the object that the second reference comes from

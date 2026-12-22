@@ -42,6 +42,7 @@ from .labels import Labels
 from .locks import Locks
 from .lookups import lookups
 from .members import Members
+from .movednames import MovedNames
 from .news import News
 from .nullpaths import NullPaths
 from .order import arrange, carried
@@ -88,7 +89,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current):
+class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -118,6 +119,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.temp_classes, self.destroyed = set(), set()
         self.handing = set()        # calls made in an inline function that got their arguments by value (temps.py)
         self.taken = set()          # calls whose reference is given up at once
+        self.dropped_names = {}     # frame offset -> the slot of a name that dies (movednames.py)
+        self.name_texts = {}        # what movednames.py's calls need: a class and a function
         self.newly = {}             # the functions of Unk_New that news.py's templates call -> the class of the object
         self.spawned = {}           # the inline templates of spawns.py that are called -> their texts
         self.locked = {}            # the type getters of locks -> the address of one that isn't inline
@@ -125,8 +128,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.renewed = set()          # those with a slot of their own
         self.slots = {}             # the stack slots that hold references (refs.py)
         self.labelled = {}          # and hashed names (labels.py)
-        self.hashed_objects = set()
         self.name_copies = set()
+        self.hashed_objects = {}         # -> their class
         self.lapsed = {}             # the calls whose statements such a name's life ends with -> where it does
         self.counts = False         # whether some reference is an object
         self.scoped, self.bare = set(), set()
@@ -2652,6 +2655,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.texts()
         self.member_calls()
         self.vcalls()
+        self.moved_names()
         self.vinits()
         self.member_pointers()
         self.members()
