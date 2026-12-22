@@ -4065,6 +4065,29 @@ clang did, so that the C++ says what the source said:
   is loaded, a `select`'s first arm is the one computed first, and an address
   or value computed before a call and used after it has a local.
 
+The fifth batch added:
+
+- **References** (`tools/lift/refs.py`). Nearly a third of the undecompiled
+  functions keep a gflib3 reference on the stack: a null check and a call of
+  slot 2 of the interface at +0x48 where it's made, slot 3 where it dies. Each
+  slot becomes an object of `Unk_239a418_Ref<T>`, a temporary where one call
+  uses it (`f(Ref(p))`, `c ? g() : Ref()`) and a block of its own where its
+  life ends before the function does. Calls that return one get it in `x8`.
+- **Checks that abort.** clang merges the `abort()`s of a function. The compare
+  tells the spelling: `if (n >= 16) abort();` ends as `cmp #0x10 ; b.hs`, and
+  `if (n < 16) { ... } else abort();` as `cmp #0xf ; b.hi`.
+- **Arguments read first.** `mov w3, #8 ; ldr x8, [x8, #0x18]` rather than the
+  other way round says that the call's arguments were loaded before its
+  object, as an inlined `deallocate(p, n)` does.
+- **An address from some blocks before.** `add x9, x19, #N ; stp xzr, xzr,
+  [x9, #0x10] ; stp xzr, xzr, [x9]` right after the test of a member, next to
+  others written `str xzr` four times: the pointer was computed at least two
+  blocks up. One block up, clang moves it down and folds it.
+- **Known nulls.** Where a pointer was tested, clang's value for it is the
+  constant 0. A store of the pointer itself there (`str x21` and not `str
+  xzr`) was threaded late: the source has one store for both paths.
+- **Arrays** of what a pointer steps by, when it reads more than one element.
+
 The files are placeholders all through: when a class becomes known, move its
 functions out by hand and `claims.py` drops the generated copies.
 

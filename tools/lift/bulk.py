@@ -154,26 +154,40 @@ def moves(f, real, least):
                 run = [ps.pop(0)]
                 while ps and ps[0][1].imm[0] == run[-1][1].imm[0] + run[-1][1].imm[1]:
                     run.append(ps.pop(0))
-                lo, hi = run[0][1].imm[0], run[-1][1].imm[0] + run[-1][1].imm[1]
-                if hi - lo < least or len(run) < 2:
-                    continue
-                groups, g = 1, []
-                for p in run:
-                    if max(x.n for x, _ in [*g, p]) > min(t.n for _, t in [*g, p]):
-                        groups, g = groups + 1, []
-                    g.append(p)
-                if groups > (hi - lo + 31) // 32:
-                    continue
-                gone = {x for p in run for x in p}
-                first, last = min(x.n for x, _ in run), max(t.n for _, t in run)
-                if any(first < e.n < last and e not in gone and e.op != "load" for e in b.ops):
-                    continue
-                dst, src = real(run[0][1].a[0]), real(run[0][0].a[0])
-                new = Val("copy16", [at(dst, lo, b), at(src, lo - d, b)], hi - lo, hi - lo, blk=b)
-                f0 = min((t for _, t in run), key=lambda t: t.n)
-                new.n, new.pc = f0.n, f0.pc
-                b.ops[b.ops.index(f0)] = new
-                b.ops = [t for t in b.ops if t not in gone]
+                # the members before and after a struct may be copied next to it
+                n = len(run)
+                parts = [(i, j) for i in range(min(n, 4)) for j in range(max(n - 3, i + 2), n + 1)]
+                for i, j in sorted(parts, key=lambda p: p[0] - p[1]):
+                    if whole(b, run[i:j], d, real, least):
+                        ps = run[j:] + ps
+                        break
+
+
+def whole(b, run, d, real, least):
+    """Turns the moves `run` into one struct's copy, if clang could have made them from it."""
+    lo, hi = run[0][1].imm[0], run[-1][1].imm[0] + run[-1][1].imm[1]
+    if hi - lo < least or len(run) < 2:
+        return False
+    groups, g = 1, []
+    for p in run:
+        if max(x.n for x, _ in [*g, p]) > min(t.n for _, t in [*g, p]):
+            groups, g = groups + 1, []
+        g.append(p)
+    if groups > (hi - lo + 31) // 32:
+        return False
+    gone = {x for p in run for x in p}
+    first, last = min(x.n for x, _ in run), max(t.n for _, t in run)
+    dst, src = real(run[0][1].a[0]), real(run[0][0].a[0])
+    if any(first < e.n < last and e not in gone and e.op != "load" and not (
+            e.op == "store" and len(e.a) == 2 and real(e.a[0]) is dst and (e.imm[0] >= hi or e.imm[0] + e.imm[1] <= lo))
+            for e in b.ops):
+        return False
+    new = Val("copy16", [at(dst, lo, b), at(src, lo - d, b)], hi - lo, hi - lo, blk=b)
+    f0 = min((t for _, t in run), key=lambda t: t.n)
+    new.n, new.pc = f0.n, f0.pc
+    b.ops[b.ops.index(f0)] = new
+    b.ops = [t for t in b.ops if t not in gone]
+    return True
 
 
 def left_over(f, real):

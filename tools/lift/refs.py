@@ -1,0 +1,573 @@
+"""gflib3's references (`Unk_239a418_Ref`): objects of a class, not tests and calls.
+
+A reference held in a stack slot adds one to its object's count where it's
+made (slot 2 of the vtable at +0x48) and drops it, with the slot cleared, at
+the end of its scope (slot 3), each behind a null check:
+
+    str x0, [sp]; cbz x0, 1f; ldr x8, [x0, #0x48]!; ldr x8, [x8, #0x10]; blr x8; 1:
+
+`Refs` (a part of shape.py's `Shaper`) makes one effect of each: `make` of
+(the slot, the pointer) with the class REF, and `release` of the slot.
+temps.py then folds what's built for one argument, and `scopes` puts the rest
+in blocks of their own, so that the class's destructor does the releasing.
+What isn't nested that way calls helpers on the bare pointer (RELEASE)."""
+from __future__ import annotations
+
+from .ir import Val
+
+REF = "Unk_239a418_Ref<"
+COUNT = """struct Unk_239a418_Count {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
+    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
+}"""
+CLASS = """template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref() : m_ptr(nullptr) {}
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+    }
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr != nullptr)
+            Unk_CountOf(m_ptr)->vf2();
+    }
+    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
+    template <typename U>
+    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Release() {
+        T* ptr = m_ptr;
+        m_ptr = nullptr;
+        return ptr;
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};"""
+RETAIN = """template <typename T>
+inline void Unk_Retain(T*& slot, T* ptr) {
+    slot = ptr;
+    if (ptr != nullptr)
+        Unk_CountOf(ptr)->vf2();
+}"""
+RELEASE = """template <typename T>
+inline void Unk_Release(T*& slot) {
+    if (slot != nullptr) {
+        Unk_CountOf(slot)->vf3();
+        slot = nullptr;
+    }
+}"""
+EXITS = ("ret", "break", "continue", "goto", "tail")
+
+
+class Refs:
+    """The part of `Shaper` that finds them."""
+
+    def counted(self, a, q):
+        """(the slot of its vtable, the store that follows) of the call the block a makes to count
+        q's references, None when that isn't all it does."""
+        call = [v for v in a.ops if v.op == "call"]
+        rest = [v for v in a.ops if v.op == "store"]
+        if len(call) != 1 or not call[0].snap or len(rest) > 1 or len(a.ops) > 5:
+            return None
+        c = call[0]
+        fn = self.resolve(c.a[0])
+        if fn.op != "load" or fn.imm[1] != 8 or fn.imm[0] not in (0x10, 0x18):
+            return None
+        vt = self.resolve(fn.a[0])
+        q = self.resolve(q)
+        if vt.op != "load" or self.place(vt.a[0], vt.imm[0]) != (q.n, 0x48) or self.place(c.a[1]) != (q.n, 0x48):
+            return None
+        if any(v not in (c, fn, vt, *rest) for v in a.ops):
+            return None
+        if rest and (rest[0].n < c.n or rest[0].imm[1] != 8 or not self.zero(rest[0].a[1]) or len(rest[0].a) != 2):
+            return None
+        return fn.imm[0] >> 3, rest[0] if rest else None
+
+    def unshare(self):
+        """The counting that several null checks share (clang merges the ends of blocks): one for each."""
+        for a in list(self.f.blocks):
+            if len(a.pred) < 2 or a.term[0] != "goto" or a.succ[0] is a or not 3 <= len(a.ops) <= 4:
+                continue
+            qs = []
+            for p in a.pred:
+                t = self.resolve(p.term[1]) if p.term[0] == "cond" else None
+                if t is None or t.op != "cond" or t.imm[0] not in ("eq", "ne") or not self.zero(t.a[1]) or t.imm[1] != "sub" \
+                        or p.succ[0 if t.imm[0] == "ne" else 1] is not a or p.succ[0] is p.succ[1]:
+                    break
+                qs.append(self.resolve(t.a[0]))
+            else:
+                q = next((x for x in a.phis if [self.resolve(y) for y in x.a] == qs), qs[0] if len({
+                    x.n for x in qs}) == 1 else None)
+                if q is None or self.counted(a, q) is None:
+                    continue
+                inside = {v.n for v in self.f.vals() if v.blk is a}
+                j = a.succ[0]
+                if any(v.blk is not a and v.op != "phi" and any(self.resolve(x).n in inside for x in v.a) for v in self.f.vals()):
+                    continue
+                k = j.pred.index(a)
+                for i, p in enumerate(a.pred):
+                    new = {}
+                    nb = self.clone(a, i, new)
+                    nb.succ = [j]
+                    p.succ[p.succ.index(a)] = nb
+                    self.f.blocks.append(nb)
+                    j.pred.append(nb)
+                    for x in j.phis:
+                        y = self.resolve(x.a[k])
+                        x.a = [*x.a, self.resolve(y.a[i]) if y.op == "phi" and y.blk is a else new.get(y.n, y)]
+                for x in j.phis:
+                    x.a = [y for n, y in enumerate(x.a) if n != k]
+                del j.pred[k]
+                self.f.blocks.remove(a)
+
+    def diamonds(self):
+        """Each null check and count as one effect; the slots that are released."""
+        slots, read = {}, None
+        for b in list(self.f.blocks):
+            if b not in self.f.blocks or b.term[0] != "cond":
+                continue
+            t = self.resolve(b.term[1])
+            if t.op != "cond" or t.imm[0] not in ("eq", "ne") or not self.zero(t.a[1]) or t.imm[1] != "sub":
+                continue
+            q = self.resolve(t.a[0])
+            j, a = b.succ if t.imm[0] == "eq" else b.succ[::-1]
+            if a is j or a.pred != [b] or a.term[0] != "goto" or a.succ[0] is not j or q.w != 8 or (
+                    k := self.counted(a, q)) is None:
+                continue
+            i = j.pred.index(a)
+            i0 = j.pred.index(b)
+            if any(self.resolve(p.a[i]) is not self.resolve(p.a[i0]) and self.used(p) for p in j.phis):
+                continue
+            slot, clear = k
+            if slot == 3:
+                if clear is None or self.frame(clear.a[0]) is None:
+                    continue
+                at = self.address(clear)
+                if at is None:
+                    continue
+                v = Val("release", [at], 8, None, blk=b)
+                v.n, v.pc = clear.n, clear.pc
+                slots[self.frame(at)] = at
+            else:
+                if clear is not None:
+                    continue
+                s = next((x for x in reversed(b.ops) if x.op != "load"), None)
+                if s is None or s.op != "store" or len(s.a) != 2 or s.imm[1] != 8 or self.resolve(s.a[1]) is not q:
+                    continue
+                at = self.address(s)
+                if at is None:
+                    continue
+                v = Val("make", [at, q], 8, REF, blk=b)
+                v.n, v.pc = s.n, s.pc
+                b.ops.remove(s)
+            b.ops.append(v)
+            b.ops.sort(key=lambda x: x.n)
+            b.term, b.succ = ("goto",), [j]
+            self.f.blocks.remove(a)
+            for p in j.phis:
+                if self.resolve(p.a[i]) is not self.resolve(p.a[i0]):
+                    p.op, p.a = "undef", []         # what the call left in a register
+                    continue
+                p.a = [x for n, x in enumerate(p.a) if n != i]
+                if len(p.a) == 1:
+                    p.op = "copy"
+            j.phis = [p for p in j.phis if p.op == "phi"]
+            j.pred = [x for x in j.pred if x is not a]
+            read = True
+        if read:
+            used = {self.resolve(x).n for v in self.f.vals() if v.blk is None or v.blk in self.f.blocks for x in (
+                *v.a, *([v.sret] if v.sret is not None else []))}
+            used |= {self.resolve(b.term[1]).n for b in self.f.blocks if len(b.term) > 1 and isinstance(b.term[1], Val)}
+            for b in self.f.blocks:
+                b.ops = [v for v in b.ops if v.op != "load" or v.n in used or self.frame(v.a[0]) not in slots]
+        return slots
+
+    def address(self, s):
+        """What the store s fills, when that's a slot of the stack or the caller's result."""
+        x = self.resolve(s.a[0])
+        if s.imm[0] == 0 and x.op in ("local", "sret"):
+            return x
+        return None
+
+    def refs(self):
+        self.unshare()
+        slots = self.diamonds()
+        for b in self.f.blocks:
+            for v in b.ops:
+                if v.op == "call" and v.sret is not None and (x := self.resolve(v.sret)).op == "local" \
+                        and self.returns_ref(v):
+                    slots.setdefault(self.frame(x), x)
+        if not slots and not any(v.op == "make" and v.imm == REF for b in self.f.blocks for v in b.ops):
+            return
+        self.slots = slots
+        self.merge_chains(clean=False)
+        self.order()
+        # empty ones
+        for b in self.f.blocks:
+            held = {}
+            for v in list(b.ops):
+                at = self.resolve(v.a[0]) if v.op in ("make", "release", "store", "load") else None
+                if v.op == "call" and v.sret is not None:
+                    held[self.resolve(v.sret).n] = True
+                elif at is None or at.op != "local" or self.frame(at) not in slots:
+                    continue
+                elif v.op == "store" and v.imm[:2] == (0, 8) and self.zero(v.a[1]) and not held.get(at.n):
+                    m = Val("make", [at, v.a[1]], 8, REF, blk=b)
+                    m.n, m.pc = v.n, v.pc
+                    b.ops[b.ops.index(v)] = m
+                    held[at.n] = True
+                else:
+                    held[at.n] = v.op != "release"
+            self.moves_of(b)
+        if self.picks():
+            self.merge_chains(clean=False)
+            self.order()
+        for at in slots.values():
+            self.lives(at)
+
+    def moves_of(self, b):
+        """`p = a.m_ptr; a.m_ptr = nullptr; b.m_ptr = p;`: b takes over a's reference."""
+        for v in list(b.ops):
+            if v.op != "store" or v.imm[:2] != (0, 8) or len(v.a) != 2 or (at := self.resolve(v.a[0])).op != "local" \
+                    or self.frame(at) not in self.slots:
+                continue
+            q = self.resolve(v.a[1])
+            if q.op != "load" or q.imm[:2] != (0, 8) or q not in b.ops:
+                continue
+            src = self.resolve(q.a[0])
+            if src is at or self.frame(src) not in self.slots or src.op != "local":
+                continue
+            i, k = b.ops.index(q), b.ops.index(v)
+            clear = next((x for x in b.ops[i:k + 4] if x.op in ("store", "make") and self.resolve(x.a[0]) is src
+                          and self.zero(x.a[1])), None)
+            if clear is None or any(x.op != "load" and x is not v and x is not clear for x in b.ops[i:max(
+                    k, b.ops.index(clear)) + 1]):
+                continue
+            if sum(self.resolve(x) is q for u in self.f.vals() for x in u.a) > 1:
+                continue
+            m = Val("make", [at, Val("moved", [src], 8, blk=b)], 8, REF, blk=b)
+            m.n, m.pc = v.n, v.pc
+            b.ops[k] = m
+            b.ops.remove(q)
+            b.ops.remove(clear)
+
+    def picks(self):
+        """`Ref<T> x = c ? f() : Ref<T>();`: the two sides that build one slot, as one `pick` of
+        (the slot, the condition, the two values)."""
+        found = False
+        for b in list(self.f.blocks):
+            if b not in self.f.blocks or b.term[0] != "cond" or len(b.succ) != 2 or b.succ[0] is b.succ[1]:
+                continue
+            arms = b.succ
+            j = arms[0].succ[0] if len(arms[0].succ) == 1 else None
+            if j is None or j is b or any(x.pred != [b] or x.term[0] != "goto" or x.succ != [j] for x in arms):
+                continue
+            made = [[v for v in x.ops if v.op != "load"] for x in arms]
+            if any(len(m) != 1 or m[0].op not in ("call", "make") for m in made):
+                continue
+            m = [x[0] for x in made]
+            ats = [self.resolve(v.sret) if v.op == "call" else self.resolve(v.a[0]) if v.imm == REF else None for v in m]
+            at = ats[0]
+            if at is None or ats[1] is not at or at.op != "local" or self.frame(at) not in self.slots:
+                continue
+            ok, news = True, []
+            for x, v in zip(arms, m):
+                k = x.ops.index(v)
+                inside = {y.n for y in x.ops[k + 1:]}
+                if any(self.resolve(y.a[0]) is not at or y.imm[:2] != (0, 8) or self.reads_out(y, j) for y in x.ops[k + 1:]):
+                    ok = False
+                news.append(inside)
+            ii = [j.pred.index(x) for x in arms]
+            merged = []
+            for p in j.phis:
+                q = [self.resolve(p.a[i]) for i in ii]
+                if all(y.n in inside or v.op == "make" and (y is self.resolve(v.a[1]) or self.zero(y) and self.zero(v.a[1]))
+                       for y, inside, v in zip(q, news, m)):
+                    merged.append(p)
+                elif q[0] is not q[1] and self.used(p):
+                    ok = False
+            if not ok or len(j.pred) != 2 and merged:
+                continue
+            loads = [y for x, v in zip(arms, m) for y in x.ops[:x.ops.index(v)]]
+            if any(y.a[0] is at for y in loads):
+                continue
+            c = b.term[1]
+            v = Val("pick", [at, c, self.expression(m[0]), self.expression(m[1])], 8, REF, blk=b)
+            v.n, v.pc = m[0].n, m[0].pc
+            v.a[2].blk = v.a[3].blk = b
+            # what's tested and passed on is written twice: the slot's life begins before it's read
+            q = self.resolve(self.resolve(c).a[0]) if self.resolve(c).op == "cond" else None
+            if q is not None and q.op == "load" and q in b.ops and not any(
+                    y.op != "load" for y in b.ops[b.ops.index(q):]) and not any(y.op != "load" for y in loads):
+                self.twice.add(q.n)
+            b.ops += sorted([*loads, v], key=lambda y: y.n)
+            for y in loads:
+                y.blk = b
+            if merged:
+                ld = Val("load", [at], 8, (0, 8, False), blk=b)
+                ld.pc = v.pc
+                ld.n = max(y.n for x in arms for y in x.ops)
+                b.ops.append(ld)
+                for p in merged:
+                    p.op, p.a = "copy", [ld]
+            i0, i1 = sorted(ii)
+            for p in j.phis:
+                if p.op == "phi":
+                    p.a = [y for k, y in enumerate(p.a) if k != i1]
+                    if len(p.a) == 1:
+                        p.op = "copy"
+            j.phis = [p for p in j.phis if p.op == "phi"]
+            j.pred[i0] = b
+            del j.pred[i1]
+            b.term, b.succ = ("goto",), [j]
+            self.f.blocks = [x for x in self.f.blocks if x not in arms]
+            found = True
+        return found
+
+    def reads_out(self, y, j):
+        """Whether anything but j's phis reads y."""
+        return any(y in [self.resolve(z) for z in u.a] and not (u.op == "phi" and u.blk is j) for u in self.f.vals())
+
+    def returns_ref(self, c):
+        """Whether c's name says that it returns a reference."""
+        cal = self.callee_of(c)
+        return cal is not None and (cal.ret or "").startswith(REF)
+
+    def take(self, c, at, used):
+        """The pointer out of c's result, when that's all that's read of it: `f().Release()`. Its
+        owner's references are counted by hand."""
+        if c.op != "call" or not self.returns_ref(c) or any(
+                v.op != "load" or v.imm[:2] != (0, 8) or self.resolve(v.a[0]) is not at for v in used):
+            return
+        c.sret = None
+        self.taken.add(c.n)
+        r = Val("callres", [c], 8, "x0", blk=c.blk)
+        for v in used:
+            v.op, v.a = "copy", [r]
+
+    def lives(self, at):
+        """A slot of its own for each reference that `at` holds one after the other: clang gives
+        objects whose scopes don't meet the same place, and other classes' too."""
+        def builds(v):
+            return v.op in ("make", "pick") and v.imm == REF and self.resolve(v.a[0]) is at or v.op == "call" \
+                and v.sret is not None and self.resolve(v.sret) is at
+
+        def uses(v):
+            return any(self.resolve(x) is at or x.op == "moved" and self.resolve(x.a[0]) is at for x in v.a) or v.sret is not None and self.resolve(v.sret) is at
+        in_ops = {v.n for b in self.f.blocks for v in b.ops}
+        tested = {self.resolve(b.term[1]).n: b for b in self.f.blocks if b.term[0] == "cond" and uses(self.resolve(b.term[1]))}
+        inner = [v for v in self.f.vals() if v.n not in in_ops and v.op not in ("copy", "callres", "made", "moved") and uses(v)]
+        if any(v.op != "add" and v.n not in tested for v in inner):
+            return
+        group = {}                  # a builder -> its life's representative
+
+        def rep(n):
+            while group[n] != n:
+                n = group[n]
+            return n
+        owner, first = {}, [(b, i) for b in self.f.blocks for i, v in enumerate(b.ops) if builds(v)]
+        done = {}
+        for b, i in first:
+            m = b.ops[i]
+            group[m.n] = m.n
+            done[m.n] = False
+        for b, i in first:
+            m, seen, work = b.ops[i], set(), [(b, i + 1)]
+            owner[m.n] = m.n
+            while work:
+                x, k = work.pop()
+                end = [t] if x.term[0] == "cond" and (t := self.resolve(x.term[1])).n in tested else []
+                for v in x.ops[k:] + end:
+                    if builds(v):
+                        break
+                    if uses(v):
+                        if v.n in owner:
+                            group[rep(owner[v.n])] = rep(m.n)
+                        owner[v.n] = m.n
+                        if v.op == "release":
+                            done[m.n] = True
+                            break
+                else:
+                    for s in x.succ:
+                        if s not in seen:
+                            seen.add(s)
+                            work.append((s, 0))
+        fresh = {}
+        for n, ok in done.items():
+            if ok and rep(n) not in fresh:
+                x = fresh[rep(n)] = Val("local", (), 8, (at.imm[0], 8), blk=at.blk)
+                self.renewed.add(x.n)
+        for b, i in first:
+            m = b.ops[i]
+            if m.op == "make" and self.zero(m.a[1]) and rep(m.n) not in fresh:
+                m.op, m.imm = "store", (0, 8, False)        # never dropped: something else that's zero
+        for b, i in first:
+            m = b.ops[i]
+            if rep(m.n) not in fresh and sum(rep(n) == rep(m.n) for n in group) == 1:
+                self.take(m, at, [v for x in self.f.blocks for v in x.ops if v is not m and v.n in owner
+                                  and rep(owner[v.n]) == rep(m.n)])
+        for b in self.f.blocks:
+            b.ops = [v for v in b.ops if v.op != "copy"]
+            for v in b.ops + ([self.resolve(b.term[1])] if b.term[0] == "cond" else []):
+                x = fresh.get(rep(owner[v.n])) if v.n in owner else None
+                if x is not None:
+                    v.a = [x if self.resolve(y) is at else y for y in v.a]
+                    for y in v.a:
+                        if y.op == "moved" and self.resolve(y.a[0]) is at:
+                            y.a = [x]
+                    for y in (v, *(v.a[2:] if v.op == "pick" else ())):
+                        if y.sret is not None and self.resolve(y.sret) is at:
+                            y.sret = x
+
+    # ---- the rest: named, each in its scope
+    def built(self, s):
+        """The slot of a reference that the statement s builds, None for others."""
+        if s[0] in ("make", "pick") and s[1].imm == REF:
+            x = s[1].a[0]
+        elif s[0] == "call" and s[1].sret is not None:
+            x = s[1].sret
+        else:
+            return None
+        x = self.resolve(x)
+        return x if x.op == "local" and self.frame(x) in self.slots else None
+
+    @staticmethod
+    def lists(s):
+        if s[0] == "if":
+            return [s[2], s[3]]
+        if s[0] == "switch":
+            return [x for _, x in s[2]]
+        return [x for x in s if isinstance(x, list) and s[0] in ("loop", "dowhile", "while", "scope")]
+
+    def touches(self, stmts, x):
+        return any(s[0] == "release" and self.resolve(s[1].a[0]) is x or self.built(s) is x or any(
+            self.touches(y, x) for y in self.lists(s)) for s in stmts)
+
+    def null_arm(self, c, x):
+        """Which side of `if (c)` is for a null x: 0, 1 or None."""
+        c = self.resolve(c)
+        if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in ("eq", "ne") or not self.zero(c.a[1]):
+            return None
+        q = self.resolve(c.a[0])
+        if q.op == "load" and q.imm[:2] == (0, 8) and self.resolve(q.a[0]) is x or q.n in self.holds.get(x.n, ()):
+            return 0 if c.imm[0] == "eq" else 1
+        return None
+
+    def closed(self, stmts, x, top, loop=False, null=False):
+        """The statements of the scope of x without its release, those after it, and how control leaves
+        them: "closed" with x released, "open" with x still there, "left" for good. None when x isn't
+        released the way a scope's end does it. Nothing releases a reference known to be null."""
+        out = []
+        for i, s in enumerate(stmts):
+            rest = stmts[i + 1:]
+            if s[0] == "release" and self.resolve(s[1].a[0]) is x:
+                if top:
+                    return out, rest, "closed"
+                if not rest:
+                    return out, [], "closed"
+                if all(y[0] in ("release", "ret") or not loop and y[0] in ("break", "continue") for y in rest) \
+                        and rest[-1][0] != "release":
+                    return out + rest, [], "left"
+                return None
+            if self.built(s) is x or s[0] == "label":
+                return None
+            if s[0] in ("ret", "tail", "goto") or s[0] in ("break", "continue"):
+                if null or loop and s[0] in ("break", "continue"):
+                    return [*out, s], rest, "left"
+                return None             # control gets away with it
+            if s[0] == "trap":
+                return [*out, s], rest, "left"
+            if s[0] in ("if", "switch"):
+                parts = self.lists(s)
+                arm = self.null_arm(s[1], x) if s[0] == "if" else None
+                if arm is not None or any(self.touches(p, x) or self.exits(p) for p in parts):
+                    done = [self.closed(p, x, False, loop, null or k == arm) for k, p in enumerate(parts)]
+                    if any(d is None for d in done):
+                        return None
+                    ends = [d[2] for d in done]
+                    if arm is not None and ends[arm] == "open" and ends[1 - arm] != "open":
+                        ends[arm] = "closed"
+                    ends = set(ends) - {"left"}
+                    if len(ends) > 1:
+                        return None
+                    s = ("if", s[1], done[0][0], done[1][0]) if s[0] == "if" else (
+                        *s[:2], [(k, d[0]) for (k, _), d in zip(s[2], done)])
+                    if ends == {"closed"}:
+                        if top:
+                            return [*out, s], rest, "closed"
+                        return ([*out, s], [], "closed") if not rest else None
+                    if not ends:
+                        return [*out, s], [], "left"
+            elif s[0] in ("loop", "while", "dowhile") and any(
+                    self.touches(p, x) or self.exits(p) for p in self.lists(s)):
+                body = next(y for y in s if isinstance(y, list))
+                d = self.closed(body, x, False, True, null)
+                if d is None or d[2] == "closed":
+                    return None
+                s = tuple(d[0] if y is body else y for y in s)
+                if s[0] == "loop" and not self.has_break(d[0]):
+                    return [*out, s], [], "left"
+            out.append(s)
+        return out, [], "open"
+
+    def exits(self, stmts):
+        return any(s[0] in EXITS or any(self.exits(y) for y in self.lists(s)) for s in stmts)
+
+    def scopes(self, stmts):
+        """The tree with each reference in a block that ends where it's released."""
+        out, rest = [], list(stmts)
+        while rest:
+            s = rest.pop(0)
+            x = self.built(s)
+            if x is not None and x.n not in self.bare:
+                r = self.closed(rest, x, True)
+                if r is not None and r[2] != "open":
+                    self.scoped.add(x.n)
+                    out.append(("scope", [s, *self.scopes(r[0])]))
+                    rest = r[1]
+                    continue
+                self.bare.add(x.n)
+            if s[0] == "if":
+                s = (*s[:2], self.scopes(s[2]), self.scopes(s[3]))
+            elif s[0] == "switch":
+                s = (*s[:2], [(k, self.scopes(y)) for k, y in s[2]])
+            elif self.lists(s):
+                s = tuple(self.scopes(y) if isinstance(y, list) and all(isinstance(z, tuple) and z and isinstance(
+                    z[0], str) for z in y) else y for y in s)
+            out.append(s)
+        return out
+
+    def scoping(self, tree):
+        """Which slots are objects and which stay pointers: all of a slot's lives alike."""
+        self.scoped, self.bare = set(), set()
+        self.holds = {}             # a slot -> the pointers it's made with
+        for v in self.all:
+            if v.op == "make" and v.imm == REF:
+                self.holds.setdefault(self.resolve(v.a[0]).n, set()).add(self.resolve(v.a[1]).n)
+        while True:
+            n = len(self.bare)
+            self.scoped = set()
+            t = self.scopes(tree)
+            left = self.loose(t)
+            self.bare |= left
+            if len(self.bare) == n:
+                return t
+
+    def loose(self, stmts):
+        """The slots some release of which is left outside a scope."""
+        out = set()
+        for s in stmts:
+            if s[0] == "release":
+                out.add(self.resolve(s[1].a[0]).n)
+            for y in self.lists(s):
+                out |= self.loose(y)
+        return out
