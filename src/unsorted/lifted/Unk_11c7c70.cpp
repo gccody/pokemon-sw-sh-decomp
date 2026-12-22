@@ -4,11 +4,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_1134fa0;
-struct Unk_113a3b0;
 struct Unk_619060_0;
-struct Unk_bc6eb0;
-struct Unk_bf05e0_Arg;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -163,28 +159,6 @@ struct Unk_2420e40 {
         return &type;
     }
 };
-struct Unk_11c7da0_Local80 {
-    u8 _0[0x3c];
-    u32 field_3c;
-    u8 _40[0x10];
-};
-PKMN_OFFSET_ASSERT(Unk_11c7da0_Local80, field_3c, 0x3c);
-struct Unk_11c7da0_Self_0_0 {
-    u8 _0[0x148];
-    u32 field_148;
-};
-PKMN_OFFSET_ASSERT(Unk_11c7da0_Self_0_0, field_148, 0x148);
-struct Unk_11c7da0_Arg1_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_11c7da0_Arg1_0 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_11c7da0_Arg1_0, field_48, 0x48);
 struct Unk_11ca340_Self_0 {
     u64 field_0;
     u8 _8[0x18];
@@ -197,11 +171,6 @@ struct Unk_11ca5a0_Self {
     u8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_11ca5a0_Self, field_8, 0x8);
-void* Unk_bf05e0(Unk_bc6eb0*, const Unk_bf05e0_Arg&);
-bool Unk_113a3b0_call(const Unk_113a3b0*);
-void Unk_116a750(void*, u64);
-void* Unk_110c890(void*);
-void** Unk_1134fa0_getField710Ptr(Unk_1134fa0*);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
 
 // 0x71011c7c70
@@ -224,39 +193,6 @@ Unk_239a418_Type* Unk_11c7c70(void* a0) {
         return reinterpret_cast<Unk_239a418_Type*>(reinterpret_cast<u8*>(self) - 0x50);
     }
     return r0;
-}
-
-// 0x71011c7da0
-bool Unk_11c7da0(void* a0, void* a1) {
-    Unk_11c7da0_Self_0_0*** self = static_cast<Unk_11c7da0_Self_0_0***>(a0);
-    Unk_11c7da0_Arg1_0** p1_ = static_cast<Unk_11c7da0_Arg1_0**>(a1);
-    Unk_11c7da0_Arg1_0* p0 = *p1_;
-    *p1_ = nullptr;
-    Unk_11c7da0_Local80 l0;
-    void* r0 =
-        Unk_bf05e0(reinterpret_cast<Unk_bc6eb0*>(p0), *reinterpret_cast<Unk_bf05e0_Arg*>(&l0));
-    bool v2;
-    if (r0 != nullptr && !Unk_113a3b0_call(static_cast<const Unk_113a3b0*>(r0))) {
-        Unk_116a750(Unk_110c890(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(r0))),
-                    reinterpret_cast<u64>(&l0));
-        u32 v0 = l0.field_3c;
-        u32 v1;
-        if (v0 == 3) {
-            l0.field_3c = 0;
-            v1 = 0;
-        } else {
-            v1 = v0;
-        }
-        (**self)->field_148 = v1;
-        v2 = true;
-    } else {
-        v2 = false;
-    }
-    if (p0 == nullptr) {
-        return v2;
-    }
-    reinterpret_cast<Unk_11c7da0_Arg1_0_48*>(&p0->field_48)->vf3();
-    return v2;
 }
 
 // 0x71011c9f50

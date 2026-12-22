@@ -5,7 +5,6 @@
 #include <types.h>
 #include <new>
 
-struct Unk_13a11f0;
 struct Unk_5cfaf0_Name;
 template <typename>
 struct Unk_239a418_Ref;
@@ -221,21 +220,10 @@ struct Unk_24ba5a8_Data_0_90 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90, field_58, 0x58);
-struct Unk_1452120_Self_8 {
-    u32 _0[0x15];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(Unk_1452120_Self_8, field_54, 0x54);
 struct Unk_13a10f0 {
     void Unk_13a1150();
 };
 struct Unk_1452120_Self_0;
-struct Unk_1452120_Self {
-    Unk_1452120_Self_0* field_0;
-    Unk_1452120_Self_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1452120_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1452120_Self, field_8, 0x8);
 struct Unk_1452120_Self_0 {
     u64 _0[0x26];
     Unk_13a10f0* field_130;
@@ -253,7 +241,6 @@ Unk_144fe00_Local68 Unk_1045110(u64, void*, void*, void*, u32, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-bool Unk_13a11f0_check(const Unk_13a11f0*);
 
 // 0x710144ed60
 void Unk_144ed60(void* a0) {
@@ -371,27 +358,4 @@ void Unk_144fe00(void* a0, void* a1, void* a2, u32 a3, u32 a4, u64 a5) {
         return;
     }
     Unk_Release(l2.field_0);
-}
-
-// 0x7101452120
-bool Unk_1452120(void* a0) {
-    Unk_1452120_Self* self = static_cast<Unk_1452120_Self*>(a0);
-    Unk_1452120_Self_8* p0 = self->field_8;
-    bool v0;
-    if (p0 != nullptr) {
-        Unk_1452120_Self_0* p1 = self->field_0;
-        if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
-            Unk_13a10f0* p2 = p1->field_130;
-            if (p2 == nullptr) {
-                return false;
-            }
-            p2->Unk_13a1150();
-            v0 = !Unk_13a11f0_check(reinterpret_cast<const Unk_13a11f0*>(p1->field_130));
-        } else {
-            v0 = false;
-        }
-    } else {
-        v0 = false;
-    }
-    return v0;
 }

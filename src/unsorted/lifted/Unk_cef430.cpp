@@ -284,26 +284,12 @@ struct Unk_cf5120_Return_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_cf5120_Return_0, field_48, 0x48);
-struct Unk_cf5170_Return_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
 struct Unk_cf5170_Return_0;
-struct Unk_cf5170_Return {
-    Unk_cf5170_Return() {}
-    Unk_cf5170_Return(const Unk_cf5170_Return&);
-    Unk_cf5170_Return_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_cf5170_Return, field_0, 0x0);
 struct Unk_cf5170_Return_0 {
     u8 _0[0x48];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_cf5170_Return_0, field_48, 0x48);
-struct Unk_cf5170_S0 {
-    u8 _0[0x8];
-};
 struct Unk_cf7240_Arg1_0;
 struct Unk_cf7240_Arg1_0_48 {
     virtual void vf0();
@@ -395,7 +381,6 @@ void* Unk_ce0300(void*, void*);
 s32 Unk_ce0440(u64, void*);
 extern const u32 Unk_1f24d94[] __attribute__((visibility("hidden")));
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-Unk_cf5170_Return_0* Unk_cfbf50(void*, void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern void* Unk_24ba608;
 
@@ -544,18 +529,6 @@ Unk_cf5120_Return Unk_cf5120(void* a0) {
     Unk_cf5120_Return_0* r0 = (&l0)->Unk_Make(static_cast<Unk_239a418_Allocator*>(a0));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_cf5120_Return_0_48*>(&r0->field_48)->vf2();
-    }
-    result.field_0 = r0;
-    return result;
-}
-
-// 0x7100cf5170
-Unk_cf5170_Return Unk_cf5170(void* a0) {
-    Unk_cf5170_Return result;
-    Unk_cf5170_S0 l0;
-    Unk_cf5170_Return_0* r0 = Unk_cfbf50(&l0, a0);
-    if (r0 != nullptr) {
-        reinterpret_cast<Unk_cf5170_Return_0_48*>(&r0->field_48)->vf2();
     }
     result.field_0 = r0;
     return result;

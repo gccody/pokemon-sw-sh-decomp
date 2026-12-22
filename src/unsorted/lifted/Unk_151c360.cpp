@@ -4,7 +4,6 @@
 #include <types.h>
 #include <new>
 
-struct Unk_137a160;
 struct Unk_14abe00_Parts;
 struct Unk_239a418_Allocator;
 struct Unk_23f4760;
@@ -516,11 +515,6 @@ struct Unk_152a7c0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_152a7c0_Self, field_100, 0x100);
 struct Unk_152ad30_Self_88;
-struct Unk_152ad30_Self {
-    u64 _0[0x11];
-    Unk_152ad30_Self_88* field_88;
-};
-PKMN_OFFSET_ASSERT(Unk_152ad30_Self, field_88, 0x88);
 struct Unk_152ad30_Self_88 {
     u64 _0[0x20];
     u8 field_100[0x8];
@@ -878,15 +872,6 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 u64 Unk_14e6550(u64, void*, u32, u32);
 u64 Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14489a0(void*);
-u64 Unk_137a160_getField4be8(const Unk_137a160*);
-void Unk_1448ba0(void*, u64, bool);
-void Unk_1448c80(void*, u64);
-void Unk_14484e0(void*, void*, u16);
-void Unk_14486e0(void*, u32);
-void Unk_1446ab0(void*, bool);
-void Unk_1448ae0(void*, u32);
-void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_eb7b00(Unk_2444570*, Unk_eb7b00_Query*, bool);
 void Unk_14ea9a0(Unk_2444f50*, u32);
 inline Unk_239a418::~Unk_239a418() {
@@ -1259,40 +1244,6 @@ void Unk_152a7c0(void* a0, u32 a1) {
     u64 l0;
     l0 = 0xb026c2528145f9ca;
     Unk_e83930(static_cast<Unk_23f4760*>(p0), *&l0, static_cast<f32>(static_cast<s32>(a1)));
-}
-
-// 0x710152ad30
-void Unk_152ad30(void* a0) {
-    Unk_152ad30_Self* self = static_cast<Unk_152ad30_Self*>(a0);
-    Unk_2432ae0* p0 = Unk_24ba4e0->field_1f8;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p0->field_48)->vf2();
-        reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p0->field_48)->vf3();
-    }
-    Unk_14489a0(self->field_88);
-    if (p0->Unk_137a050()) {
-        u64 r0 = Unk_137a160_getField4be8(reinterpret_cast<const Unk_137a160*>(p0));
-        Unk_1448ba0(self->field_88, r0, 1);
-        Unk_1448c80(self->field_88, r0);
-        Unk_152ad30_Self_88* p1 = self->field_88;
-        Unk_14484e0(p1, p0->Unk_137a070(0), 0);
-        Unk_152ad30_Self_88* p2 = self->field_88;
-        Unk_14484e0(p2, p0->Unk_137a070(1), 1);
-        Unk_152ad30_Self_88* p3 = self->field_88;
-        Unk_14484e0(p3, p0->Unk_137a070(2), 2);
-        Unk_152ad30_Self_88* p4 = self->field_88;
-        Unk_14484e0(p4, p0->Unk_137a070(3), 3);
-        Unk_14486e0(self->field_88, 1);
-    } else {
-        Unk_1446ab0(self->field_88, 1);
-    }
-    Unk_1448ae0(self->field_88, 0);
-    Unk_eb6230(self->field_88, 2);
-    void* p5 = self->field_88->field_100;
-    u64 l0;
-    l0 = 0x3b8f5513c2470901;
-    Unk_e83430_call(static_cast<const Unk_e83430*>(p5), &l0);
-    Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_88), true, true);
 }
 
 // 0x710152bd90

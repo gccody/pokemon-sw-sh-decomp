@@ -6,7 +6,6 @@
 
 struct Unk_1311c60;
 struct Unk_1357640;
-struct Unk_137a160;
 struct Unk_239a418;
 struct Unk_23f4660;
 struct Unk_5cfaf0_Name;
@@ -265,11 +264,6 @@ struct Unk_1544210_Return_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1544210_Return_0, field_48, 0x48);
-struct Unk_1545180_Self {
-    u8 _0[0x88];
-    void* field_88;
-};
-PKMN_OFFSET_ASSERT(Unk_1545180_Self, field_88, 0x88);
 struct Unk_15481f0_Self {
     u8 _0[0x78];
     void* field_78;
@@ -292,12 +286,6 @@ Unk_1544210_Local58 Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 extern u8 Unk_1f36c40 __attribute__((visibility("hidden")));
-u64 Unk_137a160_getField4be8(const Unk_137a160*);
-void Unk_1448ba0(void*, u64, bool);
-void Unk_1448c80(void*, u64);
-void Unk_14484e0(void*, void*, u16);
-void Unk_14486e0(void*, u32);
-void Unk_1446ab0(void*, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 
 // 0x710153bde0
@@ -480,33 +468,6 @@ Unk_1544210_Return Unk_1544210(void* a0, u32 a1) {
     }
     reinterpret_cast<Unk_1544210_Local58_0_60_48*>(&p1->field_48)->vf3();
     return result;
-}
-
-// 0x7101545180
-void Unk_1545180(void* a0) {
-    Unk_1545180_Self* self = static_cast<Unk_1545180_Self*>(a0);
-    Unk_2432ae0* p0 = Unk_24ba4e0->field_1f8;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p0->field_48)->vf2();
-        reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p0->field_48)->vf3();
-    }
-    if (p0->Unk_137a050()) {
-        u64 r0 = Unk_137a160_getField4be8(reinterpret_cast<const Unk_137a160*>(p0));
-        Unk_1448ba0(self->field_88, r0, 1);
-        Unk_1448c80(self->field_88, r0);
-        void* p1 = self->field_88;
-        Unk_14484e0(p1, p0->Unk_137a070(0), 0);
-        void* p2 = self->field_88;
-        Unk_14484e0(p2, p0->Unk_137a070(1), 1);
-        void* p3 = self->field_88;
-        Unk_14484e0(p3, p0->Unk_137a070(2), 2);
-        void* p4 = self->field_88;
-        Unk_14484e0(p4, p0->Unk_137a070(3), 3);
-        Unk_14486e0(self->field_88, 1);
-        return;
-    }
-    Unk_1446ab0(self->field_88, 1);
-    Unk_14486e0(self->field_88, 0);
 }
 
 // 0x71015481f0

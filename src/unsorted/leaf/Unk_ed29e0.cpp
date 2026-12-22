@@ -278,25 +278,6 @@ void Unk_ed3830_call(const Unk_ed3830* self) {
     Unk_ed3840(self->field_148);
 }
 
-struct Unk_ed3920_148 {
-    u8 _0[0x108];
-    void* field_108;
-};
-PKMN_OFFSET_ASSERT(Unk_ed3920_148, field_108, 0x108);
-
-struct Unk_ed3920 {
-    u8 _0[0x148];
-    Unk_ed3920_148* field_148;
-};
-PKMN_OFFSET_ASSERT(Unk_ed3920, field_148, 0x148);
-
-void Unk_68c490(void*, void*);
-
-// 0x7100ed3920
-void Unk_ed3920_call(const Unk_ed3920* self, void* value) {
-    Unk_68c490(self->field_148->field_108, value);
-}
-
 struct Unk_ed3930_148 {
     u8 _0[0x108];
     void* field_108;

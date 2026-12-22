@@ -4,116 +4,63 @@
 #include <types.h>
 
 struct Unk_13a11f0;
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_13a10f0 {
     void Unk_13a1150();
 };
 struct Unk_ce0d90_Self_0 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     Unk_13a10f0* field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ce0d90_Self_0, field_48, 0x48);
-struct Unk_ce2630_Self {
-    u8 _0[0x180];
-    bool field_180;
-    u8 _181[0x33];
-    u8 field_1b4;
-    u8 field_1b5;
-    u8 _1b6[0x2];
-    u32 field_1b8;
-    u32 field_1bc;
-    bool field_1c0;
-    u8 _1c1[0x57];
-    u8 field_218;
-    u8 _219[0x3];
-    u32 field_21c;
-    u32 field_220;
-    u32 field_224;
-    u32 field_228;
-    u32 field_22c;
-    bool field_230;
-    u8 _231[0x6f];
-    u8 field_2a0;
-    u8 _2a1[0x3];
-    u32 field_2a4;
-    u32 field_2a8;
-    u32 field_2ac;
-    u32 field_2b0;
-    u32 field_2b4;
-    u32 field_2b8;
-    u32 field_2bc;
-    u8 _2c0[0x8];
-    void* field_2c8;
+struct Unk_ce1660_Self_0 {
+    u64 _0[0x9];
+    Unk_13a10f0* field_48;
+    u8 _50[0x30];
+    u32 field_80;
 };
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_180, 0x180);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_1b4, 0x1b4);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_1b5, 0x1b5);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_1b8, 0x1b8);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_1bc, 0x1bc);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_1c0, 0x1c0);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_218, 0x218);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_21c, 0x21c);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_220, 0x220);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_224, 0x224);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_228, 0x228);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_22c, 0x22c);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_230, 0x230);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2a0, 0x2a0);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2a4, 0x2a4);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2a8, 0x2a8);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2ac, 0x2ac);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2b0, 0x2b0);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2b4, 0x2b4);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2b8, 0x2b8);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2bc, 0x2bc);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Self, field_2c8, 0x2c8);
-struct Unk_ce2630_Local2f0 {
-    u8 _0[0x94];
-    u8 field_94;
-    u8 field_95;
-    u8 _96[0x2];
-    u32 field_98;
-    u32 field_9c;
-    u8 _a0[0x1];
-    u8 field_a1;
-    u8 _a2[0x2];
-    u32 field_a4;
-    u32 field_a8;
-    u32 field_ac;
-    u32 field_b0;
-    u32 field_b4;
-    u8 field_b8;
-    u8 _b9[0x3];
-    u32 field_bc;
-    u32 field_c0;
-    u32 field_c4;
-    u32 field_c8;
-    u32 field_cc;
-    u32 field_d0;
-    u32 field_d4;
-    u8 _d8[0x1e8];
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_0, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_0, field_80, 0x80);
+struct Unk_ce1660_Self_8_80;
+struct Unk_ce1660_Self_8 {
+    u64 _0[0xc];
+    u8 field_60;
+    u8 _61[0xb];
+    u8 field_6c[0xc];
+    u64 field_78;
+    Unk_ce1660_Self_8_80* field_80;
+    Unk_ce1660_Self_8_80* field_88;
 };
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_94, 0x94);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_95, 0x95);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_9c, 0x9c);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_a1, 0xa1);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_a4, 0xa4);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_ac, 0xac);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_b4, 0xb4);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_bc, 0xbc);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_c4, 0xc4);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_cc, 0xcc);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_d0, 0xd0);
-PKMN_OFFSET_ASSERT(Unk_ce2630_Local2f0, field_d4, 0xd4);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_8, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_8, field_6c, 0x6c);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_8, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_8, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_8, field_88, 0x88);
+struct Unk_ce1660_Self {
+    Unk_ce1660_Self_0* field_0;
+    Unk_ce1660_Self_8* field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self, field_8, 0x8);
+struct Unk_ce1660_Self_8_80 {
+    u64 field_0;
+    u8 _8[0x18];
+    u8 field_20[0x60];
+};
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_8_80, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_ce1660_Self_8_80, field_20, 0x20);
 bool Unk_13a11f0_check(const Unk_13a11f0*);
-void* Unk_ed32d0(void*);
-extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_ed3290(void*, void*);
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
+void Unk_5cf8f0(nn::os::LightEventType*);
+void Unk_5cf8e0(nn::os::LightEventType*);
 
 // 0x7100ce0d90
 bool Unk_ce0d90(void* a0) {
@@ -127,37 +74,38 @@ bool Unk_ce0d90(void* a0) {
     return !Unk_13a11f0_check(reinterpret_cast<const Unk_13a11f0*>(p0->field_48));
 }
 
-// 0x7100ce2630
-void Unk_ce2630(void* a0) {
-    Unk_ce2630_Self* self = static_cast<Unk_ce2630_Self*>(a0);
-    self->field_180 = false;
-    Unk_ce2630_Local2f0 l0;
-    memcpy(&l0, static_cast<const void*>(Unk_ed32d0(self->field_2c8)), 0x2c0);
-    l0.field_94 = self->field_1b4;
-    l0.field_95 = self->field_1b5;
-    l0.field_98 = self->field_1b8;
-    l0.field_9c = self->field_1bc;
-    Unk_ed3290(self->field_2c8, &l0);
-    void* p0 = self->field_2c8;
-    self->field_1c0 = false;
-    memcpy(&l0, static_cast<const void*>(Unk_ed32d0(p0)), 0x2c0);
-    l0.field_a1 = self->field_218;
-    l0.field_a4 = self->field_21c;
-    l0.field_a8 = self->field_220;
-    l0.field_ac = self->field_224;
-    l0.field_b0 = self->field_228;
-    l0.field_b4 = self->field_22c;
-    Unk_ed3290(self->field_2c8, &l0);
-    void* p1 = self->field_2c8;
-    self->field_230 = false;
-    memcpy(&l0, static_cast<const void*>(Unk_ed32d0(p1)), 0x2c0);
-    l0.field_b8 = self->field_2a0;
-    l0.field_bc = self->field_2a4;
-    l0.field_c0 = self->field_2a8;
-    l0.field_c4 = self->field_2ac;
-    l0.field_c8 = self->field_2b0;
-    l0.field_cc = self->field_2b4;
-    l0.field_d0 = self->field_2b8;
-    l0.field_d4 = self->field_2bc;
-    Unk_ed3290(self->field_2c8, &l0);
+// 0x7100ce1660
+void Unk_ce1660(void* a0) {
+    Unk_ce1660_Self* self = static_cast<Unk_ce1660_Self*>(a0);
+    Unk_ce1660_Self_0* p0 = self->field_0;
+    p0->field_48->Unk_13a1150();
+    __atomic_fetch_sub(&p0->field_80, 1, __ATOMIC_ACQ_REL);
+    Unk_ce1660_Self_8* p1 = self->field_8;
+    u64 r0 = nn::os::GetCurrentThread();
+    u64 c0 = 0;
+    bool b0 = __atomic_compare_exchange_n(&p1->field_78, &c0, r0, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
+    if (!b0) {
+        bool b1;
+        do {
+            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p1->field_6c));
+            u64 c1 = 0;
+            b1 = __atomic_compare_exchange_n(&*&p1->field_78, &c1, r0, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
+        } while (!b1);
+    }
+    Unk_ce1660_Self_8_80* p2 = p1->field_80;
+    Unk_ce1660_Self_8_80* p3 = p1->field_88;
+    p1->field_60 = 1;
+    Unk_ce1660_Self_8_80* p4 = p2;
+    for (;;) {
+        if (p4 == p3) {
+            break;
+        }
+        Unk_ce1660_Self_8_80* p5 = p4 + 1;
+        reinterpret_cast<void (*)(void*)>(p4->field_0)(p4->field_20);
+        p4 = p5;
+    }
+    __atomic_exchange_n(&*&p1->field_78, 0, __ATOMIC_RELEASE);
+    Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(p1->field_6c));
 }

@@ -46,23 +46,6 @@ void Unk_ea9e40_call(const Unk_ea9e40* self, void* value) {
     Unk_ea9cc0(self->field_0, value);
 }
 
-struct Unk_ea9e50_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_ea9e50_arg1, field_0, 0x0);
-
-struct Unk_ea9e50 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_ea9e50, field_0, 0x0);
-
-void Unk_ea9e60(u64, u64);
-
-// 0x7100ea9e50
-void Unk_ea9e50_call(const Unk_ea9e50* self, const Unk_ea9e50_arg1* value, void*) {
-    Unk_ea9e60(self->field_0, value->field_0);
-}
-
 struct Unk_eaa030 {
     u8 _0[0x50];
     u8 field_50;

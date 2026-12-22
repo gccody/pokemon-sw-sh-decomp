@@ -7,7 +7,6 @@ struct Unk_2382098;
 struct Unk_366110_Node;
 struct Unk_366110_T;
 struct Unk_373fd0;
-struct Unk_37d6b0_T;
 struct Unk_NodeTarget;
 template <typename T>
 struct Unk_Iterator {
@@ -35,17 +34,6 @@ struct Unk_375490_Self_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_375490_Self_8, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_375490_Self_8, field_64, 0x64);
-struct Unk_37b3e0_Self {
-    u64 _0[0x8];
-    void* field_40;
-    u8 _48[0x8];
-    f32 field_50;
-    u8 _54[0xa4];
-    u64 field_f8;
-};
-PKMN_OFFSET_ASSERT(Unk_37b3e0_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_37b3e0_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_37b3e0_Self, field_f8, 0xf8);
 struct Unk_37ff40_Self_78;
 struct Unk_37ff40_Self {
     virtual void vf0();
@@ -253,7 +241,6 @@ bool Unk_373fd0_get(const Unk_373fd0*);
 void Unk_3739f0(Unk_373fd0*);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
-void Unk_3b1560(void*, u32, void*);
 bool Unk_382c40(Unk_2382098*, void*);
 void Unk_377930(void*, Unk_NodeTarget*, void*, void*);
 extern void* Unk_24bbc18;
@@ -310,24 +297,6 @@ void Unk_375490(void* a0) {
         }
         p9 = p10;
     } while (p9 != nullptr);
-}
-
-// 0x710037b3e0
-u32 Unk_37b3e0(Unk_37d6b0_T* a0, u64 a1, u64 a2, u64 a3) {
-    Unk_37b3e0_Self* self = reinterpret_cast<Unk_37b3e0_Self*>(a0);
-    if (self->field_f8 == 0) {
-        return 2;
-    }
-    if (a1 != 0) {
-        u32 v0 = *reinterpret_cast<u32*>(a2);
-        u32 v1 = v0 < 3 ? v0 : 3;
-        *reinterpret_cast<u32*>(a2) = v1;
-        Unk_3b1560(self->field_40, static_cast<u64>(v1), reinterpret_cast<void*>(a1));
-    } else {
-        *reinterpret_cast<u32*>(a2) = 3;
-    }
-    *reinterpret_cast<f32*>(a3) = self->field_50 * 57.295776f;
-    return 1;
 }
 
 // 0x710037ff40

@@ -693,30 +693,6 @@ void Unk_f86030_call(const Unk_f86030* self, Unk_f86030_arg1* value) {
     }
 }
 
-struct Unk_f86060_0 {
-    u8 _0[0x2a8];
-    u8 field_2a8;
-    u8 _2a9[0x3];
-    u32 field_2ac;
-};
-PKMN_OFFSET_ASSERT(Unk_f86060_0, field_2a8, 0x2a8);
-PKMN_OFFSET_ASSERT(Unk_f86060_0, field_2ac, 0x2ac);
-
-struct Unk_f86060 {
-    Unk_f86060_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_f86060, field_0, 0x0);
-
-void Unk_f7de70(void*);
-
-// 0x7100f86060
-void Unk_f86060_call(const Unk_f86060* self) {
-    Unk_f86060_0* p0 = self->field_0;
-    Unk_f7de70(p0);
-    p0->field_2ac = 0xb;
-    p0->field_2a8 = 1;
-}
-
 // 0x7100f860a0
 void Unk_f860a0_update() {}
 

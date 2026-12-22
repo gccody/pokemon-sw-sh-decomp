@@ -15,8 +15,9 @@ struct Unk_1494460_Self_70;
 struct Unk_1494460_Local50_18;
 struct Unk_d0c0_String {
     Unk_d0c0_String(const char*);
+    Unk_d0c0_String() {}
     Unk_1494460_Self_70* field_0;
-    u64 field_8;
+    const char* field_8;
     u64 field_10;
     Unk_1494460_Local50_18* field_18;
 };
@@ -141,7 +142,7 @@ void Unk_1494460(void* a0) {
     }
     Unk_a7bb80_Views* p5 = p1->field_4f8;
     l0.field_0 = reinterpret_cast<Unk_1494460_Self_70*>(0x4e6c428e512cf92c);
-    l0.field_8 = reinterpret_cast<u64>("ViewBackGround");
+    l0.field_8 = "ViewBackGround";
     l0.field_10 = 0xe;
     l0.field_18 = nullptr;
     Unk_24415a8* r1 = p5->Unk_a7bb80<Unk_24415a8>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
@@ -165,7 +166,7 @@ void Unk_1494460(void* a0) {
     }
     Unk_a7bb80_Views* p11 = p7->field_4f8;
     l0.field_0 = reinterpret_cast<Unk_1494460_Self_70*>(0x1e5b5b2eb6bc8833);
-    l0.field_8 = reinterpret_cast<u64>("ViewTop");
+    l0.field_8 = "ViewTop";
     l0.field_10 = 7;
     l0.field_18 = nullptr;
     Unk_2441c98* r3 = p11->Unk_a7bb80<Unk_2441c98>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
@@ -189,7 +190,7 @@ void Unk_1494460(void* a0) {
     }
     Unk_a7bb80_Views* p17 = p13->field_4f8;
     l0.field_0 = reinterpret_cast<Unk_1494460_Self_70*>(0xbbd155a375d44dfb);
-    l0.field_8 = reinterpret_cast<u64>("ViewCustomize");
+    l0.field_8 = "ViewCustomize";
     l0.field_10 = 0xd;
     l0.field_18 = nullptr;
     Unk_24417c0* r5 = p17->Unk_a7bb80<Unk_24417c0>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
@@ -216,7 +217,7 @@ void Unk_1494460(void* a0) {
     }
     Unk_a7bb80_Views* p23 = p19->field_4f8;
     l0.field_0 = reinterpret_cast<Unk_1494460_Self_70*>(0x6d7507dd695bd196);
-    l0.field_8 = reinterpret_cast<u64>("ViewCard");
+    l0.field_8 = "ViewCard";
     l0.field_10 = 8;
     l0.field_18 = nullptr;
     Unk_24416b0* r7 = p23->Unk_a7bb80<Unk_24416b0>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
@@ -241,7 +242,7 @@ void Unk_1494460(void* a0) {
     }
     Unk_a7bb80_Views* p29 = p25->field_4f8;
     l0.field_0 = reinterpret_cast<Unk_1494460_Self_70*>(0x4c1a0fd306c0aa41);
-    l0.field_8 = reinterpret_cast<u64>("ViewNavigator");
+    l0.field_8 = "ViewNavigator";
     l0.field_10 = 0xd;
     l0.field_18 = nullptr;
     Unk_24418e0* r9 = p29->Unk_a7bb80<Unk_24418e0>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
@@ -266,7 +267,7 @@ void Unk_1494460(void* a0) {
     }
     Unk_a7bb80_Views* p35 = p31->field_4f8;
     l0.field_0 = reinterpret_cast<Unk_1494460_Self_70*>(0x6a0d04dd473eb90b);
-    l0.field_8 = reinterpret_cast<u64>("ViewPhotography");
+    l0.field_8 = "ViewPhotography";
     l0.field_10 = 0xf;
     l0.field_18 = nullptr;
     Unk_2441b28* r11 = p35->Unk_a7bb80<Unk_2441b28>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));

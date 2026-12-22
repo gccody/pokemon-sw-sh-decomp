@@ -147,13 +147,6 @@ PKMN_OFFSET_ASSERT(Unk_1f3483c_Data, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_1f3483c_Data, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_1f3483c_Data, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_1f3483c_Data, field_38, 0x38);
-struct Unk_13a10f0 {
-    void Unk_13a1150();
-    ~Unk_13a10f0();
-    u32 _0[0x1];
-    u32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_13a10f0, field_4, 0x4);
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -210,11 +203,6 @@ struct Unk_13a1320_Arg3_0 {
 PKMN_OFFSET_ASSERT(Unk_13a1320_Arg3_0, field_48, 0x48);
 extern Unk_1f347fc_Data Unk_1f347fc __attribute__((visibility("hidden")));
 extern Unk_1f3483c_Data Unk_1f3483c __attribute__((visibility("hidden")));
-namespace nn {
-namespace os {
-void SleepThread(nn::TimeSpan);
-}
-}  // namespace nn
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -306,17 +294,6 @@ Unk_13a1050_Return Unk_13a1050(void* a0) {
     result.field_8 = 0;
     p0->GetHash(&result, 0x20);
     return result;
-}
-
-// 0x71013a1100
-Unk_13a10f0::~Unk_13a10f0() {
-    if (field_4 != 1) {
-        return;
-    }
-    do {
-        Unk_13a1150();
-        nn::os::SleepThread(nn::TimeSpan{0x989680});
-    } while (field_4 != 2);
 }
 
 // 0x71013a1320

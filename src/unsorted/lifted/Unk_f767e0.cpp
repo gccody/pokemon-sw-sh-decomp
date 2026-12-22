@@ -4,7 +4,6 @@
 #include <types.h>
 #include <new>
 
-struct Unk_13a11f0;
 struct Unk_239a418_0 {
     virtual void vf0();
     virtual void vf1();
@@ -82,22 +81,6 @@ struct Unk_13a10f0 {
     ~Unk_13a10f0();
 };
 struct Unk_f76970_Self_68;
-struct Unk_f76970_Self {
-    u8 _0[0x60];
-    Unk_13a10f0* field_60;
-    Unk_f76970_Self_68* field_68;
-    u64 field_70;
-    u64 field_78;
-    u64 field_80;
-    u8 _88[0x18];
-    u8 field_a0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_f76970_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_f76970_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_f76970_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_f76970_Self, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_f76970_Self, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_f76970_Self, field_a0, 0xa0);
 struct Unk_f76970_Self_68 {
     virtual void vf0();
     virtual void vf1();
@@ -130,7 +113,6 @@ struct Unk_f7b800_Self_2a8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_f7b800_Self_2a8, field_48, 0x48);
-Unk_13a10f0* Unk_13a11f0_check(const Unk_13a11f0*);
 f64 Unk_f7de40(void*);
 
 // 0x7100f767e0
@@ -155,33 +137,6 @@ Unk_2400078::Unk_2400078() : Unk_239a418() {
     field_78 = 0;
     field_60 = 0;
     field_68 = 0;
-}
-
-// 0x7100f76970
-Unk_13a10f0* Unk_f76970(void* a0) {
-    Unk_f76970_Self* self = static_cast<Unk_f76970_Self*>(a0);
-    Unk_13a10f0* p0 = self->field_60;
-    Unk_13a10f0* p2;
-    if (p0 != nullptr) {
-        p0->Unk_13a1150();
-        Unk_13a10f0* r0 = Unk_13a11f0_check(reinterpret_cast<const Unk_13a11f0*>(self->field_60));
-        if (static_cast<u32>(reinterpret_cast<u64>(r0)) & 1) {
-            Unk_13a10f0* r1 =
-                reinterpret_cast<Unk_13a10f0* (*)(void*)>(self->field_80)(self->field_a0);
-            Unk_13a10f0* p1 = self->field_60;
-            self->field_60 = nullptr;
-            if (p1 != nullptr) {
-                p1->~Unk_13a10f0();
-                return self->field_68->vf3(p1, self->field_70, self->field_78);
-            }
-            p2 = r1;
-        } else {
-            p2 = r0;
-        }
-    } else {
-        p2 = p0;
-    }
-    return p2;
 }
 
 // 0x7100f7b0e0

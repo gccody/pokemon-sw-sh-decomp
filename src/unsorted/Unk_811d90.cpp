@@ -4,11 +4,11 @@
 #include "unsorted/Unk_811d90.h"
 
 struct Unk_8181d0;
-void Unk_8181d0_call(const Unk_8181d0* self, u8 pokeId);
+void Unk_8181d0_call(const Unk_8181d0* self, u32 pokeId);
 
 void Unk_818170(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_8181a0(const Unk_8139c0_Self* self, u8 pokeId);
-void Unk_8181f0(const Unk_8139c0_Self* self, u8 pokeId);
+void Unk_8181f0(const Unk_8139c0_Self* self, u32 pokeId);
 bool Unk_818210(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_818240(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_8182e0(const Unk_8139c0_Self* self, u8 pokeId);

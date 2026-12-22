@@ -8,7 +8,6 @@ struct Unk_309110_Arg;
 struct Unk_309380;
 struct Unk_309740;
 struct Unk_310160_T;
-struct Unk_3a7f80;
 struct Unk_NodeB;
 struct Unk_30c7f0_Result1;
 struct Unk_3351b0_Result {
@@ -478,13 +477,6 @@ PKMN_OFFSET_ASSERT(Unk_314880_Self, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_314880_Self, field_f4, 0xf4);
 PKMN_OFFSET_ASSERT(Unk_314880_Self, field_f8, 0xf8);
 struct Unk_3149a0_Self_b8;
-struct Unk_3149a0_Self {
-    u8 _0[0xb8];
-    Unk_3149a0_Self_b8* field_b8;
-    u32 field_c0;
-};
-PKMN_OFFSET_ASSERT(Unk_3149a0_Self, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_3149a0_Self, field_c0, 0xc0);
 struct Unk_3149a0_Self_b8 {
     u8 _0[0x8];
     void* field_8;
@@ -628,7 +620,6 @@ void Unk_3b78c0_call(void*);
 void Unk_309110(Unk_310160_T*, Unk_309110_Arg*);
 void* Unk_3b3a10(Unk_NodeB*, bool);
 extern u64 Unk_24bbc28;
-void Unk_3a7f80_update(const Unk_3a7f80*);
 
 // 0x710030c7f0
 Unk_30c7f0_Result1* Unk_30c7f0(void* a0, u32 a1, void* a2) {
@@ -904,20 +895,6 @@ u32 Unk_314880(void* a0) {
     u16 v4 = self->field_f8;
     self->field_f8 = static_cast<u16>(v4 + 1) >= self->field_d8 ? 0 : v4 + 1;
     return static_cast<u16>(v4 + 1) >= self->field_d8 ? 0 : v4 + 1;
-}
-
-// 0x71003149a0
-void Unk_3149a0(void* a0) {
-    Unk_3149a0_Self* self = static_cast<Unk_3149a0_Self*>(a0);
-    if (self->field_c0 == 0) {
-        return;
-    }
-    Unk_3149a0_Self_b8* p0 = self->field_b8;
-    Unk_3149a0_Self_b8* p1 = p0;
-    do {
-        Unk_3a7f80_update(static_cast<const Unk_3a7f80*>(p1->field_8));
-        p1 = p1 + 1;
-    } while (p1 != &self->field_b8[self->field_c0]);
 }
 
 // 0x71003150a0

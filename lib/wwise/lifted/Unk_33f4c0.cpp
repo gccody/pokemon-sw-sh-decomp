@@ -347,11 +347,6 @@ struct Unk_343ec0_Self {
     u8 field_8[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_343ec0_Self, field_8, 0x8);
-struct Unk_349940_Self {
-    u8 _0[0xd0];
-    u8 field_d0;
-};
-PKMN_OFFSET_ASSERT(Unk_349940_Self, field_d0, 0xd0);
 struct Unk_349e30_Arg1 {
     u8 _0[0x8];
     void* field_8;
@@ -398,7 +393,6 @@ void Unk_34dc90_set(Unk_34dc90*);
 u32 Unk_34e060(void*, u32, u32, u32, u64, u32);
 u32 Unk_34e350(Unk_34e250_Reader*, void*, u32, u32*);
 void Unk_34e210_update(Unk_34e210*);
-void Unk_348df0();
 void Unk_3b4040(void*, bool);
 extern u8 Unk_24bbc90;
 void Unk_34d0c0(void*, void*);
@@ -738,14 +732,6 @@ u32 Unk_343ec0(void* a0, void* a1, void* a2) {
     }
     Unk_34e210_update(reinterpret_cast<Unk_34e210*>(self->field_8));
     return v7;
-}
-
-// 0x7100349940
-void Unk_349940(u64 a0, u32 a1) {
-    if (reinterpret_cast<Unk_349940_Self*>(a0)->field_d0 != 0) {
-        return;
-    }
-    Unk_348df0();
 }
 
 // 0x7100349950

@@ -140,14 +140,6 @@ struct Unk_1736840_Self {
     u64 field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_1736840_Self, field_60, 0x60);
-struct Unk_1736d90_Self {
-    u8 _0[0x48];
-    u8 field_48;
-    u8 _49[0x7];
-    u8 field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_1736d90_Self, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_1736d90_Self, field_50, 0x50);
 struct Unk_17389d0_Self_68;
 struct Unk_17389d0_Self {
     virtual void vf0();
@@ -295,8 +287,6 @@ void Unk_1732810(void*, void*);
 void Unk_1732a50(void*, void*);
 void Unk_1732c50(void*, void*);
 void Unk_1732b80(void*, void*);
-void Unk_1736e20(void*);
-void Unk_1737360(void*);
 void Unk_17163e0(void*);
 void Unk_1716390(void*);
 void Unk_173ef30(u64, u8, u32);
@@ -487,19 +477,6 @@ nn::pia::Unk_165e060 Unk_1736840(void* a0) {
     Unk_1736840_Self* self = static_cast<Unk_1736840_Self*>(a0);
     self->field_60 = 0;
     return nn::pia::Unk_165e060Value<0>();
-}
-
-// 0x7101736d90
-nn::pia::Unk_165e060 Unk_1736d90(void* a0) {
-    Unk_1736d90_Self* self = static_cast<Unk_1736d90_Self*>(a0);
-    if (self->field_48 != 0) {
-        if (self->field_50 != 0) {
-            Unk_1736e20(self);
-            Unk_1737360(self);
-        }
-        return nn::pia::Unk_165e060Value<0>();
-    }
-    return nn::pia::Unk_165e060Value<0x10c0c>();
 }
 
 // 0x71017389d0
