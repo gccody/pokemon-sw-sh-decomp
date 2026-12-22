@@ -408,6 +408,9 @@ def _needs(addr):
         ptrs = LAST[0].pointer_args()
         if ptrs:
             return addr, (ptrs, "deref", 8)
+        bits = LAST[0].bool_args()
+        if bits:
+            return addr, (bits, "bool", 1)
         low = LAST[0].narrow_args()
         if low:
             return addr, (low, "narrow", 4)
@@ -431,9 +434,9 @@ def refine(rounds: int = 6):
                 if need is None:
                     continue
                 r, kind, w = need
-                if kind in ("deref", "narrow"):
+                if kind in ("deref", "narrow", "bool"):
                     for i in r:
-                        ENV.inferred[a - BASE][i] = "void*" if kind == "deref" else "u32"
+                        ENV.inferred[a - BASE][i] = {"deref": "void*", "narrow": "u32"}.get(kind, kind)
                     changed.append(a)
                     continue
                 sig = ENV.inferred[a - BASE]
