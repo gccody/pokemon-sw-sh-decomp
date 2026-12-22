@@ -84,27 +84,6 @@ struct Unk_27fc0a8_Data_0_8 {
     virtual void vf4();
     virtual void vf5();
 };
-struct Unk_245f3e8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual u64 vf17();
-    u64 MeshCleanup();
-};
 struct Unk_27fc0a8_Data_0 {
     u64 _0[0x1];
     Unk_27fc0a8_Data_0_8* field_8;
@@ -164,12 +143,6 @@ void Unk_1721f50(void* a0) {
 Unk_245f118::Unk_245f118() {
     field_10 = false;
     field_8 = 0;
-}
-
-// 0x71017248d0
-u64 Unk_245f3e8::MeshCleanup() {
-    Unk_27fc0a8->field_8->vf5();
-    return vf17() & 0xffffffff;
 }
 
 // 0x7101724c60

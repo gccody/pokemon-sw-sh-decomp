@@ -304,16 +304,14 @@ common::Unk_165bb20_result RandomMatchmakeJob::LeaveMesh() {
 }
 
 // 0x7101728d50
-// NON_MATCHING: the original puts the result's bytes back together in another
-// order (high half, byte 1, byte 0; here high half, byte 0, byte 1). Only a
-// constructor in Unk_165bb20_result gives that order, and that breaks the other
-// steps that return a virtual call's result.
 common::Unk_165bb20_result RandomMatchmakeJob::WaitLeaveMesh() {
-    if (field_110.m_State == 1) {
-        return {5};
+    bool ended = field_110.m_State != 1;
+    if (ended) {
+        Unk_27fc0a8->field_8->vf5();
     }
-    Unk_27fc0a8->field_8->vf5();
-    return vf17();
+    common::Unk_165bb20_result result = {0};
+    result = ended ? vf17() : common::Unk_165bb20_result{5};
+    return result;
 }
 
 // 0x7101728dd0

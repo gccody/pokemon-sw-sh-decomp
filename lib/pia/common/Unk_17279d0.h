@@ -8,26 +8,6 @@
 // placeholders (lib/pia/README.md).
 #include "pia/common/Unk_168ef00.h"
 
-namespace nn {
-namespace pia {
-namespace transport {
-
-// Where a station is (lib/pia/common/Unk_1749700.cpp), as far as the job uses it.
-class StationLocation {
-public:
-    StationLocation();
-    virtual ~StationLocation();
-
-    void Unk_1749960(const StationLocation& other);  // copies every field
-
-    u8 _8[0x80 - 0x8];
-};
-PKMN_SIZE_ASSERT(StationLocation, 0x80);
-
-}  // namespace transport
-}  // namespace pia
-}  // namespace nn
-
 // A StationLocation's field_68, a leaf getter (lib/nx_middleware/leaf) with a
 // type of its own.
 struct Unk_1749d80;
@@ -62,6 +42,7 @@ struct Unk_16a80b0;
 u32 Unk_16a80b0_get(const Unk_16a80b0* self);
 
 // The session's (placeholders).
+u32 Unk_172c1d0(void* self);
 u32 Unk_172c220(Unk_27fc0a8_type* self);
 u32 Unk_172c230(Unk_27fc0a8_type* self);
 bool Unk_172ce30(Unk_27fc0a8_type* self);
@@ -74,7 +55,8 @@ struct Unk_27fa8b8_type {
     u32 field_11c;  // how long it took, in milliseconds
     u8 _120[0x128 - 0x120];
     u32 field_128;
-    u8 _12c[0x12e - 0x12c];
+    u8 _12c;
+    u8 field_12d;
     u8 field_12e;
     u8 field_12f;
 };

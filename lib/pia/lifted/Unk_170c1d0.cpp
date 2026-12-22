@@ -46,7 +46,9 @@ PKMN_OFFSET_ASSERT(Unk_170c910_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_170c910_Self, field_64, 0x64);
 PKMN_OFFSET_ASSERT(Unk_170c910_Self, field_90, 0x90);
 u32 Unk_172be20(void*);
-bool Unk_16e0700(void*);
+template <class T>
+bool Unk_16df700_Check(void*);
+struct Unk_16e0700;
 extern void* Unk_27fc0a8;
 bool Unk_16ead50(void*);
 
@@ -77,7 +79,7 @@ u64 Unk_170c1d0(void* a0) {
             self->field_60 = nullptr;
             return 1;
         }
-        if (Unk_16e0700(self->field_98)) {
+        if (Unk_16df700_Check<Unk_16e0700>(self->field_98)) {
             u32 v0 = self->field_68;
             if (v0 == 3) {
                 self->field_60->Unk_1655220(*reinterpret_cast<nn::pia::Unk_165e060*>(self->field_6c));

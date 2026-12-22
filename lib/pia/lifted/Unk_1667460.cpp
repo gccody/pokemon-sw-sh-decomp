@@ -206,12 +206,12 @@ struct Unk_27fc0a8_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_Data_0, field_8, 0x8);
 struct Unk_245f3e8 {
+    void MeshStartup();
     void CompleteFailure();
+    void LeaveMesh();
 };
 void Unk_169b150(void*);
 void Unk_1668310(void*);
-void Unk_1723d30(void*);
-void Unk_1724600(void*);
 u32 Unk_172be20(void*);
 void Unk_16686c0(void*);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
@@ -277,8 +277,7 @@ u64 Unk_1668410(void* a0) {
     if (v0 != 2) {
         return 5;
     }
-    self->field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1723d30));
-    self->field_38 = 0;
+    *reinterpret_cast<Unk_Member<Unk_245f3e8, void ()>*>(reinterpret_cast<u8*>(self) + 0x30) = &Unk_245f3e8::MeshStartup;
     self->field_40 = "JoinSessionJob::MeshStartup";
     return 0;
 }
@@ -290,8 +289,7 @@ void Unk_1668530(void* a0) {
     const char* p1;
     if (self->field_60 == 1) {
         *reinterpret_cast<nn::pia::Unk_165e060*>(self->field_120) = nn::pia::Unk_165e060Value<0x6439>();
-        self->field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1724600));
-        self->field_38 = 0;
+        *reinterpret_cast<Unk_Member<Unk_245f3e8, void ()>*>(reinterpret_cast<u8*>(self) + 0x30) = &Unk_245f3e8::LeaveMesh;
         p1 = "LanMatchJoinSessionJob::LeaveMesh";
     } else {
         if (Unk_172be20(Unk_27fc0a8) == 5) {
@@ -301,18 +299,16 @@ void Unk_1668530(void* a0) {
             p1 = "lan::LanMatchJoinSessionJob::CompleteFailure";
         } else {
             Unk_1668530_Local40 l0 = self->field_138->vf22(p0, self->field_114);
-            u64 v0;
             const char* p2;
             if (l0.field_0 != 0) {
                 *reinterpret_cast<nn::pia::Unk_165e060*>(self->field_120) = nn::pia::Unk_165e060Value<0x6439>();
-                v0 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1724600));
+                *reinterpret_cast<Unk_Member<Unk_245f3e8, void ()>*>(reinterpret_cast<u8*>(self) + 0x30) = &Unk_245f3e8::LeaveMesh;
                 p2 = "LanMatchJoinSessionJob::LeaveMesh";
             } else {
-                v0 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_16686c0));
+                self->field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_16686c0));
+                self->field_38 = 0;
                 p2 = "LanMatchJoinSessionJob::WaitRequestSessionInfo";
             }
-            self->field_30 = v0;
-            self->field_38 = 0;
             p1 = p2;
         }
     }
