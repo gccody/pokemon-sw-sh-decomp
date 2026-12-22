@@ -13,6 +13,7 @@ from lift.env import Sig, mangle
 from lift import search, sigs
 from lift.ir import Builder, LiftError
 from lift.ir import Twice
+from lift.ir import Block
 from lift.shape import Shaper
 from lift.trees import cut, without
 from lift.names import parse
@@ -1587,6 +1588,29 @@ def test_object_before_the_call_that_returns_one(monkeypatch):
     assert "new (&l0) " in func
 
 
+def test_calls_of_one_function_return_one_class(monkeypatch):
+    # l = g() ; m = g() ; h(&l, &m)
+    g, h = CALLEE + 0x100, CALLEE + 0x200
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == g)
+    words = [0xD10103FF, 0xA9037BFD, 0x9100C3FD, add_x(8, 31, 0x18), bl(4, g), add_x(8, 31, 8), bl(6, g), add_x(0, 31, 0x18),
+             add_x(1, 31, 8), bl(9, h), 0xA9437BFD, 0x910103FF, RET]
+    _, func = lift(words, [], callees={g: Sig("G", []), h: Sig("H", ["void*", "void*"])})
+    assert len(set(re.findall(r"(\w+) l\d = G\(\)", func))) == 1 and func.count("= G()") == 2
+
+
+def test_literal_in_a_member():
+    # adrp x8, 0x3000 ; add x8, x8, #0 ; str x8, [x0, #8] ; ret
+    env = Buffers(Sig("Unk_1000", ["void*"]))
+    decls, func = Emitter(Builder(struct.pack("<4I", 0xD0000008, 0x91000108, str_x(8, 0, 8), RET), ADDR, env).run(), env, None).run()
+    assert 'self->field_8 = "hello world";' in func and "const char* field_8;" in decls.text()
+
+
+def test_namespaces_of_a_batch():
+    empty, own = search.spaces(["namespace nn { namespace pia { struct A; } }\n"])
+    assert empty == "namespace nn { }\nnamespace nn { namespace pia { }}\n"
+    assert own == "namespace nn { using namespace ::nn; }\nnamespace nn { namespace pia { using namespace ::nn::pia; }}\n"
+
+
 def test_default_constructor_is_declared_once():
     d = StructDecl()
     d.methods["A()"], d.inline = "A() {}", True
@@ -1697,3 +1721,37 @@ def test_exchange_tried_until_it_succeeds():
     _, func = lift(words, ["void*"], {"ret": "void"})
     assert re.search(r"while \(!__atomic_compare_exchange_n\(&?\S+, &c0, c0 \+ 1, true, .*\{\n\s*\}", func)
     assert func.count("compare_exchange") == 1
+
+
+def test_chain_of_tests_whose_order_the_frame_tells(monkeypatch):
+    # cmp w0, #1; b.eq A; cmp w0, #2; b.eq B; cmp w0, #3; b.eq C; ret
+    words = [0x7100041F, 0x540000C0, 0x7100081F, 0x540000C0, 0x71000C1F, 0x540000C0, RET, 0x52800160, 0x140003F8, 0x52800180,
+             0x140003F6, 0x528001A0, 0x140003F4]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"])}}
+    assert "switch" not in lift(words, ["u32"], {"ret": "void"}, **env)[1]
+    monkeypatch.setattr(Shaper, "top", lambda self, s, end: -s.addr)
+    _, func = lift(words, ["u32"], {"ret": "void"}, **env)
+    assert re.findall(r"case (\w+):\n\s+Unk_2000\((\w+)\);", func) == [("1", "0xb"), ("2", "0xc"), ("3", "0xd")]
+
+
+def test_switch_in_a_case_with_a_common_end():
+    # case 1: switch (x) { case 0: ...; break; default: ...; break; } break;
+    blocks = [Block(i) for i in range(4)]
+    for i, b in enumerate(blocks):
+        b.idx, b.term = i, ("goto",)
+    b, end, *arms = blocks
+    b.term, b.succ, b.cases, b.default = ("switch", 2), arms, [0, 1], 1
+    shape = Shaper.__new__(Shaper)
+    shape.o, shape.laid, shape.emitted = {"goto": False, "last": "auto"}, {}, {b}
+    shape.reach = lambda s, stops, loop: {s, end}
+    shape.go = lambda b, s, stops, loop: [("break",)] if loop[1] is end else [("goto", s)]
+    assert shape.switch(b, [None], (None, end)) == [
+        ("switch", 2, [([0], [("break",)]), (["default"], [("break",)])]), ("break",)]
+
+
+def test_store_near_address_zero_joins_the_other_path():
+    # p->field_48 = x1; if (p) f(p); with a path of its own for a null p, which stores to 0x48
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0xB4000080, 0xB9004801, 0x940003FA, 0x14000003, 0x52800909,
+             0xB9000121, 0x52800020, 0xA9417BFD, 0xA8C24FF4, RET]
+    _, func = lift(words, ["void*", "u32"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert func.count("field_48 = a1;") == 1 and func.index("field_48") < func.index("if (self != nullptr)")

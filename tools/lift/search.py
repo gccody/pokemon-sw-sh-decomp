@@ -115,7 +115,16 @@ class Target:
 
 INCLUDE = re.compile(r'^#include .*\n', re.M)
 GLOBAL = re.compile(r"^(?:inline )?void\*? operator (?:new|delete).*\n", re.M)     # can't be declared in a namespace
-NN = "namespace nn { using namespace ::nn; namespace pia { using namespace ::nn::pia; } }\n"
+CHAIN = re.compile(r"^(?:inline )?((?:namespace \w+ \{ ?)+)", re.M)
+
+
+def spaces(texts: list[str]) -> tuple[str, str]:
+    """The namespaces the texts open, declared empty, and a text's own ones that go on with those: what
+    a header declares in them is found in a text that declares something there, too."""
+    chains = {tuple(re.findall(r"namespace (\w+)", m[1])) for t in texts for m in CHAIN.finditer(t)} | {("nn",)}
+    chains = sorted({c[:k + 1] for c in chains for k in range(len(c))})
+    return tuple("".join("".join(f"namespace {n} {{ " for n in c) + (f"using namespace ::{'::'.join(c)}; " if own else "")
+                         + "}" * len(c) + "\n" for c in chains) for own in (False, True))
 
 
 def batch(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes | None]:
@@ -147,13 +156,16 @@ def together(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[byt
             for x in INCLUDE.findall(texts[i]):
                 if x not in incs:
                     incs.append(x)
-        news = list(dict.fromkeys(m.group(0) for i in todo for m in GLOBAL.finditer(texts[i])))
-        head = "".join(incs) + "".join(news)
-        head += "namespace nn { namespace pia {} }\n"
+        # what can only be declared outside a namespace, after the classes it takes
+        news = list(dict.fromkeys(m[0] for i in todo for m in GLOBAL.finditer(texts[i])))
+        first = ["".join(f"namespace {n} {{ " for n in c.split("::")[:-1]) + f"struct {c.split('::')[-1]}; " + "} " * (c.count("::") - 1) + "}\n"
+                 for y in news for c in re.findall(r"((?:\w+::)*\w+)\*[,)]", y) if "::" in c]
+        empty, nn = spaces([texts[i] for i in todo])
+        head = "".join([*incs, *dict.fromkeys(first), *news, empty])
         line = head.count("\n") + 1
         for i in todo:
             body = GLOBAL.sub("", INCLUDE.sub("", texts[i]))
-            body = f"namespace q{i:02d} {{\n{NN}{body}\n}}\n"
+            body = f"namespace q{i:02d} {{\n{nn}{body}\n}}\n"
             where.append((line, i))
             line += body.count("\n")
             parts.append(body)

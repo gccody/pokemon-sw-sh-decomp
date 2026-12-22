@@ -1679,12 +1679,18 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
             for y in sets[s]:
                 ways[y] = ways.get(y, 0) + 1
         shared = [y for y, n in ways.items() if n > 1 and not (loop is not None and y in loop)]
-        # where the cases meet: what every path that meets another gets to
-        ends = [s for s in b.succ if any(y in sets[s] for y in shared)]
-        follow = min((y for y in shared if all(y in sets[s] for s in ends)), key=lambda y: y.idx, default=None)
+        # where the cases meet: what every path that meets another gets to, but for a `return x;` some share
+        for some in (shared, [y for y in shared if y.term[0] != "ret" or y.ops]):
+            ends = [s for s in b.succ if any(y in sets[s] for y in some)]
+            follow = min((y for y in some if all(y in sets[s] for s in ends)), key=lambda y: y.idx, default=None)
+            if follow is not None:
+                break
         if follow is None and shared and not self.o["goto"]:
             raise LiftError("goto between cases")
-        if stops and follow is not None and follow is not stops[0] and follow in stops:
+        leaves = follow is None and not shared and loop is not None and loop[1] is not None and ways.get(loop[1], 0) > 1
+        if leaves:
+            follow = loop[1]        # `break;` after the switch
+        if stops and follow is not None and follow is not stops[0] and follow in stops and not leaves:
             if not self.o["goto"]:
                 raise LiftError("goto out of a switch")
             follow = None
@@ -1692,7 +1698,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         def at(s):
             return (s.succ[0].addr if getattr(s, "edge", False) else s.addr), s.idx
         order = sorted((s for s in b.succ if s is not follow or s.phis), key=at)
-        if self.o["cases"]:
+        if self.o.get("cases"):
             # a case that is a value alone has no block of its own: it's where its number puts it
             least = {s: min((n for n, c in (b.cases.items() if isinstance(b.cases, dict) else enumerate(b.cases))
                              if c != b.default and b.succ[c] is s), default=None) for s in order}
@@ -1723,6 +1729,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         node = ("switch", b.term[1], out)
         if follow is None or stops and follow is stops[0]:
             return [node]
+        if leaves:
+            return [node, ("break",)]
         if follow in self.emitted:
             if self.o["goto"]:
                 return [node, *self.jump(follow)]
