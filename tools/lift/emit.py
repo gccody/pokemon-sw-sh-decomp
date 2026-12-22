@@ -46,6 +46,16 @@ KIND = """inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind)
 }"""
 
 
+# How a container's capacity grows: by 60%, or to the end where that would overflow.
+GROW = """inline u64 Unk_Grow(u64 capacity) {
+    constexpr u64 limit = ~0ull / 8;
+    if (capacity <= limit) {
+        return capacity * 8 / 5;
+    }
+    return capacity / 5 > limit ? ~0ull : capacity * 8;
+}"""
+
+
 class T:
     """What a value (or a field) is: a union-find node."""
     __slots__ = ("up", "st", "ptr", "signed", "small", "isbool", "notbool", "fp", "named")
@@ -1176,6 +1186,15 @@ class Emitter:
             return f"__atomic_{fn}({at}, {y[0]}, __ATOMIC_{order})", 16, ty
         if op == "clz":
             return f"__builtin_clz{'ll' if w == 8 else ''}({ex(a[0])[0]})", 16, "s32"
+        if op == "grow":
+            self.helpers.add("Unk_Grow")
+            return f"Unk_Grow({self.num(a[0], 8, False)[0]})", 16, "u64"
+        if op == "umulh":
+            x, y = (self.num(b, 8, False) for b in a)
+            return f"static_cast<u64>(static_cast<unsigned __int128>({x[0]}) * {self.p(y, 13)} >> 64)", 16, "u64"
+        if op == "ror" and a[1].op == "const":
+            x = self.p(self.num(a[0], w, False), 12)
+            return f"{x} >> {a[1].imm} | {x} << {8 * w - a[1].imm}", 6, UT[w]
         if op == "bits":
             raise LiftError("fmov between banks")
         raise LiftError("render " + op)
@@ -1206,6 +1225,10 @@ class Emitter:
     def divide(self, v):
         """x / C from its multiplication by a reciprocal."""
         m, s = v.a
+        if s.op == "const" and m.op == "umulh" and m.a[1].op == "const" and m.n not in self.names:
+            d = round((1 << 64 + s.imm) / m.a[1].imm)
+            if d > 2 and ((1 << 64 + s.imm) + d - 1) // d == m.a[1].imm:
+                return f"{self.p(self.num(m.a[0], 8, False), 13)} / {self.const(d, 8)[0]}", 13, "u64"
         if s.op != "const" or v.w != 8 or m.op != "mul" or m.a[0].op != "zext":
             return None
         c = m.a[1]
@@ -2564,7 +2587,7 @@ class Emitter:
                 d.types.add(nm)
             d.raw["Unk_239a418_Ref"] = CLASS
         for nm in self.helpers:
-            d.raw[nm] = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE}[nm]
+            d.raw[nm] = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Grow": GROW}[nm]
         if self.classy or self.helpers:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.cleared:
