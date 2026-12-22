@@ -51,7 +51,7 @@ f32 Unk_17792b0(void* a0, f32 a1, f32 a2) {
 }
 
 // 0x710177aa20
-u64 Unk_177aa20(void* a0, u32) {
+u64 Unk_177aa20(void* a0) {
     Unk_177aa20_Local50 l0;
     l0.field_0 = 0;
     l0.field_8 = 0;

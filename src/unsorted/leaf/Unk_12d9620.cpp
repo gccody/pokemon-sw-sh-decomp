@@ -17,7 +17,7 @@ struct Unk_12d9620 {
 PKMN_OFFSET_ASSERT(Unk_12d9620, field_5e8, 0x5e8);
 PKMN_OFFSET_ASSERT(Unk_12d9620, field_5f0, 0x5f0);
 
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 
 // 0x71012d9620
 void Unk_12d9620_call(const Unk_12d9620* self) {

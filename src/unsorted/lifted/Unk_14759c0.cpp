@@ -184,9 +184,9 @@ struct Unk_147db50_Local40_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_147db50_Local40_18, field_48, 0x48);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_14e1b40(void*);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 void Unk_e80580(u64, u32, u32);
 u32 Unk_14eebd0_get(const Unk_14eebd0*);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);

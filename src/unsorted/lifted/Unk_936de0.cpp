@@ -69,7 +69,7 @@ struct Unk_936de0_S2 {
 };
 PKMN_OFFSET_ASSERT(Unk_936de0_S2, field_0, 0x0);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 void Unk_e83850_call(const Unk_e83850*, void*);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);

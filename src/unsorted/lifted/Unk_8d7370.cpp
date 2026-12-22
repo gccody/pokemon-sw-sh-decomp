@@ -50,8 +50,8 @@ struct Unk_8d73d0_Self {
 PKMN_OFFSET_ASSERT(Unk_8d73d0_Self, field_4c0, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_8d73d0_Self, field_5d8, 0x5d8);
 PKMN_OFFSET_ASSERT(Unk_8d73d0_Self, field_5e0, 0x5e0);
-void Unk_14e6550(u64, void*, u32, u32);
-void Unk_14e1a30(u64, u32);
+void Unk_14e6550(u64, void*, bool, bool);
+void Unk_14e1a30(u64, bool);
 u64 Unk_1500c40(u64);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
 

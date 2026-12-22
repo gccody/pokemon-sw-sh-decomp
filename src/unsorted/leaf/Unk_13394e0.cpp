@@ -123,7 +123,7 @@ struct Unk_133be90 {
 };
 PKMN_OFFSET_ASSERT(Unk_133be90, field_600, 0x600);
 
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x710133be90
 void Unk_133be90_call(const Unk_133be90* self, bool value) {

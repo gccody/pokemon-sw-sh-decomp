@@ -281,7 +281,7 @@ struct Unk_151b940_Self_b0 {
     virtual void vf22();
     virtual void vf23();
 };
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_e80580(u64, u32, u32);
 Unk_239a418_Ref<Unk_1515020_Local48_0> Unk_e7eb10(u64, u32);

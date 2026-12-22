@@ -30,11 +30,11 @@ PKMN_OFFSET_ASSERT(Unk_23c81e8, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_23c81e8, field_4c0, 0x4c0);
 bool Unk_14ab2b0(u64, u64);
 Unk_e840a0_Result* Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14e6550(u64, void*, u32, u32);
-void Unk_14e1a00(void*, u32);
+void Unk_14e6550(u64, void*, bool, bool);
+void Unk_14e1a00(void*, bool);
 void Unk_a9d7a0(void*);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 void Unk_1500c40(u64);
 
 // 0x7100aa6570

@@ -253,7 +253,7 @@ struct Unk_2447ba8 : Unk_2447ba8_0, Unk_2447ba8_48, Unk_2447ba8_50 {
     Unk_2447ba8() {}
 };
 void Unk_1514b70(void*);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_1515020(void*, u64, u64);
 void Unk_14ab040(u64, const u64&, u32);

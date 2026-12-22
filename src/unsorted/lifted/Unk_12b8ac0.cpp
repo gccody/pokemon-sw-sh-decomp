@@ -416,7 +416,7 @@ u32 Unk_7651c0(void*);
 bool Unk_12b9970(void*);
 bool Unk_7c2db0(void*, u32);
 extern u64 Unk_27eea08;
-Unk_12be4d0_Self_0** Unk_14e1a00(void*, u32);
+Unk_12be4d0_Self_0** Unk_14e1a00(void*, bool);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 Unk_12be4d0_Self_0** Unk_1500c40(u64);
 void Unk_1504d70(void*, u32, bool);

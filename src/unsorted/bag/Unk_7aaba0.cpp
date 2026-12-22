@@ -41,7 +41,7 @@ Unk_23a9048::~Unk_23a9048() {}
 
 struct Unk_e83430;
 u32 Unk_e83430_call(const Unk_e83430* self, void* arg);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_1500c40(u64);
 void Unk_7aa720(void*);
 

@@ -26,7 +26,7 @@ bool Unk_eb6630(void*, u32);
 void Unk_eb6070_call(void* self);
 
 // Shows (1) or hides (0) a pane.
-void Unk_14e1a00(void* pane, u32 value);
+void Unk_14e1a00(void* pane, bool value);
 
 // The option bar's parts' functions (src/unsorted/Unk_eb7390.cpp): 0x71014ea4f0
 // sets a button's state and message, 0x71014ea9a0 resets a button.

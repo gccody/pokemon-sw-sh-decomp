@@ -9,7 +9,7 @@
 
 // tools/leafgen.py's placeholders, with the objects as void* or u64.
 void Unk_eb6230(void* view, u32 arg);
-void Unk_14e1a30(u64 self, u32 arg);
+void Unk_14e1a30(u64 self, bool arg);
 void Unk_67bfa0(void* self);
 
 // A card's key (0x8 bytes).
@@ -145,7 +145,7 @@ public:
 };
 class Unk_243d5a8_78 {
 public:
-    Unk_1459e50_Key Unk_1459e50(u32 arg1, u32 arg2) const;
+    Unk_1459e50_Key Unk_1459e50(u32 arg1, u16 arg2) const;
 };
 class Unk_243d5a8_80 : public Unk_239a418 {
 public:

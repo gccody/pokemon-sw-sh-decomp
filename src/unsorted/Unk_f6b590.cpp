@@ -4,8 +4,8 @@
 // slots 21 and 22 it shares with Unk_23ffe00.
 #include "unsorted/Unk_f6b590.h"
 
-void Unk_14e6550(u64 handle, void* arg, u32 arg2, u32 arg3);
-void Unk_14e1a30(u64 handle, u32 value);
+void Unk_14e6550(u64 handle, void* arg, bool arg2, bool arg3);
+void Unk_14e1a30(u64 handle, bool value);
 void Unk_e80580(u64 view, u32 arg1, u32 arg2);
 struct Unk_e807f0;
 void Unk_e807f0_call(Unk_e807f0* self, bool value);

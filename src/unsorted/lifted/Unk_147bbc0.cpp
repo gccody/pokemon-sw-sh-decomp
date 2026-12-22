@@ -75,7 +75,7 @@ struct Unk_147bbc0_Local208_18_48 {
     virtual void vf3();
 };
 struct Unk_243d5a8_78 {
-    u64 Unk_1459e50(u32, u32) const;
+    u64 Unk_1459e50(u32, u16) const;
 };
 struct Unk_147bbc0_Self_68_60_30_48 {
     virtual void vf0();

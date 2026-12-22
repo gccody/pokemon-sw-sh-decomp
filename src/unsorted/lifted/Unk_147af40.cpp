@@ -46,7 +46,7 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_243d5a8_78 {
-    u64 Unk_1459e50(u32, u32) const;
+    u64 Unk_1459e50(u32, u16) const;
 };
 struct Unk_147af40_Local208 {
     u64 _0[0x3a];

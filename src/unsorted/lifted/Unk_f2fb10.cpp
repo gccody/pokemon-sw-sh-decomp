@@ -67,7 +67,7 @@ struct Unk_f2fc10_Self_88 {
     void* field_608;
     u8 _610[0x8];
     void* field_618;
-    u8 field_620;
+    bool field_620;
 };
 PKMN_OFFSET_ASSERT(Unk_f2fc10_Self_88, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_f2fc10_Self_88, field_2b0, 0x2b0);
@@ -237,7 +237,7 @@ struct Unk_f32b60_Self_88 {
     u32 field_610;
     u8 _614[0x4];
     Unk_f32b60_Self_88_618* field_618;
-    u8 field_620;
+    bool field_620;
     u8 field_621;
 };
 PKMN_OFFSET_ASSERT(Unk_f32b60_Self_88, field_100, 0x100);
@@ -293,7 +293,7 @@ struct Unk_f34940_Self_88 {
     void* field_600;
     void* field_608;
     u8 _610[0x10];
-    u8 field_620;
+    bool field_620;
 };
 PKMN_OFFSET_ASSERT(Unk_f34940_Self_88, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_f34940_Self_88, field_5e8, 0x5e8);
@@ -355,7 +355,7 @@ bool Unk_f28290(void*, u32);
 void Unk_f29990(void*, u32);
 void Unk_f280f0_set(const Unk_f280f0*, bool);
 void Unk_f29060(void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 extern void* Unk_24ba708;
 void Unk_f248d0_set(const Unk_f248d0*, bool);
 void Unk_eb6230(void*, u32);
@@ -365,7 +365,7 @@ void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_e83c60(u64, void*);
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_14e1b40(void*);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 bool Unk_eb8c60(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_f33060(void*, u64, bool, bool, bool);
@@ -373,7 +373,7 @@ void Unk_eb8a30(void*, u32);
 void Unk_f33430(void*, u32, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, u32, u32);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 
 // 0x7100f2fb10
 void Unk_f2fb10(void* a0) {

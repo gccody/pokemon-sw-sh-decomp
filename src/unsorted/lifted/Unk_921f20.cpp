@@ -12,7 +12,7 @@ struct Unk_921f20_Self_0 {
 PKMN_OFFSET_ASSERT(Unk_921f20_Self_0, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_921f20_Self_0, field_a8, 0xa8);
 void Unk_901450(u32);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 extern u8 Unk_27d3c60 __attribute__((visibility("hidden")));
 
 // 0x7100921f20

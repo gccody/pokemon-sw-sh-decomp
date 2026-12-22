@@ -72,7 +72,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 Unk_e840a0_Result* Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 void Unk_acf300_set(const Unk_acf300*, bool);
 
 // 0x7100aeb770

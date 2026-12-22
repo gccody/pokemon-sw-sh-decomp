@@ -78,7 +78,7 @@ struct Unk_f3a9a0_Self_90 {
     u8 _2b8[0x340];
     void* field_5f8;
     u8 _600[0x18];
-    u8 field_618;
+    bool field_618;
 };
 PKMN_OFFSET_ASSERT(Unk_f3a9a0_Self_90, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_f3a9a0_Self_90, field_2b0, 0x2b0);
@@ -118,7 +118,7 @@ u64 Unk_e79ac0(void*, void*);
 void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_17919c0_set(Unk_17919c0*);
 void* Unk_8efdd0(void*, void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_f39100(void*, void*);
 
 // 0x7100f3a9a0

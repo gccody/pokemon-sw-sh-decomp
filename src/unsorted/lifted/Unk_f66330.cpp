@@ -650,7 +650,7 @@ bool Unk_f686d0(void*, u32, void*);
 void Unk_eb8a30(void*, u32);
 extern u8 Unk_1f27c98 __attribute__((visibility("hidden")));
 void Unk_f6c620(Unk_27e15d0*, u32);
-u64 Unk_14e6550(u64, void*, u32, u32);
+u64 Unk_14e6550(u64, void*, bool, bool);
 
 // 0x7100f66330
 bool Unk_f66330(void* a0) {

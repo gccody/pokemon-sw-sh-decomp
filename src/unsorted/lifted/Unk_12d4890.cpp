@@ -107,7 +107,7 @@ void Unk_14ea9a0(Unk_2444f50*, u32);
 Unk_239a418_Ref<Unk_12d4890_Local38__0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ea4f0(Unk_2444f50*, u32, u32, Unk_239a418_Ref<Unk_239a418>);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x71012d4890
 void Unk_12d4890(void* a0, u32) {

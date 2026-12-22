@@ -27,10 +27,10 @@ struct Unk_e84250_Result {
 };
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, u32, u32);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 Unk_e84250_Result* Unk_e84250(void*, void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x710152c110
 void Unk_152c110(void* a0) {

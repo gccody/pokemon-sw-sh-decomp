@@ -295,7 +295,7 @@ u32 Unk_8196a0_call(const Unk_8196a0*, u32);
 bool Unk_7ef4c0(const Unk_7ee6b0*, u32);
 bool Unk_85b420(void*, u8, u32);
 void Unk_859e60(void*, u8, u32, bool);
-void Unk_859f60(void*, u8, u32);
+void Unk_859f60(void*, u8, bool);
 bool Unk_81acc0(const Unk_819600_Self*, u8);
 u32 Unk_819630_call(const Unk_819630*);
 bool Unk_7f0c00(const Unk_7ee6b0*, u32, s32);

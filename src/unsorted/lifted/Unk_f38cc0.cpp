@@ -124,7 +124,7 @@ struct Unk_23fd330 : Unk_23fd330_0, Unk_23fd330_48, Unk_23fd330_50 {
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 void Unk_f1d800(void*);
 
 // 0x7100f38cc0

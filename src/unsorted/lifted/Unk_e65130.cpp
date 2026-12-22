@@ -114,7 +114,7 @@ PKMN_OFFSET_ASSERT(Unk_e65130_Self_4c0_58, field_48, 0x48);
 void Unk_eb7b00(Unk_2444570*, Unk_eb7b00_Query*, bool);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ea4f0(Unk_2444f50*, u32, u32, Unk_239a418_Ref<Unk_239a418>);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x7100e65130
 void Unk_e65130(void* a0) {

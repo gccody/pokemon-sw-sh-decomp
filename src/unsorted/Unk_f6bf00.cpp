@@ -10,7 +10,7 @@ struct Unk_14e6d50_Pair {
     s32 field_4;
 };
 Unk_14e6d50_Pair Unk_14e6d50_split(const Unk_14e6d50* self);
-void Unk_14e6550(u64 handle, void* arg, u32 arg2, u32 arg3);
+void Unk_14e6550(u64 handle, void* arg, bool arg2, bool arg3);
 
 void Unk_e80580(u64 view, u32 arg1, u32 arg2);
 void Unk_e80810(u64 view);

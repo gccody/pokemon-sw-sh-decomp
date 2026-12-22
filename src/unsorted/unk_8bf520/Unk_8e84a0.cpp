@@ -9,7 +9,7 @@
 #include "unsorted/unk_8bf520/Unk_8e7dd0.h"
 #include "unsorted/unk_8bf520/Unk_8e9610.h"
 
-void Unk_14e1a30(u64 self, u32 arg);
+void Unk_14e1a30(u64 self, bool arg);
 void Unk_ec9400(Unk_239a418* object);
 void Unk_ec9430(Unk_239a418* object);
 

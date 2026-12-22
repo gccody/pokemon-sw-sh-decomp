@@ -134,7 +134,7 @@ struct Unk_2427960 {
 };
 void Unk_e836a0(void*, void*);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e83d70(Unk_23f4760*, const char*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 u64 Unk_1500c40(u64);

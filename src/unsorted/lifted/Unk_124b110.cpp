@@ -119,7 +119,7 @@ bool Unk_14ab2b0(u64, u64);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 extern u8 Unk_2426b28;
 extern u8 Unk_2426ad8;
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
 void Unk_7a0940(void*, bool);

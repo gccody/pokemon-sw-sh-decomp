@@ -108,7 +108,7 @@ struct Unk_f530a0_Self_2b0_2e8 {
 };
 PKMN_OFFSET_ASSERT(Unk_f530a0_Self_2b0_2e8, field_48, 0x48);
 void Unk_f52a20(void*);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 Unk_239a418_Ref<Unk_f530a0_Local48_0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);

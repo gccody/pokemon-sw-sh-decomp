@@ -71,7 +71,7 @@ void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern u8 Unk_1f1ebc4 __attribute__((visibility("hidden")));
 void Unk_e80580(u64, u32, u32);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 
 // 0x7100f8d630
 void Unk_f8d630(u64 a0, u32 a1, u64 a2, u32 a3) {

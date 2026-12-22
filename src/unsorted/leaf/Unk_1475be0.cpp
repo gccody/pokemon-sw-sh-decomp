@@ -9,7 +9,7 @@ struct Unk_1475be0 {
 };
 PKMN_OFFSET_ASSERT(Unk_1475be0, field_600, 0x600);
 
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x7101475be0
 void Unk_1475be0_call(const Unk_1475be0* self, bool value) {
@@ -231,7 +231,7 @@ struct Unk_1478790 {
 };
 PKMN_OFFSET_ASSERT(Unk_1478790, field_0, 0x0);
 
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 
 // 0x7101478790
 void Unk_1478790_call(const Unk_1478790* self) {
@@ -286,7 +286,7 @@ struct Unk_14787e0 {
 };
 PKMN_OFFSET_ASSERT(Unk_14787e0, field_0, 0x0);
 
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 
 // 0x71014787e0
 void Unk_14787e0_call(const Unk_14787e0* self) {
@@ -341,7 +341,7 @@ struct Unk_1478830 {
 };
 PKMN_OFFSET_ASSERT(Unk_1478830, field_0, 0x0);
 
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 
 // 0x7101478830
 void Unk_1478830_call(const Unk_1478830* self) {

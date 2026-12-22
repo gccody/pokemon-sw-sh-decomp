@@ -275,7 +275,7 @@ void Unk_14eef90(void*);
 void Unk_14e7360(void*, void*);
 Unk_14f7960_Result* Unk_14f7960_setFirstFree(Unk_14f7960*, s32);
 void Unk_14e9160(void*, void*, bool);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 Unk_14ef9c0_Local48** Unk_14f7960_findUsed(Unk_14f7960*, s32);
 bool Unk_15052d0(void*, u32, u32);
 

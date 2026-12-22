@@ -321,7 +321,7 @@ void Unk_76bfb0_call(u8 self) {
 }
 
 extern void* Unk_2779ca8 __attribute__((visibility("hidden")));
-void Unk_76dd80(void*, u32);
+void Unk_76dd80(void*, u8);
 
 // 0x710076bfc0
 void Unk_76bfc0_call(u32 self) {
@@ -329,7 +329,7 @@ void Unk_76bfc0_call(u32 self) {
 }
 
 extern void* Unk_2779ca8 __attribute__((visibility("hidden")));
-void Unk_76de30(void*, u32);
+void Unk_76de30(void*, u8);
 
 // 0x710076bfd0
 void Unk_76bfd0_call(u32 self) {
@@ -337,7 +337,7 @@ void Unk_76bfd0_call(u32 self) {
 }
 
 extern void* Unk_2779ca8 __attribute__((visibility("hidden")));
-void Unk_76dee0(void*, u32);
+void Unk_76dee0(void*, u8);
 
 // 0x710076bfe0
 void Unk_76bfe0_call(u32 self) {
@@ -345,7 +345,7 @@ void Unk_76bfe0_call(u32 self) {
 }
 
 extern void* Unk_2779ca8 __attribute__((visibility("hidden")));
-void Unk_76df90(void*, u32);
+void Unk_76df90(void*, u8);
 
 // 0x710076bff0
 void Unk_76bff0_call(u32 self) {
@@ -353,7 +353,7 @@ void Unk_76bff0_call(u32 self) {
 }
 
 extern void* Unk_2779ca8 __attribute__((visibility("hidden")));
-void Unk_76e040(void*, u32);
+void Unk_76e040(void*, u8);
 
 // 0x710076c000
 void Unk_76c000_call(u32 self) {

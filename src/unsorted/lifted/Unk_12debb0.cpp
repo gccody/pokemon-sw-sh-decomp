@@ -63,7 +63,7 @@ struct Unk_242ea28 {
     static Unk_239a418_Type* Unk_GetType();
 };
 bool Unk_eb6530(void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x71012debb0
 bool Unk_12debb0(void* a0) {

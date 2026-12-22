@@ -57,7 +57,7 @@ struct Unk_243dd28 {
 PKMN_OFFSET_ASSERT(Unk_243dd28, field_5f0, 0x5f0);
 PKMN_OFFSET_ASSERT(Unk_243dd28, field_618, 0x618);
 void Unk_14cb040(void*, void*, void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x710146da60
 void Unk_146da60(void* a0, void* a1) {

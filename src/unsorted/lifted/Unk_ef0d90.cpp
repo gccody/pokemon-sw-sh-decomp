@@ -189,7 +189,7 @@ extern u32 Unk_2771620;
 void Unk_1502120(const Unk_5cfaf0_Name&);
 u32 Unk_eefee0(u32, const Unk_eef950_Set*, u8);
 u32 Unk_eefc00(u32, const Unk_eef950_Set*, u8);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e843d0(void*, void*);
 Unk_ef0170_Result* Unk_ef0170(s32, u8);
 void Unk_e83850_call(const Unk_e83850*, void*);

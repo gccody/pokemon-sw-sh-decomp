@@ -110,10 +110,10 @@ Unk_f491c0_Panel* Unk_e840a0(Unk_23f4760* self, const char* name);
 bool Unk_e807d0(Unk_23f4660* view);
 void Unk_eb6230(void* view, u32 arg);
 bool Unk_eb6530(void* view);
-void Unk_14e1a00(void* pane, u32 visible);
-void Unk_14e1a30(u64 pane, u32 visible);
+void Unk_14e1a00(void* pane, bool visible);
+void Unk_14e1a30(u64 pane, bool visible);
 void Unk_14e1b40(void* pane);
-void Unk_14e6550(u64 pane, void* cell, u32 arg2, u32 arg3);
+void Unk_14e6550(u64 pane, void* cell, bool arg2, bool arg3);
 bool Unk_ea4740(const void* input, u64 mask);
 bool Unk_ea4760(const void* input, u64 mask);
 
