@@ -1177,6 +1177,9 @@ def test_what_callers_show_of_a_signature():
     wide = [(0, *sigs.arguments([bl_, mov_x(0, 19), zero_x, bl_], 3), None)]
     assert sigs.widths(["void*", "u32"], 0, wide) == ["void*", "u64"]
     assert sigs.widths(["void*", "u32"], 0, wide + calls) == ["void*", "u32"]
+    # the callee reads one byte of a register that's always passed whole: a struct's first member
+    assert sigs.widths(["void*", "u8"], 0, wide) == ["void*", "u64"]
+    assert sigs.widths(["void*", "u8"], 0, wide + calls) == ["void*", "u8"]
 
 
 def test_loop_variables_in_clang_s_order():
@@ -3591,6 +3594,57 @@ def test_result_compared_as_a_word_is_returned_as_one():
     assert "u32 Unk_1000(" in func and "u32 Unk_2000();" in text
     words[5], words[9] = 0xAA0003F3, 0xAA1303E0         # `mov x19, x0` and back
     assert "u64 Unk_1000(" in lift(words, ["void*"], **env)[1]
+
+
+def test_result_of_a_callee_widened():
+    # stp x29, x30, [sp, #-16]!; mov x29, sp; bl f; mov w0, w0; ldp x29, x30, [sp], #16; ret
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), 0x2A0003E0, 0xA8C17BFD, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", [])}}
+    text, func = lift(words, [], **env)
+    assert "u64 Unk_1000(" in func and "u32 Unk_2000();" in text
+
+
+def test_type_getters_with_the_inline_keyword():
+    from types import SimpleNamespace
+
+    from lift.emit import Decls
+    for hinted in (False, True):
+        e, d = Emitter.__new__(Emitter), Decls()
+        e.opts, e.kinds, e.getters, e.sig = {"hinted": hinted}, False, {"Unk_40::Unk_GetType"}, Sig("Unk_1000", [])
+        e.shape = SimpleNamespace(parents={"Unk_40::Unk_GetType": "Unk_239a418_RootType", "Unk_239a418_RootType": None})
+        e.type_getters(d, {})
+        start = "static inline " if hinted else "static "        # inlined at any depth, or up to a size
+        assert d.structs["Unk_40"].methods["Unk_GetType()"].startswith(start + "Unk_239a418_Type* Unk_GetType() {")
+
+
+def test_bit_7_of_a_larger_number():
+    # ldrb w8, [x0, #5]; tbz w8, #7, +8; str xzr, [x1]; ret: clang tests a u8's as a sign
+    words = [0x39401408, 0x36380048, str_x(31, 1, 0), RET]
+    assert "*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x4) & 0x8000" in lift(words, ["void*", "void*"])[1]
+    words[:2] = 0x39401408, 0x36300048      # bit 6
+    assert "u32*" not in lift(words, ["void*", "void*"])[1]
+
+
+# sub sp, #0x40; frame; ldr x8, [x0]; ldr x8, [x8, #0x10]; stp x1, xzr, [sp]; str xzr, [sp, #0x10]; mov x1, sp; blr x8
+BY_VALUE = [0xD10103FF, 0xA9037BFD, 0x9100C3FD, ldr_x(8, 0, 0), ldr_x(8, 8, 16), 0xA9007FE1, str_x(31, 31, 16), 0x910003E1, 0xD63F0100,
+            0xA9437BFD, 0x910103FF, RET]
+
+
+def test_object_copied_for_a_virtual_call():
+    text, func = lift(BY_VALUE, ["void*", "void*"])
+    assert "l0.field_0 = reinterpret_cast<u64>(a1);" in func and "->vf2(l0)" in func
+    assert re.search(r"virtual void vf2\(Unk_1000_Local\w+\);", text)
+    # what the function's address is loaded after was there before the call
+    late = [*BY_VALUE[:3], *BY_VALUE[5:7], *BY_VALUE[3:5], *BY_VALUE[7:]]
+    assert "->vf2(&l0)" in lift(late, ["void*", "void*"])[1]
+    assert "->vf2(&l0)" in lift(BY_VALUE, ["void*", "void*"], {"whole_args": False})[1]
+
+
+def test_object_made_and_copied_in_an_inline_function():
+    text, func = lift(BY_VALUE, ["void*", "void*"], {"whole_args": "made"})
+    assert "Unk_1000_Make(" in func and "l0" not in func
+    made = text[text.index("inline void Unk_1000_Make("):]
+    assert "    l0.field_0 = " in made and made.rstrip().endswith("->vf2(l0);\n}")
 
 
 def test_every_single_change_of_a_small_function_is_tried_first(monkeypatch):

@@ -108,6 +108,10 @@ VARIANTS = [
     {"lives": False},
     {"tests": False},
     {"hashes": False},
+    {"hinted": True},
+    {"whole_args": False},
+    {"whole_args": True},
+    {"whole_args": "made"},
     {"copy": 0},
     {"copy": 0x10},
     {"nests": False},
@@ -761,7 +765,11 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 if not seen:
                     return addr, (False, -1.0, why, None)
             if scored and max(x[0] for x in scored) < 0.45 and not small:
-                break               # not a question of spelling
+                r = run([{**o, "hinted": True} for o in group[:1]])       # a type getter left as a call
+                if r is not None:
+                    return addr, r
+                if max(x[0] for x in scored) < 0.45:
+                    break           # not a question of spelling
         if not scored:
             text = next(iter(seen), None)
             if text is None:
