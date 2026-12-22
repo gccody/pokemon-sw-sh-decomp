@@ -163,9 +163,123 @@ void Unk_39a100(Unk_2382c60* self, const Unk_3babc0_Key& key);
 u32* Unk_39c830(Unk_2382c60* self, const Unk_3babc0_Key& key);
 #define UNK_36FA70_REMOVEALL_39F8E0(self) Unk_39f8e0(self);
 
+// Find of the third level with the fourth's in it (0x710036d790, 0x710039f290).
+template <class Node, class Value>
+static inline __attribute__((always_inline)) Value* Unk_36fa70_FindBelow(Node& node, const Unk_36fa70_Key2& below, Value** closest, bool* hasMore) {
+    if (below.IsAny()) {
+        if (hasMore != nullptr)
+            *hasMore = !node.field_18.IsEmpty();
+        return node.field_10 ? &node.field_8 : nullptr;
+    }
+    if (closest != nullptr && node.field_10)
+        *closest = &node.field_8;
+    auto* child = node.field_18.Exists(below.field_0);
+    if (child == nullptr)
+        return nullptr;
+    if (!below.field_8.IsAny()) {
+        if (closest != nullptr && child->field_10)
+            *closest = &child->field_8;
+        auto* grandchild = child->field_18.Exists(below.field_8.field_0);
+        if (grandchild == nullptr)
+            return nullptr;
+        return grandchild->Find(below.field_8.field_8, closest, hasMore);
+    }
+    if (hasMore != nullptr)
+        *hasMore = !child->field_18.IsEmpty();
+    return child->field_10 ? &child->field_8 : nullptr;
+}
+
+// What every node starts with, whatever its level: its value.
+template <class Value>
+struct Unk_36fa70_ValueNode {
+    template <class Node>
+    static Unk_36fa70_ValueNode* Of(Node* node) {
+        return reinterpret_cast<Unk_36fa70_ValueNode*>(node);
+    }
+
+    Value* SetValue() {
+        if (!field_10) {
+            Unk_PlacementNew(&field_8) Value();
+            field_10 = 1;
+        }
+        return &field_8;
+    }
+
+    void* vptr;
+    Value field_8;
+    u8 field_10;
+};
+
+// Set of the third level with the last two's in it, the value set in one place
+// for every level (0x7100370110).
+template <class Value, class Node>
+static inline __attribute__((always_inline)) Value* Unk_36fa70_SetBelow(Node* self, const Unk_36fa70_Key2& below) {
+    auto* node = Unk_36fa70_ValueNode<Value>::Of(self);
+    if (!below.IsAny()) {
+        auto* child = self->field_18.Set(below.field_0);
+        if (child == nullptr)
+            return nullptr;
+        node = Unk_36fa70_ValueNode<Value>::Of(child);
+        const Unk_36fa70_Key3& below3 = below.field_8;
+        if (!below3.IsAny()) {
+            auto* child3 = child->field_18.Set(below3.field_0);
+            if (child3 == nullptr)
+                return nullptr;
+            node = Unk_36fa70_ValueNode<Value>::Of(child3);
+            const Unk_36fa70_Key4& below4 = below3.field_8;
+            if (!below4.IsAny()) {
+                auto* child4 = child3->field_18.Set(below4.field_0);
+                if (child4 == nullptr)
+                    return nullptr;
+                node = Unk_36fa70_ValueNode<Value>::Of(child4);
+                if (!below4.field_8.IsAny())
+                    return &child4->field_18.Set(below4.field_8.field_0)->field_0;
+            }
+        }
+    }
+    return node->SetValue();
+}
+
+// The two of a node's members that some levels have written another way: Find
+// (the value of what `below` names, null without one; `closest` gets the last
+// value on the way there, `hasMore` whether it has nodes below it) and Set.
+#define UNK_36FA70_FIND(Value, Below)                                                             \
+    Value* Find(const Below& below, Value** closest, bool* hasMore) {                             \
+        if (!below.IsAny()) {                                                                     \
+            if (closest != nullptr && this->field_10)                                             \
+                *closest = &this->field_8;                                                        \
+            auto* child = this->field_18.Exists(below.field_0);                                   \
+            if (child != nullptr)                                                                 \
+                return child->Find(below.field_8, closest, hasMore);                              \
+            return nullptr;                                                                       \
+        }                                                                                         \
+        if (hasMore != nullptr)                                                                   \
+            *hasMore = !this->field_18.IsEmpty();                                                 \
+        if (this->field_10)                                                                       \
+            return &this->field_8;                                                                \
+        return nullptr;                                                                           \
+    }
+#define UNK_36FA70_FIND_BELOW(Value, Below)                                                       \
+    Value* Find(const Below& below, Value** closest, bool* hasMore) {                             \
+        return Unk_36fa70_FindBelow(*this, below, closest, hasMore);                              \
+    }
+#define UNK_36FA70_SET(Value, Below)                                                              \
+    Value* Set(const Below& below) {                                                              \
+        if (below.IsAny())                                                                        \
+            return this->SetValue();                                                              \
+        auto* child = this->field_18.Set(below.field_0);                                          \
+        if (child == nullptr)                                                                     \
+            return nullptr;                                                                       \
+        return child->Set(below.field_8);                                                         \
+    }
+#define UNK_36FA70_SET_BELOW(Value, Below)                                                        \
+    Value* Set(const Below& below) {                                                              \
+        return Unk_36fa70_SetBelow<Value>(this, below);                                           \
+    }
+
 // A node of the levels that have nodes below: `Below` is what Remove takes,
-// `REMOVEALL` one of the two above.
-#define UNK_36FA70_NODE(Name, Base, Value, Key, Child, Below, Size, REMOVEALL)                    \
+// `REMOVEALL`, `FIND` and `SET` each one of the two above.
+#define UNK_36FA70_NODE(Name, Base, Value, Key, Child, Below, Size, REMOVEALL, FIND, SET)         \
     UNK_36FA70_BASE(Base, Value, Child);                                                          \
     struct Name : Base {                                                                          \
         ~Name() override;                                                                         \
@@ -180,21 +294,7 @@ u32* Unk_39c830(Unk_2382c60* self, const Unk_3babc0_Key& key);
         void Remove(const Below& below);                                                          \
         void RemoveAll(const Below& below);                                                       \
                                                                                                   \
-        Value* Find(const Below& below, Value** closest, bool* hasMore) {                         \
-            if (!below.IsAny()) {                                                                 \
-                if (closest != nullptr && this->field_10)                                         \
-                    *closest = &this->field_8;                                                    \
-                auto* child = this->field_18.Exists(below.field_0);                               \
-                if (child != nullptr)                                                             \
-                    return child->Find(below.field_8, closest, hasMore);                          \
-                return nullptr;                                                                   \
-            }                                                                                     \
-            if (hasMore != nullptr)                                                               \
-                *hasMore = !this->field_18.IsEmpty();                                             \
-            if (this->field_10)                                                                   \
-                return &this->field_8;                                                            \
-            return nullptr;                                                                       \
-        }                                                                                         \
+        FIND(Value, Below)                                                                        \
                                                                                                   \
         Value* FindBest(Below* below) {                                                           \
             if (!below->IsAny()) {                                                                \
@@ -248,14 +348,7 @@ u32* Unk_39c830(Unk_2382c60* self, const Unk_3babc0_Key& key);
             }                                                                                     \
         }                                                                                         \
                                                                                                   \
-        Value* Set(const Below& below) {                                                          \
-            if (below.IsAny())                                                                    \
-                return this->SetValue();                                                          \
-            auto* child = this->field_18.Set(below.field_0);                                      \
-            if (child == nullptr)                                                                 \
-                return nullptr;                                                                   \
-            return child->Set(below.field_8);                                                     \
-        }                                                                                         \
+        SET(Value, Below)                                                                         \
                                                                                                   \
         Key key;                                                                                  \
     };                                                                                            \
@@ -424,32 +517,32 @@ u32* Unk_39c830(Unk_2382c60* self, const Unk_3babc0_Key& key);
 UNK_36FA70_LAST(Unk_23818a8, Unk_23818c8, Unk_36fa70_Value, u8, 0x30);
 UNK_36FA70_NODE(Unk_2381868, Unk_2381888, Unk_36fa70_Value, u8, Unk_23818a8_Array,
                 Unk_36fa70_Key4, 0x30,
-                UNK_36FA70_REMOVEALL_BELOW);
+                UNK_36FA70_REMOVEALL_BELOW, UNK_36FA70_FIND, UNK_36FA70_SET);
 UNK_36FA70_NODE(Unk_2381828, Unk_2381848, Unk_36fa70_Value, u32, Unk_2381868_Array,
                 Unk_36fa70_Key3, 0x30,
-                UNK_36FA70_REMOVEALL_BELOW);
+                UNK_36FA70_REMOVEALL_BELOW, UNK_36FA70_FIND, UNK_36FA70_SET);
 UNK_36FA70_NODE(Unk_23817e8, Unk_2381808, Unk_36fa70_Value, u32, Unk_2381828_Array,
                 Unk_36fa70_Key2, 0x30,
-                UNK_36FA70_REMOVEALL_BELOW);
+                UNK_36FA70_REMOVEALL_BELOW, UNK_36FA70_FIND_BELOW, UNK_36FA70_SET_BELOW);
 UNK_36FA70_NODE(Unk_23817a8, Unk_23817c8, Unk_36fa70_Value, u64, Unk_23817e8_Array,
                 Unk_36fa70_Key1, 0x30,
-                UNK_36FA70_REMOVEALL_BELOW);
+                UNK_36FA70_REMOVEALL_BELOW, UNK_36FA70_FIND, UNK_36FA70_SET);
 UNK_36FA70_ROOT(Unk_36b160_Root, Unk_36b160_Root_Base, Unk_36fa70_Value, Unk_23817a8_Array);
 
 // The tree of 0x71003a1830 (nodes of 0x28 bytes).
 UNK_36FA70_LAST(Unk_2382da0, Unk_2382dc0, Unk_3a1830_Value, u8, 0x28);
 UNK_36FA70_NODE(Unk_2382d60, Unk_2382d80, Unk_3a1830_Value, u8, Unk_2382da0_Array,
                 Unk_36fa70_Key4, 0x28,
-                UNK_36FA70_REMOVEALL_BELOW);
+                UNK_36FA70_REMOVEALL_BELOW, UNK_36FA70_FIND, UNK_36FA70_SET);
 UNK_36FA70_NODE(Unk_2382d20, Unk_2382d40, Unk_3a1830_Value, u32, Unk_2382d60_Array,
                 Unk_36fa70_Key3, 0x28,
-                UNK_36FA70_REMOVEALL_BELOW);
+                UNK_36FA70_REMOVEALL_BELOW, UNK_36FA70_FIND, UNK_36FA70_SET);
 UNK_36FA70_NODE(Unk_2382ce0, Unk_2382d00, Unk_3a1830_Value, u32, Unk_2382d20_Array,
                 Unk_36fa70_Key2, 0x28,
-                UNK_36FA70_REMOVEALL_BELOW);
+                UNK_36FA70_REMOVEALL_BELOW, UNK_36FA70_FIND_BELOW, UNK_36FA70_SET);
 UNK_36FA70_NODE(Unk_2382c60_Item, Unk_2382cc0, Unk_3a1830_Value, u64, Unk_2382ce0_Array,
                 Unk_36fa70_Key1, 0x28,
-                UNK_36FA70_REMOVEALL_39F8E0);
+                UNK_36FA70_REMOVEALL_39F8E0, UNK_36FA70_FIND, UNK_36FA70_SET);
 // Its root's base class has the name Unk_3babc0.h has for it too (its vtable
 // is at 0x7102382c60).
 UNK_36FA70_ROOT(Unk_39a100_Root, Unk_2382c60, Unk_3a1830_Value, Unk_2382c60_Item_Array);

@@ -124,7 +124,6 @@ static void Unk_179cdf0_Delete(T* object) {
     }
 }
 
-// NON_MATCHING: the original keeps the erase's end() check before each unlink; clang folds it here, as the loop condition implies it (the loop over field_8)
 // 0x710179cdf0
 void Unk_179cdf0(Unk_179cdf0_Self* self, void* device) {
     if (self->field_58 != nullptr) {
@@ -146,12 +145,15 @@ void Unk_179cdf0(Unk_179cdf0_Self* self, void* device) {
         Unk_179cdf0_Delete(self->field_18);
         self->field_18 = nullptr;
     }
-    for (Unk_179cc10_ListNode* node = self->field_8.begin(); self->field_8.end() != node;) {
-        Unk_179cc10_ListNode* current = node;
-        node = self->field_8.erase(current);
-        Unk_179cdf0_Linked* object = Unk_179cdf0_Linked::FromLink(current);
-        object->~Unk_179cdf0_Linked();
-        Unk_179cd30(reinterpret_cast<u64>(object));
+    if (self->field_8.end() != self->field_8.begin()) {
+        Unk_179cc10_ListNode* node = self->field_8.begin();
+        do {
+            Unk_179cc10_ListNode* current = node;
+            node = self->field_8.erase(current);
+            Unk_179cdf0_Linked* object = Unk_179cdf0_Linked::FromLink(current);
+            object->~Unk_179cdf0_Linked();
+            Unk_179cd30(reinterpret_cast<u64>(object));
+        } while (self->field_8.end() != node);
     }
     self->field_28 = 0;
     self->field_30 = 0;

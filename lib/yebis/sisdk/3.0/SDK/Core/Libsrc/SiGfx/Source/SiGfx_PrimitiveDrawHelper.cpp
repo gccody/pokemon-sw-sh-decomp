@@ -104,27 +104,38 @@ void SiGfxPrimitiveDrawHelper::Unk_546b00() {
     reinterpret_cast<SiGfxKernel*>(Unk_4cbf40_get())->vf34(&field_ae8);
 }
 
-// NON_MATCHING: the original threads the free's test of a null allocator
-// through the zeroing into the allocation's failure (a second copy of the
-// memset, 544 bytes); here the null allocator path joins the others before
-// the memset (524). Tried: the allocator read again at the allocation, the
-// free's allocator in a local, the free's flag test as an early return.
-// (Round 8: the threading is JumpThreading's PRE of the allocator's reload,
-// which needs exactly one predecessor without the value; here the null
-// allocator's path and the null buffer's merge before the reload, so there
-// are two. Unk_FreeBuffer as UNK_FREE, with &&, the pointer cleared inside
-// the allocator's test, an early return or a local allocator: no change.)
 // 0x7100546c60
-// (Round 8: the permuter, 600 s: nothing.)
+// Unk_FreeBuffer written out: a null allocator goes straight to the failure.
 bool SiGfxPrimitiveDrawHelper::Unk_546c60(Unk_PrimitiveContext* pContext) {
     field_490 = pContext;
     Unk_PrimitiveDevice* pDevice = pContext->vf5();
-    Unk_FreeBuffer();
+    ISiAllocator* pAllocator;
     if (field_184) {
         return false;
     }
-    ISiAllocator* pAllocator = field_8.m_pAllocator;
+    if (field_160 != nullptr) {
+        if (field_8.m_pAllocator == nullptr) {
+            // Nothing to allocate the new one with either.
+            field_160 = nullptr;
+            memset(&field_190, 0, sizeof(field_190));
+            goto noAllocator;
+        }
+#line 1355
+        SI_FREE(field_8.m_pAllocator, field_160);
+        field_160 = nullptr;
+        if (field_184) {
+            return false;
+        }
+    } else {
+        field_160 = nullptr;
+    }
+    pAllocator = field_8.m_pAllocator;
     memset(&field_190, 0, sizeof(field_190));
+    if (pAllocator == nullptr) {
+    noAllocator:
+        field_160 = nullptr;
+        return false;
+    }
 #line 1324
     field_160 = static_cast<u8*>(UNK_ALLOC(pAllocator, 0x10000));
     if (field_160 == nullptr) {

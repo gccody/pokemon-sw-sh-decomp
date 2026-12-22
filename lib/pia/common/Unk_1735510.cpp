@@ -104,35 +104,57 @@ bool Unk_1734ed0::Unk_1735640(u64 id) const {
     return false;
 }
 
-// 0x7101735690
-// NON_MATCHING: the original keeps the list head it loaded before each inlined flag-setting loop
-// (as if the byte stores couldn't change it, which needs -fstrict-aliasing and a bool field_9)
-// instead of reloading it; and Unk_1735350, written out here, is inlined from the other file.
+// Unk_1735640 and Unk_1735600 (with true) on the nodes from `first`.
+static bool Unk_1735690_IsSet(Unk_16580b0_node* first, Unk_16580b0_node* end, u64 id) {
+    for (Unk_16580b0_node* node = first; node != end; node = node->next) {
+        Unk_1734ed0::Entry* entry = Unk_1734ed0::ToEntry(node);
+        if (entry->data.field_10 == id) {
+            return entry->data.field_9 != 0;
+        }
+    }
+    return false;
+}
+static void Unk_1735690_Set(Unk_16580b0_node* first, Unk_16580b0_node* end, u64 id) {
+    for (Unk_16580b0_node* node = first; node != end; node = node->next) {
+        Unk_1734ed0::Entry* entry = Unk_1734ed0::ToEntry(node);
+        if (entry->data.field_10 == id) {
+            entry->data.field_9 = true;
+        }
+    }
+}
+
+// 0x7101735690: the member functions above and Unk_1735350, inlined, but on the list head the
+// original loads once after each pair of calls (it doesn't reload it after the flags are set).
 void Unk_1734ed0::Unk_1735690() {
     Unk_172c3e0_arg0* owner = Unk_27fc0a8;
+    Unk_16580b0_node* const end = &m_List.m_Root;
+    Unk_16580b0_node* first = m_List.m_Root.next;
     u64 id = owner->field_f0;
-    if (!Unk_1735640(id)) {
+    if (!Unk_1735690_IsSet(first, end, id)) {
         Unk_172c3e0(owner, id);
         Unk_172c450(owner, id);
-        Unk_1735600(id, true);
+        first = m_List.m_Root.next;
+        Unk_1735690_Set(first, end, id);
+    }
+    if (first == end) {
+        return;
     }
     id = owner->field_f8;
-    if (!Unk_1735640(id)) {
-        // Unk_1735350(id), which is in the other file.
-        for (Unk_16580b0_node* node = m_List.m_Root.next; node != &m_List.m_Root;
-             node = node->next) {
+    if (!Unk_1735690_IsSet(first, end, id)) {
+        for (Unk_16580b0_node* node = first; node != end; node = node->next) {
             Entry* entry = ToEntry(node);
             if (entry->data.field_10 == id) {
                 if (entry->data.field_8 != 0) {
                     Unk_172c3e0(owner, id);
                     Unk_172c450(owner, id);
-                    Unk_1735600(id, true);
+                    first = m_List.m_Root.next;
+                    Unk_1735690_Set(first, end, id);
                 }
                 break;
             }
         }
     }
-    for (Unk_16580b0_node* node = m_List.m_Root.next; node != &m_List.m_Root; node = node->next) {
+    for (Unk_16580b0_node* node = first; node != end; node = node->next) {
         Entry* entry = ToEntry(node);
         if (entry->data.field_9 == 0) {
             Unk_172c3e0(owner, entry->data.field_10);
@@ -143,8 +165,6 @@ void Unk_1734ed0::Unk_1735690() {
 }
 
 // 0x7101735840
-// NON_MATCHING: the original loads field_8 before testing field_48 == 5 and combines the two
-// tests with a ccmp; this one branches between them.
 void Unk_1734ed0::Unk_1735840() {
     if (m_List.m_Root.next == &m_List.m_Root) {
         return;
@@ -157,7 +177,7 @@ void Unk_1734ed0::Unk_1735840() {
     for (Unk_16580b0_node* node = m_List.m_Root.next; node != &m_List.m_Root; node = node->next) {
         Entry* entry = ToEntry(node);
         Unk_1735840_found* found = Unk_174de50_get(Unk_27fc2d8)->vf7(entry->data.field_10);
-        if (found != nullptr && found->field_48 == 5 && entry->data.field_8 != 0) {
+        if (found != nullptr && (found->field_48 == 5) & (entry->data.field_8 != 0)) {
             continue;
         }
         if (entry->data.field_10 == ownId) {

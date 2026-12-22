@@ -320,33 +320,38 @@ bool Unk_81aed0(const Unk_819600_Self* self, u8 pokeId) {
 }
 
 // 0x710081af00
-// NON_MATCHING: the original compares the ranges in another order
 bool Unk_81af00(u16 species, u16 item) {
     switch (species) {
-        case 0x17e:
         case 0x17f:
-        case 0x1e7:
             if (item == 0)
-                return true;
-            break;
-        case 0x1ed:
-            if (Unk_7eb4f0(item))
-                return true;
-            break;
-        case 0x289:
-            if (Unk_7eb530(item))
                 return true;
             break;
         case 0x305:
             if (Unk_7eb510(item))
                 return true;
             break;
-        case 0x378:
-            if (item == 0x44f)
+        case 0x1ed:
+            if (Unk_7eb4f0(item))
                 return true;
             break;
         case 0x379:
             if (item == 0x450)
+                return true;
+            break;
+        case 0x17e:
+            if (item == 0)
+                return true;
+            break;
+        case 0x289:
+            if (Unk_7eb530(item))
+                return true;
+            break;
+        case 0x1e7:
+            if (item == 0)
+                return true;
+            break;
+        case 0x378:
+            if (item == 0x44f)
                 return true;
             break;
         default:

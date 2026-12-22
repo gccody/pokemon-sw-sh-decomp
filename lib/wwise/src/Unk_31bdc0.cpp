@@ -21,8 +21,6 @@ void Unk_309380_call(Unk_309380* self);
 void Unk_319470(void* self);
 u64 Unk_30b050(void* self);
 
-// NON_MATCHING: the two stores of the argument of Unk_309250 are in the other
-// order (the merged store of field_0 and field_4 first).
 // 0x710031bdc0: goes to `position`: 1, or 2
 u32 Unk_31bdc0(Unk_31b990_T* self, s32 position) {
     if (self->field_5a_1 != 0)

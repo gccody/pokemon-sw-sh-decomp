@@ -168,10 +168,9 @@ void Unk_6814f0(Unk_23a10b8* self, u64 value, Unk_239a418_Ref<Unk_239a418> ref) 
 }
 
 // 0x71006815e0: the handle of the object it made for ui2d.
-// NON_MATCHING: ordering: the original stores the returned reference after
-// it adds one; the copy constructor stores it first.
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_6815e0(Unk_23a10b8* self) {
-    return self->field_50.m_ptr->m_handle;
+    Unk_239a418_Ref<Unk_239a418_Handle> handle = self->field_50.m_ptr->m_handle;
+    return std::move(handle);
 }
 
 // 0x7100681630, its thunk from +0x48 0x71006816b0

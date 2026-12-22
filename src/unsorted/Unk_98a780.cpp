@@ -2,6 +2,8 @@
 // The battle scene's scene (unsorted/Unk_98a420.h): functions on what its
 // +0x38 and +0x58 objects lead to, and how they get there. Placeholder names
 // and types: rename and move once the classes are known.
+#include <utility>
+
 #include <nn/os.h>
 #include <types.h>
 
@@ -98,12 +100,10 @@ inline T* Unk_98a780_Cast(Unk_239a498* object) {
 // What an object's handle refers to, as a T: null when it's gone or isn't one.
 template <class T>
 inline T* Unk_98a780_Object(Unk_239a418* object) {
-    return Unk_98a780_Cast<T>(Unk_98a780_HandleObject(object->vf2()));
+    Unk_239a418_Ref<Unk_239a418_Handle> handle = std::move(object->vf2());
+    return Unk_98a780_Cast<T>(Unk_98a780_HandleObject(handle));
 }
 
-// NON_MATCHING: the handle vf2 returns is reloaded from its stack slot after
-// the calls (and cleared there); the original keeps it in a register, as if
-// it had been moved out of the return slot.
 // 0x710098ab90
 u8* Unk_98ab90(u64 object) {
     Unk_239a418_Ref<Unk_23bdbb0> owner = Unk_14dd2a0(object);

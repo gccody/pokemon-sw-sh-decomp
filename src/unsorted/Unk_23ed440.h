@@ -2,7 +2,7 @@
 // Making an Unk_23ed440 step (vtable 0x71023ed450, a step on Unk_23f4e40;
 // its slots are src/unsorted/virtual/Unk_d6e660.cpp's) with the manager the
 // global Unk_24ba5a8 holds, and setting it up through its handle, as other
-// steps do (src/unsorted/Unk_d991b0.cpp, src/unsorted/Unk_d9ad70.cpp).
+// steps do (src/unsorted/Unk_d991b0.cpp).
 // Placeholder names: rename once the classes are known.
 #include <types.h>
 

@@ -100,26 +100,6 @@ void Unk_39a100(Unk_2382c60* self, const Unk_3babc0_Key& key) {
     }
 }
 
-// NON_MATCHING: 0x710036b090, 0x7100370110 and 0x710039c830. The original
-// has the code that sets a node's value once for all the levels inlined in a
-// function; here each level keeps its copy.
-
-// What every node starts with, whatever its level: its value.
-template <class Value>
-struct Unk_36fa70_ValueNode {
-    Value* SetValue() {
-        if (!field_10) {
-            Unk_PlacementNew(&field_8) Value();
-            field_10 = 1;
-        }
-        return &field_8;
-    }
-
-    void* vptr;
-    Value field_8;
-    u8 field_10;
-};
-
 // 0x710036b090 (and 0x7100370110, the Set of the second level)
 Unk_36fa70_Value* Unk_36b160_Root::Set(const Unk_36fa70_Key0& below) {
     Unk_36fa70_ValueNode<Unk_36fa70_Value>* node;
@@ -133,9 +113,9 @@ Unk_36fa70_Value* Unk_36b160_Root::Set(const Unk_36fa70_Key0& below) {
                 return nullptr;
             return grandchild->Set(below.field_8.field_8);
         }
-        node = reinterpret_cast<Unk_36fa70_ValueNode<Unk_36fa70_Value>*>(child);
+        node = Unk_36fa70_ValueNode<Unk_36fa70_Value>::Of(child);
     } else {
-        node = reinterpret_cast<Unk_36fa70_ValueNode<Unk_36fa70_Value>*>(this);
+        node = Unk_36fa70_ValueNode<Unk_36fa70_Value>::Of(this);
     }
     return node->SetValue();
 }
@@ -154,9 +134,9 @@ u32* Unk_39c830(Unk_2382c60* self, const Unk_3babc0_Key& key) {
                 return nullptr;
             return grandchild->Set(below.field_8.field_8);
         }
-        node = reinterpret_cast<Unk_36fa70_ValueNode<u32>*>(child);
+        node = Unk_36fa70_ValueNode<u32>::Of(child);
     } else {
-        node = reinterpret_cast<Unk_36fa70_ValueNode<u32>*>(self);
+        node = Unk_36fa70_ValueNode<u32>::Of(self);
     }
     return node->SetValue();
 }
@@ -444,9 +424,6 @@ bool Unk_2381770::vf0(const Unk_36fa70_Key0& other) {
 // at has nodes below it.
 // 0x710039f0a0 (and 0x710039f1a0 and 0x710039f480, the first and the fourth
 // level, the fourth with the last one inlined)
-// NON_MATCHING: 0x710039f290, the second level with the third inlined: one
-// branch goes to the other of two returns (the block layout shares the
-// return of the null check with another block's).
 Unk_3a1830_Value* Unk_39a100_Root::Find(const Unk_36fa70_Key0& below, Unk_3a1830_Value** closest,
                                         bool* hasMore) {
     if (below.IsAny()) {
@@ -484,7 +461,6 @@ inline Unk_36fa70_Value* Unk_36b160_Root::Find(const Unk_36fa70_Key0& below,
 }
 
 // 0x710036b350 (and 0x710036d980, the fourth level with the last inlined)
-// NON_MATCHING: 0x710036d790, like 0x710039f290.
 void* Unk_36b350(Unk_36b350_T* self, const Unk_36fa70_Key0& key) {
     Unk_36fa70_Value* value = self->field_38.Find(key, nullptr, nullptr);
     return value != nullptr ? value->field_0 : nullptr;
