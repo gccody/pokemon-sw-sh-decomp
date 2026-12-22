@@ -837,6 +837,16 @@ def source_files(root: Path | None = None) -> list[Path]:
     return sorted(out)
 
 
+class Mentions:
+    """Which files have which words: a run of many renames reads each file once."""
+
+    def __init__(self, files: list[Path]):
+        self.words = {p: set(re.findall(r"\w+", p.read_text(encoding="utf-8", errors="replace"))) for p in files}
+
+    def of(self, ident: str) -> list[Path]:
+        return [p for p, words in self.words.items() if ident in words]
+
+
 def plan(old: Sig, new: Sig, files: list[Path], texts: dict[Path, str] | None = None,
          root: Path | None = None, hand: bool = False, calls: bool = False,
          forward: dict[str, str] | None = None) -> tuple[list[FileEdit], list[Path]]:
@@ -860,6 +870,11 @@ def plan(old: Sig, new: Sig, files: list[Path], texts: dict[Path, str] | None = 
                 or e.maybe_calls or e.overrides:
             edits.append(e)
     return edits, mentions
+
+
+def stops(edits: list[FileEdit], callers_fixed: bool = False) -> bool:
+    """Whether something in the edits is a person's to change first."""
+    return any(e.hand_definition or e.bad_calls or not callers_fixed and (e.hand_calls or e.maybe_calls) for e in edits)
 
 
 def diff(edits: list[FileEdit], root: Path | None = None) -> str:
@@ -947,7 +962,8 @@ def record(done: list, skip: bool = False) -> None:
     print(f"recorded in {path.relative_to(ROOT).as_posix()} (tools/integrate.py replays it on the stack)")
 
 
-def forwarding_renames(todo: list, funcs, files: list[Path], root: Path | None = None) -> dict[str, str]:
+def forwarding_renames(todo: list, funcs, files: list[Path], root: Path | None = None,
+                       mentions: Mentions | None = None) -> dict[str, str]:
     """For --arity: add to `todo` ((row, old Sig, new Sig), in place) the
     generated constructors that pass a retyped constructor's parameters on
     (forwarding_ctors), with the new ones, and theirs down the chain. Returns
@@ -964,7 +980,7 @@ def forwarding_renames(todo: list, funcs, files: list[Path], root: Path | None =
         if not o.xtor.startswith("C") or len(o.params) == len(n.params):
             continue
         word = re.compile(r"\b" + re.escape(o.ident) + r"\b")
-        for p in files:
+        for p in mentions.of(o.ident) if mentions else files:
             if not is_generated(p.relative_to(root).as_posix()):
                 continue
             if p not in texts:
@@ -1030,6 +1046,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hand-callers-fixed", action="store_true",
                     help="with --arity: apply although calls with another number of arguments (or a member's "
                          "that may be another class's) are left (the build says whether they're right)")
+    ap.add_argument("--skip", action="store_true",
+                    help="leave out the renames that need something done by hand (or that change other renames), "
+                         "and apply the rest")
     ap.add_argument("--hand-definitions", action="store_true",
                     help="rewrite a hand-written definition's parameter types too (not for workers)")
     args = ap.parse_args(argv)
@@ -1038,6 +1057,7 @@ def main(argv: list[str] | None = None) -> int:
     funcs = read_functions_csv(FUNCTIONS_CSV)
     by_name = {f.name: f for f in funcs if f.name}
     files = source_files()
+    where = Mentions(files)
     todo = []   # (row, old Sig, new Sig)
     try:
         for addr, new in read_requests(args):
@@ -1052,7 +1072,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise RetypeError(f"{new} is already the name of {other.sword_str or other.shield_str}")
             old_sig, new_sig = check_rename(row.name, new, args.force_name, args.arity)
             todo.append((row, old_sig, new_sig))
-        forward = forwarding_renames(todo, funcs, files) if args.arity else {}
+        forward = forwarding_renames(todo, funcs, files, mentions=where) if args.arity else {}
     except RetypeError as e:
         print(f"retype: {e}", file=sys.stderr)
         return 2
@@ -1071,8 +1091,13 @@ def main(argv: list[str] | None = None) -> int:
         # each rename's edits apply on top of the previous ones' (two renames in one file)
         if o.ident in forward and o.xtor.startswith("C"):
             print(f"  (passes its parameters on to {forward[o.ident]}'s constructor: retyped with it)")
-        es, ms = plan(o, n, files, {p: e.new for p, e in edits.items()}, hand=args.hand_definitions,
+        es, ms = plan(o, n, where.of(o.ident), {p: e.new for p, e in edits.items()}, hand=args.hand_definitions,
                       calls=args.arity, forward=forward)
+        if args.skip and (row is None or stops(es, args.hand_callers_fixed) or any(e.overrides for e in es)
+                          or o.xtor and len(o.params) != len(n.params)):
+            print("  left out")
+            todo.remove((row, o, n)) if row is not None else None
+            continue
         mentions |= set(ms)
         for e in es:
             rel = e.path.relative_to(ROOT).as_posix()
