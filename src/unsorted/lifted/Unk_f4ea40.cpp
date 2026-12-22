@@ -1,0 +1,33 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+
+struct Unk_e83430;
+struct Unk_f4ea40_Self {
+    u64 _0[0x20];
+    u8 field_100[0x4cb];
+    u8 field_5cb;
+};
+PKMN_OFFSET_ASSERT(Unk_f4ea40_Self, field_100, 0x100);
+PKMN_OFFSET_ASSERT(Unk_f4ea40_Self, field_5cb, 0x5cb);
+void Unk_eb6230(void*, u32);
+void Unk_e83430_call(const Unk_e83430*, void*);
+
+// 0x7100f4ea40
+void Unk_f4ea40(void* a0, bool a1) {
+    Unk_f4ea40_Self* self = static_cast<Unk_f4ea40_Self*>(a0);
+    if (self->field_5cb != 0) {
+        return;
+    }
+    if (a1 & 1) {
+        Unk_eb6230(self, 0);
+    } else {
+        void* p0 = self->field_100;
+        u64 l0;
+        l0 = 0x3b8f5513c2470901;
+        Unk_e83430_call(static_cast<const Unk_e83430*>(p0), &l0);
+    }
+    Unk_eb6230(self, 2);
+    self->field_5cb = 1;
+}
