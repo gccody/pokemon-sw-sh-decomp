@@ -58,7 +58,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.ready = None           # the state before decide(), for the next `mut`
@@ -2077,6 +2077,9 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                     ok = False
                 if not ok:
                     self.mat.add(v.n)
+            elif v.op == "select" and v.fp and v.a[0].op == "cond" and v.a[0].a[0].fp and v.a[0].imm[0] in ("lt", "hi") \
+                    and self.o["unless"] and not (len(v.uses) == 1 and v.uses[0].op == "phi" and v.uses[0] in v.a):
+                self.mat.add(v.n)       # `if (a >= b) x = y;` (Emitter.unless)
             elif v.op in ("add", "sub") and v.blk in effects and self.o["steps"] and self.stepped(v) is not None \
                     and v.a[1].op == "const" and v.a[0] is self.stepped(v) and (
                         any(v.n < e.n for e in effects[v.blk]) or v.blk.term[0] == "cond" and (
@@ -2084,7 +2087,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                 self.mat.add(v.n)       # a loop's counter stepped before the body's effects
             elif v.op == "add" and v.w == 8 and v.a[1].op == "const" and self.o["addresses"] and self.before(v):
                 self.mat.add(v.n)
-            elif v.op in PURE and v.op not in CHEAP and self.o["early"] and not (
+            elif v.op in PURE and v.op not in CHEAP and self.o["early"] and v.blk in effects and not (
                     v.op == "add" and v.a[1].op == "const" and v.w == 8) and v.op not in ("cond", "land", "lor", "lnot", "bit") \
                     and self.kept(v, position):
                 self.mat.add(v.n)
@@ -2188,12 +2191,15 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             u = v.uses[0]
             p = (u.blk, u.n) if u.op == "call" else position(u)
             if p is None or p[0] is not v.blk:
-                return False
+                # what `find()->x = v & 1` stores is computed before find()'s paths, and clang moves nothing
+                # to where paths meet
+                return self.o["ahead"] and p is not None and u.op != "phi" and isinstance(p[0], Block) and len(p[0].pred) > 1 \
+                    and p[0] not in self.headers and v.blk in self.f.blocks
             end = p[1]
         elif v.blk.term[0] == "ret" and v.blk.term[1] is v:
             end = 1 << 60
-        else:
-            return False
+        else:       # returned where other paths meet, but computed before they part
+            return any(b.term[0] == "ret" and b.term[1] is v for b in self.f.blocks)
         us = v.uses[0].a if v.uses else ()
 
         def inside(e):
