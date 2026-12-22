@@ -74,6 +74,15 @@ class Ivs:
                 x, s = s, s.succ[0]
             return x, s
         (e0, x0), (e1, x1) = join(g, g.succ[1 - side]), join(latch, latch.succ[1 - back])
+        if x0 is not x1 and x0 not in body and x1 not in body and e0 is not e1 and self.o["bottoms"] and self.same_end(x0, x1):
+            # one `return` of the source, which clang wrote twice
+            k = x1.pred.index(e1)
+            del x1.pred[k]
+            e1.succ = [x0 if s is x1 else s for s in e1.succ]
+            x0.pred.append(e1)
+            if not x1.pred:
+                self.f.blocks.remove(x1)
+            x1 = x0
         if x0 is not x1 or x0 in body or e0 is e1 or x0.pred.count(e0) != 1 or x0.pred.count(e1) != 1:
             return False
         k0, k1 = x0.pred.index(e0), x0.pred.index(e1)
@@ -121,6 +130,11 @@ class Ivs:
         self.f.blocks.insert(self.f.blocks.index(h), top)
         self.tops.add(top)
         return True
+
+    def same_end(self, x, y) -> bool:
+        """Whether both blocks do nothing but return the same."""
+        return all(b.term[0] == "ret" and not b.ops and not b.phis for b in (x, y)) and (x.term[1] is y.term[1] or None not in (
+            x.term[1], y.term[1]) and self.one_value(x.term[1], y.term[1]))
 
     def cycle(self, h):
         """(way in, latch) of a loop with one of each, else None."""

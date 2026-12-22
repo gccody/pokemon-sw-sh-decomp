@@ -2159,6 +2159,7 @@ class Emitter:
                 if self.fret != "void":
                     self.ret_override[c.n] = self.fret
                 e = self.call(c)
+                self.mention(e[0], here)
                 if self.fret != "void":
                     out.append(("text", f"return {e[0]};", here))
                 else:
@@ -2759,6 +2760,9 @@ class Emitter:
             v = self.f.args.get(r)
             if t not in ("u32", "u64") or v is None or not v.uses:
                 continue
+            if v.n in self.shape.bytes:
+                out.append(i)
+                continue
             ands = [w for u in v.uses for w in (u.uses if u.op == "trunc" else [u])]
             if ands and all(
                     u.op == "and" and u.a[1].op == "const" and 1 < u.a[1].imm < 0x100 for u in ands) and any(
@@ -2817,7 +2821,15 @@ class Emitter:
                     self.node(v).notbool |= not self.node(v).isbool
         if all(self.is_bool(v) or v.op == "callres" for v in vals) and any(v.op != "callres" for v in vals):
             return "bool"
-        small = {v.imm[1] if v.op == "load" and v.imm[1] < 4 else 0 for v in vals if v.op != "const"}
+        narrow = {r: {"u8": 1, "u16": 2}.get(t, 0) for r, t in zip(self.own_regs(), self.sig.params)}
+
+        def size(v):
+            """The width of a value that comes from a narrow member or parameter, whose high bits nobody masks."""
+            while v.op == "trunc":
+                v = v.a[0]
+            return v.imm[1] if v.op == "load" and v.imm[1] < 4 else next(
+                (z for r, z in narrow.items() if v.op == "arg" and self.f.args.get(r) is v), 0)
+        small = {size(v) for v in vals if v.op != "const"}
         if len(small) == 1 and (z := small.pop()):
             return UT[z]
         return (ST if any(t.signed for t in nodes) else UT)[w]

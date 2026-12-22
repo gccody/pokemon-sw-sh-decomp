@@ -135,9 +135,14 @@ class Flags:
                     if y is None:
                         return None
                     bit = y.op == "and" and b - a == 1 and y.a[0].op in ("arg", "callres") and y.pc != t.pc
-                    while not bit and y.op == "and" and y.a[1].op == "const" and (y.a[1].imm & (1 << b - a) - 1) == (1 << b - a) - 1 \
-                            or not bit and y.op == "zext":
+                    masks = 0
+                    while not bit and y.op == "and" and y.a[1].op == "const" and (
+                            y.a[1].imm & (1 << b - a) - 1) == (1 << b - a) - 1 or not bit and y.op == "zext":
+                        masks += y.op == "and"
                         y = y.a[0]          # the field takes no more of it
+                    x = y.a[0] if y.op == "trunc" else y
+                    if masks > 1 and x.op == "arg":     # masked twice: clang didn't see through its zext
+                        self.bytes.add(x.n)
                 out.append((a, b - a, y))
         return load, out
 
