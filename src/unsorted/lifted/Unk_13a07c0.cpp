@@ -126,6 +126,9 @@ struct Unk_13a07c0_Arg3_30 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_13a07c0_Arg3_30, field_48, 0x48);
+struct Unk_New {
+    Unk_23994d8* Unk_13a07c0(void*, void*, void*);
+};
 struct Unk_2433870_0 {
     virtual void vf0();
     virtual void vf1();
@@ -168,10 +171,10 @@ void InitializeMutex(nn::os::MutexType*, bool, s32);
 extern u32 Unk_2771620;
 
 // 0x71013a07c0
-Unk_23994d8* Unk_13a07c0(void*, void* a1, void* a2, void* a3) {
-    Unk_13a07c0_Arg1* p1_ = static_cast<Unk_13a07c0_Arg1*>(a1);
-    u32* p2_ = static_cast<u32*>(a2);
-    Unk_13a07c0_Arg3* p3_ = static_cast<Unk_13a07c0_Arg3*>(a3);
+Unk_23994d8* Unk_New::Unk_13a07c0(void* a0, void* a1, void* a2) {
+    Unk_13a07c0_Arg1* p1_ = static_cast<Unk_13a07c0_Arg1*>(a0);
+    u32* p2_ = static_cast<u32*>(a1);
+    Unk_13a07c0_Arg3* p3_ = static_cast<Unk_13a07c0_Arg3*>(a2);
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r0->field_80;
     if (v0 >= 0x10) {

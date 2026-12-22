@@ -63,6 +63,9 @@ PKMN_OFFSET_ASSERT(Unk_23f4e40, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_23f4e40, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23f4e40, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_23f4e40, field_98, 0x98);
+struct Unk_New {
+    Unk_23f4e40* Unk_d7e870(void*, void*);
+};
 struct Unk_23edb90_0 {
     virtual void vf0();
     virtual void vf1();
@@ -103,9 +106,9 @@ u64 Unk_e76a20();
 extern u32 Unk_2771620;
 
 // 0x7100d7e870
-Unk_23f4e40* Unk_d7e870(void*, void* a1, void* a2) {
-    Unk_d7e870_Arg1* p1_ = static_cast<Unk_d7e870_Arg1*>(a1);
-    u64* p2_ = static_cast<u64*>(a2);
+Unk_23f4e40* Unk_New::Unk_d7e870(void* a0, void* a1) {
+    Unk_d7e870_Arg1* p1_ = static_cast<Unk_d7e870_Arg1*>(a0);
+    u64* p2_ = static_cast<u64*>(a1);
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r0->field_80;
     if (v0 >= 0x10) {

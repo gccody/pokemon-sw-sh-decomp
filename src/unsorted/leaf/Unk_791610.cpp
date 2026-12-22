@@ -42,12 +42,6 @@ void Unk_791610_call(Unk_791610* self) {
 }
 
 extern void* Unk_27ce848;
-void Unk_793880(void*);
-
-// 0x7100791da0
-void Unk_791da0_call(u64 /*unused*/) {
-    Unk_793880(Unk_27ce848);
-}
 
 extern void* Unk_27ce848;
 void Unk_793a60(void*, u32);

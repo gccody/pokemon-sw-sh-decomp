@@ -98,34 +98,6 @@ void Unk_38adb0_call(void* /*unused*/, void* value, u64 arg2, u32 arg3, u32 arg4
     Unk_389f80(value, arg2, arg3, arg4, arg5, arg6);
 }
 
-struct Unk_38ca70 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    u8 _8[0x198];
-    u8 field_1a0;
-};
-PKMN_OFFSET_ASSERT(Unk_38ca70, field_1a0, 0x1a0);
-
-void Unk_38cab0(void*, void*, u32);
-
-// 0x710038ca70
-void Unk_38ca70_call(Unk_38ca70* self, void* value, bool arg2) {
-    Unk_38cab0(&self->field_1a0, value, arg2);
-    self->vf13();
-}
-
 struct Unk_38d2c0 {
     u8 _0[0x26a];
     u8 field_26a;

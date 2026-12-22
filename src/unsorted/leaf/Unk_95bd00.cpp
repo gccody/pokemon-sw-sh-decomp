@@ -613,21 +613,6 @@ void Unk_960610_call(Unk_960610* self, u64 value, u32 /*unused*/) {
     self->vf231(value);
 }
 
-struct Unk_965ae0 {
-    u8 _0[0x5b8];
-    void* field_5b8;
-};
-PKMN_OFFSET_ASSERT(Unk_965ae0, field_5b8, 0x5b8);
-
-void Unk_c67c60(void*, void*);
-
-// 0x7100965ae0
-void Unk_965ae0_call(const Unk_965ae0* self, void* value, u64 /*unused*/) {
-    if (self->field_5b8 != nullptr) {
-        Unk_c67c60(self->field_5b8, value);
-    }
-}
-
 // 0x710096a390
 void Unk_96a390_update() {}
 

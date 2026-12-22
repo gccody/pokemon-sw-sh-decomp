@@ -364,25 +364,6 @@ void Unk_691c00_call(const Unk_691c00* self,
     Unk_6954e0(self->field_238, value, arg2, arg3, arg4, arg5, arg6);
 }
 
-struct Unk_691d00_arg2 {
-    u8 _0[0x8];
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_691d00_arg2, field_8, 0x8);
-
-struct Unk_691d00 {
-    u8 _0[0x238];
-    u64 field_238;
-};
-PKMN_OFFSET_ASSERT(Unk_691d00, field_238, 0x238);
-
-void Unk_695ad0(u64, u64, u64);
-
-// 0x7100691d00
-void Unk_691d00_call(const Unk_691d00* self, u64 value, const Unk_691d00_arg2* arg2, u32) {
-    Unk_695ad0(self->field_238, value, arg2->field_8);
-}
-
 struct Unk_691d10 {
     u8 _0[0x238];
     void* field_238;

@@ -7,8 +7,6 @@
 #include <new>
 
 struct Unk_239a418;
-struct Unk_23c4ef0_Owner;
-struct Unk_965ae0;
 struct Unk_9a7220;
 struct Unk_9a7230;
 struct Unk_9a7240;
@@ -254,22 +252,6 @@ PKMN_OFFSET_ASSERT(Unk_a3cc70_S0, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_a3cc70_S0, field_5c, 0x5c);
 struct Unk_a53760_S0;
 struct Unk_a53760_Locala0_18;
-struct Unk_a53760_Locala0 {
-    u64 field_0;
-    Unk_a53760_S0* field_8;
-    u64 field_10;
-    Unk_a53760_Locala0_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_a53760_Locala0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_a53760_Locala0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_a53760_Locala0, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_a53760_Locala0, field_18, 0x18);
-struct Unk_a53760_Locala0_18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual u64 vf3();
-};
 struct Unk_a53760_Locala0_18 {
     u64 _0[0x9];
     u64 field_48;
@@ -659,9 +641,6 @@ void Unk_140bd40(void*, void*, u32);
 void Unk_9a7220_set(Unk_9a7220*, f32);
 void Unk_9a7230_set(Unk_9a7230*, f32);
 void Unk_9a7240_set(Unk_9a7240*, f32);
-void Unk_140b6b0(void*, void*, u32);
-void Unk_140bcf0(void*, void*, s32, u32);
-void Unk_965ae0_call(const Unk_965ae0*, void*, u64);
 u64 Unk_a66dd0(void*, void*, u64, void*, u64, void*);
 u64 Unk_a68020(void*, void*, u64, void*, u64, void*);
 
@@ -862,30 +841,6 @@ void Unk_a3cc70(void* a0, void* a1, u64, u32 a3) {
     Unk_9a7220_set(reinterpret_cast<Unk_9a7220*>(p0), l0);
     Unk_9a7230_set(reinterpret_cast<Unk_9a7230*>(p0), l1);
     Unk_9a7240_set(reinterpret_cast<Unk_9a7240*>(p0), l2);
-}
-
-// 0x7100a53760
-u64 Unk_a53760(void* a0, Unk_23c4ef0_Owner* a1, const u64*) {
-    u64 l0;
-    Unk_140b6b0(a0, &l0, 1);
-    Unk_a53760_S0 l1;
-    Unk_140bcf0(a0, &l1, 0x40, 1);
-    u64 l2;
-    l2 = l0;
-    u64 v0 = Unk_Hash(reinterpret_cast<const char*>(&l1));
-    Unk_a53760_Locala0 l3;
-    l3.field_0 = v0;
-    l3.field_8 = &l1;
-    l3.field_10 = 0x3f;
-    l3.field_18 = nullptr;
-    Unk_965ae0_call(reinterpret_cast<const Unk_965ae0*>(a1), &l2, reinterpret_cast<u64>(&l3));
-    Unk_a53760_Locala0_18* p0 = l3.field_18;
-    if (p0 == nullptr) {
-        return 0;
-    }
-    u64 r0 = reinterpret_cast<Unk_a53760_Locala0_18_48*>(&p0->field_48)->vf3();
-    l3.field_18 = nullptr;
-    return r0;
 }
 
 // 0x7100a65020

@@ -290,7 +290,6 @@ extern Unk_24bcb38_Data Unk_24bcb38;
 u64 Unk_348f10(void*, u32, void*);
 void Unk_3490d0(u64, u32);
 extern void* Unk_24bbbe0;
-void Unk_3d33d0(u64, void*, u64, u64, void*);
 f64 Unk_3047c0(s32, void*);
 void* Unk_3e67c0(u64, void*, void*);
 void Unk_3e8b40(void*, void*, u64);
@@ -434,11 +433,6 @@ bool Unk_3c99e0(void*, void** a1, Unk_3e0020_Plugin* a2) {
         }
     }
     return false;
-}
-
-// 0x71003d3520
-void Unk_3d3520(u64 a0, void* a1, u64 a2, u64 a3, void* a4) {
-    Unk_3d33d0(a0 - 0xc0, a1, a2 & 0xffffffff, a3 & 0xffffffff, a4);
 }
 
 // 0x71003e2cc0

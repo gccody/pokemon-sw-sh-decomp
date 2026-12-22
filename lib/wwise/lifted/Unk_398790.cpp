@@ -169,24 +169,6 @@ struct Unk_39a910_Self {
     u8 field_18[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_39a910_Self, field_18, 0x18);
-struct Unk_39b8c0_Local40 {
-    u64 field_0;
-    u32 field_8;
-    u8 _c[0x4];
-    u32 field_10;
-    u8 _14[0x4];
-    u8 field_18;
-    u8 _19[0x7];
-    u8 field_20;
-    u8 _21[0x7];
-    u64 field_28;
-};
-PKMN_OFFSET_ASSERT(Unk_39b8c0_Local40, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_39b8c0_Local40, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_39b8c0_Local40, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_39b8c0_Local40, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_39b8c0_Local40, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_39b8c0_Local40, field_28, 0x28);
 struct Unk_39d140_Self {
     u8 _0[0x18];
     void* field_18;
@@ -255,13 +237,6 @@ PKMN_OFFSET_ASSERT(Unk_39ea50_Local40, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_39ea50_Local40, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_39ea50_Local40, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_39ea50_Local40, field_28, 0x28);
-struct Unk_39ebc0_Local20 {
-    u64 field_0;
-    bool field_8;
-    u8 _9[0x7];
-};
-PKMN_OFFSET_ASSERT(Unk_39ebc0_Local20, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_39ebc0_Local20, field_8, 0x8);
 struct Unk_3a40f0_Arg2;
 struct Unk_3a40f0_Self {
     u8 _0[0x30];
@@ -359,7 +334,6 @@ extern u64 Unk_24bbbe8;
 bool Unk_39a990(Unk_3352d0_T*, u32);
 bool Unk_39aae0(Unk_3352d0_T*, u32);
 Unk_39d770_Result* Unk_39d770(void*, u32);
-void Unk_39b910(void*, u32, void*, void*, u32, u32);
 f32 Unk_39d1b0(void*, void*, void*);
 f32 Unk_39d380(void*, void*, void*);
 void Unk_39ea90(void*, u32, void*, void*);
@@ -558,18 +532,6 @@ u32 Unk_39a910(void* a0) {
     return 1;
 }
 
-// 0x710039b8c0
-void Unk_39b8c0(void* a0, u32 a1, u64 a2, u32 a3, void* a4, u32 a5) {
-    Unk_39b8c0_Local40 l0;
-    l0.field_10 = 0;
-    l0.field_18 = -1;
-    l0.field_0 = a2;
-    l0.field_8 = a3;
-    l0.field_20 = -1;
-    l0.field_28 = 0;
-    Unk_39b910(a0, a1, &l0, a4, a5, 0);
-}
-
 // 0x710039d140
 f32 Unk_39d140(void* a0, Unk_NodeC* a1, u32 a2, const Unk_NodeKey* a3) {
     Unk_39d140_Self* self = static_cast<Unk_39d140_Self*>(a0);
@@ -661,14 +623,6 @@ void Unk_39ea50(void* a0, u32 a1, u64 a2, u32 a3, void* a4) {
     l0.field_20 = -1;
     l0.field_28 = 0;
     Unk_39ea90(a0, a1, &l0, a4);
-}
-
-// 0x710039ebc0
-void Unk_39ebc0(void* a0, u32 a1, void* a2) {
-    Unk_39ebc0_Local20 l0;
-    l0.field_8 = false;
-    l0.field_0 = 0x400000000;
-    Unk_39b910(a0, a1, a2, &l0, 1, 0);
 }
 
 // 0x71003a40f0

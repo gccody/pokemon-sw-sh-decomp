@@ -19,11 +19,9 @@ void Unk_818140(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_818170(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_8181a0(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_818310(const Unk_8139c0_Self* self, u8 pokeId);
-// These two take an id they don't use, so their placeholder names (made from
-// their own code) leave it out: declared here with it, as the callers pass it.
 struct Unk_8181d0;
-void Unk_8181d0_call(const Unk_8181d0* self, u8 pokeId);
-void Unk_8181f0(const Unk_8139c0_Self* self, u8 pokeId);
+void Unk_8181d0_call(const Unk_8181d0* self, u32 pokeId);
+void Unk_8181f0(const Unk_8139c0_Self* self, u32 pokeId);
 
 // 0x71007dc540
 bool Unk_7dc540(Unk_7cdac0_Self* self, u32*, const u32* args) {
@@ -115,14 +113,14 @@ bool Unk_7dc790(Unk_7cdac0_Self* self, u32*, const u32* args) {
 
 // 0x71007dc7c0
 bool Unk_7dc7c0(Unk_7cdac0_Self* self, u32*, const u32* args) {
-    u8 pokeId = args[0];
+    u32 pokeId = args[0];
     Unk_8181d0_call(reinterpret_cast<const Unk_8181d0*>(Unk_7cdac0_Server(self)), pokeId);
     return true;
 }
 
 // 0x71007dc7f0
 bool Unk_7dc7f0(Unk_7cdac0_Self* self, u32*, const u32* args) {
-    u8 pokeId = args[0];
+    u32 pokeId = args[0];
     Unk_8181f0(Unk_7cdac0_Server(self), pokeId);
     return true;
 }

@@ -9,8 +9,6 @@ struct Unk_14aaec0_Parts;
 struct Unk_239a418_Allocator;
 struct Unk_23f4660;
 struct Unk_5cfaf0_Name;
-struct Unk_c1b030;
-struct Unk_c1bcb0;
 struct Unk_e807f0;
 struct Unk_eb8930_Params;
 struct Unk_239a418_Type {
@@ -416,14 +414,6 @@ struct Unk_1428a80_Local40_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1428a80_Local40_18, field_48, 0x48);
-struct Unk_1429c10_Self {
-    u8 _0[0x78];
-    u32 field_78;
-    u8 _7c[0x43c];
-    void* field_4b8;
-};
-PKMN_OFFSET_ASSERT(Unk_1429c10_Self, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_1429c10_Self, field_4b8, 0x4b8);
 struct Unk_142a090_Self_60;
 struct Unk_142a090_Self_60_48 {
     virtual void vf0();
@@ -1115,10 +1105,6 @@ void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_14274d0(u64);
 void Unk_c44310(u64, u32);
 extern u64 Unk_24ba638;
-bool Unk_c1b2c0(Unk_c1b030*);
-void Unk_c1bcb0_call(Unk_c1bcb0*);
-bool Unk_c1bce0(u64);
-bool Unk_c1bd10(Unk_c1b030*);
 void Unk_142d4a0(void*, void*, void*, void*);
 
 // 0x710141a900
@@ -1456,33 +1442,6 @@ void Unk_1428a80(void* a0) {
 // 0x71014297a0
 void Unk_14297a0() {
     Unk_c44310(Unk_24ba638, 0);
-}
-
-// 0x7101429c10
-bool Unk_1429c10(void* a0) {
-    Unk_1429c10_Self* self = static_cast<Unk_1429c10_Self*>(a0);
-    u32 v0 = self->field_78;
-    if (v0 != 2) {
-        u32 v1;
-        if (v0 != 1) {
-            if (v0 != 0) {
-                return false;
-            }
-            if (!Unk_c1b2c0(static_cast<Unk_c1b030*>(self->field_4b8))) {
-                return false;
-            }
-            Unk_c1bcb0_call(static_cast<Unk_c1bcb0*>(self->field_4b8));
-            v1 = 1;
-        } else {
-            if (!Unk_c1bce0(reinterpret_cast<u64>(self->field_4b8))) {
-                return false;
-            }
-            v1 = 2;
-        }
-        self->field_78 = v1;
-        return false;
-    }
-    return Unk_c1bd10(static_cast<Unk_c1b030*>(self->field_4b8));
 }
 
 // 0x710142a090

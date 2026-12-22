@@ -17,13 +17,6 @@ namespace os {
 struct MutexType;
 }
 }  // namespace nn
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 struct Unk_1359890_Self {
     u8 _0[0x60];
     u8 field_60[0x110];
@@ -589,42 +582,7 @@ struct Unk_1377d70_Self {
 PKMN_OFFSET_ASSERT(Unk_1377d70_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_1377d70_Self, field_34c, 0x34c);
 struct Unk_137f560_Self_138;
-struct Unk_137f560_Self_98 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_137f560_Self_138* vf2(u64, u64);
-};
-struct Unk_17e9010_Result {
-    u8 _0[0x80];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_137f560_Self_140;
-struct Unk_137f560_Self {
-    u8 _0[0x98];
-    Unk_137f560_Self_98* field_98;
-    void* field_a0;
-    u8 field_a8[0x90];
-    Unk_137f560_Self_138* field_138;
-    Unk_137f560_Self_140* field_140;
-    u64 field_148;
-    u64 field_150;
-    u8 field_158[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_138, 0x138);
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_140, 0x140);
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_148, 0x148);
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_137f560_Self, field_158, 0x158);
-struct Unk_137f560_Self_138_8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_137f560_Self_138_8;
 struct Unk_137f560_Self_138 {
     u8 _0[0x8];
@@ -643,37 +601,7 @@ struct Unk_137f560_Self_138_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_137f560_Self_138_8, field_48, 0x48);
 struct Unk_137f6b0_Self_178;
-struct Unk_137f6b0_Self_98 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_137f6b0_Self_178* vf2(u64, u64);
-};
 struct Unk_137f6b0_Self_180;
-struct Unk_137f6b0_Self {
-    u8 _0[0x98];
-    Unk_137f6b0_Self_98* field_98;
-    void* field_a0;
-    u8 field_a8[0xd0];
-    Unk_137f6b0_Self_178* field_178;
-    Unk_137f6b0_Self_180* field_180;
-    u64 field_188;
-    u64 field_190;
-    u8 field_198[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_178, 0x178);
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_180, 0x180);
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_188, 0x188);
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_190, 0x190);
-PKMN_OFFSET_ASSERT(Unk_137f6b0_Self, field_198, 0x198);
-struct Unk_137f6b0_Self_178_8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_137f6b0_Self_178_8;
 struct Unk_137f6b0_Self_178 {
     u8 _0[0x8];
@@ -937,17 +865,9 @@ void LockMutex(nn::os::MutexType*);
 }  // namespace nn
 namespace nn {
 namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-void Unk_139ea00(void*, void*, u32, void*);
-namespace nn {
-namespace os {
 void UnlockMutex(nn::os::MutexType*);
 }
 }  // namespace nn
-extern u32 Unk_2771620;
-void Unk_139ff60(void*, void*, u32, void*);
 u32 Unk_139ffb0_getField0(const Unk_139ffb0*);
 void Unk_139ffc0(void*);
 u32 Unk_13a00c0(void*);
@@ -1386,110 +1306,6 @@ u32 Unk_137a3e0(u32 a0, u16 a1, u32 a2) {
     u32 v0 = a1;
     u32 v1 = a0 == 0x365 ? (v0 << 3) - v0 + a2 : v0;
     return v1 > 0x3e ? 0 : v1;
-}
-
-// 0x710137f560
-bool Unk_137f560(void* a0, u32 a1) {
-    Unk_137f560_Self* self = static_cast<Unk_137f560_Self*>(a0);
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_158));
-    bool v0;
-    if (self->field_138 != nullptr) {
-        v0 = false;
-    } else {
-        Unk_137f560_Self_98* p0 = self->field_98;
-        Unk_137f560_Self_138* r0 = p0->vf2(0x10, 8);
-        Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-        u64 v1 = r1->field_80;
-        if (v1 >= 0x10) {
-            abort();
-        }
-        reinterpret_cast<u64*>(r1)[v1] = reinterpret_cast<u64>(p0);
-        ++r1->field_80;
-        Unk_139ea00(r0, self->field_a0, a1, self->field_a8);
-        --r1->field_80;
-        Unk_137f560_Self_138* p1 = self->field_138;
-        self->field_138 = r0;
-        Unk_137f560_Self_98** p4;
-        u64* p5;
-        u64* p6;
-        Unk_137f560_Self_138* p7;
-        if (p1 != nullptr) {
-            Unk_137f560_Self_138_8* p2 = p1->field_8;
-            if (p2 != nullptr) {
-                reinterpret_cast<Unk_137f560_Self_138_8_48*>(&p2->field_48)->vf3();
-                p1->field_8 = nullptr;
-            }
-            self->field_140->vf3(p1, self->field_148, self->field_150);
-            Unk_137f560_Self_138* p3 = self->field_138;
-            p4 = reinterpret_cast<Unk_137f560_Self_98**>(&self->field_140);
-            p5 = &self->field_148;
-            p6 = &self->field_150;
-            p7 = p3;
-        } else {
-            p4 = reinterpret_cast<Unk_137f560_Self_98**>(&self->field_140);
-            p5 = &self->field_148;
-            p6 = &self->field_150;
-            p7 = r0;
-        }
-        *p4 = p0;
-        *p5 = 0x10;
-        *p6 = 8;
-        v0 = p7 != nullptr;
-    }
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_158));
-    return v0;
-}
-
-// 0x710137f6b0
-bool Unk_137f6b0(void* a0, u32 a1) {
-    Unk_137f6b0_Self* self = static_cast<Unk_137f6b0_Self*>(a0);
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_198));
-    bool v0;
-    if (self->field_178 != nullptr) {
-        v0 = false;
-    } else {
-        Unk_137f6b0_Self_98* p0 = self->field_98;
-        Unk_137f6b0_Self_178* r0 = p0->vf2(0x10, 8);
-        Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-        u64 v1 = r1->field_80;
-        if (v1 >= 0x10) {
-            abort();
-        }
-        reinterpret_cast<u64*>(r1)[v1] = reinterpret_cast<u64>(p0);
-        ++r1->field_80;
-        Unk_139ff60(r0, self->field_a0, a1, self->field_a8);
-        --r1->field_80;
-        Unk_137f6b0_Self_178* p1 = self->field_178;
-        self->field_178 = r0;
-        Unk_137f6b0_Self_98** p4;
-        u64* p5;
-        u64* p6;
-        Unk_137f6b0_Self_178* p7;
-        if (p1 != nullptr) {
-            Unk_137f6b0_Self_178_8* p2 = p1->field_8;
-            if (p2 != nullptr) {
-                reinterpret_cast<Unk_137f6b0_Self_178_8_48*>(&p2->field_48)->vf3();
-                p1->field_8 = nullptr;
-            }
-            self->field_180->vf3(p1, self->field_188, self->field_190);
-            Unk_137f6b0_Self_178* p3 = self->field_178;
-            p4 = reinterpret_cast<Unk_137f6b0_Self_98**>(&self->field_180);
-            p5 = &self->field_188;
-            p6 = &self->field_190;
-            p7 = p3;
-        } else {
-            p4 = reinterpret_cast<Unk_137f6b0_Self_98**>(&self->field_180);
-            p5 = &self->field_188;
-            p6 = &self->field_190;
-            p7 = r0;
-        }
-        *p4 = p0;
-        *p5 = 0x10;
-        *p6 = 8;
-        v0 = p7 != nullptr;
-    }
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_198));
-    return v0;
 }
 
 // 0x710137f800

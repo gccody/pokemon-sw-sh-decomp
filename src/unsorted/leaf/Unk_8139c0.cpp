@@ -112,20 +112,6 @@ void Unk_817c60_call(const Unk_817c60* self) {
     Unk_7ffb80(Unk_7fe1e0_getField28(self->field_10));
 }
 
-struct Unk_8181d0 {
-    u8 _0[0x10];
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_8181d0, field_10, 0x10);
-
-u8* Unk_7fe2f0(u64);
-void Unk_802630(u8*);
-
-// 0x71008181d0
-void Unk_8181d0_call(const Unk_8181d0* self, u8 /*pokeId*/) {
-    Unk_802630(Unk_7fe2f0(self->field_10));
-}
-
 struct Unk_8185d0 {
     u8 _0[0x18];
     void* field_18;

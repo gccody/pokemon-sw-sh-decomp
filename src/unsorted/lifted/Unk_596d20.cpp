@@ -181,13 +181,6 @@ struct Unk_59a7a0_Self {
     void* field_460;
 };
 PKMN_OFFSET_ASSERT(Unk_59a7a0_Self, field_460, 0x460);
-struct Unk_59a7c0_Local18 {
-    u8 field_0;
-    u8 _1[0x3];
-    u32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_59a7c0_Local18, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_59a7c0_Local18, field_4, 0x4);
 struct Unk_59b280_Self {
     u8 _0[0x1d0];
     void** field_1d0;
@@ -750,11 +743,6 @@ struct Unk_5bc050_Self {
     void* field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5bc050_Self, field_48, 0x48);
-struct Unk_5bc190_Self {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_5bc190_Self, field_48, 0x48);
 struct Unk_5bc710_Self {
     void* field_0;
     void* field_8;
@@ -969,7 +957,6 @@ void Unk_65cd90_set(Unk_65cd90*, const Unk_65cd90_arg1*);
 extern u8 Unk_1f07ae0;
 void* Unk_5acc80_set(Unk_5acc80*, bool);
 void* Unk_5c4b60_setField218(Unk_5c4b60*, f32);
-bool Unk_59a7f0(void*, u64, void*);
 void Unk_5b50f0_call(const Unk_5b50f0*);
 u64 Unk_5a97c0(void*);
 f32 Unk_5a0870(const Unk_5a0610_Object*);
@@ -982,7 +969,6 @@ void Unk_5bbe60_call(Unk_5bbe60*);
 void Unk_59ed20(void*);
 u64 Unk_5bc820(void*, u64);
 void* Unk_59f300_setField1f0(Unk_59f300*, f32);
-void Unk_59d6a0(void*, u64);
 void Unk_5bc1b0(void*);
 void Unk_59e980_call(const Unk_59e980*, u64);
 void Unk_59eec0(void*);
@@ -1112,14 +1098,6 @@ void* Unk_59a7a0(void* a0, f32 a1) {
         return Unk_5c4b60_setField218(static_cast<Unk_5c4b60*>(p0), a1);
     }
     return p0;
-}
-
-// 0x710059a7c0
-bool Unk_59a7c0(void* a0, u64 a1) {
-    Unk_59a7c0_Local18 l0;
-    l0.field_4 = 0;
-    l0.field_0 = 1;
-    return Unk_59a7f0(a0, a1, &l0);
 }
 
 // 0x710059b280
@@ -1554,19 +1532,6 @@ void* Unk_5bc050(void* a0, f32 a1) {
         return Unk_59f300_setField1f0(static_cast<Unk_59f300*>(p0), a1);
     }
     return p0;
-}
-
-// 0x71005bc190
-void Unk_5bc190(void* a0, void* a1) {
-    Unk_5bc190_Self* self = static_cast<Unk_5bc190_Self*>(a0);
-    if (a1 == nullptr) {
-        return;
-    }
-    u64 v0 = self->field_48;
-    if (v0 == 0) {
-        return;
-    }
-    Unk_59d6a0(a1, v0);
 }
 
 // 0x71005bc2b0

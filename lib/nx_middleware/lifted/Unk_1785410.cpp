@@ -11,7 +11,6 @@ struct Unk_1789c10_MemoryPool;
 struct Unk_1791080_Device;
 struct Unk_1799f80;
 struct Unk_179f4d0;
-struct Unk_17e8e80;
 struct Unk_1785410_Arg2_8 {
     u8 _0[0x5];
     u8 field_5[0x8];
@@ -372,55 +371,6 @@ struct Unk_17c9250_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_17c9250_Self, field_700, 0x700);
 PKMN_OFFSET_ASSERT(Unk_17c9250_Self, field_7a8, 0x7a8);
-struct Unk_17c97d0_Self {
-    u64 _0[0x13];
-    u64 field_98;
-    u8 _a0[0x188];
-    u64 field_228;
-    u8 _230[0x4b0];
-    u64 field_6e0;
-    u8 _6e8[0x8];
-    void* field_6f0;
-    u8 _6f8[0x10];
-    u64 field_708;
-    u8 _710[0x8];
-    void* field_718;
-    u8 _720[0x8];
-    u64 field_728;
-    u8 _730[0x8];
-    void* field_738;
-    u8 _740[0x8];
-    u64 field_748;
-    u8 _750[0x8];
-    void* field_758;
-    u8 _760[0x8];
-    u64 field_768;
-    u8 _770[0x8];
-    void* field_778;
-    u8 _780[0x8];
-    u64 field_788;
-    u8 _790[0x8];
-    void* field_798;
-    u8 _7a0[0x8];
-    u8 field_7a8[0x90];
-    u32 field_838;
-};
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_228, 0x228);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_6e0, 0x6e0);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_6f0, 0x6f0);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_708, 0x708);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_718, 0x718);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_728, 0x728);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_738, 0x738);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_748, 0x748);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_758, 0x758);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_768, 0x768);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_778, 0x778);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_788, 0x788);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_798, 0x798);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_7a8, 0x7a8);
-PKMN_OFFSET_ASSERT(Unk_17c97d0_Self, field_838, 0x838);
 struct Unk_17c99c0_Self_238_340;
 struct Unk_17c99c0_Self_238_348;
 struct Unk_17c99c0_Self_238_350;
@@ -597,11 +547,6 @@ void Unk_1779710_update(u64);
 u64 Unk_179cd30(u64);
 u64 Unk_17c9d80(void*, u64, u64);
 void Unk_17e8d20(void*, void*, u32, u64);
-void Unk_17c0610(void*);
-void Unk_17c07b0(void*);
-void Unk_17ccc40(u64, bool);
-void Unk_17c9f80(void*, u64, bool);
-void Unk_17e8e80_call(Unk_17e8e80*);
 void Unk_1787bb0(Unk_1787ac0_Buffer*, Unk_1791080_Device*);
 void Unk_1789ca0(Unk_1789c10_MemoryPool*, Unk_1791080_Device*);
 void Unk_1789c00_update(u64);
@@ -881,55 +826,6 @@ bool Unk_17c9200(void* a0, u32 a1, u64 a2) {
 void Unk_17c9250(void* a0, u32 a1, u64 a2) {
     Unk_17c9250_Self* self = static_cast<Unk_17c9250_Self*>(a0);
     Unk_17e8d20(self->field_7a8, self->field_700, a1, a2);
-}
-
-// 0x71017c97d0
-void Unk_17c97d0(void* a0, u64, u32 a2) {
-    Unk_17c97d0_Self* self = static_cast<Unk_17c97d0_Self*>(a0);
-    self->field_98 = 0;
-    if (a2 & 1) {
-        Unk_17c0610(self);
-        Unk_17c97d0_Self* l0;
-        l0 = self;
-        Unk_17c07b0(&l0);
-    }
-    u64 v0 = self->field_228;
-    if (v0 != 0) {
-        --self->field_838;
-        Unk_17ccc40(v0, 1);
-        self->field_228 = 0;
-    }
-    u64 v1 = self->field_6e0;
-    if (v1 != 0) {
-        Unk_17c9f80(self->field_6f0, v1, 0);
-        self->field_6e0 = 0;
-    }
-    u64 v2 = self->field_708;
-    if (v2 != 0) {
-        Unk_17c9f80(self->field_718, v2, 0);
-        self->field_708 = 0;
-    }
-    u64 v3 = self->field_728;
-    if (v3 != 0) {
-        Unk_17c9f80(self->field_738, v3, 0);
-        self->field_728 = 0;
-    }
-    u64 v4 = self->field_748;
-    if (v4 != 0) {
-        Unk_17c9f80(self->field_758, v4, 0);
-        self->field_748 = 0;
-    }
-    u64 v5 = self->field_768;
-    if (v5 != 0) {
-        Unk_17c9f80(self->field_778, v5, 0);
-        self->field_768 = 0;
-    }
-    u64 v6 = self->field_788;
-    if (v6 != 0) {
-        Unk_17c9f80(self->field_798, v6, 0);
-        self->field_788 = 0;
-    }
-    Unk_17e8e80_call(reinterpret_cast<Unk_17e8e80*>(self->field_7a8));
 }
 
 // 0x71017c99c0

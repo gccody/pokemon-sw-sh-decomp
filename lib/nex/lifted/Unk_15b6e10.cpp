@@ -275,13 +275,6 @@ extern u8 Unk_27f2ad0;
 namespace nn { namespace os { bool TryLockMutex(nn::os::MutexType*); }}
 void Unk_15c0600(u64, void*);
 namespace nn { namespace os { void FinalizeMutex(nn::os::MutexType*); }}
-void Unk_15c1b50(void*, void*, void*);
-void Unk_15c14c0(void*, void*, void*, u32);
-void Unk_15c1380(void*, void*, void*);
-void Unk_15c1120(void*, void*, void*);
-void Unk_15c1250(void*, void*, void*);
-void Unk_15c1830(void*, void*, void*);
-void Unk_15c1dc0(void*, void*, void*);
 void Unk_15c3980(u64, void*);
 
 // 0x71015b6e10
@@ -795,36 +788,6 @@ void Unk_15c0c80(void* a0) {
         }
     }
     self->field_8 = nullptr;
-}
-
-// 0x71015c10d0
-void Unk_15c10d0(void* a0, void* a1, void* a2) {
-    u8** p1_ = static_cast<u8**>(a1);
-    u8 v0 = **p1_;
-    switch (v0) {
-    case 0x5b:
-        Unk_15c1b50(a0, p1_, a2);
-        return;
-    default:
-        if (v0 != 0x22) {
-            break;
-        }
-        Unk_15c14c0(a0, p1_, a2, 0);
-        return;
-    case 0x66:
-        Unk_15c1380(a0, p1_, a2);
-        return;
-    case 0x6e:
-        Unk_15c1120(a0, p1_, a2);
-        return;
-    case 0x74:
-        Unk_15c1250(a0, p1_, a2);
-        return;
-    case 0x7b:
-        Unk_15c1830(a0, p1_, a2);
-        return;
-    }
-    Unk_15c1dc0(a0, p1_, a2);
 }
 
 // 0x71015c34a0

@@ -198,26 +198,6 @@ struct Unk_cc7980_S0 {
 struct Unk_cc7a00_S0 {
     u8 _0[0x8];
 };
-struct Unk_cc7c50_Self_e8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-};
-struct Unk_cc7c50_Self {
-    u8 _0[0xe8];
-    Unk_cc7c50_Self_e8* field_e8;
-    u8 _f0[0x264];
-    u32 field_354;
-};
-PKMN_OFFSET_ASSERT(Unk_cc7c50_Self, field_e8, 0xe8);
-PKMN_OFFSET_ASSERT(Unk_cc7c50_Self, field_354, 0x354);
 struct Unk_cdae30_Arg1_0 {
     virtual void vf0();
     virtual void vf1();
@@ -249,7 +229,6 @@ void Unk_ce4b70(void*, u64, u64, u32);
 extern void* Unk_27d6158;
 extern u64 Unk_27e06a0;
 bool Unk_ce58c0(void*);
-void Unk_13fdb80(void*);
 
 // 0x7100cc01a0
 bool Unk_cc01a0(void* a0) {
@@ -456,29 +435,6 @@ bool Unk_cc7a00(void*) {
         return Unk_ce58c0(r0);
     }
     return true;
-}
-
-// 0x7100cc7c50
-void Unk_cc7c50(void* a0) {
-    Unk_cc7c50_Self* self = static_cast<Unk_cc7c50_Self*>(a0);
-    Unk_cc7c50_Self_e8* p0 = self->field_e8;
-    p0->vf9();
-    if (self->field_354 != 0) {
-        return;
-    }
-    Unk_24ba5a8_Data_0_b8* p1 = Unk_24ba5a8->field_b8;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p1->field_48)->vf2();
-    }
-    Unk_24ba5a8_Data_0_b8_1e8* p2 = p1->field_1e8;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_b8_1e8_48*>(&p2->field_48)->vf2();
-        Unk_13fdb80(p2);
-        reinterpret_cast<Unk_24ba5a8_Data_0_b8_1e8_48*>(&p2->field_48)->vf3();
-    } else {
-        Unk_13fdb80(nullptr);
-    }
-    reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p1->field_48)->vf3();
 }
 
 // 0x7100cdae30

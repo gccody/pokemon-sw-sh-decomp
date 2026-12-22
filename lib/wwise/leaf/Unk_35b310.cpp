@@ -133,18 +133,6 @@ u32 Unk_35f2c0_update(Unk_35f2c0* self) {
     return 1;
 }
 
-extern u8 Unk_24bcb78;
-void Unk_3683a0();
-void Unk_3681e0();
-
-// 0x71003681b0
-void Unk_3681b0_call() {
-    if (Unk_24bcb78 != 0) {
-        Unk_3681e0();
-    }
-    Unk_3683a0();
-}
-
 // 0x71003689d0
 void Unk_3689d0_update() {
 }

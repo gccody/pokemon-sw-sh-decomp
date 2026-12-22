@@ -140,8 +140,6 @@ u16 Unk_764740(void*);
 u16 Unk_764840(void*);
 u16 Unk_764940(void*);
 u16 Unk_764a40(void*);
-u32 Unk_764c30();
-void Unk_764df0(void*, u32, u32);
 bool Unk_7651c0(void*);
 bool Unk_765250(void*);
 bool Unk_7652e0(void*);
@@ -366,12 +364,6 @@ u32 Unk_7644a0(u64 a0, u32 a1) {
         case 5:
             return Unk_764a40(reinterpret_cast<void*>(a0));
     }
-}
-
-// 0x7100765070
-void Unk_765070(void* a0, u32 a1, u32 a2) {
-    u32 r0 = Unk_764c30();
-    Unk_764df0(a0, a1, (r0 < a2 ? a2 : r0) - a2);
 }
 
 // 0x7100765180

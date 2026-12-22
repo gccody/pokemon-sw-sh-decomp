@@ -6,13 +6,6 @@
 #include <new>
 
 struct Unk_239a418_Allocator;
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 struct Unk_ee43e0_Self_58;
 struct Unk_ee43e0_Self_68;
 struct Unk_ee43e0_Self_f8;
@@ -409,11 +402,6 @@ struct Unk_ee48f0_S0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ee48f0_S0, field_48, 0x48);
-struct Unk_17e9010_Result {
-    u8 _0[0x80];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_23f41d0;
 struct Unk_ef0d90_Arg1 {
     virtual void vf0();
@@ -462,54 +450,6 @@ PKMN_OFFSET_ASSERT(Unk_23f41d0, field_550, 0x550);
 PKMN_OFFSET_ASSERT(Unk_23f41d0, field_700, 0x700);
 PKMN_OFFSET_ASSERT(Unk_23f41d0, field_708, 0x708);
 PKMN_OFFSET_ASSERT(Unk_23f41d0, field_710, 0x710);
-struct Unk_23f8de0 {
-    Unk_23f8de0();
-};
-struct Unk_23f8e50_0 {
-    virtual ~Unk_23f8e50_0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    u8 _8[0x40];
-};
-struct Unk_23f8e50_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-    virtual void vf48_4();
-    virtual void vf48_5();
-};
-struct Unk_23f8e50_50 {
-    virtual void vf50_0();
-    virtual void vf50_1();
-    virtual void vf50_2();
-};
-struct Unk_23f8e50 : Unk_23f8e50_0, Unk_23f8e50_48, Unk_23f8e50_50 {
-    ~Unk_23f8e50();
-    Unk_23f8e50() {}
-};
 struct Unk_ef2b10_Self_28;
 struct Unk_ef2b10_Self_58;
 struct Unk_ef2b10_Self_88;
@@ -702,12 +642,6 @@ struct Unk_efa4f0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_efa4f0_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_efa4f0_Self, field_80, 0x80);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-extern u32 Unk_2771620;
 bool Unk_ef3f20(void*, u32);
 bool Unk_eb7790(void*);
 void Unk_ef38a0(void*, u32);
@@ -860,35 +794,6 @@ Unk_ee48f0_S0* Unk_ee48f0(void* a0) {
         return reinterpret_cast<Unk_ee48f0_S0*>(r0);
     }
     return p2;
-}
-
-// 0x7100ef0d90
-Unk_23f41d0* Unk_ef0d90(void*, void* a1, void* a2) {
-    Unk_ef0d90_Arg1* p1_ = static_cast<Unk_ef0d90_Arg1*>(a1);
-    void** p2_ = static_cast<void**>(a2);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_23f41d0* r1 = p1_->vf2(0x720, 0x10);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    new (r1) Unk_23f41d0(static_cast<Unk_239a418_Allocator*>(*p2_));
-    new (r1) Unk_23f8e50;
-    new (reinterpret_cast<Unk_23f8de0*>(r1->field_550)) Unk_23f8de0();
-    r1->field_710 = 0;
-    r1->field_708 = 0;
-    r1->field_700 = 0;
-    r1->field_8 = p1_;
-    r1->field_10 = r1;
-    r1->field_18 = 0x720;
-    r1->field_20 = 0x10;
-    --r0->field_80;
-    return r1;
 }
 
 // 0x7100ef2b10

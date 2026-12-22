@@ -211,20 +211,7 @@ u64 Unk_8c5b10_get() {
     return 0;
 }
 
-struct Unk_8c5b20_arg1 {
-    u32 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_8c5b20_arg1, field_0, 0x0);
-
-u32 Unk_7f0b30();
 const Unk_7ee6b0* Unk_8c20a0(void*, u32);
-
-// 0x71008c5b20
-bool Unk_8c5b20_call(void* self, const Unk_8c5b20_arg1* value) {
-    Unk_8c20a0(self, value->field_0);
-    u32 r1 = Unk_7f0b30();
-    return r1 != 0x19;
-}
 
 struct Unk_27d170c_Data {
     u32 field_0;
