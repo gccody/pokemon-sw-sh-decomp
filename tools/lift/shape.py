@@ -1453,7 +1453,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         elif mode == "void":
             self.ret = None
         second = {v for b in rets if hasattr(b, "ret_x1") for v in leaves(b.ret_x1, set())}
-        if self.ret == "x0" and x_ok and self.o["pairs"] and second and not self.env.own(self.f.addr).kind and not any(
+        if self.ret == "x0" and x_ok and self.o["pairs"] and second and all(hasattr(b, "ret_x1") for b in rets) and not self.env.own(self.f.addr).kind and not any(
                 junk(v, "x1") and v.op != "callres" for v in second):
             self.ret = "pair"       # 16 bytes by value: x1 isn't written for nothing
             for b in rets:
