@@ -432,6 +432,12 @@ def test_generators_take_a_qualified_placeholder_claim(tmp_path):
     assert "Unk_7" in taken and "Unk_7" in declared
 
 
+def test_strip_leaves_the_inline_constructor_body_of_a_base():
+    text = ("struct Unk_1 {\n    Unk_1();\n};\nstruct Unk_2 : Unk_1 {\n    Unk_2();\n};\n\n"
+            "inline Unk_1::Unk_1() {\n}\n\n// 0x7100001000\nUnk_2::Unk_2() {\n}\n")
+    assert not C.strip(text, {"Unk_1"}).changed
+
+
 def test_strip_leaves_the_inline_destructor_body_of_a_base():
     text = ("struct Unk_1 {\n    inline ~Unk_1();\n};\nstruct Unk_2 : Unk_1 {\n    ~Unk_2();\n};\n\n"
             "inline Unk_1::~Unk_1() {\n}\n\n// 0x7100001000\nUnk_2::~Unk_2() {\n}\n")
