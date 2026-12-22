@@ -4241,6 +4241,19 @@ What the original's instructions say of types and forms:
   back from its stack slot; the same test of a `u64` result is `tst x0, #0xff`.
 - **Computed early.** A value computed blocks before its only use, and not
   hoisted out of a loop, is a local of the source (`far`).
+- **Members kept over a virtual call.** Members loaded before a virtual call on
+  the same object and used after it are locals of the source: the call could
+  change them. They are declared in the order of their offsets.
+- **Type walks.** `cmp x0, x19 ; b.eq ; ldr x0, [x0] ; cbnz x0` after `vf0()`
+  is the inlined `Unk_IsKind`, also when clang has rotated its loop.
+- **Back from a member.** `ldr x8, [x20, #0x50]!` with `sub x0, x20, #0x50` in
+  another block: the source has a pointer to the member and casts it down to
+  the object. From a pointer to the object clang would add to it for each use.
+- **Switches that only choose a value** have their cases in the order of their
+  numbers. That order is the order of clang's phi, which a `csel` shows.
+- **Loops tested at their end** (`bottoms`, a variant). A `return` in the middle
+  of a loop whose test is at the bottom comes from `do ... while` or `for`.
+  As `for (;;)` with the test in the middle clang peels the first iteration.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.
