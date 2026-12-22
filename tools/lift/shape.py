@@ -76,7 +76,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "guards": False, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "guards": False, "second": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.laid = {}              # where in the frame the temporaries were (temps.py)
@@ -2506,6 +2506,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
             self.reroll()
         if self.o["ivs"]:
             self.ivs()
+            if self.o["second"]:
+                self.second_pointers()
         if self.o["unrotate"]:
             self.unrotate()
         if self.o["pre"]:

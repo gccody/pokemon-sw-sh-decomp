@@ -4419,6 +4419,16 @@ Objects on the stack, and what a function ends with (`blocks.py`, `untailed.py`,
   what the allocator returned isn't. Using the wrong one of the two loses or adds
   a test.
 - **A class of the program's** on the stack is as big as its place in the frame.
+- **Owners** (`owners.py`): `field = std::unique_ptr<T, D>(p, D(allocator, size, align))`,
+  inlined, frees the old object and then sets the deleter. D's assignment is the
+  program's own (`Unk_Deleter`): clang then reads the allocator again after the
+  call. Moved from another owner, D is copied whole (`Unk_Freer`).
+- **The first parameter's type** matters: from a `void*` cast to the class, clang
+  computes member addresses in bytes. The option `typed` names the function with
+  `Unk_<addr>_Self*`; for one that already has a `void*` name `write` leaves the
+  new name in `build/cache/lift-retypes.csv`, for `retype.py --from-file`.
+- **`p != end - 1` with `p[0] = p[1]`** was two pointers, `f = p + 1` and `p`, and a
+  test of `f != end` (`std::move` in `vector::erase`): `ivs.py`'s `second_pointers`.
 - `guards`: a function that checks its arguments with a macro has a `return` for
   each check, which clang merges.
 

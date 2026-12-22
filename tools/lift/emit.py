@@ -20,6 +20,7 @@ from .members import MEMBER
 from .hashes import BASIS, HASH
 from .spawns import STEP
 from .splits import RECORD
+from .owners import DELETER, FREER, Owners
 from .placed import Placed
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
 from .untailed import Results
@@ -89,7 +90,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
 }"""
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
 HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
-           "Unk_Block16": BLOCK16, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
+           "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH}
 
 
@@ -113,7 +114,7 @@ class T:
 
 class S:
     """A placeholder struct: what's reached through one pointer."""
-    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags")
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags", "owners", "freers", "aligned")
     all: list = []
 
     def __init__(self):
@@ -123,6 +124,9 @@ class S:
         self.sub = {}         # offset -> T of a pointer to it
         self.ref = False      # a reference: refs.py's class
         self.nests = {}       # offset -> size of a struct inside, copied whole
+        self.owners = set()   # offsets of what frees the object of the member before (owners.py)
+        self.aligned = set()  # offsets of structs inside that are aligned to 16
+        self.freers = set()   # those without an assignment of their own
         self.flags = {}       # (offset, size) -> the bit fields there: {lowest bit: width}
         self.name = None
         self.stride = None
@@ -136,7 +140,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Ctors, Blocks, Results, Placed):
+class Emitter(Ctors, Blocks, Results, Placed, Owners):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -203,6 +207,9 @@ class Emitter(Ctors, Blocks, Results, Placed):
         for k, x in b.virt.items():
             a.virt.setdefault(k, x)
         a.nests = {**b.nests, **a.nests}
+        a.owners |= b.owners
+        a.freers |= b.freers
+        a.aligned |= b.aligned
         for k, x in b.flags.items():
             self.bitfields(a, k, x)
         a.stride = a.stride or b.stride
@@ -287,6 +294,8 @@ class Emitter(Ctors, Blocks, Results, Placed):
                     if v.op == "copy16" and x.op == "add" and x.a[1].op == "const" and 0 < x.a[1].imm < 1 << 31 \
                             and self.opts.get("nests", True):
                         self.struct(x.a[0]).nests.setdefault(x.a[1].imm, v.imm)
+                        if v.vt == 16:
+                            self.struct(x.a[0]).aligned.add(x.a[1].imm)
                 continue
             if v.op == "alloca":
                 self.node(v).ptr = True
@@ -466,6 +475,7 @@ class Emitter(Ctors, Blocks, Results, Placed):
         for x, y in self.later:
             if self.node(x).ptr or self.node(y).ptr:
                 self.union(self.node(x), self.node(y))
+        self.find_owners()
         if self.opts.get("nests", True):
             at = {}
             for b, off, k in self.f.inside:
@@ -613,9 +623,14 @@ class Emitter(Ctors, Blocks, Results, Placed):
             k = s.stride
             if s.up is None and k and k < max([o + z for o, z in s.fields], default=0):
                 s.stride = None         # unless it's an array: the pointer steps by bytes
-            if s.up is not None or not k or s.virt or s.vt or s.named or s.sub or s.nests or s.ref or id(s) in whole:
+            if s.up is not None or not k or s.virt or s.vt or s.named or s.ref or id(s) in whole:
                 continue
-            if all(o + z <= k for o, z in s.fields) or any(o < 0 or o % k + z > k for o, z in s.fields):
+            back = self.opts.get("arrays", True) and any(o < 0 for o, _ in s.fields) and any(o >= 0 for o, _ in s.fields)
+            if s.sub or s.nests or s.owners:        # `last[-1]` next to `*p`
+                if not back or any(o % k and not 0 < o < k for o in s.sub) or any(o + z > k or o < 0 for o, z in s.nests.items()) or \
+                        any(o < 0 or o + 0x18 > k for o in s.owners):
+                    continue
+            if all(0 <= o and o + z <= k for o, z in s.fields) or any(o < (-k if back else 0) or o % k + z > k for o, z in s.fields):
                 continue
             new = {}
             for (o, z), t in s.fields.items():
@@ -651,14 +666,21 @@ class Emitter(Ctors, Blocks, Results, Placed):
         if (e := self.element(v)) is None or v.n in self.starts:
             return None
         x, i, k = e
-        want = f"Unk_Stride<{k:#x}>*"
+        want = f"Unk_Stride<{k:#x}>*" if not self.steps_by(x, k) else self.sname(self.node(x).st) + "*"
         b = self.cast(self.ex(x, "void*"), want)
-        self.strided = True
+        self.strided |= want.startswith("Unk_Stride<")
         if i.op in ("zext", "sext") and i.n not in self.names and (i.op == "zext" or i.imm == 32) and i.a[0].w == 4:
             n = self.num(i.a[0], 4, i.op == "sext")
         else:
             n = self.num(i, 8)
         return f"{self.p(b, 12)} + {self.p(n, 13)}", 12, want
+
+    def steps_by(self, x, k):
+        """Whether x points to a struct that is declared with the size k."""
+        t = self.node(x)
+        s = self.sfind(t.st) if t.st is not None and self.opts.get("arrays", True) else None
+        return s is not None and s.stride == k and s.fields and not (s.scalar or s.named or s.ref or s.virt or s.vt or s.extent) \
+            and all(0 <= o and o + n <= k and not k % n for o, n in s.fields)
 
     def pointerish(self, v):
         return v.op in ("got", "addr", "local") or self.node(v).ptr
@@ -1271,8 +1293,9 @@ class Emitter(Ctors, Blocks, Results, Placed):
                 kept.append((o, n))
         return False
 
-    @staticmethod
-    def fname(s, off, size):
+    def fname(self, s, off, size):
+        if s.owners and (o := self.deleter_at(s, off)) is not None:
+            return f"field_{o:x}.field_{off - o:x}"
         return f"field_{off:x}"
 
     def object(self, v):
@@ -1792,6 +1815,11 @@ class Emitter(Ctors, Blocks, Results, Placed):
             e = self.ex(b)
             k = off // s.stride
             return f"{self.p(e, 12)} {'+' if k > 0 else '-'} {abs(k)}", 12, e[2]
+        if off > 0 and s.stride and not off % s.stride and off in s.sub and not s.scalar:
+            e = self.ex(b)
+            if e[2] == self.sname(s) + "*":     # the next element, not a member
+                e, t = (f"{self.p(e, 12)} + {off // s.stride}", 12, e[2]), self.vtype(v)
+                return self.cast(e, t) if t.endswith("*") and t not in ("void*", e[2]) else e
         if off > 0 and off in s.sub and not s.scalar and off not in s.vt:
             want = self.sname(s) + "*"
             if b.op in ("got", "addr"):
@@ -1808,7 +1836,7 @@ class Emitter(Ctors, Blocks, Results, Placed):
             t = t if t.endswith("*") else "void*"
             if sizes:
                 ft = self.ftype(s, off, sizes[0])
-                e = (f"&{pre}field_{off:x}", 15, ft + "*")
+                e = (f"&{pre}{self.fname(s, off, sizes[0])}", 15, ft + "*")
             elif self.subfits(s, off):
                 e = (f"{pre}field_{off:x}", 16, "u8*")
             else:
@@ -2259,9 +2287,21 @@ class Emitter(Ctors, Blocks, Results, Placed):
 
     def stmts(self, tree, path):
         out = []
+        skip = 0
         for i, s in enumerate(tree):
             here = path + (i,)
             k = s[0]
+            if skip:
+                skip -= 1
+                continue
+            if k == "copy16" and s[1].n in self.owned and (t := self.moved_deleter(s[1], here)) is not None:
+                self.note_temps(s, here)
+                out.append(t)
+                continue
+            if k == "store" and s[1].n in self.owned and (t := self.new_deleter(tree, i, here)) is not None:
+                out.append(t)
+                skip = 2
+                continue
             self.note_temps(s, here)
             if k == "call" and s[1].sret is not None:
                 out.append(self.sret_call(s[1], here))
@@ -3745,12 +3785,17 @@ class Emitter(Ctors, Blocks, Results, Placed):
         for (off, size) in sorted(s.fields):
             if self.fits(s, off, size):
                 x.items[off] = (size, f"{self.ftype(s, off, size)} field_{off:x}")
-                if (off, size) in s.flags:
+                if s.owners and (o := self.deleter_at(s, off)) is not None:
+                    if o != off:
+                        del x.items[off]
+                    else:
+                        x.items[off] = (0x18, f"{self.deleter_type(s, o)} field_{o:x}")
+                elif (off, size) in s.flags:
                     x.items[off] = (size, flags_text(x.items[off][1], off, size, s.flags[off, size]))
         for o in sorted(s.sub):
-            if o not in x.items and self.subfits(s, o) and o > 0:
+            if o not in x.items and self.subfits(s, o) and o > 0 and not (s.stride and not o % s.stride):
                 x.items[o] = (0, f"u8 field_{o:x}")
-        x.nests = dict(s.nests)
+        x.nests, x.aligned = dict(s.nests), set(s.aligned)
         x.size = s.stride or s.extent or 0
         x.big = s.big
         return x
@@ -3787,6 +3832,7 @@ class StructDecl:
         self.copied = False
         self.bare = False       # declared somewhere without an initialiser
         self.inner = set()      # the classes declared in it
+        self.aligned = set()    # offsets of structs aligned to 16: of those, or 0
         self.nests = {}         # offset -> size of an unnamed struct some of the members are in
         self.needs = set()      # the classes that must be complete before it
         self.key = None         # the slot of the function written as its key function, instead of the destructor
@@ -3798,6 +3844,7 @@ class StructDecl:
         x = StructDecl()
         x.needs = self.needs | o.needs
         x.nests = {**self.nests, **o.nests}
+        x.aligned = self.aligned | o.aligned
         x.bare, x.inner = self.bare or o.bare, self.inner | o.inner
         x.slots, x.big, x.copied = max(self.slots, o.slots), self.big or o.big, self.copied or o.copied
         if self.size and o.size and self.size != o.size:
@@ -3884,7 +3931,7 @@ class StructDecl:
             self.run(lines, pos, [k for k in items if k < lo], lo, False)
             inner = []
             self.run(inner, lo, [k for k in items if lo <= k < hi], hi, False)
-            lines += ["    struct {", *("    " + x for x in inner), "    };"]
+            lines += [f"    struct {'alignas(16) ' if lo in self.aligned and not n % 16 else ''}{{", *("    " + x for x in inner), "    };"]
             pos, items = hi, [k for k in items if k >= hi]
         return self.run(lines, pos, items, end, last)
 
@@ -3931,7 +3978,8 @@ class StructDecl:
         if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm or self.inner):
             return f"struct {nm};"
         me = components(nm)[-1].split("<")[0]
-        lines = [f"{'template <> ' if nm.endswith('>') else ''}struct {nm} {{"]
+        wide = "alignas(16) " if 0 in self.aligned and not self.vt and not self.slots and not self.size % 16 else ""
+        lines = [f"{'template <> ' if nm.endswith('>') else ''}struct {wide}{nm} {{"]
         lines += ["    " + t for t in sorted(self.inner)]
         lines += ["    " + t for k in range(slots) if (t := self.slot(me, k))]
         lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")

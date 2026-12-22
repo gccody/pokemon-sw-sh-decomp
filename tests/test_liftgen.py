@@ -1953,3 +1953,43 @@ def test_block_around_an_object_whose_place_another_gets():
     assert new == [("braces", out[:2], [], (0,)), *out[2:]]
     x.offsets["l1"] = 0x10
     assert x.in_blocks(out, {"l0": ((0,), False), "l1": ((2,), False)}) == out
+
+
+OWNER = [0xA9BD57F6, 0xA9014FF4, 0xA9027BFD, 0x910083FD]          # stp x22, x21, [sp, #-0x30]! ; ... ; add x29, sp, #0x20
+FREES = [0xB4000175, 0xF94002A8, 0xAA1503E0, 0xF9400108, 0xD63F0100, 0xA9408A60, 0xF9400E63, 0xF9400008, 0xAA1503E1,
+         0xF9400D08, 0xD63F0100]       # if (x21) { x21->vf0(); x19->field_8.field_0->vf3(x21, x19->field_8.field_8, ...); }
+OWNED = [0xA9427BFD, 0xA9414FF4, 0xA8C357F6, RET]
+
+
+def test_owner_that_gets_another_object_has_a_deleter():
+    # old = x0->field_0; x0->field_0 = x1; free old; x0->field_8 = x2; x0->field_10 = x0->field_18 = 8
+    words = [*OWNER, 0xAA0003F3, 0xF9400015, 0xF9000001, 0xAA0203F4, *FREES, 0x52800108, 0xA900A274, 0xF9000E68, *OWNED]
+    text, func = lift(words, ["void*", "void*", "void*"])
+    assert re.search(r"field_8 = Unk_Deleter<\w+\*?>\{\w+, 8, 8\};", func)
+    assert re.search(r"Unk_Deleter<\w+\*?> field_8;", text) and "field_8.field_0->vf3(" in func
+    _, func = lift(words, ["void*", "void*", "void*"], {"owners": False})
+    assert "Unk_Deleter" not in func
+
+
+def test_owner_moved_from_another_copies_its_deleter_whole():
+    words = [*OWNER, 0xAA0103F4, 0xAA0003F3, 0xF9400015, 0xF9400028, 0xF900003F, 0xF9000008, *FREES,
+             0x3CC08280, 0xF9400E88, 0x3C808260, 0xF9000E68, *OWNED]
+    text, func = lift(words, ["void*", "void*"], {"vecs": False})
+    assert re.search(r"field_8 = \w+->field_8;", func) and re.search(r"Unk_Freer<\w+\*?> field_8;", text)
+
+
+def test_one_pointer_that_was_two():
+    # for (; x0 != x1 - 0x20; x0 += 0x20) *x0 = x0[1]
+    words = [0xEB01001F, 0x540000E0, 0xD1008028, 0xA9422809, 0xA9002809, 0x91008000, 0xEB00011F, 0x54FFFF81, RET]
+    _, func = lift(words, ["void*", "void*"])
+    m = re.search(r"\(\w+ != (\w+)\)|\((\w+) != \w+\)", func.split("do {")[1])
+    assert m and "+ 0x40" not in func and "- 0x20" not in func
+    _, func = lift(words, ["void*", "void*"], {"second": False})
+    assert re.search(r"-0x20|- 0x20|\[-1\]|- 1", func)
+
+
+def test_member_struct_aligned_to_sixteen():
+    words = [ldr_x(9, 1, 0x28), ldr_x(8, 1, 0x18), str_x(9, 0, 0x28), ldr_x(9, 1, 0x10), ldr_x(10, 1, 0x20),
+             str_x(8, 0, 0x18), str_x(10, 0, 0x20), str_x(9, 0, 0x10), ldr_x(8, 1, 0), str_x(8, 0, 0), RET]
+    text, _ = lift(words, ["void*", "void*"])
+    assert "struct alignas(16) {" in text

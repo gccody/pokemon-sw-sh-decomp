@@ -32,6 +32,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -62,6 +63,7 @@ VARIANTS = [
     {"neat": False},
     {"holes": True},
     {"inline_loads": False},
+    {"typed": True},
     {"holes": "all"},
     {"inline_loads": False, "inline_calls": False},
     {"whiles": False},
@@ -135,6 +137,13 @@ VARIANTS = [
     {"webs": False},
     {"rvalues": False},
     {"strides": False},
+    {"arrays": False},
+    {"second": False},
+    {"owners": False},
+    {"sized": False},
+    {"braces": False},
+    {"built": False},
+    {"ends": False},
     {"rows": False},
     {"elems": False},
     {"masked": False},
@@ -234,6 +243,7 @@ def lift(addr: int, opts=None):
     code = ENV.img[addr - BASE:addr - BASE + size]
     opts = dict(opts or {})
     while True:
+        (ENV.typed.add if opts.get("typed") else ENV.typed.discard)(addr - BASE)
         # the graph is the same for every `mut`
         key = (addr, tuple(sorted((k, v) for k, v in opts.items() if k != "mut")))
         if GRAPHS[0] == key:
@@ -247,7 +257,11 @@ def lift(addr: int, opts=None):
         if opts.get("mut") and e.shape.ready is None:
             GRAPHS[:] = key, f, e.shape
         try:
-            return e.run()
+            r = e.run()
+            if e.owned and "typed" not in opts and ENV.typable(addr, opts.get("plain")):
+                opts["typed"] = True    # what these compile to shows that it isn't `void*` (lift/owners.py)
+                continue
+            return r
         except LiftError as x:
             if isinstance(x, Twice) and x.at not in opts.get("place", ()):
                 opts["place"] = (*opts.get("place", ()), x.at)
@@ -312,6 +326,9 @@ def compare(obj: Path, addr: int, opts=None) -> tuple[bool, float, list[str], ob
     its definition compiles to does: the D2, the D0 and the thunks. So does a member of a class
     with its bases."""
     row = ENV.by_addr[addr - BASE]
+    if row.name and (opts or {}).get("typed") and ENV.typable(addr):      # it gets another name (`write` says which)
+        ENV.typed.add(addr - BASE)
+        row = replace(row, name=ENV.symbol(addr))
     cfs = check.read_object(obj, "t.cpp")
     for cf in cfs:
         if (row.name in (cf.name, *cf.aliases)) if row.name else unnamed_row(cf.name) is row:
@@ -752,6 +769,18 @@ def cmd_write(args) -> int:
         if sig.kind and sig.cls and claims.is_claimed(sig.cls, theirs):
             print(f"{a:#x}: {sig.cls} is claimed by another source")
             del found[a]
+    # a placeholder that has a name, `void*` first, and isn't one: its callers are to be told
+    ENV.typed |= {a - BASE for a in found if found[a].get("typed")}
+    names = {a: ENV.symbol(a) for a in sorted(found) if found[a].get("typed") and ENV.by_addr[a - BASE].name
+             and ENV.typable(a)}
+    if names:
+        out = ROOT / "build" / "cache" / "lift-retypes.csv"
+        out.write_text("Address,Name\n" + "".join(f"{a:#x},{n}\n" for a, n in names.items()))
+        print(f"{len(names)} functions match under another name: tools/retype.py --from-file {out.relative_to(ROOT)} --apply, "
+              "then write again")
+        for a in names:
+            del found[a]
+            ENV.typed.discard(a - BASE)
     # what a destructor's definition compiles to besides it isn't written again
     for a in list(found):
         if a in found and (syms := promised(a, found[a])):

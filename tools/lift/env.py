@@ -311,6 +311,7 @@ class Env:
         self._creates = {}
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
+        self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
@@ -873,7 +874,22 @@ class Env:
             s.types.append(s.cls)
         return s
 
+    def typable(self, addr: int, plain=False) -> bool:
+        """Whether the undecompiled function at addr is a free one that takes `void*` first."""
+        f = self.by_addr[addr - BASE]
+        if f.status == "O" or f.name and not re.fullmatch(rf"_Z\d+Unk_{addr - BASE:x}Pv\w*", f.name):
+            return False
+        s = self.untyped(addr, plain)
+        return not s.cls and not s.kind and not s.targs and s.params[:1] == ["void*"]
+
     def own(self, addr: int, plain=False) -> Sig:
+        s = self.untyped(addr, plain)
+        if addr - BASE in self.typed and self.typable(addr, plain):
+            c = f"Unk_{addr - BASE:x}_Self"
+            return replace(s, params=[c + "*", *s.params[1:]], types=[c, *s.types])
+        return s
+
+    def untyped(self, addr: int, plain=False) -> Sig:
         f = self.by_addr[addr - BASE]
         a = addr - BASE
         if f.name:
@@ -927,7 +943,7 @@ class Env:
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""
         f = self.by_addr[addr - BASE]
-        return f.name or mangle(self.own(addr, plain))
+        return f.name if f.name and addr - BASE not in self.typed else mangle(self.own(addr, plain))
 
     HELPERS = 1 << 60           # the "addresses" of the inline templates that a lifted file defines itself
 
