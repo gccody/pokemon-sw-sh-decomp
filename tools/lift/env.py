@@ -658,11 +658,11 @@ class Env:
             self.structor_names[s] = a
         return True
 
-    def adjusted(self, g):
+    def adjusted(self, g, syms=None):
         """(this-adjustment t, member offset) -> whether the class g's destructor thunk of t addresses the
         member from the adjusted `this` rather than from its argument."""
         out = {}
-        for s, a in self.families[g][1].items():
+        for s, a in (syms or self.families[g][1]).items():
             m = re.match(r"_ZThn(\d+)_\w+D1Ev$", s)
             if not m or a not in self.sizes:
                 continue

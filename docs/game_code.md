@@ -4483,6 +4483,13 @@ Constructors, small functions and what comes with a class (`ctors.py`,
   has it as a free function, with the functions that call it by that name, and
   lists these in `build/cache/lift-again.txt` for the next search. A function
   that only has a thunk of its own is a member of its class in every search.
+- **Destructors in the class** (`tools/lift/bodies.py`). Where the thunks have a
+  base's destructor inlined that the D2 calls, the headers have the bodies: the
+  anchor is written in a class with its destructor and the bases' ones defined in
+  it. Without `inline`: LLVM keeps a call in a D2 that's inlined elsewhere itself
+  if the call's body makes that too large, and `inline` raises that limit.
+  Two members destroyed in turn, whose first address the D2 makes before the first
+  call and the thunks after it, are in a struct of their own (`nest`).
 - **Constructors by class.** The vptr stores say which statements are whose
   constructor: each base gets its own, inline, and the members' initial values
   go to the class that declares them. A constructor that has no one class

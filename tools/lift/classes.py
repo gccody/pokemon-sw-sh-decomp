@@ -14,6 +14,7 @@ import struct
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import bodies
 from .ir import LiftError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,6 +50,7 @@ class Plan:
     syms: dict = field(default_factory=dict)        # {symbol: address}
     getters: list = field(default_factory=list)     # inline type getters: [(slot, address, name)]
     base: tuple | None = None                       # (class, group, inline): of an implicit destructor
+    chain: tuple | None = None                      # the destructors written in their classes (bodies.py)
 
 
 class Classes:
@@ -213,6 +215,7 @@ class Classes:
                     p.syms[f"_ZThn{o}_{sym[2:]}"] = f
         else:
             return None
+        self.with_bodies(p, a, dtor)
         if types and (p.slot is None or a in self.whole):
             for k, f, name, fs in self.getters(g):
                 n = env.by_addr[f].name
@@ -221,7 +224,7 @@ class Classes:
                 p.syms[sym] = f
                 for o, x in fs:
                     p.syms[f"_ZThn{o}_{sym[2:]}"] = x
-        if dtor and a in self.whole and p.slot is not None and (b := self.implicit(g)):
+        if dtor and p.chain is None and a in self.whole and p.slot is not None and (b := self.implicit(g)):
             p.base = b
             c = env.class_name(g)
             c = f"{len(c)}{c}"
@@ -232,6 +235,17 @@ class Classes:
                     p.syms[f"_ZThn{o}_N{c}D1Ev"], p.syms[f"_ZThn{o}_N{c}D0Ev"] = slots[j:j + 2]
         self.memo[key] = p
         return p
+
+    def with_bodies(self, p, a, dtor):
+        """Adds the destructors that are written in the class of a function that is its key function."""
+        if not dtor or a not in self.whole or p.slot is None or (found := bodies.chain(self, p.group)) is None:
+            return
+        p.chain = found
+        p.syms.update(bodies.syms_of(self, p.group, found))
+        sym = next(iter(p.syms))
+        for (o, j), t in self.twins(p.group).items():
+            if t == p.slot:
+                p.syms[f"_ZThn{o}_{sym[2:]}"] = next(s for x, s in self.tables[p.group] if x == o)[j]
 
     def adopt(self, a):
         """Take the anchor a of a class as `whole`: it may have been written another way (`moved`: what
@@ -271,6 +285,12 @@ class Classes:
         self.whole.add(a)
         self.memo.clear()
         p = self.plan(a)
+        if p.chain is not None:
+            for b in p.chain[4]:
+                if env.family(b) and (r := env.by_addr[env.structors[b][0]]).name[:3] not in ("", "_ZN"):
+                    p.syms[f"_ZN{len(env.class_name(b))}{env.class_name(b)}D2Ev"] = r.sword     # a free function so far
+            if p.chain[1] not in env.destroys:
+                return False
         for s, f in p.syms.items():
             r = env.by_addr[f]
             if r.status != "U" and f + env.base in self.fixed:
@@ -313,4 +333,12 @@ class Classes:
             own.sort(key=lambda f: (env.by_addr[f].status != "O", env.sizes[f]))
             if own:
                 out[g] = own
+        for g, ts in self.tables.items():       # those with their destructors in the class
+            if ts[0][0] or (found := bodies.chain(self, g)) is None or \
+                    not any(env.by_addr[f].status == "U" for f in bodies.syms_of(self, g, found).values()):
+                continue
+            own = [f for f in ts[0][1] if isinstance(f, int) and self.owner(f) == g and f not in found[1:3] and f in env.by_addr
+                   and not re.search(r"D[012]Ev$", env.by_addr[f].name)]
+            own.sort(key=lambda f: (not self.is_getter(f), env.by_addr[f].status != "O", env.sizes[f]))
+            out[g] = [*(f for f in out.get(g, ())[:1] if f == found[1]), *own[:3]]
         return out

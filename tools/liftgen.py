@@ -511,6 +511,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     """Every variant of one function: (addr, (matches, similarity, why, text, options)).
     A batch per compiler run, then what a small change of the best one brings (search.py),
     up to `budget` spellings."""
+    given = {"bodies": how} if (how := in_class(addr, area)) else {}
     why, seen, scored, broken, parted = "", set(), [], [], False
     ENV.wider.clear()
     ENV.typed.clear()           # what the last function was called with is no evidence for this one
@@ -521,6 +522,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     def lifted(opts):
         """(text, emitter) of one variant."""
         nonlocal why, parted
+        opts = {**given, **opts}
         try:
             decls, func = lift(addr, opts)
             parted |= LAST[0].shape.parted
@@ -544,7 +546,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             ok, sim, errors, _ = compare(obj, addr, opts)
             r = (ok, 1.0 if ok else min(sim, 0.999), "; ".join(errors[:3]), text, opts)
             if not ok and sim == 0.99:          # the function itself does: without its class's other ones
-                for o in ({"types": False}, {"dtor": False}, {"types": False, "dtor": False}):
+                for o in ({"types": False}, *([] if given else [{"dtor": False}, {"types": False, "dtor": False}])):
                     o = {**opts, **o}
                     if promised(addr, o) == promised(addr, opts) or not (x := lifted(o)):
                         continue
@@ -567,7 +569,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 return None
             every = LAST[0].maybe_holes
             first = {(), LAST[0].took_holes, tuple(every)}
-            if 0x48 in ENV.pairs.get(ENV.destroys.get(addr - BASE), ()):
+            if 0x48 in ENV.pairs.get(ENV.destroys.get(addr - BASE), ()) or given:
                 first |= {tuple(sorted({*ROOT_FIELDS, *k})) for k in first}
             best = max(((k, *score(k)) for k in sorted(first)), key=lambda x: x[2])
             for _ in range(6):
@@ -579,6 +581,14 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                     break
                 best = top
             return best[1]
+
+        def nested(opts):
+            """The members to put in a struct of their own (`nest`), or `holes`, for the same thunks."""
+            for o in getattr(LAST[0], "maybe_nests", ())[:12] if lifted(opts) else ():
+                for x in ({**opts, "nest": o}, {**{k: v for k, v in opts.items() if k != "mut"}, "nest": o}):
+                    if (r := lifted(x)) and (obj := compile_text(r[0], area, tmp)[0]) and compare(obj, addr, r[2])[0]:
+                        return True, 1.0, "", r[0], r[2]
+            return holes(opts)
 
         def run(group):
             """Scores a group of options; the result, once one is complete."""
@@ -616,6 +626,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         group = variants or VARIANTS
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
+        if given:
+            group = [o for o in group if "plain" not in o]
         for k in range(3):
             if k == 2 and (variants or not parted) or k and QUICK[0]:
                 break
