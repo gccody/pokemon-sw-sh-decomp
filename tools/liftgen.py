@@ -39,9 +39,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift.emit import Emitter  # noqa: E402
-from lift import inserts, search  # noqa: E402, I001
+from lift import inserts, search  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
-from lift.ir import Builder, LiftError, Twice  # noqa: E402
+from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 
 ENV: Env | None = None
 SYMS = None
@@ -113,6 +113,9 @@ VARIANTS = [
     {"args": "late"},
     {"joined": False},
     {"heads": True},
+    {"pass": True},
+    {"invoke": False},
+    {"invoke": False, "addresses": False},
     {"aborts": False},
     {"aborts": "late"},
     {"addresses": False},
@@ -299,6 +302,8 @@ def lift(addr: int, opts=None):
         except LiftError as x:
             if isinstance(x, Twice) and x.at not in opts.get("place", ()):
                 opts["place"] = (*opts.get("place", ()), x.at)
+            elif isinstance(x, Fewer) and (fewer := dict(opts.get("fewer", ())) | x.calls) != dict(opts.get("fewer", ())):
+                opts["fewer"] = tuple(sorted(fewer.items()))
             elif str(x).startswith("goto") and "unthread" not in opts:
                 opts["unthread"] = True
             elif str(x).startswith("goto") and "dup" not in opts:

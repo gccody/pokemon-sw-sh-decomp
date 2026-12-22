@@ -88,7 +88,7 @@ class Results:
         if not calls or any(v.op != "const" and (v.op != "callres" or v.a[0].n not in mine) for v in vals):
             return None
         first = calls[0]
-        ret = self.env.returned(first.imm - BASE) if not first.snap else None
+        ret = self.env.returned(first.imm) if not first.snap else None
         if ret is None and not first.snap and narrow(self.env, first.imm):
             ret = "u32"
         if ret in NARROWER:

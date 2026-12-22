@@ -32,6 +32,15 @@ class Twice(LiftError):
         self.at = x.imm[0]
 
 
+class Fewer(LiftError):
+    """Calls through one vtable slot with other numbers of arguments: `calls` (their addresses) pass the fewest
+    of the integer ones and of the floating-point ones that any does; what's left in the other registers isn't theirs."""
+
+    def __init__(self, calls, ints, floats):
+        super().__init__("slot of two signatures")
+        self.calls = {pc: (ints, floats) for pc in calls}
+
+
 COND_INV = {"eq": "ne", "ne": "eq", "hi": "ls", "ls": "hi", "hs": "lo", "lo": "hs", "gt": "le", "le": "gt",
             "ge": "lt", "lt": "ge", "mi": "pl", "pl": "mi", "vs": "vc", "vc": "vs"}
 CALLEE_SAVED = {f"x{i}" for i in range(19, 31)} | {f"d{i}" for i in range(8, 16)}
@@ -103,6 +112,7 @@ class Func:
         self.untailed = set()   # the addresses of calls that only the epilogue follows
         self.within = {}        # addr -> (the global whose address it was made from, how far)
         self.flagged = False    # some exchange's success is kept as a flag, a function's result
+        self.formed = {}        # (base, offset) of those -> the block that computes the address
         self.inside = []        # (base, offset, offset from there) of accesses through another register
         self.through = {}       # an instruction that does so -> (offset, offset from there), for a member's address
 
@@ -113,6 +123,8 @@ class Func:
             work += b.ops
             if b.term[0] in ("cond", "switch"):
                 work.append(b.term[1])
+            if b.term[0] == "ret":
+                work += self.computed(b)
         while work:
             v = work.pop()
             while v.op == "copy":
@@ -123,6 +135,20 @@ class Func:
             v.a = [self.real(x) for x in v.a]
             yield v
             work += v.a
+
+    def computed(self, b):
+        """What was computed for the `ret` of b, and not just left in x0 or d0 by a call."""
+        out, seen, work = [], set(), [getattr(b, r) for r in ("ret_x0", "ret_d0") if hasattr(b, r)]
+        while work:
+            v = self.real(work.pop())
+            if v.n in seen:
+                continue
+            seen.add(v.n)
+            if v.op == "phi":
+                work += v.a
+            elif v.op not in ("callres", "arg", "undef", "init", "const", "load"):
+                out.append(v)
+        return out
 
     def clone(self) -> Func:
         """A copy that later passes can change: the graph of one function serves many options."""
@@ -1118,6 +1144,8 @@ class Builder:
                 self.f.inside.append((base.a[0], k, off))
                 if off > 0 and k > 0 and base.imm != "step":
                     self.f.through[self.pc] = (k, off)
+                if base.imm != "step":
+                    self.f.formed[base.a[0], k] = base.blk
             off += k
             base = base.a[0]
         return base, off, idx
@@ -1292,6 +1320,9 @@ class Builder:
         if sig is not None:
             args = []
             for r in sig:
+                if r[0] == "t":         # an empty class: nothing passes it
+                    args.append(self.const(0, 8))
+                    continue
                 v = self.stack_arg(r) if r[0] == "p" else self.get(r)
                 args.append(v)
                 if v.op == "const" and not v.imm and r[0] in "wx":
@@ -1382,6 +1413,7 @@ class Builder:
             regs[f"d{i}"] = Val("undef", w=8, imm=f"d{i}", blk=self.cur)
         for i in range(1, 4):
             regs[f"d{i}"].snap = c      # of a result in several registers (shape.py, Shaper.parts)
+        regs["x1"].snap = c             # (pairs.py)
         regs["x0"] = self.new("callres", [c], 8, "x0")
         regs["d0"] = self.new("callres", [c], 8, "d0", fp=True)
         regs["nzcv"] = Val("undef")

@@ -348,6 +348,11 @@ def test_makes():
     # two words copied, the task's vtable loaded first
     assert F.MAKE_SEEDS[0x10B3120].task_first and not F.MAKE_SEEDS[0x1054D30].task_first
     assert F.MAKE_SEEDS[0x10B3120].arg == "Unk_1085320_Words2"
+    # a task with a second base, after its own vtable's other functions
+    k5 = F.Make(0x1085C80, other, F.MAKE_SEEDS[0x1085C80], 0x2411038, 0x240D640)
+    classes = F.make_classes([k5])
+    assert classes[1].startswith("class Unk_2411038_Side {\npublic:\n    virtual void vf0();\n    u16 field_8 = 0;\n")
+    assert ",\n      public Unk_2411038_Side {" in classes[2] and "vf13();" in classes[2] and "vf14" not in classes[2]
     # the manager's name carries the tasks' base
     assert F.MAKE_NAMES[F.MAKE_RUN].endswith("unique_ptrI15Unk_6a1f80_Task19Unk_23f4660_DeleterEE")
 

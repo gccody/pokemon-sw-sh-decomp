@@ -18,7 +18,7 @@ from nx import argregs as A  # noqa: E402
 from nx.module import DynInfo  # noqa: E402
 from nx.nso import Nso  # noqa: E402
 
-from . import layouts, names, sigs  # noqa: E402
+from . import layouts, names, pairs, sigs  # noqa: E402
 from .classes import Classes  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
@@ -134,7 +134,7 @@ class Sig:
             elif r[0] == "d":
                 out.append(FP[p] + r[1:])
             else:
-                out.append(("w" if p in GP else "x") + r[1:])
+                out.append(("t" if p == sigs.EMPTY else "w" if p in GP else "x") + r[1:])
         return out
 
 
@@ -332,7 +332,9 @@ class Env:
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
         self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
+        self._second = {}
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
+        self.static_imports = set()     # the SDK's member functions that take no object
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
         self.stacked()
@@ -343,6 +345,7 @@ class Env:
         for a in self.walkers():
             if not self.by_addr[a].name:
                 self.inferred[a][0] = NODE
+        self.unpassed()
         self.structors()
         self.destructors()
         self.classes = Classes(self)
@@ -690,6 +693,36 @@ class Env:
         """The parameter types of the function at a as its calls show them (sigs.py)."""
         return sigs.extended(sigs.widths(types, first, self.calls[a]), first, self.calls[a])
 
+    def unpassed(self):
+        """Takes out of the inferred signatures what the code doesn't read and a caller doesn't pass."""
+        self.static_imports = {a for a, m in self.dyn.plt.items() if self.static_import(m, self.calls.get(a, ()))}
+        p = CACHE / "lift-reads.pickle"
+        reads = pickle.loads(p.read_bytes()) if p.exists() else {}
+        some = [a for a, ts in self.inferred.items() if sigs.lacking(ts, self.calls.get(a, ()))]
+        if any(a not in reads for a in some):
+            res = self.resolver()
+            for a in some:
+                if a not in reads:
+                    own = res.params(a + BASE)
+                    reads[a] = None if own.variadic else frozenset(own.uses)
+            CACHE.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(pickle.dumps(reads))
+        for a in some:
+            if reads[a] is not None:
+                self.inferred[a] = sigs.passed(self.inferred[a], self.calls[a], reads[a])
+
+    def static_import(self, mangled, calls) -> bool:
+        """Whether an SDK's member function is static: no call passes as many arguments as it would take with `this`."""
+        if not mangled.startswith("_ZN") or mangled.startswith("_ZNK"):
+            return False
+        try:
+            s = self.parse(mangled)
+        except LiftError:
+            return False
+        n = sum(t not in FP for t in s.flat())
+        return bool(s.cls and not s.static and not s.kind and not s.variadic and 0 < n < 8 and any(c[2] <= n for c in calls)
+                    and not any(n in c[1] for c in calls))
+
     def matched_callers(self, a):
         """The arguments of the calls of a in functions that match."""
         return [c for c in self.calls.get(a, ()) if self.by_addr[c[0]].status == "O"]
@@ -723,6 +756,20 @@ class Env:
         name = self.by_addr[a].name
         return name[:len(name) - len(old)] + new if old and new and name.endswith(old) else None
 
+    def resolver(self):
+        """What functions read of their argument registers, with what the names of those they call say."""
+        L.IMPORTS.update({pc + BASE: name for pc, name in self.dyn.plt.items()})
+        known = L._import_params()
+        for f in self.rows:
+            if f.name and f.sword is not None:
+                try:
+                    s = self.parse(f.name)
+                except LiftError:
+                    continue
+                known[f.sword + BASE] = A.Params.from_types(
+                    ([] if not s.cls else ["void*"]) + ["void*" if x[-1] in "*&" else x for x in s.flat()])
+        return A.Resolver(self.img, self.functions, BASE, known=known)
+
     def signatures(self):
         """address (relative) -> parameter types, for every unnamed function: what its
         code reads and its callers write (tools/nx/argregs.py), then the
@@ -734,17 +781,7 @@ class Env:
         missing = unnamed - have.keys()
         if not missing:
             return self.vector_params(have, unnamed)
-        L.IMPORTS.update({pc + BASE: name for pc, name in self.dyn.plt.items()})
-        known = L._import_params()
-        for f in self.rows:
-            if f.name and f.sword is not None:
-                try:
-                    s = self.parse(f.name)
-                except LiftError:
-                    continue
-                known[f.sword + BASE] = A.Params.from_types(
-                    ([] if not s.cls else ["void*"]) + ["void*" if x[-1] in "*&" else x for x in s.flat()])
-        res = A.Resolver(self.img, self.functions, BASE, known=known)
+        res = self.resolver()
         targets = {a + BASE for a in missing}
         callers_of = {}
         for t, cs in A.callers(self.img, self.functions, targets, self.text_end, BASE).items():
@@ -1016,7 +1053,8 @@ class Env:
             return Sig(name, ["void*"], types=[cls] if cls != "void" else [], targs=targs, ret=f"Unk_239a418_Ref<{to}>", decl="")
         r = t - BASE
         if r in self.dyn.plt:
-            return self.parse(self.dyn.plt[r])
+            s = self.parse(self.dyn.plt[r])
+            return replace(s, static=True) if r in self.static_imports else s
         if r not in self.by_addr:
             raise LiftError("call into nowhere")
         return self.own(t)
@@ -1072,6 +1110,15 @@ class Env:
             else:
                 raise LiftError("format %" + conv)
         return out
+
+    def second(self, t: int) -> bool:
+        """Whether t's result is a struct in x0 and x1 (pairs.py)."""
+        r = t - BASE
+        if r not in self._second:
+            self._second[r] = False         # while it's looked at: a recursive call says nothing
+            if self.sizes.get(r, 0) in range(8, 0x8000):
+                self._second[r] = pairs.second(A.decode(self.img, r, self.sizes[r], BASE), self.second)
+        return self._second[r]
 
     def noreturn(self, t: int) -> bool:
         return t - BASE in self.noreturns or self.dyn.plt.get(t - BASE) in ("abort", "__cxa_pure_virtual", "exit")

@@ -37,13 +37,17 @@ class Env:
     dyn = Dyn()
     HELPERS = 1 << 60
 
-    def __init__(self, own, callees=None, got=None):
+    def __init__(self, own, callees=None, got=None, plt=None, second=True):
         self.sig, self.callees, self.slots = own, callees or {}, got or {}
         self.groups = {VTABLE: [(0, 4)]}
         self.dtors = {}
         self.ctors = {}
         self.guards = {}
         self.img, self.sizes = b"", {}
+        self.data_names = {}
+        self.dyn = types.SimpleNamespace(plt=plt or self.dyn.plt)
+        self._second = second
+        self.img = b""
         self.text_end = VTABLE
         self.by_addr = dict.fromkeys(a - BASE for a in self.callees)
 
@@ -74,8 +78,11 @@ class Env:
     def returns_nothing(self, addr):
         return False
 
-    def returned(self, r):
-        return self.callees[r + BASE].ret
+    def returned(self, t):
+        return self.callees[t].ret
+
+    def second(self, t):
+        return self._second
 
     def is_rodata(self, a):
         return False
@@ -453,7 +460,7 @@ def test_words_cleared_through_an_address_from_before():
     _, func = lift(words, ["void*"], {"heads": True, "zeroes": False})
     p = re.search(r"memset\((\w+), 0, 0x20\);", func).group(1)
     assert func.index(f" {p} = ") < func.index("if (")
-    assert "memset" not in lift(words, ["void*"], {"zeroes": False})[1]
+    assert "memset(self->field_40, 0, 0x20);" in lift(words, ["void*"])[1]      # where the address is computed
 
 
 def test_member_copied_next_to_a_struct():
@@ -502,8 +509,7 @@ def test_null_path_that_reads_near_zero():
              0x52800C08, 0xB9400114, 0x17FFFFFA]
     _, func = lift(words, ["void*"])
     assert func.count("->field_60") == 1 and func.count("!= nullptr") == 2
-    with pytest.raises(LiftError, match="absolute address"):
-        lift(words, ["void*"], {"rejoin": False})
+    assert "static_cast<Unk_1000_Self_90*>(nullptr)->field_60" in lift(words, ["void*"], {"rejoin": False})[1]
 
 
 def test_reference_or_none_that_is_read(monkeypatch):
@@ -1906,8 +1912,7 @@ def test_constructor_copied_for_a_null_allocation(helpers):
     _, func = lift(words, [], callees=sigs)
     assert re.search(r"if \(r0 == (nullptr|0)\) \{\n        Unk_2010\(\);\n    \}", func)
     assert func.count("field_10 = 0;") == 1 and func.count("field_8 = 1;") == 1
-    with pytest.raises(LiftError, match="absolute address"):
-        lift(words, [], {"rejoin": False}, callees=sigs)
+    assert "(nullptr)->field_10 = 0;" in lift(words, [], {"rejoin": False}, callees=sigs)[1]
 
 
 def test_null_path_through_a_reference_read_and_dropped():
@@ -2662,3 +2667,208 @@ def test_what_follows_an_if_in_each_arm():
     assert func.count("field_8c = ") == 2 and func.count("field_90 = ") == 2
     _, func = lift(words, ["void*", "void*"], {"ret": "void", "mut": (("each", 0),)})
     assert func.count("field_8c = ") == 2
+
+
+
+
+def test_member_of_a_null_pointer():
+    # p = a0->field_8; if (p == nullptr) { f(a0, 1); static_cast<T*>(nullptr)->field_60 = 1; } else p->field_64 = 2;
+    words = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xF9400413, 0xB50000F3, 0x320003E1, bl(6, CALLEE), 0x52800C08, 0x320003E9, 0xB9000109,
+             b(3), 0x52800048, 0xB9006668, 0xA9417BFD, 0xF84207F3, RET]
+    _, func = lift(words, ["void*"], {"rejoin": False}, callees={CALLEE: Sig("Unk_2000", ["void*", "u32"])})
+    assert re.search(r"static_cast<(\w+)\*>\(nullptr\)->field_60 = 1;", func) and "->field_64 = 2;" in func
+
+
+def test_struct_result_in_two_registers():
+    # P p = f(a0); a0[0] = p.field_0; a0[1] = p.field_8;
+    words = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, bl(4, CALLEE), 0xA9000660, 0xA9417BFD, 0xF84207F3, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"])}
+    _, func = lift(words, ["void*"], callees=callees)
+    assert "r0.field_0" in func and "r0.field_8" in func
+    with pytest.raises(LiftError, match="undef"):       # a callee that writes no x1
+        lift(words, ["void*"], callees=callees, second=False)
+
+
+def test_second_register_of_a_result():
+    from lift.pairs import second
+    mov, ret = ("mov", ["x1", "#1"]), ("ret", [])
+    assert second([(0, *mov), (4, *ret)], None)
+    assert not second([(0, *mov), (4, "str", ["x1", "[x0]"]), (8, *ret)], None)     # an argument, read
+    assert second([(0, "b", ["#0x40"])], lambda t: t == 0x40)
+
+
+def test_checked_cast_whose_result_is_used_at_once():
+    # p = a0->field_8; Unk_As<T, Unk_2000>(p ? p->field_60 : nullptr)->field_90 = a1;
+    words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xF9400408, cbz_x(8, 16), ldr_x(20, 8, 0x60), 0xF9400288, 0xF9400108,
+             0xAA1403E0, 0xAA0103F3, 0xD63F0100, 0xAA0003F5, bl(13, CALLEE), 0xEB0002BF, 0x54000080, 0xF94002B5, 0xEB0002BF, 0x54FFFFC1,
+             str_x(19, 20, 0x40), b(3), 0x52801208, 0xF9000101, 0xA9427BFD, 0xA9414FF4, 0xF84307F5, RET]
+    text, func = lift(words, ["void*", "u64"], callees={CALLEE: Sig("Unk_2000", [])})
+    assert text.count("inline T* Unk_As(") == 1
+    assert re.search(r"Unk_As<\w+, Unk_2000>\(", func) and "->field_90 = a1;" in func and "for (" not in func
+
+
+GUARD, ID, COUNTER = BASE + 0x9000, BASE + 0x9008, BASE + 0x9010
+
+
+def test_static_that_counts():
+    # inline u16& Id() { static u16 id = counter++; return id; } u16 f() { return Id(); }
+    words = [0xA9BF7BFD, 0x910003FD, 0x90000008, 0xF9400108, 0x08DFFD08, 0x360000C8, 0x90000008, 0xF9400508, 0x79400100, 0xA8C17BFD,
+             RET, 0x90000000, 0xF9400000, bl(13, CALLEE), 0x34FFFF00, 0x90000008, 0xF9400908, 0x79400109, 0x1100052A, 0x7900010A,
+             0x90000008, 0xF9400508, 0x79000109, 0x90000000, 0xF9400000, bl(25, CALLEE + 0x10), b(-20)]
+    plt = {CALLEE - BASE: "__cxa_guard_acquire", CALLEE + 0x10 - BASE: "__cxa_guard_release"}
+    got = {ADDR + 8 * i: a for i, a in enumerate((GUARD, ID, COUNTER))}
+    callees = {CALLEE: Sig("__cxa_guard_acquire", ["void*"]), CALLEE + 0x10: Sig("__cxa_guard_release", ["void*"])}
+    text, func = lift(words, [], callees=callees, got=got, plt=plt)
+    assert "extern u16 Unk_9010;\ninline u16& Unk_9008() {\n    static u16 value = Unk_9010++;" in text
+    assert "Unk_9008()" in func and "__cxa" not in func
+    words[18] = 0x1100092A      # counter += 2
+    with pytest.raises(LiftError, match="static local"):
+        lift(words, [], callees=callees, got=got, plt=plt)
+
+
+def test_callable_that_gets_copies_of_its_arguments():
+    # template <typename... Args> void operator()(Args... args) { field_0(field_20, &args...); }
+    words = [0xD100C3FF, 0xF9000BF3, 0xA9027BFD, 0x910083FD, 0xF81F83A1, 0x79001BE2, 0xF9400808, 0xAA0003F3, 0x9100C000, 0xD10023A1,
+             0x910033E2, 0xD63F0100, 0x320003E8, 0xF9000268, 0xF9400BF3, 0xA9427BFD, 0x9100C3FF, RET]
+    text, func = lift(words, ["void*", "void*", "u16"])
+    assert re.search(r"Unk_Invoke<void>\(.*field_10.*, a1, a2\);", func) and " l0" not in func
+    assert "inline R Unk_Invoke(void* callable, Args... args)" in text
+    assert "Unk_Invoke" not in lift(words, ["void*", "void*", "u16"], {"invoke": False})[1]
+
+
+def test_arguments_that_nobody_passes():
+    calls = [(0, {0, 1, 3}, 4), (0, {0, 1, 2, 3}, 4)]
+    assert sigs.lacking(["void*"] * 4, calls) == {2}
+    assert sigs.passed(["void*", "u32", "u32", "u32"], calls, {0, 1, 3}) == ["void*", "u32", sigs.EMPTY, "u32"]
+    assert sigs.passed(["void*", "u32", "u32"], calls, {0, 1}) == ["void*", "u32"]
+    assert sigs.passed(["void*", "u32", "u32"], calls, {0, 1, 2}) == ["void*", "u32", "u32"]       # read: a caller forgot it
+    assert Sig("f", ["void*", sigs.EMPTY, "u32"]).reads() == ["x0", "t1", "w2"]
+
+
+def test_what_a_function_without_a_result_leaves_in_x0():
+    # if (a0) Unk_2000(a0); with 5 left in x0 on the other path
+    words = [0xA9BF7BFD, 0x910003FD, cbz_x(0, 4), bl(3, CALLEE), 0xA8C17BFD, RET, 0x528000A0, 0xA8C17BFD, RET]
+    for ret, want in (("void", "void Unk_1000"), ("u64", "u64 Unk_1000")):
+        _, func = lift(words, ["void*"], {"idle": False}, callees={CALLEE: Sig("Unk_2000", ["void*"], ret=ret)})
+        assert want in func
+
+
+# Callable l(&Run, &Drop, a1); Unk_VisitAll<2>(a0, &Collect, &l); if (l.drop) l.drop(l.held); compiled
+VISITED = [0xD10203FF, 0xF9002BF5, 0xA9064FF4, 0xA9077BFD, 0x9101C3FD, 0xF81E83BF, 0xF90017E1, 0x90000008, 0xF9400108, 0xF90007E8,
+           0x90000008, 0xF9400508, 0xA9017FE8, 0xD100C3A8, 0xF9001BE8, 0xD10063A8, 0x9100C3E1, 0xF90013FF, 0xF9001FE8, 0xA93D7FBF,
+           bl(20, CALLEE), 0xF85E83A8, 0xF100091F, 0x540004C8, 0x910023E9, 0x91008133, 0xB4000308, 0xF85D03A8, 0x9100C3E1, 0xAA1303E0,
+           0xF9001BE8, bl(31, CALLEE + 0x10), 0xF85E83A8, 0xF100091F, 0x540001A3, 0x320003F4, 0xD100C3B5, 0xF94007E8, 0xF8747AA9,
+           0x9100C3E1, 0xAA1303E0, 0xF9001BE9, 0xD63F0100, 0xF85E83A8, 0x91000694, 0xEB08029F, 0x54FFFEE3, 0xF9400BE8, 0xB5000088,
+           0x14000007, 0x90000008, 0xF9400508, 0xAA1303E0, 0xA901FFFF, 0xA900FFFF, 0xD63F0100, 0xA9477BFD, 0xF9402BF5, 0xA9464FF4,
+           0x910203FF, RET, 0x90000000, 0x91000000, 0xAA0003E1, 0xAA0003E2, 0x2A1F03E3, bl(66, CALLEE + 0x30)]
+
+
+def test_callable_called_for_each_of_the_items(monkeypatch):
+    abort = CALLEE + 0x30
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == abort)
+    monkeypatch.setattr(Env, "data", lambda self, a: ("func", f"Unk_{a - BASE:x}") if a in self.callees else ("sym", f"Unk_{a - BASE:x}"))
+    callees = {CALLEE: Sig("Unk_2000", ["void*", "void*"], ret="void"), CALLEE + 0x10: Sig("Unk_2010", ["void*", "void*"]),
+               CALLEE + 0x20: Sig("Unk_2020", ["void*"]), abort: Sig("Unk_2030", ["void*", "void*", "void*", "u32"])}
+    kw = {"callees": callees, "got": {ADDR: CALLEE + 0x10, ADDR + 8: CALLEE + 0x20}}
+    text, func = lift(VISITED, ["void*", "u64"], **kw)
+    assert re.search(r"Unk_VisitAll<0x2>\(a0, &Unk_2000, &l\d\);", func) and "while" not in func and "Unk_2030" not in func
+    assert text.index("inline R Unk_Invoke(") < text.index("inline void Unk_VisitAll(")
+    # without the calls through the template: the loop with its first turn in it
+    _, func = lift(VISITED, ["void*", "u64"], {"invoke": False}, **kw)
+    assert "Unk_2010(" not in func and func.count("reinterpret_cast<void (*)(void*, void*)>") == 1
+    assert "Unk_2010(" in lift(VISITED, ["void*", "u64"], {"invoke": False, "peeled": False}, **kw)[1]
+
+
+def test_variable_that_holds_a_vector_on_one_path():
+    # float32x4_t v = a1 ? *a0 : 0; f = a0->field_10; f(a0, v) through a pointer: v isn't an f64
+    words = [0x34000061, 0x3DC00000, b(2), 0x1E2703E0, ldr_x(8, 0, 0x10), 0xD61F0100]
+    _, func = lift(words, ["void*", "u32"])
+    assert "f64 " not in func and "(*)(void*, float32x4_t)>" in func
+
+
+def test_stored_function_whose_slot_held_a_string():
+    # p = a0->field_8 is called: no `const char*`, whatever else a union-find node of it was
+    from lift.emit import T, Emitter
+    t = T()
+    t.ptr = t.text = True
+    e = types.SimpleNamespace(find=lambda t: t)
+    assert Emitter.tname(e, t) == "const char*"
+    t.code = True
+    assert Emitter.tname(e, t) == "void*"
+
+
+FRAME_30 = [0xD100C3FF, 0xA9027BFD, 0x910083FD]
+UNFRAME = [0xA9427BFD, 0x9100C3FF, RET]
+
+
+def test_class_copied_word_by_word_for_a_by_value_argument(monkeypatch):
+    # void take(Unk_40, u32); take(*p, 3);
+    from lift import env as E
+    from lift.layouts import Layout
+    monkeypatch.setitem(E.CLASSES, "Unk_40", Layout(0x18, memory=True))
+    words = [*FRAME_30, 0xA9402408, 0xF940080A, 0x910023E0, 0x320007E1, 0xF90007E8, 0xA9012BE9, bl(9, CALLEE), *UNFRAME]
+    kw = {"callees": {CALLEE: Sig("Unk_2000", ["Unk_40", "u32"], types=["Unk_40"])}}
+    text, func = lift(words, ["void*"], **kw)
+    assert re.search(r" Unk_2000\(\*.*, 3\);", func) and "Unk_Pass" not in text
+    # called in an inline function that gets the object by value too
+    text, func = lift(words, ["void*"], {"pass": True}, **kw)
+    assert re.search(r"Unk_Pass\(Unk_2000, \*.*, 3\);", func) and "inline R Unk_Pass(R (*function)(Params...), Args... args)" in text
+
+
+def test_empty_class_passed_through_a_pointer(monkeypatch):
+    # its destructor isn't trivial, so take(Unk_40(), 3) passes the address of an object that nothing is stored to
+    from lift import env as E
+    from lift.layouts import Layout
+    monkeypatch.setitem(E.CLASSES, "Unk_40", Layout(0, memory=True))
+    words = [*FRAME_30, 0x910023E0, 0x320007E1, bl(5, CALLEE), *UNFRAME]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["Unk_40", "u32"], types=["Unk_40"])})
+    assert "Unk_2000(Unk_40(), 3);" in func
+
+
+def test_result_of_a_named_class_in_registers(monkeypatch):
+    # if (!f(a0).field_0) g(); return 1;  the flag is a u8 of a result in x0 and x1, whose second half nobody reads
+    from lift import env as E
+    from lift.layouts import Layout
+    monkeypatch.setitem(E.CLASSES, "Unk_40", Layout(0x10, words=("u64", "u64")))
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), 0x72001C1F, 0x54000080, 0x320003E0, 0xA8C17BFD, RET,
+             bl(8, CALLEE + 0x10), 0x320003E0, 0xA8C17BFD, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"], ret="Unk_40", types=["Unk_40"]), CALLEE + 0x10: Sig("Unk_2010", [])}
+    text, func = lift(words, ["void*"], callees=callees, second=False)
+    assert "struct Unk_40 {\n    u8 field_0;\n" in text and "Unk_2000(a0).field_0" in func
+    assert ".field_0 == 0" not in func      # clang would mask x0, not w0
+
+
+def test_pointer_to_a_member_function_for_a_bool(monkeypatch):
+    # if (Unk_ToBool(f(a0) >= 0)) g();  clang keeps the csel of the function's address
+    at = CALLEE + 0x20
+    monkeypatch.setattr(Env, "data", lambda self, a: ("func", f"Unk_{a - BASE:x}") if a in self.callees else ("sym", f"Unk_{a - BASE:x}"))
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), 0x90000008, 0xF9400108, 0x7100001F, 0x9A9FA108, 0xB4000068, 0xA8C17BFD,
+             b((CALLEE + 0x10 - ADDR) // 4 - 9), 0xA8C17BFD, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"], ret="s32"), CALLEE + 0x10: Sig("Unk_2010", []), at: Sig("Unk_2020", [])}
+    text, func = lift(words, ["void*"], callees=callees, got={ADDR: at})
+    assert re.search(r"Unk_ToBool\(.*Unk_2000\(a0\).* >= 0\)", func)
+    assert "return ok ? &Unk_SafeBool::Unk_2020 : nullptr;" in text
+
+
+def test_empty_callable_passed_by_value(monkeypatch):
+    # void f(Unk_eaa580_Func); f(Unk_eaa580_Func()); g();  the destructor calls what the header's second word holds
+    from lift import env as E
+    from lift.layouts import Layout
+    monkeypatch.setitem(E.CLASSES, "Unk_eaa580_Func", Layout(0, memory=True))
+    words = [0xD102C3FF, 0xF90043F3, 0xA90A7BFD, 0x910283FD, 0x910003E0, 0xA9017FFF, 0xA9007FFF, 0x910003F3, bl(8, CALLEE),
+             0xF94007E8, cbz_x(8, 5), 0x91008260, 0xA9017FFF, 0xA9007FFF, 0xD63F0100, bl(15, CALLEE + 0x10),
+             0xA94A7BFD, 0xF94043F3, 0x9102C3FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["Unk_eaa580_Func"], types=["Unk_eaa580_Func"]), CALLEE + 0x10: Sig("Unk_2010", [])}
+    text, func = lift(words, [], callees=callees)
+    assert "    Unk_2000(Unk_eaa580_Func());\n    Unk_2010();\n" in func and "if" not in func
+    assert "destroy(storage);" in text
+    words[13] = 0xA9007C1F      # another word than the header's cleared: not the destructor
+    with pytest.raises(LiftError, match="by-value argument"):
+        lift(words, [], callees=callees)
+
+
+def test_low_byte_of_a_register_as_a_value():
+    # return (x >> 32 == 0) & (u8(x) != 0): the byte isn't the condition's value
+    words = [ldr_x(8, 0, 0), 0x72001D1F, 0xD360FD08, 0x1A9F07E9, 0xF100011F, 0x1A9F17E8, 0x0A090100, RET]
+    _, func = lift(words, ["void*"])
+    assert re.search(r"== 0 & (static_cast<bool>\(static_cast<u8>|.*!= 0)", func)

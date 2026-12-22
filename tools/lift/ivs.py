@@ -514,7 +514,7 @@ class Ivs:
         where clang steps a pointer and counts what's left. It counts a u32 with 64 bits only where
         that's the index of what the pointer walks, and steps the pointer last where a u64 is."""
         way = self.cycle(h)
-        if way is None or not self.o["counts"] and not self.o.get("olds") or way[1].term[0] != "cond":
+        if way is None or not self.o["counts"] or self.o.get("olds") or way[1].term[0] != "cond":
             return False
         c = way[1].term[1]
         if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in ("eq", "ne") or c.a[1].op != "const" or c.a[1].imm:
