@@ -59,7 +59,7 @@ struct Unk_24df170_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_24df170_Data_0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_24df170_Data_0, field_18, 0x18);
-void Unk_39b910(void*, u32, void*, void*, u32, bool, f32);
+void Unk_39b910(void*, u32, f32, void*, void*, u32, bool);
 Unk_3c7da0_Localc0_0* Unk_397bc0(void*, u64);
 void Unk_3047c0(s32, void*);
 extern Unk_24df170_Data Unk_24df170;
@@ -97,7 +97,7 @@ void Unk_3c7da0() {
             l0.field_18 = 0xff;
             l0.field_20 = 0xff;
             l0.field_0 = nullptr;
-            Unk_39b910(p2, v1, &l0, &l1, 1, false, v3);
+            Unk_39b910(p2, v1, v3, &l0, &l1, 1, false);
             u32 v6 = p1[-1].field_0;
             v4 = v6;
             v5 = -3.40282347e+38f;
@@ -120,7 +120,7 @@ void Unk_3c7da0() {
         l0.field_20 = 0xff;
         l0.field_28 = 0;
         l0.field_0 = p3;
-        Unk_39b910(p4, v4, &l0, &l1, 1, false, v8);
+        Unk_39b910(p4, v4, v8, &l0, &l1, 1, false);
         if (p3 != nullptr) {
             u32 v9 = p3->field_50 - 1;
             p3->field_50 = v9;
@@ -149,6 +149,6 @@ void Unk_3c7da0() {
     l0.field_18 = -1;
     l0.field_20 = -1;
     l0.field_0 = nullptr;
-    Unk_39b910(p5, v4, &l0, &l1, 1, false, v11);
+    Unk_39b910(p5, v4, v11, &l0, &l1, 1, false);
     Unk_24df170.field_8 = 0;
 }

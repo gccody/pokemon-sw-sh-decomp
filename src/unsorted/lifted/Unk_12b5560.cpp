@@ -252,7 +252,8 @@ struct Unk_12b7510_Self_6e0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_12b7510_Self_6e0, field_48, 0x48);
-Unk_12b5560_Self_6e0* Unk_12b7860(void*, void*, void*, void*);
+struct Unk_239a418_Allocator;
+Unk_12b5560_Self_6e0* Unk_12b7860(void*, Unk_239a418_Allocator*, u32&, Unk_239a418_Allocator*&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -300,7 +301,9 @@ void Unk_12b5560(void* a0) {
     }
     void* p0 = self->field_8;
     l1 = p0;
-    Unk_12b5560_Self_6e0* r0 = Unk_12b7860(&l2, p0, &l0, &l1);
+    Unk_12b5560_Self_6e0* r0 =
+        Unk_12b7860(&l2, static_cast<Unk_239a418_Allocator*>(p0), reinterpret_cast<u32&>(l0),
+                    reinterpret_cast<Unk_239a418_Allocator*&>(l1));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_12b5560_Self_6e0_48*>(&r0->field_48)->vf2();
     }

@@ -5,18 +5,6 @@
 // vtable is another TU's).
 #include <types.h>
 
-class Unk_237eb18 {
-public:
-    Unk_237eb18();
-    virtual ~Unk_237eb18();
-};
-
-class Unk_2380608 : public Unk_237eb18 {
-public:
-    Unk_2380608();
-    ~Unk_2380608() override;
-};
-
 class Unk_23836c0 {
 public:
     Unk_23836c0();
@@ -73,9 +61,6 @@ public:
     Unk_23818c8();
     virtual ~Unk_23818c8();
 };
-
-// 0x7100357ac0
-Unk_2380608::Unk_2380608() {}
 
 // 0x71003629e0
 Unk_2380c68::Unk_2380c68() : field_10(0) {}

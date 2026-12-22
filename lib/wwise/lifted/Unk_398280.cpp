@@ -166,7 +166,7 @@ Unk_24df3c0_Data_8* Unk_3045e0(s32, u64);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
 template <class T0> struct Unk_Registered { static Unk_24df3c0_Data s_list; };
-void Unk_39b910(void*, u32, void*, void*, u32, bool, f32);
+void Unk_39b910(void*, u32, f32, void*, void*, u32, bool);
 void Unk_386530(u64, void*, u64, bool);
 extern Unk_24bd028_Data_0* Unk_24bd028 __attribute__((visibility("hidden")));
 void Unk_3cad80_set(Unk_3cad80*);
@@ -227,7 +227,7 @@ void Unk_39b8c0(void* a0, u32 a1, u64 a2, u32 a3, void* a4, u32 a5, f32 a6) {
     l0.field_8 = a3;
     l0.field_20 = -1;
     l0.field_28 = 0;
-    Unk_39b910(a0, a1, &l0, a4, a5, 0, a6);
+    Unk_39b910(a0, a1, a6, &l0, a4, a5, 0);
 }
 
 // 0x710039ebc0
@@ -235,7 +235,7 @@ void Unk_39ebc0(void* a0, u32 a1, void* a2, f32 a3) {
     Unk_39ebc0_Local20 l0;
     l0.field_8 = false;
     l0.field_0 = 0x400000000;
-    Unk_39b910(a0, a1, a2, &l0, 1, 0, a3);
+    Unk_39b910(a0, a1, a3, a2, &l0, 1, 0);
 }
 
 // 0x71003a43c0
