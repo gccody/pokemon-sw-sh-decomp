@@ -574,8 +574,9 @@ def cmd_write(args) -> int:
                                 dropped.append(a)
                         again.append(n)
         todo = again
+    wanted = {t for f in kept for t in f.calls}         # what a kept file calls keeps its name
     for a in given:
-        if a in dropped or isinstance(lifted.get(a), str):
+        if a not in wanted and (a in dropped or isinstance(lifted.get(a), str)):
             ENV.by_addr[a - BASE].name = ""
     n = 0
     for name, r in names.items():
