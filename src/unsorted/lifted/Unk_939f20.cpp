@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_5e20.h"
+
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
 struct Unk_23c4ef0_Poke;
@@ -130,9 +132,6 @@ struct Unk_94b320_Local50_20 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_94b320_Local50_20, field_48, 0x48);
-struct Unk_94b320_S0 {
-    u64 _0[0x3];
-};
 struct Unk_95a430_Self {
     virtual void vf0();
     virtual void vf1();
@@ -396,7 +395,15 @@ struct Unk_95a430_S0 {
 PKMN_OFFSET_ASSERT(Unk_95a430_S0, field_48, 0x48);
 void* Unk_e7c160(void*);
 Unk_94b320_Local50 Unk_965df0(const char*);
-Unk_94b320_S0 Unk_965f20(void*, void*, void*);
+Unk_d0c0_String Unk_96fe70(void*, void*, void*);
+Unk_d0c0_String Unk_96ff20(void*, void*, void*);
+Unk_d0c0_String Unk_96ffd0(void*, void*);
+template <Unk_d0c0_String (*JoinMount)(void*, void*, void*),
+          Unk_d0c0_String (*JoinDrive)(void*, void*, void*),
+          Unk_d0c0_String (*Join)(void*, void*),
+          class Name,
+          size_t Size>
+Unk_5e20_Path Unk_ceb0(const Unk_5e20_Path&, const Name&, const char (&)[Size]);
 void Unk_958780(void*, u32, u32, u64);
 bool Unk_9582b0(void*);
 u8 Unk_981b70(Unk_23c4ef0_Poke*);
@@ -463,10 +470,11 @@ Unk_93dec0_Return Unk_93dec0(void* a0, u64 a1) {
 }
 
 // 0x710094b320
-Unk_94b320_S0 Unk_94b320(u64, void* a1) {
-    Unk_94b320_S0 result;
+Unk_5e20_Path Unk_94b320(u64, void* a1) {
     Unk_94b320_Local50 l0 = Unk_965df0("bin/archive/battle/effect/");
-    new (&result) Unk_94b320_S0(Unk_965f20(&l0, a1, const_cast<char*>(".gfpak")));
+    Unk_5e20_Path result = Unk_ceb0<Unk_96fe70, Unk_96ff20, Unk_96ffd0>(
+        reinterpret_cast<const Unk_5e20_Path&>(l0), *static_cast<const Unk_5cfaf0_Name*>(a1),
+        ".gfpak");
     if (l0.field_18 != 0) {
         Unk_94b320_Local50_0* p0 = l0.field_0;
         if (p0 != nullptr) {

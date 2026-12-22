@@ -904,8 +904,9 @@ void Unk_ea5de0_call(const Unk_ea5de0*, u64);
 void Unk_ea5e60(u64, u32);
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
-void Unk_11dff90(void*, void*);
-void Unk_11e02b0(void*, void*);
+template <class T>
+void Unk_b94360(void*, void*);
+struct Unk_2421b90;
 extern void* Unk_24ba608;
 
 // 0x71011d64c0
@@ -1175,8 +1176,8 @@ u64 Unk_11dbf40(void* a0) {
         if (r1 != nullptr) {
             r1->field_75 = false;
         }
-        Unk_11dff90(self->field_3f8, &l1);
-        Unk_11e02b0(self->field_3f8, &l2);
+        Unk_b94360<Unk_24206e8>(self->field_3f8, &l1);
+        Unk_b94360<Unk_2421b90>(self->field_3f8, &l2);
     }
     u64 v0 = self->field_528;
     if (v0 != 0) {

@@ -90,7 +90,9 @@ struct Unk_bf2bf0_S0 {
 };
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_bf2cb0(void*, void*);
+template <class T>
+void Unk_b94360(void*, void*);
+struct Unk_23d9ab8;
 
 // 0x7100bf2bf0
 bool Unk_bf2bf0(void* a0) {
@@ -122,7 +124,7 @@ bool Unk_bf2bf0(void* a0) {
         reinterpret_cast<Unk_bf2bf0_Local28_0_48*>(&p5->field_48)->vf3();
         l0.field_0 = nullptr;
     }
-    Unk_bf2cb0(p4, &l1);
+    Unk_b94360<Unk_23d9ab8>(p4, &l1);
     if (p4 == nullptr) {
         return true;
     }
