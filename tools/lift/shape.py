@@ -2300,7 +2300,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         while True:
             if a is b:
                 return True
-            n = self.idom[b]
+            n = self.idom.get(b, b)     # none for a block that nothing reaches any more
             if n is b:
                 return False
             b = n

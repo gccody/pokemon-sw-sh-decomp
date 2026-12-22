@@ -3126,3 +3126,21 @@ def test_member_of_a_vector_instantiated():
     assert t.find(code, [], calls) == [(*m, "Unk_4560")]
     t.source(0x7100001230, (*c, "Unk_5000"), d := Decls())
     assert "    virtual ~Unk_5000();\n" in d.text() and "    u8 field_8;\n    u64 field_10;\n" in d.text()
+
+
+def test_c_callees_with_their_types():
+    from lift.env import Env
+    s = Env._parse(SimpleNamespace(), "lua_pushlstring")
+    assert (s.params, s.ret, s.types) == (["lua_State*", "const char*", "u64"], "const char*", ["lua_State"])
+    s = Env._parse(SimpleNamespace(), "curl_easy_setopt")
+    assert (s.params, s.types) == (["void*", "s32"], []) and s.decl == 'extern "C" int curl_easy_setopt(void*, int, ...);'
+    s = Env._parse(SimpleNamespace(), "localtime")
+    assert (s.ret, s.types) == ("tm*", ["tm"])
+    with pytest.raises(LiftError):
+        Env._parse(SimpleNamespace(), "__nninitStartup")
+
+
+def test_what_nothing_reaches_is_not_dominated():
+    a, b = Block(0), Block(1)
+    shape = SimpleNamespace(idom={a: a})
+    assert Shaper.dominates(shape, a, a) and not Shaper.dominates(shape, a, b)

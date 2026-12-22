@@ -86,7 +86,7 @@ class Ivs:
         if x0 is not x1 or x0 in body or e0 is e1 or x0.pred.count(e0) != 1 or x0.pred.count(e1) != 1:
             return False
         k0, k1 = x0.pred.index(e0), x0.pred.index(e1)
-        ends = [(x, y) for x, y in (c1.a, c1.a[::-1]) if c1.op == "cond" and len(c1.a) == 2]
+        ends = [tuple(c1.a), tuple(c1.a[::-1])] if c1.op == "cond" and len(c1.a) == 2 else []
         merged = []
         for r in x0.phis:
             a, z = r.a[k0], r.a[k1]

@@ -392,7 +392,9 @@ def split(shape, w, life, v):
     parts = [(k, n) for k, n in sorted(fs) if o <= k and k + n <= o + z]
     if sum(n for _, n in parts) != z:
         return [v]
-    b = next(b for b in shape.f.blocks if v in b.ops)
+    b = next((b for b in shape.f.blocks if v in b.ops), None)
+    if b is None:       # taken out with the object's own
+        return [v]
     i = b.ops.index(v)
     new = []
     for j, (k, n) in enumerate(parts):
