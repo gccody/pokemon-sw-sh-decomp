@@ -28,6 +28,7 @@ from .spawns import signature as spawned  # noqa: E402
 IMPORTS = 0x9000000000       # addresses that stand for other modules' objects
 # SDK types passed by value in a register: name -> (its register's type, its declaration)
 RET = 0xD65F03C0
+REGISTERED = "Unk_236d228"   # the class whose constructor adds the object to a table (src/unsorted/registry/Unk_236d228.h)
 EMPTY_STRING = 0x1B015DE     # what every `""` in game code points at
 BYVALUE = {"nn::os::TlsSlot": ("u32", "struct TlsSlot {\n    u32 _innerValue;\n};\n"),
            "nn::os::Tick": ("s64", "struct Tick {\n    s64 tick;\n};\n"),
@@ -260,6 +261,7 @@ def forward(classes) -> str:
 
 CODES = {"u8": "h", "s8": "a", "bool": "b", "u16": "t", "s16": "s", "u32": "j", "s32": "i", "u64": "m", "s64": "l",
          "f32": "f", "f64": "d", "char": "c", "void": "v"}
+HELD = "Unk_239a418_Ref<Unk_239a418>"         # gflib3's reference
 VECTORS = {"float32x4_t": "13__Float32x4_t", "float32x2_t": "13__Float32x2_t"}
 
 
@@ -275,6 +277,9 @@ def mangle(s: Sig) -> str:
             return "S_" if not k else f"S{'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[k - 1]}_"
         if p in VECTORS:
             c = VECTORS[p]
+        elif p == HELD:
+            subs.append("Unk_239a418_Ref<")
+            c = f"15Unk_239a418_RefI{code('Unk_239a418')}E"
         elif p[-1] in "*&":
             c = ("P" if p[-1] == "*" else "R") + code(p[:-1])
         elif p.startswith("const "):
@@ -360,6 +365,7 @@ class Env:
         self._creates = {}
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
+        self.wider = {}             # named functions -> the parameters their code reads, where the name says fewer
         self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
         self._second = {}
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
@@ -555,11 +561,12 @@ class Env:
             CACHE.mkdir(parents=True, exist_ok=True)
             p.write_bytes(pickle.dumps(have))
         self.ctors, self.structor_names = {}, {}
+        self.stored_ctors = have["ctors"]
         taken = {f.name for f in self.rows if f.name}
         for a, g in sorted(have["ctors"].items()):
             if a not in unnamed or self.inferred[a][:1] != ["void*"]:
                 continue
-            s = Sig(self.class_name(g), self.placed(a)[1:], self.class_name(g), kind="ctor")
+            s = Sig(self.class_name(g), self.ctor_params(a), self.class_name(g), kind="ctor")
             m = mangle(s)
             if m in taken:
                 continue
@@ -1010,8 +1017,15 @@ class Env:
         s = self.untyped(addr, plain)
         return not s.cls and not s.kind and not s.targs and s.params[:1] == ["void*"]
 
+    def widenable(self, addr: int) -> bool:
+        """Whether the undecompiled function at addr has a placeholder's name, whose parameters are a guess."""
+        f = self.by_addr[addr - BASE]
+        return f.status != "O" and re.match(rf"_Z(?:N\d+Unk_[0-9a-f]+)?(?:\d+Unk_{addr - BASE:x}|\d+vf\d+E|C2E)", f.name) is not None
+
     def own(self, addr: int, plain=False) -> Sig:
         s = self.untyped(addr, plain)
+        if addr - BASE in self.wider and self.widenable(addr):
+            s = replace(s, params=[*self.wider[addr - BASE]])
         if addr - BASE in self.typed and self.typable(addr, plain):
             c = f"Unk_{addr - BASE:x}_Self"
             return replace(s, params=[c + "*", *s.params[1:]], types=[c, *s.types])
@@ -1025,7 +1039,7 @@ class Env:
             return replace(s, params=self.retyped[a]) if a in self.retyped else s
         if a in self.ctors and a not in self.plain and not plain:
             c = self.class_name(self.ctors[a])
-            return Sig(c, self.placed(a)[1:], c, kind="ctor")
+            return Sig(c, self.ctor_params(a), c, kind="ctor")
         if a in self.destroys and not plain:
             c = self.class_name(self.destroys[a])
             return Sig(f"~{c}", [], c, kind="dtor")
@@ -1040,6 +1054,38 @@ class Env:
         """The inferred parameters, the float ones where the code has them."""
         f = self.by_addr[a]
         return list(placed(struct.unpack_from(f"<{min(f.sword_size // 4, 64)}I", self.img, a), list(self.inferred[a]), FP))
+
+    def ctor_params(self, a) -> list[str]:
+        """The parameters of the unnamed constructor at a: references by value where it copies them for a base's
+        constructor that takes them so."""
+        ps = self.placed(a)[1:]
+        if ps and set(ps) == {"void*"} and self.by_references(a, len(ps)):
+            return [HELD] * len(ps)
+        return ps
+
+    def by_references(self, a, n, depth=0) -> bool:
+        """Whether the constructor at a reads a reference from each of its n parameters before it calls a constructor
+        that takes n references by value."""
+        regs, read = {f"x{i + 1}": i for i in range(n)}, set()
+        for _, mn, ops in A.decode(self.img, a, min(self.sizes[a], 0x100), BASE):
+            if mn == "bl":
+                t = A.target(ops) - BASE
+                f = self.by_addr.get(t)
+                if len(read) < n or f is None or depth > 3:
+                    return False
+                if not f.name:
+                    return t in self.stored_ctors and self.by_references(t, n, depth + 1)
+                m = re.fullmatch(r"_ZN\d+\w+?C2E15Unk_239a418_RefI11Unk_239a418E(S\d?_)*", f.name)
+                return m is not None and f.name.count("S", f.name.index("C2E")) == n - 1
+            if mn == "ldr" and (m := re.fullmatch(r"\[(x\d+)\]", ops[1])) and m[1] in regs:
+                read.add(regs[m[1]])
+            if mn == "mov" and ops[1] in regs:
+                regs[ops[0]] = regs[ops[1]]
+            elif ops and mn[:2] not in ("st", "cb", "b.", "tb"):
+                regs.pop(ops[0], None)
+            elif mn == "blr":
+                regs = {r: i for r, i in regs.items() if int(r[1:]) >= 19}
+        return False
 
     @staticmethod
     def member_sig(cls, name, params) -> Sig:
@@ -1076,7 +1122,7 @@ class Env:
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""
         f = self.by_addr[addr - BASE]
-        return f.name if f.name and addr - BASE not in self.typed else mangle(self.own(addr, plain))
+        return f.name if f.name and addr - BASE not in self.typed and addr - BASE not in self.wider else mangle(self.own(addr, plain))
 
     HELPERS = 1 << 60           # the "addresses" of the inline templates that a lifted file defines itself
 
@@ -1089,6 +1135,8 @@ class Env:
     def callee(self, t: int) -> Sig:
         if t >= self.HELPERS:
             name, cls = next(k for k, v in self.helpers.items() if v == t)
+            if name == REGISTERED:
+                return Sig(name, [], name, kind="ctor", decl="")
             if (s := spawned(name)) is not None:
                 return Sig(name, s[0], types=s[1], ret=s[2], decl="")
             to = "Unk_239a418" if name.endswith("_Next") else cls

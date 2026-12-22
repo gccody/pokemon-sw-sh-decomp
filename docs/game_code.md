@@ -4641,7 +4641,22 @@ References and what's made to be held by one:
 - **Nothing returned.** What a `void` function leaves in x0 is no result, so a
   function that ends in such a call returns nothing on its other paths either.
 - **Function-local statics** (`tools/lift/statics.py`). `static u16 id =
-  counter++;` is read through an inline function that holds it.
+  counter++;` is read through an inline function that holds it. Where the
+  guard's symbol names a function of a class in the sources
+  (`Unk_5e7640_String::Empty()`, `Unk_8a9570_Name::Default()`), the class is
+  declared with that function. A name copied from such a one, or from any other,
+  is an object made by the class's copy constructor (`copied_names`, labels.py).
+- **What a constructor computes for its base** (`tools/lift/bases.py`) goes into
+  the initializer: the objects made for the call are temporaries in it, and an
+  argument that takes branches is an inline function's result. References by
+  value that are copied for the base's constructor and dropped after it belong
+  to a class in between that takes them by value too. Further bases'
+  constructors, or their vptrs, are bases in the initializer.
+- **Parameters a placeholder's name lacks** (`wider`, liftgen.py). An
+  undecompiled function with a placeholder's name, whose code reads more
+  arguments than the name says, is searched with those. `write` doesn't write
+  it, but lists its new name in `build/cache/lift-retypes.csv`, for
+  `retype.py --from-file`: its callers have to pass them too.
 - **References that depend on their handle** (`picks`, refs.py). In `Ref r =
   handle ? Lock(handle) : Ref();` the empty one may be the null handle's own
   register, and a retain of the handle behind the same null check is merged into
@@ -4672,7 +4687,7 @@ References and what's made to be held by one:
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
 placeholder name has fewer parameters than their code reads (`argument x1 not in
-the name`) lose the name, with the lifted functions that call them. Names that a hand-written
+the name`) can lose the name, with the lifted functions that call them. Names that a hand-written
 source uses are only listed.
 
 The files are placeholders all through: when a class becomes known, move its

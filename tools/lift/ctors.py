@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import re
 
+from .bases import REF
 from .ir import LiftError
+from .temps import REGISTERED
 
 
 def _calls(s) -> bool:
@@ -75,7 +77,7 @@ class Ctors:
         """A constructor's own statements: without the vptrs, the base's constructor, those inlined."""
         this, env = self.f.args.get("x0"), self.env
         base = None
-        tree = list(tree)
+        tree = self.base_arguments(list(tree), this)
         # a parameter whose address is taken is in memory before anything else
         self.homes = {}
         while len(tree) > 1 and tree[0][0] == "store" and (r := self.home(tree[0][1])) and tree[0][1].a[0].n not in self.homes:
@@ -99,8 +101,15 @@ class Ctors:
         own = next((s[1].imm[0] for s in reversed(tree) if s[0] == "vinit" and s[1].a[0] is this and not s[1].imm[1]), None)
         tables = {o for o, _ in env.groups.get(own, ())}
         one = sum(s[0] == "vinit" and s[1].a[0] is this and not s[1].imm[1] for s in tree) == 1
-        early = self.opts.get("prebase", "auto") if not self.zeroed else False        # what's before the first vptrs: a class of its own, or late
+        # what's before the first vptrs is a class of its own, or late (for one after a base that has a constructor,
+        # which takes references: its copies of them would show)
+        plain = one and not any(t.startswith(REF) for t in sig.params) and not (base is not None and env.callee(base.imm).cls == REGISTERED)
+        early = self.opts.get("prebase", "auto") if not self.zeroed else False
+        inner = None                # where the constructor of the class in between ends (bases.py)
         for s in tree:
+            if s[0] == "inner":
+                inner = len(cur)
+                continue
             if s[0] == "vinit" and s[1].a[0] is this and s[1].imm[1] not in tables - {0}:
                 if s[1].imm[1]:
                     cur.append(s)       # a member's class
@@ -108,19 +117,22 @@ class Ctors:
                 if vinit is None:
                     if any(_calls(x) for x in cur):
                         raise LiftError("inlined base constructor")
-                    if cur and (one if early == "auto" else early):
+                    if cur and (plain if early == "auto" else early):
                         layers.append((None, cur))
                         cur = []
                 else:
-                    layers.append((vinit.imm[0], cur))
-                    cur = []
+                    n = len(cur) if inner is None else inner
+                    layers.append((vinit.imm[0], cur[:n]))
+                    cur, inner = cur[n:], None
                 vinit = s[1]
                 continue
             if s[0] == "vinit" and s[1].a[0] is this:
                 raise LiftError("constructor of two classes")       # a further base's, inlined
             cur.append(s)
+        if inner is not None:
+            raise LiftError("inlined base constructor")
         own = env.class_name(vinit.imm[0])
-        if own != sig.cls and (sig.cls.startswith("Unk_") or self.f.addr - env.base in env.ctors):
+        if own != sig.cls and ((m := re.fullmatch(r"Unk_([0-9a-f]+)", sig.cls)) and int(m[1], 16) in env.groups or self.f.addr - env.base in env.ctors):
             raise LiftError("constructor of two classes")
         layers.append((vinit.imm[0], cur))
         groups = [g for g, _ in layers]
@@ -209,7 +221,10 @@ class Ctors:
         """Defines the inlined constructors (`bodies`); the initialiser of the function's own class."""
         params = {m.group(1): t for t in ptexts if (m := re.search(r"\b(a\d+)$", t))}
         init, x0 = "", self.f.args["x0"].n
+        for n, (r, t) in self.cnames.items():
+            self.names[n] = f"{self.names[self.f.args[r].n][0].lstrip('&')}.m_ptr", 15, t
         if self.ctor[0] is not None:
+            self.computed_text()
             cal, placement = self.env.callee(self.ctor[0].imm), self.placement
             t = self.call(self.ctor[0])[0]
             self.placement = placement
@@ -235,7 +250,10 @@ class Ctors:
             self.bodies[c] = f"inline {c}::{me}({', '.join(params[p] for p in ps)}){init} {{\n{text}\n}}\n"
             self.cdecls[c] = f"{me}({', '.join(params[p].rsplit(' ', 1)[0] for p in ps)})"
             init = f" : {c}({', '.join(ps)})"
-        return init
+        for key in [k for k in self.outlines if k.endswith("_Argument")]:       # before the constructor that calls it
+            if (c := next((c for c, b in self.bodies.items() if f"{key}(" in b), None)) is not None:
+                self.bodies[c] = f"{self.outlines.pop(key)}\n{self.bodies[c]}"
+        return self.side_text(init)
 
     def carried(self, lines):
         """The locals of a base's constructor that a later one goes on using, read from the member that has them."""
@@ -265,6 +283,8 @@ class Ctors:
             chain.append((b.cls, int(m.group(1), 16) if m else None))
         shapes = [env.groups.get(g) for _, g in chain]
         z, out = x, []
+        if self.sides and not chain:
+            raise LiftError("further bases without a first")
         for i, (c, g) in enumerate(chain):
             y = d.structs.setdefault(c, StructDecl())
             shape = shapes[i]
@@ -274,10 +294,14 @@ class Ctors:
             have = dict(shape)
             z.extra = [(o, n) for o, n in z.vt if o not in have]
             mine = dict(z.vt)
+            if not i:
+                self.side_classes(d, z)
             if any(o not in mine or (mine[o] != n if o else mine[o] < n) for o, n in shape) or \
                     z.extra and z.extra[0][0] < shape[-1][0]:
                 raise LiftError("bases' vtables differ")
             z.base, z.base_slots, z.dtor = c, shape[0][1], y.dtor
+            if c == REGISTERED:         # declared by its header
+                z.virt[0], y.dtor, z.dtor = "virtual u32 vf0();", False, False
             out.append((y, z))
             z = y
         for (c, _), (y, z) in reversed(list(zip(chain, out))):

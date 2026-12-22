@@ -305,6 +305,9 @@ def lift(addr: int, opts=None):
         return d, INSTANCES.source(addr, opts["instance"], d)
     while True:
         (ENV.typed.add if opts.get("typed") else ENV.typed.discard)(addr - BASE)
+        ENV.wider.pop(addr - BASE, None)
+        if "wider" in opts:
+            ENV.wider[addr - BASE] = opts["wider"]
         # the graph is the same for every `mut`
         key = (addr, tuple(sorted((k, v) for k, v in opts.items() if k != "mut")))
         if GRAPHS[0] == key:
@@ -328,6 +331,8 @@ def lift(addr: int, opts=None):
                 opts["place"] = (*opts.get("place", ()), x.at)
             elif isinstance(x, Fewer) and (fewer := dict(opts.get("fewer", ())) | x.calls) != dict(opts.get("fewer", ())):
                 opts["fewer"] = tuple(sorted(fewer.items()))
+            elif (more := wider(addr, x)) is not None:
+                opts["wider"] = more
             elif str(x).startswith("goto") and "unthread" not in opts:
                 opts["unthread"] = True
             elif str(x).startswith("goto") and "dup" not in opts:
@@ -362,6 +367,17 @@ def with_vectors(addr: int, decls, func: str):
         decls.ext = {k: x for k, x in decls.ext.items()
                      if not ((m := re.match(r"namespace nn \{ namespace os \{ [^(]*?(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", os))}
     return decls, func
+
+
+def wider(addr: int, error) -> tuple | None:
+    """The parameters of a named placeholder with the one that `error` says its code reads besides."""
+    need = getattr(error, "arg", None)
+    if need is None or not ENV.widenable(addr):
+        return None
+    s = ENV.own(addr)
+    if s.cls and not s.static and need[0][0] == "x":
+        need = (f"x{int(need[0][1:]) - 1}", *need[1:])
+    return tuple(_widen(s.params, need)) if len(s.params) < 12 else None
 
 
 def text_of(addr: int, decls, func: str) -> str:
@@ -414,8 +430,12 @@ def compare(obj: Path, addr: int, opts=None) -> tuple[bool, float, list[str], ob
     its definition compiles to does: the D2, the D0 and the thunks. So does a member of a class
     with its bases."""
     row = ENV.by_addr[addr - BASE]
-    if row.name and (opts or {}).get("typed") and ENV.typable(addr):      # it gets another name (`write` says which)
-        ENV.typed.add(addr - BASE)
+    o = opts or {}
+    if row.name and (o.get("typed") and ENV.typable(addr) or "wider" in o):      # it gets another name (`write` says which)
+        if o.get("typed"):
+            ENV.typed.add(addr - BASE)
+        if "wider" in o:
+            ENV.wider[addr - BASE] = o["wider"]
         row = replace(row, name=ENV.symbol(addr))
     cfs = check.read_object(obj, "t.cpp")
     for cf in cfs:
@@ -486,6 +506,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     A batch per compiler run, then what a small change of the best one brings (search.py),
     up to `budget` spellings."""
     why, seen, scored, broken, parted = "", set(), [], [], False
+    ENV.wider.clear()
     ENV.typed.clear()           # what the last function was called with is no evidence for this one
     code = ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]]
     target = search.Target(code)
@@ -897,8 +918,9 @@ def cmd_write(args) -> int:
             del found[a]
     # a placeholder that has a name, `void*` first, and isn't one: its callers are to be told
     ENV.typed |= {a - BASE for a in found if found[a].get("typed")}
-    names = {a: ENV.symbol(a) for a in sorted(found) if found[a].get("typed") and ENV.by_addr[a - BASE].name
-             and ENV.typable(a)}
+    ENV.wider.update({a - BASE: found[a]["wider"] for a in found if "wider" in found[a]})
+    names = {a: ENV.symbol(a) for a in sorted(found) if ENV.by_addr[a - BASE].name
+             and (found[a].get("typed") and ENV.typable(a) or "wider" in found[a])}
     if names:
         out = ROOT / "build" / "cache" / "lift-retypes.csv"
         out.write_text("Address,Name\n" + "".join(f"{a:#x},{n}\n" for a, n in names.items()))
@@ -907,6 +929,7 @@ def cmd_write(args) -> int:
         for a in names:
             del found[a]
             ENV.typed.discard(a - BASE)
+            ENV.wider.pop(a - BASE, None)
     # what a destructor's definition compiles to besides it isn't written again
     for a in list(found):
         if a in found and (syms := promised(a, found[a])):

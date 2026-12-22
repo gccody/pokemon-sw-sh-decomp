@@ -79,7 +79,7 @@ class Env:
         return False
 
     def returned(self, t):
-        return self.callees[t].ret
+        return self.callees[t].ret if t in self.callees else None
 
     def second(self, t):
         return self._second
@@ -3189,6 +3189,112 @@ def test_references_are_built_in_an_inline_function():
     assert unbuilt(["f(Unk_239a418_Ref<X>(a))", "Unk_239a418_Ref<X>(a) + (b)"]) is None
 
 
+# str x19, [sp, #-0x20]!; stp x29, x30, [sp, #0x10]; add x29, sp, #0x10; mov x19, x0 and back
+SAVED, RESTORED = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3], [0xA9417BFD, 0xF84207F3, RET]
+
+
+def vptrs(tables):
+    """x8 = _ZTV; and a vptr in x19 for each (offset in the vtable, offset in the object)."""
+    out = [0x90000008, ldr_x(8, 8, 0)]
+    for table, at in tables:
+        out += [add_x(9, 8, table), str_x(9, 19, at)]
+    return out
+
+
+def two_tables(monkeypatch, first=0x10, second=0x50):
+    env = {"sig": Sig("Unk_5000", [], "Unk_5000", kind="ctor"), "got": {ADDR & ~0xFFF: BASE + VTABLE}}
+    monkeypatch.setattr(Env, "point", lambda self, a: {first: (VTABLE, 0), second: (VTABLE, 0x50), 0x2010: (0x7000, 0)}.get(
+        a - BASE - VTABLE))
+    monkeypatch.setattr(Env, "__init__", lambda self, *a, _init=Env.__init__, **kw: (_init(self, *a, **kw), self.groups.update({
+        VTABLE: [(0, 4), (0x50, 2)], 0x7000: [(0, 2)], 0x40: [(0, 4)], 0x80: [(0, 2)]}))[0])
+    return env
+
+
+def test_constructor_of_a_class_with_two_bases(monkeypatch):
+    # Unk_5000() : Unk_40(), Unk_80() {}, and the second one's inline: its vptr only
+    env = two_tables(monkeypatch)
+    one, two = Sig("Unk_40", [], "Unk_40", kind="ctor"), Sig("Unk_80", [], "Unk_80", kind="ctor")
+    words = [*SAVED, bl(4, CALLEE), add_x(0, 19, 0x50), bl(6, CALLEE + 0x10), *vptrs([(0x10, 0), (0x50, 0x50)]), *RESTORED]
+    text, func = lift(words, [], callees={CALLEE: one, CALLEE + 0x10: two}, **env)
+    assert func == "Unk_5000::Unk_5000() : Unk_40(), Unk_80() {\n\n}\n"
+    assert "struct Unk_5000 : Unk_40, Unk_80 {" in text and "    Unk_80();" in text
+    words = [*SAVED, bl(4, CALLEE), 0x90000008, ldr_x(8, 8, 8), add_x(8, 8, 0x10), str_x(8, 19, 0x50),
+             *vptrs([(0x10, 0), (0x50, 0x50)]), *RESTORED]
+    env["got"] |= {(ADDR & ~0xFFF) + 8: BASE + VTABLE + 0x2000}
+    text, func = lift(words, [], callees={CALLEE: one}, **env)
+    assert func == "Unk_5000::Unk_5000() : Unk_40(), Unk_7000() {\n\n}\n" and "inline Unk_7000::Unk_7000() {\n}\n" in text
+
+
+def test_argument_of_a_base_that_is_computed_on_two_paths(monkeypatch):
+    # Unk_5000(u32 a) : Unk_40(a ? a->field_0 : 0)
+    env = two_tables(monkeypatch)
+    env["sig"] = Sig("Unk_5000", ["void*"], "Unk_5000", kind="ctor")
+    words = [*SAVED, cbz_x(1, 3), ldr_w(1, 1, 0), b(2), 0x52800001, bl(8, CALLEE), *vptrs([(0x10, 0), (0x50, 0x50)]), *RESTORED]
+    text, func = lift(words, [], callees={CALLEE: Sig("Unk_40", ["u32"], "Unk_40", kind="ctor")}, **env)
+    assert func == "Unk_5000::Unk_5000(void* a0) : Unk_40(Unk_1000_Argument(static_cast<u32*>(a0))) {\n\n}\n"
+    assert re.search(r"inline u32 Unk_1000_Argument\(u32\* p1_\) \{\n(.*\n)*    return v\d;\n\}", text)
+
+
+def test_references_a_constructor_copies_for_its_base():
+    from lift.env import HELD, Env as Real
+    assert mangle(Sig("Unk_20", [HELD, HELD], "Unk_20", kind="ctor")) == "_ZN6Unk_20C2E15Unk_239a418_RefI11Unk_239a418ES2_"
+    # x8 = *x1; count it; x9 = *x2; Unk_40(self, x8, x9)
+    words = [mov_x(20, 2), ldr_x(8, 1, 0), 0xD63F0100, ldr_x(9, 20, 0), bl(4, CALLEE), RET]
+    base = SimpleNamespace(name="_ZN6Unk_40C2E15Unk_239a418_RefI11Unk_239a418ES2_")
+    env = SimpleNamespace(img=bytes(0x1000) + struct.pack("<6I", *words), sizes={0x1000: 24}, by_addr={0x2000: base}, stored_ctors={})
+    assert Real.by_references(env, 0x1000, 2) and not Real.by_references(env, 0x1000, 1)
+    base.name = "_ZN6Unk_40C2EPvS0_"
+    assert not Real.by_references(env, 0x1000, 2)
+
+
+def test_placeholder_whose_name_says_too_few_parameters(monkeypatch):
+    from lift.env import Env as Real
+    row = SimpleNamespace(name="_Z8Unk_1000Pv", status="U")
+    env = SimpleNamespace(by_addr={0x1000: row}, wider={}, own=lambda a: Sig("Unk_1000", ["void*"]))
+    env.widenable = lambda a: Real.widenable(env, a)
+    monkeypatch.setattr(liftgen, "ENV", env)
+    error = LiftError("argument x1 not in the name")
+    error.arg = ("x1", "ptr", 8)
+    assert liftgen.wider(ADDR, error) == ("void*", "void*")
+    assert liftgen.wider(ADDR, LiftError("static local")) is None
+    for name, status in (("_Z8Unk_1000Pv", "O"), ("_ZN4pkmn3FooEv", "U")):
+        row.name, row.status = name, status
+        assert liftgen.wider(ADDR, error) is None
+
+
+NAME_COPY = [0xA9402809, 0xA9002BE9, 0xA9410009, 0xA90103E9, cbz_x(0, 4), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x10), 0xD63F0100]
+NAME_END = [ldr_x(0, 31, 0x18), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 0x18)]
+
+
+def test_copy_of_a_name():
+    # Unk_5cfaf0_Name l0(*a0); Unk_2000(l0);
+    words = [0xD100C3FF, 0xA9027BFD, 0x910083FD, *NAME_COPY, 0x910003E0, bl(12, CALLEE), *NAME_END, 0xA9427BFD, 0x9100C3FF, RET]
+    text, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "Unk_5cfaf0_Name(*static_cast<const Unk_5cfaf0_Name*>(a0))" in func and "if (" not in func
+    assert "Unk_5cfaf0_Name(const Unk_5cfaf0_Name& other)" in text
+    words[5] = 0xA9418009       # its third member from elsewhere: not a name's
+    assert "Unk_5cfaf0_Name(" not in lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*"])})[1]
+
+
+@pytest.mark.parametrize("symbol, size, call", [
+    ("_ZGVZN15Unk_8a9570_Name7DefaultEvE9s_default", 0x20, "Unk_8a9570_Name::Default().field_0"),
+    ("_ZGVZN17Unk_5e7640_String5EmptyEvE5empty", 8, "Unk_5e7640_String::Empty().m_ptr"),
+])
+def test_static_of_a_class_in_the_sources(monkeypatch, symbol, size, call):
+    # u64 f() { return Default().field_0; }: what constructs it doesn't matter
+    words = [0xA9BF7BFD, 0x910003FD, 0x90000008, 0xF9400108, 0x08DFFD08, 0x360000A8, 0x90000008, 0xF9400508, 0xF9400100, 0xA8C17BFD,
+             RET, 0x90000000, 0xF9400000, bl(13, CALLEE), 0x34FFFF00, 0x90000008, 0xF9400508, 0xA9007D1F,
+             0x90000000, 0xF9400000, bl(20, CALLEE + 0x10), b(-15)]
+    words[5] = 0x36000000 | 6 << 5 | 8
+    plt = {CALLEE - BASE: "__cxa_guard_acquire", CALLEE + 0x10 - BASE: "__cxa_guard_release"}
+    got = {ADDR: GUARD, ADDR + 8: GUARD - size}
+    callees = {CALLEE: Sig("__cxa_guard_acquire", ["void*"]), CALLEE + 0x10: Sig("__cxa_guard_release", ["void*"])}
+    monkeypatch.setattr(Env, "__init__", lambda self, *a, _init=Env.__init__, **kw: (_init(self, *a, **kw), self.data_names.update({
+        GUARD - BASE: [symbol]}))[0])
+    text, func = lift(words, [], callees=callees, got=got, plt=plt)
+    assert call in func and "__cxa" not in func and call.split("::")[1].split(".")[0] + " {" in text
+
+
 def test_reference_locked_unless_its_handle_is_null(monkeypatch):
     # Ref r = a0 ? Lock(a0) : Ref(); g(r.m_ptr, 2): on the null path the pointer is a0 itself
     monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
@@ -3217,3 +3323,25 @@ def test_last_release_with_a_return_of_its_own(monkeypatch):
     _, func = lift(words, ["void*"], {"ret": "void"}, callees={
         CALLEE: Sig("Unk_2000", ["void*"], ret="Unk_239a418_Ref<Unk_3000>"), CALLEE + 0x10: Sig("Unk_2010", ["void*"])})
     assert "Unk_239a418_Ref<" in func and "vf3" not in func and "if (" not in func
+
+
+def test_registered_object_is_registered_by_its_constructor(monkeypatch, helpers):
+    # x19->vptr = the registered object's; lock(); if (x19->field_8) abort(); wake(); then the class's own
+    from lift import shape
+    lock, wake, unregister, other = BASE + 0x3000, BASE + 0x4000, BASE + 0x6000, BASE + VTABLE + 0x4000
+    for k, a in (("REGISTERED_VT", BASE + VTABLE), ("TABLE_LOCK", lock), ("TABLE_WAKE", wake), ("UNREGISTER", unregister)):
+        monkeypatch.setattr(shape, k, a - BASE)
+    monkeypatch.setattr(Env, "point", lambda self, a: {BASE + VTABLE + 0x10: (VTABLE, 0), other + 0x10: (0x7000, 0)}.get(a))
+    monkeypatch.setattr(Env, "__init__", lambda self, *a, _init=Env.__init__, **kw: (_init(self, *a, **kw), self.groups.update({
+        VTABLE: [(0, 4)], 0x7000: [(0, 4)]}))[0])
+    page = ADDR & ~0xFFF
+
+    def to(i, a):
+        return 0x94000000 | (a - ADDR - 4 * i) // 4 & 0x3FFFFFF
+
+    words = [*SAVED, 0x90000008, ldr_x(8, 8, 0), add_x(8, 8, 16), str_x(8, 19, 0), to(8, lock), ldr_x(8, 19, 8), cbz_x(8, 2),
+             to(11, CALLEE), to(12, wake), 0x90000008, ldr_x(8, 8, 8), add_x(8, 8, 16), str_x(8, 19, 0), str_x(31, 19, 0x40), *RESTORED]
+    env = {"callees": {a: Sig(f"Unk_{a - BASE:x}", p) for a, p in ((lock, []), (wake, []), (CALLEE, []), (unregister, ["void*"]))},
+           "got": {page: BASE + VTABLE, page + 8: other}, "plt": {CALLEE - BASE: "abort"}}
+    _, func = lift(words, [], sig=Sig("Unk_7000", [], "Unk_7000", kind="ctor"), **env)
+    assert func.startswith("Unk_7000::Unk_7000() : Unk_236d228()") and "Unk_3000" not in func and "abort" not in func

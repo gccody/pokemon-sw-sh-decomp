@@ -7,14 +7,50 @@ address: `&Unk_27a0b18()`. Where the guard's symbol says which inline function o
 (`Unk_5e7640_String::Empty()`), that is what's called."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 
 from .ir import LiftError, Val
+from .labels import TYPES
 
-# guard symbol -> (the function, its class, the header, the static's size)
+@dataclass(frozen=True)
+class Known:
+    """An inline function of a class in the sources that holds a static of that class."""
+    function: str
+    cls: str
+    size: int                   # the static's
+    named: bool                 # a hashed name (labels.py), or else a reference (refs.py)
+    text: str                   # its class, as far as this function needs it
+
+    @property
+    def held(self):
+        return self.cls if self.named else "Unk_239a418_Ref<Unk_239a418>"
+
+    def member(self, off, size):
+        """The static's member there: (its name, its type)."""
+        if self.named:
+            return (f"field_{off:x}", TYPES[off]) if off in TYPES and size == 8 else None
+        return ("m_ptr", "Unk_239a418*") if (off, size) == (0, 8) else None
+
+
+# guard symbol -> the function
 KNOWN_STATICS = {
-    "_ZGVZN17Unk_5e7640_String5EmptyEvE5empty": ("Unk_5e7640_String::Empty", "Unk_5e7640_String", "unsorted/Unk_5e7640.h", 8),
-    "_ZGVZN15Unk_8a9570_Name7DefaultEvE9s_default":
-        ("Unk_8a9570_Name::Default", "Unk_8a9570_Name", "battle/battle_logic/source/netwatch/Unk_8a9570.h", 0x20),
+    "_ZGVZN17Unk_5e7640_String5EmptyEvE5empty": Known("Unk_5e7640_String::Empty", "Unk_5e7640_String", 8, False,
+            """struct Unk_239a418;
+void* Unk_5e6770();
+struct Unk_5e7640_String {
+    static Unk_239a418_Ref<Unk_239a418>& Empty() {
+        static Unk_239a418_Ref<Unk_239a418> empty(static_cast<Unk_239a418*>(Unk_5e6770()));
+        return empty;
+    }
+};"""),
+    "_ZGVZN15Unk_8a9570_Name7DefaultEvE9s_default": Known("Unk_8a9570_Name::Default", "Unk_8a9570_Name", 0x20, True,
+            """struct Unk_8a9570_Name : Unk_5cfaf0_Name {
+    Unk_8a9570_Name() : Unk_5cfaf0_Name("") {}
+    static Unk_8a9570_Name& Default() {
+        static Unk_8a9570_Name s_default;
+        return s_default;
+    }
+};"""),
 }
 UNSIGNED = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
 
@@ -90,7 +126,7 @@ class Statics:
         gone, ops = r
         k = next((KNOWN_STATICS[n] for n in self.env.data_names.get(guard - self.env.base, ()) if n in KNOWN_STATICS), None)
         if k is not None:
-            at, how = guard - k[3], (k[1], k, None)
+            at, how = guard - k.size, (k.cls, k, None)
         else:
             c = self.static_count(ops)
             if c is None:
