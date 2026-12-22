@@ -134,6 +134,7 @@ VARIANTS = [
     {"members": True},
     {"casts": True},
     {"bottoms": True},
+    {"unthread": True, "goto": True},
 ]
 
 
