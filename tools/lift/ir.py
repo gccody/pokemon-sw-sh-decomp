@@ -535,7 +535,11 @@ class Builder:
                 while insns[j][1] in ("add", "sub", "mov", "orr", "and", "sxtw"):
                     mid.append(insns[j])
                     j += 1
-                st, br = insns[j], insns[j + 1]
+                st, late = insns[j], []
+                while insns[j + 1][1] == "mov" and insns[j + 1][2][0][1:] != st[2][0][1:]:      # scheduled before its test
+                    late.append(insns[j + 1])
+                    j += 1
+                br = insns[j + 1]
                 if not st[1].startswith(("stxr", "stlxr")) or st[2][2] != ops[1] or br[1] not in ("cbz", "cbnz") \
                         or br[2][0] != st[2][0]:
                     raise LiftError(mn)
@@ -548,6 +552,7 @@ class Builder:
                     seq.insert(0, ("expect", [want]))
                     want = None
                 seq.append(("cas", [order, size, ops[0], ops[1], want, st[2][1], not strong, ext]))
+                seq += [x[1:] for x in late]
                 seq.append(("b.ne", fail[2]))
                 if not strong and br[1] == "cbz":
                     seq.append(("b", [br[2][1]]))

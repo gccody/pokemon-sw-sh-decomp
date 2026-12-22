@@ -704,3 +704,92 @@ def test_returned_type_of_a_definition(tmp_path, monkeypatch):
     e = object.__new__(env.Env)
     e.returns = None
     assert (e.returned(BASE + 0x10), e.returned(BASE + 0x20), e.returned(BASE)) == ("bool", "const Unk_1*", None)
+
+
+# `T* p = Unk_LockAs<Unk_30>(a0).Release(); if (p != nullptr) p->field_10 = a1;`, compiled, with
+# Unk_30::Unk_GetType() out of line (the call at 0x2c)
+LOCKED = [0xF81C0FF7, 0xA90157F6, 0xA9024FF4, 0xA9037BFD, 0x9100C3FD, 0xB9405416, 0x34000396, 0x2A0103F3, 0xAA0003F4,
+          0x91015015, 0xF9402E97, 0x94000000, 0xB40002D7, 0xEB0002FF, 0x54000080, 0xF94002F7, 0xB5FFFFB7, 0x14000011,
+          0x885F7EA8, 0x6B16011F, 0x540000E1, 0x110006C9, 0x880A7EA9, 0x3400010A, 0x2A0803F6, 0x35FFFE28, 0x14000008,
+          0xD5033F5F, 0x2A0803F6, 0x35FFFDA8, 0x14000004, 0xF9403288, 0xB4000048, 0xB81C0113, 0xA9437BFD, 0xA9424FF4,
+          0xA94157F6, 0xF84407F7, RET]
+
+
+@pytest.fixture
+def helpers(monkeypatch):
+    """The real Env's names for the inline templates that a lifted file defines."""
+    from lift import env as E
+
+    def callee(self, t):
+        return E.Env.callee(self, t) if t >= self.HELPERS else self.callees[t]
+    for k, v in {"helper": E.Env.helper, "HELPERS": E.Env.HELPERS, "helpers": {}, "callee": callee}.items():
+        monkeypatch.setattr(Env, k, v, raising=False)
+
+
+def test_lock_of_a_weak_reference(helpers):
+    words = list(LOCKED)
+    words[11] = bl(11, CALLEE)
+    sig = Sig("Unk_GetType", [], "Unk_30", static=True, types=["Unk_30"])
+    text, func = lift(words, ["void*", "u32"], callees={CALLEE: sig})
+    assert "Unk_30* r0 = Unk_LockAs<Unk_30>(a0).Release();" in func
+    assert "if (r0 == nullptr) {" in func and "r0->field_10 = a1;" in func and "compare_exchange" not in func
+    assert "static Unk_239a418_Type* Unk_GetType();" in text and "inline Unk_239a418_Ref<T> Unk_LockAs(void* handle)" in text
+
+
+def test_new_value_that_overwrites_what_an_exchange_expects():
+    # ldr w8, [x0, #8]!; l: ldxr w9, [x0]; cmp w9, w8; b.ne c; add w8, w8, #1; stxr w10, w8, [x0]; cbz w10, e;
+    # c: mov w8, w9; cbnz w8, l; e: ret
+    words = [add_x(0, 0, 8), ldr_w(8, 0, 0), 0x885F7C09, 0x6B08013F, bne(4), 0x11000508, 0x880A7C08, 0x3400006A,
+             0x2A0903E8, cbnz_w(8, -7), RET]
+    _, func = lift(words, ["void*"])
+    assert re.search(r"c0 = (\w+);\n.*__atomic_compare_exchange_n\(\S*self->field_8, &c0, \1 \+ 1, true", func)
+
+
+def test_symbol_that_only_the_page_of_is_in_a_register():
+    # adrp x8, page; str w0, [x8, #0x18]: the object at page + 0x18
+    _, func = lift([0x90000008, str_w(0, 8, 0x18), RET], ["u32"])
+    assert "Unk_1018 = a0;" in func
+
+
+def test_object_constructed_for_a_by_value_argument(monkeypatch):
+    # sub sp, #0x30; stp x29, x30; add x29; mov x19... : g(a0, Unk_40(a1))
+    from lift import env as E
+    from lift.layouts import Layout
+    monkeypatch.setitem(E.CLASSES, "Unk_40", Layout(0x18, memory=True))
+    make = CALLEE + 0x10
+    words = [0xD100C3FF, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xAA0003F3, 0x910003E0, bl(6, make), 0x910003E1, 0xAA1303E0,
+             bl(9, CALLEE), 0xA9427BFD, 0xA9414FF4, 0x9100C3FF, RET]
+    _, func = lift(words, ["u64", "u32"], callees={
+        make: Sig("Unk_40", ["u32"], "Unk_40", kind="ctor", types=["Unk_40"]),
+        CALLEE: Sig("Unk_2000", ["u64", "Unk_40"], types=["Unk_40"])})
+    assert "Unk_2000(a0, Unk_40(a1));" in func
+
+
+def test_class_passed_in_registers(monkeypatch):
+    # self->field_0 = a1.field_0; self->field_8 = a1.field_8; and passed on
+    from lift import env as E
+    from lift.layouts import Layout
+    monkeypatch.setitem(E.CLASSES, "Unk_40", Layout(0x10, words=("u64", "u64")))
+    words = [str_x(1, 0, 0), str_x(2, 0, 8), add_x(0, 0, 0x10), 0x14000000 | (CALLEE - ADDR - 12) // 4]
+    text, func = lift(words, ["void*", "Unk_40"], callees={CALLEE: Sig("Unk_2000", ["void*", "Unk_40"], types=["Unk_40"])},
+                      sig=Sig("Unk_1000", ["void*", "Unk_40"], types=["Unk_40"]))
+    assert "void Unk_1000(void* a0, Unk_40 a1) {" in func
+    assert "self->field_0 = a1.field_0;" in func and "Unk_40{a1.field_0, a1.field_8}" in func
+    assert "u64 field_8;" in text
+
+
+def test_layout_of_a_class_by_its_definition(tmp_path):
+    from lift import layouts
+    (tmp_path / "include").mkdir()
+    (tmp_path / "include" / "a.h").write_text(
+        "struct Unk_1 {\n    u64 a;\n    u32 b;\n};\nstruct Unk_2 {\n    ~Unk_2();\n    u32 a;\n};\n"
+        "struct Unk_3 {\n    u64 a[3];\n};\nenum class Unk_4 : u32 { A };\n")
+    found = layouts.scan(tmp_path, {"Unk_1", "Unk_2", "Unk_3", "Unk_4", "Unk_5"})
+    assert (found["Unk_1"].memory, found["Unk_1"].size) == (False, 0x10)
+    assert found["Unk_2"].memory and found["Unk_3"].memory and found["Unk_4"].enum
+    assert "Unk_5" not in found
+
+
+def test_declarations_that_only_fit_the_global_namespace():
+    text = "#include <new>\nvoid operator delete[](void*);\ninline void* operator new(u64, void* p) { return p; }\nvoid f();\n"
+    assert search.GLOBAL.sub("", text) == "#include <new>\nvoid f();\n"
