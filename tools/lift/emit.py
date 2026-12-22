@@ -8,12 +8,16 @@ from pathlib import Path
 
 from .ctors import Ctors, built_in_place
 from .env import BYVALUE, CLASSES, ENUMS, components, forward, member, nontrivial, words
-from .ir import Builder, LiftError, Val
+from .ir import Builder, LiftError, Twice, Val
 from .layouts import plain
 from .names import IMPORTED
 from .shape import Shaper
+from .held import HELD, LOCK_IF, LOCK_KNOWN, LOCK as LOCK_WITH
 from .locks import LOCK
 from .refs import CLASS, COUNT, REF, RELEASE, RETAIN
+from .members import MEMBER
+from .hashes import BASIS, HASH
+from .splits import RECORD
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
 from . import vectors
 
@@ -79,13 +83,17 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
     }
     return capacity / 5 > limit ? ~0ull : capacity * 8;
 }"""
+HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
+           "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
+           "Unk_Member": MEMBER, "Unk_Hash": HASH}
 
 
 class T:
     """What a value (or a field) is: a union-find node."""
-    __slots__ = ("up", "st", "ptr", "signed", "small", "isbool", "notbool", "fp", "named")
+    __slots__ = ("up", "st", "ptr", "signed", "small", "isbool", "notbool", "fp", "named", "member", "text")
 
     def __init__(self):
+        self.text = False       # a literal's address
         self.up = None
         self.st = None
         self.ptr = False
@@ -95,6 +103,7 @@ class T:
         self.notbool = False
         self.fp = False
         self.named = None
+        self.member = None      # the type of a pointer to a member function
 
 
 class S:
@@ -156,11 +165,13 @@ class Emitter(Ctors):
             return a
         b.up = a
         a.ptr |= b.ptr
+        a.text |= b.text
         a.signed |= b.signed
         a.isbool |= b.isbool
         a.notbool |= b.notbool
         a.fp |= b.fp
         a.named = a.named or b.named
+        a.member = a.member or b.member
         if b.st is not None:
             if a.st is None:
                 a.st = b.st
@@ -215,6 +226,12 @@ class Emitter(Ctors):
             t.st = S()
         return self.sfind(t.st)
 
+    def literal(self, v):
+        try:
+            return self.env.data(v.imm)[0] == "str"
+        except LiftError:
+            return False
+
     def infer(self):
         vals = self.vals = [v for v in self.shape.all if v.op != "copy"]
         first = {}
@@ -238,6 +255,9 @@ class Emitter(Ctors):
         self.read_from = {v.a[0].imm for v in vals if v.op == "load" and len(v.a) == 1 and v.a[0].op == "addr"
                           and (v.imm[1] > 1 or v.fp)}
         for v in vals:
+            if v.op == "addr" and self.literal(v):
+                self.node(v).text = True
+                continue
             if v.op == "vinit":
                 g, off = v.imm
                 s = self.struct(v.a[0])
@@ -255,7 +275,23 @@ class Emitter(Ctors):
                             and self.opts.get("nests", True):
                         self.struct(x.a[0]).nests.setdefault(x.a[1].imm, v.imm)
                 continue
-            if v.op == "unfunc":
+            if v.op == "alloca":
+                self.node(v).ptr = True
+                continue
+            if v.op in ("unfunc", "record"):
+                for x in v.a[:2]:
+                    if x.op != "const":
+                        self.node(x).ptr = True
+                continue
+            if v.op == "lock":
+                self.node(v).ptr = self.node(v.a[0]).ptr = True
+                if isinstance(v.imm[0], Val):
+                    self.call_types(v.imm[0])
+                continue
+            if v.op == "text":
+                self.name_struct(self.struct(v.a[0]), f"char[{v.imm[1]}]")
+                continue
+            if v.op == "hash":
                 self.node(v.a[0]).ptr = True
                 continue
             if v.op == "getter":
@@ -263,8 +299,23 @@ class Emitter(Ctors):
                 f = self.struct(v).fields.setdefault((0, 8), T())
                 self.union(f, self.node(v))
                 continue
+            if v.op == "memfn":
+                self.node(v.a[0]).ptr = True
+                self.struct(v.a[0])
+                self.node(v.a[1]).member = "?"
+                continue
+            if v.op == "memptr":
+                cal = self.env.callee(v.imm)
+                self.helpers.add("Unk_Member")
+                self.callees.setdefault(v.imm, (cal, cal.ret or "void"))
+                self.node(v).member = f"Unk_Member<{cal.cls}, {cal.ret or 'void'} ({cal.text()}){' const' if cal.const else ''}>"
+                continue
             if v.op == "rebase":
                 self.node(v).ptr = self.node(v.a[0]).ptr = True
+                continue
+            if v.op == "same":
+                self.node(v.a[0]).ptr = True
+                self.name_struct(self.struct(v.a[0]), PIA_RESULT)
                 continue
             if v.op == "iskind":
                 for x in v.a:
@@ -850,7 +901,7 @@ class Emitter(Ctors):
                     ft.fp |= p[0] == "f"
 
     def is_bool(self, v):
-        if v.op in ("bool", "bit", "cond", "land", "lor", "lnot", "iskind"):
+        if v.op in ("bool", "bit", "cond", "land", "lor", "lnot", "iskind", "same"):
             return True
         if v.op == "const":
             return v.imm in (0, 1) and v.w != 8     # `mov x0, xzr` is a null pointer or a u64
@@ -885,10 +936,12 @@ class Emitter(Ctors):
     # ---- names of types
     def tname(self, t, w=8):
         t = self.find(t)
+        if w == 16 and t.member:
+            return t.member
         if t.ptr:
             if t.st is not None:
                 return self.sname(t.st) + "*"
-            return "void*"
+            return "const char*" if t.text else "void*"
         if t.fp:
             return FT[w]
         if t.isbool and not t.notbool and w <= 4:
@@ -1028,6 +1081,9 @@ class Emitter(Ctors):
                 text = text[len("reinterpret_cast<void*>("):-1]
             return f"reinterpret_cast<{want}>({text})", 16, want
         if want.endswith("*") or t.endswith("*"):
+            if t == "const char*" and want.endswith("*") and not want.startswith("const "):
+                e = f"const_cast<char*>({text})", 16, "char*"
+                return e if want in ("void*", "char*") else (f"reinterpret_cast<{want}>({e[0]})", 16, want)
             if want == "void*" and t.endswith("*") or t == "nullptr":
                 return e
             if t == "void*" and want.endswith("*"):
@@ -1399,9 +1455,15 @@ class Emitter(Ctors):
             if op == "addr":
                 self.locals_.add(v.imm)     # not through the GOT: the original's is file-local
             return f"reinterpret_cast<void*>(&{cal.name})", 16, "void*"
+        if op == "memptr":
+            cal = self.env.callee(v.imm)
+            return f"&{cal.cls}::{cal.name}", 15, self.tname(self.node(v), 16)
         if op == "got":
             g = self.global_(v)
             t = self.vtype(v)
+            if "::" in g:
+                t = t if t.endswith("*") and t != "void*" else "u8*"
+                return f"const_cast<{t}>(&{g})", 16, t
             return f"&{g}", 15, t if t.endswith("*") and t != "void*" else "u8*"
         if op == "addr":
             g = self.data(v.imm)
@@ -1462,11 +1524,31 @@ class Emitter(Ctors):
             return self.make(ty, a[0]), 16, ty
         if op == "rebase":
             return f"{p(self.cast(ex(a[0]), 'u8*'), 12)} - {-v.imm:#x}", 12, "u8*"
+        if op == "same":
+            e = self.cast(ex(a[0]), PIA_RESULT + "*")
+            return f"{e[0][1:] if e[0].startswith('&') else '*' + p(e, 15)} == {self.make(PIA_RESULT, a[1].a[0])}", 7, "bool"
         if op == "iskind":
             self.kinds = True
             return f"Unk_IsKind({ex(a[0], 'Unk_239a418_Type*')[0]}, {ex(a[1], 'Unk_239a418_Type*')[0]})", 16, "bool"
         if op == "casok":
             return self.casok[a[0].n], 16, "bool"
+        if op == "lock":
+            self.kinds = True
+            by, own = v.imm
+            fn = "Unk_LockKnown" if own is None else "Unk_LockIf" if own else "Unk_LockWith"
+            self.helpers |= {"Unk_239a418_Held", fn}
+            if isinstance(by, str):
+                self.getters.add(by)
+            else:
+                if not self.env.callee(by.imm).ret:
+                    self.ret_override[by.n] = "bool" if own else "Unk_239a418_Type*"
+                by = self.call(by)[0].split("(")[0]
+            ty = self.vtype(v)
+            return f"{fn}<{ty[:-1]}, {by}>({ex(a[0], 'void*')[0]})", 16, ty
+        if op == "hash":
+            self.helpers.add("Unk_Hash")
+            more = "" if a[1].op == "const" and a[1].imm == BASIS else ", " + ex(a[1], "u64")[0]
+            return f"Unk_Hash({ex(a[0], 'const char*')[0]}{more})", 16, "u64"
         if op == "getter":
             self.getters.add(v.imm)
             root = v.imm == "Unk_239a418_RootType"
@@ -1495,6 +1577,8 @@ class Emitter(Ctors):
         if op == "part":
             k, size, _ = v.imm
             return f"{p(ex(a[0]), 16)}.field_{k * size:x}", 16, FT[size]
+        if op == "alloca":
+            return f"__builtin_alloca({self.num(a[0], 8)[0]})", 16, "void*"
         if op == "grow":
             self.helpers.add("Unk_Grow")
             return f"Unk_Grow({self.num(a[0], 8, False)[0]})", 16, "u64"
@@ -1877,6 +1961,12 @@ class Emitter(Ctors):
                     self.agreements[s, slot][0] if rt != "void" else rt, ats))
                 obj = "" if o[0] == "this" else self.p(o, 16) + "->"
                 return call(f"{obj}vf{slot}({', '.join(texts)})")
+            if ptr.op == "memfn":
+                self.helpers.add("Unk_Member")
+                ats, texts = self.args(args)
+                x, f = ptr.a
+                self.node(f).member = f"Unk_Member<{self.sname(self.struct(x))}, {rt} ({', '.join(ats)})>"
+                return f"({self.p(self.ex(x), 14)}->*{self.p(self.ex(f), 15)})({', '.join(texts)})", 16, rt
             ats, texts = self.args(c.a[1:])
             fn = self.ex(ptr)
             if not fn[2].endswith("*"):
@@ -2150,10 +2240,10 @@ class Emitter(Ctors):
                 x, ty = v.a[0], v.imm
                 e = self.ex(v.a[1])[0]
                 self.mention(e, here)
-                if x.op == "local":
+                if (x.op == "local" or x.op == "sret" and ty == PIA_RESULT == self.fret) and x.imm[0] not in self.opts.get("place", ()):
                     nm = self.object(x)
                     if nm in self.places or nm in self.once:
-                        raise LiftError("object built twice")
+                        nm = self.again(x, nm, here)
                     self.where(nm, here, "def")
                     self.once.add(nm)
                     out.append(("def", nm, ty, f"\0({e})", here))
@@ -2226,9 +2316,26 @@ class Emitter(Ctors):
                 out.append(("text", self.inline(v)[0] + ";", here))
             elif k == "store":
                 out.append(("text", self.store(s[1]) + ";", here))
+            elif k == "text":
+                v = s[1]
+                nm = self.object(v.a[0])
+                if nm in self.places or nm in self.once:
+                    raise Twice(v.a[0])
+                self.where(nm, here, "def")
+                self.once.add(nm)
+                self.cleared = True
+                out.append(("def", nm, self.types[nm], "{}", here))
+                out.append(("text", f'strcpy({nm}, "{self.env.data(v.imm[0])[1]}");', here))
             elif k == "clear":
                 self.cleared = True
                 out.append(("text", f"memset({self.ex(s[1].a[0], 'void*')[0]}, 0, {s[1].imm:#x});", here))
+            elif k == "inline":
+                out.append(("inline", self.stmts(s[1], here + (0,)), here))
+            elif k == "record":
+                self.helpers.add("Unk_Record")
+                x = s[1]
+                out.append(("text", f"Unk_Record({', '.join(self.ex(y)[0] for y in x.a)});", here))
+                self.mention(out[-1][1], here)
             elif k == "unfunc":
                 self.funcs = True
                 e = self.cast(self.ex(s[1].a[0]), "std::function<void()>*")
@@ -2372,10 +2479,10 @@ class Emitter(Ctors):
         self.ret_override[c.n] = ty
         e = self.call(c)
         self.mention(e[0], here)
-        if x.op == "local" and not self.opts.get("place"):
+        if x.op == "local" and x.imm[0] not in self.opts.get("place", ()):
+            if nm in self.places:
+                nm = self.again(x, nm, here)
             self.where(nm, here, "def")
-            if len(self.places[nm]) > 1:
-                raise LiftError("object built twice")
             self.once.add(nm)
             return ("def", nm, ty, e[0], here)
         self.placement = True
@@ -2383,10 +2490,25 @@ class Emitter(Ctors):
         self.mention(at, here)
         return ("text", f"new ({at}) {ty}({e[0]});", here)
 
+    def again(self, x, nm, here):
+        """The name of a second object in x's slot, in a scope that doesn't meet the first one's: the end
+        that two paths share is written once in each."""
+        at = [p for p, kind in self.places.get(nm, ()) if kind == "def"]
+        scope = at[-1][:-1] if at else ()
+        if x.op != "local" or nm not in self.once or not scope or here[:len(scope)] == scope or any(
+                p[:len(scope)] != scope for p, _ in self.places[nm]):
+            raise Twice(x)
+        self.counts["l"] += 1
+        new = f"l{self.counts['l']}"
+        self.objects[x.n], self.types[new], self.offsets[new] = new, self.types[nm], self.offsets[nm]
+        return new
+
     def structor(self, c, here):
         """The statement for a constructor or destructor call on a local object, None for others."""
         cal = self.env.callee(c.imm) if not c.snap else None
-        if cal is None or cal.kind not in ("ctor", "dtor") or not c.a or c.a[0].op != "local" or self.opts.get("place"):
+        if cal is None or cal.kind not in ("ctor", "dtor") or not c.a \
+                or c.a[0].op != "local" and not (c.a[0].op == "sret" and cal.kind == "ctor" and cal.cls == PIA_RESULT == self.fret) \
+                or c.a[0].imm[0] in self.opts.get("place", ()):
             return None
         nm = self.object(c.a[0])
         if self.types[nm] != cal.cls:
@@ -2397,7 +2519,7 @@ class Emitter(Ctors):
             self.callees[c.imm] = (cal, "void")
             return ("text", "", here)       # its scope's end
         if nm in self.places or nm in self.once:
-            raise LiftError("object built twice")
+            nm = self.again(c.a[0], nm, here)
         placement = self.placement
         t = self.call(c)[0]
         self.placement = placement
@@ -2681,7 +2803,7 @@ class Emitter(Ctors):
         for c in self.vals:
             if c.op == "call" and c.imm == self.f.addr and c.sret is None and not c.snap:
                 self.ret_override[c.n] = self.fret
-        self.bodies = {}
+        self.bodies, self.outlines = {}, {}
         for g, stmts in (self.layers or ((), ()))[0][:0:-1]:
             # a base's destructor that was inlined
             x0 = self.f.args["x0"].n
@@ -2693,7 +2815,10 @@ class Emitter(Ctors):
             self.names[x0] = mine
             self.places, self.once, self.marks = {}, set(), {}
         init = self.ctor_bodies(sig, ptexts) if self.ctor is not None else ""
-        lines = self.render(self.stmts(tree, ()), body)
+        stmts = self.stmts(tree, ())
+        if self.result in self.once:        # declared where it's built
+            body.remove(f"{self.fret} {self.result};")
+        lines = self.render(stmts, body)
         if self.clayers:
             lines = self.carried(lines)
         for nm, ty in self.types.items():
@@ -2998,10 +3123,15 @@ class Emitter(Ctors):
                 if v.op != "const" and self.node(v) is not t and self.node(v).ptr:
                     return "void*"
             return self.tname(t)
+        if self.shape.wide:
+            for v in vals:
+                if v.op == "callres":
+                    self.node(v).notbool |= not self.node(v).isbool
+            return "u64"
         if all(self.is_bool(v) for v in vals) and not (all(v.op == "const" for v in vals)
                                                        and len({v.imm for v in vals}) == 1):
             return "bool"
-        w = max((v.w for v in vals if v.op != "const"), default=max(v.w for v in vals))
+        w = max((v.w for v in vals if v.op != "const"), default=8 if self.shape.wide else max(v.w for v in vals))
         zero = {v.moved for v in vals if v.op == "const"} - {None}
         if len(zero) == 1:      # `mov w0, wzr` or `mov x0, xzr`
             w = 4 if zero == {"w"} else 8
@@ -3044,6 +3174,8 @@ class Emitter(Ctors):
             d = [p for p, kind in ps if kind == "def"]
             decl[nm] = (here, here in d and min(paths) == here)
             if nm in self.once and not decl[nm][1]:
+                if nm in self.offsets:
+                    raise Twice(Val("local", (), 8, (self.offsets[nm], 8)))
                 raise LiftError("object built out of its scope")
         if self.opts.get("slots", True):
             decl = self.slots_order(decl)
@@ -3075,6 +3207,10 @@ class Emitter(Ctors):
                 elif s[0] == "text":
                     if s[1]:
                         lines.append(ind + s[1])
+                elif s[0] == "inline":
+                    n = len(lines)
+                    block(s[1], "    ", here)
+                    lines[n:] = [ind + self.outlined(lines[n:])]
                 elif s[0] == "scope":
                     if s is ss[-1]:
                         block(s[1], ind, here)
@@ -3117,6 +3253,29 @@ class Emitter(Ctors):
             if v.n in self.shape.finds and v.op == "phi":
                 lines = self.iterated(lines, self.phi_name(v)[0])
         return lines
+
+    def outlined(self, lines):
+        """A call of an inline function with these lines, what a constructor does. Its parameters are
+        what they name of the function's locals and parameters."""
+        text = "\n".join(lines)
+        names = {nm: ty for nm, _, ty in self.names.values()}
+        names |= {f"a{i}": ty for i, ty in enumerate(self.sig.params)} | self.types
+        params, args = [], []
+        for nm in sorted({*re.findall(r"(?<![.>\w])[a-z]\w*", text)} & {*names, "this"}):
+            ty = names.get(nm, f"{self.sig.cls}*")
+            if re.search(rf"^ *{re.escape(self.decl(ty, nm))}[; (=]", text, re.M):
+                continue            # one of its own
+            if re.search(rf"^ *{nm} (?:=|\S=) |[+-]{{2}}{nm}\b", text, re.M):
+                raise LiftError("inlined function that sets a local")
+            if nm in self.offsets or nontrivial(ty):
+                ty += "&"
+            args.append(nm)
+            if nm == "this":
+                text, nm = re.sub(r"\bthis\b", "owner", text), "owner"
+            params.append(self.decl(ty, nm))
+        key = f"Unk_{self.f.addr - self.env.base:x}_Make" + (str(len(self.outlines)) if self.outlines else "")
+        self.outlines[key] = f"inline void {key}({', '.join(params)}) {{\n{text}\n}}\n"
+        return f"{key}({', '.join(args)});"
 
     def slots_order(self, decl):
         """The declarations with the stack objects by their address: clang gives the first the highest."""
@@ -3163,7 +3322,7 @@ class Emitter(Ctors):
 
     @staticmethod
     def decl(ty, nm):
-        return f"{ty} {nm}"
+        return f"{ty} {nm}" if not ty.startswith("char[") else f"char {nm}{ty[4:]}"
 
     # ---- declarations
     def declarations(self):
@@ -3174,6 +3333,10 @@ class Emitter(Ctors):
         for s in roots:
             if not s.scalar and (s.fields or s.virt or s.sub or s.named or s.name):
                 nm = self.sname(s)
+                if nm.startswith("char["):
+                    if s.fields or s.virt:
+                        raise LiftError("fields of a text")
+                    continue
                 if s.ref or nm.startswith(REF) and nm in used:
                     d.types.add(nm)
                     continue
@@ -3232,6 +3395,7 @@ class Emitter(Ctors):
             d.bodies = self.bodies
         elif self.plan is not None:
             self.member_class(d)
+        d.bodies = d.bodies | self.outlines
         for t, (cal, rt) in self.callees.items():
             nr = "[[noreturn]] " if self.env.noreturn(t) else ""
             if cal.cls:
@@ -3248,6 +3412,8 @@ class Emitter(Ctors):
         for g, (t, base) in self.arrays.items():
             hid = ' __attribute__((visibility("hidden")))' if base.op == "addr" else ""
             d.ext[g] = f"extern {'const ' if self.env.is_rodata(base.imm) else ''}{t} {g}[]{hid};"
+            if "::" in g:
+                d.ext[g] = self.in_namespace(d.ext[g], g)
         for g, (v, hidden) in self.globals.items():
             if g in self.arrays:
                 raise LiftError("array and object")
@@ -3255,6 +3421,8 @@ class Emitter(Ctors):
             ty = self.sname(t.st) if t.st is not None else "u8"
             hid = ' __attribute__((visibility("hidden")))' if hidden else ""
             d.ext[g] = f"extern {ty} {g}{hid};" if g != "__dso_handle" else f'extern "C" void* {g}{hid};'
+            if "::" in g:           # another module's
+                d.ext[g] = self.in_namespace(f"extern const {ty} {g};", g)
         if self.shape.locked:
             self.getters |= {k for k, at in self.shape.locked.items() if at is None}
             for k, at in self.shape.locked.items():
@@ -3287,8 +3455,8 @@ class Emitter(Ctors):
             d.raw["Unk_239a418_Ref"] = CLASS
         d.raw.update(self.results)
         for nm in self.helpers:
-            d.raw[nm] = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Grow": GROW, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS}[nm]
-        if self.classy or self.helpers - {"Unk_Bits", "Unk_FromBits"}:
+            d.raw[nm] = HELPERS[nm]
+        if self.classy or self.helpers & {"Unk_Retain", "Unk_Release"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
             d.includes.add("<functional>")
@@ -3314,6 +3482,12 @@ class Emitter(Ctors):
         if d.ext.pop("abort", None):
             d.includes.add("<stdlib.h>")
         return d
+
+    @staticmethod
+    def in_namespace(decl, name):
+        """The declaration of what has the qualified name, in its namespaces."""
+        *outer, nm = name.split("::")
+        return "".join(f"namespace {x} {{ " for x in outer) + decl.replace(name, nm) + " }" * len(outer)
 
     def type_getters(self, d, methods):
         """The type getters the function inlines, each constructing its static from its parent's."""

@@ -24,6 +24,14 @@ class LiftError(Exception):
     """The function uses something the lifter doesn't model."""
 
 
+class Twice(LiftError):
+    """A stack object is built on several paths: in place, then, not where it's declared."""
+
+    def __init__(self, x):
+        super().__init__("object built twice")
+        self.at = x.imm[0]
+
+
 COND_INV = {"eq": "ne", "ne": "eq", "hi": "ls", "ls": "hi", "hs": "lo", "lo": "hs", "gt": "le", "le": "gt",
             "ge": "lt", "lt": "ge", "mi": "pl", "pl": "mi", "vs": "vc", "vc": "vs"}
 CALLEE_SAVED = {f"x{i}" for i in range(19, 31)} | {f"d{i}" for i in range(8, 16)}
@@ -200,6 +208,7 @@ class Builder:
         self.f = Func(addr, len(code))
         self.const_memo = {}
         self.va = ()
+        self._places = None
         self.slots: dict[int, int] = {}
 
     # ---- CFG
@@ -223,7 +232,7 @@ class Builder:
                     raise LiftError("undecoded word")
                 insns += got
                 pc += 4
-        insns = self.atomics(insns)
+        insns = self.allocas(self.atomics(insns))
         self.backs = {_imm(o[2]) for _, m, o in insns if m == "sub" and len(o) == 3 and o[2][0] == "#" and "sp" not in o}
         self.negative = any(m == "ldr" and re.fullmatch(r"\[x(19|2\d), #-0x\w+\]!|\[x(19|2\d), #-\d\]!", o[1]) for _, m, o in insns)
         tables = self.jump_tables(insns, end)
@@ -473,6 +482,16 @@ class Builder:
                 if ops:
                     written.add(ops[0].replace("w", "x"))
 
+    def after_formats(self, x, k):
+        """How many of the k last instructions of x follow the last call with variable arguments whose format
+        isn't among them: two such calls don't take the same arguments."""
+        for i in range(len(x) - 1, len(x) - 1 - k, -1):
+            mn, ops = x[i]
+            if mn == "bl" and (n := self.env.variadic(_imm(ops[0]))) is not None and not any(
+                    q[1] and q[1][0] == f"x{n}" for q in x[len(x) - k:i]):
+                return len(x) - 1 - i
+        return k
+
     def join(self, blocks, t, g) -> bool:
         for i, a in enumerate(g):
             for b in g[i + 1:]:
@@ -480,6 +499,7 @@ class Builder:
                 k = 0
                 while k < min(len(x), len(y)) and x[-1 - k] == y[-1 - k]:
                     k += 1
+                k = self.after_formats(x, k)
                 if t[0] == "b" and not any(q[0] in ("cmp", "cmn", "tst", "ccmp", "ccmn", "fcmp", "subs", "ands")
                                            for q in x[len(x) - k:]):
                     continue
@@ -509,6 +529,36 @@ class Builder:
                 return True
         return False
 
+    @staticmethod
+    def allocas(insns):
+        """`mov x8, sp ; sub x19, x8, x9 ; mov sp, x19`, an `alloca(n)` of x9 bytes, as one pseudo instruction
+        (`alloca` x19, x9). x29 addresses the frame's other objects."""
+        out = list(insns)
+        for i, (_, mn, ops) in enumerate(insns):
+            if mn != "mov" or ops[0] != "sp" or ops[1] == "x29":
+                continue
+            for k in range(i - 1, max(-1, i - 60), -1):
+                _, m, o = insns[k]
+                if m == "sub" and o[0] == ops[1] and o[1] != "sp":
+                    at = next((j for j in range(k - 1, max(-1, k - 40), -1) if insns[j][2][:1] == [o[1]]), None)
+                    if at is None or insns[at][1:] != ("mov", [o[1], "sp"]):
+                        break
+                    out[at] = (insns[at][0], "nop", [])
+                    out[k] = (insns[k][0], "alloca", [o[0], *o[2:]])
+                    out[i] = (insns[i][0], "nop", [])
+                    break
+                if o and o[0] == ops[1] and not m.startswith(("st", "cmp", "cb", "tb")):
+                    break
+        return out
+
+    def rounded(self, v):
+        """n of the size `(n + 15) & ~15` that an alloca takes off sp."""
+        if v.op == "and" and v.a[1].op == "const" and not v.a[1].imm & 15 and not (m := v.a[1].imm | 15) & (m + 1):
+            x = v.a[0]
+            if x.op == "add" and x.a[1].op == "const" and x.a[1].imm >= 15:
+                return self.binop("add", x.a[0], self.const(x.a[1].imm - 15, 8))
+        return v
+
     ORDERS = {("ldaxr", "stlxr"): "ACQ_REL", ("ldxr", "stxr"): "RELAXED", ("ldaxr", "stxr"): "ACQUIRE",
               ("ldxr", "stlxr"): "RELEASE"}
 
@@ -517,6 +567,18 @@ class Builder:
             return self.exclusives(insns)
         except IndexError:
             raise LiftError("exclusive access") from None
+
+    @staticmethod
+    def retried(insns, rest, fail):
+        """Whether `mov w26, w8; cbnz w10, head`, after a weak store, does what a failed comparison does
+        too: `clrex; mov w26, w8`, and on to the head."""
+        n = next((i for i, x in enumerate(rest) if x[1] != "mov"), len(rest))
+        at = next((i for i, x in enumerate(insns) if x[0] == _imm(fail[2][0])), None)
+        if n == len(rest) or rest[n][1] != "cbnz" or at is None or insns[at][1] != "clrex":
+            return False
+        theirs = insns[at + 1:at + 2 + n]
+        return len(theirs) == n + 1 and [x[1:] for x in theirs[:n]] == [x[1:] for x in rest[:n]] and (
+            theirs[n][1] == "b" and theirs[n][2][0] == rest[n][2][1] or theirs[n][0] == _imm(rest[n][2][1]))
 
     def exclusives(self, insns):
         """The exclusive-access loops as one pseudo instruction each: `rmw` (order, size,
@@ -783,6 +845,9 @@ class Builder:
             return self.f.args[r]
         if r[0] == "x" and int(r[1:]) < 8 or r[0] == "d" and int(r[1:]) < 8:
             v = Val("arg", w=8, imm=r, fp=r[0] == "d", blk=self.f.entry)
+        elif r[0] == "s" and r[1:].isdigit() and (q := "p" + r[1:]) in (places := self.own_places()):
+            return self.f.args.get(q) or self.f.args.setdefault(
+                q, Val("arg", w=8, imm=q, fp=places[q] in ("f32", "f64"), blk=self.f.entry))
         elif r in CALLEE_SAVED or r == "x30":
             v = Val("init", w=8, imm=r, blk=self.f.entry)
         elif r == "x8":
@@ -791,6 +856,13 @@ class Builder:
             v = Val("undef", w=8, imm=r, blk=self.f.entry)
         self.f.args[r] = v
         return v
+
+    def own_places(self):
+        """The function's parameters by where they come: a register or `p<offset>` in the caller's frame."""
+        if self._places is None:
+            sig = self.env.own(self.f.addr)
+            self._places = dict(zip(sig.regs(), ([""] if sig.cls and not sig.static else []) + sig.params))
+        return self._places
 
     # ---- register reads by operand
     def new(self, op, a=(), w=8, imm=None, fp=False):
@@ -1100,13 +1172,28 @@ class Builder:
             raise LiftError("reads its stack")
         if w == 16:
             return v                # a register with whatever it held
+        if v.op == "arg" and v.imm[0] == "p":
+            if fp or v.fp:
+                if fp != v.fp:
+                    raise LiftError("stack slot of mixed types")
+                return self.new("fview", [v], 4, fp=True) if size == 4 else v
+            if size == 8:
+                return v
+            v = self.trunc(v)
+            if sign:
+                v = self.new("sext", [v], w, 8 * size) if size < w else v
+            return v
+        if v.op == "low":
+            raise LiftError("stack slot of mixed types")
         if sign or size != w or v.fp != fp and v.op != "phi" or v.w != w and v.op != "phi":
             raise LiftError("stack slot of mixed types")
         return v
 
     def slot_write(self, off, v, size):
         if size != v.w and size != 16:
-            raise LiftError("narrow stack store")
+            if v.fp or size > v.w:
+                raise LiftError("narrow stack store")
+            v = self.new("low", [v], v.w)       # what the ninth argument is, or another narrow one, for a call
         self.write(self.cur, f"s{off}", v)
 
     def flags(self, kind, a, b, res=None):
@@ -1174,17 +1261,14 @@ class Builder:
         if sig is not None:
             args = []
             for r in sig:
-                v = self.get(r)
+                v = self.stack_arg(r) if r[0] == "p" else self.get(r)
                 args.append(v)
                 if v.op == "const" and not v.imm and r[0] in "wx":
                     self.f.zeros.append((target, r, self.read(self.cur, "x" + r[1:]).w))
             self.va = ()
             k = self.env.variadic(target)
             if k is not None:
-                fmt = self.address_of(args[k])
-                if fmt is None:
-                    raise LiftError("format that isn't a literal")
-                self.va = tuple(self.env.format_types(fmt))
+                self.va = self.formats(args[k])
                 x, d = len(args), 0
                 for t in self.va:
                     if t == "f64":
@@ -1200,6 +1284,43 @@ class Builder:
             return args, None
         return [], snap
 
+    def formats(self, v):
+        """The argument types that the format v asks for: one literal, or some that ask for the same."""
+        found, seen, work = set(), set(), [v]
+        while work:
+            v = self.resolve(work.pop())
+            if v.n in seen:
+                continue
+            seen.add(v.n)
+            if v.op == "phi":           # one of a loop that isn't complete has what comes before the loop
+                work += v.a or [p.regs[v.imm] for p in v.blk.pred if v.imm in p.regs]
+            elif v.op == "select":
+                work += v.a[1:]
+            elif (at := self.address_of(v)) is not None:
+                found.add(tuple(self.env.format_types(at)))
+            else:
+                raise LiftError("format that isn't a literal")
+        if len(found) != 1:
+            raise LiftError("format that isn't a literal")
+        return found.pop()
+
+    def stack_arg(self, r):
+        """What a call finds in its caller's frame: `pw8` is the 32-bit integer at sp + 8."""
+        kind, v = r[1], self.read(self.cur, f"s{self.sp + int(r[2:])}")
+        if v.op in ("undef", "init"):
+            raise LiftError("argument on the stack that isn't stored")
+        v = v.a[0] if v.op == "low" else v
+        if kind in "sd":
+            w = 4 if kind == "s" else 8
+            if v.op == "const":
+                return self.new("fconst", (), w, struct.unpack("<f" if w == 4 else "<d", v.imm.to_bytes(8, "little")[:w])[0], fp=True)
+            if not v.fp:
+                raise LiftError("stack slot of mixed types")
+            return v if v.w == w or v.op == "phi" else self.new("fview", [v], w, fp=True)
+        if v.fp:
+            raise LiftError("stack slot of mixed types")
+        return (self.trunc(v) if v.w == 8 else v) if kind == "w" else self.zext(v) if v.w == 4 else v
+
     def address_of(self, v):
         v = self.resolve(v)
         return v.imm if v.op in ("got", "addr") else None
@@ -1207,6 +1328,8 @@ class Builder:
     def do_call(self, target, ptr=None, tail=False, br=None, br_reg=None):
         args, snap = self.call_args(target)
         x8 = self.cur.regs.get("x8")
+        if x8 is None and target is not None and self.env.takes_x8(target):
+            x8 = self.read(self.cur, "x8")      # set before a branch
         x8 = self.resolve(x8) if x8 is not None else None
         c = self.new("call", args, 8, target)
         if target is not None:
@@ -1350,6 +1473,9 @@ class Builder:
                 v2 = const(_imm(ops[1]) << (_imm(ops[2].split()[1]) if len(ops) > 2 else 0), W)
             else:
                 v2 = self.shifted([ops[0]] + ops[1:], 1)
+            if mn == "cmn" and v2.op != "const":
+                self.flags("add", a, v2, self.binop("add", a, v2))
+                return False
             if mn == "cmn":
                 if v2.op == "const":
                     v2, mn = const(-v2.imm, W), "cmp"
@@ -1373,6 +1499,8 @@ class Builder:
             if mn == "bics":
                 self.flags("and", a, v2)
             put(ops[0], self.binop(op, a, v2))
+        elif mn == "alloca":
+            put(ops[0], self.effect(self.new("alloca", [self.rounded(self.shifted([ops[0], *ops[1:]], 1))], 8)))
         elif mn == "mvn":
             v2 = self.shifted(ops, 1)
             put(ops[0], self.new("not", [v2], W))
@@ -1585,7 +1713,7 @@ class Builder:
                     raise LiftError("jump table's index")
                 b.term = ("switch", x.a[0])
                 return True
-            if v.op != "load":
+            if v.op not in ("load", "phi"):
                 raise LiftError("jump table")
             c = self.do_call(None, v, tail=True, br=int(ops[0][1:]), br_reg=int(ops[0][1:]))
             b.term = ("tail", c)

@@ -20,10 +20,10 @@ from nx.nso import Nso  # noqa: E402
 
 from . import layouts, names, sigs  # noqa: E402
 from .classes import Classes  # noqa: E402
-from .names import IMPORTED, IMPORTS_AT  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
 
+IMPORTS = 0x9000000000       # addresses that stand for other modules' objects
 # SDK types passed by value in a register: name -> (its register's type, its declaration)
 EMPTY_STRING = 0x1B015DE     # what every `""` in game code points at
 BYVALUE = {"nn::os::TlsSlot": ("u32", "struct TlsSlot {\n    u32 _innerValue;\n};\n"),
@@ -107,17 +107,18 @@ class Sig:
         return out
 
     def regs(self) -> list[str]:
-        out, x, d = [], 0, 0
-        if self.cls and not self.static:
-            out.append("x0")
-            x = 1
-        for p in self.flat():
-            if p in FP:
+        """Where each parameter comes: `x0`.., `d0`.., the others in the caller's frame: `p0`, `p8`.."""
+        out, x, d, p = [], 0, 0, 0
+        for t in ([None] if self.cls and not self.static else []) + self.flat():
+            if t in FP and d < 8:
                 out.append(f"d{d}")
                 d += 1
-            else:
+            elif t not in FP and x < 8:
                 out.append(f"x{x}")
                 x += 1
+            else:
+                out.append(f"p{p}")
+                p += 8
         return out
 
     def reads(self) -> list[str]:
@@ -125,7 +126,9 @@ class Sig:
         out = []
         ps = ([None] if self.cls and not self.static else []) + self.flat()
         for r, p in zip(self.regs(), ps):
-            if r[0] == "d":
+            if r[0] == "p":
+                out.append("p" + (FP[p] if p in FP else "w" if p in GP else "x") + r[1:])
+            elif r[0] == "d":
                 out.append(FP[p] + r[1:])
             else:
                 out.append(("w" if p in GP else "x") + r[1:])
@@ -269,6 +272,7 @@ class Env:
         self.functions = mod["functions"]
         self.sizes = dict(mod["functions"])
         nso = Nso(nso_path("sword").read_bytes())
+        self.imports, self.import_at, self.formats = {}, {}, set()
         self.dyn = DynInfo(nso, img, mod["text_end"])
         self.text_end = mod["text_end"]
         self.ro = mod["rodata"]
@@ -308,6 +312,7 @@ class Env:
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
+        self.stacked()
         self.calls = self.sites()
         for a in self.inferred:
             if a in self.calls:
@@ -744,6 +749,28 @@ class Env:
                 have[r] = [t for t in have[r] if t not in FP] + mine + old[len(mine):]
         return have
 
+    def stacked(self):
+        """Adds the parameters on the stack to the inferred signatures."""
+        from .stackargs import stack_params
+        p = CACHE / "lift-stackargs.pickle"
+        if p.exists():
+            have = pickle.loads(p.read_bytes())
+        else:
+            have = {a: ps for a, s in self.functions
+                    if s >= 4 and a + s <= self.text_end and (ps := stack_params(self.img, a, s))}
+            p.write_bytes(pickle.dumps(have))
+        for a, ps in have.items():
+            sig = self.inferred.get(a)
+            if sig is None:
+                continue
+            ints, fps = [t for t in sig if t not in ("f32", "f64")][:8], [t for t in sig if t in ("f32", "f64")][:8]
+            if any(t in ("f32", "f64") for t in ps):
+                if len(fps) < 8:
+                    continue
+            if any(t not in ("f32", "f64") for t in ps):
+                ints += ["u64"] * (8 - len(ints))
+            self.inferred[a] = ints + fps + ps
+
     def fp_params(self, a):
         """The s/d registers read before they're written, along the straight code."""
         live, written = {}, set()
@@ -926,9 +953,11 @@ class Env:
 
     def format_types(self, a: int) -> list[str]:
         """The argument types the format string at a asks for."""
-        kind, text = self.data(a)
-        if kind != "str":
+        end = self.img.find(b"\0", a - BASE)
+        if not self.is_rodata(a) or not re.fullmatch(rb"[\t\n\r -~\x80-\xff]*", self.img[a - BASE:end]):
             raise LiftError("format that isn't a literal")
+        text = self.img[a - BASE:end].decode("latin-1")
+        self.formats.add(a)
         out = []
         for flags, long, conv in re.findall(r"%([-+ #0]*(?:\*|\d*)(?:\.(?:\*|\d*))?)(hh|h|ll|l|z|j|t|L)?(.)", text):
             if conv == "%":
@@ -1003,13 +1032,20 @@ class Env:
         if v is None:
             return None
         if isinstance(v, str):
-            if v not in IMPORTED:
-                raise LiftError("imported object")
-            return BASE + IMPORTS_AT + 0x1000 * list(IMPORTED).index(v)
+            return self.imported(v)
         return v + BASE
 
+    def imported(self, name: str) -> int:
+        """An address that stands for an object of another module (the SDK's constants)."""
+        text = self.dem(name)
+        if not name.startswith("_ZN") or not re.fullmatch(r"\w+(::\w+)+", text):
+            raise LiftError("imported object")
+        a = self.import_at.setdefault(text, IMPORTS + (len(self.import_at) << 24))
+        self.imports[a] = text
+        return a
+
     def is_rodata(self, a: int) -> bool:
-        return self.ro[0] <= a - BASE < self.ro[1]
+        return a in self.imports or self.ro[0] <= a - BASE < self.ro[1]
 
     def float_at(self, a: int, w: int) -> float:
         return struct.unpack_from("<f" if w == 4 else "<d", self.img, a - BASE)[0]
@@ -1023,9 +1059,11 @@ class Env:
 
     def data(self, a: int):
         """("str", literal) or ("sym", name) for the address of data."""
+        if a >= IMPORTS:
+            if a not in self.imports:
+                raise LiftError("imported object")
+            return "sym", self.imports[a]
         r = a - BASE
-        if r >= IMPORTS_AT and not r % 0x1000:
-            return "sym", list(IMPORTED.values())[(r - IMPORTS_AT) // 0x1000]
         if r < self.text_end:
             if r in self.by_addr:
                 return "func", a
@@ -1043,8 +1081,11 @@ class Env:
         if self.is_rodata(a):
             import segments
             text = segments.c_string(self.img, r, *self.ro)
+            if text is None and a in self.formats:
+                raw = self.img[r:self.img.find(b"\0", r)]
+                text = "".join(chr(c) if 32 <= c < 127 or c == 10 else f"\0{c:03o}" for c in raw)
             if text is not None:
-                return "str", text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+                return "str", text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\0", "\\")
         elif not self.data_range[0] <= r < self.data_range[1]:
             raise LiftError("odd address")
         return "sym", f"Unk_{r:x}"

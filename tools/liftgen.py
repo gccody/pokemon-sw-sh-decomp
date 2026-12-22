@@ -40,7 +40,7 @@ from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift.emit import Emitter  # noqa: E402
 from lift.env import FP, Env  # noqa: E402
 from lift import search  # noqa: E402, I001
-from lift.ir import Builder, LiftError  # noqa: E402
+from lift.ir import Builder, LiftError, Twice  # noqa: E402
 
 ENV: Env | None = None
 SYMS = None
@@ -90,6 +90,11 @@ VARIANTS = [
     {"vptrs": False},
     {"arms": False},
     {"slots": False},
+    {"last": True},
+    {"trees": False},
+    {"lives": False},
+    {"tests": False},
+    {"hashes": False},
     {"copy": 0},
     {"copy": 0x10},
     {"nests": False},
@@ -234,8 +239,8 @@ def lift(addr: int, opts=None):
         try:
             return e.run()
         except LiftError as x:
-            if str(x).startswith("object built") and not opts.get("place"):
-                opts["place"] = True    # built on several paths: in place, not where it's declared
+            if isinstance(x, Twice) and x.at not in opts.get("place", ()):
+                opts["place"] = (*opts.get("place", ()), x.at)
             elif str(x).startswith("goto") and "unthread" not in opts:
                 opts["unthread"] = True
             elif str(x).startswith("goto") and "dup" not in opts:
