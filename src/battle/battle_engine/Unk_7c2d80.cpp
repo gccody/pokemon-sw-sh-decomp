@@ -20,7 +20,7 @@ u16 Unk_7eef40_getField70(const Unk_7eef40* self);
 // Declared as src/unsorted/leaf/Unk_7c2d90.cpp names them.
 u32 Unk_7fa500(u32 rule, u32 position);
 u32 Unk_7fa580(u32 rule, u8 arg1, u32 arg2);
-u32 Unk_7fbd00(u32 rule, u8 arg1, u32 arg2, u32 arg3);
+u32 Unk_7fbd00(u32 rule, u8 arg1, u32 arg2, u8 arg3);
 
 u32 Unk_8048c0(u8 value);
 s32 Unk_7ed4d0(Unk_7ecc90_Con* self, u8 client, u8 pokeId);
@@ -28,7 +28,7 @@ u8 Unk_7c9b60(void* self, u8 client, u8 index);
 u8 Unk_7cb540(const Unk_7c2d80_Main* self, u8 position);
 bool Unk_7faf80(u32 rule, u8 arg1, u32 client);
 u8 Unk_804920(u8 value);
-u32 Unk_7fb890(u32 rule, u8 arg1, u32 arg2, u32 arg3);
+u32 Unk_7fb890(u32 rule, u8 arg1, u32 arg2, u8 arg3);
 u32 Unk_7f9a10(u32 rule, u8 arg1, u32 arg2);
 u32 Unk_7f9ac0(u32 rule, u8 arg1, u8 position);
 u32 Unk_1367100(void* self, u16 arg1, u16 arg2, bool arg3);

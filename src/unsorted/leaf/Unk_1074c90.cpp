@@ -201,7 +201,7 @@ struct Unk_1075070 {
 PKMN_OFFSET_ASSERT(Unk_1075070, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1075070, field_4, 0x4);
 
-void Unk_8ddcc0(u32, u8);
+void Unk_8ddcc0(u16, u8);
 
 // 0x7101075070
 void Unk_1075070_call(const Unk_1075070* self) {

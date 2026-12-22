@@ -393,35 +393,6 @@ struct Unk_239be78 : Unk_239be78_0, Unk_239be78_48, Unk_239be78_50 {
 struct Unk_609f30_Self_210;
 struct Unk_609f30_Self_228;
 struct Unk_609f30_Self_260;
-struct Unk_239b8d8 {
-    ~Unk_239b8d8();
-    u64 _0[0x42];
-    Unk_609f30_Self_210* field_210;
-    Unk_609f30_Self_210* field_218;
-    u64 field_220;
-    Unk_609f30_Self_228* field_228;
-    u8 _230[0x14];
-    u8 field_244[0x1c];
-    Unk_609f30_Self_260* field_260;
-};
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_210, 0x210);
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_218, 0x218);
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_220, 0x220);
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_228, 0x228);
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_244, 0x244);
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_260, 0x260);
-struct Unk_609f30_Self_260_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_609f30_Self_210_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_609f30_Self_210_0;
 struct Unk_609f30_Self_210 {
     Unk_609f30_Self_210_0* field_0;
@@ -443,44 +414,6 @@ struct Unk_609f30_Self_210_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_609f30_Self_210_0, field_48, 0x48);
-struct Unk_239c100_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    u8 _8[0x40];
-};
-struct Unk_239c100_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-    virtual void vf48_4();
-    virtual void vf48_5();
-};
-struct Unk_239c100_50 {
-    virtual void vf50_0();
-    virtual void vf50_1();
-    virtual void vf50_2();
-};
-struct Unk_239c100 : Unk_239c100_0, Unk_239c100_48, Unk_239c100_50 {
-    void vf0();
-    Unk_239c100() {}
-};
 struct Unk_239c658;
 struct Unk_60e130_Self_8 {
     virtual void vf0();
@@ -1163,43 +1096,6 @@ u64 Unk_6039f0(void* a0, u64 a1) {
     u64 r2 = reinterpret_cast<Unk_6039f0_Local38_0_48*>(&p3->field_48)->vf3();
     l0 = nullptr;
     return r2;
-}
-
-// 0x7100609f30
-void Unk_609f30(void* a0) {
-    new (a0) Unk_239c100;
-    Unk_609f30_Self_260* p0 = static_cast<Unk_239b8d8*>(a0)->field_260;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_609f30_Self_260_48*>(&p0->field_48)->vf3();
-        static_cast<Unk_239b8d8*>(a0)->field_260 = nullptr;
-    }
-    Unk_5cf8d0(reinterpret_cast<nn::os::LightEventType*>(static_cast<Unk_239b8d8*>(a0)->field_244));
-    Unk_609f30_Self_210* p1 = static_cast<Unk_239b8d8*>(a0)->field_210;
-    if (p1 != nullptr) {
-        Unk_609f30_Self_210* p2 = static_cast<Unk_239b8d8*>(a0)->field_218;
-        if (p2 != p1) {
-            Unk_609f30_Self_210* p3 = p2;
-            Unk_609f30_Self_210* p4 = p2;
-            do {
-                Unk_609f30_Self_210_0* p5 =
-                    reinterpret_cast<Unk_609f30_Self_210*>(reinterpret_cast<u8*>(p4) - 0x8)
-                        ->field_0;
-                Unk_609f30_Self_210* p6 =
-                    reinterpret_cast<Unk_609f30_Self_210*>(reinterpret_cast<u8*>(p4) - 0x8);
-                if (p5 != nullptr) {
-                    reinterpret_cast<Unk_609f30_Self_210_0_48*>(&p5->field_48)->vf3();
-                    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x8) = 0;
-                }
-                p3 = p6;
-                p4 = p6;
-            } while (p1 != p4);
-        }
-        void* p7 = static_cast<Unk_239b8d8*>(a0)->field_210;
-        static_cast<Unk_239b8d8*>(a0)->field_218 = p1;
-        u64 v0 = static_cast<Unk_239b8d8*>(a0)->field_220;
-        static_cast<Unk_239b8d8*>(a0)->field_228->vf3(p7, v0 - reinterpret_cast<u64>(p7), 8);
-    }
-    static_cast<Unk_239b8d8*>(a0)->~Unk_239b8d8();
 }
 
 // 0x710060e130

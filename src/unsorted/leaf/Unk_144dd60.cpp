@@ -11,7 +11,7 @@ struct Unk_144dd60 {
 };
 PKMN_OFFSET_ASSERT(Unk_144dd60, field_78, 0x78);
 
-void Unk_1446ed0(void*, u64);
+void Unk_1446ed0(void*, u32);
 
 // 0x710144dd60
 void Unk_144dd60_call(const Unk_144dd60* self, u64 value) {

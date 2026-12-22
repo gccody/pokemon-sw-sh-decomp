@@ -445,7 +445,7 @@ bool Unk_eb6530(void*);
 u32 Unk_8dfba0(u64, u32);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 u32 Unk_762930_call(const Unk_762930*);
-bool Unk_8ddcc0(u32, u8);
+bool Unk_8ddcc0(u16, u8);
 u32 Unk_762940_call(const Unk_762940*);
 inline Unk_23bb988_Base::Unk_23bb988_Base() : Unk_23f4318() {
     field_60 = 0;

@@ -76,7 +76,7 @@ PKMN_OFFSET_ASSERT(Unk_faaee0_Self_0, field_7c, 0x7c);
 PKMN_OFFSET_ASSERT(Unk_faaee0_Self_0, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_faaee0_Self_0, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_faaee0_Self_0, field_348, 0x348);
-void Unk_fa95d0(void*, u32, u32, u32, u32, void*, u32, void*, u64, u64);
+void Unk_fa95d0(void*, bool, bool, bool, u32, void*, u32, void*, u64, u64);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_eb6230(void*, u32);

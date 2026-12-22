@@ -136,7 +136,7 @@ PKMN_OFFSET_ASSERT(Unk_9b61c0_S0, field_48, 0x48);
 void Unk_9411c0(void*);
 bool Unk_97ef10(void*);
 u8 Unk_981b70(Unk_23c4ef0_Poke*);
-u16 Unk_95c030(u64, u32);
+u16 Unk_95c030(u64, u16);
 void Unk_946a70(void*);
 void Unk_95a2a0(void*, u32, bool);
 extern Unk_27d6000_Data Unk_27d6000 __attribute__((visibility("hidden")));

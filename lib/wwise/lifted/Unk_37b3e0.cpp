@@ -15,7 +15,7 @@ struct Unk_37b3e0_Self {
 PKMN_OFFSET_ASSERT(Unk_37b3e0_Self, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_37b3e0_Self, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_37b3e0_Self, field_f8, 0xf8);
-void Unk_3b1560(void*, u64, void*);
+void Unk_3b1560(void*, u32, void*);
 
 // 0x710037b3e0
 u32 Unk_37b3e0(Unk_37d6b0_T* a0, u64 a1, u64 a2, u64 a3) {

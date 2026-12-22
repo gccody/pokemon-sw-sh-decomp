@@ -377,7 +377,7 @@ struct Unk_14c9740 {
 };
 PKMN_OFFSET_ASSERT(Unk_14c9740, field_58, 0x58);
 
-void Unk_14c9750(u64, u32, u8, u32);
+void Unk_14c9750(u64, u32, u8, u8);
 
 // 0x71014c9740
 void Unk_14c9740_call(const Unk_14c9740* self, u32 value, u8 arg2, u32 arg3) {

@@ -10,7 +10,7 @@
 void Unk_b426b0(void* self);
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_b3b9f0(void*, u32, u64);
+void Unk_b3b9f0(void*, bool, u64);
 
 // Lifted through their own placeholder structs (cast_member).
 struct Unk_b40d50 {

@@ -166,7 +166,7 @@ Unk_24df3c0_Data_8* Unk_3045e0(s32, u64);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
 template <class T0> struct Unk_Registered { static Unk_24df3c0_Data s_list; };
-void Unk_39b910(void*, u32, void*, void*, u32, u32, f32);
+void Unk_39b910(void*, u32, void*, void*, u32, bool, f32);
 void Unk_386530(u64, void*, u64, bool);
 extern Unk_24bd028_Data_0* Unk_24bd028 __attribute__((visibility("hidden")));
 void Unk_3cad80_set(Unk_3cad80*);

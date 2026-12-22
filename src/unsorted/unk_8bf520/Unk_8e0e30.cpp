@@ -9,7 +9,7 @@
 
 #include "unsorted/unk_8bf520/Unk_8e0670.h"
 
-bool Unk_8ddcc0(u32 index, u8 arg);
+bool Unk_8ddcc0(u16 index, u8 arg);
 
 // 0x71008e0e30
 u16 Unk_8e0e30(Unk_8e0670_Owner* self, u8 index) {

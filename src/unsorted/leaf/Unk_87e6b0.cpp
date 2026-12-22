@@ -810,7 +810,7 @@ const u8* Unk_8822c0_update(Unk_8822c0* self) {
     return Unk_23b5830;
 }
 
-void Unk_8822f0(void*, u32, u32);
+void Unk_8822f0(void*, u32, u8);
 
 // 0x71008822e0
 void Unk_8822e0_call(void* self, u64 value) {
@@ -829,7 +829,7 @@ const u8* Unk_882400_update(Unk_882400* self) {
     return Unk_23b5840;
 }
 
-void Unk_8822f0(void*, u32, u32);
+void Unk_8822f0(void*, u32, u8);
 
 // 0x7100882420
 void Unk_882420_call(void* self, u64 value) {

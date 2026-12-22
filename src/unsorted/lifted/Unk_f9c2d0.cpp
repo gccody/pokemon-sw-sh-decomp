@@ -294,7 +294,7 @@ struct Unk_f9c550_Self_88 {
 PKMN_OFFSET_ASSERT(Unk_f9c550_Self_88, field_48, 0x48);
 bool Unk_f9df70(u64, u32);
 void Unk_101ddb0(void*);
-void Unk_101e020(void*, u32);
+void Unk_101e020(void*, bool);
 void Unk_101e420(void*);
 void Unk_101da80(void*, void*);
 void* Unk_f9df80_getField70(const Unk_f9df80*);
