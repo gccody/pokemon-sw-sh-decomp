@@ -68,6 +68,35 @@ LIBC = {n: ([{"int": "s32", "unsigned long": "u64", "float": "f32", "double": "f
             ("unsigned long", "strtoul", "const char*, char**, int"), ("double", "strtod", "const char*, char**"),
             ("float", "strtof", "const char*, char**"), ("int", "rand", ""), ("void", "srand", "unsigned"),
             ("int", "tolower", "int"), ("int", "toupper", "int"), ("int", "isspace", "int"), ("int", "isdigit", "int"),
+            ("int", "isalpha", "int"), ("int", "putchar", "int"), ("void", "exit", "int"),
+            ("unsigned long", "strnlen", "const char*, unsigned long"), ("unsigned long", "strcspn", "const char*, const char*"),
+            ("unsigned long", "strtoull", "const char*, char**, int"),
+            ("long", "time", "long*"), ("tm*", "localtime", "const long*"), ("tm*", "localtime_r", "const long*, tm*"),
+            ("long", "mktime", "tm*"),
+            ("void", "qsort", "void*, unsigned long, unsigned long, int (*)(const void*, const void*)"),
+            ("void*", "bsearch", "const void*, const void*, unsigned long, unsigned long, int (*)(const void*, const void*)"),
+            ("int", "at_quick_exit", "void (*)()"), ("unsigned long", "wcslen", "const wchar_t*"),
+            # lib/lua and libcurl's own declarations, whose handles stay opaque (a CURL is a void)
+            ("void", "luaL_unref", "lua_State*, int, int"), ("int", "luaL_ref", "lua_State*, int"),
+            ("void", "lua_settop", "lua_State*, int"), ("int", "lua_gettop", "lua_State*"), ("int", "lua_absindex", "lua_State*, int"),
+            ("void", "lua_pushvalue", "lua_State*, int"), ("void", "lua_rotate", "lua_State*, int, int"),
+            ("int", "lua_rawgeti", "lua_State*, int, long long"), ("void", "lua_pushnil", "lua_State*"),
+            ("void", "lua_close", "lua_State*"), ("void", "lua_xmove", "lua_State*, lua_State*, int"),
+            ("const char*", "lua_pushlstring", "lua_State*, const char*, unsigned long"),
+            ("int", "lua_getglobal", "lua_State*, const char*"), ("void", "lua_setglobal", "lua_State*, const char*"),
+            ("int", "luaL_loadbufferx", "lua_State*, const char*, unsigned long, const char*, const char*"),
+            ("int", "lua_pcallk", "lua_State*, int, int, int, long, int (*)(lua_State*, int, long)"),
+            ("void", "luaL_requiref", "lua_State*, const char*, int (*)(lua_State*), int"),
+            ("void", "lua_pushlightuserdata", "lua_State*, void*"),
+            ("void", "lua_pushcclosure", "lua_State*, int (*)(lua_State*), int"),
+            ("int", "lua_type", "lua_State*, int"), ("const char*", "lua_tolstring", "lua_State*, int, unsigned long*"),
+            ("void", "luaL_traceback", "lua_State*, lua_State*, const char*, int"),
+            ("void*", "curl_easy_init", ""), ("int", "curl_easy_perform", "void*"), ("void", "curl_easy_cleanup", "void*"),
+            ("int", "curl_easy_setopt", "void*, int, ..."), ("int", "curl_easy_getinfo", "void*, int, ..."),
+            ("int", "curl_easy_recv", "void*, void*, unsigned long, unsigned long*"),
+            ("int", "curl_easy_send", "void*, const void*, unsigned long, unsigned long*"),
+            ("int", "curl_easy_pause", "void*, int"), ("void", "curl_global_cleanup", ""),
+            ("curl_slist*", "curl_slist_append", "curl_slist*, const char*"), ("void", "curl_slist_free_all", "curl_slist*"),
             ("int", "strcasecmp", "const char*, const char*"),
             ("int", "strncasecmp", "const char*, const char*, unsigned long"),
             ("int", "snprintf", "char*, unsigned long, const char*, ..."),
@@ -929,7 +958,8 @@ class Env:
             raise LiftError("file-local callee")
         if not mangled.startswith("_Z"):
             if mangled in LIBC:
-                return Sig(mangled, list(LIBC[mangled][0]), decl=LIBC[mangled][1], ret=c_result(mangled, LIBC[mangled][1]))
+                return Sig(mangled, list(LIBC[mangled][0]), decl=LIBC[mangled][1], ret=c_result(mangled, LIBC[mangled][1]),
+                           types=sorted(set(re.findall(r"\b(?:lua_State|tm|curl_slist)\b", LIBC[mangled][1]))))
             if mangled in L.LIBC:
                 return Sig(mangled, list(L.LIBC[mangled]), decl=L.LIBC_DECL[mangled],
                            ret=c_result(mangled, L.LIBC_DECL[mangled]))
