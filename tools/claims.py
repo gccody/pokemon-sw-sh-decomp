@@ -299,6 +299,8 @@ def strip(text: str, classes: set[str], header: bool = False, addresses: set[int
             res.addresses += [f"{a:x}" for a in sorted(own)]
         if b.kind != "def":
             continue
+        if lines[b.start].startswith("inline ") and "~" in b.name and not def_addresses(lines, b):
+            continue        # a base's destructor body, for the inliner: it defines nothing of the class's
         own = def_addresses(lines, b) if addresses else set()
         if is_claimed(b.name.rsplit("::", 1)[0], classes) or own and own <= addresses:
             drop.add(k)

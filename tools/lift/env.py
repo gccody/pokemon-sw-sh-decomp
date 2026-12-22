@@ -401,7 +401,7 @@ class Env:
         def trap(a):
             return struct.unpack_from("<I", self.img, a)[0] in (0xE7FFDEFE, 0xD4200020)
 
-        self.destroys, self.families, self.pairs = {}, {}, {}
+        self.destroys, self.families, self.pairs, self.structors = {}, {}, {}, {}
         for g, vs in tables.items():
             vs.sort(key=lambda v: -v.offset_to_top)
             if vs[0].offset_to_top:
@@ -428,7 +428,7 @@ class Env:
                         syms[f"_ZThn{off}_N{c}D1Ev"] = x
                         syms[f"_ZThn{off}_N{c}D0Ev"] = y
                         break
-            self.pairs[g] = pairs
+            self.pairs[g], self.structors[g] = pairs, (d2, d0)
             # a derived class with nothing of its own to destroy has the same D2
             if name[d2].status == "O" or d2 not in mine or self.stored(d2)[:1] not in ([], [g]) or d2 in self.destroys:
                 continue
@@ -439,10 +439,57 @@ class Env:
             for s, a in syms.items():
                 self.structor_names[s] = a
 
+    def adjusted(self, g):
+        """(this-adjustment t, member offset) -> whether the class g's destructor thunk of t addresses the
+        member from the adjusted `this` rather than from its argument."""
+        out = {}
+        for s, a in self.families[g][1].items():
+            m = re.match(r"_ZThn(\d+)_\w+D1Ev$", s)
+            if not m or a not in self.sizes:
+                continue
+            t, regs, first = int(m[1]), {"x0": 0}, True          # register -> its distance from `this`, or None: the argument's
+            regs["x0"] = None
+            for _, mn, ops in A.decode(self.img, a, self.sizes[a], BASE):
+                if mn in ("bl", "blr"):
+                    regs = {r: o for r, o in regs.items() if int(r[1:]) >= 19}
+                    first = False
+                    continue
+                if mn[:2] in ("cb", "tb", "b."):
+                    first = False
+                    continue
+                if mn in ("mov", "add", "sub") and len(ops) > 1 and ops[1] in regs and (len(ops) == 2 or re.match(r"#(0x)?[0-9a-f]+$", ops[2])):
+                    k = int(ops[2][1:], 0) if len(ops) > 2 else 0
+                    k = -k if mn == "sub" else k
+                    old = regs[ops[1]]
+                    if old is None and k == -t:
+                        regs[ops[0]] = 0
+                        continue
+                    if k and (old is not None or not first):
+                        out.setdefault((t, k + (t if old is None else old)), old is not None)
+                    if k:
+                        regs.pop(ops[0], None)
+                    else:
+                        regs[ops[0]] = old
+                    continue
+                m = next((m for o in ops if (m := re.match(r"\[(x\d+)(?:, #(-?(?:0x)?[0-9a-f]+))?\](!?)", o))), None)
+                dest = ops[:0 if mn.startswith("st") else 2 if mn.startswith("ldp") else 1]
+                if m and m[1] in regs:
+                    old, k = regs[m[1]], int(m[2] or "0", 0)
+                    if m[3] and old is None and k == -t:
+                        regs[m[1]] = 0
+                    elif old is not None or not first:
+                        for j in range(2 if mn[2:3] == "p" else 1):
+                            out.setdefault((t, k + 8 * j + (t if old is None else old)), old is not None)
+                for r in dest:
+                    regs.pop(r, None)
+        return out
+
     def deletes(self, g):
         """What the D0 of the class g calls when the object is destroyed: "" for nothing (an empty
         operator delete), None for the global one (or an abstract class), else a function's address."""
-        d2, d0 = (self.families[g][1][f"_ZN{len(c)}{c}D{k}Ev"] for k in (2, 0) for c in [self.class_name(g)])
+        if g not in self.structors:
+            return None
+        d2, d0 = self.structors[g]
         if struct.unpack_from("<I", self.img, d0)[0] in (0xE7FFDEFE, 0xD4200020):
             return None
         a, b = [t for _, t in self.branches(d2)], [t for _, t in self.branches(d0)]

@@ -131,6 +131,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             obj.n = v.n - 0.5
         c = Val("call", [obj], 8, self.env.base + UNREGISTER, blk=b)
         c.n, c.pc = v.n, v.pc
+        self.unregisters = True
         b.ops = [*b.ops[:i], c, *after]
         for e in after:
             e.blk = b
@@ -1620,6 +1621,25 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             elif k == "flip":
                 self.o["flip"] ^= 1 << i
 
+    def late_arguments(self):
+        """Arguments read right before their call, below the stores that the scheduler moved below them:
+        a vector's `end = begin; allocator->deallocate(begin, limit - begin)`."""
+        for b in self.f.blocks:
+            for v in [v for v in b.ops if v.op == "load" and len(v.uses) == 1 and self.argument(v)]:
+                u = v
+                while u.op not in CALLS:
+                    u = u.uses[0]
+                i = b.ops.index(v)
+                between = b.ops[i + 1:b.ops.index(u)]
+                last = max((k for k, e in enumerate(between) if e.op in EFFECTS), default=-1)
+                if last >= 0 and all(e.op == "store" and self.disjoint(e, v) for e in between[:last + 1] if e.op in EFFECTS):
+                    b.ops.remove(v)
+                    b.ops.insert(i + last + 1, v)
+                    n, v.n = v.n, between[last].n + 0.5
+                    for known in (self.forced, self.pinned, self.twice):
+                        if n in known:
+                            known.add(v.n)
+
     def argument(self, v):
         """Whether v is an argument of a virtual call on an object loaded in the same block: the source
         read it before the object, as a function inlined around the call does."""
@@ -1734,6 +1754,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.kinds()
         self.vcalls()
         self.vinits()
+        self.unregisters = False
         self.registered()
         self.rebase()
         if self.o["rejoin"]:
@@ -1792,6 +1813,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.order()
         self.split_edges()
         self.order()
+        if self.o["args"] == "late":
+            self.late_arguments()
 
     def tree(self):
         self.decide()

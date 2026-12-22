@@ -55,6 +55,8 @@ MODELS = {"": "src/unsorted/leaf/", "wwise": "lib/wwise/", "middleware/nex": "li
 VARIANTS = [
     {},
     {"neat": False},
+    {"holes": True},
+    {"holes": "all"},
     {"inline_loads": False},
     {"inline_loads": False, "inline_calls": False},
     {"whiles": False},
@@ -90,6 +92,7 @@ VARIANTS = [
     {"pins": False},
     {"refs": False},
     {"args": True},
+    {"args": "late"},
     {"heads": True},
     {"aborts": False},
     {"aborts": "late"},
@@ -222,7 +225,7 @@ def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
     else:
         return False, 0.0, ["no function compiled"], None
     ok, sim, errors = compare_one(cf, row, cfs)
-    if ok and addr - BASE in ENV.destroys and "D2E" in cf.name:
+    if ok and addr - BASE in ENV.destroys and any("D2E" in n for n in (cf.name, *cf.aliases)):
         _, syms = ENV.families[ENV.destroys[addr - BASE]]
         by = {n: c for c in cfs for n in (c.name, *c.aliases)}
         for name, a in syms.items():
@@ -235,6 +238,18 @@ def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
             if not ok:
                 return False, 0.99, errors, cf
     return ok, sim, errors, cf
+
+
+def family_score(obj: Path, addr: int) -> float:
+    """How much of what the destructor's definition compiles to is right: the sum over its functions."""
+    cfs = check.read_object(obj, "t.cpp")
+    by = {n: c for c in cfs for n in (c.name, *c.aliases)}
+    out = 0.0
+    for name, a in ENV.families[ENV.destroys[addr - BASE]][1].items():
+        if name in by:
+            ok, s, _ = compare_one(by[name], ENV.by_addr[a], cfs)
+            out += 1.0 if ok else min(s, 0.99) - 0.5
+    return out
 
 
 def compare_one(cf, row, cfs) -> tuple[bool, float, list[str]]:
@@ -271,7 +286,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     """Every variant of one function: (addr, (matches, similarity, why, text, options)).
     A batch per compiler run, then what a small change of the best one brings (search.py),
     up to `budget` spellings."""
-    why, seen, scored = "", set(), []
+    why, seen, scored, broken = "", set(), [], []
     code = ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]]
     target = search.Target(code)
     cmd = model_command(area)
@@ -302,6 +317,30 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             ok, sim, errors, _ = compare(obj, addr)
             return (ok, 1.0 if ok else min(sim, 0.999), "; ".join(errors[:3]), text, opts)
 
+        def holes(opts):
+            """The members to declare apart (`holes`) for the thunks of a destructor that matches itself."""
+            def score(took):
+                r = lifted({**opts, "holes": took})
+                obj = r and compile_text(r[0], area, tmp)[0]
+                if not obj:
+                    return None, 0.0
+                ok, sim, errors, _ = compare(obj, addr)
+                return (ok, 1.0 if ok else 0.99, "; ".join(errors[:3]), r[0], r[2]), family_score(obj, addr)
+
+            if lifted({**opts, "holes": True}) is None:
+                return None
+            every = LAST[0].maybe_holes
+            best = max(((k, *score(k)) for k in {(), LAST[0].took_holes, tuple(every)}), key=lambda x: x[2])
+            for _ in range(6):
+                if best[1] is None or best[1][0] or len(every) > 40:
+                    return best[1]
+                more = [(k, *score(k)) for o in every for k in [tuple(sorted({*best[0]} ^ {o}))]]
+                top = max(more, key=lambda x: x[2], default=best)
+                if top[2] <= best[2]:
+                    break
+                best = top
+            return best[1]
+
         def run(group):
             """Scores a group of options; the result, once one is complete."""
             new = []
@@ -314,6 +353,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 part = new[k:k + search.WIDTH]
                 for (opts, text, e), cd in zip(part, codes([x[1] for x in part])):
                     if cd is None:
+                        broken.append(opts)
                         continue
                     n = target.score(cd)
                     if n == 1.0 and (r := whole(text, opts)) is not None:
@@ -324,6 +364,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             return None
 
         group = variants or VARIANTS
+        if not variants and addr - BASE in ENV.destroys:
+            group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
         for k, part in enumerate((group[:4], group[4:])):
             r = run(part)
             if r is not None:
@@ -342,9 +384,9 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         # what changed something, on top of the best
         for _ in range(2):
             best = max(scored, key=lambda x: x[0])
-            if variants or best[0] < 0.6 or len(scored) < 2:
+            if variants or best[0] < 0.6 or len(scored) + len(broken) < 2:
                 break
-            r = run([{**best[4], **x[4]} for x in sorted(scored, key=lambda x: -x[0])[:24]])
+            r = run([{**best[4], **o} for o in [x[4] for x in sorted(scored, key=lambda x: -x[0])[:24]] + broken[:16]])
             if r is not None:
                 return addr, r
             if max(x[0] for x in scored) == best[0]:
@@ -354,6 +396,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         if budget and n >= 0.7:
             n, opts, text = search.climb(lifted, opts, (n, cd, e, addr, text), target, codes, budget)
         r = whole(text, opts)
+        if budget and r and not r[0] and "_ZTh" in r[2] and addr - BASE in ENV.destroys:
+            r = holes(opts) or r
         return addr, r or (False, n, "", text, opts)
 
 
@@ -420,6 +464,9 @@ def candidates(args):
     skip = set()
     for p in args.skip or ():
         skip |= pickle.loads(p.read_bytes()).keys()
+    # what one definition compiles to: its D2 is the candidate
+    if not args.plain:
+        skip |= {a + BASE for _, syms in ENV.families.values() for a in syms.values() if a not in ENV.destroys}
     for f in ENV.rows:
         if f.status not in args.status or f.scope != "common" or f.sword is None:
             continue
@@ -445,6 +492,10 @@ HEAD = """// Scope: common
 def out_dir(area: str, root: Path = ROOT) -> Path:
     return root / {"wwise": "lib/wwise/lifted", "middleware/nex": "lib/nex/lifted", "middleware/pia": "lib/pia/lifted",
                    "middleware-nw": "lib/nx_middleware/lifted"}.get(area, "src/unsorted/lifted")
+
+
+def out_dirs(root: Path = ROOT) -> set[Path]:
+    return {out_dir(a, root) for a in ("", "wwise", "middleware/nex", "middleware/pia", "middleware-nw")}
 
 
 class OutFile:
@@ -495,9 +546,11 @@ def cmd_write(args) -> int:
     from common import clang_format, write_functions_csv
     areas = AreaMap(read_areas_csv(), "sword")
     found = {}
+    have = {int(m[1], 16) for d in out_dirs() if d.exists() for p in d.glob("*.cpp")     # check.py hasn't seen it yet
+            for m in re.finditer(r"^// 0x(71[0-9a-f]{8})\b", p.read_text(encoding="utf-8"), re.M)}
     for p in args.results:
         for a, r in pickle.loads(p.read_bytes()).items():
-            if r[0] and ENV.by_addr[a - BASE].status == "U":
+            if r[0] and ENV.by_addr[a - BASE].status == "U" and a not in have:
                 found.setdefault(a, r[4])
     # a class some source claims (tools/claims.py) has its members written there
     theirs = claims.claimed_classes()
@@ -509,6 +562,12 @@ def cmd_write(args) -> int:
         if sig.kind and sig.cls and claims.is_claimed(sig.cls, theirs):
             print(f"{a:#x}: {sig.cls} is claimed by another source")
             del found[a]
+    # what a destructor's definition compiles to besides it isn't written again
+    for a in list(found):
+        if a - BASE in ENV.destroys and not found.get(a, {}).get("plain"):
+            for x in ENV.families[ENV.destroys[a - BASE]][1].values():
+                if x != a - BASE:
+                    found.pop(x + BASE, None)
     # every function's name first, so that the files that call it agree on it
     given = {}
     by_name = SYMS[0]
@@ -572,8 +631,11 @@ def cmd_write(args) -> int:
                 f.path.unlink()
                 # without what doesn't match; a file that doesn't compile in two halves
                 rest = [x for x in f.funcs if x[0] not in bad]
-                dropped += bad
                 halves = [rest] if bad else [rest[:len(rest) // 2], rest[len(rest) // 2:]]
+                if len(f.funcs) == 1:
+                    dropped += bad
+                else:       # the file's other functions change its classes: a file of its own
+                    halves += [[x] for x in f.funcs if x[0] in bad]
                 for h in halves:
                     if h:
                         n = OutFile(h[0][0])
@@ -605,7 +667,7 @@ def cmd_write(args) -> int:
 
 
 def cmd_unwrite(args, root: Path = ROOT) -> int:
-    """Functions out of the files `write` made, unnamed and unmatched again, with those of the same
+    """Functions out of the files `write` (and leafgen.py) made, unnamed and unmatched again, with those of the same
     files that call them: for a function first written as another kind (a destructor as a free function,
     which its thunks and its D0 can't come from). Their addresses are printed, to search again."""
     import claims
@@ -613,7 +675,8 @@ def cmd_unwrite(args, root: Path = ROOT) -> int:
     path = root / "data" / "functions.csv"
     rows = read_functions_csv(path)
     by_addr = {r.sword + BASE: r for r in rows if r.sword is not None}
-    dirs = {out_dir(a, root) for a in ("", "wwise", "middleware/nex", "middleware/pia", "middleware-nw")}
+    dirs = out_dirs(root)
+    dirs |= {d.with_name("leaf") for d in dirs}
     want = {int(x, 16) for x in args.addresses.read_text().split()}
     texts = [p.read_text(encoding="utf-8") for d in dirs if d.exists() for p in sorted(d.glob("*.cpp"))]
     defs = {}       # address -> the definition with its comment
@@ -663,6 +726,7 @@ def _check_file(x):
 
 
 BUDGET = [0]        # of `climb`, per function
+PLAIN = [False]     # destructors as free functions, where their class's others can't be written
 
 
 LIMIT = 600         # seconds one function may take, where the system has alarms
@@ -700,6 +764,7 @@ def main(argv=None) -> int:
         p.add_argument("--sample", type=int)
         p.add_argument("--climb", type=int, default=0, help="spellings to try by small changes of a near miss")
         p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--plain", action="store_true", help="destructors as free functions: when the class's thunks don't match")
         p.add_argument("--jobs", type=int, default=os.cpu_count())
         p.add_argument("--out", type=Path)
     p = sub.add_parser("write")
@@ -761,7 +826,7 @@ def main(argv=None) -> int:
     for _, area in cands:
         model_command(area)
     results = {}
-    BUDGET[0] = args.climb
+    BUDGET[0], PLAIN[0] = args.climb, args.plain
     with multiprocessing.Pool(args.jobs) as pool:
         for i, (a, r) in enumerate(pool.imap_unordered(_job, cands, chunksize=4)):
             results[a] = r
