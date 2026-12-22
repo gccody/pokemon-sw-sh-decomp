@@ -2465,6 +2465,11 @@ def test_element_of_an_array_indexed_with_a_signed_number():
 def test_difference_of_two_longs_kept_as_a_word():
     func = lift([0xA9402408, 0x4B080128, 0x51001108, 0xB9001008, RET], ["void*"])[1]
     assert re.search(r"static_cast<u32>\(\w+(->field_8)? - \w+(->field_0)?\) - 4", func)
+    # mov w19, w0 between two calls: the function returns 32 bits
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F4, bl(4, CALLEE), 0x2A0003F3, 0xAA1403E0, bl(7, CALLEE), 0x4B000268,
+             0xB9001288, 0xA9417BFD, 0xA8C24FF4, RET]
+    func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"], ret="u64")})[1]
+    assert re.search(r"static_cast<u32>\(\w+\) - static_cast<u32>\(Unk_2000", func)
 
 
 def test_end_of_a_list_is_taken_before_its_count_is_tested():
