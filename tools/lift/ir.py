@@ -237,6 +237,7 @@ class Builder:
         self.casts = casts      # casts down from every member a load stepped to (`back`), or "object": from OBJECT
         self.code, self.addr, self.env, self.undup, self.tails, self.least = code, addr, env, undup, tails, least
         self.f = Func(addr, len(code))
+        self.f.code = code
         self.const_memo = {}
         self.va = ()
         self._places = None

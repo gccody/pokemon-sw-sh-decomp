@@ -1180,6 +1180,13 @@ def test_what_callers_show_of_a_signature():
     # the callee reads one byte of a register that's always passed whole: a struct's first member
     assert sigs.widths(["void*", "u8"], 0, wide) == ["void*", "u64"]
     assert sigs.widths(["void*", "u8"], 0, wide + calls) == ["void*", "u8"]
+    # mov w1, w21 among the copies before the call is a word; before `mov w2, #1` it widens one
+    word, one = 0x2A1503E1, 0x52800022
+    assert sigs.arguments([bl_, one, word, mov_x(3, 19), bl_], 4)[0] == {1: sigs.MOVE_W, 2: sigs.CONST, 3: sigs.MOVE_X}
+    assert sigs.arguments([bl_, word, one, bl_], 3)[0] == {1: sigs.EXTEND, 2: sigs.CONST}
+    assert sigs.arguments([bl_, word, one, mov_x(0, 19), bl_], 4)[0][1] == sigs.MOVE_W      # doesn't tell
+    calls = [(0, *sigs.arguments([bl_, word, one, bl_], 3), None)]
+    assert sigs.widths(["void*", "u32", "u32"], 0, calls) == ["void*", "u64", "u32"]
 
 
 def test_loop_variables_in_clang_s_order():
@@ -3645,6 +3652,23 @@ def test_object_made_and_copied_in_an_inline_function():
     assert "Unk_1000_Make(" in func and "l0" not in func
     made = text[text.index("inline void Unk_1000_Make("):]
     assert "    l0.field_0 = " in made and made.rstrip().endswith("->vf2(l0);\n}")
+
+
+def test_word_widened_for_a_virtual_call():
+    # stp x29, x30, [sp, #-16]!; mov x29, sp; ldr w9, [x1]; ldr x8, [x0]; ldr x8, [x8, #0x10]; mov w1, w9; mov w2, #1; blr x8; ldp; ret
+    words = [0xA9BF7BFD, 0x910003FD, 0xB9400029, ldr_x(8, 0, 0), ldr_x(8, 8, 16), 0x2A0903E1, 0x52800022, 0xD63F0100, 0xA8C17BFD, RET]
+    text = lift(words, ["void*", "void*"])[0]
+    assert "vf2(u64, u32);" in text
+    assert "vf2(u32, u32);" in lift(words, ["void*", "void*"], {"extended": False})[0]
+
+
+def test_halfword_whose_bits_are_cleared():
+    # ldrh w8, [x0]; cbz x1, +12; and w8, w8, #0xfffffffe; b +8; orr w8, w8, #1; strh w8, [x0]; ret
+    words = [0x79400008, cbz_x(1, 3), 0x121F7908, 0x14000002, 0x32000108, 0x79000008, RET]
+    assert "u16 v1;" in lift(words, ["void*", "void*"], {"short": True})[1]
+    assert "u32 v1;" in lift(words, ["void*", "void*"])[1]
+    words[2] = 0x121F3908       # and w8, w8, #0xfffe: a word's
+    assert "u32 v1;" in lift(words, ["void*", "void*"], {"short": True})[1]
 
 
 def test_every_single_change_of_a_small_function_is_tried_first(monkeypatch):

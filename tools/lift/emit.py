@@ -41,7 +41,7 @@ from .funcobjs import CAPTURES, FUNCTION_OF, HOLDS
 from .seenas import SEEN, SEEN_AS
 from .spawns import BY_VALUE, STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, current, labels, movednames, rings, safebool, statics, vectors
+from . import absent, argblocks, blank, current, labels, movednames, rings, safebool, sigs, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -913,6 +913,28 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             else:
                 return None
         return ms.pop() if len(ms) == 1 else None
+
+    def stored_short(self, p):
+        """"u16" or "u8" for a variable that is only stored as one, some bits of it cleared with a mask whose upper half is
+        ones (`and w8, w8, #0xfffffffe`): clang does that in the variable's own width, and drops those of a word's mask."""
+        if p.w != 4 or p.fp or not self.opts.get("short"):
+            return None
+        web, work, masks, sizes = {p.n}, [p], set(), set()
+        while work:
+            v = work.pop()
+            if v.op == "and" and v.a[1].op == "const":
+                masks.add(v.a[1].imm)
+            for u in v.uses:
+                if u.op == "store" and len(u.a) == 2 and u.a[1] is v and u.a[0] is not v and u.imm[1] < 4:
+                    sizes.add(u.imm[1])
+                elif not (u.op in ("and", "or", "xor", "phi") or u.op == "select" and v is not u.a[0]):
+                    return None
+                elif u.n not in web:
+                    web.add(u.n)
+                    work.append(u)
+            work += [x for x in v.a if x.op in ("and", "or", "xor", "phi") and x.n not in web and not web.add(x.n)]
+        size = sizes.pop() if len(sizes) == 1 else 4
+        return UT[size] if size < 4 and any(m >> 8 * size == (1 << 32 - 8 * size) - 1 for m in masks) else None
 
     def reference(self, at, p=None):
         """The slot `at` holds a reference (to what p points to)."""
@@ -2415,6 +2437,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if o[2] != want:
                     o = self.cast(o, want)
                 ats, texts = self.args(args)
+                self.extended_args(c, 1, ats, texts)
                 self.whole_args(c, args, ats, texts)
                 self.same_arity(s, slot, c, ats)
                 call = self.agreed(s, slot, rt, ats, texts)
@@ -2435,6 +2458,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if c.n in self.shape.invoked:
                 return self.invoke(c, rt)
             ats, texts = self.args(c.a[1:])
+            self.extended_args(c, 0, ats, texts)
             self.whole_args(c, c.a[1:], ats, texts)
             fn = self.ex(ptr)
             if not fn[2].endswith("*"):
@@ -2692,6 +2716,16 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
     def copies_name(self, v) -> bool:
         """Whether a name made of v is a copy of the one there, not of a literal."""
         return v.op != "addr" or not self.env.is_rodata(v.imm)
+
+    def extended_args(self, c, first, ats, texts):
+        """The words that an indirect call takes as 64-bit arguments (sigs.py's `EXTEND`)."""
+        if not self.opts.get("extended", True):
+            return
+        n = (c.pc - self.f.addr) // 4
+        shown = sigs.arguments(struct.unpack_from(f"<{n + 1}I", self.f.code), n)[0]
+        for i, r in enumerate(sigs.registers([*["void*"] * first, *ats])[first:]):
+            if r is not None and ats[i] == "u32" and shown.get(r) in (sigs.EXTEND, *[sigs.MOVE_W] * (self.opts.get("extended") == "all")):
+                ats[i], texts[i] = "u64", f"static_cast<u64>({texts[i]})"
 
     def whole_args(self, c, args, ats, texts):
         """An object of more than 16 bytes goes by value through a pointer to a copy, which an indirect call makes after
@@ -3000,6 +3034,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     ty = "u64"
                 if (b := self.bool_copy(v)) is not None:
                     e, ty = b, "bool"
+                ty = self.stored_short(v) or ty
                 nm = self.local(v)
                 if b is not None:
                     self.copied_bools.add(nm)
@@ -3327,7 +3362,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def phi_name(self, p):
         if p.n not in self.names:
-            ty = self.vtype(p)
+            ty = self.stored_short(p) or self.vtype(p)
             nm = self.local(p)
             self.names[p.n] = (nm, 16, ty)
             self.types[nm] = ty

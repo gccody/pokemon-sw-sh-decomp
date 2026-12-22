@@ -113,6 +113,8 @@ VARIANTS = [
     {"whole_args": False},
     {"whole_args": True},
     {"whole_args": "made"},
+    {"extended": "all"},
+    {"short": True},
     {"copy": 0},
     {"copy": 0x10},
     {"nests": False},
