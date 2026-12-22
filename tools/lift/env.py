@@ -1050,7 +1050,9 @@ class Env:
         a = addr - BASE
         if f.name:
             s = self.parse(f.name)
-            return replace(s, params=self.retyped[a]) if a in self.retyped else s
+            if (ps := self.retyped.get(a)) is None:
+                return s
+            return replace(s, params=ps, types=[*s.types, NODE[:-1]] if NODE in ps and NODE not in s.params else s.types)
         if a in self.ctors and a not in self.plain and not plain:
             c = self.class_name(self.ctors[a])
             return Sig(c, self.ctor_params(a), c, kind="ctor")

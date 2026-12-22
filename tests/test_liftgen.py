@@ -11,12 +11,13 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, inserts, search, sigs
+from lift import argblocks, arranged, creators, inserts, search, sigs
 from lift.ir import Builder, LiftError
 from lift.ir import Twice
 from lift.instances import INDEX, KEY, REPORT, SEVERAL, TABLE
 from lift.ir import Block
 from lift.shape import Shaper
+from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
 
@@ -3650,3 +3651,98 @@ def test_references_that_take_over():
     # not when what the member held is used after, or only a reset
     for t in (text + "    use(p0);\n", other.replace("= r0;", "= nullptr;")):
         assert assigned(t) == (t, set())
+
+
+def test_struct_whose_size_is_no_multiple_of_its_moves():
+    # 0x1e bytes: the last six with a register of eight
+    words = [ldr_x(10, 1, 0x10), 0xA9402428, 0xF841602B, 0xF801600B, 0xA900A809, str_x(8, 0, 0), RET]
+    text, func = lift(words, ["void*", "void*"])
+    assert func.count("Unk_Block2<0x1e>") == 2 and func.count(";") == 1
+    assert "template <u32 N> struct Unk_Block2 { u16 words[N / 2]; };" in text
+
+
+def test_member_with_a_vtable_that_was_value_initialised():
+    slot = BASE + 0x9000
+    page = (slot >> 12) - (ADDR >> 12)
+    adrp = 0x90000000 | (page & 3) << 29 | page >> 2 << 5 | 8
+    words = [0xA9BE7BFD, 0xF9000BF3, 0x910003FD, 0xAA0003F3, 0x91008000, 0x52802202, 0x2A1F03E1, bl(7, CALLEE), adrp,
+             ldr_x(8, 8, 0), add_x(8, 8, 16), str_x(8, 19, 0x20), 0xF9400BF3, 0xA8C27BFD, RET]
+    callees = {CALLEE: Sig("memset", ["void*", "s32", "size_t"], ret="void*")}
+    text, func = lift(words, ["void*"], callees=callees, got={slot: BASE + VTABLE})
+    assert re.search(r"new \(.*0x20\) Unk_5000\(\);", func) and "memset" not in func, func
+    assert "    alignas(16) u8 field_10[0x100];\n};" in text and "Unk_5000() {}" not in text
+    _, func = lift(words, ["void*"], {"valued": False}, callees=callees, got={slot: BASE + VTABLE})
+    assert "memset" in func and "Unk_5000()" not in func
+
+
+def test_order_of_a_constructors_statements():
+    def code(text):
+        return b"".join(struct.pack("<I", str_x(31, 0, int(o, 16))) for o in re.findall(r"field_(\w+) = 0;", text))
+
+    text = ("inline Unk_5000::Unk_5000() : Unk_3000() {\n" + "".join(f"    field_{o:x} = 0;\n" for o in (0x28, 0x30, 0x38, 0x40, 0x48))
+            + "    if (field_50 != nullptr) {\n        field_50->vf2();\n    }\n}\nvoid Unk_1000(void* a0) {\n    field_58 = 0;\n}\n")
+    ss = arranged.statements(arranged.HEAD.search(text)[2])
+    assert len(ss) == 6 and ss[-1].count("\n") == 3 and arranged.written(ss[0]) == [0x28]
+    target = search.Target(b"".join(struct.pack("<I", str_x(31, 0, o)) for o in (0x40, 0x28, 0x38, 0x30, 0x48, 0x58)))
+    score, best = arranged.arrange(text, code(text), target, lambda ts: [code(t) for t in ts], 100)
+    assert score == 1.0 and re.findall(r"field_(\w+) = 0", best) == ["40", "28", "38", "30", "48", "58"]
+    assert arranged.arrange(text, code(text), target, lambda ts: [None for _ in ts], 100)[1] == text
+    assert arranged.stored([0xA900A809, 0xF801600B, str_x(31, 0, 0x28)]) == [{8, 0x10}, {0x16}, {0x28}]
+
+
+def test_order_of_the_values_that_locals_get():
+    text = ("void Unk_1000(void* a0) {\n    u32 l1;\n    l0.field_18 = 0;\n    l1 = 0;\n    Unk_1000_Local50 l2;\n    l0.field_0 = nullptr;\n"
+            "    l0.field_10 = \"\";\n    Unk_2000(&l0);\n    l0.field_20 = 0;\n}\n")
+
+    def code(t):
+        return b"".join(struct.pack("<I", str_x(31, 29, int(o or "30", 16))) for o in re.findall(r"l\d(?:\.field_(\w+))? =", t))
+
+    (start, end, ss), = arranged.runs(arranged.hoisted(text))
+    assert len(ss) == 4 and arranged.hoisted(text)[start:end] == "".join(ss)
+    target = search.Target(b"".join(struct.pack("<I", str_x(31, 29, o)) for o in (0, 0x10, 0x18, 0x30, 0x20)))
+    score, best = arranged.arrange(text, code(text), target, lambda ts: [code(t) for t in ts], 100)
+    assert score == 1.0 and best.index("Local50 l2;") < best.index("l0.field_0 = nullptr;")
+
+
+def test_bool_that_a_constructor_in_a_scope_takes(monkeypatch):
+    slot, base = BASE + 0x9000, BASE + 0x3000
+    page = (slot >> 12) - (ADDR >> 12)
+    adrp = 0x90000000 | (page & 3) << 29 | page >> 2 << 5 | 8
+    callees = {CALLEE: Sig("Unk_2000", [], ret="void*"), base: Sig("Unk_3000", [], "Unk_3000", kind="ctor")}
+    # and w22, w20, #1 before the object is made: a parameter by value of an inlined function
+    body = [0x12000296, CALLEE, 0xAA0003F4, base, adrp, ldr_x(8, 8, 0), add_x(8, 8, 16), str_x(8, 20, 0), 0x3900C296,
+            str_x(19, 20, 8), str_x(20, 20, 0x10), 0x52800808, str_x(8, 20, 0x18), 0x52800108, str_x(8, 20, 0x20)]
+    abort = BASE + 0x9100
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == abort)
+    words = [0xA9BD7BFD, 0xA9014FF4, 0xA9025BF5, 0x910003FD, 0xAA0003F3, 0x2A0103F4, bl(6, TLS), *PUSH]
+    words += [bl(len(words) + i, w) if w in callees else w for i, w in enumerate(body)] + POP + [0xA9425BF5, 0xA9414FF4, 0xA8C37BFD, RET]
+    words[9] |= len(words) - 9 << 5
+    words.append(bl(len(words), abort))
+    text, func = lift(words, ["void*", "bool"], callees={**callees, TLS: Sig("_ZN2nn2os11GetTlsValueENS0_7TlsSlotE", ["u32"]),
+                                                         abort: Sig("abort", [])}, got={slot: BASE + VTABLE})
+    assert "    bool v0 = a1;\n" in func and "Unk_5000(v0);" in func, func
+    assert "inline Unk_5000::Unk_5000(const bool& v0) : Unk_3000() {\n    field_30 = v0;\n}" in text
+
+
+def test_what_an_allocation_records_in_its_order():
+    x = SimpleNamespace(op="arg")
+    ss = [("store", SimpleNamespace(a=[x, None], imm=(o, 8, False))) for o in (0x28, 0x20, 8, 0x10, 0x18, 0x30)]
+    assert [s[1].imm[0] for s in Emitter.recorded(None, ss)] == [0x28, 8, 0x10, 0x18, 0x20, 0x30]
+    assert Emitter.recorded(None, ss[:4]) == ss[:4]
+
+
+def test_members_that_a_creators_constructor_sets():
+    fields = ["u8 field_58[0x19] = {};", "u8 _71[0x7];", "u64 field_78 = 0;", "u32 field_80 = 0x3;", "void* field_88 = Unk_1();"]
+    assert [creators.assigned(x) for x in fields] == [
+        "memset(field_58, 0, sizeof(field_58));", None, "field_78 = 0;", "field_80 = 0x3;", "field_88 = Unk_1();"]
+
+
+def test_result_in_memory_stored_where_paths_meet():
+    # `if (x) f(x); x8->field_0 = x; return`: one store, where one that the paths have built already is each path's
+    sr = SimpleNamespace(op="sret", n=1, a=())
+    store = SimpleNamespace(op="store", n=2, a=[sr, sr], imm=(0, 8, False))
+    other = SimpleNamespace(op="store", n=3, a=[store, sr], imm=(0, 8, False))
+    shaper = SimpleNamespace(f=SimpleNamespace(args={"x8": sr}), builder=lambda v: None, resolve=lambda x: x, frame=lambda *a: None,
+                             place=lambda *a: None)
+    for v, shared in ((store, False), (other, True)):
+        assert Temporaries.shared_tail(shaper, SimpleNamespace(term=("ret", None), pred=[1, 2], ops=[v])) is shared

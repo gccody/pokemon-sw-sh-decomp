@@ -38,7 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
-from lift import inserts, search  # noqa: E402
+from lift import arranged, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
@@ -114,6 +114,7 @@ VARIANTS = [
     {"pins": False},
     {"refs": False},
     {"current": False},
+    {"valued": False},
     {"inlined": False},
     {"args": True},
     {"args": "late"},
@@ -758,11 +759,20 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             return addr, r
         best = max(scored, key=lambda x: x[0])
         n, cd, e, text, opts = best
-        if budget and (n >= 0.7 or small):
-            n, opts, text = search.climb(lifted, opts, (n, cd, e, addr, text), target, codes, budget)
-            if small and n < 1.0 and first is not best:         # the parameters may be right as they were
-                n, opts, text = max((n, opts, text), search.climb(lifted, first[4], (*first[:3], addr, first[3]), target, codes, budget),
-                                    key=lambda x: x[0])
+        # the order of a constructor's statements
+        tops = {x[3]: x for x in sorted(scored[::-1], key=lambda x: x[0]) if x[0] >= 0.75 and (arranged.HEAD.search(x[3]) or arranged.runs(x[3]))}
+        for x in [] if variants or not ARRANGED[0] else list(tops.values())[:-4:-1]:
+            k, t = arranged.arrange(x[3], x[1], target, codes, ARRANGED[0] // (1 if x is best else 2))
+            if k == 1.0 and (r := whole(t, x[4])) is not None and r[0]:
+                return addr, r
+            if k > n:
+                n, text, opts = k, t, x[4]
+        if budget and (best[0] >= 0.7 or small):
+            c = search.climb(lifted, best[4], (*best[:3], addr, best[3]), target, codes, budget)
+            if small and c[0] < 1.0 and first is not best:      # the parameters may be right as they were
+                c = max(c, search.climb(lifted, first[4], (*first[:3], addr, first[3]), target, codes, budget), key=lambda x: x[0])
+            if c[0] > n or c[0] == best[0]:
+                n, opts, text = c
         r = whole(text, opts)
         if r and not r[0] and "_ZTh" in r[2] and (given or budget and addr - BASE in ENV.destroys):
             r = nested(opts) or r
@@ -1241,6 +1251,7 @@ def _check_file(x):
 
 
 BUDGET = [0]        # of `climb`, per function
+ARRANGED = [240]    # orders of a constructor's statements to try (`arranged.arrange`)
 QUICK = [False]     # the first few variants only
 PLAIN = [False]     # destructors as free functions, where their class's others can't be written
 
