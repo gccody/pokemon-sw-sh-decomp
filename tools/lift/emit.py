@@ -16,11 +16,12 @@ from .shape import Shaper
 from .held import HELD, LOCK_IF, LOCK_KNOWN, LOCK as LOCK_WITH
 from .locks import LOCK
 from .refs import CLASS, COUNT, COUNTED, REF, RELEASE, RETAIN
+from .codes import RESULT_CODE, Codes
 from .members import MEMBER
 from .hashes import BASIS, HASH
 from .spawns import STEP
 from .splits import RECORD
-from .owners import DELETER, FREER, Owners
+from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
 from .untailed import Results
@@ -90,8 +91,8 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
 }"""
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
 HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
-           "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
-           "Unk_Member": MEMBER, "Unk_Hash": HASH}
+           "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
+           "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE}
 
 
 class T:
@@ -140,7 +141,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Ctors, Blocks, Results, Placed, Owners):
+class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -476,6 +477,9 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners):
             if self.node(x).ptr or self.node(y).ptr:
                 self.union(self.node(x), self.node(y))
         self.find_owners()
+        for v in self.vals:
+            if v.n in self.shape.null_pointers and not (ft := self.find(self.struct(v.a[0]).fields[v.imm[0], 8])).fp:
+                ft.ptr = True
         if self.opts.get("nests", True):
             at = {}
             for b, off, k in self.f.inside:
@@ -1950,6 +1954,8 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners):
             e = ex(x)
             return e if cc == "eq" else (f"!{e[0]}", 15, "bool")
         if y.op == "const" and y.imm == 0 and cc in ("eq", "ne"):
+            if (e := self.code_test(x)) is not None:
+                return e if cc == "ne" else (f"!{e[0]}", 15, "bool")
             e = ex(x)
             if e[2].endswith("*"):
                 return f"{p(e, 9)} {CMP[cc]} nullptr", 8, "bool"
@@ -2477,6 +2483,8 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners):
                 self.funcs = True
                 e = self.cast(self.ex(s[1].a[0]), "std::function<void()>*")
                 out.append(("text", f"{self.p(e, 16)}->~function();", here))
+            elif k == "copy16" and (t := self.pair_copy(s[1], here)) is not None:
+                out.append(t)
             elif k == "copy16":
                 if s[1].vt == 16:
                     self.helpers.add("Unk_Block16")

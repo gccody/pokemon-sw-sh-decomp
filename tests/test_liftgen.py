@@ -392,7 +392,7 @@ def test_struct_copied_through_general_registers():
 
 def test_words_cleared_through_their_own_address_are_a_struct():
     # add x8, x0, #0x40; stp xzr, xzr, [x8, #0x10]; stp xzr, xzr, [x8]
-    text, func = lift([0x91010008, 0xA9017D1F, 0xA9007D1F, RET], ["void*"])
+    text, func = lift([0x91010008, 0xA9017D1F, 0xA9007D1F, RET], ["void*"], {"zeroes": False})
     assert "    struct {\n        u64 field_40;" in text and "field_58 = 0" in func
     assert "    struct {" not in lift([0xA9057C1F, 0xA9047C1F, RET], ["void*"])[0]
 
@@ -446,10 +446,10 @@ def test_words_cleared_through_an_address_from_before():
     # if (x0->field_10) x0->field_10 = 0; if (x0->field_48) { x9 = &x0->field_40; four words of x9 = 0; }
     words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0xF9400A68, 0xB4000048, 0xF9000A7F, 0xF9402668, 0xB4000088,
              0x91010269, 0xA9017D3F, 0xA9007D3F, 0xA9417BFD, 0xA8C24FF4, RET]
-    _, func = lift(words, ["void*"], {"heads": True})
+    _, func = lift(words, ["void*"], {"heads": True, "zeroes": False})
     p = re.search(r"memset\((\w+), 0, 0x20\);", func).group(1)
     assert func.index(f" {p} = ") < func.index("if (")
-    assert "memset" not in lift(words, ["void*"])[1]
+    assert "memset" not in lift(words, ["void*"], {"zeroes": False})[1]
 
 
 def test_member_copied_next_to_a_struct():
@@ -1993,3 +1993,59 @@ def test_member_struct_aligned_to_sixteen():
              str_x(8, 0, 0x18), str_x(10, 0, 0x20), str_x(9, 0, 0x10), ldr_x(8, 1, 0), str_x(8, 0, 0), RET]
     text, _ = lift(words, ["void*", "void*"])
     assert "struct alignas(16) {" in text
+
+
+ZERO_10, ZERO_00 = 0xA9017C1F, 0xA9007C1F       # stp xzr, xzr, [x0, #0x10] ; stp xzr, xzr, [x0]
+
+
+def test_zeros_written_from_the_end_are_one_memset():
+    _, func = lift([ZERO_10, ZERO_00, RET], ["void*"])
+    assert "memset(a0, 0, 0x20);" in func
+    _, func = lift([ZERO_00, ZERO_10, RET], ["void*"])
+    assert "memset" not in func
+    # stur xzr, [x0, #0xf] ; str xzr, [x0] ; str xzr, [x0, #8]: 0x17 bytes
+    _, func = lift([0xF800F01F, str_x(31, 0, 0), str_x(31, 0, 8), RET], ["void*"])
+    assert "memset(a0, 0, 0x17);" in func
+
+
+def test_member_cleared_again_comes_after_what_keeps_clang_from_joining_the_two():
+    # memset(x0, 0, 0x20); strh wzr, [x0, #0x18]; str x1, [x0, #8]
+    _, func = lift([ZERO_10, 0x7900301F, ZERO_00, str_x(1, 0, 8), RET], ["void*", "u64"])
+    assert func.index("memset(") < func.index("field_8 = a1;") < func.index("field_18 = 0;")
+
+
+def test_zero_that_a_narrower_store_leaves_alone_is_no_integer():
+    # str wzr, [x0, #0x20] ; strb wzr, [x0, #0x21]
+    text, func = lift([0xB900201F, 0x3900841F, RET], ["void*"])
+    assert "f32 field_20;" in text and "field_20 = 0.0f;" in func
+    # str xzr, [x0, #8] ; str wzr, [x0, #8]
+    _, func = lift([str_x(31, 0, 8), 0xB900081F, RET], ["void*"])
+    assert "= nullptr;" in func
+
+
+def test_dropping_a_reference_reads_only_the_object():
+    # x0 = x0->field_10; x1->field_8 = (f64)x1->field_0; x0->field_48.vf3(): d0 is left over
+    words = [*FRAME, ldr_x(0, 0, 0x10), 0xBD400020, 0x1E22C000, 0xFD000420, 0xF8448C08, ldr_x(8, 8, 0x18), 0xD63F0100, *LEAVE]
+    _, func = lift(words, ["void*", "void*"])
+    assert "->vf3();" in func
+
+
+def test_result_code_tested_as_a_pointer_to_a_member_function(helpers):
+    from lift.codes import EMPTY, tested_code
+    code = SimpleNamespace(op="load", w=4)
+    zero = SimpleNamespace(op="const", imm=0)
+    f = SimpleNamespace(op="got", imm=EMPTY)
+    test = SimpleNamespace(op="cond", imm=("ge", "sub"), a=[code, zero])
+    assert tested_code(SimpleNamespace(op="select", a=[test, f, zero])) is code
+    assert tested_code(SimpleNamespace(op="select", a=[test, zero, f])) is None
+
+
+def test_pair_moved_out_of_the_stack():
+    # f(&l0); x0->field_0 = l0.field_0; l0.field_0 = 0; three words after them; g(&l0)
+    words = [0xD10103FF, 0xA9024FF4, 0xA9037BFD, 0x9100C3FD, 0xAA0003F3, 0x910003E0, bl(6, CALLEE), 0xF94003E8, 0xF90003FF,
+             0xF9000268, 0xF9400FEA, 0xA940A7E8, 0xF9000668, 0xA9012A69, 0x910003E0, bl(15, CALLEE), 0xA9437BFD, 0xA9424FF4,
+             0x910103FF, RET]
+    text, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "field_8 = reinterpret_cast<Unk_Owner*>(&l0)->field_8;" in func and "struct Unk_Owner {" in text
+    _, func = lift(words, ["void*"], {"moves": False}, callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "Unk_Owner" not in func

@@ -37,6 +37,15 @@ struct Unk_Freer {
     u64 field_10;
 };"""
 
+# read as a part of the pair it's in, not through the address of its own that the rest of the function uses
+PAIR = """// An object with what frees it, three words that are copied whole.
+struct Unk_Owner {
+    void* field_0;
+    struct {
+        u64 words[3];
+    } field_8;
+};"""
+
 
 def frees(c, is_vslot):
     """(base, offset) of the allocator, size and alignment that the call c frees an object with."""
@@ -146,6 +155,21 @@ class Owners:
         if ends[0][1] != ends[1][1]:
             return None
         return ("text", f"{ends[0][0]} = {ends[1][0]};", here)
+
+    def pair_copy(self, v, here):
+        """The copy v of what frees an object on the stack that is moved to memory."""
+        ends = [split(a) for a in v.a]
+        if v.imm != 0x18 or v.vt or not self.opts.get("moves", True) or ends[1][0].op != "local" or ends[0][0].op == "local" \
+                or any(o < 8 for _, o in ends):
+            return None
+        out = []
+        for b, o in ends:
+            e = self.ex(b)
+            if o > 8:
+                e = f"{self.p(self.cast(e, 'u8*'), 12)} + {o - 8:#x}", 12, "u8*"
+            out.append(self.p(self.cast(e, "Unk_Owner*"), 16) + "->field_8")
+        self.helpers.add("Unk_Owner")
+        return ("text", f"{out[0]} = {out[1]};", here)
 
     def new_deleter(self, tree, i, here):
         """The three stores from the statement i on as one assignment: (statement, how many)."""
