@@ -23,7 +23,7 @@ PURE = {"rebase", "const", "add", "sub", "mul", "udiv", "sdiv", "and", "or", "xo
         "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "fconst",
         "clz", "rev", "rbit", "rev16", "bits", "fadd", "fsub", "fmul", "fdiv", "fneg", "fabs", "fsqrt", "fcvt",
         "fmax", "fmin", "fmaxnm", "fminnm", "fnmul", "frintm", "frintp", "frintz", "frinta", "scvtf", "ucvtf",
-        "fcvtzs", "fcvtzu", "iskind", "umulh", "smulh", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local"}
+        "fcvtzs", "fcvtzu", "iskind", "umulh", "smulh", "grow", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local"}
 CHEAP = {"local", "const", "arg", "phi", "addr", "got", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
@@ -42,7 +42,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.o = {"inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
                   "place": False, "unthread": False, "dup": 8, "goto": False,
-                  "pre": True, "empties": True, "reroll": True, "ivs": True, "unrotate": True, "early": True, "vptrs": True, "pins": True, "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True, "nulls": True, "mut": (), **(opts or {})}
+                  "pre": True, "empties": True, "reroll": True, "ivs": True, "unrotate": True, "early": True, "vptrs": True, "pins": True, "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True, "nulls": True, "late": False, "mut": (), **(opts or {})}
         self.flips = 0
         self.ready = None           # the state before decide(), for the next `mut`
         self.memory = False         # the result is returned in memory (x8)
@@ -708,6 +708,32 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                     if len(ws) == 1 and v.w not in ws:
                         v.w = ws.pop()
                         ch = True
+
+    def growth(self):
+        """How a container grows by 60%, checking for overflow: `grow` of the old capacity."""
+        def by(v, op, k):
+            return v.a[0] if v.op == op and v.a[1].op == "const" and v.a[1].imm == k else None
+
+        def arms(v, cc, other, k):
+            """(n, what v is where `n >> 61 cc k`, what else)"""
+            c = v.a[0]
+            if v.op != "select" or c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in (cc, other) or c.a[1].op != "const" \
+                    or c.a[1].imm != k or (n := by(c.a[0], "lshr", 61)) is None:
+                return None
+            return (n, *(v.a[1:] if c.imm[0] == cc else v.a[:0:-1]))
+        done = False
+        for v in self.all:
+            if v.op != "select" or v.w != 8 or (x := arms(v, "eq", "ne", 0)) is None:
+                continue
+            n, small, big = x
+            m, y = by(small, "lshr", 2), arms(big, "ls", "hi", 4) if big.op == "select" else None
+            if m is None or y is None or m.op != "umulh" or by(m, "umulh", 0xCCCCCCCCCCCCCCCD) is None or y[0] is not n:
+                continue
+            if by(m.a[0], "shl", 3) is n and by(y[1], "shl", 3) is n and y[2].op == "const" and y[2].imm == (1 << 64) - 1:
+                v.op, v.a = "grow", [n]
+                done = True
+        if done:
+            self.clean()
 
     def returns(self):
         """What each ret returns: x0 (or d0) when some path sets it."""
@@ -1430,6 +1456,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.clean()
         self.phi_widths()
         self.clean()
+        self.growth()
         for v in self.all:
             if v.op == "sp":
                 raise LiftError("stack address")
@@ -1464,8 +1491,10 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.order()
         if self.o["empties"]:
             self.empties()
+        if self.o["aborts"] is True:
+            self.split_aborts()
         self.short_circuit()
-        if self.o["aborts"]:
+        if self.o["aborts"] == "late":      # `if (a || b) abort();`
             self.split_aborts()
         self.order()
         self.split_edges()
@@ -1876,6 +1905,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             c, x = body[-2][1], body[-2][2]
             if x and x[-1][0] == "continue" and not self.has_continue(x[:-1]) and not self.has_break(x):
                 pre = body[:-2]
+                if self.o["late"] and x[:-1]:
+                    return ("loop", [*pre, ("if", self.negate(c), [("break",)], []), *x[:-1]])
                 if not self.has_continue(pre):
                     return self.make_do(pre, c, x[:-1])
         if body and body[-1][0] == "if":
@@ -1885,7 +1916,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         for k in range(len(body) - 1, -1, -1):
             s = body[k]
             if s[0] == "if" and s[2] == [("break",)] and not s[3] and all(x[0] == "set" for x in body[k + 1:]):
-                if not self.has_continue(body[:k]) and not self.reads_old(s[1], body[k + 1:]):
+                if not self.has_continue(body[:k]) and not self.reads_old(s[1], body[k + 1:]) and not (
+                        self.o["late"] and body[k + 1:]):
                     return self.make_do(body[:k], self.negate(s[1]), list(body[k + 1:]))
                 break
             if s[0] != "set":

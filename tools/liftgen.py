@@ -90,6 +90,7 @@ VARIANTS = [
     {"args": True},
     {"heads": True},
     {"aborts": False},
+    {"aborts": "late"},
     {"addresses": False},
 ]
 
@@ -167,6 +168,8 @@ def lift(addr: int, opts=None):
                 opts["unthread"] = True
             elif str(x).startswith("goto") and "dup" not in opts:
                 opts["dup"] = 60        # a longer shared tail: clang merges the copies
+            elif str(x).startswith("latch") and not opts.get("late"):
+                opts["late"] = True     # the loop's variables step after its test
             elif str(x).startswith(("goto", "loop exits")) and not opts.get("goto"):
                 opts["goto"] = True
                 opts["dup"] = 8
