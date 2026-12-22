@@ -4656,7 +4656,16 @@ References and what's made to be held by one:
   the store of its vptrs, and T's are then stored after these members.
 - **The order of a constructor's statements** (`arranged.py`). Members with initialisers of their own, those of a
   parent whose vptrs were dead and assignments in the body aren't in the order of their offsets, and the code shows
-  little of it. From the near misses `arrange` moves one statement at a time and keeps what helps.
+  little of it. From the near misses `arrange` moves one statement at a time and keeps what helps. It does the
+  same with what gives locals or an object's members their first values in a row, and tries the offsets' order
+  there first. The vptrs are tried last there too: members with
+  initialisers of their own are set before them.
+- **Struct of a vector, copied** (`copies`, vectors.py). Its second half can be stored first, and clang puts the
+  object's other stores between the two halves.
+- **Ends that paths share.** `Ref<T> r = p ? f(p) : Ref<T>();` can go on with p itself where p is null (`picks` in
+  refs.py). An `if` without an `else` before the last statements stays in front of them: with a `return` in it,
+  clang drops the store that clears a reference it has let go of (`closing`). `and x0, x0, #1` is a `bool`
+  returned as a `u64`.
 - **Value-initialised members** (`valued.py`). `memset(p, 0, 0x110)` and then p's vptr is `new (p) T()`, for a T
   whose constructor is implicit. Written out, clang leaves the vptr's eight bytes out of the memset; it can't
   for a T aligned to 16.

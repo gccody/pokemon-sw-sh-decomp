@@ -115,6 +115,7 @@ VARIANTS = [
     {"refs": False},
     {"current": False},
     {"valued": False},
+    {"closing": False},
     {"inlined": False},
     {"args": True},
     {"args": "late"},

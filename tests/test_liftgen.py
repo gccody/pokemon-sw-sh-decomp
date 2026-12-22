@@ -524,6 +524,32 @@ def test_reference_or_none_that_is_read(monkeypatch):
     assert "? Unk_2000() : Unk_239a418_Ref<" in func and func.count("field_60 = 5;") == 1
 
 
+def test_reference_or_none_that_is_passed_on(monkeypatch):
+    # { Ref r = x0 ? f(x0) : Ref(); g(r.m_ptr); }, where the null path passes on x0 itself
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xB4000000 | 14 << 5, 0x910023E8, bl(5, CALLEE), 0xF94007E0, bl(7, CALLEE + 0x100), 0xF94007E0,
+             0xB4000000 | 5 << 5, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90007FF, 0xA9417BFD, 0x910083FF, RET,
+             0xF90007FF, bl(18, CALLEE + 0x100), 0xF94007E0, 0xB5000000 | (-10 & 0x7FFFF) << 5, 0x14000000 | -7 & 0x3FFFFFF]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="Unk_239a418_Ref<Unk_3000>"), CALLEE + 0x100: Sig("Unk_2100", ["void*"])}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "? Unk_2000(a0) : Unk_239a418_Ref<" in func and func.count("Unk_2100(") == 1
+
+
+def test_bool_made_wider_is_returned():
+    env = {"callees": {CALLEE: Sig("Unk_2000", [], ret="bool")}}
+    for word, ret in ((0x92400000, "u64"), (0x12000000, "bool")):       # and x0, x0, #1 ; and w0, w0, #1
+        assert lift([0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), word, 0xA8C17BFD, RET], [], **env)[1].startswith(f"{ret} Unk_1000(")
+
+
+def test_end_that_follows_an_if():
+    a, b, c = (SimpleNamespace(term=("goto",), pred=[], phis=[]) for _ in range(3))
+    a.pred, b.pred = [b], [c]
+    shaper = SimpleNamespace(used=lambda p: True)
+    assert Temporaries.after_if(shaper, SimpleNamespace(pred=[a, b], phis=[])) and Temporaries.after_if(shaper, SimpleNamespace(pred=[b, a], phis=[]))
+    assert not Temporaries.after_if(shaper, SimpleNamespace(pred=[a, b], phis=[1])) and not Temporaries.after_if(
+        shaper, SimpleNamespace(pred=[a, c], phis=[]))
+
+
 def test_local_no_struct_can_be_at():
     # f(&x) with x at sp + 4, which clang gives an array of words but no struct
     words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910013E0, bl(4, CALLEE), 0xA9417BFD, 0x910083FF, RET]
@@ -772,6 +798,10 @@ def test_struct_of_a_vector_is_copied_whole():
     assert "struct Unk_Vector { float32x4_t value; };" in text and func.count("Unk_Vector&") == 2
     text, _ = lift(words, ["void*", "void*"], {"vecs": False})
     assert "Unk_Vector" not in text
+    # another member of the object stored in between; one of something else can be what's read
+    func = lift([*words[:2], str_x(2, 0, 0x30), *words[2:]], ["void*", "void*", "u64"])[1]
+    assert func.index("field_30 = a2;") < func.index("Unk_Vector&")
+    assert "Unk_Vector" not in lift([*words[:2], str_x(2, 3, 0), *words[2:]], ["void*", "void*", "u64", "void*"])[1]
 
 
 def test_normalized_vector_is_computed_before_the_test():
@@ -3675,6 +3705,19 @@ def test_member_with_a_vtable_that_was_value_initialised():
     assert "memset" in func and "Unk_5000()" not in func
 
 
+def test_new_object_that_was_value_initialised():
+    # p = Unk_3000(); memset(p, 0, 0x110); p->vptr = vtable; return p: no constructor of T's that was inlined
+    slot, make = BASE + 0x9000, BASE + 0x3000
+    page = (slot >> 12) - (ADDR >> 12)
+    adrp = 0x90000000 | (page & 3) << 29 | page >> 2 << 5 | 8
+    words = [0xA9BE7BFD, 0xF9000BF3, 0x910003FD, bl(3, make), 0xAA0003F3, 0x52802202, 0x2A1F03E1, bl(7, CALLEE), adrp,
+             ldr_x(8, 8, 0), add_x(8, 8, 16), str_x(8, 19, 0), 0xAA1303E0, 0xF9400BF3, 0xA8C27BFD, RET]
+    callees = {CALLEE: Sig("memset", ["void*", "s32", "size_t"], ret="void*"), make: Sig("Unk_3000", [], ret="void*")}
+    text, func = lift(words, [], callees=callees, got={slot: BASE + VTABLE})
+    assert "new (Unk_3000()) Unk_5000();" in func and "memset" not in func, func
+    assert "Unk_5000::Unk_5000()" not in text and "Unk_5000() {" not in text, text
+
+
 def test_order_of_a_constructors_statements():
     def code(text):
         return b"".join(struct.pack("<I", str_x(31, 0, int(o, 16))) for o in re.findall(r"field_(\w+) = 0;", text))
@@ -3702,6 +3745,17 @@ def test_order_of_the_values_that_locals_get():
     target = search.Target(b"".join(struct.pack("<I", str_x(31, 29, o)) for o in (0, 0x10, 0x18, 0x30, 0x20)))
     score, best = arranged.arrange(text, code(text), target, lambda ts: [code(t) for t in ts], 100)
     assert score == 1.0 and best.index("Local50 l2;") < best.index("l0.field_0 = nullptr;")
+
+
+def test_order_of_the_members_in_a_run():
+    ss = ["    self->field_40 = 0x101;\n", "    memset(self->field_20, 0, 0x20);\n", "    r0->field_8 = p1_;\n",
+          "    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x12) = 0xffff;\n", "    memset(self, 0, 0x10);\n"]
+    (_, _, run), = arranged.runs("void Unk_1000(void* a0) {\n" + "".join(ss) + "}\n")
+    assert run == ss and arranged.by_offset(ss) == [ss[4], ss[3], ss[1], ss[0], ss[2]]
+    ss = ["    new (r0) Unk_5000;\n", "    r0->field_b0 = v1;\n", "    reinterpret_cast<Unk_Vector&>(r0->field_a0) = reinterpret_cast<Unk_Vector&>(*p4_);\n"]
+    assert arranged.runs("".join(ss))[0][2] == ss and arranged.by_offset(ss) == [ss[0], ss[2], ss[1]] == arranged.by_offset(ss, True)[2:] + [
+        ss[2], ss[1]]
+    assert not arranged.runs("    self->field_40 = Unk_2000();\n    return self;\n    u32 v0 = self->field_8;\n")
 
 
 def test_element_of_a_containers_member_is_searched_for(tmp_path, monkeypatch):
