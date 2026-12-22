@@ -1,11 +1,13 @@
 """Structured SSA (shape.py) to C++ text: placeholder structs, locals, expressions."""
 from __future__ import annotations
 
+import copy
 import re
 from pathlib import Path
 
-from .env import BYVALUE, ENUMS, components, forward, nontrivial
+from .env import BYVALUE, CLASSES, ENUMS, components, forward, member, nontrivial, words
 from .ir import LiftError, Val
+from .layouts import plain
 from .shape import Shaper
 from .refs import CLASS, COUNT, REF, RELEASE, RETAIN
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
@@ -155,16 +157,15 @@ class Emitter:
         if a is b:
             return a
         b.up = a
-        for k, t in b.fields.items():
-            if k in a.fields:
-                self.union(a.fields[k], t)
-            else:
-                a.fields[k] = t
-        for k, t in b.sub.items():
-            if k in a.sub:
-                self.union(a.sub[k], t)
-            else:
-                a.sub[k] = t
+        for part in ("fields", "sub"):
+            for k, t in list(getattr(b, part).items()):
+                a = self.sfind(a)           # a field's class may be this one: then a has gone into another
+                mine = getattr(a, part)
+                if k in mine:
+                    self.union(mine[k], t)
+                else:
+                    mine[k] = t
+        a = self.sfind(a)
         for k, x in b.virt.items():
             a.virt.setdefault(k, x)
         a.nests = {**b.nests, **a.nests}
@@ -200,6 +201,19 @@ class Emitter:
 
     def infer(self):
         vals = self.vals = [v for v in self.shape.all if v.op != "copy"]
+        first = {}
+        for v in vals:          # a global has one type wherever its address is taken
+            if v.op in ("got", "addr") and self.is_symbol(v.imm):
+                self.union(self.node(first.setdefault(v.imm, v)), self.node(v))
+        for r, ty in zip(self.params[1 if self.sig.cls and not self.sig.static else 0:], self.sig.flat()):
+            if nontrivial(ty) and (v := self.f.args.get(r)) is not None and v.uses:
+                self.name_struct(self.struct(v), ty)
+        this = self.f.args.get("x0")
+        if self.sig.cls and not self.sig.static and this is not None:
+            self.struct(this).named = self.sig.cls      # and not a base's, whose functions it calls
+        sr = self.f.args.get("x8")
+        if self.sig.targs and nontrivial(self.sig.ret) and sr is not None and sr.op == "sret":
+            self.name_struct(self.struct(sr), self.sig.ret)
         for v in vals:
             if v.op == "vinit":
                 g, off = v.imm
@@ -329,9 +343,12 @@ class Emitter:
                 elif x.op != "const":
                     self.node(x).ptr = True
                     if (nm := v.imm[0][len(REF):-1]).isidentifier():
-                        self.name_struct(self.struct(x), nm)
+                        self.hint(self.struct(x), nm)
+            elif v.op == "temp" and v.imm[1] == "construct":
+                self.param_types(self.env.callee(v.imm[2]).flat(), v.a)
             elif v.op == "make" or v.op == "temp" and v.imm[1] == "copy":
                 self.name_struct(self.struct(v.a[0]), v.imm if v.op == "make" else v.imm[0])
+        self.alike()
         self.objects_of()
         if self.shape.returned is not None and self.shape.result_class:
             self.name_struct(self.struct(self.shape.returned), self.shape.result_class)
@@ -392,6 +409,31 @@ class Emitter:
                             over[k].append(v)
                 elif v.op != "load":
                     read, over = {}, {}
+
+    def alike(self):
+        """One type for the object that a function returns in memory, wherever it's called."""
+        first = {}
+        for v in self.vals:
+            if v.op in ("call", "made") and v.sret is not None:
+                self.struct(v.sret).big = True
+                if not v.snap:
+                    self.sunion(self.struct(first.setdefault(("result", v.imm), v.sret)), self.struct(v.sret))
+        calls = [v for v in self.vals if v.op in ("call", "made") and v.sret is not None and v.snap and self.is_vslot(v.a[0])]
+        while calls:
+            slots, again = {}, False
+            for c in calls:
+                x = self.sfind(slots.setdefault((id(self.struct(c.a[1])), c.a[0].imm[0]), self.struct(c.sret)))
+                if x is not self.struct(c.sret):
+                    self.sunion(x, self.struct(c.sret))
+                    again = True
+            if not again:
+                break
+
+    def is_symbol(self, a):
+        try:
+            return self.env.data(a)[0] == "sym"
+        except LiftError:
+            return False
 
     def one_class(self):
         """The objects of one named class share its declaration."""
@@ -525,7 +567,7 @@ class Emitter:
             cal = self.env.callee(c.imm)
         except LiftError:
             return False
-        ps = [None] * bool(cal.cls and not cal.static) + list(cal.params)
+        ps = [None] * bool(cal.cls and not cal.static) + cal.flat()
         return any(x is v for x in c.a) and all(p == "bool" for p, x in zip(ps, c.a) if x is v)
 
     def low_uses(self, v):
@@ -597,7 +639,7 @@ class Emitter:
             if s.named and (nm := s.named[len(REF):-1]).isidentifier():
                 if t.st is None:
                     t.st = S()
-                self.name_struct(self.sfind(t.st), nm)
+                self.hint(self.sfind(t.st), nm)
             if set(s.fields) != {(0, 8)} or s.virt:
                 raise LiftError("a reference's other fields")
 
@@ -608,6 +650,11 @@ class Emitter:
         if s.named not in (None, name):
             raise LiftError("two classes for an object")
         s.named, s.big, s.scalar = name, True, False
+
+    def hint(self, s, name):
+        """What a pointer points to, unless another class (a base, say) is known: uses are cast."""
+        if s.named in (None, name):
+            self.name_struct(s, name)
 
     def is_vptr(self, v):
         return self.shape.is_vptr(v)
@@ -652,7 +699,7 @@ class Emitter:
             cal = self.env.callee(c.imm)
             if cal.name.startswith("__cxa_guard"):
                 raise LiftError("static local")
-            ps = list(cal.params)
+            ps = cal.flat()
             if cal.cls and not cal.static:
                 if c.a:
                     self.node(c.a[0]).ptr = True
@@ -664,35 +711,39 @@ class Emitter:
                 for x in res:
                     self.node(x).ptr = True
                     if (nm := cal.ret[len(REF):-1]).isidentifier():
-                        self.name_struct(self.struct(x), nm)
+                        self.hint(self.struct(x), nm)
             elif cal.ret and cal.ret[-1] in "*&":
                 for x in res:
                     x = self.struct(x)
-                    if x.named is None and cal.ret[:-1].split("<")[0].isidentifier() and cal.ret[:-1] not in SIZE:
+                    if x.named is None and cal.ret[:-1].split("<")[0].isidentifier() and cal.ret[:-1] not in (*SIZE, "void", "char"):
                         x.named = cal.ret[:-1]
             if cal.ret and c.sret is not None:
                 x = self.struct(c.sret)
                 if x.named not in (None, cal.ret):
                     raise LiftError("two classes for a result")
                 x.named = cal.ret
-            for p, x in zip(ps, c.a):
-                if p is None:
-                    continue
-                if p == "bool" and x.op == "load" and x.imm[1] == 1 and len(x.a) == 1:
-                    self.find(self.struct(x.a[0]).fields.setdefault((x.imm[0], 1), T())).isbool = True
-                if x.op == "made" and p.endswith("&") and not p.endswith("&&"):
-                    self.name_struct(self.struct(x.sret), p[:-1].removeprefix("const "))
-                elif x.op == "made" and nontrivial(p):
-                    self.name_struct(self.struct(x.sret), p)
-                if x.op in ("temp", "made", "either"):
-                    continue
-                if p and p[-1] in "*&" and x.op != "const":
-                    self.node(x).ptr = True
-                    p = p.replace("const ", "").rstrip("&") + "*" * p.endswith("&")
-                    if p[:-1] in KNOWN:
-                        self.name_struct(self.struct(x), p[:-1])
-                    if x.op == "local" and p[:-1] in SIZE and p != "u8*":
-                        self.struct(x).fields.setdefault((0, SIZE[p[:-1]]), T()).signed |= p[0] == "s"
+            self.param_types(ps, c.a)
+
+    def param_types(self, ps, args):
+        """What the arguments of a function with parameters of the types ps are."""
+        for p, x in zip(ps, args):
+            if p is None:
+                continue
+            if p == "bool" and x.op == "load" and x.imm[1] == 1 and len(x.a) == 1:
+                self.find(self.struct(x.a[0]).fields.setdefault((x.imm[0], 1), T())).isbool = True
+            if x.op == "made" and p.endswith("&") and not p.endswith("&&"):
+                self.name_struct(self.struct(x.sret), p[:-1].removeprefix("const "))
+            elif x.op == "made" and nontrivial(p):
+                self.name_struct(self.struct(x.sret), p)
+            if x.op in ("temp", "made", "either"):
+                continue
+            if p and p[-1] in "*&" and x.op != "const":
+                self.node(x).ptr = True
+                p = p.replace("const ", "").rstrip("&") + "*" * p.endswith("&")
+                if p[:-1] in KNOWN:
+                    self.name_struct(self.struct(x), p[:-1])
+                if x.op == "local" and p[:-1] in SIZE and p != "u8*":
+                    self.struct(x).fields.setdefault((0, SIZE[p[:-1]]), T()).signed |= p[0] == "s"
 
     def is_bool(self, v):
         if v.op in ("bool", "bit", "cond", "land", "lor", "lnot", "iskind"):
@@ -812,7 +863,7 @@ class Emitter:
                     n = next(iter(s.fields))[1]
                     if any((off + room - n) // n * n != off for off, room in where.get(s, [])):
                         continue        # a scalar would be further up in its slot
-                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags:
+                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags and not s.big:
                     (off, size), t = next(iter(s.fields.items()))
                     ft = self.find(t)
                     if off == 0 and (s.stride is None or s.stride == size) and not self.recursive(s, ft):
@@ -855,6 +906,8 @@ class Emitter:
         text, prec, t = e
         if t == want or want is None:
             return e
+        if want.startswith("const ") and want.endswith("**") and t.endswith("*") and not t.startswith("const "):
+            return f"const_cast<{want}>({self.cast(e, want[6:])[0]})", 16, want
         if t.startswith("const ") and t.endswith("*") and want.endswith("*") and not want.startswith("const "):
             text, prec, t = f"const_cast<{t[6:]}>({text})", 16, t[6:]
             e = text, prec, t
@@ -894,7 +947,7 @@ class Emitter:
         t = e[2]
         if want.endswith("*") != t.endswith("*"):
             return self.cast(e, want)
-        if want.endswith("*") and t != want and want != "void*":
+        if want.endswith("*") and t != want and (want != "void*" or t.startswith("const ")):
             return self.cast(e, want)
         if want == "bool" and t != "bool":
             if self.is_bool(v):
@@ -996,6 +1049,8 @@ class Emitter:
         return f"{p} {'+' if off > 0 else '-'} {abs(off):#x}"
 
     def ftype(self, s, off, size):
+        if s.ref and s.named and s.named.startswith(REF):
+            return s.named[len(REF):-1] + "*"
         t = self.find(s.fields[(off, size)])
         if size < 4:
             if size == 1 and t.isbool and not t.notbool:
@@ -1189,8 +1244,8 @@ class Emitter:
             c = self.cond(a[0])
             x, y = ex(a[1], want), ex(a[2], want)
             if want == "void*":
-                x, y = (e if e[2] in ("void*", "nullptr") or e[0] == "nullptr" else (f"static_cast<void*>({e[0]})", 16, want)
-                        for e in (x, y))
+                x, y = (e if e[2] in ("void*", "nullptr") or e[0] == "nullptr" else
+                        (f"static_cast<void*>({self.cast(e, e[2].removeprefix('const '))[0]})", 16, want) for e in (x, y))
             t = want if want.endswith("*") or want == "bool" else x[2] if a[1].op != "const" else y[2]
             if want.endswith("*") and "nullptr" == x[0] == y[0]:
                 t = "nullptr"
@@ -1253,7 +1308,10 @@ class Emitter:
             self.ret_override[v.n] = ty
             return self.call(v)[0], 16, ty
         if op == "temp":
-            ty, how = v.imm
+            ty, how = v.imm[:2]
+            if how == "construct":
+                cal = self.env.callee(v.imm[2])
+                return f"{ty}({self.arg_texts(v, a, cal)})", 16, ty
             if how == "convert":
                 return self.inline(a[0])[0], 16, ty
             if how == "copy":
@@ -1641,6 +1699,8 @@ class Emitter:
         obj = ""
         if cal.cls and not cal.static:
             o = self.ex(args[0], cal.cls + "*")
+            if o[0] == "nullptr":
+                o = f"static_cast<{cal.cls}*>(nullptr)", 16, o[2]
             obj = "" if o[0] == "this" else self.p(o, 16) + "->"
             args = args[1:]
             if cal.kind == "ctor":
@@ -1656,6 +1716,8 @@ class Emitter:
             return f"{cal.cls}::{cal.name}{cal.targs}({texts})", 16, rt
         if cal.ret and cal.ret.endswith("&"):
             return f"&{obj}{cal.name}{cal.targs}({texts})", 15, cal.ret[:-1] + "*"
+        if cal.cls and re.fullmatch(r"vf\d+", cal.name):       # called directly, though it may be virtual
+            obj += cal.cls + "::"
         return f"{obj}{cal.name}{cal.targs}({texts})", 16, rt
 
     def agreed(self, s, slot, rt, ats, texts):
@@ -1675,9 +1737,17 @@ class Emitter:
 
     def arg_texts(self, c, args, cal) -> str:
         """The arguments of a call to a function whose parameters are known."""
-        self.callees.setdefault(c.imm, (cal, "void"))
-        texts = []
-        for x, t in zip(args, [*cal.params, *c.va]):
+        self.callees.setdefault(c.imm[2] if c.op == "temp" else c.imm, (cal, "void"))
+        texts, args = [], list(args)
+        for t in [*cal.params, *c.va]:
+            if not args:
+                break
+            if parts := words(t):
+                here, args = args[:len(parts)], args[len(parts):]
+                self.packed.add(t)
+                texts.append(f"{t}{{{', '.join(self.part(x, p) for x, p in zip(here, parts))}}}")
+                continue
+            x = args.pop(0)
             if x.op in ("temp", "made", "either"):
                 texts.append(self.inline(x)[0])
                 continue
@@ -1704,6 +1774,13 @@ class Emitter:
                 e = self.cast(e, t)
             texts.append(e[0])
         return ", ".join(texts)
+
+    def part(self, x, ty) -> str:
+        """One word of a class passed in registers."""
+        e = self.ex(x, ty)
+        if e[2] in SIZE and SIZE[e[2]] > SIZE[ty] and x.op != "const":
+            e = self.cast(e, ty)
+        return e[0]
 
     def const_width(self, vals, x):
         """The width of a constant argument: `mov w1, #8` passes a 64-bit 8 too. An
@@ -1842,6 +1919,13 @@ class Emitter:
                 continue
             if k == "release" or k == "make" and s[1].imm == REF and s[1].a[0].n not in self.shape.scoped:
                 x = s[1].a[0]
+                if k == "make" and x.op == "sret" and self.struct(x).ref:
+                    ty = self.sname(self.struct(x))
+                    t = f"new (&{self.object(x)}) {ty}({self.held(ty, s[1].a[1])});"
+                    self.placement = True
+                    self.mention(t, here)
+                    out.append(("text", t, here))
+                    continue
                 if self.struct(x).ref:
                     raise LiftError("reference out of its scope")
                 e = self.field(x, 0, 8)
@@ -2165,7 +2249,7 @@ class Emitter:
 
     def compound(self, v, val, lhs):
         """`x |= y` for `x = x | y`."""
-        if len(v.a) != 2 or val.op not in ("add", "or", "and", "xor") or val.n in self.names:
+        if len(v.a) != 2 or val.op not in ("add", "or", "and", "xor") or val.n in self.names or lhs[2] == "void*":
             return None
         x, y = val.a
         if x.op != "load" or x.n in self.names or x.a[0] is not v.a[0] or len(x.a) != 1 or x.imm[:2] != v.imm[:2]:
@@ -2195,6 +2279,7 @@ class Emitter:
         self.helpers = set()        # refs.py's functions
         self.classy = False
         self.getters = set()
+        self.own_getter = None      # this function's body, when it's one of them
         self.kinds = self.pairs = False
         self.starts = {}
         self.result = None
@@ -2204,6 +2289,8 @@ class Emitter:
         self.locals_ = set()        # the functions whose address isn't in the GOT
         self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
         self.once = set()
+        self.packed = set()         # classes passed in registers
+        self.bare = set()           # the types of objects declared without an initialiser
         self.comm = set()           # values whose operands come the other way round (search.py)
         self.geps = set()           # sums whose first operand is a pointer after all (or the second one instead)
         self.marks = {}             # block -> its label
@@ -2256,10 +2343,21 @@ class Emitter:
                 s.scalar = False
                 self.names[v.n] = ("this", 16, t)
             self.argtype["x0"] = t
-        for r, ty in zip(self.params[1 if sig.cls and not sig.static else 0:], sig.params):
-            v = self.f.args.get(r)
+        regs = self.params[1 if sig.cls and not sig.static else 0:]
+        for ty in sig.params:
             nm = f"a{k}"
             k += 1
+            if parts := words(ty):
+                here, regs = regs[:len(parts)], regs[len(parts):]
+                self.packed.add(ty)
+                ptexts.append(f"{ty} {nm}")
+                for r, p, off in zip(here, parts, CLASSES[plain(ty)].offsets()):
+                    self.argtype[r] = p
+                    if (v := self.f.args.get(r)) is not None:
+                        self.names[v.n] = (f"{nm}.field_{off:x}", 16, p)
+                continue
+            r = regs.pop(0)
+            v = self.f.args.get(r)
             self.argtype[r] = ty
             if v is None or v.n not in self.t and not v.uses:
                 ptexts.append(ty if v is None or not v.uses else f"{ty} {nm}")
@@ -2276,6 +2374,10 @@ class Emitter:
                     raise LiftError("two classes for an argument")
                 self.byvalue.add(ty)
                 self.names[v.n] = (f"&{nm}", 15, ty + "*")
+            elif ty in ENUMS:
+                self.names[v.n] = (f"static_cast<{ENUMS[ty]}>({nm})", 16, ENUMS[ty])
+            elif ty in BYVALUE:
+                self.names[v.n] = (f"{nm}.{member(ty)}", 16, BYVALUE[ty][0])
             elif ty.endswith("&"):
                 want = self.tname(t) if t.st is not None else ty[:-1] + "*"
                 self.names[v.n] = (f"&{nm}", 15, ty[:-1] + "*")
@@ -2297,7 +2399,9 @@ class Emitter:
         self.fret = "void"
         sr = self.f.args.get("x8")
         if self.shape.returned is not None:
-            self.fret = self.sname(self.struct(self.shape.returned))
+            s = self.struct(self.shape.returned)
+            s.big, s.scalar = True, False
+            self.fret = self.sname(s)
             ret = None
         elif sr is not None and sr.op == "sret" and (sr.uses or self.shape.memory):
             s = self.sfind(self.struct(sr))
@@ -2305,11 +2409,19 @@ class Emitter:
             self.result = self.object(sr)
             self.fret = self.types[self.result]
             body.append(f"{self.fret} {self.result};")
+            self.bare.add(self.fret)
             ret = None
         if ret in ("x0", "d0"):
             self.fret = self.return_type()
         elif ret == "tail":
             self.fret = self.opts.get("tailret") or "void"
+        if sig.targs and self.fret != sig.ret:      # a template's name says what it returns
+            if (sig.ret in SIZE or sig.ret[-1] in "*&") != (ret in ("x0", "d0", "tail")):
+                raise LiftError("another result than the name's")
+            self.fret = sig.ret
+        for c in self.vals:
+            if c.op == "call" and c.imm == self.f.addr and c.sret is None and not c.snap:
+                self.ret_override[c.n] = self.fret
         self.bodies = {}
         for g, stmts in (self.layers or ((), ()))[0][:0:-1]:
             # a base's destructor that was inlined
@@ -2323,9 +2435,11 @@ class Emitter:
             self.places, self.once, self.marks = {}, set(), {}
         lines = self.render(self.stmts(tree, ()), body)
         if sig.cls:
-            head = f"{self.fret + ' ' if not sig.kind else ''}{sig.cls}::{sig.name}({', '.join(ptexts)})" + (" const" if sig.const else "")
+            head = f"{self.fret + ' ' if not sig.kind else ''}{sig.cls}::{sig.name}{sig.targs}({', '.join(ptexts)})" + (" const" if sig.const else "")
         else:
-            head = f"{self.fret} {sig.name}({', '.join(ptexts)})"
+            head = f"{self.fret} {sig.name}{sig.targs}({', '.join(ptexts)})"
+        if sig.targs:
+            head = "template <> " + head
         while lines and lines[-1].strip() == "return;":
             lines.pop()
         if self.ctor is not None and self.ctor[0] is not None:
@@ -2335,7 +2449,13 @@ class Emitter:
             self.placement = placement
             head += f" : {cal.cls}({t[t.index(f' {cal.cls}(') + len(cal.cls) + 2:-1]})"
         func = head + " {\n" + "\n".join(lines) + "\n}\n"
-        return self.declarations(), func
+        for nm in {cal.name for cal, _ in self.callees.values() if not cal.cls}:
+            if any(nm in cal.types for cal, _ in self.callees.values()):    # a function named like a class
+                func = re.sub(rf"(?<![\w:&])(?<!struct ){nm}(?![\w(])", "struct " + nm, func)
+        d = self.declarations()
+        if self.own_getter:         # the function is itself a type getter
+            func = f"{head} {{\n{self.own_getter}\n}}\n"
+        return d, func
 
     def ctor_form(self, tree, sig):
         """A constructor's statements without what its class does: the base's constructor, the vptrs."""
@@ -2550,6 +2670,7 @@ class Emitter:
             for nm in decl:
                 if nm not in self.once and nm in self.types:
                     done.add(nm)
+                    self.bare.add(self.types[nm])
                     lines.append(f"    {self.decl(self.types[nm], nm)};")
 
         def block(ss, ind, path):
@@ -2558,6 +2679,7 @@ class Emitter:
                 for nm, (at, inline) in decl.items():
                     if at == here and not inline and nm not in done:
                         done.add(nm)
+                        self.bare.add(self.types[nm])
                         lines.append(f"{ind}{self.decl(self.types[nm], nm)};")
                 if s[0] == "def":
                     _, nm, ty, text, _ = s
@@ -2695,6 +2817,15 @@ class Emitter:
             if self.classy and nm.startswith(REF):
                 continue
             d.structs.setdefault(nm, StructDecl()).copied = True
+        for nm in self.packed:
+            x = d.structs.setdefault(nm, StructDecl())
+            k = CLASSES[plain(nm)]
+            items = {o: (SIZE[w], f"{w} field_{o:x}") for o, w in zip(k.offsets(), k.words)}
+            if x.items and {o: z for o, (z, _) in x.items.items()} != {o: z for o, (z, _) in items.items()} or x.virt or x.copied:
+                raise LiftError("a class passed in registers with other members")
+            x.items, x.big = items, False
+        for nm in self.bare & d.structs.keys():
+            d.structs[nm].bare = True
         for g in self.built:
             nm = self.env.class_name(g)
             x = d.structs.setdefault(nm, StructDecl())
@@ -2740,7 +2871,7 @@ class Emitter:
                 del d.structs[x]
             for key in [key for key in d.ext if ours or "nn::" in d.ext[key] or "namespace nn" in d.ext[key]]:
                 f = re.search(r"(\w+)\(", d.ext[key][d.ext[key].rindex("{") + 1 if "{" in d.ext[key] else 0:])
-                if f and re.search(rf"\b{f.group(1)}\(", k.text):
+                if f and re.search(rf"^[^\s/].*\b{f.group(1)}\(", k.text, re.M):
                     del d.ext[key]
         if self.classy:
             for nm in [nm for nm in d.structs if nm.startswith(REF)]:
@@ -2759,6 +2890,8 @@ class Emitter:
             d.includes.add("<string.h>")
         if self.pairs:
             d.raw["Unk_Pair"] = PAIR
+        if any("std::type_info" in x for x in (*d.ext.values(), *(m for y in d.structs.values() for m in y.methods.values()))):
+            d.includes.add("<typeinfo>")
         if self.iterators:
             d.raw["Unk_Iterator"] = ITERATOR
         if self.blocks:
@@ -2815,6 +2948,9 @@ class Emitter:
                     raise LiftError("getter in a template")
                 y = d.structs.setdefault(scope, StructDecl())
                 y.methods["Unk_GetType()"] = "static " + text
+                if key == f"{self.sig.cls}::{self.sig.name}":
+                    y.methods["Unk_GetType()"] = f"static Unk_239a418_Type* {name}();"
+                    self.own_getter = "\n".join(text.split("\n")[1:-1])
                 if cls:
                     y.needs.add(cls)
             else:
@@ -2928,6 +3064,8 @@ class StructDecl:
         self.body = False       # its destructor is defined inline after it: not the key function
         self.holes = set()      # offsets that no array of unknown members may cover
         self.copied = False
+        self.bare = False       # declared somewhere without an initialiser
+        self.inner = set()      # the classes declared in it
         self.nests = {}         # offset -> size of an unnamed struct some of the members are in
         self.needs = set()      # the classes that must be complete before it
 
@@ -2936,6 +3074,7 @@ class StructDecl:
         x = StructDecl()
         x.needs = self.needs | o.needs
         x.nests = {**self.nests, **o.nests}
+        x.bare, x.inner = self.bare or o.bare, self.inner | o.inner
         x.slots, x.big, x.copied = max(self.slots, o.slots), self.big or o.big, self.copied or o.copied
         if self.size and o.size and self.size != o.size:
             return None
@@ -2984,6 +3123,9 @@ class StructDecl:
         if self.dtor and at <= k < at + 2:
             return f"virtual ~{nm}(){' {}' if self.family else ';'}" if k == at else None
         t = self.virt.get(k, f"virtual void vf{k}();")
+        for m in self.methods.values():             # called directly too: that says its parameters
+            if re.search(rf"\bvf{k}\(", m) and "static" not in m:
+                t = "virtual " + m
         return t[:-1] + " = 0;" if k in self.pure.get(0, ()) else t
 
     def slots_of(self, nm, o, n):
@@ -3045,25 +3187,35 @@ class StructDecl:
         if self.vt and (self.base or len(self.vt) > 1 or self.family):
             return "\n".join(self.derived(nm, offs, bases) + asserts)
         slots = self.vt[0][1] if self.vt else self.slots
-        if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm):
+        if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm or self.inner):
             return f"struct {nm};"
         me = components(nm)[-1].split("<")[0]
         lines = [f"{'template <> ' if nm.endswith('>') else ''}struct {nm} {{"]
+        lines += ["    " + t for t in sorted(self.inner)]
         lines += ["    " + t for k in range(slots) if (t := self.slot(me, k))]
-        lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")]
+        lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")
+                  and not ((v := re.search(r"\bvf(\d+)\(", m)) and int(v[1]) < slots and "static" not in m)]
         if self.inline:
+            lines.append(f"    {me}() {{}}")
+        elif self.bare and not self.copied and any(k.startswith(me + "(") for k in self.methods) and f"{me}()" not in self.methods:
             lines.append(f"    {me}() {{}}")
         if self.copied:
             if not self.inline and f"{me}()" not in self.methods:
                 lines.append(f"    {me}() {{}}")
-            lines.append(f"    {me}(const {me}&);")
+            if not self.copies(me):
+                lines.append(f"    {me}(const {me}&);")
             if f"~{me}()" not in self.methods and not self.dtor:
                 lines.append(f"    ~{me}();")
         pos = self.members(lines, 8 if slots else 0, offs, self.size, True)
         if self.big and not self.copied and max(pos, self.size) <= 0x10:
-            lines.insert(1, f"    {me}() {{}}\n    {me}(const {me}&);")
+            own = f"{me}()" in self.methods or self.inline or self.bare and any(k.startswith(me + "(") for k in self.methods)
+            lines.insert(1, "\n".join([f"    {me}() {{}}"] * (not own) + [f"    {me}(const {me}&);"] * (not self.copies(me))))
         lines.append("};")
         return "\n".join(lines + asserts)
+
+    def copies(self, me):
+        """Whether the copy constructor is declared."""
+        return any(re.match(rf"{me}\(const [\w:<>, ]*\b{me}&\)", k) for k in self.methods)
 
     def derived(self, nm, offs, bases):
         lines, parents = [], []
@@ -3156,15 +3308,37 @@ class Decls:
                 return None
         return d
 
+    def nested(self, simple, other):
+        """Classes of other classes: declared in those, which come first. (the classes to declare
+        before all, by kind, and the structs)."""
+        structs = dict(self.structs)
+        classes = {*simple, *other, *structs}
+        for n in sorted(classes, key=lambda n: -len(components(n))):
+            cs = components(n)
+            if not any("::".join(cs[:k]) in classes for k in range(1, len(cs))):
+                continue
+            outer = "::".join(cs[:-1])
+            if outer in self.raw or any(outer in k.provides for k in KNOWN.values()) or n in ENUMS or n in BYVALUE:
+                raise LiftError("class in a class")
+            x = structs.get(outer)
+            x = structs[outer] = copy.copy(x) if x is not None else StructDecl()
+            x.inner = x.inner | {forward([cs[-1]])}
+            if n in structs:
+                y = structs[n] = copy.copy(structs[n])
+                y.needs = y.needs | {outer}
+            classes.add(outer)
+            other = [m for m in other if m != n]
+            if outer not in other and not outer.isidentifier():
+                other.append(outer)
+        return simple, other, structs
+
     def text(self, structs=None, ext=None, fwd=True):
-        out = []
+        out, structs = [], self.structs
         if fwd:
             out += [f"#include {x}" for x in sorted(self.includes)]
             simple = [n for n in sorted(self.types) if n not in self.structs and n not in self.raw and n.isidentifier()]
             other = [n for n in sorted({*self.types, *self.structs}) if not n.isidentifier()]
-            scopes = {"::".join(components(n)[:k]) for n in other for k in range(1, len(components(n)))}
-            if scopes & (set(simple) | set(self.structs)):
-                raise LiftError("class in a class")
+            simple, other, structs = self.nested(simple, other)
             out += [f"struct {n};" for n in simple]
             out += [x for x in [forward(other)] if x]
         # the root's getter before the one that calls it
@@ -3172,23 +3346,22 @@ class Decls:
         order, seen = [], set()
 
         def visit(n):
-            if n in seen or n not in self.structs:
+            if n in seen or n not in structs:
                 return
             seen.add(n)
-            if self.structs[n].base:
-                visit(self.structs[n].base)
-            for m in sorted(self.structs[n].needs):
+            if structs[n].base:
+                visit(structs[n].base)
+            for m in sorted(structs[n].needs):
                 visit(m)
             order.append(n)
-        for n in self.structs:
+        for n in structs:
             visit(n)
-        import re
         done = set()
         for n in order:
-            x = self.structs[n]
-            t = x.text(n, {x.base: self.structs[x.base].end()} if x.base else None)
+            x = structs[n]
+            t = x.text(n, {x.base: structs[x.base].end()} if x.base else None)
             for m in re.findall(r"\bUnk_\w+", t):
-                if m in self.structs and m not in done and m != n:
+                if m in structs and m not in done and m != n:
                     out.append(f"struct {m};")
                     done.add(m)
             done.add(n)

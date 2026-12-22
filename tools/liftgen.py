@@ -329,12 +329,11 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         nonlocal why
         try:
             decls, func = lift(addr, opts)
+            return own_new(text_of(addr, decls, func), area), LAST[0], LAST[0].opts
         except LiftError as e:
             why = why or "lift: " + str(e)
         except ERRORS as e:
             why = why or f"bug: {type(e).__name__} {e}"
-        else:
-            return own_new(text_of(addr, decls, func), area), LAST[0], LAST[0].opts
 
     with tempfile.TemporaryDirectory(prefix="lift") as d:
         tmp = Path(d)

@@ -7,6 +7,7 @@ second's operands as an expression:
 
     ("temp", [value], (class, "make"))    the class built from a value
     ("temp", [address], (class, "copy"))  a copy of the object at an address
+    ("temp", arguments, (class, "construct", constructor))  the class built by a constructor's call
     ("made", ...)                         a call that returns the object
 """
 from __future__ import annotations
@@ -107,6 +108,11 @@ class Temporaries:
         """The class whose copy constructor c calls, None for another call."""
         cal = self.callee_of(c)
         return cal.cls if cal is not None and cal.kind == "ctor" and cal.params == [f"const {cal.cls}&"] else None
+
+    def constructs(self, c):
+        """The class whose constructor (not the copying one) c calls."""
+        cal = self.callee_of(c)
+        return cal.cls if cal is not None and cal.kind == "ctor" and c.sret is None and not self.copies(c) else None
 
     # ---- a return block that several paths share
     def clone(self, b, i, new=None):
@@ -364,12 +370,14 @@ class Temporaries:
         if x.op != "local" or (how := self.by_value(c, i)) is None:
             return
         f = x.imm[0]
-        mine = [v for v in b.ops if (t := self.builder(v)) is not None and t[0] is x]
+        mine = [v for v in b.ops if (t := self.builder(v)) is not None and t[0] is x
+                or how != "any" and how[0] == "value" and self.constructs(v) == how[1] and self.resolve(v.a[0]) is x]
         before = [m for m in mine if m.n < c.n]
         if not before:
             return
         m = before[-1]
-        k = self.builder(m)[1]
+        new = self.builder(m) is None
+        k = how[1] if new else self.builder(m)[1]
         if how != "any" and k is not None and k != how[1]:
             return
         if how != "any" and how[0] == "ref" and m.op == "call" and m.sret is None:
@@ -394,14 +402,18 @@ class Temporaries:
             for ub, u in users:
                 if ub is not b and self.reaches(b, ub, x, u):
                     return
-        e = self.expression(m)
+        if new:
+            e = Val("temp", m.a[1:], 8, (k, "construct", m.imm), blk=m.blk)
+            e.n, e.pc = m.n, m.pc
+        else:
+            e = self.expression(m)
         if e.op == "temp" and e.imm[0] == REF and how != "any":
             if not how[1].startswith(REF):
                 return
             e.imm = (how[1], "make")
         if e.op == "either":
             self.counts = True
-        if e.op == "temp" and self.resolve(e.a[0]).op == "moved":
+        if e.op == "temp" and not new and self.resolve(e.a[0]).op == "moved":
             self.converted(b, c, e)
         c.a = list(c.a)
         c.a[i] = e

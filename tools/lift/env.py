@@ -18,7 +18,7 @@ from nx import argregs as A  # noqa: E402
 from nx.module import DynInfo  # noqa: E402
 from nx.nso import Nso  # noqa: E402
 
-from . import names  # noqa: E402
+from . import layouts, names  # noqa: E402
 from .ir import LiftError  # noqa: E402
 
 # SDK types passed by value in a register: name -> (its register's type, its declaration)
@@ -27,10 +27,20 @@ BYVALUE = {"nn::os::TlsSlot": ("u32", "struct TlsSlot {\n    u32 _innerValue;\n}
            "nn::os::Tick": ("s64", "struct Tick {\n    s64 tick;\n};\n"),
            "nn::TimeSpan": ("s64", "struct TimeSpan {\n    s64 nanoseconds;\n};\n")}
 # enums of the SDK, by their underlying type
-ENUMS = {"nn::os::EventClearMode": "s32"}
+ENUMS = {n: "s32" for n in (
+    "nn::os::EventClearMode", "nn::diag::AssertionType", "nn::pl::SharedFontType", "nn::oe::CpuBoostMode",
+    "nn::oe::FocusHandlingMode", "nn::oe::PerformanceMode", "nn::socket::MsgFlag", "nn::socket::Level",
+    "nn::socket::Option", "nn::socket::Family", "nn::socket::Type", "nn::socket::Protocol", "nn::socket::AiErrno",
+    "nn::audio::SampleFormat", "nn::settings::Language", "nn::ldn::AcceptPolicy", "nn::ldn::ConnectOption",
+    "nn::swkbd::Preset", "nn::ssl::Context::SslVersion", "nn::ssl::Connection::VerifyOption", "nn::ssl::Connection::IoMode",
+    "nn::ssl::Connection::OptionType", "nn::ssl::Connection::SessionCacheMode", "nn::fontll::ScalableFontEngine::Flags",
+    "google::protobuf::LogLevel", "movie::DecoderType", "movie::ContainerType")}
+# the layouts of classes passed by value (layouts.py), by name; `Env` adds those the tree defines
+CLASSES = {n: layouts.Layout(8 * k if w == "u64" else 4 * k, words=(w,) * k) for n, w, k in (
+    ("FileHandle", "u64", 1), ("DirectoryHandle", "u64", 1), ("Ipv4Address", "u32", 1), ("in_addr", "u32", 1), ("Result", "u32", 1))}
 NONTRIVIAL = ("Unk_239a418_Ref<", "std::__1::unique_ptr<", "std::__1::function<", "std::__1::shared_ptr<",
               "nn::pia::Unk_165e060")
-GP = {"nn::os::EventClearMode", "nn::os::TlsSlot", "u8", "s8", "u16", "s16", "u32", "s32", "bool", "char"}
+GP = {*ENUMS, "nn::os::TlsSlot", "u8", "s8", "u16", "s16", "u32", "s32", "bool", "char"}
 
 # C library callees leafgen.py doesn't know: name -> (parameters, declaration)
 LIBC = {n: ([{"int": "s32", "unsigned long": "u64", "float": "f32", "double": "f64"}.get(t, t)
@@ -83,12 +93,19 @@ class Sig:
         ps = self.params if self.decl_params is None else self.decl_params
         return ", ".join([*ps, *(["..."] if self.variadic else [])])
 
+    def flat(self) -> list[str]:
+        """The parameters by register: a class passed in registers as the types of its parts."""
+        out = []
+        for p in self.params:
+            out += words(p) or [p]
+        return out
+
     def regs(self) -> list[str]:
         out, x, d = [], 0, 0
         if self.cls and not self.static:
             out.append("x0")
             x = 1
-        for p in self.params:
+        for p in self.flat():
             if p in ("f32", "f64"):
                 out.append(f"d{d}")
                 d += 1
@@ -100,13 +117,21 @@ class Sig:
     def reads(self) -> list[str]:
         """The registers at the width a caller passes them."""
         out = []
-        ps = ([None] if self.cls and not self.static else []) + self.params
+        ps = ([None] if self.cls and not self.static else []) + self.flat()
         for r, p in zip(self.regs(), ps):
             if r[0] == "d":
                 out.append(("s" if p == "f32" else "d") + r[1:])
             else:
                 out.append(("w" if p in GP else "x") + r[1:])
         return out
+
+
+def c_result(name: str, decl: str) -> str | None:
+    """The result a C declaration gives the function, in this project's types."""
+    m = re.match(rf'extern "C" (?:\[\[noreturn\]\] )?(.*?)\s*\b{re.escape(name)}\(', decl)
+    t = m and m.group(1).replace(" *", "*")
+    return {"int": "s32", "unsigned": "u32", "unsigned int": "u32", "long": "s64", "unsigned long": "u64", "float": "f32",
+            "double": "f64"}.get(t, t) or None
 
 
 def split_params(text: str) -> list[str]:
@@ -147,7 +172,23 @@ def components(name: str) -> list[str]:
 
 def nontrivial(t: str) -> bool:
     """A class passed by value through a pointer to a copy: its copy constructor or destructor does something."""
-    return t.startswith(NONTRIVIAL) and t[-1] not in "*&"
+    if t[-1:] in "*&":
+        return False
+    k = CLASSES.get(layouts.plain(t)) if t not in BYVALUE else None
+    return t.startswith(NONTRIVIAL) or k is not None and k.memory
+
+
+def member(t: str) -> str:
+    """The name of the one member of a class of BYVALUE."""
+    return re.findall(r"(\w+);", BYVALUE[t][1])[0]
+
+
+def words(t: str) -> list[str]:
+    """The registers' parts of a class passed by value in registers, none for other types."""
+    if t[-1:] in "*&" or t in BYVALUE or t in ENUMS or "(" in layouts.plain(t):
+        return []
+    k = CLASSES.get(layouts.plain(t))
+    return [] if k is None or k.memory or k.enum else list(k.words)
 
 
 def forward(classes) -> str:
@@ -229,6 +270,7 @@ class Env:
         self.vt_ranges = sorted((v.start, v.addr + 8 * len(v.slots)) for v in vts)
         self.vt_starts = [a for a, _ in self.vt_ranges]
         self.group_shapes()
+        self.by_value()
         self.lower_classes = set()      # those named like a namespace
         for m in [*(f.name for f in self.rows), *self.dyn.plt.values()]:
             if re.search(r"\d[a-z]\w*(?:[CD][012]|aS)E", m) and m.startswith("_ZN"):
@@ -250,6 +292,26 @@ class Env:
         self.kept = {}
         self.structors()
         self.destructors()
+
+    def by_value(self):
+        """The layouts of the classes that functions' names pass or return by value."""
+        seen = set()
+        for m in {*(f.name for f in self.rows), *self.dyn.plt.values()}:
+            if not m.startswith("_Z"):
+                continue
+            try:
+                n = names.parse(m)
+            except LiftError:
+                continue
+            for p in (*n.params, *([n.ret] if n.ret else ())):
+                if p not in names.BUILTINS.values() and p[-1:] not in "*&" and not isinstance(p, (names.FnPtr, names.Fn)):
+                    seen.add(p)
+        for k, v in layouts.scan(ROOT, {layouts.plain(p) for p in seen}).items():
+            CLASSES.setdefault(k, v)
+        for p in seen:
+            if (k := CLASSES.get(layouts.plain(p))) is not None and k.enum:
+                ENUMS.setdefault(p, {"int": "s32", "unsigned": "u32"}.get(k.enum, k.enum))
+                GP.add(p)
 
     # ---- classes, by their vtable groups
     def group_shapes(self):
@@ -534,7 +596,7 @@ class Env:
                 except LiftError:
                     continue
                 known[f.sword + BASE] = A.Params.from_types(
-                    ([] if not s.cls else ["void*"]) + ["void*" if x[-1] in "*&" else x for x in s.params])
+                    ([] if not s.cls else ["void*"]) + ["void*" if x[-1] in "*&" else x for x in s.flat()])
         res = A.Resolver(self.img, self.functions, BASE, known=known)
         targets = {a + BASE for a in unnamed}
         callers_of = {}
@@ -646,21 +708,23 @@ class Env:
             raise LiftError("file-local callee")
         if not mangled.startswith("_Z"):
             if mangled in LIBC:
-                return Sig(mangled, list(LIBC[mangled][0]), decl=LIBC[mangled][1])
+                return Sig(mangled, list(LIBC[mangled][0]), decl=LIBC[mangled][1], ret=c_result(mangled, LIBC[mangled][1]))
             if mangled in L.LIBC:
-                return Sig(mangled, list(L.LIBC[mangled]), decl=L.LIBC_DECL[mangled])
+                return Sig(mangled, list(L.LIBC[mangled]), decl=L.LIBC_DECL[mangled],
+                           ret=c_result(mangled, L.LIBC_DECL[mangled]))
             raise LiftError("C callee " + mangled)
         if mangled in ("_ZdlPv", "_Znwm"):
-            return Sig(*(("operator delete", ["void*"]) if mangled == "_ZdlPv" else ("operator new", ["u64"])), decl="")
+            return Sig(*(("operator delete", ["void*"]) if mangled == "_ZdlPv" else ("operator new", ["u64"])), decl="",
+                       ret="void" if mangled == "_ZdlPv" else "void*")
         n = names.parse(mangled)
         if n.kind == "D0":
             raise LiftError("deleting destructor called")
         for p in n.params:
             if not (p in names.BUILTINS.values() or p[-1] in "*&" or isinstance(p, names.FnPtr) or p in BYVALUE
-                    or p in ENUMS or nontrivial(p)):
+                    or p in ENUMS or nontrivial(p) or words(p)):
                 raise LiftError("by-value or odd parameter " + p.split("<")[0][:40])
         s = Sig(n.name, n.params, types=n.classes, const=n.const, kind=n.kind, variadic=n.variadic)
-        if n.name == "operator new":
+        if n.name in ("operator new", "operator new[]"):
             s.ret = "void*"
         if n.targs is not None:
             s.targs, s.header, s.ret = f"<{', '.join(n.targs)}>", n.header + " ", n.ret
@@ -680,6 +744,9 @@ class Env:
         s.cls = "::".join(n.scope)
         s.static = n.name == "Unk_GetType" and not n.params or n.name in self.static_names or \
             n.name.startswith(("operator new", "operator delete"))
+        if n.name == "Unk_GetType" and not n.params:
+            s.ret = "Unk_239a418_Type*"
+            s.types.append(s.ret[:-1])
         if s.cls not in s.types:
             s.types.append(s.cls)
         return s
