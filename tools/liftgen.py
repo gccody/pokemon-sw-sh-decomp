@@ -781,6 +781,8 @@ def main(argv=None) -> int:
     p.add_argument("--diff", action="store_true")
     p.add_argument("--opts", type=json.loads)
     args = ap.parse_args(argv)
+    if "fork" in multiprocessing.get_all_start_methods():
+        multiprocessing.set_start_method("fork", force=True)    # the workers share ENV
     if args.cmd == "unwrite":
         return cmd_unwrite(args)
     setup()
