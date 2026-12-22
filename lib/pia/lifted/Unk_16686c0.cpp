@@ -57,6 +57,8 @@ PKMN_OFFSET_ASSERT(Unk_16686c0_Self, field_11a, 0x11a);
 PKMN_OFFSET_ASSERT(Unk_16686c0_Self, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_16686c0_Self, field_138, 0x138);
 struct Unk_245f3e8 {
+    virtual void vf10();
+    void LeaveMesh();
     void CompleteProcess();
 };
 struct Unk_1668ed0_Self {
@@ -154,9 +156,7 @@ struct Unk_174de50_Result_20 {
 PKMN_OFFSET_ASSERT(Unk_174de50_Result_20, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_174de50_Result_20, field_10, 0x10);
 u16 Unk_16a65e0(Unk_16a8390*);
-void Unk_1724600(void*);
 extern void* Unk_27fb2d8;
-void Unk_1724d60(void*);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 extern void* Unk_27fc2d8;
 
@@ -171,8 +171,7 @@ u64 Unk_16686c0(void* a0) {
         if (Unk_16a65e0(static_cast<Unk_16a8390*>(Unk_27fb2d8)) >= 3) {
             self->field_11a = 1;
         }
-        self->field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1724600));
-        self->field_38 = 0;
+        *reinterpret_cast<Unk_Member<Unk_245f3e8, void ()>*>(reinterpret_cast<u8*>(self) + 0x30) = &Unk_245f3e8::LeaveMesh;
         self->field_40 = "LanMatchJoinSessionJob::LeaveMesh";
         return 0;
     }
@@ -184,7 +183,7 @@ u64 Unk_16686c0(void* a0) {
 // 0x7101668ed0
 void Unk_1668ed0(void* a0) {
     Unk_1668ed0_Self* self = static_cast<Unk_1668ed0_Self*>(a0);
-    Unk_1724d60(self);
+    reinterpret_cast<Unk_245f3e8*>(self)->Unk_245f3e8::vf10();
     self->field_138 = 0;
     *reinterpret_cast<nn::pia::Unk_165e060*>(self->field_148) = nn::pia::Unk_165e060Value<0>();
 }

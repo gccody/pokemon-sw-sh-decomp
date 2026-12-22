@@ -20,7 +20,19 @@
 namespace nn {
 namespace pia {
 namespace transport {
-class StationLocation;
+
+// Where a station is (lib/pia/common/Unk_1749700.cpp), as far as the jobs use it.
+class StationLocation {
+public:
+    StationLocation();
+    virtual ~StationLocation();
+
+    void Unk_1749960(const StationLocation& other);  // copies every field
+
+    u8 _8[0x80 - 0x8];
+};
+PKMN_SIZE_ASSERT(StationLocation, 0x80);
+
 }  // namespace transport
 }  // namespace pia
 }  // namespace nn
@@ -252,32 +264,50 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
+    virtual bool vf9();  // the context is being cancelled
+    virtual void vf10();  // cancels
     virtual void vf11();
     virtual void vf12() = 0;
     virtual void vf13();
-    virtual void vf14();
-    virtual nn::pia::common::Unk_165bb20_result vf15(const nn::pia::Unk_165e060& result) = 0;
-    virtual nn::pia::common::Unk_165bb20_result vf16() = 0;
+    virtual void vf14();  // the mesh is joined
+    virtual nn::pia::common::Unk_165bb20_result vf15(nn::pia::Unk_165e060 result) = 0;  // joining it failed
+    virtual nn::pia::common::Unk_165bb20_result vf16() = 0;  // the mesh is left
     virtual nn::pia::common::Unk_165bb20_result vf17() = 0;
 
+    nn::pia::common::Unk_165bb20_result MeshStartup();
     nn::pia::common::Unk_165bb20_result CompleteFailure();
-    nn::pia::common::Unk_165bb20_result CompleteProcess();
+    nn::pia::common::Unk_165bb20_result JoinMesh();
+    nn::pia::common::Unk_165bb20_result WaitJoinMesh();
+    nn::pia::common::Unk_165bb20_result LeaveMesh();
+    nn::pia::common::Unk_165bb20_result WaitDestroyMesh();
+    nn::pia::common::Unk_165bb20_result WaitLeaveMeshWithHostMigration();
+    nn::pia::common::Unk_165bb20_result WaitLeaveMesh();
     nn::pia::common::Unk_165bb20_result MeshCleanup();
+    nn::pia::common::Unk_165bb20_result CompleteProcess();
 
     Unk_1655080* m_Context;
     Unk_1655080 field_60;
-    u8 _90[0x114 - 0x90];
+    nn::pia::transport::StationLocation field_90;  // the host's
+    u32 field_110;  // the state
     u32 field_114;
-    u8 _118[0x120 - 0x118];
-    nn::pia::Unk_165e060 field_120;
-    u8 _130[0x138 - 0x130];
+    bool field_118;
+    bool field_119;
+    bool field_11a;
+    bool field_11b;
+    bool field_11c;
+    bool field_11d;
+    bool field_11e;
+    nn::pia::Unk_165e060 field_120;  // why it failed
+    u64 field_130;  // when it started (a tick)
 };
 PKMN_OFFSET_ASSERT(Unk_245f3e8, m_Context, 0x58);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_245f3e8, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_245f3e8, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_114, 0x114);
+PKMN_OFFSET_ASSERT(Unk_245f3e8, field_11a, 0x11a);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_120, 0x120);
+PKMN_OFFSET_ASSERT(Unk_245f3e8, field_130, 0x130);
 PKMN_SIZE_ASSERT(Unk_245f3e8, 0x138);
 
 namespace nn {
@@ -420,7 +450,7 @@ namespace local {
 class LocalMatchJoinSessionJob : public Unk_245f3e8 {
 public:
     void vf14() override;
-    common::Unk_165bb20_result vf15(const Unk_165e060& result) override;
+    common::Unk_165bb20_result vf15(Unk_165e060 result) override;
     common::Unk_165bb20_result vf16() override;
     common::Unk_165bb20_result vf17() override;
 

@@ -39,7 +39,7 @@ void LocalMatchJoinSessionJob::vf14() {
 }
 
 // 0x710168f070
-common::Unk_165bb20_result LocalMatchJoinSessionJob::vf15(const Unk_165e060& result) {
+common::Unk_165bb20_result LocalMatchJoinSessionJob::vf15(Unk_165e060 result) {
     field_120 = result;
     SetStep(&LocalMatchJoinSessionJob::MeshCleanup, "LocalMatchJoinSessionJob::MeshCleanup");
     return {0};
