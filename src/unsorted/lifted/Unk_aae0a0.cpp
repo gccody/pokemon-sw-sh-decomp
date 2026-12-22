@@ -58,12 +58,6 @@ struct Unk_23f4660 : Unk_23f4660_0, Unk_23f4660_48, Unk_23f4660_50 {
     u8 _58[0x580];
 };
 struct Unk_ab4270_Self_5d8;
-struct Unk_23c8530 : Unk_23f4660 {
-    ~Unk_23c8530();
-    static void operator delete(void*) {}
-    Unk_ab4270_Self_5d8* field_5d8;
-};
-PKMN_OFFSET_ASSERT(Unk_23c8530, field_5d8, 0x5d8);
 struct Unk_ab4270_Self_5d8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -654,15 +648,6 @@ bool Unk_aae0a0(void*, void* a1, u32 a2) {
     }
     p0->Unk_1379aa0(static_cast<const Unk_762fd0*>(a1), 0);
     return true;
-}
-
-// 0x7100ab4270
-Unk_23c8530::~Unk_23c8530() {
-    Unk_ab4270_Self_5d8* p0 = field_5d8;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_ab4270_Self_5d8_48*>(&p0->field_48)->vf3();
-        field_5d8 = nullptr;
-    }
 }
 
 // 0x7100ab4ad0

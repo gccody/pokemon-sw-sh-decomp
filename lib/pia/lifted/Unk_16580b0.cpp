@@ -316,9 +316,6 @@ struct Unk_1663940_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_1663940_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1663940_Self, field_10, 0x10);
-struct Unk_2458758 {
-    ~Unk_2458758();
-};
 struct Unk_1663af0_Self {
     u64 _0[0x4];
     u8 field_20[0x20];
@@ -1224,18 +1221,6 @@ u64 Unk_1663940(void* a0, u32 a1) {
         return 0;
     }
     return static_cast<u64*>(self->field_10)[static_cast<s32>(a1)];
-}
-
-// 0x7101663970
-void Unk_1663970(void* a0) {
-    static_cast<Unk_2458758*>(a0)->~Unk_2458758();
-    operator delete(a0);
-}
-
-// 0x71016639b0
-void Unk_16639b0(u64 a0) {
-    reinterpret_cast<Unk_2458758*>(a0 - 8)->~Unk_2458758();
-    operator delete(reinterpret_cast<void*>(a0 - 8));
 }
 
 // 0x7101663af0

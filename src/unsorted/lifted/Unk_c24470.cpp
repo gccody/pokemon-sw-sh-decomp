@@ -174,29 +174,6 @@ struct Unk_23da950_48 {
     virtual void vf48_2();
     virtual void vf48_3();
 };
-struct Unk_23da950 : Unk_23da950_0, Unk_23da950_48 {
-    ~Unk_23da950();
-    static void operator delete(void*) {}
-    u8 _50[0xa0];
-    Unk_c277c0_Self_f0* field_f0;
-    Unk_c277c0_Self_f8* field_f8;
-    Unk_c277c0_Self_100* field_100;
-    Unk_c277c0_Self_108* field_108;
-    Unk_c277c0_Self_110* field_110;
-    u8 _118[0x8];
-    Unk_c277c0_Self_120* field_120;
-    u8 _128[0x8];
-    u8 field_130[0x18];
-    u8 field_148[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_23da950, field_f0, 0xf0);
-PKMN_OFFSET_ASSERT(Unk_23da950, field_f8, 0xf8);
-PKMN_OFFSET_ASSERT(Unk_23da950, field_100, 0x100);
-PKMN_OFFSET_ASSERT(Unk_23da950, field_108, 0x108);
-PKMN_OFFSET_ASSERT(Unk_23da950, field_110, 0x110);
-PKMN_OFFSET_ASSERT(Unk_23da950, field_120, 0x120);
-PKMN_OFFSET_ASSERT(Unk_23da950, field_130, 0x130);
-PKMN_OFFSET_ASSERT(Unk_23da950, field_148, 0x148);
 struct Unk_23cfdb8 {
     ~Unk_23cfdb8();
 };
@@ -307,44 +284,4 @@ Unk_23d9f88::~Unk_23d9f88() {
         field_278 = nullptr;
     }
     Unk_c247d0(field_60);
-}
-
-// 0x7100c277c0
-Unk_23da950::~Unk_23da950() {
-    reinterpret_cast<Unk_23cfdb8*>(field_148)->~Unk_23cfdb8();
-    reinterpret_cast<Unk_23cfdb8*>(field_130)->~Unk_23cfdb8();
-    Unk_c277c0_Self_120* p0 = field_120;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_c277c0_Self_120_48*>(&p0->field_48)->vf3();
-        field_120 = nullptr;
-    }
-    Unk_c277c0_Self_110* p1 = field_110;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_c277c0_Self_110_48*>(&p1->field_48)->vf3();
-        field_110 = nullptr;
-    }
-    Unk_c277c0_Self_108* p2 = field_108;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_c277c0_Self_108_48*>(&p2->field_48)->vf3();
-        field_108 = nullptr;
-    }
-    Unk_c277c0_Self_100* p3 = field_100;
-    if (p3 != nullptr) {
-        Unk_c277c0_Self_100_58* p4 = p3->field_58;
-        if (__atomic_fetch_sub(&p4->field_54, 1, __ATOMIC_ACQ_REL) == 1) {
-            p4->field_60 = 0;
-            p3->vf3();
-        }
-        field_100 = nullptr;
-    }
-    Unk_c277c0_Self_f8* p5 = field_f8;
-    if (p5 != nullptr) {
-        reinterpret_cast<Unk_c277c0_Self_f8_48*>(&p5->field_48)->vf3();
-        field_f8 = nullptr;
-    }
-    Unk_c277c0_Self_f0* p6 = field_f0;
-    if (p6 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_c277c0_Self_f0_48*>(&p6->field_48)->vf3();
-        field_f0 = nullptr;
-    }
 }

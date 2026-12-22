@@ -177,15 +177,6 @@ struct Unk_23d2f58 {
 };
 struct Unk_beff40_S2;
 struct Unk_beff40_S0;
-struct Unk_23d4470 {
-    ~Unk_23d4470();
-    u8 _0[0x370];
-    Unk_beff40_S2* field_370;
-    u8 _378[0xa0];
-    Unk_beff40_S0* field_418;
-};
-PKMN_OFFSET_ASSERT(Unk_23d4470, field_370, 0x370);
-PKMN_OFFSET_ASSERT(Unk_23d4470, field_418, 0x418);
 struct Unk_beff40_S1 {
     u8 _0[0x54];
     u32 field_54;
@@ -203,46 +194,11 @@ struct Unk_beff40_S0 {
     Unk_beff40_S1* field_58;
 };
 PKMN_OFFSET_ASSERT(Unk_beff40_S0, field_58, 0x58);
-struct Unk_beff40_S3 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_beff40_S2 {
     u8 _0[0x48];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_beff40_S2, field_48, 0x48);
-struct Unk_23d6df0_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    u8 _8[0x40];
-};
-struct Unk_23d6df0_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-    virtual void vf48_4();
-    virtual void vf48_5();
-};
-struct Unk_23d6df0_50 {
-    virtual void vf50_0();
-    virtual void vf50_1();
-    virtual void vf50_2();
-};
-struct Unk_23d6df0 : Unk_23d6df0_0, Unk_23d6df0_48, Unk_23d6df0_50 {
-    void vf0();
-    Unk_23d6df0() {}
-};
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 void Unk_eb6230(void*, u32);
@@ -325,25 +281,4 @@ void Unk_bbd600(void* a0, void* a1) {
     l0 = reinterpret_cast<Unk_bbd600_Local38_0*>(0x5d225f75f73f5e36);
     Unk_bbab40(p0, &l0);
     p0->field_190 = 1;
-}
-
-// 0x7100beff40
-void Unk_beff40(void* a0) {
-    Unk_23d4470* self = reinterpret_cast<Unk_23d4470*>(static_cast<u8*>(a0) - 0x48);
-    new (self) Unk_23d6df0;
-    Unk_beff40_S0* p0 = self->field_418;
-    if (p0 != nullptr) {
-        Unk_beff40_S1* p1 = p0->field_58;
-        if (__atomic_fetch_sub(&p1->field_54, 1, __ATOMIC_ACQ_REL) == 1) {
-            p1->field_60 = 0;
-            p0->vf3();
-        }
-        self->field_418 = nullptr;
-    }
-    Unk_beff40_S2* p2 = self->field_370;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_beff40_S3*>(&p2->field_48)->vf3();
-        self->field_370 = nullptr;
-    }
-    self->~Unk_23d4470();
 }

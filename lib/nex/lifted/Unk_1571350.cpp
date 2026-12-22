@@ -437,7 +437,6 @@ void Unk_1575430(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const 
 void Unk_1575780(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158c660&, void*);
 bool Unk_157a800(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, const u64&);
 void Unk_15b9390(u64);
-void Unk_157dd90(void*);
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 void Unk_158ed50_read(nn::nex::ByteStream*, Unk_158ed50&);
 Unk_15b6dc0_Result* Unk_15b6dc0(u64);
@@ -745,18 +744,6 @@ void Unk_157d5d0(void* a0) {
         Unk_15b9390(v1);
     }
     Unk_15b6e10(self);
-}
-
-// 0x710157de60
-void Unk_157de60(void* a0) {
-    Unk_157dd90(a0);
-    Unk_15b6e10(a0);
-}
-
-// 0x710157de90
-void Unk_157de90(u64 a0) {
-    Unk_157dd90(reinterpret_cast<void*>(a0 - 0xa0));
-    Unk_15b6e10(reinterpret_cast<void*>(a0 - 0xa0));
 }
 
 // 0x7101581f90

@@ -14,7 +14,8 @@ struct Unk_23f4e40_0 {
     virtual void vf8() = 0;
     virtual void vf9() = 0;
     virtual void vf10() = 0;
-    u8 _8[0x40];
+    u8 _8[0x38];
+    u64 _40;
 };
 struct Unk_23f4e40_48 {
     virtual ~Unk_23f4e40_48() {}
@@ -39,7 +40,13 @@ struct Unk_23efa58 : Unk_23f4e40 {
     virtual void vf9();
     virtual void vf10();
     static void operator delete(void*) {}
-    u8 field_90[0x3f8];
+    u8 field_90[0x3a8];
+    u64 _438;
+    u64 _440;
+    u64 _448;
+    u64 _450;
+    u64 _458;
+    u8 _460[0x28];
     u64 field_488;
     u64 field_490;
     u64 field_498;
@@ -64,7 +71,8 @@ Unk_23efa58::~Unk_23efa58() {
     if (v0 != 0) {
         field_490 = v0;
         u64 v1 = field_498;
-        field_4a0->vf3(v0, v1 - v0, 8);
+        u64 v2 = v1 - v0;
+        field_4a0->vf3(v0, v2, 8);
     }
     Unk_dc2100(field_90);
 }

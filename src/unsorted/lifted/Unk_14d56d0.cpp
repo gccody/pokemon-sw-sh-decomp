@@ -241,22 +241,6 @@ struct Unk_14dd840_Self_10 {
 PKMN_OFFSET_ASSERT(Unk_14dd840_Self_10, field_48, 0x48);
 struct Unk_14ddb90_Self_30;
 struct Unk_14ddb90_Self_50;
-struct Unk_14ddb90_Self {
-    u8 _0[0x28];
-    u8 field_28[0x8];
-    Unk_14ddb90_Self_30* field_30;
-    u8 _38[0x8];
-    u64 field_40;
-    u8 _48[0x8];
-    Unk_14ddb90_Self_50* field_50;
-    u8 _58[0x8];
-    u64 field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_14ddb90_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_14ddb90_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_14ddb90_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_14ddb90_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_14ddb90_Self, field_60, 0x60);
 struct Unk_14ddb90_Self_30 {
     virtual void vf0();
     virtual void vf1();
@@ -308,32 +292,6 @@ struct Unk_14ddb90_Self_50 {
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-};
-struct Unk_236d228 {
-    ~Unk_236d228();
-};
-struct Unk_2444280 {
-    virtual ~Unk_2444280();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    Unk_2444280() {}
-};
-struct Unk_23daca0 {
-    virtual ~Unk_23daca0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    Unk_23daca0() {}
-};
-struct Unk_24442c0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    Unk_24442c0() {}
 };
 struct Unk_14dddc0_Self {
     u8 _0[0x8];
@@ -432,7 +390,6 @@ bool Unk_68f220(void*, void*, void*);
 void Unk_14d5290(void*);
 u32 Unk_672950(Unk_672950_Object*);
 Unk_14dc050_Local28 Unk_672980(u64);
-extern u64 Unk_27d21c0;
 namespace nn {
 namespace diag {
 namespace detail {
@@ -568,22 +525,6 @@ void Unk_14dd840(void* a0) {
         reinterpret_cast<Unk_14dd840_Self_10_48*>(&p1->field_48)->vf3();
     }
     operator delete(self);
-}
-
-// 0x71014ddb90
-void Unk_14ddb90(void* a0) {
-    Unk_14ddb90_Self* self = static_cast<Unk_14ddb90_Self*>(a0);
-    new (self) Unk_2444280;
-    new (reinterpret_cast<u8*>(self) + 0x28) Unk_24442c0;
-    Unk_27d21c0 = 0;
-    if (self->field_40 != 0) {
-        self->field_30->vf23();
-    }
-    if (self->field_60 != 0) {
-        self->field_50->vf23();
-    }
-    reinterpret_cast<Unk_236d228*>(self->field_28)->~Unk_236d228();
-    new (self) Unk_23daca0;
 }
 
 // 0x71014dddc0

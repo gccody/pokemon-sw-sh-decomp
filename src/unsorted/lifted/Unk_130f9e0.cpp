@@ -14,7 +14,11 @@ struct Unk_242f790_0 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    u8 _8[0x40];
+    u8 _8[0x8];
+    u64 _10;
+    u64 _18;
+    u64 _20;
+    u8 _28[0x20];
 };
 struct Unk_242f790_48 {
     virtual ~Unk_242f790_48() {}
@@ -37,10 +41,10 @@ struct Unk_130f9e0_Self_58_48 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual u64 vf3();
+    virtual void vf3();
 };
 struct Unk_130f9e0_Self_58 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_130f9e0_Self_58, field_48, 0x48);
@@ -49,8 +53,9 @@ PKMN_OFFSET_ASSERT(Unk_130f9e0_Self_58, field_48, 0x48);
 Unk_242f790::~Unk_242f790() {
     reinterpret_cast<nn::font::ScalableFont*>(field_60)->~ScalableFont();
     Unk_130f9e0_Self_58* p0 = field_58;
-    if (p0 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_130f9e0_Self_58_48*>(&p0->field_48)->vf3();
-        field_58 = nullptr;
+    if (p0 == nullptr) {
+        return;
     }
+    reinterpret_cast<Unk_130f9e0_Self_58_48*>(&p0->field_48)->vf3();
+    field_58 = nullptr;
 }

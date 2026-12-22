@@ -13,7 +13,7 @@ struct Unk_c752c0_Self_58;
 struct Unk_c752c0_Self_68;
 struct Unk_c752c0_Self_80;
 struct Unk_c752c0_Self {
-    u8 _0[0x58];
+    u64 _0[0xb];
     Unk_c752c0_Self_58* field_58;
     u8 _60[0x8];
     Unk_c752c0_Self_68* field_68;
@@ -45,17 +45,17 @@ struct Unk_c752c0_Self_58_48 {
     virtual u64 vf3();
 };
 struct Unk_c752c0_Self_80 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_c752c0_Self_80, field_48, 0x48);
 struct Unk_c752c0_Self_68 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_c752c0_Self_68, field_48, 0x48);
 struct Unk_c752c0_Self_58 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_c752c0_Self_58, field_48, 0x48);
@@ -174,7 +174,7 @@ void Unk_c758f0(void*);
 void Unk_5cf8d0(nn::os::LightEventType*);
 
 // 0x7100c752c0
-Unk_c752c0_Self_58* Unk_c752c0(void* a0) {
+u64 Unk_c752c0(void* a0) {
     Unk_c752c0_Self* self = static_cast<Unk_c752c0_Self*>(a0);
     new (self) Unk_23dd4f8;
     Unk_c758f0(self);
@@ -184,18 +184,18 @@ Unk_c752c0_Self_58* Unk_c752c0(void* a0) {
         reinterpret_cast<Unk_c752c0_Self_80_48*>(&p0->field_48)->vf3();
         self->field_80 = nullptr;
     }
-    Unk_c752c0_Self_68* p1 = self->field_68;
     new (self) Unk_2399bf0;
+    Unk_c752c0_Self_68* p1 = self->field_68;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_c752c0_Self_68_48*>(&p1->field_48)->vf3();
         self->field_68 = nullptr;
     }
-    Unk_c752c0_Self_58* p2 = self->field_58;
     new (self) Unk_23c1b18;
-    if (p2 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_c752c0_Self_58_48*>(&p2->field_48)->vf3();
-        self->field_58 = nullptr;
-        return reinterpret_cast<Unk_c752c0_Self_58*>(r0);
+    Unk_c752c0_Self_58* p2 = self->field_58;
+    if (p2 == nullptr) {
+        return 0;
     }
-    return p2;
+    u64 r0 = reinterpret_cast<Unk_c752c0_Self_58_48*>(&p2->field_48)->vf3();
+    self->field_58 = nullptr;
+    return r0;
 }

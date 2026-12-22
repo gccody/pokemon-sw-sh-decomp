@@ -2,9 +2,29 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <new>
 
-struct Unk_23c1688_0 {
-    virtual ~Unk_23c1688_0() {}
+struct Unk_98e8e0_Self_4a8;
+struct Unk_23c1688 {
+    ~Unk_23c1688();
+    u64 _0[0x95];
+    Unk_98e8e0_Self_4a8* field_4a8;
+};
+PKMN_OFFSET_ASSERT(Unk_23c1688, field_4a8, 0x4a8);
+struct Unk_98e8e0_Self_4a8_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_98e8e0_Self_4a8 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_98e8e0_Self_4a8, field_48, 0x48);
+struct Unk_23c29c0_0 {
+    virtual void vf0();
+    virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -75,45 +95,31 @@ struct Unk_23c1688_0 {
     virtual void vf69();
     u8 _8[0x40];
 };
-struct Unk_23c1688_48 {
-    virtual ~Unk_23c1688_48() {}
+struct Unk_23c29c0_48 {
+    virtual void vf48_0();
+    virtual void vf48_1();
     virtual void vf48_2();
     virtual void vf48_3();
     virtual void vf48_4();
     virtual void vf48_5();
 };
-struct Unk_23c1688_50 {
+struct Unk_23c29c0_50 {
     virtual void vf50_0();
-    virtual ~Unk_23c1688_50() {}
+    virtual void vf50_1();
+    virtual void vf50_2();
 };
-struct Unk_23c1688 : Unk_23c1688_0, Unk_23c1688_48, Unk_23c1688_50 {
-    ~Unk_23c1688();
-    u8 _58[0x450];
+struct Unk_23c29c0 : Unk_23c29c0_0, Unk_23c29c0_48, Unk_23c29c0_50 {
+    void vf0();
+    Unk_23c29c0() {}
 };
-struct Unk_98e8e0_Self_4a8;
-struct Unk_23c29c0 : Unk_23c1688 {
-    ~Unk_23c29c0();
-    static void operator delete(void*) {}
-    Unk_98e8e0_Self_4a8* field_4a8;
-};
-PKMN_OFFSET_ASSERT(Unk_23c29c0, field_4a8, 0x4a8);
-struct Unk_98e8e0_Self_4a8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_98e8e0_Self_4a8 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_98e8e0_Self_4a8, field_48, 0x48);
 
 // 0x710098e8e0
-Unk_23c29c0::~Unk_23c29c0() {
-    Unk_98e8e0_Self_4a8* p0 = field_4a8;
+void Unk_98e8e0(void* a0) {
+    new (a0) Unk_23c29c0;
+    Unk_98e8e0_Self_4a8* p0 = static_cast<Unk_23c1688*>(a0)->field_4a8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_98e8e0_Self_4a8_48*>(&p0->field_48)->vf3();
-        field_4a8 = nullptr;
+        static_cast<Unk_23c1688*>(a0)->field_4a8 = nullptr;
     }
+    static_cast<Unk_23c1688*>(a0)->~Unk_23c1688();
 }

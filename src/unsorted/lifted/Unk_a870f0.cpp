@@ -14,7 +14,8 @@ struct Unk_23f43c8_0 {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    u8 _8[0x40];
+    u8 _8[0x38];
+    u64 _40;
 };
 struct Unk_23f43c8_48 {
     virtual ~Unk_23f43c8_48() {}
@@ -29,7 +30,9 @@ struct Unk_23f43c8_50 {
 };
 struct Unk_23f43c8 : Unk_23f43c8_0, Unk_23f43c8_48, Unk_23f43c8_50 {
     ~Unk_23f43c8();
-    u8 _58[0x30];
+    u64 _58;
+    u64 _60;
+    u8 _68[0x20];
 };
 struct Unk_13a10f0;
 struct Unk_a870f0_Self_90;

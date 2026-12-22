@@ -11,7 +11,7 @@ struct Unk_ed1640_Self_110;
 struct Unk_ed1640_Self_1b0;
 struct Unk_ed1640_Self_1d0;
 struct Unk_ed1640_Self {
-    u8 _0[0x58];
+    u64 _0[0xb];
     Unk_ed1640_Self_58* field_58;
     u8 _60[0x8];
     Unk_ed1640_Self_68* field_68;
@@ -72,27 +72,27 @@ struct Unk_ed1640_Self_58_48 {
     virtual u64 vf3();
 };
 struct Unk_ed1640_Self_1b0 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ed1640_Self_1b0, field_48, 0x48);
 struct Unk_ed1640_Self_110 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ed1640_Self_110, field_48, 0x48);
 struct Unk_ed1640_Self_f8 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ed1640_Self_f8, field_48, 0x48);
 struct Unk_ed1640_Self_68 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ed1640_Self_68, field_48, 0x48);
 struct Unk_ed1640_Self_58 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ed1640_Self_58, field_48, 0x48);
@@ -211,7 +211,7 @@ struct Unk_2399bf0 : Unk_2399bf0_0, Unk_2399bf0_48, Unk_2399bf0_50 {
 };
 
 // 0x7100ed1640
-Unk_ed1640_Self_58* Unk_ed1640(void* a0) {
+u64 Unk_ed1640(void* a0) {
     Unk_ed1640_Self* self = static_cast<Unk_ed1640_Self*>(a0);
     u64 v0 = self->field_1b8;
     new (self) Unk_23f7638;
@@ -234,18 +234,18 @@ Unk_ed1640_Self_58* Unk_ed1640(void* a0) {
         reinterpret_cast<Unk_ed1640_Self_f8_48*>(&p2->field_48)->vf3();
         self->field_f8 = nullptr;
     }
-    Unk_ed1640_Self_68* p3 = self->field_68;
     new (self) Unk_2399bf0;
+    Unk_ed1640_Self_68* p3 = self->field_68;
     if (p3 != nullptr) {
         reinterpret_cast<Unk_ed1640_Self_68_48*>(&p3->field_48)->vf3();
         self->field_68 = nullptr;
     }
-    Unk_ed1640_Self_58* p4 = self->field_58;
     new (self) Unk_23c1b18;
-    if (p4 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_ed1640_Self_58_48*>(&p4->field_48)->vf3();
-        self->field_58 = nullptr;
-        return reinterpret_cast<Unk_ed1640_Self_58*>(r0);
+    Unk_ed1640_Self_58* p4 = self->field_58;
+    if (p4 == nullptr) {
+        return 0;
     }
-    return p4;
+    u64 r0 = reinterpret_cast<Unk_ed1640_Self_58_48*>(&p4->field_48)->vf3();
+    self->field_58 = nullptr;
+    return r0;
 }

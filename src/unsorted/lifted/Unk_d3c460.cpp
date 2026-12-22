@@ -65,13 +65,22 @@ struct Unk_23dc940_50 {
 };
 struct Unk_23dc940 : Unk_23dc940_0, Unk_23dc940_48, Unk_23dc940_50 {
     ~Unk_23dc940();
-    u8 _58[0x348];
+    u8 _58[0x2f8];
+    u64 _350;
+    u64 _358;
+    u8 _360[0x40];
 };
 struct Unk_d3c460_Self_448;
 struct Unk_23e9f78 : Unk_23dc940 {
     ~Unk_23e9f78();
     static void operator delete(void*) {}
-    u8 field_3a0[0x90];
+    u8 field_3a0[0x48];
+    u64 _3e8;
+    u64 _3f0;
+    u64 _3f8;
+    u64 _400;
+    u64 _408;
+    u8 _410[0x20];
     u64 field_430;
     u64 field_438;
     u64 field_440;

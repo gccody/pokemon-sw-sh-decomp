@@ -816,7 +816,6 @@ void Unk_15f6730(void*);
 void Unk_16124b0(u64, void*);
 void Unk_1611ec0(u64, void*);
 void Unk_1611e60(u64, void*);
-void Unk_15cac40(void*);
 extern "C" int strcmp(const char*, const char*);
 void Unk_1610500(u64, void*);
 void Unk_1610880(u64, void*);
@@ -1415,12 +1414,6 @@ void Unk_16100b0(void* a0) {
     Unk_1611ec0(reinterpret_cast<u64>(self->field_28), self->field_30);
     Unk_1611e60(reinterpret_cast<u64>(self->field_10), self->field_18);
     Unk_15b6e10(self);
-}
-
-// 0x7101610450
-void Unk_1610450(void* a0) {
-    Unk_15cac40(a0);
-    Unk_15b6e10(a0);
 }
 
 // 0x7101610490

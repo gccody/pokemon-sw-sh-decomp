@@ -10,7 +10,9 @@ struct Unk_23f4318_0 {
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    u8 _8[0x40];
+    u8 _8[0x30];
+    u64 _38;
+    u64 _40;
 };
 struct Unk_23f4318_48 {
     virtual ~Unk_23f4318_48() {}
@@ -25,7 +27,11 @@ struct Unk_23f4318_50 {
 };
 struct Unk_23f4318 : Unk_23f4318_0, Unk_23f4318_48, Unk_23f4318_50 {
     ~Unk_23f4318();
-    u8 _58[0x30];
+    u64 _58;
+    u64 _60;
+    u64 _68;
+    u64 _70;
+    u8 _78[0x10];
 };
 struct Unk_f3f130_Self_88;
 struct Unk_f3f130_Self_90;
@@ -69,12 +75,12 @@ struct Unk_f3f130_Self_88_48 {
     virtual void vf3();
 };
 struct Unk_f3f130_Self_90 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_f3f130_Self_90, field_48, 0x48);
 struct Unk_f3f130_Self_88 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_f3f130_Self_88, field_48, 0x48);

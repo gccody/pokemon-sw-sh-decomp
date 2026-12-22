@@ -11,7 +11,7 @@ struct Unk_d55a20_Self_6e0;
 struct Unk_d55a20_Self_6f8;
 struct Unk_23dc940 {
     ~Unk_23dc940();
-    u8 _0[0x6b0];
+    u64 _0[0xd6];
     Unk_d55a20_Self_6b0* field_6b0;
     u8 _6b8[0x8];
     Unk_d55a20_Self_6c0* field_6c0;
@@ -58,27 +58,27 @@ struct Unk_d55a20_Self_6b0_48 {
     virtual void vf3();
 };
 struct Unk_d55a20_Self_6f8 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d55a20_Self_6f8, field_48, 0x48);
 struct Unk_d55a20_Self_6e0 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d55a20_Self_6e0, field_48, 0x48);
 struct Unk_d55a20_Self_6d0 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d55a20_Self_6d0, field_48, 0x48);
 struct Unk_d55a20_Self_6c0 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d55a20_Self_6c0, field_48, 0x48);
 struct Unk_d55a20_Self_6b0 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d55a20_Self_6b0, field_48, 0x48);

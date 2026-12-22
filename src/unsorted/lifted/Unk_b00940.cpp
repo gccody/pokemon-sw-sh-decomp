@@ -7,7 +7,7 @@
 struct Unk_b00940_Self_88;
 struct Unk_23f43c8 {
     ~Unk_23f43c8();
-    u8 _0[0x88];
+    u64 _0[0x11];
     Unk_b00940_Self_88* field_88;
 };
 PKMN_OFFSET_ASSERT(Unk_23f43c8, field_88, 0x88);
@@ -18,7 +18,7 @@ struct Unk_b00940_Self_88_48 {
     virtual void vf3();
 };
 struct Unk_b00940_Self_88 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_b00940_Self_88, field_48, 0x48);

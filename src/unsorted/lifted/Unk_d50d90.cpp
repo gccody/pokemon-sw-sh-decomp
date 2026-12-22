@@ -11,7 +11,7 @@ struct Unk_d50d90_Self_438;
 struct Unk_d50d90_Self_440;
 struct Unk_23dc940 {
     ~Unk_23dc940();
-    u8 _0[0x390];
+    u64 _0[0x72];
     u64 field_390;
     u64 field_398;
     u64 field_3a0;
@@ -38,7 +38,7 @@ PKMN_OFFSET_ASSERT(Unk_23dc940, field_448, 0x448);
 PKMN_OFFSET_ASSERT(Unk_23dc940, field_450, 0x450);
 struct Unk_d50d90_Self_438_8;
 struct Unk_d50d90_Self_438 {
-    u8 _0[0x8];
+    u64 _0[0x1];
     Unk_d50d90_Self_438_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_d50d90_Self_438, field_8, 0x8);
@@ -73,17 +73,17 @@ struct Unk_d50d90_Self_3a8 {
     virtual void vf3(u64, u64, u64);
 };
 struct Unk_d50d90_Self_438_8 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d50d90_Self_438_8, field_48, 0x48);
 struct Unk_d50d90_Self_420 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d50d90_Self_420, field_48, 0x48);
 struct Unk_d50d90_Self_400 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d50d90_Self_400, field_48, 0x48);
@@ -237,8 +237,8 @@ void Unk_d50d90(void* a0) {
     Unk_d50d90_Self_438* p0 = static_cast<Unk_23dc940*>(a0)->field_438;
     static_cast<Unk_23dc940*>(a0)->field_438 = nullptr;
     if (p0 != nullptr) {
-        Unk_d50d90_Self_438_8* p1 = p0->field_8;
         new (p0) Unk_23a8158;
+        Unk_d50d90_Self_438_8* p1 = p0->field_8;
         if (p1 != nullptr) {
             reinterpret_cast<Unk_d50d90_Self_438_8_48*>(&p1->field_48)->vf3();
             p0->field_8 = nullptr;
@@ -246,8 +246,8 @@ void Unk_d50d90(void* a0) {
         static_cast<Unk_23dc940*>(a0)->field_440->vf3(p0, static_cast<Unk_23dc940*>(a0)->field_448,
                                                       static_cast<Unk_23dc940*>(a0)->field_450);
     }
-    Unk_d50d90_Self_420* p2 = static_cast<Unk_23dc940*>(a0)->field_420;
     new (a0) Unk_23eaf68;
+    Unk_d50d90_Self_420* p2 = static_cast<Unk_23dc940*>(a0)->field_420;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_d50d90_Self_420_48*>(&p2->field_48)->vf3();
         static_cast<Unk_23dc940*>(a0)->field_420 = nullptr;
