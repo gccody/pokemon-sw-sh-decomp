@@ -32,7 +32,7 @@ class Ivs:
 
     def ivs(self):
         for _ in range(20):
-            if not any(self.one_pointer(h) or self.scaled(h) or self.byte_end(h) or self.narrow(h) or self.walked(h) or self.from_start(h) or self.from_end(h) or self.count_to_end(h) for h in self.headers):
+            if not any(self.one_pointer(h) or self.scaled(h) or self.byte_end(h) or self.narrow(h) or self.walked(h) or self.from_start(h) or self.from_end(h) or self.count_to_end(h) or self.count_down(h) for h in self.headers):
                 return
             self.clean()
             self.order()
@@ -482,6 +482,76 @@ class Ivs:
                 way[1].term = ("cond", self.fresh(c, [np, end]))
                 return True
         return False
+
+    def count_down(self, h) -> bool:
+        """`subs x20, x20, #1; b.ne` for a count that nothing else reads: `for (u32 i = 0; i != n; ++i)`,
+        where clang steps a pointer and counts what's left. It counts a u32 with 64 bits only where
+        that's the index of what the pointer walks, and steps the pointer last where a u64 is."""
+        way = self.cycle(h)
+        if way is None or not self.o["counts"] or way[1].term[0] != "cond":
+            return False
+        c = way[1].term[1]
+        if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in ("eq", "ne") or c.a[1].op != "const" or c.a[1].imm:
+            return False
+        i, j = h.pred.index(way[0]), h.pred.index(way[1])
+        for x in h.phis:
+            n, nx = x.a[i], x.a[j]
+            if c.a[0] is not nx or x.fp or nx.op not in ("add", "sub") or nx.a[0] is not x or nx.a[1].op != "const" \
+                    or (nx.a[1].imm if nx.op == "sub" else -nx.a[1].imm) & (1 << 8 * x.w) - 1 != 1:
+                continue
+            if any(u is not nx for u in x.uses) or any(u not in (x, c) for u in nx.uses):
+                continue
+            while n.op == "zext" and n.a[0].w == 4:
+                n = n.a[0]
+            small = n.op == "load" and n.imm[1] <= 4 and not n.imm[2] or n.op == "and" and n.a[1].op == "const" and not n.a[1].imm >> 32 \
+                or n.op == "const" and 1 < n.imm < 1 << 31
+            if n.op == "const" and not small:
+                continue
+            w = 4 if small else n.w
+            if w != n.w:
+                m = Val("trunc", [n], 4, blk=n.blk) if n.op != "const" else Val("const", (), 4, n.imm)
+                m.n = n.n + 0.01
+                n = m
+            y = Val("phi", [None, None], w, x.imm, blk=h)
+            y.n = x.n
+            x.n = Val.counter = Val.counter + 1
+            step = Val("add", [y, Val("const", (), w, 1)], w, blk=nx.blk)
+            step.n = nx.n
+            y.a[i], y.a[j] = Val("const", (), w, 0), step
+            self.indexed(h, way, y, None if w < x.w else nx)
+            h.phis = [y if p is x else p for p in h.phis]
+            cc = {"ne": "lt", "eq": "ge"}[c.imm[0]] if w == 4 and n.op != "const" and self.signed_guard(way[0], n) else c.imm[0]
+            way[1].term = ("cond", self.fresh(c, [step, n], (cc, "sub")))
+            return True
+        return False
+
+    def signed_guard(self, b, n):
+        """Whether the loop that b leads to is only reached for n > 0."""
+        for _ in range(4):
+            c = self.resolve(b.term[1]) if b.term[0] == "cond" else None
+            if c is not None and c.op == "cond" and c.imm[1] == "sub" and c.imm[0] in ("lt", "ge", "le", "gt") \
+                    and c.a[1].op == "const" and c.a[1].imm in (0, 1) and self.same(c.a[0], n):
+                return True
+            if len(b.pred) != 1:
+                break
+            b = b.pred[0]
+        return False
+
+    def indexed(self, h, way, i, after=None):
+        """`first[i]` for the pointers that step next to i (only those that step after `after`)."""
+        for y, (iy, ny, sy) in self.steps(h, way).items():
+            if not sy or ny.blk is None or any(u is not y for u in ny.uses) or iy.op == "const" and sy == 1 \
+                    or after is not None and (iy.op == "const" or ny.blk is not after.blk or ny.n < after.n):
+                continue
+            at = max(p.n for p in h.phis) + 0.01
+            m = Val("zext", [i], 8, blk=h) if i.w < 8 else i
+            if m is not i:
+                m.n = at
+            if sy != 1:
+                m = Val("mul", [m, Val("const", (), 8, sy)], 8, blk=h)
+                m.n = at + 0.01
+            y.op, y.a, y.imm, y.n = "add", [iy, m], None, at + 0.02
+            h.phis = [p for p in h.phis if p is not y]
 
     def guard(self, b, n):
         """The block that leads to b when n isn't zero, else None."""

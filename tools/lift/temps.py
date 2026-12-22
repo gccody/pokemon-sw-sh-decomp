@@ -31,6 +31,7 @@ class Known:
     fields: dict                # (offset, size) -> name
     provides: set = field(default_factory=set)
     text: str = ""
+    inner: dict = field(default_factory=dict)       # offset -> (name, class) of the members that are objects
 
 
 PIA_RESULT = "nn::pia::Unk_165e060"

@@ -39,8 +39,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift.emit import Emitter  # noqa: E402
+from lift import inserts, search  # noqa: E402, I001
 from lift.env import FP, NODE, Env  # noqa: E402
-from lift import search  # noqa: E402, I001
 from lift.ir import Builder, LiftError, Twice  # noqa: E402
 
 ENV: Env | None = None
@@ -137,6 +137,18 @@ VARIANTS = [
     {"spots": False},
     {"flags": False},
     {"rbool": True},
+    {"rings": False},
+    {"within": False},
+    {"counts": False},
+    {"ends": False},
+    {"zeros": False},
+    {"widened": False},
+    {"delegates": False},
+    {"counts": False, "index": True},
+    {"scalars": False},
+    {"blocks": "sorted"},
+    {"blocks": False},
+    {"wholes": False},
     {"rets": False},
     {"vecs": False},
     {"hoist": False},
@@ -246,11 +258,19 @@ def graph(addr: int, code: bytes, *how):
     return BUILT[how].clone()
 
 
+def decoded(addr: int) -> list:
+    from nx import argregs as A
+    return A.decode(ENV.img, addr - BASE, ENV.sizes[addr - BASE], BASE)
+
+
 def lift(addr: int, opts=None):
     """(declarations, function) for the function at addr (absolute)."""
     size = ENV.sizes[addr - BASE]
     code = ENV.img[addr - BASE:addr - BASE + size]
     opts = dict(opts or {})
+    if "insert" in opts:
+        LAST[0] = inserts.Lifted(opts)
+        return inserts.lift(addr, decoded(addr), ENV, opts)
     while True:
         (ENV.typed.add if opts.get("typed") else ENV.typed.discard)(addr - BASE)
         # the graph is the same for every `mut`
@@ -496,6 +516,11 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                     scored.append((n, cd, e, text, opts))
             return None
 
+        if not variants and (made := inserts.candidates(decoded(addr))):
+            r = run(made)
+            if r is not None:
+                return addr, r
+            why, scored[:], broken[:] = "", [], []
         group = variants or VARIANTS
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
@@ -742,6 +767,25 @@ class OutFile:
         return own_new(f"{HEAD}{inc}\n{d}\n\n{body}", self.area)
 
 
+def declared(a: int, opts) -> str | None:
+    """The name of an unnamed function whose parameters `opts` give other types than its signature has."""
+    from dataclasses import replace
+    if "insert" in opts:
+        types = inserts.params(opts, a, ENV)
+    elif opts.get("typed") or any(m[0] == "param" for m in opts.get("mut", ())):
+        try:
+            lift(a, opts)
+        except (LiftError, *ERRORS):
+            return None
+        e = LAST[0]
+        types = [e.argtype[r] if r in e.free else t for r, t in zip(e.own_regs(), e.sig.params)]
+        if len(types) != len(e.sig.params):
+            return None
+    else:
+        return None
+    return ENV.mangle(replace(ENV.own(a), params=types))
+
+
 def called_addresses(addr: int) -> set[int]:
     from nx import argregs as A
     out = set()
@@ -824,7 +868,7 @@ def cmd_write(args) -> int:
         if not row.name:
             if a - BASE in ENV.ctors and isinstance(_lift_job((a, found[a]))[1], str):
                 found[a] = {**found[a], "plain": True}
-            name = ENV.symbol(a, found[a].get("plain"))
+            name = declared(a, found[a]) or ENV.symbol(a, found[a].get("plain"))
             if name in by_name:
                 del found[a]
                 print(f"{a:#x}: {name} is taken")

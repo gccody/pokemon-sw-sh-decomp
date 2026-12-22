@@ -988,6 +988,10 @@ class Env:
             self._creates[a] = found
         return self._creates[a]
 
+    def named(self, addr: int) -> bool:
+        """Whether the function at addr has a name already."""
+        return bool(self.by_addr[addr - BASE].name)
+
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""
         f = self.by_addr[addr - BASE]

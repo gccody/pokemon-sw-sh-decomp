@@ -217,6 +217,26 @@ class Divisions:
             return None
         return self.real(a.a[0]), m.imm + 1
 
+    def halved(self, v):
+        """(x, 2^n, bits) of `(x < 0 ? x + 2^n - 1 : x) >> n`. A logical shift is one too where only low bits
+        of it are kept."""
+        if v.op not in ("ashr", "lshr") or self.real(v.a[1]).op != "const" or (s := self.real(v.a[0])).op != "select":
+            return None
+        n, bits = self.real(v.a[1]).imm, 8 * v.w
+        c, up, x = (self.real(y) for y in s.a)
+        if c.op != "cond" or c.imm[1] != "sub" or self.real(c.a[1]).op != "const" or self.real(c.a[1]).imm != 0:
+            return None
+        if c.imm[0] in ("ge", "pl"):
+            up, x = x, up
+        elif c.imm[0] not in ("lt", "mi"):
+            return None
+        if self.real(c.a[0]) is not x or up.op != "add" or self.real(up.a[0]) is not x or self.real(up.a[1]).op != "const" \
+                or self.real(up.a[1]).imm != (1 << n) - 1 or x.w != v.w:
+            return None
+        if v.op == "lshr" and not (v.uses and all(u.op == "store" and u.a[1] is v and 8 * u.imm[1] <= bits - n for u in v.uses)):
+            return None
+        return x, 1 << n, bits
+
     def put(self, v, op, x, d, bits):
         w = bits // 8
 
@@ -240,6 +260,8 @@ class Divisions:
                 self.put(v, "udiv", *r)
             elif v.op == "add" and (r := self.signed(v)) is not None:
                 self.put(v, "sdiv", *r)
+            elif (r := self.halved(v)) is not None:
+                self.put(v, "sdiv", *r)
             elif v.op == "select" and not v.fp and (r := self.masked(v)) is not None:
                 self.put(v, "srem", *r, 8 * v.w)
         for v in self.vals:             # the low half of a 32-bit quotient that was widened
@@ -248,6 +270,15 @@ class Divisions:
         for v in self.vals:
             if v.op == "sub" and (r := self.remainder(v)) is not None:
                 v.op, v.a = r[0], list(r[1:])
+            elif v.op == "sub" and v.w == 4 and not v.fp and all(self.long(x) for x in v.a):
+                d = Val("sub", [self.real(x).a[0] for x in v.a], 8, blk=v.blk)      # `u32 size = end - begin - 4`
+                d.pc, d.n = v.pc, v.n - 0.5
+                v.op, v.a, v.imm = "trunc", [d], None
+
+    def long(self, x):
+        """Whether x is the low half of a number of 64 bits."""
+        x = self.real(x)
+        return x.op == "trunc" and self.real(x.a[0]).w == 8 and self.real(x.a[0]).op in ("load", "callres", "sub", "phi", "copy")
 
 
 def halfword(f, vals, real):

@@ -43,36 +43,8 @@ PKMN_OFFSET_ASSERT(Unk_876720_Moves, field_8, 0x8);
 // Defined as returning a pointer.
 const Unk_876720_Moves& Unk_7fe370_getField2e8Ptr(Unk_7fe370* self);
 
-// What 0x7100876270 gives Unk_81a060: a Pokemon and a value.
-struct Unk_8565c0_arg2 {
-    u8 field_0;
-    u8 _1[0x3];
-    u32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_8565c0_arg2, field_4, 0x4);
-PKMN_SIZE_ASSERT(Unk_8565c0_arg2, 0x8);
 u8 Unk_81a060(const Unk_819600_Self* self, const Unk_8565c0_arg2* arg);
 
-// What 0x7100876270 gives Unk_81aa40, with a message list at +0x8.
-struct Unk_856990_Arg {
-    u16 field_0;
-    u8 field_2;
-    u8 field_3;
-    u8 field_4;
-    u8 field_5;
-    u8 field_6;
-    u8 field_7;
-    Unk_840b50_List field_8;
-
-    Unk_856990_Arg()
-        : field_0(0), field_2(5), field_3(5), field_4(0), field_5(0), field_6(0), field_7(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_8));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_856990_Arg, field_2, 0x2);
-PKMN_OFFSET_ASSERT(Unk_856990_Arg, field_7, 0x7);
-PKMN_OFFSET_ASSERT(Unk_856990_Arg, field_8, 0x8);
-PKMN_SIZE_ASSERT(Unk_856990_Arg, 0x2c);
 void Unk_81aa40(const Unk_819600_Self* self, const Unk_856990_Arg& arg);
 
 // 0x71008760b0

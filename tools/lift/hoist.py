@@ -54,3 +54,19 @@ def hoist(shape, every=False):
             shape.pinned.add(r.n)
             done += 1
     return done
+
+
+def widened(shape):
+    """`u64 number = f(); g(p->field_60, number);` for a bool that f returns: `and x1, x21, #1` comes before
+    `add x0, x8, #0x60` though it's a later argument. Written as an argument it would come after."""
+    for c in shape.all:
+        if c.op != "call" or len(c.a) < 2 or c.a[0].op != "add" or c.a[0].a[0].op != "load" or c.a[0].blk is not c.blk:
+            continue
+        for x in c.a[1:]:
+            y = x.a[0] if x.op == "and" and x.w == 8 and x.a[1].op == "const" and x.a[1].imm == 1 else None
+            while y is not None and y.op in ("zext", "trunc"):
+                y = y.a[0]
+            if y is None or y.op != "callres" or x.blk is not c.blk or x.n > c.a[0].n or len(x.uses) != 1:
+                continue
+            x.n = min(x.n, c.a[0].a[0].n - 0.1)
+            shape.pinned.add(x.n)

@@ -11,7 +11,7 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import search, sigs
+from lift import argblocks, inserts, search, sigs
 from lift.ir import Builder, LiftError
 from lift.ir import Twice
 from lift.ir import Block
@@ -48,6 +48,9 @@ class Env:
 
     def own(self, addr, plain=False):
         return self.sig
+
+    def named(self, addr):
+        return False
 
     def callee(self, t):
         return self.callees[t]
@@ -2272,3 +2275,238 @@ def test_message_made_and_sent(monkeypatch):
     assert "class Unk_30 : public Unk_23a3578 {" in text and text.index("class M {") < text.index("template <>") < text.index("class Unk_30")
     _, func = lift(words, ["void*", "void*"], {"messages": False}, **env)
     assert "Unk_65da00_Scope l" in func
+
+
+
+
+def test_parameter_with_the_type_it_is_used_as():
+    words = [ldr_w(0, 0, 8), RET]
+    _, func = lift(words, ["void*"])
+    assert "(void* a0)" in func and "self = static_cast<Unk_1000_Self*>(a0);" in func
+    _, func = lift(words, ["void*"], {"typed": True})
+    assert "(Unk_1000_Self* a0)" in func and "static_cast" not in func and "a0->field_8" in func
+    assert lift(words, ["void*"], {"typed": True, "mut": (("param", "x0"),)})[1] == lift(words, ["void*"])[1]
+
+
+def test_array_moving_to_new_storage():
+    insns = [(0, "ldr", ["x25", "[x0, #0x40]"]), (4, "cmp", ["x25", "x3"]), (8, "ccmp", ["x25", "#0", "#4", "ne"])]
+    assert inserts.shaped(insns) and not inserts.shaped(insns[:2])
+    assert {"insert": ("ref", "range")} in inserts.candidates(insns) and not inserts.candidates(insns[1:])
+    env = Env(Sig("Unk_1000", ["void*"] * 6))
+    decls, func = inserts.lift(ADDR, insns, env, {"insert": ("own", "move")})
+    # the place's type is the element's: as a `void*` clang would take other registers
+    assert "void Unk_1000(void* a0, void* a1, u64 a2, Unk_1000_Element* a3, u64 a4, void* a5)" in func
+    assert inserts.params({"insert": ("own", "move")}, ADDR, env)[3] == "Unk_1000_Element*"
+    text = decls.text()
+    assert text.index("struct Unk_1000_Object {") < text.index("struct Unk_1000_Element {")
+    other = Decls()
+    assert decls.merged(other) is None and other.merged(decls) is None and decls.merged(decls) is not None
+
+
+def test_results_combined_with_a_bool_are_bools():
+    # return (x0->field_8 == 1) & f(x0->field_10): with a u32 callee, clang would put its result first
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, ldr_w(8, 0, 8), 0x7100051F, ldr_x(0, 0, 0x10), 0x1A9F17F4, bl(7, CALLEE),
+             0x0A000280, 0xA9417BFD, 0xA8C24FF4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"])}
+    decls, func = lift(words, ["void*"], {"rbool": True}, callees=callees)
+    assert "bool Unk_2000(void*);" in decls and func.lstrip().startswith("bool Unk_1000(")
+    assert "u32 Unk_2000(void*);" in lift(words, ["void*"], callees=callees)[0]
+
+
+def test_loop_over_a_circular_list():
+    # for (p = a0->root.next; &a0->root != p; p = p->next) p->field_18 = 0;
+    words = [ldr_x(8, 0, 8), 0xEB08001F, 0x540000A0, str_w(31, 8, 0x18), ldr_x(8, 8, 8), 0xEB08001F, 0x54FFFFA1, RET]
+    decls, func = lift(words, ["void*"])
+    assert "struct Unk_1000_Self_8_Links {\n    Unk_1000_Self_8_Links* field_0;\n    Unk_1000_Self_8_Links* field_8;\n};" in decls
+    assert "(Unk_1000_Self* a0)" in func and re.search(r"&a0->field_0 [!=]= &p", func) and "reinterpret_cast<Unk_1000_Self_8*>(a0->field_0.field_8)" in func
+    assert "_Links" not in lift(words, ["void*"], {"rings": False})[0]
+    # one that the list's owner holds behind another member
+    words = [ldr_x(8, 0, 0x18), 0x91004009, 0xEB08013F, 0x540000A0, str_w(31, 8, 0x18), ldr_x(8, 8, 8), 0xEB08013F, 0x54FFFFA1, RET]
+    decls, func = lift(words, ["void*"])
+    assert "Unk_1000_Self_18_Links field_10;" in decls and re.search(r"&a0->field_10 [!=]= &p", func)
+
+
+def test_narrow_value_returned_with_a_whole_register():
+    # u64 v = x0->field_8; f(); return v;
+    words = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0x39402013, bl(4, CALLEE), 0xAA1303E0, 0xA9417BFD, 0xF84207F3, RET]
+    callees = {CALLEE: Sig("Unk_2000", [])}
+    _, func = lift(words, ["void*"], callees=callees)
+    assert "u64 Unk_1000(" in func and "u64 v0 = self->field_8;" in func and "return v0;" in func
+    words[5] = 0x2A1303E0
+    assert "u8 Unk_1000(" in lift(words, ["void*"], callees=callees)[1]
+
+
+def test_parameter_blocks_that_share_their_place():
+    # { Unk_856390_Arg a; a.field_0 = x; a.field_4 = 3; Unk_2000(a); } Unk_840b50_Arg b; b.field_0 = x; Unk_4000(self, b);
+    clear, send = CALLEE + 0x1000, CALLEE + 0x2000
+    words = [0xD10143FF, 0xA9034FF4, 0xA9047BFD, 0x910103FD, 0x2A0103F4, 0xAA0003F3, 0x390023F4, 0x52800068, 0xB9000FE8, 0x910023E1,
+             bl(10, CALLEE), 0x528003E8, 0x790013E8, 0x910033E0, bl(14, clear), 0x390023F4, 0x910023E1, 0xAA1303E0, bl(18, send),
+             0xA9447BFD, 0xA9434FF4, 0x910143FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*", "const Unk_856390_Arg&"]), clear: Sig("Unk_803c60_set", ["Unk_803c60*"]),
+               send: Sig("Unk_4000", ["void*", "const Unk_840b50_Arg&"])}
+    decls, func = lift(words, ["void*", "u8"], callees=callees)
+    assert '#include "unsorted/unk_82e410/Blocks.h"' in decls and "struct Unk_840b50_Arg" not in decls
+    lines = [x.strip() for x in func.splitlines()]
+    i = lines.index("{")
+    assert lines[i + 1:] == ["Unk_856390_Arg l0;", "l0.field_0 = a1;", "l0.field_4 = 3;", "Unk_2000(a0, l0);", "}",
+                             "Unk_840b50_Arg l1;", "l1.field_0 = a1;", "Unk_4000(a0, l1);", "}"]
+    # another value than the constructor's: its stores stay
+    words[11] = 0x528003C8
+    assert "Unk_803c60_set(" in lift(words, ["void*", "u8"], callees=callees)[1]
+
+
+def test_layouts_of_parameter_blocks():
+    text = """struct Unk_1_List {
+    u16 field_0;
+    u32 field_4[2];
+};
+struct Unk_1_Arg {
+    u8 field_0;
+    u8 _1[3];
+    u16 field_4[2];
+    Unk_1_List field_8;
+    void* field_18;
+
+    Unk_1_Arg() : field_0(0x1f), field_4() {
+        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_8));
+        field_18 = 0;
+    }
+};
+struct Unk_2_Arg {
+    u32 field_0 = 2;
+    u8 field_4;
+
+    Unk_2_Arg()
+        : field_4(5) {}
+};
+"""
+    k = argblocks.layouts(text)
+    x = k["Unk_1_Arg"]
+    assert (x.size, x.first, x.then, x.lists) == (0x20, {0: (1, 0x1F), 4: (2, 0), 6: (2, 0)}, {0x18: (8, 0)}, [8])
+    assert x.fields == {(0, 1): "field_0", (4, 2): "field_4[0]", (6, 2): "field_4[1]", (0x18, 8): "field_18"}
+    assert x.inner == {8: ("field_8", "Unk_1_List")} and x.ctor
+    y = k["Unk_2_Arg"]
+    assert (y.size, y.first, y.lists, y.ctor) == (8, {0: (4, 2), 4: (1, 5)}, [], True)
+
+
+def test_result_compared_as_signed_is_signed_for_every_call():
+    # if (f(x0) >= 1) x0->field_8 = f(x0);
+    words = [0xA9BF7BF3, 0xAA0003F3, bl(2, CALLEE), 0x7100041F, 0x5400008B, 0xAA1303E0, bl(6, CALLEE), 0xB9000A60, 0xA8C17BF3, RET]
+    decls, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "s32 Unk_2000(void*);" in decls and "< 1" in func
+
+
+def test_half_of_a_signed_number_of_which_low_bits_are_kept():
+    # s32 at x0; u16 at x0+4 = *x0 / 2
+    words = [0xB9400008, 0x7100011F, 0x1A88A508, 0x53017D08, 0x79000808, RET]
+    assert "/ 2" in lift(words, ["void*"])[1]
+    words[4] = 0xB9000408       # all of it: a logical shift
+    assert "/ 2" not in lift(words, ["void*"])[1]
+
+
+def test_byte_of_a_number_that_a_callee_wrote():
+    # u64 v; f(&v); g(static_cast<u8>(v) >> 3);
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910023E0, bl(4, CALLEE), 0x394023E8, 0x53037D00, bl(7, CALLEE + 0x1000),
+             0xA9417BFD, 0x910083FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["u64*"]), CALLEE + 0x1000: Sig("Unk_3000", ["u32"])}
+    decls, func = lift(words, [], callees=callees)
+    assert "u64 l0;" in func and "Unk_3000(static_cast<u8>(l0) >> 3);" in func and "struct" not in decls
+    assert "u64 l0;" not in lift(words, [], {"scalars": False}, callees=callees)[1]
+
+
+def test_count_that_runs_down_next_to_a_pointer():
+    # for (u32 i = 0; i != a1; ++i) f(a0[i]);  clang counts with 64 bits what's the index of the pointer it steps
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0x340000E1, 0xAA0003F3, 0x2A0103F4, 0xF8408660, bl(7, CALLEE), 0xF1000694,
+             0x54FFFFA1, 0xA9417BFD, 0xA8C24FF4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"])}
+    func = lift(words, ["void**", "u32"], callees=callees)[1]
+    assert "u32 v0 = 0;" in func and "Unk_2000(a0[v0]);" in func and "while (v0 != a1);" in func
+    assert "- 1" in lift(words, ["void**", "u32"], {"counts": False}, callees=callees)[1]
+
+
+def test_address_made_from_a_globals_is_its_member():
+    # f(&g.field_40, g.field_10);
+    words = [0x90000008, 0x911C0108, 0xB9401109, 0x91010100, 0x2A0903E1, 0x14000000 | (CALLEE - ADDR - 4 * 5) >> 2]
+    callees = {CALLEE: Sig("Unk_2000", ["void*", "u32"])}
+    assert "Unk_2000(Unk_1700.field_40, Unk_1700.field_10);" in lift(words, [], callees=callees)[1]
+    assert "Unk_1740" in lift(words, [], {"within": False}, callees=callees)[1]
+
+
+def test_reference_returned_as_one_of_another_class():
+    # if (p->field_98 != nullptr) return Ref<U>(p->field_98->field_58); return Ref<T>();
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0803F3, 0xF9404C08, 0xB4000168, 0xF9402D14, 0xB40000B4, 0xAA1403E0,
+             0xF8448C08, 0xF9400908, 0xD63F0100, 0xF9000274, 0xA9417BFD, 0xA8C24FF4, RET, 0xF900027F, 0xA9417BFD, 0xA8C24FF4, RET]
+    func = lift(words, ["void*"])[1]
+    assert func.startswith("Unk_239a418_Ref<Unk_239a418> Unk_1000(") and "vf2()" not in func
+    assert re.search(r"return Unk_239a418_Ref<\w+>\(\w+->field_58\);", func) and "return Unk_239a418_Ref<Unk_239a418>();" in func
+
+
+def test_element_read_after_the_other_operand():
+    # a0[v >> 3] |= 1 << (v & 7);  the right side comes first
+    words = [0xF9400028, 0xD343FD09, 0x12000908, 0x5280002A, 0x1AC82148, 0x3869680A, 0x2A080148, 0x38296808, RET]
+    assert "] |= 1 << (" in lift(words, ["u8*", "u64*"])[1]
+    words = words[:3] + [words[5], 0x5280002B, 0x1AC82168] + words[6:]     # read before it
+    assert "|=" not in lift(words, ["u8*", "u64*"])[1]
+
+
+def test_element_of_an_array_indexed_with_a_signed_number():
+    # mov w9, #0x170; smaddl x0, w1, w9, x8
+    words = [0xF9400008, 0x52802E09, 0x9B292020, 0x14000000 | (CALLEE - ADDR - 4 * 3) >> 2]
+    func = lift(words, ["void*", "s32"], callees={CALLEE: Sig("Unk_2000", ["void*"])})[1]
+    assert "static_cast<Unk_Stride<0x170>*>(*self) + a1" in func and "s64" not in func
+
+
+def test_difference_of_two_longs_kept_as_a_word():
+    func = lift([0xA9402408, 0x4B080128, 0x51001108, 0xB9001008, RET], ["void*"])[1]
+    assert re.search(r"static_cast<u32>\(\w+(->field_8)? - \w+(->field_0)?\) - 4", func)
+
+
+def test_end_of_a_list_is_taken_before_its_count_is_tested():
+    # std::list::clear: the list's own node is what the loop ends at
+    words = [0xF9401408, 0xB4000168, 0xA941A408, 0xF9000128, 0x9100600A, 0xEB0A013F, 0xF900141F, 0x540000A0, 0xF900093F,
+             0xF9400529, 0xEB0A013F, 0x54FFFFA1, RET]
+    func = lift(words, ["void*"])[1]
+    assert re.search(r"\* p0 = .*&\w+->field_18\)?;\n    if \(", func)
+    assert not re.search(r"\* p0 = .*&\w+->field_18\)?;\n    if \(", lift(words, ["void*"], {"ends": False})[1])
+
+
+def test_function_and_its_adjustment_stored_before_what_follows():
+    # x->field_0 = &f; x->field_8 = 0; x->field_10 = a1;  the pair is stored last, but written first
+    words = [0x90000008, 0x91000108 | 0x800 << 10, str_x(1, 0, 0x10), 0xA9007C08, RET]
+    func = lift(words, ["void*", "u64"], callees={BASE + 0x1800: Sig("Unk_1800", ["void*"])})[1]
+    assert func.index("field_0 =") < func.index("field_8 =") < func.index("field_10 =")
+
+
+def test_what_follows_a_delegates_functions():
+    # the four functions of a delegate, with the next statement's load and store between them
+    adr = [w for r in range(9, 13) for w in (0x90000000 | r, 0x91200000 | (r - 9) * 4 << 10 | r << 5 | r)]
+    words = [*adr, str_x(9, 0, 0x10), str_x(10, 0, 0x18), ldr_x(8, 0, 0x40), str_x(11, 0, 0x20), str_w(31, 0, 0x50),
+             str_x(12, 0, 0x28), str_x(8, 0, 0x48), RET]
+    callees = {BASE + 0x1800 + 4 * i: Sig(f"Unk_{0x1800 + 4 * i:x}", []) for i in range(4)}
+    for opts, order in (({}, "10 18 20 28 50 48"), ({"delegates": False}, "10 18 20 50 28 48")):
+        func = lift(words, ["void*"], opts, callees=callees)[1]
+        at = [func.index(f"field_{o}") for o in order.split()]
+        assert at == sorted(at)
+
+
+def test_bool_widened_before_an_earlier_argument():
+    # u64 v = f(a0); g(a0->field_90->field_60, v);
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, bl(4, CALLEE), 0xF9404A68, 0x92400001, 0x91018100, bl(8, CALLEE + 0x100),
+             0xA9417BFD, 0xA8C24FF4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"], ret="bool"), CALLEE + 0x100: Sig("Unk_2100", ["void*", "u64"])}
+    func = lift(words, ["void*"], callees=callees)[1]
+    assert re.search(r"u64 (v\d) = .*\n.*Unk_2100\(.*field_90->field_60, \1\);", func)
+    words[6:8] = words[7:5:-1]
+    assert "u64 v" not in lift(words, ["void*"], callees=callees)[1]
+
+
+def test_odd_run_of_zeros_is_stored_in_order():
+    # str xzr, [x0, #0xc0]; stp xzr, xzr, [x0, #0xb0]: three members in a row
+    words = [str_x(31, 0, 0xC0), 0xA90B7C1F, RET]
+    for opts, order in (({}, "b0 b8 c0"), ({"zeros": False, "zeroes": False}, "c0 b0 b8")):
+        func = lift(words, ["void*"], opts)[1]
+        at = [func.index(f"field_{o}") for o in order.split()]
+        assert at == sorted(at)
+    words = [str_x(31, 0, 0xC8), 0xA90B7C1F, RET]        # not next to each other
+    func = lift(words, ["void*"])[1]
+    assert func.index("field_c8") < func.index("field_b0")

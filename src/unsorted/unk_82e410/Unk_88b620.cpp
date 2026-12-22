@@ -9,23 +9,6 @@
 bool Unk_786d90(u16 id);
 bool Unk_780ec0(u32 move);
 
-// Unk_82ec20_Arg (Handler.h) as the handlers set it up.
-struct Unk_88b640_Arg : Unk_82ec20_Arg {
-    Unk_88b640_Arg() {
-        field_0 = 0x1f;
-        field_1 = 0x1f;
-        field_2 = 0;
-        field_4 = 0;
-        field_6 = 0;
-        field_7 = 0;
-        field_8 = 1;
-        field_9 = 1;
-        field_a = 0;
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
-    }
-};
-PKMN_SIZE_ASSERT(Unk_88b640_Arg, 0x30);
-
 // What 0x710088b770 gives Unk_819fb0 (field_0 the Pokemon).
 struct Unk_862a90_Arg {
     u8 field_0;
@@ -67,7 +50,7 @@ void Unk_88b640(void* self, u8 pokeId) {
     if (!Unk_786d90(Unk_819600_call(static_cast<const Unk_819600*>(self), 0x30)))
         return;
     Unk_7ee6b0* poke = Unk_8196d0(flow, pokeId);
-    Unk_88b640_Arg arg;
+    Unk_82ec20_Arg arg;
     arg.field_0 = pokeId;
     arg.field_1 = pokeId;
     arg.field_2 = Unk_7f79e0(poke, 3, true);

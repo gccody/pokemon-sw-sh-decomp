@@ -56,34 +56,8 @@ PKMN_OFFSET_ASSERT(Unk_88a9d0_Self, field_1c, 0x1c);
 PKMN_OFFSET_ASSERT(Unk_88a9d0_Self, field_1e, 0x1e);
 bool Unk_88a9d0(const Unk_88a9d0_Self* self);
 
-// What 0x710088ad50 and its neighbours give Unk_81a9c0: the Pokemon and a
-// message list.
-struct Unk_847520_Arg {
-    u8 field_0;
-    u8 _1[3];
-    Unk_840b50_List field_4;
-
-    Unk_847520_Arg() : field_0(0x1f) { Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_4)); }
-};
-PKMN_OFFSET_ASSERT(Unk_847520_Arg, field_4, 0x4);
-PKMN_SIZE_ASSERT(Unk_847520_Arg, 0x28);
 bool Unk_81a9c0(const Unk_819600_Self* self, const Unk_847520_Arg& arg);
 
-// What 0x710088ac20 gives Unk_81a980: two Pokemon, a flag and a message list.
-struct Unk_853660_Arg {
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 _3;
-    Unk_840b50_List field_4;
-
-    Unk_853660_Arg() : field_0(0x1f), field_1(0x1f), field_2(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_4));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_853660_Arg, field_2, 0x2);
-PKMN_OFFSET_ASSERT(Unk_853660_Arg, field_4, 0x4);
-PKMN_SIZE_ASSERT(Unk_853660_Arg, 0x28);
 bool Unk_81a980(const Unk_819600_Self* self, const Unk_853660_Arg& arg);
 
 // Called by the handlers of 0x710088af90-0x710088b61c (Unk_88af70.cpp).

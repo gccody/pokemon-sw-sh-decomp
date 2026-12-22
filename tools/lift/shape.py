@@ -13,13 +13,15 @@ small enough to write twice (clang merges the copies again).
 """
 from __future__ import annotations
 
+from . import argblocks
 from .compared import Compared
 from .exits import Exits
 from .flags import Flags
 from .halves import halves
 from .hashes import Hashes
 from .held import Held
-from .hoist import hoist
+from .ends import ends
+from .hoist import hoist, widened
 from .ints import divisions, halfword
 from .ir import RETS, Block, LiftError, Twice, Val
 from .ivs import Ivs
@@ -33,6 +35,7 @@ from .order import arrange, carried
 from .recursion import Recursion
 from .refs import Refs
 from .reroll import Reroll
+from .scalars import scalars
 from .slots import Slots
 from .spawns import Spawns
 from .splits import Splits
@@ -52,7 +55,7 @@ PURE = {"rebase", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv", "urem"
 CHEAP = {"vconst", "local", "const", "arg", "phi", "addr", "got", "memptr", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
-EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc", "record", "alloca", "lock", "same", "hash", "text")
+EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc", "record", "alloca", "lock", "same", "hash", "text", "built")
 CALLS = ("call", "made")
 STAY = ("ret", "tail", "trap")
 # what a registered object's destructor is made of (src/unsorted/registry/Unk_236d228.h)
@@ -72,8 +75,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.parted = False     # split_objects found an object besides the calls' results
         self.o = {"lookups": True, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
-                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
-                  "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "index": False,
+                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "within": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
+                  "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "counts": True, "ends": True, "zeros": True, "widened": True, "delegates": True, "index": False,
                   "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True,
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True,
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
@@ -304,6 +307,12 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         if v.op == "add" and v.a[1].op == "const" and self.resolve(v.a[0]).op in ("got", "addr"):
             return self.resolve(v.a[0]).imm + v.a[1].imm
         return None
+
+    def members_of_globals(self):
+        """An address made from another global's (`ldr x8, [x21, #0x40]!`) is a member's there."""
+        for v in self.f.vals():
+            if v.op == "addr" and v.n in self.f.within:
+                v.op, v.a, v.imm = "add", list(self.f.within[v.n]), None
 
     # ---- function-local statics
     def statics(self):
@@ -1895,7 +1904,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         """Whether all that b computes can be written inside its condition."""
         c = b.term[1]
         for v in b.ops:
-            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "record", "make", "pick", "release", "alloca", "lock", "hash", "text"):
+            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "record", "make", "pick", "release", "alloca", "lock", "hash", "text", "built"):
                 return False
         inside = set()
 
@@ -2175,7 +2184,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                 q = v.uses[0]           # set at the end of the way it comes from
                 at = [p for p, x in zip(q.blk.pred, q.a) if x is v]
                 return (at[0], end) if len(at) == 1 else None
-            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "release", "text"):
+            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "release", "text", "built"):
                 return (v.blk, v.n)
             if v.op == "call":
                 return (v.blk, v.n)
@@ -2188,7 +2197,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
 
         first = set()
         # in reverse program order, so that users are decided first
-        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "unfunc", "record", "make", "pick", "release", "text")), key=lambda v: -v.n)
+        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "unfunc", "record", "make", "pick", "release", "text", "built")), key=lambda v: -v.n)
         for v in vals:
             if v.op == "rebase" or v.n in self.pinned and self.o["pins"]:
                 self.mat.add(v.n)
@@ -2450,10 +2459,17 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
     def prepare(self):
         self.spent = set()          # what only an effect of functions() read
         self.bitfields = {}         # the stores to bit fields (flags())
+        self.argblocks = {}         # the parameter blocks on the stack (argblocks.py): a local -> its class
         self.extra = 0
         self.bytes = set()
         self.rematerialized()
         self.statics()
+        if self.o["within"]:
+            self.members_of_globals()
+        if self.o["scalars"]:
+            scalars(self)
+        if self.o["blocks"]:
+            argblocks.apart(self)
         self.kinds()
         self.locks()
         self.held()
@@ -2467,6 +2483,10 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.vinits()
         self.member_pointers()
         self.members()
+        if self.o["delegates"]:
+            self.delegates()
+        if self.o["zeros"]:
+            self.zeros()
         self.unregisters = False
         self.registered()
         if self.o["funcs"]:
@@ -2531,6 +2551,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         # values that need a local (pin)
         self.pinned = {v.a[0].n for v in self.all if v.op == "add" and v.w == 8 and v.a[0].op == "add" and v.a[0].imm == "step"
                        and v.a[1].op == "const"}
+        self.ahead = argblocks.before(self)
+        self.pinned |= self.ahead
         self.tops = set()           # the blocks of the conditions that unrotate() made
         self.finds = set()          # the pointers of loops that come from an inlined function
         self.order()
@@ -2591,6 +2613,10 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.order()
         if self.o["args"] == "late":
             self.late_arguments()
+        if self.o["ends"]:
+            ends(self)
+        if self.o["widened"]:
+            widened(self)
         if self.o["hoist"]:
             hoist(self, self.o["hoist"] == "all")
 
@@ -2631,6 +2657,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
             tree = self.scoping(tree)
         if self.regains or self.o["regained"] and len({x.imm[0] for x in self.all if x.op == "local"}) < sum(x.op == "local" for x in self.all):
             tree = self.blocks_of(tree)
+        if self.argblocks:
+            tree = argblocks.scoped(self, tree)
         return tree
 
     def early(self, stmts):
@@ -2719,7 +2747,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         for v in vals:
             if v is tail:
                 continue
-            if v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "release", "text"):
+            if v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "release", "text", "built"):
                 out.append((v.op, v))
             elif v.op in ("make", "pick"):
                 out.append((v.op, v))
@@ -3318,6 +3346,6 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "make", "pick", "release", "alloca", "lock", "same", "hash", "text"):
+        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "make", "pick", "release", "alloca", "lock", "same", "hash", "text", "built"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))

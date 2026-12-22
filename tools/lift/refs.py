@@ -335,6 +335,7 @@ class Refs:
         self.unshare()
         slots = self.diamonds()
         self.handed(slots)
+        self.conversions()
         for b in self.f.blocks:
             for v in b.ops:
                 if v.op == "call" and v.sret is not None and (x := self.resolve(v.sret)).op == "local" \
@@ -367,6 +368,74 @@ class Refs:
             self.order()
         for at in slots.values():
             self.lives(at)
+
+    def conversions(self):
+        """`return Ref<U>(p);` and `return f();` where the function returns another Ref<T>: the pointer
+        is written to the caller's result after its reference is counted, or out of the callee's own
+        result, and each return has its store."""
+        sr = self.f.args.get("x8")
+        if sr is None or sr.op != "sret":
+            return
+        sr, new = self.resolve(sr), []
+        users = [v for v in self.f.vals() if v.sret is sr or sr in map(self.resolve, v.a)]
+        rets = [b for b in self.f.blocks if b.term[0] == "ret"]
+        for s in users:
+            b = s.blk
+            if s.op != "store" or s.imm[:2] != (0, 8) or len(s.a) != 2 or b not in rets or self.resolve(s.a[0]) is not sr \
+                    or s not in b.ops or any(v.op != "load" for v in b.ops[b.ops.index(s) + 1:]):
+                return
+            rets.remove(b)
+            q = self.resolve(s.a[1])
+            if self.zero(q):
+                new.append((s, None, None, q))
+            elif q.op == "load":
+                c = self.own_result(b, q)
+                if c is not None:
+                    new.append((s, None, c, self.expression(c)))
+                    continue
+                arm = self.arm_counting(b, q)
+                if arm is None:
+                    return
+                new.append((s, arm, None, Val("counted", [q], 8, blk=b)))
+            else:
+                return
+        if rets or len(new) < 2 or all(self.zero(x[3]) for x in new):
+            return
+        self.result_class = f"{REF}Unk_239a418>"
+        for s, arm, c, value in new:
+            b = s.blk
+            if arm is not None:
+                self.without(arm.pred[0], arm, b)
+            if c is not None:
+                b.ops.remove(c)
+                b.ops.remove(self.resolve(s.a[1]))
+            v = Val("make", [sr, value], 8, REF, blk=b)
+            v.n, v.pc = s.n, s.pc
+            b.ops[b.ops.index(s)] = v
+
+    def own_result(self, b, q):
+        """The call in b whose result, in a slot of its own, is only read by the load q."""
+        at = self.resolve(q.a[0])
+        if q.imm[:2] != (0, 8) or at.op != "local" or q not in b.ops:
+            return None
+        us = [v for v in self.f.vals() if v.sret is not None and self.resolve(v.sret) is at or at in map(self.resolve, v.a)]
+        c = next((v for v in us if v.op == "call" and v.sret is not None and v in b.ops), None)
+        if c is None or len(us) != 2 or any(v.op != "load" for v in b.ops[b.ops.index(c) + 1:b.ops.index(q)]):
+            return None
+        return c
+
+    def arm_counting(self, b, q):
+        """The arm before b that counts q's reference when q isn't null."""
+        arm = next((a for a in b.pred if a.term[0] == "goto" and len(a.pred) == 1 and a.pred[0] in b.pred
+                    and self.counted(a, q) == (2, None)), None)
+        r = self.null_test(arm.pred[0]) if arm is not None and len(b.pred) == 2 else None
+        if r is None or r[0] is not q or r[1] is not arm:
+            return None
+        if b.phis:
+            k, readings = b.pred.index(arm), self.readings()
+            if any(self.resolve(p.a[k]) is not self.resolve(p.a[1 - k]) and p in readings for p in b.phis):
+                return None
+        return arm
 
     def moves_of(self, b):
         """`p = a.m_ptr; a.m_ptr = nullptr; b.m_ptr = p;`: b takes over a's reference. a is another slot, or
@@ -581,7 +650,7 @@ class Refs:
             return [s[2], s[3]]
         if s[0] == "switch":
             return [x for _, x in s[2]]
-        return [x for x in s if isinstance(x, list) and s[0] in ("loop", "dowhile", "while", "scope")]
+        return [x for x in s if isinstance(x, list) and s[0] in ("loop", "dowhile", "while", "scope", "block")]
 
     def touches(self, stmts, x):
         return any(s[0] == "release" and self.resolve(s[1].a[0]) is x or self.built(s) is x or any(

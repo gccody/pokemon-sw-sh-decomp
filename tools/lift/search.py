@@ -220,6 +220,7 @@ def sites(e, start: int) -> list[tuple[int, tuple]]:
     for r, at in sh.placed:
         for d in (-3, -2, -1, 1, 2, 3):
             out.append(((at - start) // 4, ("move", r, d)))
+    out += [(-1, ("param", r)) for r in e.free]
     for k in range(min(sh.flips, 40)):
         out.append((-1, ("flip", k)))
     return out

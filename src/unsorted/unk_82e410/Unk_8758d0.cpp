@@ -15,61 +15,10 @@ u32 Unk_7f2520_getField34c(const Unk_7f2520* self);
 u8 Unk_7f0540(const Unk_7ee6b0* poke, u32 stat);
 s32 Unk_7f0130(const Unk_7ee6b0* poke, u8 value);
 
-// What 0x71008758d0 gives Unk_81a600: two Pokemon, an item and two values.
-struct Unk_857770_Arg {
-    u8 field_0;
-    u8 field_1;
-    u16 field_2;
-    u8 field_4;
-    u8 _5[3];
-    u32 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_857770_Arg, field_2, 0x2);
-PKMN_OFFSET_ASSERT(Unk_857770_Arg, field_8, 0x8);
-PKMN_SIZE_ASSERT(Unk_857770_Arg, 0xc);
 bool Unk_81a600(const Unk_819600_Self* self, const Unk_857770_Arg& arg);
 
-// What 0x7100875cb0 gives Unk_819f70 (field_0 and field_1 two Pokemon), with
-// a message list at +0xc.
-struct Unk_84d780_Arg {
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 field_3;
-    u32 field_4;
-    u8 field_8;
-    u8 _9[3];
-    Unk_840b50_List field_c;
-
-    Unk_84d780_Arg()
-        : field_0(0x1f), field_1(0x1f), field_2(0), field_3(0), field_4(0), field_8(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_84d780_Arg, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_84d780_Arg, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_84d780_Arg, field_c, 0xc);
-PKMN_SIZE_ASSERT(Unk_84d780_Arg, 0x30);
 bool Unk_819f70(const Unk_819600_Self* self, const Unk_84d780_Arg& arg);
 
-// What 0x7100875f50 gives Unk_819c40 (field_0 a Pokemon), with a message
-// list at +0x8.
-struct Unk_8561f0_Arg {
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 field_3;
-    u8 field_4;
-    u8 _5[3];
-    Unk_840b50_List field_8;
-
-    Unk_8561f0_Arg() : field_0(0x1f), field_1(0), field_2(0), field_3(0), field_4(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_8));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_8561f0_Arg, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_8561f0_Arg, field_8, 0x8);
-PKMN_SIZE_ASSERT(Unk_8561f0_Arg, 0x2c);
 bool Unk_819c40(const Unk_819600_Self* self, const Unk_8561f0_Arg& arg);
 
 // 0x71008758d0
