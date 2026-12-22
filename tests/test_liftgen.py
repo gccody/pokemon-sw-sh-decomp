@@ -486,3 +486,19 @@ def test_reference_or_none_that_is_read(monkeypatch):
     env = {"callees": {CALLEE: Sig("Unk_2000", [], ret="Unk_239a418_Ref<Unk_3000>")}}
     _, func = lift(words, ["void*"], {"ret": "void"}, **env)
     assert "? Unk_2000() : Unk_239a418_Ref<" in func and func.count("field_60 = 5;") == 1
+
+
+def test_stack_object_addressed_from_the_frame_pointer_in_a_loop():
+    # u32 x; while (g(&x)); with &x == x29 - 4
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xD10013A0, 0x94000000 | (CALLEE - ADDR - 16) // 4, cbnz_w(0, -2),
+             0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="u32")}}
+    _, func = lift(words, [], {"ret": "void"}, **env)
+    assert "while (Unk_2000(&" in func
+
+
+def test_function_pointer_argument():
+    # g(x0) that takes a void (*)(void*)
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void (*)(void*)"], ret="void")}}
+    _, func = lift([0x14000000 | (CALLEE - ADDR) // 4], ["void*"], {"ret": "void"}, **env)
+    assert "Unk_2000(reinterpret_cast<void (*)(void*)>(" in func

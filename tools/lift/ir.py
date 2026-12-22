@@ -880,6 +880,8 @@ class Builder:
     # ---- one block
     def block(self, b):
         self.cur, self.sp = b, b.sp_in
+        if b.fp_in is not None:
+            b.regs["x29"] = self.new("sp", imm=b.fp_in)     # the same everywhere, also before a loop's end is known
         for pc, mn, ops in b.insns:
             self.pc = pc
             if self.step(b, pc, mn, ops):

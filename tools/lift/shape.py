@@ -660,7 +660,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                 if not ok or not any(self.resolve(x.a[0]).op == "const" for x in f.ops[k:]):
                     continue
 
-                def through(v):
+                def through(v, j=j, jt=jt):
                     v = self.resolve(v)
                     return self.resolve(v.a[jt]) if v.op == "phi" and v.blk is j else v
                 edges = [(j, j.pred.index(f), None)] if f.term[0] == "goto" else []
