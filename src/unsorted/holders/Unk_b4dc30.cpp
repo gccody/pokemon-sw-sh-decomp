@@ -10,9 +10,8 @@ Unk_23cffd0::Unk_23cffd0() : m_entries() {
 }
 
 // 0x7100b4dd30, 0x7100b4df30 (D0)
-// NON_MATCHING: the D2, which inlines vf3, the inner object's D2 and then
-// Unk_236d228's, whose search for `this` doesn't match (see there). The D0
-// calls it and matches.
+// The D2 inlines vf3, the inner object's D2 and then Unk_236d228's; the D0
+// calls it.
 Unk_23cff98::~Unk_23cff98() {
     vf3();
 }

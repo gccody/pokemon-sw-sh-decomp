@@ -124,6 +124,11 @@ class Unk_23cff68 : public Unk_236d228 {
 public:
     // 0x7100b4d580 (Unk_b4cf40.cpp)
     Unk_23cff68();
+    ~Unk_23cff68() {
+        Unk_27d8630 = nullptr;
+        for (u64 i = 0; i < 28; i++)
+            Unk_7be720_Release(m_entries[i]);
+    }
     u32 vf0() override;
     void* vf1(u64 index) override;
     void* vf2(u64 index) override;

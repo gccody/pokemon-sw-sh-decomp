@@ -2568,18 +2568,24 @@ The outer vtable's `vf3` and the inner one's four slots are `vtables.py`'s
 (src/unsorted/virtual): the classes here declare them the same way, and
 `write --only <empty file>` leaves its files unchanged.
 
-What matches: 315 of the 360 functions (all but the D0s),
-`Unk_23daca0`'s D0 (0x7100c38fe0) and the default-resource setter
-(0x7100e7b5e0). The 45 D0s and `Unk_236d228`'s D2 don't: the D2's search
-for `this`. The original compares the first pointer before its loop, merged
-with the test for an empty table (`cmp` of the count times 8, `ccmp`); the
-`std::find` here gives one loop, and so does every loop spelled out tried
-(for, while, do-while, peeled by hand, with indices or a count). Hand-peeled
-comes closest: it then differs only in testing the count, not the count
-times 8, which suggests the original compared the end pointer before
-instcombine could reduce it. They're `M`, with `NON_MATCHING` notes.
-check.py: 46,721 matching and 88 not matching (was 46,404 and 42), in both
-games; 26.44% of the code by bytes.
+All 360 functions match, with `Unk_23daca0`'s D0 (0x7100c38fe0), the
+default-resource setter (0x7100e7b5e0) and `Unk_236d228`'s D2, which every
+D0 inlines. That D2's search for `this` took longest: the original compares
+the first pointer before its loop, merged with the test for an empty table
+(`cmp` of the count times 8, `ccmp`), and tests for the end again after it.
+It is a plain `std::find`, but over a table that keeps its pointers in **raw
+storage**, with an iterator class around the pointer:
+
+- `end()` is `storage + count * 8` in bytes, so InstCombine doesn't reduce
+  `begin == end` to `count == 0` (hence the count times 8);
+- `end() != it` then compares through a cast, which JumpThreading doesn't
+  look through, so the loop's exit at the end isn't threaded past it;
+- the first element's load ends up in front of the loop, GVN's PRE puts the
+  next one on the back edge, and that new latch makes the late LoopRotate
+  turn the loop a second time.
+
+A search with a `ccmp` in front of its loop is a sign of such a container
+elsewhere too: 136 functions inline this one.
 ### Families on gflib3's allocator (`tools/familygen.py`, 2026-11-19)
 
 Three more families of the shape groups are template instances or a class

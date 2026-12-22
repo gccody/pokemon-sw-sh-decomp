@@ -53,14 +53,12 @@ inner vtable's referrer that zeroes N records (a `mov w2, #N*0x20`
 memset), the inner D2 the one the outer D2 calls.
 
 An outer D2 that calls gflib3's lock (Unk_65f110) inlines Unk_236d228's
-D2, whose search for `this` is NON_MATCHING (see there): it's written with
-that comment, and recorded M (`write` lists them; check.py --update leaves
-an M row alone). Its D0 calls it and matches.
+D2: it's defined out of line, and its D0 calls it.
 
 A pair isn't written when a hand-written source claims (tools/claims.py) or
 declares either class, or defines one of its functions, or a function is
 named otherwise. A pair is kept (written again) when every function it
-names is O, or M for those D2s; `--all` writes every candidate, `--only`
+names is O; `--all` writes every candidate, `--only`
 adds the pairs of the listed addresses. A trial: `write --all`, name
 (`tools/funcs.py name --from-file`), check.py, then `write --only` the
 pairs that matched. Names are placeholders: classes after their vtables
@@ -93,11 +91,8 @@ RECORD = 0x20                                   # sizeof(Unk_7be720_Entry)
 HANDLE = 0x10                                   # sizeof(Unk_7c2da0)
 INNER_AT = 0x10                                 # the inner object in the outer one
 KEPT = ("O",)
-KEPT_D2 = ("O", "M", "m")                       # a D2 written NON_MATCHING is kept as M
-
-DTOR_NOTE = ("// NON_MATCHING: the D2, which inlines vf3, the inner object's D2 and then\n"
-             "// Unk_236d228's, whose search for `this` doesn't match (see there). The D0\n"
-             "// calls it and matches.")
+DTOR_NOTE = ("// The D2 inlines vf3, the inner object's D2 and then Unk_236d228's; the D0\n"
+             "// calls it.")
 
 
 def mangled(cls: str) -> str:
@@ -190,7 +185,7 @@ class Pair:
     inner_d2: int | None = None       # the inner D2, when it's out of line
     inner_ctor: int | None = None     # the inner constructor, when the TU has it
     outer_ctor: int | None = None     # the outer constructor (calls the inner one), in CTORS_FILE
-    d2_inlines_base: bool = False     # the outer D2 inlines Unk_236d228's D2 (NON_MATCHING)
+    d2_inlines_base: bool = False     # the outer D2 inlines Unk_236d228's D2
     funcs: dict[int, str] = field(default_factory=dict)
 
     @property
@@ -289,10 +284,8 @@ def candidates(m, seeds: tuple[int, ...] = SEED_INNER, area: str = AREA) -> Plan
 
 
 def kept(u: Pair, row, a: int, name: str) -> bool:
-    """Whether a's row is what was written for it and matched (M for a D2
-    written NON_MATCHING)."""
-    ok = KEPT_D2 if a == u.slots[0] and u.d2_inlines_base else KEPT
-    return row.status in ok and row.name == name
+    """Whether a's row is what was written for it and matched."""
+    return row.status in KEPT and row.name == name
 
 
 def select(p: Plan, rows: dict, hand: set[int], taken: set[str], only: set[int] | None = None,
@@ -345,7 +338,7 @@ INLINE_CTOR = "    // Inline: Unk_23cfe40's constructor (0x7100b4a960) inlines i
 def inline_d2(u: Pair) -> bool:
     """Whether the outer D2 and vf3 are inline in the header: what holds the
     outer object (Unk_23cfe40's D2) inlines those D2s, and the vf3s of 16 and
-    20 records. Not a D2 that inlines Unk_236d228's (NON_MATCHING): that
+    20 records. Not a D2 that inlines Unk_236d228's: that
     one's called, and inline its D0 would inline it too."""
     return not u.d2_inlines_base
 
@@ -531,11 +524,7 @@ def cmd_write(args) -> None:
         for a, n in sorted(names.items()):
             r = rows[a]
             fh.write(f"{n},{r.sword_str},{r.shield_str}\n")
-    m_rows = [u.slots[0] for u in units if u.d2_inlines_base and rows[u.slots[0]].status not in ("M", "m")]
     print(f"{len(paths)} files, {len(names)} functions; names in {args.names}", file=sys.stderr)
-    if m_rows:
-        print("D2s written NON_MATCHING (record them: tools/funcs.py status <addr> M): "
-              + " ".join(f"0x{a + BASE:x}" for a in m_rows), file=sys.stderr)
 
 
 def cmd_census(args) -> None:
@@ -551,8 +540,7 @@ def cmd_census(args) -> None:
     print(f"writable: {len(units)} pairs, {sum(st.values())} functions ({dict(st)})")
     if args.verbose:
         for u in units:
-            print(f"  {u.outer} / {u.inner}: {u.n} records, {len(u.funcs)} functions"
-                  + (", D2 NON_MATCHING" if u.d2_inlines_base else ""))
+            print(f"  {u.outer} / {u.inner}: {u.n} records, {len(u.funcs)} functions")
     for cls, why, funcs in p.skipped + skipped:
         left = [f for f in funcs if f in rows and rows[f].status == "U"]
         if left or args.verbose:

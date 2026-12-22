@@ -4,11 +4,8 @@
 #include "unsorted/Unk_b4c130.h"
 
 // 0x7100b4d680, 0x7100b4d880 (D0)
-// NON_MATCHING: the D2, which inlines vf3, the inner object's D2 (clearing
-// Unk_27d8630 and releasing the records) and then Unk_236d228's. Unk_23cff68
-// declares no destructor (Unk_b4c910.h), so that middle part is missing
-// here; and Unk_236d228's search for `this` doesn't match anyway (see
-// there). The D0 calls it and matches.
+// The D2 inlines vf3, the inner object's D2 and then Unk_236d228's; the D0
+// calls it.
 Unk_23cff30::~Unk_23cff30() {
     vf3();
 }

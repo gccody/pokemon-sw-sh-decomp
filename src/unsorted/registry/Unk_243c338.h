@@ -34,7 +34,6 @@ class Unk_243c338 : public Unk_23daca0 {
 public:
     Unk_243c338();
     // 0x710144aed0 (Shield 0x710144af60), 0x710144af50 (Shield 0x710144afe0) (D0)
-    // NON_MATCHING: the D0, which inlines Unk_236d228's D2 (see there).
     ~Unk_243c338() override {}
     void* vf2(u64 size) override;
     u64 vf3() override;

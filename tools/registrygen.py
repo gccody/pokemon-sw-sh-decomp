@@ -244,7 +244,6 @@ class {o} : public Unk_23daca0 {{
 public:
     {o}();
     // {at("d2")}, {at("d0")} (D0)
-    // NON_MATCHING: the D0, which inlines Unk_236d228's D2 (see there).
     ~{o}() override {{}}
     void* vf2(u64 size) override;
     u64 vf3() override;
