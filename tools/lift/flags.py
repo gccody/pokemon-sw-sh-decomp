@@ -55,8 +55,8 @@ class Flags:
 
     def next_to(self, x):
         """A new value's place, right after x."""
-        self.placed += 1
-        return x.n + self.placed * 1e-6
+        self.extra += 1
+        return x.n + self.extra * 1e-6
 
     def shifted_down(self, x, lo, blk):
         """x >> lo, as what was shifted up."""

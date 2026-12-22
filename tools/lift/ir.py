@@ -91,6 +91,7 @@ class Func:
         self.args: dict[str, Val] = {}
         self.locals: dict[int, int] = {}   # address-taken stack objects: sp offset -> size
         self.ret_fp = False
+        self.zeros = []         # (function, register, width) of each argument that is 0: `mov w1, wzr` or `mov x1, xzr`
         self.inside = []        # (base, offset, offset from there) of accesses through another register
 
     def vals(self):
@@ -190,9 +191,10 @@ class Builder:
     registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
     call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
 
-    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18, vecs=True, calls=False, casts=False):
+    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18, vecs=True, calls=False, casts=False, elems=True):
         from . import vectors
         self.vectors, self.vecs, self.calls = vectors, vecs, calls
+        self.elems = elems      # `x->field` of an array's element, not the first of a row
         self.casts = casts      # casts down from every member a load stepped to (`back`)
         self.code, self.addr, self.env, self.undup, self.tails, self.least = code, addr, env, undup, tails, least
         self.f = Func(addr, len(code))
@@ -302,7 +304,7 @@ class Builder:
         self.scan_stack()
         self.ssa()
         from .bulk import bulk
-        bulk(self.f, self.f.real, self.tails, self.least, self.vecs)
+        bulk(self.f, self.f.real, self.tails, self.least, self.vecs, self.env.is_text)
         return self.f
 
     @staticmethod
@@ -1060,7 +1062,7 @@ class Builder:
     def array_of(self, base, idx, size):
         """The address and index of a member of an array's element that's larger than what's read:
         the element's address, and no index."""
-        if idx is not None and idx.op == "shl" and idx.w == 8 and idx.a[1].op == "const" and size < 1 << idx.a[1].imm <= 0x100:
+        if self.elems and idx is not None and idx.op == "shl" and idx.w == 8 and idx.a[1].op == "const" and size < 1 << idx.a[1].imm <= 0x100:
             return self.new("add", [base, idx], 8), None
         return base, idx
 
@@ -1174,6 +1176,8 @@ class Builder:
             for r in sig:
                 v = self.get(r)
                 args.append(v)
+                if v.op == "const" and not v.imm and r[0] in "wx":
+                    self.f.zeros.append((target, r, self.read(self.cur, "x" + r[1:]).w))
             self.va = ()
             k = self.env.variadic(target)
             if k is not None:

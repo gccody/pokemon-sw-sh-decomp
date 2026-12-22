@@ -6,8 +6,9 @@ import re
 import struct
 from pathlib import Path
 
+from .ctors import Ctors, built_in_place
 from .env import BYVALUE, CLASSES, ENUMS, components, forward, member, nontrivial, words
-from .ir import LiftError, Val
+from .ir import Builder, LiftError, Val
 from .layouts import plain
 from .names import IMPORTED
 from .shape import Shaper
@@ -121,7 +122,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter:
+class Emitter(Ctors):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -313,7 +314,8 @@ class Emitter:
                 elif v.op == "load":
                     self.find(ft).small = size
                     if size == 1:
-                        if self.bool_uses(v) and not self.masked(v):
+                        # clang knows that a bool is 0 or 1, and compares it with 0 instead of testing the bit
+                        if self.bool_uses(v) and not self.masked(v) and not any(u.op == "bit" for u in v.uses):
                             self.find(ft).isbool = True
                         else:
                             self.find(ft).notbool = True
@@ -410,7 +412,7 @@ class Emitter:
         if self.opts.get("spots", True):
             self.spots()
         if self.opts.get("alias", True):
-            self.aliases()
+            self.reread_types()
         self.one_class()
         self.elements()
 
@@ -427,7 +429,7 @@ class Emitter:
                 if not off and x is not None and self.find(x) is not self.find(t):
                     self.union(x, t)
 
-    def aliases(self):
+    def reread_types(self):
         """A member read again after a store to the same member of something else: clang couldn't tell the
         two objects apart, so they're of one type."""
         for b in self.f.blocks:
@@ -621,12 +623,52 @@ class Emitter:
 
     def bool_param(self, c, v):
         """Whether the call c takes v as a bool."""
+        return self.param_is(c, v, "bool")
+
+    def param_is(self, c, v, t):
+        """Whether v is an argument of the call c whose parameter's type is t."""
         try:
             cal = self.env.callee(c.imm)
         except LiftError:
             return False
         ps = [None] * bool(cal.cls and not cal.static) + cal.flat()
-        return any(x is v for x in c.a) and all(p == "bool" for p, x in zip(ps, c.a) if x is v)
+        return any(x is v for x in c.a) and all(p == t for p, x in zip(ps, c.a) if x is v)
+
+    LESS = {"lo": (0, 1, 1), "hi": (1, 0, 1), "hs": (0, 1, 0), "ls": (1, 0, 0)}
+
+    def least(self, v):
+        """`std::min<u8>(a, b)` or `std::max` for a select that compares the low 8 or 16 bits of what
+        it picks from: the references compare as ints, and what they point to is picked as it is."""
+        c, arms = v.a[0], v.a[1:]
+        if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in self.LESS:
+            return None
+
+        def whole(y):
+            return y.a[0] if y.op == "trunc" else y
+
+        def low(y):         # (what's picked, its mask)
+            if y.op == "and" and y.a[1].op == "const" and y.a[1].imm in (0xFF, 0xFFFF):
+                return whole(y.a[0]), y.a[1].imm
+            return whole(y), 0
+        sides = [low(x) for x in c.a]
+        masks = {m for _, m in sides if m}
+        if len(masks) != 1:
+            return None
+        mask = masks.pop()
+        t = "u8" if mask == 0xFF else "u16"
+
+        def same(x, side, y):
+            return x is y or x.op == y.op == "const" and x.imm == y.imm <= mask or side[1] and whole(x) is side[0]
+        where = [[k for k in (0, 1) if same(x, sides[k], c.a[k])] for x in arms]
+        if where not in ([[0], [1]], [[1], [0]]) or not (self.low_uses(v) == t or v.uses and all(
+                u.op == "call" and not u.snap and self.param_is(u, v, t) for u in v.uses)):
+            return None
+        # c is `sides[less] < sides[more]` when strict, its opposite otherwise
+        less, _, strict = self.LESS[c.imm[0]]
+        when, other = (where[0][0], where[1][0]) if strict else (where[1][0], where[0][0])
+        self.algorithms = True
+        texts = [self.const(c.a[k].imm, 4)[0] if c.a[k].op == "const" else self.cast(self.ex(c.a[k]), t)[0] for k in (other, when)]
+        return f"std::{'min' if when == less else 'max'}<{t}>({', '.join(texts)})", 16, t
 
     def low_uses(self, v):
         """8, 16 or -8... when every use of v keeps only that many low bits, else None."""
@@ -1068,7 +1110,7 @@ class Emitter:
         if base.op in ("local", "sret"):
             nm = self.object(base)
             if s.scalar:
-                return nm, 16, fty
+                return nm, 16, self.types[nm] if base.n in self.homes else fty
             if (k := self.known_field(s, off, size)) is not None:
                 return f"{nm}.{k}", 16, fty
             if not self.fits(s, off, size):
@@ -1095,7 +1137,7 @@ class Emitter:
         if b[2] != want:
             b = self.cast(b, want)
         if (k := self.known_field(s, off, size)) is not None:
-            return f"{self.p(b, 16)}->{k}", 16, fty
+            return f"{b[0][1:]}.{k}" if re.fullmatch(r"&\w+", b[0]) else f"{self.p(b, 16)}->{k}", 16, fty
         if not self.fits(s, off, size):
             tt = fty
             return f"*reinterpret_cast<{tt}*>({self.shift(b, off)})", 15, fty
@@ -1107,7 +1149,7 @@ class Emitter:
     @staticmethod
     def known_field(s, off, size):
         """The field's name in a class that's defined as it is."""
-        if s.ref:
+        if s.ref or (off, size) == (0, 8) and (s.named or "").startswith(REF):
             return "m_ptr"
         return KNOWN[s.named].fields.get((off, size)) if s.named in KNOWN else None
 
@@ -1246,7 +1288,8 @@ class Emitter:
         if op == "add" and v.n not in self.geps and self.opts.get("strides", True) and (e := self.stride(v)) is not None:
             return e
         if gep or op == "add" and w == 8 and a[1].op != "const" and (
-                self.node(v).st is not None or self.node(v).ptr and (self.pointerish(a[0]) or self.pointerish(a[1]))) and self.opts.get("bytes", True):
+                self.node(v).st is not None or self.node(v).ptr and (self.pointerish(a[0]) or self.pointerish(a[1])) or
+                self.pointerish(a[0]) and not self.pointerish(a[1]) and self.names.get(a[0].n, "   ")[2] != "u64") and self.opts.get("bytes", True):
             x, y = a if self.pointerish(a[0]) or not self.pointerish(a[1]) else (a[1], a[0])
             if gep:                     # the array comes first
                 x, y = a if x is not a[0] or not self.pointerish(a[0]) else a[::-1]
@@ -1322,6 +1365,9 @@ class Emitter:
         if op in ("cond", "bit", "land", "lor", "lnot"):
             return self.cond(v)
         if op == "select":
+            least = self.least(v)
+            if least is not None:
+                return least
             want = self.vtype(v)
             if self.is_bool(v):
                 want = "bool"
@@ -2026,7 +2072,7 @@ class Emitter:
         for u in v.uses:
             if u.op in ("add", "sub") and u.a[1].op != "const":
                 continue
-            if u.op != "call" or not u.snap or u.a[1] is v or u.a[0] is v:
+            if u.op != "call" or not u.snap or v in u.a[:2]:
                 return False
             some = True
         return some
@@ -2215,6 +2261,10 @@ class Emitter:
                     out.append(("text", f"return {e[0]};", here))
             elif k == "tail":
                 c = s[1]
+                if self.result is not None and c.sret is None:      # the result in memory isn't the call's
+                    out.append(("text", self.call(c)[0] + ";", here))
+                    out.append(("text", f"return {self.result};", here))
+                    continue
                 if self.fret != "void":
                     self.ret_override[c.n] = self.fret
                 e = self.call(c)
@@ -2477,7 +2527,7 @@ class Emitter:
         self.result = self.pair = None
         self.placement = False
         self.vector_struct = False
-        self.cleared = self.blocks = self.iterators = self.funcs = False
+        self.algorithms = self.cleared = self.blocks = self.iterators = self.funcs = False
         self.offsets = {}           # a stack object's name -> where it is
         self.locals_ = set()        # the functions whose address isn't in the GOT
         self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
@@ -2490,6 +2540,9 @@ class Emitter:
         self.built = set()
         self.byvalue = set()        # classes passed by value: complete, and not copied as bits
         self.ctor = None            # (the base's constructor call or None, the vinit) of a constructor
+        self.homes = {}             # its locals that are parameters -> their registers
+        self.clayers = ()           # its inlined bases: [(class, its group, its statements)]
+        self.aliases = {}           # a parameter's local -> (type, value)
         self.after_noreturn = False
         tree = self.shape.run(self.opts.get("mut", ()))
         sig = self.env.own(self.f.addr, self.opts.get("plain"))          # name, class, parameter types
@@ -2499,13 +2552,16 @@ class Emitter:
             tree = self.ctor_form(tree, sig)
         elif sig.kind == "dtor" and self.f.addr - self.env.base in self.env.destroys:
             tree = self.dtor_form(tree, sig)
+        self.plan = None        # what else the definition compiles to (classes.py)
+        if not self.opts.get("plain") and hasattr(self.env, "classes"):
+            self.plan = self.env.classes.plan(self.f.addr - self.env.base, self.opts.get("types", True), self.opts.get("dtor", True))
         self.sig = sig
         self.params = sig.regs()
         for r, v in self.f.args.items():
             if v.op == "arg" and v.uses and r not in self.params:
                 e = LiftError("argument " + r + " not in the name")
                 e.arg = (r, "ptr" if any(u.op in ("load", "store", "vinit") and u.a[0] is v for u in v.uses) else
-                         self.low_uses(v) or ("w" if all(u.op == "trunc" for u in v.uses) else "x"), v.w)
+                         self.low_uses(v) or ("w" if v.moved != "x" and all(u.op == "trunc" for u in v.uses) else "x"), v.w)
                 raise e
         self.infer()
         at = {i: n for n, i in self.shape.rank.items()}
@@ -2582,12 +2638,18 @@ class Emitter:
                     if ty.startswith("const "):
                         nm = f"const_cast<{ty[6:]}>({nm})"
                         ty = ty[6:]
-                    body.append(f"{want} {ln} = " + (f"static_cast<{want}>({nm});" if ty == "void*" else
-                                                    f"reinterpret_cast<{want}>({nm});"))
+                    self.aliases[ln] = want, f"{'static' if ty == 'void*' else 'reinterpret'}_cast<{want}>({nm})"
+                    body.append(f"{want} {ln} = {self.aliases[ln][1]};")
                 else:
                     self.names[v.n] = (nm, 16, ty)
             else:
                 self.names[v.n] = (nm, 16, ty)
+        for n, r in self.homes.items():
+            if r not in self.params:
+                raise LiftError("argument " + r + " not in the name")
+            k = self.params.index(r) - 1
+            self.objects[n] = f"a{k}"
+            self.types[f"a{k}"] = sig.params[k]
         ret = self.shape.ret if not sig.kind else None
         self.fret = "void"
         sr = self.f.args.get("x8")
@@ -2630,7 +2692,13 @@ class Emitter:
             self.bodies[c] = f"inline {c}::~{c.rsplit('::')[-1]}() {{\n" + "\n".join(ls) + "\n}\n"
             self.names[x0] = mine
             self.places, self.once, self.marks = {}, set(), {}
+        init = self.ctor_bodies(sig, ptexts) if self.ctor is not None else ""
         lines = self.render(self.stmts(tree, ()), body)
+        if self.clayers:
+            lines = self.carried(lines)
+        for nm, ty in self.types.items():
+            if nm in self.objects.values() and ty not in SIZE and (ty in KNOWN or self.opts.get("scoped")):
+                lines = built_in_place(lines, nm, ty)
         if sig.cls:
             head = f"{self.fret + ' ' if not sig.kind else ''}{sig.cls}::{sig.name}{sig.targs}({', '.join(ptexts)})" + (" const" if sig.const else "")
         else:
@@ -2639,12 +2707,7 @@ class Emitter:
             head = "template <> " + head
         while lines and lines[-1].strip() == "return;":
             lines.pop()
-        if self.ctor is not None and self.ctor[0] is not None:
-            cal = self.env.callee(self.ctor[0].imm)
-            placement = self.placement
-            t = self.call(self.ctor[0])[0]
-            self.placement = placement
-            head += f" : {cal.cls}({t[t.index(f' {cal.cls}(') + len(cal.cls) + 2:-1]})"
+        head += init
         func = head + " {\n" + "\n".join(lines) + "\n}\n"
         for nm in {cal.name for cal, _ in self.callees.values() if not cal.cls}:
             if any(nm in cal.types for cal, _ in self.callees.values()):    # a function named like a class
@@ -2653,34 +2716,6 @@ class Emitter:
         if self.own_getter:         # the function is itself a type getter
             func = f"{head} {{\n{self.own_getter}\n}}\n"
         return d, func
-
-    def ctor_form(self, tree, sig):
-        """A constructor's statements without what its class does: the base's constructor, the vptrs."""
-        this = self.f.args.get("x0")
-        for i, s in enumerate(tree):  # noqa: B007
-            if s[0] == "vinit" and s[1].a[0] is this:
-                if s[1].imm[1] or self.env.class_name(s[1].imm[0]) != sig.cls:
-                    raise LiftError("constructor of two classes")
-                break
-            if s[0] not in ("call", "store", "def"):
-                raise LiftError("inlined base constructor")
-        else:
-            raise LiftError("constructor without its class")
-        if self.shape.ret and any(b.term[0] == "ret" and b.term[1] is not None and b.term[1].op
-                                  not in ("callres", "arg") for b in self.f.blocks):
-            raise LiftError("constructor with a result")
-        pre, base = tree[:i], None
-        vinit = tree[i][1]
-        if pre and pre[0][0] == "call":
-            base, pre = pre[0][1], pre[1:]
-            cal = self.env.callee(base.imm) if not base.snap else None
-            if cal is None or cal.kind != "ctor" or base.a[0] is not this or base.sret is not None:
-                raise LiftError("inlined base constructor")
-        if any(x[0] == "call" for x in pre):
-            raise LiftError("inlined base constructor")
-        self.ctor = (base, vinit)
-        # stores the scheduler moved over the vptrs'
-        return pre + tree[i + 1:]
 
     def dtor_form(self, tree, sig):
         """A destructor's statements without what the classes do: the vptrs, the base's destructor.
@@ -2693,7 +2728,7 @@ class Emitter:
             c = tree[-1][1]
             cal = self.env.callee(c.imm) if not c.snap else None
             if cal is not None and cal.kind == "dtor" and self.shape.resolve(c.a[0]) is this:
-                base, tree, self.base_call = cal, tree[:-1], c
+                base, tree, self.base_call = cal, self.without(tree[:-1], c), c
         layers, cur = [], []
         for s in tree:
             if s[0] == "vinit" and s[1].a[0] is this and not s[1].imm[1]:
@@ -2707,12 +2742,28 @@ class Emitter:
                     layers.append((g, cur))
                 continue
             cur.append(s)
+        self.stored_own = bool(layers)
+        if not layers and base is not None and not cur:
+            layers.append((self.env.destroys[self.f.addr - self.env.base], cur))      # nothing of its own
         if not layers:
             raise LiftError("destructor without its class")
         if len({g for g, _ in layers}) < len(layers):
             raise LiftError("destructor of one class twice")
         self.layers = layers, base
         return self.shape.strip(layers[0][1])
+
+    def without(self, tree, c):
+        """The statements without the calls of the base's destructor before the returns of paths that clang
+        gave a copy of the end."""
+        out = []
+        for i, s in enumerate(tree):
+            if s[0] in ("tail", "call") and s[1].imm == c.imm and not s[1].snap and tree[i + 1:i + 2] in ([], [("ret", None)]) and \
+                    self.shape.resolve(s[1].a[0]) is self.shape.resolve(c.a[0]):
+                if s[0] == "tail":
+                    out.append(("ret", None))
+                continue
+            out.append(tuple(self.without(x, c) if isinstance(x, list) and x and isinstance(x[0], tuple) else x for x in s))
+        return out
 
     def dtor_classes(self, d):
         """The classes of a destructor, each with its vtables, on the base whose destructor it calls."""
@@ -2738,6 +2789,7 @@ class Emitter:
             y.pure = {o: env.pure.get((g, o), set()) for o, _ in y.vt}
             y.known = base is not None and i == len(names) - 1      # its destructor is elsewhere
             y.body = 0 < i < len(layers)
+            y.union = i < len(layers) and self.stored_own and not self.shape.strip(layers[i][1])
             y.items, y.extra = {}, []
             y.methods = {k: v for k, v in y.methods.items() if not k.startswith("~")}
             if i:
@@ -2790,6 +2842,85 @@ class Emitter:
             for nm, g in list(zip(names, groups))[1:len(layers)]:
                 if g is not None and env.deletes(g) == "":
                     d.structs[nm].methods["operator delete"] = "static void operator delete(void*) {}"
+        if self.plan is not None:
+            self.inline_getters(d, names)
+
+    def member_class(self, d):
+        """The class of a virtual function written as its member: on a placeholder base for each vptr, or,
+        when its destructor is implicit, on the base whose destructor it is."""
+        env, p = self.env, self.plan
+        g, nm = p.group, env.class_name(p.group)
+        x = d.structs[nm]
+        self.vtables(x, g)
+        x.dtor, x.family = g in env.pairs, True
+        x.pairs = env.pairs.get(g, {0: -2})
+        x.pure = {o: env.pure.get((g, o), set()) for o, _ in x.vt}
+        x.key = p.slot
+        text = next(m for k, m in x.methods.items() if k.startswith(self.sig.name + "("))
+        x.methods = {k: m for k, m in x.methods.items() if m is not text and not k.startswith("~")}
+        x.virt[p.slot] = "virtual " + text
+        if p.base is not None:
+            b, bg, inline = p.base
+            y = d.structs.get(b)
+            if y is None:
+                y = d.structs[b] = StructDecl()
+            y.vt, y.dtor, y.family = tuple(env.groups[bg]), True, True
+            y.pairs = env.pairs.get(bg) or x.pairs
+            y.pure = {o: env.pure.get((bg, o), set()) for o, _ in y.vt}
+            y.known, y.implicit, y.body = not inline, inline, inline
+            have = [o for o, _ in y.vt]
+            x.base, x.base_slots, x.base_pure, x.implicit = b, y.vt[0][1], y.pure, True
+            x.extra = [(o, n) for o, n in x.vt if o not in have]
+            if x.vt[0][1] < y.vt[0][1] or not set(have) <= {o for o, _ in x.vt} or x.extra and x.extra[0][0] < have[-1]:
+                raise LiftError("bases' vtables differ")
+            end = x.extra[0][0] if x.extra else max(have[-1] + 8, min((o for o in x.items if o >= have[-1] + 8), default=0) & ~7)
+            for o in [o for o in x.items if o < end]:
+                y.items[o] = x.items.pop(o)
+            y.size = max(y.size, end)
+            if any(o < x.extra[-1][0] + 8 for o in x.items) if x.extra else False:
+                raise LiftError("member between bases")
+            if env.deletes(g) == "":
+                x.methods["operator delete"] = "static void operator delete(void*) {}"
+        self.inline_getters(d, [nm, p.base[0]] if p.base is not None else [nm])
+
+    def inline_getters(self, d, names):
+        """The class's type getters, inline, and the functions its thunks share, in all of its bases (`names`)."""
+        env, p = self.env, self.plan
+        twins = env.classes.twins(p.group)
+        for k, f, name in p.getters:
+            mine = S.all
+            e = Emitter(Builder(env.img[f:f + env.sizes[f]], f + env.base, env).run(), env, {"plain": True, "getter": (p.group, name)})
+            try:
+                decls, func = e.run()
+            finally:
+                S.all = mine
+            body = func[func.index("{") + 1:func.rindex("}")].strip()
+            if not re.fullmatch(r"return [\w:]*Unk_GetType\(\);", body):
+                raise LiftError("type getter: " + body.split("\n")[0][:40])
+            for n, s in decls.structs.items():
+                y = d.structs.get(n)
+                if y is None:
+                    d.structs[n] = s
+                    continue
+                y.methods.update({m: t for m, t in s.methods.items() if m == "Unk_GetType()" and not t.endswith(";")
+                                  or m not in y.methods and m == "Unk_GetType()"})
+                y.needs |= s.needs - {n}
+            for n, r in decls.raw.items():
+                d.raw.setdefault(n, r)
+            d.ext.update(decls.ext)
+            const = " const" if (env.by_addr[f].name or "").startswith("_ZNK") else ""
+            d.structs[names[0]].virt[k] = f"virtual Unk_239a418_Type* {name}(){const} {{ {body} }}"
+        x = d.structs[names[0]]
+        for i, n in enumerate(names):
+            y = d.structs[n]
+            y.twins = {at: k for at, k in twins.items()}
+            if i:
+                y.virt.update({k: re.sub(r" \{ .* \}$", ";", t) for k, t in x.virt.items()})
+
+    def parameters(self):
+        """(index, register, type) of each parameter; the object of a member function is number 0."""
+        this = bool(self.sig.cls) and not self.sig.static
+        return [(i, r, t) for i, (r, t) in enumerate(zip(self.sig.regs(), [None] * this + list(self.sig.params)))]
 
     def own_regs(self):
         """The registers of the declared parameters, without `this`."""
@@ -2797,25 +2928,25 @@ class Emitter:
 
     def pointer_args(self):
         """The parameters declared u64 that the code dereferences (indices)."""
-        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
+        return [i for i, r, t in self.parameters()
                 if t == "u64" and r in self.f.args and self.f.args[r].uses and self.node(self.f.args[r]).st is not None]
 
     def narrow_args(self):
         """The parameters declared u64 of which the code moves and reads only the low word."""
-        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
+        return [i for i, r, t in self.parameters()
                 if t == "u64" and (v := self.f.args.get(r)) is not None and v.moved == "w" and v.uses
                 and all(u.op == "trunc" for u in v.uses)]
 
     def wide_args(self):
         """The parameters declared narrower that the code moves with all 64 bits (`mov x19, x1`)."""
-        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
+        return [i for i, r, t in self.parameters()
                 if t in ("u32", "s32", "u16", "u8") and (v := self.f.args.get(r)) is not None and v.moved == "x" and v.uses]
 
     def byte_args(self):
         """The parameters declared u32 of which the code masks bits that the use of them masks again
         (`and w10, w20, #0x1f ; bfi w9, w10, #5, #5`): the source's is a u8. clang doesn't see through its zext."""
         out = []
-        for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params)):
+        for i, r, t in self.parameters():
             v = self.f.args.get(r)
             if t not in ("u32", "u64") or v is None or not v.uses:
                 continue
@@ -2832,7 +2963,7 @@ class Emitter:
 
     def bool_args(self):
         """The parameters declared as numbers of which the code reads bit 0 alone."""
-        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
+        return [i for i, r, t in self.parameters()
                 if t in ("u64", "u32", "u8") and (v := self.f.args.get(r)) is not None and v.uses and self.bool_uses(v)]
 
     def several_type(self, imm, name):
@@ -3043,7 +3174,7 @@ class Emitter:
         for s in roots:
             if not s.scalar and (s.fields or s.virt or s.sub or s.named or s.name):
                 nm = self.sname(s)
-                if s.ref:
+                if s.ref or nm.startswith(REF) and nm in used:
                     d.types.add(nm)
                     continue
                 if nm in used:
@@ -3085,15 +3216,22 @@ class Emitter:
             nm = self.env.class_name(g)
             x = d.structs.setdefault(nm, StructDecl())
             self.vtables(x, g)
-            if any(nm + "(" in m for m in x.methods) and any(cal.kind == "ctor" for cal, _ in methods.get(nm, [])):
+            if any(cal.kind == "ctor" and not cal.params for cal, _ in methods.get(nm, [])):
                 raise LiftError("inline and external constructor")
             x.inline = True
             d.includes.add("<types.h>")
+        for nm in {self.types[n] for n in self.types if not self.types[n].endswith("*")} & d.structs.keys():
+            # an object declared before its constructor is called, or whose isn't seen
+            me = components(nm)[-1].split("<")[0]
+            if any(k.startswith(me + "(") for k in d.structs[nm].methods) and not d.structs[nm].inline:
+                d.structs[nm].methods.setdefault(f"{me}()", f"{me}() {{}}")
         if self.ctor is not None:
-            self.ctor_class(d, sig.cls)
+            self.ctor_classes(d, sig.cls)
         if self.layers is not None:
             self.dtor_classes(d)
             d.bodies = self.bodies
+        elif self.plan is not None:
+            self.member_class(d)
         for t, (cal, rt) in self.callees.items():
             nr = "[[noreturn]] " if self.env.noreturn(t) else ""
             if cal.cls:
@@ -3158,6 +3296,8 @@ class Emitter:
             d.includes.add("<string.h>")
         if any("std::type_info" in x for x in (*d.ext.values(), *(m for y in d.structs.values() for m in y.methods.values()))):
             d.includes.add("<typeinfo>")
+        if self.algorithms:
+            d.includes.add("<algorithm>")
         if self.iterators:
             d.raw["Unk_Iterator"] = ITERATOR
         if self.blocks:
@@ -3240,40 +3380,6 @@ class Emitter:
             if any(o <= off < o + 8 for o in end):
                 del x.items[off]
 
-    def ctor_class(self, d, nm):
-        """The class of a constructor: its base's part in the base."""
-        x = d.structs[nm]
-        g = self.ctor[1].imm[0]
-        base = self.ctor[0]
-        self.vtables(x, g)
-        if base is None:
-            return
-        b = self.env.callee(base.imm)
-        y = d.structs.get(b.cls)
-        if y is None:
-            y = d.structs[b.cls] = StructDecl()
-        import re
-        m = re.fullmatch(r"Unk_([0-9a-f]+)", b.cls)
-        bg = int(m.group(1), 16) if m else None
-        shape = self.env.groups.get(bg)
-        if shape is None:
-            shape = x.vt
-        self.vtables_shape(y, shape, bg in self.env.dtors if bg in self.env.groups else x.dtor)
-        have = {o: n for o, n in shape}
-        for o, n in x.vt:
-            if o in have and (have[o] != n if o else have[o] > n) or o not in have:
-                raise LiftError("bases' vtables differ")
-        if len(x.vt) != len(shape):
-            raise LiftError("bases' vtables differ")
-        end = shape[-1][0] + 8
-        for off in list(x.items):
-            if off < end:
-                y.items[off] = x.items.pop(off)
-        y.size = max(y.size, min(x.items, default=0))
-        x.base, x.base_slots, x.dtor = b.cls, shape[0][1], y.dtor
-        key = f"{b.name}({', '.join(b.params)})"
-        y.methods[key] = key + ";"
-
     @staticmethod
     def vtables_shape(x, shape, dtor):
         x.vt, x.dtor = tuple(shape), dtor
@@ -3335,12 +3441,16 @@ class StructDecl:
         self.family, self.known, self.pairs, self.pure, self.base_pure = False, False, {}, {}, {}
         self.extra = []         # the tables of further bases, after `base`
         self.body = False       # its destructor is defined inline after it: not the key function
+        self.union = False      # it stores its vptrs in a destructor whose body is empty
         self.holes = set()      # offsets that no array of unknown members may cover
         self.copied = False
         self.bare = False       # declared somewhere without an initialiser
         self.inner = set()      # the classes declared in it
         self.nests = {}         # offset -> size of an unnamed struct some of the members are in
         self.needs = set()      # the classes that must be complete before it
+        self.key = None         # the slot of the function written as its key function, instead of the destructor
+        self.implicit = False   # no destructor declared, or an empty one inline (`body`)
+        self.twins = {}         # (offset, slot) of a secondary table -> the primary slot of the same function
 
     def merged(self, o):
         """Both declarations in one, None where they contradict each other."""
@@ -3352,13 +3462,15 @@ class StructDecl:
         if self.size and o.size and self.size != o.size:
             return None
         if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor or self.family != o.family
-                                 or self.known != o.known or self.body != o.body):
+                                 or self.known != o.known or self.body != o.body or self.key != o.key
+                                 or self.implicit != o.implicit or self.twins != o.twins):
             return None
         a, b = (self, o) if self.vt else (o, self)
         x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
         x.base_slots = a.base_slots
         x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
         x.extra, x.body, x.holes = a.extra, a.body, self.holes | o.holes
+        x.key, x.implicit, x.twins = a.key, a.implicit, a.twins
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
             return None
         x.size = self.size or o.size
@@ -3367,7 +3479,7 @@ class StructDecl:
             for k, v in b.items():
                 if out.setdefault(k, v) != v:
                     return None
-        if x.inline and any(k.startswith(m) for k in x.methods for m in ("Unk_",)):
+        if x.inline and any(re.fullmatch(r"Unk_\w+\(\)", k) for k in x.methods):
             return None
         x.items = dict(self.items)
         for k, v in o.items.items():
@@ -3390,22 +3502,36 @@ class StructDecl:
         return max(self.size, self.vt[-1][0] + 8 if self.vt else 0,
                    last + (self.items[last][0] or 8) if self.items else 0)
 
+    def vf(self, k, define=False):
+        """The declaration of the virtual function of slot k of the primary vtable, with its body
+        where it's inline (`define`)."""
+        t = self.virt.get(k, f"virtual void vf{k}();")
+        if t.endswith("}"):
+            if define:
+                return t
+            t = t[:t.index(" {")] + ";"
+        return t[:-1] + " = 0;" if k in self.pure.get(0, ()) else t
+
     def slot(self, nm, k):
         """The declaration of virtual slot k of the primary vtable."""
         at = self.pairs.get(0, 0)
         if self.dtor and at <= k < at + 2:
             return f"virtual ~{nm}(){' {}' if self.family else ';'}" if k == at else None
-        t = self.virt.get(k, f"virtual void vf{k}();")
-        for m in self.methods.values():             # called directly too: that says its parameters
-            if re.search(rf"\bvf{k}\(", m) and "static" not in m:
-                t = "virtual " + m
-        return t[:-1] + " = 0;" if k in self.pure.get(0, ()) else t
+        return self.vf(k)
 
     def slots_of(self, nm, o, n):
         """The declarations of the n slots of the vtable at o, a secondary one."""
         at = self.pairs.get(o, -2)
-        return [f"virtual ~{nm}() {{}}" if k == at else f"virtual void vf{o:x}_{k}(){' = 0' if k in self.pure.get(o, ()) else ''};"
-                for k in range(n) if k != at + 1]
+        out = []
+        for k in range(n):
+            if k == at:
+                out.append(f"virtual ~{nm}() {{}}")
+            elif k != at + 1:
+                pure = " = 0" if k in self.pure.get(o, ()) else ""
+                twin = self.twins.get((o, k))
+                out.append(f"virtual void vf{o:x}_{k}(){pure};" if twin is None else
+                           self.vf(twin).removesuffix(" = 0;").removesuffix(";") + pure + ";")
+        return out
 
     def members(self, lines, pos, items, end, last):
         """Members from pos on, with padding, up to end, some of them in structs of their own."""
@@ -3458,7 +3584,8 @@ class StructDecl:
         offs = sorted(self.items)
         asserts = [f"PKMN_OFFSET_ASSERT({nm}, field_{o:x}, {o:#x});" for o in offs] if "," not in nm else []
         if self.vt and (self.base or len(self.vt) > 1 or self.family):
-            return "\n".join(self.derived(nm, offs, bases) + asserts)
+            lines = self.derived(nm, offs, bases)
+            return "\n".join((self.with_union(nm, lines) if self.union else lines) + asserts)
         slots = self.vt[0][1] if self.vt else self.slots
         if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm or self.inner):
             return f"struct {nm};"
@@ -3489,6 +3616,22 @@ class StructDecl:
     def copies(self, me):
         """Whether the copy constructor is declared."""
         return any(re.match(rf"{me}\(const [\w:<>, ]*\b{me}&\)", k) for k in self.methods)
+
+    @staticmethod
+    def with_union(nm, lines):
+        """Clang leaves out the vptr stores of a destructor whose body is empty, unless a member is an
+        anonymous union: one around the first member, if that's how the original keeps them. With one base
+        such a destructor is its base's (an alias), so a class without a base has its virtual functions itself."""
+        flat, me = nm.replace("::", "_"), components(nm)[-1]
+        if f"struct {nm} : {flat}_0 {{" in lines:
+            i, k = lines.index(f"struct {flat}_0 {{"), lines.index(f"struct {nm} : {flat}_0 {{")
+            root = [f"    virtual ~{me}();" if x.strip() == f"virtual ~{flat}_0() {{}}" else x for x in lines[i + 1:lines.index("};", i)]]
+            lines = [*lines[:i], f"struct {nm} {{", *root, *(x for x in lines[k + 1:] if x.strip() != f"inline ~{me}();")]
+        k = next(i for i, x in enumerate(lines) if x.startswith(f"struct {nm} "))
+        for i in range(k + 1, len(lines)):
+            if re.fullmatch(r"    (?!virtual |static |union |inline )[\w:<>, ]+[ *]\w+(\[\w+\])*;", lines[i]):
+                return [*lines[:i], f"    union {{ {lines[i].strip()} }};", *lines[i + 1:]]
+        return lines
 
     def derived(self, nm, offs, bases):
         lines, parents = [], []
@@ -3522,16 +3665,52 @@ class StructDecl:
                 # members count from the base's start
                 lines.append("};")
             pos = self.vt[-1][0] + 8
+        if self.base and self.key is not None and self.key > self.base_slots:
+            # the new functions before the key function, in a base: they aren't key functions here
+            r = f"{flat}_Base"
+            lines += [f"struct {r} : {self.base} {{", *(f"    {self.vf(k)}" for k in range(self.base_slots, self.key)), "};"]
+            parents[0] = r
+            early = set(range(self.base_slots, self.key))
+        else:
+            early = set()
         lines.append(f"struct {nm} : {', '.join(parents)} {{")
-        if self.family:             # the destructor first: the key function
-            lines.append(f"    {'inline ' * self.body}~{me}();")
+        if self.family:             # the key function first
+            if self.key is not None:
+                lines.append(f"    {self.vf(self.key)}")
+            if self.body and self.implicit:
+                lines.append(f"    ~{me}() {{}}")
+            elif self.dtor and not self.implicit:
+                lines.append(f"    {'inline ' * self.body}~{me}();")
+            inlines = [k for k, t in self.virt.items() if t.endswith("}") and (k < self.base_slots or not self.base)]
+            inlines += [k for k in early if self.vf(k, True).endswith("}")]
+            lines += [f"    {self.virt[k]}" for k in inlines]
+            shown = {self.key, *inlines, *early}
+            fresh = {}          # overrides of the secondary bases' functions
             for o, n in self.vt:
                 have, mine = self.base_pure.get(o, set()), self.pure.get(o, set())
                 for k in range(self.base_slots if not o else n) if self.base else ():
-                    if (k in have) != (k in mine):
-                        lines.append(f"    virtual void vf{f'{o:x}_' if o else ''}{k}(){' = 0' if k in mine else ''};")
+                    if (k in have) == (k in mine):
+                        continue
+                    if not o or (o, k) in self.twins:
+                        k = self.twins[o, k] if o else k
+                        if k < self.base_slots and k not in shown:
+                            shown.add(k)
+                            lines.append(f"    {self.vf(k)}")
+                    else:
+                        fresh[f"vf{o:x}_{k}"] = k in mine
             if self.base:
-                lines += [f"    virtual void vf{k}(){' = 0' if k in self.pure.get(0, ()) else ''};" for k in range(self.base_slots, slots)]
+                # each of them takes a slot of the primary vtable: it overrides nothing there
+                at, left = self.pairs.get(0, 0), list(fresh.items())
+                for k in range(self.base_slots, slots):
+                    if k in shown or at <= k < at + 2:
+                        continue
+                    if left and k not in self.twins.values():
+                        name, pure = left.pop(0)
+                        lines.append(f"    virtual void {name}(){' = 0' if pure else ''};")
+                    else:
+                        lines.append(f"    {self.vf(k, True)}")
+                if left:
+                    raise LiftError("overrides without a slot")
         elif self.base:
             lines += [f"    virtual void vf{k}();" for k in range(self.base_slots, slots)]
         if not self.family:

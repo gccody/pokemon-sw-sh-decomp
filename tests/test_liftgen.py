@@ -65,6 +65,12 @@ class Env:
     def is_rodata(self, a):
         return False
 
+    def is_text(self, a):
+        return self.data(a)[0] == "str"
+
+    def table(self, a):
+        return None
+
     def got(self, a):
         return self.slots.get(a)
 
@@ -82,7 +88,7 @@ class Env:
 def lift(words, params, opts=None, **kw):
     env = Env(kw.pop("sig", None) or Sig("Unk_1000", params), **kw)
     f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env, vecs=(opts or {}).get("vecs", True),
-                calls=(opts or {}).get("split", False)).run()
+                calls=(opts or {}).get("split", False), elems=(opts or {}).get("elems", True)).run()
     decls, func = Emitter(f, env, opts).run()
     return decls.text(), func
 
@@ -803,7 +809,7 @@ def test_loop_variables_stand_as_they_were_copied():
 
 def test_first_of_a_row():
     # w8 = *x0; x8 = w8 >> 13 & 31; x8 <<= 2; return x1[x8]: clang would fold the shifts of `[i * 4]`
-    _, func = lift([0xB9400008, 0xD34D4508, 0xD37EF508, 0x38686820, RET], ["void*", "void*"])
+    _, func = lift([0xB9400008, 0xD34D4508, 0xD37EF508, 0x38686820, RET], ["void*", "void*"], {"elems": False})
     assert "(*)[0x4]>(static_cast<u8*>(a1))[" in func and "& 0x1f][0];" in func
 
 
@@ -826,7 +832,7 @@ def test_what_is_stored_is_computed_before_the_place():
     words = [0x12000828, 0x34000062, 0xF9400400, 0x14000002, 0xF9400800, 0xB9000008, RET]
     _, func = lift(words, ["void*", "u32", "u32"])
     assert re.search(r"u32 v0 = a1 & 7;.*if \(a2 != 0\).* = v0;", func, re.S)
-    _, func = lift(words, ["void*", "u32", "u32"], {"ahead": False})
+    _, func = lift(words, ["void*", "u32", "u32"], {"ahead": False, "far": False})
     assert " = a1 & 7;\n    return" in func or "*p1 = a1 & 7;" in func
 
 
@@ -1051,7 +1057,7 @@ def test_value_computed_far_from_its_use():
     env = {"callees": {CALLEE: Sig("Unk_2000", [], ret="void")}}
     _, func = lift(words, ["void*", "u32"], {"ret": "void"}, **env)
     assert re.search(r"u32 (v\d) = a1 & 0x30;\n.*field_10 = \1;", func, re.S)
-    _, func = lift(words, ["void*", "u32"], {"ret": "void", "far": False}, **env)
+    _, func = lift(words, ["void*", "u32"], {"ret": "void", "far": False, "ahead": False}, **env)
     assert "field_10 = a1 & 0x30;" in func
 
 

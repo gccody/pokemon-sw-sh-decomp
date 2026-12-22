@@ -19,6 +19,7 @@ from nx.module import DynInfo  # noqa: E402
 from nx.nso import Nso  # noqa: E402
 
 from . import layouts, names, sigs  # noqa: E402
+from .classes import Classes  # noqa: E402
 from .names import IMPORTED, IMPORTS_AT  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
@@ -229,7 +230,7 @@ VECTORS = {"float32x4_t": "13__Float32x4_t", "float32x2_t": "13__Float32x2_t"}
 
 def mangle(s: Sig) -> str:
     """The Itanium name of a placeholder: a free function or a constructor (C2) of scalars and `void*`."""
-    subs = [s.cls] if s.kind == "ctor" else []
+    subs = [s.cls] if s.cls and s.kind != "dtor" else []
 
     def code(p):
         if p in CODES:
@@ -237,7 +238,16 @@ def mangle(s: Sig) -> str:
         if p in subs:
             k = subs.index(p)
             return "S_" if not k else f"S{'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[k - 1]}_"
-        c = VECTORS[p] if p in VECTORS else "P" + code(p[:-1]) if p.endswith("*") else "K" + code(p.removeprefix("const "))
+        if p in VECTORS:
+            c = VECTORS[p]
+        elif p[-1] in "*&":
+            c = ("P" if p[-1] == "*" else "R") + code(p[:-1])
+        elif p.startswith("const "):
+            c = "K" + code(p.removeprefix("const "))
+        elif re.fullmatch(r"[A-Za-z_]\w*", p):
+            c = f"{len(p)}{p}"
+        else:
+            raise LiftError("mangling " + p[:40])
         subs.append(p)
         return c
     codes = "".join(code(p) for p in s.params) or "v"
@@ -245,6 +255,8 @@ def mangle(s: Sig) -> str:
         return f"_ZN{len(s.cls)}{s.cls}C2E{codes}"
     if s.kind == "dtor":
         return f"_ZN{len(s.cls)}{s.cls}D2Ev"
+    if s.cls:
+        return f"_ZN{len(s.cls)}{s.cls}{len(s.name)}{s.name}E{codes}"
     return f"_Z{len(s.name)}{s.name}{codes}"
 
 
@@ -273,8 +285,7 @@ class Env:
                     self.data_names.setdefault(int(r["Sword"], 16) - BASE, []).append(r["Name"])
         vts, _ = V.find_vtables(img, self.dyn.slots, {s for s, _ in mod["functions"]}, nso.data.mem_off, nso.data.end)
         self.vtables = vts
-        self.vt_ranges = sorted((v.start, v.addr + 8 * len(v.slots)) for v in vts)
-        self.vt_starts = [a for a, _ in self.vt_ranges]
+        self.tables = {}                # address -> see table()
         self.group_shapes()
         self.by_value()
         self.lower_classes = set()      # those named like a namespace
@@ -303,6 +314,7 @@ class Env:
                 self.inferred[a] = self.shown(self.inferred[a], 0, a)
         self.structors()
         self.destructors()
+        self.classes = Classes(self)
 
     def by_value(self):
         """The layouts of the classes that functions' names pass or return by value."""
@@ -478,16 +490,25 @@ class Env:
         def trap(a):
             return struct.unpack_from("<I", self.img, a)[0] in (0xE7FFDEFE, 0xD4200020)
 
-        self.destroys, self.families, self.pairs, self.structors = {}, {}, {}, {}
-        for g, vs in tables.items():
+        self.destroys, self.families, self.pairs, self.structors, self.possible = {}, {}, {}, {}, {}
+        def lone(a):
+            """The target of a function that is one branch."""
+            return next((t for _, t in self.branches(a)), None) if isinstance(a, int) and self.sizes.get(a) == 4 else None
+
+        known = {f.sword for f in self.rows if f.sword is not None and f.name.endswith("D2Ev")}
+        for g, vs in [*tables.items(), *tables.items()]:
             vs.sort(key=lambda v: -v.offset_to_top)
-            if vs[0].offset_to_top:
+            if vs[0].offset_to_top or g in self.structors:
                 continue
             mine = refs.get(g, set())
             sl = vs[0].slots
             k = next((k for k in range(len(sl) - 1) if sl[k] in mine and isinstance(sl[k + 1], int) and (
                 sl[k + 1] in mine or trap(sl[k + 1]) or sl[k] in {t for _, t in self.branches(sl[k + 1])})), None)
             if k is None and g in self.dtors:
+                k = 0
+            # one with nothing of its own: a branch to its base's
+            alone = k is None and len(sl) > 1 and lone(sl[0]) in known and lone(sl[1]) in (lone(sl[0]), sl[0])
+            if alone:
                 k = 0
             if k is None:
                 continue
@@ -499,22 +520,33 @@ class Env:
                 off, sl = -v.offset_to_top, v.slots
                 for j in range(len(sl) - 1):
                     x, y = sl[j:j + 2]
-                    if isinstance(x, int) and isinstance(y, int) and (x in mine or d2 in {t for _, t in self.branches(x)}) and (
-                            y in mine or trap(y) or {d0, d2} & {t for _, t in self.branches(y)}):
+                    if isinstance(x, int) and isinstance(y, int) and (x in mine or {d2, lone(d2)} & {t for _, t in self.branches(x)}) and (
+                            y in mine or trap(y) or {d0, d2, lone(d2)} & {t for _, t in self.branches(y)}):
                         pairs[off] = j
                         syms[f"_ZThn{off}_N{c}D1Ev"] = x
                         syms[f"_ZThn{off}_N{c}D0Ev"] = y
                         break
             self.pairs[g], self.structors[g] = pairs, (d2, d0)
+            known.add(d2)
             # a derived class with nothing of its own to destroy has the same D2
-            if name[d2].status == "O" or d2 not in mine or self.stored(d2)[:1] not in ([], [g]) or d2 in self.destroys:
+            if d2 not in mine and not alone or self.stored(d2)[:1] not in ([], [g]):
                 continue
-            if any(taken.get(s, a) != a or name[a].name not in ("", s) for s, a in syms.items()):
+            if any(taken.get(s, a) != a or name[a].name[:3] == "_ZN" and name[a].name != s for s, a in syms.items()):
                 continue
-            self.destroys[d2] = g
-            self.families[g] = pairs, syms
-            for s, a in syms.items():
-                self.structor_names[s] = a
+            self.possible[g] = d2, pairs, syms
+            if name[d2].status != "O" and d2 not in self.destroys and all(name[a].name in ("", s) for s, a in syms.items()):
+                self.family(g)
+
+    def family(self, g) -> bool:
+        """Write the class g's destructor as a family, whatever its D2's state."""
+        if g not in self.possible:
+            return False
+        d2, pairs, syms = self.possible[g]
+        self.destroys[d2] = g
+        self.families[g] = pairs, syms
+        for s, a in syms.items():
+            self.structor_names[s] = a
+        return True
 
     def adjusted(self, g):
         """(this-adjustment t, member offset) -> whether the class g's destructor thunk of t addresses the
@@ -587,6 +619,7 @@ class Env:
         return self.returns.get(addr)
 
     # ---- signatures of functions without a name
+    SIGNATURES = CACHE / "lift-signatures2.pickle"
     def sites(self):
         """What sigs.py reads from every call."""
         p = CACHE / "lift-calls.pickle"
@@ -638,7 +671,7 @@ class Env:
         """address (relative) -> parameter types, for every unnamed function: what its
         code reads and its callers write (tools/nx/argregs.py), then the
         floating-point registers it reads."""
-        p = CACHE / "lift-signatures2.pickle"
+        p = self.SIGNATURES
         unnamed = {f.sword for f in self.rows if f.sword is not None and not f.name}
         have = {}
         if p.exists():
@@ -823,12 +856,22 @@ class Env:
         if a in self.destroys and not plain:
             c = self.class_name(self.destroys[a])
             return Sig(f"~{c}", [], c, kind="dtor")
+        if a in self.classes.members and not plain:
+            return self.classes.sig(a)
         return Sig(f"Unk_{a:x}", self.placed(a))
 
     def placed(self, a) -> list[str]:
         """The inferred parameters, the float ones where the code has them."""
         f = self.by_addr[a]
         return list(placed(struct.unpack_from(f"<{min(f.sword_size // 4, 64)}I", self.img, a), list(self.inferred[a]), FP))
+
+    @staticmethod
+    def member_sig(cls, name, params) -> Sig:
+        return Sig(name, params, cls, types=[cls])
+
+    @staticmethod
+    def mangle(s: Sig) -> str:
+        return mangle(s)
 
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""
@@ -856,6 +899,20 @@ class Env:
 
     def signature(self, t: int):
         return self.callee(t).reads()
+
+    def table(self, a: int):
+        """The registers that most functions of the table of function pointers at a read, None
+        when there is no such table there."""
+        if a not in self.tables:
+            sigs = []
+            while isinstance(t := self.dyn.slots.get(a - BASE + 8 * len(sigs)), int) and t in self.by_addr:
+                try:
+                    sigs.append(tuple(self.signature(t + BASE)))
+                except LiftError:
+                    break
+            best = max(sigs, key=sigs.count, default=None)
+            self.tables[a] = best if len(sigs) > 2 and 2 * sigs.count(best) > len(sigs) else None
+        return self.tables[a]
 
     # ---- variable arguments
     VARIADIC = {"snprintf": 2, "sprintf": 1, "printf": 0, "sscanf": 1, "_ZN2nn4util8SNPrintfEPcmPKcz": 2,
@@ -957,9 +1014,15 @@ class Env:
     def float_at(self, a: int, w: int) -> float:
         return struct.unpack_from("<f" if w == 4 else "<d", self.img, a - BASE)[0]
 
+    def is_text(self, a: int) -> bool:
+        """Whether a is the address of a string literal."""
+        try:
+            return self.data(a)[0] == "str"
+        except LiftError:
+            return False
+
     def data(self, a: int):
         """("str", literal) or ("sym", name) for the address of data."""
-        import bisect
         r = a - BASE
         if r >= IMPORTS_AT and not r % 0x1000:
             return "sym", list(IMPORTED.values())[(r - IMPORTS_AT) // 0x1000]
@@ -967,8 +1030,7 @@ class Env:
             if r in self.by_addr:
                 return "func", a
             raise LiftError("code address")
-        i = bisect.bisect_right(self.vt_starts, r) - 1
-        if i >= 0 and r < self.vt_ranges[i][1]:
+        if r in self.points:        # elsewhere in what looks like a group is a table of functions next to it
             raise LiftError("vtable")
         names = self.data_names.get(r, [])
         for n in names:
