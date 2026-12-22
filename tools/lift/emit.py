@@ -38,6 +38,12 @@ struct Unk_Iterator {
     }
 };"""
 
+# what comes back in x0 and x1
+PAIR = """struct Unk_Pair {
+    u64 first;
+    u64 second;
+};"""
+
 KIND = """inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -75,7 +81,7 @@ class T:
 
 class S:
     """A placeholder struct: what's reached through one pointer."""
-    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold")
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags")
     all: list = []
 
     def __init__(self):
@@ -85,6 +91,7 @@ class S:
         self.sub = {}         # offset -> T of a pointer to it
         self.ref = False      # a reference: refs.py's class
         self.nests = {}       # offset -> size of a struct inside, copied whole
+        self.flags = {}       # (offset, size) -> the bit fields there: {lowest bit: width}
         self.name = None
         self.stride = None
         self.named = None     # a class a callee's name gives
@@ -161,6 +168,8 @@ class Emitter:
         for k, x in b.virt.items():
             a.virt.setdefault(k, x)
         a.nests = {**b.nests, **a.nests}
+        for k, x in b.flags.items():
+            self.bitfields(a, k, x)
         a.stride = a.stride or b.stride
         a.extent = max(a.extent or 0, b.extent or 0) or None
         a.big |= b.big
@@ -170,6 +179,17 @@ class Emitter:
         a.vt = a.vt or b.vt
         a.methods.update(b.methods)
         return a
+
+    @staticmethod
+    def bitfields(s, k, new):
+        """The struct s has the bit fields `new` ({lowest bit: width}) at k."""
+        x = s.flags.setdefault(k, {})
+        for lo, n in new.items():
+            if x.setdefault(lo, n) != n:
+                raise LiftError("bit fields overlap")
+        at = sorted(x.items())
+        if any(a + n > b for (a, n), (b, _) in zip(at, at[1:])):
+            raise LiftError("bit fields overlap")
 
     def struct(self, v):
         t = self.node(v)
@@ -237,6 +257,11 @@ class Emitter:
                 s = self.struct(base)
                 ft = s.fields.setdefault((off, size), T())
                 val = v if v.op == "load" else v.a[1]
+                if v.op == "store" and (f := self.shape.bitfields.get(v.n)) is not None:
+                    self.bitfields(s, (off, size), {f[0]: f[1]})
+                    s.big = True
+                    self.find(ft).notbool = True
+                    continue
                 if v.fp:
                     self.find(ft).fp = True
                     if v.op == "load":
@@ -338,8 +363,35 @@ class Emitter:
             for (n, off), ks in at.items():     # four words cleared through their own address
                 if n in live and off > 0 and {0, 0x10} <= ks and max(ks) < 0x20 and self.node(live[n]).ptr:
                     self.struct(live[n]).nests.setdefault(off, 0x20)
+        for v in vals:          # what an index is added to is the array
+            e = self.element(v) if self.opts.get("bases", True) else None
+            if e is not None and (self.node(v).ptr or e[2] > 8 and not e[2] % 4) and e[0].op in (
+                    "load", "arg", "phi", "callres", "select"):
+                self.node(e[0]).ptr = self.node(v).ptr = True
+        if self.opts.get("alias", True):
+            self.aliases()
         self.one_class()
         self.elements()
+
+    def aliases(self):
+        """A member read again after a store to the same member of something else: clang couldn't tell the
+        two objects apart, so they're of one type."""
+        for b in self.f.blocks:
+            read, over = {}, {}
+            for v in b.ops:
+                if v.op == "load" and len(v.a) == 1:
+                    k = (v.a[0].n, v.imm[0], v.imm[1])
+                    if k in read and len(over.get(k, ())) == 1:
+                        x, y = self.node(v.a[0]), self.node(over[k][0].a[0])
+                        if x.st is not None and y.st is not None and not (self.sfind(x.st).named and self.sfind(y.st).named):
+                            self.sunion(self.sfind(x.st), self.sfind(y.st))
+                    read[k], over[k] = v, []
+                elif v.op == "store" and len(v.a) == 2:
+                    for k in read:
+                        if k[1:] == (v.imm[0], v.imm[1]) and k[0] != v.a[0].n:
+                            over[k].append(v)
+                elif v.op != "load":
+                    read, over = {}, {}
 
     def one_class(self):
         """The objects of one named class share its declaration."""
@@ -445,21 +497,24 @@ class Emitter:
     def pointerish(self, v):
         return v.op in ("got", "addr", "local") or self.node(v).ptr
 
-    def bool_uses(self, v, seen=()):
+    def bool_uses(self, v, seen=(), root=None):
         """Every use of v reads bit 0 alone, if only through a variable or `|`."""
         if not v.uses:
             return False
+        root = root or v
+        tested = root.op != "callres" or self.opts.get("rbool")
         for u in v.uses:
             if u.n in seen or u.op == "bit" and u.imm[0] == 0:
                 continue
-            if u.op == "and" and u.a[1].op == "const" and u.a[1].imm == 1:
+            if (u.op == "and" or u.op == "cond" and u.imm[1] == "and" and tested) and \
+                    u.a[1].op == "const" and u.a[1].imm == 1:
                 continue
             if u.op == "xor" and u.a[1].op == "const" and u.a[1].imm != 1:
                 return False
             if u.op == "call" and not u.snap and self.bool_param(u, v):
                 continue
             if (u.op in ("trunc", "zext", "phi", "and", "or", "xor") or u.op == "select" and v is not u.a[0]) and \
-                    self.bool_uses(u, (*seen, v.n, u.n)):
+                    self.bool_uses(u, (*seen, v.n, u.n), root):
                 continue
             return False
         return True
@@ -576,6 +631,8 @@ class Emitter:
             elif not r.fp:
                 self.union(t, self.node(r))
             m = "bool" if self.bool_uses(r) else self.low_uses(r)
+            if m == "u8" and self.opts.get("rets", True) and not c.snap and self.env.returned(c.imm) == "bool":
+                m = "bool"
             nt = self.node(r)
             if m == "bool":
                 nt.isbool = True
@@ -751,11 +808,11 @@ class Emitter:
                 where.setdefault(self.sfind(t.st), []).append(v.imm)
         for s in S.all:
             if s.up is None:
-                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and self.opts.get("slots", True):
+                if not s.flags and not s.virt and not s.named and len(s.fields) == 1 and not s.sub and self.opts.get("slots", True):
                     n = next(iter(s.fields))[1]
                     if any((off + room - n) // n * n != off for off, room in where.get(s, [])):
                         continue        # a scalar would be further up in its slot
-                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub:
+                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags:
                     (off, size), t = next(iter(s.fields.items()))
                     ft = self.find(t)
                     if off == 0 and (s.stride is None or s.stride == size) and not self.recursive(s, ft):
@@ -997,10 +1054,30 @@ class Emitter:
         self.globals[g[1]] = (v, v.op == "addr")
         return g[1]
 
+    def after(self, x, y) -> bool:
+        """Whether x, as it's printed, has a load that comes after a call in y."""
+        def leaves(v, want, out):
+            if v.n in self.names or v.op == "const":
+                return out
+            if v.op == "callres":
+                if want == "call":
+                    out.append(v.a[0].n)
+                return out
+            if v.op == "load" and want == "load":
+                out.append(v.n)
+            if v.op not in ("phi", "arg", "local"):
+                for u in v.a:
+                    leaves(u, want, out)
+            return out
+        calls = leaves(y, "call", [])
+        return bool(calls) and any(n > min(calls) for n in leaves(x, "load", []))
+
     def inline(self, v):
         op, a, w = v.op, v.a, v.w
         if v.n in self.comm and op in ("add", "mul", "and", "or", "xor", "fadd", "fmul"):
             a = a[::-1]
+        if op in ("add", "mul", "and", "or", "xor") and self.opts.get("calls") == "swap" and self.after(a[0], a[1]):
+            a = a[::-1]             # `call() | load`: the operands are evaluated in this order
         ex, p = self.ex, self.p
         if op == "arg":
             raise LiftError("unnamed argument")
@@ -1028,8 +1105,13 @@ class Emitter:
         if v.n in self.starts:
             e = self.index(v)
             return f"&{e[0]}", 15, e[2] + "*"
-        if op == "add" and w == 8 and a[1].op != "const" and self.node(v).st is not None and self.opts.get("bytes", True):
+        gep = op == "add" and w == 8 and a[1].op != "const" and (v.n in self.geps) != bool(self.opts.get("geps") or (
+            a[0].op == "add" and a[0].a[1].op == "const" and self.node(a[0].a[0]).st is not None and self.opts.get("bases", True)))
+        if gep or op == "add" and w == 8 and a[1].op != "const" and (
+                self.node(v).st is not None or self.node(v).ptr and (self.pointerish(a[0]) or self.pointerish(a[1]))) and self.opts.get("bytes", True):
             x, y = a if self.pointerish(a[0]) or not self.pointerish(a[1]) else (a[1], a[0])
+            if gep:                     # the array comes first
+                x, y = a if x is not a[0] or not self.pointerish(a[0]) else a[::-1]
             b = self.ex(x, "void*")
             if b[2] != "u8*":
                 b = self.cast(b, "u8*") if b[2].endswith("*") else (f"reinterpret_cast<u8*>({b[0]})", 16, "u8*")
@@ -1102,7 +1184,7 @@ class Emitter:
                 want = "bool"
             swap = self.opts.get("arms", True) and all(
                 x.op not in ("const", "phi", "arg") and x.n not in self.names and x.blk is v.blk for x in a[1:]) and a[1].n > a[2].n
-            if swap:                    # the arm that was computed first comes first
+            if swap != (v.n in self.comm):      # the arm that was computed first comes first
                 a = [self.shape.negate(a[0]), a[2], a[1]]
             c = self.cond(a[0])
             x, y = ex(a[1], want), ex(a[2], want)
@@ -1447,6 +1529,10 @@ class Emitter:
                 if e[2] == "bool":
                     return e if cc == "ne" else (f"!{p(e, 15)}", 15, "bool")
                 return f"{p(e, 9)} {'!=' if cc == 'ne' else '=='} 0", 8, "bool"
+            if y.op == "const" and y.imm == 1 and self.is_bool(x):
+                e = ex(x, "bool")
+                if e[2] == "bool":
+                    return e if cc == "ne" else (f"!{p(e, 15)}", 15, "bool")
             if x is y:
                 return f"{p(self.num(x, x.w), 9)} {'!=' if cc == 'ne' else '=='} 0", 8, "bool"
             u, w2 = self.num(x, x.w), self.num(y, y.w)
@@ -1471,6 +1557,9 @@ class Emitter:
         if cc in ("eq", "ne") or cc not in SIGNED:
             ex1, ey = ex(x), ex(y)
             if ex1[2].endswith("*") and ey[2].endswith("*"):
+                if x.op == "add" and x.a[1].op == "const" and x.n not in self.names and y.op != "add" and self.opts.get("voids", True):
+                    # clang puts what isn't cast first
+                    return f"static_cast<void*>({ex1[0]}) {CMP[cc]} {p(ey, pr + 1)}", pr, "bool"
                 if ex1[2] != ey[2]:
                     ey = self.cast(ey, "void*") if False else ey
                     ex1 = self.cast(ex1, "void*") if ex1[2] != "void*" and ey[2] == "void*" else ex1
@@ -1560,6 +1649,9 @@ class Emitter:
                 return f"{obj}{cal.cls}({self.arg_texts(c, args, cal)})", 16, cal.cls + "*"
         texts = self.arg_texts(c, args, cal)
         self.callees[c.imm] = (cal, rt)
+        if cal.name == "operator=" and obj and self.opts.get("assign", True) and not cal.targs and len(args) == 1:
+            # written as an operator, the right side is evaluated first
+            return f"*{obj[:-2]} = {texts}", 2, rt
         if cal.static and cal.cls:
             return f"{cal.cls}::{cal.name}{cal.targs}({texts})", 16, rt
         if cal.ret and cal.ret.endswith("&"):
@@ -1861,6 +1953,9 @@ class Emitter:
                     out.append(("text", f"return {self.result};", here))
                 elif s[1] is None:
                     out.append(("text", "return;", here))
+                elif s[1].op == "pair":
+                    x, y = (self.cast(e, "u64")[0] if e[2] != "u64" else e[0] for e in (self.num(z, 8) for z in s[1].a))
+                    out.append(("text", f"return {{{x}, {y}}};", here))
                 elif s[1].op in ("temp", "made", "either"):
                     out.append(("text", f"return {self.inline(s[1])[0]};", here))
                 else:
@@ -2049,6 +2144,12 @@ class Emitter:
             lhs = self.field(v.a[0], off, size)
         t = lhs[2]
         val = v.a[1]
+        f = self.shape.bitfields.get(v.n)
+        if f is not None:
+            if not lhs[0].endswith(f"field_{off:x}"):
+                raise LiftError("bit field of no struct")
+            e = self.ex(val, "bool" if f[1] == 1 and self.is_bool(val) else None)
+            return f"{lhs[0]}_{f[0]} = {self.cast(e, 'u64')[0] if e[2].endswith('*') else e[0]}"
         if val.op == "const" and size < val.w:
             val = Val("const", (), size, val.imm & ((1 << 8 * size) - 1))
             return f"{lhs[0]} = {self.const(val.imm, size, t if t == 'bool' or t.endswith('*') else None)[0]}"
@@ -2094,7 +2195,7 @@ class Emitter:
         self.helpers = set()        # refs.py's functions
         self.classy = False
         self.getters = set()
-        self.kinds = False
+        self.kinds = self.pairs = False
         self.starts = {}
         self.result = None
         self.placement = False
@@ -2104,6 +2205,7 @@ class Emitter:
         self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
         self.once = set()
         self.comm = set()           # values whose operands come the other way round (search.py)
+        self.geps = set()           # sums whose first operand is a pointer after all (or the second one instead)
         self.marks = {}             # block -> its label
         self.built = set()
         self.byvalue = set()        # classes passed by value: complete, and not copied as bits
@@ -2131,6 +2233,8 @@ class Emitter:
         for k, i, *_ in self.opts.get("mut", ()):
             if k == "comm":
                 self.comm ^= {at[i]}
+            elif k == "gep":
+                self.geps ^= {at[i]}
             elif k == "sign":
                 t = self.node(by[at[i]])
                 t.signed = not t.signed
@@ -2388,6 +2492,9 @@ class Emitter:
 
     def return_type(self):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
+        if any(v.op == "pair" for v in vals):
+            self.pairs = True
+            return "Unk_Pair"
         if self.opts.get("rtype"):
             return self.opts["rtype"]
         if any(v.fp for v in vals):
@@ -2650,6 +2757,8 @@ class Emitter:
             d.includes.add("<functional>")
         if self.cleared:
             d.includes.add("<string.h>")
+        if self.pairs:
+            d.raw["Unk_Pair"] = PAIR
         if self.iterators:
             d.raw["Unk_Iterator"] = ITERATOR
         if self.blocks:
@@ -2780,6 +2889,8 @@ class Emitter:
         for (off, size) in sorted(s.fields):
             if self.fits(s, off, size):
                 x.items[off] = (size, f"{self.ftype(s, off, size)} field_{off:x}")
+                if (off, size) in s.flags:
+                    x.items[off] = (size, flags_text(x.items[off][1], off, size, s.flags[off, size]))
         for o in sorted(s.sub):
             if o not in x.items and self.subfits(s, o) and o > 0:
                 x.items[o] = (0, f"u8 field_{o:x}")
@@ -2787,6 +2898,19 @@ class Emitter:
         x.size = s.stride or s.extent or 0
         x.big = s.big
         return x
+
+
+def flags_text(text, off, size, flags) -> str:
+    """A member that is read whole and as bit fields."""
+    out, pos = [], 0
+    for lo, n in sorted(flags.items()):
+        if lo > pos:
+            out.append(f": {lo - pos}")
+        out.append(f"field_{off:x}_{lo} : {n}")
+        pos = lo + n
+    if pos < 8 * size:
+        out.append(f": {8 * size - pos}")
+    return f"union {{ {text}; struct {{ {UT[size]} {', '.join(out)}; }}; }}"
 
 
 class StructDecl:

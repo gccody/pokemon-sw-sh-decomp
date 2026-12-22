@@ -166,7 +166,8 @@ def moves(f, real, least):
 def whole(b, run, d, real, least):
     """Turns the moves `run` into one struct's copy, if clang could have made them from it."""
     lo, hi = run[0][1].imm[0], run[-1][1].imm[0] + run[-1][1].imm[1]
-    if hi - lo < least or len(run) < 2:
+    apart = least and hi - lo == 16 and len(run) == 2 and (lo % 8 or (lo - d) % 8)    # two words of a u32's alignment
+    if hi - lo < least and not apart or len(run) < 2:
         return False
     groups, g = 1, []
     for p in run:

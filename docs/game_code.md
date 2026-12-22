@@ -4132,6 +4132,26 @@ After it, from reading near misses one by one:
   compared equal. Where the original still uses the newer one, a member, the
   source reads the member again.
 
+The seventh batch added:
+
+- **Bit fields** (`tools/lift/flags.py`). `x->flags = x->flags & ~0x30 | v << 4`
+  is an assignment to a bit field: spelled out, clang computes `v << 4` in
+  another order and merges the masks. Such a member is a union of the integer
+  and its fields (`field_6f_4 : 2`), whose runs fill the integer, since clang
+  7 accesses the bytes of the run.
+- **Bit tests.** `x <= 17 && (1 << x & 0x28001)` is a switch with few targets.
+- **Loops over arrays.** An offset `i * 0x18 + 8` that an induction variable
+  counts, a 64-bit counter that is only compared as 32 bits, a pointer that is
+  `&array[i]` again (`index`).
+- **Order of a sum's operands.** `u8*` arithmetic, spelled in the order of the
+  `add` (`geps`, and one by one with `--climb`): clang keeps the base first in
+  a pointer's sum and may swap an integer's.
+- **Calls and loads.** `f() + x->y` reads `x->y` after the call. Where the
+  original reads it first, or calls first and has the load on the left, one of
+  them has a local (`calls`).
+- **Results in two registers**, from `x0:x1` of a call to the return, are a
+  struct of two words.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.
 

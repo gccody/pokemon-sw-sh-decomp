@@ -32,7 +32,7 @@ class Ivs:
 
     def ivs(self):
         for _ in range(20):
-            if not any(self.one_pointer(h) or self.from_start(h) or self.from_end(h) or self.count_to_end(h) for h in self.headers):
+            if not any(self.one_pointer(h) or self.scaled(h) or self.byte_end(h) or self.narrow(h) or self.walked(h) or self.from_start(h) or self.from_end(h) or self.count_to_end(h) for h in self.headers):
                 return
             self.clean()
             self.order()
@@ -159,6 +159,156 @@ class Ivs:
                 self.shifted(y, x, d, h)
                 h.phis = [p for p in h.phis if p is not y]
                 return True
+        return False
+
+    def scaled(self, h) -> bool:
+        """A byte offset that steps next to an index, `v += 0x28; ++i`: the index times the element's size."""
+        way = self.cycle(h)
+        if way is None or not self.o["scaled"]:
+            return False
+        st = self.steps(h, way)
+        for y, (iy, ny, sy) in st.items():
+            if not sy or sy < 2 or iy.op != "const" or ny.blk is None or any(u is not y for u in ny.uses):
+                continue
+            for x, (ix, _, sx) in st.items():
+                if x is y or sx != 1 or ix.op != "const":
+                    continue
+                d = iy.imm - ix.imm * sy & M        # a member of the element
+                if d >= sy:
+                    continue
+                self.times(y, x, sy, ny, h, d)
+                return True
+        return False
+
+    def times(self, y, x, k, ny, h, d=0):
+        """x * k + d for every use of y."""
+        def new(op, a, blk, n):
+            v = Val(op, a, 8, blk=blk)
+            v.n = n
+            return v
+
+        def mul(blk, n):
+            return new("mul", [x, Val("const", (), 8, k)], blk, n)
+        for u in list(y.uses):        # `p[i]` in each place, no local for the product
+            if u.op == "phi" or u is ny or u.blk is None:
+                continue
+            if d and u.op == "add" and u.w == 8 and u.a[1].op != "const" and u.a[0] is not u.a[1]:
+                p = new("add", [u.a[1] if u.a[0] is y else u.a[0], mul(u.blk, u.n - 0.02)], u.blk, u.n - 0.01)
+                for q in self.all:
+                    if q.op in ("load", "store") and q.a[0] is u and u not in q.a[1:]:
+                        q.a[0], q.imm = p, (q.imm[0] + d, *q.imm[1:])
+                u.a = [p, Val("const", (), 8, d)]
+            elif d and u.op in ("load", "store") and len(u.a) == (2 if u.op == "load" else 3) and u.a[-1] is y and y not in u.a[:-1]:
+                u.a, u.imm = [new("add", [u.a[0], mul(u.blk, u.n - 0.02)], u.blk, u.n - 0.01), *u.a[1:-1]], (d, *u.imm[1:])
+            else:
+                m = mul(u.blk, u.n - 0.02)
+                m = plus(m, d, u.blk, u.n - 0.01) if d else m
+                u.a = [m if z is y else z for z in u.a]
+        y.op, y.a, y.imm = ("mul", [x, Val("const", (), 8, k)], None) if not d else (
+            "add", [mul(h, max(p.n for p in h.phis) + 0.05), Val("const", (), 8, d)], None)
+        y.n = max(p.n for p in h.phis) + 0.1
+        h.phis = [p for p in h.phis if p is not y]
+
+    def narrow(self, h) -> bool:
+        """A 64-bit index whose low half is compared: a 32-bit one that clang widened for the array."""
+        way = self.cycle(h)
+        if way is None or not self.o["narrow"]:
+            return False
+        for x, (ix, nx, sx) in self.steps(h, way).items():
+            if not sx or abs(sx) > 8 or ix.op != "const" or ix.imm >> 32 or nx.blk is None \
+                    or not any(u.op == "trunc" for u in (*x.uses, *nx.uses)):
+                continue
+            i, j = h.pred.index(way[0]), h.pred.index(way[1])
+            y = Val("phi", [None, None], 4, x.imm, blk=h)
+            y.n = x.n
+            x.n = Val.counter = Val.counter + 1
+            step = Val("add", [y, Val("const", (), 4, sx & 0xFFFFFFFF)], 4, blk=nx.blk)
+            step.n = nx.n
+            nx.n = Val.counter = Val.counter + 1
+            y.a[i], y.a[j] = Val("const", (), 4, ix.imm), step
+            for v, z in ((x, y), (nx, step)):
+                for u in list(v.uses):
+                    if u is nx or u is x:
+                        continue
+                    if u.op == "trunc":
+                        u.op, u.a = "copy", [z]
+                        continue
+                    if u.op == "phi" or u.blk is None:
+                        w = Val("zext", [z], 8, blk=z.blk)
+                        w.n = z.n + 0.01
+                    else:
+                        w = Val("zext", [z], 8, blk=u.blk)
+                        w.n = u.n - 0.03
+                    u.a = [w if q is v else q for q in u.a]
+                for b in self.f.blocks:
+                    if b.term[0] == "ret" and b.term[1] is v:
+                        w = Val("zext", [z], 8, blk=b)
+                        w.n = z.n + 0.02
+                        b.term = ("ret", w)
+            h.phis = [y if p is x else p for p in h.phis]
+            return True
+        return False
+
+    def walked(self, h) -> bool:
+        """`&array[i]` for a pointer that steps next to the index i."""
+        way = self.cycle(h)
+        if way is None or not self.o["index"]:
+            return False
+        st = self.steps(h, way)
+        for y, (iy, ny, sy) in st.items():
+            if not sy or sy < 2 or iy.op == "const" or ny.blk is None or any(u is not y for u in ny.uses):
+                continue
+            for x, (ix, _, sx) in st.items():
+                if x is y or sx != 1 or ix.op != "const" or ix.imm:
+                    continue
+                m = Val("mul", [x, Val("const", (), 8, sy)], 8, blk=h)
+                m.n = max(p.n for p in h.phis) + 0.05
+                y.op, y.a, y.imm = "add", [iy, m], None
+                y.n = m.n + 0.05
+                h.phis = [p for p in h.phis if p is not y]
+                return True
+        return False
+
+    def multiple(self, v, k):
+        """x where v = x * k, else None."""
+        def parts(v):
+            if v.w == 8 and v.op in ("mul", "shl") and v.a[1].op == "const":
+                x, m = parts(v.a[0])
+                return x, m * v.a[1].imm if v.op == "mul" else m << v.a[1].imm
+            if v.w == 8 and v.op in ("add", "sub") and v.a[1].op != "const":
+                (x, m), (y, n) = parts(v.a[0]), parts(v.a[1])
+                if self.same(x, y) and (m, n) != (1, 1):
+                    return x, m + n if v.op == "add" else m - n
+            return v, 1
+        x, m = parts(v)
+        return x if m == k else None
+
+    def byte_end(self, h) -> bool:
+        """`for (v = 0; v != n * 0x28; v += 0x28)`, where the count went into the offset: `for (i = 0; i != n; ++i)`."""
+        way = self.cycle(h)
+        if way is None or not self.o["scaled"] or way[1].term[0] != "cond":
+            return False
+        c = way[1].term[1]
+        if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in ("eq", "ne"):
+            return False
+        for y, (iy, ny, sy) in self.steps(h, way).items():
+            if not sy or sy < 2 or iy.op != "const" or iy.imm or ny.blk is None or ny not in c.a \
+                    or any(u not in (y, c) for u in ny.uses):
+                continue
+            end = c.a[1] if c.a[0] is ny else c.a[0]
+            n = self.multiple(end, sy)
+            if n is None:
+                continue
+            i, j = h.pred.index(way[0]), h.pred.index(way[1])
+            x = Val("phi", [None, None], 8, y.imm, blk=h)
+            x.n = y.n
+            y.n = Val.counter = Val.counter + 1
+            step = plus(x, 1, ny.blk, ny.n)
+            x.a[i], x.a[j] = Val("const", (), 8, 0), step
+            h.phis.append(x)
+            way[1].term = ("cond", self.fresh(c, [step, n] if c.a[0] is ny else [n, step]))
+            self.times(y, x, sy, ny, h)
+            return True
         return False
 
     def shifted(self, y, x, d, h):

@@ -948,6 +948,8 @@ class Builder:
                     idx = self.modify(idx, parts[2], 8)
                 elif idx.w == 4:
                     raise LiftError("w index")
+                if idx.op == "const" and base.op not in ("addr", "got"):     # an offset too large for the instruction
+                    off, idx = self.signed(idx.imm, 8), None
         breg = parts[0]
         if wb or post is not None:
             d = off if wb else _imm(post)
