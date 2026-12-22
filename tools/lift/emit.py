@@ -40,7 +40,7 @@ from . import absent, argblocks, blank, current, labels, movednames, rings, safe
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
-from .temps import BUILD, KNOWN, PASS, PIA_RESULT, REGISTERED, known, unbuilt
+from .temps import BUILD, KNOWN, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, unbuilt
 from .titles import TITLED, Titles
 from .untailed import Results
 
@@ -109,7 +109,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
 BLOCK2 = "template <u32 N> struct Unk_Block2 { u16 words[N / 2]; };"
 BLOCK1 = "template <u32 N> struct Unk_Block1 { u8 bytes[N]; };"
-HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
+HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_PassAll": PASS_ALL, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Block2": BLOCK2, "Unk_Block1": BLOCK1, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
 
@@ -2395,6 +2395,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return f"&{obj}{cal.name}{cal.targs}({texts})", 15, cal.ret[:-1] + "*"
         if cal.cls and re.fullmatch(r"vf\d+", cal.name):       # called directly, though it may be virtual
             obj += cal.cls + "::"
+        if c.n in self.shape.byval:
+            self.helpers.add("Unk_PassAll")
+            return f"Unk_PassAll({cal.name}, {texts})", 16, rt
         if c.n in self.shape.handing and not cal.cls and not cal.targs:
             self.helpers.add("Unk_Pass")
             return f"Unk_Pass({cal.name}, {texts})", 16, rt
@@ -3315,6 +3318,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.aliases = {}           # a parameter's local -> (type, value)
         self.after_noreturn = False
         tree = self.shape.run(self.opts.get("mut", ()))
+        if self.shape.for_byval:
+            self.more.append({"byval": True})
+        if self.shape.for_calls:
+            self.more += [{"rvalues": "own"}, {"rvalues": "all"}]
         sig = self.env.own(self.f.addr, self.opts.get("plain"))          # name, class, parameter types
         self.base_call = None
         self.layers = None          # a destructor's classes: [(group, its statements)] and its base's destructor
