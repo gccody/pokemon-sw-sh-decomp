@@ -527,21 +527,15 @@ def _shows(addr):
     """The argument register the function at addr reads that its inferred signature lacks."""
     try:
         lift(addr)
-        ptrs = LAST[0].pointer_args()
-        if ptrs and not ENV.by_addr[addr - BASE].name:      # a named one's code is the same either way
-            return addr, (ptrs, "deref", 8)
-        wide = LAST[0].wide_args()
-        if wide:
-            return addr, (wide, "wide", 8)
-        bits = LAST[0].bool_args()
-        if bits:
-            return addr, (bits, "bool", 1)
-        low = LAST[0].narrow_args()
-        if low:
-            return addr, (low, "narrow", 4)
-        small = LAST[0].small_args()
-        if small:
-            return addr, (small, "small", 1)
+        e = LAST[0]
+        for found, kind in ((e.pointer_args, "void*"), (e.wide_args, "u64"), (e.bool_args, "bool"), (e.narrow_args, "u32"), (e.small_args, "")):
+            if kind == "void*" and ENV.by_addr[addr - BASE].name:       # a named one's code is the same either way
+                continue
+            r = found()
+            if r:
+                regs = e.sig.regs()     # by register: order.py moves the floats
+                types = {int(regs[i][1:]): kind or r[i] for i in r if regs[i][0] == "x"}
+                return addr, (types, "types", 0) if types else None
     except LiftError as e:
         return addr, getattr(e, "arg", None)
     except TimeoutError:
@@ -555,13 +549,10 @@ def _widen(sig: list[str], need) -> list[str]:
     """The parameter types `sig` with what the code needs (`_needs`)."""
     r, kind, w = need
     sig = list(sig)
-    if kind == "small":
-        for i in r:
-            sig[i] = r[i]
-        return sig
-    if kind in ("deref", "narrow", "wide", "bool"):
-        for i in r:
-            sig[i] = {"deref": "void*", "narrow": "u32", "wide": "u64"}.get(kind, kind)
+    if kind == "types":
+        ints = [i for i, t in enumerate(sig) if t not in FP]
+        for i, t in r.items():
+            sig[ints[i]] = t
         return sig
     n = int(r[1:])
     if r[0] == "x":
@@ -607,7 +598,7 @@ def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8, on
                     if isinstance(need[0], str) and s.cls and not s.static:
                         need = (f"x{int(need[0][1:]) - 1}", *need[1:]) if need[0][0] == "x" else need
                     elif s.cls and not s.static:
-                        need = ({i - 1: t for i, t in need[0].items()} if need[1] == "small" else [i - 1 for i in need[0]], *need[1:])
+                        need = ({i - 1: t for i, t in need[0].items() if i}, *need[1:])
                     if not ENV.retype(a - BASE, _widen(s.params, need)):
                         stuck.add(a)
                         continue

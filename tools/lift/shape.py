@@ -3186,7 +3186,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                 return x
             if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a) or not x.a or x.op == "phi":
                 return None
-            if x.op in ("call", "callres"):
+            if x.op in ("call", "callres", "casok"):
                 return None
             a = [match(p, q, depth + 1) for p, q in zip(x.a, y.a)]
             if None in a and x.op == "cond" and x.imm[0] in ("eq", "ne") and x.imm[1] == "sub" and self.o["bottoms"]:
