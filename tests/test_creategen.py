@@ -120,7 +120,7 @@ def test_primary_vtable():
 def test_render():
     text = C.render([(0x79A420, "Unk_23a99d8"), (0x790140, "Unk_23f5fa8")])
     assert text.startswith("// Scope: common\n")
-    assert "// NON_MATCHING:" in text
+    assert "NON_MATCHING" not in text
     assert text.index("class Unk_23a99d8 : public Unk_23f4660 {};") < text.index(
         "class Unk_23f5fa8 : public Unk_23f4660 {};")
     first = text.index("// 0x7100790140\ntemplate Unk_239a418_Ref<Unk_23f5fa8> Unk_790260_Owner::Unk_790140<Unk_23f5fa8>(")

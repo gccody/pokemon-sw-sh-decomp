@@ -34,15 +34,15 @@ creator doesn't inline it), or failing both the primary vtable the
 construction stores last (`primary_vtable`). A creator none of these name
 leaves its wrapper unwritten (census says why).
 
-None of the wrappers match yet: the template's NON_MATCHING note says how
-they differ (docs/game_code.md, "The creators' wrappers").
+One spelling of the template matches every instance (docs/game_code.md, "The
+creators' wrappers").
 
 The classes are only declared in the wrappers' file, as far as a reference
 to one needs: a class on Unk_23f4660. Their members are familygen's (in the
 creators' file) or unknown.
 
 A row is kept (written again) when its name is the one written for it and
-check.py matched it, or it's m/M (the template's NON_MATCHING note);
+check.py matched it, or it's m/M;
 `--only` adds addresses, `--all` writes every candidate. A trial: `write
 --all`, name (`tools/funcs.py name --from-file`), check.py, then mark
 check.py's BAD wrappers M (`tools/funcs.py status <addr> M`), or `write
@@ -140,21 +140,17 @@ TEMPLATE = """\
 struct Unk_e809c0;
 void Unk_e809c0_call(const Unk_e809c0* self, void* value);
 
-// NON_MATCHING: two of LLVM's block duplications differ from the original's.
-// It threads the parent's copy past the copy's null test (as it does here for
-// a copy made from the pointer, Unk_Ref(parent.m_ptr): Unk_239a418_Ref's copy
-// tests the other reference's pointer through an i64 load, which LVI can't see
-// through). And it computes the target's +0x48 interface again for the drop,
-// where here GVN merges it with the add's, the drop's null test being folded
-// before GVN runs (a copy of field_70 as a reference keeps the two apart, but
-// then the test isn't folded at all).
+// The creator's parent is a new reference to the same object, not a copy of
+// `parent`. The object is handed over through Get(): the raw member would let
+// LLVM duplicate the call's block one JumpThreading run too early (see
+// docs/game_code.md, "The creators' wrappers").
 template <class T>
 Unk_239a418_Ref<T> Unk_790260_Owner::Unk_790140(Unk_Ref parent, Unk_23f4660* target, const char* name) {
     if (!parent.m_ptr)
         parent = field_58;
-    Unk_239a418_Ref<T> result = Create<T>(parent, name);
-    Unk_239a418_Ref<Unk_23f4660> to(target ? target : field_70);
-    Unk_e809c0_call(reinterpret_cast<const Unk_e809c0*>(to.m_ptr), result.m_ptr);
+    Unk_239a418_Ref<T> result = Create<T>(Unk_Ref(parent.m_ptr), name);
+    Unk_239a418_Ref2<Unk_23f4660> to = target ? Unk_239a418_Ref2<Unk_23f4660>(target) : field_70;
+    Unk_e809c0_call(reinterpret_cast<const Unk_e809c0*>(to.Get()), result.Get());
     return result;
 }
 
