@@ -367,7 +367,7 @@ void Unk_e836a0(void*, void*);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 extern Unk_2426bc8_Data_0* Unk_2426bc8;
 extern Unk_2426bd0_Data_0* Unk_2426bd0;
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
 bool Unk_eb8e80(u64);

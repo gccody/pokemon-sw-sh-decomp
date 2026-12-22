@@ -120,7 +120,7 @@ void Unk_a99750(void*, u32, u32, u32, bool, bool);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_a93c70(void*, u32, bool);
 void Unk_13547b0(void*, u32);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 void Unk_e83850_call(const Unk_e83850*, void*);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_aafb90_set(Unk_aafb90*, u32, u8, u8, u16);

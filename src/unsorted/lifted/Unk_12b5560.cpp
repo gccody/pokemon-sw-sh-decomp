@@ -261,7 +261,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 Unk_12b5560_S0 Unk_7a4ba0(void*, void*, u64, void*);
 void* Unk_e84250(void*, void*);
 void Unk_14f1870(void*, void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_14edac0(void*);
 extern u32 Unk_2771620;
 void Unk_14eea30(void*);

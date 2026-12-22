@@ -171,7 +171,7 @@ PKMN_OFFSET_ASSERT(Unk_145ec40_Self_4c0_58, field_48, 0x48);
 Unk_145d050_Self_18* Unk_145d3d0(void*, void*, void*, void*);
 extern u8 Unk_1f35770 __attribute__((visibility("hidden")));
 void Unk_f0cc60(Unk_239a418*, Unk_f0cc60_Query*, bool);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 inline Unk_239a418::~Unk_239a418() {
     Unk_145d5c0_Self_58* p0 = static_cast<Unk_243ce10*>(this)->field_58;
     if (p0 == nullptr) {

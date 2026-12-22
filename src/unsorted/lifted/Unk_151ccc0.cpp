@@ -393,7 +393,7 @@ void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 u32 Unk_1379a60(u64);
 u64 Unk_14e6510(void*, void*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void* Unk_e83e60(Unk_23f4760*, const u64&);
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_152c750(void*, u32, u64, u64);

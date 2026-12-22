@@ -342,7 +342,7 @@ struct Unk_27f18f8_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27f18f8_Data_0, field_48, 0x48);
 extern Unk_5cfad0_Literal Unk_2444838 __attribute__((visibility("hidden")));
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 void Unk_14e7ba0(void*);
 bool Unk_14e7cb0(void*);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);

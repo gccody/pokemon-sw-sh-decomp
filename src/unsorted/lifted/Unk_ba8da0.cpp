@@ -80,7 +80,7 @@ struct Unk_bb71d0_Self {
 PKMN_OFFSET_ASSERT(Unk_bb71d0_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_bb71d0_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_bb71d0_Self, field_88, 0x88);
-u64 Unk_14e6550(u64, void*, u32, u32);
+u64 Unk_14e6550(u64, void*, bool, bool);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
 u64 Unk_1061810(u64);
 void Unk_104bf60(u64);

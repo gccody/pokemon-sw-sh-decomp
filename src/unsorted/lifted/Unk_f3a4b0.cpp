@@ -41,7 +41,7 @@ struct Unk_f3a4b0_Self_90 {
     void* field_600;
     void* field_608;
     void* field_610;
-    u8 field_618;
+    bool field_618;
 };
 PKMN_OFFSET_ASSERT(Unk_f3a4b0_Self_90, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_f3a4b0_Self_90, field_5e8, 0x5e8);
@@ -85,7 +85,7 @@ struct Unk_f3ab20_Self_90 {
     void* field_600;
     void* field_608;
     void* field_610;
-    u8 field_618;
+    bool field_618;
 };
 PKMN_OFFSET_ASSERT(Unk_f3ab20_Self_90, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_f3ab20_Self_90, field_5e8, 0x5e8);
@@ -97,7 +97,7 @@ PKMN_OFFSET_ASSERT(Unk_f3ab20_Self_90, field_610, 0x610);
 PKMN_OFFSET_ASSERT(Unk_f3ab20_Self_90, field_618, 0x618);
 bool Unk_eb6530(void*);
 void Unk_e80580(u64, u32, u32);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_f38ca0_set(const Unk_f38ca0*, bool);
 bool Unk_eb8e80(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);

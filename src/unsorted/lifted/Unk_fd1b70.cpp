@@ -38,7 +38,7 @@ struct Unk_fd1b70_Self_740 {
 PKMN_OFFSET_ASSERT(Unk_fd1b70_Self_740, field_60, 0x60);
 void Unk_14e62c0(u64, const u64&, Unk_14e62c0_Cell*, Unk_14e62c0_Cell*);
 void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, bool);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x7100fd1b70
 void Unk_fd1b70(void* a0, bool a1) {

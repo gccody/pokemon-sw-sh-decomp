@@ -2138,7 +2138,7 @@ void Unk_14f0f20(void*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_24454b8 __attribute__((visibility("hidden")));
 u32 Unk_14f5ef0(const Unk_14f5fb0*, const Unk_14f5fb0_Pair*);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 void Unk_14f4890(void*, void*, void*);
 void Unk_14f6980(void*, void*);
 void Unk_14f87d0(void*);

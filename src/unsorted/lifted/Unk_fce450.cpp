@@ -115,7 +115,7 @@ PKMN_OFFSET_ASSERT(Unk_fce450_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_fce450_Self, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_fce450_Self, field_708, 0x708);
 u64 Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 void Unk_fce6b0(void*, u8);
 void Unk_14ab0c0(u64, u64);
 void Unk_14ab440(u64, u64, f32);

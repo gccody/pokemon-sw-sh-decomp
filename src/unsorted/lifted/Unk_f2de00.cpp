@@ -51,7 +51,7 @@ struct Unk_f2de00_Self {
     u8 _2b8[0x348];
     void* field_600;
     u8 _608[0x18];
-    u8 field_620;
+    bool field_620;
 };
 PKMN_OFFSET_ASSERT(Unk_f2de00_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_f2de00_Self, field_2b0, 0x2b0);
@@ -215,7 +215,7 @@ void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_e83870(Unk_23f4760*, const char*, f32);
 void Unk_e83c60(u64, void*);
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 bool Unk_eb8e80(u64);
 void Unk_e80580(u64, u32, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);

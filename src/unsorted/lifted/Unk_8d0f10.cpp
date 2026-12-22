@@ -221,7 +221,7 @@ u32 Unk_8e0ae0(Unk_8e0670_Owner*);
 void* Unk_14db570(u64);
 u32 Unk_14db6e0(void*);
 void* Unk_8d4910(void*, u16);
-u64 Unk_14e1a30(u64, u32);
+u64 Unk_14e1a30(u64, bool);
 u64 Unk_1500c40(u64);
 Unk_8d7ac0_Local50 Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);

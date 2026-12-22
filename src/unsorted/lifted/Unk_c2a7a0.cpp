@@ -637,7 +637,7 @@ struct Unk_c36520_Local28_0 {
 PKMN_OFFSET_ASSERT(Unk_c36520_Local28_0, field_48, 0x48);
 void Unk_c2a800(void*);
 bool Unk_c2b2a0(void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void* Unk_c20e20(const u8&, const u32&);
 void* Unk_e83f20(void*, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);

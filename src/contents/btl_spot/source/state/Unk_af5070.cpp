@@ -38,7 +38,7 @@ void Unk_ace570(void* self, u32 slot, std::function<void(Unk_239a418_Ref<Unk_239
 void Unk_ace620(void* self);
 
 // Shows (1) or hides (0) a pane.
-void Unk_14e1a00(void* pane, u32 value);
+void Unk_14e1a00(void* pane, bool value);
 
 // What Unk_f0cc60 looks for: a pane by its name's hash, stored to field_0
 // when found.

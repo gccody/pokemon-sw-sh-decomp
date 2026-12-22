@@ -39,7 +39,7 @@ void Unk_eb8a30(void*, u32);
 bool Unk_eb8e80(u64);
 void Unk_e80580(u64, u32, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_14e1b40(void*);
 void Unk_f38ca0_set(const Unk_f38ca0*, bool);
 void Unk_eb6230(void*, u32);

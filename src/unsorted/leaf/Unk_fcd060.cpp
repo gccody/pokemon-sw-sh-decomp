@@ -172,7 +172,7 @@ struct Unk_fd2880 {
 };
 PKMN_OFFSET_ASSERT(Unk_fd2880, field_730, 0x730);
 
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 
 // 0x7100fd2880
 void Unk_fd2880_call(const Unk_fd2880* self) {

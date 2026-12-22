@@ -34,7 +34,7 @@ struct Unk_f3a5a0_Self_90 {
     void* field_600;
     void* field_608;
     void* field_610;
-    u8 field_618;
+    bool field_618;
 };
 PKMN_OFFSET_ASSERT(Unk_f3a5a0_Self_90, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_f3a5a0_Self_90, field_2b0, 0x2b0);
@@ -139,7 +139,7 @@ struct Unk_f3a5a0_S3 {
 struct Unk_23fbb10 {
     static Unk_239a418_Type* Unk_GetType();
 };
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_14e1b40(void*);
 void Unk_f3abe0(void*, u64);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);

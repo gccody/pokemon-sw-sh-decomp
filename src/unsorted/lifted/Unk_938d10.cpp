@@ -1809,7 +1809,7 @@ void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_93cc10_set(const Unk_93cc10*, bool);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_eb6230(void*, u32);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_eb7070_call(const Unk_eb7070*);
 void Unk_eb6b70_call(void*, void*);
 void Unk_e80580(u64, u32, u32);

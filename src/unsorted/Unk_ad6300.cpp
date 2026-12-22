@@ -23,7 +23,7 @@ PKMN_SIZE_ASSERT(Unk_14e6d50_Pair, 0x8);
 Unk_14e6d50_Pair Unk_14e6d50_split(const Unk_14e6d50* self);
 
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
-void Unk_14e6550(u64 pane, void* cell, u32 arg2, u32 arg3);
+void Unk_14e6550(u64 pane, void* cell, bool arg2, bool arg3);
 
 // Sets the pane of that name (hashed) of the view's layout (its member at
 // +0x100).

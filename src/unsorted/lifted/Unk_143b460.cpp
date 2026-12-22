@@ -163,7 +163,7 @@ PKMN_OFFSET_ASSERT(Unk_143b460_Local40_18, field_48, 0x48);
 struct Unk_143c9a0_Self {
     u32 _0[0x175];
     u8 field_5d4;
-    u8 field_5d5;
+    bool field_5d5;
     u8 _5d6[0x12];
     u64 field_5e8;
 };
@@ -373,7 +373,7 @@ void Unk_eb77f0(u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_243b630 __attribute__((visibility("hidden")));
 void Unk_e80580(u64, u32, u32);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 namespace nn {
 namespace os {
@@ -426,7 +426,7 @@ void Unk_143c9a0(void* a0, u32 a1) {
         case 0:
         case 2: {
             self->field_5d4 = 1;
-            u8 v0 = self->field_5d5;
+            bool v0 = self->field_5d5;
             Unk_e80580(reinterpret_cast<u64>(self), v0, 1);
             Unk_14e1a30(self->field_5e8, v0);
             return;

@@ -7,7 +7,7 @@
 
 // Placeholders: the signatures are what the calls pass.
 void* Unk_e83d70(Unk_23f4760* self, const char* name);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 
 // 0x7100ba7c30

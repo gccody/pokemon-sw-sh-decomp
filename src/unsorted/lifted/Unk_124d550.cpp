@@ -358,7 +358,7 @@ bool Unk_eb8c60(u64);
 void* Unk_ea3d10_getField70Ptr(Unk_ea3d10*);
 bool Unk_ea4760(const void*, u64);
 extern void* Unk_24ba608;
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
 void Unk_7a0940(void*, bool);

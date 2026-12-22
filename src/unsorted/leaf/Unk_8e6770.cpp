@@ -126,7 +126,7 @@ struct Unk_8e80e0 {
 PKMN_OFFSET_ASSERT(Unk_8e80e0, field_5cc, 0x5cc);
 PKMN_OFFSET_ASSERT(Unk_8e80e0, field_6d0, 0x6d0);
 
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 
 // 0x71008e80e0
 void Unk_8e80e0_call(Unk_8e80e0* self) {

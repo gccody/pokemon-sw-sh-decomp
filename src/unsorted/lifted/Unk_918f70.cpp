@@ -41,8 +41,8 @@ struct Unk_9191b0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_9191b0_Self, field_61d, 0x61d);
 PKMN_OFFSET_ASSERT(Unk_9191b0_Self, field_660, 0x660);
-void Unk_14e1a30(u64, u32);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a30(u64, bool);
+void Unk_14e1a00(void*, bool);
 f64 Unk_14e62c0(u64, const u64&, Unk_14e62c0_Cell*, Unk_14e62c0_Cell*);
 f64 Unk_14e6d90(u64, const Unk_14e62c0_Cell&, bool);
 extern u8 Unk_1f1ae80 __attribute__((visibility("hidden")));

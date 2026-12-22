@@ -1039,7 +1039,7 @@ Unk_65f070_Local38 Unk_65eae0(void*, u64, u64);
 void Unk_6610e0(void*, void*);
 void Unk_662e70(u64);
 void Unk_663620_call(const Unk_663620*, void*, u32);
-void Unk_662f70(void*, void*, u32);
+void Unk_662f70(void*, void*, bool);
 void Unk_663de0(void*);
 void Unk_6645e0(void*);
 namespace nn {

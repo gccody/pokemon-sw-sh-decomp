@@ -466,7 +466,7 @@ void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 void Unk_59a4f0_setField40c(Unk_59a4f0*, f32);
 void Unk_f09640(void*, u32);
 extern const u32 Unk_1f27028[] __attribute__((visibility("hidden")));
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 Unk_e84190_Result* Unk_e84190(Unk_23f4760*, const u64&);
 void Unk_1500c40(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);

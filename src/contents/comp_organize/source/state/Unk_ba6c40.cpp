@@ -14,7 +14,7 @@ struct Unk_e7f7c0;
 // Placeholders: the signatures are what the calls pass.
 void Unk_e806b0(Unk_23f4660* view, bool visible, bool children);
 u64 Unk_e84310(Unk_23f4760* self, const u64& key);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e7f7c0_get(const Unk_e7f7c0* self);
 void Unk_67d450(Unk_239a418* object, u64* arg1, Unk_239a418* arg2);
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg);

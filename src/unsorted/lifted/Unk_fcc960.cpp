@@ -472,7 +472,7 @@ void Unk_eb6230(void*, u32);
 void Unk_fcd580(void*, u32);
 void Unk_14e1b40(void*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 Unk_e83fe0_Result* Unk_e83fe0(void*, u64);
 void Unk_14e6d50_split(const Unk_14e6d50*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);

@@ -415,7 +415,7 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_131dc00(void*, u32, u64, u64);
 void Unk_131cf00(void*);

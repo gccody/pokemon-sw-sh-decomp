@@ -161,7 +161,7 @@ struct Unk_145f0b0 {
 };
 PKMN_OFFSET_ASSERT(Unk_145f0b0, field_0, 0x0);
 
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 
 // 0x710145f0b0
 void Unk_145f0b0_call(const Unk_145f0b0* self) {
@@ -217,7 +217,7 @@ struct Unk_145f100 {
 };
 PKMN_OFFSET_ASSERT(Unk_145f100, field_0, 0x0);
 
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 
 // 0x710145f100
 void Unk_145f100_call(const Unk_145f100* self) {

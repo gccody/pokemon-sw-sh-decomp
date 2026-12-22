@@ -972,7 +972,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 extern u8 Unk_1f26828 __attribute__((visibility("hidden")));
-void* Unk_14e1a00(void*, u32);
+void* Unk_14e1a00(void*, bool);
 void Unk_ebc120(void*);
 void Unk_ebc3f0(void*, u32, u32);
 void Unk_e80580(u64, u32, u32);

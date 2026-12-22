@@ -105,7 +105,7 @@ struct Unk_14a6180_Self_5d0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_14a6180_Self_5d0, field_48, 0x48);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2441c40 __attribute__((visibility("hidden")));

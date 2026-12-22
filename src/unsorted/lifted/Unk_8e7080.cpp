@@ -16,7 +16,7 @@ struct Unk_23bcc08 {
 };
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6a8, 0x6a8);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6b8, 0x6b8);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 extern u8 Unk_1f19dc8 __attribute__((visibility("hidden")));
 
 // 0x71008e7080

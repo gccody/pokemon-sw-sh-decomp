@@ -74,7 +74,7 @@ struct Unk_12eb0c0_Self_0_2b0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_12eb0c0_Self_0_2b0, field_48, 0x48);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 void Unk_12e9a10(void*, u32, u32);
 bool Unk_14e68e0(void*);
 void Unk_14e6ac0(void*, bool);

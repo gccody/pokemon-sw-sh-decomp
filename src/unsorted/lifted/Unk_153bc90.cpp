@@ -171,7 +171,7 @@ void Unk_1543060(void*);
 void Unk_1543550(void*, u64, u64);
 void Unk_15432b0(void*);
 void Unk_1543410(void*);
-void Unk_14e1a30(u64, u32);
+void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 
 // 0x710153bc90

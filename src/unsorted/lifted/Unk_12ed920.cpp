@@ -168,9 +168,9 @@ struct Unk_12eeb90_Self_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_12eeb90_Self_0, field_5f0, 0x5f0);
 void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, bool);
-void Unk_14e6550(u64, void*, u32, u32);
-void Unk_14e1a00(void*, u32);
-void Unk_14e1a30(u64, u32);
+void Unk_14e6550(u64, void*, bool, bool);
+void Unk_14e1a00(void*, bool);
+void Unk_14e1a30(u64, bool);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
 u64 Unk_1500c40(u64);
 Unk_12edfc0_Local38 Unk_e7eb10(u64, u32);

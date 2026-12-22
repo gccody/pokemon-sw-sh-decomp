@@ -325,7 +325,7 @@ void Unk_136e8b0(u32);
 void Unk_12fafe0(void*, u32, void*);
 void Unk_7a7d00(u64, u32, void*, bool);
 void Unk_7a1e20(void*);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
 void Unk_7ba670(void*);

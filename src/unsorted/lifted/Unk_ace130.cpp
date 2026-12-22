@@ -289,7 +289,7 @@ struct Unk_ad3370_Self_108 {
     Unk_ad3370_Self_108_858* field_858;
 };
 PKMN_OFFSET_ASSERT(Unk_ad3370_Self_108, field_858, 0x858);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 extern Unk_5cfad0_Literal Unk_23c9598 __attribute__((visibility("hidden")));
 void Unk_ad0fa0(void*);
 void Unk_ad8b40(void*, u32);

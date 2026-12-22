@@ -159,7 +159,7 @@ struct Unk_91fa70_Self_5f0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_91fa70_Self_5f0, field_48, 0x48);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 namespace nn {
 namespace diag {
 namespace detail {

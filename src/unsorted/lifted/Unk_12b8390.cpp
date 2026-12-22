@@ -817,7 +817,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_12ba750(void*, void*, u64, void*);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 u64 Unk_762d50_call(const Unk_762d50*);
 void Unk_14eaaf0(u64, u32, void*);
 void Unk_14e67f0(void*);
@@ -845,7 +845,7 @@ void Unk_12bda50_call(const Unk_12bda50*, bool);
 void Unk_12bd120(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, u32, u32);
-void Unk_14e1a00(void*, u32);
+void Unk_14e1a00(void*, bool);
 
 // 0x71012b8390
 void Unk_12b8390(void* a0, u32 a1) {

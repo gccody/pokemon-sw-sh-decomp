@@ -72,7 +72,7 @@ void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e80580(u64, u32, u32);
 void Unk_91b610(void*, bool);
 void Unk_91b7c0(void*, bool);
-void Unk_14e6550(u64, void*, u32, u32);
+void Unk_14e6550(u64, void*, bool, bool);
 
 // 0x710091b3e0
 void Unk_91b3e0(void* a0, u32 a1) {
