@@ -90,6 +90,11 @@ public:
     Unk_2771620_Allocator(const Unk_2771620_Allocator<U>& other)
         : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10) {}
 
+    // A copied container has the other's allocator, and its last two members new.
+    Unk_2771620_Allocator select_on_container_copy_construction() const {
+        return Unk_2771620_Allocator(field_0);
+    }
+
     T* allocate(size_t n) {
         void* p = field_0->vf2(n * sizeof(T), alignof(T));
         if (p == nullptr)

@@ -20,6 +20,7 @@ from common import ROOT
 from .env import CLASSES, nontrivial
 from .layouts import plain
 from .ir import RETS, Block, LiftError, Val
+from .labels import NAME
 from .refs import REF
 from .webs import WIDTHS
 
@@ -613,6 +614,8 @@ class Temporaries:
                     for i in range(len(c.a) - 1, -1, -1):
                         if not self.struct_copy(b, c, i):
                             self.fold(b, c, i)
+            if self.hashed_objects:
+                self.read_results(b)
         self.fold_returns()
 
     def between(self, b, m, c):
@@ -740,7 +743,10 @@ class Temporaries:
 
     def fold(self, b, c, i):
         x = self.resolve(c.a[i])
-        if x.op != "local" or (how := self.by_value(c, i)) is None:
+        if x.op != "local":
+            return
+        how = self.by_value(c, i) or (("ref", NAME) if x.n in self.hashed_objects else None)
+        if how is None:
             return
         f = x.imm[0]
         mine = [v for v in b.ops if (t := self.builder(v)) is not None and t[0] is x
@@ -751,7 +757,7 @@ class Temporaries:
         m = before[-1]
         new = self.builder(m) is None
         k = how[1] if new else self.builder(m)[1]
-        if how != "any" and k is not None and k != how[1]:
+        if how != "any" and k is not None and k != how[1] and not (k == NAME and how[0] == "ref"):
             return
         if how != "any" and how[0] == "ref" and m.op == "call" and m.sret is None:
             return              # a named copy
@@ -796,7 +802,11 @@ class Temporaries:
             self.temp_classes.add(e.imm[0])
             if dtors:
                 self.destroyed.add(e.imm[0])
-        self.counts |= any(u.op == "release" for u in dtors)
+        self.counts |= any(u.op == "release" for u in dtors) and x.n not in self.hashed_objects
+        for u in dtors if x.n in self.hashed_objects else ():        # what the statement comes to is kept over the name's end
+            last = next(v for v in reversed(b.ops[:b.ops.index(u)]) if v.op not in ("load", "release"))
+            if last.op == "call":
+                self.lapsed[last.n] = max(self.lapsed.get(last.n, 0), u.n)
         for u in [m, *dtors]:
             b.ops.remove(u)
 

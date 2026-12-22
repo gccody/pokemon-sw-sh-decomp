@@ -22,6 +22,7 @@ the register on where it would pass zero for a reference made from a pointer. `a
 from __future__ import annotations
 
 from .ir import RETS, Val
+from .labels import NAME
 
 REF = "Unk_239a418_Ref<"
 COUNT = """struct Unk_239a418_Count {
@@ -171,8 +172,15 @@ class Refs:
                 continue
             q = self.resolve(t.a[0])
             j, a = b.succ if t.imm[0] == "eq" else b.succ[::-1]
-            if a is j or a.pred != [b] or a.term[0] != "goto" or a.succ[0] is not j or q.w != 8 or (
-                    k := self.counted(a, q)) is None:
+            if a is j or a.pred != [b] or a.term[0] != "goto" or a.succ[0] is not j or q.w != 8:
+                continue
+            if self.o["names"] and (late := self.read_again(b, a, j)):
+                ops, a.ops = a.ops, [v for v in a.ops if v not in late]
+                if self.counted(a, q) is None:
+                    a.ops = ops
+                    continue
+                self.after(j, late)
+            if (k := self.counted(a, q)) is None:
                 continue
             i = j.pred.index(a)
             i0 = j.pred.index(b)
@@ -185,12 +193,13 @@ class Refs:
             if slot == 3:
                 if clear is None or self.frame(clear.a[0]) is None:
                     continue
-                at = self.address(clear)
-                if at is None:
+                at, name = self.address(clear), self.label_of(clear)
+                if at is None and name is None:
                     continue
-                v = Val("release", [at], 8, None, blk=b)
+                v = Val("release", [at or name], 8, None if name is None else NAME, blk=b)
                 v.n, v.pc = clear.n, clear.pc
-                slots[self.frame(at)] = at
+                if name is None:
+                    slots[self.frame(at)] = at
             else:
                 if clear is not None:
                     continue
@@ -213,8 +222,47 @@ class Refs:
                 *v.a, *([v.sret] if v.sret is not None else []))}
             used |= {self.resolve(b.term[1]).n for b in self.f.blocks if len(b.term) > 1 and isinstance(b.term[1], Val)}
             for b in self.f.blocks:
-                b.ops = [v for v in b.ops if v.op != "load" or v.n in used or self.frame(v.a[0]) not in slots]
+                b.ops = [v for v in b.ops if v.op != "load" or v.n in used or self.frame(v.a[0]) not in slots and self.label_of(v) is None]
         return slots
+
+    def read_again(self, b, a, j):
+        """The members that the end of the arm a loads although the way past it, from b to j, has them
+        still: the source loads them once, in j. {the load: its phi}, or None when a has others."""
+        i, i0, late = j.pred.index(a), j.pred.index(b), {}
+        for v in a.ops:
+            if v.op == "load" and late is not None and any(u.op in ("store", "call") and u.n < v.n for u in a.ops):
+                late[v] = next((p for p in j.phis if self.resolve(p.a[i]) is v), None)
+        views = ("fview", "trunc", "zext", "copy")
+
+        def value(x):
+            x = self.resolve(x)
+            while x.op in views:
+                x = self.resolve(x.a[0])
+            return x
+
+        def at(v):
+            """Where v loads or stores: a load that's one of these as what j has for it on the other way."""
+            x = self.resolve(v.a[0])
+            return value(late[x].a[i0]) if x in late else x
+        if not late or None in late.values() or len(j.pred) != 2:
+            return None
+        for v in self.f.vals():
+            if v not in late and v not in late.values() and any(self.resolve(x) in late for x in v.a if x is not None):
+                return None
+        for v, p in late.items():
+            old = value(p.a[i0])
+            if not (old.op == "load" and len(old.a) == 1 and self.resolve(old.a[0]) is at(v) and old.imm[:2] == v.imm[:2] or any(
+                    u.op == "store" and len(u.a) == 2 and value(u.a[1]) is old and self.resolve(u.a[0]) is at(v)
+                    and (u.imm[:2] == v.imm[:2] or u.imm[0] == v.imm[0] and v.imm[1] == 1 and u.imm[1] in (2, 4, 8)) for u in self.f.vals())):
+                return None
+        return late
+
+    def after(self, j, late):
+        """The loads `late` ({load: its phi}) at the start of j instead."""
+        for v, p in late.items():
+            v.blk, p.op, p.a = j, "copy", [v]
+        j.phis = [p for p in j.phis if p not in late.values()]
+        j.ops = [*late, *j.ops]
 
     def without(self, b, a, j):
         """b goes on to j, not through its arm a."""
@@ -332,6 +380,8 @@ class Refs:
         return None
 
     def refs(self):
+        if self.o["names"]:
+            self.hashed_names()
         self.unshare()
         slots = self.diamonds()
         self.handed(slots)
@@ -341,11 +391,13 @@ class Refs:
                 if v.op == "call" and v.sret is not None and (x := self.resolve(v.sret)).op == "local" \
                         and self.returns_ref(v):
                     slots.setdefault(self.frame(x), x)
-        if not slots and not any(v.op == "make" and v.imm == REF for b in self.f.blocks for v in b.ops):
+        if not slots and not any(v.op == "make" and v.imm in (REF, NAME) for b in self.f.blocks for v in b.ops):
             return
         self.slots = slots
         self.merge_chains(clean=False)
         self.order()
+        if self.labelled:
+            self.earlier_ends()
         # empty ones
         for b in self.f.blocks:
             held = {}
@@ -366,8 +418,9 @@ class Refs:
         if self.picks():
             self.merge_chains(clean=False)
             self.order()
-        for at in slots.values():
+        for at in [*slots.values(), *self.labelled.values()]:
             self.lives(at)
+        self.hashed_objects = {self.resolve(v.a[0]).n for b in self.f.blocks for v in b.ops if v.op in ("make", "release") and v.imm == NAME}
 
     def conversions(self):
         """`return Ref<U>(p);` and `return f();` where the function returns another Ref<T>: the pointer
@@ -562,7 +615,7 @@ class Refs:
         """A slot of its own for each reference that `at` holds one after the other: clang gives
         objects whose scopes don't meet the same place, and other classes' too."""
         def builds(v):
-            return v.op in ("make", "pick") and v.imm == REF and self.resolve(v.a[0]) is at or v.op == "call" \
+            return v.op in ("make", "pick") and v.imm in (REF, NAME) and self.resolve(v.a[0]) is at or v.op == "call" \
                 and v.sret is not None and self.resolve(v.sret) is at
 
         def uses(v):
@@ -635,14 +688,14 @@ class Refs:
     # ---- the rest: named, each in its scope
     def built(self, s):
         """The slot of a reference that the statement s builds, None for others."""
-        if s[0] in ("make", "pick") and s[1].imm == REF:
+        if s[0] in ("make", "pick") and s[1].imm in (REF, NAME):
             x = s[1].a[0]
         elif s[0] == "call" and s[1].sret is not None:
             x = s[1].sret
         else:
             return None
         x = self.resolve(x)
-        return x if x.op == "local" and self.frame(x) in self.slots else None
+        return x if x.op == "local" and (self.frame(x) in self.slots or x.n in self.hashed_objects) else None
 
     @staticmethod
     def lists(s):
