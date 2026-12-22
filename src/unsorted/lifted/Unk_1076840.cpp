@@ -1,0 +1,254 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+
+struct Unk_106dc30;
+struct Unk_1076840_Self {
+    u8 _0[0x30];
+    u64 field_30;
+    u64 field_38;
+    u64 field_40;
+    u64 field_48;
+    u64 field_50;
+    u64 field_58;
+    u64 field_60;
+    u64 field_68;
+    u64 field_70;
+    u64 field_78;
+    u64 field_80;
+    u64 field_88;
+    u64 field_90;
+    u64 field_98;
+    u64 field_a0;
+    u64 field_a8;
+    u64 field_b0;
+    u64 field_b8;
+    u64 field_c0;
+    u64 field_c8;
+    u64 field_d0;
+    u64 field_d8;
+    u64 field_e0;
+    u64 field_e8;
+    u64 field_f0;
+    u64 field_f8;
+    u64 field_100;
+    u64 field_108;
+    u64 field_110;
+    u64 field_118;
+    u64 field_120;
+    u64 field_128;
+    u64 field_130;
+    u64 field_138;
+    u64 field_140;
+    u64 field_148;
+    u64 field_150;
+    u64 field_158;
+    u64 field_160;
+    u64 field_168;
+    u64 field_170;
+    u64 field_178;
+    u64 field_180;
+    u64 field_188;
+    u64 field_190;
+    u64 field_198;
+    u64 field_1a0;
+    u64 field_1a8;
+};
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_38, 0x38);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_40, 0x40);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_b8, 0xb8);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_c8, 0xc8);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_d8, 0xd8);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_e8, 0xe8);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_f0, 0xf0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_100, 0x100);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_108, 0x108);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_118, 0x118);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_120, 0x120);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_128, 0x128);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_130, 0x130);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_138, 0x138);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_140, 0x140);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_148, 0x148);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_150, 0x150);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_158, 0x158);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_160, 0x160);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_168, 0x168);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_170, 0x170);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_178, 0x178);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_180, 0x180);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_188, 0x188);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_190, 0x190);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_198, 0x198);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_1a0, 0x1a0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Self, field_1a8, 0x1a8);
+struct Unk_1076840_Local48 {
+    u64 field_0;
+    u64 field_8;
+    u64 field_10;
+    u64 field_18;
+    u64 field_20;
+};
+PKMN_OFFSET_ASSERT(Unk_1076840_Local48, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_1076840_Local48, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_1076840_Local48, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_1076840_Local48, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_1076840_Local48, field_20, 0x20);
+struct Unk_1076970_Self {
+    u8 _0[0x1b0];
+    u64 field_1b0;
+    u64 field_1b8;
+};
+PKMN_OFFSET_ASSERT(Unk_1076970_Self, field_1b0, 0x1b0);
+PKMN_OFFSET_ASSERT(Unk_1076970_Self, field_1b8, 0x1b8);
+void Unk_106dc30_set(Unk_106dc30*);
+u64 Unk_1049b20_call(u64);
+u64 Unk_10769d0(void*);
+extern u64 Unk_27d92e8;
+
+// 0x7101076840
+void Unk_1076840(void* a0) {
+    Unk_1076840_Self* self = static_cast<Unk_1076840_Self*>(a0);
+    Unk_1076840_Local48 l0;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v0 = l0.field_0;
+    self->field_30 = 0;
+    self->field_38 = v0;
+    u64 v1 = l0.field_8;
+    u64 v2 = l0.field_10;
+    u64 v3 = l0.field_18;
+    u64 v4 = l0.field_20;
+    self->field_50 = v3;
+    self->field_58 = v4;
+    self->field_40 = v1;
+    self->field_48 = v2;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v5 = l0.field_0;
+    self->field_60 = 0;
+    self->field_68 = v5;
+    u64 v6 = l0.field_8;
+    u64 v7 = l0.field_10;
+    u64 v8 = l0.field_18;
+    u64 v9 = l0.field_20;
+    self->field_80 = v8;
+    self->field_88 = v9;
+    self->field_70 = v6;
+    self->field_78 = v7;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v10 = l0.field_0;
+    self->field_90 = 0;
+    self->field_98 = v10;
+    u64 v11 = l0.field_8;
+    u64 v12 = l0.field_10;
+    u64 v13 = l0.field_18;
+    u64 v14 = l0.field_20;
+    self->field_b0 = v13;
+    self->field_b8 = v14;
+    self->field_a0 = v11;
+    self->field_a8 = v12;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v15 = l0.field_0;
+    self->field_c0 = 0;
+    self->field_c8 = v15;
+    u64 v16 = l0.field_8;
+    u64 v17 = l0.field_10;
+    u64 v18 = l0.field_18;
+    u64 v19 = l0.field_20;
+    self->field_e0 = v18;
+    self->field_e8 = v19;
+    self->field_d0 = v16;
+    self->field_d8 = v17;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v20 = l0.field_0;
+    self->field_f0 = 0;
+    self->field_f8 = v20;
+    u64 v21 = l0.field_8;
+    u64 v22 = l0.field_10;
+    u64 v23 = l0.field_18;
+    u64 v24 = l0.field_20;
+    self->field_110 = v23;
+    self->field_118 = v24;
+    self->field_100 = v21;
+    self->field_108 = v22;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v25 = l0.field_0;
+    self->field_120 = 0;
+    self->field_128 = v25;
+    u64 v26 = l0.field_8;
+    u64 v27 = l0.field_10;
+    u64 v28 = l0.field_18;
+    u64 v29 = l0.field_20;
+    self->field_140 = v28;
+    self->field_148 = v29;
+    self->field_130 = v26;
+    self->field_138 = v27;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v30 = l0.field_0;
+    self->field_150 = 0;
+    self->field_158 = v30;
+    u64 v31 = l0.field_8;
+    u64 v32 = l0.field_10;
+    u64 v33 = l0.field_18;
+    u64 v34 = l0.field_20;
+    self->field_170 = v33;
+    self->field_178 = v34;
+    self->field_160 = v31;
+    self->field_168 = v32;
+    Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l0));
+    u64 v35 = l0.field_0;
+    self->field_180 = 0;
+    self->field_188 = v35;
+    u64 v36 = l0.field_8;
+    u64 v37 = l0.field_10;
+    u64 v38 = l0.field_18;
+    u64 v39 = l0.field_20;
+    self->field_1a0 = v38;
+    self->field_1a8 = v39;
+    self->field_190 = v36;
+    self->field_198 = v37;
+}
+
+// 0x7101076970
+u64 Unk_1076970(void* a0) {
+    Unk_1076970_Self* self = static_cast<Unk_1076970_Self*>(a0);
+    u64 v0 = Unk_27d92e8;
+    u64 v2;
+    if (v0 != 0) {
+        u64 r0 = Unk_1049b20_call(v0);
+        if (static_cast<u32>(r0) & 1) {
+            u64 v1 = self->field_1b0;
+            self->field_1b0 = v1 + 1;
+            if (v1 + 1 >= self->field_1b8) {
+                self->field_1b0 = 0;
+                return Unk_10769d0(self);
+            }
+            v2 = r0;
+        } else {
+            v2 = r0;
+        }
+    } else {
+        v2 = v0;
+    }
+    return v2;
+}
