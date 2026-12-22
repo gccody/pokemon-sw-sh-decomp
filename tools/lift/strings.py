@@ -10,9 +10,11 @@ where both temporaries last to the end of the statement. `Strings` (a part of sh
 slots hold one (`strings`); refs.py has their lives and scopes and temps.py folds them into the calls."""
 from __future__ import annotations
 
+from .closures import CALLABLE
 from .nexstrings import STRING as NEX_STRING
 
 STRING = "Unk_d0c0_String"
+OBJECTS = (STRING, NEX_STRING, CALLABLE)        # the classes whose objects live as strings do
 METHODS = {
     f"{STRING}({STRING}&&)": f"{STRING}({STRING}&& other) : m_ptr(other.m_ptr) {{ other.m_ptr = nullptr; }}",
     f"~{STRING}()": f"""~{STRING}() {{
@@ -31,11 +33,11 @@ class Strings:
         if not self.o["strings"] or v.op != "call":
             return None
         if v.sret is None:
-            x = self.resolve(v.a[0]) if self.constructs(v) in (STRING, NEX_STRING) else None
+            x = self.resolve(v.a[0]) if self.constructs(v) in OBJECTS else None
         else:
             x, cal = self.resolve(v.sret), self.callee_of(v)
             ret = cal.ret if cal is not None else ""
-            if ret not in (STRING, NEX_STRING) and (ret or not self.is_string(x)):
+            if ret not in OBJECTS and (ret or not self.is_string(x)):
                 return None
         return x if x is not None and x.op == "local" else None
 
@@ -52,6 +54,10 @@ class Strings:
                 kinds[x.n] = self.constructs(v) if v.sret is None else self.callee_of(v).ret or STRING
         self.strings = kinds        # value number -> class
         return {self.frame(x): x for x in slots.values()}
+
+    def whole_object(self, x) -> bool:
+        """Whether the stack object x is one whose members the function may use as well."""
+        return self.strings.get(x.n) == CALLABLE
 
     def is_string(self, x) -> bool:
         """Whether the stack object x is one."""

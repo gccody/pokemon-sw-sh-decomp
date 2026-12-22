@@ -19,6 +19,7 @@ from . import argblocks
 from .absent import absent
 from .assigns import Assigns
 from .callables import Callables
+from .closures import Closures
 from .casts import Casts
 from .bitreads import BitReads
 from .compared import Compared
@@ -96,7 +97,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued):
+class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -112,7 +113,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Temporaries,
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -130,6 +131,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Temporaries,
         self.taken = set()          # calls whose reference is given up at once
         self.dropped_names = {}     # frame offset -> the slot of a name that dies (movednames.py)
         self.name_texts = {}        # what movednames.py's calls need: a class and a function
+        self.unused_results = set()     # calls whose reference nothing has (temps.py)
         self.newly = {}             # the functions of Unk_New that news.py's templates call -> the class of the object
         self.spawned = {}           # the inline templates of spawns.py that are called -> their texts
         self.byval = set()          # calls that take a reference by value, though the callee's parameter isn't known to
@@ -2743,6 +2745,10 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Temporaries,
             self.rejoin()
             while self.unsplit() or self.meet() or self.merge_null() or self.trap_paths():
                 pass
+        self.lambda_refs = set()    # the stores of references that a callable gets copies of
+        self.captured = {}          # the call that makes a callable (closures.py) -> the sizes of what it captures, and which are copied references
+        if self.o["refs"] and self.o["strings"] and self.o["closures"]:
+            self.closures()
         if self.o["refs"]:
             self.spawns()
             self.refs()

@@ -603,7 +603,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     A batch per compiler run, then what a small change of the best one brings (search.py),
     up to `budget` spellings."""
     given = {"bodies": how} if (how := in_class(addr, area)) else {}
-    why, seen, scored, broken, parted, strings, unnamed = "", set(), [], [], False, False, False
+    why, seen, scored, broken, parted, strings, unnamed, closures = "", set(), [], [], False, False, False, False
     flagged = set()             # the parameters that only bit 0 is read of
     ENV.wider.clear()
     ENV.typed.clear()           # what the last function was called with is no evidence for this one
@@ -614,7 +614,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
 
     def lifted(opts):
         """(text, emitter) of one variant."""
-        nonlocal why, parted, strings, unnamed
+        nonlocal why, parted, strings, unnamed, closures
         opts = {**given, **opts}
         try:
             decls, func = lift(addr, opts)
@@ -622,6 +622,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             strings |= bool(LAST[0].shape.strings)
             flagged.update(LAST[0].flagged)
             unnamed |= LAST[0].shape.unnamed
+            closures |= bool(LAST[0].shape.captured)
             return own_new(text_of(addr, decls, func), area), LAST[0], LAST[0].opts
         except LiftError as e:
             why = why or "lift: " + str(e)
@@ -734,11 +735,15 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             part = [group[:4], group[4:], [{**o, "apart": False} for o in group]][k]
             if k and not variants and LAST[0] is not None and not LAST[0].shape.locked:
                 part = [o for o in part if "joined" not in o]
+            if k == 1 and not variants and closures:
+                part = [*part, *({**o, "closures": False} for o in part)]
             r = run(part)
             if r is None and not k and not variants and strings:
                 r = run([{**o, "strings": "named"} for o in group[:2]])      # local variables, not temporaries
             if r is None and not k and not variants and unnamed:
                 r = run([{**o, "temps": x} for x in (True, "value") for o in group[:2]])
+            if r is None and not k and not variants and closures:
+                r = run([{**o, "closures": False} for o in group[:2]])      # a callable written member by member
             if r is None and not k and not variants and flagged and ENV.widenable(addr):
                 ENV.wider.pop(addr - BASE, None)
                 r = run([{**scored[0][4], "wider": tuple("bool" if i in flagged else t for i, t in enumerate(

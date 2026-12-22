@@ -10,8 +10,8 @@ from __future__ import annotations
 from .ir import Val
 
 HOLDS = "Unk_FunctionOf"
-FUNCTION_OF = """template <typename... T>
-struct Unk_Captures;
+CAPTURES = """template <typename... T>
+struct Unk_Captures {};
 template <typename A>
 struct Unk_Captures<A> {
     A a;
@@ -27,7 +27,14 @@ struct Unk_Captures<A, B, C> {
     B b;
     C c;
 };
-// a std::function that holds an F, a class with nothing but a vptr here, and what it captures
+template <typename A, typename B, typename C, typename D>
+struct Unk_Captures<A, B, C, D> {
+    A a;
+    B b;
+    C c;
+    D d;
+};"""
+FUNCTION_OF = """// a std::function that holds an F, a class with nothing but a vptr here, and what it captures
 template <typename F, typename... T>
 struct alignas(16) Unk_FunctionOf {
     u8 buffer[0x20];

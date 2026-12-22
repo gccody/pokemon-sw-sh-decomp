@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 
 from common import ROOT
 
+from .closures import CALLABLE
 from .env import CLASSES, nontrivial
 from .layouts import plain
 from .ir import RETS, Block, LiftError, Val
@@ -731,12 +732,26 @@ class Temporaries:
             if self.hashed_objects:
                 self.read_results(b)
         self.assigned()
+        self.discarded()
         self.fold_returns()
+
+    def discarded(self):
+        """`f(Callable(...));`, whose result nothing takes: a temporary too, which ends before the ones made for the call."""
+        for b in self.f.blocks:
+            for c, u in zip(list(b.ops), b.ops[1:]):
+                if c.op == "call" and c.sret is not None and u.op == "release" and (x := self.resolve(c.sret)).op == "local" \
+                        and self.resolve(u.a[0]) is x and not self.is_string(x) and x.n not in self.hashed_objects \
+                        and any(self.resolve(y).op == "temp" and self.resolve(y).imm[0] == CALLABLE for y in c.a) \
+                        and all(v in (c, u) for _, v in self.users().get(-x.n if x.n in self.renewed else x.imm[0], ())):
+                    self.unused_results.add(c.n)
+                    self.counts = True
+                    b.ops.remove(u)
 
     def between(self, b, m, c):
         """The effects from m to c that aren't loads, or what else c takes the address of: numbers stored and names."""
         i, j = b.ops.index(m), b.ops.index(c)
-        others = {self.resolve(x).n for x in c.a} - {self.resolve(m.a[0]).n if m.a else None} if m.op == "make" and m.imm == REF else ()
+        others = {self.resolve(x).n for x in c.a} - {self.resolve(m.a[0]).n if m.a else None} if m.op == "make" and m.imm == REF \
+            or self.constructs(m) == CALLABLE else ()
         return [v for v in b.ops[i + 1:j] if v.op != "load" and not (
             (v.op == "store" and len(v.a) == 2 and not v.imm[0] or v.op == "make" and v.imm == NAME) and
             (x := self.resolve(v.a[0])).op == "local" and x.n in others)]
@@ -749,7 +764,8 @@ class Temporaries:
             if y in seen:
                 continue
             seen.add(y)
-            build = [v for v in y.ops if (t := self.builder(v)) is not None and t[0] is x]
+            build = [v for v in y.ops if (t := self.builder(v)) is not None and t[0] is x
+                     or v.op == "vinit" and v.imm[1] == 0 and self.resolve(v.a[0]) is x or self.constructs(v) and self.resolve(v.a[0]) is x]
             if y is to and (u is None or not any(z.n <= u.n and z is not u for z in build) and u not in build):
                 return True
             if not build:
@@ -864,6 +880,8 @@ class Temporaries:
         how = self.by_value(c, i) or (("ref", self.hashed_objects[x.n]) if x.n in self.hashed_objects else ("ref", self.strings[x.n]) if self.is_string(x) else None)
         if self.is_string(x) and self.o["strings"] == "named":
             return
+        if self.is_string(x) and self.strings[x.n] == CALLABLE:
+            how = ("ref", CALLABLE)         # whatever the name says it's a reference to
         if self.is_string(x) and (t := self.param(c, i)) is not None and (
                 t[-1] == "&" and not t.startswith("const ") and t[-2] != "&" or t[-1] == "*" and not t.endswith("void*")):
             return              # no temporary

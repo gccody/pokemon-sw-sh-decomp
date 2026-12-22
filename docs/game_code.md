@@ -4751,6 +4751,16 @@ References and what's made to be held by one:
   `tools/lift/funcobjs.py`), a returned reference assigned to a member
   (`Unk_Assign`, `assigns.py`), and the object of a returned reference seen as a
   class its type may come from (`Unk_SeenAs<T>`, `seenas.py`).
+- **The program's own callables** (`Unk_23d4470_Callable`, `tools/lift/closures.py`)
+  hold a lambda in 0x60 bytes after four functions: call, destroy, copy, move. A
+  lambda made for a call is a temporary of it (`Unk_Captures<...>` is what it
+  captures), one assigned to a member is its `operator=`. A captured reference that
+  the storage gets a second count of was captured as a constant (`const Ref`), which
+  moving the lambda copies. A returned reference that ends before the call's
+  callable is a result that nothing takes, not a variable.
+- **References moved into another class's** (`counted` in emit.py). A reference that
+  is counted before its slot is written is made of one of another class:
+  `Unk_239a418_Ref<A>(Unk_239a418_Ref<B>(p))`.
 - **References that depend on their handle** (`picks`, refs.py). In `Ref r =
   handle ? Lock(handle) : Ref();` the empty one may be the null handle's own
   register, and a retain of the handle behind the same null check is merged into

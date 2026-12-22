@@ -4108,3 +4108,55 @@ def test_a_functions_own_options_are_tried_on_the_default_form_too():
     more = [{"byval": True}, {"rvalues": "own"}]
     assert on_top(more, {}, {"inline_loads": False}) == [*more, *({"inline_loads": False, **x} for x in more)]
     assert on_top(more, {}, {}) == more
+
+
+CALLABLE_ENV = {"got": {ADDR + 8 * k: CALLEE + 0x10 * k for k in range(1, 5)}, "callees": {
+    CALLEE: Sig("Unk_2000", ["void*", "const Unk_23d4470_Callable&"], ret="void"),
+    **{CALLEE + 0x10 * k: Sig(f"Unk_20{k}0", [], ret="void") for k in range(1, 5)}}}
+
+
+def test_callable_made_of_a_lambda_for_a_call(helpers):
+    # Unk_2000(a0, [a0, a1] { ... });
+    words = [0xD10283FF, 0xF90043F3, 0xA9097BFD, 0x910243FD, 0xF90013E0, 0x90000008, 0x90000009, 0x9000000A, 0xF9400508, 0xF9400929,
+             0xF9400D4A, 0xF90017E1, 0x910003E1, 0xA90027E8, 0xF9000BEA, 0x90000008, 0xF9401108, 0xF9000FE8, 0x910003F3, bl(19, CALLEE),
+             0xF94007E8, 0xB40000A8, 0x91008260, 0xA9017FFF, 0xA9007FFF, 0xD63F0100, 0xA9497BFD, 0xF94043F3, 0x910283FF, RET]
+    text, func = lift(words, ["void*", "u64"], {"ret": "void"}, **CALLABLE_ENV)
+    assert ("Unk_2000(a0, Unk_23d4470_Callable(&Unk_2010, &Unk_2020, &Unk_2030, &Unk_2040, Unk_Captures<void*, u64>{a0, a1}));") in func
+    assert "if (" not in func and text.count("struct Unk_Captures<A, B> {") == 1
+
+
+def test_callable_assigned_to_a_member(helpers):
+    # Callable l0([a1] { ... }); Unk_2000(a0, l0); a0->field_40 = l0;
+    words = [0xD102C3FF, 0xF90043F5, 0xA9094FF4, 0xA90A7BFD, 0x910283FD, 0x90000009, 0x9000000A, 0x9000000B,
+             0xF9400529, 0xF940094A, 0xF9400D6B, 0x910003E8, 0x91008113, 0xF90013E1, 0xA9002BE9, 0xF9000BEB,
+             0x90000008, 0xF9401108, 0x910003E1, 0xAA0003F4, 0xF9000FE8, bl(21, CALLEE), 0xF9402688, 0x91010295,
+             0xB40000A8, 0x91018280, 0xA9017EBF, 0xA9007EBF, 0xD63F0100, 0xF9400BE8, 0xB4000188, 0x91018281,
+             0xAA1303E0, 0xD63F0100, 0xF94007E8, 0xF9400FE9, 0xF9000EA9, 0xF90006A8, 0xF94003E8, 0xF9400BE9,
+             0xF9000AA9, 0xF90002A8, 0xF94007E8, 0xB40000A8, 0xAA1303E0, 0xA9017FFF, 0xA9007FFF, 0xD63F0100,
+             0xA94A7BFD, 0xF94043F5, 0xA9494FF4, 0x9102C3FF, RET]
+    _, func = lift(words, ["void*", "u64"], {"ret": "void"}, **CALLABLE_ENV)
+    assert "*reinterpret_cast<Unk_23d4470_Callable*>(self->field_40) = l0;" in func and "if (" not in func
+
+
+def test_reference_that_a_callable_copies(helpers):
+    # Unk_2000(a0, [a0, r = Ref(a1)] { ... });: moving a constant reference copies it, and the lambda's own ends after the callable
+    words = [0xD10283FF, 0xA9084FF4, 0xA9097BFD, 0x910243FD, 0xAA0103F3, 0xAA0003F4, 0xB40000A1, 0xAA1303E0,
+             0xF8448C08, 0xF9400908, 0xD63F0100, 0xA9017FFF, 0xA9007FFF, 0xA9024FF4, 0xB40000B3, 0xAA1303E0,
+             0xF8448C08, 0xF9400908, 0xD63F0100, 0x90000008, 0x90000009, 0x9000000A, 0xF9400508, 0xF9400929,
+             0xF9400D4A, 0xA90027E8, 0xF9000BEA, 0x90000008, 0xF9401108, 0x910003E1, 0xAA1403E0, 0xF9000FE8, bl(32,
+             CALLEE), 0xF94007E8, 0xB40000C8, 0x910003E9, 0x91008120, 0xA9017FFF, 0xA9007FFF, 0xD63F0100, 0xB40000B3,
+             0xF8448E68, 0xF9400D08, 0xAA1303E0, 0xD63F0100, 0xA9497BFD, 0xA9484FF4, 0x910283FF, RET]
+    _, func = lift(words, ["void*", "void*"], {"ret": "void", "temps": "value"}, **CALLABLE_ENV)
+    assert "const Unk_239a418_Ref<" in func and "vf2" not in func and "vf3" not in func and "if (" not in func
+
+
+def test_reference_that_nothing_takes_ends_before_the_callable(helpers, monkeypatch):
+    # Unk_2000(a0, [a1] { ... });, which returns a reference: a variable of its own would end after the callable
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    words = [0xD10283FF, 0xF90043F3, 0xA9097BFD, 0x910243FD, 0x90000008, 0x90000009, 0x9000000A, 0xF9400508,
+             0xF9400929, 0xF9400D4A, 0xF90013E1, 0x910003E1, 0xF9000BEA, 0xA90027E8, 0x90000008, 0xF9401108,
+             0xF9000FE8, 0xD10023A8, 0x910003F3, bl(19, CALLEE), 0xF85F83A0, 0xB40000A0, 0xF8448C08, 0xF9400D08,
+             0xD63F0100, 0xF81F83BF, 0xF94007E8, 0xB40000A8, 0x91008260, 0xA9017FFF, 0xA9007FFF, 0xD63F0100,
+             0xA9497BFD, 0xF94043F3, 0x910283FF, RET]
+    text, func = lift(words, ["void*", "u64"], {"ret": "void"}, **CALLABLE_ENV)
+    assert "\n    Unk_2000(a0, Unk_23d4470_Callable(" in func and "l0" not in func and "vf3" not in func
