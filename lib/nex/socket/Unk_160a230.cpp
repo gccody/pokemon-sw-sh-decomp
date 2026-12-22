@@ -110,28 +110,28 @@ bool PRUDPStreamTemplatePRUDPLiteImp::vf4(Unk_160a230_Message* message, u64 arg2
 }
 
 // 0x710160a690
-// NON_MATCHING: block layout: the signature's match returns 1 through a block of
-// its own here; the original shares the first check's return.
 u32 PRUDPStreamTemplatePRUDPLiteImp::vf5(u64 arg1, u64 arg2, u64 arg3,
                                          Unk_160a230_Message* message, u64 arg5, u64 arg6,
                                          u64 arg7, u32 arg8) {
-    if ((message->field_60 & 0xf) == 1) {
-        if (arg8 != 8 || (message->field_60 & 0x10) != 0) {
-            return 1;
-        }
+    if ((message->field_60 & 0xf) != 1) {
+        return 1;
+    }
+    u32 result;
+    if (arg8 == 8 && !(message->field_60 & 0x10)) {
         Unk_15c6560_Digest digest;
         digest.m_size = 0;
-        u32 result = m_encDec->vf5(message, 8, arg5, arg6, arg7, &digest);
-        if (result == 3) {
-            return result;
+        result = m_encDec->vf5(message, 8, arg5, arg6, arg7, &digest);
+        if (result != 3) {
+            if (digest.m_size == message->m_signature.m_size &&
+                memcmp(digest.m_data, message->m_signature.m_data, digest.m_size) == 0) {
+                return 1;
+            }
+            result = 2;
         }
-        if (digest.m_size == message->m_signature.m_size &&
-            memcmp(digest.m_data, message->m_signature.m_data, digest.m_size) == 0) {
-            return 1;
-        }
-        return 2;
+    } else {
+        result = 1;
     }
-    return 1;
+    return result;
 }
 
 // 0x710160a650
