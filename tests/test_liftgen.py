@@ -3481,3 +3481,66 @@ def test_number_stored_byte_by_byte():
     assert re.findall(r"->field_(\d) = ", func) == ["0", "3", "1", "2"]
     words[4] = 0x39001028       # not next to the others
     assert re.findall(r"->field_(\d) = ", lift(words, ["void*", "void*"])[1]) == ["0", "4", "1", "2"]
+
+
+def test_destructor_defined_in_its_class_follows_what_it_uses():
+    d = Decls()
+    x = d.structs["Unk_1"] = struct_decl()
+    x.vt, x.family, x.dtor, x.pairs = ((0, 4),), True, True, {0: 0}
+    x.late = "", "{\n    Unk_2000(this);\n}"
+    d.ext["Unk_2000"] = "void Unk_2000(void*);"
+    text = d.text()
+    assert "~Unk_1() {\n    Unk_2000(this);\n}" in text and "inline" not in text
+    assert text.index("struct Unk_1;") < text.index("void Unk_2000(void*);") < text.index("~Unk_1() {")
+    y = Decls()
+    y.structs["Unk_1"] = z = struct_decl()
+    z.vt, z.family, z.dtor, z.pairs = x.vt, True, True, x.pairs
+    assert d.merged(y) is None
+
+
+def test_destructors_that_the_thunks_have_inlined():
+    # D2 calls the base's, the thunks have its body as well: both are written in the classes
+    from types import SimpleNamespace
+
+    from lift import bodies
+    own, base = 0x9000, 0x9100          # vtables, named by their addresses
+    loads = {0x100: ["Unk_9000"], 0x200: ["Unk_9000"], 0x300: ["Unk_9000", "Unk_9100"], 0x400: ["Unk_9000", "Unk_9100"]}
+    env = SimpleNamespace(base=0, structors={own: (0x100, 0x200), base: (0x500, 0x600)}, pairs={own: {0: 1, 0x48: 0}},
+                          loads=loads.get, by_addr=dict.fromkeys((*loads, 0x500, 0x600)), class_name=lambda g: f"Unk_{g:x}")
+    classes = SimpleNamespace(env=env, tables={own: [(0, [0x700, 0x100, 0x200]), (0x48, [0x300, 0x400])]},
+                              owner=lambda f: own, thunk=lambda f: None)
+    found = bodies.chain(classes, own)
+    assert found == (1, 0x100, 0x200, {0x48: 0}, [own, base])
+    assert bodies.syms_of(classes, own, found) == {
+        "_ZN8Unk_9000D2Ev": 0x100, "_ZN8Unk_9000D0Ev": 0x200, "_ZThn72_N8Unk_9000D1Ev": 0x300, "_ZThn72_N8Unk_9000D0Ev": 0x400}
+    loads[0x300] = loads[0x400] = loads[0x100]          # they call it too: its D2 may be anywhere
+    assert bodies.chain(classes, own) is None
+
+
+def test_members_of_one_class_that_two_functions_use():
+    from lift.bodies import named_as, one_type
+    assert one_type((8, "u64 field_8"), (8, "Unk_1_Self_8* field_8")) == (8, "Unk_1_Self_8* field_8")
+    assert one_type((8, "Unk_1_Self_8* field_8"), (8, "void* field_8")) == (8, "Unk_1_Self_8* field_8")
+    with pytest.raises(LiftError):
+        one_type((8, "Unk_1_Self_8* field_8"), (8, "Unk_2* field_8"))
+    d = Decls()
+    x, y = d.structs["Unk_9000"], d.structs["Unk_2_Self_8"] = struct_decl(), struct_decl()
+    x.vt, x.items = ((0, 4),), {8: (8, "Unk_2_Self_8* field_8")}
+    d.structs["Unk_2_Self_8_10"] = struct_decl()
+    y.items = {0x10: (8, "Unk_2_Self_8_10* field_10")}
+    new, func = named_as({8: (8, "Unk_1_Self_8* field_8")}, d, "{ Unk_2_Self_8* p0 = field_8; }")
+    assert func == "{ Unk_1_Self_8* p0 = field_8; }" and {*new.structs} == {"Unk_9000", "Unk_1_Self_8", "Unk_1_Self_8_10"}
+    assert new.structs["Unk_1_Self_8"].items == {0x10: (8, "Unk_1_Self_8_10* field_10")}
+    assert y.items == {0x10: (8, "Unk_2_Self_8_10* field_10")}
+
+
+def test_members_destroyed_in_turn_are_in_a_struct_of_their_own():
+    e = Emitter.__new__(Emitter)
+    x = struct_decl()
+    x.vt, x.dtor, x.family, x.pairs = ((0, 4), (0x48, 2)), True, True, {0: 0, 0x48: 0}
+    x.items = {0x50: (8, "u64 field_50"), 0x58: (0, "u8 field_58"), 0xC8: (0, "u8 field_c8")}
+    e.opts = {"nest": 0x58}
+    e.nest([x])
+    assert e.maybe_nests == [0x50, 0x58, 0xC8] and x.nests == {0x58: 0x78}
+    text = x.text("Unk_9000")
+    assert re.search(r"u64 field_50;\n    struct \{\n        u8 field_58\[0x70\];\n        u8 field_c8\[0x8\];\n    \};", text)

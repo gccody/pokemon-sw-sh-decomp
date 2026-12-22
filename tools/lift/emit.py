@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .bases import Bases
 from .blocks import Blocks
+from .bodies import Bodies
 from .built import Built
 from .creators import Creators
 from .ctors import Ctors, built_in_place
@@ -160,7 +161,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs):
+class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -3555,6 +3556,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if y is None:
                 y = d.structs[nm] = StructDecl()
             z = d.structs[names[i - 1]] if i else None
+            if i == len(layers) and g is not None and z.vt[0][1] < env.groups[g][0][1]:
+                g = None        # named by another class that has the same (empty) destructor
             y.vt = tuple(env.groups[g]) if g is not None else z.vt
             y.dtor, y.family = True, True
             y.pairs = env.pairs.get(g) or z.pairs
@@ -3587,6 +3590,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 (last if o >= end and not last.extra else cs[-1]).items[o] = v
         if base is not None and not last.extra:
             cs[-1].size = max(cs[-1].size, min(last.items, default=0) & ~7)
+        self.nest(cs)
         if self.opts.get("holes"):
             # A thunk's `this` is a member's address of the class before it: clang makes one address of both where
             # an array covers it (src/gflib3/Unk_239a360.h).
@@ -3617,10 +3621,20 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.plan is not None:
             self.inline_getters(d, names)
 
+    def nest(self, cs):
+        """The members from the offset `nest` on in a struct of their own: clang makes the address of that struct
+        first and the last member's from it, where a D2 destroys them in turn, but not in its thunks."""
+        self.maybe_nests = [o for c in cs if not c.extra for o in sorted(c.items) if not o % 8 and len(c.items) > 1]
+        for c in cs:
+            if (o := self.opts.get("nest")) in c.items and not c.extra:
+                c.nests[o] = (max(k + max(1, w) for k, (w, _) in c.items.items()) - o + 7) & ~7
+
     def member_class(self, d):
         """The class of a virtual function written as its member: on a placeholder base for each vptr, or,
         when its destructor is implicit, on the base whose destructor it is."""
         env, p = self.env, self.plan
+        if p.chain is not None:
+            return self.bodies_in_class(d)
         g, nm = p.group, env.class_name(p.group)
         x = d.structs[nm]
         self.vtables(x, g)
@@ -4469,6 +4483,7 @@ class StructDecl:
         self.needs = set()      # the classes that must be complete before it
         self.key = None         # the slot of the function written as its key function, instead of the destructor
         self.implicit = False   # no destructor declared, or an empty one inline (`body`)
+        self.late = None        # its destructor's body, defined in the class: (what precedes it, text)
         self.twins = {}         # (offset, slot) of a secondary table -> the primary slot of the same function
 
     def merged(self, o):
@@ -4483,7 +4498,7 @@ class StructDecl:
             return None
         if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor or self.family != o.family
                                  or self.known != o.known or self.body != o.body or self.key != o.key
-                                 or self.implicit != o.implicit or self.twins != o.twins or self.sides != o.sides):
+                                 or self.implicit != o.implicit or self.twins != o.twins or self.sides != o.sides or self.late != o.late):
             return None
         a, b = (self, o) if self.vt else (o, self)
         x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
@@ -4491,7 +4506,7 @@ class StructDecl:
         x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
         x.sides = a.sides
         x.extra, x.body, x.holes = a.extra, a.body, self.holes | o.holes
-        x.key, x.implicit, x.twins = a.key, a.implicit, a.twins
+        x.key, x.implicit, x.twins, x.late = a.key, a.implicit, a.twins, a.late
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
             return None
         x.size = self.size or o.size
@@ -4703,7 +4718,9 @@ class StructDecl:
         if self.family:             # the key function first
             if self.key is not None:
                 lines.append(f"    {self.vf(self.key)}")
-            if self.body and self.implicit:
+            if self.late:
+                lines.append(f"    {self.late[0]}~{me}() {self.late[1]}")
+            elif self.body and self.implicit:
                 lines.append(f"    ~{me}() {{}}")
             elif self.dtor and not self.implicit:
                 lines.append(f"    {'inline ' * self.body}~{me}();")
@@ -4847,8 +4864,15 @@ class Decls:
             order.append(n)
         for n in structs:
             visit(n)
-        done = set()
+        # after what the destructors defined in them use
+        late = []
         for n in order:
+            if structs[n].late or structs[n].base in late or structs[n].needs & {*late}:
+                late.append(n)
+        out += [f"struct {n};" for n in late if n.isidentifier()]
+        done = {*late}
+
+        def declare(n):
             x = structs[n]
             t = x.text(n, {x.base: structs[x.base].end() if x.base in structs else KNOWN[x.base].size} if x.base else None)
             for m in re.findall(r"\bUnk_\w+", t):
@@ -4857,7 +4881,12 @@ class Decls:
                     done.add(m)
             done.add(n)
             out.append(t)
+        for n in order:
+            if n not in late:
+                declare(n)
         # what <map> has is declared there
         out += [x for x in self.ext.values() if "<map>" not in self.includes or not re.search(r" __tree_\w+\(", x)]
         out += self.bodies.values()
+        for n in late:
+            declare(n)
         return "\n".join(out)
