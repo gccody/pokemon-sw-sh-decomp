@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from .env import BYVALUE, ENUMS, components, forward, nontrivial
 from .ir import LiftError, Val
@@ -2184,7 +2185,7 @@ class Emitter:
             self.fret = self.return_type()
         elif ret == "tail":
             self.fret = self.opts.get("tailret") or "void"
-        inner = ""
+        self.bodies = {}
         for g, stmts in (self.layers or ((), ()))[0][:0:-1]:
             # a base's destructor that was inlined
             x0 = self.f.args["x0"].n
@@ -2192,7 +2193,7 @@ class Emitter:
             c = self.env.class_name(g)
             self.names[x0] = (f"static_cast<{sig.cls}*>(this)", 16, sig.cls + "*")
             ls = self.render(self.stmts(self.shape.strip(stmts), ()), [])
-            inner += f"inline {c}::~{c.rsplit('::')[-1]}() {{\n" + "\n".join(ls) + "\n}\n\n"
+            self.bodies[c] = f"inline {c}::~{c.rsplit('::')[-1]}() {{\n" + "\n".join(ls) + "\n}\n"
             self.names[x0] = mine
             self.places, self.once, self.marks = {}, set(), {}
         lines = self.render(self.stmts(tree, ()), body)
@@ -2554,6 +2555,7 @@ class Emitter:
             self.ctor_class(d, sig.cls)
         if self.layers is not None:
             self.dtor_classes(d)
+            d.bodies = self.bodies
         for t, (cal, rt) in self.callees.items():
             nr = "[[noreturn]] " if self.env.noreturn(t) else ""
             if cal.cls:
@@ -2577,11 +2579,12 @@ class Emitter:
             self.type_getters(d, methods)
         for nm in sorted({*d.structs, *d.types} & KNOWN.keys()):
             k = known(nm)
-            d.includes.add(f"<{k.header}>")
+            ours = (Path(__file__).parents[2] / "src" / k.header).exists()
+            d.includes.add(f'"{k.header}"' if ours else f"<{k.header}>")
             d.types -= k.provides
             for x in k.provides & d.structs.keys():
                 del d.structs[x]
-            for key in [key for key in d.ext if "nn::" in d.ext[key] or "namespace nn" in d.ext[key]]:
+            for key in [key for key in d.ext if ours or "nn::" in d.ext[key] or "namespace nn" in d.ext[key]]:
                 f = re.search(r"(\w+)\(", d.ext[key][d.ext[key].rindex("{") + 1 if "{" in d.ext[key] else 0:])
                 if f and re.search(rf"\b{f.group(1)}\(", k.text):
                     del d.ext[key]
@@ -2936,12 +2939,16 @@ class Decls:
     def __init__(self):
         self.includes, self.types, self.structs, self.ext = set(), set(), {}, {}
         self.raw = {}       # definitions by name, before the structs: the type getters' parts
+        self.bodies = {}    # class -> its inline destructor
 
     def merged(self, o):
         """The declarations of both, None where they conflict."""
         d = Decls()
         d.includes, d.types = self.includes | o.includes, self.types | o.types
-        d.structs, d.ext, d.raw = dict(self.structs), dict(self.ext), dict(self.raw)
+        d.structs, d.ext, d.raw, d.bodies = dict(self.structs), dict(self.ext), dict(self.raw), dict(self.bodies)
+        for k, v in o.bodies.items():
+            if d.bodies.setdefault(k, v) != v:
+                return None
         for k, v in o.raw.items():
             if d.raw.setdefault(k, v) != v:
                 return None
@@ -2999,4 +3006,5 @@ class Decls:
             done.add(n)
             out.append(t)
         out += self.ext.values()
+        out += self.bodies.values()
         return "\n".join(out)

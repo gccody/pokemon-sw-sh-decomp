@@ -29,6 +29,8 @@ CHEAP = {"local", "const", "arg", "phi", "addr", "got", "fconst", "zext", "trunc
 
 EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear")
 CALLS = ("call", "made")
+# what a registered object's destructor is made of (src/unsorted/registry/Unk_236d228.h)
+REGISTERED_VT, TABLE_LOCK, TABLE_WAKE, UNREGISTER = 0x236D228, 0x65F110, 0x5CF8E0, 0x3340
 TWICE = ("fmin", "fmax", "fminnm", "fmaxnm")       # written with their operands twice
 
 
@@ -85,6 +87,62 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                         b.ops.sort(key=lambda e: e.n)
                 else:
                     b.ops.remove(v)
+
+    def registered(self):
+        """An inlined destructor of a registered object (src/unsorted/registry/Unk_236d228.h), from the
+        store of its vptr to the call that wakes who waits for the table's lock, as a call of it."""
+        for b in list(self.f.blocks):
+            for v in list(b.ops):
+                if v.op == "vinit" and v.imm[0] == REGISTERED_VT and b in self.f.blocks and v in b.ops:
+                    self.unregister(b, v)
+
+    def unregister(self, b, v):
+        i = b.ops.index(v)
+        if [e.imm for e in b.ops[i + 1:i + 2] if e.op == "call"] != [self.env.base + TABLE_LOCK]:
+            return
+        inside, work, end = set(), [b], None
+        while work:
+            x = work.pop()
+            ops = x.ops[i + 1:] if x is b else x.ops
+            e = next((e for e in ops if e.op == "call" and e.imm == self.env.base + TABLE_WAKE), None)
+            if e is not None:
+                if end not in (None, (x, e)):
+                    return
+                end = x, e
+                continue
+            for s in x.succ:
+                if s is b:
+                    return
+                if s not in inside:
+                    inside.add(s)
+                    work.append(s)
+        if end is None or end[0] is b:
+            return
+        last, wake = end
+        gone = inside | {last}
+        after = last.ops[last.ops.index(wake) + 1:]
+        made = {p.n for x in gone for p in x.phis} | {e.n for x in inside - {last} for e in x.ops}
+        if any(p not in gone | {b} for x in gone for p in x.pred) or any(
+                self.resolve(a).n in made for e in after for a in e.a):
+            return
+        obj = v.a[0]
+        if v.imm[1]:
+            obj = Val("add", [obj, Val("const", (), 8, v.imm[1])], 8, blk=b)
+            obj.n = v.n - 0.5
+        c = Val("call", [obj], 8, self.env.base + UNREGISTER, blk=b)
+        c.n, c.pc = v.n, v.pc
+        b.ops = [*b.ops[:i], c, *after]
+        for e in after:
+            e.blk = b
+        b.term, b.succ, b.cases, b.default = last.term, last.succ, last.cases, last.default
+        if b.term == ("tail", wake):
+            b.term = ("tail", c)
+        for r in ("ret_x0", "ret_d0"):
+            if hasattr(last, r):
+                setattr(b, r, getattr(last, r))
+        for s in b.succ:
+            s.pred = [b if p is last else p for p in s.pred]
+        self.f.blocks = [x for x in self.f.blocks if x not in gone]
 
     def rebase(self):
         """A this-adjusting thunk with its function inlined: the object starts before the argument.
@@ -968,6 +1026,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         rets = [b for b in self.f.blocks if b.term[0] == "ret"]
         tails = [b for b in self.f.blocks if b.term[0] == "tail"]
         mode = self.o["ret"]
+        if self.f.addr - self.env.base in getattr(self.env, "destroys", ()) and not self.o.get("plain"):
+            mode = "void"       # a destructor
         self.ret = None
 
         def leaves(v, seen):
@@ -1563,7 +1623,9 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
     def argument(self, v):
         """Whether v is an argument of a virtual call on an object loaded in the same block: the source
         read it before the object, as a function inlined around the call does."""
-        while v.op in ("load", "shl", "add", "mul", "zext", "sext", "trunc") and len(v.uses) == 1:
+        if v.op == "sub":
+            return False        # (end - begin) is computed in the call, from an end read before
+        while v.op in ("load", "shl", "add", "sub", "mul", "zext", "sext", "trunc") and len(v.uses) == 1:
             u = v.uses[0]
             if u.op in CALLS:
                 if u.blk is not v.blk or not u.snap or u.a.index(v) < 2:
@@ -1672,6 +1734,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.kinds()
         self.vcalls()
         self.vinits()
+        self.registered()
         self.rebase()
         if self.o["rejoin"]:
             self.rejoin()

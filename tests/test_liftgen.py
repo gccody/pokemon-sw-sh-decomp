@@ -502,3 +502,59 @@ def test_function_pointer_argument():
     env = {"callees": {CALLEE: Sig("Unk_2000", ["void (*)(void*)"], ret="void")}}
     _, func = lift([0x14000000 | (CALLEE - ADDR) // 4], ["void*"], {"ret": "void"}, **env)
     assert "Unk_2000(reinterpret_cast<void (*)(void*)>(" in func
+
+
+def test_registered_object_is_unregistered_by_its_destructor(monkeypatch):
+    # x19->vptr = the registered object's; lock(); if (x19->field_8) f(); wake(); x19->field_10 = 0;
+    from lift import shape
+    lock, wake, unregister = BASE + 0x3000, BASE + 0x4000, BASE + 0x6000
+    for k, a in (("REGISTERED_VT", BASE + VTABLE), ("TABLE_LOCK", lock), ("TABLE_WAKE", wake), ("UNREGISTER", unregister)):
+        monkeypatch.setattr(shape, k, a - BASE)
+    slot = BASE + 0x9000
+    page = (slot >> 12) - (ADDR >> 12)
+
+    def bl(i, a):
+        return 0x94000000 | (a - ADDR - 4 * i) // 4 & 0x3FFFFFF
+
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0x90000000 | (page & 3) << 29 | page >> 2 << 5 | 8,
+             ldr_x(8, 8, 0), add_x(8, 8, 16), str_x(8, 19, 0), bl(8, lock), ldr_x(8, 19, 8), cbz_x(8, 2), bl(11, CALLEE),
+             bl(12, wake), str_x(31, 19, 0x10), 0xA9417BFD, 0xA8C24FF4, RET]
+    env = {"callees": {a: Sig(f"Unk_{a - BASE:x}", p) for a, p in (
+        (lock, []), (wake, []), (CALLEE, []), (unregister, ["void*"]))}, "got": {slot: BASE + VTABLE}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "Unk_6000(self);" in func and "field_10 = 0;" in func
+    assert "if (" not in func and "Unk_3000" not in func and "Unk_4000" not in func
+    words[7] = str_x(8, 19, 8)      # no registered object's vptr at its start: the member at 8
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "field_8);" in func or " + 0x8" in func or "+ 8" in func
+
+
+def test_destructor_bodies_of_bases():
+    d, e = Decls(), Decls()
+    d.bodies["Unk_1"] = "inline Unk_1::~Unk_1() {\n}\n"
+    assert d.text().endswith("inline Unk_1::~Unk_1() {\n}\n") and d.merged(e).bodies == d.bodies
+    e.bodies["Unk_1"] = "inline Unk_1::~Unk_1() {\n    field_8 = 0;\n}\n"
+    assert d.merged(e) is None
+
+
+def test_unwrite(tmp_path, functions_csv, capsys):
+    path = functions_csv("7100001000,4,7100001000,4,common,O,_Z8Unk_1000v", "7100002000,4,7100002000,4,common,O,_Z8Unk_2000v",
+                         "7100003000,4,7100003000,4,common,O,_Z8Unk_3000v", "7100004000,4,7100004000,4,common,O,_Z8Unk_4000v")
+    data = tmp_path / "data"
+    data.mkdir(exist_ok=True)
+    if path != data / "functions.csv":
+        path.rename(data / "functions.csv")
+    d = liftgen.out_dir("", tmp_path)
+    d.mkdir(parents=True)
+    (d / "Unk_1000.cpp").write_text(
+        "// Scope: common\n\nvoid Unk_9000();\n\n// 0x7100001000\nvoid Unk_1000() {\n    Unk_9000();\n}\n\n"
+        "// 0x7100003000\nvoid Unk_3000() {\n}\n")
+    (d / "Unk_2000.cpp").write_text("// Scope: common\n\nvoid Unk_1000();\n\n// 0x7100002000\nvoid Unk_2000() {\n    Unk_1000();\n}\n")
+    want = tmp_path / "a.txt"
+    want.write_text("0x7100001000\n0x7100004000\n")
+    assert liftgen.cmd_unwrite(liftgen.argparse.Namespace(addresses=want), tmp_path) == 0
+    assert capsys.readouterr().out.split() == ["0x7100001000", "0x7100002000"]
+    assert [p.name for p in d.iterdir()] == ["Unk_3000.cpp"]
+    assert "Unk_9000" not in (d / "Unk_3000.cpp").read_text()
+    rows = (data / "functions.csv").read_text().splitlines()[1:]
+    assert [r.split(",")[-2:] for r in rows] == [["U", ""], ["U", ""], ["O", "_Z8Unk_3000v"], ["O", "_Z8Unk_4000v"]]

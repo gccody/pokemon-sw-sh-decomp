@@ -4,6 +4,8 @@
     python tools/liftgen.py scan --max 256                   # what it can lift, and why not the rest
     python tools/liftgen.py try 0x7100795a20 --show          # one function: its C++ and how it compares
     python tools/liftgen.py search --max 256 --out found.pickle   # every variant of every candidate, compiled
+    python tools/liftgen.py write found.pickle               # its matches as files, their names in functions.csv
+    python tools/liftgen.py unwrite addresses.txt            # functions out of those files, unnamed and U again
 
 Where leafgen.py lifts straight-line code (and a few shapes with one or two
 branches), this lifts whole control-flow graphs: tools/lift/ir.py makes SSA
@@ -440,8 +442,8 @@ HEAD = """// Scope: common
 """
 
 
-def out_dir(area: str) -> Path:
-    return ROOT / {"wwise": "lib/wwise/lifted", "middleware/nex": "lib/nex/lifted", "middleware/pia": "lib/pia/lifted",
+def out_dir(area: str, root: Path = ROOT) -> Path:
+    return root / {"wwise": "lib/wwise/lifted", "middleware/nex": "lib/nex/lifted", "middleware/pia": "lib/pia/lifted",
                    "middleware-nw": "lib/nx_middleware/lifted"}.get(area, "src/unsorted/lifted")
 
 
@@ -602,6 +604,40 @@ def cmd_write(args) -> int:
     return 0
 
 
+def cmd_unwrite(args, root: Path = ROOT) -> int:
+    """Functions out of the files `write` made, unnamed and unmatched again, with those of the same
+    files that call them: for a function first written as another kind (a destructor as a free function,
+    which its thunks and its D0 can't come from). Their addresses are printed, to search again."""
+    import claims
+    from common import read_functions_csv, write_functions_csv
+    path = root / "data" / "functions.csv"
+    rows = read_functions_csv(path)
+    by_addr = {r.sword + BASE: r for r in rows if r.sword is not None}
+    dirs = {out_dir(a, root) for a in ("", "wwise", "middleware/nex", "middleware/pia", "middleware-nw")}
+    want = {int(x, 16) for x in args.addresses.read_text().split()}
+    texts = [p.read_text(encoding="utf-8") for d in dirs if d.exists() for p in sorted(d.glob("*.cpp"))]
+    defs = {}       # address -> the definition with its comment
+    for t in texts:
+        lines = t.split("\n")
+        for b in claims.blocks(t):
+            for a in claims.def_addresses(lines, b) if b.kind in ("def", "free") else ():
+                defs[a] = "\n".join(lines[b.lead:b.end])
+    gone, new = set(), want & set(defs)
+    while new:
+        gone |= new
+        named = re.compile("|".join(rf"\bUnk_{a - BASE:x}\b" for a in sorted(new)))
+        new = {a for a, t in defs.items() if a not in gone and named.search(t)}
+    for d in dirs:
+        claims.drop(gone, d, root)
+    for a in gone:
+        by_addr[a].name, by_addr[a].status = "", "U"
+    write_functions_csv(path, rows)
+    for a in sorted(gone):
+        print(f"{a:#x}")
+    print(f"{len(gone)} functions unwritten, {len(want - gone)} aren't in liftgen's files", file=sys.stderr)
+    return 0
+
+
 def _lift_job(x):
     a, opts = x
     try:
@@ -668,6 +704,8 @@ def main(argv=None) -> int:
         p.add_argument("--out", type=Path)
     p = sub.add_parser("write")
     p.add_argument("results", type=Path, nargs="+")
+    p = sub.add_parser("unwrite")
+    p.add_argument("addresses", type=Path, help="a file of addresses")
     sub.add_parser("refine")
     p = sub.add_parser("try")
     p.add_argument("addr", type=lambda s: int(s, 16))
@@ -675,6 +713,8 @@ def main(argv=None) -> int:
     p.add_argument("--diff", action="store_true")
     p.add_argument("--opts", type=json.loads)
     args = ap.parse_args(argv)
+    if args.cmd == "unwrite":
+        return cmd_unwrite(args)
     setup()
     if args.cmd == "refine":
         return refine()
