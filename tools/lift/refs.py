@@ -21,7 +21,7 @@ pointer it has loaded: clang doesn't see that the copy is null after the test, a
 the register on where it would pass zero for a reference made from a pointer. `again` tells the two apart."""
 from __future__ import annotations
 
-from .ir import RETS, Val
+from .ir import RETS, Block, Val
 from .labels import NAME
 
 REF = "Unk_239a418_Ref<"
@@ -225,6 +225,31 @@ class Refs:
                 b.ops = [v for v in b.ops if v.op != "load" or v.n in used or self.frame(v.a[0]) not in slots and self.label_of(v) is None]
         return slots
 
+    def ends_same(self, a, x, n, y, i) -> bool:
+        """Whether x, returned by a, is what n returns coming from its i-th predecessor, or what the release in a left."""
+        x, y = self.resolve(x), self.resolve(y)
+        if y.op == "phi" and y.blk is n:
+            y = self.resolve(y.a[i])
+        return x is y or x.op == y.op == "const" and x.imm == y.imm or x.op == "undef" or \
+            x.op == "callres" and self.resolve(x.a[0]) in a.ops
+
+    def last_ends(self):
+        """The last release before a return that others share: clang gave it a `ret` of its own. Back to the shared one."""
+        for b in self.f.blocks:
+            r = self.null_test(b)
+            if r is None or r[1] is r[2]:
+                continue
+            q, a, n = r
+            if a.pred != [b] or a.term != ("ret", None) or n.term != ("ret", None) or any(v.op != "load" for v in n.ops) or \
+                    (k := self.counted(a, q)) is None or k[0] != 3 or k[1] is None:
+                continue
+            i = n.pred.index(b)
+            if all(self.ends_same(a, getattr(a, k), n, getattr(n, k), i) for k in RETS if hasattr(a, k) and hasattr(n, k)):
+                a.term, a.succ = ("goto",), [n]
+                n.pred.append(a)
+                for p in n.phis:
+                    p.a.append(p.a[i])
+
     def read_again(self, b, a, j):
         """The members that the end of the arm a loads although the way past it, from b to j, has them
         still: the source loads them once, in j. {the load: its phi}, or None when a has others."""
@@ -383,6 +408,7 @@ class Refs:
         if self.o["names"]:
             self.hashed_names()
         self.unshare()
+        self.last_ends()
         slots = self.diamonds()
         self.handed(slots)
         self.conversions()
@@ -391,7 +417,7 @@ class Refs:
                 if v.op == "call" and v.sret is not None and (x := self.resolve(v.sret)).op == "local" \
                         and self.returns_ref(v):
                     slots.setdefault(self.frame(x), x)
-        if not slots and not any(v.op == "make" and v.imm in (REF, NAME) for b in self.f.blocks for v in b.ops):
+        if not slots and not any(v.op == "make" and v.imm in (REF, NAME) or v.op == "release" and v.imm == NAME for b in self.f.blocks for v in b.ops):
             return
         self.slots = slots
         self.merge_chains(clean=False)
@@ -528,7 +554,8 @@ class Refs:
             j = arms[0].succ[0] if len(arms[0].succ) == 1 else None
             if j is None or j is b or any(x.pred != [b] or x.term[0] != "goto" or x.succ != [j] for x in arms):
                 continue
-            made = [[v for v in x.ops if v.op != "load"] for x in arms]
+            counts = self.counts_tested(b)
+            made = [[v for v in x.ops if v.op != "load" and v not in counts] for x in arms]
             if any(len(m) != 1 or m[0].op not in ("call", "make") for m in made):
                 continue
             m = [x[0] for x in made]
@@ -545,18 +572,22 @@ class Refs:
                 news.append(inside)
             ii = [j.pred.index(x) for x in arms]
             merged = []
+            test = self.null_test(b)        # the pointer that's null in one of the arms is what's stored there
+            null = [test[0] if test is not None and x is test[2] else None for x in arms]
             for p in j.phis:
                 q = [self.resolve(p.a[i]) for i in ii]
-                if all(y.n in inside or v.op == "make" and (y is self.resolve(v.a[1]) or self.zero(y) and self.zero(v.a[1]))
-                       for y, inside, v in zip(q, news, m)):
+                if all(y.n in inside or v.op == "make" and (y is self.resolve(v.a[1]) or (self.zero(y) or y is x) and self.zero(v.a[1]))
+                       for y, inside, v, x in zip(q, news, m, null)):
                     merged.append(p)
                 elif q[0] is not q[1] and self.used(p):
                     ok = False
             if not ok or len(j.pred) != 2 and merged:
                 continue
-            loads = [y for x, v in zip(arms, m) for y in x.ops[:x.ops.index(v)]]
+            loads = [y for x, v in zip(arms, m) for y in x.ops[:x.ops.index(v)] if y not in counts]
             if any(y.a[0] is at for y in loads):
                 continue
+            if counts:
+                b = self.counted_before(b, counts, arms)
             c = b.term[1]
             v = Val("pick", [at, c, self.expression(m[0]), self.expression(m[1])], 8, REF, blk=b)
             v.n, v.pc = m[0].n, m[0].pc
@@ -572,7 +603,7 @@ class Refs:
             if merged:
                 ld = Val("load", [at], 8, (0, 8, False), blk=b)
                 ld.pc = v.pc
-                ld.n = max(y.n for x in arms for y in x.ops)
+                ld.n = max(y.n for x in arms for y in x.ops) + 0.375        # the pick's own number is another's here
                 b.ops.append(ld)
                 for p in merged:
                     p.op, p.a = "copy", [ld]
@@ -589,6 +620,32 @@ class Refs:
             self.f.blocks = [x for x in self.f.blocks if x not in arms]
             found = True
         return found
+
+    def counts_tested(self, b):
+        """What counts the references of the pointer that b tests, at the start of the arm where it isn't null: a copy
+        of that reference, whose own null check clang has merged with this one."""
+        t = self.null_test(b)
+        c = next((v for v in t[1].ops if v.op != "load"), None) if t is not None else None
+        r = self.counting(c, t[0]) if c is not None and c.op == "call" and c.snap else None
+        return [*r, c] if r is not None and r[0].imm[0] == 0x10 and all(v in t[1].ops for v in r) else []
+
+    def counted_before(self, b, counts, arms):
+        """b, its test, and the rest after a null check of its own around `counts`: the block with the test, now."""
+        after = Block(b.addr)
+        a = Block(b.addr)
+        q = self.null_test(b)[0]
+        after.term, after.succ, after.pred = b.term, b.succ, [b, a]
+        a.ops, a.term, a.succ, a.pred = counts, ("goto",), [after], [b]
+        for v in counts:
+            v.blk = a
+        test = Val("cond", [q, Val("const", (), q.w, 0, blk=b)], 1, ("ne", "sub"), blk=b)
+        b.term, b.succ = ("cond", test), [a, after]
+        for x in arms:
+            x.ops = [v for v in x.ops if v not in counts]
+            x.pred = [after]
+        i = self.f.blocks.index(b)
+        self.f.blocks[i + 1:i + 1] = [a, after]
+        return after
 
     def reads_out(self, y, j):
         """Whether anything but j's phis reads y."""

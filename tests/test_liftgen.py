@@ -3187,3 +3187,33 @@ def test_references_are_built_in_an_inline_function():
 
     assert unbuilt(["Unk_239a418_Ref<Unk_239a418>(p0->field_58)", "nullptr", '"a"']) == ["p0->field_58", "nullptr", '"a"']
     assert unbuilt(["f(Unk_239a418_Ref<X>(a))", "Unk_239a418_Ref<X>(a) + (b)"]) is None
+
+
+def test_reference_locked_unless_its_handle_is_null(monkeypatch):
+    # Ref r = a0 ? Lock(a0) : Ref(); g(r.m_ptr, 2): on the null path the pointer is a0 itself
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="Unk_239a418_Ref<Unk_3000>"), CALLEE + 0x10: Sig("Unk_2010", ["void*", "u32"])}}
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, cbz_x(0, 15), 0x910023E8, bl(5, CALLEE), ldr_x(0, 31, 8), 0x52800041,
+             bl(8, CALLEE + 0x10), ldr_x(0, 31, 8), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8),
+             0xA9417BFD, 0x910083FF, RET, str_x(31, 31, 8), b(-12)]
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "? Unk_2000(a0) : Unk_239a418_Ref<" in func and func.count("Unk_2010(") == 1 and "Unk_Release" not in func
+    # the same of a copy of the reference to the handle, whose null check is this one
+    words = [0xD100C3FF, 0xA9014FF4, 0xA9027BFD, 0x910083FD, mov_x(19, 0), cbz_x(19, 24), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x10),
+             0xD63F0100, 0x910023E8, mov_x(0, 19), bl(11, CALLEE), ldr_x(0, 31, 8), bl(13, CALLEE + 0x20), ldr_x(0, 31, 8), cbz_x(0, 5),
+             ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8), cbz_x(19, 5), ldr_step(8, 19, 0x48),
+             ldr_x(8, 8, 0x18), mov_x(0, 19), 0xD63F0100, 0xA9427BFD, 0xA9414FF4, 0x9100C3FF, RET, 0xAA1F03E0, str_x(31, 31, 8), b(-18)]
+    env["callees"][CALLEE + 0x20] = Sig("Unk_2020", ["void*"])
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "? Unk_2000(" in func and func.count("vf2()") == func.count("vf3()") == 1 and func.count("Unk_2020(") == 1
+
+
+def test_last_release_with_a_return_of_its_own(monkeypatch):
+    # { Ref l0 = Unk_2000(a0); Unk_2010(l0.m_ptr); }, whose release ends in a `ret` that the null check doesn't go to
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910023E8, bl(4, CALLEE), ldr_x(0, 31, 8), bl(6, CALLEE + 0x10), ldr_x(0, 31, 8),
+             cbz_x(0, 8), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8), 0xA9417BFD, 0x910083FF, RET,
+             0xA9417BFD, 0x910083FF, RET]
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees={
+        CALLEE: Sig("Unk_2000", ["void*"], ret="Unk_239a418_Ref<Unk_3000>"), CALLEE + 0x10: Sig("Unk_2010", ["void*"])})
+    assert "Unk_239a418_Ref<" in func and "vf3" not in func and "if (" not in func
