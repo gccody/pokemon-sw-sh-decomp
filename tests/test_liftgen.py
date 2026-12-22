@@ -3345,3 +3345,49 @@ def test_registered_object_is_registered_by_its_constructor(monkeypatch, helpers
            "got": {page: BASE + VTABLE, page + 8: other}, "plt": {CALLEE - BASE: "abort"}}
     _, func = lift(words, [], sig=Sig("Unk_7000", [], "Unk_7000", kind="ctor"), **env)
     assert func.startswith("Unk_7000::Unk_7000() : Unk_236d228()") and "Unk_3000" not in func and "abort" not in func
+
+
+TLS = BASE + 0x17E9010
+PUSH = [ldr_x(8, 0, 0x80), 0xF100411F, 0x54000002, 0xF8287813, ldr_x(8, 0, 0x80), add_x(8, 8, 1), str_x(8, 0, 0x80), 0xAA0003F5]
+POP = [ldr_x(8, 21, 0x80), 0xD1000508, str_x(8, 21, 0x80)]
+
+
+def in_scope(body, after, monkeypatch, callees, opts=None, **kw):
+    """{ Unk_2771620_Scope s(a0); body } after, with a1 in x20 and the thread's stack in x21"""
+    abort = BASE + 0x9100
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == abort)
+    words = [0xA9BD7BFD, 0xA9014FF4, 0xF90013F5, 0x910003FD, 0xAA0003F3, 0xAA0103F4, bl(6, TLS), *PUSH]
+    words += [bl(len(words) + i, w) if w in callees else w for i, w in enumerate(body)] + POP
+    words += [*after, 0xF94013F5, 0xA9414FF4, 0xA8C37BFD, RET]
+    words[9] |= len(words) - 9 << 5
+    words.append(bl(len(words), abort))
+    return lift(words, ["void*", "void*"], opts, callees={**callees, TLS: Sig("_ZN2nn2os11GetTlsValueENS0_7TlsSlotE", ["u32"]),
+                                                    abort: Sig("abort", [])}, **kw)
+
+
+def test_allocator_made_the_threads_current_one(monkeypatch):
+    text, func = in_scope([0xAA1403E0, CALLEE], [], monkeypatch, {CALLEE: Sig("Unk_2000", ["void*"])})
+    assert func.endswith("{\n    Unk_2771620_Scope s0(a0);\n    Unk_2000(a1);\n}\n"), func
+    assert func.startswith("void ") and "0x10" not in func and "~Unk_2771620_Scope() { m_stack->count--; }" in text
+    _, func = in_scope([0xAA1403E0, CALLEE], [], monkeypatch, {CALLEE: Sig("Unk_2000", ["void*"])}, {"current": False})
+    assert "Unk_2771620_Scope" not in func and "abort" in func
+    # nothing is called in it
+    _, func = in_scope([str_x(31, 20, 8)], [], monkeypatch, {})
+    assert re.search(r"    Unk_2771620_Scope s0\(a0\);\n    \w+->field_8 = 0;\n\}", func), func
+
+
+def test_new_object_whose_constructor_was_inlined(monkeypatch):
+    slot, base = BASE + 0x9000, BASE + 0x3000
+    page = (slot >> 12) - (ADDR >> 12)
+    adrp = 0x90000000 | (page & 3) << 29 | page >> 2 << 5 | 8
+    callees = {CALLEE: Sig("Unk_2000", [], ret="void*"), base: Sig("Unk_3000", [], "Unk_3000", kind="ctor")}
+    # p->field_38 is stored before p->field_28, and what records the allocation among them
+    body = [CALLEE, 0xAA0003F4, base, adrp, ldr_x(8, 8, 0), add_x(8, 8, 16), str_x(8, 20, 0), str_x(31, 20, 0x38), 0x52800808,
+            str_x(20, 20, 0x10), str_x(8, 20, 0x18), str_x(31, 20, 0x28), 0x52800108, str_x(8, 20, 0x20), str_x(19, 20, 8)]
+    text, func = in_scope(body, [], monkeypatch, callees, got={slot: BASE + VTABLE})
+    assert re.search(r"new \(\w+\) Unk_5000\(\);", func), func
+    assert re.findall(r"->(\w+) = ", func) == ["field_8", "field_10", "field_18", "field_20"]
+    assert "inline Unk_5000::Unk_5000() : Unk_3000() {\n    field_28 = 0;\n    field_38 = 0;\n}" in text
+    assert "struct Unk_5000 : Unk_3000 {" in text
+    _, func = in_scope(body, [], monkeypatch, callees, {"inlined": False}, got={slot: BASE + VTABLE})
+    assert "Unk_3000();" in func

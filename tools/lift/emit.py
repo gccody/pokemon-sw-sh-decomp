@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .bases import Bases
 from .blocks import Blocks
+from .built import Built
 from .creators import Creators
 from .ctors import Ctors, built_in_place
 from .env import BYVALUE, CLASSES, ENUMS, NONTRIVIAL, components, forward, member, nontrivial, words
@@ -32,7 +33,7 @@ from .news import text as making
 from .sigs import EMPTY
 from .spawns import STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, labels, rings, safebool, statics, vectors
+from . import absent, argblocks, blank, current, labels, rings, safebool, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -158,7 +159,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs):
+class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -173,6 +174,7 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
         self.free = []       # the parameters that could have the type they're used as (`typed`)
         self.alias = {}
         self.dirty = set()
+        self.more = []       # options that only this function has, to try too (built.py)
         self.spellings = []  # the options a function of a known template has (creators.py)
 
     # ---- types
@@ -1000,7 +1002,7 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
                 if c.a:
                     self.node(c.a[0]).ptr = True
                     st = self.struct(c.a[0])
-                    if st.named is None:
+                    if st.named is None and not any(p.base is c for p in self.plans):
                         st.named = cal.cls
                     ps = [None] + ps
             if c.n in self.shape.taken:
@@ -2709,6 +2711,17 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
                 if was is not None:
                     self.objects[x.n] = was
                 continue
+            if k == "construct":
+                out += self.construct(s[1], here)
+                continue
+            if k in ("enter", "leave"):
+                x = s[1].a[0]
+                if k == "leave" or x.n not in self.shape.scoped:
+                    raise LiftError("current allocator out of its scope")
+                self.scopes[x.n] = nm = f"s{len(self.scopes)}"
+                out.append(("text", f"{current.NAME} {nm}({self.ex(s[1].a[1], 'void*')[0]});", here))
+                self.mention(out[-1][1], here)
+                continue
             if k in ("make", "release") and s[1].imm == NAME:
                 if k == "release" or s[1].a[0].n not in self.shape.scoped:
                     raise LiftError("a name out of its scope")
@@ -2924,6 +2937,7 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
                 c = s[1]
                 if self.result is not None and c.sret is None:      # the result in memory isn't the call's
                     out.append(("text", self.call(c)[0] + ";", here))
+                    self.mention(out[-1][1], here)
                     out.append(("text", f"return {self.result};", here))
                     continue
                 if self.fret != "void":
@@ -3254,6 +3268,8 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
         self.temps_at = {}          # a statement's path -> where its temporaries are
         self.locals_ = set()        # the functions whose address isn't in the GOT
         self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
+        self.scopes = {}            # the scopes of the thread's current allocator (current.py): their names
+        self.plans = []             # the new objects whose constructors were inlined (built.py)
         self.once = set()
         self.packed = set()         # classes passed in registers
         self.bare = set()           # the types of objects declared without an initialiser
@@ -3281,6 +3297,8 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
         self.sig = sig
         if self.opts.get("creators", True) and (made := self.creator(sig) or self.factory(sig) or self.message(sig)) is not None:
             return made
+        if self.opts.get("inlined", True):
+            tree = self.constructions(tree)
         self.params = sig.regs()
         for r, v in self.f.args.items():
             if v.op == "arg" and v.uses and r not in self.params:
@@ -3427,6 +3445,9 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
         if self.result in self.once:        # declared where it's built
             body.remove(f"{self.fret} {self.result};")
         lines = self.render(stmts, body)
+        for p in self.plans:
+            lines = [x.replace(f"(@{p.k}@)", f"({p.args})") for x in lines]
+            self.outlines = {n: x.replace(f"(@{p.k}@)", f"({p.args})") for n, x in self.outlines.items()}
         if self.clayers:
             lines = self.carried(lines)
         for nm in self.aliases if self.ctor is not None and self.computed else ():         # only the base's argument used it
@@ -3865,6 +3886,13 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
                     n = len(lines)
                     block(s[1], "    ", here)
                     lines[n:] = [ind + self.outlined(lines[n:])]
+                elif s[0] == "construct":
+                    n, texts = len(lines), []
+                    for y in s[2]:
+                        block(y[1], "    ", y[-1])
+                        texts.append(lines[n:])
+                        del lines[n:]
+                    self.written_constructor(s[1], texts)
                 elif s[0] == "braces":
                     for nm in s[2]:
                         if nm not in done:
@@ -4128,7 +4156,17 @@ class Emitter(Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Ti
             d.bodies = self.bodies
         elif self.plan is not None:
             self.member_class(d)
+        if self.plans:
+            self.constructed_classes(d)
         d.bodies = d.bodies | self.outlines
+        if self.scopes:
+            d.bodies = {current.NAME: current.TEXT, **d.bodies}
+            t = self.env.base + current.TLS
+            if self.callees.get(t, ("", "void"))[1] == "void":
+                self.callees[t] = self.env.callee(t), current.RESULT + "*"
+            d.types |= {"nn::os::TlsSlot"} | ({current.RESULT} - d.structs.keys())
+            d.includes.add("<stdlib.h>")
+            d.ext.setdefault("Unk_2771620", "extern u32 Unk_2771620;")
         if self.instanced:
             d.bodies = {"Unk_GetInstance": INSTANCE, **d.bodies}
             for t, ret in ((INDEX, "u32*"), (REPORT, "void")):

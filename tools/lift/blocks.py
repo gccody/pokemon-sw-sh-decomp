@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-LISTS = {"if": (2, 3), "loop": (1,), "dowhile": (1,), "while": (2,), "scope": (1,), "inline": (1,)}
+LISTS = {"if": (2, 3), "loop": (1,), "dowhile": (1,), "while": (2,), "scope": (1,), "inline": (1,), "construct": (2,), "layer": (1,)}
 
 
 class Blocks:

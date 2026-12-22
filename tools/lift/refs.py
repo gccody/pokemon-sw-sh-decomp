@@ -93,6 +93,7 @@ inline T* Unk_Copied(T* const& other) {
     return ptr;
 }"""
 EXITS = ("ret", "break", "continue", "goto", "tail")
+ENDS = ("release", "leave")
 
 
 class Refs:
@@ -745,6 +746,8 @@ class Refs:
     # ---- the rest: named, each in its scope
     def built(self, s):
         """The slot of a reference that the statement s builds, None for others."""
+        if s[0] == "enter":         # current.py
+            return s[1].a[0]
         if s[0] in ("make", "pick") and s[1].imm in (REF, NAME):
             x = s[1].a[0]
         elif s[0] == "call" and s[1].sret is not None:
@@ -763,7 +766,7 @@ class Refs:
         return [x for x in s if isinstance(x, list) and s[0] in ("loop", "dowhile", "while", "scope", "block")]
 
     def touches(self, stmts, x):
-        return any(s[0] == "release" and self.resolve(s[1].a[0]) is x or self.built(s) is x or any(
+        return any(s[0] in ENDS and self.resolve(s[1].a[0]) is x or self.built(s) is x or any(
             self.touches(y, x) for y in self.lists(s)) for s in stmts)
 
     def null_arm(self, c, x):
@@ -783,13 +786,13 @@ class Refs:
         out = []
         for i, s in enumerate(stmts):
             rest = stmts[i + 1:]
-            if s[0] == "release" and self.resolve(s[1].a[0]) is x:
+            if s[0] in ENDS and self.resolve(s[1].a[0]) is x:
                 if top:
                     return out, rest, "closed"
                 if not rest:
                     return out, [], "closed"
-                if all(y[0] in ("release", "ret") or not loop and y[0] in ("break", "continue") for y in rest) \
-                        and rest[-1][0] != "release":
+                if all(y[0] in (*ENDS, "ret") or not loop and y[0] in ("break", "continue") for y in rest) \
+                        and rest[-1][0] not in ENDS:
                     return out + rest, [], "left"
                 return None
             if self.built(s) is x or s[0] == "label":
@@ -884,7 +887,7 @@ class Refs:
         """The slots some release of which is left outside a scope."""
         out = set()
         for s in stmts:
-            if s[0] == "release":
+            if s[0] in ENDS:
                 out.add(self.resolve(s[1].a[0]).n)
             for y in self.lists(s):
                 out |= self.loose(y)

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from .ir import Val
 
+PAIRS = 0x200       # what `stp` can't reach: each word there has a store of its own
+
 
 def units(ops):
     """The stores of one instruction as one: [offset, size, the stores]."""
@@ -46,7 +48,7 @@ def falling(us):
         end = at + k
         if lo <= at and end <= hi:
             continue
-        if end != lo and not (len(run) == 1 and size < 16 and lo < end < lo + size) or k not in (8, 16) or len(run) > 1 and size == 8:
+        if end != lo and not (len(run) == 1 and size < 16 and lo < end < lo + size) or k not in (8, 16) or len(run) > 1 and size == 8 and lo < PAIRS:
             break
         run.append(u)
     return run
@@ -59,6 +61,8 @@ class Zeroes:
         for b in self.f.blocks:
             run: dict[int, tuple] = {}
             for v in [*b.ops, None]:
+                if v is not None and v.op == "vinit" and self.entered:
+                    continue            # moved up or down between them
                 if v is None or v.op != "load" and v.op in self.effects and v.op != "store":
                     for base, ws in run.values():
                         self.cleared_runs(b, base, units(ws))
@@ -90,6 +94,9 @@ class Zeroes:
         c = Val("clear", [d], hi - lo, hi - lo, blk=b)
         c.n, c.pc = first.n, first.pc
         gone = set(mine)
+        if any(v.op == "vinit" and v.a[0] is base and first.n < v.n < last.n for v in b.ops):
+            c.n = last.n            # an object's vptrs come before its members
+            first = last
         b.ops = [c if v is first else v for v in b.ops if v is first or v not in gone]
 
     def zeroes_twice(self):

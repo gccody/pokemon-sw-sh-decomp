@@ -21,6 +21,7 @@ from .callables import Callables
 from .casts import Casts
 from .bitreads import BitReads
 from .compared import Compared
+from .current import Current
 from .counts import Counts
 from .early import Early
 from .exits import Exits
@@ -67,15 +68,15 @@ from .vectors import F2, F4, OPS, defined, settle, views
 from .zeroes import Zeroes
 from .webs import rvalues, webs
 
-PURE = {"rebase", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv", "urem", "srem", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
+PURE = {"rebase", "scope", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv", "urem", "srem", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
         "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "memptr", "memfn", "fconst",
         "pair", "clz", "rev", "rbit", "rev16", "bits", "fadd", "fsub", "fmul", "fdiv", "fneg", "fabs", "fsqrt", "fcvt",
         "fmax", "fmin", "fmaxnm", "fminnm", "fnmul", "frintm", "frintp", "frintz", "frinta", "scvtf", "ucvtf",
         "fcvtzs", "fcvtzu", "iskind", "ismember", "safebool", "umulh", "smulh", "grow", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local", "null", "several", "part", *OPS}
-CHEAP = {"vconst", "local", "null", "const", "arg", "phi", "addr", "got", "memptr", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
+CHEAP = {"vconst", "scope", "local", "null", "const", "arg", "phi", "addr", "got", "memptr", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
-EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc", "record", "visit", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext")
+EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc", "record", "visit", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "enter", "leave")
 CALLS = ("call", "made")
 STAY = ("ret", "tail", "trap")
 # what a registered object's destructor is made of (src/unsorted/registry/Unk_236d228.h)
@@ -87,7 +88,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results):
+class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -102,7 +103,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "evens": True, "names": True, "wide": True, "inits": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "evens": True, "names": True, "wide": True, "inits": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.null_pointers = set()  # the stores of zero that are a pointer's (zeroes.py)
@@ -2062,7 +2063,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         """Whether all that b computes can be written inside its condition."""
         c = b.term[1]
         for v in b.ops:
-            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "hash", "text", "built", "instance", "treenext"):
+            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "hash", "text", "built", "instance", "treenext", "enter", "leave"):
                 return False
         inside = set()
 
@@ -2342,7 +2343,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                 q = v.uses[0]           # set at the end of the way it comes from
                 at = [p for p, x in zip(q.blk.pred, q.a) if x is v]
                 return (at[0], end) if len(at) == 1 else None
-            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "visit", "release", "text", "built"):
+            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "visit", "release", "text", "built", "enter", "leave"):
                 return (v.blk, v.n)
             if v.op == "call":
                 return (v.blk, v.n)
@@ -2355,7 +2356,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
 
         first = set()
         # in reverse program order, so that users are decided first
-        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "text", "built")), key=lambda v: -v.n)
+        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "text", "built", "enter", "leave")), key=lambda v: -v.n)
         for v in vals:
             if v.op == "rebase" or v.n in self.pinned and self.o["pins"]:
                 self.mat.add(v.n)
@@ -2667,6 +2668,9 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
             self.cast_down()
         if self.o["news"]:
             self.news()
+        self.entered = False
+        if self.o["current"]:
+            self.current()
         if self.o["rejoin"]:
             self.released_last()
             if self.o["recursion"] and not self.recursions() and self.o["recursed"]:
@@ -2865,7 +2869,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         if self.o["neat"]:
             if self.ret is None and not self.memory:
                 tree = self.strip(tree)
-        if self.slots or self.hashed_objects:
+        if self.slots or self.hashed_objects or self.entered:
             tree = self.scoping(tree)
         if self.regains or self.o["regained"] and len({x.imm[0] for x in self.all if x.op == "local"}) < sum(x.op == "local" for x in self.all):
             tree = self.blocks_of(tree)
@@ -2959,7 +2963,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         for v in vals:
             if v is tail:
                 continue
-            if v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "visit", "release", "text", "built"):
+            if v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "visit", "release", "text", "built", "enter", "leave"):
                 out.append((v.op, v))
             elif v.op in ("make", "pick"):
                 out.append((v.op, v))
@@ -3581,6 +3585,6 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext"):
+        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "enter", "leave"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))
