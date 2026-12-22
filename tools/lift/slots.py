@@ -1,0 +1,127 @@
+"""A stack slot that clang gave to several objects whose scopes don't meet, as that many objects."""
+from __future__ import annotations
+
+from .ir import Val
+
+WRITES = ("store", "clear", "copy16")
+
+
+class Slots:
+    """A part of shape.py's `Shaper`."""
+
+    def relive(self, cls, size):
+        """Objects of the class `cls` that share their slot with others: each builder begins an object,
+        and so does the first plain store after one. What reads the slot belongs to the objects that
+        reach it, which are then one."""
+        starts = {self.frame(t[0]) for b in self.f.blocks for v in b.ops
+                  if (t := self.builder(v)) is not None and t[1] == cls}
+        for at in sorted(x for x in starts if x is not None):
+            self.relive_slot(at, size)
+
+    def started(self, v):
+        """What the effect v builds, by a constructor too: (its address, its class or None), None for others."""
+        if (t := self.builder(v)) is not None:
+            return t
+        cal = self.env.callee(v.imm) if v.op == "call" and not v.snap and v.imm is not None else None
+        return (self.resolve(v.a[0]), cal.cls) if cal is not None and cal.kind == "ctor" and v.a else None
+
+    def within(self, v, at, size):
+        """What v is relative to the slot, None for another value."""
+        f = self.frame(v) if v is not None else None
+        return f - at if f is not None and at <= f < at + size else None
+
+    def touch(self, b, state, at, size, group=None, owner=None, rep=None):
+        """What reaches the end of b from `state`: {(the effect that began an object, whether it's a plain
+        store)}. With `group`, what reads the slot is noted."""
+        for v in b.ops:
+            here = [x for x in (*v.a, v.sret) if self.within(x, at, size) is not None]
+            if not here:
+                continue
+            t = self.started(v)
+            into = self.within(t[0], at, size) if t is not None else None
+            plain = v.op in WRITES and self.within(v.a[0], at, size) is not None and not any(k for _, k in state)
+            if group is not None:
+                if (into is None or len(here) > 1) and not plain and state:
+                    for n, _ in state:
+                        group[rep(n)] = rep(next(iter(state))[0])
+                    owner[v.n] = next(iter(state))[0]
+                if into == 0 or plain:
+                    group.setdefault(v.n, v.n)
+            if into == 0 or plain:
+                state = frozenset({(v.n, plain)})
+        return state
+
+    def reaching(self, at, size):
+        into, outs, work = {self.f.entry: frozenset()}, {}, [self.f.entry]
+        while work:
+            b = work.pop()
+            outs[b] = self.touch(b, into[b], at, size)
+            for s in b.succ:
+                if s not in into or not outs[b] <= into[s]:
+                    into[s] = into.get(s, frozenset()) | outs[b]
+                    work.append(s)
+        return into, outs
+
+    def merged(self, b, outs, at, size):
+        """Whether b reads the slot, which holds one of several objects there: clang merged what each
+        path does with its own."""
+        states = [outs[p] for p in b.pred if p in outs]
+        if len(states) < 2 or len(b.ops) > 24 or b.term[0] not in ("goto", "cond", "ret") or not all(states) or all(
+                x & y for x in states for y in states) or any(self.dominates(b, p) for p in b.pred):
+            return False
+        seen, work = set(), [b]
+        while work:
+            x = work.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            for v in x.ops:
+                t = self.started(v)
+                if any(self.within(y, at, size) is not None for y in (v.a if t is None or v.sret is not None else v.a[1:])):
+                    return v.op not in WRITES or any(k for s in states for _, k in s)
+                if t is not None and self.within(t[0], at, size) == 0:
+                    break
+            else:
+                work += x.succ
+        return False
+
+    def relive_slot(self, at, size):
+        ops = {v.n for b in self.f.blocks for v in b.ops}
+        for v in self.f.vals():
+            if v.n not in ops and v.op not in ("copy", "callres") and self.within(v, at, size) is None and any(
+                    self.within(x, at, size) is not None for x in v.a if x is not None):
+                return              # an address that's more than an operand
+        for _ in range(24):
+            into, outs = self.reaching(at, size)
+            b = next((b for b in self.f.blocks if self.merged(b, outs, at, size)), None)
+            if b is None or not self.unmerge(b):
+                break
+        group, owner = {n: n for state in outs.values() for n, _ in state}, {}
+
+        def rep(n):
+            while group[n] != n:
+                n = group[n]
+            return n
+        for b in self.f.blocks:
+            self.touch(b, into.get(b, frozenset()), at, size, group, owner, rep)
+        fresh = {}
+        for b in self.f.blocks:
+            for v in b.ops:
+                def mine(x, n, b=b):
+                    k = self.within(x, at, size) if x is not None else None
+                    if k is None or n is None:
+                        return x
+                    o = fresh.get(rep(n))
+                    if o is None:
+                        o = fresh[rep(n)] = Val("local", (), 8, (at, 8), blk=self.f.entry)
+                        self.renewed.add(o.n)
+                    return Val("add", [o, Val("const", (), 8, k)], 8, blk=b) if k else o
+                new, old = v.n if v.n in group else None, owner.get(v.n)
+                to = self.started(v)
+                if v.sret is not None:
+                    v.sret = mine(v.sret, new)
+                    v.a = [mine(x, old) for x in v.a]
+                elif to is not None or v.op in WRITES:
+                    v.a = [mine(x, old if i or new is None else new) for i, x in enumerate(v.a)]
+                else:
+                    v.a = [mine(x, old) for x in v.a]

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import struct
+import types
 
 import liftgen
 import pytest
@@ -11,6 +12,9 @@ from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift import search, sigs
 from lift.ir import Builder, LiftError
+from lift.ir import Twice
+from lift.shape import Shaper
+from lift.trees import cut, without
 from lift.names import parse
 
 BASE = 0x7100000000
@@ -37,6 +41,8 @@ class Env:
         self.ctors = {}
         self.guards = {}
         self.img = b""
+        self.text_end = VTABLE
+        self.by_addr = dict.fromkeys(a - BASE for a in self.callees)
 
     def own(self, addr, plain=False):
         return self.sig
@@ -1136,3 +1142,217 @@ def test_loop_tested_at_its_end():
     assert re.search(r"do \{\n\s+if \([^\n]*field_8[^\n]*\) \{\n\s+return (true|1);.*\} while \([^\n]*0x12c\);\n\s+return (false|0);",
                      func, re.S)
     assert "break;" not in func
+def test_alloca():
+    # x9 = (n + 15) & ~15; x8 = sp; x0 = x8 - x9; sp = x0; f(x0)
+    words = [0xA9BF7BFD, 0x910003FD, 0x91003C08, 0x927CED08, 0x910003E9, 0xCB080120, 0x9100001F, bl(7, CALLEE),
+             0x910003BF, 0xA8C17BFD, RET]
+    _, func = lift(words, ["u64"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "p0 = __builtin_alloca(a0);" in func and "Unk_2000(p0);" in func
+
+
+def test_carry_of_an_addition():
+    # adds x8, x0, x1; b.hs end; str x8, [x2]
+    words = [0xAB010008, 0x54000042, str_x(8, 2, 0), RET]
+    _, func = lift(words, ["u64", "u64", "void*"])
+    assert re.search(r"if \(\w+ >= a0\)|if \(\w+ < a0\)", func)
+
+
+HASH_LOOP = [0x3940000A, 0xD284C8A8, 0xF2B08448, 0xF2D39C88, 0xF2F97E48, 0x3400012A, 0xD280366B, 0x91000409, 0xF2C0200B, 0x92401D4A,
+             0xCA0A0108, 0x9B0B7D08, 0x3840152A, 0x35FFFF8A, 0xF9000028, RET]
+
+
+def test_hash_of_a_name():
+    # *x1 = the 64-bit FNV-1a of the string at x0, from the game's basis
+    text, func = lift(HASH_LOOP, ["void*", "void*"], {"ret": "void"})
+    assert "Unk_Hash(static_cast<const char*>(a0));" in func and "while" not in func
+    assert "inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {" in text
+    _, func = lift(HASH_LOOP, ["void*", "void*"], {"ret": "void", "hashes": False})
+    assert "while" in func
+    words = list(HASH_LOOP)
+    words[6] = 0xD280366B ^ 1 << 5      # another prime
+    assert "Unk_Hash" not in lift(words, ["void*", "void*"], {"ret": "void"})[1]
+
+
+def test_zero_of_64_bits():
+    # return x0 ? 1 : 0, with `mov x0, xzr` or `mov w0, wzr`
+    _, func = lift([cbz_x(0, 3), 0x52800020, RET, 0xAA1F03E0, RET], ["void*"])
+    assert func.startswith("u64 ")
+    _, func = lift([cbz_x(0, 3), 0x52800020, RET, 0x2A1F03E0, RET], ["void*"])
+    assert func.startswith("bool ")
+
+
+def test_parameters_on_the_stack():
+    # x0->field_0 = the 9th parameter, x0->field_8 = the 10th, a byte
+    words = [0xF94003E8, 0x394023E9, 0xF9000008, 0x39002009, RET]
+    _, func = lift(words, ["void*"] + ["u64"] * 8 + ["u8"], {"ret": "void"})
+    assert "field_0 = a8;" in func and "field_8 = a9;" in func
+
+
+def test_address_kept_over_a_call():
+    # p = &x0->field_100; v = x0->field_8; f(0); if (v) f(0); g(p);
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0x91040013, 0xB9400814, 0xAA1F03E0, 0x940003FA, 0x34000074, 0xAA1F03E0,
+             0x940003F7, 0xAA1303E0, 0xA9417BFD, 0xA8C24FF4, 0x140007F3]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"]), BASE + 0x3000: Sig("Unk_3000", ["void*"])}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "void* p0 = self->field_100;" in func and "Unk_3000(p0);" in func
+    _, func = lift(words, ["void*"], {"ret": "void", "addresses": False}, **env)
+    assert "Unk_3000(self->field_100);" in func
+
+
+def test_call_split_on_a_null_argument():
+    # f(p); p->field_8 = x1; p->field_10 = p; with a copy for a null p
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0103F3, 0xB40000A0, 0xAA0003F4, 0x940003FA, 0xA900D293, 0x14000008,
+             0xAA1F03E0, 0x940003F6, 0x52800108, 0xF9000113, 0x52800208, 0xF900011F, 0xAA1F03F4, 0xAA1403E0, 0xA9417BFD,
+             0xA8C24FF4, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"])}}
+    _, func = lift(words, ["void*", "void*"], {"ret": "void"}, **env)
+    assert func.count("Unk_2000(") == 1 and func.count("field_10 =") == 1 and "if (" not in func
+
+
+def test_weak_references_locked():
+    # if (T* t = lock<T>(x0)) h(t);
+    words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xB9405415, 0x34000355, 0xAA0003F3, 0x91015014, 0xF9402E60,
+             0x940007F7, 0x360002A0, 0x885F7E88, 0x6B15011F, 0x540000E1, 0x110006A9, 0x880A7E89, 0x3400010A, 0x2A0803F5,
+             0x35FFFEC8, 0x1400000C, 0xD5033F5F, 0x2A0803F5, 0x35FFFE48, 0x14000008, 0xF9403268, 0xB40000C8, 0xA9427BFD,
+             0xD1014100, 0xA9414FF4, 0xF84307F5, 0x14000BE2, 0xA9427BFD, 0xA9414FF4, 0xF84307F5, RET]
+    env = {"callees": {BASE + 0x3000: Sig("Unk_3000", ["void*"]), BASE + 0x4000: Sig("Unk_4000", ["void*"])}}
+    text, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "Unk_LockIf<void, Unk_3000>(a0);" in func and "Unk_4000(p0);" in func and "__atomic" not in func
+    assert "inline T* Unk_LockIf(void* ptr) {" in text and "bool Unk_3000(void*);" in text
+
+
+def test_weak_reference_locked_that_is_never_null():
+    # return lock<T>(x0)->field_60; with nothing left of the ways that end with null
+    words = [0xA9BD57F6, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xB9405415, 0xAA0003F3, 0x91015014, 0x14000003, 0xD5033F5F,
+             0x2A0803F5, 0xF9402E76, 0x940003F5, 0xEB0002DF, 0x54000080, 0xF94002D6, 0xEB0002DF, 0x54FFFFC1, 0x885F7E88,
+             0x110006A9, 0x6B15011F, 0x54FFFE81, 0x880A7E89, 0x2A0803F5, 0x35FFFE6A, 0xF9403268, 0xA9414FF4, 0xD1014109,
+             0xF100011F, 0x9A8903E8, 0xA9427BFD, 0xB9406100, 0xA8C357F6, RET]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", [])})
+    assert "Unk_LockKnown<" in func and "return p0->field_60;" in func
+
+
+def test_weak_compare_exchange_in_a_loop():
+    # u32 e = *x0; while (e) if (cas_weak(x0, &e, e + 1)) return true; return false;
+    words = [0xB9400008, 0x14000003, 0xD5033F5F, 0x2A0903E8, 0x34000148, 0x885F7C09, 0x6B08013F, 0x54FFFF61, 0x11000508,
+             0x880A7C08, 0x2A0903E8, 0x35FFFF2A, 0x320003E0, RET, 0x2A1F03E0, RET]
+    _, func = lift(words, ["void*"])
+    assert func.count("__atomic_compare_exchange_n(") == 1 and "true, __ATOMIC_RELAXED" in func
+
+
+class Text(Env):
+    """One string in the rodata."""
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.img = bytes(0x8000) + b"some_name_of_12\0"
+
+    def is_rodata(self, a):
+        return BASE + 0x8000 <= a < BASE + len(self.img)
+
+    def data(self, a):
+        return ("str", "some_name_of_12") if a == BASE + 0x8000 else super().data(a)
+
+
+def test_text_copied_into_a_cleared_array(monkeypatch):
+    # char b[100] = {}; strcpy(b, "some_name_of_12"); f(b);
+    monkeypatch.setitem(globals(), "Env", Text)
+    words = [0xD10203FF, 0xA9077BFD, 0x9101C3FD, 0xD503201F, 0x10037F88, 0x910023E0, 0xA9402109, 0xB9006BFF, 0xA905FFFF,
+             0xA904FFFF, 0xA903FFFF, 0xA902FFFF, 0xA901FFFF, 0xA900A3E9, 0x940003F2, 0xA9477BFD, 0x910203FF, RET]
+    _, func = lift(words, [], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["const char*"])})
+    assert 'char l0[100] = {};\n    strcpy(l0, "some_name_of_12");' in func
+
+
+def test_calls_with_different_formats_stay_apart(monkeypatch):
+    # the common end of two printf calls starts after them, unless the format is part of it
+    monkeypatch.setattr(Env, "variadic", lambda self, t: 1 if t == CALLEE else None)
+    f = Builder(b"", ADDR, Env(Sig("Unk_1000", [])))
+    end = [("bl", [f"#{CALLEE:#x}"]), ("ldrb", ["w8", "[sp]"])]
+    assert f.after_formats([("mov", ["x0", "x3"]), *end], 3) == 1
+    assert f.after_formats([("mov", ["x1", "x3"]), *end], 3) == 3
+
+
+def test_stack_slot_of_two_objects(monkeypatch):
+    # if (x0) { R r = f(); h(&r); } else { R r = g(); h(&r); }
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t != BASE + 0x4000)
+    words = [0xD100C3FF, 0xA9027BFD, 0x910083FD, 0x910023E8, 0xB40000A0, 0x940003FB, 0x910023E0, 0x94000BF9, 0x14000004,
+             0x940007F7, 0x910023E0, 0x94000BF5, 0xA9427BFD, 0x9100C3FF, 0xD65F03C0]
+    env = Env(Sig("Unk_1000", ["void*"]), callees={CALLEE: Sig("Unk_2000", [], ret="Unk_7"),
+                                                   BASE + 0x3000: Sig("Unk_3000", [], ret="Unk_7"),
+                                                   BASE + 0x4000: Sig("Unk_4000", ["void*"])})
+    f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+    shape = Shaper(f, env, {})
+    shape.order()
+    at = next(shape.frame(v.sret) for b in f.blocks for v in b.ops if v.sret is not None)
+    shape.relive_slot(at, 8)
+    slots = [[shape.resolve(v.sret or v.a[0]) for v in b.ops if v.op == "call"] for b in f.blocks]
+    first, second = [x for x in slots if x]
+    assert first[0] is first[1] and second[0] is second[1] and first[0] is not second[0]
+
+
+def test_pointers_to_member_functions():
+    # x0->field_10 = &Unk_9::Unk_2000;
+    slot = BASE + 0xA000
+    text, func = lift([0xB0000048, 0xF9400108, 0xA9017C08, RET], ["void*"], {"ret": "void"}, got={slot: CALLEE},
+                      callees={CALLEE: Sig("Unk_2000", [], cls="Unk_9")})
+    assert "field_10 = &Unk_9::Unk_2000;" in func and "Unk_Member<Unk_9, void ()> field_10;" in text
+    # (x0->field_0->*x0->field_8)();
+    words = [0xA940A408, 0xF940000A, 0x8B890540, 0x36000069, 0xF9400009, 0xF8686928, 0xD61F0100]
+    _, func = lift(words, ["void*"], {"ret": "void"})
+    assert "->*" in func.replace("->**", "->*") and "if (" not in func
+
+
+TREE = [0x71009C1F, 0x5400012C, 0x7100041F, 0x540000A0, 0x7100081F, 0x540001A1, 0x52800180, 0x140003F9, 0x52800160, 0x140003F7,
+        0x7100A01F, 0x540000A0, 0x7100C81F, 0x540000A1, 0x528001E0, 0x140003F1, 0x528001C0, 0x140003EF, RET]
+
+
+def test_tree_of_tests():
+    # switch (x0) { case 1: case 2: case 40: case 50: }, halved by `x0 > 39`
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"])}}
+    _, func = lift(TREE, ["u32"], {"ret": "void"}, **env)
+    assert func.count("switch (a0) {") == 1 and "if (" not in func
+    assert {x: y for x, y in re.findall(r"case (\w+):\n\s+Unk_2000\((\w+)\);", func)} == {
+        "1": "0xb", "2": "0xc", "0x28": "0xe", "0x32": "0xf"}
+    _, func = lift(TREE, ["u32"], {"ret": "void", "trees": False}, **env)
+    assert "switch" not in func
+
+
+def test_values_a_comparison_holds_for():
+    assert cut("gt", 0xFFFFFFFE, 1 << 32) == [(0, 0x7FFFFFFF), (0xFFFFFFFF, 0xFFFFFFFF)]
+    assert cut("lt", 0, 1 << 32) == [(0x80000000, 0xFFFFFFFF)]
+    assert cut("hi", 0xFF, 256) == []
+    assert without([(0, 255)], [(0, 3), (7, 7)], 256) == [(4, 6), (8, 255)]
+
+
+def test_two_tests_of_one_value():
+    # cmp w0, #3; b.eq B; cmp w0, #2; b.eq A, with A first in the code
+    words = [0x71000C1F, 0x54000080, 0x7100081F, 0x54000061, 0x140003FC, 0x140007FB, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"]), BASE + 0x3000: Sig("Unk_3000", ["u32"])}}
+    _, func = lift(words, ["u32"], {"ret": "void"}, **env)
+    assert func.index("a0 == 2") < func.index("a0 != 3")
+    _, func = lift(words, ["u32"], {"ret": "void", "tests": False}, **env)
+    assert func.index("a0 != 3") < func.index("a0 != 2")
+
+
+class Texts(Text):
+    """Two strings in the rodata."""
+    def data(self, a):
+        return ("str", "some" if a == BASE + 0x8000 else "other") if self.is_rodata(a) else super().data(a)
+
+
+def test_one_of_two_literals(monkeypatch):
+    # const char* p = x0 ? "other" : "some"; f(p); f(p);
+    words = [0xA9BF7BF3, 0x10037FF3, 0x34000040, 0x10037FF3, 0xAA1303E0, 0x94000BFB, 0xAA1303E0, 0x94000BF9, 0xA8C17BF3, RET]
+    monkeypatch.setitem(globals(), "Env", Texts)
+    _, func = lift(words, ["u32"], {"ret": "void"}, callees={BASE + 0x4000: Sig("Unk_4000", ["const char*"])})
+    assert "const char* p0;" in func and 'p0 = "other";' in func
+
+
+def test_second_object_in_a_slot_gets_a_name_of_its_own():
+    # the end two paths share is written in both: `if (a) { T l0; ... return; } T l1; ...`
+    e = Emitter.__new__(Emitter)
+    x = types.SimpleNamespace(op="local", n=5, imm=(8,))
+    e.places, e.once, e.counts = {"l0": [((0, 1), "def"), ((0, 2), "use")]}, {"l0"}, {"l": 0}
+    e.objects, e.types, e.offsets = {5: "l0"}, {"l0": "Unk_7"}, {"l0": 8}
+    assert e.again(x, "l0", (1,)) == "l1" and e.types["l1"] == "Unk_7" and e.objects[5] == "l1"
+    e.places["l0"].append(((2,), "use"))        # one that is also used after the scope is one object
+    with pytest.raises(Twice):
+        e.again(x, "l0", (1,))

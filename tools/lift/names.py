@@ -358,8 +358,7 @@ def parse(mangled: str) -> Name:
     return out
 
 
-# the SDK's objects that `main` imports, by what include/nn/util.h calls them; they get addresses of their own
+# the SDK's objects that `main` imports, by what include/nn/util.h calls them
 IMPORTED = {f"_ZN2nn4util6detail{len(n)}{n}E": f"nn::util::detail::{n}" for n in (
     "FloatPi", "Float1Divided2Pi", "FloatDegree180", "AngleIndexHalfRound", "SinCosSampleTable", "FloatQuaternionEpsilon",
     "FloatUlp")} | {"_ZN2nn4util7FloatPiE": "nn::util::FloatPi"}
-IMPORTS_AT = 0x40000000

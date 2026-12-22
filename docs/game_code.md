@@ -4262,6 +4262,54 @@ What the original's instructions say of types and forms:
   of a loop whose test is at the bottom comes from `do ... while` or `for`.
   As `for (;;)` with the test in the middle clang peels the first iteration.
 
+The seventh, on what the lifter refused because of the stack, addresses or
+control flow:
+
+- **`alloca`.** `mov x8, sp ; sub x19, x8, x9 ; mov sp, x19` is
+  `__builtin_alloca(n)`; the frame's other objects are addressed from x29.
+- **Carries.** `adds`/`cmn` and `b.hs` is `a + b < a`.
+- **Parameters on the stack** (`tools/lift/stackargs.py`). What a function
+  reads above its frame, and what its callers store at the bottom of theirs,
+  are parameters 9 and up.
+- **Weak compare-exchanges.** The way out after a successful `stxr` and the
+  one after a failed one are told apart by what they do with the expected
+  value, which the source reads again only after a failure.
+- **Weak references locked** (`locks.py`). A loop that tests the type of what
+  a handle holds, then adds 1 to its count unless that is 0, is `Unk_Lock` of
+  `src/gflib3/Unk_Lock.h`: with the kind (`Unk_LockAs`), with a function that
+  tells the kind (`Unk_LockIf`), or with no way left that gives null
+  (`Unk_LockKnown`).
+- **Calls split in two** (`splits.py`). LLVM copies a call into both ways out
+  of a null check of its argument. Two blocks of which one does with 0 what the
+  other does with the pointer are one again, if there's a call in them.
+- **Hashes of names** (`hashes.py`). 64-bit FNV-1a from 0xcbf29ce484222645,
+  inlined in about 450 undecompiled functions, is `Unk_Hash(name)`: with the
+  loop written out, clang picks other registers.
+- **Names on the stack** (`texts.py`). A literal copied into a buffer after the
+  rest of it is cleared is `char name[100] = {}; strcpy(name, "...");`.
+  `= "..."` would copy all 100 bytes from a constant.
+- **Formats.** Two `snprintf`s that end alike aren't one call: their formats ask
+  for other arguments. A format that is one of several is read through the phi.
+- **Pointers to members** (`members.py`). A function's address next to a 0, or a
+  call that tests bit 0 of the second word, are `&T::f` and `(x->*f)()`.
+- **Slots used twice** (`slots.py`). clang gives objects of scopes that don't
+  meet one place in the frame. Each object that a call or constructor starts
+  there gets a declaration of its own.
+- **Results compared.** `result == nn::pia::Unk_165e060Value<N>()` builds the
+  second one, compares and drops it.
+- **Zeros of 64 bits.** `mov x0, xzr` returns a `u64`; `mov w0, wzr` anything
+  that is smaller.
+- **`this` of what was inlined.** `add x19, x0, #N` before a call, for a call
+  some blocks later, was a local (or the `this` of an inlined function).
+- **Tests of one value.** Of two chained tests for equality clang makes a
+  switch, whose case next in the code is tested last: the source had them the
+  other way round.
+- **Switches with cases far apart** (`trees.py`). `x > 40` with tests for one
+  constant and jump tables on both sides, all with one way out for the other
+  values, is one `switch`.
+- **The end that two paths share**, written once in each of them, declares its
+  objects twice, under two names in two scopes.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.
 

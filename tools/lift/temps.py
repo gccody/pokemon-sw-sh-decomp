@@ -192,8 +192,74 @@ class Temporaries:
                 built.add(self.place(v.a[0]))
         return False
 
+    def argument_of_paths(self, b):
+        """Whether a call in b, where paths meet, takes an object by value that each path has built,
+        or b builds a result of each path's value: clang merged the ends of the calls."""
+        if b.term[0] != "goto" or len(b.pred) < 2 or len(b.ops) > 24 or b.succ[0] is b or self.dominates(b.succ[0], b):
+            return False
+        for v in b.ops:
+            if v.op == "store" and len(v.a) == 2 and v.imm[1] == 4 and (at := self.frame(v.a[0])) is not None:
+                x = self.resolve(v.a[1])
+                x = self.resolve(x.a[0]) if x.op == "trunc" else x
+                if x.op == "phi" and x.blk is b and all(self.resolve(y).op == "const" for y in x.a) and any(
+                        self.imported(c) == VARIANT and self.frame(c.a[0]) == at + v.imm[0] + 4 for c in b.ops):
+                    return True
+        return any(v.op == "call" and self.by_value(v, i) not in (None, "any") and (x := self.resolve(y)).op == "phi"
+                   and x.blk is b and all(self.frame(z) is not None for z in x.a)
+                   for v in b.ops for i, y in enumerate(v.a))
+
+    def unmerge(self, b):
+        """b once for each block that goes there."""
+        news = [{} for _ in b.pred]
+        mine = {v.n for v in self.f.vals() if v.blk is b}
+        read = {self.resolve(y).n for v in self.f.vals() if v.blk is not b and not (v.op == "phi" and v.blk in b.succ)
+                for y in v.a if y is not None}
+        if mine & read or len(set(b.pred)) != len(b.pred) or len(set(b.succ)) != len(b.succ) or b.term[0] not in ("goto", "cond", "ret") \
+                or any(s.term[0] == "ret" and s.term[1] is not None and self.resolve(s.term[1]).n in mine for s in b.succ):
+            return False
+        olds = {s: [self.resolve(p.a[s.pred.index(b)]) for p in s.phis] for s in b.succ}
+        copies = [self.clone(b, i, new) for i, new in enumerate(news)]
+        for i, (p, nb, new) in enumerate(zip(b.pred, copies, news)):
+            nb.succ = list(b.succ)
+            p.succ[p.succ.index(b)] = nb
+            if b.term[0] == "cond":
+                nb.term = ("cond", self.copied(b.term[1], new, b, i, nb), *b.term[2:])
+            for s in b.succ:
+                for q, y in zip(s.phis, olds[s]):
+                    q.a.append(y if y is None else self.copied(y, new, b, i, nb))
+                s.pred.append(nb)
+        for s in b.succ:
+            k = s.pred.index(b)
+            for p in s.phis:
+                del p.a[k]
+            del s.pred[k]
+        j = self.f.blocks.index(b)
+        self.f.blocks[j:j + 1] = copies
+        self.order()
+        return True
+
+    def copied(self, v, new, b, i, nb):
+        """v, computed in b outside its effects, for b's copy nb."""
+        v = self.resolve(v)
+        if v.blk is not b:
+            return v
+        if v.op == "phi":
+            return self.resolve(v.a[i])
+        if v.n not in new:
+            x = new[v.n] = Val(v.op, (), v.w, v.imm, v.fp, nb)
+            x.pc = v.pc
+            x.a = [self.copied(y, new, b, i, nb) for y in v.a]
+        return new[v.n]
+
     def split_tails(self):
         done = False
+        for b in list(self.f.blocks):
+            if b in self.f.blocks and self.argument_of_paths(b):
+                s = b.succ[0]
+                if self.unmerge(b):
+                    done = True
+                    if s.term[0] == "goto" and len(s.ops) <= 4 and s.succ[0] is not s and not self.dominates(s.succ[0], s):
+                        self.unmerge(s)
         work = list(self.f.blocks)
         while work:
             b = work.pop()
@@ -254,6 +320,56 @@ class Temporaries:
             b.ops[i] = m
             for v in (ctor, value, empty):
                 b.ops.remove(v)
+
+    def compared(self):
+        """`x == Unk_165e060Value<N>()`: the second is built, compared and gone."""
+        for b in self.f.blocks:
+            t = self.resolve(b.term[1]) if b.term[0] == "cond" else None
+            if t is None or t.op != "cond" or t.imm[0] not in ("eq", "ne") or t.imm[1] != "sub":
+                continue
+            both = [self.resolve(v) for v in t.a]
+            if any(v.op != "load" or v.imm[:2] != (0, 4) or v not in b.ops for v in both):
+                continue
+            for x, y in (both, both[::-1]):
+                at = self.resolve(y.a[0])
+                m = next((v for v in b.ops if v.op == "make" and v.imm == PIA_RESULT and self.resolve(v.a[0]) is at), None)
+                if m is None or at.op != "local" or self.resolve(m.a[1]).op != "const":
+                    continue
+                us = [u for _, u in self.users().get(-at.n if at.n in self.renewed else at.imm[0], ())]
+                i = b.ops.index(m)
+                if len(us) != 2 or y not in us or any(v.op != "load" for v in b.ops[i + 1:max(b.ops.index(x), b.ops.index(y))]) \
+                        or b.ops.index(x) < i:
+                    continue
+                v = Val("same", [x.a[0], self.expression(m)], 4, blk=b)
+                v.n, v.pc = m.n, m.pc
+                self.temp_classes.add(PIA_RESULT)
+                b.ops[i] = v
+                b.ops.remove(y)
+                if not any(self.resolve(z) is x for u in self.f.vals() if u is not t for z in u.a if z is not None):
+                    b.ops.remove(x)
+                b.term = ("cond", Val("cond", [v, Val("const", (), 4, 0)], 4, ("ne" if t.imm[0] == "eq" else "eq", "sub"), blk=b))
+                for u in reversed(b.ops[b.ops.index(v) + 1:]):
+                    self.sunk(b, u)
+                break
+
+    def sunk(self, b, v):
+        """The load v at the end of b, which both ways from there use, as one load for each: clang hoisted it."""
+        users = [(u, i, u.blk.pred[i] if u.op == "phi" else u.blk) for u in self.f.vals() for i, x in enumerate(u.a)
+                 if x is not None and self.resolve(x) is v]
+        users += [(c, None, c) for c in self.f.blocks if c.term[0] in ("ret", "switch") and c.term[1] is not None
+                  and self.resolve(c.term[1]) is v]
+        arms = [[u for u in users if self.dominates(s, u[2])] for s in b.succ]
+        if v.op != "load" or any(s.pred != [b] for s in b.succ) or not all(arms) or sum(map(len, arms)) != len(users) \
+                or any(i is None for _, i, _ in users):
+            return
+        b.ops.remove(v)
+        for s, us in zip(b.succ, arms):
+            x = Val("load", list(v.a), v.w, v.imm, v.fp, s)
+            x.pc = v.pc
+            x.n = min((e.n for e in s.ops), default=x.n) - 0.5
+            s.ops.insert(0, x)
+            for u, i, _ in us:
+                u.a[i] = x
 
     # ---- folding
     def builder(self, v):
@@ -356,6 +472,9 @@ class Temporaries:
             self.order()
         for b in self.f.blocks:
             self.results(b)
+        if self.o["lives"]:
+            self.relive(PIA_RESULT, KNOWN[PIA_RESULT].size)
+        self.compared()
         for b in self.f.blocks:
             for c in list(b.ops):
                 if c.op == "call" and c in b.ops:
