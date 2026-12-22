@@ -1,14 +1,16 @@
 // Scope: common
-// Type getters of classes on gflib3's object (tools/typegen.py, generated: rewrite,
-// don't edit). Placeholder classes, named after their vtables, and types, named
-// after their type objects where no class is known: rename them once they are.
+// The type getter Unk_27e3958::Unk_GetType, inline: clang keeps it out of line in a TU
+// where two classes on it call it, as here.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
 
-// The type 0x71027e3958: its getter is out of line.
 struct Unk_27e3958 {
-    static const Unk_239a418_Type* Unk_GetType();
+    // 0x7101054c40
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
 };
 
 // vtable 0x710240b790: vf_type and its thunks 0x7101055a20 (+0x48), 0x7101055a90 (+0x50).

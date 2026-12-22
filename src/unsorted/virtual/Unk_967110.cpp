@@ -7,7 +7,6 @@
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_96c4a0(void* self);
-void Unk_985c80(void* self);
 
 // Lifted through their own placeholder structs (cast_member).
 struct Unk_967170 {
@@ -900,11 +899,6 @@ PKMN_OFFSET_ASSERT(Unk_23c1bf0, field_4c0, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_23c1bf0, field_4c4, 0x4c4);
 PKMN_OFFSET_ASSERT(Unk_23c1bf0, field_4d4, 0x4d4);
 
-// 0x7100984f00
-void Unk_23c1bf0::vf6() {
-    Unk_985c80(this);
-}
-
 // 0x7100984f30
 u32 Unk_23c1bf0::vf66() {
     return field_4c0;
@@ -918,21 +912,6 @@ u8 Unk_23c1bf0::vf67() {
 // 0x7100984fa0
 u32 Unk_23c1bf0::vf69() {
     return field_4d4;
-}
-
-class Unk_23c1e30 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100984fd0
-void Unk_23c1e30::vf5() {
-    Unk_985c80(this);
 }
 
 class Unk_23c1e70 {
@@ -972,11 +951,6 @@ public:
     virtual void vf32();
     virtual void vf33();
 };
-
-// 0x7100984fe0
-void Unk_23c1e70::vf0() {
-    Unk_985c80(this);
-}
 
 // 0x7100985010
 void Unk_23c1e70::vf3() {}
