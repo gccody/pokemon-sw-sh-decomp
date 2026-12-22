@@ -35,7 +35,8 @@ from .movednames import NAME as MOVED
 from .news import text as making
 from .sigs import EMPTY
 from .assigns import ASSIGN
-from .funcobjs import FUNCTION_OF, HOLDS
+from .closures import CALLABLE, CLASS as CALLABLE_TEXT
+from .funcobjs import CAPTURES, FUNCTION_OF, HOLDS
 from .seenas import SEEN, SEEN_AS
 from .spawns import BY_VALUE, STEP, TEMPORARY
 from .splits import RECORD
@@ -960,7 +961,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         slots = [v for v in sh.all if v.n in sh.scoped and v.n not in sh.hashed_objects | sh.strings.keys()]
         for v in slots:
             self.reference(v)
-        held = [v.a[0] for v in sh.all if v.op == "moved"] + [v.sret for v in sh.all if v.op == "made" and any(
+        held = [v.a[0] for v in sh.all if v.op == "moved"] + [v.sret for v in sh.all if v.n in sh.unused_results or v.op == "made" and any(
             u.op == "either" or u.op == "temp" and u.imm[1] == "make" or u.op == "store" and u.vt == "assign" for u in v.uses)]
         for s in [*(self.struct(v) for v in (*slots, *held)), *(s for s in S.all if s.up is None and (s.named or "").startswith(REF))]:
             s = self.sfind(s)
@@ -986,6 +987,13 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         """What a pointer points to, unless another class (a base, say) is known: uses are cast."""
         if s.named in (None, name):
             self.name_struct(s, name)
+
+    def known_result(self, x) -> bool:
+        """Whether a call whose name says what it returns puts it in the slot x."""
+        x = self.shape.resolve(x)
+        x = self.shape.resolve(x.sret) if x.op == "made" else x
+        return any(c.op in ("call", "made") and c.sret is not None and self.shape.resolve(c.sret) is x and c.imm is not None
+                   and (self.env.callee(c.imm).ret or "").startswith(REF) for c in self.vals)
 
     def is_vptr(self, v):
         return self.shape.is_vptr(v)
@@ -1038,7 +1046,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             cal = self.env.callee(c.imm)
             if cal.name.startswith("__cxa_guard"):
                 raise LiftError("static local")
-            ps = cal.flat() if cal.name != SEEN else [None]       # of any reference
+            ps = cal.flat() if cal.name != SEEN or not self.known_result(c.a[0]) else [None]       # of any reference
             if cal.cls and not cal.static:
                 if c.a:
                     self.node(c.a[0]).ptr = True
@@ -1818,12 +1826,17 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if e[2].removeprefix("const ") != ty + "*":
                     e = self.cast(e, ty + "*")
                 return (e[0][1:], 16, ty) if e[0].startswith("&") else (f"*{p(e, 15)}", 15, ty)
+            if ty == REF and a[0].op in ("made", "moved", "counted"):
+                self.held_root = True
             if ty == REF and a[0].op in ("made", "moved"):       # of another class than what it's made of, which it would be itself
                 x = a[0].sret if a[0].op == "made" else a[0].a[0]
                 self.held_root = True
                 ty = f"{REF}{'Unk_239a418' if self.sname(self.struct(x)) != f'{REF}Unk_239a418>' else 'void'}>"
+            elif ty == REF and a[0].op == "counted":       # moved out of one of another class
+                e = ex(a[0].a[0])
+                ty = f"{REF}{'void' if e[2] == 'Unk_239a418*' else 'Unk_239a418'}>"
             elif ty == REF:
-                to = self.tname(self.node(a[0])) if a[0].op not in ("const", "counted") else ""
+                to = self.tname(self.node(a[0])) if a[0].op != "const" else ""
                 ty = f"{REF}{to[:-1] if to.endswith('*') else 'void'}>"
             return self.make(ty, a[0]), 16, ty
         if op == "rebase":
@@ -2519,6 +2532,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def arg_texts(self, c, args, cal) -> str:
         """The arguments of a call to a function whose parameters are known."""
+        if cal.cls == CALLABLE and cal.kind == "ctor" and c.n in self.shape.captured:
+            return self.closure(c, args)
         self.callees.setdefault(c.imm[2] if c.op == "temp" else c.imm, (cal, "void"))
         texts, args = [], list(args)
         for t in [*cal.params, *c.va]:
@@ -2530,6 +2545,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 texts.append(f"{t}{{{', '.join(self.part(x, p) for x, p in zip(here, parts))}}}")
                 continue
             x = args.pop(0)
+            if cal.name == SEEN and (e := self.ex(x)[0]).startswith("&") and e[1:].isidentifier():
+                texts.append(e[1:])
+                continue
             if t == EMPTY:
                 self.helpers.add(EMPTY)
                 texts.append(f"{EMPTY}()")
@@ -2549,10 +2567,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                             e = f"{'static' if t.endswith('*') else 'reinterpret'}_cast<{t}>({e})"
                 elif (x.op == "temp" and x.imm[1] == "make" or x.op == "made" and (self.shape.is_string(x.sret) or self.struct(x.sret).ref)
                       or x.op == "temp" and x.imm[0] in (STRING, NEX_STRING) or x.op == "either") and t in ("void*", "const void*") \
-                        and c.n not in self.shape.byval:
+                        and c.n not in self.shape.byval or x.op == "temp" and x.imm[0] == CALLABLE and CALLABLE not in t:
                     self.helpers.add(how := "Unk_ByValue" if self.opts.get("temps") == "value" else "Unk_Temporary")
                     self.shape.unnamed = True
                     e = f"{how}({e})"       # by reference, whatever the name says, or by value
+                    if t not in ("void*", "const void*"):
+                        e = f"*reinterpret_cast<{t.rstrip('&')}*>({e})" if t[-1] == "&" else f"reinterpret_cast<{t}>({e})"
                 elif x.op == "temp" and x.imm[0] == HOLDS:
                     self.helpers.add("Unk_ByValue")
                     e = f"Unk_ByValue({e})"
@@ -2645,8 +2665,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 continue
             if x.op in ("temp", "made", "either"):
                 e = self.inline(x)
-                types.append(f"const {e[2]}&" if x.op == "temp" and x.imm[1] == "make" else e[2])
-                if e[2] != NAME:
+                ours = x.op == "temp" and (x.imm[1] == "make" or x.imm[0] == CALLABLE)      # or by value
+                self.shape.unnamed |= ours
+                types.append(f"const {e[2]}&" if ours and self.opts.get("temps") != "value" else e[2])
+                if e[2] not in (NAME, CALLABLE):
                     self.byvalue.add(e[2])
                 texts.append(e[0])
                 continue
@@ -2719,7 +2741,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             e = self.ex(value.a[0])
             if e[2] != want and e[2].endswith("*") and not e[2].startswith("const "):
                 return f"{REF}{e[2][:-1]}>({e[0]})"
-            value = value.a[0]
+            other = "void" if want != "void*" else "Unk_239a418"
+            return f"{REF}{other}>({self.cast(e, other + '*')[0] if other != 'void' or not e[2].endswith('*') else e[0]})"
         e = self.ex(value, want)
         if value.n in self.names and e[0] == self.names[value.n][0] and self.shape.tests_other(value) and e[2].endswith("*"):
             return f"reinterpret_cast<const {ty}&>({e[0]})"
@@ -2730,6 +2753,32 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         e = self.ex(v.a[0])
         return f"Unk_Counted({e[0]})", 16, e[2]
 
+    def closure(self, c, args) -> str:
+        """The arguments of a callable's constructor (closures.py): its functions, and what it captures."""
+        self.placement = True
+        types, texts = self.captures(args[4:], *self.shape.captured[c.n])
+        fns = [e[0].removeprefix("reinterpret_cast<void*>(").removesuffix(")") for e in (self.ex(x, "void*") for x in args[:4])]
+        return f"{', '.join(fns)}, Unk_Captures<{', '.join(types)}>{{{', '.join(texts)}}}"
+
+    def captures(self, vals, widths, copied=()):
+        """The types and the texts of what a lambda captures; `copied`: the constant ones, which moving it copies."""
+        types, texts = [], []
+        for i, (y, w) in enumerate(zip(vals, widths)):
+            if y.op == "temp":
+                e = self.inline(y)
+                types.append("const " * (i in copied) + e[2])
+                texts.append(e[0])
+                continue
+            if i in copied:
+                raise LiftError("a copied reference of a lambda")
+            e = self.ex(y)
+            t = e[2] if SIZE.get(e[2], 16 if e[2].startswith("float32x4") else 8 if e[2].endswith("*") else 0) == w else f"u{8 * w}"
+            if y.op == "const" and t[-1] != "*":
+                t = f"u{8 * w}"
+            texts.append(e[0] if e[2] == t or y.op == "const" else self.cast(e, t)[0])
+            types.append(t)
+        return types, texts
+
     def function_object(self, v):
         """The std::function v (funcobjs.py) as a temporary."""
         _, _, g, widths = v.imm
@@ -2738,14 +2787,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.hidden.add(g)
         self.placement = self.funcs = True
         self.helpers.add(HOLDS)
-        types, args = [self.env.class_name(g)], []
-        for y, w in zip(v.a, widths):
-            e = self.ex(y)
-            t = e[2] if SIZE.get(e[2], 8 if e[2].endswith("*") else 0) == w else f"u{8 * w}"
-            if y.op == "const" and t[-1] != "*":
-                t = f"u{8 * w}"
-            args.append(e[0] if e[2] == t or y.op == "const" else self.cast(e, t)[0])
-            types.append(t)
+        types, args = self.captures(v.a, widths)
+        types.insert(0, self.env.class_name(g))
         return f"{HOLDS}<{', '.join(types)}>({', '.join(args)})"
 
     def choice(self, c, x, y):
@@ -3207,6 +3250,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.ret_override[c.n] = ty
         e = self.call(c)
         self.mention(e[0], here)
+        if c.n in self.shape.unused_results:
+            return ("text", e[0] + ";", here)
         if x.op == "local" and x.imm[0] not in self.opts.get("place", ()):
             if nm in self.places:
                 nm = self.again(x, nm, here)
@@ -4403,6 +4448,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             nr = "[[noreturn]] " if self.env.noreturn(t) else ""
             if cal.cls:
                 continue
+            if t == self.f.addr and not cal.targs:      # itself, whose address it passes on
+                if t in self.locals_:
+                    d.ext[f"{cal.name}({cal.text()})"] = f'{self.fret} {cal.name}({cal.text()}) __attribute__((visibility("hidden")));'
+                continue
             if cal.decl is None:
                 hid = ' __attribute__((visibility("hidden")))' if t in self.locals_ else ""
                 d.ext[f"{cal.name}({cal.text()})"] = f"{nr}{rt} {cal.name}({cal.text()}){hid};"
@@ -4502,6 +4551,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         for nm in d.raw.keys() & {k.cls for k in statics.KNOWN_STATICS.values()}:
             d.structs.pop(nm, None)
             d.types.discard(nm)
+        if self.shape.captured or HOLDS in self.helpers:
+            d.raw["Unk_Captures"] = CAPTURES
         for nm in self.helpers:
             d.raw[nm] = HELPERS[nm]
         for nm in self.nodes:
@@ -4516,6 +4567,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.types.discard(NAME)
         if self.addressed:
             d.raw["Unk_AddressOf"] = labels.ADDRESS
+        if self.shape.captured:
+            d.raw[CALLABLE] = CALLABLE_TEXT
+            d.structs.pop(CALLABLE, None)
+            d.types.discard(CALLABLE)
         if STRING in self.shape.strings.values():
             x = d.structs.setdefault(STRING, StructDecl())
             x.methods |= STRING_METHODS
@@ -4544,7 +4599,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.vector_struct or any(v.w == 16 or v.vt in vectors.SHORT for v in self.vals) or any(
                 "float32x" in t for t in (*self.sig.params, *d.ext.values())):
             d.includes.add("<arm_neon.h>")
-        if self.placement:
+        if self.placement or self.shape.captured:
             d.includes.add("<new>")
         if d.ext.pop("abort", None):
             d.includes.add("<stdlib.h>")

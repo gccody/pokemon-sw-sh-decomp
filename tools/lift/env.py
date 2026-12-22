@@ -24,6 +24,7 @@ from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
 from .boxslots import SLOT  # noqa: E402
 from .movednames import MOVE, NAME as MOVED  # noqa: E402
+from .closures import CALLABLE  # noqa: E402
 from .news import NAME, RETURNED  # noqa: E402
 from .seenas import SEEN  # noqa: E402
 from .spawns import signature as spawned  # noqa: E402
@@ -49,7 +50,7 @@ ENUMS = {n: "s32" for n in (
 CLASSES = {n: layouts.Layout(8 * k if w == "u64" else 4 * k, words=(w,) * k) for n, w, k in (
     ("FileHandle", "u64", 1), ("DirectoryHandle", "u64", 1), ("Ipv4Address", "u32", 1), ("in_addr", "u32", 1), ("Result", "u32", 1))}
 NONTRIVIAL = ("Unk_239a418_Ref<", "std::__1::unique_ptr<", "std::__1::function<", "std::__1::shared_ptr<",
-              "nn::pia::Unk_165e060")
+              "nn::pia::Unk_165e060", "Unk_23d4470_Callable")
 GP = {*ENUMS, "nn::os::TlsSlot", "u8", "s8", "u16", "s16", "u32", "s32", "bool", "char"}
 
 # parameters in the floating-point registers, and the register's name at their width
@@ -1158,7 +1159,11 @@ class Env:
                 return Sig(name, [f"{MOVED}&", f"{MOVED}&&"], types=[MOVED], ret="void", decl="")
             if name == SLOT:
                 return Sig(name, ["u64", "u32*", "u32*"], ret="u32", decl="")
+            if name == "operator=":     # closures.py's
+                return Sig(name, [f"const {cls}&"], cls, ret=cls + "&", decl="")
             if name == "ctor":          # an inline one of a class that a header has (nexstrings.py)
+                if cls == CALLABLE:
+                    return Sig(cls, [], cls, kind="ctor", decl="")
                 own = cls.rstrip("=")
                 return Sig(own.rpartition("::")[2], ["const char*"] if own != cls else [], own, kind="ctor", decl="")
             if (s := spawned(name)) is not None:

@@ -70,7 +70,7 @@ class Lifted:
 
     class shape:
         parted = locked = unnamed = False
-        strings = {}
+        strings = captured = {}
 
     flagged = ()
 

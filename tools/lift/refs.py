@@ -683,7 +683,12 @@ class Refs:
                 and (v.sret is not None and self.resolve(v.sret) is at or self.string_slot(v) is at)
 
         def uses(v):
-            return any(self.resolve(x) is at or x.op == "moved" and self.resolve(x.a[0]) is at for x in v.a) or v.sret is not None and self.resolve(v.sret) is at
+            return any(self.resolve(x) is at or x.op == "moved" and self.resolve(x.a[0]) is at or inside(x) for x in v.a) or v.sret is not None and self.resolve(v.sret) is at
+
+        def inside(x):
+            """Whether x is what's inside a callable of the program's own, which has members."""
+            return whole and (x := self.resolve(x)).op == "add" and x.a[1].op == "const" and self.resolve(x.a[0]) is at
+        whole = self.whole_object(at)
         in_ops = {v.n for b in self.f.blocks for v in b.ops}
         tested = {self.resolve(b.term[1]).n: b for b in self.f.blocks if b.term[0] == "cond" and uses(self.resolve(b.term[1]))}
         inner = [v for v in self.f.vals() if v.n not in in_ops and v.op not in ("copy", "callres", "made", "moved") and uses(v)]
@@ -741,13 +746,20 @@ class Refs:
             for v in b.ops + ([self.resolve(b.term[1])] if b.term[0] == "cond" else []):
                 x = fresh.get(rep(owner[v.n])) if v.n in owner else None
                 if x is not None:
-                    v.a = [x if self.resolve(y) is at else y for y in v.a]
+                    v.a = [x if self.resolve(y) is at else self.moved_to(y, x) if inside(y) else y for y in v.a]
                     for y in v.a:
                         if y.op == "moved" and self.resolve(y.a[0]) is at:
                             y.a = [x]
                     for y in (v, *(v.a[2:] if v.op == "pick" else ())):
                         if y.sret is not None and self.resolve(y.sret) is at:
                             y.sret = x
+
+    def moved_to(self, y, x):
+        """The address y inside an object, inside x."""
+        y = self.resolve(y)
+        v = Val("add", [x, y.a[1]], y.w, y.imm, blk=y.blk)
+        v.n, v.pc = y.n, y.pc
+        return v
 
     # ---- the rest: named, each in its scope
     def built(self, s):
