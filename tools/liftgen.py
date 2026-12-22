@@ -54,6 +54,9 @@ FLAGS: dict[str, list[str]] = {}
 MODELS = {"": "src/unsorted/leaf/", "wwise": "lib/wwise/", "middleware/nex": "lib/nex/",
           "middleware/pia": "lib/pia/", "middleware-nw": "lib/nx_middleware/"}
 
+# gflib3's root class (Unk_236d378, src/gflib3/Unk_239a418.h) has members up to its objects' second vtable: scalars,
+# which a thunk's `this` may land on
+ROOT_FIELDS = tuple(range(8, 0x48, 8))
 VARIANTS = [
     {},
     {"neat": False},
@@ -429,7 +432,10 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             if lifted({**opts, "holes": True}) is None:
                 return None
             every = LAST[0].maybe_holes
-            best = max(((k, *score(k)) for k in {(), LAST[0].took_holes, tuple(every)}), key=lambda x: x[2])
+            first = {(), LAST[0].took_holes, tuple(every)}
+            if 0x48 in ENV.pairs.get(ENV.destroys.get(addr - BASE), ()):
+                first |= {tuple(sorted({*ROOT_FIELDS, *k})) for k in first}
+            best = max(((k, *score(k)) for k in sorted(first)), key=lambda x: x[2])
             for _ in range(6):
                 if best[1] is None or best[1][0] or len(every) > 40:
                     return best[1]
@@ -727,13 +733,16 @@ def cmd_write(args) -> int:
                 found.setdefault(a, r[4])
     # one anchor per class: the one that brings the most, then the smallest
     news = {}
+    theirs = claims.claimed_classes()
     for a, o in whole.items():
-        if ENV.classes.adopt(a - BASE):
+        g = ENV.classes.owner(a - BASE)
+        if g is not None and claims.is_claimed(ENV.class_name(g), theirs):
+            print(f"{a:#x}: {ENV.class_name(g)} is claimed by another source")
+        elif ENV.classes.adopt(a - BASE):
             n = sum(ENV.by_addr[x].status == "U" for x in {*promised(a, o).values()} - {a - BASE})
             news.setdefault(ENV.classes.plan(a - BASE).group, []).append((n, -ENV.sizes[a - BASE], a))
     found.update({a: whole[a] for x in news.values() for n, _, a in [max(x)] if n})
     # a class some source claims (tools/claims.py) has its members written there
-    theirs = claims.claimed_classes()
     for a in list(found):
         try:
             sig = ENV.own(a, found[a].get("plain"))
