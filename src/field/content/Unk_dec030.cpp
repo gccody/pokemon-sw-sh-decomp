@@ -79,12 +79,41 @@ public:
 };
 static_assert(__builtin_offsetof(Unk_23ea168, field_b0) == 0xb0, "field_b0");
 
+// The types of the gimmick spawner's bases, inlined into its getter.
+struct Unk_27771d8 {
+    static const Unk_239a418_Type* Unk_GetType();  // 0x7100967240
+};
+
+struct Unk_27771c8 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
+};
+
+struct Unk_23dc940 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
+        return &type;
+    }
+};
+
+struct Unk_27daa18 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
+        return &type;
+    }
+};
+
 // A spawner (vtable 0x71023e7370): the ids of the Pokemon it spawns, a hash each
 // (Unk_d07d60_set resets them), at most one.
 class Unk_23e7370 : public Unk_dec030_Object {
 public:
-    // 0x7100cdc200 (out of line: the copy for its static, 0x71027daa08)
-    static const Unk_239a418_Type* Unk_GetType();
+    // 0x7100cdc200
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27daa18::Unk_GetType());
+        return &type;
+    }
 
     // 0x7100d07d90
     void Unk_d07d90(bool flag);

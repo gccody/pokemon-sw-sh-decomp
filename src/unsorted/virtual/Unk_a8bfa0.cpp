@@ -6,8 +6,6 @@
 #include "gflib3/Unk_239a4c0.h"
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_a7e740(void* self);
-void Unk_a91120(void* self);
 
 class Unk_23c7ed0 {
 public:
@@ -30,40 +28,8 @@ public:
     virtual void vf16();
 };
 
-// 0x7100a90df0
-void Unk_23c7ed0::vf6() {
-    Unk_a91120(this);
-}
-
 // 0x7100a8bfa0
 void Unk_23c7ed0::vf10() {}
-
-class Unk_23c7f68 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100a90f80
-void Unk_23c7f68::vf5() {
-    Unk_a91120(this);
-}
-
-class Unk_23c7fa8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100a90f90
-void Unk_23c7fa8::vf0() {
-    Unk_a91120(this);
-}
 
 class Unk_23c8000 {
 public:
@@ -131,40 +97,8 @@ public:
     virtual void vf16();
 };
 
-// 0x7100aaba90
-void Unk_23c81e8::vf6() {
-    Unk_a7e740(this);
-}
-
 // 0x7100a95a60
 void Unk_23c81e8::vf8() {}
-
-class Unk_23c8280 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100aabac0
-void Unk_23c8280::vf5() {
-    Unk_a7e740(this);
-}
-
-class Unk_23c82c0 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100aabad0
-void Unk_23c82c0::vf0() {
-    Unk_a7e740(this);
-}
 
 class Unk_23c8390 : public Unk_239a4c0 {
 public:

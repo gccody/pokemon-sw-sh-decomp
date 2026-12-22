@@ -27,7 +27,19 @@ public:
 // src/unsorted/unk_ab9140/Unk_ab95a0.cpp), and the type getter it's tested
 // with, out of line.
 class Unk_abb8f0 : public Unk_239a418 {};
-const Unk_239a418_Type* Unk_afa5a0();
+
+struct Unk_23c8808 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+
+// 0x7100afa5a0
+inline const Unk_239a418_Type* Unk_afa5a0() {
+    static Unk_239a418_Type type(Unk_23c8808::Unk_GetType());
+    return &type;
+}
 
 // The state a handle counts, or null when there's none or it isn't one.
 static inline Unk_23cd4a8* Unk_b22560_AsState(Unk_239a418_Handle* handle) {

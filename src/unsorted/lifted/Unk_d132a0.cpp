@@ -3,18 +3,28 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_239a418_Type {
-    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
-    Unk_239a418_Type* field_0;
-};
-inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
+#include "gflib3/Unk_239a418.h"
+
+inline bool Unk_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
             return true;
     }
     return false;
 }
-Unk_239a418_Type* Unk_d139c0();
+struct Unk_27effd0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+
+// 0x7100d139c0
+inline const Unk_239a418_Type* Unk_d139c0() {
+    static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
+    return &type;
+}
+
 struct Unk_d132a0_Self_208_0;
 struct Unk_d132a0_Self {
     virtual void vf0();
@@ -100,7 +110,7 @@ struct Unk_d132a0_Self_208_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_d132a0_Self_208_0, field_50, 0x50);
 struct Unk_23e85b0 {
-    static Unk_239a418_Type* Unk_GetType() {
+    static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_d139c0());
         return &type;
     }
@@ -201,7 +211,7 @@ void Unk_d132a0(void* a0) {
     Unk_d132a0_Self_208_0** p2 = p0;
     Unk_d132a0_Self_208_0_50* p4;
     void* r0;
-    Unk_239a418_Type* p5;
+    const Unk_239a418_Type* p5;
     do {
         if (p2 == p1) {
             return;
@@ -211,7 +221,7 @@ void Unk_d132a0(void* a0) {
         r0 = p4->vf0();
         p5 = Unk_23e85b0::Unk_GetType();
         p2 = p2 + 1;
-    } while (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), p5));
+    } while (!Unk_IsKind(static_cast<const Unk_239a418_Type*>(r0), p5));
     reinterpret_cast<Unk_d132a0_S0*>(reinterpret_cast<u64>(p4) - 0x50)->field_100 = 1;
 }
 
@@ -225,7 +235,7 @@ void Unk_d13380(void* a0) {
     Unk_d13380_Self_208_0** p2 = p0;
     Unk_d13380_Self_208_0_50* p4;
     void* r0;
-    Unk_239a418_Type* p5;
+    const Unk_239a418_Type* p5;
     do {
         if (p2 == p1) {
             return;
@@ -235,6 +245,6 @@ void Unk_d13380(void* a0) {
         r0 = p4->vf0();
         p5 = Unk_23e85b0::Unk_GetType();
         p2 = p2 + 1;
-    } while (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), p5));
+    } while (!Unk_IsKind(static_cast<const Unk_239a418_Type*>(r0), p5));
     reinterpret_cast<Unk_d13380_S0*>(reinterpret_cast<u64>(p4) - 0x50)->field_100 = false;
 }
