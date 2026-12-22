@@ -51,6 +51,19 @@ inline R Unk_Build(R (C::*function)(Params...), C* object, const Args&... args) 
     return (object->*function)(static_cast<Params>(args)...);
 }"""
 MADE = re.compile(r"Unk_239a418_Ref2?<[\w:]+>\((.+)\)")
+# the same for a function that is only known to take an address: a parameter that's a class is passed as one
+PASS_ALL = """template <typename T>
+inline T Unk_Passed(T& value) {
+    return value;
+}
+template <typename T>
+inline void* Unk_Passed(Unk_239a418_Ref<T>& value) {
+    return &value;
+}
+template <class R, class... Params, class... Args>
+inline R Unk_PassAll(R (*function)(Params...), Args... args) {
+    return function(Unk_Passed(args)...);
+}"""
 PIA_RESULT = "nn::pia::Unk_165e060"
 REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it out of a table (shape.py, registered)
 KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
@@ -610,6 +623,18 @@ class Temporaries:
             return None
         return at[0], t
 
+    def operand_at(self, m, c, loc):
+        """i where the store m gives loc its value and the call c takes loc's address as its i-th operand, a `void*`."""
+        if m.op != "store" or c.op != "call" or c.sret is loc or c.va or len(m.a) != 2 or self.resolve(m.a[0]) is not loc \
+                or self.resolve(m.a[1]) is loc or m.imm[0]:
+            return None
+        at = [i for i, x in enumerate(c.a) if self.resolve(x) is loc]
+        cal = self.callee_of(c)
+        if len(at) != 1 or cal is None:
+            return None
+        k = at[0] - (cal.cls is not None and not cal.static)
+        return at[0] if 0 <= k < len(cal.params) and cal.params[k] in ("void*", "const void*") else None
+
     def by_value(self, c, i):
         """How c takes its i-th operand: "value", "ref" or None when it's neither."""
         if c.op in ("make", "pick"):
@@ -625,6 +650,10 @@ class Temporaries:
         p = cal.params[k]
         if p.endswith("&&") or p.endswith("&") and p.startswith("const "):
             return ("ref", p.rstrip("&").removeprefix("const "))
+        if p in ("void*", "const void*") and cal.cls is None and not cal.targs and self.frame(c.a[i]) in self.slots:
+            if self.o["byval"]:
+                return ("value", REF)
+            self.for_byval = True
         return ("value", p) if p[-1] not in "*&" and nontrivial(p) else None
 
     def is_vcall(self, c):
@@ -658,11 +687,12 @@ class Temporaries:
         self.fold_returns()
 
     def between(self, b, m, c):
-        """The effects from m to c that aren't loads, or the stores of a number that c takes the address of."""
+        """The effects from m to c that aren't loads, or what else c takes the address of: numbers stored and names."""
         i, j = b.ops.index(m), b.ops.index(c)
         others = {self.resolve(x).n for x in c.a} - {self.resolve(m.a[0]).n if m.a else None} if m.op == "make" and m.imm == REF else ()
         return [v for v in b.ops[i + 1:j] if v.op != "load" and not (
-            v.op == "store" and len(v.a) == 2 and not v.imm[0] and (x := self.resolve(v.a[0])).op == "local" and x.n in others)]
+            (v.op == "store" and len(v.a) == 2 and not v.imm[0] or v.op == "make" and v.imm == NAME) and
+            (x := self.resolve(v.a[0])).op == "local" and x.n in others)]
 
     def reaches(self, b, to, x, u=None):
         """Whether control gets from the end of b to u in the block `to` with x as b left it."""
@@ -798,6 +828,8 @@ class Temporaries:
         k = how[1] if new else self.builder(m)[1]
         if how != "any" and k is not None and k != how[1] and not (k in NAMES and how[0] == "ref"):
             return
+        if how == ("value", REF) and (m.op != "make" or k is not None):
+            return
         if how != "any" and how[0] == "ref" and m.op == "call" and m.sret is None:
             return              # a named copy
         if self.between(b, m, c):
@@ -833,6 +865,8 @@ class Temporaries:
             self.counts = True
         if e.op == "temp" and not new and self.resolve(e.a[0]).op == "moved":
             self.converted(b, c, e)
+        if how == ("value", REF):
+            self.byval.add(c.n)
         c.a = list(c.a)
         c.a[i] = e
         if e.op == "temp" and e.imm[0].startswith(REF):

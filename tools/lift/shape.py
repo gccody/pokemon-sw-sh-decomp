@@ -69,7 +69,7 @@ from .trees import Trees
 from .untailed import Untailed
 from .vectors import F2, F4, OPS, defined, settle, views
 from .zeroes import Zeroes
-from .webs import rvalues, webs
+from .webs import built_for_calls, rvalues, webs
 
 PURE = {"rebase", "scope", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv", "urem", "srem", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
         "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "memptr", "memfn", "fconst",
@@ -104,7 +104,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                   "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True,
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "here": True, "invoke": True, "peeled": True, "pass": False, "inside": False, "rejoin": True,
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
-                  "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
+                  "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
                   "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
         self.flips = 0
@@ -126,6 +126,9 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.name_texts = {}        # what movednames.py's calls need: a class and a function
         self.newly = {}             # the functions of Unk_New that news.py's templates call -> the class of the object
         self.spawned = {}           # the inline templates of spawns.py that are called -> their texts
+        self.byval = set()          # calls that take a reference by value, though the callee's parameter isn't known to
+        self.for_byval = False      # whether there may be such calls
+        self.for_calls = False      # whether locals may be temporaries of calls (webs.py)
         self.locked = {}            # the type getters of locks -> the address of one that isn't inline
         self.twice = set()          # loads written in both places that use them
         self.renewed = set()          # those with a slot of their own
@@ -2810,6 +2813,11 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.split_objects()
         if self.o["rvalues"] and rvalues(self):
             self.clean()
+        if self.o["rvalues"] in ("all", "own"):
+            if built_for_calls(self, self.o["rvalues"] == "own"):
+                self.clean()
+        elif self.o["rvalues"] and built_for_calls(self, False, True):
+            self.for_calls = True
         if self.o["webs"] and webs(self):
             self.order()
         self.clean()

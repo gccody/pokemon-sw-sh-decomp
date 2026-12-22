@@ -501,6 +501,10 @@ def test_reference_made_for_one_call():
     assert "~Unk_239a418_Ref()" in text
     _, func = lift(words, ["void*", "void*"], {"refs": False}, **env)
     assert "Unk_239a418_Ref" not in func and "vf3" in func
+    # by value, though g is only known to take an address
+    text, func = lift(words, ["void*", "void*"], {"byval": True}, **env)
+    assert re.search(r"Unk_PassAll\(Unk_2000, a0, Unk_239a418_Ref<\w+>\(\w+\)\);", func) and " l0" not in func, func
+    assert "inline void* Unk_Passed(Unk_239a418_Ref<T>& value)" in text
 
 
 def test_null_path_that_reads_near_zero():
@@ -838,6 +842,20 @@ def test_temporaries_of_a_shared_call():
     assert "u64 l0;" in func and "u64 l1;" in func              # one in each arm
     _, func = lift(words, ["u32"], callees=callees)
     assert func.count("Unk_2000(") == 1
+
+
+def test_temporaries_of_a_call_whose_parameters_are_addresses():
+    # u32 at sp+8 = w0, u32 at sp+12 = w1 + 1; f(sp+8, sp+12, w1 + 1)
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x11000428, 0xB9000BE0, 0xB9000FE8, 0x2A0803E2, add_x(0, 31, 8), add_x(1, 31, 12),
+             bl(9, CALLEE), 0xA9417BFD, 0x910083FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*", "void*", "u32"])}
+    _, func = lift(words, ["u32", "u32"], callees=callees)
+    assert "Unk_2000(&l0, &l1, " in func
+    text, func = lift(words, ["u32", "u32"], {"rvalues": "all"}, callees=callees)
+    assert func.count("Unk_Temporary(") == 2 and " l0" not in func and "inline T* Unk_Temporary(T&& value)" in text
+    # what's used once more is a variable's value
+    _, func = lift(words, ["u32", "u32"], {"rvalues": "own"}, callees=callees)
+    assert func.count("Unk_Temporary(") == 1 and re.search(r"Unk_2000\(Unk_Temporary\(.*a0\)\), &l0, v0\);", func), func
 
 
 def test_float_parameters_stand_where_they_are_copied():

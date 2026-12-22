@@ -43,6 +43,36 @@ def rvalues(shape):
     return bool(gone)
 
 
+def built_for_calls(shape, own, only_ask=False):
+    """`T r = f(&x)`, where f's parameter is only known as an address and x just gets its value for this call:
+    `T r = f(Unk_Temporary(K))`. What a call's operands are built in comes after its result in the frame. With `own`, a value that something else uses too is a variable's."""
+    where = {v.n: (b, i) for b in shape.f.blocks for i, v in enumerate(b.ops)}
+    real, gone = shape.resolve, set()
+    ends = [y for b in shape.f.blocks for y in b.term[1:] if isinstance(y, Val)]
+    for loc in [v for v in shape.all if v.op == "local"]:
+        users = [v for v in shape.all if any(real(x) is loc for x in v.a) or v.sret is loc]
+        if len(users) % 2 or not users or any(v.n not in where for v in users) or loc in ends or shape.frame(loc) in shape.slots:
+            continue
+        users.sort(key=lambda v: (where[v.n][0].addr, where[v.n][1]))
+        pairs = [(*p, shape.operand_at(*p, loc)) for p in zip(users[::2], users[1::2])]
+        if any(i is None or not (where[m.n][0] is where[c.n][0] and where[m.n][1] < where[c.n][1] or len(pairs) == 1 and
+                                 where[m.n][0] is not where[c.n][0] and shape.dominates(where[m.n][0], where[c.n][0]))
+               for m, c, i in pairs) or own and any((v := real(m.a[1])).op != "const" and any(
+                   u is not m and any(real(x) is v for x in u.a) for u in shape.all) for m, _, _ in pairs):
+            continue
+        if only_ask:
+            return True
+        for m, c, i in pairs:
+            c.a = list(c.a)
+            c.a[i] = x = Val("rvalue", [m.a[1]], m.imm[1], None, blk=c.blk)
+            x.n, x.pc = c.n - 0.25 + i / 1000, c.pc
+            shape.all.append(x)
+            gone.add(m.n)
+    for b in shape.f.blocks:
+        b.ops = [v for v in b.ops if v.n not in gone]
+    return bool(gone)
+
+
 def webs(shape):
     """Gives a local whose uses fall apart into blocks that don't reach each other one variable for each."""
     blocks = shape.f.blocks

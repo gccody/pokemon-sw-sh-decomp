@@ -4662,6 +4662,11 @@ References and what's made to be held by one:
   initialisers of their own are set before them.
 - **Struct of a vector, copied** (`copies`, vectors.py). Its second half can be stored first, and clang puts the
   object's other stores between the two halves.
+- **Operands built for a call** (`built_for_calls`, webs.py). A callee's `void*` can be a `const T&`: a local that
+  only gets its value for one call is then a temporary, and in the frame it comes after the call's result.
+- **References passed by value** (`byval`, temps.py). Two references made for two calls that don't share a slot are
+  by-value arguments: clang marks no lifetimes for these. Where the callee is only known to take a `void*`,
+  `Unk_PassAll(f, a, Ref<T>(p))` is an inline function that gets the reference by value and passes on its address.
 - **Ends that paths share.** `Ref<T> r = p ? f(p) : Ref<T>();` can go on with p itself where p is null (`picks` in
   refs.py). An `if` without an `else` before the last statements stays in front of them: with a `return` in it,
   clang drops the store that clears a reference it has let go of (`closing`). `and x0, x0, #1` is a `bool`
