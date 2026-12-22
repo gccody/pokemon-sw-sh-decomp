@@ -787,6 +787,10 @@ class Emitter:
             e = text, prec, t
             if t == want:
                 return e
+        if "(*" in want:        # a function's own address, not one cast to void* first
+            if text.startswith("reinterpret_cast<void*>(&") and text.endswith(")"):
+                text = text[len("reinterpret_cast<void*>("):-1]
+            return f"reinterpret_cast<{want}>({text})", 16, want
         if want.endswith("*") or t.endswith("*"):
             if want == "void*" and t.endswith("*") or t == "nullptr":
                 return e
@@ -1572,7 +1576,9 @@ class Emitter:
             e = self.ex(x, t if t in SIZE or t.endswith("*") else None)
             if t.endswith("*") and e[2].startswith("const ") and not t.startswith("const "):
                 e = self.cast(e, t)
-            if t.endswith("*") and e[2] != t and t != "void*" and not (e[2] == "nullptr" or e[0] == "nullptr"):
+            if "(*" in t:
+                e = self.cast(e, t)
+            elif t.endswith("*") and e[2] != t and t != "void*" and not (e[2] == "nullptr" or e[0] == "nullptr"):
                 e = self.cast(e, t) if e[2] != "const char*" or t != "const void*" else e
             elif nontrivial(t):
                 raise LiftError("by-value argument " + t[:60])
@@ -2566,7 +2572,7 @@ class Emitter:
             t = self.node(v)
             ty = self.sname(t.st) if t.st is not None else "u8"
             hid = ' __attribute__((visibility("hidden")))' if hidden else ""
-            d.ext[g] = f"extern {ty} {g}{hid};"
+            d.ext[g] = f"extern {ty} {g}{hid};" if g != "__dso_handle" else f'extern "C" void* {g}{hid};'
         if self.getters or self.kinds:
             self.type_getters(d, methods)
         for nm in sorted({*d.structs, *d.types} & KNOWN.keys()):

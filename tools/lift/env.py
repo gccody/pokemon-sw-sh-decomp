@@ -37,6 +37,7 @@ LIBC = {n: ([{"int": "s32", "unsigned long": "u64", "float": "f32", "double": "f
              for t in ps.split(", ") if t != "..."] if ps else [], f'extern "C" {rt} {n}({ps});')
         for rt, n, ps in (
             ("int", "__cxa_guard_acquire", "void*"), ("void", "__cxa_guard_release", "void*"),
+            ("int", "__cxa_atexit", "void (*)(void*), void*, void*"),
             ("void*", "malloc", "unsigned long"), ("void*", "calloc", "unsigned long, unsigned long"),
             ("void*", "realloc", "void*, unsigned long"), ("void", "free", "void*"),
             ("void*", "aligned_alloc", "unsigned long, unsigned long"),
