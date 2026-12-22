@@ -1494,7 +1494,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         """The address of a class's static (KNOWN_STATICS), its class declared with the function that holds it."""
         self.statics[k.cls] = k.text
         if k.named:
-            self.shape.hashed_objects = True
+            self.shape.hashed_objects = self.shape.hashed_objects or {None: NAME}
         else:
             self.classy = True
         return f"&{k.function}()", 15, k.held + "*"
