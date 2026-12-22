@@ -576,7 +576,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             if k and not variants and not LAST[0].shape.locked:
                 part = [o for o in part if "joined" not in o]
             r = run(part)
-            if r is None and not k and not variants and LAST[0].spellings:
+            if r is None and not k and not variants and LAST[0] is not None and LAST[0].spellings:
                 r = run([{**o, **x} for x in LAST[0].spellings for o in [LAST[0].opts]])     # a form of its own
                 if r is None:
                     break
