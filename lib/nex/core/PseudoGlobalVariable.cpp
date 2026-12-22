@@ -10,12 +10,19 @@ namespace nex {
 class DDLDeclarations;
 class DynamicRunTimeInterface;
 
+// 0x71016125c0 (vf2)
 template class PseudoGlobalVariable<bool>;
+// 0x7101614a30 (vf2)
 template class PseudoGlobalVariable<u8>;
+// 0x7101612e40 (vf2)
 template class PseudoGlobalVariable<u16>;
+// 0x710162e0b0 (vf2)
 template class PseudoGlobalVariable<u32>;
+// 0x7101612c70 (vf2)
 template class PseudoGlobalVariable<const char*>;
+// 0x710162dee0 (vf2)
 template class PseudoGlobalVariable<DDLDeclarations*>;
+// 0x710162e260 (vf2)
 template class PseudoGlobalVariable<DynamicRunTimeInterface*>;
 
 }  // namespace nex

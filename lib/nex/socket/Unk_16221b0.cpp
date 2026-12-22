@@ -4,6 +4,7 @@
 // the pseudo-global variable of SendMultiParameter (RTTI:
 // N2nn3nex20PseudoGlobalVariableI18SendMultiParameterEE) and a trap slot of
 // SocketDriver::Socket (RTTI: N2nn3nex12SocketDriver6SocketE).
+#include <cstring>
 #include <new>
 
 #include <nn/nex/PseudoGlobalVariable.h>
@@ -63,7 +64,9 @@ template class SharedCounter<qReservedQueue<u8>, qReservedQueue<u8>,
 // SendMultiParameter (in the global namespace): a lock and the parameters.
 class SendMultiParameter : public nn::nex::Unk_15b6dc0_Object {
 public:
-    SendMultiParameter() : m_lock(0x20000000, true), field_50(0), field_54(), field_144(0) {}
+    SendMultiParameter() : m_lock(0x20000000, true), field_50(0), field_144(0) {
+        memset(field_54, 0, sizeof(field_54));
+    }
 
     nn::nex::ForcedCriticalSection m_lock;
     u32 field_50;
@@ -78,20 +81,7 @@ PKMN_SIZE_ASSERT(SendMultiParameter, 0x148);
 namespace nn {
 namespace nex {
 
-// 0x71016226c0
-// NON_MATCHING: before allocating, the original also runs a new[] of
-// 0xffffffff SendMultiParameters (through 0x71015bbf10) when the count is
-// 0xffffffff, and drops it (every PseudoGlobalVariable's slot 2 has one; the
-// source of it isn't known).
-template <>
-void PseudoGlobalVariable<SendMultiParameter>::vf2() {
-    m_instances = static_cast<SendMultiParameter*>(
-        Unk_15b9340(Unk_244fbf0 * sizeof(SendMultiParameter)));
-    for (u32 i = 0; i < Unk_244fbf0; i++) {
-        new (&m_instances[i]) SendMultiParameter(m_default);
-    }
-}
-
+// 0x71016226c0 (vf2)
 // 0x7101622650 (D0), 0x7101622800 (vf3), 0x7101622890 (vf4); the D2
 // (0x7101616a50), vf5, vf6 and vf7 are other units'.
 template class PseudoGlobalVariable<SendMultiParameter>;

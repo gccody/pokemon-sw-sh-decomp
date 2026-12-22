@@ -362,16 +362,6 @@ struct Unk_153b320_Self_b0 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_153b5d0_Self {
-    u8 _0[0x8];
-    void* field_8;
-    u8 _10[0xc0];
-    u8 field_d0[0x8];
-    u64 field_d8;
-};
-PKMN_OFFSET_ASSERT(Unk_153b5d0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_153b5d0_Self, field_d0, 0xd0);
-PKMN_OFFSET_ASSERT(Unk_153b5d0_Self, field_d8, 0xd8);
 bool Unk_1505a20_check(const Unk_1505a20*);
 void Unk_1505fd0(void*);
 void Unk_1506100(void*);
@@ -409,7 +399,6 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_153b810(void*, void*, u64, void*);
 
 // 0x710151ccc0
 void Unk_2447af8::Unk_151ccc0() {
@@ -697,15 +686,4 @@ void Unk_1535fe0(void* a0) {
     Unk_1535fe0_Self* self = static_cast<Unk_1535fe0_Self*>(a0);
     Unk_1531a40(self->field_78, self->field_80, 0);
     Unk_1531e80(reinterpret_cast<u64>(self->field_78), 0);
-}
-
-// 0x710153b5d0
-void Unk_153b5d0(void* a0, u64 a1) {
-    Unk_153b5d0_Self* self = static_cast<Unk_153b5d0_Self*>(a0);
-    if (a1 == 0 || self->field_d8 != 0) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    }
-    u32 l0;
-    l0 = 0;
-    Unk_153b810(self->field_d0, &l0, a1, self->field_8);
 }

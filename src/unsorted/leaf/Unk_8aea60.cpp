@@ -9,12 +9,14 @@ struct Unk_8aea60 {
 };
 PKMN_OFFSET_ASSERT(Unk_8aea60, field_d8, 0xd8);
 
-void Unk_8aea70(void*);
+template <class T>
+void Unk_fe43a0_Update(void* a0);
+struct Unk_8aea70;
 
 // 0x71008aea60
 void Unk_8aea60_call(const Unk_8aea60* self) {
     if (self->field_d8 != nullptr) {
-        Unk_8aea70(self->field_d8);
+        Unk_fe43a0_Update<Unk_8aea70>(self->field_d8);
     }
 }
 

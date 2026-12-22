@@ -83,7 +83,12 @@ PKMN_OFFSET_ASSERT(Unk_13f5d80_Self_84_380, field_48, 0x48);
 struct Unk_13f5d80_S0 {
     u64 _0[0x1];
 };
-Unk_13f5d80_Local50_0* Unk_13f7220(void*, void*);
+class Unk_239a418_Allocator;
+struct Unk_New {
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
+};
+class Unk_2436ec0;
 Unk_13f5d80_Self_84_380* Unk_13f7420(void*, void*, void*, void*);
 void Unk_66efd0_update(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
@@ -95,7 +100,9 @@ u64 Unk_13f5d80(void* a0, void* a1) {
     void* p0 = Unk_24ba560->field_68;
     Unk_13f5d80_S0 l2;
     void* l0;
-    Unk_13f5d80_Local50_0* r0 = Unk_13f7220(&l0, p0);
+    Unk_13f5d80_Local50_0* r0 = reinterpret_cast<Unk_13f5d80_Local50_0*>(
+        reinterpret_cast<Unk_New*>(&l0)->Create<Unk_2436ec0>(
+            static_cast<Unk_239a418_Allocator*>(p0)));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_13f5d80_Local50_0_48*>(&r0->field_48)->vf2();
     }

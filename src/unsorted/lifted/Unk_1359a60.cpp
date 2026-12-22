@@ -3,30 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_13471e0_Store;
 struct Unk_239a418;
-struct Unk_24ba4e0_Type;
-struct Unk_239a660 {
-    u64 Unk_5e7bb0() const;
-};
 struct Unk_1359a60_Local58_0;
-struct Unk_1359a60_Local58 {
-    Unk_1359a60_Local58() {}
-    Unk_1359a60_Local58(const Unk_1359a60_Local58&);
-    Unk_1359a60_Local58_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1359a60_Local58, field_0, 0x0);
-struct Unk_1359a60_Local58_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_1359a60_Arg1 {
-    u64 _0[0x1];
-    Unk_239a660* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1359a60_Arg1, field_8, 0x8);
 struct Unk_1359a60_Local58_0 {
     u64 _0[0x9];
     u64 field_48;
@@ -119,48 +97,6 @@ struct Unk_135a760_Self {
     Unk_135a760_Self_a10* field_a10;
 };
 PKMN_OFFSET_ASSERT(Unk_135a760_Self, field_a10, 0xa10);
-void* Unk_137e480(Unk_24ba4e0_Type*, const s32&);
-Unk_1359a60_Local58 Unk_135a8e0(void*, u64);
-u32* Unk_135d650(void*, void*);
-void Unk_135d8f0(Unk_13471e0_Store*, const u32&, const u32&);
-extern void* Unk_24ba4e0;
-extern u64 Unk_1b14200;
-
-// 0x7101359a60
-void Unk_1359a60(u64, void* a1, u32 a2, void* a3) {
-    Unk_1359a60_Arg1* p1_ = static_cast<Unk_1359a60_Arg1*>(a1);
-    void* p0 = Unk_24ba4e0;
-    u32 l0;
-    l0 = a2;
-    void* r0 = Unk_137e480(static_cast<Unk_24ba4e0_Type*>(p0), 0);
-    Unk_239a660* p1 = p1_->field_8;
-    if (p1 == nullptr) {
-        return;
-    }
-    u64 r1 = p1->Unk_5e7bb0();
-    if (r1 == 0) {
-        return;
-    }
-    u64 v0 = 0;
-    do {
-        Unk_1359a60_Local58 l1 = Unk_135a8e0(p1_, v0);
-        u32 v1 = l0;
-        *Unk_135d650(a3, l1.field_0 == nullptr ? &Unk_1b14200
-                                               : reinterpret_cast<u64*>(l1.field_0->field_58)) = v1;
-        Unk_1359a60_Local58_0* p2 = l1.field_0;
-        Unk_1359a60_Local58_0* p3 = l1.field_0;
-        Unk_135d8f0(static_cast<Unk_13471e0_Store*>(r0),
-                    static_cast<u32>(static_cast<u32>(
-                        *(p3 == nullptr ? &Unk_1b14200 : reinterpret_cast<u64*>(p3->field_58)))),
-                    *&l0);
-        Unk_1359a60_Local58_0* p4 = l1.field_0;
-        if (p4 != nullptr) {
-            reinterpret_cast<Unk_1359a60_Local58_0_48*>(&p4->field_48)->vf3();
-            l1.field_0 = nullptr;
-        }
-        v0 = v0 + 1;
-    } while (r1 != v0);
-}
 
 // 0x710135a1a0
 bool Unk_135a1a0(Unk_239a418* a0, u64 a1) {

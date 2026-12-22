@@ -179,47 +179,11 @@ struct nn::nex::InetAddress {
 };
 PKMN_OFFSET_ASSERT(nn::nex::InetAddress, field_a, 0xa);
 PKMN_OFFSET_ASSERT(nn::nex::InetAddress, field_c, 0xc);
-struct Unk_1616400_Result_0 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u8 _18[0x8];
-    u8 field_20[0x90];
-    u8 field_b0[0x90];
-    u32 field_140;
-};
-PKMN_OFFSET_ASSERT(Unk_1616400_Result_0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1616400_Result_0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1616400_Result_0, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1616400_Result_0, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_1616400_Result_0, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_1616400_Result_0, field_140, 0x140);
 struct Unk_1616330_Self_0;
-struct Unk_1616330_Self {
-    Unk_1616330_Self_0* field_0;
-    void* field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_1616330_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1616330_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1616330_Self, field_10, 0x10);
-struct Unk_1616330_Arg2 {
-    u64 _0[0x12];
-    u8 field_90[0x90];
-    u32 field_120;
-};
-PKMN_OFFSET_ASSERT(Unk_1616330_Arg2, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_1616330_Arg2, field_120, 0x120);
 struct Unk_1616330_Self_0 {
     Unk_1616330_Self_0* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_1616330_Self_0, field_0, 0x0);
-struct Unk_1616330_Return {
-    void* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1616330_Return, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1616330_Return, field_8, 0x8);
 struct Unk_1619a10_Self_b0_10 {
     virtual void vf0();
     virtual void vf1();
@@ -302,8 +266,6 @@ bool Unk_15f68e0(void*, void*, void*);
 extern u32 Unk_1f3d290;
 extern u32 Unk_1f3d294;
 void Unk_16124b0(u64, void*);
-Unk_1616400_Result_0** Unk_1616400(void*, void*, void*);
-Unk_1616400_Result_0* Unk_15b9340(u64);
 namespace std { inline namespace __1 { template <class T0> void __tree_balance_after_insert(T0, T0); }}
 namespace nn { namespace socket { u16 InetNtohs(u16); }}
 namespace nn { namespace socket { u16 InetHtons(u16); }}
@@ -488,34 +450,6 @@ void Unk_1612530(void* a0) {
     Unk_1612530_Self* self = static_cast<Unk_1612530_Self*>(a0);
     Unk_1612530_Self_20* p0 = self->field_20;
     (p0->*self->field_10)();
-}
-
-// 0x7101616330
-Unk_1616330_Return Unk_1616330(void* a0, void* a1, void* a2) {
-    Unk_1616330_Self* self = static_cast<Unk_1616330_Self*>(a0);
-    Unk_1616330_Arg2* p2_ = static_cast<Unk_1616330_Arg2*>(a2);
-    u64 l0;
-    Unk_1616400_Result_0** r0 = Unk_1616400(self, &l0, a1);
-    Unk_1616400_Result_0* p0 = *r0;
-    if (p0 != nullptr) {
-        return {p0, 0};
-    }
-    Unk_1616400_Result_0* r1 = Unk_15b9340(0x148);
-    new (reinterpret_cast<nn::nex::InetAddress*>(r1->field_20)) nn::nex::InetAddress(*reinterpret_cast<nn::nex::InetAddress*>(p2_));
-    new (reinterpret_cast<nn::nex::InetAddress*>(r1->field_b0)) nn::nex::InetAddress(*reinterpret_cast<nn::nex::InetAddress*>(p2_->field_90));
-    r1->field_140 = p2_->field_120;
-    u64 v0 = l0;
-    r1->field_0 = 0;
-    r1->field_8 = 0;
-    r1->field_10 = v0;
-    *r0 = r1;
-    Unk_1616330_Self_0* p1 = self->field_0->field_0;
-    if (p1 != nullptr) {
-        self->field_0 = p1;
-    }
-    std::__1::__tree_balance_after_insert<std::__1::__tree_node_base<void*>*>(static_cast<std::__1::__tree_node_base<void*>*>(self->field_8), reinterpret_cast<std::__1::__tree_node_base<void*>*>(*r0));
-    ++self->field_10;
-    return {r1, 1};
 }
 
 // 0x71016180e0

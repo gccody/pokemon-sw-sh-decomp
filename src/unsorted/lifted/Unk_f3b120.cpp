@@ -152,16 +152,6 @@ struct Unk_f3d190_Self_90 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_f3d420_Self {
-    u8 _0[0x8];
-    void* field_8;
-    u8 _10[0xa0];
-    u8 field_b0[0x8];
-    u64 field_b8;
-};
-PKMN_OFFSET_ASSERT(Unk_f3d420_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_f3d420_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_f3d420_Self, field_b8, 0xb8);
 Unk_f3b120_Local28 Unk_f3b1b0(void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 namespace nn {
@@ -171,7 +161,6 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_f3d660(void*, void*, u64, void*);
 
 // 0x7100f3b120
 Unk_f3b120_Local28_0* Unk_f3b120(void* a0) {
@@ -197,15 +186,4 @@ Unk_f3b120_Local28_0* Unk_f3b120(void* a0) {
     }
     return reinterpret_cast<Unk_f3b120_Local28_0*>(
         reinterpret_cast<Unk_f3b120_Self_68_48*>(&p0->field_48)->vf3());
-}
-
-// 0x7100f3d420
-void Unk_f3d420(void* a0, u64 a1) {
-    Unk_f3d420_Self* self = static_cast<Unk_f3d420_Self*>(a0);
-    if (a1 == 0 || self->field_b8 != 0) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    }
-    u32 l0;
-    l0 = 0;
-    Unk_f3d660(self->field_b0, &l0, a1, self->field_8);
 }

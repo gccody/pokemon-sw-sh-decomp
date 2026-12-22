@@ -298,7 +298,9 @@ struct Unk_1034cb0_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_1034cb0_S0, field_48, 0x48);
 bool Unk_6d1070(void*);
-void* Unk_1030c20(void*);
+template <class T>
+void Unk_fe43a0_Update(void* a0);
+struct Unk_1030c20;
 void* Unk_1031080(void*, u32);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
@@ -313,21 +315,17 @@ bool Unk_1030940(void* a0) {
 }
 
 // 0x7101030be0
-void* Unk_1030be0(void* a0) {
+void Unk_1030be0(void* a0) {
     Unk_1030be0_Self* self = static_cast<Unk_1030be0_Self*>(a0);
     void* p0 = self->field_18;
-    void* p1;
     if (p0 != nullptr) {
-        void* r0 = Unk_1030c20(p0);
-        p1 = r0;
-    } else {
-        p1 = p0;
+        Unk_fe43a0_Update<Unk_1030c20>(p0);
     }
     u32 v0 = self->field_48;
     if (v0 == 0) {
-        return p1;
+        return;
     }
-    return Unk_1031080(self, v0);
+    Unk_1031080(self, v0);
 }
 
 // 0x7101031930

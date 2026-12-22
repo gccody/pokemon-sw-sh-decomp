@@ -5,6 +5,7 @@
 #include <types.h>
 #include <new>
 
+class Unk_23f4660_Name;
 struct Unk_1106200;
 struct Unk_1106200_arg1;
 struct Unk_27771c8;
@@ -184,7 +185,7 @@ extern Unk_24ba6d8_Data_0* Unk_24ba6d8;
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_ed34f0_call(const Unk_ed34f0*, bool);
-void* Unk_c1f490(void*, void*);
+void* Unk_c1f490(void*, const Unk_23f4660_Name*);
 void Unk_ea0fd0(u64, void*);
 namespace nn {
 namespace os {
@@ -239,7 +240,7 @@ void Unk_954b40(void* a0, void* a1) {
 void Unk_957f90(void* a0, void* a1, void* a2) {
     Unk_957f90_Self* self = static_cast<Unk_957f90_Self*>(a0);
     Unk_957f90_Arg1* p1_ = static_cast<Unk_957f90_Arg1*>(a1);
-    void* r0 = Unk_c1f490(self->field_508, a2);
+    void* r0 = Unk_c1f490(self->field_508, static_cast<const Unk_23f4660_Name*>(a2));
     Unk_957f90_Local50 l0;
     l0.field_8 = 0;
     Unk_24ba5a8_Data_0* p0 = Unk_24ba5a8;

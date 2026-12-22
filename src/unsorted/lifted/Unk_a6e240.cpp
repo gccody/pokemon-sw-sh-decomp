@@ -68,22 +68,11 @@ struct Unk_a733c0_Self_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_a733c0_Self_0, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_a733c0_Self_0, field_5cc, 0x5cc);
-struct Unk_a764e0_Self {
-    u8 _0[0x8];
-    void* field_8;
-    u8 _10[0x100];
-    u8 field_110[0x8];
-    u64 field_118;
-};
-PKMN_OFFSET_ASSERT(Unk_a764e0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_a764e0_Self, field_110, 0x110);
-PKMN_OFFSET_ASSERT(Unk_a764e0_Self, field_118, 0x118);
 Unk_a6e240_Local28 Unk_a6e2d0(void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 void Unk_e82ef0(void*, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_14e1a30(u64, bool);
-void Unk_a76810(void*, void*, u64, void*);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -145,16 +134,4 @@ void Unk_a733c0(void* a0) {
     u64 l0;
     l0 = 0xde84e9d037549cec;
     Unk_14e1a30(Unk_e84310(reinterpret_cast<Unk_23f4760*>(p0->field_100), *&l0), 0);
-}
-
-// 0x7100a764e0
-void Unk_a764e0(void* a0, u64 a1) {
-    Unk_a764e0_Self* self = static_cast<Unk_a764e0_Self*>(a0);
-    if (a1 != 0 && self->field_118 == 0) {
-        u32 l0;
-        l0 = 0;
-        Unk_a76810(self->field_110, &l0, a1, self->field_8);
-        return;
-    }
-    nn::diag::detail::AbortImpl("", "", "", 0);
 }

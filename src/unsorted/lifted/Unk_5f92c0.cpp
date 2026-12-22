@@ -18,17 +18,6 @@ struct TlsSlot {
 };
 }  // namespace os
 }  // namespace nn
-struct Unk_5f92c0_Return {
-    Unk_5f92c0_Return() {}
-    Unk_5f92c0_Return(const Unk_5f92c0_Return&);
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_5f92c0_Return, field_0, 0x0);
-struct Unk_5f92c0_Self {
-    u8 _0[0x130];
-    u8 field_130[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_5f92c0_Self, field_130, 0x130);
 struct Unk_239b1f8_0 {
     virtual ~Unk_239b1f8_0() {}
     virtual void vf2();
@@ -1292,8 +1281,6 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
     void vf0();
     Unk_239a418() {}
 };
-Unk_5f92c0_Return Unk_5f9550(void*);
-u64* Unk_5f9690(void*, void*);
 void Unk_178e4f0_update(void*);
 void Unk_1787340_set(Unk_1787340*);
 void Unk_5fd270(void*, void*, u32);
@@ -1314,18 +1301,6 @@ extern Unk_2773ff0_Data_0* Unk_27736f0;
 void Unk_1787490(Unk_1787490_Info*);
 void Unk_17874c0(Unk_17874c0_Info*);
 void Unk_610c20(void*, void*, void*);
-
-// 0x71005f92c0
-Unk_5f92c0_Return Unk_5f92c0(void* a0, u64 a1) {
-    Unk_5f92c0_Self* self = static_cast<Unk_5f92c0_Self*>(a0);
-    Unk_5f92c0_Return result;
-    u64 l0;
-    l0 = a1;
-    new (&result) Unk_5f92c0_Return(Unk_5f9550(self));
-    u64 v0 = result.field_0;
-    *Unk_5f9690(self->field_130, &l0) = v0;
-    return result;
-}
 
 // 0x71005f9c50
 Unk_239b1a8::~Unk_239b1a8() {

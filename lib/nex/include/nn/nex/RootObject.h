@@ -8,6 +8,9 @@
 // that frees it (MemoryManager-style: a custom allocator or malloc/free).
 void* Unk_15b6dc0(size_t size);
 void Unk_15b6e10(void* p);
+// The arrays'.
+void* Unk_15bbf10(size_t size);
+void Unk_15bbf60(void* p);
 
 namespace nn {
 namespace nex {
@@ -18,7 +21,11 @@ namespace nex {
 class RootObject {
 public:
     static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+    static void* operator new(size_t, void* p) noexcept { return p; }
+    static void* operator new[](size_t size) noexcept { return Unk_15bbf10(size); }
     static void operator delete(void* p) { Unk_15b6e10(p); }
+    static void operator delete(void*, void*) noexcept {}
+    static void operator delete[](void* p) { Unk_15bbf60(p); }
     virtual ~RootObject() {}
 };
 PKMN_SIZE_ASSERT(RootObject, 0x8);
@@ -36,6 +43,7 @@ class Unk_15b6dc0_Object {
 public:
     static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
     static void* operator new(size_t, void* p) noexcept { return p; }
+    static void* operator new[](size_t size) noexcept { return Unk_15bbf10(size); }
     static void operator delete(void* p) { Unk_15b6e10(p); }
     static void operator delete(void*, void*) noexcept {}
 };

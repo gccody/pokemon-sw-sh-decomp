@@ -24,7 +24,9 @@ void OnlineCoreDDLDeclarations::vf2() {}
 void STLExtDDLDeclarations::vf2() {}
 
 // Their pseudo-global variables (the D2s inline DDLDeclarations').
+// 0x710162d900 (vf2)
 template class PseudoGlobalVariable<OnlineCoreDDLDeclarations>;
+// 0x710162dbf0 (vf2)
 template class PseudoGlobalVariable<STLExtDDLDeclarations>;
 
 }  // namespace nex

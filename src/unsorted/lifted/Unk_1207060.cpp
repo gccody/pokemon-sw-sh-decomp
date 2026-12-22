@@ -187,7 +187,9 @@ struct Unk_120dd10_Local20 {
 PKMN_OFFSET_ASSERT(Unk_120dd10_Local20, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_120dd10_Local20, field_8, 0x8);
 void Unk_12097b0(void*, u16, bool);
-void Unk_120d220(void*);
+template <class T>
+void Unk_fe43a0_Update(void* a0);
+struct Unk_120d220;
 void Unk_1209410(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_c43ed0(u64, u32, u32, u32);
@@ -245,11 +247,11 @@ void Unk_120b480(void* a0) {
     Unk_120b480_Self_10* p0 = self->field_10;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_120b480_Self_10_48*>(&p0->field_48)->vf2();
-        Unk_120d220(p0);
+        Unk_fe43a0_Update<Unk_120d220>(p0);
         reinterpret_cast<Unk_120b480_Self_10_48*>(&p0->field_48)->vf3();
         return;
     }
-    Unk_120d220(nullptr);
+    Unk_fe43a0_Update<Unk_120d220>(nullptr);
 }
 
 // 0x710120b4e0

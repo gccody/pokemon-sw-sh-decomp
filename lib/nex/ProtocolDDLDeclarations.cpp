@@ -52,19 +52,33 @@ void SubscriptionDDLDeclarations::vf2() {}
 void UtilityDDLDeclarations::vf2() {}
 
 // Their pseudo-global variables.
+// 0x710164bdd0 (vf2)
 template class PseudoGlobalVariable<AccountManagementServiceDDLDeclarations>;
+// 0x7101638f80 (vf2)
 template class PseudoGlobalVariable<AuthenticationFoundationDDLDeclarations>;
+// 0x71015995d0 (vf2)
 template class PseudoGlobalVariable<DataStoreDDLDeclarations>;
+// 0x7101639270 (vf2)
 template class PseudoGlobalVariable<HealthServiceDDLDeclarations>;
+// 0x71015b4710 (vf2)
 template class PseudoGlobalVariable<MatchMakingServiceDDLDeclarations>;
+// 0x71015ad480 (vf2)
 template class PseudoGlobalVariable<MatchmakeExtensionDDLDeclarations>;
+// 0x71015b1040 (vf2)
 template class PseudoGlobalVariable<MatchmakeRefereeDDLDeclarations>;
+// 0x71015b6a80 (vf2)
 template class PseudoGlobalVariable<NATTraversalDDLDeclarations>;
+// 0x7101570f50 (vf2)
 template class PseudoGlobalVariable<NintendoAuthenticationDDLDeclarations>;
+// 0x7101639560 (vf2)
 template class PseudoGlobalVariable<NintendoProtocolFoundationDDLDeclarations>;
+// 0x7101639850 (vf2)
 template class PseudoGlobalVariable<ProtocolFoundationDDLDeclarations>;
+// 0x7101639b40 (vf2)
 template class PseudoGlobalVariable<SecureConnectionServiceDDLDeclarations>;
+// 0x710164ff40 (vf2)
 template class PseudoGlobalVariable<SubscriptionDDLDeclarations>;
+// 0x7101651150 (vf2)
 template class PseudoGlobalVariable<UtilityDDLDeclarations>;
 
 }  // namespace nex

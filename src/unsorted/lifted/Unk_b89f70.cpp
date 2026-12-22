@@ -635,6 +635,8 @@ void Unk_b8d160(void*);
 u64 Unk_b8d460(void*);
 void Unk_59b2c0_set(Unk_59b2c0*);
 bool Unk_b8fa70(void*);
+struct Unk_23d2390;
+template <class T>
 void Unk_b94360(void*, void*);
 bool Unk_b3e830(void*);
 Unk_239a418_Ref<Unk_b959d0_Local38_0> Unk_b33aa0(const Unk_b33500_Self*,
@@ -797,7 +799,7 @@ bool Unk_b8f8b0(void* a0) {
                     p2 = nullptr;
                 }
                 Unk_b8f8b0_S0 l0;
-                Unk_b94360(p2, &l0);
+                Unk_b94360<Unk_23d2390>(p2, &l0);
                 if (p2 != nullptr) {
                     reinterpret_cast<Unk_27771c8_Object_48*>(&p2->field_48)->vf3();
                 }

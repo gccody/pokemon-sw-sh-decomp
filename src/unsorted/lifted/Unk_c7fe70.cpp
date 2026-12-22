@@ -9,29 +9,7 @@ struct Unk_27771c8;
 struct Unk_5cfaf0_Name;
 template <typename>
 struct Unk_59bee0_Tag;
-struct Unk_c7fef0_Result {
-    u64 field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_c7fef0_Result, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_c7fef0_Result, field_8, 0x8);
-struct Unk_c7fe70_Arg2 {
-    u64 field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_c7fe70_Arg2, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_c7fe70_Arg2, field_8, 0x8);
 struct Unk_c7fe70_Self_100_0;
-struct Unk_c7fe70_Self {
-    u64 _0[0x20];
-    Unk_c7fe70_Self_100_0** field_100;
-    u64 field_108;
-    u8 _110[0x28];
-    u8 field_138[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_c7fe70_Self, field_100, 0x100);
-PKMN_OFFSET_ASSERT(Unk_c7fe70_Self, field_108, 0x108);
-PKMN_OFFSET_ASSERT(Unk_c7fe70_Self, field_138, 0x138);
 struct Unk_c7fe70_Self_100_0 {
     u32 _0[0x61];
     u32 field_184;
@@ -165,42 +143,12 @@ struct Unk_23ddd68 : Unk_23ddd68_0, Unk_23ddd68_48, Unk_23ddd68_50 {
     void vf0();
     Unk_23ddd68() {}
 };
-Unk_c7fef0_Result* Unk_c7fef0(void*, void*);
-Unk_c7fe70_Self_100_0* Unk_c7b470(void*, void*, void*);
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_b84890(void*, void*);
 void Unk_794330(Unk_23a8100_Self*, const void*);
 extern Unk_24ba4f0_Data_0* Unk_24ba4f0;
 bool Unk_c84840(void*);
-
-// 0x7100c7fe70
-void* Unk_c7fe70(void* a0, void* a1, void* a2) {
-    Unk_c7fe70_Self* self = static_cast<Unk_c7fe70_Self*>(a0);
-    Unk_c7fe70_Arg2* p2_ = static_cast<Unk_c7fe70_Arg2*>(a2);
-    Unk_c7fef0_Result* r0 = Unk_c7fef0(self->field_138, a1);
-    r0->field_8 = p2_->field_8;
-    r0->field_0 = p2_->field_0;
-    u64 v0 = self->field_108;
-    Unk_c7fe70_Self_100_0** p0 = self->field_100;
-    Unk_c7fe70_Self_100_0** p1 = &p0[v0];
-    if (p0 != p1) {
-        Unk_c7fe70_Self_100_0** p2 = p0;
-        Unk_c7fe70_Self_100_0* p4;
-        do {
-            Unk_c7fe70_Self_100_0* p3 = *p2;
-            if (p3->field_184 == 3) {
-                Unk_c7fe70_Self_100_0* r1 = Unk_c7b470(p3, a1, p2_);
-                p4 = r1;
-            } else {
-                p4 = p3;
-            }
-            p2 = p2 + 1;
-        } while (p2 != p1);
-        return p4;
-    }
-    return r0;
-}
 
 // 0x7100c83540
 void Unk_c83540(Unk_27771c8* a0, const Unk_5cfaf0_Name& a1, bool a2) {

@@ -18,17 +18,26 @@ struct Unk_23a27f0 : nn::nex::RootObject {
 };
 PKMN_OFFSET_ASSERT(Unk_23a27f0, m_version, 0x8);
 
-// A call's input (as in lib/nex/ddl/Streams.h): a NEX data object with the
-// vtable 0x710244c1a8.
-struct Unk_158a880 : Unk_23a27f0 {
-    Unk_158a880() : field_10(0), field_18(0) {}
+// The fields of Unk_158a880: a class of their own, because a copy stores them
+// before the vtable.
+struct Unk_158a880_Fields : Unk_23a27f0 {
+    Unk_158a880_Fields() {}
     // copies the fields one by one (a memcpy would make the loop in
     // 0x7101577370 reload the list's end after each store)
-    Unk_158a880(const Unk_158a880& other)
+    Unk_158a880_Fields(const Unk_158a880_Fields& other)
         : Unk_23a27f0(other), field_10(other.field_10), field_18(other.field_18) {}
 
     u64 field_10;
     u64 field_18;
+};
+
+// A call's input (as in lib/nex/ddl/Streams.h): a NEX data object with the
+// vtable 0x710244c1a8.
+struct Unk_158a880 : Unk_158a880_Fields {
+    Unk_158a880() {
+        field_10 = 0;
+        field_18 = 0;
+    }
 };
 PKMN_SIZE_ASSERT(Unk_158a880, 0x20);
 PKMN_OFFSET_ASSERT(Unk_158a880, field_10, 0x10);
@@ -71,9 +80,6 @@ bool Unk_15770e0(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::q
 }
 
 // 0x7101577370: the call on a list of inputs made from IDs.
-// NON_MATCHING: the inlined copy of each element stores its fields in another
-// order (the original's vtable store comes last and takes the end pointer's
-// post-increment); the loop, the frame and the calls match.
 bool Unk_1577370(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, bool arg3, void* arg4) {
     nn::nex::qVector<Unk_158a880> list;
     Unk_158a880 item;
@@ -83,6 +89,9 @@ bool Unk_1577370(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::q
     }
     return Unk_1577110(Unk_Protocol(self, 0x28), ctx, list, arg3, arg4);
 }
+
+// 0x71015986a0
+template void std::vector<Unk_158a880, nn::nex::MemAllocator<Unk_158a880>>::__push_back_slow_path(const Unk_158a880&);
 
 // 0x71015774c0
 bool Unk_15774c0(void* self, nn::nex::ProtocolCallContext* ctx, const Unk_158a0f0& arg2) {

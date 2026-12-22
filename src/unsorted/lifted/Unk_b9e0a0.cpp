@@ -143,9 +143,11 @@ struct Unk_b9e0a0_S2 {
     u64 _0[0x1];
 };
 void Unk_682dd0(void*);
-void Unk_b9fca0(void*, void*);
+struct Unk_23f7638;
 void Unk_b43a90(void*, void*);
-void Unk_b43db0(void*, void*);
+struct Unk_239ca40;
+template <class T>
+void Unk_b94360(void*, void*);
 
 // 0x7100b9e0a0
 bool Unk_b9e0a0(void* a0) {
@@ -188,7 +190,7 @@ bool Unk_b9e0a0(void* a0) {
     Unk_b9e0a0_S2 l2;
     Unk_b9e0a0_S1 l1;
     Unk_b9e0a0_S0 l0;
-    Unk_b9fca0(self->field_108, &l0);
+    Unk_b94360<Unk_23f7638>(self->field_108, &l0);
     Unk_b9e0a0_Self_118* p5 = self->field_118;
     if (p5 != nullptr) {
         reinterpret_cast<Unk_b9e0a0_Self_118_48*>(&p5->field_48)->vf3();
@@ -200,7 +202,7 @@ bool Unk_b9e0a0(void* a0) {
         reinterpret_cast<Unk_b9e0a0_Self_110_48*>(&p6->field_48)->vf3();
         self->field_110 = nullptr;
     }
-    Unk_b43db0(self->field_108, &l2);
+    Unk_b94360<Unk_239ca40>(self->field_108, &l2);
     self->field_80 = 0;
     self->field_94 = 3;
     return true;

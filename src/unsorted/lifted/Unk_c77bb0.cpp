@@ -505,13 +505,21 @@ struct Unk_c952b0_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_c952b0_Arg1, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_c952b0_Arg1, field_48, 0x48);
 void Unk_c79320(void*, u64, u64);
-void Unk_c794a0(u64, void*, u32);
-extern u64 Unk_27e0698;
+struct Unk_e9ac70_Registry;
+template <class T, class Callbacks>
+void Unk_e9ac70_Add(Unk_e9ac70_Registry* self, const Callbacks& callbacks, s32 index);
+class Unk_23dd760;
+struct Unk_23dd4b8;
+class Unk_23dd790;
+struct Unk_23dd720;
+class Unk_23f4d20;
+struct Unk_23c1440;
+class Unk_23f4d50;
+struct Unk_23983c0;
+class Unk_23f4d80;
+struct Unk_23c2620;
+extern Unk_e9ac70_Registry* Unk_27e0698;
 void Unk_c799d0(void*, u32);
-void Unk_e99a00(u64, void*, u32);
-void Unk_c7ab90(u64, void*, u32);
-void Unk_e99f30(u64, void*, u32);
-void Unk_e9a460(u64, void*, u32);
 void Unk_edb0a0(void*, void*, void*);
 void Unk_edb8e0(u64, u64, u32);
 void Unk_c7a0b0(void*, bool);
@@ -575,7 +583,8 @@ void Unk_c792a0(void* a0, u64 a1) {
         Unk_c79320(p2, a1, reinterpret_cast<u64>(self->field_a88));
         u32 v0 = self->field_a98;
         if (v0 != static_cast<u32>(-1)) {
-            Unk_c794a0(Unk_27e0698, p2->field_80, v0);
+            Unk_e9ac70_Add<Unk_23dd760>(Unk_27e0698,
+                                        *reinterpret_cast<const Unk_23dd4b8*>(p2->field_80), v0);
         }
         p2 = p2 + 1;
     } while (p1 != p2);
@@ -616,20 +625,23 @@ void Unk_c7aaf0(void* a0) {
     if (v0 == static_cast<u32>(-1)) {
         return;
     }
-    u64 v1 = Unk_27e0698;
+    Unk_e9ac70_Registry* v1 = Unk_27e0698;
     if (self->field_238 != 0) {
-        Unk_e99a00(v1, self->field_230, v0);
+        Unk_e9ac70_Add<Unk_23f4d20>(v1, *reinterpret_cast<const Unk_23c1440*>(self->field_230), v0);
     }
     if (self->field_458 != 0) {
-        Unk_c7ab90(v1, self->field_450, self->field_a98);
+        Unk_e9ac70_Add<Unk_23dd790>(v1, *reinterpret_cast<const Unk_23dd720*>(self->field_450),
+                                    self->field_a98);
     }
     if (self->field_8b8 != 0) {
-        Unk_e99f30(v1, self->field_8b0, self->field_a98);
+        Unk_e9ac70_Add<Unk_23f4d50>(v1, *reinterpret_cast<const Unk_23983c0*>(self->field_8b0),
+                                    self->field_a98);
     }
     if (self->field_698 == 0) {
         return;
     }
-    Unk_e9a460(v1, self->field_690, self->field_a98);
+    Unk_e9ac70_Add<Unk_23f4d80>(v1, *reinterpret_cast<const Unk_23c2620*>(self->field_690),
+                                self->field_a98);
 }
 
 // 0x7100c7b470
