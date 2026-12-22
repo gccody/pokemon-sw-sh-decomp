@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import struct
 import types
+from types import SimpleNamespace
 
 import liftgen
 import pytest
@@ -41,7 +42,7 @@ class Env:
         self.dtors = {}
         self.ctors = {}
         self.guards = {}
-        self.img = b""
+        self.img, self.sizes = b"", {}
         self.text_end = VTABLE
         self.by_addr = dict.fromkeys(a - BASE for a in self.callees)
 
@@ -68,6 +69,9 @@ class Env:
 
     def returns_nothing(self, addr):
         return False
+
+    def returned(self, r):
+        return self.callees[r + BASE].ret
 
     def is_rodata(self, a):
         return False
@@ -1872,3 +1876,80 @@ def test_null_path_through_a_reference_read_and_dropped():
              0x52800C08, 0xB9400100, b(-6)]
     _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["u32"])})
     assert func.count("->field_60") == 1 and func.count("!= nullptr") == 2 and func.count("Unk_2000(") == 1
+
+
+FRAME, LEAVE = [0xA9BF7BFD, 0x910003FD], [0xA8C17BFD, RET]       # stp x29, x30, [sp, #-0x10]! ; mov x29, sp
+
+
+def test_call_at_the_end_that_is_no_tail_call_gives_a_reference():
+    _, func = lift([*FRAME, bl(2, CALLEE), *LEAVE], [], callees={CALLEE: Sig("Unk_2000", [])})
+    assert func.startswith("u8& ") and "return *Unk_2000();" in func
+    # if (x0 == null) return null; return f(x0): what f gives is the reference
+    words = [cbz_x(0, 6), *FRAME, bl(3, CALLEE), *LEAVE, 0xAA1F03E0, RET]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert func.startswith("u8* ") and "return &Unk_2000(" in func
+
+
+def test_memset_at_the_end_that_is_no_tail_call_was_a_loop():
+    words = [*FRAME, 0x52800602, 0x2A1F03E1, bl(4, CALLEE), *LEAVE]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("memset", ["void*", "s32", "u64"])})
+    assert func.startswith("void ") and "for (u64 i = 0; i < 0x30; ++i) static_cast<u8*>(a0)[i] = 0;" in func
+
+
+def test_copy_of_a_struct_aligned_to_sixteen(helpers):
+    # high halves before low ones: ldr x9, [x1, #0x18]; ldr x8, [x1, #8]; str x9, [x0, #0x18]; ...
+    words = [ldr_x(9, 1, 0x18), ldr_x(8, 1, 8), str_x(9, 0, 0x18), ldr_x(9, 1, 0), ldr_x(10, 1, 0x10),
+             str_x(8, 0, 8), str_x(10, 0, 0x10), str_x(9, 0, 0), RET]
+    text, func = lift(words, ["void*", "void*"])
+    assert func.count("Unk_Block16<0x20>*>(a") == 2
+
+
+def test_object_whose_destructor_the_lifter_does_not_know_ends_with_its_scope():
+    # Unk_40 l0(); ~l0
+    d = CALLEE + 0x10
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910003E0, bl(4, CALLEE), 0x910003E0, bl(6, d), 0xA9417BFD, 0x910083FF, RET]
+    _, func = lift(words, [], callees={CALLEE: Sig("Unk_40", [], "Unk_40", kind="ctor", types=["Unk_40"]),
+                                      d: Sig("~Unk_40", [], "Unk_40", kind="dtor", types=["Unk_40"])})
+    assert "Unk_40 l0;" in func and "~" not in func
+
+
+def test_object_built_in_memory_a_call_gave_is_what_new_returns():
+    # p = f(); Unk_40(p); x0->field_8 = p
+    make = CALLEE + 0x10
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, bl(4, CALLEE), 0xAA0003F4, bl(6, make), str_x(20, 19, 8),
+             0xA9417BFD, 0xA8C24FF4, RET]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", []),
+                                             make: Sig("Unk_40", [], "Unk_40", kind="ctor", types=["Unk_40"])})
+    assert re.search(r"void\* r0 = Unk_2000\(\);\n    Unk_40\* (\w+) = new \(r0\) Unk_40\(\);\n.*field_8 = .*\1", func)
+
+
+def test_member_written_after_it_was_read_is_not_read_again():
+    # if (x1) { v = x0->field_8; x0->field_8 = 0; } else { v = x0->field_8; } return v;
+    words = [cbz_x(1, 4), ldr_x(8, 0, 8), str_x(31, 0, 8), b(2), ldr_x(8, 0, 8), 0xAA0803E0, RET]
+    _, func = lift(words, ["void*", "u64"])
+    assert func.index("= self->field_8") < func.index("field_8 = 0;")
+
+
+def test_exits_written_first():
+    from lift.exits import Exits
+
+    class Tree(Exits):
+        negate = staticmethod(lambda c: f"!{c}")
+        leaves = staticmethod(lambda ss: ss[-1][0] == "ret")
+    no, yes = (("ret", SimpleNamespace(op="const", imm=k, a=[])) for k in (0, 1))
+    work = ("text", "f();")
+    assert Tree().exits_first([("if", "a", [work, ("if", "b", [work, yes], [])], []), no]) == [
+        ("if", "!a", [no], []), work, ("if", "!b", [no], []), work, yes]
+
+
+def test_block_around_an_object_whose_place_another_gets():
+    from lift.blocks import Blocks
+    x = Blocks()
+    x.shape = SimpleNamespace(laid={}, mat=set())
+    x.offsets, x.places, x.temps_at, x.ended, x.once = {"l0": 8, "l1": 8}, {
+        "l0": [((0,), "use"), ((1,), "use")], "l1": [((2,), "use"), ((3,), "use")]}, {}, {}, set()
+    out = [("text", t, (i,)) for i, t in enumerate(("f(&l0);", "g(&l0);", "f(&l1);", "g(&l1);"))]
+    new = x.in_blocks(out, {"l0": ((0,), False), "l1": ((2,), False)})
+    assert new == [("braces", out[:2], [], (0,)), *out[2:]]
+    x.offsets["l1"] = 0x10
+    assert x.in_blocks(out, {"l0": ((0,), False), "l1": ((2,), False)}) == out

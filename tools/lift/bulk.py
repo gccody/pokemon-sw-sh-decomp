@@ -164,6 +164,7 @@ def moves(f, real, least, text):
                 found.setdefault((dst.n, src.n, t.imm[0] - x.imm[0]), []).append((x, t))
         for (_, _, d), ps in found.items():
             ps.sort(key=lambda p: p[1].imm[0])
+            ps = aligned(b, ps, d, real)
             while ps:
                 run = [ps.pop(0)]
                 while ps and ps[0][1].imm[0] == run[-1][1].imm[0] + run[-1][1].imm[1]:
@@ -179,6 +180,32 @@ def moves(f, real, least, text):
                                     member(b, u, t, users[u.n])
                         ps = run[j:] + ps
                         break
+
+
+def aligned(b, ps, d, real):
+    """Structs with an alignment of 16 among the moves ps, in the order of their offsets: clang copies one as
+    128-bit integers, the high halves of all before the low ones. Gives the moves left."""
+    out, i = [], 0
+    while i < len(ps):
+        n = 4
+        while n and i + n <= len(ps) and halves(ps[i:i + n]):
+            n += 2
+        n -= 2
+        if n >= 4 and whole(b, ps[i:i + n], d, real, 0x20, 16):
+            i += n
+        else:
+            out.append(ps[i])
+            i += 1
+    return out
+
+
+def halves(run) -> bool:
+    """Whether the moves are of the halves of 16-byte words one after the other, high halves first."""
+    lo = run[0][1].imm[0]
+    if any(t.imm[:2] != (lo + 8 * i, 8) for i, (_, t) in enumerate(run)):
+        return False
+    low, high = run[::2], run[1::2]
+    return max(x.n for x, _ in high) < min(x.n for x, _ in low) and min(t.n for _, t in high) < max(x.n for x, _ in low)
 
 
 def masked(u, t, real):
@@ -198,7 +225,7 @@ def member(b, u, t, us):
             x.op, x.a = "copy", [v]
 
 
-def whole(b, run, d, real, least):
+def whole(b, run, d, real, least, align=0):
     """Turns the moves `run` into one struct's copy, if clang could have made them from it."""
     lo, hi = run[0][1].imm[0], run[-1][1].imm[0] + run[-1][1].imm[1]
     apart = least and hi - lo == 16 and len(run) == 2 and (lo % 8 or (lo - d) % 8)    # two words of a u32's alignment
@@ -209,7 +236,7 @@ def whole(b, run, d, real, least):
         if max(x.n for x, _ in [*g, p]) > min(t.n for _, t in [*g, p]):
             groups, g = groups + 1, []
         g.append(p)
-    if groups > (hi - lo + 31) // 32:
+    if groups > (hi - lo + 31) // 32 and not align:
         return False
     gone = {x for p in run for x in p}
     first, last = min(x.n for x, _ in run), max(t.n for _, t in run)
@@ -219,6 +246,7 @@ def whole(b, run, d, real, least):
             for e in b.ops):
         return False
     new = Val("copy16", [at(dst, lo, b), at(src, lo - d, b)], hi - lo, hi - lo, blk=b)
+    new.vt = align or None
     f0 = min((t for _, t in run), key=lambda t: t.n)
     new.n, new.pc = f0.n, f0.pc
     b.ops[b.ops.index(f0)] = new

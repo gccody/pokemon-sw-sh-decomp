@@ -100,6 +100,7 @@ class Func:
         self.locals: dict[int, int] = {}   # address-taken stack objects: sp offset -> size
         self.ret_fp = False
         self.zeros = []         # (function, register, width) of each argument that is 0: `mov w1, wzr` or `mov x1, xzr`
+        self.untailed = set()   # the addresses of calls that only the epilogue follows
         self.inside = []        # (base, offset, offset from there) of accesses through another register
 
     def vals(self):
@@ -282,7 +283,9 @@ class Builder:
                 else:
                     b.succ = [nxt]
         from .ints import split, unshare
+        from .untailed import untailed
         entry = blocks[self.addr]
+        self.f.untailed = untailed(blocks.values())
         if any(mn == "cas" for _, mn, _ in insns):
             self.known_flags(blocks)
         if self.undup:
