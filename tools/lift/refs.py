@@ -14,10 +14,14 @@ What isn't nested that way calls helpers on the bare pointer (RELEASE).
 
 A reference that's counted before its slot is written was made as one of
 another class and moved there: `Ref<T>(Ref<U>(p))`, whose value here is
-("counted", [p])."""
+("counted", [p]).
+
+A copy of a reference tests the one it's copied from (`other.m_ptr`), which is another value than the
+pointer it has loaded: clang doesn't see that the copy is null after the test, and the null path passes
+the register on where it would pass zero for a reference made from a pointer. `again` tells the two apart."""
 from __future__ import annotations
 
-from .ir import Val
+from .ir import RETS, Val
 
 REF = "Unk_239a418_Ref<"
 COUNT = """struct Unk_239a418_Count {
@@ -37,8 +41,8 @@ struct Unk_239a418_Ref {
             Unk_CountOf(ptr)->vf2();
     }
     Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
-        if (m_ptr != nullptr)
-            Unk_CountOf(m_ptr)->vf2();
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
     }
     Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
     template <typename U>
@@ -73,6 +77,18 @@ COUNTED = """template <typename T>
 inline T* Unk_Counted(T* ptr) {
     if (ptr != nullptr)
         Unk_CountOf(ptr)->vf2();
+    return ptr;
+}"""
+COPIED = """template <typename T>
+inline void Unk_RetainFrom(T*& slot, T* const& other) {
+    slot = other;
+    if (other != nullptr)
+        Unk_CountOf(other)->vf2();
+}
+template <typename T>
+inline T* Unk_Copied(T* const& other) {
+    T* ptr;
+    Unk_RetainFrom(ptr, other);
     return ptr;
 }"""
 EXITS = ("ret", "break", "continue", "goto", "tail")
@@ -270,6 +286,44 @@ class Refs:
                 v.n, v.pc = s.n, s.pc
                 b.ops[b.ops.index(s)] = v
 
+    def tests_other(self, v):
+        """Whether the pointer v was copied from another reference: its null path goes on with it."""
+        how = self.o["again"]
+        return v.n in self.on_null if how == "auto" else how
+
+    def released_last(self):
+        """A release returns nothing: a tail call of one is a call before a plain return. So is what the
+        path without the reference ends in, then."""
+        def plain(b):
+            b.term = ("ret", None)
+            for r in RETS:
+                setattr(b, r, Val("undef", (), 8, None, r.startswith("ret_d"), self.f.entry))
+        for b in self.f.blocks:
+            c = b.term[1] if b.term[0] == "tail" else None
+            q = self.resolve(c.a[1]) if c is not None and c.op == "call" and c.snap and len(c.a) > 1 else None
+            if q is None or q.op != "add" or q.a[1].op != "const" or q.a[1].imm != 0x48 or c not in b.ops:
+                continue
+            if (k := self.counting(c, q.a[0])) is not None and k[0].imm[0] == 0x18:
+                plain(b)
+                for a in b.pred:
+                    f = next((s for s in a.succ if s is not b and s.pred == [a]), None)
+                    if f is not None and f.term[0] == "tail" and self.is_null(a, f) is self.resolve(q.a[0]):
+                        plain(f)
+
+    def counted_first(self, b, p):
+        """Whether the block b begins with the call that counts the reference p."""
+        c = next((v for v in b.ops if v.op != "load"), None)
+        return c is not None and c.op == "call" and bool(c.snap) and (k := self.counting(c, p)) is not None and k[0].imm[0] == 0x10
+
+    def counts_only(self, v, s):
+        """Whether the statement s only counts the reference v, right after v is loaded."""
+        if v.op != "load" or v.imm[:2] != (v.imm[0], 8) or s[0] != "if" or s[3] or len(s[2]) != 1 or s[2][0][0] != "call" \
+                or not self.tests_other(v):
+            return False
+        t, c = self.resolve(s[1]), s[2][0][1]
+        return t.op == "cond" and t.imm[:2] == ("ne", "sub") and self.resolve(t.a[0]) is v and self.zero(t.a[1]) \
+            and bool(c.snap) and (k := self.counting(c, v)) is not None and k[0].imm[0] == 0x10
+
     def address(self, s):
         """What the store s fills, when that's a slot of the stack or the caller's result."""
         x = self.resolve(s.a[0])
@@ -315,7 +369,8 @@ class Refs:
             self.lives(at)
 
     def moves_of(self, b):
-        """`p = a.m_ptr; a.m_ptr = nullptr; b.m_ptr = p;`: b takes over a's reference."""
+        """`p = a.m_ptr; a.m_ptr = nullptr; b.m_ptr = p;`: b takes over a's reference. a is another slot, or
+        what a `Ref<T>&&` parameter refers to."""
         for v in list(b.ops):
             if v.op != "store" or v.imm[:2] != (0, 8) or len(v.a) != 2 or (at := self.resolve(v.a[0])).op != "local" \
                     or self.frame(at) not in self.slots:
@@ -324,7 +379,7 @@ class Refs:
             if q.op != "load" or q.imm[:2] != (0, 8) or q not in b.ops:
                 continue
             src = self.resolve(q.a[0])
-            if src is at or self.frame(src) not in self.slots or src.op != "local":
+            if src is at or (self.frame(src) not in self.slots if src.op == "local" else src.op != "arg" or not self.o["taken"]):
                 continue
             i, k = b.ops.index(q), b.ops.index(v)
             clear = next((x for x in b.ops[i:k + 4] if x.op in ("store", "make") and self.resolve(x.a[0]) is src

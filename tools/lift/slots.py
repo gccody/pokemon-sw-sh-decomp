@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .ir import Val
 
+SCOPE = "Unk_65da00_Scope"
 WRITES = ("store", "clear", "copy16")
 
 
@@ -17,6 +18,56 @@ class Slots:
                   if (t := self.builder(v)) is not None and t[1] == cls}
         for at in sorted(x for x in starts if x is not None):
             self.relive_slot(at, size)
+
+    def regained(self):
+        """Slots that a heap's scope (SCOPE) has after another object: `heap->`, which is a pointer with a scope
+        8 bytes on, or a text (0x18 bytes). They're objects of their own, as their lives don't meet."""
+        ours, other = {}, set()
+        for b in self.f.blocks:
+            for v in b.ops:
+                cal = self.env.callee(v.imm) if v.op == "call" and not v.snap and v.imm is not None and v.a else None
+                mine = cal is not None and cal.cls == SCOPE and cal.kind in ("ctor", "dtor")
+                for k, x in enumerate(v.a):
+                    if (at := self.frame(x)) is None:
+                        continue
+                    if mine and not k:
+                        ours.setdefault(at, set()).add(cal.kind)
+                    else:
+                        other.add(at)
+        for at in sorted(ours):
+            if len(ours[at]) == 2 and at in other:
+                self.relive_slot(at, 0x10 if at + 8 in ours else 0x18)
+                self.regains = True
+
+    def blocks_of(self, tree):
+        """The tree with each of the objects that have one slot in a block that ends with its last use:
+        only then may clang give its slot to another one."""
+        out = list(tree)
+        places: dict = {}
+        for x in self.all:
+            if x.op == "local":
+                places.setdefault(x.imm[0], []).append(x)
+        for xs in places.values():
+            for at in xs:
+                if len(xs) < 2 and at.n not in self.renewed or at.n in self.scoped:
+                    continue
+                used = self.used_in(out, at)
+                if len(used) < 2 or used[-1] == len(out) - 1:
+                    continue
+                if at.n in self.renewed:
+                    if out[used[0]][0] not in ("store", "call", "clear"):
+                        continue
+                elif out[used[0]][0] != "call" or not any(self.used_in(out[used[-1] + 1:], x) for x in xs if x is not at):
+                    continue            # what stores begin may be the rest of a larger object, and the last one needs no block
+                i, j = used[0], used[-1] + 1
+                out[i:j] = [("scope", out[i:j])]
+        return [tuple(self.blocks_of(y) if isinstance(y, list) and all(isinstance(z, tuple) and z and isinstance(
+            z[0], str) for z in y) else y for y in s) if s[0] in ("if", "switch", "loop", "while", "dowhile", "scope") else s for s in out]
+
+    def used_in(self, stmts, at):
+        """Which of the statements use the object `at`, as a call's result too."""
+        return [i for i, s in enumerate(stmts) if self.mentions([s], at) or s[0] == "call" and isinstance(s[1], Val)
+                and s[1].sret is not None and self.resolve(s[1].sret) is at]
 
     def started(self, v):
         """What the effect v builds, by a constructor too: (its address, its class or None), None for others."""
@@ -41,7 +92,7 @@ class Slots:
             into = self.within(t[0], at, size) if t is not None else None
             plain = v.op in WRITES and self.within(v.a[0], at, size) is not None and not any(k for _, k in state)
             if group is not None:
-                if (into is None or len(here) > 1) and not plain and state:
+                if (into != 0 or len(here) > 1) and not plain and state:
                     for n, _ in state:
                         group[rep(n)] = rep(next(iter(state))[0])
                     owner[v.n] = next(iter(state))[0]

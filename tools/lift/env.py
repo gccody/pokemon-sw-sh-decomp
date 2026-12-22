@@ -22,6 +22,7 @@ from . import layouts, names, sigs  # noqa: E402
 from .classes import Classes  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
+from .news import NAME, RETURNED  # noqa: E402
 from .spawns import signature as spawned  # noqa: E402
 
 IMPORTS = 0x9000000000       # addresses that stand for other modules' objects
@@ -264,6 +265,24 @@ def mangle(s: Sig) -> str:
     return f"_Z{len(s.name)}{s.name}{codes}"
 
 
+NODE = "Unk_239a418*"            # what a function that walks a tree of references takes
+
+
+def backward(words):
+    """The targets, as indices, of the branches back in a function's code."""
+    for i, w in enumerate(words):
+        if w & 0xFC000000 == 0x14000000:                                        # b
+            d, bits = w & 0x3FFFFFF, 26
+        elif w & 0x7E000000 == 0x34000000 or w & 0xFF000010 == 0x54000000:      # cbz, b.cond
+            d, bits = w >> 5 & 0x7FFFF, 19
+        elif w & 0x7E000000 == 0x36000000:                                      # tbz
+            d, bits = w >> 5 & 0x3FFF, 14
+        else:
+            continue
+        if d >> bits - 1:
+            yield i + d - (1 << bits)
+
+
 class Env:
     base = BASE
 
@@ -320,9 +339,37 @@ class Env:
         for a in self.inferred:
             if a in self.calls:
                 self.inferred[a] = self.shown(self.inferred[a], 0, a)
+        for a in self.walkers():
+            if not self.by_addr[a].name:
+                self.inferred[a][0] = NODE
         self.structors()
         self.destructors()
         self.classes = Classes(self)
+
+    def walkers(self):
+        """The functions that go through a tree of references by calling themselves, with a jump back to the
+        beginning for the last call (recursion.py). Their first parameter is a node, not a `void*`: with
+        that, clang sees that the path whose node is null reads from it, and has none."""
+        own = set()
+        for m in re.finditer(rb"\xff\x97", self.img[:self.text_end]):      # the upper half of a short bl back
+            at = m.start() - 2
+            if at & 3 == 0:
+                a = at + 4 * (struct.unpack_from("<I", self.img, at)[0] - 0x98000000)
+                if (f := self.by_addr.get(a)) is not None and at < a + f.sword_size:
+                    own.add(a)
+        for a in sorted(own):
+            f = self.by_addr[a]
+            if f.status == "O":
+                continue
+            words = struct.unpack_from(f"<{f.sword_size // 4}I", self.img, a)
+            # ldr x8, [x, #0x48]!: it counts references
+            if any(w & 0xFFFFFC00 == 0xF8448C00 for w in words) and any(0 <= t < 24 for t in backward(words)):
+                try:
+                    ps = self.parse(f.name).params if f.name else self.inferred[a]
+                except LiftError:
+                    continue
+                if ps[:1] == ["void*"]:
+                    yield a
 
     def by_value(self):
         """The layouts of the classes that functions' names pass or return by value."""
@@ -905,7 +952,8 @@ class Env:
             return self.classes.sig(a)
         if self.creates(a):
             return Sig(f"Unk_{a:x}", self.placed(a)[1:], "Unk_New")
-        return Sig(f"Unk_{a:x}", self.placed(a))
+        ps = self.placed(a)
+        return Sig(f"Unk_{a:x}", ps, types=[NODE[:-1]] if NODE in ps else [])
 
     def placed(self, a) -> list[str]:
         """The inferred parameters, the float ones where the code has them."""
@@ -958,7 +1006,9 @@ class Env:
             name, cls = next(k for k, v in self.helpers.items() if v == t)
             if (s := spawned(name)) is not None:
                 return Sig(name, s[0], types=s[1], ret=s[2], decl="")
-            return Sig(name, ["void*"], types=[cls], targs=f"<{cls}>", ret=f"Unk_239a418_Ref<{cls}>", decl="")
+            to = "Unk_239a418" if name.endswith("_Next") else cls
+            targs = f"<{cls}>" if name in (NAME, RETURNED, "Unk_LockAs") else ""
+            return Sig(name, ["void*"], types=[cls] if cls != "void" else [], targs=targs, ret=f"Unk_239a418_Ref<{to}>", decl="")
         r = t - BASE
         if r in self.dyn.plt:
             return self.parse(self.dyn.plt[r])

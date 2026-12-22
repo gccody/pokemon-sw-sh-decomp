@@ -7,22 +7,26 @@ import struct
 from pathlib import Path
 
 from .blocks import Blocks
+from .creators import Creators
 from .ctors import Ctors, built_in_place
 from .env import BYVALUE, CLASSES, ENUMS, components, forward, member, nontrivial, words
-from .ir import Builder, LiftError, Twice, Val
+from .ir import OBJECT, Builder, LiftError, Twice, Val
 from .layouts import plain
 from .names import IMPORTED
 from .shape import Shaper
 from .held import HELD, LOCK_IF, LOCK_KNOWN, LOCK as LOCK_WITH
 from .locks import LOCK
-from .refs import CLASS, COUNT, COUNTED, REF, RELEASE, RETAIN
 from .codes import RESULT_CODE, Codes
+from .refs import CLASS, COPIED, COUNT, COUNTED, REF, RELEASE, RETAIN
 from .members import MEMBER
 from .hashes import BASIS, HASH
-from .spawns import STEP
+from .news import text as making
+from .spawns import STEP, TEMPORARY
 from .splits import RECORD
+from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
+from .titles import TITLED, Titles
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
 from .untailed import Results
 from . import vectors
@@ -90,7 +94,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
     return capacity / 5 > limit ? ~0ull : capacity * 8;
 }"""
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
-HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
+HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE}
 
@@ -141,7 +145,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
+class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, Messages):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -153,6 +157,7 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
         self.in_memory = {}  # callee -> what it returns there
         self.alias = {}
         self.dirty = set()
+        self.spellings = []  # the options a function of a known template has (creators.py)
 
     # ---- types
     def find(self, t):
@@ -1044,7 +1049,7 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
             if t.st is not None and v.op == "callres":
                 c = v.a[0]
                 later.append((t.st, f"Unk_{c.imm - self.env.base:x}_Result" if not c.snap and c.imm < self.env.HELPERS else
-                              f"{self.env.callee(c.imm).types[0]}_Object" if not c.snap
+                              f"{(self.env.callee(c.imm).types or [self.env.callee(c.imm).name])[0]}_Object" if not c.snap
                               else f"{self.base}_Result{len(later) or ''}"))
         used = set()
         while work or later:
@@ -1593,7 +1598,8 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
                     e = self.cast(e, ty + "*")
                 return (e[0][1:], 16, ty) if e[0].startswith("&") else (f"*{p(e, 15)}", 15, ty)
             if ty == REF:
-                ty = f"{REF}{self.tname(self.node(a[0]))[:-1] if a[0].op not in ('const', 'counted') else 'void'}>"
+                to = self.tname(self.node(a[0])) if a[0].op not in ("const", "counted") else ""
+                ty = f"{REF}{to[:-1] if to.endswith('*') else 'void'}>"
             return self.make(ty, a[0]), 16, ty
         if op == "rebase":
             return f"{p(self.cast(ex(a[0]), 'u8*'), 12)} - {-v.imm:#x}", 12, "u8*"
@@ -1811,6 +1817,9 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
         tb = self.node(b)
         if not tb.ptr or b.op in ("const",):
             return None
+        if off == -OBJECT and self.opts.get("downcasts", True) and not (tb.st is not None and self.sfind(tb.st).stride):
+            # the object of an interface: through a number, or clang finds the pointer the interface came from
+            return f"{self.p(self.cast(self.ex(b), 'u64'), 12)} - {-off:#x}", 12, "u64"
         if tb.st is None:
             e = self.cast(self.ex(b), "u8*")
             return f"{self.p(e, 12)} {'+' if off > 0 else '-'} {abs(off):#x}", 12, "u8*"
@@ -2058,6 +2067,8 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
             if not fn[2].endswith("*"):
                 pass
             sig = f"{rt} (*)({', '.join(ats)})"
+            if fn[2].startswith("const ") and fn[2].endswith("*"):      # a slot of texts and of functions
+                fn = self.cast(fn, fn[2][6:])
             return f"reinterpret_cast<{sig}>({fn[0]})({', '.join(texts)})", 16, rt
         if cal.ret and c.sret is None and c.n not in self.shape.taken and cal.ret not in SIZE and cal.ret[-1] not in "*&" and cal.ret != "void":
             raise LiftError("by-value result " + cal.ret[:60])
@@ -2134,6 +2145,15 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
             x = args.pop(0)
             if x.op in ("temp", "made", "either"):
                 texts.append(self.inline(x)[0])
+                continue
+            if x.op == "rvalue" and x.imm is None:
+                self.helpers.add("Unk_Temporary")
+                y = self.shape.resolve(x.a[0])
+                e = self.ex(y)
+                t = "void*" if e[2] == "nullptr" else e[2]
+                if SIZE.get(t, 8) != x.w:       # what's stored is narrower than what's computed
+                    t = "bool" if x.w == 1 and (y.op == "const" and y.imm in (0, 1) or y.op == "and" and y.a[1].imm == 1) else f"u{8 * x.w}"
+                texts.append(f"Unk_Temporary(static_cast<{t}>({e[0]}))")
                 continue
             if x.op == "rvalue":
                 y = x.a[0]
@@ -2243,6 +2263,9 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
             return self.inline(value)[0]
         if value.op == "moved":
             s = value.a[0]
+            if s.op != "local":
+                e = self.ex(s, ty + "*")
+                return f"static_cast<{ty}&&>(*{self.p(self.cast(e, ty + '*') if e[2] != ty + '*' else e, 15)})"
             if s.n not in self.shape.scoped:
                 raise LiftError("reference out of its scope")
             e = self.object(s)
@@ -2254,6 +2277,8 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
                 return f"{REF}{e[2][:-1]}>({e[0]})"
             value = value.a[0]
         e = self.ex(value, want)
+        if value.n in self.names and e[0] == self.names[value.n][0] and self.shape.tests_other(value) and e[2].endswith("*"):
+            return f"reinterpret_cast<const {ty}&>({e[0]})"
         return (self.cast(e, want) if e[2] != want and e[2] != "nullptr" else e)[0]
 
     def counted(self, v):
@@ -2292,11 +2317,17 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
         return some
 
     def stmts(self, tree, path):
-        out = []
+        out, counted, end = [], None, 0
         skip = 0
         for i, s in enumerate(tree):
             here = path + (i,)
             k = s[0]
+            if s is counted or i < end:
+                continue
+            if k == "call" and (t := self.titled(tree, i, here)) is not None:
+                out.append(t)
+                end = i + 4
+                continue
             if skip:
                 skip -= 1
                 continue
@@ -2328,6 +2359,9 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
             if k == "scope":
                 # another life of the slot has another name
                 x = s[1][0][1]
+                if not isinstance(x, Val):          # another scope comes first in it
+                    out.append(("scope", self.stmts(s[1], here + (0,)), here))
+                    continue
                 x = x.sret if x.sret is not None else x.a[0]
                 was = self.objects.pop(x.n, None)
                 if len(s[1]) == 1 and s[1][0][0] == "call":      # nothing looks at it: no object of its own
@@ -2415,6 +2449,10 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
                     ty = e[2]
                 if v.op == "load" and ty.endswith("*") and self.opts.get("voids", True) and self.handed(v):
                     ty = "void*"
+                if v.op == "load" and ty == e[2] and i + 1 < len(tree) and self.shape.counts_only(v, tree[i + 1]):
+                    counted = tree[i + 1]
+                    self.helpers.add("Unk_Copied")
+                    e = (f"Unk_Copied({e[0]})", 16, ty)
                 nm = self.local(v)
                 self.names[v.n] = (nm, 16, ty)
                 self.where(nm, here, "def")
@@ -2509,6 +2547,8 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
                     out.append(("text", f"return {self.result};", here))
                 elif s[1] is None:
                     out.append(("text", "return;", here))
+                elif s[1].op == "temp" and s[1].imm[0] == REF == self.fret[:len(REF)] and self.shape.zero(s[1].a[0]):
+                    out.append(("text", f"return {self.fret}();", here))
                 elif s[1].op in ("temp", "made", "either"):
                     out.append(("text", f"return {self.inline(s[1])[0]};", here))
                 elif self.by_reference and s[1].op == "callres":
@@ -2860,6 +2900,8 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
         if not self.opts.get("plain") and hasattr(self.env, "classes"):
             self.plan = self.env.classes.plan(self.f.addr - self.env.base, self.opts.get("types", True), self.opts.get("dtor", True))
         self.sig = sig
+        if self.opts.get("creators", True) and (made := self.creator(sig) or self.factory(sig) or self.message(sig)) is not None:
+            return made
         self.params = sig.regs()
         for r, v in self.f.args.items():
             if v.op == "arg" and v.uses and r not in self.params:
@@ -3636,6 +3678,19 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
         if self.shape.spawned:
             d.raw |= self.shape.spawned
             d.raw["Unk_239a418_StepRefs"] = STEP
+        if self.shape.newly:
+            self.classy = True
+            d.raw["Unk_e7c160_New"] = making(self.shape.newly)
+            d.types |= {"Unk_239a418", "Unk_239a418_Allocator"}
+            of = d.structs.pop("Unk_New", None)     # before the template
+            create = "template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);"
+            made = {n: m for m in (of.methods.values() if of is not None else ()) for n in re.findall(r"(\w+)\(", m)[:1]}
+            for n in self.shape.newly:
+                if n != "Create":
+                    made.setdefault(n, f"void* {n}(void*, void*, void*);")
+            made = sorted(made.values())
+            d.raw["Unk_New"] = "".join(f"struct {t};\n" for t in sorted({t for m in made for t in re.findall(r"\b(Unk_\w+)\*", m)})) \
+                + "struct Unk_New {\n" + "\n".join(f"    {m}" for m in sorted({create, *made})) + "\n};"
         if self.shape.locked:
             self.getters |= {k for k, at in self.shape.locked.items() if at is None}
             for k, at in self.shape.locked.items():
@@ -3669,7 +3724,7 @@ class Emitter(Ctors, Blocks, Results, Placed, Owners, Codes):
         d.raw.update(self.results)
         for nm in self.helpers:
             d.raw[nm] = HELPERS[nm]
-        if self.classy or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted"}:
+        if self.classy or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
             d.includes.add("<functional>")
@@ -4127,10 +4182,14 @@ class Decls:
         self.includes, self.types, self.structs, self.ext = set(), set(), {}, {}
         self.raw = {}       # definitions by name, before the structs: the type getters' parts
         self.bodies = {}    # class -> its inline destructor
+        self.real = False   # the classes are the project's headers', not placeholders
 
     def merged(self, o):
         """The declarations of both, None where they conflict."""
         d = Decls()
+        if self.real != o.real:
+            return None
+        d.real = self.real
         d.includes, d.types = self.includes | o.includes, self.types | o.types
         if any(f'"{k.header}"' in d.includes and {nm} & {*self.structs, *o.structs} for nm, k in KNOWN.items()):
             return None

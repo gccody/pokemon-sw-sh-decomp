@@ -17,8 +17,6 @@ def rvalues(shape):
     real, gone = shape.resolve, set()
     ends = [y for b in shape.f.blocks for y in b.term[1:] if isinstance(y, Val)]
     for loc in [v for v in shape.all if v.op == "local"]:
-        if shape.frame(loc) in shape.slots:
-            continue
         users = [v for v in shape.all if any(real(x) is loc for x in v.a) or v.sret is loc]
         if not users or any(v.n not in where or v.op not in ("store", "call") for v in users) or loc in ends:
             continue
@@ -26,6 +24,8 @@ def rvalues(shape):
         pairs = [(m, c, shape.reference(m, c, loc)) for m, c in zip(users[::2], users[1::2])]
         if len(users) % 2 or any(t is None for *_, t in pairs):
             continue
+        if shape.frame(loc) in shape.slots and any(t[1] is not None for *_, t in pairs):
+            continue            # a slot that holds references, too: at other times, for what a Create<T> gets
         for m, c, _ in pairs:
             b, k = where[m.n]
             if where[c.n][0] is not b or any(v.op != "load" and v.n not in gone and not (v.op == "store" and real(v.a[0]).op == "local")
@@ -34,8 +34,8 @@ def rvalues(shape):
         else:
             for m, c, (i, t) in pairs:
                 c.a = list(c.a)
-                c.a[i] = x = Val("rvalue", [m.a[1]], 8, t, blk=c.blk)
-                x.n, x.pc = c.n - 0.25, c.pc
+                c.a[i] = x = Val("rvalue", [m.a[1]], 8 if t else m.imm[1], t, blk=c.blk)
+                x.n, x.pc = c.n - 0.25 + i / 1000, c.pc
                 shape.all.append(x)
                 gone.add(m.n)
     for b in shape.f.blocks:

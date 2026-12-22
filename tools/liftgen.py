@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift.emit import Emitter  # noqa: E402
-from lift.env import FP, Env  # noqa: E402
+from lift.env import FP, NODE, Env  # noqa: E402
 from lift import search  # noqa: E402, I001
 from lift.ir import Builder, LiftError, Twice  # noqa: E402
 
@@ -121,6 +121,13 @@ VARIANTS = [
     {"ways": False},
     {"geps": True},
     {"narrow": False},
+    {"again": True},
+    {"again": False},
+    {"fresh": False},
+    {"recursion": False},
+    {"titles": False},
+    {"regained": False},
+    {"downcasts": False},
     {"index": True},
     {"masks": False, "lookups": False},
     {"calls": False},
@@ -253,7 +260,7 @@ def lift(addr: int, opts=None):
         else:
             GRAPHS[0] = None
             f, shape = graph(addr, code, opts.get("undup", True), opts.get("tails", True), opts.get("copy", 0x18),
-                             opts.get("vecs", True), opts.get("split", False), opts.get("casts", False),
+                             opts.get("vecs", True), opts.get("split", False), opts.get("casts", False) or opts.get("downcasts", True) and "object",
                              opts.get("elems", True)), None
         LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
         if opts.get("mut") and e.shape.ready is None:
@@ -499,6 +506,10 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             if k and not variants and not LAST[0].shape.locked:
                 part = [o for o in part if "joined" not in o]
             r = run(part)
+            if r is None and not k and not variants and LAST[0].spellings:
+                r = run([{**o, **x} for x in LAST[0].spellings for o in [LAST[0].opts]])     # a form of its own
+                if r is None:
+                    break
             if r is not None:
                 return addr, r
             if not k and not seen:
@@ -612,6 +623,9 @@ def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8, on
             continue
         if not s.variadic:
             ENV.retype(a, ENV.shown(s.params, 1 if s.cls and not s.static else 0, a))
+    for a in ENV.walkers():
+        if ENV.by_addr[a].name and (only is None or a + BASE in only):
+            ENV.retype(a, [NODE, *ENV.own(a + BASE).params[1:]])
     print(f"calls: {len(ENV.retyped)} placeholders to rename", flush=True)
     todo = [f.sword + BASE for f in ENV.rows if f.sword is not None and f.scope == "common" and f.status == "U"
             and f.sword_size <= 0x1000 and (only is None or f.sword + BASE in only)]

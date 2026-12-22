@@ -12,7 +12,7 @@ reference is found (jump threading), and from the exchange to the rest.
 whose result is the object: null where there is none."""
 from __future__ import annotations
 
-from .ir import Block, Val
+from .ir import OBJECT, Block, Val
 
 # the handle is an object of the caller's own placeholder class: only what the lock reads is named here
 LOCK = """template <typename T>
@@ -34,7 +34,6 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     } while (count != 0);
     return Unk_239a418_Ref<T>();
 }"""
-OBJECT = 0x50       # where the object has the interface that its handle keeps
 
 
 class Locks:
@@ -118,6 +117,17 @@ class Locks:
         low.pred, got.pred = [m], [m if p is c else p for p in got.pred]
         self.f.blocks.append(m)
         self.order()
+
+    def cast_down(self):
+        """Members read from an object's interface, which a loop's phi hid from ir.py's `back`: from the object cast from it."""
+        for b in self.f.blocks:
+            for v in b.ops:
+                if v.op not in ("load", "store") or not v.imm[0]:
+                    continue
+                x = self.resolve(v.a[0])
+                if x.op == "add" and x.imm == "step" and x.blk is not b and self.resolve(x.a[1]).op == "const" and x.a[1].imm == OBJECT:
+                    v.a[0] = Val("add", [x, Val("const", (), 8, (1 << 64) - OBJECT, blk=b)], 8, blk=b)
+                    v.imm = (v.imm[0] + OBJECT, *v.imm[1:])
 
     def member(self, v, h, off, size):
         """Whether v is what's loaded at off from h."""

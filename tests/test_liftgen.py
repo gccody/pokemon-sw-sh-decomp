@@ -102,7 +102,7 @@ class Env:
 def lift(words, params, opts=None, **kw):
     env = Env(kw.pop("sig", None) or Sig("Unk_1000", params), **kw)
     f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env, vecs=(opts or {}).get("vecs", True),
-                calls=(opts or {}).get("split", False), elems=(opts or {}).get("elems", True)).run()
+                calls=(opts or {}).get("split", False), casts=(opts or {}).get("casts", False), elems=(opts or {}).get("elems", True)).run()
     decls, func = Emitter(f, env, opts).run()
     return decls.text(), func
 
@@ -1801,6 +1801,43 @@ def test_step_added_to_its_manager(helpers):
             push: Sig("Unk_e9db40", ["Unk_8e1ef0_Manager*", "Unk_239a418_Ref<Unk_23f4e40>"])})
 
 
+def test_follower_of_a_state(helpers, monkeypatch):
+    # return a1 ? null : New<Unk_2000>(Unk_e7c160(x0), x0->vf2(), x0->field_2c8->vf2()), counted, with both references dropped
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: False)
+    words = [
+        0xD10103FF, 0xF9000BF5, 0xA9024FF4, 0xA9037BFD, 0x9100C3FD, 0xAA0803F3, 0xB4000061, 0xF900027F, 0x14000028, 0xAA0003F4,
+        bl(10, CALLEE), 0xF9400288, 0xF9400909, 0xAA0003F5, 0x910023E8, 0xAA1403E0, 0xD63F0120, 0xF9416680, 0xF9400008,
+        0xF9400909, 0x910063E8, 0xD63F0120, 0xF9400FE8, 0x910063E0, 0x910023E2, 0x910003E3, 0xAA1503E1, 0xF90003E8,
+        bl(28, CALLEE + 0x10), 0xAA0003F4, 0xB40000A0, 0xAA1403E0, 0xF8448C08, 0xF9400908, 0xD63F0100, 0xF94003E0, 0xB40000A0,
+        0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90003FF, 0xF94007E0, 0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90007FF,
+        0xF9000274, 0xA9437BFD, 0xF9400BF5, 0xA9424FF4, 0x910103FF, RET]
+    r = "Unk_239a418_Ref<Unk_239a418>"
+    get = Sig("Unk_e7c160", ["void*"], ret="void*")
+    create = Sig("Create", ["Unk_239a418_Allocator*", r + "&&", r + "&&"], "Unk_New", targs=f"<Unk_2000, {r}, {r}>",
+                 types=["Unk_2000"], ret="Unk_2000*")
+    text, func = lift(words, ["void*", "u64"], callees={CALLEE: get, CALLEE + 0x10: create})
+    assert f"{r} Unk_1000(void* a0, u64 a1) {{" in func
+    assert f"return {r}();" in func and "return Unk_e7c160_Next<Unk_2000>(a0);" in func and "vf2()" not in func
+    assert text.index("struct Unk_New {") < text.index("Unk_New().Create<T>(") < text.index("Unk_e7c160_Next(void* self)")
+    # a function of Unk_New whose class isn't known
+    text, func = lift(words, ["void*", "u64"], callees={CALLEE: get, CALLEE + 0x10: Sig("Unk_3000", ["void*"] * 3, "Unk_New")})
+    assert "return Unk_3000_Next(a0);" in func and "Unk_New().Unk_3000(allocator, &a, &b)" in text
+    # another slot is cleared than the one whose pointer was dropped
+    words[46] = 0xF90003FF
+    _, func = lift(words, ["void*", "u64"], {"refs": False}, callees={CALLEE: get, CALLEE + 0x10: create})
+    assert "Unk_e7c160(" in func
+
+
+def test_object_of_an_interface_is_cast_down():
+    # x19 = &x0->field_50; x19->vf0(); return x19->field_30, a member of the object at 0x80
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, mov_x(19, 0), 0xF8450E68, ldr_x(8, 8, 0), mov_x(0, 19), 0xD63F0100, cbz_x(0, 2),
+             ldr_w(0, 19, 0x30), 0xA9417BFD, 0xA8C24FF4, RET]
+    text, func = lift(words, ["void*"], {"casts": "object"})
+    assert "*>(reinterpret_cast<u64>(p0) - 0x50)->field_80;" in func
+    _, func = lift(words, ["void*"], {"downcasts": False})
+    assert "- 0x50" not in func
+
+
 def test_member_function_of_an_empty_object():
     # sub sp; stp x29, x30; add x29; add x1, x0, 0; add x0, sp, #8; bl; str w?, ...: *a0 = Unk_New().Unk_2000(a0)
     words = [0xD100C3FF, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xAA0003F3, 0xAA0003E1, 0x910023E0, bl(7, CALLEE), 0xF9000260,
@@ -2049,3 +2086,189 @@ def test_pair_moved_out_of_the_stack():
     assert "field_8 = reinterpret_cast<Unk_Owner*>(&l0)->field_8;" in func and "struct Unk_Owner {" in text
     _, func = lift(words, ["void*"], {"moves": False}, callees={CALLEE: Sig("Unk_2000", ["void*"])})
     assert "Unk_Owner" not in func
+
+
+
+
+def test_members_a_constructor_sets():
+    from lift.creators import members
+    zeros = dict.fromkeys(range(0x5d0, 0x5e0), 0)
+    assert members(zeros, [(0x5d0, 8), (0x5d8, 8)], 0x5cb, 0x5e0) == [
+        "u8 _5cb[0x5];", "u64 field_5d0 = 0;", "u64 field_5d8 = 0;"]
+    assert members(zeros, [(0x5d0, 8), (0x5d8, 8)], 0x5d0, 0x600, arrays=True) == ["u64 field_5d0[0x2] = {};", "u8 _5e0[0x20];"]
+    # two stores of 8 bytes that overlap, at no multiple of 8: 12 bytes cleared at once, then a constant
+    data = {**dict.fromkeys(range(0x5cc, 0x5d8), 0), 0x5d8: 5, 0x5d9: 0}
+    assert members(data, [(0x5cc, 8), (0x5d0, 8), (0x5d8, 2)], 0x5cc, 0x5e0) == ["u32 field_5cc[0x3] = {};", "u16 field_5d8 = 0x5;"]
+
+
+def test_creator_on_a_class_between():
+    from lift.creators import CREATE, MAKE, Creators
+
+    class Stub(Creators):
+        env = types.SimpleNamespace(groups={0x23f4660: [(0, 17), (0x48, 6)], 0x40: [(0, 18), (0x48, 6), (0x5d0, 1)]})
+        opts = {}
+    e = Stub()
+    e.aligned = True
+    d, func = e.created("Unk_40", 0x40, 0x5f0, ["u8 field_5d8 = 0;", "u64 field_5e0 = 0;"], MAKE % CREATE)
+    assert "class alignas(16) Unk_40_Parent : public Unk_23f4660, public Unk_40_5d0 {" in d.raw["Unk_40"]
+    assert "virtual void vf17() override;" in d.raw["Unk_40"] and d.real
+    assert "Unk_790260_Owner::Create<Unk_40>(Unk_Ref parent, const char* name)" in func
+    assert {"parent": 1} in e.spellings and {"parent": None, "arrays": True} in e.spellings
+    assert Decls().merged(d) is None        # placeholder classes can't stand next to the headers'
+
+
+# void F(A* a) { T* p = Copied(a->field_90); g(p); if (p) p->release(); }, compiled: the null path of a copy
+# of a reference passes the register on; `mov x0, xzr` is what's there for one made from a pointer
+HELD = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xF9404813, 0xB40001D3, 0xAA1303F4, 0xF8448E88, 0xF9400908, 0xAA1403E0, 0xD63F0100,
+        0xAA1303E0, bl(11, CALLEE), 0xF9400288, 0xF9400D01, 0xAA1403E0, 0xA9417BFD, 0xA8C24FF4, 0xD61F0020, 0xA9417BFD,
+        0xAA1303E0, 0xA8C24FF4, bl(21, CALLEE) & ~(1 << 31)]
+
+
+def test_copied_reference_tests_the_other_one():
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"])}}
+    text, func = lift(HELD, ["void*"], **env)
+    assert "p0 = Unk_Copied(self->field_90);" in func and func.count("Unk_2000(p0)") == 1 and "vf2" not in func
+    assert "if (other != nullptr)" in text
+    words = list(HELD)
+    words[19] = 0xAA1F03E0
+    _, func = lift(words, ["void*"], **env)
+    assert "Unk_Copied" not in func and func.count("Unk_2000(p0)") == 1 and func.count("vf2()") == 1
+    assert "Unk_Copied" in lift(words, ["void*"], {"again": True}, **env)[1]
+
+
+def ldr_step(rt, rn, off):
+    return 0xF8400C00 | off << 12 | rn << 5 | rt        # ldr rt, [rn, #off]!
+
+
+def test_last_call_of_itself_that_became_a_loop():
+    # n->field_8 = q; F(n->field_10, q); p = n->field_18; if (p) p->retain(); F(p, q); if (p) p->release();
+    def me(i):
+        return bl(i, ADDR)
+    words = [mov_x(19, 0), mov_x(20, 1), str_x(20, 19, 8), ldr_x(0, 19, 0x10), mov_x(1, 20), me(5), ldr_x(21, 19, 0x18),
+             mov_x(19, 31), cbz_x(21, -6), mov_x(22, 21), ldr_step(8, 22, 0x48), ldr_x(8, 8, 0x10), mov_x(0, 22), 0xD63F0100,
+             mov_x(0, 21), mov_x(1, 20), me(16), ldr_x(8, 22, 0), ldr_x(8, 8, 0x18), mov_x(0, 22), 0xD63F0100, RET]
+    own = Sig("Unk_1000", ["Unk_30*", "u64"], types=["Unk_30"])
+    env = {"sig": own, "callees": {ADDR: own}}
+    _, func = lift(words, None, **env)
+    assert "while" not in func and func.count("Unk_1000(") == 3 and func.count("!= nullptr") == 1
+    _, func = lift(words, None, {"recursion": False}, **env)
+    assert "while" in func
+
+
+def test_node_of_a_walk_isnt_void():
+    from types import SimpleNamespace
+
+    from lift.env import Env as Real
+    from lift.env import backward
+    assert list(backward([b(1), b(-1), cbz_x(3, -2), bne(-1), 0x37000000 | (0x3FFE << 5), RET])) == [0, 0, 2, 2]
+    # bl to its own beginning; a reference counted; a jump back
+    words = [mov_x(19, 0), ldr_step(8, 19, 0x48), 0x94000000 | -2 & 0x3FFFFFF, cbz_x(0, -2), RET]
+    env = SimpleNamespace(img=struct.pack("<5I", *words), text_end=20, inferred={0: ["void*"]},
+                          by_addr={0: SimpleNamespace(status="U", sword_size=20, name="")})
+    assert list(Real.walkers(env)) == [0]
+    env.by_addr[0].status = "O"
+    assert not list(Real.walkers(env))
+
+
+def test_argument_made_after_the_maker():
+    # Unk_New().Unk_2000(a0, &temporary), compiled: the Unk_New has the first slot, at sp + 8
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xAA0003E1, 0xF90003E0, 0x910023E0, 0x910003E2, bl(7, CALLEE), 0xA9417BFD,
+             0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*", "void*"], "Unk_New")}}
+    text, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "Unk_New().Unk_2000(a0, Unk_Temporary(static_cast<void*>(a0)));" in func and "inline T* Unk_Temporary(T&& value)" in text
+    assert "&l0" in lift(words, ["void*"], {"ret": "void", "fresh": False}, **env)[1]
+
+
+def test_reference_moved_out_of_a_parameter():
+    # Ref l0(std::move(*a0)); g(&l0); release l0: load, clear, store
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, ldr_x(8, 0, 0), str_x(31, 0, 0), str_x(8, 31, 8), 0x910023E0, bl(7, CALLEE),
+             ldr_x(0, 31, 8), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8), 0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["Unk_239a418_Ref<Unk_30>*"])}, "sig": Sig("Unk_1000", ["void*"])}
+    _, func = lift(words, None, {"ret": "void"}, **env)
+    assert "Unk_239a418_Ref<void>&&>(*self)" in func and "m_ptr = nullptr" not in func
+    _, func = lift(words, None, {"ret": "void", "taken": False}, **env)
+    assert "&&>(*self)" not in func
+
+
+def test_factory_of_a_class_whose_base_takes_references():
+    from lift.creators import Creators
+
+    class Stub(Creators):
+        env = types.SimpleNamespace(groups={0x23f43c8: [(0, 12), (0x48, 6)], 0x40: [(0, 12), (0x48, 6)]})
+        opts = {}
+    e = Stub()
+    for aligned in (False, True):
+        e.aligned = aligned
+        d, _ = e.created("Unk_40", 0x40, 0x90, ["u64 field_78 = 0;"], None, "Unk_23f43c8", 0x23f43c8)
+        text = d.raw["Unk_40"]
+        assert text.startswith("class alignas(16) Unk_40" if aligned else "class Unk_40") and "using Unk_23f43c8::Unk_23f43c8;" in text
+        assert list(d.raw) == ["Unk_40"] and "_Parent" not in text
+
+
+def test_member_that_takes_over_a_new_string():
+    # x0->field_70 = Unk_2000(x1), a reference: release the old one, clear, take the new one's pointer
+    words = [0xD100C3FF, 0xA9017BFD, 0xF90013F3, mov_x(19, 0), 0x910023E0, bl(5, CALLEE), ldr_x(0, 19, 0x70), cbz_x(0, 5),
+             ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 19, 0x70), ldr_x(8, 31, 8), str_x(8, 19, 0x70),
+             0xF94013F3, 0xA9417BFD, 0x9100C3FF, RET]
+    ctor = Sig("Unk_2000", ["const char*"], cls="Unk_2000", kind="ctor", types=["Unk_2000"])
+    env = {"sig": Sig("Unk_1000", ["void*", "const char*"]), "callees": {CALLEE: ctor}}
+    text, func = lift(words, None, {"ret": "void"}, **env)
+    assert "Unk_Titled<Unk_2000>(self->field_70, a1);" in func and "nullptr" not in func and "S string(text);" in text
+    _, func = lift(words, None, {"ret": "void", "titles": False}, **env)
+    assert "Unk_Titled" not in func and "vf3()" in func
+
+
+def test_temporaries_of_one_call_keep_their_widths():
+    # Unk_New().Unk_2000(&(bool)x0->field_10, &(u16)x1): two values, narrower than their registers
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x39404008, 0x12000108, 0x39002FE8, 0x79000FE1, 0x910033E0, 0x91002FE1, 0x91001BE2,
+             bl(10, CALLEE), 0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*", "void*"], "Unk_New")}}
+    _, func = lift(words, ["void*", "u32"], {"ret": "void"}, **env)
+    assert "Unk_New().Unk_2000(Unk_Temporary(static_cast<bool>(" in func and "Unk_Temporary(static_cast<u16>(a1))" in func
+
+
+def test_slot_of_a_pointer_and_its_scope_and_then_of_a_scope(monkeypatch):
+    # { p = x0; Scope s(x1); p->field_0 = 0; } { Scope s(x1); f(x0); }: both in the slot at sp
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: False)
+    ctor, dtor = Sig("Unk_65da00_Scope", ["void*"], "Unk_65da00_Scope", kind="ctor", types=["Unk_65da00_Scope"]), \
+        Sig("~Unk_65da00_Scope", [], "Unk_65da00_Scope", kind="dtor", types=["Unk_65da00_Scope"])
+    a, b, c = CALLEE, CALLEE + 0x10, CALLEE + 0x20
+    words = [0xD10103FF, 0xA9027BFD, 0xA90153F3, mov_x(19, 0), mov_x(20, 1), str_x(19, 31, 0), 0x910023E0, bl(7, a),
+             ldr_x(8, 31, 0), str_x(31, 8, 0), 0x910023E0, bl(11, b), mov_x(1, 20), 0x910003E0, bl(14, a), mov_x(0, 19), bl(16, c),
+             0x910003E0, bl(18, b), 0xA94153F3, 0xA9427BFD, 0x910103FF, RET]
+    env = {"callees": {a: ctor, b: dtor, c: Sig("Unk_2020", ["void*"])}}
+    _, func = lift(words, ["void*", "void*"], {"ret": "void"}, **env)
+    assert func.count("{\n        ") == 1 and re.search(r"\n    Unk_65da00_Scope l\d\(a1\);\n    Unk_2020\(", func)
+    assert "(&l0)->~" not in func
+
+
+def test_results_of_one_slot_are_in_blocks_of_their_own(monkeypatch):
+    # Unk_20(Unk_10().field_0); Unk_20(Unk_10().field_0), both results at [sp, #8]
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    use = CALLEE + 0x10
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910023E8, bl(4, CALLEE), ldr_x(0, 31, 8), bl(6, use), 0x910023E8, bl(8, CALLEE),
+             ldr_x(0, 31, 8), bl(10, use), 0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_10", []), use: Sig("Unk_20", ["void*"])}}
+    _, func = lift(words, [], **env)
+    assert func.count("    {\n") == 1 and func.index("{\n        Unk_1000_Local") < func.rindex("Unk_1000_Local")
+
+
+def test_message_made_and_sent(monkeypatch):
+    # return x0->Unk_6b8d70<a::M>(x0->Unk_2000(*x1, x0->field_8)), and the message's destructor
+    from lift.messages import nested
+    assert nested("a::b::C", "class %s;") == "namespace a { namespace b { class C; } }"
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    make, send, ctor, dtor = (CALLEE + 0x10 * k for k in range(4))
+    words = [0xD10143FF, 0xA9047BFD, 0xA90353F3, mov_x(19, 0), ldr_x(2, 0, 8), 0x910003E8, bl(6, make), 0x910003E1, mov_x(0, 19),
+             bl(9, send), 0x2A0003F4, ldr_x(1, 31, 0), 0x9100A3E0, bl(13, ctor), 0x9100A3E0, bl(15, dtor), 0x2A1403E0,
+             0xA94353F3, 0xA9447BFD, 0x910143FF, RET]
+    scope = "Unk_65da00_Scope"
+    env = {"callees": {make: Sig("Unk_2000", ["const a::Info&", "Unk_239a418_Allocator*"], "Unk_30"),
+                       send: Sig("Unk_6b8d70", ["const Unk_6b8ad0_Message<a::M>&"], "Unk_23a3578", targs="<a::M>", ret="bool"),
+                       ctor: Sig(scope, ["void*"], scope, kind="ctor"), dtor: Sig("~" + scope, [], scope, kind="dtor")}}
+    text, func = lift(words, ["void*", "void*"], **env)
+    assert "return self->Unk_6b8d70<a::M>(self->Unk_2000(*static_cast<a::Info*>(a1), self->field_8));" in func
+    assert "class Unk_30 : public Unk_23a3578 {" in text and text.index("class M {") < text.index("template <>") < text.index("class Unk_30")
+    _, func = lift(words, ["void*", "void*"], {"messages": False}, **env)
+    assert "Unk_65da00_Scope l" in func
