@@ -1,0 +1,179 @@
+"""What the callers of a function show of its parameters.
+
+A call's argument registers say more than how many there are. A 32-bit zero is
+`mov w1, wzr` and a 64-bit one `mov x1, xzr`: whoever passes one of them tells
+the parameter's width, and so does `ldr x1, [...]` (clang loads only the low
+word for a 32-bit parameter). `mov w1, #8` is either.
+
+`sites` reads every call of the executable that way, `widths` changes the
+parameter types they contradict, `extended` adds the parameters that every
+caller writes. `Env.signatures` applies both to the functions without a name;
+for the placeholders that have one, `liftgen.py retypes` lists the new names
+(tools/retype.py renames them)."""
+from __future__ import annotations
+
+import struct
+from collections import Counter, defaultdict
+
+ZERO_W, ZERO_X, WIDE, WORD, MOVE_W, MOVE_X, CONST = "0w", "0x", "x", "w", "mw", "mx", "c"
+ANY = 99        # nothing between the call and what comes before it disproves another argument
+
+
+def written(w: int):
+    """What an instruction leaves in general-purpose registers: [(register, evidence)]."""
+    rd, sf, op = w & 31, w >> 31, w >> 25 & 15
+    if op & 5 == 4:                             # loads and stores
+        if w >> 26 & 1:
+            return []
+        if w & 0x3A000000 == 0x28000000:        # pairs
+            k = WORD if w >> 30 == 0 else WIDE
+            return [(rd, k), (w >> 10 & 31, k)] if w >> 22 & 1 else []
+        if w & 0x3B000000 == 0x18000000:
+            return [(rd, WIDE)]
+        opc = w >> 22 & 3
+        if w & 0x3A000000 != 0x38000000 or not opc:
+            return []
+        return [(rd, WIDE if w >> 30 == 3 or opc == 2 else WORD)]
+    if op & 7 == 7:                             # floating point: only what moves or converts to a register
+        return [(rd, WIDE if sf else WORD)] if w & 0x7F20FC00 == 0x1E200000 and w >> 16 & 7 in (0, 1, 6) else []
+    if op & 14 == 8 or op & 7 == 5:
+        if w & 0x7FE0FFE0 == 0x2A0003E0:        # mov
+            zero = w >> 16 & 31 == 31
+            return [(rd, (ZERO_X if sf else ZERO_W) if zero else MOVE_X if sf else MOVE_W)]
+        if w & 0x7F800000 == 0x12800000:        # movn
+            return [(rd, WIDE if sf else ZERO_W)]
+        if w & 0x7F800000 == 0x52800000 or w & 0x7F8003E0 == 0x320003E0:
+            return [(rd, WIDE if sf else CONST)]
+        if w & 0x7F800000 == 0x72800000:        # movk: what the movz before it says
+            return []
+        if w & 0x1F000000 == 0x10000000:
+            return [(rd, WIDE)]
+        if rd == 31 and w >> 29 & 1:            # cmp, tst
+            return []
+        return [(rd, WIDE if sf else WORD)]
+    return []
+
+
+def read(w: int) -> set[int]:
+    """The general-purpose registers an instruction reads."""
+    rd, rn, rm, ra, op = w & 31, w >> 5 & 31, w >> 16 & 31, w >> 10 & 31, w >> 25 & 15
+    if op & 5 == 4:
+        if w & 0x3B000000 == 0x18000000:
+            return set()
+        out = {rn}
+        if not w >> 26 & 1:
+            if w & 0x3A000000 == 0x28000000:
+                if not w >> 22 & 1:
+                    out |= {rd, ra}
+            elif not w >> 22 & 3 or w & 0x3F000000 == 0x08000000:
+                out.add(rd)
+        if w & 0x3B200C00 == 0x38200800:
+            out.add(rm)
+        return out
+    if op & 14 == 8:
+        wide = w >> 23 & 7
+        if wide in (0, 1):                      # adr
+            return set()
+        if wide == 5:                           # movz, movn, movk
+            return {rd} if w >> 29 & 3 == 3 else set()
+        return {rn, rd} if wide == 6 and w >> 29 & 3 == 1 else {rn}
+    if op & 7 == 5:
+        if w >> 24 & 31 == 27:
+            return {rn, rm, ra}
+        return {rn} if w & 0x1FE00800 == 0x1A400800 else {rn, rm}
+    return {rn} if op & 7 == 7 and w & 0x7F20FC00 == 0x1E200000 else set()
+
+
+def branch(w: int) -> bool:
+    return w >> 26 & 31 == 5 or w & 0xFF000010 == 0x54000000 or w & 0x7C000000 == 0x34000000 or w & 0xFE000000 == 0xD6000000
+
+
+def call(w: int) -> bool:
+    return w >> 26 == 37 or w & 0xFFFFFC1F == 0xD63F0000
+
+
+def arguments(ws, i: int) -> tuple[dict, int]:
+    """What the instructions before the call at ws[i] write for it: {register: evidence}, and how many
+    arguments it may have at most (a register not written since the last call isn't one)."""
+    out, seen = {}, set()
+    for j in range(i - 1, -1, -1):
+        w = ws[j]
+        if call(w):
+            return out, next(n for n in range(9) if n not in out)
+        if branch(w):
+            break
+        for r, k in written(w):
+            if r < 8 and r not in out and r not in seen:
+                out[r] = k
+        seen |= read(w)
+    return out, ANY
+
+
+def result(ws, i: int) -> bool | None:
+    """Whether what follows the call at ws[i] reads x0 (True), writes it first (False), or doesn't tell."""
+    if not call(ws[i]):
+        return None
+    for w in ws[i + 1:]:
+        if w >> 25 & 63 == 26 or w >> 25 & 63 == 27:        # cbz, tbz
+            return True if not w & 31 else None
+        if branch(w) or call(w):
+            return None
+        if 0 in read(w):
+            return True
+        if any(r == 0 for r, _ in written(w)):
+            return False
+    return None
+
+
+def nothing(calls) -> bool:
+    """Whether the function returns nothing, as far as its callers go."""
+    seen = Counter(c[3] for c in calls)
+    return seen[False] > 1 and not seen[True]
+
+
+def sites(img: bytes, functions, end: int) -> dict[int, list]:
+    """target -> [(the caller, its `arguments`..., `result`)] of every direct call and tail call."""
+    out = defaultdict(list)
+    for a, size in functions:
+        if a + size > end:
+            continue
+        ws = struct.unpack_from(f"<{size // 4}I", img, a)
+        for i, w in enumerate(ws):
+            if w >> 26 & 31 == 5:
+                d = w & 0x3FFFFFF
+                t = a + 4 * i + 4 * (d - (1 << 26) if d >> 25 else d)
+                if not a <= t < a + size:
+                    out[t].append((a, *arguments(ws, i), result(ws, i)))
+    return dict(out)
+
+
+def widths(types: list[str], first: int, calls) -> list[str]:
+    """`types` (the first in x<first>), with the widths that the calls show."""
+    out, r = list(types), first
+    for i, t in enumerate(types):
+        if t in ("f32", "f64"):
+            continue
+        seen = Counter(c[1].get(r) for c in calls)
+        w, x = seen[ZERO_W], seen[ZERO_X] + seen[WIDE]
+        if t in ("u64", "s64") and w and not x:
+            out[i] = {"u64": "u32", "s64": "s32"}[t]
+        elif t in ("u32", "s32") and x + seen[MOVE_X] and not w and not seen[MOVE_W]:
+            out[i] = {"u32": "u64", "s32": "s64"}[t]
+        r += 1
+    return out
+
+
+def extended(types: list[str], first: int, calls) -> list[str]:
+    """`types` with the further parameters that callers write and no call lacks."""
+    n = first + sum(t not in ("f32", "f64") for t in types)
+    most = min((c[2] for c in calls), default=0)
+    want = min(8, most, max((max(c[1], default=-1) + 1 for c in calls), default=0))
+    more = []
+    for r in range(n, want):
+        seen = Counter(c[1].get(r) for c in calls)
+        word = seen[ZERO_W] or not (seen[ZERO_X] + seen[WIDE] + seen[MOVE_X]) and seen[WORD] + seen[MOVE_W] + seen[CONST]
+        more.append("u32" if word else "void*")
+    k = len(types)
+    while k and types[k - 1] in ("f32", "f64"):
+        k -= 1
+    return [*types[:k], *more, *types[k:]]

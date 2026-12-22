@@ -45,11 +45,6 @@ struct Unk_Iterator {
 };"""
 
 # what comes back in x0 and x1
-PAIR = """struct Unk_Pair {
-    u64 first;
-    u64 second;
-};"""
-
 KIND = """inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -727,10 +722,12 @@ class Emitter:
                 nt.isbool = True
             elif r.uses or r in [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]:
                 nt.notbool = True
-                if m:
-                    nt.small = m
-                elif not nt.small and r.uses:
-                    nt.small = "full"
+                if not m and r.uses:
+                    if not nt.small or key in self.lows:
+                        nt.small = "full"
+                    self.lows[key] = False
+                elif m and self.lows.get(key) is not False:
+                    nt.small, self.lows[key] = m, True
         if c.snap and self.is_vslot(c.a[0]):
             this = c.a[1]
             s = self.struct(this)
@@ -2145,11 +2142,13 @@ class Emitter:
                     out.append(("text", f"return {self.result};", here))
                 elif s[1] is None:
                     out.append(("text", "return;", here))
-                elif s[1].op == "pair":
-                    x, y = (self.cast(e, "u64")[0] if e[2] != "u64" else e[0] for e in (self.num(z, 8) for z in s[1].a))
-                    out.append(("text", f"return {{{x}, {y}}};", here))
                 elif s[1].op in ("temp", "made", "either"):
                     out.append(("text", f"return {self.inline(s[1])[0]};", here))
+                elif s[1].op == "pair":
+                    parts = [self.ex(x, t) for x, t in zip(s[1].a, self.pair)]
+                    parts = [self.cast(e, t)[0] if e[2] != t and e[0] != "nullptr" and x.op != "const" else e[0]
+                             for x, e, t in zip(s[1].a, parts, self.pair)]
+                    out.append(("text", f"return {{{', '.join(parts)}}};", here))
                 else:
                     e = self.ex(s[1], self.fret)
                     if self.fret.endswith("*") and e[2] != self.fret and e[0] != "nullptr" and self.fret != "void*":
@@ -2400,6 +2399,7 @@ class Emitter:
     # ---- the whole function
     def run(self):
         self.later, self.adds = [], []
+        self.lows = {}              # callee -> whether every caller keeps only the low bits of its result
         self.boolphi = set()
         self.callees, self.globals, self.arrays, self.virtuals = {}, {}, {}, {}
         self.counts, self.places, self.types = {}, {}, {}
@@ -2411,10 +2411,10 @@ class Emitter:
         self.classy = False
         self.getters = set()
         self.own_getter = None      # this function's body, when it's one of them
-        self.kinds = self.pairs = False
+        self.kinds = False
         self.starts = {}
         self.strided = False
-        self.result = None
+        self.result = self.pair = None
         self.placement = False
         self.vector_struct = False
         self.cleared = self.blocks = self.iterators = self.funcs = False
@@ -2550,6 +2550,8 @@ class Emitter:
             self.fret = self.return_type()
         elif ret == "tail":
             self.fret = self.opts.get("tailret") or "void"
+        elif ret == "pair":
+            self.fret, self.pair = f"{self.base}_Return", self.pair_types()
         if sig.targs and self.fret != sig.ret:      # a template's name says what it returns
             if (sig.ret in SIZE or sig.ret[-1] in "*&") != (ret in ("x0", "d0", "tail")):
                 raise LiftError("another result than the name's")
@@ -2729,20 +2731,45 @@ class Emitter:
                 if g is not None and env.deletes(g) == "":
                     d.structs[nm].methods["operator delete"] = "static void operator delete(void*) {}"
 
+    def own_regs(self):
+        """The registers of the declared parameters, without `this`."""
+        return self.sig.regs()[1 if self.sig.cls and not self.sig.static else 0:]
+
     def pointer_args(self):
         """The parameters declared u64 that the code dereferences (indices)."""
-        return [i for i, (r, t) in enumerate(zip(self.sig.regs(), self.sig.params))
+        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
                 if t == "u64" and r in self.f.args and self.f.args[r].uses and self.node(self.f.args[r]).st is not None]
 
     def narrow_args(self):
         """The parameters declared u64 of which the code moves and reads only the low word."""
-        return [i for i, (r, t) in enumerate(zip(self.sig.regs(), self.sig.params))
+        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
                 if t == "u64" and (v := self.f.args.get(r)) is not None and v.moved == "w" and v.uses
                 and all(u.op == "trunc" for u in v.uses)]
 
+    def wide_args(self):
+        """The parameters declared narrower that the code moves with all 64 bits (`mov x19, x1`)."""
+        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
+                if t in ("u32", "s32", "u16", "u8") and (v := self.f.args.get(r)) is not None and v.moved == "x" and v.uses]
+
+    def byte_args(self):
+        """The parameters declared u32 of which the code masks bits that the use of them masks again
+        (`and w10, w20, #0x1f ; bfi w9, w10, #5, #5`): the source's is a u8. clang doesn't see through its zext."""
+        out = []
+        for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params)):
+            v = self.f.args.get(r)
+            if t not in ("u32", "u64") or v is None or not v.uses:
+                continue
+            ands = [w for u in v.uses for w in (u.uses if u.op == "trunc" else [u])]
+            if ands and all(
+                    u.op == "and" and u.a[1].op == "const" and 1 < u.a[1].imm < 0x100 for u in ands) and any(
+                    w.op == "and" and w.a[0] is u and w.a[1].op == "const" and not u.a[1].imm & ~w.a[1].imm
+                    for u in ands for w in u.uses):
+                out.append(i)
+        return out
+
     def bool_args(self):
         """The parameters declared as numbers of which the code reads bit 0 alone."""
-        return [i for i, (r, t) in enumerate(zip(self.sig.regs(), self.sig.params))
+        return [i for i, (r, t) in enumerate(zip(self.own_regs(), self.sig.params))
                 if t in ("u64", "u32", "u8") and (v := self.f.args.get(r)) is not None and v.uses and self.bool_uses(v)]
 
     def several_type(self, imm, name):
@@ -2752,11 +2779,20 @@ class Emitter:
         self.results[nm] = f"struct {nm} {{\n" + "".join(f"    {FT[w]} field_{k * w:x};\n" for k in range(n)) + "};"
         return nm
 
+    def pair_types(self):
+        """The members of a struct of two registers that the function returns."""
+        out = []
+        for k in (0, 1):
+            vals = [b.term[1].a[k] for b in self.f.blocks if b.term[0] == "ret"]
+            known = [v for v in vals if v.op != "const"]
+            if any(self.node(v).ptr for v in known):
+                out.append("void*")
+            else:
+                out.append(UT[max((v.w for v in known), default=max(v.w for v in vals))])
+        return out
+
     def return_type(self):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
-        if any(v.op == "pair" for v in vals):
-            self.pairs = True
-            return "Unk_Pair"
         if self.opts.get("rtype"):
             return self.opts["rtype"]
         if any(v.fp for v in vals):
@@ -2772,6 +2808,9 @@ class Emitter:
                                                        and len({v.imm for v in vals}) == 1):
             return "bool"
         w = max((v.w for v in vals if v.op != "const"), default=max(v.w for v in vals))
+        zero = {v.moved for v in vals if v.op == "const"} - {None}
+        if len(zero) == 1:      # `mov w0, wzr` or `mov x0, xzr`
+            w = 4 if zero == {"w"} else 8
         if w == 8 and all(v.op == "callres" or v.op == "const" for v in vals):
             for v in vals:
                 if v.op == "callres":
@@ -2968,6 +3007,9 @@ class Emitter:
             x.items, x.big = items, False
         for nm in self.bare & d.structs.keys():
             d.structs[nm].bare = True
+        if self.pair:
+            x = d.structs[self.fret] = StructDecl()
+            x.items = {8 * k: (SIZE.get(t, 8), f"{t} field_{8 * k:x}") for k, t in enumerate(self.pair)}
         for g in self.built:
             nm = self.env.class_name(g)
             x = d.structs.setdefault(nm, StructDecl())
@@ -3043,8 +3085,6 @@ class Emitter:
             d.includes.add("<functional>")
         if self.cleared:
             d.includes.add("<string.h>")
-        if self.pairs:
-            d.raw["Unk_Pair"] = PAIR
         if any("std::type_info" in x for x in (*d.ext.values(), *(m for y in d.structs.values() for m in y.methods.values()))):
             d.includes.add("<typeinfo>")
         if self.iterators:

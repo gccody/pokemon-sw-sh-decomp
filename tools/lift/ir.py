@@ -87,6 +87,7 @@ class Func:
         self.addr, self.size = addr, size
         self.blocks: list[Block] = []
         self.entry: Block | None = None
+        self.writes = {}        # (block, register) -> the last instruction of the block that writes it
         self.args: dict[str, Val] = {}
         self.locals: dict[int, int] = {}   # address-taken stack objects: sp offset -> size
         self.ret_fp = False
@@ -859,8 +860,12 @@ class Builder:
                 if d:
                     v = self.new("add", [v, self.const(d, 8)], 8)
             self.write(self.cur, "x" + n, v)
+            self.wrote.add("x" + n)
+            self.f.writes[self.cur, "x" + n] = self.pc
         elif c in "sdq" and n.isdigit():
             self.write(self.cur, "d" + n, v)
+            self.wrote.add("d" + n)
+            self.f.writes[self.cur, "d" + n] = self.pc
         else:
             raise LiftError("writes " + o)
 
@@ -940,6 +945,7 @@ class Builder:
     # ---- one block
     def block(self, b):
         self.cur, self.sp = b, b.sp_in
+        self.wrote = set()      # registers an instruction of the block wrote since its last call
         if b.fp_in is not None:
             b.regs["x29"] = self.new("sp", imm=b.fp_in)     # the same everywhere, also before a loop's end is known
         for pc, mn, ops in b.insns:
@@ -1026,9 +1032,17 @@ class Builder:
             if g is not None:
                 return self.put(reg, self.new("got", (), 8, g))
             base, off = self.low12(base, off, idx)
+        base, idx = self.array_of(base, idx, size)
         v = self.new("load", [base] + ([idx] if idx is not None else []), w, (off, size, bool(sign)), fp)
         self.effect(v)
         self.put(reg, v)
+
+    def array_of(self, base, idx, size):
+        """The address and index of a member of an array's element that's larger than what's read:
+        the element's address, and no index."""
+        if idx is not None and idx.op == "shl" and idx.w == 8 and idx.a[1].op == "const" and size < 1 << idx.a[1].imm <= 0x100:
+            return self.new("add", [base, idx], 8), None
+        return base, idx
 
     def integer(self, v):
         """The load v, into a floating-point register, of an integer."""
@@ -1178,10 +1192,11 @@ class Builder:
             c.sret = x8
         if target is None:
             # all that may be arguments: which are is known once the phis are (shape.py, Shaper.vcalls)
-            c.snap = ("v", ptr, br, br_reg)
-            c.a = [ptr, self.get("x0")] + [self.read(self.cur, f"x{i}") for i in range(1, 8)] \
+            c.snap = ("v", ptr, br, br_reg, frozenset(self.wrote))
+            c.a = [ptr] + [self.read(self.cur, f"x{i}") for i in range(8)] \
                 + [self.read(self.cur, f"d{i}") for i in range(8)]
         self.effect(c)
+        self.wrote = set()
         regs = self.cur.regs
         for i in range(1, 19):
             regs[f"x{i}"] = Val("undef", w=8, imm=f"x{i}", blk=self.cur)
@@ -1254,11 +1269,14 @@ class Builder:
                 raw = v.a[0] if v.op == "trunc" else v
                 if raw.op in ("arg", "callres") and raw.moved != "x" and int(s[1:] if s[1:].isdigit() else 31) < 8:
                     raw.moved = s[0]
+                elif s in ("wzr", "xzr"):
+                    v.moved = s[0]
                 if d[0] == "w" and v.w == 4 and v.op == "trunc" and v.a[0].op == "zext":
                     v = v.a[0].a[0]
                 put(d, v)
             elif (m := VCOPY.fullmatch(f"{d} {s}")) is not None:
                 self.write(b, "d" + m[1], self.read(b, "d" + m[2]))
+                self.wrote.add("d" + m[1])
             else:
                 raise LiftError("mov " + ",".join(ops))
         elif mn == "movz":

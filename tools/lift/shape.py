@@ -57,7 +57,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True,
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
-                  "carried": True, "mut": (), **(opts or {})}
+                  "carried": True, "phis": False, "reread": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.ready = None           # the state before decide(), for the next `mut`
@@ -1056,13 +1056,14 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                         if bank == "x" and c.snap[3] is not None and i >= c.snap[3] < 8:
                             break
                         ls = leaves(v, set())
-                        if any(x.op in ("undef", "init") or x.op == "callres" and x.a[0].imm is None for x in ls) \
+                        if any(x.op in ("undef", "init") for x in ls) \
                                 or len(ls) > 1 and any(x.op == "arg" and x.imm not in mine for x in ls) \
                                 or not ls or all(x.op == "callres" for x in ls) and bank == "d" and i == 0 \
                                 and not self.fp_call(ls):
                             break
                         keep.append(self.resolve(v))
-                        if any(not (x.op == "arg" and x.imm == f"{bank}{i}") for x in ls):
+                        if f"{bank}{i}" in c.snap[4] \
+                                or any(not (x.op == "arg" and x.imm == f"{bank}{i}") for x in ls):
                             last = len(keep)
                     if bank == "x" and br is not None and 0 < br < 8:
                         last = max(last, min(br - 1, len(keep)))
@@ -1150,7 +1151,30 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
 
         def narrow(x):
             return x.w == 4 and x.op != "phi" or x.op in ("undef",) or x.n in cand or x.op == "zext" \
-                or x.op == "const" and x.imm >> 32 == 0
+                or x.op == "const" and x.imm < 1 << 32 and x.moved != "x"       # `mov x0, xzr`
+        # a call's result or an argument is only known to be 64 bits wide where something reads them all
+        ends = {b.term[1].n for b in self.f.blocks if len(b.term) > 1 and hasattr(b.term[1], "n")}
+        low = set()
+
+        def unknown(x):
+            return x.op in ("callres", "arg") and x.w == 8 and not x.fp and x.moved != "x"
+
+        def word(p):
+            """Whether the variable p has 32 bits, of values that are read as 64."""
+            if any(x.op == "const" and x.moved == "w" for x in p.a):    # `mov w0, wzr`
+                return not any(x.op == "const" and x.moved == "x" for x in p.a) and any(
+                    x.w == 8 and x.op not in ("phi", "undef", "const") for x in p.a)
+            return any(map(unknown, p.a)) and all(narrow(x) or unknown(x) for x in p.a) and (
+                p.uses and p.n not in ends and all(u.op == "trunc" for u in p.uses) or any(x.n in low for x in p.a))
+        again = True
+        while again:
+            again = False
+            for p in phis:
+                if p.n not in low and word(p):
+                    low.add(p.n)
+                    again = True
+                    p.a = [Val("trunc", [x], 4, blk=x.blk) if x.w == 8 and x.op not in ("phi", "undef", "const", "zext") else x
+                           for x in p.a]
         changed = True
         while changed:
             changed = False
@@ -1176,6 +1200,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                     if v.op == "trunc":
                         v.op, v.a = "copy", [x]
                         break
+                    if v.op == "call" and v.snap and i:
+                        continue        # a call through a pointer: nothing says that it takes 64 bits
                     if v.op not in ("phi", "zext", "sext") and v.w == 8 and not v.op == "load" \
                             or v.op in ("load", "store") and i != 1 or v.op == "load" and i == 1 \
                             or v.op == "cond" and False:
@@ -1271,6 +1297,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         d_ok = d_set and all(v.op != "undef" for s in d for v in s)
         x_ok = x_set and all(v.op != "undef" for s in x for v in s)
         if mode == "auto":
+            if x_set and self.env.returns_nothing(self.f.addr):
+                x_set = x_ok = False        # left over
             if d_ok and not x_set:
                 self.ret = "d0"
             elif x_ok:
@@ -1286,15 +1314,17 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             self.ret = "d0"
         elif mode == "void":
             self.ret = None
-        whole = all(hasattr(b, "ret_x1") for b in rets)
-        y = [leaves(b.ret_x1, set()) for b in rets] if whole else []
-        two = self.ret == "x0" and mode == "auto" and self.o["pairs"] and all(v.op != "undef" for s in y for v in s) and any(
-            v.op == "callres" or not junk(v, "x1") for s in y for v in s)
+        second = {v for b in rets if hasattr(b, "ret_x1") for v in leaves(b.ret_x1, set())}
+        if self.ret == "x0" and x_ok and self.o["pairs"] and second and not any(
+                junk(v, "x1") and v.op != "callres" for v in second):
+            self.ret = "pair"       # 16 bytes by value: x1 isn't written for nothing
+            for b in rets:
+                v = Val("pair", [b.ret_x0, b.ret_x1], 8, blk=b)
+                v.n = max([e.n for e in b.ops] + [v.n])  + 0.5
+                b.term = ("ret", v)
         for b in rets:
             if self.ret in ("x0", "d0"):
                 b.term = ("ret", b.ret_x0 if self.ret == "x0" else b.ret_d0)
-            if two:         # nothing else has its result in x1: a struct of two words
-                b.term = ("ret", Val("pair", [b.ret_x0, b.ret_x1], 8, blk=b))
 
     def several(self, rets, leaves) -> bool:
         """A result in several registers: a struct of up to four floats, doubles or vectors. What the last
@@ -1509,19 +1539,10 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             if b.term[0] != "ret" or b.ops or len(b.pred) < 2 or not self.o["returns"]:
                 continue
             v = b.term[1]
-            if v is not None and v.op == "pair" and all(p.uses == [v] for p in b.phis) and len(b.phis) == sum(
-                    x in b.phis for x in v.a):
-                for i, p in enumerate(b.pred):
-                    nb = Block(b.addr)
-                    nb.idx, nb.pred = b.idx, [p]
-                    nb.term = ("ret", Val("pair", [x.a[i] if x in b.phis else x for x in v.a], 8, blk=nb))
-                    self.f.blocks.append(nb)
-                    p.succ[p.succ.index(b)] = nb
-                self.f.blocks.remove(b)
-                continue
+            pair = v is not None and v.op == "pair" and all(p in v.a and p.uses == [v] for p in b.phis)
             if v is not None and v.op != "phi" and self.tops & set(b.pred):
                 continue
-            if v is not None and ((v.op != "phi" or v.blk is not b) and b.phis or v.op in ("temp", "made", "either") and not self.o["copies"]):
+            if not pair and v is not None and ((v.op != "phi" or v.blk is not b) and b.phis or v.op in ("temp", "made", "either") and not self.o["copies"]):
                 continue
             if v is not None and v.op == "phi" and v.blk is b and v.uses != [v] and len(v.uses) > 1:
                 continue
@@ -1529,6 +1550,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                 nb = Block(b.addr)
                 nb.idx = b.idx
                 nb.term = ("ret", v.a[i] if v is not None and v.op == "phi" and v.blk is b else v)
+                if pair:
+                    nb.term = ("ret", Val("pair", [x.a[i] if x in b.phis else x for x in v.a], 8, blk=nb))
                 nb.pred = [p]
                 self.f.blocks.append(nb)
                 for k, s in enumerate(p.succ):
@@ -1955,7 +1978,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                 if c.n in self.forced and len(v.uses) == 1:
                     continue
                 ok = self.o["inline_calls"] and len(v.uses) == 1 and len(self.callres(c)) == 1 \
-                    and v.uses[0].op not in ("phi", *TWICE) or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret", "switch")
+                    and v.n not in self.termed and v.uses[0].op not in ("phi", *TWICE) or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret", "switch")
                                                   and v is c.blk.term[1])
                 if ok and v.uses:
                     p = position(v.uses[0])
@@ -2176,6 +2199,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             halves(self, self.o["halves"] == "all")
         if self.o["bits"]:
             self.bits()
+        if self.o["reread"]:
+            self.reread()
         self.clean()
         self.growth()
         if self.o["divs"]:
@@ -2242,6 +2267,21 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             self.late_arguments()
         if self.o["hoist"]:
             hoist(self, self.o["hoist"] == "all")
+
+    def reread(self):
+        """`str x0, [sp, #8]` next to `tst w0, #0xff`: a struct that a call returned, of which the source then
+        reads the first member. A test of the call's result itself would be `tst x0, #0xff`."""
+        for s in [v for v in self.all if v.op == "store" and v.imm[1] == 8 and len(v.a) == 2 and v.a[0].op == "local"
+                  and v.a[1].op == "callres" and v.a[1].blk is v.blk]:
+            t = s.blk.term
+            c = t[1] if t[0] == "cond" else None
+            if c is None or c.op != "cond" or c.imm[1] != "and" or c.a[1].op != "const" or c.a[1].imm not in (0xFF, 0xFFFF) \
+                    or c.a[0].op != "trunc" or c.a[0].a[0] is not s.a[1]:
+                continue
+            x = Val("load", [s.a[0]], 4, (s.imm[0], 1 if c.a[1].imm == 0xFF else 2, False), blk=s.blk)
+            x.n, x.pc = s.n + 0.5, s.pc
+            s.blk.ops.insert(s.blk.ops.index(s) + 1, x)
+            c.a, c.imm = [x, Val("const", (), 4, 0)], (c.imm[0], "sub")
 
     def tree(self):
         self.decide()
@@ -2379,9 +2419,15 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         if s.phis:
             i = s.pred.index(b)
             sets = [(p, p.a[i]) for p in s.phis if p.a[i] is not p and p.a[i].op != "undef"]
-            for k in range(len(sets) - 2, -1, -1):
-                if self.later and self.rank.get(sets[k][0].n) in self.later:
-                    sets[k:k + 2] = sets[k:k + 2][::-1]
+            if s in self.headers and b not in self.headers[s] and self.o["phis"]:
+                # clang puts a loop's phis in front of each other: the last variable's is copied first
+                at = [self.f.writes.get((b, p.imm)) for p, _ in sets]
+                if None not in at and len(set(at)) == len(at):
+                    sets = [x for _, x in sorted(zip(at, sets), key=lambda x: x[0], reverse=self.o["phis"] is True)]
+            else:
+                for k in range(len(sets) - 2, -1, -1):
+                    if self.later and self.rank.get(sets[k][0].n) in self.later:
+                        sets[k:k + 2] = sets[k:k + 2][::-1]
             out += self.parallel(sets)
         if stops and s is stops[0]:
             return out
@@ -2472,7 +2518,9 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         follow = None
         if exits:
             real = [e for e in exits if not (e.term[0] in ("ret", "noreturn", "tail") and len(exits) > 1
-                                             and len(e.pred) <= 1)] or exits
+                                             and len(e.pred) <= 1)]
+            # a check that aborts is written where it is, in the loop
+            real = real or [e for e in exits if e.term[0] != "noreturn" or len(e.pred) > 1 or not self.o["aborts"]] or exits
             follow = max(real, key=lambda e: (self.size_of(e), -e.idx))
             # exits through edge blocks that meet in one place
             if getattr(follow, "edge", False) and len(exits) > 1:
