@@ -199,6 +199,8 @@ def sites(e, start: int) -> list[tuple[int, tuple]]:
                 out.append((at, ("gep", r)))
         if v.op in ("cond", "select"):
             out.append((at, ("comm", r)))
+        if v.op == "phi" and len(v.blk.phis) > 1 and v is not v.blk.phis[-1]:
+            out.append(((v.blk.addr - start) // 4, ("later", r)))
         if not v.fp and v.op in ("load", "callres", "phi") and v.w <= 8 and not e.node(v).ptr:
             out.append((at, ("sign", r)))
             if v.op == "load" and v.imm[1] == 1:

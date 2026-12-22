@@ -1,0 +1,94 @@
+"""Stack slots that hold a different object in each arm of a condition.
+
+`if (c) f(K, 0.0f); else f(K, 1.0f);` with a parameter `const u64&` builds one temporary
+in each arm, and clang gives both one slot. Written as one variable around the `if`, the
+store that both arms have in common moves above it.
+"""
+from __future__ import annotations
+
+from .ir import Val
+
+WIDTHS = {"u8": 1, "s8": 1, "bool": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "u64": 8, "s64": 8, "f64": 8}
+
+
+def rvalues(shape):
+    """`x = K; f(&x)` of a function that takes a `const u64&`, where nothing else reads x: `f(K)`."""
+    where = {v.n: (b, i) for b in shape.f.blocks for i, v in enumerate(b.ops)}
+    real, gone = shape.resolve, set()
+    ends = [y for b in shape.f.blocks for y in b.term[1:] if isinstance(y, Val)]
+    for loc in [v for v in shape.all if v.op == "local"]:
+        if shape.frame(loc) in shape.slots:
+            continue
+        users = [v for v in shape.all if any(real(x) is loc for x in v.a) or v.sret is loc]
+        if not users or any(v.n not in where or v.op not in ("store", "call") for v in users) or loc in ends:
+            continue
+        users.sort(key=lambda v: (where[v.n][0].addr, where[v.n][1]))
+        pairs = [(m, c, shape.reference(m, c, loc)) for m, c in zip(users[::2], users[1::2])]
+        if len(users) % 2 or any(t is None for *_, t in pairs):
+            continue
+        for m, c, _ in pairs:
+            b, k = where[m.n]
+            if where[c.n][0] is not b or any(v.op != "load" and v.n not in gone and not (v.op == "store" and real(v.a[0]).op == "local")
+                                             for v in b.ops[k + 1:where[c.n][1]]):
+                break
+        else:
+            for m, c, (i, t) in pairs:
+                c.a = list(c.a)
+                c.a[i] = x = Val("rvalue", [m.a[1]], 8, t, blk=c.blk)
+                x.n, x.pc = c.n - 0.25, c.pc
+                shape.all.append(x)
+                gone.add(m.n)
+    for b in shape.f.blocks:
+        b.ops = [v for v in b.ops if v.n not in gone]
+    return bool(gone)
+
+
+def webs(shape):
+    """Gives a local whose uses fall apart into blocks that don't reach each other one variable for each."""
+    blocks = shape.f.blocks
+    reach: dict = {}
+
+    def after(b):
+        if b not in reach:
+            seen, work = set(), list(b.succ)
+            while work:
+                y = work.pop()
+                if y not in seen:
+                    seen.add(y)
+                    work += y.succ
+            reach[b] = seen
+        return reach[b]
+    effects = {v.n: b for b in blocks for v in b.ops}
+    done = False
+    for loc in [v for v in shape.all if v.op == "local"]:
+        if shape.frame(loc) in shape.slots:
+            continue
+        users = [v for v in shape.all if loc in v.a or v.sret is loc]
+        made = [v for v in users if v.op == "add" and v.a[0] is loc and v.a[1].op == "const" and v.n not in effects]
+        users = [v for v in users if v not in made]
+        users += [v for v in shape.all if any(m in v.a for m in made) and v not in users]
+        if any(v.n not in effects or v.sret is not None and v.sret in made for v in users) \
+                or any(b.term[0] in ("ret", "cond") and any(x is loc or x in made for x in b.term[1:]) for b in blocks):
+            continue
+        groups: list = []
+        for b in dict.fromkeys(effects[v.n] for v in users):
+            near = [g for g in groups if any(b in after(x) or x in after(b) for x in g)]
+            groups = [g for g in groups if g not in near] + [[b, *(x for g in near for x in g)]]
+        if len(groups) < 2:
+            continue
+        for g in groups:
+            x = Val("local", (), 8, loc.imm, blk=loc.blk)
+            shape.all.append(x)
+            for v in users:
+                if effects[v.n] not in g:
+                    continue
+                if v.sret is loc:
+                    v.sret = x
+                for i, y in enumerate(v.a):
+                    if y is loc:
+                        v.a[i] = x
+                    elif y in made:
+                        v.a[i] = m = Val("add", [x, y.a[1]], 8, blk=v.blk)
+                        shape.all.append(m)
+        done = True
+    return done

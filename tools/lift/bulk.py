@@ -14,7 +14,8 @@ from __future__ import annotations
 import math
 import struct
 
-from .ir import LiftError, Val
+from .ir import RETS, LiftError, Val
+from .vectors import copies
 
 
 def plausible(w: int) -> bool:
@@ -52,8 +53,10 @@ def after(run, pairs, key):
     return run
 
 
-def bulk(f, real, tails=True, least=0x18):
+def bulk(f, real, tails=True, least=0x18, vecs=True):
     """Rewrites the 16-byte values of f. `tails`: with the smaller moves next to them."""
+    if vecs:
+        copies(f, real)
     users: dict[int, list] = {}
     wide = False
     for v in f.vals():
@@ -64,6 +67,13 @@ def bulk(f, real, tails=True, least=0x18):
     if least:
         moves(f, real, least)
     if not wide:
+        return
+    if vecs:            # -mno-implicit-float: each is a `float32x4_t` of the source's
+        for v in f.vals():
+            if v.w == 16 and v.op in ("load", "store"):
+                v.fp = True
+            elif v.op == "const16":
+                v.op, v.fp, v.vt = "vconst", True, "float32x4_t"
         return
     left_over(f, real)
     for b in f.blocks:
@@ -201,8 +211,9 @@ def left_over(f, real):
         elif v.op == "call" and any(x is not None and real(x).w == 16 for x in v.a):
             raise LiftError("vector argument")
     for b in f.blocks:
-        if hasattr(b, "ret_d0"):
-            b.ret_d0 = undef(b.ret_d0)
+        for r in RETS[2:]:
+            if hasattr(b, r):
+                setattr(b, r, undef(getattr(b, r)))
 
 
 def words(b, s, v):

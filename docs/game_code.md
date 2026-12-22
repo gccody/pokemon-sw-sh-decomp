@@ -4171,6 +4171,47 @@ From functions whose C++ didn't compile, or that were refused for a by-value cla
   matched: such declarations go in front, and what still doesn't compile that
   way is compiled alone.
 
+Vectors, floats and unusual integer instructions (`vectors.py`, `hoist.py`, `ints.py`):
+
+- **Vectors are intrinsics.** With `-mno-implicit-float` clang never makes a
+  `q` load by itself, so one means a `float32x4_t` in the source, and the lifter
+  writes `vaddq_f32`, `vld1q_f32`, `vgetq_lane_f32` and so on. A class with one vector
+  member, copied by its implicit `operator=`, is two 8-byte moves instead.
+- **Normalized vectors** are computed above the `if` that guards their use. clang
+  sinks them into the block, but the operands keep the order they had above
+  (`hoist`; `{"hoist": "all"}` does it for any longer expression).
+- **Divisions by a constant** are found from the multiplier: it has to be exactly
+  the one clang computes for some divisor.
+- **Tail merging** can cut an expression in two, leaving `cset w1, ne` after two
+  different comparisons or the last `movk` of two constants. The source had the whole
+  call in each path, and `unshare` puts it back.
+- **Several floats in `s0`...`s3`** at a `ret` that nothing else reads are a
+  returned struct of floats. The caller reads them as its members.
+- **`fmov` between banks** is a float's bits (`Unk_Bits`, `Unk_FromBits`, through a union).
+- **Temporaries.** `x = K; f(&x)` of a function that takes a `const u64&` is `f(K)`:
+  with a variable, clang moves the store and what's around it. A slot that two arms
+  of an `if` use is one variable in each (`webs.py`). `{"split": True}` gives each arm
+  a whole call of its own where clang merged the ends of two.
+- **Where the float parameters stand** (`order.py`): clang copies the parameters it
+  keeps over a call from the last to the first, so `mov w19, w1 ; mov v8.16b, v0.16b`
+  is `(void*, f32, u32)`, although the registers are those of `(void*, u32, f32)` too.
+- **`array + i`** for an address computed as `base + i * 0x170`, also if nothing says
+  what the elements are (`Unk_Stride<0x170>`). As integers clang shares the products.
+- **Two stores in one.** `x = 1.0f; y = 1.0f;` is stored by one `str x8`.
+  `{"halves": True}` writes the members apart.
+- **Loops that find something** (`Shaper.found`, `rethread`): the way out that finds nothing sets
+  the result to null before the test at the end (`p = nullptr; ++i; } while (i < n);`). With two
+  `break`s clang peels a pass off. If the code then goes past the `if (p != nullptr)` after the
+  loop, that was jump threading, and the test gets the null back.
+- **The order of a loop's variables** (`order.carried`): their first values are copied to registers
+  right before the loop, the last variable's first. A loop that tests at its top has them
+  the other way round, because clang makes the variables again when it moves the test. Constants
+  aren't copied and say nothing. The climb can also swap two (`later`).
+- **Registers put away whole** (`str q0, [sp]`, a function of variable arguments) say nothing
+  about a parameter's type; what reads them back does.
+- **SDK constants** such as `nn::util::detail::FloatPi` are read through the GOT;
+  `include/nn/util.h` declares them.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.
 

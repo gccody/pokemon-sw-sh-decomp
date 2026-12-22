@@ -19,7 +19,9 @@ from nx.module import DynInfo  # noqa: E402
 from nx.nso import Nso  # noqa: E402
 
 from . import layouts, names  # noqa: E402
+from .names import IMPORTED, IMPORTS_AT  # noqa: E402
 from .ir import LiftError  # noqa: E402
+from .order import placed  # noqa: E402
 
 # SDK types passed by value in a register: name -> (its register's type, its declaration)
 EMPTY_STRING = 0x1B015DE     # what every `""` in game code points at
@@ -41,6 +43,9 @@ CLASSES = {n: layouts.Layout(8 * k if w == "u64" else 4 * k, words=(w,) * k) for
 NONTRIVIAL = ("Unk_239a418_Ref<", "std::__1::unique_ptr<", "std::__1::function<", "std::__1::shared_ptr<",
               "nn::pia::Unk_165e060")
 GP = {*ENUMS, "nn::os::TlsSlot", "u8", "s8", "u16", "s16", "u32", "s32", "bool", "char"}
+
+# parameters in the floating-point registers, and the register's name at their width
+FP = {"f32": "s", "f64": "d", "float32x4_t": "q", "float32x2_t": "d"}
 
 # C library callees leafgen.py doesn't know: name -> (parameters, declaration)
 LIBC = {n: ([{"int": "s32", "unsigned long": "u64", "float": "f32", "double": "f64"}.get(t, t)
@@ -106,7 +111,7 @@ class Sig:
             out.append("x0")
             x = 1
         for p in self.flat():
-            if p in ("f32", "f64"):
+            if p in FP:
                 out.append(f"d{d}")
                 d += 1
             else:
@@ -120,7 +125,7 @@ class Sig:
         ps = ([None] if self.cls and not self.static else []) + self.flat()
         for r, p in zip(self.regs(), ps):
             if r[0] == "d":
-                out.append(("s" if p == "f32" else "d") + r[1:])
+                out.append(FP[p] + r[1:])
             else:
                 out.append(("w" if p in GP else "x") + r[1:])
         return out
@@ -219,6 +224,7 @@ def forward(classes) -> str:
 
 CODES = {"u8": "h", "s8": "a", "bool": "b", "u16": "t", "s16": "s", "u32": "j", "s32": "i", "u64": "m", "s64": "l",
          "f32": "f", "f64": "d", "char": "c", "void": "v"}
+VECTORS = {"float32x4_t": "13__Float32x4_t", "float32x2_t": "13__Float32x2_t"}
 
 
 def mangle(s: Sig) -> str:
@@ -231,7 +237,7 @@ def mangle(s: Sig) -> str:
         if p in subs:
             k = subs.index(p)
             return "S_" if not k else f"S{'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[k - 1]}_"
-        c = "P" + code(p[:-1]) if p.endswith("*") else "K" + code(p.removeprefix("const "))
+        c = VECTORS[p] if p in VECTORS else "P" + code(p[:-1]) if p.endswith("*") else "K" + code(p.removeprefix("const "))
         subs.append(p)
         return c
     codes = "".join(code(p) for p in s.params) or "v"
@@ -290,7 +296,6 @@ class Env:
         self._x8 = {}
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
-        self.kept = {}
         self.structors()
         self.destructors()
 
@@ -436,7 +441,7 @@ class Env:
         for a, g in sorted(have["ctors"].items()):
             if a not in unnamed or self.inferred[a][:1] != ["void*"]:
                 continue
-            s = Sig(self.class_name(g), self.mixed(a)[1:], self.class_name(g), kind="ctor")
+            s = Sig(self.class_name(g), self.placed(a)[1:], self.class_name(g), kind="ctor")
             m = mangle(s)
             if m in taken:
                 continue
@@ -587,7 +592,7 @@ class Env:
         if p.exists():
             have = pickle.loads(p.read_bytes())
         if unnamed <= have.keys():
-            return have
+            return self.vector_params(have, unnamed)
         L.IMPORTS.update({pc + BASE: name for pc, name in self.dyn.plt.items()})
         known = L._import_params()
         for f in self.rows:
@@ -617,42 +622,42 @@ class Env:
             have[a] = L.inferred_types([], own, here, False) + self.fp_params(a)
         CACHE.mkdir(parents=True, exist_ok=True)
         p.write_bytes(pickle.dumps(have))
-        return have
+        return self.vector_params(have, unnamed)
 
-    def mixed(self, a) -> list:
-        """The inferred parameters with the floating-point ones in their places: the registers that are
-        kept are copied from the last parameter to the first."""
-        sig = self.inferred[a]
-        fps = [t for t in sig if t in ("f32", "f64")]
-        ints = [t for t in sig if t not in ("f32", "f64")]
-        if not fps or not ints or sig != ints + fps:
-            return list(sig)
-        if a not in self.kept:
-            seq, over = [], set()
-            for _, mn, ops in A.decode(self.img, a, min(self.sizes[a], 0x80), BASE):
-                if mn in ("bl", "blr", "b", "br", "ret", "cbz", "cbnz", "tbz", "tbnz") or mn.startswith("b."):
-                    break
-                m = re.fullmatch(r"([xwv])(\d+)(?:\.16b)? ([xwv])([0-7])(?:\.16b)?", " ".join(ops)) if mn == "mov" else None
-                if m and (r := ("d" if m[3] == "v" else "x") + m[4]) not in over and r not in seq:
-                    seq.append(r)
-                if ops and not mn.startswith("st"):
-                    over |= {("d" if o[0] in "sdqv" else "x") + re.sub(r"\D.*", "", o[1:]) for o in ops[:2 if mn == "ldp" else 1]
-                             if o[0] in "xwsdqv"}
-            self.kept[a] = ["x0", *(r for r in reversed(seq) if r != "x0")]
-        seq = [r for r in self.kept[a] if int(r[1:]) < len(fps if r[0] == "d" else ints)]
-        if any(x[0] == y[0] and x > y for i, x in enumerate(seq) for y in seq[i:]):
-            return list(sig)
-        out, x, d = [], 0, 0
-        for r in [*seq, None]:
-            if r is None:
-                out += ints[x:] + fps[d:]
-            elif r[0] == "d":
-                out += fps[d:int(r[1:]) + 1]
-                d = int(r[1:]) + 1
-            else:
-                out += ints[x:int(r[1:]) + 1]
-                x = int(r[1:]) + 1
-        return out
+    def vector_params(self, have, unnamed):
+        """The signatures `have`, with the vectors the functions take (vectors.parameters) and the
+        floating-point arguments they only hand on."""
+        from . import vectors
+        p = CACHE / "lift-vectors.pickle"
+        found = pickle.loads(p.read_bytes()) if p.exists() else {}
+        if not unnamed <= found.keys():
+            active = set()
+
+            def of(a):
+                r = a - BASE
+                if r in found:
+                    return found[r]
+                if r in self.dyn.plt or r not in self.sizes or r in active or len(active) > 40:
+                    return []
+                if r not in unnamed:
+                    try:
+                        return [t for t in self.callee(a).params if t in FP]
+                    except LiftError:
+                        return []
+                active.add(r)
+                size = self.sizes[r]
+                out = vectors.parameters(A.decode(self.img, r, size, BASE), a, a + size, of) if size < 0x8000 else []
+                active.discard(r)
+                found[r] = out
+                return out
+            for r in sorted(unnamed):
+                of(r + BASE)
+            p.write_bytes(pickle.dumps(found))
+        for r in unnamed:
+            mine, old = found[r], [t for t in have[r] if t in FP]
+            if mine:
+                have[r] = [t for t in have[r] if t not in FP] + mine + old[len(mine):]
+        return have
 
     def fp_params(self, a):
         """The s/d registers read before they're written, along the straight code."""
@@ -664,7 +669,9 @@ class Env:
             if mn == "mov" and (m := re.fullmatch(r"v(\d+)\.16b v([0-7])\.16b", " ".join(ops[:2]))):
                 # kept for later, all of the register: the first use of the copy tells its width
                 if m.group(2) not in written and m.group(2) not in live:
-                    use = next((o[0] for _, _, os in insns[k + 1:] for o in os if re.fullmatch(rf"[sd]{m.group(1)}", o)), "s")
+                    # (`ldp d9, d8, [sp]` at the end is no use)
+                    use = next((o[0] for _, m2, os in insns[k + 1:] if not m2.startswith("ld") for o in os
+                                if re.fullmatch(rf"[sd]{m.group(1)}", o)), "s")
                     live[m.group(2)] = "f32" if use == "s" else "f64"
                 written.add(m.group(1))
                 continue
@@ -722,7 +729,7 @@ class Env:
             raise LiftError("deleting destructor called")
         for p in n.params:
             if not (p in names.BUILTINS.values() or p[-1] in "*&" or isinstance(p, names.FnPtr) or p in BYVALUE
-                    or p in ENUMS or nontrivial(p) or words(p)):
+                    or p in ENUMS or p in VECTORS or nontrivial(p) or words(p)):
                 raise LiftError("by-value or odd parameter " + p.split("<")[0][:40])
         s = Sig(n.name, n.params, types=n.classes, const=n.const, kind=n.kind, variadic=n.variadic)
         if n.name in ("operator new", "operator new[]"):
@@ -759,11 +766,16 @@ class Env:
         a = addr - BASE
         if a in self.ctors and a not in self.plain and not plain:
             c = self.class_name(self.ctors[a])
-            return Sig(c, self.mixed(a)[1:], c, kind="ctor")
+            return Sig(c, self.placed(a)[1:], c, kind="ctor")
         if a in self.destroys and not plain:
             c = self.class_name(self.destroys[a])
             return Sig(f"~{c}", [], c, kind="dtor")
-        return Sig(f"Unk_{a:x}", self.mixed(a))
+        return Sig(f"Unk_{a:x}", self.placed(a))
+
+    def placed(self, a) -> list[str]:
+        """The inferred parameters, the float ones where the code has them."""
+        f = self.by_addr[a]
+        return list(placed(struct.unpack_from(f"<{min(f.sword_size // 4, 64)}I", self.img, a), list(self.inferred[a]), FP))
 
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""
@@ -877,7 +889,9 @@ class Env:
         if v is None:
             return None
         if isinstance(v, str):
-            raise LiftError("imported object")
+            if v not in IMPORTED:
+                raise LiftError("imported object")
+            return BASE + IMPORTS_AT + 0x1000 * list(IMPORTED).index(v)
         return v + BASE
 
     def is_rodata(self, a: int) -> bool:
@@ -890,6 +904,8 @@ class Env:
         """("str", literal) or ("sym", name) for the address of data."""
         import bisect
         r = a - BASE
+        if r >= IMPORTS_AT and not r % 0x1000:
+            return "sym", list(IMPORTED.values())[(r - IMPORTS_AT) // 0x1000]
         if r < self.text_end:
             if r in self.by_addr:
                 return "func", a

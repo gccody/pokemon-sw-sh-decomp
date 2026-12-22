@@ -21,6 +21,9 @@ OPERATORS = {"aS": "=", "eq": "==", "ne": "!=", "lt": "<", "gt": ">", "le": "<="
              "oR": "|=", "eO": "^=", "nt": "!", "ls": "<<", "rs": ">>"}
 
 
+VECTORS = {"__Float32x4_t": "float32x4_t", "__Float32x2_t": "float32x2_t"}     # arm_neon.h's
+
+
 class Fn(str):
     """A function type's text."""
 
@@ -254,6 +257,8 @@ class Parser:
             return self.maybe_args(self.subs[k])
         if c.isdigit():
             n = self.source()
+            if n in VECTORS:
+                return self.add((VECTORS[n],) * 2)
             x = self.add((n, n))
             r = self.maybe_args(x)
             self.classes.append(r[0])
@@ -351,3 +356,10 @@ def parse(mangled: str) -> Name:
     if p.i < len(p.s) and not variadic:
         p.fail()
     return out
+
+
+# the SDK's objects that `main` imports, by what include/nn/util.h calls them; they get addresses of their own
+IMPORTED = {f"_ZN2nn4util6detail{len(n)}{n}E": f"nn::util::detail::{n}" for n in (
+    "FloatPi", "Float1Divided2Pi", "FloatDegree180", "AngleIndexHalfRound", "SinCosSampleTable", "FloatQuaternionEpsilon",
+    "FloatUlp")} | {"_ZN2nn4util7FloatPiE": "nn::util::FloatPi"}
+IMPORTS_AT = 0x40000000
