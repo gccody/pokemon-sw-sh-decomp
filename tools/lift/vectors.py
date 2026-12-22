@@ -563,11 +563,12 @@ def expr(e, v):
         return f"vcombine_f32({arg(e, a[0], F2)[0]}, {arg(e, a[1], F2)[0]})", 16, F4
     if op == "vfma":
         y = a[2]
-        args = ", ".join(arg(e, x, ft)[0] for x in a[:2])
+        xs = [arg(e, x, ft)[0] for x in a[:2]]
+        args = ", ".join(xs)
         if y.op == "vdup" and y.n not in e.names and y.a[0].fp:
             s = y.a[0]
             if s.op == "lane" and s.a[0].w == 16 and s.n not in e.names:
-                args = ", ".join(f"({t})" if "{" in t else t for t in (arg(e, x, ft)[0] for x in a[:2]))     # a macro
+                args = ", ".join(f"({t})" if "{" in t else t for t in xs)     # a macro
                 return f"{v.imm}{q}_laneq_f32({args}, {arg(e, s.a[0], F4)[0]}, {s.imm})", 16, ft
             return f"{v.imm}{q}_n_f32({args}, {e.ex(s)[0]})", 16, ft
         return f"{v.imm}{q}_f32({args}, {arg(e, y, ft)[0]})", 16, ft

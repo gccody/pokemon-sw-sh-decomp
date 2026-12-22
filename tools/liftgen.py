@@ -115,6 +115,7 @@ VARIANTS = [
     {"calls": "swap"},
     {"voids": False},
     {"alias": False},
+    {"spots": False},
     {"flags": False},
     {"rbool": True},
     {"rets": False},
@@ -135,6 +136,8 @@ VARIANTS = [
     {"casts": True},
     {"bottoms": True},
     {"unthread": True, "goto": True},
+    {"returns": False, "unthread": True, "goto": True},
+    {"undup": False, "unthread": True, "goto": True},
 ]
 
 
@@ -455,6 +458,20 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
 
 
 def _needs(addr):
+    """`_shows`, or nothing where it takes too long."""
+    if not hasattr(signal, "SIGALRM"):
+        return _shows(addr)
+    signal.signal(signal.SIGALRM, _late)
+    signal.alarm(20)
+    try:
+        return _shows(addr)
+    except TimeoutError:
+        return addr, None
+    finally:
+        signal.alarm(0)
+
+
+def _shows(addr):
     """The argument register the function at addr reads that its inferred signature lacks."""
     try:
         lift(addr)
@@ -475,6 +492,8 @@ def _needs(addr):
             return addr, (low, "narrow", 4)
     except LiftError as e:
         return addr, getattr(e, "arg", None)
+    except TimeoutError:
+        raise
     except Exception:  # noqa: BLE001
         pass
     return addr, None
@@ -822,7 +841,7 @@ BUDGET = [0]        # of `climb`, per function
 PLAIN = [False]     # destructors as free functions, where their class's others can't be written
 
 
-LIMIT = 600         # seconds one function may take, where the system has alarms
+LIMIT = 300         # seconds one function may take, where the system has alarms
 
 
 def _late(*_):

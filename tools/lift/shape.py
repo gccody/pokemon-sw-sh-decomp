@@ -1810,14 +1810,18 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                 if changed:
                     break
 
-    def pin(self, v, own):
+    def pin(self, v, own, seen=None):
         """The loads and results a later operand of `&&` reads that were there before the first."""
+        seen = set() if seen is None else seen
+        if v.n in seen:
+            return
+        seen.add(v.n)
         for x in v.a:
             if x.op in ("load", "callres") and x.n not in own and x.n not in self.forced:
                 if x.op == "load" or x.a[0].n not in own | self.forced:
                     self.pinned.add(x.n)
             elif x.op not in ("phi", "load", "call"):
-                self.pin(x, own)
+                self.pin(x, own, seen)
 
     def relocate(self, b, a):
         for v in self.all:
