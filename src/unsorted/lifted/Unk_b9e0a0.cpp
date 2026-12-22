@@ -144,7 +144,7 @@ struct Unk_b9e0a0_S2 {
 };
 void Unk_682dd0(void*);
 struct Unk_23f7638;
-void Unk_b43a90(void*, void*);
+struct Unk_23982a8;
 struct Unk_239ca40;
 template <class T>
 void Unk_b94360(void*, void*);
@@ -196,7 +196,7 @@ bool Unk_b9e0a0(void* a0) {
         reinterpret_cast<Unk_b9e0a0_Self_118_48*>(&p5->field_48)->vf3();
         self->field_118 = nullptr;
     }
-    Unk_b43a90(self->field_108, &l1);
+    Unk_b94360<Unk_23982a8>(self->field_108, &l1);
     Unk_b9e0a0_Self_110* p6 = self->field_110;
     if (p6 != nullptr) {
         reinterpret_cast<Unk_b9e0a0_Self_110_48*>(&p6->field_48)->vf3();

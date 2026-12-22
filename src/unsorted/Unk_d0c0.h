@@ -110,6 +110,7 @@ static_assert(sizeof(Unk_5cfad0_Literal) == 0x18, "Unk_5cfad0_Literal");
 
 class Unk_d0c0_String {
 public:
+    Unk_d0c0_String() : m_ptr(nullptr) {}
     explicit Unk_d0c0_String(const char* str);  // 0x710000d0c0
     ~Unk_d0c0_String() { Release(); }
 

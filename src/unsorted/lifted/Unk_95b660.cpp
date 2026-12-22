@@ -2676,7 +2676,9 @@ void Unk_97a010(void*);
 void* Unk_5b5790_getField8Ptr(Unk_5b5790*);
 void Unk_982660(void*, void*);
 void Unk_c51740(void*);
-void Unk_9862e0(void*, void*);
+template <class T>
+void Unk_b94360(void*, void*);
+struct Unk_23f7d18;
 void Unk_619130(void*, u32, void*);
 
 // 0x710095b660
@@ -3405,7 +3407,7 @@ void Unk_986670(void* a0, void* a1) {
     }
     Unk_c51740(p0);
     Unk_986670_S0 l0;
-    Unk_9862e0(p0, &l0);
+    Unk_b94360<Unk_23f7d18>(p0, &l0);
 }
 
 // 0x7100986740

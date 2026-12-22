@@ -58,6 +58,7 @@ static_assert(sizeof(Unk_5e20_StringRef) == 0x8, "Unk_5e20_StringRef");
 // that keeps them alive.
 class Unk_5e20_Name {
 public:
+    Unk_5e20_Name() : field_0(0xcbf29ce484222645), field_8(""), field_10(0) {}
     Unk_5e20_Name(u64 hash, const char* chars, u64 length, const Unk_d0c0_String& str)
         : field_0(hash), field_8(chars), field_10(length) {
         field_18 = str;
@@ -73,6 +74,8 @@ static_assert(sizeof(Unk_5e20_Name) == 0x20, "Unk_5e20_Name");
 // A path: its string, the string's name and a flag.
 class Unk_5e20_Path {
 public:
+    Unk_5e20_Path() : field_28(0) {}
+    Unk_5e20_Path(const Unk_5e20_Path& other);
     explicit Unk_5e20_Path(const char* path)
         : field_0(path),
           field_8(Unk_5e20_Hash(field_0),
@@ -82,7 +85,7 @@ public:
           field_28(0) {
         Unk_105b0();
     }
-    Unk_5e20_Path(const Unk_d0c0_String& path, bool arg);  // 0x71005e6180
+    Unk_5e20_Path(const Unk_d0c0_String& path, u32 kind);  // 0x71005e6180
 
     void Unk_105b0();  // 0x71000105b0
 
