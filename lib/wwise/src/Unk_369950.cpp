@@ -54,18 +54,17 @@ void Unk_369b30(Unk_369950_Base2* self) {
 }
 
 // 0x7100369c50
-// NON_MATCHING: the original branches on the second case's last test and
-// returns 1 or 0; here the test's result is returned (cset), 4 bytes less.
 bool Unk_369c50(Unk_369950_T* self) {
     Unk_369950_Sound* sound = self->field_48->field_20;
     u32 mode = sound->field_154_0;
-    if (mode == 0)
-        return sound->field_11c != 0;
-    if (mode == 1) {
+    if (mode != 0) {
+        if (mode != 1)
+            return false;
         if (sound->field_140 != nullptr && sound->field_140->field_4c_0 != 0)
             return true;
+        return false;
     }
-    return false;
+    return sound->field_11c != 0;
 }
 
 // 0x7100369cd0

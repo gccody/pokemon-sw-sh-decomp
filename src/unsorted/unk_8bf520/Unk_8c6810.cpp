@@ -7,11 +7,12 @@
 #include "gflib3/Unk_New.h"
 #include "unsorted/unk_8bf520/Unk_8c6550.h"
 
-// NON_MATCHING: the bit test's tst takes its operands the other way round
 // 0x71008c6830
 void Unk_23bb228::Unk_8c6830() {
-    for (u32 i = field_54; i <= static_cast<u32>(field_58); i++) {
-        if (field_60 & (1 << i)) {
+    u32 last = field_58;
+    u32 flags = field_60;
+    for (u32 i = field_54; i <= last; i++) {
+        if ((1 << i & flags) != 0) {
             field_5c = i;
             return;
         }
@@ -19,12 +20,13 @@ void Unk_23bb228::Unk_8c6830() {
     field_5c = 14;
 }
 
-// NON_MATCHING: as Unk_8c6830
 // 0x71008c6870
 void Unk_23bb228::Unk_8c6870() {
+    u32 last = field_58;
     field_5c++;
-    for (u32 i = field_5c; i <= static_cast<u32>(field_58); i++) {
-        if (field_60 & (1 << i)) {
+    u32 flags = field_60;
+    for (u32 i = field_5c; i <= last; i++) {
+        if ((1 << i & flags) != 0) {
             field_5c = i;
             return;
         }

@@ -98,9 +98,6 @@ Unk_c60e50::Unk_c60e50() {}
 // 0x7100c60e90
 Unk_c60e90::Unk_c60e90() {}
 
-// NON_MATCHING: the position's copy. The original copies its two words one
-// at a time, the second first (the rotation's is one ldp/stp, as here): its
-// type isn't the rotation's, and what it is isn't known yet.
 // 0x7100c60ed0
 void Unk_c60e50::Unk_c60ed0(const Unk_5cfaf0_Name& name,
                             u64 hash,
@@ -109,7 +106,8 @@ void Unk_c60e50::Unk_c60ed0(const Unk_5cfaf0_Name& name,
     strncpy(field_40, name.field_8, sizeof(field_40));
     field_0 = name.field_0;
     field_8 = hash;
-    field_20 = position;
+    reinterpret_cast<u64*>(&field_20)[1] = reinterpret_cast<const u64*>(&position)[1];
+    reinterpret_cast<u64*>(&field_20)[0] = reinterpret_cast<const u64*>(&position)[0];
     field_30 = rotation;
 }
 

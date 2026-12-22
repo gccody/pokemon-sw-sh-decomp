@@ -35,9 +35,13 @@ void Unk_8ec800_set(Unk_8ec800* self, const Unk_8ec800_Value* value) {
     self->field_54 = true;
 }
 
-struct Unk_8ec850_Value {
+struct Unk_8ec850_Pair {
     u8 field_0;
     u8 field_1;
+};
+
+struct Unk_8ec850_Value {
+    Unk_8ec850_Pair field_0;
     u8 field_2;
 };
 PKMN_SIZE_ASSERT(Unk_8ec850_Value, 0x3);
@@ -68,7 +72,6 @@ PKMN_OFFSET_ASSERT(Unk_8ec850, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_8ec850, field_38, 0x38);
 
 // 0x71008ec850
-// NON_MATCHING: the 3-byte copy loads its two halves in the other order.
 void Unk_8ec850_set(Unk_8ec850* self, u64 arg1, u8 arg2, const Unk_8ec850_Value* arg3, u64 arg4) {
     self->field_20 = 0;
     self->field_30 = 0;
@@ -76,7 +79,10 @@ void Unk_8ec850_set(Unk_8ec850* self, u64 arg1, u8 arg2, const Unk_8ec850_Value*
     self->field_28 = Unk_8ec850_Entry();
     self->field_20 = arg1;
     self->field_28.field_0 = arg2;
-    self->field_28.field_1 = *arg3;
+    Unk_8ec850_Value value;
+    value.field_2 = arg3->field_2;
+    value.field_0 = arg3->field_0;
+    self->field_28.field_1 = value;
     self->field_30 = arg4;
     self->field_38.field_0 = true;
 }

@@ -146,15 +146,18 @@ u8 Unk_8034a0(const Unk_802dd0_Self* self, u8 kind) {
     return count;
 }
 
-// NON_MATCHING: block layout: the original returns true right after each
-// entry's check, with its own `mov w0, #1; ret`; this shares one return block.
 // 0x7100803560
 bool Unk_803560(void* self_, u8 pokeId) {
     const Unk_802dd0_Self* self = static_cast<const Unk_802dd0_Self*>(self_);
-    for (u32 i = 0; i < 5; i++) {
-        const Unk_802dd0_Self::Entry& entry = self->field_0[i];
-        if (entry.field_0 != 0 && entry.field_2 == pokeId)
-            return true;
-    }
+    if (self->field_0[0].field_0 != 0 && self->field_0[0].field_2 == pokeId)
+        return true;
+    if (self->field_0[1].field_0 != 0 && self->field_0[1].field_2 == pokeId)
+        return true;
+    if (self->field_0[2].field_0 != 0 && self->field_0[2].field_2 == pokeId)
+        return true;
+    if (self->field_0[3].field_0 != 0 && self->field_0[3].field_2 == pokeId)
+        return true;
+    if (self->field_0[4].field_0 != 0 && self->field_0[4].field_2 == pokeId)
+        return true;
     return false;
 }

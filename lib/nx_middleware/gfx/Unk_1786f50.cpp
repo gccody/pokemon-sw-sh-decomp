@@ -121,15 +121,13 @@ PKMN_OFFSET_ASSERT(Unk_17d4ec0_Shape, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_17d4ec0_Shape, field_5b, 0x5b);
 
 // 0x7101786fd0
-// NON_MATCHING: the mesh's three pointers are loaded in another order (pool
-// last), so the registers differ.
 void Unk_1786fd0(Unk_17d4ec0_Shape* self, Unk_1791080_Device* device) {
     int count = self->field_5b;
     for (int i = 0; i < count; ++i) {
         Unk_17d4ec0_Mesh* mesh = &self->field_18[i];
         Unk_1787ac0_Pool* pool = mesh->field_8;
-        Unk_1787ac0_Buffer* buffer = mesh->field_10;
         Unk_1787ac0_Info* info = mesh->field_18;
+        Unk_1787ac0_Buffer* buffer = mesh->field_10;
         Unk_1787a90_set(reinterpret_cast<Unk_1787a90*>(buffer));
         info->field_4 = 8;
         Unk_1787ac0(buffer, device, info, pool, mesh->field_20, info->field_0);

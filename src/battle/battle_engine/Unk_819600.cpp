@@ -225,12 +225,18 @@ u8 Unk_819c80(const Unk_819600_Self* self, const void* arg) {
     return result.field_0;
 }
 
+struct Unk_819cc0_Result {
+    u8 field_0;
+    u8 _1[0x7];
+};
+PKMN_SIZE_ASSERT(Unk_819cc0_Result, 0x8);
+
 // 0x7100819cc0
-// NON_MATCHING: the comparison is done on 32 bits in the original
 bool Unk_819cc0(const Unk_819600_Self* self, const void* arg) {
-    u64 result;
-    Unk_836da0(Unk_828420_getField20(static_cast<const Unk_828420*>(self->field_20)), &result, arg);
-    return static_cast<u8>(result) == 0;
+    Unk_819cc0_Result result;
+    Unk_836da0(Unk_828420_getField20(static_cast<const Unk_828420*>(self->field_20)),
+               reinterpret_cast<u64*>(&result), arg);
+    return result.field_0 == 0;
 }
 
 // 0x710081a250

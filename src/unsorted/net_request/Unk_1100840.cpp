@@ -21,13 +21,23 @@ void Unk_1100840(void* self, u64 duration) {
     timer->field_8 = duration;
 }
 
-// NON_MATCHING: the original divides by 1000000 through a 64-bit signed
-// high multiply done in 32-bit halves (Hacker's Delight's mulhs), where this
-// gives one smulh. 12 game functions share that shape (none matched yet);
-// a hand-written mulhs helper reproduces it, so it's likely a source-level
-// helper whose name and home aren't known.
+// The high half of a 64-bit signed product, from 32-bit halves.
+static inline s64 Unk_MulHigh(s64 a, s64 b) {
+    u64 aLow = a & 0xffffffff;
+    s64 aHigh = a >> 32;
+    u64 bLow = b & 0xffffffff;
+    s64 bHigh = b >> 32;
+    s64 middle = aHigh * bLow + (aLow * bLow >> 32);
+    s64 high = aHigh * bHigh;
+    s64 low = aLow * bHigh + (middle & 0xffffffff);
+    return high + (middle >> 32) + (low >> 32);
+}
+
 // 0x7101100870
 bool Unk_1100870(const Unk_1100840_Timer* self) {
     s64 elapsed = nn::os::ConvertToTimeSpan(nn::os::GetSystemTick()).field_0 - self->field_0;
-    return self->field_8 <= elapsed / 1000000;
+    // elapsed / 1000000
+    s64 milliseconds =
+        (Unk_MulHigh(elapsed, 0x431bde82d7b634db) >> 18) + (static_cast<u64>(elapsed) >> 63);
+    return self->field_8 <= milliseconds;
 }

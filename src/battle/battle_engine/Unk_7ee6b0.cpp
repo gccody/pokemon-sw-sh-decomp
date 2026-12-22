@@ -658,13 +658,13 @@ u8 Unk_7ef760(const Unk_7ee6b0* self, u32 index) {
 }
 
 // 0x71007ef770
-// NON_MATCHING: register allocation: the operands of the subtraction are swapped
 bool Unk_7ef770(const Unk_7ee6b0* self, u32 index) {
     u64 condition = self->field_60.field_30[index];
     if (Unk_7f8790_check(reinterpret_cast<const Unk_7f8790*>(&condition)))
         return false;
     u8 turns = Unk_7f8960(&condition);
-    return turns - self->field_60.field_198[index] < 2;
+    u8 start = self->field_60.field_198[index];
+    return turns - start < 2;
 }
 
 // 0x71007ef8d0

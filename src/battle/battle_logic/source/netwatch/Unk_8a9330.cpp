@@ -26,7 +26,7 @@ u8 Unk_7dfdb0_getField2a6(const Unk_7dfdb0* self);
 struct Unk_7cb390;
 void Unk_7cb390_call(const Unk_7cb390* self, u32 value);
 struct Unk_7cad30;
-bool Unk_7cad30_call(const Unk_7cad30* self, u8 position);
+bool Unk_7cad30_call(const Unk_7cad30* self, u32 position);
 
 // The main module's functions (src/battle/battle_engine/Unk_7c2d80.cpp).
 bool Unk_7ccca0(u64 self, u8 client);
