@@ -430,3 +430,10 @@ def test_generators_take_a_qualified_placeholder_claim(tmp_path):
     out.mkdir()
     taken, declared = T.taken_classes(tmp_path, out, claimed={"nn::pia::Unk_7", "nn::nex::Foo"})
     assert "Unk_7" in taken and "Unk_7" in declared
+
+
+def test_strip_leaves_the_inline_destructor_body_of_a_base():
+    text = ("struct Unk_1 {\n    inline ~Unk_1();\n};\nstruct Unk_2 : Unk_1 {\n    ~Unk_2();\n};\n\n"
+            "inline Unk_1::~Unk_1() {\n}\n\n// 0x7100001000\nUnk_2::~Unk_2() {\n}\n")
+    assert not C.strip(text, {"Unk_1"}).changed
+    assert C.strip(text, {"Unk_2"}).changed

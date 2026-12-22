@@ -4094,6 +4094,35 @@ The fifth batch added:
   xzr`) was threaded late: the source has one store for both paths.
 - **Arrays** of what a pointer steps by, when it reads more than one element.
 
+The sixth batch added:
+
+- **Destructors as families.** One definition of a D2 compiles to the D2, the
+  D0 and a D1/D0 thunk for each secondary vptr, so `compare` wants all of them
+  right. `--plain` still writes a destructor as a free function, for classes
+  whose thunks don't come out.
+- **Bases' destructors.** What a D2 does after it stores a base's vptrs is that
+  base's destructor, inlined. It gets a body of its own (`inline Unk_X::~Unk_X()`)
+  so that clang repeats the vptr stores where the original does. The `inline`
+  has to be in the class: a destructor that isn't would be the key function, and
+  this file would emit the vtable. `claims.py` leaves these bodies alone.
+- **What a thunk addresses from its `this`.** clang folds `(x0 - 0x48) + 0x150`
+  into `x0 + 0x108` only where the class's layout has an *array* element of the
+  class at that distance (`src/gflib3/Unk_239a360.h`). So padding is `u8 _58[N]`
+  where the original folds and is cut by a `u64` where it doesn't (`holes`).
+  `Env.adjusted` reads from the thunks which members are which; where that
+  isn't enough, `search --climb` tries the cuts one by one.
+- **Registered objects.** The lock, the table lookup and the wake-up at the end
+  of some destructors are `Unk_236d228`'s, inlined.
+- **Null paths.** After `T* r = p ? &p->x : nullptr`, clang reads `r->y` on the
+  null path from an address near zero. Both paths are one read again.
+- **Vectors.** `end = begin; alloc->deallocate(begin, limit - begin)`: the limit
+  is read after the store although the scheduler moved it up (`args: late`).
+- **Loops that step back**: `T* q = p - 1; q->...; p = q;`, with the members at
+  negative offsets of the old pointer.
+
+`liftgen.py unwrite <file>` takes functions out again, to search them anew once
+the lifter knows a better way to write them.
+
 The files are placeholders all through: when a class becomes known, move its
 functions out by hand and `claims.py` drops the generated copies.
 

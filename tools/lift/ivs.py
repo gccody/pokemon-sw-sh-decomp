@@ -32,7 +32,7 @@ class Ivs:
 
     def ivs(self):
         for _ in range(20):
-            if not any(self.one_pointer(h) or self.from_start(h) or self.count_to_end(h) for h in self.headers):
+            if not any(self.one_pointer(h) or self.from_start(h) or self.from_end(h) or self.count_to_end(h) for h in self.headers):
                 return
             self.clean()
             self.order()
@@ -206,6 +206,30 @@ class Ivs:
             self.shifted(y, x, -d, h)
             x.a[i], x.a[j] = first, step
             h.phis = [x if p is y else p for p in h.phis]
+            return True
+        return False
+
+    def from_end(self, h) -> bool:
+        """A pointer that steps back, `T* q = p - 1; q->...; p = q;`: the element's members from its start."""
+        way = self.cycle(h)
+        if way is None:
+            return False
+        for y, (_, ny, sy) in self.steps(h, way).items():
+            if not sy or sy > 0 or ny.op not in ("add", "sub") or ny.a[0] is not y or ny.blk is None:
+                continue
+            body = self.headers[h]
+            mems = [v for v in y.uses if v.op in ("load", "store", "atomic") and v.a[0] is y and v.blk in body]
+            adds = [v for v in y.uses if v.op in ("add", "sub") and v is not ny and v.a[0] is y and v.a[1].op == "const" and v.blk in body]
+            offs = [v.imm[0] for v in mems] + [split(v)[1] for v in adds]
+            if not offs or min(offs) < sy or max(offs) >= 0 or any(y in v.a[1:] for v in mems):
+                continue
+            for v in mems:
+                v.a[0], v.imm = ny, (v.imm[0] - sy, *v.imm[1:])
+            for v in adds:
+                o = split(v)[1] - sy
+                v.op, v.a = ("add", [ny, Val("const", (), 8, o)]) if o else ("copy", [ny])
+            ny.blk, ny.n = h, max(p.n for p in h.phis) + 0.1
+            self.pinned.add(ny.n)
             return True
         return False
 

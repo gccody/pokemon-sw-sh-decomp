@@ -558,3 +558,39 @@ def test_unwrite(tmp_path, functions_csv, capsys):
     assert "Unk_9000" not in (d / "Unk_3000.cpp").read_text()
     rows = (data / "functions.csv").read_text().splitlines()[1:]
     assert [r.split(",")[-2:] for r in rows] == [["U", ""], ["U", ""], ["O", "_Z8Unk_3000v"], ["O", "_Z8Unk_4000v"]]
+
+
+def test_arguments_read_right_before_their_call():
+    # v->end = v->begin; v->alloc->vf3(v->begin, v->limit - v->begin): the scheduler moved the store down
+    words = [ldr_x(1, 0, 0), ldr_x(2, 0, 0x10), ldr_x(9, 0, 0x18), str_x(1, 0, 8), 0xCB010042, 0xAA0903E0,
+             ldr_x(8, 9, 0), ldr_x(3, 8, 0x18), 0xD61F0060]
+    _, func = lift(words, ["void*"], {"args": "late", "ret": "void"})
+    assert func.index("self->field_8 = ") < func.index("self->field_10") < func.index("vf3(")
+
+
+def test_pointer_that_steps_back_before_its_members():
+    # x8 = x0->end; do { x8[-1].field_8 = 0; x8 -= 0x20; } while (x8 != x0->begin)
+    words = [ldr_x(9, 0, 0), ldr_x(8, 0, 8), 0xF81E8000 | 8 << 5 | 31, 0xD1000000 | 0x20 << 10 | 8 << 5 | 8,
+             0xEB09011F, bne(-3), RET]
+    _, func = lift(words, ["void*"])
+    assert " - 0x20);" in func and "field_8 = 0;" in func
+
+
+def test_padding_is_split_where_a_thunk_folds():
+    s = struct_decl()
+    assert s.padding(0x10, 0x30) == "    u8 _10[0x30];"
+    s.holes = {0x20}
+    assert [x.strip() for x in s.padding(0x10, 0x30).splitlines()] == ["u8 _10[0x10];", "u64 _20;", "u8 _28[0x18];"]
+
+
+def test_members_a_thunk_addresses_from_its_this():
+    # sub x19, x0, #0x48; bl f; ldr x8, [x19, #0x60]
+    from types import SimpleNamespace
+
+    from lift.env import Env as Real
+    words = [0xD1000000 | 0x48 << 10 | 19, 0x94000000, ldr_x(8, 19, 0x60), RET]
+    env = SimpleNamespace(families={1: ([72], {"_ZThn72_N5Unk_1D1Ev": 0})}, sizes={0: 16}, img=struct.pack("<4I", *words))
+    assert Real.adjusted(env, 1) == {(0x48, 0x60): True}
+    words[0], words[2] = 0xAA0003F3, ldr_x(8, 19, 0x18)     # mov x19, x0; ldr x8, [x19, #0x18]
+    env.img = struct.pack("<4I", *words)
+    assert Real.adjusted(env, 1) == {(0x48, 0x60): False}

@@ -8,7 +8,7 @@ from .env import BYVALUE, ENUMS, components, forward, nontrivial
 from .ir import LiftError, Val
 from .shape import Shaper
 from .refs import CLASS, COUNT, REF, RELEASE, RETAIN
-from .temps import KNOWN, PIA_RESULT, known
+from .temps import KNOWN, PIA_RESULT, REGISTERED, known
 
 UT = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
 ST = {1: "s8", 2: "s16", 4: "s32", 8: "s64"}
@@ -1787,6 +1787,8 @@ class Emitter:
                     ty = e[2]
                 elif v.op == "load" and not ty.endswith("*") and e[2] in SIZE:
                     ty = e[2]
+                elif e[2].endswith("*") and not ty.endswith("*"):
+                    ty = e[2]       # an address that nothing says is one
                 elif ty.endswith("*") and e[2] != ty and not (ty == "void*" and e[2].endswith("*")):
                     e = self.cast(e, ty)
                 elif v.op not in ("load",) and ty in SIZE and SIZE.get(e[2], 0) == SIZE[ty]:
@@ -2295,6 +2297,7 @@ class Emitter:
             y.pairs = env.pairs.get(g) or z.pairs
             y.pure = {o: env.pure.get((g, o), set()) for o, _ in y.vt}
             y.known = base is not None and i == len(names) - 1      # its destructor is elsewhere
+            y.body = 0 < i < len(layers)
             y.items, y.extra = {}, []
             y.methods = {k: v for k, v in y.methods.items() if not k.startswith("~")}
             if i:
@@ -2320,6 +2323,21 @@ class Emitter:
                 (last if o >= end and not last.extra else cs[-1]).items[o] = v
         if base is not None and not last.extra:
             cs[-1].size = max(cs[-1].size, min(last.items, default=0) & ~7)
+        if self.opts.get("holes"):
+            # A thunk's `this` is a member's address of the class before it: clang makes one address of both where
+            # an array covers it (src/gflib3/Unk_239a360.h).
+            size = (max([end, *(o + max(1, w) for c in cs for o, (w, _) in c.items.items()), *(c.size for c in cs)]) + 7) & ~7
+            holes = {(o - t) % size for t in env.pairs.get(groups[0], ()) if t for o in (0, *items)}
+            self.maybe_holes = sorted(holes)
+            if isinstance(self.opts["holes"], tuple):
+                holes = set(self.opts["holes"])
+            elif self.opts["holes"] != "all" and (seen := env.adjusted(groups[0])):
+                holes = {(o - t) % size for (t, o), this in seen.items() if this}
+                holes |= {-t % size for (t, _), this in seen.items() if this} - {
+                    (o - t) % size for (t, o), this in seen.items() if not this}
+            self.took_holes = tuple(sorted(holes))
+            for c in cs:
+                c.holes = holes
         what = env.deletes(groups[0])
         if what is not None:
             x.methods["operator delete"] = "static void operator delete(void*) {}"
@@ -2329,6 +2347,9 @@ class Emitter:
                     raise LiftError("operator delete")
                 d.raw[cal.name] = f"void {cal.name}(void*);"        # before the classes
                 x.methods["operator delete"] = f"static void operator delete(void* p) {{ {cal.name}(p); }}"
+            for nm, g in list(zip(names, groups))[1:len(layers)]:
+                if g is not None and env.deletes(g) == "":
+                    d.structs[nm].methods["operator delete"] = "static void operator delete(void*) {}"
 
     def pointer_args(self):
         """The parameters declared u64 that the code dereferences (indices)."""
@@ -2578,6 +2599,8 @@ class Emitter:
         if self.getters or self.kinds:
             self.type_getters(d, methods)
         for nm in sorted({*d.structs, *d.types} & KNOWN.keys()):
+            if nm == REGISTERED and not self.shape.unregisters:
+                continue        # its destructor is called: this source didn't have the inline one
             k = known(nm)
             ours = (Path(__file__).parents[2] / "src" / k.header).exists()
             d.includes.add(f'"{k.header}"' if ours else f"<{k.header}>")
@@ -2752,6 +2775,8 @@ class StructDecl:
         # of a class whose destructor is written: the destructors' first slot in each table, the pure slots
         self.family, self.known, self.pairs, self.pure, self.base_pure = False, False, {}, {}, {}
         self.extra = []         # the tables of further bases, after `base`
+        self.body = False       # its destructor is defined inline after it: not the key function
+        self.holes = set()      # offsets that no array of unknown members may cover
         self.copied = False
         self.nests = {}         # offset -> size of an unnamed struct some of the members are in
         self.needs = set()      # the classes that must be complete before it
@@ -2765,13 +2790,13 @@ class StructDecl:
         if self.size and o.size and self.size != o.size:
             return None
         if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor or self.family != o.family
-                                 or self.known != o.known):
+                                 or self.known != o.known or self.body != o.body):
             return None
         a, b = (self, o) if self.vt else (o, self)
         x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
         x.base_slots = a.base_slots
         x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
-        x.extra = a.extra
+        x.extra, x.body, x.holes = a.extra, a.body, self.holes | o.holes
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
             return None
         x.size = self.size or o.size
@@ -2838,6 +2863,7 @@ class StructDecl:
                 lines.append(self.padding(pos, off - pos))
             if not size:
                 size = (items[i + 1] if i + 1 < len(items) else max(end, off + 8) if last else end) - off
+                size = min([h - off for h in self.holes if h > off] + [size])
                 text += f"[{size:#x}]"
             lines.append(f"    {text};")
             pos = off + size
@@ -2851,7 +2877,17 @@ class StructDecl:
         for w, ty in ((8, "u64"), (4, "u32")):
             if not pos and not n % w and not self.size % w:
                 return f"    {ty} _0[{n // w:#x}];"
-        return f"    u8 _{pos:x}[{n:#x}];"
+        out, end = [], pos + n
+        for h in sorted(self.holes):
+            w = 8 if not h % 8 else 4 if not h % 4 else 1
+            if pos <= h and h + w <= end:
+                if h > pos:
+                    out.append(f"    u8 _{pos:x}[{h - pos:#x}];")
+                out.append(f"    {UT[w]} _{h:x};")
+                pos = h + w
+        if end > pos:
+            out.append(f"    u8 _{pos:x}[{end - pos:#x}];")
+        return "\n".join(out)
 
     def text(self, nm, bases=None):
         offs = sorted(self.items)
@@ -2913,7 +2949,7 @@ class StructDecl:
             pos = self.vt[-1][0] + 8
         lines.append(f"struct {nm} : {', '.join(parents)} {{")
         if self.family:             # the destructor first: the key function
-            lines.append(f"    ~{me}();")
+            lines.append(f"    {'inline ' * self.body}~{me}();")
             for o, n in self.vt:
                 have, mine = self.base_pure.get(o, set()), self.pure.get(o, set())
                 for k in range(self.base_slots if not o else n) if self.base else ():
@@ -2945,6 +2981,8 @@ class Decls:
         """The declarations of both, None where they conflict."""
         d = Decls()
         d.includes, d.types = self.includes | o.includes, self.types | o.types
+        if any(f'"{k.header}"' in d.includes and {nm} & {*self.structs, *o.structs} for nm, k in KNOWN.items()):
+            return None
         d.structs, d.ext, d.raw, d.bodies = dict(self.structs), dict(self.ext), dict(self.raw), dict(self.bodies)
         for k, v in o.bodies.items():
             if d.bodies.setdefault(k, v) != v:
