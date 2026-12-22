@@ -86,6 +86,7 @@ class Func:
         self.args: dict[str, Val] = {}
         self.locals: dict[int, int] = {}   # address-taken stack objects: sp offset -> size
         self.ret_fp = False
+        self.inside = []        # (base, offset, offset from there) of accesses through another register
 
     def vals(self):
         """Every value the effects and conditions reach (before clean-up: with copies)."""
@@ -148,8 +149,8 @@ class Builder:
     registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
     call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
 
-    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True):
-        self.code, self.addr, self.env, self.undup, self.tails = code, addr, env, undup, tails
+    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18):
+        self.code, self.addr, self.env, self.undup, self.tails, self.least = code, addr, env, undup, tails, least
         self.f = Func(addr, len(code))
         self.const_memo = {}
         self.va = ()
@@ -252,7 +253,7 @@ class Builder:
         self.scan_stack()
         self.ssa()
         from .bulk import bulk
-        bulk(self.f, self.f.real, self.tails)
+        bulk(self.f, self.f.real, self.tails, self.least)
         return self.f
 
     @staticmethod
@@ -919,7 +920,10 @@ class Builder:
             else:
                 self.put(breg, nv)
         if base.op == "add" and base.a[1].op == "const" and idx is None:
-            off += self.signed(base.a[1].imm, 8)
+            k = self.signed(base.a[1].imm, 8)
+            if not wb and post is None:
+                self.f.inside.append((base.a[0], k, off))
+            off += k
             base = base.a[0]
         return base, off, idx
 
@@ -994,8 +998,10 @@ class Builder:
             raise LiftError("narrow stack store")
         self.write(self.cur, f"s{off}", v)
 
-    def flags(self, kind, a, b):
-        self.cur.regs["nzcv"] = self.new("flags", [a, b], a.w, kind, a.fp)
+    def flags(self, kind, a, b, res=None):
+        """The flags of a comparison, or of an operation whose result is res."""
+        f = self.cur.regs["nzcv"] = self.new("flags", [a, b], a.w, kind, a.fp)
+        f.sret = res
 
     def cond(self, cc):
         f = self.read(self.cur, "nzcv")
@@ -1010,6 +1016,10 @@ class Builder:
             if self.nzcv_holds(cc, nzcv):
                 return self.new("lor", [self.negate(prev), c], 4)
             return self.new("land", [prev, c], 4)
+        if f.sret is not None and cc in ("eq", "ne", "mi", "pl"):
+            return self.new("cond", [f.sret, self.const(0, f.sret.w)], 4, (cc, "sub"))
+        if f.imm == "add":
+            raise LiftError("adds")
         return self.new("cond", [f.a[0], f.a[1]], 4, (cc, f.imm))
 
     @staticmethod
@@ -1185,16 +1195,20 @@ class Builder:
                 v2 = self.shifted([ops[0]] + ops[2:], 1)
                 if v2.w != W:
                     raise LiftError("extend width")
-            if mn.endswith("s"):
-                if mn == "adds":
-                    raise LiftError("adds")
-                self.flags("sub", a, v2)
             if a.op == "const" and a.imm == 0 and mn.startswith("sub"):
-                put(ops[0], self.new("neg", [v2], W))
+                res = self.new("neg", [v2], W)
+                put(ops[0], res)
             else:
                 if a.op == "const" and mn.startswith("add") and v2.op != "const":
                     a, v2 = v2, a
-                put(ops[0], self.binop(mn[:3], a, v2))
+                res = self.binop(mn[:3], a, v2)
+                put(ops[0], res)
+            if mn == "adds" and v2.op == "const" and v2.imm:
+                self.flags("sub", a, const(-v2.imm, W), res)
+            elif mn == "adds":
+                self.flags("add", a, v2, res)
+            elif mn == "subs":
+                self.flags("sub", a, v2, res if ops[0] == ops[1] else None)
         elif mn in ("cmp", "cmn"):
             a = get(ops[0])
             if ops[1].startswith("#"):

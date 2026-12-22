@@ -52,7 +52,7 @@ def after(run, pairs, key):
     return run
 
 
-def bulk(f, real, tails=True):
+def bulk(f, real, tails=True, least=0x18):
     """Rewrites the 16-byte values of f. `tails`: with the smaller moves next to them."""
     users: dict[int, list] = {}
     wide = False
@@ -61,6 +61,8 @@ def bulk(f, real, tails=True):
             if x is not None:
                 users.setdefault(real(x).n, []).append(v)
         wide |= v.w == 16
+    if least:
+        moves(f, real, least)
     if not wide:
         return
     left_over(f, real)
@@ -124,6 +126,54 @@ def bulk(f, real, tails=True):
             b.ops = [t for t in b.ops if t not in gone]
     if any(v.w == 16 and v.op in ("load", "phi", "store") for b in f.blocks for v in b.ops):
         raise LiftError("vector load")
+
+
+def moves(f, real, least):
+    """Structs of `least` bytes or more copied through general registers: clang moves 32 bytes at a
+    time, all the loads of a group before its stores."""
+    users: dict[int, list] = {}
+    for v in f.vals():
+        for x in v.a:
+            if x is not None:
+                users.setdefault(real(x).n, []).append(v)
+    for b in f.blocks:
+        found: dict[tuple, list] = {}
+        for t in b.ops:
+            if t.op != "store" or len(t.a) != 2 or t.imm[1] not in (1, 2, 4, 8):
+                continue
+            x = real(t.a[1])
+            while x.op in ("trunc", "zext") and len(users[x.n]) == 1:
+                x = real(x.a[0])
+            if x.op == "load" and len(x.a) == 1 and x.blk is b and not x.imm[2] and not x.fp and len(users[x.n]) == 1 \
+                    and x.imm[1] == t.imm[1]:
+                dst, src = real(t.a[0]), real(x.a[0])
+                found.setdefault((dst.n, src.n, t.imm[0] - x.imm[0]), []).append((x, t))
+        for (_, _, d), ps in found.items():
+            ps.sort(key=lambda p: p[1].imm[0])
+            while ps:
+                run = [ps.pop(0)]
+                while ps and ps[0][1].imm[0] == run[-1][1].imm[0] + run[-1][1].imm[1]:
+                    run.append(ps.pop(0))
+                lo, hi = run[0][1].imm[0], run[-1][1].imm[0] + run[-1][1].imm[1]
+                if hi - lo < least or len(run) < 2:
+                    continue
+                groups, g = 1, []
+                for p in run:
+                    if max(x.n for x, _ in [*g, p]) > min(t.n for _, t in [*g, p]):
+                        groups, g = groups + 1, []
+                    g.append(p)
+                if groups > (hi - lo + 31) // 32:
+                    continue
+                gone = {x for p in run for x in p}
+                first, last = min(x.n for x, _ in run), max(t.n for _, t in run)
+                if any(first < e.n < last and e not in gone and e.op != "load" for e in b.ops):
+                    continue
+                dst, src = real(run[0][1].a[0]), real(run[0][0].a[0])
+                new = Val("copy16", [at(dst, lo, b), at(src, lo - d, b)], hi - lo, hi - lo, blk=b)
+                f0 = min((t for _, t in run), key=lambda t: t.n)
+                new.n, new.pc = f0.n, f0.pc
+                b.ops[b.ops.index(f0)] = new
+                b.ops = [t for t in b.ops if t not in gone]
 
 
 def left_over(f, real):

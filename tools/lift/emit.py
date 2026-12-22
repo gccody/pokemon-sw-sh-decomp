@@ -26,6 +26,16 @@ TYPE = """struct Unk_239a418_Type {
     Unk_239a418_Type* field_0;
 };"""
 
+# what an array's `Find` returns (render's iterated())
+ITERATOR = """template <typename T>
+struct Unk_Iterator {
+    T* item;
+    Unk_Iterator& operator++() {
+        ++item;
+        return *this;
+    }
+};"""
+
 KIND = """inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -53,7 +63,7 @@ class T:
 
 class S:
     """A placeholder struct: what's reached through one pointer."""
-    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt")
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests")
     all: list = []
 
     def __init__(self):
@@ -61,6 +71,7 @@ class S:
         self.fields = {}      # (offset, size) -> T
         self.virt = {}        # slot -> (return kind holder, [param types])
         self.sub = {}         # offset -> T of a pointer to it
+        self.nests = {}       # offset -> size of a struct inside, copied whole
         self.name = None
         self.stride = None
         self.named = None     # a class a callee's name gives
@@ -135,6 +146,7 @@ class Emitter:
                 a.sub[k] = t
         for k, x in b.virt.items():
             a.virt.setdefault(k, x)
+        a.nests = {**b.nests, **a.nests}
         a.stride = a.stride or b.stride
         a.extent = max(a.extent or 0, b.extent or 0) or None
         a.big |= b.big
@@ -166,6 +178,9 @@ class Emitter:
             if v.op in ("copy16", "clear"):
                 for x in v.a:
                     self.node(x).ptr = True
+                    if v.op == "copy16" and x.op == "add" and x.a[1].op == "const" and 0 < x.a[1].imm < 1 << 31 \
+                            and self.opts.get("nests", True):
+                        self.struct(x.a[0]).nests.setdefault(x.a[1].imm, v.imm)
                 continue
             if v.op == "getter":
                 self.struct(v).named = "Unk_239a418_Type"
@@ -276,6 +291,14 @@ class Emitter:
         for x, y in self.later:
             if self.node(x).ptr or self.node(y).ptr:
                 self.union(self.node(x), self.node(y))
+        if self.opts.get("nests", True):
+            at = {}
+            for b, off, k in self.f.inside:
+                at.setdefault((self.f.real(b).n, off), set()).add(k)
+            live = {v.n: v for v in vals}
+            for (n, off), ks in at.items():     # four words cleared through their own address
+                if n in live and off > 0 and {0, 0x10} <= ks and max(ks) < 0x20 and self.node(live[n]).ptr:
+                    self.struct(live[n]).nests.setdefault(off, 0x20)
         self.one_class()
         self.elements()
 
@@ -327,19 +350,21 @@ class Emitter:
             if any(a < o or a + z > o + k for a, z in offs):
                 continue
             if o:
-                if len(by[id(st)]) != 1:
+                if len(by[id(st)]) != 1 or any(
+                        u.op in ("load", "store", "atomic") and self.element(u.a[0]) is None
+                        and self.node(u.a[0]).st is not None and self.sfind(self.node(u.a[0]).st) is st for u in self.vals):
                     continue
                 st.fields = {(a - o, z): t for (a, z), t in st.fields.items()}
                 st.sub = {a - o: t for a, t in st.sub.items()}
             st.stride = k
-            self.starts[v.n] = o
+            self.starts[v.n] = o, e
 
     def index(self, v):
         """`array[i]` for an address with an entry in `starts`."""
-        x, i, _ = self.element(v)
+        o, (x, i, _) = self.starts[v.n]
         want = self.sname(self.node(v).st) + "*"
         b = self.ex(x, "void*")
-        if o := self.starts[v.n]:
+        if o:
             b = (self.shift(b, o), 12, "u8*")
         b = self.cast(b, want) if b[2] != want else b
         while i.op in ("zext", "sext") and i.n not in self.names and (i.op == "zext" or i.imm == 32):
@@ -581,8 +606,16 @@ class Emitter:
                 t = self.find(t)
                 if t.st is not None:
                     work.append((t.st, f"{name}_{off:x}".replace("-", "m")))
+        where = {}
+        for v in self.vals:
+            if v.op == "local" and (t := self.node(v)).st is not None:
+                where.setdefault(self.sfind(t.st), []).append(v.imm)
         for s in S.all:
             if s.up is None:
+                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and self.opts.get("slots", True):
+                    n = next(iter(s.fields))[1]
+                    if any((off + room - n) // n * n != off for off, room in where.get(s, [])):
+                        continue        # a scalar would be further up in its slot
                 if not s.virt and not s.named and len(s.fields) == 1 and not s.sub:
                     (off, size), t = next(iter(s.fields.items()))
                     ft = self.find(t)
@@ -696,7 +729,7 @@ class Emitter:
 
     def field(self, base, off, size, lvalue=True):
         """base->field at off."""
-        off -= self.starts.get(base.n, 0)
+        off -= self.starts.get(base.n, (0,))[0]
         t = self.node(base)
         s = self.sfind(t.st) if t.st is not None else None
         ft = self.find(s.fields[(off, size)])
@@ -793,6 +826,8 @@ class Emitter:
             ty = self.sname(s)
             self.objects[v.n] = nm
             self.types[nm] = ty
+            if v.op == "local":
+                self.offsets[nm] = v.imm[0]
         return self.objects[v.n]
 
     def global_(self, v):
@@ -908,6 +943,10 @@ class Emitter:
             want = self.vtype(v)
             if self.is_bool(v):
                 want = "bool"
+            swap = self.opts.get("arms", True) and all(
+                x.op not in ("const", "phi", "arg") and x.n not in self.names and x.blk is v.blk for x in a[1:]) and a[1].n > a[2].n
+            if swap:                    # the arm that was computed first comes first
+                a = [self.shape.negate(a[0]), a[2], a[1]]
             c = self.cond(a[0])
             x, y = ex(a[1], want), ex(a[2], want)
             if want == "void*":
@@ -925,6 +964,8 @@ class Emitter:
             if cal.cls or cal.kind or cal.decl is not None:
                 raise LiftError("address of a member")
             self.callees.setdefault(v.imm, (cal, "void"))
+            if op == "addr":
+                self.locals_.add(v.imm)     # not through the GOT: the original's is file-local
             return f"reinterpret_cast<void*>(&{cal.name})", 16, "void*"
         if op == "got":
             g = self.global_(v)
@@ -1315,9 +1356,11 @@ class Emitter:
                 if o[2] != want:
                     o = self.cast(o, want)
                 ats, texts = self.args(args)
-                self.virtuals.setdefault(s, {}).setdefault(slot, []).append((rt, ats))
+                call = self.agreed(s, slot, rt, ats, texts)
+                self.virtuals.setdefault(s, {}).setdefault(slot, []).append((
+                    self.agreements[s, slot][0] if rt != "void" else rt, ats))
                 obj = "" if o[0] == "this" else self.p(o, 16) + "->"
-                return f"{obj}vf{slot}({', '.join(texts)})", 16, rt
+                return call(f"{obj}vf{slot}({', '.join(texts)})")
             ats, texts = self.args(c.a[1:])
             fn = self.ex(ptr)
             if not fn[2].endswith("*"):
@@ -1325,7 +1368,7 @@ class Emitter:
             sig = f"{rt} (*)({', '.join(ats)})"
             return f"reinterpret_cast<{sig}>({fn[0]})({', '.join(texts)})", 16, rt
         if cal.ret and c.sret is None and cal.ret not in SIZE and cal.ret[-1] not in "*&" and cal.ret != "void":
-            raise LiftError("by-value result")
+            raise LiftError("by-value result " + cal.ret[:60])
         args = c.a
         obj = ""
         if cal.cls and not cal.static:
@@ -1344,6 +1387,21 @@ class Emitter:
             return f"&{obj}{cal.name}{cal.targs}({texts})", 15, cal.ret[:-1] + "*"
         return f"{obj}{cal.name}{cal.targs}({texts})", 16, rt
 
+    def agreed(self, s, slot, rt, ats, texts):
+        """Makes a virtual call fit the signature that the slot's first call has: casts the
+        arguments (in ats, texts), and returns what casts the result."""
+        first = self.agreements.setdefault((s, slot), (rt, list(ats)))
+        if len(first[1]) == len(ats):
+            for i, (x, y) in enumerate(zip(first[1], ats)):
+                if x != y and all(t in SIZE or t.endswith("*") for t in (x, y)):
+                    ats[i], texts[i] = x, self.cast((texts[i], 3, y), x)[0]
+        if rt == "void" or first[0] == rt:
+            return lambda text: (text, 16, rt)
+        if first[0] == "void":
+            self.agreements[s, slot] = rt, first[1]
+            return lambda text: (text, 16, rt)
+        return lambda text: self.cast((text, 16, first[0]), rt)
+
     def arg_texts(self, c, args, cal) -> str:
         """The arguments of a call to a function whose parameters are known."""
         self.callees.setdefault(c.imm, (cal, "void"))
@@ -1358,7 +1416,7 @@ class Emitter:
             if t.endswith("*") and e[2] != t and t != "void*" and not (e[2] == "nullptr" or e[0] == "nullptr"):
                 e = self.cast(e, t) if e[2] != "const char*" or t != "const void*" else e
             elif nontrivial(t):
-                raise LiftError("by-value argument")
+                raise LiftError("by-value argument " + t[:60])
             elif t in ENUMS:
                 e = self.cast(e, t)
             elif t in BYVALUE:
@@ -1773,7 +1831,10 @@ class Emitter:
         self.starts = {}
         self.result = None
         self.placement = False
-        self.cleared = self.blocks = False
+        self.cleared = self.blocks = self.iterators = False
+        self.offsets = {}           # a stack object's name -> where it is
+        self.locals_ = set()        # the functions whose address isn't in the GOT
+        self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
         self.once = set()
         self.comm = set()           # values whose operands come the other way round (search.py)
         self.marks = {}             # block -> its label
@@ -2083,6 +2144,8 @@ class Emitter:
             decl[nm] = (here, here in d and min(paths) == here)
             if nm in self.once and not decl[nm][1]:
                 raise LiftError("object built out of its scope")
+        if self.opts.get("slots", True):
+            decl = self.slots_order(decl)
         lines = []
         done = set()
         if self.marks:              # no `goto` may skip an initialisation
@@ -2140,7 +2203,53 @@ class Emitter:
                     lines.append(ind + "}")
         lines[:0] = ["    " + x for x in head]
         block(out, "    ", ())
+        for v in self.shape.all:
+            if v.n in self.shape.finds and v.op == "phi":
+                lines = self.iterated(lines, self.phi_name(v)[0])
         return lines
+
+    def slots_order(self, decl):
+        """The declarations with the stack objects by their address: clang gives the first the highest."""
+        names = sorted((nm for nm in decl if nm in self.offsets), key=lambda nm: self.offsets[nm])
+        first = low = None
+        for nm in names:
+            at, _ = decl[nm]
+            if first is not None and at > first and nm not in self.once and self.offsets[nm] != low:
+                k = 0
+                while k < min(len(at), len(first)) and at[k] == first[k]:
+                    k += 1
+                k -= k % 2
+                at = first[:k + 1]
+                decl[nm] = at, False
+            if first is None or at < first:
+                first, low = at, self.offsets[nm]
+        return {**{nm: decl[nm] for nm in reversed(names)}, **{nm: x for nm, x in decl.items() if nm not in self.offsets}}
+
+    def iterated(self, lines, nm):
+        """The loop that looks for `nm` as an inlined function that returns an iterator: clang keeps
+        the pointer of an iterator returned in a register apart from the one it steps."""
+        name = re.compile(rf"\b{re.escape(nm)}\b")
+        first = next((i for i, x in enumerate(lines) if re.fullmatch(rf"\s*[\w:<>]+\* {re.escape(nm)} = .*;", x)), None)
+        if first is None:
+            return lines
+        ind = lines[first][:len(lines[first]) - len(lines[first].lstrip())]
+        i = next((i for i in range(first + 1, len(lines)) if lines[i].startswith(ind + "for (;;)")
+                  or lines[i].startswith(ind + "while (")), None)
+        if i is None or any(name.search(x) for x in lines[first + 1:i]):
+            return lines
+        j = lines.index(ind + "}", i)
+        inner = lines[i:j + 1]
+        if any(re.search(r"\b(return|goto)\b", x) for x in inner):
+            return lines
+        head, init = lines[first][len(ind):-1].split(f" {nm} = ", 1)
+        step = f"{nm} = {nm} + 1;"
+        inner = ["    " + (x.replace(step, "++it;") if x.strip() == step else name.sub("it.item", x)) for x in inner]
+        if not any(x.strip() == "++it;" for x in inner):
+            return lines
+        self.iterators = True
+        return [*lines[:first], *lines[first + 1:i], f"{ind}{head} {nm} = [&] {{",
+                f"{ind}    Unk_Iterator<{head[:-1]}> it = {{{init}}};", *inner, f"{ind}    return it;",
+                f"{ind}}}().item;", *lines[j + 1:]]
 
     @staticmethod
     def decl(ty, nm):
@@ -2193,7 +2302,8 @@ class Emitter:
             if cal.cls:
                 continue
             if cal.decl is None:
-                d.ext[f"{cal.name}({cal.text()})"] = f"{nr}{rt} {cal.name}({cal.text()});"
+                hid = ' __attribute__((visibility("hidden")))' if t in self.locals_ else ""
+                d.ext[f"{cal.name}({cal.text()})"] = f"{nr}{rt} {cal.name}({cal.text()}){hid};"
             elif cal.decl:
                 d.ext[cal.header + cal.name] = cal.decl.replace("$R", ("" if "[[" in cal.decl else nr) + (cal.decl_ret or rt))
         for g, (t, base) in self.arrays.items():
@@ -2220,6 +2330,8 @@ class Emitter:
                     del d.ext[key]
         if self.cleared:
             d.includes.add("<string.h>")
+        if self.iterators:
+            d.raw["Unk_Iterator"] = ITERATOR
         if self.blocks:
             d.raw["Unk_Block"] = "template <u32 N> struct Unk_Block { u32 words[N / 4]; };"
         if self.placement:
@@ -2351,6 +2463,7 @@ class Emitter:
         for o in sorted(s.sub):
             if o not in x.items and self.subfits(s, o) and o > 0:
                 x.items[o] = (0, f"u8 field_{o:x}")
+        x.nests = dict(s.nests)
         x.size = s.stride or s.extent or 0
         x.big = s.big
         return x
@@ -2369,12 +2482,14 @@ class StructDecl:
         self.family, self.known, self.pairs, self.pure, self.base_pure = False, False, {}, {}, {}
         self.extra = []         # the tables of further bases, after `base`
         self.copied = False
+        self.nests = {}         # offset -> size of an unnamed struct some of the members are in
         self.needs = set()      # the classes that must be complete before it
 
     def merged(self, o):
         """Both declarations in one, None where they contradict each other."""
         x = StructDecl()
         x.needs = self.needs | o.needs
+        x.nests = {**self.nests, **o.nests}
         x.slots, x.big, x.copied = max(self.slots, o.slots), self.big or o.big, self.copied or o.copied
         if self.size and o.size and self.size != o.size:
             return None
@@ -2432,19 +2547,40 @@ class StructDecl:
                 for k in range(n) if k != at + 1]
 
     def members(self, lines, pos, items, end, last):
-        """Members from pos on, with padding, up to end."""
+        """Members from pos on, with padding, up to end, some of them in structs of their own."""
+        for lo, n in sorted(self.nests.items()):
+            hi = lo + n
+            if lo < pos or lo % 8 or any(k < x < k + self.items[k][0] for k in items for x in (lo, hi)) or \
+                    hi > end and not last or self.size and hi > self.size:
+                continue
+            self.run(lines, pos, [k for k in items if k < lo], lo, False)
+            inner = []
+            self.run(inner, lo, [k for k in items if lo <= k < hi], hi, False)
+            lines += ["    struct {", *("    " + x for x in inner), "    };"]
+            pos, items = hi, [k for k in items if k >= hi]
+        return self.run(lines, pos, items, end, last)
+
+    def run(self, lines, pos, items, end, last):
         for i, off in enumerate(items):
             size, text = self.items[off]
             if off > pos:
-                lines.append(f"    u8 _{pos:x}[{off - pos:#x}];")
+                lines.append(self.padding(pos, off - pos))
             if not size:
                 size = (items[i + 1] if i + 1 < len(items) else max(end, off + 8) if last else end) - off
                 text += f"[{size:#x}]"
             lines.append(f"    {text};")
             pos = off + size
         if end > pos:
-            lines.append(f"    u8 _{pos:x}[{end - pos:#x}];")
+            lines.append(self.padding(pos, end - pos))
         return pos
+
+    def padding(self, pos, n):
+        """Unknown members. At a struct's start they aren't bytes: clang computes the addresses of
+        elements that begin with a byte in another order."""
+        for w, ty in ((8, "u64"), (4, "u32")):
+            if not pos and not n % w and not self.size % w:
+                return f"    {ty} _0[{n // w:#x}];"
+        return f"    u8 _{pos:x}[{n:#x}];"
 
     def text(self, nm, bases=None):
         offs = sorted(self.items)
@@ -2452,6 +2588,8 @@ class StructDecl:
         if self.vt and (self.base or len(self.vt) > 1 or self.family):
             return "\n".join(self.derived(nm, offs, bases) + asserts)
         slots = self.vt[0][1] if self.vt else self.slots
+        if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm):
+            return f"struct {nm};"
         me = components(nm)[-1].split("<")[0]
         lines = [f"{'template <> ' if nm.endswith('>') else ''}struct {nm} {{"]
         lines += ["    " + t for k in range(slots) if (t := self.slot(me, k))]

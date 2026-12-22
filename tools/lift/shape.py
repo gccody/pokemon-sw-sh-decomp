@@ -14,6 +14,8 @@ small enough to write twice (clang merges the copies again).
 from __future__ import annotations
 
 from .ir import Block, LiftError, Val
+from .ivs import Ivs
+from .reroll import Reroll
 from .temps import Temporaries
 
 PURE = {"rebase", "const", "add", "sub", "mul", "udiv", "sdiv", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
@@ -33,13 +35,13 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries):
+class Shaper(Temporaries, Reroll, Ivs):
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
         self.o = {"inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
                   "place": False, "unthread": False, "dup": 8, "goto": False,
-                  "pre": True, "empties": True, "mut": (), **(opts or {})}
+                  "pre": True, "empties": True, "reroll": True, "ivs": True, "unrotate": True, "early": True, "vptrs": True, "pins": True, "arms": True, "addresses": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.ready = None           # the state before decide(), for the next `mut`
         self.memory = False         # the result is returned in memory (x8)
@@ -67,6 +69,13 @@ class Shaper(Temporaries):
                     x = found[key] = Val("vinit", [base], 8, (p[0], off), blk=b)
                     x.n, x.pc = v.n, v.pc
                     b.ops[b.ops.index(v)] = x
+                    g = v.a[1]      # the vtable's address, loaded where the constructor begins
+                    while g.op == "add":
+                        g = g.a[0]
+                    if self.o["vptrs"] and g.op in ("got", "addr") and g.blk is b and not any(
+                            g.n < e.n < v.n and (e.op in CALLS or e is base) for e in (*b.ops, base)):
+                        x.n = g.n
+                        b.ops.sort(key=lambda e: e.n)
                 else:
                     b.ops.remove(v)
 
@@ -105,6 +114,7 @@ class Shaper(Temporaries):
                     v.op, v.a = "copy", [base]
                 continue
             v.a = [at(d) if y is x else y for y in v.a]
+        self.f.inside = [(base, k + d, o) if self.resolve(b) is x else (b, k, o) for b, k, o in self.f.inside]
         for b in self.f.blocks:
             if b.term[0] == "ret" and hasattr(b, "ret_x0") and self.resolve(b.ret_x0) is x:
                 b.ret_x0 = at(d)
@@ -735,6 +745,8 @@ class Shaper(Temporaries):
             if b.term[0] != "ret" or b.ops or len(b.pred) < 2 or not self.o["returns"]:
                 continue
             v = b.term[1]
+            if v is not None and v.op != "phi" and self.tops & set(b.pred):
+                continue
             if v is not None and ((v.op != "phi" or v.blk is not b) and b.phis or v.op in ("temp", "made") and not self.o["copies"]):
                 continue
             if v is not None and v.op == "phi" and v.blk is b and v.uses != [v] and len(v.uses) > 1:
@@ -809,7 +821,7 @@ class Shaper(Temporaries):
         while changed:
             changed = False
             for a in list(self.f.blocks):
-                if a.term[0] != "cond" or a not in self.f.blocks:
+                if a.term[0] != "cond" or a not in self.f.blocks or a in self.tops:
                     continue
                 t, f = a.succ
                 for k, (b, other) in enumerate(((f, t), (t, f))):
@@ -833,6 +845,7 @@ class Shaper(Temporaries):
                     else:
                         c = Val("land", [go, on], 4)
                         succ = [x, other]
+                    self.pin(on, {v.n for v in b.ops})
                     for y in c.a:
                         y.uses = [u for u in y.uses if u is not a.term[1]] + [c]
                     a.term = ("cond", c)
@@ -851,6 +864,15 @@ class Shaper(Temporaries):
                     break
                 if changed:
                     break
+
+    def pin(self, v, own):
+        """The loads and results a later operand of `&&` reads that were there before the first."""
+        for x in v.a:
+            if x.op in ("load", "callres") and x.n not in own and x.n not in self.forced:
+                if x.op == "load" or x.a[0].n not in own | self.forced:
+                    self.pinned.add(x.n)
+            elif x.op not in ("phi", "load", "call"):
+                self.pin(x, own)
 
     def relocate(self, b, a):
         for v in self.all:
@@ -1039,7 +1061,7 @@ class Shaper(Temporaries):
         # in reverse program order, so that users are decided first
         vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear")), key=lambda v: -v.n)
         for v in vals:
-            if v.op == "rebase":
+            if v.op == "rebase" or v.n in self.pinned and self.o["pins"]:
                 self.mat.add(v.n)
             elif v.op == "load":
                 if v.n in self.forced and len(v.uses) == 1 or self.is_vptr(v) or self.is_vslot(v):
@@ -1085,11 +1107,17 @@ class Shaper(Temporaries):
                     ok = not any(c.n < e.n for e in c.blk.ops if e.op != "load")
                 if not ok:
                     self.mat.add(v.n)
-            elif v.op in ("add", "sub") and self.o["steps"] and len(v.uses) == 1 and v.uses[0].op == "phi" \
-                    and v.a[1].op == "const" and v.a[0] is v.uses[0] and (
+            elif v.op in ("add", "sub") and self.o["steps"] and self.stepped(v) is not None \
+                    and v.a[1].op == "const" and v.a[0] is self.stepped(v) and (
                         any(v.n < e.n for e in effects[v.blk]) or v.blk.term[0] == "cond" and v.blk is not
-                        self.latch(v.uses[0], v)):
+                        self.latch(self.stepped(v), v)):
                 self.mat.add(v.n)       # a loop's counter stepped before the body's effects
+            elif v.op == "add" and v.w == 8 and v.a[1].op == "const" and self.o["addresses"] and self.before(v):
+                self.mat.add(v.n)
+            elif v.op in PURE and v.op not in CHEAP and self.o["early"] and not (
+                    v.op == "add" and v.a[1].op == "const" and v.w == 8) and v.op not in ("cond", "land", "lor", "lnot", "bit") \
+                    and self.kept(v, position):
+                self.mat.add(v.n)
             elif v.op in PURE and v.op not in CHEAP and len(v.uses) > 1:
                 if v.op == "add" and v.a[1].op == "const" and v.w == 8:
                     continue        # an address: written where it's used
@@ -1107,6 +1135,42 @@ class Shaper(Temporaries):
                 self.moves[i] = self.moves.get(i, 0) + d[0]
             elif k == "flip":
                 self.o["flip"] ^= 1 << i
+
+    def stepped(self, v):
+        """The loop variable whose next value v is, if only the loop's end tests it too."""
+        phis = [u for u in v.uses if u.op == "phi"]
+        ends = [u for u in v.uses if u.op == "cond" and u.n in self.termed]
+        return phis[0] if len(phis) == 1 and len(phis) + len(ends) == len(v.uses) and len(ends) < 2 else None
+
+    def before(self, v) -> bool:
+        """Whether a call's address argument was computed before a store or an argument that comes first."""
+        u = v.uses[0] if len(v.uses) == 1 else None
+        if u is None or u.op not in CALLS or u.blk is not v.blk:
+            return False
+        i = u.a.index(v)
+        return any(e.op in ("store", "clear", "copy16") and v.n < e.n < u.n for e in v.blk.ops) or any(
+            x.op == "add" and x.w == 8 and x.a[1].op == "const" and x.blk is v.blk and x.n > v.n for x in u.a[:i])
+
+    def kept(self, v, position) -> bool:
+        """Whether a call comes between what computes v and its only use: a register kept v over it."""
+        if v.uses and len(v.uses) > 1:
+            return False
+        if v.uses:
+            u = v.uses[0]
+            p = (u.blk, u.n) if u.op == "call" else position(u)
+            if p is None or p[0] is not v.blk:
+                return False
+            end = p[1]
+        elif v.blk.term[0] == "ret" and v.blk.term[1] is v:
+            end = 1 << 60
+        else:
+            return False
+        us = v.uses[0].a if v.uses else ()
+
+        def inside(e):
+            """A later argument of the same call: clang evaluates them in order anyway."""
+            return any(x.op == "callres" and x.a[0] is e and x.n not in self.mat for x in us)
+        return any(e.op in CALLS and v.n < e.n < end and not inside(e) for e in v.blk.ops)
 
     @staticmethod
     def latch(phi, v):
@@ -1182,7 +1246,16 @@ class Shaper(Temporaries):
                 if any(u.op != "phi" for u in v.uses) or not v.uses:
                     raise LiftError("reads " + v.op)
         self.forced = set()
+        self.pinned = set()         # values that need a local (pin)
+        self.tops = set()           # the blocks of the conditions that unrotate() made
+        self.finds = set()          # the pointers of loops that come from an inlined function
         self.order()
+        if self.o["reroll"]:
+            self.reroll()
+        if self.o["ivs"]:
+            self.ivs()
+        if self.o["unrotate"]:
+            self.unrotate()
         if self.o["pre"]:
             self.reloads()
         if self.parents:
@@ -1593,6 +1666,12 @@ class Shaper(Temporaries):
         return out
 
     def tidy_loop(self, body):
+        if body and body[0][0] == "if" and body[0][2] == [("break",)] and not body[0][3] and any(
+                b.term[0] == "cond" and [v.n for v in b.term[1].a] == [v.n for v in body[0][1].a] for b in self.tops):
+            rest = body[1:]
+            while rest and rest[-1][0] == "continue":
+                rest = rest[:-1]
+            return ("while", self.negate(body[0][1]), rest)
         # the last statement decides: `if (c) continue/fall; break`
         while body and body[-1][0] == "continue":
             body = body[:-1]
@@ -1609,12 +1688,22 @@ class Shaper(Temporaries):
         for k in range(len(body) - 1, -1, -1):
             s = body[k]
             if s[0] == "if" and s[2] == [("break",)] and not s[3] and all(x[0] == "set" for x in body[k + 1:]):
-                if not self.has_continue(body[:k]):
+                if not self.has_continue(body[:k]) and not self.reads_old(s[1], body[k + 1:]):
                     return self.make_do(body[:k], self.negate(s[1]), list(body[k + 1:]))
                 break
             if s[0] != "set":
                 break
         return ("loop", body)
+
+    def reads_old(self, c, sets):
+        """Whether c reads a variable that `sets` changes, as it was before."""
+        old = {s[1].n for s in sets if s[2] is not s[1]}
+        new = {s[2].n for s in sets}
+
+        def visit(v, depth):
+            return v.n not in new and (v.n in old or v.n not in self.mat and depth < 12 and any(
+                visit(x, depth + 1) for x in v.a))
+        return visit(c, 0)
 
     def make_do(self, body, c, sets):
         """do { body; sets } while (c), c rewritten in terms of the values set."""
