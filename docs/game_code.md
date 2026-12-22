@@ -3388,38 +3388,28 @@ holding a reference to the target for the call.
   other ways). Those 104 creators are named, still U. 10 wrappers are left:
   their factories call further out of line, and no class was found.
 
-None of the 178 match, so they're `M`, with one `NON_MATCHING` note on the
-template. Two of LLVM's block duplications differ from the original's:
+All 178 match since 2026-12-22 (they were `M` before). What the source needs:
 
-- the original threads the parent's copy past the copy's null test on the
-  path that already tested it. Here the copy constructor (which tests the
-  other reference's pointer) leaves an `i64` load that LVI can't see through.
-  A copy made from the pointer, `Unk_Ref(parent.m_ptr)`, gives the
-  original's code for that half;
-- the original computes the target's `+0x48` interface again for the drop.
-  Here GVN merges it with the add's, because the drop's null test is folded
-  before GVN runs (JumpThreading's first run duplicates the call's block).
-  Copying `field_70` as a reference keeps the two apart, but then the drop's
-  test isn't folded at all. Neither the shape of the reference's
-  constructor and destructor, the target's static type, `?:` against
-  `if`, selects, conditional cleanups, moves, nor one TU with the creators
-  changed it.
+- the creator's parent is a new reference made from the pointer,
+  `Unk_Ref(parent.m_ptr)`. A copy of `parent` leaves an `i64` load that LVI
+  can't see through, so the copy's null test isn't threaded;
+- the owner keeps the default target as a reference too (`field_70` is an
+  `Unk_239a418_Ref2`), and the local is `target ? Ref2(target) : field_70`;
+- the new object goes to `Unk_e809c0_call` through `result.Get()`. This is
+  what decides it: JumpThreading duplicates a block whose cost is at most 6
+  (a load, a GEP or a compare is 1, a call 4, a pointer bitcast 0). The
+  getter's typed load with the bitcast after it, against the raw member's,
+  puts the call's block over the limit in the first run, so the target's
+  `+0x48` interface is computed again for the drop.
 
-check.py: 59,906 matching and 943 not matching (was 59,906 and 765).
+A small random search over the spellings of the references found it (parent's
+copy, target's type, the default, the getters). Where a family is one block
+duplication away, `m_ptr` against `Get()` is worth trying first.
 
-Checked again (2026-11-30) against run 4's unit ub6ee00, which matched a
-maker (`Unk_New::Create<Unk_23d1660>`, `0x7100b6ee00`) by defining T's
-constructors inline and leaving only the base's (`Unk_239a418`'s) out of
-line: clang then splits that call on the allocation's null test, as the
-original does. That idiom can't reach the wrappers. A wrapper calls its
-creator out of line (`bl 0x7100790260` in `0x7100790140`; the 178 are one
-shape, 288 bytes, whatever T is), and the creator is only declared in the
-wrappers' TU, so no constructor of T is in it to inline or split. Both of
-their differences are in the wrapper's own code (the parent's copy, the
-target's interface), so nothing was tried on them, and they stay `M`.
-
-The idiom is about the makers (`Unk_New::Create<T>`, src/gflib3/Unk_New.h:
-370 O, 12 m/M, 9 U), not the 178. Of the 12, `0x7100ed9250` and
+The makers (`Unk_New::Create<T>`, src/gflib3/Unk_New.h: 370 O, 12 m/M, 9 U)
+have another idiom: run 4's unit ub6ee00 matched one (`0x7100b6ee00`) by
+defining T's constructors inline and leaving only the base's (`Unk_239a418`'s)
+out of line, so clang splits that call on the allocation's null test. Of the 12, `0x7100ed9250` and
 `0x7100ed9330` (src/unsorted/Unk_ed9250.cpp) and ub573d0's six
 (src/battle/battle_engine/Unk_b573d0.cpp) differ on the same call-site
 split, but there the call kept out of line is T's own constructor (its

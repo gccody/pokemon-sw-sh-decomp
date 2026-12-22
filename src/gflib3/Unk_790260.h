@@ -32,7 +32,7 @@ public:
     u8 _10[0x48];
     Unk_Ref field_58;
     u8 _60[0x10];
-    Unk_23f4660* field_70;
+    Unk_239a418_Ref2<Unk_23f4660> field_70;
     std::vector<Unk_239a418_Ref2<Unk_790490>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_790490>>>
         field_78;
     u64 field_a8;
