@@ -4323,7 +4323,8 @@ control flow:
   other way round.
 - **Switches with cases far apart** (`trees.py`). `x > 40` with tests for one
   constant and jump tables on both sides, all with one way out for the other
-  values, is one `switch`.
+  values, is one `switch`. So is a chain of three tests or more whose arms all
+  pass an object by value: the frame tells the order of its cases.
 - **The order of cases** that pass an object by value is the order of those
   objects in the frame, from the top down: clang may move the first case tested.
 - **Members of a copy.** `ldp x8, x9 ; stp x8, x9 ; and x8, x8, #0xffffffff` is
@@ -4375,6 +4376,9 @@ Constructors, small functions and what comes with a class (`ctors.py`,
   to `and w8, w1, #0xff` for the comparison. A `?:` picks the masked value.
 - **Tables of functions.** A call through one passes what most of its functions
   read (`Env.table`); the registers left over from other calls aren't arguments.
+- **One class for what a function returns**, whichever local it goes to, and one
+  type for a global, however often it's read. Two of either didn't compile, nor
+  did a literal in a `void*` member (now `const char*`).
 - **Signatures from zeros.** `mov w1, wzr` is a 32-bit 0 and `mov x1, xzr` a
   64-bit one, so a call tells how wide the parameter is. `refine` uses that, and
   now writes the file that `Env` reads: run it after a lifter change.

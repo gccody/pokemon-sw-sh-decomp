@@ -140,6 +140,7 @@ class Emitter(Ctors):
         self.names = {}
         self.decls = {}      # callee/global declarations, by text key
         self.cret: dict[object, T] = {}
+        self.in_memory = {}  # callee -> what it returns there
         self.alias = {}
         self.dirty = set()
 
@@ -170,6 +171,7 @@ class Emitter(Ctors):
         a.isbool |= b.isbool
         a.notbool |= b.notbool
         a.fp |= b.fp
+        a.text |= b.text
         a.named = a.named or b.named
         a.member = a.member or b.member
         if b.st is not None:
@@ -254,10 +256,13 @@ class Emitter(Ctors):
                                          f"Unk_{c.imm - self.env.base:x}")
         self.read_from = {v.a[0].imm for v in vals if v.op == "load" and len(v.a) == 1 and v.a[0].op == "addr"
                           and (v.imm[1] > 1 or v.fp)}
+        data = {}
         for v in vals:
             if v.op == "addr" and self.literal(v):
-                self.node(v).text = True
+                self.node(v).ptr = self.node(v).text = True
                 continue
+            if v.op in ("addr", "got") and data.setdefault(v.imm, v) is not v:
+                self.union(self.node(data[v.imm]), self.node(v))
             if v.op == "vinit":
                 g, off = v.imm
                 s = self.struct(v.a[0])
@@ -882,6 +887,12 @@ class Emitter(Ctors):
                 if x.named not in (None, cal.ret):
                     raise LiftError("two classes for a result")
                 x.named = cal.ret
+            elif c.sret is not None:        # one class, whichever object a call's result goes to
+                x = self.struct(c.sret)
+                x.big |= c.sret.op == "sret"
+                y = self.sfind(self.in_memory.setdefault(c.imm, x))
+                if x.named is None or y.named in (None, x.named):
+                    self.sunion(y, x)
             self.param_types(ps, c.a)
 
     def param_types(self, ps, args):
@@ -1486,15 +1497,15 @@ class Emitter(Ctors):
             g = self.global_(v)
             t = self.vtype(v)
             if "::" in g:
-                t = t if t.endswith("*") and t != "void*" else "u8*"
+                t = t if t.endswith("*") and t not in ("void*", "const char*") else "u8*"
                 return f"const_cast<{t}>(&{g})", 16, t
-            return f"&{g}", 15, t if t.endswith("*") and t != "void*" else "u8*"
+            return f"&{g}", 15, t if t.endswith("*") and t not in ("void*", "const char*") else "u8*"
         if op == "addr":
             g = self.data(v.imm)
             if g[0] == "str":
                 return f'"{g[1]}"', 16, "const char*"
             t = self.vtype(v)
-            return f"&{self.global_(v)}", 15, t if t.endswith("*") and t != "void*" else "u8*"
+            return f"&{self.global_(v)}", 15, t if t.endswith("*") and t not in ("void*", "const char*") else "u8*"
         if op == "fconst":
             return self.fconst(v.imm, w), 16, FT[w]
         if op in ("fadd", "fsub", "fmul", "fdiv"):
@@ -2632,6 +2643,8 @@ class Emitter(Ctors):
         e = self.bits_of(val, t) or self.ex(val, t)
         if t.endswith("*") and e[2] != t and e[0] != "nullptr" and t != "void*":
             e = self.cast(e, t)
+        elif t == "void*" and e[2].startswith("const "):
+            e = self.cast(e, t)
         elif t in SIZE and e[2] in SIZE and SIZE[e[2]] == 8 > SIZE[t]:
             e = self.cast(e, t)
         return f"{lhs[0]} = {e[0]}"
@@ -3589,6 +3602,8 @@ class Emitter(Ctors):
                 if not scope.isidentifier():
                     raise LiftError("getter in a template")
                 y = d.structs.setdefault(scope, StructDecl())
+                if key == f"{self.sig.cls}::{self.sig.name}":
+                    raise LiftError("a type getter itself")     # inline: it comes with a function that calls it
                 y.methods["Unk_GetType()"] = "static " + text
                 if key == f"{self.sig.cls}::{self.sig.name}":
                     y.methods["Unk_GetType()"] = f"static Unk_239a418_Type* {name}();"

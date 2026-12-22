@@ -87,17 +87,19 @@ class Trees:
     def trees(self):
         for h in list(self.f.blocks):
             t = self.compared_to(h) if h in self.f.blocks else None
-            if t is not None and t[1] not in ("eq", "ne"):
-                self.tree_of(h, t[0])
+            if t is not None:
+                self.tree_of(h, t[0], t[1] in ("eq", "ne"))
         for b in self.f.blocks:         # `switch (x & 0xffffffff)`: clang tests 32 bits, but the `and` stays
             x = self.resolve(b.term[1]) if b.term[0] == "switch" else None
             y = self.resolve(x.a[0]) if x is not None and x.op == "trunc" and x.w == 4 else None
             if y is not None and y.op == "and" and y.w == 8 and self.resolve(y.a[1]).op == "const" and self.resolve(y.a[1]).imm == 0xFFFFFFFF:
                 b.term = ("switch", y)
 
-    def tree_of(self, h, x):
+    def tree_of(self, h, x, chain=False):
+        """Joins the tests of x from h on. A chain of tests for one constant each is a switch only if
+        the frame tells the order of its cases: all pass an object by value."""
         size = 1 << 8 * x.w
-        inner, leaves, tests, work = {h}, {}, 0, [(h, [(0, size - 1)])]
+        inner, leaves, tests, work = {h}, {}, int(chain), [(h, [(0, size - 1)])]
         while work:
             b, ranges = work.pop()
             for s, rs in self.ways(b, x, ranges, size):
@@ -115,8 +117,10 @@ class Trees:
         if tests < 3 or any(s in inner for s in leaves):
             return
         wide = [s for s, (_, rs) in leaves.items() if sum(hi - lo + 1 for lo, hi in rs) > MOST]
-        if len(wide) != 1 or len(leaves[wide[0]][0]) < 2 or not all(
+        if len(wide) != 1 or not chain and len(leaves[wide[0]][0]) < 2 or not all(
                 self.same_phi(s, ps[0], p) for s, (ps, _) in leaves.items() for p in ps[1:]):
+            return
+        if chain and any(self.top(s, None) is None for s in leaves if s is not wide[0]):
             return
         succ = sorted(leaves, key=lambda s: s.idx)
         for s, (ps, _) in leaves.items():
