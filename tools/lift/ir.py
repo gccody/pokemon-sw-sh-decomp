@@ -541,17 +541,19 @@ class Builder:
                     raise LiftError(mn)
                 order = self.ORDERS[(kind, "stlxr" if st[1].startswith("stlxr") else "stxr")]
                 strong = br[1] == "cbnz" and _imm(br[2][1]) == pc
-                mid = early + mid       # what jumps to the load comes to the first of them
-                out += [(pc if k == 0 else x[0], *x[1:]) for k, x in enumerate(mid)]
                 ext = cmp[2][2:] if len(cmp[2]) > 2 else []
-                out.append((st[0] if mid else pc, "cas", [order, size, ops[0], ops[1], cmp[2][1], st[2][1], not strong, ext]))
-                if strong:
-                    out.append((br[0], "b.ne", fail[2]))
-                elif br[1] == "cbz":
-                    out.append((fail[0], "b.ne", fail[2]))
-                    out.append((fail[0] + 4, "b", [br[2][1]]))
-                else:
-                    out.append((br[0], "b.ne", fail[2]))
+                want = cmp[2][1]
+                seq = [x[1:] for x in early + mid]
+                if any(x[1][0][1:] == want[1:] for x in seq):       # what's expected is overwritten by the new value
+                    seq.insert(0, ("expect", [want]))
+                    want = None
+                seq.append(("cas", [order, size, ops[0], ops[1], want, st[2][1], not strong, ext]))
+                seq.append(("b.ne", fail[2]))
+                if not strong and br[1] == "cbz":
+                    seq.append(("b", [br[2][1]]))
+                k = 1 + (seq[-1][0] == "b")     # what jumps to the load comes to the first, what follows is next to the last
+                out += [(pc + 4 * n, *x) for n, x in enumerate(seq[:-k])]
+                out += [(br[0] - 4 * (k - 1 - n), *x) for n, x in enumerate(seq[-k:])]
                 i = j + 2
                 continue
             op = None
@@ -971,6 +973,12 @@ class Builder:
              "ldursw": (4, 1)}
     STORES = {"str": None, "stur": None, "strb": 1, "sturb": 1, "strh": 2, "sturh": 2}
 
+    def low12(self, base, off, idx):
+        """`[x8, :lo12:symbol]` after `adrp x8, symbol`: the symbol there, not a member of what the page starts with."""
+        if base.op == "addr" and base.snap == "page" and idx is None and off:
+            return self.new("addr", imm=base.imm + off), 0
+        return base, off
+
     def load(self, reg, base, off, idx, size, sign):
         fp = reg[0] in "sdq"
         if reg[0] in "bh":
@@ -994,6 +1002,7 @@ class Builder:
             g = self.env.got(a) if not fp and size == 8 else None
             if g is not None:
                 return self.put(reg, self.new("got", (), 8, g))
+            base, off = self.low12(base, off, idx)
         v = self.new("load", [base] + ([idx] if idx is not None else []), w, (off, size, bool(sign)), fp)
         self.effect(v)
         self.put(reg, v)
@@ -1018,6 +1027,7 @@ class Builder:
                     raise LiftError("indexed stack slot")
                 return self.slot_write(base.imm + off, v, size)
             base, off = self.local(base.imm + off)
+        base, off = self.low12(base, off, idx)
         s = self.new("store", [base, v] + ([idx] if idx is not None else []), size, (off, size, False), v.fp)
         self.effect(s)
 
@@ -1181,10 +1191,13 @@ class Builder:
             elif m == "ands":
                 self.flags("and", v, y)
             return False
+        if mn == "expect":
+            self.expected = get(ops[0])
+            return False
         if mn == "cas":
             order, size, old, mem, want, new, weak, ext = ops
             w = self.width(old)
-            x = const(_imm(want), w) if want.startswith("#") else get(want)
+            x = self.expected if want is None else const(_imm(want), w) if want.startswith("#") else get(want)
             v = self.atomic("cas", order, size, old, mem, [x, get(new)])
             v.imm = (*v.imm, weak)
             ok = self.new("casok", [v], 4)
@@ -1222,7 +1235,9 @@ class Builder:
             sh = _imm(ops[2].split()[1]) if len(ops) > 2 else 0
             put(ops[0], const(v.imm & ~(0xFFFF << sh) | _imm(ops[1]) << sh, W))
         elif mn in ("adrp", "adr"):
-            put(ops[0], self.new("addr", imm=_imm(ops[1])))
+            v = self.new("addr", imm=_imm(ops[1]))
+            v.snap = "page" if mn == "adrp" else None
+            put(ops[0], v)
         elif mn in ("add", "sub", "adds", "subs"):
             if ops[0] == "sp":
                 self.sp = self.sp_after(b, pc)

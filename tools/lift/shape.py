@@ -374,8 +374,28 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
     def guard_call(self, b, name, guard):
         return len(b.ops) == 1 and self.is_guard(b.ops[0], name, guard)
 
+    def same_address(self):
+        """A symbol's address that is loaded again on some paths into a block, as that address."""
+        for b in self.f.blocks:
+            for p in list(b.phis):
+                seen, work, at = {p.n}, list(p.a), {}
+                while work:
+                    x = self.resolve(work.pop())
+                    if x.n in seen:
+                        continue
+                    seen.add(x.n)
+                    if x.op == "phi":
+                        work += x.a
+                    else:
+                        at[x.op, x.imm if x.op in ("got", "addr") else x.n] = x
+                if len(at) == 1 and next(iter(at))[0] in ("got", "addr"):
+                    x = next(iter(at.values()))
+                    p.op, p.a, p.imm = "copy", [x], None
+                    b.phis.remove(p)
+
     def addresses(self):
         """Uses of the statics' addresses as uses of the last getter before each."""
+        self.same_address()
         self.order()
         got = {}
         for b in self.f.blocks:
@@ -1139,6 +1159,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
         mode = self.o["ret"]
         if self.f.addr - self.env.base in getattr(self.env, "destroys", ()) and not self.o.get("plain"):
             mode = "void"       # a destructor
+        elif mode == "auto" and (sig := self.env.own(self.f.addr, self.o.get("plain"))).targs:
+            mode = {"void": "void", "f32": "d0", "f64": "d0"}.get(sig.ret, "x0")    # a template's name says it
         self.ret = None
 
         def leaves(v, seen):

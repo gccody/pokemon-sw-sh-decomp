@@ -114,6 +114,7 @@ class Target:
 
 
 INCLUDE = re.compile(r'^#include .*\n', re.M)
+GLOBAL = re.compile(r"^(?:inline )?void\*? operator (?:new|delete).*\n", re.M)     # can't be declared in a namespace
 NN = "namespace nn { using namespace ::nn; }\n"
 
 
@@ -129,14 +130,12 @@ def batch(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes 
             for x in INCLUDE.findall(texts[i]):
                 if x not in incs:
                     incs.append(x)
-        news = [m.group(0) for i in todo for m in re.finditer(r"^inline void\* operator new.*\n", texts[i], re.M)]
-        head = "".join(incs) + (news[0] if news else "")
+        news = list(dict.fromkeys(m.group(0) for i in todo for m in GLOBAL.finditer(texts[i])))
+        head = "".join(incs) + "".join(news)
         line = head.count("\n") + 1
         nn = NN if '"' in head else ""      # a header of src/, which has nn::os
         for i in todo:
-            body = INCLUDE.sub("", texts[i])
-            if news:
-                body = body.replace(news[0], "")
+            body = GLOBAL.sub("", INCLUDE.sub("", texts[i]))
             body = f"namespace q{i:02d} {{\n{nn}{body}\n}}\n"
             where.append((line, i))
             line += body.count("\n")
