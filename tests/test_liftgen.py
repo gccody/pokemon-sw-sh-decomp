@@ -84,6 +84,9 @@ class Env:
     def data(self, a):
         return "sym", f"Unk_{a - BASE:x}"
 
+    def is_function(self, a):
+        return a in self.callees
+
     def point(self, a):
         return (VTABLE, 0) if a == BASE + VTABLE + 16 else None
 
@@ -1755,3 +1758,117 @@ def test_store_near_address_zero_joins_the_other_path():
              0xB9000121, 0x52800020, 0xA9417BFD, 0xA8C24FF4, RET]
     _, func = lift(words, ["void*", "u32"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
     assert func.count("field_48 = a1;") == 1 and func.index("field_48") < func.index("if (self != nullptr)")
+
+
+def test_reference_made_as_one_of_another_class():
+    # f(a0, Ref<Unk_30>(Ref<Unk_40>(a1))), compiled: a1's count goes up before the argument is written
+    words = [0xD100C3FF, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xAA0103F4, 0xAA0003F3, 0xB40000A1, 0xAA1403E0, 0xF8448C08, 0xF9400908,
+             0xD63F0100, 0x910023E1, 0xAA1303E0, 0xF90007F4, bl(14, CALLEE), 0xF94007E0, 0xB40000A0, 0xF8448C08, 0xF9400D08,
+             0xD63F0100, 0xF90007FF, 0xA9427BFD, 0xA9414FF4, 0x9100C3FF, RET]
+    ref = "Unk_239a418_Ref<Unk_30>"
+    _, func = lift(words, ["void*", "Unk_40*"], callees={CALLEE: Sig("Unk_2000", ["void*", ref], types=["Unk_30"])})
+    assert re.search(r"Unk_2000\(a0, Unk_239a418_Ref<Unk_30>\(Unk_239a418_Ref<\w+>\(.*a1.*\)\)\);", func)
+    assert "if (" not in func
+
+
+# `return Unk_8e1ef0_Add(a0, Unk_239a418_Ref<Unk_23f4e40>(a1));` (tools/lift/spawns.py's text), compiled
+ADDED = [0xD10183FF, 0xA9025FF8, 0xA90357F6, 0xA9044FF4, 0xA9057BFD, 0x910143FD, 0xAA0103F5, 0xAA0003F4, 0xAA0803F3, 0xB40000A1,
+         0xAA1503E0, 0xF8448C08, 0xF9400908, 0xD63F0100, 0xF9403AB7, 0xB40000B7, 0xAA1703E0, 0xF8448C08, 0xF9400908, 0xD63F0100,
+         0xF9403EB8, 0xB4000158, 0xAA1803F6, 0xF8448EC8, 0xF9400908, 0xAA1603E0, 0xD63F0100, 0xF94002C8, 0xF9400D08, 0xAA1603E0,
+         0xD63F0100, 0xB40000B7, 0xAA1703E0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0x910043E1, 0xAA1403E0, 0xA90163F7, 0x94000000,
+         0xF9402EB6, 0xB40000B6, 0xAA1603E0, 0xF8448C08, 0xF9400908, 0xD63F0100, 0x910023E1, 0xAA1403E0, 0xF90007F5, 0x94000000,
+         0xF94007E0, 0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90007FF, 0xF9000276, 0xA9457BFD, 0xA9444FF4, 0xA94357F6,
+         0xA9425FF8, 0x910183FF, RET]
+
+
+def test_step_added_to_its_manager(helpers):
+    words, push = list(ADDED), CALLEE + 0x10
+    words[39], words[49] = bl(39, CALLEE), bl(49, push)
+    text, func = lift(words, ["Unk_8e1ef0_Manager*", "Unk_23f4e40*"], callees={
+        CALLEE: Sig("Unk_c38350", ["Unk_8e1ef0_Manager*", "Unk_c38350_Pair"]),
+        push: Sig("Unk_e9db40", ["Unk_8e1ef0_Manager*", "Unk_239a418_Ref<Unk_23f4e40>"])})
+    assert "return Unk_8e1ef0_Add(a0, Unk_239a418_Ref<Unk_23f4e40>(a1));" in func and "if (" not in func
+    assert "struct Unk_c38350_Pair {" in text and text.index("Unk_StepOf(void* step)") < text.index(" Unk_8e1ef0_Add(")
+    # with something else in between it isn't that
+    words[56] = str_x(31, 19, 0)
+    with pytest.raises(LiftError, match="by-value argument"):
+        lift(words, ["Unk_8e1ef0_Manager*", "Unk_23f4e40*"], callees={
+            CALLEE: Sig("Unk_c38350", ["Unk_8e1ef0_Manager*", "Unk_c38350_Pair"]),
+            push: Sig("Unk_e9db40", ["Unk_8e1ef0_Manager*", "Unk_239a418_Ref<Unk_23f4e40>"])})
+
+
+def test_member_function_of_an_empty_object():
+    # sub sp; stp x29, x30; add x29; add x1, x0, 0; add x0, sp, #8; bl; str w?, ...: *a0 = Unk_New().Unk_2000(a0)
+    words = [0xD100C3FF, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xAA0003F3, 0xAA0003E1, 0x910023E0, bl(7, CALLEE), 0xF9000260,
+             0xA9427BFD, 0xA9414FF4, 0x9100C3FF, RET]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"], "Unk_New")})
+    assert " r0 = Unk_New().Unk_2000(self);" in func
+
+
+def test_functions_that_make_objects_are_members():
+    # mov x19, x1; ldr w0, [x8]; bl GetTlsValue; ldr x8, [x0, #0x80]
+    from types import SimpleNamespace
+
+    from lift.env import Env as Real
+    tls = {0x2000: "_ZN2nn2os11GetTlsValueENS0_7TlsSlotE"}
+    for first, want in ((0xAA0103F3, True), (0xAA0003F3, False)):       # x1 kept, or x0
+        words = [first, ldr_w(0, 8, 0), 0x94000000 | (0x2000 - 8) // 4, ldr_x(8, 0, 0x80)]
+        env = SimpleNamespace(_creates={}, sizes={0: 16}, img=struct.pack("<4I", *words), inferred={0: ["void*", "void*"]},
+                              dyn=SimpleNamespace(plt=tls))
+        assert Real.creates(env, 0) is want
+
+
+def test_pointer_to_a_member_function():
+    slot = BASE + 0x9000
+    page = (slot >> 12) - (ADDR >> 12)
+    words = [0x90000000 | (page & 3) << 29 | page >> 2 << 5 | 8, ldr_x(8, 8, 0), 0xA9000000 | 6 << 15 | 31 << 10 | 8, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", [], "Unk_40", types=["Unk_40"])}, "got": {slot: CALLEE}}
+    text, func = lift(words, ["void*"], **env)
+    assert "self->field_30 = &Unk_40::Unk_2000;" in func
+    assert "void Unk_2000();" in text
+
+
+def test_call_that_paths_with_their_own_arguments_share(monkeypatch):
+    # if (a0->x) f(a0, Unk_40(1)); else f(a0, Unk_40(2)); if (a0->y) a0->z = 0: one call of f, with the address of either
+    from lift import env as E
+    from lift.layouts import Layout
+    monkeypatch.setitem(E.CLASSES, "Unk_40", Layout(0x18, memory=True))
+    make = CALLEE + 0x10
+    words = [0xD10103FF, 0xF90013F3, 0xA9037BFD, 0x9100C3FD, 0xAA0003F3, ldr_x(8, 0, 0), cbz_x(8, 6),
+             0x910003E0, 0x52800021, bl(9, make), 0x910003E1, b(5),
+             0x910063E0, 0x52800041, bl(14, make), 0x910063E1,
+             0xAA1303E0, bl(17, CALLEE), ldr_x(8, 19, 8), cbz_x(8, 2), str_x(31, 19, 0x10), 0xA9437BFD, 0xF94013F3, 0x910103FF, RET]
+    _, func = lift(words, ["void*"], callees={
+        make: Sig("Unk_40", ["u32"], "Unk_40", kind="ctor", types=["Unk_40"]),
+        CALLEE: Sig("Unk_2000", ["void*", "Unk_40"], types=["Unk_40"])})
+    assert "Unk_2000(self, Unk_40(1));" in func and "Unk_2000(self, Unk_40(2));" in func
+    assert func.count("field_10 = 0;") == 1
+
+
+def test_symbols_of_namespaces_and_templates():
+    from lift.env import Env as Real
+    assert Real.member(None, "_ZN6google8protobuf8internal13empty_string_E") == "google::protobuf::internal::empty_string_"
+    with pytest.raises(LiftError):
+        Real.member(None, "_ZN12_GLOBAL__N_13abcE")
+
+
+def test_constructor_copied_for_a_null_allocation(helpers):
+    # p = f(); if (p == nullptr) g(); p->field_10 = 0; p->field_8 = 1: with a copy for a null p
+    g = CALLEE + 0x10
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), cbz_x(0, 6), str_x(31, 0, 0x10), 0x52800028, str_x(8, 0, 8), 0xA8C17BFD, RET,
+             bl(9, g), 0x52800208, str_x(31, 8, 0), 0x52800028, 0x52800109, str_x(8, 9, 0), 0xA8C17BFD, RET]
+    sigs = {CALLEE: Sig("Unk_2000", []), g: Sig("Unk_2010", [])}
+    _, func = lift(words, [], callees=sigs)
+    assert re.search(r"if \(r0 == (nullptr|0)\) \{\n        Unk_2010\(\);\n    \}", func)
+    assert func.count("field_10 = 0;") == 1 and func.count("field_8 = 1;") == 1
+    with pytest.raises(LiftError, match="absolute address"):
+        lift(words, [], {"rejoin": False}, callees=sigs)
+
+
+def test_null_path_through_a_reference_read_and_dropped():
+    # p = x0->field_90; if (p) p->retain(); v = p->field_60; if (p) p->release(); return f(v);
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xF9404813, 0xB40001F3, 0xF8448E68, 0xF9400908, 0xAA1303E0, 0xD63F0100,
+             0xF9400268, 0xF9400D08, 0xB9401A74, 0xAA1303E0, 0xD63F0100, 0x2A1403E0, bl(15, CALLEE), 0xA9417BFD, 0xA8C24FF4, RET,
+             0x52800C08, 0xB9400100, b(-6)]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["u32"])})
+    assert func.count("->field_60") == 1 and func.count("!= nullptr") == 2 and func.count("Unk_2000(") == 1

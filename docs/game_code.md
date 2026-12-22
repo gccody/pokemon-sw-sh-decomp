@@ -4331,6 +4331,26 @@ control flow:
   a struct copied to the stack and a `u32` read from the copy (`bulk.py`).
 - **The end that two paths share**, written once in each of them, declares its
   objects twice, under two names in two scopes.
+
+- **References moved into an argument.** A reference counted before its slot is
+  written was made as one of another class: `f(Ref<T>(Ref<U>(p)))`.
+- **Tails with objects of their own.** Paths that each build an object for one
+  shared call (`cbz ... ; add x1, sp, #0x20 ; b 1f ; add x1, sp, #0x10 ; 1: bl f`)
+  had a call each, which clang merged: the tail is copied back
+  (`Temporaries.shared_call`).
+- **Pointers to members** (`tools/lift/members.py`). `stp fn, xzr, [x0, #N]` is
+  `p->next = &Job::Complete;`, and a comparison with a member function's address
+  followed by one of the adjustment is `==`. Pia's jobs keep their state so.
+- **Steps added to a manager** (`tools/lift/spawns.py`). Eight null checks
+  around reference counts are `Unk_8e1ef0_Add` or `Unk_1253b10_Add` inlined
+  (`src/unsorted/Unk_8e1ef0.h`). An unnamed function that never reads x0 and
+  makes its allocator the thread's current one is a member of the empty
+  `Unk_New`, called on a temporary in a statement of its own.
+- **Copies for a null pointer** (`tools/lift/nullpaths.py`). After `if (p ==
+  nullptr) handler();` clang copies the constructor that follows for the null p,
+  with stores to addresses near zero, and reads through a dropped reference get
+  the same: one path again.
+
 `liftgen.py refine` extends the inferred signatures of unnamed functions from
 what the lifter finds they read, in the file the next run loads. `--only`
 restricts it to a list.
