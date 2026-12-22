@@ -1679,3 +1679,21 @@ def test_left_over_x0_is_no_result():
 def test_signature_refined_by_register():
     assert liftgen._widen(["f32", "u32", "u64"], ({1: "void*"}, "types", 0)) == ["f32", "u32", "void*"]
     assert liftgen._widen(["u64", "f32"], ("x2", "ptr", 8)) == ["u64", "u64", "void*", "f32"]
+
+
+def test_exchange_tried_until_it_succeeds():
+    # u32 c = load; while (!cas(x0, &c, c + 1)) {}: clang writes the first pass in front of the loop
+    def to(op, at, end, reg=0):
+        return op | (end - at & 0x7FFFF if op >> 24 != 0x36 and op >> 24 != 0x37 else end - at) << 5 | reg
+
+    def once(old, want, at, fail, store):
+        """ldaxr; cmp; b.ne; add; stlxr; cbnz"""
+        return [0x885FFC00 | old, 0x6B00001F | want << 16 | old << 5, to(0x54000001, at + 2, fail), 0x11000400 | want << 5 | want,
+                0x880BFC00 | want, to(0x35000000, at + 5, store, 11)]
+    clrex = 0xD5033F5F
+    words = [0x88DFFC0A, *once(9, 10, 1, 10, 11), 0x5280002A, to(0x36000000, 8, 13, 10), 0x14000012, clrex, 0x2A1F03EA,
+             to(0x37000000, 12, 27, 10), *once(10, 9, 13, 23, 24), 0x5280002B, 0x2A0A03E9, to(0x34000000, 21, 13, 11), 0x14000005,
+             clrex, 0x2A1F03EB, 0x2A0A03E9, to(0x34000000, 26, 13, 11), RET]
+    _, func = lift(words, ["void*"], {"ret": "void"})
+    assert re.search(r"while \(!__atomic_compare_exchange_n\(&?\S+, &c0, c0 \+ 1, true, .*\{\n\s*\}", func)
+    assert func.count("compare_exchange") == 1
