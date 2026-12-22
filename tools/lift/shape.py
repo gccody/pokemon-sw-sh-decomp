@@ -42,10 +42,11 @@ from .labels import Labels
 from .locks import Locks
 from .lookups import lookups
 from .members import Members
+from .boxslots import BoxSlots
 from .movednames import MovedNames
 from .news import News
 from .nullpaths import NullPaths
-from .order import arrange, carried
+from .order import arrange, byte_by_byte, carried
 from .blank import blanks
 from .pairs import halves_of
 from .peeled import Peeled
@@ -89,7 +90,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames):
+class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -104,7 +105,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "evens": True, "names": True, "wide": True, "inits": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "evens": True, "names": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.null_pointers = set()  # the stores of zero that are a pointer's (zeroes.py)
@@ -2656,6 +2657,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.member_calls()
         self.vcalls()
         self.moved_names()
+        self.box_slots()
         self.vinits()
         self.member_pointers()
         self.members()
@@ -2870,6 +2872,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
             tree = self.early(tree)
         if self.o["orient"]:
             tree = self.orient(tree)
+        if self.o["refused"]:
+            tree = self.refused_apart(tree)
         if self.o["neat"]:
             if self.ret is None and not self.memory:
                 tree = self.strip(tree)
@@ -2960,6 +2964,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         vals.sort(key=lambda v: v.n)
         if self.o["members"]:
             self.in_order(vals, self.o["members"] == "kept")
+        if self.o["bytewise"]:
+            byte_by_byte(vals)
         self.placed += [(self.rank[v.n], v.pc) for v in vals if len(vals) > 1]
         for v in [v for v in vals if self.rank[v.n] in self.moves]:
             i = vals.index(v)

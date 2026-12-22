@@ -47,3 +47,34 @@ class Exits:
         if tail is not None and not self.leaves(out):
             out.append(tail)
         return out
+
+    def refused_apart(self, stmts):
+        """`if (a || b) { return X(); }` as `if (a) { return X(); } if (b) { return X(); }`, where X() is an object and what
+        makes it comes right after the tests. clang makes one block of the copies, in the place of the last;
+        a block that had been one all along has two ways in, and goes after what follows the `if`."""
+        out = []
+        for s in stmts:
+            if s[0] == "if" and not s[3] and s[1].op == "lor" and len(s[2]) == 1 and self.refusal(s[2][0]):
+                work = [s[1]]
+                while work:
+                    c = work.pop(0)
+                    if c.op == "lor":
+                        work = [*c.a, *work]
+                    else:
+                        out.append(("if", c, s[2], []))
+                continue
+            if s[0] == "if":
+                s = ("if", s[1], self.refused_apart(s[2]), self.refused_apart(s[3]))
+            elif s[0] == "loop":
+                s = ("loop", self.refused_apart(s[1]))
+            elif s[0] == "switch":
+                s = (*s[:2], [(k, self.refused_apart(x)) for k, x in s[2]])
+            out.append(s)
+        return out
+
+    def refusal(self, s) -> bool:
+        """Whether s returns an object made of a constant in a block laid out before the other way of its test."""
+        if s[0] != "ret" or s[1] is None or s[1].op != "temp" or not self.brief(s) or s[1].blk not in self.f.blocks:
+            return False
+        e = s[1].blk
+        return any(p.term[0] == "cond" and all(x is e or x.addr > e.addr for x in p.succ) for p in e.pred)
