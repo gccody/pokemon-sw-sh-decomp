@@ -150,7 +150,7 @@ def test_a_pair_with_everything_inlined():
     # a D2 that inlines Unk_236d228's stays out of line, with vf3 (inline, its D0 would inline it)
     assert not H.inline_d2(u)
     assert "    virtual ~Unk_1ff0();" in text and "    virtual void vf3();" in text and "NON_MATCHING" not in text
-    assert "// NON_MATCHING: the D2" in cpp
+    assert "// The D2 inlines vf3" in cpp
     assert "Unk_1ff0::~Unk_1ff0() {\n    vf3();\n}" in cpp and "void Unk_1ff0::vf3() {\n    if (!m_loaded)" in cpp
     assert f"void Unk_{f['vf2']:x}_Handles() {{" in text and f"    Unk_{f['vf2']:x}_Handles();" in cpp
 
@@ -168,10 +168,9 @@ def test_select():
     assert H.select(p, rows, set(), set())[0] == []                       # nothing kept yet
     assert len(H.select(p, rows, set(), set(), everything=True)[0]) == 1
     rows = rows_for(funcs, "O", named=True)
-    rows[f["d2"]].status = "M"                                            # the NON_MATCHING D2
     assert len(H.select(p, rows, set(), set())[0]) == 1                   # a re-run keeps it
     rows[f["vf4"]].status = "M"
-    assert H.select(p, rows, set(), set())[0] == []                       # but not another M
+    assert H.select(p, rows, set(), set())[0] == []                       # but not with an M
     units, skipped = H.select(p, rows, {f["vf3"]}, set(), everything=True)
     assert units == [] and skipped[0][1] == f"0x{f['vf3'] + BASE:x} is hand-written"
     units, skipped = H.select(p, rows, set(), {"Unk_2030"}, everything=True)

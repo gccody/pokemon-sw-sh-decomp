@@ -4,9 +4,8 @@
 #include "battle/battle_engine/Unk_b55e90.h"
 
 // 0x7100b55c80, 0x7100b55e60 (D0)
-// NON_MATCHING: the D2, which inlines vf3, the inner object's D2 and then
-// Unk_236d228's, whose search for `this` doesn't match (see there), as
-// Unk_23cfe60's. The D0 calls it.
+// The D2 inlines vf3, the inner object's D2 and then Unk_236d228's; the D0
+// calls it.
 Unk_23d06e8::~Unk_23d06e8() {
     vf3();
 }

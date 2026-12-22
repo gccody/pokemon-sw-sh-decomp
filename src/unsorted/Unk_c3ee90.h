@@ -170,7 +170,6 @@ public:
     // 0x7100c3f360 (Unk_c3ee90.cpp)
     Unk_23db148() = default;
     // 0x7100c3f540, 0x7100c3f5e0 (D0)
-    // NON_MATCHING: the D0, which inlines Unk_236d228's D2 (see there: the
     // search for `this`), as the registry family's D0s.
     ~Unk_23db148() override {}
     void* vf2(u64 size) override;

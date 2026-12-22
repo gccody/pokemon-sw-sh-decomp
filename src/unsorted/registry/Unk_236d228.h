@@ -10,8 +10,48 @@
 
 class Unk_236d228;
 
+// The table: up to 256 pointers in raw storage.
 struct Unk_2777f60_Table {
-    Unk_236d228* m_items[256];
+    // The storage's own type shows in Unk_236d228's destructor: with iterators
+    // over an array of pointers, clang merges the tests around its search.
+    class Iterator {
+    public:
+        typedef std::forward_iterator_tag iterator_category;
+        typedef Unk_236d228* value_type;
+        typedef s64 difference_type;
+        typedef Unk_236d228** pointer;
+        typedef Unk_236d228*& reference;
+
+        explicit Iterator(void* p) : m_item(static_cast<Unk_236d228**>(p)) {}
+        Unk_236d228*& operator*() const { return *m_item; }
+        Iterator& operator++() {
+            ++m_item;
+            return *this;
+        }
+        bool operator==(const Iterator& other) const { return m_item == other.m_item; }
+        bool operator!=(const Iterator& other) const { return m_item != other.m_item; }
+
+        Unk_236d228** m_item;
+    };
+
+    Iterator begin() { return Iterator(m_storage); }
+    Iterator end() { return Iterator(m_storage + m_count * sizeof(Unk_236d228*)); }
+
+    void Add(Unk_236d228* object) {
+        if (m_count >= 256)
+            abort();
+        *end() = object;
+        m_count++;
+    }
+    void Remove(Unk_236d228* object) {
+        Iterator it = std::find(begin(), end(), object);
+        if (end() != it) {
+            std::move(it.m_item + 1, end().m_item, it.m_item);
+            m_count--;
+        }
+    }
+
+    alignas(Unk_236d228*) u8 m_storage[256 * sizeof(Unk_236d228*)];
     u64 m_count;
 };
 PKMN_OFFSET_ASSERT(Unk_2777f60_Table, m_count, 0x800);
@@ -25,39 +65,14 @@ public:
     Unk_236d228() {
         Unk_2778770* lock = Unk_65f110();
         lock->Lock();
-        if (Unk_2777f60.m_count >= 256)
-            abort();
-        Unk_2777f60.m_items[Unk_2777f60.m_count] = this;
-        Unk_2777f60.m_count++;
+        Unk_2777f60.Add(this);
         lock->Unlock();
     }
     // 0x7100003340
-    // NON_MATCHING: the search for `this`. The original compares the first
-    // pointer before its loop, merged with the test for an empty table (a
-    // `cmp` of the count times 8 and a `ccmp`), and its loop tests the count
-    // first; std::find gives one loop that does both. The rest is the same.
-    // It's also inlined into the D0s of the classes in
-    // src/unsorted/registry, which don't match for the same reason. A loop
-    // spelled out (for, while, do-while, with indices or a count) doesn't
-    // give it either.
-    //
-    // Read from the original: its loop is this one rotated once more. Here
-    // the loop is `load, compare, advance, test the end`, after a test for an
-    // empty table. There it is `advance, test the end, load, compare`, after
-    // `empty || first == this`, and its exit at the end of the table still
-    // goes through the `it != end` test (`mov x0, x9; cmp x9, x0`), which
-    // here is threaded away. Not tried: what makes LLVM's later LoopRotate
-    // run on the loop a second time (it does so only when the loop's latch
-    // doesn't leave the loop, or was just folded into the block before it).
     ~Unk_236d228() {
         Unk_2778770* lock = Unk_65f110();
         lock->Lock();
-        Unk_236d228** end = Unk_2777f60.m_items + Unk_2777f60.m_count;
-        Unk_236d228** it = std::find(Unk_2777f60.m_items, end, this);
-        if (it != end) {
-            std::move(it + 1, end, it);
-            Unk_2777f60.m_count--;
-        }
+        Unk_2777f60.Remove(this);
         lock->Unlock();
     }
 
