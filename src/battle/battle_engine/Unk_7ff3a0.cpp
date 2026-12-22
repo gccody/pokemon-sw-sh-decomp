@@ -76,7 +76,6 @@ u64 Unk_7ff540(void* self, u8 side, u8 index) {
     return p != nullptr ? *p : 0;
 }
 
-// NON_MATCHING: the checks are scheduled differently.
 // 0x71007ff570
 void Unk_7ff570(void* self, u8 side, u8 index) {
     u64* p = static_cast<Unk_7ff3a0*>(self)->getField68(side, index);

@@ -9,9 +9,6 @@
 
 // 0x71005cb760, growing with 0x71005cb8b0: appending to one of gflib3's
 // arrays of references (src/gflib3/Unk_5cb100_Array.h).
-// NON_MATCHING: the original saturates the 8/5 growth in a way not
-// recovered (as Unk_bb0bd0_Array's append, 0x7100bb16d0: 8 times the capacity
-// when that carries out less than 5, all ones beyond); the rest is the same.
 void Unk_5cb760(void* array, void* value) {
     using Ref = Unk_239a418_Ref2<Unk_5cb760_Object>;
     Unk_5cb100_Array<Ref>* self = static_cast<Unk_5cb100_Array<Ref>*>(array);
@@ -29,7 +26,7 @@ void Unk_5cb760(void* array, void* value) {
     u64 n = size + 1;
     if (max - self->m_capacity < n - self->m_capacity)
         abort();
-    u64 g = self->m_capacity * 8 / 5;
+    u64 g = Unk_GrowCapacity(self->m_capacity);
     g = g > max ? max : g;
     u64 grow = n > g ? n : g;
     if (max < grow)

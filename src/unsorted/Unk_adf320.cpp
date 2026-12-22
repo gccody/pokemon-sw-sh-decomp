@@ -10,26 +10,35 @@ struct Unk_1311c60;
 void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 
+// A reference to the message Unk_1311c60_call takes. It's let go of without a
+// test: the callee's parameter is a C++ reference in the original.
+struct Unk_adf320_Message {
+    explicit Unk_adf320_Message(Unk_239a418* ptr) : m_ptr(ptr) {
+        Unk_239a458& count = *ptr;
+        if (ptr)
+            count.vf4();
+    }
+    ~Unk_adf320_Message() {
+        Unk_239a458& count = *m_ptr;
+        count.vf5();
+    }
+
+    Unk_239a418* m_ptr;
+};
+
 void Unk_14ab0c0(u64 self, u64 key);
 void Unk_14ab440(u64 self, u64 key, f32 frame);
 
 // 0x7100adf320
-// NON_MATCHING: Unk_1311c60_call's third parameter is a reference in the
-// original (after the call, it releases the message without testing it), but
-// its name and its other callers take a pointer: declared as
-// (Unk_1311c60*, void*, Unk_239a418&) and passed *message.m_ptr, this is the
-// original but for one instruction: where the text is null, the original
-// passes Unk_1315b90 xzr, this the register it loaded (as
-// src/unsorted/Unk_ae3230.cpp's Unk_ae3230).
 void Unk_adf320(Unk_23ca2e0* self, u32 value, u8 kind) {
     {
-        Unk_239a418_Ref<Unk_239a418> text = Unk_adf320_GetOwner(self)->field_2e0;
-        Unk_1315b90(text.m_ptr, 0, value, kind, 1, 1);
+        Unk_239a418_Ref<Unk_239a418> text(Unk_adf320_GetOwner(self)->field_2e0.m_ptr);
+        Unk_1315b90(text.Get(), 0, value, kind, 1, 1);
     }
     Unk_239a418_Ref<Unk_239a418> text = Unk_adf320_GetOwner(self)->field_2e0;
     Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
-    Unk_239a418_Ref<Unk_239a418> message = Unk_adf320_GetOwner(self)->field_2e8;
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(text.m_ptr), object.m_ptr, message.m_ptr);
+    Unk_adf320_Message message(Unk_adf320_GetOwner(self)->field_2e8.m_ptr);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(text.Get()), object.Get(), message.m_ptr);
 }
 
 // 0x7100adf4a0

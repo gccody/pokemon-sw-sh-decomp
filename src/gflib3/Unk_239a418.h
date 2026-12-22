@@ -65,6 +65,7 @@ public:
 template <class T>
 class Unk_239a418_Ref2 {
 public:
+    Unk_239a418_Ref2() : m_ptr(nullptr) {}
     // Holds `ptr`, adding a reference.
     explicit Unk_239a418_Ref2(T* ptr);
     Unk_239a418_Ref2(const Unk_239a418_Ref2& other);

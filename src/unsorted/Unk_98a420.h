@@ -70,14 +70,21 @@ u8* Unk_98adb0(u64 object);
 
 Unk_239a418_Ref<Unk_239a418> Unk_672980(u64 object);
 
-// A reference to an object as a T, none when it isn't one (through its
-// +0x50 interface).
+// The interface at +0x50 of an object as a member: as a base, clang folds the
+// step to it and back, where the original forms the object's pointer from the
+// interface's (sub #0x50).
+struct Unk_98a420_Object {
+    u8 _0[0x50];
+    Unk_239a498 field_50;
+};
+PKMN_OFFSET_ASSERT(Unk_98a420_Object, field_50, 0x50);
+
+// A reference to the object of an interface as a T, none when it isn't one.
 template <class T>
-Unk_239a418_Ref<T> Unk_98a420_RefCast(Unk_239a418& object) {
-    Unk_239a498& interface = object;
+Unk_239a418_Ref<T> Unk_98a420_InterfaceCast(Unk_239a498& interface) {
     if (!Unk_IsKind<T>(interface.vf_type()))
         return Unk_239a418_Ref<T>();
-    return Unk_239a418_Ref<T>(static_cast<T*>(&object));
+    return Unk_239a418_Ref<T>(static_cast<T*>(&interface));
 }
 
 // The scene's objects at +0x38 and +0x58.
@@ -86,13 +93,11 @@ struct Unk_98a950_Self {
     // the original's callers reload what it returns after a call, as for a
     // function whose definition may be replaced (an inline one), and it is
     // too big to be inlined into them.
-    // NON_MATCHING: the original forms the frame's pointer from the +0x50
-    // interface's (sub #0x50, then the +0x48 one from it); clang folds it back
-    // to the object's here, and the vtable load takes a copy of the pointer.
     // 0x710098a950
     Unk_239a418_Ref<Unk_23f41d0> Unk_98a950() const {
         Unk_239a418_Ref<Unk_239a418> last = Unk_672980(field_10);
-        return Unk_98a420_RefCast<Unk_23f41d0>(*last.m_ptr);
+        return Unk_98a420_InterfaceCast<Unk_23f41d0>(
+            reinterpret_cast<Unk_98a420_Object*>(last.m_ptr)->field_50);
     }
 
     u8 _0[0x10];

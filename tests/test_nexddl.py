@@ -156,6 +156,15 @@ def test_layouts_struct_sizes():
     assert "PKMN_SIZE_ASSERT(Unk_3000, 0x50);" in text
 
 
+def test_render_struct_vtable():
+    # +0 is bytes, or the vtable for the structures other code destroys
+    fields = [N.Field("scalar", 0x10, 8)]
+    lay = N.Layouts({a: N.StreamOut(a, 0, fields=fields) for a in (0x2000, 0x158A0F0)})
+    assert "u8 _0[0x8];" in N.render_struct(0x2000, lay)
+    text = N.render_struct(0x158A0F0, lay)
+    assert "virtual ~Unk_158a0f0();" in text and "_0[" not in text
+
+
 def test_mangled_names():
     assert N.mangled_name(0x158EC60, False) == "_Z17Unk_158ec60_writePN2nn3nex10ByteStreamERK11Unk_158ec60"
     assert N.mangled_name(0x158B6F0, True) == "_Z16Unk_158b6f0_readPN2nn3nex10ByteStreamER11Unk_158b6f0"

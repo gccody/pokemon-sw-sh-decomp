@@ -98,10 +98,13 @@ Unk_24931a0::~Unk_24931a0() {
     } while (elements.end() != node);
 }
 
-// NON_MATCHING: the original keeps the erase's end() check before each unlink; clang folds it here, as the loop condition implies it
 // 0x710179cb50
 void Unk_179cb50(Unk_179cc10_List* list) {
-    for (Unk_179cc10_ListNode* node = list->begin(); list->end() != node;) {
+    if (list->end() == list->begin()) {
+        return;
+    }
+    Unk_179cc10_ListNode* node = list->begin();
+    do {
         Unk_179cc10_ListNode* current = node;
         node = list->erase(current);
         Unk_24931a0* object = Unk_24931a0::FromLink(current);
@@ -109,7 +112,7 @@ void Unk_179cb50(Unk_179cc10_List* list) {
             object->~Unk_24931a0();
             Unk_179cd30(reinterpret_cast<u64>(object));
         }
-    }
+    } while (list->end() != node);
 }
 
 // 0x710179cbf0

@@ -13,6 +13,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_Growth.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_bb0bd0_Allocator.h"
 
@@ -77,26 +78,28 @@ public:
         }
     }
 
+    // NON_MATCHING: the return is laid out after the slow path, the original's before it.
     // Appends a copy of `value` (0x7100bb16d0). When it's full, the new
     // storage takes 8/5 as many, at most as many as fit and at least one
     // more.
-    // NON_MATCHING: the original saturates the 8/5 growth in a way not
-    // recovered (8 times the capacity when that overflows by less than 5
-    // times the range, all ones beyond); the rest is the same.
     void Unk_bb16d0_Append(const T& value) {
-        T* pos = end();
-        if (m_size < m_capacity) {
-            m_allocator.construct(pos, value);
+        T* data = m_data;
+        u64 size = m_size;
+        if (size < m_capacity) {
+            m_allocator.construct(data + size, value);
             ++m_size;
             return;
         }
         u64 max = m_allocator.field_8;
-        u64 n = m_size + 1;
+        u64 n = size + 1;
         if (max - m_capacity < n - m_capacity)
             abort();
-        u64 grow = std::max(n, std::min(m_capacity * 8 / 5, max));
+        u64 grown = Unk_GrowCapacity(m_capacity);
+        grown = grown > max ? max : grown;
+        u64 grow = n > grown ? n : grown;
         if (max < grow)
             abort();
+        T* pos = data + size;
         T* p = m_allocator.allocate(grow);
         T* old = m_data;
         T* out = p;

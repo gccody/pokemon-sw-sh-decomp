@@ -157,9 +157,8 @@ static inline Unk_23cd4a8* Unk_b1ddc0_AsState(Unk_239a498* object) {
     return nullptr;
 }
 
-// NON_MATCHING: the tail. The original keeps whether the made object is null
-// in a flag across the old reference's release (and tests it to drop the new
-// one); this tests the pointer again. Everything before is the same.
+// The made object goes to *field_10 as an Unk_239a418_Ref would hold it, with
+// whether it's null kept in a flag across the old one's release.
 // 0x7100b1ddc0
 void Unk_b1ddc0_call(const Unk_b1ddc0* self, const Unk_ac15f0_Arg& arg) {
     Unk_b1ddc0_Target* target = self->field_0;
@@ -174,9 +173,24 @@ void Unk_b1ddc0_call(const Unk_b1ddc0* self, const Unk_ac15f0_Arg& arg) {
                     owner = Unk_ac4880(&ref);
                 }
                 if (owner != nullptr && owner->field_8 != nullptr) {
-                    Unk_239a418_Ref<Unk_ac15f0> made(
-                        Unk_New().Create<Unk_ac15f0>(owner->field_8, arg));
-                    *self->field_10 = made;
+                    Unk_ac15f0* made = Unk_New().Create<Unk_ac15f0>(owner->field_8, arg);
+                    Unk_239a418_Ref<Unk_ac15f0>* out;
+                    bool isNull;
+                    if (made != nullptr) {
+                        static_cast<Unk_239a458*>(made)->vf4();
+                        out = self->field_10;
+                        static_cast<Unk_239a458*>(made)->vf4();
+                        isNull = false;
+                    } else {
+                        out = self->field_10;
+                        isNull = true;
+                    }
+                    Unk_ac15f0* old = out->m_ptr;
+                    out->m_ptr = made;
+                    if (old != nullptr)
+                        static_cast<Unk_239a458*>(old)->vf5();
+                    if (!isNull)
+                        static_cast<Unk_239a458&>(*made).vf5();
                 }
             }
         }

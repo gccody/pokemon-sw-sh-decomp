@@ -128,7 +128,10 @@ void Unk_b22ae0_call(const Unk_b22910* self) {
 
 // What the callable at 0x7100b22560 is given and puts in the object: 0x70
 // bytes behind the vtable 0x71023a2b20, on a base (vtable 0x71023c8d60) that
-// has the fields and copies them field by field.
+// has the fields and copies them field by field. The sixteen from +0x28 are
+// floats: their copies are longer in clang's IR, which is what keeps two dead
+// stores of Unk_b22560_call (the optional's flag and the base's vptr) further
+// than dead-store elimination looks from the stores that overwrite them.
 class Unk_23c8d60 {
 public:
     Unk_23c8d60(const Unk_23c8d60& other)
@@ -162,22 +165,22 @@ public:
     u64 field_10;
     u32 field_18;
     u64 field_20;
-    u32 field_28;
-    u32 field_2c;
-    u32 field_30;
-    u32 field_34;
-    u32 field_38;
-    u32 field_3c;
-    u32 field_40;
-    u32 field_44;
-    u32 field_48;
-    u32 field_4c;
-    u32 field_50;
-    u32 field_54;
-    u32 field_58;
-    u32 field_5c;
-    u32 field_60;
-    u32 field_64;
+    f32 field_28;
+    f32 field_2c;
+    f32 field_30;
+    f32 field_34;
+    f32 field_38;
+    f32 field_3c;
+    f32 field_40;
+    f32 field_44;
+    f32 field_48;
+    f32 field_4c;
+    f32 field_50;
+    f32 field_54;
+    f32 field_58;
+    f32 field_5c;
+    f32 field_60;
+    f32 field_64;
     u16 field_68;
     u16 field_6a;
 };
@@ -215,11 +218,6 @@ PKMN_OFFSET_ASSERT(Unk_b22560, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_b22560, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_b22560, field_20, 0x20);
 
-// NON_MATCHING: the original keeps two dead stores, the optional's cleared
-// flag and the base's vptr (0x71023c8d60) before the fields are copied: in its
-// IR they're more than 100 instructions (MemoryDependence's scan limit) before
-// the stores that overwrite them, here fewer (dead-store elimination removes
-// them; -memdep-block-scan-limit=85 keeps both). Everything else is the same.
 // 0x7100b22560
 void Unk_b22560_call(const Unk_b22560* self, const Unk_23a2b20* arg) {
     Unk_23ce230* target = self->field_0;

@@ -136,8 +136,6 @@ Unk_5b9680::Unk_5b9680(Unk_239a418_Allocator* allocator,
 }
 
 // 0x71005b9980: the allocator stays current until the pointer is made.
-// NON_MATCHING: the order of the zeroing stores (clang: +0x20, +0x10, +0x38,
-// +0x28; the original: +0x20, +0x38, +0x28, +0x10) and so the registers.
 std::unique_ptr<Unk_2398ea0, Unk_23f4660_Deleter> Unk_5b9980(Unk_239a418_Allocator* allocator) {
     void* p = allocator->vf2(sizeof(Unk_2398ea0), alignof(Unk_2398ea0));
     Unk_2771620_Scope scope(allocator);

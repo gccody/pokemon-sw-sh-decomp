@@ -5,9 +5,6 @@
 #include "gflib3/Unk_5cb100_Array.h"
 
 // 0x71005cb100, growing with 0x71005cb250
-// NON_MATCHING: the original saturates the 8/5 growth in a way not
-// recovered (as Unk_bb0bd0_Array's append, 0x7100bb16d0: 8 times the capacity
-// when that carries out less than 5, all ones beyond); the rest is the same.
 void Unk_5cb100(void* array, void* value) {
     using Ref = Unk_239a418_Ref2<Unk_5cb100_Object>;
     Unk_5cb100_Array<Ref>* self = static_cast<Unk_5cb100_Array<Ref>*>(array);
@@ -25,7 +22,7 @@ void Unk_5cb100(void* array, void* value) {
     u64 n = size + 1;
     if (max - self->m_capacity < n - self->m_capacity)
         abort();
-    u64 g = self->m_capacity * 8 / 5;
+    u64 g = Unk_GrowCapacity(self->m_capacity);
     g = g > max ? max : g;
     u64 grow = n > g ? n : g;
     if (max < grow)
@@ -36,9 +33,6 @@ void Unk_5cb100(void* array, void* value) {
 }
 
 // 0x71005cb430, growing with 0x71005cb580
-// NON_MATCHING: the original saturates the 8/5 growth in a way not
-// recovered (as Unk_bb0bd0_Array's append, 0x7100bb16d0: 8 times the capacity
-// when that carries out less than 5, all ones beyond); the rest is the same.
 void Unk_5cb430(void* array, void* value) {
     using Ref = Unk_239a418_Ref2<Unk_5cb430_Object>;
     Unk_5cb100_Array<Ref>* self = static_cast<Unk_5cb100_Array<Ref>*>(array);
@@ -56,7 +50,7 @@ void Unk_5cb430(void* array, void* value) {
     u64 n = size + 1;
     if (max - self->m_capacity < n - self->m_capacity)
         abort();
-    u64 g = self->m_capacity * 8 / 5;
+    u64 g = Unk_GrowCapacity(self->m_capacity);
     g = g > max ? max : g;
     u64 grow = n > g ? n : g;
     if (max < grow)

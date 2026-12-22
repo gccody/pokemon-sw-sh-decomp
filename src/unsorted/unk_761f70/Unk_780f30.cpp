@@ -152,10 +152,6 @@ u8 Unk_781270(u32 index) {
 }
 
 // 0x71007812a0
-// NON_MATCHING: the original calls Unk_782120 with bl and returns its result
-// unchanged: a truncation from a wider return type (as in Unk_781240), which
-// stops the tail call. Unk_7814e0.h gives Unk_782120 a u8 return, so u8 here
-// would tail-call it; bool tests it instead.
 u8 Unk_7812a0(u32 index) {
     Unk_277a178.field_0->Unk_7816f0(index);
     return Unk_277a178.field_0->Unk_782120();

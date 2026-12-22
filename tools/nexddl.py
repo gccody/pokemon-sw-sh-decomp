@@ -519,10 +519,16 @@ class Layouts:
                        if f.callee is not None and f.callee not in KNOWN_TYPES and f.callee not in self.specs})
 
 
+# Structures whose code elsewhere needs the vtable at +0: 0x7101577c60 and 0x71015778b0
+# destroy a vector's elements through its first slot.
+POLYMORPHIC = {0x158A0F0, 0x158A2D0}
+
+
 def render_struct(addr: int, lay: Layouts) -> str:
     s = lay.specs[addr]
     name = struct_name(addr)
-    lines = [f"struct {name} {{", "    u8 _0[0x8];", "    u8 m_version;"]
+    vtable = f"    virtual ~{name}();" if addr in POLYMORPHIC else "    u8 _0[0x8];"
+    lines = [f"struct {name} {{", vtable, "    u8 m_version;"]
     pos = 9
     asserts = []
     for f in sorted(s.fields + s.later, key=lambda f: f.offset):

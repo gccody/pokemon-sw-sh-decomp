@@ -15,6 +15,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_Growth.h"
 #include "unsorted/Unk_2771620.h"
 
 // The array's allocator, 0x40 bytes: the allocator it allocates from and how
@@ -48,12 +49,6 @@ public:
     // Moves the elements to `p` (room for `capacity`), with `n` places at
     // `pos` that a copy of `value` starts, and drops the old storage.
     void Unk_Relocate(T* p, u64 capacity, T* pos, u64 n, const T& value);
-    // Moves [first, last) to `to`: the end of what it made.
-    T* Unk_Move(T* first, T* last, T* to) {
-        for (T* p = first; p != last; ++p, ++to)
-            m_allocator.construct(to, std::move(*p));
-        return to;
-    }
 
     Unk_5cb100_Allocator<T> m_allocator;
     T* m_data;
@@ -68,18 +63,22 @@ static_assert(__builtin_offsetof(Unk_5cb100_Array<u64>, m_capacity) == 0x50, "m_
 template <class T>
 void Unk_5cb100_Array<T>::Unk_Relocate(T* p, u64 capacity, T* pos, u64 n, const T& value) {
     T* old = m_data;
+    T* it = old;
     T* out = p;
-    if (old)
-        out = Unk_Move(m_data, pos, out);
+    if (old) {
+        for (; it != pos; ++it, ++out)
+            m_allocator.construct(out, std::move(*it));
+    }
     m_allocator.construct(out, value);
     out += n;
     if (old) {
-        out = Unk_Move(pos, old + m_size, out);
+        T* end = old + m_size;
+        for (T* it = pos; it != end; ++it, ++out)
+            m_allocator.construct(out, std::move(*it));
         for (u64 count = m_size; count--; ++old)
             old->~T();
-        // the size is read before the allocator and the storage after it
-        u64 size = m_capacity * sizeof(T);
-        m_allocator.field_0->vf3(reinterpret_cast<u64>(m_data), size, alignof(T));
+        u64 oldCapacity = m_capacity;
+        m_allocator.deallocate(m_data, oldCapacity);
     }
     m_data = p;
     m_size = out - p;

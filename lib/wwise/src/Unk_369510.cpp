@@ -125,21 +125,18 @@ static inline void Unk_3697a0_Init(Unk_369950_T* self, Unk_3d08c0_Self* a1, Unk_
     self->field_298 = -4096.0f;
     self->field_29c = 0;
     self->field_2a0 = a4;
-    self->field_2a4_0 = a5;
-    self->field_2a4_1 = a5;
-    self->field_2a4_2 = false;
+    // The three flags at once: field_2a4_0 and field_2a4_1 as asked, field_2a4_2 off.
+    u8& flags = reinterpret_cast<u8*>(self)[0x2a4];
+    u32 flag = a5 & 1;
+    flags = flag | (flag << 1) | (flags & 0xf8);
     self->field_c8 = a2->field_70 != 0 ? a2->field_78 : a1->vf2();
     Unk_3d4550(reinterpret_cast<Unk_24df148_Bus*>(a2), self);
 }
 
 // 0x71003697a0: a new context at the front of the list, null without memory.
-// NON_MATCHING: after the member at 0xf0 is constructed, the original loads
-// the byte with the three flags and clears them before it stores the two
-// pairs of floats (the loaded byte in w9, the constants in x8); here the
-// stores come first and the registers are the other way round. The rest
-// matches: the stores of the constructor are in the order of the members,
-// which is what gives the original's order (runs of zero stores become
-// memsets, and a store can't move over a vtable's load from the GOT).
+// The stores of the constructor are in the order of the members, which is
+// what gives the original's order (runs of zero stores become memsets, and a
+// store can't move over a vtable's load from the GOT).
 Unk_369950_T* Unk_3697a0(Unk_3697a0_List* list, Unk_3d08c0_Self* a1, Unk_3d45c0* a2, void* a3, u32 a4,
                          u32 a5) {
     Unk_369950_T* self =

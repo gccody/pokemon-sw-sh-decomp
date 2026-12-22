@@ -22,7 +22,36 @@ bool Unk_334be0_T::Unk_334be0() {
            Unk_334be0_Init(field_2a0) && Unk_334be0_Init(field_2d8);
 }
 
-// NON_MATCHING: the original keeps the last table's address in a register for its loads
+// The index's last table with its lock, without the table's struct: the
+// original forms the address of the buckets apart from the count's.
+struct Unk_334cf0_Last {
+    u8 _0[0x2f8];
+    Unk_Array<Unk_3476d0_Obj*> field_2f8;
+    u32 field_308;
+
+    struct Iterator {
+        Unk_334cf0_Last* table;
+        u32 bucket;
+        Unk_3476d0_Obj* item;
+    };
+
+    // Its item is null when there's no object.
+    Iterator Begin() {
+        u32 bucket = 0;
+        Unk_3476d0_Obj* item = nullptr;
+        if (field_2f8.Length() > 0) {
+            item = field_2f8.field_0[0];
+            while (item == nullptr && ++bucket < field_2f8.Length())
+                item = field_2f8.field_0[bucket];
+        }
+        Iterator it;
+        it.table = this;
+        it.bucket = bucket;
+        it.item = item;
+        return it;
+    }
+};
+
 // 0x7100334cf0
 void Unk_334be0_T::Unk_334cf0() {
     field_0.field_20.field_0.Term();
@@ -38,9 +67,10 @@ void Unk_334be0_T::Unk_334cf0() {
     field_230.field_20.field_0.Term();
     field_268.field_20.field_0.Term();
     field_2a0.field_20.field_0.Term();
-    while (field_2d8.field_20.Length() != 0)
-        (*field_2d8.field_20.Begin())->vf3();
-    field_2d8.field_20.field_0.Term();
+    auto& last = reinterpret_cast<Unk_334cf0_Last&>(*this);
+    while (last.field_308 != 0)
+        last.Begin().item->vf3();
+    last.field_2f8.Term();
 }
 
 // Releases the objects of a table whose IDs have the top bit set.

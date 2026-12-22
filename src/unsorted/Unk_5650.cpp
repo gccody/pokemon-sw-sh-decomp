@@ -227,9 +227,6 @@ static_assert(sizeof(Unk_681320_Arg) == 0x14, "Unk_681320_Arg");
 
 void Unk_681320(Unk_23a10b8* self, const Unk_681320_Arg* arg);
 
-// NON_MATCHING: ordering: the original computes the handle's address before
-// it builds the name, as for a name passed as a temporary; Unk_23a8100::vf3's
-// placeholder name takes it as a u64.
 // 0x7100005650
 void Unk_5650() {
     nn::audio::AudioDeviceName device;
@@ -247,10 +244,9 @@ void Unk_5650() {
     else
         return;
     static const s32 kHandDockMode[] = {0, 0, 0, 1};
-    Unk_5650_Sound* sound = Unk_24ba4f0;
+    Unk_23a8100& handle = Unk_24ba4f0->field_108;
     Unk_5cfaf0_Name name("HandDockMode");
-    f32 value = kHandDockMode[output];
-    sound->field_108.vf3(reinterpret_cast<u64>(&name), 0, value);
+    handle.Unk_23a8100::vf3(reinterpret_cast<u64>(&name), 0, kHandDockMode[output]);
 }
 
 // 0x7100005840

@@ -249,17 +249,16 @@ bool SiGfxGeometryUtility::vf5(SiGfxNXVertexFormat* pFormat, SiGfxNXBuffer* pVer
     return true;
 }
 
+// A vector as the 8- and 4-byte words it's copied by (0x71004d3d00).
+struct Unk_4d3d00_Vector {
+    u64 xy;
+    u32 z;
+    u32 w;
+};
+
 // 0x71004d3d00: the vectors of three are copied as their bytes (12), which is
-// what gives the original's 8- and 4-byte copies
-// The normal's destination is a local computed first (that puts its pointer
-// and offset in the original's registers, x21 and x22).
-// NON_MATCHING: scheduling: the normal's first store comes after the call's
-// argument moves here, and the colour's two stores are the other way round
-// (tried: every block's destination as a local before/inside its test, one
-// array per block, the colour's alpha first/through a local, 8+8 or 16-byte
-// copies).
-// (Round 8: the permuter, 600 s; also tried: the colour's destination or alpha
-// in a local: nothing.)
+// what gives the original's 8- and 4-byte copies. The normal is read before
+// its destination is computed, and the colour before it's stored.
 void SiGfxGeometryUtility::Unk_4d3d00(u8* vertex, s32 positionOffset, u32 positionFormat, const f32* position,
                                       s32 normalOffset, u32 normalFormat, const f32* normal, s32 texCoordOffset,
                                       u32 texCoordFormat, const f32* texCoord, s32 colorOffset, u32 colorFormat,
@@ -271,8 +270,12 @@ void SiGfxGeometryUtility::Unk_4d3d00(u8* vertex, s32 positionOffset, u32 positi
         Unk_4ed850(positionFormat, vertex + positionOffset, value);
     }
     if (normalOffset >= 0 && normalFormat != 0) {
+        const Unk_4d3d00_Vector& n = *reinterpret_cast<const Unk_4d3d00_Vector*>(normal);
+        u64 xy = n.xy;
+        u32 z = n.z;
         u8* p = vertex + normalOffset;
-        memcpy(value, normal, 12);
+        memcpy(value, &xy, sizeof(xy));
+        memcpy(value + 2, &z, sizeof(z));
         value[3] = 1.0f;
         Unk_4ed850(normalFormat, p, value);
     }
@@ -284,8 +287,13 @@ void SiGfxGeometryUtility::Unk_4d3d00(u8* vertex, s32 positionOffset, u32 positi
         Unk_4ed850(texCoordFormat, vertex + texCoordOffset, value);
     }
     if (colorOffset >= 0 && colorFormat != 0) {
-        memcpy(value, color, 12);
-        value[3] = color[3];
+        const Unk_4d3d00_Vector& c = *reinterpret_cast<const Unk_4d3d00_Vector*>(color);
+        u64 xy = c.xy;
+        u32 z = c.z;
+        u32 w = c.w;
+        memcpy(value, &xy, sizeof(xy));
+        memcpy(value + 2, &z, sizeof(z));
+        memcpy(value + 3, &w, sizeof(w));
         Unk_4ed850(colorFormat, vertex + colorOffset, value);
     }
     if (tangentOffset >= 0 && tangentFormat != 0) {

@@ -125,34 +125,28 @@ u32 Unk_23829b0::Unk_394810() {
 }
 
 // 0x7100394850
-// NON_MATCHING: the original sets the result of a failure before the first,
-// third and fourth write only; here also before the fifth (one instruction
-// more: the constant 2 that write's size and the result share).
 u32 Unk_23829b0::vf5(Unk_394850_Stream* stream, u16 count) {
     u32 done;
     u16 written = count;
     u32 doneBits = 0;
     if (!stream->vf0(&written, 2, &done))
         return 2;
-    if (!stream->vf0(&field_c, 4, &done))
-        return 2;
-    if (!stream->vf0(&field_10, 2, &done))
-        return 2;
-    if (!stream->vf0(&field_12, 2, &done))
-        return 2;
-    u16 length = field_18.Length();
-    if (!stream->vf0(&length, 2, &done))
-        return 2;
-    u32 size = static_cast<u32>((static_cast<u64>(count) + 7) >> 3);
-    if (!stream->vf0(field_28, size, &doneBits))
-        return 2;
-    if (!stream->vf0(field_30, size, &doneBits))
-        return 2;
-    if (field_18.Length() != 0) {
-        if (!stream->vf0(field_18.field_0, field_18.Length() * 2, &doneBits))
+    if (stream->vf0(&field_c, 4, &done)) {
+        if (!stream->vf0(&field_10, 2, &done))
             return 2;
+        if (!stream->vf0(&field_12, 2, &done))
+            return 2;
+        u16 length = field_18.Length();
+        bool written5 = stream->vf0(&length, 2, &done);
+        u32 size = static_cast<u32>(count + 7) >> 3;
+        if (written5 && stream->vf0(field_28, size, &doneBits) &&
+            stream->vf0(field_30, size, &doneBits)) {
+            u32 items = field_18.Length();
+            if (items == 0 || stream->vf0(field_18.field_0, items * 2, &doneBits))
+                return 1;
+        }
     }
-    return 1;
+    return 2;
 }
 
 // 0x71003949d0
