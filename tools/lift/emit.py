@@ -9,6 +9,7 @@ from pathlib import Path
 from .bases import Bases
 from .blocks import Blocks
 from .bodies import Bodies
+from .getters import FLAG, GET, Getters
 from .built import Built
 from .creators import Creators
 from .ctors import Ctors, built_in_place
@@ -106,7 +107,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
     return capacity / 5 > limit ? ~0ull : capacity * 8;
 }"""
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
-HELPERS = {"Unk_As": AS, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
+HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
 
@@ -161,7 +162,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies):
+class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies, Getters):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -172,6 +173,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.decls = {}      # callee/global declarations, by text key
         self.cret: dict[object, T] = {}
         self.in_memory = {}  # callee -> what it returns there
+        self.bytes, self.gets = set(), set()        # the values that inline functions return, by small changes (getters.py)
         self.owned = {}      # what assigns a deleter (owners.py)
         self.free = []       # the parameters that could have the type they're used as (`typed`)
         self.alias = {}
@@ -1265,7 +1267,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if v.op == "const":
             return self.const(v.imm, v.w, want)
         nm = self.name_of(v)
-        e = nm if nm is not None else self.inline(v)
+        e = nm if nm is not None else self.got(v, self.inline(v))
         if want is None:
             return e
         t = e[2]
@@ -2171,7 +2173,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return e
         cc, kind = c.imm
         x, y = a
-        if c.n in self.comm:
+        turned = self.shape.turns.get(c.n, c.n) in self.comm
+        if turned:
             if y.op != "const" and kind in ("sub", "fcmp", "and") and cc not in ("mi", "pl", "vs", "vc"):
                 x, y = y, x
                 cc = {"lt": "gt", "gt": "lt", "le": "ge", "ge": "le", "hi": "lo", "lo": "hi", "hs": "ls", "ls": "hs"}.get(cc, cc)
@@ -2229,7 +2232,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 return e if cc == "ne" else (f"!{p(e, 15)}", 15, "bool")
             return f"{p(e, 9)} {CMP[cc]} 0", 8, "bool"
         pr = 8 if cc in ("eq", "ne") else 9
-        if cc in ("eq", "ne") and c.n not in self.comm:
+        if cc in ("eq", "ne") and not turned:
             for b, q in ((x, y), (y, x)):
                 if b.op == "add" and b.a[1].op == "const" and q.op == "load" and len(q.a) == 1 and q.a[0] is b.a[0] \
                         and q.imm[0] == b.a[1].imm + 0x20:
@@ -2797,7 +2800,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if (c := self.built_by(v)) is not None:
                     self.memory[v.n] = c
                     self.ret_override[v.a[0].n] = "void*"
-                e = self.inline(v)
+                e = self.got(v, self.inline(v))
                 ty = self.vtype(v)
                 if v.op == "callres":
                     ty = e[2]
@@ -3315,7 +3318,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.infer()
         at = {i: n for n, i in self.shape.rank.items()}
         by = {v.n: v for v in self.shape.all}
-        for k, i, *_ in self.opts.get("mut", ()):
+        for k, i, *more in self.opts.get("mut", ()):
             if k == "comm":
                 self.comm ^= {at[i]}
             elif k == "gep":
@@ -3326,6 +3329,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             elif k == "bool":
                 t = self.node(by[at[i]])
                 t.isbool, t.notbool = not t.isbool, t.isbool
+            elif k == "get":
+                self.gets ^= {at[i]}
+            elif k == "byte":
+                self.bytes ^= {at[i]}
+                self.comm ^= {at[j] for j in more}      # and what compares it, turned round
         self.assign_names()
         body, self.argtype = [], {}
         self.free = []              # the parameters that could have the type they're used as (`typed`)

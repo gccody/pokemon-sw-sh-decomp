@@ -4727,6 +4727,20 @@ References and what's made to be held by one:
   other variants and to climb, and up to 96 the climb starts with every single
   change (`sites`) before it picks at random.
 
+- **What an inline function returned** (`tools/lift/getters.py`). An inline function is
+  optimised by itself before it's part of its caller, and counts as one instruction
+  until then. `Unk_Get(p->field)` (a getter) and `Unk_Flag<17, 1>(p->flags)` (a flag as
+  a byte) are small changes that the climb tries. A flag in place is compared as a word
+  and comes first (`cmp w11, w12`); a function's byte is compared as one, second.
+- **References built in an inline function** (`{"inside": True}`, `Unk_Build`). LLVM puts an
+  inlined function's stack objects before its caller's. Where the copy that goes
+  on by value is at a higher address than the call's result, an inline function
+  took the pointer and built it: all the callers of the creators' wrappers.
+- **A vector's destructor** (`tools/lift/unvector.py`, `{"unvector": True}`). The branch around the
+  loop that destroys the elements keeps a block for the pointer to free
+  (`b.eq ; ... ; mov x1, x21`) with libc++'s code, not with the same statements in
+  place. The loop's body becomes the destructor of an element class.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
 placeholder name has fewer parameters than their code reads (`argument x1 not in

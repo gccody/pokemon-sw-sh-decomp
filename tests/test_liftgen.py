@@ -3604,3 +3604,21 @@ def test_members_destroyed_in_turn_are_in_a_struct_of_their_own():
     assert e.maybe_nests == [0x50, 0x58, 0xC8] and x.nests == {0x58: 0x78}
     text = x.text("Unk_9000")
     assert re.search(r"u64 field_50;\n    struct \{\n        u8 field_58\[0x70\];\n        u8 field_c8\[0x8\];\n    \};", text)
+
+
+def test_flags_that_functions_return():
+    from lift.getters import flag
+    from lift.ir import Val
+
+    word = Val("arg", (), 4, "w0")
+    x = Val("and", [Val("lshr", [word, Val("const", (), 4, 17)], 4), Val("const", (), 4, 1)], 4)
+    assert flag(x) == (word, 17, 1) and flag(x.a[0]) is None        # 15 bits are left: no byte
+    assert flag(Val("lshr", [word, Val("const", (), 4, 28)], 4)) == (word, 28, 0xF)
+
+
+def test_small_changes_know_a_negated_condition():
+    # if (!(x == y)) return 1; return 0;: the condition is written negated, its operands turned round all the same
+    words = [ldr_w(8, 0, 0), ldr_w(9, 0, 4), 0x6B09011F, 0x54000061, 0x52800020, RET, 0x52800000, RET]
+    seen = {lift(words, ["void*"], {"mut": m})[1] for m in ((), *((("comm", r),) for r in range(6)))}
+    assert any("field_0 != self->field_4" in x or "field_0 == self->field_4" in x for x in seen)
+    assert any("field_4 != self->field_0" in x or "field_4 == self->field_0" in x for x in seen)

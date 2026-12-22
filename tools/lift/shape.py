@@ -107,6 +107,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
                   "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "evens": True, "names": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
         self.flips = 0
+        self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
         self.null_pointers = set()  # the stores of zero that are a pointer's (zeroes.py)
         self.laid = {}              # where in the frame the temporaries were (temps.py)
@@ -2183,6 +2184,14 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         n.cur, n.pc = c.blk, c.pc
         r = Builder.negate(n, c)
         self.reuse(c, r)
+
+        def pair(x, y):
+            if x.op == y.op == "cond":
+                self.turns[y.n] = self.turns.get(x.n, x.n)
+            elif {x.op, y.op} == {"land", "lor"}:
+                for p, q in zip(x.a, y.a):
+                    pair(p, q)
+        pair(c, r)
         return r
 
     def split_objects(self):

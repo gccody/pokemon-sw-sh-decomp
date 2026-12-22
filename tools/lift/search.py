@@ -22,6 +22,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 import check
+from .getters import flag
 
 WIDTH = 12          # spellings per compiler run
 CC1: dict[str, list[str]] = {}
@@ -218,6 +219,11 @@ def sites(e, start: int) -> list[tuple[int, tuple]]:
             out.append((at, ("sign", r)))
             if v.op == "load" and v.imm[1] == 1:
                 out.append((at, ("bool", r)))
+        if v.op == "load" and v.uses and v.vt is None:
+            out.append((at, ("get", r)))        # a member that a getter reads
+        if flag(v) is not None and any(u.op in ("cond", "select", "xor") for u in v.uses):
+            out.append((at, ("byte", r)))       # a flag that a function returns as one
+            out += [(at, ("byte", r, sh.rank[u.n])) for u in sh.all if u.op == "cond" and v in u.a and u.n in sh.rank]
     for r, at in sh.placed:
         for d in (-3, -2, -1, 1, 2, 3):
             out.append(((at - start) // 4, ("move", r, d)))
