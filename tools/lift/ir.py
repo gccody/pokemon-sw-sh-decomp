@@ -1623,7 +1623,8 @@ class Builder:
             else:
                 hi = self.binop("and", d, const(full ^ mask, W))
                 lo = self.binop("and", self.binop("lshr", v, const(lsb, W)), const(mask, W))
-            put(ops[0], self.binop("or", hi, lo))
+            first = v.pc and d.pc and v.pc < d.pc       # `rest << 1 | bit`, with the rest computed first
+            put(ops[0], self.binop("or", *((lo, hi) if first else (hi, lo))))
         elif mn in ("clz", "rev", "rbit", "rev16"):
             put(ops[0], self.new(mn, [get(ops[1])], W))
         elif mn in ("csel", "csinc", "csinv", "csneg", "fcsel"):

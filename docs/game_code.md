@@ -4350,6 +4350,42 @@ control flow:
   nullptr) handler();` clang copies the constructor that follows for the null p,
   with stores to addresses near zero, and reads through a dropped reference get
   the same: one path again.
+- **Results in memory, found on every path** (`Env.takes_x8`). A function
+  returns in memory when any path reads x8 before writing it, not only the
+  first one in the listing. A method that never returns is `[[noreturn]]`.
+- **Jumps past a test** (`tools/lift/threads.py`). When a path already knows
+  how the next test comes out (a constant, a comparison that implies it, a
+  variable's first value), clang jumps over it and the graph needs a `goto`. The
+  test is put back for that path. Two ways out of a loop with the same value
+  are one.
+- **Hashed names** (`tools/lift/labels.py`). `f(self, "FilePath")` builds
+  gflib3's `Unk_5cfaf0_Name` (`src/unsorted/Unk_d0c0.h`) on the stack: the
+  literal's FNV-1a hash, its text, its length and a null string object, which
+  the destructor releases after the call. Four stores that agree on that are
+  `Unk_5cfaf0_Name("FilePath")`, a temporary of the call. Where clang merged the
+  calls of several paths, each gets its own back. `f("x").field_0` reads one
+  member of a name that a call returns.
+- **What came before the call** (`tools/lift/early.py`). `sxtw x20, w0` before
+  the next call is an `s64` local set from an `s32` result; an argument made
+  wider before an address to its left has a local too. The stores that fill a
+  struct on the stack for a call are written in the order of its members, and
+  one spelling does the same for a constructor's stores to its object.
+- **Numbers read bit by bit** (`tools/lift/bitreads.py`). `n <<= 1; if (bit) n
+  |= 1;`, unrolled by clang, is one load and one `bfi` for each bit. The loop is
+  written back as `Unk_ReadBits<u16, 5>(data, at)`.
+- **Results that aren't in x0** (`tools/lift/results.py`). When every path sets
+  d0 to something that nothing else reads, the result is d0. When x1 is only set
+  on the paths where x0 isn't 0, the result is a pair with an empty state:
+  `return {};` there and `return {true, p};` elsewhere.
+- **Containers' members** (`tools/lift/instances.py`). `v.push_back(x)` calls
+  `vector<T, A>::__push_back_slow_path`, a function of its own for each T whose
+  code depends only on T's size, alignment and copies. Such a function isn't
+  lifted. The members of `vector` (on NEX's allocator and on
+  `Unk_2771620_Allocator`) and of `unordered_map<u64, T>` are compiled once for
+  some 900 kinds of elements, and a function with the shape of one of them is
+  written as an explicit instantiation for an element `Unk_<addr>_T`. The first
+  `search` compiles the table (about 5 minutes) and keeps it in
+  `build/cache/lift-instances-*.pickle`.
 
 - **Arrays moving to new storage** (`tools/lift/inserts.py`). A function that starts with
   `ldr x25, [x0, #0x40] ; cmp x25, x3 ; ccmp x25, #0, #4, ne` is an instance of

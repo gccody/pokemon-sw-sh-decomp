@@ -23,13 +23,15 @@ from .locks import LOCK
 from .codes import RESULT_CODE, Codes
 from .refs import CLASS, COPIED, COUNT, COUNTED, REF, RELEASE, RETAIN
 from .members import MEMBER
+from .bitreads import READ
 from .pairs import Pairs
 from .hashes import BASIS, HASH
+from .labels import NAME
 from .news import text as making
 from .sigs import EMPTY
 from .spawns import STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, rings, safebool, statics, vectors
+from . import absent, argblocks, blank, labels, rings, safebool, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -102,7 +104,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
 HELPERS = {"Unk_As": AS, "Unk_Pass": PASS, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
-           "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};"}
+           "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
 
 
 COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
@@ -161,6 +163,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         S.all = []
         self.shape = shape or Shaper(f, env, opts)
         self.t: dict[int, T] = {}
+        self.addressed = False      # a temporary's address goes to a `void*`
         self.names = {}
         self.decls = {}      # callee/global declarations, by text key
         self.cret: dict[object, T] = {}
@@ -462,6 +465,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             elif v.op == "temp" and v.imm[1] == "convert":
                 if v.a[0].op == "made":
                     self.name_struct(self.struct(v.a[0].sret), v.imm[0])
+            elif v.op == "release" and v.imm == NAME:
+                self.name_struct(self.struct(v.a[0]), NAME)
             elif v.op == "release":
                 self.reference(v.a[0])
             elif v.op == "local" and v.n in self.shape.argblocks:
@@ -896,10 +901,15 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
     def objects_of(self):
         """References that are objects of refs.py's class, once some are."""
         sh = self.shape
-        self.classy = bool(sh.scoped or sh.counts or sh.taken)
+        for v in self.vals:
+            if v.op in ("call", "made") and v.sret is not None and v.sret.n in sh.hashed_objects:
+                self.name_struct(self.struct(v.sret), NAME)
+            if v.op == "load" and v.a[0].op == "made":
+                self.name_struct(self.struct(v.a[0]), NAME)
+        self.classy = bool(sh.scoped - sh.hashed_objects or sh.counts or sh.taken)
         if not self.classy:
             return
-        slots = [v for v in sh.all if v.n in sh.scoped]
+        slots = [v for v in sh.all if v.n in sh.scoped and v.n not in sh.hashed_objects]
         for v in slots:
             self.reference(v)
         held = [v.a[0] for v in sh.all if v.op == "moved"] + [v.sret for v in sh.all if v.op == "made" and any(
@@ -1284,6 +1294,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
 
     def field(self, base, off, size, lvalue=True):
         """base->field at off."""
+        if base.op == "made":       # of what a call returns
+            s = self.struct(base)
+            return f"{self.inline(base)[0]}.{self.fname(s, off, size)}", 16, self.ftype(s, off, size)
         off -= self.starts.get(base.n, (0,))[0]
         t = self.node(base)
         s = self.sfind(t.st) if t.st is not None else None
@@ -1357,6 +1370,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             return s.named[len(REF):-1] + "*"
         if (o := rings.at(self, s, off)) is not None:
             return rings.links(self, s, o) + "*"
+        if s.named == NAME and self.shape.hashed_objects and off in labels.TYPES:
+            return labels.TYPES[off]
         t = self.find(s.fields[(off, size)])
         if size < 4:
             if size == 1 and t.isbool and not t.notbool:
@@ -1771,6 +1786,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 by = self.call(by)[0].split("(")[0]
             ty = self.vtype(v)
             return f"Unk_As<{ty[:-1]}, {by}>({ex(a[0], 'void*')[0]})", 16, ty
+        if op == "hash" and v.imm is not None:
+            self.helpers.add("Unk_ReadBits")
+            return f"Unk_ReadBits<u{v.imm[1]}, {v.imm[2]}>({ex(a[0], 'const u8*')[0]}, {ex(a[1], 'u64')[0]})", 16, f"u{v.imm[1]}"
         if op == "hash":
             self.helpers.add("Unk_Hash")
             more = "" if a[1].op == "const" and a[1].imm == BASIS else ", " + ex(a[1], "u64")[0]
@@ -2395,7 +2413,19 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 texts.append(f"{EMPTY}()")
                 continue
             if x.op in ("temp", "made", "either"):
-                texts.append(self.inline(x)[0])
+                e = self.inline(x)[0]
+                if x.op == "temp" and x.imm[0] == NAME or x.op == "made" and x.sret.n in self.shape.hashed_objects:
+                    c = t.rstrip("&").removeprefix("const ")
+                    if t.endswith("&&"):
+                        raise LiftError("a name as " + t[:20])
+                    if c != NAME:
+                        self.addressed = True
+                        e = f"Unk_AddressOf({e})"
+                        if t.endswith("&"):
+                            e = f"*static_cast<{c}*>({e})"
+                        elif t not in ("void*", "const void*"):
+                            e = f"{'static' if t.endswith('*') else 'reinterpret'}_cast<{t}>({e})"
+                texts.append(e)
                 continue
             if x.op == "rvalue" and x.imm is None:
                 self.helpers.add("Unk_Temporary")
@@ -2482,7 +2512,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             if x.op in ("temp", "made", "either"):
                 e = self.inline(x)
                 types.append(f"const {e[2]}&" if x.op == "temp" and x.imm[1] == "make" else e[2])
-                self.byvalue.add(e[2])
+                if e[2] != NAME:
+                    self.byvalue.add(e[2])
                 texts.append(e[0])
                 continue
             e = self.ex(x)
@@ -2498,10 +2529,20 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             texts.append(e[0])
         return types, texts
 
+    def name_text(self, v) -> str:
+        """The text at the address v, whatever else its bytes could be."""
+        at = v.imm - self.env.base
+        raw = self.env.img[at:self.env.img.index(b"\0", at)]
+        if not all(32 <= c < 127 for c in raw):
+            raise LiftError("a name of other characters")
+        return '"' + raw.decode().replace("\\", "\\\\").replace('"', '\\"') + '"'
+
     def make(self, ty, value) -> str:
         """An object of the class ty built from a value."""
         if ty.startswith(REF):
             return f"{ty}({self.held(ty, value)})"
+        if ty == NAME:
+            return f"{ty}({self.name_text(value)})"
         if ty == PIA_RESULT and value.op == "const":
             return f"{ty}Value<{value.imm:#x}>()" if value.imm else f"{ty}Value<0>()"
         return f"{ty}({self.ex(value)[0]})"
@@ -2633,6 +2674,14 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 out.append(("scope", self.stmts(s[1], here + (0,)), here))
                 if was is not None:
                     self.objects[x.n] = was
+                continue
+            if k in ("make", "release") and s[1].imm == NAME:
+                if k == "release" or s[1].a[0].n not in self.shape.scoped:
+                    raise LiftError("a name out of its scope")
+                nm = self.object(s[1].a[0])
+                self.where(nm, here, "def")
+                self.once.add(nm)
+                out.append(("def", nm, NAME, f"\0({self.name_text(s[1].a[1])})", here))
                 continue
             if k == "release" or k == "make" and s[1].imm == REF and s[1].a[0].n not in self.shape.scoped:
                 x = s[1].a[0]
@@ -2822,6 +2871,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 elif self.by_reference and s[1].op == "callres":
                     e = self.call(s[1].a[0], s[1])[0]
                     out.append(("text", f"return {'*' if self.by_reference == 'result' else '&'}{e};", here))
+                elif s[1].op == "pair" and s[1].a[1].op == "nothing":
+                    out.append(("text", "return {};", here))
                 elif s[1].op == "pair":
                     parts = [self.ex(x, t) for x, t in zip(s[1].a, self.pair)]
                     parts = [self.cast(e, t)[0] if e[2] != t and e[0] != "nullptr" and x.op != "const" else e[0]
@@ -3644,7 +3695,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         out = []
         for k in (0, 1):
             vals = [b.term[1].a[k] for b in self.f.blocks if b.term[0] == "ret"]
-            known = [v for v in vals if v.op != "const"]
+            known = [v for v in vals if v.op not in ("const", "nothing")]
             if any(self.node(v).ptr for v in known):
                 out.append("void*")
             else:
@@ -3975,6 +4026,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     raise LiftError("two structs of one name")
                 used[nm] = s
         methods = {}
+        self.fatal = {id(cal) for t, (cal, _) in self.callees.items() if self.env.noreturn(t)}
         for cal, rt in self.callees.values():
             if cal.cls:
                 methods.setdefault(cal.cls, []).append((cal, rt))
@@ -4014,6 +4066,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if self.pair:
             x = d.structs[self.fret] = StructDecl()
             x.items = {8 * k: (SIZE.get(t, 8), f"{t} field_{8 * k:x}") for k, t in enumerate(self.pair)}
+            if any(b.term[0] == "ret" and b.term[1].a[1].op == "nothing" for b in self.f.blocks):
+                (a, b), nm = self.pair, self.fret
+                x.methods = {f"{nm}()": f"{nm}() : field_0(0) {{}}", f"{nm}({a}, {b})": f"{nm}({a} first, {b} second) : field_0(first), field_8(second) {{}}"}
         for g in self.built:
             nm = self.env.class_name(g)
             x = d.structs.setdefault(nm, StructDecl())
@@ -4134,7 +4189,15 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             d.raw[nm] = rings.text(nm)
         if "Unk_CountBy" in self.helpers:
             d.includes.add("<atomic>")
-        if self.classy or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
+        if self.shape.hashed_objects:
+            d.raw[NAME] = labels.CLASS
+            if NAME in methods:
+                raise LiftError("a name's functions")
+            d.structs.pop(NAME, None)
+            d.types.discard(NAME)
+            if self.addressed:
+                d.raw["Unk_AddressOf"] = labels.ADDRESS
+        if self.classy or NAME in d.raw or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
             d.includes.add("<functional>")
@@ -4256,7 +4319,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         for cal, rt in methods:
             key = f"{cal.name}({cal.text()}){' const' if cal.const else ''}"
             x.methods[cal.header + key] = f"{key};" if cal.kind else \
-                f"{cal.header}{'static ' if cal.static else ''}{cal.decl_ret or rt} {key};"
+                f"{cal.header}{'[[noreturn]] ' if id(cal) in self.fatal else ''}{'static ' if cal.static else ''}{cal.decl_ret or rt} {key};"
         for (off, size) in sorted(s.fields):
             if self.fits(s, off, size):
                 x.items[off] = (size, f"{self.ftype(s, off, size)} {self.known_field(s, off, size) or f'field_{off:x}'}")
@@ -4612,6 +4675,8 @@ class Decls:
             return None
         d.real = self.real
         d.includes, d.types = self.includes | o.includes, self.types | o.types
+        if {"<vector>", "<unordered_map>"} & (self.includes ^ o.includes):      # libc++'s own classes, and what stands for them
+            return None
         if any(f'"{k.header}"' in d.includes and {nm} & {*self.structs, *o.structs} for nm, k in KNOWN.items()):
             return None
         if f'"{argblocks.HEADER}"' in d.includes and argblocks.defined() & {*self.structs, *o.structs}:

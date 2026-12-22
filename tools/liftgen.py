@@ -38,9 +38,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
-from lift.emit import Emitter  # noqa: E402
 from lift import inserts, search  # noqa: E402
+from lift.emit import Decls, Emitter  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
+from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 
 ENV: Env | None = None
@@ -131,6 +132,8 @@ VARIANTS = [
     {"again": False},
     {"fresh": False},
     {"recursion": False},
+    {"parts": False},
+    {"ended": False},
     {"titles": False},
     {"regained": False},
     {"downcasts": False},
@@ -201,6 +204,12 @@ VARIANTS = [
     {"prebase": False},
     {"prebase": True},
     {"turned": False, "undup": False},
+    {"jumps": False},
+    {"evens": False},
+    {"goto": True},
+    {"wide": False},
+    {"inits": False},
+    {"inits": "all"},
 ]
 
 
@@ -225,6 +234,15 @@ def own_new(text: str, area: str) -> str:
             lines.insert(k, f"\n{NEW}\n")
             text = "".join(lines)
     return text
+
+
+INSTANCES = Instances()
+
+
+def build_instances(jobs=None, make=True):
+    """The table of vector's members (lift/templates.py), for NEX's allocator and the game's."""
+    INSTANCES.build({"nex": model_command("middleware/nex"), "own": model_command("game"),
+                     "heap": model_command("game")}, jobs, make)
 
 
 def setup():
@@ -279,6 +297,9 @@ def lift(addr: int, opts=None):
     if "insert" in opts:
         LAST[0] = inserts.Lifted(opts)
         return inserts.lift(addr, decoded(addr), ENV, opts)
+    if "instance" in opts:
+        d = Decls()
+        return d, INSTANCES.source(addr, opts["instance"], d)
     while True:
         (ENV.typed.add if opts.get("typed") else ENV.typed.discard)(addr - BASE)
         # the graph is the same for every `mut`
@@ -310,11 +331,15 @@ def lift(addr: int, opts=None):
                 opts["dup"] = 60        # a longer shared tail: clang merges the copies
             elif str(x).startswith("latch") and not opts.get("late"):
                 opts["late"] = True     # the loop's variables step after its test
+            elif str(x).startswith("a name") and opts.get("names", True):
+                opts["names"] = False   # used by more than one call
             elif str(x).startswith("type getter") and opts.get("types", True):
                 opts["types"] = False   # its class's type getter isn't written with it
             elif str(x).startswith(("goto", "loop exits")) and not opts.get("goto"):
                 opts["goto"] = True
                 opts["dup"] = 8
+            elif e.shape.hashed_objects and opts.get("names", True):
+                opts["names"] = False
             else:
                 raise
 
@@ -344,6 +369,10 @@ def unnamed_row(symbol: str):
     if m:                       # cut by its length: the `f` of a first f32 is a hexadecimal digit too
         m = re.fullmatch(r"Unk_([0-9a-f]+)", symbol[m.end():m.end() + int(m.group(1))])
         f = ENV.by_addr.get(int(m.group(1), 16)) if m else None
+        return f if f is not None and not f.name else None
+    a = INSTANCES.names.get(symbol)     # a container's member
+    if a is not None:
+        f = ENV.by_addr.get(a - BASE)
         return f if f is not None and not f.name else None
     # a constructor or destructor
     a = ENV.structor_names.get(symbol.replace("C1E", "C2E"))
@@ -531,6 +560,12 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             if r is not None:
                 return addr, r
             why, scored[:], broken[:] = "", [], []
+        for i in [] if variants or ENV.by_addr[addr - BASE].name else INSTANCES.find(
+                code, ENV.loads(addr), [ENV.by_addr[t].name for _, t in ENV.branches(addr - BASE) if t in ENV.by_addr]):
+            o = {"instance": i}
+            r = whole(own_new(text_of(addr, *lift(addr, o)), area), o)
+            if r is not None and r[0]:
+                return addr, r
         group = variants or VARIANTS
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
@@ -878,7 +913,8 @@ def cmd_write(args) -> int:
         if not row.name:
             if a - BASE in ENV.ctors and isinstance(_lift_job((a, found[a]))[1], str):
                 found[a] = {**found[a], "plain": True}
-            name = declared(a, found[a]) or ENV.symbol(a, found[a].get("plain"))
+            i = found[a].get("instance")
+            name = declared(a, found[a]) or (INSTANCES.symbol(a, i) if i else ENV.symbol(a, found[a].get("plain")))
             if name in by_name:
                 del found[a]
                 print(f"{a:#x}: {name} is taken")
@@ -1036,6 +1072,9 @@ def _check_file(x):
     path, area, addrs = x
     with tempfile.TemporaryDirectory(prefix="lift") as d:
         obj = Path(d) / "t.o"
+        for a, o in addrs.items():
+            if "instance" in o:
+                INSTANCES.symbol(a, o["instance"])
         r = subprocess.run(model_command(area) + ["-o", str(obj), "-c", str(path)], capture_output=True, text=True)
         if r.returncode:
             return next((x for x in r.stderr.splitlines() if "error:" in x), "?"), {}, {}
@@ -1118,6 +1157,7 @@ def main(argv=None) -> int:
         return refine(args.out, args.jobs, only={int(x, 16) for x in args.only.read_text().split()} if args.only else None)
     if args.cmd == "write":
         return cmd_write(args)
+    build_instances(getattr(args, "jobs", None), args.cmd == "search")
     if args.cmd == "try":
         areas = AreaMap(read_areas_csv(), "sword")
         area = area_at(areas, args.addr)

@@ -2748,7 +2748,7 @@ def test_arguments_that_nobody_passes():
 def test_what_a_function_without_a_result_leaves_in_x0():
     # if (a0) Unk_2000(a0); with 5 left in x0 on the other path
     words = [0xA9BF7BFD, 0x910003FD, cbz_x(0, 4), bl(3, CALLEE), 0xA8C17BFD, RET, 0x528000A0, 0xA8C17BFD, RET]
-    for ret, want in (("void", "void Unk_1000"), ("u64", "u64 Unk_1000")):
+    for ret, want in (("void", "void Unk_1000"), ("u64", "u32 Unk_1000")):
         _, func = lift(words, ["void*"], {"idle": False}, callees={CALLEE: Sig("Unk_2000", ["void*"], ret=ret)})
         assert want in func
 
@@ -2872,3 +2872,252 @@ def test_low_byte_of_a_register_as_a_value():
     words = [ldr_x(8, 0, 0), 0x72001D1F, 0xD360FD08, 0x1A9F07E9, 0xF100011F, 0x1A9F17E8, 0x0A090100, RET]
     _, func = lift(words, ["void*"])
     assert re.search(r"== 0 & (static_cast<bool>\(static_cast<u8>|.*!= 0)", func)
+
+
+
+
+def test_result_in_memory_read_after_a_branch():
+    # cbz x0, L; mov w8, #0; ret; L: str xzr, [x8]; ret
+    from lift import env
+
+    def takes_x8(*words):
+        e = object.__new__(env.Env)
+        e.by_addr, e.sizes, e._x8, e.img = {}, {0: 4 * len(words)}, {}, struct.pack(f"<{len(words)}I", *words)
+        return e.takes_x8(BASE)
+    assert takes_x8(cbz_x(0, 3), 0x52800008, RET, str_x(31, 8, 0), RET)
+    assert takes_x8(b(2), RET, str_x(31, 8, 0), RET)
+    assert not takes_x8(cbz_x(0, 3), 0x52800008, RET, 0x52800008, str_x(31, 8, 0), RET)
+
+
+def test_method_that_does_not_return(monkeypatch):
+    # if (a1 >= 16) self->Throw(); self->field_8 = a1;, with the call at the end
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == CALLEE)
+    words = [0xA9BF7BFD, 0x910003FD, 0xF100403F, 0x54000082, str_x(1, 0, 8), 0xA8C17BFD, RET, bl(7, CALLEE)]
+    decls, _ = lift(words, ["void*", "u64"], callees={CALLEE: Sig("Throw", [], cls="Unk_7", const=True)})
+    assert re.search(r"\[\[noreturn\]\] void Throw\(\) const;", decls)
+
+
+def onto(op, at, end):
+    """The word of a cbz, cbnz, tbz or b.cond at index `at` to the one at `end`."""
+    return op | (end - at & (0x3FFF if op >> 25 & 0x3F == 0x1B else 0x7FFFF)) << 5
+
+
+SAVE, LOAD = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3], [0xA9417BFD, 0xA8C24FF4, RET]
+
+
+def test_jump_past_a_test_that_a_constant_passes():
+    # n = a1 < 16 ? 2 * a1 : 64; *self = n ? f(n) : nullptr;, where 64 goes straight to the call
+    words = [*SAVE, 0xF100403F, onto(0x54000002, 5, 9), 0xD37FF821, onto(0xB4000001, 7, 13), b(2), 0xD2800801, 0xAA0103E0,
+             bl(11, CALLEE), b(2), 0xD2800000, str_x(0, 19, 0), *LOAD]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u64"], ret="void*")}}
+    _, func = lift(words, ["void*", "u64"], {"unthread": True, "ret": "void"}, **env)
+    assert re.search(r"else \{\n\s+(\w+) = 0x40;\n\s+\}\n.*\n\s+if \(\1 != 0\) \{\n\s+void\* r0 = Unk_2000\(\1\);", func)
+    _, func = lift(words, ["void*", "u64"], {"unthread": True, "jumps": False}, **env)
+    assert "!= 0" not in func
+
+
+def test_jump_past_a_test_that_another_one_answers():
+    # if (a1 < 5) f(); else h(); if (a1 < 7) g(self); k(self);
+    f, g, h, k = (CALLEE + 0x100 * i for i in range(4))
+    words = [*SAVE, 0x2A0103F4, 0x7100169F, onto(0x54000003, 6, 17), bl(7, h), 0x71001E9F, onto(0x54000002, 9, 12), 0xAA1303E0,
+             bl(11, g), 0xAA1303E0, bl(13, k), *LOAD, bl(17, f), b(-8)]
+    env = {"callees": {f: Sig("F", []), g: Sig("G", ["void*"]), h: Sig("H", []), k: Sig("K", ["void*"])}}
+    _, func = lift(words, ["void*", "u32"], {"unthread": True, "ret": "void"}, **env)
+    assert re.search(r"if \(a1 < 5\) \{\n\s+F\(\);\n\s+\} else \{\n\s+H\(\);\n\s+\}\n\s+if \(a1 < 7\) \{\n\s+G\(a0\);\n\s+\}\n\s+K\(a0\);\n\}", func)
+
+
+def test_jump_past_a_test_of_a_variable_that_had_a_constant():
+    # int i = -1; if (a1) { i = f(); h(i); } if (i < 0) g(self); k(self);
+    f, g, h, k = (CALLEE + 0x100 * i for i in range(4))
+    words = [*SAVE, onto(0xB4000001, 4, 9), bl(5, f), 0x2A0003F4, bl(7, h), onto(0x36F80014, 8, 11), 0xAA1303E0, bl(10, g),
+             0xAA1303E0, bl(12, k), *LOAD]
+    env = {"callees": {f: Sig("F", [], ret="s32"), g: Sig("G", ["void*"]), h: Sig("H", ["s32"]), k: Sig("K", ["void*"])}}
+    _, func = lift(words, ["void*", "void*"], {"unthread": True, "ret": "void"}, **env)
+    assert re.search(r"else \{\n\s+(\w+) = \S*-1\)?;\n\s+\}\n\s+if \(.*\b\1\b.* < 0\) \{\n\s+G\(a0\);\n\s+\}\n\s+K\(a0\);\n\}", func)
+
+
+def test_two_ways_out_of_a_loop_with_one_value():
+    # p = self->begin; for (; p != self->end; ++p) if (*p == a1) break; return p[1];, with the end in x8 after the last one
+    words = [ldr_x(8, 0, 0), ldr_x(9, 0, 8), 0xEB09011F, onto(0x54000000, 3, 9), ldr_w(10, 8, 0), 0x6B01015F, onto(0x54000000, 6, 10),
+             0x91001108, b(-6), 0xAA0903E8, ldr_w(0, 8, 4), RET]
+    _, func = lift(words, ["void*", "u32"], {"ended": False})
+    assert re.findall(r"return (\w+)\[1\];", func) == ["p2"] and "p3" not in func
+    assert "p3 = p1;" in lift(words, ["void*", "u32"], {"evens": False, "ended": False})[1]
+
+
+def named(i, at=0):
+    """The words from index `i` on that make a hashed name of Text's string at sp + `at`."""
+    return [0xD29309E8, 0xF2BC35A8, 0xF2C2B9A8, 0xF2FCCB28, str_x(8, 31, at), 0x10000008 | (BASE + 0x8000 - ADDR - 4 * i - 20) // 4 << 5,
+            str_x(8, 31, at + 8), 0x528001E8, str_x(8, 31, at + 0x10), str_x(31, 31, at + 0x18)]
+
+
+def dropped(at=0):
+    """What a hashed name's destructor comes to: the string object released through slot 3 of the vtable at 0x48."""
+    return [ldr_x(0, 31, at + 0x18), cbz_x(0, 5), 0xF8448C08, 0xF9400D08, 0xD63F0100, str_x(31, 31, at + 0x18)]
+
+
+FRAME_60, UNFRAME_60 = [0xD10183FF, 0xA9044FF4, 0xA9057BFD, 0x910143FD, 0xAA0003F3], [0xA9457BFD, 0xA9444FF4, 0x910183FF, RET]
+NAMED = 'Unk_5cfaf0_Name("some_name_of_12")'
+
+
+def test_hashed_name_made_for_one_call(monkeypatch):
+    # f(self, "some_name_of_12");
+    monkeypatch.setitem(globals(), "Env", Text)
+    words = [*FRAME_60, *named(5), 0xAA1303E0, 0x910003E1, bl(17, CALLEE), *dropped(), *UNFRAME_60]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*", "void*"])}}
+    text, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert f"    Unk_2000(a0, Unk_AddressOf({NAMED}));\n}}" in func and "vf3" not in func
+    assert "struct Unk_5cfaf0_Name {" in text
+    _, func = lift(words, ["void*"], {"ret": "void", "names": False}, **env)
+    assert "Unk_5cfaf0_Name" not in func and "vf3" in func
+    words[5] ^= 0x20            # some other number: no hash of this string
+    assert "Unk_5cfaf0_Name" not in lift(words, ["void*"], {"ret": "void"}, **env)[1]
+
+
+def test_hashed_name_that_a_call_returns_is_read_once(monkeypatch):
+    # u64 v = g(self, "some_name_of_12").field_0; h(); self->field_8 = v;
+    monkeypatch.setitem(globals(), "Env", Text)
+    monkeypatch.setattr(Text, "takes_x8", lambda self, t: t == CALLEE)
+    words = [*FRAME_60, *named(5), 0xAA1303E0, 0x910003E1, 0x910083E8, bl(18, CALLEE), ldr_x(20, 31, 0x20), *dropped(0x20), *dropped(),
+             bl(32, CALLEE + 0x100), str_x(20, 19, 8), *UNFRAME_60]
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("G", ["void*", "void*"], ret="Unk_5cfaf0_Name"),
+                                                               CALLEE + 0x100: Sig("H", [])})
+    assert re.search(r"u64 (\w+) = G\(self, Unk_AddressOf\(" + re.escape(NAMED) + r"\)\)\.field_0;\n\s+H\(\);\n\s+self->field_8 = \1;", func)
+
+
+def test_member_read_again_after_a_hashed_name_ends(monkeypatch):
+    # self->field_8 = f(self, "some_name_of_12"); h(self->field_8);, where the way past the release has it still
+    monkeypatch.setitem(globals(), "Env", Text)
+    end = dropped()
+    words = [*FRAME_60, *named(5), 0xAA1303E0, 0x910003E1, bl(17, CALLEE), 0xAA0003F4, str_x(0, 19, 8), end[0], cbz_x(0, 6), *end[2:],
+             ldr_x(20, 19, 8), 0xAA1403E0, bl(28, CALLEE + 0x100), *UNFRAME_60]
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("F", ["void*", "void*"], ret="void*"),
+                                                               CALLEE + 0x100: Sig("H", ["void*"])})
+    assert func.count("self->field_8") == 2 and "H(self->field_8);" in func and " if " not in func
+
+
+def test_hashed_names_of_two_paths(monkeypatch):
+    # if (a1) f(self, "some_name_of_12"); else f(self, "some_name_of_13");, whose calls clang made one
+    from lift.labels import fnv
+    monkeypatch.setattr(Text, "data", lambda self, a: ("str", f"some_name_of_1{(a - BASE - 0x8000) // 16 + 2}"))
+    init = Text.__init__
+
+    def two(self, *a, **kw):
+        init(self, *a, **kw)
+        self.img += b"some_name_of_13\0"
+    monkeypatch.setattr(Text, "__init__", two)
+    monkeypatch.setitem(globals(), "Env", Text)
+
+    def made(i, n):
+        """The name's hash in x8, and its text's address in x9."""
+        x = fnv(b"some_name_of_1%d" % n)
+        return [0xD2800008 | (x & 0xFFFF) << 5, *(0xF2800008 | k << 21 | (x >> 16 * k & 0xFFFF) << 5 for k in (1, 2, 3)),
+                0x10000009 | (BASE + 0x8000 + 16 * (n - 2) - ADDR - 4 * i - 16) // 4 << 5]
+    words = [*FRAME_60, onto(0xB4000001, 5, 12), *made(6, 2), b(6), *made(12, 3), str_x(8, 31, 0), str_x(9, 31, 8), 0x528001E8, 0xA9017FE8,
+             0xAA1303E0, 0x910003E1, bl(23, CALLEE), *dropped(), *UNFRAME_60]
+    _, func = lift(words, ["void*", "void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*", "void*"])})
+    assert sorted(re.findall(r'Unk_2000\(a0, Unk_AddressOf\(Unk_5cfaf0_Name\("(\w+)"\)\)\);', func)) == ["some_name_of_12", "some_name_of_13"]
+
+
+def test_result_made_wider_before_the_next_call():
+    # s64 n = f(); g(); self->field_8 = n;, where an s32 would be made wider after g()
+    f, g = CALLEE, CALLEE + 0x100
+    env = {"callees": {f: Sig("F", [], ret="s32"), g: Sig("G", [])}}
+    words = [*SAVE, bl(4, f), 0x93407C14, bl(6, g), str_x(20, 19, 8), *LOAD]
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert re.search(r"s64 (\w+) = static_cast<s64>\(F\(\)\);\n\s+G\(\);\n\s+self->field_8 = \1;", func)
+    words[5:8] = [0x2A0003F4, bl(6, g), 0x93407E88]
+    words.insert(8, str_x(8, 19, 8))
+    assert re.search(r"s32 (\w+) = F\(\);", lift(words, ["void*"], {"ret": "void"}, **env)[1])
+
+
+def test_struct_filled_for_a_call_in_its_members_order():
+    # S s; s.field_0 = 0; s.field_8 = self; s.field_10 = self->field_8; f(&s);, which clang stores last to first
+    words = [*FRAME_60, ldr_x(8, 19, 8), str_x(8, 31, 0x10), str_x(19, 31, 8), str_x(31, 31, 0), 0x910003E0, bl(10, CALLEE), *UNFRAME_60]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"])}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert re.findall(r"l0\.(\w+) = ", func) == ["field_0", "field_8", "field_10"]
+    _, func = lift(words, ["void*"], {"ret": "void", "inits": False}, **env)
+    assert re.findall(r"l0\.(\w+) = ", func) == ["field_10", "field_8", "field_0"]
+
+
+def test_argument_made_wider_before_an_address():
+    # and x1, x1, #1 between the load of p and p + 0x60
+    words = [0xF9400408, 0x92400021, 0x91018100, 0x14000000 | (CALLEE - ADDR - 12) // 4]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*", "u64"])}}
+    _, func = lift(words, ["void*", "u64"], **env)
+    assert re.search(r"u64 (\w+) = a1 & 1;\n.*Unk_2000\(.*, \1\);", func)
+    assert "a1 & 1);" in lift(words, ["void*", "u64"], {"wide": False}, **env)[1]
+
+
+def test_first_lane_of_a_returned_vector():
+    # float32x4_t v = f(); self->field_8 = v[0]; self->field_c = v[1];
+    words = [*SAVE, bl(4, CALLEE), 0xBD000A60, 0x5E0C0401, 0xBD000E61, *LOAD]
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", [], ret="float32x4_t")})
+    assert re.search(r"vgetq_lane_f32\((\w+), 0\);\n.*vgetq_lane_f32\(\1, 1\)", func)
+
+
+def test_number_read_bit_by_bit():
+    # u32 n = 0; for (i = 4; i > 0; --i) { n <<= 1; if (bit(*a1 + i - 1)) n |= 1; } return n;, unrolled
+    def bit(k, rd):
+        """Bit x9 + k of the bytes at x0 in w<rd>."""
+        return [add_x(10, 9, k), 0xD343FD4C, 0x386C680C, 0x1200094D, 0x1ACD210D, 0x6A0C01BF, 0x1A9F07E0 | rd]
+    words = [ldr_x(9, 1, 0), 0x52800028, *bit(3, 14), *bit(2, 15), 0x331F01CF, *bit(1, 14), 0x331F05EE, *bit(0, 15), 0x331F09CF, 0x2A0F03E0, RET]
+    text, func = lift(words, ["void*", "void*"])
+    assert re.search(r"return .*Unk_ReadBits<u32, 4>\(static_cast<const u8\*>\(a0\), ", func) and "inline T Unk_ReadBits(" in text and " | " not in func
+
+
+def test_vector_kept_over_a_release_is_the_result():
+    # if (p) { v = p->field_b0; p->Release(); return v; } return {};, with p's null left in x0
+    words = [0xA9BE7BFD, 0x910003FD, 0xF9400000, cbz_x(0, 9), 0xF8448C08, 0xF9400D08, 0x3CC68000, 0x3D8007E0, 0xD63F0100, 0x3DC007E0,
+             0xA8C27BFD, RET, 0x6F00E400, 0xA8C27BFD, RET]
+    _, func = lift(words, ["void*"])
+    assert func.startswith("float32x4_t ") and "vf3();" in func and "return vdupq_n_f32(0.0f);" in func
+
+
+def test_second_result_only_where_the_first_is_true():
+    # if (p) return {1, p + 0x10}; return {0};, which leaves x1 alone
+    text, func = lift([ldr_x(8, 0, 0), cbz_x(8, 4), add_x(1, 8, 0x10), 0x52800020, RET, 0xAA1F03E0, RET], ["void*"])
+    assert "return {};" in func and re.search(r"return \{1, .*\};", func)
+    assert "Unk_1000_Return() : field_0(0) {}" in text
+
+
+def test_stores_of_a_constructor_in_its_members_order():
+    # field_10 is stored first; `head = this` comes after what's stored to this
+    words = [0xB900101F, 0xA9007C01, str_x(1, 0, 0x18), RET]
+    assert re.findall(r"->(\w+) = ", lift(words, ["void*", "u64"], {"inits": "all", "zeroes": False})[1]) == ["field_0", "field_8", "field_10", "field_18"]
+    assert re.findall(r"->(\w+) = ", lift(words, ["void*", "u64"], {"zeroes": False})[1])[0] == "field_10"
+
+
+def test_member_of_a_vector_instantiated():
+    """What has the shape of vector<T>::reserve is an instantiation of it, for a placeholder element."""
+    import shapes
+    from lift.templates import PLACEHOLDER, Instances
+
+    head = f"_ZNSt3__16vectorI5{PLACEHOLDER}21Unk_2771620_AllocatorIS1_EE"
+    assert [Instances.member_of(head + x, "vector") for x in ("21__push_back_slow_pathIRKS1_EEvOT_", "C1ERKS4_", "7reserveEm", "8__appendEm",
+                                                    "8__appendEmRKS1_", "5beginEv")] == [0, 3, 7, 9, 10, None]
+    code = struct.pack("<30I", *[0xD503201F] * 30)
+    t = Instances()
+    t.table["own", shapes.shape(code)] = i = ("vector", "own", "plain", 0x10, 8, 7, head + "7reserveEm")
+    assert t.find(code) == [i]
+    assert t.find(code[:80]) == []
+    d = Decls()
+    text = t.source(0x7100001230, i, d)
+    assert text == ("template void std::vector<Unk_1230_T, Unk_2771620_Allocator<Unk_1230_T>>::reserve(size_t);\n")
+    assert "struct alignas(8) Unk_1230_T {\n    u8 _0[0x10];\n};" in d.text()
+    assert t.symbol(0x7100001230, i) == head.replace("5Unk_T", "10Unk_1230_T") + "7reserveEm"
+    assert t.names[t.symbol(0x7100001230, i)] == 0x7100001230
+    assert d.merged(Decls()) is None
+    m = ("map", "own", "of rh", 0, 8, 0, "_ZNSt3__113unordered_mapIm5Unk_TNS_4hashImEEixEOm")
+    text = t.source(0x7100001230, m, d := Decls())
+    assert text.startswith("template Unk_1230_T& std::unordered_map<u64, Unk_1230_T, ") and "::operator[](u64&&);" in text
+    assert "    Unk_239a418_Ref<Unk_1230_T_Object> field_0;\n    u32 field_8;\n" in d.text()
+    t.table["nex", shapes.shape(code)] = c = ("vector", "nex", "class bw", 0, 8, 7, head + "7reserveEm")
+    assert t.find(code, ["Unk_5000"]) == [(*c, "Unk_5000"), i]
+    assert t.find(code) == [i]
+    t.table["own", shapes.shape(code)] = m
+    calls = ["_ZNSt3__112__hash_tableINS_17__hash_value_typeIm8Unk_4560EENS_3xyzE6rehashEm"]
+    assert t.find(code, [], calls) == [(*m, "Unk_4560")]
+    t.source(0x7100001230, (*c, "Unk_5000"), d := Decls())
+    assert "    virtual ~Unk_5000();\n" in d.text() and "    u8 field_8;\n    u64 field_10;\n" in d.text()

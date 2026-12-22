@@ -461,6 +461,19 @@ class Env:
     def class_name(group: int) -> str:
         return f"Unk_{group:x}"
 
+    def loads(self, a: int) -> list[str]:
+        """The classes whose vtables' addresses the function at a (absolute) loads."""
+        pages, out = {}, {}
+        for _, mn, ops in A.decode(self.img, a - BASE, self.sizes[a - BASE], BASE):
+            if mn == "adrp":
+                pages[ops[0]] = int(ops[1].lstrip("#"), 0)
+            elif mn == "ldr" and len(ops) == 2 and (m := re.fullmatch(r"\[(x\d+), #(0x[0-9a-f]+|\d+)\]", ops[1])) \
+                    and m.group(1) in pages:
+                v = self.dyn.slots.get(pages[m.group(1)] + int(m.group(2), 0) - BASE)
+                if v in self.groups:
+                    out[self.class_name(v)] = True
+        return [*out]
+
     def stored(self, a):
         """The groups whose vptr the function at a stores at [x0], in order (straight-line reading)."""
         regs, out, this = {}, [], {"x0": 0}
@@ -1129,21 +1142,34 @@ class Env:
         if r in self.by_addr and self.by_addr[r].name and nontrivial(self.callee(t).ret or ""):
             return True
         if r not in self._x8:
-            v = False
-            for _, mn, ops in A.decode(self.img, r, min(self.sizes.get(r, 0), 0x400), BASE):
-                if mn in ("bl", "blr", "b", "br", "ret"):
-                    if mn == "b" and len(ops) == 1:         # a tail call hands it on
-                        u = int(ops[0].lstrip("#"), 0)
-                        v = not t <= u < t + self.sizes.get(r, 0) and self.takes_x8(u)
-                    break
+            self._x8[r] = False         # recursion
+            self._x8[r] = self.reads_x8(r)
+        return self._x8[r]
+
+    def reads_x8(self, r: int) -> bool:
+        """Whether x8 is live where the function at r starts: read on some path before it's written."""
+        size = self.sizes.get(r, 0)
+        code = {a: (mn, ops) for a, mn, ops in A.decode(self.img, r, min(size, 0x2000), BASE)}
+        work, seen = [r + BASE], set()
+        while work:
+            a = work.pop()
+            while a in code and a not in seen:
+                seen.add(a)
+                mn, ops = code[a]
                 reads, writes = A.access(mn, ops)
                 if any(n == 8 for n, *_x in reads):
-                    v = True
+                    return True
+                if mn in ("ret", "br") or any(n == 8 for n, *_x in writes):     # a call writes it too
                     break
-                if any(n == 8 for n, *_x in writes):
-                    break
-            self._x8[r] = v
-        return self._x8[r]
+                if mn == "b":
+                    a = int(ops[-1].lstrip("#"), 0)
+                    if a not in code and not r <= a - BASE < r + size and self.takes_x8(a):     # a tail call hands it on
+                        return True
+                    continue
+                if mn.startswith(("b.", "cb", "tb")):
+                    work.append(int(ops[-1].lstrip("#"), 0))
+                a += 4
+        return False
 
     def find_noreturns(self):
         """The callees some function ends in a `bl` to. One with a `ret` comes back: where such a call is
