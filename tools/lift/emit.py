@@ -2452,6 +2452,8 @@ class Emitter(Ctors):
                 c = self.cond(s[2])[0]
                 self.mention(c, here)
                 out.append(("dowhile", body, c, here))
+            elif k == "spin":
+                out += self.cas(s[1], here, s[2:])
             elif k == "while":
                 c = self.cond(s[1])[0]
                 self.mention(c, here)
@@ -2477,8 +2479,9 @@ class Emitter(Ctors):
                 self.mention(t[3], here)
         return out
 
-    def cas(self, v, here):
-        """`T c0 = expected; bool v0 = __atomic_compare_exchange_n(&x, &c0, ...)`: c0 is the value found."""
+    def cas(self, v, here, spin=None):
+        """`T c0 = expected; bool v0 = __atomic_compare_exchange_n(&x, &c0, ...)`: c0 is the value found.
+        `spin` (Shaper.spin): until it's done, with a new value made from what c0 (a phi) is then."""
         off, size, _, order, weak = v.imm
         lhs = self.field(v.a[0], off, size)
         ty = lhs[2] if lhs[2] != "bool" else "u8"
@@ -2489,6 +2492,17 @@ class Emitter(Ctors):
         e, new = self.ex(v.a[1], ty), self.ex(v.a[2], ty)
         self.names[v.n] = (nm, 16, ty)
         self.casok[v.n] = ok
+        if spin:
+            phi, new = spin
+            self.names[phi.n] = (nm, 16, ty)
+            new = self.ex(new, ty)
+            c = (f"!__atomic_compare_exchange_n(&{lhs[0]}, &{nm}, {new[0]}, {'true' if weak else 'false'}, "
+                 f"__ATOMIC_{order}, __ATOMIC_{fail})")
+            self.types[nm] = ty
+            self.where(nm, here, "def")
+            self.mention(e[0], here)
+            self.mention(c, here)
+            return [("def", nm, ty, e[0], here), ("while", c, [], here)]
         for n, t, x in ((nm, ty, e[0]), (ok, "bool", f"__atomic_compare_exchange_n(&{lhs[0]}, &{nm}, {new[0]}, "
                                          f"{'true' if weak else 'false'}, __ATOMIC_{order}, __ATOMIC_{fail})")):
             self.types[n] = t

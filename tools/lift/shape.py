@@ -3155,9 +3155,18 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
     def guards(self, stmts):
         """`set p = init; if (c0) do { ...; p = next } while (c)` as a while loop."""
         out = []
-        for s in stmts:
+        for i, s in enumerate(stmts):
+            if s[0] == "if" and not s[3] and out and out[-1][0] == "atomic" and stmts[i + 1:i + 3] and stmts[min(
+                    i + 2, len(stmts) - 1)][0] == "dowhile" and s[2] == stmts[i + 3:] and self.leaves(s[2]):
+                spin = self.spin(out[-1], self.negate(s[1]), [stmts[i + 1]], stmts[i + 2])      # both ways return
+                if spin is not None:
+                    return [*out[:-1], spin, *s[2]]
             if s[0] == "if" and not s[3] and s[2] and s[2][-1][0] == "dowhile":
                 pre, d = s[2][:-1], s[2][-1]
+                spin = self.spin(out[-1], s[1], pre, d) if out else None
+                if spin is not None:
+                    out[-1] = spin
+                    continue
                 if all(x[0] == "set" for x in pre):
                     init = {x[1].n: x[2] for x in pre}
                     nxt = {x[1].n: x[2] for x in d[3]}
@@ -3168,6 +3177,29 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                         continue
             out.append(s)
         return out
+
+    def spin(self, s, c0, pre, d):
+        """`T c = x; while (!compare_exchange(&x, &c, f(c))) {}`, of which clang wrote the first pass in front."""
+        if s[0] != "atomic" or s[1].imm[2] != "cas" or len(pre) != 1 or len(d[3]) != 1 \
+                or not d[1] or d[1][0][0] != "atomic" or [x for x in d[1][1:] if x not in d[3]]:
+            return None
+        a, b, p = s[1], d[1][0][1], pre[0][1] if pre[0][0] == "set" else None
+        (x, i), (y, j) = self.based(a.a[0], a.imm[0]), self.based(b.a[0], b.imm[0])
+        if a.imm[1:] != b.imm[1:] or i != j or not self.same(x, y) or p is None or d[3][0][1] is not p or self.resolve(b.a[1]) is not p \
+                or self.resolve(pre[0][2]) is not a or self.resolve(d[3][0][2]) is not b or not self.fails(c0, a) or not self.fails(d[2], b):
+            return None
+        new = a.a[2] if self.same(a.a[2], b.a[2]) else self.loop_cond(a.a[2], b.a[2], {p.n: a.a[1]}, {p.n: p})
+        return None if new is None else ("spin", a, p, new)
+
+    def fails(self, c, v) -> bool:
+        """Whether c says that the exchange v failed."""
+        turned = False
+        c = self.resolve(c)
+        while c.op in ("lnot", "trunc", "zext", "bool") or c.op == "cond" and c.imm[0] in ("eq", "ne") and self.resolve(
+                c.a[1]).op == "const" and self.resolve(c.a[1]).imm in (0, 1):
+            turned ^= c.op == "lnot" or c.op == "cond" and (c.imm[0] == "eq") != bool(self.resolve(c.a[1]).imm)
+            c = self.resolve(c.a[0])
+        return turned and c.op == "casok" and self.resolve(c.a[0]) is v
 
     def loop_cond(self, c0, c1, init, nxt):
         """The condition over the loop's phis that is c0 on entry and c1 at the latch."""
