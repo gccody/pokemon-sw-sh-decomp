@@ -137,6 +137,12 @@ class Walk:
         return True
 
 
+TEMPORARY = """template <typename T>
+inline T* Unk_Temporary(T&& value) {
+    return &value;
+}"""
+
+
 class Spawns:
     """The part of `Shaper` that finds them."""
 

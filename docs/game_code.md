@@ -4443,6 +4443,41 @@ Objects on the stack, and what a function ends with (`blocks.py`, `untailed.py`,
 - `guards`: a function that checks its arguments with a macro has a `return` for
   each check, which clang merges.
 
+References and what's made to be held by one:
+
+- **Creators** (`creators.py`). `Unk_790260_Owner::Create<T>` is written as the template's body
+  on the project's own headers, as `src/gflib3/families/Unk_790260.cpp` is: only T differs. Its members
+  come from what its inlined constructor stores. A T with more virtual functions than `Unk_23f4660`
+  has a class in between that sets the first few members; the search tries how many (`parent`).
+- **Copies** (`refs.py`, `tests_other`). `Ref(const Ref& other)` tests `other.m_ptr`, which clang doesn't
+  connect with the pointer it has loaded: the null path passes the register on (`mov x0, x20`), where one made
+  from a pointer passes `xzr`. The lifter reads from the null path which of the two it was, and writes a copy
+  as `Unk_Copied(member)`, or as the class's copy constructor. `again` makes all of them one or the other.
+- **What a factory is given** (`spawns.py`). An argument that `Unk_New::Create` forwards by reference is a
+  temporary made after the `Unk_New`, so it has the lower stack slot (`Unk_Temporary`).
+- **Walks of a tree** (`recursion.py`). A function that ends in a call of itself for the next node, with a
+  reference held around the call, has a loop for the null node only. It's a call again here. The node's
+  parameter has to be a class's pointer: with `void*`, clang drops the null path. Placeholders with a name
+  that says `void*` are in `refine --out`'s list of names to change.
+- **Factories of derived classes** (`creators.py`, `factory`). `Unk_New::Create<T>` of a T whose base class's
+  constructor takes references by value (`BASES`: `Unk_23f43c8`, `Unk_23d4470`) is that template's body too, with
+  T's constructor inherited. The references are moved out of Create's arguments, and dropped once T is made. A
+  reference moved out of any other `Ref<T>&&` parameter is written as such a move (`taken`).
+- **Names of states** (`titles.py`). A reference member that takes over a string made from a literal is set by an
+  inline function: its temporary has the first stack slot, before the caller's own (`Unk_Titled`).
+- **Objects of one slot** (`slots.py`, `regained`). A heap's scope (`Unk_65da00_Scope`) often has the slot of an
+  earlier pointer with its scope. They're two objects, and each gets a block of its own: clang only shares a slot
+  between objects whose scopes have ended. So do two calls' results in one slot.
+- **Messages** (`messages.py`). The functions that make their channel's message from a command, and send it
+  or keep it, are written with `Unk_6b8ad0_Message<T>` from `src/gflnet3`. The message is a temporary of the
+  expression that uses it, and its destructor is the class's.
+- **Followers of states** (`news.py`). A state makes the next one from its allocator (`Unk_e7c160`) and two
+  references, in an inline member template of the states' base: `Unk_e7c160_New<T>(self)`, which takes the
+  references by value and drops them after the new state is counted. A function of `Unk_New` whose class isn't
+  known gets the same functions under its own name.
+- **Objects of interfaces** (`downcasts`). The object of the interface at 0x50 is reached through a number
+  (`reinterpret_cast<u64>(p) - 0x50`). With pointer arithmetic clang finds the object the interface came from.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
 placeholder name has fewer parameters than their code reads (`argument x1 not in

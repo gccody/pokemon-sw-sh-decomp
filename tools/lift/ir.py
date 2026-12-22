@@ -193,6 +193,7 @@ def disasm(code: bytes, addr: int):
 
 RETS = ("ret_x0", "ret_x1", "ret_d0", "ret_d1", "ret_d2", "ret_d3")     # what may be the result, on each `ret`
 TRAPS = (0xE7FFDEFE, 0xD4200020)
+OBJECT = 0x50       # where a reference-counted object has the interface that gives its type
 
 
 class Builder:
@@ -204,7 +205,7 @@ class Builder:
         from . import vectors
         self.vectors, self.vecs, self.calls = vectors, vecs, calls
         self.elems = elems      # `x->field` of an array's element, not the first of a row
-        self.casts = casts      # casts down from every member a load stepped to (`back`)
+        self.casts = casts      # casts down from every member a load stepped to (`back`), or "object": from OBJECT
         self.code, self.addr, self.env, self.undup, self.tails, self.least = code, addr, env, undup, tails, least
         self.f = Func(addr, len(code))
         self.const_memo = {}
@@ -1025,9 +1026,10 @@ class Builder:
     def back(self, v):
         """The object of the member that a load in another block stepped v to (`ldr x8, [x20, #0x50]!`),
         where the function gets back from there (`sub x0, x20, #0x50`, `ldr x8, [x20, #-8]!`): clang would
-        have kept the object otherwise, so the source has a pointer to the member and casts it down."""
-        if v.op != "add" or v.imm != "step" or v.blk is self.cur or not (
-                self.negative or v.a[1].imm in self.backs or self.casts and not v.a[1].imm >> 63):
+        have kept the object otherwise, so the source has a pointer to the member and casts it down. The
+        interface that reference-counted objects have at 0x50 is cast down wherever a member is read from it."""
+        if v.op != "add" or v.blk is self.cur or not (self.casts and v.a[1].imm == OBJECT or v.imm == "step" and (
+                self.negative or v.a[1].imm in self.backs or self.casts is True and not v.a[1].imm >> 63)):
             return None
         return self.new("add", [v, self.const(-v.a[1].imm, 8)], 8)
 

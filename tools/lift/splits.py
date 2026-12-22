@@ -102,7 +102,8 @@ class Splits:
                 # a call is what LLVM splits; and no source writes to an address near zero
                 if not gone or k and not any(v.op == "call" or v.op == "store" and self.resolve(v.a[0]).op == "const" for v in gone):
                     continue
-                if not any(self.resolve(x).op == "const" and self.resolve(y).op != "const" for v in gone for x, y in zip(v.a, seen[v.n].a)):
+                if not any(self.resolve(x).op == "const" and self.resolve(y).op != "const" for v in gone for x, y in zip(v.a, seen[v.n].a)) \
+                        and not (self.counted_first(t, p) and any(self.resolve(x) is p for v in gone for x in v.a)):
                     continue
                 if self.join_split(f, t, a, p, seen, gone, k):
                     return True

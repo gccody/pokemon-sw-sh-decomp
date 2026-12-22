@@ -27,8 +27,10 @@ from .literals import literals
 from .locks import Locks
 from .lookups import lookups
 from .members import Members
+from .news import News
 from .nullpaths import NullPaths
 from .order import arrange, carried
+from .recursion import Recursion
 from .refs import Refs
 from .reroll import Reroll
 from .slots import Slots
@@ -62,7 +64,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members, Compared, Spawns, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes):
+class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -77,18 +79,21 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "guards": False, "second": True, "zeroes": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.null_pointers = set()  # the stores of zero that are a pointer's (zeroes.py)
         self.laid = {}              # where in the frame the temporaries were (temps.py)
+        self.regains = False        # slots.py told objects of one slot apart
         self.nulled = set()         # the zeros that a pointer known to be null is
+        self.on_null = set()        # the pointers that the null path uses all the same (refs.py's `again`)
         self.ready = None           # the state before decide(), for the next `mut`
         self.memory = False         # the result is returned in memory (x8)
         self.returned = None        # and each return has its value (temps.py)
         self.result_class = None
         self.temp_classes, self.destroyed = set(), set()
         self.taken = set()          # calls whose reference is given up at once
+        self.newly = {}             # the functions of Unk_New that news.py's templates call -> the class of the object
         self.spawned = {}           # the inline templates of spawns.py that are called -> their texts
         self.locked = {}            # the type getters of locks -> the address of one that isn't inline
         self.twice = set()          # loads written in both places that use them
@@ -808,6 +813,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                 for r in RETS:
                     if hasattr(f, r) and hasattr(j, r) and self.resolve(getattr(f, r)) is not self.resolve(getattr(j, r)):
                         setattr(j, r, Val("undef", (), 8, None, r.startswith("ret_d"), self.f.entry))
+            self.on_null.add(p.n)
             # f takes the place of what they share
             f.ops, t.ops = t.ops[-2:], t.ops[:-2]
             for v in f.ops:
@@ -822,6 +828,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         """Whether x is what y is with a null p. `seen`: the first's values -> the second's."""
         x, y = self.resolve(x), self.resolve(y)
         if x is y or seen.get(x.n) is y:
+            if x is y is p:
+                self.on_null.add(p.n)
             return True
         if x.op == "const":
             if y is p:
@@ -2464,7 +2472,14 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         if self.o["funcs"]:
             self.functions()
         self.rebase()
+        if self.o["downcasts"]:
+            self.cast_down()
+        if self.o["news"]:
+            self.news()
         if self.o["rejoin"]:
+            self.released_last()
+            if self.o["recursion"]:
+                self.recursions()
             self.rejoin()
             while self.unsplit() or self.meet() or self.merge_null() or self.trap_paths():
                 pass
@@ -2614,6 +2629,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                 tree = self.strip(tree)
         if self.slots:
             tree = self.scoping(tree)
+        if self.regains or self.o["regained"] and len({x.imm[0] for x in self.all if x.op == "local"}) < sum(x.op == "local" for x in self.all):
+            tree = self.blocks_of(tree)
         return tree
 
     def early(self, stmts):

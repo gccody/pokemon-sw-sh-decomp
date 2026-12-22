@@ -132,6 +132,7 @@ class Temporaries:
                 return self.resolve(v.a[i])
             if v.n not in new:
                 x = new[v.n] = Val(v.op, (), v.w, v.imm, v.fp, nb)
+                self.taken |= {x.n} if v.n in self.taken else set()
                 x.pc, x.snap, x.va, x.moved = v.pc, v.snap, v.va, v.moved
                 x.a = [of(y) for y in v.a]
                 x.sret = of(v.sret) if v.sret is not None else None
@@ -140,8 +141,10 @@ class Temporaries:
             return new[v.n]
         nb.ops = [of(v) for v in b.ops]
         # in the block's order
+        taken = [x for x in nb.ops if x.n in self.taken]
         for x, n in zip(nb.ops, sorted(x.n for x in nb.ops)):
             x.n = n
+        self.taken |= {x.n for x in taken}
         nb.term = ("ret", of(b.term[1])) if b.term[0] == "ret" and b.term[1] is not None else b.term
         for k in RETS:
             if hasattr(b, k):
@@ -250,6 +253,7 @@ class Temporaries:
             return self.resolve(v.a[i])
         if v.n not in new:
             x = new[v.n] = Val(v.op, (), v.w, v.imm, v.fp, nb)
+            self.taken |= {x.n} if v.n in self.taken else set()
             x.pc = v.pc
             x.a = [self.copied(y, new, b, i, nb) for y in v.a]
         return new[v.n]
@@ -543,6 +547,8 @@ class Temporaries:
         k = at[0] - (cal.cls is not None and not cal.static)
         if not 0 <= k < len(cal.params):
             return None
+        if cal.cls == "Unk_New" and self.resolve(c.a[0]).op == "fresh" and cal.params[k] == "void*" and not m.imm[0] and self.o["fresh"]:
+            return at[0], None      # what Create<T> forwards: made after the Unk_New, whose slot comes first
         t = cal.params[k].removeprefix("const ").removesuffix("&")
         if cal.params[k] != f"const {t}&" or WIDTHS.get(t) != m.imm[1] or m.imm[0]:
             return None
@@ -582,6 +588,8 @@ class Temporaries:
             self.results(b)
         if self.o["lives"]:
             self.relive(PIA_RESULT, KNOWN[PIA_RESULT].size)
+            if self.o["regained"]:
+                self.regained()
         self.compared()
         for b in self.f.blocks:
             for c in list(b.ops):
@@ -677,6 +685,8 @@ class Temporaries:
     def converted(self, b, c, e):
         """`f(g())` where g returns a reference of another class: its result is moved into the argument."""
         x = self.resolve(self.resolve(e.a[0]).a[0])
+        if x.op != "local":
+            return
         us = [u for _, u in self.users().get(-x.n if x.n in self.renewed else x.imm[0], ())]
         ms = [u for u in us if (t := self.builder(u)) is not None and t[0] is x]
         ends = [u for u in us if u.op == "release"]
