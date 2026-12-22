@@ -3,7 +3,9 @@
 // types and names. Rename and move once the owning classes are known.
 #include <stdlib.h>
 #include <types.h>
+
 #include <new>
+#include "gflib3/Unk_239a418.h"
 
 struct Unk_13575e0;
 struct Unk_239a498;
@@ -23,18 +25,14 @@ struct TlsSlot {
 };
 }  // namespace os
 }  // namespace nn
-struct Unk_239a418_Type {
-    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
-    Unk_239a418_Type* field_0;
-};
 struct Unk_239a418_Held {
     u8 _0[0x54];
     s32 count;
-    Unk_239a418_Type* type;
+    const Unk_239a418_Type* type;
     u8* object;
 };
 
-inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
+inline bool Unk_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
             return true;
@@ -81,7 +79,7 @@ struct Unk_d82670_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_d82670_S0, field_50, 0x50);
 struct Unk_23f5ec8 {
-    static Unk_239a418_Type* Unk_GetType();
+    static const Unk_239a418_Type* Unk_GetType();
 };
 struct Unk_24ba4e0_Data_0_1f0_48 {
     virtual void vf0();
@@ -247,7 +245,6 @@ void* Unk_ea3d10_getField70Ptr(Unk_ea3d10*);
 bool Unk_13575e0_check(const Unk_13575e0*);
 Unk_ea47e0_Result* Unk_ea47e0_getFieldd0Ptr(Unk_ea47e0*);
 Unk_ea47e0_Result* Unk_ea47d0_getFieldc0Ptr(Unk_ea47d0*);
-Unk_239a418_Type* Unk_b4a5e0();
 void Unk_59a520_set(Unk_59a520*, bool);
 extern void* Unk_24ba608;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -266,6 +263,19 @@ void Unk_d84080(void*, u32, u32, void*, u64);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern u32 Unk_2771620;
 
+struct Unk_2399bf0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+
+// 0x7100b4a5e0
+inline const Unk_239a418_Type* Unk_b4a5e0() {
+    static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+    return &type;
+}
+
 // 0x7100d82670
 bool Unk_d82670(void*, void* a1) {
     Unk_d82670_Arg1_0** p1_ = static_cast<Unk_d82670_Arg1_0**>(a1);
@@ -276,10 +286,10 @@ bool Unk_d82670(void*, void* a1) {
         void* p3;
         if (p1 != nullptr) {
             void* r0 = p1->vf0();
-            Unk_239a418_Type* r1 = Unk_23f5ec8::Unk_GetType();
+            const Unk_239a418_Type* r1 = Unk_23f5ec8::Unk_GetType();
             if (r0 != nullptr) {
                 Unk_d82670_S0* p2;
-                if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), r1)) {
+                if (!Unk_IsKind(static_cast<const Unk_239a418_Type*>(r0), r1)) {
                     p2 = nullptr;
                 } else {
                     p2 = reinterpret_cast<Unk_d82670_S0*>(reinterpret_cast<u8*>(p1) - 0x50);

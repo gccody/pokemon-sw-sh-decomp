@@ -3,18 +3,16 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_239a418_Type {
-    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
-    Unk_239a418_Type* field_0;
-};
+#include "gflib3/Unk_239a418.h"
+
 struct Unk_239a418_Held {
     u8 _0[0x54];
     s32 count;
-    Unk_239a418_Type* type;
+    const Unk_239a418_Type* type;
     u8* object;
 };
 
-inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
+inline bool Unk_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
             return true;
@@ -141,9 +139,21 @@ struct Unk_6d6910_S0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_6d6910_S0, field_48, 0x48);
-Unk_239a418_Type* Unk_6d6f30();
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 void Unk_6d6a60(void*, void*);
+
+struct Unk_27d1078 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+
+// 0x71006d6f30
+inline const Unk_239a418_Type* Unk_6d6f30() {
+    static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
+    return &type;
+}
 
 // 0x71006d61e0
 void Unk_6d61e0(void* a0, u64 a1, u64 a2) {

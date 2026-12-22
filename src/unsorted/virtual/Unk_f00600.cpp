@@ -6,7 +6,6 @@
 #include "unsorted/Unk_23f43c8.h"
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_f0e420();
 
 class Unk_23f9c00 {
 public:
@@ -225,48 +224,6 @@ PKMN_OFFSET_ASSERT(Unk_23fb0b8, field_5cc, 0x5cc);
 // 0x7100f0c810
 void Unk_23fb0b8::vf10() {
     field_5cc = 1;
-}
-
-class Unk_23fb1d0 {
-public:
-    virtual ~Unk_23fb1d0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-// 0x7100f0e3b0
-void Unk_23fb1d0::vf6() {
-    Unk_f0e420();
-}
-
-class Unk_23fb218 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x7100f0e3e0
-void Unk_23fb218::vf5() {
-    Unk_f0e420();
-}
-
-class Unk_23fb258 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-// 0x7100f0e3f0
-void Unk_23fb258::vf0() {
-    Unk_f0e420();
 }
 
 class Unk_23fb7f0 {

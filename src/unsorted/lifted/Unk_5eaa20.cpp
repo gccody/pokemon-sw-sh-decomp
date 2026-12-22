@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
 struct Unk_1787ca0;
 struct Unk_178dfa0_Queue;
 struct Unk_17908d0_Sync;
@@ -13,11 +15,7 @@ struct Tick {
 };
 }  // namespace os
 }  // namespace nn
-struct Unk_239a418_Type {
-    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
-    Unk_239a418_Type* field_0;
-};
-inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
+inline bool Unk_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
             return true;
@@ -169,13 +167,32 @@ void Unk_5f7120_call(u64);
 void Unk_5ead50(void*);
 void Unk_5eaea0(void*);
 void Unk_5f7ae0(void*);
-void* Unk_5efba0();
 void Unk_5f22e0(void*, void*, u32);
 f64 Unk_178e010(Unk_178dfa0_Queue*);
 extern s32 Unk_2777120;
 extern void* Unk_24ba120;
 extern void* Unk_2773fb8;
 extern void* Unk_24ba110;
+
+struct Unk_27740a8 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(&Unk_239a418_RootType());
+        return &type;
+    }
+};
+
+struct Unk_2774098 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27740a8::Unk_GetType());
+        return &type;
+    }
+};
+
+// 0x71005efba0
+inline const Unk_239a418_Type* Unk_5efba0() {
+    static Unk_239a418_Type type(Unk_2774098::Unk_GetType());
+    return &type;
+}
 
 // 0x71005eaa20
 void Unk_5eaa20(void* a0, void* a1) {
@@ -211,8 +228,9 @@ void Unk_5eaa20(void* a0, void* a1) {
     Unk_5eaa20_Self_120_0** p1 = self->field_120;
     Unk_5eaa20_Self_120_0_58* p2 = reinterpret_cast<Unk_5eaa20_Self_120_0_58*>(&(*p1)->field_58);
     void* r4 = p2->vf0();
-    void* r5 = Unk_5efba0();
-    if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r4), static_cast<Unk_239a418_Type*>(r5))) {
+    const Unk_239a418_Type* r5 = Unk_5efba0();
+    if (Unk_IsKind(static_cast<const Unk_239a418_Type*>(r4),
+                   static_cast<const Unk_239a418_Type*>(r5))) {
         u64 v2 =
             static_cast<u64>(
                 ~reinterpret_cast<Unk_5eaa20_S0*>(reinterpret_cast<u8*>(p2) - 0x58)->field_98) &
