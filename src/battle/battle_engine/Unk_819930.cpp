@@ -22,13 +22,12 @@ struct Unk_84d950_Arg;
 void Unk_84d950(Unk_23ae180* self, Unk_23acc98_Result& result, const Unk_84d950_Arg& arg);
 
 // 0x71008199a0
-// NON_MATCHING: the load of the handler object is hoisted above the call to
-// Unk_7cb490 (the original loads it after).
 bool Unk_8199a0(const Unk_819600_Self* self, u8 pokeId) {
-    u32 client = Unk_7cb490(pokeId);
+    u32 client = static_cast<u8>(Unk_7cb490(pokeId));
     const Unk_7fc430_Party* party =
         Unk_7ed1b0(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_8)), client);
-    u8 start = Unk_7cb2c0_call(static_cast<const Unk_7cb2c0*>(self->field_0), Unk_7cb490(pokeId));
+    u8 owner = Unk_7cb490(pokeId);
+    u8 start = Unk_7cb2c0_call(static_cast<const Unk_7cb2c0*>(self->field_0), owner);
     return Unk_7fc350(party, start);
 }
 

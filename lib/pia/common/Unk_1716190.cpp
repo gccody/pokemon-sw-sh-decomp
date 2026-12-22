@@ -226,11 +226,12 @@ struct Unk_1716190_arg0 {
 PKMN_OFFSET_ASSERT(Unk_1716190_arg0, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_1716190_arg0, field_628, 0x628);
 
-// NON_MATCHING: the original keeps the result in x19 across the call and
-// branches on it (a phi of constants); this folds it into `eor`/`and`.
 // 0x7101716190
 bool Unk_1716190(Unk_1716190_arg0* self) {
-    return self->field_628 == 1 && !self->vf7(true);
+    if (self->field_628 == 1 && !self->vf7(true)) {
+        return true;
+    }
+    return false;
 }
 
 // NON_MATCHING: the original tests bit 0 of the state where `== 0` was

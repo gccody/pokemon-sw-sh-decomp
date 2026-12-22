@@ -56,14 +56,11 @@ struct Unk_108aa40_arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_108aa40_arg1, field_4, 0x4);
 
-// NON_MATCHING: instruction order and register allocation: the original
-// loads self->field_0 into x9 before storing the copied value (w8), and the
-// callback pointer goes in x8; this stores first and swaps x8/x9. Calling
-// through an inline wrapper on either struct doesn't change it.
 // 0x710108aa40
 void Unk_108aa40_call(Unk_108aa40* self, Unk_108aa40_arg1* arg) {
-    u32 value = arg->field_4;
+    u32 result = arg->field_4;
     Unk_108aa40_Target* target = self->field_0;
+    u32 value = result;
     target->field_60(target->field_80, &value);
 }
 

@@ -2207,8 +2207,13 @@ u8 Unk_804840(u8 value) {
 }
 
 // 0x7100804920
-// NON_MATCHING: the range checks stay branches in the original (Unk_8048c0 inlined)
-u8 Unk_804920(u8 value) {
-    u32 offset = value - Unk_1f124f0[Unk_8048c0(value)];
+u32 Unk_804920(u8 value) {
+    u64 kind;
+    if (value >= 6) {
+        kind = value < 0xc ? 2 : value < 0x12 ? 1 : value < 0x18 ? 3 : value > 0x1d ? 0 : 4;
+    } else {
+        kind = 0;
+    }
+    u32 offset = value - Unk_1f124f0[kind];
     return offset < 6 ? offset : 0;
 }

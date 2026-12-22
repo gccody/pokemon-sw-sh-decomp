@@ -140,9 +140,10 @@ void Unk_885ab0(void* self, u8 pokeId) {
         Unk_819850(flow);
 }
 
-// NON_MATCHING: the original branches to a `mov w0, #1` for the second test;
-// clang gives a cset (also tried early returns and a one-case switch).
 // 0x7100885af0
 bool Unk_885af0(const Unk_886f30_Self* self) {
-    return self->field_1a == 4 && self->field_1c == 0x6a;
+    if (self->field_1a == 4 && self->field_1c == 0x6a) {
+        return true;
+    }
+    return false;
 }

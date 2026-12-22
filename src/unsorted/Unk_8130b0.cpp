@@ -100,15 +100,17 @@ void Unk_812ee0(Unk_813270* self) {
 }
 
 // 0x7100812f00
-// NON_MATCHING: the original compares the count with 4 in 64 bits (cmp x8, #4).
 void Unk_812f00_add(Unk_813270* self, const Unk_7ee6b0* item) {
-    if (item == nullptr || self->field_4c >= 5)
+    if (item == nullptr)
         return;
-    for (u32 i = 0; i < self->field_4c; i++) {
+    u8 count = self->field_4c;
+    if (static_cast<u64>(count) > 4)
+        return;
+    for (u32 i = 0; i < count; i++) {
         if (self->items[i] == item)
             return;
     }
-    self->items[self->field_4c] = item;
+    self->items[count] = item;
     self->field_3c[self->field_4c] = 0;
     self->field_28[self->field_4c] = 0;
     self->field_32[self->field_4c] = 0;

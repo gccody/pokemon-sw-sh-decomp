@@ -73,8 +73,8 @@ void Unk_2409528::vf8(Unk_102f6a0_Arg arg) {
 }
 
 // 0x710102f860
-// NON_MATCHING: ordering. The original loads the first value last (w1, x2,
-// then x0); a member function reading its own field gives the same order.
 void Unk_102f860(const u64& arg0, const u32& arg1, const u64& arg2) {
-    Unk_102de10(arg0, arg1, arg2);
+    u32 second = arg1;
+    u64 third = arg2;
+    Unk_102de10(arg0, second, third);
 }

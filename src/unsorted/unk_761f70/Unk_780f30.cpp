@@ -31,21 +31,18 @@ struct Unk_780fe0_Packed {
 static_assert(sizeof(Unk_780fe0_Packed) == 2, "Unk_780fe0_Packed");
 
 // 0x7100780f30
-// NON_MATCHING: block order. Above 0xf0 the original tests 0x102 first and
-// falls through to 0xf1's return; this tests 0xf1 first (the same with the
-// cases in any order, or as an if chain).
 u32 Unk_780f30(s32 id) {
     switch (id) {
-        case 0xf1:
-            return 1;
         case 0xf0:
             return 2;
-        case 0x102:
-            return 3;
-        case 0xc9:
-            return 4;
+        case 0xf1:
+            return 1;
         default:
             return 0;
+        case 0xc9:
+            return 4;
+        case 0x102:
+            return 3;
     }
 }
 
@@ -78,8 +75,6 @@ Unk_780fe0_Packed Unk_780fe0(u32 index) {
 }
 
 // 0x7100781040
-// NON_MATCHING: tst w0, #0xff where the original has cmp w0, #0: Unk_781dc0
-// returns u8 in Unk_7814e0.h, a 32-bit type in the original.
 s32 Unk_781040(u32 index) {
     Unk_277a178.field_0->Unk_7816f0(index);
     s32 count = 0;

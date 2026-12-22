@@ -149,12 +149,10 @@ void Unk_81c1b0(const Unk_819600_Self* self, const Unk_7f98e0_Arg* arg, void* ou
 }
 
 // 0x710081c220
-// NON_MATCHING: a load is scheduled before the mask of the call's argument
-// (the original masks first); otherwise the same.
 bool Unk_81c220(const Unk_819600_Self* self, u8 pokeId) {
-    u8 side = Unk_7cb490(pokeId);
-    u8 count = Unk_84f4e0(self->field_18, side);
-    u32 client = Unk_7cb490(pokeId);
+    u32 side = static_cast<u8>(Unk_7cb490(pokeId));
+    u32 count = static_cast<u8>(Unk_84f4e0(self->field_18, side));
+    u32 client = static_cast<u8>(Unk_7cb490(pokeId));
     const Unk_7fc430_Party* party = Unk_7ed1b0(Con(self), client);
     u8 position = Unk_7cb490(pokeId);
     u8 start = Unk_7cb2c0_call(static_cast<const Unk_7cb2c0*>(self->field_0), position);
