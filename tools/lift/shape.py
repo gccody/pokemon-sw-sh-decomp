@@ -19,6 +19,7 @@ from .hoist import hoist
 from .ints import divisions, halfword
 from .ir import RETS, Block, LiftError, Val
 from .ivs import Ivs
+from .literals import literals
 from .locks import Locks
 from .order import arrange, carried
 from .refs import Refs
@@ -98,7 +99,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                     while g.op == "add":
                         g = g.a[0]
                     if self.o["vptrs"] and g.op in ("got", "addr") and g.blk is b and not any(
-                            g.n < e.n < v.n and (e.op in CALLS or e is base) for e in (*b.ops, base)):
+                            g.n < e.n < v.n and (e.op in CALLS or e is base and e.op != "arg") for e in (*b.ops, base)):
                         x.n = g.n
                         b.ops.sort(key=lambda e: e.n)
                 else:
@@ -1124,6 +1125,10 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             for c in b.ops:
                 if c.op != "call" or not c.snap or len(c.a) != 17:
                     continue
+                sig = self.tabled(c.a[0])
+                if sig is not None:
+                    c.a = c.a[:1] + [self.resolve(c.a[int(r[1:]) + (1 if r[0] in "xw" else 9)]) for r in sig]
+                    continue
                 br = c.snap[2]
                 out = {}
                 for bank, regs in (("x", c.a[2:9]), ("d", c.a[9:])):
@@ -1145,6 +1150,16 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                         last = max(last, min(br - 1, len(keep)))
                     out[bank] = keep[:last]
                 c.a = c.a[:2] + out["x"] + out["d"]
+
+    def tabled(self, v):
+        """What the functions read that the pointer v, an entry of a constant table, may be."""
+        v = self.resolve(v)
+        if v.op != "load":
+            return None
+        v, off = self.resolve(v.a[0]), v.imm[0]
+        while v.op == "add":
+            v = self.resolve(v.a[0])
+        return self.env.table(v.imm + off) if v.op in ("addr", "got") else None
 
     @staticmethod
     def fp_call(ls):
@@ -1222,7 +1237,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                 v.op, v.a = "xor", [x, v.a[1]]
 
     def phi_widths(self):
-        phis = [v for v in self.all if v.op == "phi" and not v.fp]
+        phis = [v for v in self.all if v.op == "phi" and not v.fp and not (v.imm and v.imm[0] == "d")]
         cand = set(p.n for p in phis)
 
         def narrow(x):
@@ -1334,6 +1349,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         mode = self.o["ret"]
         if self.f.addr - self.env.base in getattr(self.env, "destroys", ()) and not self.o.get("plain"):
             mode = "void"       # a destructor
+        elif self.env.own(self.f.addr, self.o.get("plain")).kind in ("ctor", "dtor"):
+            mode = "void"       # what's left in x0 is no result
         elif mode == "auto" and (sig := self.env.own(self.f.addr, self.o.get("plain"))).targs:
             mode = {"void": "void", "f32": "d0", "f64": "d0"}.get(sig.ret, "x0")    # a template's name says it
         self.ret = None
@@ -1849,20 +1866,17 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
 
     def split_objects(self):
         """A stack slot several calls return their result in is that many objects: each use
-        belongs to the last such call before it."""
+        belongs to the last such call before it. What uses it with no such call before is another object's."""
         calls = {}
         for b in self.f.blocks:
             for v in b.ops:
                 if v.op == "call" and v.sret is not None and v.sret.op == "local":
                     calls.setdefault(v.sret.n, []).append(v)
         for cs in calls.values():
-            if len(cs) < 2:
-                continue
             loc = cs[0].sret
-            new = {}
+            new = {None: Val("local", (), 8, loc.imm, blk=loc.blk)}
             for c in cs:
-                x = new[c.n] = Val("local", (), 8, loc.imm, blk=loc.blk)
-                self.all.append(x)
+                new[c.n] = Val("local", (), 8, loc.imm, blk=loc.blk)
             # the address itself, and addresses made from it
             direct = [v for v in self.all if loc in v.a]
             made = [v for v in direct if v.op == "add"]
@@ -1877,11 +1891,12 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                             best is None or (best.blk is c.blk and best.n < c.n
                                              or best.blk is not c.blk and self.dominates(best.blk, c.blk))):
                         best = c
-                if best is None:
-                    raise LiftError("object built twice")
-                at[u.n] = best
+                at[u.n] = best.n if best else None
+            if len(cs) == 1 and None not in at.values():
+                continue
+            self.all += new.values()
             for u in users:
-                x = new[at[u.n].n]
+                x = new[at[u.n]]
                 for i, y in enumerate(u.a):
                     if y is loc:
                         u.a[i] = x
@@ -2271,7 +2286,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
     def prepare(self):
         self.spent = set()          # what only an effect of functions() read
         self.bitfields = {}         # the stores to bit fields (flags())
-        self.placed = 0
+        self.extra = 0
         self.bytes = set()
         self.statics()
         self.kinds()
@@ -2302,6 +2317,10 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         halfword(self.f, self.all, self.resolve)
         self.clean()
         defined(self.all, self.resolve)
+        for v in self.all:          # a tst of bit 0 is a tbz's test
+            if v.op == "cond" and v.imm[1] == "and" and v.imm[0] in ("eq", "ne") and v.a[1].op == "const" and v.a[1].imm == 1:
+                v.a[1].uses = [u for u in v.a[1].uses if u is not v]
+                v.op, v.a, v.imm = "bit", v.a[:1], (0, v.imm[0] == "ne")
         self.phi_widths()
         self.parts()
         if self.o["halves"]:
@@ -2311,6 +2330,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         if self.o["reread"]:
             self.reread()
         self.clean()
+        literals(self)
         self.growth()
         if self.o["divs"]:
             divisions(self.all, self.resolve)

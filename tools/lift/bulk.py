@@ -53,8 +53,9 @@ def after(run, pairs, key):
     return run
 
 
-def bulk(f, real, tails=True, least=0x18, vecs=True):
-    """Rewrites the 16-byte values of f. `tails`: with the smaller moves next to them."""
+def bulk(f, real, tails=True, least=0x18, vecs=True, text=lambda a: False):
+    """Rewrites the 16-byte values of f. `tails`: with the smaller moves next to them. `text`:
+    whether an address is a string literal's, whose copies literals.py reads."""
     if vecs:
         copies(f, real)
     users: dict[int, list] = {}
@@ -65,7 +66,7 @@ def bulk(f, real, tails=True, least=0x18, vecs=True):
                 users.setdefault(real(x).n, []).append(v)
         wide |= v.w == 16
     if least:
-        moves(f, real, least)
+        moves(f, real, least, text)
     if not wide:
         return
     if vecs:            # -mno-implicit-float: each is a `float32x4_t` of the source's
@@ -138,7 +139,7 @@ def bulk(f, real, tails=True, least=0x18, vecs=True):
         raise LiftError("vector load")
 
 
-def moves(f, real, least):
+def moves(f, real, least, text):
     """Structs of `least` bytes or more copied through general registers: clang moves 32 bytes at a
     time, all the loads of a group before its stores."""
     users: dict[int, list] = {}
@@ -157,6 +158,8 @@ def moves(f, real, least):
             if x.op == "load" and len(x.a) == 1 and x.blk is b and not x.imm[2] and not x.fp and len(users[x.n]) == 1 \
                     and x.imm[1] == t.imm[1]:
                 dst, src = real(t.a[0]), real(x.a[0])
+                if src.op == "addr" and text(src.imm):
+                    continue
                 found.setdefault((dst.n, src.n, t.imm[0] - x.imm[0]), []).append((x, t))
         for (_, _, d), ps in found.items():
             ps.sort(key=lambda p: p[1].imm[0])

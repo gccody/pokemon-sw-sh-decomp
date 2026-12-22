@@ -126,6 +126,7 @@ VARIANTS = [
     {"rvalues": False},
     {"strides": False},
     {"rows": False},
+    {"elems": False},
     {"masked": False},
     {"exits": False},
     {"carried": False},
@@ -144,6 +145,9 @@ VARIANTS = [
     {"unthread": True, "goto": True},
     {"returns": False, "unthread": True, "goto": True},
     {"undup": False, "unthread": True, "goto": True},
+    {"scoped": True},
+    {"prebase": False},
+    {"prebase": True},
 ]
 
 
@@ -222,7 +226,8 @@ def lift(addr: int, opts=None):
         else:
             GRAPHS[0] = None
             f, shape = graph(addr, code, opts.get("undup", True), opts.get("tails", True), opts.get("copy", 0x18),
-                             opts.get("vecs", True), opts.get("split", False), opts.get("casts", False)), None
+                             opts.get("vecs", True), opts.get("split", False), opts.get("casts", False),
+                             opts.get("elems", True)), None
         LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
         if opts.get("mut") and e.shape.ready is None:
             GRAPHS[:] = key, f, e.shape
@@ -237,6 +242,8 @@ def lift(addr: int, opts=None):
                 opts["dup"] = 60        # a longer shared tail: clang merges the copies
             elif str(x).startswith("latch") and not opts.get("late"):
                 opts["late"] = True     # the loop's variables step after its test
+            elif str(x).startswith("type getter") and opts.get("types", True):
+                opts["types"] = False   # its class's type getter isn't written with it
             elif str(x).startswith(("goto", "loop exits")) and not opts.get("goto"):
                 opts["goto"] = True
                 opts["dup"] = 8
@@ -277,9 +284,18 @@ def unnamed_row(symbol: str):
     return ENV.by_addr[a] if a is not None and not ENV.by_addr[a].name else None
 
 
-def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
+def promised(addr: int, opts) -> dict[str, int]:
+    """{symbol: address} of what the definition of the function at addr compiles to, spelled with opts:
+    a destructor's D0 and thunks, and what else its class's vtable brings (lift/classes.py)."""
+    opts = opts or {}
+    p = None if opts.get("plain") else ENV.classes.plan(addr - BASE, opts.get("types", True), opts.get("dtor", True))
+    return p.syms if p is not None else {}
+
+
+def compare(obj: Path, addr: int, opts=None) -> tuple[bool, float, list[str], object]:
     """(matches, similarity, errors, compiled function). A destructor matches when all that
-    its definition compiles to does: the D2, the D0 and the thunks."""
+    its definition compiles to does: the D2, the D0 and the thunks. So does a member of a class
+    with its bases."""
     row = ENV.by_addr[addr - BASE]
     cfs = check.read_object(obj, "t.cpp")
     for cf in cfs:
@@ -288,8 +304,8 @@ def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
     else:
         return False, 0.0, ["no function compiled"], None
     ok, sim, errors = compare_one(cf, row, cfs)
-    if ok and addr - BASE in ENV.destroys and any("D2E" in n for n in (cf.name, *cf.aliases)):
-        _, syms = ENV.families[ENV.destroys[addr - BASE]]
+    syms = promised(addr, opts) if ok else {}
+    if syms:
         by = {n: c for c in cfs for n in (c.name, *c.aliases)}
         for name, a in syms.items():
             if name not in by:
@@ -303,12 +319,12 @@ def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
     return ok, sim, errors, cf
 
 
-def family_score(obj: Path, addr: int) -> float:
+def family_score(obj: Path, addr: int, opts=None) -> float:
     """How much of what the destructor's definition compiles to is right: the sum over its functions."""
     cfs = check.read_object(obj, "t.cpp")
     by = {n: c for c in cfs for n in (c.name, *c.aliases)}
     out = 0.0
-    for name, a in ENV.families[ENV.destroys[addr - BASE]][1].items():
+    for name, a in promised(addr, opts).items():
         if name in by:
             ok, s, _ = compare_one(by[name], ENV.by_addr[a], cfs)
             out += 1.0 if ok else min(s, 0.99) - 0.5
@@ -376,8 +392,17 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             obj, err = compile_text(text, area, tmp)
             if obj is None:
                 return None
-            ok, sim, errors, _ = compare(obj, addr)
-            return (ok, 1.0 if ok else min(sim, 0.999), "; ".join(errors[:3]), text, opts)
+            ok, sim, errors, _ = compare(obj, addr, opts)
+            r = (ok, 1.0 if ok else min(sim, 0.999), "; ".join(errors[:3]), text, opts)
+            if not ok and sim == 0.99:          # the function itself does: without its class's other ones
+                for o in ({"types": False}, {"dtor": False}, {"types": False, "dtor": False}):
+                    o = {**opts, **o}
+                    if promised(addr, o) == promised(addr, opts) or not (x := lifted(o)):
+                        continue
+                    obj = compile_text(x[0], area, tmp)[0]
+                    if obj and compare(obj, addr, o)[0]:
+                        return True, 1.0, "", x[0], x[2]
+            return r
 
         def holes(opts):
             """The members to declare apart (`holes`) for the thunks of a destructor that matches itself."""
@@ -386,8 +411,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 obj = r and compile_text(r[0], area, tmp)[0]
                 if not obj:
                     return None, 0.0
-                ok, sim, errors, _ = compare(obj, addr)
-                return (ok, 1.0 if ok else 0.99, "; ".join(errors[:3]), r[0], r[2]), family_score(obj, addr)
+                ok, sim, errors, _ = compare(obj, addr, r[2])
+                return (ok, 1.0 if ok else 0.99, "; ".join(errors[:3]), r[0], r[2]), family_score(obj, addr, r[2])
 
             if lifted({**opts, "holes": True}) is None:
                 return None
@@ -428,12 +453,20 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         group = variants or VARIANTS
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
-        for k, part in enumerate((group[:4], group[4:])):
-            r = run(part)
+        for k in range(2):
+            r = run(group[4:] if k else group[:4])
             if r is not None:
                 return addr, r
             if not k and not seen:
-                return addr, (False, -1.0, why, None)
+                if variants or addr - BASE not in ENV.ctors:
+                    return addr, (False, -1.0, why, None)
+                # a constructor that isn't one class's: a function that gives the object its classes
+                group = [{**o, "plain": True} for o in group if "plain" not in o]
+                r = run(group[:4])
+                if r is not None:
+                    return addr, r
+                if not seen:
+                    return addr, (False, -1.0, why, None)
             if scored and max(x[0] for x in scored) < 0.45:
                 break               # not a question of spelling
         if not scored:
@@ -556,6 +589,8 @@ def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8):
                     s = ENV.own(a)
                     if isinstance(need[0], str) and s.cls and not s.static:
                         need = (f"x{int(need[0][1:]) - 1}", *need[1:]) if need[0][0] == "x" else need
+                    elif s.cls and not s.static:
+                        need = ([i - 1 for i in need[0]], *need[1:])
                     if not ENV.retype(a - BASE, _widen(s.params, need)):
                         stuck.add(a)
                         continue
@@ -582,9 +617,15 @@ def candidates(args):
     skip = set()
     for p in args.skip or ():
         skip |= pickle.loads(p.read_bytes()).keys()
+    if getattr(args, "whole", False):       # the classes' anchors, whatever their state
+        anchors = [a for fs in ENV.classes.anchors().values() for a in fs[:4] if only is None or a + BASE in only]
+        only = {a + BASE for a in anchors if ENV.classes.adopt(a)}
+        args.status = "UOMm"
     # what one definition compiles to: its D2 is the candidate
     if not args.plain:
         skip |= {a + BASE for _, syms in ENV.families.values() for a in syms.values() if a not in ENV.destroys}
+        skip |= {a + BASE for x in ENV.classes.members for a in ENV.classes.plan(x).syms.values() if a != x} - {
+            a + BASE for a in ENV.classes.members}
     for f in ENV.rows:
         if f.status not in args.status or f.scope != "common" or f.sword is None:
             continue
@@ -663,13 +704,22 @@ def cmd_write(args) -> int:
     import leafgen as L
     from common import clang_format, write_functions_csv
     areas = AreaMap(read_areas_csv(), "sword")
-    found = {}
+    found, whole = {}, {}
     have = {int(m[1], 16) for d in out_dirs() if d.exists() for p in d.glob("*.cpp")     # check.py hasn't seen it yet
             for m in re.finditer(r"^// 0x(71[0-9a-f]{8})\b", p.read_text(encoding="utf-8"), re.M)}
     for p in args.results:
         for a, r in pickle.loads(p.read_bytes()).items():
-            if r[0] and ENV.by_addr[a - BASE].status == "U" and a not in have:
+            if r[0] and r[4].get("whole"):
+                whole.setdefault(a, r[4])
+            elif r[0] and ENV.by_addr[a - BASE].status == "U" and a not in have:
                 found.setdefault(a, r[4])
+    # one anchor per class: the one that brings the most, then the smallest
+    news = {}
+    for a, o in whole.items():
+        if ENV.classes.adopt(a - BASE):
+            n = sum(ENV.by_addr[x].status == "U" for x in {*promised(a, o).values()} - {a - BASE})
+            news.setdefault(ENV.classes.plan(a - BASE).group, []).append((n, -ENV.sizes[a - BASE], a))
+    found.update({a: whole[a] for x in news.values() for n, _, a in [max(x)] if n})
     # a class some source claims (tools/claims.py) has its members written there
     theirs = claims.claimed_classes()
     for a in list(found):
@@ -682,10 +732,22 @@ def cmd_write(args) -> int:
             del found[a]
     # what a destructor's definition compiles to besides it isn't written again
     for a in list(found):
-        if a - BASE in ENV.destroys and not found.get(a, {}).get("plain"):
-            for x in ENV.families[ENV.destroys[a - BASE]][1].values():
+        if a in found and (syms := promised(a, found[a])):
+            for x in syms.values():
                 if x != a - BASE:
                     found.pop(x + BASE, None)
+    # out of the generated files that have them
+    moved = {x + BASE for a, o in found.items() for x in ENV.classes.moved(a - BASE, o)}
+    renamed = {x + BASE for x in ENV.classes.renamed}
+    gone, _ = take_out(moved, ROOT, renamed)
+    for a in gone:
+        ENV.by_addr[a - BASE].status = "U"
+        if a not in moved:
+            ENV.by_addr[a - BASE].name = ""
+    if gone - moved:
+        (ROOT / "build" / "cache" / "lift-again.txt").write_text("".join(f"{a:#x}\n" for a in sorted(gone - moved)))
+        print(f"{len(moved)} functions moved here from other generated files; {len(gone - moved)} that call them by a name "
+              "they lose are undecompiled again: search build/cache/lift-again.txt")
     # every function's name first, so that the files that call it agree on it
     given = {}
     by_name = SYMS[0]
@@ -735,7 +797,7 @@ def cmd_write(args) -> int:
         clang_format([f.path for f in todo])
         again = []
         with multiprocessing.Pool() as pool:
-            jobs = [(f.path, f.area, [a for a, _, _, _ in f.funcs]) for f in todo]
+            jobs = [(f.path, f.area, {a: found[a] for a, _, _, _ in f.funcs}) for f in todo]
             for f, (err, syms, results) in zip(todo, pool.imap(_check_file, jobs, chunksize=4)):
                 bad = {a for a, e in results.items() if e}
                 why.update({a: f"{f.path.name}: {results[a]}" for a in bad})
@@ -784,18 +846,12 @@ def cmd_write(args) -> int:
     return 0
 
 
-def cmd_unwrite(args, root: Path = ROOT) -> int:
-    """Functions out of the files `write` (and leafgen.py) made, unnamed and unmatched again, with those of the same
-    files that call them: for a function first written as another kind (a destructor as a free function,
-    which its thunks and its D0 can't come from). Their addresses are printed, to search again."""
+def take_out(want: set[int], root: Path, renamed: set[int] | None = None) -> tuple[set[int], set[int]]:
+    """The definitions of `want` out of the generated files, with those that call the ones getting another
+    name (`renamed`, else all): (all of them, those of `want` that are in no such file)."""
     import claims
-    from common import read_functions_csv, write_functions_csv
-    path = root / "data" / "functions.csv"
-    rows = read_functions_csv(path)
-    by_addr = {r.sword + BASE: r for r in rows if r.sword is not None}
-    dirs = out_dirs(root)
-    dirs |= {d.with_name("leaf") for d in dirs}
-    want = {int(x, 16) for x in args.addresses.read_text().split()}
+    from lift.classes import MOVABLE
+    dirs = [root / d for d in MOVABLE]
     texts = [p.read_text(encoding="utf-8") for d in dirs if d.exists() for p in sorted(d.glob("*.cpp"))]
     defs = {}       # address -> the definition with its comment
     for t in texts:
@@ -806,10 +862,24 @@ def cmd_unwrite(args, root: Path = ROOT) -> int:
     gone, new = set(), want & set(defs)
     while new:
         gone |= new
-        named = re.compile("|".join(rf"\bUnk_{a - BASE:x}\b" for a in sorted(new)))
+        new = new if renamed is None else new & renamed | new - want
+        named = re.compile("|".join(rf"\bUnk_{a - BASE:x}\b" for a in sorted(new)) or "(?!)")
         new = {a for a, t in defs.items() if a not in gone and named.search(t)}
     for d in dirs:
         claims.drop(gone, d, root)
+    return gone, want - set(defs)
+
+
+def cmd_unwrite(args, root: Path = ROOT) -> int:
+    """Functions out of the files `write` (and leafgen.py) made, unnamed and unmatched again, with those of the same
+    files that call them: for a function first written as another kind (a destructor as a free function,
+    which its thunks and its D0 can't come from). Their addresses are printed, to search again."""
+    from common import read_functions_csv, write_functions_csv
+    path = root / "data" / "functions.csv"
+    rows = read_functions_csv(path)
+    by_addr = {r.sword + BASE: r for r in rows if r.sword is not None}
+    want = {int(x, 16) for x in args.addresses.read_text().split()}
+    gone, _ = take_out(want, root)
     for a in gone:
         by_addr[a].name, by_addr[a].status = "", "U"
     write_functions_csv(path, rows)
@@ -840,7 +910,7 @@ def _check_file(x):
                 row = unnamed_row(nm)
                 if row is not None:
                     syms[nm.replace("C1E", "C2E")] = row.sword
-        return "", syms, {a: "" if (r := compare(obj, a))[0] else "; ".join(r[2][:2]) or "?" for a in addrs}
+        return "", syms, {a: "" if (r := compare(obj, a, addrs[a]))[0] else "; ".join(r[2][:2]) or "?" for a in addrs}
 
 
 BUDGET = [0]        # of `climb`, per function
@@ -883,6 +953,8 @@ def main(argv=None) -> int:
         p.add_argument("--climb", type=int, default=0, help="spellings to try by small changes of a near miss")
         p.add_argument("--seed", type=int, default=0)
         p.add_argument("--plain", action="store_true", help="destructors as free functions: when the class's thunks don't match")
+        p.add_argument("--whole", action="store_true", help="the functions, matched or not, whose class's vtable brings "
+                       "undecompiled ones, each in its class declared whole (lift/classes.py)")
         p.add_argument("--jobs", type=int, default=os.cpu_count())
         p.add_argument("--out", type=Path)
     p = sub.add_parser("write")
@@ -897,6 +969,7 @@ def main(argv=None) -> int:
     p.add_argument("--show", action="store_true")
     p.add_argument("--diff", action="store_true")
     p.add_argument("--opts", type=json.loads)
+    p.add_argument("--whole", action="store_true", help="in its class, with all that comes out with the vtable")
     args = ap.parse_args(argv)
     if "fork" in multiprocessing.get_all_start_methods():
         multiprocessing.set_start_method("fork", force=True)    # the workers share ENV
@@ -910,6 +983,9 @@ def main(argv=None) -> int:
     if args.cmd == "try":
         areas = AreaMap(read_areas_csv(), "sword")
         area = area_at(areas, args.addr)
+        if args.whole and not ENV.classes.adopt(args.addr - BASE):
+            print("no anchor of a class")
+            return 1
         _, r = attempt(args.addr, area, [args.opts] if args.opts else None)
         print(r[0], round(r[1], 3), r[2], r[4] if len(r) > 4 else "")
         if r[3]:
@@ -918,7 +994,7 @@ def main(argv=None) -> int:
             with tempfile.TemporaryDirectory() as d:
                 obj, err = compile_text(r[3], area, Path(d))
                 if obj:
-                    ok, _, _, cf = compare(obj, args.addr)
+                    ok, _, _, cf = compare(obj, args.addr, r[4])
                     row = ENV.by_addr[args.addr - BASE]
                     res = check.compare(cf, row, ORIG, SYMS, lambda n: n)
                     print(check.side_by_side(cf, row, ORIG, res))
@@ -960,6 +1036,8 @@ def main(argv=None) -> int:
                 print(f"{i + 1}/{len(cands)}: {sum(x[0] for x in results.values())} match", flush=True)
                 if args.out:
                     args.out.write_bytes(pickle.dumps(results))
+    if args.whole:
+        results = {a: (*r[:4], {**r[4], "whole": True}) if len(r) > 4 else r for a, r in results.items()}
     if args.out:
         args.out.write_bytes(pickle.dumps(results))
     ok = [a for a, r in results.items() if r[0]]
