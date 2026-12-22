@@ -57,6 +57,24 @@ u32 Unk_33db90(Unk_Indexed* self) {
     return Unk_IndexedAddRef<0xe0>(self);
 }
 
+// 0x710033dbf0: an object whose ID is 0 isn't in the index
+u32 Unk_33dbf0(Unk_Indexed* self) {
+    Unk_Index* index = Unk_GetIndex<0xe0>();
+    nn::os::LockMutex(&index->field_0);
+    u32 count = --self->field_14;
+    if (count == 0) {
+        if (self->field_10 != 0) {
+            Unk_GetIndex<0xe0>()->Remove(self->field_10);
+            self->field_10 = 0;
+        }
+        int pool = Unk_237e820;
+        self->~Unk_Indexed();
+        Unk_3047c0(pool, self);
+    }
+    nn::os::UnlockMutex(&index->field_0);
+    return count;
+}
+
 // 0x710034cea0
 u32 Unk_34cea0(Unk_Indexed* self) {
     return Unk_IndexedAddRef<0x150>(self);

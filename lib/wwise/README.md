@@ -825,9 +825,6 @@ throughout.
   doesn't give the original either.
 - `0x7100355690` (`M`): the list item is in `x0` here and in `x8` in the
   original.
-- `0x7100355880` (240 bytes): creates an `Unk_2380608`, whose constructor
-  takes two arguments here (`0x1820`, 0) but has the name of one without
-  (`Unk_2380608::Unk_2380608()`, from the generated constructors).
 - `0x710034b0a0`, `0x7100354be0`, `0x71003550b0`, `0x7100357770`,
   `0x71003578d0` and the three slot-75 functions above: binary searches over
   the sorted children, which match with clang 5.0.2 and not 6.0.1 (LICM's
