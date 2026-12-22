@@ -419,6 +419,7 @@ class Refs:
                 if v.op == "call" and v.sret is not None and (x := self.resolve(v.sret)).op == "local" \
                         and self.returns_ref(v):
                     slots.setdefault(self.frame(x), x)
+        slots |= (texts := self.string_slots())
         if not slots and not any(v.op == "make" and v.imm in (REF, NAME) or v.op == "release" and v.imm in NAMES for b in self.f.blocks for v in b.ops):
             return
         self.slots = slots
@@ -433,6 +434,8 @@ class Refs:
                 at = self.resolve(v.a[0]) if v.op in ("make", "release", "store", "load") else None
                 if v.op == "call" and v.sret is not None:
                     held[self.resolve(v.sret).n] = True
+                elif texts and (x := self.string_slot(v)) is not None:
+                    held[x.n] = True
                 elif at is None or at.op != "local" or self.frame(at) not in slots:
                     continue
                 elif v.op == "store" and v.imm[:2] == (0, 8) and self.zero(v.a[1]) and not held.get(at.n):
@@ -449,6 +452,7 @@ class Refs:
         for at in [*slots.values(), *self.labelled.values()]:
             self.lives(at)
         self.hashed_objects = {self.resolve(v.a[0]).n: v.imm for b in self.f.blocks for v in b.ops if v.op in ("make", "release") and v.imm in NAMES}
+        self.string_slots()
 
     def conversions(self):
         """`return Ref<U>(p);` and `return f();` where the function returns another Ref<T>: the pointer
@@ -534,7 +538,8 @@ class Refs:
             i, k = b.ops.index(q), b.ops.index(v)
             clear = next((x for x in b.ops[i:k + 4] if x.op in ("store", "make") and self.resolve(x.a[0]) is src
                           and self.zero(x.a[1])), None)
-            if clear is None or any(x.op != "load" and x is not v and x is not clear for x in b.ops[i:max(
+            if clear is None or any(x.op != "load" and x is not v and x is not clear and not (      # what's built next to it
+                    x.op in ("store", "vinit") and (y := self.resolve(x.a[0])).op == "local" and y not in (src, at)) for x in b.ops[i:max(
                     k, b.ops.index(clear)) + 1]):
                 continue
             if sum(self.resolve(x) is q for u in self.f.vals() for x in u.a) > 1:
@@ -675,7 +680,7 @@ class Refs:
         objects whose scopes don't meet the same place, and other classes' too."""
         def builds(v):
             return v.op in ("make", "pick") and v.imm in (REF, NAME) and self.resolve(v.a[0]) is at or v.op == "call" \
-                and v.sret is not None and self.resolve(v.sret) is at
+                and (v.sret is not None and self.resolve(v.sret) is at or self.string_slot(v) is at)
 
         def uses(v):
             return any(self.resolve(x) is at or x.op == "moved" and self.resolve(x.a[0]) is at for x in v.a) or v.sret is not None and self.resolve(v.sret) is at
@@ -753,6 +758,8 @@ class Refs:
             x = s[1].a[0]
         elif s[0] == "call" and s[1].sret is not None:
             x = s[1].sret
+        elif s[0] == "call" and self.strings and (x := self.string_slot(s[1])) is not None:
+            return x if self.is_string(x) else None
         else:
             return None
         x = self.resolve(x)

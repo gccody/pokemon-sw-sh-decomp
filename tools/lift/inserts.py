@@ -69,7 +69,10 @@ class Lifted:
     """What `attempt` asks of an Emitter."""
 
     class shape:
-        parted = locked = False
+        parted = locked = unnamed = False
+        strings = {}
+
+    flagged = ()
 
     def __init__(self, opts):
         self.opts = opts

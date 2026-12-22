@@ -13,6 +13,10 @@ from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift import argblocks, arranged, creators, fitted, inserts, search, sigs
 from lift.ir import Builder, LiftError
+
+
+from lift import nexstrings
+from lift.ir import Fewer
 from lift.ir import Twice
 from lift.instances import INDEX, KEY, REPORT, SEVERAL, TABLE
 from lift.ir import Block
@@ -520,6 +524,7 @@ def test_null_path_that_reads_near_zero():
 def test_reference_or_none_that_is_read(monkeypatch):
     # Ref r = x0 ? f() : Ref(); r->field_60 = 5;
     monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    monkeypatch.setattr(Env, "getter", lambda self, at: f"Unk_{at - BASE:x}::Unk_GetType", raising=False)
     words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xB40001C0, 0x910023E8, 0x94000000 | (CALLEE - ADDR - 20) // 4, 0xF94007E0,
              0x528000A9, 0xB9006009, 0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90007FF, 0xA9417BFD, 0x910083FF, RET,
              0x52800C08, 0x528000A9, 0xB9000109, 0xA9417BFD, 0x910083FF, RET]
@@ -2304,6 +2309,7 @@ def test_slot_of_a_pointer_and_its_scope_and_then_of_a_scope(monkeypatch):
 def test_results_of_one_slot_are_in_blocks_of_their_own(monkeypatch):
     # Unk_20(Unk_10().field_0); Unk_20(Unk_10().field_0), both results at [sp, #8]
     monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    monkeypatch.setattr(Env, "getter", lambda self, at: f"Unk_{at - BASE:x}::Unk_GetType", raising=False)
     use = CALLEE + 0x10
     words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910023E8, bl(4, CALLEE), ldr_x(0, 31, 8), bl(6, use), 0x910023E8, bl(8, CALLEE),
              ldr_x(0, 31, 8), bl(10, use), 0xA9417BFD, 0x910083FF, RET]
@@ -2317,6 +2323,7 @@ def test_message_made_and_sent(monkeypatch):
     from lift.messages import nested
     assert nested("a::b::C", "class %s;") == "namespace a { namespace b { class C; } }"
     monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    monkeypatch.setattr(Env, "getter", lambda self, at: f"Unk_{at - BASE:x}::Unk_GetType", raising=False)
     make, send, ctor, dtor = (CALLEE + 0x10 * k for k in range(4))
     words = [0xD10143FF, 0xA9047BFD, 0xA90353F3, mov_x(19, 0), ldr_x(2, 0, 8), 0x910003E8, bl(6, make), 0x910003E1, mov_x(0, 19),
              bl(9, send), 0x2A0003F4, ldr_x(1, 31, 0), 0x9100A3E0, bl(13, ctor), 0x9100A3E0, bl(15, dtor), 0x2A1403E0,
@@ -3032,6 +3039,7 @@ def test_hashed_name_that_a_call_returns_is_read_once(monkeypatch):
     # u64 v = g(self, "some_name_of_12").field_0; h(); self->field_8 = v;
     monkeypatch.setitem(globals(), "Env", Text)
     monkeypatch.setattr(Text, "takes_x8", lambda self, t: t == CALLEE)
+    monkeypatch.setattr(Env, "getter", lambda self, at: f"Unk_{at - BASE:x}::Unk_GetType", raising=False)
     words = [*FRAME_60, *named(5), 0xAA1303E0, 0x910003E1, 0x910083E8, bl(18, CALLEE), ldr_x(20, 31, 0x20), *dropped(0x20), *dropped(),
              bl(32, CALLEE + 0x100), str_x(20, 19, 8), *UNFRAME_60]
     _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("G", ["void*", "void*"], ret="Unk_5cfaf0_Name"),
@@ -3347,6 +3355,7 @@ def test_static_of_a_class_in_the_sources(monkeypatch, symbol, size, call):
 def test_reference_locked_unless_its_handle_is_null(monkeypatch):
     # Ref r = a0 ? Lock(a0) : Ref(); g(r.m_ptr, 2): on the null path the pointer is a0 itself
     monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    monkeypatch.setattr(Env, "getter", lambda self, at: f"Unk_{at - BASE:x}::Unk_GetType", raising=False)
     env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="Unk_239a418_Ref<Unk_3000>"), CALLEE + 0x10: Sig("Unk_2010", ["void*", "u32"])}}
     words = [0xD10083FF, 0xA9017BFD, 0x910043FD, cbz_x(0, 15), 0x910023E8, bl(5, CALLEE), ldr_x(0, 31, 8), 0x52800041,
              bl(8, CALLEE + 0x10), ldr_x(0, 31, 8), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8),
@@ -3366,6 +3375,7 @@ def test_reference_locked_unless_its_handle_is_null(monkeypatch):
 def test_last_release_with_a_return_of_its_own(monkeypatch):
     # { Ref l0 = Unk_2000(a0); Unk_2010(l0.m_ptr); }, whose release ends in a `ret` that the null check doesn't go to
     monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    monkeypatch.setattr(Env, "getter", lambda self, at: f"Unk_{at - BASE:x}::Unk_GetType", raising=False)
     words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910023E8, bl(4, CALLEE), ldr_x(0, 31, 8), bl(6, CALLEE + 0x10), ldr_x(0, 31, 8),
              cbz_x(0, 8), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8), 0xA9417BFD, 0x910083FF, RET,
              0xA9417BFD, 0x910083FF, RET]
@@ -3850,3 +3860,181 @@ def test_result_in_memory_stored_where_paths_meet():
                              place=lambda *a: None)
     for v, shared in ((store, False), (other, True)):
         assert Temporaries.shared_tail(shaper, SimpleNamespace(term=("ret", None), pred=[1, 2], ops=[v])) is shared
+
+
+def test_string_made_for_its_name(monkeypatch):
+    # Unk_2000(Unk_d0c0_String(a0).Unk_5cfaf0());
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t in (CALLEE + 0x10, CALLEE + 0x30))
+    make, name, f, other = (CALLEE + 0x10 * k for k in range(4))
+    made = [0x910083E0, bl(5, make), 0x910003E8, 0x910083E0, bl(8, name)]           # with a0 in x1 before
+    last = [ldr_x(0, 31, 0x20), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 0x20)]
+    words = [0xD10103FF, 0xA9037BFD, 0x9100C3FD, mov_x(1, 0), *made, 0x910003E0, bl(10, f), *NAME_END, *last, 0xA9437BFD, 0x910103FF, RET]
+    cls = "Unk_d0c0_String"
+    callees = {make: Sig(cls, ["const char*"], cls, kind="ctor"), name: Sig("Unk_5cfaf0", [], cls, const=True, ret="Unk_5cfaf0_Name"),
+               f: Sig("Unk_2000", ["void*"], ret="void"), other: Sig("Unk_2030", ["const char*"])}
+    text, func = lift(words, ["const char*"], {"ret": "void"}, callees=callees)
+    assert "Unk_2000(Unk_AddressOf(Unk_d0c0_String(a0).Unk_5cfaf0()));" in func and "Unk_Release" not in func
+    assert "~Unk_d0c0_String() {" in text and "void* m_ptr;" in text
+    # a local variable of its own, and one that a call returns, whose class its function says
+    _, func = lift(words, ["const char*"], {"ret": "void", "strings": "named"}, callees=callees)
+    assert "Unk_d0c0_String l0(a0);" in func and "Unk_Release" not in func
+    words[3:6] = [0x910083E8, 0xD503201F, bl(5, other)]
+    _, func = lift(words, ["const char*"], {"ret": "void"}, callees=callees)
+    assert "Unk_2000(Unk_AddressOf(Unk_2030(a0).Unk_5cfaf0()));" in func
+
+
+def test_calls_of_two_paths_that_differ_in_a_constant():
+    # if (a0 & 1) g(1, 7); else g(2, 7);: a choice of 1 or 2 would be a csel
+    words = [0xA9BF7BFD, 0x910003FD, 0x36000060, 0x52800020, b(2), 0x52800040, 0x528000E1, bl(7, CALLEE), 0xA8C17BFD, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32", "u32"], ret="void")}}
+    _, func = lift(words, ["u32"], {"ret": "void"}, **env)
+    assert "Unk_2000(1, 7);" in func and "Unk_2000(2, 7);" in func
+
+
+def test_parameter_that_is_a_bool():
+    from lift import emit
+    seen, run = [], emit.Emitter.run
+    words = [0x36000060, 0x52800020, b(2), 0x52800040, 0x528000E1, 0x14000000 | (CALLEE - ADDR - 20) // 4 & 0x3FFFFFF]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32", "u32"], ret="void")}}
+    emit.Emitter.run = lambda self, *a: (run(self, *a), seen.append(self.flagged))[0]
+    try:
+        assert "if (a0 & 1)" in lift(words, ["u32"], {"ret": "void"}, **env)[1]
+        assert "if (a0)" in lift(words, ["bool"], {"ret": "void"}, **env)[1]
+        words[0] = 0x360800A0 - 0x40        # bit 1
+        lift(words, ["u32"], {"ret": "void"}, **env)
+    finally:
+        emit.Emitter.run = run
+    assert seen == [{0}, set(), set()]
+
+
+def test_reference_made_for_a_parameter_that_says_void():
+    # { Ref l0(a0); Unk_2000(&l0); } or Unk_2000(Ref(a0)), which its name doesn't tell
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, str_x(0, 31, 8), cbz_x(0, 4), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x10), 0xD63F0100,
+             0x910023E0, bl(9, CALLEE), ldr_x(0, 31, 8), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100,
+             str_x(31, 31, 8), 0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="void")}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "Unk_2000(&l0);" in func
+    _, func = lift(words, ["void*"], {"ret": "void", "temps": True}, **env)
+    assert "Unk_2000(Unk_Temporary(Unk_239a418_Ref<" in func and "l0" not in func
+
+
+def test_bool_returned_in_64_bits():
+    # return Unk_2000(a0);, of a bool, by a function that returns a u64
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), 0x92400000, 0xA8C17BFD, RET]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert func.startswith("u64 ") and "return Unk_2000(a0);" in func
+
+
+def test_compare_made_before_a_retain():
+    # bool some = a1 != 0; if (p) p->vf2(); Unk_2000(p, some); if (p) p->vf3();, with the two paths of a null p and another
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, cbz_x(0, 17), 0xF9400413, 0xAA0103F4, cbz_x(19, 17), 0xF9400268, 0xF9400908,
+             0xF100029F, 0x1A9F07F4, 0xAA1303E0, 0xD63F0100, 0x2A1403E1, 0xAA1303E0, bl(15, CALLEE), 0xF9400268, 0xF9400D08,
+             0xAA1303E0, 0xD63F0100, 0xA9417BFD, 0xA8C24FF4, RET, 0xF100029F, 0x1A9F07E1, 0xAA1F03E0, bl(26, CALLEE), b(-7)]
+    _, func = lift(words, ["void*", "u64"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*", "bool"], ret="void")})
+    kept, first = func.index("bool v0 = a1 != 0;"), func.index("->vf2()")
+    assert kept < first and func.count("Unk_2000(p0, v0);") == 1
+
+
+def test_object_passed_by_value_to_a_parameter_that_says_void():
+    # Unk_2000(Ref(a0));, whose parameter is a Ref: its slot isn't shared, as a temporary's is
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, str_x(0, 31, 8), cbz_x(0, 4), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x10), 0xD63F0100,
+             0x910023E0, bl(9, CALLEE), ldr_x(0, 31, 8), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100,
+             str_x(31, 31, 8), 0xA9417BFD, 0x910083FF, RET]
+    _, func = lift(words, ["void*"], {"ret": "void", "temps": "value"}, callees={CALLEE: Sig("Unk_2000", ["void*"], ret="void")})
+    assert "Unk_2000(Unk_ByValue(Unk_239a418_Ref<" in func
+
+
+def test_calls_of_one_slot_take_what_the_longest_does():
+    # if (a0->vf10(a1)) Unk_2000(a0->vf10(a1));, where the first call finds a1 in its register
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xF9400008, 0xF9402908, 0x2A0103F4, 0xAA0003F3, 0xD63F0100, cbz_x(0, 7), 0xF9400268,
+             0xF9402908, 0xAA1303E0, 0x2A1403E1, 0xD63F0100, bl(14, CALLEE), 0xA9417BFD, 0xA8C24FF4, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u64"], ret="void")}}
+    with pytest.raises(Fewer) as fewer:
+        lift(words, ["void*", "u32"], {"ret": "void"}, **env)
+    _, func = lift(words, ["void*", "u32"], {"ret": "void", "fewer": tuple(fewer.value.calls.items())}, **env)
+    assert func.count("->vf10(a1)") == 2
+
+
+def test_function_object_of_a_class_of_this_source(monkeypatch):
+    # std::function<void ()> l([a1] { ... }); Unk_2000(&l);
+    monkeypatch.setattr(Env, "point", lambda self, a: (VTABLE, 0) if a == ADDR + 0x10 else None)
+    words = [0xD10143FF, 0xF9001BF3, 0xA9047BFD, 0x910103FD, 0x90000008, 0x91004108, 0x910003F3, 0xF90013F3, 0xA90007E8, 0x910003E1,
+             bl(10, CALLEE), 0xF94013E0, 0xEB00027F, 0x540000A0, cbz_x(0, 7), 0xF9400008, 0xF9401508, b(3), 0xF9400008, 0xF9401108,
+             0xD63F0100, 0xA9447BFD, 0xF9401BF3, 0x910143FF, RET]
+    text, func = lift(words, ["void*", "u64"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*", "void*"], ret="void")})
+    # its vptr isn't read through the GOT; the pointer to what it holds is written after that is built
+    assert 'struct __attribute__((visibility("hidden"))) Unk_5000' in text
+    assert 0 < func.index("new (&l0) Unk_5000;") < func.index("l0.field_20 = &l0;") < func.index("Unk_2000(") < func.index("->~function();")
+
+
+def test_strings_of_nex(monkeypatch, helpers):
+    # nn::nex::String l0; Unk_2000(&l0);, both ends of it inline
+    monkeypatch.setattr(Env, "point", lambda self, a: (nexstrings.VTABLE, 0) if a == BASE + VTABLE + 0x10 else None)
+    words = [0xD10143FF, 0xA9034FF4, 0xA9047BFD, 0x910103FD, 0x90000008, 0xF9400108, 0x390043FF, 0x91004114, 0x910043E8, 0xF90007F4,
+             0xF90013E8, 0x52800208, 0xF90017E8, 0x910023E0, bl(14, CALLEE), 0x910023E0, 0xF90007F4, bl(17, BASE + nexstrings.FREE),
+             0xA9447BFD, 0xA9434FF4, 0x910143FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["nn::nex::String*"], ret="void"), BASE + nexstrings.FREE: Sig("Unk_15bc310", ["void*"], ret="void")}
+    text, func = lift(words, [], {"ret": "void"}, callees=callees, got={ADDR: BASE + VTABLE})
+    assert "nn::nex::String l0;\n" in func and "Unk_2000(&l0);" in func and "15bc310" not in func and "#include <nn/nex/String.h>" in text
+    # nn::nex::String l0("..."): and the call that copies a text
+    words[13:14] = [0x910023E0, 0xAA1303E1, 0x92800002, bl(16, BASE + nexstrings.ASSIGN), 0x910023E0]
+    words[18:22] = [bl(18, CALLEE), 0x910023E0, 0xF90007F4, bl(21, BASE + nexstrings.FREE)]
+    words[4:4] = [0xAA0003F3]
+    for i, t in ((17, nexstrings.ASSIGN), (19, CALLEE - BASE), (22, nexstrings.FREE)):
+        words[i] = bl(i, BASE + t)
+    callees[BASE + nexstrings.ASSIGN] = Sig("Unk_15bc1e0", ["void*", "const char*", "u64"], ret="void")
+    _, func = lift(words, ["const char*"], {"ret": "void"}, callees=callees, got={ADDR: BASE + VTABLE})
+    assert "nn::nex::String l0(a0);" in func and "15bc" not in func
+    # Unk_2000(nn::nex::String(a0));
+    callees[CALLEE] = Sig("Unk_2000", ["const nn::nex::String&"], ret="void")
+    _, func = lift(words, ["const char*"], {"ret": "void"}, callees=callees, got={ADDR: BASE + VTABLE})
+    assert "Unk_2000(nn::nex::String(a0));" in func
+
+
+def test_reference_a_call_returns_assigned_to_a_member(monkeypatch):
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: True)
+    # a0->field_0 = Unk_2000(Ref(a1));, whose temporaries end after the member has the new one
+    words = [0xD10103FF, 0xA9024FF4, 0xA9037BFD, 0x9100C3FD, 0xAA0003F3, 0xF90003E1, 0xB40000A1, 0xAA0103E0, 0xF8448C08, 0xF9400908,
+             0xD63F0100, 0x910023E8, 0x910003E0, bl(13, CALLEE), 0xF9400260, 0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100,
+             0xF900027F, 0xA94023E0, 0xF90007FF, 0xF9000268, 0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90003FF, 0xA9437BFD,
+             0xA9424FF4, 0x910103FF, RET]
+    ref = "Unk_239a418_Ref<Unk_3000>"
+    text, func = lift(words, ["void*", "void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", [f"const {ref}&"], ret=ref)})
+    assert "Unk_Assign(*self, Unk_2000(Unk_239a418_Ref<Unk_3000>(static_cast<Unk_3000*>(a1))));" in func
+    assert text.count("inline void Unk_Assign(") == 1 and "vf3" not in func
+
+
+def test_lambda_passed_after_a_reference_by_value(monkeypatch):
+    # Unk_2000(Ref(a0), [a1] { ... });, both by value: they end with the statement
+    monkeypatch.setattr(Env, "point", lambda self, a: (VTABLE, 0) if a == ADDR + 0x10 else None)
+    words = [0xD10183FF, 0xA9044FF4, 0xA9057BFD, 0x910143FD, 0xF9001FE0, mov_x(19, 1), 0xB4000080, 0xF8448C08, 0xF9400908, 0xD63F0100,
+             0x90000008, 0x91004108, 0x910003F4, 0xF90013F4, 0x9100E3E0, 0x910003E1, 0xA9004FE8, bl(17, CALLEE), 0xF94013E0,
+             0xEB00029F, 0x540000A0, 0xB40000E0, 0xF9400008, 0xF9401508, 0x14000003, 0xF9400008, 0xF9401108, 0xD63F0100, 0xF9401FE0,
+             0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF9001FFF, 0xA9457BFD, 0xA9444FF4, 0x910183FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["Unk_239a418_Ref<Unk_3000>", "void*"], ret="void")}
+    text, func = lift(words, ["void*", "u64"], {"ret": "void"}, callees=callees)
+    assert "Unk_ByValue(Unk_FunctionOf<Unk_5000, u64>(a1))" in func and "~function" not in func and " l0" not in func
+    assert "struct alignas(16) Unk_FunctionOf" in text and "struct Unk_Captures" in text
+
+
+def test_object_of_a_returned_reference_seen_as_a_class(helpers, monkeypatch):
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    monkeypatch.setattr(Env, "getter", lambda self, at: f"Unk_{at - BASE:x}::Unk_GetType", raising=False)
+    # Unk_2010(Unk_SeenAs<Unk_9000>(Unk_2000()));, with the static of Unk_9000::Unk_GetType() inline
+    page = 0x90000008
+    guard, made = [page, ldr_x(8, 8, 0)], [page, ldr_x(8, 8, 8)]
+    words = [0xD10103FF, 0xA9024FF4, 0xA9037BFD, 0x9100C3FD, 0x910023E8, bl(5, CALLEE), 0xF94007E8, 0xB40003E8, 0xF9403113, 0xB4000213,
+             0xF9400268, 0xF9400108, 0xAA1303E0, 0xD63F0100, *guard, 0x08DFFD08, 0x36000368, 0xB4000300, *made, 0xEB08001F, 0x54000240,
+             0xF9400000, 0xB5FFFF60, 0xAA1F03F3, 0xF94007E0, 0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90007FF, 0xAA1303E0,
+             bl(33, CALLEE + 0x10), 0xA9437BFD, 0xA9424FF4, 0x910103FF, RET, 0xAA1F03F3, 0x17FFFFF9, 0xD1014273, 0x17FFFFF1,
+             0xAA1F03F3, 0x17FFFFEF, 0xF90003E0, 0x90000000, ldr_x(0, 0, 0), bl(47, CALLEE + 0x20), 0x2A0003E8, 0xF94003E0, 0x34FFFC08,
+             bl(51, CALLEE + 0x40), *made, 0xF9000100, 0x90000000, ldr_x(0, 0, 0), bl(57, CALLEE + 0x30), 0xF94003E0, 0x17FFFFD7]
+    ref = "Unk_239a418_Ref<Unk_3000>"
+    callees = {CALLEE: Sig("Unk_2000", [], ret=ref), CALLEE + 0x10: Sig("Unk_2010", ["void*"], ret="void"),
+               CALLEE + 0x20: Sig("__cxa_guard_acquire", ["void*"]), CALLEE + 0x30: Sig("__cxa_guard_release", ["void*"]),
+               CALLEE + 0x40: Sig("Unk_2040", [])}
+    plt = {CALLEE + 0x20 - BASE: "__cxa_guard_acquire", CALLEE + 0x30 - BASE: "__cxa_guard_release"}
+    text, func = lift(words, [], {"ret": "void"}, callees=callees, got={ADDR: ID, ADDR + 8: GUARD}, plt=plt)
+    assert "Unk_SeenAs<Unk_9000>(Unk_2000())" in func and "Unk_Release" not in func
+    assert text.count("inline T* Unk_SeenAs(") == 1

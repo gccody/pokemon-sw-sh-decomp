@@ -4716,6 +4716,41 @@ References and what's made to be held by one:
   arguments than the name says, is searched with those. `write` doesn't write
   it, but lists its new name in `build/cache/lift-retypes.csv`, for
   `retype.py --from-file`: its callers have to pass them too.
+- **Parameters and results that are `bool`s.** A parameter of which only bit 0
+  is read (`and w8, w1, #1`) is tried as a `bool`, which goes the way of `wider`.
+  A `u32` result that's no tail call although it's a call's (`mov w0, w19`, or
+  `and x0, x0, #1` after a `bool`) is tried as a `u64`.
+- **Strings of gflib3** (`tools/lift/strings.py`). An `Unk_d0c0_String` built for
+  one call is a temporary in it, `f(Unk_d0c0_String("...").Unk_5cfaf0())`; the
+  `strings` option makes it a variable, or leaves it to its parts.
+- **Strings of NEX** (`tools/lift/nexstrings.py`). `nn::nex::String`'s inline
+  constructors and destructor are recognized by its vptr, its own buffer and the
+  function that frees another one. The text is copied before the vptr is stored
+  for good, which gives `String(const char*)` its body.
+- **Objects passed to a parameter that says `void*`.** An undecompiled callee's
+  placeholder name doesn't tell a reference to a temporary, or an object by value,
+  from a pointer to a variable; the stack slots do (temporaries' are shared, by-value
+  arguments' aren't). `Unk_Temporary(Ref<T>(p))` and `Unk_ByValue(Ref<T>(p))`
+  write the two (`temps`).
+- **Calls that differ in a constant** (`chosen_calls`, temps.py). `if (c) f("a");
+  else f("b");` is one call with a chosen argument after clang merged its ends; two
+  literals picked by a branch, not a `csel`, say it was two.
+- **Comparisons made early** (`known_first`, nullpaths.py). A comparison made
+  before a retain that only a pointer that isn't null gets to, and kept over it,
+  is a `bool` variable.
+- **Calls of one vtable slot** pass as many arguments as the longest of them, when
+  the others have a value in those registers: a parameter that is still in place.
+- **Classes of the source alone.** A vtable that's addressed with `adrp` and `add`,
+  not through the GOT, belongs to a class only this source knows, like the one a
+  `std::function` holds for a lambda; its placeholder has hidden visibility. The
+  `std::function`'s pointer to such an object in its own buffer is written after
+  the object is built.
+- **Objects by value end with their statement.** What is built after a by-value
+  argument, or assigned before one ends, is part of the same statement: a
+  `std::function` made of a lambda (`Unk_FunctionOf<vtable, captures...>`,
+  `tools/lift/funcobjs.py`), a returned reference assigned to a member
+  (`Unk_Assign`, `assigns.py`), and the object of a returned reference seen as a
+  class its type may come from (`Unk_SeenAs<T>`, `seenas.py`).
 - **References that depend on their handle** (`picks`, refs.py). In `Ref r =
   handle ? Lock(handle) : Ref();` the empty one may be the null handle's own
   register, and a retain of the handle behind the same null check is merged into

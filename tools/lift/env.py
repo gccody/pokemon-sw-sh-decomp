@@ -25,6 +25,7 @@ from .order import placed  # noqa: E402
 from .boxslots import SLOT  # noqa: E402
 from .movednames import MOVE, NAME as MOVED  # noqa: E402
 from .news import NAME, RETURNED  # noqa: E402
+from .seenas import SEEN  # noqa: E402
 from .spawns import signature as spawned  # noqa: E402
 
 IMPORTS = 0x9000000000       # addresses that stand for other modules' objects
@@ -1157,8 +1158,13 @@ class Env:
                 return Sig(name, [f"{MOVED}&", f"{MOVED}&&"], types=[MOVED], ret="void", decl="")
             if name == SLOT:
                 return Sig(name, ["u64", "u32*", "u32*"], ret="u32", decl="")
+            if name == "ctor":          # an inline one of a class that a header has (nexstrings.py)
+                own = cls.rstrip("=")
+                return Sig(own.rpartition("::")[2], ["const char*"] if own != cls else [], own, kind="ctor", decl="")
             if (s := spawned(name)) is not None:
                 return Sig(name, s[0], types=s[1], ret=s[2], decl="")
+            if name == SEEN:
+                return Sig(name, ["const Unk_239a418_Ref<Unk_239a418>&"], targs=f"<{cls}>", ret=cls + "*", decl="")
             to = "Unk_239a418" if name.endswith("_Next") else cls
             targs = f"<{cls}>" if name in (NAME, RETURNED, "Unk_LockAs") else ""
             return Sig(name, ["void*"], types=[cls] if cls != "void" else [], targs=targs, ret=f"Unk_239a418_Ref<{to}>", decl="")
@@ -1171,7 +1177,10 @@ class Env:
         return self.own(t)
 
     def signature(self, t: int):
-        return self.callee(t).reads()
+        sig = self.callee(t)
+        if isinstance(sig, LiftError):
+            raise sig
+        return sig.reads()
 
     def table(self, a: int):
         """The registers that most functions of the table of function pointers at a read, None

@@ -17,6 +17,7 @@ from collections import defaultdict
 
 from . import argblocks
 from .absent import absent
+from .assigns import Assigns
 from .callables import Callables
 from .casts import Casts
 from .bitreads import BitReads
@@ -28,8 +29,10 @@ from .early import Early
 from .exits import Exits
 from .parts import Parts
 from .flags import Flags
+from .funcobjs import FunctionObjects
 from .halves import halves
 from .hashes import Hashes
+from .seenas import SeenAs
 from .held import Held
 from .ends import ends
 from .hoist import hoist, widened
@@ -61,6 +64,8 @@ from .slots import Slots
 from .spawns import Spawns
 from .successors import Successors
 from .splits import Splits
+from .nexstrings import NexStrings
+from .strings import Strings
 from .statics import Statics
 from .temps import REGISTERED, Temporaries
 from .texts import Texts
@@ -91,11 +96,12 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued):
+class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
+        self.cast_from = set()  # the type getters of seenas.py's calls
         self.parted = False     # split_objects found an object besides the calls' results
         self.o = {"lookups": True, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
@@ -106,7 +112,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -136,6 +142,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.labelled = {}          # and hashed names (labels.py)
         self.name_copies = set()
         self.hashed_objects = {}         # -> their class
+        self.unnamed = False        # whether references are passed where a name says `void*`
+        self.strings = {}           # the stack slots of strings -> their class (strings.py)
         self.lapsed = {}             # the calls whose statements such a name's life ends with -> where it does
         self.counts = False         # whether some reference is an object
         self.scoped, self.bare = set(), set()
@@ -157,9 +165,14 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                 base = self.resolve(v.a[0])
                 off = v.imm[0] - p[1]
                 key = (base.n, p[0], off)
-                x = found.get(key)
+                x, again = found.get(key, (None, ()))
+                if x is not None and v.imm[0] in again and any(e.op in CALLS and x.n < e.n < v.n for e in b.ops):
+                    x = None        # a constructor's, then a destructor's
                 if x is None:
-                    x = found[key] = Val("vinit", [base], 8, (p[0], off), blk=b)
+                    x = Val("vinit", [base], 8, (p[0], off), blk=b)
+                    found[key] = x, {v.imm[0]}
+                    if self.resolve(v.a[1]).op == "addr":
+                        x.snap = "local"    # not through the GOT: the vtable is this file's own
                     x.n, x.pc = v.n, v.pc
                     b.ops[b.ops.index(v)] = x
                     g = v.a[1]      # the vtable's address, loaded where the constructor begins
@@ -170,7 +183,21 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                         x.n = g.n
                         b.ops.sort(key=lambda e: e.n)
                 else:
+                    again.add(v.imm[0])
                     b.ops.remove(v)
+            for x, _ in found.values():
+                self.held_in_place(b, x)
+
+    def held_in_place(self, b, x):
+        """A std::function built in place: the pointer to the object it holds is its own address, written once that
+        object is built."""
+        at = x.a[0]
+        for v in b.ops[:b.ops.index(x)]:
+            if at.op == "local" and v.op == "store" and v.imm[:2] == (0x20, 8) and len(v.a) == 2 and all(self.resolve(a) is at for a in v.a):
+                b.ops.remove(v)
+                b.ops.insert(b.ops.index(x) + 1, v)
+                v.n = (x.n + min((e.n for e in b.ops[b.ops.index(v) + 1:]), default=x.n + 1)) / 2
+                return
 
     def registered(self):
         """An inlined destructor (or constructor: the one that can abort) of a registered object
@@ -275,9 +302,10 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                 continue
             j, m = n.succ if z.imm[0] == "eq" else n.succ[::-1]
             k = e.succ[0] if e.succ and e.succ == m.succ and e.succ != [j] else None
-            if k is not None and (len(k.ops) != 1 or len(k.pred) != 2 or k.term[0] != "goto" or k.succ != [j]):
+            if k is not None and (len(k.ops) > 1 or len(k.pred) < 2 or k.term[0] != "goto" or k.succ != [j]):
                 continue
-            if not slot(e, p, q, 4, k) or not slot(m, p, q, 5, k) or e.term[0] != m.term[0] or k is None and e.term[0] == "goto" and (
+            last = k if k is not None and k.ops else None       # the call, unless each has its own back
+            if not slot(e, p, q, 4, last) or not slot(m, p, q, 5, last) or e.term[0] != m.term[0] or k is None and e.term[0] == "goto" and (
                     e.succ != [j] or m.succ != [j]):
                 continue
             after = b.ops[b.ops.index(p) + 1:]
@@ -288,6 +316,15 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
             b.ops.append(v)
             gone = (e, n, m, k)
             self.spent.add(p)
+            if k is not None and len(k.pred) > 2:       # another object's too
+                gone = (e, n, m)
+                left = [i for i, x in enumerate(k.pred) if x not in gone]
+                k.pred = [k.pred[i] for i in left]
+                for phi in k.phis:
+                    phi.a = [phi.a[i] for i in left]
+                    if len(phi.a) == 1:
+                        phi.op = "copy"
+                k.phis = [x for x in k.phis if x.op == "phi"]
             keep = [j.pred.index(n)]
             keep += [i for i, x in enumerate(j.pred) if x not in gone]
             for phi in j.phis:
@@ -995,6 +1032,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                 elif v.blk is t:            # what they compute goes along
                     v.blk = max((where[u.n] for u in self.f.vals() if u.n in where and v in map(self.resolve, u.a)),
                                 key=lambda b: b is not t, default=end)
+            self.known_first(a, pre, [t, f, q, end] if post else [t, f])
             return True
         return False
 
@@ -1194,6 +1232,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
             return {v}
         mine = self.env.own(self.f.addr).regs()
         fewer = dict(self.o.get("fewer", ()))
+        self.could = {}             # how many arguments each could pass, with what its registers hold
         for b in self.f.blocks:
             for c in b.ops:
                 if c.op != "call" or not c.snap or len(c.a) != 17:
@@ -1225,7 +1264,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                     if bank == "x" and br is not None and 0 < br < 8:
                         last = max(last, min(br - 1, len(keep)))
                     if c.pc in fewer:       # (emit.py's agreed())
-                        last = min(last, fewer[c.pc][bank == "d"])
+                        last = min(len(keep), fewer[c.pc][bank == "d"])
+                    self.could[c.pc] = (*self.could.get(c.pc, ()), len(keep))
                     out[bank] = keep[:last]
                     if bank == "d" and last and all(v.w == 16 and v.op not in ("arg", "phi") and self.read_elsewhere(v, c) for v in keep[:last]):
                         out[bank] = []          # what a computation before the call left in the registers
@@ -2581,7 +2621,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
 
     def far(self, v, p) -> bool:
         """Whether v is computed some blocks before its only use, at p, and not because it doesn't change in a loop."""
-        return v.op in ("and", "or", "xor", "sub", "mul", "shl", "lshr", "ashr", "sext", "not", "neg") and p is not None \
+        return v.op in ("and", "or", "xor", "sub", "mul", "shl", "lshr", "ashr", "sext", "not", "neg", "bool") and p is not None \
             and p[0] != "phi" and p[0] is not v.blk and all(v.blk in body for body in self.headers.values() if p[0] in body)
 
     @staticmethod
@@ -2673,6 +2713,9 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.moved_names()
         self.box_slots()
         self.vinits()
+        self.nexes = False          # whether NEX's strings are used as its header has them (nexstrings.py)
+        if self.o["nexes"] and self.o["refs"] and self.o["strings"]:
+            self.nex_strings()
         self.member_pointers()
         self.members()
         if self.o["delegates"]:
@@ -2703,6 +2746,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         if self.o["refs"]:
             self.spawns()
             self.refs()
+            self.assignments()
+            self.seen_as()
         self.idle = self.o["idle"] and self.left_over()
         self.makers()
         if self.o["nulls"]:
@@ -2898,7 +2943,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         if self.o["neat"]:
             if self.ret is None and not self.memory:
                 tree = self.strip(tree)
-        if self.slots or self.hashed_objects or self.entered:
+        if self.slots or self.hashed_objects or self.entered or self.strings:
             tree = self.scoping(tree)
         if self.regains or self.o["regained"] and len({x.imm[0] for x in self.all if x.op == "local"}) < sum(x.op == "local" for x in self.all):
             tree = self.blocks_of(tree)

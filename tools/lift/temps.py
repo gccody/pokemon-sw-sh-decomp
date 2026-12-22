@@ -20,7 +20,9 @@ from common import ROOT
 from .env import CLASSES, nontrivial
 from .layouts import plain
 from .ir import RETS, Block, LiftError, Val
-from .labels import NAMES
+from .labels import NAME, NAMES
+from .nexstrings import STRING as NEX_STRING
+from .strings import STRING
 from .refs import REF
 from .webs import WIDTHS
 
@@ -67,7 +69,8 @@ inline R Unk_PassAll(R (*function)(Params...), Args... args) {
 PIA_RESULT = "nn::pia::Unk_165e060"
 REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it out of a table (shape.py, registered)
 KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
-         REGISTERED: Known("unsorted/registry/Unk_236d228.h", 8, {})}
+         REGISTERED: Known("unsorted/registry/Unk_236d228.h", 8, {}),
+         NEX_STRING: Known("nn/nex/String.h", 0x28, {(8, 1): "m_buf[0]", (0x18, 8): "m_ptr", (0x20, 8): "m_capacity"})}
 VARIANT = "_ZN2nn3err18ErrorResultVariantC1Ev"
 ASSIGN = "_ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE"
 
@@ -90,7 +93,7 @@ def unbuilt(texts: list) -> list | None:
 def provided(header: str, seen=None) -> tuple[set, str]:
     """The classes a header (and the nn/ ones it includes) defines, and its text."""
     seen = set() if seen is None else seen
-    p = next((q for d in ("include", "lib", "src") if (q := ROOT / d / header).exists()), None)
+    p = next((q for d in ("include", "lib", "src", "lib/nex/include") if (q := ROOT / d / header).exists()), None)
     if p is None or header in seen:
         return set(), ""
     seen.add(header)
@@ -196,7 +199,7 @@ class Temporaries:
         for x, n in zip(nb.ops, sorted(x.n for x in nb.ops)):
             x.n = n
         self.taken |= {x.n for x in taken}
-        nb.term = ("ret", of(b.term[1])) if b.term[0] == "ret" and b.term[1] is not None else b.term
+        nb.term = (b.term[0], of(b.term[1])) if b.term[0] in ("ret", "tail") and b.term[1] is not None else b.term
         for k in RETS:
             if hasattr(b, k):
                 setattr(nb, k, of(getattr(b, k)))
@@ -250,6 +253,8 @@ class Temporaries:
                 return True
             elif v.sret is not None and self.frame(v.sret) is not None:
                 built.add(self.frame(v.sret))
+            elif self.strings and (at := self.string_slot(v)) is not None:
+                built.add(self.frame(at))
             elif self.copies(v):
                 s = self.frame(v.a[1])
                 if self.resolve(v.a[1]).op == "phi" or s is not None and s not in built and s + 4 not in built:
@@ -561,6 +566,8 @@ class Temporaries:
             return self.resolve(v.sret), None
         if (t := self.copies(v)) is not None:
             return self.resolve(v.a[0]), t
+        if self.strings and (x := self.string_slot(v)) is not None:
+            return x, self.strings.get(x.n, STRING)
         return None
 
     def expression(self, m):
@@ -572,6 +579,8 @@ class Temporaries:
         elif m.sret is not None:
             x = Val("made", m.a, 8, m.imm, blk=m.blk)       # its class: the struct at .sret
             x.snap, x.va, x.sret = m.snap, m.va, m.sret
+        elif self.copies(m) is None:
+            x = Val("temp", m.a[1:], 8, (self.constructs(m), "construct", m.imm), blk=m.blk)
         else:
             x = m.a[1]
             t = self.copies(m)
@@ -660,8 +669,44 @@ class Temporaries:
         p = self.resolve(c.a[0])
         return p.op == "load" and self.resolve(p.a[0]).op == "load"
 
+    def chosen_calls(self):
+        """`if (c) f("a"); else f("b");`, whose calls clang merged after it had chosen its instructions: a choice between
+        two constants for one call would be a `csel` (but for a condition on what's loaded just for it)."""
+        done = False
+        for b in list(self.f.blocks):
+            if len(b.pred) != 2 or not b.phis or b in b.succ or not self.o["chosen"]:
+                continue
+            heads = {p.pred[0] if p.term[0] == "goto" and not p.ops and len(p.pred) == 1 else None for p in b.pred}
+            h = heads.pop()
+            if heads or h is None or h.term[0] != "cond" or h is b:
+                continue
+            t = self.resolve(h.term[1])
+            if any(self.resolve(x).op == "load" for x in t.a):
+                continue
+            c = next((v for v in b.ops if v.op != "load"), None)
+            if c is None or c.op != "call" or c.sret is not None:
+                continue
+            given = [self.resolve(x.a[0]) if x.op in ("trunc", "zext") else x for x in map(self.resolve, c.a)]
+            if not any(x in b.phis for x in given) or any(
+                    self.resolve(x).op not in ("addr", "const") for p in b.phis for x in p.a):
+                continue
+            for x in map(self.resolve, c.a):
+                x.blk = b if x.op in ("trunc", "zext") and self.resolve(x.a[0]) in b.phis else x.blk
+            if b.term[0] in ("ret", "tail") and c is b.ops[-1]:
+                self.split(b)
+            elif any(v.op == "callres" and self.resolve(v.a[0]) is c for v in self.f.vals()):
+                continue
+            else:
+                self.split_middle(b, c)
+            done = True
+        return done
+
     def temporaries(self):
         """Fold every object that is built for one use in the same block."""
+        if self.chosen_calls():
+            self.order()
+            self.merge_chains(clean=False)
+            self.order()
         if not self.slots and not any(self.imported(v) == ASSIGN or v.op in ("make", "pick", "release") or v.op == "call" and (
                 v.sret is not None or self.copies(v) or self.constructs(v) or self.takes_copy(v)) for b in self.f.blocks for v in b.ops):
             return
@@ -676,6 +721,7 @@ class Temporaries:
             if self.o["regained"]:
                 self.regained()
         self.compared()
+        self.function_objects()
         for b in self.f.blocks:
             for c in list(b.ops):
                 if c.op == "call" and c in b.ops:
@@ -684,6 +730,7 @@ class Temporaries:
                             self.fold(b, c, i)
             if self.hashed_objects:
                 self.read_results(b)
+        self.assigned()
         self.fold_returns()
 
     def between(self, b, m, c):
@@ -814,7 +861,15 @@ class Temporaries:
         x = self.resolve(c.a[i])
         if x.op != "local":
             return
-        how = self.by_value(c, i) or (("ref", self.hashed_objects[x.n]) if x.n in self.hashed_objects else None)
+        how = self.by_value(c, i) or (("ref", self.hashed_objects[x.n]) if x.n in self.hashed_objects else ("ref", self.strings[x.n]) if self.is_string(x) else None)
+        if self.is_string(x) and self.o["strings"] == "named":
+            return
+        if self.is_string(x) and (t := self.param(c, i)) is not None and (
+                t[-1] == "&" and not t.startswith("const ") and t[-2] != "&" or t[-1] == "*" and not t.endswith("void*")):
+            return              # no temporary
+        if how is None and self.frame(x) in self.slots and self.untyped(c, i):
+            self.unnamed = True         # `f(Ref<T>(p))` too, for all that f's name says
+            how = ("ref", REF) if self.o["temps"] else None
         if how is None:
             return
         f = x.imm[0]
@@ -830,7 +885,7 @@ class Temporaries:
             return
         if how == ("value", REF) and (m.op != "make" or k is not None):
             return
-        if how != "any" and how[0] == "ref" and m.op == "call" and m.sret is None:
+        if how != "any" and how[0] == "ref" and m.op == "call" and m.sret is None and not self.is_string(x):
             return              # a named copy
         if self.between(b, m, c):
             return
@@ -852,6 +907,8 @@ class Temporaries:
             for ub, u in users:
                 if ub is not b and self.reaches(b, ub, x, u):
                     return
+        if (x.n in self.hashed_objects or self.is_string(x)) and any(self.outlasts(b, c, u) for u in dtors):
+            return
         if new:
             e = Val("temp", m.a[1:], 8, (k, "construct", m.imm), blk=m.blk)
             e.n, e.pc = m.n, m.pc
@@ -863,7 +920,7 @@ class Temporaries:
             e.imm = (how[1], "make")
         if e.op == "either":
             self.counts = True
-        if e.op == "temp" and not new and self.resolve(e.a[0]).op == "moved":
+        if e.op == "temp" and not new and e.a and self.resolve(e.a[0]).op == "moved":
             self.converted(b, c, e)
         if how == ("value", REF):
             self.byval.add(c.n)
@@ -875,13 +932,24 @@ class Temporaries:
             self.temp_classes.add(e.imm[0])
             if dtors:
                 self.destroyed.add(e.imm[0])
-        self.counts |= any(u.op == "release" for u in dtors) and x.n not in self.hashed_objects
-        for u in dtors if x.n in self.hashed_objects else ():        # what the statement comes to is kept over the name's end
+        counted = x.n in self.hashed_objects or self.is_string(x)
+        self.counts |= any(u.op == "release" for u in dtors) and not counted
+        for u in dtors if counted else ():        # what the statement comes to is kept over the name's end
             last = next(v for v in reversed(b.ops[:b.ops.index(u)]) if v.op not in ("load", "release"))
             if last.op == "call":
                 self.lapsed[last.n] = max(self.lapsed.get(last.n, 0), u.n)
         for u in [m, *dtors]:
             b.ops.remove(u)
+
+    def untyped(self, c, i) -> bool:
+        """Whether the name of the function that c calls says `void*` for its i-th operand."""
+        return self.param(c, i) == "void*"
+
+    def param(self, c, i):
+        """The type that the name of the function that c calls gives its i-th operand, None when it doesn't."""
+        cal = self.callee_of(c)
+        k = i - (cal is not None and cal.cls is not None and not cal.static)
+        return cal.params[k] if cal is not None and 0 <= k < len(cal.params) else None
 
     def converted(self, b, c, e):
         """`f(g())` where g returns a reference of another class: its result is moved into the argument."""

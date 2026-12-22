@@ -18,14 +18,8 @@ from __future__ import annotations
 
 import re
 
-ASSIGN = """template <typename T, typename U>
-inline void Unk_Assign(T*& slot, Unk_239a418_Ref<U>&& ref) {
-    if (slot != nullptr) {
-        Unk_CountOf(slot)->vf3();
-        slot = nullptr;
-    }
-    slot = reinterpret_cast<T*>(ref.Release());
-}"""
+from .assigns import ASSIGN
+
 REPLACE = """template <typename T>
 inline void Unk_Replace(T*& slot, T* ptr) {
     if (slot != nullptr) {
