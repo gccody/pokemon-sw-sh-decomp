@@ -86,6 +86,10 @@ VARIANTS = [
     {"copy": 0x10},
     {"nests": False},
     {"pins": False},
+    {"refs": False},
+    {"args": True},
+    {"heads": True},
+    {"aborts": False},
     {"addresses": False},
 ]
 

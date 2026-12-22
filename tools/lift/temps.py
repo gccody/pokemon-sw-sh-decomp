@@ -18,6 +18,7 @@ from common import ROOT
 
 from .env import nontrivial
 from .ir import Block, LiftError, Val
+from .refs import REF
 
 
 @dataclass
@@ -106,10 +107,10 @@ class Temporaries:
         return cal.cls if cal is not None and cal.kind == "ctor" and cal.params == [f"const {cal.cls}&"] else None
 
     # ---- a return block that several paths share
-    def clone(self, b, i):
-        """A copy of the return block b for its i-th predecessor alone."""
+    def clone(self, b, i, new=None):
+        """A copy of the return block b for its i-th predecessor alone (new: value -> its copy)."""
         nb = Block(b.addr)
-        new = {}
+        new = {} if new is None else new
 
         def of(v):
             v = self.resolve(v)
@@ -129,7 +130,7 @@ class Temporaries:
         # in the block's order
         for x, n in zip(nb.ops, sorted(x.n for x in nb.ops)):
             x.n = n
-        nb.term = b.term
+        nb.term = ("ret", of(b.term[1])) if b.term[0] == "ret" and b.term[1] is not None else b.term
         for k in ("ret_x0", "ret_x1", "ret_d0"):
             if hasattr(b, k):
                 setattr(nb, k, of(getattr(b, k)))
@@ -152,6 +153,10 @@ class Temporaries:
                 x = self.resolve(x.a[0]) if x.op == "trunc" else x
                 if v.imm[1] == 4 and x.op == "phi" and x.blk is b and self.frame(v.a[0]) is not None:
                     return True
+            if v.op == "release" and self.frame(v.a[0]) not in built:
+                return True
+            if v.op in ("make", "pick") and self.frame(v.a[0]) is not None:
+                built.add(self.frame(v.a[0]))
             if v.op != "call":
                 continue
             for i, x in enumerate(v.a):
@@ -244,8 +249,8 @@ class Temporaries:
     # ---- folding
     def builder(self, v):
         """What the effect v builds: (its address, its class or None), None for others."""
-        if v.op == "make":
-            return self.resolve(v.a[0]), v.imm
+        if v.op in ("make", "pick"):
+            return self.resolve(v.a[0]), None if v.imm == REF else v.imm
         if v.op != "call":
             return None
         if v.sret is not None:
@@ -256,7 +261,9 @@ class Temporaries:
 
     def expression(self, m):
         """The builder m as an operand."""
-        if m.op == "make":
+        if m.op == "pick":
+            x = Val("either", m.a[1:], 8, REF, blk=m.blk)
+        elif m.op == "make":
             x = Val("temp", [m.a[1]], 8, (m.imm, "make"), blk=m.blk)
         elif m.sret is not None:
             x = Val("made", m.a, 8, m.imm, blk=m.blk)       # its class: the struct at .sret
@@ -284,7 +291,7 @@ class Temporaries:
                     seen.add(x.n)
                     f = self.frame(x)
                     if f is not None:
-                        fs.add(f)
+                        fs.add(-x.n if x.n in self.renewed else f)
                     elif x not in b.ops and x.op not in ("load", "call", "callres", "atomic"):
                         work += x.a
                 for f in fs:
@@ -293,7 +300,7 @@ class Temporaries:
 
     def by_value(self, c, i):
         """How c takes its i-th operand: "value", "ref" or None when it's neither."""
-        if c.op == "make":
+        if c.op in ("make", "pick"):
             return None
         if c.snap:
             return "any" if i > 1 or i == 1 and not self.is_vcall(c) else None
@@ -314,7 +321,7 @@ class Temporaries:
 
     def temporaries(self):
         """Fold every object that is built for one use in the same block."""
-        if not any(self.imported(v) == ASSIGN or v.op == "call" and (v.sret is not None or self.copies(v))
+        if not self.slots and not any(self.imported(v) == ASSIGN or v.op in ("make", "pick", "release") or v.op == "call" and (v.sret is not None or self.copies(v))
                    for b in self.f.blocks for v in b.ops):
             return
         if self.split_tails():
@@ -369,7 +376,7 @@ class Temporaries:
             return
         # its life ends with the call: what else touches it comes after another builder
         dtors = []
-        users = self.users().get(f, ())
+        users = self.users().get(-x.n if x.n in self.renewed else f, ())
         for ub, u in users:
             if ub is not b or u is m or u is c or any(z.n <= u.n and (z.n > c.n or u.n < m.n) for z in mine):
                 continue
@@ -378,7 +385,7 @@ class Temporaries:
                     return          # in a loop
                 continue
             cal = self.callee_of(u)
-            if cal is None or cal.kind != "dtor":
+            if u.op != "release" and (cal is None or cal.kind != "dtor"):
                 return
             dtors.append(u)
         if not any(z.n > c.n for z in mine):
@@ -386,14 +393,38 @@ class Temporaries:
                 if ub is not b and self.reaches(b, ub, x, u):
                     return
         e = self.expression(m)
+        if e.op == "temp" and e.imm[0] == REF and how != "any":
+            if not how[1].startswith(REF):
+                return
+            e.imm = (how[1], "make")
+        if e.op == "either":
+            self.counts = True
+        if e.op == "temp" and self.resolve(e.a[0]).op == "moved":
+            self.converted(b, c, e)
         c.a = list(c.a)
         c.a[i] = e
-        if e.op == "temp":
+        if e.op == "temp" and e.imm[0].startswith(REF):
+            self.counts = True
+        elif e.op == "temp":
             self.temp_classes.add(e.imm[0])
             if dtors:
                 self.destroyed.add(e.imm[0])
+        self.counts |= any(u.op == "release" for u in dtors)
         for u in [m, *dtors]:
             b.ops.remove(u)
+
+    def converted(self, b, c, e):
+        """`f(g())` where g returns a reference of another class: its result is moved into the argument."""
+        x = self.resolve(self.resolve(e.a[0]).a[0])
+        us = [u for _, u in self.users().get(-x.n if x.n in self.renewed else x.imm[0], ())]
+        ms = [u for u in us if (t := self.builder(u)) is not None and t[0] is x]
+        ends = [u for u in us if u.op == "release"]
+        if len(ms) != 1 or ms[0].op != "call" or len(us) != 1 + len(ends) + 1 or len(ends) != 1 or ms[0] not in b.ops \
+                or ends[0] not in b.ops or ends[0].n < c.n or any(v.n != e.n for v in self.between(b, ms[0], c)):
+            return
+        e.a = [self.expression(ms[0])]
+        b.ops.remove(ms[0])
+        b.ops.remove(ends[0])
 
     def fold_returns(self):
         """`return <object>;` for the paths' objects built in the caller's result."""
@@ -407,8 +438,8 @@ class Temporaries:
                 continue
             rest = b.ops[b.ops.index(ms[-1]) + 1:]
             if len(ms) > 1 or b.term[0] not in ("ret", "tail") or any(
-                    v.op != "load" and ((cal := self.callee_of(v)) is None or cal.kind != "dtor"
-                                        or self.frame(v.a[0]) is None) for v in rest):
+                    v.op not in ("load", "release") and ((cal := self.callee_of(v)) is None or cal.kind != "dtor"
+                                                         or self.frame(v.a[0]) is None) for v in rest):
                 return
             found.append((b, ms[0]))
         rets = [b for b in self.f.blocks if b.term[0] in ("ret", "tail")]
@@ -422,6 +453,7 @@ class Temporaries:
         self.returned = sr
         for b, m in found:
             e = self.expression(m)
+            self.counts |= e.op == "either" or e.op == "temp" and e.imm[0] == REF
             if self.builder(m)[1]:
                 self.result_class = self.builder(m)[1]
             b.ops.remove(m)

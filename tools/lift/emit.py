@@ -6,6 +6,7 @@ import re
 from .env import BYVALUE, ENUMS, components, forward, nontrivial
 from .ir import LiftError, Val
 from .shape import Shaper
+from .refs import CLASS, COUNT, REF, RELEASE, RETAIN
 from .temps import KNOWN, PIA_RESULT, known
 
 UT = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
@@ -63,7 +64,7 @@ class T:
 
 class S:
     """A placeholder struct: what's reached through one pointer."""
-    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests")
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold")
     all: list = []
 
     def __init__(self):
@@ -71,6 +72,7 @@ class S:
         self.fields = {}      # (offset, size) -> T
         self.virt = {}        # slot -> (return kind holder, [param types])
         self.sub = {}         # offset -> T of a pointer to it
+        self.ref = False      # a reference: refs.py's class
         self.nests = {}       # offset -> size of a struct inside, copied whole
         self.name = None
         self.stride = None
@@ -80,6 +82,7 @@ class S:
         self.extent = None    # a stack object's size
         self.vt = ()          # the offsets of its vptrs, for a class known by its vtables
         self.big = False      # returned in memory
+        self.fold = False     # the pointer's fields are the elements of an array: p[1].field_0
         S.all.append(self)
 
 
@@ -150,7 +153,9 @@ class Emitter:
         a.stride = a.stride or b.stride
         a.extent = max(a.extent or 0, b.extent or 0) or None
         a.big |= b.big
+        a.ref |= b.ref
         a.named = a.named or b.named
+        a.fold |= b.fold
         a.vt = a.vt or b.vt
         a.methods.update(b.methods)
         return a
@@ -267,8 +272,28 @@ class Emitter:
             elif v.op == "temp" and v.imm[1] == "convert":
                 if v.a[0].op == "made":
                     self.name_struct(self.struct(v.a[0].sret), v.imm[0])
+            elif v.op == "release":
+                self.reference(v.a[0])
+            elif v.op == "make" and v.imm == REF:
+                self.reference(v.a[0], v.a[1])
+            elif v.op == "pick":
+                self.reference(v.a[0])
+                self.either(v.a[2:])
+            elif v.op == "either":
+                self.either(v.a[1:])
+            elif v.op == "temp" and v.imm[1] == "make" and v.imm[0].startswith(REF):
+                x = v.a[0]
+                if x.op == "moved":
+                    self.reference(x.a[0])
+                elif x.op == "made":
+                    self.reference(x.sret)
+                elif x.op != "const":
+                    self.node(x).ptr = True
+                    if (nm := v.imm[0][len(REF):-1]).isidentifier():
+                        self.name_struct(self.struct(x), nm)
             elif v.op == "make" or v.op == "temp" and v.imm[1] == "copy":
                 self.name_struct(self.struct(v.a[0]), v.imm if v.op == "make" else v.imm[0])
+        self.objects_of()
         if self.shape.returned is not None and self.shape.result_class:
             self.name_struct(self.struct(self.shape.returned), self.shape.result_class)
         for v in self.adds:
@@ -332,6 +357,7 @@ class Emitter:
     def elements(self):
         """Structs reached by indexing get the array's stride; `starts`: where in the
         array's object it begins."""
+        self.fold()
         by = {}
         for v in self.vals:
             t = self.find(self.t[v.n]) if v.n in self.t else None
@@ -358,6 +384,35 @@ class Emitter:
                 st.sub = {a - o: t for a, t in st.sub.items()}
             st.stride = k
             self.starts[v.n] = o, e
+
+    def fold(self):
+        """A pointer that steps by less than what's read through it points to an array."""
+        whole = set()
+        for v in self.vals:
+            if v.op in ("addr", "got", "local", "sret", "rebase", "arg") and v.n in self.t and (st := self.node(v).st) is not None \
+                    and (v.op != "arg" or v.imm == "x0"):
+                whole.add(id(self.sfind(st)))
+        for s in S.all:
+            k = s.stride
+            if s.up is None and k and k < max([o + z for o, z in s.fields], default=0):
+                s.stride = None         # unless it's an array: the pointer steps by bytes
+            if s.up is not None or not k or s.virt or s.vt or s.named or s.sub or s.nests or s.ref or id(s) in whole:
+                continue
+            if all(o + z <= k for o, z in s.fields) or any(o < 0 or o % k + z > k for o, z in s.fields):
+                continue
+            new = {}
+            for (o, z), t in s.fields.items():
+                new.setdefault((o % k, z), []).append(t)
+            at = sorted(new)
+            if any(a + z > b for (a, z), (b, _) in zip(at, at[1:])) or any(
+                    len({self.find(t).fp for t in ts}) > 1 for ts in new.values()):
+                continue
+            for ts in new.values():
+                for t in ts[1:]:
+                    self.union(ts[0], t)
+            s = self.sfind(s)
+            s.fields = {key: ts[0] for key, ts in new.items()}
+            s.fold, s.stride = True, k
 
     def index(self, v):
         """`array[i]` for an address with an entry in `starts`."""
@@ -414,6 +469,56 @@ class Emitter:
             else:
                 return None
         return ms.pop() if len(ms) == 1 else None
+
+    def reference(self, at, p=None):
+        """The slot `at` holds a reference (to what p points to)."""
+        t = self.find(self.struct(at).fields.setdefault((0, 8), T()))
+        t.ptr = True
+        if p is not None and p.op == "moved":
+            self.reference(p.a[0])
+            self.union(t, self.struct(p.a[0]).fields[0, 8])
+        elif p is not None and p.op != "const":
+            self.node(p).ptr = True
+            self.union(t, self.node(p))
+
+    def either(self, arms):
+        """What the two values of a reference point to is one class."""
+        ts = []
+        for x in arms:
+            if x.op == "made":
+                self.reference(x.sret)
+                ts.append(self.struct(x.sret).fields[0, 8])
+            elif x.op == "temp" and x.a[0].op == "moved":
+                self.reference(x.a[0].a[0])
+                ts.append(self.struct(x.a[0].a[0]).fields[0, 8])
+            elif x.op == "temp" and x.a[0].op != "const":
+                self.node(x.a[0]).ptr = True
+                ts.append(self.node(x.a[0]))
+        for t in ts[1:]:
+            self.union(ts[0], t)
+
+    def objects_of(self):
+        """References that are objects of refs.py's class, once some are."""
+        sh = self.shape
+        self.classy = bool(sh.scoped or sh.counts or sh.taken)
+        if not self.classy:
+            return
+        slots = [v for v in sh.all if v.n in sh.scoped]
+        for v in slots:
+            self.reference(v)
+        held = [v.a[0] for v in sh.all if v.op == "moved"] + [v.sret for v in sh.all if v.op == "made" and any(
+            u.op == "either" or u.op == "temp" and u.imm[1] == "make" for u in v.uses)]
+        for s in [*(self.struct(v) for v in (*slots, *held)), *(s for s in S.all if s.up is None and (s.named or "").startswith(REF))]:
+            s = self.sfind(s)
+            s.ref, s.big, s.scalar = True, True, False
+            t = self.find(s.fields.setdefault((0, 8), T()))
+            t.ptr = True
+            if s.named and (nm := s.named[len(REF):-1]).isidentifier():
+                if t.st is None:
+                    t.st = S()
+                self.name_struct(self.sfind(t.st), nm)
+            if set(s.fields) != {(0, 8)} or s.virt:
+                raise LiftError("a reference's other fields")
 
     @staticmethod
     def name_struct(s, name):
@@ -472,7 +577,12 @@ class Emitter:
                     if st.named is None:
                         st.named = cal.cls
                     ps = [None] + ps
-            if cal.ret and cal.ret[-1] in "*&":
+            if c.n in self.shape.taken:
+                for x in res:
+                    self.node(x).ptr = True
+                    if (nm := cal.ret[len(REF):-1]).isidentifier():
+                        self.name_struct(self.struct(x), nm)
+            elif cal.ret and cal.ret[-1] in "*&":
                 for x in res:
                     x = self.struct(x)
                     if x.named is None and cal.ret[:-1].split("<")[0].isidentifier() and cal.ret[:-1] not in SIZE:
@@ -491,7 +601,7 @@ class Emitter:
                     self.name_struct(self.struct(x.sret), p[:-1].removeprefix("const "))
                 elif x.op == "made" and nontrivial(p):
                     self.name_struct(self.struct(x.sret), p)
-                if x.op in ("temp", "made"):
+                if x.op in ("temp", "made", "either"):
                     continue
                 if p and p[-1] in "*&" and x.op != "const":
                     self.node(x).ptr = True
@@ -553,6 +663,9 @@ class Emitter:
         s = self.sfind(s)
         if s.named:
             return s.named
+        if s.ref:
+            t = self.find(s.fields[0, 8])
+            return f"{REF}{self.tname(t)[:-1]}>"
         if s.scalar:
             (off, size), t = next(iter(s.fields.items()))
             return self.tname(t, size)
@@ -732,6 +845,9 @@ class Emitter:
         off -= self.starts.get(base.n, (0,))[0]
         t = self.node(base)
         s = self.sfind(t.st) if t.st is not None else None
+        k = 0
+        if s.fold:
+            k, off = divmod(off, s.stride)
         ft = self.find(s.fields[(off, size)])
         fty = self.ftype(s, off, size)
         if base.op == "addr" or base.op == "got":
@@ -743,8 +859,8 @@ class Emitter:
             nm = self.object(base)
             if s.scalar:
                 return nm, 16, fty
-            if s.named in KNOWN and (off, size) in KNOWN[s.named].fields:
-                return f"{nm}.{KNOWN[s.named].fields[off, size]}", 16, fty
+            if (k := self.known_field(s, off, size)) is not None:
+                return f"{nm}.{k}", 16, fty
             if not self.fits(s, off, size):
                 return f"*reinterpret_cast<{fty}*>({self.shift(('&' + nm, 15, ''), off)})", 15, fty
             return f"{nm}.{self.fname(s, off, size)}", 16, fty
@@ -757,6 +873,10 @@ class Emitter:
             b = (f"&{e[0]}", 15, e[2] + "*")
         else:
             b = self.ex(base)
+        if k:
+            b = self.cast(b, fty + "*" if s.scalar else self.sname(s) + "*")
+            e = f"{self.p(b, 16)}[{k}]"
+            return (e if s.scalar else f"{e}.{self.fname(s, off, size)}"), 16, fty
         if s.scalar:
             if b[2] != fty + "*":
                 b = self.cast(b, fty + "*")
@@ -764,8 +884,8 @@ class Emitter:
         want = self.sname(s) + "*"
         if b[2] != want:
             b = self.cast(b, want)
-        if s.named in KNOWN and (off, size) in KNOWN[s.named].fields:
-            return f"{self.p(b, 16)}->{KNOWN[s.named].fields[off, size]}", 16, fty
+        if (k := self.known_field(s, off, size)) is not None:
+            return f"{self.p(b, 16)}->{k}", 16, fty
         if not self.fits(s, off, size):
             tt = fty
             return f"*reinterpret_cast<{tt}*>({self.shift(b, off)})", 15, fty
@@ -773,6 +893,13 @@ class Emitter:
             return self.fname(s, off, size), 16, fty
         del ft
         return f"{self.p(b, 16)}->{self.fname(s, off, size)}", 16, fty
+
+    @staticmethod
+    def known_field(s, off, size):
+        """The field's name in a class that's defined as it is."""
+        if s.ref:
+            return "m_ptr"
+        return KNOWN[s.named].fields.get((off, size)) if s.named in KNOWN else None
 
     def shift(self, b, off):
         """b moved by off bytes."""
@@ -1006,6 +1133,9 @@ class Emitter:
             return self.cast(ex(a[0]), (ST if op == "fcvtzs" else UT)[w])
         if op == "callres":
             return self.call(a[0], v)
+        if op == "either":
+            e, ty = self.choice(*a)
+            return e, 3, ty
         if op == "made":
             ty = self.sname(self.struct(v.sret))
             self.ret_override[v.n] = ty
@@ -1019,6 +1149,8 @@ class Emitter:
                 if e[2].removeprefix("const ") != ty + "*":
                     e = self.cast(e, ty + "*")
                 return (e[0][1:], 16, ty) if e[0].startswith("&") else (f"*{p(e, 15)}", 15, ty)
+            if ty == REF:
+                ty = f"{REF}{self.tname(self.node(a[0]))[:-1] if a[0].op != 'const' else 'void'}>"
             return self.make(ty, a[0]), 16, ty
         if op == "rebase":
             return f"{p(self.cast(ex(a[0]), 'u8*'), 12)} - {-v.imm:#x}", 12, "u8*"
@@ -1344,6 +1476,10 @@ class Emitter:
 
     def call(self, c, res=None):
         """The call expression."""
+        e = self.call_as_it_is(c, res)
+        return (e[0] + ".Release()", 16, e[2][len(REF):-1] + "*") if c.n in self.shape.taken else e
+
+    def call_as_it_is(self, c, res=None):
         cal = self.env.callee(c.imm) if not c.snap else None
         rt = self.ret_override.get(c.n) or (cal.ret if cal and cal.ret else self.rtype(c))
         if c.snap:
@@ -1367,7 +1503,7 @@ class Emitter:
                 pass
             sig = f"{rt} (*)({', '.join(ats)})"
             return f"reinterpret_cast<{sig}>({fn[0]})({', '.join(texts)})", 16, rt
-        if cal.ret and c.sret is None and cal.ret not in SIZE and cal.ret[-1] not in "*&" and cal.ret != "void":
+        if cal.ret and c.sret is None and c.n not in self.shape.taken and cal.ret not in SIZE and cal.ret[-1] not in "*&" and cal.ret != "void":
             raise LiftError("by-value result " + cal.ret[:60])
         args = c.a
         obj = ""
@@ -1407,7 +1543,7 @@ class Emitter:
         self.callees.setdefault(c.imm, (cal, "void"))
         texts = []
         for x, t in zip(args, [*cal.params, *c.va]):
-            if x.op in ("temp", "made"):
+            if x.op in ("temp", "made", "either"):
                 texts.append(self.inline(x)[0])
                 continue
             e = self.ex(x, t if t in SIZE or t.endswith("*") else None)
@@ -1462,7 +1598,7 @@ class Emitter:
                     types[-1] = ST[x.w]
                 texts.append(e[0])
                 continue
-            if x.op in ("temp", "made"):
+            if x.op in ("temp", "made", "either"):
                 e = self.inline(x)
                 types.append(f"const {e[2]}&" if x.op == "temp" and x.imm[1] == "make" else e[2])
                 self.byvalue.add(e[2])
@@ -1479,9 +1615,37 @@ class Emitter:
 
     def make(self, ty, value) -> str:
         """An object of the class ty built from a value."""
+        if ty.startswith(REF):
+            return f"{ty}({self.held(ty, value)})"
         if ty == PIA_RESULT and value.op == "const":
             return f"{ty}Value<{value.imm:#x}>()" if value.imm else f"{ty}Value<0>()"
         return f"{ty}({self.ex(value)[0]})"
+
+    def held(self, ty, value) -> str:
+        """The pointer a reference is made with."""
+        if self.shape.zero(value):
+            return ""
+        if value.op == "made":
+            return self.inline(value)[0]
+        if value.op == "moved":
+            s = value.a[0]
+            if s.n not in self.shape.scoped:
+                raise LiftError("reference out of its scope")
+            e = self.object(s)
+            return f"static_cast<{ty}&&>({e if self.types[e] == ty else f'reinterpret_cast<{ty}&>({e})'})"
+        want = ty[len(REF):-1] + "*"
+        e = self.ex(value, want)
+        return (self.cast(e, want) if e[2] != want and e[2] != "nullptr" else e)[0]
+
+    def choice(self, c, x, y):
+        """`c ? x : y` of two references: (the text, the class)."""
+        if x.op != "made":
+            c, x, y = self.shape.negate(c), y, x
+        if x.op != "made":
+            raise LiftError("a choice of two references")
+        ty = self.sname(self.struct(x.sret))
+        t = [self.make(ty, z.a[0]) if z.op == "temp" and z.imm[0].startswith(REF) else self.inline(z)[0] for z in (x, y)]
+        return f"{self.p(self.cond(c), 4)} ? {t[0]} : {t[1]}", ty
 
     # ---- statements
     def local(self, v):
@@ -1513,6 +1677,56 @@ class Emitter:
                 continue
             if k == "call" and (t := self.structor(s[1], here)) is not None:
                 out.append(t)
+                continue
+            if k == "pick":
+                if s[1].a[0].n not in self.shape.scoped:
+                    raise LiftError("reference out of its scope")
+                nm = self.object(s[1].a[0])
+                e, ty = self.choice(*s[1].a[1:])
+                self.mention(e, here)
+                self.where(nm, here, "def")
+                self.once.add(nm)
+                out.append(("def", nm, self.types[nm], e, here))
+                continue
+            if k == "scope":
+                # another life of the slot has another name
+                x = s[1][0][1]
+                x = x.sret if x.sret is not None else x.a[0]
+                was = self.objects.pop(x.n, None)
+                if len(s[1]) == 1 and s[1][0][0] == "call":      # nothing looks at it: no object of its own
+                    c = s[1][0][1]
+                    self.ret_override[c.n] = self.sname(self.struct(x))
+                    out.append(("text", self.call(c)[0] + ";", here))
+                    self.mention(out[-1][1], here)
+                    continue
+                out.append(("scope", self.stmts(s[1], here + (0,)), here))
+                if was is not None:
+                    self.objects[x.n] = was
+                continue
+            if k == "release" or k == "make" and s[1].imm == REF and s[1].a[0].n not in self.shape.scoped:
+                x = s[1].a[0]
+                if self.struct(x).ref:
+                    raise LiftError("reference out of its scope")
+                e = self.field(x, 0, 8)
+                if k == "make" and s[1].a[1].op == "const":
+                    t = f"{e[0]} = nullptr;"
+                elif k == "make":
+                    self.helpers.add("Unk_Retain")
+                    t = f"Unk_Retain({e[0]}, {self.ex(s[1].a[1], e[2])[0]});"
+                else:
+                    self.helpers.add("Unk_Release")
+                    t = f"Unk_Release({e[0]});"
+                self.mention(t, here)
+                out.append(("text", t, here))
+                continue
+            if k == "make" and s[1].imm == REF:
+                nm = self.object(s[1].a[0])
+                ty = self.types[nm]
+                e = self.held(ty, s[1].a[1])
+                self.mention(e, here)
+                self.where(nm, here, "def")
+                self.once.add(nm)
+                out.append(("def", nm, ty, f"\0({e})" if e else "\0", here))
                 continue
             if k == "make":
                 v = s[1]
@@ -1596,7 +1810,7 @@ class Emitter:
                     out.append(("text", f"return {self.result};", here))
                 elif s[1] is None:
                     out.append(("text", "return;", here))
-                elif s[1].op in ("temp", "made"):
+                elif s[1].op in ("temp", "made", "either"):
                     out.append(("text", f"return {self.inline(s[1])[0]};", here))
                 else:
                     e = self.ex(s[1], self.fret)
@@ -1826,6 +2040,8 @@ class Emitter:
         self.ret_override = {}
         self.objects = {}
         self.casok = {}
+        self.helpers = set()        # refs.py's functions
+        self.classy = False
         self.getters = set()
         self.kinds = False
         self.starts = {}
@@ -2172,6 +2388,13 @@ class Emitter:
                 elif s[0] == "text":
                     if s[1]:
                         lines.append(ind + s[1])
+                elif s[0] == "scope":
+                    if s is ss[-1]:
+                        block(s[1], ind, here)
+                    else:
+                        lines.append(ind + "{")
+                        block(s[1], ind + "    ", here)
+                        lines.append(ind + "}")
                 elif s[0] == "if":
                     lines.append(f"{ind}if ({s[1]}) {{")
                     block(s[2], ind + "    ", here)
@@ -2264,6 +2487,9 @@ class Emitter:
         for s in roots:
             if not s.scalar and (s.fields or s.virt or s.sub or s.named or s.name):
                 nm = self.sname(s)
+                if s.ref:
+                    d.types.add(nm)
+                    continue
                 if nm in used:
                     raise LiftError("two structs of one name")
                 used[nm] = s
@@ -2284,6 +2510,8 @@ class Emitter:
         for nm, s in used.items():
             d.structs[nm] = self.struct_decl(s, methods.get(nm, []))
         for nm in self.byvalue:
+            if self.classy and nm.startswith(REF):
+                continue
             d.structs.setdefault(nm, StructDecl()).copied = True
         for g in self.built:
             nm = self.env.class_name(g)
@@ -2328,6 +2556,17 @@ class Emitter:
                 f = re.search(r"(\w+)\(", d.ext[key][d.ext[key].rindex("{") + 1 if "{" in d.ext[key] else 0:])
                 if f and re.search(rf"\b{f.group(1)}\(", k.text):
                     del d.ext[key]
+        if self.classy:
+            for nm in [nm for nm in d.structs if nm.startswith(REF)]:
+                if nm in methods:
+                    raise LiftError("a reference's functions")
+                del d.structs[nm]
+                d.types.add(nm)
+            d.raw["Unk_239a418_Ref"] = CLASS
+        for nm in self.helpers:
+            d.raw[nm] = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE}[nm]
+        if self.classy or self.helpers:
+            d.raw["Unk_239a418_Count"] = COUNT
         if self.cleared:
             d.includes.add("<string.h>")
         if self.iterators:
@@ -2677,7 +2916,8 @@ class Decls:
         for k, v in o.raw.items():
             if d.raw.setdefault(k, v) != v:
                 return None
-        if set(d.raw) & {*self.structs, *o.structs}:
+        if set(d.raw) & {*self.structs, *o.structs} or "Unk_239a418_Ref" in d.raw and any(
+                n.startswith(REF) for n in (*self.structs, *o.structs)):
             return None
         for nm, x in o.structs.items():
             if nm in d.structs:

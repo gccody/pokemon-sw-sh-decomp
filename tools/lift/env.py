@@ -146,7 +146,7 @@ def components(name: str) -> list[str]:
 
 def nontrivial(t: str) -> bool:
     """A class passed by value through a pointer to a copy: its copy constructor or destructor does something."""
-    return t.startswith(NONTRIVIAL)
+    return t.startswith(NONTRIVIAL) and t[-1] not in "*&"
 
 
 def forward(classes) -> str:
@@ -655,12 +655,15 @@ class Env:
     def takes_x8(self, t: int) -> bool:
         """Whether t's code reads x8 (the address of a result in memory) before writing it."""
         r = t - BASE
+        if r in self.by_addr and self.by_addr[r].name and nontrivial(self.callee(t).ret or ""):
+            return True
         if r not in self._x8:
             v = False
             for _, mn, ops in A.decode(self.img, r, min(self.sizes.get(r, 0), 0x400), BASE):
                 if mn in ("bl", "blr", "b", "br", "ret"):
-                    if mn == "b" and _ == t and len(ops) == 1:
-                        v = self.takes_x8(int(ops[0].lstrip("#"), 0))
+                    if mn == "b" and len(ops) == 1:         # a tail call hands it on
+                        u = int(ops[0].lstrip("#"), 0)
+                        v = not t <= u < t + self.sizes.get(r, 0) and self.takes_x8(u)
                     break
                 reads, writes = A.access(mn, ops)
                 if any(n == 8 for n, *_x in reads):

@@ -386,3 +386,81 @@ def test_result_of_adds():
     # ldr w8, [x0]; adds w8, w8, #1; b.eq end; str w8, [x0]
     _, func = lift([0xB9400008, 0x31000508, 0x54000040, 0xB9000008, RET], ["void*"])
     assert "!= 0" in func or "== 0" in func
+
+
+def test_arguments_read_before_the_object():
+    # ldr x1, [x0, #0x10]; ldr x0, [x0]; ldr x8, [x0]; ldr x2, [x8, #0x10]; br x2
+    words = [ldr_x(1, 0, 0x10), ldr_x(0, 0, 0), ldr_x(8, 0, 0), ldr_x(2, 8, 0x10), 0xD61F0040]
+    assert "self->field_0->vf2(self->field_10);" in lift(words, ["void*"])[1]
+    _, func = lift(words, ["void*"], {"args": True})
+    assert re.search(r" (\w+) = self->field_10;\n *self->field_0->vf2\(\1\);", func)
+
+
+def test_shared_abort_is_one_for_each_check(monkeypatch):
+    # if (x0->n >= 16) abort(); x0->k = 0; if (x0->m >= 16) abort(); and the same with n > 15
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == CALLEE)
+    call = 0x94000000 | (CALLEE - ADDR - 36) // 4
+    words = [0xF9400008, 0xF100411F, 0x540000E2, str_x(31, 0, 0x18), 0xF9400409, 0xF100413F, 0x54000062, 0xF900081F, RET, call]
+    env = {"callees": {CALLEE: Sig("Unk_2000", [])}}
+    _, func = lift(words, ["void*"], **env)
+    assert func.count(">= 0x10) {\n        Unk_2000();") == 2
+    words[1:3] = [0xF1003D1F, 0x540000E8]
+    words[5:7] = [0xF1003D3F, 0x54000068]
+    _, func = lift(words, ["void*"], **env)
+    assert func.count("Unk_2000();") == 1 and "<= 0xf" in func
+
+
+def test_pointer_that_steps_by_less_than_it_reads_is_an_array():
+    # do { *p[0] = x3; *p[1] = x3; ++p; } while (p != x2);
+    words = [0xF9400028, 0xF9400429, 0xB9000103, 0xB9000123, 0x91002021, 0xEB02003F, 0x54FFFF41, RET]
+    _, func = lift(words, ["void*", "void*", "void*", "u32"])
+    assert "[1]" in func and "field_8" not in func and " + 1;" in func
+
+
+def test_words_cleared_through_an_address_from_before():
+    # if (x0->field_10) x0->field_10 = 0; if (x0->field_48) { x9 = &x0->field_40; four words of x9 = 0; }
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0xF9400A68, 0xB4000048, 0xF9000A7F, 0xF9402668, 0xB4000088,
+             0x91010269, 0xA9017D3F, 0xA9007D3F, 0xA9417BFD, 0xA8C24FF4, RET]
+    _, func = lift(words, ["void*"], {"heads": True})
+    p = re.search(r"memset\((\w+), 0, 0x20\);", func).group(1)
+    assert func.index(f" {p} = ") < func.index("if (")
+    assert "memset" not in lift(words, ["void*"])[1]
+
+
+def test_member_copied_next_to_a_struct():
+    # x0->field_0 = x1->field_0; x0->field_8 = x1->field_8, then 32 bytes at 0x10: clang
+    # copies a struct's odd words first, so 0x28 bytes at 8 and a member at 0
+    words = [ldr_x(8, 1, 0), str_x(8, 0, 0), ldr_x(8, 1, 8), str_x(8, 0, 8), 0xA9412428, 0xA9422C2A, 0xA9022C0A,
+             0xA9012408, RET]
+    _, func = lift(words, ["void*", "void*"])
+    assert func.count("Unk_Block<0x28>") == 2 and "self->field_0 = " in func
+
+
+def test_store_of_a_null_reference_is_the_shared_one():
+    # *x0 = 0; p = *x1; if (p) p->retain(); old = *x0; *x0 = p; if (old) old->release(); with p's test threaded
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xF9400034, 0xAA0003F3, 0xF900027F, 0xB4000194, 0xF9402688, 0xF9400908,
+             0x91012280, 0xD63F0100, 0xF9400260, 0xF9000274, 0xB40000C0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0x14000002,
+             0xF9000274, 0xA9417BFD, 0xA8C24FF4, RET]
+    _, func = lift(words, ["void*", "void*"], {"ret": "void"})
+    assert len(re.findall(r"= p\d;", func)) == 1 and "else" not in func
+    _, func = lift(words, ["void*", "void*"], {"ret": "void", "rejoin": False})
+    assert len(re.findall(r"= p\d;", func)) == 2
+
+
+def test_known_null_is_zero():
+    # x8 = x0->field_0; return x8 ? *(u32*)x8 : x8;
+    _, func = lift([0xF9400008, 0xB4000068, 0xB9400100, RET, 0xAA0803E0, RET], ["void*"])
+    assert "return nullptr;" in func or "return 0;" in func
+
+
+def test_reference_made_for_one_call():
+    # g(x0, Ref(x1)): the slot at sp + 8, retained through slot 2 of the vtable at 0x48 and released through slot 3
+    words = [0xD100C3FF, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xAA0003F3, 0xF90007E1, 0xB40000A1, 0xF9402428, 0xF9400908,
+             0x91012020, 0xD63F0100, 0x910023E1, 0xAA1303E0, 0x94000000 | (CALLEE - ADDR - 52) // 4, 0xF94007E0, 0xB40000A0,
+             0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90007FF, 0xA9427BFD, 0xA9414FF4, 0x9100C3FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*", "void*"])}}
+    text, func = lift(words, ["void*", "void*"], **env)
+    assert "Unk_239a418_Ref<" in func and "vf2" not in func and "nullptr" not in func
+    assert "~Unk_239a418_Ref()" in text
+    _, func = lift(words, ["void*", "void*"], {"refs": False}, **env)
+    assert "Unk_239a418_Ref" not in func and "vf3" in func
