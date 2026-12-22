@@ -9,6 +9,7 @@ from .env import BYVALUE, CLASSES, ENUMS, components, forward, member, nontrivia
 from .ir import LiftError, Val
 from .layouts import plain
 from .shape import Shaper
+from .locks import LOCK
 from .refs import CLASS, COUNT, REF, RELEASE, RETAIN
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
 
@@ -833,7 +834,8 @@ class Emitter:
             t = self.node(v)
             if t.st is not None and v.op == "callres":
                 c = v.a[0]
-                later.append((t.st, f"Unk_{c.imm - self.env.base:x}_Result" if not c.snap
+                later.append((t.st, f"Unk_{c.imm - self.env.base:x}_Result" if not c.snap and c.imm < self.env.HELPERS else
+                              f"{self.env.callee(c.imm).types[0]}_Object" if not c.snap
                               else f"{self.base}_Result{len(later) or ''}"))
         used = set()
         while work or later:
@@ -2858,6 +2860,14 @@ class Emitter:
             ty = self.sname(t.st) if t.st is not None else "u8"
             hid = ' __attribute__((visibility("hidden")))' if hidden else ""
             d.ext[g] = f"extern {ty} {g}{hid};" if g != "__dso_handle" else f'extern "C" void* {g}{hid};'
+        if self.shape.locked:
+            self.getters |= {k for k, at in self.shape.locked.items() if at is None}
+            for k, at in self.shape.locked.items():
+                if at is not None:
+                    d.structs.setdefault(k.rpartition("::")[0], StructDecl()).methods.setdefault(
+                        "Unk_GetType()", "static Unk_239a418_Type* Unk_GetType();")
+            self.kinds = True
+            d.raw["Unk_LockAs"] = LOCK
         if self.getters or self.kinds:
             self.type_getters(d, methods)
         for nm in sorted({*d.structs, *d.types} & KNOWN.keys()):

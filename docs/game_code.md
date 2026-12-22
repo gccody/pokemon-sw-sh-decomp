@@ -4152,6 +4152,25 @@ The seventh batch added:
 - **Results in two registers**, from `x0:x1` of a call to the return, are a
   struct of two words.
 
+From functions whose C++ didn't compile, or that were refused for a by-value class:
+
+- **Classes by value.** `tools/lift/layouts.py` reads the definitions in the
+  tree. A trivially copied class of up to 16 bytes travels in registers and is
+  written as its words (`T{a, b}`, `a1.field_8`), any other through the address
+  of a copy: an object that's constructed right before the call is the
+  temporary the source wrote (`f(ctx, Unk_15bbc10(code))`).
+- **Locks of weak references** (`tools/lift/locks.py`). A loop around a weak
+  `compare_exchange` of the count at +0x54, with a test of the type at +0x58,
+  is `Unk_Lock<T>` (`src/gflib3/Unk_Lock.h`) inlined. 530 undecompiled functions
+  have one. clang jumps from its failures past the caller's null test, so the
+  test is put back where they meet.
+- **`adrp x8, S ; ldr x9, [x8, :lo12:S]`** addresses the symbol S, not a member
+  of whatever starts the page.
+- `search` compiles spellings together, each in its own namespace. A declaration
+  of `operator delete[]` can't be in one, and a function that had it never
+  matched: such declarations go in front, and what still doesn't compile that
+  way is compiled alone.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.
 

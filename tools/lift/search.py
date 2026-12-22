@@ -115,11 +115,28 @@ class Target:
 
 INCLUDE = re.compile(r'^#include .*\n', re.M)
 GLOBAL = re.compile(r"^(?:inline )?void\*? operator (?:new|delete).*\n", re.M)     # can't be declared in a namespace
-NN = "namespace nn { using namespace ::nn; }\n"
+NN = "namespace nn { using namespace ::nn; namespace pia { using namespace ::nn::pia; } }\n"
 
 
 def batch(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes | None]:
     """The code of each text's function, None where it doesn't compile."""
+    out = together(texts, cmd, area, tmp)
+    if texts and not any(out):          # what can't be in a namespace: one at a time
+        out = [alone(x, cmd, area, tmp) for x in texts]
+    return out
+
+
+def alone(text: str, cmd: list[str], area: str, tmp: Path) -> bytes | None:
+    """The code of one text's function."""
+    src, obj = tmp / "b.cpp", tmp / "b.o"
+    src.write_text(text)
+    if subprocess.run([*front(cmd, area, tmp), "-o", str(obj), "-x", "c++", str(src)], capture_output=True, cwd=tmp).returncode:
+        return None
+    return max((cf.code for cf in check.read_object(obj, "b.cpp") if not cf.mergeable), key=len, default=None)
+
+
+def together(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes | None]:
+    """The code of each text's function out of one run of the compiler, each text in a namespace."""
     out: list[bytes | None] = [None] * len(texts)
     todo = list(range(len(texts)))
     for _ in range(3):
@@ -132,11 +149,11 @@ def batch(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes 
                     incs.append(x)
         news = list(dict.fromkeys(m.group(0) for i in todo for m in GLOBAL.finditer(texts[i])))
         head = "".join(incs) + "".join(news)
+        head += "namespace nn { namespace pia {} }\n"
         line = head.count("\n") + 1
-        nn = NN if '"' in head else ""      # a header of src/, which has nn::os
         for i in todo:
             body = GLOBAL.sub("", INCLUDE.sub("", texts[i]))
-            body = f"namespace q{i:02d} {{\n{nn}{body}\n}}\n"
+            body = f"namespace q{i:02d} {{\n{NN}{body}\n}}\n"
             where.append((line, i))
             line += body.count("\n")
             parts.append(body)

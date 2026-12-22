@@ -329,8 +329,8 @@ class Temporaries:
 
     def temporaries(self):
         """Fold every object that is built for one use in the same block."""
-        if not self.slots and not any(self.imported(v) == ASSIGN or v.op in ("make", "pick", "release") or v.op == "call" and (v.sret is not None or self.copies(v))
-                   for b in self.f.blocks for v in b.ops):
+        if not self.slots and not any(self.imported(v) == ASSIGN or v.op in ("make", "pick", "release") or v.op == "call" and (
+                v.sret is not None or self.copies(v) or self.constructs(v)) for b in self.f.blocks for v in b.ops):
             return
         if self.split_tails():
             self.order()

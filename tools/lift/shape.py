@@ -16,6 +16,7 @@ from __future__ import annotations
 from .ir import Block, LiftError, Val
 from .flags import Flags
 from .ivs import Ivs
+from .locks import Locks
 from .refs import Refs
 from .reroll import Reroll
 from .temps import Temporaries
@@ -39,7 +40,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
+class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
         self.o = {"inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
@@ -53,6 +54,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
         self.result_class = None
         self.temp_classes, self.destroyed = set(), set()
         self.taken = set()          # calls whose reference is given up at once
+        self.locked = {}            # the type getters of locks -> the address of one that isn't inline
         self.twice = set()          # loads written in both places that use them
         self.renewed = set()          # those with a slot of their own
         self.slots = {}             # the stack slots that hold references (refs.py)
@@ -270,6 +272,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
         any_found = False
         while found:
             found = False
+            self.same_address()
             for b in self.f.blocks:
                 if b.term[0] == "cond" and self.static(b):
                     found = any_found = True
@@ -529,6 +532,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
             h.term = ("cond", Val("cond", [v, Val("const", (), 4, 0)], 4, ("ne", "sub"), blk=h))
             h.pred = [x for x in h.pred if x is not n]
             h.succ = [yes, no]
+            for x in no.phis:           # the walk ended at the null parent
+                x.a = [Val("const", (), 8, 0) if q is h and self.resolve(y) is t else y for y, q in zip(x.a, no.pred)]
             yes.pred = [h if x is b else x for x in yes.pred]
             self.f.blocks = [x for x in self.f.blocks if x is not b and x is not n]
 
@@ -556,7 +561,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
             v = self.resolve(t.a[0])
             low, k = c.succ if t.imm[0] == "eq" else c.succ[::-1]
             if v.blk is not c or v.op == "phi" or low is k or len(low.pred) < 2 or low.phis or not all(
-                    p is c or self.dominates(p, c) for p in low.pred) or low.pred.count(c) != 1:
+                    p is c or self.dominates(p, c) for p in low.pred) or low.pred.count(c) != 1 or any(
+                        c in body and not body.issuperset(low.pred) for body in self.headers.values()):
                 continue
             m = Block(c.addr + 1)
             zero = Val("const", (), v.w, 0)
@@ -2006,6 +2012,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
         self.placed = 0
         self.statics()
         self.kinds()
+        self.locks()
         self.vcalls()
         self.vinits()
         self.unregisters = False

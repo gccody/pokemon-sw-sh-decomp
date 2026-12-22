@@ -285,6 +285,7 @@ class Env:
         self.data_range = (nso.data.mem_off, nso.data.end + nso.bss_size)
         self.memo = {}
         self.returns = None
+        self.helpers = {}           # (helper, class) -> its "address"
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
         self.noreturns = self.find_noreturns()
@@ -769,7 +770,18 @@ class Env:
         f = self.by_addr[addr - BASE]
         return f.name or mangle(self.own(addr, plain))
 
+    HELPERS = 1 << 60           # the "addresses" of the inline templates that a lifted file defines itself
+
+    def helper(self, name: str, cls: str) -> int:
+        """What a call of the helper `name<cls>` (a pointer -> a reference to a cls) names as its target."""
+        if (name, cls) not in self.helpers:
+            self.helpers[name, cls] = len(self.helpers) + self.HELPERS
+        return self.helpers[name, cls]
+
     def callee(self, t: int) -> Sig:
+        if t >= self.HELPERS:
+            name, cls = next(k for k, v in self.helpers.items() if v == t)
+            return Sig(name, ["void*"], types=[cls], targs=f"<{cls}>", ret=f"Unk_239a418_Ref<{cls}>", decl="")
         r = t - BASE
         if r in self.dyn.plt:
             return self.parse(self.dyn.plt[r])
