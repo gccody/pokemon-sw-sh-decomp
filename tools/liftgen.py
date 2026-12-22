@@ -38,7 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
-from lift import arranged, inserts, search  # noqa: E402
+from lift import arranged, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
@@ -705,6 +705,10 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             r = whole(own_new(text_of(addr, *lift(addr, o)), area), o)
             if r is not None and r[0]:
                 return addr, r
+        if not variants and FITTED[0] and not ENV.by_addr[addr - BASE].name and fitted.likely(ENV, addr):
+            i = fitted.instance(addr, code, [x[1:] for x in decoded(addr)], cmd, tmp, ENV)
+            if i is not None and (r := whole(own_new(text_of(addr, *lift(addr, {"instance": i})), area), {"instance": i})) and r[0]:
+                return addr, r
         group = variants or VARIANTS
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
@@ -1251,6 +1255,7 @@ def _check_file(x):
 
 
 BUDGET = [0]        # of `climb`, per function
+FITTED = [True]     # look for the elements of containers' members (`fitted.instance`)
 ARRANGED = [240]    # orders of a constructor's statements to try (`arranged.arrange`)
 QUICK = [False]     # the first few variants only
 PLAIN = [False]     # destructors as free functions, where their class's others can't be written

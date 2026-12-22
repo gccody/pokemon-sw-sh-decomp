@@ -4660,6 +4660,10 @@ References and what's made to be held by one:
 - **Value-initialised members** (`valued.py`). `memset(p, 0, 0x110)` and then p's vptr is `new (p) T()`, for a T
   whose constructor is implicit. Written out, clang leaves the vptr's eight bytes out of the memset; it can't
   for a T aligned to 16.
+- **Members of containers with large elements** (`fitted.py`). `templates.py`'s table has the containers' members for
+  elements of up to three parts. For a member of a larger one `fit` starts from an element of plain numbers with the
+  size that the code divides by, and replaces its words with what else they can be (a reference, a string, an owned
+  object, a vector) as long as the member comes closer to the original.
 - **What an inlined constructor takes.** A `bool` that the function takes by value is made 0 or 1 once, before the
   allocation, so T's constructor takes a `const bool&`. Overlapping copies at an object's end are one struct copy,
   whose size is no multiple of 8.

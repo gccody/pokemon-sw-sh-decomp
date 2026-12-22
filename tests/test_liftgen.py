@@ -11,7 +11,7 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, creators, inserts, search, sigs
+from lift import argblocks, arranged, creators, fitted, inserts, search, sigs
 from lift.ir import Builder, LiftError
 from lift.ir import Twice
 from lift.instances import INDEX, KEY, REPORT, SEVERAL, TABLE
@@ -3702,6 +3702,38 @@ def test_order_of_the_values_that_locals_get():
     target = search.Target(b"".join(struct.pack("<I", str_x(31, 29, o)) for o in (0, 0x10, 0x18, 0x30, 0x20)))
     score, best = arranged.arrange(text, code(text), target, lambda ts: [code(t) for t in ts], 100)
     assert score == 1.0 and best.index("Local50 l2;") < best.index("l0.field_0 = nullptr;")
+
+
+def test_element_of_a_containers_member_is_searched_for(tmp_path, monkeypatch):
+    def words(member, parts):
+        """Code that shows which member it is and what the element holds."""
+        return struct.pack(f"<{60 + len(parts)}I", *[0xF9000000 | (member + 1) << 5] * 60, *(0x91000000 | ord(c) << 10 | i for i, c in enumerate(parts)))
+
+    letters = {v[0].format(n="{n}"): k for k, v in reversed(fitted.PARTS.items())}
+
+    def compile_(self, text):
+        out = {}
+        for d in re.finditer(r"struct (Unk_T\d\d_) \{\n(.*?)\};\ntemplate (.*?);\n", text, re.S):
+            parts = "".join(letters[t.replace(d[1], "{n}")] for t in re.findall(r"^    (\S.*) f\d+;$", d[2], re.M))
+            k = [m.format(v="", t="T", a="", E="", F="", C="")[:12] for m in fitted.FAMILIES["vector"][1]].index(
+                re.sub(r"std::vector<.*?>>", "", d[3]).replace(d[1], "T")[:12]) if "vector" in d[3] else 99
+            out[f"_Z8{d[1]}f"] = words(k, parts)
+        return out
+
+    monkeypatch.setattr(fitted.Fitter, "compile", compile_)
+    # 0x18 bytes: mov x8, #... is the inverse of 3; `bl` of what frees an object, a count's `ldr x8, [x0, #0x48]!`
+    insns = [("mov", ["x9", "#-0x5555555555555556"]), ("movk", ["x9", "#0xaaab"]), ("asr", ["x8", "x8", "#3"]), ("mul", ["x8", "x8", "x9"]),
+             ("ldr", ["x8", "[x0", "#0x48]!"])]
+    f = fitted.Fitter(ADDR, words(7, "rwh"), insns, [], tmp_path)
+    assert f.sizes()[0] == 0x18 and f.kinds() == {*"wrm"}
+    assert f.fit()[:4] == (1.0, "vector", 7, "rwh")
+    assert fitted.changed("wwww", (0, 1, "r"), (2, 4, "S")) == "rwS" and fitted.size_of("bh") == 8 and fitted.single("wo")
+    assert fitted.named("_ZN8Unk_T03_fI15Unk_T03__ObjectE", "Unk_1_T") == "_ZN7Unk_1_TfI14Unk_1_T_ObjectE"
+    d = Decls()
+    text = fitted.source("Unk_1_T", ("fit vector", "own", "rO", 0, 0, 7, "", None, "Unk_9|void*|void*"), d)
+    assert text == "template void std::vector<Unk_1_T, Unk_2771620_Allocator<Unk_1_T>>::reserve(size_t);\n"
+    assert "    Unk_239a418_Ref<Unk_1_T_Object> f0;\n    std::unique_ptr<Unk_1_T_Plain, Unk_1_T_Deleter> f1;\n};" in d.raw["Unk_1_T"]
+    assert "Unk_9((void*)this, p);" in d.raw["Unk_1_T"] and d.raw["Unk_9"] == "void Unk_9(void*, void*);"
 
 
 def test_bool_that_a_constructor_in_a_scope_takes(monkeypatch):
