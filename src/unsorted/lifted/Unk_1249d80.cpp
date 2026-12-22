@@ -380,6 +380,7 @@ bool Unk_eb8c60(u64);
 void Unk_eb8a30(void*, u32);
 void Unk_124dd20(void*);
 void Unk_124de50(void*);
+struct Unk_124e0e0_Self;
 void Unk_124e0e0(void*);
 void Unk_7aab50(void*);
 Unk_12530e0_Self_0_80* Unk_124f370(void*);

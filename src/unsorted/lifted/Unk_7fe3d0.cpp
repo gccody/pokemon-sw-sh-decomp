@@ -424,6 +424,7 @@ struct Unk_23ac8d8 {
 };
 void Unk_7ff600(void*);
 void Unk_7ffa70(void*);
+struct Unk_7ec260_Self;
 void Unk_7ec260(void*);
 
 // 0x71007fe3d0

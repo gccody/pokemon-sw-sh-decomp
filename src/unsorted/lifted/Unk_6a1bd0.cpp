@@ -63,6 +63,7 @@ struct Unk_2778c18_Data_0_f0 {
     u8 _8[0x18];
 };
 PKMN_OFFSET_ASSERT(Unk_2778c18_Data_0_f0, field_0, 0x0);
+struct Unk_6a1d70_Self;
 void Unk_6a1d70(void*);
 namespace nn {
 namespace os {

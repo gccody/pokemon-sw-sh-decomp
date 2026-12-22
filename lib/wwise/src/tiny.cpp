@@ -33,8 +33,6 @@ void Unk_3cc3a0(void* a0);
 void Unk_3cf7b0(void* a0);
 void Unk_3fa180(void* a0);
 void Unk_3fa1d0(void* a0);
-void Unk_3fb3e0(void* a0);
-void Unk_3fc0a0(void* a0);
 
 // 0x7100303670
 void Unk_303670() {
@@ -908,16 +906,6 @@ void Unk_3fff20(void* a0) {
 // 0x71003fff60
 void Unk_3fff60(void* a0) {
     Unk_3fa1d0(a0);
-}
-
-// 0x7100400510
-void Unk_400510(void* a0) {
-    Unk_3fb3e0(a0);
-}
-
-// 0x7100400960
-void Unk_400960(void* a0) {
-    Unk_3fc0a0(a0);
 }
 
 // 0x7100403520

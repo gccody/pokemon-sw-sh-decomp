@@ -130,7 +130,9 @@ namespace detail {
 }  // namespace nn
 void Unk_1412270(void*);
 bool Unk_13575e0_check(const Unk_13575e0*);
+struct Unk_ea3b30_Self;
 void Unk_ea3b30(void*);
+struct Unk_ea3c00_Self;
 void Unk_ea3c00(void*);
 s32 Unk_13573c0_get(const Unk_13573c0*);
 s32 Unk_13573d0_get(const Unk_13573d0*);
