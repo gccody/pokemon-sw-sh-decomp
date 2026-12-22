@@ -291,12 +291,16 @@ class Instances:
     @staticmethod
     def element_of(addr: int, instance: tuple) -> str:
         """The name of the element: its class's, or a placeholder."""
-        return instance[7] if len(instance) > 7 else f"Unk_{addr - BASE:x}_T"
+        return instance[7] if instance[7:8] not in ((), (None,)) else f"Unk_{addr - BASE:x}_T"
 
     def symbol(self, addr: int, instance: tuple) -> str:
         """The mangled name of the instance at addr."""
         t = self.element_of(addr, instance)
-        s = instance[6].replace(f"{len(PLACEHOLDER)}{PLACEHOLDER}", f"{len(t)}{t}", 1)
+        if instance[0].startswith("fit "):
+            from . import fitted
+            s = fitted.named(instance[6], t)
+        else:
+            s = instance[6].replace(f"{len(PLACEHOLDER)}{PLACEHOLDER}", f"{len(t)}{t}", 1)
         self.names[s] = self.names[s.replace("C2E", "C1E")] = addr
         return s
 
@@ -305,6 +309,9 @@ class Instances:
         container, alloc, kind, size, align, k = instance[:6]
         name = self.element_of(addr, instance)
         self.symbol(addr, instance)
+        if container.startswith("fit "):
+            from . import fitted
+            return fitted.source(name, instance, decls)
         decls.includes |= includes(container, alloc, kind, align)
         if alloc != "own":
             decls.raw[ALLOCATORS[alloc][0]] = ALLOCATORS[alloc][1]
