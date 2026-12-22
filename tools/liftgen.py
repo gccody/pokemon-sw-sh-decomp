@@ -38,7 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift.emit import Emitter  # noqa: E402
-from lift.env import Env  # noqa: E402
+from lift.env import FP, Env  # noqa: E402
 from lift import search  # noqa: E402, I001
 from lift.ir import Builder, LiftError  # noqa: E402
 
@@ -67,6 +67,7 @@ VARIANTS = [
     {"flip": 2},
     {"flip": 3},
     {"ret": "x0"},
+    {"ret": "d0"},
     {"ret": "void"},
     {"plain": True},
     {"sink": False},
@@ -116,6 +117,16 @@ VARIANTS = [
     {"flags": False},
     {"rbool": True},
     {"rets": False},
+    {"vecs": False},
+    {"hoist": False},
+    {"hoist": "all"},
+    {"webs": False},
+    {"rvalues": False},
+    {"strides": False},
+    {"halves": True},
+    {"halves": "all"},
+    {"split": True},
+    {"split": "all"},
 ]
 
 
@@ -193,7 +204,8 @@ def lift(addr: int, opts=None):
             f, shape = GRAPHS[1:]
         else:
             GRAPHS[0] = None
-            f, shape = graph(addr, code, opts.get("undup", True), opts.get("tails", True), opts.get("copy", 0x18)), None
+            f, shape = graph(addr, code, opts.get("undup", True), opts.get("tails", True), opts.get("copy", 0x18),
+                             opts.get("vecs", True), opts.get("split", False)), None
         LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
         if opts.get("mut") and e.shape.ready is None:
             GRAPHS[:] = key, f, e.shape
@@ -236,9 +248,10 @@ _TRAP_NX = struct.pack("<I", 0xE7FFDEFE)
 def unnamed_row(symbol: str):
     """The unnamed function a placeholder symbol means: `Unk_<addr>(...)`, or
     a constructor of a class named by its vtable."""
-    m = re.match(r"_Z\d+Unk_([0-9a-f]+)", symbol)
-    if m:
-        f = ENV.by_addr.get(int(m.group(1), 16))
+    m = re.match(r"_Z(\d+)(?=Unk_)", symbol)
+    if m:                       # cut by its length: the `f` of a first f32 is a hexadecimal digit too
+        m = re.fullmatch(r"Unk_([0-9a-f]+)", symbol[m.end():m.end() + int(m.group(1))])
+        f = ENV.by_addr.get(int(m.group(1), 16)) if m else None
         return f if f is not None and not f.name else None
     # a constructor or destructor
     a = ENV.structor_names.get(symbol.replace("C1E", "C2E"))
@@ -474,15 +487,15 @@ def refine(rounds: int = 6):
                 sig = ENV.inferred[a - BASE]
                 n = int(r[1:])
                 if r[0] == "x":
-                    ints = [t for t in sig if t not in ("f32", "f64")]
+                    ints = [t for t in sig if t not in FP]
                     fps = sig[len(ints):]
                     while len(ints) <= n:
                         last = len(ints) == n
                         ints.append("u64" if not last else {"ptr": "void*", "w": "u32", "x": "u64"}.get(kind, kind))
                     ENV.inferred[a - BASE] = ints + fps
                 else:
-                    k0 = sum(t in ("f32", "f64") for t in sig)
-                    ENV.inferred[a - BASE] = sig + ["f32" if w == 4 else "f64"] * (n + 1 - k0)
+                    k0 = sum(t in FP for t in sig)
+                    ENV.inferred[a - BASE] = sig + [{4: "f32", 16: "float32x4_t"}.get(w, "f64")] * (n + 1 - k0)
                 changed.append(a)
         print(f"round {k}: {len(changed)} signatures extended", flush=True)
         (CACHE / "lift-signatures.pickle").write_bytes(pickle.dumps(ENV.inferred))

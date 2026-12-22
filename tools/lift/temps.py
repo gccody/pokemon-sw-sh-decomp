@@ -18,8 +18,9 @@ from dataclasses import dataclass, field
 from common import ROOT
 
 from .env import nontrivial
-from .ir import Block, LiftError, Val
+from .ir import RETS, Block, LiftError, Val
 from .refs import REF
+from .webs import WIDTHS
 
 
 @dataclass
@@ -139,7 +140,7 @@ class Temporaries:
         for x, n in zip(nb.ops, sorted(x.n for x in nb.ops)):
             x.n = n
         nb.term = ("ret", of(b.term[1])) if b.term[0] == "ret" and b.term[1] is not None else b.term
-        for k in ("ret_x0", "ret_x1", "ret_d0"):
+        for k in RETS:
             if hasattr(b, k):
                 setattr(nb, k, of(getattr(b, k)))
         nb.pred = [b.pred[i]]
@@ -216,7 +217,7 @@ class Temporaries:
                 v.blk = a
         a.ops += b.ops
         a.term, a.succ, a.cases, a.default = b.term, b.succ, b.cases, b.default
-        for k in ("ret_x0", "ret_x1", "ret_d0"):
+        for k in RETS:
             if hasattr(b, k):
                 setattr(a, k, getattr(b, k))
         self.f.blocks.remove(b)
@@ -305,6 +306,23 @@ class Temporaries:
                 for f in fs:
                     out.setdefault(f, []).append((b, v))
         return out
+
+    def reference(self, m, c, loc):
+        """(i, T) where the store m writes all of the T that c takes as its i-th operand, a `const T&`."""
+        if m.op != "store" or c.op != "call" or c.sret is loc or len(m.a) != 2 or self.resolve(m.a[0]) is not loc \
+                or self.resolve(m.a[1]) is loc:
+            return None
+        at = [i for i, x in enumerate(c.a) if self.resolve(x) is loc]
+        cal = self.callee_of(c)
+        if len(at) != 1 or cal is None:
+            return None
+        k = at[0] - (cal.cls is not None and not cal.static)
+        if not 0 <= k < len(cal.params):
+            return None
+        t = cal.params[k].removeprefix("const ").removesuffix("&")
+        if cal.params[k] != f"const {t}&" or WIDTHS.get(t) != m.imm[1] or m.imm[0]:
+            return None
+        return at[0], t
 
     def by_value(self, c, i):
         """How c takes its i-th operand: "value", "ref" or None when it's neither."""

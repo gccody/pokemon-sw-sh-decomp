@@ -19,11 +19,16 @@ int ConvertCharacterUtf8ToUtf32(uint32_t* out, const char* utf8) noexcept;
 // _ZN2nn4util8SNPrintfEPcmPKcz
 int SNPrintf(char* buffer, size_t size, const char* format, ...) noexcept;
 
+extern const float FloatPi;     // _ZN2nn4util7FloatPiE
+
 namespace detail {
 // The math constants and the sin/cos sample table of the SDK's inline math
 // functions, imports of `main` (_ZN2nn4util6detail7FloatPiE, ...).
 extern const float FloatPi;
 extern const float FloatDegree180;
+extern const float Float1Divided2Pi;
+extern const float FloatQuaternionEpsilon;
+extern const float FloatUlp;
 extern const uint32_t AngleIndexHalfRound;
 // 256 samples of a full turn: cos, sin and the differences to the next.
 struct Unk_SinCosSample {

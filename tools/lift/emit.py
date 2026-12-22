@@ -3,20 +3,23 @@ from __future__ import annotations
 
 import copy
 import re
+import struct
 from pathlib import Path
 
 from .env import BYVALUE, CLASSES, ENUMS, components, forward, member, nontrivial, words
 from .ir import LiftError, Val
 from .layouts import plain
+from .names import IMPORTED
 from .shape import Shaper
 from .locks import LOCK
 from .refs import CLASS, COUNT, REF, RELEASE, RETAIN
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
+from . import vectors
 
 UT = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
 ST = {1: "s8", 2: "s16", 4: "s32", 8: "s64"}
-FT = {4: "f32", 8: "f64"}
-SIZE = {"u8": 1, "s8": 1, "bool": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "u64": 8, "s64": 8, "f64": 8}
+FT = {4: "f32", 8: "f64", 16: "float32x4_t"}
+SIZE = {"u8": 1, "s8": 1, "bool": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "u64": 8, "s64": 8, "f64": 8, "float32x4_t": 16}
 SIGNED = {"lt", "ge", "gt", "le"}
 CMP = {"eq": "==", "ne": "!=", "hi": ">", "ls": "<=", "hs": ">=", "lo": "<", "gt": ">", "le": "<=", "ge": ">=",
        "lt": "<", "mi": "<", "pl": ">="}
@@ -57,6 +60,22 @@ KIND = """inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind)
 
 
 # How a container's capacity grows: by 60%, or to the end where that would overflow.
+BITS = """inline u32 Unk_Bits(f32 value) {
+    union { f32 value; u32 bits; } u = {value};
+    return u.bits;
+}
+inline u64 Unk_Bits(f64 value) {
+    union { f64 value; u64 bits; } u = {value};
+    return u.bits;
+}"""
+FROM_BITS = """inline f32 Unk_FromBits(u32 bits) {
+    union { u32 bits; f32 value; } u = {bits};
+    return u.value;
+}
+inline f64 Unk_FromBits(u64 bits) {
+    union { u64 bits; f64 value; } u = {bits};
+    return u.value;
+}"""
 GROW = """inline u64 Unk_Grow(u64 capacity) {
     constexpr u64 limit = ~0ull / 8;
     if (capacity <= limit) {
@@ -216,6 +235,13 @@ class Emitter:
         if self.sig.targs and nontrivial(self.sig.ret) and sr is not None and sr.op == "sret":
             self.name_struct(self.struct(sr), self.sig.ret)
         for v in vals:
+            if v.op == "callres" and v.vt == "several":
+                c = v.a[0]
+                v.vt = self.several_type(v.imm[1:], f"Unk_{self.f.addr - self.env.base:x}_Call" if c.snap else
+                                         f"Unk_{c.imm - self.env.base:x}")
+        self.read_from = {v.a[0].imm for v in vals if v.op == "load" and len(v.a) == 1 and v.a[0].op == "addr"
+                          and (v.imm[1] > 1 or v.fp)}
+        for v in vals:
             if v.op == "vinit":
                 g, off = v.imm
                 s = self.struct(v.a[0])
@@ -314,10 +340,10 @@ class Emitter:
                 if kind == "sub" and v.a[0].w == 8 and cc not in SIGNED \
                         and all(x.op not in ("const",) for x in v.a):
                     self.later.append((v.a[0], v.a[1]))
-            elif v.op in ("ashr", "sdiv", "scvtf", "sext"):
+            elif v.op in ("ashr", "sdiv", "srem", "scvtf", "sext"):
                 if v.op != "sext" or v.imm == 8 * v.a[0].w:
                     self.node(v.a[0]).signed = True
-                if v.op == "sdiv":
+                if v.op in ("sdiv", "srem"):
                     self.node(v.a[1]).signed = True
             elif v.op == "add" and v.w == 8 and v.a[1].op == "const":
                 self.adds.append(v)
@@ -537,6 +563,21 @@ class Emitter:
             return f"{self.p(b, 16)}[{e[0]}]", 16, want[:-1]
         return f"{self.p(b, 16)}[{self.num(i, 8)[0]}]", 16, want[:-1]
 
+    def stride(self, v):
+        """`array + i` for an address whose element isn't known but by its size. As a sum of integers
+        clang would share the product with other elements' addresses."""
+        if (e := self.element(v)) is None or v.n in self.starts:
+            return None
+        x, i, k = e
+        want = f"Unk_Stride<{k:#x}>*"
+        b = self.cast(self.ex(x, "void*"), want)
+        self.strided = True
+        if i.op in ("zext", "sext") and i.n not in self.names and (i.op == "zext" or i.imm == 32) and i.a[0].w == 4:
+            n = self.num(i.a[0], 4, i.op == "sext")
+        else:
+            n = self.num(i, 8)
+        return f"{self.p(b, 12)} + {self.p(n, 13)}", 12, want
+
     def pointerish(self, v):
         return v.op in ("got", "addr", "local") or self.node(v).ptr
 
@@ -736,7 +777,7 @@ class Emitter:
                 self.name_struct(self.struct(x.sret), p[:-1].removeprefix("const "))
             elif x.op == "made" and nontrivial(p):
                 self.name_struct(self.struct(x.sret), p)
-            if x.op in ("temp", "made", "either"):
+            if x.op in ("temp", "made", "either", "rvalue"):
                 continue
             if p and p[-1] in "*&" and x.op != "const":
                 self.node(x).ptr = True
@@ -744,7 +785,9 @@ class Emitter:
                 if p[:-1] in KNOWN:
                     self.name_struct(self.struct(x), p[:-1])
                 if x.op == "local" and p[:-1] in SIZE and p != "u8*":
-                    self.struct(x).fields.setdefault((0, SIZE[p[:-1]]), T()).signed |= p[0] == "s"
+                    ft = self.struct(x).fields.setdefault((0, SIZE[p[:-1]]), T())
+                    ft.signed |= p[0] == "s"
+                    ft.fp |= p[0] == "f"
 
     def is_bool(self, v):
         if v.op in ("bool", "bit", "cond", "land", "lor", "lnot", "iskind"):
@@ -910,6 +953,11 @@ class Emitter:
             return e
         if want.startswith("const ") and want.endswith("**") and t.endswith("*") and not t.startswith("const "):
             return f"const_cast<{want}>({self.cast(e, want[6:])[0]})", 16, want
+        if text[:1] == "&" and text[1:] in IMPORTED.values() and want.endswith("*") and not want.startswith("const "):
+            text = f"const_cast<void*>(static_cast<const void*>({text}))"
+            if want == "void*":
+                return text, 16, want
+            return f"static_cast<{want}>({text})", 16, want
         if t.startswith("const ") and t.endswith("*") and want.endswith("*") and not want.startswith("const "):
             text, prec, t = f"const_cast<{t[6:]}>({text})", 16, t[6:]
             e = text, prec, t
@@ -951,6 +999,8 @@ class Emitter:
             return self.cast(e, want)
         if want.endswith("*") and t != want and (want != "void*" or t.startswith("const ")):
             return self.cast(e, want)
+        if want in vectors.SHORT and t in vectors.SHORT and want != t:
+            return vectors.reinterpret(e[0], t, want), 16, want
         if want == "bool" and t != "bool":
             if self.is_bool(v):
                 return f"{self.p(e, 9)} != 0", 8, "bool"
@@ -1101,9 +1151,15 @@ class Emitter:
                 self.offsets[nm] = v.imm[0]
         return self.objects[v.n]
 
+    def data(self, a):
+        """env.data, but what the function reads as numbers is no string, even if it looks like one."""
+        if a in self.read_from and self.env.data(a)[0] == "str":
+            return "sym", f"Unk_{a - self.env.base:x}"
+        return self.env.data(a)
+
     def global_(self, v):
         """The name of the global v is the address of, declared."""
-        g = self.env.data(v.imm)
+        g = self.data(v.imm)
         if g[0] == "func":
             raise LiftError("function deref")
         if g[0] != "sym":
@@ -1138,6 +1194,8 @@ class Emitter:
         ex, p = self.ex, self.p
         if op == "arg":
             raise LiftError("unnamed argument")
+        if op in vectors.OPS or v.vt is not None and op in ("fneg", *vectors.ARITH):
+            return vectors.expr(self, v if a is v.a else self.turned(v, a))
         if op == "zext":
             e = ex(a[0])
             t = e[2]
@@ -1164,6 +1222,8 @@ class Emitter:
             return f"&{e[0]}", 15, e[2] + "*"
         gep = op == "add" and w == 8 and a[1].op != "const" and (v.n in self.geps) != bool(self.opts.get("geps") or (
             a[0].op == "add" and a[0].a[1].op == "const" and self.node(a[0].a[0]).st is not None and self.opts.get("bases", True)))
+        if op == "add" and v.n not in self.geps and self.opts.get("strides", True) and (e := self.stride(v)) is not None:
+            return e
         if gep or op == "add" and w == 8 and a[1].op != "const" and (
                 self.node(v).st is not None or self.node(v).ptr and (self.pointerish(a[0]) or self.pointerish(a[1]))) and self.opts.get("bytes", True):
             x, y = a if self.pointerish(a[0]) or not self.pointerish(a[1]) else (a[1], a[0])
@@ -1210,6 +1270,9 @@ class Emitter:
                 t = "u64"
             return f"{p(x, pr)} {sym} {p(y, pr + (op not in ('add', 'mul')))}", pr, t
         if op in ("shl", "lshr", "ashr"):
+            if op == "lshr" and a[0].op == "rev" and w == 4 and a[1].op == "const" and a[1].imm == 16 and a[0].n not in self.names:
+                x = self.num(a[0].a[0], 4, False)
+                return f"__builtin_bswap16({x[0] if x[2] == 'u16' else self.cast(x, 'u16')[0]})", 16, "u16"
             if op == "lshr":
                 d = self.divide(v)
                 if d is not None:
@@ -1222,9 +1285,11 @@ class Emitter:
             y = self.num(a[1], w)
             t = x[2] if SIZE[x[2]] >= 4 else "s32"
             return f"{p(x, 11)} {'<<' if op == 'shl' else '>>'} {p(y, 12)}", 11, t
-        if op in ("udiv", "sdiv"):
-            x, y = self.num(a[0], w, op == "sdiv"), self.num(a[1], w, op == "sdiv")
-            return f"{p(x, 13)} / {p(y, 14)}", 13, self.arith(x[2], y[2], w)
+        if op in ("udiv", "sdiv", "urem", "srem"):
+            x, y = self.num(a[0], w, op[0] == "s"), self.num(a[1], w, op[0] == "s")
+            if a[1].op == "const" and y[0].startswith("0x"):
+                y = (str(int(y[0], 16)), *y[1:])
+            return f"{p(x, 13)} {'/' if op[1:] == 'div' else '%'} {p(y, 14)}", 13, self.arith(x[2], y[2], w)
         if op == "not":
             x = self.num(a[0], w)
             return f"~{p(x, 15)}", 15, x[2] if SIZE[x[2]] >= 4 else "s32"
@@ -1255,7 +1320,7 @@ class Emitter:
         if op in ("local", "sret"):
             nm = self.object(v)
             return f"&{nm}", 15, self.types[nm] + "*"
-        if op in ("got", "addr") and self.env.data(v.imm)[0] == "func":
+        if op in ("got", "addr") and self.data(v.imm)[0] == "func":
             cal = self.env.callee(v.imm)
             if cal.cls or cal.kind or cal.decl is not None:
                 raise LiftError("address of a member")
@@ -1268,7 +1333,7 @@ class Emitter:
             t = self.vtype(v)
             return f"&{g}", 15, t if t.endswith("*") and t != "void*" else "u8*"
         if op == "addr":
-            g = self.env.data(v.imm)
+            g = self.data(v.imm)
             if g[0] == "str":
                 return f'"{g[1]}"', 16, "const char*"
             t = self.vtype(v)
@@ -1348,6 +1413,17 @@ class Emitter:
             return f"__atomic_{fn}({at}, {y[0]}, __ATOMIC_{order})", 16, ty
         if op == "clz":
             return f"__builtin_clz{'ll' if w == 8 else ''}({ex(a[0])[0]})", 16, "s32"
+        if op == "rev":
+            return f"__builtin_bswap{8 * w}({self.num(a[0], w, False)[0]})", 16, UT[w]
+        if op == "rev16" and w == 4:
+            x = self.num(a[0], w, False)
+            return f"({p(x, 7)} & 0xff00ff) << 8 | {p(x, 11)} >> 8 & 0xff00ff", 5, "u32"
+        if op == "several":
+            ty = FT[v.imm[0]]
+            return "{" + ", ".join(vectors.arg(self, x, ty)[0] if v.imm[0] == 16 else ex(x, ty)[0] for x in a) + "}", 16, self.fret
+        if op == "part":
+            k, size, _ = v.imm
+            return f"{p(ex(a[0]), 16)}.field_{k * size:x}", 16, FT[size]
         if op == "grow":
             self.helpers.add("Unk_Grow")
             return f"Unk_Grow({self.num(a[0], 8, False)[0]})", 16, "u64"
@@ -1358,8 +1434,22 @@ class Emitter:
             x = self.p(self.num(a[0], w, False), 12)
             return f"{x} >> {a[1].imm} | {x} << {8 * w - a[1].imm}", 6, UT[w]
         if op == "bits":
-            raise LiftError("fmov between banks")
+            to = a[0]
+            if v.fp == to.fp or to.w != w:
+                raise LiftError("fmov between banks")
+            self.helpers.add("Unk_FromBits" if v.fp else "Unk_Bits")
+            if v.fp:
+                e = self.num(to, w, False)
+                return f"Unk_FromBits({e[0] if e[2] == UT[w] else self.cast(e, UT[w])[0]})", 16, FT[w]
+            return f"Unk_Bits({ex(to, FT[w])[0]})", 16, UT[w]
         raise LiftError("render " + op)
+
+    @staticmethod
+    def turned(v, a):
+        """v with the operands a."""
+        x = Val(v.op, a, v.w, v.imm, v.fp, v.blk)
+        x.vt, x.n = v.vt, v.n
+        return x
 
     @staticmethod
     def fconst(x, w):
@@ -1370,7 +1460,7 @@ class Emitter:
                 t = "%.9g" % x
                 if "." not in t and "e" not in t:
                     t += ".0"
-            else:
+            elif "inf" in t or "nan" in t:
                 raise LiftError("float literal")
             del st
         elif w == 4:
@@ -1442,7 +1532,10 @@ class Emitter:
         if off:
             raise LiftError("index and offset")
         if base.op == "addr":
-            g = self.env.data(base.imm)
+            g = self.data(base.imm)
+            if g[0] == "str" and size == 1 and "Unk_" not in g[1]:
+                e = self.num(idx, idx.w)
+                return f'"{g[1]}"[{e[0]}]', 16, "u8" if signed is False else "char"
             if g[0] != "sym":
                 raise LiftError("indexes a string")
             self.arrays[g[1]] = (t, base)
@@ -1514,6 +1607,8 @@ class Emitter:
 
     def vtype(self, v):
         """The C++ type of v's local or expression."""
+        if v.vt is not None and v.fp:
+            return v.vt if v.op != "lane" else "f32"
         if v.fp:
             return FT[v.w]
         t = self.node(v)
@@ -1575,6 +1670,11 @@ class Emitter:
                 return f"{p(ex(x), 9)} {FCMP[cc]} {p(ex(y), 10)}", 9 if cc not in ("eq", "ne") else 8, "bool"
             if cc in FCMP_NOT:
                 return f"!({p(ex(x), 9)} {FCMP_NOT[cc]} {p(ex(y), 10)})", 15, "bool"
+            if cc in ("vs", "vc"):          # a NaN
+                e = ex(x)
+                if x is y or y.op == "fconst":
+                    return f"{p(e, 9)} {'!=' if cc == 'vs' else '=='} {p(e, 9)}", 8, "bool"
+                return f"{'!' * (cc == 'vc')}__builtin_isunordered({e[0]}, {ex(y)[0]})", 15 if cc == "vc" else 16, "bool"
             raise LiftError("fcmp " + cc)
         if kind == "and":
             if cc not in ("eq", "ne"):
@@ -1652,7 +1752,7 @@ class Emitter:
         t = self.find(t)
         fp = [r for r in self.shape.callres(c) if r.fp]
         if fp:
-            return FT[fp[0].w]
+            return fp[0].vt or FT[fp[0].w]
         if t.ptr:
             return self.tname(t)
         if t.isbool and not t.notbool:
@@ -1752,6 +1852,12 @@ class Emitter:
             x = args.pop(0)
             if x.op in ("temp", "made", "either"):
                 texts.append(self.inline(x)[0])
+                continue
+            if x.op == "rvalue":
+                y = x.a[0]
+                e = self.ex(y, x.imm)
+                texts.append(e[0] if y.op in ("const", "fconst") else f"static_cast<{x.imm}>({e[0]})" if e[2] in SIZE else
+                             f"reinterpret_cast<{x.imm}>({e[0]})")
                 continue
             e = self.ex(x, t if t in SIZE or t.endswith("*") else None)
             if t.endswith("*") and e[2].startswith("const ") and not t.startswith("const "):
@@ -2236,18 +2342,40 @@ class Emitter:
                 raise LiftError("bit field of no struct")
             e = self.ex(val, "bool" if f[1] == 1 and self.is_bool(val) else None)
             return f"{lhs[0]}_{f[0]} = {self.cast(e, 'u64')[0] if e[2].endswith('*') else e[0]}"
+        if v.vt == "copy" and val.op == "load" and val.n not in self.names:
+            self.vector_struct = True
+            return f"reinterpret_cast<Unk_Vector&>({lhs[0]}) = reinterpret_cast<Unk_Vector&>({self.ex(val)[0]})"
         if val.op == "const" and size < val.w:
             val = Val("const", (), size, val.imm & ((1 << 8 * size) - 1))
             return f"{lhs[0]} = {self.const(val.imm, size, t if t == 'bool' or t.endswith('*') else None)[0]}"
         c = self.compound(v, val, lhs)
         if c is not None:
             return c
-        e = self.ex(val, t)
+        if t in ("f64", "u64") and val.fp and val.vt == "float32x2_t":
+            return f"vst1_f32(reinterpret_cast<f32*>(&{self.p(lhs, 15)}), {self.ex(val)[0]})"
+        e = self.bits_of(val, t) or self.ex(val, t)
         if t.endswith("*") and e[2] != t and e[0] != "nullptr" and t != "void*":
             e = self.cast(e, t)
         elif t in SIZE and e[2] in SIZE and SIZE[e[2]] == 8 > SIZE[t]:
             e = self.cast(e, t)
         return f"{lhs[0]} = {e[0]}"
+
+    def bits_of(self, val, t):
+        """A value that is stored without a conversion though one of its type and t is a float's, else None."""
+        if t not in ("f32", "f64") or val.fp or val.w != SIZE[t]:
+            return None
+        if val.op == "const":
+            f = Val("fconst", (), val.w, struct.unpack("<f" if val.w == 4 else "<d", val.imm.to_bytes(val.w, "little"))[0], True)
+            return self.inline(f) if val.imm else None
+        e = self.ex(val)
+        if e[2] == t or e[2] not in SIZE:
+            return None
+        u = f"*reinterpret_cast<{e[2]}*>("
+        if val.op == "load" and e[0].startswith(u):
+            return f"*reinterpret_cast<{t}*>({e[0][len(u):]}", 15, t
+        self.helpers.add("Unk_FromBits")
+        u = UT[val.w]
+        return f"Unk_FromBits({e[0] if e[2] == u else self.cast(e, u)[0]})", 16, t
 
     def compound(self, v, val, lhs):
         """`x |= y` for `x = x | y`."""
@@ -2278,14 +2406,17 @@ class Emitter:
         self.ret_override = {}
         self.objects = {}
         self.casok = {}
+        self.results = {}           # structs returned in registers: name -> definition
         self.helpers = set()        # refs.py's functions
         self.classy = False
         self.getters = set()
         self.own_getter = None      # this function's body, when it's one of them
         self.kinds = self.pairs = False
         self.starts = {}
+        self.strided = False
         self.result = None
         self.placement = False
+        self.vector_struct = False
         self.cleared = self.blocks = self.iterators = self.funcs = False
         self.offsets = {}           # a stack object's name -> where it is
         self.locals_ = set()        # the functions whose address isn't in the GOT
@@ -2413,7 +2544,9 @@ class Emitter:
             body.append(f"{self.fret} {self.result};")
             self.bare.add(self.fret)
             ret = None
-        if ret in ("x0", "d0"):
+        if ret == "several":
+            self.fret = self.several_type(next(b.term[1].imm for b in self.f.blocks if b.term[0] == "ret"), f"Unk_{self.f.addr - self.env.base:x}")
+        elif ret in ("x0", "d0"):
             self.fret = self.return_type()
         elif ret == "tail":
             self.fret = self.opts.get("tailret") or "void"
@@ -2611,6 +2744,13 @@ class Emitter:
         """The parameters declared as numbers of which the code reads bit 0 alone."""
         return [i for i, (r, t) in enumerate(zip(self.sig.regs(), self.sig.params))
                 if t in ("u64", "u32", "u8") and (v := self.f.args.get(r)) is not None and v.uses and self.bool_uses(v)]
+
+    def several_type(self, imm, name):
+        """The struct of `n` floats, doubles or vectors that a function returns in registers."""
+        w, n = imm
+        nm = f"{name}_{'Vector' if w < 16 else 'Matrix'}{n}"
+        self.results[nm] = f"struct {nm} {{\n" + "".join(f"    {FT[w]} field_{k * w:x};\n" for k in range(n)) + "};"
+        return nm
 
     def return_type(self):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
@@ -2850,6 +2990,10 @@ class Emitter:
                 d.ext[f"{cal.name}({cal.text()})"] = f"{nr}{rt} {cal.name}({cal.text()}){hid};"
             elif cal.decl:
                 d.ext[cal.header + cal.name] = cal.decl.replace("$R", ("" if "[[" in cal.decl else nr) + (cal.decl_ret or rt))
+        for g in [g for g in (*self.arrays, *self.globals) if g in IMPORTED.values()]:
+            d.includes.add("<nn/util.h>")
+            self.arrays.pop(g, None)
+            self.globals.pop(g, None)
         for g, (t, base) in self.arrays.items():
             hid = ' __attribute__((visibility("hidden")))' if base.op == "addr" else ""
             d.ext[g] = f"extern {'const ' if self.env.is_rodata(base.imm) else ''}{t} {g}[]{hid};"
@@ -2890,9 +3034,10 @@ class Emitter:
                 del d.structs[nm]
                 d.types.add(nm)
             d.raw["Unk_239a418_Ref"] = CLASS
+        d.raw.update(self.results)
         for nm in self.helpers:
-            d.raw[nm] = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Grow": GROW}[nm]
-        if self.classy or self.helpers:
+            d.raw[nm] = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Grow": GROW, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS}[nm]
+        if self.classy or self.helpers - {"Unk_Bits", "Unk_FromBits"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
             d.includes.add("<functional>")
@@ -2906,6 +3051,13 @@ class Emitter:
             d.raw["Unk_Iterator"] = ITERATOR
         if self.blocks:
             d.raw["Unk_Block"] = "template <u32 N> struct Unk_Block { u32 words[N / 4]; };"
+        if self.strided:
+            d.raw["Unk_Stride"] = "template <u32 N> struct Unk_Stride { u8 _0[N]; };"
+        if self.vector_struct:
+            d.raw["Unk_Vector"] = vectors.STRUCT
+        if self.vector_struct or any(v.w == 16 or v.vt in vectors.SHORT for v in self.vals) or any(
+                "float32x" in t for t in self.sig.params):
+            d.includes.add("<arm_neon.h>")
         if self.placement:
             d.includes.add("<new>")
         if d.ext.pop("abort", None):

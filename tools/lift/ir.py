@@ -8,7 +8,7 @@ saves and restores, x29, sp) recognised and dropped, and stack slots that
 nothing takes the address of promoted to values as well.
 
 What it doesn't model it refuses (`LiftError`): vectors, atomics, jump
-tables, results in x8. The caller decides what C++ to write from this
+tables, results in x8 (vectors: vectors.py). The caller decides what C++ to write from this
 (emit.py); check.py decides whether that was right.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ class Val:
     its width in bytes (4 or 8; a call's result as it's read), `imm` what
     else the op needs."""
 
-    __slots__ = ("op", "a", "w", "imm", "fp", "blk", "n", "uses", "pc", "snap", "sret", "va", "moved")
+    __slots__ = ("op", "a", "w", "imm", "fp", "blk", "n", "uses", "pc", "snap", "sret", "va", "moved", "vt")
     counter = 0
 
     def __init__(self, op, a=(), w=8, imm=None, fp=False, blk=None):
@@ -45,6 +45,7 @@ class Val:
         self.sret = None
         self.moved = None   # the width of the register move that kept it: "w" or "x"
         self.va = ()        # the types of a call's variable arguments
+        self.vt = None      # a vector operation's result type (vectors.py)
         Val.counter += 1
         self.n = Val.counter
 
@@ -73,9 +74,12 @@ class Block:
         return f"<{self.addr:x}>"
 
 
-def _imm(s: str) -> int:
+def imm_of(s: str) -> int:
     s = s.strip().lstrip("#")
     return int(s, 0)
+
+
+_imm = imm_of
 
 
 class Func:
@@ -134,7 +138,7 @@ class Func:
             if type(x) is Val:
                 y.op, y.w, y.imm, y.fp, y.n, y.pc, y.moved, y.va = x.op, x.w, x.imm, x.fp, x.n, x.pc, x.moved, x.va
                 y.a, y.uses, y.blk = [of(z) for z in x.a], [of(z) for z in x.uses], of(x.blk)
-                y.snap, y.sret = of(x.snap), of(x.sret)
+                y.snap, y.sret, y.vt = of(x.snap), of(x.sret), of(x.vt)
             else:
                 for k, z in vars(x).items():
                     # what only the builder reads isn't worth a copy
@@ -176,6 +180,7 @@ def disasm(code: bytes, addr: int):
     return [(i.address, i.mnemonic, split_ops(i.op_str)) for i in _MD.disasm(code, addr)]
 
 
+RETS = ("ret_x0", "ret_x1", "ret_d0", "ret_d1", "ret_d2", "ret_d3")     # what may be the result, on each `ret`
 TRAPS = (0xE7FFDEFE, 0xD4200020)
 
 
@@ -184,7 +189,9 @@ class Builder:
     registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
     call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
 
-    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18):
+    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18, vecs=True, calls=False):
+        from . import vectors
+        self.vectors, self.vecs, self.calls = vectors, vecs, calls
         self.code, self.addr, self.env, self.undup, self.tails, self.least = code, addr, env, undup, tails, least
         self.f = Func(addr, len(code))
         self.const_memo = {}
@@ -259,12 +266,15 @@ class Builder:
                         raise LiftError("falls off the end")
                 else:
                     b.succ = [nxt]
+        from .ints import split, unshare
         entry = blocks[self.addr]
         if any(mn == "cas" for _, mn, _ in insns):
             self.known_flags(blocks)
         if self.undup:
             self.unduplicate(blocks, entry)
             self.unmerge(blocks)
+            unshare(blocks)
+            self.f.split = bool(self.calls) and split(blocks, self.calls == "all")
             order = sorted(blocks)
         seen, work = {entry}, [entry]
         while work:
@@ -288,7 +298,7 @@ class Builder:
         self.scan_stack()
         self.ssa()
         from .bulk import bulk
-        bulk(self.f, self.f.real, self.tails, self.least)
+        bulk(self.f, self.f.real, self.tails, self.least, self.vecs)
         return self.f
 
     @staticmethod
@@ -802,12 +812,12 @@ class Builder:
             return self.trunc(v) if v.w == 8 else v
         if c == "q" and n.isdigit():
             v = self.read(b, "d" + n)
-            if v.w != 16:
-                raise LiftError("vector of " + v.op)
-            return v
+            return v if v.w == 16 else self.vectors.wide(self, n)
         if c in "sd" and n.isdigit():
             v = self.read(b, "d" + n)
             w = 4 if c == "s" else 8
+            if v.w == 16 and v.op != "const16" or v.vt is not None and v.vt[0] != "i" and w == 4:
+                return self.vectors.lane(self, n, 0) if w == 4 else self.vectors.low(self, n)
             if v.w == 16 and v.op == "const16":
                 return self.new("fconst", (), w, struct.unpack_from("<f" if w == 4 else "<d", v.imm)[0], fp=True)
             if v.w != w:
@@ -816,6 +826,14 @@ class Builder:
                 raise LiftError("fp width mix")
             return v
         raise LiftError("operand " + o)
+
+    def kind_of(self, r):
+        """The type of the function's parameter in the register r, when its signature is known."""
+        try:
+            sig = self.env.own(self.addr)
+            return dict(zip([x for x in sig.regs() if not (sig.cls and not sig.static and x == "x0")], sig.params)).get(r)
+        except (LiftError, AttributeError, KeyError):
+            return None
 
     def zext(self, v):
         if v.op == "const":
@@ -1025,9 +1043,10 @@ class Builder:
     def store(self, reg, base, off, idx, size):
         if reg[0] in "bh":
             raise LiftError("vector store")
-        v = self.get(reg)
+        spill = reg[0] == "q" and base.op == "sp" and self.object_at(base.imm + off) is None
+        v = self.read(self.cur, "d" + reg[1:]) if spill else self.get(reg)
         if base.op == "sp":
-            if self.object_at(base.imm + off) is None or v.op == "init":
+            if spill or self.object_at(base.imm + off) is None or v.op == "init":
                 if idx is not None:
                     raise LiftError("indexed stack slot")
                 return self.slot_write(base.imm + off, v, size)
@@ -1043,12 +1062,14 @@ class Builder:
             return v
         if v.op == "undef":
             raise LiftError("reads its stack")
+        if w == 16:
+            return v                # a register with whatever it held
         if sign or size != w or v.fp != fp and v.op != "phi" or v.w != w and v.op != "phi":
             raise LiftError("stack slot of mixed types")
         return v
 
     def slot_write(self, off, v, size):
-        if size != v.w:
+        if size != v.w and size != 16:
             raise LiftError("narrow stack store")
         self.write(self.cur, f"s{off}", v)
 
@@ -1073,7 +1094,15 @@ class Builder:
         if f.sret is not None and cc in ("eq", "ne", "mi", "pl"):
             return self.new("cond", [f.sret, self.const(0, f.sret.w)], 4, (cc, "sub"))
         if f.imm == "add":
-            raise LiftError("adds")
+            if cc not in ("hs", "lo") or f.sret is None:
+                raise LiftError("adds")
+            return self.new("cond", [f.sret, f.a[0]], 4, ("lo" if cc == "hs" else "hs", "sub"))    # x + y < x
+        if f.imm == "cmn":
+            if cc not in ("eq", "ne"):
+                raise LiftError("cmn")
+            return self.new("cond", [self.binop("add", f.a[0], f.a[1]), self.const(0, f.a[0].w)], 4, (cc, "sub"))
+        if f.imm in ("sub", "and") and cc in ("mi", "pl") and not (f.a[1].op == "const" and f.a[1].imm == 0):
+            return self.new("cond", [self.binop(f.imm, f.a[0], f.a[1]), self.const(0, f.a[0].w)], 4, (cc, "sub"))
         return self.new("cond", [f.a[0], f.a[1]], 4, (cc, f.imm))
 
     @staticmethod
@@ -1158,6 +1187,8 @@ class Builder:
             regs[f"x{i}"] = Val("undef", w=8, imm=f"x{i}", blk=self.cur)
         for i in list(range(8)) + list(range(16, 32)):
             regs[f"d{i}"] = Val("undef", w=8, imm=f"d{i}", blk=self.cur)
+        for i in range(1, 4):
+            regs[f"d{i}"].snap = c      # of a result in several registers (shape.py, Shaper.parts)
         regs["x0"] = self.new("callres", [c], 8, "x0")
         regs["d0"] = self.new("callres", [c], 8, "d0", fp=True)
         regs["nzcv"] = Val("undef")
@@ -1167,6 +1198,8 @@ class Builder:
         get, put, const = self.get, self.put, self.const
         W = self.width(ops[0]) if ops else 8
         if mn in ("nop", "clrex"):
+            return False
+        if mn not in ("rmw", "cas") and self.vectors.step(self, mn, ops):
             return False
         if mn in ("ldar", "ldarb", "ldarh"):
             size = {"b": 1, "h": 2}.get(mn[-1]) or W
@@ -1235,10 +1268,11 @@ class Builder:
             put(ops[0], const(~(_imm(ops[1]) << sh), W))
         elif mn == "movk":
             v = get(ops[0])
-            if v.op != "const":
-                raise LiftError("movk")
             sh = _imm(ops[2].split()[1]) if len(ops) > 2 else 0
-            put(ops[0], const(v.imm & ~(0xFFFF << sh) | _imm(ops[1]) << sh, W))
+            if v.op != "const":
+                put(ops[0], self.new("movk", [v], W, (sh, _imm(ops[1]))))
+            else:
+                put(ops[0], const(v.imm & ~(0xFFFF << sh) | _imm(ops[1]) << sh, W))
         elif mn in ("adrp", "adr"):
             v = self.new("addr", imm=_imm(ops[1]))
             v.snap = "page" if mn == "adrp" else None
@@ -1275,10 +1309,9 @@ class Builder:
             else:
                 v2 = self.shifted([ops[0]] + ops[1:], 1)
             if mn == "cmn":
-                if v2.op != "const":
-                    raise LiftError("cmn")
-                v2 = const(-v2.imm, W)
-            self.flags("sub", a, v2)
+                if v2.op == "const":
+                    v2, mn = const(-v2.imm, W), "cmp"
+            self.flags("sub" if mn == "cmp" else mn, a, v2)
         elif mn in ("tst", "ands"):
             i = 0 if mn == "tst" else 1
             a = get(ops[i])
@@ -1286,23 +1319,28 @@ class Builder:
             self.flags("and", a, v2)
             if mn == "ands":
                 put(ops[0], self.binop("and", a, v2))
-        elif mn in ("and", "orr", "eor", "bic", "orn", "eon", "mul", "udiv", "sdiv", "lsl", "lsr", "asr", "ror"):
+        elif mn in ("and", "orr", "eor", "bic", "orn", "eon", "mul", "udiv", "sdiv", "lsl", "lsr", "asr", "ror", "bics"):
             if ops[0] == "sp":
                 raise LiftError("sp aligned")
             a = get(ops[1])
             v2 = const(_imm(ops[2]), W) if ops[2].startswith("#") else self.shifted([ops[0]] + ops[2:], 1)
-            if mn in ("bic", "orn", "eon"):
+            if mn in ("bic", "bics", "orn", "eon"):
                 v2 = self.new("not", [v2], W) if v2.op != "const" else const(~v2.imm, W)
-            op = {"and": "and", "bic": "and", "orr": "or", "orn": "or", "eor": "xor", "eon": "xor", "lsl": "shl",
+            op = {"and": "and", "bic": "and", "bics": "and", "orr": "or", "orn": "or", "eor": "xor", "eon": "xor", "lsl": "shl",
                   "lsr": "lshr", "asr": "ashr"}.get(mn, mn)
+            if mn == "bics":
+                self.flags("and", a, v2)
             put(ops[0], self.binop(op, a, v2))
         elif mn == "mvn":
             v2 = self.shifted(ops, 1)
             put(ops[0], self.new("not", [v2], W))
         elif mn == "neg":
             put(ops[0], self.new("neg", [self.shifted(ops, 1)], W))
-        elif mn == "negs" or mn == "sbfx" and False:
-            raise LiftError(mn)
+        elif mn == "negs":
+            v2 = self.shifted(ops, 1)
+            res = self.new("neg", [v2], W)
+            put(ops[0], res)
+            self.flags("sub", const(0, W), v2, res)
         elif mn in ("madd", "msub"):
             m = self.binop("mul", get(ops[1]), get(ops[2]))
             c = get(ops[3])
@@ -1410,16 +1448,26 @@ class Builder:
             self.write(b, "d" + ops[0][1:-3], self.new("const16", (), 16, bytes(16)))
         elif mn in ("fadd", "fsub", "fmul", "fdiv", "fmax", "fmin", "fmaxnm", "fminnm", "fnmul"):
             put(ops[0], self.new(mn, [get(ops[1]), get(ops[2])], W, fp=True))
+        elif mn == "fabd":
+            put(ops[0], self.new("fabs", [self.new("fsub", [get(ops[1]), get(ops[2])], W, fp=True)], W, fp=True))
         elif mn in ("fneg", "fabs", "fsqrt", "fcvt", "frintm", "frintp", "frintz", "frinta"):
             put(ops[0], self.new(mn, [get(ops[1])], W, fp=True))
         elif mn in ("scvtf", "ucvtf") and len(ops) == 2 and ops[1][0] in "wx":
             put(ops[0], self.new(mn, [get(ops[1])], W, fp=True))
         elif mn in ("scvtf", "ucvtf") and len(ops) == 2 and ops[1][0] in "sd":
-            v = get(ops[1])
-            if v.op == "load" and v.fp:
+            v = self.read(b, ops[1].replace("s", "d"))
+            if ops[1][0] == "d" and v.op == "load" and v.w == 4 and v.fp:
+                put(ops[0], self.new(mn, [self.zext(self.integer(v))], W, fp=True))     # the upper half is zero
+                return False
+            v = v if v.vt is not None and v.vt[0] == "i" else get(ops[1])
+            if v.vt is not None and v.vt[0] == "i":
+                pass                        # read as a byte or halfword
+            elif v.op == "load" and v.fp:
                 v = self.integer(v)         # an integer loaded to be converted
             elif v.op == "bits":
                 v = v.a[0]
+                if v.op == "sext" and v.imm == 32 and mn == "scvtf":
+                    v = v.a[0]              # an int loaded to become a double
             else:
                 raise LiftError(mn + " of a register")
             put(ops[0], self.new(mn, [v], W, fp=True))
@@ -1504,7 +1552,8 @@ class Builder:
             b.term = ("ret", None)
             b.ret_x0 = self.read(b, "x0")
             b.ret_x1 = self.read(b, "x1")
-            b.ret_d0 = self.read(b, "d0")
+            for i in range(4):
+                setattr(b, f"ret_d{i}", self.read(b, f"d{i}"))
             return True
         elif mn == "trap":
             b.term = ("noreturn",)

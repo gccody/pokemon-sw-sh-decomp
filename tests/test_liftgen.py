@@ -77,7 +77,8 @@ class Env:
 
 def lift(words, params, opts=None, **kw):
     env = Env(kw.pop("sig", None) or Sig("Unk_1000", params), **kw)
-    f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+    f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env, vecs=(opts or {}).get("vecs", True),
+                calls=(opts or {}).get("split", False)).run()
     decls, func = Emitter(f, env, opts).run()
     return decls.text(), func
 
@@ -275,13 +276,13 @@ def test_placement_new_is_declared_where_there_is_no_libcxx():
 def test_whole_copy_and_clear():
     # ldr q0, [x1]; ldr x8, [x1, #0x10]; str x8, [x0, #0x10]; str q0, [x0]
     words = [0x3DC00020, ldr_x(8, 1, 0x10), 0xF9000808, 0x3D800000, RET]
-    text, func = lift(words, ["void*", "void*"])
+    text, func = lift(words, ["void*", "void*"], {"vecs": False})
     assert "Unk_Block<0x18>" in func and func.count("=") == 1 and "struct Unk_Block" in text
     # without the smaller move next to it
-    f = Builder(struct.pack("<5I", *words), ADDR, Env(Sig("Unk_1000", ["void*", "void*"])), tails=False).run()
+    f = Builder(struct.pack("<5I", *words), ADDR, Env(Sig("Unk_1000", ["void*", "void*"])), tails=False, vecs=False).run()
     assert sorted(v.op for v in f.blocks[0].ops) == ["copy16", "load", "store"]
     # movi v0.2d, #0; stp q0, q0, [x0, #0x20]
-    _, func = lift([0x6F00E400, 0xAD010000, RET], ["void*"])
+    _, func = lift([0x6F00E400, 0xAD010000, RET], ["void*"], {"vecs": False})
     assert "memset(" in func and ", 0, 0x20)" in func
 
 
@@ -635,6 +636,165 @@ def test_destructor_of_a_std_function():
     words[6], words[9] = words[9], words[6]
     _, func = lift(words, ["void*"])
     assert "~function" not in func and "self->field_20->vf5()" in func
+
+
+def test_divisions_by_a_constant():
+    # mov x8, #0x1845c8a0ce512957; smulh x8, x0, x8; asr x9, x8, #13; add x0, x9, x8, lsr #63
+    words = [0xD2852AE8, 0xF2B9CA28, 0xF2D91408, 0xF2E308A8, 0x9B487C08, 0x934DFD09, 0x8B48FD20, RET]
+    _, func = lift(words, ["u64"])
+    assert "return static_cast<s64>(a0) / 86400;" in func
+    words[3] = 0xF2E308C8                                   # #0x1846...: no division's multiplier
+    with pytest.raises(LiftError):
+        lift(words, ["u64"])
+    # mov w8, #0xcccccccd; umull x8, w0, w8; lsr x8, x8, #35; mov w9, #10; msub w0, w8, w9, w0
+    words = [0x529999A8, 0x72B99988, 0x9BA87C08, 0xD363FD08, 0x52800149, 0x1B098100, RET]
+    _, func = lift(words, ["u32"])
+    assert "return a0 % 10;" in func
+
+
+def test_sum_compared_with_zero():
+    # ldr w9, [x0]; cmn x0, x9; cset w0, eq
+    _, func = lift([0xB9400009, 0xAB09001F, 0x1A9F17E0, RET], ["u64"])
+    assert re.search(r"return a0 \+ static_cast<u64>\(.*\) == 0;", func)
+
+
+def test_constants_cut_by_tail_merging():
+    # if (a1 & 1) f(a0, 0x33000000000011); else f(a0, 0x33000000000022); with one movk and one call
+    words = [0xA9BF7BFD, 0x910003FD, 0x36000061, 0xD2800221, 0x14000002, 0xD2800441, 0xF2E00661, bl(7, CALLEE), 0xA8C17BFD, RET]
+    _, func = lift(words, ["void*", "u32"], callees={CALLEE: Sig("Unk_2000", ["void*", "u64"])})
+    assert "Unk_2000(a0, 0x33000000000011);" in func and "Unk_2000(a0, 0x33000000000022);" in func
+
+
+def test_vector_members():
+    # ldp q0, q1, [x0, #0x10]; fmul v0.4s, v0.4s, v1.4s; str q0, [x0, #0x30]
+    text, func = lift([0xAD408400, 0x6E21DC00, 0x3D800C00, RET], ["void*"])
+    assert "#include <arm_neon.h>" in text and "float32x4_t field_30;" in text
+    assert "self->field_30 = self->field_10 * self->field_20;" in func
+    # movi d1, #0; ldr q0, [x1]; mov v1.s[0], v0.s[2]; mov v0.d[1], v1.d[0]; str q0, [x0]
+    _, func = lift([0x2F00E401, 0x3DC00020, 0x6E044401, 0x6E180420, 0x3D800000, RET], ["void*", "void*"])
+    assert "vcombine_f32(vget_low_f32(v0), " in func and "vgetq_lane_f32(v0, 2)" in func
+
+
+def test_struct_of_a_vector_is_copied_whole():
+    # ldr x8, [x1, #0x18]; str x8, [x0, #0x28]; ldr x8, [x1, #0x10]; str x8, [x0, #0x20]
+    words = [ldr_x(8, 1, 0x18), str_x(8, 0, 0x28), ldr_x(8, 1, 0x10), str_x(8, 0, 0x20), RET]
+    text, func = lift(words, ["void*", "void*"])
+    assert "struct Unk_Vector { float32x4_t value; };" in text and func.count("Unk_Vector&") == 2
+    text, _ = lift(words, ["void*", "void*"], {"vecs": False})
+    assert "Unk_Vector" not in text
+
+
+def test_normalized_vector_is_computed_before_the_test():
+    # fcmp s1, #0.0; b.eq end; ... frsqrte v2.4s, v1.4s; fmul v0.4s, v0.4s, v2.4s; str q0, [x0]; end: ret
+    words = [0x3DC00020, 0x6E20DC01, 0x6E014022, 0x0E21D441, 0x2E21D421, 0x1E202028, 0x540000A0, 0x6E180421, 0x6EA1D822,
+             0x6E22DC00, 0x3D800000, RET]
+    _, func = lift(words, ["void*", "void*"])
+    assert 0 < func.index("vrsqrteq_f32") < func.index("if (")
+    _, func = lift(words, ["void*", "void*"], {"hoist": False})
+    assert func.index("vrsqrteq_f32") > func.index("if (")
+
+
+def test_result_in_two_registers():
+    # ldp s0, s1, [x0, #8]; fadd s1, s1, s1
+    text, func = lift([0x2D410400, 0x1E212821, RET], ["void*"])
+    assert "struct Unk_1000_Vector2 {\n    f32 field_0;\n    f32 field_4;\n};" in text
+    assert func.startswith("Unk_1000_Vector2 Unk_1000(") and "return {v0, v1 + v1};" in func
+
+
+def test_bits_of_a_float():
+    # fmov w8, s0; and w0, w8, #0x7fffffff
+    text, func = lift([0x1E260008, 0x12007900, RET], ["f32"])
+    assert "inline u32 Unk_Bits(f32 value)" in text and "return Unk_Bits(a0) & 0x7fffffff;" in func
+
+
+def test_temporaries_of_a_shared_call():
+    # u64 at sp+8 = 5 in both arms, w1 = 1 or 2; then one `add x0, sp, #8; bl f`, of a `const u64&`
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x360000A0, 0xD28000A8, str_x(8, 31, 8), 0x52800021, 0x14000004,
+             0xD28000A8, str_x(8, 31, 8), 0x52800041, add_x(0, 31, 8), bl(12, CALLEE), 0xA9417BFD, 0x910083FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["const u64&", "u32"])}
+    _, func = lift(words, ["u32"], {"split": True}, callees=callees)
+    assert "Unk_2000(5, 1);" in func and "Unk_2000(5, 2);" in func and "u64 l0" not in func
+    _, func = lift(words, ["u32"], {"split": True, "rvalues": False}, callees=callees)
+    assert "u64 l0;" in func and "u64 l1;" in func              # one in each arm
+    _, func = lift(words, ["u32"], callees=callees)
+    assert func.count("Unk_2000(") == 1
+
+
+def test_float_parameters_stand_where_they_are_copied():
+    from lift.env import FP
+    from lift.order import placed
+    x, d = lambda to, n: 0xAA0003E0 | n << 16 | to, lambda to, n: 0x4EA01C00 | n << 16 | n << 5 | to
+    params = ["void*", "u64", "u64", "f32", "f32"]
+    call = bl(9, CALLEE)
+    # the copies come last to first
+    assert placed([x(19, 2), d(8, 1), d(9, 0), x(20, 1), x(21, 0), call], params, FP) == ["void*", "u64", "f32", "f32", "u64"]
+    assert placed([d(8, 1), x(19, 2), d(9, 0), x(20, 1), call], params, FP) == ["void*", "u64", "f32", "u64", "f32"]
+    assert placed([d(8, 1), d(9, 0), x(19, 2), x(20, 1), call], params, FP) == params
+    assert placed([call, x(19, 2), d(9, 0), x(20, 1)], params, FP) == params        # not copies of parameters
+
+
+def test_elements_of_unknown_type_are_stepped_over():
+    # mov w8, #0x120; umaddl x0, w1, w8, x0
+    text, func = lift([0x52802408, 0x9BA80020, RET], ["void*", "u32"])
+    assert "struct Unk_Stride { u8 _0[N]; };" in text and "Unk_Stride<0x120>*>(a0) + a1" in func
+
+
+def test_float_constants_and_halves():
+    # ldr s0, [x0]; fadd s0, s0, s0; str s0, [x0]; mov w8, #0x3f800000; str w8, [x0]
+    _, func = lift([0xBD400000, 0x1E202800, 0xBD000000, 0x52A7F008, str_w(8, 0, 0), RET], ["void*"])
+    assert " = 1.0f;" in func
+    # movz x8, #0x3f80, lsl #16; movk x8, #0x3f80, lsl #48; str x8, [x0, #8]
+    words = [0xD2A7F008, 0xF2E7F008, str_x(8, 0, 8), RET]
+    _, func = lift(words, ["void*"], {"halves": True})
+    assert "field_8 = 0x3f800000;" in func and "field_c = 0x3f800000;" in func
+    _, func = lift(words, ["void*"])
+    assert "0x3f8000003f800000" in func
+
+
+def test_registers_put_away_whole_tell_no_type():
+    from lift.vectors import parameters
+    def of(*insns):
+        insns = [(4 * k, *i) for k, i in enumerate((*insns, ("ret", [])))]
+        return parameters(insns, 0, 4 * len(insns), lambda t: [])
+    lanes = [("mov", [f"v0.s[{k}]", "v1.s[0]"]) for k in (1, 2, 3)]
+    add = ("fadd", ["v2.4s", "v0.4s", "v0.4s"])
+    # a function of variable arguments saves all of them
+    assert of(*[("str", [f"q{k}", f"[sp, #{16 * k:#x}]"]) for k in range(8)]) == []
+    assert of(("str", ["q0", "[sp, #0x10]"]), ("ldr", ["q0", "[sp, #0x10]"]), add) == ["float32x4_t"]
+    assert of(*lanes, add) == ["f32", "f32"]
+    assert of(lanes[0], add) == ["float32x4_t", "f32"]
+
+
+def test_ints_made_doubles():
+    # ldr h1, [x0, #2]; ucvtf d0, d1 and ldr s2, [x0]; sshll v2.2d, v2.2s, #0; scvtf d0, d2
+    _, func = lift([0x7D400401, 0x7E61D820, RET], ["void*"])
+    assert "f64 Unk" in func and "static_cast<f64>(self->field_2)" in func
+    _, func = lift([0xBD400002, 0x0F20A442, 0x5E61D840, RET], ["void*"])
+    assert "s32* self" in func and "static_cast<f64>(*self)" in func
+
+
+def test_loop_that_finds_or_gives_null():
+    # x8 = *x0; x0 += 8; do { if (x1[x9] == 0x10) return x0; ++x9; x0 += 4; } while (x9 < x8); return nullptr
+    words = [0x39400008, 0xAA1F03E9, 0x91002000, 0x9100002A, 0x3869694B, 0x7100417F, 0x540000C0, 0x91000529, 0x91001000,
+             0xEB08013F, 0x54FFFF43, 0xAA1F03E0, RET]
+    _, func = lift(words, ["void*", "void*"], {"returns": False})
+    assert "for (;;)" not in func and "} while (" in func and "= nullptr;" in func
+    _, func = lift(words, ["void*", "void*"], {"returns": False, "exits": False})
+    assert "for (;;)" in func
+
+
+def test_loop_variables_stand_as_they_were_copied():
+    from lift.ir import Block, Val
+    from lift.order import arrange, carried
+    a, b = Block(BASE), Block(BASE + 12)
+    a.insns = [(BASE, "mov", ["x9", "x1"]), (BASE + 4, "mov", ["x8", "x0"]), (BASE + 8, "mov", ["x10", "xzr"])]
+    a.succ, b.pred, b.succ = [b], [a, b], [b]
+    b.phis = [Val("phi", [], 8, r, blk=b) for r in ("x9", "x10", "x8")]
+    at = carried([a, b], lambda x, y: x is y or x is a)
+    arrange(b.phis, at, False)
+    assert [v.imm for v in b.phis] == ["x8", "x10", "x9"]       # a constant isn't copied: it keeps its place
+    arrange(b.phis, at, True)
+    assert [v.imm for v in b.phis] == ["x9", "x10", "x8"]
 
 
 def test_a_graph_is_copied_whole():
