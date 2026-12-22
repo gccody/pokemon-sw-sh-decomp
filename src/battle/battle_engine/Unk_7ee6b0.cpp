@@ -500,12 +500,13 @@ void Unk_7f1530(Unk_7ee6b0* self) {
 }
 
 // 0x71007f1490
-// NON_MATCHING: register allocation of the condition slot addresses
 void Unk_7f1490(Unk_7ee6b0* self, u32 condition, const u64* value) {
+    Unk_7ee6b0_Core* core = &self->field_60;
     if (Unk_7f7c40(condition))
         Unk_7f1530(self);
-    self->field_60.field_30[condition] = *value;
-    self->field_60.field_198[condition] = 0;
+    u64* slot = &core->field_30[condition];
+    *slot = *value;
+    core->field_198[condition] = 0;
 }
 
 // 0x71007f17c0
