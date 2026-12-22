@@ -1,0 +1,78 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+#include <new>
+
+struct Unk_b0a0d0_S0;
+struct Unk_23f43c8 {
+    ~Unk_23f43c8();
+    u64 _0[0x13];
+    Unk_b0a0d0_S0* field_98;
+    u8 field_a0;
+    u8 _a1[0x857];
+    u8 field_8f8;
+};
+PKMN_OFFSET_ASSERT(Unk_23f43c8, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_23f43c8, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_23f43c8, field_8f8, 0x8f8);
+struct Unk_b0a0d0_S1 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_b0a0d0_S0 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_b0a0d0_S0, field_48, 0x48);
+struct Unk_23cd878_0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    u8 _8[0x40];
+};
+struct Unk_23cd878_48 {
+    virtual void vf48_0();
+    virtual void vf48_1();
+    virtual void vf48_2();
+    virtual void vf48_3();
+    virtual void vf48_4();
+    virtual void vf48_5();
+};
+struct Unk_23cd878_50 {
+    virtual void vf50_0();
+    virtual void vf50_1();
+    virtual void vf50_2();
+};
+struct Unk_23cd878 : Unk_23cd878_0, Unk_23cd878_48, Unk_23cd878_50 {
+    void vf0();
+    Unk_23cd878() {}
+};
+
+// 0x7100b0a0d0
+void Unk_b0a0d0(void* a0) {
+    Unk_23f43c8* self = reinterpret_cast<Unk_23f43c8*>(static_cast<u8*>(a0) - 0x50);
+    new (self) Unk_23cd878;
+    if (self->field_8f8 != 0) {
+        self->field_8f8 = 0;
+    }
+    if (self->field_a0 != 0) {
+        self->field_a0 = 0;
+    }
+    Unk_b0a0d0_S0* p0 = self->field_98;
+    if (p0 != nullptr) {
+        reinterpret_cast<Unk_b0a0d0_S1*>(&p0->field_48)->vf3();
+        self->field_98 = nullptr;
+    }
+    self->~Unk_23f43c8();
+}

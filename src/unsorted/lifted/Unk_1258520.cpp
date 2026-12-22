@@ -8,7 +8,7 @@ struct Unk_1258520_S2;
 struct Unk_1258520_S0;
 struct Unk_23f4660 {
     ~Unk_23f4660();
-    u8 _0[0x5f0];
+    u64 _0[0xbe];
     u8 field_5f0[0x3d0];
     Unk_1258520_S2* field_9c0;
     Unk_1258520_S0* field_9c8;
@@ -36,12 +36,12 @@ struct Unk_1258520_S3 {
     virtual void vf3();
 };
 struct Unk_1258520_S0 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1258520_S0, field_48, 0x48);
 struct Unk_1258520_S2 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1258520_S2, field_48, 0x48);

@@ -50,19 +50,6 @@ struct nn_pia_common_SocketStreamBase_18 {
 struct nn::pia::common::SocketStreamBase : nn_pia_common_SocketStreamBase_0, nn_pia_common_SocketStreamBase_18 {
     ~SocketStreamBase();
 };
-struct Unk_2457888 : nn::pia::common::SocketStreamBase {
-    ~Unk_2457888();
-    u8 field_20[0x20];
-    u8 field_40[0x20];
-    u8 field_60[0x20];
-    u8 field_80[0x20];
-    u64 field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_2457888, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_2457888, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_2457888, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_2457888, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_2457888, field_a0, 0xa0);
 struct nn::pia::Unk_1652c70 {
     ~Unk_1652c70();
 };
@@ -259,16 +246,6 @@ Unk_2457318::~Unk_2457318() {
     reinterpret_cast<nn::pia::lan::LanSessionSearchCriteria*>(field_430)->~LanSessionSearchCriteria();
     p0->~LanSessionSearchCriteria();
     reinterpret_cast<nn::pia::lan::LanCreateSessionSetting*>(field_8)->~LanCreateSessionSetting();
-}
-
-// 0x7101663ba0
-Unk_2457888::~Unk_2457888() {
-    field_a0 = 0;
-    nn::pia::Unk_1652c70* p0 = reinterpret_cast<nn::pia::Unk_1652c70*>(field_20);
-    reinterpret_cast<nn::pia::Unk_1652c70*>(field_80)->~Unk_1652c70();
-    reinterpret_cast<nn::pia::Unk_1652c70*>(field_60)->~Unk_1652c70();
-    reinterpret_cast<nn::pia::Unk_1652c70*>(field_40)->~Unk_1652c70();
-    p0->~Unk_1652c70();
 }
 
 // 0x71016644a0

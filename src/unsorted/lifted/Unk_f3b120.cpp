@@ -48,34 +48,6 @@ struct Unk_f3d190_Self_30;
 struct Unk_f3d190_Self_50;
 struct Unk_f3d190_Self_70;
 struct Unk_f3d190_Self_90;
-struct Unk_f3d190_Self {
-    u8 _0[0x28];
-    u8 field_28[0x8];
-    Unk_f3d190_Self_30* field_30;
-    u8 _38[0x8];
-    u64 field_40;
-    u8 _48[0x8];
-    Unk_f3d190_Self_50* field_50;
-    u8 _58[0x8];
-    u64 field_60;
-    u8 _68[0x8];
-    Unk_f3d190_Self_70* field_70;
-    u8 _78[0x8];
-    u64 field_80;
-    u8 _88[0x8];
-    Unk_f3d190_Self_90* field_90;
-    u8 _98[0x8];
-    u64 field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_f3d190_Self, field_a0, 0xa0);
 struct Unk_f3d190_Self_30 {
     virtual void vf0();
     virtual void vf1();
@@ -180,32 +152,6 @@ struct Unk_f3d190_Self_90 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_236d228 {
-    ~Unk_236d228();
-};
-struct Unk_23fd5e8 {
-    virtual ~Unk_23fd5e8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    Unk_23fd5e8() {}
-};
-struct Unk_23fd628 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    Unk_23fd628() {}
-};
-struct Unk_23daca0 {
-    virtual ~Unk_23daca0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    Unk_23daca0() {}
-};
 struct Unk_f3d420_Self {
     u8 _0[0x8];
     void* field_8;
@@ -218,7 +164,6 @@ PKMN_OFFSET_ASSERT(Unk_f3d420_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_f3d420_Self, field_b8, 0xb8);
 Unk_f3b120_Local28 Unk_f3b1b0(void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
-extern u64 Unk_27e1230;
 namespace nn {
 namespace diag {
 namespace detail {
@@ -252,28 +197,6 @@ Unk_f3b120_Local28_0* Unk_f3b120(void* a0) {
     }
     return reinterpret_cast<Unk_f3b120_Local28_0*>(
         reinterpret_cast<Unk_f3b120_Self_68_48*>(&p0->field_48)->vf3());
-}
-
-// 0x7100f3d190
-void Unk_f3d190(void* a0) {
-    Unk_f3d190_Self* self = static_cast<Unk_f3d190_Self*>(a0);
-    new (self) Unk_23fd5e8;
-    new (reinterpret_cast<u8*>(self) + 0x28) Unk_23fd628;
-    Unk_27e1230 = 0;
-    if (self->field_40 != 0) {
-        self->field_30->vf23();
-    }
-    if (self->field_60 != 0) {
-        self->field_50->vf23();
-    }
-    if (self->field_80 != 0) {
-        self->field_70->vf23();
-    }
-    if (self->field_a0 != 0) {
-        self->field_90->vf23();
-    }
-    reinterpret_cast<Unk_236d228*>(self->field_28)->~Unk_236d228();
-    new (self) Unk_23daca0;
 }
 
 // 0x7100f3d420

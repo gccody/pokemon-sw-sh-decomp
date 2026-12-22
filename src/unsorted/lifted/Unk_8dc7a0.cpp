@@ -116,12 +116,6 @@ struct Unk_23f43c8 : Unk_23f43c8_0, Unk_23f43c8_48, Unk_23f43c8_50 {
     ~Unk_23f43c8();
     u8 _58[0x50];
 };
-struct Unk_23bc2c0 : Unk_23f43c8 {
-    ~Unk_23bc2c0();
-    static void operator delete(void*) {}
-    u8 field_a8;
-};
-PKMN_OFFSET_ASSERT(Unk_23bc2c0, field_a8, 0xa8);
 struct Unk_8ddc70_Self_10;
 struct Unk_8ddc70_Self {
     u8 _0[0x10];
@@ -205,13 +199,6 @@ void Unk_8dc7a0(void* a0) {
     Unk_8d4d70(r3, 1);
     Unk_eb6230(self->field_78, 2);
     Unk_eb6230(self->field_80, 3);
-}
-
-// 0x71008dd1a0
-Unk_23bc2c0::~Unk_23bc2c0() {
-    if (field_a8 != 0) {
-        field_a8 = 0;
-    }
 }
 
 // 0x71008ddc70

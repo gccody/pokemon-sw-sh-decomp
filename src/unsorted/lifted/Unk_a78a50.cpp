@@ -666,20 +666,6 @@ Unk_23c6478::~Unk_23c6478() {
     new (reinterpret_cast<u8*>(this) + 0x550) Unk_23daca0;
 }
 
-// 0x7100a7a090
-Unk_23c63c8::~Unk_23c63c8() {
-    Unk_a7a090_Self_c0* p0 = field_c0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_a7a090_Self_c0_48*>(&p0->field_48)->vf3();
-        field_c0 = nullptr;
-    }
-    Unk_a7a090_Self_80* p1 = field_80;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_a7a090_Self_80_48*>(&p1->field_48)->vf3();
-        field_80 = nullptr;
-    }
-}
-
 // 0x7100a7a4b0
 Unk_23c65c0::~Unk_23c65c0() {
     Unk_a7a4b0_Self_190* p0 = field_190;

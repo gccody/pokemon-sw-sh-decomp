@@ -29,7 +29,12 @@ struct Unk_23f4e40_50 {
 };
 struct Unk_23f4e40 : Unk_23f4e40_0, Unk_23f4e40_48, Unk_23f4e40_50 {
     ~Unk_23f4e40();
-    u8 _58[0xa0];
+    u8 _58[0x58];
+    u64 _b0;
+    u64 _b8;
+    u64 _c0;
+    u64 _c8;
+    u8 _d0[0x28];
 };
 struct Unk_db5090_Self_f8;
 struct Unk_db5090_Self_100;
@@ -65,6 +70,7 @@ Unk_23ef798::~Unk_23ef798() {
     field_f8 = nullptr;
     if (p0 != nullptr) {
         p0->vf0();
-        field_100->vf3(p0, field_108, field_110);
+        Unk_db5090_Self_100* p1 = field_100;
+        p1->vf3(p0, field_108, field_110);
     }
 }

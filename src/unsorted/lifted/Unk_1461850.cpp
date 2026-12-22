@@ -9,7 +9,7 @@ struct Unk_1461850_Self_50;
 struct Unk_1461850_Self_70;
 struct Unk_1461850_Self_90;
 struct Unk_1461850_Self {
-    u8 _0[0x28];
+    u64 _0[0x5];
     u8 field_28[0x8];
     Unk_1461850_Self_30* field_30;
     u8 _38[0x8];
@@ -166,25 +166,7 @@ struct Unk_23daca0 {
     virtual void vf5();
     Unk_23daca0() {}
 };
-struct Unk_1461ae0_Self {
-    u8 _0[0x8];
-    void* field_8;
-    u8 _10[0xa0];
-    u8 field_b0[0x8];
-    u64 field_b8;
-};
-PKMN_OFFSET_ASSERT(Unk_1461ae0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1461ae0_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_1461ae0_Self, field_b8, 0xb8);
 extern u64 Unk_27f0cd8;
-namespace nn {
-namespace diag {
-namespace detail {
-[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
-}
-}  // namespace diag
-}  // namespace nn
-void Unk_1461d20(void*, void*, u64, void*);
 
 // 0x7101461850
 void Unk_1461850(void* a0) {
@@ -206,15 +188,4 @@ void Unk_1461850(void* a0) {
     }
     reinterpret_cast<Unk_236d228*>(self->field_28)->~Unk_236d228();
     new (self) Unk_23daca0;
-}
-
-// 0x7101461ae0
-void Unk_1461ae0(void* a0, u64 a1) {
-    Unk_1461ae0_Self* self = static_cast<Unk_1461ae0_Self*>(a0);
-    if (a1 == 0 || self->field_b8 != 0) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    }
-    u32 l0;
-    l0 = 0;
-    Unk_1461d20(self->field_b0, &l0, a1, self->field_8);
 }

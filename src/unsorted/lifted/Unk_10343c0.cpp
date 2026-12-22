@@ -12,7 +12,7 @@ struct LightEventType;
 struct Unk_10343c0_Self_58;
 struct Unk_10343c0_Self_78;
 struct Unk_10343c0_Self {
-    u8 _0[0x58];
+    u64 _0[0xb];
     Unk_10343c0_Self_58* field_58;
     u64 field_60;
     u64 field_68;
@@ -40,7 +40,7 @@ struct Unk_10343c0_Self_58_48 {
     virtual u64 vf3();
 };
 struct Unk_10343c0_Self_58 {
-    u8 _0[0x48];
+    u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_10343c0_Self_58, field_48, 0x48);
@@ -108,7 +108,7 @@ struct Unk_2409be8 : Unk_2409be8_0, Unk_2409be8_48, Unk_2409be8_50 {
 void Unk_5cf8d0(nn::os::LightEventType*);
 
 // 0x71010343c0
-Unk_10343c0_Self_58* Unk_10343c0(void* a0) {
+u64 Unk_10343c0(void* a0) {
     Unk_10343c0_Self* self = static_cast<Unk_10343c0_Self*>(a0);
     new (self) Unk_2409b08;
     Unk_5cf8d0(reinterpret_cast<nn::os::LightEventType*>(self->field_94));
@@ -117,12 +117,12 @@ Unk_10343c0_Self_58* Unk_10343c0(void* a0) {
         self->field_68 = v0;
         self->field_78->vf3(v0, self->field_70 - v0, 8);
     }
-    Unk_10343c0_Self_58* p0 = self->field_58;
     new (self) Unk_2409be8;
-    if (p0 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_10343c0_Self_58_48*>(&p0->field_48)->vf3();
-        self->field_58 = nullptr;
-        return reinterpret_cast<Unk_10343c0_Self_58*>(r0);
+    Unk_10343c0_Self_58* p0 = self->field_58;
+    if (p0 == nullptr) {
+        return 0;
     }
-    return p0;
+    u64 r0 = reinterpret_cast<Unk_10343c0_Self_58_48*>(&p0->field_48)->vf3();
+    self->field_58 = nullptr;
+    return r0;
 }

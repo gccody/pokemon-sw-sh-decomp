@@ -1,0 +1,133 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+
+struct Unk_239bd80_0 {
+    virtual ~Unk_239bd80_0() {}
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    u8 _8[0x40];
+};
+struct Unk_239bd80_48 {
+    virtual ~Unk_239bd80_48() {}
+    virtual void vf48_2();
+    virtual void vf48_3();
+    virtual void vf48_4();
+    virtual void vf48_5();
+};
+struct Unk_239bd80_50 {
+    virtual void vf50_0();
+    virtual ~Unk_239bd80_50() {}
+};
+struct Unk_239bd80 : Unk_239bd80_0, Unk_239bd80_48, Unk_239bd80_50 {
+    ~Unk_239bd80();
+    u8 _58[0xa8];
+    u64 _100;
+    u64 _108;
+    u64 _110;
+    u64 _118;
+    u64 _120;
+    u8 _128[0x20];
+};
+struct Unk_eea9a0_Self_148;
+struct Unk_eea9a0_Self_150;
+struct Unk_23f8570 : Unk_239bd80 {
+    ~Unk_23f8570();
+    static void operator delete(void*) {}
+    Unk_eea9a0_Self_148* field_148;
+    Unk_eea9a0_Self_150* field_150;
+    u64 field_158;
+    u64 field_160;
+};
+PKMN_OFFSET_ASSERT(Unk_23f8570, field_148, 0x148);
+PKMN_OFFSET_ASSERT(Unk_23f8570, field_150, 0x150);
+PKMN_OFFSET_ASSERT(Unk_23f8570, field_158, 0x158);
+PKMN_OFFSET_ASSERT(Unk_23f8570, field_160, 0x160);
+struct Unk_eea9a0_Self_148_18_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_eea9a0_Self_148_8;
+struct Unk_eea9a0_Self_148_10;
+struct Unk_eea9a0_Self_148_18;
+struct Unk_eea9a0_Self_148 {
+    u64 _0[0x1];
+    Unk_eea9a0_Self_148_8* field_8;
+    Unk_eea9a0_Self_148_10* field_10;
+    Unk_eea9a0_Self_148_18* field_18;
+};
+PKMN_OFFSET_ASSERT(Unk_eea9a0_Self_148, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_eea9a0_Self_148, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_eea9a0_Self_148, field_18, 0x18);
+struct Unk_eea9a0_Self_148_10_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_eea9a0_Self_148_8_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_eea9a0_Self_150 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(void*, u64, u64);
+};
+struct Unk_eea9a0_Self_148_18 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_eea9a0_Self_148_18, field_48, 0x48);
+struct Unk_eea9a0_Self_148_10 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_eea9a0_Self_148_10, field_48, 0x48);
+struct Unk_eea9a0_Self_148_8 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_eea9a0_Self_148_8, field_48, 0x48);
+
+// 0x7100eea9a0
+Unk_23f8570::~Unk_23f8570() {
+    Unk_eea9a0_Self_148* p0 = field_148;
+    field_148 = nullptr;
+    if (p0 != nullptr) {
+        Unk_eea9a0_Self_148_18* p1 = p0->field_18;
+        if (p1 != nullptr) {
+            reinterpret_cast<Unk_eea9a0_Self_148_18_48*>(&p1->field_48)->vf3();
+            p0->field_18 = nullptr;
+        }
+        Unk_eea9a0_Self_148_10* p2 = p0->field_10;
+        if (p2 != nullptr) {
+            reinterpret_cast<Unk_eea9a0_Self_148_10_48*>(&p2->field_48)->vf3();
+            p0->field_10 = nullptr;
+        }
+        Unk_eea9a0_Self_148_8* p3 = p0->field_8;
+        if (p3 != nullptr) {
+            reinterpret_cast<Unk_eea9a0_Self_148_8_48*>(&p3->field_48)->vf3();
+            p0->field_8 = nullptr;
+        }
+        field_150->vf3(p0, field_158, field_160);
+    }
+}

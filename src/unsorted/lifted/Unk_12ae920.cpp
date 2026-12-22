@@ -97,46 +97,6 @@ struct Unk_12b2680_S1 {
     virtual void vf2();
     virtual void vf3(void*, u64, u64);
 };
-struct Unk_242c0a0_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    u8 _8[0x40];
-};
-struct Unk_242c0a0_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-    virtual void vf48_4();
-    virtual void vf48_5();
-};
-struct Unk_242c0a0_50 {
-    virtual void vf50_0();
-    virtual void vf50_1();
-    virtual void vf50_2();
-};
-struct Unk_242c0a0 : Unk_242c0a0_0, Unk_242c0a0_48, Unk_242c0a0_50 {
-    void vf0();
-    Unk_242c0a0() {}
-};
 void Unk_14bacd0(void*);
 void Unk_12add20(Unk_242be70*, const void*);
 
@@ -265,34 +225,4 @@ void Unk_12b2040(void* a0, void* a1) {
     Unk_12b2040_Self* self = static_cast<Unk_12b2040_Self*>(a0);
     Unk_14bacd0(self->field_6e0);
     Unk_12add20(reinterpret_cast<Unk_242be70*>(self), static_cast<const void*>(a1));
-}
-
-// 0x71012b2680
-void Unk_12b2680(void* a0) {
-    Unk_23f4660* self = reinterpret_cast<Unk_23f4660*>(static_cast<u8*>(a0) - 0x48);
-    new (self) Unk_242c0a0;
-    Unk_12b2680_S0* p0 = self->field_6e0;
-    self->field_6e0 = nullptr;
-    if (p0 != nullptr) {
-        p0->vf0();
-        self->field_6e8->vf3(p0, self->field_6f0, self->field_6f8);
-    }
-    new (self) Unk_242be70;
-    u64 v0 = self->field_668;
-    if (v0 != 0) {
-        self->field_678 = 0;
-        self->field_670 = 0;
-        self->field_668 = 0;
-        self->field_660 = 0;
-        reinterpret_cast<void (*)(void*)>(v0)(self->field_680);
-    }
-    u64 v1 = self->field_5e8;
-    if (v1 != 0) {
-        self->field_5f8 = 0;
-        self->field_5f0 = 0;
-        self->field_5e8 = 0;
-        self->field_5e0 = 0;
-        reinterpret_cast<void (*)(void*)>(v1)(self->field_600);
-    }
-    self->~Unk_23f4660();
 }

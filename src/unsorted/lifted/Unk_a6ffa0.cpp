@@ -1,0 +1,124 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+#include <new>
+#include "unsorted/registry/Unk_236d228.h"
+
+struct Unk_23f41d0_0 {
+    virtual ~Unk_23f41d0_0() {}
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    u8 _8[0x40];
+};
+struct Unk_23f41d0_48 {
+    virtual ~Unk_23f41d0_48() {}
+    virtual void vf48_2();
+    virtual void vf48_3();
+    virtual void vf48_4();
+    virtual void vf48_5();
+};
+struct Unk_23f41d0_50 {
+    virtual void vf50_0();
+    virtual ~Unk_23f41d0_50() {}
+};
+struct Unk_23f41d0 : Unk_23f41d0_0, Unk_23f41d0_48, Unk_23f41d0_50 {
+    ~Unk_23f41d0();
+    u8 _58[0x520];
+};
+struct Unk_a6ffa0_Self_580;
+struct Unk_23c5e18 : Unk_23f41d0 {
+    ~Unk_23c5e18();
+    static void operator delete(void*) {}
+    u8 field_578[0x8];
+    Unk_a6ffa0_Self_580* field_580;
+    u8 _588[0x8];
+    u64 field_590;
+};
+PKMN_OFFSET_ASSERT(Unk_23c5e18, field_578, 0x578);
+PKMN_OFFSET_ASSERT(Unk_23c5e18, field_580, 0x580);
+PKMN_OFFSET_ASSERT(Unk_23c5e18, field_590, 0x590);
+struct Unk_a6ffa0_Self_580 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+};
+struct Unk_23c5cf8 {
+    virtual ~Unk_23c5cf8();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    Unk_23c5cf8() {}
+};
+struct Unk_23c5d38 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    Unk_23c5d38() {}
+};
+struct Unk_23daca0 {
+    virtual ~Unk_23daca0();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    Unk_23daca0() {}
+};
+extern u64 Unk_27d6fa0;
+
+// 0x7100a6ffa0
+Unk_23c5e18::~Unk_23c5e18() {
+    new (reinterpret_cast<u8*>(this) + 0x550) Unk_23c5cf8;
+    new (reinterpret_cast<u8*>(this) + 0x578) Unk_23c5d38;
+    Unk_27d6fa0 = 0;
+    if (field_590 != 0) {
+        field_580->vf23();
+    }
+    reinterpret_cast<Unk_236d228*>(field_578)->~Unk_236d228();
+    new (reinterpret_cast<u8*>(this) + 0x550) Unk_23daca0;
+}

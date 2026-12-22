@@ -111,25 +111,6 @@ struct Unk_120b4e0_Self_10 {
 PKMN_OFFSET_ASSERT(Unk_120b4e0_Self_10, field_48, 0x48);
 struct Unk_120b570_Self_10;
 struct Unk_120b570_Self_18;
-struct Unk_120b570_Self {
-    u8 _0[0x10];
-    Unk_120b570_Self_10* field_10;
-    Unk_120b570_Self_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_120b570_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_120b570_Self, field_18, 0x18);
-struct Unk_120b570_Self_18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_120b570_Self_10_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual u64 vf3();
-};
 struct Unk_120b570_Self_18 {
     u8 _0[0x48];
     u64 field_48;
@@ -140,34 +121,6 @@ struct Unk_120b570_Self_10 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_120b570_Self_10, field_48, 0x48);
-struct Unk_2423360_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-};
-struct Unk_2423360_8 {
-    virtual void vf8_0();
-    virtual void vf8_1();
-    virtual void vf8_2();
-    virtual void vf8_3();
-    virtual void vf8_4();
-};
-struct Unk_2423360 : Unk_2423360_0, Unk_2423360_8 {
-    void vf0();
-    Unk_2423360() {}
-};
 struct Unk_120cbb0_Self_80;
 struct Unk_120cbb0_Self {
     u8 _0[0x62];
@@ -310,24 +263,6 @@ void Unk_120b4e0(void* a0) {
         return;
     }
     Unk_1209410(nullptr);
-}
-
-// 0x710120b570
-Unk_120b570_Self_10* Unk_120b570(void* a0) {
-    Unk_120b570_Self* self = static_cast<Unk_120b570_Self*>(a0);
-    new (self) Unk_2423360;
-    Unk_120b570_Self_18* p0 = self->field_18;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_120b570_Self_18_48*>(&p0->field_48)->vf3();
-        self->field_18 = nullptr;
-    }
-    Unk_120b570_Self_10* p1 = self->field_10;
-    if (p1 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_120b570_Self_10_48*>(&p1->field_48)->vf3();
-        self->field_10 = nullptr;
-        return reinterpret_cast<Unk_120b570_Self_10*>(r0);
-    }
-    return p1;
 }
 
 // 0x710120cbb0

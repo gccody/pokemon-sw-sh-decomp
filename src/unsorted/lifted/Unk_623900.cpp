@@ -19,11 +19,6 @@ enum EventClearMode : s32;
 }  // namespace nn
 namespace nn {
 namespace os {
-struct LightEventType;
-}
-}  // namespace nn
-namespace nn {
-namespace os {
 struct TimerEventType;
 }
 }  // namespace nn
@@ -526,64 +521,11 @@ struct Unk_635f40_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_635f40_S0, field_48, 0x48);
 struct Unk_644660_Self_2f0;
-struct Unk_239b8d8 {
-    ~Unk_239b8d8();
-    u8 _0[0x210];
-    u8 field_210[0xc4];
-    u8 field_2d4[0x1c];
-    Unk_644660_Self_2f0* field_2f0;
-};
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_210, 0x210);
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_2d4, 0x2d4);
-PKMN_OFFSET_ASSERT(Unk_239b8d8, field_2f0, 0x2f0);
-struct Unk_644660_Self_2f0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_644660_Self_2f0 {
     u8 _0[0x48];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_644660_Self_2f0, field_48, 0x48);
-struct Unk_239e630_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    u8 _8[0x40];
-};
-struct Unk_239e630_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-    virtual void vf48_4();
-    virtual void vf48_5();
-};
-struct Unk_239e630_50 {
-    virtual void vf50_0();
-    virtual void vf50_1();
-    virtual void vf50_2();
-};
-struct Unk_239e630 : Unk_239e630_0, Unk_239e630_48, Unk_239e630_50 {
-    void vf0();
-    Unk_239e630() {}
-};
 struct Unk_239ed38;
 struct Unk_64ba30_Arg1 {
     virtual void vf0();
@@ -633,45 +575,11 @@ struct Unk_64ba30_Local48_0_48 {
     virtual void vf3();
 };
 struct Unk_64df80_Self_70;
-struct Unk_64df80_Self {
-    u8 _0[0x70];
-    Unk_64df80_Self_70* field_70;
-    u8 _78[0x38];
-    u8 field_b0[0x264];
-    u8 field_314[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_64df80_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_64df80_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_64df80_Self, field_314, 0x314);
-struct Unk_64df80_Self_70_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual u64 vf3();
-};
 struct Unk_64df80_Self_70 {
     u8 _0[0x48];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_64df80_Self_70, field_48, 0x48);
-struct Unk_239efa8_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    u8 _8[0x40];
-};
-struct Unk_239efa8_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-};
-struct Unk_239efa8 : Unk_239efa8_0, Unk_239efa8_48 {
-    void vf0();
-    Unk_239efa8() {}
-};
 struct Unk_239ca40;
 struct Unk_653780_Arg1 {
     virtual void vf0();
@@ -1006,10 +914,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-void Unk_5cf8d0(nn::os::LightEventType*);
-void Unk_644b10(void*);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
-void Unk_682dd0(void*);
 void Unk_5e2bc0(Unk_239a418*, void*);
 namespace nn {
 namespace os {
@@ -1117,19 +1022,6 @@ Unk_635f40_S0* Unk_635f40(void* a0) {
     return p3;
 }
 
-// 0x7100644660
-void Unk_644660(void* a0) {
-    new (a0) Unk_239e630;
-    Unk_644660_Self_2f0* p0 = static_cast<Unk_239b8d8*>(a0)->field_2f0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_644660_Self_2f0_48*>(&p0->field_48)->vf3();
-        static_cast<Unk_239b8d8*>(a0)->field_2f0 = nullptr;
-    }
-    Unk_5cf8d0(reinterpret_cast<nn::os::LightEventType*>(static_cast<Unk_239b8d8*>(a0)->field_2d4));
-    Unk_644b10(static_cast<Unk_239b8d8*>(a0)->field_210);
-    static_cast<Unk_239b8d8*>(a0)->~Unk_239b8d8();
-}
-
 // 0x710064ba30
 Unk_239ed38* Unk_64ba30(void* a0, void* a1, void* a2, void* a3) {
     Unk_64ba30_Arg1* p1_ = static_cast<Unk_64ba30_Arg1*>(a1);
@@ -1165,21 +1057,6 @@ Unk_239ed38* Unk_64ba30(void* a0, void* a1, void* a2, void* a3) {
         return r1;
     }
     return r1;
-}
-
-// 0x710064df80
-Unk_64df80_Self_70* Unk_64df80(void* a0) {
-    Unk_64df80_Self* self = static_cast<Unk_64df80_Self*>(a0);
-    new (self) Unk_239efa8;
-    Unk_5cf8d0(reinterpret_cast<nn::os::LightEventType*>(self->field_314));
-    Unk_682dd0(self->field_b0);
-    Unk_64df80_Self_70* p0 = self->field_70;
-    if (p0 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_64df80_Self_70_48*>(&p0->field_48)->vf3();
-        self->field_70 = nullptr;
-        return reinterpret_cast<Unk_64df80_Self_70*>(r0);
-    }
-    return p0;
 }
 
 // 0x7100653780

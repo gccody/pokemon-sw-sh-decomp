@@ -7,7 +7,7 @@
 struct Unk_c3ebf0_Self_30;
 struct Unk_c3ebf0_Self_50;
 struct Unk_c3ebf0_Self {
-    u8 _0[0x28];
+    u64 _0[0x5];
     u8 field_28[0x8];
     Unk_c3ebf0_Self_30* field_30;
     u8 _38[0x8];
