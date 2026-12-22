@@ -3850,6 +3850,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return "u64"
         if self.whole:
             return "u64"
+        if any(v.op == "and" and v.w == 8 and v.a[0].op == "callres" and v.a[1].op == "const" and v.a[1].imm == 1 for v in vals):
+            return "u64"            # `and x0, x0, #1`: a bool made wider
         if all(self.is_bool(v) for v in vals) and not (all(v.op == "const" for v in vals)
                                                        and len({v.imm for v in vals}) == 1):
             return "bool"

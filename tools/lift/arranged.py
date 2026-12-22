@@ -4,8 +4,9 @@ clang leaves little of it in the code: it moves the stores, joins them in pairs 
 register is free. The members' own order is what a constructor's initialisers follow, but a parent class whose vptrs
 were dead, a member that's a class of its own or an assignment in the constructor's body comes earlier or later.
 The same goes for locals that get their values in a row, a struct's members among them.
-`arrange` looks for that order from the spelling that built.py wrote: it moves one statement at a time, those first
-that write what the code has elsewhere, and keeps what brings the code closer to the original."""
+`arrange` looks for that order from the spelling that the lifter wrote. It tries the order of the offsets, and moves
+one statement at a time, those first that write what the code has elsewhere, and keeps what brings the code closer
+to the original."""
 from __future__ import annotations
 
 import re
@@ -13,10 +14,14 @@ import re
 HEAD = re.compile(r"^(?:inline )?(?:\w+::)*(\w+)::\1\([^\n]*\{\n(.*?)^\}\n", re.M | re.S)
 LEVEL = "    "
 VALUE = r"(?:-?[\dx.a-fA-F]+[uUlLf]*|nullptr|\"[^\"\n]*\"|[a-km-z]\w*)"
-PLACE = r"(?:l\d+(?:\.\w+|\[\w+\])*|\*reinterpret_cast<\w+\*+>\(reinterpret_cast<u8\*>\(&l\d+\) \+ \w+\))"
-DECLARED = r"(?!return\b)[\w:]+(?:<[^\n;()]*>)?\*? l\d+(?:\[\w+\])*"
-# statements in a row that give locals their first values
-RUN = re.compile(rf"(?:^ +(?:{PLACE} = {VALUE}|memset\(&?l\d+[\w.]*, 0, \w+(?:\(\w+\))?\)|{DECLARED});\n){{2,}}", re.M)
+OBJECT = r"(?:l\d+|self|this|[pr]\d+_?)"
+PLACE = rf"(?:{OBJECT}(?:(?:\.|->)\w+|\[\w+\])*|\*reinterpret_cast<\w+\*+>\(reinterpret_cast<u8\*>\(&?{OBJECT}\) \+ \w+\))"
+DECLARED = r"(?!return\b)[\w:]+(?:<[^\n;()]*>)?\*? (?:l\d+(?:\[\w+\])*|p\d+ = \w+->field_\w+)"
+# statements in a row that give locals or an object's members their first values
+VPTRS = rf"new \({OBJECT}\) \w+(?:::\w+)*"
+VECTOR = rf"reinterpret_cast<Unk_Vector&>\({PLACE}\) = reinterpret_cast<Unk_Vector&>\(\*?{PLACE}\)"
+RUN = re.compile(rf"(?:^ +(?:{PLACE} = {VALUE}|{VPTRS}|{VECTOR}|memset\(&?{OBJECT}[\w.>-]*, 0, \w+(?:\(\w+\))?\)|{DECLARED});\n){{2,}}", re.M)
+MEMBER = re.compile(rf" *(?:memset\(|new \(|reinterpret_cast<Unk_Vector&>\(|\*reinterpret_cast<\w+\*+>\(reinterpret_cast<u8\*>\()?&?({OBJECT})(?:(?:\.|->)field_([0-9a-f]+)|\) \+ 0x([0-9a-f]+))?")
 
 
 def statements(body: str) -> list[str]:
@@ -52,6 +57,8 @@ def stored(words) -> list[set[int]]:
             at = {(w >> 10 & 0xFFF) << (w >> 30)}
         elif w & 0x3FE00C00 == 0x38000000:      # stur
             at = {w >> 12 & 0x1FF}
+        elif w & 0xFFC00000 == 0x91000000:      # add: the address of what str can't reach
+            at = {w >> 10 & 0xFFF}
         out.append(at)
     return out
 
@@ -68,9 +75,23 @@ def runs(text: str) -> list[tuple[int, int, list[str]]]:
     out = []
     for m in RUN.finditer(text):
         ss = [s for s in m[0].splitlines(keepends=True) if not re.fullmatch(rf" +{DECLARED};\n", s)]
-        if 2 <= len(ss) <= 12:
+        if 2 <= len(ss) <= 16:
             out.append((m.end() - sum(map(len, ss)), m.end(), ss))
     return out
+
+
+def member(s: str) -> tuple[str, int]:
+    """The object of whose member a run's statement sets, and the member's offset."""
+    m = MEMBER.match(s)
+    return m[1], int(m[2] or m[3] or "0", 16)
+
+
+def by_offset(ss: list[str], last=False) -> list[str]:
+    """The values of a run in the order of the members, an object's vptrs before them or (last) after them."""
+    first: dict[str, int] = {}
+    for s in ss:
+        first.setdefault(member(s)[0], len(first))
+    return sorted(ss, key=lambda s: (first[member(s)[0]], last == bool(re.match(rf" *{VPTRS};", s)), member(s)[1]))
 
 
 def moved(ss: list[str], i: int, j: int, n: int = 1) -> list[str]:
@@ -94,10 +115,25 @@ def arrange(text: str, code: bytes, target, codes, budget: int):
     `target`: the original (search.Target), `codes`: compiles texts. The text's own code is `code`."""
     text = hoisted(text)
     best, seen, n = (target.score(code), text), {text}, 1
+    ts = []
+    for last in (False, True):  # the members' order
+        t = text
+        for start, end, ss in runs(text)[::-1]:
+            t = t[:start] + "".join(by_offset(ss, last)) + t[end:]
+            if t not in seen:
+                seen.add(t)
+                ts.append(t)
+    for t, cd in zip(ts, codes(ts) if ts else []):
+        if cd is not None and (k := target.score(cd)) > best[0]:
+            best, code = (k, t), cd
+    if best[0] == 1.0:
+        return best
+    budget = min(budget, budget * 120 // len(target.words))
     while budget > 0:
         near = sorted(target.near(code))
         spots = set().union(*(at for k, at in enumerate(stored(target.words)) if k in near), set())
         cands = [(*r, i, j) for r in (runs(best[1]) if spots else ()) for i in range(len(r[2]) - n + 1)
+                 if (at := member(r[2][i]))[0][0] == "l" or any(at[1] <= a < at[1] + (0x40 if "memset" in r[2][i] else 1) for a in spots)
                  for j in range(len(r[2]) - n + 1) if j != i and (n > 1 or j != i - 1)]
         for m in HEAD.finditer(best[1]):
             ss = statements(m[2])

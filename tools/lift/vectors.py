@@ -630,11 +630,19 @@ def copies(f, real):
             if real(t1.a[0]) is not real(t2.a[0]) or real(x1.a[0]) is not real(x2.a[0]) or t1 not in b.ops \
                     or t1.imm[0] != t2.imm[0] + 8 or x1.imm[0] != x2.imm[0] + 8 or not x1.n < t1.n < x2.n < t2.n:
                 continue
-            if any(x1.n < e.n < t2.n and e not in (t1, t2, x1, x2) and e.op not in ("load",) for e in b.ops):
+            between = [e for e in b.ops if x1.n < e.n < t2.n and e not in (t1, t2, x1, x2) and e.op != "load"]
+            # a constructor's other members, which clang stores in between
+            if any(e.op != "store" or len(e.a) != 2 or real(e.a[0]) is not real(t1.a[0]) or real(x1.a[0]) is real(t1.a[0])
+                   or e.imm[0] < t1.imm[0] + 8 and t2.imm[0] < e.imm[0] + e.imm[1] for e in between):
                 continue
-            ld = Val("load", x1.a, 16, (x2.imm[0], 16, False), True, b)
-            st = Val("store", [t1.a[0], ld], 16, (t2.imm[0], 16, False), True, b)
+            if between:
+                x1, x2, t1, t2 = x2, x1, t2, t1
+            ld = Val("load", x1.a, 16, (min(x1.imm[0], x2.imm[0]), 16, False), True, b)
+            st = Val("store", [t1.a[0], ld], 16, (min(t1.imm[0], t2.imm[0]), 16, False), True, b)
             ld.n, ld.pc, st.n, st.pc, st.vt = x1.n, x1.pc, t1.n, t1.pc, "copy"
+            if between:
+                ld.n = t1.n - 0.5
+                b.ops.insert(b.ops.index(t1), x1 := b.ops.pop(b.ops.index(x1)))
             b.ops[b.ops.index(x1)], b.ops[b.ops.index(t1)] = ld, st
             b.ops = [e for e in b.ops if e not in (x2, t2)]
 

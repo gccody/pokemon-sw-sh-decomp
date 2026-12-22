@@ -213,7 +213,8 @@ class Temporaries:
                 if v.imm[1] == 4 and x.op == "phi" and x.blk is b and self.frame(v.a[0]) is not None:
                     return True
             if v.op == "release" and (at := self.frame(v.a[0])) not in built and sum(
-                    (t := self.builder(m)) is not None and self.frame(t[0]) == at for x in self.f.blocks if x is not b for m in x.ops) != 1:
+                    (t := self.builder(m)) is not None and self.frame(t[0]) == at for x in self.f.blocks if x is not b for m in x.ops) != 1 \
+                    and not (self.o["closing"] and self.after_if(b)):
                 return True
             if v.op in ("make", "pick") and self.frame(v.a[0]) is not None:
                 built.add(self.frame(v.a[0]))
@@ -242,6 +243,12 @@ class Temporaries:
                     return True
                 built.add(self.place(v.a[0]))
         return False
+
+    def after_if(self, b):
+        """Whether b only follows an `if` without an `else`: its paths have nothing else of their own. Split, the
+        block of the `if` would end the function, and clang drops what it stores last."""
+        return len(b.pred) == 2 and not any(self.used(p) for p in b.phis) and any(
+            p.term[0] == "goto" and p.pred == [q] and q is not p for p, q in (b.pred, b.pred[::-1]))
 
     def argument_of_paths(self, b):
         """Whether a call in b, where paths meet, takes an object by value that each path has built,

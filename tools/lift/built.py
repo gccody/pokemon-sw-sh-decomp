@@ -31,7 +31,7 @@ class Built:
         out, k = self.recorded(tree), 0
         while k < len(out):
             s = out[k]
-            if s[0] == "vinit" and not s[1].imm[1] and s[1].a[0].op == "callres" and (
+            if s[0] == "vinit" and not s[1].imm[1] and not s[1].vt and s[1].a[0].op == "callres" and (
                     r := self.construction(out, k)) is not None:
                 i, out, plan = r
                 self.plans.append(plan)
