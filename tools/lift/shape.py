@@ -22,6 +22,7 @@ from .casts import Casts
 from .bitreads import BitReads
 from .compared import Compared
 from .current import Current
+from .valued import Valued
 from .counts import Counts
 from .early import Early
 from .exits import Exits
@@ -90,7 +91,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots):
+class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -105,7 +106,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "evens": True, "names": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "valued": True, "evens": True, "names": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -135,6 +136,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         self.lapsed = {}             # the calls whose statements such a name's life ends with -> where it does
         self.counts = False         # whether some reference is an object
         self.scoped, self.bare = set(), set()
+        self.entered = False        # whether a scope of the current allocator was found (current.py)
         self.outline = []           # the effects of constructors that were inlined (splits.py)
 
     # ---- objects given their vptrs
@@ -2684,6 +2686,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
         if self.o["news"]:
             self.news()
         self.entered = False
+        if self.o["valued"]:
+            self.valued()
         if self.o["current"]:
             self.current()
         if self.o["rejoin"]:

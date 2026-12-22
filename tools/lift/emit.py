@@ -107,8 +107,10 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
     return capacity / 5 > limit ? ~0ull : capacity * 8;
 }"""
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
+BLOCK2 = "template <u32 N> struct Unk_Block2 { u16 words[N / 2]; };"
+BLOCK1 = "template <u32 N> struct Unk_Block1 { u8 bytes[N]; };"
 HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
-           "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
+           "Unk_Block16": BLOCK16, "Unk_Block2": BLOCK2, "Unk_Block1": BLOCK1, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
 
 
@@ -768,6 +770,17 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def pointerish(self, v):
         return v.op in ("got", "addr", "local") or self.node(v).ptr
+
+    def bool_copy(self, v):
+        """The bool parameter that v is, normalised where a function that takes it by value was inlined."""
+        if v.op == "and" and v.w == 4 and v.a[1].op == "const" and v.a[1].imm == 1 and all(self.byte_store(u, v) for u in v.uses):
+            e = self.ex(v.a[0], "bool")
+            x = v.a[0].a[0] if v.a[0].op == "trunc" else v.a[0]
+            return e if e[2] == "bool" and x.op == "arg" else None
+        return None
+
+    def byte_store(self, u, v):
+        return u.op == "store" and u.imm[1] == 1 and u.a[1] is v or u.op == "trunc" and all(self.byte_store(x, u) for x in u.uses)
 
     def bool_uses(self, v, seen=None, root=None):
         """Every use of v reads bit 0 alone, if only through a variable or `|`."""
@@ -2820,7 +2833,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     e = (f"Unk_Copied({e[0]})", 16, ty)
                 if v.n in self.whole and SIZE.get(ty, 8) < 8:
                     ty = "u64"
+                if (b := self.bool_copy(v)) is not None:
+                    e, ty = b, "bool"
                 nm = self.local(v)
+                if b is not None:
+                    self.copied_bools.add(nm)
                 self.names[v.n] = (nm, 16, ty)
                 self.where(nm, here, "def")
                 self.types[nm] = ty
@@ -2855,7 +2872,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     e = (f"{self.p(e, 12)} {'+' if off > 0 else '-'} {abs(off):#x}", 12, "u8*")
                 self.built.add(g)
                 self.placement = True
-                out.append(self.new_object(s[1], f"new ({e[0]}) {self.env.class_name(g)}", self.env.class_name(g), here))
+                if s[1].vt and self.value_made.setdefault(g, s[1].vt) != s[1].vt:
+                    raise LiftError("a class of two sizes")
+                out.append(self.new_object(s[1], f"new ({e[0]}) {self.env.class_name(g)}{'()' if s[1].vt else ''}", self.env.class_name(g), here))
             elif k == "atomic":
                 v = s[1]
                 if v.op == "atomic" and v.imm[2] == "cas":
@@ -2894,11 +2913,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             elif k == "copy16" and (t := self.pair_copy(s[1], here)) is not None:
                 out.append(t)
             elif k == "copy16":
-                if s[1].vt == 16:
-                    self.helpers.add("Unk_Block16")
+                align = s[1].vt or ("" if s[1].imm % 4 == 0 else 2 if s[1].imm % 2 == 0 else 1)
+                if align:
+                    self.helpers.add(f"Unk_Block{align}")
                 else:
                     self.blocks = True
-                ty = f"Unk_Block{s[1].vt or ''}<{s[1].imm:#x}>*"
+                ty = f"Unk_Block{align}<{s[1].imm:#x}>*"
                 x, y = (self.p(self.cast(self.ex(a), ty), 15) for a in s[1].a)
                 out.append(("text", f"*{x} = *{y};", here))
             elif k == "call" and s[1].n in self.shape.cleared:
@@ -3286,6 +3306,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.geps = set()           # sums whose first operand is a pointer after all (or the second one instead)
         self.marks = {}             # block -> its label
         self.built = set()
+        self.copied_bools = set()   # the locals that `bool_copy` makes
+        self.value_made = {}        # the classes whose objects are value-initialised (valued.py) -> their size
         self.byvalue = set()        # classes passed by value: complete, and not copied as bits
         self.ctor = None            # (the base's constructor call or None, the vinit) of a constructor
         self.homes = {}             # its locals that are parameters -> their registers
@@ -4172,7 +4194,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.vtables(x, g)
             if any(cal.kind == "ctor" and not cal.params for cal, _ in methods.get(nm, [])):
                 raise LiftError("inline and external constructor")
-            x.inline = True
+            x.inline = g not in self.value_made
+            if g in self.value_made:
+                if x.items:
+                    raise LiftError("members of a value-initialised object")
+                x.tail = ("u64 field_8;", f"alignas(16) u8 field_10[{self.value_made[g] - 16:#x}];")
             d.includes.add("<types.h>")
         for nm in {self.types[n] for n in self.types if not self.types[n].endswith("*")} & d.structs.keys():
             # an object declared before its constructor is called, or whose isn't seen
@@ -4497,6 +4523,7 @@ class StructDecl:
         self.key = None         # the slot of the function written as its key function, instead of the destructor
         self.implicit = False   # no destructor declared, or an empty one inline (`body`)
         self.late = None        # its destructor's body, defined in the class: (what precedes it, text)
+        self.tail = ()          # members that nothing reads
         self.twins = {}         # (offset, slot) of a secondary table -> the primary slot of the same function
 
     def merged(self, o):
@@ -4505,7 +4532,7 @@ class StructDecl:
         x.needs = self.needs | o.needs
         x.nests = {**self.nests, **o.nests}
         x.aligned = self.aligned | o.aligned
-        x.bare, x.inner = self.bare or o.bare, self.inner | o.inner
+        x.bare, x.inner, x.tail = self.bare or o.bare, self.inner | o.inner, self.tail or o.tail
         x.slots, x.big, x.copied = max(self.slots, o.slots), self.big or o.big, self.copied or o.copied
         if self.size and o.size and self.size != o.size:
             return None
@@ -4660,6 +4687,7 @@ class StructDecl:
         if self.big and not self.copied and max(pos, self.size) <= 0x10:
             own = f"{me}()" in self.methods or self.inline or self.bare and any(k.startswith(me + "(") for k in self.methods)
             lines.insert(1, "\n".join([f"    {me}() {{}}"] * (not own) + [f"    {me}(const {me}&);"] * (not self.copies(me))))
+        lines += ["    " + m for m in self.tail]
         lines.append("};")
         return "\n".join(lines + asserts)
 

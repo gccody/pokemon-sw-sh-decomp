@@ -169,6 +169,8 @@ def moves(f, real, least, text):
                 run = [ps.pop(0)]
                 while ps and ps[0][1].imm[0] == run[-1][1].imm[0] + run[-1][1].imm[1]:
                     run.append(ps.pop(0))
+                if ps and len(run) > 1 and overlaps(run[-1][1], ps[0][1]):
+                    run.append(ps.pop(0))
                 # the members before and after a struct may be copied next to it
                 n = len(run)
                 parts = [(i, j) for i in range(min(n, 4)) for j in range(max(n - 3, i + 2), n + 1)]
@@ -180,6 +182,12 @@ def moves(f, real, least, text):
                                     member(b, u, t, users[u.n])
                         ps = run[j:] + ps
                         break
+
+
+def overlaps(s, t) -> bool:
+    """Whether the store t starts inside what s writes and ends after it: the last bytes of a struct whose size isn't a
+    multiple of 8, which clang moves with another whole register."""
+    return s.imm[0] < t.imm[0] < s.imm[0] + s.imm[1] < t.imm[0] + t.imm[1] and s.imm[1] == t.imm[1]
 
 
 def aligned(b, ps, d, real):
@@ -234,6 +242,8 @@ def whole(b, run, d, real, least, align=0):
     groups, g = 1, []
     for p in run:
         if max(x.n for x, _ in [*g, p]) > min(t.n for _, t in [*g, p]):
+            if len(g) != 4 and overlaps(run[-2][1], run[-1][1]):
+                return False
             groups, g = groups + 1, []
         g.append(p)
     if groups > (hi - lo + 31) // 32 and not align:

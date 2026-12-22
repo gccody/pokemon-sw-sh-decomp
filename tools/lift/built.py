@@ -28,7 +28,7 @@ class Plan:
 class Built:
     def constructions(self, tree):
         """The tree with ("construct", plan) for the statements of each inlined constructor."""
-        out, k = list(tree), 0
+        out, k = self.recorded(tree), 0
         while k < len(out):
             s = out[k]
             if s[0] == "vinit" and not s[1].imm[1] and s[1].a[0].op == "callres" and (
@@ -44,6 +44,16 @@ class Built:
                         s = (*s[:2], [(c, self.constructions(z)) for c, z in y])
                 out[k] = s
             k += 1
+        return out
+
+    def recorded(self, tree):
+        """The tree with the four stores that record an allocation in the order of their offsets."""
+        out = list(tree)
+        for i in range(len(out) - len(RECORD) + 1):
+            part = out[i:i + len(RECORD)]
+            if all(s[0] == "store" and len(s[1].a) == 2 and s[1].a[0] is part[0][1].a[0] for s in part) and sorted(
+                    s[1].imm[0] for s in part) == [*RECORD]:
+                out[i:i + len(RECORD)] = sorted(part, key=lambda s: s[1].imm[0])
         return out
 
     def construction(self, ss, k):
@@ -65,7 +75,7 @@ class Built:
         base = ss[first][1] if first is not None else None
         if base is None:
             first = k
-            while first and (mine(ss[first - 1]) and not record(ss[first - 1])):
+            while first and mine(ss[first - 1]) and not record(ss[first - 1]):
                 first -= 1
         last = max((i for i in range(k, len(ss)) if record(ss[i])), default=None)
         if last is None:
@@ -86,7 +96,9 @@ class Built:
         rest = ss[end + 1:]
         late = [s for s in inside if s[0] == "def" and self.plain_value(s[1], x) and not any(
             y is not s and self.shape.mentions([y], s[1]) for y in inside)]
-        inside = [s for s in inside if s not in late]
+        # a member's address is no local, wherever clang computed it for a call
+        inside = [s for s in inside if s not in late and not (
+            s[0] == "def" and s[1].op == "add" and s[1].a[0] is x and s[1].a[1].op == "const" and len(s[1].uses) == 1)]
         if any(s[0] in ("ret", "tail", "break", "continue", "goto", "label", "enter", "leave") for s in inside):
             return None
         layers, cur, vt = [], [], None
@@ -119,10 +131,10 @@ class Built:
             return list(ss)
         for s in [*ss, None]:
             if s is not None and s[0] in WRITES and self.shape.based(s[1].a[0])[0] is x and (
-                    len(s[1].a) < 2 or len(s[1].a) == 2 and self.plain_value(s[1].a[1], x)):
+                    len(s[1].a) < 2 or len(s[1].a) == 2 and self.plain_value(s[1].a[1], x)) or s is not None and s[0] == "vinit" and s[1].a[0] is x:
                 run.append(s)
                 continue
-            out += sorted(run, key=lambda s: self.shape.based(s[1].a[0], s[1].imm[0] if s[0] == "store" else 0)[1])
+            out += sorted(run, key=lambda s: s[1].imm[1] if s[0] == "vinit" else self.shape.based(s[1].a[0], s[1].imm[0] if s[0] == "store" else 0)[1])
             run = []
             if s is not None:
                 out.append(s)
@@ -174,6 +186,8 @@ class Built:
                     raise LiftError("inlined constructor that sets a local")
                 if nm in self.offsets or nontrivial(ty):
                     ty += "&"
+                elif nm in self.copied_bools:       # normalised once, where it was a parameter by value
+                    ty = "const bool&"
                 mine.append((nm, self.decl(ty, nm), ty))
             c = self.env.class_name(g) if g > 0 else self.env.class_name(-g) + "_Parent"
             if re.search(r"\bthis\b(?!->)", text):

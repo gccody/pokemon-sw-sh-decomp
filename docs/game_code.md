@@ -4654,6 +4654,15 @@ References and what's made to be held by one:
   members are set in their order, whatever order the stores have. What records the allocation (8 to 0x20) comes
   after it. The option `between` tries a class between T and the base, which has the first members: clang drops
   the store of its vptrs, and T's are then stored after these members.
+- **The order of a constructor's statements** (`arranged.py`). Members with initialisers of their own, those of a
+  parent whose vptrs were dead and assignments in the body aren't in the order of their offsets, and the code shows
+  little of it. From the near misses `arrange` moves one statement at a time and keeps what helps.
+- **Value-initialised members** (`valued.py`). `memset(p, 0, 0x110)` and then p's vptr is `new (p) T()`, for a T
+  whose constructor is implicit. Written out, clang leaves the vptr's eight bytes out of the memset; it can't
+  for a T aligned to 16.
+- **What an inlined constructor takes.** A `bool` that the function takes by value is made 0 or 1 once, before the
+  allocation, so T's constructor takes a `const bool&`. Overlapping copies at an object's end are one struct copy,
+  whose size is no multiple of 8.
 - **Members of a null pointer** (`tools/lift/absent.py`). A load at an address
   near zero that no other path does with a real pointer is written as it is:
   `static_cast<T*>(nullptr)->field_60`.

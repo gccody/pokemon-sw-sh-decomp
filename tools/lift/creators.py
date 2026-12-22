@@ -12,6 +12,8 @@ references that Create forwards are T's inherited constructor's, so they're drop
 `Creators` is a part of emit.py's `Emitter`; `creator` answers None for any other function."""
 from __future__ import annotations
 
+import re
+
 from .ir import LiftError
 from .refs import REF
 
@@ -97,6 +99,14 @@ def members(data, stores, end: int, size: int, arrays=False, called=None) -> lis
     if end <= size - 16:
         out.append(f"u8 _{end:x}[{size - end:#x}];")
     return out
+
+
+def assigned(field: str) -> str | None:
+    """The statement that gives a member what its initialiser does, None for one without."""
+    m = re.match(r"\w+\*? (\w+)(?:\[(\w+)\])? = (.*);", field)
+    if m is None:
+        return None
+    return f"memset({m[1]}, 0, sizeof({m[1]}));" if m[2] else f"{m[1]} = {m[3]};"
 
 
 class Creators:
@@ -232,10 +242,17 @@ class Creators:
         k = self.opts.get("parent", 0 if added else None)
         self.spellings = [{"parent": i} for i in (*([None] if added else []), *range(len(fields) + 1)) if i != k][:60]
         self.spellings += [{**x, "arrays": True} for x in ({"parent": k}, *self.spellings) if size is not None]
+        self.spellings += [{"body": True}] if size is not None else []
 
         def written(nm, base, bases, inside):
             return (f"class {'alignas(16) ' if size is not None and self.aligned else ''}{nm} : {', '.join('public ' + b for b in (base, *bases))} {{\n"
-                    f"public:\n    using {base}::{base};\n    ~{nm}() override;\n" + "".join(f"    {x}\n" for x in inside) + "};")
+                    f"public:\n    {ctor(nm, base)}\n    ~{nm}() override;\n" + "".join(f"    {x}\n" for x in inside) + "};")
+
+        def ctor(nm, base):
+            return "template <typename... Args>\n    " + nm + "(Args&&... args);" if self.opts.get("body") and nm == cls else f"using {base}::{base};"
+        body = [y for y in map(assigned, fields) if y] if self.opts.get("body") else []
+        if self.opts.get("body"):
+            k, fields = None, [re.sub(r" = .*;", ";", x) for x in fields]
         if k is None:
             out.append(written(cls, base, more, added + fields))
         else:
@@ -247,6 +264,10 @@ class Creators:
         d.real = True
         d.includes = {"<types.h>", "<utility>", "<nn/os.h>", '"gflib3/Unk_790260.h"'} | (
             {'"gflib3/Unk_New.h"'} if size is not None else set())
+        if self.opts.get("body"):       # its constructor sets them in an order of its own (arranged.py)
+            d.includes.add("<string.h>")
+            out.append(f"template <typename... Args>\ninline {cls}::{cls}(Args&&... args) : {base}(std::forward<Args>(args)...) {{\n"
+                       + "".join(f"    {x}\n" for x in body) + "}")
         d.raw = {cls: "\n".join(out), **({OWNER + "_Make": make} if make else {})}
         head = f"template <>\nUnk_239a418_Ref<{cls}> {OWNER}::Create<{cls}>(Unk_Ref parent, const char* name)"
         return d, f"{head} {{\n{BODY % (cls, cls)}}}\n"

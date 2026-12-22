@@ -201,7 +201,8 @@ class Temporaries:
             return False
         sr = self.f.args.get("x8")
         if sr is not None and sr.op == "sret" and len(b.ops) <= 8 and not any(
-                (t := self.builder(v)) is not None and t[0] is sr for v in b.ops):
+                (t := self.builder(v)) is not None and t[0] is sr or v.op == "store" and len(v.a) == 2 and self.resolve(v.a[0]) is sr
+                for v in b.ops):
             return True             # the result is built before
         built, stored = set(), set()
         for v in b.ops:
