@@ -2,6 +2,7 @@
 instruction words and a stand-in for the executable (no game files)."""
 from __future__ import annotations
 
+import re
 import struct
 
 import liftgen
@@ -329,3 +330,59 @@ def test_score_masks_what_the_linker_fills_in():
 
 def test_name_of_a_destructor():
     assert mangle(Sig("~Unk_5000", [], "Unk_5000", kind="dtor")) == "_ZN8Unk_5000D2Ev"
+
+
+def test_find_returns_an_iterator():
+    # ldp x9, x11, [x0, #0x10]; x8 = x9 + x11 * 16; a loop over x10 = x9 + 16 that keeps x9 too; return x8 != x9
+    words = [0xA9412C09, 0x8B0B1128, 0xB400018B, 0xF940002C, 0x9100412A, 0xD37CED6B, 0xF85F014E, 0xEB0C01DF, 0x540000C0,
+             0xAA0A03E9, 0x9100414A, 0xF100416B, 0x54FFFF41, 0xAA0803E9, 0xEB09011F, 0x1A9F07E0, RET]
+    text, func = lift(words, ["void*", "void*"])
+    assert "struct Unk_Iterator" in text and "while (it.item != " in func and "++it;" in func and "}().item;" in func
+    assert "<< 4" not in func and "- 0x10" not in func
+    _, func = lift(words, ["void*", "void*"], {"ivs": False})
+    assert "it.item" not in func
+
+
+def test_unrolled_loop_is_rolled_up():
+    # for (i = 0; i < n; ++i) p[i] += 5; with n % 4 rounds first
+    words = [0xAA0003E2, 0x340003A1, 0x72000429, 0x51000428, 0x2A1F03EA, 0x540000E0, 0xB940004B, 0x1100054A, 0x1100156B,
+             0x6B0A013F, 0xB800444B, 0x54FFFF61, 0x71000D1F, 0x54000223, 0xB940004B, 0x1100114A, 0x6B01015F, 0x1100156B,
+             0xB900004B, 0xB940044B, 0x1100156B, 0xB900044B, 0xB940084B, 0x1100156B, 0xB900084B, 0xB9400C4B, 0x1100156B,
+             0xB9000C4B, 0x91004042, 0x54FFFE21, RET]
+    _, func = lift(words, ["void*", "u32"])
+    assert func.count("5") == 1 and "& 3" not in func
+    _, func = lift(words, ["void*", "u32"], {"reroll": False})
+    assert func.count("5") > 1 and "& 3" in func
+
+
+def test_struct_copied_through_general_registers():
+    # ldp x8, x9, [x1]; ldp x10, x11, [x1, #0x10]; stp x10, x11, [x0, #0x50]; stp x8, x9, [x0, #0x40]
+    words = [0xA9402428, 0xA9412C2A, 0xA9052C0A, 0xA9042408, RET]
+    text, func = lift(words, ["void*", "void*"])
+    assert func.count("Unk_Block<0x20>") == 2 and func.count(";") == 2
+    env = Env(Sig("Unk_1000", ["void*", "void*"]))
+    f = Builder(struct.pack("<5I", *words), ADDR, env, least=0).run()
+    assert [v.op for v in f.blocks[0].ops].count("store") == 4
+
+
+def test_words_cleared_through_their_own_address_are_a_struct():
+    # add x8, x0, #0x40; stp xzr, xzr, [x8, #0x10]; stp xzr, xzr, [x8]
+    text, func = lift([0x91010008, 0xA9017D1F, 0xA9007D1F, RET], ["void*"])
+    assert "    struct {\n        u64 field_40;" in text and "field_58 = 0" in func
+    assert "    struct {" not in lift([0xA9057C1F, 0xA9047C1F, RET], ["void*"])[0]
+
+
+def test_stack_objects_are_declared_from_the_highest():
+    # a u32 at sp + 4, a pointer at sp + 8 stored after it; g(&u, &p)
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xB90007E1, 0xF90007E0, 0x910013E0, 0x910023E1,
+             0x94000000 | (CALLEE - ADDR - 28) // 4, 0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*", "void*"])}}
+    _, func = lift(words, ["void*", "u32"], **env)
+    a, c = re.search(r"Unk_2000\(&(l\d), &(l\d)\)", func).groups()
+    assert func.index(f" {c};") < func.index(f" {a};")
+
+
+def test_result_of_adds():
+    # ldr w8, [x0]; adds w8, w8, #1; b.eq end; str w8, [x0]
+    _, func = lift([0xB9400008, 0x31000508, 0x54000040, 0xB9000008, RET], ["void*"])
+    assert "!= 0" in func or "== 0" in func

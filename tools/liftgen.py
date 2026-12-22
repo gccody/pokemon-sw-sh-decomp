@@ -23,6 +23,7 @@ import os
 import pickle
 import re
 import shlex
+import signal
 import struct
 import subprocess
 import sys
@@ -75,6 +76,17 @@ VARIANTS = [
     {"neat": False, "orient": False},
     {"pre": False},
     {"tails": False},
+    {"ivs": False},
+    {"unrotate": False},
+    {"early": False},
+    {"vptrs": False},
+    {"arms": False},
+    {"slots": False},
+    {"copy": 0},
+    {"copy": 0x10},
+    {"nests": False},
+    {"pins": False},
+    {"addresses": False},
 ]
 
 
@@ -137,7 +149,8 @@ def lift(addr: int, opts=None):
             f, shape = GRAPHS[1:]
         else:
             GRAPHS[0] = None
-            f, shape = Builder(code, addr, ENV, opts.get("undup", True), opts.get("tails", True)).run(), None
+            f, shape = Builder(code, addr, ENV, opts.get("undup", True), opts.get("tails", True),
+                               opts.get("copy", 0x18)).run(), None
         LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
         if opts.get("mut") and e.shape.ready is None:
             GRAPHS[:] = key, f, e.shape
@@ -608,9 +621,23 @@ def _check_file(x):
 BUDGET = [0]        # of `climb`, per function
 
 
+LIMIT = 600         # seconds one function may take, where the system has alarms
+
+
+def _late(*_):
+    raise TimeoutError(f"over {LIMIT} s")
+
+
 def _job(x):
     try:
-        return attempt(x[0], x[1], None, BUDGET[0])
+        if hasattr(signal, "SIGALRM"):
+            signal.signal(signal.SIGALRM, _late)
+            signal.alarm(LIMIT)
+        try:
+            return attempt(x[0], x[1], None, BUDGET[0])
+        finally:
+            if hasattr(signal, "SIGALRM"):
+                signal.alarm(0)
     except Exception as e:  # noqa: BLE001 (one function's failure mustn't end the run)
         return x[0], (False, -1.0, f"crash: {type(e).__name__} {e}", None)
 
