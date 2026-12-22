@@ -3,7 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_239a360_Self;
 struct Unk_64d770;
 struct Unk_645d50_Local40_18;
 struct Unk_645d50_Local40 {
@@ -37,17 +36,6 @@ struct Unk_64b100_Self {
     void* field_188;
 };
 PKMN_OFFSET_ASSERT(Unk_64b100_Self, field_188, 0x188);
-struct Unk_64cb30_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual u64 vf8();
-};
 struct Unk_64d420_Self {
     u8 _0[0x10];
     u64 field_10;
@@ -74,17 +62,6 @@ struct Unk_64ece0_Self {
     u64 field_3e8;
 };
 PKMN_OFFSET_ASSERT(Unk_64ece0_Self, field_3e8, 0x3e8);
-struct Unk_651830_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual u64 vf8();
-};
 struct Unk_658030_Local40_18;
 struct Unk_658030_Local40 {
     u64 field_0;
@@ -116,8 +93,6 @@ struct Unk_658030_Local40_18 {
 PKMN_OFFSET_ASSERT(Unk_658030_Local40_18, field_48, 0x48);
 void Unk_60e2c0(void*, void*, void*, u32);
 void* Unk_64d770_setField270(Unk_64d770*, f32);
-void Unk_5e2750(Unk_239a360_Self*);
-void Unk_5e2830(Unk_239a360_Self*);
 void Unk_699f60(void*, void*);
 
 // 0x7100645d50
@@ -160,15 +135,6 @@ void* Unk_64b100(void* a0, f32 a1) {
     return p0;
 }
 
-// 0x710064cb30
-u64 Unk_64cb30(void* a0) {
-    Unk_64cb30_Self* self = static_cast<Unk_64cb30_Self*>(a0);
-    Unk_5e2750(reinterpret_cast<Unk_239a360_Self*>(self));
-    u64 r0 = self->vf8();
-    Unk_5e2830(reinterpret_cast<Unk_239a360_Self*>(self));
-    return r0 & 0xffffffff;
-}
-
 // 0x710064d420
 void Unk_64d420(void* a0) {
     Unk_64d420_Self* self = static_cast<Unk_64d420_Self*>(a0);
@@ -194,15 +160,6 @@ u8 Unk_64ece0(void* a0, u64 a1) {
     Unk_64ece0_Self* self = static_cast<Unk_64ece0_Self*>(a0);
     u8 v0 = reinterpret_cast<Unk_64ece0_S0*>(self->field_3e8 + a1 * 0x1d0)->field_1c0;
     return v0;
-}
-
-// 0x7100651830
-u64 Unk_651830(void* a0) {
-    Unk_651830_Self* self = static_cast<Unk_651830_Self*>(a0);
-    Unk_5e2750(reinterpret_cast<Unk_239a360_Self*>(self));
-    u64 r0 = self->vf8();
-    Unk_5e2830(reinterpret_cast<Unk_239a360_Self*>(self));
-    return r0 & 0xffffffff;
 }
 
 // 0x7100658030

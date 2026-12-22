@@ -4092,3 +4092,12 @@ def test_object_of_a_returned_reference_seen_as_a_class(helpers, monkeypatch):
     text, func = lift(words, [], {"ret": "void"}, callees=callees, got={ADDR: ID, ADDR + 8: GUARD}, plt=plt)
     assert "Unk_SeenAs<Unk_9000>(Unk_2000())" in func and "Unk_Release" not in func
     assert text.count("inline T* Unk_SeenAs(") == 1
+
+
+def test_names_that_are_still_said():
+    from types import SimpleNamespace as Row
+
+    before = {0x1000: "_Z8Unk_1000Pv", 0x1100: "_Z8Unk_1100v", 0x1200: "_Z8Unk_1200v", 0x1300: "_ZN8Unk_9000D2Ev"}
+    rows = {0x1000: Row(name=""), 0x1100: Row(name=""), 0x1200: Row(name="_ZN8Unk_90003vf2Ev"), 0x1300: Row(name="")}
+    text = "void Unk_1000(void*);\nUnk_1200(); Unk_1300();"
+    assert liftgen.still_named(before, rows, [text]) == {0x1000: "_Z8Unk_1000Pv"}
