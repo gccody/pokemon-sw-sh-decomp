@@ -5,7 +5,6 @@
 
 struct Unk_1106200;
 struct Unk_1106200_arg1;
-struct Unk_239a360_Self;
 struct Unk_239a418;
 struct Unk_239f910_Base;
 struct Unk_23d4470_Callable;
@@ -506,17 +505,6 @@ struct Unk_e843d0_Self_3c0_58 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_e843d0_Self_3c0_58, field_48, 0x48);
-struct Unk_e85350_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual u64 vf8();
-};
 struct Unk_e86660_Self_0_8 {
     virtual void vf0();
     virtual void vf1();
@@ -1096,8 +1084,6 @@ void Unk_e86780(void*, void*, bool);
 void Unk_e868f0(void*, void*, bool);
 void Unk_e86b50(void*, void*, bool);
 void Unk_e86db0(void*, void*, bool);
-void Unk_5e2750(Unk_239a360_Self*);
-void Unk_5e2830(Unk_239a360_Self*);
 void Unk_14ab2b0(u64, u64);
 void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_e87f10_S0 Unk_1106f30(const void*, u64);
@@ -1800,15 +1786,6 @@ Unk_e843d0_Self_3c0_58* Unk_e843d0(void* a0, void* a1) {
         return reinterpret_cast<Unk_e843d0_Self_3c0_58*>(v1);
     }
     return p1;
-}
-
-// 0x7100e85350
-u64 Unk_e85350(void* a0) {
-    Unk_e85350_Self* self = static_cast<Unk_e85350_Self*>(a0);
-    Unk_5e2750(reinterpret_cast<Unk_239a360_Self*>(self));
-    u64 r0 = self->vf8();
-    Unk_5e2830(reinterpret_cast<Unk_239a360_Self*>(self));
-    return r0 & 0xffffffff;
 }
 
 // 0x7100e86660

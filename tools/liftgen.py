@@ -1031,6 +1031,16 @@ def called_addresses(addr: int) -> set[int]:
     return out
 
 
+def still_named(before: dict[int, str], rows: dict, texts) -> dict[int, str]:
+    """The placeholders that writing took away from functions which some source goes on calling by them, or
+    defining: a class that would have named them wasn't written after all."""
+    lost = {a: n for a, n in before.items() if not rows[a].name and re.fullmatch(rf"_Z\d+Unk_{a:x}\D.*", n)}
+    if lost:
+        said = {int(x, 16) for t in texts for x in re.findall(r"\bUnk_([0-9a-f]+)\b", t)}
+        lost = {a: n for a, n in lost.items() if a in said}
+    return lost
+
+
 def cmd_write(args) -> int:
     """Files for the matches of `search` runs, and the names they need in functions.csv."""
     import claims
@@ -1038,6 +1048,7 @@ def cmd_write(args) -> int:
     from common import clang_format, write_functions_csv
     areas = AreaMap(read_areas_csv(), "sword")
     found, whole = {}, {}
+    before = {a: r.name for a, r in ENV.by_addr.items() if r.name}
     have = {int(m[1], 16) for d in out_dirs() if d.exists() for p in d.glob("*.cpp")     # check.py hasn't seen it yet
             for m in re.finditer(r"^// 0x(71[0-9a-f]{8})\b", p.read_text(encoding="utf-8"), re.M)}
     for p in args.results:
@@ -1191,6 +1202,9 @@ def cmd_write(args) -> int:
             n += 1
         elif row.name != name:
             print(f"{r + BASE:#x} is {row.name}, compiled as {name}")
+    for a, name in still_named(before, ENV.by_addr, (p.read_text(encoding="utf-8") for d in ("src", "lib")
+                                                     for p in (ROOT / d).rglob("Unk_*.cpp"))).items():
+        ENV.by_addr[a].name = name
     write_functions_csv(ROOT / "data" / "functions.csv", ENV.rows)
     print(f"{len(kept)} files, {sum(len(f.funcs) for f in kept)} functions; "
           f"{len(dropped)} left out: they no longer match")
