@@ -43,8 +43,8 @@ u64 Unk_3047c0(s32, void*);
 extern void* Unk_24bbbd8;
 extern u32 Unk_237e820;
 extern u32 Unk_2385820;
-u64 Unk_3e5e80(void*, u64, u64);
-u64 Unk_398880(void*, void*, void*, u64);
+u64 Unk_3e5e80(void*, u64, u32);
+u64 Unk_398880(void*, void*, void*, u32);
 
 // 0x71003e4580
 u64 Unk_3e4580(void* a0) {

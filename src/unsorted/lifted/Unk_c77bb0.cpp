@@ -514,7 +514,7 @@ void Unk_e99f30(u64, void*, u32);
 void Unk_e9a460(u64, void*, u32);
 void Unk_edb0a0(void*, void*, void*);
 void Unk_edb8e0(u64, u64, u32);
-void Unk_c7a0b0(void*, u32);
+void Unk_c7a0b0(void*, bool);
 void Unk_c7a1d0(void*, void*);
 void Unk_c7a580(void*, void*);
 u64 Unk_b8ae40(void*, u64, u64);

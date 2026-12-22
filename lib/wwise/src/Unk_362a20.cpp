@@ -8,9 +8,9 @@ void operator delete(void* ptr) noexcept;
 void* Unk_3046a0(int poolId, size_t size, u32 alignment);
 void Unk_304740(int poolId, void* ptr);
 void Unk_3b3970(void* self);
-void Unk_3b2860(Unk_2380c68* self, u32 a1);
+void Unk_3b2860(Unk_2380c68* self, bool a1);
 void Unk_3b1cc0();
-void Unk_3b1ce0(Unk_2380c68* self, u64 a1, u64 a2, u32 a3);
+void Unk_3b1ce0(Unk_2380c68* self, u32 a1, u64 a2, bool a3);
 void Unk_3b1f90(Unk_2380c68* self);
 
 extern void* _ZTV11Unk_2380c68[];

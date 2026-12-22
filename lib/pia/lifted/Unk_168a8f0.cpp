@@ -249,7 +249,7 @@ bool Unk_16a8050(u64);
 void Unk_16a7cd0(void*);
 extern void* Unk_27fb2d8;
 extern Unk_27fa8b8_Data Unk_27fa8b8;
-void Unk_16b33d0(void*, u32, u32);
+void Unk_16b33d0(void*, u32, bool);
 void Unk_16a2260(void*);
 
 // 0x710168a8f0

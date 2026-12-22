@@ -45,7 +45,7 @@ struct Unk_f868b0_Self_10_4c0_58 {
 };
 PKMN_OFFSET_ASSERT(Unk_f868b0_Self_10_4c0_58, field_48, 0x48);
 void Unk_f6cd80(void*);
-void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, u32);
+void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 bool Unk_14e4180_check(const Unk_14e4180*);
 void Unk_14e4110_set(Unk_14e4110*);
 

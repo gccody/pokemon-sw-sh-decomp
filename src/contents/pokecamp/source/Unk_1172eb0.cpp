@@ -111,7 +111,7 @@ void Unk_11731a0(Unk_241c218_Self* self,
 // field-wise copies, memcpy, by-value temporaries and other store orders all
 // give this order.
 // 0x7101173280
-void Unk_1173280(Unk_241c218_Self* self) {
+void Unk_1173280(Unk_241c218_Self* self, void*) {
     self->field_b8 = 0;
     self->field_b0 = 0;
     self->field_c0 = 2;

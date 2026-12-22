@@ -204,7 +204,7 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 Unk_f55fb0_Local28 Unk_f43640(void*, u32, u64, u32);
 bool Unk_eb8e80(u64);
 bool Unk_f3daf0_call(const Unk_f3daf0*);
-void Unk_f52f60(void*, u32);
+void Unk_f52f60(void*, bool);
 void Unk_f3da70_update(Unk_f3da70*);
 
 // 0x7100f55880

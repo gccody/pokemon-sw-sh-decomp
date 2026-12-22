@@ -691,7 +691,7 @@ void Unk_140bc80(void*, void*, u32);
 void Unk_d52f20(void*, u32, f32);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
 void Unk_140bd40(void*, void*, u32);
-void Unk_140bd70(u64, void*, u32);
+void Unk_140bd70(u64, void*, bool);
 void Unk_140bcf0(void*, void*, s32, u32);
 extern "C" unsigned long strlen(const char*);
 void Unk_794330(Unk_23a8100_Self*, const void*);

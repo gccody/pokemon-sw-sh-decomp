@@ -31,7 +31,7 @@ void Unk_76a5d0();
 void Unk_7c2280();
 
 // 0x71007c1af0
-void Unk_7c1af0_call() {
+void Unk_7c1af0_call(void*) {
     Unk_7c2280();
     Unk_76a5d0();
 }

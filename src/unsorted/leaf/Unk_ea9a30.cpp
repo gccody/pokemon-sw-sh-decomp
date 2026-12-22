@@ -59,7 +59,7 @@ PKMN_OFFSET_ASSERT(Unk_ea9e50, field_0, 0x0);
 void Unk_ea9e60(u64, u64);
 
 // 0x7100ea9e50
-void Unk_ea9e50_call(const Unk_ea9e50* self, const Unk_ea9e50_arg1* value) {
+void Unk_ea9e50_call(const Unk_ea9e50* self, const Unk_ea9e50_arg1* value, void*) {
     Unk_ea9e60(self->field_0, value->field_0);
 }
 

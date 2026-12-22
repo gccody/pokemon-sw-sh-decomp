@@ -599,7 +599,7 @@ void Unk_ca7450(void*, void*);
 extern Unk_27e0700_Data_0* Unk_27e0700;
 void Unk_cac600(void*);
 void Unk_ca7ed0(void*);
-void Unk_ca8060(void*, u32);
+void Unk_ca8060(void*, bool);
 
 // 0x7100ca7030
 bool Unk_ca7030(void* a0) {

@@ -62,7 +62,7 @@ struct Unk_6909c0_Arg3_0_48 {
 struct Unk_6909c0_Arg2_0;
 struct Unk_6909c0_Arg3_0;
 struct Unk_239bb58 {
-    Unk_239bb58(u32, u32);
+    Unk_239bb58(u32, bool);
     u64 _0[0x1];
     Unk_6909c0_Arg1* field_8;
     Unk_239bb58* field_10;

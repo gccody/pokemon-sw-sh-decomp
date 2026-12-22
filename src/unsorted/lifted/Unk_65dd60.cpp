@@ -327,7 +327,7 @@ struct Unk_66a050_Local38_0_8 {
     virtual void vf23();
 };
 struct Unk_239bd80 {
-    Unk_239bd80(u32);
+    Unk_239bd80(bool);
     u8 _0[0x8];
     Unk_66a050_Local38_0_8* field_8;
     Unk_239bd80* field_10;

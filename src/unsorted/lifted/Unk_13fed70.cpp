@@ -159,7 +159,7 @@ struct Unk_14029e0_Arg1 {
     virtual void vf23();
 };
 struct Unk_2437048 {
-    Unk_2437048(void*, void*, u64);
+    Unk_2437048(void*, void*, u32);
     u64 _0[0x1];
     Unk_14029e0_Arg1* field_8;
     Unk_2437048* field_10;

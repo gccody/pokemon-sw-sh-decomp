@@ -74,7 +74,7 @@ struct Unk_27fc098_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27fc098_Data_0, field_88, 0x88);
 void Unk_17198d0(void*, u64);
-u64 Unk_1716af0(void*, u64, void*, u32);
+u64 Unk_1716af0(void*, u64, void*, bool);
 extern Unk_171a9d0_Self* Unk_27fb9b0;
 extern Unk_27fb998_Data Unk_27fb998;
 extern Unk_27fb9c8_Data Unk_27fb9c8;

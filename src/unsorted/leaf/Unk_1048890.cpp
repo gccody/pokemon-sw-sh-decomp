@@ -26,10 +26,10 @@ u8* Unk_10488a0_getField100Ptr(Unk_10488a0* self) {
 }
 
 // 0x71010488b0
-void Unk_10488b0() {}
+void Unk_10488b0(void*) {}
 
 // 0x71010489f0
-void Unk_10489f0() {}
+void Unk_10489f0(void*, void*) {}
 
 struct Unk_27e3734_Data {
     u32 field_0;

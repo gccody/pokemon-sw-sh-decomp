@@ -350,7 +350,7 @@ struct Unk_1506390_Arg1_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_1506390_Arg1_18, field_48, 0x48);
 Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
-void Unk_15012f0(void*, void*, u32);
+void Unk_15012f0(void*, void*, bool);
 u64 Unk_ea4750_getField90(const Unk_ea4750*);
 u64 Unk_ea4770_getField98(const Unk_ea4770*);
 u64 Unk_ea4790_getFielda0(const Unk_ea4790*);

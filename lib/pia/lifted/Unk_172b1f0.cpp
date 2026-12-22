@@ -211,7 +211,7 @@ struct nn::pia::common::Unk_1734ed0 {
     void Unk_1735990(const nn::pia::common::Unk_1735990_arg0*) const;
 };
 nn::pia::Unk_165e060 Unk_172b960(void*, u32, void*);
-Unk_172bc60_Return Unk_172b840(void*, u32, void*, void*, u32);
+Unk_172bc60_Return Unk_172b840(void*, u32, void*, void*, bool);
 u32 Unk_16a8010(Unk_16a8390*);
 extern void* Unk_27fb2d8;
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;

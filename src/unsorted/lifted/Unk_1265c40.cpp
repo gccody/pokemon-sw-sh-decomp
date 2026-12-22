@@ -80,7 +80,7 @@ Unk_2427f68* Unk_125a0f0_getField90(const Unk_125a0f0*);
 void Unk_12632e0_call(const Unk_12632e0*);
 Unk_125b830_Result* Unk_125b830(u64, u64);
 u32 Unk_12635f0_getField88(const Unk_12635f0*);
-void Unk_1265b20(void*, u64);
+void Unk_1265b20(void*, u32);
 
 // 0x7101265c40
 void Unk_1265c40(void* a0) {

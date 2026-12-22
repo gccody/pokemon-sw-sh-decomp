@@ -1844,7 +1844,7 @@ Unk_954870_Local5b0 Unk_954590(void*);
 void Unk_988230(void*);
 Unk_95a5a0_Local50 Unk_9596a0(void*, void*, void*);
 Unk_95a5a0_Local80 Unk_95afb0(void*);
-void Unk_95ae30(void*, const Unk_23f4660_Name*, u32);
+void Unk_95ae30(void*, const Unk_23f4660_Name*, bool);
 void Unk_9bbed0(void*, u32);
 u32 Unk_7cb540(const Unk_7c2d80_Main*, u8);
 bool Unk_7ef2b0_call(void*);

@@ -84,7 +84,7 @@ struct Unk_f5a5f0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_f5a5f0_Self, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_f5a5f0_Self, field_88, 0x88);
-void Unk_1367100(void*, u16, u16, u32);
+void Unk_1367100(void*, u16, u16, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 u32 Unk_137baa0_getField17c(const Unk_137baa0*);
 void Unk_137bab0_call(Unk_137bab0*, u32);

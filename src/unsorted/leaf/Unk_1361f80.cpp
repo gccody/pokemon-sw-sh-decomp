@@ -67,7 +67,7 @@ void Unk_1365920_clearField60(Unk_1365920* self) {
 }
 
 // 0x710136b4e0
-void Unk_136b4e0() {}
+void Unk_136b4e0(void*) {}
 
 struct Unk_136b550 {
     u8 _0[0x104];

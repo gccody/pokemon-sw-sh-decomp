@@ -157,7 +157,7 @@ namespace oe {
 u32 GetCurrentFocusState();
 }
 }  // namespace nn
-void Unk_eeb350(void*, u32);
+void Unk_eeb350(void*, bool);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x7100ea9cc0

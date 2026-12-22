@@ -417,7 +417,7 @@ u32 Unk_237ff98::vf11(Unk_NodeId id) {
     return vf10(child);
 }
 
-void Unk_3c5b10(u32 a1);
+void Unk_3c5b10(bool a1);
 
 // Slots 73 to 76, with their copies for the vtable at 0x18: the base's
 // function, and a notification when it changed whether the node mixes.

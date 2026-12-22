@@ -111,7 +111,7 @@ PKMN_OFFSET_ASSERT(Unk_12ad500_Self_0, field_1b4, 0x1b4);
 PKMN_OFFSET_ASSERT(Unk_12ad500_Self_0, field_1c4, 0x1c4);
 u32 Unk_12a47f0(void*);
 void Unk_12a48b0(void*, u32);
-void Unk_12aca80(void*, u32, u32, u32, u32);
+void Unk_12aca80(void*, bool, bool, bool, bool);
 Unk_12a4730_Result* Unk_12a4730(void*);
 Unk_12a4650_Result* Unk_12a4650(void*);
 

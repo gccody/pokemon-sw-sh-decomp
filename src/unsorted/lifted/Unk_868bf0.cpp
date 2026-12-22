@@ -475,7 +475,7 @@ void Unk_819b00(const Unk_819600_Self*, const Unk_82ec20_Arg&);
 void Unk_81a590(const Unk_819600_Self*, const Unk_82c210_Arg&);
 u32 Unk_7f7690(u32);
 u64 Unk_7f87f0(u8, u8);
-bool Unk_871420(void*, u32, u32, u32);
+bool Unk_871420(void*, u32, bool, bool);
 u64 Unk_7f8870(u8, u8, u8);
 bool Unk_81aed0(const Unk_819600_Self*, u8);
 bool Unk_81ae20(const Unk_819600_Self*, u8);

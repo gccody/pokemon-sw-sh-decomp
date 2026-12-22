@@ -12,7 +12,7 @@ void Unk_178d530(int major, int minor);
 u32 Unk_178d780(void* device);
 
 // 0x7101791080
-void Unk_1791080(Unk_1791080_Device* self) {
+void Unk_1791080(Unk_1791080_Device* self, void*) {
     Unk_1787740();
     Unk_1789d10_GetProc getProc =
         reinterpret_cast<Unk_1789d10_GetProc>(nvnBootstrapLoader("nvnDeviceGetProcAddress"));

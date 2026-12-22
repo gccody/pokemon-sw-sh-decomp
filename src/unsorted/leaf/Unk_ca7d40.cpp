@@ -45,42 +45,42 @@ void Unk_caa7a0_call(const Unk_caa7a0* self) {
     Unk_cae8c0(self->field_a0);
 }
 
-void Unk_cacf60(void*, void*, u64, u64, u32);
+void Unk_cacf60(void*, void*, u64, u64, bool);
 
 // 0x7100cacf50
 void Unk_cacf50_call(void* self, void* value, u64 arg2, u64 arg3) {
     Unk_cacf60(self, value, arg2, arg3, 0);
 }
 
-void Unk_cacf60(void*, void*, u64, u64, u32);
+void Unk_cacf60(void*, void*, u64, u64, bool);
 
 // 0x7100cad140
 void Unk_cad140_call(void* self, void* value, u64 arg2, u64 arg3) {
     Unk_cacf60(self, value, arg2, arg3, 1);
 }
 
-void Unk_caeb90(void*, void*, u64, u64, u32);
+void Unk_caeb90(void*, void*, u64, u64, bool);
 
 // 0x7100caeb80
 void Unk_caeb80_call(void* self, void* value, u64 arg2, u64 arg3) {
     Unk_caeb90(self, value, arg2, arg3, 0);
 }
 
-void Unk_caeb90(void*, void*, u64, u64, u32);
+void Unk_caeb90(void*, void*, u64, u64, bool);
 
 // 0x7100caed70
 void Unk_caed70_call(void* self, void* value, u64 arg2, u64 arg3) {
     Unk_caeb90(self, value, arg2, arg3, 1);
 }
 
-void Unk_caf7d0(void*, void*, u64, u64, u32);
+void Unk_caf7d0(void*, void*, u64, u64, bool);
 
 // 0x7100caf7c0
 void Unk_caf7c0_call(void* self, void* value, u64 arg2, u64 arg3) {
     Unk_caf7d0(self, value, arg2, arg3, 0);
 }
 
-void Unk_caf7d0(void*, void*, u64, u64, u32);
+void Unk_caf7d0(void*, void*, u64, u64, bool);
 
 // 0x7100caf9b0
 void Unk_caf9b0_call(void* self, void* value, u64 arg2, u64 arg3) {

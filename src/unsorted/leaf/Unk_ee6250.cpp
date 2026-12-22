@@ -66,7 +66,7 @@ u8* Unk_ee79c0_get(const Unk_ee79c0* self) {
 }
 
 // 0x7100ee79d0
-void Unk_ee79d0() {}
+void Unk_ee79d0(void*, void*) {}
 
 // 0x7100ee9ba0
 void Unk_ee9ba0_update() {}

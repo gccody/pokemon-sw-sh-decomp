@@ -680,7 +680,7 @@ void Unk_ea5de0_call(const Unk_ea5de0*, u64);
 extern void* Unk_24ba608;
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
-void Unk_e82ef0(void*, u32);
+void Unk_e82ef0(void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_e80580(u64, u32, u32);

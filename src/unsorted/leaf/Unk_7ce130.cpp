@@ -222,14 +222,14 @@ void Unk_7d0c10_set(Unk_7d0c10* self) {
     self->field_2b5 = self->field_2b5 | 0x40;
 }
 
-void Unk_7d82c0(void*, void*, u32);
+void Unk_7d82c0(void*, void*, bool);
 
 // 0x71007d1c90
 void Unk_7d1c90_call(void* self, void* value) {
     Unk_7d82c0(self, value, 0);
 }
 
-void Unk_7d82c0(void*, void*, u32);
+void Unk_7d82c0(void*, void*, bool);
 
 // 0x71007d1ec0
 void Unk_7d1ec0_call(void* self, void* value) {
@@ -241,7 +241,7 @@ u32 Unk_7d23f0_get() {
     return 1;
 }
 
-void Unk_7d8d00(void*, void*, u32);
+void Unk_7d8d00(void*, void*, bool);
 
 // 0x71007d2990
 void Unk_7d2990_call(void* self, void* value) {
@@ -776,7 +776,7 @@ u32 Unk_7de170_call(const Unk_7de170* self) {
 }
 
 // 0x71007dfda0
-u32 Unk_7dfda0_get() {
+u32 Unk_7dfda0_get(void*, u32) {
     return 1;
 }
 
@@ -802,7 +802,7 @@ u64 Unk_7dfdc0_getField230(const Unk_7dfdc0* self) {
     return self->field_230;
 }
 
-void Unk_7d64a0(void*, u64, u64, u64);
+void Unk_7d64a0(void*, u64, u32, u64);
 
 // 0x71007dfdd0
 void Unk_7dfdd0_call(void* self, u64 value, u64 arg2) {

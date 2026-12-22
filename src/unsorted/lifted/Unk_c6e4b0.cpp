@@ -145,10 +145,10 @@ struct Unk_2418ad0 : Unk_2418ad0_0, Unk_2418ad0_48, Unk_2418ad0_50 {
     void vf0();
     Unk_2418ad0() {}
 };
-void Unk_c64ad0(u64, u32, u32);
+void Unk_c64ad0(u64, u32, bool);
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
-void Unk_c52c40(u64, u64);
+void Unk_c52c40(u64, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

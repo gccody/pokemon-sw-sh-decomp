@@ -4,7 +4,7 @@
 #include <types.h>
 
 // 0x7100d98950
-void Unk_d98950() {}
+void Unk_d98950(void*) {}
 
 struct Unk_27de2b4_Data {
     u32 field_0;

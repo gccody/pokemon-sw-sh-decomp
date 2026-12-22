@@ -330,7 +330,7 @@ bool Unk_1514fe0_call(void*);
 bool Unk_eb7790(void*);
 void Unk_15106e0_setField6c(Unk_15106e0*, u32);
 bool Unk_e807d0(Unk_23f4660*);
-void Unk_1516330(void*, void*, u32);
+void Unk_1516330(void*, void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2447598 __attribute__((visibility("hidden")));

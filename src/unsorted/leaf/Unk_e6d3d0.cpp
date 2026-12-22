@@ -4,7 +4,7 @@
 #include <types.h>
 
 // 0x7100e6d3d0
-void Unk_e6d3d0() {}
+void Unk_e6d3d0(void*, void*) {}
 
 struct Unk_e6d3e0 {
     u8 _0[0x23];
@@ -116,7 +116,7 @@ void Unk_e6e680_set(const Unk_e6e680* self, Unk_e6e680_arg1* value) {
 }
 
 // 0x7100e6e820
-void Unk_e6e820() {}
+void Unk_e6e820(void*, void*) {}
 
 struct Unk_e6e8b0 {
     u8 _0[0x10];

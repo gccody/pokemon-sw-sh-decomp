@@ -248,7 +248,7 @@ struct Unk_32a630_Arg2 {
     u8 field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_32a630_Arg2, field_0, 0x0);
-void Unk_322b30(void*, u64, f32, f32, f32, f32);
+void Unk_322b30(void*, u32, f32, f32, f32, f32);
 extern "C" float powf(float, float);
 
 // 0x7100322a50

@@ -422,7 +422,7 @@ struct Unk_b87be0_Self_e8 {
 PKMN_OFFSET_ASSERT(Unk_b87be0_Self_e8, field_48, 0x48);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_b60780(void*, u32, void*, u32);
+void Unk_b60780(void*, bool, void*, u32);
 inline Unk_239a418::~Unk_239a418() {
     Unk_b86f10_Self_58* p0 = static_cast<Unk_23d1de8*>(this)->field_58;
     if (p0 == nullptr) {

@@ -52,7 +52,7 @@ struct Unk_ec6930_Self_5d0 {
 };
 PKMN_OFFSET_ASSERT(Unk_ec6930_Self_5d0, field_58, 0x58);
 u64 Unk_14a91c0(void*, u32);
-void Unk_e82ef0(void*, u32);
+void Unk_e82ef0(void*, bool);
 void* Unk_eb7070_call(const Unk_eb7070*);
 bool Unk_eb9750(void*);
 void Unk_ebadd0(void*);

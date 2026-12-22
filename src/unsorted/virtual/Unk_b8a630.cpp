@@ -5,7 +5,7 @@
 #include <types.h>
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_b87470(void*, u32, u64);
+void Unk_b87470(void*, bool, u64);
 void Unk_b93690(void*, u32);
 void Unk_b9ac60(void*, u32, u64);
 void Unk_b9e7a0(void*, u32);

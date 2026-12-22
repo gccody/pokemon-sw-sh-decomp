@@ -567,7 +567,7 @@ bool Unk_793a60(void*, u32);
 void Unk_793a10(Unk_793990_Manager*, u32);
 void Unk_793de0(Unk_23a8158*);
 extern void* Unk_27ce848;
-void Unk_974630(void*, u32);
+void Unk_974630(void*, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -586,9 +586,9 @@ extern Unk_27d6150_Data_0* Unk_27d6150;
 void Unk_9411c0(void*);
 bool Unk_97ef10(void*);
 u8 Unk_981b70(Unk_23c4ef0_Poke*);
-u16 Unk_95c030(u64, u64);
+u16 Unk_95c030(u64, u32);
 void Unk_946a70(void*);
-void Unk_95a2a0(void*, u32, u32);
+void Unk_95a2a0(void*, u32, bool);
 
 // 0x71009b04d0
 void Unk_9b04d0(void* a0) {

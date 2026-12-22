@@ -12,7 +12,7 @@
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
 
-u32 Unk_65c7c0(void*, u32);
+u32 Unk_65c7c0(void*, u64);
 
 struct Unk_23bc600_Data {
     u8 field_0[0x2300];

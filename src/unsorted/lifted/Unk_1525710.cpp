@@ -309,7 +309,7 @@ void Unk_1528a00(void*);
 void Unk_1529370(void*);
 void Unk_1529420(void*);
 void* Unk_151d560_call(const Unk_151d560*);
-void Unk_1528ea0(void*, void*, u64);
+void Unk_1528ea0(void*, void*, u32);
 u32 Unk_151d570(void*);
 void Unk_1528830_call(void*);
 void Unk_eb7730(u64);

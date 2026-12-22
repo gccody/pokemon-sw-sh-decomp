@@ -82,7 +82,7 @@ inline Unk_164aef0_Object* Unk_GetObject() {
 }
 
 // 0x710164aef0
-void* Unk_164aef0() {
+void* Unk_164aef0(void*) {
     return Unk_GetObject()->field_10->field_10;
 }
 

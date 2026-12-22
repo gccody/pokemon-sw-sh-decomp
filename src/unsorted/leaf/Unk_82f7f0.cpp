@@ -23,7 +23,7 @@ void Unk_82f7f0_set(Unk_82f7f0* self) {
 }
 
 // 0x710082f800
-void Unk_82f800() {}
+void Unk_82f800(void*) {}
 
 struct Unk_82f810 {
     u64 field_0;

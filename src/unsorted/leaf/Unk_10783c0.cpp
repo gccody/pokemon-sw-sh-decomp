@@ -226,7 +226,7 @@ u32 Unk_1078600_get(Unk_1078600* self) {
 }
 
 // 0x7101078630
-void Unk_1078630() {}
+void Unk_1078630(void*, void*) {}
 
 struct Unk_27e3d54_Data {
     u32 field_0;

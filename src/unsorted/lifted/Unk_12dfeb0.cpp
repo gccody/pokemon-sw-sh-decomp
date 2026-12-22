@@ -52,7 +52,7 @@ struct Unk_242ea28 {
 void Unk_12ef560(void*);
 bool Unk_12ef540(void*);
 void Unk_12d2030(void*, u32);
-void Unk_12d1f00(void*, u32, u32);
+void Unk_12d1f00(void*, u32, bool);
 void Unk_12d6a80(void*);
 void Unk_12ef650(void*);
 void Unk_12d7ac0(void*);

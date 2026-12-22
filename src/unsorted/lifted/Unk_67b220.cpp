@@ -9,7 +9,7 @@ struct Unk_67b220_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_67b220_Self, field_324, 0x324);
 Unk_67b220_Self* Unk_3f7fb0_get();
-void Unk_3f8200(u64);
+void Unk_3f8200(u32);
 void Unk_3f7fc0(u64);
 
 // 0x710067b220

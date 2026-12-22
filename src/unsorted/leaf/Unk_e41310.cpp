@@ -15,7 +15,7 @@ void Unk_e41310_setField60(Unk_e41310* self, u64 value) {
 }
 
 // 0x7100e420a0
-void Unk_e420a0() {}
+void Unk_e420a0(void*, void*, u32) {}
 
 struct Unk_e420b0 {
     u8 _0[0x78];
@@ -29,7 +29,7 @@ void Unk_e420b0_set(Unk_e420b0* self) {
 }
 
 // 0x7100e420c0
-void Unk_e420c0() {}
+void Unk_e420c0(void*, void*, void*, u32, u32) {}
 
 struct Unk_e42280 {
     u8 _0[0x80];

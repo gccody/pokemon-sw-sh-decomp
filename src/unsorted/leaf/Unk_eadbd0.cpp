@@ -64,7 +64,7 @@ u64 Unk_eadcf0_getField50(const Unk_eadcf0* self) {
 void Unk_eae960();
 
 // 0x7100eae950
-void Unk_eae950_call() {
+void Unk_eae950_call(void*, void*) {
     Unk_eae960();
 }
 

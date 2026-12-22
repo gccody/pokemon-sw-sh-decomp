@@ -232,7 +232,7 @@ struct Unk_27771c8 {
 };
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
-u64 Unk_11d5a50(void*, u32);
+u64 Unk_11d5a50(void*, bool);
 void Unk_11cdcf0(void*);
 void Unk_112e3e0(void*, bool);
 f32 Unk_ead150(Unk_ead0f0_Random*, f32);

@@ -39,7 +39,7 @@ void Unk_cc6360(void*, void*);
 void Unk_c739f0_call(const Unk_c739f0*);
 
 // 0x7100cc9160
-bool Unk_cc9160() {
+bool Unk_cc9160(void*) {
     Unk_27e0698_Data_0_c8* p0 = Unk_27e0698->field_c8;
     if (p0 == nullptr) {
         return true;

@@ -449,7 +449,7 @@ void Unk_cc7980(void* a0) {
 }
 
 // 0x7100cc7a00
-bool Unk_cc7a00() {
+bool Unk_cc7a00(void*) {
     Unk_cc7a00_S0 l0;
     void* r0 = Unk_969be0(Unk_27d6158, &l0);
     if (r0 != nullptr) {

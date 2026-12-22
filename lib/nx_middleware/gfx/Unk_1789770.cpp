@@ -91,7 +91,7 @@ PKMN_OFFSET_ASSERT(Unk_1789940_Pool, field_18, 0x18);
 // 0x7101789940
 void Unk_1789940(Unk_1789940_Pool* self, const Unk_1791080_Device* device,
                  const Unk_1789770_Info* info, const Unk_1789c10_MemoryPool* memoryPool,
-                 s64 offset) {
+                 s64 offset, void*) {
     self->field_1 = info->field_0;
     self->field_4 = info->field_4;
     if (self->field_1 == 0) {

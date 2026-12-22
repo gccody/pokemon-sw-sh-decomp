@@ -442,7 +442,7 @@ namespace nn { namespace os { void BroadcastConditionVariable(nn::os::ConditionV
 void Unk_3fbc10(void*, u32);
 void Unk_3ff910_call(Unk_3ff910*);
 void Unk_3ffe40(void*, void*);
-void Unk_3fbd50(void*, void*, u32);
+void Unk_3fbd50(void*, void*, bool);
 void Unk_3fbe70(void*, u32);
 void Unk_3fa180(void*);
 void Unk_4020c0(void*, void*, u32);

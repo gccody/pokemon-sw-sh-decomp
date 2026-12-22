@@ -55,7 +55,7 @@ PKMN_OFFSET_ASSERT(Unk_92a930_Self_70, field_48, 0x48);
 struct Unk_23bdd98 {
     static void* Unk_GetType();
 };
-void Unk_908350(void*, u32);
+void Unk_908350(void*, bool);
 
 // 0x710092a930
 void Unk_92a930(void* a0) {

@@ -184,7 +184,7 @@ void Unk_8aac00_setField2(Unk_8aac00*, u8);
 void Unk_7d4640(void*, void*);
 bool Unk_8ac590(u64, u32);
 void Unk_7d4810(void*, void*);
-void Unk_850520(void*, u64);
+void Unk_850520(void*, u8);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_7d5420(void*, void*);
 

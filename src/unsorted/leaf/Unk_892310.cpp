@@ -189,7 +189,7 @@ void Unk_892b10_clearField0(Unk_892b10* self) {
 }
 
 // 0x7100892b20
-void Unk_892b20() {}
+void Unk_892b20(void*) {}
 
 struct Unk_892bb0_arg1 {
     u8 field_0;
@@ -212,7 +212,7 @@ void Unk_892bd0_clearField0(Unk_892bd0* self) {
 }
 
 // 0x7100892be0
-void Unk_892be0() {}
+void Unk_892be0(void*) {}
 
 struct Unk_8944f0 {
     u8 _0[0x358];

@@ -61,7 +61,7 @@ void Unk_140b690(u64, void*, u32);
 void Unk_140bd40(void*, void*, u32);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_c18450(void*, u64);
+void Unk_c18450(void*, u32);
 
 // 0x7100be8ee0
 Unk_be8ee0_Local30_0* Unk_be8ee0(void* a0, void* a1) {

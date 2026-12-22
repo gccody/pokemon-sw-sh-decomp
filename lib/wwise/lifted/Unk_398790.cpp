@@ -346,10 +346,10 @@ struct Unk_2382e80 {
 };
 PKMN_OFFSET_ASSERT(Unk_2382e80, field_8, 0x8);
 void Unk_35aec0(void*);
-void Unk_3c5b10(u32);
+void Unk_3c5b10(bool);
 Unk_3e9e60_Result* Unk_3e9e60(void*);
 void Unk_3983c0(void*, void*);
-void Unk_398880(void*, void*, void*, u64);
+void Unk_398880(void*, void*, void*, u32);
 void Unk_32c220(void*, f32);
 void Unk_39a100(Unk_2382c60*, const Unk_3babc0_Key&);
 void Unk_3be1a0(u64, void*, void*);

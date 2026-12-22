@@ -383,7 +383,7 @@ void Unk_949dd0(void*);
 void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_963ad0(void*);
 void Unk_965150(void*);
-void Unk_95b4b0(void*, u32);
+void Unk_95b4b0(void*, bool);
 bool Unk_95abd0_check(const Unk_95abd0*);
 bool Unk_94a940(void*);
 bool Unk_94ba30(void*);

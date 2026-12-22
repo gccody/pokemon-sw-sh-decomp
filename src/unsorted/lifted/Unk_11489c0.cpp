@@ -54,7 +54,7 @@ PKMN_OFFSET_ASSERT(Unk_11489c0_Locala0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_11489c0_Locala0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_11489c0_Locala0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_11489c0_Locala0, field_20, 0x20);
-u32 Unk_eaf6b0(u32);
+u32 Unk_eaf6b0(bool);
 void Unk_1148ec0(void*) __attribute__((visibility("hidden")));
 void Unk_1148fe0_update() __attribute__((visibility("hidden")));
 void Unk_1148ff0_set(const Unk_1148ff0*, Unk_1148ff0_arg1*) __attribute__((visibility("hidden")));

@@ -184,7 +184,7 @@ extern u64 Unk_23dbd78[] __attribute__((visibility("hidden")));
 extern u8 Unk_1f2466c __attribute__((visibility("hidden")));
 extern u8 Unk_1f081b0;
 bool Unk_685a50(void*, u32);
-void Unk_6859b0(void*, u64);
+void Unk_6859b0(void*, u32);
 namespace nn {
 namespace diag {
 namespace detail {

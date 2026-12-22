@@ -71,7 +71,7 @@ struct Unk_be97c0_Local28_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_be97c0_Local28_0, field_48, 0x48);
-u64 Unk_14a92d0(void*, u32, u32);
+u64 Unk_14a92d0(void*, bool, bool);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_c18130(void*, void*);

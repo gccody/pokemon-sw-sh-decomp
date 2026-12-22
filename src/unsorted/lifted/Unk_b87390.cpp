@@ -415,7 +415,7 @@ void Unk_b40070(void*, u32);
 void Unk_b90450(void*);
 void Unk_b406e0(void*, u32);
 void Unk_b917a0(void*, void*);
-void Unk_b92ec0(void*, u32);
+void Unk_b92ec0(void*, bool);
 void Unk_59b280(u64);
 void Unk_59a7b0_call(const Unk_59a7b0*);
 void Unk_b9d7a0(void*);

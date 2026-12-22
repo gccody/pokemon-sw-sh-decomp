@@ -84,7 +84,7 @@ void Unk_138cb20(u64);
 Unk_f46050_Local2988 Unk_f46850(void*);
 u32 Unk_8dfba0(u64, u32);
 Unk_f46050_Local2988 Unk_8e0960(Unk_8e0670_Owner*, u8, u8);
-void Unk_f44900(void*, u32, u32);
+void Unk_f44900(void*, u32, bool);
 void Unk_f3d800_setField6c(Unk_f3d800*, u32);
 
 // 0x7100f46050

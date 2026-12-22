@@ -40,7 +40,7 @@ struct Unk_91ca90_Self {
 PKMN_OFFSET_ASSERT(Unk_91ca90_Self, field_630, 0x630);
 void Unk_91b3e0(void*, u32);
 void Unk_17919c0_set(Unk_17919c0*);
-void Unk_901450(u64);
+void Unk_901450(u32);
 void Unk_91b4b0(void*, u32);
 void Unk_14e1b40(void*);
 void Unk_91b530(void*);

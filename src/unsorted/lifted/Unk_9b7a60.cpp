@@ -683,7 +683,7 @@ PKMN_OFFSET_ASSERT(Unk_9b8b20_Local60_20, field_48, 0x48);
 void Unk_9411c0(void*);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 Unk_9b7a60_Local180 Unk_76d0d0(const char*);
-void Unk_95ae30(void*, const Unk_23f4660_Name*, u32);
+void Unk_95ae30(void*, const Unk_23f4660_Name*, bool);
 void Unk_8ea710(void*, u32, void*);
 Unk_98ab90_Result* Unk_98ab90(u64);
 extern Unk_27d6000_Data Unk_27d6000 __attribute__((visibility("hidden")));

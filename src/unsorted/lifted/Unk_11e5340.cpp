@@ -84,7 +84,7 @@ struct Unk_11f4550_S1 {
 struct Unk_11f4550_S2 {
     u8 _0[0x8];
 };
-u64 Unk_11d26c0(void*, u32);
+u64 Unk_11d26c0(void*, bool);
 void* Unk_11c9150(void*, void*);
 void* Unk_11c9430(void*, void*);
 void* Unk_11c9710(void*, void*);

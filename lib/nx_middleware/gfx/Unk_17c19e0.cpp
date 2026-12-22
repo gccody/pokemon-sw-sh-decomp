@@ -436,7 +436,7 @@ void Unk_17c1f70(Unk_17c1f70_T* self, void* arg) {
 }
 
 // 0x71017c1f90
-void Unk_17c1f90(Unk_17c1f70_T* self) {
+void Unk_17c1f90(Unk_17c1f70_T* self, void*) {
     Unk_17d2b10(self->field_118);
 }
 

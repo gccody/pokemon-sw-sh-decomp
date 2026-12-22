@@ -105,7 +105,7 @@ struct Unk_1479960_Self_68_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_1479960_Self_68_60, field_38, 0x38);
 struct Unk_243d5a8_88 {
-    void* Unk_1341270(u32);
+    void* Unk_1341270(bool);
 };
 struct Unk_1479960_Self_68;
 struct Unk_1479960_Self {

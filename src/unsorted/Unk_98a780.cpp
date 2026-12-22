@@ -7,8 +7,8 @@
 
 #include "unsorted/Unk_98a420.h"
 
-void Unk_8ea5d0(u64 self, u64 arg1);
-void Unk_8ea650(u64 self, u64 arg1);
+void Unk_8ea5d0(u64 self, u32 arg1);
+void Unk_8ea650(u64 self, u32 arg1);
 
 // 0x710098a820
 void Unk_23c4ef0_Scene::Unk_98a820(u32 arg1) {

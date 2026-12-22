@@ -51,7 +51,7 @@ u64 Unk_106deb0_getField20(const Unk_106deb0* self) {
 }
 
 // 0x710106dfd0
-void Unk_106dfd0() {}
+void Unk_106dfd0(void*, void*, u32) {}
 
 struct Unk_27e3c34_Data {
     u32 field_0;

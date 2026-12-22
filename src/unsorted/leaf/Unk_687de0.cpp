@@ -379,7 +379,7 @@ PKMN_OFFSET_ASSERT(Unk_691d00, field_238, 0x238);
 void Unk_695ad0(u64, u64, u64);
 
 // 0x7100691d00
-void Unk_691d00_call(const Unk_691d00* self, u64 value, const Unk_691d00_arg2* arg2) {
+void Unk_691d00_call(const Unk_691d00* self, u64 value, const Unk_691d00_arg2* arg2, u32) {
     Unk_695ad0(self->field_238, value, arg2->field_8);
 }
 
@@ -441,10 +441,10 @@ u32 Unk_692920_get(const Unk_692920* self) {
 }
 
 // 0x7100694510
-void Unk_694510() {}
+void Unk_694510(void*) {}
 
 // 0x71006955b0
-void Unk_6955b0() {}
+void Unk_6955b0(void*) {}
 
 // 0x7100696bf0
 void Unk_696bf0_update() {}

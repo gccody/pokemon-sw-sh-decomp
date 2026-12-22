@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-void* Unk_cabb80(void*, u32, u64, f32);
+void* Unk_cabb80(void*, u32, u32, f32);
 extern void* Unk_27d6178;
 
 // 0x71013bcfa0

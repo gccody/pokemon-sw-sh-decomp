@@ -12,7 +12,7 @@ struct Unk_c79ea0_S0 {
 };
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
-void Unk_c52c40(u64, u64);
+void Unk_c52c40(u64, u32);
 
 // 0x7100c79ea0
 void Unk_c79ea0(void* a0, u32 a1) {

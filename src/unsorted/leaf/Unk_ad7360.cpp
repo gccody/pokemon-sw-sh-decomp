@@ -136,7 +136,7 @@ struct Unk_ada4d0 {
 };
 PKMN_OFFSET_ASSERT(Unk_ada4d0, field_848, 0x848);
 
-void Unk_14d9790(u64, u32, u32, u32, u32);
+void Unk_14d9790(u64, u32, u32, u32, bool);
 
 // 0x7100ada4d0
 void Unk_ada4d0_call(const Unk_ada4d0* self, const Unk_ada4d0_arg1* value) {
@@ -186,7 +186,7 @@ struct Unk_adb110 {
 };
 PKMN_OFFSET_ASSERT(Unk_adb110, field_848, 0x848);
 
-void Unk_14d9790(u64, u32, u32, u32, u32);
+void Unk_14d9790(u64, u32, u32, u32, bool);
 
 // 0x7100adb110
 void Unk_adb110_call(const Unk_adb110* self, const Unk_adb110_arg1* value) {

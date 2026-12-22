@@ -221,7 +221,7 @@ PKMN_SIZE_ASSERT(Unk_2383d28_T, 0x168);
 extern void* Unk_2383d28[];
 extern Unk_ListPolicy<Unk_2383d28_T, Unk_ListNoCount, Unk_ListNoLast> Unk_24df180;
 
-void Unk_34e5d0(Unk_2383d28_T* self, void* arg1, void* arg2, u32 arg3);  // the base class's
+void Unk_34e5d0(Unk_2383d28_T* self, void* arg1, void* arg2, bool arg3);  // the base class's
 void Unk_3a4560(Unk_2383d28_T* self, Unk_2383d28_Owner* owner, u64* arg2, bool arg3);
 bool Unk_3d0460(void* arg0);
 

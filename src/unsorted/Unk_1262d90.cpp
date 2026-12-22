@@ -188,7 +188,7 @@ PKMN_OFFSET_ASSERT(Unk_eb8990_Params, field_50, 0x50);
 // Placeholders: the signatures are what the calls pass (and, where they're
 // tools/leafgen.py's, their own structs).
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
-void Unk_93c570(Unk_239a418* pane, Unk_93c570_Find* find, u32 arg);
+void Unk_93c570(Unk_239a418* pane, Unk_93c570_Find* find, bool arg);
 void Unk_e80810(u64 view);
 void Unk_eb8a30(void* self, u32 value);
 void Unk_eb8990(Unk_23f6328* self, const Unk_eb8930_Params& params, const Unk_eb8990_Params& style);

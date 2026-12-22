@@ -623,7 +623,7 @@ void Unk_38b7f0(void*, u32);
 void Unk_309730(void*);
 void Unk_38b400(void*);
 bool Unk_3147a0(void*, u32, void*);
-bool Unk_387210(void*, u32, void*, u32);
+bool Unk_387210(void*, u32, void*, bool);
 void Unk_3b78c0_call(void*);
 void Unk_309110(Unk_310160_T*, Unk_309110_Arg*);
 void* Unk_3b3a10(Unk_NodeB*, bool);

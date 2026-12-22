@@ -19,7 +19,7 @@ bool Unk_106db10_check(const Unk_106db10* self, const Unk_106db10_arg1* value) {
 }
 
 // 0x710106db80
-void Unk_106db80() {}
+void Unk_106db80(void*, void*) {}
 
 // 0x710106db90
 u32 Unk_106db90_get(u64 /*unused*/, u64 /*unused*/) {
@@ -27,7 +27,7 @@ u32 Unk_106db90_get(u64 /*unused*/, u64 /*unused*/) {
 }
 
 // 0x710106dba0
-void Unk_106dba0() {}
+void Unk_106dba0(void*, void*) {}
 
 struct Unk_27e3c14_Data {
     u32 field_0;

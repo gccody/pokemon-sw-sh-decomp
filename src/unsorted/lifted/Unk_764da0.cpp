@@ -84,10 +84,10 @@ struct Unk_7683f0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_7683f0_Self, field_98, 0x98);
 u32 Unk_764c30();
-void Unk_764df0(void*, u64, u32);
+void Unk_764df0(void*, u32, u32);
 void Unk_774050(void*);
 bool Unk_771270_get(const Unk_771270*);
-void Unk_77ac60(void*, u32);
+void Unk_77ac60(void*, u8);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -97,14 +97,14 @@ u32 Unk_772950(void*);
 void Unk_76bb10(void*, u64, u32);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_77bec0(void*, u64);
-void Unk_77adb0(void*, u32);
+void Unk_77adb0(void*, u8);
 u32 Unk_771ff0(void*);
 u32 Unk_774690(void*);
 void Unk_76bc60(u16, u8);
 u32 Unk_76bc80(u32);
 void Unk_77d3c0(u64, u32);
 extern u32 Unk_2771620;
-void Unk_76bf30(u64, u32);
+void Unk_76bf30(u32, u32);
 u32 Unk_76bfb0_call(u8);
 u32 Unk_76bfd0_call(u32);
 namespace nn {

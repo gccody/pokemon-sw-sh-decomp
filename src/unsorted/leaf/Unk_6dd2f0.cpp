@@ -4,7 +4,7 @@
 #include <types.h>
 
 // 0x71006dd2f0
-u64 Unk_6dd2f0() {
+u64 Unk_6dd2f0(void*) {
     return 0;
 }
 

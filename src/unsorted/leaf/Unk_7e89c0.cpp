@@ -114,14 +114,14 @@ void Unk_7e8c60_call(const Unk_7e8c60* self) {
     Unk_7fe240_getField88(self->field_8);
 }
 
-void Unk_7e8f70(void*, u64, u32, u32);
+void Unk_7e8f70(void*, u32, u32, bool);
 
 // 0x71007e8f60
 void Unk_7e8f60_call(void* self, u64 value) {
     Unk_7e8f70(self, value, 9, 1);
 }
 
-void Unk_7e8f70(void*, u64, u32, u32);
+void Unk_7e8f70(void*, u32, u32, bool);
 
 // 0x71007e9050
 void Unk_7e9050_call(void* self, u64 value) {

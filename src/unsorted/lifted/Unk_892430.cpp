@@ -371,7 +371,7 @@ void Unk_8a6ea0(void*);
 bool Unk_6d1070(void*);
 void Unk_894570(void*);
 bool Unk_8931a0(void*);
-void Unk_8a6be0(void*, u32);
+void Unk_8a6be0(void*, bool);
 void Unk_8a6f70(void*);
 extern u32 Unk_27d1040;
 extern "C" void* memset(void*, int, unsigned long);

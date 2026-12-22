@@ -294,7 +294,7 @@ struct Unk_90de10_Self_720 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_90de10_Self_720, field_48, 0x48);
-void Unk_901450(u64);
+void Unk_901450(u32);
 
 // 0x710090de10
 bool Unk_90de10(void* a0) {

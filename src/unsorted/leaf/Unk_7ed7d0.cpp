@@ -682,8 +682,8 @@ struct Unk_7f2960 {
 PKMN_OFFSET_ASSERT(Unk_7f2960, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_7f2960, field_87, 0x87);
 
-void Unk_7ee410(void*, void*, u32);
-void Unk_7ee310(void*, u32, u32, u32, u32);
+void Unk_7ee410(void*, void*, bool);
+void Unk_7ee310(void*, bool, bool, bool, bool);
 void Unk_7ee930(void*);
 
 // 0x71007f2960

@@ -20,7 +20,7 @@ static void Unk_1787e40(void* commandBuffer, int event, size_t minSize, void* da
 }
 
 // 0x7101787d90
-void Unk_1787d90(Unk_1787d90_CommandBuffer* self, Unk_1791080_Device* device) {
+void Unk_1787d90(Unk_1787d90_CommandBuffer* self, Unk_1791080_Device* device, void*) {
     self->field_8 = device;
     void* nvnDevice = device->field_0;
     self->field_b8 = self->field_18;
@@ -36,7 +36,7 @@ void Unk_1787d90(Unk_1787d90_CommandBuffer* self, Unk_1791080_Device* device) {
 }
 
 // 0x7101787ea0
-void Unk_1787ea0(Unk_1787d90_CommandBuffer* self) {
+void Unk_1787ea0(Unk_1787d90_CommandBuffer* self, void*) {
     if (self->field_c0 != 0) {
         nvnDeviceFinalizeCommandHandle(self->field_8->field_0, self->field_c0);
         self->field_c0 = 0;

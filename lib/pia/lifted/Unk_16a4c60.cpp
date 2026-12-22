@@ -150,7 +150,7 @@ void* Unk_16a8380_get(const Unk_16a8380*);
 void Unk_16c1160(void*, u32);
 void Unk_1655290(void*);
 bool Unk_16a5480(void*, u32);
-void Unk_16a54e0(void*, u64);
+void Unk_16a54e0(void*, u32);
 void Unk_1749400_set(Unk_1749400*, u64, u8);
 
 // 0x71016a4c60

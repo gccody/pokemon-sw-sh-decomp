@@ -66,7 +66,7 @@ PKMN_OFFSET_ASSERT(Unk_9355a0_Self_698, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_9355a0_Self_698, field_1e0, 0x1e0);
 void Unk_142aa00(void*);
 void Unk_91b3e0(void*, u32);
-void Unk_901450(u64);
+void Unk_901450(u32);
 void Unk_e83430_call(const Unk_e83430*, void*);
 extern u8 Unk_1f1b548 __attribute__((visibility("hidden")));
 void Unk_91b530(void*);

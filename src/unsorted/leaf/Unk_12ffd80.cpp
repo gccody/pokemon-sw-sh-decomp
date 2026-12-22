@@ -229,7 +229,7 @@ u8 Unk_130abb0_call(void* /*unused*/) {
 }
 
 // 0x710130abe0
-void Unk_130abe0() {}
+void Unk_130abe0(u32) {}
 
 u32 Unk_67c490();
 

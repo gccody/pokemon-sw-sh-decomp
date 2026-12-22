@@ -101,7 +101,7 @@ struct Unk_9364c0_Self {
 PKMN_OFFSET_ASSERT(Unk_9364c0_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_9364c0_Self, field_8, 0x8);
 bool Unk_934e90(void*, u32);
-void Unk_901450(u64);
+void Unk_901450(u32);
 extern const u64 Unk_1f1b5a0[] __attribute__((visibility("hidden")));
 extern const u32 Unk_1f1b458[] __attribute__((visibility("hidden")));
 

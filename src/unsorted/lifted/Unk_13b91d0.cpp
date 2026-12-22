@@ -23,7 +23,7 @@ struct Unk_13b9240_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_13b9240_Arg1, field_8, 0x8);
 void Unk_cab130(void*);
 extern void* Unk_27d6178;
-void Unk_cabb80(void*, u32, u64, f32);
+void Unk_cabb80(void*, u32, u32, f32);
 
 // 0x71013b91d0
 u64 Unk_13b91d0(u64, u64 a1) {

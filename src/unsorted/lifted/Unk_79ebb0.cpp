@@ -408,7 +408,7 @@ extern Unk_23a8408_Data Unk_23a8408;
 void Unk_14e1a00(void*, u32);
 void Unk_14e1b40(void*);
 void Unk_14e6550(u64, void*, u32, u32);
-void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, u32);
+void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 void Unk_14e38b0(void*);
 void Unk_14e3680(void*, u32, const Unk_14e3680_Value&, bool);
 extern u8 Unk_1f0d068 __attribute__((visibility("hidden")));

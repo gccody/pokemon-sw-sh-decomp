@@ -680,7 +680,7 @@ extern Unk_27fdb28_Data_0* Unk_27fdb28;
 void Unk_17d8e50(void*, void*, void*, void*, u32, u32, u64, u32);
 void Unk_17d9240(void*, void*, void*, u64, void*);
 u64 Unk_17ccbd0(u64, u64, u64);
-void Unk_17ccc40(u64, u32);
+void Unk_17ccc40(u64, bool);
 u32 Unk_17e13b0(void*, void*, void*, void*, u64);
 u32 Unk_17e3660(void*, void*, void*, void*, u64);
 void Unk_17e5360_get();

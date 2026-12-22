@@ -83,7 +83,7 @@ void Unk_1124940_set(const Unk_1124940*, Unk_1124940_arg1*);
 void Unk_1124950_set(const Unk_1124950*, Unk_1124950_arg1*);
 void Unk_1157ef0(void*, void*);
 bool Unk_1120bc0(void*);
-void Unk_1127b90(void*, u64, void*, u32);
+void Unk_1127b90(void*, u64, void*, bool);
 
 // 0x710111f650
 u64 Unk_111f650(void* a0) {

@@ -296,7 +296,7 @@ void Unk_65f1b0_setField10(Unk_65f1b0* self, u64 value) {
 }
 
 // 0x710065fb00
-void Unk_65fb00() {}
+void Unk_65fb00(void*, void*, void*, u32) {}
 
 struct Unk_6608d0 {
     u8 _0[0x60];
@@ -428,7 +428,7 @@ u32 Unk_666680_update(const Unk_666680* self, Unk_666680_arg1* value) {
 }
 
 // 0x7100666a30
-void Unk_666a30() {}
+void Unk_666a30(void*) {}
 
 struct Unk_666a40 {
     u32 field_0;
@@ -584,7 +584,7 @@ void Unk_667c80_call(Unk_667c80* self) {
 }
 
 // 0x7100667cc0
-void Unk_667cc0() {}
+void Unk_667cc0(void*) {}
 
 struct Unk_667e40_arg1 {
     u64 field_0;
@@ -683,7 +683,7 @@ void Unk_66abe0_set(const Unk_66abe0* self, Unk_66abe0_arg1* value) {
 }
 
 // 0x710066c130
-u32 Unk_66c130() {
+u32 Unk_66c130(void*) {
     return 0;
 }
 
@@ -889,7 +889,7 @@ struct Unk_675720 {
 };
 PKMN_OFFSET_ASSERT(Unk_675720, field_20, 0x20);
 
-u32 Unk_675600(void*, u64);
+u32 Unk_675600(void*, u32);
 
 // 0x7100675720
 bool Unk_675720_call(const Unk_675720* self, u64 value) {

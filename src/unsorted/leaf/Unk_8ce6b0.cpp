@@ -11,13 +11,13 @@ u64 Unk_8ce6b0_get() {
 }
 
 // 0x71008ce700
-void Unk_8ce700() {}
+void Unk_8ce700(void*) {}
 
 // 0x71008ce710
 void Unk_8ce710() {}
 
 // 0x71008ce740
-void Unk_8ce740() {}
+void Unk_8ce740(void*) {}
 
 struct Unk_27d1a0c_Data {
     u32 field_0;

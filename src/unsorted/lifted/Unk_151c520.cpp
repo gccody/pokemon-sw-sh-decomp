@@ -770,7 +770,7 @@ bool Unk_eb8c60(u64);
 bool Unk_1502160_call(u32);
 void Unk_eb8a30(void*, u32);
 bool Unk_eb8e80(u64);
-void Unk_1531a40(void*, void*, u32);
+void Unk_1531a40(void*, void*, bool);
 bool Unk_1449380(void*);
 void Unk_1531e80(u64, u32);
 u32 Unk_151d430(void*, u64);

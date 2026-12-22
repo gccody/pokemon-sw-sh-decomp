@@ -445,8 +445,8 @@ void Unk_17163e0(void*);
 void Unk_1716390(void*);
 void Unk_165c600_call(Unk_165c600*);
 s64* Unk_165c6b0();
-void* Unk_1746c70(void*, u64);
-Unk_1738d10_S0 Unk_1745350(void*, void*, u64);
+void* Unk_1746c70(void*, u32);
+Unk_1738d10_S0 Unk_1745350(void*, void*, u32);
 extern u64 Unk_27fc088;
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 extern void* Unk_27fc2d8;
@@ -799,7 +799,7 @@ void Unk_1739a00(Unk_17399e0* a0, u32 a1, Unk_16a9320_arg1* a2) {
 }
 
 // 0x710173a180
-s32 Unk_173a180(void* a0, u32 a1) {
+s32 Unk_173a180(void* a0, u64 a1) {
     Unk_173a180_Self* self = static_cast<Unk_173a180_Self*>(a0);
     s32 v0 = self->field_300;
     if (v0 <= 0x1f) {

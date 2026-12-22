@@ -1043,7 +1043,7 @@ nn::pia::Unk_1660390* Unk_173bb80(Unk_173bd40*);
 void Unk_173bb30_update(u64, void*);
 u8 Unk_174fd20(const Unk_174fd20_arg0*);
 bool Unk_1740fe0(void*, void*);
-void* Unk_1746c70(void*, u64);
+void* Unk_1746c70(void*, u32);
 void Unk_174e6b0(void*);
 
 // 0x71017220c0

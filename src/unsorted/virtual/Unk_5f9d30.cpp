@@ -173,14 +173,14 @@ public:
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual void vf16(void*);
     u8 _8[0x348];
     u64 field_350;
 };
 PKMN_OFFSET_ASSERT(Unk_239ca40, field_350, 0x350);
 
 // 0x7100618c60
-void Unk_239ca40::vf16() {
+void Unk_239ca40::vf16(void*) {
     Unk_612ef0(field_350);
 }
 

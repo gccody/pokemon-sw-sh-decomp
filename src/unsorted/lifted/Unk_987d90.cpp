@@ -334,7 +334,7 @@ struct Unk_9a5290_Self {
 };
 struct Unk_9a5290_Return_0_58;
 struct Unk_239d658 {
-    Unk_239d658(u32);
+    Unk_239d658(u64);
     u8 _0[0x8];
     Unk_9a5290_Self* field_8;
     Unk_239d658* field_10;
@@ -1125,7 +1125,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 void Unk_9a7300(void*, u32);
 void Unk_9a8200(void*);
-void Unk_9a7a90(void*, u32);
+void Unk_9a7a90(void*, bool);
 void Unk_682dd0(void*);
 void Unk_988230(void*);
 

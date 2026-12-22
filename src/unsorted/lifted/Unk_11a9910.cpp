@@ -116,7 +116,7 @@ void Unk_59a520_set(Unk_59a520*, bool);
 void* Unk_1197140(void*);
 void Unk_116d920(void*, u32);
 void* Unk_11971b0(Unk_241b640*);
-void Unk_11973d0(void*, u64, u64);
+void Unk_11973d0(void*, u64, u32);
 
 // 0x71011a9910
 Unk_241ee60::Unk_241ee60(u8 a0) : Unk_241b640(a0) {

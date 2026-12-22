@@ -118,7 +118,7 @@ u8* Unk_106e2d0_getField4Ptr(Unk_106e2d0* self) {
 }
 
 // 0x710106e2e0
-void Unk_106e2e0() {}
+void Unk_106e2e0(void*) {}
 
 struct Unk_106e2f0 {
     u8 _0[0x8];

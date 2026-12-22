@@ -123,7 +123,7 @@ void Unk_7fc1c0_set(Unk_7fc1c0* self) {
 }
 
 // 0x71007fc1e0
-void Unk_7fc1e0() {}
+void Unk_7fc1e0(void*) {}
 
 struct Unk_7fc1f0 {
     u64 field_0;

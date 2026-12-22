@@ -70,10 +70,10 @@ struct Unk_121e390_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_121e390_S0, field_48, 0x48);
 bool Unk_11b2a40_check(const Unk_11b2a40*);
-bool Unk_11284a0(u32);
+bool Unk_11284a0(u64);
 void Unk_11b2ba0(void*, u32, u32);
 void Unk_11b2ec0(void*);
-bool Unk_11285b0(u32);
+bool Unk_11285b0(u64);
 
 // 0x710121c960
 void Unk_121c960(void* a0, u32 a1) {

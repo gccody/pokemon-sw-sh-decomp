@@ -4,4 +4,4 @@
 #include <types.h>
 
 // 0x710092fb90
-void Unk_92fb90() {}
+void Unk_92fb90(void*) {}

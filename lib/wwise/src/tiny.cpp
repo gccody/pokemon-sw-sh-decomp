@@ -829,7 +829,7 @@ void Unk_3e2ca0() {
 }
 
 // 0x71003e2d10
-void Unk_3e2d10() {
+void Unk_3e2d10(void*) {
 }
 
 // 0x71003e2d20

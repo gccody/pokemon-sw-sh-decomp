@@ -2123,7 +2123,7 @@ void Unk_bcb960_set(const Unk_bcb960*, Unk_bcb960_arg1*);
 void Unk_140b690(u64, void*, u32);
 void Unk_140bcf0(void*, void*, s32, u32);
 void Unk_140bd40(void*, void*, u32);
-void Unk_140bca0(void*, void*, u32);
+void Unk_140bca0(void*, void*, bool);
 Unk_bcbda0_Local28 Unk_5cff50(Unk_236d838*, const char*);
 Unk_bcbda0_Self_370* Unk_5e6770();
 extern void* Unk_24ba100;

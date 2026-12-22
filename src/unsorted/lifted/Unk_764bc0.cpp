@@ -23,7 +23,7 @@ u32 Unk_774690(void*);
 void Unk_76bc60(u16, u8);
 bool Unk_76bc80(u32);
 extern const u32 Unk_1f0c0d0[] __attribute__((visibility("hidden")));
-void Unk_76be10(u64, u32);
+void Unk_76be10(u32, u32);
 u8 Unk_76beb0();
 u32 Unk_76bed0_call(u16);
 u32 Unk_76bee0_call(u16);

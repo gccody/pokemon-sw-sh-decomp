@@ -163,7 +163,7 @@ struct Unk_8e83d0_Args {
     u32 field_4;
 };
 
-void Unk_14d9790(u64 self, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
+void Unk_14d9790(u64 self, u32 arg1, u32 arg2, u32 arg3, bool arg4);
 
 // 0x71008e83d0
 // NON_MATCHING: the two comparisons' results are and-ed in the other order

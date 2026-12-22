@@ -27,7 +27,7 @@ void Unk_13a33c0(void*);
 void Unk_66b8c0(void*);
 
 // 0x71013ff280
-void Unk_13ff280_call(Unk_13ff280* self) {
+void Unk_13ff280_call(Unk_13ff280* self, u32) {
     if (self->field_280 != 0) {
         Unk_13a3250();
         Unk_66b8c0(self);

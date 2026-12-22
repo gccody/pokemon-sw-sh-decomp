@@ -7,7 +7,7 @@ void Unk_1298270(void*, u32);
 void Unk_12986e0();
 
 // 0x71012994f0
-void Unk_12994f0_call(void* self) {
+void Unk_12994f0_call(void* self, u32) {
     Unk_12986e0();
     Unk_1298270(self, 1);
 }

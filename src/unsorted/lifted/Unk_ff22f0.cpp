@@ -213,7 +213,7 @@ Unk_ff22f0_Self_58* Unk_ff22f0(void* a0, u32 a1) {
 }
 
 // 0x7100ff32c0
-bool Unk_ff32c0() {
+bool Unk_ff32c0(void*) {
     Unk_ff32c0_Local260 l0 = Unk_1064a20(Unk_24ba5b8);
     u32 v0 = *Unk_106e2d0_getField4Ptr(reinterpret_cast<Unk_106e2d0*>(
         Unk_1078440_getField4cPtr(reinterpret_cast<Unk_1078440*>(&l0))->field_4));

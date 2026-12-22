@@ -99,7 +99,7 @@ extern Unk_1f327f8_Data Unk_1f327f8 __attribute__((visibility("hidden")));
 void Unk_767950(void*, u32);
 void* Unk_12d2130(void*);
 void Unk_12f9ef0(Unk_12f9ef0_Info*, const Unk_762fd0*);
-void Unk_1503280(void*, void*, u32);
+void Unk_1503280(void*, void*, bool);
 void Unk_12feda0();
 void Unk_12fefd0(u32, u32, u32, u32);
 

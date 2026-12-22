@@ -32,7 +32,7 @@ PKMN_OFFSET_ASSERT(Unk_13a67a0_Result, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_13a67a0_Result, field_56c, 0x56c);
 Unk_13a67a0_Result* Unk_13a67a0(Unk_13f1360_Manager*, const Unk_13f1360_Find&);
 void* Unk_d25bd0();
-void Unk_d46d40(void*, u32);
+void Unk_d46d40(void*, bool);
 void Unk_f97380(void*, void*);
 void Unk_66efd0_update(Unk_66efd0*, u32);
 extern void* Unk_27d6158;

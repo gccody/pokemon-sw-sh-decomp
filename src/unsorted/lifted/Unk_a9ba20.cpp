@@ -16,8 +16,8 @@ struct Unk_a9ba20_Self {
 PKMN_OFFSET_ASSERT(Unk_a9ba20_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_a9ba20_Self, field_5cc, 0x5cc);
 PKMN_OFFSET_ASSERT(Unk_a9ba20_Self, field_68c, 0x68c);
-void Unk_a9def0(void*, u64);
-void Unk_a9e480(void*, u64);
+void Unk_a9def0(void*, u32);
+void Unk_a9e480(void*, u32);
 void Unk_a9e990(void*, u32);
 void Unk_a9ebc0(void*, u32);
 void* Unk_e840a0(Unk_23f4760*, const char*);

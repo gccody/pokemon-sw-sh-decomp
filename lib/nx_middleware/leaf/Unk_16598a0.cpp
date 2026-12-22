@@ -34,7 +34,7 @@ void Unk_165af60_set(Unk_165af60* self) {
 void Unk_165af80_update(u64 /*unused*/) {
 }
 
-void Unk_165b490(void*, u64, u64, void*, u64, void*, u32);
+void Unk_165b490(void*, u64, u32, void*, u64, void*, u32);
 
 // 0x710165b480
 void Unk_165b480_call(void* self, u64 value, u64 arg2, void* arg3, u64 arg4, void* arg5) {

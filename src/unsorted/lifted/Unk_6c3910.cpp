@@ -77,7 +77,7 @@ bool Unk_6c2350(const Unk_23a3d58_Base&, const Unk_23a3d58_Base&);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_6c3c20(void*);
 void Unk_6c3b70(void*);
-void Unk_6a0d50(u32);
+void Unk_6a0d50(bool);
 extern Unk_23a3db8* Unk_27790f0;
 
 // 0x71006c3910

@@ -425,7 +425,7 @@ void Unk_611220_call(Unk_611220* self) {
 }
 
 // 0x7100619490
-void Unk_619490() {}
+void Unk_619490(void*, u32) {}
 
 // 0x7100619980
 void Unk_619980_update() {}

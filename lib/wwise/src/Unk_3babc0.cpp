@@ -210,12 +210,12 @@ void Unk_3bc280(Unk_3babc0_Group* self, const Unk_3babc0_Key* key, u32 index, vo
 }
 
 // 0x71003bc350: locks the manager: what its subscribers ask for is queued
-void Unk_3bc350() {
+void Unk_3bc350(void*) {
     Unk_24bbbc8->field_40++;
 }
 
 // 0x71003bc370: unlocks the manager and does what was queued
-void Unk_3bc370() {
+void Unk_3bc370(void*) {
     Unk_3babc0* self = Unk_24bbbc8;
     if (--self->field_40 == 0) {
         for (auto it = self->field_30.Begin(); it != self->field_30.End(); ++it) {

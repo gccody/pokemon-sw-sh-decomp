@@ -1088,7 +1088,7 @@ void* Unk_1789ca0(Unk_1789c10_MemoryPool*, Unk_1791080_Device*);
 namespace nn { namespace util { void SNPrintf(char*, u64, const char*, ...); }}
 u32 Unk_1799aa0(void*, void*);
 u64 Unk_1799a20(void*, void*, u32);
-void Unk_179ab70(void*, void*, u64, u32);
+void Unk_179ab70(void*, void*, u64, bool);
 void Unk_17b8540(Unk_179cc10_List*, const char*, bool);
 u64* Unk_179cd10(u64);
 void Unk_179a350(void*, void*, void*, void*, u32, u64, f32, f32);

@@ -164,7 +164,7 @@ void Unk_e4c660_update(Unk_e4c660* self) {
 }
 
 // 0x7100e4cc50
-void Unk_e4cc50() {}
+void Unk_e4cc50(void*) {}
 
 struct Unk_e51bf0 {
     u8 _0[0x1c8];

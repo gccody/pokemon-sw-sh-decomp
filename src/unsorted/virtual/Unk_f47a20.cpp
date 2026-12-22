@@ -5,7 +5,7 @@
 #include <types.h>
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_6d7ac0(u64, u64, u32);
+void Unk_6d7ac0(u64, u64, bool);
 
 // Lifted through their own placeholder structs (cast_member).
 struct Unk_f479f0 {

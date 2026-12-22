@@ -8,7 +8,7 @@
 void Unk_14e1f30(void* self);
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_14e65e0(void*, u32, u32, u32);
+void Unk_14e65e0(void*, u32, u32, bool);
 
 class Unk_2444570 {
 public:

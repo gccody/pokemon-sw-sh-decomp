@@ -237,7 +237,7 @@ public:
     void vf3() override;  // destroys the instance
 
     const u16& Unk_6c2b60();
-    void Unk_6c2cf0();
+    void Unk_6c2cf0(void*);
     u32 Unk_6c3070();
     void Unk_6c30b0(const u32& state);
     void Unk_6c3180(const void* arg1, const void* arg2);

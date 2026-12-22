@@ -27,7 +27,7 @@ extern u64 Unk_24ba170;
 void Unk_6ae810(u64);
 
 // 0x71010617c0
-void Unk_10617c0_call() {
+void Unk_10617c0_call(void*) {
     if (Unk_24ba170 != 0) {
         Unk_6ae810(Unk_24ba170);
     }
@@ -44,7 +44,7 @@ extern u64 Unk_24ba170;
 void Unk_6ae840(u64);
 
 // 0x71010619d0
-void Unk_10619d0_call() {
+void Unk_10619d0_call(void*) {
     if (Unk_24ba170 != 0) {
         Unk_6ae840(Unk_24ba170);
     }

@@ -96,7 +96,7 @@ void Unk_11f7960(void*, void*);
 void Unk_11f7970_update();
 void Unk_11f7980_set(const Unk_11f7980*, Unk_11f7980_arg1*);
 void Unk_11f7990_set(const Unk_11f7990*, Unk_11f7990_arg1*);
-void Unk_11802c0(u64, u32, u32);
+void Unk_11802c0(u64, u32, bool);
 
 // 0x71011f7630
 bool Unk_11f7630(void* a0) {

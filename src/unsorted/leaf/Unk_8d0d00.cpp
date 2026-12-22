@@ -302,7 +302,7 @@ struct Unk_8e1430 {
 };
 PKMN_OFFSET_ASSERT(Unk_8e1430, field_180, 0x180);
 
-u32 Unk_65c7c0(void*, u32);
+u32 Unk_65c7c0(void*, u64);
 
 // 0x71008e1430
 u32 Unk_8e1430_call(const Unk_8e1430* self) {
@@ -325,7 +325,7 @@ struct Unk_8e1460 {
 };
 PKMN_OFFSET_ASSERT(Unk_8e1460, field_188, 0x188);
 
-u32 Unk_65c7c0(void*, u32);
+u32 Unk_65c7c0(void*, u64);
 
 // 0x71008e1460
 u32 Unk_8e1460_call(const Unk_8e1460* self) {

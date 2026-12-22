@@ -585,7 +585,7 @@ bool Unk_16a63d0_check(const Unk_16a63d0* self) {
     return self->field_e8 >= 2 && self->field_e8 <= 4;
 }
 
-void Unk_16a7d00(void*, u64, u32);
+void Unk_16a7d00(void*, u32, u32);
 
 // 0x71016a6900
 void Unk_16a6900_call(void* self, u64 value) {

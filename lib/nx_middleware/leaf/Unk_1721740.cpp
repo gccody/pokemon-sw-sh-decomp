@@ -964,7 +964,7 @@ struct Unk_173cfc0 {
 PKMN_OFFSET_ASSERT(Unk_173cfc0, field_28, 0x28);
 
 // 0x710173cfc0
-void Unk_173cfc0_set(Unk_173cfc0* self, u32 value) {
+void Unk_173cfc0_set(Unk_173cfc0* self, u64 value) {
     self->field_28 = value;
 }
 

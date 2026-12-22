@@ -45,7 +45,7 @@ bool Unk_685a50(void*, u32);
 void Unk_685850(void*, u32, bool);
 void Unk_685910(void*, u32, f32);
 void Unk_685ab0(void*, u32, bool);
-void Unk_6859b0(void*, u64);
+void Unk_6859b0(void*, u32);
 s32 Unk_1108740(void*);
 extern const u32 Unk_1b15fc0[] __attribute__((visibility("hidden")));
 

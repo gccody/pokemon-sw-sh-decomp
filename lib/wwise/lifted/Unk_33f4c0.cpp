@@ -370,7 +370,7 @@ struct Unk_349e30_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_349e30_Self, field_d8, 0xd8);
 void Unk_33d630(void*, void*, u64);
-void Unk_3b4c40(void*, u64, u64, u32, u32);
+void Unk_3b4c40(void*, u32, u32, bool, bool);
 extern void* Unk_24bbbd0;
 Unk_33e810_Result* Unk_33e810(Unk_35f4e0_Item*);
 void Unk_3b33b0_call(Unk_3b33b0*, bool);
@@ -399,7 +399,7 @@ u32 Unk_34e060(void*, u32, u32, u32, u64, u32);
 u32 Unk_34e350(Unk_34e250_Reader*, void*, u32, u32*);
 void Unk_34e210_update(Unk_34e210*);
 void Unk_348df0();
-void Unk_3b4040(void*, u32);
+void Unk_3b4040(void*, bool);
 extern u8 Unk_24bbc90;
 void Unk_34d0c0(void*, void*);
 void Unk_342ea0(Unk_2383b58*, Unk_2383b58_Item*);

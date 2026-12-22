@@ -15,7 +15,7 @@ void Unk_30c140(u64 a0);
 void Unk_308aa0(void* self);
 
 // 0x710030b010
-void Unk_30b010_call(Unk_30b010* self) {
+void Unk_30b010_call(Unk_30b010* self, void*, u32) {
     if (self->field_10 == nullptr)
         Unk_30c140(self->field_60);
     Unk_308aa0(self);

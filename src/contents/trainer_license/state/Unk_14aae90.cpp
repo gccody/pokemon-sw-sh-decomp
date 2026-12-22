@@ -30,7 +30,7 @@ Unk_14aae90_Vec2 Unk_14aae90(const Unk_14aae90_Node* node) {
 bool Unk_685820(void* layout, u32 index);
 void Unk_685850(void* layout, u32 index, bool arg);
 void Unk_685910(void* layout, u32 index, f32 frame);
-void Unk_6859b0(void* layout, u64 index);
+void Unk_6859b0(void* layout, u32 index);
 bool Unk_685a50(void* layout, u32 index);
 void Unk_685ab0(void* layout, u32 index, bool arg);
 f32 Unk_685b90(void* layout, u32 index);

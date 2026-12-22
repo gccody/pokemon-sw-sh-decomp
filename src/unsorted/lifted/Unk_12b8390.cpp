@@ -808,7 +808,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 bool Unk_1308340(void*);
 bool Unk_14d6820_check(const Unk_14d6820*);
-void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, u32);
+void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -831,7 +831,7 @@ u64 Unk_14e6d50_split(const Unk_14e6d50*);
 void Unk_12b8ac0(void*);
 void Unk_12bdd50(void*);
 void Unk_12f9ef0(Unk_12f9ef0_Info*, const Unk_762fd0*);
-void Unk_1503280(void*, void*, u32);
+void Unk_1503280(void*, void*, bool);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 void Unk_762d90_call(const Unk_762d90*, u32);
 u32 Unk_762d70_call(const Unk_762d70*);

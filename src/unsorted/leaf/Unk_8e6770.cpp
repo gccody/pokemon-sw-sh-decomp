@@ -546,7 +546,7 @@ u32 Unk_8ebc70();
 void Unk_900780(u64, u32);
 
 // 0x71008eae10
-void Unk_8eae10_call(const Unk_8eae10* self) {
+void Unk_8eae10_call(const Unk_8eae10* self, u32) {
     self->field_10->field_370->vf227();
     u32 r1 = Unk_8ebc70();
     Unk_900780(self->field_20, r1 & 1);
@@ -802,7 +802,7 @@ u32 Unk_8ebc70();
 void Unk_900640(u64, u32);
 
 // 0x71008eae50
-void Unk_8eae50_call(const Unk_8eae50* self) {
+void Unk_8eae50_call(const Unk_8eae50* self, u32) {
     self->field_10->field_370->vf227();
     u32 r1 = Unk_8ebc70();
     Unk_900640(self->field_20, r1 & 1);
@@ -1058,7 +1058,7 @@ u32 Unk_8ebc70();
 void Unk_900780(u64, u32);
 
 // 0x71008eae90
-void Unk_8eae90_call(const Unk_8eae90* self) {
+void Unk_8eae90_call(const Unk_8eae90* self, u32) {
     self->field_10->field_370->vf227();
     u32 r1 = Unk_8ebc70();
     Unk_900780(self->field_20, r1 & 1);
@@ -1314,7 +1314,7 @@ u32 Unk_8ebc70();
 void Unk_900780(u64, u32);
 
 // 0x71008eaf40
-void Unk_8eaf40_call(const Unk_8eaf40* self) {
+void Unk_8eaf40_call(const Unk_8eaf40* self, u32) {
     self->field_10->field_370->vf227();
     u32 r1 = Unk_8ebc70();
     Unk_900780(self->field_20, r1 & 1);

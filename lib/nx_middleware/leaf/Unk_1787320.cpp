@@ -575,7 +575,7 @@ PKMN_OFFSET_ASSERT(Unk_178f910, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_178f910, field_20, 0x20);
 
 // 0x710178f910
-void Unk_178f910_set(Unk_178f910* self, u64 value, u32 arg2) {
+void Unk_178f910_set(Unk_178f910* self, u64 value, u64 arg2) {
     self->field_0 = value;
     self->field_20 = arg2;
 }
@@ -667,7 +667,7 @@ PKMN_OFFSET_ASSERT(Unk_178fdc0, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_178fdc0, field_10, 0x10);
 
 // 0x710178fdc0
-void Unk_178fdc0_set(Unk_178fdc0* self, u64 value, u32 arg2) {
+void Unk_178fdc0_set(Unk_178fdc0* self, u64 value, u64 arg2) {
     self->field_10 = value;
     self->field_c = arg2;
 }
@@ -2083,7 +2083,7 @@ struct Unk_17b9100 {
 };
 
 // 0x71017b9100
-void Unk_17b9100_call(Unk_17b9100* self, u32 /*unused*/, bool arg2) {
+void Unk_17b9100_call(Unk_17b9100* self, u64 /*unused*/, bool arg2) {
     self->vf11();
     self->vf4(arg2);
 }

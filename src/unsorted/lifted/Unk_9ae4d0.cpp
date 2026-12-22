@@ -857,12 +857,12 @@ bool Unk_b336a0(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_6191c0(Unk_619060_0*, bool, const u64&);
 void Unk_963ad0(void*);
 void Unk_965150(void*);
-void Unk_95b4b0(void*, u32);
+void Unk_95b4b0(void*, bool);
 bool Unk_95abd0_check(const Unk_95abd0*);
 bool Unk_94a940(void*);
 bool Unk_94ba30(void*);
 void Unk_9b1c00(void*);
-void Unk_9b18c0(void*, u32);
+void Unk_9b18c0(void*, bool);
 void Unk_95be10(void*, const u32*, u32);
 void Unk_9a7850(void*);
 namespace nn {

@@ -25,7 +25,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_208, 0x208);
 extern Unk_24ba4e0_Type* Unk_24ba4e0;
 
 // The functions of the object at +0x1d8. They take the values as u16s.
-bool Unk_1367100(void* self, u16 arg1, u16 arg2, u32 arg3);
+bool Unk_1367100(void* self, u16 arg1, u16 arg2, bool arg3);
 bool Unk_1367350(Unk_239a418* self, u16 arg1, u16 arg2);
 bool Unk_1367510(Unk_239a418* self, u16 arg1, u16 arg2);
 u32 Unk_1367a30(Unk_239a418* self, u16 arg1);

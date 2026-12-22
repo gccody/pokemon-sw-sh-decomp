@@ -21,7 +21,7 @@ struct Unk_897d20 {
 PKMN_OFFSET_ASSERT(Unk_897d20, field_148, 0x148);
 
 void Unk_6ae9d0(u64);
-void Unk_6d7ac0(u64, u64, u32);
+void Unk_6d7ac0(u64, u64, bool);
 
 struct Unk_897d70_d8 {
     u8 _0[0x2a0];
@@ -36,7 +36,7 @@ struct Unk_897d70 {
 PKMN_OFFSET_ASSERT(Unk_897d70, field_d8, 0xd8);
 
 void Unk_6ae9d0(u64);
-void Unk_6d7ac0(u64, u64, u32);
+void Unk_6d7ac0(u64, u64, bool);
 
 class Unk_23b7ea8 {
 public:

@@ -546,7 +546,7 @@ struct Unk_650800_arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_650800_arg1, field_108, 0x108);
 
-void Unk_650270(void*, void*, u64, void*, u32, u64);
+void Unk_650270(void*, void*, u64, void*, bool, u64);
 
 // 0x7100650800
 void Unk_650800_call(void* self, Unk_650800_arg1* value, u64 arg2, u64 arg3) {

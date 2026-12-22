@@ -327,7 +327,7 @@ PKMN_OFFSET_ASSERT(Unk_78d3d0_Arg1, field_8, 0x8);
 bool Unk_763dc0_call(const Unk_763dc0*);
 u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_762940_call(const Unk_762940*);
-void Unk_76bf30(u64, u32);
+void Unk_76bf30(u32, u32);
 u8 Unk_76bfa0_call();
 bool Unk_762d50_call(const Unk_762d50*);
 void Unk_762d40_call(const Unk_762d40*);

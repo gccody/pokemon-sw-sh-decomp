@@ -4,7 +4,7 @@
 #include <types.h>
 
 // 0x7100c6d780
-void Unk_c6d780() {}
+void Unk_c6d780(void*, void*, void*) {}
 
 // 0x7100c6ebd0
 void Unk_c6ebd0_update() {}

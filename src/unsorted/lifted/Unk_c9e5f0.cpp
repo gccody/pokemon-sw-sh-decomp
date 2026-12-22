@@ -152,7 +152,7 @@ struct Unk_ca4370_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_ca4370_Self, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_ca4370_Self, field_138, 0x138);
-void Unk_c9c9b0(void*, u32);
+void Unk_c9c9b0(void*, bool);
 void Unk_c9ced0(void*);
 void Unk_c9c760(void*);
 u32 Unk_135a760(void*, u64);
