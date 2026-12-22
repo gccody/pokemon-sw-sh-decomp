@@ -20,6 +20,13 @@ namespace nex {
 class String : public RootObject {
 public:
     String() : m_ptr(m_buf), m_capacity(sizeof(m_buf)) { m_buf[0] = '\0'; }
+    // A copy of `text`: the buffer's first character is stored before the rest (0x710162eed0).
+    explicit String(const char* text) {
+        m_buf[0] = '\0';
+        m_ptr = m_buf;
+        m_capacity = sizeof(m_buf);
+        Unk_15bc1e0(this, text, static_cast<size_t>(-1));
+    }
     // The copies libc++'s vector<String> makes (0x7101598d30) inline it.
     String(const String& other) : String() { Unk_15bc1e0(this, other.m_ptr, static_cast<size_t>(-1)); }
     // noexcept: libc++'s vector<String> moves its elements when it grows

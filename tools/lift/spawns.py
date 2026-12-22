@@ -91,6 +91,12 @@ TEMPORARY = """template <typename T>
 inline T* Unk_Temporary(T&& value) {
     return &value;
 }"""
+# the same of an object that's passed by value to a function whose name says `void*`: clang keeps the places of such
+# arguments apart, and gives temporaries of statements that don't meet the same one
+BY_VALUE = """template <typename T>
+inline void* Unk_ByValue(T value) {
+    return &value;
+}"""
 
 
 class Spawns:

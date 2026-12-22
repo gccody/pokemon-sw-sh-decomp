@@ -231,4 +231,24 @@ class NullPaths:
             if v.blk is t:
                 v.blk = where.get(v.n) or first.get(v.n) or (where.get(self.resolve(v.a[0]).n) if v.op == "callres" else None) or end
         self.f.blocks = [b for b in self.f.blocks if b is not f and b is not t] + blocks
+        self.known_first(a, parts[0][1] if parts[0][0] else (), blocks)
         return True
+
+    def known_first(self, a, retained, blocks):
+        """`bool some = x != 0; if (p) p->retain(); f(p, some);`: a comparison made before what only a p that
+        isn't null gets to, and kept over it, is a variable of the source. a ends in p's test."""
+        calls = [e.n for e in retained if e.op == "call"]
+        for v in self.f.vals() if calls else ():
+            if v.op != "bool" or v.blk not in blocks or v.n > calls[-1]:
+                continue
+            mine, work = [], [v]
+            while work:
+                x = self.resolve(work.pop())
+                if x.op in ("bool", "cond", "bit", "and", "zext", "trunc") and x.blk in blocks:
+                    mine.append(x)
+                    work += x.a
+                elif x.op != "const" and x.blk in blocks:
+                    break
+            else:
+                for x in mine:
+                    x.blk = a

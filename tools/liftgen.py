@@ -363,6 +363,8 @@ def lift(addr: int, opts=None):
                 opts["late"] = True     # the loop's variables step after its test
             elif str(x).startswith("a name") and opts.get("names", True):
                 opts["names"] = False   # used by more than one call
+            elif str(x).startswith("a string") and opts.get("strings", True):
+                opts["strings"] = False
             elif str(x).startswith("type getter") and opts.get("types", True):
                 opts["types"] = False   # its class's type getter isn't written with it
             elif str(x).startswith(("goto", "loop exits")) and not opts.get("goto"):
@@ -597,7 +599,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     A batch per compiler run, then what a small change of the best one brings (search.py),
     up to `budget` spellings."""
     given = {"bodies": how} if (how := in_class(addr, area)) else {}
-    why, seen, scored, broken, parted = "", set(), [], [], False
+    why, seen, scored, broken, parted, strings, unnamed = "", set(), [], [], False, False, False
+    flagged = set()             # the parameters that only bit 0 is read of
     ENV.wider.clear()
     ENV.typed.clear()           # what the last function was called with is no evidence for this one
     code = ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]]
@@ -607,11 +610,14 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
 
     def lifted(opts):
         """(text, emitter) of one variant."""
-        nonlocal why, parted
+        nonlocal why, parted, strings, unnamed
         opts = {**given, **opts}
         try:
             decls, func = lift(addr, opts)
             parted |= LAST[0].shape.parted
+            strings |= bool(LAST[0].shape.strings)
+            flagged.update(LAST[0].flagged)
+            unnamed |= LAST[0].shape.unnamed
             return own_new(text_of(addr, decls, func), area), LAST[0], LAST[0].opts
         except LiftError as e:
             why = why or "lift: " + str(e)
@@ -722,9 +728,20 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             if k == 2 and (variants or not parted) or k and QUICK[0]:
                 break
             part = [group[:4], group[4:], [{**o, "apart": False} for o in group]][k]
-            if k and not variants and not LAST[0].shape.locked:
+            if k and not variants and LAST[0] is not None and not LAST[0].shape.locked:
                 part = [o for o in part if "joined" not in o]
             r = run(part)
+            if r is None and not k and not variants and strings:
+                r = run([{**o, "strings": "named"} for o in group[:2]])      # local variables, not temporaries
+            if r is None and not k and not variants and unnamed:
+                r = run([{**o, "temps": x} for x in (True, "value") for o in group[:2]])
+            if r is None and not k and not variants and flagged and ENV.widenable(addr):
+                ENV.wider.pop(addr - BASE, None)
+                r = run([{**scored[0][4], "wider": tuple("bool" if i in flagged else t for i, t in enumerate(
+                    scored[0][4].get("wider") or ENV.own(addr).params))}] if scored else [])
+            if r is None and not k and not variants and scored and getattr(LAST[0], "fret", None) in ("u32", "s32"):
+                # `mov w0, w19` is a number's conversion to 64 bits too, which a call at the end isn't a tail call for
+                r = run([{**max(scored, key=lambda x: x[0])[4], "rtype": "u64"}])
             if r is None and not k and not variants and LAST[0] is not None and LAST[0].spellings:
                 r = run([{**o, **x} for x in LAST[0].spellings for o in [LAST[0].opts]])     # a form of its own
                 if r is None:
