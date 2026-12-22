@@ -3622,3 +3622,31 @@ def test_small_changes_know_a_negated_condition():
     seen = {lift(words, ["void*"], {"mut": m})[1] for m in ((), *((("comm", r),) for r in range(6)))}
     assert any("field_0 != self->field_4" in x or "field_0 == self->field_4" in x for x in seen)
     assert any("field_4 != self->field_0" in x or "field_4 == self->field_0" in x for x in seen)
+
+
+def test_references_that_take_over():
+    from lift.assigned import assigned
+
+    drop = """    if (p0 != nullptr) {
+        reinterpret_cast<X_48*>(&p0->field_48)->vf3();
+        self->field_18 = nullptr;
+    }
+    self->field_18 = r0;
+"""
+    # what a call returns, moved in
+    text = "    X* p0 = self->field_18;\n    X* r0 = make(self).Release();\n" + drop
+    assert assigned(text) == ("    Unk_Assign(self->field_18, make(self));\n", {"Unk_Assign"})
+    # a new object, counted first
+    count = "    if (r0 != nullptr) {\n        reinterpret_cast<X_48*>(&r0->field_48)->vf2();\n    }\n"
+    made = "    X* r0 = Unk_New().Create<X>(a);\n" + count + "    X* p0 = self->field_18;\n" + drop
+    assert assigned(made)[0] == "    Unk_Assign(self->field_18, Unk_239a418_Ref<X>(Unk_New().Create<X>(a)));\n"
+    # one that is used again keeps its name
+    again = made + "    use(r0);\n"
+    assert "    X* r0 = Unk_New().Create<X>(a);\n    Unk_Assign(self->field_18, Unk_239a418_Ref<X>(r0));\n    use(r0);\n" \
+        == assigned(again)[0]
+    # any other pointer
+    other = "    X* p0 = self->field_18;\n" + drop
+    assert assigned(other) == ("    Unk_Replace(self->field_18, r0);\n", {"Unk_Replace"})
+    # not when what the member held is used after, or only a reset
+    for t in (text + "    use(p0);\n", other.replace("= r0;", "= nullptr;")):
+        assert assigned(t) == (t, set())

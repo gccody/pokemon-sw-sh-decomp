@@ -40,9 +40,11 @@ import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift import inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
+from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
+from lift.refs import CLASS, COUNT  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, unvector  # noqa: E402
 
 ENV: Env | None = None
@@ -153,6 +155,8 @@ VARIANTS = [
     {"rings": False},
     {"within": False},
     {"unvector": True},
+    {"moves": True},
+    {"moves": True, "inside": True},
     {"counts": False},
     {"ends": False},
     {"zeros": False},
@@ -336,6 +340,8 @@ def lift(addr: int, opts=None):
             if e.owned and "typed" not in opts and ENV.typable(addr, opts.get("plain")):
                 opts["typed"] = True    # what these compile to shows that it isn't `void*` (lift/owners.py)
                 continue
+            if opts.get("moves"):
+                r = with_assignments(*r)
             return with_vectors(addr, *r) if opts.get("unvector") else r
         except LiftError as x:
             if isinstance(x, Twice) and x.at not in opts.get("place", ()):
@@ -365,6 +371,19 @@ def lift(addr: int, opts=None):
                 opts["current"] = False
             else:
                 raise
+
+
+def with_assignments(decls, func: str):
+    """The function with the members that take over what calls return assigned as such (lift/assigned.py)."""
+    func, found = assigned(func)
+    if found:
+        decls.raw |= {n: ASSIGNERS[n] for n in found} | {"Unk_239a418_Count": COUNT}
+        if "Unk_Assign" in found:
+            decls.raw["Unk_239a418_Ref"] = CLASS
+            for nm in [nm for nm in decls.structs if nm.startswith("Unk_239a418_Ref<")]:
+                del decls.structs[nm]
+                decls.types.add(nm)
+    return decls, func
 
 
 def with_vectors(addr: int, decls, func: str):
