@@ -52,6 +52,7 @@ struct Unk_69e360 {
 };
 PKMN_OFFSET_ASSERT(Unk_69e360, field_50, 0x50);
 
+struct Unk_69df60_Self;
 void Unk_69df60(void*);
 
 // 0x710069e360

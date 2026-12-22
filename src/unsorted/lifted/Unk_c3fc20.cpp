@@ -342,6 +342,7 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
+struct Unk_762950_Self;
 void Unk_762950(void*, void*, void*);
 extern Unk_27d9488_Data_0* Unk_27d9488;
 extern u32 Unk_2771620;

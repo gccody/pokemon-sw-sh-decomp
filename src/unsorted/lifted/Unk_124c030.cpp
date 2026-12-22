@@ -176,6 +176,7 @@ void Unk_7a0060(void*, bool);
 void Unk_7a1ba0(void*);
 void Unk_124a3b0(void*, u32);
 void Unk_124cd60(void*);
+struct Unk_124e0e0_Self;
 void Unk_124e0e0(void*);
 void Unk_124de50(void*);
 void Unk_124ef20(void*);

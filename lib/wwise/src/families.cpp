@@ -51,8 +51,6 @@ void Unk_3627c0(void* self);
 void Unk_3d17f0(void* self);
 void Unk_3d4310(void* self);
 void Unk_3e1e50(void* self);
-void Unk_3fb3e0(void* self);
-void Unk_3fc0a0(void* self);
 
 // 0x710033db90
 u32 Unk_33db90(Unk_Indexed* self) {
@@ -226,20 +224,6 @@ void Unk_3e2000(void* self) {
 void Unk_3e2030(void* self) {
     void* object = static_cast<u8*>(self) - 0x70;
     Unk_3e1e50(object);
-    operator delete(object);
-}
-
-// 0x7100400560
-void Unk_400560(void* self) {
-    void* object = static_cast<u8*>(self) - 0x70;
-    Unk_3fb3e0(object);
-    operator delete(object);
-}
-
-// 0x71004009b0
-void Unk_4009b0(void* self) {
-    void* object = static_cast<u8*>(self) - 0x70;
-    Unk_3fc0a0(object);
     operator delete(object);
 }
 
