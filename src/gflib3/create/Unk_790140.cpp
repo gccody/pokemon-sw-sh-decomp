@@ -50,6 +50,7 @@ class Unk_23be158 : public Unk_23f4660 {};
 class Unk_23be300 : public Unk_23f4660 {};
 class Unk_23be4d0 : public Unk_23f4660 {};
 class Unk_23be868 : public Unk_23f4660 {};
+class Unk_23be978 : public Unk_23f4660 {};
 class Unk_23bee08 : public Unk_23f4660 {};
 class Unk_23bf300 : public Unk_23f4660 {};
 class Unk_23bf6a8 : public Unk_23f4660 {};
@@ -90,15 +91,18 @@ class Unk_23f2cf0 : public Unk_23f4660 {};
 class Unk_23f2f10 : public Unk_23f4660 {};
 class Unk_23f3030 : public Unk_23f4660 {};
 class Unk_23f3570 : public Unk_23f4660 {};
+class Unk_23f3728 : public Unk_23f4660 {};
 class Unk_23f3f48 : public Unk_23f4660 {};
 class Unk_23f5fa8 : public Unk_23f4660 {};
 class Unk_23f6118 : public Unk_23f4660 {};
 class Unk_23f6218 : public Unk_23f4660 {};
+class Unk_23f64b0 : public Unk_23f4660 {};
 class Unk_23f65d0 : public Unk_23f4660 {};
 class Unk_23f67a0 : public Unk_23f4660 {};
 class Unk_23f6a68 : public Unk_23f4660 {};
 class Unk_23f6c80 : public Unk_23f4660 {};
 class Unk_23f6de0 : public Unk_23f4660 {};
+class Unk_23f6ee8 : public Unk_23f4660 {};
 class Unk_23f8b08 : public Unk_23f4660 {};
 class Unk_23f9048 : public Unk_23f4660 {};
 class Unk_23fac70 : public Unk_23f4660 {};
@@ -145,6 +149,7 @@ class Unk_2427c48 : public Unk_23f4660 {};
 class Unk_2427d58 : public Unk_23f4660 {};
 class Unk_2427e68 : public Unk_23f4660 {};
 class Unk_2428128 : public Unk_23f4660 {};
+class Unk_2428228 : public Unk_23f4660 {};
 class Unk_2428680 : public Unk_23f4660 {};
 class Unk_2428850 : public Unk_23f4660 {};
 class Unk_2428b48 : public Unk_23f4660 {};
@@ -163,21 +168,26 @@ class Unk_242d2f8 : public Unk_23f4660 {};
 class Unk_242d4f8 : public Unk_23f4660 {};
 class Unk_242d838 : public Unk_23f4660 {};
 class Unk_242d978 : public Unk_23f4660 {};
+class Unk_242e268 : public Unk_23f4660 {};
 class Unk_242e438 : public Unk_23f4660 {};
 class Unk_242e928 : public Unk_23f4660 {};
 class Unk_242f1e0 : public Unk_23f4660 {};
 class Unk_242f2e0 : public Unk_23f4660 {};
+class Unk_242fb30 : public Unk_23f4660 {};
 class Unk_242fed0 : public Unk_23f4660 {};
 class Unk_24306f8 : public Unk_23f4660 {};
 class Unk_2430ee0 : public Unk_23f4660 {};
 class Unk_2431618 : public Unk_23f4660 {};
+class Unk_24386c0 : public Unk_23f4660 {};
 class Unk_24390d0 : public Unk_23f4660 {};
 class Unk_2439200 : public Unk_23f4660 {};
 class Unk_2439b60 : public Unk_23f4660 {};
 class Unk_2439c60 : public Unk_23f4660 {};
 class Unk_2439d60 : public Unk_23f4660 {};
 class Unk_243a9d0 : public Unk_23f4660 {};
+class Unk_243b800 : public Unk_23f4660 {};
 class Unk_243bf78 : public Unk_23f4660 {};
+class Unk_243c120 : public Unk_23f4660 {};
 class Unk_243cee0 : public Unk_23f4660 {};
 class Unk_243cff8 : public Unk_23f4660 {};
 class Unk_243d1c8 : public Unk_23f4660 {};
@@ -344,6 +354,11 @@ template Unk_239a418_Ref<Unk_23f6c80> Unk_790260_Owner::Unk_790140<Unk_23f6c80>(
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
+// 0x7100912c10
+template Unk_239a418_Ref<Unk_23be978> Unk_790260_Owner::Unk_790140<Unk_23be978>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
 // 0x7100913160
 template Unk_239a418_Ref<Unk_23bd6b8> Unk_790260_Owner::Unk_790140<Unk_23bd6b8>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
@@ -396,6 +411,11 @@ template Unk_239a418_Ref<Unk_23c8530> Unk_790260_Owner::Unk_790140<Unk_23c8530>(
 
 // 0x7100a7b500
 template Unk_239a418_Ref<Unk_23c7dd0> Unk_790260_Owner::Unk_790140<Unk_23c7dd0>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
+// 0x7100a7b850
+template Unk_239a418_Ref<Unk_23f64b0> Unk_790260_Owner::Unk_790140<Unk_23f64b0>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
@@ -536,6 +556,16 @@ template Unk_239a418_Ref<Unk_23f6de0> Unk_790260_Owner::Unk_790140<Unk_23f6de0>(
 
 // 0x7100e6db90
 template Unk_239a418_Ref<Unk_23f3570> Unk_790260_Owner::Unk_790140<Unk_23f3570>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
+// 0x7100e6e940
+template Unk_239a418_Ref<Unk_23f6ee8> Unk_790260_Owner::Unk_790140<Unk_23f6ee8>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
+// 0x7100e719d0
+template Unk_239a418_Ref<Unk_23f3728> Unk_790260_Owner::Unk_790140<Unk_23f3728>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
@@ -804,6 +834,11 @@ template Unk_239a418_Ref<Unk_2428b48> Unk_790260_Owner::Unk_790140<Unk_2428b48>(
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
+// 0x7101260170
+template Unk_239a418_Ref<Unk_2428228> Unk_790260_Owner::Unk_790140<Unk_2428228>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
 // 0x71012604a0
 template Unk_239a418_Ref<Unk_2427e68> Unk_790260_Owner::Unk_790140<Unk_2427e68>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
@@ -874,6 +909,11 @@ template Unk_239a418_Ref<Unk_242e438> Unk_790260_Owner::Unk_790140<Unk_242e438>(
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
+// 0x71012cf2b0
+template Unk_239a418_Ref<Unk_242e268> Unk_790260_Owner::Unk_790140<Unk_242e268>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
 // 0x71012cf800
 template Unk_239a418_Ref<Unk_242d978> Unk_790260_Owner::Unk_790140<Unk_242d978>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
@@ -886,6 +926,11 @@ template Unk_239a418_Ref<Unk_242f2e0> Unk_790260_Owner::Unk_790140<Unk_242f2e0>(
 
 // 0x7101304640
 template Unk_239a418_Ref<Unk_242f1e0> Unk_790260_Owner::Unk_790140<Unk_242f1e0>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
+// 0x710131b7c0
+template Unk_239a418_Ref<Unk_242fb30> Unk_790260_Owner::Unk_790140<Unk_242fb30>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
@@ -906,6 +951,11 @@ template Unk_239a418_Ref<Unk_2430ee0> Unk_790260_Owner::Unk_790140<Unk_2430ee0>(
 
 // 0x710133ede0
 template Unk_239a418_Ref<Unk_2431618> Unk_790260_Owner::Unk_790140<Unk_2431618>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
+// 0x710140f1c0
+template Unk_239a418_Ref<Unk_24386c0> Unk_790260_Owner::Unk_790140<Unk_24386c0>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
@@ -936,6 +986,11 @@ template Unk_239a418_Ref<Unk_2439c60> Unk_790260_Owner::Unk_790140<Unk_2439c60>(
 
 // 0x71014303f0
 template Unk_239a418_Ref<Unk_243a9d0> Unk_790260_Owner::Unk_790140<Unk_243a9d0>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
+// 0x7101439eb0
+template Unk_239a418_Ref<Unk_243b800> Unk_790260_Owner::Unk_790140<Unk_243b800>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 
@@ -1081,6 +1136,11 @@ template Unk_239a418_Ref<Unk_2447cf0> Unk_790260_Owner::Unk_790140<Unk_2447cf0>(
 
 // 0x7101521ac0
 template Unk_239a418_Ref<Unk_2448660> Unk_790260_Owner::Unk_790140<Unk_2448660>(Unk_Ref parent,
+                                                                                Unk_23f4660* target,
+                                                                                const char* name);
+
+// 0x710153df70
+template Unk_239a418_Ref<Unk_243c120> Unk_790260_Owner::Unk_790140<Unk_243c120>(Unk_Ref parent,
                                                                                 Unk_23f4660* target,
                                                                                 const char* name);
 

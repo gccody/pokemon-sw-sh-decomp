@@ -98,7 +98,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Fla
                   "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "within": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
                   "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "counts": True, "ends": True, "zeros": True, "widened": True, "delegates": True, "index": False,
                   "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True,
-                  "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "here": True, "invoke": True, "peeled": True, "pass": False, "rejoin": True,
+                  "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "here": True, "invoke": True, "peeled": True, "pass": False, "inside": False, "rejoin": True,
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",

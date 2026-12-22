@@ -35,7 +35,7 @@ from . import absent, argblocks, blank, labels, rings, safebool, statics, vector
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
-from .temps import KNOWN, PASS, PIA_RESULT, REGISTERED, known
+from .temps import BUILD, KNOWN, PASS, PIA_RESULT, REGISTERED, known, unbuilt
 from .titles import TITLED, Titles
 from .untailed import Results
 
@@ -102,7 +102,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
     return capacity / 5 > limit ? ~0ull : capacity * 8;
 }"""
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
-HELPERS = {"Unk_As": AS, "Unk_Pass": PASS, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
+HELPERS = {"Unk_As": AS, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
 
@@ -2356,6 +2356,10 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if c.n in self.shape.handing and not cal.cls and not cal.targs:
             self.helpers.add("Unk_Pass")
             return f"Unk_Pass({cal.name}, {texts})", 16, rt
+        if self.opts.get("inside") and (inside := unbuilt(self.last_texts)) and (not cal.cls or obj.endswith("->")):
+            self.helpers.add("Unk_Build")
+            f = f"&{cal.cls}::{cal.name}{cal.targs}, {obj[:-2]}" if cal.cls else cal.name + cal.targs
+            return f"Unk_Build({', '.join([f, *inside])})", 16, rt
         return f"{obj}{cal.name}{cal.targs}({texts})", 16, rt
 
     @staticmethod
@@ -2466,6 +2470,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             elif t in SIZE and e[2] in SIZE and SIZE[e[2]] > SIZE[t] and x.op != "const":
                 e = self.cast(e, t)
             texts.append(e[0])
+        self.last_texts = texts
         return ", ".join(texts)
 
     def member_pointer(self, v):

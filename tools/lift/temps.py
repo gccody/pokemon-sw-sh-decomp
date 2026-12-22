@@ -41,12 +41,37 @@ PASS = """template <class R, class... Params, class... Args>
 inline R Unk_Pass(R (*function)(Params...), Args... args) {
     return function(args...);
 }"""
+# a call in an inline function that builds what goes on by value there: the frame has it before the caller's own objects
+BUILD = """template <class R, class... Params, class... Args>
+inline R Unk_Build(R (*function)(Params...), const Args&... args) {
+    return function(static_cast<Params>(args)...);
+}
+template <class R, class C, class... Params, class... Args>
+inline R Unk_Build(R (C::*function)(Params...), C* object, const Args&... args) {
+    return (object->*function)(static_cast<Params>(args)...);
+}"""
+MADE = re.compile(r"Unk_239a418_Ref2?<[\w:]+>\((.+)\)")
 PIA_RESULT = "nn::pia::Unk_165e060"
 REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it out of a table (shape.py, registered)
 KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
          REGISTERED: Known("unsorted/registry/Unk_236d228.h", 8, {})}
 VARIANT = "_ZN2nn3err18ErrorResultVariantC1Ev"
 ASSIGN = "_ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE"
+
+
+def unbuilt(texts: list) -> list | None:
+    """The arguments with what their references are made from in their place, None when there are none."""
+    out = []
+    for t in texts:
+        m = MADE.fullmatch(t)
+        depth = 0
+        for c in m[1] if m else "":
+            depth += (c == "(") - (c == ")")
+            if depth < 0:
+                m = None
+                break
+        out.append(m[1] if m else t)
+    return out if out != texts else None
 
 
 def provided(header: str, seen=None) -> tuple[set, str]:
