@@ -1091,3 +1091,13 @@ def test_width_of_a_result_that_may_be_a_narrow_parameter():
     words = [0x12003C08, 0x7101051F, 0x54000041, 0x79400020, RET]
     _, func = lift(words, ["u16", "void*"])
     assert func.startswith("u16 ")
+
+
+def test_loop_tested_at_its_end():
+    # for 300 elements of 16 bytes from a0: if (a1->field_8 == p->field_8) return true;
+    words = [0xAA1F03E8, ldr_x(9, 1, 8), ldr_x(10, 0, 8), 0xEB0A013F, 0x540000E0, add_x(8, 8, 1), add_x(0, 0, 0x10), 0xF104B11F,
+             0x54FFFF23, 0x52800000, RET, 0x52800020, RET]
+    _, func = lift(words, ["void*", "void*"], {"bottoms": True})
+    assert re.search(r"do \{\n\s+if \([^\n]*field_8[^\n]*\) \{\n\s+return (true|1);.*\} while \([^\n]*0x12c\);\n\s+return (false|0);",
+                     func, re.S)
+    assert "break;" not in func
