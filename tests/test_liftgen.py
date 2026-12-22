@@ -1674,3 +1674,8 @@ def test_left_over_x0_is_no_result():
     assert func.startswith("void Unk_1000(") and "return self" not in func
     _, func = lift(words, ["void*"], {"idle": False})
     assert not func.startswith("void ")
+
+
+def test_signature_refined_by_register():
+    assert liftgen._widen(["f32", "u32", "u64"], ({1: "void*"}, "types", 0)) == ["f32", "u32", "void*"]
+    assert liftgen._widen(["u64", "f32"], ("x2", "ptr", 8)) == ["u64", "u64", "void*", "f32"]
