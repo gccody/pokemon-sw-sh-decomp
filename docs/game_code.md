@@ -4041,6 +4041,30 @@ The third batch (check.py: 75,135 matching) added these:
 - Structs copied or cleared with q registers (`tools/lift/bulk.py`), and
   `fmadd`, `fmin`/`fmax`, `fccmp` and conversions.
 
+The fourth batch (check.py: 77,905 matching) added these. Each undoes something
+clang did, so that the C++ says what the source said:
+
+- **Loops** (`tools/lift/ivs.py`, `reroll.py`). A pointer or counter that clang
+  derived from another goes back to an index, an unrolled loop is rolled up
+  again, and a rotated loop with other exits gets its test back at the top. A
+  pointer kept twice (`mov x9, x10 ; add x10, x10, #N ; ldur [x10, #-N]`) is an
+  iterator that an inlined `Find` returned by value.
+- **Struct copies through general registers.** clang copies 32 bytes at a time
+  with `ldp`/`ldp`/`stp`/`stp`; those become one `Unk_Block<N>` assignment
+  (`bulk.moves`).
+- **Nested structs.** Four words cleared through an address of their own (`add
+  x9, x19, #N ; stp xzr, xzr, [x9, #0x10] ; stp xzr, xzr, [x9]`) are the
+  members of a struct inside the object: written out flat, clang addresses
+  them from the object. About 700 undecompiled functions have it.
+- **Stack objects in order.** The first one declared gets the highest address,
+  so declarations are sorted by their slots. A lone scalar that isn't where a
+  scalar would go is a struct.
+- **File-local functions.** An address taken with `adrp`/`add` rather than from
+  the GOT is declared with hidden visibility.
+- **Where things are computed:** a vtable pointer is stored where its GOT entry
+  is loaded, a `select`'s first arm is the one computed first, and an address
+  or value computed before a call and used after it has a local.
+
 The files are placeholders all through: when a class becomes known, move its
 functions out by hand and `claims.py` drops the generated copies.
 
