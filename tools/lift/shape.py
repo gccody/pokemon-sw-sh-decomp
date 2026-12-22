@@ -14,6 +14,7 @@ small enough to write twice (clang merges the copies again).
 from __future__ import annotations
 
 from .compared import Compared
+from .exits import Exits
 from .flags import Flags
 from .halves import halves
 from .hashes import Hashes
@@ -36,6 +37,7 @@ from .splits import Splits
 from .temps import Temporaries
 from .texts import Texts
 from .trees import Trees
+from .untailed import Untailed
 from .vectors import OPS, defined, settle, views
 from .webs import rvalues, webs
 
@@ -59,7 +61,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members, Compared, Spawns, NullPaths, Slots, Hashes, Texts, Trees):
+class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members, Compared, Spawns, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -74,7 +76,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "guards": False, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.laid = {}              # where in the frame the temporaries were (temps.py)
@@ -1064,10 +1066,12 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
     def reloads(self):
         """Undo the partial redundancy elimination of loads: where one path loads a member again and
         the others still have its value, the source loads it once, after them."""
-        def held(v, m):
-            """Whether v is the member's value already: loaded, or just stored."""
+        def held(v, m, p):
+            """Whether v is the member's value already at the end of p: loaded, or just stored."""
             if v.op == "load" and v.a[0] is m.a[0] and v.imm == m.imm:
-                return True
+                return not any(u.op == "store" and u.a[0] is m.a[0] and u.a[1] is not v and u.imm[0] < m.imm[0] + m.imm[1]
+                               and m.imm[0] < u.imm[0] + u.imm[1] and u.n > v.n and (u.blk is p or self.dominates(u.blk, p))
+                               for u in m.a[0].uses)
             return any(u.op == "store" and u.a[1] is v and u.a[0] is m.a[0] and u.imm[:2] == m.imm[:2] for u in v.uses)
         done = False
         for b in self.f.blocks:
@@ -1076,7 +1080,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                     if v.op == "load" and v.uses == [phi] and v.blk is p and p.term[0] == "goto" and p is not b \
                             and v.w == phi.w and not any(e.n > v.n and e.op in EFFECTS for e in p.ops) \
                             and (v.a[0].blk is None or v.a[0].blk is not p and self.dominates(v.a[0].blk, b)) \
-                            and all(x is v or held(x, v) for x in phi.a):
+                            and all(x is v or held(x, v, q) for x, q in zip(phi.a, b.pred)):
                         p.ops.remove(v)
                         v.blk = b
                         b.ops.append(v)
@@ -1389,6 +1393,8 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
             mode = "void"       # what's left in x0 is no result
         elif mode == "auto" and (sig := self.env.own(self.f.addr, self.o.get("plain"))).targs:
             mode = {"void": "void", "f32": "d0", "f64": "d0"}.get(sig.ret, "x0")    # a template's name says it
+        if self.untailed_calls(rets) and mode == "auto":
+            mode = "x0"
         self.ret = None
 
         def leaves(v, seen):
@@ -2573,7 +2579,9 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         if self.jumps:
             tree = self.labels(tree, set())
         tree = self.tidy(tree)
-        if self.o["neat"]:
+        if self.o["guards"]:
+            tree = self.exits_first(tree)
+        elif self.o["neat"]:
             tree = self.early(tree)
         if self.o["orient"]:
             tree = self.orient(tree)

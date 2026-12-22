@@ -4403,6 +4403,25 @@ Constructors, small functions and what comes with a class (`ctors.py`,
   64-bit one, so a call tells how wide the parameter is. `refine` uses that, and
   now writes the file that `Env` reads: run it after a lifter change.
 
+Objects on the stack, and what a function ends with (`blocks.py`, `untailed.py`, `placed.py`, `exits.py`):
+
+- **Blocks.** clang gives two objects one place in the frame only when their
+  lives don't meet, so an object whose place another one gets later is declared
+  in a block of its own; so is one whose destructor runs before the function's end.
+- **`bl f ; ldp x29, x30, [sp], #0x10 ; ret`** in a function without objects on
+  the stack is a call that couldn't be a tail call: the function returns a
+  reference where f returns a pointer (or the other way round), or a narrower
+  integer. With `memset` it was a loop that clears bytes: clang finds those after
+  it has marked the tail calls.
+- **Structs with an alignment of 16** are copied as 128-bit integers, all high
+  halves before the low ones.
+- **`T* p = new (memory) T()`**: clang knows that `this` isn't null, but not that
+  what the allocator returned isn't. Using the wrong one of the two loses or adds
+  a test.
+- **A class of the program's** on the stack is as big as its place in the frame.
+- `guards`: a function that checks its arguments with a macro has a `return` for
+  each check, which clang merges.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
 placeholder name has fewer parameters than their code reads (`argument x1 not in

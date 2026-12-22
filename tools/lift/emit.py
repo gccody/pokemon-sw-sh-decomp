@@ -6,6 +6,7 @@ import re
 import struct
 from pathlib import Path
 
+from .blocks import Blocks
 from .ctors import Ctors, built_in_place
 from .env import BYVALUE, CLASSES, ENUMS, components, forward, member, nontrivial, words
 from .ir import Builder, LiftError, Twice, Val
@@ -19,7 +20,9 @@ from .members import MEMBER
 from .hashes import BASIS, HASH
 from .spawns import STEP
 from .splits import RECORD
+from .placed import Placed
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
+from .untailed import Results
 from . import vectors
 
 UT = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
@@ -84,8 +87,9 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
     }
     return capacity / 5 > limit ? ~0ull : capacity * 8;
 }"""
+BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
 HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
-           "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
+           "Unk_Block16": BLOCK16, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH}
 
 
@@ -132,7 +136,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Ctors):
+class Emitter(Ctors, Blocks, Results, Placed):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -1287,6 +1291,8 @@ class Emitter(Ctors):
             if not s.fields and not s.virt and not s.sub and not s.named or \
                     v.op == "local" and not s.scalar and not s.virt and not s.named:
                 s.extent = max(v.imm[1] if v.op == "local" else 0x18, s.extent or 0)
+            elif v.op == "local" and s.named and not s.ref and not s.scalar and s.named not in KNOWN and self.opts.get("sized", True):
+                s.extent = min(v.imm[1], s.extent or v.imm[1])      # a class of the program's: what there is room for
             if v.op == "local" and v.imm[0] % 8 == 4 and not (s.fields or s.virt or s.sub or s.named or s.extent % 4) \
                     and self.opts.get("slots", True):
                 ty = "u32"          # clang aligns a struct on the stack to 8
@@ -2256,6 +2262,7 @@ class Emitter(Ctors):
         for i, s in enumerate(tree):
             here = path + (i,)
             k = s[0]
+            self.note_temps(s, here)
             if k == "call" and s[1].sret is not None:
                 out.append(self.sret_call(s[1], here))
                 continue
@@ -2345,6 +2352,9 @@ class Emitter(Ctors):
                     continue        # `return` of it
                 if v.op == "callres" and v.a[0].sret is not None:
                     raise LiftError("result in memory read from x0")
+                if (c := self.built_by(v)) is not None:
+                    self.memory[v.n] = c
+                    self.ret_override[v.a[0].n] = "void*"
                 e = self.inline(v)
                 ty = self.vtype(v)
                 if v.op == "callres":
@@ -2394,7 +2404,7 @@ class Emitter(Ctors):
                     e = (f"{self.p(e, 12)} {'+' if off > 0 else '-'} {abs(off):#x}", 12, "u8*")
                 self.built.add(g)
                 self.placement = True
-                out.append(("text", f"new ({e[0]}) {self.env.class_name(g)};", here))
+                out.append(self.new_object(s[1], f"new ({e[0]}) {self.env.class_name(g)}", self.env.class_name(g), here))
             elif k == "atomic":
                 v = s[1]
                 if v.imm[2] == "cas":
@@ -2428,12 +2438,21 @@ class Emitter(Ctors):
                 e = self.cast(self.ex(s[1].a[0]), "std::function<void()>*")
                 out.append(("text", f"{self.p(e, 16)}->~function();", here))
             elif k == "copy16":
-                self.blocks = True
-                ty = f"Unk_Block<{s[1].imm:#x}>*"
+                if s[1].vt == 16:
+                    self.helpers.add("Unk_Block16")
+                else:
+                    self.blocks = True
+                ty = f"Unk_Block{s[1].vt or ''}<{s[1].imm:#x}>*"
                 x, y = (self.p(self.cast(self.ex(a), ty), 15) for a in s[1].a)
                 out.append(("text", f"*{x} = *{y};", here))
+            elif k == "call" and s[1].n in self.shape.cleared:
+                out.append(("text", self.cleared_loop(s[1]), here))
             elif k == "call":
                 t = self.call(s[1])[0]
+                if s[1].a and s[1].a[0].n in self.memory and self.memory[s[1].a[0].n] is s[1]:
+                    self.mention(t, here)
+                    out.append(self.new_object(s[1], t, self.env.callee(s[1].imm).cls, here))
+                    continue
                 out.append(("text", (t[2:-1] if t.startswith("&(") else t) + ";", here))      # an assignment
             elif k == "eval":
                 out.append(("text", self.cond(s[1])[0] + ";", here))
@@ -2444,6 +2463,9 @@ class Emitter(Ctors):
                     out.append(("text", "return;", here))
                 elif s[1].op in ("temp", "made", "either"):
                     out.append(("text", f"return {self.inline(s[1])[0]};", here))
+                elif self.by_reference and s[1].op == "callres":
+                    e = self.call(s[1].a[0], s[1])[0]
+                    out.append(("text", f"return {'*' if self.by_reference == 'result' else '&'}{e};", here))
                 elif s[1].op == "pair":
                     parts = [self.ex(x, t) for x, t in zip(s[1].a, self.pair)]
                     parts = [self.cast(e, t)[0] if e[2] != t and e[0] != "nullptr" and x.op != "const" else e[0]
@@ -2616,9 +2638,12 @@ class Emitter(Ctors):
         if self.types[nm] != cal.cls:
             return None
         if cal.kind == "dtor":
-            if nm not in self.once:
+            if nm not in self.once and self.opts.get("ends", True) is False:
                 return None
             self.callees[c.imm] = (cal, "void")
+            if nm not in self.once:
+                self.mention(nm, here)
+                self.ended.setdefault(nm, []).append(here)
             return ("text", "", here)       # its scope's end
         if nm in self.places or nm in self.once:
             nm = self.again(c.a[0], nm, here)
@@ -2756,6 +2781,10 @@ class Emitter(Ctors):
         self.vector_struct = False
         self.algorithms = self.cleared = self.blocks = self.iterators = self.funcs = False
         self.offsets = {}           # a stack object's name -> where it is
+        self.by_reference = None        # "result": the function returns a reference, "call": what it calls does
+        self.ended = {}             # an object -> where its destructor is called
+        self.memory = {}            # a call's result -> the constructor's call that builds an object there
+        self.temps_at = {}          # a statement's path -> where its temporaries are
         self.locals_ = set()        # the functions whose address isn't in the GOT
         self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
         self.once = set()
@@ -3225,6 +3254,8 @@ class Emitter(Ctors):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
         if self.opts.get("rtype"):
             return self.opts["rtype"]
+        if self.shape.untailed and (t := self.untailed_type(vals)) is not None:
+            return t
         if self.shape.table_type and all(v.op == "const" for v in vals):
             return self.shape.table_type
         if any(v.fp for v in vals):
@@ -3292,6 +3323,8 @@ class Emitter(Ctors):
                 raise LiftError("object built out of its scope")
         if self.opts.get("slots", True):
             decl = self.slots_order(decl)
+        if self.opts.get("braces", True):
+            out = self.in_blocks(out, decl)
         lines = []
         done = set()
         if self.marks:              # no `goto` may skip an initialisation
@@ -3324,6 +3357,15 @@ class Emitter(Ctors):
                     n = len(lines)
                     block(s[1], "    ", here)
                     lines[n:] = [ind + self.outlined(lines[n:])]
+                elif s[0] == "braces":
+                    for nm in s[2]:
+                        if nm not in done:
+                            done.add(nm)
+                            self.bare.add(self.types[nm])
+                            lines.append(f"{ind}{self.decl(self.types[nm], nm)};")
+                    lines.append(ind + "{")
+                    block(s[1], ind + "    ", here)
+                    lines.append(ind + "}")
                 elif s[0] == "scope":
                     if s is ss[-1]:
                         block(s[1], ind, here)

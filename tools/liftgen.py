@@ -66,6 +66,7 @@ VARIANTS = [
     {"inline_loads": False, "inline_calls": False},
     {"whiles": False},
     {"returns": False},
+    {"guards": True},
     {"flip": 1},
     {"flip": 2},
     {"flip": 3},
