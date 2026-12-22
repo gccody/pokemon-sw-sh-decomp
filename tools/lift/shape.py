@@ -27,7 +27,7 @@ PURE = {"rebase", "const", "add", "sub", "mul", "udiv", "sdiv", "and", "or", "xo
 CHEAP = {"local", "const", "arg", "phi", "addr", "got", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
-EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear")
+EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc")
 CALLS = ("call", "made")
 # what a registered object's destructor is made of (src/unsorted/registry/Unk_236d228.h)
 REGISTERED_VT, TABLE_LOCK, TABLE_WAKE, UNREGISTER = 0x236D228, 0x65F110, 0x5CF8E0, 0x3340
@@ -44,7 +44,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.o = {"inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
                   "place": False, "unthread": False, "dup": 8, "goto": False,
-                  "pre": True, "empties": True, "reroll": True, "ivs": True, "unrotate": True, "early": True, "vptrs": True, "pins": True, "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True, "nulls": True, "late": False, "mut": (), **(opts or {})}
+                  "pre": True, "empties": True, "reroll": True, "ivs": True, "unrotate": True, "early": True, "vptrs": True, "pins": True, "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True, "nulls": True, "bits": True, "equals": True, "funcs": True, "late": False, "mut": (), **(opts or {})}
         self.flips = 0
         self.ready = None           # the state before decide(), for the next `mut`
         self.memory = False         # the result is returned in memory (x8)
@@ -144,6 +144,73 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         for s in b.succ:
             s.pred = [b if p is last else p for p in s.pred]
         self.f.blocks = [x for x in self.f.blocks if x not in gone]
+
+    def functions(self):
+        """The inlined destructors of std::functions as one effect each, `unfunc` of the function's address:
+        `if (f == &buf) f->destroy(); else if (f) f->destroy_deallocate();`"""
+        def slot(x, p, q, n, k):
+            """Whether block x is just the call of slot n on p, which q also is, or reads the slot for block k's."""
+            if len(x.pred) != 1 or x.phis or x.term[0] not in ("goto", "tail"):
+                return False
+            c, want = (x.ops[-1], 3) if k is None and x.ops else (k.ops[0], 2) if k is not None else (None, 0)
+            if c is None or len(x.ops) != want or c.op != "call" or not c.snap:
+                return False
+            f, this = self.resolve(c.a[0]), self.resolve(c.a[1])
+            if k is not None:
+                f, this = (self.resolve(v.a[k.pred.index(x)]) if v.op == "phi" and v.blk is k else v for v in (f, this))
+            t = self.resolve(f.a[0]) if f.op == "load" and f.imm[0] == 8 * n else None
+            return t is not None and t.op == "load" and t.imm[0] == 0 and all(
+                self.resolve(o) in (p, q) for o in (t.a[0], this)) and not any(
+                self.resolve(v.a[0]) is c for v in self.f.vals() if v.op == "callres" and v.uses)
+
+        def place(v):
+            v, k = self.resolve(v), 0
+            while v.op == "add" and (c := self.resolve(v.a[1])).op == "const":
+                v, k = self.resolve(v.a[0]), k + c.imm
+            return v, k
+        for b in list(self.f.blocks):
+            c = self.resolve(b.term[1]) if b in self.f.blocks and b.term[0] == "cond" else None
+            if c is None or c.op != "cond" or c.imm not in (("eq", "sub"), ("ne", "sub")):
+                continue
+            p, q = (self.resolve(x) for x in c.a)
+            if p.op != "load" or q.op == "load" and p.imm[0] == 0:
+                p, q = q, p
+            if p.op != "load" or p.imm[1] != 8 or p not in b.ops or q.op == "const":
+                continue
+            at, k = place(p.a[0])
+            k += p.imm[0]
+            if place(q) != (at, k - 0x20):
+                continue
+            e, n = b.succ if c.imm[0] == "eq" else b.succ[::-1]
+            z = self.resolve(n.term[1]) if n.term[0] == "cond" and not n.ops and not n.phis and n.pred == [b] else None
+            if z is None or z.op != "cond" or z.imm not in (("eq", "sub"), ("ne", "sub")) or self.resolve(z.a[0]) is not p \
+                    or self.resolve(z.a[1]).op != "const" or self.resolve(z.a[1]).imm:
+                continue
+            j, m = n.succ if z.imm[0] == "eq" else n.succ[::-1]
+            k = e.succ[0] if e.succ and e.succ == m.succ and e.succ != [j] else None
+            if k is not None and (len(k.ops) != 1 or len(k.pred) != 2 or k.term[0] != "goto" or k.succ != [j]):
+                continue
+            if not slot(e, p, q, 4, k) or not slot(m, p, q, 5, k) or e.term[0] != m.term[0] or k is None and e.term[0] == "goto" and (
+                    e.succ != [j] or m.succ != [j]):
+                continue
+            after = b.ops[b.ops.index(p) + 1:]
+            if any(v.op in EFFECTS for v in after):
+                continue
+            v = Val("unfunc", [q], 8, blk=b)
+            v.n, v.pc = max([p.n, *(x.n for x in after)]) + 0.5, p.pc
+            b.ops.append(v)
+            gone = (e, n, m, k)
+            self.spent.add(p)
+            keep = [j.pred.index(n)]
+            keep += [i for i, x in enumerate(j.pred) if x not in gone]
+            for phi in j.phis:
+                phi.a = [phi.a[i] for i in keep]
+                if len(phi.a) == 1:
+                    phi.op = "copy"
+            j.phis = [x for x in j.phis if x.op == "phi"]
+            j.pred = [b if i == keep[0] else j.pred[i] for i in keep]
+            b.term, b.succ = ("goto",), [j]
+            self.f.blocks = [x for x in self.f.blocks if x not in gone]
 
     def rebase(self):
         """A this-adjusting thunk with its function inlined: the object starts before the argument.
@@ -839,6 +906,33 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             self.clean()
             self.order()
 
+    def equals(self):
+        """Where `self->f == self` held, clang would have used `self` for a pointer read before the test:
+        the source reads the member again (std::function's destructor)."""
+        done = False
+        for b in self.f.blocks:
+            c = b.term[1] if b.term[0] == "cond" else None
+            if c is None or c.op != "cond" or c.imm not in (("eq", "sub"), ("ne", "sub")) or c.w != 4 and c.a[0].w != 8:
+                continue
+            p, q = c.a
+            e = b.succ[0] if c.imm[0] == "eq" else b.succ[1]
+            if p.op != "load" or q.op == "const" or q.op != "arg" and not (q.op == "load" and q.n < p.n) or p.w != 8 or e.pred != [b] \
+                    or p.blk is None or any(x.op in EFFECTS and x.n > p.n for x in b.ops) or p.blk is not b:
+                continue
+            uses = [u for u in p.uses if u.blk is e and u.op != "phi"]
+            if not uses:
+                continue
+            v = Val("load", list(p.a), p.w, p.imm, p.fp, e)
+            v.pc, v.n = uses[0].pc, min(u.n for u in uses) - 0.5
+            for u in uses:
+                u.a = [v if x is p else x for x in u.a]
+            e.ops.append(v)
+            e.ops.sort(key=lambda x: x.n)
+            done = True
+        if done:
+            self.clean()
+            self.order()
+
     # ---- the arguments of virtual calls
     def vcalls(self):
         """Which of x1..x7, s0/d0..d7 a call through a pointer passes: up to the last
@@ -940,6 +1034,18 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                 x.uses.append(v)
         for b in self.f.blocks:
             b.ops = [v for v in b.ops if v.n in seen]
+
+    def bits(self):
+        """`mvn w8, w0 ; and w0, w8, #1` is `!f()` of a bool."""
+        def leaf(x, depth=0):
+            return x.op in ("callres", "arg") or x.op == "load" and x.imm[1] == 1 or x.op == "phi" and depth < 4 and all(
+                leaf(y, depth + 1) or y.op == "const" and y.imm in (0, 1) for y in x.a) or x.op in ("and", "or", "xor", "trunc", "zext") and all(
+                leaf(y, depth + 1) for y in x.a)
+        for v in list(self.all):
+            if v.op == "and" and v.a[1].op == "const" and v.a[1].imm == 1 and v.a[0].op == "not" and leaf(v.a[0].a[0]):
+                x = Val("and", [v.a[0].a[0], v.a[1]], v.w, None, False, v.blk)
+                x.pc = v.pc
+                v.op, v.a = "xor", [x, v.a[1]]
 
     def phi_widths(self):
         phis = [v for v in self.all if v.op == "phi" and not v.fp]
@@ -1052,7 +1158,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             return
 
         def junk(v, r):
-            return v.op in ("undef", "init") or v.op == "arg" and v.imm == r or v.op == "callres"
+            return v.op in ("undef", "init") or v.op == "arg" and v.imm == r or v.op == "callres" or v in self.spent
         x_set = any(not junk(v, "x0") for s in x for v in s)
         d_set = any(not junk(v, "d0") for s in d for v in s)
         d_ok = d_set and all(v.op != "undef" for s in d for v in s)
@@ -1262,7 +1368,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         """Whether all that b computes can be written inside its condition."""
         c = b.term[1]
         for v in b.ops:
-            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "make", "pick", "release"):
+            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "make", "pick", "release"):
                 return False
         inside = set()
 
@@ -1512,6 +1618,13 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.termed = {b.term[1].n for b in self.f.blocks if b.term[0] in ("cond", "ret", "switch") and b.term[1] is not None}
         end = 1 << 60
         blocks = self.f.blocks
+        for v in self.all:
+            if v.op == "callres":
+                v.blk = v.a[0].blk      # its own may have gone into the call's
+        ends = {}
+        for b in blocks:
+            if len(b.term) > 1 and hasattr(b.term[1], "n"):
+                ends.setdefault(b.term[1].n, set()).add(b)
         by_blk = {}
         for v in self.all:
             by_blk.setdefault(v.blk, []).append(v)
@@ -1526,19 +1639,20 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             """(block, n) of the statement that ends up evaluating v, None if several."""
             if v.op == "phi":
                 return ("phi", end)
-            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "release"):
+            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "unfunc", "release"):
                 return (v.blk, v.n)
             if v.op == "call":
                 return (v.blk, v.n)
             us = v.uses
-            if not us:
-                return (v.blk, end)   # the terminator's
+            if not us:                  # a terminator's
+                at = ends.get(v.n, (v.blk,))
+                return (next(iter(at)), end) if len(at) == 1 else None
             ps = {position(u) for u in us}
             return ps.pop() if len(ps) == 1 else None
 
         first = set()
         # in reverse program order, so that users are decided first
-        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "make", "pick", "release")), key=lambda v: -v.n)
+        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "unfunc", "make", "pick", "release")), key=lambda v: -v.n)
         for v in vals:
             if v.op == "rebase" or v.n in self.pinned and self.o["pins"]:
                 self.mat.add(v.n)
@@ -1750,12 +1864,15 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         return self.tree()
 
     def prepare(self):
+        self.spent = set()          # what only an effect of functions() read
         self.statics()
         self.kinds()
         self.vcalls()
         self.vinits()
         self.unregisters = False
         self.registered()
+        if self.o["funcs"]:
+            self.functions()
         self.rebase()
         if self.o["rejoin"]:
             self.rejoin()
@@ -1769,6 +1886,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.temporaries()
         self.clean()
         self.phi_widths()
+        if self.o["bits"]:
+            self.bits()
         self.clean()
         self.growth()
         for v in self.all:
@@ -1792,6 +1911,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             self.unrotate()
         if self.o["pre"]:
             self.reloads()
+        if self.o["equals"]:
+            self.equals()
         if self.parents:
             self.merge_chains()
             self.order()
@@ -1920,7 +2041,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         for v in vals:
             if v is tail:
                 continue
-            if v.op in ("store", "vinit", "copy16", "clear", "release"):
+            if v.op in ("store", "vinit", "copy16", "clear", "unfunc", "release"):
                 out.append((v.op, v))
             elif v.op in ("make", "pick"):
                 out.append((v.op, v))
@@ -2308,6 +2429,6 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "make", "pick", "release"):
+        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "make", "pick", "release"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))

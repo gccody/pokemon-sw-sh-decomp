@@ -198,6 +198,9 @@ class Emitter:
                             and self.opts.get("nests", True):
                         self.struct(x.a[0]).nests.setdefault(x.a[1].imm, v.imm)
                 continue
+            if v.op == "unfunc":
+                self.node(v.a[0]).ptr = True
+                continue
             if v.op == "getter":
                 self.struct(v).named = "Unk_239a418_Type"
                 f = self.struct(v).fields.setdefault((0, 8), T())
@@ -442,21 +445,33 @@ class Emitter:
     def pointerish(self, v):
         return v.op in ("got", "addr", "local") or self.node(v).ptr
 
-    def bool_uses(self, v):
-        """Every use of v reads bit 0 alone."""
+    def bool_uses(self, v, seen=()):
+        """Every use of v reads bit 0 alone, if only through a variable or `|`."""
         if not v.uses:
-            return v.op == "callres" and v.blk is not None and False
+            return False
         for u in v.uses:
-            if u.op == "bit" and u.imm[0] == 0:
+            if u.n in seen or u.op == "bit" and u.imm[0] == 0:
                 continue
             if u.op == "and" and u.a[1].op == "const" and u.a[1].imm == 1:
                 continue
-            if u.op == "xor" and u.a[1].op == "const" and u.a[1].imm == 1 and self.bool_uses(u):
+            if u.op == "xor" and u.a[1].op == "const" and u.a[1].imm != 1:
+                return False
+            if u.op == "call" and not u.snap and self.bool_param(u, v):
                 continue
-            if u.op in ("trunc", "zext") and self.bool_uses(u):
+            if (u.op in ("trunc", "zext", "phi", "and", "or", "xor") or u.op == "select" and v is not u.a[0]) and \
+                    self.bool_uses(u, (*seen, v.n, u.n)):
                 continue
             return False
         return True
+
+    def bool_param(self, c, v):
+        """Whether the call c takes v as a bool."""
+        try:
+            cal = self.env.callee(c.imm)
+        except LiftError:
+            return False
+        ps = [None] * bool(cal.cls and not cal.static) + list(cal.params)
+        return any(x is v for x in c.a) and all(p == "bool" for p, x in zip(ps, c.a) if x is v)
 
     def low_uses(self, v):
         """8, 16 or -8... when every use of v keeps only that many low bits, else None."""
@@ -1828,6 +1843,10 @@ class Emitter:
             elif k == "clear":
                 self.cleared = True
                 out.append(("text", f"memset({self.ex(s[1].a[0], 'void*')[0]}, 0, {s[1].imm:#x});", here))
+            elif k == "unfunc":
+                self.funcs = True
+                e = self.cast(self.ex(s[1].a[0]), "std::function<void()>*")
+                out.append(("text", f"{self.p(e, 16)}->~function();", here))
             elif k == "copy16":
                 self.blocks = True
                 ty = f"Unk_Block<{s[1].imm:#x}>*"
@@ -2079,7 +2098,7 @@ class Emitter:
         self.starts = {}
         self.result = None
         self.placement = False
-        self.cleared = self.blocks = self.iterators = False
+        self.cleared = self.blocks = self.iterators = self.funcs = False
         self.offsets = {}           # a stack object's name -> where it is
         self.locals_ = set()        # the functions whose address isn't in the GOT
         self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
@@ -2362,6 +2381,11 @@ class Emitter:
                 if t == "u64" and (v := self.f.args.get(r)) is not None and v.moved == "w" and v.uses
                 and all(u.op == "trunc" for u in v.uses)]
 
+    def bool_args(self):
+        """The parameters declared as numbers of which the code reads bit 0 alone."""
+        return [i for i, (r, t) in enumerate(zip(self.sig.regs(), self.sig.params))
+                if t in ("u64", "u32", "u8") and (v := self.f.args.get(r)) is not None and v.uses and self.bool_uses(v)]
+
     def return_type(self):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
         if self.opts.get("rtype"):
@@ -2622,6 +2646,8 @@ class Emitter:
             d.raw[nm] = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Grow": GROW}[nm]
         if self.classy or self.helpers:
             d.raw["Unk_239a418_Count"] = COUNT
+        if self.funcs:
+            d.includes.add("<functional>")
         if self.cleared:
             d.includes.add("<string.h>")
         if self.iterators:

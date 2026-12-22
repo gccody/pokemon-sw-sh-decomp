@@ -594,3 +594,44 @@ def test_members_a_thunk_addresses_from_its_this():
     words[0], words[2] = 0xAA0003F3, ldr_x(8, 19, 0x18)     # mov x19, x0; ldr x8, [x19, #0x18]
     env.img = struct.pack("<4I", *words)
     assert Real.adjusted(env, 1) == {(0x48, 0x60): False}
+
+
+def bl(i, a):
+    return 0x94000000 | (a - ADDR - 4 * i) // 4 & 0x3FFFFFF
+
+
+def test_not_of_a_bool_call():
+    # f(); mvn w8, w0; and w0, w8, #1
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), 0x2A2003E8, 0x12000100, 0xA8C17BFD, RET]
+    text, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "bool Unk_2000(void*);" in text and "return !Unk_2000(a0);" in func
+
+
+def test_byte_passed_to_a_bool_parameter():
+    # ldr x8, [x0, #0x10]; ldrb w0, [x8]; b f
+    words = [ldr_x(8, 0, 0x10), 0x39400100, 0x14000000 | (CALLEE - ADDR - 8) // 4]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["bool"])}}
+    text, _ = lift(words, ["void*"], **env)
+    assert "bool* field_10;" in text
+
+
+def test_parameter_of_which_only_bit_0_is_read():
+    # tbz w1, #0, end; str xzr, [x0]; and with w1 stored whole
+    for words, want in (([0x36000041, str_x(31, 0, 0), RET], [1]), ([str_w(1, 0, 0), RET], [])):
+        env = Env(Sig("Unk_1000", ["void*", "u32"]))
+        f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+        e = Emitter(f, env, None)
+        e.run()
+        assert e.bool_args() == want
+
+
+def test_destructor_of_a_std_function():
+    # mov x8, x0; ldr x0, [x0, #0x20]; if (x0 == x8) x0->vf4(); else if (x0) x0->vf5();
+    words = [0xAA0003E8, ldr_x(0, 0, 0x20), 0xEB08001F, 0x540000A0, cbz_x(0, 7), ldr_x(8, 0, 0), ldr_x(1, 8, 0x28), 0xD61F0020,
+             ldr_x(8, 0, 0), ldr_x(1, 8, 0x20), 0xD61F0020, RET]
+    text, func = lift(words, ["void*"])
+    assert "#include <functional>" in text and "->~function();" in func and "if (" not in func
+    # with the slots the other way round it's something else, and the member is read again where it's `self`
+    words[6], words[9] = words[9], words[6]
+    _, func = lift(words, ["void*"])
+    assert "~function" not in func and "self->field_20->vf5()" in func

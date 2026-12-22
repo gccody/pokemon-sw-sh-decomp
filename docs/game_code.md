@@ -4120,6 +4120,18 @@ The sixth batch added:
 - **Loops that step back**: `T* q = p - 1; q->...; p = q;`, with the members at
   negative offsets of the old pointer.
 
+After it, from reading near misses one by one:
+
+- **Bools.** `mvn w8, w0 ; and w0, w8, #1` is `!f()`, and a callee, member or
+  parameter of which only bit 0 is read is a `bool`, also through a variable,
+  `|` or a call that takes one. Passed as a `u8` instead, clang adds
+  `cmp w8, #0 ; cset w1, ne`.
+- **`std::function`.** `f == &buf ? f->vf4() : f ? f->vf5()`, with the buffer
+  0x20 bytes before the pointer, is libc++'s destructor (`~function()`).
+- **A pointer that equals another.** clang uses the older of two values that
+  compared equal. Where the original still uses the newer one, a member, the
+  source reads the member again.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.
 
