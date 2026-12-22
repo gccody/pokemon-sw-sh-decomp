@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import gc
 import json
 import multiprocessing
 import os
@@ -46,6 +47,7 @@ SYMS = None
 ORIG = ORIG2 = None
 LAST = [None]     # the last Emitter
 GRAPHS = [None, None, None]     # the last function with a `mut`: its key, graph and Shaper
+BUILT: dict = {}  # the last function's graphs, by the options that building one depends on
 FLAGS: dict[str, list[str]] = {}
 
 # area -> a source whose compile command the area's code uses
@@ -147,6 +149,21 @@ def model_command(area: str) -> list[str]:
     return FLAGS[area]
 
 
+def graph(addr: int, code: bytes, *how):
+    """The function's graph, to be changed: a copy of the one built for the first options that need it."""
+    if BUILT.get("addr") != addr:
+        BUILT.clear()
+        BUILT["addr"] = addr
+    if how not in BUILT:
+        try:
+            BUILT[how] = Builder(code, addr, ENV, *how).run()
+        except LiftError as e:
+            BUILT[how] = e
+    if isinstance(BUILT[how], LiftError):
+        raise BUILT[how].with_traceback(None)
+    return BUILT[how].clone()
+
+
 def lift(addr: int, opts=None):
     """(declarations, function) for the function at addr (absolute)."""
     size = ENV.sizes[addr - BASE]
@@ -159,8 +176,7 @@ def lift(addr: int, opts=None):
             f, shape = GRAPHS[1:]
         else:
             GRAPHS[0] = None
-            f, shape = Builder(code, addr, ENV, opts.get("undup", True), opts.get("tails", True),
-                               opts.get("copy", 0x18)).run(), None
+            f, shape = graph(addr, code, opts.get("undup", True), opts.get("tails", True), opts.get("copy", 0x18)), None
         LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
         if opts.get("mut") and e.shape.ready is None:
             GRAPHS[:] = key, f, e.shape
@@ -832,6 +848,10 @@ def main(argv=None) -> int:
         model_command(area)
     results = {}
     BUDGET[0], PLAIN[0] = args.climb, args.plain
+    # what's loaded stays, so the workers' collector needn't look at it (nor copy its pages)
+    gc.collect()
+    gc.freeze()
+    gc.set_threshold(100_000, 20)
     with multiprocessing.Pool(args.jobs) as pool:
         for i, (a, r) in enumerate(pool.imap_unordered(_job, cands, chunksize=4)):
             results[a] = r

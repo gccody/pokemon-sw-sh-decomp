@@ -131,7 +131,7 @@ class Refs:
 
     def diamonds(self):
         """Each null check and count as one effect; the slots that are released."""
-        slots, read = {}, None
+        slots, read, readings = {}, None, None
         for b in list(self.f.blocks):
             if b not in self.f.blocks or b.term[0] != "cond":
                 continue
@@ -145,8 +145,11 @@ class Refs:
                 continue
             i = j.pred.index(a)
             i0 = j.pred.index(b)
-            if any(self.resolve(p.a[i]) is not self.resolve(p.a[i0]) and self.used(p) for p in j.phis):
-                continue
+            differ = [p for p in j.phis if self.resolve(p.a[i]) is not self.resolve(p.a[i0])]
+            if differ:
+                readings = readings or self.readings()      # until something changes
+                if any(p in readings for p in differ):
+                    continue
             slot, clear = k
             if slot == 3:
                 if clear is None or self.frame(clear.a[0]) is None:
@@ -182,7 +185,7 @@ class Refs:
                     p.op = "copy"
             j.phis = [p for p in j.phis if p.op == "phi"]
             j.pred = [x for x in j.pred if x is not a]
-            read = True
+            read, readings = True, None
         if read:
             used = {self.resolve(x).n for v in self.f.vals() if v.blk is None or v.blk in self.f.blocks for x in (
                 *v.a, *([v.sret] if v.sret is not None else []))}
