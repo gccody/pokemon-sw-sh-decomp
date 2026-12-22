@@ -294,6 +294,14 @@ def decoded(addr: int) -> list:
     return A.decode(ENV.img, addr - BASE, ENV.sizes[addr - BASE], BASE)
 
 
+def resize(addr: int, opts):
+    """Gives the function at addr the integer parameters of `opts` (`widths`: (index, type) of each other one)."""
+    if (opts or {}).get("widths"):
+        ENV.widths[addr - BASE] = dict(opts["widths"])
+    else:
+        ENV.widths.pop(addr - BASE, None)
+
+
 def lift(addr: int, opts=None):
     """(declarations, function) for the function at addr (absolute)."""
     size = ENV.sizes[addr - BASE]
@@ -305,6 +313,7 @@ def lift(addr: int, opts=None):
     if "instance" in opts:
         d = Decls()
         return d, INSTANCES.source(addr, opts["instance"], d)
+    resize(addr, opts)
     while True:
         (ENV.typed.add if opts.get("typed") else ENV.typed.discard)(addr - BASE)
         ENV.wider.pop(addr - BASE, None)
@@ -443,6 +452,9 @@ def compare(obj: Path, addr: int, opts=None) -> tuple[bool, float, list[str], ob
         if "wider" in o:
             ENV.wider[addr - BASE] = o["wider"]
         row = replace(row, name=ENV.symbol(addr))
+    elif row.name and (opts or {}).get("widths"):
+        resize(addr, opts)
+        row = replace(row, name=ENV.symbol(addr))
     cfs = check.read_object(obj, "t.cpp")
     for cf in cfs:
         if (row.name in (cf.name, *cf.aliases)) if row.name else unnamed_row(cf.name) is row:
@@ -507,6 +519,55 @@ def compare_one(cf, row, cfs) -> tuple[bool, float, list[str]]:
 ERRORS = (RecursionError, KeyError, IndexError, ValueError, AttributeError, TypeError, StopIteration)
 
 
+def in_class(addr: int, area: str) -> tuple:
+    """How the destructors are spelled that go in the class of the function at addr (lift/bodies.py): the options that
+    each matched with, or came nearest with, on its own."""
+    p = ENV.classes.plan(addr - BASE)
+    if p is None or p.chain is None or addr - BASE in ENV.destroys:
+        return ()
+    at, out = p.chain[1], {}
+    while at in ENV.destroys and ENV.destroys[at] not in out:
+        r = attempt(at + BASE, area)[1]
+        if 0.7 <= r[1] < 0.99:
+            r = attempt(at + BASE, area, None, 40)[1]
+        if len(r) < 5 or not r[4]:
+            how = {}
+        else:
+            how = {k: v for k, v in r[4].items() if k not in ("holes", "types", "dtor")}
+        out[ENV.destroys[at]] = tuple(sorted(how.items()))
+        try:
+            lift(at + BASE, {**how, "types": False})
+        except (LiftError, *ERRORS):
+            break
+        if LAST[0].base_call is None:
+            break
+        at = LAST[0].base_call.imm - BASE
+        if ENV.destroys.get(at) not in p.chain[4]:
+            break
+    return tuple(sorted(out.items()))
+
+
+def resized(run, best):
+    """Tries the best spelling with its integer parameters as other types, one parameter after the other: what a
+    caller leaves in a register's high bits, and which copies clang makes, depends on them. The result once one is
+    complete (`run`)."""
+    for i, t in enumerate(best()[2].sig.params if isinstance(best()[2], Emitter) else ()):
+        opts, addr = best()[4], best()[2].f.addr
+        if t not in INTS or not ENV.resizable(addr, opts.get("plain")) or opts.get("insert") or "instance" in opts:
+            continue
+        if t == "u64" and ENV.matched_callers(addr - BASE):       # retype.py has their declarations changed
+            continue
+        have = dict(opts.get("widths", ()))
+        some = INTS[:4] if ENV.matched_callers(addr - BASE) else INTS
+        r = run([{**opts, "widths": tuple(sorted({**have, i: x}.items()))} for x in some if x != t])
+        if r is not None:
+            return r
+    return None
+
+
+INTS = ("bool", "u8", "u16", "u32", "u64")
+
+
 def attempt(addr: int, area: str, variants=None, budget: int = 0):
     """Every variant of one function: (addr, (matches, similarity, why, text, options)).
     A batch per compiler run, then what a small change of the best one brings (search.py),
@@ -516,6 +577,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     ENV.wider.clear()
     ENV.typed.clear()           # what the last function was called with is no evidence for this one
     code = ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]]
+    small = len(code) <= 4 * search.SMALL           # one other instruction changes most of the score
     target = search.Target(code)
     cmd = model_command(area)
 
@@ -653,7 +715,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                     return addr, r
                 if not seen:
                     return addr, (False, -1.0, why, None)
-            if scored and max(x[0] for x in scored) < 0.45:
+            if scored and max(x[0] for x in scored) < 0.45 and not small:
                 break               # not a question of spelling
         if not scored:
             text = next(iter(seen), None)
@@ -665,20 +727,26 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         # what changed something, on top of the best
         for _ in range(2):
             best = max(scored, key=lambda x: x[0])
-            if variants or QUICK[0] or best[0] < 0.6 or len(scored) + len(broken) < 2:
+            if variants or QUICK[0] or best[0] < 0.6 and not small or len(scored) + len(broken) < 2:
                 break
             r = run([{**best[4], **o} for o in [x[4] for x in sorted(scored, key=lambda x: -x[0])[:24]] + broken[:16]])
             if r is not None:
                 return addr, r
             if max(x[0] for x in scored) == best[0]:
                 break
+        first = max(scored, key=lambda x: x[0])
+        if not variants and (r := resized(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
+            return addr, r
         best = max(scored, key=lambda x: x[0])
         n, cd, e, text, opts = best
-        if budget and n >= 0.7:
+        if budget and (n >= 0.7 or small):
             n, opts, text = search.climb(lifted, opts, (n, cd, e, addr, text), target, codes, budget)
+            if small and n < 1.0 and first is not best:         # the parameters may be right as they were
+                n, opts, text = max((n, opts, text), search.climb(lifted, first[4], (*first[:3], addr, first[3]), target, codes, budget),
+                                    key=lambda x: x[0])
         r = whole(text, opts)
-        if budget and r and not r[0] and "_ZTh" in r[2] and addr - BASE in ENV.destroys:
-            r = holes(opts) or r
+        if r and not r[0] and "_ZTh" in r[2] and (given or budget and addr - BASE in ENV.destroys):
+            r = nested(opts) or r
         return addr, r or (False, n, "", text, opts)
 
 
@@ -878,7 +946,7 @@ def declared(a: int, opts) -> str | None:
     from dataclasses import replace
     if "insert" in opts:
         types = inserts.params(opts, a, ENV)
-    elif opts.get("typed") or any(m[0] == "param" for m in opts.get("mut", ())):
+    elif opts.get("typed") or opts.get("widths") or any(m[0] == "param" for m in opts.get("mut", ())):
         try:
             lift(a, opts)
         except (LiftError, *ERRORS):
@@ -939,8 +1007,10 @@ def cmd_write(args) -> int:
     # a placeholder that has a name, `void*` first, and isn't one: its callers are to be told
     ENV.typed |= {a - BASE for a in found if found[a].get("typed")}
     ENV.wider.update({a - BASE: found[a]["wider"] for a in found if "wider" in found[a]})
-    names = {a: ENV.symbol(a) for a in sorted(found) if ENV.by_addr[a - BASE].name
-             and (found[a].get("typed") and ENV.typable(a) or "wider" in found[a])}
+    for a in found:
+        resize(a, found[a])
+    names = {a: n for a in sorted(found) if ENV.by_addr[a - BASE].name and (
+        found[a].get("typed") and ENV.typable(a) or {"wider", "widths"} & {*found[a]}) and (n := ENV.symbol(a)) != ENV.by_addr[a - BASE].name}
     if names:
         out = ROOT / "build" / "cache" / "lift-retypes.csv"
         out.write_text("Address,Name\n" + "".join(f"{a:#x},{n}\n" for a, n in names.items()))
@@ -950,6 +1020,7 @@ def cmd_write(args) -> int:
             del found[a]
             ENV.typed.discard(a - BASE)
             ENV.wider.pop(a - BASE, None)
+            ENV.widths.pop(a - BASE, None)
     # what a destructor's definition compiles to besides it isn't written again
     for a in list(found):
         if a in found and (syms := promised(a, found[a])):

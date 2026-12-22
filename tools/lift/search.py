@@ -113,6 +113,7 @@ class Target:
         return out
 
 
+SMALL = 32          # instructions: every single change is tried first
 INCLUDE = re.compile(r'^#include .*\n', re.M)
 GLOBAL = re.compile(r"^(?:inline )?void\*? operator (?:new|delete).*\n", re.M)     # can't be declared in a namespace
 CHAIN = re.compile(r"^(?:inline )?((?:namespace \w+ \{ ?)+)", re.M)
@@ -236,6 +237,21 @@ def climb(lift, opts, first, target, compile_, budget: int, seed: int = 0):
     best = (score, opts, text)
     seen = {text}
     idle = 0
+    # of a small function every single change first
+    singles = [*dict.fromkeys(x for _, x in sites(e, start))] if len(target.words) <= 3 * SMALL else []
+    base = tuple(opts.get("mut", ()))
+    for k in range(0, len(singles), WIDTH):
+        cands = []
+        for x in singles[k:k + WIDTH]:
+            r = lift({**opts, "mut": (*base, x)})
+            if r is not None and r[0] not in seen:
+                seen.add(r[0])
+                cands.append((r[2], *r[:2]))
+        for (new, t, em), cd in zip(cands, compile_([c[1] for c in cands]) if cands else ()):
+            if cd is not None and (s := target.score(cd)) > score:
+                score, code, e, best = s, cd, em, (s, new, t)
+                if s == 1.0:
+                    return best
     while budget > 0 and idle < 8:
         near = target.near(code)
         ss = sites(e, start)
