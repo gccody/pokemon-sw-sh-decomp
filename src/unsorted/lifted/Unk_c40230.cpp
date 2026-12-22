@@ -526,7 +526,7 @@ PKMN_OFFSET_ASSERT(Unk_c4cd20_Self, field_2d0, 0x2d0);
 PKMN_OFFSET_ASSERT(Unk_c4cd20_Self, field_2d8, 0x2d8);
 PKMN_OFFSET_ASSERT(Unk_c4cd20_Self, field_2e0, 0x2e0);
 PKMN_OFFSET_ASSERT(Unk_c4cd20_Self, field_2e8, 0x2e8);
-bool Unk_1367890(void*, u16, u32);
+bool Unk_1367890(void*, u16, u16);
 u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 bool Unk_1351510(u64, void*, void*, void*);

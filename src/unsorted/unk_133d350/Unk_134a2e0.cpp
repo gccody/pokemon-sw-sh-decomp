@@ -60,7 +60,7 @@ u32 Unk_762930_call(const Unk_762930* self);
 u16 Unk_762940_call(const Unk_762940* self);
 
 // 0x7101367890
-bool Unk_1367890(void* self, u16 id, u32 arg2);
+bool Unk_1367890(void* self, u16 id, u16 arg2);
 
 // 0x7100ead110: a random seed (8 random bytes from the SDK).
 u64 Unk_ead110();

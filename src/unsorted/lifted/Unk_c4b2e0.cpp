@@ -174,7 +174,7 @@ struct Unk_23f41d0 {
     }
 };
 void Unk_683640(void*, void*, void*);
-void Unk_684810(void*, void*, u64, u64, u64, u64);
+void Unk_684810(void*, void*, u32, u64, u64, u64);
 void Unk_685230_set(Unk_685230*, u64);
 void Unk_602930(void*, void*);
 void Unk_c4bec0(void*);

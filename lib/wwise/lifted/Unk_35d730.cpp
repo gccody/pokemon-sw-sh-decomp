@@ -3,10 +3,9 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_35d730_Self_310;
-struct Unk_23806d8_0 {
+struct Unk_2382488_0 {
     virtual void vf0();
-    virtual ~Unk_23806d8_0() {}
+    virtual ~Unk_2382488_0() {}
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -29,32 +28,36 @@ struct Unk_23806d8_0 {
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
-    virtual void vf25();
     u8 _8[0x8];
 };
-struct Unk_23806d8_10 {
+struct Unk_2382488_10 {
     virtual void vf10_0();
 };
-struct Unk_23806d8_18 {
-    virtual ~Unk_23806d8_18() {}
-    virtual void vf18_2();
+struct Unk_2382488_18 {
+    virtual ~Unk_2382488_18() {}
+    virtual void vf10();
     virtual void vf18_3();
     virtual void vf18_4();
     virtual void vf18_5();
     virtual void vf18_6();
-    virtual void vf18_7();
+    virtual void vf3();
     virtual void vf18_8();
     virtual void vf18_9();
-    virtual void vf18_10();
+    virtual void vf18();
     virtual void vf18_11();
     virtual void vf18_12();
-    virtual void vf18_13();
+    virtual void vf22();
 };
-struct Unk_23806d8 : Unk_23806d8_0, Unk_23806d8_10, Unk_23806d8_18 {
-    ~Unk_23806d8();
+struct Unk_2382488 : Unk_2382488_0, Unk_2382488_10, Unk_2382488_18 {
+    ~Unk_2382488();
     u8 _20[0x288];
     u64 _2a8;
     u8 _2b0[0x10];
+};
+struct Unk_35d730_Self_310;
+struct Unk_23806d8 : Unk_2382488 {
+    ~Unk_23806d8();
+    virtual void vf25();
     void* field_2c0;
     u8 _2c8[0x30];
     u64 _2f8;
@@ -71,16 +74,13 @@ struct Unk_35d730_Self_310 {
     virtual void vf3();
 };
 void Unk_35b5d0(void*);
-void Unk_38b5d0(void*);
 
 // 0x710035d730
 Unk_23806d8::~Unk_23806d8() {
-    Unk_35d730_Self_310* p0 = field_310;
-    p0->vf3();
-    void* p1 = field_2c0;
-    if (p1 != nullptr) {
-        Unk_35b5d0(p1);
+    field_310->vf3();
+    void* p0 = field_2c0;
+    if (p0 != nullptr) {
+        Unk_35b5d0(p0);
         field_2c0 = nullptr;
     }
-    Unk_38b5d0(this);
 }

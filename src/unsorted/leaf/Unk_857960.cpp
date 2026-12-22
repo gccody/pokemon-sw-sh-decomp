@@ -2459,126 +2459,126 @@ void Unk_85a760_call(void* self, u64 value) {
     Unk_85a490(self, value, 4, 0xa3);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b0e0
 void Unk_85b0e0_call(void* self, u64 value) {
     Unk_85b210(self, value, 9, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b310
 void Unk_85b310_call(void* self, u64 value) {
     Unk_85b210(self, value, 0xa, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b320
 void Unk_85b320_call(void* self, u64 value) {
     Unk_85b210(self, value, 0xc, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b330
 void Unk_85b330_call(void* self, u64 value) {
     Unk_85b210(self, value, 0xb, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b340
 void Unk_85b340_call(void* self, u64 value) {
     Unk_85b210(self, value, 0xe, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b350
 void Unk_85b350_call(void* self, u64 value) {
     Unk_85b210(self, value, 1, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b360
 void Unk_85b360_call(void* self, u64 value) {
     Unk_85b210(self, value, 3, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b370
 void Unk_85b370_call(void* self, u64 value) {
     Unk_85b210(self, value, 4, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b380
 void Unk_85b380_call(void* self, u64 value) {
     Unk_85b210(self, value, 2, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b390
 void Unk_85b390_call(void* self, u64 value) {
     Unk_85b210(self, value, 0xd, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b3a0
 void Unk_85b3a0_call(void* self, u64 value) {
     Unk_85b210(self, value, 6, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b3b0
 void Unk_85b3b0_call(void* self, u64 value) {
     Unk_85b210(self, value, 5, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b3c0
 void Unk_85b3c0_call(void* self, u64 value) {
     Unk_85b210(self, value, 7, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b3d0
 void Unk_85b3d0_call(void* self, u64 value) {
     Unk_85b210(self, value, 0xf, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b3e0
 void Unk_85b3e0_call(void* self, u64 value) {
     Unk_85b210(self, value, 0x10, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b3f0
 void Unk_85b3f0_call(void* self, u64 value) {
     Unk_85b210(self, value, 8, 0);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b400
 void Unk_85b400_call(void* self, u64 value) {
     Unk_85b210(self, value, 0, 1);
 }
 
-void Unk_85b210(void*, u32, u32, bool);
+void Unk_85b210(void*, u32, u8, bool);
 
 // 0x710085b410
 void Unk_85b410_call(void* self, u64 value) {

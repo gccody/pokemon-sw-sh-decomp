@@ -18,17 +18,6 @@ struct Unk_10cb1a0_Self {
     Unk_10cb1a0_Self_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_10cb1a0_Self, field_8, 0x8);
-struct Unk_10cb1e0_Self_8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(u64, u64, u64);
-};
-struct Unk_10cb1e0_Self {
-    u8 _0[0x8];
-    Unk_10cb1e0_Self_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_10cb1e0_Self, field_8, 0x8);
 struct Unk_10cb4c0_Self {
     u8 _0[0x6c];
     u32 field_6c;
@@ -55,12 +44,6 @@ void Unk_10cb1a0(void* a0, u64 a1) {
     if (self->field_8->vf2(a1, 8) == 0) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-}
-
-// 0x71010cb1e0
-void Unk_10cb1e0(void* a0, u64 a1, u64 a2) {
-    Unk_10cb1e0_Self* self = static_cast<Unk_10cb1e0_Self*>(a0);
-    self->field_8->vf3(a1, a2, 8);
 }
 
 // 0x71010cb4c0

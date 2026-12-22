@@ -295,7 +295,7 @@ void Unk_c4b020(void*, u32, u64, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 void Unk_683670_set(Unk_683670*, const Unk_683670_arg1*);
 void Unk_683640(void*, void*, void*);
-void Unk_684810(void*, void*, u64, u64, u64, u64);
+void Unk_684810(void*, void*, u32, u64, u64, u64);
 void Unk_685230_set(Unk_685230*, u64);
 void Unk_602930(void*, void*);
 void Unk_c46970(void*);

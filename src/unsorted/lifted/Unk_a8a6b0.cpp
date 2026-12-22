@@ -79,7 +79,7 @@ u32 Unk_ab3af0_getField5cc(const Unk_ab3af0*);
 u32 Unk_ab4260_getField5d0(const Unk_ab4260*);
 u32 Unk_13546c0(u64, u32);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
-void Unk_a9ad10(u64, u32, u32);
+void Unk_a9ad10(u64, u32, bool);
 void Unk_ab3b00_clearField5cc(Unk_ab3b00*);
 void Unk_13530d0(u64, u32, u8);
 void Unk_a77150_setField64(Unk_a77150*, u32);

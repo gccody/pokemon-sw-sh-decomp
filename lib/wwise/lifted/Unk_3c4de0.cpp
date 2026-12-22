@@ -292,7 +292,7 @@ void Unk_3490d0(u64, u32);
 extern void* Unk_24bbbe0;
 f64 Unk_3047c0(s32, void*);
 void* Unk_3e67c0(u64, void*, void*);
-void Unk_3e8b40(void*, void*, u64);
+void Unk_3e8b40(void*, void*, u32);
 void Unk_3edf30(void*, void*, u32);
 extern u32 Unk_237e820;
 
