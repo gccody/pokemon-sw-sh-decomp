@@ -517,39 +517,6 @@ struct Unk_1147f80_Self_10 {
 };
 PKMN_OFFSET_ASSERT(Unk_1147f80_Self_10, field_48, 0x48);
 struct Unk_1148820_Self_50;
-struct Unk_1148820_Arg1 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    u8 field_20[0x30];
-    Unk_1148820_Self_50* field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_1148820_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1148820_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1148820_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1148820_Arg1, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_1148820_Arg1, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_1148820_Arg1, field_50, 0x50);
-struct Unk_1148820_Self {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    u8 field_20[0x30];
-    Unk_1148820_Self_50* field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_1148820_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1148820_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1148820_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1148820_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_1148820_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_1148820_Self, field_50, 0x50);
-struct Unk_1148820_Self_50_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_1148820_Self_50* vf2();
-};
 struct Unk_1148820_Self_50 {
     u8 _0[0x48];
     u64 field_48;
@@ -572,7 +539,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-void Unk_1146050(void*, void*);
 
 // 0x7101142540
 void Unk_1142540(void* a0, void* a1) {
@@ -996,23 +962,4 @@ Unk_1147f80_Self_10* Unk_1147f80(void* a0, void* a1) {
         return reinterpret_cast<Unk_1147f80_Self_10_48*>(&p1->field_48)->vf2();
     }
     return p1;
-}
-
-// 0x7101148820
-Unk_1148820_Self_50* Unk_1148820(void* a0, void* a1) {
-    Unk_1148820_Self* self = static_cast<Unk_1148820_Self*>(a0);
-    Unk_1148820_Arg1* p1_ = static_cast<Unk_1148820_Arg1*>(a1);
-    u64 v0 = self->field_8;
-    p1_->field_18 = self->field_18;
-    p1_->field_8 = v0;
-    u64 v1 = self->field_0;
-    p1_->field_10 = self->field_10;
-    p1_->field_0 = v1;
-    Unk_1146050(p1_->field_20, self->field_20);
-    Unk_1148820_Self_50* p0 = self->field_50;
-    p1_->field_50 = p0;
-    if (p0 != nullptr) {
-        return reinterpret_cast<Unk_1148820_Self_50_48*>(&p0->field_48)->vf2();
-    }
-    return p0;
 }

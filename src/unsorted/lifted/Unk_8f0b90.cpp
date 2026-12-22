@@ -316,7 +316,12 @@ struct Unk_23bd400 {
 };
 Unk_8f0b90_Self_128_8* Unk_e7f7f0(void*);
 Unk_8f0b90_Self_158* Unk_8f3260(void*, void*);
-Unk_8f0b90_Self_160* Unk_8f3390(void*, void*);
+class Unk_239a418_Allocator;
+struct Unk_New {
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
+};
+class Unk_2443d60;
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -329,7 +334,7 @@ Unk_239a418_Ref<void> Unk_14d7b20(void*, void*, u32, u32, u32, u32);
 u64 Unk_8f0b90(void* a0) {
     Unk_8f0b90_Self* self = static_cast<Unk_8f0b90_Self*>(a0);
     Unk_8f0b90_Self_128_8* r0 = Unk_e7f7f0(self);
-    Unk_8f0b90_S1 l1;
+    Unk_New l1;
     Unk_8f0b90_S0 l0;
     Unk_8f0b90_Self_158* r1 = Unk_8f3260(&l0, r0);
     if (r1 != nullptr) {
@@ -341,7 +346,8 @@ u64 Unk_8f0b90(void* a0) {
         self->field_158 = nullptr;
     }
     self->field_158 = r1;
-    Unk_8f0b90_Self_160* r2 = Unk_8f3390(&l1, r0);
+    Unk_8f0b90_Self_160* r2 = reinterpret_cast<Unk_8f0b90_Self_160*>(
+        l1.Create<Unk_2443d60>(reinterpret_cast<Unk_239a418_Allocator*>(r0)));
     if (r2 != nullptr) {
         reinterpret_cast<Unk_8f0b90_Self_160_48*>(&r2->field_48)->vf2();
     }

@@ -8,9 +8,6 @@
 struct Unk_15a5ca0;
 struct Unk_15a7420;
 struct Unk_15b2f20;
-struct Unk_15b38b0;
-struct Unk_15b7b20;
-struct Unk_15b7b20_arg1;
 struct Unk_15caa30;
 struct Unk_16345b0;
 struct Unk_240ea28_Value;
@@ -290,29 +287,6 @@ struct Unk_15a6af0_Self {
     u8 field_108[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_15a6af0_Self, field_108, 0x108);
-struct Unk_15a7310_Self {
-    u32 _0[0xb];
-    u32 field_2c;
-    u8 _30[0x34];
-    u32 field_64;
-    u8 field_68[0x28];
-    u8 field_90[0x18];
-    u64 field_a8;
-    u64 field_b0;
-    u8 _b8[0x8];
-    u8 field_c0[0x8];
-    u8 field_c8[0x8];
-    u64 field_d0;
-};
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_2c, 0x2c);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_64, 0x64);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_15a7310_Self, field_d0, 0xd0);
 struct Unk_15a7a10_Arg1 {
     u64 _0[0x3];
     void* field_18;
@@ -449,11 +423,6 @@ void Unk_15bb6c0(nn::nex::String*, const char*);
 bool Unk_15bc5d0(const char*, const char*);
 bool Unk_15b3460(const Unk_15b2f20*, const nn::nex::String&);
 void Unk_15a5ca0_read(nn::nex::ByteStream*, Unk_15a5ca0&);
-void Unk_15a5580(void*, u64, void*);
-void Unk_15b7b20_set(Unk_15b7b20*, const Unk_15b7b20_arg1*);
-void Unk_15b3830(Unk_15b2f20*);
-void Unk_15b38b0_set(Unk_15b38b0*, u32, u32);
-extern void* Unk_27f2a18;
 void Unk_15a7420_write(nn::nex::ByteStream*, const Unk_15a7420&);
 void Unk_15a75f0(void*, void*);
 void Unk_15acad0(void*, void*, u64);
@@ -774,25 +743,6 @@ bool Unk_15a6af0(void* a0, void* a1) {
         Unk_15bb6c0(reinterpret_cast<nn::nex::String*>(self->field_108), "");
     }
     return true;
-}
-
-// 0x71015a7310
-void Unk_15a7310(void* a0) {
-    Unk_15a7310_Self* self = static_cast<Unk_15a7310_Self*>(a0);
-    self->field_64 = 0;
-    Unk_15bb6c0(reinterpret_cast<nn::nex::String*>(self->field_68), "");
-    void* p0 = self->field_90;
-    u32 l0;
-    l0 = 0;
-    Unk_15a5580(p0, 6, &l0);
-    self->field_b0 = self->field_a8;
-    self->field_d0 = 0;
-    void* p1 = Unk_27f2a18;
-    Unk_15b7b20_set(reinterpret_cast<Unk_15b7b20*>(self->field_c0), static_cast<const Unk_15b7b20_arg1*>(p1));
-    Unk_15b7b20_set(reinterpret_cast<Unk_15b7b20*>(self->field_c8), static_cast<const Unk_15b7b20_arg1*>(p1));
-    Unk_15b3830(reinterpret_cast<Unk_15b2f20*>(self));
-    self->field_2c |= 1;
-    Unk_15b38b0_set(reinterpret_cast<Unk_15b38b0*>(self), 0x61, 0);
 }
 
 // 0x71015a7a10

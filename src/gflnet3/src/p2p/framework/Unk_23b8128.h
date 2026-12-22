@@ -48,11 +48,14 @@ public:
     // Whether it can go on to `seqNo` (RequestForcedProceed's target).
     bool CanProceed(u16 seqNo) { return Unk_6d12e0() && field_f0 && field_f0->Unk_6cf8f0(seqNo); }
 
-    u8 _0[0xf0];
+    u8 _0[0xac];
+    u16 field_ac;  // the sequence number it has
+    u8 _ae[0x42];
     Unk_23a4690_f0* field_f0;
     u8 _f8[0xd8];
 };
 PKMN_SIZE_ASSERT(Unk_23a4690, 0x1d0);
+PKMN_OFFSET_ASSERT(Unk_23a4690, field_ac, 0xac);
 PKMN_OFFSET_ASSERT(Unk_23a4690, field_f0, 0xf0);
 
 // Unk_6d1360_call's view of it (src/unsorted/leaf/Unk_6d1360.cpp).
@@ -100,13 +103,14 @@ extern Unk_2778c08_Type* Unk_2778c08;
 // What the object tells of its sequence (+0x2c0).
 class Unk_23b8128_Listener {
 public:
-    virtual void vf0();
+    virtual void vf0(u16 seqNo);
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(const u64& peer);
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
+    virtual void vf7(u16 seqNo);
 };
 
 // The interface at +0x60, named after the primary vtable's slots that
@@ -463,10 +467,12 @@ public:
             field_2c0->vf6();
     }
 
-    // The state, unless it reached the last one.
+    // The state, unless it reached the last one (which only 0 leaves).
     void SetState(u32 state) {
         if (field_80 != 0x10)
             field_80 = state;
+        else if (state == 0)
+            field_80 = 0;
     }
 
     // A task of `f`, from the object's heap: run it, and queue it while it
@@ -487,7 +493,7 @@ public:
     std::unique_ptr<Unk_6b8ad0_Message<Unk_89a0f0_Data>, Unk_23f4660_Deleter> field_a8;
     Unk_23a4690 field_d0;
     Unk_239a418_Ref<Unk_23a4be8> field_2a0;  // the session
-    Unk_239a418_Ref<Unk_239a418> field_2a8;
+    Unk_239a418_Ref<Unk_23a3578> field_2a8;
     Unk_239a418_Ref<Unk_239a418> field_2b0;
     Unk_239a418_Ref<Unk_23b8590> field_2b8;  // the framework channel
     Unk_23b8128_Listener* field_2c0;

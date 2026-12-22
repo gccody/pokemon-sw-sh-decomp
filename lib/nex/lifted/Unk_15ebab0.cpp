@@ -161,22 +161,6 @@ struct Unk_15edac0_Self_8 {
     Unk_15edac0_Self_8_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_15edac0_Self_8, field_8, 0x8);
-struct Unk_15f0830_Self_8 {
-    u64 _0[0x4];
-    u8 field_20[0x90];
-    u8 field_b0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15f0830_Self_8, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_15f0830_Self_8, field_b0, 0xb0);
-struct Unk_15f0830_Self {
-    u64 _0[0x1];
-    Unk_15f0830_Self_8* field_8;
-    void* field_10;
-    u64 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15f0830_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15f0830_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15f0830_Self, field_18, 0x18);
 struct nn::nex::InetAddress {
     ~InetAddress();
     u64 Unk_16180e0() const;
@@ -1756,7 +1740,6 @@ void Unk_15b9390(u64);
 void Unk_15c5370(nn::nex::ProtocolCallContext*);
 void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
 void Unk_15b6e10(void*);
-Unk_15f0830_Self_8* Unk_1616520(void*, void*);
 void Unk_15d0120(void*, void*);
 extern u8 Unk_27f3744;
 void* Unk_15f1fc0(void*, void*);
@@ -1918,27 +1901,6 @@ void Unk_15edac0(void* a0) {
         }
     }
     Unk_15b6e10(self);
-}
-
-// 0x71015f0830
-bool Unk_15f0830(void* a0, void* a1) {
-    Unk_15f0830_Self* self = static_cast<Unk_15f0830_Self*>(a0);
-    Unk_15f0830_Self_8* r0 = Unk_1616520(&self->field_8, a1);
-    if (static_cast<void*>(reinterpret_cast<Unk_15f0830_Self_8*>(&self->field_10)) == r0) {
-        return false;
-    }
-    Unk_15f0830_Self_8* p0 = reinterpret_cast<Unk_15f0830_Self_8*>(std::__1::__tree_next_iter<std::__1::__tree_end_node<std::__1::__tree_node_base<void*>*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(r0)));
-    Unk_15f0830_Self_8* p1 = p0;
-    if (self->field_8 == r0) {
-        self->field_8 = p1;
-    }
-    --self->field_18;
-    std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(static_cast<std::__1::__tree_node_base<void*>*>(self->field_10), reinterpret_cast<std::__1::__tree_node_base<void*>*>(r0));
-    nn::nex::InetAddress* p2 = reinterpret_cast<nn::nex::InetAddress*>(r0->field_20);
-    reinterpret_cast<nn::nex::InetAddress*>(r0->field_b0)->~InetAddress();
-    p2->~InetAddress();
-    Unk_15b9390(reinterpret_cast<u64>(r0));
-    return true;
 }
 
 // 0x71015f1240

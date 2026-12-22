@@ -73,6 +73,13 @@ public:
         }
     }
 
+    // Takes it if it's free.
+    bool TryLock() {
+        nn::os::ThreadType* self = nn::os::GetCurrentThread();
+        nn::os::ThreadType* expected = nullptr;
+        return field_10.compare_exchange_strong(expected, self, std::memory_order_acquire);
+    }
+
     void Unlock() {
         field_10.exchange(nullptr, std::memory_order_release);
         Unk_5cf8e0(&field_4.field_0);

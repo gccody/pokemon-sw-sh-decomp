@@ -93,16 +93,6 @@ PKMN_OFFSET_ASSERT(Unk_c7fa30_Self_160, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_c7fa30_Self_160, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_c7fa30_Self_160, field_30, 0x30);
 struct Unk_c801c0_Self_100_0;
-struct Unk_c801c0_Self {
-    u64 _0[0x20];
-    Unk_c801c0_Self_100_0** field_100;
-    u64 field_108;
-    u8 _110[0x80];
-    u8 field_190[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_c801c0_Self, field_100, 0x100);
-PKMN_OFFSET_ASSERT(Unk_c801c0_Self, field_108, 0x108);
-PKMN_OFFSET_ASSERT(Unk_c801c0_Self, field_190, 0x190);
 struct Unk_c801c0_Self_100_0 {
     u32 _0[0x61];
     u32 field_184;
@@ -132,7 +122,6 @@ void Unk_c79ea0(void*, u32);
 void Unk_c7b470(void*, void*, void*);
 void Unk_c7b4c0(void*, u64, f32);
 void Unk_c7b520(void*, u64, u32);
-f32* Unk_c80240(void*, void*);
 void Unk_c6a2d0(void*);
 float32x4_t Unk_972c70(f32, f32, f32);
 
@@ -182,26 +171,6 @@ void Unk_c7fa30(void* a0, void* a1) {
         Unk_c7fa30_Self_210* p9 = p8->field_0;
         p8 = p9;
     }
-}
-
-// 0x7100c801c0
-void Unk_c801c0(void* a0, void* a1, f32 a2) {
-    Unk_c801c0_Self* self = static_cast<Unk_c801c0_Self*>(a0);
-    *Unk_c80240(self->field_190, a1) = a2;
-    u64 v0 = self->field_108;
-    Unk_c801c0_Self_100_0** p0 = self->field_100;
-    Unk_c801c0_Self_100_0** p1 = &p0[v0];
-    if (p0 == p1) {
-        return;
-    }
-    Unk_c801c0_Self_100_0** p2 = p0;
-    do {
-        Unk_c801c0_Self_100_0* p3 = *p2;
-        if (p3->field_184 == 3) {
-            Unk_c7b4c0(p3, reinterpret_cast<u64>(a1), a2);
-        }
-        p2 = p2 + 1;
-    } while (p2 != p1);
 }
 
 // 0x7100c94260

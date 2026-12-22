@@ -1,6 +1,9 @@
 #pragma once
+#include <new>
+
 #include <nn/nex/RootObject.h>
 
+void* Unk_15b9340(size_t size);
 void Unk_15b9390(u64 p);
 
 namespace nn {
@@ -38,7 +41,7 @@ public:
 PKMN_SIZE_ASSERT(PseudoGlobalVariableRoot, 0x10);
 
 // N2nn3nex20PseudoGlobalVariableIbEE ...: the instances, the current value and
-// the default one. vf2 (which allocates the instances) isn't written.
+// the default one.
 template <class T>
 class PseudoGlobalVariable : public PseudoGlobalVariableRoot {
 public:
@@ -46,7 +49,17 @@ public:
         Unk_15ceec0(Unk_27f3828, this);
         vf3();
     }
-    void vf2() override;
+    // Allocates the instances, copies of the default. The array for a count of
+    // 0xffffffff is lost: what it's for isn't known.
+    void vf2() override {
+        if (Unk_244fbf0 == 0xffffffff) {
+            new T[0xffffffff];
+        }
+        m_instances = static_cast<T*>(Unk_15b9340(Unk_244fbf0 * sizeof(T)));
+        for (u32 i = 0; i < Unk_244fbf0; i++) {
+            new (&m_instances[i]) T(m_default);
+        }
+    }
     // Destroys the instances.
     void vf3() override {
         if (m_instances != nullptr) {

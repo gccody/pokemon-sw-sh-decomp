@@ -121,7 +121,9 @@ struct Unk_bdc050_Local28 {
 PKMN_OFFSET_ASSERT(Unk_bdc050_Local28, field_0, 0x0);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_bcccf0(void*, void*);
+struct Unk_23d9bd0;
+template <class T>
+void Unk_b94360(void*, void*);
 void Unk_140bcf0(void*, void*, s32, u32);
 Unk_bdc050_Local28 Unk_5cff50(Unk_236d838*, const char*);
 Unk_bdc050_Self_348* Unk_5e6770();
@@ -158,7 +160,7 @@ bool Unk_bcd090(void* a0) {
         reinterpret_cast<Unk_bcd090_Local28_0_48*>(&p5->field_48)->vf3();
         l0.field_0 = nullptr;
     }
-    Unk_bcccf0(p4, &l1);
+    Unk_b94360<Unk_23d9bd0>(p4, &l1);
     if (p4 == nullptr) {
         return true;
     }

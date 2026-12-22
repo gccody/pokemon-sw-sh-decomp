@@ -331,12 +331,14 @@ struct Unk_ffc780 {
 PKMN_OFFSET_ASSERT(Unk_ffc780, field_88, 0x88);
 
 void Unk_ffcc10(void*);
-void Unk_ffc7b0(void*);
+template <class T>
+void Unk_fe43a0_Update(void* a0);
+struct Unk_ffc7b0;
 
 // 0x7100ffc780
 void Unk_ffc780_call(Unk_ffc780* self) {
     if (self->field_88 != nullptr) {
-        Unk_ffc7b0(self->field_88);
+        Unk_fe43a0_Update<Unk_ffc7b0>(self->field_88);
     }
     Unk_ffcc10(self);
 }

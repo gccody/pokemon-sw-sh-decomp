@@ -1287,7 +1287,9 @@ void* Unk_11c9430(void*, void*);
 void* Unk_11c9710(void*, void*);
 extern u64 Unk_27d1048;
 void Unk_11de330(void*, void*);
-void Unk_11f6620(void*);
+template <class T>
+void Unk_fe43a0_Update(void* a0);
+struct Unk_11f6620;
 void Unk_11f70e0(void*);
 
 // 0x71011e3f80
@@ -1987,11 +1989,11 @@ void Unk_11f4d70(void* a0) {
     Unk_11f4d70_Self_10* p0 = self->field_10;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_11f4d70_Self_10_48*>(&p0->field_48)->vf2();
-        Unk_11f6620(p0);
+        Unk_fe43a0_Update<Unk_11f6620>(p0);
         reinterpret_cast<Unk_11f4d70_Self_10_48*>(&p0->field_48)->vf3();
         return;
     }
-    Unk_11f6620(nullptr);
+    Unk_fe43a0_Update<Unk_11f6620>(nullptr);
 }
 
 // 0x71011f4dd0
