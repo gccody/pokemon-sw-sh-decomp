@@ -16,6 +16,7 @@ import struct
 from collections import Counter, defaultdict
 
 ZERO_W, ZERO_X, WIDE, WORD, MOVE_W, MOVE_X, CONST = "0w", "0x", "x", "w", "mw", "mx", "c"
+EMPTY = "Unk_Tag"       # an empty class, passed by value: a register that the caller leaves as it is
 ANY = 99        # nothing between the call and what comes before it disproves another argument
 
 
@@ -177,3 +178,29 @@ def extended(types: list[str], first: int, calls) -> list[str]:
     while k and types[k - 1] in ("f32", "f64"):
         k -= 1
     return [*types[:k], *more, *types[k:]]
+
+
+def registers(types: list[str]) -> list[int | None]:
+    """The general-purpose register of each parameter (None: elsewhere)."""
+    out, r = [], 0
+    for t in types:
+        fp = t in ("f32", "f64", "float32x4_t", "float32x2_t")
+        out.append(None if fp or r > 7 else r)
+        r += not fp
+    return out
+
+
+def lacking(types: list[str], calls) -> set[int]:
+    """The argument registers of `types` that some call leaves as the call before it left them (in x0 that's a result)."""
+    regs = [r for r in registers(types) if r]
+    return {r for c in calls for r in regs if c[2] != ANY and r not in c[1]}
+
+
+def passed(types: list[str], calls, reads) -> list[str]:
+    """`types` without the last ones that neither the code reads (`reads`: its registers) nor every call
+    passes. One that comes before another is an empty class."""
+    regs, without = registers(types), lacking(types, calls) - set(reads)
+    last = max((r for r in regs if r is not None and r not in without), default=-1)
+    if len(regs) - regs.count(None) == 8:       # maybe more on the stack
+        last = 8
+    return [EMPTY if r in without else t for t, r in zip(types, regs) if r not in without or r < last]

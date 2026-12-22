@@ -110,9 +110,9 @@ in src/gflib3/families:
   +0x80, hand it to the manager (0x71006a1f80). The tasks are classes of
   their own, named after their vtables, with a last member that has a vtable
   too; their members are a class between their base and them. Written for
-  the shapes of `MAKE_SEEDS` (a u32, a reference or two words copied; a task
-  with nothing after that member, or with a zeroed u32); the body is spelled
-  out in each, since clang inlines a shared one into vf7.
+  the shapes of `MAKE_SEEDS` (a word, a reference or a few words copied; a task
+  with nothing after that member, with zeroed members, or with a second base);
+  the body is spelled out in each, since clang inlines a shared one into vf7.
 
 A row is kept (written again) when its name is the one written for it and
 check.py matched it; `--only` adds addresses, `--all` writes every
@@ -2143,20 +2143,39 @@ class MakeShape:
 
     The members after that one are a class of the task's own between the
     members' class and the task: initialised after the member's vptr is
-    stored and before the task's."""
+    stored and before the task's. `side` is a second base with a vtable, after
+    the members: (how many functions the task's own vtable has, that base's
+    members)."""
     arg: str
     member: str
     after: tuple[str, ...] = ()
     task_first: bool = False
+    side: tuple[int, tuple[str, ...]] | None = None
 
 
 _REF_MEMBER = "Unk_1054d30_Ref<Unk_239a418>"
+_ZEROS = ("u64 field_38 = 0;", "u64 field_40 = 0;", "u64 field_48 = 0;")
+_SIDE = ("u16 field_8 = 0;", "u8 field_a = 0;", "u32 field_c = 0;")
 # by their first function
 MAKE_SEEDS = {
     0x1054D30: MakeShape("u32", "u32"),
     0x10868C0: MakeShape("Unk_Ref", _REF_MEMBER),
     0x10B2610: MakeShape("u32", "u32", after=("u32 field_38 = 0;",)),
     0x10B3120: MakeShape("Unk_1085320_Words2", "Unk_1085320_Words2", task_first=True),
+    0x1059FD0: MakeShape("Unk_1085320_Words3", "Unk_1085320_Words3"),
+    0x108BFE0: MakeShape("Unk_Ref", _REF_MEMBER, after=("u64 field_38 = 0;", "u16 field_40 = 0;"), task_first=True),
+    0x1089B70: MakeShape("u32", "u32", after=("u64 field_38 = 0;", "u16 field_40 = 0;"), task_first=True),
+    0x109D410: MakeShape("Unk_Ref", _REF_MEMBER, after=("u64 field_38 = 0;", "u8 field_40 = 0;"), task_first=True),
+    0x10D28C0: MakeShape("Unk_Ref", _REF_MEMBER, after=("u64 field_38 = 0;", "u64 field_40 = 0;"), task_first=True),
+    0x10F4080: MakeShape("Unk_Ref", _REF_MEMBER, after=("u64 field_38 = 0;",), task_first=True),
+    0x10D6650: MakeShape("Unk_Ref", _REF_MEMBER, after=(*_ZEROS, "u16 field_50 = 0;")),
+    0x10D8940: MakeShape("Unk_Ref", _REF_MEMBER, after=(*_ZEROS, "u16 field_50 = 0;", "u64 field_58 = 0;")),
+    0x10C9D40: MakeShape("Unk_Ref", _REF_MEMBER, after=("u64 field_38 = 0;", "u16 field_40[11] = {};")),
+    0x10ED310: MakeShape("Unk_1085320_Words5", "Unk_1085320_Words5", after=("u64 field_58 = 0;", "u16 field_60 = 0;"),
+                         task_first=True),
+    0x1085C80: MakeShape("Unk_Ref", _REF_MEMBER, task_first=True, side=(14, _SIDE)),
+    0x10E15D0: MakeShape("u64", "u64", task_first=True, side=(14, _SIDE)),
+    0x10C1A80: MakeShape("Unk_Ref", _REF_MEMBER, side=(12, ("u64 field_8 = 0;", "u8 field_10 = 0;"))),
 }
 
 
@@ -2215,8 +2234,15 @@ def make_classes(makes: list[Make]) -> str | list[str]:
             after = "".join(f"    {x}\n" for x in k.shape.after)
             out.append(f"class {placeholder(k.task)}_Members\n    : public {members} {{\npublic:\n{after}}};\n")
             members = f"{placeholder(k.task)}_Members"
+        own = ""
+        if k.shape.side:
+            slots, side = k.shape.side
+            out.append(f"class {placeholder(k.task)}_Side {{\npublic:\n    virtual void vf0();\n"
+                       + "".join(f"    {x}\n" for x in side) + "};\n")
+            members += f",\n      public {placeholder(k.task)}_Side"
+            own = "".join(f"    virtual void vf{n}();\n" for n in range(2, slots))
         out.append(f"class {placeholder(k.task)}\n    : public {members} {{\npublic:\n"
-                   f"    ~{placeholder(k.task)}() override;\n}};\n")
+                   f"    ~{placeholder(k.task)}() override;\n{own}}};\n")
     return out
 
 

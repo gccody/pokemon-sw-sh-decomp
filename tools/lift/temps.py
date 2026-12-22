@@ -17,7 +17,8 @@ from dataclasses import dataclass, field
 
 from common import ROOT
 
-from .env import nontrivial
+from .env import CLASSES, nontrivial
+from .layouts import plain
 from .ir import RETS, Block, LiftError, Val
 from .refs import REF
 from .webs import WIDTHS
@@ -34,6 +35,11 @@ class Known:
     inner: dict = field(default_factory=dict)       # offset -> (name, class) of the members that are objects
 
 
+# a call in an inline function: what goes on by value is copied from its parameters
+PASS = """template <class R, class... Params, class... Args>
+inline R Unk_Pass(R (*function)(Params...), Args... args) {
+    return function(args...);
+}"""
 PIA_RESULT = "nn::pia::Unk_165e060"
 REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it out of a table (shape.py, registered)
 KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
@@ -63,6 +69,11 @@ def provided(header: str, seen=None) -> tuple[set, str]:
         names |= n
         text += t
     return names, text
+
+
+def layout(name: str):
+    """How a class is passed by value, None when nothing in the tree says."""
+    return CLASSES.get(plain(name))
 
 
 def known(name: str):
@@ -332,8 +343,12 @@ class Temporaries:
                     x = self.resolve(x)
                     if x.op == "phi" and x.blk is b and all(self.frame(y) is not None for y in x.a):
                         return v
-                    if x.op != "local" or x.n in built or (how := self.by_value(v, i)) is None or how == "any" \
-                            or how[1] not in KNOWN:
+                    if x.op != "local" or x.n in built or (how := self.by_value(v, i)) is None or how == "any":
+                        continue
+                    if how[0] == "value" and (k := layout(how[1])) is not None and k.memory and k.size > 16 and all(
+                            any(m.op == "store" and self.resolve(m.a[0]) is x for m in p.ops) for p in b.pred):
+                        return v            # a copy that's made in part before
+                    if how[1] not in KNOWN:
                         continue
                     if all(any((t := self.builder(m)) is not None and t[0] is x for m in p.ops) for p in b.pred):
                         return v
@@ -579,7 +594,7 @@ class Temporaries:
     def temporaries(self):
         """Fold every object that is built for one use in the same block."""
         if not self.slots and not any(self.imported(v) == ASSIGN or v.op in ("make", "pick", "release") or v.op == "call" and (
-                v.sret is not None or self.copies(v) or self.constructs(v)) for b in self.f.blocks for v in b.ops):
+                v.sret is not None or self.copies(v) or self.constructs(v) or self.takes_copy(v)) for b in self.f.blocks for v in b.ops):
             return
         if self.split_tails():
             self.order()
@@ -596,7 +611,8 @@ class Temporaries:
             for c in list(b.ops):
                 if c.op == "call" and c in b.ops:
                     for i in range(len(c.a) - 1, -1, -1):
-                        self.fold(b, c, i)
+                        if not self.struct_copy(b, c, i):
+                            self.fold(b, c, i)
         self.fold_returns()
 
     def between(self, b, m, c):
@@ -620,6 +636,107 @@ class Temporaries:
             if not build:
                 work += y.succ
         return False
+
+    def takes_copy(self, v) -> bool:
+        """Whether the call v takes a class by value through a pointer."""
+        cal = self.callee_of(v)
+        return cal is not None and any(p[-1] not in "*&" and nontrivial(p) for p in cal.params)
+
+    def struct_copy(self, b, c, i) -> bool:
+        """A class passed by value through a copy that the caller makes word by word: `f(*p)`. One of no size
+        that is passed so all the same (its destructor isn't trivial) is `f(T())`."""
+        x = self.resolve(c.a[i])
+        if x.op != "local" or (how := self.by_value(c, i)) in (None, "any") or how[0] != "value" or \
+                (k := layout(how[1])) is None or not k.memory:
+            return False
+        touch = [(o, v) for o, v in self.users().get(-x.n if x.n in self.renewed else x.imm[0], ()) if v is not c]
+        if not k.size:
+            if any(o is b and v.n < c.n and (v.op != "call" or x in map(self.resolve, v.a)) for o, v in touch):
+                return False
+            e = Val("temp", [], 8, (how[1], "empty"), blk=b)
+        elif (m := self.whole_copy(b, c, x, touch, k.size)) is not None:
+            e = Val("temp", [m.a[1]], 8, (how[1], "copy"), blk=b)
+            b.ops.remove(m)
+            if self.o["pass"]:
+                self.handing.add(c.n)
+        else:
+            i0 = b.ops.index(c)
+            ms = [v for o, v in touch if o is b and v.op == "store" and v in b.ops[:i0] and self.resolve(v.a[0]) is x]
+            last = {}
+            for m in ms:                # the last ones before the call
+                last[m.imm[0]] = m
+            ms, at, src = [], 0, None
+            while at < k.size:
+                m = last.get(at)
+                y = self.resolve(m.a[1]) if m is not None and len(m.a) == 2 else None
+                if y is None or y.op != "load" or len(y.a) != 1 or y.imm[1] != m.imm[1] or y.blk is not b:
+                    return False
+                src = src or (self.resolve(y.a[0]), y.imm[0])
+                if self.resolve(y.a[0]) is not src[0] or y.imm[0] - at != src[1]:
+                    return False
+                ms.append(m)
+                at += m.imm[1]
+            if src[0] is x or any(v.op != "load" and v not in ms for v in b.ops[b.ops.index(ms[0]):i0]
+                                  if not (v.op == "store" and self.resolve(v.a[0]).op == "local")):
+                return False
+            e = self.passes_on(b, c, how[1], src, ms)
+            if e is None:
+                y = src[0]
+                if src[1]:
+                    y = Val("add", [y, Val("const", (), 8, src[1])], 8, blk=b)
+                    y.n, y.pc = ms[0].n - 0.25, ms[0].pc
+                e = Val("temp", [y], 8, (how[1], "copy"), blk=b)
+            for m in ms:
+                b.ops.remove(m)
+        e.n, e.pc = c.n - 0.25, c.pc
+        self.temp_classes.add(how[1])
+        c.a = list(c.a)
+        c.a[i] = e
+        return True
+
+    def whole_copy(self, b, c, x, touch, size):
+        """The one copy that makes the object x for the call c, None when it takes more."""
+        ms = [v for _, v in touch]
+        if len(ms) != 1 or ms[0].op != "copy16" or ms[0].imm != size or ms[0] not in b.ops or self.resolve(ms[0].a[0]) is not x \
+                or self.resolve(ms[0].a[1]) is x:
+            return None
+        between = b.ops[b.ops.index(ms[0]) + 1:b.ops.index(c)]
+        return ms[0] if all(v.op == "load" or v.op == "store" and self.resolve(v.a[0]).op == "local" for v in between) else None
+
+    def passes_on(self, b, c, ty, src, ms):
+        """What an inline function that c is called in got by value, and passes on: the copy made for c is one of
+        the parameter's, which another copy or a constructor made. None when c's is the only one."""
+        def alone(x, mine):
+            return all(u in mine or u is c for _, u in self.users().get(-x.n if x.n in self.renewed else x.imm[0], ()))
+        y, off = src
+        size = layout(ty).size
+        if y.op == "local" and not off:
+            made = [v for v in b.ops if v.op == "call" and v.n < c.n and self.constructs(v) == ty and self.resolve(v.a[0]) is y]
+            loads = [v for _, v in self.users().get(-y.n if y.n in self.renewed else y.imm[0], ()) if v.op == "load"]
+            if len(made) == 1 and alone(y, [*made, *loads]) and all(any(self.resolve(m.a[1]) is v for m in ms) for v in loads):
+                m = made[0]
+                e = Val("temp", m.a[1:], 8, (ty, "construct", m.imm), blk=b)
+                b.ops.remove(m)
+                self.handing.add(c.n)
+                return e
+            return None
+        for x in {v.n: v for v in map(self.resolve, (v.a[0] for v in b.ops if v.op == "store")) if v.op == "local"}.values():
+            ss = [v for v in b.ops if v.op == "store" and self.resolve(v.a[0]) is x and len(v.a) == 2]
+            if ss[0] in ms or not alone(x, ss) or sum(v.imm[1] for v in ss) != size:
+                continue
+            vs = [(v, self.resolve(v.a[1])) for v in ss]
+            if all(q.op == "load" and len(q.a) == 1 and self.resolve(q.a[0]) is y and q.imm[0] - v.imm[0] == off for v, q in vs):
+                for v in ss:
+                    b.ops.remove(v)
+                p = y
+                if off:
+                    p = Val("add", [y, Val("const", (), 8, off)], 8, blk=b)
+                    p.n, p.pc = ms[0].n - 0.25, ms[0].pc
+                self.handing.add(c.n)
+                return Val("temp", [p], 8, (ty, "copy"), blk=b)
+        if self.o["pass"]:
+            self.handing.add(c.n)
+        return None
 
     def fold(self, b, c, i):
         x = self.resolve(c.a[i])

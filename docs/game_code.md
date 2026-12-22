@@ -4596,6 +4596,48 @@ References and what's made to be held by one:
 - **Objects of interfaces** (`downcasts`). The object of the interface at 0x50 is reached through a number
   (`reinterpret_cast<u64>(p) - 0x50`). With pointer arithmetic clang finds the object the interface came from.
 
+- **Members of a null pointer** (`tools/lift/absent.py`). A load at an address
+  near zero that no other path does with a real pointer is written as it is:
+  `static_cast<T*>(nullptr)->field_60`.
+- **Results in x0 and x1** (`tools/lift/pairs.py`). x1 read after a call of a
+  function that writes it before its `ret` is a 16-byte struct's second half.
+  Where the callee's name has the class, x0 and x1 are its members. `if
+  (!r.field_0)` on a `u8` there is `tst w0, #0xff`, and `r.field_0 == 0` is `tst
+  x0, #0xff`: clang widens the comparison of an int.
+- **Checked casts used at once** (`tools/lift/casts.py`). `Unk_As<T,
+  GetType>(p)->field_90 = x` walks the type list, but clang drops the way out
+  that finds nothing, and keeps the null object's as a store near zero.
+- **Registers no caller sets** (`tools/lift/sigs.py`, `passed`). A parameter
+  that neither the code reads nor every call passes isn't one; before another
+  parameter it is an empty class by value (`Unk_Tag`). Calls of one vtable slot
+  pass what all of them pass (`Fewer`): the rest is left over. An SDK member
+  function that never gets as many arguments as `this` would take is static.
+- **Nothing returned.** What a `void` function leaves in x0 is no result, so a
+  function that ends in such a call returns nothing on its other paths either.
+- **Function-local statics** (`tools/lift/statics.py`). `static u16 id =
+  counter++;` is read through an inline function that holds it.
+- **Callables** (`tools/lift/callables.py`). `f(o + 0x20, &a, &b)`, with f read
+  from o, is `Unk_Invoke(o, a, b)`: in the inline template the copies are
+  parameters, which clang schedules differently from locals. A loop over a
+  collected list of items around it is `Unk_VisitAll`.
+- **Peeled loops** (`tools/lift/peeled.py`). clang writes a loop's first
+  iteration before it when that one knows more (the function a callable was
+  just made with). It goes back into the loop.
+- **Classes copied for a by-value argument** (`tools/lift/temps.py`,
+  `struct_copy`). One of more than 16 bytes goes through a pointer to a copy,
+  made word by word: `f(*p)`. An empty one with a destructor is `f(T())`. Two
+  copies in a row, or one made from a copy, are a call in an inline function
+  that gets the object by value too: `Unk_Pass(f, *p)`. `f(Func())` of an empty
+  callable (`tools/lift/blank.py`) clears its header before the call, and after
+  it has the inlined destructor.
+- **Safe bools** (`tools/lift/safebool.py`). A `csel` between a function's
+  address and zero with a `cbz` after it is a class's conversion to a pointer to
+  a member function; clang tests the condition itself for a plain pointer.
+- **What a register holds on different paths** (`vector_phis`, shape.py). A
+  variable that is a whole vector on one path is one on all, or lane 0 where
+  only that is read; one that nothing fits is left over, and a call through a
+  pointer that seems to take it doesn't.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
 placeholder name has fewer parameters than their code reads (`argument x1 not in
