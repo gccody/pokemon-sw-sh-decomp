@@ -72,3 +72,34 @@ def arrange(phis, at, turned):
     a loop that tests first, whose variables clang makes again as it moves the test (`turned`)."""
     some = iter(sorted((v for v in phis if v.n in at), key=lambda v: at[v.n], reverse=turned))
     phis[:] = [next(some) if v.n in at else v for v in phis]
+
+
+def byte_of(v):
+    """(value, shift) of what a store of one byte writes."""
+    k = 0
+    while True:
+        if v.op in ("trunc", "zext") or v.op == "and" and v.a[1].op == "const" and v.a[1].imm & 0xFF == 0xFF:
+            v = v.a[0]
+        elif v.op == "lshr" and v.a[1].op == "const":
+            k, v = k + v.a[1].imm, v.a[0]
+        else:
+            return v, k
+
+
+def byte_by_byte(vals):
+    """A number stored byte by byte (`p[0] = x >> 24; p[1] = x >> 16; p[2] = x >> 8; p[3] = x;`, a number of a
+    packet) in the order of the bytes, among a block's statements: the last one needs no shift, so that clang
+    schedules it before the others."""
+    groups = {}
+    for i, v in enumerate(vals):
+        if v.op == "store" and v.imm[1] == 1 and len(v.a) == 2 and v.a[1].op != "const":
+            x, k = byte_of(v.a[1])
+            groups.setdefault((v.a[0].n, x.n), []).append((i, v.imm[0], k))
+    for g in groups.values():
+        at = [i for i, _, _ in g]
+        g = sorted(g, key=lambda x: x[1])
+        ks = [k for _, _, k in g]
+        n = len(g)
+        if n in (2, 4, 8) and [o - g[0][1] for _, o, _ in g] == [*range(n)] and ks in ([*range(0, 8 * n, 8)], [*range(8 * n - 8, -8, -8)]):
+            for i, v in zip(at, [vals[i] for i, _, _ in g]):
+                vals[i] = v

@@ -3434,3 +3434,50 @@ def test_name_moved_into_a_member(helpers, monkeypatch):
     assert "inline void Unk_27e15e0_MoveName(Unk_23f4660_Name& dst, Unk_23f4660_Name&& src) {" in text
     w[-8] ^= 0x400            # the last pointer isn't cleared, but the one after it: something else
     assert "MoveName" not in lift(w, ["void*"], {"ret": "void"}, **env)[1]
+
+
+def test_function_of_three_outcomes_inlined(helpers):
+    # u32 r = Unk_BoxSlot(split(a0), &x, &y); return r == 0 ? x + y : r == 1 ? y : -1;
+    from lift.boxslots import SPLIT
+
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, BASE + SPLIT), 0xD360FC08, 0x71000908, 0x54000003 | 10 << 5, 0x34000000 | 5 << 5, 0x7100151F,
+             0x54000002 | 7 << 5, 0x0B080000, b(6), 0x7100191F, 0x5400000A | 3 << 5, 0x2A0803E0, b(2), 0x12800000, 0xA8C17BFD, RET]
+    callees = {BASE + SPLIT: Sig("Unk_14e6d50_split", ["void*"], ret="u64")}
+    text, func = lift(words, ["void*"], callees=callees)
+    assert "inline u32 Unk_BoxSlot(u64 at, u32* column, u32* row) {" in text
+    call = re.search(r"(\w+) = Unk_BoxSlot\((?:\w+|Unk_14e6d50_split\(a0\)), &(\w+), &(\w+)\);", func)
+    assert call and " - 2" not in func and re.search(rf"\b{call[2]} \+ {call[3]}\b|\b{call[3]} \+ {call[2]}\b", func)
+    words[7] = 0x7100191F       # six rows of the box: another function
+    assert "Unk_BoxSlot" not in lift(words, ["void*"], callees=callees)[1]
+
+
+def test_refused_with_an_object_after_each_test():
+    # if (a || b) { return X(); } with X()'s block right after the tests: two `if`s that clang merged
+    first, second = Block(BASE), Block(BASE + 8)
+    here, after = Block(BASE + 0x10), Block(BASE + 0x20)
+    for p, to in ((first, [here, second]), (second, [here, after])):
+        p.term, p.succ = ("cond", None), to
+        for z in to:
+            z.pred.append(p)
+    value = SimpleNamespace(op="const", a=[], imm=5)
+    ret = ("ret", SimpleNamespace(op="temp", a=[value], blk=here))
+    x, y, z = (SimpleNamespace(op="cond", a=[], imm=i) for i in range(3))
+    either = SimpleNamespace(op="lor", a=[SimpleNamespace(op="lor", a=[x, y]), z])
+    s = Shaper.__new__(Shaper)
+    s.f = SimpleNamespace(blocks=[first, second, here, after])
+    apart = [("if", c, [ret], []) for c in (x, y, z)]
+    assert s.refused_apart([("if", either, [ret], [])]) == apart
+    assert s.refused_apart([("loop", [("if", x, [("if", either, [ret], [])], [])])]) == [("loop", [("if", x, apart, [])])]
+    here.addr = BASE + 0x30     # behind what the tests guard: one `if`
+    assert s.refused_apart([("if", either, [ret], [])]) == [("if", either, [ret], [])]
+
+
+def test_number_stored_byte_by_byte():
+    # p[0] = x >> 24; p[1] = x >> 16; p[2] = x >> 8; p[3] = x;, scheduled
+    words = [ldr_w(8, 0, 8), 0x53187D09, 0x39000029, 0x53107D09, 0x39000C28, 0x53087D08, 0x39000429, 0x39000828, RET]
+    func = lift(words, ["void*", "void*"])[1]
+    assert re.findall(r"->field_(\d) = ", func) == ["0", "1", "2", "3"]
+    func = lift(words, ["void*", "void*"], {"bytewise": False})[1]
+    assert re.findall(r"->field_(\d) = ", func) == ["0", "3", "1", "2"]
+    words[4] = 0x39001028       # not next to the others
+    assert re.findall(r"->field_(\d) = ", lift(words, ["void*", "void*"])[1]) == ["0", "4", "1", "2"]

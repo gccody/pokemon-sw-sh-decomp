@@ -4361,6 +4361,17 @@ control flow:
   destroys it, all inlined: five null checks, made one call again. Its
   `const char* const&` parameter is a temporary that holds the literal's
   address, and a name on the stack that only ends is its class's destructor.
+- **A function of three outcomes** (`tools/lift/boxslots.py`). The Boxes'
+  cursor (`Unk_14e6d50_split`) is tested by an inline function that gives 0, 1
+  or 2, `Unk_BoxSlot(at, &column, &row)`. clang threads its outcome through
+  the tests, and leaves `cmp w8, #6; b.ge` where a test next to what it guards
+  is `cmp w8, #5; b.gt`.
+- **Refusals** (`refused_apart` in `tools/lift/exits.py`). `if (a || b) {
+  return X(); }` puts the block that makes X after what follows; where it comes
+  right after the tests, there were two `if`s that each return X.
+- **Bytes in order** (`byte_by_byte` in `tools/lift/order.py`). A number stored
+  byte by byte into a packet is stored in the order of the bytes: the byte that
+  needs no shift only seems to come second.
 - **What came before the call** (`tools/lift/early.py`). `sxtw x20, w0` before
   the next call is an `s64` local set from an `s32` result; an argument made
   wider before an address to its left has a local too. The stores that fill a
