@@ -2,6 +2,8 @@
 declarations, on tiny source trees and CSVs (no game files)."""
 from __future__ import annotations
 
+import types
+
 import pytest
 import retype as R
 from common import read_functions_csv
@@ -748,3 +750,13 @@ def test_forward_declaration_goes_before_the_class():
     old, new = R.check_rename("_ZN5Unk_11fEPv", "_ZN5Unk_11fEP5Unk_2")
     out, _ = R.edit_text(text, old, new, generated=True)
     assert out == "#include <types.h>\n\nstruct Unk_2;\n\nstruct Unk_1 {\n    void f(Unk_2* p);\n};\n"
+
+
+def test_skip_leaves_out_what_a_person_must_change(tmp_path, functions_csv, monkeypatch, capsys):
+    leaf, hand, csv = _tree(tmp_path, functions_csv, monkeypatch)
+    files = R.source_files(tmp_path)
+    where = R.Mentions(files)
+    assert set(where.of("Unk_7cd220_call")) == {p for p in files if "Unk_7cd220_call" in p.read_text()}
+    assert R.stops([types.SimpleNamespace(hand_definition=[3], bad_calls=[], hand_calls=[], maybe_calls=[])])
+    calls = types.SimpleNamespace(hand_definition=[], bad_calls=[], hand_calls=[(1, 2)], maybe_calls=[])
+    assert R.stops([calls]) and not R.stops([calls], callers_fixed=True)

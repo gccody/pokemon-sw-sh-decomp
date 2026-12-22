@@ -465,7 +465,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
         for k in range(3):
-            if k == 2 and (variants or not parted):
+            if k == 2 and (variants or not parted) or k and QUICK[0]:
                 break
             r = run([group[:4], group[4:], [{**o, "apart": False} for o in group]][k])
             if r is not None:
@@ -492,7 +492,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         # what changed something, on top of the best
         for _ in range(2):
             best = max(scored, key=lambda x: x[0])
-            if variants or best[0] < 0.6 or len(scored) + len(broken) < 2:
+            if variants or QUICK[0] or best[0] < 0.6 or len(scored) + len(broken) < 2:
                 break
             r = run([{**best[4], **o} for o in [x[4] for x in sorted(scored, key=lambda x: -x[0])[:24]] + broken[:16]])
             if r is not None:
@@ -935,6 +935,7 @@ def _check_file(x):
 
 
 BUDGET = [0]        # of `climb`, per function
+QUICK = [False]     # the first few variants only
 PLAIN = [False]     # destructors as free functions, where their class's others can't be written
 
 
@@ -973,6 +974,7 @@ def main(argv=None) -> int:
         p.add_argument("--sample", type=int)
         p.add_argument("--climb", type=int, default=0, help="spellings to try by small changes of a near miss")
         p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--quick", action="store_true", help="the first few variants only: to see what comes near")
         p.add_argument("--plain", action="store_true", help="destructors as free functions: when the class's thunks don't match")
         p.add_argument("--whole", action="store_true", help="the functions, matched or not, whose class's vtable brings "
                        "undecompiled ones, each in its class declared whole (lift/classes.py)")
@@ -1046,7 +1048,7 @@ def main(argv=None) -> int:
     for _, area in cands:
         model_command(area)
     results = {}
-    BUDGET[0], PLAIN[0] = args.climb, args.plain
+    BUDGET[0], PLAIN[0], QUICK[0] = args.climb, args.plain, args.quick
     # what's loaded stays, so the workers' collector needn't look at it (nor copy its pages)
     gc.collect()
     gc.freeze()
