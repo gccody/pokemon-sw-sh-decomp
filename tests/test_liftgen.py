@@ -655,3 +655,52 @@ def test_a_graph_is_copied_whole():
     assert c2.term == ("ret", p2) and c2.ops[0].snap == (p2, 0x10) and g.args["x0"].uses == [p2]
     p2.a.pop()
     assert len(p.a) == 2
+
+
+def test_bits_put_into_a_member_are_a_bit_field():
+    # ldrb w8, [x0, #0x6f]; ubfiz w9, w1, #4, #2; and w8, w8, #0xcf; orr w8, w8, w9; strb w8, [x0, #0x6f]
+    words = [0x3941BC08, 0x531C0429, 0x121A7508, 0x2A090108, 0x3901BC08, RET]
+    text, func = lift(words, ["void*", "u8"])
+    assert "union { u8 field_6f; struct { u8 : 4, field_6f_4 : 2, : 2; }; };" in text and "self->field_6f_4 = a1;" in func
+    _, func = lift(words, ["void*", "u8"], {"flags": False})
+    assert "field_6f_4" not in func
+    # x |= 3 is no assignment; x &= ~1 is
+    words = [0x39400008, 0x32000508, 0x39000008, 0x39400008, 0x121F7908, 0x39000008, RET]
+    _, func = lift(words, ["void*"])
+    assert "field_0 |= 3;" in func and "field_0_0 = false;" in func
+
+
+def test_bits_shown_by_flags():
+    from lift.flags import possible, runs
+    from lift.ir import Val
+    x = Val("arg", (), 4, "x0")
+    y = Val("shl", [Val("and", [x, Val("const", (), 4, 3)], 4), Val("const", (), 4, 4)], 4)
+    assert possible(y) == 0x30 and possible(x) == 0xFFFFFFFF
+    assert runs(0b1100110) == [(1, 2), (5, 2)]
+
+
+def test_bits_tested_with_a_mask_are_a_switch():
+    # w9 = 1 << w0 & 0x2a5; cmp w0, #9; ccmp w9, #0, #4, ls; b.eq end; str wzr, [x1]
+    words = [0x52800029, 0x1AC02129, 0x528054AA, 0x7100241F, 0x0A0A0129, 0x7A409924, 0x54000040, 0xB900003F, RET]
+    _, func = lift(words, ["u32", "void*"])
+    assert "switch (a0)" in func and re.findall(r"case (\d+)", func) == ["0", "2", "5", "7", "9"]
+    _, func = lift(words, ["u32", "void*"], {"masks": False})
+    assert "(1 << a0 & 0x2a5)" in func
+
+
+def test_address_compared_first_is_a_void_pointer():
+    # add x8, x0, #0x10; cmp x8, x1; b.eq end; str xzr, [x0]
+    words = [0x91004008, 0xEB01011F, 0x54000040, 0xF900001F, RET]
+    _, func = lift(words, ["void*", "void*"])
+    assert "static_cast<void*>(self->field_10) == a1" in func
+
+
+def test_returned_type_of_a_definition(tmp_path, monkeypatch):
+    from lift import env
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.cpp").write_text("// 0x7100000010\nbool Unk_10(const Unk_10* self) {\n}\n\n"
+                                            "// 0x7100000020 (Shield: 0x7100000030)\nconst Unk_1* Unk_1::Get() {\n}\n")
+    monkeypatch.setattr(env, "ROOT", tmp_path)
+    e = object.__new__(env.Env)
+    e.returns = None
+    assert (e.returned(BASE + 0x10), e.returned(BASE + 0x20), e.returned(BASE)) == ("bool", "const Unk_1*", None)

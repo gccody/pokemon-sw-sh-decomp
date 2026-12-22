@@ -242,10 +242,12 @@ class Env:
         self.static_names = self.find_statics()
         self.data_range = (nso.data.mem_off, nso.data.end + nso.bss_size)
         self.memo = {}
+        self.returns = None
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
+        self.kept = {}
         self.structors()
         self.destructors()
 
@@ -371,7 +373,7 @@ class Env:
         for a, g in sorted(have["ctors"].items()):
             if a not in unnamed or self.inferred[a][:1] != ["void*"]:
                 continue
-            s = Sig(self.class_name(g), self.inferred[a][1:], self.class_name(g), kind="ctor")
+            s = Sig(self.class_name(g), self.mixed(a)[1:], self.class_name(g), kind="ctor")
             m = mangle(s)
             if m in taken:
                 continue
@@ -501,6 +503,16 @@ class Env:
             return ""
         return b[-1] + BASE
 
+    DEFINED = re.compile(r'^// 0x(71[0-9a-f]{8})[^\n]*\n(?:(?://|template)[^\n]*\n)*'
+                         r'(?:static |extern "C" |inline |\[\[noreturn\]\] )*((?:const )?[\w:<>, ]+?[*&]*) [\w:~<>, ]+\(', re.M)
+
+    def returned(self, addr: int) -> str | None:
+        """What the function's definition in this tree returns."""
+        if self.returns is None:
+            self.returns = {int(m[1], 16): m[2] for top in ("src", "lib") for p in (ROOT / top).rglob("*.cpp")
+                            for m in self.DEFINED.finditer(p.read_text("utf-8", "replace"))}
+        return self.returns.get(addr)
+
     # ---- signatures of functions without a name
     def signatures(self):
         """address (relative) -> parameter types, for every unnamed function: what its
@@ -543,6 +555,41 @@ class Env:
         CACHE.mkdir(parents=True, exist_ok=True)
         p.write_bytes(pickle.dumps(have))
         return have
+
+    def mixed(self, a) -> list:
+        """The inferred parameters with the floating-point ones in their places: the registers that are
+        kept are copied from the last parameter to the first."""
+        sig = self.inferred[a]
+        fps = [t for t in sig if t in ("f32", "f64")]
+        ints = [t for t in sig if t not in ("f32", "f64")]
+        if not fps or not ints or sig != ints + fps:
+            return list(sig)
+        if a not in self.kept:
+            seq, over = [], set()
+            for _, mn, ops in A.decode(self.img, a, min(self.sizes[a], 0x80), BASE):
+                if mn in ("bl", "blr", "b", "br", "ret", "cbz", "cbnz", "tbz", "tbnz") or mn.startswith("b."):
+                    break
+                m = re.fullmatch(r"([xwv])(\d+)(?:\.16b)? ([xwv])([0-7])(?:\.16b)?", " ".join(ops)) if mn == "mov" else None
+                if m and (r := ("d" if m[3] == "v" else "x") + m[4]) not in over and r not in seq:
+                    seq.append(r)
+                if ops and not mn.startswith("st"):
+                    over |= {("d" if o[0] in "sdqv" else "x") + re.sub(r"\D.*", "", o[1:]) for o in ops[:2 if mn == "ldp" else 1]
+                             if o[0] in "xwsdqv"}
+            self.kept[a] = ["x0", *(r for r in reversed(seq) if r != "x0")]
+        seq = [r for r in self.kept[a] if int(r[1:]) < len(fps if r[0] == "d" else ints)]
+        if any(x[0] == y[0] and x > y for i, x in enumerate(seq) for y in seq[i:]):
+            return list(sig)
+        out, x, d = [], 0, 0
+        for r in [*seq, None]:
+            if r is None:
+                out += ints[x:] + fps[d:]
+            elif r[0] == "d":
+                out += fps[d:int(r[1:]) + 1]
+                d = int(r[1:]) + 1
+            else:
+                out += ints[x:int(r[1:]) + 1]
+                x = int(r[1:]) + 1
+        return out
 
     def fp_params(self, a):
         """The s/d registers read before they're written, along the straight code."""
@@ -644,11 +691,11 @@ class Env:
         a = addr - BASE
         if a in self.ctors and a not in self.plain and not plain:
             c = self.class_name(self.ctors[a])
-            return Sig(c, list(self.inferred[a][1:]), c, kind="ctor")
+            return Sig(c, self.mixed(a)[1:], c, kind="ctor")
         if a in self.destroys and not plain:
             c = self.class_name(self.destroys[a])
             return Sig(f"~{c}", [], c, kind="dtor")
-        return Sig(f"Unk_{a:x}", list(self.inferred[a]))
+        return Sig(f"Unk_{a:x}", self.mixed(a))
 
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""

@@ -14,6 +14,7 @@ small enough to write twice (clang merges the copies again).
 from __future__ import annotations
 
 from .ir import Block, LiftError, Val
+from .flags import Flags
 from .ivs import Ivs
 from .refs import Refs
 from .reroll import Reroll
@@ -21,7 +22,7 @@ from .temps import Temporaries
 
 PURE = {"rebase", "const", "add", "sub", "mul", "udiv", "sdiv", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
         "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "fconst",
-        "clz", "rev", "rbit", "rev16", "bits", "fadd", "fsub", "fmul", "fdiv", "fneg", "fabs", "fsqrt", "fcvt",
+        "pair", "clz", "rev", "rbit", "rev16", "bits", "fadd", "fsub", "fmul", "fdiv", "fneg", "fabs", "fsqrt", "fcvt",
         "fmax", "fmin", "fmaxnm", "fminnm", "fnmul", "frintm", "frintp", "frintz", "frinta", "scvtf", "ucvtf",
         "fcvtzs", "fcvtzu", "iskind", "umulh", "smulh", "grow", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local"}
 CHEAP = {"local", "const", "arg", "phi", "addr", "got", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
@@ -38,13 +39,13 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Ivs):
+class Shaper(Temporaries, Refs, Reroll, Ivs, Flags):
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
         self.o = {"inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
                   "place": False, "unthread": False, "dup": 8, "goto": False,
-                  "pre": True, "empties": True, "reroll": True, "ivs": True, "unrotate": True, "early": True, "vptrs": True, "pins": True, "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True, "nulls": True, "bits": True, "equals": True, "funcs": True, "late": False, "mut": (), **(opts or {})}
+                  "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "index": False, "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True, "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True, "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True, "late": False, "mut": (), **(opts or {})}
         self.flips = 0
         self.ready = None           # the state before decide(), for the next `mut`
         self.memory = False         # the result is returned in memory (x8)
@@ -1182,9 +1183,15 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             self.ret = "d0"
         elif mode == "void":
             self.ret = None
+        whole = all(hasattr(b, "ret_x1") for b in rets)
+        y = [leaves(b.ret_x1, set()) for b in rets] if whole else []
+        two = self.ret == "x0" and mode == "auto" and self.o["pairs"] and all(v.op != "undef" for s in y for v in s) and any(
+            v.op == "callres" or not junk(v, "x1") for s in y for v in s)
         for b in rets:
             if self.ret in ("x0", "d0"):
                 b.term = ("ret", b.ret_x0 if self.ret == "x0" else b.ret_d0)
+            if two:         # nothing else has its result in x1: a struct of two words
+                b.term = ("ret", Val("pair", [b.ret_x0, b.ret_x1], 8, blk=b))
 
     # ---- graph
     def switches(self):
@@ -1220,6 +1227,82 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                 a.succ.append(other)
             a.default = a.succ.index(other)
             self.f.blocks.remove(b)
+            self.clean()
+
+    def bit_test(self, c):
+        """(x, the values up to its limit for which c holds) of `x <= limit && (1 << x & mask) != 0`, or of its opposite
+        as (x, values, False)."""
+        if c.op not in ("land", "lor") or any(x.op != "cond" for x in c.a):
+            return None
+        for r, t in (c.a, c.a[::-1]):
+            if c.op == "lor":
+                r, t = self.negate(r), self.negate(t)
+            m = self.masked(t)
+            if m is None or r.imm not in (("ls", "sub"), ("lo", "sub")) or r.a[1].op != "const":
+                continue
+            x, mask, on = m
+            y = r.a[0]
+            while y.op in ("zext", "trunc"):
+                y = y.a[0]
+            limit = r.a[1].imm - (r.imm[0] == "lo")
+            if y is not x or limit > 63:
+                continue
+            values = {n for n in range(limit + 1) if (mask >> n & 1) == on}
+            return (r.a[0], values, c.op == "land") if values else None
+        return None
+
+    @staticmethod
+    def masked(t):
+        """(x, mask, whether a bit has to be set) of the test `(1 << x & mask) != 0`."""
+        if t.op != "cond" or t.imm[0] not in ("eq", "ne") or t.imm[1] not in ("sub", "and"):
+            return None
+        a, k = t.a
+        if t.imm[1] == "sub":
+            if k.op != "const" or k.imm or a.op != "and":
+                return None
+            a, k = a.a
+        if a.op == "const":
+            a, k = k, a
+        if a.op != "shl" or k.op != "const" or a.a[0].op != "const" or a.a[0].imm != 1:
+            return None
+        x = a.a[1]
+        while x.op in ("zext", "trunc"):
+            x = x.a[0]
+        return x, k.imm, t.imm[0] == "ne"
+
+    def bit_tests(self):
+        """`if (x <= 17 && (1 << x & 0x28001) != 0)` is what clang makes of a switch with few targets."""
+        done = False
+        for b in list(self.f.blocks):
+            if b not in self.f.blocks or b.term[0] != "cond" or b.succ[0] is b.succ[1]:
+                continue
+            c, c2, b2 = b.term[1], None, None
+            for i, s in enumerate(b.succ):          # its two tests in two blocks
+                if s.term[0] == "cond" and s.pred == [b] and not s.ops and not s.phis and b.succ[1 - i] in s.succ \
+                        and s.succ[0] is not s.succ[1] and self.masked(s.term[1]) and self.same_phi(b.succ[1 - i], b, s):
+                    b2, r = s, c if not i else self.negate(c)
+                    k = s.succ.index(b.succ[1 - i])
+                    c2 = Val("land", [r, s.term[1] if k else self.negate(s.term[1])], 4, blk=b)
+                    yes, no = s.succ[1 - k], b.succ[1 - i]
+            t = self.bit_test(c2 or c)
+            if t is None or b2 is not None and yes is no:
+                continue
+            x, values, on = t
+            if b2 is not None:
+                k = no.pred.index(b2)
+                del no.pred[k]
+                for p in no.phis:
+                    del p.a[k]
+                yes.pred = [b if p is b2 else p for p in yes.pred]
+                self.f.blocks.remove(b2)
+            else:
+                yes, no = b.succ if on else b.succ[::-1]
+            b.succ = [yes, no]
+            b.cases = [0 if n in values else 1 for n in range(max(values) + 1)]
+            b.default = 1
+            b.term = ("switch", x)
+            done = True
+        if done:
             self.clean()
 
     def switch(self, b, stops, loop):
@@ -1267,6 +1350,16 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             if b.term[0] != "ret" or b.ops or len(b.pred) < 2 or not self.o["returns"]:
                 continue
             v = b.term[1]
+            if v is not None and v.op == "pair" and all(p.uses == [v] for p in b.phis) and len(b.phis) == sum(
+                    x in b.phis for x in v.a):
+                for i, p in enumerate(b.pred):
+                    nb = Block(b.addr)
+                    nb.idx, nb.pred = b.idx, [p]
+                    nb.term = ("ret", Val("pair", [x.a[i] if x in b.phis else x for x in v.a], 8, blk=nb))
+                    self.f.blocks.append(nb)
+                    p.succ[p.succ.index(b)] = nb
+                self.f.blocks.remove(b)
+                continue
             if v is not None and v.op != "phi" and self.tops & set(b.pred):
                 continue
             if v is not None and ((v.op != "phi" or v.blk is not b) and b.phis or v.op in ("temp", "made", "either") and not self.o["copies"]):
@@ -1642,6 +1735,10 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
             """(block, n) of the statement that ends up evaluating v, None if several."""
             if v.op == "phi":
                 return ("phi", end)
+            if self.o["ways"] and v.uses and v.uses[0].op == "phi" and len(v.uses) == 1 and v.n not in self.mat and v.op not in EFFECTS:
+                q = v.uses[0]           # set at the end of the way it comes from
+                at = [p for p, x in zip(q.blk.pred, q.a) if x is v]
+                return (at[0], end) if len(at) == 1 else None
             if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "unfunc", "release"):
                 return (v.blk, v.n)
             if v.op == "call":
@@ -1707,6 +1804,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                         c.n < e.n < p[1] for e in c.blk.ops if e.op != "load" or self.uses_mem(e, c))
                 elif ok:
                     ok = not any(c.n < e.n for e in c.blk.ops if e.op != "load")
+                if ok and self.o["calls"] is True and self.reads_first(v, c):
+                    ok = False
                 if not ok:
                     self.mat.add(v.n)
             elif v.op in ("add", "sub") and self.o["steps"] and self.stepped(v) is not None \
@@ -1737,6 +1836,19 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                 self.moves[i] = self.moves.get(i, 0) + d[0]
             elif k == "flip":
                 self.o["flip"] ^= 1 << i
+
+    def reads_first(self, v, c) -> bool:
+        """Whether the call c, written in its place, would come after a load to its left that comes later:
+        `x->flags = x->flags & -8 | f()` for what's `n = f(); ...`."""
+        def loads(x):
+            return x.op == "load" and x.n not in self.mat and x.n > c.n or x.op in PURE and x.op not in ("load", "phi") and x.n not in self.mat and any(
+                loads(y) for y in x.a)
+        while len(v.uses) == 1 and v.uses[0].op in PURE and v.uses[0].n not in self.mat:
+            u = v.uses[0]
+            if u.op in ("add", "mul", "and", "or", "xor", "sub", "shl", "lshr", "ashr") and u.a[1] is v and loads(u.a[0]):
+                return True
+            v = u
+        return False
 
     def late_arguments(self):
         """Arguments read right before their call, below the stores that the scheduler moved below them:
@@ -1868,6 +1980,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
 
     def prepare(self):
         self.spent = set()          # what only an effect of functions() read
+        self.bitfields = {}         # the stores to bit fields (flags())
+        self.placed = 0
         self.statics()
         self.kinds()
         self.vcalls()
@@ -1924,8 +2038,12 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.split_objects()
         self.clean()
         self.switches()
+        if self.o["masks"]:
+            self.bit_tests()
         self.split_returns()
         self.clean()
+        if self.o["flags"]:
+            self.flags()
         self.order()
         if self.o["empties"]:
             self.empties()

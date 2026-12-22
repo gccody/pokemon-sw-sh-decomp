@@ -99,6 +99,23 @@ VARIANTS = [
     {"aborts": False},
     {"aborts": "late"},
     {"addresses": False},
+    {"inner": False},
+    {"pairs": False},
+    {"scaled": False},
+    {"bases": False},
+    {"assign": False},
+    {"ways": False},
+    {"geps": True},
+    {"narrow": False},
+    {"index": True},
+    {"masks": False},
+    {"calls": False},
+    {"calls": "swap"},
+    {"voids": False},
+    {"alias": False},
+    {"flags": False},
+    {"rbool": True},
+    {"rets": False},
 ]
 
 

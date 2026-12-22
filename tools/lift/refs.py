@@ -535,8 +535,11 @@ class Refs:
                 r = self.closed(rest, x, True)
                 if r is not None and r[2] != "open":
                     self.scoped.add(x.n)
-                    out.append(("scope", [s, *self.scopes(r[0])]))
                     rest = r[1]
+                    if self.o["inner"] and len(rest) == 1 and rest[0][0] == "ret" and rest[0][1] is not None and all(
+                            v.op == "const" for v in (rest[0][1].a if rest[0][1].op == "pair" else rest[0][1:])):
+                        r, rest = ([*r[0], *rest], r[1]), []        # `return true;` before the scope's end
+                    out.append(("scope", [s, *self.scopes(r[0])]))
                     continue
                 self.bare.add(x.n)
             if s[0] == "if":

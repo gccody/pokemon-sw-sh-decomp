@@ -179,7 +179,9 @@ def sites(e, start: int) -> list[tuple[int, tuple]]:
             out.append((at, ("mat", r)))
         if v.op in ("add", "mul", "and", "or", "xor", "fadd", "fmul") and v.a[1].op != "const":
             out.append((at, ("comm", r)))
-        if v.op == "cond":
+            if v.op == "add" and v.w == 8:
+                out.append((at, ("gep", r)))
+        if v.op in ("cond", "select"):
             out.append((at, ("comm", r)))
         if not v.fp and v.op in ("load", "callres", "phi") and v.w <= 8 and not e.node(v).ptr:
             out.append((at, ("sign", r)))
