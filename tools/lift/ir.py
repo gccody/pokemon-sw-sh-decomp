@@ -106,6 +106,41 @@ class Func:
             yield v
             work += v.a
 
+    def clone(self) -> Func:
+        """A copy that later passes can change: the graph of one function serves many options."""
+        memo, work = {}, []
+
+        def of(x):
+            t = type(x)
+            if t is Val or t is Block:
+                y = memo.get(id(x))
+                if y is None:
+                    y = memo[id(x)] = t.__new__(t)
+                    work.append((x, y))
+                return y
+            if t is list:
+                return [of(y) for y in x]
+            if t is tuple:
+                return tuple([of(y) for y in x])
+            if t is dict:
+                return {k: of(y) for k, y in x.items()}
+            return x
+
+        new = Func(self.addr, self.size)
+        for k, x in vars(self).items():
+            setattr(new, k, of(x))
+        while work:
+            x, y = work.pop()
+            if type(x) is Val:
+                y.op, y.w, y.imm, y.fp, y.n, y.pc, y.moved, y.va = x.op, x.w, x.imm, x.fp, x.n, x.pc, x.moved, x.va
+                y.a, y.uses, y.blk = [of(z) for z in x.a], [of(z) for z in x.uses], of(x.blk)
+                y.snap, y.sret = of(x.snap), of(x.sret)
+            else:
+                for k, z in vars(x).items():
+                    # what only the builder reads isn't worth a copy
+                    setattr(y, k, {} if k in ("regs", "incomplete") else z if k == "insns" else of(z))
+        return new
+
     @staticmethod
     def real(v):
         while v.op == "copy":

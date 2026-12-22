@@ -285,11 +285,13 @@ class Env:
         """`getters`: the address of a function-local static `type` -> the getter around it
         (`Unk_239a360::Unk_GetType`); `guards`: a guard's address -> its static's."""
         self.getters, self.guards = {}, {}
-        for a, known in self.data_names.items():
-            for n in known:
-                if n.startswith("_ZGVZ") and n.endswith("E4type") and (d := self.dem(n)).startswith("guard variable for "):
-                    self.getters[a - 8] = d[len("guard variable for "):].removesuffix("()::type")
-                    self.guards[a] = a - 8
+        found = [(a, n) for a, known in self.data_names.items() for n in known
+                 if n.startswith("_ZGVZ") and n.endswith("E4type")]
+        self.dem.prime([n for _, n in found])       # one process for all of them
+        for a, n in found:
+            if (d := self.dem(n)).startswith("guard variable for "):
+                self.getters[a - 8] = d[len("guard variable for "):].removesuffix("()::type")
+                self.guards[a] = a - 8
 
     def getter(self, at: int) -> str:
         """The getter of the static at `at`: its recorded name, or one of the class named by it."""

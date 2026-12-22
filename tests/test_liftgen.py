@@ -635,3 +635,23 @@ def test_destructor_of_a_std_function():
     words[6], words[9] = words[9], words[6]
     _, func = lift(words, ["void*"])
     assert "~function" not in func and "self->field_20->vf5()" in func
+
+
+def test_a_graph_is_copied_whole():
+    from lift.ir import Block, Func, Val
+    f, b, c = Func(0x7100000000, 8), Block(0x7100000000), Block(0x7100000004)
+    x = Val("arg", (), 8, "x0", blk=b)
+    p = Val("phi", [x], 8, None, blk=c)
+    p.a.append(p)                                   # a loop's variable
+    call = Val("call", [p], 8, "f", blk=c)
+    call.snap, x.uses = (p, 0x10), [p]
+    b.succ, c.pred, b.term, c.term = [c], [b], ("goto",), ("ret", p)
+    c.phis, c.ops, f.blocks, f.entry, f.args = [p], [call], [b, c], b, {"x0": x}
+    g = f.clone()
+    b2, c2 = g.blocks
+    p2 = c2.phis[0]
+    assert (b2.succ, c2.pred, g.entry) == ([c2], [b2], b2)
+    assert p2 is not p and p2.a == [g.args["x0"], p2] and p2.blk is c2 and p2.n == p.n
+    assert c2.term == ("ret", p2) and c2.ops[0].snap == (p2, 0x10) and g.args["x0"].uses == [p2]
+    p2.a.pop()
+    assert len(p.a) == 2

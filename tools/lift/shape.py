@@ -517,8 +517,11 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
 
     def used(self, phi):
         """Whether anything but phis reads phi (before clean-up: uses aren't known)."""
-        return any(phi in [self.resolve(y) for y in v.a] for v in self.f.vals() if v.op != "phi" and not (
-            v.op == "call" and v.snap))
+        return phi in self.readings()
+
+    def readings(self):
+        """What anything but phis reads."""
+        return {self.resolve(y) for v in self.f.vals() if v.op != "phi" and not (v.op == "call" and v.snap) for y in v.a}
 
     def unthread(self):
         """Undo jump threading: `x = a && b ? y : 0; if (x) ...` goes straight to the test's false side
