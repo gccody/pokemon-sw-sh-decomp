@@ -4351,6 +4351,78 @@ control flow:
   with stores to addresses near zero, and reads through a dropped reference get
   the same: one path again.
 
+- **Arrays moving to new storage** (`tools/lift/inserts.py`). A function that starts with
+  `ldr x25, [x0, #0x40] ; cmp x25, x3 ; ccmp x25, #0, #4, ne` is an instance of
+  boost::container::vector's reallocation around an insertion,
+  `Unk_5ca410_Array<T>::Unk_Insert` (`src/gflib3/Unk_5ca410.h`), and is tried as a
+  call of that template with the elements known so far (`{"insert": (element, values)}`).
+- **What a pointer parameter is declared as.** A `void*` cast to its class is one more
+  value for clang, and in a large function that alone can swap two registers.
+  `{"typed": True}` declares an unnamed function's parameters with the types they're
+  used as, and the climb tries them one by one.
+- A loop over a circular list compares each element with the list's own node
+  (`&list->root != p`). clang keeps the operands of a comparison as written only
+  when neither is a cast, so `rings.py` gives the links a struct that the list and
+  its elements hold (`..._Links`), and the parameter its type. `{"rings": False}`
+  turns it off.
+- What is combined by `&` or `|` with a bool and returned is a bool too, and so
+  are the callees that return it (`{"rbool": True}`): zero extensions are what puts
+  a result first in `and w20, w0, w20`.
+- `mov x0, x19` for a value that was narrow where it was made (`mov w19, w0`,
+  `ldrb w19`) is a `u64` local, returned as a `u64`.
+
+- The battle engine's parameter blocks (`tools/lift/blocks.py`): a handler of
+  `game/unk_82e410` builds an object on the stack, sets some members and gives
+  it to a helper of the battle state. Blocks of scopes that don't meet share
+  their place, and the constructors' stores are merged, so the lifter saw one
+  object with everybody's members. The classes, with their constructors, are
+  in `src/unsorted/unk_82e410/Blocks.h`, which the hand-written handlers use
+  too. The lifter reads the layouts and defaults from there, finds each
+  block's life from the call that takes it, and writes `Unk_840b50_Arg l1;`
+  in place of the constructor's stores when they are exactly those. What was
+  computed before the constructor's call is a local before the object. To
+  cover another handler, add its class to that header: nothing else is needed.
+- A function's result that one caller in the function compares as signed is
+  signed for its other calls there, and `(x < 0 ? x + 1 : x) >> 1` is `x / 2`
+  also with a logical shift, where only low bits of it are stored.
+- A number on the stack that a callee writes through a `u64*`, `u32*` or
+  `u16*` and of which the function loads a part (`ldrb w8, [sp, #8]`) is one
+  local, cut where it's read (`tools/lift/scalars.py`). As a struct with a
+  byte member, the load would come too early.
+- `subs x20, x20, #1; b.ne` next to a pointer that steps is `for (u32 i = 0;
+  i != n; ++i)` with `first[i]` (`count_down` in `tools/lift/ivs.py`): clang
+  counts what's left. It uses 64 bits for a u32 only where that's the index of
+  what the pointer walks, and steps the pointer after the count for a u64
+  index. A loop that really counted down would be `neg; adds`.
+- `ldr x8, [x21, #0x40]!` with a global's address in `x21` is that global's
+  member, not another global (option `within`).
+- Two returns that each store the caller's reference after counting it (`blr
+  x8; str x20, [x19]`), or out of the callee's own result, return a
+  `Unk_239a418_Ref` of another class, which is converted (`conversions` in
+  `tools/lift/refs.py`). Which class is returned doesn't show: it's written as
+  `Unk_239a418`.
+- `a[i] |= x` reads the element after `x` is computed, `a[i] = a[i] | x`
+  before.
+- `std::list::clear` takes the address of the list's own node before it tests
+  the count (`tools/lift/ends.py`); taken at the comparison, clang would load
+  the links through it.
+- `static_cast<u32>(end - begin) - 4` where a word is computed from two 64-bit
+  numbers: with a cast of each, clang adds the constant first. A constant
+  factor of `smaddl` is an array element's size.
+- `x->f = &fn; x->adjustment = 0; x->arg = arg;`: the function's address comes
+  late out of the GOT, so clang stores that pair last, but it was written in
+  the order of the members.
+- `and x1, x21, #1` before `add x0, x8, #0x60` for a call's arguments: the
+  bool was a `u64` local by then (`widened` in `tools/lift/hoist.py`), as
+  arguments are computed from the first to the last.
+- A delegate's four functions (call, destroy, move, copy) are stored in one
+  go. Loads and stores of other members between them follow in the source: the
+  scheduler moved them up while it made the addresses (`delegates` in
+  `tools/lift/members.py`).
+- An odd number of zeroed members next to each other is written in order. clang
+  pairs them from the bottom and stores the one left over before the pair below
+  it (`zeros` in `tools/lift/members.py`).
+
 `liftgen.py refine` extends the inferred signatures of unnamed functions from
 what the lifter finds they read, in the file the next run loads. `--only`
 restricts it to a list.

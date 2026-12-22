@@ -8,17 +8,14 @@
 // Moves [first, last) to `to`, returning the end of what it made.
 template <class T>
 static T* Unk_14ac4e0_MoveRange(Unk_2771620_Allocator<T>& allocator, T* first, T* last, T* to) {
-    while (first != last) {
-        allocator.construct(to, static_cast<T&&>(*first));
-        ++first;
-        ++to;
-    }
+    for (T* p = first; p != last; ++p, ++to)
+        allocator.construct(to, static_cast<T&&>(*p));
     return to;
 }
 
 // Moves `count` entries from `first` to `to`.
 template <class T>
-static T* Unk_14ac4e0_MoveCount(Unk_2771620_Allocator<T>& allocator, T* first, u64 count, T* to) {
+static T* Unk_14ac4e0_MoveCount(Unk_2771620_Allocator<T>& allocator, T* first, T* to, u64 count) {
     while (count--) {
         allocator.construct(to, static_cast<T&&>(*first));
         ++first;
@@ -48,12 +45,14 @@ static void Unk_14ac4e0_Move(Unk_14aaec0_Table<T>* table,
     T* old = table->data;
     if (old != nullptr)
         finish = Unk_14ac4e0_MoveRange(table->field_0, table->data, pos, finish);
-    first = Unk_14ac4e0_MoveCount(table->field_0, first, count, finish);
+    first = Unk_14ac4e0_MoveCount(table->field_0, first, finish, count);
     finish += count;
     if (old != nullptr) {
         finish = Unk_14ac4e0_MoveRange(table->field_0, pos, old + table->size, finish);
         Unk_14ac4e0_Destroy(old, table->size);
-        table->field_0.deallocate(table->data, table->capacity);
+        // the size is read before the allocator and the buffer after it
+        u64 size = table->capacity * sizeof(T);
+        table->field_0.field_0->vf3(reinterpret_cast<u64>(table->data), size, alignof(T));
     }
     table->data = start;
     table->size = finish - start;
@@ -61,9 +60,6 @@ static void Unk_14ac4e0_Move(Unk_14aaec0_Table<T>* table,
 }
 
 // 0x71014ac4e0
-// NON_MATCHING: register allocation (the new buffer, the count and the allocator
-// take other registers), and the free's alignment is set before its slot is
-// loaded.
 void Unk_14ac4e0(Unk_14aaec0_Table<Unk_14abaf0_Entry>* table,
                  Unk_14abaf0_Entry* start,
                  u64 capacity,
@@ -74,9 +70,6 @@ void Unk_14ac4e0(Unk_14aaec0_Table<Unk_14abaf0_Entry>* table,
 }
 
 // 0x71014ac740
-// NON_MATCHING: register allocation (the new buffer, the count and the allocator
-// take other registers), and the free's alignment is set before its slot is
-// loaded.
 void Unk_14ac740(Unk_14aaec0_Table<Unk_14abaa0_Entry>* table,
                  Unk_14abaa0_Entry* start,
                  u64 capacity,
@@ -87,9 +80,6 @@ void Unk_14ac740(Unk_14aaec0_Table<Unk_14abaa0_Entry>* table,
 }
 
 // 0x71014ac970
-// NON_MATCHING: register allocation (the new buffer, the count and the allocator
-// take other registers), and the free's alignment is set before its slot is
-// loaded.
 void Unk_14ac970(Unk_14aaec0_Table<Unk_14ab180_Entry>* table,
                  Unk_14ab180_Entry* start,
                  u64 capacity,

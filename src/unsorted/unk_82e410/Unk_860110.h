@@ -18,40 +18,8 @@ struct Unk_819a20;
 bool Unk_819a20_call(const Unk_819a20* self);
 bool Unk_81b750(const Unk_819600_Self* self, u8 pokeId);
 
-// What Unk_81a840 gives 0x710083c7b0: two Pokemon, two flags, a 16-bit value
-// and a 64-bit one.
-struct Unk_83c7b0_Arg {
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 field_3;
-    u16 field_4;
-    u8 _6[2];
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_83c7b0_Arg, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_83c7b0_Arg, field_8, 0x8);
-PKMN_SIZE_ASSERT(Unk_83c7b0_Arg, 0x10);
 bool Unk_81a840(const Unk_819600_Self* self, const Unk_83c7b0_Arg& arg);
 
-// What Unk_81a760 gives 0x71008566e0 (field_0 the Pokemon), with two message
-// lists.
-struct Unk_8566e0_Arg {
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 _3;
-    Unk_840b50_List field_4;
-    Unk_840b50_List field_28;
-
-    Unk_8566e0_Arg() : field_0(0x1f), field_1(0), field_2(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_4));
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_28));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_8566e0_Arg, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_8566e0_Arg, field_28, 0x28);
-PKMN_SIZE_ASSERT(Unk_8566e0_Arg, 0x4c);
 bool Unk_81a760(const Unk_819600_Self* self, const Unk_8566e0_Arg& arg);
 
 // 0x7100860d10, called by 0x7100860dd0 (Unk_860d10.cpp).

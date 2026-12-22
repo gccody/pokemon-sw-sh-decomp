@@ -236,10 +236,26 @@ public:
         Unk_89a460(p, grow, pos, 1, std::move(value));
     }
 
+    // Moves `n` elements from `values` to `out`: what comes after them.
+    template <class It>
+    It Unk_Move(It values, T* out, u64 n) {
+        while (n--) {
+            m_allocator.construct(out, std::move(*values));
+            ++values;
+            ++out;
+        }
+        return values;
+    }
+
+    // Moves [first, last) to `to`: the end of what it made.
+    T* Unk_Move(T* first, T* last, T* to) {
+        for (T* p = first; p != last; ++p, ++to)
+            m_allocator.construct(to, std::move(*p));
+        return to;
+    }
+
     // Moves the elements to `p` (room for `capacity`), with `n` from `values`
     // inserted at `pos`, and frees the old storage (reserve's, with none).
-    // NON_MATCHING: two registers swapped (the capacity and the TLS slot's
-    // address in the last loop).
     template <class It>
     void Unk_899e80(T* p, u64 capacity, T* pos, u64 n, It values) {
         T* old = m_data;
@@ -248,10 +264,7 @@ public:
             for (T* it = old; it != pos; ++it, ++out)
                 m_allocator.construct(out, std::move(*it));
         }
-        T* in = out;
-        u64 i = n;
-        while (i--)
-            m_allocator.construct(in++, std::move(*values++));
+        values = Unk_Move(values, out, n);
         out += n;
         if (old) {
             T* last = old + m_size;
@@ -263,7 +276,9 @@ public:
                 q->~T();
                 ++q;
             }
-            m_allocator.deallocate(m_data, m_capacity);
+            // the size is read before the allocator and the storage after it
+            u64 size = m_capacity * sizeof(T);
+            m_allocator.field_0->vf3(reinterpret_cast<u64>(m_data), size, alignof(T));
         }
         m_data = p;
         m_size = out - p;
@@ -272,28 +287,24 @@ public:
 
     // The same with `value` moved in at `pos`, the new elements' room `n`
     // (push_back's, 1).
-    // NON_MATCHING: two moves and the deallocation's last two loads are in
-    // another order.
     void Unk_89a460(T* p, u64 capacity, T* pos, u64 n, T&& value) {
         T* old = m_data;
         T* out = p;
-        if (old) {
-            for (T* it = old; it != pos; ++it, ++out)
-                m_allocator.construct(out, std::move(*it));
-        }
+        if (old)
+            out = Unk_Move(m_data, pos, out);
         m_allocator.construct(out, std::move(value));
         out += n;
         if (old) {
-            T* last = old + m_size;
-            for (T* it = pos; it != last; ++it, ++out)
-                m_allocator.construct(out, std::move(*it));
+            out = Unk_Move(pos, old + m_size, out);
             T* q = old;
             u64 count = m_size;
             while (count--) {
                 q->~T();
                 ++q;
             }
-            m_allocator.deallocate(m_data, m_capacity);
+            // the size is read before the allocator and the storage after it
+            u64 size = m_capacity * sizeof(T);
+            m_allocator.field_0->vf3(reinterpret_cast<u64>(m_data), size, alignof(T));
         }
         m_data = p;
         m_size = out - p;

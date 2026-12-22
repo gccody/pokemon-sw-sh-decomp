@@ -101,6 +101,7 @@ class Func:
         self.ret_fp = False
         self.zeros = []         # (function, register, width) of each argument that is 0: `mov w1, wzr` or `mov x1, xzr`
         self.untailed = set()   # the addresses of calls that only the epilogue follows
+        self.within = {}        # addr -> (the global whose address it was made from, how far)
         self.inside = []        # (base, offset, offset from there) of accesses through another register
 
     def vals(self):
@@ -1003,7 +1004,10 @@ class Builder:
         if op == "add" and b.op == "const" and a.op == "sp":
             return self.new("sp", imm=a.imm + self.signed(b.imm, 8))
         if op == "add" and b.op == "const" and a.op == "addr":
-            return self.new("addr", imm=a.imm + b.imm)
+            v = self.new("addr", imm=a.imm + b.imm)
+            if a.snap != "page" and b.imm:
+                self.f.within[v.n] = a, b
+            return v
         if op == "or" and b.op == "const" and (a.op == "local" and b.imm < 8 or a.op == "add" and a.a[0].op == "local"
                                                and a.a[1].op == "const" and not a.a[1].imm & b.imm):
             op = "add"      # an aligned address: nothing to carry
@@ -1527,6 +1531,8 @@ class Builder:
 
             def wide(o):
                 v = get(o)
+                if v.op == "const" and not v.imm >> 31:
+                    return self.const(v.imm, 8)
                 return self.new("sext", [v], 8, 32) if s else self.zext(v)
             m = self.binop("mul", wide(ops[1]), wide(ops[2]))
             if len(ops) > 3:
@@ -1726,6 +1732,7 @@ class Builder:
         elif mn == "ret":
             b.term = ("ret", None)
             b.ret_x0 = self.read(b, "x0")
+            self.f.ret_moved = getattr(self.f, "ret_moved", ()) + (self.kept_width(b),)
             b.ret_x1 = self.read(b, "x1")
             for i in range(4):
                 setattr(b, f"ret_d{i}", self.read(b, f"d{i}"))
@@ -1744,6 +1751,16 @@ class Builder:
         else:
             raise LiftError(mn)
         return False
+
+    @staticmethod
+    def kept_width(b):
+        """"w" or "x": the register the result is moved from at the end of b, "" when it isn't one kept over a call."""
+        for _, mn, ops in reversed(b.insns[:-1]):
+            if mn in ("bl", "blr"):
+                break
+            if ops and ops[0] in ("x0", "w0") and not mn.startswith(("st", "cb", "tb", "cmp", "cmn", "tst")):
+                return ops[1][0] if mn == "mov" and re.fullmatch(r"[wx](19|2\d)", ops[1]) else ""
+        return ""
 
     def sp_after(self, b, pc):
         """sp after the instruction at pc, replaying the block (scan_stack checked it)."""

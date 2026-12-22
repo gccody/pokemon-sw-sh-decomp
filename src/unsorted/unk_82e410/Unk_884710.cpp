@@ -71,7 +71,7 @@ void Unk_884920(void* self, u8 pokeId, u8 divisor) {
         Unk_884710_AddMessage(&arg.field_4, 0x120, pokeId);
         Unk_81a030(flow, arg);
     } else {
-        Unk_884920_Arg arg;
+        Unk_82ec20_Arg arg;
         arg.field_0 = pokeId;
         arg.field_1 = pokeId;
         arg.field_2 = Unk_7f79e0(poke, divisor, true);
@@ -124,7 +124,7 @@ void Unk_884b70(void* self, u8 pokeId) {
         Unk_819b80(flow, arg);
         Unk_819ac0(flow, pokeId);
     } else if (Unk_7f7dd0(kind)) {
-        Unk_884920_Arg arg;
+        Unk_82ec20_Arg arg;
         arg.field_0 = pokeId;
         arg.field_1 = pokeId;
         arg.field_2 = Unk_7f79e0(poke, 8, true);

@@ -22,23 +22,6 @@ inline void Unk_884710_AddMessage(Unk_840b50_List* list, u16 message, u8 pokeId)
     Unk_803d60(list, pokeId);
 }
 
-// Unk_82ec20_Arg (Handler.h) as the handlers set it up (as in Unk_88b620.cpp).
-struct Unk_884920_Arg : Unk_82ec20_Arg {
-    Unk_884920_Arg() {
-        field_0 = 0x1f;
-        field_1 = 0x1f;
-        field_2 = 0;
-        field_4 = 0;
-        field_6 = 0;
-        field_7 = 0;
-        field_8 = 1;
-        field_9 = 1;
-        field_a = 0;
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
-    }
-};
-PKMN_SIZE_ASSERT(Unk_884920_Arg, 0x30);
-
 // Defined in Unk_884710.cpp, called by the handlers of Unk_884ec0.cpp.
 void Unk_884920(void* self, u8 pokeId, u8 divisor);
 void Unk_884a50(void* self, u8 pokeId, u32 stat, u8 amount);

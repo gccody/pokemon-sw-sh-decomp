@@ -33,25 +33,4 @@ inline u16 Unk_86dd10_Item(const Unk_7ee6b0* poke) {
     return Unk_7f09c0_getField76(reinterpret_cast<const Unk_7f09c0*>(poke));
 }
 
-// What 0x710086eb50 gives Unk_81a550 (field_0 and field_1 two Pokemon), with
-// three message lists.
-struct Unk_854b80_Arg {
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 field_3;
-    Unk_840b50_List field_4;
-    Unk_840b50_List field_28;
-    Unk_840b50_List field_4c;
-
-    Unk_854b80_Arg() : field_0(0x1f), field_1(0x1f), field_2(0), field_3(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_4));
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_28));
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_4c));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_854b80_Arg, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_854b80_Arg, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_854b80_Arg, field_4c, 0x4c);
-PKMN_SIZE_ASSERT(Unk_854b80_Arg, 0x70);
 bool Unk_81a550(const Unk_819600_Self* self, const Unk_854b80_Arg& arg);

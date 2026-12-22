@@ -16,6 +16,7 @@
 
 #include "unsorted/Unk_7e0080.h"
 #include "unsorted/ctor/Unk_23acc98.h"
+#include "unsorted/unk_82e410/Blocks.h"
 #include "unsorted/unk_82e410/Holder.h"
 
 struct Unk_82a9b0;
@@ -110,13 +111,6 @@ struct Unk_23acc98_Result {
 };
 PKMN_SIZE_ASSERT(Unk_23acc98_Result, 0x8);
 
-// A message block (cleared by 0x7100803c60, Unk_803c60_set) inside the
-// parameter blocks.
-struct Unk_23acc98_Message {
-    u8 data[0x24];
-};
-PKMN_SIZE_ASSERT(Unk_23acc98_Message, 0x24);
-
 // --- Unk_23ace58, 0x710082dd30
 struct Unk_82dd30_Arg {
     u8 field_0;
@@ -124,21 +118,6 @@ struct Unk_82dd30_Arg {
 void Unk_82dd30(Unk_23ace58* self, Unk_23acc98_Result& result, const Unk_82dd30_Arg& arg);
 
 // --- Unk_23aceb8 (Unk_7e0080::field_16e0), 0x710082ec20
-struct Unk_82ec20_Arg {
-    u8 field_0;
-    u8 field_1;
-    u16 field_2;
-    u16 field_4;
-    u8 field_6;
-    u8 field_7;
-    u8 field_8;
-    u8 field_9;
-    u8 field_a;
-    u8 _b;
-    Unk_23acc98_Message field_c;
-};
-PKMN_SIZE_ASSERT(Unk_82ec20_Arg, 0x30);
-PKMN_OFFSET_ASSERT(Unk_82ec20_Arg, field_c, 0xc);
 void Unk_82ec20(Unk_23aceb8* self, Unk_23acc98_Result& result, const Unk_82ec20_Arg& arg);
 
 // --- Unk_23aced8 (Unk_7e0080::field_1740), 0x710082ee70

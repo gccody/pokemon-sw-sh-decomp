@@ -28,8 +28,8 @@ from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
 from .titles import TITLED, Titles
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
+from . import argblocks, rings, vectors
 from .untailed import Results
-from . import vectors
 
 UT = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
 ST = {1: "s8", 2: "s16", 4: "s32", 8: "s64"}
@@ -99,6 +99,8 @@ HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED,
            "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE}
 
 
+COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
+
 class T:
     """What a value (or a field) is: a union-find node."""
     __slots__ = ("up", "st", "ptr", "signed", "small", "isbool", "notbool", "fp", "named", "member", "text")
@@ -119,7 +121,7 @@ class T:
 
 class S:
     """A placeholder struct: what's reached through one pointer."""
-    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags", "owners", "freers", "aligned")
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags", "owners", "freers", "aligned", "rings")
     all: list = []
 
     def __init__(self):
@@ -141,6 +143,7 @@ class S:
         self.extent = None    # a stack object's size
         self.vt = ()          # the offsets of its vptrs, for a class known by its vtables
         self.big = False      # returned in memory
+        self.rings = {}       # offset -> the elements of the list whose node is there (rings.py)
         self.fold = False     # the pointer's fields are the elements of an array: p[1].field_0
         S.all.append(self)
 
@@ -216,6 +219,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         a.owners |= b.owners
         a.freers |= b.freers
         a.aligned |= b.aligned
+        a.rings = {**b.rings, **a.rings}
         for k, x in b.flags.items():
             self.bitfields(a, k, x)
         a.stride = a.stride or b.stride
@@ -434,6 +438,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     self.name_struct(self.struct(v.a[0].sret), v.imm[0])
             elif v.op == "release":
                 self.reference(v.a[0])
+            elif v.op == "local" and v.n in self.shape.argblocks:
+                self.name_struct(self.struct(v), self.shape.argblocks[v.n])
             elif v.op == "make" and v.imm == REF:
                 self.reference(v.a[0], v.a[1])
             elif v.op == "pick":
@@ -479,6 +485,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     else:
                         s.sub[off] = self.node(v)
         for x, y in self.later:
+            if self.opts.get("rings", True) and (rings.apart(self, x, y) or rings.apart(self, y, x)):
+                continue
             if self.node(x).ptr or self.node(y).ptr:
                 self.union(self.node(x), self.node(y))
         self.find_owners()
@@ -503,6 +511,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if self.opts.get("alias", True):
             self.reread_types()
         self.one_class()
+        if self.opts.get("rings", True):
+            rings.find(self)
+            self.ringing = [s for s in S.all if s.rings]
         self.elements()
 
     def spots(self):
@@ -697,7 +708,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
     def bool_uses(self, v, seen=None, root=None):
         """Every use of v reads bit 0 alone, if only through a variable or `|`."""
         if not v.uses:
-            return False
+            return bool(self.opts.get("rbool")) and self.with_bools(v)
         root, seen = root or v, set() if seen is None else seen
         seen.add(v.n)
         tested = root.op != "callres" or self.opts.get("rbool")
@@ -711,11 +722,22 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 return False
             if u.op == "call" and not u.snap and self.bool_param(u, v):
                 continue
-            if (u.op in ("trunc", "zext", "phi", "and", "or", "xor") or u.op == "select" and v is not u.a[0]) and \
+            if (u.op in ("trunc", "zext", "phi", "and", "or", "xor", "not") or u.op == "select" and v is not u.a[0]) and \
                     self.bool_uses(u, seen, root):
                 continue
             return False
         return True
+
+    def with_bools(self, v):
+        """Whether the function returns v, `&` or `|` of values one of which is a bool: the others are too."""
+        def leaves(x):
+            if x.op in ("and", "or", "zext", "trunc"):
+                for y in x.a:
+                    yield from leaves(y)
+            else:
+                yield x
+        return v.op in ("and", "or") and any(b.term[0] == "ret" and b.term[1] is v for b in self.f.blocks) and any(
+            x.op in ("bool", "bit", "cond", "land", "lor", "lnot") or x.op in ("phi", "select") and self.is_bool(x) for x in leaves(v))
 
     def masked(self, v):
         """Whether bit 0 of the loaded v is taken by an `and`: clang knows a bool to be 0 or 1."""
@@ -951,7 +973,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             if p and p[-1] in "*&" and x.op != "const":
                 self.node(x).ptr = True
                 p = p.replace("const ", "").rstrip("&") + "*" * p.endswith("&")
-                if p[:-1] in KNOWN:
+                if p[:-1] in KNOWN and KNOWN[p[:-1]].header != argblocks.HEADER:
                     self.name_struct(self.struct(x), p[:-1])
                 if x.op == "local" and p[:-1] in SIZE and p != "u8*":
                     ft = self.struct(x).fields.setdefault((0, SIZE[p[:-1]]), T())
@@ -1080,7 +1102,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     k = max(n, 4)       # clang aligns a byte on the stack like a word, and a struct to 8
                     if any((off + room - n) // k * k != off for off, room in where.get(s, [])):
                         continue        # a scalar would be further up in its slot
-                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags and not s.big:
+                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags and not s.big and not s.rings:
                     (off, size), t = next(iter(s.fields.items()))
                     ft = self.find(t)
                     if off == 0 and (s.stride is None or s.stride == size) and not self.recursive(s, ft):
@@ -1152,6 +1174,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             if t in SIZE and SIZE[t] < 8:
                 return f"reinterpret_cast<{want}>(static_cast<u64>({text}))", 16, want
             return f"reinterpret_cast<{want}>({text})", 16, want
+        if t == "u32" and want in ("u8", "u16") and (m := re.fullmatch(r"static_cast<u32>\((\w+)\)", text)):
+            text = m.group(1)
         return f"static_cast<{want}>({text})", 16, want
 
     def name_of(self, v):
@@ -1278,6 +1302,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
     def ftype(self, s, off, size):
         if s.ref and s.named and s.named.startswith(REF):
             return s.named[len(REF):-1] + "*"
+        if (o := rings.at(self, s, off)) is not None:
+            return rings.links(self, s, o) + "*"
         t = self.find(s.fields[(off, size)])
         if size < 4:
             if size == 1 and t.isbool and not t.notbool:
@@ -1305,7 +1331,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
     def fname(self, s, off, size):
         if s.owners and (o := self.deleter_at(s, off)) is not None:
             return f"field_{o:x}.field_{off - o:x}"
-        return f"field_{off:x}"
+        o = next((o for o in s.rings if o <= off < o + 0x10), None)
+        return f"field_{off:x}" if o is None else f"field_{o:x}.field_{off - o:x}"
 
     def object(self, v):
         """The name of a stack object (or of the result returned in memory), typed."""
@@ -1833,7 +1860,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             if e[2] == self.sname(s) + "*":     # the next element, not a member
                 e, t = (f"{self.p(e, 12)} + {off // s.stride}", 12, e[2]), self.vtype(v)
                 return self.cast(e, t) if t.endswith("*") and t not in ("void*", e[2]) else e
-        if off > 0 and off in s.sub and not s.scalar and off not in s.vt:
+        within = KNOWN[s.named].inner.get(off) if s.named in KNOWN else None
+        if off > 0 and (off in s.sub or within) and not s.scalar and off not in s.vt:
             want = self.sname(s) + "*"
             if b.op in ("got", "addr"):
                 pre = self.global_(b) + "."
@@ -1847,6 +1875,11 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             sizes = [z for (o, z) in s.fields if o == off and self.fits(s, o, z)]
             t = self.vtype(v)
             t = t if t.endswith("*") else "void*"
+            if within:
+                e = (f"&{pre}{within[0]}", 15, within[1] + "*")
+                return self.cast(e, t) if t not in ("void*", e[2]) else e
+            if off in s.rings:
+                return f"&{pre}field_{off:x}", 15, rings.links(self, s, off) + "*"
             if sizes:
                 ft = self.ftype(s, off, sizes[0])
                 e = (f"&{pre}{self.fname(s, off, sizes[0])}", 15, ft + "*")
@@ -1877,11 +1910,28 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             return self.tname(t)
         if v.op in ("phi", "select") and self.is_bool(v):
             return "bool"
+        if v.n in self.whole:
+            return "u64"
         if v.op == "callres":
             return self.rtype(v.a[0])
         if v.op == "load" and v.imm[1] < 4:
             return (ST if v.imm[2] else UT)[v.imm[1]]
+        if v.n in self.shape.ahead and v.w == 4 and (n := self.kept(v)) < 4:
+            return UT[n]
         return self.tname(t, v.w)
+
+    def kept(self, v):
+        """How many bytes of v something reads."""
+        out = 1
+        for u in v.uses:
+            n = 4
+            if u.op == "store" and u.a[1] is v and u.a[0] is not v:
+                n = u.imm[1]
+            elif u.op == "call" and not u.snap:
+                ps = self.env.callee(u.imm).flat()
+                n = max((SIZE.get(p, 4) for p, x in zip(ps, u.a) if x is v), default=4)
+            out = max(out, min(n, 4))
+        return out
 
     def cond(self, c):
         """A condition as a bool expression."""
@@ -1984,6 +2034,10 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     ex1[2].endswith("*") != ey[2].endswith("*"):
                 ex1, ey = (e if e[2].endswith("*") else self.cast(e, "void*") for e in (ex1, ey))
             if ex1[2].endswith("*") and ey[2].endswith("*"):
+                if self.ringing:
+                    ex1, ey = rings.compared(self, ex1), rings.compared(self, ey)
+                    if ex1[2] == ey[2]:
+                        return f"{p(ex1, pr + 1)} {CMP[cc]} {p(ey, pr + 1)}", pr, "bool"
                 if x.op == "add" and x.a[1].op == "const" and x.n not in self.names and y.op != "add" and self.opts.get("voids", True):
                     # clang puts what isn't cast first
                     return f"static_cast<void*>({ex1[0]}) {CMP[cc]} {p(ey, pr + 1)}", pr, "bool"
@@ -2030,8 +2084,19 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         wide = any(not all(u.op == "trunc" for u in r.uses) or not r.uses or r.moved == "x" for r in res)
         w4 = [u for r in res for u in r.uses if u.op == "trunc"]
         if not wide:
-            return "s32" if any(self.node(u).signed for u in w4) else "u32"
+            return "s32" if any(self.node(u).signed for u in w4) or key in self.signed_results() else "u32"
         return "u64"
+
+    def signed_results(self):
+        """The functions some call of which has its result compared or divided as a signed number: what they
+        return for the other calls too."""
+        if self.csigned is None:
+            self.csigned = set()
+            for c in self.shape.all:
+                if c.op == "call" and not c.snap and any(
+                        u.op == "trunc" and self.node(u).signed for r in self.shape.callres(c) for u in r.uses):
+                    self.csigned.add(c.imm)
+        return self.csigned
 
     def call(self, c, res=None):
         """The call expression."""
@@ -2177,7 +2242,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 e = (f"{t}{{{self.cast(e, w)[0] if x.op != 'const' else e[0]}}}", 16, t)
             elif t.endswith("&"):
                 e = self.ex(x, t.rstrip("&").replace("const ", "") + "*")
-                e = (f"*{self.p(e, 15)}", 15, t)
+                e = (e[0][1:], 16, t) if re.fullmatch(r"&\w+", e[0]) else (f"*{self.p(e, 15)}", 15, t)
                 if t.endswith("&&"):
                     e = (f"static_cast<{t}>({e[0]})", 16, t)
             elif t in SIZE and e[2] in SIZE and SIZE[e[2]] > SIZE[t] and x.op != "const":
@@ -2356,6 +2421,15 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 self.once.add(nm)
                 out.append(("def", nm, self.types[nm], e, here))
                 continue
+            if k == "block":
+                out.append(("scope", self.stmts(s[1], here + (0,)), here))
+                continue
+            if k == "built":
+                nm = self.object(s[1].a[0])
+                self.where(nm, here, "def")
+                self.once.add(nm)
+                out.append(("def", nm, s[1].imm, "\0", here))
+                continue
             if k == "scope":
                 # another life of the slot has another name
                 x = s[1][0][1]
@@ -2453,6 +2527,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     counted = tree[i + 1]
                     self.helpers.add("Unk_Copied")
                     e = (f"Unk_Copied({e[0]})", 16, ty)
+                if v.n in self.whole and SIZE.get(ty, 8) < 8:
+                    ty = "u64"
                 nm = self.local(v)
                 self.names[v.n] = (nm, 16, ty)
                 self.where(nm, here, "def")
@@ -2549,6 +2625,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     out.append(("text", "return;", here))
                 elif s[1].op == "temp" and s[1].imm[0] == REF == self.fret[:len(REF)] and self.shape.zero(s[1].a[0]):
                     out.append(("text", f"return {self.fret}();", here))
+                elif s[1].op == "temp" and self.shape.result_class and self.shape.result_class.startswith(REF):
+                    e = self.held(self.fret, s[1].a[0]) or f"{self.fret}()"     # of another class: converted
+                    out.append(("text", f"return {e};", here))
                 elif s[1].op in ("temp", "made", "either"):
                     out.append(("text", f"return {self.inline(s[1])[0]};", here))
                 elif self.by_reference and s[1].op == "callres":
@@ -2560,7 +2639,10 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                              for x, e, t in zip(s[1].a, parts, self.pair)]
                     out.append(("text", f"return {{{', '.join(parts)}}};", here))
                 else:
-                    e = self.ex(s[1], self.fret)
+                    v = s[1]
+                    while self.whole and v.op in ("zext", "trunc") and v.n not in self.names:
+                        v = v.a[0]
+                    e = self.ex(v if v.n in self.whole else s[1], self.fret)
                     if self.fret.endswith("*") and e[2] != self.fret and e[0] != "nullptr" and self.fret != "void*":
                         e = self.cast(e, self.fret)
                     out.append(("text", f"return {e[0]};", here))
@@ -2827,12 +2909,17 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
 
     def compound(self, v, val, lhs):
         """`x |= y` for `x = x | y`."""
-        if len(v.a) != 2 or val.op not in ("add", "or", "and", "xor") or val.n in self.names or lhs[2] == "void*":
+        if val.op not in ("add", "or", "and", "xor") or val.n in self.names or lhs[2] == "void*":
             return None
         x, y = val.a
+        if len(v.a) == 3:       # an array's element: when it's read after the other operand is computed
+            if x.op != "load" or x.n in self.names or len(x.a) != 2 or x.a[0] is not v.a[0] or not self.shape.same(x.a[1], v.a[2]) \
+                    or x.imm[:2] != v.imm[:2] or y.op == "const" or y.n > x.n or self.is_bool(x):
+                return None
+            return f"{lhs[0]} {COMPOUND[val.op]}= {self.num(y, val.w)[0]}"
         if x.op != "load" or x.n in self.names or x.a[0] is not v.a[0] or len(x.a) != 1 or x.imm[:2] != v.imm[:2]:
             return None
-        sym, w = {"add": "+", "or": "|", "and": "&", "xor": "^"}[val.op], val.w
+        sym, w = COMPOUND[val.op], val.w
         if val.op == "xor" and self.is_bool(x):
             return None
         if y.op == "const":
@@ -2848,6 +2935,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
     # ---- the whole function
     def run(self):
         self.later, self.adds = [], []
+        self.ringing, self.ringed, self.nodes = [], set(), set()     # lists (rings.py): their structs, parameters and classes
+        self.csigned = None
+        self.whole = set()          # values widened where they're made (`wholes`)
         self.lows = {}              # callee -> whether every caller keeps only the low bits of its result
         self.boolphi = set()
         self.callees, self.globals, self.arrays, self.virtuals = {}, {}, {}, {}
@@ -2925,6 +3015,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 t.isbool, t.notbool = not t.isbool, t.isbool
         self.assign_names()
         body, self.argtype = [], {}
+        self.free = []              # the parameters that could have the type they're used as (`typed`)
         ptexts = []
         k = 0
         if sig.cls and not sig.static:
@@ -2978,7 +3069,10 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 self.names[v.n] = (f"&{nm}", 15, ty[:-1] + "*")
             elif ty.endswith("*") and t.st is not None and not self.sfind(t.st).named:
                 want = self.tname(t)
-                if want != ty:
+                if want != ty and self.typed(r, ty):
+                    ptexts[-1] = f"{want} {nm}"
+                    self.names[v.n], self.argtype[r] = (nm, 16, want), want
+                elif want != ty:
                     ln = "self" if r == "x0" else f"p{r[1:]}_"
                     self.names[v.n] = (ln, 16, want)
                     if ty.startswith("const "):
@@ -3015,6 +3109,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if ret == "several":
             self.fret = self.several_type(next(b.term[1].imm for b in self.f.blocks if b.term[0] == "ret"), f"Unk_{self.f.addr - self.env.base:x}")
         elif ret in ("x0", "d0"):
+            self.whole = self.wholes()
             self.fret = self.return_type()
         elif ret == "tail":
             self.fret = self.opts.get("tailret") or "void"
@@ -3065,6 +3160,15 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if self.own_getter:         # the function is itself a type getter
             func = f"{head} {{\n{self.own_getter}\n}}\n"
         return d, func
+
+    def typed(self, r, ty) -> bool:
+        """Whether the pointer parameter in register r is declared with the type it's used as.
+        A `void*` cast to it is another value for clang, whose copy changes which register other
+        values get. Only an unnamed function's parameters are free to be anything."""
+        if ty != "void*" or self.sig.cls or self.env.named(self.f.addr):
+            return False
+        self.free.append(r)
+        return (r in self.ringed or bool(self.opts.get("typed"))) ^ (sum(m == ("param", r) for m in self.opts.get("mut", ())) % 2 == 1)
 
     def dtor_form(self, tree, sig):
         """A destructor's statements without what the classes do: the vptrs, the base's destructor.
@@ -3340,6 +3444,23 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 out.append(UT[max((v.w for v in known), default=max(v.w for v in vals))])
         return out
 
+    def wholes(self):
+        """The narrow values that are returned with all 64 bits of the register that kept them (`mov w19, w0`
+        and later `mov x0, x19`): they're widened where they're made, for a function that returns a u64."""
+        if not self.opts.get("wholes", True):
+            return set()
+
+        def narrow(v):
+            while v.op in ("zext", "trunc") and v.a[0].op in ("zext", "trunc", "load", "callres", "bool"):
+                v = v.a[0]
+            if v.op == "bool":
+                return v
+            return v if v.op == "load" and v.imm[1] <= 4 and v.w <= 4 and not v.imm[2] and len(v.a) == 1 or v.op == "callres" and v.moved == "w" and not v.fp else None
+        if set(getattr(self.f, "ret_moved", ())) != {"x"}:
+            return set()
+        out = [narrow(b.term[1]) for b in self.f.blocks if b.term[0] == "ret" and b.term[1] is not None and b.term[1].op != "const"]
+        return {v.n for v in out} if None not in out else set()
+
     def return_type(self):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
         if self.opts.get("rtype"):
@@ -3361,6 +3482,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             for v in vals:
                 if v.op == "callres":
                     self.node(v).notbool |= not self.node(v).isbool
+            return "u64"
+        if self.whole:
             return "u64"
         if all(self.is_bool(v) for v in vals) and not (all(v.op == "const" for v in vals)
                                                        and len({v.imm for v in vals}) == 1):
@@ -3702,6 +3825,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if self.getters or self.kinds:
             self.type_getters(d, methods)
         for nm in sorted({*d.structs, *d.types} & KNOWN.keys()):
+            if KNOWN[nm].header == argblocks.HEADER and not self.shape.argblocks:
+                continue        # only named
             if nm == REGISTERED and not self.shape.unregisters:
                 continue        # its destructor is called: this source didn't have the inline one
             k = known(nm)
@@ -3721,9 +3846,13 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 del d.structs[nm]
                 d.types.add(nm)
             d.raw["Unk_239a418_Ref"] = CLASS
+            if (nm := (self.shape.result_class or "")).startswith(REF) and nm[len(REF):-1].isidentifier():
+                d.types.add(nm[len(REF):-1])
         d.raw.update(self.results)
         for nm in self.helpers:
             d.raw[nm] = HELPERS[nm]
+        for nm in self.nodes:
+            d.raw[nm] = rings.text(nm)
         if self.classy or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
@@ -3859,6 +3988,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             if o not in x.items and self.subfits(s, o) and o > 0 and not (s.stride and not o % s.stride):
                 x.items[o] = (0, f"u8 field_{o:x}")
         x.nests, x.aligned = dict(s.nests), set(s.aligned)
+        if s.rings:
+            rings.declared(self, s, x)
         x.size = s.stride or s.extent or 0
         x.big = s.big
         return x
@@ -4175,6 +4306,9 @@ class StructDecl:
         return lines
 
 
+INSERTS = "gflib3/Unk_5ca410.h"      # has its own idea of the thread's allocators (inserts.py)
+
+
 class Decls:
     """Everything a function (or a file of them) declares."""
 
@@ -4192,6 +4326,10 @@ class Decls:
         d.real = self.real
         d.includes, d.types = self.includes | o.includes, self.types | o.types
         if any(f'"{k.header}"' in d.includes and {nm} & {*self.structs, *o.structs} for nm, k in KNOWN.items()):
+            return None
+        if f'"{argblocks.HEADER}"' in d.includes and argblocks.defined() & {*self.structs, *o.structs}:
+            return None
+        if f'"{INSERTS}"' in self.includes ^ o.includes:
             return None
         d.structs, d.ext, d.raw, d.bodies = dict(self.structs), dict(self.ext), dict(self.raw), dict(self.bodies)
         for k, v in o.bodies.items():

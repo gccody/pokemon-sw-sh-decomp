@@ -24,7 +24,7 @@ class Members:
                     continue
                 i = b.ops.index(v)
                 if i and (x := b.ops[i - 1]).op == "store" and len(x.a) == 2 and x.imm[0] == off + 16 \
-                        and self.resolve(x.a[0]) is base and self.address_of(x.a[1]) is not None:
+                        and self.resolve(x.a[0]) is base and (self.address_of(x.a[1]) is not None or b.ops[i + 1:i + 2] == [z]):
                     if at is None and b.ops[i + 1:i + 2] == [z]:
                         x.n, v.n, z.n = z.n, x.n, v.n
                     else:
@@ -37,6 +37,74 @@ class Members:
                 v.a, v.imm = [v.a[0], p], (off, 16, False)
                 b.ops.remove(z)
                 b.ops.sort(key=lambda e: e.n)
+
+    def delegates(self):
+        """Four functions stored one after another (a delegate's: call, destroy, move and copy) were stored in
+        one go. What follows in the source, the scheduler moves up between them while their addresses are made."""
+        for b in self.f.blocks:
+            fns = {}
+            for v in b.ops:
+                if v.op == "store" and len(v.a) == 2 and v.imm[1] == 8 and (at := self.address_of(v.a[1])) is not None \
+                        and 0 <= at - self.env.base < self.env.text_end:
+                    fns.setdefault(self.resolve(v.a[0]).n, {})[v.imm[0]] = v
+            for at in fns.values():
+                for off in sorted(at):
+                    if off - 8 in at or any(off + 8 * i not in at for i in range(4)):
+                        continue
+                    group = [at[off + 8 * i] for i in range(4)]
+                    self.in_one_go(b, group)
+
+    def in_one_go(self, b, group):
+        """Puts what is between the stores of a group behind them."""
+        base, lo, hi = self.resolve(group[0].a[0]), group[0].imm[0], group[-1].imm[0] + 8
+        first, last = min(v.n for v in group), max(v.n for v in group)
+        between = [v for v in b.ops if first < v.n < last and v not in group]
+        if not between or not all(v.op in ("load", "store") and len(v.a) == (1 if v.op == "load" else 2) and self.resolve(v.a[0]) is base
+                                  and (v.imm[0] + v.imm[1] <= lo or v.imm[0] >= hi) for v in between):
+            return
+        start = min(v.n for v in between)
+        for v in self.f.vals():
+            if v.blk is b and start <= v.n < last and v not in group:
+                v.n = last + (v.n - start + 1) / (last - start + 2) / 4
+        for v, n in zip(group, sorted(v.n for v in group)):
+            v.n = n
+        b.ops.sort(key=lambda v: v.n)
+
+    def zeros(self):
+        """`str xzr, [x0, #0xc0]; ...; stp xzr, xzr, [x0, #0xb0]`: an odd number of zeros next to each other, stored
+        in order. clang merges them into pairs and stores the last one before the pair below it."""
+        for b in self.f.blocks:
+            run = []
+            for v in [*b.ops, None]:
+                if v is not None and v.op == "store" and len(v.a) == 2 and (not run or self.resolve(v.a[0]) is self.resolve(run[0].a[0])):
+                    run.append(v)
+                    continue
+                if len(run) > 2:
+                    self.ascending(b, run)
+                run = [v] if v is not None and v.op == "store" and len(v.a) == 2 else []
+
+    def ascending(self, b, run):
+        at = {v.imm[0]: i for i, v in enumerate(run) if v.imm[1] == 8 and self.zero(v.a[1])}
+        spans = [(v.imm[0], v.imm[0] + v.imm[1]) for v in run]
+        if any(x < z and y < w for i, (x, w) in enumerate(spans) for y, z in spans[:i]):
+            return              # one written twice
+        for off in sorted(at, reverse=True):
+            i, j = at[off], at.get(off - 0x10)
+            if off + 8 in at or j is None or j < i or at.get(off - 8) != j + 1:
+                continue
+            low = off
+            while low - 8 in at:
+                low -= 8
+            group = [run[at[o]] for o in range(low, off + 8, 8)]
+            if len(group) % 2 == 0:
+                continue
+            first = min(run.index(v) for v in group)
+            rest = [v for v in run if v not in group]
+            order = [*run[:first], *group, *[v for v in rest if run.index(v) > first]]
+            for v, n in zip(order, [v.n for v in run]):
+                v.n = n
+            b.ops.sort(key=lambda v: v.n)
+            return
 
     def member_at(self, v):
         """The address of the member function v is, None if it's something else."""

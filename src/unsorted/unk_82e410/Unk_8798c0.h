@@ -27,26 +27,4 @@ u64 Unk_7f78c0(u32 kind, u8 pokeId);
 void Unk_87a210(void* self, u8 pokeId);
 void Unk_87a7b0(void* self, u8 pokeId);
 
-// The parameter block of 0x710082fa10 (through Unk_81a190): field_0 the
-// Pokemon, field_4 a kind, field_8 a packed value (Unk_7f87a0), a message
-// list at +0x14 and a flag at +0x38.
-struct Unk_82fa10_Arg {
-    u8 field_0;
-    u8 _1[3];
-    u32 field_4;
-    u64 field_8;
-    u8 field_10;
-    u8 _11;
-    u16 field_12;
-    Unk_840b50_List field_14;
-    u8 field_38;
-
-    Unk_82fa10_Arg() : field_0(0x1f), field_4(0x16), field_8(0), field_10(2), field_12(0xea) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_14));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_82fa10_Arg, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_82fa10_Arg, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_82fa10_Arg, field_38, 0x38);
-PKMN_SIZE_ASSERT(Unk_82fa10_Arg, 0x40);
 bool Unk_81a190(const Unk_819600_Self* self, const Unk_82fa10_Arg& arg);
