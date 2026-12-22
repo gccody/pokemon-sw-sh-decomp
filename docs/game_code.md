@@ -4740,6 +4740,11 @@ References and what's made to be held by one:
   loop that destroys the elements keeps a block for the pointer to free
   (`b.eq ; ... ; mov x1, x21`) with libc++'s code, not with the same statements in
   place. The loop's body becomes the destructor of an element class.
+- **A reference that takes over another object** (`tools/lift/assigned.py`, `{"moves": True}`).
+  `field = f()` drops the member's own reference after the call and reads the
+  result out of the stack only then: `Unk_Assign(slot, f())`. For a new object,
+  which is counted before the drop, the reference is made in the argument; for
+  any other pointer it's `Unk_Replace(slot, p)`.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
