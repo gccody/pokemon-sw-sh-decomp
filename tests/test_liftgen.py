@@ -3517,6 +3517,66 @@ def test_destructors_that_the_thunks_have_inlined():
     assert bodies.chain(classes, own) is None
 
 
+def test_masked_bool_parameter_is_the_parameter():
+    # and w8, w1, #1; strb w8, [x0]
+    assert "= a1;" in lift([0x12000028, 0x39000008, RET], ["void*", "bool"])[1]
+    assert "a1 & 1" in lift([0x12000028, 0x39000008, RET], ["void*", "u32"])[1]
+
+
+def test_result_compared_as_a_word_is_returned_as_one():
+    # if (a0 == nullptr) return 2; f(); if (w0 == 1) g(); return its result
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, cbz_x(0, 8), bl(4, CALLEE), 0x2A0003F3, 0x7100067F, bne(2), bl(8, CALLEE + 0x3000), 0x2A1303E0,
+             0x14000002, 0x52800040, 0xA9417BFD, 0xA8C24FF4, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", []), CALLEE + 0x3000: Sig("Unk_5000", [])}}
+    text, func = lift(words, ["void*"], **env)
+    assert "u32 Unk_1000(" in func and "u32 Unk_2000();" in text
+    words[5], words[9] = 0xAA0003F3, 0xAA1303E0         # `mov x19, x0` and back
+    assert "u64 Unk_1000(" in lift(words, ["void*"], **env)[1]
+
+
+def test_every_single_change_of_a_small_function_is_tried_first(monkeypatch):
+    # the seventh of eight changes gives the original's code
+    from types import SimpleNamespace
+
+    from lift import search
+    want = struct.pack("<2I", str_x(1, 0, 8), RET)
+    other = struct.pack("<2I", str_x(1, 0, 16), RET)
+    monkeypatch.setattr(search, "sites", lambda e, start: [(0, ("mat", k)) for k in range(8)])
+    tried = []
+
+    def lift_with(opts):
+        tried.append(opts["mut"])
+        return str(opts["mut"]), None, opts
+    first = 0.5, other, SimpleNamespace(), ADDR, "text"
+    n, opts, _ = search.climb(lift_with, {}, first, search.Target(want), lambda ts: [want if "6" in t else other for t in ts], 0)
+    assert n == 1.0 and opts == {"mut": (("mat", 6),)} and len(set(tried)) == len(tried) == 8
+
+
+def test_integer_parameters_tried_with_other_types(monkeypatch):
+    from types import SimpleNamespace
+    env = SimpleNamespace(resizable=lambda a, plain: True, matched_callers=lambda a: [])
+    monkeypatch.setattr(liftgen, "ENV", env)
+    e = Emitter.__new__(Emitter)
+    e.sig, e.f = Sig("Unk_1000", ["void*", "u8", "u32"]), SimpleNamespace(addr=ADDR)
+    best, seen = [0.5, b"", e, "", {}], []
+
+    def run(group):
+        """Better with a bool, complete with that and a u8."""
+        for o in group:
+            seen.append(dict(o["widths"]))
+            if seen[-1] == {1: "bool"}:
+                best[4] = o
+            if seen[-1] == {1: "bool", 2: "u8"}:
+                return True, 1.0, "", "", o
+        return None
+    assert liftgen.resized(run, lambda: best)[4] == {"widths": ((1, "bool"), (2, "u8"))}
+    assert {1: "u64"} in seen and not any(0 in x for x in seen)
+    env.matched_callers = lambda a: [1]         # a matched caller passes a word
+    best[4], seen[:] = {}, []
+    liftgen.resized(run, lambda: best)
+    assert {1: "u64"} not in seen and {1: "u16"} in seen
+
+
 def test_members_of_one_class_that_two_functions_use():
     from lift.bodies import named_as, one_type
     assert one_type((8, "u64 field_8"), (8, "Unk_1_Self_8* field_8")) == (8, "Unk_1_Self_8* field_8")

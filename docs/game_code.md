@@ -4715,6 +4715,17 @@ References and what's made to be held by one:
   variable that is a whole vector on one path is one on all, or lane 0 where
   only that is read; one that nothing fits is left over, and a call through a
   pointer that seems to take it doesn't.
+- **Widths of results and bools.** A result that's compared as a word (`cmp w0, #1`)
+  before the function returns it is a `u32`: a u64 would be widened. `and w8, w1, #1`
+  of a bool parameter is the parameter, stored or passed as a number.
+  Nothing tells the exact type of an integer parameter that no caller sets apart, so
+  `attempt` tries the best spelling with each one as a bool, u8, u16, u32 and u64
+  (`widths`). A function that has a placeholder name gets another one then: `write` lists
+  it in `build/cache/lift-retypes.csv`, for `retype.py --from-file`.
+- **Small functions climb systematically.** One instruction more changes most of a
+  short function's score, so up to 32 instructions no score is too low to try the
+  other variants and to climb, and up to 96 the climb starts with every single
+  change (`sites`) before it picks at random.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose

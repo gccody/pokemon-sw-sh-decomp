@@ -368,6 +368,7 @@ class Env:
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
         self.wider = {}             # named functions -> the parameters their code reads, where the name says fewer
+        self.widths = {}            # functions whose integer parameters are tried with other types: {index: type}
         self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
         self._second = {}
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
@@ -1024,10 +1025,21 @@ class Env:
         f = self.by_addr[addr - BASE]
         return f.status != "O" and re.match(rf"_Z(?:N\d+Unk_[0-9a-f]+)?(?:\d+Unk_{addr - BASE:x}|\d+vf\d+E|C2E)", f.name) is not None
 
+    def resizable(self, addr: int, plain=False) -> bool:
+        """Whether the integers that the undecompiled function at addr takes may have other types: it has no name
+        but a placeholder of a free function."""
+        f = self.by_addr[addr - BASE]
+        if f.status == "O" or f.name and (not re.fullmatch(rf"_Z\d+Unk_{addr - BASE:x}[A-Z]?\w*", f.name)):
+            return False
+        s = self.untyped(addr, plain)
+        return not s.cls and not s.kind and not s.targs and not s.variadic
+
     def own(self, addr: int, plain=False) -> Sig:
         s = self.untyped(addr, plain)
         if addr - BASE in self.wider and self.widenable(addr):
             s = replace(s, params=[*self.wider[addr - BASE]])
+        if (w := self.widths.get(addr - BASE)) and self.resizable(addr, plain):
+            s = replace(s, params=[w.get(i, t) for i, t in enumerate(s.params)])
         if addr - BASE in self.typed and self.typable(addr, plain):
             c = f"Unk_{addr - BASE:x}_Self"
             return replace(s, params=[c + "*", *s.params[1:]], types=[c, *s.types])
@@ -1124,7 +1136,7 @@ class Env:
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""
         f = self.by_addr[addr - BASE]
-        return f.name if f.name and addr - BASE not in self.typed and addr - BASE not in self.wider else mangle(self.own(addr, plain))
+        return f.name if f.name and not {addr - BASE} & (self.typed | {*self.wider, *self.widths}) else mangle(self.own(addr, plain))
 
     HELPERS = 1 << 60           # the "addresses" of the inline templates that a lifted file defines itself
 

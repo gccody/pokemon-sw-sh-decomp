@@ -1058,6 +1058,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return True
         if v.op == "const":
             return v.imm in (0, 1) and v.w != 8     # `mov x0, xzr` is a null pointer or a u64
+        if v.op == "arg":       # clang knows a bool parameter to be 0 or 1: only a use as a number masks it
+            return any(t == "bool" and self.f.args.get(r) is v for _, r, t in self.parameters())
         if v.op == "phi":
             return v.n in self.boolphi or self._phi_bool(v)
         if v.op in ("zext", "trunc"):
@@ -3825,6 +3827,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         zero = {v.moved for v in vals if v.op == "const"} - {None}
         if len(zero) == 1:      # `mov w0, wzr` or `mov x0, xzr`
             w = 4 if zero == {"w"} else 8
+        if w == 8 and "x" not in zero and all(v.op in ("callres", "const") and v.moved != "x" for v in vals) and any(
+                v.uses and all(u.op == "trunc" for u in v.uses) for v in vals if v.op == "callres"):
+            w = 4               # as a u64, a result that's compared as 32 bits would be widened
         if w == 8 and all(v.op == "callres" or v.op == "const" for v in vals):
             for v in vals:
                 if v.op == "callres":
