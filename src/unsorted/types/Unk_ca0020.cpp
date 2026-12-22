@@ -51,19 +51,6 @@ struct Unk_27da568 {
     }
 };
 
-// vtable 0x71023e0b60: vf_type and its thunks 0x7100ca2d40 (+0x48), 0x7100ca2df0 (+0x50).
-// Its base and its other functions aren't written here.
-class Unk_23e0b50 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27da568::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_23e0b50() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
 // The type 0x71027da3c0.
 struct Unk_23ea798 {
     static const Unk_239a418_Type* Unk_GetType() {
@@ -71,13 +58,6 @@ struct Unk_23ea798 {
         return &type;
     }
 };
-
-// 0x7100ca2b10
-// 0x7100ca2d40
-// 0x7100ca2df0
-const Unk_239a418_Type* Unk_23e0b50::vf_type() {
-    return Unk_GetType();
-}
 
 // Whether an object's type is the template argument or one derived from it,
 // through the object's +0x50 interface.

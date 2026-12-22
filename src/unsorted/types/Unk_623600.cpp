@@ -127,13 +127,6 @@ public:
     const Unk_239a418_Type* vf_type() override;
 };
 
-// 0x71006236f0
-// 0x71006237a0
-// 0x7100623850
-const Unk_239a418_Type* Unk_239d280::vf_type() {
-    return Unk_GetType();
-}
-
 // 0x710063dce0
 // 0x710063ddf0
 // 0x710063de60

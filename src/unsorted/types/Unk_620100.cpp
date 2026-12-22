@@ -200,13 +200,6 @@ const Unk_239a418_Type* Unk_239d4d8::vf_type() {
     return Unk_GetType();
 }
 
-// 0x710062aa30
-// 0x710062ab60
-// 0x710062abd0
-const Unk_239a418_Type* Unk_239d598::vf_type() {
-    return Unk_GetType();
-}
-
 // 0x71006355c0
 // 0x7100635d60
 // 0x7100635dd0

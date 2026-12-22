@@ -43,10 +43,3 @@ public:
 const Unk_239a418_Type* Unk_2419800::vf_type() {
     return Unk_GetType();
 }
-
-// 0x7101130e00
-// 0x7101130f50
-// 0x7101130fc0
-const Unk_239a418_Type* Unk_2419968::vf_type() {
-    return Unk_GetType();
-}

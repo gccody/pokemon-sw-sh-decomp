@@ -81,19 +81,6 @@ public:
     const Unk_239a418_Type* vf_type() override;
 };
 
-// vtable 0x710242fc70: vf_type and its thunks 0x71013200e0 (+0x48), 0x7101320150 (+0x50).
-// Its base and its other functions aren't written here.
-class Unk_242fc60 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27ce9f8::Unk_GetType());
-        return &type;
-    }
-
-    ~Unk_242fc60() override;
-    const Unk_239a418_Type* vf_type() override;
-};
-
 // 0x710131aa20
 // 0x710131aaf0
 // 0x710131aba0
@@ -112,12 +99,5 @@ const Unk_239a418_Type* Unk_242f8c8::vf_type() {
 // 0x710131f4d0
 // 0x710131f4e0
 const Unk_239a418_Type* Unk_242fb30::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x710131fd00
-// 0x71013200e0
-// 0x7101320150
-const Unk_239a418_Type* Unk_242fc60::vf_type() {
     return Unk_GetType();
 }
