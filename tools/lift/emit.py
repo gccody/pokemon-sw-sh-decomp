@@ -168,6 +168,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         self.decls = {}      # callee/global declarations, by text key
         self.cret: dict[object, T] = {}
         self.in_memory = {}  # callee -> what it returns there
+        self.owned = {}      # what assigns a deleter (owners.py)
+        self.free = []       # the parameters that could have the type they're used as (`typed`)
         self.alias = {}
         self.dirty = set()
         self.spellings = []  # the options a function of a known template has (creators.py)
