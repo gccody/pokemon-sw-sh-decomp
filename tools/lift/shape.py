@@ -38,6 +38,7 @@ from .temps import Temporaries
 from .texts import Texts
 from .trees import Trees
 from .untailed import Untailed
+from .zeroes import Zeroes
 from .vectors import OPS, defined, settle, views
 from .webs import rvalues, webs
 
@@ -61,7 +62,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members, Compared, Spawns, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed):
+class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members, Compared, Spawns, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -76,9 +77,10 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "guards": False, "second": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "idle": True, "guards": False, "second": True, "zeroes": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
+        self.null_pointers = set()  # the stores of zero that are a pointer's (zeroes.py)
         self.laid = {}              # where in the frame the temporaries were (temps.py)
         self.nulled = set()         # the zeros that a pointer known to be null is
         self.ready = None           # the state before decide(), for the next `mut`
@@ -1143,6 +1145,9 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                 if sig is not None:
                     c.a = c.a[:1] + [self.resolve(c.a[int(r[1:]) + (1 if r[0] in "xw" else 9)]) for r in sig]
                     continue
+                if self.keeps_count(c):
+                    c.a = c.a[:2]
+                    continue
                 br = c.snap[2]
                 out = {}
                 for bank, regs in (("x", c.a[2:9]), ("d", c.a[9:])):
@@ -1163,7 +1168,20 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                     if bank == "x" and br is not None and 0 < br < 8:
                         last = max(last, min(br - 1, len(keep)))
                     out[bank] = keep[:last]
+                    if bank == "d" and last and all(v.w == 16 and v.op not in ("arg", "phi") and self.read_elsewhere(v, c) for v in keep[:last]):
+                        out[bank] = []          # what a computation before the call left in the registers
                 c.a = c.a[:2] + out["x"] + out["d"]
+
+    def keeps_count(self, c):
+        """Whether c adds or drops a reference: `p->field_48.vf2()` or `vf3()` of the program's counted objects, which
+        read nothing else that the registers hold."""
+        slot, (_, off) = self.resolve(c.a[0]), self.based(c.a[1])
+        return off == 0x48 and slot.op == "load" and len(slot.a) == 1 and slot.imm[:2] in ((0x10, 8), (0x18, 8)) and (
+            (vt := self.resolve(slot.a[0])).op == "load" and len(vt.a) == 1 and self.based(vt.a[0], vt.imm[0]) == self.based(c.a[1]))
+
+    def read_elsewhere(self, v, c):
+        """Whether anything but the call c reads v."""
+        return any(u is not c and any(x is not None and self.resolve(x) is v for x in u.a) for u in self.f.vals() if u.op != "copy")
 
     def tabled(self, v):
         """What the functions read that the pointer v, an entry of a constant table, may be."""
@@ -2480,6 +2498,10 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
             self.reread()
         self.clean()
         literals(self)
+        if self.o["zeroes"] and not self.o["heads"]:       # heads() looks for the stores
+            self.cleared_whole()
+            self.zeroes_twice()
+            self.clean()
         self.growth()
         if self.o["divs"]:
             divisions(self.all, self.resolve)

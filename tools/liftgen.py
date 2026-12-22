@@ -139,7 +139,9 @@ VARIANTS = [
     {"strides": False},
     {"arrays": False},
     {"second": False},
+    {"zeroes": False},
     {"owners": False},
+    {"moves": False},
     {"sized": False},
     {"braces": False},
     {"built": False},
@@ -398,6 +400,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     A batch per compiler run, then what a small change of the best one brings (search.py),
     up to `budget` spellings."""
     why, seen, scored, broken, parted = "", set(), [], [], False
+    ENV.typed.clear()           # what the last function was called with is no evidence for this one
     code = ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]]
     target = search.Target(code)
     cmd = model_command(area)

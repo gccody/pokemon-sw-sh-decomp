@@ -4429,6 +4429,17 @@ Objects on the stack, and what a function ends with (`blocks.py`, `untailed.py`,
   new name in `build/cache/lift-retypes.csv`, for `retype.py --from-file`.
 - **`p != end - 1` with `p[0] = p[1]`** was two pointers, `f = p + 1` and `p`, and a
   test of `f != end` (`std::move` in `vector::erase`): `ivs.py`'s `second_pointers`.
+- **Zeros from the last bytes to the first** (`zeroes.py`) are a `memset` that clang
+  wrote out: `T x = {}`. A member that's cleared again keeps its store only when
+  another store, not of zeros, came in between (clang makes one memset of all
+  else), so it's written after that. A zero that a narrower store then changes a
+  part of was a float or a null pointer: clang joins integers.
+- **NEX's result codes** (`codes.py`) test as a pointer to an empty member function
+  (0x71006a5220), the safe bool idiom: `csel x8, x8, xzr, ge ; cbz x8`.
+- **`field_48.vf2()` and `vf3()`** (a reference more or less) take no arguments,
+  whatever the float registers hold.
+- **A `unique_ptr` moved out of the stack** copies its deleter as a member of the
+  pair (`Unk_Owner`), not through an address of its own.
 - `guards`: a function that checks its arguments with a macro has a `return` for
   each check, which clang merges.
 
