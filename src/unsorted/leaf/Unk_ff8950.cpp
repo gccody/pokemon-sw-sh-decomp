@@ -11,7 +11,7 @@ struct Unk_ff8950 {
 };
 PKMN_OFFSET_ASSERT(Unk_ff8950, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_ff8950, field_80, 0x80);
-void Unk_ff8820(void*, u32, u32, u32, void*, void*, void*, void*);
+void Unk_ff8820(void*, bool, bool, bool, void*, void*, void*, void*);
 
 // 0x7100ff8950
 void Unk_ff8950_update(Unk_ff8950* self, void* value, void* arg2, void* arg3, void* arg4) {

@@ -2122,10 +2122,10 @@ void Unk_14f7960_clearAll(Unk_14f7960*);
 void* Unk_14f7960_find(Unk_14f7960*, const u64&);
 void* Unk_14f7870(void*, void*);
 void Unk_14f76f0_set(Unk_14f76f0*, s32);
-void Unk_14e9160(void*, void*, u32);
+void Unk_14e9160(void*, void*, bool);
 u32 Unk_14f5f10(void*, u32, u32);
 u64* Unk_14f7960_findUsed(Unk_14f7960*, s32);
-void Unk_14f2890(void*, void*, u32);
+void Unk_14f2890(void*, void*, bool);
 void Unk_14e2410(Unk_24446c0_View*);
 void Unk_14ee480(void*, u32, u32);
 bool Unk_14f7e40_hasField1b8(const Unk_14f7e40*);
@@ -2142,9 +2142,9 @@ void Unk_14e1a30(u64, u32);
 void Unk_14f4890(void*, void*, void*);
 void Unk_14f6980(void*, void*);
 void Unk_14f87d0(void*);
-void Unk_1501970(void*, u32);
-void Unk_1500f60(void*, u32);
-void Unk_15011c0(void*, u32);
+void Unk_1501970(void*, bool);
+void Unk_1500f60(void*, bool);
+void Unk_15011c0(void*, bool);
 
 // 0x71014ea9a0
 void Unk_14ea9a0(Unk_2444f50* a0, u32 a1) {

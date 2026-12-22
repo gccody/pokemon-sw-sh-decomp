@@ -17,7 +17,7 @@ void Unk_1248230_call(const Unk_1248230* self) {
 }
 
 // 0x7101248240
-void Unk_1248240() {}
+void Unk_1248240(void*) {}
 
 struct Unk_1248250 {
     u8 _0[0xa0];

@@ -146,7 +146,7 @@ struct Unk_e421e0_Self_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_e421e0_Self_60, field_48, 0x48);
 void Unk_eb50f0_set(const Unk_eb50f0*, bool);
-Unk_e41380_Local18 Unk_ee49b0(void*, u32);
+Unk_e41380_Local18 Unk_ee49b0(void*, bool);
 
 // 0x7100e41380
 bool Unk_e41380(void* a0) {

@@ -514,9 +514,9 @@ void Unk_954a00(u64, void*);
 void Unk_954a90(void*, void*);
 void Unk_619300(u64, u32);
 void Unk_94e8d0(u64, u8);
-void Unk_97d380(void*, u32, u32);
-void Unk_962ec0(u64, u32, u32);
-void Unk_963110(void*, u32, u32);
+void Unk_97d380(void*, bool, u32);
+void Unk_962ec0(u64, bool, u32);
+void Unk_963110(void*, bool, u32);
 
 // 0x7100a65300
 void Unk_a65300(void* a0, void* a1) {

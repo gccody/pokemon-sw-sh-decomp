@@ -11,7 +11,7 @@ struct Unk_fa9340 {
 };
 PKMN_OFFSET_ASSERT(Unk_fa9340, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_fa9340, field_290, 0x290);
-void Unk_fa9190(void*, u32, u32, u32, u32, void*, void*, void*);
+void Unk_fa9190(void*, bool, bool, bool, u32, void*, void*, void*);
 
 // 0x7100fa9340
 void Unk_fa9340_update(Unk_fa9340* self, u32 value, void* arg2, void* arg3, void* arg4) {
@@ -30,7 +30,7 @@ struct Unk_fa9870 {
 };
 PKMN_OFFSET_ASSERT(Unk_fa9870, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_fa9870, field_290, 0x290);
-void Unk_fa9190(void*, u32, u32, u32, u32, void*, void*, void*);
+void Unk_fa9190(void*, bool, bool, bool, u32, void*, void*, void*);
 
 // 0x7100fa9870
 void Unk_fa9870_update(Unk_fa9870* self, u32 value, void* arg2, void* arg3, void* arg4) {

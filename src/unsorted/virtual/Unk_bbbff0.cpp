@@ -11,7 +11,7 @@
 void Unk_ba7db0(u64);
 void Unk_bc17c0(u64, u64, u64, u32);
 void Unk_140b690(u64, void*, u32);
-void Unk_140bd70(u64, void*, u32);
+void Unk_140bd70(u64, void*, bool);
 
 class Unk_23d3f58 {
 public:

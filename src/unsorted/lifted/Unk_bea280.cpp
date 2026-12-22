@@ -166,7 +166,7 @@ template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_14a8fd0(void*);
 void Unk_14a91c0(void*, u32);
-void Unk_140bd70(u64, void*, u32);
+void Unk_140bd70(u64, void*, bool);
 void Unk_140b690(u64, void*, u32);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
 void Unk_59e990(void*, void*);

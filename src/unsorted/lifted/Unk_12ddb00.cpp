@@ -74,7 +74,7 @@ struct Unk_242ea28 {
 bool Unk_14ab2b0(u64, u64);
 void Unk_14e1a00(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_12d9670(void*, u32);
+void Unk_12d9670(void*, bool);
 void Unk_12d3f80(void*);
 void Unk_12d8f90(void*, void*);
 void* Unk_12d2130(void*);

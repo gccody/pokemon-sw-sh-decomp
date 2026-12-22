@@ -30,7 +30,7 @@ Unk_14b6680_Pane* Unk_685250_call(const Unk_685250* layout, u64 name);
 void Unk_6855a0(void* layout, u32 index, const char* name, bool arg);
 void* Unk_685360(void* layout, const char* name);
 void Unk_6856d0(void* layout, void* pane, u32 index, const char* name, bool arg);
-void Unk_6859b0(void* layout, u64 index);
+void Unk_6859b0(void* layout, u32 index);
 bool Unk_685a50(void* layout, u32 index);
 bool Unk_685c60(u64 layout, u32 index);
 

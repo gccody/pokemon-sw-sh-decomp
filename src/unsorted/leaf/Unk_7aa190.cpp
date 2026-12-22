@@ -4,10 +4,10 @@
 #include <types.h>
 
 // 0x71007aa190
-void Unk_7aa190() {}
+void Unk_7aa190(void*) {}
 
 // 0x71007aaa50
-void Unk_7aaa50() {}
+void Unk_7aaa50(void*, u32) {}
 
 // 0x71007ab0c0
 void Unk_7ab0c0_update() {}

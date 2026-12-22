@@ -94,7 +94,7 @@ PKMN_OFFSET_ASSERT(Unk_770cf0_Self_10, field_8, 0x8);
 void Unk_76f490(void*, void*);
 bool Unk_7692e0(void*);
 void Unk_770da0(void*);
-void Unk_763a60(void*, u32);
+void Unk_763a60(void*, bool);
 void Unk_7628f0(void*);
 void Unk_769330(void*, bool);
 extern "C" void* memset(void*, int, unsigned long);

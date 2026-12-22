@@ -181,7 +181,7 @@ void Unk_66efd0_update(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 u32 Unk_762930_call(const Unk_762930*);
-void Unk_12ffe00(void*, void*, u32, u32);
+void Unk_12ffe00(void*, void*, bool, u32);
 u32 Unk_d63270();
 bool Unk_767f20(void*, void*, u64, void*, void*);
 

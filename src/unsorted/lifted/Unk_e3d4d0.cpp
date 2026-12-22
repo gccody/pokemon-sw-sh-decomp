@@ -189,7 +189,7 @@ struct Unk_e3ef30_Self_198_58 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_e3ef30_Self_198_58, field_48, 0x48);
-void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, u32);
+void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 void Unk_14e4d30(void*, u32);
 void Unk_14e38b0(void*);
 void Unk_14e4190_set(Unk_14e4190*, bool);

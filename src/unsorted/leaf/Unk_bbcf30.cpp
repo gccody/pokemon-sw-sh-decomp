@@ -7916,7 +7916,7 @@ PKMN_OFFSET_ASSERT(Unk_c1b030, field_578, 0x578);
 void Unk_c1b060();
 
 // 0x7100c1b030
-void Unk_c1b030_call(Unk_c1b030* self, u32 /*unused*/, const Unk_c1b030_arg2* arg2) {
+void Unk_c1b030_call(Unk_c1b030* self, u64 /*unused*/, const Unk_c1b030_arg2* arg2) {
     Unk_c1b060();
     u64 v0 = arg2->field_0;
     self->field_578 = arg2->field_8;

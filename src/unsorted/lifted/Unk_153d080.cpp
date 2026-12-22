@@ -420,7 +420,7 @@ namespace detail {
 void* Unk_1541250(void*);
 void Unk_1503210(void*, void*);
 void Unk_15032c0(void*);
-void Unk_1503280(void*, void*, u32);
+void Unk_1503280(void*, void*, bool);
 bool Unk_1505a20_check(const Unk_1505a20*);
 Unk_153bdb0_Result* Unk_153bdb0_getField60(const Unk_153bdb0*);
 void Unk_1542160(void*);

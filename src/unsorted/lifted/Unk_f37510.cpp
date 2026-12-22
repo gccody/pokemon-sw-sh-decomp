@@ -152,7 +152,7 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 bool Unk_105c390(u64);
 void Unk_f2e130(void*, u32);
-void Unk_f24dd0(void*, u32);
+void Unk_f24dd0(void*, bool);
 void Unk_f260a0(void*);
 void Unk_f36390(void*);
 extern u64 Unk_24ba668;

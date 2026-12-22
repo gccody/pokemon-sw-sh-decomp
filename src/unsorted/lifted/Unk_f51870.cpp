@@ -132,7 +132,7 @@ void Unk_f43600_call(Unk_f43600*, u32);
 void Unk_f4b510(void*, u32);
 void Unk_f4c8d0(void*, u32);
 void Unk_f4eab0(void*, u32);
-void Unk_f52fd0(void*, u32);
+void Unk_f52fd0(void*, bool);
 void Unk_f4a300(void*, bool);
 void Unk_f49830(Unk_f491c0_View*, bool);
 void Unk_f3dac0_call(Unk_f3dac0*);

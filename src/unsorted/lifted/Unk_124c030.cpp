@@ -172,7 +172,7 @@ void Unk_1249ed0_set(const Unk_1249ed0*);
 void Unk_124ebe0(void*);
 void Unk_124ed80(void*);
 void Unk_7a2da0(void*);
-void Unk_7a0060(void*, u32);
+void Unk_7a0060(void*, bool);
 void Unk_7a1ba0(void*);
 void Unk_124a3b0(void*, u32);
 void Unk_124cd60(void*);

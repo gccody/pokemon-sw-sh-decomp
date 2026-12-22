@@ -657,7 +657,7 @@ void Unk_d00cc0(void* a0, void* a1) {
 }
 
 // 0x7100d01800
-u64 Unk_d01800() {
+u64 Unk_d01800(void*) {
     Unk_24ba4f0_Data_0* p0 = Unk_24ba4f0;
     Unk_d01800_Local30 l0;
     l0.field_0 = 0x5d29d7ce99cae0eb;

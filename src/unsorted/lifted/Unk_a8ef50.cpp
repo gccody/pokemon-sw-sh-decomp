@@ -354,8 +354,8 @@ extern "C" int snprintf(char*, unsigned long, const char*, ...);
 u32 Unk_13533f0(void*);
 void Unk_e840a0(Unk_23f4760*, const char*);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
-void Unk_a93c70(void*, u32, u32);
-void Unk_a99750(void*, u32, u32, u32, u32, u32);
+void Unk_a93c70(void*, u32, bool);
+void Unk_a99750(void*, u32, u32, u32, bool, bool);
 void Unk_e833a0(Unk_23f4760*, const char*);
 
 // 0x7100a8ef50

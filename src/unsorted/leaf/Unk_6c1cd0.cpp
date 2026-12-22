@@ -36,7 +36,7 @@ u8 Unk_6c1f30_getField0(const Unk_6c1f30* self) {
 }
 
 // 0x71006c1ff0
-void Unk_6c1ff0() {}
+void Unk_6c1ff0(void*) {}
 
 struct Unk_6c2000 {
     u8 _0[0x2];

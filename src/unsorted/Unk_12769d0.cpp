@@ -21,18 +21,18 @@ void Unk_2429218::vf8() {
 }
 
 // 0x7101276b10
-void Unk_2429218::Unk_1276b10() {
+void Unk_2429218::Unk_1276b10(void*) {
     Unk_e806b0(this, true, true);
     Unk_e83a40(&field_100);
 }
 
 // 0x7101276b40
-void Unk_2429218::Unk_1276b40() {
+void Unk_2429218::Unk_1276b40(void*) {
     Unk_PlayOut();
 }
 
 // 0x7101276b80
-void Unk_2429218::Unk_1276b80() {
+void Unk_2429218::Unk_1276b80(void*) {
     Unk_23f4760* body = &field_100;
     Unk_e83870(body, "anime_ptn_text", 0.0f);
     Unk_e83870(body, "anime_L_controller_00_icon_change", 1.0f);
@@ -47,12 +47,12 @@ void Unk_2429218::Unk_1276b80() {
 }
 
 // 0x7101276c80
-void Unk_2429218::Unk_1276c80() {
+void Unk_2429218::Unk_1276c80(void*) {
     Unk_PlayOut();
 }
 
 // 0x7101276cc0
-void Unk_2429218::Unk_1276cc0() {
+void Unk_2429218::Unk_1276cc0(void*) {
     Unk_23f4760* body = &field_100;
     Unk_e83870(body, "anime_ptn_text", 1.0f);
     Unk_e83870(body, "anime_L_controller_00_icon_change", 0.0f);
@@ -66,12 +66,12 @@ void Unk_2429218::Unk_1276cc0() {
 }
 
 // 0x7101276db0
-void Unk_2429218::Unk_1276db0() {
+void Unk_2429218::Unk_1276db0(void*) {
     Unk_PlayOut();
 }
 
 // 0x7101276df0
-void Unk_2429218::Unk_1276df0() {
+void Unk_2429218::Unk_1276df0(void*) {
     Unk_23f4760* body = &field_100;
     Unk_e83870(body, "anime_ptn_text", 2.0f);
     Unk_e83870(body, "anime_L_controller_00_icon_change", 1.0f);
@@ -85,7 +85,7 @@ void Unk_2429218::Unk_1276df0() {
 }
 
 // 0x7101276ee0
-void Unk_2429218::Unk_1276ee0() {
+void Unk_2429218::Unk_1276ee0(void*) {
     Unk_23f4760* body = &field_100;
     Unk_e837c0(body, "anime_L_controller_00_throw");
     Unk_e833a0(body, "anime_L_controller_00_out");

@@ -202,9 +202,9 @@ struct Unk_1501aa0_Local38_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_1501aa0_Local38_0, field_68, 0x68);
 void Unk_14f5630(void*, f32);
-void Unk_1501cb0(void*, void*, u32);
-void Unk_1501e20(void*, void*, u32);
-u64 Unk_1501fb0(void*, void*, u32);
+void Unk_1501cb0(void*, void*, bool);
+void Unk_1501e20(void*, void*, bool);
+u64 Unk_1501fb0(void*, void*, bool);
 
 // 0x71014ea9e0
 void Unk_14ea9e0(Unk_2444f50* a0, Unk_239a418_Ref<Unk_239a418> a1) {

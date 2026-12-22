@@ -124,7 +124,7 @@ struct Unk_24510d8 {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    Unk_24510d8(u64);
+    Unk_24510d8(u32);
     u8 _8[0x8];
 };
 struct Unk_2450910 : Unk_24510d8 {

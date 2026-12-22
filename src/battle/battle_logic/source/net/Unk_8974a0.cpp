@@ -17,7 +17,7 @@
 u8 Unk_6ae9d0(u64 peer);  // the client of a peer (0xfd: none)
 bool Unk_8a7000(void* self, u32 clientId);
 bool Unk_8a6fd0(void* self, s32 clientId);  // whether a client (0-4) is in the battle
-void Unk_6d7ac0(u64 arg0, u64 peer, u32 arg2);
+void Unk_6d7ac0(u64 arg0, u64 peer, bool arg2);
 
 struct Unk_1652250;
 u64 Unk_1652250_get(const Unk_1652250* self);

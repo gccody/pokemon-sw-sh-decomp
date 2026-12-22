@@ -427,7 +427,7 @@ struct Unk_239bb58_50 {
 };
 struct Unk_239bb58 : Unk_239bb58_0, Unk_239bb58_48, Unk_239bb58_50 {
     void vf0();
-    Unk_239bb58(u32, u32);
+    Unk_239bb58(u32, bool);
     u8 _58[0x58];
 };
 struct Unk_239c568 : Unk_239bb58 {

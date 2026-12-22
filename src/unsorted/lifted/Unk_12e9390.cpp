@@ -213,7 +213,7 @@ Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_67d080(void*, u32, void*);
 bool Unk_14e68e0(void*);
 u64 Unk_1500c40(u64);
-void Unk_12e9a10(void*, u32, u64);
+void Unk_12e9a10(void*, u32, u32);
 
 // 0x71012e9390
 void Unk_12e9390(void* a0, u64 a1, u64 a2, void* a3) {

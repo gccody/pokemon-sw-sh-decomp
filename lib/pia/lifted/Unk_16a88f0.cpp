@@ -390,7 +390,7 @@ Unk_16b65f0_Local40 Unk_16a77c0(Unk_16a8390*);
 void Unk_16b62b0(void*);
 void Unk_16ae8c0(void*, u32);
 void* Unk_16a7ec0_get(const Unk_16a7ec0*);
-void Unk_16acc00(void*, u32, u32);
+void Unk_16acc00(void*, bool, u32);
 void Unk_16b66d0(void*);
 void Unk_16b7d00(void*);
 void Unk_16bc2d0(void*);

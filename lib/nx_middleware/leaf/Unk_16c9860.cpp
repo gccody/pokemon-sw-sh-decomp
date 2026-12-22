@@ -10,7 +10,7 @@ void Unk_16c9860_call(void* /*unused*/, void* value) {
     Unk_16c9870(value, 1);
 }
 
-void Unk_16c9e60(void*, u32);
+void Unk_16c9e60(void*, bool);
 
 // 0x71016c9f90
 void Unk_16c9f90_call(void* /*unused*/, void* value) {

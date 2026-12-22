@@ -116,7 +116,7 @@ void Unk_1518100_set(const Unk_1518100* self, Unk_1518100_arg1* value) {
 }
 
 // 0x710151a420
-u32 Unk_151a420() {
+u32 Unk_151a420(void*) {
     return 9;
 }
 

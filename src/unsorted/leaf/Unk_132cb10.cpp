@@ -40,7 +40,7 @@ struct Unk_132ccb0 {
 };
 PKMN_OFFSET_ASSERT(Unk_132ccb0, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_132ccb0, field_210, 0x210);
-void Unk_132cce0(void*, u32, u32, u32, u32, void*, void*, void*);
+void Unk_132cce0(void*, bool, bool, bool, u32, void*, void*, void*);
 
 // 0x710132ccb0
 void Unk_132ccb0_update(Unk_132ccb0* self, u32 value, void* arg2, void* arg3, void* arg4) {
@@ -59,7 +59,7 @@ struct Unk_132ce90 {
 };
 PKMN_OFFSET_ASSERT(Unk_132ce90, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_132ce90, field_210, 0x210);
-void Unk_132cce0(void*, u32, u32, u32, u32, void*, void*, void*);
+void Unk_132cce0(void*, bool, bool, bool, u32, void*, void*, void*);
 
 // 0x710132ce90
 void Unk_132ce90_update(Unk_132ce90* self, u32 value, void* arg2, void* arg3, void* arg4) {
@@ -78,7 +78,7 @@ struct Unk_132d450 {
 };
 PKMN_OFFSET_ASSERT(Unk_132d450, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_132d450, field_210, 0x210);
-void Unk_132cce0(void*, u32, u32, u32, u32, void*, void*, void*);
+void Unk_132cce0(void*, bool, bool, bool, u32, void*, void*, void*);
 
 // 0x710132d450
 void Unk_132d450_update(Unk_132d450* self, u32 value, void* arg2, void* arg3, void* arg4) {

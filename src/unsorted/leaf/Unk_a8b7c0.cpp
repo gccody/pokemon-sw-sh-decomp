@@ -360,7 +360,7 @@ struct Unk_aa89f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_aa89f0, field_5f0, 0x5f0);
 
-void Unk_ab18f0(void*, u32);
+void Unk_ab18f0(void*, bool);
 
 // 0x7100aa89f0
 void Unk_aa89f0_call(const Unk_aa89f0* self) {

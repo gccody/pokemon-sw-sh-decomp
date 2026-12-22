@@ -81,7 +81,7 @@ struct Unk_23e9f78 {
 bool Unk_d29470(const s64&);
 void Unk_d29850(const s64&);
 bool Unk_d20b90(const s64&, const Unk_d20b90_Request&);
-void Unk_d21580(void*, void*, u32, u32, u32, u32);
+void Unk_d21580(void*, void*, u32, u32, bool, bool);
 void Unk_d280d0(void*, u32);
 
 // 0x71013beff0

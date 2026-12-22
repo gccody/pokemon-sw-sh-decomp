@@ -158,7 +158,7 @@ void Unk_7e9e10_setField8(Unk_7e9e10*, u16);
 void Unk_7e9d20(Unk_7e9d60_Frame*);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 void* Unk_7fc430(const Unk_7fc430_Party*, u8);
-void Unk_7ef920(void*, u32);
+void Unk_7ef920(void*, bool);
 u64 Unk_7ef330_getField60(const Unk_7ef330*);
 
 // 0x71007e8d00

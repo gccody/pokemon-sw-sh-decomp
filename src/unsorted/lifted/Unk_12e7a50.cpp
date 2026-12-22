@@ -103,10 +103,10 @@ struct Unk_242ea28 {
 void Unk_12ef560(void*);
 bool Unk_12ef540(void*);
 void Unk_12d2030(void*, u32);
-void Unk_12d1f00(void*, u32, u32);
+void Unk_12d1f00(void*, u32, bool);
 void Unk_12ea3b0(void*);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_12e9700(void*, u32);
+void Unk_12e9700(void*, bool);
 void Unk_12e99a0(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_14e1a00(void*, u32);

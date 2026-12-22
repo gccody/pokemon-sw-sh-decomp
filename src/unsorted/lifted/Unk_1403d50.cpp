@@ -437,7 +437,7 @@ extern Unk_24ba560_Data_0* Unk_24ba560;
 bool Unk_eb8c60(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_1414a40(void*);
-void Unk_140dac0(void*, void*, void*, u32);
+void Unk_140dac0(void*, void*, void*, bool);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 void Unk_1412130(void*, u32);
 extern Unk_5cfad0_Literal Unk_2438aa8 __attribute__((visibility("hidden")));

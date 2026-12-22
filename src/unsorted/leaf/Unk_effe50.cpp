@@ -202,7 +202,7 @@ struct Unk_f0ffd0 {
 PKMN_OFFSET_ASSERT(Unk_f0ffd0, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_f0ffd0, field_5cb, 0x5cb);
 
-void Unk_e82ef0(void*, u32);
+void Unk_e82ef0(void*, bool);
 
 // 0x7100f0ffd0
 void Unk_f0ffd0_call(Unk_f0ffd0* self) {

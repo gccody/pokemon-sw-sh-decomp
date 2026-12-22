@@ -125,7 +125,7 @@ struct Unk_3d7350_Buffer : Unk_3d7350_Base {
 };
 PKMN_SIZE_ASSERT(Unk_3d7350_Buffer, 0x30);
 
-u32 Unk_390480(void* buffer, u16 count, u32 config);
+u32 Unk_390480(void* buffer, u16 count, u64 config);
 void Unk_3da1d0(Unk_3d7350_Buffer* self, Unk_3d7350_Buffer* to);
 
 // 0x71003d7350: the samples of a buffer go to memory of its own

@@ -44,7 +44,7 @@ PKMN_SIZE_ASSERT(Unk_24592d8, 0x8440);
 class Unk_173d6d0 {
 public:
     void* Unk_173d700(u32 size);
-    u32 Unk_173d790(Unk_24592d8* object, u32 id);
+    u32 Unk_173d790(Unk_24592d8* object, u64 id);
     void Unk_173d6d0_free(Unk_24592d8* object);
 };
 

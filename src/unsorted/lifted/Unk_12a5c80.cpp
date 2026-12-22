@@ -105,7 +105,7 @@ PKMN_OFFSET_ASSERT(Unk_12a6140_Self_0, field_198, 0x198);
 PKMN_OFFSET_ASSERT(Unk_12a6140_Self_0, field_1a0, 0x1a0);
 void Unk_12a4e80(void*);
 bool Unk_12ae770(void*);
-void Unk_12ae680(u64, u64);
+void Unk_12ae680(u64, u32);
 
 // 0x71012a5c80
 bool Unk_12a5c80(void* a0) {

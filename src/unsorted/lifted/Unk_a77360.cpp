@@ -44,7 +44,7 @@ struct Unk_a77360_Self_80 {
 PKMN_OFFSET_ASSERT(Unk_a77360_Self_80, field_198, 0x198);
 void Unk_15032c0(void*);
 void Unk_1503210(void*, void*);
-void Unk_1503280(void*, void*, u32);
+void Unk_1503280(void*, void*, bool);
 bool Unk_1505a20_check(const Unk_1505a20*);
 
 // 0x7100a77360

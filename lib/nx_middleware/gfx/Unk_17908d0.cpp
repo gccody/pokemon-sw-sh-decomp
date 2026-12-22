@@ -40,7 +40,7 @@ int Unk_1790820(Unk_1790820_SwapChain* self, int* index, const Unk_17908d0_Sync*
 }
 
 // 0x71017908d0
-void Unk_17908d0(Unk_17908d0_Sync* self, Unk_1791080_Device* device) {
+void Unk_17908d0(Unk_17908d0_Sync* self, Unk_1791080_Device* device, void*) {
     self->field_0 = device;
     self->field_8 = self->field_10;
     nvnSyncInitialize(self->field_8, device->field_0);
@@ -69,7 +69,7 @@ int Unk_1790950(const Unk_17908d0_Sync* self, u64 timeout) {
 }
 
 // 0x71017909d0
-void Unk_17909d0(Unk_17908d0_Sync* self, Unk_1791080_Device* device) {
+void Unk_17909d0(Unk_17908d0_Sync* self, Unk_1791080_Device* device, void*) {
     self->field_0 = device;
     self->field_8 = self->field_10;
     nvnSyncInitialize(self->field_8, device->field_0);

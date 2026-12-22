@@ -1387,7 +1387,7 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_ef3c90(void*);
 u32 Unk_14eebd0_get(const Unk_14eebd0*);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
-u64 Unk_ef6570(void*, u32);
+u64 Unk_ef6570(void*, bool);
 u64 Unk_1500c40(u64);
 u8 Unk_eefa10(s32, u8);
 void Unk_c33e80(void*);

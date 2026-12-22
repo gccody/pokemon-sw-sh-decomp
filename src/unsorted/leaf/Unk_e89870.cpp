@@ -4,4 +4,4 @@
 #include <types.h>
 
 // 0x7100e89870
-void Unk_e89870() {}
+void Unk_e89870(void*) {}

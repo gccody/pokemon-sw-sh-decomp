@@ -815,7 +815,7 @@ struct Unk_131d2f0_Local58_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_131d2f0_Local58_18, field_48, 0x48);
 bool Unk_e807d0(Unk_23f4660*);
-void Unk_131f7c0(void*, void*, u32);
+void Unk_131f7c0(void*, void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_242fc30 __attribute__((visibility("hidden")));

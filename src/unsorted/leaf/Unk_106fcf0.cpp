@@ -4,7 +4,7 @@
 #include <types.h>
 
 // 0x710106fcf0
-void Unk_106fcf0() {}
+void Unk_106fcf0(void*) {}
 
 struct Unk_106fd00 {
     u8 _0[0x1c];

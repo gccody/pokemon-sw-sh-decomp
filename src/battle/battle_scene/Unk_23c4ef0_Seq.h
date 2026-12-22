@@ -20,9 +20,9 @@
 void Unk_140b690(u64 seq, void* out, u32 advance);              // s32
 void Unk_140b6b0(void* seq, void* out, u32 advance);            // u64
 void Unk_140bc80(void* seq, void* out, u32 advance);            // f32
-void Unk_140bca0(void* seq, void* out, u32 advance);            // a vector, three floats
+void Unk_140bca0(void* seq, void* out, bool advance);           // a vector, three floats
 void Unk_140bd40(void* seq, void* out, u32 advance);            // bool, from a word
-void Unk_140bd70(u64 seq, void* out, u32 advance);              // a name (0x100 bytes)
+void Unk_140bd70(u64 seq, void* out, bool advance);             // a name (0x100 bytes)
 void Unk_140bcf0(void* seq, void* out, s32 size, u32 advance);  // characters
 
 // The sequence itself (what its functions get as their first argument).
@@ -33,7 +33,7 @@ struct Unk_23c4ef0_Sequence {
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Sequence, field_184, 0x184);
 
 // Jumps (0x710140beb0).
-void Unk_140beb0(void* seq, s32 arg1, u32 arg2);
+void Unk_140beb0(void* seq, s32 arg1, bool arg2);
 
 // A vector from three floats, the fourth 0.
 inline float32x4_t Unk_23c4ef0_MakeVec(f32 x, f32 y, f32 z) {

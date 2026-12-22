@@ -59,7 +59,7 @@ u32 Unk_784f30() {
     return 0x810;
 }
 
-void Unk_784f60(void*, void*, u32);
+void Unk_784f60(void*, void*, bool);
 
 // 0x7100784f40
 u32 Unk_784f40_call(void* self, void* value) {
@@ -67,7 +67,7 @@ u32 Unk_784f40_call(void* self, void* value) {
     return 0x814;
 }
 
-void Unk_785330(void*, void*, u32);
+void Unk_785330(void*, void*, bool);
 
 // 0x7100785320
 void Unk_785320_call(void* self, void* value) {

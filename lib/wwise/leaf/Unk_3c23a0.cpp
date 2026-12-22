@@ -35,7 +35,7 @@ u32 Unk_3c4790_update(Unk_3c4790* self) {
     return v0 + 1;
 }
 
-void Unk_3c5b10(u32);
+void Unk_3c5b10(bool);
 
 // 0x71003c5b00
 void Unk_3c5b00_call(u32 /*unused*/) {

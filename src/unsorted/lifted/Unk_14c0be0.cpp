@@ -1298,7 +1298,7 @@ void Unk_13142b0(void*, u32, u32);
 void Unk_14ac040(u64, u64, u64, u32);
 void Unk_67bfa0(void*);
 void Unk_67be60_call(Unk_67be60*, u64);
-Unk_14d4cf0_Return Unk_ee49b0(void*, u32);
+Unk_14d4cf0_Return Unk_ee49b0(void*, bool);
 void Unk_687680(void*, void*);
 void Unk_687770(void*);
 void Unk_14ab040(u64, const u64&, u32);

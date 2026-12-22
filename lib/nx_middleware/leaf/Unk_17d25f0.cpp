@@ -433,7 +433,7 @@ struct Unk_17e8e80 {
 PKMN_OFFSET_ASSERT(Unk_17e8e80, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_17e8e80, field_10, 0x10);
 
-void Unk_17c9f80(void*, u64, u32);
+void Unk_17c9f80(void*, u64, bool);
 
 // 0x71017e8e80
 void Unk_17e8e80_call(Unk_17e8e80* self) {

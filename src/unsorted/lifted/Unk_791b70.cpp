@@ -190,7 +190,7 @@ void UnlockMutex(MutexType*);
 Unk_794560_Self_78* Unk_799930(void*, void*);
 bool Unk_1308340(void*);
 bool Unk_14d6820_check(const Unk_14d6820*);
-void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, u32);
+void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 
 // 0x7100791b70
 void Unk_791b70(void* a0) {

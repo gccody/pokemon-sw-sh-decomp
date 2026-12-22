@@ -934,7 +934,7 @@ void Unk_389a60_set(Unk_389a60*, u32);
 extern Unk_24bbbc0_Data_0* Unk_24bbbc0;
 void Unk_389a70(void*, u32);
 void Unk_389ed0(void*, u32);
-void Unk_38c410(void*, u32, u64, u64, u32);
+void Unk_38c410(void*, bool, u64, u64, u32);
 void Unk_3be290(void*, void*, u64, u32, u32, u32, f32);
 extern void* Unk_24bbbe8;
 u32 Unk_3680c0(u32, Unk_3be850_Ctx*);

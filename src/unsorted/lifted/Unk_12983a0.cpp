@@ -127,7 +127,7 @@ bool Unk_12995d0(u64, u32 a1, void* a2) {
 }
 
 // 0x71012997b0
-void Unk_12997b0() {
+void Unk_12997b0(void*) {
     Unk_2432938* p0 = Unk_24ba4e0->field_268;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_268_48*>(&p0->field_48)->vf2();

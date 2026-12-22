@@ -58,7 +58,7 @@ bool Unk_6c2e30(void* p) {
 }
 
 // 0x71006c2cf0
-void Unk_23a3db8::Unk_6c2cf0() {
+void Unk_23a3db8::Unk_6c2cf0(void*) {
     if (Unk_6c2e30(this))
         return;
     field_50 = Unk_23a3db8_ThreadRef(Unk_New().Create<Unk_23a3e08>(field_8, field_f8));

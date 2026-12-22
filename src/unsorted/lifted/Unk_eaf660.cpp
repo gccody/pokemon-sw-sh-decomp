@@ -947,7 +947,7 @@ bool Unk_14ab2b0(u64, u64);
 extern const u64 Unk_1f26710[] __attribute__((visibility("hidden")));
 void Unk_eb70f0(void*);
 void Unk_14a91c0(void*, u32);
-void Unk_e82ef0(void*, u32);
+void Unk_e82ef0(void*, bool);
 u32 Unk_14a92b0_getField78(const Unk_14a92b0*);
 u32 Unk_eb92e0(u64, u64);
 bool Unk_137bcc0_check(const Unk_137bcc0*, u32);

@@ -4,4 +4,4 @@
 #include <types.h>
 
 // 0x71011be780
-void Unk_11be780() {}
+void Unk_11be780(void*) {}

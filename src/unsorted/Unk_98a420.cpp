@@ -19,7 +19,7 @@ inline u8* Unk_98a420_Sub470(u64 scene) {
     return Unk_98ab90(reinterpret_cast<u64>(self->field_38)) + 0x470;
 }
 
-void Unk_939330(u64 self, u32 arg1, u64 arg2);
+void Unk_939330(u64 self, u32 arg1, u32 arg2);
 
 // 0x710098a440
 void Unk_23c4ef0_Scene::Unk_98a440(bool arg1, u32 arg2) {

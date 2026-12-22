@@ -4,7 +4,7 @@
 #include <types.h>
 
 // 0x7100e67870
-void Unk_e67870() {}
+void Unk_e67870(void*, void*) {}
 
 // 0x7100e67880
 u32 Unk_e67880_get(u64 /*unused*/) {

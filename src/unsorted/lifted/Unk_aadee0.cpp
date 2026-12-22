@@ -68,7 +68,7 @@ struct Unk_aafab0_Self_60 {
     u8 field_171d0[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_aafab0_Self_60, field_171d0, 0x171d0);
-void* Unk_aac6c0(void*, u32, u32, u64);
+void* Unk_aac6c0(void*, u32, u32, u32);
 u32 Unk_762d70_call(const Unk_762d70*);
 bool Unk_1367350(Unk_239a418*, u16, u16);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;

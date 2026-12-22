@@ -41,7 +41,7 @@ void Unk_7ff8c0_call(void* self) {
 }
 
 // 0x71007ffa70
-void Unk_7ffa70() {}
+void Unk_7ffa70(void*) {}
 
 void Unk_7ff8f0(void*);
 

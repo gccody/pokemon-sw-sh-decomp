@@ -1166,7 +1166,7 @@ void Unk_671210(void*);
 void Unk_671570(void*);
 void Unk_67a1e0(void*);
 extern u64 Unk_27787b8;
-void Unk_6775f0(void*, u64);
+void Unk_6775f0(void*, u32);
 void Unk_67b0f0(void*);
 void Unk_3f8580(u64);
 void Unk_67b220(void*);

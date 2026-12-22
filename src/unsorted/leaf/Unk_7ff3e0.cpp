@@ -73,7 +73,7 @@ void Unk_7ff5e0_set(Unk_7ff5e0* self) {
 }
 
 // 0x71007ff600
-void Unk_7ff600() {}
+void Unk_7ff600(void*) {}
 
 struct Unk_7ff610 {
     u64 field_0;

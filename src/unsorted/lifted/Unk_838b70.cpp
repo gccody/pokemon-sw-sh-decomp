@@ -38,7 +38,7 @@ void* Unk_8284f0_getField1c0(const Unk_8284f0*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 void* Unk_82a9b0_getField8(const Unk_82a9b0*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
-void Unk_80dbd0(void*, void*, void*, u64, u32, u32, u32);
+void Unk_80dbd0(void*, void*, void*, u32, u32, u32, u32);
 
 // 0x7100838b70
 void Unk_838b70(void* a0, void*, void* a2) {

@@ -109,7 +109,7 @@ void Unk_15bb890_init(Unk_15bb890* self) {
 }
 
 // 0x71015bb900
-void Unk_15bb900() {}
+void Unk_15bb900(void*) {}
 
 // rapidjson 1.1's GenericValue, as these functions use it (64-bit, no 48-bit
 // pointers; the flags are rapidjson's): a

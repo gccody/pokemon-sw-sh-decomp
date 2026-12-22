@@ -71,8 +71,8 @@ void Unk_5dc230();
 
 // 0x71005dc5d0
 void Unk_5dc5d0_call(Unk_5dc5d0* self,
-                     u32 /*unused*/,
-                     u32 /*unused*/,
+                     u64 /*unused*/,
+                     u64 /*unused*/,
                      Unk_5dc5d0_arg3* arg3,
                      u64 arg4) {
     Unk_5dc230();

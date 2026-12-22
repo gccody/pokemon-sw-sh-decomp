@@ -990,7 +990,7 @@ void Unk_ddc8f0(void*, u32 a1) {
 }
 
 // 0x7100ddc9f0
-void Unk_ddc9f0() {
+void Unk_ddc9f0(void*) {
     Unk_24ba5a8_Data_0_b8* p0 = Unk_24ba5a8->field_b8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p0->field_48)->vf2();

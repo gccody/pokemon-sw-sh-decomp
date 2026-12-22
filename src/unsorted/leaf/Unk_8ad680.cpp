@@ -96,7 +96,7 @@ struct Unk_8ada40 {
 };
 PKMN_OFFSET_ASSERT(Unk_8ada40, field_80, 0x80);
 
-void Unk_8b09a0(void*, void*, u64);
+void Unk_8b09a0(void*, void*, u32);
 
 // 0x71008ada40
 void Unk_8ada40_call(const Unk_8ada40* self, void* value, u64 arg2) {

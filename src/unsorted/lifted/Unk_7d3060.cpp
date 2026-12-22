@@ -183,7 +183,7 @@ u32 Unk_7efef0(void*, u8);
 bool Unk_7ee800_getField273(const Unk_7ee800*);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_8503a0(void*, u32, u16, u32, u32, u32);
-bool Unk_803ef0(void*, void*, u64);
+bool Unk_803ef0(void*, void*, u32);
 bool Unk_7f31a0(const Unk_7ee6b0*);
 bool Unk_7cd440(void*, u8);
 void* Unk_7ed1a0(Unk_7ecc90_Con*, u32);

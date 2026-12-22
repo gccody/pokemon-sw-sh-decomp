@@ -138,7 +138,7 @@ struct Unk_23bc530 {
     Unk_23bc530() {}
 };
 void* Unk_8d3e00(void*, void*);
-void Unk_8d4d70(void*, u32);
+void Unk_8d4d70(void*, bool);
 void Unk_eb6230(void*, u32);
 
 // 0x71008dc7a0

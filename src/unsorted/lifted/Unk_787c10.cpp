@@ -96,7 +96,7 @@ Unk_76a5c0_Result* Unk_76a5c0_get();
 void Unk_767570(void*, void*);
 void Unk_7664a0(void*, u8, u32);
 void Unk_765ef0(void*, u8, u32);
-void Unk_7634d0(u64, u64, u32);
+void Unk_7634d0(u64, u32, u32);
 void Unk_7679c0(void*);
 void Unk_769330(void*, bool);
 extern u32 Unk_2771620;

@@ -295,7 +295,7 @@ struct Unk_12ad550 {
 PKMN_OFFSET_ASSERT(Unk_12ad550, field_0, 0x0);
 
 void Unk_12a48b0(void*, u32);
-void Unk_12aca80(void*, u32, u32, u32, u32);
+void Unk_12aca80(void*, bool, bool, bool, bool);
 
 // 0x71012ad550
 void Unk_12ad550_call(const Unk_12ad550* self) {

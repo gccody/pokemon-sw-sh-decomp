@@ -52,7 +52,7 @@ struct Unk_104c590_Local68 {
 PKMN_OFFSET_ASSERT(Unk_104c590_Local68, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_104c590_Local68, field_38, 0x38);
 void Unk_104d700(void*);
-void Unk_104da30(u64, void*, u32);
+void Unk_104da30(u64, void*, bool);
 extern u64 Unk_24ba598;
 
 // 0x710104bf60

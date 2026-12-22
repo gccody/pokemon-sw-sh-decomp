@@ -186,7 +186,7 @@ struct Unk_120dd10_Local20 {
 };
 PKMN_OFFSET_ASSERT(Unk_120dd10_Local20, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_120dd10_Local20, field_8, 0x8);
-void Unk_12097b0(void*, u16, u32);
+void Unk_12097b0(void*, u16, bool);
 void Unk_120d220(void*);
 void Unk_1209410(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);

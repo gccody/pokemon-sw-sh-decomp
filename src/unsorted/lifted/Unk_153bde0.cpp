@@ -293,11 +293,11 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 extern u8 Unk_1f36c40 __attribute__((visibility("hidden")));
 u64 Unk_137a160_getField4be8(const Unk_137a160*);
-void Unk_1448ba0(void*, u64, u32);
+void Unk_1448ba0(void*, u64, bool);
 void Unk_1448c80(void*, u64);
 void Unk_14484e0(void*, void*, u16);
 void Unk_14486e0(void*, u32);
-void Unk_1446ab0(void*, u32);
+void Unk_1446ab0(void*, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 
 // 0x710153bde0

@@ -102,7 +102,7 @@ public:
     }
 
     void Unk_14758f0();
-    void Unk_1475b00(u32 arg);
+    void Unk_1475b00(bool arg);
 };
 
 // The card pass menu view (vtable 0x710243e520: "ViewCardPassMenu").
@@ -125,7 +125,7 @@ public:
 
     void Unk_1470d30(const Unk_1459e50_Key& key);
     void Unk_1471d50(u32 arg);
-    void Unk_1471dd0(u32 arg);
+    void Unk_1471dd0(bool arg);
 };
 
 struct Unk_14cc6e0;
@@ -153,7 +153,7 @@ public:
 };
 class Unk_243d5a8_88 {
 public:
-    void Unk_1341270(u32 arg);
+    void Unk_1341270(bool arg);
 };
 
 // The album app (vtable 0x710243d5a8): its states reach it through their

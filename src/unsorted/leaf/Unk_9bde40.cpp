@@ -26,6 +26,6 @@ bool Unk_9bde50_check(const Unk_9bde50* self) {
 }
 
 // 0x71009be200
-u32 Unk_9be200_get() {
+u32 Unk_9be200_get(void*) {
     return 1;
 }

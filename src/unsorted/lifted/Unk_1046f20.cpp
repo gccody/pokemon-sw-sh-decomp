@@ -24,7 +24,7 @@ extern void* Unk_24ba170;
 extern Unk_27e3668_Data Unk_27e3668;
 
 // 0x7101046f20
-bool Unk_1046f20() {
+bool Unk_1046f20(void*) {
     void* p0 = Unk_24ba170;
     if (p0 == nullptr) {
         return false;

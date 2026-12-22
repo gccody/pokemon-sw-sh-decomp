@@ -794,14 +794,14 @@ void Unk_15e9b40(void*);
 u16 Unk_1618110(void*);
 void Unk_16054a0(void*, void*);
 void Unk_1605740(void*, void*);
-void Unk_1601710(void*, void*, u32);
+void Unk_1601710(void*, void*, bool);
 extern u64 Unk_27f3570;
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 extern u8 Unk_27f2ad0;
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 void Unk_1606420(void*, u64, u32, u64, u32, u64, void*);
 u8 Unk_15bafc0(void*, u32);
-void Unk_1607710(u64, u64, u64, u64, u32, u64, void*);
+void Unk_1607710(u64, u64, u32, u64, u32, u64, void*);
 void Unk_1609350(void*, u64, u32, u32, void*, void*);
 void Unk_1611dc0(void*, Unk_1611dc0_Node*);
 void Unk_1611e10(void*, Unk_1611e10_Node*);

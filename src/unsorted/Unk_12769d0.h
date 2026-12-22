@@ -77,14 +77,14 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
 
-    void Unk_1276b10();
-    void Unk_1276b40();
-    void Unk_1276b80();
-    void Unk_1276c80();
-    void Unk_1276cc0();
-    void Unk_1276db0();
-    void Unk_1276df0();
-    void Unk_1276ee0();
+    void Unk_1276b10(void*);
+    void Unk_1276b40(void*);
+    void Unk_1276b80(void*);
+    void Unk_1276c80(void*);
+    void Unk_1276cc0(void*);
+    void Unk_1276db0(void*);
+    void Unk_1276df0(void*);
+    void Unk_1276ee0(void*);
     void Unk_1276f40();
 
     Unk_14aaec0_Parts* Parts() {

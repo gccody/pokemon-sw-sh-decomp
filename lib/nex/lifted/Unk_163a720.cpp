@@ -464,7 +464,7 @@ void Unk_15b6e10(void*);
 void Unk_163c3d0(void*);
 bool Unk_15c5370(nn::nex::ProtocolCallContext*);
 void Unk_15c9c60(void*);
-void Unk_15ca030(void*, u64, void*, u32);
+void Unk_15ca030(void*, u64, void*, bool);
 void Unk_163f4c0_call(void*, const Unk_163f4c0_arg1*);
 bool Unk_163f4d0(u64);
 u32* Unk_6a5230(void*);

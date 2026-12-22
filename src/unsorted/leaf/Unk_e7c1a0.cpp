@@ -384,7 +384,7 @@ void Unk_e86770_set(const Unk_e86770* self, Unk_e86770* value) {
 }
 
 // 0x7100e87c40
-void Unk_e87c40() {}
+void Unk_e87c40(void*) {}
 
 struct Unk_e87f00 {
     u8 _0[0x58];
@@ -402,7 +402,7 @@ void Unk_e87f00_call(const Unk_e87f00* self) {
 }
 
 // 0x7100e88350
-void Unk_e88350() {}
+void Unk_e88350(void*) {}
 
 struct Unk_e88610 {
     u8 _0[0x58];

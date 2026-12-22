@@ -97,7 +97,7 @@ extern nn::pia::transport::Unk_174c9f0* Unk_27fc2d8;
 // What the session (Unk_27fc0a8) gives the mesh: the functions it calls back
 // (placeholders, in lib/pia's session TU) and leaf getters.
 bool Unk_172ca40(u64 value);
-u8 Unk_172caa0(u32 value1, u32 value2);
+u8 Unk_172caa0(u32 value1, bool value2);
 u32 Unk_172cc30();
 u64 Unk_172ca70(Unk_27fc0a8_type* self);
 struct Unk_172ca60;

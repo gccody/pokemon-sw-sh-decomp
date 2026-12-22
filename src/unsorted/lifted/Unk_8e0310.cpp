@@ -45,7 +45,7 @@ struct Unk_8e0310_Self {
 PKMN_OFFSET_ASSERT(Unk_8e0310_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_8e0310_Self, field_180, 0x180);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_65c7c0(void*, u32);
+void Unk_65c7c0(void*, u64);
 
 // 0x71008e0310
 void Unk_8e0310(void* a0, void* a1) {

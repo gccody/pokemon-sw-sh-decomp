@@ -118,7 +118,7 @@ PKMN_OFFSET_ASSERT(Unk_d30250_Self, field_c8, 0xc8);
 PKMN_OFFSET_ASSERT(Unk_d30250_Self, field_e0, 0xe0);
 bool Unk_d24480(void*);
 void Unk_13ca950(void*, void*, void*);
-void Unk_ca2940(void*, void*, void*, u32, u32, u32, u32);
+void Unk_ca2940(void*, void*, void*, u32, bool, bool, bool);
 extern u8 Unk_27d9c10;
 extern u8 Unk_27d9bf0;
 

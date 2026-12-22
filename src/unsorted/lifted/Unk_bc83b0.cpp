@@ -487,7 +487,7 @@ Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_140bcf0(void*, void*, s32, u32);
 Unk_bd9470_Local28 Unk_5cff50(Unk_236d838*, const char*);
 Unk_bd9470_Self_348* Unk_5e6770();
-void Unk_140bca0(void*, void*, u32);
+void Unk_140bca0(void*, void*, bool);
 void Unk_140b690(u64, void*, u32);
 extern void* Unk_24ba100;
 void Unk_be4540(void*);

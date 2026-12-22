@@ -278,8 +278,8 @@ bool Unk_ceec20(void*, void*, void*, void*, void*, u64, u64);
 void Unk_c63670_set(const Unk_c63670*, bool);
 void Unk_13ca950(void*, void*, void*);
 void Unk_c627e0_call(Unk_c627e0*, bool);
-void Unk_cf21b0(void*, u32);
-void Unk_cf1e80(void*, u32);
+void Unk_cf21b0(void*, bool);
+void Unk_cf1e80(void*, bool);
 
 // 0x7100d68b20
 bool Unk_d68b20(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6) {

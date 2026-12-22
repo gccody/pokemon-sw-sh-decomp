@@ -53,7 +53,7 @@ bool Unk_8a8030::Unk_8a81c0(u32* a0, u8* a1, u16* a2, u8* a3) const {
 extern u8 Unk_27d12de[30];
 
 // 0x71008a8230
-void Unk_8a8230() {
+void Unk_8a8230(void*) {
     for (int i = 0; i < 30; i++)
         Unk_27d12de[i] = 0;
 }

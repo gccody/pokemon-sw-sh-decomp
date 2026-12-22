@@ -608,7 +608,7 @@ struct Unk_653780_Arg1 {
     virtual void vf23();
 };
 struct Unk_239ca40 {
-    Unk_239ca40(void*, u64);
+    Unk_239ca40(void*, u32);
     u8 _0[0x8];
     Unk_653780_Arg1* field_8;
     Unk_239ca40* field_10;

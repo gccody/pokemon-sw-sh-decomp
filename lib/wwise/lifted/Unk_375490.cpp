@@ -253,7 +253,7 @@ bool Unk_373fd0_get(const Unk_373fd0*);
 void Unk_3739f0(Unk_373fd0*);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
-void Unk_3b1560(void*, u64, void*);
+void Unk_3b1560(void*, u32, void*);
 bool Unk_382c40(Unk_2382098*, void*);
 void Unk_377930(void*, Unk_NodeTarget*, void*, void*);
 extern void* Unk_24bbc18;

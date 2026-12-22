@@ -24,10 +24,10 @@ struct Unk_f67de0 {
 };
 PKMN_OFFSET_ASSERT(Unk_f67de0, field_80, 0x80);
 
-void Unk_f68e00(void*, u64);
+void Unk_f68e00(void*, u32);
 
 // 0x7100f67de0
-void Unk_f67de0_call(const Unk_f67de0* self, u64 value) {
+void Unk_f67de0_call(const Unk_f67de0* self, u32 value) {
     Unk_f68e00(self->field_80, value);
 }
 

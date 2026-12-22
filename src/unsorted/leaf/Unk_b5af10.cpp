@@ -543,4 +543,4 @@ void Unk_b6fb60_set(Unk_b6fb60* self, const Unk_b6fb60_arg1* value) {
 }
 
 // 0x7100b70ea0
-void Unk_b70ea0() {}
+void Unk_b70ea0(void*) {}

@@ -238,8 +238,8 @@ public:
     virtual bool vf31();
     virtual bool vf32() = 0;
 
-    Unk_177ce00_Reader Unk_177ce00();
-    Unk_177ce00_Reader Unk_177ce70();
+    Unk_177ce00_Reader Unk_177ce00(u32);
+    Unk_177ce00_Reader Unk_177ce70(u32);
 
     bool field_8;
     bool field_9;
@@ -389,7 +389,7 @@ Font::~Font() {}
 // selects after a branch for 3 (a switch of two cases after an `if`, as
 // SimplifyCFG leaves it); this switch of three cases is lowered as branches.
 // 0x710177ce00
-Unk_177ce00_Reader Font::Unk_177ce00() {
+Unk_177ce00_Reader Font::Unk_177ce00(u32) {
     switch (vf21()) {
     case 1:
         return Unk_177ce00_Reader(nullptr, &Unk_177ce00_Reader::Unk_177cf20);
@@ -403,7 +403,7 @@ Unk_177ce00_Reader Font::Unk_177ce00() {
 }
 
 // 0x710177ce70
-Unk_177ce00_Reader Font::Unk_177ce70() {
+Unk_177ce00_Reader Font::Unk_177ce70(u32) {
     return Unk_177ce00_Reader(nullptr, vf21() == 1 ? &Unk_177ce00_Reader::Unk_177cf60 : nullptr);
 }
 

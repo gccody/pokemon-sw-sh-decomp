@@ -66,7 +66,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 
 // 0x71013fb8e0
-void Unk_13fb8e0(void* a0, u64 a1, u64 a2, u64 a3, u32 a4, void* a5) {
+void Unk_13fb8e0(void* a0, u64 a1, u64 a2, u64 a3, u64 a4, void* a5) {
     Unk_13fb8e0_Self* self = static_cast<Unk_13fb8e0_Self*>(a0);
     u64* p5_ = static_cast<u64*>(a5);
     Unk_13fb8e0_Local58 l0;

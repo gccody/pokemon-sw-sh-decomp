@@ -1342,7 +1342,7 @@ void Unk_11debf0(void*, u64);
 s32 Unk_117a970(void*, u64);
 u64 Unk_1061810(u64);
 void Unk_11f3f20(void*);
-void Unk_11d26c0(void*, u32);
+void Unk_11d26c0(void*, bool);
 void* Unk_11c9150(void*, void*);
 void* Unk_11c9430(void*, void*);
 void* Unk_11c9710(void*, void*);

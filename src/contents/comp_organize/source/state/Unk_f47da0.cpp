@@ -36,7 +36,7 @@ Unk_23fdc28::~Unk_23fdc28() {}
 template Unk_23fdc28* Unk_New::Create<Unk_23fdc28>(Unk_239a418_Allocator*);
 
 // Tail-called by slot 15. A placeholder.
-void Unk_6d7ac0(u64, u64, u32);
+void Unk_6d7ac0(u64, u64, bool);
 
 // 0x7100f479f0
 void Unk_23fda38::vf11() {

@@ -90,7 +90,7 @@ struct Unk_245c058 {
     virtual void vf5();
     Unk_245c058() {}
 };
-void Unk_16a7d00(void*, u64, u32);
+void Unk_16a7d00(void*, u32, u32);
 void* Unk_16a51f0(void*);
 extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);

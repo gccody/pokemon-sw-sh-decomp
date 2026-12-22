@@ -230,10 +230,10 @@ struct Unk_f9c550_Self_88 {
 PKMN_OFFSET_ASSERT(Unk_f9c550_Self_88, field_48, 0x48);
 Unk_f97380_Local28 Unk_f97400(void*, void*);
 Unk_f975a0_Local28 Unk_f97620(void*, void*);
-void Unk_e91740(u64, void*, void*, void*, u32);
+void Unk_e91740(u64, void*, void*, void*, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-void Unk_e8d6f0(void*, u32);
+void Unk_e8d6f0(void*, bool);
 
 // 0x7100f97380
 Unk_f97380_Local28_0* Unk_f97380(void* a0, void* a1) {

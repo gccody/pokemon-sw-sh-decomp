@@ -1522,7 +1522,7 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_93fd40(void*, u32);
+void Unk_93fd40(void*, bool);
 void Unk_93fbf0(void*, u32);
 extern Unk_27d6150_Data_0* Unk_27d6150;
 bool Unk_9846c0(Unk_23c4ef0_Poke*);

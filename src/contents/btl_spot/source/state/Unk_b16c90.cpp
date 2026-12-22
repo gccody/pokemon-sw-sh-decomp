@@ -87,7 +87,7 @@ u32 Unk_abf400_get(Unk_abf400* self);
 bool Unk_abf2d0(Unk_abf2c0* self,
                 Unk_239a418_Ref<Unk_239a418_Handle> arg1,
                 Unk_239a418_Ref<Unk_239a418_Handle> arg2,
-                u32 arg3);
+                bool arg3);
 Unk_abf2c0* Unk_ac4a90(void* weak);
 
 // What 0x7100ac4880 looks up from the app state's reference: an object

@@ -399,7 +399,7 @@ namespace detail {
 }  // namespace nn
 void Unk_14de000(void*, void*, u64, void*);
 bool Unk_14e0550(u64, u32);
-void Unk_14e0450(void*, u32, u32);
+void Unk_14e0450(void*, u32, bool);
 void Unk_14e0350(void*, u32, u32);
 
 // 0x71014d56d0

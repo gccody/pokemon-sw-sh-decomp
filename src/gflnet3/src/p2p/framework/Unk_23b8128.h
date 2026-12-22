@@ -30,7 +30,7 @@
 #include "unsorted/Unk_bb0bd0_Allocator.h"
 
 u8 Unk_6ae9d0(u64 peer);  // the client of a peer
-void Unk_6d7ac0(u64 session, u64 peer, u32 arg2);
+void Unk_6d7ac0(u64 session, u64 peer, bool arg2);
 
 // What the sync data object at +0xd0 keeps at +0xf0.
 class Unk_23a4690_f0 {

@@ -152,7 +152,7 @@ struct Unk_cfe170 {
 };
 PKMN_OFFSET_ASSERT(Unk_cfe170, field_0, 0x0);
 
-void Unk_cfe190(void*, void*, u32);
+void Unk_cfe190(void*, void*, bool);
 
 // 0x7100cfe170
 void Unk_cfe170_call(const Unk_cfe170* self, void* value) {
@@ -242,7 +242,7 @@ struct Unk_cfe780 {
 };
 PKMN_OFFSET_ASSERT(Unk_cfe780, field_0, 0x0);
 
-void Unk_cfe190(void*, void*, u32);
+void Unk_cfe190(void*, void*, bool);
 
 // 0x7100cfe780
 void Unk_cfe780_call(const Unk_cfe780* self, void* value) {

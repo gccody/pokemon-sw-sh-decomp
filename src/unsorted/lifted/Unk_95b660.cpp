@@ -2653,7 +2653,7 @@ u32 Unk_8a7f90_getFieldc(const Unk_8a7f90*);
 void Unk_8a7f70_setFieldc(Unk_8a7f70*, u32);
 u32 Unk_8a7f80_getField8(const Unk_8a7f80*);
 void Unk_8a7f60_setField8(Unk_8a7f60*, u32);
-bool Unk_7910b0(void*, void*, u32);
+bool Unk_7910b0(void*, void*, bool);
 bool Unk_7912b0(void*);
 void Unk_9a59d0_call(const Unk_9a59d0*, void*);
 f64 Unk_98d5f0(void*);

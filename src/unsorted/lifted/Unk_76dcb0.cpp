@@ -635,7 +635,7 @@ void Unk_771130_call(void*, Unk_771130_arg1*);
 extern u8 Unk_2779d80;
 bool Unk_7692e0(void*);
 void Unk_770da0(void*);
-void Unk_763a60(void*, u32);
+void Unk_763a60(void*, bool);
 void Unk_7628f0(void*);
 void Unk_769330(void*, bool);
 u16 Unk_770a50(const void*, u32);

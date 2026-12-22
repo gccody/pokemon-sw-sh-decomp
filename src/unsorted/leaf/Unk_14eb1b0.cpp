@@ -379,7 +379,7 @@ bool Unk_14f5b60_check(const Unk_14f5b60* self) {
 }
 
 // 0x71014f5c60
-u32 Unk_14f5c60() {
+u32 Unk_14f5c60(void*) {
     return 0;
 }
 
@@ -433,7 +433,7 @@ struct Unk_1500d10 {
 };
 PKMN_OFFSET_ASSERT(Unk_1500d10, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1500d10, field_62, 0x62);
-void Unk_1501470(void*, u32);
+void Unk_1501470(void*, bool);
 
 // 0x7101500d10
 void Unk_1500d10_update(const Unk_1500d10* self) {
@@ -449,7 +449,7 @@ struct Unk_1500e20 {
 };
 PKMN_OFFSET_ASSERT(Unk_1500e20, field_58, 0x58);
 
-void Unk_15016d0(void*, u32);
+void Unk_15016d0(void*, bool);
 
 // 0x7101500e20
 void Unk_1500e20_call(const Unk_1500e20* self) {
@@ -470,7 +470,7 @@ u32 Unk_15030d0_get(u64 /*unused*/) {
 }
 
 // 0x71015030e0
-void Unk_15030e0() {}
+void Unk_15030e0(void*) {}
 
 struct Unk_1505a10 {
     u8 _0[0x120];

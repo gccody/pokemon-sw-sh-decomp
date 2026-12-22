@@ -1627,7 +1627,7 @@ bool Unk_5b9130_check(const Unk_5b9130* self) {
 }
 
 // 0x71005b95e0
-void Unk_5b95e0() {}
+void Unk_5b95e0(void*) {}
 
 struct Unk_5b95f0 {
     u8 _0[0x28];
@@ -1641,7 +1641,7 @@ u64 Unk_5b95f0_getField28(const Unk_5b95f0* self) {
 }
 
 // 0x71005b9660
-void Unk_5b9660() {}
+void Unk_5b9660(void*) {}
 
 struct Unk_5b9670 {
     u8 _0[0x28];
@@ -2153,7 +2153,7 @@ void Unk_5cbf10_update(Unk_5cbf10* self, const Unk_5cbf10_arg1* value, u64 arg2)
 }
 
 // 0x71005cf830
-void Unk_5cf830() {}
+void Unk_5cf830(void*, void*) {}
 
 // 0x71005cf840
 u32 Unk_5cf840_get(u64 /*unused*/, void* /*unused*/) {

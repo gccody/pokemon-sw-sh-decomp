@@ -46,7 +46,7 @@ Unk_16cebf0_Result* Unk_16cebf0(void*, void*);
 bool Unk_1749ee0_check(const Unk_1749ee0*);
 void Unk_165c600_call(Unk_165c600*);
 void Unk_16ceaf0(void*, void*);
-void Unk_16ca3d0(void*, void*, void*, u32, u16);
+void Unk_16ca3d0(void*, void*, void*, bool, u16);
 void Unk_16ccdb0(void*, u32);
 u32 Unk_1749da0_get(const Unk_1749da0*);
 

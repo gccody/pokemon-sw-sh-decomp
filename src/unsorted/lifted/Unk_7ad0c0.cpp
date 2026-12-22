@@ -91,11 +91,11 @@ struct Unk_23a8358 {
 };
 void Unk_7a1e20(void*);
 void Unk_e80580(u64, u32, u32);
-void Unk_7a2140(void*, u32);
+void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
 void Unk_7ad4d0(void*);
 bool Unk_eb8c60(u64);
-void Unk_7a3460(void*, u32, u32);
+void Unk_7a3460(void*, u32, bool);
 void Unk_7a12a0(void*, u32);
 void Unk_7ad880(void*);
 void Unk_7ae030(void*);

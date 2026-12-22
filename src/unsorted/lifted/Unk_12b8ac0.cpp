@@ -419,7 +419,7 @@ extern u64 Unk_27eea08;
 Unk_12be4d0_Self_0** Unk_14e1a00(void*, u32);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 Unk_12be4d0_Self_0** Unk_1500c40(u64);
-void Unk_1504d70(void*, u32, u32);
+void Unk_1504d70(void*, u32, bool);
 void Unk_12feda0();
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
@@ -443,7 +443,7 @@ bool Unk_eb8c60(u64);
 void Unk_eb8a30(void*, u32);
 bool Unk_eb8e80(u64);
 void Unk_12c8840(void*, u32);
-void Unk_12c2ae0(void*, u32);
+void Unk_12c2ae0(void*, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_12b8390(void*, u32);
 template <class T0, class... T1>

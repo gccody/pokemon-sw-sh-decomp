@@ -602,7 +602,7 @@ u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_8aabe0(void*, u32);
 void Unk_8aac00_setField2(Unk_8aac00*, u8);
 u8 Unk_7cc1b0(void*, void*);
-bool Unk_803ef0(void*, void*, u64);
+bool Unk_803ef0(void*, void*, u32);
 bool Unk_7f31a0(const Unk_7ee6b0*);
 void* Unk_7cb070_get(const Unk_7cb070*);
 bool Unk_84b9b0(void*);

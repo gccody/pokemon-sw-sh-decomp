@@ -8,7 +8,7 @@
 // rename once the classes are known.
 #include <types.h>
 
-u16 Unk_65c7c0(void* data, u32 size);
+u16 Unk_65c7c0(void* data, u64 size);
 
 // Strings, one per language (Unk_8e0840 picks one).
 static constexpr u32 Unk_8e0670_LanguageCount = 9;

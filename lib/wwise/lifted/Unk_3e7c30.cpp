@@ -305,7 +305,7 @@ u64 Unk_3f09f0(void*, void*);
 void Unk_3f1150(void*);
 bool Unk_3f2960(u64, void*, void*, void*, void*);
 bool Unk_3f2b00(void*, void*);
-void Unk_3e78d0(void*, u64, void*, u32);
+void Unk_3e78d0(void*, u64, void*, bool);
 
 // 0x71003e7c30
 void Unk_3e7c30(void* a0) {

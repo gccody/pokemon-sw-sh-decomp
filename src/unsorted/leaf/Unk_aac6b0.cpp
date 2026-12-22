@@ -3,10 +3,10 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
-void Unk_aac6c0(void*, u32, u32, u64);
+void Unk_aac6c0(void*, u32, u32, u32);
 
 // 0x7100aac6b0
-void Unk_aac6b0_call(void* self, u32 value, u32 arg2, u64 arg3) {
+void Unk_aac6b0_call(void* self, u32 value, u32 arg2, u32 arg3) {
     Unk_aac6c0(self, value, arg2, arg3);
 }
 
@@ -148,7 +148,7 @@ struct Unk_ab2040 {
 };
 PKMN_OFFSET_ASSERT(Unk_ab2040, field_300c, 0x300c);
 
-void Unk_ab2050(void*, u64, u32);
+void Unk_ab2050(void*, u32, u32);
 
 // 0x7100ab2040
 void Unk_ab2040_call(Unk_ab2040* self, u64 value) {

@@ -142,7 +142,7 @@ struct nn::pia::transport::StationManager {
     u32 Unk_174b0f0(bool);
 };
 void Unk_1653bb0_update(void*, void*);
-void* Unk_173c720(void*, void*, u64, u32, u32, u32, u32);
+void* Unk_173c720(void*, void*, u64, u32, bool, bool, bool);
 void Unk_173ef10(Unk_16a9e40_message*, const u8*);
 nn::pia::transport::StationManager* Unk_174de50_get(const Unk_174de50*);
 void Unk_173eb50_set(Unk_173eb50*, u64);

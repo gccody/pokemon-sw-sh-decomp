@@ -215,7 +215,7 @@ struct Unk_c4d500_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_c4d500_Self, field_2b4, 0x2b4);
 void Unk_c46200(void*, u32, u32);
-void Unk_c45d80(void*, u32, u64, void*, u32, u32, u32);
+void Unk_c45d80(void*, u32, u64, void*, u32, bool, bool);
 void Unk_6855a0(void*, u32, const char*, bool);
 bool Unk_c46710(void*);
 bool Unk_c49220(void*);

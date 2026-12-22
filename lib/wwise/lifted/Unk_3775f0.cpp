@@ -981,7 +981,7 @@ void Unk_3624a0(Unk_3624a0_T*);
 extern u32 Unk_2381488;
 extern Unk_24bce80_Data Unk_24bce80;
 void Unk_383410(Unk_2382098*, void*, u32, u32, f32);
-Unk_381160_Arg1** Unk_3811e0(void*, u64, u32);
+Unk_381160_Arg1** Unk_3811e0(void*, u64, u64);
 void Unk_3c0010(Unk_3c0010_T*);
 void Unk_381f40(void*);
 void Unk_383850(void*, u32, u32, u64, u32);

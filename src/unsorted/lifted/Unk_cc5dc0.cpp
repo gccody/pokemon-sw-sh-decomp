@@ -299,7 +299,7 @@ void Unk_cc64a0(void* a0, void* a1) {
 }
 
 // 0x7100cc8580
-void Unk_cc8580() {
+void Unk_cc8580(void*) {
     Unk_27d6160_Data_0* p0 = Unk_27d6160;
     u64 v0 = p0->field_108;
     Unk_27d6160_Data_0_100_0** p1 = p0->field_100;

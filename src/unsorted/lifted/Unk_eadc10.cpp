@@ -112,7 +112,7 @@ u64 Unk_eadcd0(void* a0) {
 }
 
 // 0x7100eae240
-void Unk_eae240() {
+void Unk_eae240(void*, void*) {
     Unk_24ba4e0_Data_0_1b8* p0 = Unk_24ba4e0->field_1b8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1b8_48*>(&p0->field_48)->vf2();

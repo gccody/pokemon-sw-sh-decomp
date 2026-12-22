@@ -379,13 +379,13 @@ Unk_1505fc0_Result* Unk_1505fc0_getField1b0Ptr(Unk_1505fc0*);
 bool Unk_1505130(void*);
 void Unk_1504f90(void*);
 bool Unk_1505660(void*, u32);
-void Unk_1504d70(void*, u32, u32);
+void Unk_1504d70(void*, u32, bool);
 extern const u32 Unk_1aa1928[] __attribute__((visibility("hidden")));
 void Unk_1504df0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, u32, u32);
 void Unk_12fa3a0(void*, u32, u32, u16);
-void Unk_1525140(void*, u64, u64, u64, u32);
+void Unk_1525140(void*, u32, u64, u64, u32);
 u32 Unk_7c2af0(u8, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_15288e0(void*, u64, u64);
@@ -400,7 +400,7 @@ void Unk_152c750(void*, u32, u64, u64);
 u32 Unk_1379160(const Unk_2432ae0*);
 void Unk_1531160(void*);
 void Unk_1531920(void*, u64, u64);
-void Unk_1531a40(void*, void*, u32);
+void Unk_1531a40(void*, void*, bool);
 void Unk_1531e80(u64, u32);
 namespace nn {
 namespace diag {

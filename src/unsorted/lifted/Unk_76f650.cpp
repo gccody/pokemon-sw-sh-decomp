@@ -1811,7 +1811,7 @@ extern u8 Unk_2779d80;
 void Unk_762b70(void*, void*);
 bool Unk_7692e0(void*);
 void Unk_770da0(void*);
-void Unk_763a60(void*, u32);
+void Unk_763a60(void*, bool);
 void Unk_7628f0(void*);
 void Unk_769330(void*, bool);
 void Unk_770b80(void*, u32, u32);
