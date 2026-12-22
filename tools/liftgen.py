@@ -111,6 +111,8 @@ VARIANTS = [
     {"nests": False},
     {"pins": False},
     {"refs": False},
+    {"current": False},
+    {"inlined": False},
     {"args": True},
     {"args": "late"},
     {"joined": False},
@@ -348,6 +350,10 @@ def lift(addr: int, opts=None):
                 opts["dup"] = 8
             elif e.shape.hashed_objects and opts.get("names", True):
                 opts["names"] = False
+            elif e.plans and opts.get("inlined", True) is True:
+                opts["inlined"] = False
+            elif e.shape.entered and opts.get("current", True) is True:
+                opts["current"] = False
             else:
                 raise
 
@@ -621,6 +627,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 r = run([{**o, **x} for x in LAST[0].spellings for o in [LAST[0].opts]])     # a form of its own
                 if r is None:
                     break
+            if r is None and not k and not variants and LAST[0].more:
+                r = run([{**o, **x} for x in LAST[0].more for o in [LAST[0].opts]])
             if r is not None:
                 return addr, r
             if not k and not seen:

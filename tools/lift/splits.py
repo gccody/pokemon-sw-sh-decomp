@@ -327,7 +327,7 @@ class Splits:
         if not {8, 0x10, 0x18, 0x20} <= set(at):
             return
         record = [at[k] for k in (8, 0x10, 0x18, 0x20)]
-        end = max(v.n for v in record)
+        end = next((v.n for v in t.ops if v.op == "leave"), max(v.n for v in record))
         self.outline.append({v.n for v in t.ops if v.op != "load" and v.n < end and v not in record})
 
     def outlined(self, out):

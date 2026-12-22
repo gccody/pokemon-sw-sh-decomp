@@ -4622,6 +4622,14 @@ References and what's made to be held by one:
 - **Objects of interfaces** (`downcasts`). The object of the interface at 0x50 is reached through a number
   (`reinterpret_cast<u64>(p) - 0x50`). With pointer arithmetic clang finds the object the interface came from.
 
+- **The thread's current allocator** (`current.py`). 1,348 functions left over inline a push on and a pop off the
+  stack that `nn::os::GetTlsValue` returns, around a constructor. It is a local `Unk_2771620_Scope` in a block:
+  with its count and stack written out, they are locals of the function and get other registers.
+- **New objects with their constructor inlined** (`built.py`). In that scope, what follows the call of a base's
+  constructor is `new (p) T(args)`, with T's constructor in a class of its own that derives from the base. Its
+  members are set in their order, whatever order the stores have. What records the allocation (8 to 0x20) comes
+  after it. The option `between` tries a class between T and the base, which has the first members: clang drops
+  the store of its vptrs, and T's are then stored after these members.
 - **Members of a null pointer** (`tools/lift/absent.py`). A load at an address
   near zero that no other path does with a real pointer is written as it is:
   `static_cast<T*>(nullptr)->field_60`.
