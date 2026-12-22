@@ -464,3 +464,25 @@ def test_reference_made_for_one_call():
     assert "~Unk_239a418_Ref()" in text
     _, func = lift(words, ["void*", "void*"], {"refs": False}, **env)
     assert "Unk_239a418_Ref" not in func and "vf3" in func
+
+
+def test_null_path_that_reads_near_zero():
+    # p = x0->field_90; if (p) p->retain(); v = p->field_60; if (p) p->release(); return v;
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xF9404813, 0xB40001D3, 0xF8448E68, 0xF9400908, 0xAA1303E0, 0xD63F0100,
+             0xF9400268, 0xF9400D08, 0xB9401A74, 0xAA1303E0, 0xD63F0100, 0x2A1403E0, 0xA9417BFD, 0xA8C24FF4, RET,
+             0x52800C08, 0xB9400114, 0x17FFFFFA]
+    _, func = lift(words, ["void*"])
+    assert func.count("->field_60") == 1 and func.count("!= nullptr") == 2
+    with pytest.raises(LiftError, match="absolute address"):
+        lift(words, ["void*"], {"rejoin": False})
+
+
+def test_reference_or_none_that_is_read(monkeypatch):
+    # Ref r = x0 ? f() : Ref(); r->field_60 = 5;
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xB40001C0, 0x910023E8, 0x94000000 | (CALLEE - ADDR - 20) // 4, 0xF94007E0,
+             0x528000A9, 0xB9006009, 0xB40000A0, 0xF8448C08, 0xF9400D08, 0xD63F0100, 0xF90007FF, 0xA9417BFD, 0x910083FF, RET,
+             0x52800C08, 0x528000A9, 0xB9000109, 0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", [], ret="Unk_239a418_Ref<Unk_3000>")}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "? Unk_2000() : Unk_239a418_Ref<" in func and func.count("field_60 = 5;") == 1

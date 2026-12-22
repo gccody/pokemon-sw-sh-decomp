@@ -493,6 +493,234 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
                 x.pred = [f if y is t else y for y in x.pred]
             t.term, t.succ = ("goto",), [f]
 
+    def alike(self, x, y, p, seen):
+        """Whether x is what y is with a null p. `seen`: the first's values -> the second's."""
+        x, y = self.resolve(x), self.resolve(y)
+        if x is y or seen.get(x.n) is y:
+            return True
+        if x.op == "const":
+            if y is p:
+                return not x.imm
+            if y.op == "add" and y.a[1].op == "const" and self.resolve(y.a[0]) is p:
+                return x.imm == y.a[1].imm
+            return y.op == "const" and x.imm == y.imm and x.w == y.w
+        return x.n not in seen and x.op == y.op and x.op in PURE and x.op not in ("phi", "callres", "arg", "local") and x.imm == y.imm \
+            and x.w == y.w and len(x.a) == len(y.a) and all(self.alike(a, b, p, seen) for a, b in zip(x.a, y.a))
+
+    def same_op(self, x, y, p, seen):
+        if x.op != y.op or x.w != y.w or x.fp != y.fp or len(x.a) != len(y.a):
+            return False
+        if x.op in ("load", "store"):
+            a, b = self.resolve(x.a[0]), self.resolve(y.a[0])
+            if x.imm[1:] != y.imm[1:] or not all(self.alike(i, j, p, seen) for i, j in zip(x.a[1:], y.a[1:])):
+                return False
+            if a.op == "const" and a.n not in seen:
+                k = self.resolve(b.a[1]).imm if b.op == "add" and b.a[1].op == "const" and self.resolve(b.a[0]) is p else 0
+                return (b is p or k) and a.imm + x.imm[0] == k + y.imm[0]
+            return x.imm == y.imm and self.alike(a, b, p, seen)
+        if x.op == "call":
+            return x.imm is not None and x.imm == y.imm and x.sret is y.sret is None and all(
+                self.alike(i, j, p, seen) or self.resolve(i).op == "undef" for i, j in zip(x.a, y.a))
+        return False
+
+    def meet(self):
+        """`if (p) p->retain(); x = p->m; if (p) p->release();`: clang has a path of its own for a null
+        p, with x read from an address near zero. The two paths as one, with p's test before and after."""
+        for f in list(self.f.blocks):
+            if len(f.pred) != 1 or f.phis or not f.ops or f.term[0] not in ("goto", "ret", "cond"):
+                continue
+            a = f.pred[0]
+            p = self.is_null(a, f)
+            if p is None or p.op == "const":
+                continue
+            t = a.succ[a.succ[0] is f]
+            if t is f or t.pred != [a] or t.phis or t.term[0] != f.term[0] or len(t.ops) <= len(f.ops):
+                continue
+            seen, shared, i = {}, [], 0
+            for x in f.ops:
+                while i < len(t.ops) and not self.same_op(x, t.ops[i], p, seen):
+                    i += 1
+                if i == len(t.ops):
+                    break
+                seen[x.n] = t.ops[i]
+                for r in self.f.vals():
+                    if r.op == "callres" and self.resolve(r.a[0]) is x:
+                        q = next((u for u in self.f.vals() if u.op == "callres" and self.resolve(u.a[0]) is t.ops[i]
+                                  and u.imm == r.imm and u.w == r.w), None)
+                        if q is not None:
+                            seen[r.n] = q
+                shared.append(t.ops[i])
+                i += 1
+            if len(shared) != len(f.ops):
+                continue
+            lo, hi = t.ops.index(shared[0]), t.ops.index(shared[-1])
+            rest = [v for v in t.ops if v not in shared]
+            late, need = [v for v in t.ops[hi + 1:]], set()
+            if any(v.op not in ("load",) and lo < t.ops.index(v) < hi for v in rest):
+                continue
+            work = [x for v in late for x in (*v.a, v.sret) if x is not None]
+            while work:
+                x = self.resolve(work.pop())
+                if x.n not in need and x.blk is t and x.op != "arg":
+                    need.add(x.n)
+                    work += x.a
+            pre = [v for v in rest if v not in late and not (v.op == "load" and v.n in need and v.n > shared[0].n - 4)]
+            post = [v for v in rest if v not in pre]
+            if any(self.resolve(x).n in {v.n for v in post} for v in (*pre, *shared) for x in v.a):
+                continue
+            # the same end
+            swap = False
+            if f.term[0] == "cond":
+                x, y = self.resolve(f.term[1]), self.resolve(t.term[1])
+                if x.op != "cond" or y.op != "cond" or x.imm[1] != y.imm[1] or not all(
+                        self.alike(i, j, p, seen) for i, j in zip(x.a, y.a)):
+                    continue
+                swap = x.imm[0] != y.imm[0]
+                if swap and self.negate(x).imm[0] != y.imm[0]:
+                    continue
+            if f.term[0] != "ret" and (f.succ[::-1] if swap else f.succ) != t.succ or len(set(t.succ)) != len(t.succ):
+                continue
+            bad = False
+            for s in t.succ:
+                j, k = s.pred.index(f), s.pred.index(t)
+                bad |= any(not self.alike(x.a[j], x.a[k], p, seen) and self.used(x) for x in s.phis)
+            if bad:
+                continue
+            for s in t.succ:
+                j, k = s.pred.index(f), s.pred.index(t)
+                for x in s.phis:
+                    if not self.alike(x.a[j], x.a[k], p, seen):
+                        x.a[k] = Val("undef", (), 8, None, x.fp, self.f.entry)
+                    del x.a[j]
+                    if len(x.a) == 1:
+                        x.op = "copy"
+                s.phis = [x for x in s.phis if x.op == "phi"]
+                del s.pred[j]
+            for r in ("ret_x0", "ret_x1", "ret_d0"):
+                if f.term[0] == "ret" and hasattr(f, r) and hasattr(t, r):
+                    if not self.alike(getattr(f, r), getattr(t, r), p, seen):
+                        setattr(t, r, Val("undef", (), 8, None, r == "ret_d0", self.f.entry))
+                    setattr(f, r, getattr(t, r))
+            t.ops, f.ops = pre, shared
+            f.pred = [t, a]
+            f.term, f.succ = t.term, t.succ
+            t.term, t.succ = ("goto",), [f]
+            end = f
+            if post:
+                q, end = Block(f.addr + 1), Block(f.addr + 2)
+                q.ops, end.term, end.succ = post, f.term, f.succ
+                for r in ("ret_x0", "ret_x1", "ret_d0"):
+                    if hasattr(f, r):
+                        setattr(end, r, getattr(f, r))
+                q.pred, q.term, q.succ = [f], ("goto",), [end]
+                end.pred = [q, f]
+                c = self.resolve(a.term[1])
+                f.term, f.succ = ("cond", Val("cond", list(c.a), c.w, c.imm, blk=f)), [end if x is f else q for x in a.succ]
+                self.f.blocks += [q, end]
+            for s in end.succ:
+                s.pred = [end if x is t else x for x in s.pred]
+            if not pre:
+                a.term, a.succ, f.pred = ("goto",), [f], [a]
+                self.f.blocks.remove(t)
+            where = {v.n: b for b in ([t] if pre else []) + [f] + ([q] if post else []) for v in b.ops}
+            for v in self.f.vals():
+                if v.n in where:
+                    v.blk = where[v.n]
+                elif v.blk is t:            # what they compute goes along
+                    v.blk = max((where[u.n] for u in self.f.vals() if u.n in where and v in map(self.resolve, u.a)),
+                                key=lambda b: b is not t, default=end)
+            return True
+        return False
+
+    def merge_null(self):
+        """`Ref r = c ? f() : Ref(); x = r->m;` and r's destructor: where c is false, clang reads m near
+        address zero and leaves the destructor's test out. That path joins the other where r is read."""
+        for t in self.f.blocks:
+            if t.term[0] != "cond":
+                continue
+            j = next((s for s in t.succ if self.is_null(t, s) is not None), None)
+            ld = self.is_null(t, j) if j is not None else None
+            if ld is None or ld.op != "load" or len(ld.a) != 1 or ld not in t.ops or t.succ.count(j) != 1:
+                continue
+            at = t.ops.index(ld)
+            tail = t.ops[at + 1:]
+            if not tail or any(v.op not in ("load", "store") for v in tail):
+                continue
+            jt = j.pred.index(t)
+            for f in self.f.blocks:
+                if f is t or f is j or len(f.ops) < len(tail) or t in f.succ:
+                    continue
+                own = f.term[0] == "cond" and not j.ops and j.term[0] == "cond" and j not in f.succ
+                if not own and not (f.term[0] == "goto" and f.succ[0] is j or f.term[0] == j.term[0] == "ret" and not j.ops):
+                    continue
+                seen, k, ok = {}, len(f.ops) - len(tail), True
+                for x, y in zip(f.ops[k:], tail):
+                    ok = ok and self.same_op(x, y, ld, seen)
+                    seen[x.n] = y
+                if not ok or not any(self.resolve(x.a[0]).op == "const" for x in f.ops[k:]):
+                    continue
+
+                def through(v):
+                    v = self.resolve(v)
+                    return self.resolve(v.a[jt]) if v.op == "phi" and v.blk is j else v
+                edges = [(j, j.pred.index(f), None)] if f.term[0] == "goto" else []
+                if own:
+                    x, y = self.resolve(f.term[1]), self.resolve(j.term[1])
+                    if x.op != "cond" or y.op != "cond" or x.imm[1] != y.imm[1] or not all(
+                            self.alike(a, through(b), ld, seen) for a, b in zip(x.a, y.a)):
+                        continue
+                    same = x.imm[0] == y.imm[0]
+                    if not same and self.negate(x).imm[0] != y.imm[0] or (f.succ if same else f.succ[::-1]) != j.succ:
+                        continue
+                    edges = [(s, s.pred.index(f), s.pred.index(j)) for s in f.succ]
+                if any(not self.alike(x.a[i], through(x.a[jt if q is None else q]), ld, seen) and self.used(x)
+                       for s, i, q in edges for x in s.phis):
+                    continue
+                slot = self.resolve(ld.a[0])
+                put = next((v for v in reversed(f.ops[:k]) if v.op in ("store", "call")), None)
+                if put is None or put.op != "store" or self.resolve(put.a[0]) is not slot or put.imm[:2] != ld.imm[:2] \
+                        or not self.zero(put.a[1]):
+                    if slot.op != "local" or any(v.op in ("store", "call") for v in f.ops[:k]):
+                        continue
+                    put = Val("store", [slot, Val("const", (), 8, 0)], 8, (*ld.imm[:2], False), blk=f)
+                    put.n, put.pc = f.ops[k].n - 0.5, f.ops[k].pc
+                    f.ops.insert(k, put)
+                    k += 1
+                for s, i, q in edges:
+                    for x in s.phis:
+                        if not self.alike(x.a[i], through(x.a[jt if q is None else q]), ld, seen):
+                            x.a[jt if q is None else q] = Val("undef", (), 8, None, x.fp, self.f.entry)
+                        del x.a[i]
+                        if len(x.a) == 1:
+                            x.op = "copy"
+                    s.phis = [x for x in s.phis if x.op == "phi"]
+                    del s.pred[i]
+                if f.term[0] == "ret":
+                    for r in ("ret_x0", "ret_x1", "ret_d0"):
+                        if hasattr(f, r) and hasattr(j, r) and not self.alike(getattr(f, r), through(getattr(j, r)), ld, seen):
+                            setattr(j, r, Val("undef", (), 8, None, r == "ret_d0", self.f.entry))
+                m = Block(t.addr + 1)
+                m.ops, m.term, m.succ, m.pred = t.ops[at:], t.term, t.succ, [t, f]
+                for v in m.ops:
+                    v.blk = m
+                inner = {v.n for v in m.ops}
+                grown = True
+                while grown:                # what they compute goes along
+                    grown = False
+                    for v in self.f.vals():
+                        if v.blk is t and v.op != "phi" and v not in t.ops and v.n not in inner and any(
+                                self.resolve(x).n in inner for x in v.a):
+                            v.blk = m
+                            inner.add(v.n)
+                            grown = True
+                for s in m.succ:
+                    s.pred = [m if x is t else x for x in s.pred]
+                t.ops, t.term, t.succ = t.ops[:at], ("goto",), [m]
+                f.ops, f.term, f.succ = f.ops[:k], ("goto",), [m]
+                self.f.blocks.append(m)
+                return True
+        return False
+
     def nulls(self):
         """Zero for what's known to be zero where paths meet or return, as clang has it: a flag that
         shares its variable with the pointer that was tested isn't a pointer."""
@@ -1447,6 +1675,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs):
         self.rebase()
         if self.o["rejoin"]:
             self.rejoin()
+            while self.meet() or self.merge_null():
+                pass
         if self.o["refs"]:
             self.refs()
         if self.o["nulls"]:
