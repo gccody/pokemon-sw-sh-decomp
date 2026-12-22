@@ -276,9 +276,10 @@ class Divisions:
                 v.op, v.a, v.imm = "trunc", [d], None
 
     def long(self, x):
-        """Whether x is the low half of a number of 64 bits."""
+        """Whether x is the low half of a number of 64 bits (`mov w22, w0` kept a result of 32)."""
         x = self.real(x)
-        return x.op == "trunc" and self.real(x.a[0]).w == 8 and self.real(x.a[0]).op in ("load", "callres", "sub", "phi", "copy")
+        y = self.real(x.a[0]) if x.op == "trunc" else x
+        return y is not x and y.w == 8 and y.op in ("load", "callres", "sub", "phi", "copy") and y.moved != "w"
 
 
 def halfword(f, vals, real):
