@@ -407,10 +407,25 @@ class Emitter:
             if e is not None and (self.node(v).ptr or e[2] > 8 and not e[2] % 4) and e[0].op in (
                     "load", "arg", "phi", "callres", "select"):
                 self.node(e[0]).ptr = self.node(v).ptr = True
+        if self.opts.get("spots", True):
+            self.spots()
         if self.opts.get("alias", True):
             self.aliases()
         self.one_class()
         self.elements()
+
+    def spots(self):
+        """A pointer to a member that is read through it is of the member's type, wherever else it points:
+        clang knows what `*p` holds where it tested the member."""
+        for v in self.adds:
+            if self.node(v).st is None or self.node(v.a[0]).st is None or v.a[1].imm >> 63:
+                continue
+            s, b = self.struct(v), self.struct(v.a[0])
+            if s is not b and len(s.fields) == 1 and not (s.sub or s.virt or s.named or s.big):
+                (off, size), t = next(iter(s.fields.items()))
+                x = b.fields.get((v.a[1].imm, size))
+                if not off and x is not None and self.find(x) is not self.find(t):
+                    self.union(x, t)
 
     def aliases(self):
         """A member read again after a store to the same member of something else: clang couldn't tell the
@@ -576,11 +591,12 @@ class Emitter:
     def pointerish(self, v):
         return v.op in ("got", "addr", "local") or self.node(v).ptr
 
-    def bool_uses(self, v, seen=(), root=None):
+    def bool_uses(self, v, seen=None, root=None):
         """Every use of v reads bit 0 alone, if only through a variable or `|`."""
         if not v.uses:
             return False
-        root = root or v
+        root, seen = root or v, set() if seen is None else seen
+        seen.add(v.n)
         tested = root.op != "callres" or self.opts.get("rbool")
         for u in v.uses:
             if u.n in seen or u.op == "bit" and u.imm[0] == 0:
@@ -593,7 +609,7 @@ class Emitter:
             if u.op == "call" and not u.snap and self.bool_param(u, v):
                 continue
             if (u.op in ("trunc", "zext", "phi", "and", "or", "xor") or u.op == "select" and v is not u.a[0]) and \
-                    self.bool_uses(u, (*seen, v.n, u.n), root):
+                    self.bool_uses(u, seen, root):
                 continue
             return False
         return True
@@ -1111,15 +1127,18 @@ class Emitter:
         """Whether the struct can declare this field (no overlap with an earlier one)."""
         if off < (8 if s.virt or s.vt else 0) or any(off < o + 8 and off + size > o for o in s.vt):
             return False
-        for (o2, s2) in sorted(s.fields):
-            if (o2, s2) == (off, size):
-                return off % size == 0
-            if o2 < off + size and off < o2 + s2 and self.declared(s, o2, s2):
-                return False
+        at = sorted(s.fields)
+        if (off, size) not in s.fields:
+            at = [x for x in at if x < (off, size)] + [(off, size)]
+        kept = []               # each one is declared unless it overlaps one that is
+        for o, n in at:
+            ok = o >= (8 if s.virt or s.vt else 0) and not any(o < x + 8 and o + n > x for x in s.vt) and o % n == 0 and not any(
+                o2 < o + n and o < o2 + s2 for o2, s2 in kept)
+            if (o, n) == (off, size):
+                return ok and (off, size) in s.fields
+            if ok:
+                kept.append((o, n))
         return False
-
-    def declared(self, s, off, size):
-        return self.fits(s, off, size)
 
     @staticmethod
     def fname(s, off, size):
