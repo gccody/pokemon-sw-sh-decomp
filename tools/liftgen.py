@@ -43,6 +43,7 @@ from lift.emit import Decls, Emitter  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
+from lift.unvector import HEADER as VECTOR_HEADER, unvector  # noqa: E402
 
 ENV: Env | None = None
 SYMS = None
@@ -115,6 +116,7 @@ VARIANTS = [
     {"joined": False},
     {"heads": True},
     {"pass": True},
+    {"inside": True},
     {"invoke": False},
     {"invoke": False, "addresses": False},
     {"aborts": False},
@@ -148,6 +150,7 @@ VARIANTS = [
     {"rbool": True},
     {"rings": False},
     {"within": False},
+    {"unvector": True},
     {"counts": False},
     {"ends": False},
     {"zeros": False},
@@ -319,7 +322,7 @@ def lift(addr: int, opts=None):
             if e.owned and "typed" not in opts and ENV.typable(addr, opts.get("plain")):
                 opts["typed"] = True    # what these compile to shows that it isn't `void*` (lift/owners.py)
                 continue
-            return r
+            return with_vectors(addr, *r) if opts.get("unvector") else r
         except LiftError as x:
             if isinstance(x, Twice) and x.at not in opts.get("place", ()):
                 opts["place"] = (*opts.get("place", ()), x.at)
@@ -342,6 +345,23 @@ def lift(addr: int, opts=None):
                 opts["names"] = False
             else:
                 raise
+
+
+def with_vectors(addr: int, decls, func: str):
+    """The function with the vectors it destroys destroyed as such (lift/unvector.py)."""
+    prefix = f"Unk_{addr - BASE:x}"
+    func, elements = unvector(func, prefix)
+    bodies = {}
+    for k, b in decls.bodies.items():
+        bodies[k], more = unvector(b, f"{prefix}_{len(bodies)}")
+        elements |= more
+    if elements:
+        decls.includes |= {"<vector>", VECTOR_HEADER}
+        decls.bodies = {**elements, **bodies}
+        os = (ROOT / "include/nn/os.h").read_text()         # which that header includes
+        decls.ext = {k: x for k, x in decls.ext.items()
+                     if not ((m := re.match(r"namespace nn \{ namespace os \{ [^(]*?(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", os))}
+    return decls, func
 
 
 def text_of(addr: int, decls, func: str) -> str:

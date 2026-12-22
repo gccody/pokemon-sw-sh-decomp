@@ -3144,3 +3144,46 @@ def test_what_nothing_reaches_is_not_dominated():
     a, b = Block(0), Block(1)
     shape = SimpleNamespace(idom={a: a})
     assert Shaper.dominates(shape, a, a) and not Shaper.dominates(shape, a, b)
+
+
+def test_a_vectors_destructor_is_written_as_one():
+    from lift.unvector import unvector
+
+    text = """void f(void* a0) {
+    S* self = static_cast<S*>(a0);
+    void* p0 = self->field_200;
+    if (p0 != nullptr) {
+        void* p1 = self->field_208;
+        if (p1 != p0) {
+            void* p2 = p1;
+            do {
+                g(static_cast<u8*>(p2) - 0x240);
+                p2 = static_cast<u8*>(p2) - 0x240;
+            } while (p0 != p2);
+        }
+        void* p3 = self->field_200;
+        self->field_208 = p0;
+        u64 v3 = self->field_210;
+        self->field_218->vf3(p3, v3 - reinterpret_cast<u64>(p3), 0x10);
+    }
+}"""
+    got, elements = unvector(text, "Unk_1")
+    assert got.splitlines()[2:] == [
+        "    reinterpret_cast<std::vector<Unk_1_E0, Unk_2771620_Allocator<Unk_1_E0>>*>(&self->field_200)->~vector();", "}"]
+    assert elements == {"Unk_1_E0": """struct alignas(0x10) Unk_1_E0 {
+    ~Unk_1_E0() {
+        void* p2 = reinterpret_cast<void*>(this + 1);
+        g(static_cast<u8*>(p2) - 0x240);
+    }
+    u8 _0[0x240];
+};"""}
+    # memory of another allocator, or a pointer that's needed afterwards: left as it is
+    for a, b in (("field_218", "field_228"), ("    }\n}", "    }\n    h(p0);\n}")):
+        assert unvector(text.replace(a, b), "Unk_1")[1] == {}
+
+
+def test_references_are_built_in_an_inline_function():
+    from lift.temps import unbuilt
+
+    assert unbuilt(["Unk_239a418_Ref<Unk_239a418>(p0->field_58)", "nullptr", '"a"']) == ["p0->field_58", "nullptr", '"a"']
+    assert unbuilt(["f(Unk_239a418_Ref<X>(a))", "Unk_239a418_Ref<X>(a) + (b)"]) is None
