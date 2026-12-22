@@ -271,6 +271,9 @@ class Emitter(Ctors):
             if v.op in ("copy16", "clear"):
                 for x in v.a:
                     self.node(x).ptr = True
+                    if v.op == "copy16" and x.op == "local":
+                        st = self.struct(x)
+                        st.extent = max(st.extent or 0, v.imm)
                     if v.op == "copy16" and x.op == "add" and x.a[1].op == "const" and 0 < x.a[1].imm < 1 << 31 \
                             and self.opts.get("nests", True):
                         self.struct(x.a[0]).nests.setdefault(x.a[1].imm, v.imm)
@@ -388,6 +391,10 @@ class Emitter(Ctors):
                 if kind == "sub" and v.a[0].w == 8 and cc not in SIGNED \
                         and all(x.op not in ("const",) for x in v.a):
                     self.later.append((v.a[0], v.a[1]))
+                    if self.opts.get("pointers") and cc in ("eq", "ne") and all(
+                            x.op in ("load", "arg", "phi", "callres") for x in v.a):
+                        for x in v.a:       # equal pointers are the less likely case, equal numbers aren't
+                            self.node(x).ptr = True
             elif v.op in ("ashr", "sdiv", "srem", "scvtf", "sext"):
                 if v.op != "sext" or v.imm == 8 * v.a[0].w:
                     self.node(v.a[0]).signed = True
@@ -1019,7 +1026,8 @@ class Emitter(Ctors):
             if s.up is None:
                 if not s.flags and not s.virt and not s.named and len(s.fields) == 1 and not s.sub and self.opts.get("slots", True):
                     n = next(iter(s.fields))[1]
-                    if any((off + room - n) // n * n != off for off, room in where.get(s, [])):
+                    k = max(n, 4)       # clang aligns a byte on the stack like a word, and a struct to 8
+                    if any((off + room - n) // k * k != off for off, room in where.get(s, [])):
                         continue        # a scalar would be further up in its slot
                 if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags and not s.big:
                     (off, size), t = next(iter(s.fields.items()))
@@ -1263,7 +1271,13 @@ class Emitter(Ctors):
             if not s.fields and not s.virt and not s.sub and not s.named or \
                     v.op == "local" and not s.scalar and not s.virt and not s.named:
                 s.extent = max(v.imm[1] if v.op == "local" else 0x18, s.extent or 0)
-            ty = self.sname(s)
+            if v.op == "local" and v.imm[0] % 8 == 4 and not (s.fields or s.virt or s.sub or s.named or s.extent % 4) \
+                    and self.opts.get("slots", True):
+                ty = "u32"          # clang aligns a struct on the stack to 8
+                if s.extent > 4:
+                    self.lengths[nm] = s.extent // 4
+            else:
+                ty = self.sname(s)
             self.objects[v.n] = nm
             self.types[nm] = ty
             if v.op == "local":
@@ -1344,8 +1358,9 @@ class Emitter(Ctors):
         if op == "add" and v.n not in self.geps and self.opts.get("strides", True) and (e := self.stride(v)) is not None:
             return e
         if gep or op == "add" and w == 8 and a[1].op != "const" and (
-                self.node(v).st is not None or self.node(v).ptr and (self.pointerish(a[0]) or self.pointerish(a[1])) or
-                self.pointerish(a[0]) and not self.pointerish(a[1]) and self.names.get(a[0].n, "   ")[2] != "u64") and self.opts.get("bytes", True):
+                self.node(v).st is not None or self.opts.get("sums", True) and (
+                    self.node(v).ptr and (self.pointerish(a[0]) or self.pointerish(a[1])) or
+                    self.pointerish(a[0]) and not self.pointerish(a[1]) and self.names.get(a[0].n, "   ")[2] != "u64")) and self.opts.get("bytes", True):
             x, y = a if self.pointerish(a[0]) or not self.pointerish(a[1]) else (a[1], a[0])
             if gep:                     # the array comes first
                 x, y = a if x is not a[0] or not self.pointerish(a[0]) else a[::-1]
@@ -1402,7 +1417,16 @@ class Emitter(Ctors):
             x = self.num(a[0], w, True if op == "ashr" else False if op == "lshr" else None)
             if w == 8 and x[2] in SIZE and SIZE[x[2]] < 8:
                 x = self.cast(x, "u64")
-            y = self.num(a[1], w)
+            k = a[1]
+            while k.op in ("zext", "trunc") and k.n not in self.names:
+                k = k.a[0]
+            if k.op == "neg" and k.n not in self.names:     # only the low bits count: what was 64 - n
+                y = self.num(k.a[0], k.w)
+                if k.w == 8 and SIZE[y[2]] < 8:     # libc++'s __clz(unsigned long) returns one
+                    y = self.cast(y, "u64")
+                y = f"{8 * w} - {p(y, 13)}", 12, "s32"
+            else:
+                y = self.num(a[1], w)
             t = x[2] if SIZE[x[2]] >= 4 else "s32"
             return f"{p(x, 11)} {'<<' if op == 'shl' else '>>'} {p(y, 12)}", 11, t
         if op in ("udiv", "sdiv", "urem", "srem"):
@@ -1429,7 +1453,7 @@ class Emitter(Ctors):
                 want = "bool"
             swap = self.opts.get("arms", True) and all(
                 x.op not in ("const", "fconst", "phi", "arg") and x.n not in self.names and x.blk is v.blk for x in a[1:]) and a[1].n > a[2].n
-            if a[0].op == "cond" and a[0].a[0].fp and a[0].imm[0] not in ("eq", "ne"):
+            if a[0].op == "cond" and a[0].a[0].fp:
                 swap = False            # `>` isn't the opposite of `<=` for a NaN: the code says which it was
             elif v.n in self.comm:
                 swap = not swap
@@ -1446,7 +1470,7 @@ class Emitter(Ctors):
             return f"{p(c, 3)} ? {p(x, 3)} : {p(y, 2)}", 2, t
         if op in ("local", "sret"):
             nm = self.object(v)
-            return f"&{nm}", 15, self.types[nm] + "*"
+            return (nm, 16, "u32*") if nm in self.lengths else (f"&{nm}", 15, self.types[nm] + "*")
         if op in ("got", "addr") and self.data(v.imm)[0] == "func":
             cal = self.env.callee(v.imm)
             if cal.cls or cal.kind or cal.decl is not None:
@@ -1888,6 +1912,9 @@ class Emitter(Ctors):
                     return f"static_cast<void*>({ex(b)[0]}) {CMP[cc]} {p(ex(q), pr + 1)}", pr, "bool"
         if cc in ("eq", "ne") or cc not in SIGNED:
             ex1, ey = ex(x), ex(y)
+            if self.opts.get("pointers") and cc in ("eq", "ne") and x.w == y.w == 8 and "const" not in (x.op, y.op) and \
+                    ex1[2].endswith("*") != ey[2].endswith("*"):
+                ex1, ey = (e if e[2].endswith("*") else self.cast(e, "void*") for e in (ex1, ey))
             if ex1[2].endswith("*") and ey[2].endswith("*"):
                 if x.op == "add" and x.a[1].op == "const" and x.n not in self.names and y.op != "add" and self.opts.get("voids", True):
                     # clang puts what isn't cast first
@@ -2109,6 +2136,10 @@ class Emitter(Ctors):
             if t.startswith("const ") and t.endswith("*") and t != "const char*":
                 e = self.cast(e, t[6:])
                 t = e[2]
+            if t in ("u8", "u16") and x.op == "and":
+                t = "u32"       # nothing masks what goes to a parameter as narrow
+            elif self.opts.get("words") and t in ("u8", "u16", "s8", "s16"):
+                t = t[0] + "32"
             types.append("const char*" if t == "const char*" else "void*" if t.endswith("*") else t)
             texts.append(e[0])
         return types, texts
@@ -2635,6 +2666,7 @@ class Emitter(Ctors):
         self.boolphi = set()
         self.callees, self.globals, self.arrays, self.virtuals = {}, {}, {}, {}
         self.counts, self.places, self.types = {}, {}, {}
+        self.lengths = {}           # the locals that are arrays of words: their lengths
         self.ret_override = {}
         self.objects = {}
         self.casok = {}
@@ -2823,7 +2855,7 @@ class Emitter(Ctors):
             lines = self.carried(lines)
         for nm, ty in self.types.items():
             if nm in self.objects.values() and ty not in SIZE and (ty in KNOWN or self.opts.get("scoped")):
-                lines = built_in_place(lines, nm, ty)
+                lines = built_in_place(lines, nm, ty) if self.opts.get("declare", True) else lines
         if sig.cls:
             head = f"{self.fret + ' ' if not sig.kind else ''}{sig.cls}::{sig.name}{sig.targs}({', '.join(ptexts)})" + (" const" if sig.const else "")
         else:
@@ -3067,29 +3099,35 @@ class Emitter(Ctors):
         return [i for i, r, t in self.parameters()
                 if t in ("u32", "s32", "u16", "u8") and (v := self.f.args.get(r)) is not None and v.moved == "x" and v.uses]
 
-    def byte_args(self):
-        """The parameters declared u32 of which the code masks bits that the use of them masks again
-        (`and w10, w20, #0x1f ; bfi w9, w10, #5, #5`): the source's is a u8. clang doesn't see through its zext."""
-        out = []
+    def bool_args(self):
+        """The parameters declared as numbers of which the code reads bit 0 alone."""
+        return [i for i, r, t in self.parameters()
+                if t in ("u64", "u32", "u8") and (v := self.f.args.get(r)) is not None and v.uses and self.bool_uses(v)]
+
+    def small_args(self):
+        """The parameters declared u32 that are u8 or u16: {index: type}. Every use reads the low
+        bits alone, and one masks them to the type's width or masks what's masked to the same bits
+        again after (`and w8, w1, #0x1f; bfi w9, w8, #15, #5`): clang folds the two for a word, and
+        doesn't see through the zero extension of a u8."""
+        out = {}
         for i, r, t in self.parameters():
             v = self.f.args.get(r)
             if t not in ("u32", "u64") or v is None or not v.uses:
                 continue
             if v.n in self.shape.bytes:
-                out.append(i)
+                out[i] = "u8"
                 continue
-            ands = [w for u in v.uses for w in (u.uses if u.op == "trunc" else [u])]
-            if ands and all(
-                    u.op == "and" and u.a[1].op == "const" and 1 < u.a[1].imm < 0x100 for u in ands) and any(
-                    w.op == "and" and w.a[0] is u and w.a[1].op == "const" and not u.a[1].imm & ~w.a[1].imm
-                    for u in ands for w in u.uses):
-                out.append(i)
+            uses = [w for u in v.uses for w in (u.uses if u.op == "trunc" and u.w == 4 else [u])]
+            if not all(u.op == "and" and u.a[1].op == "const" for u in uses):
+                continue
+            masks = [u.a[1].imm for u in uses]
+            size = next((k for k in (8, 16) if max(masks) < 1 << k), None)
+            if size and any(m == (1 << size) - 1 or u.uses and all(
+                    x.op == "and" and x.a[1].op == "const" and x.a[1].imm == m for x in u.uses) or size == 8 and m > 1 and any(
+                        x.op == "and" and x.a[0] is u and x.a[1].op == "const" and not m & ~x.a[1].imm for x in u.uses)
+                    for u, m in zip(uses, masks)):
+                out[i] = f"u{size}"
         return out
-
-    def bool_args(self):
-        """The parameters declared as numbers of which the code reads bit 0 alone."""
-        return [i for i, r, t in self.parameters()
-                if t in ("u64", "u32", "u8") and (v := self.f.args.get(r)) is not None and v.uses and self.bool_uses(v)]
 
     def several_type(self, imm, name):
         """The struct of `n` floats, doubles or vectors that a function returns in registers."""
@@ -3114,6 +3152,8 @@ class Emitter(Ctors):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
         if self.opts.get("rtype"):
             return self.opts["rtype"]
+        if self.shape.table_type and all(v.op == "const" for v in vals):
+            return self.shape.table_type
         if any(v.fp for v in vals):
             return FT[max(v.w for v in vals if v.fp)]
         nodes = [self.node(v) for v in vals if v.op != "const"]
@@ -3320,9 +3360,10 @@ class Emitter(Ctors):
                 f"{ind}    Unk_Iterator<{head[:-1]}> it = {{{init}}};", *inner, f"{ind}    return it;",
                 f"{ind}}}().item;", *lines[j + 1:]]
 
-    @staticmethod
-    def decl(ty, nm):
-        return f"{ty} {nm}" if not ty.startswith("char[") else f"char {nm}{ty[4:]}"
+    def decl(self, ty, nm):
+        if ty.startswith("char["):
+            return f"char {nm}{ty[4:]}"
+        return f"{ty} {nm}" + (f"[{self.lengths[nm]:#x}]" if nm in self.lengths else "")
 
     # ---- declarations
     def declarations(self):
@@ -3769,7 +3810,7 @@ class StructDecl:
         lines += ["    " + t for k in range(slots) if (t := self.slot(me, k))]
         lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")
                   and not ((v := re.search(r"\bvf(\d+)\(", m)) and int(v[1]) < slots and "static" not in m)]
-        if self.inline:
+        if self.inline and f"{me}()" not in self.methods:
             lines.append(f"    {me}() {{}}")
         elif self.bare and not self.copied and any(k.startswith(me + "(") for k in self.methods) and f"{me}()" not in self.methods:
             lines.append(f"    {me}() {{}}")
@@ -3890,7 +3931,7 @@ class StructDecl:
         if not self.family:
             lines.append(f"    ~{me}();" if self.dtor else "    void vf0();")
         lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")]
-        if self.inline:
+        if self.inline and f"{me}()" not in self.methods:
             lines.append(f"    {me}() {{}}")
         self.members(lines, pos, [x for x in offs if x >= pos], max(self.size, pos), True)
         lines.append("};")

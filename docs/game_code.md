@@ -3990,6 +3990,8 @@ and `search` counts the reasons.
 ```sh
 python tools/liftgen.py refine --out retypes.csv                 # after a lifter change: signatures from calls, and the names they need
 python tools/liftgen.py search --area game --max 4096 --out found.pickle   # every spelling of every U function
+python tools/liftgen.py search --min 4 --max 8 --out tiny.pickle  # forwarders and other functions of one or two instructions
+python tools/liftgen.py search --whole --min 4 --climb 60 --out whole.pickle   # classes whose thunks, D0s and getters are missing
 python tools/liftgen.py try 0x7100e6d280 --show --diff           # one function
 python tools/liftgen.py write found.pickle                       # src/unsorted/lifted + names in functions.csv
 python tools/check.py --update --record-data
@@ -4213,9 +4215,16 @@ Vectors, floats and unusual integer instructions (`vectors.py`, `hoist.py`, `int
   `u8 table[][4]`: of `table[i * 4]` clang makes one shift and a mask.
 - **`fcsel ..., lt` and `hi`** (less or unordered) come from a branch, `if (a >= b) x = y;`. A
   `a >= b ? y : x` keeps its `ge`.
+- **`neg x8, x8 ; lsl x8, x9, x8`** is a shift by `64 - n` (libc++'s `__next_hash_pow2`).
 - **`find()->x = v & 1`** computes the value before `find()`'s paths part, so a value from there
   that is used where the paths meet has a local (`{"ahead": False}` turns it off). A byte whose bit 0
   is taken by an `and` is no `bool`: clang knows that one to be 0 or 1.
+- **Bytes as parameters.** `and w8, w1, #0x1f ; bfi w9, w8, #15, #5` masks twice, which clang folds
+  for a `u32`: the parameter is a `u8` (a bit field's setter). `refine` finds these, and `and w8, w1, #0xff`.
+  What a *call* masks (`and w1, w0, #0xffff`) goes to a `u32`: clang masks nothing for a `u16`. A virtual
+  function's `u8` argument may be a `u32` parameter all the same (`{"words": True}`: `ldrb` comes earlier).
+- **Locals at `sp + 4`** (mod 8) aren't structs, which clang aligns to 8 on the stack: they're a
+  scalar, a byte too, or an array.
 - **SDK constants** such as `nn::util::detail::FloatPi` are read through the GOT;
   `include/nn/util.h` declares them.
 
@@ -4261,6 +4270,14 @@ What the original's instructions say of types and forms:
 - **Loops tested at their end** (`bottoms`, a variant). A `return` in the middle
   of a loop whose test is at the bottom comes from `do ... while` or `for`.
   As `for (;;)` with the test in the middle clang peels the first iteration.
+  A search (`for (p = b; p != e; ++p) if (f(*p)) return true; return false;`)
+  ends in a `return false` for each of its two tests; its step comes after the
+  body, since a named `p + 1` before the call would change the loop.
+- **A pointer and an offset.** `add x0, x0, x8` adds a number to a pointer, in
+  that order, for `reinterpret_cast<u8*>(p) + n`. As a sum of two `u64`s clang
+  may put the number first.
+- **Left over in x0.** A function whose `ret` finds its own `this` in x0 on one
+  path and on another a null member it would have called returns nothing.
 
 The seventh, on what the lifter refused because of the stack, addresses or
 control flow:
@@ -4299,19 +4316,74 @@ control flow:
   second one, compares and drops it.
 - **Zeros of 64 bits.** `mov x0, xzr` returns a `u64`; `mov w0, wzr` anything
   that is smaller.
-- **`this` of what was inlined.** `add x19, x0, #N` before a call, for a call
-  some blocks later, was a local (or the `this` of an inlined function).
+- **`this` of what was inlined.** `add x19, x0, #N` in a block before the ones
+  that use it was a local (or the `this` of an inlined function).
 - **Tests of one value.** Of two chained tests for equality clang makes a
   switch, whose case next in the code is tested last: the source had them the
   other way round.
 - **Switches with cases far apart** (`trees.py`). `x > 40` with tests for one
   constant and jump tables on both sides, all with one way out for the other
   values, is one `switch`.
+- **The order of cases** that pass an object by value is the order of those
+  objects in the frame, from the top down: clang may move the first case tested.
+- **Members of a copy.** `ldp x8, x9 ; stp x8, x9 ; and x8, x8, #0xffffffff` is
+  a struct copied to the stack and a `u32` read from the copy (`bulk.py`).
 - **The end that two paths share**, written once in each of them, declares its
   objects twice, under two names in two scopes.
+`liftgen.py refine` extends the inferred signatures of unnamed functions from
+what the lifter finds they read, in the file the next run loads. `--only`
+restricts it to a list.
+
+Constructors, small functions and what comes with a class (`ctors.py`,
+`classes.py`, `literals.py`, `lookups.py`):
+
+- **Whole classes.** A `sub x0, x0, #N ; b T` thunk, an inline type getter, the
+  D0 of an implicit destructor: clang writes none of them alone. They come with
+  a class that has all of the vtable group's bases, in the file that defines its
+  key function. `search --whole` takes one larger function of each such class
+  (its *anchor*: the destructor, or a virtual function of its own, already
+  matched or not), writes it in the class declared whole, and wants everything
+  that brings right. `write` takes such an anchor out of the generated file that
+  has it as a free function, with the functions that call it by that name, and
+  lists these in `build/cache/lift-again.txt` for the next search. A function
+  that only has a thunk of its own is a member of its class in every search.
+- **Constructors by class.** The vptr stores say which statements are whose
+  constructor: each base gets its own, inline, and the members' initial values
+  go to the class that declares them. A constructor that has no one class
+  (another object's vptr, a result) is written as a function that builds in place.
+- **Empty destructors that store their vptrs.** clang leaves the stores out when
+  the body is empty, unless a member is an anonymous union.
+- **Objects declared where they're built**: `Ref<T> l0(p);` in a scope that ends
+  at its destructor, not `new (&l0) Ref<T>(p)`.
+- **A slot used before the call that returns into it** holds two objects, or
+  one that the result is built in with `new (&l0)`. `search` tries both.
+- **Tail calls with a result in memory.** `b f` at the end of a function that
+  fills in `x8`: a call and `return result;`.
+- **Literals copied by the word** into a buffer whose rest is zero are
+  `memset(p, 0, n); memcpy(p, "text", k);`: LLVM takes the text's part out of
+  the `memset`. In the other order the stores are scheduled differently.
+- **Tables in a register.** `x > 5 ? false : 0x29 >> x & 1` is a `switch` whose
+  cases return constants. When the lowest value has the default's result, the
+  source has a case for it all the same, or the table would start later.
+- **Bit tests.** `1 << x & 0x28001`, after a test that `x` is at most 17, is
+  how clang compiles `switch (x) { case 0: case 15: case 17: ... }`. Written with
+  the shift, the blocks come out in another order.
+- **Pointers compared.** LLVM takes two pointers to be different more often than
+  equal, and has no such guess for integers, so the type decides which block
+  comes first and whether an early `return` is copied. `search` tries both.
+- **`std::min<u8>(10, x)`**: `csel w1, w1, w8, lo` of the byte as it came, next
+  to `and w8, w1, #0xff` for the comparison. A `?:` picks the masked value.
+- **Tables of functions.** A call through one passes what most of its functions
+  read (`Env.table`); the registers left over from other calls aren't arguments.
+- **Signatures from zeros.** `mov w1, wzr` is a 32-bit 0 and `mov x1, xzr` a
+  64-bit one, so a call tells how wide the parameter is. `refine` uses that, and
+  now writes the file that `Env` reads: run it after a lifter change.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
-the lifter knows a better way to write them.
+the lifter knows a better way to write them. Undecompiled functions whose
+placeholder name has fewer parameters than their code reads (`argument x1 not in
+the name`) lose the name, with the lifted functions that call them. Names that a hand-written
+source uses are only listed.
 
 The files are placeholders all through: when a class becomes known, move its
 functions out by hand and `claims.py` drops the generated copies.

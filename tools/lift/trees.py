@@ -89,6 +89,11 @@ class Trees:
             t = self.compared_to(h) if h in self.f.blocks else None
             if t is not None and t[1] not in ("eq", "ne"):
                 self.tree_of(h, t[0])
+        for b in self.f.blocks:         # `switch (x & 0xffffffff)`: clang tests 32 bits, but the `and` stays
+            x = self.resolve(b.term[1]) if b.term[0] == "switch" else None
+            y = self.resolve(x.a[0]) if x is not None and x.op == "trunc" and x.w == 4 else None
+            if y is not None and y.op == "and" and y.w == 8 and self.resolve(y.a[1]).op == "const" and self.resolve(y.a[1]).imm == 0xFFFFFFFF:
+                b.term = ("switch", y)
 
     def tree_of(self, h, x):
         size = 1 << 8 * x.w

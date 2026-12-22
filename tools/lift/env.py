@@ -676,12 +676,12 @@ class Env:
         """address (relative) -> parameter types, for every unnamed function: what its
         code reads and its callers write (tools/nx/argregs.py), then the
         floating-point registers it reads."""
-        p = self.SIGNATURES
         unnamed = {f.sword for f in self.rows if f.sword is not None and not f.name}
         have = {}
-        if p.exists():
-            have = pickle.loads(p.read_bytes())
-        if unnamed <= have.keys():
+        if self.SIGNATURES.exists():
+            have = pickle.loads(self.SIGNATURES.read_bytes())       # what refine added to it stays
+        missing = unnamed - have.keys()
+        if not missing:
             return self.vector_params(have, unnamed)
         L.IMPORTS.update({pc + BASE: name for pc, name in self.dyn.plt.items()})
         known = L._import_params()
@@ -694,7 +694,7 @@ class Env:
                 known[f.sword + BASE] = A.Params.from_types(
                     ([] if not s.cls else ["void*"]) + ["void*" if x[-1] in "*&" else x for x in s.flat()])
         res = A.Resolver(self.img, self.functions, BASE, known=known)
-        targets = {a + BASE for a in unnamed}
+        targets = {a + BASE for a in missing}
         callers_of = {}
         for t, cs in A.callers(self.img, self.functions, targets, self.text_end, BASE).items():
             for c in cs:
@@ -706,12 +706,12 @@ class Env:
                 continue
             for t, lst in A.call_sites(A.decode(self.img, c - BASE, size, BASE), c, c + size, ts).items():
                 sites.setdefault(t, []).extend(lst)
-        for a in unnamed:
+        for a in missing:
             own = res.params(a + BASE)
             here = sites.get(a + BASE, [])
             have[a] = L.inferred_types([], own, here, False) + self.fp_params(a)
         CACHE.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(pickle.dumps(have))
+        self.SIGNATURES.write_bytes(pickle.dumps(have))
         return self.vector_params(have, unnamed)
 
     def vector_params(self, have, unnamed):

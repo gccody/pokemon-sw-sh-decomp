@@ -401,6 +401,8 @@ class Temporaries:
             else:
                 x = Val("temp", [x], 8, (t, "copy"), blk=m.blk)
         x.n, x.pc = m.n, m.pc
+        if (at := self.frame(m.sret if m.sret is not None else m.a[0])) is not None:
+            self.laid[x.n] = at
         return x
 
     def users(self):
