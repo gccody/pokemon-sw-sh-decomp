@@ -4784,6 +4784,20 @@ References and what's made to be held by one:
   `attempt` tries the best spelling with each one as a bool, u8, u16, u32 and u64
   (`widths`). A function that has a placeholder name gets another one then: `write` lists
   it in `build/cache/lift-retypes.csv`, for `retype.py --from-file`.
+  `mov w0, w0` after a call is a callee's `u32` returned as a `u64`. A function that
+  reads one byte of a register that all its callers pass whole takes a `u64` there:
+  a small struct by value, of which it reads the first member. A `u64` that callers only
+  ever pass with a `mov w1, w21` is a `u32` (`refine` lists the named ones for retype.py).
+- **Type getters three levels deep** are inlined whole only with the `inline` keyword
+  (clang's threshold is 325 then, 250 without). `attempt` tries that (`hinted`) where
+  a getter is left as a call.
+- **Structs of more than 16 bytes by value** go through a pointer to a copy. An indirect
+  call makes the copy after it has loaded the function's address, so an object whose
+  fields are set after that load is passed by value (`whole_args`), not by its address.
+  Clang puts such a copy below the function's own locals. One that is above them was
+  made in an inline function: `Unk_<addr>_Make` fills it in and makes the call.
+- **Bit 7 of a byte** that is tested with `ldrb; tbz #7` belongs to a larger number, of
+  which clang loads only the byte: a `u8`'s own bit 7 is tested as a sign (`ldrsb`).
 - **Small functions climb systematically.** One instruction more changes most of a
   short function's score, so up to 32 instructions no score is too low to try the
   other variants and to climb, and up to 96 the climb starts with every single

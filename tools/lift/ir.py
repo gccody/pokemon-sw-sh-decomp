@@ -1788,6 +1788,7 @@ class Builder:
             b.term = ("ret", None)
             b.ret_x0 = self.read(b, "x0")
             self.f.ret_moved = getattr(self.f, "ret_moved", ()) + (self.kept_width(b),)
+            self.f.widened = {self.addr + 4 * i for i, (w,) in enumerate(struct.iter_unpack("<I", self.code)) if w == 0x2A0003E0}   # mov w0, w0
             b.ret_x1 = self.read(b, "x1")
             for i in range(4):
                 setattr(b, f"ret_d{i}", self.read(b, f"d{i}"))

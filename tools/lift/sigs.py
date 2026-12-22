@@ -156,10 +156,12 @@ def widths(types: list[str], first: int, calls) -> list[str]:
             continue
         seen = Counter(c[1].get(r) for c in calls)
         w, x = seen[ZERO_W], seen[ZERO_X] + seen[WIDE]
-        if t in ("u64", "s64") and w and not x:
+        if t in ("u64", "s64") and not x and (w or seen[MOVE_W] and not seen[MOVE_X]):
             out[i] = {"u64": "u32", "s64": "s32"}[t]
         elif t in ("u32", "s32") and x + seen[MOVE_X] and not w and not seen[MOVE_W]:
             out[i] = {"u32": "u64", "s32": "s64"}[t]
+        elif t in ("bool", "u8", "u16") and x + seen[MOVE_X] and not any(seen[k] for k in (ZERO_W, WORD, MOVE_W, CONST)):
+            out[i] = "u64"      # a struct in a register, of which the function reads the first member
         r += 1
     return out
 

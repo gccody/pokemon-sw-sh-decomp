@@ -2190,6 +2190,20 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             out = max(out, min(n, 4))
         return out
 
+    def wider(self, v):
+        """(text, what bit 7 of the byte v is there) of the larger number that v was loaded from for one test.
+        Clang tests bit 7 of a u8 as the sign of an s8 (`ldrsb`): `ldrb; tbz #7` is a load made narrow."""
+        if v.op != "load" or v.imm[1:] != (1, False) or len(v.a) != 1 or len(v.uses) != 1 or v.n in self.names \
+                or v.imm[0] < 0 or not self.opts.get("wider", True) or not self.node(v.a[0]).ptr:
+            return None
+        off, k = v.imm[0], 4 if v.imm[0] % 4 != 3 else 8
+        if off % k == k - 1:
+            return None
+        e = self.ex(v.a[0])
+        e = self.cast(e, "u8*") if e[2] != "u8*" else e
+        at = f"{self.p(e, 12)} + {off - off % k:#x}" if off >= k else e[0]
+        return f"*reinterpret_cast<u{8 * k}*>({at})", 0x80 << 8 * (off % k)
+
     def cond(self, c):
         """A condition as a bool expression."""
         op, a = c.op, c.a
@@ -2215,6 +2229,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if n == 0 and self.is_bool(a[0]):
                 e = ex(a[0], "bool")
                 return e if on else (f"!{p(e, 15)}", 15, "bool")
+            if n == 7 and (e := self.wider(a[0])) is not None:
+                return (f"{e[0]} & {e[1]:#x}", 7, "u32") if on else (f"!({e[0]} & {e[1]:#x})", 15, "bool")
             x = self.num(a[0], a[0].w)
             if n == 8 * a[0].w - 1:
                 x = self.num(a[0], a[0].w, True)
@@ -2384,11 +2400,16 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if o[2] != want:
                     o = self.cast(o, want)
                 ats, texts = self.args(args)
+                self.whole_args(c, args, ats, texts)
                 self.same_arity(s, slot, c, ats)
                 call = self.agreed(s, slot, rt, ats, texts)
+                whole = [t for t, ty in zip(texts, ats) if t in self.offsets and ty == self.types.get(t)]
                 self.virtuals.setdefault(s, {}).setdefault(slot, []).append((
                     self.agreements[s, slot][0] if rt != "void" else rt, ats))
                 obj = "" if o[0] == "this" else self.p(o, 16) + "->"
+                for nm in whole:
+                    self.copied_args[nm] = f"{obj or 'this->'}vf{slot}({', '.join(texts)})", self.agreements[s, slot][0]
+                    obj = obj or "this->"
                 return call(f"{obj}vf{slot}({', '.join(texts)})")
             if ptr.op == "memfn":
                 self.helpers.add("Unk_Member")
@@ -2399,12 +2420,15 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if c.n in self.shape.invoked:
                 return self.invoke(c, rt)
             ats, texts = self.args(c.a[1:])
+            self.whole_args(c, c.a[1:], ats, texts)
             fn = self.ex(ptr)
             if not fn[2].endswith("*"):
                 pass
             sig = f"{rt} (*)({', '.join(ats)})"
             if fn[2].startswith("const ") and fn[2].endswith("*"):      # a slot of texts and of functions
                 fn = self.cast(fn, fn[2][6:])
+            for nm in (t for t, ty in zip(texts, ats) if t in self.offsets and ty == self.types.get(t)):
+                self.copied_args[nm] = f"reinterpret_cast<{sig}>({fn[0]})({', '.join(texts)})", rt
             return f"reinterpret_cast<{sig}>({fn[0]})({', '.join(texts)})", 16, rt
         if cal.ret and c.sret is None and c.n not in self.shape.taken and cal.ret not in SIZE and cal.ret[-1] not in "*&" and cal.ret != "void" \
                 and cal.ret not in self.words:
@@ -2642,6 +2666,18 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
     def copies_name(self, v) -> bool:
         """Whether a name made of v is a copy of the one there, not of a literal."""
         return v.op != "addr" or not self.env.is_rodata(v.imm)
+
+    def whole_args(self, c, args, ats, texts):
+        """An object of more than 16 bytes goes by value through a pointer to a copy, which an indirect call makes after
+        it has loaded the function's address: the local that c alone gets is passed by value then."""
+        want = self.opts.get("whole_args")
+        for i, x in enumerate(args):
+            if want is False or x.op != "local" or x.imm[1] <= 16 or texts[i] != f"&{self.object(x)}":
+                continue
+            made = [u for u in x.uses if u.op == "store" and u.a[0] is x and u.a[1] is not x]
+            if not made or len(made) + 1 != len(x.uses) or c.a[0].pc > (max if want else min)(u.pc for u in made):
+                continue
+            ats[i], texts[i] = self.types[self.object(x)], self.object(x)
 
     def name_text(self, v) -> str:
         """The text at the address v, whatever else its bytes could be."""
@@ -3557,7 +3593,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         for c in self.vals:
             if c.op == "call" and c.imm == self.f.addr and c.sret is None and not c.snap:
                 self.ret_override[c.n] = self.fret
-        self.bodies, self.outlines = {}, {}
+        self.bodies, self.outlines, self.copied_args = {}, {}, {}
         for g, stmts in (self.layers or ((), ()))[0][:0:-1]:
             # a base's destructor that was inlined
             x0 = self.f.args["x0"].n
@@ -3587,6 +3623,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         for nm, ty in self.types.items():
             if self.offsets.get(nm) in self.shape.shared:
                 lines = scoped(lines, nm, ty)
+        for nm in sorted(self.copied_args, key=lambda x: self.offsets[x]):
+            lines = self.made_inline(lines, nm)
         if sig.cls:
             head = f"{self.fret + ' ' if not sig.kind else ''}{sig.cls}::{sig.name}{sig.targs}({', '.join(ptexts)})" + (" const" if sig.const else "")
         else:
@@ -3942,6 +3980,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return self.shape.table_type
         if any(v.fp for v in vals):
             return FT[max(v.w for v in vals if v.fp)]
+        if any(v.op == "trunc" and v.w == 4 and v.a[0].op == "callres" and v.pc in self.f.widened for v in vals):
+            return "u64"        # `mov w0, w0`: a callee's u32, widened
         nodes = [self.node(v) for v in vals if v.op != "const"]
         if any(t.ptr for t in nodes):
             t = next(t for t in nodes if t.ptr)
@@ -4129,6 +4169,30 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             lines = [x for k, x in enumerate(lines) if k not in gone]
             i -= len(gone) - 1
         return lines
+
+    def made_inline(self, lines, nm):
+        """The object nm, which is passed by value, made in an inline function that passes it, when its copy isn't the
+        lowest object in the frame: clang puts what a call copies below the function's own locals, and an inlined
+        function's objects above them."""
+        call, rt = self.copied_args[nm]
+        want = self.opts.get("whole_args")
+        if want != "made" and self.offsets[nm] == min(self.offsets.values()):
+            return lines
+        at = [i for i, x in enumerate(lines) if re.search(rf"\b{nm}\b", x)]
+        k, ind = at[-1], re.match(" *", lines[at[-1]])[0]
+        own = f"{self.types[nm]} {nm};"
+        if lines[k].count(call) != 1 or not any(lines[i].strip() == own for i in at) or any(
+                lines[i].strip() != own and not lines[i].startswith(f"{ind}{nm}.") for i in at[:-1]):
+            return lines
+        sets = [i for i in at[:-1] if lines[i].strip() != own]
+        if not sets or any(re.match(" *", x)[0] < ind or x.endswith("{") for x in lines[sets[0]:k]):
+            return lines
+        body = [f"    {own}", *("    " + lines[i].strip() for i in sets), f"    {'return ' if rt != 'void' else ''}{call};"]
+        try:
+            made = self.outlined(body, None if rt == "void" else rt).rstrip(";")
+        except LiftError:
+            return lines
+        return [x.replace(call, made) if i == k else x for i, x in enumerate(lines) if i not in at[:-1]]
 
     def outlined(self, lines, ret=None):
         """A call of an inline function with these lines, what a constructor does, or that returns a `ret`. Its parameters are
@@ -4539,7 +4603,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 y = d.structs.setdefault(scope, StructDecl())
                 if key == f"{self.sig.cls}::{self.sig.name}":
                     raise LiftError("a type getter itself")     # inline: it comes with a function that calls it
-                y.methods["Unk_GetType()"] = "static " + text
+                y.methods["Unk_GetType()"] = ("static inline " if self.opts.get("hinted") else "static ") + text
                 if key == f"{self.sig.cls}::{self.sig.name}":
                     y.methods["Unk_GetType()"] = f"static Unk_239a418_Type* {name}();"
                     self.own_getter = "\n".join(text.split("\n")[1:-1])
