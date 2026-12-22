@@ -114,7 +114,7 @@ class Target:
 
 
 INCLUDE = re.compile(r'^#include .*\n', re.M)
-NN = "namespace nn { using namespace ::nn; namespace pia { using namespace ::nn::pia; } }\n"
+NN = "namespace nn { using namespace ::nn; }\n"
 
 
 def batch(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes | None]:
@@ -132,11 +132,12 @@ def batch(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes 
         news = [m.group(0) for i in todo for m in re.finditer(r"^inline void\* operator new.*\n", texts[i], re.M)]
         head = "".join(incs) + (news[0] if news else "")
         line = head.count("\n") + 1
+        nn = NN if '"' in head else ""      # a header of src/, which has nn::os
         for i in todo:
             body = INCLUDE.sub("", texts[i])
             if news:
                 body = body.replace(news[0], "")
-            body = f"namespace q{i:02d} {{\n{NN if chr(34) in head else ''}{body}\n}}\n"
+            body = f"namespace q{i:02d} {{\n{nn}{body}\n}}\n"
             where.append((line, i))
             line += body.count("\n")
             parts.append(body)

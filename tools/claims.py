@@ -166,7 +166,8 @@ class Block:
     """A top-level construct of a generated file: lines [start, end)."""
     start: int
     end: int
-    kind: str           # "class" (with its asserts), "def" (an out-of-line definition), "decl" (one line), "other"
+    kind: str           # "class" (with its asserts), "def" (an out-of-line definition), "free" (a
+                        # function's), "decl" (one line), "other"
     name: str = ""      # the class, the defined function's qualified name, or the declared name (a class's
                         # and a definition's qualified by the namespaces the file has them in: `nn::nex::Foo`)
     lead: int = 0       # where its comment lines start (<= start)
@@ -195,6 +196,7 @@ CLASS_HEAD = re.compile(r"^(?:class|struct) " + CLASS_ATTRS + r"(\w+)\b")
 DEF_HEAD = re.compile(r"^(?=[^\s/#]).*?\b((?:\w+::)*\w+)::(~?\w+)\s*\(")
 NAMESPACE_OPEN = re.compile(r"^namespace (\w+(?:::\w+)*) \{\s*(?://.*)?$")
 NAMESPACE_CLOSE = re.compile(r"^\}\s*(?://.*)?$")
+FREE_HEAD = re.compile(r"^(?!namespace|template|struct |class |enum |union |typedef |using )[\w:<>*& ,]+?[ *&](\w+)\(.*\{$")
 DECL_LINE = re.compile(r"^(?:extern )?[\w:<>*& ]+?[ *&](\w+)\s*(?:\(.*\))?;$")
 
 
@@ -241,7 +243,9 @@ def blocks(text: str) -> list[Block]:
             i += 1
             continue
         end = _brace_end(lines, i)
-        out.append(Block(i, max(end, i + 1), "other", "", lead))
+        head = " ".join(lines[i:next((j for j in range(i, end) if lines[j].endswith("{")), i) + 1])
+        f = FREE_HEAD.match(head)
+        out.append(Block(i, max(end, i + 1), "free" if f else "other", f[1] if f else "", lead))
         i = max(end, i + 1)
     return out
 
@@ -286,7 +290,13 @@ def strip(text: str, classes: set[str], header: bool = False, addresses: set[int
         return "\n".join(lines[b.lead:b.end])
 
     emptied: set[str] = set()  # classes some of whose definitions went by address
+    free = False
     for k, b in enumerate(bs):
+        if b.kind == "free" and addresses and (own := def_addresses(lines, b)) and own <= addresses:
+            drop.add(k)
+            free = True
+            res.removed.append(body(b))
+            res.addresses += [f"{a:x}" for a in sorted(own)]
         if b.kind != "def":
             continue
         own = def_addresses(lines, b) if addresses else set()
@@ -318,7 +328,7 @@ def strip(text: str, classes: set[str], header: bool = False, addresses: set[int
     while True:
         gone = "\n".join(body(bs[k]) for k in drop)
         more = {k for k, b in enumerate(bs) if k not in drop and (
-            (b.kind == "class" and any(last(b.name).startswith(last(c) + "_") for c in classes) and not header)
+            (b.kind == "class" and (free or any(last(b.name).startswith(last(c) + "_") for c in classes)) and not header)
             or b.kind == "decl") and _named(gone, last(b.name)) and not _named(rest(drop | {k}), last(b.name))}
         if not more:
             break

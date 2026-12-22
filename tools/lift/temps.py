@@ -32,7 +32,9 @@ class Known:
 
 
 PIA_RESULT = "nn::pia::Unk_165e060"
-KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"})}
+REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it out of a table (shape.py, registered)
+KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
+         REGISTERED: Known("unsorted/registry/Unk_236d228.h", 8, {})}
 VARIANT = "_ZN2nn3err18ErrorResultVariantC1Ev"
 ASSIGN = "_ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE"
 
@@ -40,7 +42,7 @@ ASSIGN = "_ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE"
 def provided(header: str, seen=None) -> tuple[set, str]:
     """The classes a header (and the nn/ ones it includes) defines, and its text."""
     seen = set() if seen is None else seen
-    p = next((q for d in ("include", "lib") if (q := ROOT / d / header).exists()), None)
+    p = next((q for d in ("include", "lib", "src") if (q := ROOT / d / header).exists()), None)
     if p is None or header in seen:
         return set(), ""
     seen.add(header)
@@ -53,7 +55,7 @@ def provided(header: str, seen=None) -> tuple[set, str]:
             ns.pop()
         elif m := re.match(r"(?:class|struct|enum(?: class)?) (\w+)", line):
             names.add("::".join([*ns, m.group(1)]))
-    for h in re.findall(r"#include <(nn/\w+\.h)>", text):
+    for h in re.findall(r"#include (?:<(?=nn/)|\")([\w/]+\.h)[>\"]", text):
         n, t = provided(h, seen)
         names |= n
         text += t
