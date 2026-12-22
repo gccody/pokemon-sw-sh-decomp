@@ -190,9 +190,10 @@ class Builder:
     registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
     call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
 
-    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18, vecs=True, calls=False):
+    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18, vecs=True, calls=False, casts=False):
         from . import vectors
         self.vectors, self.vecs, self.calls = vectors, vecs, calls
+        self.casts = casts      # casts down from every member a load stepped to (`back`)
         self.code, self.addr, self.env, self.undup, self.tails, self.least = code, addr, env, undup, tails, least
         self.f = Func(addr, len(code))
         self.const_memo = {}
@@ -221,6 +222,8 @@ class Builder:
                 insns += got
                 pc += 4
         insns = self.atomics(insns)
+        self.backs = {_imm(o[2]) for _, m, o in insns if m == "sub" and len(o) == 3 and o[2][0] == "#" and "sp" not in o}
+        self.negative = any(m == "ldr" and re.fullmatch(r"\[x(19|2\d), #-0x\w+\]!|\[x(19|2\d), #-\d\]!", o[1]) for _, m, o in insns)
         tables = self.jump_tables(insns, end)
         leaders = {self.addr, *(t for ts in tables.values() for t in ts)}
         for pc, mn, ops in insns:
@@ -933,10 +936,23 @@ class Builder:
         if op == "add" and a.op == "const" and a.imm == 0:
             return b
         if op == "add" and b.op == "const" and a.op == "add" and a.a[1].op == "const":
+            o = self.back(a) if w == 8 else None
+            if o is not None:
+                k = a.a[1].imm + b.imm & (1 << 64) - 1
+                return self.new("add", [o, self.const(k, 8)], 8) if k else o
             return self.binop("add", a.a[0], self.const(a.a[1].imm + b.imm, w))
         if op in ("add", "or", "xor", "shl", "lshr", "ashr") and b.op == "const" and b.imm == 0:
             return a
         return self.new(op, [a, b], w)
+
+    def back(self, v):
+        """The object of the member that a load in another block stepped v to (`ldr x8, [x20, #0x50]!`),
+        where the function gets back from there (`sub x0, x20, #0x50`, `ldr x8, [x20, #-8]!`): clang would
+        have kept the object otherwise, so the source has a pointer to the member and casts it down."""
+        if v.op != "add" or v.imm != "step" or v.blk is self.cur or not (
+                self.negative or v.a[1].imm in self.backs or self.casts and not v.a[1].imm >> 63):
+            return None
+        return self.new("add", [v, self.const(-v.a[1].imm, 8)], 8)
 
     @staticmethod
     def signed(v, w):
@@ -985,12 +1001,16 @@ class Builder:
         if wb or post is not None:
             d = off if wb else _imm(post)
             nv = self.binop("add", base, self.const(d, 8))
+            if nv.op == "add" and nv.a[0] is base and wb:
+                nv.imm = "step"
             if breg == "sp":
                 self.sp += d
             else:
                 self.put(breg, nv)
         if base.op == "add" and base.a[1].op == "const" and idx is None:
             k = self.signed(base.a[1].imm, 8)
+            if off and (o := self.back(base)) is not None:
+                return o, off + k, idx
             if not wb and post is None:
                 self.f.inside.append((base.a[0], k, off))
             off += k

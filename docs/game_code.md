@@ -4232,6 +4232,15 @@ What the original's instructions say of types and forms:
   byte of a 4-byte struct in an array. As `bytes[i << 2]` clang merges the shifts.
 - **A loop's variables.** clang puts each phi in front of the one before it, so
   the variable whose start is copied last is declared first.
+- **Zeros.** `mov w0, wzr` is a 32-bit zero and `mov x0, xzr` a 64-bit one,
+  in a `return` and in a variable as in an argument.
+- **Parameters.** `mov x19, x1` keeps 64 bits, so the parameter has them;
+  `mov w19, w1` a `u32`'s. `and w8, w1, #0x1f ; bfi w9, w8, #5, #5` masks twice:
+  the parameter is a `u8`, whose zero extension clang doesn't see through.
+- **A struct's byte.** `tst w0, #0xff` after a call reads the returned struct
+  back from its stack slot; the same test of a `u64` result is `tst x0, #0xff`.
+- **Computed early.** A value computed blocks before its only use, and not
+  hoisted out of a loop, is a local of the source (`far`).
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.

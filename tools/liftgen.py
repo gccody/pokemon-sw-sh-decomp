@@ -58,8 +58,8 @@ VARIANTS = [
     {},
     {"neat": False},
     {"holes": True},
-    {"holes": "all"},
     {"inline_loads": False},
+    {"holes": "all"},
     {"inline_loads": False, "inline_calls": False},
     {"whiles": False},
     {"returns": False},
@@ -130,6 +130,10 @@ VARIANTS = [
     {"split": "all"},
     {"phis": True},
     {"phis": "ahead"},
+    {"far": False},
+    {"members": True},
+    {"casts": True},
+    {"bottoms": True},
 ]
 
 
@@ -208,7 +212,7 @@ def lift(addr: int, opts=None):
         else:
             GRAPHS[0] = None
             f, shape = graph(addr, code, opts.get("undup", True), opts.get("tails", True), opts.get("copy", 0x18),
-                             opts.get("vecs", True), opts.get("split", False)), None
+                             opts.get("vecs", True), opts.get("split", False), opts.get("casts", False)), None
         LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
         if opts.get("mut") and e.shape.ready is None:
             GRAPHS[:] = key, f, e.shape

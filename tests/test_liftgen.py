@@ -28,6 +28,7 @@ class Env:
     """The parts of tools/lift/env.py's Env the lifter asks."""
     base = BASE
     dyn = Dyn()
+    HELPERS = 1 << 60
 
     def __init__(self, own, callees=None, got=None):
         self.sig, self.callees, self.slots = own, callees or {}, got or {}
@@ -1012,3 +1013,81 @@ def test_loop_variables_in_clang_s_order():
         _, func = lift(words + step, ["void*", "void*", "void*"], {"ivs": False})
         first.append([x.split("=")[1].strip() for x in func.splitlines() if re.match(r"    \w+\*+ p\d = \w+;", x)])
     assert first[0] == first[1][::-1] and len(first[0]) == 2
+
+
+def test_value_computed_far_from_its_use():
+    # w8 = w1 & 0x30, before the branch around the call; f->field_10 = w8 after it
+    words = [0xD10083FF, 0xA9014FF4, 0xAA0003F3, 0x121C0434, cbz_x(0, 2), 0x94000000 | (CALLEE - ADDR - 20) // 4,
+             str_w(20, 19, 0x10), 0xA9414FF4, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", [], ret="void")}}
+    _, func = lift(words, ["void*", "u32"], {"ret": "void"}, **env)
+    assert re.search(r"u32 (v\d) = a1 & 0x30;\n.*field_10 = \1;", func, re.S)
+    _, func = lift(words, ["void*", "u32"], {"ret": "void", "far": False}, **env)
+    assert "field_10 = a1 & 0x30;" in func
+
+
+def emitter(words, params):
+    env = Env(Sig("Unk_1000", params))
+    e = Emitter(Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run(), env, None)
+    e.run()
+    return e
+
+
+def test_what_a_body_shows_of_its_parameters():
+    # mov x8, x1 ; str x8, [x0]: 64 bits of a1
+    assert emitter([mov_x(8, 1), str_x(8, 0, 0), RET], ["void*", "u32"]).wide_args() == [1]
+    assert emitter([mov_x(8, 1), str_x(8, 0, 0), RET], ["void*", "u64"]).wide_args() == []
+    # w9 = self->field_0 ; w8 = w1 & 0x1f ; bfi w9, w8, #5, #5 ; self->field_0 = w9: a mask no u32 needs
+    words = [ldr_w(9, 0, 0), 0x12001028, 0x331B1109, str_w(9, 0, 0), RET]
+    assert emitter(words, ["void*", "u32"]).byte_args() == [1]
+    assert emitter([ldr_w(9, 0, 0), 0x331B1029, str_w(9, 0, 0), RET], ["void*", "u32"]).byte_args() == []
+
+
+def test_call_does_not_pass_a_named_load():
+    # r = f(); old = self->field_8; self->field_8 = r; return old: f() can't be written in the store
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, mov_x(19, 0), 0x94000000 | (CALLEE - ADDR - 16) // 4, ldr_x(8, 19, 8),
+             str_x(0, 19, 8), mov_x(0, 8), 0xA9417BFD, 0xA8C24FF4, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", [], ret="void*")}}
+    _, func = lift(words, ["void*"], **env)
+    assert func.index("= Unk_2000();") < func.index("= self->field_8;") < func.index("self->field_8 = ")
+
+
+def test_members_kept_over_a_virtual_call():
+    # x19..x21 = a0->field_8, field_18, field_10; a0->vf0(); f(x19, x20, x21)
+    words = [0xA9BD7BFD, 0xF9000BF5, 0xA9024FF4, 0x910003FD, ldr_x(19, 0, 8), ldr_x(20, 0, 0x18), ldr_x(21, 0, 0x10),
+             ldr_x(8, 0, 0), ldr_x(8, 8, 0), 0xD63F0100, mov_x(0, 19), mov_x(1, 21), mov_x(2, 20), 0xA9424FF4, 0xF9400BF5,
+             0xA8C37BFD, 0x14000000 | (CALLEE - ADDR - 64) // 4 & 0x3FFFFFF]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u64", "u64", "u64"], ret="void")}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert func.index("field_8;") < func.index("field_10;") < func.index("field_18;") < func.index("vf0()")
+    _, func = lift(words, ["void*"], {"ret": "void", "members": False}, **env)
+    assert func.index("field_18;") < func.index("field_10;")
+
+
+KIND_WALK = [ldr_x(8, 0, 0), ldr_x(8, 8, 0), 0xD63F0100]     # x0 = self->vf0()
+
+
+def test_walk_up_a_type_s_parents():
+    # t = self->vf0(); if (!t) return 2; do { if (t == a1) return 1; t = *t; } while (t); return 0;
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, mov_x(19, 1), *KIND_WALK, cbz_x(0, 11), 0xEB13001F, 0x540000E0, ldr_x(0, 0, 0),
+             cbnz_w(0, -3) | 1 << 31, 0x52800000, 0xA9417BFD, 0xA8C24FF4, RET, 0x52800020, b(-4), 0x52800040, b(-6)]
+    _, func = lift(words, ["void*", "void*"])
+    assert "Unk_IsKind(" in func and "for (;;)" not in func
+    _, func = lift(words, ["void*", "void*"], {"turned": False})
+    assert "Unk_IsKind(" not in func
+
+
+def test_back_from_a_member_to_its_object():
+    # x19 = self->field_8 + 0x50; if (x19->vf0()) f(x19 - 0x50);
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, ldr_x(19, 0, 8), 0xF8450E68, ldr_x(8, 8, 0), mov_x(0, 19), 0xD63F0100, cbz_x(0, 3),
+             0xD1014260, 0x94000000 | (CALLEE - ADDR - 40) // 4, 0xA9417BFD, 0xA8C24FF4, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="void")}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert re.search(r"(p\d) = [^\n]*field_50\);\n.*\1->vf0\(\).*Unk_2000\([^\n]*\1\) - 0x50\)", func, re.S)
+
+
+def test_width_of_a_result_that_may_be_a_narrow_parameter():
+    # return a0 == 0x41 ? *(u16*)a1 : a0, with a0 a u16
+    words = [0x12003C08, 0x7101051F, 0x54000041, 0x79400020, RET]
+    _, func = lift(words, ["u16", "void*"])
+    assert func.startswith("u16 ")

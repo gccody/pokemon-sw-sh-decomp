@@ -57,7 +57,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True,
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
-                  "carried": True, "phis": False, "reread": True, "mut": (), **(opts or {})}
+                  "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
+                  "cases": True, "turned": True, "bottoms": False, "mut": (), **(opts or {})}
         self.flips = 0
         self.carried = {}
         self.ready = None           # the state before decide(), for the next `mut`
@@ -548,6 +549,81 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                 x.a = [Val("const", (), 8, 0) if q is h and self.resolve(y) is t else y for y, q in zip(x.a, no.pred)]
             yes.pred = [h if x is b else x for x in yes.pred]
             self.f.blocks = [x for x in self.f.blocks if x is not b and x is not n]
+
+    def turned_kinds(self):
+        """The same walk after clang turned the loop: `if (t) do { if (t == kind) ... t = t->parent; } while (t);`."""
+        for h in list(self.f.blocks):
+            if h not in self.f.blocks or h.ops or h.term[0] != "cond" or len(h.pred) < 2:
+                continue
+            c = self.resolve(h.term[1])
+            if c.op != "cond" or c.imm[0] not in ("eq", "ne") or c.imm[1] != "sub":
+                continue
+            p = next((x for x in map(self.resolve, c.a) if x.op == "phi" and x.blk is h), None)
+            kind = next((x for x in map(self.resolve, c.a) if x is not p), None)
+            yes, n = h.succ if c.imm[0] == "eq" else h.succ[::-1]
+            if p is None or kind is None or kind.op == "phi" and kind.blk is h or n is yes or n.pred != [h] or len(n.ops) != 1 \
+                    or n.phis or n.term[0] != "cond" or h not in n.succ or n.succ[0] is n.succ[1]:
+                continue
+            nxt, k = n.ops[0], h.pred.index(n)
+            no = n.succ[n.succ[0] is h]
+            if nxt.op != "load" or nxt.imm[:2] != (0, 8) or self.resolve(nxt.a[0]) is not p or self.resolve(p.a[k]) is not nxt \
+                    or self.is_null(n, no) is not nxt or len(h.phis) > 1 and any(self.resolve(x.a[k]) is not x for x in h.phis if x is not p):
+                continue
+            m = no.pred.index(n)
+            null = [x for x in no.phis if self.resolve(x.a[m]) is nxt]      # it ran out: null
+            for x in null:
+                x.a[m] = Val("const", (), 8, 0)
+            readers = [v for v in self.f.vals() if any(self.resolve(y) in (p, nxt) for y in v.a) and v not in (p, nxt)
+                       and v is not c and v is not self.resolve(n.term[1]) and not (v.op == "call" and v.snap and all(
+                           self.resolve(y) not in (p, nxt) for y in v.a))]
+            ends = {self.resolve(b.term[1]) for b in self.f.blocks if b.term[0] in ("ret", "switch") and b.term[1] is not None}
+            if any(v.op != "phi" or self.used(v) or v in ends for v in readers) or ends & {p, nxt}:
+                for x in null:
+                    x.a[m] = nxt
+                continue
+            rest = [x for i, x in enumerate(p.a) if i != k]
+            if len(rest) == 1:
+                t = rest[0]
+            else:
+                t = Val("phi", rest, 8, None, blk=h)
+                h.phis.append(t)
+            for x in h.phis:
+                if x is not p and x is not t:
+                    x.a = [y for i, y in enumerate(x.a) if i != k]
+                    if len(x.a) == 1:
+                        x.op = "copy"
+            h.phis = [x for x in h.phis if x is not p and x.op == "phi"]
+            p.op, p.a = "copy", [t]
+            v = Val("iskind", [t, kind], 4, blk=h)
+            h.term = ("cond", Val("cond", [v, Val("const", (), 4, 0)], 4, ("ne", "sub"), blk=h))
+            h.pred = [x for x in h.pred if x is not n]
+            h.succ = [yes, no]
+            no.pred = [h if x is n else x for x in no.pred]
+            self.f.blocks.remove(n)
+            # what tested the first type for null goes to the same place
+            e = h
+            while len(e.pred) == 1 and e.pred[0].term[0] == "goto" and not e.pred[0].ops and not e.pred[0].phis:
+                e = e.pred[0]
+            for g in list(e.pred):
+                if len(e.pred) == 1 and g.term[0] == "cond" and no in g.succ and e in g.succ and self.is_null(g, no) is self.resolve(t) \
+                        and no.pred.count(g) == no.pred.count(h) == 1:
+                    i, j = no.pred.index(g), no.pred.index(h)
+                    for x in no.phis:
+                        if self.resolve(x.a[i]) is self.resolve(t):
+                            x.a[i] = Val("const", (), 8, 0)
+                    if all(self.one_value(x.a[i], x.a[j]) for x in no.phis):
+                        for x in no.phis:
+                            x.a = [y for m, y in enumerate(x.a) if m != i]
+                            if len(x.a) == 1:
+                                x.op = "copy"
+                        no.phis = [x for x in no.phis if x.op == "phi"]
+                        no.pred.pop(i)
+                        g.term, g.succ = ("goto",), [e]
+
+    def one_value(self, x, y):
+        """One value, or one constant."""
+        x, y = self.resolve(x), self.resolve(y)
+        return x is y or x.op == y.op == "const" and x.imm == y.imm
 
     def zero(self, v):
         v = self.resolve(v)
@@ -1315,7 +1391,7 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         elif mode == "void":
             self.ret = None
         second = {v for b in rets if hasattr(b, "ret_x1") for v in leaves(b.ret_x1, set())}
-        if self.ret == "x0" and x_ok and self.o["pairs"] and second and not any(
+        if self.ret == "x0" and x_ok and self.o["pairs"] and second and not self.env.own(self.f.addr).kind and not any(
                 junk(v, "x1") and v.op != "callres" for v in second):
             self.ret = "pair"       # 16 bytes by value: x1 isn't written for nothing
             for b in rets:
@@ -1515,6 +1591,13 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         def at(s):
             return (s.succ[0].addr if getattr(s, "edge", False) else s.addr), s.idx
         order = sorted((s for s in b.succ if s is not follow or s.phis), key=at)
+        if self.o["cases"]:
+            # a case that is a value alone has no block of its own: it's where its number puts it
+            least = {s: min((n for n, c in enumerate(b.cases) if b.succ[c] is s and c != b.default), default=None) for s in order}
+            for s in [s for s in order if getattr(s, "edge", False) and least[s] is not None]:
+                order.remove(s)
+                i = next((i for i, x in enumerate(order) if least[x] is not None and least[x] > least[s]), None)
+                order.insert(len(order) if i is None else i, s)
         inner = (loop[0] if loop is not None else None, follow)
         out = []
         for i, s in enumerate(order):
@@ -2001,11 +2084,19 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                     v.op == "add" and v.a[1].op == "const" and v.w == 8) and v.op not in ("cond", "land", "lor", "lnot", "bit") \
                     and self.kept(v, position):
                 self.mat.add(v.n)
+            elif self.o["far"] and len(v.uses) == 1 and self.far(v, position(v)):
+                self.mat.add(v.n)
             elif v.op in PURE and v.op not in CHEAP and len(v.uses) > 1:
                 if v.op == "add" and v.a[1].op == "const" and v.w == 8:
                     continue        # an address: written where it's used
                 if v.op in ("cond", "bit", "land", "lor", "lnot"):
                     continue
+                self.mat.add(v.n)
+        for v in self.all:
+            # a call whose result is written where it's used can't pass a load that has a name
+            if v.op == "callres" and v.n not in self.mat and len(v.uses) == 1 and v.a[0].n not in self.forced \
+                    and (p := position(v.uses[0])) is not None and any(
+                        v.a[0].n < e.n < p[1] and e.op == "load" and e.n in self.mat for e in v.a[0].blk.ops):
                 self.mat.add(v.n)
         # small changes (search.py), by the values' ranks
         self.rank = {v.n: i for i, v in enumerate(sorted(self.all, key=lambda v: v.n))}
@@ -2106,6 +2197,11 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             return any(x.op == "callres" and x.a[0] is e and x.n not in self.mat for x in us)
         return any(e.op in CALLS and v.n < e.n < end and not inside(e) for e in v.blk.ops)
 
+    def far(self, v, p) -> bool:
+        """Whether v is computed some blocks before its only use, at p, and not because it doesn't change in a loop."""
+        return v.op in ("and", "or", "xor", "sub", "mul", "shl", "lshr", "ashr", "sext", "not", "neg") and p is not None \
+            and p[0] != "phi" and p[0] is not v.blk and all(v.blk in body for body in self.headers.values() if p[0] in body)
+
     @staticmethod
     def latch(phi, v):
         """The block v reaches the phi from (through the block of an edge)."""
@@ -2166,9 +2262,12 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         self.spent = set()          # what only an effect of functions() read
         self.bitfields = {}         # the stores to bit fields (flags())
         self.placed = 0
+        self.bytes = set()
         self.statics()
         self.kinds()
         self.locks()
+        if self.o["turned"]:
+            self.turned_kinds()
         self.vcalls()
         self.vinits()
         self.unregisters = False
@@ -2213,7 +2312,9 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
                 if any(u.op != "phi" for u in v.uses) or not v.uses:
                     raise LiftError("reads " + v.op)
         self.forced = set()
-        self.pinned = set()         # values that need a local (pin)
+        # values that need a local (pin)
+        self.pinned = {v.a[0].n for v in self.all if v.op == "add" and v.w == 8 and v.a[0].op == "add" and v.a[0].imm == "step"
+                       and v.a[1].op == "const"}
         self.tops = set()           # the blocks of the conditions that unrotate() made
         self.finds = set()          # the pointers of loops that come from an inlined function
         self.order()
@@ -2380,6 +2481,8 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
         inlined = {v.a[0].n for v in self.all if v.op == "callres" and v.n not in self.mat}
         tail = b.term[1] if b.term[0] == "tail" else None
         vals.sort(key=lambda v: v.n)
+        if self.o["members"]:
+            self.in_order(vals, self.o["members"] == "kept")
         self.placed += [(self.rank[v.n], v.pc) for v in vals if len(vals) > 1]
         for v in [v for v in vals if self.rank[v.n] in self.moves]:
             i = vals.index(v)
@@ -2404,6 +2507,21 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             else:
                 out.append(("def", v))
         return out
+
+    @staticmethod
+    def in_order(vals, kept):
+        """Members of one object read one after the other, sorted by their offsets: a struct's copy, or arguments.
+        `kept`: only those kept over a virtual call on that object (its deleter, say)."""
+        i = 0
+        while i < len(vals):
+            j = i + 1
+            while vals[i].op == "load" and j < len(vals) and vals[j].op == "load" and len(vals[j].a) == len(vals[i].a) == 1 \
+                    and vals[j].a[0] is vals[i].a[0]:
+                j += 1
+            u = vals[j] if j < len(vals) else None
+            if j > i + 1 and (not kept or u is not None and u.op in CALLS and u.snap and len(u.a) > 1 and u.a[1] is vals[i].a[0]):
+                vals[i:j] = sorted(vals[i:j], key=lambda v: v.imm[0])
+            i = j
 
     def size_of(self, b, seen=None):
         """Operations reachable from b."""
@@ -2681,9 +2799,64 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             else:
                 out.append(s)
                 dead = s[0] in ("ret", "tail", "break", "continue", "trap", "goto")
+        if self.o["bottoms"]:
+            for i in range(len(out) - 1, -1, -1):
+                if out[i][0] == "loop" and (new := self.bottom(out[i][1], out[i + 1:])) is not None:
+                    out[i:] = new
+                    if i and self.o["whiles"]:
+                        out = self.guarded(out)
         if self.o["whiles"]:
             out = self.guards(out)
         return out
+
+    def bottom(self, body, rest):
+        """`for (;;) { if (a) break; ... if (!c) { x; return; } sets } rest` with the test of c at the loop's end as the
+        source has it: `do { if (a) { rest } ... sets } while (c); x; return;`."""
+        k = next((k for k in range(len(body) - 1, -1, -1) if body[k][0] != "set"), None)
+        if k is None or body[k][0] != "if" or body[k][3]:
+            return None
+        c, x = body[k][1:3]
+        pre, sets = body[:k], list(body[k + 1:])
+        stay = ("ret", "tail", "trap")
+        if not self.leaves(x) or self.has_break(x) or self.has_continue(x) or x[-1][0] not in stay or self.has_label(x) \
+                or self.has_continue(pre) or self.reads_old(c, sets) or self.o["late"] and sets:
+            return None
+
+        def count(stmts):
+            return sum(1 if s[0] == "break" else count(s[2]) + count(s[3]) if s[0] == "if" else 0 for s in stmts)
+
+        def put(stmts):
+            return [y for s in stmts for y in (rest if s[0] == "break" else [
+                ("if", s[1], put(s[2]), put(s[3]))] if s[0] == "if" else [s])]
+        n = count(pre)
+        if n:
+            if not rest or not self.leaves(rest) or rest[-1][0] not in stay or self.has_break(rest) or self.has_continue(rest) \
+                    or self.has_label(rest) or n > 1 and len(rest) > 1:
+                return None
+            pre = put(pre)
+        elif rest:
+            return None
+        return [self.make_do(pre, self.negate(c), sets), *x]
+
+    def guarded(self, stmts):
+        """`if (!c0) { x; return; } set p = init; do { ... } while (c); x; return;` as a while loop."""
+        i = next((i for i, s in enumerate(stmts) if s[0] == "dowhile"), None)
+        if i is None:
+            return stmts
+        j = i
+        while j and stmts[j - 1][0] == "set":
+            j -= 1
+        g = stmts[j - 1] if j else None
+        if g is None or g[0] != "if" or g[3] or not self.alike_stmts(g[2], stmts[i + 1:]):
+            return stmts
+        d = stmts[i]
+        c = self.loop_cond(self.negate(g[1]), d[2], {x[1].n: x[2] for x in stmts[j:i]}, {x[1].n: x[2] for x in d[3]})
+        return stmts if c is None else [*stmts[:j - 1], *stmts[j:i], ("while", c, d[1]), *stmts[i + 1:]]
+
+    def alike_stmts(self, x, y):
+        """Whether both return the same."""
+        return len(x) == len(y) == 1 and x[0][0] == y[0][0] == "ret" and (
+            x[0][1] is y[0][1] or None not in (x[0][1], y[0][1]) and self.one_value(x[0][1], y[0][1]))
 
     def tidy_loop(self, body):
         if body and body[0][0] == "if" and body[0][2] == [("break",)] and not body[0][3] and any(
@@ -2806,7 +2979,35 @@ class Shaper(Temporaries, Refs, Reroll, Ivs, Flags, Locks):
             self.new_vals = getattr(self, "new_vals", []) + [v]
             return v
         r = match(c0, c1)
+        if r is None and self.o["bottoms"]:
+            r = self.count_test(c0, c1, init, nxt, by_n)
         return None if r is c0 else r
+
+    def count_test(self, c0, c1, init, nxt, by_n):
+        """loop_cond() where clang wrote the first test of a counter as one of the count: `n != 0`, `n >= 1`."""
+        if c0.op != "cond" or c1.op != "cond" or c0.imm[1] != "sub" or c1.imm[1] != "sub":
+            return None
+
+        def core(v):
+            while v.op in ("zext", "sext", "trunc", "copy"):
+                v = v.a[0]
+            return v
+        x, y = c1.a
+        i = next((n for n in init if n in nxt and self.same(nxt[n], x)), None)
+        if i is None or init[i].op != "const" or not self.same(core(c0.a[0]), core(y)) or c0.a[1].op != "const":
+            return None
+        k, n = init[i].imm, c0.a[1].imm
+        # k cc y as a test of y
+        same = {"lt": (("gt", k), ("ge", k + 1)), "ge": (("le", k), ("lt", k + 1)), "lo": (("hi", k), ("hs", k + 1)),
+                "hs": (("ls", k), ("lo", k + 1)), "ne": (("ne", k),), "eq": (("eq", k),)}.get(c1.imm[0], ())
+        if not k:
+            same += {"lo": (("ne", 0),), "hs": (("eq", 0),)}.get(c1.imm[0], ())
+        if (c0.imm[0], n) not in same:
+            return None
+        v = Val("cond", [by_n[i], y], c1.w, c1.imm, blk=c1.blk)
+        v.uses = [None]
+        self.new_vals = getattr(self, "new_vals", []) + [v]
+        return v
 
     @staticmethod
     def same(x, y):
