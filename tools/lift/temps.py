@@ -92,6 +92,9 @@ class Temporaries:
         if v.op == "add" and v.a[1].op == "const":
             k = v.a[1].imm
             return self.resolve(v.a[0]).n, off + (k if k < 1 << 63 else k - (1 << 64))
+        if v.op == "phi" and v.a and all((x := self.resolve(y)).op == "add" and x.a[1].op == "const" for y in v.a) and len(
+                at := {self.place(y, off) for y in v.a}) == 1:
+            return at.pop()         # a member's address, computed on each path
         return v.n, off
 
     def callee_of(self, c):
@@ -251,7 +254,30 @@ class Temporaries:
             x.a = [self.copied(y, new, b, i, nb) for y in v.a]
         return new[v.n]
 
+    def flat_phis(self):
+        """A phi of objects' addresses that only another phi takes, in a block of nothing else: one phi."""
+        for b in list(self.f.blocks):
+            if b.ops or b.term[0] != "goto" or b is self.f.entry or len(b.pred) < 2 or b in b.pred or b.succ[0] is b:
+                continue
+            s = b.succ[0]
+            if not any(all(self.frame(y) is not None for y in f.a) for f in b.phis) or any(s in p.succ or p.succ.count(b) != 1 for p in b.pred):
+                continue
+            own = {f.n for f in b.phis}
+            if any(x is not None and self.resolve(x).n in own for v in self.f.vals() if v not in s.phis for x in [*v.a, v.sret]) \
+                    or any(len(o.term) > 1 and isinstance(o.term[1], Val) and self.resolve(o.term[1]).n in own for o in self.f.blocks):
+                continue
+            k = s.pred.index(b)
+            for f in s.phis:
+                x = self.resolve(f.a.pop(k))
+                f.a += [self.resolve(y) for y in x.a] if x.n in own else [x] * len(b.pred)
+            del s.pred[k]
+            s.pred += b.pred
+            for p in b.pred:
+                p.succ[p.succ.index(b)] = s
+            self.f.blocks.remove(b)
+
     def split_tails(self):
+        self.flat_phis()
         done = False
         for b in list(self.f.blocks):
             if b in self.f.blocks and self.argument_of_paths(b):
@@ -263,18 +289,98 @@ class Temporaries:
         work = list(self.f.blocks)
         while work:
             b = work.pop()
-            if b not in self.f.blocks or len(self.f.blocks) > 400 or not self.shared_tail(b):
+            if b not in self.f.blocks or len(self.f.blocks) > 400:
                 continue
-            for i, p in enumerate(b.pred):
-                nb = self.clone(b, i)
-                self.f.blocks.append(nb)
-                p.succ[p.succ.index(b)] = nb
-                if p.term[0] == "goto" and p is not self.f.entry:
-                    self.append(p, nb)
-                    work.append(p)
-            self.f.blocks.remove(b)
+            if self.shared_tail(b):
+                work += self.split(b)
+            elif (c := self.shared_call(b)) is not None:
+                self.split_middle(b, c)
+            else:
+                continue
             done = True
         return done
+
+    def split(self, b):
+        """The return block b once for each predecessor; the ones it's now the end of."""
+        ends = []
+        for i, p in enumerate(b.pred):
+            nb = self.clone(b, i)
+            self.f.blocks.append(nb)
+            p.succ[p.succ.index(b)] = nb
+            if p.term[0] == "goto" and p is not self.f.entry:
+                self.append(p, nb)
+                ends.append(p)
+        self.f.blocks.remove(b)
+        return ends
+
+    def shared_call(self, b):
+        """The call in the block b, which several paths share, that takes an object each of them built, None without one.
+
+        The object is a temporary's: a class without a constructor for nothing can't be declared
+        first and built on each path."""
+        if b.term[0] == "ret" or not 2 <= len(b.pred) <= 12 or b in b.pred or b in b.succ:
+            return None
+        built = set()
+        for v in b.ops[:12]:
+            if v.op == "call":
+                for i, x in enumerate(v.a):
+                    x = self.resolve(x)
+                    if x.op == "phi" and x.blk is b and all(self.frame(y) is not None for y in x.a):
+                        return v
+                    if x.op != "local" or x.n in built or (how := self.by_value(v, i)) is None or how == "any" \
+                            or how[1] not in KNOWN:
+                        continue
+                    if all(any((t := self.builder(m)) is not None and t[0] is x for m in p.ops) for p in b.pred):
+                        return v
+            if (t := self.builder(v)) is not None:
+                built.add(t[0].n)
+        return None
+
+    def split_middle(self, b, c):
+        """The block b up to its call c once for each predecessor."""
+        rest = Block(b.addr)
+        rest.term, rest.succ, rest.cases, rest.default = b.term, b.succ, b.cases, b.default
+        i = b.ops.index(c) + 1
+        rest.ops, b.ops = b.ops[i:], b.ops[:i]
+        rest.pred = [b]
+        for s in rest.succ:
+            s.pred = [rest if p is b else p for p in s.pred]
+        b.term, b.succ, b.cases, b.default = ("goto",), [rest], None, None
+        self.f.blocks.append(rest)
+        # what the first part works out, and what else only the second does
+        first, work = {}, [*b.ops, *b.phis]
+        while work:
+            v = self.resolve(work.pop())
+            if v is not None and v.blk is b and v.n not in first:
+                first[v.n] = v
+                if v.op != "phi":
+                    work += [*v.a, v.sret]
+        after = {}
+        for v in self.f.vals():
+            if v.blk is b and v.n not in first:
+                v.blk = rest
+        for v in [*self.f.vals(), *(f for o in self.f.blocks for f in o.phis)]:
+            if v.n not in first:
+                after.update((x.n, x) for x in map(self.resolve, [*v.a, v.sret]) if x is not None and x.n in first)
+        for o in self.f.blocks:
+            if len(o.term) > 1 and isinstance(o.term[1], Val) and (x := self.resolve(o.term[1])).n in first:
+                after[x.n] = x
+        flows = {n: Val("phi", [], x.w, x.imm if x.op == "phi" else None, x.fp, blk=rest) for n, x in after.items()}
+        rest.pred = []
+        for i, p in enumerate(b.pred):
+            new = {}
+            nb = self.clone(b, i, new)
+            nb.succ = [rest]
+            for n, f in flows.items():
+                x = after[n]
+                f.a.append(self.resolve(x.a[i]) if x.op == "phi" else new[n])
+            self.f.blocks.append(nb)
+            rest.pred.append(nb)
+            p.succ[p.succ.index(b)] = nb
+        for n, f in flows.items():
+            after[n].op, after[n].a = "copy", [f]
+        rest.phis = list(flows.values())
+        self.f.blocks.remove(b)
 
     def append(self, a, b):
         """b, whose only predecessor a goes nowhere else, as a's end."""
@@ -485,9 +591,11 @@ class Temporaries:
         self.fold_returns()
 
     def between(self, b, m, c):
-        """The effects from m to c that aren't loads."""
+        """The effects from m to c that aren't loads, or the stores of a number that c takes the address of."""
         i, j = b.ops.index(m), b.ops.index(c)
-        return [v for v in b.ops[i + 1:j] if v.op != "load"]
+        others = {self.resolve(x).n for x in c.a} - {self.resolve(m.a[0]).n if m.a else None} if m.op == "make" and m.imm == REF else ()
+        return [v for v in b.ops[i + 1:j] if v.op != "load" and not (
+            v.op == "store" and len(v.a) == 2 and not v.imm[0] and (x := self.resolve(v.a[0])).op == "local" and x.n in others)]
 
     def reaches(self, b, to, x, u=None):
         """Whether control gets from the end of b to u in the block `to` with x as b left it."""

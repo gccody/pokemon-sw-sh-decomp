@@ -91,7 +91,7 @@ class Locks:
             self.order()
             self.merge_chains(clean=False)
             self.order()
-            for b in list(self.f.blocks):
+            for b in list(self.f.blocks) if self.o["joined"] else ():
                 r = self.null_test(b)
                 if r is not None and r[0].op == "callres" and self.resolve(r[0].a[0]) in b.ops and r[0].a[0].n in self.taken:
                     self.together(b, *r)

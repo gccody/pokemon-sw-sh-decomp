@@ -102,6 +102,7 @@ VARIANTS = [
     {"refs": False},
     {"args": True},
     {"args": "late"},
+    {"joined": False},
     {"heads": True},
     {"aborts": False},
     {"aborts": "late"},
@@ -280,9 +281,9 @@ _TRAP_NX = struct.pack("<I", 0xE7FFDEFE)
 
 
 def unnamed_row(symbol: str):
-    """The unnamed function a placeholder symbol means: `Unk_<addr>(...)`, or
-    a constructor of a class named by its vtable."""
-    m = re.match(r"_Z(\d+)(?=Unk_)", symbol)
+    """The unnamed function a placeholder symbol means: `Unk_<addr>(...)`, one of
+    Unk_New's, or a constructor of a class named by its vtable."""
+    m = re.match(r"_Z(?:N7Unk_New)?(\d+)(?=Unk_)", symbol)
     if m:                       # cut by its length: the `f` of a first f32 is a hexadecimal digit too
         m = re.fullmatch(r"Unk_([0-9a-f]+)", symbol[m.end():m.end() + int(m.group(1))])
         f = ENV.by_addr.get(int(m.group(1), 16)) if m else None
@@ -467,7 +468,10 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         for k in range(3):
             if k == 2 and (variants or not parted) or k and QUICK[0]:
                 break
-            r = run([group[:4], group[4:], [{**o, "apart": False} for o in group]][k])
+            part = [group[:4], group[4:], [{**o, "apart": False} for o in group]][k]
+            if k and not variants and not LAST[0].shape.locked:
+                part = [o for o in part if "joined" not in o]
+            r = run(part)
             if r is not None:
                 return addr, r
             if not k and not seen:

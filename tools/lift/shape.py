@@ -13,6 +13,7 @@ small enough to write twice (clang merges the copies again).
 """
 from __future__ import annotations
 
+from .compared import Compared
 from .flags import Flags
 from .halves import halves
 from .hashes import Hashes
@@ -25,10 +26,12 @@ from .literals import literals
 from .locks import Locks
 from .lookups import lookups
 from .members import Members
+from .nullpaths import NullPaths
 from .order import arrange, carried
 from .refs import Refs
 from .reroll import Reroll
 from .slots import Slots
+from .spawns import Spawns
 from .splits import Splits
 from .temps import Temporaries
 from .texts import Texts
@@ -40,7 +43,7 @@ PURE = {"rebase", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv", "urem"
         "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "memptr", "memfn", "fconst",
         "pair", "clz", "rev", "rbit", "rev16", "bits", "fadd", "fsub", "fmul", "fdiv", "fneg", "fabs", "fsqrt", "fcvt",
         "fmax", "fmin", "fmaxnm", "fminnm", "fnmul", "frintm", "frintp", "frintz", "frinta", "scvtf", "ucvtf",
-        "fcvtzs", "fcvtzu", "iskind", "umulh", "smulh", "grow", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local", "several", "part", *OPS}
+        "fcvtzs", "fcvtzu", "iskind", "ismember", "umulh", "smulh", "grow", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local", "several", "part", *OPS}
 CHEAP = {"vconst", "local", "const", "arg", "phi", "addr", "got", "memptr", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
@@ -56,7 +59,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members, Slots, Hashes, Texts, Trees):
+class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members, Compared, Spawns, NullPaths, Slots, Hashes, Texts, Trees):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -64,7 +67,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         self.parted = False     # split_objects found an object besides the calls' results
         self.o = {"lookups": True, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
-                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "last": "auto", "unthread": False, "dup": 8, "goto": False,
+                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
                   "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "index": False,
                   "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True,
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "rejoin": True,
@@ -82,6 +85,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         self.result_class = None
         self.temp_classes, self.destroyed = set(), set()
         self.taken = set()          # calls whose reference is given up at once
+        self.spawned = {}           # the inline templates of spawns.py that are called -> their texts
         self.locked = {}            # the type getters of locks -> the address of one that isn't inline
         self.twice = set()          # loads written in both places that use them
         self.renewed = set()          # those with a slot of their own
@@ -265,7 +269,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         for v in list(self.f.vals()):
             if v is base:
                 continue
-            if v.op in ("copy16", "clear"):
+            if v.op in ("copy16", "clear", "memfn"):
                 raise LiftError("bulk move in a thunk")
             if v.op in ("load", "store", "vinit", "atomic") and v.a[0] is x:
                 v.a[0] = base
@@ -875,11 +879,15 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                 i += 1
             if len(shared) != len(f.ops):
                 continue
+            swap = False
+            if f.term[0] == "cond":
+                ok, swap = self.same_test(f, t, p, seen)
+                if not ok:
+                    continue
             lo, hi = t.ops.index(shared[0]), t.ops.index(shared[-1])
             rest = [v for v in t.ops if v not in shared]
             late, need = [v for v in t.ops[hi + 1:]], set()
-            if any(v.op not in ("load",) and lo < t.ops.index(v) < hi for v in rest):
-                continue
+            mixed = any(v.op != "load" and lo < t.ops.index(v) < hi for v in rest)
             work = [x for v in late for x in (*v.a, v.sret) if x is not None]
             while work:
                 x = self.resolve(work.pop())
@@ -888,41 +896,17 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                     work += x.a
             pre = [v for v in rest if v not in late and not (v.op == "load" and v.n in need and v.n > shared[0].n - 4)]
             post = [v for v in rest if v not in pre]
-            if any(self.resolve(x).n in {v.n for v in post} for v in (*pre, *shared) for x in v.a):
+            if not mixed and any(self.resolve(x).n in {v.n for v in post} for v in (*pre, *shared) for x in v.a):
                 continue
             # the same end
-            swap = False
-            if f.term[0] == "cond":
-                x, y = self.resolve(f.term[1]), self.resolve(t.term[1])
-                if x.op != "cond" or y.op != "cond" or x.imm[1] != y.imm[1] or not all(
-                        self.alike(i, j, p, seen) for i, j in zip(x.a, y.a)):
-                    continue
-                swap = x.imm[0] != y.imm[0]
-                if swap and self.negate(x).imm[0] != y.imm[0]:
-                    continue
-            if f.term[0] != "ret" and (f.succ[::-1] if swap else f.succ) != t.succ or len(set(t.succ)) != len(t.succ):
+            pairs = self.same_ways(f.succ[::-1] if swap else f.succ, f, t, p, seen)
+            if pairs is None:
                 continue
-            bad = False
-            for s in t.succ:
-                j, k = s.pred.index(f), s.pred.index(t)
-                bad |= any(not self.alike(x.a[j], x.a[k], p, seen) and self.used(x) for x in s.phis)
-            if bad:
+            if mixed:
+                if self.weave(a, f, t, p, shared, seen, pairs):
+                    return True
                 continue
-            for s in t.succ:
-                j, k = s.pred.index(f), s.pred.index(t)
-                for x in s.phis:
-                    if not self.alike(x.a[j], x.a[k], p, seen):
-                        x.a[k] = Val("undef", (), 8, None, x.fp, self.f.entry)
-                    del x.a[j]
-                    if len(x.a) == 1:
-                        x.op = "copy"
-                s.phis = [x for x in s.phis if x.op == "phi"]
-                del s.pred[j]
-            for r in RETS:
-                if f.term[0] == "ret" and hasattr(f, r) and hasattr(t, r):
-                    if not self.alike(getattr(f, r), getattr(t, r), p, seen):
-                        setattr(t, r, Val("undef", (), 8, None, r.startswith("ret_d"), self.f.entry))
-                    setattr(f, r, getattr(t, r))
+            self.drop_path(f, t, p, seen, pairs)
             t.ops, f.ops = pre, shared
             f.pred = [t, a]
             f.term, f.succ = t.term, t.succ
@@ -1335,7 +1319,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                         v.a[i] = Val("zext", [x], 8, blk=x.blk)
         # fp phis and arguments: single or double by how they're read
         for v in self.all:
-            if v.op == "fview" and v.a[0].op in ("arg", "phi", "callres", "undef"):
+            if v.op == "fview" and (v.a[0].op in ("arg", "phi", "callres", "undef") or v.a[0].w == v.w):
                 x = v.a[0]
                 x.w = v.w
                 v.op, v.a = "copy", [x]
@@ -1442,9 +1426,14 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
             d_set = any(not junk(v, "d0") and v.n not in used for s in d for v in s)
             if {v.w == 16 for s in d for v in s} == {True, False} and any(v.op == "arg" for s in d for v in s):
                 d_set = False           # a loop's vector on one path, the float it began with on another
-        d_ok = d_set and all(v.op != "undef" for s in d for v in s)
+        takes = self.env.own(self.f.addr, self.o.get("plain")).regs()
+
+        def whole(vals, r):
+            """Whether every path leaves a value: not what its caller had in a register that isn't a parameter."""
+            return all(v.op != "undef" and (v.op != "arg" or v.imm != r or r in takes) for s in vals for v in s)
+        d_ok = d_set and whole(d, "d0")
         # after a call whose result is in memory x0 holds nothing
-        x_ok = x_set and not any(v.op == "undef" or v.op == "callres" and v.a[0].sret is not None for s in x for v in s)
+        x_ok = x_set and whole(x, "x0") and not any(v.op == "callres" and v.a[0].sret is not None for s in x for v in s)
         if mode == "auto":
             if x_set and (self.idle or self.env.returns_nothing(self.f.addr)):
                 x_set = x_ok = False        # left over
@@ -2211,6 +2200,9 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
                 c = v.a[0]
                 if c.n in self.forced and len(v.uses) == 1:
                     continue
+                if v.uses and c.a and self.resolve(c.a[0]).op == "fresh":
+                    self.mat.add(v.n)       # that object is gone after the statement
+                    continue
                 ok = self.o["inline_calls"] and len(v.uses) == 1 and len(self.callres(c)) == 1 \
                     and v.n not in self.termed and v.uses[0].op not in ("phi", *TWICE) or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret", "switch")
                                                   and v is c.blk.term[1])
@@ -2441,6 +2433,7 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         self.member_calls()
         self.vcalls()
         self.vinits()
+        self.member_pointers()
         self.members()
         self.unregisters = False
         self.registered()
@@ -2449,11 +2442,13 @@ class Shaper(Temporaries, Refs, Reroll, Splits, Locks, Held, Ivs, Flags, Members
         self.rebase()
         if self.o["rejoin"]:
             self.rejoin()
-            while self.unsplit() or self.meet() or self.merge_null():
+            while self.unsplit() or self.meet() or self.merge_null() or self.trap_paths():
                 pass
         if self.o["refs"]:
+            self.spawns()
             self.refs()
         self.idle = self.o["idle"] and self.left_over()
+        self.makers()
         if self.o["nulls"]:
             self.nulls()
         self.returns()

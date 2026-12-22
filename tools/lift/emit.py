@@ -14,9 +14,10 @@ from .names import IMPORTED
 from .shape import Shaper
 from .held import HELD, LOCK_IF, LOCK_KNOWN, LOCK as LOCK_WITH
 from .locks import LOCK
-from .refs import CLASS, COUNT, REF, RELEASE, RETAIN
+from .refs import CLASS, COUNT, COUNTED, REF, RELEASE, RETAIN
 from .members import MEMBER
 from .hashes import BASIS, HASH
+from .spawns import STEP
 from .splits import RECORD
 from .temps import KNOWN, PIA_RESULT, REGISTERED, known
 from . import vectors
@@ -83,7 +84,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
     }
     return capacity / 5 > limit ? ~0ull : capacity * 8;
 }"""
-HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
+HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
            "Unk_Member": MEMBER, "Unk_Hash": HASH}
 
@@ -299,7 +300,7 @@ class Emitter(Ctors):
             if v.op == "text":
                 self.name_struct(self.struct(v.a[0]), f"char[{v.imm[1]}]")
                 continue
-            if v.op == "hash":
+            if v.op in ("hash", "ismember"):
                 self.node(v.a[0]).ptr = True
                 continue
             if v.op == "getter":
@@ -427,6 +428,8 @@ class Emitter(Ctors):
                     self.reference(x.a[0])
                 elif x.op == "made":
                     self.reference(x.sret)
+                elif x.op == "counted":
+                    self.node(x.a[0]).ptr = True
                 elif x.op != "const":
                     self.node(x).ptr = True
                     if (nm := v.imm[0][len(REF):-1]).isidentifier():
@@ -763,6 +766,8 @@ class Emitter(Ctors):
         if p is not None and p.op == "moved":
             self.reference(p.a[0])
             self.union(t, self.struct(p.a[0]).fields[0, 8])
+        elif p is not None and p.op == "counted":
+            self.node(p.a[0]).ptr = True
         elif p is not None and p.op != "const":
             self.node(p).ptr = True
             self.union(t, self.node(p))
@@ -777,7 +782,7 @@ class Emitter(Ctors):
             elif x.op == "temp" and x.a[0].op == "moved":
                 self.reference(x.a[0].a[0])
                 ts.append(self.struct(x.a[0].a[0]).fields[0, 8])
-            elif x.op == "temp" and x.a[0].op != "const":
+            elif x.op == "temp" and x.a[0].op not in ("const", "counted"):
                 self.node(x.a[0]).ptr = True
                 ts.append(self.node(x.a[0]))
         for t in ts[1:]:
@@ -919,7 +924,7 @@ class Emitter(Ctors):
                     ft.fp |= p[0] == "f"
 
     def is_bool(self, v):
-        if v.op in ("bool", "bit", "cond", "land", "lor", "lnot", "iskind", "same"):
+        if v.op in ("bool", "bit", "cond", "land", "lor", "lnot", "iskind", "same", "ismember"):
             return True
         if v.op == "const":
             return v.imm in (0, 1) and v.w != 8     # `mov x0, xzr` is a null pointer or a u64
@@ -1555,13 +1560,16 @@ class Emitter(Ctors):
                     e = self.cast(e, ty + "*")
                 return (e[0][1:], 16, ty) if e[0].startswith("&") else (f"*{p(e, 15)}", 15, ty)
             if ty == REF:
-                ty = f"{REF}{self.tname(self.node(a[0]))[:-1] if a[0].op != 'const' else 'void'}>"
+                ty = f"{REF}{self.tname(self.node(a[0]))[:-1] if a[0].op not in ('const', 'counted') else 'void'}>"
             return self.make(ty, a[0]), 16, ty
         if op == "rebase":
             return f"{p(self.cast(ex(a[0]), 'u8*'), 12)} - {-v.imm:#x}", 12, "u8*"
         if op == "same":
             e = self.cast(ex(a[0]), PIA_RESULT + "*")
             return f"{e[0][1:] if e[0].startswith('&') else '*' + p(e, 15)} == {self.make(PIA_RESULT, a[1].a[0])}", 7, "bool"
+        if op == "ismember":
+            _, fn, ty = self.member_pointer(v)
+            return f"*{p(self.cast(ex(a[0]), ty), 15)} == {fn}", 10, "bool"
         if op == "iskind":
             self.kinds = True
             return f"Unk_IsKind({ex(a[0], 'Unk_239a418_Type*')[0]}, {ex(a[1], 'Unk_239a418_Type*')[0]})", 16, "bool"
@@ -2015,7 +2023,9 @@ class Emitter(Ctors):
             raise LiftError("by-value result " + cal.ret[:60])
         args = c.a
         obj = ""
-        if cal.cls and not cal.static:
+        if cal.cls and not cal.static and args[0].op == "fresh":
+            o, obj, args = ("", 16, cal.cls + "*"), f"{cal.cls}().", args[1:]
+        elif cal.cls and not cal.static:
             o = self.ex(args[0], cal.cls + "*")
             if o[0] == "nullptr":
                 o = f"static_cast<{cal.cls}*>(nullptr)", 16, o[2]
@@ -2032,11 +2042,27 @@ class Emitter(Ctors):
             return f"*{obj[:-2]} = {texts}", 2, rt
         if cal.static and cal.cls:
             return f"{cal.cls}::{cal.name}{cal.targs}({texts})", 16, rt
+        if cal.cls and cal.name == "operator=" and o[0] != "this" and len(cal.params) == 1 and (cal.ret or "&")[-1] == "&":
+            to = o[0][1:] if re.fullmatch(r"&[A-Za-z_][\w.]*", o[0]) else "*" + self.p(o, 15)
+            return f"&({to} = {texts})", 15, rt
         if cal.ret and cal.ret.endswith("&"):
             return f"&{obj}{cal.name}{cal.targs}({texts})", 15, cal.ret[:-1] + "*"
         if cal.cls and re.fullmatch(r"vf\d+", cal.name):       # called directly, though it may be virtual
             obj += cal.cls + "::"
         return f"{obj}{cal.name}{cal.targs}({texts})", 16, rt
+
+    @staticmethod
+    def declare_member(d, name, ty, rest):
+        """The declaration of a variable whose name isn't at file scope."""
+        *scope, own = re.split(r"::(?![^<]*>)", name)
+        if "<" in scope[-1]:
+            cls, _, args = scope[-1].partition("<")
+            args = args[:-1].split(", ")
+            d.types |= {x for x in args if x.isidentifier() and not re.fullmatch(r"[usf]\d+|bool", x)}
+            head = ", ".join(f"class T{k}" for k in range(len(args)))
+            d.ext[cls] = f"template <{head}> struct {cls} {{ static {ty.removeprefix('extern ')} {own}{rest}; }};"
+        else:
+            d.ext[name] = "".join(f"namespace {c} {{ " for c in scope) + f"{ty} {own}{rest};" + " }" * len(scope)
 
     def agreed(self, s, slot, rt, ats, texts):
         """Makes a virtual call fit the signature that the slot's first call has: casts the
@@ -2098,6 +2124,12 @@ class Emitter(Ctors):
                 e = self.cast(e, t)
             texts.append(e[0])
         return ", ".join(texts)
+
+    def member_pointer(self, v):
+        """(the signature, `&Class::Function`, the type of a pointer to such a pointer) of the function v is about."""
+        cal = self.env.callee(v.imm)
+        self.callees.setdefault(v.imm, (cal, "void"))
+        return cal, f"&{cal.cls}::{cal.name}", f"void ({cal.cls}::**)({', '.join(cal.params)}){' const' if cal.const else ''}"
 
     def part(self, x, ty) -> str:
         """One word of a class passed in registers."""
@@ -2176,8 +2208,18 @@ class Emitter(Ctors):
             e = self.object(s)
             return f"static_cast<{ty}&&>({e if self.types[e] == ty else f'reinterpret_cast<{ty}&>({e})'})"
         want = ty[len(REF):-1] + "*"
+        if value.op == "counted":
+            e = self.ex(value.a[0])
+            if e[2] != want and e[2].endswith("*") and not e[2].startswith("const "):
+                return f"{REF}{e[2][:-1]}>({e[0]})"
+            value = value.a[0]
         e = self.ex(value, want)
         return (self.cast(e, want) if e[2] != want and e[2] != "nullptr" else e)[0]
+
+    def counted(self, v):
+        """The pointer of a reference that's counted before its slot is written."""
+        e = self.ex(v.a[0])
+        return f"Unk_Counted({e[0]})", 16, e[2]
 
     def choice(self, c, x, y):
         """`c ? x : y` of two references: (the text, the class)."""
@@ -2259,6 +2301,9 @@ class Emitter(Ctors):
                 e = self.field(x, 0, 8)
                 if k == "make" and s[1].a[1].op == "const":
                     t = f"{e[0]} = nullptr;"
+                elif k == "make" and s[1].a[1].op == "counted":
+                    self.helpers.add("Unk_Counted")
+                    t = f"{e[0]} = {self.cast(self.counted(s[1].a[1]), e[2])[0]};"
                 elif k == "make":
                     self.helpers.add("Unk_Retain")
                     t = f"Unk_Retain({e[0]}, {self.ex(s[1].a[1], e[2])[0]});"
@@ -2388,7 +2433,8 @@ class Emitter(Ctors):
                 x, y = (self.p(self.cast(self.ex(a), ty), 15) for a in s[1].a)
                 out.append(("text", f"*{x} = *{y};", here))
             elif k == "call":
-                out.append(("text", self.call(s[1])[0] + ";", here))
+                t = self.call(s[1])[0]
+                out.append(("text", (t[2:-1] if t.startswith("&(") else t) + ";", here))      # an assignment
             elif k == "eval":
                 out.append(("text", self.cond(s[1])[0] + ";", here))
             elif k == "ret":
@@ -3479,6 +3525,9 @@ class Emitter(Ctors):
             self.globals.pop(g, None)
         for g, (t, base) in self.arrays.items():
             hid = ' __attribute__((visibility("hidden")))' if base.op == "addr" else ""
+            if "::" in g:
+                self.declare_member(d, g, f"extern {t}", "[]" + hid)
+                continue
             d.ext[g] = f"extern {'const ' if self.env.is_rodata(base.imm) else ''}{t} {g}[]{hid};"
             if "::" in g:
                 d.ext[g] = self.in_namespace(d.ext[g], g)
@@ -3488,9 +3537,15 @@ class Emitter(Ctors):
             t = self.node(v)
             ty = self.sname(t.st) if t.st is not None else "u8"
             hid = ' __attribute__((visibility("hidden")))' if hidden else ""
+            if "::" in g:
+                self.declare_member(d, g, f"extern {ty}", hid)
+                continue
             d.ext[g] = f"extern {ty} {g}{hid};" if g != "__dso_handle" else f'extern "C" void* {g}{hid};'
             if "::" in g:           # another module's
                 d.ext[g] = self.in_namespace(f"extern const {ty} {g};", g)
+        if self.shape.spawned:
+            d.raw |= self.shape.spawned
+            d.raw["Unk_239a418_StepRefs"] = STEP
         if self.shape.locked:
             self.getters |= {k for k, at in self.shape.locked.items() if at is None}
             for k, at in self.shape.locked.items():
@@ -3524,7 +3579,7 @@ class Emitter(Ctors):
         d.raw.update(self.results)
         for nm in self.helpers:
             d.raw[nm] = HELPERS[nm]
-        if self.classy or self.helpers & {"Unk_Retain", "Unk_Release"}:
+        if self.classy or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
             d.includes.add("<functional>")
@@ -4038,7 +4093,7 @@ class Decls:
             out += [f"struct {n};" for n in simple]
             out += [x for x in [forward(other)] if x]
         # the root's getter before the one that calls it
-        out += [self.raw[k] for k in sorted(self.raw, key=lambda k: (k != "Unk_239a418_Type", k != "Unk_239a418_RootType", k))]
+        out += [self.raw[k] for k in sorted(self.raw, key=lambda k: (k != "Unk_239a418_Type", k != "Unk_239a418_RootType", k.endswith("_Add"), k))]
         order, seen = [], set()
 
         def visit(n):

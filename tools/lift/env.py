@@ -22,6 +22,7 @@ from . import layouts, names, sigs  # noqa: E402
 from .classes import Classes  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
+from .spawns import signature as spawned  # noqa: E402
 
 IMPORTS = 0x9000000000       # addresses that stand for other modules' objects
 # SDK types passed by value in a register: name -> (its register's type, its declaration)
@@ -307,6 +308,7 @@ class Env:
         self.memo = {}
         self.returns = None
         self.helpers = {}           # (helper, class) -> its "address"
+        self._creates = {}
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
@@ -885,6 +887,8 @@ class Env:
             return Sig(f"~{c}", [], c, kind="dtor")
         if a in self.classes.members and not plain:
             return self.classes.sig(a)
+        if self.creates(a):
+            return Sig(f"Unk_{a:x}", self.placed(a)[1:], "Unk_New")
         return Sig(f"Unk_{a:x}", self.placed(a))
 
     def placed(self, a) -> list[str]:
@@ -899,6 +903,26 @@ class Env:
     @staticmethod
     def mangle(s: Sig) -> str:
         return mangle(s)
+
+    def creates(self, a: int) -> bool:
+        """Whether the unnamed function at a is a member of the empty class Unk_New (gflib3's
+        Create<T>, src/gflib3/Unk_New.h): it never reads `this`, and first makes its allocator the
+        thread's current one: Unk_2771620, a TLS slot's array of 16 with its count at +0x80."""
+        if a not in self._creates:
+            kept, found = False, False
+            insns = A.decode(self.img, a, min(self.sizes.get(a, 0), 0x80), BASE)
+            for k, (_, mn, ops) in enumerate(insns):
+                if mn == "bl":
+                    found = kept and len(self.inferred[a]) > 1 and self.dyn.plt.get(
+                        int(ops[0].lstrip("#"), 0) - BASE) == "_ZN2nn2os11GetTlsValueENS0_7TlsSlotE" and any(
+                        n == "ldr" and o[1:] == ["[x0, #0x80]"] for _, n, o in insns[k + 1:k + 4])
+                    break
+                if mn[:1] == "b" or mn in ("cbz", "cbnz", "tbz", "tbnz", "ret") or any(re.search(r"\b[xw]0\b", o) for o in ops[1:]) \
+                        or mn.startswith("st") and re.search(r"\b[xw]0\b", ops[0]):
+                    break
+                kept |= mn == "mov" and ops[1] == "x1"
+            self._creates[a] = found
+        return self._creates[a]
 
     def symbol(self, addr: int, plain=False) -> str:
         """The mangled name the function at addr has or gets."""
@@ -916,6 +940,8 @@ class Env:
     def callee(self, t: int) -> Sig:
         if t >= self.HELPERS:
             name, cls = next(k for k, v in self.helpers.items() if v == t)
+            if (s := spawned(name)) is not None:
+                return Sig(name, s[0], types=s[1], ret=s[2], decl="")
             return Sig(name, ["void*"], types=[cls], targs=f"<{cls}>", ret=f"Unk_239a418_Ref<{cls}>", decl="")
         r = t - BASE
         if r in self.dyn.plt:
@@ -1044,6 +1070,9 @@ class Env:
         self.imports[a] = text
         return a
 
+    def is_function(self, a: int) -> bool:
+        return a - BASE in self.by_addr
+
     def is_rodata(self, a: int) -> bool:
         return a in self.imports or self.ro[0] <= a - BASE < self.ro[1]
 
@@ -1056,6 +1085,14 @@ class Env:
             return self.data(a)[0] == "str"
         except LiftError:
             return False
+
+    def member(self, mangled: str) -> str:
+        """The spelling of a variable in a namespace, or of a class template's static member."""
+        spelt = [names.parse(mangled)] if re.match(r"_ZN(?!12_GLOBAL)[^@]*E$", mangled) else []
+        if not spelt or not spelt[0].scope or not all(
+                re.fullmatch(r"[a-z]\w*" if len(spelt[0].scope) > 1 else r"[a-z]\w*|\w+<[\w, ]+>", c) for c in spelt[0].scope):
+            raise LiftError("symbol " + mangled[:12])
+        return "::".join([*spelt[0].scope, spelt[0].name])
 
     def data(self, a: int):
         """("str", literal) or ("sym", name) for the address of data."""
@@ -1075,7 +1112,7 @@ class Env:
             if re.fullmatch(r"[A-Za-z_]\w*", n) and not n.startswith("_Z"):
                 return "sym", n
         if names:
-            raise LiftError("symbol " + names[0][:12])
+            return "sym", self.member(names[0])
         if r == EMPTY_STRING:
             return "str", ""
         if self.is_rodata(a):

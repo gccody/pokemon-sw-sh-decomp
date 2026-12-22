@@ -10,7 +10,11 @@ the end of its scope (slot 3), each behind a null check:
 (the slot, the pointer) with the class REF, and `release` of the slot.
 temps.py then folds what's built for one argument, and `scopes` puts the rest
 in blocks of their own, so that the class's destructor does the releasing.
-What isn't nested that way calls helpers on the bare pointer (RELEASE)."""
+What isn't nested that way calls helpers on the bare pointer (RELEASE).
+
+A reference that's counted before its slot is written was made as one of
+another class and moved there: `Ref<T>(Ref<U>(p))`, whose value here is
+("counted", [p])."""
 from __future__ import annotations
 
 from .ir import Val
@@ -65,6 +69,12 @@ inline void Unk_Release(T*& slot) {
         slot = nullptr;
     }
 }"""
+COUNTED = """template <typename T>
+inline T* Unk_Counted(T* ptr) {
+    if (ptr != nullptr)
+        Unk_CountOf(ptr)->vf2();
+    return ptr;
+}"""
 EXITS = ("ret", "break", "continue", "goto", "tail")
 
 
@@ -79,6 +89,15 @@ class Refs:
         if len(call) != 1 or not call[0].snap or len(rest) > 1 or len(a.ops) > 5:
             return None
         c = call[0]
+        parts = self.counting(c, q)
+        if parts is None or any(v not in (c, *parts, *rest) for v in a.ops):
+            return None
+        if rest and (rest[0].n < c.n or rest[0].imm[1] != 8 or not self.zero(rest[0].a[1]) or len(rest[0].a) != 2):
+            return None
+        return parts[0].imm[0] >> 3, rest[0] if rest else None
+
+    def counting(self, c, q):
+        """The loads of the virtual call c of slot 2 or 3 of the counter of q, None for another call."""
         fn = self.resolve(c.a[0])
         if fn.op != "load" or fn.imm[1] != 8 or fn.imm[0] not in (0x10, 0x18):
             return None
@@ -86,11 +105,7 @@ class Refs:
         q = self.resolve(q)
         if vt.op != "load" or self.place(vt.a[0], vt.imm[0]) != (q.n, 0x48) or self.place(c.a[1]) != (q.n, 0x48):
             return None
-        if any(v not in (c, fn, vt, *rest) for v in a.ops):
-            return None
-        if rest and (rest[0].n < c.n or rest[0].imm[1] != 8 or not self.zero(rest[0].a[1]) or len(rest[0].a) != 2):
-            return None
-        return fn.imm[0] >> 3, rest[0] if rest else None
+        return fn, vt
 
     def unshare(self):
         """The counting that several null checks share (clang merges the ends of blocks): one for each."""
@@ -163,7 +178,8 @@ class Refs:
             else:
                 if clear is not None:
                     continue
-                s = next((x for x in reversed(b.ops) if x.op != "load"), None)
+                s = next((x for x in reversed(b.ops) if x.op != "load" and not (    # another argument's
+                    x.op == "store" and self.frame(x.a[0]) is not None and self.resolve(x.a[1]) is not q)), None)
                 if s is None or s.op != "store" or len(s.a) != 2 or s.imm[1] != 8 or self.resolve(s.a[1]) is not q:
                     continue
                 at = self.address(s)
@@ -174,17 +190,7 @@ class Refs:
                 b.ops.remove(s)
             b.ops.append(v)
             b.ops.sort(key=lambda x: x.n)
-            b.term, b.succ = ("goto",), [j]
-            self.f.blocks.remove(a)
-            for p in j.phis:
-                if self.resolve(p.a[i]) is not self.resolve(p.a[i0]):
-                    p.op, p.a = "undef", []         # what the call left in a register
-                    continue
-                p.a = [x for n, x in enumerate(p.a) if n != i]
-                if len(p.a) == 1:
-                    p.op = "copy"
-            j.phis = [p for p in j.phis if p.op == "phi"]
-            j.pred = [x for x in j.pred if x is not a]
+            self.without(b, a, j)
             read, readings = True, None
         if read:
             used = {self.resolve(x).n for v in self.f.vals() if v.blk is None or v.blk in self.f.blocks for x in (
@@ -193,6 +199,76 @@ class Refs:
             for b in self.f.blocks:
                 b.ops = [v for v in b.ops if v.op != "load" or v.n in used or self.frame(v.a[0]) not in slots]
         return slots
+
+    def without(self, b, a, j):
+        """b goes on to j, not through its arm a."""
+        i, i0 = j.pred.index(a), j.pred.index(b)
+        b.term, b.succ = ("goto",), [j]
+        self.f.blocks.remove(a)
+        for p in j.phis:
+            if self.resolve(p.a[i]) is not self.resolve(p.a[i0]):
+                p.op, p.a = "undef", []         # what the call left in a register
+                continue
+            p.a = [x for n, x in enumerate(p.a) if n != i]
+            if len(p.a) == 1:
+                p.op = "copy"
+        j.phis = [p for p in j.phis if p.op == "phi"]
+        j.pred = [x for x in j.pred if x is not a]
+
+    def uncounted(self, b, c, q):
+        """Takes the call c, which counts q's reference, out of b. False when something reads its result."""
+        left = [v for v in self.f.vals() if v.op == "callres" and self.resolve(v.a[0]) is c]
+        if any(self.resolve(y) in left for v in self.f.vals() if v.op != "phi" and not (v.op == "call" and v.snap) for y in v.a):
+            return False
+        for v in left:
+            v.op, v.a = "undef", []
+        gone = {c, *(v for v in self.counting(c, q) if not any(
+            self.resolve(y) is v for u in self.f.vals() if u is not c and u not in self.counting(c, q) for y in u.a))}
+        b.ops = [v for v in b.ops if v not in gone]
+        return True
+
+    def handed(self, slots):
+        """The stores that make a reference in one of the slots, away from the null check: the count
+        comes first when a reference of another class was moved there, and no check is left where the
+        pointer is known not to be null."""
+        for b in list(self.f.blocks):
+            if b not in self.f.blocks:
+                continue
+            for s in list(b.ops):
+                if s.op != "store" or len(s.a) != 2 or s.imm[1] != 8 or s not in b.ops or (at := self.address(s)) is None \
+                        or at.op != "local" or self.frame(at) not in slots or (q := self.resolve(s.a[1])).op == "const":
+                    continue
+                i = b.ops.index(s)
+                last = next((x for x in reversed(b.ops[:i]) if x.op != "load"), None)
+                then = next((x for x in b.ops[i + 1:] if x.op != "load"), None)
+
+                def counts(c):
+                    return c is not None and c.op == "call" and c.snap and (r := self.counting(c, q)) is not None \
+                        and r[0].imm[0] == 0x10
+                value = Val("counted", [q], 8, blk=b)
+                if counts(then):
+                    if not self.uncounted(b, then, q):
+                        continue
+                    value = q
+                elif counts(last):
+                    if not self.uncounted(b, last, q):
+                        continue
+                elif last is None and len(b.pred) >= 2:
+                    arm = next((a for a in b.pred if a.term[0] == "goto" and len(a.pred) == 1 and a.pred[0] in b.pred
+                                and self.counted(a, q) == (2, None)), None)
+                    r = self.null_test(arm.pred[0]) if arm is not None else None
+                    if r is None or r[0] is not q or r[1] is not arm:
+                        continue
+                    k, k0 = b.pred.index(arm), b.pred.index(arm.pred[0])
+                    readings = self.readings()
+                    if any(self.resolve(p.a[k]) is not self.resolve(p.a[k0]) and p in readings for p in b.phis):
+                        continue
+                    self.without(arm.pred[0], arm, b)
+                else:
+                    continue
+                v = Val("make", [at, value], 8, REF, blk=b)
+                v.n, v.pc = s.n, s.pc
+                b.ops[b.ops.index(s)] = v
 
     def address(self, s):
         """What the store s fills, when that's a slot of the stack or the caller's result."""
@@ -204,6 +280,7 @@ class Refs:
     def refs(self):
         self.unshare()
         slots = self.diamonds()
+        self.handed(slots)
         for b in self.f.blocks:
             for v in b.ops:
                 if v.op == "call" and v.sret is not None and (x := self.resolve(v.sret)).op == "local" \
@@ -558,7 +635,8 @@ class Refs:
         self.holds = {}             # a slot -> the pointers it's made with
         for v in self.all:
             if v.op == "make" and v.imm == REF:
-                self.holds.setdefault(self.resolve(v.a[0]).n, set()).add(self.resolve(v.a[1]).n)
+                q = self.resolve(v.a[1])
+                self.holds.setdefault(self.resolve(v.a[0]).n, set()).add(self.resolve(q.a[0]).n if q.op == "counted" else q.n)
         while True:
             n = len(self.bare)
             self.scoped = set()
