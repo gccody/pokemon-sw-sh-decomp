@@ -155,7 +155,8 @@ def moves(f, real, least, text):
             x = real(t.a[1])
             while x.op in ("trunc", "zext") and len(users[x.n]) == 1:
                 x = real(x.a[0])
-            if x.op == "load" and len(x.a) == 1 and x.blk is b and not x.imm[2] and not x.fp and len(users[x.n]) == 1 \
+            if x.op == "load" and len(x.a) == 1 and x.blk is b and not x.imm[2] and not x.fp \
+                    and (len(users[x.n]) == 1 or real(t.a[1]) is x and all(u is t or masked(u, t, real) for u in users[x.n])) \
                     and x.imm[1] == t.imm[1]:
                 dst, src = real(t.a[0]), real(x.a[0])
                 if src.op == "addr" and text(src.imm):
@@ -172,8 +173,29 @@ def moves(f, real, least, text):
                 parts = [(i, j) for i in range(min(n, 4)) for j in range(max(n - 3, i + 2), n + 1)]
                 for i, j in sorted(parts, key=lambda p: p[0] - p[1]):
                     if whole(b, run[i:j], d, real, least):
+                        for x, t in run[i:j]:
+                            for u in users[x.n]:
+                                if u is not t and u.op == "and":
+                                    member(b, u, t, users[u.n])
                         ps = run[j:] + ps
                         break
+
+
+def masked(u, t, real):
+    """Whether u is the low half of what the store t has just stored: clang reads a member of the copy
+    from the register, as `and x8, x8, #0xffffffff`."""
+    return u.op == "and" and u.blk is t.blk and u.n > t.n and t.imm[1] == 8 and real(u.a[1]).op == "const" and real(u.a[1]).imm == 0xFFFFFFFF
+
+
+def member(b, u, t, us):
+    """u as what it was: a load of four bytes from the copy."""
+    v = Val("load", [t.a[0]], 4, (t.imm[0], 4, False), blk=b)
+    v.n, v.pc = u.n - 0.5, u.pc
+    b.ops.insert(next((i for i, e in enumerate(b.ops) if e.n > u.n), len(b.ops)), v)
+    u.op, u.a, u.imm = "zext", [v], None
+    for x in us:
+        if x.op == "trunc" and x.w == 4:
+            x.op, x.a = "copy", [v]
 
 
 def whole(b, run, d, real, least):

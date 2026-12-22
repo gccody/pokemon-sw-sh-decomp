@@ -505,6 +505,16 @@ def test_reference_or_none_that_is_read(monkeypatch):
     assert "? Unk_2000() : Unk_239a418_Ref<" in func and func.count("field_60 = 5;") == 1
 
 
+def test_local_no_struct_can_be_at():
+    # f(&x) with x at sp + 4, which clang gives an array of words but no struct
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910013E0, bl(4, CALLEE), 0xA9417BFD, 0x910083FF, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"])}}
+    _, func = lift(words, [], **env)
+    assert "u32 l0[0x3];" in func and "Unk_2000(l0);" in func
+    words[3] = 0x910003E0       # x at sp
+    assert "[0x" not in lift(words, [], **env)[1]
+
+
 def test_stack_object_addressed_from_the_frame_pointer_in_a_loop():
     # u32 x; while (g(&x)); with &x == x29 - 4
     words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xD10013A0, 0x94000000 | (CALLEE - ADDR - 16) // 4, cbnz_w(0, -2),
@@ -577,6 +587,26 @@ def test_unwrite(tmp_path, functions_csv, capsys):
     assert [r.split(",")[-2:] for r in rows] == [["U", ""], ["U", ""], ["O", "_Z8Unk_3000v"], ["O", "_Z8Unk_4000v"]]
 
 
+def test_unwrite_of_a_name_without_a_definition(tmp_path, functions_csv, capsys):
+    path = functions_csv("7100001000,4,7100001000,4,common,U,_Z8Unk_1000v", "7100002000,4,7100002000,4,common,O,_Z8Unk_2000v",
+                         "7100003000,4,7100003000,4,common,U,_Z8Unk_3000v")
+    data = tmp_path / "data"
+    data.mkdir(exist_ok=True)
+    if path != data / "functions.csv":
+        path.rename(data / "functions.csv")
+    d = liftgen.out_dir("", tmp_path)
+    d.mkdir(parents=True)
+    (d / "Unk_2000.cpp").write_text("// Scope: common\n\nvoid Unk_1000();\n\n// 0x7100002000\nvoid Unk_2000() {\n    Unk_1000();\n}\n")
+    (tmp_path / "src" / "a.cpp").write_text("void Unk_3000();\n")
+    want = tmp_path / "a.txt"
+    want.write_text("0x7100001000\n0x7100003000\n")
+    assert liftgen.cmd_unwrite(liftgen.argparse.Namespace(addresses=want), tmp_path) == 0
+    out = capsys.readouterr()
+    assert out.out.split() == ["0x7100001000", "0x7100002000"] and "another source uses Unk_3000" in out.err
+    rows = (data / "functions.csv").read_text().splitlines()[1:]
+    assert [r.split(",")[-2:] for r in rows] == [["U", ""], ["U", ""], ["U", "_Z8Unk_3000v"]]
+
+
 def test_arguments_read_right_before_their_call():
     # v->end = v->begin; v->alloc->vf3(v->begin, v->limit - v->begin): the scheduler moved the store down
     words = [ldr_x(1, 0, 0), ldr_x(2, 0, 0x10), ldr_x(9, 0, 0x18), str_x(1, 0, 8), 0xCB010042, 0xAA0903E0,
@@ -640,6 +670,31 @@ def test_parameter_of_which_only_bit_0_is_read():
         e = Emitter(f, env, None)
         e.run()
         assert e.bool_args() == want
+
+
+def test_parameter_masked_twice_is_a_byte():
+    # and w8, w1, #0x1f; bfi w9, w8, #15, #5 (or all of it from w1); str w9, [x0]
+    for words, want in (([0x12001028, 0x33111109, str_w(9, 0, 0), RET], {1: "u8"}),
+                        ([0x33111029, str_w(9, 0, 0), RET], {}),
+                        ([0x12001C28, str_w(8, 0, 0), RET], {1: "u8"}),
+                        ([0x12003C28, str_w(8, 0, 0), RET], {1: "u16"}),
+                        ([0x12001C28, str_w(8, 0, 0), str_w(1, 0, 4), RET], {})):
+        words = [0xB9400009, *words]        # ldr w9, [x0]
+        env = Env(Sig("Unk_1000", ["void*", "u32"]))
+        f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+        e = Emitter(f, env, None)
+        e.run()
+        assert e.small_args() == want
+
+
+def test_width_of_a_virtual_functions_parameter():
+    # ldr x8, [x0]; and w1, w1, #0xffff; ldr x8, [x8, #0x28]; br x8: the mask is for a word
+    text, _ = lift([ldr_x(8, 0, 0), 0x12003C21, ldr_x(8, 8, 0x28), 0xD61F0100], ["void*", "u32"])
+    assert "vf5(u32)" in text
+    # ldrb w1, [x0, #0x10] shows it only by its place
+    words = [ldr_x(8, 0, 0), 0x39404001, ldr_x(8, 8, 0x28), 0xD61F0100]
+    assert "vf5(u8)" in lift(words, ["void*"])[0]
+    assert "vf5(u32)" in lift(words, ["void*"], opts={"words": True})[0]
 
 
 def test_destructor_of_a_std_function():
@@ -813,6 +868,12 @@ def test_loop_variables_stand_as_they_were_copied():
     assert [v.imm for v in b.phis] == ["x9", "x10", "x8"]
 
 
+def test_shift_by_the_rest_of_a_word():
+    # x8 = clz(x0 - 1); return 1 << -x8: a shift by 64 - n takes the low bits of -n
+    _, func = lift([0xD1000408, 0xDAC01108, 0xCB0803E8, 0x52800029, 0x9AC82120, RET], ["u64"])
+    assert "<< 64 - static_cast<u64>(__builtin_clzll(a0 - 1))" in func
+
+
 def test_first_of_a_row():
     # w8 = *x0; x8 = w8 >> 13 & 31; x8 <<= 2; return x1[x8]: clang would fold the shifts of `[i * 4]`
     _, func = lift([0xB9400008, 0xD34D4508, 0xD37EF508, 0x38686820, RET], ["void*", "void*"], {"elems": False})
@@ -889,7 +950,7 @@ def test_bits_tested_with_a_mask_are_a_switch():
     words = [0x52800029, 0x1AC02129, 0x528054AA, 0x7100241F, 0x0A0A0129, 0x7A409924, 0x54000040, 0xB900003F, RET]
     _, func = lift(words, ["u32", "void*"])
     assert "switch (a0)" in func and re.findall(r"case (\d+)", func) == ["0", "2", "5", "7", "9"]
-    _, func = lift(words, ["u32", "void*"], {"masks": False})
+    _, func = lift(words, ["u32", "void*"], {"masks": False, "lookups": False})
     assert "(1 << a0 & 0x2a5)" in func
 
 
@@ -1080,8 +1141,8 @@ def test_what_a_body_shows_of_its_parameters():
     assert emitter([mov_x(8, 1), str_x(8, 0, 0), RET], ["void*", "u64"]).wide_args() == []
     # w9 = self->field_0 ; w8 = w1 & 0x1f ; bfi w9, w8, #5, #5 ; self->field_0 = w9: a mask no u32 needs
     words = [ldr_w(9, 0, 0), 0x12001028, 0x331B1109, str_w(9, 0, 0), RET]
-    assert emitter(words, ["void*", "u32"]).byte_args() == [1]
-    assert emitter([ldr_w(9, 0, 0), 0x331B1029, str_w(9, 0, 0), RET], ["void*", "u32"]).byte_args() == []
+    assert emitter(words, ["void*", "u32"]).small_args() == {1: "u8"}
+    assert emitter([ldr_w(9, 0, 0), 0x331B1029, str_w(9, 0, 0), RET], ["void*", "u32"]).small_args() == {}
 
 
 def test_call_does_not_pass_a_named_load():
@@ -1356,3 +1417,260 @@ def test_second_object_in_a_slot_gets_a_name_of_its_own():
     e.places["l0"].append(((2,), "use"))        # one that is also used after the scope is one object
     with pytest.raises(Twice):
         e.again(x, "l0", (1,))
+
+
+def test_member_read_from_a_copy():
+    # T l = x0->field_20; if (l.field_0 == 3) f(&l); with the copy's first word taken from a register
+    words = [0xD100C3FF, 0xA9027BFD, 0x910083FD, 0xA9422408, 0xF940180A, 0xA900A7E8, 0x92407D08, 0xF9000FEA, 0x71000D1F,
+             0x54000061, 0x910023E0, 0x940003F5, 0xA9427BFD, 0x9100C3FF, RET]
+    text, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "*reinterpret_cast<Unk_Block<0x18>*>(&l0) = *reinterpret_cast<Unk_Block<0x18>*>(self->field_20);" in func
+    assert "if (l0.field_0 != 3)" in func and "u8 _4[0x14];" in text
+
+
+def test_address_computed_blocks_before_its_use():
+    # void* p = x0->field_10; if (x0->field_14) f(x0); g(p);
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xB9401408, 0x91004013, 0x34000048, 0x940003FA, 0xAA1303E0, 0x940007F8,
+             0xA9417BFD, 0xA8C24FF4, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"]), BASE + 0x3000: Sig("Unk_3000", ["void*"])}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "void* p0 = self->field_10;" in func and "Unk_3000(p0);" in func
+
+
+def test_cases_in_the_order_of_their_temporaries(monkeypatch):
+    # clang lays out the temporaries of a function from the top of the frame down, in the order of its text
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"])}}
+    _, func = lift(TREE, ["u32"], {"ret": "void"}, **env)
+    assert re.findall(r"case (\w+):", func) == ["2", "1", "0x32", "0x28"]      # as the blocks lie
+    places = iter([-0x40, -0x20, -0x30, -0x10])
+    monkeypatch.setattr(Shaper, "top", lambda self, s, end: next(places))
+    _, func = lift(TREE, ["u32"], {"ret": "void"}, **env)
+    assert re.findall(r"case (\w+):", func) == ["0x28", "1", "0x32", "2"]
+
+
+def test_table_in_a_register_is_a_switch():
+    # x0 > 5 ? 0 : 0x29 >> x0 & 1
+    words = [0x7100141F, 0x540000A8, 0x52800528, 0x1AC02508, 0x12000100, RET, 0x2A1F03E0, RET]
+    _, func = lift(words, ["u32"])
+    assert func.startswith("bool Unk_1000(u32 a0) {\n    switch (a0) {\n    case 0:\n    case 3:\n    case 5:\n        return true;\n"
+                           "    default:\n        return false;")
+    _, func = lift(words, ["u32"], {"lookups": False})
+    assert "0x29 >> a0" in func
+
+
+def test_bit_test_is_a_switch():
+    # ldr w8, [x0, #0x78] ; mov w9, #1 ; cmp w8, #17 ; lsl w8, w9, w8 ; w9 = 0x28001 ; and w8, w8, w9 ; ccmp w8, #0, #4, ls
+    # b.eq to the store ; ret ; str wzr, [x0, #0x78] ; ret
+    words = [0xB9407808, 0x52800029, 0x7100451F, 0x1AC82128, 0x52900029, 0x72A00049, 0x0A090108, 0x7A409904, 0x54000040, RET,
+             0xB900781F, RET]
+    _, func = lift(words, ["void*"])
+    assert "switch (" in func and re.findall(r"case (\w+):", func) == ["0", "0xf", "0x11"] and "<<" not in func
+
+
+def test_pointers_compared():
+    # cmp x0, x1 ; b.ne +8 ; str wzr, [x0] ; ret
+    words = [0xEB01001F, 0x54000041, 0xB900001F, RET]
+    _, func = lift(words, ["void*", "u64"], {"pointers": True})
+    assert "reinterpret_cast<void*>(a1)" in func
+
+
+def test_least_of_a_byte():
+    # u8 min: and w8, w0, #0xff ; cmp w8, #0xa ; mov w8, #0xa ; csel w0, w0, w8, lo ; b f(u8)
+    words = [0x12001C08, 0x7100291F, 0x52800148, 0x1A883000, b((CALLEE - ADDR) // 4 - 4)]
+    text, func = lift(words, ["u32"], callees={CALLEE: Sig("Unk_2000", ["u8"])})
+    assert "#include <algorithm>" in text and "std::min<u8>(0xa, static_cast<u8>(a0))" in func
+
+
+class Buffers(Env):
+    """With "hello world" at 0x3000 and a memcpy and a memset."""
+    dyn = type("Plt", (), {"plt": {0x7000: "memcpy", 0x7100: "memset"}})()
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.img = bytes(0x3000) + b"hello world\0"
+        self.callees |= {BASE + 0x7000: Sig("memcpy", ["void*", "const void*", "u64"], "", "void*"),
+                         BASE + 0x7100: Sig("memset", ["void*", "s32", "u64"], "", "void*")}
+
+    def data(self, a):
+        return ("str", "hello world") if a == BASE + 0x3000 else super().data(a)
+
+
+def test_literal_copied_into_a_cleared_buffer():
+    # x8 = "hello world"; stp of 8 letters, "rl" and "d", then zeros from 0xb to 0x20
+    from lift.shape import Shaper  # noqa: F401
+    words = [0x90000008 | 2 << 5, ldr_x(9, 8, 0), 0x528E4E48, 0x79001008, 0x52800C88, 0x39002808,
+             str_x(31, 0, 0x18), 0xF801301F, 0xF800B01F, str_x(9, 0, 0), RET]
+    words[0] = 0xD0000008                                       # adrp x8, 0x3000
+    words[2] = 0x52800000 | (ord("r") | ord("l") << 8) << 5 | 8
+    words[4] = 0x52800000 | ord("d") << 5 | 8
+    env = Buffers(Sig("Unk_1000", ["void*"]))
+    f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+    _, func = Emitter(f, env, {"ret": "void"}).run()
+    clear, copy = (next(i for i, x in enumerate(func.splitlines()) if w in x) for w in ("memset(", "memcpy("))
+    assert clear < copy and '"hello world"' in func and "0x20" in func and "0xb" in func and " = " not in func.split("memset")[1]
+
+
+def test_bit_0_tested_by_a_tst():
+    # tst w1, #1 ; b.eq end ; str xzr, [x0]
+    _, func = lift([0x7200003F, 0x54000040, str_x(31, 0, 0), RET], ["void*", "bool"])
+    assert "if (!a1)" in func or "if (a1)" in func or "a1 & 1" in func
+    assert "!= 0" not in func
+
+
+def test_parameters_of_a_member_function_count_its_object():
+    # mov w8, w1 ; str w8, [x0]
+    words = [0x2A0103E8, str_w(8, 0, 0), RET]
+    for own, want in ((Sig("Unk_1000", ["void*", "u64"]), [1]), (Sig("Unk_1000", ["u64"], "Unk_1"), [1])):
+        env = Env(own)
+        e = Emitter(Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run(), env, None)
+        e.run()
+        assert e.narrow_args() == want and e.pointer_args() == []
+
+
+def test_width_of_a_zero_argument():
+    # mov w0, wzr ; b f    and    mov x0, xzr ; b f
+    for zero, w in ((0x2A1F03E0, 4), (0xAA1F03E0, 8)):
+        env = Env(Sig("Unk_1000", []), {CALLEE: Sig("Unk_2000", ["u64"])})
+        f = Builder(struct.pack("<2I", zero, b((CALLEE - ADDR) // 4 - 1)), ADDR, env).run()
+        assert f.zeros == [(CALLEE, "x0", w)]
+
+
+def test_signature_of_a_table_of_functions():
+    from types import SimpleNamespace
+
+    from lift.env import Env as Real
+    at = {0x100: 0x10, 0x108: 0x20, 0x110: 0x30, 0x118: 0x40}
+    env = SimpleNamespace(tables={}, dyn=SimpleNamespace(slots=at), by_addr={0x10, 0x20, 0x30, 0x40},
+                          signature=lambda t: ["x0"] if t == BASE + 0x10 else ["s0"])
+    assert Real.table(env, BASE + 0x100) == ("s0",)
+    env.tables, env.signature = {}, lambda t: [f"x{t & 0x70}"]
+    assert Real.table(env, BASE + 0x100) is None
+
+
+def test_call_through_a_table_of_functions():
+    # x8 = 0x3000 ; ldr x8, [x8, w1, uxtw #3] ; br x8, with what's left in x0..x7 not an argument
+    words = [0xD0000008, 0x91000000 | 8 << 5 | 8, 0xF8615908, 0xD61F0100]
+    env = Env(Sig("Unk_1000", ["void*", "u32", "f32"]))
+    env.table = lambda a: ("s0",) if a == BASE + 0x3000 else None
+    _, func = Emitter(Builder(struct.pack("<4I", *words), ADDR, env).run(), env, None).run()
+    assert "(*)(f32)" in func and "(a2)" in func
+
+
+def test_object_declared_where_its_built():
+    from lift.ctors import built_in_place
+    start = ["    Ref result;"]
+    assert built_in_place([*start, "    if (a) {", "        new (&result) Ref(p);", "        return result;", "    }",
+                           "    new (&result) Ref(q);", "    f(&result);", "    return result;"], "result", "Ref") == [
+        "    if (a) {", "        return p;", "    }", "    Ref result(q);", "    f(&result);",
+        "    return result;"]
+    # another use follows in the block: a scope of its own, which ends where its destructor is called
+    got = built_in_place(["    Ref l0;", "    new (&l0) Ref(p);", "    f(&l0);", "    (&l0)->~Ref();", "    new (&l0) Ref(q);", "    g(&l0);"],
+                         "l0", "Ref")
+    assert "\n".join(got).split("\n") == ["    {", "        Ref l0(p);", "        f(&l0);", "    }", "    Ref l0(q);", "    g(&l0);"]
+    # read by something outside
+    lines = ["    Ref l0;", "    if (a) {", "        new (&l0) Ref(p);", "    }", "    g(&l0);"]
+    assert built_in_place(lines, "l0", "Ref") == lines
+
+
+def test_object_before_the_call_that_returns_one(monkeypatch):
+    # f(&l) ; l = g() ; h(&l): the slot has two objects, or one that g's result is built in
+    f, g, h = CALLEE, CALLEE + 0x100, CALLEE + 0x200
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == g)
+    words = [0xD100C3FF, 0xA9027BFD, 0x910083FD, add_x(0, 31, 8), bl(4, f), add_x(8, 31, 8), bl(6, g), add_x(0, 31, 8), bl(8, h),
+             0xA9427BFD, 0x9100C3FF, RET]
+    sigs = {f: Sig("F", ["void*"]), g: Sig("G", []), h: Sig("H", ["void*"])}
+    _, func = lift(words, [], callees=sigs)
+    assert "new (" not in func and len(re.findall(r"\bl\d+(?= =|;)", func)) == 2
+    with pytest.raises(LiftError, match="object built twice") as twice:
+        lift(words, [], {"apart": False}, callees=sigs)
+    _, func = lift(words, [], {"apart": False, "place": (twice.value.at,)}, callees=sigs)
+    assert "new (&l0) " in func
+
+
+def test_default_constructor_is_declared_once():
+    d = StructDecl()
+    d.methods["A()"], d.inline = "A() {}", True
+    assert d.text("A").count("A() {}") == 1
+
+
+def test_union_keeps_the_vptrs_of_an_empty_destructor():
+    lines = ["struct A_0 {", "    virtual ~A_0() {}", "    virtual void vf2();", "};", "struct A : A_0 {", "    inline ~A();",
+             "    u64 field_8;", "};"]
+    assert StructDecl.with_union("A", lines) == [
+        "struct A {", "    virtual ~A();", "    virtual void vf2();", "    union { u64 field_8; };", "};"]
+
+
+def test_tail_call_of_a_function_with_a_result_in_memory():
+    # str xzr, [x8] ; b f
+    env = Env(Sig("Unk_1000", ["void*"]), {CALLEE: Sig("Unk_2000", ["void*"])})
+    words = [str_x(31, 8, 0), b((CALLEE - ADDR) // 4 - 1)]
+    _, func = Emitter(Builder(struct.pack("<2I", *words), ADDR, env).run(), env, None).run()
+    assert "Unk_2000(a0);" in func and func.index("Unk_2000(a0);") < func.index("return result;")
+
+
+def test_index_added_to_a_pointer():
+    # add x8, x0, x1 ; ldrb w0, [x8, #4]: the pointer is the first operand
+    _, func = lift([0x8B010008, 0x39401100, RET], ["void*", "u64"])
+    assert "+ a1" in func and "a1 + " not in func
+
+
+def classes_env():
+    """A class Unk_100 with a type getter of its own and a base at +0x48: a thunk of its slot 0."""
+    from types import SimpleNamespace
+
+    from lift.env import Env as Real
+    f, thunk = 0x1000, 0x1100
+    row = SimpleNamespace(status="U", name="", sword_size=16)
+    img = bytearray(0x1200)
+    struct.pack_into("<2I", img, thunk, 0xD1000000 | 0x48 << 10, 0x14000000 | (f - thunk - 4) // 4 & 0x3FFFFFF)
+    tables = [SimpleNamespace(group=0x110, offset_to_top=0, slots=[f]), SimpleNamespace(group=0x110, offset_to_top=-0x48, slots=[thunk])]
+    env = SimpleNamespace(vtables=tables, sizes={f: 16, thunk: 8}, img=bytes(img), base=BASE, by_addr={
+        f: row, thunk: SimpleNamespace(status="U", name="", sword_size=8)}, structors={}, structor_names={}, destroys={}, families={},
+        inferred={f: ["void*", "u32"], thunk: ["void*"]}, class_name=lambda g: f"Unk_{g:x}", mangle=mangle, pairs={}, groups={},
+        member_sig=lambda c, n, ps: Sig(n, ps, c))
+    env.symbol = lambda a: mangle(env.classes.sig(a - BASE))
+    assert Real.class_name(0x100) == "Unk_100"
+    return env, f, thunk
+
+
+def test_member_whose_thunk_comes_with_it(monkeypatch):
+    from lift import classes
+    monkeypatch.setattr(classes, "fixed", lambda: (set(), set()))
+    env, f, thunk = classes_env()
+    env.classes = k = classes.Classes(env)
+    assert k.thunk(thunk) == (0x48, f) and k.members == {f: (0x100, 0)}
+    assert k.sig(f).params == ["u32"] and k.sig(f).cls == "Unk_100"
+    assert k.plan(f).syms == {"_ZN7Unk_1003vf0Ej": f, "_ZThn72_N7Unk_1003vf0Ej": thunk}
+    env, f, _ = classes_env()
+    env.inferred[f] = ["u64"]           # it doesn't take the object
+    assert classes.Classes(env).members == {}
+
+
+def test_search_loop_as_a_while():
+    # for (p = a0->field_8; p != a0->field_10; ++p) if (f(*p)) return true; return false;
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, ldr_x(19, 0, 8), ldr_x(20, 0, 0x10), 0xEB14027F, 0x54000140, 0xF8408660,
+             0x94000000 | (CALLEE - ADDR - 32) // 4, 0x37000160, 0xEB13029F, 0x54FFFF81, 0x52800000, 0xA9417BFD, 0xA8C24FF4, RET,
+             0x52800000, 0xA9417BFD, 0xA8C24FF4, RET, 0x52800020, 0xA9417BFD, 0xA8C24FF4, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u64"], ret="bool")}}
+    _, func = lift(words, ["void*"], {"bottoms": True, "late": True}, **env)
+    assert re.search(r"while \((\w+) != \w+\) \{\n\s+if \(Unk_2000\(\*\1\)\) \{\n\s+return true;\n\s+\}\n\s+\1 = \1 \+ 1;\n\s+\}\n"
+                     r"\s+return false;", func)
+
+
+def test_pointer_and_offset_are_added_as_a_pointer():
+    # f(a0 + a1): `add x0, x0, x1` with a0 dereferenced before
+    words = [ldr_x(8, 0, 0), 0x8B080000, 0x14000000 | (CALLEE - ADDR - 8) // 4]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="void")}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "u8*" in func and "reinterpret_cast<u64>(" not in func
+    _, func = lift(words, ["void*"], {"ret": "void", "sums": False}, **env)
+    assert "reinterpret_cast<u64>(" in func
+
+
+def test_left_over_x0_is_no_result():
+    # if (self->field_8) { p = self->field_10 (in x0); if (p) return p->vf0(); } return;
+    words = [ldr_x(8, 0, 8), cbz_x(8, 6), ldr_x(0, 0, 0x10), cbz_x(0, 4), ldr_x(8, 0, 0), ldr_x(1, 8, 0), 0xD61F0020, RET]
+    _, func = lift(words, ["void*"])
+    assert func.startswith("void Unk_1000(") and "return self" not in func
+    _, func = lift(words, ["void*"], {"idle": False})
+    assert not func.startswith("void ")

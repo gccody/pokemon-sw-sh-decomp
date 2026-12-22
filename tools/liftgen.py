@@ -115,7 +115,7 @@ VARIANTS = [
     {"geps": True},
     {"narrow": False},
     {"index": True},
-    {"masks": False},
+    {"masks": False, "lookups": False},
     {"calls": False},
     {"calls": "swap"},
     {"voids": False},
@@ -137,6 +137,7 @@ VARIANTS = [
     {"carried": False},
     {"ahead": False},
     {"unless": False},
+    {"words": True},
     {"halves": True},
     {"halves": "all"},
     {"split": True},
@@ -151,8 +152,12 @@ VARIANTS = [
     {"returns": False, "unthread": True, "goto": True},
     {"undup": False, "unthread": True, "goto": True},
     {"scoped": True},
+    {"declare": False},
+    {"lookups": False},
+    {"pointers": True},
     {"prebase": False},
     {"prebase": True},
+    {"turned": False, "undup": False},
 ]
 
 
@@ -370,16 +375,17 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     """Every variant of one function: (addr, (matches, similarity, why, text, options)).
     A batch per compiler run, then what a small change of the best one brings (search.py),
     up to `budget` spellings."""
-    why, seen, scored, broken = "", set(), [], []
+    why, seen, scored, broken, parted = "", set(), [], [], False
     code = ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]]
     target = search.Target(code)
     cmd = model_command(area)
 
     def lifted(opts):
         """(text, emitter) of one variant."""
-        nonlocal why
+        nonlocal why, parted
         try:
             decls, func = lift(addr, opts)
+            parted |= LAST[0].shape.parted
             return own_new(text_of(addr, decls, func), area), LAST[0], LAST[0].opts
         except LiftError as e:
             why = why or "lift: " + str(e)
@@ -458,8 +464,10 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         group = variants or VARIANTS
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
-        for k in range(2):
-            r = run(group[4:] if k else group[:4])
+        for k in range(3):
+            if k == 2 and (variants or not parted):
+                break
+            r = run([group[:4], group[4:], [{**o, "apart": False} for o in group]][k])
             if r is not None:
                 return addr, r
             if not k and not seen:
@@ -528,12 +536,12 @@ def _shows(addr):
         bits = LAST[0].bool_args()
         if bits:
             return addr, (bits, "bool", 1)
-        low = LAST[0].byte_args()
-        if low:
-            return addr, (low, "byte", 1)
         low = LAST[0].narrow_args()
         if low:
             return addr, (low, "narrow", 4)
+        small = LAST[0].small_args()
+        if small:
+            return addr, (small, "small", 1)
     except LiftError as e:
         return addr, getattr(e, "arg", None)
     except TimeoutError:
@@ -547,9 +555,13 @@ def _widen(sig: list[str], need) -> list[str]:
     """The parameter types `sig` with what the code needs (`_needs`)."""
     r, kind, w = need
     sig = list(sig)
-    if kind in ("deref", "narrow", "wide", "byte", "bool"):
+    if kind == "small":
         for i in r:
-            sig[i] = {"deref": "void*", "narrow": "u32", "wide": "u64", "byte": "u8"}.get(kind, kind)
+            sig[i] = r[i]
+        return sig
+    if kind in ("deref", "narrow", "wide", "bool"):
+        for i in r:
+            sig[i] = {"deref": "void*", "narrow": "u32", "wide": "u64"}.get(kind, kind)
         return sig
     n = int(r[1:])
     if r[0] == "x":
@@ -563,7 +575,7 @@ def _widen(sig: list[str], need) -> list[str]:
     return sig + [{4: "f32", 16: "float32x4_t"}.get(w, "f64")] * (n + 1 - k0)
 
 
-def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8):
+def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8, only=None):
     """Extend the inferred signatures by what the lifter sees the code read
     (arguments passed on through virtual calls, floating-point ones). `out`: a CSV of the names that
     placeholders with a wrong one should have (`tools/retype.py --from-file`)."""
@@ -580,7 +592,7 @@ def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8):
             ENV.retype(a, ENV.shown(s.params, 1 if s.cls and not s.static else 0, a))
     print(f"calls: {len(ENV.retyped)} placeholders to rename", flush=True)
     todo = [f.sword + BASE for f in ENV.rows if f.sword is not None and f.scope == "common" and f.status == "U"
-            and f.sword_size <= 0x1000]
+            and f.sword_size <= 0x1000 and (only is None or f.sword + BASE in only)]
     stuck = set()
     for k in range(rounds):
         changed = []
@@ -595,7 +607,7 @@ def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8):
                     if isinstance(need[0], str) and s.cls and not s.static:
                         need = (f"x{int(need[0][1:]) - 1}", *need[1:]) if need[0][0] == "x" else need
                     elif s.cls and not s.static:
-                        need = ([i - 1 for i in need[0]], *need[1:])
+                        need = ({i - 1: t for i, t in need[0].items()} if need[1] == "small" else [i - 1 for i in need[0]], *need[1:])
                     if not ENV.retype(a - BASE, _widen(s.params, need)):
                         stuck.add(a)
                         continue
@@ -851,9 +863,10 @@ def cmd_write(args) -> int:
     return 0
 
 
-def take_out(want: set[int], root: Path, renamed: set[int] | None = None) -> tuple[set[int], set[int]]:
+def take_out(want: set[int], root: Path, renamed: set[int] | None = None, nameless=frozenset()) -> tuple[set[int], set[int]]:
     """The definitions of `want` out of the generated files, with those that call the ones getting another
-    name (`renamed`, else all): (all of them, those of `want` that are in no such file)."""
+    name (`renamed`, else all): (all of them, those of `want` that are in no such file). `nameless` have no
+    definition, but lose their names too."""
     import claims
     from lift.classes import MOVABLE
     dirs = [root / d for d in MOVABLE]
@@ -864,7 +877,7 @@ def take_out(want: set[int], root: Path, renamed: set[int] | None = None) -> tup
         for b in claims.blocks(t):
             for a in claims.def_addresses(lines, b) if b.kind in ("def", "free") else ():
                 defs[a] = "\n".join(lines[b.lead:b.end])
-    gone, new = set(), want & set(defs)
+    gone, new = set(), want & set(defs) | nameless
     while new:
         gone |= new
         new = new if renamed is None else new & renamed | new - want
@@ -878,13 +891,25 @@ def take_out(want: set[int], root: Path, renamed: set[int] | None = None) -> tup
 def cmd_unwrite(args, root: Path = ROOT) -> int:
     """Functions out of the files `write` (and leafgen.py) made, unnamed and unmatched again, with those of the same
     files that call them: for a function first written as another kind (a destructor as a free function,
-    which its thunks and its D0 can't come from). Their addresses are printed, to search again."""
+    which its thunks and its D0 can't come from). An undecompiled function whose placeholder name says other
+    parameters than its code reads (`argument x1 not in the name`) loses that name, unless a source that isn't
+    generated uses it. Their addresses are printed, to search again."""
+    from lift.classes import MOVABLE
     from common import read_functions_csv, write_functions_csv
     path = root / "data" / "functions.csv"
     rows = read_functions_csv(path)
     by_addr = {r.sword + BASE: r for r in rows if r.sword is not None}
     want = {int(x, 16) for x in args.addresses.read_text().split()}
-    gone, _ = take_out(want, root)
+    named = {f"Unk_{a - BASE:x}": a for a in want if a in by_addr and by_addr[a].status == "U"
+             and f"Unk_{a - BASE:x}" in by_addr[a].name}
+    used = set()
+    if named:
+        ours = {root / d for d in MOVABLE}
+        for p in (p for d in ("src", "lib") for x in ("*.cpp", "*.h") for p in (root / d).rglob(x) if p.parent not in ours):
+            used |= named.keys() & set(re.findall(r"\bUnk_[0-9a-f]+\b", p.read_text(encoding="utf-8", errors="replace")))
+        for x in sorted(used):
+            print(f"{named[x]:#x}: another source uses {x}", file=sys.stderr)
+    gone, _ = take_out(want, root, nameless=frozenset(a for x, a in named.items() if x not in used))
     for a in gone:
         by_addr[a].name, by_addr[a].status = "", "U"
     write_functions_csv(path, rows)
@@ -968,6 +993,7 @@ def main(argv=None) -> int:
     p.add_argument("addresses", type=Path, help="a file of addresses")
     p = sub.add_parser("refine")
     p.add_argument("--out", type=Path, help="the names that placeholders with wrong parameters should have, for retype.py")
+    p.add_argument("--only", type=Path, help="a file of addresses")
     p.add_argument("--jobs", type=int, default=os.cpu_count())
     p = sub.add_parser("try")
     p.add_argument("addr", type=lambda s: int(s, 16))
@@ -982,7 +1008,7 @@ def main(argv=None) -> int:
         return cmd_unwrite(args)
     setup()
     if args.cmd == "refine":
-        return refine(args.out, args.jobs)
+        return refine(args.out, args.jobs, only={int(x, 16) for x in args.only.read_text().split()} if args.only else None)
     if args.cmd == "write":
         return cmd_write(args)
     if args.cmd == "try":
