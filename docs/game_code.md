@@ -4819,7 +4819,10 @@ References and what's made to be held by one:
   `mov w0, w0` after a call is a callee's `u32` returned as a `u64`. A function that
   reads one byte of a register that all its callers pass whole takes a `u64` there:
   a small struct by value, of which it reads the first member. A `u64` that callers only
-  ever pass with a `mov w1, w21` is a `u32` (`refine` lists the named ones for retype.py).
+  ever pass with a `mov w1, w21` is a `u32` (`refine` lists the named ones for retype.py),
+  unless a later argument is made after it (`mov w1, w21; mov w2, #1`): the copies to the
+  argument registers come last and in order, so that `mov` widens a word for a `u64`
+  (72 of 79 such calls between matched functions). `extended` does the same for virtual calls.
 - **Type getters three levels deep** are inlined whole only with the `inline` keyword
   (clang's threshold is 325 then, 250 without). `attempt` tries that (`hinted`) where
   a getter is left as a call.
@@ -4830,6 +4833,9 @@ References and what's made to be held by one:
   made in an inline function: `Unk_<addr>_Make` fills it in and makes the call.
 - **Bit 7 of a byte** that is tested with `ldrb; tbz #7` belongs to a larger number, of
   which clang loads only the byte: a `u8`'s own bit 7 is tested as a sign (`ldrsb`).
+- **A mask with ones above the value's width** (`ldrh w8; and w8, w8, #0xfffffffe`) was
+  applied to a `u16`: of a word's mask clang drops the bits that the load leaves zero.
+  `short` gives that type to variables that are only stored as one.
 - **Small functions climb systematically.** One instruction more changes most of a
   short function's score, so up to 32 instructions no score is too low to try the
   other variants and to climb, and up to 96 the climb starts with every single

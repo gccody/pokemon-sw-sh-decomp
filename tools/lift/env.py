@@ -736,7 +736,7 @@ class Env:
     SIGNATURES = CACHE / "lift-signatures2.pickle"
     def sites(self):
         """What sigs.py reads from every call."""
-        p = CACHE / "lift-calls.pickle"
+        p = CACHE / "lift-calls2.pickle"
         if p.exists():
             return pickle.loads(p.read_bytes())
         out = sigs.sites(self.img, self.functions, self.text_end)

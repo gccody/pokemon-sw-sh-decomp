@@ -21,7 +21,7 @@ VISIT = """struct Unk_Items {
     void** items;
     u64* count;
 };
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32) noexcept; }}}
 template <u32 N>
 inline void Unk_VisitAll(void* owner, void (*collect)(void*, void*), void* callable) {
     u64 count = 0;

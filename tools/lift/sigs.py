@@ -3,7 +3,10 @@
 A call's argument registers say more than how many there are. A 32-bit zero is
 `mov w1, wzr` and a 64-bit one `mov x1, xzr`: whoever passes one of them tells
 the parameter's width, and so does `ldr x1, [...]` (clang loads only the low
-word for a 32-bit parameter). `mov w1, #8` is either.
+word for a 32-bit parameter). `mov w1, #8` is either. `mov w1, w21` is a word's
+copy, which stands among the other copies right before the call, unless what
+follows it makes a later argument (`mov w1, w21; mov w2, #1`): then it's an
+instruction of its own, that widens a word for a 64-bit parameter (`EXTEND`).
 
 `sites` reads every call of the executable that way, `widths` changes the
 parameter types they contradict, `extended` adds the parameters that every
@@ -15,7 +18,7 @@ from __future__ import annotations
 import struct
 from collections import Counter, defaultdict
 
-ZERO_W, ZERO_X, WIDE, WORD, MOVE_W, MOVE_X, CONST = "0w", "0x", "x", "w", "mw", "mx", "c"
+ZERO_W, ZERO_X, WIDE, WORD, MOVE_W, MOVE_X, CONST, EXTEND = "0w", "0x", "x", "w", "mw", "mx", "c", "zx"
 EMPTY = "Unk_Tag"       # an empty class, passed by value: a register that the caller leaves as it is
 ANY = 99        # nothing between the call and what comes before it disproves another argument
 
@@ -96,7 +99,7 @@ def call(w: int) -> bool:
 def arguments(ws, i: int) -> tuple[dict, int]:
     """What the instructions before the call at ws[i] write for it: {register: evidence}, and how many
     arguments it may have at most (a register not written since the last call isn't one)."""
-    out, seen = {}, set()
+    out, seen, made, moved = {}, set(), set(), set()
     for j in range(i - 1, -1, -1):
         w = ws[j]
         if call(w):
@@ -105,7 +108,11 @@ def arguments(ws, i: int) -> tuple[dict, int]:
             break
         for r, k in written(w):
             if r < 8 and r not in out and r not in seen:
+                if k == MOVE_W and any(x > r for x in made) and min(made | moved) > r:
+                    k = EXTEND
                 out[r] = k
+            if r < 8:
+                (moved if k in (MOVE_W, MOVE_X, ZERO_W, ZERO_X, EXTEND) else made if k == CONST or w >> 22 == 0x244 else set()).add(r)
         seen |= read(w)
     return out, ANY
 
@@ -155,7 +162,7 @@ def widths(types: list[str], first: int, calls) -> list[str]:
         if t in ("f32", "f64"):
             continue
         seen = Counter(c[1].get(r) for c in calls)
-        w, x = seen[ZERO_W], seen[ZERO_X] + seen[WIDE]
+        w, x = seen[ZERO_W], seen[ZERO_X] + seen[WIDE] + seen[EXTEND]
         if t in ("u64", "s64") and not x and (w or seen[MOVE_W] and not seen[MOVE_X]):
             out[i] = {"u64": "u32", "s64": "s32"}[t]
         elif t in ("u32", "s32") and x + seen[MOVE_X] and not w and not seen[MOVE_W]:
@@ -174,8 +181,8 @@ def extended(types: list[str], first: int, calls) -> list[str]:
     more = []
     for r in range(n, want):
         seen = Counter(c[1].get(r) for c in calls)
-        word = seen[ZERO_W] or not (seen[ZERO_X] + seen[WIDE] + seen[MOVE_X]) and seen[WORD] + seen[MOVE_W] + seen[CONST]
-        more.append("u32" if word else "void*")
+        word = seen[ZERO_W] or not (seen[ZERO_X] + seen[WIDE] + seen[MOVE_X] + seen[EXTEND]) and seen[WORD] + seen[MOVE_W] + seen[CONST]
+        more.append("u32" if word else "u64" if seen[EXTEND] else "void*")
     k = len(types)
     while k and types[k - 1] in ("f32", "f64"):
         k -= 1
