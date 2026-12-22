@@ -33,7 +33,7 @@ struct Unk_23f4318_50 {
 };
 struct Unk_23f4318 : Unk_23f4318_0, Unk_23f4318_48, Unk_23f4318_50 {
     void vf0();
-    Unk_23f4318();
+    Unk_23f4318(void*);
     u8 _58[0x8];
 };
 struct Unk_242b6f0 : Unk_23f4318 {
@@ -121,7 +121,7 @@ u64 Unk_12a3c80(u32 a0) {
 }
 
 // 0x71012a3cb0
-Unk_242b6f0::Unk_242b6f0(u64) : Unk_23f4318() {
+Unk_242b6f0::Unk_242b6f0(u64 a1) : Unk_23f4318(reinterpret_cast<void*>(a1)) {
     field_b0 = 0;
     field_a0 = 0;
     field_a8 = 0;

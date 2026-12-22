@@ -136,13 +136,22 @@ void Unk_1164160(Unk_241b710_Self* self, u64 key, const Unk_241b710_Shape& shape
     self->field_80.emplace_back(key, shape);
 }
 
-// 0x7101164240: slot 21, whether each one's callable accepts the other.
-// NON_MATCHING: the original masks each call's result (and #1) before the
-// two are combined, this masks once after; the registers differ with it.
+// 0x7101164240: slot 21, whether each one's callable accepts the other (an
+// empty one does).
 bool Unk_1164240(Unk_241b710_Self* self, Unk_241b710_Self* other) {
-    bool accepted = self->field_c0.Accepts(other);
-    bool accepts = other->field_c0.Accepts(self);
-    return accepted && accepts;
+    bool accepted;
+    if (self->field_c0.field_0.field_0) {
+        accepted = self->field_c0(other);
+    } else {
+        accepted = true;
+    }
+    bool accepts;
+    if (other->field_c0.field_0.field_0) {
+        accepts = other->field_c0(self);
+    } else {
+        accepts = true;
+    }
+    return (accepts & accepted) != 0;
 }
 
 // 0x71011644f0: sets the callable to a copy of `other`.

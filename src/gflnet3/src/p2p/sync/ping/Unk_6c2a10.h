@@ -42,12 +42,13 @@ public:
     ~Unk_23a3db8_Optional() { Reset(); }
 
     Unk_23a3db8_Optional& operator=(const Unk_23a3db8_Optional& other) {
+        bool has = other.m_has;
         if (m_has) {
-            if (other.m_has)
+            if (has)
                 m_value = other.m_value;
             else
                 Reset();
-        } else if (other.m_has) {
+        } else if (has) {
             Construct(other.m_value);
         }
         return *this;

@@ -897,19 +897,17 @@ bool Unk_7d2d40(Unk_7cdac0_Self* self, u32* seq, const u32*) {
 }
 
 // 0x71007d9bf0
-// NON_MATCHING: register allocation: self and args swap x20/x21
 bool Unk_7d9bf0(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
-    switch (*seq) {
-        case 0: {
-            u8 position = Unk_7cb420(self->field_58, Unk_7cdac0_Con(self), args[0]);
-            Unk_7cdac0_GetView(self)->vf67(args[2], position, args[1]);
-            (*seq)++;
-            break;
-        }
-        case 1:
-            if (Unk_7cdac0_GetView(self)->vf68())
-                return true;
-            break;
+    u32 state = *seq;
+    if (state == 0) {
+        u8 position = Unk_7cb420(self->field_58, Unk_7cdac0_Con(self), args[0]);
+        u32 value = args[1];
+        u32 kind = args[2];
+        Unk_7cdac0_GetView(self)->vf67(kind, position, value);
+        ++*seq;
+    } else if (state == 1) {
+        if (Unk_7cdac0_GetView(self)->vf68())
+            return true;
     }
     return false;
 }

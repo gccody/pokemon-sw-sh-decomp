@@ -93,9 +93,7 @@ struct Unk_d00de0;
 struct Unk_d00de0_arg1 {
     u32 field_0;
 };
-struct Unk_d00de0_arg2 {
-    u32 field_0;
-};
+enum Unk_d00de0_arg2 : u32 {};
 void Unk_d00dd0_set(Unk_d00dd0* self, const Unk_d00dd0_arg1* value);
 void Unk_d00de0_set(Unk_d00de0* self, const Unk_d00de0_arg1* value, const Unk_d00de0_arg2* arg2);
 

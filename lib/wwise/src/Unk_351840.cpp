@@ -149,12 +149,20 @@ void Unk_237ff98::vf20(Unk_NodeArg19* a1) {
     }
 }
 
-// NON_MATCHING: the original loads the current array's length through the array pointer each
-// time (as slot 30 does); this keeps a second pointer to it across the loop
 // 0x7100352670
 void Unk_237ff98::vf22(void* a1, void* a2, u32 a3) {
-    for (Iterator it = Begin(); !IsEnd(it); Next(it))
+    Iterator it = Begin();
+    if (it.array->field_8 == 0)
+        return;
+    do {
         (*it)->vf22(a1, a2, a3);
+        if (it.array != &children && it.item + 1 == it.array->field_0 + it.array->field_8) {
+            it.item = children.field_0;
+            it.array = &children;
+        } else {
+            it.item = it.item + 1;
+        }
+    } while (!IsEnd(it));
 }
 
 // 0x7100352720

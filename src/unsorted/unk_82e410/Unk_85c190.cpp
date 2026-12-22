@@ -81,8 +81,6 @@ void Unk_85c460(void* self, u8 pokeId) {
         Unk_819660_call(static_cast<const Unk_819660*>(self), 0x38, 0x800);
 }
 
-// NON_MATCHING: the original tests Unk_7f7ff0's result with cmp/cset (a
-// 32-bit result made a flag), where its bool gives and #1.
 // 0x710085c4b0
 void Unk_85c4b0(void* self, u8 pokeId) {
     const Unk_819600_Self* flow = static_cast<const Unk_819600_Self*>(self);
@@ -94,7 +92,7 @@ void Unk_85c4b0(void* self, u8 pokeId) {
         return;
     if (Unk_8196a0_call(static_cast<const Unk_8196a0*>(self), 0) == 0) {
         u8 percent = Unk_85c190_Value(flow, 6);
-        Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, Unk_7f7ff0(percent));
+        Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, Unk_7f7ff0(percent) != 0);
         Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 0, 1);
     }
     if (Unk_8196a0_call(static_cast<const Unk_8196a0*>(self), 1) == 0)

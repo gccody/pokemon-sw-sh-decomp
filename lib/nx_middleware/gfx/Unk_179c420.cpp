@@ -85,14 +85,17 @@ void Unk_24931a0::Unk_179ca10(void* target) {
     }
 }
 
-// NON_MATCHING: the original keeps the erase's end() check before each unlink; clang folds it here, as the loop condition implies it (and so in the deleting destructor, 0x710179cad0)
 // 0x710179ca60
 Unk_24931a0::~Unk_24931a0() {
-    for (Unk_179cc10_ListNode* node = elements.begin(); elements.end() != node;) {
+    if (elements.end() == elements.begin()) {
+        return;
+    }
+    Unk_179cc10_ListNode* node = elements.begin();
+    do {
         Unk_179cc10_ListNode* current = node;
         node = elements.erase(current);
         Unk_179cd30(reinterpret_cast<u64>(current));
-    }
+    } while (elements.end() != node);
 }
 
 // NON_MATCHING: the original keeps the erase's end() check before each unlink; clang folds it here, as the loop condition implies it

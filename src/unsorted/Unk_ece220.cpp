@@ -81,15 +81,16 @@ Unk_76d0d0_Result Unk_ece2d0(u16 species, u16 form, u32 happy) {
     return Unk_76d0d0(path);
 }
 
-// NON_MATCHING: instruction scheduling and register allocation of the string
-// selects (the "_F" address is materialised later than in the original).
 // 0x7100ece390
 Unk_76d0d0_Result Unk_ece390(u16 species, u16 form, bool rare, u32 female) {
-    // Frillish and Jellicent have per-gender files.
+    // Frillish (592) and Jellicent (593) have per-gender files.
+    s32 pair = species & 0xfffe;
     char path[0x100];
     snprintf(path, sizeof(path), "bin/misc/palma/bin/rgbled/poke_f_%04d_%03d_%s%s.bin", species,
-             form, rare ? "R" : "N",
-             species == 592 || species == 593 ? (female != 0 ? "_F" : "_M") : "");
+             form, !rare ? "N" : "R",
+             pair != 592   ? ""
+             : female != 0 ? "_F"
+                           : "_M");
     return Unk_76d0d0(path);
 }
 

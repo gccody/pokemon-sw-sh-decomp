@@ -30,7 +30,7 @@ struct Unk_23f4318_50 {
 };
 struct Unk_23f4318 : Unk_23f4318_0, Unk_23f4318_48, Unk_23f4318_50 {
     void vf0();
-    Unk_23f4318();
+    Unk_23f4318(void*);
     u8 _58[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_23f4318, field_8, 0x8);
@@ -110,7 +110,7 @@ PKMN_OFFSET_ASSERT(Unk_c240e0_Self_278, field_48, 0x48);
 void Unk_c241f0(void*, u64);
 
 // 0x7100c240e0
-Unk_23d9f88::Unk_23d9f88(u64) : Unk_23f4318() {
+Unk_23d9f88::Unk_23d9f88(u64 a1) : Unk_23f4318(reinterpret_cast<void*>(a1)) {
     Unk_c241f0(field_60, reinterpret_cast<u64>(this));
     field_292 = false;
     field_290 = 0;

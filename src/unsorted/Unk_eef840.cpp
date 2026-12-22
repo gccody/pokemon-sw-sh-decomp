@@ -10,7 +10,7 @@
 #include "unsorted/Unk_eef950.h"
 
 // 0x7100eef840
-Unk_23f8c20::Unk_23f8c20() : field_60(0) {}
+Unk_23f8c20::Unk_23f8c20(void* a1) : Unk_23f4318(a1), field_60(0) {}
 
 // 0x7100eef890, thunks 0x7100eef8c0 (+0x48) and 0x7100eef8d0 (+0x50). Its
 // implicit destructor's D0 is 0x7100eef880, its thunks 0x7100eef8a0/0x7100eef8b0

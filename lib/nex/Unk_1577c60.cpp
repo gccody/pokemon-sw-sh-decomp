@@ -21,9 +21,6 @@ static nn::nex::ClientProtocol* Unk_Protocol(void* self, u32 offset) {
     return reinterpret_cast<nn::nex::ClientProtocol*>(static_cast<u8*>(self) + offset);
 }
 
-// NON_MATCHING: the original destroys the vector's elements through their
-// vtables (slot 0); Unk_158a2d0 in the generated lib/nex/ddl/Streams.h isn't
-// declared polymorphic, so here the destructor is a direct call.
 // 0x7101577c60
 bool Unk_1577c60(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2,
                  const Unk_158a2d0& arg3, bool arg4, void* arg5) {

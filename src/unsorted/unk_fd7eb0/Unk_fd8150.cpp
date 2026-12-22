@@ -17,7 +17,7 @@ public:
         return &type;
     }
 
-    Unk_23f4318();  // 0x7100e7c210
+    Unk_23f4318(void*);  // 0x7100e7c210
     ~Unk_23f4318() override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 };
@@ -35,7 +35,7 @@ public:
         return &type;
     }
 
-    Unk_2404b58();
+    Unk_2404b58(void* a1);
     ~Unk_2404b58() override;
     const Unk_239a418_Type* vf_type() override;
 
@@ -55,7 +55,7 @@ PKMN_OFFSET_ASSERT(Unk_2404b58, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_2404b58, field_98, 0x98);
 
 // 0x7100fd7eb0
-Unk_2404b58::Unk_2404b58() {}
+Unk_2404b58::Unk_2404b58(void* a1) : Unk_23f4318(a1) {}
 
 // 0x7100fd87d0, 0x7100fd8830 (D0), thunks 0x7100fd88a0/0x7100fd8900 (+0x48)
 // and 0x7100fd8980/0x7100fd89e0 (+0x50)

@@ -135,13 +135,15 @@ void Unk_5fb120(Unk_239b4d0* self, Unk_5f2480_Self* pools) {
     }
 }
 
-// NON_MATCHING: scheduling: the original computes the variation's address
-// before it loads the table's address (GOT) and the code type, which gives
-// other registers; here the table's address is loaded first.
-// 0x71005fb340: the program of shader variation `index`.
+// 0x71005fb340: the program of shader variation `index`. The addresses are
+// counted in bytes: with the variation's own type and `->*`, clang adds up
+// the program's offset first.
 Unk_178e150_Shader* Unk_5fb340(Unk_239b2b0_Self* self, s32 index) {
     Unk_5faec0_Container* container = Unk_5faec0_GetContainer(self->field_198.m_ptr);
-    return Unk_5faec0_GetVariation(container, index)->*Unk_239b378[container->field_14];
+    u8* variation = reinterpret_cast<u8*>(container->field_20) +
+                    static_cast<s64>(index) * sizeof(Unk_5faec0_Variation);
+    s64 offset = reinterpret_cast<const s64*>(Unk_239b378)[container->field_14];
+    return *reinterpret_cast<Unk_178e150_Shader**>(variation + offset);
 }
 
 // 0x71005fb390: how many shader variations there are.

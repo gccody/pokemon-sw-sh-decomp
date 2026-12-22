@@ -120,12 +120,13 @@ Unk_1f2da68_Value Unk_241e028::Unk_119bcd0(const Unk_23c1b18_Context& context) {
 }
 
 // 0x710119bf00: plays the sound the owner's model names, if it names one.
-// NON_MATCHING: ordering: the original copies the table's name a word, then
-// two (a load and a store each), where this copies it whole (three loads,
-// then the stores).
 void Unk_241e028::vf9() {
-    Unk_5cfad0_Literal sound =
-        *Unk_1164e60(Unk_765ab0_call(Unk_1108730_getField58(*Unk_1197470(this))));
+    const Unk_5cfad0_Literal* name =
+        Unk_1164e60(Unk_765ab0_call(Unk_1108730_getField58(*Unk_1197470(this))));
+    Unk_5cfad0_Literal sound;
+    sound.field_0 = name->field_0;
+    sound.field_8 = name->field_8;
+    sound.field_10 = name->field_10;
     if (sound.field_8[0] != '\0')
         Unk_1129060(sound.Unk_5cfad0(), Unk_1197110(this));
 }

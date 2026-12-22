@@ -18,6 +18,14 @@ struct qBufferFields {
     int GetWritten() const { return Distance(m_data, m_write); }
     int GetContentSize() const { return Distance(m_read, m_write); }
 
+    // Where the data starts.
+    u64 GetStart() const {
+        if (m_offset != 0) {
+            return reinterpret_cast<u64>(m_offset + m_data);
+        }
+        return reinterpret_cast<u64>(m_data);
+    }
+
     // Moves the positions back to where the data starts.
     void Reset() {
         if (m_offset != 0) {

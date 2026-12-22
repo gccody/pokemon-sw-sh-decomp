@@ -7,7 +7,7 @@
 #include "unsorted/nesthole/Unk_fa2190.h"
 
 // 0x7100fa2190
-Unk_2402180::Unk_2402180() {}
+Unk_2402180::Unk_2402180(void* a1) : Unk_23f4318(a1) {}
 
 // 0x7100fa21e0
 void Unk_2402180::Unk_fa21e0(const Unk_2402180_Refs& refs) {

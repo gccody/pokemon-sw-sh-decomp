@@ -110,7 +110,6 @@ inline void Unk_e80580(Unk_23f4660* view, u32 arg1, u32 arg2) {
 // is done.
 void Unk_eb7730(u64 bar);
 void Unk_eb77f0(u64 bar);
-bool Unk_eb7830(void* bar);
 inline void Unk_eb7730(Unk_23f6118* bar) {
     Unk_eb7730(reinterpret_cast<u64>(bar));
 }

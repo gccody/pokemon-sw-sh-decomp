@@ -48,12 +48,11 @@ void Unk_1100420(void* self, const Unk_1100420_Arg* arg) {
         Unk_1064e60(Unk_24ba5b8, arg->field_10);
 }
 
-// NON_MATCHING: the buffer sits at sp+0x1c, the original's at sp+0x18 (8-aligned)
 // 0x7101100440
 void Unk_1100440(void* self, const Unk_1100440_Arg* arg) {
     if (Unk_27e1870 == nullptr)
         return;
-    char buffer[0x201] = {};
+    alignas(8) char buffer[0x201] = {};
     {
         const char* text = arg->field_48;
         u64 length;

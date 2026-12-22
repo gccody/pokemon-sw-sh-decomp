@@ -17,7 +17,7 @@ public:
         return &type;
     }
 
-    Unk_23f4318();  // 0x7100e7c210
+    Unk_23f4318(void*);  // 0x7100e7c210
     ~Unk_23f4318() override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 };
@@ -63,7 +63,7 @@ static_assert(sizeof(Unk_2402180_Refs) == 0x30, "Unk_2402180_Refs");
 
 class Unk_2402180 : public Unk_23f4318 {
 public:
-    Unk_2402180();
+    Unk_2402180(void* a1);
     ~Unk_2402180() override;
     // Out of line here: src/unsorted/types/Unk_fa24e0.cpp has it.
     const Unk_239a418_Type* vf_type() override;

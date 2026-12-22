@@ -57,7 +57,7 @@ struct Unk_362d20_Owned {
 struct Unk_2380d50_T {
     void** vptr;
     Unk_3a5710_T field_8;
-    Unk_362d20_Owned* field_28[2];
+    u64 field_28[2];  // the two items in the object
     Unk_362d20_Owned** field_38;
     u32 field_40;
     u32 field_44;
@@ -67,8 +67,8 @@ struct Unk_2380d50_T {
 
     // What the array frees its items' memory with: the two in the object
     // aren't freed.
-    void Free(void* items) {
-        if (field_28 != items)
+    void Free(Unk_362d20_Owned** items) {
+        if (static_cast<void*>(reinterpret_cast<Unk_362d20_Owned**>(field_28)) != items)
             Unk_304740(Unk_237e820, items);
     }
 
@@ -86,11 +86,6 @@ PKMN_SIZE_ASSERT(Unk_2380d50_T, 0x48);
 extern void* Unk_2380d50[];
 
 // 0x7100362d20: the destructor.
-// NON_MATCHING: one compare has its operands in the other order (`cmp x21,
-// x8` for `cmp x8, x21`). The function has the name deleting_dtors.cpp
-// declared it with, with a `void*` parameter: the address of the two items
-// in the object is then a cast of a byte offset, which InstCombine puts on
-// the right of a compare; with a typed `this` it stays on the left.
 void Unk_362d20(void* object) {
     Unk_2380d50_T* self = static_cast<Unk_2380d50_T*>(object);
     Unk_SetVtable(self, Unk_2380d50);

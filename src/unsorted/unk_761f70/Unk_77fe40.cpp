@@ -50,7 +50,6 @@ u16 Unk_77ffc0(u8 level, u16 base, u16 iv, u16 ev, u32 nature) {
 }
 
 // 0x7100780040
-// NON_MATCHING: the sum and the level swap registers (w8/w9).
 u16 Unk_780040(u32 species, u8 level, u16 base, u16 iv, u16 ev, u8 hpLevel) {
     if (species == Unk_77fe40_SPECIES_SHEDINJA) {
         return 1;
@@ -59,8 +58,8 @@ u16 Unk_780040(u32 species, u8 level, u16 base, u16 iv, u16 ev, u8 hpLevel) {
         hpLevel = 10;
     }
     f32 rate = Unk_1f0c3e0[hpLevel];
-    u32 hp = static_cast<u16>(level + 10 + (base * 2 + iv + ev / 4) * level / 100);
-    return rate * hp;
+    u16 hp = (base * 2 + iv + static_cast<u32>(ev / 4)) * level / 100 + level + 10;
+    return static_cast<s32>(rate * static_cast<f32>(hp));
 }
 
 // 0x71007800c0

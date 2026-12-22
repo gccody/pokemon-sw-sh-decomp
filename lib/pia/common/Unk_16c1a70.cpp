@@ -70,6 +70,16 @@ PKMN_SIZE_ASSERT(Unk_2460778, 0x48);
 
 namespace nn {
 namespace pia {
+
+// RTTI: N2nn3pia3lan11LanProtocolE: only transport::Protocol's vf8, which is
+// named as its (lib/nx_middleware/class/nn_pia_lan_LanProtocol.cpp).
+namespace lan {
+class LanProtocol {
+public:
+    void vf8();
+};
+}  // namespace lan
+
 namespace mesh {
 
 class SyncClockProtocol : public Unk_2460778 {
@@ -123,14 +133,13 @@ Unk_165e060 SyncClockProtocol::vf7(u64 id) {
     return Unk_2460778::vf7(id);
 }
 
-// 0x71016c1de0
-// NON_MATCHING: the same instructions, but transport::Protocol's vf8 is named as LanProtocol's
-// (_ZN2nn3pia3lan11LanProtocol3vf8Ev, which inherits it) until it's renamed.
+// 0x71016c1de0: transport::Protocol's vf8 is named as LanProtocol's, which
+// inherits it.
 void SyncClockProtocol::vf8() {
     field_98 = 0;
     field_6c = 0;
     field_70 = 0;
-    Unk_2460778::vf8();
+    reinterpret_cast<lan::LanProtocol*>(this)->lan::LanProtocol::vf8();
 }
 
 }  // namespace mesh

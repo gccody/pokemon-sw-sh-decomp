@@ -25,7 +25,7 @@ struct Unk_5ac520 {
     virtual void vf8(f32 arg0, f32 arg1) = 0;
     virtual void vf9(f32 weight, void* arg) = 0;
 
-    Unk_5ac520* field_8;
+    Unk_5ac520* field_8 = nullptr;
     std::vector<Unk_5ac520*, Unk_2771620_Allocator<Unk_5ac520*>> field_10;
     f32 field_40 = 1.0f;
 };

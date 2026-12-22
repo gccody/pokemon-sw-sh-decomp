@@ -26,9 +26,6 @@ bool Unk_15776c0(void* self, nn::nex::ProtocolCallContext* ctx, const Unk_158a2d
     return Unk_15776d0(Unk_Protocol(self, 0x28), ctx, arg2);
 }
 
-// NON_MATCHING: the original destroys the vector's elements through their
-// vtables (slot 0); Unk_158a0f0 in the generated lib/nex/ddl/Streams.h isn't
-// declared polymorphic, so here the destructor is a direct call.
 // 0x71015778b0
 bool Unk_15778b0(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2,
                  const Unk_158a0f0& arg3, bool arg4, void* arg5) {
