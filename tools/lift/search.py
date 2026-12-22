@@ -223,6 +223,7 @@ def sites(e, start: int) -> list[tuple[int, tuple]]:
     out += [(-1, ("param", r)) for r in e.free]
     for k in range(min(sh.flips, 40)):
         out.append((-1, ("flip", k)))
+        out.append((-1, ("each", k)))
     return out
 
 

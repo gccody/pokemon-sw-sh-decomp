@@ -14,6 +14,7 @@ from lift.env import Sig, mangle
 from lift import argblocks, inserts, search, sigs
 from lift.ir import Builder, LiftError
 from lift.ir import Twice
+from lift.instances import INDEX, KEY, REPORT, SEVERAL, TABLE
 from lift.ir import Block
 from lift.shape import Shaper
 from lift.trees import cut, without
@@ -1716,7 +1717,8 @@ def test_signature_refined_by_register():
 
 
 def test_exchange_tried_until_it_succeeds():
-    # u32 c = load; while (!cas(x0, &c, c + 1)) {}: clang writes the first pass in front of the loop
+    # u32 c = count.load(); while (!count.compare_exchange_weak(c, c + 1)) {}: the exchange's result is a flag, and clang
+    # writes the first pass in front of the loop
     def to(op, at, end, reg=0):
         return op | (end - at & 0x7FFFF if op >> 24 != 0x36 and op >> 24 != 0x37 else end - at) << 5 | reg
 
@@ -1729,8 +1731,7 @@ def test_exchange_tried_until_it_succeeds():
              to(0x37000000, 12, 27, 10), *once(10, 9, 13, 23, 24), 0x5280002B, 0x2A0A03E9, to(0x34000000, 21, 13, 11), 0x14000005,
              clrex, 0x2A1F03EB, 0x2A0A03E9, to(0x34000000, 26, 13, 11), RET]
     _, func = lift(words, ["void*"], {"ret": "void"})
-    assert re.search(r"while \(!__atomic_compare_exchange_n\(&?\S+, &c0, c0 \+ 1, true, .*\{\n\s*\}", func)
-    assert func.count("compare_exchange") == 1
+    assert "Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(*self), 1);" in func and "while" not in func
 
 
 def test_chain_of_tests_whose_order_the_frame_tells(monkeypatch):
@@ -2154,7 +2155,7 @@ def test_last_call_of_itself_that_became_a_loop():
     env = {"sig": own, "callees": {ADDR: own}}
     _, func = lift(words, None, **env)
     assert "while" not in func and func.count("Unk_1000(") == 3 and func.count("!= nullptr") == 1
-    _, func = lift(words, None, {"recursion": False}, **env)
+    _, func = lift(words, None, {"recursion": False, "recursed": False}, **env)
     assert "while" in func
 
 
@@ -2510,3 +2511,154 @@ def test_odd_run_of_zeros_is_stored_in_order():
     words = [str_x(31, 0, 0xC8), 0xA90B7C1F, RET]        # not next to each other
     func = lift(words, ["void*"])[1]
     assert func.index("field_c8") < func.index("field_b0")
+
+
+
+
+def test_lookup_in_the_instance_table():
+    # T* p = GetInstance(); return p ? p->field_10 : 0; with an index out of range as good as no instance
+    def bl(i, t):
+        return 0x94000000 | (t - 0x1000 - 4 * i) // 4 & 0x3FFFFFF
+
+    words = [0xA9BE7BFD, 0xA9014FF4, 0x910003FD, 0xD0000014, 0xF9400294, 0xD0000008, 0xF9400508, 0x39400108, 0x91006293,
+             0x340001E8, 0xD0000008, 0xF9400908, 0xF9400100, bl(13, INDEX), 0xB9400008, 0x34000128, 0xF940528A, 0xA9402949,
+             0xCB09014A, 0x9343FD4A, 0xEB08015F, 0x540000E9, 0xF8687928, 0x91004113, 0xF9400268, 0xB4000108, 0xB9401100,
+             0x14000007, 0x528008E1, 0x320313E2, 0x2A1F03E3, 0xAA1F03E0, bl(32, REPORT), 0x2A1F03E0, 0xA9414FF4,
+             0xA8C27BFD, RET]
+    env = {"callees": {BASE + INDEX: Sig("Unk_6a5230", ["void*"]), BASE + REPORT: Sig("Unk_15b8dc0", ["void*", "u32", "u32", "u32"])},
+           "got": {BASE + 0x3000: BASE + TABLE, BASE + 0x3008: BASE + SEVERAL, BASE + 0x3010: BASE + KEY}}
+    text, func = lift(words, [], {"ret": "x0"}, **env)
+    assert "p0 = Unk_GetInstance<Unk_1000_S0, 0x18>();" in func and "p0->field_10" in func
+    assert "Unk_15b8dc0" not in func and "inline T* Unk_GetInstance() {" in text
+
+
+def test_call_through_the_vtable_of_a_member():
+    # self->field_8.vf2(), whose class is written with `subs`
+    words = [0xF8408C08, 0xF9400901, 0xD61F0020]
+    _, func = lift(words, ["void*"])
+    assert "reinterpret_cast<" in func
+    text, func = lift(words, ["void*"], {"subs": True})
+    assert "(&self->field_8)->vf2();" in func and "virtual void vf2();" in text
+
+
+def test_function_that_ends_by_calling_itself():
+    # void visit(Node* n, bool all) { g(n); if (n->child) visit(n->child, true); if (all && n->next) visit(n->next, true); }
+    words = [0xA9BE4FF4, 0x2A0103F4, 0xAA0003F3, 0xA9017BFD, 0x910043FD, 0xAA1303E0, 0x940003FA, 0xF9400260,
+             0xB4000060, 0x320003E1, 0x97FFFFF6, 0x36000094, 0xF9400673, 0x320003F4, 0xB5FFFEF3, 0xA9417BFD,
+             0xA8C24FF4, 0xD65F03C0]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"]), ADDR: Sig("Unk_1000", ["void*", "bool"])}}
+    _, func = lift(words, ["void*", "bool"], {"ret": "void"}, **env)
+    assert func.count("Unk_1000(") == 3 and "for (" not in func and "while" not in func
+    _, func = lift(words, ["void*", "bool"], {"ret": "void", "recursed": False, "recursion": False}, **env)
+    assert func.count("Unk_1000(") == 2 and ("for (" in func or "while" in func)
+
+
+def test_member_through_the_address_a_call_got():
+    # Kind* k = static_cast<Kind*>(&self->field_50); if (is_kind(k)) k->field_f0 = 0;
+    words = [0xF81E0FF3, 0x91014013, 0xAA1303E0, 0xA9017BFD, 0x910043FD, 0x940003FB, 0x34000040, 0xB900F27F,
+             0xA9417BFD, 0xF84207F3, 0xD65F03C0]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="u32")}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "->field_f0 = 0;" in func
+    _, func = lift(words, ["void*"], {"ret": "void", "parts": False}, **env)
+    assert "->field_140 = 0;" in func
+
+
+def test_search_that_ends_with_the_end():
+    # r = [&] { for (It it = {begin}; it.item != end; ++it) { if (*it) g(it); if (g(it)) g(it); if (g(it)) return it; }
+    #     return It{end}; }().item; if (r != self->end) g(r);
+    words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0xA9405413, 0xAA0003F4, 0x910083FD, 0xEB1302BF, 0x54000200,
+             0xB9400268, 0x34000068, 0xAA1303E0, 0x940003F5, 0xAA1303E0, 0x940003F3, 0x36000060, 0xAA1303E0,
+             0x940003F0, 0xAA1303E0, 0x940003EE, 0x370000A0, 0x91001273, 0x17FFFFF1, 0xD65F03C0, 0xAA1503F3,
+             0xF9400688, 0xEB13011F, 0x540000C0, 0xAA1303E0, 0xA9427BFD, 0xA9414FF4, 0xF84307F5, 0x140003E1,
+             0xA9427BFD, 0xA9414FF4, 0xF84307F5, 0xD65F03C0]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*"], ret="bool")}}
+    text, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "struct Unk_Iterator" in text and "it.item != p1; ++it) {" in func and "return it;" in func and "{p1};" in func
+    _, func = lift(words, ["void*"], {"ret": "void", "ended": False, "goto": True}, **env)
+    assert "it.item" not in func
+
+
+def test_step_to_the_next_node_of_a_map():
+    # for (auto& x : *map) g(x.second);
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0xF8408674, 0x14000002, 0xAA0903F4, 0xEB13029F,
+             0x540002A0, 0xB9402280, 0x940003F6, 0xF9400688, 0xB40000A8, 0xAA0803F4, 0xF9400108, 0xB5FFFFC8,
+             0x17FFFFF7, 0xAA1403E8, 0xF8410D09, 0xF940012A, 0xEB14015F, 0x54FFFE20, 0xF9400109, 0xAA0903E8,
+             0xF8410D14, 0xF940028A, 0xEB09015F, 0x54FFFF61, 0x17FFFFEB, 0xA9417BFD, 0xA8C24FF4, 0xD65F03C0]
+    text, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["u32"])})
+    assert func.count("std::__1::__tree_next_iter<") == 1 and "#include <map>" in text and "field_10" not in func
+
+
+def test_copies_of_a_return_that_a_comparison_picks():
+    # T* p = self->field_18 != nullptr ? self->field_20 : nullptr; return p == nullptr ? self->field_30 : p;
+    words = [0xF9400C08, 0xB40000C8, 0xF9401008, 0x9100C009, 0xF100011F, 0x9A880120, RET, 0xAA1F03E8, 0x9100C009, 0xF100011F,
+             0x9A880120, RET]
+    _, func = lift(words, ["void*"], {"ret": "x0"})
+    assert func.count("return") == 1 and "0 == 0" not in func
+
+
+def test_count_whose_old_value_ends_the_loop():
+    # if (n != 0) do { *p++ = g(0xff); } while (n-- != 1);
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xB4000102, 0xAA0203F3, 0xAA0103F4, 0x52801FE0, 0x940003F9,
+             0xF1000673, 0x38001680, 0x54FFFF81, 0xA9417BFD, 0xA8C24FF4, 0xD65F03C0]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"], ret="u32")}}
+    _, func = lift(words, ["void*", "void*", "u64"], {"ret": "void", "olds": True, "rets": False}, **env)
+    assert re.search(r"\} while \((\w+)-- != 1\);", func) and "!= 0);" not in func
+    _, func = lift(words, ["void*", "void*", "u64"], {"ret": "void", "rets": False}, **env)
+    assert "-- != 1" not in func
+
+
+def test_copies_of_a_loop_test_that_adds():
+    # do { if (*p) g(p); else { *p = n; g(p); } p += 4; } while (p + n != 0);, each arm with its own test
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xB4000221, 0xAA0003F3, 0xD37BE834, 0xF9400268, 0xB40000E8,
+             0xAA1303E0, 0x940003F7, 0x91008273, 0xAB140268, 0x54FFFF41, 0x14000007, 0xF9000274, 0xAA1303E0,
+             0x940003F0, 0x91008273, 0xAB140268, 0x54FFFE61, 0xA9417BFD, 0xA8C24FF4, 0xD65F03C0]
+    _, func = lift(words, ["void*", "u64"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert func.count("while (") == 1 and "goto" not in func
+
+
+def test_table_indexed_by_the_wide_copy_of_what_is_tested(monkeypatch):
+    # and w8, w0, #0xff; cmp w8, #3; b.hi end; and x8, x0, #0xff; ldrsw x8, [table, x8, lsl #2]; ...
+    words = [0x12001C08, 0x71000D1F, 0x54000128, 0x92401C08, 0xD0000009, 0x91000129, 0xB8A87928, 0x8B090108,
+             0xD61F0100, 0x528000A0, 0x140003F6, 0xD65F03C0, 0x52800120, 0x140003F3, 0x52800420, 0x140003F1,
+             0x528000E0, 0x140003EF]
+    table = struct.pack("<4i", *(0x1000 + 4 * k - 0x3000 for k in (9, 12, 14, 16)))
+    init = Env.__init__
+
+    def with_table(self, *args, **kw):
+        init(self, *args, **kw)
+        self.img = bytes(0x3000) + table
+    monkeypatch.setattr(Env, "__init__", with_table)
+    _, func = lift(words, ["u32"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["u32"])})
+    assert dict(re.findall(r"case (\w+):\n\s+Unk_2000\((\w+)\);", func)) == {"0": "5", "1": "9", "2": "0x21", "3": "7"}
+
+
+def test_variable_that_a_path_leaves_unset():
+    # int v; bool set = g(s); if (set) v = s->a; g(s); return set ? v : s->b;
+    words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xAA0003F3, 0x940003FB, 0x36000080, 0xB9400274,
+             0x52800035, 0x14000002, 0x2A1F03F5, 0xAA1303E0, 0x940003F4, 0x34000075, 0x2A1403E0, 0x14000002,
+             0xB9400660, 0xA9427BFD, 0xA9414FF4, 0xF84307F5, 0xD65F03C0]
+    _, func = lift(words, ["void*"], {"ret": "x0"}, callees={CALLEE: Sig("Unk_2000", ["void*"], ret="bool")})
+    v = re.search(r"^    u32 (\w+);$", func, re.M)[1]
+    assert func.count(f"{v} = ") == 1 and "init" not in func
+
+
+def test_result_used_only_less_one_as_a_byte():
+    # if (static_cast<u8>(g() - 1) <= 1) g(5);
+    words = [0xA9BF7BFD, 0x910003FD, 0x940003FE, 0x51000408, 0x12001D08, 0x7100051F, 0x54000068, 0x528000A0,
+             0x940003F8, 0xA8C17BFD, 0xD65F03C0]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"])}}
+    decls, func = lift(words, ["u32"], {"ret": "void", "rets": False}, **env)
+    assert "u8 Unk_2000(" in decls and "static_cast<u8>(" in func
+
+
+def test_what_follows_an_if_in_each_arm():
+    # s->p->b = *k == 1 ? s->c : s->a; s->p->d = true;, whose loads clang only leaves apart when each arm stores its own
+    words = [0xB9400029, 0xF9400008, 0x7100053F, 0x54000061, 0xB9400C09, 0x14000002, 0xB9400809, 0xB9009109,
+             0x52800029, 0x39023109, 0xD65F03C0]
+    _, func = lift(words, ["void*", "void*"], {"ret": "void"})
+    assert func.count("field_8c = ") == 1
+    _, func = lift(words, ["void*", "void*"], {"ret": "void", "each": 1})
+    assert func.count("field_8c = ") == 2 and func.count("field_90 = ") == 2
+    _, func = lift(words, ["void*", "void*"], {"ret": "void", "mut": (("each", 0),)})
+    assert func.count("field_8c = ") == 2

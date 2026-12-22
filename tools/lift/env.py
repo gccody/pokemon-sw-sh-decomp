@@ -27,6 +27,7 @@ from .spawns import signature as spawned  # noqa: E402
 
 IMPORTS = 0x9000000000       # addresses that stand for other modules' objects
 # SDK types passed by value in a register: name -> (its register's type, its declaration)
+RET = 0xD65F03C0
 EMPTY_STRING = 0x1B015DE     # what every `""` in game code points at
 BYVALUE = {"nn::os::TlsSlot": ("u32", "struct TlsSlot {\n    u32 _innerValue;\n};\n"),
            "nn::os::Tick": ("s64", "struct Tick {\n    s64 tick;\n};\n"),
@@ -1098,7 +1099,8 @@ class Env:
         return self._x8[r]
 
     def find_noreturns(self):
-        """The callees some function ends in a `bl` to."""
+        """The callees some function ends in a `bl` to. One with a `ret` comes back: where such a call is
+        the last instruction, what the caller does after it is undefined (Pia's reported errors)."""
         out = {}
         for a, s in self.functions:
             if s < 4 or a + s > self.text_end:
@@ -1109,7 +1111,7 @@ class Env:
                 d = d - (1 << 26) if d & (1 << 25) else d
                 t = a + s - 4 + 4 * d
                 out[t] = out.get(t, 0) + 1
-        return set(out)
+        return {t for t in out if RET not in struct.unpack_from(f"<{self.sizes.get(t, 0) // 4}I", self.img, t)}
 
     def returns_value(self, addr: int) -> bool:
         """Whether a caller reads x0 after calling the function."""

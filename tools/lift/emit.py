@@ -14,6 +14,8 @@ from .ir import OBJECT, Builder, LiftError, Twice, Val
 from .layouts import plain
 from .names import IMPORTED
 from .shape import Shaper
+from .counts import COUNT_BY
+from .instances import INDEX, INSTANCE, KEY, REPORT, SEVERAL, TABLE
 from .held import HELD, LOCK_IF, LOCK_KNOWN, LOCK as LOCK_WITH
 from .locks import LOCK
 from .codes import RESULT_CODE, Codes
@@ -96,7 +98,7 @@ GROW = """inline u64 Unk_Grow(u64 capacity) {
 BLOCK16 = "template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };"
 HELPERS = {"Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
-           "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE}
+           "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY}
 
 
 COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
@@ -292,7 +294,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                         and v.a[0] is self.f.args.get("x0"):
                     s.vt = tuple(o for o, _ in self.env.groups[g])
                 continue
-            if v.op == "load" and v.imm[0] == 0 and v.imm[1] == 8 and self.is_vptr(v):
+            if v.op == "load" and (v.imm[0] == 0 or self.opts.get("subs")) and v.imm[1] == 8 and self.is_vptr(v):
                 self.struct(v.a[0])
                 continue
             if v.op in ("copy16", "clear"):
@@ -322,6 +324,14 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 continue
             if v.op == "text":
                 self.name_struct(self.struct(v.a[0]), f"char[{v.imm[1]}]")
+                continue
+            if v.op == "instance":
+                self.node(v).ptr = self.instanced = True
+                continue
+            if v.op == "treenext":
+                self.node(v).ptr = self.treed = True
+                self.struct(v.a[0])
+                self.union(self.node(v), self.node(v.a[0]))
                 continue
             if v.op in ("hash", "ismember"):
                 self.node(v.a[0]).ptr = True
@@ -484,6 +494,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                         self.union(s.sub[off], self.node(v))
                     else:
                         s.sub[off] = self.node(v)
+                    if v.n in self.shape.parts_of and off % 8 == 0 and self.subfits(s, off) and off not in s.vt:
+                        # not some bytes: clang adds up the offsets from the address of those
+                        s.fields.setdefault((off, 8), T())
         for x, y in self.later:
             if self.opts.get("rings", True) and (rings.apart(self, x, y) or rings.apart(self, y, x)):
                 continue
@@ -604,6 +617,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
     def elements(self):
         """Structs reached by indexing get the array's stride; `starts`: where in the
         array's object it begins."""
+        self.next_elements()
         self.fold()
         by = {}
         for v in self.vals:
@@ -631,6 +645,23 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 st.sub = {a - o: t for a, t in st.sub.items()}
             st.stride = k
             self.starts[v.n] = o, e
+
+    def next_elements(self):
+        """`p + 1` of a pointer that steps by one element elsewhere is the next element, not a member after the first."""
+        for v in self.adds:
+            b, off = v.a[0], v.a[1].imm
+            if v.n not in self.t or b.n not in self.t or self.node(b).st is None or b.op in ("got", "addr", "local", "sret", "rebase"):
+                continue
+            s = self.struct(b)
+            if not s.stride or off >> 63 or off % s.stride or off not in s.sub or s.virt or s.vt or s.named or s.ref or s.nests \
+                    or any(o % s.stride + z > s.stride for o, z in s.fields) or any(o % s.stride for o in s.sub):
+                continue
+            t = self.find(s.sub[off])
+            x = self.sfind(t.st) if t.st is not None else None
+            if x is not None and x is not s and (x.virt or x.vt or x.named or x.ref or x.sub or any(o + z > s.stride for o, z in x.fields)):
+                continue
+            del s.sub[off]
+            self.union(self.node(b), self.node(v))
 
     def fold(self):
         """A pointer that steps by less than what's read through it points to an array."""
@@ -807,8 +838,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 ms.add("s8" if u.imm == 8 else "s16")
             elif u.op == "store" and u.a[1] is v and u.a[0] is not v and u.imm[1] < 4 and len(u.a) == 2:
                 ms.add(UT[u.imm[1]])
-            elif u.op == "trunc":
-                m = self.low_uses(u)
+            elif u.op == "trunc" or u.op in ("add", "sub") and u.a[0] is v and u.a[1].op == "const" and u.w == 4:
+                m = self.low_uses(u)        # `sub w8, w0, #1 ; and w8, w8, #0xff`: a u8 less 1
                 if m is None:
                     return None
                 ms.add(m)
@@ -1658,6 +1689,12 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             self.helpers.add("Unk_Hash")
             more = "" if a[1].op == "const" and a[1].imm == BASIS else ", " + ex(a[1], "u64")[0]
             return f"Unk_Hash({ex(a[0], 'const char*')[0]}{more})", 16, "u64"
+        if op == "instance":
+            ty = self.vtype(v)
+            return f"Unk_GetInstance<{ty[:-1]}, {v.imm:#x}>()", 16, ty
+        if op == "treenext":
+            ty, base = self.vtype(v), "std::__1::__tree_node_base<void*>*"
+            return f"reinterpret_cast<{ty}>(std::__1::__tree_next_iter<std::__1::__tree_end_node<{base}>*>(reinterpret_cast<{base}>({ex(a[0], ty)[0]})))", 16, ty
         if op == "getter":
             self.getters.add(v.imm)
             root = v.imm == "Unk_239a418_RootType"
@@ -1668,6 +1705,11 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             at, ty = f"&{lhs[0]}", lhs[2]
             if kind == "load":
                 return f"__atomic_load_n({at}, __ATOMIC_{order})", 16, ty
+            if kind == "counted":
+                self.helpers.add("Unk_CountBy")
+                ty = ty if SIZE.get(ty) == size and size >= 4 and ty != "f32" and ty != "f64" else UT[size]
+                k = a[1].imm - (a[1].imm >> 8 * size - 1 << 8 * size)
+                return f"Unk_CountBy<{ty}>(reinterpret_cast<std::atomic<{ty}>&>({lhs[0]}), {k})", 16, ty
             y = ex(a[1], ty)
             if kind == "store":
                 return f"__atomic_store_n({at}, {y[0]}, __ATOMIC_{order})", 16, "void"
@@ -1883,6 +1925,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             if sizes:
                 ft = self.ftype(s, off, sizes[0])
                 e = (f"&{pre}{self.fname(s, off, sizes[0])}", 15, ft + "*")
+            elif (nm := self.subobject(s, off)) is not None:
+                e = (f"&{pre}field_{off:x}", 15, nm + "*")
             elif self.subfits(s, off):
                 e = (f"{pre}field_{off:x}", 16, "u8*")
             else:
@@ -1896,6 +1940,28 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         if off < (8 if s.virt or s.vt else 0) or off in s.vt:
             return False
         return not any(o < off < o + z and self.fits(s, o, z) for (o, z) in s.fields)
+
+    def subobject(self, s, off):
+        """The class of the member at off, of which only the address is taken, if it has virtual functions and room:
+        `(&p->field_48)->vf2()`
+        (`p->field_48.vf2()` calls the class's own). A cast of the address of some bytes there is another value in the IR, and
+        whether clang takes a null p for impossible depends on what reads the address first."""
+        if not self.opts.get("subs") or s.stride or off % 8 or not self.subfits(s, off):
+            return None
+        x = self.sfind(t.st) if (t := self.find(s.sub[off])).st is not None else None
+        if x is None or x is s or not x.virt or x.vt or x.named or x.ref or x.stride or x.scalar:
+            return None
+        end = off + self.extent_of(x)
+        after = [o for o in (*(o for o, _ in s.fields), *s.sub, *s.nests) if o > off]
+        return None if after and min(after) < end or s.extent and end > s.extent else self.sname(x)
+
+    def extent_of(self, s, depth=0) -> int:
+        """The size the placeholder class s will have."""
+        end = max([8, s.extent or 0, *(o + n for o, n in s.fields), *(o + 8 for o in s.sub)])
+        for o, t in s.sub.items():
+            if (x := self.find(t).st) is not None and depth < 8:
+                end = max(end, o + self.extent_of(self.sfind(x), depth + 1))
+        return end + 7 & ~7
 
     def vtype(self, v):
         """The C++ type of v's local or expression."""
@@ -2567,7 +2633,7 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 out.append(self.new_object(s[1], f"new ({e[0]}) {self.env.class_name(g)}", self.env.class_name(g), here))
             elif k == "atomic":
                 v = s[1]
-                if v.imm[2] == "cas":
+                if v.op == "atomic" and v.imm[2] == "cas":
                     out += self.cas(v, here)
                     continue
                 out.append(("text", self.inline(v)[0] + ";", here))
@@ -2948,6 +3014,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         self.casok = {}
         self.results = {}           # structs returned in registers: name -> definition
         self.helpers = set()        # refs.py's functions
+        self.instanced = False      # whether NEX's instances are looked up (instances.py)
+        self.treed = False          # whether it goes from a node of a map to the next (successors.py)
         self.classy = False
         self.getters = set()
         self.own_getter = None      # this function's body, when it's one of them
@@ -3619,7 +3687,32 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         block(out, "    ", ())
         for v in self.shape.all:
             if v.n in self.shape.finds and v.op == "phi":
-                lines = self.iterated(lines, self.phi_name(v)[0])
+                lines = self.iterated(lines, self.phi_name(v)[0], v.n in self.shape.ends)
+        return self.counted_down(lines) if self.opts.get("olds") else lines
+
+    @staticmethod
+    def counted_down(lines):
+        """`do { ... } while (n-- != 1);` for `--n; } while (n != 0);`: clang compares the old value then (`subs`; `b.ne`)."""
+        lines, i = list(lines), 1
+        while i < len(lines):
+            m = re.fullmatch(r"( *\} while \()(\w+) != 0\);", lines[i])
+            s = lines[i - 1].strip()
+            if m is None or not re.fullmatch(rf"--{m[2]};|{m[2]} = \w+(?: - 1)?;", s):
+                i += 1
+                continue
+            v, gone = m[2], [i - 1]
+            if (t := re.fullmatch(rf"{v} = (\w+);", s)) is not None:
+                at = [k for k, x in enumerate(lines) if re.search(rf"\b{t[1]}\b", x)]
+                if len(at) != 2 or not re.fullmatch(rf" *\w+ {t[1]} = {v} - 1;", lines[at[0]]):
+                    i += 1
+                    continue
+                gone.append(at[0])
+            elif s != f"--{v};" and s != f"{v} = {v} - 1;":
+                i += 1
+                continue
+            lines[i] = f"{m[1]}{v}-- != 1);"
+            lines = [x for k, x in enumerate(lines) if k not in gone]
+            i -= len(gone) - 1
         return lines
 
     def outlined(self, lines):
@@ -3662,13 +3755,13 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                 first, low = at, self.offsets[nm]
         return {**{nm: decl[nm] for nm in reversed(names)}, **{nm: x for nm, x in decl.items() if nm not in self.offsets}}
 
-    def iterated(self, lines, nm):
+    def iterated(self, lines, nm, ends=False):
         """The loop that looks for `nm` as an inlined function that returns an iterator: clang keeps
         the pointer of an iterator returned in a register apart from the one it steps."""
         name = re.compile(rf"\b{re.escape(nm)}\b")
-        first = next((i for i, x in enumerate(lines) if re.fullmatch(rf"\s*[\w:<>]+\* {re.escape(nm)} = .*;", x)), None)
+        first = next((i for i, x in enumerate(lines) if re.fullmatch(rf"\s*[\w:<>]+\*+ {re.escape(nm)} = .*;", x)), None)
         if first is None:
-            return lines
+            return self.searched(lines, nm) if ends else lines
         ind = lines[first][:len(lines[first]) - len(lines[first].lstrip())]
         i = next((i for i in range(first + 1, len(lines)) if lines[i].startswith(ind + "for (;;)")
                   or lines[i].startswith(ind + "while (")), None)
@@ -3683,10 +3776,40 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         inner = ["    " + (x.replace(step, "++it;") if x.strip() == step else name.sub("it.item", x)) for x in inner]
         if not any(x.strip() == "++it;" for x in inner):
             return lines
+        if ends:
+            return self.searched(lines, nm)
         self.iterators = True
         return [*lines[:first], *lines[first + 1:i], f"{ind}{head} {nm} = [&] {{",
                 f"{ind}    Unk_Iterator<{head[:-1]}> it = {{{init}}};", *inner, f"{ind}    return it;",
                 f"{ind}}}().item;", *lines[j + 1:]]
+
+    def searched(self, lines, nm):
+        """The loop that looks for `nm` up to an end as `std::find_if`, which gives back the end where there is nothing."""
+        name = re.compile(rf"(?<![.>\w]){re.escape(nm)}\b")
+        cut = rf"(?:{re.escape(nm)} [!=]= (\w+)|(\w+) [!=]= {re.escape(nm)})"
+        for i, x in enumerate(lines):
+            m = re.fullmatch(rf"( *)(?:while \({cut}\) \{{|for \(;;\) \{{)", x)
+            if m is None:
+                continue
+            ind, j = m[1], lines.index(m[1] + "}", i)
+            inner, end = lines[i + 1:j], m[2] or m[3]
+            if end is None:
+                n = re.fullmatch(rf" *if \({cut}\) \{{", inner[0])
+                if n is None or inner[1].strip() != "break;" or inner[2].strip() != "}":
+                    continue
+                inner, end = inner[3:], n[1] or n[2]
+            step = f"{nm} = {nm} + 1;"
+            if inner[-1].strip() != step or any(re.search(r"\b(return|goto|continue|for|while|do|switch)\b", x) for x in inner) or any(
+                    re.search(rf"^ *(?:{re.escape(nm)}|{end}) = ", x) for x in inner[:-1]):
+                return lines
+            ty = self.types.get(nm)
+            if ty is None or ty[-1] != "*":
+                return lines
+            inner = ["    " + name.sub("it.item", x).replace("break;", "return it;") for x in inner[:-1]]
+            it, self.iterators = f"Unk_Iterator<{ty[:-1]}>", True
+            return [*lines[:i], f"{ind}{nm} = [&] {{", f"{ind}    for ({it} it = {{{nm}}}; it.item != {end}; ++it) {{", *inner, f"{ind}    }}",
+                    f"{ind}    return {it}{{{end}}};", f"{ind}}}().item;", *lines[j + 1:]]
+        return lines
 
     def decl(self, ty, nm):
         if ty.startswith("char["):
@@ -3765,6 +3888,10 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
         elif self.plan is not None:
             self.member_class(d)
         d.bodies = d.bodies | self.outlines
+        if self.instanced:
+            d.bodies = {"Unk_GetInstance": INSTANCE, **d.bodies}
+            for t, ret in ((INDEX, "u32*"), (REPORT, "void")):
+                self.callees[self.env.base + t] = self.env.callee(self.env.base + t), ret
         for t, (cal, rt) in self.callees.items():
             nr = "[[noreturn]] " if self.env.noreturn(t) else ""
             if cal.cls:
@@ -3798,6 +3925,9 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             d.ext[g] = f"extern {ty} {g}{hid};" if g != "__dso_handle" else f'extern "C" void* {g}{hid};'
             if "::" in g:           # another module's
                 d.ext[g] = self.in_namespace(f"extern const {ty} {g};", g)
+        if self.instanced:
+            for at, ty in ((TABLE, "u8"), (SEVERAL, "u8"), (KEY, "void*")):
+                d.ext.setdefault(f"Unk_{at:x}", f"extern {ty} Unk_{at:x};")
         if self.shape.spawned:
             d.raw |= self.shape.spawned
             d.raw["Unk_239a418_StepRefs"] = STEP
@@ -3853,6 +3983,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             d.raw[nm] = HELPERS[nm]
         for nm in self.nodes:
             d.raw[nm] = rings.text(nm)
+        if "Unk_CountBy" in self.helpers:
+            d.includes.add("<atomic>")
         if self.classy or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
             d.raw["Unk_239a418_Count"] = COUNT
         if self.funcs:
@@ -3863,6 +3995,8 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
             d.includes.add("<typeinfo>")
         if self.algorithms:
             d.includes.add("<algorithm>")
+        if self.treed:
+            d.includes.add("<map>")
         if self.iterators:
             d.raw["Unk_Iterator"] = ITERATOR
         if self.blocks:
@@ -3986,6 +4120,10 @@ class Emitter(Creators, Ctors, Blocks, Results, Placed, Owners, Codes, Titles, M
                     x.items[off] = (size, flags_text(x.items[off][1], off, size, s.flags[off, size]))
         for o in sorted(s.sub):
             if o not in x.items and self.subfits(s, o) and o > 0 and not (s.stride and not o % s.stride):
+                if (nm := self.subobject(s, o)) is not None:
+                    x.items[o] = (self.extent_of(self.sfind(self.find(s.sub[o]).st)), f"{nm} field_{o:x}")
+                    x.needs.add(nm)
+                    continue
                 x.items[o] = (0, f"u8 field_{o:x}")
         x.nests, x.aligned = dict(s.nests), set(s.aligned)
         if s.rings:
@@ -4412,6 +4550,7 @@ class Decls:
                     done.add(m)
             done.add(n)
             out.append(t)
-        out += self.ext.values()
+        # what <map> has is declared there
+        out += [x for x in self.ext.values() if "<map>" not in self.includes or not re.search(r" __tree_\w+\(", x)]
         out += self.bodies.values()
         return "\n".join(out)
