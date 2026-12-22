@@ -9,8 +9,8 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
+from lift import search, sigs
 from lift.ir import Builder, LiftError
-from lift import search
 from lift.names import parse
 
 BASE = 0x7100000000
@@ -56,6 +56,9 @@ class Env:
         return False
 
     def returns_value(self, addr):
+        return False
+
+    def returns_nothing(self, addr):
         return False
 
     def is_rodata(self, a):
@@ -953,3 +956,59 @@ def test_layout_of_a_class_by_its_definition(tmp_path):
 def test_declarations_that_only_fit_the_global_namespace():
     text = "#include <new>\nvoid operator delete[](void*);\ninline void* operator new(u64, void* p) { return p; }\nvoid f();\n"
     assert search.GLOBAL.sub("", text) == "#include <new>\nvoid f();\n"
+
+
+def mov_x(rd, rm):
+    return 0xAA0003E0 | rm << 16 | rd
+
+
+def test_two_results_are_a_pair():
+    # x1 = self->field_8 ; x0 = self->field_0
+    decls, func = lift([ldr_x(1, 0, 8), ldr_x(0, 0, 0), RET], ["void*"])
+    assert func.startswith("Unk_1000_Return Unk_1000(") and "return {" in func
+    assert "struct Unk_1000_Return {" in decls
+    _, func = lift([ldr_x(1, 0, 8), ldr_x(0, 0, 0), RET], ["void*"], {"pairs": False})
+    assert func.startswith("u64 Unk_1000(")
+
+
+def test_argument_put_back_is_passed_on():
+    # x9 = a1 ; x1 = x9 for the call through self->field_8's vtable, though a1 never left x1
+    words = [mov_x(9, 1), ldr_x(0, 0, 8), ldr_x(8, 0, 0), ldr_x(8, 8, 0x10), mov_x(1, 9), 0xD61F0100]
+    _, func = lift(words, ["void*", "u64"])
+    assert "->vf2(a1);" in func
+    _, func = lift([w for w in words if w != mov_x(1, 9)], ["void*", "u64"])
+    assert "->vf2();" in func
+
+
+def test_member_of_an_array_element():
+    # x8 = a1 << 4 ; w0 = *(u32*)(a0 + x8): the first member of 16 bytes
+    decls, func = lift([0xD37CEC28, 0xB8686800, RET], ["void*", "u64"])
+    assert "[a1].field_0" in func and "<< 4" not in func
+
+
+def test_what_callers_show_of_a_signature():
+    bl_, movz = 0x94000000, 0x52800101      # mov w1, #8
+    zero_w, zero_x = 0x2A1F03E1, 0xAA1F03E1
+    assert sigs.arguments([bl_, zero_w, mov_x(0, 19), bl_], 3) == ({1: sigs.ZERO_W, 0: sigs.MOVE_X}, 2)
+    assert sigs.arguments([RET, movz, bl_], 2) == ({1: sigs.CONST}, sigs.ANY)
+    # read back, written first, not told
+    assert sigs.result([bl_, mov_x(19, 0), RET], 0) is True
+    assert sigs.result([bl_, ldr_x(0, 19, 8), RET], 0) is False
+    assert sigs.result([bl_, RET], 0) is None
+    calls = [(0, *sigs.arguments([bl_, mov_x(0, 19), w, bl_], 3), False) for w in (zero_w, movz)]
+    assert sigs.widths(["void*", "u64"], 0, calls) == ["void*", "u32"]
+    assert sigs.extended(["void*", "f32"], 0, calls) == ["void*", "u32", "f32"]
+    assert sigs.nothing(calls)
+    wide = [(0, *sigs.arguments([bl_, mov_x(0, 19), zero_x, bl_], 3), None)]
+    assert sigs.widths(["void*", "u32"], 0, wide) == ["void*", "u64"]
+    assert sigs.widths(["void*", "u32"], 0, wide + calls) == ["void*", "u32"]
+
+
+def test_loop_variables_in_clang_s_order():
+    # x9 = a0 and x8 = a1 (or the other way round), then do { *x8++ = *x9++; } while (x9 != a2)
+    step = [ldr_x(10, 9, 0), str_x(10, 8, 0), add_x(9, 9, 8), add_x(8, 8, 8), 0xEB02013F, 0x54FFFF61, RET]
+    first = []
+    for words in ([mov_x(9, 0), mov_x(8, 1)], [mov_x(8, 1), mov_x(9, 0)]):
+        _, func = lift(words + step, ["void*", "void*", "void*"], {"ivs": False})
+        first.append([x.split("=")[1].strip() for x in func.splitlines() if re.match(r"    \w+\*+ p\d = \w+;", x)])
+    assert first[0] == first[1][::-1] and len(first[0]) == 2

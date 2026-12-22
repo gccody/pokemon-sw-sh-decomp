@@ -6,7 +6,7 @@ import pickle
 import re
 import struct
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -18,7 +18,7 @@ from nx import argregs as A  # noqa: E402
 from nx.module import DynInfo  # noqa: E402
 from nx.nso import Nso  # noqa: E402
 
-from . import layouts, names  # noqa: E402
+from . import layouts, names, sigs  # noqa: E402
 from .names import IMPORTED, IMPORTS_AT  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
@@ -294,8 +294,13 @@ class Env:
         self.helpers = {}           # (helper, class) -> its "address"
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
+        self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
+        self.calls = self.sites()
+        for a in self.inferred:
+            if a in self.calls:
+                self.inferred[a] = self.shown(self.inferred[a], 0, a)
         self.structors()
         self.destructors()
 
@@ -582,6 +587,53 @@ class Env:
         return self.returns.get(addr)
 
     # ---- signatures of functions without a name
+    def sites(self):
+        """What sigs.py reads from every call."""
+        p = CACHE / "lift-calls.pickle"
+        if p.exists():
+            return pickle.loads(p.read_bytes())
+        out = sigs.sites(self.img, self.functions, self.text_end)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(pickle.dumps(out))
+        return out
+
+    def shown(self, types, first, a):
+        """The parameter types of the function at a as its calls show them (sigs.py)."""
+        return sigs.extended(sigs.widths(types, first, self.calls[a]), first, self.calls[a])
+
+    def matched_callers(self, a):
+        """The arguments of the calls of a in functions that match."""
+        return [c for c in self.calls.get(a, ()) if self.by_addr[c[0]].status == "O"]
+
+    def retype(self, a, types) -> bool:
+        """Another parameter list for the named placeholder at a, unless a caller that matches passes something
+        that it would change."""
+        f = self.by_addr[a]
+        s = self.own(a + BASE)
+        m = re.match(r"_Z(?:N(?:\d+\w*?)?)?\d+Unk_[0-9a-f]+", f.name)
+        if not m or s.variadic or s.targs or s.kind == "dtor" or types == s.params:
+            return False
+        good = self.matched_callers(a)
+        if len(types) != len(s.params) and good:
+            return False
+        first = 1 if s.cls and not s.static else 0
+        regs = Sig("", types, "x" if first else None).regs()[first:]
+        for r, x, y in zip(regs, s.params, types):
+            if y == "bool" and x != y and any(c[1].get(int(r[1:])) not in (sigs.CONST, sigs.ZERO_W) for c in good):
+                return False
+        if f.status == "O" and not any(self.by_addr[c[0]].status != "O" for c in self.calls.get(a, ())):
+            return False
+        self.retyped[a] = types
+        return True
+
+    def renamed(self, a) -> str | None:
+        """The name of the function at a with its new parameters."""
+        s = self.parse(self.by_addr[a].name)
+        subs = [s.cls] if s.cls else []
+        old, new = (L.encode_params(t, subs, refs=True) for t in (s.params, self.retyped[a]))
+        name = self.by_addr[a].name
+        return name[:len(name) - len(old)] + new if old and new and name.endswith(old) else None
+
     def signatures(self):
         """address (relative) -> parameter types, for every unnamed function: what its
         code reads and its callers write (tools/nx/argregs.py), then the
@@ -761,9 +813,10 @@ class Env:
 
     def own(self, addr: int, plain=False) -> Sig:
         f = self.by_addr[addr - BASE]
-        if f.name:
-            return self.parse(f.name)
         a = addr - BASE
+        if f.name:
+            s = self.parse(f.name)
+            return replace(s, params=self.retyped[a]) if a in self.retyped else s
         if a in self.ctors and a not in self.plain and not plain:
             c = self.class_name(self.ctors[a])
             return Sig(c, self.placed(a)[1:], c, kind="ctor")
@@ -877,7 +930,11 @@ class Env:
         return set(out)
 
     def returns_value(self, addr: int) -> bool:
-        return False
+        """Whether a caller reads x0 after calling the function."""
+        return any(c[3] for c in self.calls.get(addr - BASE, ()))
+
+    def returns_nothing(self, addr: int) -> bool:
+        return sigs.nothing(self.calls.get(addr - BASE, ()))
 
     @staticmethod
     def byvalue(t):

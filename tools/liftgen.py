@@ -69,6 +69,7 @@ VARIANTS = [
     {"ret": "x0"},
     {"ret": "d0"},
     {"ret": "void"},
+    {"ret": "void", "returns": False},
     {"plain": True},
     {"sink": False},
     {"objects": False},
@@ -127,6 +128,8 @@ VARIANTS = [
     {"halves": "all"},
     {"split": True},
     {"split": "all"},
+    {"phis": True},
+    {"phis": "ahead"},
 ]
 
 
@@ -451,11 +454,17 @@ def _needs(addr):
     try:
         lift(addr)
         ptrs = LAST[0].pointer_args()
-        if ptrs:
+        if ptrs and not ENV.by_addr[addr - BASE].name:      # a named one's code is the same either way
             return addr, (ptrs, "deref", 8)
+        wide = LAST[0].wide_args()
+        if wide:
+            return addr, (wide, "wide", 8)
         bits = LAST[0].bool_args()
         if bits:
             return addr, (bits, "bool", 1)
+        low = LAST[0].byte_args()
+        if low:
+            return addr, (low, "byte", 1)
         low = LAST[0].narrow_args()
         if low:
             return addr, (low, "narrow", 4)
@@ -466,42 +475,73 @@ def _needs(addr):
     return addr, None
 
 
-def refine(rounds: int = 6):
+def _widen(sig: list[str], need) -> list[str]:
+    """The parameter types `sig` with what the code needs (`_needs`)."""
+    r, kind, w = need
+    sig = list(sig)
+    if kind in ("deref", "narrow", "wide", "byte", "bool"):
+        for i in r:
+            sig[i] = {"deref": "void*", "narrow": "u32", "wide": "u64", "byte": "u8"}.get(kind, kind)
+        return sig
+    n = int(r[1:])
+    if r[0] == "x":
+        ints = [t for t in sig if t not in FP]
+        fps = sig[len(ints):]
+        while len(ints) <= n:
+            last = len(ints) == n
+            ints.append("u64" if not last else {"ptr": "void*", "w": "u32", "x": "u64"}.get(kind, kind))
+        return ints + fps
+    k0 = sum(t in FP for t in sig)
+    return sig + [{4: "f32", 16: "float32x4_t"}.get(w, "f64")] * (n + 1 - k0)
+
+
+def refine(out: Path | None = None, jobs: int | None = None, rounds: int = 8):
     """Extend the inferred signatures by what the lifter sees the code read
-    (arguments passed on through virtual calls, floating-point ones)."""
+    (arguments passed on through virtual calls, floating-point ones). `out`: a CSV of the names that
+    placeholders with a wrong one should have (`tools/retype.py --from-file`)."""
     from common import CACHE
-    todo = [f.sword + BASE for f in ENV.rows if f.sword is not None and not f.name and f.status == "U"
+    for a in ENV.calls:
+        f = ENV.by_addr.get(a)
+        if f is None or not f.name or f.scope != "common":
+            continue
+        try:
+            s = ENV.own(a + BASE)
+        except LiftError:
+            continue
+        if not s.variadic:
+            ENV.retype(a, ENV.shown(s.params, 1 if s.cls and not s.static else 0, a))
+    print(f"calls: {len(ENV.retyped)} placeholders to rename", flush=True)
+    todo = [f.sword + BASE for f in ENV.rows if f.sword is not None and f.scope == "common" and f.status == "U"
             and f.sword_size <= 0x1000]
+    stuck = set()
     for k in range(rounds):
         changed = []
-        with multiprocessing.Pool() as pool:
+        with multiprocessing.Pool(jobs) as pool:
             for a, need in pool.imap_unordered(_needs, todo, chunksize=32):
-                if need is None:
+                if need is None or a in stuck:
                     continue
-                r, kind, w = need
-                if kind in ("deref", "narrow", "bool"):
-                    for i in r:
-                        ENV.inferred[a - BASE][i] = {"deref": "void*", "narrow": "u32"}.get(kind, kind)
-                    changed.append(a)
-                    continue
-                sig = ENV.inferred[a - BASE]
-                n = int(r[1:])
-                if r[0] == "x":
-                    ints = [t for t in sig if t not in FP]
-                    fps = sig[len(ints):]
-                    while len(ints) <= n:
-                        last = len(ints) == n
-                        ints.append("u64" if not last else {"ptr": "void*", "w": "u32", "x": "u64"}.get(kind, kind))
-                    ENV.inferred[a - BASE] = ints + fps
+                if not ENV.by_addr[a - BASE].name:
+                    ENV.inferred[a - BASE] = _widen(ENV.inferred[a - BASE], need)
                 else:
-                    k0 = sum(t in FP for t in sig)
-                    ENV.inferred[a - BASE] = sig + [{4: "f32", 16: "float32x4_t"}.get(w, "f64")] * (n + 1 - k0)
+                    s = ENV.own(a)
+                    if isinstance(need[0], str) and s.cls and not s.static:
+                        need = (f"x{int(need[0][1:]) - 1}", *need[1:]) if need[0][0] == "x" else need
+                    if not ENV.retype(a - BASE, _widen(s.params, need)):
+                        stuck.add(a)
+                        continue
                 changed.append(a)
-        print(f"round {k}: {len(changed)} signatures extended", flush=True)
-        (CACHE / "lift-signatures.pickle").write_bytes(pickle.dumps(ENV.inferred))
+        print(f"round {k}: {len(changed)} signatures changed", flush=True)
+        (CACHE / "lift-signatures2.pickle").write_bytes(pickle.dumps(ENV.inferred))
         if not changed:
             break
-        # only what was extended, and next round everything that calls it changes too: rescan all
+        # next round: what was extended (it may need more), and its callers
+        changed = set(changed)
+        again = changed | {c + BASE for a in changed for c, *_ in ENV.calls.get(a - BASE, ())}
+        todo = [a for a in todo if a in again]
+    if out is not None:
+        names = {a: n for a in ENV.retyped if (n := ENV.renamed(a)) and n != ENV.by_addr[a].name}
+        out.write_text("Address,Name\n" + "".join(f"{a + BASE:#x},{n}\n" for a, n in sorted(names.items())))
+        print(f"{len(names)} names in {out}")
     return 0
 
 
@@ -819,7 +859,9 @@ def main(argv=None) -> int:
     p.add_argument("results", type=Path, nargs="+")
     p = sub.add_parser("unwrite")
     p.add_argument("addresses", type=Path, help="a file of addresses")
-    sub.add_parser("refine")
+    p = sub.add_parser("refine")
+    p.add_argument("--out", type=Path, help="the names that placeholders with wrong parameters should have, for retype.py")
+    p.add_argument("--jobs", type=int, default=os.cpu_count())
     p = sub.add_parser("try")
     p.add_argument("addr", type=lambda s: int(s, 16))
     p.add_argument("--show", action="store_true")
@@ -832,7 +874,7 @@ def main(argv=None) -> int:
         return cmd_unwrite(args)
     setup()
     if args.cmd == "refine":
-        return refine()
+        return refine(args.out, args.jobs)
     if args.cmd == "write":
         return cmd_write(args)
     if args.cmd == "try":

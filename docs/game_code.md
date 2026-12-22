@@ -3988,7 +3988,7 @@ both games. Nothing is written on trust; what the lifter doesn't model
 and `search` counts the reasons.
 
 ```sh
-python tools/liftgen.py refine                                   # after a lifter change: extend inferred signatures
+python tools/liftgen.py refine --out retypes.csv                 # after a lifter change: signatures from calls, and the names they need
 python tools/liftgen.py search --area game --max 4096 --out found.pickle   # every spelling of every U function
 python tools/liftgen.py try 0x7100e6d280 --show --diff           # one function
 python tools/liftgen.py write found.pickle                       # src/unsorted/lifted + names in functions.csv
@@ -4212,6 +4212,27 @@ Vectors, floats and unusual integer instructions (`vectors.py`, `hoist.py`, `int
 - **SDK constants** such as `nn::util::detail::FloatPi` are read through the GOT;
   `include/nn/util.h` declares them.
 
+What the original's instructions say of types and forms:
+
+- **Signatures from calls** (`tools/lift/sigs.py`). `mov w1, wzr` passes a
+  32-bit zero and `mov x1, xzr` a 64-bit one, a register written for every call
+  is a parameter even if the callee ignores it, and a result that several
+  callers overwrite and none reads isn't one. The unnamed functions'
+  signatures follow that. For the placeholders that have a name already,
+  `refine --out retypes.csv` lists the names they should have, and
+  `tools/retype.py --from-file retypes.csv --arity --hand-definitions --apply`
+  renames them. It leaves alone those that a matched caller contradicts.
+- **Arguments put back.** `mov x1, x19` before a call through a vtable passes
+  the function's own `a1` on, though x1 held it all along.
+- **`cmp x8, #0x10 ; b.hs`** at a check inside a loop: the `abort()` is in the
+  loop too. As the loop's other exit it would be `cmp x8, #0xf ; b.hi`.
+- **Two results.** x0 and x1 both written before every `ret` are a 16-byte
+  struct returned by value (`Unk_<addr>_Return`).
+- **Elements.** `ubfx x9, x9, #13, #5 ; lsl x9, x9, #2 ; ldrb w9, [x10, x9]` is a
+  byte of a 4-byte struct in an array. As `bytes[i << 2]` clang merges the shifts.
+- **A loop's variables.** clang puts each phi in front of the one before it, so
+  the variable whose start is copied last is declared first.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them.
 
@@ -4238,7 +4259,6 @@ Larger shapes have their own blockers:
 - destructors of derived classes (`store vptr ; b <base D2>`), whose class
   would need its whole vtable declared, not the constructor files' minimal one;
 - constructors with several vptrs (multiple inheritance);
-- 16-byte values returned in `x0`:`x1`;
 - functions that read a field after storing to it.
 
 ## Handoff (2026-11-17, updated 2026-11-19)
