@@ -131,6 +131,32 @@ class Ivs:
         self.tops.add(top)
         return True
 
+    def ended(self):
+        """Where a search came to the end, `p == end`, clang goes on with `end`. The source has p there too:
+        `while (p != end) { if (f(*p)) break; ++p; }`."""
+        done = False
+        for b in self.f.blocks:
+            c = b.term[1] if b.term[0] == "cond" else None
+            if c is None or c.op != "cond" or c.imm not in (("eq", "sub"), ("ne", "sub")) or c.a[0].w != 8 or b.succ[0] is b.succ[1]:
+                continue
+            q, s = b, b.succ[c.imm[0] == "ne"]
+            while s.term[0] == "goto" and len(s.pred) == 1 and not s.ops and not s.phis:
+                q, s = s, s.succ[0]
+            if s.pred.count(q) != 1:
+                continue
+            k = s.pred.index(q)
+            for r in s.phis:
+                for p, end in (c.a, c.a[::-1]):
+                    if r.op == "phi" and r.a[k] is end and p.op == "phi" and p.blk in self.headers and all(x is p for i, x in enumerate(r.a) if i != k):
+                        r.op, r.a = "copy", [p]
+                        self.finds.add(p.n)
+                        self.ends.add(p.n)
+                        done = True
+                        break
+        if done:
+            self.clean()
+            self.order()
+
     def same_end(self, x, y) -> bool:
         """Whether both blocks do nothing but return the same."""
         return all(b.term[0] == "ret" and not b.ops and not b.phis for b in (x, y)) and (x.term[1] is y.term[1] or None not in (
@@ -488,7 +514,7 @@ class Ivs:
         where clang steps a pointer and counts what's left. It counts a u32 with 64 bits only where
         that's the index of what the pointer walks, and steps the pointer last where a u64 is."""
         way = self.cycle(h)
-        if way is None or not self.o["counts"] or way[1].term[0] != "cond":
+        if way is None or not self.o["counts"] and not self.o.get("olds") or way[1].term[0] != "cond":
             return False
         c = way[1].term[1]
         if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in ("eq", "ne") or c.a[1].op != "const" or c.a[1].imm:

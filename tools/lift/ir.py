@@ -102,7 +102,9 @@ class Func:
         self.zeros = []         # (function, register, width) of each argument that is 0: `mov w1, wzr` or `mov x1, xzr`
         self.untailed = set()   # the addresses of calls that only the epilogue follows
         self.within = {}        # addr -> (the global whose address it was made from, how far)
+        self.flagged = False    # some exchange's success is kept as a flag, a function's result
         self.inside = []        # (base, offset, offset from there) of accesses through another register
+        self.through = {}       # an instruction that does so -> (offset, offset from there), for a member's address
 
     def vals(self):
         """Every value the effects and conditions reach (before clean-up: with copies)."""
@@ -238,6 +240,7 @@ class Builder:
         insns = self.allocas(self.atomics(insns))
         self.backs = {_imm(o[2]) for _, m, o in insns if m == "sub" and len(o) == 3 and o[2][0] == "#" and "sp" not in o}
         self.negative = any(m == "ldr" and re.fullmatch(r"\[x(19|2\d), #-0x\w+\]!|\[x(19|2\d), #-\d\]!", o[1]) for _, m, o in insns)
+        self.downs = self.backs | {int(k[1], 0) for _, m, o in insns if m == "ldr" and (k := re.fullmatch(r"\[x(?:19|2\d), #-(\w+)\]!", o[1]))}
         tables = self.jump_tables(insns, end)
         leaders = {self.addr, *(t for ts in tables.values() for t in ts)}
         for pc, mn, ops in insns:
@@ -289,9 +292,10 @@ class Builder:
         entry = blocks[self.addr]
         self.f.untailed = untailed(blocks.values())
         if any(mn == "cas" for _, mn, _ in insns):
-            self.known_flags(blocks)
+            self.f.flagged = self.known_flags(blocks)
         if self.undup:
             self.unduplicate(blocks, entry)
+            self.rejoin(blocks)
             self.unmerge(blocks)
             unshare(blocks)
             self.f.split = bool(self.calls) and split(blocks, self.calls == "all")
@@ -324,7 +328,8 @@ class Builder:
     @staticmethod
     def known_flags(blocks):
         """The result of an exclusive store as clang writes it: `mov w8, #1` or `mov w8, wzr` and
-        a test of w8 where the paths meet. Each path goes where the test sends it."""
+        a test of w8 where the paths meet. Each path goes where the test sends it.
+        Whether a compare-exchange has such a flag."""
         def value(b, r):
             """What b leaves in the register r, when it's a constant."""
             for _, mn, ops in b.insns[::-1]:
@@ -340,7 +345,8 @@ class Builder:
             _, mn, ops = j.insns[-1]
             t = v == 0 if mn == "cbz" else v != 0 if mn == "cbnz" else (v >> _imm(ops[1]) & 1) == (mn == "tbnz")
             return j.succ[0] if t else j.succ[1]
-        again = True
+        after = {s.addr for b in blocks.values() if any(mn == "cas" for _, mn, _ in b.insns) for s in b.succ}
+        again, found = True, False
         while again:
             again = False
             for a in blocks.values():
@@ -354,6 +360,7 @@ class Builder:
                         a.insns[-1] = (pc, "b", [f"#{t.addr:#x}"])
                         a.succ = [t]
                         again = True
+                        found |= a.addr in after
                 elif len(a.succ) == 1:
                     j = a.succ[0]
                     if j is a or len(j.succ) != 2 or j.insns[-1][1] not in ("cbz", "cbnz", "tbz", "tbnz") \
@@ -368,6 +375,8 @@ class Builder:
                     a.insns += [*j.insns[:-1], (j.insns[-1][0], "b", [f"#{t.addr:#x}"])]
                     a.succ = [t]
                     again = True
+                    found |= a.addr in after
+        return found
 
     def jump_tables(self, insns, end):
         """`br`s through a table of offsets -> their targets, one per index."""
@@ -457,6 +466,15 @@ class Builder:
             else:
                 return
 
+    def rejoin(self, blocks):
+        """The same for copies that return what a comparison picks, `cmp x8, #0 ; csel x0, x9, x8, eq ; ret`."""
+        def picks(b):
+            ms = [q[1] for q in b.insns]
+            return ms[-1:] == ["ret"] and "cmp" in ms and any(m.startswith("cs") for m in ms[ms.index("cmp"):])
+
+        while self.join(blocks, ("b",), [blocks[a] for a in sorted(blocks) if picks(blocks[a])]):
+            pass
+
     def unmerge(self, blocks):
         """Undo tail merging of virtual calls: `blr x8` alone is shared by the paths that loaded
         different slots into x8. Each gets its own."""
@@ -505,7 +523,7 @@ class Builder:
                 while k < min(len(x), len(y)) and x[-1 - k] == y[-1 - k]:
                     k += 1
                 k = self.after_formats(x, k)
-                if t[0] == "b" and not any(q[0] in ("cmp", "cmn", "tst", "ccmp", "ccmn", "fcmp", "subs", "ands")
+                if t[0] == "b" and not any(q[0] in ("cmp", "cmn", "tst", "ccmp", "ccmn", "fcmp", "subs", "ands", "adds")
                                            for q in x[len(x) - k:]):
                     continue
                 if any(q[0] in ("rmw", "cas") or "sp" in "".join(q[1]) and q[0] in ("add", "sub")
@@ -1032,6 +1050,8 @@ class Builder:
         where the function gets back from there (`sub x0, x20, #0x50`, `ldr x8, [x20, #-8]!`): clang would
         have kept the object otherwise, so the source has a pointer to the member and casts it down. The
         interface that reference-counted objects have at 0x50 is cast down wherever a member is read from it."""
+        if v.op == "add" and v.imm != "step" and v.blk is not self.cur and v.a[1].imm in self.downs and v.a[0].op in ("load", "callres", "arg"):
+            return self.new("add", [v, self.const(-v.a[1].imm, 8)], 8)
         if v.op != "add" or v.blk is self.cur or not (self.casts and v.a[1].imm == OBJECT or v.imm == "step" and (
                 self.negative or v.a[1].imm in self.backs or self.casts is True and not v.a[1].imm >> 63)):
             return None
@@ -1096,6 +1116,8 @@ class Builder:
                 return o, off + k, idx
             if not wb and post is None:
                 self.f.inside.append((base.a[0], k, off))
+                if off > 0 and k > 0 and base.imm != "step":
+                    self.f.through[self.pc] = (k, off)
             off += k
             base = base.a[0]
         return base, off, idx

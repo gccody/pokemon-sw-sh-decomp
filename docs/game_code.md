@@ -4474,6 +4474,52 @@ Constructors, small functions and what comes with a class (`ctors.py`,
 - **Signatures from zeros.** `mov w1, wzr` is a 32-bit 0 and `mov x1, xzr` a
   64-bit one, so a call tells how wide the parameter is. `refine` uses that, and
   now writes the file that `Env` reads: run it after a lifter change.
+- **NEX's instances** (`tools/lift/instances.py`). The lookup of the core's
+  instance (`nn/nex/InstanceTable.h`) is inlined in 400 functions. Its error
+  goes past the caller's test for null, or, when the instance is read at once,
+  nowhere (undefined behaviour: the block just ends). It comes back as a call of
+  an inline `Unk_GetInstance<T, offset>()`.
+- **Counts of `std::atomic`** (`tools/lift/counts.py`). `compare_exchange_weak`
+  as a function's result leaves a flag (`mov w11, #1 ; cbz w11`) that the
+  builtin written in the loop doesn't. `cbz` and `tbz` of such a flag differ by
+  whether the code after the loop is next: the order of an `if`'s branches.
+- **Virtual functions of a member** (`subs`). `(&self->field_78)->vf2()`, with
+  the member's class written out. `self->field_78.vf2()` would be a direct call.
+- **Recursion** (`tools/lift/recursion.py`). A function whose last act is to
+  call itself goes back to its start instead. Where it calls itself elsewhere
+  too, such a loop is written as that call.
+- **Members through a call's argument** (`tools/lift/downcasts.py`). After
+  `add x21, x19, #0x50 ; mov x0, x21 ; bl is_kind`, `[x21, #0xf0]` isn't
+  `self->field_140`: the source cast the member's address, and clang folds no
+  address that something else uses. It's written through a local, and
+  `reinterpret_cast<u8*>(p) - 0x50` for the way back.
+- **Searches that end with the end** (`Ivs.ended`). `mov x21, x22` after a loop,
+  where both are equal, is `std::find_if`'s `return last`. An inline function
+  that returns an iterator gives it, a plain pointer doesn't.
+- **The next node of a map** (`tools/lift/successors.py`). libc++'s
+  `__tree_next_iter`, inlined: called as such. Its `ldr x8, [x9, #0x10]!` comes
+  from no loop over nodes written otherwise.
+- **Copies of a `return`** (`Builder.rejoin`). `cmp x8, #0 ; csel x0, x9, x8, eq ;
+  ret` twice, after `mov x8, xzr` too, is one `return p == nullptr ? q : p`.
+- **A count whose old value ends the loop** (`olds`). `subs x19, x19, #1` well
+  before its `b.ne` compares the value before it was decremented: `while (n-- !=
+  1)`. For `while (--n != 0)`, `subs` is where the `cbnz` was, at the end.
+- **Copies of a loop's test that adds** (`Builder.join`). `adds x14, x0, x13, lsl
+  #5 ; b.ne` at the end of both arms of a loop is one test again. The loop
+  was irreducible with two.
+- **A table indexed by another copy of the value** (`Shaper.low_word`). `and w8,
+  w1, #0xff` is tested, `and x8, x1, #0xff` indexes the table: one `switch`.
+- **Variables that a path leaves unset** (`Shaper.unset`). A path that never
+  writes a register a call keeps has the caller's value there, which nothing
+  reads: the variable is declared without a value.
+- **A byte less a constant** (`low_uses`). `sub w8, w0, #1 ; and w8, w8, #0xff ;
+  cmp w8, #1` after a call: the callee returns a `u8`. With a `u32` result clang
+  tests `#0xfe` instead.
+- **What follows an `if`, in each arm** (`each`, and a climb change). `ldr w9, [x0, #0xc] ;
+  b ; ldr w9, [x0, #8] ; str w9, [x8, #0x90]` comes from two stores. From one store
+  of a value set in each arm, clang makes one load at a picked offset. The
+  copies also move blocks: a comparison that comes out as `cmp #2 ; b.hs`
+  instead of `cmp #1 ; b.hi` has its arm somewhere other than right after it.
 
 Objects on the stack, and what a function ends with (`blocks.py`, `untailed.py`, `placed.py`, `exits.py`):
 
