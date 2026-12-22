@@ -187,6 +187,11 @@ class Temporaries:
         for k in RETS:
             if hasattr(b, k):
                 setattr(nb, k, of(getattr(b, k)))
+        if [v.n for v in b.ops] == sorted(v.n for v in b.ops):      # and what isn't one of its operations: a call's result
+            taken = [x for x in new.values() if x.n in self.taken]
+            for n, k in zip(sorted(x.n for x in new.values()), sorted(new)):
+                new[k].n = n
+            self.taken |= {x.n for x in taken}
         nb.pred = [b.pred[i]]
         return nb
 
@@ -206,7 +211,8 @@ class Temporaries:
                 x = self.resolve(x.a[0]) if x.op == "trunc" else x
                 if v.imm[1] == 4 and x.op == "phi" and x.blk is b and self.frame(v.a[0]) is not None:
                     return True
-            if v.op == "release" and self.frame(v.a[0]) not in built:
+            if v.op == "release" and (at := self.frame(v.a[0])) not in built and sum(
+                    (t := self.builder(m)) is not None and self.frame(t[0]) == at for x in self.f.blocks if x is not b for m in x.ops) != 1:
                 return True
             if v.op in ("make", "pick") and self.frame(v.a[0]) is not None:
                 built.add(self.frame(v.a[0]))

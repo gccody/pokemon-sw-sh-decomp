@@ -4642,6 +4642,11 @@ References and what's made to be held by one:
   function that ends in such a call returns nothing on its other paths either.
 - **Function-local statics** (`tools/lift/statics.py`). `static u16 id =
   counter++;` is read through an inline function that holds it.
+- **References that depend on their handle** (`picks`, refs.py). In `Ref r =
+  handle ? Lock(handle) : Ref();` the empty one may be the null handle's own
+  register, and a retain of the handle behind the same null check is merged into
+  that check. The last release before a shared return may have a `ret` of its own
+  (`last_ends`): it goes back to the shared one.
 - **Callables** (`tools/lift/callables.py`). `f(o + 0x20, &a, &b)`, with f read
   from o, is `Unk_Invoke(o, a, b)`: in the inline template the copies are
   parameters, which clang schedules differently from locals. A loop over a
