@@ -175,6 +175,56 @@ class Ivs:
                 return True
         return False
 
+    def second_pointers(self):
+        """Of one pointer, two again: `for (f = p + 1; f != end; ++f, ++p) *p = *f`, which clang makes
+        `for (; p != end - 1; ++p) p[0] = p[1]`. std::move does that to close the gap an erased element leaves."""
+        done = False
+        for h in list(self.headers):
+            done |= self.second_pointer(h)
+        if done:
+            self.clean()
+            self.order()
+
+    def second_pointer(self, h) -> bool:
+        way = self.cycle(h)
+        if way is None or way[1].term[0] != "cond":
+            return False
+        c = way[1].term[1]
+        if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in ("eq", "ne"):
+            return False
+        body = self.headers[h]
+        for y, (iy, ny, sy) in self.steps(h, way).items():
+            if not sy or sy < 0 or ny.blk is None or ny not in c.a or iy.op == "const":
+                continue
+            end = c.a[1] if c.a[0] is ny else c.a[0]
+            if end.op not in ("add", "sub") or end.a[1].op != "const" or split(end)[1] - split(end.a[0])[1] != -sy or end.blk in body:
+                continue
+            mems = [v for v in y.uses if v.op in ("load", "store") and v.a[0] is y and len(v.a) == (1 if v.op == "load" else 2)]
+            adds = [v for v in y.uses if v.op == "add" and v is not ny and v.a[0] is y and v.a[1].op == "const" and v.w == 8]
+            offs = [v.imm[0] for v in mems] + [split(v)[1] for v in adds]
+            if len(offs) + (ny in y.uses) != len(y.uses) or not offs or min(offs) < 0 or not sy <= max(offs) < 2 * sy or min(offs) >= sy:
+                continue
+            i, j = h.pred.index(way[0]), h.pred.index(way[1])
+            base, off = split(iy)
+            first = next((v for v in self.all if v.op == "add" and v.w == 8 and v.blk is not None and split(v)[0] is base
+                          and split(v)[1] == off + sy and self.dominates(v.blk, way[0])), None)
+            if first is None:
+                first = plus(iy, sy, way[0], y.n - 0.7)
+            f = Val("phi", [None, None], 8, y.imm, blk=h)
+            f.n = y.n - 0.5
+            step = plus(f, sy, ny.blk, ny.n - 0.5)
+            f.a[i], f.a[j] = first, step
+            for v in mems:
+                if v.imm[0] >= sy:
+                    v.a[0], v.imm = f, (v.imm[0] - sy, *v.imm[1:])
+            for v in adds:
+                if (o := split(v)[1] - sy) >= 0:
+                    v.op, v.a = ("add", [f, Val("const", (), 8, o)]) if o else ("copy", [f])
+            h.phis.insert(h.phis.index(y), f)
+            way[1].term = ("cond", self.fresh(c, [step, end.a[0]] if c.a[0] is ny else [end.a[0], step]))
+            return True
+        return False
+
     def scaled(self, h) -> bool:
         """A byte offset that steps next to an index, `v += 0x28; ++i`: the index times the element's size."""
         way = self.cycle(h)
