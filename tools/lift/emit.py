@@ -1,0 +1,1891 @@
+"""Structured SSA (shape.py) to C++ text: placeholder structs, locals, expressions."""
+from __future__ import annotations
+
+from .env import BYVALUE, ENUMS, components, forward, nontrivial
+from .ir import LiftError, Val
+from .shape import Shaper
+
+UT = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
+ST = {1: "s8", 2: "s16", 4: "s32", 8: "s64"}
+FT = {4: "f32", 8: "f64"}
+SIZE = {"u8": 1, "s8": 1, "bool": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "f32": 4, "u64": 8, "s64": 8, "f64": 8}
+SIGNED = {"lt", "ge", "gt", "le"}
+CMP = {"eq": "==", "ne": "!=", "hi": ">", "ls": "<=", "hs": ">=", "lo": "<", "gt": ">", "le": "<=", "ge": ">=",
+       "lt": "<", "mi": "<", "pl": ">="}
+FCMP = {"eq": "==", "ne": "!=", "gt": ">", "ge": ">=", "mi": "<", "ls": "<="}
+FCMP_NOT = {"le": ">", "lt": ">=", "pl": "<", "hi": "<="}
+SWAP = {"hi": "lo", "lo": "hi", "hs": "ls", "ls": "hs", "gt": "lt", "lt": "gt", "ge": "le", "le": "ge", "eq": "eq",
+        "ne": "ne"}
+
+
+class T:
+    """What a value (or a field) is: a union-find node."""
+    __slots__ = ("up", "st", "ptr", "signed", "small", "isbool", "notbool", "fp", "named")
+
+    def __init__(self):
+        self.up = None
+        self.st = None
+        self.ptr = False
+        self.signed = False
+        self.small = None
+        self.isbool = False
+        self.notbool = False
+        self.fp = False
+        self.named = None
+
+
+class S:
+    """A placeholder struct: what's reached through one pointer."""
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt")
+    all: list = []
+
+    def __init__(self):
+        self.up = None
+        self.fields = {}      # (offset, size) -> T
+        self.virt = {}        # slot -> (return kind holder, [param types])
+        self.sub = {}         # offset -> T of a pointer to it
+        self.name = None
+        self.stride = None
+        self.named = None     # a class a callee's name gives
+        self.methods = {}
+        self.scalar = False
+        self.extent = None    # a stack object's size
+        self.vt = ()          # the offsets of its vptrs, for a class known by its vtables
+        self.big = False      # returned in memory
+        S.all.append(self)
+
+
+class Emitter:
+    def __init__(self, f, env, opts=None):
+        self.f, self.env, self.opts = f, env, opts or {}
+        S.all = []
+        self.shape = Shaper(f, env, opts)
+        self.t: dict[int, T] = {}
+        self.names = {}
+        self.decls = {}      # callee/global declarations, by text key
+        self.cret: dict[object, T] = {}
+        self.alias = {}
+        self.dirty = set()
+
+    # ---- types
+    def find(self, t):
+        while t.up is not None:
+            t = t.up
+        return t
+
+    def sfind(self, s):
+        while s.up is not None:
+            s = s.up
+        return s
+
+    def node(self, v):
+        if v.n not in self.t:
+            self.t[v.n] = T()
+        return self.find(self.t[v.n])
+
+    def union(self, a, b):
+        a, b = self.find(a), self.find(b)
+        if a is b:
+            return a
+        b.up = a
+        a.ptr |= b.ptr
+        a.signed |= b.signed
+        a.isbool |= b.isbool
+        a.notbool |= b.notbool
+        a.fp |= b.fp
+        a.named = a.named or b.named
+        if b.st is not None:
+            if a.st is None:
+                a.st = b.st
+            else:
+                self.sunion(a.st, b.st)
+        return a
+
+    def sunion(self, a, b):
+        a, b = self.sfind(a), self.sfind(b)
+        if a is b:
+            return a
+        b.up = a
+        for k, t in b.fields.items():
+            if k in a.fields:
+                self.union(a.fields[k], t)
+            else:
+                a.fields[k] = t
+        for k, t in b.sub.items():
+            if k in a.sub:
+                self.union(a.sub[k], t)
+            else:
+                a.sub[k] = t
+        for k, x in b.virt.items():
+            a.virt.setdefault(k, x)
+        a.stride = a.stride or b.stride
+        a.extent = max(a.extent or 0, b.extent or 0) or None
+        a.big |= b.big
+        a.named = a.named or b.named
+        a.vt = a.vt or b.vt
+        a.methods.update(b.methods)
+        return a
+
+    def struct(self, v):
+        t = self.node(v)
+        t.ptr = True
+        if t.st is None:
+            t.st = S()
+        return self.sfind(t.st)
+
+    def infer(self):
+        vals = self.vals = [v for v in self.shape.all if v.op != "copy"]
+        for v in vals:
+            if v.op == "vinit":
+                g, off = v.imm
+                s = self.struct(v.a[0])
+                if self.ctor is not None and v is self.ctor[1]:
+                    s.vt = tuple(o for o, _ in self.env.groups[g])
+                continue
+            if v.op == "load" and v.imm[0] == 0 and v.imm[1] == 8 and self.is_vptr(v):
+                self.struct(v.a[0])
+                continue
+            if v.op in ("load", "store"):
+                off, size, signed = v.imm
+                base = v.a[0]
+                if base.op == "const":
+                    raise LiftError("absolute address")
+                if len(v.a) > (1 if v.op == "load" else 2):
+                    self.node(base).ptr = True
+                    continue
+                if v.op == "load" and self.is_vslot(v):
+                    continue
+                s = self.struct(base)
+                ft = s.fields.setdefault((off, size), T())
+                val = v if v.op == "load" else v.a[1]
+                if v.fp:
+                    self.find(ft).fp = True
+                    if v.op == "load":
+                        self.node(v).fp = True
+                    continue
+                if v.op == "load" and signed:
+                    self.find(ft).signed = True
+                if val.op == "const" and val.imm != 0:
+                    self.find(ft).notbool |= val.imm != 1
+                elif val.op not in ("const", "fconst") and (v.op == "load" and size == v.w or v.op == "store"
+                                                            and size == val.w):
+                    self.union(ft, self.node(val))
+                elif v.op == "load":
+                    self.find(ft).small = size
+                    if size == 1:
+                        if self.bool_uses(v):
+                            self.find(ft).isbool = True
+                        else:
+                            self.find(ft).notbool = True
+                elif size == 1:
+                    if val.op != "bool" and not self.is_bool(val):
+                        self.find(ft).notbool = True
+                    else:
+                        self.find(ft).isbool = True
+            elif v.op in ("phi", "select"):
+                for x in v.a[(1 if v.op == "select" else 0):]:
+                    if x.op not in ("const", "undef", "fconst"):
+                        self.union(self.node(v), self.node(x))
+            elif v.op == "cond":
+                cc, kind = v.imm
+                if kind == "sub" and cc in SIGNED:
+                    for x in v.a:
+                        if x.op != "const":
+                            self.node(x).signed = True
+                if kind == "sub" and v.a[0].w == 8 and cc not in SIGNED \
+                        and all(x.op not in ("const",) for x in v.a):
+                    self.later.append((v.a[0], v.a[1]))
+            elif v.op in ("ashr", "sdiv", "scvtf", "sext"):
+                if v.op != "sext" or v.imm == 8 * v.a[0].w:
+                    self.node(v.a[0]).signed = True
+                if v.op == "sdiv":
+                    self.node(v.a[1]).signed = True
+            elif v.op == "add" and v.w == 8 and v.a[1].op == "const":
+                self.adds.append(v)
+            elif v.op == "call":
+                self.call_types(v)
+        for v in self.adds:
+            b = v.a[0]
+            if b.op in ("load", "arg", "phi", "callres", "got", "addr", "select", "local", "sret"):
+                off = v.a[1].imm if v.a[1].imm < 1 << 63 else v.a[1].imm - (1 << 64)
+                if self.node(v) is self.node(b):
+                    st = self.node(b).st
+                    if self.node(b).ptr and st is not None and off > 0:
+                        st = self.sfind(st)
+                        if st.stride is None or st.stride > off:
+                            st.stride = off
+                elif (self.node(v).ptr or self.node(b).ptr) and off > 0:
+                    s = self.struct(b)
+                    self.node(v).ptr = True
+                    if off in s.sub:
+                        self.union(s.sub[off], self.node(v))
+                    else:
+                        s.sub[off] = self.node(v)
+        for x, y in self.later:
+            if self.node(x).ptr or self.node(y).ptr:
+                self.union(self.node(x), self.node(y))
+
+    def bool_uses(self, v):
+        """Every use of v reads bit 0 alone."""
+        if not v.uses:
+            return v.op == "callres" and v.blk is not None and False
+        for u in v.uses:
+            if u.op == "bit" and u.imm[0] == 0:
+                continue
+            if u.op == "and" and u.a[1].op == "const" and u.a[1].imm == 1:
+                continue
+            if u.op == "xor" and u.a[1].op == "const" and u.a[1].imm == 1 and self.bool_uses(u):
+                continue
+            if u.op in ("trunc", "zext") and self.bool_uses(u):
+                continue
+            return False
+        return True
+
+    def low_uses(self, v):
+        """8, 16 or -8... when every use of v keeps only that many low bits, else None."""
+        ms = set()
+        if not v.uses:
+            return None
+        for u in v.uses:
+            if u.op == "and" and u.a[1].op == "const" and u.a[1].imm in (0xFF, 0xFFFF):
+                ms.add("u8" if u.a[1].imm == 0xFF else "u16")
+            elif u.op == "cond" and u.imm[1] == "and" and u.a[1].op == "const" and u.a[1].imm in (0xFF, 0xFFFF):
+                ms.add("u8" if u.a[1].imm == 0xFF else "u16")
+            elif u.op == "sext" and u.imm in (8, 16):
+                ms.add("s8" if u.imm == 8 else "s16")
+            elif u.op == "store" and u.a[1] is v and u.a[0] is not v and u.imm[1] < 4 and len(u.a) == 2:
+                ms.add(UT[u.imm[1]])
+            elif u.op == "trunc":
+                m = self.low_uses(u)
+                if m is None:
+                    return None
+                ms.add(m)
+            else:
+                return None
+        return ms.pop() if len(ms) == 1 else None
+
+    def is_vptr(self, v):
+        return self.shape.is_vptr(v)
+
+    def is_vslot(self, v):
+        return self.shape.is_vslot(v)
+
+    def call_types(self, c):
+        if self.ctor is not None and c is self.ctor[0]:
+            self.node(c.a[0]).ptr = True
+            return
+        res = self.shape.callres(c)
+        if c.snap:                              # through a pointer
+            key = ("v", c.n)
+        else:
+            key = c.imm
+        for r in res:
+            t = self.cret.get(key)
+            if t is None:
+                self.cret[key] = self.node(r)
+            elif not r.fp:
+                self.union(t, self.node(r))
+            m = "bool" if self.bool_uses(r) else self.low_uses(r)
+            nt = self.node(r)
+            if m == "bool":
+                nt.isbool = True
+            elif r.uses or r in [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]:
+                nt.notbool = True
+                if m:
+                    nt.small = m
+                elif not nt.small and r.uses:
+                    nt.small = "full"
+        if c.snap and self.is_vslot(c.a[0]):
+            this = c.a[1]
+            s = self.struct(this)
+            s.virt.setdefault(c.a[0].imm[0] // 8, c)
+        elif c.snap:
+            pass
+        else:
+            cal = self.env.callee(c.imm)
+            ps = list(cal.params)
+            if cal.cls and not cal.static:
+                if c.a:
+                    self.node(c.a[0]).ptr = True
+                    st = self.struct(c.a[0])
+                    if st.named is None:
+                        st.named = cal.cls
+                    ps = [None] + ps
+            for p, x in zip(ps, c.a):
+                if p and p.endswith("*") and x.op != "const":
+                    self.node(x).ptr = True
+                    if x.op == "local" and p[:-1] in SIZE and p != "u8*":
+                        self.struct(x).fields.setdefault((0, SIZE[p[:-1]]), T()).signed |= p[0] == "s"
+
+    def is_bool(self, v):
+        if v.op in ("bool", "bit", "cond", "land", "lor", "lnot"):
+            return True
+        if v.op == "const":
+            return v.imm in (0, 1)
+        if v.op == "phi":
+            return v.n in self.boolphi or self._phi_bool(v)
+        if v.op in ("zext", "trunc"):
+            return self.is_bool(v.a[0])
+        if v.op == "select":
+            return self.is_bool(v.a[1]) and self.is_bool(v.a[2])
+        if v.op == "and" and v.a[1].op == "const" and v.a[1].imm == 1:
+            return True
+        if v.op == "xor" and v.a[1].op == "const" and v.a[1].imm == 1:
+            return self.is_bool(v.a[0])
+        if v.op in ("and", "or"):
+            return self.is_bool(v.a[0]) and self.is_bool(v.a[1])
+        if v.op == "load" and v.imm[1] == 1 or v.op == "callres":
+            t = self.node(v) if v.op == "callres" else None
+            if v.op == "load":
+                s = self.node(v.a[0]).st
+                ft = self.sfind(s).fields.get((v.imm[0], 1)) if s is not None else None
+                t = self.find(ft) if ft is not None else None
+            return t is not None and t.isbool and not t.notbool
+        return False
+
+    def _phi_bool(self, v):
+        self.boolphi.add(v.n)
+        ok = all(self.is_bool(x) for x in v.a if x.op != "undef")
+        if not ok:
+            self.boolphi.discard(v.n)
+        return ok
+
+    # ---- names of types
+    def tname(self, t, w=8):
+        t = self.find(t)
+        if t.ptr:
+            if t.st is not None:
+                return self.sname(t.st) + "*"
+            return "void*"
+        if t.fp:
+            return FT[w]
+        if t.isbool and not t.notbool and w <= 4:
+            return "bool"
+        if t.small in SIZE and w == 4:
+            return t.small
+        return ST[w] if t.signed else UT[w]
+
+    def sname(self, s):
+        s = self.sfind(s)
+        if s.named:
+            return s.named
+        if s.scalar:
+            (off, size), t = next(iter(s.fields.items()))
+            return self.tname(t, size)
+        if s.name is None:
+            s.name = f"{self.base}_S{self.ns}"
+            self.ns += 1
+        return s.name
+
+    def assign_names(self):
+        """Structs named by how they're reached."""
+        self.ns = 0
+        self.base = f"Unk_{self.f.addr - self.env.base:x}"
+        work = []
+        for r in sorted(self.params, key=lambda r: (r[0], r)):
+            v = self.f.args.get(r)
+            if v is not None and self.node(v).st is not None:
+                work.append((self.node(v).st, self.base + ("_Self" if r == "x0" else f"_Arg{r[1:]}")))
+        for v in sorted(self.vals, key=lambda v: v.n):
+            t = self.node(v)
+            if t.st is None or v.op == "arg":
+                continue
+            if v.op == "local":
+                work.append((t.st, f"{self.base}_Local{-v.imm[0]:x}"))
+            elif v.op == "sret":
+                work.append((t.st, f"{self.base}_Return"))
+            elif v.op in ("got", "addr"):
+                a = v.imm
+                work.append((t.st, f"Unk_{a - self.env.base:x}_Data"))
+        later = []
+        for v in sorted(self.vals, key=lambda v: v.n):
+            t = self.node(v)
+            if t.st is not None and v.op == "callres":
+                c = v.a[0]
+                later.append((t.st, f"Unk_{c.imm - self.env.base:x}_Result" if not c.snap
+                              else f"{self.base}_Result{len(later) or ''}"))
+        used = set()
+        while work or later:
+            s, name = (work or later).pop(0)
+            s = self.sfind(s)
+            if s.name is not None:
+                continue
+            while name in used:
+                name += "_"
+            used.add(name)
+            s.name = name
+            for (off, _), t in sorted(s.fields.items()):
+                t = self.find(t)
+                if t.st is not None:
+                    work.append((t.st, f"{name}_{off:x}".replace("-", "m")))
+            for off, t in sorted(s.sub.items()):
+                t = self.find(t)
+                if t.st is not None:
+                    work.append((t.st, f"{name}_{off:x}".replace("-", "m")))
+        for s in S.all:
+            if s.up is None:
+                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub:
+                    (off, size), t = next(iter(s.fields.items()))
+                    ft = self.find(t)
+                    if off == 0 and (s.stride is None or s.stride == size) and not self.recursive(s, ft):
+                        s.scalar = True
+
+    def recursive(self, s, t, depth=0):
+        while t.st is not None and depth < 8:
+            x = self.sfind(t.st)
+            if x is s:
+                return True
+            if len(x.fields) != 1:
+                return False
+            t = self.find(next(iter(x.fields.values())))
+            depth += 1
+        return False
+
+    # ---- expressions: (text, precedence, type)
+    def p(self, e, least):
+        return e[0] if e[1] >= least else f"({e[0]})"
+
+    def const(self, v, w, want=None):
+        if want == "bool" and v in (0, 1):
+            return ("true" if v else "false"), 16, "bool"
+        s = v - (1 << 8 * w) if v >> (8 * w - 1) & 1 else v
+        if want and want.endswith("*"):
+            return ("nullptr", 16, want) if v == 0 else (f"reinterpret_cast<{want}>({v:#x})", 16, want)
+        if -0x1000 < s < 0:
+            if want in ("s32", "s64", "s8", "s16", "f32") or want is None:
+                return str(s), 15, "s32"
+            return (f"static_cast<{UT[w]}>({s})", 16, UT[w])
+        txt = str(v) if v < 10 else f"{v:#x}"
+        if w == 8 and v >> 32:
+            return txt, 16, "u64"
+        if v >> 31:
+            return txt, 16, "u32"
+        return txt, 16, "s32"
+
+    def cast(self, e, want):
+        """e as type want."""
+        text, prec, t = e
+        if t == want or want is None:
+            return e
+        if t.startswith("const ") and t.endswith("*") and want.endswith("*") and not want.startswith("const "):
+            text, prec, t = f"const_cast<{t[6:]}>({text})", 16, t[6:]
+            e = text, prec, t
+            if t == want:
+                return e
+        if want.endswith("*") or t.endswith("*"):
+            if want == "void*" and t.endswith("*") or t == "nullptr":
+                return e
+            if t == "void*" and want.endswith("*"):
+                return f"static_cast<{want}>({text})", 16, want
+            if want in SIZE and SIZE[want] < 8:
+                return f"static_cast<{want}>(reinterpret_cast<u64>({text}))", 16, want
+            if t in SIZE and SIZE[t] < 8:
+                return f"reinterpret_cast<{want}>(static_cast<u64>({text}))", 16, want
+            return f"reinterpret_cast<{want}>({text})", 16, want
+        return f"static_cast<{want}>({text})", 16, want
+
+    def name_of(self, v):
+        return self.names.get(v.n)
+
+    def ex(self, v, want=None):
+        """The expression for v; `want` steers constants and casts pointers."""
+        if v.n in self.alias:
+            v = self.alias[v.n]
+        elif v.n in self.dirty:
+            raise LiftError("reads a loop variable after its step")
+        if v.op == "const":
+            return self.const(v.imm, v.w, want)
+        nm = self.name_of(v)
+        e = nm if nm is not None else self.inline(v)
+        if want is None:
+            return e
+        t = e[2]
+        if want.endswith("*") != t.endswith("*"):
+            return self.cast(e, want)
+        if want.endswith("*") and t != want and want != "void*":
+            return self.cast(e, want)
+        if want == "bool" and t != "bool":
+            if self.is_bool(v):
+                return f"{self.p(e, 9)} != 0", 8, "bool"
+            return e
+        return e
+
+    def num(self, v, w, signed=None):
+        """v as an integer operand of width w; signed True/False forces the kind."""
+        e = self.ex(v)
+        t = e[2]
+        if t.endswith("*"):
+            e = self.cast(e, "u64")
+            t = "u64"
+        if v.op == "const":
+            if signed is False and e[0].startswith("-"):
+                return self.const(v.imm, w, UT[w])
+            return e
+        if signed is True and t in ("u32", "u64"):
+            return self.cast(e, ST[SIZE[t]])
+        if signed is False and t in ("s32", "s64", "s8", "s16"):
+            return self.cast(e, UT[max(SIZE[t], 4)])
+        return e
+
+    @staticmethod
+    def arith(a, b, w):
+        if w == 8:
+            if "u64" in (a, b):
+                return "u64"
+            return "s64" if "s64" in (a, b) else "s32"
+        return "u32" if "u32" in (a, b) else "s32"
+
+    def field(self, base, off, size, lvalue=True):
+        """base->field at off."""
+        t = self.node(base)
+        s = self.sfind(t.st) if t.st is not None else None
+        ft = self.find(s.fields[(off, size)])
+        fty = self.ftype(s, off, size)
+        if base.op == "addr" or base.op == "got":
+            g = self.global_(base)
+            if s.scalar:
+                return g, 16, fty
+            return f"{g}.{self.fname(s, off, size)}", 16, fty
+        if base.op in ("local", "sret"):
+            nm = self.object(base)
+            if s.scalar:
+                return nm, 16, fty
+            if not self.fits(s, off, size):
+                return f"*reinterpret_cast<{fty}*>({self.shift(('&' + nm, 15, ''), off)})", 15, fty
+            return f"{nm}.{self.fname(s, off, size)}", 16, fty
+        b = self.ex(base)
+        if s.scalar:
+            if b[2] != fty + "*":
+                b = self.cast(b, fty + "*")
+            return f"*{self.p(b, 15)}", 15, fty
+        want = self.sname(s) + "*"
+        if b[2] != want:
+            b = self.cast(b, want)
+        if not self.fits(s, off, size):
+            tt = fty
+            return f"*reinterpret_cast<{tt}*>({self.shift(b, off)})", 15, fty
+        if b[0] == "this":
+            return self.fname(s, off, size), 16, fty
+        del ft
+        return f"{self.p(b, 16)}->{self.fname(s, off, size)}", 16, fty
+
+    def shift(self, b, off):
+        """b moved by off bytes."""
+        if not off:
+            return b[0]
+        p = b[0] if b[2] == "u8*" else f"reinterpret_cast<u8*>({b[0]})"
+        return f"{p} {'+' if off > 0 else '-'} {abs(off):#x}"
+
+    def ftype(self, s, off, size):
+        t = self.find(s.fields[(off, size)])
+        if size < 4:
+            if size == 1 and t.isbool and not t.notbool:
+                return "bool"
+            return ST[size] if t.signed else UT[size]
+        return self.tname(t, size)
+
+    def fits(self, s, off, size):
+        """Whether the struct can declare this field (no overlap with an earlier one)."""
+        if off < (8 if s.virt or s.vt else 0) or any(off < o + 8 and off + size > o for o in s.vt):
+            return False
+        for (o2, s2) in sorted(s.fields):
+            if (o2, s2) == (off, size):
+                return off % size == 0
+            if o2 < off + size and off < o2 + s2 and self.declared(s, o2, s2):
+                return False
+        return False
+
+    def declared(self, s, off, size):
+        return self.fits(s, off, size)
+
+    @staticmethod
+    def fname(s, off, size):
+        return f"field_{off:x}"
+
+    def object(self, v):
+        """The name of a stack object (or of the result returned in memory), typed."""
+        if v.n not in self.objects:
+            t = self.node(v)
+            t.ptr = True
+            if v.op == "sret":
+                nm = "result"
+            else:
+                self.counts["l"] = self.counts.get("l", -1) + 1
+                nm = f"l{self.counts['l']}"
+            if t.st is None:
+                t.st = S()
+            s = self.sfind(t.st)
+            if not s.fields and not s.virt and not s.sub and not s.named or \
+                    v.op == "local" and not s.scalar and not s.virt and not s.named:
+                s.extent = max(v.imm[1] if v.op == "local" else 0x18, s.extent or 0)
+            ty = self.sname(s)
+            self.objects[v.n] = nm
+            self.types[nm] = ty
+        return self.objects[v.n]
+
+    def global_(self, v):
+        """The name of the global v is the address of, declared."""
+        g = self.env.data(v.imm)
+        if g[0] == "func":
+            raise LiftError("function deref")
+        if g[0] != "sym":
+            raise LiftError("string deref")
+        self.globals[g[1]] = (v, v.op == "addr")
+        return g[1]
+
+    def inline(self, v):
+        op, a, w = v.op, v.a, v.w
+        ex, p = self.ex, self.p
+        if op == "arg":
+            raise LiftError("unnamed argument")
+        if op == "zext":
+            e = ex(a[0])
+            t = e[2]
+            if t in ("s32", "s16", "s8") and a[0].op != "const":
+                e = self.cast(e, "u32")
+            return self.cast(e, "u64") if e[2] in SIZE else e
+        if op == "trunc":
+            e = ex(a[0])
+            if e[2] in SIZE and SIZE[e[2]] <= 4:
+                return e
+            return self.cast(e, "u32")
+        if op == "sext":
+            e = ex(a[0])
+            nt = ST[v.imm // 8]
+            if e[2] != nt:
+                e = self.cast(e, nt)
+            return e if w == 4 else self.cast(e, "s64")
+        if op == "load":
+            if len(a) == 2:
+                return self.indexed(v, a[0], a[1])
+            return self.field(a[0], v.imm[0], v.imm[1])
+        if op in ("add", "sub") and w == 8 and a[1].op == "const" and op == "add":
+            e = self.address(v)
+            if e is not None:
+                return e
+        if op in ("add", "sub", "mul", "and", "or", "xor"):
+            sym = {"add": "+", "sub": "-", "mul": "*", "and": "&", "or": "|", "xor": "^"}[op]
+            pr = {"add": 12, "sub": 12, "mul": 13, "and": 7, "or": 5, "xor": 6}[op]
+            if op == "and" and a[1].op == "const" and a[1].imm in (0xFF, 0xFFFF):
+                e = ex(a[0])
+                nt = UT[1 if a[1].imm == 0xFF else 2]
+                if e[2] == nt or SIZE.get(e[2], 8) < SIZE[nt] and e[2][0] in "ub":
+                    return e
+                return self.cast(e, nt)
+            if op == "and" and a[1].op == "const" and a[1].imm == 1 and self.is_bool(a[0]):
+                return ex(a[0])
+            if op == "xor" and a[1].op == "const" and a[1].imm == 1 and self.is_bool(a[0]):
+                e = ex(a[0], "bool")
+                if e[2] == "bool":
+                    return f"!{p(e, 15)}", 15, "bool"
+            if op == "add" and a[1].op == "const":
+                s = a[1].imm - (1 << 8 * w) if a[1].imm >> (8 * w - 1) & 1 else a[1].imm
+                if -0x10000 < s < 0:
+                    x = self.num(a[0], w)
+                    return f"{p(x, 12)} - {self.const(-s, w)[0]}", 12, self.arith(x[2], "s32", w)
+            if op == "sub":
+                d = self.modulo(v)
+                if d is not None:
+                    return d
+            x, y = self.num(a[0], w), self.num(a[1], w)
+            t = self.arith(x[2], y[2], w)
+            if w == 8 and t == "s32":
+                x = self.cast(x, "u64")
+                t = "u64"
+            return f"{p(x, pr)} {sym} {p(y, pr + (op not in ('add', 'mul')))}", pr, t
+        if op in ("shl", "lshr", "ashr"):
+            if op == "lshr":
+                d = self.divide(v)
+                if d is not None:
+                    return d
+            x = self.num(a[0], w, True if op == "ashr" else False if op == "lshr" else None)
+            if w == 8 and x[2] in SIZE and SIZE[x[2]] < 8:
+                x = self.cast(x, "u64")
+            y = self.num(a[1], w)
+            t = x[2] if SIZE[x[2]] >= 4 else "s32"
+            return f"{p(x, 11)} {'<<' if op == 'shl' else '>>'} {p(y, 12)}", 11, t
+        if op in ("udiv", "sdiv"):
+            x, y = self.num(a[0], w, op == "sdiv"), self.num(a[1], w, op == "sdiv")
+            return f"{p(x, 13)} / {p(y, 14)}", 13, self.arith(x[2], y[2], w)
+        if op == "not":
+            x = self.num(a[0], w)
+            return f"~{p(x, 15)}", 15, x[2] if SIZE[x[2]] >= 4 else "s32"
+        if op == "neg":
+            x = self.num(a[0], w)
+            return f"-{p(x, 15)}", 15, x[2] if SIZE[x[2]] >= 4 else "s32"
+        if op == "bool":
+            return self.cond(a[0])
+        if op in ("cond", "bit", "land", "lor", "lnot"):
+            return self.cond(v)
+        if op == "select":
+            want = self.vtype(v)
+            if self.is_bool(v):
+                want = "bool"
+            c = self.cond(a[0])
+            x, y = ex(a[1], want), ex(a[2], want)
+            t = want if want.endswith("*") or want == "bool" else x[2] if a[1].op != "const" else y[2]
+            if want.endswith("*") and "nullptr" == x[0] == y[0]:
+                t = "nullptr"
+            return f"{p(c, 3)} ? {p(x, 3)} : {p(y, 2)}", 2, t
+        if op in ("local", "sret"):
+            nm = self.object(v)
+            return f"&{nm}", 15, self.types[nm] + "*"
+        if op in ("got", "addr") and self.env.data(v.imm)[0] == "func":
+            cal = self.env.callee(v.imm)
+            if cal.cls or cal.kind or cal.decl is not None:
+                raise LiftError("address of a member")
+            self.callees.setdefault(v.imm, (cal, "void"))
+            return f"reinterpret_cast<void*>(&{cal.name})", 16, "void*"
+        if op == "got":
+            g = self.global_(v)
+            t = self.vtype(v)
+            return f"&{g}", 15, t if t.endswith("*") and t != "void*" else "u8*"
+        if op == "addr":
+            g = self.env.data(v.imm)
+            if g[0] == "str":
+                return f'"{g[1]}"', 16, "const char*"
+            t = self.vtype(v)
+            return f"&{self.global_(v)}", 15, t if t.endswith("*") and t != "void*" else "u8*"
+        if op == "fconst":
+            return self.fconst(v.imm, w), 16, FT[w]
+        if op in ("fadd", "fsub", "fmul", "fdiv"):
+            sym, pr = {"fadd": ("+", 12), "fsub": ("-", 12), "fmul": ("*", 13), "fdiv": ("/", 13)}[op]
+            x, y = ex(a[0]), ex(a[1])
+            return f"{p(x, pr)} {sym} {p(y, pr + 1)}", pr, FT[w]
+        if op == "fnmul":
+            x, y = ex(a[0]), ex(a[1])
+            return f"-({p(x, 13)} * {p(y, 14)})", 15, FT[w]
+        if op == "fneg":
+            return f"-{p(ex(a[0]), 15)}", 15, FT[w]
+        if op in ("fabs", "fsqrt"):
+            fn = {"fabs": "__builtin_fabs", "fsqrt": "__builtin_sqrt"}[op] + ("f" if w == 4 else "")
+            return f"{fn}({ex(a[0])[0]})", 16, FT[w]
+        if op == "fcvt":
+            return self.cast(ex(a[0]), FT[w])
+        if op in ("scvtf", "ucvtf"):
+            x = self.num(a[0], a[0].w, op == "scvtf")
+            return self.cast(x, FT[w])
+        if op in ("fcvtzs", "fcvtzu"):
+            return self.cast(ex(a[0]), (ST if op == "fcvtzs" else UT)[w])
+        if op == "callres":
+            return self.call(a[0], v)
+        if op == "clz":
+            return f"__builtin_clz{'ll' if w == 8 else ''}({ex(a[0])[0]})", 16, "s32"
+        if op == "bits":
+            raise LiftError("fmov between banks")
+        raise LiftError("render " + op)
+
+    @staticmethod
+    def fconst(x, w):
+        t = repr(x)
+        if "e" in t or "inf" in t or "nan" in t:
+            import struct as st
+            if w == 4 and "inf" not in t and "nan" not in t:
+                t = "%.9g" % x
+                if "." not in t and "e" not in t:
+                    t += ".0"
+            else:
+                raise LiftError("float literal")
+            del st
+        elif w == 4:
+            import struct as st
+            for n in range(1, 10):
+                c = f"%.{n}g" % x
+                if st.pack("<f", float(c)) == st.pack("<f", x):
+                    t = c
+                    break
+            if "." not in t and "e" not in t:
+                t += ".0"
+        return t + ("f" if w == 4 else "")
+
+    def divide(self, v):
+        """x / C from its multiplication by a reciprocal."""
+        m, s = v.a
+        if s.op != "const" or v.w != 8 or m.op != "mul" or m.a[0].op != "zext":
+            return None
+        c = m.a[1]
+        if c.op == "zext":
+            c = c.a[0]
+        if c.op != "const" or s.imm < 32 or c.imm < 3:
+            return None
+        d = round((1 << s.imm) / c.imm)
+        if d < 3 or ((1 << s.imm) + d - 1) // d != c.imm:
+            return None
+        x = self.num(m.a[0].a[0], 4, False)
+        return f"{self.p(x, 13)} / {self.const(d, 4)[0]}", 13, "u32"
+
+    def modulo(self, v):
+        """x - x / C * C."""
+        x, m = v.a
+        if m.op != "mul" or m.a[1].op != "const" and m.a[0].op != "const":
+            return None
+        q, c = (m.a[0], m.a[1]) if m.a[1].op == "const" else (m.a[1], m.a[0])
+        if q.n in self.names:
+            return None
+        if q.op == "trunc":
+            q = q.a[0]
+        if q.op != "lshr" or q.a[0].op != "mul" or q.a[0].a[0].op != "zext" or q.a[0].a[0].a[0] is not x:
+            return None
+        e = self.divide(q)
+        if e is None:
+            return None
+        num = self.num(x, 4, False)
+        return f"{self.p(num, 13)} % {self.const(c.imm, 4)[0]}", 13, "u32"
+
+    def indexed(self, v, base, idx):
+        off, size, signed = v.imm
+        t = (FT if v.fp else ST if signed else UT)[size]
+        if off:
+            raise LiftError("index and offset")
+        if base.op == "addr":
+            g = self.env.data(base.imm)
+            if g[0] != "sym":
+                raise LiftError("indexes a string")
+            self.arrays[g[1]] = (t, base)
+            b = (g[1], 16, t + "*")
+        else:
+            b = self.ex(base, "void*")
+            b = self.cast(b, t + "*")
+        i = None
+        if size > 1:
+            if idx.op == "shl" and idx.a[1].op == "const" and 1 << idx.a[1].imm == size and idx.n not in self.names:
+                i = idx.a[0]
+            else:
+                b = self.cast(self.ex(base, "void*"), "u8*")
+                return f"*reinterpret_cast<{t}*>({self.p(b, 12)} + {self.p(self.num(idx, 8), 13)})", 15, t
+        else:
+            i = idx
+        while i.op in ("zext", "sext") and i.n not in self.names and (i.op == "zext" or i.imm == 32):
+            sg = i.op == "sext"
+            i = i.a[0]
+            e = self.num(i, 4, sg)
+            return f"{self.p(b, 16)}[{e[0]}]", 16, t
+        return f"{self.p(b, 16)}[{self.num(i, 8)[0]}]", 16, t
+
+    def address(self, v):
+        """base + constant, as a member's address or a step of an array."""
+        b, c = v.a
+        off = c.imm if c.imm < 1 << 63 else c.imm - (1 << 64)
+        tb = self.node(b)
+        if not tb.ptr or b.op in ("const",):
+            return None
+        if tb.st is None:
+            e = self.cast(self.ex(b), "u8*")
+            return f"{self.p(e, 12)} {'+' if off > 0 else '-'} {abs(off):#x}", 12, "u8*"
+        s = self.sfind(tb.st)
+        if s.stride and off % s.stride == 0 and self.node(v) is tb:
+            e = self.ex(b)
+            k = off // s.stride
+            return f"{self.p(e, 12)} {'+' if k > 0 else '-'} {abs(k)}", 12, e[2]
+        if off > 0 and off in s.sub and not s.scalar and off not in s.vt:
+            want = self.sname(s) + "*"
+            if b.op in ("got", "addr"):
+                pre = self.global_(b) + "."
+            elif b.op in ("local", "sret"):
+                pre = self.object(b) + "."
+            else:
+                e = self.ex(b)
+                if e[2] != want:
+                    e = self.cast(e, want)
+                pre = "" if e[0] == "this" else self.p(e, 16) + "->"
+            sizes = [z for (o, z) in s.fields if o == off and self.fits(s, o, z)]
+            t = self.vtype(v)
+            t = t if t.endswith("*") else "void*"
+            if sizes:
+                ft = self.ftype(s, off, sizes[0])
+                e = (f"&{pre}field_{off:x}", 15, ft + "*")
+            elif self.subfits(s, off):
+                e = (f"{pre}field_{off:x}", 16, "u8*")
+            else:
+                raise LiftError("overlapping member")
+            return self.cast(e, t) if t not in ("void*", e[2]) else e
+        e = self.ex(b)
+        e = self.cast(e, "u8*") if e[2] != "u8*" else e
+        return f"{self.p(e, 12)} {'+' if off > 0 else '-'} {abs(off):#x}", 12, "u8*"
+
+    def subfits(self, s, off):
+        if off < (8 if s.virt or s.vt else 0) or off in s.vt:
+            return False
+        return not any(o < off < o + z and self.fits(s, o, z) for (o, z) in s.fields)
+
+    def vtype(self, v):
+        """The C++ type of v's local or expression."""
+        if v.fp:
+            return FT[v.w]
+        t = self.node(v)
+        if v.op == "arg":
+            return self.argtype[v.imm]
+        if t.ptr:
+            return self.tname(t)
+        if v.op in ("phi", "select") and self.is_bool(v):
+            return "bool"
+        if v.op == "callres":
+            return self.rtype(v.a[0])
+        if v.op == "load" and v.imm[1] < 4:
+            return (ST if v.imm[2] else UT)[v.imm[1]]
+        return self.tname(t, v.w)
+
+    def cond(self, c):
+        """A condition as a bool expression."""
+        op, a = c.op, c.a
+        p, ex = self.p, self.ex
+        if op == "land" or op == "lor":
+            sym, pr = ("&&", 4) if op == "land" else ("||", 3)
+            x, y = self.cond(a[0]), self.cond(a[1])
+            # `a || (b && c)`: parenthesised for the reader (and -Wparentheses)
+            ys = p(y, pr) if not (op == "lor" and y[1] == 4) else f"({y[0]})"
+            xs = p(x, pr) if not (op == "lor" and x[1] == 4) else f"({x[0]})"
+            return f"{xs} {sym} {ys}", pr, "bool"
+        if op == "lnot":
+            return f"!{p(self.cond(a[0]), 15)}", 15, "bool"
+        if op == "bit":
+            n, on = c.imm
+            if n == 0 and self.is_bool(a[0]):
+                e = ex(a[0], "bool")
+                return e if on else (f"!{p(e, 15)}", 15, "bool")
+            x = self.num(a[0], a[0].w)
+            if n == 8 * a[0].w - 1:
+                x = self.num(a[0], a[0].w, True)
+                return f"{p(x, 9)} {'<' if on else '>='} 0", 9, "bool"
+            k = self.const(1 << n, a[0].w)[0]
+            if on:
+                return f"{p(x, 7)} & {k}", 7, "u32"
+            return f"!({p(x, 7)} & {k})", 15, "bool"
+        if op != "cond":
+            e = ex(c)
+            return e
+        cc, kind = c.imm
+        x, y = a
+        if kind == "fcmp":
+            if cc in FCMP:
+                return f"{p(ex(x), 9)} {FCMP[cc]} {p(ex(y), 10)}", 9 if cc not in ("eq", "ne") else 8, "bool"
+            if cc in FCMP_NOT:
+                return f"!({p(ex(x), 9)} {FCMP_NOT[cc]} {p(ex(y), 10)})", 15, "bool"
+            raise LiftError("fcmp " + cc)
+        if kind == "and":
+            if cc not in ("eq", "ne"):
+                raise LiftError("tst " + cc)
+            if y.op == "const" and y.imm in (0xFF, 0xFFFF):
+                nt = UT[1 if y.imm == 0xFF else 2]
+                e = ex(x)
+                if e[2] == "bool" or e[2] in SIZE and SIZE[e[2]] <= SIZE[nt]:
+                    pass
+                else:
+                    e = self.cast(e, nt)
+                if e[2] == "bool":
+                    return e if cc == "ne" else (f"!{p(e, 15)}", 15, "bool")
+                return f"{p(e, 9)} {'!=' if cc == 'ne' else '=='} 0", 8, "bool"
+            if x is y:
+                return f"{p(self.num(x, x.w), 9)} {'!=' if cc == 'ne' else '=='} 0", 8, "bool"
+            u, w2 = self.num(x, x.w), self.num(y, y.w)
+            return f"({p(u, 7)} & {p(w2, 8)}) {'!=' if cc == 'ne' else '=='} 0", 8, "bool"
+        if y.op == "const" and y.imm == 0 and cc in ("eq", "ne"):
+            e = ex(x)
+            if e[2].endswith("*"):
+                return f"{p(e, 9)} {CMP[cc]} nullptr", 8, "bool"
+            if self.is_bool(x) and e[2] == "bool":
+                return e if cc == "ne" else (f"!{p(e, 15)}", 15, "bool")
+            return f"{p(e, 9)} {CMP[cc]} 0", 8, "bool"
+        pr = 8 if cc in ("eq", "ne") else 9
+        if cc in ("eq", "ne") or cc not in SIGNED:
+            ex1, ey = ex(x), ex(y)
+            if ex1[2].endswith("*") and ey[2].endswith("*"):
+                if ex1[2] != ey[2]:
+                    ey = self.cast(ey, "void*") if False else ey
+                    ex1 = self.cast(ex1, "void*") if ex1[2] != "void*" and ey[2] == "void*" else ex1
+                    if ex1[2] != "void*" and ey[2] != "void*":
+                        ey = (f"reinterpret_cast<{ex1[2]}>({ey[0]})", 16, ex1[2])
+                return f"{p(ex1, pr + 1)} {CMP[cc]} {p(ey, pr + 1)}", pr, "bool"
+        if cc in ("mi", "pl"):
+            if y.op != "const" or y.imm:
+                raise LiftError("mi")
+            x2 = self.num(x, x.w, True)
+            return f"{p(x2, 9)} {'<' if cc == 'mi' else '>='} 0", 9, "bool"
+        if cc in ("vs", "vc"):
+            raise LiftError(cc)
+        sg = None if cc in ("eq", "ne") else cc in SIGNED
+        x2, y2 = self.num(x, x.w, sg), self.num(y, y.w, sg)
+        if sg is None:
+            ka, kb = x2[2][0], y2[2][0]
+            if "const" not in (x.op, y.op) and {ka, kb} == {"s", "u"} and SIZE[x2[2]] >= 4 and SIZE[y2[2]] >= 4:
+                y2 = self.cast(y2, x2[2])
+            elif y.op == "const" and ka == "u" and y2[0].startswith("-"):
+                y2 = self.const(y.imm, y.w, "u")
+        return f"{p(x2, pr + 1)} {CMP[cc]} {p(y2, pr + 1)}", pr, "bool"
+
+    # ---- calls
+    def rtype(self, c):
+        key = ("v", c.n) if c.snap else c.imm
+        t = self.cret.get(key)
+        if t is None:
+            return "void"
+        t = self.find(t)
+        fp = [r for r in self.shape.callres(c) if r.fp]
+        if fp:
+            return FT[fp[0].w]
+        if t.ptr:
+            return self.tname(t)
+        if t.isbool and not t.notbool:
+            return "bool"
+        if t.small in SIZE:
+            return t.small
+        res = self.shape.callres(c)
+        wide = any(not all(u.op == "trunc" for u in r.uses) or not r.uses for r in res)
+        w4 = [u for r in res for u in r.uses if u.op == "trunc"]
+        if not wide:
+            return "s32" if any(self.node(u).signed for u in w4) else "u32"
+        return "u64"
+
+    def call(self, c, res=None):
+        """The call expression."""
+        rt = self.ret_override.get(c.n) or self.rtype(c)
+        if c.snap:
+            ptr, this, args = c.a[0], c.a[1], c.a[2:]
+            if self.is_vslot(ptr):
+                slot = ptr.imm[0] // 8
+                o = self.ex(this)
+                s = self.sfind(self.node(this).st)
+                want = self.sname(s) + "*"
+                if o[2] != want:
+                    o = self.cast(o, want)
+                ats, texts = self.args(args)
+                self.virtuals.setdefault(s, {}).setdefault(slot, []).append((rt, ats))
+                obj = "" if o[0] == "this" else self.p(o, 16) + "->"
+                return f"{obj}vf{slot}({', '.join(texts)})", 16, rt
+            ats, texts = self.args(c.a[1:])
+            fn = self.ex(ptr)
+            if not fn[2].endswith("*"):
+                pass
+            sig = f"{rt} (*)({', '.join(ats)})"
+            return f"reinterpret_cast<{sig}>({fn[0]})({', '.join(texts)})", 16, rt
+        cal = self.env.callee(c.imm)
+        args = c.a
+        obj = ""
+        if cal.cls and not cal.static:
+            o = self.ex(args[0], cal.cls + "*")
+            obj = "" if o[0] == "this" else self.p(o, 16) + "->"
+            args = args[1:]
+            if cal.kind == "ctor":
+                obj = f"new ({self.ex(c.a[0], 'void*')[0]}) "
+                self.placement = True
+        texts = []
+        for x, t in zip(args, cal.params):
+            e = self.ex(x, t if t in SIZE or t.endswith("*") else None)
+            if t.endswith("*") and e[2].startswith("const ") and not t.startswith("const "):
+                e = self.cast(e, t)
+            if t.endswith("*") and e[2] != t and t != "void*" and not (e[2] == "nullptr" or e[0] == "nullptr"):
+                e = self.cast(e, t) if e[2] != "const char*" or t != "const void*" else e
+            elif nontrivial(t):
+                raise LiftError("by-value argument")
+            elif t in ENUMS:
+                e = self.cast(e, t)
+            elif t in BYVALUE:
+                w = self.env.byvalue(t)
+                e = (f"{t}{{{self.cast(e, w)[0] if x.op != 'const' else e[0]}}}", 16, t)
+            elif t.endswith("&"):
+                e = self.ex(x, t[:-1].replace("const ", "") + "*")
+                e = (f"*{self.p(e, 15)}", 15, t)
+            elif t in SIZE and e[2] in SIZE and SIZE[e[2]] > SIZE[t] and x.op != "const":
+                e = self.cast(e, t)
+            texts.append(e[0])
+        self.callees[c.imm] = (cal, rt)
+        if cal.static and cal.cls:
+            return f"{cal.cls}::{cal.name}({', '.join(texts)})", 16, rt
+        return f"{obj}{cal.name}({', '.join(texts)})", 16, rt
+
+    def args(self, vals):
+        types, texts = [], []
+        for x in vals:
+            if x.op == "const":
+                e = self.const(x.imm, x.w)
+                types.append(UT[x.w])
+                if e[0].startswith("-"):
+                    types[-1] = ST[x.w]
+                texts.append(e[0])
+                continue
+            e = self.ex(x)
+            t = e[2]
+            types.append("const char*" if t == "const char*" else "void*" if t.endswith("*") else t)
+            texts.append(e[0])
+        return types, texts
+
+    # ---- statements
+    def local(self, v):
+        k = "r" if v.op == "callres" else "p" if self.vtype(v).endswith("*") else "v"
+        self.counts[k] = self.counts.get(k, -1) + 1
+        return f"{k}{self.counts[k]}"
+
+    def stmts(self, tree, path):
+        out = []
+        for i, s in enumerate(tree):
+            here = path + (i,)
+            k = s[0]
+            if k == "call" and s[1].sret is not None:
+                out.append(self.sret_call(s[1], here))
+                continue
+            if k == "def":
+                v = s[1]
+                if v.op in ("load", "callres") and not v.uses and i + 1 < len(tree) and tree[i + 1][0] == "ret" \
+                        and tree[i + 1][1] is v and not self.result and not (v.op == "callres" and v.a[0].sret):
+                    continue        # `return` of it
+                if v.op == "callres" and v.a[0].sret is not None:
+                    raise LiftError("result in memory read from x0")
+                e = self.inline(v)
+                ty = self.vtype(v)
+                if v.op == "callres":
+                    ty = e[2]
+                elif v.op == "load" and not ty.endswith("*") and e[2] in SIZE:
+                    ty = e[2]
+                elif ty.endswith("*") and e[2] != ty and not (ty == "void*" and e[2].endswith("*")):
+                    e = self.cast(e, ty)
+                elif v.op not in ("load",) and ty in SIZE and SIZE.get(e[2], 0) == SIZE[ty]:
+                    ty = e[2]
+                nm = self.local(v)
+                self.names[v.n] = (nm, 16, ty)
+                self.where(nm, here, "def")
+                self.types[nm] = ty
+                out.append(("def", nm, ty, e[0], here))
+            elif k == "set":
+                p, v = s[1], s[2]
+                nm, _, ty = self.phi_name(p)
+                e = self.ex(v, ty)
+                if ty in SIZE and e[2] in SIZE and e[2] != ty and SIZE[e[2]] > SIZE[ty] and v.op != "const":
+                    e = self.cast(e, ty)
+                self.where(nm, here, "def")
+                out.append(("def", nm, ty, e[0], here))
+            elif k == "vinit":
+                g, off = s[1].imm
+                e = self.ex(s[1].a[0], "void*")
+                if off:
+                    e = self.cast(e, "u8*")
+                    e = (f"{self.p(e, 12)} {'+' if off > 0 else '-'} {abs(off):#x}", 12, "u8*")
+                self.built.add(g)
+                self.placement = True
+                out.append(("text", f"new ({e[0]}) {self.env.class_name(g)};", here))
+            elif k == "store":
+                out.append(("text", self.store(s[1]) + ";", here))
+            elif k == "call":
+                out.append(("text", self.call(s[1])[0] + ";", here))
+            elif k == "eval":
+                out.append(("text", self.cond(s[1])[0] + ";", here))
+            elif k == "ret":
+                if self.result:
+                    out.append(("text", f"return {self.result};", here))
+                elif s[1] is None:
+                    out.append(("text", "return;", here))
+                else:
+                    e = self.ex(s[1], self.fret)
+                    if self.fret.endswith("*") and e[2] != self.fret and e[0] != "nullptr" and self.fret != "void*":
+                        e = self.cast(e, self.fret)
+                    out.append(("text", f"return {e[0]};", here))
+            elif k == "tail":
+                c = s[1]
+                if self.fret != "void":
+                    self.ret_override[c.n] = self.fret
+                e = self.call(c)
+                if self.fret != "void":
+                    out.append(("text", f"return {e[0]};", here))
+                else:
+                    out.append(("text", e[0] + ";", here))
+                    out.append(("text", "return;", here))
+            elif k == "if":
+                c = self.cond(s[1])[0]
+                self.mention(c, here)
+                d = set(self.dirty), dict(self.alias)
+                x = self.stmts(s[2], here + (0,))
+                self.dirty, self.alias = set(d[0]), dict(d[1])
+                y = self.stmts(s[3], here + (1,))
+                self.dirty, self.alias = d
+                out.append(("if", c, x, y, here))
+            elif k == "loop":
+                out.append(("loop", self.stmts(s[1], here + (0,)), here))
+            elif k == "dowhile":
+                body = self.stmts(s[1], here + (0,))
+                for x in s[3]:
+                    self.dirty.add(x[1].n)
+                for x in s[3]:
+                    if x[2].op != "const":
+                        self.alias[x[2].n] = x[1]
+                self.dirty -= {p.n for p in self.alias.values()}
+                self.check_old(s[2], {x[1].n: x[2] for x in s[3]})
+                c = self.cond(s[2])[0]
+                self.mention(c, here)
+                out.append(("dowhile", body, c, here))
+            elif k == "while":
+                c = self.cond(s[1])[0]
+                self.mention(c, here)
+                body = self.stmts(s[2], here + (0,))
+                out.append(("while", c, body, here))
+            elif k in ("break", "continue"):
+                out.append(("text", k + ";", here))
+            elif k == "trap":
+                last = out[-1] if out else None
+                if last is None or not (last[0] == "text" and self.is_noret(tree[i - 1])):
+                    out.append(("text", "__builtin_trap();", here))
+                else:
+                    continue
+            else:
+                raise LiftError(k)
+            t = out[-1]
+            if t[0] == "text":
+                self.mention(t[1], here)
+            elif t[0] == "def":
+                self.mention(t[3], here)
+        return out
+
+    def is_noret(self, s):
+        return s[0] == "call" and s[1].imm is not None and self.env.noreturn(s[1].imm)
+
+    def sret_call(self, c, here):
+        if c.sret.op != "local":
+            raise LiftError("returns a call's result in memory")
+        self.sfind(self.struct(c.sret)).big = True
+        self.sfind(self.struct(c.sret)).scalar = False
+        nm = self.object(c.sret)
+        self.ret_override[c.n] = self.types[nm]
+        e = self.call(c)
+        self.where(nm, here, "def")
+        if len(self.places[nm]) > 1:
+            raise LiftError("object built twice")
+        self.once.add(nm)
+        self.mention(e[0], here)
+        return ("def", nm, self.types[nm], e[0], here)
+
+    def check_old(self, v, sets, depth=0):
+        """The latch's condition may not read a loop variable's old value."""
+        if v.n in self.alias:
+            return
+        if v.n in sets and sets[v.n] is not v:
+            raise LiftError("latch reads the old value")
+        if v.n in self.names or depth > 12:
+            return
+        for x in v.a:
+            self.check_old(x, sets, depth + 1)
+
+    def phi_name(self, p):
+        if p.n not in self.names:
+            ty = self.vtype(p)
+            nm = self.local(p)
+            self.names[p.n] = (nm, 16, ty)
+            self.types[nm] = ty
+        return self.names[p.n]
+
+    def where(self, nm, path, kind):
+        self.places.setdefault(nm, []).append((path, kind))
+
+    def mention(self, text, path):
+        import re
+        for nm in re.findall(r"\b[rpvl]\d+\b", text):
+            if nm in self.types:
+                self.places.setdefault(nm, []).append((path, "use"))
+
+    def store(self, v):
+        off, size, _ = v.imm
+        if len(v.a) == 3:
+            lhs = self.indexed(v, v.a[0], v.a[2])
+        else:
+            lhs = self.field(v.a[0], off, size)
+        t = lhs[2]
+        val = v.a[1]
+        if val.op == "const" and size < val.w:
+            val = Val("const", (), size, val.imm & ((1 << 8 * size) - 1))
+            return f"{lhs[0]} = {self.const(val.imm, size, t if t == 'bool' or t.endswith('*') else None)[0]}"
+        c = self.compound(v, val, lhs)
+        if c is not None:
+            return c
+        e = self.ex(val, t)
+        if t.endswith("*") and e[2] != t and e[0] != "nullptr" and t != "void*":
+            e = self.cast(e, t)
+        elif t in SIZE and e[2] in SIZE and SIZE[e[2]] == 8 > SIZE[t]:
+            e = self.cast(e, t)
+        return f"{lhs[0]} = {e[0]}"
+
+    def compound(self, v, val, lhs):
+        """`x |= y` for `x = x | y`."""
+        if len(v.a) != 2 or val.op not in ("add", "or", "and", "xor") or val.n in self.names:
+            return None
+        x, y = val.a
+        if x.op != "load" or x.n in self.names or x.a[0] is not v.a[0] or len(x.a) != 1 or x.imm[:2] != v.imm[:2]:
+            return None
+        sym, w = {"add": "+", "or": "|", "and": "&", "xor": "^"}[val.op], val.w
+        if val.op == "xor" and self.is_bool(x):
+            return None
+        if y.op == "const":
+            s = y.imm - (1 << 8 * w) if y.imm >> (8 * w - 1) & 1 else y.imm
+            if val.op == "add":
+                if s in (1, -1):
+                    return ("++" if s == 1 else "--") + lhs[0]
+                return f"{lhs[0]} {'-' if s < 0 else '+'}= {self.const(abs(s), w)[0]}"
+            if val.op == "and" and -0x10000 < s < 0:
+                return f"{lhs[0]} &= ~{self.const(~s, w)[0]}"
+        return f"{lhs[0]} {sym}= {self.num(y, w)[0]}"
+
+    # ---- the whole function
+    def run(self):
+        self.later, self.adds = [], []
+        self.boolphi = set()
+        self.callees, self.globals, self.arrays, self.virtuals = {}, {}, {}, {}
+        self.counts, self.places, self.types = {}, {}, {}
+        self.ret_override = {}
+        self.objects = {}
+        self.result = None
+        self.placement = False
+        self.once = set()
+        self.built = set()
+        self.byvalue = set()        # classes passed by value: complete, and not copied as bits
+        self.ctor = None            # (the base's constructor call or None, the vinit) of a constructor
+        self.after_noreturn = False
+        tree = self.shape.run()
+        sig = self.env.own(self.f.addr, self.opts.get("plain"))          # name, class, parameter types
+        if sig.kind == "ctor":
+            tree = self.ctor_form(tree, sig)
+        self.sig = sig
+        self.params = sig.regs()
+        for r, v in self.f.args.items():
+            if v.op == "arg" and v.uses and r not in self.params:
+                e = LiftError("argument " + r + " not in the name")
+                e.arg = (r, "ptr" if any(u.op in ("load", "store", "vinit") and u.a[0] is v for u in v.uses) else
+                         self.low_uses(v) or ("w" if all(u.op == "trunc" for u in v.uses) else "x"), v.w)
+                raise e
+        self.infer()
+        self.assign_names()
+        body, self.argtype = [], {}
+        ptexts = []
+        k = 0
+        if sig.cls and not sig.static:
+            v = self.f.args.get("x0")
+            t = sig.cls + "*"
+            if v is not None:
+                s = self.struct(v)
+                if s.named and s.named != sig.cls:
+                    raise LiftError("two classes for this")
+                s.named = sig.cls
+                s.scalar = False
+                self.names[v.n] = ("this", 16, t)
+            self.argtype["x0"] = t
+        for r, ty in zip(self.params[1 if sig.cls and not sig.static else 0:], sig.params):
+            v = self.f.args.get(r)
+            nm = f"a{k}"
+            k += 1
+            self.argtype[r] = ty
+            if v is None or v.n not in self.t and not v.uses:
+                ptexts.append(ty if v is None or not v.uses else f"{ty} {nm}")
+                if v is None or not v.uses:
+                    continue
+            else:
+                ptexts.append(f"{ty} {nm}")
+            t = self.node(v)
+            if nontrivial(ty):
+                s = self.struct(v)
+                s.named = s.named or ty
+                s.big, s.scalar = True, False
+                if s.named != ty:
+                    raise LiftError("two classes for an argument")
+                self.byvalue.add(ty)
+                self.names[v.n] = (f"&{nm}", 15, ty + "*")
+            elif ty.endswith("&"):
+                want = self.tname(t) if t.st is not None else ty[:-1] + "*"
+                self.names[v.n] = (f"&{nm}", 15, ty[:-1] + "*")
+            elif ty.endswith("*") and t.st is not None and not self.sfind(t.st).named:
+                want = self.tname(t)
+                if want != ty:
+                    ln = "self" if r == "x0" else f"p{r[1:]}_"
+                    self.names[v.n] = (ln, 16, want)
+                    if ty.startswith("const "):
+                        nm = f"const_cast<{ty[6:]}>({nm})"
+                        ty = ty[6:]
+                    body.append(f"{want} {ln} = " + (f"static_cast<{want}>({nm});" if ty == "void*" else
+                                                    f"reinterpret_cast<{want}>({nm});"))
+                else:
+                    self.names[v.n] = (nm, 16, ty)
+            else:
+                self.names[v.n] = (nm, 16, ty)
+        ret = self.shape.ret if not sig.kind else None
+        self.fret = "void"
+        sr = self.f.args.get("x8")
+        if sr is not None and sr.op == "sret" and sr.uses:
+            s = self.sfind(self.struct(sr))
+            s.big, s.scalar = True, False
+            self.result = self.object(sr)
+            self.fret = self.types[self.result]
+            body.append(f"{self.fret} {self.result};")
+            ret = None
+        if ret in ("x0", "d0"):
+            self.fret = self.return_type()
+        elif ret == "tail":
+            self.fret = self.opts.get("tailret") or "void"
+        lines = self.render(self.stmts(tree, ()), body)
+        if sig.cls:
+            head = f"{self.fret + ' ' if not sig.kind else ''}{sig.cls}::{sig.name}({', '.join(ptexts)})" + (" const" if sig.const else "")
+        else:
+            head = f"{self.fret} {sig.name}({', '.join(ptexts)})"
+        while lines and lines[-1].strip() == "return;":
+            lines.pop()
+        if self.ctor is not None and self.ctor[0] is not None:
+            cal = self.env.callee(self.ctor[0].imm)
+            placement = self.placement
+            t = self.call(self.ctor[0])[0]
+            self.placement = placement
+            head += f" : {cal.cls}({t[t.index(f' {cal.name}(') + len(cal.name) + 2:-1]})"
+        func = head + " {\n" + "\n".join(lines) + "\n}\n"
+        return self.declarations(), func
+
+    def ctor_form(self, tree, sig):
+        """A constructor's statements without what its class does: the base's constructor, the vptrs."""
+        this = self.f.args.get("x0")
+        for i, s in enumerate(tree):  # noqa: B007
+            if s[0] == "vinit" and s[1].a[0] is this:
+                if s[1].imm[1] or self.env.class_name(s[1].imm[0]) != sig.cls:
+                    raise LiftError("constructor of two classes")
+                break
+            if s[0] not in ("call", "store", "def"):
+                raise LiftError("inlined base constructor")
+        else:
+            raise LiftError("constructor without its class")
+        if self.shape.ret and any(b.term[0] == "ret" and b.term[1] is not None and b.term[1].op
+                                  not in ("callres", "arg") for b in self.f.blocks):
+            raise LiftError("constructor with a result")
+        pre, base = tree[:i], None
+        vinit = tree[i][1]
+        if pre and pre[0][0] == "call":
+            base, pre = pre[0][1], pre[1:]
+            cal = self.env.callee(base.imm) if not base.snap else None
+            if cal is None or cal.kind != "ctor" or base.a[0] is not this or base.sret is not None:
+                raise LiftError("inlined base constructor")
+        if any(x[0] == "call" for x in pre):
+            raise LiftError("inlined base constructor")
+        self.ctor = (base, vinit)
+        # stores the scheduler moved over the vptrs'
+        return pre + tree[i + 1:]
+
+    def pointer_args(self):
+        """The parameters declared u64 that the code dereferences (indices)."""
+        return [i for i, (r, t) in enumerate(zip(self.sig.regs(), self.sig.params))
+                if t == "u64" and r in self.f.args and self.f.args[r].uses and self.node(self.f.args[r]).st is not None]
+
+    def return_type(self):
+        vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
+        if self.opts.get("rtype"):
+            return self.opts["rtype"]
+        if any(v.fp for v in vals):
+            return FT[max(v.w for v in vals if v.fp)]
+        nodes = [self.node(v) for v in vals if v.op != "const"]
+        if any(t.ptr for t in nodes):
+            t = next(t for t in nodes if t.ptr)
+            for v in vals:
+                if v.op != "const" and self.node(v) is not t and self.node(v).ptr:
+                    return "void*"
+            return self.tname(t)
+        if all(self.is_bool(v) for v in vals) and not (all(v.op == "const" for v in vals)
+                                                       and len({v.imm for v in vals}) == 1):
+            return "bool"
+        w = max((v.w for v in vals if v.op != "const"), default=max(v.w for v in vals))
+        if w == 8 and all(v.op == "callres" or v.op == "const" for v in vals):
+            for v in vals:
+                if v.op == "callres":
+                    self.node(v).notbool |= not self.node(v).isbool
+        if all(self.is_bool(v) or v.op == "callres" for v in vals) and any(v.op != "callres" for v in vals):
+            return "bool"
+        small = {v.imm[1] if v.op == "load" and v.imm[1] < 4 else 0 for v in vals if v.op != "const"}
+        if len(small) == 1 and (z := small.pop()):
+            return UT[z]
+        return (ST if any(t.signed for t in nodes) else UT)[w]
+
+    def render(self, out, head):
+        # where each local is declared: at its definition when that dominates every mention textually
+        decl = {}
+        for nm, ps in self.places.items():
+            paths = [p for p, _ in ps]
+            common = paths[0][:-1]
+            for p in paths:
+                q = p[:-1]
+                k = 0
+                while k < len(common) and k < len(q) and common[k] == q[k]:
+                    k += 1
+                common = common[:k]
+            # `common` may end in the middle of a statement: (…, i, arm); lists end after an arm index
+            if len(common) % 2:
+                common = common[:-1]
+            first = min(p[len(common)] for p in paths)
+            here = common + (first,)
+            d = [p for p, kind in ps if kind == "def"]
+            decl[nm] = (here, here in d and min(paths) == here)
+            if nm in self.once and not decl[nm][1]:
+                raise LiftError("object built out of its scope")
+        lines = []
+
+        def block(ss, ind, path):
+            for s in ss:
+                here = s[-1]
+                for nm, (at, inline) in decl.items():
+                    if at == here and not inline and nm not in done:
+                        done.add(nm)
+                        lines.append(f"{ind}{self.decl(self.types[nm], nm)};")
+                if s[0] == "def":
+                    _, nm, ty, text, _ = s
+                    if decl.get(nm, (None, True))[1] and decl.get(nm, (here,))[0] == here and nm not in done:
+                        done.add(nm)
+                        lines.append(f"{ind}{self.decl(ty, nm)} = {text};")
+                    else:
+                        lines.append(f"{ind}{nm} = {text};")
+                elif s[0] == "text":
+                    if s[1]:
+                        lines.append(ind + s[1])
+                elif s[0] == "if":
+                    lines.append(f"{ind}if ({s[1]}) {{")
+                    block(s[2], ind + "    ", here)
+                    if s[3]:
+                        lines.append(f"{ind}}} else {{")
+                        block(s[3], ind + "    ", here)
+                    lines.append(ind + "}")
+                elif s[0] == "loop":
+                    lines.append(f"{ind}for (;;) {{")
+                    block(s[1], ind + "    ", here)
+                    lines.append(ind + "}")
+                elif s[0] == "dowhile":
+                    lines.append(f"{ind}do {{")
+                    block(s[1], ind + "    ", here)
+                    lines.append(f"{ind}}} while ({s[2]});")
+                elif s[0] == "while":
+                    lines.append(f"{ind}while ({s[1]}) {{")
+                    block(s[2], ind + "    ", here)
+                    lines.append(ind + "}")
+        done = set()
+        lines += ["    " + x for x in head]
+        block(out, "    ", ())
+        return lines
+
+    @staticmethod
+    def decl(ty, nm):
+        return f"{ty} {nm}"
+
+    # ---- declarations
+    def declarations(self):
+        """What the function needs declared, as `Decls`."""
+        d = Decls()
+        roots = [s for s in S.all if s.up is None]
+        used = {}
+        for s in roots:
+            if not s.scalar and (s.fields or s.virt or s.sub or s.named or s.name):
+                nm = self.sname(s)
+                if nm in used:
+                    raise LiftError("two structs of one name")
+                used[nm] = s
+        methods = {}
+        for cal, rt in self.callees.values():
+            if cal.cls:
+                methods.setdefault(cal.cls, []).append((cal, rt))
+            d.types |= set(cal.types)
+        sig = self.sig
+        d.types |= set(sig.types)
+        if sig.cls:
+            methods.setdefault(sig.cls, []).append((sig, self.fret))
+        for c in methods:
+            if c not in used:
+                s = S()
+                s.named = c
+                used[c] = s
+        for nm, s in used.items():
+            d.structs[nm] = self.struct_decl(s, methods.get(nm, []))
+        for nm in self.byvalue:
+            d.structs.setdefault(nm, StructDecl()).copied = True
+        for g in self.built:
+            nm = self.env.class_name(g)
+            x = d.structs.setdefault(nm, StructDecl())
+            self.vtables(x, g)
+            if any(nm + "(" in m for m in x.methods) and any(cal.kind == "ctor" for cal, _ in methods.get(nm, [])):
+                raise LiftError("inline and external constructor")
+            x.inline = True
+            d.includes.add("<types.h>")
+        if self.ctor is not None:
+            self.ctor_class(d, sig.cls)
+        for t, (cal, rt) in self.callees.items():
+            nr = "[[noreturn]] " if self.env.noreturn(t) else ""
+            if cal.cls:
+                continue
+            if cal.decl is None:
+                d.ext[f"{cal.name}({', '.join(cal.params)})"] = \
+                    f"{nr}{rt} {cal.name}({', '.join(cal.params)});"
+            elif cal.decl:
+                d.ext[cal.name] = cal.decl.replace("$R", ("" if "[[" in cal.decl else nr) + rt)
+        for g, (t, base) in self.arrays.items():
+            hid = ' __attribute__((visibility("hidden")))' if base.op == "addr" else ""
+            d.ext[g] = f"extern {'const ' if self.env.is_rodata(base.imm) else ''}{t} {g}[]{hid};"
+        for g, (v, hidden) in self.globals.items():
+            if g in self.arrays:
+                raise LiftError("array and object")
+            t = self.node(v)
+            ty = self.sname(t.st) if t.st is not None else "u8"
+            hid = ' __attribute__((visibility("hidden")))' if hidden else ""
+            d.ext[g] = f"extern {ty} {g}{hid};"
+        if self.placement:
+            d.includes.add("<new>")
+        if d.ext.pop("abort", None):
+            d.includes.add("<stdlib.h>")
+        return d
+
+    def vtables(self, x, g):
+        """x's vtables: the group's."""
+        x.vt = tuple(self.env.groups[g])
+        x.dtor = g in self.env.dtors
+        if x.slots > x.vt[0][1]:
+            raise LiftError("more slots than its vtable")
+        end = [o for o, _ in x.vt]
+        for off in list(x.items):
+            if any(o <= off < o + 8 for o in end):
+                del x.items[off]
+
+    def ctor_class(self, d, nm):
+        """The class of a constructor: its base's part in the base."""
+        x = d.structs[nm]
+        g = self.ctor[1].imm[0]
+        base = self.ctor[0]
+        self.vtables(x, g)
+        if base is None:
+            return
+        b = self.env.callee(base.imm)
+        y = d.structs.get(b.cls)
+        if y is None:
+            y = d.structs[b.cls] = StructDecl()
+        import re
+        m = re.fullmatch(r"Unk_([0-9a-f]+)", b.cls)
+        bg = int(m.group(1), 16) if m else None
+        shape = self.env.groups.get(bg)
+        if shape is None:
+            shape = x.vt
+        self.vtables_shape(y, shape, bg in self.env.dtors if bg in self.env.groups else x.dtor)
+        have = {o: n for o, n in shape}
+        for o, n in x.vt:
+            if o in have and (have[o] != n if o else have[o] > n) or o not in have:
+                raise LiftError("bases' vtables differ")
+        if len(x.vt) != len(shape):
+            raise LiftError("bases' vtables differ")
+        end = shape[-1][0] + 8
+        for off in list(x.items):
+            if off < end:
+                y.items[off] = x.items.pop(off)
+        y.size = max(y.size, min(x.items, default=0))
+        x.base, x.base_slots, x.dtor = b.cls, shape[0][1], y.dtor
+        key = f"{b.name}({', '.join(b.params)})"
+        y.methods[key] = key + ";"
+
+    @staticmethod
+    def vtables_shape(x, shape, dtor):
+        x.vt, x.dtor = tuple(shape), dtor
+
+    def struct_decl(self, s, methods):
+        x = StructDecl()
+        virt = self.virtuals.get(s, {})
+        if s.virt:
+            x.slots = max(s.virt) + 1
+            for k, calls in virt.items():
+                ps = {tuple(a) for _, a in calls}
+                if len(ps) > 1:
+                    raise LiftError("slot of two signatures")
+                rts = {rt for rt, _ in calls if rt != "void"}
+                if len(rts) > 1:
+                    raise LiftError("slot of two results")
+                x.virt[k] = f"virtual {rts.pop() if rts else 'void'} vf{k}({', '.join(ps.pop())});"
+        for cal, rt in methods:
+            key = f"{cal.name}({', '.join(cal.params)}){' const' if cal.const else ''}"
+            x.methods[key] = f"{key};" if cal.kind else f"{'static ' if cal.static else ''}{rt} {key};"
+        for (off, size) in sorted(s.fields):
+            if self.fits(s, off, size):
+                x.items[off] = (size, f"{self.ftype(s, off, size)} field_{off:x}")
+        for o in sorted(s.sub):
+            if o not in x.items and self.subfits(s, o) and o > 0:
+                x.items[o] = (0, f"u8 field_{o:x}")
+        x.size = s.stride or s.extent or 0
+        x.big = s.big
+        return x
+
+
+class StructDecl:
+    """One struct's declaration: virtual slots, methods, members by offset
+    ((size, "type name"), size 0 for bytes up to the next member). A class
+    known by its vtables (`vt`: (offset, slots) each) gets a placeholder base
+    for each vptr, or `base`."""
+
+    def __init__(self):
+        self.slots, self.virt, self.methods, self.items, self.size, self.big = 0, {}, {}, {}, 0, False
+        self.vt, self.dtor, self.base, self.inline, self.base_slots = (), False, None, False, 0
+        self.copied = False
+
+    def merged(self, o):
+        """Both declarations in one, None where they contradict each other."""
+        x = StructDecl()
+        x.slots, x.big, x.copied = max(self.slots, o.slots), self.big or o.big, self.copied or o.copied
+        if self.size and o.size and self.size != o.size:
+            return None
+        if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor):
+            return None
+        a, b = (self, o) if self.vt else (o, self)
+        x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
+        x.base_slots = a.base_slots
+        if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
+            return None
+        x.size = self.size or o.size
+        for a, b, out in ((self.virt, o.virt, x.virt), (self.methods, o.methods, x.methods)):
+            out.update(a)
+            for k, v in b.items():
+                if out.setdefault(k, v) != v:
+                    return None
+        if x.inline and any(k.startswith(m) for k in x.methods for m in ("Unk_",)):
+            return None
+        x.items = dict(self.items)
+        for k, v in o.items.items():
+            if x.items.setdefault(k, v) != v:
+                return None
+        pos = 8 if x.slots or x.vt else 0
+        for off in sorted(x.items):
+            if off < pos or any(off < r + 8 and off + max(1, x.items[off][0]) > r for r, _ in x.vt):
+                return None
+            pos = off + max(1, x.items[off][0])
+        if x.size and pos > x.size:
+            return None
+        if x.base and x.items and min(x.items) < x.vt[-1][0] + 8:
+            return None
+        return x
+
+    def end(self):
+        """Where a class derived from this one may put its members."""
+        last = max(self.items, default=0)
+        return max(self.size, self.vt[-1][0] + 8 if self.vt else 0,
+                   last + (self.items[last][0] or 8) if self.items else 0)
+
+    def slot(self, nm, k):
+        """The declaration of virtual slot k of the primary vtable."""
+        if self.dtor and k < 2:
+            return f"virtual ~{nm}();" if k == 0 else None
+        return self.virt.get(k, f"virtual void vf{k}();")
+
+    def members(self, lines, pos, items, end, last):
+        """Members from pos on, with padding, up to end."""
+        for i, off in enumerate(items):
+            size, text = self.items[off]
+            if off > pos:
+                lines.append(f"    u8 _{pos:x}[{off - pos:#x}];")
+            if not size:
+                size = (items[i + 1] if i + 1 < len(items) else max(end, off + 8) if last else end) - off
+                text += f"[{size:#x}]"
+            lines.append(f"    {text};")
+            pos = off + size
+        if end > pos:
+            lines.append(f"    u8 _{pos:x}[{end - pos:#x}];")
+        return pos
+
+    def text(self, nm, bases=None):
+        offs = sorted(self.items)
+        asserts = [f"PKMN_OFFSET_ASSERT({nm}, field_{o:x}, {o:#x});" for o in offs] if "," not in nm else []
+        if self.vt and (self.base or len(self.vt) > 1):
+            return "\n".join(self.derived(nm, offs, bases) + asserts)
+        slots = self.vt[0][1] if self.vt else self.slots
+        me = components(nm)[-1].split("<")[0]
+        lines = [f"{'template <> ' if nm.endswith('>') else ''}struct {nm} {{"]
+        lines += ["    " + t for k in range(slots) if (t := self.slot(me, k))]
+        lines += ["    " + m for m in self.methods.values()]
+        if self.inline:
+            lines.append(f"    {me}() {{}}")
+        if self.copied:
+            lines.append(f"    {me}(const {me}&);")
+            if f"~{me}()" not in self.methods and not self.dtor:
+                lines.append(f"    ~{me}();")
+        pos = self.members(lines, 8 if slots else 0, offs, self.size, True)
+        if self.big and not self.copied and max(pos, self.size) <= 0x10:
+            lines.insert(1, f"    {me}() {{}}\n    {me}(const {me}&);")
+        lines.append("};")
+        return "\n".join(lines + asserts)
+
+    def derived(self, nm, offs, bases):
+        lines, parents = [], []
+        slots = self.vt[0][1]
+        if not nm.isidentifier():
+            raise LiftError("vtables of a nested class")
+        if self.base:
+            parents = [self.base]
+            pos = (bases or {}).get(self.base) or self.vt[-1][0] + 8
+        else:
+            for i, (o, n) in enumerate(self.vt):
+                r = f"{nm}_{o:x}"
+                parents.append(r)
+                lines.append(f"struct {r} {{")
+                if not i:
+                    lines += ["    " + t for k in range(n) if (t := self.slot(r, k))]
+                else:
+                    lines += [f"    virtual void vf{o:x}_{k}();" for k in range(n)]
+                end = self.vt[i + 1][0] if i + 1 < len(self.vt) else o + 8
+                self.members(lines, o + 8, [x for x in offs if o + 8 <= x < end], end, False) if end > o + 8 else None
+                # members count from the base's start
+                lines.append("};")
+            pos = self.vt[-1][0] + 8
+        lines.append(f"struct {nm} : {', '.join(parents)} {{")
+        if self.base:
+            lines += [f"    virtual void vf{k}();" for k in range(self.base_slots, slots)]
+        lines.append(f"    ~{nm}();" if self.dtor else "    void vf0();")
+        lines += ["    " + m for m in self.methods.values()]
+        if self.inline:
+            lines.append(f"    {nm}() {{}}")
+        self.members(lines, pos, [x for x in offs if x >= pos], max(self.size, pos), True)
+        lines.append("};")
+        return lines
+
+
+class Decls:
+    """Everything a function (or a file of them) declares."""
+
+    def __init__(self):
+        self.includes, self.types, self.structs, self.ext = set(), set(), {}, {}
+
+    def merged(self, o):
+        """The declarations of both, None where they conflict."""
+        d = Decls()
+        d.includes, d.types = self.includes | o.includes, self.types | o.types
+        d.structs, d.ext = dict(self.structs), dict(self.ext)
+        for nm, x in o.structs.items():
+            if nm in d.structs:
+                m = d.structs[nm].merged(x)
+                if m is None:
+                    return None
+                d.structs[nm] = m
+            else:
+                d.structs[nm] = x
+        for k, v in o.ext.items():
+            if d.ext.setdefault(k, v) != v:
+                return None
+        return d
+
+    def text(self, structs=None, ext=None, fwd=True):
+        out = []
+        if fwd:
+            out += [f"#include {x}" for x in sorted(self.includes)]
+            simple = [n for n in sorted(self.types) if n not in self.structs and n.isidentifier()]
+            other = [n for n in sorted({*self.types, *self.structs}) if not n.isidentifier()]
+            scopes = {"::".join(components(n)[:k]) for n in other for k in range(1, len(components(n)))}
+            if scopes & (set(simple) | set(self.structs)):
+                raise LiftError("class in a class")
+            out += [f"struct {n};" for n in simple]
+            out += [x for x in [forward(other)] if x]
+        order, seen = [], set()
+
+        def visit(n):
+            if n in seen or n not in self.structs:
+                return
+            seen.add(n)
+            if self.structs[n].base:
+                visit(self.structs[n].base)
+            order.append(n)
+        for n in self.structs:
+            visit(n)
+        import re
+        done = set()
+        for n in order:
+            x = self.structs[n]
+            t = x.text(n, {x.base: self.structs[x.base].end()} if x.base else None)
+            for m in re.findall(r"\bUnk_\w+", t):
+                if m in self.structs and m not in done and m != n:
+                    out.append(f"struct {m};")
+                    done.add(m)
+            done.add(n)
+            out.append(t)
+        out += self.ext.values()
+        return "\n".join(out)

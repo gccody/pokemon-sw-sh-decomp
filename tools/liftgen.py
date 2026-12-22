@@ -1,0 +1,564 @@
+#!/usr/bin/env python3
+"""Write placeholder C++ for functions with branches, loops and calls.
+
+    python tools/liftgen.py scan --max 256                   # what it can lift, and why not the rest
+    python tools/liftgen.py try 0x7100795a20 --show          # one function: its C++ and how it compares
+    python tools/liftgen.py search --max 256 --out found.pickle   # every variant of every candidate, compiled
+
+Where leafgen.py lifts straight-line code (and a few shapes with one or two
+branches), this lifts whole control-flow graphs: tools/lift/ir.py makes SSA
+of the instructions, shape.py structures it into if/else and loops, emit.py
+types it and prints C++. The result is a guess at how the source spelled the
+function; every spelling variant is compiled alone with the area's flags and
+compared with the original by check.py's own compare(), and only what matches
+is kept. What the lifter doesn't model it refuses (LiftError).
+"""
+from __future__ import annotations
+
+import argparse
+import difflib
+import json
+import multiprocessing
+import os
+import pickle
+import re
+import shlex
+import struct
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check  # noqa: E402
+from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
+from lift.emit import Emitter  # noqa: E402
+from lift.env import Env  # noqa: E402
+from lift.ir import Builder, LiftError  # noqa: E402
+
+ENV: Env | None = None
+SYMS = None
+ORIG = ORIG2 = None
+LAST = [None]     # the last Emitter
+FLAGS: dict[str, list[str]] = {}
+
+# area -> a source whose compile command the area's code uses
+MODELS = {"": "src/unsorted/leaf/", "wwise": "lib/wwise/", "middleware": "lib/pia/", "middleware-nw": "lib/nx_middleware/"}
+
+VARIANTS = [
+    {},
+    {"neat": False},
+    {"inline_loads": False},
+    {"inline_loads": False, "inline_calls": False},
+    {"whiles": False},
+    {"returns": False},
+    {"flip": 1},
+    {"flip": 2},
+    {"flip": 3},
+    {"ret": "x0"},
+    {"ret": "void"},
+    {"plain": True},
+]
+
+
+def setup():
+    global ENV, SYMS, ORIG, ORIG2
+    ENV = Env()
+    SYMS = check.load_symbol_tables(ENV.rows)
+    ORIG = check.Original("sword")
+    ORIG2 = check.Original("shield")
+
+
+def model_command(area: str) -> list[str]:
+    """The compile command of the area's code, without its input and output."""
+    if area not in FLAGS:
+        cc = json.loads((ROOT / "build" / "sword" / "compile_commands.json").read_text())
+        top = area.split("/")[0]
+        want = str(ROOT / MODELS.get(area, MODELS.get(top, MODELS[""])))
+        e = next(e for e in cc if e["file"].startswith(want) and e["file"].endswith(".cpp"))
+        cmd = shlex.split(e["command"])
+        i = cmd.index("-o")
+        del cmd[i:i + 2]
+        i = cmd.index("-c")
+        del cmd[i:i + 2]
+        FLAGS[area] = [c for c in cmd if not c.startswith("-Wall")] + ["-w"]
+    return FLAGS[area]
+
+
+def lift(addr: int, opts=None):
+    """(declarations, function) for the function at addr (absolute)."""
+    size = ENV.sizes[addr - BASE]
+    code = ENV.img[addr - BASE:addr - BASE + size]
+    f = Builder(code, addr, ENV).run()
+    LAST[0] = e = Emitter(f, ENV, opts)
+    return e.run()
+
+
+def text_of(addr: int, decls, func: str) -> str:
+    return f"#include <types.h>\n{decls.text()}\n\n// {addr:#x}\n{func}"
+
+
+def compile_text(text: str, area: str, tmp: Path) -> tuple[Path | None, str]:
+    src, obj = tmp / "t.cpp", tmp / "t.o"
+    src.write_text(text)
+    r = subprocess.run(model_command(area) + ["-o", str(obj), "-c", str(src)], capture_output=True, text=True,
+                       cwd=tmp)
+    if r.returncode:
+        return None, r.stderr
+    return obj, ""
+
+
+_TRAP_BRK = struct.pack("<I", 0xD4200020)
+_TRAP_NX = struct.pack("<I", 0xE7FFDEFE)
+
+
+def unnamed_row(symbol: str):
+    """The unnamed function a placeholder symbol means: `Unk_<addr>(...)`, or
+    a constructor of a class named by its vtable."""
+    m = re.match(r"_Z\d+Unk_([0-9a-f]+)", symbol)
+    if m:
+        f = ENV.by_addr.get(int(m.group(1), 16))
+        return f if f is not None and not f.name else None
+    # a constructor or destructor
+    a = ENV.structor_names.get(symbol.replace("C1E", "C2E"))
+    return ENV.by_addr[a] if a is not None and not ENV.by_addr[a].name else None
+
+
+def compare(obj: Path, addr: int) -> tuple[bool, float, list[str], object]:
+    """(matches, similarity, errors, compiled function)."""
+    row = ENV.by_addr[addr - BASE]
+    by_name, by_addr, data = SYMS
+    cfs = check.read_object(obj, "t.cpp")
+    extra = {}
+    for cf in cfs:
+        for r in cf.relocs.values():
+            f = None if r.sym in by_name else unnamed_row(r.sym)
+            if f is not None:
+                extra[r.sym] = f
+    best = None
+    for cf in cfs:
+        if row.name and row.name not in (cf.name, *cf.aliases):
+            continue
+        if not row.name and unnamed_row(cf.name) is not row:
+            continue
+        cf.code = cf.code.replace(_TRAP_BRK, _TRAP_NX)
+        res = check.compare(cf, row, ORIG, ({**by_name, **extra} if extra else by_name, by_addr, data), lambda n: n)
+        for name, a in res.unknown:
+            m = re.fullmatch(r"(?:_ZTV\d+)?Unk_([0-9a-f]+)", name)
+            if m and int(m.group(1), 16) != a:
+                res.ok = False
+                res.errors.append(f"{name} is at {a + BASE:#x}")
+        if res.ok and row.shield is not None:
+            r2 = check.compare(cf, row, ORIG2, ({**by_name, **extra} if extra else by_name, by_addr, data),
+                               lambda n: n)
+            if not r2.ok:
+                res.ok = False
+                res.errors = ["shield: " + x for x in r2.errors]
+        mine = struct.unpack(f"<{len(cf.code) // 4}I", cf.code)
+        o = ENV.img[addr - BASE:addr - BASE + row.sword_size]
+        theirs = struct.unpack(f"<{len(o) // 4}I", o)
+        sim = 1.0 if res.ok else difflib.SequenceMatcher(None, mine, theirs, autojunk=False).ratio()
+        if best is None or sim > best[1]:
+            best = (res.ok, sim, res.errors, cf)
+    return best or (False, 0.0, ["no function compiled"], None)
+
+
+def attempt(addr: int, area: str, variants=None):
+    """Every variant of one function: (addr, best result)."""
+    best = (False, -1.0, "", None)
+    seen = set()
+    with tempfile.TemporaryDirectory(prefix="lift") as d:
+        tmp = Path(d)
+        for opts in variants or VARIANTS:
+            try:
+                decls, func = lift(addr, opts)
+            except LiftError as e:
+                if best[1] < 0 and not best[2]:
+                    best = (False, -1.0, "lift: " + str(e), None)
+                continue
+            except (RecursionError, KeyError, IndexError, ValueError, AttributeError, TypeError, StopIteration) as e:
+                if best[1] < 0 and not best[2]:
+                    best = (False, -1.0, f"bug: {type(e).__name__} {e}", None)
+                continue
+            text = text_of(addr, decls, func)
+            if text in seen:
+                continue
+            seen.add(text)
+            obj, err = compile_text(text, area, tmp)
+            if obj is None:
+                if best[1] < 0 and best[1] != -0.5:
+                    first = next((x for x in err.splitlines() if "error:" in x), err[:200])
+                    best = (False, -0.5, "compile: " + first.split("error:")[-1].strip(), text)
+                continue
+            ok, sim, errors, _ = compare(obj, addr)
+            if ok:
+                return addr, (True, 1.0, "", text, opts)
+            if sim > best[1]:
+                best = (False, sim, "; ".join(errors[:3]), text, opts)
+    return addr, best
+
+
+def _needs(addr):
+    """The argument register the function at addr reads that its inferred signature lacks."""
+    try:
+        lift(addr)
+        ptrs = LAST[0].pointer_args()
+        if ptrs:
+            return addr, (ptrs, "deref", 8)
+    except LiftError as e:
+        return addr, getattr(e, "arg", None)
+    except Exception:  # noqa: BLE001
+        pass
+    return addr, None
+
+
+def refine(rounds: int = 6):
+    """Extend the inferred signatures by what the lifter sees the code read
+    (arguments passed on through virtual calls, floating-point ones)."""
+    from common import CACHE
+    todo = [f.sword + BASE for f in ENV.rows if f.sword is not None and not f.name and f.status == "U"
+            and f.sword_size <= 0x1000]
+    for k in range(rounds):
+        changed = []
+        with multiprocessing.Pool() as pool:
+            for a, need in pool.imap_unordered(_needs, todo, chunksize=32):
+                if need is None:
+                    continue
+                r, kind, w = need
+                if kind == "deref":
+                    for i in r:
+                        ENV.inferred[a - BASE][i] = "void*"
+                    changed.append(a)
+                    continue
+                sig = ENV.inferred[a - BASE]
+                n = int(r[1:])
+                if r[0] == "x":
+                    ints = [t for t in sig if t not in ("f32", "f64")]
+                    fps = sig[len(ints):]
+                    while len(ints) <= n:
+                        last = len(ints) == n
+                        ints.append("u64" if not last else {"ptr": "void*", "w": "u32", "x": "u64"}.get(kind, kind))
+                    ENV.inferred[a - BASE] = ints + fps
+                else:
+                    k0 = sum(t in ("f32", "f64") for t in sig)
+                    ENV.inferred[a - BASE] = sig + ["f32" if w == 4 else "f64"] * (n + 1 - k0)
+                changed.append(a)
+        print(f"round {k}: {len(changed)} signatures extended", flush=True)
+        (CACHE / "lift-signatures.pickle").write_bytes(pickle.dumps(ENV.inferred))
+        if not changed:
+            break
+        # only what was extended, and next round everything that calls it changes too: rescan all
+    return 0
+
+
+def candidates(args):
+    areas = AreaMap(read_areas_csv(), "sword")
+    out = []
+    only = {int(x, 16) for x in args.only.read_text().split()} if args.only else None
+    skip = set()
+    for p in args.skip or ():
+        skip |= pickle.loads(p.read_bytes()).keys()
+    for f in ENV.rows:
+        if f.status not in args.status or f.scope != "common" or f.sword is None:
+            continue
+        if only is not None and f.sword + BASE not in only or f.sword + BASE in skip:
+            continue
+        if not args.min <= f.sword_size <= args.max:
+            continue
+        area = areas.area_of(f.sword) or ""
+        if args.area and not any(in_area(area, g) for g in args.area):
+            continue
+        out.append((f.sword + BASE, area))
+    return out
+
+
+# ---- files
+HEAD = """// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+"""
+
+
+def out_dir(area: str) -> Path:
+    top = area.split("/")[0]
+    return ROOT / {"wwise": "lib/wwise/lifted", "middleware-nw": "lib/nx_middleware/lifted"}.get(
+        top, "src/unsorted/lifted")
+
+
+class OutFile:
+    """One source file being filled: functions that don't call each other and
+    whose declarations agree."""
+
+    def __init__(self, first: int):
+        self.first, self.decls, self.funcs = first, None, []
+        self.defs, self.calls = set(), set()
+
+    def add(self, addr, decls, func, calls) -> bool:
+        if addr in self.calls or calls & self.defs or len(self.funcs) >= 60:
+            return False
+        name = f"Unk_{addr - BASE:x}"
+        d = decls if self.decls is None else self.decls.merged(decls)
+        if d is None or any(name == n for n in (*d.structs, *d.types)):
+            return False
+        for a in self.defs:
+            if f"Unk_{a - BASE:x}" in decls.structs or f"Unk_{a - BASE:x}" in decls.types:
+                return False
+        self.decls = d
+        self.funcs.append((addr, decls, func, calls))
+        self.defs.add(addr)
+        self.calls |= calls
+        return True
+
+    def text(self) -> str:
+        body = "\n".join(f"// {a:#x}\n{f}" for a, _, f, _ in self.funcs)
+        inc = "".join(f"#include {x}\n" for x in sorted(self.decls.includes))
+        d = self.decls.text(fwd=True)
+        d = "\n".join(x for x in d.splitlines() if not x.startswith("#include"))
+        return f"{HEAD}{inc}\n{d}\n\n{body}"
+
+
+def called_addresses(addr: int) -> set[int]:
+    from nx import argregs as A
+    out = set()
+    for _, mn, ops in A.decode(ENV.img, addr - BASE, ENV.sizes[addr - BASE], BASE):
+        if mn in ("bl", "b") and (t := A.target(ops)) is not None:
+            out.add(t)
+    return out
+
+
+def cmd_write(args) -> int:
+    """Files for the matches of `search` runs, and the names they need in functions.csv."""
+    import leafgen as L
+    from common import clang_format, write_functions_csv
+    areas = AreaMap(read_areas_csv(), "sword")
+    found = {}
+    for p in args.results:
+        for a, r in pickle.loads(p.read_bytes()).items():
+            if r[0] and ENV.by_addr[a - BASE].status == "U":
+                found.setdefault(a, r[4])
+    # every function's name first, so that the files that call it agree on it
+    given = {}
+    by_name = SYMS[0]
+    for a in sorted(found):
+        row = ENV.by_addr[a - BASE]
+        if not row.name:
+            if a - BASE in ENV.ctors and isinstance(_lift_job((a, found[a]))[1], str):
+                found[a] = {**found[a], "plain": True}
+            name = ENV.symbol(a, found[a].get("plain"))
+            if name in by_name:
+                del found[a]
+                print(f"{a:#x}: {name} is taken")
+                continue
+            row.name = given[a] = name
+            by_name[name] = row
+    ENV.dem.prime(list(given.values()))
+    seg = L.segment_of(sorted(found))
+    dropped: list[int] = []
+    groups: dict[tuple, list[OutFile]] = {}
+    with multiprocessing.Pool() as pool:
+        lifted = dict(pool.imap_unordered(_lift_job, sorted(found.items()), chunksize=16))
+    for a in sorted(found):
+        if isinstance(lifted[a], str):
+            print(f"{a:#x}: no longer lifts ({lifted[a]})")
+            continue
+        area = areas.area_of(a - BASE) or ""
+        d = out_dir(area)
+        group = groups.setdefault((seg[a], d), [])
+        calls = called_addresses(a)
+        for f in group:
+            if f.add(a, *lifted[a], calls):
+                break
+        else:
+            f = OutFile(a)
+            if not f.add(a, *lifted[a], calls):
+                dropped.append(a)       # a class of the function's own name
+                continue
+            f.dir, f.area = d, area
+            group.append(f)
+    todo = [f for g in groups.values() for f in g]
+    names, kept, why = {}, [], {}
+    while todo:
+        for f in todo:
+            f.dir.mkdir(parents=True, exist_ok=True)
+            f.path = f.dir / f"Unk_{f.first - BASE:x}.cpp"
+            f.path.write_text(f.text(), encoding="utf-8", newline="\n")
+        clang_format([f.path for f in todo])
+        again = []
+        with multiprocessing.Pool() as pool:
+            jobs = [(f.path, f.area, [a for a, _, _, _ in f.funcs]) for f in todo]
+            for f, (err, syms, results) in zip(todo, pool.imap(_check_file, jobs, chunksize=4)):
+                bad = {a for a, e in results.items() if e}
+                why.update({a: f"{f.path.name}: {results[a]}" for a in bad})
+                if err:
+                    print(f"{f.path.name} ({len(f.funcs)} functions): {err}")
+                    bad = {a for a, *_ in f.funcs} if len(f.funcs) == 1 else set()
+                if not err and not bad:
+                    kept.append(f)
+                    names.update(syms)
+                    continue
+                f.path.unlink()
+                # without what doesn't match; a file that doesn't compile in two halves
+                rest = [x for x in f.funcs if x[0] not in bad]
+                dropped += bad
+                halves = [rest] if bad else [rest[:len(rest) // 2], rest[len(rest) // 2:]]
+                for h in halves:
+                    if h:
+                        n = OutFile(h[0][0])
+                        n.dir, n.area = f.dir, f.area
+                        for a, d, fn, c in h:
+                            if not n.add(a, d, fn, c):
+                                dropped.append(a)
+                        again.append(n)
+        todo = again
+    for a in given:
+        if a in dropped or isinstance(lifted.get(a), str):
+            ENV.by_addr[a - BASE].name = ""
+    n = 0
+    for name, r in names.items():
+        row = ENV.by_addr[r]
+        if not row.name:
+            row.name = name
+            n += 1
+        elif row.name != name:
+            print(f"{r + BASE:#x} is {row.name}, compiled as {name}")
+    write_functions_csv(ROOT / "data" / "functions.csv", ENV.rows)
+    print(f"{len(kept)} files, {sum(len(f.funcs) for f in kept)} functions; "
+          f"{len(dropped)} left out: they no longer match")
+    print(f"{n + sum(1 for a in given if ENV.by_addr[a - BASE].name)} names given")
+    for a in dropped:
+        print(f"  {a:#x} {why.get(a, '')}")
+    return 0
+
+
+def _lift_job(x):
+    a, opts = x
+    try:
+        return a, lift(a, opts)
+    except Exception as e:  # noqa: BLE001 (reported per function)
+        return a, f"{type(e).__name__} {e}"
+
+
+def _check_file(x):
+    path, area, addrs = x
+    with tempfile.TemporaryDirectory(prefix="lift") as d:
+        obj = Path(d) / "t.o"
+        r = subprocess.run(model_command(area) + ["-o", str(obj), "-c", str(path)], capture_output=True, text=True)
+        if r.returncode:
+            return next((x for x in r.stderr.splitlines() if "error:" in x), "?"), {}, {}
+        syms = {}
+        for cf in check.read_object(obj, path.name):
+            for nm in [cf.name] + [r.sym for r in cf.relocs.values()]:
+                row = unnamed_row(nm)
+                if row is not None:
+                    syms[nm.replace("C1E", "C2E")] = row.sword
+        return "", syms, {a: "" if (r := compare(obj, a))[0] else "; ".join(r[2][:2]) or "?" for a in addrs}
+
+
+def _job(x):
+    try:
+        return attempt(*x)
+    except Exception as e:  # noqa: BLE001 (one function's failure mustn't end the run)
+        return x[0], (False, -1.0, f"crash: {type(e).__name__} {e}", None)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("scan", "search"):
+        p = sub.add_parser(name)
+        p.add_argument("--max", type=int, default=256)
+        p.add_argument("--min", type=int, default=12)
+        p.add_argument("--area", action="append")
+        p.add_argument("--status", default="U")
+        p.add_argument("--only", type=Path, help="a file of addresses")
+        p.add_argument("--skip", type=Path, action="append", help="a results pickle: not what it has")
+        p.add_argument("--sample", type=int)
+        p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--jobs", type=int, default=os.cpu_count())
+        p.add_argument("--out", type=Path)
+    p = sub.add_parser("write")
+    p.add_argument("results", type=Path, nargs="+")
+    sub.add_parser("refine")
+    p = sub.add_parser("try")
+    p.add_argument("addr", type=lambda s: int(s, 16))
+    p.add_argument("--show", action="store_true")
+    p.add_argument("--diff", action="store_true")
+    p.add_argument("--opts", type=json.loads)
+    args = ap.parse_args(argv)
+    setup()
+    if args.cmd == "refine":
+        return refine()
+    if args.cmd == "write":
+        return cmd_write(args)
+    if args.cmd == "try":
+        areas = AreaMap(read_areas_csv(), "sword")
+        area = areas.area_of(args.addr - BASE) or ""
+        _, r = attempt(args.addr, area, [args.opts] if args.opts else None)
+        print(r[0], round(r[1], 3), r[2], r[4] if len(r) > 4 else "")
+        if r[3]:
+            print(r[3])
+        if args.diff and r[3]:
+            with tempfile.TemporaryDirectory() as d:
+                obj, err = compile_text(r[3], area, Path(d))
+                if obj:
+                    ok, _, _, cf = compare(obj, args.addr)
+                    row = ENV.by_addr[args.addr - BASE]
+                    res = check.compare(cf, row, ORIG, SYMS, lambda n: n)
+                    print(check.side_by_side(cf, row, ORIG, res))
+                else:
+                    print(err)
+        return 0
+    cands = candidates(args)
+    if args.sample:
+        import random
+        random.Random(args.seed).shuffle(cands)
+        cands = cands[:args.sample]
+    why = Counter()
+    if args.cmd == "scan":
+        n = 0
+        for a, _ in cands:
+            try:
+                lift(a)
+                n += 1
+            except LiftError as e:
+                why[str(e)] += 1
+            except Exception as e:  # noqa: BLE001
+                why[f"BUG {type(e).__name__} {e}"[:60]] += 1
+        print(f"{len(cands)} candidates, {n} lifted")
+        for k, c in why.most_common(60):
+            print(f"{c:6d}  {k}")
+        return 0
+    for _, area in cands:
+        model_command(area)
+    results = {}
+    with multiprocessing.Pool(args.jobs) as pool:
+        for i, (a, r) in enumerate(pool.imap_unordered(_job, cands, chunksize=4)):
+            results[a] = r
+            if i % 500 == 499:
+                print(f"{i + 1}/{len(cands)}: {sum(x[0] for x in results.values())} match", flush=True)
+                if args.out:
+                    args.out.write_bytes(pickle.dumps(results))
+    if args.out:
+        args.out.write_bytes(pickle.dumps(results))
+    ok = [a for a, r in results.items() if r[0]]
+    bins = Counter()
+    for r in results.values():
+        if r[0]:
+            bins["match"] += 1
+        elif r[1] < 0:
+            why[r[2][:70]] += 1
+            bins[r[2].split(":")[0]] += 1
+        else:
+            bins[f"sim {int(r[1] * 10) / 10}"] += 1
+    print(f"{len(cands)} candidates, {len(ok)} match")
+    for k, c in sorted(bins.items()):
+        print(f"{c:6d}  {k}")
+    for k, c in why.most_common(40):
+        print(f"{c:6d}  {k}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
