@@ -801,6 +801,35 @@ def test_loop_variables_stand_as_they_were_copied():
     assert [v.imm for v in b.phis] == ["x9", "x10", "x8"]
 
 
+def test_first_of_a_row():
+    # w8 = *x0; x8 = w8 >> 13 & 31; x8 <<= 2; return x1[x8]: clang would fold the shifts of `[i * 4]`
+    _, func = lift([0xB9400008, 0xD34D4508, 0xD37EF508, 0x38686820, RET], ["void*", "void*"])
+    assert "(*)[0x4]>(static_cast<u8*>(a1))[" in func and "& 0x1f][0];" in func
+
+
+def test_choice_made_by_a_branch():
+    # fcmp s0, s1; s2 = s0 - s1; fcsel s0, s0, s2, lt
+    _, func = lift([0x1E212000, 0x1E213802, 0x1E22BC00, RET], ["f32", "f32"])
+    assert "f32 v0 = a0;" in func and "if (a0 >= a1) {\n        v0 = a0 - a1;" in func
+    # fcsel s0, s2, s0, ge
+    _, func = lift([0x1E212000, 0x1E213802, 0x1E20AC40, RET], ["f32", "f32"])
+    assert "return a0 >= a1 ? a0 - a1 : a0;" in func
+
+
+def test_byte_whose_bit_0_is_masked_is_no_bool():
+    text, func = lift([0x39400008, 0x12000100, RET], ["void*"])     # ldrb w8, [x0]; and w0, w8, #1
+    assert "*self & 1" in func and "bool*" not in func
+
+
+def test_what_is_stored_is_computed_before_the_place():
+    # w8 = w1 & 7; x0 = w2 ? x0[1] : x0[2]; *x0 = w8
+    words = [0x12000828, 0x34000062, 0xF9400400, 0x14000002, 0xF9400800, 0xB9000008, RET]
+    _, func = lift(words, ["void*", "u32", "u32"])
+    assert re.search(r"u32 v0 = a1 & 7;.*if \(a2 != 0\).* = v0;", func, re.S)
+    _, func = lift(words, ["void*", "u32", "u32"], {"ahead": False})
+    assert " = a1 & 7;\n    return" in func or "*p1 = a1 & 7;" in func
+
+
 def test_a_graph_is_copied_whole():
     from lift.ir import Block, Func, Val
     f, b, c = Func(0x7100000000, 8), Block(0x7100000000), Block(0x7100000004)

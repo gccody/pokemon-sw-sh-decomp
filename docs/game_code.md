@@ -4209,6 +4209,13 @@ Vectors, floats and unusual integer instructions (`vectors.py`, `hoist.py`, `int
   aren't copied and say nothing. The climb can also swap two (`later`).
 - **Registers put away whole** (`str q0, [sp]`, a function of variable arguments) say nothing
   about a parameter's type; what reads them back does.
+- **Rows.** `ubfx x9, x9, #13, #5 ; lsl x9, x9, #2 ; ldrb w9, [x10, x9]` is `table[i][0]` of
+  `u8 table[][4]`: of `table[i * 4]` clang makes one shift and a mask.
+- **`fcsel ..., lt` and `hi`** (less or unordered) come from a branch, `if (a >= b) x = y;`. A
+  `a >= b ? y : x` keeps its `ge`.
+- **`find()->x = v & 1`** computes the value before `find()`'s paths part, so a value from there
+  that is used where the paths meet has a local (`{"ahead": False}` turns it off). A byte whose bit 0
+  is taken by an `and` is no `bool`: clang knows that one to be 0 or 1.
 - **SDK constants** such as `nn::util::detail::FloatPi` are read through the GOT;
   `include/nn/util.h` declares them.
 

@@ -313,7 +313,7 @@ class Emitter:
                 elif v.op == "load":
                     self.find(ft).small = size
                     if size == 1:
-                        if self.bool_uses(v):
+                        if self.bool_uses(v) and not self.masked(v):
                             self.find(ft).isbool = True
                         else:
                             self.find(ft).notbool = True
@@ -613,6 +613,11 @@ class Emitter:
                 continue
             return False
         return True
+
+    def masked(self, v):
+        """Whether bit 0 of the loaded v is taken by an `and`: clang knows a bool to be 0 or 1."""
+        return self.opts.get("masked", True) and any(
+            u.op == "and" and u.a[1].op == "const" and u.a[1].imm == 1 or u.op in ("zext", "trunc") and self.masked(u) for u in v.uses)
 
     def bool_param(self, c, v):
         """Whether the call c takes v as a bool."""
@@ -1321,8 +1326,12 @@ class Emitter:
             if self.is_bool(v):
                 want = "bool"
             swap = self.opts.get("arms", True) and all(
-                x.op not in ("const", "phi", "arg") and x.n not in self.names and x.blk is v.blk for x in a[1:]) and a[1].n > a[2].n
-            if swap != (v.n in self.comm):      # the arm that was computed first comes first
+                x.op not in ("const", "fconst", "phi", "arg") and x.n not in self.names and x.blk is v.blk for x in a[1:]) and a[1].n > a[2].n
+            if a[0].op == "cond" and a[0].a[0].fp and a[0].imm[0] not in ("eq", "ne"):
+                swap = False            # `>` isn't the opposite of `<=` for a NaN: the code says which it was
+            elif v.n in self.comm:
+                swap = not swap
+            if swap:                    # the arm that was computed first comes first
                 a = [self.shape.negate(a[0]), a[2], a[1]]
             c = self.cond(a[0])
             x, y = ex(a[1], want), ex(a[2], want)
@@ -1490,6 +1499,12 @@ class Emitter:
                 t += ".0"
         return t + ("f" if w == 4 else "")
 
+    def unless(self, v):
+        """A choice made by a branch: clang turns the condition of `if (a >= b) x = y;` into `a < b` or
+        unordered, that of `a >= b ? y : x` stays."""
+        return self.opts.get("unless", True) and v.op == "select" and v.a[0].op == "cond" and v.a[0].a[0].fp \
+            and v.a[0].imm[0] in ("lt", "hi")
+
     def divide(self, v):
         """x / C from its multiplication by a reciprocal."""
         m, s = v.a
@@ -1560,6 +1575,14 @@ class Emitter:
             b = self.ex(base, "void*")
             b = self.cast(b, t + "*")
         i = None
+        if self.opts.get("rows", True) and idx.op == "shl" and idx.a[1].op == "const" and size < 1 << idx.a[1].imm <= 256 and idx.n not in self.names:
+            # rows of several, of which this is the first: scaled apart from what the index is made of
+            i = idx.a[0]
+            while i.op == "zext" and i.n not in self.names:
+                i = i.a[0]
+            const = "const " if base.op == "addr" else ""
+            return (f"reinterpret_cast<{const}{t} (*)[{(1 << idx.a[1].imm) // size:#x}]>({b[0]})"
+                    f"[{self.num(i, i.w)[0]}][0]"), 16, t
         if size > 1:
             if idx.op == "shl" and idx.a[1].op == "const" and 1 << idx.a[1].imm == size and idx.n not in self.names:
                 i = idx.a[0]
@@ -1652,6 +1675,9 @@ class Emitter:
             xs = p(x, pr) if not (op == "lor" and x[1] == 4) else f"({x[0]})"
             return f"{xs} {sym} {ys}", pr, "bool"
         if op == "lnot":
+            if a[0].op == "cond" and a[0].imm[1] == "fcmp" and a[0].imm[0] in FCMP_NOT:
+                x, y = a[0].a       # `!!(x >= y)`
+                return f"{p(ex(x), 9)} {FCMP_NOT[a[0].imm[0]]} {p(ex(y), 10)}", 9, "bool"
             return f"!{p(self.cond(a[0]), 15)}", 15, "bool"
         if op == "bit":
             n, on = c.imm
@@ -2114,10 +2140,24 @@ class Emitter:
                 self.names[v.n] = (nm, 16, ty)
                 self.where(nm, here, "def")
                 self.types[nm] = ty
+                if self.unless(v) and ty in FT.values():
+                    simple = [x.op in ("fconst", "arg", "phi", "load") or x.n in self.names for x in v.a[1:]]
+                    k = 1 if simple[1] and not simple[0] else 2
+                    c = self.shape.negate(v.a[0]) if k == 2 else v.a[0]
+                    out.append(("def", nm, ty, self.ex(v.a[3 - k], ty)[0], here))
+                    out.append(("if", self.cond(c)[0], [("def", nm, ty, self.ex(v.a[k], ty)[0], (*here, 0, 0))], [], here))
+                    continue
                 out.append(("def", nm, ty, e[0], here))
             elif k == "set":
                 p, v = s[1], s[2]
                 nm, _, ty = self.phi_name(p)
+                if self.unless(v) and v.n not in self.names and (v.a[1] is p or v.a[2] is p):
+                    k = 1 if v.a[2] is p else 2
+                    c = self.shape.negate(v.a[0]) if k == 2 else v.a[0]
+                    self.where(nm, here, "use")
+                    self.where(nm, (*here, 0, 0), "def")
+                    out.append(("if", self.cond(c)[0], [("def", nm, ty, self.ex(v.a[k], ty)[0], (*here, 0, 0))], [], here))
+                    continue
                 e = self.ex(v, ty)
                 if ty in SIZE and e[2] in SIZE and e[2] != ty and SIZE[e[2]] > SIZE[ty] and v.op != "const":
                     e = self.cast(e, ty)
