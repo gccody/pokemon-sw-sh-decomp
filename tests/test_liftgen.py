@@ -3391,3 +3391,46 @@ def test_new_object_whose_constructor_was_inlined(monkeypatch):
     assert "struct Unk_5000 : Unk_3000 {" in text
     _, func = in_scope(body, [], monkeypatch, callees, {"inlined": False}, got={slot: BASE + VTABLE})
     assert "Unk_3000();" in func
+
+
+def test_name_moved_into_a_member(helpers, monkeypatch):
+    # Unk_27e15e0_MoveName(self->field_30, Unk_c46830("some_name_of_12"));, a moving assignment inlined
+    from lift.hashes import BASIS
+    from lift.movednames import MAKE, NAME
+
+    init = Text.__init__
+
+    def text(self, *a, **kw):
+        init(self, *a, **kw)
+        self.img += bytes(16)
+    monkeypatch.setattr(Text, "__init__", text)
+    monkeypatch.setattr(Text, "data", lambda self, a: ("str", "" if a >= BASE + 0x8010 else "some_name_of_12"))
+    monkeypatch.setattr(Text, "takes_x8", lambda self, t: t == BASE + MAKE)
+    monkeypatch.setitem(globals(), "Env", Text)
+    w = [0xD10203FF, 0xF90023F5, 0xA9064FF4, 0xA9077BFD, 0x9101C3FD, 0xAA0003F3]
+
+    def adr(rt, at):
+        w.append(0x10000000 | rt | (BASE + at - ADDR - 4 * len(w)) // 4 << 5)
+
+    def released(rn, off, cleared=True):
+        """`if (p) { p->release(); p = nullptr; }` of the member at rn + off, which is in x0."""
+        w.extend([cbz_x(0, 5 if cleared else 4), 0xF8448C08, 0xF9400D08, 0xD63F0100, *([str_x(31, rn, off)] if cleared else [])])
+    adr(8, 0x8000)
+    w += [str_x(8, 31, 0x30), 0x910003E8, 0x9100C3E0]
+    w += [bl(len(w), BASE + MAKE), ldr_x(8, 19, 0x48), cbz_x(8, 7), ldr_x(0, 19, 0x30)]
+    released(19, 0x30)
+    w += [ldr_x(0, 19, 0x50), *(m | (BASIS >> 16 * k & 0xFFFF) << 5 | 20 for k, m in enumerate((0xD2800000, 0xF2A00000, 0xF2C00000, 0xF2E00000)))]
+    adr(21, 0x8010)
+    w += [0xA903527F, 0xA9047E75]
+    released(19, 0x50)
+    w += [0xF94007E8, 0xF9001E68, 0xF9400BE8, 0xF9002268, 0xA941A7E8, 0xA904A668, 0xB9402BE9, 0xF90013FF, 0xB9005A69, cbz_x(8, 9), ldr_x(0, 19, 0x30)]
+    released(19, 0x30, False)
+    w += [0xF94003E8, 0xF90003FF, b(2), 0xF94003E8, 0xF9001A68, ldr_x(0, 31, 0x20), 0xA90053FF, 0xA9017FF5]
+    released(31, 0x20)
+    w += [0xA9477BFD, 0xF94023F5, 0xA9464FF4, 0x910203FF, RET]
+    env = {"callees": {BASE + MAKE: Sig("Unk_c46830", ["const char* const&"], ret=NAME)}}
+    text, func = lift(w, ["void*"], {"ret": "void"}, **env)
+    assert re.search(r'\n\s+Unk_27e15e0_MoveName\(\*\S*\(self->field_30\), Unk_c46830\("some_name_of_12"\)\);\n\}', func)
+    assert "inline void Unk_27e15e0_MoveName(Unk_23f4660_Name& dst, Unk_23f4660_Name&& src) {" in text
+    w[-8] ^= 0x400            # the last pointer isn't cleared, but the one after it: something else
+    assert "MoveName" not in lift(w, ["void*"], {"ret": "void"}, **env)[1]

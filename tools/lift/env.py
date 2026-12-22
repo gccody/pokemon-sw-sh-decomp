@@ -22,6 +22,7 @@ from . import layouts, names, pairs, sigs  # noqa: E402
 from .classes import Classes  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
+from .movednames import MOVE, NAME as MOVED  # noqa: E402
 from .news import NAME, RETURNED  # noqa: E402
 from .spawns import signature as spawned  # noqa: E402
 
@@ -1137,6 +1138,8 @@ class Env:
             name, cls = next(k for k, v in self.helpers.items() if v == t)
             if name == REGISTERED:
                 return Sig(name, [], name, kind="ctor", decl="")
+            if name == MOVE:
+                return Sig(name, [f"{MOVED}&", f"{MOVED}&&"], types=[MOVED], ret="void", decl="")
             if (s := spawned(name)) is not None:
                 return Sig(name, s[0], types=s[1], ret=s[2], decl="")
             to = "Unk_239a418" if name.endswith("_Next") else cls

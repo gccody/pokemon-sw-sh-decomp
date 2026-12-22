@@ -4355,6 +4355,12 @@ control flow:
   `Unk_5cfaf0_Name("FilePath")`, a temporary of the call. Where clang merged the
   calls of several paths, each gets its own back. `f("x").field_0` reads one
   member of a name that a call returns.
+- **Moved names** (`tools/lift/movednames.py`). `Unk_27e15e0_MoveName(dst,
+  Unk_c46830("bin/..."))` (`src/unsorted/Unk_f67230.h`) drops what gflib3's
+  two-reference name `dst` had, moves the temporary's members over and
+  destroys it, all inlined: five null checks, made one call again. Its
+  `const char* const&` parameter is a temporary that holds the literal's
+  address, and a name on the stack that only ends is its class's destructor.
 - **What came before the call** (`tools/lift/early.py`). `sxtw x20, w0` before
   the next call is an `s64` local set from an `s32` result; an argument made
   wider before an address to its left has a local too. The stores that fill a

@@ -22,7 +22,7 @@ the register on where it would pass zero for a reference made from a pointer. `a
 from __future__ import annotations
 
 from .ir import RETS, Block, Val
-from .labels import NAME
+from .labels import NAME, NAMES
 
 REF = "Unk_239a418_Ref<"
 COUNT = """struct Unk_239a418_Count {
@@ -408,6 +408,7 @@ class Refs:
     def refs(self):
         if self.o["names"]:
             self.hashed_names()
+            self.labelled |= self.dropped_names
         self.unshare()
         self.last_ends()
         slots = self.diamonds()
@@ -418,7 +419,7 @@ class Refs:
                 if v.op == "call" and v.sret is not None and (x := self.resolve(v.sret)).op == "local" \
                         and self.returns_ref(v):
                     slots.setdefault(self.frame(x), x)
-        if not slots and not any(v.op == "make" and v.imm in (REF, NAME) or v.op == "release" and v.imm == NAME for b in self.f.blocks for v in b.ops):
+        if not slots and not any(v.op == "make" and v.imm in (REF, NAME) or v.op == "release" and v.imm in NAMES for b in self.f.blocks for v in b.ops):
             return
         self.slots = slots
         self.merge_chains(clean=False)
@@ -447,7 +448,7 @@ class Refs:
             self.order()
         for at in [*slots.values(), *self.labelled.values()]:
             self.lives(at)
-        self.hashed_objects = {self.resolve(v.a[0]).n for b in self.f.blocks for v in b.ops if v.op in ("make", "release") and v.imm == NAME}
+        self.hashed_objects = {self.resolve(v.a[0]).n: v.imm for b in self.f.blocks for v in b.ops if v.op in ("make", "release") and v.imm in NAMES}
 
     def conversions(self):
         """`return Ref<U>(p);` and `return f();` where the function returns another Ref<T>: the pointer
