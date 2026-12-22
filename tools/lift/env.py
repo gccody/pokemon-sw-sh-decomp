@@ -18,11 +18,9 @@ from nx import argregs as A  # noqa: E402
 from nx.module import DynInfo  # noqa: E402
 from nx.nso import Nso  # noqa: E402
 
+from . import names  # noqa: E402
 from .ir import LiftError  # noqa: E402
 
-BUILTIN = {"unsigned char": "u8", "signed char": "s8", "char": "char", "bool": "bool", "unsigned short": "u16",
-           "short": "s16", "unsigned int": "u32", "int": "s32", "unsigned long": "u64", "long": "s64",
-           "float": "f32", "double": "f64", "unsigned long long": "unsigned long long", "long long": "long long"}
 # SDK types passed by value in a register: name -> (its register's type, its declaration)
 EMPTY_STRING = 0x1B015DE     # what every `""` in game code points at
 BYVALUE = {"nn::os::TlsSlot": ("u32", "struct TlsSlot {\n    u32 _innerValue;\n};\n"),
@@ -30,8 +28,36 @@ BYVALUE = {"nn::os::TlsSlot": ("u32", "struct TlsSlot {\n    u32 _innerValue;\n}
            "nn::TimeSpan": ("s64", "struct TimeSpan {\n    s64 nanoseconds;\n};\n")}
 # enums of the SDK, by their underlying type
 ENUMS = {"nn::os::EventClearMode": "s32"}
-NONTRIVIAL = ("Unk_239a418_Ref<", "std::__1::unique_ptr<", "std::__1::function<", "std::__1::shared_ptr<")
+NONTRIVIAL = ("Unk_239a418_Ref<", "std::__1::unique_ptr<", "std::__1::function<", "std::__1::shared_ptr<",
+              "nn::pia::Unk_165e060")
 GP = {"nn::os::EventClearMode", "nn::os::TlsSlot", "u8", "s8", "u16", "s16", "u32", "s32", "bool", "char"}
+
+# C library callees leafgen.py doesn't know: name -> (parameters, declaration)
+LIBC = {n: ([{"int": "s32", "unsigned long": "u64", "float": "f32", "double": "f64"}.get(t, t)
+             for t in ps.split(", ") if t != "..."] if ps else [], f'extern "C" {rt} {n}({ps});')
+        for rt, n, ps in (
+            ("int", "__cxa_guard_acquire", "void*"), ("void", "__cxa_guard_release", "void*"),
+            ("void*", "malloc", "unsigned long"), ("void*", "calloc", "unsigned long, unsigned long"),
+            ("void*", "realloc", "void*, unsigned long"), ("void", "free", "void*"),
+            ("void*", "aligned_alloc", "unsigned long, unsigned long"),
+            ("char*", "strcat", "char*, const char*"), ("char*", "strncat", "char*, const char*, unsigned long"),
+            ("char*", "strchr", "const char*, int"), ("char*", "strrchr", "const char*, int"),
+            ("char*", "strstr", "const char*, const char*"), ("char*", "strtok", "char*, const char*"),
+            ("void*", "memchr", "const void*, int, unsigned long"), ("int", "atoi", "const char*"),
+            ("double", "atof", "const char*"), ("long", "strtol", "const char*, char**, int"),
+            ("unsigned long", "strtoul", "const char*, char**, int"), ("double", "strtod", "const char*, char**"),
+            ("float", "strtof", "const char*, char**"), ("int", "rand", ""), ("void", "srand", "unsigned"),
+            ("int", "tolower", "int"), ("int", "toupper", "int"), ("int", "isspace", "int"), ("int", "isdigit", "int"),
+            ("int", "strcasecmp", "const char*, const char*"),
+            ("int", "strncasecmp", "const char*, const char*, unsigned long"),
+            ("int", "snprintf", "char*, unsigned long, const char*, ..."),
+            ("int", "sprintf", "char*, const char*, ..."), ("int", "printf", "const char*, ..."),
+            ("int", "sscanf", "const char*, const char*, ..."),
+            *((t, f + x, ", ".join([t] * k)) for t, x in (("float", "f"), ("double", "")) for f, k in (
+                ("sin", 1), ("cos", 1), ("tan", 1), ("asin", 1), ("acos", 1), ("atan", 1), ("atan2", 2), ("sqrt", 1),
+                ("pow", 2), ("exp", 1), ("log", 1), ("log10", 1), ("log2", 1), ("exp2", 1), ("fmod", 2), ("floor", 1),
+                ("ceil", 1), ("round", 1), ("sinh", 1), ("cosh", 1), ("tanh", 1), ("cbrt", 1), ("hypot", 2))),
+        )}
 
 
 @dataclass
@@ -44,6 +70,17 @@ class Sig:
     types: list = field(default_factory=list)   # classes to declare
     decl: str | None = None
     kind: str | None = None                     # ctor, dtor
+    variadic: bool = False
+    targs: str = ""                             # a template's arguments, its header, result and declared types
+    header: str = ""
+    ret: str | None = None
+    decl_params: list | None = None
+    decl_ret: str | None = None
+
+    def text(self) -> str:
+        """The parameter list, as it's declared."""
+        ps = self.params if self.decl_params is None else self.decl_params
+        return ", ".join([*ps, *(["..."] if self.variadic else [])])
 
     def regs(self) -> list[str]:
         out, x, d = [], 0, 0
@@ -107,66 +144,15 @@ def components(name: str) -> list[str]:
     return [*out, cur]
 
 
-def class_type(t: str, types: list[str]) -> str:
-    """A (possibly nested or template) class's name as this project spells it, `types` extended by
-    what must be declared for it."""
-    out = []
-    for c in components(t):
-        m = re.fullmatch(r"([A-Za-z_]\w*)(?:<(.*)>)?", c)
-        if m is None or m.group(1) in ("unsigned", "signed"):
-            raise LiftError("odd type " + c.split("<")[0][:30])
-        if m.group(2) is None:
-            out.append(m.group(1))
-            continue
-        args = []
-        for a in split_params(m.group(2)):
-            if re.fullmatch(r"-?\d+(u|l|ul)?|true|false", a):
-                args.append(a)
-            elif "(" in a or "&" in a:
-                raise LiftError("template argument " + ("function" if "(" in a else "reference"))
-            else:
-                args.append(param_type(a, types, True))
-        out.append(f"{m.group(1)}<{', '.join(args)}>")
-    name = "::".join(out)
-    if name not in types:
-        types.append(name)
-    return name
-
-
 def nontrivial(t: str) -> bool:
     """A class passed by value through a pointer to a copy: its copy constructor or destructor does something."""
     return t.startswith(NONTRIVIAL)
 
 
-def param_type(t: str, types: list[str], inside=False) -> str:
-    """A demangled parameter type as this project spells it (`inside`: a template's argument)."""
-    if t in BUILTIN:
-        return BUILTIN[t]
-    if t in BYVALUE or t in ENUMS:
-        if t not in types:
-            types.append(t)
-        return t
-    m = re.fullmatch(r"(.*?)( const)?\s*([*&])", t)
-    if m is None:
-        if inside and re.fullmatch(r"\w.*[\w>]", t) or nontrivial(t):
-            return class_type(t, types)
-        raise LiftError("by-value or odd parameter " + t.split("<")[0][:40])
-    inner, const, p = m.group(1).strip(), "const " if m.group(2) else "", m.group(3)
-    if inner == "void":
-        return const + "void" + p
-    if inner in BUILTIN:
-        return const + BUILTIN[inner] + p
-    if inner.endswith("*"):
-        return param_type(inner, types) + (" const" if const else "") + p
-    if re.search(r"[(&\[]", re.sub(r"<.*>", "", inner)):
-        raise LiftError("parameter odd")
-    return const + class_type(inner, types) + p
-
-
-def forward(names) -> str:
+def forward(classes) -> str:
     """Forward declarations of classes by their full names: namespaces, templates and specializations."""
     out, done = [], set()
-    for n in sorted(names):
+    for n in sorted(classes):
         comps = components(n)
         last = comps[-1]
         if any("<" in c for c in comps[:-1]):
@@ -176,8 +162,7 @@ def forward(names) -> str:
         m = re.fullmatch(r"(\w+)<(.*)>", last)
         if m:
             ps = ", ".join("typename" if not re.fullmatch(r"-?\d+(u|l|ul)?|true|false", a) else
-                           "bool" if a in ("true", "false") else {"u": "unsigned", "l": "long", "ul": "unsigned long"}.get(
-                               re.sub(r"-?\d+", "", a), "int") for a in split_params(m.group(2)))
+                           names.literal(a) for a in split_params(m.group(2)))
             d = f"template <{ps}> struct {m.group(1)};"
         elif n in ENUMS:
             d = f"enum {last} : {ENUMS[n]};"
@@ -241,6 +226,17 @@ class Env:
         self.vt_ranges = sorted((v.start, v.addr + 8 * len(v.slots)) for v in vts)
         self.vt_starts = [a for a, _ in self.vt_ranges]
         self.group_shapes()
+        self.lower_classes = set()      # those named like a namespace
+        for m in [*(f.name for f in self.rows), *self.dyn.plt.values()]:
+            if re.search(r"\d[a-z]\w*(?:[CD][012]|aS)E", m) and m.startswith("_ZN"):
+                try:
+                    n = names.parse(m)
+                except LiftError:
+                    continue
+                if n.kind or n.name == "operator=":
+                    self.lower_classes.add(tuple(n.scope))
+        self.type_getters()
+        self.static_names = self.find_statics()
         self.data_range = (nso.data.mem_off, nso.data.end + nso.bss_size)
         self.memo = {}
         self.plain = set()          # constructors written as plain functions
@@ -271,6 +267,29 @@ class Env:
             calls = {t for _, t in self.branches(d0)}
             if word in (0xE7FFDEFE, 0xD4200020) or d2 in calls or delete in calls:
                 self.dtors[v.start] = (d2, d0)
+
+    @staticmethod
+    def find_statics() -> set[str]:
+        """The placeholder member functions the sources declare static (a mangled name doesn't say)."""
+        out = set()
+        for p in (ROOT / "src").rglob("*.h"):
+            for m in re.finditer(r"^\s+static\b[^;={}()]*?[\s*&](Unk_\w+)\(", p.read_text(encoding="utf-8"), re.M):
+                out.add(m.group(1))
+        return out
+
+    def type_getters(self):
+        """`getters`: the address of a function-local static `type` -> the getter around it
+        (`Unk_239a360::Unk_GetType`); `guards`: a guard's address -> its static's."""
+        self.getters, self.guards = {}, {}
+        for a, known in self.data_names.items():
+            for n in known:
+                if n.startswith("_ZGVZ") and n.endswith("E4type") and (d := self.dem(n)).startswith("guard variable for "):
+                    self.getters[a - 8] = d[len("guard variable for "):].removesuffix("()::type")
+                    self.guards[a] = a - 8
+
+    def getter(self, at: int) -> str:
+        """The getter of the static at `at`: its recorded name, or one of the class named by it."""
+        return self.getters.get(at - BASE) or f"Unk_{at - BASE:x}::Unk_GetType"
 
     def branches(self, a):
         """(at, target) of the bl and b that leave the function at a."""
@@ -444,44 +463,44 @@ class Env:
         if "@" in mangled:
             raise LiftError("file-local callee")
         if not mangled.startswith("_Z"):
+            if mangled in LIBC:
+                return Sig(mangled, list(LIBC[mangled][0]), decl=LIBC[mangled][1])
             if mangled in L.LIBC:
                 return Sig(mangled, list(L.LIBC[mangled]), decl=L.LIBC_DECL[mangled])
             raise LiftError("C callee " + mangled)
-        d = self.dem(mangled)
-        if d in ("operator delete(void*)", "operator new(unsigned long)"):
-            return Sig(d.split("(")[0], ["void*" if "del" in d else "u64"], decl="")
-        const = d.endswith(" const")
-        d = d.removesuffix(" const")
-        if not d.endswith(")") or "operator" in d or "{" in d or "(anonymous" in d:
-            raise LiftError("template or operator name")
-        depth, i = 0, len(d) - 1
-        while i >= 0:
-            depth += (d[i] == ")") - (d[i] == "(")
-            if not depth:
-                break
-            i -= 1
-        comps = components(d[:i])
-        name, scope = comps[-1], comps[:-1]
-        if " " in re.sub(r"<.*>", "", d[:i]) or not re.fullmatch(r"~?\w+", name):
-            raise LiftError("template or operator name")
-        types: list[str] = []
-        params = [param_type(t, types) for t in split_params(d[i + 1:-1])]
-        if scope and re.fullmatch(r"[a-z]\w*", scope[-1]) and all(re.fullmatch(r"\w+", c) for c in scope):
+        if mangled in ("_ZdlPv", "_Znwm"):
+            return Sig(*(("operator delete", ["void*"]) if mangled == "_ZdlPv" else ("operator new", ["u64"])), decl="")
+        n = names.parse(mangled)
+        if n.kind == "D0":
+            raise LiftError("deleting destructor called")
+        for p in n.params:
+            if not (p in names.BUILTINS.values() or p[-1] in "*&" or isinstance(p, names.FnPtr) or p in BYVALUE
+                    or p in ENUMS or nontrivial(p)):
+                raise LiftError("by-value or odd parameter " + p.split("<")[0][:40])
+        s = Sig(n.name, n.params, types=n.classes, const=n.const, kind=n.kind, variadic=n.variadic)
+        if n.name == "operator new":
+            s.ret = "void*"
+        if n.targs is not None:
+            s.targs, s.header, s.ret = f"<{', '.join(n.targs)}>", n.header + " ", n.ret
+            s.decl_params, s.decl_ret = n.decl_params, n.decl_ret
+        if not n.scope:
+            if n.targs is not None or n.name.startswith("operator"):
+                s.decl = f"{s.header}$R {n.name}({s.text()});"
+            return s
+        if (re.fullmatch(r"[a-z]\w*", n.scope[-1]) and all(re.fullmatch(r"\w+", c) for c in n.scope)
+                or n.scope == ["std", "__1"]) and not (n.kind or n.const or n.name == "operator="
+                                                       or tuple(n.scope) in self.lower_classes):
             # a namespace: a free function
-            if const:
-                raise LiftError("const in a namespace")
-            return Sig("::".join(comps), params, types=types, decl=" ".join(f"namespace {n} {{" for n in scope)
-                       + f" $R {name}({', '.join(params)}); " + "}" * len(scope))
-        if not scope:
-            return Sig(name, params, types=types)
-        cls = class_type("::".join(scope), types)
-        base = re.sub(r"<.*>$", "", scope[-1])
-        kind = None
-        if name.lstrip("~") == base and re.search(r"[CD][012]E", mangled):
-            kind = "dtor" if name[0] == "~" else "ctor"
-            if kind == "dtor" and "D0E" in mangled:
-                raise LiftError("deleting destructor called")
-        return Sig(name, params, cls, const, types=types, kind=kind)
+            s.name = "::".join([*n.scope, n.name])
+            s.decl = " ".join(f"{'inline ' if c == '__1' else ''}namespace {c} {{" for c in n.scope) \
+                + f" {s.header}$R {n.name}({s.text()}); " + "}" * len(n.scope)
+            return s
+        s.cls = "::".join(n.scope)
+        s.static = n.name == "Unk_GetType" and not n.params or n.name in self.static_names or \
+            n.name.startswith(("operator new", "operator delete"))
+        if s.cls not in s.types:
+            s.types.append(s.cls)
+        return s
 
     def own(self, addr: int, plain=False) -> Sig:
         f = self.by_addr[addr - BASE]
@@ -508,6 +527,39 @@ class Env:
 
     def signature(self, t: int):
         return self.callee(t).reads()
+
+    # ---- variable arguments
+    VARIADIC = {"snprintf": 2, "sprintf": 1, "printf": 0, "sscanf": 1, "_ZN2nn4util8SNPrintfEPcmPKcz": 2,
+                "_ZN2nn4util9TSNPrintfEPcmPKcz": 2}
+
+    def variadic(self, t: int):
+        """The index of the format among t's parameters, None when t takes no variable arguments."""
+        r = t - BASE
+        name = self.dyn.plt.get(r) or (self.by_addr[r].name if r in self.by_addr else "")
+        return self.VARIADIC.get(name)
+
+    def format_types(self, a: int) -> list[str]:
+        """The argument types the format string at a asks for."""
+        kind, text = self.data(a)
+        if kind != "str":
+            raise LiftError("format that isn't a literal")
+        out = []
+        for flags, long, conv in re.findall(r"%([-+ #0]*(?:\*|\d*)(?:\.(?:\*|\d*))?)(hh|h|ll|l|z|j|t|L)?(.)", text):
+            if conv == "%":
+                continue
+            out += ["s32"] * flags.count("*")
+            wide = long in ("l", "ll", "z", "j", "t")
+            if conv in "di":
+                out.append("s64" if wide else "s32")
+            elif conv in "uxXoc":
+                out.append("u64" if wide else "u32")
+            elif conv in "sp":
+                out.append("const void*" if conv == "p" else "const char*")
+            elif conv in "fFeEgGaA":
+                out.append("f64")
+            else:
+                raise LiftError("format %" + conv)
+        return out
 
     def noreturn(self, t: int) -> bool:
         return t - BASE in self.noreturns or self.dyn.plt.get(t - BASE) in ("abort", "__cxa_pure_virtual", "exit")

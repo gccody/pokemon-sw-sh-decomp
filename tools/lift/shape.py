@@ -14,29 +14,35 @@ small enough to write twice (clang merges the copies again).
 from __future__ import annotations
 
 from .ir import Block, LiftError, Val
+from .temps import Temporaries
 
-PURE = {"const", "add", "sub", "mul", "udiv", "sdiv", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
+PURE = {"rebase", "const", "add", "sub", "mul", "udiv", "sdiv", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
         "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "fconst",
         "clz", "rev", "rbit", "rev16", "bits", "fadd", "fsub", "fmul", "fdiv", "fneg", "fabs", "fsqrt", "fcvt",
         "fmax", "fmin", "fmaxnm", "fminnm", "fnmul", "frintm", "frintp", "frintz", "frinta", "scvtf", "ucvtf",
-        "fcvtzs", "fcvtzu", "umulh", "smulh", "arg", "phi", "callres", "undef", "fview", "sp", "init", "sret", "local"}
+        "fcvtzs", "fcvtzu", "iskind", "umulh", "smulh", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local"}
 CHEAP = {"local", "const", "arg", "phi", "addr", "got", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
-EFFECTS = ("store", "call", "vinit")
+EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make")
+CALLS = ("call", "made")
 
 
 def is_effect(v) -> bool:
-    return v.op in ("load", "store", "call", "vinit")
+    return v.op in ("load", *EFFECTS)
 
 
-class Shaper:
+class Shaper(Temporaries):
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
         self.o = {"inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "whiles": True,
-                  "returns": True, "neat": True, **(opts or {})}
+                  "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
+                  "place": False, "unthread": False, "dup": 8, **(opts or {})}
         self.flips = 0
         self.memory = False         # the result is returned in memory (x8)
+        self.returned = None        # and each return has its value (temps.py)
+        self.result_class = None
+        self.temp_classes, self.destroyed = set(), set()
 
     # ---- objects given their vptrs
     def vinits(self):
@@ -61,6 +67,43 @@ class Shaper:
                 else:
                     b.ops.remove(v)
 
+    def rebase(self):
+        """A this-adjusting thunk with its function inlined: the object starts before the argument.
+        Members count from there."""
+        x = self.f.args.get("x0")
+        offs = [v.imm[1] for b in self.f.blocks for v in b.ops if v.op == "vinit" and v.a[0] is x]
+        if x is None or not offs or min(offs) >= 0:
+            return
+        d = -min(offs)
+        base = Val("rebase", [x], 8, -d, blk=self.f.entry)
+        base.n = 0
+        seen = {}
+
+        def at(k):
+            if not k:
+                return base
+            if k not in seen:
+                seen[k] = Val("add", [base, Val("const", (), 8, k)], 8, blk=self.f.entry)
+            return seen[k]
+        for v in list(self.f.vals()):
+            if v is base:
+                continue
+            if v.op in ("load", "store", "vinit", "atomic") and v.a[0] is x:
+                v.a[0] = base
+                v.imm = (v.imm[0], v.imm[1] + d) if v.op == "vinit" else (v.imm[0] + d, *v.imm[1:])
+            if v.op == "add" and v.a[0] is x and v.a[1].op == "const" and v.w == 8:
+                k = v.a[1].imm + d & (1 << 64) - 1
+                if k >> 63:
+                    raise LiftError("before the object")
+                v.a = [base, Val("const", (), 8, k)]
+                if not k:
+                    v.op, v.a = "copy", [base]
+                continue
+            v.a = [at(d) if y is x else y for y in v.a]
+        for b in self.f.blocks:
+            if b.term[0] == "ret" and hasattr(b, "ret_x0") and self.resolve(b.ret_x0) is x:
+                b.ret_x0 = at(d)
+
     def address_of(self, v):
         v = self.resolve(v)
         if v.op in ("got", "addr"):
@@ -68,6 +111,288 @@ class Shaper:
         if v.op == "add" and v.a[1].op == "const" and self.resolve(v.a[0]).op in ("got", "addr"):
             return self.resolve(v.a[0]).imm + v.a[1].imm
         return None
+
+    # ---- function-local statics
+    def statics(self):
+        """The blocks that construct a type getter's static (`if (!guard) { if (acquire) { type = ...;
+        release } }`) as one `getter` effect, whose result replaces the static's address."""
+        self.parents = {}           # getter -> its parent: a getter, a function's address, or None
+        found = True
+        any_found = False
+        while found:
+            found = False
+            for b in self.f.blocks:
+                if b.term[0] == "cond" and self.static(b):
+                    found = any_found = True
+                    break
+        if not any_found:
+            return
+        self.addresses()
+
+    def static(self, a):
+        c = self.resolve(a.term[1])
+        if c.op != "bit" or c.imm[0] or self.resolve(c.a[0]).op != "atomic":
+            return False
+        load = self.resolve(c.a[0])
+        guard = self.address_of(load.a[0]) if load.imm[1:3] == (1, "load") else None
+        if guard is None or load not in a.ops:
+            return False
+        guard += load.imm[0]
+        join, b = a.succ if c.imm[1] else a.succ[::-1]
+        if b.pred != [a] or b.term[0] != "cond" or not self.guard_call(b, "__cxa_guard_acquire", guard):
+            return False
+        t = self.resolve(b.term[1])
+        if t.op != "cond" or t.imm[0] not in ("eq", "ne") or self.resolve(self.resolve(t.a[0]).a[0]).op != "callres":
+            return False
+        out, x = b.succ if t.imm[0] == "eq" else b.succ[::-1]
+        if out is not join or x.pred != [b]:
+            return False
+        ops, gone = [], [b, x]
+        while True:
+            for v in x.ops:
+                if self.is_guard(v, "__cxa_guard_release", guard):
+                    break       # what follows is the join, or a copy of it
+                ops.append(v)
+            else:
+                if x.term[0] != "goto" or len(x.succ[0].pred) != 1:
+                    return False
+                x = x.succ[0]
+                gone.append(x)
+                continue
+            break
+        at = self.env.guards.get(guard - self.env.base, guard - 8 - self.env.base) + self.env.base
+        stores = [v for v in ops if v.op == "store"]
+        if len(stores) != 1 or len(stores[0].a) != 2 or stores[0].imm[:2] != (0, 8) or self.address_of(stores[0].a[0]) != at:
+            return False
+        key = self.env.getter(at)
+        parent = self.parent(self.resolve(stores[0].a[1]), [v for v in ops if v is not stores[0]])
+        if self.parents.setdefault(key, parent) != parent:
+            raise LiftError("getter of two parents")
+        call = b.ops[-1]
+        g = Val("getter", (), 8, key, blk=a)
+        g.n, g.pc, g.sret = call.n, call.pc, None
+        g.va = (at,)
+        a.ops.remove(load)
+        a.ops.append(g)
+        a.term, a.succ = ("goto",), [join]
+        for s in {s for y in gone for s in y.succ}:
+            keep = [i for i, p in enumerate(s.pred) if p not in gone]
+            for p in s.phis:
+                p.a = [p.a[i] for i in keep]
+                if len(p.a) == 1:
+                    p.op = "copy"
+            s.phis = [p for p in s.phis if p.op == "phi"]
+            s.pred = [s.pred[i] for i in keep]
+        self.unreachable()
+        return True
+
+    def unreachable(self):
+        """Drop the blocks nothing leads to any more."""
+        reach, work = {self.f.entry}, [self.f.entry]
+        while work:
+            for s in work.pop().succ:
+                if s not in reach:
+                    reach.add(s)
+                    work.append(s)
+        gone = [b for b in self.f.blocks if b not in reach]
+        self.f.blocks = [b for b in self.f.blocks if b in reach]
+        for s in {s for y in gone for s in y.succ if s in reach}:
+            keep = [i for i, p in enumerate(s.pred) if p in reach]
+            for p in s.phis:
+                p.a = [p.a[i] for i in keep]
+                if len(p.a) == 1:
+                    p.op = "copy"
+            s.phis = [p for p in s.phis if p.op == "phi"]
+            s.pred = [s.pred[i] for i in keep]
+
+    def parent(self, v, ops):
+        """What a type's constructor got: another getter's result, null, or a function's."""
+        if v.op == "const" and not v.imm and not ops:
+            return None
+        if len(ops) != 1:
+            raise LiftError("static type's parent of %d effects" % len(ops))
+        x = ops[0]
+        if x.op == "getter" and self.address_of(v) == x.va[0]:
+            return x.imm
+        if x.op == "call" and v.op == "callres" and v.a[0] is x and x.imm:
+            return x.imm
+        raise LiftError("static type's parent")
+
+    def is_guard(self, v, name, guard):
+        return v.op == "call" and v.imm is not None and self.env.dyn.plt.get(v.imm - self.env.base) == name \
+            and self.address_of(v.a[0]) == guard
+
+    def guard_call(self, b, name, guard):
+        return len(b.ops) == 1 and self.is_guard(b.ops[0], name, guard)
+
+    def addresses(self):
+        """Uses of the statics' addresses as uses of the last getter before each."""
+        self.order()
+        got = {}
+        for b in self.f.blocks:
+            for v in b.ops:
+                if v.op == "getter":
+                    got.setdefault(v.va[0], []).append(v)
+
+        def before(at, blk, n):
+            """The last getter of `at` that dominates position n of blk."""
+            while True:
+                here = [g for g in got[at] if g.blk is blk and g.n < n]
+                if here:
+                    return max(here, key=lambda g: g.n)
+                up = self.idom[blk]
+                if up is blk:
+                    return None
+                blk, n = up, 1 << 60
+        seen = {}
+
+        def visit(v, blk, n):
+            """v as it's used at n in blk."""
+            v = self.resolve(v)
+            at = v.imm if v.op in ("got", "addr") else None
+            if at in got:
+                g = before(at, blk, n)
+                if g is not None:
+                    return g
+            if v.n in seen or v.op in ("const", "local", "arg"):
+                return v
+            seen[v.n] = v
+            if v.op == "phi":
+                if v.blk not in self.idom:
+                    return v
+                v.a = [visit(x, p, 1 << 60) for x, p in zip(v.a, v.blk.pred)]
+            elif v.op in ("got", "addr", "sp", "undef", "init", "sret", "fconst"):
+                pass
+            elif v.blk is not None and v.blk in self.idom:
+                v.a = [visit(x, v.blk, v.n) for x in v.a]
+            return v
+        for b in self.f.blocks:
+            for v in b.ops:
+                visit(v, b, v.n)
+                if v.sret is not None:
+                    v.sret = self.resolve(v.sret)
+            if b.term[0] in ("cond", "switch"):
+                b.term = (b.term[0], visit(b.term[1], b, 1 << 60))
+            elif b.term[0] == "ret":
+                b.ret_x0 = visit(b.ret_x0, b, 1 << 60)
+
+    def merge_chains(self, clean=True):
+        """A block and its only successor, when that has no other predecessor, as one."""
+        for a in list(self.f.blocks):
+            if a not in self.f.blocks:
+                continue
+            while a.term[0] == "goto" and len(a.succ[0].pred) == 1 and a.succ[0] is not a:
+                b = a.succ[0]
+                if b is self.f.entry or b.phis or a.ops and b.ops and a.ops[-1].n > b.ops[0].n:
+                    break
+                for v in self.all if clean else self.f.vals():
+                    if v.blk is b:
+                        v.blk = a
+                a.ops += b.ops
+                a.term, a.succ, a.cases, a.default = b.term, b.succ, b.cases, b.default
+                for k in ("ret_x0", "ret_x1", "ret_d0"):
+                    if hasattr(b, k):
+                        setattr(a, k, getattr(b, k))
+                for s in a.succ:
+                    s.pred = [a if p is b else p for p in s.pred]
+                self.f.blocks.remove(b)
+
+    # ---- idioms
+    def kinds(self):
+        """The walk up a type's parents (`for (; t; t = t->parent) if (t == kind) ...`) as one test:
+        `iskind` of (type, kind)."""
+        for h in list(self.f.blocks):
+            if h not in self.f.blocks or h.ops or h.term[0] != "cond" or len(h.pred) < 2:
+                continue
+            c = self.resolve(h.term[1])
+            p = self.resolve(c.a[0])
+            if c.op != "cond" or c.imm[0] not in ("eq", "ne") or p.op != "phi" or p.blk is not h or not self.zero(c.a[1]):
+                continue
+            no, b = h.succ if c.imm[0] == "eq" else h.succ[::-1]
+            if b.pred != [h] or b.ops or b.term[0] != "cond":
+                continue
+            c = self.resolve(b.term[1])
+            if c.op != "cond" or c.imm[0] not in ("eq", "ne") or p not in [self.resolve(x) for x in c.a]:
+                continue
+            kind = next((x for x in map(self.resolve, c.a) if x is not p), None)
+            yes, n = b.succ if c.imm[0] == "eq" else b.succ[::-1]
+            if kind is None or n.pred != [b] or n.term[0] != "goto" or n.succ != [h] or len(n.ops) != 1:
+                continue
+            nxt, k = n.ops[0], h.pred.index(n)
+            if nxt.op != "load" or nxt.imm[:2] != (0, 8) or self.resolve(nxt.a[0]) is not p or self.resolve(p.a[k]) is not nxt \
+                    or kind.op == "phi" and kind.blk is h:
+                continue
+            others = [x for x in h.phis if x is not p]
+            if any(self.resolve(x.a[k]) is not x for x in others) and any(self.used(x) for x in others
+                                                                          if self.resolve(x.a[k]) is not x):
+                continue
+            rest = [x for i, x in enumerate(p.a) if i != k]
+            if len(rest) == 1:
+                t = rest[0]
+            else:
+                t = Val("phi", rest, 8, None, blk=h)
+                h.phis.append(t)
+            for x in others:
+                x.a = [y for i, y in enumerate(x.a) if i != k]
+                if len(x.a) == 1:
+                    x.op = "copy"
+            h.phis = [x for x in h.phis if x is not p and x.op == "phi"]
+            p.op, p.a = "copy", [t]
+            v = Val("iskind", [t, kind], 4, blk=h)
+            h.term = ("cond", Val("cond", [v, Val("const", (), 4, 0)], 4, ("ne", "sub"), blk=h))
+            h.pred = [x for x in h.pred if x is not n]
+            h.succ = [yes, no]
+            yes.pred = [h if x is b else x for x in yes.pred]
+            self.f.blocks = [x for x in self.f.blocks if x is not b and x is not n]
+
+    def zero(self, v):
+        v = self.resolve(v)
+        return v.op == "const" and v.imm == 0
+
+    def used(self, phi):
+        """Whether anything but phis reads phi (before clean-up: uses aren't known)."""
+        return any(phi in [self.resolve(y) for y in v.a] for v in self.f.vals() if v.op != "phi" and not (
+            v.op == "call" and v.snap))
+
+    def unthread(self):
+        """Undo jump threading: `x = a && b ? y : 0; if (x) ...` goes straight to the test's false side
+        where a or b is false. The test gets its phi back."""
+        for c in list(self.f.blocks):
+            if c.term[0] != "cond":
+                continue
+            t = self.resolve(c.term[1])
+            if t.op != "cond" or t.imm[0] not in ("eq", "ne") or not self.zero(t.a[1]):
+                continue
+            v = self.resolve(t.a[0])
+            low, k = c.succ if t.imm[0] == "eq" else c.succ[::-1]
+            if v.blk is not c or v.op == "phi" or low is k or len(low.pred) < 2 or low.phis or not all(
+                    p is c or self.dominates(p, c) for p in low.pred) or low.pred.count(c) != 1:
+                continue
+            m = Block(c.addr + 1)
+            zero = Val("const", (), v.w, 0)
+            m.pred = [c] + [p for p in low.pred if p is not c]
+            x = Val("phi", [v] + [zero] * (len(m.pred) - 1), v.w, None, v.fp, blk=m)
+            for y in self.all:
+                if y is not x and y.op != "cond" or y.op == "cond" and y is not t:
+                    if y.op == "phi":
+                        y.a = [x if z is v and p is c else z for z, p in zip(y.a, y.blk.pred)]
+                    elif y.blk is not c or y is c.term[1]:
+                        y.a = [x if z is v else z for z in y.a]
+            for b in self.f.blocks:
+                if b.term[0] == "ret" and b.term[1] is v and b is not c:
+                    b.term = ("ret", x)
+            m.phis = [x]
+            nt = Val("cond", [x, t.a[1]], 4, t.imm, blk=m)
+            m.term, m.succ = ("cond", nt), list(c.succ)
+            for p in low.pred:
+                if p is not c:
+                    p.succ = [m if s is low else s for s in p.succ]
+            low.pred = [m]
+            k.pred = [m if p is c else p for p in k.pred]
+            c.term, c.succ = ("goto",), [m]
+            self.f.blocks.append(m)
+            self.clean()
+            self.order()
 
     # ---- the arguments of virtual calls
     def vcalls(self):
@@ -121,7 +446,7 @@ class Shaper:
     def roots(self):
         for b in self.f.blocks:
             yield from b.ops
-            if b.term[0] == "cond":
+            if b.term[0] in ("cond", "switch"):
                 yield b.term[1]
             elif b.term[0] == "ret" and b.term[1] is not None:
                 yield b.term[1]
@@ -148,8 +473,8 @@ class Shaper:
             for v in b.ops:
                 if v.op != "load":
                     effects.append(v)
-            if b.term[0] == "cond":
-                b.term = ("cond", self.resolve(b.term[1]))
+            if b.term[0] in ("cond", "switch"):
+                b.term = (b.term[0], self.resolve(b.term[1]))
                 effects.append(b.term[1])
             elif b.term[0] == "ret" and b.term[1] is not None:
                 b.term = ("ret", self.resolve(b.term[1]))
@@ -278,13 +603,83 @@ class Shaper:
                 b.term = ("ret", b.ret_x0 if self.ret == "x0" else b.ret_d0)
 
     # ---- graph
+    def switches(self):
+        """`if (x > n) goto default;` before a jump table is a part of the switch."""
+        for b in list(self.f.blocks):
+            if b.term[0] != "switch" or b.default is not None:
+                continue
+            x = b.term[1]
+            a = b.pred[0] if len(b.pred) == 1 else None
+            if a is None or a.term[0] != "cond" or b.phis or any(v.op != "load" for v in b.ops):
+                raise LiftError("switch without its test")
+            c = a.term[1]
+            y = x.a[0] if x.op == "zext" else x
+            if c.op != "cond" or c.imm[1] != "sub" or c.a[1].op != "const" or not (
+                    c.a[0] is y or c.a[0] is x or self.same(c.a[0], y)):
+                raise LiftError("switch on another value")
+            other = a.succ[0] if a.succ[1] is b else a.succ[1]
+            if other in b.succ:
+                if other.phis and not self.same_phi(other, a, b):
+                    raise LiftError("switch's default")
+                i = other.pred.index(b)
+                del other.pred[i]
+                for p in other.phis:
+                    del p.a[i]
+            for s in b.succ:
+                s.pred = [a if p is b else p for p in s.pred]
+            for v in self.all:
+                if v.blk is b:
+                    v.blk = a
+            a.ops += b.ops
+            a.term, a.succ, a.cases = ("switch", y), list(b.succ), b.cases
+            if other not in a.succ:
+                a.succ.append(other)
+            a.default = a.succ.index(other)
+            self.f.blocks.remove(b)
+            self.clean()
+
+    def switch(self, b, stops, loop):
+        """The statements of a jump table's cases, in the original's order."""
+        sets = {s: self.reach(s, stops, loop) for s in b.succ}
+        ways = {}
+        for s in b.succ:
+            for y in sets[s]:
+                ways[y] = ways.get(y, 0) + 1
+        shared = [y for y, n in ways.items() if n > 1 and not (loop is not None and y in loop)]
+        # where the cases meet: what every path that meets another gets to
+        ends = [s for s in b.succ if any(y in sets[s] for y in shared)]
+        follow = min((y for y in shared if all(y in sets[s] for s in ends)), key=lambda y: y.idx, default=None)
+        if follow is None and shared:
+            raise LiftError("goto between cases")
+        if stops and follow is not None and follow is not stops[0] and follow in stops:
+            raise LiftError("goto out of a switch")
+
+        def at(s):
+            return (s.succ[0].addr if getattr(s, "edge", False) else s.addr), s.idx
+        order = sorted((s for s in b.succ if s is not follow or s.phis), key=at)
+        inner = (loop[0] if loop is not None else None, follow)
+        out = []
+        for i, s in enumerate(order):
+            k = b.succ.index(s)
+            labels = [n for n, c in enumerate(b.cases) if c == k and k != b.default] + (["default"] if k == b.default else [])
+            nxt = order[i + 1] if i + 1 < len(order) else None
+            falls = nxt is not None and nxt in sets[s] and nxt is not follow
+            body = self.go(b, s, [nxt if falls else None, *stops], inner)
+            out.append((labels, body))
+        node = ("switch", b.term[1], out)
+        if follow is None or stops and follow is stops[0]:
+            return [node]
+        if follow in self.emitted:
+            raise LiftError("goto to a switch's end")
+        return [node, *self.region(follow, stops, loop)]
+
     def split_returns(self):
         """A return block of phis alone becomes a return in each predecessor."""
         for b in list(self.f.blocks):
             if b.term[0] != "ret" or b.ops or len(b.pred) < 2 or not self.o["returns"]:
                 continue
             v = b.term[1]
-            if v is not None and (v.op != "phi" or v.blk is not b) and b.phis:
+            if v is not None and ((v.op != "phi" or v.blk is not b) and b.phis or v.op in ("temp", "made") and not self.o["copies"]):
                 continue
             if v is not None and v.op == "phi" and v.blk is b and v.uses != [v] and len(v.uses) > 1:
                 continue
@@ -303,7 +698,7 @@ class Shaper:
     def split_edges(self):
         """Blocks on critical edges into blocks with phis, for their assignments."""
         for b in list(self.f.blocks):
-            if b.term[0] != "cond":
+            if b.term[0] not in ("cond", "switch"):
                 continue
             for k, s in enumerate(b.succ):
                 if s.phis and len(s.pred) > 1:
@@ -321,7 +716,7 @@ class Shaper:
         """Whether all that b computes can be written inside its condition."""
         c = b.term[1]
         for v in b.ops:
-            if v.op in ("store", "vinit"):
+            if v.op in ("store", "vinit", "atomic", "getter"):
                 return False
         inside = set()
 
@@ -425,6 +820,52 @@ class Shaper:
         self.reuse(c, r)
         return r
 
+    def split_objects(self):
+        """A stack slot several calls return their result in is that many objects: each use
+        belongs to the last such call before it."""
+        calls = {}
+        for b in self.f.blocks:
+            for v in b.ops:
+                if v.op == "call" and v.sret is not None and v.sret.op == "local":
+                    calls.setdefault(v.sret.n, []).append(v)
+        for cs in calls.values():
+            if len(cs) < 2:
+                continue
+            loc = cs[0].sret
+            new = {}
+            for c in cs:
+                x = new[c.n] = Val("local", (), 8, loc.imm, blk=loc.blk)
+                self.all.append(x)
+            # the address itself, and addresses made from it
+            direct = [v for v in self.all if loc in v.a]
+            made = [v for v in direct if v.op == "add"]
+            users = [v for v in direct if v.op != "add"] + [u for m in made for u in self.all if m in u.a]
+            if any(u.op in ("phi", "add", "select") for u in users) or self.o["place"]:
+                continue
+            at = {}
+            for u in users:
+                best = None
+                for c in cs:
+                    if (c.blk is u.blk and c.n < u.n or c.blk is not u.blk and self.dominates(c.blk, u.blk)) and (
+                            best is None or (best.blk is c.blk and best.n < c.n
+                                             or best.blk is not c.blk and self.dominates(best.blk, c.blk))):
+                        best = c
+                if best is None:
+                    raise LiftError("object built twice")
+                at[u.n] = best
+            for u in users:
+                x = new[at[u.n].n]
+                for i, y in enumerate(u.a):
+                    if y is loc:
+                        u.a[i] = x
+                    elif y in made:
+                        m = Val("add", [x, y.a[1]], 8, blk=u.blk)
+                        self.all.append(m)
+                        u.a[i] = m
+            for c in cs:
+                c.sret = new[c.n]
+            self.clean()
+
     def reuse(self, old, new):
         """`new` replaces `old`: the operands' uses follow (recursively for new inner nodes)."""
         if new is old:
@@ -512,6 +953,7 @@ class Shaper:
         """self.mat: the values that get a local (or are statements)."""
         self.mat = set()
         self.root = {}
+        self.termed = {b.term[1].n for b in self.f.blocks if b.term[0] in ("cond", "ret", "switch") and b.term[1] is not None}
         end = 1 << 60
         blocks = self.f.blocks
         by_blk = {}
@@ -541,22 +983,43 @@ class Shaper:
         # in reverse program order, so that users are decided first
         vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const")), key=lambda v: -v.n)
         for v in vals:
-            if v.op == "load":
+            if v.op == "rebase":
+                self.mat.add(v.n)
+            elif v.op == "load":
                 if v.n in self.forced and len(v.uses) == 1 or self.is_vptr(v) or self.is_vslot(v):
                     continue
-                ok = self.o["inline_loads"] and len(v.uses) == 1 and v.uses[0].op != "phi"
+                us = v.uses
+                if self.o["objects"] and len(us) == 2:
+                    # an object only called through: its vptr's load isn't a use in the source
+                    us = [u for u in us if not (u.op == "load" and u.a[0] is v and self.is_vptr(u))]
+                ok = self.o["inline_loads"] and len(us) == 1 and us[0].op != "phi"
                 if ok:
-                    p = position(v.uses[0]) if v.uses[0].op != "call" else (v.uses[0].blk, v.uses[0].n)
+                    p = position(us[0]) if us[0].op != "call" else (us[0].blk, us[0].n)
                     ok = p is not None and p[0] is v.blk and not any(
-                        v.n < e.n < p[1] for e in effects[v.blk])
+                        v.n < e.n < p[1] and not (self.o["sink"] and self.disjoint(e, v)) for e in effects[v.blk])
+                    if ok and self.o["order"]:
+                        # not past another load that has a name: the scheduler keeps their order
+                        ok = not any(v.n < e.n < p[1] and e.op == "load" and e.n in self.mat for e in v.blk.ops)
                 if not ok:
                     self.mat.add(v.n)
+            elif v.op in ("atomic", "getter"):
+                if v.op == "atomic" and v.imm[2] in ("cas", "store") or not self.o["inline_loads"]:
+                    continue
+                if not v.uses and v is v.blk.term[-1] and v.blk.term[0] == "ret" and not any(
+                        v.n < e.n for e in effects[v.blk]):
+                    self.mat.discard(v.n)
+                    continue
+                if len(v.uses) != 1 or v.uses[0].op == "phi" or v.n in self.termed:
+                    continue
+                p = position(v.uses[0]) if v.uses[0].op != "call" else (v.uses[0].blk, v.uses[0].n)
+                if p is not None and p[0] is v.blk and not any(v.n < e.n < p[1] for e in effects[v.blk]):
+                    self.mat.discard(v.n)
             elif v.op == "callres":
                 c = v.a[0]
                 if c.n in self.forced and len(v.uses) == 1:
                     continue
                 ok = self.o["inline_calls"] and len(v.uses) == 1 and len(self.callres(c)) == 1 \
-                    and v.uses[0].op != "phi" or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret")
+                    and v.uses[0].op != "phi" or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret", "switch")
                                                   and v is c.blk.term[1])
                 if ok and v.uses:
                     p = position(v.uses[0])
@@ -566,12 +1029,29 @@ class Shaper:
                     ok = not any(c.n < e.n for e in c.blk.ops if e.op != "load")
                 if not ok:
                     self.mat.add(v.n)
+            elif v.op in ("add", "sub") and self.o["steps"] and len(v.uses) == 1 and v.uses[0].op == "phi" \
+                    and v.a[1].op == "const" and v.a[0] is v.uses[0] and (
+                        any(v.n < e.n for e in effects[v.blk]) or v.blk.term[0] == "cond" and v.blk is not
+                        self.latch(v.uses[0], v)):
+                self.mat.add(v.n)       # a loop's counter stepped before the body's effects
             elif v.op in PURE and v.op not in CHEAP and len(v.uses) > 1:
                 if v.op == "add" and v.a[1].op == "const" and v.w == 8:
                     continue        # an address: written where it's used
                 if v.op in ("cond", "bit", "land", "lor", "lnot"):
                     continue
                 self.mat.add(v.n)
+
+    @staticmethod
+    def latch(phi, v):
+        """The block v reaches the phi from (through the block of an edge)."""
+        p = phi.blk.pred[phi.a.index(v)]
+        return p.pred[0] if getattr(p, "edge", False) else p
+
+    @staticmethod
+    def disjoint(e, v):
+        """A store to another member of the object v loads from: the scheduler moves loads over it."""
+        return e.op == "store" and e.a[0] is v.a[0] and len(e.a) == 2 and len(v.a) == 1 and (
+            e.imm[0] + e.imm[1] <= v.imm[0] or v.imm[0] + v.imm[1] <= e.imm[0])
 
     def is_vptr(self, v):
         """A load of a vptr: its uses are slot loads, called on the same object."""
@@ -583,7 +1063,7 @@ class Shaper:
         vp = v.a[0]
         if vp.op != "load" or vp.imm[1] != 8 or len(vp.a) != 1:
             return False
-        if not v.uses or not all(u.op == "call" and u.snap and u.a[0] is v for u in v.uses):
+        if not v.uses or not all(u.op in CALLS and u.snap and u.a[0] is v for u in v.uses):
             return False
         return all(self.object_of(vp, u.a[1]) for u in v.uses)
 
@@ -601,9 +1081,13 @@ class Shaper:
 
     # ---- structuring
     def run(self):
+        self.statics()
+        self.kinds()
         self.vcalls()
         self.vinits()
+        self.rebase()
         self.returns()
+        self.temporaries()
         self.clean()
         self.phi_widths()
         self.clean()
@@ -615,6 +1099,14 @@ class Shaper:
                     raise LiftError("reads " + v.op)
         self.forced = set()
         self.order()
+        if self.parents:
+            self.merge_chains()
+            self.order()
+        if self.o["unthread"]:
+            self.unthread()
+        self.split_objects()
+        self.clean()
+        self.switches()
         self.split_returns()
         self.clean()
         self.order()
@@ -624,11 +1116,14 @@ class Shaper:
         self.order()
         self.decide()
         self.emitted = set()
-        self.budget = 40
+        self.budget = 5 * self.o["dup"]
         tree = self.region(self.f.entry, [], None)
         tree = self.tidy(tree)
         if self.o["neat"]:
             tree = self.early(tree)
+        if self.o["orient"]:
+            tree = self.orient(tree)
+        if self.o["neat"]:
             if self.ret is None and not self.memory:
                 tree = self.strip(tree)
         return tree
@@ -640,13 +1135,51 @@ class Shaper:
             if s[0] == "if":
                 x, y = self.early(s[2]), self.early(s[3])
                 rest = stmts[i + 1:]
-                if not y and self.leaves(x) and len(rest) == 1 and rest[0][0] in ("ret", "break", "continue") \
+                if not y and self.leaves(x) and not self.dies(x) and len(rest) == 1 and rest[0][0] in ("ret", "break", "continue") \
                         and (rest[0][0] != "ret" or rest[0][1] is None or rest[0][1].op in ("const", "phi")) \
                         and (len(x) > 1 or x[0][0] in ("if", "loop", "while", "dowhile", "tail")):
                     return out + [("if", self.negate(s[1]), list(rest), [])] + x
                 out.append(("if", s[1], x, y))
             elif s[0] == "loop":
                 out.append(("loop", self.early(s[1])))
+            elif s[0] == "switch":
+                out.append((*s[:2], [(k, self.early(x)) for k, x in s[2]]))
+            else:
+                out.append(s)
+        return out
+
+    @staticmethod
+    def bad(c):
+        """A comparison clang would have written the other way round (`>= 16` is `> 15` to it):
+        the source tested the opposite."""
+        return c.op == "cond" and c.imm[1] == "sub" and c.imm[0] in ("hs", "ls", "ge", "le") \
+            and c.a[1].op == "const" and c.a[1].imm != 0
+
+    def orient(self, stmts):
+        out = []
+        for i, s in enumerate(stmts):
+            if s[0] == "if":
+                c, x, y = s[1], self.orient(s[2]), self.orient(s[3])
+                if self.bad(c) and not self.dies(x):
+                    rest = stmts[i + 1:]
+                    if y:
+                        c, x, y = self.negate(c), y, x
+                    elif self.leaves(x) and rest:
+                        rest = self.orient(rest)
+                        if self.leaves(rest) or x[-1] != ("ret", None):
+                            if self.leaves(rest):
+                                return [*out, ("if", self.negate(c), rest, []), *x]
+                        else:
+                            return [*out, ("if", self.negate(c), rest, [])] + (x if len(x) > 1 else [])
+                out.append(("if", c, x, y))
+            elif s[0] == "loop":
+                out.append(("loop", self.orient(s[1])))
+            elif s[0] == "switch":
+                out.append((*s[:2], [(k, self.orient(x)) for k, x in s[2]]))
+            elif s[0] == "dowhile":
+                out.append((*s[:1], self.orient(s[1]), *s[2:]))
+            elif s[0] == "while":
+                out.append((*s[:2], self.orient(s[2])))
             else:
                 out.append(s)
         return out
@@ -676,6 +1209,8 @@ class Shaper:
                 continue
             if v.op in ("store", "vinit"):
                 out.append((v.op, v))
+            elif v.op == "make":
+                out.append(("make", v))
             elif v.op == "call":
                 res = self.callres(v)
                 if v.n in inlined:
@@ -683,6 +1218,9 @@ class Shaper:
                 if any(r.n in self.mat for r in res):
                     continue            # its callres is the statement
                 out.append(("call", v))
+            elif v.op in ("getter", "atomic") and (not v.uses and v.n not in self.termed or v.op == "atomic" and v.imm[2]
+                                                   in ("cas", "store")):
+                out.append(("atomic", v))
             else:
                 out.append(("def", v))
         return out
@@ -711,7 +1249,7 @@ class Shaper:
         if s in self.emitted or s in stops:
             n = self.size_of(s)
             self.budget -= n
-            if n > 8 or self.budget < 0 or any(x in self.headers for x in [s]):
+            if n > self.o["dup"] or self.budget < 0 or any(x in self.headers for x in [s]):
                 raise LiftError("goto")
             return out + self.region(s, stops, loop, dup=True)
         return out + self.region(s, stops, loop)
@@ -776,7 +1314,7 @@ class Shaper:
             if follow in self.emitted:
                 n = self.size_of(follow)
                 self.budget -= n
-                if n > 8 or self.budget < 0:
+                if n > self.o["dup"] or self.budget < 0:
                     raise LiftError("goto after loop")
             out += self.region(follow, stops, outer)
         return out
@@ -805,6 +1343,8 @@ class Shaper:
             return out + [("tail", t[1])]
         if t[0] == "noreturn":
             return out + [("trap",)]
+        if t[0] == "switch":
+            return out + self.switch(b, stops, loop)
         taken, fall = b.succ
         c = t[1]
         both = self.reach(taken, stops, loop) & self.reach(fall, stops, loop)
@@ -833,7 +1373,7 @@ class Shaper:
             if follow in self.emitted:
                 n = self.size_of(follow)
                 self.budget -= n
-                if n > 8 or self.budget < 0:
+                if n > self.o["dup"] or self.budget < 0:
                     raise LiftError("goto to a follow")
             out += self.region(follow, stops, loop)
         return out
@@ -849,7 +1389,15 @@ class Shaper:
             return True
         if s[0] == "if":
             return Shaper.leaves(s[2]) and Shaper.leaves(s[3])
+        if s[0] == "switch":
+            return any("default" in k for k, _ in s[2]) and not any(Shaper.has_break(x) for _, x in s[2]) \
+                and Shaper.leaves(s[2][-1][1])
         return s[0] == "loop" and not Shaper.has_break(s[1])
+
+    @staticmethod
+    def dies(stmts):
+        """Whether the statements are a check's failure: `abort();`."""
+        return bool(stmts) and stmts[-1][0] == "trap" and len(stmts) <= 2
 
     @staticmethod
     def has_break(stmts):
@@ -867,6 +1415,8 @@ class Shaper:
                 return True
             if s[0] == "if" and (Shaper.has_continue(s[2]) or Shaper.has_continue(s[3])):
                 return True
+            if s[0] == "switch" and any(Shaper.has_continue(x) for _, x in s[2]):
+                return True
         return False
 
     def tidy(self, stmts):
@@ -877,8 +1427,8 @@ class Shaper:
                 if not x and not y:
                     out.append(("eval", c))
                     continue
-                if not x:
-                    c, x, y = self.negate(c), y, []
+                if not x or self.dies(y) and not self.dies(x):
+                    c, x, y = self.negate(c), y, x
                 if self.leaves(x) and y:
                     out.append(("if", c, x, []))
                     out += y
@@ -892,6 +1442,10 @@ class Shaper:
                 out.append(("if", c, x, y))
             elif s[0] == "loop":
                 out.append(self.tidy_loop(self.tidy(s[1])))
+            elif s[0] == "switch":
+                out.append((*s[:2], [(k, self.tidy(x)) for k, x in s[2]]))
+                if self.leaves(out[-1:]):
+                    break
             else:
                 out.append(s)
                 if s[0] in ("ret", "tail", "break", "continue", "trap"):
@@ -982,6 +1536,6 @@ class Shaper:
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "call", "callres", "phi", "undef", "store"):
+        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))

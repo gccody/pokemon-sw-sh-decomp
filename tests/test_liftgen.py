@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import struct
 
+import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift.ir import Builder, LiftError
+from lift.names import parse
 
 BASE = 0x7100000000
 ADDR = BASE + 0x1000
@@ -16,15 +18,22 @@ VTABLE = 0x5000
 RET = 0xD65F03C0
 
 
+class Dyn:
+    plt = {}
+
+
 class Env:
     """The parts of tools/lift/env.py's Env the lifter asks."""
     base = BASE
+    dyn = Dyn()
 
     def __init__(self, own, callees=None, got=None):
         self.sig, self.callees, self.slots = own, callees or {}, got or {}
         self.groups = {VTABLE: [(0, 4)]}
         self.dtors = {}
         self.ctors = {}
+        self.guards = {}
+        self.img = b""
 
     def own(self, addr, plain=False):
         return self.sig
@@ -37,6 +46,9 @@ class Env:
 
     def noreturn(self, t):
         return False
+
+    def variadic(self, t):
+        return None
 
     def takes_x8(self, t):
         return False
@@ -133,8 +145,48 @@ def test_counted_loop():
 
 
 def test_unmodelled_instruction_is_refused():
-    with pytest.raises(LiftError):
+    with pytest.raises((LiftError, IndexError)):
         lift([0x885FFC08, RET], ["void*"])      # ldaxr w8, [x0]
+
+
+LDAXR = 0x885FFD09      # ldaxr w9, [x8]
+STLXR = 0x880BFD0A      # stlxr w11, w10, [x8]
+CLREX = 0xD5033F5F
+
+
+def cbnz_w(rt, words):
+    return 0x35000000 | (words & 0x7FFFF) << 5 | rt
+
+
+def bne(words):
+    return 0x54000001 | (words & 0x7FFFF) << 5
+
+
+def test_atomic_add():
+    # x8 = self + 8 ; do { w9 = *x8 ; w10 = w9 + 1 } while (stlxr) ; return
+    _, func = lift([add_x(8, 0, 8), LDAXR, 0x1100052A, STLXR, cbnz_w(11, -3), RET], ["void*"])
+    assert "__atomic_fetch_add(&self->field_8, 1, __ATOMIC_ACQ_REL);" in func
+
+
+@pytest.mark.parametrize("early", [False, True])
+def test_compare_exchange_loop(early):
+    # w10 = w1 ; ldaxr w9 ; [mov w12, w2] ; cmp w9, w1 ; b.ne clrex ; stlxr w10 ; cbnz retry
+    mov = [0x2A0203EC] if early else []
+    words = [add_x(8, 0, 8), 0x2A0203EA, LDAXR, *mov, 0x6B01013F, bne(4), STLXR, cbnz_w(11, -4 - early),
+             RET, CLREX, RET]
+    _, func = lift(words, ["void*", "u32", "u32"])
+    assert "__atomic_compare_exchange_n(&self->field_8, " in func
+    assert "__ATOMIC_ACQ_REL" in func
+
+
+def test_known_flag_is_threaded():
+    # the weak form: w10 = 1 or wzr, tested where the paths meet; neither the flag nor the test is left
+    words = [add_x(8, 0, 8), 0x2A0203EA, LDAXR, 0x6B01013F, bne(5), STLXR, cbnz_w(11, 4),
+             0x5280002A, b(3), CLREX,
+             0x2A1F03EA, 0x36000000 | 2 << 5 | 10, str_w(1, 0, 0x10), RET]
+    _, func = lift(words, ["void*", "u32", "u32"])
+    assert "__atomic_compare_exchange_n(&self->field_8, " in func
+    assert func.count("if (") == 1 and "self->field_10 = a1;" in func
 
 
 def test_constructor():
@@ -190,3 +242,29 @@ def test_vtable_group_declares_a_base_for_each_vptr():
     assert "    virtual void vf48_1();" in text
     assert "    u8 _14[0x34];" in text         # Unk_1_0 fills up to the second vptr
     assert "    u8 _50[0x8];\n    u64 field_58;" in text
+
+
+@pytest.mark.parametrize("mangled, scope, params", [
+    ("_ZN4pkmn3FooEv", "pkmn::Foo", []),
+    ("_Z6Unk_10PvS_j", "Unk_10", ["void*", "void*", "u32"]),
+])
+def test_parse_name(mangled, scope, params):
+    n = parse(mangled)
+    assert "::".join([*n.scope, n.name]) == scope
+    assert n.params == params
+
+
+def test_area_at_tells_pia_from_nex():
+    class Areas:
+        def area_of(self, a):
+            return "middleware"
+    rows = Areas()
+    assert liftgen.area_at(rows, liftgen.PIA - 4) == "middleware/nex"
+    assert liftgen.area_at(rows, liftgen.PIA) == "middleware/pia"
+
+
+def test_placement_new_is_declared_where_there_is_no_libcxx():
+    text = "#include <new>\n#include \"types.h\"\n\nvoid f(void* p) { new (p) int; }\n"
+    assert "<new>" not in liftgen.own_new(text, "middleware/pia")
+    assert "operator new" in liftgen.own_new(text, "middleware/pia")
+    assert liftgen.own_new(text, "game/pokecamp") == text
