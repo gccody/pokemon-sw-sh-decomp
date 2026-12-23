@@ -144,34 +144,6 @@ struct Unk_1581eb0_Self_c8 {
     Unk_1581eb0_Self_c8_m10* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_1581eb0_Self_c8, field_0, 0x0);
-struct Unk_1586b50_Local50_ {
-    u64 _0[0x1];
-    u64 field_8;
-    u64 field_10;
-    const char* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_1586b50_Local50_, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1586b50_Local50_, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1586b50_Local50_, field_18, 0x18);
-struct Unk_1586b50_S0 {
-    u64 _0[0x4];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1586b50_S0, field_20, 0x20);
-struct Unk_1588bf0_Local50_ {
-    u64 _0[0x1];
-    u64 field_8;
-    u64 field_10;
-    const char* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_1588bf0_Local50_, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1588bf0_Local50_, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1588bf0_Local50_, field_18, 0x18);
-struct Unk_1588bf0_S0 {
-    u64 _0[0x4];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1588bf0_S0, field_20, 0x20);
 u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 u64 Unk_15c5e40(void*, u32);
@@ -184,10 +156,6 @@ extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 void Unk_15b9390(u64);
-void Unk_1586680(void*);
-void Unk_15858e0(void*, void*);
-void Unk_1588690(void*);
-void Unk_15878f0(void*, void*);
 
 // 0x710157fcb0
 void Unk_157fcb0(void* a0) {
@@ -281,74 +249,3 @@ Unk_244b9e0::~Unk_244b9e0() {
     reinterpret_cast<nn::nex::StepSequenceJob*>(this)->~StepSequenceJob();
 }
 
-// 0x7101586b50
-void Unk_1586b50(void* a0) {
-    Unk_27f3770_Data_28_0** p2;
-    if (Unk_27f3838 != 0) {
-        u32 v0 = *Unk_6a5230(Unk_27f3830);
-        if (v0 != 0) {
-            Unk_27f3770_Data_a0* p0 = Unk_27f3770.field_a0;
-            void* p1 = p0->field_0;
-            if (static_cast<u64>(static_cast<s64>(p0->field_8 - reinterpret_cast<u64>(p1)) >> 3) <= static_cast<u64>(v0)) {
-                Unk_15b8dc0("..\\..\\..\\..\\.\\OnlineCore/src/Core/InstanceTable.h", 0x47, 0xe0000003, 0);
-            }
-            p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(reinterpret_cast<Unk_1586b50_S0*>(static_cast<u64*>(p1)[v0])->field_20);
-        } else {
-            p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(Unk_27f3770.field_28);
-        }
-    } else {
-        p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(Unk_27f3770.field_28);
-    }
-    Unk_15bbc10 l1;
-    if (Unk_15c5e40((*p2)->field_10->field_18, static_cast<nn::nex::StepSequenceJob*>(a0)->field_a0) != 0) {
-        if (static_cast<nn::nex::StepSequenceJob*>(a0)->field_d4 == 2) {
-            Unk_1586b50_Local50_ l0;
-            new (&l0) Unk_244dbc8;
-            l0.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1586680));
-            l0.field_10 = 0;
-            l0.field_18 = "";
-            static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l0));
-            return;
-        }
-        *reinterpret_cast<Unk_Block<0x18>*>(&l1) = *reinterpret_cast<Unk_Block<0x18>*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_118);
-    } else {
-        new (&l1) Unk_15bbc10(0x80010004);
-    }
-    Unk_15858e0(a0, &l1);
-}
-
-// 0x7101588bf0
-void Unk_1588bf0(void* a0) {
-    Unk_27f3770_Data_28_0** p2;
-    if (Unk_27f3838 != 0) {
-        u32 v0 = *Unk_6a5230(Unk_27f3830);
-        if (v0 != 0) {
-            Unk_27f3770_Data_a0* p0 = Unk_27f3770.field_a0;
-            void* p1 = p0->field_0;
-            if (static_cast<u64>(static_cast<s64>(p0->field_8 - reinterpret_cast<u64>(p1)) >> 3) <= static_cast<u64>(v0)) {
-                Unk_15b8dc0("..\\..\\..\\..\\.\\OnlineCore/src/Core/InstanceTable.h", 0x47, 0xe0000003, 0);
-            }
-            p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(reinterpret_cast<Unk_1588bf0_S0*>(static_cast<u64*>(p1)[v0])->field_20);
-        } else {
-            p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(Unk_27f3770.field_28);
-        }
-    } else {
-        p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(Unk_27f3770.field_28);
-    }
-    Unk_15bbc10 l1;
-    if (Unk_15c5e40((*p2)->field_10->field_18, static_cast<nn::nex::StepSequenceJob*>(a0)->field_a0) != 0) {
-        if (static_cast<nn::nex::StepSequenceJob*>(a0)->field_d4 == 2) {
-            Unk_1588bf0_Local50_ l0;
-            new (&l0) Unk_244dbc8;
-            l0.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1588690));
-            l0.field_10 = 0;
-            l0.field_18 = "";
-            static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l0));
-            return;
-        }
-        *reinterpret_cast<Unk_Block<0x18>*>(&l1) = *reinterpret_cast<Unk_Block<0x18>*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_118);
-    } else {
-        new (&l1) Unk_15bbc10(0x80010004);
-    }
-    Unk_15878f0(a0, &l1);
-}

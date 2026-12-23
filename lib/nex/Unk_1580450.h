@@ -32,12 +32,10 @@
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/RefCountedObject.h>
 #include <nn/nex/String.h>
+#include <nn/nex/Unk_15bbc10.h>
 #include <nn/nex/qVector.h>
 
 #include "Unk_15d48b0.h"
-
-// The result type of a call (lib/nex/include/nn/nex/Call.h's).
-struct Unk_15bbc10;
 
 // What the Job constructor takes by value after the job's type (as
 // lib/nex/Unk_1630ba0.cpp declares it): an empty object, passed by address
@@ -79,13 +77,21 @@ public:
     ~ProtocolCallContext();
     // 0x7101633d10: holds `object` instead (the reference moved).
     void Unk_1633d10(RefCountedObject* object);
+    Unk_15bbc10 GetResult() const { return m_result; }
 
-    u8 _0[0x18];
+    u8 _0[0x14];
+    u32 m_state;   // 2: the call succeeded
     u32 m_callId;  // the call's ID (its jobs find the context by it)
-    u8 _1c[0x9c];
+    u8 _1c[0x3c];
+    Unk_15bbc10 m_result;
+    u8 _70[0x18];
+    u64 field_88;
+    u8 _90[0x28];
     RefCountedObject* field_b8;
 };
 PKMN_OFFSET_ASSERT(ProtocolCallContext, m_callId, 0x18);
+PKMN_OFFSET_ASSERT(ProtocolCallContext, m_result, 0x58);
+PKMN_OFFSET_ASSERT(ProtocolCallContext, field_88, 0x88);
 PKMN_OFFSET_ASSERT(ProtocolCallContext, field_b8, 0xb8);
 PKMN_SIZE_ASSERT(ProtocolCallContext, 0xc0);
 

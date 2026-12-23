@@ -105,10 +105,12 @@ public:
 template std::vector<Unk_1591c40_T, nn::nex::MemAllocator<Unk_1591c40_T>>::iterator std::vector<Unk_1591c40_T, nn::nex::MemAllocator<Unk_1591c40_T>>::insert<const Unk_1591c40_T*>(std::vector<Unk_1591c40_T, nn::nex::MemAllocator<Unk_1591c40_T>>::const_iterator, const Unk_1591c40_T*, const Unk_1591c40_T*);
 
 // 0x7101592a80
-template void std::vector<Unk_1592a80_T, nn::nex::MemAllocator<Unk_1592a80_T>>::assign<const Unk_1592a80_T*>(const Unk_1592a80_T*, const Unk_1592a80_T*);
+template void std::vector<Unk_1592a80_T, nn::nex::MemAllocator<Unk_1592a80_T>>::assign<Unk_1592a80_T*>(
+    Unk_1592a80_T*, Unk_1592a80_T*);
 
 // 0x7101592d10
-template void std::vector<Unk_1592d10_T, nn::nex::MemAllocator<Unk_1592d10_T>>::assign<const Unk_1592d10_T*>(const Unk_1592d10_T*, const Unk_1592d10_T*);
+template void std::vector<Unk_1592d10_T, nn::nex::MemAllocator<Unk_1592d10_T>>::assign<Unk_1592d10_T*>(
+    Unk_1592d10_T*, Unk_1592d10_T*);
 
 // 0x7101593880
 template void std::vector<Unk_244cbf8, nn::nex::MemAllocator<Unk_244cbf8>>::__push_back_slow_path<const Unk_244cbf8&>(const Unk_244cbf8&);
