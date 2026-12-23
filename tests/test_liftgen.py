@@ -6210,3 +6210,20 @@ def test_cases_that_return_after_the_switch():
     assert spelled(text.replace("f();\n        return 0;", "return 4;").replace("    default:\n        return 0;\n", ""), "after") != out
     loop = text.replace("        f();\n", "        for (;;) {\n            return 0;\n        }\n")
     assert spelled(loop, "after") == loop
+
+
+def test_a_function_without_a_name_knows_its_own_address(monkeypatch):
+    # its jump table points into itself: check.compare finds where by the name
+    row = SimpleNamespace(sword=0, sword_size=4, shield=None)
+    seen = []
+
+    def compare(cf, r, orig, syms, verbose):
+        seen.append(syms[0])
+        return SimpleNamespace(ok=True, errors=[], unknown=[])
+
+    monkeypatch.setattr(liftgen, "SYMS", ({"_Z8Unk_2220v": 1}, {}, {}))
+    monkeypatch.setattr(liftgen, "ENV", SimpleNamespace(img=bytes(4)))
+    monkeypatch.setattr(liftgen.check, "compare", compare)
+    cf = SimpleNamespace(name="_Z8Unk_1110v", relocs={}, code=bytes(4))
+    assert liftgen.compare_one(cf, row, [cf]) == (True, 1.0, [])
+    assert seen == [{"_Z8Unk_2220v": 1, "_Z8Unk_1110v": row}]

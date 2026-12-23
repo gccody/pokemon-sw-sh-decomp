@@ -911,6 +911,8 @@ def compare_one(cf, row, cfs) -> tuple[bool, float, list[str]]:
             f = None if r.sym in by_name else unnamed_row(r.sym) or given_row(r.sym)
             if f is not None:
                 extra[r.sym] = f
+    if cf.name not in by_name:
+        extra[cf.name] = row        # its jump tables point into itself: without its address they pass unverified
     names = {**by_name, **extra} if extra else by_name
     cf.code = cf.code.replace(_TRAP_BRK, _TRAP_NX)
     res = check.compare(cf, row, ORIG, (names, by_addr, data), lambda n: n)
