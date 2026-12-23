@@ -1707,7 +1707,8 @@ def cmd_write(args) -> int:
                 bad = {a for a, e in results.items() if e}
                 for a in bad & near if args.near else ():       # there for a caller's sake
                     if any(a in f.beside[b] for b in f.defs - bad) and "compiled" not in results[a]:
-                        rough[a] = f"{results[a].split(';')[0]} (lifted; what calls it here needs its body)"
+                        what = re.sub(r"^\+0x\w+: ", "", results[a].split(";")[0])
+                        rough[a] = f"{what} (lifted; what calls it here needs its body)"
                 bad -= rough.keys()
                 why.update({a: f"{f.path.name}: {results[a]}" for a in bad})
                 if err:
