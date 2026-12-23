@@ -110,80 +110,6 @@ struct Unk_ea4890_S0 {
     u8 _8[0x18];
 };
 PKMN_OFFSET_ASSERT(Unk_ea4890_S0, field_0, 0x0);
-struct Unk_ea50b0_Self {
-    u64 _0[0x2];
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-    u8 field_30[0x60];
-    u8 field_90[0x28];
-    u8 field_b8;
-    u8 _b9[0x7];
-    u8 field_c0[0x28];
-    u8 field_e8;
-};
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_ea50b0_Self, field_e8, 0xe8);
-struct Unk_23f59c0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    Unk_23f59c0() {}
-};
-struct Unk_23f59f0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    Unk_23f59f0() {}
-};
-struct Unk_ea5640_Self {
-    u64 _0[0x12];
-    u8 field_90[0x30];
-    u8 field_c0[0x30];
-    u8 field_f0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_ea5640_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_ea5640_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_ea5640_Self, field_f0, 0xf0);
-struct Unk_ea5a50_Self {
-    u64 _0[0x2];
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-    u8 field_30[0x60];
-    u8 field_90[0x28];
-    u8 field_b8;
-    u8 _b9[0x7];
-    u8 field_c0[0x28];
-    u8 field_e8;
-};
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_ea5a50_Self, field_e8, 0xe8);
-struct Unk_23f5a50 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    Unk_23f5a50() {}
-};
 struct Unk_ea8d80_Self_8;
 struct Unk_ea8d80_Self {
     u64 _0[0x1];
@@ -232,22 +158,6 @@ void GetNpadState(nn::hid::NpadFullKeyState*, const u32&);
 }
 }  // namespace nn
 void Unk_ea3fc0(void*, u32, u32, f32, f32);
-namespace nn {
-namespace os {
-void DestroySystemEvent(nn::os::SystemEventType*);
-}
-}  // namespace nn
-namespace nn {
-namespace os {
-bool TryWaitSystemEvent(nn::os::SystemEventType*);
-}
-}  // namespace nn
-void Unk_ea5720(void*, u64);
-namespace nn {
-namespace os {
-void ClearSystemEvent(nn::os::SystemEventType*);
-}
-}  // namespace nn
 void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x7100ea3e70
@@ -316,78 +226,6 @@ u64 Unk_ea4890(u64 a0, u32 a1) {
     return reinterpret_cast<Unk_ea4890_S0*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) +
                                             0x20)[a1]
         .field_0;
-}
-
-// 0x7100ea50b0
-void Unk_ea50b0(void* a0) {
-    Unk_ea50b0_Self* self = static_cast<Unk_ea50b0_Self*>(a0);
-    new (self) Unk_23f59c0;
-    nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_90));
-    nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_c0));
-    if (self->field_e8 != 0) {
-        nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_c0));
-    }
-    if (self->field_b8 != 0) {
-        nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_90));
-    }
-    new (self) Unk_23f59f0;
-    u64 v0 = self->field_18;
-    if (v0 != 0) {
-        void* p0 = self->field_30;
-        self->field_20 = 0;
-        self->field_28 = 0;
-        self->field_10 = 0;
-        self->field_18 = 0;
-        reinterpret_cast<void (*)(void*)>(v0)(p0);
-    }
-    operator delete(self);
-}
-
-// 0x7100ea5640
-void Unk_ea5640(void* a0) {
-    Unk_ea5640_Self* self = static_cast<Unk_ea5640_Self*>(a0);
-    u32 l0;
-    if (nn::os::TryWaitSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_90))) {
-        l0 = 0x20;
-        Unk_ea5720(self, reinterpret_cast<u64>(&l0));
-        nn::os::ClearSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_90));
-    }
-    if (nn::os::TryWaitSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_c0))) {
-        l0 = 0;
-        Unk_ea5720(self, reinterpret_cast<u64>(&l0));
-        nn::os::ClearSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_c0));
-    }
-    if (!nn::os::TryWaitSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_f0))) {
-        return;
-    }
-    l0 = 1;
-    Unk_ea5720(self, reinterpret_cast<u64>(&l0));
-    nn::os::ClearSystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_f0));
-}
-
-// 0x7100ea5a50
-void Unk_ea5a50(void* a0) {
-    Unk_ea5a50_Self* self = static_cast<Unk_ea5a50_Self*>(a0);
-    new (self) Unk_23f5a50;
-    nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_90));
-    nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_c0));
-    if (self->field_e8 != 0) {
-        nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_c0));
-    }
-    if (self->field_b8 != 0) {
-        nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_90));
-    }
-    new (self) Unk_23f59f0;
-    u64 v0 = self->field_18;
-    if (v0 != 0) {
-        void* p0 = self->field_30;
-        self->field_20 = 0;
-        self->field_28 = 0;
-        self->field_10 = 0;
-        self->field_18 = 0;
-        reinterpret_cast<void (*)(void*)>(v0)(p0);
-    }
-    operator delete(self);
 }
 
 // 0x7100ea8d80

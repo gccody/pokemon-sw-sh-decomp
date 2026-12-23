@@ -159,7 +159,6 @@ extern u8 Unk_1f2636c;
 extern u8 Unk_1f26374;
 extern u8 Unk_1f2637c;
 extern u8 Unk_1f26384;
-void Unk_ea5550(void*);
 namespace nn {
 namespace hid {
 u32 GetNpadStyleSet(const u32&);
@@ -290,12 +289,6 @@ bool Unk_ea4820(void* a0) {
     }
     Unk_ea4820_Self_20__0* p3 = *p2;
     return p3->vf8();
-}
-
-// 0x7100ea5610
-void Unk_ea5610(void* a0) {
-    Unk_ea5550(a0);
-    operator delete(a0);
 }
 
 // 0x7100ea5e60
