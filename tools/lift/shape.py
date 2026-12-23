@@ -36,6 +36,7 @@ from .fpwidths import float_results
 from .funcobjs import FunctionObjects
 from .halves import halves
 from .hashes import Hashes
+from .hashfinds import HashFinds
 from .seenas import SeenAs
 from .held import Held
 from .ends import ends
@@ -101,7 +102,7 @@ PURE = {"rebase", "scope", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv
 CHEAP = {"vconst", "scope", "local", "null", "const", "arg", "phi", "addr", "got", "memptr", "fconst", "zext", "trunc", "undef", "fview", "sp", "sret", "init"}
 
 
-EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc", "record", "visit", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "enter", "leave")
+EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc", "record", "visit", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "hashfind", "enter", "leave")
 CALLS = ("call", "made")
 STAY = ("ret", "tail", "trap")
 # what a registered object's destructor is made of (src/unsorted/registry/Unk_236d228.h)
@@ -113,7 +114,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Grown, Behind):
+class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, HashFinds, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Grown, Behind):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -133,7 +134,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -2267,7 +2268,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         """Whether all that b computes can be written inside its condition."""
         c = b.term[1]
         for v in b.ops:
-            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "hash", "text", "built", "instance", "treenext", "enter", "leave"):
+            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "hash", "text", "built", "instance", "treenext", "hashfind", "enter", "leave"):
                 return False
         inside = set()
 
@@ -2599,7 +2600,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                         ok = not any(v.n < e.n < p[1] and e.op == "load" and e.n in self.mat and e.n not in first for e in v.blk.ops)
                 if not ok:
                     self.mat.add(v.n)
-            elif v.op in ("atomic", "getter", "lock", "as", "once", "same", "hash", "instance", "treenext"):
+            elif v.op in ("atomic", "getter", "lock", "as", "once", "same", "hash", "instance", "treenext", "hashfind"):
                 if v.op == "atomic" and v.imm[2] in ("cas", "store") or not self.o["inline_loads"]:
                     continue
                 if not v.uses and v is v.blk.term[-1] and v.blk.term[0] == "ret" and not any(
@@ -2910,6 +2911,8 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             self.core_locks()
         self.counts_behind()
         self.successors()
+        if self.o["hashfinds"]:
+            self.hash_finds()
         if self.o["recursed"] and not (self.o["recursion"] and self.o["rejoin"]):
             self.recursed()
         self.locks()
@@ -3348,7 +3351,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                 if any(r.n in self.mat for r in res):
                     continue            # its callres is the statement
                 out.append(("call", v))
-            elif v.op in ("getter", "atomic", "lock", "as", "once", "same", "hash", "instance", "treenext") and (not v.uses and v.n not in self.termed or v.op == "atomic" and v.imm[2]
+            elif v.op in ("getter", "atomic", "lock", "as", "once", "same", "hash", "instance", "treenext", "hashfind") and (not v.uses and v.n not in self.termed or v.op == "atomic" and v.imm[2]
                                                    in ("cas", "store")):
                 out.append(("atomic", v))
             else:
@@ -3959,6 +3962,6 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "fb", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "enter", "leave"):
+        if x.op in ("load", "fb", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "hashfind", "enter", "leave"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))
