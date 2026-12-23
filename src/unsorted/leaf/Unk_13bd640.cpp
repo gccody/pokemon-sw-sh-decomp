@@ -384,7 +384,7 @@ struct Unk_13c56a0_arg1 {
 PKMN_OFFSET_ASSERT(Unk_13c56a0_arg1, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_13c56a0_arg1, field_10, 0x10);
 
-u64 Unk_d29c60(void*, bool);
+u64 Unk_d29c60(void*, u8);
 
 // 0x71013c56a0
 u64 Unk_13c56a0_call(void* /*unused*/, const Unk_13c56a0_arg1* value) {
@@ -416,7 +416,7 @@ struct Unk_13c5710_arg1 {
 PKMN_OFFSET_ASSERT(Unk_13c5710_arg1, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_13c5710_arg1, field_10, 0x10);
 
-u64 Unk_d29e70(void*, bool);
+u64 Unk_d29e70(void*, u8);
 
 // 0x71013c5710
 u64 Unk_13c5710_call(void* /*unused*/, const Unk_13c5710_arg1* value) {

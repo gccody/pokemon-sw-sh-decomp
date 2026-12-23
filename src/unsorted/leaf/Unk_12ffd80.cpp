@@ -108,7 +108,7 @@ bool Unk_13077f0_check(const Unk_13077f0* self, u32 value) {
     return ((self->field_af8 == 3) | value) != 1;
 }
 
-void Unk_1307de0(void*, void*, u32, u32);
+void Unk_1307de0(void*, void*, u32, bool);
 
 // 0x7101307dd0
 void Unk_1307dd0_call(void* self, void* value, bool arg2) {

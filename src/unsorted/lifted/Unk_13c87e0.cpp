@@ -54,7 +54,8 @@ struct __attribute__((visibility("hidden"))) Unk_2435688 {
     Unk_2435688() {}
 };
 Unk_13c87e0_Local38 Unk_13b17e0(void*, void*, void*);
-Unk_13c87e0_Local70_ Unk_13b15e0(void*, void*, void*);
+struct Unk_13b15e0_Self;
+Unk_13c87e0_Local70_ Unk_13b15e0(Unk_13b15e0_Self*, void*, void*);
 void Unk_13b2320_set(Unk_13b2320*, const Unk_13b2320_arg1*);
 void Unk_13b2260(void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
@@ -65,7 +66,8 @@ void Unk_13c87e0(void* a0, void* a1, void* a2, u32 a3) {
     if (l0.field_0 == nullptr) {
         Unk_13c87e0_Local38_0* p1;
         {
-            Unk_13c87e0_Local70_ l1 = Unk_13b15e0(a0, Unk_24ba560->field_68, a1);
+            Unk_13c87e0_Local70_ l1 =
+                Unk_13b15e0(static_cast<Unk_13b15e0_Self*>(a0), Unk_24ba560->field_68, a1);
             Unk_13c87e0_Local38_0* p0 = l0.field_0;
             if (p0 != nullptr) {
                 reinterpret_cast<Unk_13c87e0_Local38_0_48*>(&p0->field_48)->vf3();
