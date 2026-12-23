@@ -46,26 +46,21 @@ bool Unk_1375960(Unk_13471e0_Store* self, Unk_13471e0_Entry* entry, const u64& v
 }
 
 // 0x7101375b90: adds the value's block.
-// NON_MATCHING: as the store's Unk_13475a0 (src/unsorted/families/
-// Unk_13471e0.h): the original takes the address of field_78 again for
-// Unk_Sort's lock instead of reusing the outer lock's, and keeps the result in
-// w20, which lets the failure paths share their `mov w20, wzr`.
 bool Unk_1375b90(Unk_13471e0_Store* self, const u32& key, const u64& value) {
-    nn::os::LockMutex(&self->field_78);
+    Unk_13471e0_Lock lock(&self->field_78);
     if (self->field_58 != nullptr)
         self->field_58->vf7(&key);
-    bool ok = false;
-    Unk_1347cd0_Result added = self->Unk_1347cd0(key, sizeof(kType) + sizeof(value));
-    if (Unk_13471e0_Entry* entry = added.field_0) {
-        Unk_24319f0 writer = Unk_13471e0_Store::Unk_Writer(entry);
-        if (Unk_1361460(&writer, value)) {
-            self->Unk_Sort();
-            ok = true;
-        } else {
+    {
+        Unk_1347cd0_Result added = self->Unk_1347cd0(key, sizeof(kType) + sizeof(value));
+        if (added.field_0 != nullptr) {
+            Unk_24319f0 writer = Unk_13471e0_Store::Unk_Writer(added.field_0);
+            if (Unk_1361460(&writer, value)) {
+                self->Unk_Sort();
+                return true;
+            }
             self->field_38->vf3(added.field_0->field_8, added.field_0->field_10);
             self->field_8.pop_back();
         }
     }
-    nn::os::UnlockMutex(&self->field_78);
-    return ok;
+    return false;
 }

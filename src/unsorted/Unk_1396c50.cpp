@@ -31,6 +31,15 @@ static bool IsFixedType(u8 type) {
     return type >= 8 && type < 18;
 }
 
+// Whether an array's elements are of a (fixed-size) type.
+static bool IsType(u8 type, u8 wanted) {
+    return type == wanted && IsFixedType(type);
+}
+
+static bool IsArray(u8 kind) {
+    return kind == kArray;
+}
+
 // Reads `size` bytes at the reader's position and moves it past them.
 static bool Read(Unk_2431910* self, void* dst, u64 size) {
     bool ok = false;
@@ -64,24 +73,28 @@ Unk_1346860_Result Unk_1396ff0(Unk_2431910* self, u32 count, s32* data, u64 max)
     return {false, count};
 }
 
+// Reads a value, into a local that's copied out whether or not it was read.
+template <class T>
+static bool ReadValue(Unk_2431910* self, T& out) {
+    T value;
+    bool ok = Read(self, &value, sizeof(value));
+    out = value;
+    return ok;
+}
+
 // 0x7101396e70: reads an array, room for `max` elements.
-// NON_MATCHING: control flow: the failed read of the count gets its own copy
-// of the reader's advance (the original keeps one, then tests the result),
-// and the null check of `data` returns before the prologue instead of through
-// the shared return.
 Unk_1346860_Result Unk_1396e70(Unk_2431910* self, s32* data, u64 max) {
     Unk_1346860_Result result;
     result.field_0 = false;
     if (data == nullptr)
         return result;
-    u32 count;
     u8 kind;
-    if (!Read(self, &kind, sizeof(kind)) || kind != kArray)
+    if (!ReadValue(self, kind) || kind != kArray)
         return result;
-    if (!Read(self, &count, sizeof(count)))
+    u32 count;
+    if (!ReadValue(self, count))
         return result;
-    result = Unk_1396ff0(self, count, data, max);
-    return result;
+    return Unk_1396ff0(self, count, data, max);
 }
 
 // 0x7101396c50
@@ -103,11 +116,9 @@ Unk_1346860_Result Unk_1396c50(Unk_13471e0_Store* self,
 }
 
 // 0x7101397160: whether an entry holds an array of s32.
-// NON_MATCHING: the kind and element type tests are merged into one test of
-// the header's low 16 bits (the original tests the two bytes apart).
 bool Unk_1397160(Unk_13471e0_Store* self, const Unk_13471e0_Entry* entry) {
     Unk_2431910 reader = Unk_13471e0_Store::Unk_Reader(entry);
     Unk_13477b0_Header header = Unk_13477b0(&reader);
-    return header.field_0 == kArray && header.field_1 == kS32 && IsFixedType(header.field_1) &&
+    return IsArray(header.field_0) && IsType(header.field_1, kS32) &&
            (header.field_2 == 0 || header.field_4 == 0);
 }
