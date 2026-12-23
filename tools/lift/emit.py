@@ -46,6 +46,7 @@ from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
 from .strings import STRING, METHODS as STRING_METHODS
+from .tables import Accessors
 from .temps import BUILD, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, provided, unbuilt
 from .titles import TITLED, Titles
 from .untailed import Results
@@ -170,7 +171,7 @@ class S:
         S.all.append(self)
 
 
-class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies, Getters):
+class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies, Getters, Accessors):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -372,6 +373,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.node(v).ptr = self.treed = True
                 self.struct(v.a[0])
                 self.union(self.node(v), self.node(v.a[0]))
+                continue
+            if v.op == "fb":
+                self.fb_infer(v)
                 continue
             if v.op in ("hash", "ismember"):
                 self.node(v.a[0]).ptr = True
@@ -584,6 +588,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             rings.find(self)
             self.ringing = [s for s in S.all if s.rings]
         self.elements()
+        if self.shape.flattened:
+            self.fb_types()
 
     def spots(self):
         """A pointer to a member that is read through it is of the member's type, wherever else it points:
@@ -1173,6 +1179,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         t = self.find(t)
         if w == 16 and t.member:
             return t.member
+        if t.named:
+            return t.named
         if t.ptr:
             if t.st is not None:
                 return self.sname(t.st) + "*"
@@ -1648,6 +1656,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if e[2] != nt:
                 e = self.cast(e, nt)
             return e if w == 4 else self.cast(e, "s64")
+        if op == "fb":
+            return self.fb_text(v)
         if op == "load":
             if len(a) == 2:
                 return self.indexed(v, a[0], a[1])
@@ -3022,7 +3032,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 continue
             if k == "def":
                 v = s[1]
-                if v.op in ("load", "callres") and not v.uses and i + 1 < len(tree) and tree[i + 1][0] == "ret" \
+                if v.op in ("load", "fb", "callres") and not v.uses and i + 1 < len(tree) and tree[i + 1][0] == "ret" \
                         and tree[i + 1][1] is v and not self.result and not (v.op == "callres" and v.a[0].sret):
                     continue        # `return` of it
                 if v.op == "callres" and v.a[0].sret is not None:
@@ -3506,6 +3516,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.classy = False
         self.getters = set()
         self.empties = {}           # classes of no size with a destructor
+        self.fb_methods, self.fb_roles, self.fb_names, self.fb_places, self.fb_order = {}, {}, {}, {}, []      # the tables' classes (tables.py)
         self.statics = {}           # the inline functions around statics (statics.py)
         self.own_getter = None      # this function's body, when it's one of them
         self.kinds = False
@@ -3587,6 +3598,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.bytes ^= {at[i]}
                 self.comm ^= {at[j] for j in more}      # and what compares it, turned round
         self.assign_names()
+        if self.shape.flattened:
+            self.fb_named()
         body, self.argtype = [], {}
         self.free = []              # the parameters that could have the type they're used as (`typed`)
         self.flagged = set()        # those of a placeholder's name that say a number and are bools
@@ -4166,7 +4179,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if nm not in self.once and nm in self.types:
                     done.add(nm)
                     self.bare.add(self.types[nm])
-                    lines.append(f"    {self.decl(self.types[nm], nm)};")
+                    lines.append(f"    {self.decl(self.types[nm], nm)}{self.unset(self.types[nm])};")
 
         def block(ss, ind, path):
             for s in ss:
@@ -4175,7 +4188,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     if at == here and not inline and nm not in done:
                         done.add(nm)
                         self.bare.add(self.types[nm])
-                        lines.append(f"{ind}{self.decl(self.types[nm], nm)};")
+                        lines.append(f"{ind}{self.decl(self.types[nm], nm)}{self.unset(self.types[nm])};")
                 if s[0] == "def":
                     _, nm, ty, text, _ = s
                     if decl.get(nm, (None, True))[1] and decl.get(nm, (here,))[0] == here and nm not in done:
@@ -4203,7 +4216,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                         if nm not in done:
                             done.add(nm)
                             self.bare.add(self.types[nm])
-                            lines.append(f"{ind}{self.decl(self.types[nm], nm)};")
+                            lines.append(f"{ind}{self.decl(self.types[nm], nm)}{self.unset(self.types[nm])};")
                     lines.append(ind + "{")
                     block(s[1], ind + "    ", here)
                     lines.append(ind + "}")
@@ -4613,6 +4626,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.pair_structs()
         d.raw.update(self.results)
         d.raw |= self.statics | self.empties
+        if self.shape.flattened:
+            self.fb_declare(d)
         for nm in d.raw.keys() & {k.cls for k in statics.KNOWN_STATICS.values()}:
             d.structs.pop(nm, None)
             d.types.discard(nm)

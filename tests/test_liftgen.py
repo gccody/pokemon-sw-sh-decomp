@@ -4398,3 +4398,30 @@ def test_array_that_starts_at_an_elements_own_address():
     words = [0x5280060A, 0x9B0A0029, add_x(8, 9, 0x78), ldr_x(9, 9, 0xA0), 0xF100013F, 0x9A8803E0, RET]
     _, func = lift(words, ["void*", "u64"])
     assert "+ 0x78)[a1]" in func and "field_28" in func and func.count("0x78") == 1
+
+
+def test_tables_read_with_flatbuffers_accessors():
+    # return flatbuffers::GetRoot<T>(a)->field_4()->Get(i)->field_6();, whose default is 7
+    words = [0xB9400008, 0x8B080008, 0xB9800109, 0xCB090109, 0x79400929, 0x8B090108, 0xB9400109, 0x8B090108, 0x8B214908, 0xB8404D09,
+             0x8B090108, 0xB9800109, 0xCB090109, 0x7940012A, 0x71001D5F, onto(0x54000003, 15, 20), 0x79400D29, onto(0xB4000009, 17, 22),
+             0xB8696900, RET, 0x32000BE0, RET, 0x32000BE0, RET]
+    decls, func = lift(words, ["void*", "u32"])
+    assert "return flatbuffers::GetRoot<Unk_1000_Table>(self)->field_4()->Get(a1)->field_6();" in func
+    assert "u32 field_6() const { return GetField<u32>(6, 7); }" in decls
+    assert "struct Unk_1000_Table_4 : flatbuffers::Table {" in decls and "#include <flatbuffers/flatbuffers.h>" in decls
+    assert "return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_1000_Table_4>>*>(4);" in decls
+    assert "flatbuffers" not in "".join(lift(words, ["void*", "u32"], {"tables": False}))
+
+
+def test_loop_over_a_flatbuffers_vector():
+    # for (auto* e : *flatbuffers::GetRoot<T>(a)->field_4()) { if (e->field_4() == k) return e; } return nullptr;
+    words = [0xB940000A, 0x8B0A0008, 0xB9800109, 0xCB090109, 0x7940092B, 0x8B0B0108, 0xB940010C, 0xB86C6908, 0xD37EF508,
+             onto(0xB4000008, 9, 42), 0x8B0C014A, 0x8B0B014A, 0xAA1F03E9, 0x8B0A000A, 0x8B09014B, 0xB940056C, 0x8B0C014B, 0x8B09016B,
+             0xB980056D, 0xCB0D018D, 0x8B0D014D, 0x8B0901AD, 0x794009AE, 0x710015DF, onto(0x54000003, 24, 37), 0x794011AD,
+             onto(0xB400000D, 26, 37), 0x8B0D018C, 0x8B0C014C, 0x8B09018C, 0xF840418C, 0xEB01019F, onto(0x54000000, 32, 40),
+             0x91001129, 0xEB09011F, onto(0x54000001, 35, 14), 0x14000008, 0xAA1F03EC, 0xEB01019F, onto(0x54000001, 39, 33),
+             0x91001160, RET, 0xAA1F03E0, RET, 0xAA1F03E0, RET]
+    decls, func = lift(words, ["void*", "u64"])
+    assert "u64 field_4() const { return GetField<u64>(4, 0); }" in decls
+    assert "->begin();" in func and "->end();" in func and re.search(r"\(\*\w+\)->field_4\(\)", func)
+    assert "::const_iterator" in func and "reinterpret_cast" not in func

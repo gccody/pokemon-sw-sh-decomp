@@ -69,6 +69,7 @@ from .splits import Splits
 from .nexstrings import NexStrings
 from .strings import Strings
 from .statics import Statics
+from .tables import Tables
 from .temps import REGISTERED, Temporaries
 from .texts import Texts
 from .threads import Threads
@@ -114,7 +115,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -151,6 +152,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.counts = False         # whether some reference is an object
         self.scoped, self.bare = set(), set()
         self.entered = False        # whether a scope of the current allocator was found (current.py)
+        self.members_first = set()  # the words of parameters that are indices there
+        self.flattened = False      # whether FlatBuffers tables are read (tables.py)
         self.outline = []           # the effects of constructors that were inlined (splits.py)
 
     # ---- objects given their vptrs
@@ -1341,7 +1344,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         effects = []
         for b in self.f.blocks:
             for v in b.ops:
-                if v.op != "load":
+                if v.op not in ("load", "fb"):
                     effects.append(v)
             if b.term[0] in ("cond", "switch"):
                 b.term = (b.term[0], self.resolve(b.term[1]))
@@ -2240,10 +2243,10 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             return
         seen.add(v.n)
         for x in v.a:
-            if x.op in ("load", "callres") and x.n not in own and x.n not in self.forced:
-                if x.op == "load" or x.a[0].n not in own | self.forced:
+            if x.op in ("load", "fb", "callres") and x.n not in own and x.n not in self.forced:
+                if x.op in ("load", "fb") or x.a[0].n not in own | self.forced:
                     self.pinned.add(x.n)
-            elif x.op not in ("phi", "load", "call"):
+            elif x.op not in ("phi", "load", "fb", "call"):
                 self.pin(x, own, seen)
 
     def relocate(self, b, a):
@@ -2459,8 +2462,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                 self.mat.add(v.n)
             elif v.op == "part" and not v.fp:
                 continue                # written where it's used
-            elif v.op == "load":
-                if v.n in self.forced and len(v.uses) == 1 or self.is_vptr(v) or self.is_vslot(v) \
+            elif v.op in ("load", "fb"):
+                if v.n in self.forced and len(v.uses) == 1 or v.op == "load" and self.is_vptr(v) or self.is_vslot(v) \
                         or v.uses and (v.uses[0].op == "memfn" or v.uses[0].op == "store" and v.uses[0].vt == "copy"):
                     continue
                 us = v.uses
@@ -2469,7 +2472,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                     us = [u for u in us if not (u.op == "load" and u.a[0] is v and self.is_vptr(u))]
                 if v.n in self.twice and len({p for u in us if (p := position(u))}) == 1:
                     continue
-                ok = self.o["inline_loads"] and len(us) == 1 and us[0].op not in ("phi", *TWICE)
+                ok = self.o["inline_loads"] and len(us) == 1 and us[0].op not in ("phi", *TWICE) and not (v.op == "fb" and self.first_argument(v))
                 if ok and self.o["args"] and self.argument(v):
                     self.mat.add(v.n)
                     first.add(v.n)
@@ -2579,6 +2582,13 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             later |= reached(c.a[1], set()) & self.forced
             c = c.a[0]
         return later - reached(c, set()) if c is not None else later
+
+    @staticmethod
+    def first_argument(v) -> bool:
+        """Whether the call that takes the table's field v has an address before it that's computed later: a call's
+        arguments are computed in their order, and nothing moves over an accessor's branches."""
+        u = v.uses[0]
+        return u.op in CALLS and any(x.op == "add" and x.n > v.n for x in u.a[:u.a.index(v)])
 
     def reads_first(self, v, c) -> bool:
         """Whether the call c, written in its place, would come after a load to its left that comes later:
@@ -2770,6 +2780,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             self.turned_kinds()
         if self.o["hashes"]:
             self.hashed()
+        if self.o["tables"]:
+            self.flattened = Tables(self).run()
         self.texts()
         self.member_calls()
         self.vcalls()
@@ -2872,7 +2884,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                        and v.a[1].op == "const"} | {v.n for v in self.all if v.op == "callres" and v.a[0].n in self.lapsed} | {
                        v.n for v in self.all if v.op == "load" and v.n in self.lapsed}
         self.ahead = argblocks.before(self)
-        self.pinned |= self.ahead
+        self.pinned |= self.ahead | self.members_first
         if self.o["wide"]:
             self.early_conversions()
         self.tops = set()           # the blocks of the conditions that unrotate() made
@@ -3784,6 +3796,6 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "enter", "leave"):
+        if x.op in ("load", "fb", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "enter", "leave"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))
