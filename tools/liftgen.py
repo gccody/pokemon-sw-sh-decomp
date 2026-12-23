@@ -266,6 +266,7 @@ VARIANTS = [
     {"counted": "s32"},
     {"counted": "u64"},
     {"dos": False},
+    {"math": False},
     {"ranges": False},
     {"posts": True},
     {"unthread": True, "goto": True},

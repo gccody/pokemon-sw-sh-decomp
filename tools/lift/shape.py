@@ -64,6 +64,7 @@ from .selfcalls import SelfCalls
 from .refs import Refs
 from .reroll import Reroll
 from .results import Results
+from .rotations import rotations
 from .safebool import safe_bools
 from .scalars import scalars
 from .slots import Slots
@@ -122,7 +123,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -2507,7 +2508,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                     us = [u for u in us if not (u.op == "load" and u.a[0] is v and self.is_vptr(u))]
                 if v.n in self.twice and len({p for u in us if (p := position(u))}) == 1:
                     continue
-                ok = self.o["inline_loads"] and len(us) == 1 and us[0].op not in ("phi", *TWICE) and not (v.op == "fb" and self.first_argument(v))
+                ok = self.o["inline_loads"] and len(us) == 1 and us[0].op not in ("phi", *TWICE) and not (v.op == "fb" and (self.first_argument(v) or us[0].op == "vlanes"))
                 if ok and self.o["args"] and self.argument(v):
                     self.mat.add(v.n)
                     first.add(v.n)
@@ -2577,6 +2578,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             elif v.op in ("urem", "srem") and self.o["rests"] and self.rest_first(v):
                 self.mat.add(v.n)       # `table[n]` with an n computed before the table's address is read
             elif self.o["far"] and len(v.uses) == 1 and self.far(v, position(v)):
+                self.mat.add(v.n)
+            elif v.op in ("lane", "vhelp") and len(v.uses) == 1 and v.uses[0].op in TWICE:
                 self.mat.add(v.n)
             elif v.op in PURE and v.op not in CHEAP and len(v.uses) > 1:
                 if v.op == "add" and v.a[1].op == "const" and v.w == 8:
@@ -2893,6 +2896,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         halfword(self.f, self.all, self.resolve)
         self.clean()
         defined(self.all, self.resolve)
+        if self.o["math"]:
+            rotations(self)
         for v in self.all:          # a tst of bit 0 is a tbz's test
             if v.op == "cond" and v.imm[1] == "and" and v.imm[0] in ("eq", "ne") and v.a[1].op == "const" and v.a[1].imm == 1:
                 v.a[1].uses = [u for u in v.a[1].uses if u is not v]

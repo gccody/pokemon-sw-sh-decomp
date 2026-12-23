@@ -42,7 +42,7 @@ from .funcobjs import CAPTURES, FUNCTION_OF, HOLDS
 from .seenas import SEEN, SEEN_AS
 from .spawns import BY_VALUE, STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, compares, current, labels, movednames, packed, rings, safebool, sigs, statics, vectors
+from . import absent, argblocks, blank, compares, current, labels, movednames, packed, rings, rotations, safebool, sigs, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -3604,6 +3604,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.result = self.pair = None
         self.placement = False
         self.vector_struct = False
+        self.math = False           # whether a function of rotations.py is called
         self.algorithms = self.cleared = self.blocks = self.iterators = self.array_iterators = self.funcs = self.keyed = False
         self.offsets = {}           # a stack object's name -> where it is
         self.by_reference = None        # "result": the function returns a reference, "call": what it calls does
@@ -4824,6 +4825,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.vector_struct or any(v.w == 16 or v.vt in vectors.SHORT for v in self.vals) or any(
                 "float32x" in t for t in (*self.sig.params, *d.ext.values())):
             d.includes.add("<arm_neon.h>")
+        if self.math:
+            d.includes.add(f'"{rotations.HEADER}"')
         if self.placement or self.shape.captured:
             d.includes.add("<new>")
         if d.ext.pop("abort", None):

@@ -9,6 +9,7 @@
 
 #include "field/content/HaxeVector3.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_VectorMath.h"
 
 // A file the field loads (src/unsorted/init/Unk_deddd0.cpp sets them): a hash, the
 // path and its length, and the resource once it's loaded.
@@ -94,22 +95,12 @@ void HaxeVector3::Mul(float scale) {
     Z *= scale;
 }
 
-// NON_MATCHING: the first Newton step's fmul has its operands the other way round
-// (as in HaxeVector2::Normalize), whichever order the source writes them in.
 // 0x7100dedb80
 void HaxeVector3::Normalize() {
     float32x4_t v = ToVector(*this);
-    float32x4_t sq = vmulq_f32(v, v);
-    float32x2_t sum = vadd_f32(vget_high_f32(sq), vget_low_f32(sq));
-    sum = vpadd_f32(sum, sum);
-    if (vget_lane_f32(sum, 0) != 0.0f) {
-        float32x4_t lengthSq = vcombine_f32(sum, sum);
-        float32x4_t rsqrt = vrsqrteq_f32(lengthSq);
-        for (int i = 0; i < 2; i++)
-            rsqrt = vmulq_f32(rsqrt, vrsqrtsq_f32(rsqrt, vmulq_f32(rsqrt, lengthSq)));
-        uint32x4_t nonzero = vmvnq_u32(vceqq_f32(lengthSq, vdupq_n_f32(0.0f)));
-        float32x4_t result =
-            vreinterpretq_f32_u32(vandq_u32(vreinterpretq_u32_f32(vmulq_f32(v, rsqrt)), nonzero));
+    // Normalised before the test, which clang moves it behind.
+    float32x4_t result = Unk_Normalize(v);
+    if (Sum(vmulq_f32(v, v)) != 0.0f) {
         X = vgetq_lane_f32(result, 0);
         Y = vgetq_lane_f32(result, 1);
         Z = vgetq_lane_f32(result, 2);
