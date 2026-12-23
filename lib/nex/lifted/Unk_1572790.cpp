@@ -69,7 +69,7 @@ struct Unk_158a830_S0 {
 };
 bool Unk_1576640(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, const nn::nex::qVector<Unk_158c660>&, const bool&, void*);
 void Unk_15b9390(u64);
-void Unk_1572cf0(void*, void*, u64, u64, u64, u64, u32, u64, u64, u64, u8);
+void Unk_1572cf0(void*, void*, u64, u64, u64, u64, u32, u64, u64, u64, bool);
 bool Unk_1579280(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, const Unk_158ec60&, const bool&, void*);
 bool Unk_1579610(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<Unk_158f560>&, const nn::nex::qVector<Unk_158ec60>&, const bool&, const bool&, void*, void*);
 bool Unk_157aad0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, const bool&, void*);

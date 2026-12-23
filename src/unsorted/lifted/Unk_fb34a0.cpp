@@ -194,7 +194,7 @@ namespace detail {
 }  // namespace nn
 Unk_239a418_Ref<Unk_fb34a0_Local38_0> Unk_e7eb10(u64, u32);
 u64 Unk_8f3180(void*, void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 Unk_fb34a0_Self_6c8* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_8f19b0(void*, const u64&, Unk_239a418_Ref<Unk_239a418>, const u64&, u32);
 void Unk_fb39c0(void*, u32);
