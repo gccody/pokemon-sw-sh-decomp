@@ -174,11 +174,12 @@ def widths(types: list[str], first: int, calls) -> list[str]:
 
 
 def narrowed(reads: set[str]) -> tuple[str, ...]:
-    """The narrow types an integer parameter may have, whose reads are `reads` (argregs.width_use)."""
+    """The types an integer parameter may have, whose reads are `reads` (argregs.width_use): the code may take the low
+    bits of a `u32` itself."""
     if not reads or "full" in reads or any(x[0] == "s" for x in reads):
-        return ()
+        return ("u32",)
     small = ("bool", "u8") if reads == {"n8"} else ("u8",) if reads <= {"n8", "8", "u8"} else ()
-    return (*small, "u16")
+    return (*small, "u32", "u16")
 
 
 def extended(types: list[str], first: int, calls) -> list[str]:

@@ -1057,8 +1057,8 @@ class Env:
         self.widths.update({t - BASE: dict(types) for t, types in some})
 
     def narrower(self, addr: int) -> dict[int, tuple[str, ...]]:
-        """{index: other types} of the integer parameters of a placeholder that its code reads only the low 8 or 16
-        bits of: it says `u32` of one that is a `bool` as long as nobody knows better."""
+        """{index: other types} of the integer parameters of a placeholder that its code allows: it says `u32` of one that
+        is a `bool` as long as nobody knows better, where the code reads only the low 8 or 16 bits."""
         if addr not in self.narrow:
             out = self.narrow[addr] = {}
             if addr - BASE in self.by_addr and addr - BASE in self.sizes and self.resizable(addr, callee=True):
@@ -1070,6 +1070,8 @@ class Env:
                 for i, (r, t) in enumerate(zip(s.regs(), s.params) if len(s.flat()) == len(s.params) else ()):
                     if t in ("bool", "u8", "u16", "u32") and r[0] == "x" and (w := read.get(int(r[1:]))):
                         out[i] = tuple(x for x in sigs.narrowed(w) if x != t)
+                    elif t == "u8" and r[0] == "p":
+                        out[i] = ("bool",)
         return self.narrow[addr]
 
     def resizable(self, addr: int, plain=False, callee=False) -> bool:

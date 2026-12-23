@@ -739,6 +739,14 @@ def test_byte_passed_to_a_bool_parameter():
     assert "bool* field_10;" in text
 
 
+def test_byte_tested_and_passed_to_a_bool_parameter():
+    # ldrb w8, [x0, #8]; cbz w8, end; ldrb w0, [x0, #8]; b f: comparing it with 0 doesn't say that it's a number
+    words = [0x39402008, 0x34000068, 0x39402000, 0x14000000 | (CALLEE - ADDR - 12) // 4, RET]
+    for t in ("bool", "u8"):
+        text, _ = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", [t], ret="void")})
+        assert f"{t} field_8;" in text
+
+
 def test_parameter_of_which_only_bit_0_is_read():
     # tbz w1, #0, end; str xzr, [x0]; and with w1 stored whole
     for words, want in (([0x36000041, str_x(31, 0, 0), RET], [1]), ([str_w(1, 0, 0), RET], [])):
@@ -5954,9 +5962,9 @@ def test_callees_of_callees():
 
 def test_narrow_parameters_of_callees(monkeypatch):
     from lift import env
-    assert sigs.narrowed({"n8"}) == ("bool", "u8", "u16") and sigs.narrowed({"n8", "u8"}) == ("u8", "u16")
-    assert sigs.narrowed({"n16"}) == sigs.narrowed({"16", "n8"}) == ("u16",)
-    assert sigs.narrowed({"n8", "full"}) == sigs.narrowed({"s8"}) == sigs.narrowed(set()) == ()
+    assert sigs.narrowed({"n8"}) == ("bool", "u8", "u32", "u16") and sigs.narrowed({"n8", "u8"}) == ("u8", "u32", "u16")
+    assert sigs.narrowed({"n16"}) == sigs.narrowed({"16", "n8"}) == ("u32", "u16")
+    assert sigs.narrowed({"n8", "full"}) == sigs.narrowed({"s8"}) == sigs.narrowed(set()) == ("u32",)
     e = object.__new__(env.Env)
     row = types.SimpleNamespace(status="O", name="_Z10Unk_71f3a0Pvj")
     e.by_addr, e.sizes, e.narrow, e.widths, e.given = {0x71f3a0: row}, {0x71f3a0: 8}, {}, {}, set()
@@ -5983,12 +5991,12 @@ def test_callees_tried_with_narrow_parameters(monkeypatch):
     def run(group):
         """Better with the byte, complete with that and the other callee's."""
         for o in group:
-            if o["args"] == want[:1]:
+            if o["given"] == want[:1]:
                 best[0], best[4] = 0.8, o
-            if o["args"] == want:
+            if o["given"] == want:
                 return True, 1.0, "", "", o
         return None
-    assert liftgen.narrowed(run, lambda: best)[4] == {"flip": 1, "args": want}
+    assert liftgen.narrowed(run, lambda: best)[4] == {"flip": 1, "given": want}
     best[4] = {"instance": 3}
     assert liftgen.narrowed(run, lambda: best) is None
 
