@@ -45,21 +45,11 @@ const Unk_8a9570_Name& Unk_Name(const Unk_2398848_Vector<T>& entries, const Unk_
 
 // 0x71005b1680, 0x71005b18d0 (its thunk from +0x48)
 // The value is kept between the entry's table's fields 6 and 8 (its bounds).
-// NON_MATCHING: the test that the table's vtable has field 6, as the u32
-// setter's (0x71005b1140): the original tests `cmp #6, b.ls`, this `cmp #7,
-// b.lo` (the same test); the rest matches. Also tried the table's reads with
-// early returns.
 void Unk_2398848::vf15(const Unk_2398848_Id& id, f32 value) {
     Unk_2398848_Entry<f32>& entry = field_98.at(id.field_4);
     f32 before = entry.field_28;
     const Unk_5b4150_Table* table = static_cast<const Unk_5b4150_Table*>(entry.field_0);
-    f32 min = table->Get<f32>(6, 0.0f);
-    f32 max = table->Get<f32>(8, 0.0f);
-    if (value > max)
-        value = max;
-    if (value < min)
-        value = min;
-    entry.field_28 = value;
+    entry.Set(Unk_Clamp<f32>(value, table->Get<f32>(6, 0.0f), table->Get<f32>(8, 0.0f)));
     f32 after = field_98.at(id.field_4).field_28;
     if (field_1b0 && before != after) {
         Unk_2398848_FloatChange change(Unk_Name(field_98, id), id, before, after);

@@ -46,10 +46,7 @@ public:
 
 // A rotation (Unk_971950 turns it into angles in radians).
 struct Unk_e36820_Rotation {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_c;
+    float32x4_t field_0;
 };
 PKMN_SIZE_ASSERT(Unk_e36820_Rotation, 0x10);
 
@@ -164,8 +161,6 @@ HaxeVector3 HaxeFieldFunc::GetPlayerPos() {
     return HaxeVector3(vgetq_lane_f32(pos, 0), vgetq_lane_f32(pos, 1), vgetq_lane_f32(pos, 2));
 }
 
-// NON_MATCHING: the rotation's copy loads its two halves into x8/x9 the other
-// way round.
 // 0x7100e368a0
 HaxeVector3 HaxeFieldFunc::GetPlayerRot() {
     Unk_e36820_Rotation rotation = FindPlayer()->field_a0;
