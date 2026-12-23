@@ -42,6 +42,7 @@ import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift import arranged, callmembers, edits, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
+from lift.beside import merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
@@ -740,8 +741,43 @@ def wider(addr: int, error) -> tuple | None:
     return tuple(_widen(s.params, need)) if len(s.params) < 12 else None
 
 
-def text_of(addr: int, decls, func: str) -> str:
-    return f"#include <types.h>\n{decls.text()}\n\n// {addr:#x}\n{func}"
+def text_of(addr: int, decls, func: str, beside=()) -> str:
+    """The function's source; `beside`: {address: definition} of what's defined with it."""
+    return f"#include <types.h>\n{decls.text()}\n" + "".join(f"\n// {a:#x}\n{f}" for a, f in sorted({**dict(beside), addr: func}.items()))
+
+
+BESIDE: dict = {}       # (address, options) -> its (declarations, function), of what's defined beside others
+
+
+def beside(opts) -> dict:
+    """{address: (declarations, function)} of what the options `with` define beside the function."""
+    out = {}
+    for a, how in (opts or {}).get("with", ()):
+        key = a, how
+        if key not in BESIDE:
+            last = LAST[0]
+            try:
+                BESIDE[key] = lift(a, dict(how))
+            except (LiftError, *ERRORS) as e:
+                BESIDE[key] = LiftError(f"beside: {e}")
+            LAST[0] = last
+        if isinstance(BESIDE[key], LiftError):
+            raise BESIDE[key].with_traceback(None)
+        out[a] = BESIDE[key]
+    return out
+
+
+def spelled_out(addr: int, opts) -> str:
+    """The text of the function at addr, with what's beside it."""
+    more = beside(opts)
+    return with_beside(addr, *lift(addr, opts), more)
+
+
+def with_beside(addr: int, decls, func: str, more) -> str:
+    decls = merged(decls, more.values())
+    if decls is None:
+        raise LiftError("beside: declarations that contradict each other")
+    return text_of(addr, decls, func, {a: f for a, (_, f) in more.items()})
 
 
 def compile_text(text: str, area: str, tmp: Path) -> tuple[Path | None, str]:
@@ -915,11 +951,85 @@ def resized(run, best):
 INTS = ("bool", "u8", "u16", "u32", "u64")
 
 
-def attempt(addr: int, area: str, variants=None, budget: int = 0):
+INLINED = 96        # bytes: a smaller callee would be inlined if it were in the same file
+
+
+def callee_job(x):
+    """(address, its options), None where the lifter doesn't match it or its body shows its callers nothing."""
+    addr, area = x
+    BESIDE.clear()
+    for QUICK[0] in (True, False):          # every spelling only of one whose body tells something
+        _, r = _job((addr, area))
+        if r[3] is None:
+            break
+        with tempfile.TemporaryDirectory(prefix="lift") as d:
+            src = Path(d) / "t.cpp"
+            src.write_text(r[3])
+            ir = subprocess.run([*model_command(area), "-S", "-emit-llvm", "-o", "-", str(src)], capture_output=True, text=True, cwd=d)
+        if not shows(ir.stdout):
+            break
+        if r[0] and not {"typed", "wider", "widths"} & {*r[4]}:
+            return addr, tuple(sorted(r[4].items()))
+    return addr, None
+
+
+def callees(cands, areas, jobs, near=0x10000) -> dict[int, tuple]:
+    """{address: options} of the matching functions near the ones that call them (`cands`) whose bodies show clang
+    something, from build/cache/lift-beside.pickle and what that lacks."""
+    from common import CACHE
+    path = CACHE / "lift-beside.pickle"
+    have = pickle.loads(path.read_bytes()) if path.exists() else {}
+    want = {t for a, _ in cands for t in called_addresses(a) if abs(t - a) < near and t != a and (r := ENV.by_addr.get(t - BASE)) and r.sword_size >= INLINED
+            and r.status == "O" and r.scope == "common"}
+    todo = [(a, area_at(areas, a)) for a in sorted(want - have.keys())]
+    for _, area in todo:
+        model_command(area)
+    with multiprocessing.Pool(jobs) as pool:
+        for i, (a, how) in enumerate(pool.imap_unordered(callee_job, todo, chunksize=4)):
+            have[a] = how
+            if i % 500 == 499 or i == len(todo) - 1:
+                path.write_bytes(pickle.dumps(have))
+                print(f"callees: {i + 1}/{len(todo)}", flush=True)
+    return {a: have[a] for a in want if have[a] is not None}
+
+
+def attempt_beside(addr: int, area: str, r, some: dict, budget: int):
+    """The result of `attempt` for a near miss `r` with callees defined beside it (lift/beside.py): `some` is
+    {address: options} of those there are."""
+    opts = r[4]
+    near = [(t, some[t]) for t in sorted(called_addresses(addr)) if t in some and t != addr]
+    target = search.Target(ENV.img[addr - BASE:addr - BASE + ENV.sizes[addr - BASE]])
+    texts = {}
+    for x in near:
+        try:
+            texts[x] = own_new(spelled_out(addr, {**opts, "with": (x,)}), area)
+        except (LiftError, *ERRORS):
+            pass
+    with tempfile.TemporaryDirectory(prefix="lift") as d:
+        def codes(ts, names=frozenset()):
+            return [c and c.replace(_TRAP_BRK, _TRAP_NX) for c in search.batch(ts, model_command(area), area, Path(d), names)]
+
+        first = codes([r[3]])[0]
+        got = codes([*texts.values()], {path(ENV.symbol(a)) for a, _ in texts})
+    if first is None:
+        return addr, r
+    alone = {x[0]: target.score(c) for x, c in zip(texts, got) if c is not None and c != first}
+    best = r
+    for pick in picks(target.score(first), alone):
+        new = attempt(addr, area, None, budget, {"with": tuple((a, some[a]) for a in pick)})[1]
+        if new[0]:
+            return addr, new
+        if new[1] > best[1]:
+            best = new
+    return addr, best
+
+
+def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
     """Every variant of one function: (addr, (matches, similarity, why, text, options)).
     A batch per compiler run, then what a small change of the best one brings (search.py),
-    up to `budget` spellings."""
-    given = {"bodies": how} if (how := in_class(addr, area)) else {}
+    up to `budget` spellings. `given`: options that every one has."""
+    inside = in_class(addr, area)
+    given = {**(given or {}), **({"bodies": inside} if inside else {})}
     why, seen, scored, broken, parted, strings, unnamed, closures = "", set(), [], [], False, False, False, False
     flagged = set()             # the parameters that only bit 0 is read of
     ENV.wider.clear()
@@ -928,19 +1038,20 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
     small = len(code) <= 4 * search.SMALL           # one other instruction changes most of the score
     target = search.Target(code)
     cmd = model_command(area)
+    others = {path(ENV.symbol(a)) for a, _ in given.get("with", ())}
 
     def lifted(opts):
         """(text, emitter) of one variant."""
         nonlocal why, parted, strings, unnamed, closures
         opts = {**given, **opts}
         try:
-            decls, func = lift(addr, opts)
+            text = spelled_out(addr, opts)
             parted |= LAST[0].shape.parted
             strings |= bool(LAST[0].shape.strings)
             flagged.update(LAST[0].flagged)
             unnamed |= LAST[0].shape.unnamed
             closures |= bool(LAST[0].shape.captured)
-            return own_new(text_of(addr, decls, func), area), LAST[0], LAST[0].opts
+            return own_new(text, area), LAST[0], LAST[0].opts
         except LiftError as e:
             why = why or "lift: " + str(e)
         except ERRORS as e:
@@ -950,7 +1061,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         tmp = Path(d)
 
         def codes(texts):
-            return [c and c.replace(_TRAP_BRK, _TRAP_NX) for c in search.batch(texts, cmd, area, tmp)]
+            return [c and c.replace(_TRAP_BRK, _TRAP_NX) for c in search.batch(texts, cmd, area, tmp, others)]
 
         def whole(text, opts):
             """check.py's own comparison of one text."""
@@ -960,7 +1071,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             ok, sim, errors, _ = compare(obj, addr, opts)
             r = (ok, 1.0 if ok else min(sim, 0.999), "; ".join(errors[:3]), text, opts)
             if not ok and sim == 0.99:          # the function itself does: without its class's other ones
-                for o in ({"types": False}, *([] if given else [{"dtor": False}, {"types": False, "dtor": False}])):
+                for o in ({"types": False}, *([] if inside else [{"dtor": False}, {"types": False, "dtor": False}])):
                     o = {**opts, **o}
                     if promised(addr, o) == promised(addr, opts) or not (x := lifted(o)):
                         continue
@@ -983,7 +1094,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 return None
             every = LAST[0].maybe_holes
             first = {(), LAST[0].took_holes, tuple(every)}
-            if 0x48 in ENV.pairs.get(ENV.destroys.get(addr - BASE), ()) or given:
+            if 0x48 in ENV.pairs.get(ENV.destroys.get(addr - BASE), ()) or inside:
                 first |= {tuple(sorted({*ROOT_FIELDS, *k})) for k in first}
             best = max(((k, *score(k)) for k in sorted(first)), key=lambda x: x[2])
             for _ in range(6):
@@ -1044,7 +1155,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         group = variants or VARIANTS
         if not variants and addr - BASE in ENV.destroys:
             group = [{**o, "plain": True} for o in group] if PLAIN[0] else [o for o in group if "plain" not in o]
-        if given:
+        if inside:
             group = [o for o in group if "plain" not in o]
         for k in range(3):
             if k == 2 and (variants or not parted) or k and QUICK[0]:
@@ -1136,7 +1247,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
             if r is not None:
                 return addr, r
         r = whole(text, opts)
-        if r and not r[0] and "_ZTh" in r[2] and (given or budget and addr - BASE in ENV.destroys):
+        if r and not r[0] and "_ZTh" in r[2] and (inside or budget and addr - BASE in ENV.destroys):
             r = nested(opts) or r
         return addr, r or (False, n, "", text, opts)
 
@@ -1150,7 +1261,7 @@ def edited(addr: int, area: str, opts, target, codes, whole, few=False):
     made: list = [None]
 
     def text(decls, func):
-        return own_new(text_of(addr, decls, func), area)
+        return own_new(with_beside(addr, decls, func, more), area)
 
     def matches(e):
         r = whole(text(*edits.apply(decls, func, e)), {**opts, "edits": e})
@@ -1163,6 +1274,7 @@ def edited(addr: int, area: str, opts, target, codes, whole, few=False):
         return bool(m and (row := ENV.by_addr.get(int(m[1], 16))) and not row.name)
 
     try:
+        more = beside(opts)
         decls, func = lift(addr, opts)
     except (LiftError, *ERRORS):
         return None
@@ -1353,10 +1465,11 @@ class OutFile:
 
     def __init__(self, first: int):
         self.first, self.decls, self.funcs = first, None, []
-        self.defs, self.calls = set(), set()
+        self.defs, self.calls, self.beside = set(), set(), {}
 
-    def add(self, addr, decls, func, calls) -> bool:
-        if addr in self.calls or calls & self.defs or len(self.funcs) >= 60:
+    def add(self, addr, decls, func, calls, beside=frozenset()) -> bool:
+        """`beside`: the callees that must be defined in the same file (lift/beside.py)."""
+        if addr in self.calls or calls & self.defs != beside or len(self.funcs) >= 60:
             return False
         name = f"Unk_{addr - BASE:x}"
         d = decls if self.decls is None else self.decls.merged(decls)
@@ -1368,8 +1481,17 @@ class OutFile:
         self.decls = d
         self.funcs.append((addr, decls, func, calls))
         self.defs.add(addr)
-        self.calls |= calls
+        self.calls |= calls - beside
+        self.beside[addr] = beside
         return True
+
+    def add_all(self, unit) -> bool:
+        """Adds functions (`add`'s arguments) that belong together, or none of them."""
+        had = self.decls, self.funcs[:], {*self.defs}, {*self.calls}, dict(self.beside)
+        if all(self.add(*x) for x in unit):
+            return True
+        self.decls, self.funcs, self.defs, self.calls, self.beside = had
+        return False
 
     def text(self) -> str:
         body = "\n".join(f"// {a:#x}\n{f}" for a, _, f, _ in self.funcs)
@@ -1417,6 +1539,32 @@ def still_named(before: dict[int, str], rows: dict, texts) -> dict[int, str]:
     return lost
 
 
+def besides(found: dict, have: dict) -> dict[int, frozenset]:
+    """{function: the callees to define beside it} of the matches `found`, which gets those callees: they come out of the
+    generated files (`have`: {address: file}) that they're in. A function whose callee must stay where it is, is left
+    out: another source defines it, or its file has a function that needs it there."""
+    out = {}
+    for a in sorted(found):
+        some = found[a].get("with", ())
+        for b, _ in some:
+            p = have.get(b)
+            row = ENV.by_addr[b - BASE]
+            if p is None and row.status != "U":
+                print(f"{a:#x} matches beside {row.name}, which another source defines: a merge by hand")
+            elif b not in found and p is not None and any(b in called_addresses(x) for x, q in have.items() if q == p and x != b):
+                print(f"{a:#x} matches beside {row.name}, which {p.name} has with a caller of it: a merge by hand")
+            else:
+                continue
+            del found[a]
+            break
+        else:
+            if some:
+                out[a] = frozenset(b for b, _ in some)
+    for a in out:
+        found.update({b: dict(how) for b, how in found[a]["with"]})
+    return out
+
+
 def cmd_write(args) -> int:
     """Files for the matches of `search` runs, and the names they need in functions.csv."""
     import claims
@@ -1425,7 +1573,7 @@ def cmd_write(args) -> int:
     areas = AreaMap(read_areas_csv(), "sword")
     found, whole = {}, {}
     before = {a: r.name for a, r in ENV.by_addr.items() if r.name}
-    have = {int(m[1], 16) for d in out_dirs() if d.exists() for p in d.glob("*.cpp")     # check.py hasn't seen it yet
+    have = {int(m[1], 16): p for d in out_dirs() if d.exists() for p in d.glob("*.cpp")     # check.py hasn't seen it yet
             for m in re.finditer(r"^// 0x(71[0-9a-f]{8})\b", p.read_text(encoding="utf-8"), re.M)}
     for p in args.results:
         for a, r in pickle.loads(p.read_bytes()).items():
@@ -1433,6 +1581,8 @@ def cmd_write(args) -> int:
                 whole.setdefault(a, r[4])
             elif r[0] and ENV.by_addr[a - BASE].status == "U" and a not in have:
                 found.setdefault(a, r[4])
+    alone = {*found}
+    needs = besides(found, have)
     # one anchor per class: the one that brings the most, then the smallest
     news = {}
     theirs = claims.claimed_classes()
@@ -1488,6 +1638,13 @@ def cmd_write(args) -> int:
         (ROOT / "build" / "cache" / "lift-again.txt").write_text("".join(f"{a:#x}\n" for a in sorted(gone - moved)))
         print(f"{len(moved)} functions moved here from other generated files; {len(gone - moved)} that call them by a name "
               "they lose are undecompiled again: search build/cache/lift-again.txt")
+    # callees that go into their callers' files
+    for a in [a for a in needs if a not in found or needs[a] - found.keys()]:
+        needs.pop(a)
+        found.pop(a, None)
+    wanted = {b for x in needs.values() for b in x}
+    found = {a: o for a, o in found.items() if a in alone or a in wanted or a in whole}
+    take_out(wanted & have.keys(), ROOT, set())
     # every function's name first, so that the files that call it agree on it
     given = {}
     by_name = SYMS[0]
@@ -1513,19 +1670,17 @@ def cmd_write(args) -> int:
     for a in sorted(found):
         if isinstance(lifted[a], str):
             print(f"{a:#x}: no longer lifts ({lifted[a]})")
-            continue
-        area = area_at(areas, a)
+    for unit in units([a for a in sorted(found) if not isinstance(lifted[a], str)], {
+            a: b for a, b in needs.items() if not any(isinstance(lifted.get(x, ""), str) for x in (a, *b))}):
+        area = area_at(areas, unit[-1])
         d = out_dir(area)
-        group = groups.setdefault((seg[a], d), [])
-        calls = called_addresses(a)
-        for f in group:
-            if f.add(a, *lifted[a], calls):
-                break
-        else:
-            f = OutFile(a)
-            if not f.add(a, *lifted[a], calls):
-                dropped.append(a)       # a class of the function's own name
-                continue
+        group = groups.setdefault((seg[min(unit)], d), [])
+        parts = [(a, *lifted[a], called_addresses(a), needs.get(a, frozenset())) for a in unit]
+        if any(f.add_all(parts) for f in group):
+            continue
+        f = OutFile(unit[0])
+        dropped += [x[0] for x in parts if not f.add(*x)]       # a class of the function's own name
+        if f.funcs:
             f.dir, f.area = d, area
             group.append(f)
     todo = [f for g in groups.values() for f in g]
@@ -1551,19 +1706,14 @@ def cmd_write(args) -> int:
                     continue
                 f.path.unlink()
                 # without what doesn't match; a file that doesn't compile in two halves
-                rest = [x for x in f.funcs if x[0] not in bad]
-                halves = [rest] if bad else [rest[:len(rest) // 2], rest[len(rest) // 2:]]
-                if len(f.funcs) == 1:
-                    dropped += bad
-                else:       # the file's other functions change its classes: a file of its own
-                    halves += [[x] for x in f.funcs if x[0] in bad]
+                parts = {x[0]: x for x in f.funcs}
+                halves, lost = parted([*parts], f.beside, bad)
+                dropped += lost
                 for h in halves:
-                    if h:
-                        n = OutFile(h[0][0])
-                        n.dir, n.area = f.dir, f.area
-                        for a, d, fn, c in h:
-                            if not n.add(a, d, fn, c):
-                                dropped.append(a)
+                    n = OutFile(h[0])
+                    n.dir, n.area = f.dir, f.area
+                    dropped += [a for a in h if not n.add(*parts[a], f.beside[a])]
+                    if n.funcs:
                         again.append(n)
         todo = again
     wanted = {t for f in kept for t in f.calls}         # what a kept file calls keeps its name
@@ -1677,6 +1827,7 @@ BUDGET = [0]        # of `climb`, per function
 FITTED = [True]     # look for the elements of containers' members (`fitted.instance`)
 ARRANGED = [240]    # orders of a constructor's statements to try (`arranged.arrange`)
 QUICK = [False]     # the first few variants only
+CALLEES: list = [None]      # {address: options} of what may be defined beside its callers (`callees`)
 PLAIN = [False]     # destructors as free functions, where their class's others can't be written
 
 
@@ -1693,7 +1844,12 @@ def _job(x):
             signal.signal(signal.SIGALRM, _late)
             signal.alarm(LIMIT)
         try:
-            return attempt(x[0], x[1], None, BUDGET[0])
+            a, r = attempt(x[0], x[1], None, BUDGET[0])
+            if CALLEES[0] and not r[0] and r[1] >= 0.5 and len(r) > 4 and "instance" not in r[4]:
+                if hasattr(signal, "SIGALRM"):
+                    signal.alarm(2 * LIMIT)
+                return attempt_beside(a, x[1], r, CALLEES[0], BUDGET[0])
+            return a, r
         finally:
             if hasattr(signal, "SIGALRM"):
                 signal.alarm(0)
@@ -1717,6 +1873,8 @@ def main(argv=None) -> int:
         p.add_argument("--seed", type=int, default=0)
         p.add_argument("--quick", action="store_true", help="the first few variants only: to see what comes near")
         p.add_argument("--plain", action="store_true", help="destructors as free functions: when the class's thunks don't match")
+        p.add_argument("--beside", action="store_true", help="near misses with their matching callees defined in the same "
+                       "file, too (lift/beside.py)")
         p.add_argument("--whole", action="store_true", help="the functions, matched or not, whose class's vtable brings "
                        "undecompiled ones, each in its class declared whole (lift/classes.py)")
         p.add_argument("--jobs", type=int, default=os.cpu_count())
@@ -1791,6 +1949,8 @@ def main(argv=None) -> int:
         model_command(area)
     results = {}
     BUDGET[0], PLAIN[0], QUICK[0] = args.climb, args.plain, args.quick
+    if args.beside:
+        CALLEES[0] = callees(cands, AreaMap(read_areas_csv(), "sword"), args.jobs)
     # what's loaded stays, so the workers' collector needn't look at it (nor copy its pages)
     gc.collect()
     gc.freeze()

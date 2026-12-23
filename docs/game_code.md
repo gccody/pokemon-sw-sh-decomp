@@ -5108,6 +5108,15 @@ References and what's made to be held by one:
 - **Loops that count** (`tools/lift/counted.py`, `{"counted": True}` or a type). clang tests at the end, counts in
   words and compares with `!=`; `for (u8 i = 0; i < n; ++i)` puts the step last and gives the variable the type its
   test is made in. The small changes of a near miss also try a condition's tests in other orders (`operands`).
+- **Callees in the same file** (`tools/lift/beside.py`, `search --beside`, `{"with": ((address, options), ...)}`).
+  Clang goes through a file's functions callees first and uses what a body shows at its calls. In practice that's nearly
+  always one thing: a reference argument that's only read (`nocapture readonly`), so that a counted reference
+  passed by value or by `const&` isn't loaded from its slot again after the call (`str x21, [sp, #8]; bl f; cbz x21`, where a
+  function that's only declared gives `ldr x0, [sp, #8]; cbz x0`). `--beside` tries near misses with those of their
+  matching callees (within 64 KB, too large to be inlined) whose bodies show something, in front of them; `write` takes the callee
+  out of its generated file and puts both into one. Where another source defines the callee, or its file has another
+  caller that needs it, `write` says so: that's a merge by hand. The other way round it's evidence, too: a caller that
+  does load the slot again isn't in its callee's translation unit.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
