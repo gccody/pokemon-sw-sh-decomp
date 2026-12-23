@@ -145,28 +145,7 @@ bool Unk_14ab2b0(u64, u64);
 extern u8 Unk_242d258;
 bool Unk_12d3700(void*);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
-inline Unk_239a418_Type& Unk_239a418_RootType() {
-    static Unk_239a418_Type type(nullptr);
-    return type;
-}
-inline Unk_239a418_Type* Unk_239a418_GetType() {
-    static Unk_239a418_Type type(&Unk_239a418_RootType());
-    return &type;
-}
-struct Unk_2431de8 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-};
-// 0x7100c3b970: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
-struct Unk_2432a18 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2431de8::Unk_GetType());
-        return &type;
-    }
-};
+Unk_239a418_Type* Unk_c3b970();
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -217,7 +196,7 @@ bool Unk_12d3d90(void* a0) {
         Unk_12d3d90_Local48_0* p2 = l0.field_0;
         Unk_12d3d90_S0* p4;
         if (p2 != nullptr) {
-            Unk_12d3d90_S0* p3 = Unk_LockWith<Unk_12d3d90_S0, Unk_2432a18::Unk_GetType>(p2);
+            Unk_12d3d90_S0* p3 = Unk_LockWith<Unk_12d3d90_S0, Unk_c3b970>(p2);
             p4 = p3;
         } else {
             p4 = nullptr;

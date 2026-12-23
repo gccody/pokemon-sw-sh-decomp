@@ -107,8 +107,6 @@ struct Unk_27daa18 {
 
 // A spawner (vtable 0x71023e7370): the ids of the Pokemon it spawns, a hash each
 // (Unk_d07d60_set resets them), at most one.
-// 0x7100cdc200: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
 class Unk_23e7370 : public Unk_dec030_Object {
 public:
     // 0x7100cdc200

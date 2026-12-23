@@ -9,8 +9,6 @@
 // The type 0x71027e0590.
 // Unk_23f43c8 (unsorted/Unk_23f43c8.h), as far as this file needs it: its destructor is out of
 // line (its D2, which the D0s and thunks of the classes on it tail-call).
-// 0x710079c240: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
 class Unk_23f43c8 : public Unk_239a418 {
 public:
     // 0x710079c240

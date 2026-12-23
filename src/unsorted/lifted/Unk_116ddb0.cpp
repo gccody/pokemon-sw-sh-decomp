@@ -132,9 +132,7 @@ PKMN_OFFSET_ASSERT(Unk_241c0d8, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_241c0d8, field_e0, 0xe0);
 u64 Unk_59b170_call(const Unk_59b170*, u64);
 bool Unk_59b1c0_call(const Unk_59b1c0*, u64);
-struct Unk_23982a8 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+void* Unk_b4a5e0();
 void Unk_65cd10_set(Unk_65cd10*,
                     const Unk_65cd10_arg1*,
                     const Unk_65cd10_arg2*,
@@ -198,7 +196,7 @@ bool Unk_116ddb0(void* a0) {
                     return v2;
                 }
                 r1 = p2->vf0();
-                r2 = Unk_23982a8::Unk_GetType();
+                r2 = Unk_b4a5e0();
                 v3 = Unk_IsKind(static_cast<Unk_239a418_Type*>(r1),
                                 static_cast<Unk_239a418_Type*>(r2));
             } else {

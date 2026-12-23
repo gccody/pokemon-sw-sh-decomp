@@ -104,34 +104,7 @@ struct Unk_e379f0_Self_48 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_23dcdd0 {
-    static Unk_239a418_Type* Unk_GetType();
-};
-struct Unk_23dd820 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23e4758 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dd820::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23ea898 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23e4758::Unk_GetType());
-        return &type;
-    }
-};
-// 0x7100e38d90: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
 struct Unk_23e7750 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23ea898::Unk_GetType());
-        return &type;
-    }
     Unk_23e7750(void*, void*, void*);
     u64 _0[0x1];
     Unk_e379f0_Self_48* field_8;
@@ -211,6 +184,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 extern u32 Unk_2771620;
 void Unk_d54e90(void*);
+void* Unk_e38d90();
 void Unk_d0aa80(void*, bool);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
@@ -323,7 +297,7 @@ void Unk_e38bb0(bool a0) {
             Unk_27d6158_Data_0_b0_0_50* p10 =
                 reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p8)->field_50);
             void* r2 = p10->vf0();
-            void* r3 = Unk_23e7750::Unk_GetType();
+            void* r3 = Unk_e38d90();
             if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r2),
                             static_cast<Unk_239a418_Type*>(r3))) {
                 p8 = p8 + 1;

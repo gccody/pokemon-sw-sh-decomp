@@ -818,41 +818,14 @@ u8 Unk_2398328::vf9() {
     return field_2c;
 }
 
-struct Unk_27771d8 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-struct Unk_27771c8 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23dc940 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_27d61c0 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
-};
-// 0x7100985c80: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
 class Unk_23c1bf0 {
 public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27d61c0::Unk_GetType());
-        return &type;
-    }
     virtual ~Unk_23c1bf0();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual const Unk_239a418_Type* vf6();
+    virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
@@ -943,7 +916,7 @@ u32 Unk_23c1bf0::vf69() {
 
 class Unk_23c1e70 {
 public:
-    virtual const Unk_239a418_Type* vf0();
+    virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();

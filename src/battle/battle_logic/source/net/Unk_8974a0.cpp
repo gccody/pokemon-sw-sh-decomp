@@ -48,13 +48,8 @@ public:
 extern Unk_23a24f0* Unk_24ba160;
 
 // A class on Unk_239a418 whose type getter (0x710089b390) is out of line.
-// 0x710089b390: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
 struct Unk_27d1078 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
+    static const Unk_239a418_Type* Unk_GetType();
 };
 
 // What a station object sends its data with.

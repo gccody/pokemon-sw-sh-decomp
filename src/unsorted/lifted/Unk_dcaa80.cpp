@@ -567,9 +567,7 @@ struct Unk_ddd300_Self_350 {
     Unk_ddd300_Self_350_80* field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_ddd300_Self_350, field_80, 0x80);
-struct Unk_27f0388 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+void* Unk_13f67a0();
 extern Unk_27d6158_Data_0* Unk_27d6158;
 extern Unk_24ba560_Data_0* Unk_24ba560;
 void Unk_e3e380(void*);
@@ -598,7 +596,7 @@ Unk_dcaa80_Return Unk_dcaa80() {
         p4 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
         void* r0 = p4->vf0();
         if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
-                       static_cast<Unk_239a418_Type*>(Unk_27f0388::Unk_GetType())) &&
+                       static_cast<Unk_239a418_Type*>(Unk_13f67a0())) &&
             reinterpret_cast<Unk_dcaa80_S0*>(reinterpret_cast<u8*>(p4) - 0x50)->field_390 ==
                 0x776775717ea4468b) {
             if (!(*p3)->vf17()) {

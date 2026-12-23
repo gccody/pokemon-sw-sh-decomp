@@ -330,7 +330,7 @@ void Unk_d830e0(void* a0) {
         void* p3 = self->field_a0;
         Unk_d830e0_S0* p5;
         if (p3 != nullptr) {
-            Unk_d830e0_S0* p4 = Unk_LockWith<Unk_d830e0_S0, Unk_23982a8::Unk_GetType>(p3);
+            Unk_d830e0_S0* p4 = Unk_LockWith<Unk_d830e0_S0, Unk_b4a5e0>(p3);
             p5 = p4;
         } else {
             p5 = nullptr;

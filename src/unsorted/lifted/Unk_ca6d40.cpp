@@ -136,28 +136,8 @@ struct Unk_ca6d40_Self_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_ca6d40_Self_60, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_ca6d40_Self_60, field_54, 0x54);
-struct Unk_27771d8 {
-    static Unk_239a418_Type* Unk_GetType();
-};
-struct Unk_27771c8 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23dc940 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
-        return &type;
-    }
-};
-// 0x7100969d40: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
 struct Unk_23de150 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
+    static Unk_239a418_Type* Unk_GetType();
 };
 struct Unk_23e7b38 {
     static Unk_239a418_Type* Unk_GetType() {

@@ -6,6 +6,11 @@
 
 #include "gflib3/Unk_239a418.h"
 
+// The type 0x71027f0020: its getter is out of line.
+struct Unk_27f0020 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
 // The type 0x71027efe80.
 struct Unk_2434918 {
     static const Unk_239a418_Type* Unk_GetType() {

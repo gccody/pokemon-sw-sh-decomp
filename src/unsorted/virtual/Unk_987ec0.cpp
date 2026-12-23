@@ -3,7 +3,6 @@
 // Placeholder classes, named after their vtables (Unk_<_ZTV address>): rename
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
-#include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23c44f8.h"
 #include "unsorted/Unk_23d4470.h"
 
@@ -20,13 +19,12 @@ Unk_23c2358::~Unk_23c2358() {}
 
 class Unk_23c2640 {
 public:
-    static const Unk_239a418_Type* Unk_GetType();
     virtual ~Unk_23c2640();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual const Unk_239a418_Type* vf6();
+    virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
@@ -94,8 +92,8 @@ public:
     u32 field_4b0;
     u8 field_4b4;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c2640, field_4b0, 0x4b0);
+PKMN_OFFSET_ASSERT(Unk_23c2640, field_4b4, 0x4b4);
 
 // 0x710098dc80
 u32 Unk_23c2640::vf66() {
@@ -172,14 +170,13 @@ void Unk_23c2978::vf5() {
 
 class Unk_23c29c0 {
 public:
-    static const Unk_239a418_Type* Unk_GetType();
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual const Unk_239a418_Type* vf6();
+    virtual void vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
@@ -254,7 +251,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c2d20, field_80, 0x80);
 
 // 0x7100999cd0: its key function
@@ -266,7 +262,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c2dd8, field_80, 0x80);
 
 // 0x710099a270: its key function
@@ -278,7 +273,6 @@ public:
     void vf7(s32) override;
     Unk_23d4470_Callable field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c2e90, field_80, 0x80);
 
 // 0x710099a810: its key function
@@ -290,7 +284,6 @@ public:
     void vf7(s32) override;
     Unk_23d4470_Callable field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c2f48, field_80, 0x80);
 
 // 0x710099adb0: its key function
@@ -302,7 +295,6 @@ public:
     void vf7(s32) override;
     Unk_23d4470_Callable field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3000, field_80, 0x80);
 
 // 0x710099b350: its key function
@@ -314,7 +306,6 @@ public:
     void vf7(s32) override;
     Unk_23d4470_Callable field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c30b8, field_80, 0x80);
 
 // 0x710099b8f0: its key function
@@ -328,9 +319,7 @@ public:
     Unk_23d4470_Callable field_90;
     Unk_23d4470_Callable field_110;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3228, field_90, 0x90);
-
 PKMN_OFFSET_ASSERT(Unk_23c3228, field_110, 0x110);
 
 // 0x710099c550: its key function
@@ -342,7 +331,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3508, field_80, 0x80);
 
 // 0x710099d750: its key function
@@ -354,7 +342,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c35c0, field_80, 0x80);
 
 // 0x710099dcf0: its key function
@@ -366,7 +353,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3678, field_80, 0x80);
 
 // 0x710099e290: its key function
@@ -378,7 +364,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3730, field_80, 0x80);
 
 // 0x710099e830: its key function
@@ -390,7 +375,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c37e8, field_80, 0x80);
 
 // 0x710099edd0: its key function
@@ -402,7 +386,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c38a0, field_80, 0x80);
 
 // 0x710099f370: its key function
@@ -414,7 +397,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3958, field_80, 0x80);
 
 // 0x710099f910: its key function
@@ -426,7 +408,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3a10, field_80, 0x80);
 
 // 0x710099feb0: its key function
@@ -438,7 +419,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3b80, field_80, 0x80);
 
 // 0x71009a0810: its key function
@@ -450,7 +430,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3c38, field_80, 0x80);
 
 // 0x71009a0db0: its key function
@@ -462,7 +441,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3cf0, field_80, 0x80);
 
 // 0x71009a1350: its key function
@@ -474,7 +452,6 @@ public:
     void vf7(s32) override;
     Unk_23d4470_Callable field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3da8, field_80, 0x80);
 
 // 0x71009a18f0: its key function
@@ -486,7 +463,6 @@ public:
     void vf7(s32) override;
     Unk_23d4470_Callable field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3e60, field_80, 0x80);
 
 // 0x71009a1e90: its key function
@@ -498,7 +474,6 @@ public:
     void vf7(s32) override;
     Unk_239a418_Ref<Unk_239a418> field_80;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3f18, field_80, 0x80);
 
 // 0x71009a2430: its key function
@@ -511,7 +486,6 @@ public:
     u8 _80[0x8];
     Unk_239a418_Ref<Unk_239a418> field_88;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c3fd0, field_88, 0x88);
 
 // 0x71009a29d0: its key function
@@ -536,7 +510,6 @@ public:
     u8 _8[0x70];
     u64 field_78;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c45d0, field_78, 0x78);
 
 // 0x71009ac5e0
@@ -564,7 +537,6 @@ public:
     u8 _8[0x28];
     u64 field_30;
 };
-
 PKMN_OFFSET_ASSERT(Unk_23c4650, field_30, 0x30);
 
 // 0x71009ac5f0

@@ -431,9 +431,7 @@ extern u32 Unk_2771620;
 extern u8 Unk_1f25008;
 u32 Unk_d63270();
 u64 Unk_d25c50();
-struct Unk_27f0388 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+void* Unk_13f67a0();
 bool Unk_d5fcc0(void*, u32);
 void Unk_d480f0(void*);
 void Unk_c6ccb0(Unk_23dcdd0*, const u64&, bool, bool, bool);
@@ -596,7 +594,7 @@ void Unk_d42810(void* a0) {
             }
             p4 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
             void* r2 = p4->vf0();
-            void* r3 = Unk_27f0388::Unk_GetType();
+            void* r3 = Unk_13f67a0();
             if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r2),
                            static_cast<Unk_239a418_Type*>(r3)) &&
                 r1 ==

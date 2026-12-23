@@ -173,7 +173,7 @@ static inline Unk_abb0b0* Unk_b00f90_AsObject(Unk_239a418_Handle* handle) {
         return nullptr;
     Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
     const Unk_239a418_Type* type = object->vf_type();
-    const Unk_239a418_Type* kind = Unk_23c8a48::Unk_GetType();
+    const Unk_239a418_Type* kind = Unk_b00b20();
     for (; type != nullptr; type = type->field_0)
         if (type == kind)
             return static_cast<Unk_abb0b0*>(object);

@@ -647,35 +647,7 @@ void Unk_ed0960(Unk_59b060*, u64, u32);
 Unk_239a418_Ref<Unk_b97e40_Local28_0> Unk_b33c60(const Unk_b33500_Self*,
                                                  Unk_239a418_Ref<Unk_239a418>);
 void Unk_b46a10_call(const Unk_b46a10*, bool);
-struct Unk_27d8528 {
-    static Unk_239a418_Type* Unk_GetType();
-};
-struct Unk_27d85b8 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27d8528::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23d0db0 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27d85b8::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23d0eb0 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23d0db0::Unk_GetType());
-        return &type;
-    }
-};
-// 0x7100b9f960: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
-struct Unk_23d1448 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23d0eb0::Unk_GetType());
-        return &type;
-    }
-};
+Unk_239a418_Type* Unk_b9f960();
 void Unk_598de0(u64, u64, u64, u8);
 u64 Unk_e76a20();
 namespace nn {
@@ -923,7 +895,7 @@ bool Unk_ba0130(void* a0, void* a1) {
     void* p2 = p1->field_e0;
     Unk_ba0130_S0* p4;
     if (p2 != nullptr) {
-        Unk_ba0130_S0* p3 = Unk_LockWith<Unk_ba0130_S0, Unk_23d1448::Unk_GetType>(p2);
+        Unk_ba0130_S0* p3 = Unk_LockWith<Unk_ba0130_S0, Unk_b9f960>(p2);
         p4 = p3;
     } else {
         p4 = nullptr;
@@ -946,7 +918,7 @@ bool Unk_ba0290(void* a0, void* a1) {
     u64 v1 = p0->field_f0;
     Unk_ba0290_S0* p3;
     if (p1 != nullptr) {
-        Unk_ba0290_S0* p2 = Unk_LockWith<Unk_ba0290_S0, Unk_23d1448::Unk_GetType>(p1);
+        Unk_ba0290_S0* p2 = Unk_LockWith<Unk_ba0290_S0, Unk_b9f960>(p1);
         p3 = p2;
     } else {
         p3 = nullptr;
@@ -969,7 +941,7 @@ bool Unk_ba03c0(void* a0, void* a1) {
     u64 v1 = p0->field_f0;
     Unk_ba03c0_S0* p3;
     if (p1 != nullptr) {
-        Unk_ba03c0_S0* p2 = Unk_LockWith<Unk_ba03c0_S0, Unk_23d1448::Unk_GetType>(p1);
+        Unk_ba03c0_S0* p2 = Unk_LockWith<Unk_ba03c0_S0, Unk_b9f960>(p1);
         p3 = p2;
     } else {
         p3 = nullptr;
