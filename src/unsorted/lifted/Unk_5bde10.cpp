@@ -341,9 +341,9 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 u64 Unk_65d700();
 extern u32 Unk_2771620;
-void Unk_5c56b0(void*, void*, f64);
-void Unk_5c5800(void*, void*, f64);
-void Unk_5c5a10(void*, void*, f64);
+void Unk_5c56b0(void*, void*, f32);
+void Unk_5c5800(void*, void*, f32);
+void Unk_5c5a10(void*, void*, f32);
 u64 Unk_5c8c30(void*, void*, void*, u32, void*, u64, void*, u64, u64, u64, bool);
 void Unk_5cf0f0(void*, u64);
 extern "C" unsigned long strlen(const char*);
@@ -429,7 +429,7 @@ u64 Unk_5bee70(void* a0) {
 }
 
 // 0x71005c55c0
-void Unk_5c55c0(void* a0, void* a1, f64 a2) {
+void Unk_5c55c0(void* a0, void* a1, f32 a2) {
     Unk_5c55c0_Self* self = static_cast<Unk_5c55c0_Self*>(a0);
     s32* p1_ = static_cast<s32*>(a1);
     if (p1_ == nullptr) {

@@ -166,5 +166,5 @@ void Unk_16560d0_call(void* self, void* value, void* arg2) {
 }
 
 // 0x7101657630
-void Unk_1657630_update() {
+void Unk_1657630(void*) {
 }

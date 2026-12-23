@@ -369,7 +369,7 @@ void Unk_59f870(void*, u32, f32);
 void* Unk_59f220_getField130Ptr(Unk_59f220*);
 void* Unk_5a0830(void*, f32);
 u32 Unk_5a08e0(void*);
-void Unk_59f0d0(void*, f64);
+void Unk_59f0d0(void*, f32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -549,7 +549,7 @@ void* Unk_5bc000(void* a0, f32 a1) {
 }
 
 // 0x71005bc980
-void Unk_5bc980(void* a0, f64 a1) {
+void Unk_5bc980(void* a0, f32 a1) {
     Unk_5bc980_Self* self = static_cast<Unk_5bc980_Self*>(a0);
     void** p0 = self->field_60;
     void** p1 = self->field_68;

@@ -238,7 +238,7 @@ extern u32 Unk_2771620;
 void Unk_5d2010(void*, u64, u64);
 void Unk_6092b0(void*, void*);
 void Unk_60c0a0(void*, void*);
-void Unk_61bd20(void*, f64);
+void Unk_61bd20(void*, f32);
 
 // 0x71005fe270
 void Unk_5fe270(void* a0) {
@@ -492,7 +492,7 @@ void Unk_610a40(void* a0, void* a1) {
 }
 
 // 0x7100618e70
-void Unk_618e70(void* a0, f64 a1) {
+void Unk_618e70(void* a0, f32 a1) {
     Unk_618e70_Self* self = static_cast<Unk_618e70_Self*>(a0);
     void* p0 = self->field_368;
     void* p1 = self->field_370;

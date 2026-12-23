@@ -123,9 +123,6 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
     void vf0();
     Unk_239a418();
 };
-struct Unk_New {
-    Unk_b14180_Result* Unk_b14180(void*);
-};
 struct Unk_23cdea8 : Unk_239a418 {
     virtual void vf6();
     void vf0();
@@ -160,23 +157,4 @@ inline void Unk_b14180_Make(Unk_b14180_Result* r0) {
     memset(r0->field_60, 0, 0x12e);
     memset(r0->field_190, 0, 0xa7);
     r0->field_237 = 1;
-}
-
-// 0x7100b14180
-Unk_b14180_Result* Unk_New::Unk_b14180(void* a0) {
-    Unk_b14180_Arg1* p1_ = static_cast<Unk_b14180_Arg1*>(a0);
-    Unk_b14180_Result* r0;
-    {
-        Unk_2771620_Scope s0(p1_);
-        r0 = p1_->vf2(0x238, 8);
-        if (r0 == nullptr) {
-            p1_->vf23();
-        }
-        Unk_b14180_Make(r0);
-        r0->field_8 = p1_;
-        r0->field_10 = r0;
-        r0->field_18 = 0x238;
-        r0->field_20 = 8;
-    }
-    return r0;
 }

@@ -80,6 +80,9 @@ def named(func: str) -> str | None:
     at = m[1]
     if "(" in at:
         arg = at[-3:-1]
+    elif re.fullmatch(r"a\d", at):         # the parameter has the stream's type already
+        arg, top = at, func.index("{\n") + 2
+        func = func[:top] + re.sub(rf"\b{at}\b", "stream", func[top:])
     else:
         m = re.search(rf"(?m)^    [\w:]+\* {at} = (?:static|reinterpret)_cast<[\w:]+\*>\((a\d)\);\n", func)
         if m is None:
