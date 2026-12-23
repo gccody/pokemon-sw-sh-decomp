@@ -77,7 +77,9 @@ PKMN_OFFSET_ASSERT(Unk_11c9b80_Self_0_68_60_330, field_48, 0x48);
 struct Unk_241cb78 {
     static Unk_239a418_Type* Unk_GetType();
 };
-Unk_239a418_Ref<void> Unk_110c6a0();
+struct Unk_241a1f8;
+template <typename T>
+Unk_239a418_Ref<T> Unk_113e530();
 void Unk_1148c50(void*);
 void Unk_1115590(void*, bool);
 
@@ -86,7 +88,7 @@ void Unk_11c9b80(void* a0) {
     Unk_11c9b80_Self_0** self = static_cast<Unk_11c9b80_Self_0**>(a0);
     Unk_11c9b80_Self_0* p0 = *self;
     {
-        Unk_239a418_Ref<void> l0 = Unk_110c6a0();
+        Unk_239a418_Ref<Unk_241a1f8> l0 = Unk_113e530<Unk_241a1f8>();
         Unk_1148c50(l0.m_ptr);
     }
     Unk_11c9b80_Self_0_68_60* p1 = p0->field_68->field_60;
