@@ -39,6 +39,8 @@ struct Unk_160a350_Info {
     Unk_160a350_Info() : m_value(0), m_flags(0) {}
     explicit Unk_160a350_Info(u8 value) : m_value(value), m_flags(0) {}
 
+    u8 GetValue() const { return m_value; }
+
     u32 m_value : 8;
     u32 m_flags : 24;
 };

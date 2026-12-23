@@ -201,13 +201,10 @@ inline float32x4_t Unk_ee3aa0_XYZ(float32x4_t row) {
 
 // 0x7100ee3aa0: the first object's matrix, without its rows' w, handed on as
 // the target's flags say.
-// NON_MATCHING: register allocation and order: the original loads the mask
-// after the rows and masks each row in place (v0-v3 with v4); this loads the
-// mask first (v0) and the rows into v1-v4.
 void Unk_ee3aa0(Unk_ee3aa0_Self* self) {
     Unk_239a418_Ref<Unk_ee3aa0_Object> object =
         Unk_ee7830(Unk_ee3aa0_OwnerRef(Unk_24ba5a8->field_88).m_ptr, 0);
-    const Unk_ee3aa0_Matrix& source = object.m_ptr->field_128->field_60;
+    Unk_ee3aa0_Matrix source = object.m_ptr->field_128->field_60;
     float32x4_t x = Unk_ee3aa0_XYZ(source.field_0[0]);
     float32x4_t y = Unk_ee3aa0_XYZ(source.field_0[1]);
     float32x4_t z = Unk_ee3aa0_XYZ(source.field_0[2]);

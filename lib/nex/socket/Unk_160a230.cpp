@@ -81,9 +81,6 @@ u32 PRUDPStreamTemplatePRUDPLiteImp::vf2() {
 }
 
 // 0x710160a550
-// NON_MATCHING: register allocation: the original masks the value again for the
-// comparison with the limit (cmp w8, w21, uxtb) instead of keeping the masked
-// value in a callee-saved register (one register fewer saved).
 bool PRUDPStreamTemplatePRUDPLiteImp::vf3(const Unk_160a230_Message* message,
                                           Unk_160a230_Message* out) {
     if (message->field_40 != 0x80) {
@@ -94,7 +91,7 @@ bool PRUDPStreamTemplatePRUDPLiteImp::vf3(const Unk_160a230_Message* message,
         return false;
     }
     u8 limit = Unk_160a230_Get(Unk_27f9090);
-    if (info.m_value > limit) {
+    if (info.GetValue() > limit) {
         info.m_value = limit;
     }
     info.m_flags = message->field_d0.m_flags & Unk_27f90b0;
