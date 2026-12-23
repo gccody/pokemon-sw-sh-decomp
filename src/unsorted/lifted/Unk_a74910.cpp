@@ -1,0 +1,126 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+#include <string.h>
+
+struct Unk_a74910_Self {
+    u64 field_0;
+    u64 field_8;
+    u16 field_10;
+    bool field_12;
+    u8 _13[0x5];
+    bool field_18;
+    u8 _19[0x7];
+    u64 field_20;
+    u64 field_28;
+    u32 field_30;
+    u8 _34[0x4];
+    u64 field_38;
+    u32 field_40;
+    u8 _44[0x4];
+    bool field_48;
+    u8 _49[0x2b];
+    u32 field_74;
+    u32 field_78;
+    u8 _7c[0x78];
+    u32 field_f4;
+    u32 field_f8;
+    u8 _fc[0x48];
+    u32 field_144;
+    u16 field_148;
+    u8 _14a[0x22];
+    bool field_16c;
+    u8 _16d[0x3];
+    u8 field_170[0x24];
+    bool field_194;
+    u8 _195[0x7];
+    u32 field_19c;
+    bool field_1a0;
+    u8 _1a1[0x3];
+    u32 field_1a4;
+};
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_12, 0x12);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_28, 0x28);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_38, 0x38);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_40, 0x40);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_74, 0x74);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_f4, 0xf4);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_144, 0x144);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_148, 0x148);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_16c, 0x16c);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_170, 0x170);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_194, 0x194);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_19c, 0x19c);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_1a0, 0x1a0);
+PKMN_OFFSET_ASSERT(Unk_a74910_Self, field_1a4, 0x1a4);
+
+// 0x7100a74910
+void Unk_a74910(void* a0) {
+    Unk_a74910_Self* self = static_cast<Unk_a74910_Self*>(a0);
+    self->field_0 = 0;
+    self->field_8 = 0x100000001;
+    self->field_10 = 0;
+    self->field_12 = false;
+    self->field_18 = false;
+    self->field_20 = 0;
+    self->field_28 = 0xffffffff00000000;
+    self->field_30 = static_cast<u32>(-1);
+    self->field_38 = 0;
+    self->field_40 = 0;
+    self->field_48 = false;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x4c) = 0;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x54) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x5c) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x64) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x6c) = 2;
+    self->field_78 = 0;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x7c) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x84) = 2;
+    self->field_74 = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x8c) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x94) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x9c) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xa4) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xac) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xb4) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xbc) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xc4) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xcc) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xd4) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xdc) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xe4) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xec) = 2;
+    self->field_f8 = 0;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xfc) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x104) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x10c) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x114) = 2;
+    self->field_f4 = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x11c) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x124) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x12c) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x134) = 2;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x13c) = 2;
+    self->field_144 = 0;
+    self->field_148 = 0x1212;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x14c) = 0;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x154) = 0x1900000000;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x15c) = 3;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x164) = 0x1c00060000;
+    self->field_16c = false;
+    self->field_194 = false;
+    self->field_19c = 0;
+    self->field_1a0 = false;
+    self->field_1a4 = 0;
+    memset(self->field_170, 0, 0x21);
+}
