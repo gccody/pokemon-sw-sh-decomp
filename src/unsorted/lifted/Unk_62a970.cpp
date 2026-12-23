@@ -311,18 +311,6 @@ struct Unk_239bb58 : Unk_239bb58_0, Unk_239bb58_48, Unk_239bb58_50 {
     u8 _90[0x20];
 };
 struct Unk_63def0_Self_b8;
-struct Unk_239e4d0 : Unk_239bb58 {
-    ~Unk_239e4d0();
-    static void operator delete(void*) {}
-    void* field_b0;
-    Unk_63def0_Self_b8* field_b8;
-    u64 field_c0;
-    u64 field_c8;
-};
-PKMN_OFFSET_ASSERT(Unk_239e4d0, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_239e4d0, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_239e4d0, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_239e4d0, field_c8, 0xc8);
 struct Unk_63def0_Self_b8 {
     virtual void vf0();
     virtual void vf1();
@@ -398,7 +386,6 @@ struct Unk_644660_Self_2f0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_644660_Self_2f0, field_48, 0x48);
-void Unk_63b430(void*);
 void Unk_5cf8d0(nn::os::LightEventType*);
 void Unk_644b10(void*);
 
@@ -421,16 +408,6 @@ Unk_239d658::~Unk_239d658() {
             p0->vf3();
         }
         field_1a8 = nullptr;
-    }
-}
-
-// 0x710063def0
-Unk_239e4d0::~Unk_239e4d0() {
-    void* p0 = field_b0;
-    field_b0 = nullptr;
-    if (p0 != nullptr) {
-        Unk_63b430(p0);
-        field_b8->vf3(p0, field_c0, field_c8);
     }
 }
 

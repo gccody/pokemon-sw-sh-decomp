@@ -809,11 +809,10 @@ void Unk_174d760(void* a0) {
 }
 
 // 0x710174e1a0
-nn::pia::Unk_165e060 Unk_174e1a0(void* a0, void* a1) {
+nn::pia::Unk_165e060 Unk_174e1a0(void* a0, nn::pia::Unk_165e060 a1) {
     Unk_174e1a0_Self* self = static_cast<Unk_174e1a0_Self*>(a0);
-    u32 v0 = static_cast<nn::pia::Unk_165e060*>(a1)->m_Value;
-    if (v0 == 0 || *static_cast<nn::pia::Unk_165e060*>(a1) == nn::pia::Unk_165e060Value<0x10c08>() || *static_cast<nn::pia::Unk_165e060*>(a1) == nn::pia::Unk_165e060Value<0x4c11>()) {
-        *reinterpret_cast<nn::pia::Unk_165e060*>(self->field_d4) = *static_cast<nn::pia::Unk_165e060*>(a1);
+    if (a1.m_Value == 0 || a1 == nn::pia::Unk_165e060Value<0x10c08>() || a1 == nn::pia::Unk_165e060Value<0x4c11>()) {
+        *reinterpret_cast<nn::pia::Unk_165e060*>(self->field_d4) = a1;
         return nn::pia::Unk_165e060Value<0>();
     }
     return nn::pia::Unk_165e060Value<0x10c07>();

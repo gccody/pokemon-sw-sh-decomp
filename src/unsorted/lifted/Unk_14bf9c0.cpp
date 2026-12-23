@@ -1392,11 +1392,9 @@ extern u32 Unk_2771620;
 void Unk_14bacd0(void*);
 void Unk_14bab00(void*);
 void Unk_14bb180(void*);
-void Unk_14ca6b0(void*);
 void Unk_14ba4c0(void*);
 void Unk_14ccc80(void*);
 void Unk_14ba7b0(void*, u64, u64, u32);
-void Unk_14d1d60(void*);
 u64 Unk_8f3180(void*, void*);
 void Unk_14ab0c0(u64, u64);
 void Unk_14ab440(u64, u64, f32);
@@ -1886,12 +1884,6 @@ void Unk_14ca660(void* a0) {
         ->field_c18 = 1;
 }
 
-// 0x71014caac0
-void Unk_14caac0(void* a0) {
-    Unk_14ca6b0(a0);
-    operator delete(a0);
-}
-
 // 0x71014cacb0
 void Unk_14cacb0(void* a0) {
     Unk_14ba4c0(a0);
@@ -1953,12 +1945,6 @@ void Unk_14d1a60(void* a0) {
     Unk_14ba7b0(self->field_e8->field_f80, self->field_8, self->field_518, 0);
     Unk_14ba7b0(self->field_e8->field_1360, self->field_8, self->field_520, 0);
     Unk_14ba7b0(self->field_110, self->field_8, self->field_528, 0);
-}
-
-// 0x71014d2150
-void Unk_14d2150(void* a0) {
-    Unk_14d1d60(a0);
-    operator delete(a0);
 }
 
 // 0x71014d2600

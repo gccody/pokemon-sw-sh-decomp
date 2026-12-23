@@ -175,16 +175,6 @@ struct Unk_239a360 : Unk_239a360_0, Unk_239a360_48, Unk_239a360_50 {
     Unk_239a360();
     u8 _58[0x138];
 };
-struct Unk_239b5e8 : Unk_239a360 {
-    virtual void vf8();
-    virtual void vf9();
-    ~Unk_239b5e8();
-    Unk_239b5e8(u64, u64);
-    u64 field_190;
-    u64 field_198;
-};
-PKMN_OFFSET_ASSERT(Unk_239b5e8, field_190, 0x190);
-PKMN_OFFSET_ASSERT(Unk_239b5e8, field_198, 0x198);
 struct Unk_601140_Self_60;
 struct Unk_601140_Self_70;
 struct Unk_601140_Self {
@@ -1358,12 +1348,6 @@ Unk_239b548::Unk_239b548(u32 a0) : Unk_239b598() {
     u32 v5 = l0;
     l1.field_4 = v4;
     Unk_5fd270(this, &l1, v5);
-}
-
-// 0x71005fd620
-Unk_239b5e8::Unk_239b5e8(u64, u64) : Unk_239a360() {
-    field_190 = 0;
-    field_198 = 0;
 }
 
 // 0x7100601140

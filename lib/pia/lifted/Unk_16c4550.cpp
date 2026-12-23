@@ -647,12 +647,12 @@ void* Unk_16c8c80(void* a0, void* a1, u32 a2) {
 }
 
 // 0x71016c8ca0
-void Unk_16c8ca0(void* a0, void* a1, void* a2, u32 a3) {
+void Unk_16c8ca0(void* a0, void* a1, nn::pia::Unk_165e060 a2, u32 a3) {
     Unk_16c8ca0_Self* self = static_cast<Unk_16c8ca0_Self*>(a0);
     void* p0 = self->field_90;
     if (p0 == nullptr) {
         return;
     }
-    nn::pia::Unk_165e060 l0(*static_cast<nn::pia::Unk_165e060*>(a2));
+    nn::pia::Unk_165e060 l0(a2);
     Unk_16d65e0(p0, a1, &l0, a3 & 1);
 }

@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+struct Unk_239a418_Allocator;
+struct Unk_5e5840_Key;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -14,7 +16,7 @@ struct TlsSlot {
 }  // namespace os
 }  // namespace nn
 struct Unk_239a360 {
-    Unk_239a360();
+    Unk_239a360(const Unk_5e5840_Key&, Unk_239a418_Allocator*);
     u64 _0[0x32];
     u8 field_190[0x20];
     u64 field_1b0;
@@ -88,8 +90,9 @@ u64 Unk_65d700();
 extern u32 Unk_2771620;
 
 // 0x71014b14a0
-u64 Unk_14b14a0(void* a0, u64, u64) {
-    new (a0) Unk_239a360();
+u64 Unk_14b14a0(void* a0, u64 a1, u64 a2) {
+    new (a0) Unk_239a360(*reinterpret_cast<Unk_5e5840_Key*>(a1),
+                         reinterpret_cast<Unk_239a418_Allocator*>(a2));
     memset(static_cast<Unk_239a360*>(a0)->field_190, 0, 0x20);
     new (a0) Unk_2442218;
     memset(&static_cast<Unk_239a360*>(a0)->field_208, 0, 0x10);

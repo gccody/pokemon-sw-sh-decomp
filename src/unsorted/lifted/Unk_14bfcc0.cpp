@@ -83,19 +83,6 @@ struct Unk_2443568_48 {
     virtual void vf48_2();
     virtual void vf48_3();
 };
-struct Unk_2443568 : Unk_2443568_0, Unk_2443568_48 {
-    ~Unk_2443568();
-    static void operator delete(void*) {}
-    u8 _50[0x8];
-    void* field_58;
-    Unk_14c9b10_Self_60* field_60;
-    u64 field_68;
-    u64 field_70;
-};
-PKMN_OFFSET_ASSERT(Unk_2443568, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_2443568, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_2443568, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_2443568, field_70, 0x70);
 struct Unk_14c9b10_Self_60 {
     virtual void vf0();
     virtual void vf1();
@@ -115,19 +102,6 @@ struct Unk_2443700_48 {
     virtual void vf48_2();
     virtual void vf48_3();
 };
-struct Unk_2443700 : Unk_2443700_0, Unk_2443700_48 {
-    ~Unk_2443700();
-    static void operator delete(void*) {}
-    u8 _50[0x8];
-    void* field_58;
-    Unk_14cca10_Self_60* field_60;
-    u64 field_68;
-    u64 field_70;
-};
-PKMN_OFFSET_ASSERT(Unk_2443700, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_2443700, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_2443700, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_2443700, field_70, 0x70);
 struct Unk_14cca10_Self_60 {
     virtual void vf0();
     virtual void vf1();
@@ -261,8 +235,6 @@ struct Unk_14dbb70_Self_68 {
 PKMN_OFFSET_ASSERT(Unk_14dbb70_Self_68, field_48, 0x48);
 void Unk_14c46d0(void*);
 void Unk_14c6a50(void*);
-void Unk_14ca6b0(void*);
-void Unk_14d1d60(void*);
 void* Unk_691560(void*);
 void Unk_17c1b70_call(Unk_17c1b70*, bool);
 void Unk_5e2bc0(Unk_239a418*, void*);
@@ -286,28 +258,6 @@ Unk_24432d8::~Unk_24432d8() {
         return;
     }
     Unk_14c6a50(p0);
-    field_60->vf3(p0, field_68, field_70);
-}
-
-// 0x71014c9b10
-Unk_2443568::~Unk_2443568() {
-    void* p0 = field_58;
-    field_58 = nullptr;
-    if (p0 == nullptr) {
-        return;
-    }
-    Unk_14ca6b0(p0);
-    field_60->vf3(p0, field_68, field_70);
-}
-
-// 0x71014cca10
-Unk_2443700::~Unk_2443700() {
-    void* p0 = field_58;
-    field_58 = nullptr;
-    if (p0 == nullptr) {
-        return;
-    }
-    Unk_14d1d60(p0);
     field_60->vf3(p0, field_68, field_70);
 }
 

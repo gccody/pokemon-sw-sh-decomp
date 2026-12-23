@@ -122,19 +122,6 @@ public:
 // 0x71005ec2d0
 void Unk_239a8f0::vf0() {}
 
-class Unk_239aa40 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-};
-
-// 0x71005ece00
-void Unk_239aa40::vf5() {}
-
 class Unk_239ac50 {
 public:
     virtual void vf0();

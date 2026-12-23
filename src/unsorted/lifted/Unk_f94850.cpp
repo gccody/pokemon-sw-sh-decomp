@@ -3,11 +3,18 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_239a360;
+struct Unk_239a360_Weak;
 struct Unk_239a418;
+struct Unk_239a418_Allocator;
+struct Unk_239d598;
 struct Unk_23f4660_Name;
+struct Unk_5e5840_Key;
 struct Unk_762930;
 struct Unk_762940;
 struct Unk_7670a0;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_f94850_Local70_0;
 struct Unk_f94850_Local70_20;
 struct Unk_f94850_Local70 {
@@ -87,12 +94,22 @@ PKMN_OFFSET_ASSERT(Unk_f94850_Self, field_3c0, 0x3c0);
 PKMN_OFFSET_ASSERT(Unk_f94850_Self, field_3c8, 0x3c8);
 PKMN_OFFSET_ASSERT(Unk_f94850_Self, field_3d0, 0x3d0);
 PKMN_OFFSET_ASSERT(Unk_f94850_Self, field_450, 0x450);
-struct Unk_f94850_Local38_ {
-    Unk_f94850_Local38_() {}
-    Unk_f94850_Local38_(const Unk_f94850_Local38_&);
-    Unk_f94850_Self_2b8* field_0;
+struct Unk_239a528 {
+    template <class T0, class... T1>
+    Unk_239a418_Ref<Unk_239a360> Load(u32,
+                                      const Unk_5e5840_Key&,
+                                      s32,
+                                      Unk_239a418_Allocator*,
+                                      const Unk_239a360_Weak*,
+                                      T1&&...);
 };
-PKMN_OFFSET_ASSERT(Unk_f94850_Local38_, field_0, 0x0);
+template <>
+struct Unk_239a418_Ref<Unk_239a360> {
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
+    Unk_f94850_Self_2b8* m_ptr;
+};
+PKMN_OFFSET_ASSERT(Unk_239a418_Ref<Unk_239a360>, m_ptr, 0x0);
 struct Unk_f94850_Self_2b8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -161,8 +178,7 @@ u32 Unk_7670a0_call(const Unk_7670a0*);
 Unk_f94850_Locala0 Unk_ece2d0(u16, u16, u32);
 Unk_f94850_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, bool);
-Unk_f94850_Local38_ Unk_f96360(void*, u32, void*, u32, u64, u64);
-extern void* Unk_24ba738;
+extern Unk_239a528* Unk_24ba738;
 
 // 0x7100f94850
 u64 Unk_f94850(void* a0, void* a1) {
@@ -175,7 +191,7 @@ u64 Unk_f94850(void* a0, void* a1) {
     Unk_f94850_Locala0 l1 = Unk_ece2d0(static_cast<u16>(r0), static_cast<u16>(r1), 0);
     Unk_f94850_Locala0 l2 = Unk_ece2d0(static_cast<u16>(r0), static_cast<u16>(r1), 1);
     void* p0 = self->field_8;
-    void* p1 = Unk_24ba738;
+    Unk_239a528* p1 = Unk_24ba738;
     Unk_f94850_Self_1a8* p3;
     {
         Unk_f94850_Local38 l3 =
@@ -197,16 +213,18 @@ u64 Unk_f94850(void* a0, void* a1) {
         reinterpret_cast<Unk_f94850_Self_1a8_48*>(&p3->field_48)->vf3();
     }
     void* p4 = self->field_8;
-    void* p5 = Unk_24ba738;
+    Unk_239a528* p5 = Unk_24ba738;
     Unk_f94850_Self_2b8* p7;
     {
-        Unk_f94850_Local38_ l4 = Unk_f96360(p5, 1, &l1, 0, reinterpret_cast<u64>(p4), 0);
+        Unk_239a418_Ref<Unk_239a360> l4 =
+            p5->Load<Unk_239d598>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l1), 0,
+                                  static_cast<Unk_239a418_Allocator*>(p4), nullptr);
         Unk_f94850_Self_2b8* p6 = self->field_2b8;
         if (p6 != nullptr) {
             reinterpret_cast<Unk_f94850_Self_2b8_48*>(&p6->field_48)->vf3();
             self->field_2b8 = nullptr;
         }
-        p7 = l4.field_0;
+        p7 = l4.m_ptr;
     }
     self->field_2b8 = p7;
     if (p7 != nullptr) {
@@ -218,14 +236,16 @@ u64 Unk_f94850(void* a0, void* a1) {
         reinterpret_cast<Unk_f94850_Self_2b8_48*>(&p7->field_48)->vf3();
     }
     void* p8 = self->field_8;
-    void* p9 = Unk_24ba738;
-    Unk_f94850_Local38_ l5 = Unk_f96360(p9, 1, &l2, 0, reinterpret_cast<u64>(p8), 0);
+    Unk_239a528* p9 = Unk_24ba738;
+    Unk_239a418_Ref<Unk_239a360> l5 =
+        p9->Load<Unk_239d598>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l2), 0,
+                              static_cast<Unk_239a418_Allocator*>(p8), nullptr);
     Unk_f94850_Self_2b8* p10 = self->field_3c8;
     if (p10 != nullptr) {
         reinterpret_cast<Unk_f94850_Self_2b8_48*>(&p10->field_48)->vf3();
         self->field_3c8 = nullptr;
     }
-    Unk_f94850_Self_2b8* p11 = l5.field_0;
+    Unk_f94850_Self_2b8* p11 = l5.m_ptr;
     self->field_3c8 = p11;
     if (p11 != nullptr) {
         reinterpret_cast<Unk_f94850_Self_2b8_48*>(&p11->field_48)->vf2();

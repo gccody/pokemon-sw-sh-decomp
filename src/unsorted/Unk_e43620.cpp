@@ -149,7 +149,8 @@ Unk_239a418_Ref<Unk_e43620_Local58_0> Unk_e43710(void* a0) {
                                                                     self->field_c78;
                                                                 if (p15 == nullptr ||
                                                                     Unk_e43c70(p15)) {
-                                                                    return Unk_239a418_Ref<Unk_e43620_Local58_0>();
+                                                                    return Unk_239a418_Ref<
+                                                                        Unk_e43620_Local58_0>();
                                                                 }
                                                                 p16 = &self->field_c78;
                                                             } else {

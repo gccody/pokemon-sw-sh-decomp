@@ -922,10 +922,6 @@ void Unk_1790b10_set(Unk_1790b10* self) {
     self->field_10 = 0;
 }
 
-// 0x7101790b50
-void Unk_1790b50_update(u64 /*unused*/) {
-}
-
 struct Unk_1790c70 {
     u64 field_0;
     u64 field_8;

@@ -8,22 +8,6 @@
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_678410.h"
 
-// The mapped type of the map whose __rehash is 0x7100597460.
-struct Unk_597460 {};  // its layout isn't known (nothing here reads it)
-
-// 0x7100597350
-template void Unk_2771620_Map<u64, Unk_597460>::__table::rehash(size_t);
-// 0x7100597460
-template void Unk_2771620_Map<u64, Unk_597460>::__table::__rehash(size_t);
-
-// The mapped type of the map whose __rehash is 0x7100598130.
-struct Unk_598130 {};  // its layout isn't known (nothing here reads it)
-
-// 0x7100598020
-template void Unk_2771620_Map<u64, Unk_598130>::__table::rehash(size_t);
-// 0x7100598130
-template void Unk_2771620_Map<u64, Unk_598130>::__table::__rehash(size_t);
-
 // The mapped type of the map whose __rehash is 0x71005bab50.
 struct Unk_5bab50 {};  // its layout isn't known (nothing here reads it)
 
@@ -55,14 +39,6 @@ struct Unk_5d0780 {};  // its layout isn't known (nothing here reads it)
 template void Unk_2771620_Map<u64, Unk_5d0780>::__table::rehash(size_t);
 // 0x71005d0780
 template void Unk_2771620_Map<u64, Unk_5d0780>::__table::__rehash(size_t);
-
-// The mapped type of the map whose __rehash is 0x71005e5d80.
-struct Unk_5e5d80 {};  // its layout isn't known (nothing here reads it)
-
-// 0x71005e5c70
-template void Unk_2771620_Map<u32, Unk_5e5d80>::__table::rehash(size_t);
-// 0x71005e5d80
-template void Unk_2771620_Map<u32, Unk_5e5d80>::__table::__rehash(size_t);
 
 // The mapped type of the map whose __rehash is 0x71005fa220.
 struct Unk_5fa220 {};  // its layout isn't known (nothing here reads it)

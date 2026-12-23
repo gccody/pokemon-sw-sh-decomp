@@ -19,20 +19,6 @@ struct Unk_69a4c0_Self_0 {
     Unk_69a4c0_Self_0_b0* field_b0;
 };
 PKMN_OFFSET_ASSERT(Unk_69a4c0_Self_0, field_b0, 0xb0);
-struct Unk_69b060_Arg1 {
-    u8 _0[0xb8];
-    u8 field_b8[0xb0];
-    u8 field_168[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_69b060_Arg1, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_69b060_Arg1, field_168, 0x168);
-struct Unk_69b0b0_Arg1 {
-    u8 _0[0x110];
-    u8 field_110[0x58];
-    u8 field_168[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_69b0b0_Arg1, field_110, 0x110);
-PKMN_OFFSET_ASSERT(Unk_69b0b0_Arg1, field_168, 0x168);
 struct Unk_69be30_Arg1 {
     u8 _0[0x8];
     u64 field_8;
@@ -196,17 +182,13 @@ extern void* Unk_2778af0;
 namespace nn {
 namespace os {
 struct MutexType;
-void LockMutex(MutexType*);
 }  // namespace os
 }  // namespace nn
-void Unk_69cd50(void*, void*);
 namespace nn {
 namespace os {
 struct MutexType;
-void UnlockMutex(MutexType*);
 }  // namespace os
 }  // namespace nn
-void Unk_69cfe0(void*, void*);
 u32 Unk_418c50(void*, u64, u64, u32, u32, u32);
 extern u64 Unk_27fccf0;
 extern u64 Unk_27fccf8;
@@ -231,32 +213,6 @@ void Unk_69a4c0(void* a0) {
     void* r0 = p2->vf7(0, 0);
     void* p3 = Unk_2778af0;
     Unk_69bde0_call(static_cast<const Unk_69bde0*>(p3), r0);
-}
-
-// 0x710069b060
-void Unk_69b060(u32 a0, void* a1) {
-    Unk_69b060_Arg1* p1_ = static_cast<Unk_69b060_Arg1*>(a1);
-    u32 l0;
-    l0 = a0;
-    if (p1_ == nullptr) {
-        return;
-    }
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(p1_->field_168));
-    Unk_69cd50(p1_->field_b8, &l0);
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(p1_->field_168));
-}
-
-// 0x710069b0b0
-void Unk_69b0b0(u32 a0, void* a1) {
-    Unk_69b0b0_Arg1* p1_ = static_cast<Unk_69b0b0_Arg1*>(a1);
-    u32 l0;
-    l0 = a0;
-    if (p1_ == nullptr) {
-        return;
-    }
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(p1_->field_168));
-    Unk_69cfe0(p1_->field_110, &l0);
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(p1_->field_168));
 }
 
 // 0x710069be30

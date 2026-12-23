@@ -48,12 +48,13 @@ s64 Unk_13bd780_call(Unk_13bd600_Script* self, const Unk_13bd600_Arg* args) {
     return Unk_13bd600_GetManager()->vf13(true);
 }
 
-void Unk_13fa3c0(Unk_13bd600_Owner* self, const u64& hash);
+struct Unk_13fa3c0_Self;
+void Unk_13fa3c0(Unk_13fa3c0_Self* self, const u64& hash);
 
 // 0x71013bdbb0
 s64 Unk_13bdbb0_call(Unk_13bd600_Script* self, const Unk_13bd600_Arg* args) {
     u64 hash = Unk_13b12d0(reinterpret_cast<Unk_66efd0*>(self), args[1].i);
-    Unk_13fa3c0(self->field_84, hash);
+    Unk_13fa3c0(reinterpret_cast<Unk_13fa3c0_Self*>(self->field_84), hash);
     return 1;
 }
 

@@ -521,33 +521,6 @@ struct Unk_60f700_Self_0_m20 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_60f700_Self_0_m20, field_48, 0x48);
-struct Unk_239b130 {
-    ~Unk_239b130();
-    u64 _0[0xb];
-    u8 field_58[0x70];
-    u8 field_c8[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_239b130, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_239b130, field_c8, 0xc8);
-struct Unk_239aa40_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    u8 _8[0x40];
-};
-struct Unk_239aa40_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-};
-struct Unk_239aa40 : Unk_239aa40_0, Unk_239aa40_48 {
-    void vf0();
-    Unk_239aa40() {}
-};
 struct Unk_60fdb0_Self_8;
 struct Unk_236d1b8 {
     virtual void vf0();
@@ -924,7 +897,6 @@ void Unk_60eda0(void*, u32, u64);
 void Unk_60f110(void*, void*);
 void Unk_1789330(Unk_1787d90_CommandBuffer*, const Unk_1789330_Pool*);
 extern s32 Unk_2777120;
-void Unk_5f6f80(void*);
 u64 Unk_5fb340(Unk_239b2b0_Self*, s32);
 Unk_5fb3b0_Result* Unk_5fb3b0(Unk_239b2b0_Self*, s32);
 u64* Unk_5f7190_call(const Unk_5f7190*);
@@ -1235,15 +1207,6 @@ void Unk_60f700(void* a0, void* a1) {
     p1_->field_18 = p12;
     Unk_60f700_Self_0* p14 = p1_->field_8;
     p1_->field_0 = p14;
-}
-
-// 0x710060fcc0
-void Unk_60fcc0(void* a0) {
-    new (a0) Unk_239aa40;
-    void* p0 = static_cast<Unk_239b130*>(a0)->field_58;
-    Unk_5f6f80(static_cast<Unk_239b130*>(a0)->field_c8);
-    Unk_5f6f80(p0);
-    static_cast<Unk_239b130*>(a0)->~Unk_239b130();
 }
 
 // 0x710060fdb0

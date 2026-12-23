@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+struct Unk_140b040_Self;
+struct Unk_239a418_Allocator;
 struct Unk_23f4660_Name;
 namespace nn {
 namespace os {
@@ -176,7 +178,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 Unk_140ae90_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_140b040(void*, void*);
+void Unk_140b040(Unk_140b040_Self*, Unk_239a418_Allocator*);
 extern u32 Unk_2771620;
 extern void* Unk_24ba738;
 inline Unk_236d378::Unk_236d378() {
@@ -218,5 +220,5 @@ Unk_2438308::Unk_2438308(void* a0, void* a1, u64 a2, void* a3) : Unk_236d378() {
     field_178 = v3;
     field_180 = 0;
     field_188 = 0;
-    Unk_140b040(this, a0);
+    Unk_140b040(reinterpret_cast<Unk_140b040_Self*>(this), static_cast<Unk_239a418_Allocator*>(a0));
 }

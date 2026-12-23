@@ -269,16 +269,6 @@ struct Unk_14f1870_Self_b0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_14f1870_Self_b0, field_48, 0x48);
-struct Unk_14f18d0_Self {
-    u8 _0[0x4c0];
-    u64 field_4c0;
-    u8 _4c8[0x18];
-    u8 field_4e0[0x1b8];
-    void* field_698;
-};
-PKMN_OFFSET_ASSERT(Unk_14f18d0_Self, field_4c0, 0x4c0);
-PKMN_OFFSET_ASSERT(Unk_14f18d0_Self, field_4e0, 0x4e0);
-PKMN_OFFSET_ASSERT(Unk_14f18d0_Self, field_698, 0x698);
 struct Unk_14f1c10_Self {
     u8 _0[0x84];
     bool field_84;
@@ -2130,8 +2120,6 @@ void Unk_14e2410(Unk_24446c0_View*);
 void Unk_14ee480(void*, u32, u32);
 bool Unk_14f7e40_hasField1b8(const Unk_14f7e40*);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);
-void Unk_14f0160(void*);
-void Unk_14f8040(void*);
 void Unk_14f19d0(void*, u32);
 bool Unk_14f1230(void*);
 void Unk_14f0f20(void*);
@@ -2303,24 +2291,6 @@ Unk_14f1870_Self_b0* Unk_14f1870(void* a0, void* a1) {
         return reinterpret_cast<Unk_14f1870_Self_b0_48*>(&p1->field_48)->vf3();
     }
     return p1;
-}
-
-// 0x71014f18d0
-bool Unk_14f18d0(void* a0, u32 a1) {
-    Unk_14f18d0_Self* self = static_cast<Unk_14f18d0_Self*>(a0);
-    if (a1 == 0) {
-        Unk_14f0160(self);
-        return true;
-    }
-    u64 v0 = self->field_4c0;
-    if (v0 == 0) {
-        return true;
-    }
-    if (reinterpret_cast<bool (*)(void*)>(v0)(self->field_4e0)) {
-        return true;
-    }
-    Unk_14f8040(self->field_698);
-    return false;
 }
 
 // 0x71014f1bf0
