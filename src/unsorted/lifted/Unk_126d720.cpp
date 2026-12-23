@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_136b770;
 struct Unk_23f4760;
@@ -11,7 +11,10 @@ inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
         hash = (hash ^ static_cast<u8>(*name)) * 0x100000001b3;
     return hash;
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_126d720_Local60 {
     u16 field_0;
     u8 _2[0x1e];
@@ -85,8 +88,11 @@ void Unk_126d720(void* a0, u32 a1) {
     r0->field_58 = v2 | 1;
     memset(&l0, 0, 0x1a);
     void* p4 = self->field_8;
-    u64 v3 = reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v0)) + v0) << 3;
-    Unk_2432540* p5 = reinterpret_cast<Unk_2432540**>(reinterpret_cast<u8*>(p4) + 0x10)[reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v0)) + v0)];
+    u64 v3 = reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v0)) + v0)
+             << 3;
+    Unk_2432540* p5 =
+        reinterpret_cast<Unk_2432540**>(reinterpret_cast<u8*>(p4) + 0x10)[reinterpret_cast<u64>(
+            static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v0)) + v0)];
     p5->Unk_136b530(reinterpret_cast<u16*>(&l0));
     void* p6 = reinterpret_cast<void*>(reinterpret_cast<u64*>(&Unk_24285a0)[v0]);
     Unk_e83ac0(p3, static_cast<const char*>(p6), &l0, 0xa);
@@ -97,7 +103,8 @@ void Unk_126d720(void* a0, u32 a1) {
     Unk_e833a0(static_cast<Unk_23f4760*>(p3), static_cast<const char*>(p8));
     void* p9 = p0->field_650;
     void* p10 = self->field_8;
-    void* p11 = reinterpret_cast<void**>(reinterpret_cast<u8*>(p10) + 0x10)[reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v0)) + v0)];
+    void* p11 = reinterpret_cast<void**>(reinterpret_cast<u8*>(p10) + 0x10)[reinterpret_cast<u64>(
+        static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v0)) + v0)];
     u32 r1 = Unk_136b770_getField12c(static_cast<const Unk_136b770*>(p11));
     Unk_126d720_Locale0 l1;
     memset(&l1, 0, 0x80);

@@ -97,7 +97,8 @@ PKMN_OFFSET_ASSERT(Unk_12d7e50_Self, field_649, 0x649);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 void Unk_12e1760(void*);
 
 // 0x71012d64f0

@@ -82,7 +82,7 @@ struct Unk_82ce80_Entry {
     u8 field_59;
 };
 PKMN_OFFSET_ASSERT(Unk_82ce80_Entry, field_59, 0x59);
-Unk_82ce80_Entry* Unk_82ce80(void* self, u32 index);
+Unk_82ce80_Entry* Unk_82ce80(void* self, u8 index);
 
 // The event's targets: a count in variable 5, the Pokemon from variable 6
 // (as in Unk_819600.cpp).

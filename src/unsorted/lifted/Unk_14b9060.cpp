@@ -149,7 +149,7 @@ Unk_14b9060_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, 
 extern void* Unk_24ba738;
 
 // 0x71014b9060
-void Unk_14b9060(void* a0, void* a1, void* a2, void* a3, bool a4) {
+void Unk_14b9060(void* a0, Unk_23f4660_Name a1, Unk_23f4660_Name a2, Unk_23f4660_Name a3, bool a4) {
     Unk_14b9060_Self* self = static_cast<Unk_14b9060_Self*>(a0);
     void* p0 = self->field_8;
     void* p1 = self->field_10;

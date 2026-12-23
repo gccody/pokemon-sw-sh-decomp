@@ -85,7 +85,7 @@ void Unk_e83930(Unk_23f4760*, const u64&, f32);
 void Unk_bae780(void*);
 void Unk_bafe50(void*, void*);
 void Unk_baed70(void*);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 
 // 0x7100bb0050
 void Unk_bb0050(void* a0) {

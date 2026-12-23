@@ -523,7 +523,8 @@ u64 Unk_3f7fb0_get();
 void Unk_3f7fc0(u64);
 u32 Unk_3f7fd0_call(void*, u64);
 bool Unk_67c270(const u16*, const u16*);
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 void Unk_67fb20_setField0(Unk_67fb20*, u64);
 Unk_682130_Local28 Unk_5fabc0_call(void*);
 namespace nn {

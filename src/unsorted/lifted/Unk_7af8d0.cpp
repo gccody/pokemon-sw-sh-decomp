@@ -216,7 +216,8 @@ u32 Unk_762930_call(const Unk_762930*);
 void Unk_768270(void*, u32, void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_7a1e20(void*);
-void Unk_7b0fd0(void*);
+struct Unk_7b0fd0_Self;
+void Unk_7b0fd0(Unk_7b0fd0_Self*);
 void Unk_7b1940(void*);
 void Unk_79eb80(void*, u32);
 void Unk_7a2140(void*, bool);
@@ -224,7 +225,8 @@ void Unk_7b4190(void*);
 void Unk_7b4310(void*);
 void Unk_7b4430(void*);
 void Unk_7b9760(void*);
-void Unk_7b9980(void*);
+struct Unk_7b9980_Self;
+void Unk_7b9980(Unk_7b9980_Self*);
 
 // 0x71007af8d0
 void Unk_7af8d0(void* a0) {

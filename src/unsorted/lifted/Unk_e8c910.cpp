@@ -934,7 +934,7 @@ struct Unk_23f4d80 {
 void Unk_5e2bc0(Unk_239a418*, void*);
 s32* Unk_e905e0(void*, void*, void*);
 struct Unk_e937c0_Self;
-void Unk_e937c0(void*, u64);
+void Unk_e937c0(Unk_e937c0_Self*, u64);
 Unk_e93680_Local60 Unk_e938f0(void*);
 void Unk_e93d00(void*, void*, void*);
 extern Unk_27d92f8_Data_0* Unk_27d92f8;

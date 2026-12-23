@@ -18,7 +18,7 @@ s32 Unk_7eef50(void* self, u32 index);
 struct Unk_830320_Entry {
     void* field_0;
 };
-Unk_830320_Entry* Unk_82ce80(void* self, u32 index);
+Unk_830320_Entry* Unk_82ce80(void* self, u8 index);
 struct Unk_82d7e0_Arg;
 u32 Unk_82d7e0(const Unk_82d7e0_Arg* self);
 bool Unk_8124b0(void* self, u8 id, u32 value, s32 arg3);

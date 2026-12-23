@@ -131,9 +131,9 @@ namespace detail {
 void Unk_1412270(void*);
 bool Unk_13575e0_check(const Unk_13575e0*);
 struct Unk_ea3b30_Self;
-void Unk_ea3b30(void*);
+void Unk_ea3b30(Unk_ea3b30_Self*);
 struct Unk_ea3c00_Self;
-void Unk_ea3c00(void*);
+void Unk_ea3c00(Unk_ea3c00_Self*);
 s32 Unk_13573c0_get(const Unk_13573c0*);
 s32 Unk_13573d0_get(const Unk_13573d0*);
 s32 Unk_13573e0_get(const Unk_13573e0*);

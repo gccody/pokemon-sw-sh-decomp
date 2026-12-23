@@ -70,7 +70,7 @@ struct Unk_174de50_Result_98 {
 PKMN_OFFSET_ASSERT(Unk_174de50_Result_98, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_174de50_Result_98, field_a8, 0xa8);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
-bool Unk_16a5480(void*, u32);
+bool Unk_16a5480(void*, u8);
 void Unk_16a54e0(void*, u32);
 Unk_16a3d70_Local70_ Unk_16a1f80(void*, u64);
 void Unk_16a42b0(void*);

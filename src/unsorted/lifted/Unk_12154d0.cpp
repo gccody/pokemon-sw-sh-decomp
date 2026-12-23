@@ -11,8 +11,13 @@ struct Unk_1217450;
 struct Unk_1217450_arg1;
 struct Unk_1217460;
 struct Unk_1217460_arg1;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct LightEventType; } }
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -75,7 +80,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -240,7 +246,11 @@ Unk_239a418_Ref<void> Unk_11f2be0();
 u64 Unk_115a6e0_getField308(const Unk_115a6e0*);
 Unk_12154d0_Localc0___0** Unk_115b9f0_getField328Ptr(Unk_115b9f0*);
 Unk_12154d0_Localc0__ Unk_11bd2b0(void*, u64);
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_1217430(void*, void*);
 void Unk_1217440_update();
@@ -262,7 +272,8 @@ void Unk_12154d0(void* a0, u64 a1) {
         Unk_239a418_Type* p2 = p1->field_0;
         p1 = p2;
     }
-    Unk_239a418_Ref<Unk_12154d0_Self_68_60_388> p3(reinterpret_cast<const Unk_239a418_Ref<Unk_12154d0_Self_68_60_388>&>(p0->field_388));
+    Unk_239a418_Ref<Unk_12154d0_Self_68_60_388> p3(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_12154d0_Self_68_60_388>&>(p0->field_388));
     Unk_1210240_Result* r2 = Unk_1210240_getField148Ptr(static_cast<Unk_1210240*>(self->field_98));
     u64 v0 = r2->field_0;
     u64 r3;
@@ -272,7 +283,8 @@ void Unk_12154d0(void* a0, u64 a1) {
     }
     if (v0 == r3) {
         Unk_239a418_Ref<void> l1 = Unk_11f2be0();
-        Unk_Share<Unk_12154d0_Localc0___0>(r2->field_10, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l1.m_ptr)));
+        Unk_Share<Unk_12154d0_Localc0___0>(
+            r2->field_10, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l1.m_ptr)));
     } else {
         Unk_12154d0_Localc0__ l2 = Unk_11bd2b0(p3.m_ptr, r2->field_0);
         Unk_12154d0_Localc0___0* p6 = r2->field_10;
@@ -290,7 +302,8 @@ void Unk_12154d0(void* a0, u64 a1) {
     }
     if (v1 == r4) {
         Unk_239a418_Ref<void> l4 = Unk_11f2be0();
-        Unk_Share<Unk_12154d0_Localc0___0>(r2->field_28, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l4.m_ptr)));
+        Unk_Share<Unk_12154d0_Localc0___0>(
+            r2->field_28, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l4.m_ptr)));
     } else {
         Unk_12154d0_Localc0__ l5 = Unk_11bd2b0(p3.m_ptr, r2->field_18);
         Unk_12154d0_Localc0___0* p9 = r2->field_28;
@@ -308,7 +321,8 @@ void Unk_12154d0(void* a0, u64 a1) {
     }
     if (v2 == r5) {
         Unk_239a418_Ref<void> l7 = Unk_11f2be0();
-        Unk_Share<Unk_12154d0_Localc0___0>(r2->field_40, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l7.m_ptr)));
+        Unk_Share<Unk_12154d0_Localc0___0>(
+            r2->field_40, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l7.m_ptr)));
     } else {
         Unk_12154d0_Localc0__ l8 = Unk_11bd2b0(p3.m_ptr, r2->field_30);
         Unk_12154d0_Localc0___0* p12 = r2->field_40;
@@ -326,7 +340,8 @@ void Unk_12154d0(void* a0, u64 a1) {
     }
     if (v3 == r6) {
         Unk_239a418_Ref<void> l10 = Unk_11f2be0();
-        Unk_Share<Unk_12154d0_Localc0___0>(r2->field_58, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l10.m_ptr)));
+        Unk_Share<Unk_12154d0_Localc0___0>(
+            r2->field_58, *Unk_115b9f0_getField328Ptr(static_cast<Unk_115b9f0*>(l10.m_ptr)));
     } else {
         Unk_12154d0_Localc0__ l11 = Unk_11bd2b0(p3.m_ptr, r2->field_48);
         Unk_12154d0_Localc0___0* p15 = r2->field_58;
@@ -356,17 +371,20 @@ void Unk_12154d0(void* a0, u64 a1) {
     Unk_1127d00_Owner* p20 = p19->field_60;
     u64 r8 = nn::os::GetCurrentThread();
     u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&p20->field_70, &c0, r8, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b0 = __atomic_compare_exchange_n(&p20->field_70, &c0, r8, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b0) {
         bool b1;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p20->field_64));
             u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&p20->field_70, &c1, r8, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&p20->field_70, &c1, r8, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
     {
-        Unk_23d4470_Callable l12(&Unk_1217430, &Unk_1217440_update, &Unk_1217450_set, &Unk_1217460_set, Unk_Captures<Unk_1210240_Result*>{r7});
+        Unk_23d4470_Callable l12(&Unk_1217430, &Unk_1217440_update, &Unk_1217450_set,
+                                 &Unk_1217460_set, Unk_Captures<Unk_1210240_Result*>{r7});
         p20->Unk_1127d00(0xd6753ba6262af948, l12, true);
     }
     __atomic_exchange_n(&*&p20->field_70, 0, __ATOMIC_RELEASE);

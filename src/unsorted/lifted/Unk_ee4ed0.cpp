@@ -297,7 +297,7 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 Unk_ef1a30_Self_2c8_8* Unk_e7c160(void*);
 namespace nn {
 namespace os {

@@ -342,7 +342,7 @@ void Unk_7ba2d0(void*);
 void Unk_7ba920(void*);
 extern Unk_1f0e168_Data Unk_1f0e168 __attribute__((visibility("hidden")));
 void Unk_7a2010(void*, u32);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_7a0060(void*, bool);
 void Unk_7a3830_call(const Unk_7a3830*, bool);
 void Unk_7a0940(void*, bool);

@@ -805,7 +805,7 @@ u64 Unk_7dfdc0_getField230(const Unk_7dfdc0* self) {
 void Unk_7d64a0(void*, u64, u32, u64);
 
 // 0x71007dfdd0
-void Unk_7dfdd0_call(void* self, u64 value, u64 arg2) {
+void Unk_7dfdd0_call(void* self, u64 value, u32 arg2) {
     Unk_7d64a0(self, value, arg2, 0);
 }
 

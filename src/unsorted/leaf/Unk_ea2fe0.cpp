@@ -250,6 +250,6 @@ struct Unk_ea5de0 {
 PKMN_OFFSET_ASSERT(Unk_ea5de0, field_210, 0x210);
 
 // 0x7100ea5de0
-void Unk_ea5de0_call(const Unk_ea5de0* self, u64 value) {
+void Unk_ea5de0_call(const Unk_ea5de0* self, u32 value) {
     self->field_210->vf7(value);
 }

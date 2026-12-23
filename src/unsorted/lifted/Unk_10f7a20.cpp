@@ -1,17 +1,28 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
 struct Unk_6bb230;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -48,8 +59,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <> struct std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
 };
 struct Unk_10f7a20_Self {
     u64 _0[0x63];
@@ -63,7 +76,11 @@ PKMN_OFFSET_ASSERT(Unk_10f7a20_Self, field_320, 0x320);
 PKMN_OFFSET_ASSERT(Unk_10f7a20_Self, field_328, 0x328);
 PKMN_OFFSET_ASSERT(Unk_10f7a20_Self, field_330, 0x330);
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -90,7 +107,8 @@ void Unk_10f7a20(void* a0, u64 a1) {
     }
     u64* p0 = self->field_320;
     u64* p1 = self->field_318;
-    if (static_cast<u64>(static_cast<s64>(reinterpret_cast<u64>(p0) - reinterpret_cast<u64>(p1)) >> 3) > 4) {
+    if (static_cast<u64>(static_cast<s64>(reinterpret_cast<u64>(p0) - reinterpret_cast<u64>(p1)) >>
+                         3) > 4) {
         return;
     }
     u64* p3;
@@ -106,7 +124,11 @@ void Unk_10f7a20(void* a0, u64 a1) {
                     ++self->field_320;
                     return;
                 }
-                reinterpret_cast<std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x318))->__push_back_slow_path<Unk_6bb230* const&>(*reinterpret_cast<Unk_6bb230**>(&l0));
+                reinterpret_cast<
+                    std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(
+                    reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x318))
+                    ->__push_back_slow_path<Unk_6bb230* const&>(
+                        *reinterpret_cast<Unk_6bb230**>(&l0));
                 return;
             }
             if (*p2 == a1) {
@@ -129,5 +151,7 @@ void Unk_10f7a20(void* a0, u64 a1) {
         ++self->field_320;
         return;
     }
-    reinterpret_cast<std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x318))->__push_back_slow_path<Unk_6bb230* const&>(*reinterpret_cast<Unk_6bb230**>(&l0));
+    reinterpret_cast<std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(
+        reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x318))
+        ->__push_back_slow_path<Unk_6bb230* const&>(*reinterpret_cast<Unk_6bb230**>(&l0));
 }

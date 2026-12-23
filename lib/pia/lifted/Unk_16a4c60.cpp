@@ -149,7 +149,7 @@ Unk_174e330_Result* Unk_174e330_get(const Unk_174e330*);
 void* Unk_16a8380_get(const Unk_16a8380*);
 void Unk_16c1160(void*, u32);
 void Unk_1655290(void*);
-bool Unk_16a5480(void*, u32);
+bool Unk_16a5480(void*, u8);
 void Unk_16a54e0(void*, u32);
 void Unk_1749400_set(Unk_1749400*, u64, u8);
 

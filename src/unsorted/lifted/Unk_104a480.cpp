@@ -49,7 +49,8 @@ Unk_104a480::Unk_104a480(Unk_239a418_Allocator* a0, const Unk_104ab60& a1) {
     field_18 = Unk_104aba0_getField8(reinterpret_cast<const Unk_104aba0*>(&a1));
     void* p0 = field_20;
     u32 r0 = Unk_104ab60_getField0(&a1);
-    Unk_104a0c0(p0, reinterpret_cast<u64>(a0), r0, Unk_104ab70_getField4(reinterpret_cast<const Unk_104ab70*>(&a1)));
+    Unk_104a0c0(p0, reinterpret_cast<u64>(a0), r0,
+                Unk_104ab70_getField4(reinterpret_cast<const Unk_104ab70*>(&a1)));
     u8 r1 = Unk_104ab80_getField6(reinterpret_cast<const Unk_104ab80*>(&a1));
     void* p1 = field_58;
     bool l0;

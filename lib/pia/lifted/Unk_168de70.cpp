@@ -146,7 +146,7 @@ void* Unk_173c720(void*, void*, u64, u32, bool, bool, bool);
 void Unk_173ef10(Unk_16a9e40_message*, const u8*);
 nn::pia::transport::StationManager* Unk_174de50_get(const Unk_174de50*);
 void Unk_173eb50_set(Unk_173eb50*, u64);
-void Unk_173eb60(void*, void*, u32, u32, u32);
+void Unk_173eb60(void*, void*, u32, bool, bool);
 void Unk_16aa800(void*, u32, u32, u32, u32, u32, u32, u32);
 extern void* Unk_27fc2d8;
 

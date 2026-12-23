@@ -191,7 +191,7 @@ struct Unk_16a88d0_S0 {
     bool field_6c;
 };
 PKMN_OFFSET_ASSERT(Unk_16a88d0_S0, field_6c, 0x6c);
-bool Unk_16a5480(void*, u32);
+bool Unk_16a5480(void*, u8);
 void Unk_16a40f0(void*);
 extern void* Unk_27fb2d8;
 extern Unk_27fa890_Data_0* Unk_27fa890;

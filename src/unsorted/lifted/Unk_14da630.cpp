@@ -47,7 +47,10 @@ inline void Unk_Assign(T*& slot, Unk_239a418_Ref<U>&& value) {
     }
     slot = reinterpret_cast<T*>(value.Release());
 }
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 template <typename T>
 inline void Unk_Share(T*& slot, T* const& other) {
     T* ptr = other;
@@ -166,9 +169,11 @@ void Unk_14da630(void* a0, void* a1, void* a2, void* a3) {
     Unk_14da630_Arg2* p2_ = static_cast<Unk_14da630_Arg2*>(a2);
     Unk_14da630_Arg3* p3_ = static_cast<Unk_14da630_Arg3*>(a3);
     Unk_Share(self->field_58, p1_->field_0);
-    *reinterpret_cast<Unk_Block<0x78>*>(self->field_60) = *reinterpret_cast<Unk_Block<0x78>*>(p1_->field_8);
+    *reinterpret_cast<Unk_Block<0x78>*>(self->field_60) =
+        *reinterpret_cast<Unk_Block<0x78>*>(p1_->field_8);
     Unk_Share(self->field_d8, p2_->field_0);
-    *reinterpret_cast<Unk_Block<0x50>*>(self->field_e0) = *reinterpret_cast<Unk_Block<0x50>*>(p2_->field_8);
+    *reinterpret_cast<Unk_Block<0x50>*>(self->field_e0) =
+        *reinterpret_cast<Unk_Block<0x50>*>(p2_->field_8);
     u64 v0 = p3_->field_0;
     u64 v1 = p3_->field_8;
     self->field_130 = v0;
@@ -178,11 +183,14 @@ void Unk_14da630(void* a0, void* a1, void* a2, void* a3) {
     u64 v5 = p1_->field_20;
     u64 v2 = p1_->field_78;
     u64 v6 = p1_->field_28;
-    Unk_239a418_Ref<Unk_14da630_Self_d8> p4(reinterpret_cast<const Unk_239a418_Ref<Unk_14da630_Self_d8>&>(p2_->field_0));
+    Unk_239a418_Ref<Unk_14da630_Self_d8> p4(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_14da630_Self_d8>&>(p2_->field_0));
     u64 v7 = p2_->field_10;
     u64 v8 = p2_->field_18;
     Unk_14da630_Self_150* p5 = self->field_150;
-    Unk_Assign(p5->field_58, Unk_239a418_Ref<Unk_14da630_Self_58>(reinterpret_cast<const Unk_239a418_Ref<Unk_14da630_Self_58>&>(self->field_58)));
+    Unk_Assign(p5->field_58,
+               Unk_239a418_Ref<Unk_14da630_Self_58>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_14da630_Self_58>&>(self->field_58)));
     p5->field_60 = v5;
     p5->field_68 = v6;
     p5->field_70 = v3;

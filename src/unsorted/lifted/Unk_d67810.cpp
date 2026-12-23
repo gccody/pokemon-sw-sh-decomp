@@ -1,13 +1,19 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_7c2da0;
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_d67810_S1 {
     virtual void vf0();
 };
@@ -248,7 +254,8 @@ void Unk_d67810(Unk_d67810_Self* a0, u64 a1) {
         if (static_cast<u64>(v0) >= 7) {
             abort();
         }
-        Unk_d67810_S0* p1 = reinterpret_cast<Unk_d67810_S0*>(static_cast<Unk_Stride<0x20>*>(Unk_27e06c0) + v0);
+        Unk_d67810_S0* p1 =
+            reinterpret_cast<Unk_d67810_S0*>(static_cast<Unk_Stride<0x20>*>(Unk_27e06c0) + v0);
         p1->field_8->vf0();
         p1->field_8 = nullptr;
         p1->field_10->vf3(p1->field_18, p1->field_20, 8);
@@ -256,7 +263,8 @@ void Unk_d67810(Unk_d67810_Self* a0, u64 a1) {
         l0.field_0 = 0;
         memset(l0.field_8, 0, 0x30);
         Unk_7c2da0_set(static_cast<Unk_7c2da0*>(p0));
-        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_138) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_138) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
     }
     if (a0->field_178 != 0 && a0->field_180 == reinterpret_cast<void*>(a1)) {
         u8 v1 = a0->field_170;
@@ -273,7 +281,8 @@ void Unk_d67810(Unk_d67810_Self* a0, u64 a1) {
         l0.field_0 = 0;
         memset(l0.field_8, 0, 0x30);
         Unk_7c2da0_set(static_cast<Unk_7c2da0*>(p0));
-        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_170) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_170) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
     }
     if (a0->field_1b0 != 0 && a0->field_1b8 == reinterpret_cast<void*>(a1)) {
         u8 v2 = a0->field_1a8;
@@ -290,7 +299,8 @@ void Unk_d67810(Unk_d67810_Self* a0, u64 a1) {
         l0.field_0 = 0;
         memset(l0.field_8, 0, 0x30);
         Unk_7c2da0_set(static_cast<Unk_7c2da0*>(p0));
-        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_1a8) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_1a8) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
     }
     if (a0->field_1e8 != 0 && a0->field_1f0 == reinterpret_cast<void*>(a1)) {
         u8 v3 = a0->field_1e0;
@@ -307,13 +317,15 @@ void Unk_d67810(Unk_d67810_Self* a0, u64 a1) {
         l0.field_0 = 0;
         memset(l0.field_8, 0, 0x30);
         Unk_7c2da0_set(static_cast<Unk_7c2da0*>(p0));
-        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_1e0) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_1e0) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
     }
     if (a0->field_220 != 0 && a0->field_228 == reinterpret_cast<void*>(a1)) {
         u8 v4 = a0->field_218;
         Unk_d67810_S12* p5;
         if (static_cast<u64>(v4) <= 6) {
-            p5 = reinterpret_cast<Unk_d67810_S12*>(static_cast<Unk_Stride<0x20>*>(Unk_27e06c0) + v4);
+            p5 =
+                reinterpret_cast<Unk_d67810_S12*>(static_cast<Unk_Stride<0x20>*>(Unk_27e06c0) + v4);
             p5->field_8->vf0();
         } else {
             abort();
@@ -324,13 +336,15 @@ void Unk_d67810(Unk_d67810_Self* a0, u64 a1) {
         l0.field_0 = 0;
         memset(l0.field_8, 0, 0x30);
         Unk_7c2da0_set(static_cast<Unk_7c2da0*>(p0));
-        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_218) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_218) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
     }
     if (a0->field_258 != 0 && a0->field_260 == reinterpret_cast<void*>(a1)) {
         u8 v5 = a0->field_250;
         Unk_d67810_S15* p6;
         if (static_cast<u64>(v5) <= 6) {
-            p6 = reinterpret_cast<Unk_d67810_S15*>(static_cast<Unk_Stride<0x20>*>(Unk_27e06c0) + v5);
+            p6 =
+                reinterpret_cast<Unk_d67810_S15*>(static_cast<Unk_Stride<0x20>*>(Unk_27e06c0) + v5);
             p6->field_8->vf0();
         } else {
             abort();
@@ -341,7 +355,8 @@ void Unk_d67810(Unk_d67810_Self* a0, u64 a1) {
         l0.field_0 = 0;
         memset(l0.field_8, 0, 0x30);
         Unk_7c2da0_set(static_cast<Unk_7c2da0*>(p0));
-        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_250) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(&a0->field_250) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
     }
     if (a0->field_290 == 0) {
         return;

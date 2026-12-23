@@ -4,7 +4,7 @@
 #include <types.h>
 
 // 0x7100e43c20
-void Unk_e43c20() {}
+void Unk_e43c20(void*) {}
 
 struct Unk_e44040 {
     u8 _0[0x188];

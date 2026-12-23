@@ -21,7 +21,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -59,7 +60,8 @@ void Unk_66c4e0(void*, u64);
 void Unk_13aa500(void* a0, void* a1) {
     Unk_13aa500_Self_0** self = static_cast<Unk_13aa500_Self_0**>(a0);
     Unk_13aa500_Self_0* p0 = *self;
-    u64 r0 = Unk_13a8100(reinterpret_cast<u64>(p0), Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1)));
+    u64 r0 = Unk_13a8100(reinterpret_cast<u64>(p0),
+                         Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1)));
     s32 r1;
     {
         Unk_5cfaf0_Name l0(("ItemNo"));

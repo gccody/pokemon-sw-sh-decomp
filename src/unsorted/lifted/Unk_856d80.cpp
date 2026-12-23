@@ -20,7 +20,7 @@ PKMN_OFFSET_ASSERT(Unk_856d80_Arg2, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_856d80_Arg2, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_856d80_Arg2, field_2c, 0x2c);
 bool Unk_856f50(void*, void*);
-void Unk_856e00(void*, u8, u8, void*);
+void Unk_856e00(void*, u8, bool, void*);
 void Unk_856e90(void*);
 
 // 0x7100856d80

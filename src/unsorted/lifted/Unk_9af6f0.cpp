@@ -2869,7 +2869,7 @@ bool Unk_780ec0(u32);
 void Unk_95abc0_call(const Unk_95abc0*);
 void Unk_95abe0_call(const Unk_95abe0*);
 void Unk_9b4200(void*);
-void Unk_8ea3a0_call(void*, u64, bool, bool);
+void Unk_8ea3a0_call(void*, u32, bool, bool);
 bool Unk_95abd0_check(const Unk_95abd0*);
 void Unk_8ead90(void*, u32, u32);
 void Unk_8eaed0(void*, u32);

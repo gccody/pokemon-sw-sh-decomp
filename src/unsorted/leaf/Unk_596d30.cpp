@@ -323,7 +323,7 @@ struct Unk_59b0c0 {
 PKMN_OFFSET_ASSERT(Unk_59b0c0, field_270, 0x270);
 
 // 0x710059b0c0
-void Unk_59b0c0_call(const Unk_59b0c0* self, u64 value, u64 arg2) {
+void Unk_59b0c0_call(const Unk_59b0c0* self, u64 value, u32 arg2) {
     self->field_270->vf10(value, arg2);
 }
 

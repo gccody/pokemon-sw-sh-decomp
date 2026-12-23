@@ -1,19 +1,23 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_239a418;
 struct Unk_23f4660_Name;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -422,7 +426,11 @@ struct Unk_14afe60_Local98_0 {
 PKMN_OFFSET_ASSERT(Unk_14afe60_Local98_0, field_48, 0x48);
 extern u32 Unk_2771620;
 extern "C" void* memset(void*, int, unsigned long);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 Unk_14afe60_Local80 Unk_9b2290(const char*);
 Unk_14afe60_Local48 Unk_c4a100(void*, u32, void*, u32, u64, u64);
 void Unk_5e2930(Unk_239a418*, void*, bool);
@@ -492,7 +500,8 @@ u64 Unk_14afe60(void* a0, void* a1) {
     Unk_14afe60_Local48 l1;
     {
         Unk_14afe60_Local80 l0 = Unk_9b2290("bin/appli/cursor/bin/cursor_lyt.bin");
-        new (&l1) Unk_14afe60_Local48(Unk_c4a100(Unk_24ba738, 1, &l0, 0, reinterpret_cast<u64>(a1), 0));
+        new (&l1)
+            Unk_14afe60_Local48(Unk_c4a100(Unk_24ba738, 1, &l0, 0, reinterpret_cast<u64>(a1), 0));
         Unk_14afe60_Self_18* p0 = self->field_18;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_14afe60_Self_18_48*>(&p0->field_48)->vf3();
@@ -526,7 +535,8 @@ u64 Unk_14afe60(void* a0, void* a1) {
     }
     {
         Unk_14afe60_Local80_ l2 = Unk_e884e0("bin/appli/context/bin/context_00_lyt.bin");
-        new (&l1) Unk_14afe60_Local48(Unk_c4a100(Unk_24ba738, 1, &l2, 0, reinterpret_cast<u64>(a1), 0));
+        new (&l1)
+            Unk_14afe60_Local48(Unk_c4a100(Unk_24ba738, 1, &l2, 0, reinterpret_cast<u64>(a1), 0));
         Unk_14afe60_Self_18* p4 = self->field_128;
         if (p4 != nullptr) {
             reinterpret_cast<Unk_14afe60_Self_18_48*>(&p4->field_48)->vf3();
@@ -568,7 +578,8 @@ u64 Unk_14afe60(void* a0, void* a1) {
     Unk_14b5b70(Unk_24ba628, 7, reinterpret_cast<u64>(a1));
     {
         Unk_14afe60_Local80__ l3 = Unk_948390("bin/appli/icon_pokemon/pokecaplist.bin");
-        new (&l1) Unk_14afe60_Local48(Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l3), 0, a1, nullptr));
+        new (&l1) Unk_14afe60_Local48(
+            Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l3), 0, a1, nullptr));
         Unk_14afe60_Self_18* p8 = self->field_248;
         if (p8 != nullptr) {
             reinterpret_cast<Unk_14afe60_Self_18_48*>(&p8->field_48)->vf3();
@@ -601,7 +612,8 @@ u64 Unk_14afe60(void* a0, void* a1) {
         }
     }
     Unk_14afe60_Local80___ l4 = Unk_96e0d0("bin/appli/live_comm/data_table/live_comm_stamp.prmb");
-    new (&l1) Unk_14afe60_Local48(Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l4), 0, a1, nullptr));
+    new (&l1) Unk_14afe60_Local48(
+        Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l4), 0, a1, nullptr));
     Unk_14afe60_Self_18* p12 = self->field_358;
     if (p12 != nullptr) {
         reinterpret_cast<Unk_14afe60_Self_18_48*>(&p12->field_48)->vf3();

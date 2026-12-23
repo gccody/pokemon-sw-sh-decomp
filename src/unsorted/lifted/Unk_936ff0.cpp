@@ -26,7 +26,7 @@ PKMN_OFFSET_ASSERT(Unk_936ff0_Local28, field_4, 0x4);
 void Unk_14e6550(u64, void*, bool, bool);
 void Unk_14e1a00(void*, bool);
 void Unk_14e1a30(u64, bool);
-void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, bool);
+void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
 
 // 0x7100936ff0
 void Unk_936ff0(void* a0) {

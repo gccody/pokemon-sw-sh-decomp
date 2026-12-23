@@ -1,17 +1,25 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct MutexType; } }
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct MutexType;
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -141,8 +149,16 @@ struct Unk_23a24f0 : Unk_23a24f0_0, Unk_23a24f0_48 {
     Unk_23a24f0() {}
 };
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
-namespace nn { namespace os { void InitializeMutex(nn::os::MutexType*, bool, s32); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+void InitializeMutex(nn::os::MutexType*, bool, s32);
+}
+}  // namespace nn
 extern u8 Unk_2778c28;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -177,7 +193,8 @@ Unk_6a1360_Result* Unk_New::Unk_6a1360(void* a0) {
             if (r1 != nullptr) {
                 u64 v0 = r1->field_80;
                 if (v0 != 0) {
-                    Unk_6a1360_Arg1* p0 = reinterpret_cast<Unk_6a1360_Arg1**>(reinterpret_cast<u8*>(r1) - 0x8)[v0];
+                    Unk_6a1360_Arg1* p0 =
+                        reinterpret_cast<Unk_6a1360_Arg1**>(reinterpret_cast<u8*>(r1) - 0x8)[v0];
                     p1 = p0;
                 } else {
                     p1 = nullptr;
@@ -213,7 +230,8 @@ Unk_6a1360_Result* Unk_New::Unk_6a1360(void* a0) {
         if (r2 != nullptr) {
             u64 v1 = r2->field_80;
             if (v1 != 0) {
-                Unk_6a1360_Arg1* p3 = reinterpret_cast<Unk_6a1360_Arg1**>(reinterpret_cast<u8*>(r2) - 0x8)[v1];
+                Unk_6a1360_Arg1* p3 =
+                    reinterpret_cast<Unk_6a1360_Arg1**>(reinterpret_cast<u8*>(r2) - 0x8)[v1];
                 p1 = p3;
             } else {
                 p1 = nullptr;

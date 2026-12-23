@@ -543,7 +543,7 @@ void Unk_17c19f0(Unk_17c19f0_T*, f32);
 void Unk_17c1a00(Unk_17c19f0_T*, f32);
 u64 Unk_59b100_call(const Unk_59b100*, u64);
 void Unk_59b130_call(const Unk_59b130*, u64, f32);
-void Unk_59b0c0_call(const Unk_59b0c0*, u64, u64);
+void Unk_59b0c0_call(const Unk_59b0c0*, u64, u32);
 void Unk_59b1a0_call(const Unk_59b1a0*, u64, bool);
 void Unk_59b200_call(const Unk_59b200*, u64);
 void Unk_c63170(void*);

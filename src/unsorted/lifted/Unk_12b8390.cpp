@@ -827,13 +827,14 @@ u32 Unk_762d70_call(const Unk_762d70*);
 void Unk_14e38b0(void*);
 void Unk_14e3680(void*, u32, const Unk_14e3680_Value&, bool);
 extern u8 Unk_1f30d78 __attribute__((visibility("hidden")));
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 bool Unk_eb8c60(u64);
 void Unk_eb8a30(void*, u32);
 void Unk_12bda50_call(const Unk_12bda50*, bool);
 void Unk_12bd120(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a00(void*, bool);
 
 // 0x71012b8390

@@ -237,7 +237,7 @@ bool Unk_fcb0f0(void*, u32);
 void Unk_fcff40(void*, u8);
 void* Unk_fd0100(void*, u64);
 void* Unk_fcfff0(void*, u8);
-void* Unk_fd1ae0(void*, u32);
+void* Unk_fd1ae0(void*, bool);
 
 // 0x7100fca590
 void Unk_fca590(void* a0, u64 a1, void* a2) {

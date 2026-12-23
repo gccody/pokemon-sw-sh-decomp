@@ -577,7 +577,7 @@ void* Unk_9abed0(void*);
 u32 Unk_9ac1c0(void*, u32, u32);
 void Unk_972af0(void*, u32, void*);
 float32x4_t Unk_972c60(void*);
-bool Unk_960610_call(Unk_960610*, u64, u32);
+bool Unk_960610_call(Unk_960610*, u32, u32);
 
 // 0x7100989260
 bool Unk_989260(void* a0, void*, void* a2) {

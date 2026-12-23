@@ -293,7 +293,7 @@ struct Unk_24ba4e0_Data_0_228 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_228, field_48, 0x48);
 bool Unk_ea4760(const void*, u64);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_a8bcd0(void*);
 void Unk_a8be70(void*);
@@ -316,7 +316,8 @@ u64 Unk_14e6d50_split(const Unk_14e6d50*);
 void Unk_14e6550(u64, void*, bool, bool);
 bool Unk_aad060(u64, u32, u32, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_aa4440(void*, void*, u32, u64, bool, bool);
+struct Unk_aa4440_Self;
+void Unk_aa4440(Unk_aa4440_Self*, void*, u32, u64, bool, bool);
 extern u8 Unk_1f1fd30 __attribute__((visibility("hidden")));
 void Unk_1313580(void*, u32, void*);
 extern u8 Unk_1f1fd50 __attribute__((visibility("hidden")));

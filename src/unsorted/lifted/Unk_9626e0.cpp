@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_9626e0_Self_580 {
     virtual void vf0();
@@ -1078,7 +1078,8 @@ bool Unk_975b90(float32x4_t, f32, void*);
 // 0x71009626e0
 void Unk_9626e0(void* a0, u32 a1) {
     Unk_9626e0_Self* self = static_cast<Unk_9626e0_Self*>(a0);
-    void* p0 = reinterpret_cast<void*>(*reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + (a1 == 0 ? 0x4a8 : 0x4c8)));
+    void* p0 = reinterpret_cast<void*>(
+        *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + (a1 == 0 ? 0x4a8 : 0x4c8)));
     float32x4_t r0 = Unk_9a7250(p0);
     f32 r1 = Unk_9a72a0(p0);
     if (self->field_1f3a != 0) {

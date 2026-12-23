@@ -5,7 +5,8 @@
 
 struct Unk_239a418_Allocator;
 struct Unk_23a9230;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -43,7 +44,8 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_239a418;
 struct Unk_e7c160_New_Other {
@@ -63,13 +65,17 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_e7c160_New_Get(Unk_e7c160_New_Self* self
     return self->field_2c8->vf2();
 }
 template <typename T>
-inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator, Unk_239a418_Ref<Unk_239a418> a, Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<T>(Unk_New().Create<T>(
-        static_cast<Unk_239a418_Allocator*>(allocator), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
+inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator,
+                                              Unk_239a418_Ref<Unk_239a418> a,
+                                              Unk_239a418_Ref<Unk_239a418> b) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
 }
 template <typename T>
 inline Unk_239a418_Ref<T> Unk_e7c160_New_From(void* allocator, Unk_e7c160_New_Self* self) {
-    Unk_239a418_Ref<T> made = Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
+    Unk_239a418_Ref<T> made =
+        Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
     return static_cast<Unk_239a418_Ref<T>&&>(made);
 }
 template <typename T>
@@ -111,7 +117,13 @@ Unk_239a418_Ref<Unk_239a418> Unk_7962d0(void*);
 Unk_239a418_Ref<Unk_239a418> Unk_797d20(void*, void*);
 Unk_239a418_Ref<Unk_239a418> Unk_797320(void*, void*);
 Unk_239a418_Ref<Unk_239a418> Unk_7967a0(void*, void*);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 extern u64 Unk_1b14200;
 
 // 0x7100795dc0
@@ -121,42 +133,42 @@ Unk_239a418_Ref<Unk_239a418> Unk_795dc0(void* a0, void* a1) {
         Unk_795dc0_Arg1_70* p0 = p1_->field_70;
         u64 v0 = *(p0 == nullptr ? &Unk_1b14200 : reinterpret_cast<u64*>(p0->field_58));
         switch (v0) {
-        case 0x2ba748be7b41b97:
-            return Unk_798370(a0, p1_);
-        case 0x5a0ef838aed22c1:
-            return Unk_798ec0(a0, p1_);
-        case 0x68a199239cbce79:
-            return Unk_798a80(a0, p1_);
-        case 0x8b46836c06336ff:
-            return Unk_7985e0(a0, p1_);
-        case 0x2c7817578238b474:
-            return Unk_7976e0(a0, p1_);
-        case 0x30aee2c7d6baac49:
-            return Unk_7980e0(a0, p1_);
-        case 0x4414f945e9a40c6a:
-            return Unk_797b80(a0, p1_);
-        case 0x502c109f823f93df:
-            return Unk_796a20(a0, p1_);
-        case 0x7e7d52da404305ce:
-            return Unk_7991a0(a0, p1_);
-        case 0x80b22e01630db10f:
-            return Unk_239a418_Ref<Unk_239a418>();
-        case 0x9f5b52dd136574c7:
-            return Unk_7988e0(a0, p1_);
-        case 0xa52de506be695ab3:
-            return Unk_796fd0(a0, p1_);
-        case 0xaa00f3452d2cf335:
-            return Unk_797f30(a0, p1_);
-        case 0xbce79a4821068f9a:
-            return Unk_7962d0(a0);
-        case 0xc693da6d4ccd3db0:
-            return Unk_797d20(a0, p1_);
-        case 0xca9d89279cd3b5cc:
-            return Unk_797320(a0, p1_);
-        case 0xd1ec7fd4b002cf01:
-            return Unk_7967a0(a0, p1_);
-        default:
-            nn::diag::detail::AbortImpl("", "", "", 0);
+            case 0x2ba748be7b41b97:
+                return Unk_798370(a0, p1_);
+            case 0x5a0ef838aed22c1:
+                return Unk_798ec0(a0, p1_);
+            case 0x68a199239cbce79:
+                return Unk_798a80(a0, p1_);
+            case 0x8b46836c06336ff:
+                return Unk_7985e0(a0, p1_);
+            case 0x2c7817578238b474:
+                return Unk_7976e0(a0, p1_);
+            case 0x30aee2c7d6baac49:
+                return Unk_7980e0(a0, p1_);
+            case 0x4414f945e9a40c6a:
+                return Unk_797b80(a0, p1_);
+            case 0x502c109f823f93df:
+                return Unk_796a20(a0, p1_);
+            case 0x7e7d52da404305ce:
+                return Unk_7991a0(a0, p1_);
+            case 0x80b22e01630db10f:
+                return Unk_239a418_Ref<Unk_239a418>();
+            case 0x9f5b52dd136574c7:
+                return Unk_7988e0(a0, p1_);
+            case 0xa52de506be695ab3:
+                return Unk_796fd0(a0, p1_);
+            case 0xaa00f3452d2cf335:
+                return Unk_797f30(a0, p1_);
+            case 0xbce79a4821068f9a:
+                return Unk_7962d0(a0);
+            case 0xc693da6d4ccd3db0:
+                return Unk_797d20(a0, p1_);
+            case 0xca9d89279cd3b5cc:
+                return Unk_797320(a0, p1_);
+            case 0xd1ec7fd4b002cf01:
+                return Unk_7967a0(a0, p1_);
+            default:
+                nn::diag::detail::AbortImpl("", "", "", 0);
         }
     }
     return Unk_e7c160_Next<Unk_23a9230>(a0);

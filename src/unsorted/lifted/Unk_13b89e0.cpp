@@ -5,11 +5,17 @@
 #include <new>
 
 inline u32 Unk_Bits(f32 value) {
-    union { f32 value; u32 bits; } u = {value};
+    union {
+        f32 value;
+        u32 bits;
+    } u = {value};
     return u.bits;
 }
 inline u64 Unk_Bits(f64 value) {
-    union { f64 value; u64 bits; } u = {value};
+    union {
+        f64 value;
+        u64 bits;
+    } u = {value};
     return u.bits;
 }
 struct Unk_13b89e0_Local60_18;

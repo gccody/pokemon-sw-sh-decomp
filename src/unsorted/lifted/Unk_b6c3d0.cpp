@@ -1,15 +1,25 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -46,10 +56,14 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_b6c3d0_Self_0;
 struct Unk_b6c3d0_Self_18;
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_length_error() const;
     Unk_b6c3d0_Self_0* field_0;
     Unk_b6c3d0_Self_0* field_8;
@@ -155,7 +169,11 @@ PKMN_OFFSET_ASSERT(Unk_b6c3d0_Arg1_0, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_b6c3d0_Arg1_0, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_b6c3d0_Arg1_0, field_58, 0x58);
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];

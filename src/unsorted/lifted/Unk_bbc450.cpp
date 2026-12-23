@@ -711,7 +711,7 @@ extern "C" void* memset(void*, int, unsigned long);
 void Unk_138cb20(u64);
 void Unk_8dfff0(void*, void*);
 bool Unk_138c980(u64);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -733,7 +733,7 @@ T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 u64 Unk_59b1f0_call(const Unk_59b1f0*, u64);
 void Unk_59b200_call(const Unk_59b200*, u64);
 u64 Unk_59b090_call(const Unk_59b090*, u64);
-void Unk_59b0c0_call(const Unk_59b0c0*, u64, u64);
+void Unk_59b0c0_call(const Unk_59b0c0*, u64, u32);
 u64 Unk_59b170_call(const Unk_59b170*, u64);
 void Unk_59b1a0_call(const Unk_59b1a0*, u64, bool);
 u64 Unk_59b100_call(const Unk_59b100*, u64);

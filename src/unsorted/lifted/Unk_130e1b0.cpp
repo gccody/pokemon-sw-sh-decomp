@@ -148,7 +148,8 @@ u16 Unk_76bb80(void*, u32);
 void Unk_67be10_call(Unk_67be10*, const Unk_67be10_arg1*);
 bool Unk_767950(void*, u32);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+u16 Unk_67d080(Unk_23a0ed0*, u32, void*);
 u64 Unk_1353600(u64, u32);
 void Unk_67be60_call(Unk_67be60*, u64);
 

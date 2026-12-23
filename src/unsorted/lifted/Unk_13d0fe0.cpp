@@ -165,7 +165,8 @@ Unk_13cec50_Result* Unk_13cec50(void*, void*);
 extern void* Unk_27d6158;
 
 // 0x71013d0fe0
-Unk_2435a30::Unk_2435a30(u64 a0, void* a1, void* a2, void* a3) : Unk_2434918(a0, static_cast<const u64*>(a1)) {
+Unk_2435a30::Unk_2435a30(u64 a0, void* a1, void* a2, void* a3)
+    : Unk_2434918(a0, static_cast<const u64*>(a1)) {
     Unk_13d0fe0_Arg4* p4_ = static_cast<Unk_13d0fe0_Arg4*>(a3);
     field_100 = 0;
     field_108 = p4_->field_0;

@@ -29,7 +29,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -103,6 +104,8 @@ bool Unk_9178d0(void* a0) {
     }
     u64 l0;
     l0 = v1;
-    Unk_e83540(static_cast<Unk_23f4760*>(p0), l0, Unk_23d4470_Callable(&Unk_9178d0, &Unk_917990_update, &Unk_9179a0_set, &Unk_9179c0_set, Unk_Captures<void*, void*, u32>{p0, p1, v0}));
+    Unk_e83540(static_cast<Unk_23f4760*>(p0), l0,
+               Unk_23d4470_Callable(&Unk_9178d0, &Unk_917990_update, &Unk_9179a0_set,
+                                    &Unk_9179c0_set, Unk_Captures<void*, void*, u32>{p0, p1, v0}));
     return true;
 }

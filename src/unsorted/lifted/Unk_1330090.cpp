@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_239a418_Handle;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -70,7 +71,8 @@ struct Unk_1330090_Self {
 PKMN_OFFSET_ASSERT(Unk_1330090_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1330090_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1330090_Self, field_10, 0x10);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_132d490(void*);
 
 // 0x7101330090
@@ -85,7 +87,10 @@ void Unk_1330090(void* a0) {
         return;
     }
     {
-        Unk_239a418_Ref<Unk_24307f8> l0 = p1->field_88 != nullptr ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(p1->field_88)) : Unk_239a418_Ref<Unk_24307f8>();
+        Unk_239a418_Ref<Unk_24307f8> l0 =
+            p1->field_88 != nullptr
+                ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(p1->field_88))
+                : Unk_239a418_Ref<Unk_24307f8>();
         l0.m_ptr->Unk_132bce0(self->field_8);
     }
     p1->field_2d8 = 1;

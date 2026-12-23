@@ -56,7 +56,8 @@ struct Unk_e3e000_Arg1_0_60 {
 PKMN_OFFSET_ASSERT(Unk_e3e000_Arg1_0_60, field_48, 0x48);
 bool Unk_13083a0_check(const Unk_13083a0*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 
 // 0x7100e3dfc0
 void Unk_e3dfc0(void* a0, u32 a1) {

@@ -94,7 +94,7 @@ extern Unk_27fa8b8_Data Unk_27fa8b8;
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
 u8 Unk_16a7a50_get(const Unk_16a7a50*);
-bool Unk_16a5480(void*, u32);
+bool Unk_16a5480(void*, u8);
 extern void* Unk_27fb2d8;
 u64 Unk_165be70_get(const Unk_165be70*);
 u32 Unk_165c080(const Unk_165c080_arg0*);

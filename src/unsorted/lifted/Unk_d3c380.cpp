@@ -3,12 +3,18 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
 template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_out_of_range() const;
 };
 struct Unk_d3c380_Self {
@@ -43,7 +49,8 @@ f32 Unk_d3c380(void* a0, f32 a1) {
             u64 v0 = self->field_438;
             s64 v1 = static_cast<s64>(r0);
             s64 v2 = static_cast<s64>(v0 - reinterpret_cast<u64>(self->field_430)) >> 2;
-            std::__1::__vector_base_common<true>* p0 = reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_430);
+            std::__1::__vector_base_common<true>* p0 =
+                reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_430);
             s32 v3 = r0 + 1;
             if (static_cast<u64>(v2) <= static_cast<u64>(v1)) {
                 p0->__throw_out_of_range();

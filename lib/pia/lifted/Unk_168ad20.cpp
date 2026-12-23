@@ -213,7 +213,7 @@ void Unk_1653900(void*);
 extern "C" void* memset(void*, int, unsigned long);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 void Unk_16ade80(void*, void*);
-bool Unk_16a5480(void*, u32);
+bool Unk_16a5480(void*, u8);
 void Unk_16a54e0(void*, u32);
 void* Unk_16a8370_get(const Unk_16a8370*);
 Unk_16ad3e0_Local40 Unk_16bff90(void*, u8);

@@ -1,21 +1,36 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_23f4660_Deleter;
 struct Unk_e931f0;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct unique_ptr; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct unique_ptr;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -104,7 +119,10 @@ PKMN_OFFSET_ASSERT(Unk_e930b0_Result, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_e930b0_Result, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_e930b0_Result, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_e930b0_Result, field_78, 0x78);
-template <> struct std::__1::vector<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>, Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>> {
+template <>
+struct std::__1::vector<
+    std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>,
+    Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>> {
     void reserve(u64);
 };
 struct Unk_17e9010_Result {
@@ -136,7 +154,11 @@ struct Unk_23f4a68 : Unk_23f4a68_0, Unk_23f4a68_48 {
     Unk_23f4a68() {}
 };
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern u8 Unk_27e06b0;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -171,7 +193,8 @@ Unk_e930b0_Result* Unk_New::Unk_e930b0(void* a0) {
             if (r1 != nullptr) {
                 u64 v0 = r1->field_80;
                 if (v0 != 0) {
-                    Unk_e930b0_Arg1* p0 = reinterpret_cast<Unk_e930b0_Arg1**>(reinterpret_cast<u8*>(r1) - 0x8)[v0];
+                    Unk_e930b0_Arg1* p0 =
+                        reinterpret_cast<Unk_e930b0_Arg1**>(reinterpret_cast<u8*>(r1) - 0x8)[v0];
                     p1 = p0;
                 } else {
                     p1 = nullptr;
@@ -182,8 +205,19 @@ Unk_e930b0_Result* Unk_New::Unk_e930b0(void* a0) {
             r0->field_8 = p1;
             Unk_27e06b0 = 1;
             new (r0) Unk_23f4a68;
-            memset(reinterpret_cast<std::__1::vector<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>, Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(r0->field_50), 0, 0x18);
-            std::__1::vector<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>, Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>* p2 = reinterpret_cast<std::__1::vector<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>, Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(r0->field_50);
+            memset(
+                reinterpret_cast<std::__1::vector<
+                    std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>,
+                    Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(
+                    r0->field_50),
+                0, 0x18);
+            std::__1::vector<
+                std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>,
+                Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>* p2 =
+                reinterpret_cast<std::__1::vector<
+                    std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>,
+                    Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(
+                    r0->field_50);
             r0->field_68 = p1;
             r0->field_70 = 0;
             r0->field_78 = 0;
@@ -203,7 +237,8 @@ Unk_e930b0_Result* Unk_New::Unk_e930b0(void* a0) {
         if (r2 != nullptr) {
             u64 v1 = r2->field_80;
             if (v1 != 0) {
-                Unk_e930b0_Arg1* p3 = reinterpret_cast<Unk_e930b0_Arg1**>(reinterpret_cast<u8*>(r2) - 0x8)[v1];
+                Unk_e930b0_Arg1* p3 =
+                    reinterpret_cast<Unk_e930b0_Arg1**>(reinterpret_cast<u8*>(r2) - 0x8)[v1];
                 p1 = p3;
             } else {
                 p1 = nullptr;
@@ -214,8 +249,18 @@ Unk_e930b0_Result* Unk_New::Unk_e930b0(void* a0) {
         r0->field_8 = p1;
         Unk_27e06b0 = 1;
         new (r0) Unk_23f4a68;
-        memset(reinterpret_cast<std::__1::vector<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>, Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(r0->field_50), 0, 0x18);
-        std::__1::vector<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>, Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>* p4 = reinterpret_cast<std::__1::vector<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>, Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(r0->field_50);
+        memset(reinterpret_cast<std::__1::vector<
+                   std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>,
+                   Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(
+                   r0->field_50),
+               0, 0x18);
+        std::__1::vector<
+            std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>,
+            Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>* p4 =
+            reinterpret_cast<std::__1::vector<
+                std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>,
+                Unk_2771620_Allocator<std::__1::unique_ptr<Unk_e931f0, Unk_23f4660_Deleter>>>*>(
+                r0->field_50);
         r0->field_68 = p1;
         r0->field_70 = 0;
         r0->field_78 = 0;

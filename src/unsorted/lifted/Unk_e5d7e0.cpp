@@ -1,12 +1,11 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_101b7c0;
 struct Unk_11061d0;
@@ -15,10 +14,15 @@ struct Unk_239a418_Handle;
 struct Unk_e3a840;
 struct Unk_e3a850;
 struct Unk_e3aca0;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -334,14 +338,19 @@ Unk_e5d7e0_Local48 Unk_e3acd0(void*);
 void* Unk_e3a850_call(const Unk_e3a850*);
 const Unk_e5d7e0_Table* Unk_e3b390(u64, void*, u32);
 Unk_239a418_Ref<void> Unk_101b8c0(void*, u32);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 u32* Unk_101b7c0_getField60(const Unk_101b7c0*);
 u16 Unk_101b810(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern u32 Unk_2771620;
 void Unk_11061d0_set(Unk_11061d0*);
 void Unk_1298170(void*, bool);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_27e0220_Data_0* Unk_27e0220;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -456,7 +465,8 @@ void Unk_e5d7e0(void* a0, u32 a1) {
         Unk_239a418_Ref<void> l2 = Unk_101b8c0(r0, v1);
         p3 = l2.m_ptr;
         if (p3 != nullptr) {
-            Unk_239a418_Ref<Unk_27e0a38> l3 = Unk_Lock<Unk_27e0a38>(static_cast<Unk_239a418_Handle*>(p3));
+            Unk_239a418_Ref<Unk_27e0a38> l3 =
+                Unk_Lock<Unk_27e0a38>(static_cast<Unk_239a418_Handle*>(p3));
             p4 = l3.m_ptr;
             if (p4 != nullptr) {
                 reinterpret_cast<Unk_e5d7e0_Local50_0_48*>(&p4->field_48)->vf2();
@@ -473,7 +483,7 @@ void Unk_e5d7e0(void* a0, u32 a1) {
             }
         }
     }
-    label0:;
+label0:;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_90_7b0_80_48*>(&p2->field_48)->vf3();
     }

@@ -88,7 +88,7 @@ extern Unk_5cfad0_Literal Unk_242e550 __attribute__((visibility("hidden")));
 void Unk_14ab810(const Unk_14aaec0_Parts*, const u64&, const u64&);
 void Unk_14ab740(const Unk_14aaec0_Parts*, const u64&, const u64&);
 void* Unk_12d2130(void*);
-void Unk_766730(void*, u32, u32);
+void Unk_766730(void*, u8, u8);
 void Unk_12d8f90(void*, void*);
 extern u8 Unk_1f327c0 __attribute__((visibility("hidden")));
 extern u8 Unk_1f32700 __attribute__((visibility("hidden")));

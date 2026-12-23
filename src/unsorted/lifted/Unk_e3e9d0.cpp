@@ -210,7 +210,8 @@ struct Unk_e3e9d0_Self_198_58 {
 };
 PKMN_OFFSET_ASSERT(Unk_e3e9d0_Self_198_58, field_48, 0x48);
 bool Unk_13083a0_check(const Unk_13083a0*);
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 namespace nn {
 namespace os {

@@ -48,7 +48,7 @@ struct Unk_850aa0_Local58 {
 PKMN_OFFSET_ASSERT(Unk_850aa0_Local58, field_0, 0x0);
 void* Unk_82aa50_getField48(const Unk_82aa50*);
 u8 Unk_82ccb0_getFieldb48(const Unk_82ccb0*);
-Unk_82ce80_Result* Unk_82ce80(void*, u32);
+Unk_82ce80_Result* Unk_82ce80(void*, u8);
 bool Unk_7ef2b0_call(void*);
 void Unk_850c30(void*, void*, void*);
 void* Unk_828dd0_getField13e0(const Unk_828dd0*);

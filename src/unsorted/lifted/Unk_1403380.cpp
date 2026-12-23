@@ -932,7 +932,7 @@ void Unk_14eea30(void*);
 void* Unk_e84250(void*, void*);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_1500c90(void*);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_24387f0 __attribute__((visibility("hidden")));

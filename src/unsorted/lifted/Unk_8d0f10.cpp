@@ -230,7 +230,7 @@ bool Unk_14e4120_check(const Unk_14e4120*);
 void Unk_14e4110_set(Unk_14e4110*);
 u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_762940_call(const Unk_762940*);
-void Unk_76bd60(u16, u8);
+void Unk_76bd60(u32, u32);
 u32 Unk_76bdf0(u8);
 void Unk_765830(void*, u32);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);

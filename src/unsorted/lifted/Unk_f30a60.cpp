@@ -187,7 +187,7 @@ struct Unk_f35ca0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_f35ca0_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_f35ca0_Self, field_8, 0x8);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_f33060(void*, u64, bool, bool, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 namespace nn {

@@ -6,7 +6,8 @@
 struct Unk_239a418;
 struct Unk_239a418_Handle;
 struct Unk_ea3d10;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -184,14 +185,15 @@ struct Unk_2417b28 {
 PKMN_OFFSET_ASSERT(Unk_2417b28, field_68, 0x68);
 struct Unk_23ea798 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_ce00e0());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_ce00e0());
+        return &type;
+    }
 };
 Unk_d28d20_Result* Unk_d28d20(void*);
 void* Unk_ea3d10_getField70Ptr(Unk_ea3d10*);
 bool Unk_ea4760(const void*, u64);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 bool Unk_135a1a0(Unk_239a418*, u64);
 bool Unk_14e0920(void*);
 bool Unk_d634d0();
@@ -260,7 +262,7 @@ void Unk_d8be40(void*, void* a1) {
         }
         p1_->field_18 |= 1;
     }
-    label0:;
+label0:;
     if (Unk_ea4760(static_cast<const void*>(r1), 0x400000000)) {
         p1_->field_18 |= 2;
     }
@@ -283,13 +285,16 @@ void Unk_d8be40(void*, void* a1) {
         reinterpret_cast<Unk_24ba668_Data_0_b8_58_48*>(&p10->field_48)->vf2();
     }
     {
-        Unk_239a418_Ref<Unk_2417b28> l0 = p10 != nullptr ? Unk_Lock<Unk_2417b28>(reinterpret_cast<Unk_239a418_Handle*>(p10)) : Unk_239a418_Ref<Unk_2417b28>();
+        Unk_239a418_Ref<Unk_2417b28> l0 =
+            p10 != nullptr ? Unk_Lock<Unk_2417b28>(reinterpret_cast<Unk_239a418_Handle*>(p10))
+                           : Unk_239a418_Ref<Unk_2417b28>();
         v1 = l0.m_ptr->field_68 == 0;
     }
     r3 = Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p9), 0x11f4e1cbde0eef6f);
     r4 = Unk_14e0920(Unk_Get(p1_->field_10->field_630));
     v2 = r4;
-    if (v1 != 0 && r3 && v2 != 0 && Unk_ea4760(static_cast<const void*>(r1), 0x800000000) && Unk_d634d0()) {
+    if (v1 != 0 && r3 && v2 != 0 && Unk_ea4760(static_cast<const void*>(r1), 0x800000000) &&
+        Unk_d634d0()) {
         p1_->field_18 |= 0x20;
     }
     if (p10 != nullptr) {

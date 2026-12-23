@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_5b4150_Name;
 struct Unk_5b9120;
@@ -69,13 +69,17 @@ PKMN_OFFSET_ASSERT(Unk_5be6b0, field_20, 0x20);
 extern "C" unsigned long strlen(const char*);
 
 // 0x71005b5720
-Unk_5b5720::Unk_5b5720(const Unk_5b9120& a0, const Unk_5b9120& a1, const Unk_5b4150_Name& a2, u64 a3) {
+Unk_5b5720::Unk_5b5720(const Unk_5b9120& a0,
+                       const Unk_5b9120& a1,
+                       const Unk_5b4150_Name& a2,
+                       u64 a3) {
     field_0 = *reinterpret_cast<u64*>(const_cast<Unk_5b9120*>(&a0));
     field_8 = *reinterpret_cast<u64*>(const_cast<Unk_5b9120*>(&a1));
     field_10 = reinterpret_cast<Unk_5b5720_Arg3*>(const_cast<Unk_5b4150_Name*>(&a2))->field_0;
     field_18 = reinterpret_cast<Unk_5b5720_Arg3*>(const_cast<Unk_5b4150_Name*>(&a2))->field_8;
     field_20 = reinterpret_cast<Unk_5b5720_Arg3*>(const_cast<Unk_5b4150_Name*>(&a2))->field_10;
-    Unk_5b5720_Self_28* p0 = reinterpret_cast<Unk_5b5720_Arg3*>(const_cast<Unk_5b4150_Name*>(&a2))->field_18;
+    Unk_5b5720_Self_28* p0 =
+        reinterpret_cast<Unk_5b5720_Arg3*>(const_cast<Unk_5b4150_Name*>(&a2))->field_18;
     field_28 = p0;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_5b5720_Self_28_48*>(&p0->field_48)->vf2();

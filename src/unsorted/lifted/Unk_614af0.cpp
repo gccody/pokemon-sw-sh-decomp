@@ -6,9 +6,20 @@
 
 struct Unk_615070_T;
 struct Unk_615170_T;
-template <typename> struct Unk_2771620_Allocator;
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_614af0_Self_18;
 struct Unk_614af0_Self_38;
 struct Unk_614af0_Self_b0;
@@ -52,7 +63,8 @@ struct Unk_614af0_Self_18_48 {
     virtual void vf1();
     virtual void vf2();
 };
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_length_error() const;
 };
 struct Unk_614af0_Self_38 {
@@ -81,10 +93,12 @@ struct Unk_614af0_Self_38 {
     virtual void vf22();
     virtual void vf23();
 };
-template <> struct std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>> {
+template <>
+struct std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>> {
     vector(const std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>&);
 };
-template <> struct std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>> {
+template <>
+struct std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>> {
     vector(const std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>>&);
 };
 struct Unk_614af0_Self_b0_48 {
@@ -164,7 +178,8 @@ u64 Unk_614af0(void* a0, void* a1) {
     if (p0 != nullptr) {
         reinterpret_cast<Unk_614af0_Self_18_48*>(&p0->field_48)->vf2();
     }
-    std::__1::__vector_base_common<true>* p1 = reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_20);
+    std::__1::__vector_base_common<true>* p1 =
+        reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_20);
     self->field_20 = 0;
     self->field_28 = 0;
     Unk_614af0_Self_38* p2 = p1_->field_38;
@@ -186,10 +201,20 @@ u64 Unk_614af0(void* a0, void* a1) {
         self->field_30 = (v0 - 1 >> 6) + 1;
         void* p3 = p1_->field_20;
         u64 v1 = p1_->field_28;
-        Unk_614c50(p1, p3, 0, reinterpret_cast<u64>(static_cast<u8*>(p3) + (v1 >> 3 & 0x1ffffffffffffff8)), v1 & 0x3f);
+        Unk_614c50(p1, p3, 0,
+                   reinterpret_cast<u64>(static_cast<u8*>(p3) + (v1 >> 3 & 0x1ffffffffffffff8)),
+                   v1 & 0x3f);
     }
-    new (reinterpret_cast<std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>*>(self->field_50)) std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>(*reinterpret_cast<std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>*>(p1_->field_50));
-    new (reinterpret_cast<std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>>*>(self->field_80)) std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>>(*reinterpret_cast<std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>>*>(p1_->field_80));
+    new (reinterpret_cast<std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>*>(
+        self->field_50))
+        std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>(
+            *reinterpret_cast<std::__1::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>*>(
+                p1_->field_50));
+    new (reinterpret_cast<std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>>*>(
+        self->field_80))
+        std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>>(
+            *reinterpret_cast<std::__1::vector<Unk_615170_T, Unk_2771620_Allocator<Unk_615170_T>>*>(
+                p1_->field_80));
     Unk_614af0_Self_b0* p4 = p1_->field_b0;
     self->field_b0 = p4;
     if (p4 != nullptr) {

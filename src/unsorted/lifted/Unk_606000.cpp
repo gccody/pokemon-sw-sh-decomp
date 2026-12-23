@@ -190,7 +190,7 @@ struct Unk_61c990_Self_170 {
 PKMN_OFFSET_ASSERT(Unk_61c990_Self_170, field_0, 0x0);
 u32 Unk_605a90(void*, void*, void*);
 void Unk_5f6f80(void*);
-void Unk_6115c0(void*, void*, void*, u32);
+void Unk_6115c0(void*, void*, void*, bool);
 
 // 0x7100606000
 u32 Unk_606000(void* a0, void* a1, void* a2, void* a3) {

@@ -1,15 +1,20 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_239a418;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -46,7 +51,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_23bc550;
 struct Unk_1319700_Arg1 {
     virtual void vf0();
@@ -188,7 +196,11 @@ PKMN_OFFSET_ASSERT(Unk_131d130_Self, field_18b8, 0x18b8);
 extern u32 Unk_2771620;
 bool Unk_135a1a0(Unk_239a418*, u64);
 u32 Unk_8e04c0(void*, u32);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -209,26 +221,30 @@ struct Unk_2771620_Scope {
 // 0x7101319700
 u32 Unk_1319700(u64 a0, void* a1, u32 a2, void* a3, u32 a4) {
     Unk_1319700_Arg1* p1_ = static_cast<Unk_1319700_Arg1*>(a1);
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
     u32 v5;
     if (a4 != 0) {
         u64 v0 = 0;
-        Unk_1319700_S0* p1 = reinterpret_cast<Unk_1319700_S0*>(reinterpret_cast<u8*>(static_cast<Unk_Stride<0x18>*>(reinterpret_cast<void*>(a0)) + a2) + 0x78);
+        Unk_1319700_S0* p1 = reinterpret_cast<Unk_1319700_S0*>(
+            reinterpret_cast<u8*>(static_cast<Unk_Stride<0x18>*>(reinterpret_cast<void*>(a0)) +
+                                  a2) +
+            0x78);
         u32 v1 = a2;
         do {
             u8 v2 = static_cast<u8*>(a3)[v0];
             bool v3;
             switch (v2) {
-            case 2:
-            case 5:
-            case 8: {
-                v3 = Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p0.m_ptr), 0xbf8cdf02032a1569);
-                break;
-            }
-            default: {
-                v3 = true;
-                break;
-            }
+                case 2:
+                case 5:
+                case 8: {
+                    v3 = Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p0.m_ptr), 0xbf8cdf02032a1569);
+                    break;
+                }
+                default: {
+                    v3 = true;
+                    break;
+                }
             }
             Unk_1319700_S0* p3;
             u32 v4;

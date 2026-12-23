@@ -173,7 +173,7 @@ void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_23a9c78 __attribute__((visibility("hidden")));
 u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_762940_call(const Unk_762940*);
-void Unk_76bc60(u16, u8);
+void Unk_76bc60(u32, u32);
 u32 Unk_76bcf0();
 u8 Unk_767170(void*);
 

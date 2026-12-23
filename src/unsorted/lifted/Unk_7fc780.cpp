@@ -41,7 +41,7 @@ bool Unk_7c56e0_check(const Unk_7c56e0*, u32);
 Unk_7cd1f0_Result* Unk_7cd1f0_get(const Unk_7cd1f0*);
 
 // 0x71007fc780
-void Unk_7fc780(void* a0, u32 a1, u32 a2, u8 a3) {
+void Unk_7fc780(void* a0, u32 a1, u32 a2, u32 a3) {
     Unk_7fc780_Self* self = static_cast<Unk_7fc780_Self*>(a0);
     self->field_1 = a1;
     self->field_3 = a2;

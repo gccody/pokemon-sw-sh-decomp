@@ -567,7 +567,8 @@ namespace detail {
 }  // namespace nn
 void Unk_c88ef0(void*);
 u32 Unk_d260c0_call();
-void Unk_c641e0(void*);
+struct Unk_c641e0_Self;
+void Unk_c641e0(Unk_c641e0_Self*);
 void Unk_c642d0(void*);
 
 // 0x7100d1ee90

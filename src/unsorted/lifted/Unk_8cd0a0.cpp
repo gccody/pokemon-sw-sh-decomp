@@ -102,7 +102,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 void Unk_1307dd0_call(void*, void*, bool);
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 void Unk_767570(void*, void*);
 extern u32 Unk_2771620;
 extern u8 Unk_27d18c0 __attribute__((visibility("hidden")));

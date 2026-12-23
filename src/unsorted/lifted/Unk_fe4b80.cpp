@@ -1,18 +1,24 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_239a418_Allocator;
 struct Unk_fe8810;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_23b8128;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_23b8128;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -105,7 +111,8 @@ struct Unk_fe4b80_Self_80 {
     virtual void vf23();
 };
 struct Unk_fe4b80_Self_a8_2a8;
-template <> struct Unk_23b8128<Unk_fe8810> {
+template <>
+struct Unk_23b8128<Unk_fe8810> {
     Unk_23b8128(Unk_239a418_Allocator*, u8);
     u64 _0[0x1];
     Unk_fe4b80_Self_80* field_8;
@@ -169,7 +176,11 @@ u8 Unk_6ae9d0(u64);
 void Unk_6d7610(void*, u64);
 Unk_fe4b80_Local38 Unk_fe9830(void*, u16, u64, bool);
 void Unk_fe6c80(void*, u16, bool);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern void* Unk_24ba170;
 struct Unk_2771620_Scope {
     struct Stack {

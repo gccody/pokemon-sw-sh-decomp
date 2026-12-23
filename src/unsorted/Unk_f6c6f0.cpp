@@ -18,13 +18,13 @@ Unk_14e6d50_Pair Unk_14e6d50_split(const Unk_14e6d50* self);
 void Unk_14e6550(u64 handle, void* arg, bool arg2, bool arg3);
 // Where the button with the pane `hash` is in the grid, and its size, in cells.
 void Unk_14e62c0(u64 handle, const u64& hash, Unk_14e62c0_Cell* cell, Unk_14e62c0_Cell* size);
-void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, bool value);
+void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, u32 value);
 
 // Its panes.
 void Unk_14e1a00(void* pane, bool value);
 void Unk_14e1a30(u64 pane, bool value);
 
-void Unk_e80580(u64 view, u32 arg1, u32 arg2);
+void Unk_e80580(u64 view, bool arg1, bool arg2);
 void Unk_f67840(Unk_23f4660* self, u64 arg1, const Unk_5cfaf0_Name& name, u64 arg3);
 
 // 0x7100f6c6f0

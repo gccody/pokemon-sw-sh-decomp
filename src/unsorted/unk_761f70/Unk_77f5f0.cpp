@@ -14,7 +14,7 @@ void Unk_770af0(void* data, u32 size, u32 key);
 
 // Selects the growth rate of a species' form, then reads the experience a
 // level needs (src/battle/battle_engine/Unk_7ee6b0.h).
-void Unk_76bd60(u16 species, u8 form);
+void Unk_76bd60(u32 species, u32 form);
 u32 Unk_76bdf0(u8 level);
 
 struct Unk_77f5f0_Global {

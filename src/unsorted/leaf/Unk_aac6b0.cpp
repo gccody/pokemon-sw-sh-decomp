@@ -151,7 +151,7 @@ PKMN_OFFSET_ASSERT(Unk_ab2040, field_300c, 0x300c);
 void Unk_ab2050(void*, u32, u32);
 
 // 0x7100ab2040
-void Unk_ab2040_call(Unk_ab2040* self, u64 value) {
+void Unk_ab2040_call(Unk_ab2040* self, u32 value) {
     Unk_ab2050(self, value, self->field_300c >> 0x1a);
 }
 

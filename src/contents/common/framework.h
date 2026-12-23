@@ -100,7 +100,7 @@ inline void Unk_ViewE807f0(Unk_23f4660* view, bool value) {
 }
 void Unk_e806b0(Unk_23f4660* view, bool visible, bool children);
 // tools/leafgen.py's placeholder, with the view as a u64.
-void Unk_e80580(u64 view, u32 arg1, u32 arg2);
+void Unk_e80580(u64 view, bool arg1, bool arg2);
 inline void Unk_e80580(Unk_23f4660* view, u32 arg1, u32 arg2) {
     Unk_e80580(reinterpret_cast<u64>(view), arg1, arg2);
 }

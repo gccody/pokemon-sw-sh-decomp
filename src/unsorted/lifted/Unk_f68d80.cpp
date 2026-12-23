@@ -254,7 +254,7 @@ extern u32 Unk_2771620;
 u64 Unk_f677f0(Unk_27e15e0*, u32);
 void Unk_14eead0(void*, u32, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 u64 Unk_14e1a30(u64, bool);
 void Unk_f6cd80(void*);
 

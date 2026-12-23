@@ -155,7 +155,7 @@ void Unk_16a41f0(void*);
 void Unk_16a40f0(void*);
 extern void* Unk_27fb2d8;
 u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
-bool Unk_16a5480(void*, u32);
+bool Unk_16a5480(void*, u8);
 void Unk_16aeb30(void*, u8, u8);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 void Unk_16aff40(void*);

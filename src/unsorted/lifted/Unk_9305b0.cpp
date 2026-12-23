@@ -416,7 +416,7 @@ namespace detail {
 void Unk_92e1a0_call(Unk_92e1a0*, bool);
 u32 Unk_82d9a0(u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_92d8f0(void*, void*, u64, u32, u32, u32, u32, u32, u8);
+void Unk_92d8f0(void*, void*, u64, u32, u32, u32, u32, u32, bool);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_92e140(void*);
 void Unk_930830(void*);

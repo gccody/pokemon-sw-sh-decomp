@@ -1055,7 +1055,7 @@ struct Unk_1126410_Arg1 {
     virtual void vf23();
 };
 struct Unk_241caa8 {
-    Unk_241caa8(void*, void*, u32);
+    Unk_241caa8(void*, void*, bool);
     u64 _0[0x1];
     Unk_1126410_Arg1* field_8;
     Unk_241caa8* field_10;

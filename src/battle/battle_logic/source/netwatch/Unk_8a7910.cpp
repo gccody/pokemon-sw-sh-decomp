@@ -51,8 +51,8 @@ bool Unk_896190(Unk_23b7ee8* self);
 u32 Unk_8961d0(Unk_23b7ee8* self, const u8** data);
 bool Unk_896220(Unk_23b7ee8* self, const u8* data, u32 size);
 void Unk_8965f0(Unk_23b7ee8* self);
-void Unk_896720(Unk_23b7ee8* self, u8 value, u8 clientId);
-u8 Unk_8969b0(Unk_23b7ee8* self, u8 clientId);
+void Unk_896720(Unk_23b7ee8* self, u8 value, u32 clientId);
+u8 Unk_8969b0(Unk_23b7ee8* self, u32 clientId);
 
 // 0x71008a7910
 Unk_8a7ab0_Handle::Unk_8a7ab0_Handle(u8 clientId,

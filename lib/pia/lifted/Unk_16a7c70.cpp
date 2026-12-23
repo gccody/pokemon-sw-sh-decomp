@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_16a7c70;
-struct Unk_16b6db0;
 namespace nn { namespace pia { namespace mesh { struct LeaveWithHostMigrationJob; } } }
 template <typename T>
 inline T Unk_Get(const T& member) {
@@ -47,44 +46,8 @@ struct Unk_16bfe80_Self {
 PKMN_OFFSET_ASSERT(Unk_16bfe80_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_16bfe80_Self, field_3c, 0x3c);
 PKMN_OFFSET_ASSERT(Unk_16bfe80_Self, field_44, 0x44);
-void Unk_16b6db0_call(Unk_16b6db0*);
-void Unk_16a3d70(void*);
-void Unk_16a3ed0(void*);
-void Unk_16a3f50(void*);
-void Unk_16a3fd0(void*);
-extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
 void* Unk_16540f0_get();
 void Unk_1654190(void*, u32);
-
-// 0x71016a3cb0
-u64 nn::pia::mesh::LeaveWithHostMigrationJob::CheckHostMigrationProcess() {
-    Unk_27fb2d8_Data_0* p0 = Unk_27fb2d8;
-    u32 v0 = p0->field_b8;
-    Unk_27fb2d8_Data_0_38* p1 = p0->field_38;
-    const char* p2;
-    if (p1->field_84 != 0) {
-        if (v0 == 2) {
-            Unk_16b6db0_call(reinterpret_cast<Unk_16b6db0*>(p1));
-            p1->field_48 = 1;
-            field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_16a3d70));
-            p2 = "LeaveWithHostMigrationJob::StartDisconnectStations";
-        } else {
-            field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_16a3ed0));
-            p2 = "LeaveWithHostMigrationJob::WaitHostMigrationProcess";
-        }
-    } else {
-        if (v0 == 2) {
-            field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_16a3f50));
-            p2 = "LeaveWithHostMigrationJob::SendStartMultiMigrationMessage";
-        } else {
-            field_30 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_16a3fd0));
-            p2 = "LeaveWithHostMigrationJob::SendStartMigrationMessage";
-        }
-    }
-    field_38 = 0;
-    field_40 = p2;
-    return 0;
-}
 
 // 0x71016a7c70
 void Unk_16a7c70_set(Unk_16a7c70*, u8 a1) {

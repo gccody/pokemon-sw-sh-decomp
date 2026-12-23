@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_239a418_Allocator;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -101,7 +102,8 @@ PKMN_OFFSET_ASSERT(Unk_122ce40_S1, field_188, 0x188);
 PKMN_OFFSET_ASSERT(Unk_122ce40_S1, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_122ce40_S1, field_198, 0x198);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_23a1be8 {
     u64 _0[0x9];
@@ -155,7 +157,8 @@ extern Unk_27ed1b0_Data Unk_27ed1b0 __attribute__((visibility("hidden")));
 // 0x710122ce40
 void Unk_122ce40(void* a0) {
     Unk_122ce40_Self* self = static_cast<Unk_122ce40_Self*>(a0);
-    Unk_122ce40_Self_60_50* p0 = reinterpret_cast<Unk_122ce40_Self_60_50*>(&self->field_60->field_50);
+    Unk_122ce40_Self_60_50* p0 =
+        reinterpret_cast<Unk_122ce40_Self_60_50*>(&self->field_60->field_50);
     void* r0 = p0->vf0();
     Unk_122ce40_S0* p1;
     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_241cb78::Unk_GetType())) {
@@ -163,10 +166,12 @@ void Unk_122ce40(void* a0) {
     } else {
         p1 = reinterpret_cast<Unk_122ce40_S0*>(reinterpret_cast<u64>(p0) - 0x50);
     }
-    Unk_239a418_Ref<Unk_122ce40_S1> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_122ce40_S1>&>(p1->field_3c0));
+    Unk_239a418_Ref<Unk_122ce40_S1> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_122ce40_S1>&>(p1->field_3c0));
     void* p3 = self->field_8;
     {
-        Unk_239a418_Ref<Unk_122ce40_S3> p4(reinterpret_cast<const Unk_239a418_Ref<Unk_122ce40_S3>&>(p1->field_340));
+        Unk_239a418_Ref<Unk_122ce40_S3> p4(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_122ce40_S3>&>(p1->field_340));
         p2.m_ptr->field_188 = p3;
         if (p4.m_ptr != nullptr) {
             reinterpret_cast<Unk_122ce40_S4*>(&p4.m_ptr->field_48)->vf2();
@@ -176,7 +181,9 @@ void Unk_122ce40(void* a0) {
         if (p5 != nullptr) {
             reinterpret_cast<Unk_122ce40_S4*>(&p5->field_48)->vf3();
         }
-        Unk_Assign(p2.m_ptr->field_198, Unk_239a418_Ref<Unk_23a1be8>(Unk_New().Create<Unk_23a1be8>(static_cast<Unk_239a418_Allocator*>(*&p2.m_ptr->field_188))));
+        Unk_Assign(p2.m_ptr->field_198,
+                   Unk_239a418_Ref<Unk_23a1be8>(Unk_New().Create<Unk_23a1be8>(
+                       static_cast<Unk_239a418_Allocator*>(*&p2.m_ptr->field_188))));
         Unk_68f670(p2.m_ptr->field_198, reinterpret_cast<u64>(p2.m_ptr->field_190));
     }
     p2.m_ptr->field_b8 = Unk_27ed1b0.field_8;
@@ -185,7 +192,8 @@ void Unk_122ce40(void* a0) {
     p2.m_ptr->field_b0 = v0;
     p2.m_ptr->field_c0 = 1;
     Unk_1211060(p2.m_ptr);
-    Unk_2423640* r2 = Unk_New().Create<Unk_2423640>(static_cast<Unk_239a418_Allocator*>(self->field_8));
+    Unk_2423640* r2 =
+        Unk_New().Create<Unk_2423640>(static_cast<Unk_239a418_Allocator*>(self->field_8));
     Unk_1180300(p1, Unk_ByValue(Unk_239a418_Ref<Unk_2423640>(r2)));
     {
         Unk_239a418_Ref<void> l0 = Unk_1180360(p1);

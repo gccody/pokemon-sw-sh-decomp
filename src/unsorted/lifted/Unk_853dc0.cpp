@@ -16,7 +16,7 @@ struct Unk_82ce80_Result {
 PKMN_OFFSET_ASSERT(Unk_82ce80_Result, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_82ce80_Result, field_8, 0x8);
 u8 Unk_82ccb0_getFieldb48(const Unk_82ccb0*);
-Unk_82ce80_Result* Unk_82ce80(void*, u32);
+Unk_82ce80_Result* Unk_82ce80(void*, u8);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
 u32 Unk_80b390(Unk_804630_Flow*, const Unk_7ee6b0*);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);

@@ -1,13 +1,17 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -75,7 +79,11 @@ PKMN_OFFSET_ASSERT(Unk_1514b70_Self, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_1514b70_Self, field_5e4, 0x5e4);
 PKMN_OFFSET_ASSERT(Unk_1514b70_Self, field_5e8, 0x5e8);
 PKMN_OFFSET_ASSERT(Unk_1514b70_Self, field_5f0, 0x5f0);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern u32 Unk_2771620;
 
 // 0x7101514b70

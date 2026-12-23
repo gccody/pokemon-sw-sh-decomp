@@ -71,7 +71,7 @@ struct Unk_f35a90_Self_0 {
 PKMN_OFFSET_ASSERT(Unk_f35a90_Self_0, field_88, 0x88);
 void Unk_f29990(void*, u32);
 void Unk_f280f0_set(const Unk_f280f0*, bool);
-void Unk_f2db00(void*, u32);
+void Unk_f2db00(void*, bool);
 void Unk_14e1a00(void*, bool);
 void Unk_f248d0_set(const Unk_f248d0*, bool);
 void Unk_f34b50(void*);

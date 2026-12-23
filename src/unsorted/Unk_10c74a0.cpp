@@ -9,7 +9,6 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
 
-
 struct Unk_2413c98_Field60 {
     u64 field_0 = 0;
     u64 field_8 = 0;

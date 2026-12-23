@@ -130,7 +130,7 @@ void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_eb6230(void*, u32);
 u32 Unk_f498c0_getField5cc(const Unk_f498c0*);
 void Unk_f3d800_setField6c(Unk_f3d800*, u32);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_f49830(Unk_f491c0_View*, bool);
 void Unk_f493e0(Unk_f491c0_View*, bool);
 Unk_f3d7e0_Result* Unk_f3d7e0_getField60(const Unk_f3d7e0*);

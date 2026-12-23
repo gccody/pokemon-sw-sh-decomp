@@ -609,7 +609,7 @@ struct Unk_960610 {
 };
 
 // 0x7100960610
-void Unk_960610_call(Unk_960610* self, u64 value, u32 /*unused*/) {
+void Unk_960610_call(Unk_960610* self, u32 value, u32 /*unused*/) {
     self->vf231(value);
 }
 

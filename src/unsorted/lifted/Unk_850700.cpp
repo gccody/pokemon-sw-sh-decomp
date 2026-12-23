@@ -10,7 +10,7 @@ struct Unk_82ccb0_Result {
 };
 PKMN_OFFSET_ASSERT(Unk_82ccb0_Result, field_54, 0x54);
 Unk_82ccb0_Result* Unk_82ccb0_getFieldb48(const Unk_82ccb0*);
-Unk_82ccb0_Result* Unk_82ce80(void*, u32);
+Unk_82ccb0_Result* Unk_82ce80(void*, u8);
 Unk_82ccb0_Result* Unk_7f7690(u32);
 Unk_82ccb0_Result* Unk_82cea0(void*, u8, u8);
 
