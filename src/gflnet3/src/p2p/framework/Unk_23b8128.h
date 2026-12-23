@@ -22,6 +22,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_65da00.h"
+#include "gflib3/Unk_Growth.h"
 #include "gflib3/Unk_New.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "gflnet3/src/p2p/framework/Unk_23b8590.h"
@@ -219,23 +220,24 @@ public:
     }
 
     // 0x710089a310
-    // NON_MATCHING: the 8/5 growth saturates as Unk_bb0bd0_Array's does (not
-    // recovered: 8 times the capacity when that overflows by less than 5
-    // times the range, all ones beyond).
     void push_back(T&& value) {
-        if (m_size < m_capacity) {
-            m_allocator.construct(end(), std::move(value));
+        T* data = m_data;
+        u64 size = m_size;
+        if (size < m_capacity) {
+            m_allocator.construct(data + size, std::move(value));
             ++m_size;
             return;
         }
         u64 max = m_allocator.field_8;
-        u64 n = m_size + 1;
+        u64 n = size + 1;
         if (max - m_capacity < n - m_capacity)
             abort();
-        u64 grow = std::max(n, std::min(m_capacity * 8 / 5, max));
+        u64 g = Unk_GrowCapacity(m_capacity);
+        g = g > max ? max : g;
+        u64 grow = n > g ? n : g;
         if (max < grow)
             abort();
-        T* pos = m_data + m_size;
+        T* pos = data + size;
         T* p = m_allocator.allocate(grow);
         Unk_89a460(p, grow, pos, 1, std::move(value));
     }
