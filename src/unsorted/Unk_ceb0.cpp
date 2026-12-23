@@ -27,12 +27,21 @@ Unk_d0c0_String Unk_d670(void*, void*);
 Unk_d0c0_String Unk_62b750(void*, void*, void*);
 Unk_d0c0_String Unk_62b800(void*, void*, void*);
 Unk_d0c0_String Unk_62b8b0(void*, void*);
+Unk_d0c0_String Unk_62c0b0(void*, void*, void*);
+Unk_d0c0_String Unk_62c160(void*, void*, void*);
+Unk_d0c0_String Unk_62c210(void*, void*);
 Unk_d0c0_String Unk_6564c0(void*, void*, void*);
 Unk_d0c0_String Unk_656570(void*, void*, void*);
 Unk_d0c0_String Unk_656620(void*, void*);
 Unk_d0c0_String Unk_96fe70(void*, void*, void*);
 Unk_d0c0_String Unk_96ff20(void*, void*, void*);
 Unk_d0c0_String Unk_96ffd0(void*, void*);
+Unk_d0c0_String Unk_130c4d0(void*, void*, void*);
+Unk_d0c0_String Unk_130c580(void*, void*, void*);
+Unk_d0c0_String Unk_130c630(void*, void*);
+Unk_d0c0_String Unk_14b2930(void*, void*, void*);
+Unk_d0c0_String Unk_14b29e0(void*, void*, void*);
+Unk_d0c0_String Unk_14b2a90(void*, void*);
 
 // A path with its extension replaced. The kind is the mount that the path is
 // in: for a path without its mount, the mount's name is put first.
@@ -140,11 +149,24 @@ template Unk_5e20_Path Unk_d260<Unk_d510, Unk_d5c0, Unk_d670>(char* const&, cons
 // 0x710062b4b0
 template Unk_5e20_Path Unk_d260<Unk_62b750, Unk_62b800, Unk_62b8b0>(char* const&, const char*, u32);
 
+// 0x710062be10
+template Unk_5e20_Path Unk_d260<Unk_62c0b0, Unk_62c160, Unk_62c210>(char* const&, const char*, u32);
+
 // 0x7100656220
 template Unk_5e20_Path Unk_d260<Unk_6564c0, Unk_656570, Unk_656620>(char* const&, const char*, u32);
 
 // 0x710096fbd0
 template Unk_5e20_Path Unk_d260<Unk_96fe70, Unk_96ff20, Unk_96ffd0>(char* const&, const char*, u32);
+
+// 0x710130c230
+template Unk_5e20_Path Unk_d260<Unk_130c4d0, Unk_130c580, Unk_130c630>(char* const&,
+                                                                       const char*,
+                                                                       u32);
+
+// 0x71014b2690
+template Unk_5e20_Path Unk_d260<Unk_14b2930, Unk_14b29e0, Unk_14b2a90>(char* const&,
+                                                                       const char*,
+                                                                       u32);
 
 // 0x710000ceb0 ("shader/primitive_renderer_shader.bnsh")
 template Unk_5e20_Path Unk_ceb0<Unk_d510, Unk_d5c0, Unk_d670>(const Unk_5e20_Path&,

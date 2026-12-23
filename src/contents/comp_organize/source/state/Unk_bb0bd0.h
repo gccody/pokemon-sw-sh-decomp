@@ -61,21 +61,31 @@ public:
 
     T* begin() { return m_data; }
     T* end() { return m_data + m_size; }
+    T& operator[](u64 index) { return m_data[index]; }
 
+    // Room for `n` elements: an insertion of none at the end.
     void reserve(u64 n) {
         if (n > m_capacity) {
             T* p = m_allocator.allocate(n);
-            T* out = p;
-            if (T* old = m_data) {
-                T* pos = old + m_size;
-                out = Move(old, pos, out);
-                out = Move(pos, old + m_size, out);
-                m_allocator.deallocate(m_data, m_capacity);
-            }
-            m_data = p;
-            m_size = out - p;
-            m_capacity = n;
+            MoveTo(p, n, end());
         }
+    }
+
+    // Moves the elements to `start`, with room for `capacity`: the ones before
+    // `pos`, then the ones from it.
+    void MoveTo(T* start, u64 capacity, T* pos) {
+        T* finish = start;
+        T* const old = m_data;
+        if (old) {
+            finish = Move(old, pos, finish);
+            finish = Move(pos, old + m_size, finish);
+            // the size is read before the allocator and the storage after it
+            u64 size = m_capacity * sizeof(T);
+            m_allocator.field_0->vf3(reinterpret_cast<u64>(m_data), size, alignof(T));
+        }
+        m_data = start;
+        m_size = finish - start;
+        m_capacity = capacity;
     }
 
     // NON_MATCHING: the return is laid out after the slow path, the original's before it.

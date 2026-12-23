@@ -23,7 +23,7 @@
 // Unk_5cfaf0_Name's), the characters and their count.
 class Unk_2399470 : public Unk_239a4c0 {
 public:
-    Unk_2399470() : field_58(0xcbf29ce484222645), field_60(""), field_68(0) {}
+    Unk_2399470();  // the static empty string's (src/unsorted/Unk_5e6770.h)
 
     void vf2() override;
 
@@ -112,12 +112,27 @@ class Unk_d0c0_String {
 public:
     Unk_d0c0_String() : m_ptr(nullptr) {}
     explicit Unk_d0c0_String(const char* str);  // 0x710000d0c0
+    Unk_d0c0_String(const Unk_d0c0_String& other) : m_ptr(other.m_ptr) {
+        if (m_ptr)
+            static_cast<Unk_239a4f8*>(m_ptr)->vf3();
+    }
     ~Unk_d0c0_String() { Release(); }
 
     Unk_d0c0_String& operator=(Unk_d0c0_String&& other) {
         Release();
         m_ptr = other.m_ptr;
         other.m_ptr = nullptr;
+        return *this;
+    }
+
+    // Holds `ptr`: its reference added, then stored, then the old one dropped.
+    Unk_d0c0_String& operator=(Unk_2399470* ptr) {
+        if (ptr)
+            static_cast<Unk_239a4f8*>(ptr)->vf3();
+        Unk_2399470* old = m_ptr;
+        m_ptr = ptr;
+        if (old)
+            static_cast<Unk_239a4f8*>(old)->vf4();
         return *this;
     }
 

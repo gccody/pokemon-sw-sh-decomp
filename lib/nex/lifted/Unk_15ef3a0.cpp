@@ -142,17 +142,19 @@ struct Unk_1611ec0_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_1611ec0_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1611ec0_Arg1, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1611ec0_Arg1, field_20, 0x20);
-struct Unk_244fbf8 {
-    virtual ~Unk_244fbf8();
+namespace nn { namespace nex {
+struct PseudoGlobalVariableRoot {
+    virtual ~PseudoGlobalVariableRoot();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    Unk_244fbf8();
+    PseudoGlobalVariableRoot();
     u8 _8[0x8];
 };
-struct Unk_24537f8 : Unk_244fbf8 {
+} }
+struct Unk_24537f8 : nn::nex::PseudoGlobalVariableRoot {
     virtual void vf7();
     ~Unk_24537f8();
     Unk_24537f8();
@@ -518,7 +520,7 @@ void Unk_1616910() {
 }
 
 // 0x7101616930
-Unk_24537f8::Unk_24537f8() : Unk_244fbf8() {
+Unk_24537f8::Unk_24537f8() : nn::nex::PseudoGlobalVariableRoot() {
     new (reinterpret_cast<nn::nex::CriticalSection*>(field_20)) nn::nex::CriticalSection(0x20000000, true);
     new (reinterpret_cast<u8*>(this) + 0x20) Unk_244f438;
     void* p0 = field_6c;
@@ -536,7 +538,7 @@ Unk_24537f8::Unk_24537f8() : Unk_244fbf8() {
     reinterpret_cast<nn::nex::CriticalSection*>(field_20)->operator=(*reinterpret_cast<nn::nex::CriticalSection*>(field_168));
     memcpy(p1, static_cast<const void*>(p3), 0xf8);
     field_10 = 0;
-    Unk_15cee20(&Unk_27f3828, reinterpret_cast<nn::nex::PseudoGlobalVariableRoot*>(this));
+    Unk_15cee20(&Unk_27f3828, this);
     if (Unk_244fbf0 >= 2) {
         vf2();
         return;
