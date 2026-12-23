@@ -7,10 +7,12 @@ address: `&Unk_27a0b18()`. Where the guard's symbol says which inline function o
 (`Unk_5e7640_String::Empty()`), that is what's called."""
 from __future__ import annotations
 
+import struct
 from dataclasses import dataclass
 
 from .ir import LiftError, Val
 from .labels import TYPES
+
 
 @dataclass(frozen=True)
 class Known:
@@ -58,6 +60,41 @@ UNSIGNED = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
 class Statics:
     """A part of shape.py's `Shaper`."""
 
+    def kept_over(self, b, guard):
+        """Values that clang keeps on the stack over the calls that construct a static (b: the block of the acquire):
+        as themselves. Next to an object of one byte, their slot looks like a part of that."""
+        n = next((i for i, v in enumerate(b.ops) if self.is_guard(v, "__cxa_guard_acquire", guard)), 0)
+        slots = {}
+        for v in b.ops[:n]:
+            to = self.resolve(v.a[0]) if v.op == "store" else None
+            if to is None or to.op != "local" or not v.imm[0]:
+                return
+            slots[(to.n, *v.imm[:2])] = v
+        if not slots:
+            return
+        near, work = {b}, [b]
+        while work and len(near) < 9:
+            for s in work.pop().succ:
+                if s not in near and all(p in near for p in s.pred):
+                    near.add(s)
+                    work.append(s)
+        loads = []
+        for c in self.f.blocks:
+            for v in c.ops:
+                if v.op == "load" and (k := (self.resolve(v.a[0]).n, *v.imm[:2])) in slots:
+                    if c not in near:
+                        return
+                    loads.append((c, v, k))
+        if {k for _, _, k in loads} != set(slots):
+            return
+        for v in slots.values():
+            to = self.resolve(v.a[0])
+            to.imm = to.imm[0], min(to.imm[1], v.imm[0])
+        for c, v, k in loads:
+            c.ops.remove(v)
+            v.op, v.a, v.imm = "copy", [slots[k].a[1]], None
+        b.ops = b.ops[n:]
+
     def static_guard(self, a):
         """The static whose guard the block a tests: (its address, the guard's load, the guard's address, the block of
         the acquire, the first block of the construction, the join)."""
@@ -70,6 +107,7 @@ class Statics:
             return None
         guard += load.imm[0]
         join, b = a.succ if c.imm[1] else a.succ[::-1]
+        self.kept_over(b, guard)
         if b.pred != [a] or b.term[0] != "cond" or not self.guard_call(b, "__cxa_guard_acquire", guard):
             return None
         t = self.resolve(b.term[1])
@@ -128,7 +166,7 @@ class Statics:
         if k is not None:
             at, how = guard - k.size, (k.cls, k, None)
         else:
-            c = self.static_count(ops)
+            c = self.static_count(ops) or self.static_values(ops, self.direct(load.a[0]))
             if c is None:
                 return False
             at, how = c
@@ -170,6 +208,59 @@ class Statics:
                 self.resolve(x.a[1]).op != "const" or self.resolve(x.a[1]).imm != 1 or self.address_of(out.a[0]) in (None, counter):
             return None
         return self.address_of(out.a[0]), (UNSIGNED[size], "%s++", self.resolve(n.a[0]))
+
+    def direct(self, v):
+        """Whether v is an address in this module that isn't read from the GOT: of something no other source sees."""
+        v = self.resolve(v)
+        return v.op == "addr" or v.op == "add" and self.resolve(v.a[0]).op == "addr"
+
+    def static_values(self, ops, own):
+        """`static const Color black(0.0f, 0.0f, 0.0f, 255.0f);`, of a class whose constructor isn't constexpr: (its
+        address, (None, its members, whether it's this source's `own`))."""
+        out = []
+        for v in ops:
+            at = self.address_of(v.a[0]) if v.op == "store" else None
+            x = self.resolve(v.a[1]) if at is not None else None
+            if x is None or x.op not in ("const", "vconst", "fconst") or v.imm[2]:
+                return None
+            at, size = at + v.imm[0], v.imm[1]
+            if x.op == "const" and size <= 8:
+                out.append((at, size, x.imm & (1 << 8 * size) - 1))
+            elif x.op == "vconst" and size == len(x.imm):
+                out.append((at, size, x.imm))
+            else:
+                return None
+        out.sort()
+        if not out or any(a[0] + a[1] > b[0] for a, b in zip(out, out[1:])) or out[-1][0] - out[0][0] > 0x80:
+            return None
+        return out[0][0], (None, tuple((at - out[0][0], size, x) for at, size, x in out), own)
+
+
+def member(off, size, x):
+    """(the type, the value) of a static's member: a float where that's a short one."""
+    if isinstance(x, bytes):
+        lanes = [member(0, 4, y) for y in struct.unpack(f"<{size // 4}I", x)]
+        floats = any(t == "f32" for t, _ in lanes)
+        return f"{'float' if floats else 'uint'}32x{size // 4}_t", ", ".join(
+            "0.0f" if floats and t != "f32" and v == "0" else v for t, v in lanes)
+    f = struct.unpack("<f", struct.pack("<I", x))[0] if size == 4 and x else 0.0
+    if f and 1e-6 < abs(f) < 1e6:
+        t = f"{f:.9g}"
+        t = next(k for k in (f"{f:.{n}g}" for n in range(1, 10)) if struct.pack("<f", float(k)) == struct.pack("<f", f)) or t
+        return "f32", (t if "." in t or "e" in t else t + ".0") + "f"
+    return UNSIGNED[size], hex(x) if x > 9 else str(x)
+
+
+def values(name, members, own):
+    """The class of a static and the inline function around it."""
+    some = [(off, *member(off, size, x)) for off, size, x in members]
+    # zeros beside floats are floats
+    if any(t == "f32" for _, t, _ in some):
+        some = [(off, "f32", "0.0f") if t == "u32" and x == "0" else (off, t, x) for off, t, x in some]
+    fields = "".join(f"    {t} field_{off:x};\n" for off, t, _ in some)
+    inits = ", ".join(f"field_{off:x}{f'{{{x}}}' if t[-2:] == '_t' else f'({x})'}" for off, t, x in some)
+    return (f"struct {name}_Value {{\n    {name}_Value() : {inits} {{}}\n{fields}}};\n"
+            f"{'static ' if own else ''}inline {name}_Value& {name}() {{\n    static {name}_Value value;\n    return value;\n}}")
 
 
 def text(name, ty, init):

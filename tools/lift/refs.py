@@ -452,7 +452,7 @@ class Refs:
                 else:
                     held[at.n] = v.op != "release"
             self.moves_of(b)
-        if self.picks():
+        if self.o["picks"] and self.picks():
             self.merge_chains(clean=False)
             self.order()
         for at in [*slots.values(), *self.labelled.values()]:
