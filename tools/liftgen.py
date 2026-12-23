@@ -42,7 +42,7 @@ import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift import arranged, callmembers, edits, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
-from lift.beside import merged, parted, path, picks, shows, units  # noqa: E402
+from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
@@ -752,7 +752,7 @@ BESIDE: dict = {}       # (address, options) -> its (declarations, function), of
 def beside(opts) -> dict:
     """{address: (declarations, function)} of what the options `with` define beside the function."""
     out = {}
-    for a, how in (opts or {}).get("with", ()):
+    for a, how in flat((opts or {}).get("with", ())).items():
         key = a, how
         if key not in BESIDE:
             last = LAST[0]
@@ -955,7 +955,7 @@ INLINED = 96        # bytes: a smaller callee would be inlined if it were in the
 
 
 def callee_job(x):
-    """(address, its options), None where the lifter doesn't match it or its body shows its callers nothing."""
+    """(address, its options, whether it matches), options None where its body shows its callers nothing."""
     addr, area = x
     BESIDE.clear()
     for QUICK[0] in (True, False):          # every spelling only of one whose body tells something
@@ -968,29 +968,36 @@ def callee_job(x):
             ir = subprocess.run([*model_command(area), "-S", "-emit-llvm", "-o", "-", str(src)], capture_output=True, text=True, cwd=d)
         if not shows(ir.stdout):
             break
-        if r[0] and not {"typed", "wider", "widths"} & {*r[4]}:
-            return addr, tuple(sorted(r[4].items()))
-    return addr, None
+        if {"typed", "wider", "widths", "instance"} & {*r[4]} or "edits" in r[4] and not r[0]:
+            continue
+        how = tuple(sorted(r[4].items()))
+        if r[0] or not QUICK[0] and r[1] >= 0.5:
+            return addr, how, r[0]
+    return addr, None, False
 
 
-def callees(cands, areas, jobs, near=0x10000) -> dict[int, tuple]:
-    """{address: options} of the matching functions near the ones that call them (`cands`) whose bodies show clang
-    something, from build/cache/lift-beside.pickle and what that lacks."""
+def callees(cands, areas, jobs, near=False, reach=0x10000) -> dict[int, tuple]:
+    """{address: options} of the matching functions close to the ones that call them (`cands`) whose bodies show clang
+    something, from build/cache/lift-beside.pickle and what that lacks. `near`: also of those that don't match."""
     from common import CACHE
     path = CACHE / "lift-beside.pickle"
     have = pickle.loads(path.read_bytes()) if path.exists() else {}
-    want = {t for a, _ in cands for t in called_addresses(a) if abs(t - a) < near and t != a and (r := ENV.by_addr.get(t - BASE)) and r.sword_size >= INLINED
-            and r.status == "O" and r.scope == "common"}
-    todo = [(a, area_at(areas, a)) for a in sorted(want - have.keys())]
+    want = set()
+    for a, _ in cands:
+        for t in called_addresses(a):
+            row = ENV.by_addr.get(t - BASE)
+            if t != a and abs(t - a) < reach and row and row.scope == "common" and row.sword_size >= INLINED and (near or row.status == "O"):
+                want.add(t)
+    todo = [(a, area_at(areas, a)) for a in sorted(want) if a not in have or not have[a][1] and ENV.by_addr[a - BASE].status == "O" and have[a][0]]
     for _, area in todo:
         model_command(area)
     with multiprocessing.Pool(jobs) as pool:
-        for i, (a, how) in enumerate(pool.imap_unordered(callee_job, todo, chunksize=4)):
+        for i, (a, *how) in enumerate(pool.imap_unordered(callee_job, todo, chunksize=4)):
             have[a] = how
             if i % 500 == 499 or i == len(todo) - 1:
                 path.write_bytes(pickle.dumps(have))
                 print(f"callees: {i + 1}/{len(todo)}", flush=True)
-    return {a: have[a] for a in want if have[a] is not None}
+    return {a: have[a][0] for a in want if have[a][0] is not None and (near or have[a][1])}
 
 
 def attempt_beside(addr: int, area: str, r, some: dict, budget: int):
@@ -1010,7 +1017,7 @@ def attempt_beside(addr: int, area: str, r, some: dict, budget: int):
             return [c and c.replace(_TRAP_BRK, _TRAP_NX) for c in search.batch(ts, model_command(area), area, Path(d), names)]
 
         first = codes([r[3]])[0]
-        got = codes([*texts.values()], {path(ENV.symbol(a)) for a, _ in texts})
+        got = codes([*texts.values()], {path(ENV.symbol(a)) for a in flat(texts)})
     if first is None:
         return addr, r
     alone = {x[0]: target.score(c) for x, c in zip(texts, got) if c is not None and c != first}
@@ -1038,7 +1045,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
     small = len(code) <= 4 * search.SMALL           # one other instruction changes most of the score
     target = search.Target(code)
     cmd = model_command(area)
-    others = {path(ENV.symbol(a)) for a, _ in given.get("with", ())}
+    others = {path(ENV.symbol(a)) for a in flat(given.get("with", ()))}
 
     def lifted(opts):
         """(text, emitter) of one variant."""
@@ -1545,8 +1552,8 @@ def besides(found: dict, have: dict) -> dict[int, frozenset]:
     out: another source defines it, or its file has a function that needs it there."""
     out = {}
     for a in sorted(found):
-        some = found[a].get("with", ())
-        for b, _ in some:
+        some = flat(found[a].get("with", ()))
+        for b in some:
             p = have.get(b)
             row = ENV.by_addr[b - BASE]
             if p is None and row.status != "U":
@@ -1558,11 +1565,11 @@ def besides(found: dict, have: dict) -> dict[int, frozenset]:
             del found[a]
             break
         else:
-            if some:
-                out[a] = frozenset(b for b, _ in some)
-    for a in out:
-        found.update({b: dict(how) for b, how in found[a]["with"]})
-    return out
+            for x in (a, *some) if some else ():
+                out[x] = out.get(x, frozenset()) | frozenset(some) & called_addresses(x)
+    for a in [a for a in out if a in found]:
+        found.update({b: dict(how) for b, how in flat(found[a].get("with", ())).items()})
+    return {a: x for a, x in out.items() if x}
 
 
 def cmd_write(args) -> int:
@@ -1685,6 +1692,7 @@ def cmd_write(args) -> int:
             group.append(f)
     todo = [f for g in groups.values() for f in g]
     names, kept, why = {}, [], {}
+    near = {b for a in needs for b in needs[a] if b not in alone and ENV.by_addr[b - BASE].status == "U"}
     while todo:
         for f in todo:
             f.dir.mkdir(parents=True, exist_ok=True)
@@ -1692,10 +1700,15 @@ def cmd_write(args) -> int:
             f.path.write_text(f.text(), encoding="utf-8", newline="\n")
         clang_format([f.path for f in todo])
         again = []
+        rough: dict[int, str] = {}      # address -> what differs, of the unmatched callees that stay
         with multiprocessing.Pool() as pool:
             jobs = [(f.path, f.area, {a: found[a] for a, _, _, _ in f.funcs}) for f in todo]
             for f, (err, syms, results) in zip(todo, pool.imap(_check_file, jobs, chunksize=4)):
                 bad = {a for a, e in results.items() if e}
+                for a in bad & near if args.near else ():       # there for a caller's sake
+                    if any(a in f.beside[b] for b in f.defs - bad) and "compiled" not in results[a]:
+                        rough[a] = f"{results[a].split(';')[0]} (lifted; what calls it here needs its body)"
+                bad -= rough.keys()
                 why.update({a: f"{f.path.name}: {results[a]}" for a in bad})
                 if err:
                     print(f"{f.path.name} ({len(f.funcs)} functions): {err}")
@@ -1703,6 +1716,10 @@ def cmd_write(args) -> int:
                 if not err and not bad:
                     kept.append(f)
                     names.update(syms)
+                    for a in f.defs & rough.keys():
+                        ENV.by_addr[a - BASE].status = "M"
+                        text = f.path.read_text(encoding="utf-8").replace(f"// {a:#x}\n", f"// {a:#x}\n// NON_MATCHING: {rough[a]}\n")
+                        f.path.write_text(text, encoding="utf-8", newline="\n")
                     continue
                 f.path.unlink()
                 # without what doesn't match; a file that doesn't compile in two halves
@@ -1873,14 +1890,16 @@ def main(argv=None) -> int:
         p.add_argument("--seed", type=int, default=0)
         p.add_argument("--quick", action="store_true", help="the first few variants only: to see what comes near")
         p.add_argument("--plain", action="store_true", help="destructors as free functions: when the class's thunks don't match")
-        p.add_argument("--beside", action="store_true", help="near misses with their matching callees defined in the same "
-                       "file, too (lift/beside.py)")
+        p.add_argument("--beside", nargs="?", const="matching", choices=("matching", "near"), help="near misses with their "
+                       "matching callees defined in the same file, too (lift/beside.py); near: with any callee")
         p.add_argument("--whole", action="store_true", help="the functions, matched or not, whose class's vtable brings "
                        "undecompiled ones, each in its class declared whole (lift/classes.py)")
         p.add_argument("--jobs", type=int, default=os.cpu_count())
         p.add_argument("--out", type=Path)
     p = sub.add_parser("write")
     p.add_argument("results", type=Path, nargs="+")
+    p.add_argument("--near", action="store_true", help="functions that match beside a callee that doesn't (yet), too: the "
+                   "callee is written as NON_MATCHING, status M")
     p = sub.add_parser("unwrite")
     p.add_argument("addresses", type=Path, help="a file of addresses")
     p = sub.add_parser("refine")
@@ -1950,7 +1969,7 @@ def main(argv=None) -> int:
     results = {}
     BUDGET[0], PLAIN[0], QUICK[0] = args.climb, args.plain, args.quick
     if args.beside:
-        CALLEES[0] = callees(cands, AreaMap(read_areas_csv(), "sword"), args.jobs)
+        CALLEES[0] = callees(cands, AreaMap(read_areas_csv(), "sword"), args.jobs, args.beside == "near")
     # what's loaded stays, so the workers' collector needn't look at it (nor copy its pages)
     gc.collect()
     gc.freeze()
