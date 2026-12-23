@@ -88,7 +88,22 @@ def cases(text: str) -> str:
     return PICKED.sub(switch, text)
 
 
-SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases}
+FLAG = re.compile(r"^ +(?:\w+ )?(v\d+) = (!\w+|\w+ [!=]= \w+);\n", re.M)
+
+
+def flags(text: str) -> str:
+    """The comparison or `!` that a number used more than once holds, at each use: clang makes one of it again, but where
+    the first use is."""
+    for v, what in FLAG.findall(text):
+        rest = re.sub(rf"^ +\w+ {v};\n", "", text, count=1, flags=re.M)
+        rest = re.sub(rf"^ +(?:\w+ )?{v} = {re.escape(what)};\n", "", rest, count=1, flags=re.M)
+        if len(re.findall(rf"\b{v}\b", rest)) > 1 and not re.search(rf"\b{v} = |&{v}\b", rest):
+            rest = re.sub(rf"\b{v} != 0", what if what[0] == "!" else f"({what})", rest)
+            text = re.sub(rf"\b{v}\b", f"({what})", rest)
+    return text
+
+
+SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags}
 
 
 def spelled(text: str, names: str) -> str:
