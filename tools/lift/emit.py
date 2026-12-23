@@ -1745,6 +1745,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         ty, init, counter = self.shape.once[at]
         if isinstance(init, statics.Known):
             return self.known_static(init)
+        if ty is None:
+            name = f"Unk_{at - self.env.base:x}"
+            self.statics[name] = statics.values(name, init, counter)
+            return f"&{name}()", 15, name + "_Value*"
         g = self.data(counter.imm)
         if g[0] != "sym" or "::" in g[1]:
             raise LiftError("static local's counter")
@@ -4934,7 +4938,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.vector_struct:
             d.raw["Unk_Vector"] = vectors.STRUCT
         if self.vector_struct or any(v.w == 16 or v.vt in vectors.SHORT for v in self.vals) or any(
-                "float32x" in t for t in (*self.sig.params, *d.ext.values())):
+                "32x4_t" in t for t in (*self.sig.params, *d.ext.values(), *map(str, self.statics.values()))):
             d.includes.add("<arm_neon.h>")
         if self.math:
             d.includes.add(f'"{rotations.HEADER}"')

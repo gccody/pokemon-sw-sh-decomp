@@ -16,6 +16,7 @@ import re
 
 STRIDE = "template <u32 N> struct Unk_Stride { u8 _0[N]; };"
 START = re.compile(r"\(static_cast<s64>\(")
+NARROW = re.compile(r"static_cast<u32>\((?=.* >> (0x[0-9a-f]+|\d+)\) \* (0x[0-9a-f]{8})\b)")
 SHIFT = re.compile(r" >> (0x[0-9a-f]+|\d+)\) \* (0x[0-9a-f]{16})\b")
 WORD = "reinterpret_cast<u64>("
 
@@ -61,6 +62,25 @@ def distances(func: str) -> str | None:
         x, y = (pointer(s, odd << int(k[1], 0)) for s in both)
         out += func[pos:m.start()] + f"static_cast<u64>({x} - {y})"
         pos = k.end()
+    wide = out + func[pos:]
+    return narrow(wide) or (wide if pos else None)
+
+
+def narrow(func: str) -> str | None:
+    """The same where only the low half of the number is used: `static_cast<u32>(end - begin >> 3) * 0xaaaaaaab`."""
+    out, pos = "", 0
+    for m in NARROW.finditer(func):
+        end = closing(func, m.end() - 1)
+        if m.start() < pos or end < 0 or (k := re.match(r"\) \* (0x[0-9a-f]{8})\b", func[end:])) is None or \
+                (shift := re.search(r" >> (0x[0-9a-f]+|\d+)$", func[m.end():end])) is None:
+            continue
+        if not (inverse := int(k[1], 16)) & 1 or (odd := pow(inverse, -1, 1 << 32)) >= 1 << 16:
+            continue
+        if (both := sides(func[m.end():m.end() + shift.start()])) is None:
+            continue
+        x, y = (pointer(s, odd << int(shift[1], 0)) for s in both)
+        out += func[pos:m.start()] + f"static_cast<u32>({x} - {y})"
+        pos = end + k.end()
     return out + func[pos:] if pos else None
 
 

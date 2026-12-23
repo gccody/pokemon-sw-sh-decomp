@@ -129,7 +129,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -451,6 +451,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             return False
         guard += load.imm[0]
         join, b = a.succ if c.imm[1] else a.succ[::-1]
+        self.kept_over(b, guard)
         if b.pred != [a] or b.term[0] != "cond" or not self.guard_call(b, "__cxa_guard_acquire", guard):
             return False
         t = self.resolve(b.term[1])
@@ -581,7 +582,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         def visit(v, blk, n):
             """v as it's used at n in blk."""
             v = self.resolve(v)
-            at = v.imm if v.op in ("got", "addr") else None
+            at = self.address_of(v)
             if at in got:
                 g = before(at, blk, n)
                 if g is not None:

@@ -4720,7 +4720,8 @@ References and what's made to be held by one:
   the constructor is called with, a `T*` of the class that is made (`{"raw_memory": "own"}`).
 - **The number of elements between two addresses** (`distances.py`). `asr` and `mul` by the inverse of an odd
   number is the difference of two pointers to elements of that size. Written with integers it is a product like
-  any other, whose constant clang puts elsewhere or makes negative (`{"distances": False}`).
+  any other, whose constant clang puts elsewhere or makes negative (`{"distances": False}`). The same goes for the
+  low half alone (`static_cast<u32>(end - begin >> 3) * 0xaaaaaaab`).
 - **Two slots of the frame exchanged** (`{"nested": "all" | "last" | "first"}`, nested.py). A temporary gets its slot
   before those that its initialiser needs, a variable after those of the variables before it: `f(Lock(Get().m_ptr).m_ptr)`
   against a variable for each. The objects of an inlined function come before the caller's, whatever the order in
@@ -4737,6 +4738,18 @@ References and what's made to be held by one:
   constants go up by the same step are a `for` with a known count. The code differs from that of the rounds written
   one by one, as clang unrolls late. The first round of a sum (`u16 v = a[0];`) and the last (`return a[9] != 0;`)
   look different and belong to it. Every search tries these loops, whatever the score without them.
+- **Elements moved down** (`shifts.py`). An inlined `erase` subtracts and compares with one `subs`, counts with `asr` and
+  calls `memmove`: `end = std::move(at + 1, end, at)`. With the count, the test and the call written out, clang keeps
+  another count for the end.
+- **A static made of constants** (`statics.py`). `static const Color black(0, 0, 0, 255);` has a guard when the
+  class's constructor isn't `constexpr`, though what runs under the guard only stores constants: a
+  `Unk_<addr>_Value` with such a constructor. A static addressed with `adrp`+`add` and not through the GOT is this
+  source's own (`static inline`). clang puts all of a source's own statics into one object, so such functions may
+  only match when all that use its statics are in one file.
+- **A table's field read as two types** (`tables.py`). The FlatBuffers table is one of two kinds, told by another
+  field or by the caller: the class gets `field_6` and `field_6_u32`.
+- **A jump past an object's declaration** (`dead.py`). What stands after a loop without a `break` goes, and statements
+  after a block that end with a jump back into it belong to the block: the object is alive in them.
 - **The order of a constructor's statements** (`arranged.py`). Members with initialisers of their own, those of a
   parent whose vptrs were dead and assignments in the body aren't in the order of their offsets, and the code shows
   little of it. From the near misses `arrange` moves one statement at a time and keeps what helps. It does the

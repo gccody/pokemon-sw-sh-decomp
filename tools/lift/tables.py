@@ -27,6 +27,7 @@ element it means, and makes the values `fb` of them, whose `imm` begins with wha
 Then the tests go. `Accessors` (a part of emit.py's `Emitter`) writes the tables' classes, as flatc does."""
 from __future__ import annotations
 
+import re
 import struct
 
 from .ir import RETS, LiftError, Val
@@ -1471,8 +1472,7 @@ class Accessors:
             return f"{b}->{what}()", 16, self.tname(self.node(v))
         if what in ("ptr", "struct", "field"):
             r = self.fb_result(v) if what != "field" else self.fb_number(*imm[1:4])
-            self.fb_accessor(v, r)
-            return f"{b}->field_{imm[0]:x}()", 16, r
+            return f"{b}->{self.fb_accessor(v, r)}()", 16, r
         if what == "has":
             return f"{b}->CheckField({imm[0]:#x})", 16, "bool"
         if what == "offset":
@@ -1488,7 +1488,8 @@ class Accessors:
         return f"{b}->Get({i[0]})", 16, self.fb_number(*imm) if what == "item" else self.fb_result(v)
 
     def fb_accessor(self, v, r):
-        """The function of its table's class that v calls."""
+        """The function of its table's class that v calls. One that's read as two types (a table of either kind, told by
+        another field or by the function's caller) has one for each: `field_6` and `field_6_u32`."""
         what, f, *more = v.imm
         if what == "field":
             size, signed, fp, d = more
@@ -1501,8 +1502,12 @@ class Accessors:
         else:
             text = f"Get{'Pointer' if what == 'ptr' else 'Struct'}<{r}>({f})"
         x = self.fb_methods.setdefault(self.fb_names[id(self.struct(v.a[0]))], {})
-        if x.setdefault(f, (r, text)) != (r, text):
-            raise LiftError(f"a table's field of two types {(x[f], (r, text))}")
+        name = f"field_{f:x}"
+        if x.setdefault(name, (f, r, text)) != (f, r, text):
+            name = f"field_{f:x}_{re.sub(r'const |flatbuffers::|[^0-9A-Za-z_]+', '', r)}"
+            if x.setdefault(name, (f, r, text)) != (f, r, text):
+                raise LiftError(f"a table's field of two types {(x[name], (r, text))}")
+        return name
 
     def fb_declare(self, d):
         """The tables' classes, before everything else."""
@@ -1519,7 +1524,8 @@ class Accessors:
         out = [f"struct {n};" for n in sorted({*names, *structs})]
         for nm in names[::-1]:
             out.append(f"struct {nm} : flatbuffers::Table {{")
-            out += [f"    {r} field_{f:x}() const {{ return {text}; }}" for f, (r, text) in sorted(self.fb_methods.get(nm, {}).items())]
+            out += [f"    {r} {name}() const {{ return {text}; }}"
+                    for name, (_, r, text) in sorted(self.fb_methods.get(nm, {}).items(), key=lambda x: (x[1][0], x[0]))]
             out.append("};")
         d.raw[f"{names[0] if names else 'Unk_Tables'}s"] = "\n".join(out)
 

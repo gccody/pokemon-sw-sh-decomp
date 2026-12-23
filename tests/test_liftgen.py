@@ -3590,6 +3590,9 @@ def test_number_of_elements_between_two_addresses():
     # elements of 0x58 bytes: clang shifts by three and multiplies by the inverse of eleven
     assert distances("v0 = (static_cast<s64>(reinterpret_cast<u64>(p1) - v0) >> 3) * 0x2e8ba2e8ba2e8ba3;") == (
         "v0 = static_cast<u64>(reinterpret_cast<Unk_Stride<0x58>*>(p1) - reinterpret_cast<Unk_Stride<0x58>*>(v0));")
+    assert distances("v0 = static_cast<u32>(reinterpret_cast<u64>(p1) - v0 >> 3) * 0xaaaaaaab;") == (
+        "v0 = static_cast<u32>(reinterpret_cast<Unk_Stride<0x18>*>(p1) - reinterpret_cast<Unk_Stride<0x18>*>(v0));")
+    assert distances("v0 = static_cast<u32>(v1 - v0 >> 3) * 0x9e3779b1;") is None
     assert distances("(static_cast<s64>(v1 - v0) >> 3) * 0x9e3779b97f4a7c15;") is None        # not an inverse of a size
     assert distances("(static_cast<s64>(v1 - v0 - 8) >> 3) * 0x2e8ba2e8ba2e8ba3;") is None    # not one difference
 
@@ -7070,3 +7073,122 @@ def test_bytes_that_virtual_functions_take():
     if "vf2(u8)" in decls:
         assert "vf2(u32)" in lift(words, ["void*", "u32"], opts={"vargs": "u32"})[0]
         assert "vf2(bool)" in lift(words, ["void*", "u32"], opts={"vargs": "bool"})[0]
+
+
+def test_static_made_of_constants():
+    # static Value value (two u64 of zero, by a constructor that isn't constexpr); u64 f(u64 a) { return Get().field_8 + a; },
+    # with a kept on the stack over the calls that construct it
+    words = [0xA9BE7BFD, 0x910003FD, 0x90000008, 0xF9400108, 0x08DFFD08, onto(0x36000008, 5, 12), 0x90000008, 0xF9400508, 0xF9400508,
+             0x8B000100, 0xA8C27BFD, RET, str_x(0, 31, 0x10), 0x90000000, 0xF9400000, bl(15, CALLEE), 0x2A0003E8, 0xF9400BE0,
+             onto(0x34000008, 18, 6), 0x90000008, 0xF9400508, 0xA9007D1F, 0x90000000, 0xF9400000, bl(24, CALLEE + 0x10), 0xF9400BE0, b(-20)]
+    plt = {CALLEE - BASE: "__cxa_guard_acquire", CALLEE + 0x10 - BASE: "__cxa_guard_release"}
+    callees = {CALLEE: Sig("__cxa_guard_acquire", ["void*"]), CALLEE + 0x10: Sig("__cxa_guard_release", ["void*"])}
+    text, func = lift(words, ["u64"], callees=callees, got={ADDR: GUARD, ADDR + 8: ID}, plt=plt)
+    assert "    Unk_9008_Value() : field_0(0), field_8(0) {}\n" in text and "\ninline Unk_9008_Value& Unk_9008() {" in text
+    assert "Unk_9008()" in func and "field_8 + a0;" in func and "__cxa" not in func
+
+
+def test_values_of_a_static():
+    from lift import statics
+    assert statics.member(0, 4, 0x3F800000) == ("f32", "1.0f") and statics.member(0, 4, 0x10) == ("u32", "0x10")
+    assert statics.member(0, 16, struct.pack("<4f", 0, 0, 0, 255)) == ("float32x4_t", "0.0f, 0.0f, 0.0f, 255.0f")
+    out = statics.values("Unk_9008", ((0, 4, 0), (4, 4, 0x3F000000)), True)
+    assert "Unk_9008_Value() : field_0(0.0f), field_4(0.5f) {}" in out and "static inline Unk_9008_Value& Unk_9008() {" in out
+
+
+def test_field_of_a_table_read_as_two_types():
+    from lift.tables import Accessors
+    x = Accessors()
+    table = types.SimpleNamespace(op="arg")
+    x.fb_names, x.fb_methods, x.struct = {id(table): "T"}, {}, lambda v: v
+
+    def name(size, r):
+        return x.fb_accessor(types.SimpleNamespace(imm=("field", 6, size, False, False, 0), a=[table]), r)
+    assert [name(1, "u8"), name(4, "u32"), name(1, "u8")] == ["field_6", "field_6_u32", "field_6"]
+    assert set(x.fb_methods["T"]) == {"field_6", "field_6_u32"}
+
+
+def test_jumps_past_a_declaration():
+    from lift.dead import without_dead
+    # nothing gets past the loop
+    dead = """void f(void* a0) {
+    for (;;) {
+        T l0 = g();
+        if (l0.field_0 == nullptr) {
+            label1:;
+            return;
+        }
+    }
+    goto label1;
+}
+"""
+    assert without_dead(dead) == dead.replace("    goto label1;\n", "")
+    leaving = dead.replace("            label1:;\n            return;", "            break;")
+    assert without_dead(leaving) == leaving
+    # what jumps back into a block is in it
+    back = """void f(void* a0) {
+    {
+        T l0 = g();
+        if (a0 == nullptr) {
+            label1:;
+            Unk_Release(l0.field_0);
+            return;
+        }
+    }
+    h(a0);
+    goto label1;
+}
+"""
+    want = """void f(void* a0) {
+    {
+        T l0 = g();
+        if (a0 == nullptr) {
+            label1:;
+            Unk_Release(l0.field_0);
+            return;
+        }
+        h(a0);
+        goto label1;
+    }
+}
+"""
+    assert without_dead(back) == want
+    # an arm of an `if` takes it only when the other one leaves
+    arm = back.replace("    {\n", "    if (a0 != g_0) {\n", 1)
+    assert without_dead(arm) == arm
+    other = arm.replace("    }\n    h(a0);", "    } else {\n        return;\n    }\n    h(a0);")
+    assert "        h(a0);\n        goto label1;\n    } else {" in without_dead(other)
+    # past no declaration it stays
+    assert without_dead(back.replace("T l0 = g();", "g();")) == back.replace("T l0 = g();", "g();")
+
+
+def test_elements_moved_down():
+    from lift.shifts import shifted
+    text = """void f(void* a0) {
+    X** p3 = g();
+    X** p1 = h();
+    u64 v0 = reinterpret_cast<u64>(p1) - reinterpret_cast<u64>(p3 + 1);
+    s64 v1 = static_cast<s64>(v0) >> 3;
+    if (p1 != p3 + 1) {
+        memmove(p3, reinterpret_cast<const void*>(p3 + 1), v0);
+    }
+    self->field_8 = &p3[v1];
+}
+"""
+    assert shifted(text) == """void f(void* a0) {
+    X** p3 = g();
+    X** p1 = h();
+    self->field_8 = std::move(p3 + 1, p1, p3);
+}
+"""
+    # the end is used later
+    later = text.replace("    self->field_8", "    k();\n    self->field_8")
+    assert "    X** p4 = std::move(p3 + 1, p1, p3);\n    k();\n    self->field_8 = p4;" in shifted(later)
+    # elements of another size, whose type isn't known
+    big = text.replace(">> 3", ">> 3) * 0xaaaaaaaaaaaaaaab").replace("= static", "= (static").replace("X** p", "void* p").replace(
+        "p3 + 1", "p3->field_18").replace("&p3[v1]", "reinterpret_cast<Unk_Stride<0x18>*>(p3) + v1")
+    e = "reinterpret_cast<Unk_Stride<0x18>*>"
+    assert f"self->field_8 = std::move({e}(p3->field_18), {e}(p1), {e}(p3));" in shifted(big)
+    # another size than the count's, or a size used again
+    assert shifted(text.replace("p3[v1]", "p2[v1]")) is None
+    assert shifted(text.replace("    self->field_8", "    k(v0);\n    self->field_8")) is None

@@ -60,6 +60,7 @@ from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
 from lift.posts import appended, posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
+from lift.shifts import with_shifts  # noqa: E402
 from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.holders import held  # noqa: E402
@@ -67,6 +68,7 @@ from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.distances import with_distances  # noqa: E402
 from lift.nulltwins import REFERENCE, one_way  # noqa: E402
 from lift.cleared import with_cleared  # noqa: E402
+from lift.dead import without_dead  # noqa: E402
 from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
 from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
@@ -573,9 +575,13 @@ def lift(addr: int, opts=None):
             r = with_sums(*r) if opts.get("sums") else r
             if "<nn/util.h>" in r[0].includes:
                 without_os(r[0])
+            if opts.get("shifts", True) and (made := with_shifts(*r)) is not None:
+                r = made
+                e.more += [] if "shifts" in opts else [{"shifts": False}]
             if opts.get("distances", True) and (made := with_distances(*r)) is not None:
                 r = made
                 e.more += [] if "distances" in opts else [{"distances": False}]
+            r = r[0], without_dead(r[1])
             if opts.get("cleared", True) and (made := with_cleared(*r)) is not None:
                 r = made
                 e.more += [] if "cleared" in opts else [{"cleared": False}]
@@ -607,6 +613,8 @@ def lift(addr: int, opts=None):
                 opts["dup"] = 60        # a longer shared tail: clang merges the copies
             elif str(x).startswith("latch") and not opts.get("late"):
                 opts["late"] = True     # the loop's variables step after its test
+            elif str(x) == "reference out of its scope" and opts.get("picks", True):
+                opts["picks"] = False   # `x = c ? f() : Ref<T>();` whose ways don't meet before the release
             elif str(x).startswith("a name") and opts.get("names", True):
                 opts["names"] = False   # used by more than one call
             elif str(x).startswith("a string") and opts.get("strings", True):
