@@ -4,11 +4,6 @@
 #include <arm_neon.h>
 #include <types.h>
 
-struct Unk_11061e0;
-struct Unk_11061e0_arg1;
-struct Unk_1106200;
-struct Unk_1106200_arg1;
-struct Unk_112dd40;
 struct Unk_17c1ba0_T;
 struct Unk_68da30;
 namespace nn {
@@ -103,19 +98,8 @@ PKMN_OFFSET_ASSERT(Unk_e588f0_Self, field_620, 0x620);
 PKMN_OFFSET_ASSERT(Unk_e588f0_Self, field_640, 0x640);
 PKMN_OFFSET_ASSERT(Unk_e588f0_Self, field_648, 0x648);
 struct Unk_e5ec40_Local50;
-struct Unk_e5ec40_Self_2c8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_e5ec40_Local50 vf2();
-};
 struct Unk_e5ec40_Local50_0_60 {
     virtual void* vf0();
-};
-struct Unk_e5ec40_Local50_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
 };
 struct Unk_e5ec40_Local50_0;
 struct Unk_e5ec40_Local50_18;
@@ -129,28 +113,7 @@ PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50, field_18, 0x18);
-struct Unk_a7bb80_Views {
-    template <class T0>
-    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
-};
-struct Unk_23f2b90 {
-    u64 _0[0x98];
-    void* field_4c0;
-    u8 _4c8[0x158];
-    void* field_620;
-};
-PKMN_OFFSET_ASSERT(Unk_23f2b90, field_4c0, 0x4c0);
-PKMN_OFFSET_ASSERT(Unk_23f2b90, field_620, 0x620);
-struct Unk_e5ec40_Local50_18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_e5ec40_Local50_;
-struct Unk_5cfad0_Literal {
-    Unk_e5ec40_Local50_ Unk_5cfad0() const;
-};
 struct Unk_e5ec40_Local50__0;
 struct Unk_e5ec40_Local50__18;
 struct Unk_e5ec40_Local50_ {
@@ -163,36 +126,7 @@ PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50_, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50_, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50_, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Local50_, field_18, 0x18);
-struct Unk_23f6118 {
-    u64 _0[0x98];
-    void* field_4c0;
-};
-PKMN_OFFSET_ASSERT(Unk_23f6118, field_4c0, 0x4c0);
-struct Unk_e5ec40_Local50__18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_e5ec40_Locala0;
-struct Unk_1106320_Node {
-    Unk_1106320_Node() {}
-    Unk_1106320_Node(const Unk_1106320_Node&);
-    Unk_e5ec40_Locala0 Unk_11063e0(const Unk_112dd40&) const;
-    u64 _0[0x2];
-};
-struct Unk_24ba5a8_Data_0_90_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_24ba4e0_Data_0_1b8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_e5ec40_Local50__0 {
     u64 _0[0xc];
     u8 field_60[0x8];
@@ -218,23 +152,6 @@ struct Unk_e5ec40_Locala0 {
 };
 struct Unk_e5ec40_Self_758;
 struct Unk_e5ec40_Self_868;
-struct Unk_e5ec40_Self {
-    u64 _0[0x59];
-    Unk_e5ec40_Self_2c8* field_2c8;
-    u8 _2d0[0x278];
-    Unk_a7bb80_Views* field_548;
-    u8 _550[0x1f0];
-    u64 field_740;
-    u8 _748[0x10];
-    Unk_e5ec40_Self_758* field_758;
-    u8 _760[0x108];
-    Unk_e5ec40_Self_868* field_868;
-};
-PKMN_OFFSET_ASSERT(Unk_e5ec40_Self, field_2c8, 0x2c8);
-PKMN_OFFSET_ASSERT(Unk_e5ec40_Self, field_548, 0x548);
-PKMN_OFFSET_ASSERT(Unk_e5ec40_Self, field_740, 0x740);
-PKMN_OFFSET_ASSERT(Unk_e5ec40_Self, field_758, 0x758);
-PKMN_OFFSET_ASSERT(Unk_e5ec40_Self, field_868, 0x868);
 struct Unk_e5ec40_Local50_0 {
     u64 _0[0x9];
     u64 field_48;
@@ -252,17 +169,7 @@ struct Unk_e5ec40_Self_868 {
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Self_868, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_e5ec40_Self_868, field_190, 0x190);
 struct Unk_24ba5a8_Data_0_90;
-struct Unk_24ba5a8_Data_0 {
-    u64 _0[0x12];
-    Unk_24ba5a8_Data_0_90* field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0, field_90, 0x90);
 struct Unk_24ba4e0_Data_0_1b8;
-struct Unk_24ba4e0_Data_0 {
-    u64 _0[0x37];
-    Unk_24ba4e0_Data_0_1b8* field_1b8;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_1b8, 0x1b8);
 struct Unk_e5ec40_Self_758 {
     u64 _0[0x30];
     u64 field_180;
@@ -291,15 +198,6 @@ struct Unk_24ba4e0_Data_0_1b8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1b8, field_48, 0x48);
-struct Unk_e5ec40_S0 {
-    u64 _0[0x2];
-};
-struct Unk_e5ec40_S1 {
-    u64 _0[0x2];
-};
-struct Unk_23f2880 {
-    static Unk_239a418_Type* Unk_GetType();
-};
 void Unk_c8aa60(void*);
 void Unk_68d9f0(void*);
 void Unk_68d950(void*, bool);
@@ -325,17 +223,6 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_1500ea0(void*, void*);
-Unk_1106320_Node Unk_1106f30(const void*, u64);
-void Unk_11061e0_set(Unk_11061e0*, const Unk_11061e0_arg1*);
-u64 Unk_14434a0(void*, u32);
-u32 Unk_135a760(void*, u64);
-void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
-void Unk_e5eee0(void*);
-void Unk_e61e00(void*, void*, void*);
-extern Unk_5cfad0_Literal Unk_23f6100;
-extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100e588f0
 void Unk_e588f0(void* a0) {
@@ -423,101 +310,4 @@ void Unk_e588f0(void* a0) {
         default:
             return;
     }
-}
-
-// 0x7100e5ec40
-void Unk_e5ec40(void* a0) {
-    Unk_e5ec40_Self* self = static_cast<Unk_e5ec40_Self*>(a0);
-    Unk_e5ec40_Local50__0* p2;
-    Unk_23f2b90* r2;
-    {
-        Unk_e5ec40_Local50 l0 = self->field_2c8->vf2();
-        Unk_e5ec40_Local50_0* p0 = l0.field_0;
-        if (p0 == nullptr) {
-            nn::diag::detail::AbortImpl("", "", "", 0);
-        }
-        Unk_e5ec40_Local50_0_60* p1 = p0->field_60;
-        if (p1 != nullptr) {
-            void* r0 = p1->vf0();
-            Unk_239a418_Type* r1 = Unk_23f2880::Unk_GetType();
-            if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), r1)) {
-                p2 = nullptr;
-            } else {
-                p2 = reinterpret_cast<Unk_e5ec40_Local50__0*>(reinterpret_cast<u64>(p1) - 0x50);
-            }
-        } else {
-            p2 = nullptr;
-        }
-        reinterpret_cast<Unk_e5ec40_Local50_0_48*>(&p0->field_48)->vf3();
-        if (p2 == nullptr) {
-            nn::diag::detail::AbortImpl("", "", "", 0);
-        }
-        Unk_a7bb80_Views* p3 = self->field_548;
-        l0.field_0 = reinterpret_cast<Unk_e5ec40_Local50_0*>(0x4d1f62836dfe4439);
-        l0.field_8 = "FieldMenuView";
-        l0.field_10 = 0xd;
-        l0.field_18 = nullptr;
-        r2 = p3->Unk_a7bb80<Unk_23f2b90>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
-        Unk_e5ec40_Local50_18* p4 = l0.field_18;
-        if (p4 != nullptr) {
-            reinterpret_cast<Unk_e5ec40_Local50_18_48*>(&p4->field_48)->vf3();
-            l0.field_18 = nullptr;
-        }
-    }
-    r2->field_620 = p2->field_60;
-    Unk_a7bb80_Views* p5 = self->field_548;
-    Unk_e5ec40_Local50_ l1 = (&Unk_23f6100)->Unk_5cfad0();
-    Unk_23f6118* r3 = p5->Unk_a7bb80<Unk_23f6118>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l1));
-    Unk_e5ec40_Local50__18* p6 = l1.field_18;
-    if (p6 != nullptr) {
-        reinterpret_cast<Unk_e5ec40_Local50__18_48*>(&p6->field_48)->vf3();
-        l1.field_18 = nullptr;
-    }
-    void* p7 = r2->field_4c0;
-    if (p7 != nullptr) {
-        void* p8 = r3->field_4c0;
-        if (p8 != nullptr) {
-            Unk_1500ea0(p7, p8);
-        }
-    }
-    Unk_e5ec40_Self_868* p9 = self->field_868;
-    Unk_1106320_Node l2 = Unk_1106f30(static_cast<const void*>(p9->field_190), p9->field_180);
-    Unk_e5ec40_S1 l4;
-    Unk_e5ec40_S0 l3;
-    Unk_11061e0_set(reinterpret_cast<Unk_11061e0*>(&l3),
-                    reinterpret_cast<const Unk_11061e0_arg1*>(&l2));
-    Unk_11061e0_set(reinterpret_cast<Unk_11061e0*>(&l4),
-                    reinterpret_cast<const Unk_11061e0_arg1*>(&l3));
-    Unk_24ba5a8_Data_0_90* p10 = Unk_24ba5a8->field_90;
-    if (p10 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p10->field_48)->vf2();
-    }
-    Unk_24ba4e0_Data_0_1b8* p11 = Unk_24ba4e0->field_1b8;
-    if (p11 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_1b8_48*>(&p11->field_48)->vf2();
-    }
-    if (p10 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p10->field_48)->vf3();
-    }
-    p2->field_4c0 = Unk_14434a0(&l4, Unk_135a760(p11, 0x2fb825f2c4f35c2e));
-    Unk_e5ec40_Self_758* p12 = self->field_758;
-    Unk_1106320_Node l5 = Unk_1106f30(static_cast<const void*>(p12->field_190), p12->field_180);
-    p2->field_c8 = self->field_740;
-    l1.field_0 = reinterpret_cast<Unk_e5ec40_Local50__0*>(0x65d4a08361003b20);
-    l1.field_8 = "time_line_table";
-    l1.field_10 = 0xf;
-    Unk_e5ec40_Locala0 l6 = (&l5)->Unk_11063e0(*reinterpret_cast<Unk_112dd40*>(&l1));
-    Unk_1106200_set(reinterpret_cast<Unk_1106200*>(p2->field_68),
-                    reinterpret_cast<const Unk_1106200_arg1*>(&l6));
-    Unk_e5eee0(p2);
-    u32 v0 = p2->field_b8;
-    if (v0 != 0) {
-        void* p13 = p2->field_78;
-        l1.field_0 = p2;
-        Unk_e61e00(p13, static_cast<Unk_Stride<0x10>*>(p13) + v0, &l1);
-    }
-    if (p11 == nullptr) {
-        return;
-    }
-    reinterpret_cast<Unk_24ba4e0_Data_0_1b8_48*>(&p11->field_48)->vf3();
 }
