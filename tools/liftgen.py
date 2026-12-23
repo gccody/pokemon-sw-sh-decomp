@@ -63,7 +63,7 @@ from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.holders import held  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
-from lift.refs import CLASS, COUNT  # noqa: E402
+from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
 from lift.made import with_made  # noqa: E402
@@ -71,6 +71,7 @@ from lift.randoms import with_random  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
 from lift.spelled import spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
+from lift.uniform import with_uniform  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, OWN, OWN_TEXT, SIZE as VECTOR_SIZE, from_itself, unvector, vector_members  # noqa: E402
 from lift.views import FIND, views  # noqa: E402
 
@@ -473,6 +474,9 @@ def lift(addr: int, opts=None):
                 e.more += [] if "random" in opts else [{"random": False}]
             if "random" not in opts and with_random(*r, "all") is not None:
                 e.more.append({"random": "all"})
+            if opts.get("uniform", True) and (made := with_uniform(*r, opts.get("uniform"))) is not None:
+                r = made
+                e.more += [] if "uniform" in opts else [{"uniform": False}, {"uniform": "steps"}]
             if opts.get("defaults", True) and (made := with_defaults(*r)) is not None:
                 r = made
                 e.more += [] if "defaults" in opts else [{"defaults": False}]
@@ -503,6 +507,11 @@ def lift(addr: int, opts=None):
                 r = with_keys(*r, opts.get("keys") == "chain")
             r = with_vectors(addr, *r) if opts.get("unvector") else r
             r = with_sums(*r) if opts.get("sums") else r
+            if "<nn/util.h>" in r[0].includes:
+                without_os(r[0])
+            if (made := null_copies(*r)) is not None:
+                r = (made, r[1]) if opts.get("null_copies") else r
+                e.more += [] if "null_copies" in opts else [{"null_copies": True}]
             return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
         except edits.Gone:
             raise LiftError("changes of another text") from None
@@ -689,6 +698,13 @@ def with_keys(decls, func: str, chain: bool):
     return decls, func
 
 
+def without_os(decls):
+    """Leaves out what <nn/os.h> declares, which a header of `decls` includes."""
+    os = (ROOT / "include/nn/os.h").read_text()
+    decls.ext = {k: x for k, x in decls.ext.items() if not (
+        (m := re.match(r"namespace nn \{ namespace (?:os|diag) \{ [^(]*?(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", os))}
+
+
 def with_vectors(addr: int, decls, func: str):
     """The function with the vectors it destroys destroyed as such (lift/unvector.py)."""
     prefix = f"Unk_{addr - BASE:x}"
@@ -727,9 +743,7 @@ def with_vectors(addr: int, decls, func: str):
             x.items = {o: (n, own(y)) for o, (n, y) in x.items.items()}
         return decls, func
     decls.includes.add(VECTOR_HEADER)
-    os = (ROOT / "include/nn/os.h").read_text()         # which that header includes
-    decls.ext = {k: x for k, x in decls.ext.items()
-                 if not ((m := re.match(r"namespace nn \{ namespace os \{ [^(]*?(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", os))}
+    without_os(decls)
     return decls, func
 
 

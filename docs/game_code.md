@@ -5063,6 +5063,16 @@ References and what's made to be held by one:
   `Unk_Random()`, and with a test of `high - low` before it `Unk_RandomIn(low,
   high)`, whose parameters are references (`{"random": False}` turns it off,
   `{"random": "all"}` makes calls of the numbers alone too).
+- **Copies whose null is known** (`null_copies` in `tools/lift/refs.py`,
+  `{"null_copies": True}`). A copied reference on the way around its count,
+  passed on as `mov x0, xzr` where the other way has `mov x0, x25`: the copy
+  tests its own pointer, not the one it was copied from.
+- **Random numbers of a distribution** (`tools/lift/uniform.py`). `ror x, #40 ;
+  ror x, #0x1b` is a step of the xoroshiro128+ generator; with `and #0x7f ; cmp
+  #0x63 ; b.hi` around it, or a mask made from `clz`, libc++'s
+  `std::uniform_int_distribution<u32>(0, 99)`, inlined with its tests for a
+  range of one number and of all of them. The lower bound is added to what it
+  returns (`{"uniform": False}` turns it off).
 - **Floats that are only passed on** (`tools/lift/floats.py`). `mov v8.16b,
   v0.16b` doesn't say what the call returned: a `float`, unless something
   reads it as a `double`. The same goes for a parameter of a function without

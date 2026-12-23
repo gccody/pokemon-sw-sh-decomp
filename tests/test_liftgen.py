@@ -23,6 +23,7 @@ from lift.keys import keyed
 from lift.labels import fnv
 from lift.posts import posts
 from lift.twice import twice
+from lift.uniform import with_uniform
 from lift.views import views
 from lift.ir import Builder, LiftError
 
@@ -36,6 +37,7 @@ from lift.shape import Shaper
 from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
+from lift.refs import CLASS, null_copies
 from lift.rows import with_rows
 from lift.bundles import with_defaults
 from lift.made import with_made
@@ -5302,6 +5304,101 @@ def test_random_number_between_two_bounds():
     func = "    u64 v0 = 1 + Unk_2 * 0x5;\n    Unk_2 = v0;\n    return static_cast<u32>(v0 >> 0x21) % a1;\n"
     assert with_random(Decls(), func) is None
     assert with_random(Decls(), func, "all")[1] == "    return static_cast<u32>(Unk_Random()) % a1;\n"
+
+
+def test_copies_that_test_their_own_pointer():
+    d = Decls()
+    d.raw["Unk_239a418_Ref"] = CLASS
+    text = "    Unk_239a418_Ref<A> p0(reinterpret_cast<const Unk_239a418_Ref<A>&>(self->field_8));\n"
+    known = null_copies(d, text).raw["Unk_239a418_Ref"]
+    assert "        if (m_ptr != nullptr)\n            Unk_CountOf(m_ptr)->vf2();" in known and "if (other.m_ptr" not in known
+    assert "if (other.m_ptr" in d.raw["Unk_239a418_Ref"]
+    assert null_copies(d, "    return self->field_8;\n") is None and null_copies(Decls(), text) is None
+
+
+STEPS = """{0}u64 v8;
+{0}u64 v9;
+{0}{4} v10;
+{0}do {{
+{0}    u64 v6 = {1}field_{2};
+{0}    u64 v7 = {1}field_{3};
+{0}    v8 = v6 ^ v7;
+{0}    v9 = v8 ^ (v6 >> 40 | v6 << 24) ^ v8 << 0x10;
+{0}    v10 = {5};
+{0}}} while ({6});
+{0}{1}field_{2} = v9;
+{0}{1}field_{3} = v8 >> 27 | v8 << 37;
+"""
+
+
+def test_uniform_numbers_of_a_generator():
+    d = Decls()
+    d.structs["Unk_1_Data"] = x = StructDecl()
+    x.items = {0: (8, "u64 field_0"), 8: (8, "u64 field_8")}
+    head = "    Unk_1_Data* p0 = Unk_1->field_98;\n"
+    masked = "static_cast<u32>(v6) + static_cast<u32>(v7) & 0x7f"
+    func = head + STEPS.format("    ", "p0->", 0, 8, "u32", masked, "v10 > 0x63") + "    return v10;\n"
+    made, text = with_uniform(d, func)
+    assert text == "    Unk_Random128* p0 = Unk_1->field_98;\n    u32 v10 = Unk_RandomUpTo(*p0, 0x63);\n    return v10;\n"
+    assert "Unk_1_Data" not in made.structs and {"Unk_Random128", "Unk_RandomUpTo"} <= {*made.raw} and "<algorithm>" in made.includes
+    # an angle
+    text = with_uniform(d, func.replace("return v10", "f(static_cast<f32>(static_cast<s32>(v10)) * 2.0f)"))[1]
+    assert "f32 v10 = static_cast<f32>(static_cast<s32>(Unk_RandomUpTo(*p0, 0x63)));\n    f(v10 * 2.0f);" in text
+    # a mask that isn't the range's
+    assert with_uniform(d, func.replace("0x7f", "0xff")) is None
+    # the state is used after it
+    assert with_uniform(d, func.replace("return v10", "return v10 + v8")) is None
+
+    # one step, of a generator in another object
+    func = """    u64 v0 = self->field_8;
+    u64 v1 = self->field_10;
+    u64 v2 = v1 ^ v0;
+    self->field_8 = v2 ^ (v0 >> 40 | v0 << 24) ^ v2 << 0x10;
+    self->field_10 = v2 >> 27 | v2 << 37;
+    return v1 + v0;
+"""
+    made, text = with_uniform(d, func)
+    assert text == "    u64 v0 = (*reinterpret_cast<Unk_Random128*>(&self->field_8))();\n    return v0;\n"
+    assert "Unk_RandomUpTo" not in made.raw and "Unk_1_Data" in made.structs
+    # its low bits
+    low = func.replace("return v1 + v0", "return static_cast<u32>(v1) + static_cast<u32>(v0) & 7")
+    assert "u32 v0 = Unk_RandomUpTo(*reinterpret_cast<Unk_Random128*>(&self->field_8), 7);\n    return v0;" in with_uniform(d, low)[1]
+    assert "return static_cast<u32>(v0) & 7;" in with_uniform(d, low, "steps")[1]
+
+    # between two bounds: the range has one number, some, or all of them
+    count = """            u64 v2 = 0x20 - static_cast<u64>(static_cast<u32>(__builtin_clz(v1)));
+            u64 v3 = v2 - static_cast<u64>((static_cast<u32>(-1) >> 0x21 - static_cast<u32>(v2) & v1) == 0);
+            u64 v4 = v3 >> 6;
+            u64 v5 = (v3 & 0x3f) != 0 ? v4 + 1 : v4;
+"""
+    drawn = STEPS.format(12 * " ", "p0->", 0, 8, "u64", "v6 + v7 & (v5 > v3 ? 0 : static_cast<u64>(-1) >> 64 - v3 / v5)", "v1 <= static_cast<u32>(v10)")
+    func = f"""    u32 v0 = a2 - a1;
+    u32 v11;
+    if (a2 != a1) {{
+        Unk_1_Data* p0 = Unk_1->field_98;
+        u32 v1 = v0 + 1;
+        if (v1 != 0) {{
+{count}{drawn}            v11 = static_cast<u32>(v10);
+        }} else {{
+            u64 v12 = p0->field_0;
+            u64 v13 = p0->field_8;
+            u64 v14 = v13 ^ v12;
+            p0->field_0 = v14 ^ (v12 >> 40 | v12 << 24) ^ v14 << 0x10;
+            p0->field_8 = v14 >> 27 | v14 << 37;
+            v11 = static_cast<u32>(v13) + static_cast<u32>(v12);
+        }}
+    }} else {{
+        v11 = 0;
+    }}
+    return v11 + a1;
+"""
+    assert with_uniform(d, func)[1] == """    u32 v0 = a2 - a1;
+    u32 v11;
+    Unk_Random128* p0 = Unk_1->field_98;
+    v11 = a1 + Unk_RandomUpTo(*p0, v0);
+    return v11;
+"""
+
 
 
 HOLDER_DROP = """    Unk_1_A_68* {0} = self->field_68;
