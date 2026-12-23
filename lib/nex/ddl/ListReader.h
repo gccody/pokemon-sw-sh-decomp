@@ -5,8 +5,52 @@
 #include <nn/nex/ByteStream.h>
 #include <nn/nex/qVector.h>
 
+namespace nn {
+namespace nex {
+class ProtocolCallContext;
+}  // namespace nex
+}  // namespace nn
+void* Unk_16340b0(nn::nex::ProtocolCallContext* context, u32 index);
+
+void Unk_15c8ce0_read(nn::nex::ByteStream* s, bool& v);
+
+// A scalar.
+inline void Read(nn::nex::ByteStream* s, bool& v) {
+    Unk_15c8ce0_read(s, v);
+}
+inline void Read(nn::nex::ByteStream* s, u32& v) {
+    nn::nex::ReadField(s, v);
+}
+inline void Read(nn::nex::ByteStream* s, u64& v) {
+    nn::nex::ReadField(s, v);
+}
+
+// One of a call's results: into the caller's object, or read and dropped.
+template <class T>
+__attribute__((always_inline)) inline void ReadResult(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context, u32 index = 0) {
+    T* result = static_cast<T*>(Unk_16340b0(context, index));
+    if (result != nullptr) {
+        Read(s, *result);
+    } else {
+        T value;
+        Read(s, value);
+    }
+}
+
 template <class T>
 using List = std::vector<T, nn::nex::MemAllocator<T>>;
+
+template <class T>
+__attribute__((always_inline)) inline bool ReadElement(nn::nex::ByteStream* s, List<T>& list) {
+    T value;
+    Read(s, value);
+    if (s->m_error) {
+        list.clear();
+        return false;
+    }
+    list.push_back(value);
+    return true;
+}
 
 template <class T>
 __attribute__((always_inline)) inline void ReadList(void* stream, void* target) {
@@ -22,12 +66,8 @@ __attribute__((always_inline)) inline void ReadList(void* stream, void* target) 
         if (s->m_error) {
             return;
         }
-        T value;
-        Read(s, value);
-        if (s->m_error) {
-            list.clear();
+        if (!ReadElement(s, list)) {
             return;
         }
-        list.push_back(value);
     }
 }
