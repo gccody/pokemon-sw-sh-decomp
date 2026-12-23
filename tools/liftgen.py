@@ -69,6 +69,7 @@ from lift.bundles import with_defaults  # noqa: E402
 from lift.made import with_made  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
+from lift.sided import with_sided  # noqa: E402
 from lift.spelled import spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.uniform import with_uniform  # noqa: E402
@@ -489,6 +490,10 @@ def lift(addr: int, opts=None):
                 r = r[0], spelled(r[1], opts["spelled"])
             else:
                 e.more += [{"spelled": x} for x in spellings(r[1])]
+            if opts.get("sided"):
+                r = with_sided(*r) or r
+            elif with_sided(*r) is not None:
+                e.more.append({"sided": True})
             if opts.get("counted"):
                 r = r[0], counted(r[1], opts["counted"])
             if opts.get("equals", True):
