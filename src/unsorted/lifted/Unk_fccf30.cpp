@@ -87,7 +87,7 @@ struct Unk_fd30a0_Self_708 {
 };
 PKMN_OFFSET_ASSERT(Unk_fd30a0_Self_708, field_48, 0x48);
 u64 Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 namespace nn {
 namespace diag {
 namespace detail {

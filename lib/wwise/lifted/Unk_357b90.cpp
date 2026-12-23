@@ -263,7 +263,7 @@ Unk_3351b0_Result* Unk_3351b0(void*, u32, u32);
 extern void* Unk_24bbbc0;
 extern void* Unk_24bbbb8;
 u32 Unk_393270_get(const Unk_393270*);
-void Unk_38c850(void*, u32, u32);
+void Unk_38c850(void*, u32, bool);
 
 // 0x7100357b90
 void Unk_357b90(void* a0) {

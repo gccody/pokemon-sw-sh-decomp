@@ -203,7 +203,7 @@ PKMN_OFFSET_ASSERT(Unk_23d08c0, field_200, 0x200);
 
 extern template Unk_239a418_Ref<Unk_23d08c0> Unk_Lock<Unk_23d08c0>(Unk_239a418_Handle*);
 
-void Unk_b74850(Unk_b74850_Self* self, const u64& key, bool flag);
+void Unk_b74850(Unk_b74850_Self* self, const u64& key, u32 flag);
 
 // 0x7100c21040
 void Unk_c21040(const u64& key, const u8& flag) {

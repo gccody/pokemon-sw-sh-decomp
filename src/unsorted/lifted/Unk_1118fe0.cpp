@@ -6,7 +6,8 @@
 
 struct Unk_239a418_Handle;
 struct Unk_2418fc0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_1118fe0_Local40_0;
 struct Unk_1118fe0_Local40 {
     Unk_1118fe0_Local40() {}
@@ -24,7 +25,8 @@ struct Unk_1118fe0_Local28 {
 };
 PKMN_OFFSET_ASSERT(Unk_1118fe0_Local28, field_0, 0x0);
 struct Unk_1118fe0_Local48_0;
-template <> struct Unk_239a418_Ref<Unk_2418fc0> {
+template <>
+struct Unk_239a418_Ref<Unk_2418fc0> {
     Unk_239a418_Ref() {}
     Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_1118fe0_Local48_0* m_ptr;
@@ -89,7 +91,8 @@ Unk_1118fe0_Local40_0* Unk_ce3990();
 u64 Unk_ce39b0();
 Unk_1118fe0_Local28 Unk_111b550(void*, u64);
 Unk_1118fe0_Local40 Unk_1119550(void*, void*, void*);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_11208d0(void*, void*);
 
 // 0x7101118fe0
@@ -105,7 +108,8 @@ u64 Unk_1118fe0(void* a0) {
     new (&l0) Unk_1118fe0_Local40(Unk_1119550(self->field_78, p0, &l1));
     Unk_1118fe0_Local40_0* p1 = l0.field_0;
     if (p1 != nullptr) {
-        Unk_239a418_Ref<Unk_2418fc0> l2 = Unk_Lock<Unk_2418fc0>(reinterpret_cast<Unk_239a418_Handle*>(p1));
+        Unk_239a418_Ref<Unk_2418fc0> l2 =
+            Unk_Lock<Unk_2418fc0>(reinterpret_cast<Unk_239a418_Handle*>(p1));
         Unk_1118fe0_Local48_0* p2 = l2.m_ptr;
         if (p2 != nullptr) {
             Unk_1118fe0_Self_70* p3 = self->field_70;

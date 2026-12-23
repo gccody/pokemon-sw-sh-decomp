@@ -20,7 +20,7 @@ struct Unk_766f50_Self {
 PKMN_OFFSET_ASSERT(Unk_766f50_Self, field_98, 0x98);
 u32 Unk_771ff0(void*);
 u32 Unk_774690(void*);
-void Unk_76bc60(u16, u8);
+void Unk_76bc60(u32, u32);
 bool Unk_76bc80(u32);
 extern const u32 Unk_1f0c0d0[] __attribute__((visibility("hidden")));
 void Unk_76be10(u32, u32);

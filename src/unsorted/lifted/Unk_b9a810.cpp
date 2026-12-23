@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_b7f290;
 struct Unk_b7f290_arg1;
@@ -89,7 +89,8 @@ inline T* Unk_LockIf(void* ptr) {
     do {
         if (!IsType(handle->type))
             return nullptr;
-        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             u8* object = handle->object;
             return object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
         }
@@ -105,7 +106,8 @@ inline T* Unk_LockWith(void* ptr) {
     do {
         if (!Unk_IsKind(handle->type, GetType()))
             return nullptr;
-        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             u8* object = handle->object;
             return object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
         }
@@ -491,7 +493,10 @@ void Unk_b9a810(void* a0) {
             } else {
                 p3 = nullptr;
             }
-            Unk_b60780(p3, false, Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_f8>(Unk_239a418_Ref<Unk_b9a810_Self_f8>(self->field_f8).m_ptr)), 8);
+            Unk_b60780(p3, false,
+                       Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_f8>(
+                           Unk_239a418_Ref<Unk_b9a810_Self_f8>(self->field_f8).m_ptr)),
+                       8);
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_b9a810_S1*>(&p3->field_48)->vf3();
             }
@@ -512,7 +517,10 @@ void Unk_b9a810(void* a0) {
     } else {
         p8 = nullptr;
     }
-    Unk_b60780(p8, false, Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_100>(Unk_239a418_Ref<Unk_b9a810_Self_100>(self->field_100).m_ptr)), 8);
+    Unk_b60780(p8, false,
+               Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_100>(
+                   Unk_239a418_Ref<Unk_b9a810_Self_100>(self->field_100).m_ptr)),
+               8);
     if (p8 == nullptr) {
         return;
     }
@@ -575,7 +583,8 @@ Unk_b9cfd0_Return Unk_b9cfd0(void* a0, void* a1, u32 a2, bool a3) {
             } else {
                 v4 = v2;
             }
-            if (static_cast<s64>(static_cast<u64>(static_cast<u32>(v1))) < static_cast<s64>(static_cast<s32>(static_cast<u32>(v4)))) {
+            if (static_cast<s64>(static_cast<u64>(static_cast<u32>(v1))) <
+                static_cast<s64>(static_cast<s32>(static_cast<u32>(v4)))) {
                 p1 = p1_->field_38;
                 v5 = p1->field_48;
                 if (v5 <= static_cast<u64>(static_cast<u32>(v1))) {
@@ -604,16 +613,19 @@ Unk_b9cfd0_Return Unk_b9cfd0(void* a0, void* a1, u32 a2, bool a3) {
                         p7 = nullptr;
                     }
                     if (p7 != nullptr) {
-                        r0 = Unk_b7f290_check(reinterpret_cast<const Unk_b7f290*>(p7), reinterpret_cast<const Unk_b7f290_arg1*>(self->field_b0));
+                        r0 = Unk_b7f290_check(
+                            reinterpret_cast<const Unk_b7f290*>(p7),
+                            reinterpret_cast<const Unk_b7f290_arg1*>(self->field_b0));
                         reinterpret_cast<Unk_b9cfd0_S2*>(&p7->field_48)->vf3();
                         if (!r0) {
-                            label0:;
+                        label0:;
                             reinterpret_cast<Unk_b9cfd0_Arg1_10_48*>(&p5->field_48)->vf3();
                             result.field_0 = nullptr;
                             goto label1;
                         }
                     } else {
-                        if (!Unk_b7f290_check(nullptr, reinterpret_cast<const Unk_b7f290_arg1*>(self->field_b0))) {
+                        if (!Unk_b7f290_check(nullptr, reinterpret_cast<const Unk_b7f290_arg1*>(
+                                                           self->field_b0))) {
                             goto label2;
                         }
                     }
@@ -634,12 +646,12 @@ Unk_b9cfd0_Return Unk_b9cfd0(void* a0, void* a1, u32 a2, bool a3) {
                     p10->field_20 = 0;
                     return result;
                 }
-                label2:;
+            label2:;
                 if (p5 != nullptr) {
                     goto label0;
                 }
             }
-            label1:;
+        label1:;
             v11 = p1_->field_8;
             v12 = v1 + 1;
             if (static_cast<s64>(static_cast<u64>(static_cast<u32>(v12))) >= v11) {
@@ -761,7 +773,8 @@ Unk_b9d390_Return Unk_b9d390(void* a0, void* a1, u32 a2, bool a3) {
             } else {
                 v4 = v2;
             }
-            if (static_cast<s64>(static_cast<u64>(static_cast<u32>(v1))) < static_cast<s64>(static_cast<s32>(static_cast<u32>(v4)))) {
+            if (static_cast<s64>(static_cast<u64>(static_cast<u32>(v1))) <
+                static_cast<s64>(static_cast<s32>(static_cast<u32>(v4)))) {
                 p1 = p1_->field_38;
                 v5 = p1->field_48;
                 if (v5 <= static_cast<u64>(static_cast<u32>(v1))) {
@@ -790,16 +803,19 @@ Unk_b9d390_Return Unk_b9d390(void* a0, void* a1, u32 a2, bool a3) {
                         p7 = nullptr;
                     }
                     if (p7 != nullptr) {
-                        r0 = Unk_b7fa70_check(reinterpret_cast<const Unk_b7fa70*>(p7), reinterpret_cast<const Unk_b7fa70_arg1*>(self->field_b0));
+                        r0 = Unk_b7fa70_check(
+                            reinterpret_cast<const Unk_b7fa70*>(p7),
+                            reinterpret_cast<const Unk_b7fa70_arg1*>(self->field_b0));
                         reinterpret_cast<Unk_b9d390_S2*>(&p7->field_48)->vf3();
                         if (!r0) {
-                            label0:;
+                        label0:;
                             reinterpret_cast<Unk_b9d390_Arg1_10_48*>(&p5->field_48)->vf3();
                             result.field_0 = nullptr;
                             goto label1;
                         }
                     } else {
-                        if (!Unk_b7fa70_check(nullptr, reinterpret_cast<const Unk_b7fa70_arg1*>(self->field_b0))) {
+                        if (!Unk_b7fa70_check(nullptr, reinterpret_cast<const Unk_b7fa70_arg1*>(
+                                                           self->field_b0))) {
                             goto label2;
                         }
                     }
@@ -820,12 +836,12 @@ Unk_b9d390_Return Unk_b9d390(void* a0, void* a1, u32 a2, bool a3) {
                     p10->field_20 = 0;
                     return result;
                 }
-                label2:;
+            label2:;
                 if (p5 != nullptr) {
                     goto label0;
                 }
             }
-            label1:;
+        label1:;
             v11 = p1_->field_8;
             v12 = v1 + 1;
             if (static_cast<s64>(static_cast<u64>(static_cast<u32>(v12))) >= v11) {

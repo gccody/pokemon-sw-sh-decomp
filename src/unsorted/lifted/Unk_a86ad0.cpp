@@ -153,7 +153,7 @@ u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 Unk_a86ad0_Local48 Unk_1052c20(Unk_240b460*);
 Unk_1061a40_Return Unk_1061a40(u64, u64);
 bool Unk_105c390(u64);
-void Unk_1345d20(u64, void*, u8, u8);
+void Unk_1345d20(u64, void*, u8, u16);
 void Unk_a77150_setField64(Unk_a77150*, u32);
 extern u32 Unk_2771620;
 extern void* Unk_27f0358;

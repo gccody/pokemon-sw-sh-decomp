@@ -900,7 +900,7 @@ struct Unk_2421620 : Unk_2421620_0, Unk_2421620_48, Unk_2421620_50 {
 };
 void Unk_68d9f0(void*);
 void* Unk_ea3d20_getField160Ptr(Unk_ea3d20*);
-void Unk_ea5de0_call(const Unk_ea5de0*, u64);
+void Unk_ea5de0_call(const Unk_ea5de0*, u32);
 void Unk_ea5e60(u64, u32);
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);

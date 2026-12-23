@@ -215,7 +215,7 @@ void Unk_e83c60(u64, void*);
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_14e1a00(void*, bool);
 bool Unk_eb8e80(u64);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);

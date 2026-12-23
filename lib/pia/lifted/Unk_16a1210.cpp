@@ -177,7 +177,7 @@ struct Unk_16bd330_Local60 {
 PKMN_OFFSET_ASSERT(Unk_16bd330_Local60, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_16bd330_Local60, field_8, 0x8);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
-bool Unk_16a5480(void*, u32);
+bool Unk_16a5480(void*, u8);
 void Unk_16a54e0(void*, u32);
 void Unk_169bef0(void*);
 void Unk_16b5360(void*);

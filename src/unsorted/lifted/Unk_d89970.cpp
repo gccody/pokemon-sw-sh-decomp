@@ -51,7 +51,7 @@ PKMN_OFFSET_ASSERT(Unk_27d92f8_Data_0, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_27d92f8_Data_0, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_27d92f8_Data_0, field_60, 0x60);
 struct Unk_e937c0_Self;
-void Unk_e937c0(void*, u64);
+void Unk_e937c0(Unk_e937c0_Self*, u64);
 Unk_d89970_Local60 Unk_d89aa0(void*);
 void Unk_e93d00(void*, void*, void*);
 extern Unk_27d92f8_Data_0* Unk_27d92f8;

@@ -98,7 +98,7 @@ void Unk_77bec0(void*, u64);
 void Unk_77adb0(void*, bool);
 u32 Unk_771ff0(void*);
 u32 Unk_774690(void*);
-void Unk_76bc60(u16, u8);
+void Unk_76bc60(u32, u32);
 u32 Unk_76bc80(u32);
 void Unk_77d3c0(u64, u32);
 extern u32 Unk_2771620;

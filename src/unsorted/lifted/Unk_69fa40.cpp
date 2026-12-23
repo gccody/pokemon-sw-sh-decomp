@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_239a418_Handle;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
@@ -79,7 +80,8 @@ struct Unk_69fa40_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_69fa40_S0, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_69fa40_S0, field_48, 0x48);
-template <class T0> T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
+template <class T0>
+T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 void Unk_5d0e50(void*);
 
 // 0x710069fa40
@@ -90,7 +92,8 @@ bool Unk_69fa40(void* a0, u64 a1, void* a2) {
         Unk_69fa40_Arg2_0* p0 = *p2_;
         if (p0 != nullptr) {
             if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
-                Unk_24142a0* r0 = Unk_60cb50<Unk_24142a0>(*reinterpret_cast<Unk_239a418_Ref<Unk_239a418_Handle>*>(p2_));
+                Unk_24142a0* r0 = Unk_60cb50<Unk_24142a0>(
+                    *reinterpret_cast<Unk_239a418_Ref<Unk_239a418_Handle>*>(p2_));
                 if (self->field_378) {
                     r0->vf9(a1);
                 } else {

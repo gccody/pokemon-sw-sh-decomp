@@ -246,7 +246,7 @@ struct Unk_1438ed0_Local38_0 {
     Unk_1438ed0_Local38_0_60* field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_1438ed0_Local38_0, field_60, 0x60);
-void* Unk_e80580(u64, u32, u32);
+void* Unk_e80580(u64, bool, bool);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_14359d0(void*);
 namespace nn {

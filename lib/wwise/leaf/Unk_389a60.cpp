@@ -254,7 +254,7 @@ PKMN_OFFSET_ASSERT(Unk_38e030, field_16d, 0x16d);
 PKMN_OFFSET_ASSERT(Unk_38e030, field_200, 0x200);
 
 // 0x710038e030
-void Unk_38e030_call(const Unk_38e030* self, u64 value) {
+void Unk_38e030_call(const Unk_38e030* self, u32 value) {
     if ((self->field_16d & 8) == 0) {
         if (self->field_200 == nullptr) return;
         self->field_200->vf25(value);

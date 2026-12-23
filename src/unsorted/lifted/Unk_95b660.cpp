@@ -2679,7 +2679,7 @@ void Unk_c51740(void*);
 template <class T>
 void Unk_b94360(void*, void*);
 struct Unk_23f7d18;
-void Unk_619130(void*, u32, void*);
+void Unk_619130(void*, bool, void*);
 
 // 0x710095b660
 bool Unk_95b660(void* a0) {

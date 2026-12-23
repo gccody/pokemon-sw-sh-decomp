@@ -135,7 +135,7 @@ struct Unk_793630 {
 };
 PKMN_OFFSET_ASSERT(Unk_793630, field_70, 0x70);
 
-void Unk_674b60(void*, void*, u32, u64, u64);
+void Unk_674b60(void*, void*, bool, u64, u64);
 
 // 0x7100793630
 void Unk_793630_call(const Unk_793630* self, void* value, bool arg2, u64 arg3, u64 arg4) {

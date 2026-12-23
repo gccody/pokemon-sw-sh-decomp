@@ -1045,7 +1045,7 @@ Unk_16b5ca0_Local40 Unk_16b00e0(void*, void*);
 void Unk_16afc70_set(Unk_16afc70*, u64);
 void* Unk_16a7ec0_get(const Unk_16a7ec0*);
 void Unk_16b7e40(void*);
-void Unk_16a7ac0(void*, u32);
+void Unk_16a7ac0(void*, u8);
 void Unk_16acc00(void*, bool, u32);
 u64 Unk_1749d80_get(const Unk_1749d80*);
 bool Unk_16be2d0(void*, u32, u32, u32);

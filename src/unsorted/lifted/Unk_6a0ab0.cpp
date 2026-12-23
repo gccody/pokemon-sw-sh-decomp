@@ -26,7 +26,7 @@ void UnlockMutex(nn::os::MutexType*);
 void Unk_6a4f60(void*, u32, bool);
 void Unk_6cdef0(u64);
 struct Unk_6a1d70_Self;
-u64 Unk_6a1d70(void*);
+u64 Unk_6a1d70(Unk_6a1d70_Self*);
 extern u8 Unk_2778c58 __attribute__((visibility("hidden")));
 extern u8 Unk_23a24e8 __attribute__((visibility("hidden")));
 extern void* Unk_24ba160;

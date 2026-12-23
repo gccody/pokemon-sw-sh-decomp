@@ -99,7 +99,7 @@ PKMN_SIZE_ASSERT(Unk_ed0960_Handle, 0x8);
 
 bool Unk_59b060_check(const Unk_59b060* self);
 Unk_ed0960_Handle Unk_59b090_call(const Unk_59b090* self, u64 key);
-void Unk_59b0c0_call(const Unk_59b0c0* self, u64 handle, u64 value);
+void Unk_59b0c0_call(const Unk_59b0c0* self, u64 handle, u32 value);
 Unk_ed0960_Handle Unk_59b100_call(const Unk_59b100* self, u64 key);
 void Unk_59b130_call(const Unk_59b130* self, u64 handle, f32);
 Unk_ed0960_Handle Unk_59b170_call(const Unk_59b170* self, u64 key);

@@ -203,7 +203,8 @@ struct Unk_1453e30_Result_48 {
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_130b6b0(void*, u32);
 void Unk_67c970(void*, void*, u32);
-u16 Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+u16 Unk_67d080(Unk_23a0ed0*, u32, void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -227,7 +228,7 @@ struct Unk_2771620_Scope {
 };
 
 // 0x7101453570
-void Unk_1453570(u64 a0, void* a1, u64 a2, u64 a3) {
+void Unk_1453570(u64 a0, void* a1, u64 a2, u32 a3) {
     u16* p1_ = static_cast<u16*>(a1);
     u32 v0 = static_cast<s32>(static_cast<u32>(a3)) > 0x13a ? 0 : static_cast<u32>(a3);
     Unk_23f4660_Name l0 = Unk_130b6b0(Unk_AddressOf(Unk_5cfaf0_Name("common/trname.dat")), 0xa);

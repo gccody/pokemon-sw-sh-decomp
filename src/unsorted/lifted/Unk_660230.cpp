@@ -68,13 +68,18 @@ u64 Unk_6703c0(void* a0, void* a1) {
     } else {
         p2 = p0;
     }
-    u64 v0 = *reinterpret_cast<u64*>(static_cast<u8*>(p2) + self->field_38 + (static_cast<s64>((p1_->field_8 << 0x20) + 0x300000000) >> 0x1d)) + (p1_->field_10 << 3);
+    u64 v0 =
+        *reinterpret_cast<u64*>(static_cast<u8*>(p2) + self->field_38 +
+                                (static_cast<s64>((p1_->field_8 << 0x20) + 0x300000000) >> 0x1d)) +
+        (p1_->field_10 << 3);
     if (static_cast<s64>(v0) < 0) {
         return 0;
     }
     if (static_cast<s64>(v0) >= self->field_40 && static_cast<s64>(v0) < self->field_50) {
         return 0;
     }
-    *reinterpret_cast<u64*>(static_cast<u8*>(p2) + static_cast<s64>(static_cast<s32>(static_cast<u32>(v0)))) = p1_->field_18;
+    *reinterpret_cast<u64*>(static_cast<u8*>(p2) +
+                            static_cast<s64>(static_cast<s32>(static_cast<u32>(v0)))) =
+        p1_->field_18;
     return 1;
 }

@@ -1,18 +1,23 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_23e8ee0_View;
 struct Unk_ccb8c0_Arg;
 struct Unk_d2ac00_Args;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -121,7 +126,8 @@ struct Unk_ccb8c0_Owner {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7(u32);
-    template <class T0> T0* Create(Unk_ccb8c0_Arg*);
+    template <class T0>
+    T0* Create(Unk_ccb8c0_Arg*);
 };
 struct Unk_d16580_Object {
     u64 _0[0x34];
@@ -135,7 +141,11 @@ struct Unk_27e06c8_Data_0 {
 PKMN_OFFSET_ASSERT(Unk_27e06c8_Data_0, field_a8, 0xa8);
 extern u32 Unk_2771620;
 void* Unk_d2ac00(Unk_23e8ee0_View*, const Unk_d2ac00_Args&);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_ccb8c0_Owner* Unk_27d6158;
 extern Unk_27e06c8_Data_0* Unk_27e06c8;
 struct Unk_2771620_Scope {
@@ -184,7 +194,8 @@ Unk_d16580_Object* Unk_d2aa70(const u64& a0, const u64& a1, const u64& a2, bool 
     l0.field_8 = v1;
     l0.field_20 = 0;
     l0.field_24 = v0;
-    Unk_d16580_Object* r1 = p0->Create<Unk_d16580_Object>(static_cast<Unk_ccb8c0_Arg*>(Unk_d2ac00(reinterpret_cast<Unk_23e8ee0_View*>(r0), *reinterpret_cast<Unk_d2ac00_Args*>(&l0))));
+    Unk_d16580_Object* r1 = p0->Create<Unk_d16580_Object>(static_cast<Unk_ccb8c0_Arg*>(Unk_d2ac00(
+        reinterpret_cast<Unk_23e8ee0_View*>(r0), *reinterpret_cast<Unk_d2ac00_Args*>(&l0))));
     r1->field_1a0 = *const_cast<u64*>(&a2);
     p0->vf7(1);
     if (r0 != nullptr) {

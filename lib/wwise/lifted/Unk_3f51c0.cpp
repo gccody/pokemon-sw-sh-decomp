@@ -844,7 +844,7 @@ void Unk_3ffea0(u64, void*);
 void Unk_3fcb30(void*);
 void Unk_3ffd90(void*);
 void Unk_3fc480(void*);
-void Unk_3fd5f0(void*, void*, void*, u32);
+void Unk_3fd5f0(void*, void*, void*, bool);
 void Unk_3fe600(void*, void*);
 namespace nn { namespace os { void InitializeMutex(nn::os::MutexType*, bool, s32); }}
 namespace nn { namespace os { void InitializeConditionVariable(nn::os::ConditionVariableType*); }}

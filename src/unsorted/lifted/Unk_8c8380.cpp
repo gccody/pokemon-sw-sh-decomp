@@ -1,20 +1,24 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_239a418_Allocator;
 struct Unk_7c2d80_Main;
 struct Unk_7fe1d0;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -112,7 +116,8 @@ struct Unk_8c8380_Self_a8_48 {
     virtual void vf2();
 };
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_23bab98 {
     u64 _0[0x9];
@@ -183,7 +188,11 @@ struct Unk_23aa6d0 {
 };
 extern u32 Unk_2771620;
 void Unk_7f8c00(void*, u64);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -201,7 +210,8 @@ struct Unk_2771620_Scope {
 };
 
 // 0x71008c8380
-Unk_23bb318::Unk_23bb318(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u32 a6, u8 a7) : Unk_23bb228(a7, 0xc, 0xc, a6) {
+Unk_23bb318::Unk_23bb318(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u32 a6, u8 a7)
+    : Unk_23bb228(a7, 0xc, 0xc, a6) {
     Unk_8c8380_Arg1* p1_ = static_cast<Unk_8c8380_Arg1*>(a0);
     Unk_8c8380_Self_a8** p2_ = static_cast<Unk_8c8380_Self_a8**>(a1);
     field_68 = a2;
@@ -241,7 +251,9 @@ Unk_23bb318::Unk_23bb318(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a
         if (r1 == nullptr) {
             p1_->vf23();
         }
-        new (r1) Unk_23bac00(reinterpret_cast<Unk_239a418_Allocator*>(p1_), static_cast<Unk_7c2d80_Main*>(a2), a4, static_cast<Unk_7fe1d0*>(a3), a5);
+        new (r1)
+            Unk_23bac00(reinterpret_cast<Unk_239a418_Allocator*>(p1_),
+                        static_cast<Unk_7c2d80_Main*>(a2), a4, static_cast<Unk_7fe1d0*>(a3), a5);
         r1->field_8 = p1_;
         r1->field_10 = r1;
         r1->field_18 = 0x2b0;

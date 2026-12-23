@@ -324,7 +324,7 @@ struct Unk_143a1e0_Self_0 {
 PKMN_OFFSET_ASSERT(Unk_143a1e0_Self_0, field_700, 0x700);
 Unk_e83f20_Result* Unk_e83f20(void*, void*);
 extern u8 Unk_1f35318 __attribute__((visibility("hidden")));
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

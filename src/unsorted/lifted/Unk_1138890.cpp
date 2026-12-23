@@ -7,7 +7,8 @@ struct Unk_239a418;
 struct Unk_241c218_Pair;
 struct Unk_5cfad0_Literal;
 struct Unk_5cfaf0_Name;
-template <typename> struct Unk_59bee0_Tag;
+template <typename>
+struct Unk_59bee0_Tag;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -122,21 +123,19 @@ struct Unk_27771d8 {
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
-};
-struct Unk_2419fb8 {
-    static Unk_239a418_Type* Unk_GetType();
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_27ea0f8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_239a418_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
 };
 Unk_1138890_Local60 Unk_1306f20(const Unk_5cfad0_Literal&);
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_1131f60(Unk_2419ad0*, Unk_1132310_Key, f32);
 void Unk_1129060(const Unk_5cfaf0_Name&, Unk_239a418*);
 bool Unk_11091d0(void*, u32);
@@ -150,8 +149,10 @@ extern Unk_2419d80_Data Unk_2419d80;
 void Unk_1138890(void* a0) {
     Unk_1138890_Self* self = static_cast<Unk_1138890_Self*>(a0);
     self->field_850 = 1;
-    Unk_1138890_Local60 l0 = Unk_1306f20(*reinterpret_cast<Unk_5cfad0_Literal*>(Unk_2419d80.field_198));
-    Unk_1138890_Local60* p0 = reinterpret_cast<Unk_1138890_Local60*>(reinterpret_cast<u8*>(&l0) + 0x8);
+    Unk_1138890_Local60 l0 =
+        Unk_1306f20(*reinterpret_cast<Unk_5cfad0_Literal*>(Unk_2419d80.field_198));
+    Unk_1138890_Local60* p0 =
+        reinterpret_cast<Unk_1138890_Local60*>(reinterpret_cast<u8*>(&l0) + 0x8);
     void* p1 = (l0.field_18 == nullptr ? &l0 : p0)->field_0;
     if (l0.field_18 != nullptr) {
         Unk_Release(l0.field_0);
@@ -183,7 +184,8 @@ void Unk_1138890(void* a0) {
     } else {
         p6 = nullptr;
     }
-    Unk_2419ad0* r1 = Unk_59bee0<Unk_2419ad0>(static_cast<Unk_27771c8*>(p6), *reinterpret_cast<Unk_59bee0_Tag<Unk_2419ad0>*>(&l0));
+    Unk_2419ad0* r1 = Unk_59bee0<Unk_2419ad0>(static_cast<Unk_27771c8*>(p6),
+                                              *reinterpret_cast<Unk_59bee0_Tag<Unk_2419ad0>*>(&l0));
     Unk_1131f60(r1, Unk_1132310_Key{reinterpret_cast<u64>(p1)}, 0.0f);
     l0.field_0 = reinterpret_cast<void*>(0xd28ada6f52ed49a1);
     l0.field_8 = "Play_UI_Emotional_Sleep";
@@ -208,9 +210,4 @@ void Unk_1138890(void* a0) {
     l0.field_0 = reinterpret_cast<void*>(0xe5067464f442e5b0);
     l0.field_8 = nullptr;
     Unk_1160e20(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
-}
-
-// 0x710113d1e0
-Unk_239a418_Type* Unk_2419fb8::Unk_GetType() {
-    return Unk_27ea0f8::Unk_GetType();
 }

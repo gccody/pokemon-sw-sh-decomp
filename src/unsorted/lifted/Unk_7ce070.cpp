@@ -1370,7 +1370,7 @@ struct Unk_7de220_Arg2 {
 };
 PKMN_OFFSET_ASSERT(Unk_7de220_Arg2, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_7de220_Arg2, field_4, 0x4);
-void Unk_1453ab0(Unk_1453a90_Object*, Unk_239a418_Allocator*, u16);
+void Unk_1453ab0(Unk_1453a90_Object*, Unk_239a418_Allocator*, u32);
 u8 Unk_1453cd0_getField1(const Unk_1453cd0*);
 u8 Unk_1453cb0_get(const Unk_1453cb0*);
 u8 Unk_1453cc0_get(const Unk_1453cc0*);

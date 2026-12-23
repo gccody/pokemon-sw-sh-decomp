@@ -264,7 +264,7 @@ struct Unk_23ea168 {
     }
 };
 void Unk_13ca950(void*, void*, void*);
-void Unk_ca2440(void*, void*, void*, void*, u32, bool, bool, bool, u8);
+void Unk_ca2440(void*, void*, void*, void*, u32, bool, bool, bool, bool);
 extern Unk_5cfad0_Literal Unk_23e0a38 __attribute__((visibility("hidden")));
 extern Unk_5cfad0_Literal Unk_23e0a20 __attribute__((visibility("hidden")));
 

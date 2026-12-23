@@ -11,7 +11,8 @@ struct Unk_8ffe80_arg1;
 struct Unk_8ffe90;
 struct Unk_8ffe90_arg1;
 struct Unk_e83430;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -70,7 +71,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -115,7 +117,10 @@ struct Unk_Captures<A, B, C, D> {
     C c;
     D d;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_8ff9a0_Self;
 struct Unk_8ff9a0_Local40 {
     Unk_8ff9a0_Self* field_0;
@@ -175,7 +180,8 @@ void Unk_8ff9a0(void* a0) {
     Unk_8ff9a0_Local40 l0;
     l0.field_0 = self;
     l0.field_8 = p1;
-    Unk_8f19b0(p1, *reinterpret_cast<u64*>(self->field_128), Unk_239a418_Ref<Unk_239a418>(self->field_168), *static_cast<u64*>(p2), 0xa);
+    Unk_8f19b0(p1, *reinterpret_cast<u64*>(self->field_128),
+               Unk_239a418_Ref<Unk_239a418>(self->field_168), *static_cast<u64*>(p2), 0xa);
     Unk_8ffb40(&l0, self->field_130, p2);
     u32 v1 = self->field_120;
     u32 v2 = v1 + 1;
@@ -187,7 +193,10 @@ void Unk_8ff9a0(void* a0) {
         return;
     }
     void* p3 = static_cast<Unk_Stride<0x28>*>(self->field_100) + v4;
-    Unk_8f19b0(p1, *reinterpret_cast<u64*>(self->field_138), Unk_239a418_Ref<Unk_239a418>(self->field_168), *static_cast<u64*>(p3), 0xa);
+    Unk_8f19b0(p1, *reinterpret_cast<u64*>(self->field_138),
+               Unk_239a418_Ref<Unk_239a418>(self->field_168), *static_cast<u64*>(p3), 0xa);
     Unk_8ffb40(&l0, self->field_140, p3);
-    Unk_e83540(static_cast<Unk_23f4760*>(p1), *reinterpret_cast<u64*>(self->field_150), Unk_23d4470_Callable(&Unk_8ffe50_call, &Unk_8ffe70_update, &Unk_8ffe80_set, &Unk_8ffe90_set, Unk_Captures<Unk_8ff9a0_Self*>{self}));
+    Unk_e83540(static_cast<Unk_23f4760*>(p1), *reinterpret_cast<u64*>(self->field_150),
+               Unk_23d4470_Callable(&Unk_8ffe50_call, &Unk_8ffe70_update, &Unk_8ffe80_set,
+                                    &Unk_8ffe90_set, Unk_Captures<Unk_8ff9a0_Self*>{self}));
 }

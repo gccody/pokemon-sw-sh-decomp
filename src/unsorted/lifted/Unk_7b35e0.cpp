@@ -391,7 +391,7 @@ void Unk_7aab50(void*);
 void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_7a2010(void*, u32);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_7a0060(void*, bool);
 
 // 0x71007b35e0

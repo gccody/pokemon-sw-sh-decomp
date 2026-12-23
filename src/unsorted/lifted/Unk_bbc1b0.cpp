@@ -1258,7 +1258,7 @@ struct Unk_c20b00_Self_10 {
 };
 PKMN_OFFSET_ASSERT(Unk_c20b00_Self_10, field_48, 0x48);
 void Unk_eb6230(void*, u32);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_bbab40(void*, void*);

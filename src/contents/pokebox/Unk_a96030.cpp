@@ -120,7 +120,8 @@ struct Unk_1f1fac0_Entry {
     u64 field_0;
     u32 field_8;
 };
-void Unk_aa4440(void*, void*, u32 count, u64 key, bool, bool);
+struct Unk_aa4440_Self;
+void Unk_aa4440(Unk_aa4440_Self*, void*, u32 count, u64 key, bool, bool);
 extern Unk_1f1fac0_Entry Unk_1f1fac0[] __attribute__((visibility("hidden")));
 extern Unk_1f1fac0_Entry Unk_1f1faf0[] __attribute__((visibility("hidden")));
 extern Unk_1f1fac0_Entry Unk_1f1fb20[] __attribute__((visibility("hidden")));

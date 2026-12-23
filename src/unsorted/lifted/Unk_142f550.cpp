@@ -163,7 +163,7 @@ extern u64 Unk_27f0920;
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_1432380(void*);
 void Unk_ec5bc0(Unk_ec5bc0_Self*, u8, u8);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 
 // 0x710142f550
 Unk_243a558::~Unk_243a558() {

@@ -176,7 +176,7 @@ u32 stoi(
 }
 }  // namespace std
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-u32 Unk_67bde0_call(Unk_67bde0*, u64, u16);
+u32 Unk_67bde0_call(Unk_67bde0*, u64, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

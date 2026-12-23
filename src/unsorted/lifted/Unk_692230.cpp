@@ -1,12 +1,16 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -140,7 +144,11 @@ struct Unk_698120_Self_28_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_698120_Self_28_18, field_48, 0x48);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern "C" void* memcpy(void*, const void*, unsigned long);
 extern u32 Unk_2771620;
 
@@ -156,7 +164,8 @@ void Unk_692230(void* a0, void* a1) {
             Unk_692230_Self_0* p3 = p1_->field_8;
             Unk_692230_Self_0* p4 = self->field_18;
             Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-            Unk_692230_Self_0* p5 = reinterpret_cast<Unk_692230_Self_0*>(reinterpret_cast<u8*>(p2) - 0x158);
+            Unk_692230_Self_0* p5 =
+                reinterpret_cast<Unk_692230_Self_0*>(reinterpret_cast<u8*>(p2) - 0x158);
             if (r0->field_80 >= 0x10) {
                 abort();
             }
@@ -176,7 +185,8 @@ void Unk_692230(void* a0, void* a1) {
             }
             *reinterpret_cast<u32*>(reinterpret_cast<u8*>(p3) - 0x8) = p5->field_150;
             --r0->field_80;
-            p1_->field_8 = reinterpret_cast<Unk_692230_Self_0*>(reinterpret_cast<u8*>(p1_->field_8) - 0x158);
+            p1_->field_8 =
+                reinterpret_cast<Unk_692230_Self_0*>(reinterpret_cast<u8*>(p1_->field_8) - 0x158);
             p2 = p5;
         } while (p0 != p2);
     }
@@ -298,7 +308,7 @@ u64 Unk_697ac0(void* a0, void* a1) {
         } else {
             v7 = v1;
         }
-        label0:;
+    label0:;
         p8 = reinterpret_cast<Unk_697ac0_Self_28*>(static_cast<u64*>(p0)[v7]);
         p9 = p8;
         for (;;) {
@@ -320,7 +330,7 @@ u64 Unk_697ac0(void* a0, void* a1) {
                 v9 = v8 & v0 - 1;
             }
             if (v9 == v7) {
-                label1:;
+            label1:;
                 p11 = p4->field_0;
                 if (p11 != nullptr) {
                     v10 = p11->field_8;
@@ -479,7 +489,7 @@ u64 Unk_698120(void* a0, void* a1) {
         } else {
             v7 = v1;
         }
-        label0:;
+    label0:;
         p8 = reinterpret_cast<Unk_698120_Self_28*>(static_cast<u64*>(p0)[v7]);
         p9 = p8;
         for (;;) {
@@ -501,7 +511,7 @@ u64 Unk_698120(void* a0, void* a1) {
                 v9 = v8 & v0 - 1;
             }
             if (v9 == v7) {
-                label1:;
+            label1:;
                 p11 = p4->field_0;
                 if (p11 != nullptr) {
                     v10 = p11->field_8;

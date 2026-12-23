@@ -1,15 +1,19 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_1311c60;
 struct Unk_239a418;
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -190,7 +194,11 @@ struct Unk_1450e40_Self_90 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1450e40_Self_90, field_48, 0x48);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 bool Unk_144f230(void*, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1313580(void*, u32, void*);
@@ -359,7 +367,7 @@ void Unk_1450e40(void* a0, void* a1) {
     p4 = self->field_170->field_60;
     if (p4 != nullptr) {
         reinterpret_cast<Unk_1450e40_Self_170_60_48*>(&p4->field_48)->vf2();
-        label0:;
+    label0:;
         if (Unk_Get(self->field_a0) != 0) {
             p6 = self->field_a4;
             p5 = self->field_90;
@@ -380,11 +388,13 @@ void Unk_1450e40(void* a0, void* a1) {
         }
         if (v5) {
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0x64f89410558a4020);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0), reinterpret_cast<Unk_239a418*>(r7));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
+                       reinterpret_cast<Unk_239a418*>(r7));
             Unk_1313580(r9, 0, self->field_90);
         } else {
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0x64f89710558a4539);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0), reinterpret_cast<Unk_239a418*>(r7));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
+                       reinterpret_cast<Unk_239a418*>(r7));
             Unk_1313580(r9, 0, *p8);
         }
         r11 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
@@ -422,16 +432,20 @@ void Unk_1450e40(void* a0, void* a1) {
         }
         if (v7) {
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0xf518a1aad1ba5ad7);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0), reinterpret_cast<Unk_239a418*>(r7));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
+                       reinterpret_cast<Unk_239a418*>(r7));
             Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_280, r7);
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0xf518a2aad1ba5c8a);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0), reinterpret_cast<Unk_239a418*>(r7));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
+                       reinterpret_cast<Unk_239a418*>(r7));
         } else {
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0x211f89b1332436c0);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0), reinterpret_cast<Unk_239a418*>(r7));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
+                       reinterpret_cast<Unk_239a418*>(r7));
             Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_280, r7);
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0x211f8cb133243bd9);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0), reinterpret_cast<Unk_239a418*>(r7));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
+                       reinterpret_cast<Unk_239a418*>(r7));
         }
         Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_288, r7);
         reinterpret_cast<Unk_1450e40_Arg1_278_48*>(&r12->field_48)->vf3();

@@ -220,7 +220,7 @@ void Unk_1458470_set(const Unk_1458470*, u32, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 u16 Unk_1459e00(void*, u32);
 void Unk_147af40(void*);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_145a0f0(void*);
 

@@ -87,13 +87,15 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_12ffe00(void* a0, void* a1, bool a2, u32 a3) {
     Unk_12ffe00_Self* self = static_cast<Unk_12ffe00_Self*>(a0);
     Unk_12ffe00_Arg1* p1_ = static_cast<Unk_12ffe00_Arg1*>(a1);
-    Unk_239a418_Ref<Unk_12ffe00_Arg1_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_12ffe00_Arg1_90>&>(p1_->field_90));
+    Unk_239a418_Ref<Unk_12ffe00_Arg1_90> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_12ffe00_Arg1_90>&>(p1_->field_90));
     bool v0 = a2;
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x5) = 0;
     self->field_0 = 0;
     self->field_9 = v0;
     self->field_8 = false;
-    Unk_239a418_Ref<Unk_2432540> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_2432540>&>(Unk_24ba4e0->field_1e8));
+    Unk_239a418_Ref<Unk_2432540> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_2432540>&>(Unk_24ba4e0->field_1e8));
     p1.m_ptr->Unk_136b5b0(reinterpret_cast<Unk_136b5b0_Out*>(self->field_c));
     u32 r0 = Unk_eaf660();
     if (r0 >= 2) {

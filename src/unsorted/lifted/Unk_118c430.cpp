@@ -178,7 +178,7 @@ Unk_1190770_Result* Unk_1190770(void*, void*, void*, void*);
 void Unk_1161880(void*, void*);
 Unk_241d0c0* Unk_118f4a0(void*, void*, void*);
 void Unk_115bb50(void*);
-void Unk_115ba30(void*, u32);
+void Unk_115ba30(void*, bool);
 void Unk_115be90(void*, void*);
 void Unk_115bf40(void*, void*);
 extern u64 Unk_27d1048;

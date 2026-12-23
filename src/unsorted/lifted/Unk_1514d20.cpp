@@ -252,7 +252,7 @@ struct Unk_151b940_Self_b0 {
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_1515020(void*, u64, u64);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-u64 Unk_e80580(u64, u32, u32);
+u64 Unk_e80580(u64, bool, bool);
 extern u8 Unk_1f365a8;
 namespace nn {
 namespace diag {

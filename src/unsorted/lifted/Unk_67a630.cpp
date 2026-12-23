@@ -663,7 +663,8 @@ extern u32 Unk_2771620;
 void Unk_5e2bc0(Unk_239a418*, void*);
 u32 Unk_684750(void*);
 void Unk_687870(void*, u64, void*);
-void Unk_17987b0(void*);
+struct Unk_17987b0_Self;
+void Unk_17987b0(Unk_17987b0_Self*);
 extern u8 Unk_2773708;
 Unk_687790_Local28 Unk_5fe100_call(void*);
 

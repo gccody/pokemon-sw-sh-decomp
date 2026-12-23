@@ -84,7 +84,8 @@ Unk_5e3870::Unk_5e3870(Unk_239a418* a0, const u8* a1) {
     if (p2_->field_c & 1) {
         return;
     }
-    *reinterpret_cast<void**>(reinterpret_cast<u8*>(p2_) + 0x18) = reinterpret_cast<u8*>(p2_) + static_cast<u64>(p2_->field_18);
+    *reinterpret_cast<void**>(reinterpret_cast<u8*>(p2_) + 0x18) =
+        reinterpret_cast<u8*>(p2_) + static_cast<u64>(p2_->field_18);
     Unk_5e3870_Arg2* p2 = field_0;
     Unk_5e3870_Arg2* p6;
     if (p2->field_10 != 0) {
@@ -92,7 +93,9 @@ Unk_5e3870::Unk_5e3870(Unk_239a418* a0, const u8* a1) {
         Unk_5e3870_Arg2* p3 = p2;
         do {
             void* p4 = *reinterpret_cast<void**>(reinterpret_cast<u8*>(p3) + 0x18);
-            static_cast<Unk_5e3870_S0*>(p4)[v0].field_10 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p2_) + static_cast<u64>(static_cast<Unk_5e3870_S1*>(p4)[v0].field_10));
+            static_cast<Unk_5e3870_S0*>(p4)[v0].field_10 = reinterpret_cast<u64>(
+                reinterpret_cast<u8*>(p2_) +
+                static_cast<u64>(static_cast<Unk_5e3870_S1*>(p4)[v0].field_10));
             Unk_5e3870_Arg2* p5 = field_0;
             v0 = v0 + 1;
             p3 = p5;
@@ -101,7 +104,8 @@ Unk_5e3870::Unk_5e3870(Unk_239a418* a0, const u8* a1) {
     } else {
         p6 = p2;
     }
-    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p6) + 0x20) = reinterpret_cast<u64>(reinterpret_cast<u8*>(p2_) + static_cast<u64>(p6->field_20));
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p6) + 0x20) =
+        reinterpret_cast<u64>(reinterpret_cast<u8*>(p2_) + static_cast<u64>(p6->field_20));
     Unk_5e3870_Arg2* p7 = field_0;
     Unk_5e3870_Arg2* p10;
     if (p7->field_14 != 0) {
@@ -109,7 +113,9 @@ Unk_5e3870::Unk_5e3870(Unk_239a418* a0, const u8* a1) {
         u64 v1 = 0x28;
         u64 v2 = 0;
         do {
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p8) + v1) = reinterpret_cast<u64>(reinterpret_cast<u8*>(p2_) + static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(p8) + v1)));
+            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p8) + v1) = reinterpret_cast<u64>(
+                reinterpret_cast<u8*>(p2_) +
+                static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(p8) + v1)));
             Unk_5e3870_Arg2* p9 = field_0;
             p8 = p9;
             v1 = v1 + 8;

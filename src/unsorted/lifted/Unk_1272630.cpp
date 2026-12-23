@@ -1,14 +1,17 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <types.h>
+#include <new>
 
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 template <class A>
 struct Unk_Deleter {
     Unk_Deleter& operator=(const Unk_Deleter& other) {
@@ -66,7 +69,11 @@ struct Unk_2428328 {
     virtual void vf3();
     Unk_2428328() {}
 };
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern "C" void* memset(void*, int, unsigned long);
 extern u32 Unk_2771620;
 

@@ -6,7 +6,8 @@
 struct Unk_132b470;
 struct Unk_239a418_Handle;
 struct Unk_e807f0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -67,7 +68,8 @@ struct Unk_24307f8 {
     Unk_24307f8(const Unk_24307f8&);
     void Unk_132bc40(u32);
 };
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_132b470_call(const Unk_132b470*, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_132aae0(void*, u32);
@@ -83,51 +85,57 @@ void Unk_132a980(void* a0) {
     u32 v1;
     bool v2;
     switch (v0) {
-    case 0: {
-        {
-            Unk_239a418_Ref<Unk_24307f8> l0 = self->field_88 != nullptr ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(self->field_88)) : Unk_239a418_Ref<Unk_24307f8>();
-            v1 = 2;
-            l0.m_ptr->Unk_132bc40(v1);
-        }
-        self->field_80 = 5;
-        v2 = true;
-        Unk_132b470_call(static_cast<const Unk_132b470*>(self->field_98), v2);
-        if (self->field_80 != 2) {
+        case 0: {
+            {
+                Unk_239a418_Ref<Unk_24307f8> l0 =
+                    self->field_88 != nullptr
+                        ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(self->field_88))
+                        : Unk_239a418_Ref<Unk_24307f8>();
+                v1 = 2;
+                l0.m_ptr->Unk_132bc40(v1);
+            }
+            self->field_80 = 5;
+            v2 = true;
+            Unk_132b470_call(static_cast<const Unk_132b470*>(self->field_98), v2);
+            if (self->field_80 != 2) {
+                break;
+            }
+            Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_98), false);
             break;
         }
-        Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_98), false);
-        break;
-    }
-    case 1: {
-        {
-            Unk_239a418_Ref<Unk_24307f8> l1 = self->field_88 != nullptr ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(self->field_88)) : Unk_239a418_Ref<Unk_24307f8>();
-            v1 = 3;
-            l1.m_ptr->Unk_132bc40(v1);
-        }
-        self->field_80 = 5;
-        v2 = true;
-        Unk_132b470_call(static_cast<const Unk_132b470*>(self->field_98), v2);
-        if (self->field_80 != 2) {
+        case 1: {
+            {
+                Unk_239a418_Ref<Unk_24307f8> l1 =
+                    self->field_88 != nullptr
+                        ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(self->field_88))
+                        : Unk_239a418_Ref<Unk_24307f8>();
+                v1 = 3;
+                l1.m_ptr->Unk_132bc40(v1);
+            }
+            self->field_80 = 5;
+            v2 = true;
+            Unk_132b470_call(static_cast<const Unk_132b470*>(self->field_98), v2);
+            if (self->field_80 != 2) {
+                break;
+            }
+            Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_98), false);
             break;
         }
-        Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_98), false);
-        break;
-    }
-    case 2:
-        Unk_132aae0(self, 0);
-        break;
-    case 3: {
-        self->field_80 = 1;
-        Unk_eb6230(self->field_2c8, 0);
-        Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_2c8), false);
-        v2 = false;
-        Unk_132b470_call(static_cast<const Unk_132b470*>(self->field_98), v2);
-        if (self->field_80 != 2) {
+        case 2:
+            Unk_132aae0(self, 0);
+            break;
+        case 3: {
+            self->field_80 = 1;
+            Unk_eb6230(self->field_2c8, 0);
+            Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_2c8), false);
+            v2 = false;
+            Unk_132b470_call(static_cast<const Unk_132b470*>(self->field_98), v2);
+            if (self->field_80 != 2) {
+                break;
+            }
+            Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_98), false);
             break;
         }
-        Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_98), false);
-        break;
-    }
     }
     self->field_78 = false;
 }

@@ -116,7 +116,7 @@ struct Unk_1453a90_Object {
 PKMN_SIZE_ASSERT(Unk_1453a90_Object, 0x118);
 
 void Unk_1453a90(Unk_1453a90_Object* self);
-void Unk_1453ab0(Unk_1453a90_Object* self, Unk_239a418_Allocator* allocator, u16 value);
+void Unk_1453ab0(Unk_1453a90_Object* self, Unk_239a418_Allocator* allocator, u32 value);
 
 // The leaf placeholder (src/unsorted/leaf/Unk_1453cb0.cpp): its first byte's
 // low two bits, as a signed word (the caller sign-extends it).

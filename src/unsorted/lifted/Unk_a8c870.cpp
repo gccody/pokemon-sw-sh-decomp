@@ -162,7 +162,7 @@ void Unk_eb7b00(Unk_2444570*, Unk_eb7b00_Query*, bool);
 void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 bool Unk_14ab2b0(u64, u64);
 void Unk_14e6550(u64, void*, bool, bool);
 u64 Unk_a94d30(void*);

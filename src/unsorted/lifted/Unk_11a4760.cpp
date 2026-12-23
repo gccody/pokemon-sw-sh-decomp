@@ -46,7 +46,8 @@ extern Unk_1f2da68_Data Unk_1f2da68;
 Unk_11a4760_Return Unk_11a4760(void* a0, void* a1) {
     Unk_11a4760_Self* self = static_cast<Unk_11a4760_Self*>(a0);
     Unk_11a4760_Arg1_0** p1_ = static_cast<Unk_11a4760_Arg1_0**>(a1);
-    if (Unk_113c4b0_update(static_cast<Unk_113c4b0*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))))) {
+    if (Unk_113c4b0_update(
+            static_cast<Unk_113c4b0*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))))) {
         Unk_11a4a10(self);
         return {0x180cbf9cc8b593e6, 0};
     }

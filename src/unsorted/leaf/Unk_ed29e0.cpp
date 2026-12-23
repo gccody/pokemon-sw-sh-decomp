@@ -143,7 +143,7 @@ struct Unk_ed32f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_ed32f0, field_148, 0x148);
 
-void Unk_ed3300(void*, u32);
+void Unk_ed3300(void*, bool);
 
 // 0x7100ed32f0
 void Unk_ed32f0_call(const Unk_ed32f0* self, bool value) {

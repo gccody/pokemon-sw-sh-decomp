@@ -373,7 +373,7 @@ void Unk_f33060(void*, u64, bool, bool, bool);
 void Unk_eb8a30(void*, u32);
 void Unk_f33430(void*, u32, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e6550(u64, void*, bool, bool);
 
 // 0x7100f2fb10

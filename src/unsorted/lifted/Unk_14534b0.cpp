@@ -56,7 +56,7 @@ bool Unk_1453cf0(u32 a0) {
 }
 
 // 0x71014544e0
-Unk_14544e0_Self_98* Unk_14544e0(void* a0, void* a1, void* a2, u16 a3) {
+Unk_14544e0_Self_98* Unk_14544e0(void* a0, void* a1, void* a2, u32 a3) {
     Unk_14544e0_Self* self = static_cast<Unk_14544e0_Self*>(a0);
     Unk_14544e0_Self_90** p1_ = static_cast<Unk_14544e0_Self_90**>(a1);
     Unk_14544e0_Self_98** p2_ = static_cast<Unk_14544e0_Self_98**>(a2);

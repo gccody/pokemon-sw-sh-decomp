@@ -1,17 +1,32 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
-#include <new>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_239a418_Allocator;
 struct Unk_653450_T;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct LightEventType; } }
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -21,7 +36,10 @@ struct Unk_239a418_Count {
 inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
     return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
 }
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 template <typename T>
 inline void Unk_Share(T*& slot, T* const& other) {
     T* ptr = other;
@@ -32,8 +50,13 @@ inline void Unk_Share(T*& slot, T* const& other) {
     if (old != nullptr)
         Unk_CountOf(old)->vf3();
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
-struct Unk_Vector { float32x4_t value; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
+struct Unk_Vector {
+    float32x4_t value;
+};
 struct Unk_2399bf0_0 {
     virtual void vf0();
     virtual void vf1();
@@ -87,7 +110,8 @@ PKMN_OFFSET_ASSERT(Unk_239ee90, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_239ee90, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_239ee90, field_270, 0x270);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_64d590_Arg1_18;
 struct Unk_239efa8 {
@@ -318,7 +342,8 @@ struct Unk_653310_Self_20_48 {
     virtual void vf1();
     virtual void vf2();
 };
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_length_error() const;
 };
 struct Unk_653310_Self_40 {
@@ -347,7 +372,8 @@ struct Unk_653310_Self_40 {
     virtual void vf22();
     virtual void vf23();
 };
-template <> struct std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>> {
+template <>
+struct std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>> {
     vector(const std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>&);
 };
 struct Unk_653310_Arg1 {
@@ -391,7 +417,11 @@ void Unk_5fc600(void*, void*, void*);
 void Unk_611740(void*, void*);
 void Unk_682dd0(void*);
 void Unk_699f60(void*, void*);
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_614c50(void*, void*, u64, u64, u64);
@@ -466,13 +496,15 @@ void Unk_64ebb0(void* a0, u64 a1, f32 a2, f32 a3, f32 a4, void* a5) {
     Unk_64ebb0_Arg2* p2_ = static_cast<Unk_64ebb0_Arg2*>(a5);
     u64 r0 = nn::os::GetCurrentThread();
     u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&self->field_428, &c0, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b0 = __atomic_compare_exchange_n(&self->field_428, &c0, r0, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b0) {
         bool b1;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(self->field_41c));
             u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&self->field_428, &c1, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&self->field_428, &c1, r0, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
     void* p0 = self->field_3e8;
@@ -493,7 +525,9 @@ void Unk_64ebb0(void* a0, u64 a1, f32 a2, f32 a3, f32 a4, void* a5) {
     }
     u64 v3 = p2_->field_10;
     if (v3 != 0) {
-        reinterpret_cast<void (*)(void*, void*, f32)>(v3)(p2_->field_20, reinterpret_cast<u8*>(static_cast<Unk_Stride<0x1d0>*>(p0) + a1) + 0x150, v2);
+        reinterpret_cast<void (*)(void*, void*, f32)>(v3)(
+            p2_->field_20, reinterpret_cast<u8*>(static_cast<Unk_Stride<0x1d0>*>(p0) + a1) + 0x150,
+            v2);
         *reinterpret_cast<Unk_Block<0x20>*>(p1) = *reinterpret_cast<Unk_Block<0x20>*>(p2_);
     }
     static_cast<Unk_64ebb0_S1*>(p0)[a1].field_1c0 = 1;
@@ -518,7 +552,8 @@ void Unk_653310(void* a0, void* a1) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_653310_Self_20_48*>(&p1->field_48)->vf2();
     }
-    std::__1::__vector_base_common<true>* p2 = reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_28);
+    std::__1::__vector_base_common<true>* p2 =
+        reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_28);
     self->field_28 = 0;
     self->field_30 = 0;
     Unk_653310_Self_40* p3 = p1_->field_40;
@@ -540,9 +575,15 @@ void Unk_653310(void* a0, void* a1) {
         self->field_38 = (v0 - 1 >> 6) + 1;
         void* p4 = p1_->field_28;
         u64 v1 = p1_->field_30;
-        Unk_614c50(p2, p4, 0, reinterpret_cast<u64>(static_cast<u8*>(p4) + (v1 >> 3 & 0x1ffffffffffffff8)), v1 & 0x3f);
+        Unk_614c50(p2, p4, 0,
+                   reinterpret_cast<u64>(static_cast<u8*>(p4) + (v1 >> 3 & 0x1ffffffffffffff8)),
+                   v1 & 0x3f);
     }
-    new (reinterpret_cast<std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>*>(self->field_58)) std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>(*reinterpret_cast<std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>*>(p1_->field_58));
+    new (reinterpret_cast<std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>*>(
+        self->field_58))
+        std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>(
+            *reinterpret_cast<std::__1::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>*>(
+                p1_->field_58));
     reinterpret_cast<Unk_Vector&>(self->field_90) = reinterpret_cast<Unk_Vector&>(p1_->field_90);
     reinterpret_cast<Unk_Vector&>(self->field_a0) = reinterpret_cast<Unk_Vector&>(p1_->field_a0);
 }

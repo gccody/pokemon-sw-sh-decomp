@@ -47,7 +47,7 @@ void* Unk_8c1f30_getField60(const Unk_8c1f30* self);
 void* Unk_8c1f40_getField78(const Unk_8c1f40* self);
 void* Unk_8c1f50_getField80(const Unk_8c1f50* self);
 u32 Unk_8c2050_getField8c(const Unk_8c2050* self);
-bool Unk_7dfdd0_call(void* self, u64 value, u64 arg2);
+bool Unk_7dfdd0_call(void* self, u64 value, u32 arg2);
 
 // the context's (0x71008c18d0-0x71008c26c0)
 void* Unk_8c20a0(void* self, u32 index);

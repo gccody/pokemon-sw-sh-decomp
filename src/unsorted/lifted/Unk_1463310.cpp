@@ -216,7 +216,7 @@ void Unk_1458350(void*, void*);
 void Unk_ea0fd0(u64, void*);
 Unk_1463310_Local80 Unk_ee78c0(const Unk_ee72b0_Owner*);
 void Unk_1340e50(void*, void*, void*);
-void Unk_13412b0(void*, u32);
+void Unk_13412b0(void*, u8);
 u32 Unk_e921d0(u64);
 void Unk_1341210(void*, float32x4_t);
 void Unk_1341260(void*, float32x4_t);

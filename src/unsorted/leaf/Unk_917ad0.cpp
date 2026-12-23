@@ -27,7 +27,8 @@ PKMN_OFFSET_ASSERT(Unk_918980, field_660, 0x660);
 PKMN_OFFSET_ASSERT(Unk_918980, field_67c, 0x67c);
 
 void Unk_918f70(void*, u32, u32);
-void Unk_919060(void*, u8);
+struct Unk_919060_Self;
+void Unk_919060(Unk_919060_Self*, bool);
 
 // 0x7100918980
 void Unk_918980_call(Unk_918980* self) {

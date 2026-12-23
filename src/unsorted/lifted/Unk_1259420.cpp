@@ -118,7 +118,7 @@ Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_1258180(void*);
 bool Unk_1128340(u64);
-void Unk_1257060(void*, u32);
+void Unk_1257060(void*, bool);
 void* Unk_ea3d10_getField70Ptr(Unk_ea3d10*);
 bool Unk_ea4760(const void*, u64);
 void Unk_12573b0(void*, bool);

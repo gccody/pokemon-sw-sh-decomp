@@ -15,7 +15,7 @@ u32 Unk_771ff0(void*);
 u32 Unk_774690(void*);
 u8 Unk_77fd10(u16, u8, u32);
 u32 Unk_7723b0(void*);
-void Unk_76bd60(u16, u8);
+void Unk_76bd60(u32, u32);
 void Unk_76bdf0(u8);
 
 // 0x71007659e0

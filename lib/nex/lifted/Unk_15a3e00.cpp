@@ -10,7 +10,7 @@ nn::nex::String* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 void Unk_162d000_read(nn::nex::ByteStream*, nn::nex::String&);
 
 // 0x71015a3e00
-void Unk_15a3e00(u64 a0, u64 a1) {
+void Unk_15a3e00(void* a0, void* a1) {
     nn::nex::String* r0 = Unk_16340b0(reinterpret_cast<nn::nex::ProtocolCallContext*>(a1), 0);
     if (r0 != nullptr) {
         Unk_162d000_read(reinterpret_cast<nn::nex::ByteStream*>(a0), *r0);

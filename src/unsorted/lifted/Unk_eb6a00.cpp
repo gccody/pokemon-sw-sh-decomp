@@ -145,7 +145,7 @@ void Unk_14a8fd0(void*);
 u32 Unk_14a92c0_getFieldb0(const Unk_14a92c0*);
 void Unk_eb6ba0(void*);
 u32 Unk_14a92b0_getField78(const Unk_14a92b0*);
-void Unk_14a91c0(void*, u32);
+void Unk_14a91c0(void*, bool);
 void Unk_e82ef0(void*, bool);
 namespace nn {
 namespace diag {

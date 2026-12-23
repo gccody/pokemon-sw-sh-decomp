@@ -428,7 +428,7 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 Unk_140a450_Local28 Unk_13f9120(void*);
 bool Unk_e3e3e0(void*);
 void Unk_13f8d00(void*);
-void Unk_14a91c0(void*, u32);
+void Unk_14a91c0(void*, bool);
 template <class T0, class... T1>
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_1253b10_Make(Unk_1253b10_Manager*,
                                                      Unk_239a418_Allocator*,

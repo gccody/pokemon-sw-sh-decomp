@@ -15,7 +15,8 @@ struct Unk_146fbd0;
 struct Unk_146fbd0_arg1;
 struct Unk_146fc00;
 struct Unk_146fc00_arg1;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -74,7 +75,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -95,7 +97,10 @@ struct Unk_23d4470_Callable {
     u64 field_18;
     alignas(16) u8 storage[0x60];
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 template <typename... T>
 struct Unk_Captures {};
 template <typename A>
@@ -380,7 +385,8 @@ struct Unk_24ba4e0_Data_0_288 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_288, field_48, 0x48);
 Unk_1345ca0_Result* Unk_1345ca0_getField60Ptr(Unk_1345ca0*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-bool Unk_10e4d10(void*, void*, void*);
+struct Unk_6ce3d0_Callable;
+bool Unk_10e4d10(const void*, const Unk_6ce3d0_Callable&, const Unk_6ce3d0_Callable&);
 void Unk_146f640(void*, void*) __attribute__((visibility("hidden")));
 void Unk_146f910_call(Unk_146f910*) __attribute__((visibility("hidden")));
 void Unk_146f950_call(const Unk_146f950*, Unk_146f950_arg1*) __attribute__((visibility("hidden")));
@@ -402,8 +408,11 @@ bool Unk_146ee80(void* a0) {
     if (v0 == 0) {
         Unk_146ee80_Local208 l0;
         {
-            Unk_239a418_Ref<Unk_24ba4e0_Data_0_288> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_288>&>(Unk_24ba4e0->field_288));
-            Unk_1345ca0_Result* r0 = Unk_1345ca0_getField60Ptr(reinterpret_cast<Unk_1345ca0*>(p0.m_ptr));
+            Unk_239a418_Ref<Unk_24ba4e0_Data_0_288> p0(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_288>&>(
+                    Unk_24ba4e0->field_288));
+            Unk_1345ca0_Result* r0 =
+                Unk_1345ca0_getField60Ptr(reinterpret_cast<Unk_1345ca0*>(p0.m_ptr));
             memcpy(&l0, reinterpret_cast<const void*>(r0), 0xc8);
             l0.field_c8 = r0->field_c8;
             l0.field_cc = r0->field_cc;
@@ -453,10 +462,20 @@ bool Unk_146ee80(void* a0) {
             l0.field_164 = r0->field_164;
             l0.field_168 = r0->field_168;
             l0.field_16c = r0->field_16c;
-            *reinterpret_cast<Unk_Block<0x54>*>(l0.field_170) = *reinterpret_cast<Unk_Block<0x54>*>(r0->field_170);
+            *reinterpret_cast<Unk_Block<0x54>*>(l0.field_170) =
+                *reinterpret_cast<Unk_Block<0x54>*>(r0->field_170);
         }
         Unk_239a418_Ref<void> l1 = self->vf2();
-        bool r1 = Unk_10e4d10(&l0, Unk_Temporary(Unk_23d4470_Callable(&Unk_146f640, &Unk_146f910_call, &Unk_146f950_call, &Unk_146f980_call, Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{self, Unk_239a418_Ref<void>(l1.m_ptr)})), Unk_Temporary(Unk_23d4470_Callable(&Unk_146f9b0, &Unk_146fb90_call, &Unk_146fbd0_call, &Unk_146fc00_call, Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{self, Unk_239a418_Ref<void>(l1.m_ptr)})));
+        bool r1 =
+            Unk_10e4d10(&l0,
+                        Unk_Temporary(Unk_23d4470_Callable(
+                            &Unk_146f640, &Unk_146f910_call, &Unk_146f950_call, &Unk_146f980_call,
+                            Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{
+                                self, Unk_239a418_Ref<void>(l1.m_ptr)})),
+                        Unk_Temporary(Unk_23d4470_Callable(
+                            &Unk_146f9b0, &Unk_146fb90_call, &Unk_146fbd0_call, &Unk_146fc00_call,
+                            Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{
+                                self, Unk_239a418_Ref<void>(l1.m_ptr)})));
         u32 v1;
         if (r1) {
             v1 = 1;

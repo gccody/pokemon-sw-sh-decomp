@@ -3,7 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_ec1930_Self_200 {
     u64 _0[0x4];
     u64 field_20;
@@ -75,18 +78,23 @@ void Unk_ec1930(void* a0) {
     Unk_eaed70(&l0);
     u32 v0 = self->field_28c;
     if (v0 != static_cast<u32>(-1)) {
-        Unk_ec1930_S0* p0 = reinterpret_cast<Unk_ec1930_S0**>(reinterpret_cast<u8*>(self) + 0x200)[v0];
-        *reinterpret_cast<Unk_Block<0x38>*>(p0->field_38) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        Unk_ec1930_S0* p0 =
+            reinterpret_cast<Unk_ec1930_S0**>(reinterpret_cast<u8*>(self) + 0x200)[v0];
+        *reinterpret_cast<Unk_Block<0x38>*>(p0->field_38) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
         Unk_1046880(reinterpret_cast<u64>(self->field_2d0), p0);
         return;
     }
     void* p1 = self->field_2d0;
-    if (self->field_200 != nullptr && (self->field_200->field_20 != 0 || self->field_200->field_28 != 0)) {
-        *reinterpret_cast<Unk_Block<0x38>*>(self->field_200->field_38) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+    if (self->field_200 != nullptr &&
+        (self->field_200->field_20 != 0 || self->field_200->field_28 != 0)) {
+        *reinterpret_cast<Unk_Block<0x38>*>(self->field_200->field_38) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
         Unk_1046880(reinterpret_cast<u64>(p1), self->field_200);
         Unk_ec1930_Self_208* p2 = self->field_208;
         if (p2 != nullptr && (p2->field_20 != 0 || p2->field_28 != 0)) {
-            *reinterpret_cast<Unk_Block<0x38>*>(p2->field_38) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+            *reinterpret_cast<Unk_Block<0x38>*>(p2->field_38) =
+                *reinterpret_cast<Unk_Block<0x38>*>(&l0);
             Unk_1046880(reinterpret_cast<u64>(p1), self->field_208);
         }
         Unk_ec1930_Self_210* p3 = self->field_210;
@@ -96,13 +104,15 @@ void Unk_ec1930(void* a0) {
         if (p3->field_20 == 0 && p3->field_28 == 0) {
             return;
         }
-        *reinterpret_cast<Unk_Block<0x38>*>(p3->field_38) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(p3->field_38) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
         Unk_1046880(reinterpret_cast<u64>(p1), self->field_210);
         return;
     }
     Unk_ec1930_Self_208* p4 = self->field_208;
     if (p4 != nullptr && (p4->field_20 != 0 || p4->field_28 != 0)) {
-        *reinterpret_cast<Unk_Block<0x38>*>(p4->field_38) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
+        *reinterpret_cast<Unk_Block<0x38>*>(p4->field_38) =
+            *reinterpret_cast<Unk_Block<0x38>*>(&l0);
         Unk_1046880(reinterpret_cast<u64>(p1), self->field_208);
     }
     Unk_ec1930_Self_210* p5 = self->field_210;

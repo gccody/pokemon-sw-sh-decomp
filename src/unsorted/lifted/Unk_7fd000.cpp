@@ -280,7 +280,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 void Unk_7ff8c0_call(void*);
 void Unk_7ffa70(void*);
 struct Unk_7ec260_Self;
-void Unk_7ec260(void*);
+void Unk_7ec260(Unk_7ec260_Self*);
 void Unk_802dd0(Unk_802dd0_Self*);
 void Unk_7fe830_set(Unk_7fe830*);
 void Unk_803a10_set(Unk_803a10*);

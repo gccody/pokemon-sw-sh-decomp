@@ -65,7 +65,7 @@ void Unk_1475b70(void*);
 bool Unk_145a220(void*, void*);
 void Unk_1459f50_call(const Unk_1459f50*, void*);
 void Unk_1459e80(void*, void*);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 
 // 0x710147a0c0
 bool Unk_147a0c0(void* a0) {
@@ -116,7 +116,7 @@ bool Unk_147a0c0(void* a0) {
     } else {
         p3 = nullptr;
     }
-    label0:;
+label0:;
     Unk_147a230(self);
     p5 = self->field_68->field_60;
     r2 = p5->vf0();
@@ -158,6 +158,6 @@ bool Unk_147a0c0(void* a0) {
     }
     self->field_78->field_68c = 0;
     Unk_e80580(reinterpret_cast<u64>(self->field_78), 1, 1);
-    label1:;
+label1:;
     return false;
 }

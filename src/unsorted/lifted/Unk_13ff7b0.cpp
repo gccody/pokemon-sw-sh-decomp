@@ -3,7 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
-#include <types.h>
 
 struct Unk_13ff7b0_Self_8;
 struct Unk_13ff7b0_Self_28;

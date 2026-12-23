@@ -513,7 +513,7 @@ PKMN_OFFSET_ASSERT(Unk_e9c3a0_Local60, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_e9c3a0_Local60, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_e9c3a0_Local60, field_18, 0x18);
 struct Unk_e937c0_Self;
-void Unk_e937c0(void*, u64);
+void Unk_e937c0(Unk_e937c0_Self*, u64);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

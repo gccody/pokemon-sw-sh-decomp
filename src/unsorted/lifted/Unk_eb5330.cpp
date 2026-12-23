@@ -316,7 +316,8 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 void Unk_14ac040(u64, u64, u64, u32);
 void Unk_eb6230(void*, u32);
 extern u8 Unk_1f269b8 __attribute__((visibility("hidden")));

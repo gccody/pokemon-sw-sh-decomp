@@ -200,7 +200,7 @@ PKMN_OFFSET_ASSERT(Unk_1312fd0_Self_68, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_1312fd0_Self_68, field_190, 0x190);
 extern u32 Unk_2771620;
 void* Unk_1318b50(void*, void*);
-u32 Unk_67d080(void*, u32, void*);
+u32 Unk_67d080(Unk_23a0ed0*, u32, void*);
 Unk_1312fd0_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 namespace nn {
 namespace os {
@@ -226,7 +226,7 @@ struct Unk_2771620_Scope {
 };
 
 // 0x7101312fd0
-u32 Unk_1312fd0(void* a0, void* a1, void* a2, u32 a3) {
+u32 Unk_1312fd0(void* a0, void* a1, const Unk_23f4660_Name* a2, u32 a3) {
     Unk_1312fd0_Self* self = static_cast<Unk_1312fd0_Self*>(a0);
     void* r0 = Unk_1318b50(Unk_24ba688, a2);
     if (r0 != nullptr) {

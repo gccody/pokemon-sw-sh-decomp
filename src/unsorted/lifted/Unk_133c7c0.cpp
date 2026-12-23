@@ -5,7 +5,7 @@
 
 struct Unk_23f4660;
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 
 // 0x710133c7c0
 void Unk_133c7c0(void* a0, u32 a1) {

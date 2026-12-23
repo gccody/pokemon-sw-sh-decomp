@@ -799,7 +799,7 @@ void Unk_1345bf0(u64 a0, u32 a1) {
 }
 
 // 0x7101345c70
-void Unk_1345c70(u64 a0, u32 a1, u32 a2) {
+void Unk_1345c70(u64 a0, u32 a1, bool a2) {
     static_cast<u8*>(reinterpret_cast<void*>(
         a0 + (static_cast<s64>(static_cast<s32>(a1)) << 3)))[0x221f6] = a2 & 1;
 }

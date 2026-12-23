@@ -26,7 +26,7 @@ u8 Unk_7c2280();
 // copy a string of u16 units.
 u32 Unk_67c120(u64, u64, u32);
 u32 Unk_67be60_call(Unk_67be60* self, u64 value);
-u32 Unk_67bde0_call(Unk_67bde0* self, u64 value, u16 size);
+u32 Unk_67bde0_call(Unk_67bde0* self, u64 value, u32 size);
 
 // A xoroshiro128+ generator.
 class Unk_136af10_Random {

@@ -676,7 +676,7 @@ bool Unk_14dbb00_check(const Unk_14dbb00*);
 Unk_1525470_Local38 Unk_e7eb10(u64, u32);
 void Unk_eb75e0(u64);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 u64 Unk_137a160_getField4be8(const Unk_137a160*);
 u64 Unk_e90930(void*, void*);

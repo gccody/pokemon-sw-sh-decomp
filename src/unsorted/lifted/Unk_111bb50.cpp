@@ -1116,7 +1116,7 @@ PKMN_OFFSET_ASSERT(Unk_1128190_Self_0, field_48, 0x48);
 extern u64 Unk_27e9f40;
 void Unk_11308b0(void*, void*);
 bool Unk_115bb40_getField3b1(const Unk_115bb40*);
-void Unk_115ba30(void*, u32);
+void Unk_115ba30(void*, bool);
 void Unk_115a720_set(Unk_115a720*, u8);
 u32 Unk_1130c00_check(const Unk_1130c00*);
 bool Unk_11611a0(u64);

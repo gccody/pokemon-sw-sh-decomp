@@ -33,7 +33,7 @@ void Unk_15a2930(void*, void*);
 void Unk_15b9390(u64);
 
 // 0x71015a4d00
-void Unk_15a4d00(u64 a0, u64 a1) {
+void Unk_15a4d00(void* a0, void* a1) {
     void* r0 = Unk_16340b0(reinterpret_cast<nn::nex::ProtocolCallContext*>(a1), 0);
     if (r0 != nullptr) {
         Unk_15a2930(reinterpret_cast<void*>(a0), r0);

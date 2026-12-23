@@ -152,7 +152,8 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_c444b0(void*, u32, s32);
-void Unk_14246b0(void*);
+struct Unk_14246b0_Self;
+void Unk_14246b0(Unk_14246b0_Self*);
 void* Unk_14249b0_getFieldb0(const Unk_14249b0*);
 void Unk_6608d0_call(Unk_6608d0*);
 u64 Unk_14249c0_getFieldc0Ptr(Unk_14249c0*);

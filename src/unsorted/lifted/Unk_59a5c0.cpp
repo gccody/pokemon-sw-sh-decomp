@@ -248,7 +248,7 @@ struct Unk_5cd9a0_S3 {
 PKMN_OFFSET_ASSERT(Unk_5cd9a0_S3, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_5cd9a0_S3, field_6, 0x6);
 void Unk_5acc80_set(Unk_5acc80*, bool);
-bool Unk_59a7f0(void*, void*, void*, f64, f32);
+bool Unk_59a7f0(void*, void*, void*, f32, f32);
 void Unk_65cd50_set(Unk_65cd50*, const Unk_65cd50_arg1*);
 void Unk_65cd70_set(Unk_65cd70*, const Unk_65cd70_arg1*);
 void Unk_65cd90_set(Unk_65cd90*, const Unk_65cd90_arg1*);
@@ -331,7 +331,7 @@ void Unk_59a6f0(void* a0) {
 }
 
 // 0x710059a7c0
-bool Unk_59a7c0(void* a0, u64 a1, f64 a2, f32 a3) {
+bool Unk_59a7c0(void* a0, u64 a1, f32 a2, f32 a3) {
     Unk_59a7c0_Local18 l0;
     l0.field_4 = 0;
     l0.field_0 = 1;

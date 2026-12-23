@@ -30,7 +30,8 @@ Unk_989700_Result* Unk_989700(void*, void*, void*);
 
 // 0x7100c6d720
 u64 Unk_c6d720::Unk_c6d720_call(u64 a0, u64 a1) {
-    Unk_c6d720_Self_400* p0 = Unk_989700(this, reinterpret_cast<void*>(a1), reinterpret_cast<void*>(a0))->field_58;
+    Unk_c6d720_Self_400* p0 =
+        Unk_989700(this, reinterpret_cast<void*>(a1), reinterpret_cast<void*>(a0))->field_58;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_c6d720_Self_400_48*>(&p0->field_48)->vf2();
     }

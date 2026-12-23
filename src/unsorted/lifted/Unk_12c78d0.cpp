@@ -55,7 +55,7 @@ struct Unk_242c9a0 {
     static void* Unk_GetType();
 };
 Unk_12c78d0_Self_a0* Unk_12c81d0(void*);
-Unk_12c78d0_Self_a0* Unk_e80580(u64, u32, u32);
+Unk_12c78d0_Self_a0* Unk_e80580(u64, bool, bool);
 void Unk_12c27e0(void*);
 Unk_12c78d0_Self_a0* Unk_12c0410(void*, u32);
 

@@ -10,7 +10,10 @@ template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_686fb0_Arg1_18 {
     virtual void vf0();
     virtual void vf1();
@@ -73,7 +76,9 @@ void Unk_686fb0(void* a0, void* a1, bool a2) {
         u32 v3 = 0;
         do {
             void* p0 = Unk_Get(p1_->field_20);
-            u64 r2 = Unk_179cc10(static_cast<Unk_179cc10_List*>(p0), reinterpret_cast<const char*>(static_cast<Unk_Stride<0x24>*>(r1) + v3));
+            u64 r2 =
+                Unk_179cc10(static_cast<Unk_179cc10_List*>(p0),
+                            reinterpret_cast<const char*>(static_cast<Unk_Stride<0x24>*>(r1) + v3));
             if (r2 != 0) {
                 Unk_17b9100_call(static_cast<Unk_17b9100*>(Unk_Get(self->field_8)), r2, a2);
             }

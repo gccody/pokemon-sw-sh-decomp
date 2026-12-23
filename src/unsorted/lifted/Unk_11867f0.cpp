@@ -42,7 +42,7 @@ struct Unk_11867f0_Self_d0 {
 PKMN_OFFSET_ASSERT(Unk_11867f0_Self_d0, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_11867f0_Self_d0, field_54, 0x54);
 bool Unk_115ba20_getField3b0(const Unk_115ba20*);
-void Unk_115ba30(void*, u32);
+void Unk_115ba30(void*, bool);
 
 // 0x71011867f0
 bool Unk_11867f0(void* a0) {

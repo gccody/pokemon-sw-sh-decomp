@@ -117,7 +117,7 @@ struct Unk_23f41d0 {
     }
 };
 void Unk_1256a10(void*);
-void Unk_1257060(void*, u32);
+void Unk_1257060(void*, bool);
 void Unk_1259810_set(Unk_1259810*);
 void Unk_1259b90_call(Unk_1259b90_Bound*);
 void Unk_1259bb0_update();

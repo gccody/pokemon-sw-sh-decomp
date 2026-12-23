@@ -283,7 +283,7 @@ bool Unk_ea4760(const void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 extern Unk_5cfad0_Literal Unk_23c8630 __attribute__((visibility("hidden")));
 void Unk_e807f0_call(Unk_e807f0*, bool);
 Unk_e84250_Result* Unk_e84250(void*, void*);

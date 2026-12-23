@@ -63,7 +63,8 @@ void* Unk_7ef330_getField60(const Unk_7ef330*);
 void Unk_1313580(void*, u32, void*);
 u32 Unk_7cb490(u8);
 void Unk_8cb080(u8, u8);
-void Unk_67d080(void*, u32, void*);
+struct Unk_23a0ed0;
+void Unk_67d080(Unk_23a0ed0*, u32, void*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 extern Unk_27d17f8_Data Unk_27d17f8;
 

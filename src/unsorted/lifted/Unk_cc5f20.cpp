@@ -151,13 +151,17 @@ bool Unk_cc5f20(void* a0, void* a1) {
                                     }
                                     *p2 = v0;
                                     {
-                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p3(Unk_24ba5a8->field_b8);
-                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e8> p4(p3.m_ptr->field_1e8);
+                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p3(
+                                            Unk_24ba5a8->field_b8);
+                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e8> p4(
+                                            p3.m_ptr->field_1e8);
                                         Unk_13fd790(p4.m_ptr, p1_, v9);
                                     }
                                     {
-                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p5(Unk_24ba5a8->field_b8);
-                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e8> p6(p5.m_ptr->field_1e8);
+                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p5(
+                                            Unk_24ba5a8->field_b8);
+                                        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e8> p6(
+                                            p5.m_ptr->field_1e8);
                                         Unk_13fdae0(p6.m_ptr, *p1_);
                                     }
                                     v8 = true;

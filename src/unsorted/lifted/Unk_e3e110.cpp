@@ -65,7 +65,7 @@ void Unk_1500e30(void*, void*);
 void Unk_1500d30(void*);
 void Unk_e3e270(void*);
 extern void* Unk_24ba608;
-void Unk_14a91c0(void*, u32);
+void Unk_14a91c0(void*, bool);
 void Unk_14a8a10(void*);
 void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 void Unk_14e3680(void*, u32, const Unk_14e3680_Value&, bool);

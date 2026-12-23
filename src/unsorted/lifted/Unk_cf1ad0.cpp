@@ -5,7 +5,8 @@
 
 struct Unk_239a418;
 struct Unk_b4c060;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -154,7 +155,8 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 // 0x7100cf1ad0
 void Unk_cf1ad0(void* a0, bool a1) {
     Unk_cf1ad0_Self* self = static_cast<Unk_cf1ad0_Self*>(a0);
-    Unk_239a418_Ref<void> l0 = Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
+    Unk_239a418_Ref<void> l0 =
+        Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
     bool v2;
     if (a1) {
         Unk_cf1ad0_Local50 l1;
@@ -193,5 +195,6 @@ void Unk_cf1ad0(void* a0, bool a1) {
     } else {
         v2 = false;
     }
-    Unk_b98710(Unk_ByValue(Unk_239a418_Ref<void>(l0.m_ptr)), Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(self->vf2())), a1, v2);
+    Unk_b98710(Unk_ByValue(Unk_239a418_Ref<void>(l0.m_ptr)),
+               Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(self->vf2())), a1, v2);
 }

@@ -64,7 +64,7 @@ struct Unk_2778c18_Data_0 {
 PKMN_OFFSET_ASSERT(Unk_2778c18_Data_0, field_f8, 0xf8);
 void Unk_6a23e0(void*, void*);
 struct Unk_6a1d70_Self;
-void Unk_6a1d70(void*);
+void Unk_6a1d70(Unk_6a1d70_Self*);
 namespace nn {
 namespace os {
 void SleepThread(nn::TimeSpan);

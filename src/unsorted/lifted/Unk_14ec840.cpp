@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_14e1b60;
 struct Unk_14f7960;
@@ -361,7 +361,7 @@ bool Unk_14f1230(void* a0) {
                 reinterpret_cast<void (*)(void*, void*, void*, void*)>(v2)(p4, &l0, &l1, &l2);
             }
         }
-        label0:;
+    label0:;
         p5 = self->field_720;
         p5->field_150 = 0;
         p5->field_149 = 1;
@@ -446,9 +446,12 @@ void Unk_14f5630(void* a0, f32 a1) {
     Unk_14f5630_Self_10* p0 = self->field_10;
     u8 v2 = self->field_74;
     void* p1 = self->field_20;
-    self->field_60 = vsetq_lane_f32(vgetq_lane_f32(r0, 1), vsetq_lane_f32(v0 * 0.5f + vgetq_lane_f32(r0, 0), v1, 0), 1);
-    float32x4_t v3 = vsetq_lane_f32(vgetq_lane_f32(r0, 1), vsetq_lane_f32(v0 * 0.5f + vgetq_lane_f32(r0, 0), v1, 0), 1);
-    f32 v4 = v0 * 0.5f + vgetq_lane_f32(r0, 0) + self->field_70 * (v2 == 0 ? static_cast<f32>(static_cast<s32>(a1)) : a1);
+    self->field_60 = vsetq_lane_f32(vgetq_lane_f32(r0, 1),
+                                    vsetq_lane_f32(v0 * 0.5f + vgetq_lane_f32(r0, 0), v1, 0), 1);
+    float32x4_t v3 = vsetq_lane_f32(vgetq_lane_f32(r0, 1),
+                                    vsetq_lane_f32(v0 * 0.5f + vgetq_lane_f32(r0, 0), v1, 0), 1);
+    f32 v4 = v0 * 0.5f + vgetq_lane_f32(r0, 0) +
+             self->field_70 * (v2 == 0 ? static_cast<f32>(static_cast<s32>(a1)) : a1);
     float32x4_t v5 = vsetq_lane_f32(v4, v3, 0);
     float32x4_t l0;
     l0 = v5;
@@ -510,7 +513,8 @@ f32 Unk_14f7e50(f32 a0, void* a1, u32 a2) {
         f32 l0;
         l0 = v2;
         l1 = v2;
-        f32 r0 = reinterpret_cast<f32 (*)(void*, void*, void*, f32, f32, f32, f32, f32, f32)>(v14)(p0, &l1, &l0, v12, v5, v4, v10, v7, v8);
+        f32 r0 = reinterpret_cast<f32 (*)(void*, void*, void*, f32, f32, f32, f32, f32, f32)>(v14)(
+            p0, &l1, &l0, v12, v5, v4, v10, v7, v8);
         v15 = r0;
     } else {
         v15 = v12;

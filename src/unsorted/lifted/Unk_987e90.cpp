@@ -504,7 +504,7 @@ void Unk_9703c0(void*);
 Unk_98d120_Local28 Unk_98cf50(void*);
 void Unk_59a520_set(Unk_59a520*, bool);
 void Unk_b96730(void*, void*);
-void Unk_619130(void*, u32, void*);
+void Unk_619130(void*, bool, void*);
 void* Unk_68da30_call(const Unk_68da30*);
 void Unk_695420(u64, void*, u32);
 extern Unk_24ba320_Data_0* Unk_24ba320;

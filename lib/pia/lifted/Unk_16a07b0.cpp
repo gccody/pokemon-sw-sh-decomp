@@ -86,7 +86,7 @@ u32 Unk_16a7a50_get(const Unk_16a7a50*);
 void Unk_1749400_set(Unk_1749400*, u64, u8);
 u64 Unk_1749d80_get(const Unk_1749d80*);
 Unk_174de60_Result* Unk_174de60_get(const Unk_174de60*);
-void Unk_16a7a60(void*, u32);
+void Unk_16a7a60(void*, u8);
 void Unk_16a5730(void*, u32, u32);
 void Unk_16a78a0(void*, u32);
 void* Unk_16a8370_get(const Unk_16a8370*);

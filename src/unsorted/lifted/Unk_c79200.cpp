@@ -1,12 +1,11 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <flatbuffers/flatbuffers.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_239a418_Allocator;
 struct Unk_Table;
@@ -143,7 +142,12 @@ struct Unk_c88aa0_Self_390 {
     u8 _80[0x20];
     Unk_c88aa0_Self_390_a0* field_a0;
     u8 _a8[0x90];
-    union { u64 field_138; struct { u64 field_138_0 : 2, : 2, field_138_4 : 1, : 59; }; };
+    union {
+        u64 field_138;
+        struct {
+            u64 field_138_0 : 2, : 2, field_138_4 : 1, : 59;
+        };
+    };
 };
 PKMN_OFFSET_ASSERT(Unk_c88aa0_Self_390, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_c88aa0_Self_390, field_78, 0x78);
@@ -239,14 +243,17 @@ void Unk_c79200(void* a0, void* a1) {
     u64 v1 = 0;
     void* p3;
     do {
-        Unk_Invoke<void>(a1, static_cast<u32>(v0), *reinterpret_cast<u64*>(static_cast<u8*>(p2) + v1));
+        Unk_Invoke<void>(a1, static_cast<u32>(v0),
+                         *reinterpret_cast<u64*>(static_cast<u8*>(p2) + v1));
         p3 = self->field_b30;
         void* p4 = self->field_b28;
         u64 v2 = v1 + 0x10;
         v0 = v0 + 1;
         p2 = p4;
         v1 = v2;
-    } while (static_cast<u64>(static_cast<s64>(reinterpret_cast<u64>(p3) - reinterpret_cast<u64>(p2)) >> 4) > v0);
+    } while (static_cast<u64>(
+                 static_cast<s64>(reinterpret_cast<u64>(p3) - reinterpret_cast<u64>(p2)) >> 4) >
+             v0);
 }
 
 // 0x7100c81620
@@ -258,10 +265,16 @@ bool Unk_c81620(void* a0, void* a1, u32 a2) {
         u32 v3 = 0;
         u64 v2 = 0;
         do {
-            float32x4_t v4 = static_cast<float32x4_t*>(a1)[v1 == v2 ? 0 : v2 + 1 & 0xffffffff] - static_cast<float32x4_t*>(a1)[v2];
+            float32x4_t v4 = static_cast<float32x4_t*>(a1)[v1 == v2 ? 0 : v2 + 1 & 0xffffffff] -
+                             static_cast<float32x4_t*>(a1)[v2];
             float32x4_t v5 = Unk_Get(*self) - static_cast<float32x4_t*>(a1)[v2];
             s32 v6 = -1;
-            u32 v7 = (!(vgetq_lane_f32(v4, 0) * vgetq_lane_f32(v5, 2) - vgetq_lane_f32(v4, 2) * vgetq_lane_f32(v5, 0) >= 0.0f) ? v6 : 1) + v3;
+            u32 v7 = (!(vgetq_lane_f32(v4, 0) * vgetq_lane_f32(v5, 2) -
+                            vgetq_lane_f32(v4, 2) * vgetq_lane_f32(v5, 0) >=
+                        0.0f)
+                          ? v6
+                          : 1) +
+                     v3;
             v2 = v2 + 1;
             v3 = v7;
         } while (v0 != v2);
@@ -274,7 +287,9 @@ bool Unk_c81620(void* a0, void* a1, u32 a2) {
 void Unk_c88aa0(void* a0, void* a1, void* a2, void* a3, u32 a4) {
     Unk_c88aa0_Local38 l0;
     l0.field_0 = a4;
-    new (a0) Unk_23dc940(static_cast<Unk_239a418_Allocator*>(a1), *static_cast<Unk_ccb8c0_Field78*>(a2), reinterpret_cast<const Unk_Table*>(static_cast<const Unk_c88aa0_Table*>(a3)->field_4()));
+    new (a0) Unk_23dc940(
+        static_cast<Unk_239a418_Allocator*>(a1), *static_cast<Unk_ccb8c0_Field78*>(a2),
+        reinterpret_cast<const Unk_Table*>(static_cast<const Unk_c88aa0_Table*>(a3)->field_4()));
     static_cast<Unk_23dc940*>(a0)->field_3d0 = 0;
     new (a0) Unk_23de150;
     memset(&static_cast<Unk_23dc940*>(a0)->field_390, 0, 0x40);

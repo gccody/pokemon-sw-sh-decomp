@@ -253,7 +253,7 @@ void Unk_8e8650_set(const Unk_8e8650* self, Unk_8e8650* value) {
 void Unk_8ea2b0(void*, u32, bool, bool, bool);
 
 // 0x71008ea3a0
-void Unk_8ea3a0_call(void* self, u64 value, bool arg2, bool arg3) {
+void Unk_8ea3a0_call(void* self, u32 value, bool arg2, bool arg3) {
     Unk_8ea2b0(self, value, arg2, 1, arg3);
 }
 

@@ -108,7 +108,7 @@ void Unk_98a250(const Unk_23c4ef0_Scene* scene, u64 arg1, bool arg2) {
     Unk_938aa0_call(Unk_98a120_Sub58(scene), arg1, arg2);
 }
 
-void Unk_938c90(u64 self, u8 arg1, u32 arg2, bool arg3);
+void Unk_938c90(u64 self, u32 arg1, u32 arg2, bool arg3);
 
 // 0x710098a290
 void Unk_23c4ef0_Scene::Unk_98a290(u8 arg1, u32 arg2, bool arg3) {

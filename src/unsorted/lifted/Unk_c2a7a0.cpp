@@ -645,7 +645,7 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 u32 Unk_14eebd0_get(const Unk_14eebd0*);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
 void Unk_c25c20(u64, void*, void*);
-void Unk_e80580(u64, u32, u32);
+void Unk_e80580(u64, bool, bool);
 void Unk_c30fe0(void*, void*, void*);
 u32 Unk_c21aa0(const u32&);
 void Unk_c33910(void*, u32);

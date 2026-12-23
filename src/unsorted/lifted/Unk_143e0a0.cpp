@@ -1,13 +1,16 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <types.h>
+#include <new>
 
 struct Unk_7c2da0;
-namespace nn { namespace os { struct LightEventType; } }
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_143e0a0_Self_8;
 struct Unk_23f5318_0 {
     virtual void vf0();
@@ -152,7 +155,11 @@ struct Unk_243bb40 {
     Unk_243bb40() {}
 };
 Unk_65f110_Result* Unk_65f110();
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_7c2da0_set(Unk_7c2da0*);
@@ -167,20 +174,23 @@ Unk_243ba30::Unk_243ba30() : Unk_23f5318() {
     Unk_65f110_Result* r0 = Unk_65f110();
     u64 r1 = nn::os::GetCurrentThread();
     u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&r0->field_10, &c0, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b0 = __atomic_compare_exchange_n(&r0->field_10, &c0, r1, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b0) {
         bool b1;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(r0->field_4));
             u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&r0->field_10, &c1, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&r0->field_10, &c1, r1, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
     u64 v0 = Unk_2777f60.field_800;
     if (v0 >= 0x100) {
         abort();
     }
-    reinterpret_cast<u64*>(&Unk_2777f60)[v0] = reinterpret_cast<u64>(reinterpret_cast<Unk_143e0a0_Self_88*>(field_88));
+    reinterpret_cast<u64*>(&Unk_2777f60)[v0] =
+        reinterpret_cast<u64>(reinterpret_cast<Unk_143e0a0_Self_88*>(field_88));
     ++Unk_2777f60.field_800;
     __atomic_exchange_n(&*&r0->field_10, 0, __ATOMIC_RELEASE);
     Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(r0->field_4));

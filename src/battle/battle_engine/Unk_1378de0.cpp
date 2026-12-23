@@ -10,10 +10,10 @@
 bool Unk_135e4d0(Unk_13471e0_Store* self, const u32& key, const bool& value);
 
 // 0x710076bc00: whether a species has a form.
-bool Unk_76bc00(u16 species, u16 form);
+bool Unk_76bc00(u32 species, u32 form);
 // Selects the personal data of a species' form (src/battle/battle_engine/
 // Unk_7ee6b0.h).
-void Unk_76bc60(u16 species, u8 form);
+void Unk_76bc60(u32 species, u32 form);
 // Reads a field of the selected personal data.
 u32 Unk_76bc80(u32 param);
 
