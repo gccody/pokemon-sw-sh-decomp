@@ -116,6 +116,7 @@ VARIANTS = [
     {},
     {"neat": False},
     {"holes": True},
+    {"holes": "behind"},
     {"inline_loads": False},
     {"typed": True},
     {"holes": "all"},

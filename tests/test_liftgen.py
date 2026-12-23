@@ -734,9 +734,35 @@ def test_members_a_thunk_addresses_from_its_this():
     words = [0xD1000000 | 0x48 << 10 | 19, 0x94000000, ldr_x(8, 19, 0x60), RET]
     env = SimpleNamespace(families={1: ([72], {"_ZThn72_N5Unk_1D1Ev": 0})}, sizes={0: 16}, img=struct.pack("<4I", *words))
     assert Real.adjusted(env, 1) == {(0x48, 0x60): True}
-    words[0], words[2] = 0xAA0003F3, ldr_x(8, 19, 0x18)     # mov x19, x0; ldr x8, [x19, #0x18]
+    words[:3] = 0xAA0003F3, 0xB4000040, ldr_x(8, 19, 0x18)     # mov x19, x0; cbz x0, 1f; ldr x8, [x19, #0x18]; 1: ret
     env.img = struct.pack("<4I", *words)
     assert Real.adjusted(env, 1) == {(0x48, 0x60): False}
+
+
+def test_class_size_that_puts_what_a_thunk_folds_behind_the_members():
+    from lift.adjusted import behind
+    # the +0x48 thunk keeps its `this`, the +0x50 one folds everything: a member for the one, bytes for the other
+    seen = {(0x48, 0x70): True, (0x48, 0x88): True, (0x50, 0x70): False}
+    assert behind(0x90, [0, 0x48, 0x50], seen) == (0xE0, {0xE0 - 0x48}, set())
+    # one that folds only what's at a multiple of 16: an array's second element
+    seen = {(0x48, 0x388): False, (0x50, 0x390): False, (0x50, 0x388): True}
+    size, one, rows = behind(0x398, [0x48, 0x50], seen)
+    assert size % 16 == 0 and not one and rows == {size - 0x60} and min(rows) >= 0x398
+    assert behind(0x90, [0x48], {(0x48, 0x70): False}) is None
+    assert behind(0x90, [0x48], {(0x48, 0x78): False, (0x48, 0x70): True}) is None
+    s = struct_decl()
+    s.rows = {0x20}
+    assert [x.strip() for x in s.padding(0x10, 0x40).splitlines()] == ["u8 _10[0x10];", "float32x4_t _20[2];", "u8 _40[0x10];"]
+
+
+def test_calls_in_a_thunks_first_block_say_nothing():
+    # sub x19, x0, #0x48; mov x20, x0; bl f; ldr x0, [x20, #0x28]; cbz x0, 1f; str xzr, [x19, #0x70]; 1: ret
+    from types import SimpleNamespace
+
+    from lift.env import Env as Real
+    words = [0xD1000000 | 0x48 << 10 | 19, 0xAA0003F4, 0x94000000, ldr_x(0, 20, 0x28), 0xB4000040, str_x(31, 19, 0x70), RET]
+    env = SimpleNamespace(families={1: ([72], {"_ZThn72_N5Unk_1D1Ev": 0})}, sizes={0: 28}, img=struct.pack("<7I", *words))
+    assert Real.adjusted(env, 1) == {(0x48, 0x70): True}
 
 
 def bl(i, a):
@@ -1842,6 +1868,23 @@ def test_member_whose_thunk_comes_with_it(monkeypatch):
     env, f, _ = classes_env()
     env.inferred[f] = ["u64"]           # it doesn't take the object
     assert classes.Classes(env).members == {}
+
+
+def test_member_whose_thunk_has_its_body(monkeypatch):
+    # f is shortly before its thunk, as long but for the offsets, and calls the same: one of the class's functions
+    from lift import classes
+    monkeypatch.setattr(classes, "fixed", lambda: (set(), set()))
+    env, f, thunk = classes_env()
+    env.sizes[thunk] = 24
+    calls = {f: [(f + 4, 0x40)], thunk: [(thunk + 8, 0x40)]}
+    env.branches = lambda a: iter(calls[a])
+    env.classes = k = classes.Classes(env)
+    assert k.thunk(thunk) is None and k.copied(thunk, 0x100) == f and k.members == {f: (0x100, 0)}
+    assert k.plan(f).syms == {"_ZN7Unk_1003vf0Ej": f, "_ZThn72_N7Unk_1003vf0Ej": thunk}
+    assert k.anchors()[0x100] == [f]
+    calls[thunk] = [(thunk + 8, 0x80)]          # another function's: nothing says it's f's thunk
+    k = classes.Classes(env)
+    assert k.copied(thunk, 0x100) is None and k.members == {}
 
 
 def test_search_loop_as_a_while():

@@ -9,6 +9,7 @@ whole: its destructor, or one of its own virtual functions. `Plan` says what els
 definition compiles to; `liftgen.compare` wants all of it right."""
 from __future__ import annotations
 
+import bisect
 import re
 import struct
 from dataclasses import dataclass, field
@@ -64,6 +65,11 @@ class Classes:
                     self.holders.setdefault(f, set()).add(v.group - 16)
         for t in self.tables.values():
             t.sort(key=lambda x: x[0])
+        self.firsts = {f for t in self.tables.values() for o, slots in t if not o for f in slots if isinstance(f, int)}
+        self.seconds = {f for t in self.tables.values() for o, slots in t if o for f in slots if isinstance(f, int)}
+        self.dtors = {f for p in env.structors.values() for f in p}
+        self.order, self.copies = sorted(env.sizes), {}         # thunk -> the function inlined in it
+        self.homes = {}             # of those, the ones that classes on theirs have too -> their group
         self.memo = {}
         self.fixed, self.named = fixed()
         self.members = {}           # function -> (group, slot): written as members of a class with its bases
@@ -106,7 +112,27 @@ class Classes:
                     k = next((k for x, k in first.items() if self.env.by_addr[x].name == "_Z" + n.split("_", 2)[2]), None)
                     if k is not None:
                         out[o, j] = k
+                elif not n and (t := self.copied(f, g)) in first:
+                    out[o, j] = first[t]
         return out
+
+    def copied(self, f, g):
+        """The virtual function of the class g whose thunk the undecompiled function f is, with its body inlined: one
+        shortly before it, as long and with the same calls."""
+        env = self.env
+        if f not in self.copies:
+            self.copies[f] = None
+            at = bisect.bisect_left(self.order, f)
+            calls = [t for _, t in env.branches(f)]
+            for t in self.order[max(at - 6, 0):at][::-1] if f in self.seconds and f in env.by_addr else ():
+                if t in self.firsts and t not in self.seconds and abs(env.sizes[t] - env.sizes[f]) <= 16 and env.sizes[f] > 8 and \
+                        t not in self.dtors and [x for _, x in env.branches(t)] == calls:
+                    if self.owner(t) is None and (h := self.home(t)) is not None:
+                        self.homes[t] = h
+                    self.copies[f] = t
+                    break
+        t = self.copies[f]
+        return t if t is not None and self.owner(t) == g else None
 
     def owner(self, f):
         """The group whose class defines the virtual function f: the only one that holds it, or its name's."""
@@ -116,27 +142,37 @@ class Classes:
         m = re.match(r"_ZNK?\d+Unk_([0-9a-f]+)", self.env.by_addr[f].name or "") if f in self.env.by_addr else None
         if m and int(m.group(1), 16) in gs:
             return int(m.group(1), 16)
+        if f in self.homes:
+            return self.homes[f]
         return next((g for g in self.env.stored(f)[:1] if g in gs), None) if gs else None     # a destructor's
+
+    def home(self, f):
+        """The group of the class that defines f, by the destructor nearest to it: those that inherit f are elsewhere."""
+        gs = [g for g in sorted(self.holders.get(f, ())) if g in self.env.structors]
+        return min(gs, key=lambda g: min(abs(d - f) for d in self.env.structors[g]), default=None)
 
     def find_members(self):
         """The undecompiled, unnamed functions that a thunk without a frame of their own class adjusts for."""
         env = self.env
-        dtors = {f for p in env.structors.values() for f in p}
         for g in self.tables:
             seen = set()
             for (o, j), k in self.twins(g).items():
                 t = self.tables[g][0][1][k]
-                if t in seen or t in dtors:
+                if t in seen or t in self.dtors:
                     continue
                 seen.add(t)
                 r = env.by_addr.get(t)
                 f = next(s for x, s in self.tables[g] if x == o)[j]
-                if r is not None and r.status == "U" and not r.name and self.owner(t) == g and self.thunk(f) \
+                if r is not None and r.status == "U" and not r.name and self.owner(t) == g and self.of(f, t, g) \
                         and env.inferred[t][:1] == ["void*"]:
                     self.members[t] = g, k
         for t in self.members:
             s = self.sig(t)
             env.structor_names[env.mangle(s)] = t
+
+    def of(self, f, t, g):
+        """Whether f is a thunk of the function t, with a jump to it or with its body."""
+        return self.thunk(f) or self.copied(f, g) == t
 
     def sig(self, t):
         """The signature of a member that has no name yet."""
@@ -211,7 +247,7 @@ class Classes:
             p = Plan(g, k, {sym: a})
             for (o, j), t in self.twins(g).items():
                 f = next(s for x, s in self.tables[g] if x == o)[j]
-                if t == k and self.thunk(f):
+                if t == k and self.of(f, a, g):
                     p.syms[f"_ZThn{o}_{sym[2:]}"] = f
         else:
             return None
@@ -276,7 +312,9 @@ class Classes:
                 row.name = ""
                 self.renamed.add(a)
             elif not row.name and env.inferred[a][:1] != ["void*"]:
-                return False
+                if env.inferred[a][:1] != ["u64"] or a not in self.copies.values():
+                    return False
+                env.inferred[a] = ["void*", *env.inferred[a][1:]]
             self.members[a] = g, k
             try:
                 env.structor_names[env.symbol(a + env.base)] = a
@@ -333,6 +371,12 @@ class Classes:
             own.sort(key=lambda f: (env.by_addr[f].status != "O", env.sizes[f]))
             if own:
                 out[g] = own
+        for g, ts in self.tables.items():       # those with thunks that have a function's body
+            if not ts[0][0]:
+                more = {t for _, slots in ts[1:] for f in slots if isinstance(f, int) and (t := self.copied(f, g)) is not None
+                        and t in ts[0][1] and env.by_addr[f].status == "U"}
+                if more:
+                    out[g] = [*sorted(more), *(f for f in out.get(g, ()) if f not in more)]
         for g, ts in self.tables.items():       # those with their destructors in the class
             if ts[0][0] or (found := bodies.chain(self, g)) is None or \
                     not any(env.by_addr[f].status == "U" for f in bodies.syms_of(self, g, found).values()):
@@ -340,5 +384,6 @@ class Classes:
             own = [f for f in ts[0][1] if isinstance(f, int) and self.owner(f) == g and f not in found[1:3] and f in env.by_addr
                    and not re.search(r"D[012]Ev$", env.by_addr[f].name)]
             own.sort(key=lambda f: (not self.is_getter(f), env.by_addr[f].status != "O", env.sizes[f]))
-            out[g] = [*(f for f in out.get(g, ())[:1] if f == found[1]), *own[:3]]
+            first = [f for f in out.get(g, ()) if f == found[1] or f in self.copies.values()]
+            out[g] = [*first, *(f for f in own[:3] if f not in first)]
         return out

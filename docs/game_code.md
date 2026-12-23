@@ -4136,6 +4136,13 @@ The sixth batch added:
   where the original folds and is cut by a `u64` where it doesn't (`holes`).
   `Env.adjusted` reads from the thunks which members are which; where that
   isn't enough, `search --climb` tries the cuts one by one.
+  What lies there depends on the class's size, which a destructor doesn't tell:
+  `{"holes": "behind"}` (`tools/lift/adjusted.py`) makes the class so large that
+  all of these places come after its known members, with a `u64` at
+  `sizeof(class) - N` for a thunk that keeps its `this`, bytes for one that
+  doesn't, and the second element of a `float32x4_t` array for one that folds
+  only the members at multiples of 16. (In the thunk's first block the folded
+  address says nothing: instruction selection makes it there either way.)
 - **Registered objects.** The lock, the table lookup and the wake-up at the end
   of some destructors are `Unk_236d228`'s, inlined.
 - **Null paths.** After `T* r = p ? &p->x : nullptr`, clang reads `r->y` on the
@@ -4540,7 +4547,10 @@ Constructors, small functions and what comes with a class (`ctors.py`,
   that brings right. `write` takes such an anchor out of the generated file that
   has it as a free function, with the functions that call it by that name, and
   lists these in `build/cache/lift-again.txt` for the next search. A function
-  that only has a thunk of its own is a member of its class in every search.
+  that only has a thunk of its own is a member of its class in every search. So
+  is one whose thunk has the whole body inlined (`Classes.copied`): the function
+  before it, as long and with the same calls. `T::vf3` in the class compiles to
+  both, and what the thunk addresses from its `this` says how large T is.
 - **Destructors in the class** (`tools/lift/bodies.py`). Where the thunks have a
   base's destructor inlined that the D2 calls, the headers have the bodies: the
   anchor is written in a class with its destructor and the bases' ones defined in
