@@ -4979,6 +4979,12 @@ References and what's made to be held by one:
   `str w8, [sp, #0xc] ; ... csel x8, x9, x8, eq` picks the value or a default on
   the stack: `Unk_GetFromBundle`, with a local's life that ends before a call at
   the end (`{"defaults": False}`: in the function itself).
+- **Values that were pointers** (`{"pointers": "all"}`). For clang two pointers
+  are rarely equal; of two numbers it assumes nothing. `b.eq` to what's found
+  with the rest of the loop copied before it (`ldr x23, [x23, #0x180] ; cbnz
+  x23, <top> ; b <end> ; <use>`) shows that the compared `u64`s are pointers.
+  `mov w0, wzr ; ret` twice after such a loop is one `return false`
+  (`{"bottoms": True}`).
 - **Virtual calls that were joined** (`calls_apart` in `tools/lift/splits.py`).
   One `br` whose ways each read the function from the object's table are as many
   calls.

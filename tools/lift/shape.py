@@ -2938,6 +2938,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.pinned |= self.ahead | self.members_first
         if self.o["wide"]:
             self.early_conversions()
+        self.two_ends = False
         self.tops = set()           # the blocks of the conditions that unrotate() made
         self.parts_of = set()       # the addresses of members that accesses go through (parts.py)
         self.finds = set()          # the pointers of loops that come from an inlined function

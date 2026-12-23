@@ -40,6 +40,7 @@ class Ivs:
     def unrotate(self):
         """A loop that something else leaves too, with its condition back at the top: the guard and
         the test at the end were one."""
+        self.two_ends = False       # whether clang wrote a loop's end twice
         for _ in range(20):
             if not any(self.unrotate_at(h) for h in list(self.headers)):
                 return
@@ -74,7 +75,9 @@ class Ivs:
                 x, s = s, s.succ[0]
             return x, s
         (e0, x0), (e1, x1) = join(g, g.succ[1 - side]), join(latch, latch.succ[1 - back])
-        if x0 is not x1 and x0 not in body and x1 not in body and e0 is not e1 and self.o["bottoms"] and self.same_end(x0, x1):
+        twice = x0 is not x1 and x0 not in body and x1 not in body and e0 is not e1 and self.same_end(x0, x1)
+        self.two_ends |= twice
+        if twice and self.o["bottoms"]:
             # one `return` of the source, which clang wrote twice
             k = x1.pred.index(e1)
             del x1.pred[k]
