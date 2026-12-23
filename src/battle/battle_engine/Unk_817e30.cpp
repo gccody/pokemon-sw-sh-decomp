@@ -17,7 +17,7 @@ void Unk_7f3500(Unk_7ee6b0* self);
 // a u32, so clang zero-extends it first
 // (RENAME _Z10Unk_817e30PK15Unk_8139c0_Selfh -> _Z10Unk_817e30PK15Unk_8139c0_Selfj).
 // 0x7100817e30
-void Unk_817e30(const Unk_8139c0_Self* self, u8 index) {
+void Unk_817e30(const Unk_8139c0_Self* self, u32 index) {
     Unk_8018f0(Unk_7fe310_getField248(reinterpret_cast<const Unk_7fe310*>(self->field_10)), index);
 }
 

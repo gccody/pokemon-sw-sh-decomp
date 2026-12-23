@@ -10,7 +10,7 @@ u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 u8 Unk_7f0ba0(const Unk_7ee6b0* self, u32 index);
 bool Unk_7ef4c0(const Unk_7ee6b0* self, u32 condition);
 bool Unk_7ef2b0_call(void* self);
-void Unk_80f880(void* self, const Unk_7ee6b0* poke, u8 arg2, u8 arg3);
+void Unk_80f880(void* self, const Unk_7ee6b0* poke, u32 arg2, u8 arg3);
 void Unk_80f7a0(void* self, const Unk_7ee6b0* poke, u32 arg2);
 void Unk_811fe0(const Unk_811d90_Self* self, u8 pokeId, bool flag);
 

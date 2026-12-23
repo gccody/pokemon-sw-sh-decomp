@@ -59,7 +59,7 @@ bool Unk_7ee800_getField273(const Unk_7ee800*);
 bool Unk_806ba0(Unk_804630_Flow*, const Unk_7ee6b0*, const Unk_7ee6b0*, const Unk_807e00_Move*);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
 u8 Unk_8094f0(void*, void*, void*, bool, void*);
-void Unk_80fcb0(void*, void*, s32, u32, u32, u8);
+void Unk_80fcb0(void*, void*, s32, bool, u32, u8);
 void Unk_832590(void*, void*, void*);
 void* Unk_828da0_getField1380(const Unk_828da0*);
 void Unk_832400(Unk_23ad0f8*, void*, void*, const u32*, u32);

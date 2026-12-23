@@ -5,7 +5,7 @@
 struct Unk_7ee6b0;
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 void Unk_80f3e0(void* self, u8 kind, u16 id);
-void Unk_80fb90(void* self, void* object, u32 id, u32 arg3, u32 arg4, u32 arg5);
+void Unk_80fb90(void* self, void* object, u32 id, u32 arg3, u32 arg4, bool arg5);
 
 // 0x710082ee70
 void Unk_82ee70(Unk_23aced8* self, Unk_23acc98_Result& /*result*/, const Unk_82ee70_Arg& arg) {

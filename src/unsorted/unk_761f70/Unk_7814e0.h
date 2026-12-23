@@ -65,7 +65,7 @@ public:
     u8 Unk_7817c0() const;
     u8 Unk_781820() const;
     u32 Unk_781880() const;
-    u8 Unk_7818e0() const;
+    u32 Unk_7818e0() const;
     bool Unk_781940() const;
     u32 Unk_7819a0() const;
     s32 Unk_781a00() const;

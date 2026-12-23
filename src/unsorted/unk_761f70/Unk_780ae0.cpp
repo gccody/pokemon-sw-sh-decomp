@@ -91,9 +91,6 @@ s32 Unk_780dd0(u32 move) {
 }
 
 // 0x7100780e00
-// NON_MATCHING: matches once Unk_23a7b38::Unk_7818e0 returns a u32: the
-// original calls it and doesn't tail call it. (Unk_7818e0 doesn't match yet
-// with a u32 return written as it is.)
 u8 Unk_780e00(u32 move) {
     Unk_277a178->Unk_7816f0(move);
     return Unk_277a178->Unk_7818e0();

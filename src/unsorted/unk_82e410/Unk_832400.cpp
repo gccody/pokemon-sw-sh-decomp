@@ -6,7 +6,7 @@
 struct Unk_7ee6b0;
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 s32 Unk_7eef50(void* self, u32 index);
-void Unk_80fcb0(void* self, void* object, s32 value, u32 arg3, u32 arg4, u8 id);
+void Unk_80fcb0(void* self, void* object, s32 value, bool arg3, u32 arg4, u8 id);
 void Unk_8120a0(void* self, u8 id, u32 arg2, u32 value);
 void Unk_812090(void* self, u8 id);
 struct Unk_804630_Flow;

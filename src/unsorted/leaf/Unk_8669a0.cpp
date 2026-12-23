@@ -3111,7 +3111,7 @@ const u8* Unk_8689e0_update(Unk_8689e0* self) {
     return Unk_23b4cd0;
 }
 
-void Unk_81bc20(void*, u64, u32, u32);
+void Unk_81bc20(void*, u32, u32, u32);
 
 // 0x7100869aa0
 void Unk_869aa0_call(void* self, u64 value) {

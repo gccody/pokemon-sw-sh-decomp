@@ -7,8 +7,8 @@
 
 // The server commands (src/battle/battle_engine/Unk_8139c0.cpp,
 // Unk_817a50.cpp and Unk_817e30.cpp).
-void Unk_817e00(const Unk_8139c0_Self* self, u8 pokeId);
-void Unk_817e30(const Unk_8139c0_Self* self, u8 pokeId);
+void Unk_817e00(const Unk_8139c0_Self* self, u32 pokeId);
+void Unk_817e30(const Unk_8139c0_Self* self, u32 pokeId);
 void Unk_817e90(const Unk_8139c0_Self* self, u8 pokeId, u8 value);
 void Unk_817ed0(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_817f00(const Unk_8139c0_Self* self, u8 pokeId);
@@ -91,14 +91,14 @@ bool Unk_7dc9c0(Unk_7cdac0_Self* self, u32*, const u32* args) {
 
 // 0x71007dca10
 bool Unk_7dca10(Unk_7cdac0_Self* self, u32*, const u32* args) {
-    u8 pokeId = args[0];
+    u32 pokeId = args[0];
     Unk_817e00(Unk_7cdac0_Server(self), pokeId);
     return true;
 }
 
 // 0x71007dca40
 bool Unk_7dca40(Unk_7cdac0_Self* self, u32*, const u32* args) {
-    u8 pokeId = args[0];
+    u32 pokeId = args[0];
     Unk_817e30(Unk_7cdac0_Server(self), pokeId);
     return true;
 }
