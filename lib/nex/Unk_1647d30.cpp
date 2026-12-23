@@ -1,0 +1,11 @@
+// Scope: common
+#include <types.h>
+
+void Unk_163f8a0(void* self);
+bool Unk_163e5d0(void* self, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u32 a6, u64 a7, u64 a8, u64 a9, u64 a10);
+
+// 0x7101647d30
+bool Unk_1647d30(void* self, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7) {
+    Unk_163f8a0(self);
+    return Unk_163e5d0(self, a1, 0, a2, a3, 0, 0, a4, a6, a7, a5);
+}

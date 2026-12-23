@@ -319,6 +319,9 @@ def test_kept_copy_falls_back_to_the_area_of_the_original():
     assert check.kept_copy(first, 0x250, spans | {"lib.cpp": (0x300, 0x400)}, area_of) is None
     # an address outside every area: none
     assert check.kept_copy(first, 0x250, spans, lambda a: None) is None
+    # no TU in the original's own area: the areas of its kind
+    assert check.kept_copy(first, 0x250, spans, lambda a: a) is None
+    assert check.kept_copy(first, 0x250, spans, lambda a: a, area_of) is first
 
 
 def test_compare_copies_compares_only_the_kept_copy(monkeypatch):
