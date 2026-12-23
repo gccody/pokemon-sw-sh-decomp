@@ -14,7 +14,7 @@ from lift.env import Sig, mangle
 from lift import argblocks, arranged, copiedbools, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
 from lift.counted import counted
 from lift.equals import equals
-from lift.fors import fors
+from lift.fors import dos, fors, ranges
 from lift.handles import rejoined
 from lift.owned import owned
 from lift.posts import posts
@@ -5449,3 +5449,151 @@ def test_vectors_whose_allocator_destroys_and_loops_that_test_first():
     assert "~vector();" in got and "u8 _0[0x70];" in made["Unk_1_E0"]
     d = from_itself(made["Unk_1_E0"])
     assert "Unk_6* p6 = reinterpret_cast<Unk_6*>(this);" in d and "this + 1" not in d
+
+
+# ---- what this source, compiled with the game's compiler and flags, looks like once lifted
+
+def test_vector_of_structs_read_by_a_pointer_past_its_element():
+    # for (const P* p : *flatbuffers::GetRoot<T>(a)->field_4()) { if (p->b == k) return p->c; } return 0;
+    # clang's pointer starts at the member c, and it counts down to 0
+    words = [0xB9400009, 0x8B090008, 0xB980010A, 0xCB0A010A, 0x7940094A, 0x8B0A0108, 0xB940010B, 0xB86B6908, 0xD37CED08, 0xB40001A8,
+             0x8B0A016A, 0x8B090149, 0x8B090009, 0x91003129, 0xB85FC12A, 0x6B01015F, 0x54000100, 0x91004129, 0xF1004108, 0x54FFFF61,
+             0xAA1F03E0, 0xD65F03C0, 0xAA1F03E0, 0xD65F03C0, 0xF9400120, 0xD65F03C0]
+    _, func = lift(words, ["void*", "u32"])
+    assert "->begin();" in func and "->end();" in func and "(*v2)->field_4 == a1" in func and "return (*v2)->field_8;" in func
+
+
+def test_loop_over_a_vector_that_may_be_null():
+    # for (const E* e : *flatbuffers::GetRoot<T>(a)->field_4()) if (e->field_6() == k) g->vf1(e);, by a pointer from the vector on
+    words = [0xA9BD57F6, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xB9400048, 0x8B080048, 0xB9800109, 0xCB090109, 0x7940012A, 0x2A0103F3,
+             0xAA0003F4, 0x7100155F, 0x54000123, 0x79400929, 0xB40000E9, 0x8B090108, 0xB9400109, 0x8B090115, 0xB94002A8, 0x350000A8,
+             0x1400001F, 0xAA1F03F5, 0xB94002A8, 0x34000388, 0xD37EF516, 0xB94006A8, 0x8B0802A1, 0xB8804C29, 0xCB090109, 0x8B0902A9,
+             0x7940092A, 0x71001D5F, 0x54000123, 0x79401529, 0xB40000E9, 0x8B090108, 0x8B0802A8, 0xB9400508, 0x6B13011F, 0x540000A0,
+             0x14000008, 0x2A1F03E8, 0x6B13011F, 0x540000A1, 0xF9400288, 0xF9400508, 0xAA1403E0, 0xD63F0100, 0x910012B5, 0xF10012D6,
+             0x54FFFCE1, 0xA9427BFD, 0xA9414FF4, 0xA8C357F6, 0xD65F03C0]
+    _, func = lift(words, ["void*", "u32", "void*"], {"ret": "void"})
+    assert "->begin();" in func and re.search(r"const Unk_1000_Table_4\* p1 = \*v2;", func) and "p1->field_6() == a1" in func
+
+
+def test_loop_that_counts_by_the_size_of_an_element():
+    # n = t->field_6(); for (u32 i = 0; i < n; ++i) if (t->field_4()->Get(i)->field_6() == k) g->vf1(t->field_4()->Get(i));
+    # the vtable's distance is read before the loop (ldrsw) and at its end (ldr w, sxtw)
+    words = [0xF81C0FF7, 0xA90157F6, 0xA9024FF4, 0xA9037BFD, 0x9100C3FD, 0xB9400048, 0x8B080055, 0xB98002A8, 0xCB0802A9, 0x7940012A,
+             0x71001D5F, 0x54000683, 0x79400D29, 0xB4000649, 0xB8696AA9, 0x34000609, 0xD37EF529, 0x2A0103F3, 0xAA0003F4, 0xAA1F03F6,
+             0xD1001137, 0x14000003, 0xB94002A8, 0x910012D6, 0xCB28C2A8, 0x79400908, 0xB8686AA9, 0x8B090108, 0x8B0802A9, 0x8B160129,
+             0xB9400529, 0x8B090108, 0x8B0802A9, 0x8B160129, 0xB9800529, 0xCB090109, 0x8B0902C9, 0x8B0902A9, 0x7940092A, 0x71001D5F,
+             0x54000263, 0x79401529, 0xB40000A9, 0x8B090109, 0x8B0902A9, 0x8B160129, 0xB9400529, 0x6B13013F, 0x54000101, 0x8B0802C8,
+             0x8B0802A8, 0x91001101, 0xF9400288, 0xF9400508, 0xAA1403E0, 0xD63F0100, 0xEB1602FF, 0x54FFFBA1, 0x14000005, 0x2A1F03E9,
+             0x6B13013F, 0x54FFFE80, 0x17FFFFFA, 0xA9437BFD, 0xA9424FF4, 0xA94157F6, 0xF84407F7, 0xD65F03C0]
+    _, func = lift(words, ["void*", "u32", "void*"], {"ret": "void"})
+    assert re.search(r"p0->field_4\(\)->Get\((?:static_cast<u64>\()?v1\)", func) and "v1 = v1 + 1;" in func
+
+
+def test_hash_of_a_flatbuffers_string():
+    # Unk_Hash(GetRoot<T>(a)->field_6()->c_str()): the loop's pointer is added up in another order than the first letter's
+    words = [0xAA0003E8, 0xD284C8A0, 0xF2B08440, 0xB940010A, 0x8B0A0109, 0xB980012B, 0xCB0B012B, 0x79400D6B, 0x8B0B0129, 0xB940012C,
+             0x8B0C0129, 0x39401129, 0xF2D39C80, 0xF2F97E40, 0x34000189, 0x8B0B018B, 0x8B0A016A, 0x8B0A0108, 0xD280366A, 0x91001508,
+             0xF2C0200A, 0x92401D29, 0xCA090009, 0x9B0A7D20, 0x38401509, 0x35FFFF89, 0xD65F03C0]
+    assert "Unk_Hash(flatbuffers::GetRoot<Unk_1000_Table>(self)->field_6()->c_str())" in lift(words, ["void*"])[1]
+
+
+def test_two_fields_tested_by_one_branch():
+    # if (e->field_8() && e->field_a() != 0) n += e->field_6(); in a loop of two counters: one test (ccmp) for the first
+    # field and the vtable's length
+    words = [0xB9400008, 0x8B080008, 0xB9800109, 0xCB090109, 0x7940012A, 0x7100155F, 0x54000143, 0x79400929, 0xB4000109, 0x8B090108,
+             0xB9400109, 0x8B09010A, 0xB9400148, 0x350000C8, 0x2A1F03E0, 0xD65F03C0, 0xAA1F03EA, 0xB9400148, 0x34FFFF88, 0xAA1F03E9,
+             0x2A1F03E0, 0x9100294A, 0xB85FA14B, 0x8B0B014C, 0xB89FA18C, 0xCB0C016C, 0x8B0C014D, 0x785FA1AE, 0x710025DF, 0x540002E3,
+             0x794005AF, 0xB40002AF, 0x8B0F016F, 0x8B0F014F, 0x385FA1EF, 0x71002DDF, 0x7A4029E4, 0x540001E0, 0x794009AD, 0xB40001AD,
+             0x8B0D016D, 0x8B0D014D, 0x385FA1AD, 0x3400012D, 0x786C694C, 0xB40000AC, 0x8B0C016B, 0x8B0B014B, 0xB85FA16B, 0x14000002,
+             0x2A1F03EB, 0x0B000160, 0x91000529, 0x9100114A, 0xEB08013F, 0x54FFFBE3, 0xD65F03C0]
+    _, func = lift(words, ["void*", "u32"])
+    assert "if (p1->field_8() != 0 && p1->field_a() != 0) {" in func and "bool" not in func and func.count("->Get(") == 1
+
+
+def test_vector_read_again_for_each_test():
+    # for (u32 i = 0; i < g->field_30->field_4()->size(); ++i) g->vf1(g->field_30->field_4()->Get(i));
+    words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xF9401808, 0xB9800109, 0xCB090109, 0x79400929, 0x8B09010B, 0xB940016A,
+             0xB86A696B, 0x3400032B, 0xAA0003F3, 0xAA1F03F4, 0x321E03F5, 0x2A0A03EA, 0x8B292149, 0x8B090108, 0xB8756909, 0x8B0902A9,
+             0x8B090101, 0xF9400268, 0xF9400508, 0xAA1303E0, 0xD63F0100, 0xF9401A68, 0xB9800109, 0xCB090109, 0x79400929, 0x8B09010B,
+             0xB940016A, 0xB86A696B, 0x91000694, 0x910012B5, 0xEB0B029F, 0x54FFFD83, 0xA9427BFD, 0xA9414FF4, 0xF84307F5, 0xD65F03C0]
+    _, func = lift(words, ["void*"], {"ret": "void"})
+    assert func.count("self->field_30->field_4()") == 2 and "p1->Get(v0)" in func
+    want = """    for (u32 v0 = 0; v0 < self->field_30->field_4()->size(); ++v0) {
+        self->vf1(const_cast<void*>(self->field_30->field_4()->Get(v0)));
+    }
+}"""
+    assert ranges(func).rstrip().endswith(want)
+
+
+def test_type_getter_after_the_class_it_calls():
+    # a free function's static that Unk_40::Unk_GetType() starts
+    decls = Decls()
+    decls.raw["Unk_50_Type"] = "inline Unk_239a418_Type* Unk_50_Type() { static Unk_239a418_Type type(Unk_40::Unk_GetType()); return &type; }"
+    decls.structs["Unk_40"] = StructDecl()
+    decls.structs["Unk_40"].methods["Unk_GetType()"] = "static Unk_239a418_Type* Unk_GetType();"
+    text = decls.text()
+    assert text.index("struct Unk_40 {") < text.index("Unk_50_Type()")
+
+
+def test_loop_with_its_test_at_the_end():
+    text = """    u32 v1 = 0;
+    for (;;) {
+        if (f(v1)) {
+            return v1;
+        }
+        u32 v2 = v1 + 1;
+        if (v2 >= v0) {
+            break;
+        }
+        v1 = v2;
+    }
+    return 0;"""
+    assert dos(text) == """    u32 v1 = 0;
+    do {
+        if (f(v1)) {
+            return v1;
+        }
+        v1 = v1 + 1;
+    } while (v1 < v0);
+    return 0;"""
+    # the way out in the middle goes on after the loop
+    turned = text.replace("            return v1;", "            BREAK").replace("            break;", "            return 0;").replace("BREAK", "break;")
+    turned = turned.removesuffix("    return 0;") + "    return v1;\n}"
+    assert dos(turned) == dos(text) + "\n}"
+    # the old value is read after the loop, or something goes on with the next pass
+    for other in (text.replace("    return 0;", "    return v1;"), text.replace("return v1;", "continue;")):
+        assert dos(other) == other
+
+
+def test_loop_over_a_flatbuffers_vector_as_a_range():
+    text = """    const flatbuffers::Vector<flatbuffers::Offset<T>>* p0 = f();
+    flatbuffers::Vector<flatbuffers::Offset<T>>::const_iterator v0 = p0->begin();
+    flatbuffers::Vector<flatbuffers::Offset<T>>::const_iterator v1 = p0->end();
+    if (v0 == v1) {
+        return;
+    }
+    flatbuffers::Vector<flatbuffers::Offset<T>>::const_iterator v2 = v0;
+    do {
+        g((*v2)->field_4());
+        flatbuffers::Vector<flatbuffers::Offset<T>>::const_iterator v3 = v2 + 1;
+        v2 = v3;
+    } while (v2 != v1);
+}"""
+    assert ranges(text).split("\n", 1)[1] == "    for (const T* p1 : *p0) {\n        g(p1->field_4());\n    }\n}"
+    # an iterator that something else reads
+    other = text.replace("(*v2)->field_4()", "v2")
+    assert "for (" not in ranges(other)
+    text = """    u32 v0 = p0->size();
+    if (v0 == 0) {
+        return 0;
+    }
+    u32 v1 = 0;
+    u32 v2 = 0;
+    do {
+        v1 = v1 + p0->Get(v2)->field_4();
+        u32 v3 = v2 + 1;
+        v2 = v3;
+    } while (static_cast<u64>(v2) < v0);
+    return v1;"""
+    want = "    u32 v1 = 0;\n    for (u32 v2 = 0; v2 < p0->size(); ++v2) {\n        v1 = v1 + p0->Get(v2)->field_4();\n    }\n    return v1;"
+    assert ranges(text) == want

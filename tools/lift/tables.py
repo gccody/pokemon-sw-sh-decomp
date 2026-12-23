@@ -27,6 +27,7 @@ element it means, and makes the values `fb` of them, whose `imm` begins with wha
 Then the tests go. `Accessors` (a part of emit.py's `Emitter`) writes the tables' classes, as flatc does."""
 from __future__ import annotations
 
+import struct
 
 from .ir import RETS, LiftError, Val
 
@@ -80,12 +81,16 @@ class Tables:
         self.follows = {}           # a load of a u32 -> its address
         self.made, self.pointers = {}, {}
         self.steps = {}             # an iterator -> its vector's stride
+        self.multiples = {}
+        self.brought = {}           # (a block, the one before it) -> what its phis are worth on that way
 
     def run(self) -> bool:
         """Makes `fb` values of what reads tables; whether there are any."""
         found = False
+        self.reread()
         for _ in range(8):
             self.sums, self.parts, self.offsets, self.follows, self.made, self.pointers = {}, {}, {}, {}, {}, {}
+            self.counters()
             loads = [v for b in self.f.blocks for v in b.ops if v.op == "load" and v.imm[1] <= 8
                      and self.resolve(v.a[0]).op not in ("addr", "got", "local")]
             if not found and not any(v.imm[1:] == (4, True) for v in loads):
@@ -96,7 +101,7 @@ class Tables:
             if not found and not any(f for _, f in self.offsets.values()):
                 return False
             self.follows = {v.n: self.address(v) for v in loads if v.imm[1:] == (4, False)}
-            again = self.unsink() or self.iterators()
+            again = self.part_tests() or self.unsink() or self.together() or self.iterators() or self.unscale()
             if not again:
                 again = self.passed_on()
                 again |= self.read(loads)
@@ -104,7 +109,162 @@ class Tables:
                 again |= self.untest()
             if not again:
                 break
+        if found:
+            self.unify()
         return found
+
+    def unify(self):
+        """One value for what two rounds made of one load."""
+        first, seen = {}, set()
+
+        def one(v):
+            v = self.resolve(v)
+            if id(v) not in seen:
+                seen.add(id(v))
+                v.a = [one(x) for x in v.a]
+            if v.op == "fb":
+                return first.setdefault((v.n, v.imm, *(x.n for x in v.a)), v)
+            return v
+        for b in self.f.blocks:
+            for v in (*b.phis, *b.ops, *([b.term[1]] if b.term[0] in ("cond", "switch") else ())):
+                one(v)
+            for r in RETS:
+                if hasattr(b, r):
+                    setattr(b, r, one(getattr(b, r)))
+            b.ops = [v for v in b.ops if v.op != "fb" or one(v) is v]
+
+    def reread(self):
+        """`for (...) { ... t->vtable ... }`: where the loop stores something clang reads the distance to the vtable
+        before it and at its end. One read again, where it's used."""
+        self.sign()
+        again = True
+        while again:
+            again = False
+            for b in self.f.blocks:
+                for p in [p for p in b.phis if p.w == 8 and len(p.a) > 1 and not p.fp]:
+                    self.sums, self.parts = {}, {}
+                    ways = [self.reads_distance(x) for x in p.a]
+                    if None in ways or len({(v.imm, self.address(v).key, r.key, k) for v, r, k in ways}) > 1 or len({v.n for v, _, _ in ways}) < 2:
+                        continue
+                    x, rest, k = ways[0]
+                    if any(self.resolve(y) in b.phis for y in x.a) or not all(self.still(v, q) for (v, _, _), q in zip(ways, b.pred)):
+                        continue
+                    v = Val("load", list(x.a), 8, x.imm, blk=b)
+                    v.n, v.pc = p.n + 0.001, x.pc
+                    b.ops.insert(0, v)
+                    base = [self.parts[next(iter(rest.t))]] if rest.t else []
+                    p.op, p.a = ("sub" if k < 0 else "add") if base else "neg" if k < 0 else "copy", [*base, v]
+                    p.imm = None
+                    b.phis.remove(p)
+                    again = True
+        self.sums, self.parts = {}, {}
+
+    def sign(self):
+        """Such a distance read as `ldrsw` on one way and `ldr w` on the other, then used as `w, sxtw`: a signed one on each."""
+        users = {}
+        for v in self.f.vals():
+            for x in v.a:
+                users.setdefault(self.resolve(x).n, []).append(v)
+        for v in self.f.vals():
+            if v.op == "sext" and v.imm == 32 and v.w == 8 and (x := self.resolve(v.a[0])).op == "load" and x.w == 4 and x.imm[1:] == (4, False) \
+                    and users[x.n] == [v]:
+                x.w, x.imm = 8, (*x.imm[:2], True)
+                v.op, v.a, v.imm = "copy", [x], None
+        for p in [p for b in self.f.blocks for p in b.phis if p.w == 8 and not p.fp]:
+            ways = [self.resolve(x) for x in p.a]
+            halves = users.get(p.n, [])
+            if {(x.op, x.imm) for x in ways if x.op != "load"} or len({x.imm for x in ways}) != 2 or any(x.imm[1] != 4 for x in ways) \
+                    or any(v.op != "trunc" for v in halves) or any(u is not p for x in ways if not x.imm[2] for u in users[x.n]):
+                continue
+            if all(u.op == "sext" and u.imm == 32 and u.w == 8 for v in halves for u in users.get(v.n, [])):
+                for x in ways:
+                    x.w, x.imm = 8, (*x.imm[:2], True)
+                for u in [u for v in halves for u in users.get(v.n, [])]:
+                    u.op, u.a, u.imm = "copy", [p], None
+
+    def counters(self):
+        """A loop's second counter, that goes up along with the first one: clang's own, of the elements' addresses. It is
+        a multiple of the first one and what they started with."""
+        self.multiples = {}
+        for b in self.f.blocks:
+            if len(b.pred) != 2:
+                continue
+            steps = []
+            for p in b.phis:
+                if p.w == 8 and not p.fp:
+                    for k in (0, 1):
+                        n, own = self.resolve(p.a[1 - k]), ("v", p.n)
+                        step = self.total(n).minus(self.part_of_sum(p, own)) if n.op == "add" else None
+                        first = self.total(p.a[k])
+                        if step is not None and not step.t and 0 < step.c < 0x400 and own not in first.t:
+                            steps.append((p, k, first, step.c))
+            steps.sort(key=lambda x: (x[3] != 1 or bool(x[2].t), len(x[2].t), x[2].c))
+            for p, k, first, c in steps[1:]:
+                q, i, start, one = steps[0]
+                if i == k and p is not q and c % one == 0 and (c != one or first.t == start.t or not start.t):
+                    self.multiples[p.n] = q, c // one, first.minus(Sum().plus(start, c // one))
+            for p in b.phis if steps else ():       # whose next value is made from the first counter again
+                q, k, start, one = steps[0]
+                if p.w == 8 and not p.fp and p.n not in self.multiples and p is not q:
+                    after, own = self.total(p.a[1 - k]), ("v", q.n)
+                    m = after.t.get(own, 0)
+                    rest = self.total(p.a[k]).minus(Sum().plus(start, m))
+                    if m > 0 and after.minus(Sum({own: m}, m * one)).key == rest.key:
+                        self.multiples[p.n] = q, m, rest
+        self.sums = {}
+
+    def reads_distance(self, x):
+        """(the load, the rest of the sum, 1 or -1) where x is a distance to a vtable, or a vtable's address."""
+        s = self.total(x)
+        ks = [k for k in s.t if k[0] == "v" and self.parts[k].op == "load" and self.parts[k].imm[1:] == (4, True) and self.parts[k].w == 8]
+        if len(ks) != 1 or s.t[ks[0]] not in (1, -1):
+            return None
+        rest = s.minus(Sum({ks[0]: s.t[ks[0]]}))
+        if rest.c or len(rest.t) > 1 or any(q != 1 for q in rest.t.values()):
+            return None
+        return self.parts[ks[0]], rest, s.t[ks[0]]
+
+    def still(self, v, q) -> bool:
+        """Whether what the load v gave is what's in memory at the end of the block q."""
+        work, seen = [q], set()
+        while work:
+            b = work.pop()
+            if b in seen:
+                continue
+            seen.add(b)
+            ops = b.ops[b.ops.index(v):] if v in b.ops else b.ops
+            if any(x.op in ("store", "call") for x in ops) or v not in b.ops and not b.pred:
+                return False
+            if v not in b.ops:
+                work += b.pred
+        return True
+
+    def part_tests(self) -> bool:
+        """`if (t->field_4() && t->field_6())`: clang has made one test (`ccmp`) of the first field and the length of the
+        vtable, which the second accessor starts with. Two tests again."""
+        for b in self.f.blocks:
+            t = self.resolve(b.term[1]) if b.term[0] == "cond" else None
+            if t is None or t.op not in ("lor", "land") or b.succ[0] is b.succ[1]:
+                continue
+            tests = [self.resolve(x) for x in t.a]
+            lengths = [x.op == "cond" and x.imm[1] == "sub" and self.offsets.get(self.under(x.a[0]).n, (None, 1))[1] == 0 for x in tests]
+            if lengths not in ([True, False], [False, True]):
+                continue
+            x, y = tests if lengths[1] else tests[::-1]
+            on, off = b.succ
+            c = type(b)(b.addr)
+            self.f.blocks.insert(self.f.blocks.index(b) + 1, c)
+            c.pred, c.succ, c.term = [b], [on, off], ("cond", y)
+            y.blk = c
+            both, one = (off, on) if t.op == "lor" else (on, off)       # reached from the second test alone, and from each
+            b.term, b.succ = ("cond", x), [one, c] if t.op == "lor" else [c, one]
+            both.pred[both.pred.index(b)] = c
+            i = one.pred.index(b)
+            one.pred.append(c)
+            for p in one.phis:
+                p.a.append(p.a[i])
+            return True
+        return False
 
     def unsink(self) -> bool:
         """`offset = phi(o1, o2); if (offset) x = *(t + offset);`: clang has joined the ends of two accessors. Each gets
@@ -127,7 +287,7 @@ class Tables:
         """`for (x : *vector)`: a loop's address of an element, or its distance from the first one, up to the vector's end
         (`length * 4` from there)."""
         values = list(self.f.vals())
-        conds = [v for v in values if v.op == "cond" and v.imm[1] == "sub" and v.a[0].w == 8]
+        conds = [v for v in values if v.op == "cond" and v.imm[1] == "sub" and (v.a[0].w == 8 or v.a[0].w == 4 and self.zero(v.a[1]))]
         rets = [(b, r) for b in self.f.blocks for r in RETS if hasattr(b, r)]
         for p in [p for b in self.f.blocks for p in b.phis if p.w == 8 and not p.fp and len(p.a) == 2]:
             for k in (0, 1):
@@ -135,51 +295,185 @@ class Tables:
                 first = self.total(p.a[k])
                 if step.t or not 0 < step.c < 0x400 or first.t.get(("v", p.n)):
                     continue
-                if first.t and (x := self.inside_of(first)) is not None and not x[1].t and x[1].c == 4 and self.of_vector(x[0]):
-                    if self.iterator(p, k, step.c, x[0], first, values, conds, rets):
+                if first.t and (x := self.inside_of(first)) is not None and not x[1].t and x[1].c >= 0 \
+                        and self.of_vector(x[0]):
+                    ahead = x[1].c - 4      # clang starts it further on, for the sake of small offsets, or at the vector
+                    if self.iterator(p, k, step.c, x[0], Sum({}, -ahead), values, conds, rets):
                         return True
-                elif not first.t and not first.c:
-                    for v in values:        # its distance from the vector's start: what is added to it
-                        s = self.total(v) if v.op == "add" and v.w == 8 else self.address(v) if v.op == "load" else Sum()
-                        if s.t.get(("v", p.n)) == 1 and (x := self.inside_of(s.minus(Sum({("v", p.n): 1})))) is not None \
-                                and self.of_vector(x[0]) and not x[1].t and x[1].c == 4:
-                            if self.iterator(p, k, step.c, x[0], s.minus(Sum({("v", p.n): 1})), values, conds, rets):
-                                return True
-                            break
+                    continue
+                starts = []
+                for v in values:        # it counts from elsewhere: what is added to it to get an element's address
+                    s = self.total(v) if v.op == "add" and v.w == 8 else self.address(v) if v.op == "load" else Sum()
+                    if s.t.get(("v", p.n)) == 1:
+                        rest = s.minus(Sum({("v", p.n): 1}))
+                        if (x := self.inside_of(rest.plus(first))) is not None and self.of_vector(x[0]) and not x[1].t \
+                                and (x[1].c == 4 or step.c != 4 and 4 < x[1].c < 4 + step.c):
+                            starts.append((x[1].c, v.n, x[0], rest.minus(Sum({}, x[1].c - 4))))
+                if starts:
+                    _, _, vector, rest = min(starts, key=lambda x: x[:2])
+                    if self.iterator(p, k, step.c, vector, rest, values, conds, rets):
+                        return True
         return False
+
+    def unscale(self) -> bool:
+        """`for (u32 i = 0; i < n; ++i) ... v->Get(i) ...`, where clang counts by the size of an element: counted by 1 again."""
+        values = list(self.f.vals())
+        for b in self.f.blocks:
+            for p in [p for p in b.phis if p.w == 8 and not p.fp and len(p.a) == 2 and p.n not in self.multiples]:
+                k = next((k for k in (0, 1) if self.resolve(p.a[k]).op == "const" and self.resolve(p.a[1 - k]).op != "const"), None)
+                one = {("v", p.n): 1}
+                step = self.total(p.a[1 - k]).minus(Sum(one)) if k is not None else Sum()
+                first = self.resolve(p.a[k]).imm if k is not None else 0
+                if step.t or not 1 < step.c < 0x400 or first % step.c:
+                    continue
+                if not any(v.op == "load" and (s := self.address(v)).t.get(("v", p.n)) == 1 and (x := self.inside_of(s.minus(Sum(one)))) is not None
+                           and self.of_vector(x[0]) and not x[1].t and x[1].c >= 4 for v in values):
+                    continue
+                c, tests = step.c, []
+                for v in values:
+                    if v.op == "cond" and any(("v", p.n) in self.total(x).t for x in v.a):
+                        x, y = sorted((self.total(z) for z in v.a), key=lambda s: ("v", p.n) not in s.t)
+                        d = y.minus(x.minus(Sum(one)))
+                        if v.imm[0] not in ("eq", "ne") or v.imm[1] != "sub" or any(q % c for q in (d.c, *d.t.values())) or ("v", p.n) in d.t:
+                            break
+                        tests.append((v, Sum({key: q // c for key, q in d.t.items()}, d.c // c)))
+                else:
+                    if tests:
+                        self.count(p, k, first // c, c, tests)
+                        return True
+        return False
+
+    def count(self, p, k, first, c, tests):
+        """The loop's counter p is c times one that goes up by 1."""
+        w = 4 if all(len(d.t) <= 1 and all(key[0] == "z" and q == 1 for key, q in d.t.items()) for _, d in tests) else 8
+        b, old = p.blk, self.resolve(p.a[1 - k])
+        i = Val("phi", [None, None], w, None, blk=b)
+        i.n = p.n + 0.001
+        after = Val("add", [i, Val("const", (), w, 1)], w, blk=old.blk)
+        after.n, after.pc = old.n + 0.0005, old.pc
+        i.a[k], i.a[1 - k] = Val("const", (), w, first), after
+        b.phis[b.phis.index(p)] = i
+        big = i
+        if w == 4:
+            big = Val("zext", [i], 8, blk=b)
+            big.n = p.n + 0.002
+        p.op, p.a, p.imm = "mul", [big, Val("const", (), 8, c)], None
+        for v, d in tests:
+            x = i
+            if d.c == -1:           # one more of it is what the loop's end is
+                x = Val("add", [i, Val("const", (), w, 1)], w, blk=v.blk)
+                x.n, x.pc = v.n - 0.02, v.pc
+                d = Sum(d.t)
+            y = self.parts[next(iter(d.t))] if w == 4 and d.t else Val("const", (), w, 0)
+            if w == 4 and d.c:
+                y = Val("add", [y, Val("const", (), 4, d.c & 0xFFFFFFFF)], 4, blk=v.blk)
+                y.n, y.pc = v.n - 0.01, v.pc
+            v.a = [x, y if w == 4 else self.added_up(d, y, v)]
+
+    def together(self) -> bool:
+        """What a loop's test has read of a table (`i < t->field_4()->size()`) and its body goes on from: the table, the
+        field's offset and what's there are each chosen between the test before the loop and the one at its end. The
+        pointer is chosen as one."""
+        for v in [v for b in self.f.blocks for v in b.ops if v.op == "load" and v.imm[1] <= 8]:
+            groups, s = {}, self.address(v)
+            for key, k in s.t.items():
+                x = self.under(self.parts[key])
+                if x.op == "and" and self.resolve(x.a[1]).op == "const" and self.resolve(x.a[1]).imm in (0xFFFF, 0xFFFFFFFF):
+                    x = self.under(x.a[0])
+                if k == 1 and x.op == "phi" and x in x.blk.phis and len(x.a) > 1:
+                    groups.setdefault(x.blk, []).append((key, x))
+            for b, ps in groups.items():
+                if len(ps) < 2:
+                    continue
+                for same in ((), *((key,) for key, k in s.t.items() if k == 1 and key[0] == "v" and key not in dict(ps))):
+                    ways = []
+                    for i in range(len(b.pred)):
+                        y = Sum(dict.fromkeys(same, 1))
+                        for _, x in ps:
+                            y = y.plus(self.total(x.a[i]))
+                        ways.append(self.inside_of(y))
+                    if None not in ways and not any(d.t or d.c for _, d in ways):
+                        break
+                else:
+                    continue
+                p = Val("phi", [x for x, _ in ways], 8, None, blk=b)
+                p.n = min(x.n for _, x in ps) + 0.002
+                b.phis.append(p)
+                own = {*same, *(key for key, _ in ps)}
+                for u in list(self.f.vals()):
+                    d = self.address(u) if u.op == "load" else self.total(u) if u.op in ("add", "sub") and u.w == 8 else None
+                    if d is not None and all(d.t.get(x) == 1 for x in own):
+                        x = self.added_up(Sum({x: q for x, q in d.t.items() if x not in own}, d.c), p, u)
+                        u.op, u.a, u.imm = ("load", [x], (0, *u.imm[1:])) if u.op == "load" else ("copy", [x], None)
+                return True
+        return False
+
+    def is_size(self, v, vector) -> bool:
+        return v.op == "fb" and v.imm[0] == "size" and self.resolve(v.a[0]) is self.resolve(vector)
 
     def of_vector(self, v) -> bool:
         return v.op != "fb" or v.imm[0] in ("ptr", "get")
 
-    def iterator(self, p, k, step, vector, first: Sum, values, conds, rets) -> bool:
-        """Makes p one if its loop goes on to the end of `vector`, whose elements start at `first`."""
-        here = Sum({("v", p.n): 1})
-        far = not self.total(p.a[k]).t      # p counts from the first element
-        at = first.plus(here) if far else here
-        size = next((key for key in {q for v in conds for x in v.a for q in self.total(x).t} if key[0] == "z" and key[1] in self.follows
-                     and self.follows[key[1]].key == first.minus(Sum({}, 4)).key), None)
-        if size is None:
+    def iterator(self, p, k, step, vector, rest: Sum, values, conds, rets) -> bool:
+        """Makes p one if its loop goes on to the end of `vector`; p + rest is the address of the element."""
+        first = self.total(p.a[k]).plus(rest)
+        reads = [x for v in conds for x in v.a] + [q.a[k] for q in p.blk.phis if q.w == 8 and not q.fp]
+        sizes = sorted(key for key in {q for x in reads for q in self.total(x).t} if key[0] == "z" and (
+            self.follows[key[1]].key == first.minus(Sum({}, 4)).key if key[1] in self.follows else self.is_size(self.parts[key], vector)))
+        if not sizes:
             return False
+        return any(self.iterate(p, k, step, vector, rest, values, conds, rets, size, sizes) for size in sizes)
+
+    def iterate(self, p, k, step, vector, rest: Sum, values, conds, rets, size, sizes) -> bool:
+        """`iterator`, where `size` is the read of the vector's length that the loop's test uses."""
+        start, here = self.total(p.a[k]), Sum({("v", p.n): 1})
+        first, at = start.plus(rest), here.plus(rest)
         length = Sum({size: step})
-        end = length if far else first.plus(length)
-        nothing = Sum() if far else first
-        what = {end.key: "end", nothing.key: "begin", here.key: "it", here.plus(Sum({}, step)).key: "next"}
+        what = {start.plus(length).key: "end", start.key: "begin", here.key: "it", here.plus(Sum({}, step)).key: "next"}
+        for x, name in ((first.plus(length), "end"), (first, "begin"), (at, "it"), (at.plus(Sum({}, step)), "next")):
+            what.setdefault(x.key, name)
         tests = []
+        left = set()            # how much is left, counted down to 0
+        for q in p.blk.phis:
+            if q is not p and q.w == 8 and not q.fp and self.total(q.a[k]).key == length.key \
+                    and self.total(q.a[1 - k]).key == Sum({("v", q.n): 1}, -step).key:
+                left.add(Sum({("v", q.n): 1}, -step).key)
         for c in conds:
             x, y = (self.total(z) for z in c.a)
+            if x.key in left and not y.t and not y.c and c.imm[0] in ("eq", "ne"):
+                tests.append((c, "next", "end"))
+                continue
             a, b = what.get(x.key), what.get(y.key)
             if a and b and c.imm[0] in ("eq", "ne") and (a != b):
                 tests.append((c, a, b))
-            elif x.key == length.key and not y.t and not y.c and c.imm[0] in ("eq", "ne"):
+            elif (x.key == length.key or self.resolve(c.a[0]) is self.parts[size]) and not y.t and not y.c and c.imm[0] in ("eq", "ne"):
                 tests.append((c, "begin", "end"))
         if not any({"it", "next"} & {a, b} for _, a, b in tests):
             return False
         h, new = p.blk, {}
+        for c in conds:         # the length read once more, before the loop
+            x, y = (self.total(z) for z in c.a)
+            if c not in {t[0] for t in tests} and not y.t and not y.c and c.imm[0] in ("eq", "ne") and x.key in {
+                    Sum({q: step}).key for q in sizes if q != size}:
+                q = next(q for q in sizes if Sum({q: step}).key == x.key)
+                tests.append((c, "begin", ("end", self.parts[q])))
         load = self.parts[size]
+        first_load = min((self.parts[q] for q in sizes), key=lambda v: v.n)
 
         def value(name):
             if name not in new:
-                if name in ("begin", "end"):
+                if isinstance(name, tuple):
+                    o = name[1]
+                    v = Val("fb", [vector], 8, ("end",), blk=o.blk)
+                    v.n, v.pc = o.n + 0.4, o.pc
+                    o.blk.ops.append(v)
+                    o.blk.ops.sort(key=lambda x: x.n)
+                elif name == "begin" and first_load is not load:
+                    v = Val("fb", [vector], 8, (name,), blk=first_load.blk)
+                    v.n, v.pc = first_load.n + 0.3, first_load.pc
+                    first_load.blk.ops.append(v)
+                    first_load.blk.ops.sort(key=lambda x: x.n)
+                elif name in ("begin", "end"):
                     v = Val("fb", [vector], 8, (name,), blk=load.blk)
                     v.n, v.pc = load.n + (0.3 if name == "begin" else 0.4), load.pc
                     load.blk.ops.insert(load.blk.ops.index(load) + 1 + ("begin" in new and name == "end"), v)
@@ -194,7 +488,7 @@ class Tables:
                     v.a[k], v.a[1 - k] = value("begin"), value("next")
                 else:
                     v = Val("fb", [value("it")], 8, ("next",), blk=self.resolve(p.a[1 - k]).blk)
-                    v.n, v.pc = self.resolve(p.a[1 - k]).n, self.resolve(p.a[1 - k]).pc
+                    v.n, v.pc = self.resolve(p.a[1 - k]).n + 0.0005, self.resolve(p.a[1 - k]).pc
                 new[name] = v
             return new[name]
         value("it")
@@ -215,6 +509,8 @@ class Tables:
                 name = name or ("begin" if s.key == first.key else "end" if s.key == first.plus(length).key else None)
                 done[y.n] = value(name) if name else x
             return done[y.n]
+        def inside(d):              # d is what is added to the element's address, all of it
+            return all(d.t.get(x, 0) >= 0 for x in rest.t)
         tested = {c.n for c, _, _ in tests}
         mine = {v.n for v in new.values()}
         for v in values:
@@ -224,14 +520,16 @@ class Tables:
                 d = self.address(v).minus(at)
                 if not d.t and 0 <= d.c < step:         # what the element is read by
                     v.a, v.imm = [value("it")], (d.c, *v.imm[1:])
-                elif d.t and all(q > 0 for q in self.address(v).t.values()) and self.address(v).t.get(("v", p.n)):
+                elif d.t and inside(d) and self.address(v).t.get(("v", p.n)):
                     v.a, v.imm = [self.added_up(self.address(v).minus(at), value("it"), v)], (0, *v.imm[1:])
             elif v.op in ("add", "sub") and v.w == 8 and ("v", p.n) in self.total(v).t:
                 d = self.total(v).minus(at)
-                if d.t or d.c not in (0, step):
+                if inside(d) and (d.t or d.c not in (0, step)):
                     x = self.added_up(d, value("it"), v)
                     v.op, v.a, v.imm = "copy", [x], None
             elif v.op not in ("add", "sub", "shl", "zext", "mul", "and") or v.w != 8:
+                if v.op == "fb" and v.imm[0] == "root" and self.total(v.a[0]).key == at.key:
+                    v.imm = ("each",)       # found before the loop was
                 v.a = [turned(x) for x in v.a]
         for b, r in rets:
             setattr(b, r, turned(getattr(b, r)))
@@ -383,6 +681,9 @@ class Tables:
                         return self.part_of_sum(x, ("z", y.n))
                     return self.part_of_sum(x, ("t", y.n, 0))
                 return self.part_of_sum(x, ("z", x.n))
+        if v.n in self.multiples:
+            q, k, c = self.multiples[v.n]
+            return Sum().plus(self.part_of_sum(q, ("v", q.n)), k).plus(c)
         if v.w == 4 and v.op == "load":     # the number that the register holds, all of it
             return self.part_of_sum(v, ("z", v.n))
         return self.part_of_sum(v, ("v", v.n))
@@ -587,11 +888,14 @@ class Tables:
             return base
         if base.op == "fb" and base.imm[0] == "struct":
             return None
-        if not s.t and s.c == 4:
+        if not s.t and s.c >= 4:
             v = Val("fb", [base], 8, ("data",), blk=at.blk)
             v.n, v.pc = at.n, at.pc
             at.blk.ops.append(v)
             at.blk.ops.sort(key=lambda x: x.n)
+            if s.c > 4:         # further on, in a string
+                v = Val("add", [v, Val("const", (), 8, s.c - 4)], 8, blk=at.blk)
+                v.n, v.pc = at.n + 0.0005, at.pc
             return v
         return None
 
@@ -665,7 +969,7 @@ class Tables:
         if x is None:
             return None
         base, d = x
-        if base.op == "fb" and base.imm[0] in ("struct", "at"):
+        if base.op == "fb" and base.imm[0] in ("struct", "at", "each_at"):
             if d.t:
                 return None
             y = Val("load", [base], v.w, (d.c, *v.imm[1:]), v.fp, v.blk)
@@ -750,8 +1054,8 @@ class Tables:
         o = next((v for v in b.ops if v.n in self.offsets and self.offsets[v.n][1] == field and self.offsets[v.n][0].key == table.key), None)
         if o is None or b.pred != [a] or b.phis or any(v.op not in ("load", "fb") for v in b.ops):
             return False
-        zero = {o.n: 0}
-        if not self.same_way(b, zero, a, x):
+        most = {("most", t[0].n): field}        # the length on that way
+        if not self.same_way(b, {o.n: 0, **most}, a, x, most):
             return False
         self.take_over(a, b, x)
         return True
@@ -785,7 +1089,7 @@ class Tables:
         if b is x:
             return False
         reads = [v for v in b.ops if v.op == "fb" and v.imm[0] in ("field", "ptr", "struct") and v.imm[1] == field
-                 and self.table_at(table, o) is v.a[0]] if b.pred == [a] and not b.phis else []
+                 and self.resolve(self.table_at(table, o)) is self.resolve(v.a[0])] if b.pred == [a] and not b.phis else []
         if len(reads) == 1:
             g = reads[0]
             for d in self.defaults(g, x):
@@ -839,7 +1143,7 @@ class Tables:
         """What an absent field may be: null, or a number that the way without it has."""
         if g.imm[0] != "field":
             return [0]
-        out = [0]
+        out = [0.0] if g.fp else [0]
         seen = set()
         while x not in seen:
             seen.add(x)
@@ -855,7 +1159,7 @@ class Tables:
                     out.append(v.imm)
             if len(x.succ) == 1:
                 x = x.succ[0]
-        return out
+        return out + [x for x in ((1.0, -1.0) if g.fp else (1, (1 << 8 * g.imm[2]) - 1)) if x not in out]      # one that clang calculated with
 
     def same_way(self, b, known, a, x, there=()) -> bool:
         """Whether b, with the values `known`, goes on where a goes with x (`there`) and with the same values."""
@@ -871,6 +1175,7 @@ class Tables:
                 i = b.pred.index(frm)
                 vals = {p.n: self.worth(p.a[i], known) for p in b.phis}
                 if ops:
+                    self.brought = {**self.brought, (b, frm): {n: v for n, v in vals.items() if v is not None}}
                     return b, frm, known, ops
                 known |= {n: v for n, v in vals.items() if v is not None}
             elif ops:
@@ -900,7 +1205,11 @@ class Tables:
                 return True
             i, j = b.pred.index(p), b.pred.index(q)
             return all(one(v.a[i], v.a[j]) or not self.used(v) for v in b.phis)
-        if b.phis or c.phis or len(ops) != len(others) or b.term[0] != c.term[0]:
+        if b.phis or c.phis:        # what each way brings along
+            k, m = {**k, **self.brought.get((b, p), {})}, {**m, **self.brought.get((c, q), {})}
+            if any(self.used(v) and v.n not in x for x, y in ((k, b), (m, c)) for v in y.phis):
+                return False
+        if len(ops) != len(others) or b.term[0] != c.term[0]:
             return False
         seen = {}
         for v, w in zip(ops, others):
@@ -940,6 +1249,9 @@ class Tables:
             return v.imm
         if depth > 12 or v.op not in FOLDS:
             return None
+        if v.op == "cond" and v.imm[1] == "sub" and v.imm[0] in ("hs", "lo", "hi", "ls") and (c := self.resolve(v.a[1])).op == "const" \
+                and (most := known.get(("most", self.under(v.a[0]).n))) is not None and most < c.imm + (v.imm[0] in ("hi", "ls")):
+            return int(v.imm[0] in ("lo", "ls"))
         a = [self.worth(x, known, depth + 1) for x in v.a]
         if None in a:
             return None
@@ -974,6 +1286,20 @@ def _word(f):
     return lambda v, a: f(*a) & (1 << 8 * v.w) - 1
 
 
+def _real(f):
+    """Of numbers with a fraction, rounded to what v holds. clang does such a sum where a field is read, and by itself
+    for the value that an absent one has."""
+    def fold(v, a):
+        x = f(*a) if v.w in (4, 8) and all(isinstance(y, float) for y in a) else None
+        if x is None or v.w == 8:
+            return x
+        try:
+            return struct.unpack("<f", struct.pack("<f", x))[0]
+        except OverflowError:
+            return None
+    return fold
+
+
 FOLDS = {
     "zext": lambda v, a: a[0], "trunc": lambda v, a: a[0] & 0xFFFFFFFF, "bool": lambda v, a: int(bool(a[0])),
     "sext": lambda v, a: (((a[0] & (1 << v.imm) - 1) ^ 1 << v.imm - 1) - (1 << v.imm - 1)) & (1 << 8 * v.w) - 1,
@@ -982,7 +1308,10 @@ FOLDS = {
     "shl": _word(lambda x, y: x << (y & 63)), "lshr": _word(lambda x, y: x >> (y & 63)), "not": _word(lambda x: ~x), "neg": _word(lambda x: -x),
     "cond": _cond, "bit": lambda v, a: int(bool(a[0] >> v.imm[0] & 1) == v.imm[1]),
     "land": lambda v, a: int(all(a)), "lor": lambda v, a: int(any(a)), "lnot": lambda v, a: int(not a[0]),
-    "select": lambda v, a: a[1] if a[0] else a[2]}
+    "select": lambda v, a: a[1] if a[0] else a[2],
+    "fmul": _real(lambda x, y: x * y), "fdiv": _real(lambda x, y: x / y if y else None), "fadd": _real(lambda x, y: x + y),
+    "scvtf": lambda v, a: float(_signed(a[0], v.a[0].w)), "ucvtf": lambda v, a: float(a[0]),
+    "fsub": _real(lambda x, y: x - y), "fneg": _real(lambda x: -x), "fcvt": _real(lambda x: x)}
 
 
 class Accessors:
@@ -1166,13 +1495,14 @@ class Accessors:
             if fp:
                 d = self.fconst(d, size)[0] if isinstance(self.fconst(d, size), tuple) else self.fconst(d, size)
             else:
-                d = str(_signed(d, size)) if signed else str(d & (1 << 8 * size) - 1)
+                low = d & (1 << 8 * size) - 1
+                d = str(_signed(low, size)) if signed else str(low)
             text = f"GetField<{r}>({f}, {d})"
         else:
             text = f"Get{'Pointer' if what == 'ptr' else 'Struct'}<{r}>({f})"
         x = self.fb_methods.setdefault(self.fb_names[id(self.struct(v.a[0]))], {})
         if x.setdefault(f, (r, text)) != (r, text):
-            raise LiftError("a table's field of two types")
+            raise LiftError(f"a table's field of two types {(x[f], (r, text))}")
 
     def fb_declare(self, d):
         """The tables' classes, before everything else."""
@@ -1184,7 +1514,7 @@ class Accessors:
                 structs.add(nm)
                 if x.items or x.virt or nm.startswith(self.base):       # what a table or a vector of structs leads to
                     d.structs.setdefault(nm, x)
-        d.types = {t for t in d.types if not t.startswith("const ") and "::" not in t and t not in names}
+        d.types = {t for t in d.types if not t.startswith("const ") and "flatbuffers::" not in t and t not in names}
         d.includes.add(HEADER)
         out = [f"struct {n};" for n in sorted({*names, *structs})]
         for nm in names[::-1]:

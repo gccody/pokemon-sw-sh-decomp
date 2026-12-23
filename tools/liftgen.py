@@ -46,7 +46,7 @@ from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
 from lift.equals import EQUAL, equals  # noqa: E402
-from lift.fors import fors  # noqa: E402
+from lift.fors import dos, fors, ranges  # noqa: E402
 from lift.copiedbools import with_bools  # noqa: E402
 from lift.newarrays import with_arrays  # noqa: E402
 from lift.nexreads import with_reads  # noqa: E402
@@ -265,6 +265,8 @@ VARIANTS = [
     {"counted": "u32"},
     {"counted": "s32"},
     {"counted": "u64"},
+    {"dos": False},
+    {"ranges": False},
     {"posts": True},
     {"unthread": True, "goto": True},
     {"returns": False, "unthread": True, "goto": True},
@@ -427,6 +429,10 @@ def lift(addr: int, opts=None):
                 r = r[0], with_joined(r[1], opts["ors"])
             if opts.get("posts"):
                 r = r[0], posts(r[1])
+            if opts.get("dos", True):
+                r = r[0], dos(r[1])
+            if opts.get("ranges", True):
+                r = r[0], ranges(r[1])
             if opts.get("fors"):
                 r = r[0], fors(r[1])
             if (rows := with_rows(*r)) is not None:
