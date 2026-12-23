@@ -4901,7 +4901,8 @@ References and what's made to be held by one:
   return x; return y;` and `if (!a && !b) return y; return x;` have the same graph,
   but not the same order of blocks, nor the same copies of the shared end. The
   variants join the tests with `||`, turn them round, return the condition, put the rest in the `if`,
-  or take an `||` apart.
+  or take an `||` apart. From 6 on they turn the last two tests of one `&&` or `||`: where reading the second costs
+  nothing clang makes both at once, and only a copy of the end says which was first (`cbz w24, <second> ; b <end>`).
 - **Variable arguments of the program's own functions.** A name that ends in `z` and no
   format string: the arguments are the registers the block sets, up to the `0xffff0000` that ends
   such a list.
@@ -4979,6 +4980,10 @@ References and what's made to be held by one:
   `str w8, [sp, #0xc] ; ... csel x8, x9, x8, eq` picks the value or a default on
   the stack: `Unk_GetFromBundle`, with a local's life that ends before a call at
   the end (`{"defaults": False}`: in the function itself).
+- **Blocks of several sizes** (`result_key` in `tools/lift/emit.py`). What
+  calls of one function return has one type, unless their last argument is
+  another constant each time: an allocator's blocks are of as many classes
+  (`{"sizes": False}`: one all the same).
 - **Values that were pointers** (`{"pointers": "all"}`). For clang two pointers
   are rarely equal; of two numbers it assumes nothing. `b.eq` to what's found
   with the rest of the loop copied before it (`ldr x23, [x23, #0x180] ; cbnz
