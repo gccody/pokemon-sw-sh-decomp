@@ -1811,39 +1811,6 @@ void Unk_179f4d0_call(const Unk_179f4d0* self, u64 value, u64 arg2) {
     self->field_40->vf17(value, arg2);
 }
 
-struct Unk_179f4e0_40 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18(u64, u64, u64, u64);
-};
-
-struct Unk_179f4e0 {
-    u8 _0[0x40];
-    Unk_179f4e0_40* field_40;
-};
-PKMN_OFFSET_ASSERT(Unk_179f4e0, field_40, 0x40);
-
-// 0x710179f4e0
-void Unk_179f4e0_call(const Unk_179f4e0* self, u64 value, u32 arg2, u64 arg3, u64 arg4) {
-    self->field_40->vf18(value, arg2, arg3, arg4);
-}
-
 struct Unk_17a0140 {
     u8 _0[0x8];
     u32 field_8;

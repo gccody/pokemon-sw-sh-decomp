@@ -78,7 +78,7 @@ struct Unk_2432540 {
 };
 void Unk_144ded0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_144e0c0(void*);
 void Unk_1447cb0(void*);
 void Unk_144e2b0(void*);

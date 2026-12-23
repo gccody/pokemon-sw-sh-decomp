@@ -345,48 +345,6 @@ struct Unk_14c5580_Arg1_0 {
     virtual void vf1();
     virtual Unk_239a418_Ref<void> vf2();
 };
-struct Unk_14c56c0_Local48 {
-    u64 field_0;
-    const char* field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local48, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local48, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local48, field_10, 0x10);
-struct Unk_14c56c0_Local60 {
-    u64 field_0;
-    const char* field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local60, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local60, field_10, 0x10);
-struct Unk_14c56c0_Local78 {
-    u64 field_0;
-    const char* field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local78, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local78, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Local78, field_10, 0x10);
-struct Unk_14c56c0_Self {
-    u64 _0[0xb];
-    void* field_58;
-};
-PKMN_OFFSET_ASSERT(Unk_14c56c0_Self, field_58, 0x58);
-struct Unk_14c57a0_Local28 {
-    u64 field_0;
-    const char* field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_14c57a0_Local28, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_14c57a0_Local28, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_14c57a0_Local28, field_10, 0x10);
-struct Unk_14c57a0_Self {
-    u64 _0[0xb];
-    void* field_58;
-};
-PKMN_OFFSET_ASSERT(Unk_14c57a0_Self, field_58, 0x58);
 struct Unk_c70_Result {
     u64 _0[0x1];
     u64 field_8;
@@ -525,7 +483,6 @@ void Unk_14d4410(void*, u64);
 void Unk_14d44d0_set(const Unk_14d44d0*, bool);
 void Unk_14d3f20_set(const Unk_14d3f20*, bool);
 void Unk_b33760(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>);
-void Unk_14c6690(void*, void*, u32);
 bool Unk_1308340(void*);
 Unk_14d6620_Local38 Unk_c47200(void*, u32, void*, u32, u64, u64);
 void Unk_5e2930(Unk_239a418*, void*, bool);
@@ -624,38 +581,6 @@ void Unk_14c5580(void* a0, void* a1) {
     Unk_b33760(static_cast<const Unk_b33500_Self*>(self->field_48),
                Unk_239a418_Ref<Unk_239a418>(self->field_58->vf2()),
                Unk_239a418_Ref<Unk_239a418>((*p1_)->vf2()));
-}
-
-// 0x71014c56c0
-void Unk_14c56c0(void* a0, u8 a1, u8 a2, u8 a3) {
-    Unk_14c56c0_Self* self = static_cast<Unk_14c56c0_Self*>(a0);
-    void* p0 = self->field_58;
-    Unk_14c56c0_Local48 l0;
-    l0.field_0 = 0xb49a716fb65dbb9c;
-    l0.field_8 = "face";
-    l0.field_10 = 4;
-    Unk_14c6690(p0, &l0, a1);
-    Unk_14c56c0_Local60 l1;
-    l1.field_0 = 0x3cf22a9518ac7bc;
-    l1.field_8 = "mouth";
-    l1.field_10 = 5;
-    Unk_14c6690(p0, &l1, a2);
-    Unk_14c56c0_Local78 l2;
-    l2.field_0 = 0x15024c95d0a2772c;
-    l2.field_8 = "eyebrow";
-    l2.field_10 = 7;
-    Unk_14c6690(p0, &l2, a3);
-}
-
-// 0x71014c57a0
-void Unk_14c57a0(void* a0, u8 a1) {
-    Unk_14c57a0_Self* self = static_cast<Unk_14c57a0_Self*>(a0);
-    void* p0 = self->field_58;
-    Unk_14c57a0_Local28 l0;
-    l0.field_0 = 0x7cd4c296f5a19d76;
-    l0.field_8 = "ap_cardpose_number";
-    l0.field_10 = 0x12;
-    Unk_14c6690(p0, &l0, a1);
 }
 
 // 0x71014c6910

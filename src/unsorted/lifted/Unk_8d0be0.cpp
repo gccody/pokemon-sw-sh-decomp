@@ -439,7 +439,7 @@ void Unk_14ab040(u64, const u64&, u32);
 Unk_d0c0_String Unk_e7eb10(u64, u32);
 void Unk_eb75e0(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 extern Unk_5cfad0_Literal Unk_23f6100;
 bool Unk_eb6530(void*);
 u32 Unk_8dfba0(u64, u32);

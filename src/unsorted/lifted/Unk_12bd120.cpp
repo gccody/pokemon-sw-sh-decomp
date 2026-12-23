@@ -4,7 +4,6 @@
 #include <arm_neon.h>
 #include <types.h>
 
-struct Unk_14aaec0_Parts;
 struct Unk_2444f50;
 struct Unk_762d70;
 struct Unk_7847d0;
@@ -160,64 +159,11 @@ struct Unk_12bd120_Local48__0_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_12bd120_Local48__0_60, field_48, 0x48);
 struct Unk_12be7b0_Self_0_5e0_ca8;
-struct Unk_12be7b0_Self_0_5d8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual Unk_12be7b0_Self_0_5e0_ca8* vf10(u32);
-};
-struct Unk_12be7b0_Self_0_5e0_ca8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_12be7b0_Self_0_5e0 {
-    u64 _0[0x192];
-    u8 field_c90[0x8];
-    u8 field_c98[0x10];
-    Unk_12be7b0_Self_0_5e0_ca8* field_ca8;
-    u8 _cb0[0x28];
-    u8 field_cd8[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0_5e0, field_c90, 0xc90);
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0_5e0, field_c98, 0xc98);
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0_5e0, field_ca8, 0xca8);
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0_5e0, field_cd8, 0xcd8);
-struct Unk_12be7b0_Self_0 {
-    u64 _0[0x20];
-    u8 field_100[0x1b0];
-    void* field_2b0;
-    u8 _2b8[0x320];
-    Unk_12be7b0_Self_0_5d8* field_5d8;
-    Unk_12be7b0_Self_0_5e0* field_5e0;
-};
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0, field_100, 0x100);
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0, field_2b0, 0x2b0);
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0, field_5d8, 0x5d8);
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0, field_5e0, 0x5e0);
-struct Unk_12be7b0_Arg1 {
-    u32 _0[0x1];
-    u32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_12be7b0_Arg1, field_4, 0x4);
 struct Unk_12be7b0_Self_0_5e0_ca8 {
     u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_12be7b0_Self_0_5e0_ca8, field_48, 0x48);
-struct Unk_242c820_Data {
-    u64 _0[0x6];
-    u8 field_30[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_242c820_Data, field_30, 0x30);
 struct Unk_12c00e0_Self_4c0_58_48 {
     virtual void vf0();
     virtual void vf1();
@@ -344,11 +290,6 @@ u32 Unk_7847d0_getField88(const Unk_7847d0*);
 u16 Unk_762d70_call(const Unk_762d70*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ea4f0(Unk_2444f50*, u32, u32, Unk_239a418_Ref<Unk_239a418>);
-void Unk_12b7e10(void*, void*, void*);
-void Unk_12b8440(void*);
-void Unk_e83c60(u64, void*);
-void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-extern Unk_242c820_Data Unk_242c820;
 struct Unk_12c01f0_Self;
 void Unk_12c01f0(Unk_12c01f0_Self*);
 void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
@@ -463,36 +404,6 @@ void Unk_12bd120(void* a0) {
         return;
     }
     reinterpret_cast<Unk_12bd120_Local48__0_60_48*>(&p0->field_48)->vf3();
-}
-
-// 0x71012be7b0
-void Unk_12be7b0(void* a0, void* a1) {
-    Unk_12be7b0_Self_0** self = static_cast<Unk_12be7b0_Self_0**>(a0);
-    Unk_12be7b0_Arg1* p1_ = static_cast<Unk_12be7b0_Arg1*>(a1);
-    Unk_12be7b0_Self_0* p0 = *self;
-    Unk_12be7b0_Self_0_5d8* p1 = p0->field_5d8;
-    u32 v0 = p1_->field_4;
-    Unk_12be7b0_Self_0_5e0* p2 = p0->field_5e0;
-    void* p3 = p2->field_c90;
-    Unk_12be7b0_Self_0_5e0_ca8* r0 = p1->vf10(v0);
-    if (r0 != nullptr) {
-        reinterpret_cast<Unk_12be7b0_Self_0_5e0_ca8_48*>(&r0->field_48)->vf2();
-        reinterpret_cast<Unk_12be7b0_Self_0_5e0_ca8_48*>(&r0->field_48)->vf2();
-    }
-    Unk_12be7b0_Self_0_5e0_ca8* p4 = p2->field_ca8;
-    void* p5 = p2->field_c98;
-    p2->field_ca8 = r0;
-    if (p4 != nullptr) {
-        reinterpret_cast<Unk_12be7b0_Self_0_5e0_ca8_48*>(&p4->field_48)->vf3();
-    }
-    Unk_12b7e10(p3, p5, p2->field_cd8);
-    if (r0 != nullptr) {
-        reinterpret_cast<Unk_12be7b0_Self_0_5e0_ca8_48*>(&r0->field_48)->vf3();
-    }
-    Unk_12b8440(p0->field_5e0->field_c90);
-    Unk_e83c60(reinterpret_cast<u64>(p0->field_100),
-               Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p0->field_2b0),
-                           *reinterpret_cast<u64*>(Unk_242c820.field_30)));
 }
 
 // 0x71012c00e0

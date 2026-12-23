@@ -153,7 +153,7 @@ void Unk_17919c0_set(Unk_17919c0*);
 void* Unk_8efdd0(void*, void*);
 void Unk_67be60_call(Unk_67be60*, u64);
 void Unk_f39100(void*, void*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba668_Data_0* Unk_24ba668;
 extern u8 Unk_1f1ebc4 __attribute__((visibility("hidden")));

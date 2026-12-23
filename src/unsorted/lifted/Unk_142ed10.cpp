@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_7847d0;
-struct Unk_e807f0;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -90,24 +89,6 @@ struct Unk_243ab18 {
     static void* Unk_GetType();
 };
 struct Unk_1436870_Self_70;
-struct Unk_d0c0_String {
-    Unk_d0c0_String(const char*);
-    Unk_1436870_Self_70* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_d0c0_String, field_0, 0x0);
-struct Unk_1436870_Self_70_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_1436870_Self {
-    u64 _0[0xe];
-    Unk_1436870_Self_70* field_70;
-    void* field_78;
-};
-PKMN_OFFSET_ASSERT(Unk_1436870_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_1436870_Self, field_78, 0x78);
 struct Unk_1436870_Self_70 {
     u64 _0[0x9];
     u64 field_48;
@@ -160,12 +141,6 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_14359d0(void*);
-void Unk_1436900(void*);
-void Unk_1435d50(void*, u32);
-void Unk_1432860(u64, u32);
-void Unk_1433520(void*);
-void Unk_e807f0_call(Unk_e807f0*, bool);
 bool Unk_143d5a0(void*);
 
 // 0x710142ed10
@@ -223,24 +198,6 @@ void* Unk_142ed10(void* a0) {
         }
     }
     nn::diag::detail::AbortImpl("", "", "", 0);
-}
-
-// 0x7101436870
-void Unk_1436870(void* a0) {
-    Unk_1436870_Self* self = static_cast<Unk_1436870_Self*>(a0);
-    Unk_14359d0(self);
-    Unk_d0c0_String l0("StateSelectTeam");
-    Unk_1436870_Self_70* p0 = self->field_70;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_1436870_Self_70_48*>(&p0->field_48)->vf3();
-        self->field_70 = nullptr;
-    }
-    self->field_70 = l0.field_0;
-    Unk_1436900(self);
-    Unk_1435d50(self, 1);
-    Unk_1432860(reinterpret_cast<u64>(self->field_78), 1);
-    Unk_1433520(self->field_78);
-    Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_78), false);
 }
 
 // 0x7101439060

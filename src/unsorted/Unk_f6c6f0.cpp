@@ -24,7 +24,7 @@ void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, u32 value);
 void Unk_14e1a00(void* pane, bool value);
 void Unk_14e1a30(u64 pane, bool value);
 
-void Unk_e80580(u64 view, bool arg1, bool arg2);
+void Unk_e80580(u64 view, u32 arg1, bool arg2);
 void Unk_f67840(Unk_23f4660* self, u64 arg1, const Unk_5cfaf0_Name& name, u64 arg3);
 
 // 0x7100f6c6f0

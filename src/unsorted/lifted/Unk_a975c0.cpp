@@ -64,23 +64,6 @@ PKMN_OFFSET_ASSERT(Unk_a975c0_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_a975c0_Self, field_5cc, 0x5cc);
 PKMN_OFFSET_ASSERT(Unk_a975c0_Self, field_618, 0x618);
 PKMN_OFFSET_ASSERT(Unk_a975c0_Self, field_61c, 0x61c);
-struct Unk_23c81e8 {
-    bool Unk_a99ce0();
-    u64 _0[0x20];
-    u8 field_100[0x4cc];
-    u32 field_5cc;
-    u8 _5d0[0x20];
-    void* field_5f0;
-    u8 _5f8[0x20];
-    u32 field_618;
-    u8 _61c[0x4];
-    u8 field_620;
-};
-PKMN_OFFSET_ASSERT(Unk_23c81e8, field_100, 0x100);
-PKMN_OFFSET_ASSERT(Unk_23c81e8, field_5cc, 0x5cc);
-PKMN_OFFSET_ASSERT(Unk_23c81e8, field_5f0, 0x5f0);
-PKMN_OFFSET_ASSERT(Unk_23c81e8, field_618, 0x618);
-PKMN_OFFSET_ASSERT(Unk_23c81e8, field_620, 0x620);
 struct Unk_24ba5a8_Data_0_90;
 struct Unk_24ba5a8_Data_0 {
     u64 _0[0x12];
@@ -118,9 +101,6 @@ void Unk_a9bd60(void*, void*);
 void Unk_a9cb40(void*, void*);
 void Unk_a9c4c0(void*, void*);
 void Unk_a9d070(void*, void*);
-bool Unk_ab1840(void*);
-void Unk_a959b0(void*, bool);
-void Unk_a99de0(void*, bool);
 u32 Unk_1353ec0(u64, u32);
 void Unk_ab2a90(void*, u32, u32, bool);
 void Unk_1354050(u64, u32, u32);
@@ -166,38 +146,6 @@ void Unk_a975c0(void* a0) {
         default:
             Unk_a9d070(self, &l0);
             break;
-    }
-}
-
-// 0x7100a99ce0
-bool Unk_23c81e8::Unk_a99ce0() {
-    if (!Unk_ab1840(field_5f0)) {
-        return false;
-    }
-    field_620 = 1;
-    if (field_5cc == 0) {
-        Unk_a959b0(this, false);
-    }
-    if (field_618 == 2) {
-        Unk_a99de0(this, false);
-    }
-    u64 l0;
-    l0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(
-        Unk_e840a0(reinterpret_cast<Unk_23f4760*>(field_100), "poke_panel")));
-    u32 v0 = field_5cc;
-    switch (v0) {
-        case 0:
-            Unk_a9bd60(this, &l0);
-            return true;
-        case 2:
-            Unk_a9cb40(this, &l0);
-            return true;
-        case 1:
-            Unk_a9c4c0(this, &l0);
-            return true;
-        default:
-            Unk_a9d070(this, &l0);
-            return true;
     }
 }
 

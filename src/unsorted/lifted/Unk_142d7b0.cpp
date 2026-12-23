@@ -80,16 +80,6 @@ struct Unk_1432860_Self {
     u8 field_100[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_1432860_Self, field_100, 0x100);
-struct Unk_1433520_Self {
-    u8 _0[0x5e0];
-    bool field_5e0;
-    u8 _5e1[0x5f];
-    u8 field_640;
-    u8 field_641;
-};
-PKMN_OFFSET_ASSERT(Unk_1433520_Self, field_5e0, 0x5e0);
-PKMN_OFFSET_ASSERT(Unk_1433520_Self, field_640, 0x640);
-PKMN_OFFSET_ASSERT(Unk_1433520_Self, field_641, 0x641);
 struct Unk_1433700_Self_0 {
     u8 _0[0x5e8];
     u8 field_5e8;
@@ -324,7 +314,7 @@ struct Unk_143a1e0_Self_0 {
 PKMN_OFFSET_ASSERT(Unk_143a1e0_Self_0, field_700, 0x700);
 Unk_e83f20_Result* Unk_e83f20(void*, void*);
 extern u8 Unk_1f35318 __attribute__((visibility("hidden")));
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -350,14 +340,6 @@ Unk_243a558::Unk_243a558(void* a0, u64 a1) : Unk_23f41d0(static_cast<Unk_239a418
 void Unk_1432860(u64 a0, u32 a1) {
     Unk_e83f20(reinterpret_cast<Unk_1432860_Self*>(a0)->field_100, &Unk_1f35318)->field_141 =
         (a1 & 1) != 0;
-}
-
-// 0x7101433520
-void Unk_1433520(void* a0) {
-    Unk_1433520_Self* self = static_cast<Unk_1433520_Self*>(a0);
-    self->field_5e0 = false;
-    self->field_641 = 1;
-    Unk_e80580(reinterpret_cast<u64>(self), self->field_640, 1);
 }
 
 // 0x7101433700

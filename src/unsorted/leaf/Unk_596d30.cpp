@@ -302,31 +302,6 @@ u8 Unk_59b0a0_call(const Unk_59b0a0* self, void* /*unused*/) {
     return r0;
 }
 
-struct Unk_59b0c0_270 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10(u64, u64);
-};
-
-struct Unk_59b0c0 {
-    u8 _0[0x270];
-    Unk_59b0c0_270* field_270;
-};
-PKMN_OFFSET_ASSERT(Unk_59b0c0, field_270, 0x270);
-
-// 0x710059b0c0
-void Unk_59b0c0_call(const Unk_59b0c0* self, u64 value, u32 arg2) {
-    self->field_270->vf10(value, arg2);
-}
-
 struct Unk_59b0d0_270 {
     virtual void vf0();
     virtual void vf1();

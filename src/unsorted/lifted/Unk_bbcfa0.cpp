@@ -287,7 +287,7 @@ PKMN_OFFSET_ASSERT(Unk_befe40_Self_370, field_48, 0x48);
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 Unk_bbcfa0_Self* Unk_ba8de0(void*);
-Unk_bbcfa0_Self* Unk_e80580(u64, bool, bool);
+Unk_bbcfa0_Self* Unk_e80580(u64, u32, bool);
 Unk_bbcfa0_Self* Unk_bbc1b0(void*);
 Unk_bbcfa0_Self* Unk_bbc300(void*);
 

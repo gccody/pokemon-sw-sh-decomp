@@ -111,12 +111,6 @@ struct Unk_17314d0_Self {
     Unk_1655080* field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_17314d0_Self, field_60, 0x60);
-struct Unk_1731f70_Arg1 {
-    u8* field_0;
-    u32 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1731f70_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1731f70_Arg1, field_8, 0x8);
 struct Unk_245fea8 {
     virtual ~Unk_245fea8();
     virtual void vf2();
@@ -173,16 +167,6 @@ struct nn::pia::Unk_165dad0 {
     void Unk_165dd10();
     nn::pia::Unk_165e060 Unk_165de10(u32*);
 };
-struct Unk_173cb20_Self {
-    u8 _0[0x1000];
-    nn::pia::Unk_165dad0* field_1000;
-    u8 _1008[0x8];
-    void* field_1010;
-    u32 field_1018;
-};
-PKMN_OFFSET_ASSERT(Unk_173cb20_Self, field_1000, 0x1000);
-PKMN_OFFSET_ASSERT(Unk_173cb20_Self, field_1010, 0x1010);
-PKMN_OFFSET_ASSERT(Unk_173cb20_Self, field_1018, 0x1018);
 struct Unk_173d560_Self {
     u8 _0[0x8];
     u64 field_8;
@@ -278,15 +262,6 @@ PKMN_OFFSET_ASSERT(Unk_174fa40_Self, field_c8, 0xc8);
 nn::pia::Unk_165e060 Unk_1723be0(void*, void*, void*);
 u64 Unk_165be70_get(const Unk_165be70*);
 extern Unk_27fa8b8_Data Unk_27fa8b8;
-void Unk_1732990(void*, void*);
-void Unk_1732170(void*, void*);
-void Unk_17322f0(void*, void*);
-void Unk_17323c0(void*, void*);
-void Unk_1732620(void*, void*);
-void Unk_1732810(void*, void*);
-void Unk_1732a50(void*, void*);
-void Unk_1732c50(void*, void*);
-void Unk_1732b80(void*, void*);
 void Unk_17163e0(void*);
 void Unk_1716390(void*);
 void Unk_173ef30(u64, u8, u32);
@@ -417,47 +392,6 @@ bool Unk_17314d0(void* a0) {
     return true;
 }
 
-// 0x7101731f70
-void Unk_1731f70(u64 a0, void* a1) {
-    Unk_1731f70_Arg1* p1_ = static_cast<Unk_1731f70_Arg1*>(a1);
-    if (p1_->field_8 != 0) {
-        switch (*p1_->field_0) {
-        case 7:
-        case 9:
-        case 0xb:
-        case 0x15:
-            Unk_1732990(reinterpret_cast<void*>(a0), p1_);
-            return;
-        default:
-            return;
-        case 3:
-            Unk_1732170(reinterpret_cast<void*>(a0), p1_);
-            return;
-        case 4:
-            Unk_17322f0(reinterpret_cast<void*>(a0), p1_);
-            return;
-        case 6:
-            Unk_17323c0(reinterpret_cast<void*>(a0), p1_);
-            return;
-        case 8:
-            Unk_1732620(reinterpret_cast<void*>(a0), p1_);
-            return;
-        case 0xa:
-            Unk_1732810(reinterpret_cast<void*>(a0), p1_);
-            return;
-        case 0x13:
-            Unk_1732a50(reinterpret_cast<void*>(a0), p1_);
-            return;
-        case 0x14:
-            Unk_1732c50(reinterpret_cast<void*>(a0), p1_);
-            return;
-        case 0x16:
-            Unk_1732b80(reinterpret_cast<void*>(a0), p1_);
-            return;
-        }
-    }
-}
-
 // 0x7101733d10
 Unk_245fea8::Unk_245fea8() {
     field_10 = 0;
@@ -489,27 +423,6 @@ bool Unk_17389d0(void* a0, u64 a1) {
         return false;
     }
     return self->field_68->vf5(a1);
-}
-
-// 0x710173cb20
-nn::pia::Unk_165e060 Unk_173cb20(void* a0, u64 a1, u32 a2) {
-    Unk_173cb20_Self* self = static_cast<Unk_173cb20_Self*>(a0);
-    nn::pia::Unk_165e060 l0 = self->field_1000->Unk_165dbb0(self->field_1010, 0x588, 5, 0xc, 5);
-    (&l0)->operator=(self->field_1000->Unk_165dd40(reinterpret_cast<const void*>(a1), a2));
-    if (l0.m_Value != 0) {
-        self->field_1000->Unk_165dd10();
-        return l0;
-    }
-    (&l0)->operator=(self->field_1000->Unk_165de10(&self->field_1018));
-    u32 v0 = l0.m_Value;
-    self->field_1000->Unk_165dd10();
-    if (v0 != 0) {
-        return l0;
-    }
-    if (self->field_1018 < a2) {
-        return nn::pia::Unk_165e060Value<0>();
-    }
-    return nn::pia::Unk_165e060Value<0x6c1b>();
 }
 
 // 0x710173d560

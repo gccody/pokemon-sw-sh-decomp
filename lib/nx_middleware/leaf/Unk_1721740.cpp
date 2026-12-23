@@ -1010,18 +1010,6 @@ void Unk_173f370_call(const Unk_173f370* self) {
     Unk_174fcd0(self->field_0);
 }
 
-extern u32 Unk_1f452f4;
-struct Unk_1743f00 {
-    u8 _0[0x440];
-    u32 field_440;
-};
-PKMN_OFFSET_ASSERT(Unk_1743f00, field_440, 0x440);
-
-// 0x7101743f00
-bool Unk_1743f00_check(const Unk_1743f00* self) {
-    return self->field_440 != Unk_1f452f4;
-}
-
 void Unk_1748f30(s64);
 
 // 0x7101748960

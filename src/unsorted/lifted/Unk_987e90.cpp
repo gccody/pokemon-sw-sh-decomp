@@ -374,13 +374,6 @@ PKMN_OFFSET_ASSERT(Unk_98dca0_Self, field_4d5, 0x4d5);
 PKMN_OFFSET_ASSERT(Unk_98dca0_Self, field_4d8, 0x4d8);
 PKMN_OFFSET_ASSERT(Unk_98dca0_Self, field_4dc, 0x4dc);
 PKMN_OFFSET_ASSERT(Unk_98dca0_Self, field_4e0, 0x4e0);
-struct Unk_98e060_Self {
-    u8 _0[0x8];
-    u8* field_8;
-    u8* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_98e060_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_98e060_Self, field_10, 0x10);
 struct Unk_98e830_Self_4a8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -504,7 +497,6 @@ void Unk_9703c0(void*);
 Unk_98d120_Local28 Unk_98cf50(void*);
 void Unk_59a520_set(Unk_59a520*, bool);
 void Unk_b96730(void*, void*);
-void Unk_619130(void*, bool, void*);
 void* Unk_68da30_call(const Unk_68da30*);
 void Unk_695420(u64, void*, u32);
 extern Unk_24ba320_Data_0* Unk_24ba320;
@@ -659,21 +651,6 @@ Unk_98dca0_Return Unk_98dca0(void* a0) {
     result.field_14 = self->field_4dc;
     result.field_18 = self->field_4e0;
     return result;
-}
-
-// 0x710098e060
-bool Unk_98e060(void* a0, void* a1) {
-    Unk_98e060_Self* self = static_cast<Unk_98e060_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
-    void* p0 = *p1_;
-    u8 v0 = *self->field_8;
-    u64 l0;
-    l0 = 9;
-    Unk_619130(p0, v0, &l0);
-    u8 v1 = *self->field_10;
-    l0 = 0x11;
-    Unk_619130(p0, v1, &l0);
-    return false;
 }
 
 // 0x710098e830

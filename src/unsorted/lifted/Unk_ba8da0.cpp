@@ -86,7 +86,7 @@ u64 Unk_1061810(u64);
 void Unk_104bf60(u64);
 extern u64 Unk_27d1048;
 extern u64 Unk_24ba150;
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_bba890(void*, u64, u32, void*, bool, bool, bool);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 

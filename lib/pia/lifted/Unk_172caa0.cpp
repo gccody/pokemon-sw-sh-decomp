@@ -156,13 +156,6 @@ PKMN_OFFSET_ASSERT(Unk_172e450_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_172e450_Self, field_ab, 0xab);
 PKMN_OFFSET_ASSERT(Unk_172e450_Self, field_ac, 0xac);
 PKMN_OFFSET_ASSERT(Unk_172e450_Self, field_ec, 0xec);
-struct Unk_1731aa0_S0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual bool vf4();
-};
 struct nn::pia::lan::LanProtocol {
     void vf8();
     u64 _0[0x7];
@@ -204,10 +197,6 @@ PKMN_OFFSET_ASSERT(Unk_17322f0_Arg1_0, field_7, 0x7);
 struct Unk_17322f0_S0 {
     u64 _0[0x4];
 };
-struct Unk_1733050_Return {
-    Unk_1733050_Return() {}
-    Unk_1733050_Return(const Unk_1733050_Return&);
-};
 struct Unk_1736ce0_Self {
     u64 _0[0x9];
     u8 field_48;
@@ -234,10 +223,8 @@ extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 extern void* Unk_27fb2d8;
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_172e510(void*);
-void Unk_1744090(void*);
 u32 Unk_165c9d0_get(const Unk_165c9d0*);
 u64 Unk_165c9a0_get(const Unk_165c9a0*);
-Unk_1733050_Return Unk_1733090(void*, u32, u32, u64, bool);
 void Unk_1736e20(void*);
 void Unk_1737360(void*);
 
@@ -350,24 +337,6 @@ nn::pia::Unk_165e060 Unk_172e450(void* a0) {
     return nn::pia::Unk_165e060Value<0>();
 }
 
-// 0x7101731aa0
-void Unk_1731aa0(void* a0) {
-    if (static_cast<nn::pia::lan::LanProtocol*>(a0)->field_38 == 0xfd) {
-        return;
-    }
-    if (static_cast<nn::pia::lan::LanProtocol*>(a0)->field_48 != 0) {
-        u64 v0 = 0;
-        do {
-            Unk_1731aa0_S0* p0 = reinterpret_cast<Unk_1731aa0_S0*>(static_cast<Unk_Stride<0x4d8>*>(static_cast<nn::pia::lan::LanProtocol*>(a0)->field_50) + v0);
-            if (p0->vf4()) {
-                Unk_1744090(static_cast<Unk_Stride<0x4d8>*>(static_cast<nn::pia::lan::LanProtocol*>(a0)->field_50) + v0);
-            }
-            v0 = v0 + 1;
-        } while (v0 < static_cast<u64>(static_cast<nn::pia::lan::LanProtocol*>(a0)->field_48));
-    }
-    static_cast<nn::pia::lan::LanProtocol*>(a0)->nn::pia::lan::LanProtocol::vf8();
-}
-
 // 0x71017322f0
 void Unk_17322f0(void* a0, void* a1) {
     Unk_17322f0_Arg1* p1_ = static_cast<Unk_17322f0_Arg1*>(a1);
@@ -394,11 +363,6 @@ void Unk_17322f0(void* a0, void* a1) {
         return;
     }
     p2->field_b8->Unk_1735110(r1, v2 != 0);
-}
-
-// 0x7101733050
-Unk_1733050_Return Unk_1733050(void* a0, u32 a1, u64 a2, bool a3) {
-    return Unk_1733090(a0, 7, a1, a2, (a3 & 1) != 0);
 }
 
 // 0x7101736ce0

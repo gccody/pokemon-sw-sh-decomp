@@ -85,7 +85,7 @@ void Unk_e82ef0(void*, bool);
 void* Unk_e81640();
 
 // 0x7100e80580
-void Unk_e80580(u64 a0, bool a1, bool a2) {
+void Unk_e80580(u64 a0, u32 a1, bool a2) {
     Unk_e82ef0(reinterpret_cast<Unk_e80580_Self*>(a0)->field_100, a1);
     if (!a2) {
         return;

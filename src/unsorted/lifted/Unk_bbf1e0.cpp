@@ -196,7 +196,7 @@ PKMN_OFFSET_ASSERT(Unk_beffd0_S2, field_48, 0x48);
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 u32 Unk_bbc5a0(void*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 
 // 0x7100bbf1e0
 void Unk_bbf1e0(void* a0) {

@@ -8,7 +8,6 @@
 struct Unk_14aae90_Vec2;
 struct Unk_14aaec0_Parts;
 struct Unk_14abe00_Parts;
-struct Unk_14e62c0_Cell;
 struct Unk_14e6d50;
 struct Unk_239a418;
 struct Unk_23f4760;
@@ -352,35 +351,6 @@ struct Unk_d0c0_String {
     Unk_d0c0_String(const char*);
     Unk_d0c0_String() {}
 };
-struct Unk_a99de0_Local80 {
-    u32 field_0;
-    u32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local80, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local80, field_4, 0x4);
-struct Unk_a99de0_Local70 {
-    s32 field_0;
-    s32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local70, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local70, field_4, 0x4);
-struct Unk_a99de0_Local68 {
-    s32 field_0;
-    s32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local68, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local68, field_4, 0x4);
-struct Unk_a99de0_Local78 {
-    s32 field_0;
-    s32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local78, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_a99de0_Local78, field_4, 0x4);
-struct Unk_a99de0_Self {
-    u64 _0[0x20];
-    u8 field_100[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_a99de0_Self, field_100, 0x100);
 struct Unk_a9bc60_Self_4c0_58_48 {
     virtual void vf0();
     virtual void vf1();
@@ -522,7 +492,7 @@ void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_e837c0(Unk_23f4760*, const char*);
 void Unk_e833a0(Unk_23f4760*, const char*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 extern u8 Unk_1f1f378;
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_a8e6d0(void*, u32, u64, u64);
@@ -552,11 +522,6 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
-u64 Unk_14e6540(void*);
-u64 Unk_14e6510(void*, void*);
-u64 Unk_e83e60(Unk_23f4760*, const u64&);
-u64 Unk_14e62c0(u64, const u64&, Unk_14e62c0_Cell*, Unk_14e62c0_Cell*);
-u64 Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
 void Unk_ab0fa0(void*, u32, u32, u32);
 void Unk_ab0c80(void*, u32, bool);
 bool Unk_ab16d0(void*, u32, u32, u32);
@@ -1066,112 +1031,6 @@ Unk_d0c0_String Unk_a99590(void* a0, void* a1) {
     strcat(reinterpret_cast<char*>(p1), static_cast<const char*>(a1));
     new (&result) Unk_d0c0_String(reinterpret_cast<const char*>(p1));
     return result;
-}
-
-// 0x7100a99de0
-u64 Unk_a99de0(void* a0, bool a1) {
-    Unk_a99de0_Self* self = static_cast<Unk_a99de0_Self*>(a0);
-    void* r0 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "poke_panel");
-    u64 r1 = Unk_14e6540(r0);
-    u64 v0 = r1 >> 0x20;
-    if (static_cast<s32>(static_cast<u32>(v0)) >= 1 &&
-        static_cast<s32>(static_cast<u32>(r1)) >= 1) {
-        u32 v1 = 0;
-        u64 v4;
-        do {
-            u32 v2 = 0;
-            do {
-                Unk_a99de0_Local68 l3;
-                Unk_a99de0_Local70 l2;
-                Unk_a99de0_Local78 l4;
-                Unk_a99de0_Local80 l0;
-                l0.field_0 = v2;
-                l0.field_4 = v1;
-                u64 r2 = Unk_14e6510(r0, &l0);
-                u64 l1;
-                l1 = r2;
-                if (r2 == 0xb51bc500a3e7378b || r2 == 0x1c25f63e48ab9462 ||
-                    r2 == 0xd72151ed210376c0) {
-                    if (Unk_e83e60(reinterpret_cast<Unk_23f4760*>(self->field_100), *&l1) != 0) {
-                        *reinterpret_cast<u64*>(&l2) = 0;
-                        *reinterpret_cast<u64*>(&l3) = 0;
-                        u64 r3 = Unk_14e62c0(reinterpret_cast<u64>(r0), *&l1,
-                                             reinterpret_cast<Unk_14e62c0_Cell*>(&l3),
-                                             reinterpret_cast<Unk_14e62c0_Cell*>(&l2));
-                        s32 v3 = l2.field_4;
-                        if (v3 < 1) {
-                            v4 = r3;
-                        } else {
-                            s32 v5 = l3.field_0;
-                            s32 v6 = l3.field_4;
-                            s32 v7 = l2.field_0;
-                            s32 v8 = v7;
-                            s32 v9 = v6;
-                            s32 v10 = v5;
-                            u64 v11 = r3;
-                            s32 v12 = v6;
-                            s32 v13 = v3;
-                            do {
-                                u64 v14;
-                                s32 v15;
-                                s32 v16;
-                                s32 v17;
-                                s32 v18;
-                                if (v8 < 1) {
-                                    v14 = v11;
-                                    v15 = v8;
-                                    v16 = v13;
-                                    v17 = v12;
-                                    v18 = v10;
-                                } else {
-                                    s32 v19 = v10;
-                                    u64 r4;
-                                    s32 v20;
-                                    s32 v21;
-                                    do {
-                                        l4.field_0 = v19;
-                                        l4.field_4 = v9;
-                                        r4 = Unk_14e6d90(reinterpret_cast<u64>(r0),
-                                                         *reinterpret_cast<Unk_14e62c0_Cell*>(&l4),
-                                                         (a1 & 1) != 0);
-                                        v20 = l3.field_0;
-                                        v21 = l2.field_0;
-                                        s32 v22 = v19 + 1;
-                                        v19 = v22;
-                                    } while (v19 < v21 + v20);
-                                    s32 v23 = l3.field_4;
-                                    s32 v24 = l2.field_4;
-                                    v14 = r4;
-                                    v15 = v21;
-                                    v16 = v24;
-                                    v17 = v23;
-                                    v18 = v20;
-                                }
-                                s32 v25 = v9 + 1;
-                                v8 = v15;
-                                v9 = v25;
-                                v10 = v18;
-                                v11 = v14;
-                                v12 = v17;
-                                v13 = v16;
-                            } while (v9 < v12 + v13);
-                            v4 = v11;
-                        }
-                    } else {
-                        v4 = 0;
-                    }
-                } else {
-                    v4 = r2;
-                }
-                u32 v26 = v2 + 1;
-                v2 = v26;
-            } while (v2 != static_cast<u32>(r1));
-            u32 v27 = v1 + 1;
-            v1 = v27;
-        } while (v1 != static_cast<u32>(v0));
-        return v4;
-    }
-    return r1;
 }
 
 // 0x7100a9b6b0

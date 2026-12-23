@@ -293,7 +293,7 @@ struct Unk_24ba4e0_Data_0_228 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_228, field_48, 0x48);
 bool Unk_ea4760(const void*, u64);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_a8bcd0(void*);
 void Unk_a8be70(void*);

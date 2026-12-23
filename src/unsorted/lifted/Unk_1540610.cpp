@@ -9,7 +9,7 @@ struct Unk_2449670 {
     bool field_5d0;
 };
 PKMN_OFFSET_ASSERT(Unk_2449670, field_5d0, 0x5d0);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 
 // 0x7101540610
 void Unk_2449670::Unk_1540610(bool a0) {

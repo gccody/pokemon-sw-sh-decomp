@@ -176,18 +176,6 @@ struct Unk_24937a0 {
     Unk_24937a0();
     u8 _8[0xcc];
 };
-struct Unk_246b0b8 : Unk_24937a0 {
-    ~Unk_246b0b8();
-    Unk_246b0b8(void*, u64);
-    u32 field_d4;
-    u32 field_d8;
-    u8 field_dc;
-    u8 field_dd;
-};
-PKMN_OFFSET_ASSERT(Unk_246b0b8, field_d4, 0xd4);
-PKMN_OFFSET_ASSERT(Unk_246b0b8, field_d8, 0xd8);
-PKMN_OFFSET_ASSERT(Unk_246b0b8, field_dc, 0xdc);
-PKMN_OFFSET_ASSERT(Unk_246b0b8, field_dd, 0xdd);
 struct Unk_1791960_Arg1 {
     u32 _0[0x15];
     u32 field_54;
@@ -901,16 +889,6 @@ void Unk_1789ae0(Unk_1789940_Pool* a0, s32 a1, const Unk_178d730_Address* a2, u6
     Unk_1789ae0_S0* p0 = reinterpret_cast<Unk_1789ae0_S0*>(static_cast<u8*>(reinterpret_cast<void*>(self->field_10)) + Unk_1f48688[self->field_1] * static_cast<s64>(a1));
     p0->field_0 = Unk_178d730(Unk_178d730_Address{p2_->field_0, p2_->field_8});
     p0->field_8 = a3;
-}
-
-// 0x7101791960
-Unk_246b0b8::Unk_246b0b8(void* a0, u64) : Unk_24937a0() {
-    Unk_1791960_Arg1* p1_ = static_cast<Unk_1791960_Arg1*>(a0);
-    field_d4 = p1_->field_54;
-    field_d8 = p1_->field_58;
-    field_dc = p1_->field_5c;
-    field_dd = 0;
-    field_dd = 1 | (p1_->field_5d & 1) << 1;
 }
 
 // 0x71017989c0

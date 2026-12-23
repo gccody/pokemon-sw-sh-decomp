@@ -320,11 +320,6 @@ struct Unk_12bd970_Self {
 PKMN_OFFSET_ASSERT(Unk_12bd970_Self, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_12bd970_Self, field_4c0, 0x4c0);
 struct Unk_12bd9d0_Self_5e0;
-struct Unk_12bd9d0_Self {
-    u8 _0[0x5e0];
-    Unk_12bd9d0_Self_5e0* field_5e0;
-};
-PKMN_OFFSET_ASSERT(Unk_12bd9d0_Self, field_5e0, 0x5e0);
 struct Unk_12bd9d0_Self_5e0 {
     u8 _0[0x218];
     u8 field_218[0x218];
@@ -812,7 +807,6 @@ void Unk_14eaaf0(u64, u32, void*);
 void Unk_14e67f0(void*);
 void Unk_14e69a0(void*);
 u64 Unk_1500c40(u64);
-void Unk_12b8440(void*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_242c988 __attribute__((visibility("hidden")));
 bool Unk_14e68e0(void*);
@@ -834,7 +828,7 @@ void Unk_eb8a30(void*, u32);
 void Unk_12bda50_call(const Unk_12bda50*, bool);
 void Unk_12bd120(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_14e1a00(void*, bool);
 
 // 0x71012b8390
@@ -1063,30 +1057,6 @@ u64 Unk_12bd970(void* a0, u32 a1) {
         return Unk_1500c40(v0);
     }
     return v0;
-}
-
-// 0x71012bd9d0
-void Unk_12bd9d0(void* a0, u32 a1) {
-    Unk_12bd9d0_Self* self = static_cast<Unk_12bd9d0_Self*>(a0);
-    if (a1 != static_cast<u32>(-1)) {
-        Unk_12bd9d0_Self_5e0* p0 = self->field_5e0;
-        Unk_12b8440(reinterpret_cast<void*>(reinterpret_cast<u64>(p0) +
-                                            static_cast<s64>(static_cast<s32>(a1)) *
-                                                static_cast<s64>(0x218)));
-        return;
-    }
-    Unk_12bd9d0_Self_5e0* p1 = self->field_5e0;
-    Unk_12b8440(p1);
-    Unk_12bd9d0_Self_5e0* p2 = self->field_5e0;
-    Unk_12b8440(p2->field_218);
-    Unk_12bd9d0_Self_5e0* p3 = self->field_5e0;
-    Unk_12b8440(p3->field_430);
-    Unk_12bd9d0_Self_5e0* p4 = self->field_5e0;
-    Unk_12b8440(p4->field_648);
-    Unk_12bd9d0_Self_5e0* p5 = self->field_5e0;
-    Unk_12b8440(p5->field_860);
-    Unk_12bd9d0_Self_5e0* p6 = self->field_5e0;
-    Unk_12b8440(p6->field_a78);
 }
 
 // 0x71012bdf20

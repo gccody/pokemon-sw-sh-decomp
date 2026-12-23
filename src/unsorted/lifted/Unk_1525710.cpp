@@ -239,7 +239,7 @@ PKMN_OFFSET_ASSERT(Unk_1539850_Self_68, field_60, 0x60);
 Unk_1525710_Local38 Unk_e7eb10(u64, u32);
 void Unk_eb75e0(u64);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 namespace nn {
 namespace diag {
 namespace detail {

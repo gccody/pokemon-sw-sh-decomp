@@ -51,15 +51,10 @@ PKMN_OFFSET_ASSERT(Unk_1732b80_Arg1_0, field_2, 0x2);
 struct Unk_1732b80_S0 {
     u64 _0[0x4];
 };
-struct Unk_1733cd0_Return {
-    Unk_1733cd0_Return() {}
-    Unk_1733cd0_Return(const Unk_1733cd0_Return&);
-};
 void Unk_165c9a0_get(const Unk_165c9a0*);
 nn::pia::common::Unk_16c1200* Unk_16a8390_get(const Unk_16a8390*);
 extern void* Unk_27fb2d8;
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
-Unk_1733cd0_Return Unk_1733090(void*, u32, u32, u64, bool);
 
 // 0x7101732b80
 void Unk_1732b80(void* a0, void* a1) {
@@ -87,9 +82,4 @@ void Unk_1732b80(void* a0, void* a1) {
     nn::pia::Unk_165e060 l2((0x6c59));
     p0->field_fb = 1;
     *reinterpret_cast<nn::pia::Unk_165e060*>(p0->field_100) = *&l2;
-}
-
-// 0x7101733cd0
-Unk_1733cd0_Return Unk_1733cd0(void* a0, u32 a1, u64 a2, bool a3) {
-    return Unk_1733090(a0, 0x15, a1, a2, (a3 & 1) != 0);
 }

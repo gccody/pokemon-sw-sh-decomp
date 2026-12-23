@@ -6,7 +6,7 @@
 
 void Unk_14e6550(u64 handle, void* arg, bool arg2, bool arg3);
 void Unk_14e1a30(u64 handle, bool value);
-void Unk_e80580(u64 view, bool arg1, bool arg2);
+void Unk_e80580(u64 view, u32 arg1, bool arg2);
 struct Unk_e807f0;
 void Unk_e807f0_call(Unk_e807f0* self, bool value);
 

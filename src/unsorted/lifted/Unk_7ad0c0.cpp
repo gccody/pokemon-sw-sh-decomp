@@ -90,7 +90,7 @@ struct Unk_23a8358 {
     static Unk_7ad0c0_Result* Unk_GetType();
 };
 void Unk_7a1e20(void*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
 void Unk_7ad4d0(void*);

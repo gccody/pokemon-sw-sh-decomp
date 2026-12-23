@@ -14,7 +14,6 @@ void Unk_11cd7f0(void*);
 void Unk_11d64c0(void*);
 void Unk_11d7820(void*);
 void Unk_11d9880(void*);
-void Unk_11dbf40(void*);
 
 // 0x71011cbb40
 void Unk_11cbb40(void* a0, f32 a1) {
@@ -146,29 +145,4 @@ void Unk_11d9bc0(u64 a0) {
 // 0x71011d9bd0
 void Unk_11d9bd0(u64 a0) {
     Unk_11d9880(reinterpret_cast<void*>(a0 - 0x50));
-}
-
-// 0x71011dc360
-void Unk_11dc360(u64 a0) {
-    Unk_11dbf40(reinterpret_cast<void*>(a0 - 0x48));
-}
-
-// 0x71011dc370
-void Unk_11dc370(u64 a0) {
-    Unk_11dbf40(reinterpret_cast<void*>(a0 - 0x50));
-}
-
-// 0x71011dc380
-void Unk_11dc380(void* a0) {
-    Unk_11dbf40(a0);
-}
-
-// 0x71011dc390
-void Unk_11dc390(u64 a0) {
-    Unk_11dbf40(reinterpret_cast<void*>(a0 - 0x48));
-}
-
-// 0x71011dc3a0
-void Unk_11dc3a0(u64 a0) {
-    Unk_11dbf40(reinterpret_cast<void*>(a0 - 0x50));
 }

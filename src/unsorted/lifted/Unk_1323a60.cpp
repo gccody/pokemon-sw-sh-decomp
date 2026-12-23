@@ -565,7 +565,7 @@ bool Unk_131dbc0_call(void*);
 bool Unk_eb7830(void*);
 void Unk_13193e0_setField6c(Unk_13193e0*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-u64 Unk_e80580(u64, bool, bool);
+u64 Unk_e80580(u64, u32, bool);
 void Unk_131dbe0_clearField5cc(Unk_131dbe0*);
 void Unk_131daa0(void*);
 Unk_13193c0_Result* Unk_13193c0_getField60(const Unk_13193c0*);

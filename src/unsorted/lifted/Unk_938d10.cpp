@@ -1812,7 +1812,7 @@ void Unk_eb6230(void*, u32);
 void Unk_14e1a00(void*, bool);
 void Unk_eb7070_call(const Unk_eb7070*);
 void Unk_eb6b70_call(void*, void*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 namespace nn {
 namespace diag {
 namespace detail {
