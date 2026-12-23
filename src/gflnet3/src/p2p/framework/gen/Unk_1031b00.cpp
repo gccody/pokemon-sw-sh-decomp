@@ -7,6 +7,14 @@
 
 #include "gflnet3/src/p2p/framework/Unk_23b8128.h"
 
+// The object's constructor, inline in this TU. 0x710102a330 makes an object's
+// handle and holds it in `handle`, the owner being its interface at +0x50.
+void Unk_102a330(Unk_239a418_Ref<Unk_239a418_Handle>* handle, Unk_239a498* owner);
+
+inline Unk_239a418::Unk_239a418() {
+    Unk_102a330(&m_handle, this);
+}
+
 // The message it keeps at +0x88 (its deleter is 0x7101032920).
 class Unk_1032920_Data {
 public:
@@ -17,9 +25,6 @@ struct Unk_1031b00 {
     using Data = Unk_1032920_Data;
 };
 
-// NON_MATCHING (the constructor, 0x7101031b00): the original inlines
-// Unk_239a418's constructor (its TU did; it's out of line here, src/gflib3/Unk_5e2700.cpp).
-//
 // 0x7101031b00 (shield 0x7101031b30) constructor
 // 0x7101031d60 (shield 0x7101031d90) D2
 // 0x7101031f50 (shield 0x7101031f80) D0

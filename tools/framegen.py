@@ -25,8 +25,8 @@ slot counts, gflib3's object's slots 2-5 and the +0x70 base's empty slot
 
 Three instances' constructors (net_contents/nbr's) inline Unk_239a418's
 constructor, which src/gflib3/Unk_5e2700.cpp defines out of line: their
-files say so (NON_MATCHING), and they stay M. So does every instance's
-RequestCancelAll task invoker (the header says why).
+files define it inline. Every instance's RequestCancelAll task invoker stays
+M (the header says why).
 
 `names` gives every function its name, the instance's parameter a
 placeholder struct named after its constructor (`Unk_23b8128<Unk_8990d0>`).
@@ -226,6 +226,19 @@ def written_addresses(out_dir: Path = OUT_DIR, seed_file: Path = SEED_FILE) -> s
     return out
 
 
+# Unk_239a418's constructor, for the instances that inline it.
+INLINE_BASE_CTOR = [
+    "// The object's constructor, inline in this TU. 0x710102a330 makes an object's",
+    "// handle and holds it in `handle`, the owner being its interface at +0x50.",
+    "void Unk_102a330(Unk_239a418_Ref<Unk_239a418_Handle>* handle, Unk_239a498* owner);",
+    "",
+    "inline Unk_239a418::Unk_239a418() {",
+    "    Unk_102a330(&m_handle, this);",
+    "}",
+    "",
+]
+
+
 def address_line(a: int, shield: int | None, name: str) -> str:
     s = f"// 0x{a + BASE:x}"
     if shield is not None and shield != a:
@@ -246,6 +259,7 @@ def render(inst: Instance, area: str, rows: dict, declared_data: set[str]) -> st
         "",
         f'#include "{HEADER}"',
         "",
+        *(INLINE_BASE_CTOR if inst.inlines_base_ctor else []),
         f"// The message it keeps at +0x88 (its deleter is 0x{inst.data_deleter + BASE:x}).",
         f"class {inst.data} {{",
         "public:",
@@ -258,10 +272,6 @@ def render(inst: Instance, area: str, rows: dict, declared_data: set[str]) -> st
         "",
     ]
     cls = f"{TEMPLATE}<{inst.traits}>"
-    if inst.inlines_base_ctor:
-        lines += [f"// NON_MATCHING (the constructor, 0x{inst.ctor + BASE:x}): the original inlines",
-                  "// Unk_239a418's constructor (its TU did; it's out of line here, src/gflib3/Unk_5e2700.cpp).",
-                  "//"]
     for name, a in sorted(names(inst), key=lambda x: x[1]):
         lines.append(address_line(a, shield_of(rows, a), demangled_hint(name, cls)))
     lines.append(f"template {cls}::{TEMPLATE}(Unk_239a418_Allocator* allocator, u8 arg);")
