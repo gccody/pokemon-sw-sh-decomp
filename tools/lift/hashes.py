@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .ir import Val
+from .tables import Tables
 
 PRIME, BASIS = 0x100000001B3, 0xCBF29CE484222645
 HASH = """inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
@@ -63,8 +64,15 @@ class Hashes:
             last, e = e, e.pred[0]
         t = self.not_zero(e, first)
         start, off = self.based(entry(at))
-        if t is None or first.op != "load" or first.imm[1] != 1 or self.based(first.a[0], first.imm[0]) != (start, off - 1):
+        if t is None or first.op != "load" or first.imm[1] != 1:
             return
+        if self.based(first.a[0], first.imm[0]) != (start, off - 1):
+            sums = Tables(self)         # the same sum, added up in another order or from another counter of the loop
+            sums.counters()
+            d = sums.total(entry(at)).minus(sums.address(first))
+            if d.t or d.c != 1:
+                return
+            start, off = self.resolve(first.a[0]), first.imm[0] + 1
         out, over = self.way(b, next(s for s in b.succ if s is not b))
         none, before = self.way(e, t[1])
         if t[0] is not last or none is not out or over is before:

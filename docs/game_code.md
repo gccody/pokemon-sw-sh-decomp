@@ -4932,11 +4932,21 @@ References and what's made to be held by one:
   the library's accessors inlined (section "FlatBuffers" of docs/compiler.md). Every address is taken for the sum that
   it is, which tells the table, field, vector and element, and the tests that clang joined or left out go with the
   accessor: `flatbuffers::GetRoot<T>(p)->field_4()->Get(i)->field_6()`, with a class like flatc's for each table and
-  the default value that the code has. A loop over a vector goes by `begin()` and `end()`.
+  the default value that the code has. A loop over a vector goes by `begin()` and `end()`. What clang's loop passes
+  made of the addresses is undone first: a pointer that starts past the first element, at the vector or further on
+  for a small offset, a counter in bytes (`unscale`), a second counter that goes up along with the first (`counters`),
+  one that counts down, the vtable's distance read ahead for the next pass (`reread`), a pointer that the loop's test
+  read and its body goes on from (`together`), and the test of one field joined with the next accessor's (`part_tests`).
+  A sum that clang did where the field is read, and by itself for the default, is worked out for both (`worth`).
 
 - **Names compared** (`tools/lift/equals.py`, off with `{"equals": False}`). The loop over two
   names of a fixed size has three ways out. Written in place, clang counts its
   passes and unrolls it, so it's an inline function: `Unk_Equal<0x1c>(a, b)`.
+- **Loops with two ways out** (`dos` and `ranges` in `tools/lift/fors.py`, off with `{"dos": False}` and
+  `{"ranges": False}`). A `return` in a loop's middle had made it a `for (;;)` with a `break` before its last step. It's
+  a `do` with that test at its end: clang rotates the other form the other way round. One from a FlatBuffers vector's
+  `begin()` to its `end()` is `for (const T* p : *vector)`, and one up to its `size()` reads that each time, as the
+  source did: with the size in a variable of its own clang counts in another way.
 - **Loops** (`tools/lift/fors.py`, `{"fors": True}`; `tools/lift/posts.py`, `{"posts": True}`). A
   test before a loop that returns what the loop's end returns is the loop's own:
   a `while`. `v0 + 1` made before the call that gets `v0` is `f(v0++)`.

@@ -1219,10 +1219,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         return False
 
     def _phi_bool(self, v):
+        before = set(self.boolphi)
         self.boolphi.add(v.n)
         ok = all(self.is_bool(x) for x in v.a if x.op != "undef")
         if not ok:
-            self.boolphi.discard(v.n)
+            self.boolphi &= before      # with those that were ones only if v is
         return ok
 
     # ---- names of types
@@ -4572,6 +4573,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if s.ref or nm.startswith(REF) and nm in used:
                     d.types.add(nm)
                     continue
+                if nm in used and nm.startswith("const ") and not s.fields and not s.virt and not s.sub:
+                    continue        # a FlatBuffers class, of two fields
                 if nm in used:
                     raise LiftError("two structs of one name")
                 used[nm] = s
@@ -5361,8 +5364,14 @@ class Decls:
             out += [f"struct {n};" for n in simple]
             out += [x for x in [forward(other)] if x]
         # the root's getter before the one that calls it
-        out += [self.raw[k] for k in sorted(self.raw, key=lambda k: (k != "Unk_239a418_Type", k != "Unk_239a418_RootType", k.endswith("_Add"),
-                                                                "Unk_Drop(this)" in self.raw[k], k))]
+        raw = sorted(self.raw, key=lambda k: (k != "Unk_239a418_Type", k != "Unk_239a418_RootType", k.endswith("_Add"),
+                                                                "Unk_Drop(this)" in self.raw[k], k))
+        after = {}      # a free getter that calls a declared class's comes after the class
+        for k in raw:
+            m = re.search(r"\btype\((\w+)::Unk_GetType\(\)\)", self.raw[k])
+            if m and m[1] in structs and not any(re.search(rf"\b{k}\b", self.raw[x]) for x in raw if x != k):
+                after.setdefault(m[1], []).append(k)
+        out += [self.raw[k] for k in raw if not any(k in x for x in after.values())]
         order, seen = [], set()
 
         def visit(n):
@@ -5393,6 +5402,7 @@ class Decls:
                     done.add(m)
             done.add(n)
             out.append(t)
+            out.extend(self.raw[k] for k in after.get(n, ()))
         for n in order:
             if n not in late:
                 declare(n)
