@@ -1207,6 +1207,8 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                                and m.imm[0] < u.imm[0] + u.imm[1] and u.n > v.n and (u.blk is p or self.dominates(u.blk, p))
                                for u in m.a[0].uses)
             return any(u.op == "store" and u.a[1] is v and u.a[0] is m.a[0] and u.imm[:2] == m.imm[:2] for u in v.uses)
+        if self.steps_after(held):
+            self.clean()
         done = False
         for b in self.f.blocks:
             for phi in list(b.phis):
@@ -1255,6 +1257,28 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         if self.headed:
             self.clean()
             self.order()
+
+    def steps_after(self, held):
+        """`--x->n;` after a loop: the way around the loop has `n - 1` already, and only the other one reads n again.
+        A phi of the sums becomes the sum of a phi, which `reloads` makes a load."""
+        done = False
+        for b in self.f.blocks:
+            for phi in list(b.phis):
+                for v, p in zip(phi.a, b.pred):
+                    if v.op not in ("add", "sub") or v.uses != [phi] or v.a[0].op != "load" or v.a[1].op != "const" or v.a[0].uses != [v] or \
+                            v.a[0].blk is not p or p.term[0] != "goto" or p is b:
+                        continue
+                    if len(b.phis) > 1 or not all(x is v or x.op == v.op and x.w == v.w and x.a[1].op == "const" and x.a[1].imm == v.a[1].imm
+                                                  and held(x.a[0], v.a[0], q) for x, q in zip(phi.a, b.pred)):
+                        continue
+                    n = Val("phi", [x.a[0] for x in phi.a], v.a[0].w, phi.imm, phi.fp, b)
+                    n.n = phi.n - 0.001
+                    b.phis.append(n)
+                    v.a, v.blk = [n, v.a[1]], b
+                    phi.op, phi.a = "copy", [v]
+                    done = True
+                    break
+        return done
 
     def equals(self):
         """Where `self->f == self` held, clang would have used `self` for a pointer read before the test:

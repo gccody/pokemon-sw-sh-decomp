@@ -40,6 +40,7 @@ from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
 from lift.cleared import twice_cleared
+from lift.gaps import with_gaps
 from lift.nested import nested
 from lift.nulltwins import one_way
 from lift.placed import raw_memory
@@ -50,6 +51,7 @@ from lift.made import with_made
 from lift.randoms import with_random
 from lift.sided import with_sided
 from lift.spelled import spelled, spellings
+from lift.wordbits import first_bytes, with_words
 
 BASE = 0x7100000000
 ADDR = BASE + 0x1000
@@ -7557,3 +7559,60 @@ def test_kept_float_moved_before_a_call_is_an_argument():
     callees = {CALLEE: Sig("Unk_2000", ["f32"], ret="f32"), CALLEE + 0x10: Sig("Unk_2010", ["f32"], ret="f32")}
     func = lift(words, ["f32"], callees=callees)[1]
     assert func.startswith("bool ") and "return true;" in func
+
+
+def test_unrolled_loop_behind_moves_is_rolled_up():
+    # u64* last = self->field_0 + self->field_8 - 1; for (p = self->field_10; p < last; ++p) p[0] = p[1]; --self->field_8;
+    # an empty block (`mov x9, x10`) is on the way around the first loop, and only the way through the second reads field_8 again
+    words = [0xF940000B, 0xB9400809, 0x8B294D68, 0xF940080A, 0xD1002108, 0xEB08015F, 0x54000422, 0x8B090D69, 0xAA2A03EB, 0x8B0B0129,
+             0xD100212B, 0xD3437D69, 0x11000529, 0xF2400529, 0x54000160, 0xCB0903EC, 0xAA0A03E9, 0xF8408D2D, 0xF900014D, 0xB100058C,
+             0xAA0903EA, 0x54FFFF81, 0xF100617F, 0x540000A2, 0x1400000E, 0xAA0A03E9, 0xF100617F, 0x54000163, 0xAA0903EA, 0xA940B12B,
+             0xA900312B, 0xF9400D2B, 0xF900092B, 0xF8420D4B, 0xF9000D2B, 0xEB08015F, 0xAA0A03E9, 0x54FFFF03, 0xB9400809, 0x51000528,
+             0xB9000808, RET]
+    _, func = lift(words, ["void*"])
+    assert func.count("while (") == 1 and "& 3" not in func and func.count("[1]") == 1 and "--self->field_8;" in func
+
+
+def test_gap_of_an_erased_item():
+    d = Decls()
+    d.structs["Unk_1000_S"] = x = StructDecl()
+    x.items, x.size = {0: (8, "u64 field_0"), 8: (4, "u32 field_8")}, 0x10
+    func = """    Unk_1000_S* p2 = &static_cast<Unk_1000_S*>(p1)[v3];
+    Unk_1000_S* p3 = p2;
+    while (p3 < reinterpret_cast<Unk_1000_S*>(reinterpret_cast<u8*>(static_cast<Unk_Stride<0x10>*>(p1) + v8) - 0x10)) {
+        p3->field_0 = p3[1].field_0;
+        p3->field_8 = p3[1].field_8;
+        p3 = p3 + 1;
+    }
+    --self->field_d8;
+"""
+    decls, text = with_gaps(d, func)
+    assert text == """    Unk_1000_S* p2 = &static_cast<Unk_1000_S*>(p1)[v3];
+    Unk_CloseGap(p2, static_cast<Unk_1000_S*>(p1) + v8);
+    --self->field_d8;
+"""
+    assert "Unk_1000_S() {}" in decls.text() and "it.item[0] = it.item[1];" in decls.raw["Unk_CloseGap"]
+    # a member that stays isn't an item moved
+    assert with_gaps(d, func.replace("        p3->field_8 = p3[1].field_8;\n", "")) is None
+    # pointers, with the test before the loop
+    func = """    if (static_cast<void*>(p6 - 1) > p4) {
+        u64* p11 = p4;
+        do {
+            *p11 = p11[1];
+            p11 = p11 + 1;
+        } while (p11 < p6 - 1);
+    }
+"""
+    assert with_gaps(Decls(), func)[1] == "    Unk_CloseGap(p4, p6);\n"
+
+
+def test_byte_as_bit_field_of_a_word():
+    # a1 * self->field_c.first 8 bits: mul w0, w8, w1, where a byte's product may be one of 64 bits
+    d = Decls()
+    d.structs["Unk_1000_Self"] = x = StructDecl()
+    x.items = {0: (8, "u64 field_0"), 0xC: (1, "u8 field_c"), 0x14: (1, "u8 field_14"), 0x16: (1, "u8 field_16")}
+    func = "    return self->field_c * a1 + self->field_14;\n"
+    assert first_bytes(d, func) == [("Unk_1000_Self", 0xC)]     # another member is in the other one's word
+    text = with_words(d, func, [("Unk_1000_Self", 0xC)]).text()
+    assert "    u32 field_c : 8, : 24;\n" in text and "Self, field_c, 0xc)" not in text
+    assert first_bytes(d, func + "    Unk_2000(&self->field_c);\n") == []

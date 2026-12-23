@@ -16,13 +16,6 @@ from .ir import Val
 MASKS = {1, 3, 7}
 
 
-def goto_from(b):
-    """b, or where the empty way through single blocks from b leads."""
-    while b.term[0] == "goto" and not b.phis and len(b.pred) == 1 and len(b.succ[0].pred) >= 1 and not b.ops:
-        b = b.succ[0]
-    return b
-
-
 def is_zero(v):
     return v.op == "const" and v.imm == 0
 
@@ -62,12 +55,25 @@ class Reroll:
         out = [(b, s) for b in body for s in b.succ if s not in body]
         return back[0] if len(out) == 1 and out[0][0] is back[0] else None
 
+    def straight(self, a):
+        """Without the blocks after a that only go on to another one, where moves were."""
+        for k, s in enumerate(a.succ):
+            while s.term[0] == "goto" and not s.ops and not s.phis and s.pred == [a] and s.succ[0] not in (s, *a.succ):
+                to = s.succ[0]
+                to.pred[to.pred.index(s)] = a
+                a.succ[k] = to
+                self.f.blocks.remove(s)
+                for body in self.headers.values():
+                    body.discard(s)
+                s = to
+
     def reroll_at(self, a) -> bool:
         if a.term[0] != "cond":
             return False
         rem, zero = self.remainder(a.term[1])
         if rem is None:
             return False
+        self.straight(a)
         b, p = a.succ if zero else a.succ[::-1]     # the join, and the way to the first copy
         if b is p or len(b.pred) != 2 or a not in b.pred or b.term[0] != "cond" \
                 or len(p.pred) != (2 if p in self.headers else 1):
@@ -78,6 +84,8 @@ class Reroll:
             h1 = h1.succ[0]
         l1 = self.latch_of(h1)
         once = l1 is None
+        if not once:
+            self.straight(l1)
         if once:
             if p.term[0] != "goto" or p.succ[0] is not b:
                 return False
@@ -95,6 +103,7 @@ class Reroll:
                 h2 = h2.succ[0]
             l2 = self.latch_of(h2)
             if l2 is not None:
+                self.straight(l2)
                 break
         else:
             return False
@@ -165,4 +174,27 @@ class Reroll:
         for phi, v in zip(end.phis, after):
             phi.a.append(v)
         self.f.blocks = [x for x in self.f.blocks if x not in gone]
+        self.one_register(h1)
         return True
+
+    @staticmethod
+    def one_register(h):
+        """The header h without the phis that are always the same as another one: a copy's two registers."""
+        def same(x, y):
+            return x is y or x.op == y.op == "const" and x.imm == y.imm or x.op == y.op and x.op in ("add", "sub", "copy") and x.w == y.w and \
+                len(x.a) == len(y.a) and all(map(same, x.a, y.a))
+        for q in list(h.phis):
+            for p in h.phis:
+                if p is q or p.op != "phi" or q.op != "phi" or p.w != q.w or p.fp != q.fp:
+                    continue
+                steps = [[y for x, y in zip(z.a, h.pred) if x.op != "const"] for z in (p, q)]
+                if steps[0] == steps[1] and all(map(same, p.a, q.a)):
+                    q.op, q.a, q.imm = "copy", [p], None
+                    break
+        # the step is the loop's last: `mov x9, x10 ; ldr x11, [x9, #8]!` made it first
+        end = max([v.n for v in h.ops], default=0) + 0.25
+        if h in h.pred:
+            for p in (z for z in h.phis if z.op == "phi"):
+                x = p.a[h.pred.index(h)]
+                if x.op == "add" and x.blk is h and x.a[0] is p and x.a[1].op == "const" and x.n < end:
+                    x.n = end
