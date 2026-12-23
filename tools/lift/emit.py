@@ -2628,6 +2628,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 ats, texts = self.args(args)
                 self.extended_args(c, 1, ats, texts)
                 self.whole_args(c, args, ats, texts)
+                if any(t in ("u8", "u16") for t in ats):        # what the code passes is all that shows its type
+                    to = self.opts.get("vargs")
+                    self.more += [] if "vargs" in self.opts or any("vargs" in x for x in self.more) else [{"vargs": "u32"}, {"vargs": "bool"}]
+                    ats[:] = [to if to == "u32" and t in ("u8", "u16") or to and t == "u8" else t for t in ats]
                 self.same_arity(s, slot, c, ats)
                 call = self.agreed(s, slot, rt, ats, texts)
                 whole = [t for t, ty in zip(texts, ats) if t in self.offsets and ty == self.types.get(t)]

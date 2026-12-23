@@ -5221,6 +5221,13 @@ References and what's made to be held by one:
 - **`orn w9, w9, w1; tst w9, #1`** (`either` in `tools/lift/conditions.py`, `{"either": True}`): `n != 0 || !b`, b a bool.
 - **Eight bytes below the saved registers** (`spare` in `tools/lift/ir.py`): a frame of 0x100 bytes or more in a function that uses x19 to x28
   has a slot there to free a register with. A stack object that seems to reach the saved registers ends in front of it.
+- **A loop's last round that ends the function**: `f(4) == v ? 4 : 5` behind rounds that return their number is `return i;` and `return 5;`, and
+  `if (!f(4)) return; g(4);` behind `if (f(i)) { g(i); }` is one more round. A local that the loop goes through is an array (`s8 l0[3]`),
+  which clang doesn't align to 8 as it does a struct.
+- **A call through a copy of a reference that may be null** (`tools/lift/throughrefs.py`, `{"through": True}`): the call twice, once between
+  the count's `vf2` and `vf3` and once without, or `brk #1` for the null one, is `Unk_239a418_Ref<T>(self->field_10).m_ptr->vf14(3)`.
+- **Bytes that virtual functions take** (`{"vargs": "u32"}` or `"bool"`): `ldrb w1, [sp, #0xc]` in front of the call shows a byte, but the
+  parameter may be a `u32` or a `bool`: with a `u8` one clang puts the load behind the vtable's.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 

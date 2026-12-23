@@ -71,6 +71,7 @@ from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
 from lift.tallied import tallied  # noqa: E402
+from lift.throughrefs import through  # noqa: E402
 from lift.lanes import listed  # noqa: E402
 from lift.made import with_made  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
@@ -521,6 +522,12 @@ def lift(addr: int, opts=None):
             if (t := appended(r[1])) != r[1]:
                 r = (r[0], t) if opts.get("appended") else r
                 e.more += [] if "appended" in opts else [{"appended": True}]
+            if opts.get("vargs") == "bool":                 # the variables that are passed, too
+                r = r[0], re.sub(r"^( +)u8 (l\d+;)$", r"\1bool \2", r[1], flags=re.M)
+            if (t := through(r[1])) != r[1]:
+                if "through" not in opts:
+                    e.more += [{"through": True, **k} for k in ({}, *({"rolled": k} for k in unrolled.ways(r[0].text(), t)))]
+                r = with_class(r[0], t) if opts.get("through") else r
             if (t := either(r[1])) != r[1]:
                 r = (r[0], t) if opts.get("either") else r
                 e.more += [] if "either" in opts else [{"either": True}]
@@ -647,6 +654,17 @@ def brings(header: str) -> str:
         return ""
     text = path.read_text()
     return text + "".join(brings(x) for x in re.findall(r'^#include "(.+)"', text, re.M))
+
+
+def with_class(decls, func: str):
+    """The function and its declarations with the class of the references."""
+    decls.raw["Unk_239a418_Count"] = COUNT
+    if not any("class Unk_239a418_Ref " in brings(x.strip('"')) for x in decls.includes):
+        decls.raw["Unk_239a418_Ref"] = CLASS
+        for nm in [nm for nm in decls.structs if nm.startswith("Unk_239a418_Ref<")]:
+            del decls.structs[nm]
+            decls.types.add(nm)
+    return decls, func
 
 
 def with_references(decls, func: str, how):
@@ -1353,7 +1371,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
                 r = run(on_top(LAST[0].more, part[0], LAST[0].opts))
             for _ in range(3 if r is None and not k and not variants and scored else 0):      # loops, one on top of the other
                 top = max(scored, key=lambda x: x[0])
-                r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads", "lanes", "tallied", "either"} & {*x}])
+                r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads", "lanes", "tallied", "either", "vargs", "through"} & {*x}])
                 if r is not None or max(x[0] for x in scored) == top[0]:
                     break
             if r is not None:
