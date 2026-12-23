@@ -6,46 +6,6 @@
 
 #include "gflib3/Unk_239a418.h"
 
-// vtable 0x710240d3d8: vf_type, its key function, so its vtable is emitted
-// here, with the D0 and the destructor thunks below: its destructor is implicit,
-// and they are copies of the object's D2. vf_type's thunks come out as calls:
-// the original's vf_type is inline (emitted with the vtable where the class is
-// constructed), and they tail-call it with the adjustment.
-// 0x7101084aa0
-// 0x7101084be0
-// 0x7101084c30
-// 0x7101084ca0
-// 0x7101084cf0
-class Unk_240d3c8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type() override;
-};
-
-// vtable 0x710240d850: vf_type, its key function, so its vtable is emitted
-// here, with the D0 and the destructor thunks below: its destructor is implicit,
-// and they are copies of the object's D2. vf_type's thunks come out as calls:
-// the original's vf_type is inline (emitted with the vtable where the class is
-// constructed), and they tail-call it with the adjustment.
-// 0x7101087340
-// 0x7101087480
-// 0x71010874d0
-// 0x7101087540
-// 0x7101087590
-class Unk_240d840 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    const Unk_239a418_Type* vf_type() override;
-};
-
 // vtable 0x710240df28: vf_type (its thunks 0x710108b4a0 (+0x48), 0x710108b4b0 (+0x50) aren't
 // written: they call it, and the original's is inline, emitted with the class's vtable). Declared
 // without its bases or its vtable: vf_type doesn't use them.
@@ -81,20 +41,6 @@ struct Unk_240ea28 {
 
     const Unk_239a418_Type* vf_type();
 };
-
-// 0x7101084af0
-// 0x7101084c80
-// 0x7101084c90
-const Unk_239a418_Type* Unk_240d3c8::vf_type() {
-    return Unk_GetType();
-}
-
-// 0x7101087390
-// 0x7101087520
-// 0x7101087530
-const Unk_239a418_Type* Unk_240d840::vf_type() {
-    return Unk_GetType();
-}
 
 // 0x710108b270
 const Unk_239a418_Type* Unk_240df18::vf_type() {

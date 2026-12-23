@@ -1,0 +1,209 @@
+// Scope: common
+#include <types.h>
+struct Unk_23f4660_Name;
+template <typename> struct Unk_239a418_Ref;
+struct Unk_239a418_Count {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
+    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
+}
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref() : m_ptr(nullptr) {}
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+    }
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+    }
+    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
+    template <typename U>
+    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Release() {
+        T* ptr = m_ptr;
+        m_ptr = nullptr;
+        return ptr;
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
+struct Unk_239a418;
+void Unk_5e2bc0(Unk_239a418*, void*);
+struct Unk_Kept {
+    ~Unk_Kept() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    Unk_239a418* m_ptr;
+};
+template <class T>
+inline void Unk_Drop(T* holder) {
+    if (holder->field_8.m_ptr != nullptr)
+        Unk_5e2bc0(holder->field_8.m_ptr, holder);
+    Unk_239a418* object = holder->field_8.m_ptr;
+    holder->field_8.m_ptr = nullptr;
+    if (object != nullptr)
+        Unk_CountOf(object)->vf3();
+}
+struct Unk_AnyHolder {
+    void* field_0;
+    Unk_Kept field_8;
+};
+void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e26a0(Unk_239a418*);
+struct Unk_Loaded;
+struct Unk_LoadedHolder {
+    void* field_0;
+    Unk_Loaded* field_8;
+    u64 field_10;
+    u64 _18[0xf];
+    u64 field_90;
+};
+template <class T>
+struct Unk_As {
+    typedef T Type;
+};
+template <bool Wait, class R, class... P>
+inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+    Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
+    R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
+    if (self->field_8 != nullptr) {
+        Unk_CountOf(self->field_8)->vf3();
+        self->field_8 = nullptr;
+    }
+    self->field_8 = reinterpret_cast<Unk_Loaded*>(object.field_0);
+    if (Unk_Loaded* ptr = self->field_8) {
+        Unk_CountOf(ptr)->vf2();
+        if (self->field_10 != 0 || self->field_90 != 0)
+            Unk_5e2930(reinterpret_cast<Unk_239a418*>(ptr), self, true);
+        if (Wait)
+            Unk_5e26a0(reinterpret_cast<Unk_239a418*>(ptr));
+        Unk_CountOf(ptr)->vf3();
+        return true;
+    }
+    return false;
+}
+struct Unk_b7fdf0_Self_f8;
+struct Unk_b7fdf0_Self {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual bool vf16();
+    u8 _8[0x70];
+    u32 field_78;
+    u8 _7c[0xc];
+    u64 field_88;
+    u64 field_90;
+    void* field_98;
+    u8 _a0[0x50];
+    u8 field_f0[0x8];
+    Unk_b7fdf0_Self_f8* field_f8;
+    u64 field_100;
+    u8 _108[0x78];
+    u64 field_180;
+    u8 _188[0x78];
+    u32 field_200;
+};
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_f0, 0xf0);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_100, 0x100);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_180, 0x180);
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_200, 0x200);
+struct Unk_b7fdf0_Local28_ {
+    Unk_b7fdf0_Local28_() {}
+    Unk_b7fdf0_Local28_(const Unk_b7fdf0_Local28_&);
+    Unk_b7fdf0_Self_f8* field_0;
+};
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Local28_, field_0, 0x0);
+struct Unk_b7fdf0_Self_f8_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_b7fdf0_Self_f8 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self_f8, field_48, 0x48);
+struct Unk_23f4660_Name {
+    static void Release(void*& ref) {
+        if (ref != nullptr) {
+            Unk_CountOf(ref)->vf3();
+            ref = nullptr;
+        }
+    }
+    void Reset() {
+        if (field_18 != 0)
+            Release(field_0);
+        field_0 = nullptr;
+        field_8 = 0xcbf29ce484222645;
+        field_10 = "";
+        field_18 = 0;
+        Release(field_20);
+        field_20 = nullptr;
+        field_28 = 0;
+    }
+    ~Unk_23f4660_Name() { Reset(); }
+    void* field_0;
+    u64 field_8;
+    const char* field_10;
+    u64 field_18;
+    void* field_20;
+    u32 field_28;
+};
+Unk_239a418_Ref<void> Unk_b763b0(void*, void*);
+Unk_239a418_Ref<void> Unk_b76310(void*, void*);
+Unk_23f4660_Name Unk_793480(void*);
+Unk_23f4660_Name Unk_c46830(const char* const&);
+Unk_b7fdf0_Local28_ Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
+extern u8 Unk_1aa9d90 __attribute__((visibility("hidden")));
+extern void* Unk_24ba738;
+template <class T>
+inline void* Unk_AddressOf(const T& object) {
+    return const_cast<T*>(&object);
+}
+inline Unk_23f4660_Name Unk_b7fdf0_Made(u64 table, u64 name) {
+    if (table != 0)
+        return Unk_793480(Unk_AddressOf(Unk_b76310(Unk_AddressOf(Unk_b763b0(&table, &Unk_1aa9d90)), &name)));
+    return Unk_c46830(reinterpret_cast<const char* const&>(name));
+}
+
+// 0x7100b7fdf0
+void Unk_b7fdf0(void* a0) {
+    Unk_b7fdf0_Self* self = static_cast<Unk_b7fdf0_Self*>(a0);
+    if (self->vf16()) {
+        Unk_Load<false>(self->field_f0, Unk_5dd790, Unk_24ba738, 1, Unk_b7fdf0_Made(self->field_88, self->field_90), self->field_200, self->field_98, nullptr);
+        self->field_78 = 3;
+    }
+}

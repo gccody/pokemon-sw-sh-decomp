@@ -98,7 +98,7 @@ Unk_244c538::Unk_244c538(const Unk_244c538& a0) {
     field_28 = &field_18;
     field_30 = 0x10;
     Unk_15bc1e0(static_cast<nn::nex::String*>(p0), static_cast<const char*>(p1_->field_28), static_cast<u64>(-1));
-    Unk_15960c0(field_38, p1_->field_38);
+    Unk_15960c0(field_38, const_cast<u8*>(p1_->field_38));
     u32 v0 = p1_->field_50;
     std::__1::__vector_base_common<true>* p1 = reinterpret_cast<std::__1::__vector_base_common<true>*>(&field_58);
     field_58 = nullptr;
