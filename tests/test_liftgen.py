@@ -6291,3 +6291,52 @@ def test_reference_whose_class_counts_at_another_place(monkeypatch):
     text, func = lift(words, ["void*"], callees=sigs)
     assert "vf3" not in func and "Unk_239a418_Ref<" in func
     assert "Unk_CountOf(Unk_30* ptr)" in text
+
+
+def test_test_that_reads_memory_goes_first():
+    from lift.conditions import with_joined
+    nested = """u16 Unk_1(void* a0, u32 a1) {
+    if (a1 <= 0x1e) {
+        if (self->field_8 != 0) {
+            f(self);
+            return 1;
+        }
+        return 0;
+    }
+    return 0;
+}
+"""
+    assert with_joined(nested, 11) == """u16 Unk_1(void* a0, u32 a1) {
+    if (self->field_8 != 0 && a1 <= 0x1e) {
+        f(self);
+        return 1;
+    }
+    return 0;
+}
+"""
+    row = """void Unk_1(void* a0, u32 a1) {
+    if (a1 == 0) {
+        return;
+    }
+    Unk_2* p0 = self->field_18;
+    if (p0->field_54 != 0) {
+        return;
+    }
+    f(p0);
+}
+"""
+    assert with_joined(row, 11) == """void Unk_1(void* a0, u32 a1) {
+    Unk_2* p0 = self->field_18;
+    if (p0->field_54 != 0 || a1 == 0) {
+        return;
+    }
+    f(p0);
+}
+"""
+    # the first one reads too, or the second calls something, or the two ends aren't the same
+    both = row.replace("a1 == 0", "self->field_10 == 0")
+    assert with_joined(both, 11) == both and "if (p0->field_54 != 0 || self->field_10 == 0) {" in with_joined(both, 12)
+    for a, b in (("p0->field_54 != 0", "g(p0->field_54) != 0"), ("= self->field_18", "= g(self)")):
+        assert with_joined(row.replace(a, b), 11) == row.replace(a, b)
+    other = nested.replace("        return 0;\n    }\n    return 0;", "        return 0;\n    }\n    return 2;")
+    assert with_joined(other, 11) == other

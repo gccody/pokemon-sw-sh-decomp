@@ -4925,6 +4925,10 @@ References and what's made to be held by one:
   variants join the tests with `||`, turn them round, return the condition, put the rest in the `if`,
   or take an `||` apart. From 6 on they turn the last two tests of one `&&` or `||`: where reading the second costs
   nothing clang makes both at once, and only a copy of the end says which was first (`cbz w24, <second> ; b <end>`).
+- **The test that reads memory goes first** (`{"ors": 11}`). `mov x8, x0 ; mov w0, wzr ; cmp w1, #0x1e ; b.hi <end> ;
+  ldrb w9, [x8, #8] ; cbz w9, <end>`: one zero for both ways to the end, so clang had one condition for the two tests.
+  It can only join them when the second one of the source reads nothing: `if (self->field_8 == 0 || a1 > 0x1e)`. The
+  other order gives each test a `mov w0, wzr ; ret` of its own. `12` does it for two tests that both read.
 - **Variable arguments of the program's own functions.** A name that ends in `z` and no
   format string: the arguments are the registers the block sets, up to the `0xffff0000` that ends
   such a list.
