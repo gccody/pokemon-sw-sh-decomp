@@ -1,10 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_1458470;
 struct Unk_1459f50;
@@ -12,10 +12,15 @@ struct Unk_17e9010_Result;
 struct Unk_239a418;
 struct Unk_e807f0;
 struct Unk_eb8ea0;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -260,9 +265,9 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_147eec0_Self_68_60 {
     virtual void* vf0();
@@ -328,7 +333,11 @@ void Unk_e80580(u64, u32, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 bool Unk_eb8e80(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 bool Unk_145a220(void*, void*);
 void Unk_1459f50_call(const Unk_1459f50*, void*);
 void Unk_1459e80(void*, void*);
@@ -393,7 +402,7 @@ bool Unk_1479040(void* a0) {
                     goto label0;
                 }
                 reinterpret_cast<Unk_1479040_Locala8__0_60_48*>(&p4->field_48)->vf2();
-                label0:;
+            label0:;
                 Unk_Release(l0.field_0);
             }
             p5 = self->field_78->field_2b0;
@@ -406,7 +415,8 @@ bool Unk_1479040(void* a0) {
             }
             reinterpret_cast<Unk_1479040_Self_78_2b0_48*>(&p5->field_48)->vf3();
             l1.field_0 = reinterpret_cast<Unk_67be60*>(0xe5086ab8d6f7817d);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l1), reinterpret_cast<Unk_239a418*>(p6));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l1),
+                       reinterpret_cast<Unk_239a418*>(p6));
             p7 = self->field_8;
             {
                 Unk_2771620_Scope s0(p7);
@@ -424,7 +434,8 @@ bool Unk_1479040(void* a0) {
                 reinterpret_cast<Unk_1479040_Locala8_0_48*>(&r1->field_48)->vf2();
             }
             l1.field_0 = reinterpret_cast<Unk_67be60*>(0x24de78ef99715afc);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l1), reinterpret_cast<Unk_239a418*>(r1));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l1),
+                       reinterpret_cast<Unk_239a418*>(r1));
             p8 = self->field_8;
             {
                 Unk_2771620_Scope s1(p8);
@@ -442,7 +453,8 @@ bool Unk_1479040(void* a0) {
                 reinterpret_cast<Unk_1479040_Locala8_0_48*>(&r2->field_48)->vf2();
             }
             l1.field_0 = reinterpret_cast<Unk_67be60*>(0x24de7bef99716015);
-            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l1), reinterpret_cast<Unk_239a418*>(r2));
+            Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l1),
+                       reinterpret_cast<Unk_239a418*>(r2));
             l2.field_10 = 0x101;
             l2.field_0 = p6;
             l2.field_8 = 0;
@@ -472,7 +484,7 @@ bool Unk_1479040(void* a0) {
                 goto label1;
             }
         }
-        label2:;
+    label2:;
         return false;
     }
     if (v0 != 1 || !Unk_eb8e80(reinterpret_cast<u64>(self->field_80))) {
@@ -486,7 +498,7 @@ bool Unk_1479040(void* a0) {
         self->field_88 = 0;
         return false;
     }
-    label1:;
+label1:;
     return true;
 }
 

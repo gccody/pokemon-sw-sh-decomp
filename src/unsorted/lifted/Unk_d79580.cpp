@@ -5,7 +5,8 @@
 
 struct Unk_1354890;
 struct Unk_762fd0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -44,7 +45,8 @@ struct Unk_239a418_Ref {
 };
 // what a function returns that holds a reference to one object while it reads another's
 template <typename T, typename U>
-inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&, const Unk_239a418_Ref<T>& member) {
+inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&,
+                                       const Unk_239a418_Ref<T>& member) {
     return member;
 }
 template <typename T, typename U>
@@ -152,15 +154,26 @@ void Unk_d79580(void*, void* a1) {
     void* p2 = p0->field_68;
     void* r0 = p1->vf10(0);
     Unk_768270(r0, 0, nullptr);
-    Unk_239a418_Ref<Unk_2432ae0>(reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8)).m_ptr->Unk_1379700(static_cast<const Unk_762fd0*>(r0), 0);
+    Unk_239a418_Ref<Unk_2432ae0>(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8))
+        .m_ptr->Unk_1379700(static_cast<const Unk_762fd0*>(r0), 0);
     {
-        Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p5 = Unk_ReadWith(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90)), reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
+        Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p5 =
+            Unk_ReadWith(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(
+                             reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
+                                 Unk_24ba5a8->field_90)),
+                         reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(
+                             Unk_24ba4e0->field_1b8));
         Unk_135a2d0(p5.m_ptr, 0x973fe0e132a339e9);
     }
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p6(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p7(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(Unk_24ba4e0->field_228));
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_220> p8(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_220>&>(Unk_24ba4e0->field_220));
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58> p9(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58>&>(p6.m_ptr->field_58));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p6(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p7(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(Unk_24ba4e0->field_228));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_220> p8(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_220>&>(Unk_24ba4e0->field_220));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58> p9(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58>&>(p6.m_ptr->field_58));
     if (!p9.m_ptr->vf5(r0)) {
         u32 r1 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p7.m_ptr));
         u32 l1;

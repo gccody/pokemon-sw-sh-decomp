@@ -345,14 +345,16 @@ void Unk_8fd890(void* a0, void* a1) {
             v1 = p2->vf230(v0) != 0xff;
         }
         u8 v2 = p1_->field_28;
-        Unk_e83930(static_cast<Unk_23f4760*>(p1), *reinterpret_cast<u64*>(self->field_1d0), static_cast<f32>(!v1));
+        Unk_e83930(static_cast<Unk_23f4760*>(p1), *reinterpret_cast<u64*>(self->field_1d0),
+                   static_cast<f32>(!v1));
         if (!Unk_7ef2b0_call(p0)) {
             u32 r0 = Unk_8ebf50(p0);
             Unk_8fd890_Self_1c0* p5;
             u32 v3;
             if (Unk_8ebfd0(r0)) {
                 void* p3 = self->field_1d8;
-                Unk_e83930(static_cast<Unk_23f4760*>(p1), *static_cast<u64*>(p3), static_cast<f32>(r0));
+                Unk_e83930(static_cast<Unk_23f4760*>(p1), *static_cast<u64*>(p3),
+                           static_cast<f32>(r0));
                 Unk_8fd890_Self_1c0* p4 = self->field_1c0;
                 p5 = p4;
                 v3 = p4->field_58 | 1;

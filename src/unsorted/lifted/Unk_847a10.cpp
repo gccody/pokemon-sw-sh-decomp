@@ -31,7 +31,10 @@ void Unk_847a10(void* a0) {
     Unk_847a10_S0 l0;
     Unk_812ec0(reinterpret_cast<Unk_830590_Info*>(&l0));
     l1 = &l0;
-    Unk_82de70(static_cast<Unk_23ace78*>(Unk_828d40_getField12a0(static_cast<const Unk_828d40*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))), *reinterpret_cast<Unk_23acc98_Result*>(&l2), *reinterpret_cast<Unk_82de70_Arg*>(&l1));
+    Unk_82de70(static_cast<Unk_23ace78*>(Unk_828d40_getField12a0(static_cast<const Unk_828d40*>(
+                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),
+               *reinterpret_cast<Unk_23acc98_Result*>(&l2),
+               *reinterpret_cast<Unk_82de70_Arg*>(&l1));
     Unk_813130_clearField4e(reinterpret_cast<Unk_813130*>(&l0));
     void* r0 = Unk_813140(reinterpret_cast<Unk_813130*>(&l0));
     if (r0 == nullptr) {

@@ -74,7 +74,8 @@ void Unk_13019b0(void*, u32);
 // 0x71013017e0
 void Unk_13017e0(void* a0) {
     Unk_13017e0_Self* self = static_cast<Unk_13017e0_Self*>(a0);
-    Unk_239a418_Ref<Unk_13017e0_Self_58> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_13017e0_Self_58>&>(self->field_58));
+    Unk_239a418_Ref<Unk_13017e0_Self_58> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_13017e0_Self_58>&>(self->field_58));
     s32 r0 = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(p0.m_ptr));
     if (r0 >= 1) {
         u32 v0 = 0;

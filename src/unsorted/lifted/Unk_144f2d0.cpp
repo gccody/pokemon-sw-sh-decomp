@@ -70,7 +70,8 @@ Unk_144f2d0_Local38 Unk_144f360(void*, void*);
 Unk_144f2d0_Return Unk_144f2d0(Unk_24ba5a8_Type* a0, const Unk_23ee7b0_Params& a1) {
     Unk_144f2d0_Self* self = reinterpret_cast<Unk_144f2d0_Self*>(a0);
     Unk_144f2d0_Return result;
-    Unk_239a418_Ref<Unk_144f2d0_Self_68> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_144f2d0_Self_68>&>(self->field_68));
+    Unk_239a418_Ref<Unk_144f2d0_Self_68> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_144f2d0_Self_68>&>(self->field_68));
     if (p0.m_ptr == nullptr) {
         {
             Unk_144f2d0_Local38 l0 = Unk_144f360(nullptr, const_cast<Unk_23ee7b0_Params*>(&a1));

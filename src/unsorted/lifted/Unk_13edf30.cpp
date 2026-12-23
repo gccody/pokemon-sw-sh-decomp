@@ -4,7 +4,6 @@
 #include <types.h>
 #include <functional>
 #include <new>
-#include <types.h>
 
 struct Unk_66efd0;
 struct Unk_239a418_Count {
@@ -171,7 +170,8 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 u64 Unk_13edf30(void* a0, void* a1) {
     Unk_13edf30_Self* self = static_cast<Unk_13edf30_Self*>(a0);
     Unk_13edf30_Arg1* p1_ = static_cast<Unk_13edf30_Arg1*>(a1);
-    Unk_13edf30_Self_84* p0 = *reinterpret_cast<Unk_13edf30_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
+    Unk_13edf30_Self_84* p0 =
+        *reinterpret_cast<Unk_13edf30_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
     Unk_13edf30_Self_84_4b0* p1 = p0->field_4b0;
     if (p1 == nullptr) {
         Unk_24ba560_Data_0* p2 = Unk_24ba560;
@@ -210,7 +210,8 @@ u64 Unk_13eee70(void*, void* a1) {
             u32 v5 = 1;
             u32 v8;
             do {
-                u64 v6 = static_cast<u64>(static_cast<u32>(v4)) * static_cast<u64>(0xcccccccd) >> 0x23;
+                u64 v6 =
+                    static_cast<u64>(static_cast<u32>(v4)) * static_cast<u64>(0xcccccccd) >> 0x23;
                 u32 v7 = v5 + 1;
                 v8 = static_cast<u32>(v4);
                 v4 = v6;
@@ -225,8 +226,11 @@ u64 Unk_13eee70(void*, void* a1) {
     }
     Unk_24ba5a8_Data_0_b8_1e0_c0* p2;
     {
-        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8>&>(Unk_24ba5a8->field_b8));
-        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0>&>(p0.m_ptr->field_1e0));
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p0(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8>&>(Unk_24ba5a8->field_b8));
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0> p1(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0>&>(
+                p0.m_ptr->field_1e0));
         p2 = p1.m_ptr->field_c0;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_24ba5a8_Data_0_b8_1e0_c0_48*>(&p2->field_48)->vf2();
@@ -253,7 +257,8 @@ u64 Unk_13eef90(void*, void* a1) {
             u32 v4 = 1;
             u32 v7;
             do {
-                u64 v5 = static_cast<u64>(static_cast<u32>(v3)) * static_cast<u64>(0xcccccccd) >> 0x23;
+                u64 v5 =
+                    static_cast<u64>(static_cast<u32>(v3)) * static_cast<u64>(0xcccccccd) >> 0x23;
                 u32 v6 = v4 + 1;
                 v7 = static_cast<u32>(v3);
                 v3 = v5;
@@ -268,8 +273,11 @@ u64 Unk_13eef90(void*, void* a1) {
     }
     Unk_24ba5a8_Data_0_b8_1e0_c0* p2;
     {
-        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8>&>(Unk_24ba5a8->field_b8));
-        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0>&>(p0.m_ptr->field_1e0));
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p0(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8>&>(Unk_24ba5a8->field_b8));
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0> p1(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0>&>(
+                p0.m_ptr->field_1e0));
         p2 = p1.m_ptr->field_c0;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_24ba5a8_Data_0_b8_1e0_c0_48*>(&p2->field_48)->vf2();

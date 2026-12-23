@@ -9,7 +9,8 @@ struct Unk_242d5f8;
 struct Unk_242e568;
 struct Unk_242e650;
 struct Unk_242e738;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -58,7 +59,8 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     return false;
 }
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_239a418;
 struct Unk_e7c160_New_Other {
@@ -78,13 +80,17 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_e7c160_New_Get(Unk_e7c160_New_Self* self
     return self->field_2c8->vf2();
 }
 template <typename T>
-inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator, Unk_239a418_Ref<Unk_239a418> a, Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<T>(Unk_New().Create<T>(
-        static_cast<Unk_239a418_Allocator*>(allocator), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
+inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator,
+                                              Unk_239a418_Ref<Unk_239a418> a,
+                                              Unk_239a418_Ref<Unk_239a418> b) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
 }
 template <typename T>
 inline Unk_239a418_Ref<T> Unk_e7c160_New_From(void* allocator, Unk_e7c160_New_Self* self) {
-    Unk_239a418_Ref<T> made = Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
+    Unk_239a418_Ref<T> made =
+        Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
     return static_cast<Unk_239a418_Ref<T>&&>(made);
 }
 template <typename T>
@@ -151,7 +157,13 @@ PKMN_OFFSET_ASSERT(Unk_12cbfd0_Arg1_70, field_58, 0x58);
 struct Unk_242ea28 {
     static Unk_239a418_Type* Unk_GetType();
 };
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 bool Unk_12ef620_call(const Unk_12ef620*);
 Unk_239a418_Ref<Unk_239a418> Unk_12cc480(void*);
 Unk_239a418_Ref<Unk_239a418> Unk_12cc880(void*, void*);
@@ -202,26 +214,26 @@ Unk_239a418_Ref<Unk_239a418> Unk_12cbfd0(void* a0, void* a1) {
         Unk_12cbfd0_Arg1_70* p4 = p1_->field_70;
         u64 v1 = *(p4 == nullptr ? &Unk_1b14200 : reinterpret_cast<u64*>(p4->field_58));
         switch (v1) {
-        case 0x1151c9e149caafbb:
-            return Unk_12cc480(self);
-        case 0x16d8ca931422c694:
-            return Unk_239a418_Ref<Unk_239a418>();
-        case 0x70ed0196fa55ebb9:
-            return Unk_12cc880(self, p1_);
-        case 0x902b08d7e766d570:
-            return Unk_12ccbe0(self, p1_);
-        case 0x9129f1d6d4f80f7f:
-            return Unk_12cd020(self, p1_);
-        case 0x96d56b30dadb3ca5:
-            return Unk_e7c160_Next<Unk_242e738>(self);
-        case 0xa9ecc934e11c83b9:
-            return Unk_12cd380(self, p1_);
-        case 0xaac8964aecd8938b:
-            return Unk_12cc5b0(self, p1_);
-        case 0xb380b25675acec81:
-            return Unk_12cd7c0(self, p1_);
-        default:
-            nn::diag::detail::AbortImpl("", "", "", 0);
+            case 0x1151c9e149caafbb:
+                return Unk_12cc480(self);
+            case 0x16d8ca931422c694:
+                return Unk_239a418_Ref<Unk_239a418>();
+            case 0x70ed0196fa55ebb9:
+                return Unk_12cc880(self, p1_);
+            case 0x902b08d7e766d570:
+                return Unk_12ccbe0(self, p1_);
+            case 0x9129f1d6d4f80f7f:
+                return Unk_12cd020(self, p1_);
+            case 0x96d56b30dadb3ca5:
+                return Unk_e7c160_Next<Unk_242e738>(self);
+            case 0xa9ecc934e11c83b9:
+                return Unk_12cd380(self, p1_);
+            case 0xaac8964aecd8938b:
+                return Unk_12cc5b0(self, p1_);
+            case 0xb380b25675acec81:
+                return Unk_12cd7c0(self, p1_);
+            default:
+                nn::diag::detail::AbortImpl("", "", "", 0);
         }
     }
     if ((*self->field_740 | 1) == 5) {

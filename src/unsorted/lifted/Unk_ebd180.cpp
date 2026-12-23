@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_239a418;
 struct Unk_762930;
@@ -191,8 +191,10 @@ void Unk_ebd180(void* a0, void* a1, void* a2, u32 a3) {
     self->field_0 = static_cast<u64>(v0);
     memset(&self->field_28, 0, 0x60);
     self->field_88 = static_cast<u64>(p1_->field_b00);
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_248> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_248>&>(Unk_24ba4e0->field_248));
-    Unk_ebd180_S0* p1 = &reinterpret_cast<Unk_ebd180_S0*>(reinterpret_cast<u8*>(p0.m_ptr) + 0x60)[*p2_];
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_248> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_248>&>(Unk_24ba4e0->field_248));
+    Unk_ebd180_S0* p1 =
+        &reinterpret_cast<Unk_ebd180_S0*>(reinterpret_cast<u8*>(p0.m_ptr) + 0x60)[*p2_];
     self->field_8 = p1->field_0;
     self->field_10 = static_cast<u64>(p1->field_11);
     self->field_18 = static_cast<u64>(p1->field_10);

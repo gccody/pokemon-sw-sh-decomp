@@ -1,16 +1,21 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_e7ea90_Self;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -59,7 +64,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -202,11 +208,21 @@ struct Unk_23cee40 {
 };
 extern u32 Unk_2771620;
 Unk_239a418_Ref<Unk_b2ea60_Local68_0> Unk_e7ea90(Unk_e7ea90_Self*, const Unk_5cfaf0_Name&, u32);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_b2ed40(void*, void*);
 bool Unk_105c3c0_call(u64);
 void Unk_104e050(void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_5cfad0_Literal Unk_23cedb8 __attribute__((visibility("hidden")));
 extern u64 Unk_24ba668;
 extern void* Unk_24ba598;
@@ -231,7 +247,8 @@ void Unk_b2ea60(void* a0) {
     Unk_b2ea60_Local38 l2;
     Unk_b2ea60_Self* self = static_cast<Unk_b2ea60_Self*>(a0);
     Unk_5cfaf0_Name l0 = (&Unk_23cedb8)->Unk_5cfad0();
-    Unk_239a418_Ref<Unk_b2ea60_Local68_0> l1 = Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(self->field_b8), l0, 0xa);
+    Unk_239a418_Ref<Unk_b2ea60_Local68_0> l1 =
+        Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(self->field_b8), l0, 0xa);
     if (l1.m_ptr == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }

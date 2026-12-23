@@ -110,7 +110,8 @@ void Unk_763ff0(void* a0) {
         v1 = 0x1f;
     }
     u32 r5 = Unk_772bd0(self->field_98);
-    Unk_77fdc0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), Unk_774910(self->field_98));
+    Unk_77fdc0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), Unk_774910(self->field_98));
 }
 
 // 0x71007640e0
@@ -136,7 +137,8 @@ void Unk_7640e0(void* a0) {
         v1 = 0x1f;
     }
     u32 r5 = Unk_772d10(self->field_98);
-    Unk_77fe40(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), Unk_774910(self->field_98));
+    Unk_77fe40(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), Unk_774910(self->field_98));
 }
 
 // 0x71007641d0
@@ -162,7 +164,8 @@ void Unk_7641d0(void* a0) {
         v1 = 0x1f;
     }
     u32 r5 = Unk_772e50(self->field_98);
-    Unk_77fec0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), Unk_774910(self->field_98));
+    Unk_77fec0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), Unk_774910(self->field_98));
 }
 
 // 0x71007642c0
@@ -188,7 +191,8 @@ void Unk_7642c0(void* a0) {
         v1 = 0x1f;
     }
     u32 r5 = Unk_772f90(self->field_98);
-    Unk_77ff40(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), Unk_774910(self->field_98));
+    Unk_77ff40(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), Unk_774910(self->field_98));
 }
 
 // 0x71007643b0
@@ -214,7 +218,8 @@ void Unk_7643b0(void* a0) {
         v1 = 0x1f;
     }
     u32 r5 = Unk_7730d0(self->field_98);
-    Unk_77ffc0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), Unk_774910(self->field_98));
+    Unk_77ffc0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), Unk_774910(self->field_98));
 }
 
 // 0x7100764640
@@ -241,7 +246,8 @@ void Unk_764640(void* a0) {
     }
     u32 r5 = Unk_772bd0(self->field_98);
     u32 r6 = Unk_773f10(reinterpret_cast<u64>(self->field_98));
-    Unk_7800c0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
+    Unk_7800c0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
 }
 
 // 0x7100764740
@@ -268,7 +274,8 @@ void Unk_764740(void* a0) {
     }
     u32 r5 = Unk_772d10(self->field_98);
     u32 r6 = Unk_773f10(reinterpret_cast<u64>(self->field_98));
-    Unk_780180(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
+    Unk_780180(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
 }
 
 // 0x7100764840
@@ -295,7 +302,8 @@ void Unk_764840(void* a0) {
     }
     u32 r5 = Unk_772e50(self->field_98);
     u32 r6 = Unk_773f10(reinterpret_cast<u64>(self->field_98));
-    Unk_780200(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
+    Unk_780200(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
 }
 
 // 0x7100764940
@@ -322,7 +330,8 @@ void Unk_764940(void* a0) {
     }
     u32 r5 = Unk_772f90(self->field_98);
     u32 r6 = Unk_773f10(reinterpret_cast<u64>(self->field_98));
-    Unk_7802c0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
+    Unk_7802c0(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
 }
 
 // 0x7100764a40
@@ -349,5 +358,6 @@ void Unk_764a40(void* a0) {
     }
     u32 r5 = Unk_7730d0(self->field_98);
     u32 r6 = Unk_773f10(reinterpret_cast<u64>(self->field_98));
-    Unk_780340(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1), static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
+    Unk_780340(static_cast<u8>(v0), static_cast<u16>(r4), static_cast<u16>(v1),
+               static_cast<u16>(r5), static_cast<u8>(r6), Unk_774910(self->field_98));
 }

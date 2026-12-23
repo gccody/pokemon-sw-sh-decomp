@@ -61,8 +61,8 @@ void Unk_11393a0(Unk_1139f10_Self* self) {
     if (!Unk_1160e20(self, Unk_1139190_Id(0x5d4ac55afe52e7c7), 0))
         return;
     if (Unk_27771c8* owner = Unk_1139900_TargetOwner(self).Get()) {
-        Unk_239a418* child = reinterpret_cast<Unk_239a418*>(
-            Unk_59bee0(owner, Unk_59bee0_Tag<Unk_27e9f48>()));
+        Unk_239a418* child =
+            reinterpret_cast<Unk_239a418*>(Unk_59bee0(owner, Unk_59bee0_Tag<Unk_27e9f48>()));
         Unk_115b300(child, Unk_1139f10_Lock<Unk_27771c8>(self->field_68));
     }
     self->SetState(0);

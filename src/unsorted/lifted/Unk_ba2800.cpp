@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_23f4660;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -49,7 +50,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -93,7 +95,8 @@ struct Unk_5cfad0_Literal {
 };
 struct Unk_239a418;
 struct Unk_790260_Owner {
-    template <class T0> Unk_239a418_Ref<T0> Unk_790140(Unk_239a418_Ref<Unk_239a418>, Unk_23f4660*, const char*);
+    template <class T0>
+    Unk_239a418_Ref<T0> Unk_790140(Unk_239a418_Ref<Unk_239a418>, Unk_23f4660*, const char*);
     u64 _0[0xb];
     Unk_239a418* field_58;
 };
@@ -152,9 +155,11 @@ void Unk_ba2800(void* a0) {
     Unk_790260_Owner* p2 = self->field_548;
     Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23d3368>, p2, p2->field_58, nullptr, "ViewSelect");
     Unk_790260_Owner* p3 = self->field_548;
-    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23d3008>, p3, p3->field_58, nullptr, "ViewRegulation");
+    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23d3008>, p3, p3->field_58, nullptr,
+              "ViewRegulation");
     Unk_790260_Owner* p4 = self->field_548;
-    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23f6218>, p4, p4->field_58, nullptr, "SystemMessageView");
+    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23f6218>, p4, p4->field_58, nullptr,
+              "SystemMessageView");
     Unk_790260_Owner* p5 = self->field_548;
     Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23f6118>, p5, p5->field_58, nullptr, "OptionBar");
     self->field_700 = Unk_e768a0(self->field_8);

@@ -68,7 +68,8 @@ Unk_c3bb20_Local38 Unk_c3bbb0(void*, void*);
 Unk_c3bb20_Return Unk_c3bb20(void* a0, void* a1) {
     Unk_c3bb20_Self* self = static_cast<Unk_c3bb20_Self*>(a0);
     Unk_c3bb20_Return result;
-    Unk_239a418_Ref<Unk_c3bb20_Self_68> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_c3bb20_Self_68>&>(self->field_68));
+    Unk_239a418_Ref<Unk_c3bb20_Self_68> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_c3bb20_Self_68>&>(self->field_68));
     if (p0.m_ptr == nullptr) {
         {
             Unk_c3bb20_Local38 l0 = Unk_c3bbb0(nullptr, a1);

@@ -70,7 +70,10 @@ bool Unk_aae0a0(void*, void* a1, u32 a2) {
         return false;
     }
     Unk_768270(a1, r0, nullptr);
-    Unk_2432ae0* p0 = Unk_239a418_Ref<Unk_2432ae0>(reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8)).m_ptr;
+    Unk_2432ae0* p0 =
+        Unk_239a418_Ref<Unk_2432ae0>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8))
+            .m_ptr;
     p0->Unk_1379aa0(static_cast<const Unk_762fd0*>(a1), 0);
     return true;
 }

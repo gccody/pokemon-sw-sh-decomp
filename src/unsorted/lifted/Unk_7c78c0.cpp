@@ -107,7 +107,8 @@ void Unk_7c78c0(Unk_7c78c0_Self*, u64* a1, u8 a2, Unk_7c78c0_Arg3* a3) {
             u32 r4 = Unk_764b40(reinterpret_cast<Unk_239a418*>(r1.m_ptr));
             bool r5 = Unk_762d70_call(reinterpret_cast<const Unk_762d70*>(r1.m_ptr));
             u64 v5 = *a1;
-            Unk_8ac010(v5, static_cast<u8>(v0), static_cast<u8>(v3), v4, static_cast<u16>(r2), r3, static_cast<u8>(r4), static_cast<bool>(r5));
+            Unk_8ac010(v5, static_cast<u8>(v0), static_cast<u8>(v3), v4, static_cast<u16>(r2), r3,
+                       static_cast<u8>(r4), static_cast<bool>(r5));
         }
         u32 v6 = v0 + 1;
         v0 = v6;

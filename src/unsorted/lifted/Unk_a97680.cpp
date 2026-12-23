@@ -93,8 +93,10 @@ void Unk_a97680(void* a0, void* a1, u32 a2, bool a3) {
     snprintf(reinterpret_cast<char*>(&l2), 0x40, "pane_L_icon_poke_team_%02d_T_name_poke_00", v0);
     u64 v2 = Unk_Hash(reinterpret_cast<const char*>(&l2));
     l0 = v2;
-    Unk_239a418_Ref<Unk_a97680_Self_2b0> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_a97680_Self_2b0>&>(self->field_2b0));
-    Unk_239a418_Ref<Unk_a97680_Self_2b0_2e0> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_a97680_Self_2b0_2e0>&>(p0.m_ptr->field_2e0));
+    Unk_239a418_Ref<Unk_a97680_Self_2b0> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_a97680_Self_2b0>&>(self->field_2b0));
+    Unk_239a418_Ref<Unk_a97680_Self_2b0_2e0> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_a97680_Self_2b0_2e0>&>(p0.m_ptr->field_2e0));
     if (a1 == nullptr || Unk_762d50_call(static_cast<const Unk_762d50*>(a1))) {
         Unk_14ab040(reinterpret_cast<u64>(p0.m_ptr), l1, 0);
         Unk_14ab040(reinterpret_cast<u64>(p0.m_ptr), l0, 0);

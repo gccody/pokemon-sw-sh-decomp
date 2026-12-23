@@ -87,7 +87,8 @@ bool Unk_14f0500(void* a0) {
     self->field_84 = 1;
     Unk_14e1a30(self->field_720, true);
     if (self->field_7b8 != static_cast<u32>(-1)) {
-        Unk_14f79b0_Result* r0 = Unk_14f7960_findUsed(reinterpret_cast<Unk_14f7960*>(self->field_6d8), -1);
+        Unk_14f79b0_Result* r0 =
+            Unk_14f7960_findUsed(reinterpret_cast<Unk_14f7960*>(self->field_6d8), -1);
         if (r0 != nullptr) {
             Unk_14f0500_Local38* p0 = r0->field_0;
             Unk_14f0500_Local38 l0;
@@ -113,7 +114,16 @@ bool Unk_14f0500(void* a0) {
     }
     Unk_14f0500_Self_750* p3 = self->field_750;
     f32 v3 = self->field_698->field_1d4 - static_cast<f32>(p3->field_10);
-    f32 v4 = static_cast<f32>(Unk_14f59d0(reinterpret_cast<const Unk_14f5fb0*>(p3), reinterpret_cast<const Unk_14f5fb0_Pair*>(self->field_6fc)));
-    Unk_14ee480(self, static_cast<s32>(v4 - v3 * static_cast<f32>(static_cast<s32>(Unk_14f5ef0(reinterpret_cast<const Unk_14f5fb0*>(self->field_750), reinterpret_cast<const Unk_14f5fb0_Pair*>(self->field_658)) - 1))), static_cast<s32>(self->field_698->field_1d4));
+    f32 v4 =
+        static_cast<f32>(Unk_14f59d0(reinterpret_cast<const Unk_14f5fb0*>(p3),
+                                     reinterpret_cast<const Unk_14f5fb0_Pair*>(self->field_6fc)));
+    Unk_14ee480(
+        self,
+        static_cast<s32>(
+            v4 - v3 * static_cast<f32>(static_cast<s32>(
+                          Unk_14f5ef0(reinterpret_cast<const Unk_14f5fb0*>(self->field_750),
+                                      reinterpret_cast<const Unk_14f5fb0_Pair*>(self->field_658)) -
+                          1))),
+        static_cast<s32>(self->field_698->field_1d4));
     return true;
 }

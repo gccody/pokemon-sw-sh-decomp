@@ -48,7 +48,8 @@ inline T* Unk_119e330_Get(const Unk_239a418_Ref<Unk_239a418_Handle>& ref) {
 
 // 0x710119e330: whether the object's owner has no such child.
 bool Unk_119e330(void* storage, const Unk_239a418_Ref<Unk_119e330_Object>& object) {
-    return Unk_59bee0(Unk_119e330_Get<Unk_27771c8>(object.m_ptr->field_68), Unk_59bee0_Tag<Unk_27e9f48>()) == nullptr;
+    return Unk_59bee0(Unk_119e330_Get<Unk_27771c8>(object.m_ptr->field_68),
+                      Unk_59bee0_Tag<Unk_27e9f48>()) == nullptr;
 }
 
 // A class on Unk_2399bf0 (vtable 0x71023dc4a0), 0x90 bytes: its constructor

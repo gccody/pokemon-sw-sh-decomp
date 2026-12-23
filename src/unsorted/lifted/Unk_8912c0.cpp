@@ -48,7 +48,8 @@ void Unk_8912c0(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5) {
     if (Unk_7c5910(a3, 0)) {
         u32 r0 = Unk_7cac80_call(static_cast<const Unk_7cac80*>(a3), 0);
         void* r1 = Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(a4), 0);
-        if (static_cast<bool>(static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r1))))) {
+        if (static_cast<bool>(
+                static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r1))))) {
             u32 r2 = Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(r1));
             u64 v0 = static_cast<u8>(static_cast<u64>(r0));
             reinterpret_cast<u8*>(self)[v0] = reinterpret_cast<u8*>(self)[v0] + r2;
@@ -64,7 +65,8 @@ void Unk_8912c0(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5) {
     if (Unk_7c5910(a3, 1)) {
         u32 r5 = Unk_7cac80_call(static_cast<const Unk_7cac80*>(a3), 1);
         void* r6 = Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(a4), 1);
-        if (static_cast<bool>(static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r6))))) {
+        if (static_cast<bool>(
+                static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r6))))) {
             u32 r7 = Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(r6));
             u64 v2 = static_cast<u8>(static_cast<u64>(r5));
             reinterpret_cast<u8*>(self)[v2] = reinterpret_cast<u8*>(self)[v2] + r7;
@@ -80,7 +82,8 @@ void Unk_8912c0(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5) {
     if (Unk_7c5910(a3, 2)) {
         u32 r10 = Unk_7cac80_call(static_cast<const Unk_7cac80*>(a3), 2);
         void* r11 = Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(a4), 2);
-        if (static_cast<bool>(static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r11))))) {
+        if (static_cast<bool>(
+                static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r11))))) {
             u32 r12 = Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(r11));
             u64 v4 = static_cast<u8>(static_cast<u64>(r10));
             reinterpret_cast<u8*>(self)[v4] = reinterpret_cast<u8*>(self)[v4] + r12;
@@ -96,7 +99,8 @@ void Unk_8912c0(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5) {
     if (Unk_7c5910(a3, 3)) {
         u32 r15 = Unk_7cac80_call(static_cast<const Unk_7cac80*>(a3), 3);
         void* r16 = Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(a4), 3);
-        if (static_cast<bool>(static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r16))))) {
+        if (static_cast<bool>(
+                static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r16))))) {
             u32 r17 = Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(r16));
             u64 v6 = static_cast<u8>(static_cast<u64>(r15));
             reinterpret_cast<u8*>(self)[v6] = reinterpret_cast<u8*>(self)[v6] + r17;
@@ -114,7 +118,8 @@ void Unk_8912c0(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5) {
     }
     u32 r20 = Unk_7cac80_call(static_cast<const Unk_7cac80*>(a3), 4);
     void* r21 = Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(a4), 4);
-    if (static_cast<bool>(static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r21))))) {
+    if (static_cast<bool>(
+            static_cast<u8>(Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(r21))))) {
         u32 r22 = Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(r21));
         u64 v8 = static_cast<u8>(static_cast<u64>(r20));
         reinterpret_cast<u8*>(self)[v8] = reinterpret_cast<u8*>(self)[v8] + r22;

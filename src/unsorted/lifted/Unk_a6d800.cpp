@@ -205,7 +205,13 @@ struct Unk_23bdd98 {
     static Unk_239a418_Type* Unk_GetType();
 };
 Unk_a6d800_Local40 Unk_14dd2a0(u64);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_8ea710(void*, u32, void*);
 void Unk_981b60_set(Unk_981b60*, bool);
 void Unk_963470(void*, u32);
@@ -242,7 +248,7 @@ void Unk_a6d800(void* a0) {
         } else {
             p2 = reinterpret_cast<Unk_a6d800_S0*>(reinterpret_cast<u64>(p1) - 0x50);
         }
-        label0:;
+    label0:;
         reinterpret_cast<Unk_a6d800_Local38_0_48*>(&p0->field_48)->vf3();
         if (p2 == nullptr) {
             nn::diag::detail::AbortImpl("", "", "", 0);

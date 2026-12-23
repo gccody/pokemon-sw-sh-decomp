@@ -53,20 +53,21 @@ bool Unk_23c81e8::Unk_a99ce0() {
         Unk_a99de0(this, false);
     }
     u64 l0;
-    l0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(field_100), "poke_panel")));
+    l0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(
+        Unk_e840a0(reinterpret_cast<Unk_23f4760*>(field_100), "poke_panel")));
     u32 v0 = field_5cc;
     switch (v0) {
-    case 0:
-        Unk_a9bd60(this, &l0);
-        return true;
-    case 2:
-        Unk_a9cb40(this, &l0);
-        return true;
-    case 1:
-        Unk_a9c4c0(this, &l0);
-        return true;
-    default:
-        Unk_a9d070(this, &l0);
-        return true;
+        case 0:
+            Unk_a9bd60(this, &l0);
+            return true;
+        case 2:
+            Unk_a9cb40(this, &l0);
+            return true;
+        case 1:
+            Unk_a9c4c0(this, &l0);
+            return true;
+        default:
+            Unk_a9d070(this, &l0);
+            return true;
     }
 }

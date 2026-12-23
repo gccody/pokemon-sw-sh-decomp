@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_13f1360_Find;
 struct Unk_13f1360_Manager;
@@ -173,7 +173,8 @@ u64 Unk_13f0bf0(void*, void* a1) {
     l0 = p1_->field_8;
     void* p0 = Unk_27d6158;
     *reinterpret_cast<u64**>(&l1) = &l0;
-    Unk_239a418_Ref<Unk_13a67a0_Result> r0(Unk_13a67a0(static_cast<Unk_13f1360_Manager*>(p0), *reinterpret_cast<Unk_13f1360_Find*>(&l1)));
+    Unk_239a418_Ref<Unk_13a67a0_Result> r0(Unk_13a67a0(static_cast<Unk_13f1360_Manager*>(p0),
+                                                       *reinterpret_cast<Unk_13f1360_Find*>(&l1)));
     if (r0.m_ptr == nullptr) {
         return 0;
     }
@@ -181,7 +182,8 @@ u64 Unk_13f0bf0(void*, void* a1) {
     l1.field_0 = v0;
     bool v1;
     if (v0 != -1) {
-        Unk_239a418_Ref<Unk_2432608> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_2432608>&>(Unk_24ba4e0->field_248));
+        Unk_239a418_Ref<Unk_2432608> p1(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_2432608>&>(Unk_24ba4e0->field_248));
         if (p1.m_ptr != nullptr) {
             bool r1 = p1.m_ptr->Unk_136c910(*reinterpret_cast<s32*>(&l1));
             v1 = r1;

@@ -41,7 +41,8 @@ struct Unk_239a418_Ref {
 };
 // what a function returns that holds a reference to one object while it reads another's
 template <typename T, typename U>
-inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&, const Unk_239a418_Ref<T>& member) {
+inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&,
+                                       const Unk_239a418_Ref<T>& member) {
     return member;
 }
 template <typename T, typename U>

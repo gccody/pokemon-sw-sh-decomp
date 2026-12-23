@@ -44,7 +44,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_12bd9d0_Self_5e0;
 struct Unk_12bd9d0_Self {
     u64 _0[0xbc];
@@ -236,7 +239,9 @@ void Unk_12be7b0(void* a0, void* a1) {
         reinterpret_cast<Unk_12be7b0_Self_0_5e0_ca8_48*>(&r0->field_48)->vf3();
     }
     Unk_12b8440(p0->field_5e0->field_c90);
-    Unk_e83c60(reinterpret_cast<u64>(p0->field_100), Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p0->field_2b0), *reinterpret_cast<u64*>(Unk_242c820.field_30)));
+    Unk_e83c60(reinterpret_cast<u64>(p0->field_100),
+               Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p0->field_2b0),
+                           *reinterpret_cast<u64*>(Unk_242c820.field_30)));
 }
 
 // 0x71012c64b0
@@ -264,7 +269,10 @@ bool Unk_12c64b0(void* a0, u32 a1) {
         return false;
     }
     Unk_768270(r2, r3, nullptr);
-    Unk_2432ae0* p3 = Unk_239a418_Ref<Unk_2432ae0>(reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8)).m_ptr;
+    Unk_2432ae0* p3 =
+        Unk_239a418_Ref<Unk_2432ae0>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8))
+            .m_ptr;
     p3->Unk_1379aa0(static_cast<const Unk_762fd0*>(r2), 0);
     return true;
 }

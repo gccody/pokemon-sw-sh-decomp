@@ -66,7 +66,11 @@ bool Unk_aadfa0(void* a0, u32 a1, u32 a2, u32 a3) {
     if (r0 != nullptr) {
         u32 r1 = Unk_762d70_call(static_cast<const Unk_762d70*>(r0));
         if (static_cast<bool>(static_cast<u16>(r1))) {
-            Unk_1367100(Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(Unk_24ba4e0->field_1d8)).m_ptr, static_cast<u16>(r1), 1, true);
+            Unk_1367100(Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>(
+                            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
+                                Unk_24ba4e0->field_1d8))
+                            .m_ptr,
+                        static_cast<u16>(r1), 1, true);
             bool r2 = Unk_aae0a0(Unk_762d90_call(static_cast<const Unk_762d90*>(r0), 0), r0, 0);
             Unk_aae190(a0, a1, a2, a3);
             u32 v0 = r2;

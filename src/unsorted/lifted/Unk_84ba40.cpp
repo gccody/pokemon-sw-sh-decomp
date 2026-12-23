@@ -33,7 +33,9 @@ void Unk_84ba40(void* a0, void* a1, void* a2) {
     void** p2_ = static_cast<void**>(a2);
     *p1_ = false;
     u32 r0 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(*p2_));
-    if (!Unk_803560(Unk_7fe250_getFielda8(static_cast<const Unk_7fe250*>(Unk_82a9c0_getField10(static_cast<const Unk_82a9c0*>(a0)))), static_cast<u8>(r0))) {
+    if (!Unk_803560(Unk_7fe250_getFielda8(static_cast<const Unk_7fe250*>(
+                        Unk_82a9c0_getField10(static_cast<const Unk_82a9c0*>(a0)))),
+                    static_cast<u8>(r0))) {
         return;
     }
     if (Unk_7ef2b0_call(*p2_)) {
@@ -43,6 +45,8 @@ void Unk_84ba40(void* a0, void* a1, void* a2) {
     l0.field_0 = *p2_;
     l0.field_8 = 0x3c;
     Unk_84ba40_S0 l1;
-    Unk_83d600(Unk_828e10_getField1460(static_cast<const Unk_828e10*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+    Unk_83d600(Unk_828e10_getField1460(static_cast<const Unk_828e10*>(
+                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+               &l1, &l0);
     *p1_ = true;
 }

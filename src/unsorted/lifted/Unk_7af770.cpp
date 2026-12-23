@@ -7,7 +7,8 @@ struct Unk_762930;
 struct Unk_762940;
 struct Unk_762d70;
 struct Unk_eb8ea0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -242,7 +243,8 @@ void Unk_7b6fd0(void* a0) {
     Unk_7b6fd0_S0* p2;
     if (p0 != nullptr) {
         Unk_7b6fd0_Self_68_60* p1 = p0->field_60;
-        if (p1 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p1->vf0()), Unk_23a8358::Unk_GetType())) {
+        if (p1 == nullptr ||
+            !Unk_IsKind(static_cast<Unk_239a418_Type*>(p1->vf0()), Unk_23a8358::Unk_GetType())) {
             p2 = nullptr;
         } else {
             p2 = reinterpret_cast<Unk_7b6fd0_S0*>(reinterpret_cast<u64>(p1) - 0x50);

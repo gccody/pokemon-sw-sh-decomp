@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -78,8 +78,10 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 // 0x71013ea750
 bool Unk_13ea750(void* a0, void* a1, void* a2) {
     Unk_24ba5a8_Data_0* p0 = Unk_24ba5a8;
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(p0->field_90));
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58>&>(p1.m_ptr->field_58));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(p0->field_90));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58>&>(p1.m_ptr->field_58));
     Unk_13ea750_Local70 l0;
     memset(l0.field_18, 0, 0x14);
     l0.field_0 = 0;

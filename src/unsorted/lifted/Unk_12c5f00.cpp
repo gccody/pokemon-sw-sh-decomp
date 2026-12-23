@@ -149,9 +149,9 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 Unk_12c5f00_Local78 Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
@@ -203,7 +203,7 @@ void Unk_12c5f00(void* a0, u64 a1, bool a2, bool a3) {
     p4 = l2.field_0->field_60;
     if (p4 != nullptr) {
         reinterpret_cast<Unk_12c5f00_Local78_0_60_48*>(&p4->field_48)->vf2();
-        label0:;
+    label0:;
         Unk_Release(l2.field_0);
         p5 = self->field_90->field_2b0;
         if (p5 != nullptr) {
@@ -263,7 +263,7 @@ void Unk_12c5f00(void* a0, u64 a1, bool a2, bool a3) {
             l1.field_0 = nullptr;
             self->field_88->Unk_eb8930(*reinterpret_cast<Unk_eb8930_Params*>(&l1));
             if (!a3) {
-                label1:;
+            label1:;
                 if (a3) {
                     Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_88), false);
                 }

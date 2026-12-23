@@ -30,7 +30,12 @@ PKMN_OFFSET_ASSERT(Unk_8458c0_Arg2, field_10, 0x10);
 struct Unk_8458c0_S0 {
     u64 _0[0x1];
 };
-u8 Unk_809050(Unk_804630_Flow*, const Unk_7ee6b0*, u32, u32, const Unk_807e00_Move*, const Unk_813270*);
+u8 Unk_809050(Unk_804630_Flow*,
+              const Unk_7ee6b0*,
+              u32,
+              u32,
+              const Unk_807e00_Move*,
+              const Unk_813270*);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
 void Unk_844620(void*, void*, void*);
 void* Unk_8291f0_getField1c60(const Unk_8291f0*);
@@ -47,7 +52,10 @@ void Unk_8458c0(void* a0, void* a1, void* a2) {
     }
     void* p1 = p2_->field_0;
     void* p2 = p2_->field_10;
-    u8 r0 = Unk_809050(static_cast<Unk_804630_Flow*>(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0))), static_cast<const Unk_7ee6b0*>(p1), *p0, 0x21, reinterpret_cast<const Unk_807e00_Move*>(p0), static_cast<const Unk_813270*>(p2));
+    u8 r0 = Unk_809050(
+        static_cast<Unk_804630_Flow*>(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0))),
+        static_cast<const Unk_7ee6b0*>(p1), *p0, 0x21, reinterpret_cast<const Unk_807e00_Move*>(p0),
+        static_cast<const Unk_813270*>(p2));
     if (!r0) {
         return;
     }
@@ -59,6 +67,8 @@ void Unk_8458c0(void* a0, void* a1, void* a2) {
     l0.field_c = r0;
     l0.field_8 = v0;
     Unk_8458c0_S0 l1;
-    Unk_844620(Unk_8291f0_getField1c60(static_cast<const Unk_8291f0*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+    Unk_844620(Unk_8291f0_getField1c60(static_cast<const Unk_8291f0*>(
+                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+               &l1, &l0);
     *p1_ = true;
 }

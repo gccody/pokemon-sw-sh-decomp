@@ -6,7 +6,8 @@
 struct Unk_239a418;
 struct Unk_23f4660;
 struct Unk_7847d0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -55,7 +56,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -139,7 +141,8 @@ PKMN_OFFSET_ASSERT(Unk_f141a0_Self_60_60, field_4f8, 0x4f8);
 PKMN_OFFSET_ASSERT(Unk_f141a0_Self_60_60, field_6b8, 0x6b8);
 PKMN_OFFSET_ASSERT(Unk_f141a0_Self_60_60, field_6c0, 0x6c0);
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
 };
 struct Unk_23fb3d0;
 struct Unk_23f6328;
@@ -176,9 +179,9 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_f15960_Self_98_40 {
     virtual void vf0();
@@ -273,7 +276,13 @@ struct Unk_f16990_Self_0_68_60_38 {
 };
 PKMN_OFFSET_ASSERT(Unk_f16990_Self_0_68_60_38, field_48, 0x48);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_f11130(void*);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 bool Unk_767950(void*, u32);
@@ -351,7 +360,8 @@ void Unk_f141a0(void* a0) {
             }
             u32 v1 = v0 + 1;
             v0 = v1;
-        } while (static_cast<u64>(v0) < static_cast<u64>(Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(p15->field_40))));
+        } while (static_cast<u64>(v0) < static_cast<u64>(Unk_7847d0_getField88(
+                                            reinterpret_cast<const Unk_7847d0*>(p15->field_40))));
     }
     bool v8;
     if (Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(self->field_98->field_40)) != 0) {
@@ -376,7 +386,8 @@ void Unk_f141a0(void* a0) {
             v5 = v6;
             v2 = v7;
             v3 = v6;
-        } while (v2 < Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(self->field_98->field_40)));
+        } while (v2 < Unk_7847d0_getField88(
+                          reinterpret_cast<const Unk_7847d0*>(self->field_98->field_40)));
         if (v5) {
             v8 = self->field_a0 != 0;
         } else {
@@ -389,16 +400,16 @@ void Unk_f141a0(void* a0) {
     u32 v9 = *self->field_1d8;
     u32 v10;
     switch (v9) {
-    case 0: {
-        v10 = 0;
-        break;
-    }
-    case 2: {
-        v10 = 0xa;
-        break;
-    }
-    default:
-        return;
+        case 0: {
+            v10 = 0;
+            break;
+        }
+        case 2: {
+            v10 = 0xa;
+            break;
+        }
+        default:
+            return;
     }
     self->field_90 = v10;
 }
@@ -414,26 +425,28 @@ u32 Unk_f15960(void* a0, void* a1) {
         u32 r1 = Unk_766da0(r0, static_cast<u8>(p0->field_160), &p0->field_164, &l0, nullptr);
         if (r1 != 3) {
             switch (r1) {
-            case 0: {
-                u32 v0 = l0;
-                *p1_ = v0;
-                Unk_5cfaf0_Name l1(("LEARN_SKILL"));
-                {
-                    Unk_239a418_Ref<void> l2((self->field_98->field_40->vf10(self->field_1d8->field_158)));
-                    Unk_12fafe0(&l1, v0, &l2);
+                case 0: {
+                    u32 v0 = l0;
+                    *p1_ = v0;
+                    Unk_5cfaf0_Name l1(("LEARN_SKILL"));
+                    {
+                        Unk_239a418_Ref<void> l2(
+                            (self->field_98->field_40->vf10(self->field_1d8->field_158)));
+                        Unk_12fafe0(&l1, v0, &l2);
+                    }
+                    return 2;
                 }
-                return 2;
-            }
-            case 1:
-                *p1_ = l0;
-                return r1;
-            default:
-                continue;
+                case 1:
+                    *p1_ = l0;
+                    return r1;
+                default:
+                    continue;
             }
         }
         Unk_f15960_Self_1d8* p1 = self->field_1d8;
         u32 v1 = p1->field_160;
-        if (v1 == Unk_764b40(static_cast<Unk_239a418*>(self->field_98->field_40->vf10(p1->field_158)))) {
+        if (v1 ==
+            Unk_764b40(static_cast<Unk_239a418*>(self->field_98->field_40->vf10(p1->field_158)))) {
             return 0;
         }
         Unk_f15960_Self_1d8* p2 = self->field_1d8;
@@ -463,7 +476,11 @@ void Unk_f16990(void* a0) {
         Unk_f16990_Result* p3 = p2->field_0;
         p2 = p3;
     }
-    Unk_239a418_Ref<Unk_f16990_Self_0_68_60_38> p4(reinterpret_cast<const Unk_239a418_Ref<Unk_f16990_Self_0_68_60_38>&>(p1->field_38));
+    Unk_239a418_Ref<Unk_f16990_Self_0_68_60_38> p4(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_f16990_Self_0_68_60_38>&>(p1->field_38));
     Unk_1313580(p4.m_ptr, 0, p0->field_98->field_40->vf10(p0->field_1d8->field_158));
-    Unk_1315b90(p4.m_ptr, 1, Unk_764b40(static_cast<Unk_239a418*>(p0->field_98->field_40->vf10(p0->field_1d8->field_158))), 3, 0, 1);
+    Unk_1315b90(p4.m_ptr, 1,
+                Unk_764b40(static_cast<Unk_239a418*>(
+                    p0->field_98->field_40->vf10(p0->field_1d8->field_158))),
+                3, 0, 1);
 }

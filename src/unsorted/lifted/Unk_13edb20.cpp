@@ -1,17 +1,22 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_13f9140;
 struct Unk_17e9010_Result;
 struct Unk_66efd0;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -137,7 +142,11 @@ void Unk_13ef0a0(void*, void*, u64, u32, u32, u32, u32, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 void Unk_66efd0_update(Unk_66efd0*, u32);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -158,7 +167,8 @@ struct Unk_2771620_Scope {
 u64 Unk_13edb20(void* a0, void* a1) {
     Unk_13edb20_Self* self = static_cast<Unk_13edb20_Self*>(a0);
     Unk_13edb20_Arg1* p1_ = static_cast<Unk_13edb20_Arg1*>(a1);
-    Unk_13edb20_Self_84* p0 = *reinterpret_cast<Unk_13edb20_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
+    Unk_13edb20_Self_84* p0 =
+        *reinterpret_cast<Unk_13edb20_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
     u64 v0 = p1_->field_8;
     u64 v1 = p1_->field_18;
     u64 v2 = p1_->field_20;
@@ -167,7 +177,8 @@ u64 Unk_13edb20(void* a0, void* a1) {
     u32 v4 = l0.m_ptr->field_1c0;
     p0->field_320 = 0;
     if (Unk_13f9140_check(reinterpret_cast<const Unk_13f9140*>(p0))) {
-        Unk_13ef0a0(p0, Unk_24ba560->field_68, reinterpret_cast<u64>(p0), static_cast<u32>(v0), static_cast<u32>(v1), static_cast<u32>(v2), v4 - 1, v3 != 0);
+        Unk_13ef0a0(p0, Unk_24ba560->field_68, reinterpret_cast<u64>(p0), static_cast<u32>(v0),
+                    static_cast<u32>(v1), static_cast<u32>(v2), v4 - 1, v3 != 0);
     }
     return 0;
 }

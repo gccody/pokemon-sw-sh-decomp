@@ -19,7 +19,12 @@ struct Unk_7ce070_Self {
     u8 _6a[0x2];
     u8 field_6c[0x2];
     u8 field_6e;
-    union { u8 field_6f; struct { u8 field_6f_0 : 4, field_6f_4 : 2, field_6f_6 : 1, : 1; }; };
+    union {
+        u8 field_6f;
+        struct {
+            u8 field_6f_0 : 4, field_6f_4 : 2, field_6f_6 : 1, : 1;
+        };
+    };
     u8 _70[0x10];
     u64 field_80;
     u8 _88[0x8];
@@ -74,7 +79,8 @@ u8 Unk_7fc2f0(const Unk_7fc430_Party*);
 // 0x71007ce070
 void Unk_7ce070(void* a0, void* a1, u32 a2) {
     Unk_7ce070_Self* self = static_cast<Unk_7ce070_Self*>(a0);
-    Unk_1453ab0(static_cast<Unk_1453a90_Object*>(self->field_a8), static_cast<Unk_239a418_Allocator*>(a1), a2);
+    Unk_1453ab0(static_cast<Unk_1453a90_Object*>(self->field_a8),
+                static_cast<Unk_239a418_Allocator*>(a1), a2);
     self->field_68 = a2;
     self->field_6e = Unk_1453cd0_getField1(static_cast<const Unk_1453cd0*>(self->field_a8));
     self->field_6f_0 = Unk_1453cb0_get(static_cast<const Unk_1453cb0*>(self->field_a8));

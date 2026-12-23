@@ -1,17 +1,22 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_1365920;
 struct Unk_17e9010_Result;
 struct Unk_239a418_Allocator;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -228,7 +233,11 @@ Unk_1043a20_Local58 Unk_1045110(u64, void*, void*, void*, u32, void*);
 void Unk_1350770(u64, u32, u32, void*);
 void Unk_12fac60(void*, void*);
 void Unk_1350010(u64, void*, void*, u32, u32);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -296,7 +305,7 @@ u64 Unk_1043a20(void* a0, void* a1, void* a2) {
     }
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1043a20_Self_70_48*>(&r0->field_48)->vf2();
-        label0:;
+    label0:;
         p1 = self->field_70;
         if (p1 != nullptr) {
             reinterpret_cast<Unk_1043a20_Self_70_48*>(&p1->field_48)->vf3();
@@ -339,7 +348,8 @@ u64 Unk_1043a20(void* a0, void* a1, void* a2) {
         if (p9 != nullptr) {
             reinterpret_cast<Unk_1043a20_Arg2_0_48*>(&p9->field_48)->vf2();
         }
-        new (&l2) Unk_1043a20_Local58(Unk_1045110(reinterpret_cast<u64>(p6), p7, &l0, &l1, 3, self->field_c8));
+        new (&l2) Unk_1043a20_Local58(
+            Unk_1045110(reinterpret_cast<u64>(p6), p7, &l0, &l1, 3, self->field_c8));
         p10 = l1;
         if (p10 != nullptr) {
             reinterpret_cast<Unk_1043a20_Arg2_0_48*>(&p10->field_48)->vf3();
