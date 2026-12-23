@@ -8,22 +8,29 @@
 
 void operator delete(void* ptr) noexcept;
 
+inline int Unk_17b8310_Length(const char* string) {
+    int length = 0;
+    while (*string++) {
+        ++length;
+    }
+    return length;
+}
+
 // Copies at most size - 1 characters and terminates the copy. Returns the
 // source's length.
-static int Unk_17b8310_CopyName(char* dst, const char* src, int size) {
+inline int Unk_17b8310_CopyName(char* dst, const char* src, int size) {
     const char* cur = src;
     while (--size && *cur) {
         *dst++ = *cur++;
     }
     *dst = '\0';
-    while (*cur != '\0') {
-        cur++;
-    }
-    return static_cast<int>(cur - src);
+    return static_cast<int>(cur - src) + Unk_17b8310_Length(cur);
 }
 
 struct Unk_17b8310_Entry {
     Unk_17b8310_Entry(Unk_17b8310_TextureInfo* info, bool owned) : info(info), owned(owned) { name[0] = '\0'; }
+
+    bool HasSlot() const { return info->field_8.IsValid(); }
 
     Unk_179cc10_ListNode link;
     char name[0x80];
@@ -63,56 +70,54 @@ static T* Unk_17b8310_Add(Unk_179cc10_List* list, const char* name, bool owned) 
     return info;
 }
 
-// NON_MATCHING: the name copy's trailing strlen loop: the original keeps it guarded (rotated), clang here makes it one post-increment loop
 // 0x71017b8310
 nn::ui2d::ResourceTextureInfo* Unk_17b8310(Unk_179cc10_List* list, const char* name) {
     return Unk_17b8310_Add<nn::ui2d::ResourceTextureInfo>(list, name, true);
 }
 
-// NON_MATCHING: the name copy's trailing strlen loop: the original keeps it guarded (rotated), clang here makes it one post-increment loop
 // 0x71017b8420
 Unk_24430f0* Unk_17b8420(Unk_179cc10_List* list, const char* name, bool owned) {
     return Unk_17b8310_Add<Unk_24430f0>(list, name, owned);
 }
 
-// NON_MATCHING: the name copy's trailing strlen loop: the original keeps it guarded (rotated), clang here makes it one post-increment loop
 // 0x71017b8540
 nn::ui2d::RenderTargetTextureInfo* Unk_17b8540(Unk_179cc10_List* list, const char* name, bool owned) {
     return Unk_17b8310_Add<nn::ui2d::RenderTargetTextureInfo>(list, name, owned);
 }
 
-// NON_MATCHING: the original keeps the erase's end() check after the match; clang folds it here, as the loop condition implies it
 // 0x71017b8680
 void Unk_17b8680(Unk_179cc10_List* list, Unk_17b8310_TextureInfo* info) {
-    for (Unk_179cc10_ListNode* node = list->begin(); list->end() != node; node = node->next) {
+    Unk_179cc10_ListNode* node = list->begin();
+    if (list->end() == node) return;
+    do {
         Unk_17b8310_Entry* entry = reinterpret_cast<Unk_17b8310_Entry*>(node);
         if (entry->info == info) {
+            u64 memory = reinterpret_cast<u64>(entry);
             list->erase(node);
-            Unk_179cd30(reinterpret_cast<u64>(entry));
+            Unk_179cd30(memory);
             return;
         }
-    }
+        node = node->next;
+    } while (list->end() != node);
 }
 
-// NON_MATCHING: where &info->field_8 is computed: the original adds it in the call's block (into the vptr load), clang here in the check's
 // 0x71017b86d0: calls `callback` for the owned infos without a slot.
 void Unk_17b86d0(Unk_179cc10_List* list, Unk_17b8310_Callback callback, void* userData) {
     for (Unk_179cc10_ListNode* node = list->begin(); list->end() != node; node = node->next) {
         Unk_17b8310_Entry* entry = reinterpret_cast<Unk_17b8310_Entry*>(node);
-        if (entry->owned && !entry->info->field_8.IsValid()) {
+        if (entry->owned && !entry->HasSlot()) {
             Unk_17b8310_TextureInfo* info = entry->info;
             callback(&info->field_8, info->vf8(), userData);
         }
     }
 }
 
-// NON_MATCHING: where &info->field_8 is computed: the original adds it in the call's block (into the vptr load), clang here in the check's
 // 0x71017b8770: calls `callback` for the owned infos with a slot, and clears
 // their slots.
 void Unk_17b8770(Unk_179cc10_List* list, Unk_17b8310_Callback callback, void* userData) {
     for (Unk_179cc10_ListNode* node = list->begin(); list->end() != node; node = node->next) {
         Unk_17b8310_Entry* entry = reinterpret_cast<Unk_17b8310_Entry*>(node);
-        if (entry->owned && entry->info->field_8.IsValid()) {
+        if (entry->owned && entry->HasSlot()) {
             Unk_17b8310_TextureInfo* info = entry->info;
             callback(&info->field_8, info->vf8(), userData);
             entry->info->field_8.Invalidate();
