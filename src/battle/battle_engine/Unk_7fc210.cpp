@@ -14,7 +14,6 @@ void Unk_7fc210(Unk_7fc430_Party* self, Unk_7ee6b0* poke) {
 }
 
 // 0x71007fc230
-// NON_MATCHING: the inner loop computes the slot address before reloading the count
 void Unk_7fc230(Unk_7fc430_Party* self) {
     u32 i = 0;
     u32 index = 0;
@@ -23,10 +22,14 @@ void Unk_7fc230(Unk_7fc430_Party* self) {
             index++;
         } else {
             u8 j = index;
-            Unk_7ee6b0* poke = self->field_0[j];
-            for (; j < self->field_30 - 1; j++)
+            Unk_7ee6b0** slot = &self->field_0[j];
+            Unk_7ee6b0* poke = *slot;
+            while (j < self->field_30 - 1) {
                 self->field_0[j] = self->field_0[j + 1];
-            self->field_0[j] = poke;
+                j++;
+                slot = &self->field_0[j];
+            }
+            *slot = poke;
         }
     }
 }
