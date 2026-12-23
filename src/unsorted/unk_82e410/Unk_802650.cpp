@@ -91,12 +91,8 @@ void Unk_802870(Unk_802660_Self* self, u8 value) {
     }
 }
 
-// NON_MATCHING: addressing: the original keeps &field_f4[value] in one
-// register (a pre-indexed load, then a store through it); this loads and stores
-// through [self + value, #0xf4] and zero-extends value separately.
 // 0x71008028d0
-void Unk_8028d0(void* self_, u8 value) {
-    Unk_802660_Self* self = static_cast<Unk_802660_Self*>(self_);
+void Unk_8028d0(Unk_802660_Self* self, u8 value) {
     if (Unk_802ac0(self, value)) {
         self->field_f4[value] = 0;
         if (!Unk_802940(self, value) && self->field_14e < 30)

@@ -83,9 +83,9 @@ void Unk_7f1cd0_set(Unk_7f1cd0* self);
 
 void Unk_8006e0(void* self, u8 arg1, u8 arg2);
 void Unk_8002a0(void* self, u8 arg1, u64 arg2);
-void Unk_7ffbd0(void* self, u32 arg1, void* arg2);
-void Unk_7ffce0(void* self, u32 arg1, u32 arg2);
-void Unk_7ffe50(void* self, u32 arg1, u8 arg2);
+bool Unk_7ffbd0(Unk_7ee6b0_Field* self, u32 slot, const u64* packed);
+bool Unk_7ffce0(Unk_7ee6b0_Field* self, u32 slot, u32 value);
+bool Unk_7ffe50(Unk_7ee6b0_Field* self, u32 slot, u8 id);
 bool Unk_8021d0(void* self, u8 arg1, u8 arg2, u32 arg3);
 void Unk_7eb130(void* self, u8 arg1, u8 arg2, u32 arg3);
 void Unk_802ff0(void* self, u8 pokeId);

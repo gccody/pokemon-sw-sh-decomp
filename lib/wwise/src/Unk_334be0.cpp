@@ -106,13 +106,12 @@ void Unk_334be0_T::Unk_3350e0() {
     nn::os::UnlockMutex(&field_1c0.field_0);
 }
 
-// NON_MATCHING: the original shares one more instruction between the two lookups' exits
 // 0x71003351b0
 Unk_3476d0_Obj* Unk_3351b0(void* self, u32 id, u32 type) {
     Unk_334be0_T* index = static_cast<Unk_334be0_T*>(self);
-    if (type != 0)
-        return index->field_38.GetAndAddRef(id);
-    return index->field_0.GetAndAddRef(id);
+    if (type == 0)
+        return index->field_0.GetAndAddRef(id);
+    return index->field_38.GetAndAddRef(id);
 }
 
 // The first or the second table, by type.
