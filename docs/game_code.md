@@ -4712,6 +4712,12 @@ References and what's made to be held by one:
   members are set in their order, whatever order the stores have. What records the allocation (8 to 0x20) comes
   after it. The option `between` tries a class between T and the base, which has the first members: clang drops
   the store of its vptrs, and T's are then stored after these members.
+- **The memory of a new object** (`raw_memory`, placed.py). An allocator's function returns `void*`. Its result cast
+  to T is written by T's members, where +0 of a base's subobject and of its first member are two addresses, so
+  clang doesn't keep `mov x0, x21 ; str x9, [x0, #0x48]!` for the reference made of it after the constructor.
+  With the cast (`{"raw_memory": True}`) it does. A null path with a copy of the constructor (`mov x0, xzr ; bl
+  Base::Base()`, often up to a trap) is LLVM's call site splitting: the pointer that was tested is the very one
+  the constructor is called with, a `T*` of the class that is made (`{"raw_memory": "own"}`).
 - **The order of a constructor's statements** (`arranged.py`). Members with initialisers of their own, those of a
   parent whose vptrs were dead and assignments in the body aren't in the order of their offsets, and the code shows
   little of it. From the near misses `arrange` moves one statement at a time and keeps what helps. It does the

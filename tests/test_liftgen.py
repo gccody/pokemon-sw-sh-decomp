@@ -37,6 +37,7 @@ from lift.shape import Shaper
 from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
+from lift.placed import raw_memory
 from lift.refs import CLASS, null_copies
 from lift.rows import with_rows
 from lift.bundles import with_defaults
@@ -3540,6 +3541,40 @@ def test_new_object_whose_constructor_was_inlined(monkeypatch):
     assert "struct Unk_5000 : Unk_3000 {" in text
     _, func = in_scope(body, [], monkeypatch, callees, {"inlined": False}, got={slot: BASE + VTABLE})
     assert "Unk_3000();" in func
+    # used as its base afterwards, whose members then are what records the allocation, and what T reads of it
+    use = BASE + 0x4000
+    callees |= {use: Sig("Unk_4000", ["Unk_3000*"]), CALLEE: Sig("Unk_2000", [], ret="Unk_3000*")}
+    body = [*body[:-1], ldr_x(9, 20, 8), str_x(9, 20, 0x40), body[-1]]
+    after = [0xAA1403E0, bl(8 + len(PUSH) + len(body) + len(POP), use)]
+    text, func = in_scope(body, after, monkeypatch, callees, got={slot: BASE + VTABLE})
+    assert re.search(r"new \(\w+\) Unk_5000\(\);", func) and "Unk_4000(" in func, func
+    assert "field_40 = field_8;" in text and "    u64 field_8;\n    Unk_3000* field_10;\n" in text, text
+    # which are in the class for its first vptr, where it has several
+    d = Decls()
+    d.structs["Unk_3000"] = x = StructDecl()
+    x.vt, x.items = ((0, 2), (0x48, 4)), {0x10: (8, "Unk_3000* field_10")}
+    assert "struct Unk_3000;\nstruct Unk_3000_0 {" in d.text()
+
+
+def raw(own):
+    d = Decls()
+    d.structs["Unk_1"] = x = StructDecl()
+    x.virt[2] = "virtual Unk_3000* vf2(u64, u64);"
+    d.structs["Unk_5000"] = y = StructDecl()
+    y.base = "Unk_3000"
+    d, text = raw_memory(d, """    Unk_3000* r0;
+    r0 = p0->vf2(0x98, 8);
+    new (r0) Unk_5000();
+    Unk_3000* r1 = p0->vf3(8, 8);
+""", own)
+    assert d.structs["Unk_1"].virt[2] == "virtual void* vf2(u64, u64);" and "= p0->vf3" in text
+    return text
+
+
+def test_memory_of_a_new_object():
+    assert "Unk_3000* r0;\n    r0 = static_cast<Unk_3000*>(p0->vf2(0x98, 8));" in raw(False)
+    assert "Unk_5000* r0;\n    r0 = static_cast<Unk_5000*>(p0->vf2(0x98, 8));" in raw(True)
+    assert raw_memory(Decls(), "    Unk_3000* r0 = p0->vf2(0x98, 8);\n    return r0;\n") is None
 
 
 def test_name_moved_into_a_member(helpers, monkeypatch):
