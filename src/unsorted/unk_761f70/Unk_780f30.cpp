@@ -22,11 +22,9 @@ PKMN_OFFSET_ASSERT(Unk_277a178_Owner, field_18, 0x18);
 // A static of the TU, set up by its static initialiser (0x71007812d0).
 extern Unk_277a178_Owner Unk_277a178 __attribute__((visibility("hidden")));
 
-// Three fields packed into 16 bits (0x7100780fe0).
+// Three fields packed into 16 bits (0x7100780fe0): 4 bits, then 6 and 6.
 struct Unk_780fe0_Packed {
-    u16 field_0 : 4;
-    u16 field_4 : 6;
-    u16 field_a : 6;
+    u16 field_0;
 };
 static_assert(sizeof(Unk_780fe0_Packed) == 2, "Unk_780fe0_Packed");
 
@@ -59,19 +57,15 @@ u8 Unk_780fb0(u32 index) {
 }
 
 // 0x7100780fe0
-// NON_MATCHING: Unk_7814e0.h gives Unk_781c40 a u8 return, so this masks it
-// (tst #0xff) before the test and keeps the pieces in other registers; the
-// original tests all 32 bits (cbz w0): its callee returns a 32-bit type.
 Unk_780fe0_Packed Unk_780fe0(u32 index) {
     Unk_277a178.field_0->Unk_7816f0(index);
-    Unk_780fe0_Packed packed = {};
-    u8 first = Unk_277a178.field_0->Unk_781c40();
-    packed.field_0 = first;
+    u32 first = Unk_277a178.field_0->Unk_781c40();
+    u16 bits = first & 0xf;
     if (first != 0) {
-        packed.field_4 = Unk_277a178.field_0->Unk_781d00();
-        packed.field_a = Unk_277a178.field_0->Unk_781ca0();
+        bits |= (Unk_277a178.field_0->Unk_781d00() << 4) & 0x3f0;
+        bits |= Unk_277a178.field_0->Unk_781ca0() << 10;
     }
-    return packed;
+    return {bits};
 }
 
 // 0x7100781040
