@@ -73,6 +73,52 @@ def built_for_calls(shape, own, only_ask=False):
     return bool(gone)
 
 
+def constructed(shape):
+    """The same where the function is the constructor of an object that's built for a call: `f(X(K))` of an
+    `X(const u32&)`. The slot may hold other things at other times."""
+    real, done = shape.resolve, False
+    calls = {v.n: b for b in shape.f.blocks for v in b.ops}
+
+    def statement(v):
+        """The call that the object v is built for; v itself for an effect."""
+        while v.n not in calls and v.op in ("temp", "copy") and len(v.uses) == 1:
+            v = v.uses[0]
+        return v
+    for t in [v for v in shape.all if v.op == "temp" and v.imm[1] == "construct" and len(v.uses) == 1]:
+        c, params = statement(t), shape.env.callee(t.imm[2]).params
+        if c.n not in calls or len(params) != len(t.a):
+            continue
+        b = calls[c.n]
+        for i, (x, p) in enumerate(zip(t.a, params)):
+            loc, ty = real(x), p.removeprefix("const ").removesuffix("&")
+            if loc.op != "local" or p != f"const {ty}&" or ty not in WIDTHS:
+                continue
+
+            def writes(v, loc=loc, ty=ty):
+                return v.op == "store" and len(v.a) == 2 and real(v.a[0]) is loc and real(v.a[1]) is not loc and v.imm[:2] == (0, WIDTHS[ty])
+            users = [v for v in shape.all if v is not t and (any(real(y) is loc for y in v.a) or v.sret is loc)]
+            users = {u.n: u for u in map(statement, users)}
+            here = {z: [v for v in z.ops if v.n in users] for z in shape.f.blocks}
+            k = b.ops.index(c)
+            m = next((v for v in reversed(b.ops[:k]) if v.n in users), None)
+            after = next((v for v in b.ops[k:] if v.n in users), None)
+            if m is None or not writes(m) or after is not None and not writes(after) or any(n not in calls for n in users) \
+                    or any(vs and not writes(vs[0]) for vs in here.values()) or any(
+                        v.op != "load" and not (v.op == "store" and real(v.a[0]).op == "local") for v in b.ops[b.ops.index(m) + 1:k]):
+                continue
+            t.a = list(t.a)
+            t.a[i] = r = Val("rvalue", [m.a[1]], 8, ty, blk=b)
+            r.n, r.pc = t.n - 0.25 + i / 1000, t.pc
+            shape.all.append(r)
+            b.ops.remove(m)
+            if len(users) > 1:          # it shared its slot with a variable whose scope had ended
+                shape.renewed.add(loc.n)
+                shape.outlived.add(loc.n)
+                shape.regains = True
+            done = True
+    return done
+
+
 def webs(shape):
     """Gives a local whose uses fall apart into blocks that don't reach each other one variable for each."""
     blocks = shape.f.blocks

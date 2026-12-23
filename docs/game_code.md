@@ -4372,6 +4372,28 @@ control flow:
 - **Bytes in order** (`byte_by_byte` in `tools/lift/order.py`). A number stored
   byte by byte into a packet is stored in the order of the bytes: the byte that
   needs no shift only seems to come second.
+- **NEX's core lock** (`tools/lift/corelocks.py`). `Unk_ScopedCoreLock lock;`
+  (lib/nex's `InstanceTable.h`) is all inlined: the instance's lookup, two
+  null checks and a virtual call, and another one where its scope ends. The
+  scope is a block unless the unlock is all that comes before the function
+  returns. clang merges the ways out of the block in one unlock and tells them
+  apart afterwards by a number: each gets its own again.
+- **Operands and arguments in place.** A member that's read before a call in
+  the same condition, `a->x != 0 && f(a)`, needs no local. A constant stored
+  for an `X(const u32&)` is written in it, `f(X(0x8001000a))`, even where the
+  slot holds other variables at other times (`constructed` in
+  `tools/lift/webs.py`). An object that shares its slot has a block of its own only
+  where all of its uses are in one list of statements: `r = f(); if (!r) { r =
+  g(); ...` is one `r`.
+- **Which arm the source has first** (`as_laid` in `tools/lift/shape.py`).
+  A comparison with a number tells it. With A next, `cmp #2 ; b.hi B` is
+  `if (n < 3) { A } else { B }` and `cmp #3 ; b.lo B` is `if (n >= 3) { A }
+  else { B }`. `cmp #3 ; b.hs B` is neither: clang had B next and a branch to
+  A, `if (!(n < 3)) { B } else { A }`, and laid A there afterwards. `!(n < 3)`
+  isn't `n >= 3` to it. After a `sub`, `x - 2 >= 3` in that form was
+  `!(x >= 2 && x <= 4)`. An `abort()` follows the same rule.
+- **A switch with one answer**, `case 1: case 2: case 4: return true;`, may be
+  a bit test of a constant, `0xb >> (x - 1) & 1`.
 - **What came before the call** (`tools/lift/early.py`). `sxtw x20, w0` before
   the next call is an `s64` local set from an `s32` result; an argument made
   wider before an address to its left has a local too. The stores that fill a

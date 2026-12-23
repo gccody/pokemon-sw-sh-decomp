@@ -92,6 +92,7 @@ VARIANTS = [
     {"consts": "wide"},
     {"consts": "narrow"},
     {"orient": False},
+    {"laid": False, "spans": False},
     {"bytes": False},
     {"undup": False},
     {"neat": False, "orient": False},
