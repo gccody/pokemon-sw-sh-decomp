@@ -12,8 +12,6 @@ namespace pia {
 namespace transport {
 
 // 0x710173d9d0
-// NON_MATCHING: the original shifts the id inside the search loop (cmp w11,
-// w0, lsr #24); this hoists the shift out of it.
 void ProtocolManager::Unk_173d9d0(u32 id) {
     List::iterator end = m_List.end();
     for (List::iterator it = m_List.begin(); it != end; ++it) {
@@ -22,12 +20,12 @@ void ProtocolManager::Unk_173d9d0(u32 id) {
             continue;
         }
         if (!protocol->vf11()) {
-            u32 protocolId = protocol->vf3().value;
+            Unk_173db30_arg1 protocolId = protocol->vf3();
             s32 count = field_4c;
             if (count != 0) {
                 s32 i;
                 for (i = 0; i < count; ++i) {
-                    if (field_29[i] == protocolId >> 24) {
+                    if (field_29[i] == protocolId.GetKind()) {
                         break;
                     }
                 }
@@ -49,7 +47,7 @@ void ProtocolManager::Unk_173d9d0(u32 id) {
 
 // 0x710173db30
 Protocol* ProtocolManager::Unk_173db30(Unk_173db30_arg1 id, u8 type) {
-    if (static_cast<u8>(id.value >> 24) != type) {
+    if (id.GetKind() != type) {
         return nullptr;
     }
     List::iterator end = m_List.end();
