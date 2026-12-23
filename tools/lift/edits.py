@@ -14,6 +14,8 @@ from itertools import permutations
 
 from .conditions import parts
 
+from . import sums
+
 INTS = ("u32", "s32", "u64", "s64", "bool", "u8", "u16", "s8", "s16")
 SAME = {"u8": ("bool", "s8"), "bool": ("u8",), "s8": ("u8", "bool"), "u16": ("s16",), "s16": ("u16",), "u32": ("s32", "f32"),
         "s32": ("u32", "f32"), "f32": ("u32",), "u64": ("s64", "void*"), "s64": ("u64", "void*"), "void*": ("u64",)}
@@ -214,6 +216,8 @@ def lines_changed(lines, start: int):
         for m in re.finditer(r"static_cast<[us]\d+>\(", x):
             e = side(x, m.end(), 1)
             put(i, i + 1, [x[:m.start()] + x[m.end():e] + x[e + 1:]])
+        for m in sums.ARGUMENT.finditer(x):         # a member's address, computed anew
+            put(i, i + 1, [x[:m.start()] + sums.written(m) + x[m.end():]])
     for us in blocks(lines):
         if not us or us[-1][1] <= start:
             continue

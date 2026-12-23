@@ -4892,6 +4892,12 @@ References and what's made to be held by one:
   loop that destroys the elements keeps a block for the pointer to free
   (`b.eq ; ... ; mov x1, x21`) with libc++'s code, not with the same statements in
   place. The loop's body becomes the destructor of an element class.
+  Where a function that takes the allocator too destroys each element, the vector's allocator has
+  that function as its `destroy`, and the vector is a member of its class (in a union, so that it's destroyed where the
+  code does).
+- **A member's address computed anew** (`tools/lift/sums.py`, `{"sums": True}`, and a small change).
+  An address that's written the same way twice stays in a register, and a load of the member goes
+  through it. Where the original adds it up again, the later one is `reinterpret_cast<u64>(this) + 0x850`.
 - **A reference that takes over another object** (`tools/lift/assigned.py`, `{"moves": True}`).
   `field = f()` drops the member's own reference after the call and reads the
   result out of the stack only then: `Unk_Assign(slot, f())`. For a new object,

@@ -215,7 +215,7 @@ if ($o != nullptr) {{
 $t $p = $l.field_0;
 $s = $p;
 """
-LOADED = Pattern(f"""{LOADING}if ($p != nullptr) {{
+KEPT = f"""if ($p != nullptr) {{
     {COUNTED.replace("vf3", "vf2") % "$p"}
    ?u64 $v = $c;
     if ($d != 0 || $e != 0) {{
@@ -223,8 +223,14 @@ LOADED = Pattern(f"""{LOADING}if ($p != nullptr) {{
     }}
    ?Unk_5e26a0(reinterpret_cast<Unk_239a418*>($P));
     {COUNTED % "$p"}
-}}
-""")
+"""
+# the second: what the holder has then is read
+LOADED = [Pattern(f"{LOADING}{KEPT}}}"), Pattern(f"""{LOADING}?$z $Y;
+{KEPT}    $t $q = $s;
+    $r = $q;
+}} else {{
+    $r = nullptr;
+}}""")]
 # the same where the caller hears of what's missing. Of two ways to load, clang keeps one drop, of `$K`
 FAILED = [Pattern(f"""{LOADING}if ($p == nullptr) {{
    ?$y;
@@ -419,10 +425,12 @@ def loads(text: str) -> str:
         pad = m["pad"]
         call = f"Unk_Load<{'true' if m['P'] else 'false'}>({', '.join([h[0], m['F'], loader, *args[1:]])})"
         if not fails:
-            return "\n".join([*out, f"{pad}{call};"])
+            r = m.groupdict().get("r")
+            return "\n".join([*out, *([f"{pad}{m['z']} {m['Y']};"] if r and m["z"] else []), f"{pad}{call};", *([f"{pad}{r} = {m['s']};"] if r else [])])
         out += [f"{pad}if (!{call}) {{", *(f"{pad}    {m[x]};" for x in "yz" if m[x]), f"{pad}    {re.search(r'return.*;', m[0])[0]}", f"{pad}}}"]
         return "\n".join([*out, *([f"{pad}{m['K']} = kept;"] if "K" in m.groupdict() else [])])
-    text = replaced(text, LOADED, one)
+    for p in LOADED:
+        text = replaced(text, p, one)
     new = old = level(text)
     for p in FAILED:
         new = replaced(new, p, lambda m: one(m, True))

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import functools
 import gc
 import json
 import multiprocessing
@@ -62,7 +63,8 @@ from lift.made import with_made  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
 from lift.spelled import spelled, spellings  # noqa: E402
-from lift.unvector import HEADER as VECTOR_HEADER, unvector  # noqa: E402
+from lift.sums import summed  # noqa: E402
+from lift.unvector import HEADER as VECTOR_HEADER, OWN, OWN_TEXT, SIZE as VECTOR_SIZE, from_itself, unvector, vector_members  # noqa: E402
 
 ENV: Env | None = None
 SYMS = None
@@ -202,6 +204,8 @@ VARIANTS = [
     {"loads": False},
     {"slotted": False},
     {"members": False},
+    {"sums": True},
+    {"sums": True, "unvector": True},
     {"moves": True},
     {"moves": True, "inside": True},
     {"counts": False},
@@ -452,6 +456,7 @@ def lift(addr: int, opts=None):
                 if opts.get("members", True):
                     r = with_callables(*r)
             r = with_vectors(addr, *r) if opts.get("unvector") else r
+            r = with_sums(*r) if opts.get("sums") else r
             return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
         except edits.Gone:
             raise LiftError("changes of another text") from None
@@ -570,11 +575,32 @@ def with_callables(decls, func: str):
     return decls, func
 
 
+def with_sums(decls, func: str):
+    """The function with the members' addresses that it passes on after another use written as sums (lift/sums.py)."""
+    arrays = {(s, o) for s, d in decls.structs.items() for o, (n, x) in d.items.items() if x.endswith("]") or n == 0}
+    return decls, summed(func, arrays, callmembers.classes(func))
+
+
 def with_own_slots(decls, func: str):
     """The function with its parameters passed on by reference as they are, not copied for a cast of their value."""
     for f in [m[1] for x in decls.ext.values() if (m := re.search(r"\b(\w+)\(const char\* const&\)", x))]:
         func = re.sub(rf"\b{f}\(reinterpret_cast<const char\*>\((a\d+)\)\)", rf"{f}(reinterpret_cast<const char* const&>(\1))", func)
     return decls, func
+
+
+@functools.cache
+def shared_names() -> frozenset[str]:
+    """What the vectors' allocator's header defines, and those that it includes."""
+    seen, todo, out = set(), [VECTOR_HEADER.strip('"')], set()
+    while todo:
+        p = ROOT / "src" / todo.pop()
+        if p in seen or not p.exists():
+            continue
+        seen.add(p)
+        text = p.read_text()
+        out |= set(re.findall(r"^(?:struct|class) (\w+)(?: final)?(?: : .*)? ?(?:\{|$)", text, re.M))
+        todo += re.findall(r'^#include "(.+)"', text, re.M)
+    return frozenset(out)
 
 
 def with_vectors(addr: int, decls, func: str):
@@ -585,12 +611,39 @@ def with_vectors(addr: int, decls, func: str):
     for k, b in decls.bodies.items():
         bodies[k], more = unvector(b, f"{prefix}_{len(bodies)}")
         elements |= more
-    if elements:
-        decls.includes |= {"<vector>", VECTOR_HEADER}
-        decls.bodies = {**elements, **bodies}
-        os = (ROOT / "include/nn/os.h").read_text()         # which that header includes
-        decls.ext = {k: x for k, x in decls.ext.items()
-                     if not ((m := re.match(r"namespace nn \{ namespace os \{ [^(]*?(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", os))}
+    if not elements:
+        return decls, func
+    decls.includes.add("<vector>")
+    decls.bodies = {**elements, **bodies}
+    texts, found = {None: func, **decls.bodies}, {}
+    for k, b in texts.items():
+        texts[k], more = vector_members(b, callmembers.classes(b))
+        if k in elements and more:
+            texts[k] = from_itself(texts[k])
+        found |= more
+    func = texts.pop(None)
+    decls.bodies = texts
+    for (s, at), vector in found.items():
+        if s not in decls.structs:
+            raise LiftError("a vector in a class that isn't declared")
+        callmembers.retyped(decls.structs[s], at, VECTOR_SIZE, f"union {{\n        {vector} field_{at:x};\n    }}")
+        e = re.search(r"\w+", vector.removeprefix("std::vector<"))[0]
+        put = decls.bodies.pop(e)
+        known = [x for x in decls.ext.values() if (m := re.search(r"\b(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", put)]
+        decls.raw[f"{e}_Vector"] = "\n".join([*known, put])
+    if set(shared_names()) & {*decls.structs, *decls.raw} or "nn::os::TlsSlot" in decls.types or "GetCurrentThread(" in func:
+        def own(x):
+            return x.replace("Unk_2771620_Allocator<", f"{OWN}<")
+        func = own(func)
+        decls.bodies = {k: own(x) for k, x in decls.bodies.items()}
+        decls.raw = {OWN: OWN_TEXT} | {k: own(x) for k, x in decls.raw.items()}
+        for x in decls.structs.values():
+            x.items = {o: (n, own(y)) for o, (n, y) in x.items.items()}
+        return decls, func
+    decls.includes.add(VECTOR_HEADER)
+    os = (ROOT / "include/nn/os.h").read_text()         # which that header includes
+    decls.ext = {k: x for k, x in decls.ext.items()
+                 if not ((m := re.match(r"namespace nn \{ namespace os \{ [^(]*?(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", os))}
     return decls, func
 
 

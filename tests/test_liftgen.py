@@ -5313,3 +5313,74 @@ def test_callables_are_assigned_as_members():
     # something else is known to be in what it holds
     d.items = {0xD0: (8, "u64 field_d0"), 0x100: (8, "u64 field_100")}
     assert callmembers.members(got.replace("v0 = field_d8", "v0 = field_100"), {"Unk_1": d})[1] == {}
+
+
+def test_holders_load_and_read_what_they_have():
+    from lift.holders import held
+
+    def indent(t):
+        return "".join("    " + x for x in t.splitlines(True))
+    text = ("{\n" + HOLDER_LOAD + "    Unk_1_A_68* p9;\n    if (p3 != nullptr) {\n" + indent(HOLDER_KEPT + HOLDER_VF3)
+            + "        Unk_1_A_68* p8 = self->field_68;\n        p9 = p8;\n    } else {\n        p9 = nullptr;\n    }\n    g(p9);\n}")
+    assert held(text)[0] == ("{\n    Unk_1_A_68* p9;\n    Unk_Load<false>(&self->field_60, Unk_2, Unk_24ba738, 0, a1);\n"
+                             "    p9 = self->field_68;\n    g(p9);\n}")
+
+
+def test_members_addresses_as_sums():
+    from lift.sums import ARGUMENT, summed, written
+
+    text = "Unk_1::~Unk_1() {\n    u64 v0 = field_90;\n    f(field_80);\n    g(reinterpret_cast<Unk_2*>(field_80), v0);\n    h(&field_90, field_a0);\n}"
+    got = summed(text, {("Unk_1", 0x80)}, {"this": "Unk_1"})
+    assert "    f(field_80);\n    g(reinterpret_cast<Unk_2*>(reinterpret_cast<u64>(this) + 0x80), v0);\n" in got
+    assert "    h(reinterpret_cast<void*>(reinterpret_cast<u64>(this) + 0x90), field_a0);\n" in got
+    m = ARGUMENT.search("    f(reinterpret_cast<u64>(p1->field_850));")
+    assert written(m) == "reinterpret_cast<u64>(p1) + 0x850"
+    # one of them is a small change
+    assert text.replace("h(&field_90", "h(reinterpret_cast<void*>(reinterpret_cast<u64>(this) + 0x90)") in small_changes(text)
+
+
+def test_vectors_whose_allocator_destroys_and_loops_that_test_first():
+    from lift.unvector import from_itself, unvector, vector_members
+
+    end = """        void* p5 = p0->field_c0;
+        p0->field_c8 = p2;
+        p0->field_d8->vf3(p5, p0->field_d0 - reinterpret_cast<u64>(p5), 8);
+"""
+    text = f"""void Unk_1(void* a0) {{
+    void* p2 = p0->field_c0;
+    p0->field_e8 = 0;
+    if (p2 == nullptr) {{
+        return;
+    }}
+    void* p3 = p0->field_c8;
+    if (p3 != p2) {{
+        void* p4 = p3;
+        do {{
+            Unk_5(reinterpret_cast<u64>(&p0->field_d8), static_cast<u8*>(p4) - 0x20);
+            p4 = static_cast<u8*>(p4) - 0x20;
+        }} while (p2 != p4);
+    }}
+{end.replace("        ", "    ")}}}"""
+    got, made = unvector(text, "Unk_1")
+    assert "p0->field_e8 = 0;\n    reinterpret_cast<std::vector<Unk_1_E0, Unk_1_E0_Allocator>*>(&p0->field_c0)->~vector();\n}" in got
+    assert "Unk_5(reinterpret_cast<u64>(this), p);" in made["Unk_1_E0"] and "u8 _0[0x20];" in made["Unk_1_E0"]
+    got, found = vector_members(got, {"p0": "Unk_7"})
+    assert "    p0->field_c0.~vector();" in got and found == {("Unk_7", 0xC0): "std::vector<Unk_1_E0, Unk_1_E0_Allocator>"}
+    # another address than the allocator's
+    assert unvector(text.replace("(&p0->field_d8)", "(&p0->field_e0)"), "Unk_1")[1] == {}
+    loop = f"""{{
+    Unk_6* p2 = p0->field_c0;
+    if (p2 != nullptr) {{
+        Unk_6* p3 = p0->field_c8;
+        Unk_6* p4 = p3;
+        while (p4 != p2) {{
+            Unk_6* p6 = reinterpret_cast<Unk_6*>(reinterpret_cast<u8*>(p4) - 0x70);
+            Unk_8(p6->field_18);
+            p4 = p6;
+        }}
+{end}    }}
+}}"""
+    got, made = unvector(loop, "Unk_1")
+    assert "~vector();" in got and "u8 _0[0x70];" in made["Unk_1_E0"]
+    d = from_itself(made["Unk_1_E0"])
+    assert "Unk_6* p6 = reinterpret_cast<Unk_6*>(this);" in d and "this + 1" not in d
