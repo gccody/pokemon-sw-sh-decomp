@@ -441,3 +441,56 @@ template void std::vector<Unk_23a2720, nn::nex::MemAllocator<Unk_23a2720>>::rese
 
 // 0x7101596730
 template void std::vector<Unk_23a2720, nn::nex::MemAllocator<Unk_23a2720>>::__push_back_slow_path(const Unk_23a2720&);
+
+inline void Read(nn::nex::ByteStream* s, List<Unk_244cbf8>& v) {
+    Unk_15935d0(s, &v);
+}
+inline void Read(nn::nex::ByteStream* s, List<Unk_244ccd8>& v) {
+    Unk_1594710(s, &v);
+}
+
+// 0x710158d5a0
+void Unk_158d5a0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
+    List<Unk_244cbf8>* result = static_cast<List<Unk_244cbf8>*>(Unk_16340b0(context, 0));
+    if (result != nullptr) {
+        Read(s, *result);
+        if (s->m_error) {
+            return;
+        }
+    } else {
+        List<Unk_244cbf8> value;
+        Read(s, value);
+        if (s->m_error) {
+            return;
+        }
+    }
+    ReadResult<bool>(s, context, 1);
+}
+
+// 0x710158dd40
+void Unk_158dd40(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
+    List<Unk_244ccd8>* result = static_cast<List<Unk_244ccd8>*>(Unk_16340b0(context, 0));
+    if (result != nullptr) {
+        Read(s, *result);
+        if (s->m_error) {
+            return;
+        }
+    } else {
+        List<Unk_244ccd8> value;
+        Read(s, value);
+        if (s->m_error) {
+            return;
+        }
+    }
+    ReadResult<bool>(s, context, 1);
+}
+
+// 0x710158ea10
+void Unk_158ea10(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
+    ReadResult<Unk_23a2720>(s, context);
+}
+
+// 0x71015af830
+void Unk_15af830(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
+    ReadResult<Unk_23a2b20>(s, context);
+}
