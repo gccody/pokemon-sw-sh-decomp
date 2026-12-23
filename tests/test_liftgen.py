@@ -6810,3 +6810,60 @@ def test_vector_whose_copy_on_the_stack_is_used():
     assert parameters(insns, 0, 16, lambda t: []) == ["float32x4_t"]
     insns[1] = 4, "mov", ["x0", "x19"]
     assert parameters(insns, 0, 16, lambda t: []) == []
+
+
+def test_loop_whose_last_round_ends_the_function():
+    from lift.unrolled import applied, ways
+    text = "u64 Unk_1(void* a0) {\n" + "".join(f"    if (f(a0, {i}) == 3) {{\n        return {i};\n    }}\n" for i in range(4))
+    text += "    return f(a0, 4) == 3 ? 4 : 5;\n}\n"
+    assert ("last", "5") in ways("", text)
+    assert applied("", text, ("last", "5")) == ("u32 Unk_1(void* a0) {\n    for (u32 i = 0; i < 5; ++i) {\n        if (f(a0, i) == 3) {\n"
+                                                "            return i;\n        }\n    }\n    return 5;\n}\n")
+    # one that leaves where the others go on
+    text = "void Unk_1(void* a0) {\n" + "".join(f"    if (f(a0, {i}) != 0) {{\n        g(a0, {i});\n    }}\n" for i in range(4))
+    want = "void Unk_1(void* a0) {\n    for (u32 i = 0; i < %d; ++i) {\n        if (f(a0, i) != 0) {\n            g(a0, i);\n        }\n    }\n%s}\n"
+    assert applied("", text + "    if (f(a0, 4) == 0) {\n        return;\n    }\n    g(a0, 4);\n}\n", "all") == want % (5, "")
+    other = "    if (f(a0, 4) == 0) {\n        return;\n    }\n    g(a0, 9);\n"
+    assert applied("", text + other + "}\n", "all") == want % (4, other)
+
+
+def test_local_that_a_loop_goes_through_is_an_array():
+    from lift.unrolled import arrayed
+    own = SimpleNamespace(items={o: (1, f"s8 field_{o:x}") for o in (0, 1, 2)})
+    text = """void Unk_1(void* a0) {
+    Unk_1_Local4 l0;
+    for (u32 i = 0; i < 3; ++i) {
+        (&l0.field_0)[i] = f(a0, i);
+    }
+    g(&l0, l0.field_2);
+}
+"""
+    _, func = arrayed(SimpleNamespace(structs={"Unk_1_Local4": own}), text)
+    assert "    s8 l0[3];\n" in func and "        l0[i] = f(a0, i);\n" in func and "g(reinterpret_cast<Unk_1_Local4*>(l0), l0[2]);" in func
+
+
+def test_call_through_a_reference_that_may_be_null():
+    from lift.throughrefs import through
+    head = "void Unk_1(void* a0) {\n" + SELF_IS_A0
+    counted_up = "        reinterpret_cast<T_48*>(&p1->field_48)->vf2();\n        p1->vf14(3);\n        reinterpret_cast<T_48*>(&p1->field_48)->vf3();\n"
+    text = head + "    T* p1 = self->field_10;\n    if (p1 != nullptr) {\n" + counted_up + "    } else {\n        p1->vf14(3);\n    }\n}\n"
+    want = head + "    Unk_239a418_Ref<T>(reinterpret_cast<const Unk_239a418_Ref<T>&>(self->field_10)).m_ptr->vf14(3);\n}\n"
+    assert through(text) == want
+    trap = "    T* p1 = self->field_10;\n    if (p1 == nullptr) {\n        __builtin_trap();\n    }\n" + counted_up.replace("        ", "    ")
+    assert through(head + trap + "}\n") == want
+    for other in (text.replace("    }\n}\n", "    }\n    g(p1);\n}\n"), text.replace("        p1->vf14(3);\n    }\n}", "        p1->vf14(4);\n    }\n}")):
+        assert through(other) == other
+    # the reference is there already
+    made = head + "    Unk_239a418_Ref<T> p1(self->Get());\n"
+    text = made + "    if (p1.m_ptr != nullptr) {\n        u8 v1 = l0;\n        p1.m_ptr->vf14(v1);\n    } else {\n        u8 v2 = l0;\n        p1.m_ptr->vf14(v2);\n    }\n}\n"
+    assert through(text) == made + "    u8 v1 = l0;\n    p1.m_ptr->vf14(v1);\n}\n"
+
+
+def test_bytes_that_virtual_functions_take():
+    # x0->vf2(a1), a1 a byte
+    words = [0xF9400008, 0xF9400902, 0x12001C21, 0xD61F0040]
+    decls, _ = lift(words, ["void*", "u32"])
+    assert "vf2(u8)" in decls or "vf2(u32)" in decls
+    if "vf2(u8)" in decls:
+        assert "vf2(u32)" in lift(words, ["void*", "u32"], opts={"vargs": "u32"})[0]
+        assert "vf2(bool)" in lift(words, ["void*", "u32"], opts={"vargs": "bool"})[0]

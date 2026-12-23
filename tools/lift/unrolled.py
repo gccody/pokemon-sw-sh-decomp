@@ -313,9 +313,45 @@ def lasts(lines: list[str], b: int, body: list[str], steps: dict[int, int], roun
         if (f"field_{n:x}" if body[p].startswith("field_") else hex(n) if n > 9 else str(n)) not in there:
             return []
     out = dict.fromkeys(m[1] for ln in tail if (m := re.search(r"\breturn ([\w-]+);", ln)))
+    for p, d in steps.items():
+        if p > 1 and body[p - 2:p] == ["return", " "] and body[p + 1:p + 2] == [";"]:       # `return i;`, and the count behind it
+            n = number(body[p]) + d * (rounds + 1)
+            out[hex(n) if n > 9 else str(n)] = None
     if any(re.search(r"\breturn [^;]* ", ln) or re.search(r"\breturn !?\w+\(", ln) for ln in tail) or {*out} & {"true", "false"}:
         out |= {"false": None, "true": None}
     return [k for k in out if re.fullmatch(r"true|false|nullptr|-?\d+|0x[0-9a-f]+", k)]
+
+
+def nested(lines: list[str], leaves: str) -> list[str]:
+    """The statements with `if (!c) { rest }` for `if (c) { return; } rest`, where the return is what they end with."""
+    for k in range(len(lines) - 2):
+        if (m := re.fullmatch(r"( *)if \((.*)\) \{", lines[k])) and lines[k + 1] == f"{m[1]}    {leaves}" and lines[k + 2] == m[1] + "}":
+            n = next((j for j in range(k + 3, len(lines)) if not lines[j].startswith(m[1])), len(lines))
+            if n == k + 3 or n < len(lines) and lines[n].strip() != "}":
+                return lines
+            rest = nested(["    " + ln for ln in lines[k + 3:n]], leaves)
+            return [*lines[:k], f"{m[1]}if ({opposite(m[2])}) {{", *rest, m[1] + "}", *lines[n:]]
+    return lines
+
+
+def behind(lines: list[str], b: int, body: list[str], steps: dict[int, int], rounds: int) -> list[str] | None:
+    """The function's end without another round, if that's what the lines from b are: its tests leave the function."""
+    end = [ln for ln in lines[b:] if ln]
+    if len(end) < 4 or end[-1] != "}" or "return" in body:
+        return None
+    leaves = end[-2].strip() if re.fullmatch(r"    return\b.*;", end[-2]) else "return;"
+    keep = end[-2:] if leaves != "return;" or end[-2] == "    return;" else end[-1:]
+    have = [t for ln in nested(end[:-len(keep)], leaves) for t in [*TOKEN.findall(ln.strip()), "\n"]]
+    want = list(body)
+    for p, d in steps.items():
+        n = number(body[p]) + d * rounds
+        want[p] = f"field_{n:x}" if body[p].startswith("field_") else hex(n) if n > 9 or body[p][:2] == "0x" else str(n)
+    names: dict[str, str] = {}
+    given = {m[1] for ln in "".join(body).split("\n") if (m := DECLARES.match(" " + ln))}
+    if not same(want, have, names) or any(x != y and x not in given for x, y in names.items()) or any(
+            x != y and x not in names for x, y in zip(want, have)):
+        return None
+    return [*keep, ""]
 
 
 def before(lines: list[str], a: int, b: int, body: list[str], steps: dict[int, int], rounds: int) -> tuple[int, list[str]] | None:
@@ -359,7 +395,10 @@ def rolled(decls: str, func: str, which: int = 0, sums: bool = True, last: str |
             return None
         rounds += 1
         lines[b:] = [f"    return {last};", "}", ""]
-    if (r := before(lines, a, b, body, steps, rounds)) is not None:
+    elif (r := behind(lines, b, body, steps, rounds)) is not None:
+        rounds += 1
+        lines[b:] = r
+    if (r := before(lines, a, b, body, steps, found[which][4])) is not None:
         a, body, rounds = *r, rounds + 1
     if (r := stepping(have, text, body, steps)) is None:
         return None
@@ -396,7 +435,24 @@ def applied(decls: str, func: str, which) -> str:
         if (r := rolled(decls, func)) is None:
             break
         func = r
+    gives = re.findall(r"\breturn (.*);", func)
+    if re.match(r"\n*u64 ", func) and "i" in gives and all(x == "i" or re.fullmatch(r"\d+|0x[0-9a-f]{1,8}", x) for x in gives):
+        func = func.replace("u64", "u32", 1)
     return func
+
+
+def local_array(func: str, obj: str, kind: str, s) -> str | None:
+    """The function with the local struct `obj` of equal members as an array, which clang doesn't align to 8."""
+    if not re.search(rf"^ +{kind} {obj};$", func, re.M) or 0 not in s.items:
+        return None
+    size, first = s.items[0]
+    ty = first.removesuffix(" field_0")
+    if not size or not re.fullmatch(r"\w+", ty) or any(v != (size, f"{ty} field_{o:x}") or o % size for o, v in s.items.items()):
+        return None
+    func = re.sub(rf"^( +){kind} {obj};$", rf"\1{ty} {obj}[{len(s.items)}];", func, flags=re.M)
+    func = re.sub(rf"\(&{obj}\.field_0\)(?=\[)", obj, func)
+    func = re.sub(rf"\b{obj}\.field_([0-9a-f]+)\b", lambda m: f"{obj}[{int(m[1], 16) // size}]", func)
+    return re.sub(rf"&{obj}\b(?!\[)", f"reinterpret_cast<{kind}*>({obj})", func)
 
 
 def arrayed(decls, func: str):
@@ -412,6 +468,9 @@ def arrayed(decls, func: str):
         for obj, x in dict.fromkeys(re.findall(r"\(&(\w+)(?:->|\.)(field_[0-9a-f]+)\)\[i\]", "\n".join(texts[k:end]))):
             c = re.search(rf"\b(\w+)\*? {obj}(?: = |[;,)])", func)
             s = c and (d or decls).structs.get(c[1])
+            if x == "field_0" and s and (t := local_array("\n".join(texts), obj, c[1], s)):
+                texts = t.split("\n")
+                continue
             at = int(x[6:], 16)
             if not s or at not in s.items or not (size := s.items[at][0]) or not s.items[at][1].endswith(f" {x}"):
                 continue
@@ -430,7 +489,7 @@ def arrayed(decls, func: str):
                 for o in gone:
                     t = re.sub(rf"\bfield_{o:x}\b(?!\[)", f"{x}[{(o - at) // size}]", t)
                 texts[j] = t
-    return (decls, func) if d is None else (d, "\n".join(texts))
+    return d or decls, "\n".join(texts)
 
 
 def split(cond: str, op: str) -> list[str]:
