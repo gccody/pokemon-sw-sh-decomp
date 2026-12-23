@@ -114,10 +114,24 @@ PKMN_OFFSET_ASSERT(Unk_1585020_Cache, m_checksum, 0x158);
 PKMN_SIZE_ASSERT(Unk_1585020_Cache, 0x160);
 
 struct Unk_1592a80_T {
-    u64 _0;
+    u8 field_0;
+    u8 field_1;
+    u8 field_2;
+    u8 field_3;
+    u8 field_4;
+    u8 field_5;
+    u8 field_6;
+    u8 field_7;
 };
 struct Unk_1592d10_T {
-    u64 _0;
+    u8 field_0;
+    u8 field_1;
+    u8 field_2;
+    u8 field_3;
+    u8 field_4;
+    u8 field_5;
+    u8 field_6;
+    u8 field_7;
 };
 
 class Unk_1585020_Listener {
