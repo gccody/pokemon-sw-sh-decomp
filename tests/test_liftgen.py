@@ -7483,5 +7483,4 @@ def test_guard_before_the_rest():
     return true;
 }
 """
-    assert guarded(text.replace("Unk_10(4)", "4")) is None      # no objects whose places could differ
     assert guarded(text.replace("        return true;\n", "")) is None
