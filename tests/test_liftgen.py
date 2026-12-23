@@ -94,6 +94,11 @@ class Env:
     def copied_result(self, t):
         return None
 
+    results = {}        # address -> what its callers show its result to be
+
+    def result_width(self, t):
+        return self.results.get(t)
+
     def signature(self, t):
         return self.callees[t].reads()
 
@@ -6151,7 +6156,7 @@ def test_narrow_parameters_of_callees(monkeypatch):
     row = types.SimpleNamespace(status="O", name="_Z10Unk_71f3a0Pvj")
     e.by_addr, e.sizes, e.narrow, e.widths, e.given = {0x71f3a0: row}, {0x71f3a0: 8}, {}, {}, set()
     e.untyped = lambda a, plain=False: Sig("Unk_71f3a0", ["void*", "u32"])
-    e.wider, e.typed, e.dem = {}, set(), None
+    e.wider, e.typed, e.dem, e.lacks, e.calls, e.passed = {}, set(), None, {}, {}, {}
     e.reader = types.SimpleNamespace(params=lambda a: None)
     at = BASE + 0x71f3a0
     e.img = b""
@@ -6164,7 +6169,7 @@ def test_narrow_parameters_of_callees(monkeypatch):
 
 
 def test_callees_tried_with_narrow_parameters(monkeypatch):
-    calls = types.SimpleNamespace(narrower=lambda t: {0x500: {1: ("bool", "u8")}, 0x600: {}, 0x700: {2: ("u16",)}}[t])
+    calls = types.SimpleNamespace(narrower=lambda t: {0x500: {1: ("bool", "u8")}, 0x600: {}, 0x700: {2: ("u16",)}}[t], told=lambda t: {})
     monkeypatch.setattr(liftgen, "ENV", calls)
     monkeypatch.setattr(liftgen, "called_addresses", lambda a: {0x700, 0x600, 0x500})
     best = [0.7, b"", types.SimpleNamespace(f=types.SimpleNamespace(addr=ADDR)), "", {"flip": 1}]
@@ -6464,6 +6469,35 @@ def test_switch_on_an_enum_of_a_byte():
     assert "enum class Unk_1_Kind16 : u16 {" in enumerated("struct Unk_2 {\n    u16 field_4;\n};\n", member, BASE + 0x1)[0]
 
 
+def test_what_callers_read_of_a_result():
+    from lift.returned import behind, width
+    call = 0x94000000
+    assert behind([call, 0x12001C08], 0) == {"8"}                               # and w8, w0, #0xff
+    assert behind([call, 0x2A0003F3, call, 0x6B33011F, RET], 0) == {"8"}        # mov w19, w0 ; bl ; cmp w8, w19, uxtb
+    assert behind([call, 0x2A0003E1, call, 0x7100043F], 0) == set()             # w1 is another value after a call
+    assert behind([call, 0x7100081F], 0) == {"w"} == behind([call, 0xB9000260], 0)      # cmp w0, #2 ; str w0, [x19]
+    assert behind([call, 0x12003C08, 0x36000040], 0) == {"16", "1"}             # and w8, w0, #0xffff ; tbz w0, #0
+    assert width({"8": 9, "w": 1}) == "u8" and width({"16": 1}) == "u16" and width({"8": 9, "w": 10}) == "u32"
+    assert width({"8": 1, "w": 1}) is None is width({"1": 4})
+
+
+def test_result_as_wide_as_other_callers_show(monkeypatch):
+    # f(g()), f's parameter a u8: nothing here says what g returns
+    words = [bl(0, CALLEE), bl(1, CALLEE + 16), RET]
+    callees = {CALLEE: Sig("Unk_2000", []), CALLEE + 16: Sig("Unk_2010", ["u8"], ret="void")}
+    decls, _ = lift(words, [], callees=callees)
+    assert "u32 Unk_2000();" in decls
+    monkeypatch.setattr(Env, "results", {CALLEE: "u8"})
+    decls, _ = lift(words, [], callees=callees)
+    assert "u8 Unk_2000();" in decls
+    # and w8, w0, #0xff ; f(w8): a u8, unless the others say that it's more
+    words = [bl(0, CALLEE), 0x12001C00, bl(2, CALLEE + 16), RET]
+    callees[CALLEE + 16] = Sig("Unk_2010", ["u32"], ret="void")
+    assert "u8 Unk_2000();" in lift(words, [], callees=callees)[0]
+    monkeypatch.setattr(Env, "results", {CALLEE: "u32"})
+    assert "u32 Unk_2000();" in lift(words, [], callees=callees)[0]
+
+
 def test_variables_of_which_the_low_bits_are_read():
     from lift.smallvars import groups, small
     text = """    u32 v0 = r0 * 5;
@@ -6498,3 +6532,53 @@ def test_count_that_one_arm_steps():
     other = text.replace("        l0[static_cast<u8>(v0)] = g(p0);\n        v1 = v0 + 1;\n", "        v1 = v0;\n").replace("else {\n        v1 = v0;", "else {\n        v1 = v0 + 1;")
     assert appended(other) == "    if (!f(p0)) {\n        ++v0;\n    }\n    h();\n"
     assert appended(text.replace("h();", "h(v0);")) == text.replace("h();", "h(v0);")
+
+
+def test_what_callers_pass():
+    from lift.returned import passed, told
+    # ldrb w1 ; bl 100 ; and w8, w0, #0xff ; mov w1, w8 ; bl 100 ; mov w0, w19 ; bl 200
+    words = [0x39400261, bl(1, ADDR + 0x100), 0x12001C08, 0x2A0803E1, bl(4, ADDR + 0x100), 0x2A1303E0, bl(6, ADDR + 0x200), RET]
+    img = struct.pack(f"<{len(words)}I", *words)
+    seen = passed(img, [(0, len(img))], len(img), lambda a: {0: "u16", 19: "u8"}, lambda a: "u8" if a == 0x100 else None)
+    assert seen == {0x100: {0: {"u16": 1, "u8": 1}, 1: {"8": 1}}, 0x200: {0: {"u8": 1}}}
+    assert told({"u8": 2}, "u32") == "u8" and told({"u8": 2, "u16": 1}, "u32") == "u16" and told({"u8": 2, "8": 1}, "u32") is None
+    assert told({"8": 1}, "u8") == "u32" == told({"16": 1}, "u16") and told({"8": 1, "u8": 1}, "u8") is None is told({}, "u32")
+
+
+def test_masked_result_converted_as_an_int():
+    # and w8, w0, #0xffff ; scvtf s0, w8: g() returns more than a u16
+    words = [bl(0, CALLEE), 0x12003C08, 0x1E220100, RET]
+    callees = {CALLEE: Sig("Unk_2000", [])}
+    decls, body = lift(words, [], callees=callees)
+    assert "u32 Unk_2000();" in decls and "static_cast<f32>(static_cast<s32>(static_cast<u16>(Unk_2000())))" in body
+    words[2] = 0x1E230100       # ucvtf
+    assert "u16 Unk_2000();" in lift(words, [], callees=callees)[0]
+
+
+def test_sum_of_16_bits():
+    # w8 = a0->field_4 - w1, a0->field_6 += w8
+    words = [0x79400808, 0x4B010108, 0x79400C09, 0x0B080128, 0x79000C08, RET]
+    assert "field_6 += static_cast<u16>(self->field_4 - a1);" in lift(words, ["void*", "u32"])[1]
+    words[3] = 0x0B090108
+    assert "static_cast<u16>(" not in lift(words, ["void*", "u32"])[1]
+
+
+def test_parameters_that_a_name_lacks(monkeypatch):
+    from lift import env
+    e = object.__new__(env.Env)
+    row = types.SimpleNamespace(status="U", name="_Z10Unk_71f3a0Pv")
+    e.by_addr, e.sizes, e.narrow, e.widths, e.given = {0x71f3a0: row}, {0x71f3a0: 8}, {}, {}, set()
+    e.untyped = lambda a, plain=False: Sig("Unk_71f3a0", ["void*"])
+    e.wider, e.typed, e.dem, e.lacks, e.passed = {}, set(), None, {}, {}
+    e.reader = types.SimpleNamespace(params=lambda a: None)
+    at = BASE + 0x71f3a0
+    e.img = b""
+    monkeypatch.setattr(env.A, "decode", lambda *_: [(at, "and", ["w8", "w1", "#0xff"]), (at + 4, "ret", [])])
+    e.calls = {0x71f3a0: [(0x100, {0: sigs.MOVE_X, 1: sigs.MOVE_W}, sigs.ANY, None)]}
+    assert e.told(at) == {1: "u8"}                      # every caller passes it, and the code reads a byte
+    e.give(((at, ((1, "u8"),)),))
+    assert e.own(at).params == ["void*", "u8"] and e.symbol(at) == "_Z10Unk_71f3a0Pvh" and e.longer() == ((0x71f3a0, 1, "u8"),)
+    e.give(())
+    assert e.longer() == ()
+    row.status, e.lacks, e.calls = "O", {}, {}          # one that matches reads what its name says
+    assert e.told(at) == {}

@@ -5186,8 +5186,18 @@ References and what's made to be held by one:
   its cases moved, one after the other, for as long as the code gets closer.
 - **Switches over an `enum class : u8`** (`tools/lift/enumerated.py`, `{"enumerated": True}`): the same code as a `u8`'s in nearly all
   functions, except where the promotion to `int` leaves another mask.
+- **Results as wide as other callers show** (`tools/lift/returned.py`, `env.result_width`, off with `{"results": False}`). One caller that
+  masks a result (`and w8, w0, #0xff`) can't tell a `u8` function from a `u32` one of which it takes the low byte, but all callers
+  together can: a `u32`'s test with a mask is `tst w0, #0xfe`, and somebody stores or compares the whole word. A masked value that's
+  converted with `scvtf` is an `int` or `u32`, too: a `u16`'s own conversion is `ucvtf`, a cast to `s32` between or not.
+- **Parameters as wide as other callers show** (`returned.passed`, `env.told`). Nobody extends the `u8` that it passes on for a parameter that
+  is one, and everybody does for a `u32`. What the calls show is tried with `given` before the types that the callee's code allows.
+  Parameters that a placeholder's name lacks, because every caller passes them or its code reads them (`env.lacking`), are tried the
+  same way: `mov w1, w20` in front of a call that seems to take one argument.
 - **Variables of which the low bits are read** (`tools/lift/smallvars.py`, `{"small": False}` or the number of one group): a local that every use
   casts to `u8` or `u16`, with those it's copied from and to, is one.
+- **A sum of 16 bits** (`add w8, w9, w8`, w9 a `u16` just loaded, w8 a difference): clang puts a promoted load second (`w8, w9`), unless it
+  could do the sum in 16 bits, so the difference was a `u16` first: `field += static_cast<u16>(a - b)`.
 - **A count that one arm steps** (`appended` in `tools/lift/posts.py`, `{"appended": True}`): `if (f(p)) { list[n++] = g(p); }`, which leaves
   a second variable for the count behind the `if`.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
