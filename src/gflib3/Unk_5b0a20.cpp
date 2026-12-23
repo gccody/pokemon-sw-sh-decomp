@@ -17,11 +17,12 @@ namespace {
 template <class T>
 Unk_2398848_Id Unk_Find(const Unk_2398848_Vector<T>& entries, const Unk_8a9570_Name& name) {
     size_t i = 0;
-    for (; entries.size() > i; ++i) {
+    s32 index = 0;
+    for (; entries.size() > i; ++i, ++index) {
         if (entries[i].field_8.field_0 == name.field_0)
-            return {true, static_cast<u32>(i)};
+            return {true, static_cast<u32>(index)};
     }
-    return {false, static_cast<u32>(i)};
+    return {false, static_cast<u32>(index)};
 }
 
 // What the callable at +0x130 is handed when a u32 changes (as
@@ -83,11 +84,6 @@ u32 Unk_2398848::vf7() {
 }
 
 // 0x71005b0cc0, 0x71005b0ef0 (its thunk from +0x48)
-// NON_MATCHING: block layout only. The original keeps three return blocks
-// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
-// #1` there); this branches from the empty test into the not-found return and
-// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
-// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf8(const Unk_8a9570_Name& name) {
     return Unk_Find(field_68, name);
 }
@@ -122,11 +118,6 @@ u32 Unk_2398848::vf12() {
 }
 
 // 0x71005b0d50, 0x71005b1430 (its thunk from +0x48)
-// NON_MATCHING: block layout only. The original keeps three return blocks
-// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
-// #1` there); this branches from the empty test into the not-found return and
-// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
-// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf13(const Unk_8a9570_Name& name) {
     return Unk_Find(field_98, name);
 }
@@ -137,21 +128,11 @@ const Unk_8a9570_Name& Unk_2398848::vf14(const Unk_2398848_Id& id) {
 }
 
 // 0x71005b0dc0, 0x71005b1970 (its thunk from +0x48)
-// NON_MATCHING: block layout only. The original keeps three return blocks
-// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
-// #1` there); this branches from the empty test into the not-found return and
-// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
-// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf18(const Unk_8a9570_Name& name) {
     return Unk_Find(field_c8, name);
 }
 
 // 0x71005b0e30, 0x71005b1e70 (its thunk from +0x48)
-// NON_MATCHING: block layout only. The original keeps three return blocks
-// (no entries: `mov w8, wzr` and its own copy of the return; found: `mov w0,
-// #1` there); this branches from the empty test into the not-found return and
-// hoists the found flag's `mov w0, #1` above the loop. Slot 6 (0x71005b0a20)
-// inlines the same search and matches. Its thunk from +0x48 is the same.
 Unk_2398848_Id Unk_2398848::vf23(const Unk_8a9570_Name& name) {
     return Unk_Find(field_f8, name);
 }
