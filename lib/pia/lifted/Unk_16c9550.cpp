@@ -333,7 +333,7 @@ void Unk_16d2350(void*);
 void Unk_16cf550(void*);
 void Unk_16cf400(void*, void*);
 u32 Unk_1749da0_get(const Unk_1749da0*);
-void Unk_16cfe10(void*, void*, u32);
+void Unk_16cfe10(void*, void*, bool);
 bool Unk_1653890(const Unk_1653890_arg0*);
 bool Unk_1749ee0_check(const Unk_1749ee0*);
 void Unk_16d0220(void*, void*);
