@@ -397,7 +397,8 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_13109f0(void*, void*, u64, void*, u64, void*);
+struct Unk_13109f0_Element;
+void Unk_13109f0(void*, void*, u64, Unk_13109f0_Element*, u64, void*);
 void Unk_177e0b0(void*);
 extern u32 Unk_2771620;
 void Unk_1310d30(void*, void*, u64, void*, u64, void*);
@@ -519,7 +520,9 @@ void Unk_1310160(void* a0, void* a1, void* a2) {
     self->field_19098 = 0;
     self->field_19090 = nullptr;
     Unk_13109f0(&self->field_19050, p1_->vf2(8, 8), 1,
-                static_cast<Unk_Stride<0x8>*>(self->field_19090) + self->field_19098, 0, nullptr);
+                reinterpret_cast<Unk_13109f0_Element*>(
+                    static_cast<Unk_Stride<0x8>*>(self->field_19090) + self->field_19098),
+                0, nullptr);
     self->field_190b0 = 0;
     Unk_177e0b0(&self->field_58);
     self->field_16908 = p2_->field_0;

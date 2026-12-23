@@ -398,7 +398,9 @@ struct Unk_1174bf0_Self {
 PKMN_OFFSET_ASSERT(Unk_1174bf0_Self, field_390, 0x390);
 PKMN_OFFSET_ASSERT(Unk_1174bf0_Self, field_424, 0x424);
 PKMN_OFFSET_ASSERT(Unk_1174bf0_Self, field_430, 0x430);
-void* Unk_b4a5e0();
+struct Unk_23982a8 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 u64 Unk_59b170_call(const Unk_59b170*, u64);
 void Unk_59b1a0_call(const Unk_59b1a0*, u64, bool);
 void Unk_116c060(void*, u32);
@@ -444,7 +446,7 @@ void Unk_116c300(void* a0) {
             Unk_116c300_Self_10_60* p2 = p1->field_60;
             if (p2 != nullptr) {
                 void* r0 = p2->vf0();
-                void* r1 = Unk_b4a5e0();
+                void* r1 = Unk_23982a8::Unk_GetType();
                 if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                 static_cast<Unk_239a418_Type*>(r1))) {
                     p3 = nullptr;
@@ -491,7 +493,7 @@ Unk_116d6f0_Self* Unk_116d6f0(void* a0) {
                     Unk_116d6f0_Self_10_60* p2 = p1->field_60;
                     if (p2 != nullptr) {
                         void* r0 = p2->vf0();
-                        void* r1 = Unk_b4a5e0();
+                        void* r1 = Unk_23982a8::Unk_GetType();
                         if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                         static_cast<Unk_239a418_Type*>(r1))) {
                             p3 = nullptr;
@@ -549,7 +551,7 @@ void Unk_116d810(void* a0) {
             Unk_116d810_Self_10_60* p2 = p1->field_60;
             if (p2 != nullptr) {
                 void* r0 = p2->vf0();
-                void* r1 = Unk_b4a5e0();
+                void* r1 = Unk_23982a8::Unk_GetType();
                 if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                 static_cast<Unk_239a418_Type*>(r1))) {
                     p3 = nullptr;

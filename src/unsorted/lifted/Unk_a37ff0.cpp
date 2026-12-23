@@ -1030,11 +1030,15 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_a38580(void*, void*, u64, void*, u64, void*);
+struct Unk_a38580_Element;
+void Unk_a38580(void*, void*, u64, Unk_a38580_Element*, u64, void*);
 extern u32 Unk_2771620;
-void Unk_a66970(void*, void*, u64, void*, u64, void*);
-void Unk_a67bc0(void*, void*, u64, void*, u64, void*);
-void Unk_a68d40(void*, void*, u64, void*, u64, void*);
+struct Unk_a66970_Element;
+void Unk_a66970(void*, void*, u64, Unk_a66970_Element*, u64, void*);
+struct Unk_a67bc0_Element;
+void Unk_a67bc0(void*, void*, u64, Unk_a67bc0_Element*, u64, void*);
+struct Unk_a68d40_Element;
+void Unk_a68d40(void*, void*, u64, Unk_a68d40_Element*, u64, void*);
 
 // 0x7100a37ff0
 Unk_a37ff0_Result1* Unk_a37ff0(void*, void* a1, void* a2, void* a3) {
@@ -1113,9 +1117,9 @@ Unk_a37ff0_Result1* Unk_a37ff0(void*, void* a1, void* a2, void* a3) {
         if (r1->field_68 < static_cast<u64>(v1)) {
             abort();
         }
-        Unk_a38580(&r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8),
-                   static_cast<u64>(v1),
-                   reinterpret_cast<void*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
+        Unk_a38580(
+            &r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8), static_cast<u64>(v1),
+            reinterpret_cast<Unk_a38580_Element*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
     }
     new (r1) Unk_23c4fa8;
     Unk_a37ff0_Local80_30* p5 = l0.field_30;
@@ -1319,9 +1323,9 @@ Unk_a663e0_Result1* Unk_a663e0(void*, void* a1, void* a2, void* a3) {
         if (r1->field_68 < static_cast<u64>(v1)) {
             abort();
         }
-        Unk_a66970(&r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8),
-                   static_cast<u64>(v1),
-                   reinterpret_cast<void*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
+        Unk_a66970(
+            &r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8), static_cast<u64>(v1),
+            reinterpret_cast<Unk_a66970_Element*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
     }
     new (r1) Unk_23c5010;
     Unk_a663e0_Local80_30* p5 = l0.field_30;
@@ -1525,9 +1529,9 @@ Unk_a67630_Result1* Unk_a67630(void*, void* a1, void* a2, void* a3) {
         if (r1->field_68 < static_cast<u64>(v1)) {
             abort();
         }
-        Unk_a67bc0(&r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8),
-                   static_cast<u64>(v1),
-                   reinterpret_cast<void*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
+        Unk_a67bc0(
+            &r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8), static_cast<u64>(v1),
+            reinterpret_cast<Unk_a67bc0_Element*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
     }
     new (r1) Unk_23c5078;
     Unk_a67630_Local80_30* p5 = l0.field_30;
@@ -1704,9 +1708,9 @@ Unk_a687b0_Result1* Unk_a687b0(void*, void* a1, void* a2, void* a3) {
         if (r1->field_68 < static_cast<u64>(v1)) {
             abort();
         }
-        Unk_a68d40(&r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8),
-                   static_cast<u64>(v1),
-                   reinterpret_cast<void*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
+        Unk_a68d40(
+            &r1->field_60, r1->field_60->vf2(static_cast<u64>(v1) << 3, 8), static_cast<u64>(v1),
+            reinterpret_cast<Unk_a68d40_Element*>(r1->field_a0 + (r1->field_a8 << 3)), 0, nullptr);
     }
     new (r1) Unk_23c50e0;
     Unk_a687b0_Local80_30* p5 = l0.field_30;

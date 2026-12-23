@@ -4,8 +4,39 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
+struct Unk_27771d8 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+struct Unk_27771c8 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
+};
+struct Unk_23dc940 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
+        return &type;
+    }
+};
+struct Unk_23dd2b0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
+        return &type;
+    }
+};
+// 0x71013f67a0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
+struct Unk_27f0388 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23dd2b0::Unk_GetType());
+        return &type;
+    }
+};
+
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_13f67a0();
 
 class Unk_23ec6d0 {
 public:
@@ -14,7 +45,7 @@ public:
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual const Unk_239a418_Type* vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
@@ -61,8 +92,8 @@ public:
 };
 
 // 0x7100d5fdc0
-void Unk_23ec6d0::vf6() {
-    Unk_13f67a0();
+const Unk_239a418_Type* Unk_23ec6d0::vf6() {
+    return Unk_27f0388::Unk_GetType();
 }
 
 class Unk_23ec870 {
@@ -72,22 +103,22 @@ public:
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
+    virtual const Unk_239a418_Type* vf5();
 };
 
 // 0x7100d5fdf0
-void Unk_23ec870::vf5() {
-    Unk_13f67a0();
+const Unk_239a418_Type* Unk_23ec870::vf5() {
+    return Unk_27f0388::Unk_GetType();
 }
 
 class Unk_23ec8b0 {
 public:
-    virtual void vf0();
+    virtual const Unk_239a418_Type* vf0();
     virtual void vf1();
     virtual void vf2();
 };
 
 // 0x7100d5fe00
-void Unk_23ec8b0::vf0() {
-    Unk_13f67a0();
+const Unk_239a418_Type* Unk_23ec8b0::vf0() {
+    return Unk_27f0388::Unk_GetType();
 }

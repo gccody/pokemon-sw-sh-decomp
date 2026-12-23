@@ -308,7 +308,9 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 void Unk_d45cd0(f32, void*);
 float32x4_t Unk_971950(const Unk_e36820_Rotation&);
-Unk_239a418_Type* Unk_b4a5e0();
+struct Unk_23982a8 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 void Unk_59a520_set(Unk_59a520*, bool);
 
 // 0x7100d7f2a0
@@ -398,7 +400,7 @@ void Unk_d832a0(void* a0) {
     void* p6 = self->field_a0;
     Unk_d832a0_S0* p8;
     if (p6 != nullptr) {
-        Unk_d832a0_S0* p7 = Unk_LockWith<Unk_d832a0_S0, Unk_b4a5e0>(p6);
+        Unk_d832a0_S0* p7 = Unk_LockWith<Unk_d832a0_S0, Unk_23982a8::Unk_GetType>(p6);
         p8 = p7;
     } else {
         p8 = nullptr;

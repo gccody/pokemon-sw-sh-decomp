@@ -12,10 +12,21 @@
 
 #include "gflib3/Unk_Lock.h"
 
+struct Unk_2399bf0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
 // Its getter is out of line.
+// 0x7100b3a8e0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
 class Unk_23cf990 : public Unk_239a418 {
 public:
-    static const Unk_239a418_Type* Unk_GetType();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
 };
 
 struct Unk_619060_0;

@@ -196,8 +196,21 @@ struct Unk_de01e0_S3 {
     u64 field_50;
 };
 PKMN_OFFSET_ASSERT(Unk_de01e0_S3, field_50, 0x50);
+inline Unk_239a418_Type& Unk_239a418_RootType() {
+    static Unk_239a418_Type type(nullptr);
+    return type;
+}
+inline Unk_239a418_Type* Unk_239a418_GetType() {
+    static Unk_239a418_Type type(&Unk_239a418_RootType());
+    return &type;
+}
+// 0x7100ddf9b0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
 struct Unk_27dec10 {
-    static Unk_239a418_Type* Unk_GetType();
+    static Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
 };
 struct Unk_23f0b38 {
     static Unk_239a418_Type* Unk_GetType() {

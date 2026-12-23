@@ -298,7 +298,9 @@ struct Unk_2419690 {
         return &type;
     }
 };
-void* Unk_b4a5e0();
+struct Unk_23982a8 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 u64 Unk_59b250(Unk_59b250_Model*);
 void Unk_5b9120_setField0(Unk_5b9120*, u64);
 Unk_5b9220_Result* Unk_5b9220(const Unk_5b9220_Motion&);
@@ -374,7 +376,7 @@ u32 Unk_116c8d0(void* a0) {
             p2 = p1->field_60;
             if (p2 != nullptr) {
                 void* r0 = p2->vf0();
-                void* r1 = Unk_b4a5e0();
+                void* r1 = Unk_23982a8::Unk_GetType();
                 v2 = Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                 static_cast<Unk_239a418_Type*>(r1));
             } else {
@@ -451,7 +453,7 @@ u64 Unk_116cce0(void* a0) {
                 Unk_116cce0_Self_10_60* p2 = p1->field_60;
                 if (p2 != nullptr) {
                     void* r0 = p2->vf0();
-                    void* r1 = Unk_b4a5e0();
+                    void* r1 = Unk_23982a8::Unk_GetType();
                     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                     static_cast<Unk_239a418_Type*>(r1))) {
                         p3 = nullptr;
@@ -509,7 +511,7 @@ void Unk_116df70(void* a0, bool a1) {
         Unk_116df70_Self_10_60* p2 = p1->field_60;
         if (p2 != nullptr) {
             void* r0 = p2->vf0();
-            void* r1 = Unk_b4a5e0();
+            void* r1 = Unk_23982a8::Unk_GetType();
             if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                             static_cast<Unk_239a418_Type*>(r1))) {
                 p3 = nullptr;

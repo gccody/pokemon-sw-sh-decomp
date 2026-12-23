@@ -326,7 +326,9 @@ Unk_f2e130_Local28 Unk_e7eb10(u64, u32);
 void Unk_f248f0(void*, u64, u64, void*, u32);
 bool Unk_eb8e80(u64);
 void Unk_ffa4b0_set(Unk_ffa4b0*, u32, u64);
-Unk_239a418_Type* Unk_c3b970();
+struct Unk_2432a18 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 Unk_239a418_Ref<void> Unk_f1f030(void*);
 void Unk_1377ba0_call(Unk_1377ba0*, const Unk_1377ba0_arg1*, const Unk_1377ba0_arg2*);
 void Unk_1377d30_set(Unk_1377d30*);
@@ -409,7 +411,7 @@ void Unk_f30de0(void* a0) {
     Unk_f30de0_Local48_0* p4 = *reinterpret_cast<Unk_f30de0_Local48_0**>(&l0);
     Unk_f30de0_S0* p6;
     if (p4 != nullptr) {
-        Unk_f30de0_S0* p5 = Unk_LockWith<Unk_f30de0_S0, Unk_c3b970>(p4);
+        Unk_f30de0_S0* p5 = Unk_LockWith<Unk_f30de0_S0, Unk_2432a18::Unk_GetType>(p4);
         p6 = p5;
     } else {
         p6 = nullptr;
@@ -427,7 +429,7 @@ void Unk_f30de0(void* a0) {
     }
     Unk_f30de0_S2* p8;
     if (p4 != nullptr) {
-        Unk_f30de0_S2* p7 = Unk_LockWith<Unk_f30de0_S2, Unk_c3b970>(p4);
+        Unk_f30de0_S2* p7 = Unk_LockWith<Unk_f30de0_S2, Unk_2432a18::Unk_GetType>(p4);
         p8 = p7;
     } else {
         p8 = nullptr;

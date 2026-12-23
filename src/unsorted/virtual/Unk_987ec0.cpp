@@ -3,6 +3,7 @@
 // Placeholder classes, named after their vtables (Unk_<_ZTV address>): rename
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
+#include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23c44f8.h"
 #include "unsorted/Unk_23d4470.h"
 
@@ -19,12 +20,13 @@ Unk_23c2358::~Unk_23c2358() {}
 
 class Unk_23c2640 {
 public:
+    static const Unk_239a418_Type* Unk_GetType();
     virtual ~Unk_23c2640();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual const Unk_239a418_Type* vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
@@ -170,13 +172,14 @@ void Unk_23c2978::vf5() {
 
 class Unk_23c29c0 {
 public:
+    static const Unk_239a418_Type* Unk_GetType();
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6();
+    virtual const Unk_239a418_Type* vf6();
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();

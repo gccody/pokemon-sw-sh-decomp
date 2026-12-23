@@ -120,12 +120,14 @@ public:
 
 // The type getter of the objects Unk_d05060 looks for (0x71013f67a0, not
 // decompiled).
-const Unk_239a418_Type* Unk_13f67a0();
+struct Unk_27f0388 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
 
 // The field objects Unk_d05060 looks for, as it uses them.
 class Unk_13f67a0_Object : public Unk_13f1360_Object {
 public:
-    static const Unk_239a418_Type* Unk_GetType() { return Unk_13f67a0(); }
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_27f0388::Unk_GetType(); }
 
     u8 _1a8[0x390 - 0x1a8];
     u64 field_390;

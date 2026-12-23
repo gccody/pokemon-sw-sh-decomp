@@ -368,7 +368,7 @@ void Unk_f33c10(void* a0) {
     Unk_f33c10_Local38_0* p0 = l0.field_0;
     Unk_f33c10_S0* p2;
     if (p0 != nullptr) {
-        Unk_f33c10_S0* p1 = Unk_LockWith<Unk_f33c10_S0, Unk_c3b970>(p0);
+        Unk_f33c10_S0* p1 = Unk_LockWith<Unk_f33c10_S0, Unk_2432a18::Unk_GetType>(p0);
         p2 = p1;
     } else {
         p2 = nullptr;

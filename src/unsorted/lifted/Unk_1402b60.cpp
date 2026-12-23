@@ -70,7 +70,8 @@ struct Unk_1402b60_Arg1 {
     virtual void vf1();
     virtual void* vf2(u64, u32);
 };
-void Unk_1403100(void*, void*, u64, void*, u64, void*);
+struct Unk_1403100_Element;
+void Unk_1403100(void*, void*, u64, Unk_1403100_Element*, u64, void*);
 
 // 0x7101402b60
 Unk_2437648::Unk_2437648(void* a0, u32 a1) : Unk_239a418() {
@@ -89,6 +90,8 @@ Unk_2437648::Unk_2437648(void* a0, u32 a1) : Unk_239a418() {
     if (a1 == 0) {
         return;
     }
-    Unk_1403100(p0, p1_->vf2(static_cast<u64>(a1) << 3, 8), static_cast<u64>(a1),
-                static_cast<Unk_Stride<0x8>*>(field_f0) + field_f8, 0, nullptr);
+    Unk_1403100(
+        p0, p1_->vf2(static_cast<u64>(a1) << 3, 8), static_cast<u64>(a1),
+        reinterpret_cast<Unk_1403100_Element*>(static_cast<Unk_Stride<0x8>*>(field_f0) + field_f8),
+        0, nullptr);
 }

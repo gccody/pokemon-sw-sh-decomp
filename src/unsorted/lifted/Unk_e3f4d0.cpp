@@ -137,7 +137,8 @@ struct Unk_23d9770 {
         return &type;
     }
 };
-void Unk_e40470(void*, void*, u64, void*, u64, void*);
+struct Unk_e40470_Element;
+void Unk_e40470(void*, void*, u64, Unk_e40470_Element*, u64, void*);
 
 // 0x7100e3f4d0
 Unk_23f18e8::Unk_23f18e8() : Unk_239a418() {
@@ -156,8 +157,8 @@ Unk_23f18e8::Unk_23f18e8() : Unk_239a418() {
     field_88 = 0x1fffffffffffffff;
     field_c0 = p0;
     field_c8 = 0x1fffffffffffffff;
-    Unk_e40470(p1, p0->vf2(0x10, 8), 2, reinterpret_cast<void*>(field_100 + (field_108 << 3)), 0,
-               nullptr);
+    Unk_e40470(p1, p0->vf2(0x10, 8), 2,
+               reinterpret_cast<Unk_e40470_Element*>(field_100 + (field_108 << 3)), 0, nullptr);
     field_120 = 0;
 }
 

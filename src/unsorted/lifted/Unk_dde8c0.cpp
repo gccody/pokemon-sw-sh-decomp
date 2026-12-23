@@ -261,7 +261,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-void Unk_dde580(void*, void*, u64, void*, u64, void*);
+struct Unk_dde580_Element;
+void Unk_dde580(void*, void*, u64, Unk_dde580_Element*, u64, void*);
 inline Unk_23f0a88::Unk_23f0a88(void* a0) : Unk_239a418() {
     Unk_ddecb0_Arg1* p1_ = static_cast<Unk_ddecb0_Arg1*>(a0);
     field_a0 = 0;
@@ -276,8 +277,10 @@ inline Unk_23f0a88::Unk_23f0a88(void* a0) : Unk_239a418() {
     field_f0 = nullptr;
     field_f8 = 0;
     field_100 = 0;
-    Unk_dde580(p0, p1_->vf2(0x320, 8), 0x64, static_cast<Unk_Stride<0x8>*>(field_f0) + field_f8, 0,
-               nullptr);
+    Unk_dde580(
+        p0, p1_->vf2(0x320, 8), 0x64,
+        reinterpret_cast<Unk_dde580_Element*>(static_cast<Unk_Stride<0x8>*>(field_f0) + field_f8),
+        0, nullptr);
 }
 
 // 0x7100dde8c0

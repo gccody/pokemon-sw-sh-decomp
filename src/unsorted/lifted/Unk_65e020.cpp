@@ -907,7 +907,8 @@ void Unk_ad0(u64, void*, u64);
 void Unk_66a610(void*, u64, u32);
 extern s32 Unk_2777120;
 void Unk_66c130(void*);
-void Unk_672d70(void*, void*, u64, void*, u64, void*);
+struct Unk_672d70_Element;
+void Unk_672d70(void*, void*, u64, Unk_672d70_Element*, u64, void*);
 void Unk_672f70(void*, void*);
 
 // 0x710065e020
@@ -1550,8 +1551,10 @@ Unk_23a0820::Unk_23a0820() : Unk_239a418() {
     field_70 = p0;
     field_c0 = p0;
     field_c8 = 0x1fffffffffffffff;
-    Unk_672d70(p1, p0->vf2(0x40, 8), 8, static_cast<Unk_Stride<0x8>*>(field_100) + field_108, 0,
-               nullptr);
+    Unk_672d70(
+        p1, p0->vf2(0x40, 8), 8,
+        reinterpret_cast<Unk_672d70_Element*>(static_cast<Unk_Stride<0x8>*>(field_100) + field_108),
+        0, nullptr);
 }
 
 // 0x7100672980
