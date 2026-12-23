@@ -5453,6 +5453,15 @@ def test_vectors_whose_allocator_destroys_and_loops_that_test_first():
 
 # ---- what this source, compiled with the game's compiler and flags, looks like once lifted
 
+def test_vector_math_by_the_games_inline_functions():
+    # self->field_10 = Unk_Normalize(a1->field_20);
+    words = [0x3DC00820, 0x6E20DC01, 0x6E014022, 0x0E21D441, 0x2E21D421, 0x6E180421, 0x6EA1D822, 0x6E21DC43, 0x4EA3FC43, 0x6E23DC42,
+             0x6E22DC23, 0x4EA0D821, 0x6E205821, 0x4EA3FC43, 0x6E23DC42, 0x6E22DC00, 0x4E211C00, 0x3D800400, 0xD65F03C0]
+    decls, func = lift(words, ["void*", "void*"], {"ret": "void"})
+    assert "self->field_10 = Unk_Normalize(p1_->field_20);" in func and '#include "gflib3/Unk_VectorMath.h"' in decls
+    assert "vrsqrteq_f32" in lift(words, ["void*", "void*"], {"ret": "void", "math": False})[1]
+
+
 def test_vector_of_structs_read_by_a_pointer_past_its_element():
     # for (const P* p : *flatbuffers::GetRoot<T>(a)->field_4()) { if (p->b == k) return p->c; } return 0;
     # clang's pointer starts at the member c, and it counts down to 0

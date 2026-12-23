@@ -4938,6 +4938,9 @@ References and what's made to be held by one:
   one that counts down, the vtable's distance read ahead for the next pass (`reread`), a pointer that the loop's test
   read and its body goes on from (`together`), and the test of one field joined with the next accessor's (`part_tests`).
   A sum that clang did where the field is read, and by itself for the default, is worked out for both (`worth`).
+- **Vector math** (`tools/lift/rotations.py`, `{"math": True}`). Sums of lanes, lengths, normalisation and products of
+  quaternions are inline functions in `src/gflib3/Unk_VectorMath.h`: written out, their operations come in the order that
+  clang scheduled them in. A normalised vector is computed before the branch that MachineSink moved it past.
 
 - **Names compared** (`tools/lift/equals.py`, off with `{"equals": False}`). The loop over two
   names of a fixed size has three ways out. Written in place, clang counts its

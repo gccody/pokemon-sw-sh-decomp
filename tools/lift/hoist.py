@@ -37,6 +37,9 @@ def hoist(shape, every=False):
         here = [v for v in shape.all if v.blk is b and v.op in work and v.fp and v.w == 16]
         roots = [v for v in here if v.uses and all(u.op not in work or u.blk is not b for u in v.uses)
                  and not any(u.op == "phi" for u in v.uses)]
+        # a normalized vector is one whatever is done with it (MachineSink moves values of several uses too)
+        roots += [v for v in here if v.op == "vhelp" and v.imm == "Unk_Normalize" and v not in roots and all(
+            u.op != "phi" and shape.dominates(b, u.blk) for u in v.uses)]
         for r in sorted(roots, key=lambda v: v.n):
             inner, leaves = tree(r, b, lambda x: x.op in work or x.op in consts)
             if any(x.blk is b and x.op not in consts for x in leaves.values()):
@@ -46,7 +49,7 @@ def hoist(shape, every=False):
             if any(u.n not in inner for v in inner.values() if v is not r for u in v.uses if v.op not in consts):
                 continue
             ops = [v for v in inner.values() if v.op not in consts]
-            if not any(v.op == "vcall" and v.imm[0].startswith("vrsqrte") for v in ops) and not (every and len(ops) > 2):
+            if not any(v.op == "vcall" and v.imm[0].startswith("vrsqrte") or v.op == "vhelp" and v.imm == "Unk_Normalize" for v in ops) and not (every and len(ops) > 2):
                 continue
             top = max([v.n for v in shape.all if v.blk is p and v.op != "phi"] + [p.term[1].n])
             for i, v in enumerate(sorted(inner.values(), key=lambda v: v.n)):
