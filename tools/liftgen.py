@@ -281,6 +281,7 @@ VARIANTS = [
     {"keys": False},
     {"fulls": False},
     {"keys": "chain"},
+    {"bytes": True},
     {"ranges": False},
     {"posts": True},
     {"unthread": True, "goto": True},
@@ -490,6 +491,8 @@ def lift(addr: int, opts=None):
                 r = with_holders(*r, opts.get("loads", True))
                 if opts.get("members", True):
                     r = with_callables(*r)
+            if opts.get("bytes"):
+                r = r[0], by_bytes(r[1])
             if opts.get("fulls", True):
                 r = with_fulls(*r)
             if opts.get("keys", True):
@@ -655,6 +658,12 @@ def shared_names() -> frozenset[str]:
         out |= set(re.findall(r"^(?:struct|class) (\w+)(?: final)?(?: : .*)? ?(?:\{|$)", text, re.M))
         todo += re.findall(r'^#include "(.+)"', text, re.M)
     return frozenset(out)
+
+
+def by_bytes(func: str) -> str:
+    """The object that an interface is a part of, by a pointer to bytes and not by a number: clang keeps the one and the
+    other in the same registers only where the address is a `getelementptr` of it."""
+    return re.sub(r"(_cast<\w+\*>\()reinterpret_cast<u64>\((\w+)\) - (?=0x[0-9a-f]+\))", r"\1reinterpret_cast<u8*>(\2) - ", func)
 
 
 def with_fulls(decls, func: str):
