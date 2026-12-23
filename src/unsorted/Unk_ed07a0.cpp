@@ -107,8 +107,6 @@ void Unk_59b1a0_call(const Unk_59b1a0* self, u64 handle, bool value);
 Unk_ed0960_Handle Unk_59b1f0_call(const Unk_59b1f0* self, u64 key);
 void Unk_59b200_call(const Unk_59b200* self, u64 handle);
 
-// NON_MATCHING: argument order. Unk_59b0c0_call's name gives its last
-// parameter as u64 and the original passes a 32-bit value without widening it.
 // 0x7100ed0960
 void Unk_ed0960(Unk_59b060* object, u64 key, u32 value) {
     if (object != nullptr && Unk_59b060_check(object)) {
