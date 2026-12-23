@@ -5165,6 +5165,10 @@ References and what's made to be held by one:
   the callee and its other callers.
 - **Two values picked by a number** (`cases` in `tools/lift/spelled.py`): `x > 6 ? a : x != 3 ? b : a` is a `switch` whose
   cases are listed.
+- **A flag at each use** (`flags` there): a `!x` or `x == y` that a number holds for more than one use is written at each of them.
+  Clang makes one of it again, but where the first use is.
+- **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
+  a `u8` the call would convert it.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
