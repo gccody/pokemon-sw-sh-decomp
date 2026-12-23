@@ -122,7 +122,7 @@ def test_render(tmp_path):
     text = F.render(inst, "game/pokecamp", {}, set())
     assert text.startswith("// Scope: common\n")
     assert "class Unk_3a00_Data {" in text and "using Data = Unk_3a00_Data;" in text
-    assert "NON_MATCHING (the constructor, 0x7100003000)" in text
+    assert "inline Unk_239a418::Unk_239a418() {\n    Unk_102a330(&m_handle, this);\n}\n" in text
     assert text.rstrip().endswith(
         "template Unk_23b8128<Unk_3000>::Unk_23b8128(Unk_239a418_Allocator* allocator, u8 arg);")
     assert f"// 0x{0x3000 + BASE:x} constructor\n" in text
