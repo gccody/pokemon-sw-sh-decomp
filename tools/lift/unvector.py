@@ -26,6 +26,24 @@ from __future__ import annotations
 import re
 
 HEADER = '"unsorted/Unk_2771620.h"'
+# the same allocator, as far as a destructor needs it, for a source that declares the header's classes itself
+OWN = "Unk_HeapAllocator"
+OWN_TEXT = f"""struct {OWN}_Heap {{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(u64, u64);
+    virtual void vf3(void*, u64, u64);
+}};
+template <class T>
+struct {OWN} {{
+    using value_type = T;
+    T* allocate(size_t n) {{ return static_cast<T*>(field_0->vf2(n * sizeof(T), alignof(T))); }}
+    void deallocate(T* p, size_t n) {{ field_0->vf3(p, n * sizeof(T), alignof(T)); }}
+    {OWN}_Heap* field_0;
+    u64 field_8;
+    u32 field_10;
+}};"""
+SIZE = 0x30                     # of a vector with it
 OPEN = re.compile(r"^( *)(\S.*\*) (\w+) = (.+);$")
 LOAD = re.compile(r"^(?:\S.*\*|u64) (\w+) = (.+);$")
 FIELD = re.compile(r"^(.*?\bfield_)([0-9a-f]+)$")
@@ -119,6 +137,74 @@ def element(lines: list[str], i: int, j: int, name: str, align: str, begin: str)
     return "\n".join([f"struct alignas({align}) {name} {{", f"    ~{name}() {{", *out, "    }", f"    u8 _0[{size}];", "};"])
 
 
+def turned(lines: list[str]) -> list[str]:
+    """`T* p2 = p1; while (p2 != p0) {...}` as a test and a loop that tests at its end, for the element's sake."""
+    for i, x in enumerate(lines):
+        m = re.match(r"^(\s*)while \((\w+) != (\w+)\) \{$", x)
+        d = re.match(rf"^\s*\S.*\* {m[2]} = (\w+);$", lines[i - 1]) if m and i else None
+        end = block(lines, i) if d else None
+        if end is None or lines[end] != m[1] + "}":
+            continue
+        body = ["    " + y for y in lines[i + 1:end]]
+        return [*lines[:i - 1], f"{m[1]}if ({d[1]} != {m[3]}) {{", "    " + lines[i - 1], f"{m[1]}    do {{", *body,
+                f"{m[1]}    }} while ({m[3]} != {m[2]});", f"{m[1]}}}", *lines[end + 1:]]
+    return lines
+
+
+def destroyed(lines: list[str], i: int, j: int, name: str, align: str, begin: str, first: tuple[str, int]) -> str | None:
+    """The element's and its allocator's definitions, where the loop between the lines i and j has the allocator destroy
+    the elements: a function that takes the allocator's address too."""
+    body = [x.strip() for x in lines[i + 1:j]]
+    m = re.fullmatch(r"\S.*\* (\w+) = \w+;", body[0]) if len(body) == 5 else None
+    if not m or body[1] != "do {" or body[4] != f"}} while ({begin} != {m[1]});":
+        return None
+    e = rf"((?:reinterpret_cast|static_cast)<u8\*>\({m[1]}\) - (0x[0-9a-f]+|\d+))"
+    call = re.fullmatch(rf"(\w+)\((.+), {e}\);", body[2])
+    if not call or not re.fullmatch(rf"{m[1]} = (?:\w+<\w+\*>\()?{re.escape(call[3])}\)?;", body[3]):
+        return None
+    to, a = bare(call[2]), None
+    if x := re.fullmatch(r"(?:reinterpret_cast|static_cast)<u8\*>\((\w+)\) \+ (0x[0-9a-f]+|\d+)", to):
+        a = f"{x[1]}->field_", int(x[2], 0)
+    elif to[:1] == "&":
+        a = at(to[1:])
+    if a != (first[0], first[1] + 0x18):
+        return None
+    this = "reinterpret_cast<u64>(this)" if call[2].startswith("reinterpret_cast<u64>(") else "this"
+    return f"""struct alignas({align}) {name} {{
+    u8 _0[{call[4]}];
+}};
+struct {name}_Allocator : Unk_2771620_Allocator<{name}> {{
+    template <class U>
+    void destroy(U* p) {{
+        {call[1]}({this}, p);
+    }}
+}};"""
+
+
+def vector_members(text: str, of: dict[str, str]) -> tuple[str, dict[tuple[str, int], str]]:
+    """(the text with the vectors whose allocator destroys their elements destroyed as members, those members' types).
+    The allocator's address is the member's own then, as where the loop takes it."""
+    found = {}
+
+    def one(m):
+        if (s := of.get(m[2] or "this")) is None:
+            return m[0]
+        found[s, int(m[3], 16)] = m[1]
+        return f"{m[2] + '->' if m[2] else ''}field_{m[3]}.~vector();"
+    text = re.sub(r"reinterpret_cast<(std::vector<\w+, \w+_Allocator>)\*>\(&(?:(\w+)->)?field_([0-9a-f]+)\)->~vector\(\);", one, text)
+    return text, found
+
+
+def from_itself(d: str) -> str:
+    """An element's definition whose destructor starts from the element, not from its end."""
+    m = re.search(r"^ +(\S.*\*) (\w+) = reinterpret_cast<\1>\(this \+ 1\);\n", d, re.M)
+    size = re.search(r"^    u8 _0\[(0x[0-9a-f]+|\d+)\];$", d, re.M)
+    if not m or not size:
+        return d
+    new = d.replace(f"reinterpret_cast<{m[1]}>(reinterpret_cast<u8*>({m[2]}) - {size[1]})", f"reinterpret_cast<{m[1]}>(this)")
+    return new.replace(m[0], "") if len(re.findall(rf"\b{m[2]}\b", new)) == 1 else d
+
+
 def tail(lines: list[str], begin: str, first: tuple[str, int]) -> str | None:
     """The alignment the block's end frees the memory with, None when it does something else."""
     names, align, set_end = {begin: first}, None, False
@@ -146,13 +232,24 @@ def tail(lines: list[str], begin: str, first: tuple[str, int]) -> str | None:
 def one(lines: list[str], i: int, name: str) -> tuple[list[str], str] | None:
     """The function's lines with the vector whose first pointer the line i loads destroyed as one."""
     m = OPEN.match(lines[i])
-    if not m or i + 1 >= len(lines) or lines[i + 1] != f"{m[1]}if ({m[3]} != nullptr) {{" or (first := at(m[4])) is None:
+    if not m:
+        return None
+    k = i + 1
+    while k < min(len(lines), i + 8) and (x := re.match(rf"^{m[1]}([\w>-]+) = [\w.\"-]+;$", lines[k])) and x[1] not in (m[3], bare(m[4])):
+        k += 1
+    if k > i + 1:       # what's stored between the pointer's load and its test
+        return one([*lines[:i], *lines[i + 1:k], lines[i], *lines[k:]], k - 1, name)
+    if m[1] == "    " and lines[i + 1:i + 4] == [f"    if ({m[3]} == nullptr) {{", "        return;", "    }"] and "}" in lines[i + 4:]:
+        last = lines.index("}", i + 4)
+        rest = ["    " + x for x in lines[i + 4:last]]        # the rest of the function is the vector's
+        return one([*lines[:i + 1], f"    if ({m[3]} != nullptr) {{", *rest, "    }", *lines[last:]], i, name)
+    if i + 1 >= len(lines) or lines[i + 1] != f"{m[1]}if ({m[3]} != nullptr) {{" or (first := at(m[4])) is None:
         return None
     pad, begin = m[1] + "    ", m[3]
     end = block(lines, i + 1)
     if end is None or lines[end] != m[1] + "}":
         return None
-    inner = lines[i + 2:end]
+    inner = turned(lines[i + 2:end])
     cond = next((k for k, x in enumerate(inner) if x.startswith(pad + "if (")), None)
     if cond is None or (close := block(inner, cond)) is None:
         return None
@@ -183,10 +280,12 @@ def one(lines: list[str], i: int, name: str) -> tuple[list[str], str] | None:
     align = tail(after, begin, first)
     if align is None or any(re.search(rf"\b{begin}\b", x) for x in lines[end + 1:]):
         return None
-    d = element(inner, cond, close, name, align, begin)
+    alloc = f"Unk_2771620_Allocator<{name}>"
+    if (d := element(inner, cond, close, name, align, begin)) is None:
+        d, alloc = destroyed(inner, cond, close, name, align, begin, first), f"{name}_Allocator"
     if d is None:
         return None
-    vector = f"std::vector<{name}, Unk_2771620_Allocator<{name}>>"
+    vector = f"std::vector<{name}, {alloc}>"
     return [*lines[:i], f"{m[1]}reinterpret_cast<{vector}*>(&{bare(m[4])})->~vector();", *lines[end + 1:]], d
 
 

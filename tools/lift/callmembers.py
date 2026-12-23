@@ -120,8 +120,8 @@ def renamed(text: str, names: list[str], at: int, inside: list[int]) -> str | No
     return text
 
 
-def retyped(decl, at: int):
-    """The class with a callable at the offset."""
-    for o in [o for o in decl.items if at <= o < at + SIZE]:
+def retyped(decl, at: int, size=SIZE, declared=None):
+    """The class with a callable at the offset, or with what is `declared`."""
+    for o in [o for o in decl.items if at <= o < at + size]:
         del decl.items[o]
-    decl.items[at] = SIZE, f"Unk_Callable field_{at:x}"
+    decl.items[at] = size, declared or f"Unk_Callable field_{at:x}"
