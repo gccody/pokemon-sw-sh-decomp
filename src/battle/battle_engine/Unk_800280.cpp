@@ -28,10 +28,11 @@ PKMN_OFFSET_ASSERT(Unk_800280, field_178, 0x178);
 PKMN_OFFSET_ASSERT(Unk_800280, field_1a0, 0x1a0);
 PKMN_OFFSET_ASSERT(Unk_800280, field_1b8, 0x1b8);
 
+struct Unk_7f8790;
 struct Unk_7f8b70;
 
 u64 Unk_7f8780_get();
-u8 Unk_7f88e0(const unsigned long* value);
+u8 Unk_7f88e0(const Unk_7f8790* value);
 u8 Unk_7f8960(const unsigned long* value);
 u16 Unk_7f89e0(const unsigned long* value);
 u32 Unk_7f8b70_get(const Unk_7f8b70* self);
@@ -80,7 +81,7 @@ bool Unk_8002a0(void* object, u8 value, u64 arg2) {
     if (value != 0) {
         self->field_1b8 = value;
         Unk_8002a0_Start(self, arg2);
-        Unk_8002a0_Add(self, Unk_7f88e0(&arg2));
+        Unk_8002a0_Add(self, Unk_7f88e0(reinterpret_cast<const Unk_7f8790*>(&arg2)));
     }
     self->field_11 = value;
     return true;

@@ -313,7 +313,7 @@ public:
     virtual bool vf275();
     virtual u8 vf276();
     virtual u8 vf277();
-    virtual void vf278();
+    virtual void vf278(u32);
     virtual void vf279(u32 value);
     virtual bool vf280(u8 client);
     virtual u32 vf281(u8 client, u32 index);

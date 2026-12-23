@@ -81,8 +81,6 @@ const Unk_7fc430_Party* Unk_23b9048::vf257() {
 }
 
 // 0x71008a9290
-// NON_MATCHING: Unk_7cb8c0 takes a second argument (it passes it on as w3),
-// which its name (_Z10Unk_7cb8c0m) leaves out; the code is the original's.
 const Unk_7fc430_Party* Unk_23b9048::vf258(u32 value) {
     return vf259(Unk_7cb8c0(reinterpret_cast<u64>(field_58), value));
 }

@@ -317,7 +317,7 @@ struct Unk_23b9048 : Unk_236d378, Unk_23b9048_48 {
     virtual void vf275();
     virtual void vf276();
     virtual void vf277();
-    virtual void vf278();
+    virtual void vf278(u32);
     virtual void vf279();
     virtual void vf280();
     virtual void vf281();
