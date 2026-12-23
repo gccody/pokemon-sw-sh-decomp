@@ -4,7 +4,6 @@
 #include <types.h>
 #include <algorithm>
 #include <new>
-#include <types.h>
 #include <vector>
 
 struct Unk_136b6f0;
@@ -15,7 +14,8 @@ struct Unk_f802c0;
 struct Unk_f802c0_arg1;
 struct Unk_f802d0;
 struct Unk_f802d0_arg1;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -78,7 +78,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -107,7 +108,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -152,9 +154,13 @@ struct Unk_Captures<A, B, C, D> {
     D d;
 };
 struct Unk_HashedName {
-    explicit Unk_HashedName(u64 hash) : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
+    explicit Unk_HashedName(u64 hash)
+        : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
     Unk_HashedName(const Unk_HashedName& other)
-        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10), field_18(other.field_18) {
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18) {
         if (field_18 != nullptr)
             Unk_CountOf(field_18)->vf2();
     }
@@ -284,13 +290,14 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 void Unk_ff4640(void*);
 void Unk_eb75e0(u64);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 Unk_239a418_Ref<Unk_f7ed90_Locale0__0> Unk_e7eb10(u64, u32);
 bool Unk_136b6f0_check(const Unk_136b6f0*);
 bool Unk_136b700_check(const Unk_136b700*);
@@ -329,7 +336,9 @@ void Unk_f7ed90(void* a0) {
     }
     Unk_f7ed90_Self_60_60_4f8* p5 = p1->field_4f8;
     Unk_f7ed90_Local48_0* p10;
-    Unk_f7ed90_Local48_0* p9 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f7ed90_Local48_0*>&>(p5->field_78), Unk_HashedName(0x2651d5ef7b32db44));
+    Unk_f7ed90_Local48_0* p9 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f7ed90_Local48_0*>&>(p5->field_78),
+        Unk_HashedName(0x2651d5ef7b32db44));
     if (p9 != nullptr) {
         p10 = Unk_61a530<Unk_23ff8e0>(reinterpret_cast<Unk_239a498*>(p9->field_50)) ? p9 : nullptr;
     } else {
@@ -344,7 +353,9 @@ void Unk_f7ed90(void* a0) {
         Unk_Retain(l2, l1.m_ptr->field_60);
     }
     {
-        Unk_239a418_Ref<Unk_24ba4e0_Data_0_1e8> p11(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1e8>&>(Unk_24ba4e0->field_1e8));
+        Unk_239a418_Ref<Unk_24ba4e0_Data_0_1e8> p11(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1e8>&>(
+                Unk_24ba4e0->field_1e8));
         bool v2;
         if (Unk_136b6f0_check(reinterpret_cast<const Unk_136b6f0*>(p11.m_ptr))) {
             v2 = !Unk_136b700_check(reinterpret_cast<const Unk_136b700*>(p11.m_ptr));
@@ -352,8 +363,12 @@ void Unk_f7ed90(void* a0) {
             v2 = true;
         }
         new (&l3) Unk_2406680;
-        Unk_Assign(self->field_2b0, Unk_239a418_Ref<Unk_f7ed90_Self_2b0>(Unk_New().Unk_f75ec0(self->field_8, Unk_Temporary(static_cast<bool>(v2)), Unk_Temporary(static_cast<bool>(0)), &l2, &l0, &l3)));
-        Unk_ff45c0(self->field_2b0, Unk_Temporary(Unk_23d4470_Callable(&Unk_f80250, &Unk_f802b0_update, &Unk_f802c0_set, &Unk_f802d0_set, Unk_Captures<Unk_f7ed90_Self*>{self})));
+        Unk_Assign(self->field_2b0, Unk_239a418_Ref<Unk_f7ed90_Self_2b0>(Unk_New().Unk_f75ec0(
+                                        self->field_8, Unk_Temporary(static_cast<bool>(v2)),
+                                        Unk_Temporary(static_cast<bool>(0)), &l2, &l0, &l3)));
+        Unk_ff45c0(self->field_2b0, Unk_Temporary(Unk_23d4470_Callable(
+                                        &Unk_f80250, &Unk_f802b0_update, &Unk_f802c0_set,
+                                        &Unk_f802d0_set, Unk_Captures<Unk_f7ed90_Self*>{self})));
         self->field_2ac = 0x13;
         self->field_2a8 = 1;
     }

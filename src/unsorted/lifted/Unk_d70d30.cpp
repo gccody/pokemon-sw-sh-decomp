@@ -79,7 +79,9 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 // 0x7100d70d30
 void Unk_d70d30(void*, void* a1) {
     Unk_d70d30_Arg1* p1_ = static_cast<Unk_d70d30_Arg1*>(a1);
-    Unk_239a418_Ref<Unk_d70d30_Arg1_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_d70d30_Arg1_90>&>(p1_->field_90));
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
+    Unk_239a418_Ref<Unk_d70d30_Arg1_90> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_d70d30_Arg1_90>&>(p1_->field_90));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
     Unk_135a3c0(p1.m_ptr, 0x7b290bcb4a8185b7);
 }

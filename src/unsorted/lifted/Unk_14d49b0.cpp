@@ -79,7 +79,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -149,8 +152,10 @@ extern void* Unk_24ba738;
 // 0x71014d49b0
 void Unk_14d49b0(void* a0, void* a1) {
     Unk_14d49b0_Self* self = static_cast<Unk_14d49b0_Self*>(a0);
-    Unk_Load<true>(self->field_50, Unk_5dd790, Unk_24ba738, 0, Unk_948390("bin/appli/parameter/constant_data.prmb"), 0, a1, nullptr);
+    Unk_Load<true>(self->field_50, Unk_5dd790, Unk_24ba738, 0,
+                   Unk_948390("bin/appli/parameter/constant_data.prmb"), 0, a1, nullptr);
     Unk_14d49b0_Self_58* p2 = self->field_58;
     Unk_14d49b0_Local60 l2 = Unk_1106f30(static_cast<const void*>(p2->field_190), p2->field_180);
-    Unk_1106200_set(reinterpret_cast<Unk_1106200*>(self->field_160), reinterpret_cast<const Unk_1106200_arg1*>(&l2));
+    Unk_1106200_set(reinterpret_cast<Unk_1106200*>(self->field_160),
+                    reinterpret_cast<const Unk_1106200_arg1*>(&l2));
 }

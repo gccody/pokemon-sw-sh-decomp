@@ -48,7 +48,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -117,7 +118,8 @@ bool Unk_12573b0(void* a0, bool a1) {
     if (self->field_5cc == 0x96) {
         return false;
     }
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_278> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_278>&>(Unk_24ba4e0->field_278));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_278> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_278>&>(Unk_24ba4e0->field_278));
     bool v5;
     if (!(Unk_1370870(reinterpret_cast<u64>(p0.m_ptr), self->field_5cc) < 2)) {
         u32 v0 = self->field_5cc;
@@ -157,7 +159,8 @@ bool Unk_12573b0(void* a0, bool a1) {
         void* p1 = self->field_9e0;
         self->field_5e0 = v6;
         Unk_1259250(p1, self->field_5cc, v6);
-        Unk_794330(reinterpret_cast<Unk_23a8100_Self*>(Unk_24ba4f0->field_108), Unk_AddressOf(Unk_d0c0_String("Play_Camp_Curry_Page").Unk_5cfaf0()));
+        Unk_794330(reinterpret_cast<Unk_23a8100_Self*>(Unk_24ba4f0->field_108),
+                   Unk_AddressOf(Unk_d0c0_String("Play_Camp_Curry_Page").Unk_5cfaf0()));
         v5 = true;
     } else {
         v5 = false;

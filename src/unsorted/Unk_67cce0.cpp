@@ -1,8 +1,7 @@
 // Scope: common
-#include <types.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 struct Unk_239a418;
 struct Unk_239a418_Count {
     virtual void vf0();

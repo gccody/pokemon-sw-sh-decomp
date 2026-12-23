@@ -1,11 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_239a418;
 struct Unk_5abfc0;

@@ -1,11 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_2399708_Arg;
@@ -14,10 +13,15 @@ struct Unk_600370;
 struct Unk_600370_arg1;
 struct Unk_600380;
 struct Unk_600380_arg1;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -91,7 +95,12 @@ struct Unk_Holds<A, B, C> {
     C c;
 };
 template <class... T>
-inline void Unk_Hold(Unk_Callable* self, void* call, void* dispose, void* copy, void* move, T... held) {
+inline void Unk_Hold(Unk_Callable* self,
+                     void* call,
+                     void* dispose,
+                     void* copy,
+                     void* move,
+                     T... held) {
     self->~Unk_Callable();
     new (self->field_20) Unk_Holds<T...>{held...};
     self->field_0 = reinterpret_cast<u64>(call);
@@ -198,7 +207,11 @@ void Unk_600360_update();
 void Unk_600370_set(const Unk_600370*, Unk_600370_arg1*);
 void Unk_600380_set(const Unk_600380*, Unk_600380_arg1*);
 void Unk_5d1d30(void*, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -217,7 +230,8 @@ struct Unk_2771620_Scope {
 
 // 0x71005ffce0
 void Unk_5ffce0(void* a0, u64 a1) {
-    void* p0 = a1 == 0 ? nullptr : static_cast<void*>(reinterpret_cast<Unk_5ffce0_Arg1*>(a1)->field_48);
+    void* p0 =
+        a1 == 0 ? nullptr : static_cast<void*>(reinterpret_cast<Unk_5ffce0_Arg1*>(a1)->field_48);
     new (a0) Unk_239ba98(static_cast<Unk_2399708_Arg*>(p0), true);
     new (a0) Unk_239b9d8;
     Unk_5ffce0_Self_8* p1 = static_cast<Unk_239ba98*>(a0)->field_8;
@@ -238,10 +252,14 @@ void Unk_5ffce0(void* a0, u64 a1) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_5ffce0_Local48_0_48*>(&r0->field_48)->vf2();
     }
-    Unk_Hold(&r0->field_2a0, reinterpret_cast<void*>(&Unk_600290), reinterpret_cast<void*>(&Unk_600360_update), reinterpret_cast<void*>(&Unk_600370_set), reinterpret_cast<void*>(&Unk_600380_set), reinterpret_cast<Unk_5ffce0_Arg1*>(a1));
+    Unk_Hold(&r0->field_2a0, reinterpret_cast<void*>(&Unk_600290),
+             reinterpret_cast<void*>(&Unk_600360_update), reinterpret_cast<void*>(&Unk_600370_set),
+             reinterpret_cast<void*>(&Unk_600380_set), reinterpret_cast<Unk_5ffce0_Arg1*>(a1));
     {
         Unk_239a418_Ref<Unk_2399928> l0((r0));
         Unk_5d1d30(a0, &l0);
     }
-    reinterpret_cast<Unk_5ffce0_Local48_0_48*>(reinterpret_cast<void*>(reinterpret_cast<u64>(r0) + 0x48))->vf3();
+    reinterpret_cast<Unk_5ffce0_Local48_0_48*>(
+        reinterpret_cast<void*>(reinterpret_cast<u64>(r0) + 0x48))
+        ->vf3();
 }

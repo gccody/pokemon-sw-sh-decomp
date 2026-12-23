@@ -87,7 +87,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -275,7 +278,9 @@ void Unk_c860f0(void* a0, void* a1, u64 a2) {
     Unk_c860f0_Self* self = static_cast<Unk_c860f0_Self*>(a0);
     self->field_148 = reinterpret_cast<u64>(a1);
     void* p0 = self->field_30;
-    Unk_Load<true>(self->field_30, Unk_96a5a0, Unk_24ba738, 0, Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))), 0, reinterpret_cast<u64>(a1), a2);
+    Unk_Load<true>(self->field_30, Unk_96a5a0, Unk_24ba738, 0,
+                   Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))),
+                   0, reinterpret_cast<u64>(a1), a2);
     if (self->field_150 == 0) {
         return;
     }
@@ -287,7 +292,9 @@ void Unk_c870b0(void* a0, void* a1, u64 a2) {
     Unk_c870b0_Self* self = static_cast<Unk_c870b0_Self*>(a0);
     self->field_148 = reinterpret_cast<u64>(a1);
     void* p0 = self->field_30;
-    Unk_Load<true>(self->field_30, Unk_b77710, Unk_24ba738, 0, Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))), 0, reinterpret_cast<u64>(a1), a2);
+    Unk_Load<true>(self->field_30, Unk_b77710, Unk_24ba738, 0,
+                   Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))),
+                   0, reinterpret_cast<u64>(a1), a2);
     if (self->field_150 == 0) {
         return;
     }
@@ -299,7 +306,8 @@ void Unk_c87af0(void* a0, void* a1, void* a2) {
     Unk_c87af0_Self* self = static_cast<Unk_c87af0_Self*>(a0);
     self->field_148 = a1;
     void* p0 = self->field_30;
-    Unk_Load<true>(self->field_30, Unk_5dd790, Unk_24ba738, 0, Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8)), 0, a1, a2);
+    Unk_Load<true>(self->field_30, Unk_5dd790, Unk_24ba738, 0,
+                   Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8)), 0, a1, a2);
     if (self->field_150 == 0) {
         return;
     }
@@ -311,7 +319,9 @@ void Unk_c88480(void* a0, void* a1, u64 a2) {
     Unk_c88480_Self* self = static_cast<Unk_c88480_Self*>(a0);
     self->field_148 = reinterpret_cast<u64>(a1);
     void* p0 = self->field_30;
-    Unk_Load<true>(self->field_30, Unk_c745f0, Unk_24ba738, 0, Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))), 0, reinterpret_cast<u64>(a1), a2);
+    Unk_Load<true>(self->field_30, Unk_c745f0, Unk_24ba738, 0,
+                   Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))),
+                   0, reinterpret_cast<u64>(a1), a2);
     if (self->field_150 == 0) {
         return;
     }

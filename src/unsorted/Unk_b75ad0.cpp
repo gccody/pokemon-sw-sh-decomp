@@ -1,6 +1,7 @@
 // Scope: common
 #include <types.h>
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -76,7 +77,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -198,7 +202,8 @@ inline void* Unk_AddressOf(const T& object) {
 }
 inline Unk_23f4660_Name Unk_b75ad0_Made(u64 table, u64 name) {
     if (table != 0)
-        return Unk_793480(Unk_AddressOf(Unk_b76310(Unk_AddressOf(Unk_b763b0(&table, &Unk_1aa9d90)), &name)));
+        return Unk_793480(
+            Unk_AddressOf(Unk_b76310(Unk_AddressOf(Unk_b763b0(&table, &Unk_1aa9d90)), &name)));
     return Unk_c46830(reinterpret_cast<const char* const&>(name));
 }
 
@@ -208,7 +213,9 @@ void Unk_b75ad0(void* a0, u64 a1, u32 a2) {
     if (self->field_78 == 1) {
         self->vf16();
         self->field_c8 = a2;
-        Unk_Load<true>(self->field_a8, Unk_96a5a0, Unk_24ba738, 0, Unk_AddressOf(Unk_b75ad0_Made(self->field_98, self->field_a0)), a2, self->field_88, a1);
+        Unk_Load<true>(self->field_a8, Unk_96a5a0, Unk_24ba738, 0,
+                       Unk_AddressOf(Unk_b75ad0_Made(self->field_98, self->field_a0)), a2,
+                       self->field_88, a1);
         self->field_78 = 4;
     }
 }

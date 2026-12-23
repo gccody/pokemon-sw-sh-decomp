@@ -82,64 +82,65 @@ bool Unk_9b4ab0(void* a0) {
     if (Unk_27d6bc0 != 0x6a1) {
         Unk_27d6bc0 = 0x6a1;
     }
-    Unk_239a418_Ref<Unk_9b4ab0_S0> p0(reinterpret_cast<Unk_9b4ab0_S0**>(reinterpret_cast<u8*>(self) + 0x548)[self->field_16fc]);
+    Unk_239a418_Ref<Unk_9b4ab0_S0> p0(
+        reinterpret_cast<Unk_9b4ab0_S0**>(reinterpret_cast<u8*>(self) + 0x548)[self->field_16fc]);
     u32 v0 = self->field_16f4;
     bool v1;
     bool v2;
     bool v3;
     switch (v0) {
-    case 0: {
-        if (Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
-            Unk_97e340(reinterpret_cast<Unk_23c4ef0_Poke*>(p0.m_ptr));
-            Unk_9530b0(self, 0, 0);
-            Unk_963470(self, 1);
-            v1 = true;
+        case 0: {
+            if (Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
+                Unk_97e340(reinterpret_cast<Unk_23c4ef0_Poke*>(p0.m_ptr));
+                Unk_9530b0(self, 0, 0);
+                Unk_963470(self, 1);
+                v1 = true;
+                v2 = v1;
+            } else {
+                v2 = false;
+            }
+            if (!v2) {
+                v3 = false;
+                break;
+            }
+            ++self->field_16f4;
+            v3 = false;
+            break;
+        }
+        case 1: {
+            v1 = Unk_97e740(reinterpret_cast<Unk_23c4ef0_Poke*>(p0.m_ptr));
             v2 = v1;
-        } else {
-            v2 = false;
-        }
-        if (!v2) {
+            if (!v2) {
+                v3 = false;
+                break;
+            }
+            ++self->field_16f4;
             v3 = false;
             break;
         }
-        ++self->field_16f4;
-        v3 = false;
-        break;
-    }
-    case 1: {
-        v1 = Unk_97e740(reinterpret_cast<Unk_23c4ef0_Poke*>(p0.m_ptr));
-        v2 = v1;
-        if (!v2) {
-            v3 = false;
-            break;
-        }
-        ++self->field_16f4;
-        v3 = false;
-        break;
-    }
-    case 2:
-    case 0x64: {
-        if (Unk_9be390(self->field_5e8, self->field_1f74)) {
-            Unk_9be210(self->field_5e8, 2);
-        }
-        if (Unk_9be490(self->field_5e8, self->field_1f74)) {
-            Unk_9be210(self->field_5e8, 4);
+        case 2:
+        case 0x64: {
+            if (Unk_9be390(self->field_5e8, self->field_1f74)) {
+                Unk_9be210(self->field_5e8, 2);
+            }
+            if (Unk_9be490(self->field_5e8, self->field_1f74)) {
+                Unk_9be210(self->field_5e8, 4);
+                v3 = true;
+                break;
+            }
             v3 = true;
             break;
         }
-        v3 = true;
-        break;
-    }
-    default: {
-        v2 = false;
-        if (!v2) {
+        default: {
+            v2 = false;
+            if (!v2) {
+                v3 = false;
+                break;
+            }
+            ++self->field_16f4;
             v3 = false;
             break;
         }
-        ++self->field_16f4;
-        v3 = false;
-        break;
-    }
     }
     return v3;
 }

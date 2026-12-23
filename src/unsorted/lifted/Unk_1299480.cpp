@@ -63,7 +63,8 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7101299480
 bool Unk_1299480(u64, u32 a1) {
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_268> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_268>&>(Unk_24ba4e0->field_268));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_268> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_268>&>(Unk_24ba4e0->field_268));
     u8 v0 = *Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr), a1);
     if (p0.m_ptr != nullptr) {
         return v0 == 2;
@@ -74,12 +75,14 @@ bool Unk_1299480(u64, u32 a1) {
 // 0x7101299520
 bool Unk_1299520(void* a0) {
     Unk_1299520_Self* self = static_cast<Unk_1299520_Self*>(a0);
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_268> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_268>&>(Unk_24ba4e0->field_268));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_268> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_268>&>(Unk_24ba4e0->field_268));
     bool v1;
     if (self->field_3dc >= 1) {
         s64 v0 = 0;
         for (;;) {
-            if (*Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr), reinterpret_cast<u32*>(self->field_140)[v0]) == 3) {
+            if (*Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr),
+                             reinterpret_cast<u32*>(self->field_140)[v0]) == 3) {
                 break;
             }
             if (v0 + 1 >= self->field_3dc) {

@@ -2,8 +2,8 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
-#include "unsorted/Unk_2771620.h"
 #include <vector>
+#include "unsorted/Unk_2771620.h"
 
 void Unk_5b5590(u64, void*);
 struct alignas(8) Unk_5b5350_E1 {
@@ -125,12 +125,16 @@ struct alignas(8) Unk_5b5350_E0 {
     ~Unk_5b5350_E0() {
         Unk_5b5350_Self_90* p8 = reinterpret_cast<Unk_5b5350_Self_90*>(this + 1);
         Unk_5b5350_Self_90* p9 = reinterpret_cast<Unk_5b5350_Self_90*>(this + 1);
-        Unk_5b57a0* p10 = reinterpret_cast<Unk_5b5350_Self_90*>(reinterpret_cast<u8*>(p8) - 0x20)->field_0;
+        Unk_5b57a0* p10 =
+            reinterpret_cast<Unk_5b5350_Self_90*>(reinterpret_cast<u8*>(p8) - 0x20)->field_0;
         reinterpret_cast<Unk_5b5350_Self_90*>(reinterpret_cast<u8*>(p8) - 0x20)->field_0 = nullptr;
-        Unk_5b5350_Self_90* p11 = reinterpret_cast<Unk_5b5350_Self_90*>(reinterpret_cast<u8*>(p8) - 0x20);
+        Unk_5b5350_Self_90* p11 =
+            reinterpret_cast<Unk_5b5350_Self_90*>(reinterpret_cast<u8*>(p8) - 0x20);
         if (p10 != nullptr) {
             p10->~Unk_5b57a0();
-            (*reinterpret_cast<Unk_5b5350_Self_90_m18**>(reinterpret_cast<u8*>(p9) - 0x18))->vf3(p10, *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p9) - 0x10), *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p9) - 0x8));
+            (*reinterpret_cast<Unk_5b5350_Self_90_m18**>(reinterpret_cast<u8*>(p9) - 0x18))
+                ->vf3(p10, *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p9) - 0x10),
+                      *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p9) - 0x8));
         }
     }
     u8 _0[0x20];
@@ -149,7 +153,8 @@ Unk_5b57a0::~Unk_5b57a0() {
         Unk_5b54c0(field_f8, p1);
     }
     field_c0.~vector();
-    reinterpret_cast<std::vector<Unk_5b5350_E0, Unk_2771620_Allocator<Unk_5b5350_E0>>*>(&field_90)->~vector();
+    reinterpret_cast<std::vector<Unk_5b5350_E0, Unk_2771620_Allocator<Unk_5b5350_E0>>*>(&field_90)
+        ->~vector();
     Unk_5b5350_Self_80* p13 = field_80;
     if (p13 != nullptr) {
         reinterpret_cast<Unk_5b5350_Self_80_48*>(&p13->field_48)->vf3();

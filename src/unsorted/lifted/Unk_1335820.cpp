@@ -10,7 +10,8 @@ struct Unk_1331d50;
 struct Unk_239a418_Handle;
 struct Unk_239a498;
 struct Unk_23f6218;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -59,7 +60,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -72,9 +74,13 @@ struct Unk_5cfaf0_Name {
     void* field_18;
 };
 struct Unk_HashedName {
-    explicit Unk_HashedName(u64 hash) : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
+    explicit Unk_HashedName(u64 hash)
+        : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
     Unk_HashedName(const Unk_HashedName& other)
-        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10), field_18(other.field_18) {
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18) {
         if (field_18 != nullptr)
             Unk_CountOf(field_18)->vf2();
     }
@@ -188,7 +194,8 @@ struct Unk_1335820_Self_60_60 {
 PKMN_OFFSET_ASSERT(Unk_1335820_Self_60_60, field_4f8, 0x4f8);
 struct Unk_1335820_Self_60_60_4f8_78_0;
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
     u64 _0[0xf];
     Unk_1335820_Self_60_60_4f8_78_0** field_78;
     Unk_1335820_Self_60_60_4f8_78_0** field_80;
@@ -248,16 +255,18 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 void Unk_1432860(u64, u32);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void* Unk_1331d50_getField1c0(const Unk_1331d50*);
 void Unk_1331380(void*);
 void Unk_1432f10(void*, void*);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_132cb10_set(Unk_132cb10*, u64, u64);
 void Unk_1335ca0(void*);
 u32 Unk_1331d80(void*, void*);
@@ -271,7 +280,8 @@ void Unk_1335820(void* a0) {
     Unk_24308a8* p2;
     if (p0 != nullptr) {
         Unk_1335820_Self_68_60* p1 = p0->field_60;
-        if (p1 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p1->vf0()), Unk_24308a8::Unk_GetType())) {
+        if (p1 == nullptr ||
+            !Unk_IsKind(static_cast<Unk_239a418_Type*>(p1->vf0()), Unk_24308a8::Unk_GetType())) {
             p2 = nullptr;
         } else {
             p2 = reinterpret_cast<Unk_24308a8*>(reinterpret_cast<u64>(p1) - 0x50);
@@ -323,20 +333,29 @@ void Unk_1335820(void* a0) {
     Unk_1432860(reinterpret_cast<u64>(r1), 1);
     void* r2;
     {
-        Unk_239a418_Ref<Unk_2430af8> l3 = self->field_90 != nullptr ? Unk_Lock<Unk_2430af8>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90)) : Unk_239a418_Ref<Unk_2430af8>();
+        Unk_239a418_Ref<Unk_2430af8> l3 =
+            self->field_90 != nullptr
+                ? Unk_Lock<Unk_2430af8>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90))
+                : Unk_239a418_Ref<Unk_2430af8>();
         r2 = Unk_1331d50_getField1c0(reinterpret_cast<const Unk_1331d50*>(l3.m_ptr));
     }
     {
-        Unk_239a418_Ref<Unk_2430af8> l4 = self->field_90 != nullptr ? Unk_Lock<Unk_2430af8>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90)) : Unk_239a418_Ref<Unk_2430af8>();
+        Unk_239a418_Ref<Unk_2430af8> l4 =
+            self->field_90 != nullptr
+                ? Unk_Lock<Unk_2430af8>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90))
+                : Unk_239a418_Ref<Unk_2430af8>();
         Unk_1331380(l4.m_ptr);
     }
     Unk_1432f10(self->field_a0, r2);
     u64 v0 = p10->field_b0;
     void* p13 = self->field_b0;
     Unk_1335820_Self_60_60_4f8_78_0* p16;
-    Unk_1335820_Self_60_60_4f8_78_0* p15 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_1335820_Self_60_60_4f8_78_0*>&>(p10->field_78), Unk_HashedName(0x3399e3ad6fe0c75b));
+    Unk_1335820_Self_60_60_4f8_78_0* p15 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_1335820_Self_60_60_4f8_78_0*>&>(p10->field_78),
+        Unk_HashedName(0x3399e3ad6fe0c75b));
     if (p15 != nullptr) {
-        p16 = Unk_61a530<Unk_23f6218>(reinterpret_cast<Unk_239a498*>(p15->field_50)) ? p15 : nullptr;
+        p16 =
+            Unk_61a530<Unk_23f6218>(reinterpret_cast<Unk_239a498*>(p15->field_50)) ? p15 : nullptr;
     } else {
         p16 = nullptr;
     }
@@ -346,12 +365,18 @@ void Unk_1335820(void* a0) {
     Unk_1335ca0(self);
     u32 r4;
     {
-        Unk_239a418_Ref<Unk_2430af8> l5 = self->field_90 != nullptr ? Unk_Lock<Unk_2430af8>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90)) : Unk_239a418_Ref<Unk_2430af8>();
+        Unk_239a418_Ref<Unk_2430af8> l5 =
+            self->field_90 != nullptr
+                ? Unk_Lock<Unk_2430af8>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90))
+                : Unk_239a418_Ref<Unk_2430af8>();
         r4 = Unk_1331d80(l5.m_ptr, r2);
     }
     if (r4 != 0) {
         {
-            Unk_239a418_Ref<Unk_2430578> l6 = self->field_98 != nullptr ? Unk_Lock<Unk_2430578>(reinterpret_cast<Unk_239a418_Handle*>(self->field_98)) : Unk_239a418_Ref<Unk_2430578>();
+            Unk_239a418_Ref<Unk_2430578> l6 =
+                self->field_98 != nullptr
+                    ? Unk_Lock<Unk_2430578>(reinterpret_cast<Unk_239a418_Handle*>(self->field_98))
+                    : Unk_239a418_Ref<Unk_2430578>();
             Unk_13292a0(l6.m_ptr, 4);
         }
         Unk_eb7730(reinterpret_cast<u64>(self->field_2d0));
@@ -359,7 +384,10 @@ void Unk_1335820(void* a0) {
         return;
     }
     {
-        Unk_239a418_Ref<Unk_2430578> l7 = self->field_98 != nullptr ? Unk_Lock<Unk_2430578>(reinterpret_cast<Unk_239a418_Handle*>(self->field_98)) : Unk_239a418_Ref<Unk_2430578>();
+        Unk_239a418_Ref<Unk_2430578> l7 =
+            self->field_98 != nullptr
+                ? Unk_Lock<Unk_2430578>(reinterpret_cast<Unk_239a418_Handle*>(self->field_98))
+                : Unk_239a418_Ref<Unk_2430578>();
         Unk_13292a0(l7.m_ptr, 0);
     }
     Unk_eb7730(reinterpret_cast<u64>(self->field_2d0));

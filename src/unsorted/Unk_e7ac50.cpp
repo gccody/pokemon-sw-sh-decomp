@@ -10,9 +10,9 @@ struct Unk_2771600 {
 namespace {
 struct Unk_27e0560 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2771600::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2771600::Unk_GetType());
+        return &type;
+    }
 };
 }  // namespace
 

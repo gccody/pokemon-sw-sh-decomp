@@ -81,7 +81,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -152,6 +155,9 @@ void Unk_b78350(void* a0, u64 a1, u32 a2) {
         return;
     }
     Unk_b78350_Self_98* p0 = self->field_98;
-    Unk_Load<true>(p0, Unk_ec20, Unk_24ba738, 0, Unk_AddressOf(Unk_c46830(*const_cast<const char**>(reinterpret_cast<char**>(self->field_88)))), a2, self->field_68, a1);
+    Unk_Load<true>(p0, Unk_ec20, Unk_24ba738, 0,
+                   Unk_AddressOf(Unk_c46830(
+                       *const_cast<const char**>(reinterpret_cast<char**>(self->field_88)))),
+                   a2, self->field_68, a1);
     self->field_78 = 4;
 }

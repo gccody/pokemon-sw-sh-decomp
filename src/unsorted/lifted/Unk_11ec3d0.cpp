@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <string.h>
 #include <types.h>
 #include <new>
-#include <string.h>
 
 struct Unk_11f1980;
 struct Unk_11f19a0;
@@ -46,7 +46,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -101,7 +102,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -154,7 +156,12 @@ struct Unk_Holds<A, B, C> {
     C c;
 };
 template <class... T>
-inline void Unk_Hold(Unk_Callable* self, void* call, void* dispose, void* copy, void* move, T... held) {
+inline void Unk_Hold(Unk_Callable* self,
+                     void* call,
+                     void* dispose,
+                     void* copy,
+                     void* move,
+                     T... held) {
     self->~Unk_Callable();
     new (self->field_20) Unk_Holds<T...>{held...};
     self->field_0 = reinterpret_cast<u64>(call);
@@ -225,7 +232,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -337,7 +347,9 @@ Unk_11f2a90_S0* Unk_11f2870(void*);
 // 0x71011ec3d0
 void Unk_11ec3d0(void* a0, u64 a1) {
     Unk_11ec3d0_Self* self = static_cast<Unk_11ec3d0_Self*>(a0);
-    Unk_Load<false>(self->field_80, Unk_ec20, Unk_24ba738, 1, Unk_AddressOf(Unk_c46830(reinterpret_cast<const char* const&>(a1))), 0, self->field_8, 0);
+    Unk_Load<false>(self->field_80, Unk_ec20, Unk_24ba738, 1,
+                    Unk_AddressOf(Unk_c46830(reinterpret_cast<const char* const&>(a1))), 0,
+                    self->field_8, 0);
     self->field_7c = false;
 }
 
@@ -353,12 +365,17 @@ void Unk_11f01c0(void* a0) {
     Unk_27d6160_Data_0_100_0** p3 = p1;
     while (p3 != p2) {
         if (!(*p3)->vf8()) {
-            Unk_c79200(*p3, Unk_Temporary(Unk_23d4470_Callable(&Unk_11f1b50, &Unk_11f1b90_update, &Unk_11f1ba0_set, &Unk_11f1bb0_set, Unk_Captures<bool*>{&l0})));
+            Unk_c79200(*p3, Unk_Temporary(Unk_23d4470_Callable(&Unk_11f1b50, &Unk_11f1b90_update,
+                                                               &Unk_11f1ba0_set, &Unk_11f1bb0_set,
+                                                               Unk_Captures<bool*>{&l0})));
         }
         p3 = p3 + 1;
     }
     Unk_c1bcb0_call(static_cast<Unk_c1bcb0*>(self->field_f18));
-    Unk_Hold(&self->field_8e0, reinterpret_cast<void*>(&Unk_11f1980_call), reinterpret_cast<void*>(&Unk_11f1990_update), reinterpret_cast<void*>(&Unk_11f19a0_set), reinterpret_cast<void*>(&Unk_11f19b0_set), self);
+    Unk_Hold(&self->field_8e0, reinterpret_cast<void*>(&Unk_11f1980_call),
+             reinterpret_cast<void*>(&Unk_11f1990_update),
+             reinterpret_cast<void*>(&Unk_11f19a0_set), reinterpret_cast<void*>(&Unk_11f19b0_set),
+             self);
     Unk_c43ed0(Unk_24ba638, 0, 0, 8);
     Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_Camp_Cooking_TrueLove_hit_finish")));
 }

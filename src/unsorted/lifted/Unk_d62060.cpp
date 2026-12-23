@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -59,9 +60,13 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     Unk_5cfaf0_Name(const Unk_5cfaf0_Name& other)
-        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10), field_18(other.field_18) {
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18) {
         if (other.field_18 != nullptr)
             Unk_CountOf(other.field_18)->vf2();
     }
@@ -96,7 +101,8 @@ inline T* Unk_LockWith(void* ptr) {
     do {
         if (!Unk_IsKind(handle->type, GetType()))
             return nullptr;
-        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             u8* object = handle->object;
             return object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
         }
@@ -173,7 +179,8 @@ void Unk_d62060(u64 a0, void* a1) {
         return;
     }
     Unk_239a418_Ref<Unk_d62060_Local48_0> l0 = p1_->vf2();
-    Unk_d62060_S0* p0 = &reinterpret_cast<Unk_d62060_S0*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) + 0x70)[v0];
+    Unk_d62060_S0* p0 = &reinterpret_cast<Unk_d62060_S0*>(
+        reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) + 0x70)[v0];
     if (p0->field_44 == 0) {
         Unk_d62060_Local48_0* p1 = l0.m_ptr;
         if (p1 == nullptr) {
@@ -192,7 +199,8 @@ void Unk_d62060(u64 a0, void* a1) {
             } else {
                 p9 = nullptr;
             }
-            Unk_794040(p7, Unk_AddressOf(Unk_5cfaf0_Name(*reinterpret_cast<const Unk_5cfaf0_Name*>(p9->field_3e8))));
+            Unk_794040(p7, Unk_AddressOf(Unk_5cfaf0_Name(
+                               *reinterpret_cast<const Unk_5cfaf0_Name*>(p9->field_3e8))));
             if (p9 != nullptr) {
                 reinterpret_cast<Unk_d62060_S4*>(&p9->field_48)->vf3();
             }

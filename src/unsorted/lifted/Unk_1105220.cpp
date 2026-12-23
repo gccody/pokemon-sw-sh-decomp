@@ -117,7 +117,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -186,7 +189,8 @@ struct Unk_1105220_Self_148_48 {
     virtual void vf3();
 };
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_23a14a8 {
     u64 _0[0x9];
@@ -208,8 +212,11 @@ extern void* Unk_24ba738;
 void Unk_1105220(void* a0) {
     Unk_1105220_Self* self = static_cast<Unk_1105220_Self*>(a0);
     void* p0 = self->field_140;
-    Unk_Load<true>(self->field_140, Unk_c47200, Unk_24ba738, 0, Unk_AddressOf(Unk_c46830(reinterpret_cast<const char*>(self->vf10()))), 0, reinterpret_cast<u64>(self->field_268), 0);
-    Unk_Assign(self->field_250, Unk_239a418_Ref<Unk_23a14a8>(Unk_New().Create<Unk_23a14a8>(static_cast<Unk_239a418_Allocator*>(self->field_268))));
+    Unk_Load<true>(self->field_140, Unk_c47200, Unk_24ba738, 0,
+                   Unk_AddressOf(Unk_c46830(reinterpret_cast<const char*>(self->vf10()))), 0,
+                   reinterpret_cast<u64>(self->field_268), 0);
+    Unk_Assign(self->field_250, Unk_239a418_Ref<Unk_23a14a8>(Unk_New().Create<Unk_23a14a8>(
+                                    static_cast<Unk_239a418_Allocator*>(self->field_268))));
     Unk_687680(self->field_250, p0);
     self->vf15();
     self->vf16();

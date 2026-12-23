@@ -1,11 +1,15 @@
 // Scope: common
 #include <types.h>
-#include "unsorted/Unk_2771620.h"
 #include <vector>
+#include "unsorted/Unk_2771620.h"
 struct Unk_178f8d0;
 struct Unk_178fb40;
 struct Unk_178fd20;
-namespace nn { namespace os { struct LightEventType; } }
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_239b130_0 {
     virtual ~Unk_239b130_0() {}
     virtual void vf2();
@@ -107,7 +111,8 @@ Unk_239c738::~Unk_239c738() {
     Unk_178fd20_set(reinterpret_cast<Unk_178fd20*>(field_7f0), reinterpret_cast<u64>(&Unk_2773708));
     u64 v1;
     if (field_8c8 != 0) {
-        Unk_178fb40_set(reinterpret_cast<Unk_178fb40*>(field_850), reinterpret_cast<u64>(&Unk_2773708));
+        Unk_178fb40_set(reinterpret_cast<Unk_178fb40*>(field_850),
+                        reinterpret_cast<u64>(&Unk_2773708));
         u64 v0 = field_8c8;
         field_8c8 = 0;
         v1 = v0;
@@ -127,7 +132,8 @@ Unk_239c738::~Unk_239c738() {
     Unk_178f900_update(reinterpret_cast<u64>(this) + 0x850);
     Unk_178fb60_update(reinterpret_cast<u64>(field_7f0));
     Unk_178f6f0_update(reinterpret_cast<u64>(field_780));
-    reinterpret_cast<std::vector<Unk_610d10_E0, Unk_2771620_Allocator<Unk_610d10_E0>>*>(&field_750)->~vector();
+    reinterpret_cast<std::vector<Unk_610d10_E0, Unk_2771620_Allocator<Unk_610d10_E0>>*>(&field_750)
+        ->~vector();
     Unk_610e80(field_90);
     Unk_610d10_Self_88* p4 = field_88;
     if (p4 != nullptr) {

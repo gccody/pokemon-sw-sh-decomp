@@ -49,7 +49,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -108,7 +109,9 @@ bool Unk_152bf70(void* a0, void* a1) {
     if (Unk_e807d0(reinterpret_cast<Unk_23f4660*>(self)) && self->field_5f0 == 0) {
         u64 v0;
         {
-            Unk_239a418_Ref<Unk_152bf70_Self_4c0_58> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_152bf70_Self_4c0_58>&>(self->field_4c0->field_58));
+            Unk_239a418_Ref<Unk_152bf70_Self_4c0_58> p0(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_152bf70_Self_4c0_58>&>(
+                    self->field_4c0->field_58));
             u64 l0;
             l0 = 0;
             Unk_152bf70_Local58 l1;

@@ -13,7 +13,6 @@ struct Unk_New {
     void* Unk_10c74a0(void* a);
 };
 
-
 struct Unk_2413c98_Field60 {
     u64 field_0 = 0;
     u64 field_8 = 0;
