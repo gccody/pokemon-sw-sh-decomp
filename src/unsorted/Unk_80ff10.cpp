@@ -139,12 +139,10 @@ void Unk_810520(void* self,
 }
 
 // 0x7100810200
-// NON_MATCHING: the original takes `notify` as a bool (it tests bit 0); the
-// name's u32 gives cbz/cbnz. With bool, only the order of the two masks for
-// command 0x12 differs.
+// NON_MATCHING: only the order of the two masks for command 0x12 differs.
 // Stat 9 goes to the server, the others to the Pokemon: raised by a positive
 // amount, lowered by a negative one.
-void Unk_810200(void* self, void* object, u32 stat, u32 amount, u16 arg4, u32 notify, u8 kind) {
+void Unk_810200(void* self, void* object, u32 stat, u32 amount, u16 arg4, bool notify, u8 kind) {
     const Unk_811d90_Self* server = static_cast<const Unk_811d90_Self*>(self);
     Unk_7ee6b0* poke = static_cast<Unk_7ee6b0*>(object);
     u8 pokeId = Unk_7ee6b0_getField7d(poke);
