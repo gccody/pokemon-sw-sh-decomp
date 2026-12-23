@@ -1573,6 +1573,19 @@ def test_pointers_compared():
     assert "reinterpret_cast<void*>(a1)" in func
 
 
+def test_values_compared_as_pointers():
+    # whether a value is in an array: ldr w9, [x0, #8] ; cbz w9 ; ldr x8, [x0] ; lsl x9, x9, #3 ; ldr x10, [x8], #8
+    # cmp x10, x1 ; b.eq ; subs x9, x9, #8 ; b.ne ; mov w0, wzr ; ret ; mov w0, wzr ; ret ; mov w0, #1 ; ret
+    words = [0xB9400809, 0x34000149, 0xF9400008, 0xD37DF129, 0xF840850A, 0xEB01015F, 0x540000E0, 0xF1002129,
+             0x54FFFF81, 0x2A1F03E0, 0xD65F03C0, 0x2A1F03E0, 0xD65F03C0, 0x52800020, 0xD65F03C0]
+    env = Env(Sig("Unk_1000", ["void*", "u64"]))
+    e = Emitter(Builder(struct.pack("<15I", *words), ADDR, env).run(), env)
+    assert "*p2 == a1" in e.run()[1]
+    assert e.more[:2] == [{"pointers": "all"}, {"pointers": "all", "bottoms": True}]
+    text, func = lift(words, ["void*", "u64"], {"pointers": "all", "bottoms": True})
+    assert "void** field_0;" in text and "    while (p1 != &p0[v0]) {\n        if (*p1 == reinterpret_cast<void*>(a1)) {\n            return true;" in func
+
+
 def test_least_of_a_byte():
     # u8 min: and w8, w0, #0xff ; cmp w8, #0xa ; mov w8, #0xa ; csel w0, w0, w8, lo ; b f(u8)
     words = [0x12001C08, 0x7100291F, 0x52800148, 0x1A883000, b((CALLEE - ADDR) // 4 - 4)]

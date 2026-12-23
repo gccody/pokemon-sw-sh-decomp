@@ -2422,9 +2422,13 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     return f"static_cast<void*>({ex(b)[0]}) {CMP[cc]} {p(ex(q), pr + 1)}", pr, "bool"
         if cc in ("eq", "ne") or cc not in SIGNED:
             ex1, ey = ex(x), ex(y)
-            if self.opts.get("pointers") and cc in ("eq", "ne") and x.w == y.w == 8 and "const" not in (x.op, y.op) and \
-                    ex1[2].endswith("*") != ey[2].endswith("*"):
-                ex1, ey = (e if e[2].endswith("*") else self.cast(e, "void*") for e in (ex1, ey))
+            if cc in ("eq", "ne") and x.w == y.w == 8 and "const" not in (x.op, y.op) and not (ex1[2].endswith("*") and ey[2].endswith("*")):
+                # clang takes two pointers to be different, more often than two numbers
+                kept = {x.op, y.op} <= {"load", "arg", "phi", "callres"}
+                if kept and "pointers" not in self.opts and {"pointers": "all"} not in self.more:
+                    self.more += [{"pointers": "all", **more} for more in ({}, *[{"bottoms": True}] * self.shape.two_ends)]
+                if (how := self.opts.get("pointers")) == "all" and kept or how and ex1[2].endswith("*") != ey[2].endswith("*"):
+                    ex1, ey = (e if e[2].endswith("*") else self.cast(e, "void*") for e in (ex1, ey))
             if ex1[2].endswith("*") and ey[2].endswith("*"):
                 if self.ringing:
                     ex1, ey = rings.compared(self, ex1), rings.compared(self, ey)
