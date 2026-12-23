@@ -213,3 +213,12 @@ def passed(types: list[str], calls, reads) -> list[str]:
     if len(regs) - regs.count(None) == 8:       # maybe more on the stack
         last = 8
     return [EMPTY if r in without else t for t, r in zip(types, regs) if r not in without or r < last]
+
+
+def halved(types, read):
+    """The parameter types with `f32` for each `f64` that `read`, the widths the code shows, has as `f32`."""
+    out, fps = list(types), iter(read)
+    for i, t in enumerate(out):
+        if t in ("f32", "f64") and next(fps, "f64") == "f32":
+            out[i] = "f32"
+    return out

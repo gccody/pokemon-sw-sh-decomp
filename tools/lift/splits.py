@@ -76,6 +76,26 @@ class Splits:
                 if q is not None:
                     seen[r.n] = q
 
+    def calls_apart(self):
+        """Virtual calls at the end of several ways, of which clang made one jump: each reads the function itself."""
+        for b in list(self.f.blocks):
+            if b.term[0] != "tail" or len(b.ops) != 1 or len(b.pred) != 2 or b.pred[0] is b.pred[1]:
+                continue
+            c = b.ops[0]
+            p = self.resolve(c.a[0]) if c.op == "call" and c.imm is None and c.a else None
+            if p is None or p.op != "phi" or p.blk is not b or c.sret is not None or any(self.resolve(v).op != "load" for v in p.a) \
+                    or any(x.term[0] != "goto" or self.resolve(v).blk is not x for x, v in zip(b.pred, p.a)):
+                continue
+            for k in (1, 0):
+                x = b.pred[k]
+                of = {v.n: v.a[k] for v in b.phis}
+                now = Val("call", [of.get(self.resolve(v).n, v) for v in c.a], c.w, None, c.fp, x)
+                now.pc, now.va, now.snap, now.moved, now.vt, now.of = c.pc, c.va, c.snap, c.moved, c.vt, c.of
+                now.n = c.n + k * 0.1
+                x.ops.append(now)
+                x.term, x.succ = ("tail", now), []
+            self.f.blocks.remove(b)
+
     def unsplit(self):
         """Whether two blocks were the two copies of what one does, now one again."""
         return any(self.copies_of(f) for f in list(self.f.blocks)) or any(self.trapped(f) for f in self.f.blocks)

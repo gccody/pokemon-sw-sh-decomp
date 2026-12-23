@@ -378,6 +378,7 @@ class Env:
         self.static_imports = set()     # the SDK's member functions that take no object
         self.noreturns = self.find_noreturns()
         self.inferred = self.signatures()
+        self.half_floats()
         self.stacked()
         self.calls = self.sites()
         for a in self.inferred:
@@ -913,6 +914,13 @@ class Env:
             if any(t not in ("f32", "f64") for t in ps):
                 ints += ["u64"] * (8 - len(ints))
             self.inferred[a] = ints + fps + ps
+
+    def half_floats(self):
+        """Makes `f32` what was inferred as `f64` for a register that is only copied or passed on whole, unless the
+        code reads it as a double."""
+        for a, sig in self.inferred.items():
+            if "f64" in sig and a in self.sizes and all(t in ("f32", "f64") for t in sig if t in FP):
+                self.inferred[a] = sigs.halved(sig, self.fp_params(a))
 
     def fp_params(self, a):
         """The s/d registers read before they're written, along the straight code."""

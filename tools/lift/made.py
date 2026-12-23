@@ -1,4 +1,4 @@
-"""Locals whose class has a constructor: `{"made": "object"}` and `{"made": "value"}`.
+"""Locals whose class has a constructor: `{"made": "object"}`, `{"made": "args"}` and `{"made": "value"}`.
 
     Unk_1_Local30 l0;                       struct Unk_1_Local30 { ... Unk_1_Local30() : field_8(0), field_18(-1) {} };
     l0.field_0 = a1;                        Unk_1_Local30 l0;
@@ -6,7 +6,8 @@
     l0.field_18 = -1;                       f(l0);
     f(l0);
 
-A constructor sets the constants before the function sets the rest, and clang keeps much of that order. What's passed by
+A constructor sets the constants before the function sets the rest, and clang keeps much of that order. Where the rest is
+read before the constants are set, it's the constructor's arguments: `Unk_1_Local30 l0(a1);`. What's passed by
 value may be a temporary made in the call, `f(Unk_1_Local30(a1))`, whose constructor assigns its argument last."""
 from __future__ import annotations
 
@@ -76,14 +77,38 @@ def with_made(decls, text, how="object"):
             if not own or done.get(cls, made := (f"{cls}()", f"{cls}() : {inits} {{}}")) != made:
                 continue
             decl = f"{ind}{cls} {nm};\n"
+            if how == "args":
+                if (got := with_args(x, cls, nm, own, inits)) is None or done.get(cls, got[0]) != got[0]:
+                    continue
+                made, call = got
+                kept = [k for k in kept if not k.lstrip().startswith(nm + ".")]
+                decl = f"{ind}{cls} {nm}({call});\n"
         head = text[:m.start()] + text[m.end():at]
-        if decl:
+        if decl and how == "args":
+            text = head + "".join(kept) + decl + after
+        elif decl:
             head, kept = inlined(head, kept, nm, ind)
-        text = head + decl + "".join(kept) + after
+        if decl == "" or how != "args":
+            text = head + decl + "".join(kept) + after
         done[cls] = made
         x = decls.structs[cls] = copy.copy(x)
         x.methods = {**x.methods, made[0]: made[1]}
     return (decls, text) if done else None
+
+
+def with_args(x, cls, nm, own, inits):
+    """((the constructor's declaration, it), the arguments) for the stores `own` as a constructor's."""
+    types, stores, args = [], [], []
+    for m in own:
+        o = int(m[1], 16)
+        if o not in x.items or "[" in x.items[o][1] or len(types) == 4:
+            return None
+        ty = x.items[o][1].rsplit(" ", 1)[0]
+        stores.append(f"field_{o:x} = a{len(types)};")
+        types.append(ty)
+        args.append(m[2])
+    text = ", ".join(f"{t} a{i}" for i, t in enumerate(types))
+    return (f"{cls}({', '.join(types)})", f"{cls}({text}) : {inits} {{ {' '.join(stores)} }}"), ", ".join(args)
 
 
 def inlined(head, kept, nm, ind):

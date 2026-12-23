@@ -4971,17 +4971,37 @@ References and what's made to be held by one:
   for an array's: the loop's end skips the test `it != End()`, so that way goes
   through it again. The two ends stay apart only where whole iterators are
   compared by reference (`Unk_ArrayIterator`), not their pointers.
+- **Values found by a key** (`tools/lift/bundles.py`). `ldrb w11, [x10], #1 ;
+  add w12, w11, #4 ; and x12, x12, #0x1fc` starts the search in a block of a
+  count, that many keys and, aligned to 4, their values. The loop and its ways
+  around the test of the result are one call of `Unk_FindInBundle`. Its values
+  must be typed: `&values[i]` is an address clang doesn't know to be non-null.
+  `str w8, [sp, #0xc] ; ... csel x8, x9, x8, eq` picks the value or a default on
+  the stack: `Unk_GetFromBundle`, with a local's life that ends before a call at
+  the end (`{"defaults": False}`: in the function itself).
+- **Virtual calls that were joined** (`calls_apart` in `tools/lift/splits.py`).
+  One `br` whose ways each read the function from the object's table are as many
+  calls.
+- **Calls of itself that stayed calls** (`{"entered": True}`). `b` to the
+  function's first instruction, before its stack is set up, isn't a loop: clang
+  makes none of a tail call where a local's address is taken.
+- **Random numbers** (`tools/lift/randoms.py`). `seed = seed * a + 1` is
+  `Unk_Random()`, and with a test of `high - low` before it `Unk_RandomIn(low,
+  high)`, whose parameters are references (`{"random": False}` turns it off,
+  `{"random": "all"}` makes calls of the numbers alone too).
 - **Floats that are only passed on** (`tools/lift/floats.py`). `mov v8.16b,
   v0.16b` doesn't say what the call returned: a `float`, unless something
-  reads it as a `double`.
+  reads it as a `double`. The same goes for a parameter of a function without
+  a name (`Env.half_floats`).
 - **Arrays that are members** (`tools/lift/rows.py`, `{"rows": True}`).
   `add x9, x21, x8, lsl #4 ; ldr w8, [x9, #0x38]` is `p->field_30[i].field_8`;
   with a pointer to the array's start, its offset is added first.
 - **Locals with a constructor** (`tools/lift/made.py`). Constants stored before
   the rest, `mov w9, #0xff ; str x0, [sp] ; ... strb w9, [sp, #0x18]`, are a
   constructor's initialisers, and the assignments after it are the function's
-  (`{"made": "object"}`) or, for an argument by value, those of a constructor
-  with a parameter (`{"made": "value"}`).
+  (`{"made": "object"}`), the constructor's arguments, where they're read before
+  the constants are stored (`{"made": "args"}`), or, for an argument by value,
+  those of a constructor with a parameter (`{"made": "value"}`).
 - **Words in registers that were moved whole** (`{"halved": True}`): `mov x21,
   x2` and only `w21` read after it is a struct of four bytes passed by value,
   whose variable has 32 bits.
