@@ -4725,6 +4725,18 @@ References and what's made to be held by one:
   before those that its initialiser needs, a variable after those of the variables before it: `f(Lock(Get().m_ptr).m_ptr)`
   against a variable for each. The objects of an inlined function come before the caller's, whatever the order in
   the source: when an object made later has the higher slot, the statements around it are such a function.
+  The climb puts each block, statement with temporaries or reference with its uses into one (`Unk_<addr>_Part`,
+  inlineds.py), a template that takes what it uses by reference.
+- **One statement on a reference that may be null** (`nulltwins.py`). `Lock<T>(x)->field_60 = v;` tests the reference
+  to count it and to drop it, not for its member. Clang joins the tests and writes the statement twice, once for
+  address 0x60. Where one arm of a test reads or writes near zero, what stands between the two counts in the other
+  arm is written once, between two tests; `{"twins": "held"}` writes the lock as an object, too.
+- **A member cleared twice** (`cleared.py`). `str xzr, [x19, #0x60]`, then `str wzr, [x19, #0x60]`: clang folds the
+  second zero into the first, unless that one is a pointer's (`nullptr`), a union's other member.
+- **A loop written out in full** (`unrolls.py`). Three or more rounds of the same statements whose members and
+  constants go up by the same step are a `for` with a known count. The code differs from that of the rounds written
+  one by one, as clang unrolls late. The first round of a sum (`u16 v = a[0];`) and the last (`return a[9] != 0;`)
+  look different and belong to it. Every search tries these loops, whatever the score without them.
 - **The order of a constructor's statements** (`arranged.py`). Members with initialisers of their own, those of a
   parent whose vptrs were dead and assignments in the body aren't in the order of their offsets, and the code shows
   little of it. From the near misses `arrange` moves one statement at a time and keeps what helps. It does the

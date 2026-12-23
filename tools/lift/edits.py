@@ -14,7 +14,7 @@ from itertools import permutations
 
 from .conditions import parts
 
-from . import sums
+from . import inlineds, sums, unrolls
 
 INTS = ("u32", "s32", "u64", "s64", "bool", "u8", "u16", "s8", "s16")
 SAME = {"u8": ("bool", "s8"), "bool": ("u8",), "s8": ("u8", "bool"), "u16": ("s16",), "s16": ("u16",), "u32": ("s32", "f32"),
@@ -39,7 +39,7 @@ def pad(x: str) -> int:
 
 
 # ---- the changes: ("lines", first, old lines, new lines), ("member", struct, offset, old, new), ("ext", key, old, new),
-#      ("virt", struct, slot, old, new)
+#      ("virt", struct, slot, old, new), ("body", inline function, its text)
 class Gone(Exception):
     """A change no longer fits the function."""
 
@@ -61,6 +61,8 @@ def apply(decls, func: str, edits):
                 d.includes = {*d.includes, "<new>"}
             if any("Unk_Same(" in x for x in new):
                 d.raw = {**decls.raw, "Unk_Same": SAME_TEXT}
+        elif e[0] == "body":
+            d.bodies = {**d.bodies, e[1]: e[2]}
         elif e[0] == "ext":
             if d.ext.get(e[1]) != e[2]:
                 raise Gone
@@ -613,7 +615,7 @@ def body(lines) -> int:
 def every(decls, func: str, named=lambda key: False):
     """The changes that a function's text can take, as lists of what `apply` takes."""
     lines = func.split("\n")
-    out = [(e,) for e in lines_changed(lines, body(lines))]
+    out = unrolls.spots(decls, func, body(lines)) + inlineds.spots(lines, body(lines)) + [(e,) for e in lines_changed(lines, body(lines))]
     used = {int(x, 16) for x in re.findall(r"\bfield_([0-9a-f]+)\b", func)}
     for nm, x in decls.structs.items():
         for off, item in getattr(x, "items", {}).items():

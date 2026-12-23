@@ -40,7 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
-from lift import arms, arranged, callmembers, edits, fitted, inserts, search, unrolled  # noqa: E402
+from lift import arms, arranged, callmembers, edits, fitted, inlineds, inserts, search, unrolled, unrolls  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
@@ -65,6 +65,8 @@ from lift.templates import Instances  # noqa: E402
 from lift.holders import held  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.distances import with_distances  # noqa: E402
+from lift.nulltwins import REFERENCE, one_way  # noqa: E402
+from lift.cleared import with_cleared  # noqa: E402
 from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
 from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
@@ -462,6 +464,8 @@ def lift(addr: int, opts=None):
                 entitled(r[0])
             if opts.get("moves"):
                 r = with_assignments(*r)
+            if opts.get("twins", True):
+                r = with_one_way(*r, opts.get("twins") == "held", e.more if "twins" not in opts else [])
             if opts.get("owned", True):
                 r = with_references(*r, opts.get("owned", True))
             if opts.get("views", True):
@@ -572,6 +576,9 @@ def lift(addr: int, opts=None):
             if opts.get("distances", True) and (made := with_distances(*r)) is not None:
                 r = made
                 e.more += [] if "distances" in opts else [{"distances": False}]
+            if opts.get("cleared", True) and (made := with_cleared(*r)) is not None:
+                r = made
+                e.more += [] if "cleared" in opts else [{"cleared": False}]
             if opts.get("nested"):
                 r = with_nested(*r, opts["nested"])
             else:
@@ -631,6 +638,19 @@ def with_nested(decls, func: str, how: str):
     if "Unk_TakeAddress(" in func:
         decls.raw = {**decls.raw, "Unk_TakeAddress": ADDRESS}
     return decls, func
+
+
+def with_one_way(decls, func: str, objects: bool, more: list):
+    """The function with what clang wrote for a null reference, too, once (lift/nulltwins.py). `more`: gets the other
+    ways to write it."""
+    once = one_way(func)
+    held_ = one_way(func, True)
+    more += [{"twins": x} for x, made in ((False, once), ("held", held_)) if made and (made != once or not x)]
+    if objects and held_ is not None:
+        once = held_
+        if "Unk_LockHandle<" in held_:
+            decls.raw = {**decls.raw, "Unk_LockHandle": REFERENCE}
+    return decls, once or func
 
 
 def with_assignments(decls, func: str):
@@ -1434,6 +1454,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
         for o in {id(x): x[4] for x in (first, best)}.values() if budget and best[0] >= 0.5 else ():
             if (r := edited(addr, area, o, target, codes, whole, True)) is not None:
                 return addr, r
+        if not variants and (r := looped(addr, area, best[4], target, codes, whole)) is not None:
+            return addr, r
         if budget and (best[0] >= 0.7 or small):
             c = search.climb(lifted, best[4], (*best[:3], addr, best[3]), target, codes, budget)
             if small and c[0] < 1.0 and first is not best:      # the parameters may be right as they were
@@ -1478,7 +1500,7 @@ def edited(addr: int, area: str, opts, target, codes, whole, few=False):
         return None
     if few:
         lines = func.split("\n")
-        made_ = [(e,) for e in edits.arranged(lines, edits.body(lines))]
+        made_ = [(e,) for e in edits.arranged(lines, edits.body(lines))] + inlineds.spots(lines, edits.body(lines))
         for e, code in zip(made_, codes([text(*edits.apply(decls, func, e)) for e in made_]) if made_ else ()):
             if code is not None and target.score(code) == 1.0 and matches(e):
                 break
@@ -1487,6 +1509,36 @@ def edited(addr: int, area: str, opts, target, codes, whole, few=False):
     if code is not None:
         edits.climb(decls, func, text, code, target, codes, EDITS, unnamed, matches)
     return made[0]
+
+
+def looped(addr: int, area: str, opts, target, codes, whole):
+    """The result of what the options opts give that matches with its unrolled loops as loops (lift/unrolls.py), or
+    None. A loop that isn't one yet makes most of the function differ: no score is too low to try."""
+    if {"insert", "instance", "edits"} & set(opts):
+        return None
+    try:
+        more = beside(opts)
+        decls, func = lift(addr, opts)
+    except (LiftError, *ERRORS):
+        return None
+    done: tuple = ()
+    top = 0.0
+    for _ in range(4):
+        d, f = edits.apply(decls, func, done)
+        found = unrolls.spots(d, f, edits.body(f.split("\n")))[:12]
+        if not found:
+            return None
+        made = [(*done, *e) for e in found]
+        texts = [own_new(with_beside(addr, *edits.apply(decls, func, e), more), area) for e in made]
+        scored = [(target.score(c), e, t) for e, t, c in zip(made, texts, codes(texts)) if c is not None]
+        for n, e, t in scored:
+            if n == 1.0 and (r := whole(t, {**opts, "edits": e})) is not None and r[0]:
+                return r
+        n, e, _ = max(scored, key=lambda x: x[0], default=(0.0, done, ""))
+        if n <= top:
+            return None
+        top, done = n, e
+    return None
 
 
 def on_top(more, *bases):
