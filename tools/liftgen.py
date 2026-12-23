@@ -242,6 +242,7 @@ VARIANTS = [
     {"blocks": False},
     {"wholes": False},
     {"rets": False},
+    {"results": False},
     {"vecs": False},
     {"hoist": False},
     {"hoist": "all"},
@@ -353,6 +354,8 @@ def setup():
     SYMS = check.load_symbol_tables(ENV.rows)
     ORIG = check.Original("sword")
     ORIG2 = check.Original("shield")
+    ENV.result_width(BASE)      # read once, for all workers
+    ENV.told(BASE)
 
 
 def model_command(area: str) -> list[str]:
@@ -376,14 +379,15 @@ def graph(addr: int, code: bytes, *how):
     if BUILT.get("addr") != addr:
         BUILT.clear()
         BUILT["addr"] = addr
-    if how not in BUILT:
+    key = how, ENV.longer()
+    if key not in BUILT:
         try:
-            BUILT[how] = Builder(code, addr, ENV, *how).run()
+            BUILT[key] = Builder(code, addr, ENV, *how).run()
         except LiftError as e:
-            BUILT[how] = e
-    if isinstance(BUILT[how], LiftError):
-        raise BUILT[how].with_traceback(None)
-    return BUILT[how].clone()
+            BUILT[key] = e
+    if isinstance(BUILT[key], LiftError):
+        raise BUILT[key].with_traceback(None)
+    return BUILT[key].clone()
 
 
 def decoded(addr: int) -> list:
@@ -420,7 +424,7 @@ def lift(addr: int, opts=None):
         if "wider" in opts:
             ENV.wider[addr - BASE] = opts["wider"]
         # the graph is the same for every `mut`
-        key = (addr, tuple(sorted((k, v) for k, v in opts.items() if k != "mut")))
+        key = (addr, ENV.longer(), tuple(sorted((k, v) for k, v in opts.items() if k != "mut")))
         if GRAPHS[0] == key:
             f, shape = GRAPHS[1:]
         else:
@@ -1026,10 +1030,20 @@ def narrowed(run, best):
     """Tries the best spelling with integer parameters of its callees as the `bool`, `u8` or `u16` that these's own
     code allows (env.narrower): a caller writes a narrow argument in another order, and extends it or doesn't. The
     result once one is complete (`run`)."""
+    opts = best()[4]
+    if "insert" in opts or "instance" in opts:
+        return None
+    # what the other callers of each show, one by one and all of it (lift/returned.py)
+    told = {t: x for t in sorted(called_addresses(best()[2].f.addr)) if (x := ENV.told(t))}
+    ways = [*({t: x} for t, x in told.items() if len(told) > 1), told] if "given" not in opts else []
+    r = run([{**opts, "given": tuple((t, tuple(sorted(x.items()))) for t, x in w.items())} for w in ways if w])
+    if r is not None:
+        for g in r[4]["given"] if len(r[4]["given"]) > 1 else ():       # each is another function's name to change
+            less = tuple(x for x in r[4]["given"] if x is not g)
+            r = less and run([{**r[4], "given": less}]) or r
+        return r
     for _ in range(4):
         n, opts = best()[0], best()[4]
-        if "insert" in opts or "instance" in opts:
-            return None
         have = {t: dict(types) for t, types in opts.get("given", ())}
         ways = [{**have, t: {**have.get(t, {}), i: x}} for t in sorted(called_addresses(best()[2].f.addr))
                 for i, some in ENV.narrower(t).items() for x in some if have.get(t, {}).get(i) != x]

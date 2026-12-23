@@ -187,6 +187,9 @@ class S:
         S.all.append(self)
 
 
+COMPUTED = ("add", "sub", "mul", "and", "or", "xor", "shl", "lshr", "ashr")
+
+
 class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies, Getters, Accessors):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
@@ -969,6 +972,45 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 return None
         return ms.pop() if len(ms) == 1 else None
 
+    def low_only(self, v, t, seen=None) -> bool:
+        """Whether v may be of the type t, "u8" or "u16": every use masks it, or passes it as one of that size."""
+        seen = {v.n} if seen is None else seen
+        for u in v.uses:
+            if u.n in seen:
+                continue
+            if u.op == "call" and not u.snap and (self.param_is(u, v, t) or t == "u8" and self.param_is(u, v, "bool")):
+                continue
+            if u.op == "store" and u.a[1] is v and u.a[0] is not v and UT.get(u.imm[1]) == t and len(u.a) == 2:
+                continue
+            if u.op in ("trunc", "phi", "add", "sub", "mul", "shl"):      # sums whose upper bits nobody reads
+                seen.add(u.n)
+                if self.low_only(u, t, seen):
+                    continue
+                return False
+            if not (u.op in ("and", "cond") and (u.op == "and" or u.imm[1] == "and") and u.a[1].op == "const" and u.a[1].imm == (0xFF if t == "u8" else 0xFFFF)):
+                return False
+        return bool(v.uses)
+
+    def short_operand(self, v, a, t, y):
+        """The second operand y of the sum v of a, the first of which is a load of the type t: clang puts that one second,
+        unless the sum is one of 8 or 16 bits."""
+        if v.op in ("add", "and", "or", "xor") and v.w == 4 and a[0].op == "load" and t in ("u8", "u16") and a[1].op in COMPUTED \
+                and a[1].n not in self.names and y[2] in ("s32", "u32") and self.low_only(v, t):
+            return self.cast(y, t)
+        return y
+
+    def masked_int(self, v, seen=None) -> bool:
+        """Whether v is masked and then converted to a float as an int: a u8 or u16 of its own would convert as unsigned."""
+        seen = {v.n} if seen is None else seen
+        for u in v.uses:
+            if u.op == "and" and u.a[1].op == "const" and u.a[1].imm in (0xFF, 0xFFFF) and any(x.op == "scvtf" for x in u.uses):
+                return True
+            if u.op in ("phi", "trunc") and u.n not in seen:
+                seen.add(u.n)
+                if self.masked_int(u, seen):
+                    return True
+        return False
+
     def stored_short(self, p):
         """"u16" or "u8" for a variable that is only stored as one, some bits of it cleared with a mask whose upper half is
         ones (`and w8, w8, #0xfffffffe`): clang does that in the variable's own width, and drops those of a word's mask."""
@@ -1122,6 +1164,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             m = "bool" if self.bool_uses(r) else self.low_uses(r)
             if m == "u8" and self.opts.get("rets", True) and not c.snap and self.env.returned(c.imm) == "bool" and not self.masked_byte(r):
                 m = "bool"
+            t = self.env.result_width(c.imm) if not c.snap and not r.fp and self.opts.get("results", True) else None      # lift/returned.py
+            if m in ("u8", "u16") and (t == "u32" or self.masked_int(r)):
+                m = None
+            elif t in ("u8", "u16") and not m and self.low_only(r, t):
+                m = t
             nt = self.node(r)
             if m == "bool":
                 nt.isbool = True
@@ -1802,11 +1849,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if d is not None:
                     return d
             x, y = self.num(a[0], w), self.num(a[1], w)
+            y = self.short_operand(v, a, x[2], y)
             t = self.arith(x[2], y[2], w)
             if w == 8 and t == "s32":
                 x = self.cast(x, "u64")
                 t = "u64"
-            return f"{p(x, pr)} {sym} {p(y, pr + (op not in ('add', 'mul')))}", pr, t
+            return f"{p(x, pr)} {sym} {p(y, pr + (op != 'mul'))}", pr, t       # `a + (b - c)` adds the difference to a
         if op in ("shl", "lshr", "ashr"):
             if op == "lshr" and a[0].op == "rev" and w == 4 and a[1].op == "const" and a[1].imm == 16 and a[0].n not in self.names:
                 x = self.num(a[0].a[0], 4, False)
@@ -1932,6 +1980,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return self.cast(ex(a[0]), FT[w])
         if op in ("scvtf", "ucvtf"):
             x = self.num(a[0], a[0].w, op == "scvtf")
+            if op == "scvtf" and x[2] in ("u8", "u16"):     # of the s32 it was promoted to: alone it converts as unsigned
+                x = self.cast(x, "s32")
             return self.cast(x, FT[w])
         if op in ("fcvtzs", "fcvtzu"):
             return self.cast(ex(a[0]), (ST if op == "fcvtzs" else UT)[w])
@@ -3606,7 +3656,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 return f"{lhs[0]} {'-' if s < 0 else '+'}= {self.const(abs(s), w)[0]}"
             if val.op == "and" and -0x10000 < s < 0:
                 return f"{lhs[0]} &= ~{self.const(~s, w)[0]}"
-        return f"{lhs[0]} {sym}= {self.num(y, w)[0]}"
+        return f"{lhs[0]} {sym}= {self.short_operand(val, val.a, lhs[2], self.num(y, w))[0]}"
 
     # ---- the whole function
     def run(self):

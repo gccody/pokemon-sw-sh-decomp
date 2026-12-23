@@ -18,7 +18,7 @@ from nx import argregs as A  # noqa: E402
 from nx.module import DynInfo  # noqa: E402
 from nx.nso import Nso  # noqa: E402
 
-from . import layouts, names, pairs, sigs  # noqa: E402
+from . import layouts, names, pairs, returned, sigs  # noqa: E402
 from .classes import Classes  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
@@ -372,7 +372,10 @@ class Env:
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
         self._copied = {}
+        self.lacks = {}             # placeholders -> the types of the parameters that their names lack
         self.wider = {}             # named functions -> the parameters their code reads, where the name says fewer
+        self.result_widths = None   # {function: "u8" or "u16"} (`result_width`)
+        self.passed = None          # what calls pass (`told`)
         self.widths = {}            # functions whose integer parameters are tried with other types: {index: type}
         self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
         self._second = {}
@@ -737,6 +740,76 @@ class Env:
                             for m in self.DEFINED.finditer(p.read_text("utf-8", "replace"))}
         return self.returns.get(addr)
 
+    WIDTHS = CACHE / "lift-results.pickle"
+
+    def result_width(self, addr: int) -> str | None:
+        """"u8" or "u16" where the callers of the function show that it returns one (lift/returned.py)."""
+        if self.result_widths is None:
+            if self.WIDTHS.exists():
+                seen = pickle.loads(self.WIDTHS.read_bytes())
+            else:
+                seen = returned.widths(self.img, self.functions, self.text_end)
+                self.WIDTHS.parent.mkdir(parents=True, exist_ok=True)
+                self.WIDTHS.write_bytes(pickle.dumps(seen))
+            self.result_widths = {a: w for a, s in seen.items() if (w := returned.width(s))}
+        return self.result_widths.get(addr - BASE)
+
+    PASSED = CACHE / "lift-passed.pickle"
+
+    def told(self, addr: int) -> dict[int, str]:
+        """{index: type} of the integer parameters of a placeholder that its callers show to be others (lift/returned.py), or to
+        come behind those of its name."""
+        if self.passed is None:
+            if self.PASSED.exists():
+                self.passed = pickle.loads(self.PASSED.read_bytes())
+            else:
+                def known(a):
+                    f = self.by_addr[a]
+                    if f.status != "O" or not f.name:
+                        return {}
+                    try:
+                        s = self.parse(f.name)
+                        return {int(r[1:]): t for r, t in zip(s.regs(), s.flat()) if r[0] == "x"}
+                    except LiftError:
+                        return {}
+                self.passed = returned.passed(self.img, self.functions, self.text_end, known, lambda a: self.result_width(a + BASE))
+                self.PASSED.parent.mkdir(parents=True, exist_ok=True)
+                self.PASSED.write_bytes(pickle.dumps(self.passed))
+        seen = self.passed.get(addr - BASE, {})
+        try:
+            if addr - BASE not in self.by_addr or not self.resizable(addr, callee=True):
+                return {}
+            s = self.untyped(addr)
+        except LiftError:
+            return {}
+        if addr - BASE not in self.lacks:
+            self.lacks[addr - BASE] = [returned.told(seen.get(r, {}), t) or t for r, t in enumerate(self.lacking(addr, s), len(s.params))]
+        return {**dict(enumerate(self.lacks[addr - BASE], len(s.params))), **self.others(s, seen)}
+
+    def lacking(self, addr: int, s) -> list[str]:
+        """The types of further parameters that every caller of the placeholder at addr passes, or that its code reads."""
+        n = len(s.params)
+        if not self.by_addr[addr - BASE].name or {*s.params} & {"f32", "f64"}:
+            return []
+        more = self.shown(s.params, 0, addr - BASE)[n:] if addr - BASE in self.calls else []
+        if self.by_addr[addr - BASE].status == "O" and not more or not 0 < self.sizes.get(addr - BASE, 0) <= 0x2000:
+            return more
+        if self.reader is None:
+            self.reader = self.resolver()
+        code = A.decode(self.img, addr - BASE, self.sizes[addr - BASE], BASE)
+        read = A.analyze(code, addr, addr + self.sizes[addr - BASE], self.reader.params)
+        out = []
+        for r in range(n, max(n + len(more), min(read.count, 8))):
+            t = more[r - n] if r - n < len(more) else {"ptr": "void*", "w": "u32"}.get(read.kind(r), "u64")
+            out.append(read.int_type(r) or t if t in ("u32", "u64") else t)
+        return out
+
+    @staticmethod
+    def others(s, seen) -> dict[int, str]:
+        """The integer parameters of the signature s that aren't what its callers pass."""
+        return {i: x for i, (r, t) in enumerate(zip(s.regs(), s.params) if len(s.flat()) == len(s.params) else ())
+                if r[0] == "x" and (x := returned.told(seen.get(int(r[1:]), {}), t))}
+
     DECLARED = re.compile(r'^ +// 0x(71[0-9a-f]{8})[^\n]*\n(?: +//[^\n]*\n)*'
                           r' +(?:static |virtual )*(\w+) [\w~]+\([^;{]*\)[^;{]*;', re.M)
 
@@ -1057,6 +1130,11 @@ class Env:
         self.given = {t - BASE for t, _ in some}
         self.widths.update({t - BASE: dict(types) for t, types in some})
 
+    def longer(self) -> tuple:
+        """The `given` parameters of callees that come behind those of their names: a call passes them besides."""
+        return tuple(sorted((a, i, t) for a in self.given for i, t in self.widths.get(a, {}).items()
+                            if i >= len(self.untyped(a + BASE).params)))
+
     def narrower(self, addr: int) -> dict[int, tuple[str, ...]]:
         """{index: other types} of the integer parameters of a placeholder that its code allows: it says `u32` of one that
         is a `bool` as long as nobody knows better, where the code reads only the low 8 or 16 bits."""
@@ -1073,6 +1151,7 @@ class Env:
                         out[i] = tuple(x for x in sigs.narrowed(w) if x != t)
                     elif t == "u8" and r[0] == "p":
                         out[i] = ("bool",)
+                out.update({i: ("u8", "bool", "u16") for i, t in self.told(addr).items() if i >= len(s.params) and t == "u32"})
         return self.narrow[addr]
 
     def resizable(self, addr: int, plain=False, callee=False) -> bool:
@@ -1090,7 +1169,7 @@ class Env:
         if addr - BASE in self.wider and self.widenable(addr):
             s = replace(s, params=[*self.wider[addr - BASE]])
         if (w := self.widths.get(addr - BASE)) and self.resizable(addr, plain, addr - BASE in self.given):
-            s = replace(s, params=[w.get(i, t) for i, t in enumerate(s.params)])
+            s = replace(s, params=[w.get(i, t) for i, t in enumerate([*s.params, *[None] * (max(w) + 1 - len(s.params))])])
         if addr - BASE in self.typed and self.typable(addr, plain):
             c = f"Unk_{addr - BASE:x}_Self"
             return replace(s, params=[c + "*", *s.params[1:]], types=[c, *s.types])
