@@ -42,6 +42,7 @@ from lift.rows import with_rows
 from lift.bundles import with_defaults
 from lift.made import with_made
 from lift.randoms import with_random
+from lift.sided import with_sided
 from lift.spelled import spelled, spellings
 
 BASE = 0x7100000000
@@ -6142,3 +6143,17 @@ def test_flag_written_at_each_use():
     assert "flags" in spellings(func) and text == "    {\n        Unk_1000(!a0);\n    }\n    Unk_2000((!a0));\n"
     once = "    u32 v0 = a1 == 3;\n    Unk_1000(v0);\n"
     assert spelled(once, "flags") == once
+
+
+def test_member_cleared_by_a_secondary_base():
+    d, x = Decls(), StructDecl()
+    x.vt, x.base, x.extra, x.base_slots = ((0, 3), (0x48, 1)), "Unk_9", [(0x48, 1)], 2
+    x.items = {0x50: (4, "u32 field_50"), 0x54: (4, "u32 field_54")}
+    d.structs["Unk_8"] = x
+    func = "Unk_8::Unk_8(u32 a0) : Unk_9() {\n    field_54 = a0;\n    field_50 = 0;\n}"
+    e, out = with_sided(d, func)
+    assert out == "Unk_8::Unk_8(u32 a0) : Unk_9() {\n    field_54 = a0;\n}"
+    text = e.structs["Unk_8"].text("Unk_8")
+    assert "    Unk_8_48() : field_50(0) {}\n    u32 field_50;\n};\nstruct Unk_8 : Unk_9, Unk_8_48 {" in text
+    assert text.count("u32 field_50;") == 1 and "u32 field_54;" in text and "PKMN_OFFSET_ASSERT(Unk_8, field_50, 0x50);" in text
+    assert "field_50(0)" not in x.text("Unk_8") and with_sided(d, func.replace("field_50 = 0", "field_50 = 1")) is None

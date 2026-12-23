@@ -5011,6 +5011,7 @@ class StructDecl:
         self.late = None        # its destructor's body, defined in the class: (what precedes it, text)
         self.tail = ()          # members that nothing reads
         self.twins = {}         # (offset, slot) of a secondary table -> the primary slot of the same function
+        self.sided = 0          # the secondary base that clears the member after its vptr (lift/sided.py)
 
     def merged(self, o):
         """Both declarations in one, None where they contradict each other."""
@@ -5027,7 +5028,7 @@ class StructDecl:
             return None
         if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor or self.family != o.family
                                  or self.known != o.known or self.body != o.body or self.key != o.key
-                                 or self.implicit != o.implicit or self.twins != o.twins or self.sides != o.sides or self.late != o.late):
+                                 or self.implicit != o.implicit or self.twins != o.twins or self.sides != o.sides or self.late != o.late or self.sided != o.sided):
             return None
         a, b = (self, o) if self.vt else (o, self)
         x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
@@ -5035,7 +5036,7 @@ class StructDecl:
         x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
         x.sides = a.sides
         x.extra, x.body, x.holes = a.extra, a.body, self.holes | o.holes
-        x.key, x.implicit, x.twins, x.late = a.key, a.implicit, a.twins, a.late
+        x.key, x.implicit, x.twins, x.late, x.sided = a.key, a.implicit, a.twins, a.late, a.sided
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
             return None
         x.size = self.size or o.size
@@ -5221,8 +5222,12 @@ class StructDecl:
                 lines += [f"struct {r} {{", *("    " + t for t in self.slots_of(r, o, n))]
                 if end > o + 8:
                     lines.append(f"    u8 _{o + 8:x}[{end - o - 8:#x}];")
-                lines.append("};")
                 pos = o + 8
+                if self.sided == o:
+                    size, text = self.items[pos]
+                    lines += [f"    {r}() : field_{pos:x}(0) {{}}", f"    {text};"]
+                    pos += size
+                lines.append("};")
         else:
             for i, (o, n) in enumerate(self.vt):
                 r = f"{flat}_{o:x}"
