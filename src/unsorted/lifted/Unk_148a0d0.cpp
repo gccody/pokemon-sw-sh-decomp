@@ -439,9 +439,9 @@ void Unk_14b5b70(u64, u32, u64);
 Unk_14afe60_Local80__ Unk_948390(const char*);
 Unk_14afe60_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 Unk_14afe60_Local80___ Unk_96e0d0(const char*);
-Unk_14afe60_Local88 Unk_14b0b20(void*, void*, void*, void*);
-Unk_14afe60_Local90 Unk_14b0e20(void*, void*, void*, void*);
-Unk_14afe60_Local98 Unk_14b1120(void*, void*, void*, void*);
+Unk_14afe60_Local88 Unk_14b0b20(Unk_239a418*, void*, void*, void*);
+Unk_14afe60_Local90 Unk_14b0e20(Unk_239a418*, void*, void*, void*);
+Unk_14afe60_Local98 Unk_14b1120(Unk_239a418*, void*, void*, void*);
 extern void* Unk_24ba738;
 extern u64 Unk_24ba628;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -651,7 +651,7 @@ u64 Unk_14afe60(void* a0, void* a1) {
     l1.field_0 = Unk_23f5ec0;
     l4.field_0 = nullptr;
     Unk_14afe60_Local88 l5;
-    new (&l5) Unk_14afe60_Local88(Unk_14b0b20(p16, a1, &l4, &l1));
+    new (&l5) Unk_14afe60_Local88(Unk_14b0b20(reinterpret_cast<Unk_239a418*>(p16), a1, &l4, &l1));
     Unk_14afe60_Local80____0* p17 = l4.field_0;
     if (p17 != nullptr) {
         reinterpret_cast<Unk_14afe60_Local80____0_48*>(&p17->field_48)->vf3();
@@ -665,7 +665,7 @@ u64 Unk_14afe60(void* a0, void* a1) {
     l1.field_0 = Unk_23f5ec0;
     l4.field_0 = nullptr;
     Unk_14afe60_Local90 l6;
-    new (&l6) Unk_14afe60_Local90(Unk_14b0e20(p16, a1, &l4, &l1));
+    new (&l6) Unk_14afe60_Local90(Unk_14b0e20(reinterpret_cast<Unk_239a418*>(p16), a1, &l4, &l1));
     Unk_14afe60_Local80____0* p19 = l4.field_0;
     if (p19 != nullptr) {
         reinterpret_cast<Unk_14afe60_Local80____0_48*>(&p19->field_48)->vf3();
@@ -679,7 +679,7 @@ u64 Unk_14afe60(void* a0, void* a1) {
     l1.field_0 = Unk_23f5ec0;
     l4.field_0 = nullptr;
     Unk_14afe60_Local98 l7;
-    new (&l7) Unk_14afe60_Local98(Unk_14b1120(p16, a1, &l4, &l1));
+    new (&l7) Unk_14afe60_Local98(Unk_14b1120(reinterpret_cast<Unk_239a418*>(p16), a1, &l4, &l1));
     Unk_14afe60_Local80____0* p21 = l4.field_0;
     if (p21 != nullptr) {
         reinterpret_cast<Unk_14afe60_Local80____0_48*>(&p21->field_48)->vf3();

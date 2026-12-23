@@ -57,9 +57,9 @@ struct Unk_2434918 {
 };
 struct Unk_2435958 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2434918::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2434918::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_13cba10_Self_3c0_0_50 {
     virtual void* vf0();
@@ -95,9 +95,9 @@ struct Unk_13cba10_S1 {
 PKMN_OFFSET_ASSERT(Unk_13cba10_S1, field_48, 0x48);
 struct Unk_2435880 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2434918::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2434918::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_13cbc70_Self_3c0_0_50 {
     virtual void* vf0();
@@ -133,9 +133,9 @@ struct Unk_13cbc70_S1 {
 PKMN_OFFSET_ASSERT(Unk_13cbc70_S1, field_48, 0x48);
 struct Unk_2435a30 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2434918::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2434918::Unk_GetType());
+        return &type;
+    }
 };
 u64* Unk_13b2310_getField68Ptr(Unk_13b2310*);
 u64* Unk_13b2330_getField70Ptr(Unk_13b2330*);
@@ -152,12 +152,17 @@ Unk_13c7980_Return Unk_13c7980(void* a0, void* a1, void* a2) {
         Unk_13c7980_Self_3c0_0** p2 = p0;
         while (p2 != p1) {
             Unk_13c7980_Self_3c0_0* p3 = *p2;
-            if (p3 != nullptr && Unk_Same(*p1_, *Unk_13b2310_getField68Ptr(reinterpret_cast<Unk_13b2310*>(p3))) && Unk_Same(*p2_, *Unk_13b2330_getField70Ptr(reinterpret_cast<Unk_13b2330*>(*p2)))) {
-                Unk_13c7980_Self_3c0_0_50* p4 = reinterpret_cast<Unk_13c7980_Self_3c0_0_50*>(&(*p2)->field_50);
+            if (p3 != nullptr &&
+                Unk_Same(*p1_, *Unk_13b2310_getField68Ptr(reinterpret_cast<Unk_13b2310*>(p3))) &&
+                Unk_Same(*p2_, *Unk_13b2330_getField70Ptr(reinterpret_cast<Unk_13b2330*>(*p2)))) {
+                Unk_13c7980_Self_3c0_0_50* p4 =
+                    reinterpret_cast<Unk_13c7980_Self_3c0_0_50*>(&(*p2)->field_50);
                 void* r0 = p4->vf0();
                 if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_2435958::Unk_GetType())) {
                     result.field_0 = reinterpret_cast<u64>(p4) - 0x50;
-                    reinterpret_cast<void (*)(u64)>(reinterpret_cast<Unk_13c7980_S1*>(reinterpret_cast<u64>(p4) - 0x50)->field_48->field_10)(reinterpret_cast<u64>(p4) - 0x50 + 0x48);
+                    reinterpret_cast<void (*)(u64)>(
+                        reinterpret_cast<Unk_13c7980_S1*>(reinterpret_cast<u64>(p4) - 0x50)
+                            ->field_48->field_10)(reinterpret_cast<u64>(p4) - 0x50 + 0x48);
                     return result;
                 }
                 p2 = p2 + 1;
@@ -182,12 +187,17 @@ Unk_13cba10_Return Unk_13cba10(void* a0, void* a1, void* a2) {
         Unk_13cba10_Self_3c0_0** p2 = p0;
         while (p2 != p1) {
             Unk_13cba10_Self_3c0_0* p3 = *p2;
-            if (p3 != nullptr && Unk_Same(*p1_, *Unk_13b2310_getField68Ptr(reinterpret_cast<Unk_13b2310*>(p3))) && Unk_Same(*p2_, *Unk_13b2330_getField70Ptr(reinterpret_cast<Unk_13b2330*>(*p2)))) {
-                Unk_13cba10_Self_3c0_0_50* p4 = reinterpret_cast<Unk_13cba10_Self_3c0_0_50*>(&(*p2)->field_50);
+            if (p3 != nullptr &&
+                Unk_Same(*p1_, *Unk_13b2310_getField68Ptr(reinterpret_cast<Unk_13b2310*>(p3))) &&
+                Unk_Same(*p2_, *Unk_13b2330_getField70Ptr(reinterpret_cast<Unk_13b2330*>(*p2)))) {
+                Unk_13cba10_Self_3c0_0_50* p4 =
+                    reinterpret_cast<Unk_13cba10_Self_3c0_0_50*>(&(*p2)->field_50);
                 void* r0 = p4->vf0();
                 if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_2435880::Unk_GetType())) {
                     result.field_0 = reinterpret_cast<u64>(p4) - 0x50;
-                    reinterpret_cast<void (*)(u64)>(reinterpret_cast<Unk_13cba10_S1*>(reinterpret_cast<u64>(p4) - 0x50)->field_48->field_10)(reinterpret_cast<u64>(p4) - 0x50 + 0x48);
+                    reinterpret_cast<void (*)(u64)>(
+                        reinterpret_cast<Unk_13cba10_S1*>(reinterpret_cast<u64>(p4) - 0x50)
+                            ->field_48->field_10)(reinterpret_cast<u64>(p4) - 0x50 + 0x48);
                     return result;
                 }
                 p2 = p2 + 1;
@@ -212,12 +222,17 @@ Unk_13cbc70_Return Unk_13cbc70(void* a0, void* a1, void* a2) {
         Unk_13cbc70_Self_3c0_0** p2 = p0;
         while (p2 != p1) {
             Unk_13cbc70_Self_3c0_0* p3 = *p2;
-            if (p3 != nullptr && Unk_Same(*p1_, *Unk_13b2310_getField68Ptr(reinterpret_cast<Unk_13b2310*>(p3))) && Unk_Same(*p2_, *Unk_13b2330_getField70Ptr(reinterpret_cast<Unk_13b2330*>(*p2)))) {
-                Unk_13cbc70_Self_3c0_0_50* p4 = reinterpret_cast<Unk_13cbc70_Self_3c0_0_50*>(&(*p2)->field_50);
+            if (p3 != nullptr &&
+                Unk_Same(*p1_, *Unk_13b2310_getField68Ptr(reinterpret_cast<Unk_13b2310*>(p3))) &&
+                Unk_Same(*p2_, *Unk_13b2330_getField70Ptr(reinterpret_cast<Unk_13b2330*>(*p2)))) {
+                Unk_13cbc70_Self_3c0_0_50* p4 =
+                    reinterpret_cast<Unk_13cbc70_Self_3c0_0_50*>(&(*p2)->field_50);
                 void* r0 = p4->vf0();
                 if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_2435a30::Unk_GetType())) {
                     result.field_0 = reinterpret_cast<u64>(p4) - 0x50;
-                    reinterpret_cast<void (*)(u64)>(reinterpret_cast<Unk_13cbc70_S1*>(reinterpret_cast<u64>(p4) - 0x50)->field_48->field_10)(reinterpret_cast<u64>(p4) - 0x50 + 0x48);
+                    reinterpret_cast<void (*)(u64)>(
+                        reinterpret_cast<Unk_13cbc70_S1*>(reinterpret_cast<u64>(p4) - 0x50)
+                            ->field_48->field_10)(reinterpret_cast<u64>(p4) - 0x50 + 0x48);
                     return result;
                 }
                 p2 = p2 + 1;

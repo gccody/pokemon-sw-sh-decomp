@@ -34,7 +34,7 @@ void Unk_80e1f0(void*, void*, u16);
 u32 Unk_7f79e0(Unk_7ee6b0*, u32, bool);
 u32 Unk_7eef50(void*, u32);
 u32 Unk_82abb0(void*, u8);
-void Unk_80fb90(void*, void*, u32, u32, u32, u32);
+void Unk_80fb90(void*, void*, u32, u32, u32, bool);
 void Unk_82c210(Unk_23acd98*, Unk_23acc98_Result&, const Unk_82c210_Arg&);
 void* Unk_828570_getField2c0(const Unk_828570*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);

@@ -154,5 +154,8 @@ void Unk_7e7350(void* a0) {
         return;
     }
     u64 v4 = static_cast<u8>(r1);
-    Unk_7f2f20(Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_68))), 4), reinterpret_cast<Unk_7e7350_S1*>(&l0)[v4].field_2);
+    Unk_7f2f20(Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(
+                              Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_68))),
+                          4),
+               reinterpret_cast<Unk_7e7350_S1*>(&l0)[v4].field_2);
 }

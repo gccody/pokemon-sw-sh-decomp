@@ -1,6 +1,6 @@
 // Scope: common
-#include <types.h>
 #include <string.h>
+#include <types.h>
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -10,7 +10,10 @@ struct Unk_239a418_Count {
 inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
     return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
 }
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 template <typename T>
 inline void Unk_Release(T*& slot) {
     if (slot != nullptr) {

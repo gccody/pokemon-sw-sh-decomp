@@ -6,11 +6,17 @@
 
 struct Unk_680be0;
 inline u32 Unk_Bits(f32 value) {
-    union { f32 value; u32 bits; } u = {value};
+    union {
+        f32 value;
+        u32 bits;
+    } u = {value};
     return u.bits;
 }
 inline u64 Unk_Bits(f64 value) {
-    union { f64 value; u64 bits; } u = {value};
+    union {
+        f64 value;
+        u64 bits;
+    } u = {value};
     return u.bits;
 }
 struct Unk_13dc4e0_Local80_18;
@@ -79,7 +85,8 @@ u64 Unk_13dc4e0(void* a0, void* a1) {
     Unk_13dc4e0_Local60 l1;
     Unk_13dc4e0_Self_0** self = static_cast<Unk_13dc4e0_Self_0**>(a0);
     Unk_13dc4e0_Self_0* p0 = *self;
-    u64 r0 = Unk_13a8100(reinterpret_cast<u64>(p0), Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1)));
+    u64 r0 = Unk_13a8100(reinterpret_cast<u64>(p0),
+                         Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1)));
     Unk_13dc4e0_Local80 l0;
     l0.field_0 = 0x2036f83774399ea;
     l0.field_8 = "Direction";
@@ -124,38 +131,38 @@ u64 Unk_13dc4e0(void* a0, void* a1) {
     u64 v0 = l1.field_0;
     u64 v1;
     switch (v0) {
-    case 0xec0271d2abb9a17c: {
-        v1 = 5;
-        break;
-    }
-    case 0xc511bea54c427121: {
-        v1 = 3;
-        break;
-    }
-    case 0x79bb7489a9d73fdf: {
-        v1 = 4;
-        break;
-    }
-    case 0xc64f86ecd3c82749: {
-        v1 = 0;
-        break;
-    }
-    case 0xb6daf4c38071d4b4: {
-        v1 = 2;
-        break;
-    }
-    case 0x1cd5ece8301d5f7c: {
-        v1 = 1;
-        break;
-    }
-    default: {
-        v1 = v0 == 0x28f2a006427be989 ? 7 : 0;
-        break;
-    }
-    case 0xc36ed9c9d092155a: {
-        v1 = 6;
-        break;
-    }
+        case 0xec0271d2abb9a17c: {
+            v1 = 5;
+            break;
+        }
+        case 0xc511bea54c427121: {
+            v1 = 3;
+            break;
+        }
+        case 0x79bb7489a9d73fdf: {
+            v1 = 4;
+            break;
+        }
+        case 0xc64f86ecd3c82749: {
+            v1 = 0;
+            break;
+        }
+        case 0xb6daf4c38071d4b4: {
+            v1 = 2;
+            break;
+        }
+        case 0x1cd5ece8301d5f7c: {
+            v1 = 1;
+            break;
+        }
+        default: {
+            v1 = v0 == 0x28f2a006427be989 ? 7 : 0;
+            break;
+        }
+        case 0xc36ed9c9d092155a: {
+            v1 = 6;
+            break;
+        }
     }
     u64 v2 = static_cast<u64>(r3);
     Unk_66c4e0(p0->field_90->field_60, v2);

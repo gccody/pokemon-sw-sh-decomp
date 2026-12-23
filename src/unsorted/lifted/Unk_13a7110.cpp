@@ -1,10 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_136b580;
 struct Unk_239a418_Count {
@@ -184,7 +183,10 @@ Unk_2433fe8::Unk_2433fe8(u64 a0, void* a1, u64 a2) : Unk_23f4e40() {
     Unk_13a7110_Arg2_0* p0 = *p2_;
     Unk_13a7110_Self_1b0* p2;
     {
-        Unk_13a7110_Local38 l0 = Unk_12f4880(const_cast<char*>("bin/script/cut_scene/"), Unk_Temporary(static_cast<u64>(*(p0 == nullptr ? &Unk_236d888 : reinterpret_cast<u64*>(p0->field_60)))));
+        Unk_13a7110_Local38 l0 = Unk_12f4880(
+            const_cast<char*>("bin/script/cut_scene/"),
+            Unk_Temporary(static_cast<u64>(
+                *(p0 == nullptr ? &Unk_236d888 : reinterpret_cast<u64*>(p0->field_60)))));
         Unk_13a7110_Self_1b0* p1 = field_1b0;
         if (p1 != nullptr) {
             reinterpret_cast<Unk_13a7110_Self_1b0_48*>(&p1->field_48)->vf3();
@@ -193,7 +195,10 @@ Unk_2433fe8::Unk_2433fe8(u64 a0, void* a1, u64 a2) : Unk_23f4e40() {
         p2 = l0.field_0;
     }
     field_1b0 = p2;
-    Unk_13a7110_Local38_ l1 = Unk_13a7240(Unk_Temporary(static_cast<u64>(*(p2 == nullptr ? &Unk_236d888 : reinterpret_cast<u64*>(p2->field_60)))), const_cast<char*>(".gfbtml"));
+    Unk_13a7110_Local38_ l1 =
+        Unk_13a7240(Unk_Temporary(static_cast<u64>(
+                        *(p2 == nullptr ? &Unk_236d888 : reinterpret_cast<u64*>(p2->field_60)))),
+                    const_cast<char*>(".gfbtml"));
     Unk_13a7110_Self_1b0* p3 = field_1b0;
     if (p3 != nullptr) {
         reinterpret_cast<Unk_13a7110_Self_1b0_48*>(&p3->field_48)->vf3();

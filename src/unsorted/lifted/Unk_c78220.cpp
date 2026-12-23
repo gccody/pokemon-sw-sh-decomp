@@ -1,17 +1,28 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
 struct Unk_c7daf0;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -64,8 +75,10 @@ struct Unk_c78220_Self_340_48 {
     virtual void vf2();
     virtual void vf3();
 };
-template <> struct std::__1::vector<Unk_c7daf0, Unk_2771620_Allocator<Unk_c7daf0>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_c7daf0, Unk_2771620_Allocator<Unk_c7daf0>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
 };
 struct Unk_c78220_Self_238;
 struct Unk_c78220_Self_458;
@@ -170,7 +183,11 @@ extern u32 Unk_2771620;
 Unk_6527d0_Result* Unk_6527d0(void*, u32);
 Unk_c78220_Local60_ Unk_c784d0(void*, u32, u32);
 u32 Unk_618160(void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -236,16 +253,20 @@ bool Unk_c78220(void* a0) {
                 }
                 ++self->field_b30;
             } else {
-                reinterpret_cast<std::__1::vector<Unk_c7daf0, Unk_2771620_Allocator<Unk_c7daf0>>*>(&self->field_b28)->__push_back_slow_path<const Unk_c7daf0&>(*reinterpret_cast<Unk_c7daf0*>(&l0));
+                reinterpret_cast<std::__1::vector<Unk_c7daf0, Unk_2771620_Allocator<Unk_c7daf0>>*>(
+                    &self->field_b28)
+                    ->__push_back_slow_path<const Unk_c7daf0&>(*reinterpret_cast<Unk_c7daf0*>(&l0));
             }
         } else {
             Unk_c78220_Self_560* p7 = self->field_560;
-            if (p7 != nullptr && static_cast<s32>(static_cast<u32>(p7->field_228 - p7->field_220 >> 7)) >= 1) {
+            if (p7 != nullptr &&
+                static_cast<s32>(static_cast<u32>(p7->field_228 - p7->field_220 >> 7)) >= 1) {
                 Unk_c78220_Self_560* p8 = p7;
                 s32 v3 = 0;
                 do {
                     Unk_6527d0_Result* r0 = Unk_6527d0(p8, v3);
-                    if (static_cast<s32>(static_cast<u32>(r0->field_50 - r0->field_48 >> 4) * 0xba2e8ba3) >= 1) {
+                    if (static_cast<s32>(static_cast<u32>(r0->field_50 - r0->field_48 >> 4) *
+                                         0xba2e8ba3) >= 1) {
                         s32 v4 = 0;
                         Unk_6527d0_Result* r2;
                         do {
@@ -263,24 +284,32 @@ bool Unk_c78220(void* a0) {
                                 {
                                     Unk_2771620_Scope s1(reinterpret_cast<void*>(self->field_b40));
                                     Unk_c78220_Self_340* p11 = l1.field_0;
-                                    u64 v5 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l1) + 0x8);
+                                    u64 v5 =
+                                        *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l1) + 0x8);
                                     p10->field_0 = p11;
                                     p10->field_8 = v5;
                                 }
                                 ++self->field_b30;
                             } else {
-                                reinterpret_cast<std::__1::vector<Unk_c7daf0, Unk_2771620_Allocator<Unk_c7daf0>>*>(&self->field_b28)->__push_back_slow_path<const Unk_c7daf0&>(*reinterpret_cast<Unk_c7daf0*>(&l1));
+                                reinterpret_cast<std::__1::vector<
+                                    Unk_c7daf0, Unk_2771620_Allocator<Unk_c7daf0>>*>(
+                                    &self->field_b28)
+                                    ->__push_back_slow_path<const Unk_c7daf0&>(
+                                        *reinterpret_cast<Unk_c7daf0*>(&l1));
                             }
                             s32 v6 = v4 + 1;
                             r2 = Unk_6527d0(self->field_560, v3);
                             v4 = v6;
-                        } while (v4 < static_cast<s32>(static_cast<u32>(r2->field_50 - r2->field_48 >> 4) * 0xba2e8ba3));
+                        } while (v4 < static_cast<s32>(
+                                          static_cast<u32>(r2->field_50 - r2->field_48 >> 4) *
+                                          0xba2e8ba3));
                     }
                     s32 v7 = v3 + 1;
                     Unk_c78220_Self_560* p12 = self->field_560;
                     p8 = p12;
                     v3 = v7;
-                } while (v3 < static_cast<s32>(static_cast<u32>(p8->field_228 - p8->field_220 >> 7)));
+                } while (v3 <
+                         static_cast<s32>(static_cast<u32>(p8->field_228 - p8->field_220 >> 7)));
                 return true;
             }
         }

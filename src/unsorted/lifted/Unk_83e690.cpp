@@ -40,9 +40,13 @@ void Unk_83e690(void* a0, u64, void* a2) {
     }
     void* p0 = p2_->field_8;
     u32* p1 = p2_->field_0;
-    if (Unk_80ab10(static_cast<Unk_804630_Flow*>(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0))), static_cast<const Unk_7ee6b0*>(p0), *p1)) {
-        Unk_812de0_set(reinterpret_cast<Unk_812de0*>(Unk_82aa30_call(static_cast<const Unk_82aa30*>(a0))->field_10));
+    if (Unk_80ab10(static_cast<Unk_804630_Flow*>(
+                       Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0))),
+                   static_cast<const Unk_7ee6b0*>(p0), *p1)) {
+        Unk_812de0_set(reinterpret_cast<Unk_812de0*>(
+            Unk_82aa30_call(static_cast<const Unk_82aa30*>(a0))->field_10));
         return;
     }
-    Unk_80e820_call(static_cast<const Unk_80e820*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))));
+    Unk_80e820_call(
+        static_cast<const Unk_80e820*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))));
 }

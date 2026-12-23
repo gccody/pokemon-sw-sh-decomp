@@ -3,8 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-
-
 // 0x71014db420
 u32 Unk_14db420(u32 a0, u32 a1) {
     u32 v0 = a0 << 8;

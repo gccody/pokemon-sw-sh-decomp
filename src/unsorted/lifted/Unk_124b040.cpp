@@ -31,7 +31,8 @@ extern u8 Unk_2426b28;
 bool Unk_124b040(void* a0) {
     Unk_124b040_Self* self = static_cast<Unk_124b040_Self*>(a0);
     Unk_124b040_Self_0* p0 = self->field_0;
-    u64 v0 = Unk_Hash(static_cast<const char*>(reinterpret_cast<Unk_124b040_S0*>(&Unk_2426b28)[self->field_8].field_0));
+    u64 v0 = Unk_Hash(static_cast<const char*>(
+        reinterpret_cast<Unk_124b040_S0*>(&Unk_2426b28)[self->field_8].field_0));
     u64 l0;
     l0 = v0;
     u64 v1 = p0->field_2b0;

@@ -1,12 +1,18 @@
 // Scope: common
-#include <types.h>
-#include <new>
 #include <string.h>
 #include <types.h>
-namespace nn { namespace os { struct TlsSlot {
+#include <new>
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+};
+}  // namespace os
+}  // namespace nn
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_14ad840_Self_68;
 struct Unk_14ad840_Self {
     u64 _0[0x1];
@@ -120,7 +126,11 @@ struct Unk_24421a8 : Unk_24421a8_0, Unk_24421a8_48 {
     void vf0();
     Unk_24421a8() {}
 };
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern u32 Unk_2771620;
 
 // 0x71014ad840

@@ -36,10 +36,16 @@ bool Unk_7c9930(void* a0) {
     Unk_7c9930_Self_88* p1 = self->field_88;
     u8 v0 = p1->field_8;
     void* p2 = p1->field_18c;
-    Unk_7f30c0(Unk_7ed6f0(static_cast<const Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(p0))), 4, 0), v0, reinterpret_cast<u64>(p2));
+    Unk_7f30c0(Unk_7ed6f0(static_cast<const Unk_7ecc90_Con*>(
+                              Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(p0))),
+                          4, 0),
+               v0, reinterpret_cast<u64>(p2));
     void* p3 = self->field_610;
     void* p4 = self->field_88->field_18c;
     u8 v1 = self->field_88->field_8;
-    Unk_7f30c0(Unk_7ed6f0(static_cast<const Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(p3))), 4, 0), v1, reinterpret_cast<u64>(p4));
+    Unk_7f30c0(Unk_7ed6f0(static_cast<const Unk_7ecc90_Con*>(
+                              Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(p3))),
+                          4, 0),
+               v1, reinterpret_cast<u64>(p4));
     return true;
 }

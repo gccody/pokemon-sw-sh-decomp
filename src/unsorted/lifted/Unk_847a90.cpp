@@ -26,7 +26,7 @@ bool Unk_847fd0(void*);
 bool Unk_7c5910(void*, u8);
 u8 Unk_7fc2f0(const Unk_7fc430_Party*);
 void* Unk_82ac20(const Unk_23acc98*, u8);
-void Unk_811cc0(const Unk_811d90_Self*, u8);
+void Unk_811cc0(const Unk_811d90_Self*, u32);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 u8 Unk_8018a0(void*, u32);
 void* Unk_7fe310_getField248(const Unk_7fe310*);

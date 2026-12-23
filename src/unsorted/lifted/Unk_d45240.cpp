@@ -139,7 +139,9 @@ u32 Unk_d45240(void* a0) {
             }
             u64 l0;
             l0 = Unk_59b250(static_cast<Unk_59b250_Model*>(p2));
-            if (*Unk_5b9220(*reinterpret_cast<Unk_5b9220_Motion*>(&l0)) == 0x248cb78e45b7cfed || Unk_Get(*Unk_5b9220(*reinterpret_cast<Unk_5b9220_Motion*>(&l0))) == 0xade7f9ba76923fc) {
+            if (*Unk_5b9220(*reinterpret_cast<Unk_5b9220_Motion*>(&l0)) == 0x248cb78e45b7cfed ||
+                Unk_Get(*Unk_5b9220(*reinterpret_cast<Unk_5b9220_Motion*>(&l0))) ==
+                    0xade7f9ba76923fc) {
                 return self->field_7d0 == 0 ? 0 : 2;
             }
             return 1;

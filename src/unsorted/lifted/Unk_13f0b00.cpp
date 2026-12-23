@@ -93,7 +93,8 @@ u64 Unk_13f0b00(void*, void* a1) {
     l0 = p1_->field_8;
     void* p0 = Unk_27d6158;
     *reinterpret_cast<u64**>(&l1) = &l0;
-    Unk_239a418_Ref<Unk_13a67a0_Result> r0(Unk_13a67a0(static_cast<Unk_13f1360_Manager*>(p0), *reinterpret_cast<Unk_13f1360_Find*>(&l1)));
+    Unk_239a418_Ref<Unk_13a67a0_Result> r0(Unk_13a67a0(static_cast<Unk_13f1360_Manager*>(p0),
+                                                       *reinterpret_cast<Unk_13f1360_Find*>(&l1)));
     if (r0.m_ptr == nullptr) {
         return static_cast<u64>(-1);
     }
@@ -101,7 +102,8 @@ u64 Unk_13f0b00(void*, void* a1) {
     l1.field_0 = v0;
     u64 v1;
     if (v0 != -1) {
-        Unk_239a418_Ref<Unk_2432608> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_2432608>&>(Unk_24ba4e0->field_248));
+        Unk_239a418_Ref<Unk_2432608> p1(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_2432608>&>(Unk_24ba4e0->field_248));
         if (p1.m_ptr != nullptr) {
             s32 r1 = p1.m_ptr->Unk_136c810(*reinterpret_cast<s32*>(&l1));
             v1 = static_cast<s64>(r1);

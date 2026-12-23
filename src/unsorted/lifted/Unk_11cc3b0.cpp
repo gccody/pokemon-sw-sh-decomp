@@ -29,7 +29,11 @@ u64 Unk_11cc3b0(void* a0) {
     Unk_11cc3b0_Self_cc* p0 = reinterpret_cast<Unk_11cc3b0_Self_cc*>(self->field_cc);
     s32 v0 = 0;
     do {
-        s32 v1 = static_cast<s32>(static_cast<f32>(static_cast<s32>(static_cast<f32>(static_cast<s32>(p0->field_0 + static_cast<f32>(v0))) + p0->field_4)) + p0->field_8);
+        s32 v1 = static_cast<s32>(
+            static_cast<f32>(static_cast<s32>(
+                static_cast<f32>(static_cast<s32>(p0->field_0 + static_cast<f32>(v0))) +
+                p0->field_4)) +
+            p0->field_8);
         f32 v2 = p0->field_0;
         f32 v3 = p0->field_8;
         p0 = p0 + 1;

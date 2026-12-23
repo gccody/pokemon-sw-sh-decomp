@@ -70,7 +70,8 @@ void Unk_878490(void* a0, u8 a1) {
     Unk_803d20_set(reinterpret_cast<Unk_803d20*>(l0.field_4), 2, 0x606);
     Unk_803d60(reinterpret_cast<Unk_840b50_List*>(l0.field_4), v2);
     Unk_803d60(reinterpret_cast<Unk_840b50_List*>(l0.field_4), v1);
-    if (!Unk_81a940(reinterpret_cast<const Unk_819600_Self*>(self), *reinterpret_cast<Unk_854e40_Arg*>(&l0))) {
+    if (!Unk_81a940(reinterpret_cast<const Unk_819600_Self*>(self),
+                    *reinterpret_cast<Unk_854e40_Arg*>(&l0))) {
         return;
     }
     Unk_819640_call(reinterpret_cast<const Unk_819640*>(self), 0x78, 1);
