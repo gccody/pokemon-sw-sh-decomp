@@ -113,6 +113,16 @@ inline Unk_6ce3d0_Callable Unk_Bind(I invoke, D dispose, C copy, M move, T* a0, 
         Unk_6ce3d0_Capture2<T, U>{Unk_239a418_Ref<T>(a0), Unk_239a418_Ref<U>(a1)});
 }
 
+// The same with what owns the request, not counted.
+template <class T>
+struct Unk_6ce3d0_CapturePointer {
+    T* field_0;
+};
+template <class I, class D, class C, class M, class T>
+inline Unk_6ce3d0_Callable Unk_BindPointer(I invoke, D dispose, C copy, M move, T* a0) {
+    return Unk_6ce3d0_Callable(invoke, dispose, copy, move, Unk_6ce3d0_CapturePointer<T>{a0});
+}
+
 // An object that keeps a callable: what to call when a request is done, or
 // failed. A class of its own for each signature.
 template <class T>
@@ -173,6 +183,12 @@ public:
         field_220 = callable;
         return Unk_239a418_Ref<Unk_1050c60_Owner>(this);
     }
+    Unk_239a418_Ref<Unk_1050c60_Owner> Unk_On2a0(Unk_6ce3d0_Callable callable) {
+        if (Unk_6ce100_getField110(reinterpret_cast<const Unk_6ce100*>(this)))
+            return Unk_239a418_Ref<Unk_1050c60_Owner>(this);
+        field_2a0 = callable;
+        return Unk_239a418_Ref<Unk_1050c60_Owner>(this);
+    }
     Unk_239a418_Ref<Unk_1050c60_Owner> Unk_OnCancelled(Unk_6ce3d0_Callable callable) {
         if (Unk_6ce100_getField110(reinterpret_cast<const Unk_6ce100*>(this)))
             return Unk_239a418_Ref<Unk_1050c60_Owner>(this);
@@ -189,10 +205,12 @@ public:
     Unk_6ce3d0_Callable field_120;
     Unk_6ce3d0_Callable field_1a0;
     Unk_6ce3d0_Callable field_220;
+    Unk_6ce3d0_Callable field_2a0;
 };
 PKMN_OFFSET_ASSERT(Unk_1050c60_Owner, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_1050c60_Owner, field_1a0, 0x1a0);
 PKMN_OFFSET_ASSERT(Unk_1050c60_Owner, field_220, 0x220);
+PKMN_OFFSET_ASSERT(Unk_1050c60_Owner, field_2a0, 0x2a0);
 
 // The owner that a step's reference is to.
 inline Unk_1050c60_Owner* Unk_OwnerOf(const Unk_239a418_Ref<Unk_239a418>& owner) {
