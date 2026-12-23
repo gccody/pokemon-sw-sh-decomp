@@ -48,17 +48,18 @@ Unk_2442a00::~Unk_2442a00() {}
 void Unk_14b70f0(void* self, u32 state);
 
 // 0x71014b6f40: sets the layout up for its kind, then shows the state.
-// NON_MATCHING: the original loads the parent's pointer in each branch; here
-// the load is hoisted above the branch (one instruction fewer).
 void Unk_2442a00::Unk_14b6f40(u32 state,
                               u32 kind,
                               u64 arg,
                               const Unk_239a418_Ref<Unk_239a418>& parent) {
     field_394 = kind;
-    if (kind == 0)
-        Unk_14a82b0(this, arg, parent, Unk_c46830(Unk_24425c0), "msg_sys_00.bflyt", true);
-    else
+    if (kind == 0) {
+        Unk_239a418* object = parent.Get();
+        Unk_14a82b0(this, arg, Unk_239a418_Ref<Unk_239a418>(object), Unk_c46830(Unk_24425c0),
+                    "msg_sys_00.bflyt", true);
+    } else {
         Unk_14a82b0(this, arg, parent, Unk_c46830(Unk_24425c8), "msg_sys_03.bflyt", true);
+    }
     Unk_14b70f0(this, state);
 }
 
