@@ -19,7 +19,7 @@ bool Unk_8073a0(Unk_804630_Flow* self,
                 u32 arg4,
                 u8 arg5);
 void Unk_807490(Unk_804630_Flow* self, const Unk_7ee6b0* object, u8 arg2, u32 arg3, u32 arg4);
-void Unk_810200(void* self, void* object, u32 arg2, u32 arg3, u16 arg4, u32 arg5, u8 arg6);
+void Unk_810200(void* self, void* object, u32 arg2, u32 arg3, u16 arg4, bool arg5, u8 arg6);
 void Unk_807300(Unk_804630_Flow* self, u8 arg1, const Unk_7ee6b0* object, u32 arg3, u32 arg4);
 
 // 0x710082f210
