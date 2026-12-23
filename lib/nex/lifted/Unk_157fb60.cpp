@@ -102,26 +102,6 @@ struct Unk_1584610_S1 {
     Unk_1584610_S0* field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_1584610_S1, field_10, 0x10);
-struct Unk_15858e0_S0 {
-    u64 _0[0x3];
-    void* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15858e0_S0, field_18, 0x18);
-struct Unk_15858e0_S1 {
-    u64 _0[0x2];
-    Unk_15858e0_S0* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_15858e0_S1, field_10, 0x10);
-struct Unk_15878f0_S0 {
-    u64 _0[0x3];
-    void* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15878f0_S0, field_18, 0x18);
-struct Unk_15878f0_S1 {
-    u64 _0[0x2];
-    Unk_15878f0_S0* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_15878f0_S1, field_10, 0x10);
 struct Unk_15896b0_S0 {
     u64 _0[0x3];
     void* field_18;
@@ -300,36 +280,6 @@ void Unk_1584610(void* a0, void* a1) {
         }
     } else {
         Unk_15c90e0(static_cast<nn::nex::Job*>(a0)->field_f8);
-    }
-    static_cast<nn::nex::Job*>(a0)->Unk_15c5ee0();
-}
-
-// 0x71015858e0
-void Unk_15858e0(void* a0, void* a1) {
-    void* r0 = Unk_15c5e40(Unk_GetInstance<Unk_15858e0_S1, 0x28>()->field_10->field_18, static_cast<nn::nex::Job*>(a0)->field_a0);
-    if (r0 != nullptr) {
-        if (Unk_ToBool(static_cast<Unk_15bbc10*>(a1)->field_0 >= 0)) {
-            Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(r0), 2, *static_cast<Unk_15bbc10*>(a1), true);
-        } else {
-            Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(r0), 3, *static_cast<Unk_15bbc10*>(a1), true);
-        }
-    } else {
-        Unk_15c90e0(static_cast<nn::nex::Job*>(a0)->field_c0);
-    }
-    static_cast<nn::nex::Job*>(a0)->Unk_15c5ee0();
-}
-
-// 0x71015878f0
-void Unk_15878f0(void* a0, void* a1) {
-    void* r0 = Unk_15c5e40(Unk_GetInstance<Unk_15878f0_S1, 0x28>()->field_10->field_18, static_cast<nn::nex::Job*>(a0)->field_a0);
-    if (r0 != nullptr) {
-        if (Unk_ToBool(static_cast<Unk_15bbc10*>(a1)->field_0 >= 0)) {
-            Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(r0), 2, *static_cast<Unk_15bbc10*>(a1), true);
-        } else {
-            Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(r0), 3, *static_cast<Unk_15bbc10*>(a1), true);
-        }
-    } else {
-        Unk_15c90e0(static_cast<nn::nex::Job*>(a0)->field_c0);
     }
     static_cast<nn::nex::Job*>(a0)->Unk_15c5ee0();
 }

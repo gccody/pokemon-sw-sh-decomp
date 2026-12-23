@@ -31,6 +31,8 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
+    // 0x71015c5ee0: the job is done.
+    void Unk_15c5ee0();
 
     // the links of the chain (qChain) the job is in
     Job* m_chainNext;

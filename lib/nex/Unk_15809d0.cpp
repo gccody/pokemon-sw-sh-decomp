@@ -3,15 +3,6 @@
 // slot 13, which takes the call's arguments and sets the first step.
 #include "Unk_1580450.h"
 
-// A call's result (lib/nex/include/nn/nex/Call.h's): here without its
-// constructor, as 0x71015bbc30 makes the result in place.
-struct Unk_15bbc10 {
-    u32 m_code;
-    const char* m_file;
-    u32 m_line;
-};
-PKMN_SIZE_ASSERT(Unk_15bbc10, 0x18);
-
 // 0x71015bbc30: success or failure.
 void Unk_15bbc30(Unk_15bbc10* self, const bool& success);
 
