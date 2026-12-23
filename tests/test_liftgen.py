@@ -11,7 +11,7 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, creators, fitted, inserts, search, sigs
+from lift import argblocks, arranged, creators, edits, fitted, inserts, search, sigs
 from lift.equals import equals
 from lift.fors import fors
 from lift.posts import posts
@@ -4495,3 +4495,53 @@ def test_variable_that_steps_where_it_is_used():
     } while (v0 < 4);"""
     assert posts(text) == "    do {\n        if (!f(p0, v0++)) {\n            return;\n        }\n    } while (v0 < 4);"
     assert posts(text + "\n    g(v0);") == text + "\n    g(v0);"
+
+
+def small_changes(func, decls=None):
+    decls = decls or Decls()
+    return {edits.apply(decls, func, e)[1] for e in edits.every(decls, func)}
+
+
+def test_small_changes_of_a_text():
+    func = "u64 Unk_1(void* a0) {\n    u16 v0 = f(a0);\n    if (v0 < 3) {\n        return 1;\n    }\n    return v0;\n}"
+    got = small_changes(func)
+    assert {func.replace("u16", "u32"), func.replace("v0 < 3", "3 > v0"), func.replace("v0 < 3", "v0 <= 0x2"),
+            func.replace("u64 Unk_1", "u32 Unk_1"), func.replace("return v0;", "return false;")} <= got
+    assert "u64 Unk_1(void* a0) {\n    u16 v0 = f(a0);\n    if (v0 >= 3) {\n        return v0;\n    }\n    return 1;\n}" in got
+    # a sum as the pointer's own, and the operands the other way round
+    line = "    s32* p1 = reinterpret_cast<s32*>(reinterpret_cast<u64>(p0) + v1);"
+    got = small_changes("void Unk_1() {\n" + line + "\n}")
+    assert any("(reinterpret_cast<u8*>(p0) + v1)" in x for x in got) and any("(v1 + reinterpret_cast<u64>(p0))" in x for x in got)
+    # variables that are copies of each other, together
+    got = small_changes("void Unk_1() {\n    u64 v0;\n    u64 v1;\n    v0 = f();\n    v1 = v0;\n    g(v1);\n}")
+    assert any("s32 v0;\n    s32 v1;" in x for x in got)
+
+
+def test_small_changes_are_made_again():
+    func = "void Unk_1() {\n    u32 v0 = f();\n    g(v0);\n}"
+    change = ("lines", 1, ("    u32 v0 = f();",), ("    s32 v0 = f();",))
+    decls = Decls()
+    decls.ext["f()"] = "u32 f();"
+    d, text = edits.apply(decls, func, [change, ("ext", "f()", "u32 f();", "s32 f();")])
+    assert "s32 v0" in text and d.ext["f()"] == "s32 f();" and decls.ext["f()"] == "u32 f();"
+    # where another line comes first, and where the text is another one
+    assert "s32 v0" in edits.apply(decls, func.replace("{\n", "{\n    h();\n", 1), [change])[1]
+    for gone in ([("ext", "f()", "u8 f();", "s32 f();")], [change, change]):
+        with pytest.raises(edits.Gone):
+            edits.apply(decls, func, gone)
+    # only the result of a function whose parameters are known
+    assert set(edits.retyped("u32 f(u64);", True)) == {f"{t} f(u64);" for t in ("s32", "u64", "bool", "u8", "u16")}
+    assert "u32 f(bool);" in set(edits.retyped("u32 f(u64);"))
+
+
+def test_small_changes_climb_to_the_original():
+    # what "compiles" to the text's own letters: two changes away, and one that `whole` refuses
+    func = "void Unk_1() {\n    u32 v0 = f();\n    if (v0 == 1) {\n        g();\n    }\n}"
+    want = func.replace("u32 v0", "s32 v0").replace("v0 == 1", "1 == v0")
+    target = SimpleNamespace(score=lambda c: 1.0 if c == want else 0.9 - 0.1 * sum(x not in c for x in ("s32 v0", "1 == v0")))
+
+    def climb(whole):
+        return edits.climb(Decls(), func, lambda d, f: f, func, target, lambda ts: ts, 500, whole=whole)
+    score, made = climb(lambda e: True)
+    assert score == 1.0 and edits.apply(Decls(), func, made)[1] == want
+    assert climb(lambda e: False)[0] < 1.0

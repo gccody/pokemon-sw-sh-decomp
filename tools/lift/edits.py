@@ -1,0 +1,512 @@
+"""Small changes of a lifted function's text, for what the lifter's own options don't reach.
+
+A near miss is usually one spelling away: a variable of another width, a comparison's operands the other way round, an
+arm of an `if` first, a statement one line up. `every` lists such changes of a text, and `climb` keeps those that bring
+the code closer to the original. A change is what it does to the function's lines, to a member's type or to a declared
+function's parameters, so the result can be made again from the lifted function (the option `edits`, `apply`): what
+compiles to the original's instructions is right, whichever way it was found.
+"""
+from __future__ import annotations
+
+import copy
+import re
+
+INTS = ("u32", "s32", "u64", "s64", "bool", "u8", "u16", "s8", "s16")
+SAME = {"u8": ("bool", "s8"), "bool": ("u8",), "s8": ("u8", "bool"), "u16": ("s16",), "s16": ("u16",), "u32": ("s32", "f32"),
+        "s32": ("u32", "f32"), "f32": ("u32",), "u64": ("s64", "void*"), "s64": ("u64", "void*"), "void*": ("u64",)}
+SWAPPED = {"==": "==", "!=": "!=", "<": ">", ">": "<", "<=": ">=", ">=": "<="}
+NEGATED = {"==": "!=", "!=": "==", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}
+LOCAL = re.compile(r"^( +)(bool|[us](?:8|16|32|64)) ((?:[vr]|v\d+_)\d+)( = .*;|;)$")
+CMP = re.compile(r" (==|!=|<=|>=|<|>) ")
+SIMPLE = re.compile(r"^ +(?!return\b|break;|continue;|goto\b|case\b|default:|label\d|if\b|else\b|do\b|for\b|while\b|switch\b|\})\S.*;$")
+LEAVES = re.compile(r"^ +(return\b.*|break;|continue;|goto \w+;)$")
+OPEN, CLOSE = "([{", ")]}"
+
+
+def pad(x: str) -> int:
+    return len(x) - len(x.lstrip(" "))
+
+
+# ---- the changes: ("lines", first, old lines, new lines), ("member", struct, offset, old, new), ("ext", key, old, new),
+#      ("virt", struct, slot, old, new)
+class Gone(Exception):
+    """A change no longer fits the function."""
+
+
+def apply(decls, func: str, edits):
+    """(declarations, function) with the changes made."""
+    lines, d = func.split("\n"), copy.copy(decls)
+    d.structs, d.ext = dict(decls.structs), dict(decls.ext)
+    for e in edits:
+        if e[0] == "lines":
+            _, i, old, new = e
+            if tuple(lines[i:i + len(old)]) != tuple(old):          # a line more or fewer above
+                at = [k for k in range(len(lines)) if tuple(lines[k:k + len(old)]) == tuple(old)]
+                if len(at) != 1:
+                    raise Gone
+                i = at[0]
+            lines[i:i + len(old)] = new
+        elif e[0] == "ext":
+            if d.ext.get(e[1]) != e[2]:
+                raise Gone
+            d.ext[e[1]] = e[3]
+        else:
+            x = d.structs.get(e[1])
+            table = x and dict(x.items if e[0] == "member" else x.virt)
+            if not table or table.get(e[2]) != e[3]:
+                raise Gone
+            table[e[2]] = e[4]
+            x = d.structs[e[1]] = copy.copy(x)
+            if e[0] == "member":
+                x.items = table
+            else:
+                x.virt = table
+    return d, "\n".join(lines)
+
+
+# ---- expressions
+def side(s: str, at: int, step: int) -> int:
+    """Where the operand that ends (step -1) or starts (1) at `at` in s has its other end."""
+    depth, i = 0, at
+    while 0 <= i < len(s):
+        c = s[i]
+        if c in (OPEN if step > 0 else CLOSE):
+            depth += 1
+        elif c in (CLOSE if step > 0 else OPEN):
+            depth -= 1
+            if depth < 0:
+                break
+        elif not depth and (c in ",;" or s.startswith((" && ", " || ", " ? ", " : ", " = "), i)):
+            break
+        i += step
+    if step > 0:
+        return i
+    m = re.match(r" ?(?:&&|\|\||\?|:|=|,|return) ?", s[i:at + 1]) if i >= 0 else None
+    if m is None and i >= 0:
+        return i + 1
+    return i + m.end() if m else at - len(s[:at + 1].lstrip(" ")) + 1
+
+
+def comparisons(s: str):
+    """(start, end, left, operator, right) of the comparisons in the line s."""
+    for m in CMP.finditer(s):
+        a, b = side(s, m.start() - 1, -1), side(s, m.end(), 1)
+        left, right = s[a:m.start()], s[m.end():b]
+        if left.startswith("return "):
+            a, left = a + 7, left[7:]
+        if left.strip() == left and left and right and not re.match(r"(if|while) \(", left):
+            yield a, b, left, m[1], right
+
+
+def negated(c: str) -> str:
+    found = [x for x in comparisons(c)]
+    if len(found) == 1 and found[0][:2] == (0, len(c)):
+        return f"{found[0][2]} {NEGATED[found[0][3]]} {found[0][4]}"
+    if re.fullmatch(r"!(\w+|\w[\w:<>*]*\(.*\))", c) and side(c, 1, 1) == len(c) and "&&" not in c and "||" not in c:
+        return c[1:]
+    return f"!{c}" if re.fullmatch(r"[\w:<>*.\->]+(\([^()]*\))?", c) else f"!({c})"
+
+
+def chosen(s: str):
+    """(start of C, end, C, A, B) of the first `C ? A : B` in s that no other one is in."""
+    for m in re.finditer(r" \? ", s):
+        a, e = side(s, m.start() - 1, -1), side(s, m.end(), 1)
+        if not s.startswith(" : ", e):
+            continue
+        c = s[a:m.start()]
+        if c.startswith("return "):
+            a, c = a + 7, c[7:]
+        b = side(s, e + 3, 1)
+        yield a, b, c, s[m.end():e], s[e + 3:b]
+
+
+# ---- blocks
+def units(lines: list[str], i: int, n: int) -> list[tuple[int, int]]:
+    """(first line, line after the last) of the statements from the line i to where the block with the indentation n ends."""
+    out = []
+    while i < len(lines) and pad(lines[i]) >= n and lines[i].strip():
+        k = i + 1
+        if lines[i].endswith("{"):
+            while k < len(lines) and not (pad(lines[k]) == n and lines[k].lstrip().startswith("}") and not lines[k].endswith("{")):
+                k += 1
+            k += 1
+        elif pad(lines[i]) != n:
+            return out
+        out.append((i, k))
+        i = k
+    return out
+
+
+def blocks(lines: list[str]):
+    """The statements of every block."""
+    for i, x in enumerate(lines[:-1]):
+        if x.endswith("{") and pad(lines[i + 1]) == pad(x) + 4:
+            yield units(lines, i + 1, pad(x) + 4)
+
+
+def branch(lines, i, k):
+    """(condition, the first arm's lines, the second's or None) of the `if` at the lines i to k."""
+    m = re.fullmatch(r" *if \((.*)\) \{", lines[i])
+    if not m:
+        return None
+    n = pad(lines[i])
+    e = next((j for j in range(i + 1, k - 1) if pad(lines[j]) == n and lines[j].strip() == "} else {"), None)
+    if any(pad(x) == n and x.strip().startswith("}") for x in lines[i + 1:k - 1] if x.strip() != "} else {"):
+        return None
+    return m[1], lines[i + 1:e or k - 1], lines[e + 1:k - 1] if e else None
+
+
+def word(nm: str):
+    return re.compile(rf"\b{nm}\b")
+
+
+def lines_changed(lines, start: int):
+    """(old lines, new lines, the first line) of the changes of the function's text."""
+    def put(i, k, new):
+        out.append((i, tuple(lines[i:k]), tuple(new)))
+    out: list = []
+    for i, x in enumerate(lines):
+        if i < start:
+            continue
+        s = " " * pad(x)
+        if m := LOCAL.match(x):
+            for t in INTS:
+                if t != m[2]:
+                    v = m[4]
+                    if m[2] == "bool" and v in (" = true;", " = false;"):
+                        v = f" = {int(v == ' = true;')};"
+                    put(i, i + 1, [f"{m[1]}{t} {m[3]}{v}"])
+        for a, b, left, op, right in comparisons(x):
+            put(i, i + 1, [f"{x[:a]}{right} {SWAPPED[op]} {left}{x[b:]}"])
+            if op in "<=>=" and (n := re.fullmatch(r"(0x[0-9a-f]+|\d+)", right)):
+                k = int(n[1], 0) + (1 if op in ("<=", ">") else -1)
+                if op != "==" and k >= 0:
+                    put(i, i + 1, [f"{x[:a]}{left} {dict([('<=', '<'), ('>', '>='), ('<', '<='), ('>=', '>')])[op]} {k:#x}{x[b:]}"])
+        for a, b, c, y, z in chosen(x):
+            put(i, i + 1, [f"{x[:a]}{negated(c)} ? {z} : {y}{x[b:]}"])
+            if m := re.fullmatch(r"( *)(\S.*?[ *])?([\w>.\-]+) = ", x[:a]):
+                if x[b:] == ";":
+                    for c1, y1, z1 in ((c, y, z), (negated(c), z, y)):
+                        put(i, i + 1, [*([f"{s}{m[2].rstrip()} {m[3]};"] if m[2] else []), f"{s}if ({c1}) {{", f"{s}    {m[3]} = {y1};",
+                                       f"{s}}} else {{", f"{s}    {m[3]} = {z1};", f"{s}}}"])
+            elif x[:a] == s + "return ":
+                for c1, y1, z1 in ((c, y, z), (negated(c), z, y)):
+                    put(i, i + 1, [f"{s}if ({c1}) {{", f"{s}    return {y1};", f"{s}}}", f"{s}return {z1};"])
+        if m := re.fullmatch(r"( *)(\S.*) = (\S.*) ([-+|&^*]) (\S.*);", x):
+            if m[2] == m[3]:
+                put(i, i + 1, [f"{s}{m[2]} {m[4]}= {m[5]};"])
+        if m := re.fullmatch(r"( *)(\S.*) ([-+|&^])= (\S.*);", x):
+            put(i, i + 1, [f"{s}{m[2]} = {m[2]} {m[3]} {m[4]};"])
+        if m := re.fullmatch(r" *return (?!0;|true;|false;|nullptr;|result;)(.+);", x):
+            for v in ("0", "nullptr") if "nullptr" in lines[start - 1] or "*" in lines[start - 1].split("(")[0] else ("0", "true", "false"):
+                put(i, i + 1, [f"{s}return {v};"])
+        # a value used once, where it's used
+        if m := re.fullmatch(r"( *)(\S.*?)([ *])([vpr]\d+) = (.+);", x):
+            w = word(m[4])
+            uses = [k for k, y in enumerate(lines) if k != i and w.search(y)]
+            if len(uses) == 1 and uses[0] > i and len(w.findall(lines[uses[0]])) == 1 and " = " + m[4] not in lines[uses[0]][:0]:
+                k, e = uses[0], m[5]
+                e = f"({e})" if re.search(r" [-+*/%&|^<>=!?]", e) and not re.search(rf"= {m[4]};|\({m[4]}[,)]|, {m[4]}[,)]|return {m[4]};", lines[k]) else e
+                out.append((i, tuple(lines[i:k + 1]), (*lines[i + 1:k], w.sub(lambda _, e=e: e, lines[k]))))
+        for m in re.finditer(r"static_cast<[us]\d+>\(", x):
+            e = side(x, m.end(), 1)
+            put(i, i + 1, [x[:m.start()] + x[m.end():e] + x[e + 1:]])
+    for us in blocks(lines):
+        if not us or us[-1][1] <= start:
+            continue
+        for n, (i, k) in enumerate(us):
+            s = " " * pad(lines[i])
+            if k == i + 1 and SIMPLE.match(lines[i]):
+                for j in (*range(n + 1, n + 9), *range(n - 1, n - 9, -1)):        # the statement elsewhere in its block
+                    if not 0 <= j < len(us) or j == n - 1 and us[j][1] - us[j][0] == 1:
+                        continue
+                    p, q = us[j]
+                    if abs(j - n) > 3 and not all(SIMPLE.match(lines[a]) for a, _ in us[min(j, n):max(j, n) + 1]):
+                        continue
+                    if lines[p].lstrip().startswith(("return", "break", "continue", "goto")) and j > n:
+                        continue
+                    if j > n:
+                        put(i, q, [*lines[i + 1:q], lines[i]])
+                    else:
+                        put(p, k, [lines[i], *lines[p:i]])
+            b = branch(lines, i, k)
+            if b is None:
+                continue
+            c, y, z = b
+            rest = lines[us[n + 1][0]:us[-1][1]] if n + 1 < len(us) else []
+            if z is not None:
+                put(i, k, [f"{s}if ({negated(c)}) {{", *z, f"{s}}} else {{", *y, f"{s}}}"])
+                if LEAVES.match(y[-1] if y else ""):
+                    put(i, k, [f"{s}if ({c}) {{", *y, f"{s}}}", *(v[4:] for v in z)])
+                if LEAVES.match(z[-1] if z else ""):
+                    put(i, k, [f"{s}if ({negated(c)}) {{", *z, f"{s}}}", *(v[4:] for v in y)])
+                # what follows, in each arm
+                if rest and k == us[n + 1][0] and us[n + 1][1] == k + 1 and (SIMPLE.match(lines[k]) or re.match(r" *return\b", lines[k])):
+                    for nm in {m[1] for v in (*y, *z) if (m := re.fullmatch(r" +([vpr]\d+) = .+;", v))}:
+                        if len(word(nm).findall(lines[k])) == 1:
+                            def each(v, nm=nm, k=k):
+                                m = re.fullmatch(rf"( +){nm} = (.+);", v)
+                                return m[1] + word(nm).sub(lambda _: m[2], lines[k].strip()) if m else v
+                            put(i, k + 1, [f"{s}if ({c}) {{", *map(each, y), f"{s}}} else {{", *map(each, z), f"{s}}}"])
+            else:
+                parts = [v for v in re.split(r" \|\| ", c)] if " || " in c and all(v.count("(") == v.count(")") for v in c.split(" || ")) else []
+                if len(parts) > 1 and LEAVES.match(y[-1] if y else ""):
+                    for j in range(1, len(parts)):
+                        put(i, k, [f"{s}if ({' || '.join(parts[:j])}) {{", *y, f"{s}}}", f"{s}if ({' || '.join(parts[j:])}) {{", *y, f"{s}}}"])
+                if n + 1 < len(us) and (b2 := branch(lines, *us[n + 1])) and b2[2] is None and b2[1] == y and LEAVES.match(y[-1] if y else ""):
+                    put(i, us[n + 1][1], [f"{s}if ({c} || {b2[0]}) {{", *y, f"{s}}}"])
+                if rest and LEAVES.match(rest[-1]) and LEAVES.match(y[-1] if y else ""):
+                    put(i, us[-1][1], [f"{s}if ({negated(c)}) {{", *("    " + v for v in rest), f"{s}}}", *(v[4:] for v in y)])
+                    put(i, us[-1][1], [f"{s}if ({c}) {{", *y, f"{s}}} else {{", *("    " + v for v in rest), f"{s}}}"])
+                elif rest and LEAVES.match(rest[-1]) and len(rest) == 1:
+                    put(i, us[-1][1], [f"{s}if ({negated(c)}) {{", *("    " + v for v in rest), f"{s}}}", *(v[4:] for v in y), *rest])
+                if len(y) > 2 and (inner := branch([*y], 0, len(y))) and inner[2] is None:
+                    both = " && ".join(f"({v})" if " || " in v else v for v in (c, inner[0]))
+                    put(i, k, [f"{s}if ({both}) {{", *(v[4:] for v in inner[1]), f"{s}}}"])
+    # a flag's variable, an integer
+    for i, x in enumerate(lines):
+        if m := re.fullmatch(r"( +)bool (v\d+);", x):
+            at = [k for k, y in enumerate(lines) if re.fullmatch(rf" +{m[2]} = (true|false);", y)]
+            if at and i < min(at):
+                new = [re.sub(r"= (true|false);", lambda v: f"= {int(v[1] == 'true')};", y) if k in at else y for k, y in enumerate(lines[i:max(at) + 1], i)]
+                new[0] = f"{m[1]}s32 {m[2]};"
+                put(i, max(at) + 1, new)
+    for put_ in (results, groups, summed, entries, tails, starts):
+        out += put_(lines, start)
+    return [("lines", *x) for x in out if x[1] != x[2]]
+
+
+def results(lines, start: int):
+    """The function's own result of another type: no part of its name."""
+    m = re.match(r"(bool|[us](?:8|16|32|64)|void\*) (?=Unk_\w+\()", lines[start - 1])
+    return [(start - 1, (lines[start - 1],), (f"{t} {lines[start - 1][m.end():]}",))
+            for t in (("u32", "bool", "u64", "s32", "u8", "s64") if m and m[1] != "void*" else ()) if t != m[1]]
+
+
+def groups(lines, start: int):
+    """The variables that are copies of each other, all of another type."""
+    types = {m[3]: m[2] for x in lines if (m := LOCAL.match(x))}
+    of = {v: v for v in types}
+
+    def top(v):
+        while of[v] != v:
+            v = of[v]
+        return v
+    for x in lines:
+        if (m := re.fullmatch(r" +(?:\w+ )?(\w+) = (\w+)(?: [-+] \w+)?;", x)) and m[1] in of and m[2] in of:
+            of[top(m[1])] = top(m[2])
+    sets: dict = {}
+    for v in of:
+        sets.setdefault(top(v), set()).add(v)
+    out = []
+    for vs in sets.values():
+        at = [i for i, x in enumerate(lines) if (m := LOCAL.match(x)) and m[3] in vs]
+        for t in ("u32", "s32", "u64", "s64", "bool", "u8", "u16") if len(vs) > 1 else ():
+            new = [LOCAL.sub(lambda m, t=t: f"{m[1]}{t} {m[3]}{m[4]}", x) if i in at else x for i, x in enumerate(lines[at[0]:at[-1] + 1], at[0])]
+            out.append((at[0], tuple(lines[at[0]:at[-1] + 1]), tuple(new)))
+    return out
+
+
+INTEGER = "reinterpret_cast<u64>("
+
+
+def summed(lines, start: int):
+    """A sum's operands the other way round, or a pointer's sum with a number as the pointer's own."""
+    out, every_ = [], list(lines)
+    for i, x in enumerate(lines):
+        if i < start:
+            continue
+        for m in re.finditer(r" ([+*&|]) ", x):
+            a, b = term(x, m.start() - 1, -1), term(x, m.end(), 1)
+            left, right = x[a:m.start()], x[m.end():b]
+            if left and right and "=" not in left:
+                out.append((i, (x,), (f"{x[:a]}{right} {m[1]} {left}{x[b:]}",)))
+        y = x
+        for m in reversed(list(re.finditer(r"(?<=\*>\()reinterpret_cast<u64>\(", x))):
+            e = side(x, m.end(), 1)
+            if x[e:].startswith(") + "):
+                z = f"{x[:m.start()]}reinterpret_cast<u8*>({x[m.end():]}"
+                out.append((i, (x,), (z,)))
+                y = f"{y[:m.start()]}reinterpret_cast<u8*>({y[m.end():]}"
+        every_[i] = y
+    at = [i for i, (x, y) in enumerate(zip(lines, every_)) if x != y]
+    if len(at) > 1:
+        out.append((at[0], tuple(lines[at[0]:at[-1] + 1]), tuple(every_[at[0]:at[-1] + 1])))
+    return out
+
+
+def term(s: str, at: int, step: int) -> int:
+    """`side`, up to the next operator of any kind."""
+    depth, i = 0, at
+    while 0 <= i < len(s):
+        c = s[i]
+        if c in (OPEN if step > 0 else CLOSE):
+            depth += 1
+        elif c in (CLOSE if step > 0 else OPEN):
+            depth -= 1
+            if depth < 0:
+                break
+        elif not depth and (c in " ,;"):
+            break
+        i += step
+    return i if step > 0 else i + 1
+
+
+def entries(lines, start: int):
+    """The code that two arms share with a label, in the arm that has the `goto`."""
+    out = []
+    for i, x in enumerate(lines):
+        if not (m := re.fullmatch(r"( +)(label\d+):;", x)):
+            continue
+        e = i + 1
+        while e < len(lines) and pad(lines[e]) >= len(m[1]):
+            e += 1
+        at = [k for k, y in enumerate(lines) if y == f"{m[1]}goto {m[2]};"]
+        if len(at) != 1 or not LEAVES.match(lines[e - 1]):
+            continue
+        k, body = at[0], lines[i:e]
+        if k > e:
+            out.append((i, tuple(lines[i:k + 1]), (lines[k], *lines[e:k], *body)))
+        elif k < i:
+            out.append((k, tuple(lines[k:e]), (*body, *lines[k + 1:i], lines[k])))
+    return out
+
+
+def same(a: list[str], b: list[str], names: dict) -> bool:
+    """Whether the lines a and b are the same but for the names of locals; `names` gets b's for a's."""
+    for x, y in zip(a, b):
+        p, q = (re.split(r"\b([vpr]\d+)\b", z) for z in (x, y))
+        if p[::2] != q[::2] or any(names.setdefault(u, v) != v for u, v in zip(p[1::2], q[1::2])):
+            return False
+    return len(a) == len(b)
+
+
+def tails(lines, start: int):
+    """What an arm that leaves does like what follows the `if`, once after it: a test made again (threaded jumps)."""
+    out = []
+    for us in blocks(lines):
+        for n, (i, k) in enumerate(us[:-1]):
+            b = branch(lines, i, k)
+            if b is None or b[2] is not None or not b[1] or not LEAVES.match(b[1][-1]):
+                continue
+            s, y = " " * pad(lines[i]), [v[4:] for v in b[1]]
+            inner, after = units(y, 0, len(s)), us[n + 1:]
+            for p in range(len(inner)):
+                best = 0
+                names: dict = {}
+                for q in range(1, min(len(inner) - p, len(after)) + 1):
+                    a, z = inner[p + q - 1], after[q - 1]
+                    if not same(y[a[0]:a[1]], lines[z[0]:z[1]], names):
+                        break
+                    best = q
+                if not best:
+                    continue
+                for q in {best, 1}:
+                    mid = lines[after[0][0]:after[q - 1][1]]
+                    back = {u: v for u, v in names.items() if u != v}
+                    rest = [re.sub(r"\b[vpr]\d+\b", lambda m, back=back: back.get(m[0], m[0]), v) for v in y[inner[p + q - 1][1]:]]
+                    first = y[:inner[p][0]]
+                    new = [*([lines[i], *("    " + v for v in first), s + "}"] if first else []), *mid]
+                    if rest and rest != lines[after[q - 1][1]:us[-1][1]]:
+                        new += [lines[i], *("    " + v for v in rest), s + "}"]
+                    out.append((i, tuple(lines[i:after[q - 1][1]]), tuple(new)))
+                break
+    return out
+
+
+def starts(lines, start: int):
+    """`if (c) { v = a; } else { v = b; }`: v is b first."""
+    out = []
+    for us in blocks(lines):
+        for i, k in us:
+            b = branch(lines, i, k)
+            if b is None or b[2] is None:
+                continue
+            s = " " * pad(lines[i])
+            for c, y, z in ((b[0], b[1], b[2]), (negated(b[0]), b[2], b[1])):
+                if len(z) == 1 and (m := re.fullmatch(r" +([vp]\d+) = (.+);", z[0])) and not word(m[1]).search(c) \
+                        and any(re.fullmatch(rf" +{m[1]} = .+;", v) for v in y):
+                    out.append((i, tuple(lines[i:k]), (f"{s}{m[1]} = {m[2]};", f"{s}if ({c}) {{", *y, f"{s}}}")))
+    return out
+
+
+def every(decls, func: str, named=lambda key: False):
+    """The changes that a function's text can take, as lists of what `apply` takes."""
+    lines = func.split("\n")
+    start = next((i for i, x in enumerate(lines) if x.endswith("{")), 0) + 1
+    out = [(e,) for e in lines_changed(lines, start)]
+    used = {int(x, 16) for x in re.findall(r"\bfield_([0-9a-f]+)\b", func)}
+    for nm, x in decls.structs.items():
+        for off, item in getattr(x, "items", {}).items():
+            m = off in used and isinstance(item, tuple) and re.fullmatch(r"(\S+?)( ?)(field_\w+)", str(item[1]))
+            if m:
+                out += [(("member", nm, off, item, (item[0], f"{t} {m[3]}")),) for t in SAME.get(m[1], ()) if t not in ("f32", "void*")]
+        for k, v in getattr(x, "virt", {}).items():
+            out += [(("virt", nm, k, v, new),) for new in retyped(v)]
+    for k, v in decls.ext.items():
+        out += [(("ext", k, v, new),) for new in retyped(v, not named(v))]
+    return out
+
+
+def retyped(v, result=False):
+    """The declaration v with one of its numbers, a parameter or the result (that one only), of another type."""
+    if not isinstance(v, str) or "(" not in v or v.startswith(("extern", "template", "inline")):
+        return
+    if m := re.match(r"((?:namespace \w+ \{ )*)(bool|[us](?:8|16|32|64)|f32|f64) ", v):
+        for t in ("f32", "f64") if m[2][0] == "f" else ("u32", "s32", "u64", "bool", "u8", "u16"):
+            if t != m[2]:
+                yield f"{m[1]}{t}{v[m.end() - 1:]}"
+    if result:
+        return
+    for m in re.finditer(r"\b(bool|[us](?:8|16|32|64))\b(?=[ ,)])", v):
+        for t in ("u32", "s32", "u64", "bool", "u8", "u16"):
+            if t != m[1]:
+                yield v[:m.start()] + t + v[m.end():]
+
+
+def climb(decls, func: str, text_of, code: bytes, target, codes, budget: int, named=lambda key: False, whole=lambda edits: True):
+    """(score, changes) of the closest spelling, by up to `budget` ones. `text_of(decls, func)` gives the whole text,
+    `codes(texts)` what they compile to,
+    `named(declaration)` whether a function's parameters aren't known to be the ones declared, `whole(changes)` whether
+    code with the same instructions is right."""
+    best = (min(target.score(code), 0.999), ())
+    seen, bases, tried = {text_of(decls, func)}, [()], set()
+    while bases and budget > 0:
+        base = bases.pop(0)
+        tried.add(base)
+        d, f = apply(decls, func, base)
+        cands, texts = [], []
+        for e in every(d, f, named):
+            try:
+                t = text_of(*apply(d, f, e))
+            except Gone:
+                continue
+            if t not in seen:
+                seen.add(t)
+                cands.append((*base, *e))
+                texts.append(t)
+        texts, cands = texts[:budget], cands[:budget]
+        budget -= len(texts)
+        found, level = [], []
+        for k in range(0, len(texts), 48):
+            for e, cd in zip(cands[k:k + 48], codes(texts[k:k + 48])):
+                if cd is None:
+                    continue
+                n = target.score(cd)
+                if n == 1.0:
+                    if whole(e):
+                        return 1.0, e
+                    if best[0] == 0.999 and len(level) < 6:     # branches to other places
+                        level.append(e)
+                    continue
+                if n > best[0]:
+                    found.append((n, e))
+                elif n == best[0] and cd != code and len(level) < 6:
+                    level.append(e)
+        if found:
+            found.sort(key=lambda x: -x[0])
+            best = found[0]
+            bases = [e for _, e in found[:3]]
+        else:
+            bases += [e for e in level if e not in tried][:4]
+    return best
