@@ -8,7 +8,6 @@
 struct Unk_13bd600_Vector;
 struct Unk_59b250_Model;
 struct Unk_5b9220_Motion;
-struct Unk_b4c060;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
@@ -109,18 +108,7 @@ inline void Unk_Release(T*& slot) {
         slot = nullptr;
     }
 }
-struct Unk_d1f3d0_Self_0 {
-    u32 _0[0x15];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(Unk_d1f3d0_Self_0, field_54, 0x54);
 struct Unk_d1f3d0_Local30_0;
-struct Unk_d1f3d0_Local30 {
-    Unk_d1f3d0_Local30() {}
-    Unk_d1f3d0_Local30(const Unk_d1f3d0_Local30&);
-    Unk_d1f3d0_Local30_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_d1f3d0_Local30, field_0, 0x0);
 struct Unk_d1f3d0_Local30_0 {
     u32 _0[0x15];
     u32 field_54;
@@ -129,32 +117,6 @@ PKMN_OFFSET_ASSERT(Unk_d1f3d0_Local30_0, field_54, 0x54);
 struct Unk_2399bf0 {
     static Unk_239a418_Type* Unk_GetType();
 };
-struct Unk_23cf990 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23d2390 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23cf990::Unk_GetType());
-        return &type;
-    }
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_23d2390, field_48, 0x48);
-struct Unk_23d2390_Object_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_24ba5a8_Data_0 {
-    u64 _0[0xf];
-    void* field_78;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0, field_78, 0x78);
 struct Unk_27d6158_Data_0_b0_0_50 {
     virtual void* vf0();
 };
@@ -834,10 +796,6 @@ struct Unk_d309f0_S2 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d309f0_S2, field_48, 0x48);
-Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
-Unk_d1f3d0_Local30 Unk_b981b0(void*, void*);
-void Unk_b95620(void*);
-extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 void Unk_990590(f32, f32);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 Unk_239a418_Ref<Unk_d23a70_Local38_0> Unk_d231e0(void*);
@@ -854,44 +812,6 @@ u64* Unk_5b9220(const Unk_5b9220_Motion&);
 void Unk_d31040(void*);
 extern u8 Unk_27d9bd0;
 extern f32 Unk_1f24fe8;
-
-// 0x7100d1f3d0
-void Unk_d1f3d0(void* a0) {
-    Unk_d1f3d0_Self_0** self = static_cast<Unk_d1f3d0_Self_0**>(a0);
-    Unk_d1f3d0_Self_0* p0 = *self;
-    if (p0 == nullptr) {
-        return;
-    }
-    if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) == 0) {
-        return;
-    }
-    Unk_239a418_Ref<void> l0 =
-        Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
-    Unk_d1f3d0_Local30 l3;
-    {
-        Unk_239a418_Ref<void> l1((l0.m_ptr));
-        Unk_239a418_Ref<Unk_d1f3d0_Self_0> l2((*self));
-        new (&l3) Unk_d1f3d0_Local30(Unk_b981b0(&l1, &l2));
-    }
-    Unk_d1f3d0_Local30_0* p1 = l3.field_0;
-    if (p1 != nullptr) {
-        if (__atomic_load_n(&p1->field_54, __ATOMIC_ACQUIRE) != 0) {
-            Unk_d1f3d0_Local30_0* p2 = l3.field_0;
-            Unk_23d2390* p3;
-            if (p2 != nullptr) {
-                Unk_23d2390* r0 = Unk_LockAs<Unk_23d2390>(p2).Release();
-                p3 = r0;
-            } else {
-                p3 = nullptr;
-            }
-            Unk_b95620(p3);
-            if (p3 != nullptr) {
-                reinterpret_cast<Unk_23d2390_Object_48*>(&p3->field_48)->vf3();
-            }
-        }
-        Unk_Release(l3.field_0);
-    }
-}
 
 // 0x7100d1fb50
 void Unk_d1fb50(const Unk_13bd600_Vector& a0, const Unk_13bd600_Vector& a1) {
