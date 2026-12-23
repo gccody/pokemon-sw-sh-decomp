@@ -126,9 +126,6 @@ s64 Unk_66f380(Unk_66efd0* self, const Unk_66efd0_Args* args) {
     return Unk_66efd0_Result(value - floor(value));
 }
 
-// NON_MATCHING: case 3's select: the original computes ceil before floor
-// and selects on lt (the inverse of ge), so its frint/fcmp order and
-// registers differ.
 // 0x710066f3a0: a double as an integer, rounded down (1), up (2), towards
 // zero (3) or to the nearest.
 s64 Unk_66f3a0(Unk_66efd0* self, const Unk_66efd0_Args* args) {
@@ -139,7 +136,9 @@ s64 Unk_66f3a0(Unk_66efd0* self, const Unk_66efd0_Args* args) {
         case 2:
             return static_cast<s64>(ceil(value));
         case 3:
-            return static_cast<s64>(value >= 0.0 ? floor(value) : ceil(value));
+            if (value >= 0.0)
+                return static_cast<s64>(floor(value));
+            return static_cast<s64>(ceil(value));
         default:
             return static_cast<s64>(floor(value + 0.5));
     }
