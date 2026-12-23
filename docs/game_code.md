@@ -4028,6 +4028,13 @@ The third batch (check.py: 75,135 matching) added these:
   the code closer. It solves about one near miss (0.7 and up) in six. It
   can afford to because a dozen spellings go through the compiler in one run,
   each in its own namespace.
+- **Small changes of the text** (`tools/lift/edits.py`), after the climb, for a near
+  miss that no option reaches: another integer type for a variable, for
+  variables that are copies of each other, for a member or a result; the
+  operands of a sum or a comparison swapped; an `if`'s arms the other way
+  round; a statement elsewhere in its block. The changes are kept as the option
+  `edits`, so `write` makes them again. They solve about one of ten of what's
+  left at 0.7 and up.
 - **What clang had moved.** A phi of a member's old value and its reload on one
   path is load PRE: the source loads the member once, after the join
   (`Shaper.reloads`). A pointer only subtracted from and passed as `void*` is

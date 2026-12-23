@@ -38,7 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
-from lift import arranged, fitted, inserts, search  # noqa: E402
+from lift import arranged, edits, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
@@ -376,7 +376,10 @@ def lift(addr: int, opts=None):
                 r = r[0], fors(r[1])
             if opts.get("equals", True):
                 r = with_comparisons(*r)
-            return with_vectors(addr, *r) if opts.get("unvector") else r
+            r = with_vectors(addr, *r) if opts.get("unvector") else r
+            return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
+        except edits.Gone:
+            raise LiftError("changes of another text") from None
         except LiftError as x:
             if isinstance(x, Twice) and x.at not in opts.get("place", ()):
                 opts["place"] = (*opts.get("place", ()), x.at)
@@ -844,10 +847,44 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 c = max(c, search.climb(lifted, first[4], (*first[:3], addr, first[3]), target, codes, budget), key=lambda x: x[0])
             if c[0] > n or c[0] == best[0]:
                 n, opts, text = c
+        if budget and 0.7 <= n < 1.0 and "insert" not in opts and "instance" not in opts and "edits" not in opts:
+            r = edited(addr, area, opts, target, codes, whole)
+            if r is not None:
+                return addr, r
         r = whole(text, opts)
         if r and not r[0] and "_ZTh" in r[2] and (given or budget and addr - BASE in ENV.destroys):
             r = nested(opts) or r
         return addr, r or (False, n, "", text, opts)
+
+
+EDITS = 1500        # spellings of `edited`, per function
+
+
+def edited(addr: int, area: str, opts, target, codes, whole):
+    """The result of small changes of what the options opts give (lift/edits.py) that matches, or None."""
+    made: list = [None]
+
+    def text(decls, func):
+        return own_new(text_of(addr, decls, func), area)
+
+    def matches(e):
+        r = whole(text(*edits.apply(decls, func, e)), {**opts, "edits": e})
+        if r and r[0]:
+            made[0] = r
+        return bool(made[0])
+
+    def unnamed(v):
+        m = re.search(r"\bUnk_([0-9a-f]+)\(", v)
+        return bool(m and (row := ENV.by_addr.get(int(m[1], 16))) and not row.name)
+
+    try:
+        decls, func = lift(addr, opts)
+    except (LiftError, *ERRORS):
+        return None
+    code = codes([text(decls, func)])[0]
+    if code is not None:
+        edits.climb(decls, func, text, code, target, codes, EDITS, unnamed, matches)
+    return made[0]
 
 
 def on_top(more, *bases):
