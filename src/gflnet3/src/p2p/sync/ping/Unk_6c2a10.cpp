@@ -86,11 +86,6 @@ bool Unk_6c2e60(void* p) {
 }
 
 // 0x71006c2ea0
-// NON_MATCHING: the value is 32-bit (`mov w21, w1`): the name gives it as
-// u64. And the original stores the request as one word made after the lock
-// (`mov w8, #1; bfi x8, x21, #32, #32`), where this stores the flag and the
-// value separately; a setter taking the request by value stores one word, but
-// makes it before the lock.
 bool Unk_6c2ea0(void* p, u32 value) {
     Unk_23a3db8* self = static_cast<Unk_23a3db8*>(p);
     Unk_23a3db8_Lock lock(self->field_88);
@@ -103,7 +98,10 @@ bool Unk_6c2ea0(void* p, u32 value) {
     self->Unk_6c30b0(2);
     {
         Unk_23a3db8_Lock lock2(self->field_d8);
-        self->field_d0 = Unk_23a3db8_Request{true, static_cast<u32>(value)};
+        Unk_23a3db8_Request request;
+        request.field_0 = true;
+        request.field_4 = value;
+        self->field_d0 = request;
     }
     {
         Unk_23a3db8_Lock lock2(self->field_b0);
@@ -113,11 +111,6 @@ bool Unk_6c2ea0(void* p, u32 value) {
 }
 
 // 0x71006c2fa0
-// NON_MATCHING: the value is 32-bit (`mov w21, w1`): the name gives it as
-// u64. And the original stores the request as one word made after the lock
-// (`mov w8, #1; bfi x8, x21, #32, #32`), where this stores the flag and the
-// value separately; a setter taking the request by value stores one word, but
-// makes it before the lock.
 bool Unk_6c2fa0(void* p, u32 value) {
     Unk_23a3db8* self = static_cast<Unk_23a3db8*>(p);
     Unk_23a3db8_Lock lock(self->field_88);
@@ -128,7 +121,10 @@ bool Unk_6c2fa0(void* p, u32 value) {
     self->Unk_6c30b0(0);
     {
         Unk_23a3db8_Lock lock2(self->field_b0);
-        self->field_a8 = Unk_23a3db8_Request{true, static_cast<u32>(value)};
+        Unk_23a3db8_Request request;
+        request.field_0 = true;
+        request.field_4 = value;
+        self->field_a8 = request;
     }
     {
         Unk_23a3db8_Lock lock2(self->field_d8);
