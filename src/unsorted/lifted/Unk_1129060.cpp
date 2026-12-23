@@ -69,7 +69,14 @@ struct Unk_1129180_Self {
     u8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_1129180_Self, field_8, 0x8);
-Unk_239a418_Ref<void> Unk_1128eb0();
+template <class T>
+Unk_239a418_Ref<T> Unk_113e530();
+// 0x7101128eb0's call (src/contents/pokecamp/source/Unk_113e530.h).
+class Unk_24194a0;
+static inline Unk_239a418_Ref<void> Unk_1128eb0_Get() {
+    Unk_239a418_Ref<Unk_24194a0> (*get)() = Unk_113e530;
+    return reinterpret_cast<Unk_239a418_Ref<void> (*)()>(get)();
+}
 void Unk_b843f0(void*);
 Unk_1178b20_Result* Unk_1178b20_getFieldb0(const Unk_1178b20*);
 void* Unk_11364b0_getField360(const Unk_11364b0*);
@@ -82,7 +89,7 @@ void* Unk_1176280(void*);
 
 // 0x7101129060
 void Unk_1129060(const Unk_5cfaf0_Name& a0, Unk_239a418* a1) {
-    Unk_239a418_Ref<void> l0 = Unk_1128eb0();
+    Unk_239a418_Ref<void> l0 = Unk_1128eb0_Get();
     if (l0.m_ptr == nullptr) {
         return;
     }
@@ -103,7 +110,7 @@ void Unk_1129060(const Unk_5cfaf0_Name& a0, Unk_239a418* a1) {
 // 0x7101129110
 void Unk_1129110(void* a0, void* a1) {
     Unk_1129110_Self* self = static_cast<Unk_1129110_Self*>(a0);
-    Unk_239a418_Ref<void> l0 = Unk_1128eb0();
+    Unk_239a418_Ref<void> l0 = Unk_1128eb0_Get();
     if (l0.m_ptr == nullptr) {
         return;
     }
@@ -116,7 +123,7 @@ void Unk_1129110(void* a0, void* a1) {
 // 0x7101129180
 void Unk_1129180(void* a0, void* a1) {
     Unk_1129180_Self* self = static_cast<Unk_1129180_Self*>(a0);
-    Unk_239a418_Ref<void> l0 = Unk_1128eb0();
+    Unk_239a418_Ref<void> l0 = Unk_1128eb0_Get();
     if (l0.m_ptr == nullptr) {
         return;
     }

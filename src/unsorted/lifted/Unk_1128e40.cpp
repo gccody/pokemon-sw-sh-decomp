@@ -32,14 +32,23 @@ struct Unk_24ba4f0_Data_0 {
     u8 field_108[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4f0_Data_0, field_108, 0x108);
-Unk_1128e40_Local18 Unk_1128eb0();
+template <class T>
+class Unk_239a418_Ref;
+template <class T>
+Unk_239a418_Ref<T> Unk_113e530();
+// 0x7101128eb0's call (src/contents/pokecamp/source/Unk_113e530.h).
+class Unk_24194a0;
+static inline Unk_1128e40_Local18 Unk_1128eb0_Get() {
+    Unk_239a418_Ref<Unk_24194a0> (*get)() = Unk_113e530;
+    return reinterpret_cast<Unk_1128e40_Local18 (*)()>(get)();
+}
 void Unk_794330(Unk_23a8100_Self*, const void*);
 extern Unk_24ba4f0_Data_0* Unk_24ba4f0;
 
 // 0x7101128e40
 void Unk_1128e40(void* a0) {
     Unk_1128e40_Self* self = static_cast<Unk_1128e40_Self*>(a0);
-    Unk_1128e40_Local18 l0 = Unk_1128eb0();
+    Unk_1128e40_Local18 l0 = Unk_1128eb0_Get();
     Unk_1128e40_Local18_0* p0 = l0.field_0;
     if (p0 == nullptr) {
         return;

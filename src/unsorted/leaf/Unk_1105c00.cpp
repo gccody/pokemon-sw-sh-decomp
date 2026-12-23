@@ -477,29 +477,3 @@ PKMN_OFFSET_ASSERT(Unk_1113c40, field_0, 0x0);
 void Unk_1113c40_set(const Unk_1113c40* self, Unk_1113c40_arg1* value) {
     value->field_0 = self->field_0;
 }
-
-struct Unk_1113c50 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1113c50, field_0, 0x0);
-
-// 0x7101113c50
-void Unk_1113c50_call(Unk_1113c50* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
-}
-
-struct Unk_1113d80 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1113d80, field_0, 0x0);
-
-// 0x7101113d80
-void Unk_1113d80_call(Unk_1113d80* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
-}

@@ -41,13 +41,20 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-Unk_239a418_Ref<void> Unk_1118c00();
+template <class T>
+Unk_239a418_Ref<T> Unk_113e530();
+// 0x7101118c00's call (src/contents/pokecamp/source/Unk_113e530.h).
+class Unk_2418be8;
+static inline Unk_239a418_Ref<void> Unk_1118c00_Get() {
+    Unk_239a418_Ref<Unk_2418be8> (*get)() = Unk_113e530;
+    return reinterpret_cast<Unk_239a418_Ref<void> (*)()>(get)();
+}
 void Unk_1118db0(void*);
 void Unk_1118fe0(void*);
 
 // 0x7101118bb0
 void Unk_1118bb0() {
-    Unk_239a418_Ref<void> l0 = Unk_1118c00();
+    Unk_239a418_Ref<void> l0 = Unk_1118c00_Get();
     void* p0 = l0.m_ptr;
     if (p0 == nullptr) {
         return;

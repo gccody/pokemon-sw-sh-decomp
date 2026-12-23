@@ -87,7 +87,14 @@ PKMN_OFFSET_ASSERT(Unk_1119320_Local38_0_88, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1119320_Local38_0_88, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1119320_Local38_0_88, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_1119320_Local38_0_88, field_20, 0x20);
-Unk_239a418_Ref<Unk_1119320_Local38_0> Unk_1118c00();
+template <class T>
+Unk_239a418_Ref<T> Unk_113e530();
+// 0x7101118c00's call (src/contents/pokecamp/source/Unk_113e530.h).
+class Unk_2418be8;
+static inline Unk_239a418_Ref<Unk_1119320_Local38_0> Unk_1118c00_Get() {
+    Unk_239a418_Ref<Unk_2418be8> (*get)() = Unk_113e530;
+    return reinterpret_cast<Unk_239a418_Ref<Unk_1119320_Local38_0> (*)()>(get)();
+}
 namespace nn {
 namespace os {
 u64 GetCurrentThread();
@@ -98,7 +105,7 @@ void Unk_5cf8e0(nn::os::LightEventType*);
 
 // 0x7101119320
 void Unk_1119320() {
-    Unk_239a418_Ref<Unk_1119320_Local38_0> l0 = Unk_1118c00();
+    Unk_239a418_Ref<Unk_1119320_Local38_0> l0 = Unk_1118c00_Get();
     Unk_1119320_Local38_0* p0 = l0.m_ptr;
     if (p0 == nullptr) {
         return;

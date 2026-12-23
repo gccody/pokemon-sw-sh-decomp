@@ -24,11 +24,20 @@ struct Unk_11190e0_Local18_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_11190e0_Local18_0, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_11190e0_Local18_0, field_80, 0x80);
-Unk_11190e0_Local18 Unk_1118c00();
+template <class T>
+class Unk_239a418_Ref;
+template <class T>
+Unk_239a418_Ref<T> Unk_113e530();
+// 0x7101118c00's call (src/contents/pokecamp/source/Unk_113e530.h).
+class Unk_2418be8;
+static inline Unk_11190e0_Local18 Unk_1118c00_Get() {
+    Unk_239a418_Ref<Unk_2418be8> (*get)() = Unk_113e530;
+    return reinterpret_cast<Unk_11190e0_Local18 (*)()>(get)();
+}
 
 // 0x71011190e0
 bool Unk_11190e0() {
-    Unk_11190e0_Local18 l0 = Unk_1118c00();
+    Unk_11190e0_Local18 l0 = Unk_1118c00_Get();
     Unk_11190e0_Local18_0* p0 = l0.field_0;
     if (p0 == nullptr) {
         return true;
