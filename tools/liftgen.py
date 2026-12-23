@@ -56,7 +56,9 @@ from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.refs import CLASS, COUNT  # noqa: E402
+from lift.bundles import with_defaults  # noqa: E402
 from lift.made import with_made  # noqa: E402
+from lift.randoms import with_random  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
 from lift.spelled import spelled, spellings  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, unvector  # noqa: E402
@@ -412,7 +414,15 @@ def lift(addr: int, opts=None):
                     r = rows
                 else:
                     e.more.append({"rows": True})
-            for how in ("object", "value"):
+            if opts.get("random", True) and (made := with_random(*r, opts.get("random"))) is not None:
+                r = made
+                e.more += [] if "random" in opts else [{"random": False}]
+            if "random" not in opts and with_random(*r, "all") is not None:
+                e.more.append({"random": "all"})
+            if opts.get("defaults", True) and (made := with_defaults(*r)) is not None:
+                r = made
+                e.more += [] if "defaults" in opts else [{"defaults": False}]
+            for how in ("object", "args", "value"):
                 if opts.get("made") == how:
                     r = with_made(*r, how) or r
                 elif not opts.get("made") and with_made(*r, how) is not None:
@@ -595,6 +605,7 @@ def compare(obj: Path, addr: int, opts=None) -> tuple[bool, float, list[str], ob
             ENV.typed.add(addr - BASE)
         if "wider" in o:
             ENV.wider[addr - BASE] = o["wider"]
+            resize(addr, o)         # not the widths of the last variant that was lifted
         row = replace(row, name=ENV.symbol(addr))
     elif row.name and (opts or {}).get("widths"):
         resize(addr, opts)

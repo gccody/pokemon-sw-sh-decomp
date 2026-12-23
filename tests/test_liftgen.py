@@ -31,7 +31,9 @@ from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
 from lift.rows import with_rows
+from lift.bundles import with_defaults
 from lift.made import with_made
+from lift.randoms import with_random
 from lift.spelled import spelled, spellings
 
 BASE = 0x7100000000
@@ -1182,6 +1184,9 @@ def test_what_callers_show_of_a_signature():
     assert sigs.result([bl_, mov_x(19, 0), RET], 0) is True
     assert sigs.result([bl_, ldr_x(0, 19, 8), RET], 0) is False
     assert sigs.result([bl_, RET], 0) is None
+    # what is only passed on is read whole (d0) but is a float; the second one is read as a double
+    assert sigs.halved(["void*", "f64", "u32", "f64"], ["f32", "f64"]) == ["void*", "f32", "u32", "f64"]
+    assert sigs.halved(["f64"], []) == ["f64"]
     calls = [(0, *sigs.arguments([bl_, mov_x(0, 19), w, bl_], 3), False) for w in (zero_w, movz)]
     assert sigs.widths(["void*", "u64"], 0, calls) == ["void*", "u32"]
     assert sigs.extended(["void*", "f32"], 0, calls) == ["void*", "u32", "f32"]
@@ -5081,3 +5086,80 @@ def test_null_handles_go_on_behind_the_call():
     blocks = null_handle(False)
     blocks[0x1030].insns = [(0x1038, "str", ["w9", "[x1]"])]
     assert rejoined(blocks) == 0 and 0x1018 not in blocks
+
+
+def test_value_found_by_its_key():
+    # u32* value = props.Find(0x2e); return value != nullptr ? *value : 0; where both ways without one go to the return
+    words = [0xF9404808, 0xB40001C8, 0xAA0803EA, 0x3840154B, 0x1100116C, 0x927E198C, 0xAA1F03E9, 0x8B0C0108,
+             0x3869694C, 0x7100B99F, 0x540000E0, 0x91000529, 0x91001108, 0xEB0B013F, 0x54FFFF43, 0x2A1F03E0,
+             0xD65F03C0, 0xB4FFFFC8, 0xB9400100, 0xD65F03C0]
+    text, func = lift(words, ["void*"])
+    assert "u32* p0 = Unk_FindInBundle<u8, u32>(self->field_90, 0x2e);" in func and "while" not in func
+    assert "if (p0 == nullptr) {" in func and "return *p0;" in func and "inline Value* Unk_FindInBundle(" in text
+    assert "Unk_FindInBundle" not in lift(words, ["void*"], {"bundles": False})[0]
+    # values of 12 bytes, of which only the first is read
+    assert "Unk_FindInBundle<u8, Unk_Stride<0xc>>(self->field_90, 0x2e)" in lift([*words[:12], 0x91003108, *words[13:]], ["void*"])[1]
+
+
+def test_value_found_or_its_default():
+    func = """    f32 l0;
+    l0 = Unk_2.field_d8;
+    f32* p0 = Unk_FindInBundle<u8, f32>(self->field_90, 0x36);
+    f32 v0 = *(p0 == nullptr ? &l0 : p0);
+"""
+    d, text = with_defaults(Decls(), func)
+    assert text == "    f32 v0 = Unk_GetFromBundle<u8, f32>(self->field_90, 0x36, Unk_2.field_d8);\n" and "Unk_GetFromBundle" in d.raw
+    assert with_defaults(Decls(), func + "    f(&l0);\n") is None
+
+
+def test_virtual_calls_that_were_joined():
+    # if (a1) a0->vf2(); else { a0->field_10 = 0; a0->vf2(); } with one `br`
+    words = [0x36000081, 0xF9400008, 0xF9400901, 0x14000004, 0xF9400008, 0xF900081F, 0xF9400901, 0xD61F0020]
+    func = lift(words, ["void*", "u32"])[1]
+    assert func.count("->vf2()") == 2 and "(*)" not in func
+
+
+def test_call_of_itself_before_the_stack_is_set_up():
+    # if (a0->field_78 != nullptr) return Unk_1000(a0->field_78); u32 l0 = a0->field_8; return Unk_2000(&l0);
+    words = [0xF9403C08, 0xB4000068, 0xAA0803E0, 0x17FFFFFD, 0xD10083FF, 0xA9017BFD, 0x910043FD, 0xB9400808,
+             0xB81FC3A8, 0xD10013A0, 0x940003F6, 0xA9417BFD, 0x910083FF, 0xD65F03C0]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"]), ADDR: Sig("Unk_1000", ["void*"])}
+    assert "    Unk_1000(p0);\n" in lift(words, ["void*"], {"entered": True}, callees=callees)[1]
+    assert "for (;;) {" in lift(words, ["void*"], callees=callees)[1]
+
+
+def test_local_whose_constructor_has_arguments():
+    func = """    u64 v0 = self->field_28;
+    Unk_1_Local20 l0;
+    l0.field_0 = v0;
+    l0.field_8 = 0;
+    l0.field_18 = -1;
+    f(&l0);
+"""
+    d, text = with_made(local_struct(), func, "args")
+    assert text == "    u64 v0 = self->field_28;\n    Unk_1_Local20 l0(v0);\n    f(&l0);\n"
+    assert d.structs["Unk_1_Local20"].methods == {
+        "Unk_1_Local20(u64)": "Unk_1_Local20(u64 a0) : field_8(0), field_18(-1) { field_0 = a0; }"}
+
+
+def test_random_number_between_two_bounds():
+    func = """    f32 v1 = p1->field_4 - p1->field_0;
+    f32 v3;
+    if (v1 != 0.0f) {
+        u64 v2 = 1 + Unk_2 * 0x5851f42d4c957f2d;
+        Unk_2 = v2;
+        v3 = static_cast<f32>(static_cast<f64>(v1) * 4.656612875245797e-10 * static_cast<f64>(static_cast<s32>(static_cast<u32>(v2 >> 0x21))));
+    } else {
+        v3 = 0.0f;
+    }
+    l0 = v3 + p1->field_0 + l0;
+"""
+    d, text = with_random(Decls(), func)
+    assert text == "    l0 += Unk_RandomIn(p1->field_0, p1->field_4);\n"
+    assert "Unk_2 = Unk_2 * 0x5851f42d4c957f2d + 1;" in d.raw["Unk_Random"] and "Unk_2 >> 33" in d.raw["Unk_Random"]
+    # the lower bound isn't what is added
+    assert with_random(Decls(), func.replace("+ p1->field_0 + l0", "+ p1->field_8 + l0")) is None
+    # numbers that aren't between bounds, where they're asked for
+    func = "    u64 v0 = 1 + Unk_2 * 0x5;\n    Unk_2 = v0;\n    return static_cast<u32>(v0 >> 0x21) % a1;\n"
+    assert with_random(Decls(), func) is None
+    assert with_random(Decls(), func, "all")[1] == "    return static_cast<u32>(Unk_Random()) % a1;\n"

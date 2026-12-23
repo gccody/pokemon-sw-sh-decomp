@@ -11,11 +11,21 @@ from .ir import Block, Val
 class SelfCalls:
     """A part of shape.py's `Shaper`."""
 
+    def enters(self, f):
+        """Whether an unconditional jump goes back to the function's first instruction: clang makes a loop of a call of
+        itself at the end, but not where a local's address is taken. That stays a call until the stack is laid out."""
+        h = f.entry.succ[0] if f.entry.term[0] == "goto" and not f.entry.ops else None
+        return h is not None and f.entry in h.pred and any(b.term[0] == "goto" for b in h.pred if b is not f.entry) and any(v.op == "local" for v in f.vals())
+
     def recursed(self):
         """Each way back to the function's start as a call of itself, with what the parameters are then."""
         f = self.f
         calls = [v for b in f.blocks for v in b.ops if v.op == "call" and v.imm == f.addr]
-        regs = self.env.signature(f.addr) if calls else None
+        self.can_enter = not calls and self.enters(f)
+        if not calls and self.o["entered"] and self.can_enter:
+            regs = self.env.own(f.addr, self.o.get("plain")).regs()
+        else:
+            regs = self.env.signature(f.addr) if calls else None
         e = f.entry
         if regs is None or e.ops or e.term[0] != "goto" or any(r[0] not in "wx" for r in regs):
             return

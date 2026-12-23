@@ -29,6 +29,7 @@ from .codes import RESULT_CODE, Codes
 from .refs import CLASS, COPIED, COUNT, COUNTED, REF, RELEASE, RETAIN
 from .members import METHOD_ADDRESS, MEMBER
 from .bitreads import READ
+from .bundles import FIND
 from .pairs import Pairs
 from .hashes import BASIS, HASH
 from .labels import NAME, NAMES
@@ -130,7 +131,7 @@ BLOCK2 = "template <u32 N> struct Unk_Block2 { u16 words[N / 2]; };"
 BLOCK1 = "template <u32 N> struct Unk_Block1 { u8 bytes[N]; };"
 HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_PassAll": PASS_ALL, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_ByValue": BY_VALUE, HOLDS: FUNCTION_OF, "Unk_Assign": ASSIGN, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Block2": BLOCK2, "Unk_Block1": BLOCK1, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
-           "Unk_Member": MEMBER, "Unk_MethodAddress": METHOD_ADDRESS, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
+           "Unk_Member": MEMBER, "Unk_MethodAddress": METHOD_ADDRESS, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ, "Unk_FindInBundle": FIND}
 
 
 COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
@@ -391,6 +392,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 continue
             if v.op in ("hash", "ismember"):
                 self.node(v.a[0]).ptr = True
+                if v.op == "hash" and v.imm is not None and v.imm[0] == "bundle":
+                    self.node(v).ptr = True
                 continue
             if v.op == "getter":
                 self.struct(v).named = "Unk_239a418_Type"
@@ -792,6 +795,23 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             e = self.num(i.a[0], 4, sg)
             return f"{self.p(b, 16)}[{e[0]}]", 16, want[:-1]
         return f"{self.p(b, 16)}[{self.num(i, 8)[0]}]", 16, want[:-1]
+
+    def found_in_bundle(self, v):
+        """The search for a value by its key (bundles.py)."""
+        self.helpers.add("Unk_FindInBundle")
+        _, key, size = v.imm
+        ty, value = self.vtype(v), f"Unk_Stride<{size:#x}>"
+        st = self.node(v).st
+        s = self.sfind(st) if st is not None else None
+        if ty.startswith("Unk_") and s is not None and not (s.scalar or s.named or s.virt or s.vt or s.extent) and s.stride in (None, size) \
+                and all(o + z <= size for o, z in s.fields):
+            s.stride = size
+            value = ty[:-1]
+        elif SIZE.get(ty[:-1]) == size:
+            value = ty[:-1]
+        self.strided |= value.startswith("Unk_Stride<")
+        e = f"Unk_FindInBundle<u{8 * key}, {value}>({self.ex(v.a[0], 'void*')[0]}, {self.ex(v.a[1], 'u32')[0]})"
+        return self.cast((e, 16, value + "*"), ty)
 
     def stride(self, v):
         """`array + i` for an address whose element isn't known but by its size. As a sum of integers
@@ -1952,6 +1972,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 by = self.call(by)[0].split("(")[0]
             ty = self.vtype(v)
             return f"Unk_As<{ty[:-1]}, {by}>({ex(a[0], 'void*')[0]})", 16, ty
+        if op == "hash" and v.imm is not None and v.imm[0] == "bundle":
+            return self.found_in_bundle(v)
         if op == "hash" and v.imm is not None:
             self.helpers.add("Unk_ReadBits")
             return f"Unk_ReadBits<u{v.imm[1]}, {v.imm[2]}>({ex(a[0], 'const u8*')[0]}, {ex(a[1], 'u64')[0]})", 16, f"u{v.imm[1]}"
@@ -3597,10 +3619,15 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.more.append({"cases": "number"})
         if self.shape.can_halve:
             self.more.append({"halved": True})
+        if self.shape.can_enter and not self.shape.o["entered"]:
+            self.more.append({"entered": True})
         if self.shape.can_go_on:
             self.more.append({"arrays": True})
         if self.shape.can_search:
             self.more.append({"finds": True})
+        both = [x for x in self.more if x in ({"halved": True}, {"entered": True}, {"arrays": True}, {"finds": True})]
+        if len(both) > 1:
+            self.more.append({k: v for x in both for k, v in x.items()})
         if self.shape.for_calls:
             self.more += [{"rvalues": "own"}, {"rvalues": "all"}]
         sig = self.env.own(self.f.addr, self.opts.get("plain"))          # name, class, parameter types
@@ -4896,6 +4923,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if s.rings:
             rings.declared(self, s, x)
         x.size = s.stride or s.extent or 0
+        if x.size % 8 and not s.stride and any(z == 8 for _, z in s.fields) and all(o + z <= x.size - x.size % 8 for o, z in s.fields):
+            x.size -= x.size % 8        # what follows is another local's or nothing's
         x.big = s.big
         return x
 
