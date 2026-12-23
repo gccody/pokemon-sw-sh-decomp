@@ -47,6 +47,7 @@ from lift.placed import raw_memory
 from lift.refs import CLASS, null_copies
 from lift.rows import with_rows
 from lift.bundles import with_defaults
+from lift.bytefields import with_bytes
 from lift.made import with_made
 from lift.randoms import with_random
 from lift.sided import with_sided
@@ -7804,6 +7805,64 @@ def test_result_moved_from_before_the_arguments_go():
 """
     assert spellings(text) == ["taken"]
     assert not spellings(text.replace("Unk_239a418_Ref<Unk_A>(p0)", "p0"))       # nothing to drop at the end of the statement
+
+
+def test_setter_of_bytes():
+    s = "std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>"
+    end = f"""        if (p4 != p2) {{
+            *p4 = *reinterpret_cast<{s}*>(&l1);
+        }} else {{
+            p3->CreateInstanceNoArena(reinterpret_cast<const {s}*>(&l1));
+        }}
+        if (l1.field_0 & 1) {{
+            operator delete(l1.field_10);
+        }}
+"""
+    member = f"""        google::protobuf::internal::ArenaStringPtr* p3 = reinterpret_cast<google::protobuf::internal::ArenaStringPtr*>(&p1->field_18);
+        {s}* p4 = p1->field_18;
+"""
+    heap = f"""    Unk_10_Local58 l1;
+    {{
+        Unk_A* p1 = l0.field_0;
+        {s}* p2 = google::protobuf::internal::empty_string_;
+        void* r2 = operator new(0x170);
+        *reinterpret_cast<u64*>(&l1) = 0x171;
+        l1.field_8 = 0x16c;
+        l1.field_10 = static_cast<Unk_10_Local58_10*>(r2);
+        memcpy(r2, static_cast<const void*>(p5), 0x16c);
+        static_cast<Unk_10_Local58_10*>(r2)->field_16c = false;
+{member}{end}    }}
+"""
+    assert with_bytes(heap) == ("""    {
+        Unk_A* p1 = l0.field_0;
+        Unk_SetBytes(p1->field_18, p5, 0x16c);
+    }
+""", True)
+    short = f"""    Unk_10_Local58 l1;
+    {{
+        memset(&l1, 0, 0x18);
+        {s}* p2 = google::protobuf::internal::empty_string_;
+        l1.field_0 = 8;
+        u32 v0 = self->field_70;
+        Unk_A* p1 = l0.field_0;
+        l1.field_5 = false;
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l1) + 0x1) = v0;
+{member}{end}    }}
+"""
+    assert "        Unk_A* p1 = l0.field_0;\n        Unk_SetBytes(p1->field_18, &self->field_70, 0x4);\n" in with_bytes(short)[0]
+    assert "v0" not in with_bytes(short)[0]
+    assert with_bytes(heap.replace("0x16c);\n        static", "0x160);\n        static")) == (
+        heap.replace("0x16c);\n        static", "0x160);\n        static"), False)            # not all of it is copied
+
+
+def test_heap_scope_lasts():
+    text = """    {
+        Unk_65da00_Scope l2(p0, false, true);
+        p1->vf0();
+    }
+    return r2;
+"""
+    assert outcomes.dropped(text) == text
 
 
 def test_vector_of_computed_elements():

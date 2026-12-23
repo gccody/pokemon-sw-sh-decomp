@@ -41,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift import arms, arranged, callmembers, edits, fitted, inlineds, inserts, search, unrolled, unrolls  # noqa: E402
+from lift.bytefields import with_setters  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
@@ -509,6 +510,9 @@ def lift(addr: int, opts=None):
                 e.more.append({"either": False})
             if opts.get("typeslots", True):
                 r = typeslots(*r) or r[0], r[1]
+            if opts.get("setters", True) and (made := with_setters(*r)) is not None:
+                r = made
+                e.more += [] if "setters" in opts else [{"setters": False}]
             if opts.get("tallies", True):
                 func, helpers = tallied(r[1], opts.get("tallies", True))
                 if helpers:

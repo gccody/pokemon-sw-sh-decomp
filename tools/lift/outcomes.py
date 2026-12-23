@@ -360,7 +360,7 @@ def dropped(func: str) -> str:
 
     def unread(i):
         m = re.fullmatch(r"( +)([\w:]+) (l\d+(?:_\d+)?)(?: = |\().+;", lines[i])
-        if not m or re.fullmatch(r"u\d+|s\d+|f\d+|bool", m[2]):
+        if not m or re.fullmatch(r"u\d+|s\d+|f\d+|bool|Unk_65da00_Scope", m[2]):      # what a heap's scope is for follows it
             return False
         end = next((k for k in range(i + 1, len(lines)) if lines[k].strip() and len(lines[k]) - len(lines[k].lstrip()) < len(m[1])), len(lines))
         return not any(re.search(rf"\b{m[3]}\b", x) for x in lines[i + 1:end]) and not all(
