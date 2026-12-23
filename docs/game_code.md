@@ -5100,6 +5100,9 @@ References and what's made to be held by one:
   array must be a declared member (`self->field_2a8.AddLast()`), not a cast.
   `cbz n ; <allocate n items> ; cbz x0 ; str n` is `Reserve(n)`; the loop behind
   it has its test only at the top, or clang moves loads out of it too early.
+- **Floats added to a member** (`compound` in `tools/lift/emit.py`). `bl f ; ldr
+  s1, [x19, #0x18] ; fadd s0, s1, s0` is `x->field_18 += f()`: clang evaluates
+  the right side first. `x->field_18 + f()` reads the member before the call.
 - **Values found by a key** (`tools/lift/bundles.py`). `ldrb w11, [x10], #1 ;
   add w12, w11, #4 ; and x12, x12, #0x1fc` starts the search in a block of a
   count, that many keys and, aligned to 4, their values. The loop and its ways

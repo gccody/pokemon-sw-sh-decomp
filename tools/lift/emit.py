@@ -141,6 +141,7 @@ HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Un
 
 
 COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
+FLOATS = {"fadd": "+", "fsub": "-", "fmul": "*", "fdiv": "/"}
 
 class T:
     """What a value (or a field) is: a union-find node."""
@@ -3671,6 +3672,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def compound(self, v, val, lhs):
         """`x |= y` for `x = x | y`."""
+        if val.op in FLOATS and val.n not in self.names and lhs[2] in ("f32", "f64") and self.read_last(v, *val.a):
+            return f"{lhs[0]} {FLOATS[val.op]}= {self.ex(val.a[1], lhs[2])[0]}"
         if val.op not in ("add", "or", "and", "xor") or val.n in self.names or lhs[2] == "void*":
             return None
         x, y = val.a
@@ -3700,6 +3703,19 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if val.op == "and" and -0x10000 < s < 0:
                 return f"{lhs[0]} &= ~{self.const(~s, w)[0]}"
         return f"{lhs[0]} {sym}= {self.short_operand(val, val.a, lhs[2], self.num(y, w))[0]}"
+
+    def read_last(self, v, x, y):
+        """Whether x is what's at v's address, read after the call in y: `x += f()`, where `x + f()` reads it before."""
+        if x.op != "load" or x.n in self.names or len(x.a) != 1 or len(v.a) != 2 or x.a[0] is not v.a[0] or x.imm[:2] != v.imm[:2]:
+            return False
+        work = [y]
+        while work:
+            z = work.pop()
+            if z.op == "call" and z.n < x.n:
+                return True
+            if z.n not in self.names and z.op not in ("phi", "load"):
+                work += z.a
+        return False
 
     # ---- the whole function
     def run(self):

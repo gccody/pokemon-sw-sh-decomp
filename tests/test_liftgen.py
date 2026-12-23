@@ -7536,3 +7536,15 @@ def test_item_of_an_array_looked_up():
     assert f"while (it != {end}) {{" in func and f"return it != {end} ? &it.item->field_8 : nullptr;" in func
     assert "auto* p1 = [&] {" in func and "if (p1 == nullptr) {" in func and "return *p1;" in func
     assert "p0" not in func and "v0" not in func            # read again each time
+
+
+def test_float_added_to_a_member_read_after_the_call():
+    # self->field_18 += f();, where self->field_18 + f() reads the member before the call
+    words = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, bl(4, CALLEE), 0xBD401A61, 0x1E202820, 0xBD001A60, 0xA9417BFD, 0xF84207F3, RET]
+    callees = {CALLEE: Sig("Unk_2000", [], ret="f32")}
+    _, func = lift(words, ["void*"], callees=callees)
+    assert "->field_18 += Unk_2000();" in func
+    # read before the call: str d8,[sp,#-0x20]!... keeps the value over it, and the sum stays an assignment
+    before = [0xFC1D0FE8, 0xA90153F3, 0xA9027BFD, 0x910083FD, 0xAA0003F3, 0xBD401808, bl(6, CALLEE), 0x1E202900, 0xBD001A60,
+              0xA9427BFD, 0xA94153F3, 0xFC4307E8, RET]
+    assert "+=" not in lift(before, ["void*"], callees=callees)[1]
