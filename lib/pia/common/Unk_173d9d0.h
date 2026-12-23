@@ -14,6 +14,8 @@ struct Unk_173e0c0_arg1;
 // A protocol's id, what Protocol's vf3 returns (placeholder): a 4-byte value
 // passed and returned in a 64-bit register, its top byte the protocol's type.
 struct Unk_173db30_arg1 {
+    u8 GetKind() const { return value >> 24; }
+
     u32 value;
 };
 
