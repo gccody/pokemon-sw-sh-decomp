@@ -26,6 +26,12 @@ CMP = re.compile(r" (==|!=|<=|>=|<|>) ")
 SIMPLE = re.compile(r"^ +(?!return\b|break;|continue;|goto\b|case\b|default:|label\d|if\b|else\b|do\b|for\b|while\b|switch\b|\})\S.*;$")
 LEAVES = re.compile(r"^ +(return\b.*|break;|continue;|goto \w+;)$")
 OPEN, CLOSE = "([{", ")]}"
+MEMORY = re.compile(r"\*\w+$|\w+(?:(?:->|\.)\w+)+$")
+# a key's `operator==`, which takes references: what they refer to is read after both are made
+SAME_TEXT = """template <typename T>
+inline bool Unk_Same(const T& a, const T& b) {
+    return a == b;
+}"""
 
 
 def pad(x: str) -> int:
@@ -51,6 +57,10 @@ def apply(decls, func: str, edits):
                     raise Gone
                 i = at[0]
             lines[i:i + len(old)] = new
+            if any("new (&" in x for x in new):
+                d.includes = {*d.includes, "<new>"}
+            if any("Unk_Same(" in x for x in new):
+                d.raw = {**decls.raw, "Unk_Same": SAME_TEXT}
         elif e[0] == "ext":
             if d.ext.get(e[1]) != e[2]:
                 raise Gone
@@ -280,7 +290,37 @@ def lines_changed(lines, start: int):
                 put(i, max(at) + 1, new)
     for put_ in (results, groups, summed, grouped, entries, tails, starts, exits, valued, operands):
         out += put_(lines, start)
-    return [("lines", *x) for x in out if x[1] != x[2]]
+    return arranged(lines, start) + [("lines", *x) for x in out if x[1] != x[2]]
+
+
+def arranged(lines, start: int):
+    """The changes that move a whole object or a read: too far from what's lifted for a score to lead there."""
+    return [("lines", *x) for x in declared(lines, start) + compared(lines, start)]
+
+
+OBJECT = re.compile(r"^( +)([A-Z]\w*(?:::\w+)*(?:<.*?>)?) (l\d+)(?: = (.*)|\((.*)\));$")
+
+
+def declared(lines, start: int):
+    """An object that a later statement makes, declared before the others: its place on the stack is the first."""
+    out: list = []
+    for i in (i for i, x in enumerate(lines) if i > start and OBJECT.match(x)):
+        s, cls, nm, a, b = OBJECT.match(lines[i]).groups()
+        out.append((start, tuple(lines[start:i + 1]), (f"    {cls} {nm};", *lines[start:i], f"{s}new (&{nm}) {cls}({a or b});")))
+    return out
+
+
+def compared(lines, start: int):
+    """`*p == *f(x)` as a call that takes references: both are read after f. All of a line's together."""
+    out = []
+    for i, x in enumerate(lines):
+        at = [c for c in comparisons(x) if c[3] in ("==", "!=") and MEMORY.match(c[2]) and c[4].startswith("*") and c[4].endswith(")")]
+        y = x
+        for a, b, left, op, right in at[::-1]:
+            y = f"{y[:a]}{'!' * (op == '!=')}Unk_Same({left}, {right}){y[b:]}"
+        if i >= start and at:
+            out.append((i, (x,), (y,)))
+    return out
 
 
 def results(lines, start: int):
@@ -565,11 +605,15 @@ def operands(lines, start: int):
     return out
 
 
+def body(lines) -> int:
+    """The first line inside the function."""
+    return next((i for i, x in enumerate(lines) if x.endswith("{")), 0) + 1
+
+
 def every(decls, func: str, named=lambda key: False):
     """The changes that a function's text can take, as lists of what `apply` takes."""
     lines = func.split("\n")
-    start = next((i for i, x in enumerate(lines) if x.endswith("{")), 0) + 1
-    out = [(e,) for e in lines_changed(lines, start)]
+    out = [(e,) for e in lines_changed(lines, body(lines))]
     used = {int(x, 16) for x in re.findall(r"\bfield_([0-9a-f]+)\b", func)}
     for nm, x in decls.structs.items():
         for off, item in getattr(x, "items", {}).items():

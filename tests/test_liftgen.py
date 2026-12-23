@@ -4573,6 +4573,27 @@ def test_small_changes_of_a_text():
     assert any("s32 v0;\n    s32 v1;" in x for x in got)
 
 
+def test_object_declared_before_the_others():
+    func = "void Unk_1(void* a0) {\n    Unk_A l0 = f(a0);\n    if (l0.field_0 == nullptr) {\n        return;\n    }\n    Unk_B l1 = g(l0.field_0);\n    h(&l1);\n}"
+    want = func.replace("{\n    Unk_A", "{\n    Unk_B l1;\n    Unk_A").replace("Unk_B l1 = g(l0.field_0);", "new (&l1) Unk_B(g(l0.field_0));")
+    decls = Decls()
+    made = [edits.apply(decls, func, e) for e in edits.every(decls, func)]
+    assert [d.includes for d, x in made if x == want] == [{"<new>"}] and not decls.includes
+    # the first object is where it is
+    assert not any("new (&l0)" in x for _, x in made)
+
+
+def test_references_compared():
+    func = "bool Unk_1(void* a0) {\n    u64* p0 = f(a0);\n    return *p0 == *Unk_2(a0);\n}"
+    decls = Decls()
+    made = {x: d for d, x in (edits.apply(decls, func, e) for e in edits.every(decls, func))}
+    d = made[func.replace("*p0 == *Unk_2(a0)", "Unk_Same(*p0, *Unk_2(a0))")]
+    assert "const T& a, const T& b" in d.raw["Unk_Same"] and not decls.raw
+    assert any("!Unk_Same(*p0, *Unk_2(a0))" in x for x in small_changes(func.replace("==", "!=")))
+    # two values that no call comes between
+    assert not any("Unk_Same" in x for x in small_changes(func.replace("*Unk_2(a0)", "v1")))
+
+
 def test_small_changes_are_made_again():
     func = "void Unk_1() {\n    u32 v0 = f();\n    g(v0);\n}"
     change = ("lines", 1, ("    u32 v0 = f();",), ("    s32 v0 = f();",))

@@ -4056,6 +4056,11 @@ The third batch (check.py: 75,135 matching) added these:
   round; a statement elsewhere in its block. The changes are kept as the option
   `edits`, so `write` makes them again. They solve about one of ten of what's
   left at 0.7 and up.
+  Two of them are tried on their own from 0.5 up (`edits.arranged`), as no score
+  leads there: an object that a later statement makes, declared before the others
+  (`T l1; ... new (&l1) T(f());`: its place on the stack is the first one's), and
+  `*p == *f(x)` as a comparison that takes references (`Unk_Same`: a key's
+  `operator==`, where both values are read after the call).
 - **What clang had moved.** A phi of a member's old value and its reload on one
   path is load PRE: the source loads the member once, after the join
   (`Shaper.reloads`). A pointer only subtracted from and passed as `void*` is
