@@ -37,8 +37,10 @@ Unk_23f4660_Name Unk_1306f20(const Unk_5cfad0_Literal& name);
 
 // The key of a name: its hash, or its first word while it has no characters.
 inline const Unk_1132310_Key& Unk_1139900_Key(const Unk_23f4660_Name& name) {
-    return name.field_18 != 0 ? reinterpret_cast<const Unk_1132310_Key&>(name.field_8)
-                              : reinterpret_cast<const Unk_1132310_Key&>(name.field_0);
+    const Unk_1132310_Key* key = reinterpret_cast<const Unk_1132310_Key*>(&name.field_8);
+    if (name.field_18 == 0)
+        key = reinterpret_cast<const Unk_1132310_Key*>(&name.field_0);
+    return *key;
 }
 
 // The key of the table's name `index`.

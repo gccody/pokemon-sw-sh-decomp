@@ -26,9 +26,6 @@ void Unk_765ac0_call(const Unk_765ac0* self, u32 value);
 void Unk_1131f60(Unk_2419ad0* self, Unk_1132310_Key key, f32 value);
 
 // 0x7101139190
-// NON_MATCHING: register allocation: the original keeps the name's count in
-// x9 and the key's address in x8, the other way round here (as Unk_1139900,
-// src/contents/pokecamp/source/Unk_1139900.cpp).
 void Unk_1139190(Unk_1139f10_Self* self) {
     self->SetState(0);
     Unk_1129060(Unk_5cfaf0_Name("Play_Camp_recover"), self);
