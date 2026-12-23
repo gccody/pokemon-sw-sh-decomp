@@ -176,7 +176,7 @@ struct Unk_82f210_Arg {
     u8 field_20;
     u8 field_21;
     u64 field_28;
-    u8 field_30;
+    bool field_30;
     const Unk_23acc98_Message* field_38;
     u8 field_40;
 };
