@@ -75,9 +75,9 @@ void Unk_334be0_T::Unk_334cf0() {
 
 // Releases the objects of a table whose IDs have the top bit set.
 template <class T>
-static inline void Unk_334f70_Release(Unk_334be0_Table<T>& table) {
-    auto it = table.Begin();
-    while (it != table.End()) {
+static inline void Unk_334f70_Release(Unk_334be0_Table<T>* table) {
+    auto it = table->Begin();
+    while (it != table->End()) {
         T* p = *it;
         ++it;
         if (static_cast<s32>(p->field_10) < 0)
@@ -85,14 +85,12 @@ static inline void Unk_334f70_Release(Unk_334be0_Table<T>& table) {
     }
 }
 
-// NON_MATCHING: the original reloads the bucket array inside the iterator's loop (2 x 5
-// instructions)
 // 0x7100334f70
 void Unk_334be0_T::Unk_334f70() {
     nn::os::LockMutex(&field_0.field_0);
-    Unk_334f70_Release(field_0.field_20);
+    Unk_334f70_Release(&field_0.field_20);
     nn::os::UnlockMutex(&field_0.field_0);
-    Unk_334f70_Release(field_268.field_20);
+    Unk_334f70_Release(&field_268.field_20);
 }
 
 // 0x71003350e0
