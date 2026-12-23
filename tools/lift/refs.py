@@ -21,6 +21,9 @@ pointer it has loaded: clang doesn't see that the copy is null after the test, a
 the register on where it would pass zero for a reference made from a pointer. `again` tells the two apart."""
 from __future__ import annotations
 
+import copy
+import re
+
 from .ir import RETS, Block, Val
 from .labels import NAME, NAMES
 
@@ -61,6 +64,9 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };"""
+COPIES = """        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+"""
 RETAIN = """template <typename T>
 inline void Unk_Retain(T*& slot, T* ptr) {
     slot = ptr;
@@ -912,3 +918,14 @@ class Refs:
             for y in self.lists(s):
                 out |= self.loose(y)
         return out
+
+
+def null_copies(decls, text):
+    """The declarations with a copy of a reference that tests its own pointer, not the other's: what follows then knows
+    it null on the way around the call (`mov x0, xzr`). None where nothing is copied."""
+    known = decls.raw.get("Unk_239a418_Ref", "")
+    if COPIES not in known or not re.search(r"\bconst Unk_239a418_Ref<|\bUnk_239a418_Ref<\w+> \w+(?: = |\()", text):
+        return None
+    decls = copy.copy(decls)
+    decls.raw = {**decls.raw, "Unk_239a418_Ref": known.replace(COPIES, COPIES.replace("other.", ""))}
+    return decls
