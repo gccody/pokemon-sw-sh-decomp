@@ -1586,6 +1586,20 @@ def test_values_compared_as_pointers():
     assert "void** field_0;" in text and "    while (p1 != &p0[v0]) {\n        if (*p1 == reinterpret_cast<void*>(a1)) {\n            return true;" in func
 
 
+def test_blocks_of_several_sizes():
+    # Unk_2000(1, 0x20) is one class, Unk_2000(1, 0x40) another: str x19, [x0] ; str x0, [x19, #8] and
+    # str wzr, [x0] ; str x0, [x19, #0x10] after the calls
+    words = [0xA9BF7BF3, 0xAA0003F3, 0x52800020, 0x52800401, bl(4, CALLEE), 0xF9000013, 0xF9000660, 0x52800020,
+             0x52800801, bl(9, CALLEE), 0xB900001F, 0xF9000A60, 0xA8C17BF3, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32", "u64"])}}
+    text, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert "void* Unk_2000(u32, u64);" in text
+    assert "Unk_1000_Self** r0 = static_cast<Unk_1000_Self**>(Unk_2000(1, 0x20));" in func
+    assert "u32* r1 = static_cast<u32*>(Unk_2000(1, 0x40));" in func
+    text, _ = lift(words, ["void*"], {"ret": "void", "sizes": False}, **env)
+    assert "void* Unk_2000(" not in text
+
+
 def test_least_of_a_byte():
     # u8 min: and w8, w0, #0xff ; cmp w8, #0xa ; mov w8, #0xa ; csel w0, w0, w8, lo ; b f(u8)
     words = [0x12001C08, 0x7100291F, 0x52800148, 0x1A883000, b((CALLEE - ADDR) // 4 - 4)]
@@ -4409,6 +4423,15 @@ def test_what_follows_the_tests_in_the_if():
     from lift.conditions import with_joined
     text = "void Unk_1(void* a0) {\n    if (a == 0) {\n        return;\n    }\n    if (b < 2 || c) {\n        return;\n    }\n    Unk_2();\n}\n"
     assert with_joined(text, 3) == "void Unk_1(void* a0) {\n    if (a != 0 && !(b < 2) && !c) {\n        Unk_2();\n    }\n}\n"
+
+
+def test_one_condition_with_its_tests_turned():
+    from lift.conditions import with_joined
+    text = ("void Unk_1(void* a0) {\n    if (v0 == 0 && *a0 != 0) {\n        Unk_2();\n    }\n    if (p0 != nullptr && p0->field_8) {\n"
+            "        Unk_3();\n    }\n    if (a || b || c) {\n        Unk_4();\n    }\n}\n")
+    assert with_joined(text, 6) == text.replace("a || b || c", "a || c || b")
+    assert with_joined(text, 7) == text.replace("v0 == 0 && *a0 != 0", "*a0 != 0 && v0 == 0")     # not what a null check allows
+    assert with_joined(text, 8) == text
 
 
 @pytest.mark.parametrize("text, other", [

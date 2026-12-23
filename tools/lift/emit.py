@@ -1076,6 +1076,19 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         return any(u.op == "and" and u.a[1].op == "const" and u.a[1].imm == 0xFF
                    for x in r.uses for u in ((x, *x.uses) if x.op == "trunc" else (x,)))
 
+    def result_key(self, c):
+        """What tells the type of c's result: the function, or the call itself, where there's no name for the function or
+        it allocates blocks of several sizes."""
+        if c.snap:
+            return "v", c.n
+        if c.imm not in self.allocates:
+            calls = [x for x in self.shape.all if x.op == "call" and not x.snap and x.imm == c.imm and x.a]
+            sizes = {x.a[-1].imm for x in calls if x.a[-1].op == "const"}
+            self.allocates[c.imm] = self.opts.get("sizes", True) and len(sizes) > 1 and 0 not in sizes and len(calls) == len(
+                {x.a[-1].n for x in calls}) and all(s < 1 << 20 and s % 4 == 0 for s in sizes) and all(
+                r.w == 8 and not r.fp and any(u.op in ("store", "phi", "load", "add") for u in r.uses) for x in calls for r in self.shape.callres(x))
+        return ("v", c.n) if self.allocates[c.imm] else c.imm
+
     def call_types(self, c):
         if self.ctor is not None and c is self.ctor[0] or c is self.base_call:
             self.node(c.a[0]).ptr = True
@@ -1085,7 +1098,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             key = ("v", c.n)
             self.node(c.a[0]).code = True
         else:
-            key = c.imm
+            key = self.result_key(c)
         for v in self.vals:
             if v.op == "bool" and v.n in self.shape.mat and self.bool_uses(v):
                 self.node(v).isbool = True
@@ -2469,7 +2482,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         for r in self.shape.callres(c):
             if r.vt in self.words:
                 return r.vt
-        key = ("v", c.n) if c.snap else c.imm
+        key = self.result_key(c)
         t = self.cret.get(key)
         if t is None:
             return "void"
@@ -2573,6 +2586,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.placement = True
                 return f"{obj}{cal.cls}({self.arg_texts(c, args, cal)})", 16, cal.cls + "*"
         texts = self.arg_texts(c, args, cal)
+        if not cal.ret and self.allocates.get(c.imm) and rt != "void":
+            self.callees[c.imm] = (cal, "void*")
+            return self.cast((f"{obj}{cal.name}{cal.targs}({texts})", 16, "void*"), rt)
         self.callees[c.imm] = (cal, rt)
         if cal.name == "operator=" and obj and self.opts.get("assign", True) and not cal.targs and len(args) == 1:
             # written as an operator, the right side is evaluated first
@@ -3567,6 +3583,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.counts, self.places, self.types = {}, {}, {}
         self.lengths = {}           # the locals that are arrays of words: their lengths
         self.ret_override = {}
+        self.allocates = {}         # functions -> whether each call's result has a type of its own
         self.objects = {}
         self.casok = {}
         self.results = {}           # structs returned in registers: name -> definition

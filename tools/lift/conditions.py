@@ -17,12 +17,14 @@ text, like assigned.py's. `{"ors": n}`:
 3   and what follows them, to the end of the function, in the `if`
 4   and the result of the comparison returned, or picked by `?:`
 5   not joined: an `||` as one test for each of its operands, and an `&&` as one in the other
+6.. not joined: the last two operands of one `&&` or `||` the other way round: the last one in the function, the
+    one before it, ...
 """
 from __future__ import annotations
 
 import re
 
-WAYS = (1, 2, 3, 4, 5)
+WAYS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
 IF = re.compile(r"^( *)if \((.*)\) \{$")
 OPPOSITE = {" == ": " != ", " != ": " == "}
 
@@ -120,11 +122,34 @@ def apart(lines: list[str]) -> list[str]:
     return out
 
 
+def turned(line: str) -> str:
+    """The line of an `if` with the last two operands of its condition the other way round. clang asks for both when
+    reading the second costs nothing, but in the source's order: `cbnz w24, <end> ; ldrb w8, [x19] ; cbz w8, <end>`
+    is `*x19 != 0 && w24 == 0` when the code before it has a way of its own to the end."""
+    m = IF.match(line)
+    if m is None:
+        return line
+    for op in (" && ", " || "):
+        ps = parts(m[2], op)
+        if len(ps) < 2:
+            continue
+        one = re.fullmatch(r"([\w.>-]+)(?: [!=]= nullptr)?", ps[-2].lstrip("!"))
+        if one and re.search(rf"\b{re.escape(one[1])}(?:->|\[)|\*{re.escape(one[1])}\b", ps[-1]):
+            return line             # what the first one allows
+        return f"{m[1]}if ({op.join([*ps[:-2], ps[-1], ps[-2]])}) {{"
+    return line
+
+
 def with_joined(text: str, way: int) -> str:
     """The function's text with the tests that lead to one end joined, and spelled as `way` says."""
     lines = text.rstrip("\n").split("\n")
     if way == 5:
         return "\n".join(apart(lines)) + "\n"
+    if way > 5:
+        at = [i for i, line in enumerate(lines) if turned(line) != line]
+        if len(at) >= way - 5:
+            lines[at[5 - way]] = turned(lines[at[5 - way]])
+        return "\n".join(lines) + "\n"
     i = 0
     while i < len(lines):
         got = joined(lines, i)
