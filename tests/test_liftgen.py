@@ -4920,3 +4920,16 @@ def test_temporary_with_a_constructor():
     assert text == "    if (a0->vf0(Unk_1_Local20(a1))) {\n        return;\n    }\n"
     assert d.structs["Unk_1_Local20"].methods["Unk_1_Local20(u64)"] == "Unk_1_Local20(u64 a0) : field_8(0) { field_0 = a0; }"
     assert with_made(local_struct(), func.format("&l0"), "value") is None
+
+
+def test_search_in_an_array_tested_again():
+    # for (it = begin; it != end; ++it) if (it->key == a1) break; return it != end ? it->value : 0; where the loop's
+    # end goes straight to the return
+    words = [0xF9401408, 0xB9403009, 0x340001A9, 0xD37CED2B, 0x9100410C, 0xAA0803EA, 0xB85F018D, 0x6B0101BF,
+             0x54000100, 0xAA0C03EA, 0xF100416B, 0x9100418C, 0x54FFFF41, 0xAA1F03E0, 0xD65F03C0, 0xAA0803EA,
+             0x8B091108, 0xEB08015F, 0x54000060, 0xF9400540, 0xD65F03C0, 0xAA1F03E0, 0xD65F03C0]
+    text, func = lift(words, ["void*", "u32"], {"arrays": True})
+    assert "while (it != Unk_ArrayIterator<Unk_1000_Self_28>{&p0[v0]}) {" in func and "++it;" in func
+    assert "if (Unk_ArrayIterator<Unk_1000_Self_28>{p1} == Unk_ArrayIterator<Unk_1000_Self_28>{&p0[v0]}) {" in func
+    assert "struct Unk_ArrayIterator {" in text and func.count("return 0;") == 1
+    assert "Unk_ArrayIterator" not in lift(words, ["void*", "u32"])[0]
