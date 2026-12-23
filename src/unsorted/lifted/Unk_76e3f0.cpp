@@ -4,9 +4,6 @@
 #include <stdlib.h>
 #include <types.h>
 
-struct Unk_762da0;
-struct Unk_765ad0;
-struct Unk_769060;
 struct Unk_76d640;
 struct Unk_76d650;
 struct Unk_76d6f0;
@@ -16,13 +13,6 @@ struct Unk_76d9b0;
 struct Unk_76e7d0;
 struct Unk_76e7d0_arg1;
 struct Unk_76e810;
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -129,11 +119,6 @@ struct Unk_76f910_Return {
     Unk_76f910_Return() {}
     Unk_76f910_Return(const Unk_76f910_Return&);
 };
-struct Unk_17e9010_Result {
-    u64 _0[0x10];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_770910_Return_0;
 struct Unk_770910_Self {
     virtual void vf0();
@@ -172,12 +157,6 @@ PKMN_OFFSET_ASSERT(Unk_770910_Return_0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_770910_Return_0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_770910_Return_0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_770910_Return_0, field_20, 0x20);
-struct Unk_770910_Return {
-    Unk_770910_Return() {}
-    Unk_770910_Return(const Unk_770910_Return&);
-    Unk_770910_Return_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_770910_Return, field_0, 0x0);
 struct Unk_77b1a0_Self_10;
 struct Unk_77b1a0_Self {
     u64 _0[0x1];
@@ -292,20 +271,6 @@ u32 Unk_76d9a0_getField8(const Unk_76d9a0*);
 u16 Unk_76d9b0_getFieldc(const Unk_76d9b0*);
 void Unk_76dc60(void*, void*);
 Unk_76f910_Return Unk_76f990(void*, void*);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-void Unk_76f650(void*, void*, void*);
-void Unk_768120(void*, u32, u32);
-void Unk_765ad0_call(const Unk_765ad0*);
-void Unk_762da0_call(const Unk_762da0*);
-void Unk_7634d0(u64, u32, u32);
-void Unk_762e50(void*);
-void Unk_769060_call(const Unk_769060*);
-void Unk_762890(void*);
-extern u32 Unk_2771620;
 void Unk_770b80(void*, u32, u32);
 u16 Unk_770a50(const void*, u32);
 void Unk_770af0(void*, u32, u32);
@@ -491,38 +456,6 @@ Unk_76f910_Return Unk_76f910(void* a0, u32 a1, u16 a2, u64 a3) {
     l0.field_2e = a2;
     l0.field_20 = a3;
     return Unk_76f990(a0, &l0);
-}
-
-// 0x7100770910
-Unk_770910_Return Unk_770910(void* a0, void* a1) {
-    Unk_770910_Self* self = static_cast<Unk_770910_Self*>(a0);
-    Unk_770910_Return result;
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(self);
-    ++r0->field_80;
-    Unk_770910_Return_0* r1 = self->vf2(0xb8, 8);
-    if (r1 == nullptr) {
-        self->vf23();
-    }
-    Unk_76f650(r1, self, a1);
-    r1->field_8 = self;
-    r1->field_10 = r1;
-    r1->field_18 = 0xb8;
-    r1->field_20 = 8;
-    --r0->field_80;
-    Unk_Retain(result.field_0, r1);
-    Unk_768120(r1, 0x124, 0);
-    Unk_765ad0_call(reinterpret_cast<const Unk_765ad0*>(r1));
-    Unk_762da0_call(reinterpret_cast<const Unk_762da0*>(r1));
-    Unk_7634d0(reinterpret_cast<u64>(r1), 8, 4);
-    Unk_762e50(r1);
-    Unk_769060_call(reinterpret_cast<const Unk_769060*>(r1));
-    Unk_762890(r1);
-    return result;
 }
 
 // 0x710077b1a0

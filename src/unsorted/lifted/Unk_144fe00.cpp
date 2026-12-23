@@ -1,20 +1,15 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <stdlib.h>
 #include <types.h>
 #include <new>
+#include <stdlib.h>
 
 struct Unk_17e9010_Result;
-template <typename>
-struct Unk_239a418_Ref;
-namespace nn {
-namespace os {
-struct TlsSlot {
+template <typename> struct Unk_239a418_Ref;
+namespace nn { namespace os { struct TlsSlot {
     u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
+}; } }
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -120,11 +115,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90, field_58, 0x58);
 extern u32 Unk_2771620;
 Unk_144fe00_Local68 Unk_1045110(u64, void*, void*, void*, u32, void*);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
+namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 struct Unk_2771620_Scope {
@@ -169,16 +160,10 @@ void Unk_144fe00(void* a0, void* a1, void* a2, u32 a3, u32 a4, u64 a5) {
     {
         Unk_239a418_Ref<void> l0((*p1_));
         Unk_239a418_Ref<void> l1((*p2_));
-        new (&l2) Unk_144fe00_Local68(
-            Unk_1045110(reinterpret_cast<u64>(p2), p0, &l0, &l1, a4, reinterpret_cast<void*>(a5)));
+        new (&l2) Unk_144fe00_Local68(Unk_1045110(reinterpret_cast<u64>(p2), p0, &l0, &l1, a4, reinterpret_cast<void*>(a5)));
     }
     {
-        Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58> p4(
-            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58>&>(
-                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(
-                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
-                        Unk_24ba5a8->field_90))
-                    .m_ptr->field_58));
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58> p4(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_58>&>(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90)).m_ptr->field_58));
         p4.m_ptr->vf6(a3, l2.field_0);
     }
     Unk_Release(l2.field_0);

@@ -180,7 +180,7 @@ struct Unk_800280;
 bool Unk_800280_check(const Unk_800280* self);
 bool Unk_800290_call(void* self, u32 value);
 
-u32 Unk_7f7b60(u16 species, u8 form, u32 value);
+u32 Unk_7f7b60(u32 species, u32 form, u32 value);
 // Declared as src/unsorted/leaf/Unk_803a10.cpp declares it.
 u32 Unk_803e30_get();
 

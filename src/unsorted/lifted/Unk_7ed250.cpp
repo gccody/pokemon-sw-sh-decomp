@@ -6,10 +6,7 @@
 struct Unk_7847d0;
 struct Unk_7ef330;
 struct Unk_7fc430_Party;
-template <u32 N>
-struct Unk_Stride {
-    u8 _0[N];
-};
+template <u32 N> struct Unk_Stride { u8 _0[N]; };
 struct Unk_7ed250_Arg1_0 {
     virtual void vf0();
     virtual void vf1();
@@ -53,23 +50,13 @@ void Unk_7ed250(u64 a0, void* a1, u8 a2, u32) {
     do {
         Unk_7ed250_Arg1_0* p0 = *p1_;
         if (p0 == nullptr) {
-            void* r1 = Unk_7fc430(reinterpret_cast<const Unk_7fc430_Party*>(
-                                      reinterpret_cast<u8*>(static_cast<Unk_Stride<0x38>*>(
-                                                                reinterpret_cast<void*>(a0)) +
-                                                            static_cast<u8>(static_cast<u64>(a2))) +
-                                      0x8),
-                                  static_cast<u8>(v0));
+            void* r1 = Unk_7fc430(reinterpret_cast<const Unk_7fc430_Party*>(reinterpret_cast<u8*>(static_cast<Unk_Stride<0x38>*>(reinterpret_cast<void*>(a0)) + static_cast<u8>(static_cast<u64>(a2))) + 0x8), static_cast<u8>(v0));
             Unk_7ef920(r1, 1);
             Unk_7ef330_getField60(static_cast<const Unk_7ef330*>(r1));
             __builtin_trap();
         }
         reinterpret_cast<Unk_7ed250_Arg1_0_48*>(&p0->field_48)->vf2();
-        void* r2 = Unk_7fc430(
-            reinterpret_cast<const Unk_7fc430_Party*>(
-                reinterpret_cast<u8*>(static_cast<Unk_Stride<0x38>*>(reinterpret_cast<void*>(a0)) +
-                                      static_cast<u8>(static_cast<u64>(a2))) +
-                0x8),
-            static_cast<u8>(v0));
+        void* r2 = Unk_7fc430(reinterpret_cast<const Unk_7fc430_Party*>(reinterpret_cast<u8*>(static_cast<Unk_Stride<0x38>*>(reinterpret_cast<void*>(a0)) + static_cast<u8>(static_cast<u64>(a2))) + 0x8), static_cast<u8>(v0));
         Unk_7ef920(r2, 1);
         p0->vf5(Unk_7ef330_getField60(static_cast<const Unk_7ef330*>(r2)));
         reinterpret_cast<Unk_7ed250_Arg1_0_48*>(&p0->field_48)->vf3();

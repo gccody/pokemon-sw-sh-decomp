@@ -57,41 +57,22 @@ void* Unk_829100_getField1a60(const Unk_829100*);
 
 // 0x710084fbe0
 void Unk_84fbe0(Unk_23ae300* a0, Unk_23acc98_Result& a1, const Unk_84fbe0_Arg& a2) {
-    Unk_82b790_clearField0(
-        static_cast<Unk_82b790*>(Unk_82b500_getField28(static_cast<const Unk_82b500*>(
-            Unk_82aa20_getField40(reinterpret_cast<const Unk_82aa20*>(a0))))));
-    Unk_8139d0_clearField0(
-        static_cast<Unk_8139d0*>(Unk_82a9d0_getField18(reinterpret_cast<const Unk_82a9d0*>(a0))));
-    Unk_84f140_clearFieldd(
-        static_cast<Unk_84f140*>(Unk_82aa60_getField50(reinterpret_cast<const Unk_82aa60*>(a0))));
-    Unk_7e9550(
-        static_cast<Unk_7e8a20*>(Unk_82aa00_getField30(reinterpret_cast<const Unk_82aa00*>(a0))));
-    Unk_82cca0_clearFieldb48(
-        static_cast<Unk_82cca0*>(Unk_82aa50_getField48(reinterpret_cast<const Unk_82aa50*>(a0))));
+    Unk_82b790_clearField0(static_cast<Unk_82b790*>(Unk_82b500_getField28(static_cast<const Unk_82b500*>(Unk_82aa20_getField40(reinterpret_cast<const Unk_82aa20*>(a0))))));
+    Unk_8139d0_clearField0(static_cast<Unk_8139d0*>(Unk_82a9d0_getField18(reinterpret_cast<const Unk_82a9d0*>(a0))));
+    Unk_84f140_clearFieldd(static_cast<Unk_84f140*>(Unk_82aa60_getField50(reinterpret_cast<const Unk_82aa60*>(a0))));
+    Unk_7e9550(static_cast<Unk_7e8a20*>(Unk_82aa00_getField30(reinterpret_cast<const Unk_82aa00*>(a0))));
+    Unk_82cca0_clearFieldb48(static_cast<Unk_82cca0*>(Unk_82aa50_getField48(reinterpret_cast<const Unk_82aa50*>(a0))));
     u64 v0 = *reinterpret_cast<u64*>(const_cast<Unk_84fbe0_Arg*>(&a2));
     Unk_84fbe0_S0 l1;
     Unk_84fbe0_Local40 l0;
     l0.field_0 = Unk_82aa50_getField48(reinterpret_cast<const Unk_82aa50*>(a0));
     l0.field_8 = v0;
-    Unk_84fdc0(Unk_829050_getField1900(static_cast<const Unk_829050*>(
-                   Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))),
-               &l1, &l0);
+    Unk_84fdc0(Unk_829050_getField1900(static_cast<const Unk_829050*>(Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
     l0.field_0 = Unk_82aa50_getField48(reinterpret_cast<const Unk_82aa50*>(a0));
-    Unk_850610(Unk_829040_getField18e0(static_cast<const Unk_829040*>(
-                   Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))),
-               &l1, &l0);
-    Unk_850880(Unk_828e80_getField1540(static_cast<const Unk_828e80*>(
-                   Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))),
-               &l1, reinterpret_cast<u64>(&l0));
-    if (Unk_82ad40_call(
-            a0, Unk_82b7d0_getField0(static_cast<const Unk_82b7d0*>(
-                    Unk_82b500_getField28(static_cast<const Unk_82b500*>(
-                        Unk_82aa20_getField40(reinterpret_cast<const Unk_82aa20*>(a0)))))))) {
-        Unk_8476c0(Unk_829100_getField1a60(static_cast<const Unk_829100*>(
-                       Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))),
-                   &l1, &l0);
+    Unk_850610(Unk_829040_getField18e0(static_cast<const Unk_829040*>(Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+    Unk_850880(Unk_828e80_getField1540(static_cast<const Unk_828e80*>(Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))), &l1, reinterpret_cast<u64>(&l0));
+    if (Unk_82ad40_call(a0, Unk_82b7d0_getField0(static_cast<const Unk_82b7d0*>(Unk_82b500_getField28(static_cast<const Unk_82b500*>(Unk_82aa20_getField40(reinterpret_cast<const Unk_82aa20*>(a0)))))))) {
+        Unk_8476c0(Unk_829100_getField1a60(static_cast<const Unk_829100*>(Unk_82aa80_getField60(reinterpret_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
     }
-    *reinterpret_cast<u8*>(&a1) = Unk_82b7d0_getField0(
-        static_cast<const Unk_82b7d0*>(Unk_82b500_getField28(static_cast<const Unk_82b500*>(
-            Unk_82aa20_getField40(reinterpret_cast<const Unk_82aa20*>(a0))))));
+    *reinterpret_cast<u8*>(&a1) = Unk_82b7d0_getField0(static_cast<const Unk_82b7d0*>(Unk_82b500_getField28(static_cast<const Unk_82b500*>(Unk_82aa20_getField40(reinterpret_cast<const Unk_82aa20*>(a0))))));
 }

@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <types.h>
 #include <stdlib.h>
 #include <string.h>
-#include <types.h>
 
 struct Unk_14522a0_Result;
 struct Unk_1453ce0;
@@ -14,15 +14,10 @@ struct Unk_763010;
 struct Unk_763dd0;
 struct Unk_7ce150;
 struct Unk_7ce150_arg1;
-template <typename>
-struct Unk_239a418_Ref;
-namespace nn {
-namespace os {
-struct TlsSlot {
+template <typename> struct Unk_239a418_Ref;
+namespace nn { namespace os { struct TlsSlot {
     u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
+}; } }
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -124,11 +119,7 @@ void Unk_14522a0(Unk_14522a0_Result*, Unk_239a418_Allocator*, s32);
 void Unk_7ce070(void*, void*, u32);
 void Unk_7ce180(void*, u64, u32);
 void Unk_7ce150_set(Unk_7ce150*, const Unk_7ce150_arg1*);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
+namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
 void Unk_762d90_call(const Unk_762d90*, u32);
 void Unk_764df0(void*, u32, u32);
 void Unk_763e00(void*, u32);
@@ -162,8 +153,7 @@ void Unk_14525e0(void* a0, void* a1, u32 a2) {
         Unk_2771620_Scope s0(p1_);
         memset(r1, 0, 0x14);
     }
-    Unk_14522a0(reinterpret_cast<Unk_14522a0_Result*>(r1),
-                reinterpret_cast<Unk_239a418_Allocator*>(p1_), r0);
+    Unk_14522a0(reinterpret_cast<Unk_14522a0_Result*>(r1), reinterpret_cast<Unk_239a418_Allocator*>(p1_), r0);
     self->field_58 = r0;
     self->field_5c = r1->field_c;
     Unk_7ce070(self, p1_, r1->field_0);
@@ -191,8 +181,7 @@ void Unk_1452db0(void* a0, void* a1, void* a2) {
     if (p1_->field_9 != 0) {
         Unk_763dd0_call(static_cast<const Unk_763dd0*>(a0));
     }
-    Unk_763010_call(static_cast<const Unk_763010*>(a0),
-                    static_cast<u8>(Unk_1453ce0_getField2(static_cast<const Unk_1453ce0*>(a2))));
+    Unk_763010_call(static_cast<const Unk_763010*>(a0), static_cast<u8>(Unk_1453ce0_getField2(static_cast<const Unk_1453ce0*>(a2))));
     u16 v0 = p1_->field_12;
     if (static_cast<u16>(p1_->field_14 | v0 | p1_->field_16) == 0 && p1_->field_18 == 0) {
         return;

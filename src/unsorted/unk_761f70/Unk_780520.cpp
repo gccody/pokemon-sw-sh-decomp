@@ -30,7 +30,7 @@ extern const Unk_1f0c728_Entry Unk_1f0c76c[17] __attribute__((visibility("hidden
 extern const Unk_1f0c728_Entry Unk_1f0c7b0[7] __attribute__((visibility("hidden")));
 
 // 0x7100780520
-u32 Unk_780520(u16 species, u8 form, u32 gender) {
+u32 Unk_780520(u32 species, u32 form, u32 gender) {
     Unk_76bc60(species, form);
     switch (static_cast<u8>(Unk_76bc80(0x14))) {
         case 0:
@@ -90,7 +90,7 @@ bool Unk_7805b0(u32 value) {
 }
 
 // 0x7100780620
-u32 Unk_780620(u16 species, u8 form, u8 slot) {
+u32 Unk_780620(u32 species, u32 form, u8 slot) {
     u32 param = slot == 2 ? 0x1c : slot == 1 ? 0x1b : 0x1a;
     Unk_76bc60(species, form);
     return static_cast<u16>(Unk_76bc80(param));

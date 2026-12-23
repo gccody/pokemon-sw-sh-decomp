@@ -38,7 +38,7 @@ u32 Unk_7ca1c0_getField150(const Unk_7ca1c0* self);
 u8 Unk_7ca890_get(const Unk_7ca890* self);
 bool Unk_7caa70_check(const Unk_7caa70* self);
 bool Unk_7caaf0_check(const Unk_7caaf0* self);
-u8 Unk_7cb2c0_call(const Unk_7cb2c0* self, u8 value);
+u8 Unk_7cb2c0(void* self, u8 value);
 u8 Unk_7cb850_getField174(const Unk_7cb850* self);
 u8 Unk_7cb490(u8 pokeId);
 void Unk_7cbcf0(Unk_7c2d80_Main* self, u32 amount);
@@ -155,7 +155,7 @@ bool Unk_81c220(const Unk_819600_Self* self, u8 pokeId) {
     u32 client = static_cast<u8>(Unk_7cb490(pokeId));
     const Unk_7fc430_Party* party = Unk_7ed1b0(Con(self), client);
     u8 position = Unk_7cb490(pokeId);
-    u8 start = Unk_7cb2c0_call(static_cast<const Unk_7cb2c0*>(self->field_0), position);
+    u8 start = Unk_7cb2c0(const_cast<void*>(self->field_0), position);
     return count < Unk_7fc350(party, start);
 }
 

@@ -198,20 +198,7 @@ struct Unk_7c5700_Self_88 {
     u8 field_a70;
 };
 PKMN_OFFSET_ASSERT(Unk_7c5700_Self_88, field_a70, 0xa70);
-struct Unk_7c58c0_S0 {
-    u8 _0[0x198];
-    u64 field_198;
-};
-PKMN_OFFSET_ASSERT(Unk_7c58c0_S0, field_198, 0x198);
 struct Unk_7c58c0_Self_88;
-struct Unk_7c58c0_Self {
-    u8 _0[0x88];
-    Unk_7c58c0_Self_88* field_88;
-    u8 _90[0xc0];
-    u32 field_150;
-};
-PKMN_OFFSET_ASSERT(Unk_7c58c0_Self, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_7c58c0_Self, field_150, 0x150);
 struct Unk_7c58c0_Self_88 {
     u8 _0[0x3a5];
     u8 field_3a5;
@@ -2443,18 +2430,6 @@ u32 Unk_7c5700(const void* a0) {
         }
         return v0;
     }
-    return v0;
-}
-
-// 0x71007c58c0
-u64 Unk_7c58c0(const Unk_7c2d80_Main* a0, u8 a1) {
-    Unk_7c58c0_Self* self = reinterpret_cast<Unk_7c58c0_Self*>(const_cast<Unk_7c2d80_Main*>(a0));
-    if (!Unk_7faf80(self->field_150, self->field_88->field_3a5, a1)) {
-        return 0;
-    }
-    u64 v0 =
-        reinterpret_cast<Unk_7c58c0_S0*>(reinterpret_cast<u64>(self) + (static_cast<u64>(a1) << 3))
-            ->field_198;
     return v0;
 }
 

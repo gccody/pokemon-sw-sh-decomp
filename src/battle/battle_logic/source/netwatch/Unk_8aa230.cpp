@@ -29,7 +29,7 @@ Unk_7c2d80_Ref Unk_7cd0c0(const Unk_7c2d80_Main* self, u8 client);
 bool Unk_7ca170(const Unk_7c2d80_Main* self, u8 client);
 Unk_7c2d80_Ref Unk_7ca190(const Unk_7c2d80_Main* self, u8 client);
 Unk_7c2d80_Ref Unk_7cb050(const Unk_7c2d80_Main* self);
-const Unk_7d0b80* Unk_7c58c0(const Unk_7c2d80_Main* self, u8 client);
+const Unk_7d0b80* Unk_7c58c0(void* self, u8 client);
 
 // The battle's pokémon (src/battle/battle_engine/Unk_7ecc90.cpp,
 // Unk_7ee6b0.cpp).
@@ -49,7 +49,7 @@ u32 Unk_82d9a0(u32 move);
 bool Unk_12fa500(u32 species);
 
 u32 Unk_8a8770(void* self, u8 client, u8 pokeId, u32 move, bool arg4);
-bool Unk_8a7df0(void* self, u8 client);
+bool Unk_8a7df0(void* self, u32 client);
 bool Unk_8abfc0(void* self, u8 index);
 void Unk_67bfa0(void* self);
 
@@ -287,7 +287,7 @@ bool Unk_23b9048::vf238(u8 client, u8 pokeId, u32 move, bool* out) {
 }
 
 // 0x71008aa930
-bool Unk_23b9048::vf206(u8 client) {
+bool Unk_23b9048::vf206(u32 client) {
     if (field_58 == nullptr)
         return false;
     const Unk_7d0b80* object = vf269() ? vf260() : Unk_7c58c0(field_58, client);

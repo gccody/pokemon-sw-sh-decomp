@@ -63,11 +63,6 @@ struct Unk_767eb0_Self {
     void* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_767eb0_Self, field_98, 0x98);
-struct Unk_767f20_Self {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_767f20_Self, field_98, 0x98);
 struct Unk_768350_Self {
     u8 _0[0x98];
     void* field_98;
@@ -78,11 +73,6 @@ struct Unk_768e50_Self {
     void* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_768e50_Self, field_98, 0x98);
-struct Unk_769270_Self {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_769270_Self, field_98, 0x98);
 u32 Unk_772810(void*);
 u32 Unk_782d70(u16, u32);
 u32 Unk_771ff0(void*);
@@ -102,7 +92,6 @@ Unk_76a5c0_Result* Unk_76a5c0_get();
 u32 Unk_782f60(void*, void*, u64, u64, void*);
 u32 Unk_783700(void*, void*, u64, u32, void*);
 u32 Unk_783940(void*, void*, void*, void*);
-u32 Unk_7835b0(void*, void*, u64, u64, void*);
 u32 Unk_774550(void*);
 void Unk_77b1a0(void*, u32);
 u32 Unk_772270(void*);
@@ -110,9 +99,6 @@ u32 Unk_774f50(void*);
 u8 Unk_780480(u32, u32);
 u32 Unk_7804c0(u32, u32, u8);
 void Unk_77bd70(void*, u32);
-void Unk_762700(void*);
-void Unk_77a1d0(void*, u8, u16);
-void Unk_77b050(void*, bool);
 
 // 0x7100762f30
 void Unk_762f30(void* a0, void* a1) {
@@ -267,16 +253,6 @@ bool Unk_767eb0(void* a0, void* a1, void* a2, void* a3) {
     return r0 != r1;
 }
 
-// 0x7100767f20
-bool Unk_767f20(void* a0, void* a1, u64 a2, void* a3, void* a4) {
-    Unk_767f20_Self* self = static_cast<Unk_767f20_Self*>(a0);
-    u32* p3_ = static_cast<u32*>(a3);
-    u32 r0 = Unk_771ff0(self->field_98);
-    u32 r1 = Unk_7835b0(Unk_76a5c0_get()->field_270, self, a2, reinterpret_cast<u64>(a1), a4);
-    *p3_ = r1;
-    return r0 != r1;
-}
-
 // 0x7100768350
 bool Unk_768350(void* a0) {
     Unk_768350_Self* self = static_cast<Unk_768350_Self*>(a0);
@@ -318,15 +294,4 @@ void Unk_768e50(void* a0, u8 a1) {
     u32 r5 = Unk_7804c0(r3, r4, a1);
     void* p4 = self->field_98;
     Unk_77bd70(p4, r5);
-}
-
-// 0x7100769270
-void Unk_769270(void* a0) {
-    Unk_769270_Self* self = static_cast<Unk_769270_Self*>(a0);
-    Unk_762700(self);
-    Unk_77a1d0(self->field_98, 0, 0);
-    Unk_77a1d0(self->field_98, 1, 0);
-    Unk_77a1d0(self->field_98, 2, 0);
-    Unk_77a1d0(self->field_98, 3, 0);
-    Unk_77b050(self->field_98, 1);
 }

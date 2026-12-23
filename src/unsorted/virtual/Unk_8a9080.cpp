@@ -13,7 +13,6 @@ void Unk_7cc170(u64);
 void Unk_7ccf60(u64);
 void Unk_7ccfa0(u64);
 void Unk_7ccfc0(u64);
-void Unk_7cd090(u64);
 void Unk_7d7cd0(u64);
 
 class Unk_23b9048 {
@@ -309,7 +308,7 @@ public:
     virtual void vf288();
     virtual void vf289();
     virtual void vf290();
-    virtual void vf291();
+    virtual void vf291(u8 index);
     virtual void vf292();
     virtual void vf293();
     virtual u32 vf294();
@@ -1246,13 +1245,6 @@ void Unk_23b9048::vf287() {
 void Unk_23b9048::vf288() {
     if (field_58 != 0) {
         Unk_7ccfc0(field_58);
-    }
-}
-
-// 0x71008a9870
-void Unk_23b9048::vf291() {
-    if (field_58 != 0) {
-        Unk_7cd090(field_58);
     }
 }
 

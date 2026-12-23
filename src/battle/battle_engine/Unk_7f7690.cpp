@@ -123,13 +123,13 @@ bool Unk_7f7b30(u32 arg) {
 }
 
 // 0x71007f7b60
-u32 Unk_7f7b60(u16 species, u8 form, u32 param) {
+u32 Unk_7f7b60(u32 species, u32 form, u32 param) {
     Unk_76bc60(species, form);
     return Unk_76bc80(param);
 }
 
 // 0x71007f7b90
-u32 Unk_7f7b90(u16 species, u8 form, u32 param) {
+u32 Unk_7f7b90(u32 species, u32 form, u32 param) {
     Unk_76bd60(species, form);
     return Unk_76bdf0(param);
 }

@@ -1,19 +1,15 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <stdlib.h>
 #include <types.h>
 #include <new>
+#include <stdlib.h>
 
 struct Unk_1365920;
 struct Unk_239a418_Allocator;
-namespace nn {
-namespace os {
-struct TlsSlot {
+namespace nn { namespace os { struct TlsSlot {
     u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
+}; } }
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -213,11 +209,7 @@ struct Unk_1044420_Local88_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1044420_Local88_18, field_48, 0x48);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
+namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
 void Unk_76f6c0(void*, void*);
 void Unk_1365920_clearField60(Unk_1365920*);
 Unk_1044420_Local58 Unk_1045110(u64, void*, void*, void*, u32, void*);
@@ -264,23 +256,23 @@ u64 Unk_1044420(void* a0, void* a1, void* a2) {
     u64 r5;
     u64 v2;
     u64 r6;
-label0:;
+    label0:;
     p0 = self->field_8;
     r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     v0 = r0->field_80;
     if (!(v0 < 0x10)) {
-    label1:;
+        label1:;
         abort();
     }
-label2:;
+    label2:;
     reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p0);
     ++r0->field_80;
     r1 = p0->vf2(0xb8, 8);
     if (r1 == nullptr) {
-    label3:;
+        label3:;
         p0->vf23();
     }
-label4:;
+    label4:;
     new (r1) Unk_76f440(reinterpret_cast<Unk_239a418_Allocator*>(p0));
     r1->field_8 = p0;
     r1->field_10 = r1;
@@ -288,17 +280,17 @@ label4:;
     r1->field_20 = 8;
     --r0->field_80;
     if (r1 != nullptr) {
-    label5:;
+        label5:;
         reinterpret_cast<Unk_1044420_Self_70_48*>(&r1->field_48)->vf2();
     }
-label6:;
+    label6:;
     p1 = self->field_70;
     if (p1 != nullptr) {
-    label7:;
+        label7:;
         reinterpret_cast<Unk_1044420_Self_70_48*>(&p1->field_48)->vf3();
         self->field_70 = nullptr;
     }
-label8:;
+    label8:;
     self->field_70 = r1;
     Unk_76f6c0(r1, *p1_);
     p2 = self->field_8;
@@ -306,10 +298,10 @@ label8:;
     r3 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     v1 = r3->field_80;
     if (!(v1 < 0x10)) {
-    label9:;
+        label9:;
         abort();
     }
-label10:;
+    label10:;
     reinterpret_cast<u64*>(r3)[v1] = reinterpret_cast<u64>(p2);
     ++r3->field_80;
     r4 = new (r2) Unk_240add0(p2);
@@ -317,69 +309,68 @@ label10:;
     p3 = self->field_78;
     self->field_78 = r4;
     if (p3 != nullptr) {
-    label11:;
+        label11:;
         p3->vf1();
         self->field_80->vf3(p3, self->field_88, self->field_90);
         p4 = &self->field_80;
     } else {
-    label12:;
+        label12:;
         p4 = &self->field_80;
     }
-label13:;
+    label13:;
     *p4 = p2;
     *&self->field_88 = 0x10;
     *&self->field_90 = 8;
     p5 = Unk_24ba4e0->field_240;
     if (p5 != nullptr) {
-    label14:;
+        label14:;
         reinterpret_cast<Unk_24ba4e0_Data_0_240_48*>(&p5->field_48)->vf2();
     }
-label15:;
+    label15:;
     Unk_1365920_clearField60(reinterpret_cast<Unk_1365920*>(p5));
     p6 = self->field_78;
     p7 = self->field_8;
     p8 = *p1_;
     l0 = p8;
     if (p8 != nullptr) {
-    label16:;
+        label16:;
         reinterpret_cast<Unk_1044420_Arg1_0_48*>(&p8->field_48)->vf2();
     }
-label17:;
+    label17:;
     p9 = *p2_;
     l1 = p9;
     if (p9 != nullptr) {
-    label18:;
+        label18:;
         reinterpret_cast<Unk_1044420_Arg2_0_48*>(&p9->field_48)->vf2();
     }
-label19:;
-    new (&l2) Unk_1044420_Local58(
-        Unk_1045110(reinterpret_cast<u64>(p6), p7, &l0, &l1, 3, self->field_c0));
+    label19:;
+    new (&l2) Unk_1044420_Local58(Unk_1045110(reinterpret_cast<u64>(p6), p7, &l0, &l1, 3, self->field_c0));
     p10 = l1;
     if (p10 != nullptr) {
-    label20:;
+        label20:;
         reinterpret_cast<Unk_1044420_Arg2_0_48*>(&p10->field_48)->vf3();
         l1 = nullptr;
     }
-label21:;
+    label21:;
     p11 = l0;
     if (p11 != nullptr) {
-    label22:;
+        label22:;
         reinterpret_cast<Unk_1044420_Arg1_0_48*>(&p11->field_48)->vf3();
         l0 = nullptr;
     }
-label23:;
+    label23:;
     p12 = Unk_24ba5a8->field_90;
     if (p12 != nullptr) {
-    label24:;
+        label24:;
         reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p12->field_48)->vf2();
     }
-label25:;
+    label25:;
     p13 = p12->field_58;
     if (p13 != nullptr) {
-    label26:;
+        label26:;
         reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p13->field_48)->vf2();
     }
-label27:;
+    label27:;
     reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p12->field_48)->vf3();
     p14 = l2.field_0;
     l3.field_0 = 0x92eb0e4bc9e6b9bf;
@@ -388,49 +379,49 @@ label27:;
     l3.field_18 = nullptr;
     l4 = p14;
     if (p14 != nullptr) {
-    label28:;
+        label28:;
         reinterpret_cast<Unk_1044420_Local58_0_48*>(&p14->field_48)->vf2();
     }
-label29:;
+    label29:;
     Unk_12fac60(&l3, &l4);
     p15 = l4;
     if (p15 != nullptr) {
-    label30:;
+        label30:;
         reinterpret_cast<Unk_1044420_Local58_0_48*>(&p15->field_48)->vf3();
         l4 = nullptr;
     }
-label31:;
+    label31:;
     p16 = l3.field_18;
     if (p16 != nullptr) {
-    label32:;
+        label32:;
         reinterpret_cast<Unk_1044420_Local88_18_48*>(&p16->field_48)->vf3();
         l3.field_18 = nullptr;
     }
-label33:;
+    label33:;
     p13->vf6(self->field_98, l2.field_0);
     self->field_9c = 1;
     if (p13 != nullptr) {
-    label34:;
+        label34:;
         reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p13->field_48)->vf3();
     }
-label35:;
+    label35:;
     p17 = l2.field_0;
     if (p17 != nullptr) {
-    label36:;
+        label36:;
         r5 = reinterpret_cast<Unk_1044420_Local58_0_48*>(&p17->field_48)->vf3();
         l2.field_0 = nullptr;
         v2 = r5;
     } else {
-    label37:;
+        label37:;
         v2 = 0;
     }
-label38:;
+    label38:;
     if (p5 != nullptr) {
-    label39:;
+        label39:;
         r6 = reinterpret_cast<Unk_24ba4e0_Data_0_240_48*>(&p5->field_48)->vf3();
-    label40:;
+        label40:;
         return r6;
     }
-label41:;
+    label41:;
     return v2;
 }

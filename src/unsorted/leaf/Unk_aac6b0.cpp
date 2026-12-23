@@ -45,7 +45,7 @@ PKMN_OFFSET_ASSERT(Unk_aafb90, field_695, 0x695);
 PKMN_OFFSET_ASSERT(Unk_aafb90, field_696, 0x696);
 
 // 0x7100aafb90
-void Unk_aafb90_set(Unk_aafb90* self, u32 value, u8 arg2, u8 arg3, u16 arg4) {
+void Unk_aafb90_set(Unk_aafb90* self, u32 value, u32 arg2, u8 arg3, u16 arg4) {
     self->field_690 = value;
     self->field_694 = arg2;
     self->field_695 = arg3;

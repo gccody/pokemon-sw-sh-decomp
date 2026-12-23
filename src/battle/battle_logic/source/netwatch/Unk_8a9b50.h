@@ -240,7 +240,7 @@ public:
     virtual u32 vf203();
     virtual void vf204();
     virtual u32 vf205();
-    virtual bool vf206(u8 client);
+    virtual bool vf206(u32 client);
     virtual void vf207();
     virtual u32 vf208();
     virtual void vf209();

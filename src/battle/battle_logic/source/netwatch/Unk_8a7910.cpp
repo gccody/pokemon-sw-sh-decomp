@@ -193,7 +193,7 @@ bool Unk_8a7d60(Unk_8a7ab0_Handle* self, Unk_23b7ea8* packet) {
 }
 
 // 0x71008a7df0
-u8 Unk_8a7df0(void* self, u8 clientId) {
+u8 Unk_8a7df0(void* self, u32 clientId) {
     Unk_8a7ab0_Handle* handle = static_cast<Unk_8a7ab0_Handle*>(self);
     if (handle->field_0.m_ptr != nullptr)
         return Unk_8969b0(handle->field_0.m_ptr, clientId);
