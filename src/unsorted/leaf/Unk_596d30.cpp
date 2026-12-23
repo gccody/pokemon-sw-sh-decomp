@@ -1028,11 +1028,11 @@ void Unk_59d590_set(Unk_59d590* self, const Unk_59d590_arg1* value) {
     self->field_8 = value->field_0;
 }
 
-void Unk_5ac1f0(void*, void*);
+void Unk_5ac1f0(void*, f32, void*);
 
 // 0x710059d690
-void Unk_59d690_call(void* self, void* value, f32) {
-    Unk_5ac1f0(value, self);
+void Unk_59d690_call(void* self, void* value, f32 weight) {
+    Unk_5ac1f0(value, weight, self);
 }
 
 struct Unk_59e970 {

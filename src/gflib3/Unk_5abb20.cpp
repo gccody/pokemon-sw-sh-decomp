@@ -180,8 +180,6 @@ void Unk_5ac190(Unk_5ac520* node, f32 arg0, f32 arg1) {
 }
 
 // 0x71005ac1f0
-// NON_MATCHING: matches, but as _Z10Unk_5ac1f0PvfS_: its name in functions.csv
-// (_Z10Unk_5ac1f0PvS_) has no float, which it takes in s0 and passes on.
 void Unk_5ac1f0(void* self, f32 weight, void* arg) {
     Unk_5ac520* node = static_cast<Unk_5ac520*>(self);
     f32 nodeWeight = node->field_40 * weight;

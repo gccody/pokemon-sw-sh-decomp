@@ -91,7 +91,7 @@ bool Unk_6c2e60(void* p) {
 // (`mov w8, #1; bfi x8, x21, #32, #32`), where this stores the flag and the
 // value separately; a setter taking the request by value stores one word, but
 // makes it before the lock.
-bool Unk_6c2ea0(void* p, u64 value) {
+bool Unk_6c2ea0(void* p, u32 value) {
     Unk_23a3db8* self = static_cast<Unk_23a3db8*>(p);
     Unk_23a3db8_Lock lock(self->field_88);
     if (self->Unk_6c3070() != 1 && self->Unk_6c3070() != 0)
@@ -118,7 +118,7 @@ bool Unk_6c2ea0(void* p, u64 value) {
 // (`mov w8, #1; bfi x8, x21, #32, #32`), where this stores the flag and the
 // value separately; a setter taking the request by value stores one word, but
 // makes it before the lock.
-bool Unk_6c2fa0(void* p, u64 value) {
+bool Unk_6c2fa0(void* p, u32 value) {
     Unk_23a3db8* self = static_cast<Unk_23a3db8*>(p);
     Unk_23a3db8_Lock lock(self->field_88);
     if (self->Unk_6c3070() != 3)

@@ -14,7 +14,7 @@ void Unk_1049aa0_call(u64 /*unused*/) {
 }
 
 extern void* Unk_27790f0;
-void Unk_6c2fa0(void*, u64);
+void Unk_6c2fa0(void*, u32);
 
 // 0x7101049ac0
 void Unk_1049ac0_call(void* /*unused*/, u64 value) {
@@ -24,7 +24,7 @@ void Unk_1049ac0_call(void* /*unused*/, u64 value) {
 }
 
 extern void* Unk_27790f0;
-void Unk_6c2ea0(void*, u64);
+void Unk_6c2ea0(void*, u32);
 
 // 0x7101049ae0
 void Unk_1049ae0_call(void* /*unused*/, u64 value) {

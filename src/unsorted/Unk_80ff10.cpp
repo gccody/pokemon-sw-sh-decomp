@@ -104,15 +104,23 @@ void Unk_810170(const Unk_811d90_Self* self, const Unk_7ee6b0* poke, const Unk_7
     Unk_810170_PutIds(self->field_18, Unk_7ee6b0_getField7d(poke), Unk_7ee6b0_getField7d(other));
 }
 
+// Command 0x3e's third value: a byte which isn't promoted (nor masked) when
+// it's passed to the variadic function, as an enumeration's isn't.
+enum class Unk_810520_Kind : u8 {};
+
 // Queues command 0x3e.
-static inline void
-Unk_810520_Put(u64 que, u8 pokeId, u8 otherId, u32 arg3, u8 arg4, u32 arg5, u16 arg6, u16 arg7) {
+static inline void Unk_810520_Put(u64 que,
+                                  u8 pokeId,
+                                  u8 otherId,
+                                  Unk_810520_Kind arg3,
+                                  u8 arg4,
+                                  u32 arg5,
+                                  u16 arg6,
+                                  u16 arg7) {
     Unk_8150c0(que, 0x3e, pokeId, otherId, arg3, arg4, arg5, arg6, arg7);
 }
 
 // 0x7100810520
-// NON_MATCHING: the original takes arg3 as a u32 (it passes it to the command
-// unmasked); the name's u8 makes clang mask it. With u32 it matches.
 void Unk_810520(void* self,
                 void* object,
                 void* other,
@@ -127,7 +135,7 @@ void Unk_810520(void* self,
     Unk_816f90(server->field_20, Unk_7ee6b0_getField7d(poke), Unk_7ee6b0_getField7d(target), arg3,
                arg4, arg5, arg6, arg7);
     Unk_810520_Put(server->field_18, Unk_7ee6b0_getField7d(poke), Unk_7ee6b0_getField7d(target),
-                   arg3, arg4, arg5, arg6, arg7);
+                   static_cast<Unk_810520_Kind>(arg3), arg4, arg5, arg6, arg7);
 }
 
 // 0x7100810200
