@@ -5131,6 +5131,11 @@ References and what's made to be held by one:
   f();` keeps two compares where `a1 == 2 || a1 == 3` becomes `(a1 | 1) == 3`; clang merges the calls after that.
 - **One `return`** (`tools/lift/oneexit.py`, `{"one": 1}` to `3`): a `result` that the branches set, for functions that
   keep branches where a `return` in each arm gives `csel`s.
+- **A result's class told by code** (`Env.copied_result`, off with `{"told": False}`). An unnamed function that puts its
+  result in memory says which class it is by the copy constructor it runs on x8 (`return Unk_165e060Value<0>();`), or by
+  the function it hands x8 on to. The object is only named so when it has the class's fields alone.
+- **Bytes on the stack at 4 mod 8** (`{"slots": False}` turns it off): clang aligns a struct on the stack to 8, so an
+  object of equal fields at such a place is an array (Pia's messages, `u8 message[3]`).
 - **Loops that count** (`tools/lift/counted.py`, `{"counted": True}` or a type). clang tests at the end, counts in
   words and compares with `!=`; `for (u8 i = 0; i < n; ++i)` puts the step last and gives the variable the type its
   test is made in. The small changes of a near miss also try a condition's tests in other orders (`operands`).
