@@ -51,7 +51,7 @@ class Val:
     its width in bytes (4 or 8; a call's result as it's read), `imm` what
     else the op needs."""
 
-    __slots__ = ("op", "a", "w", "imm", "fp", "blk", "n", "uses", "pc", "snap", "sret", "va", "moved", "vt")
+    __slots__ = ("op", "a", "w", "imm", "fp", "blk", "n", "uses", "pc", "snap", "sret", "va", "moved", "vt", "of")
     counter = 0
 
     def __init__(self, op, a=(), w=8, imm=None, fp=False, blk=None):
@@ -63,6 +63,7 @@ class Val:
         self.moved = None   # the width of the register move that kept it: "w" or "x"
         self.va = ()        # the types of a call's variable arguments
         self.vt = None      # a vector operation's result type (vectors.py)
+        self.of = None      # the number of the condition that this one is the opposite of
         Val.counter += 1
         self.n = Val.counter
 
@@ -179,6 +180,7 @@ class Func:
                 y.op, y.w, y.imm, y.fp, y.n, y.pc, y.moved, y.va = x.op, x.w, x.imm, x.fp, x.n, x.pc, x.moved, x.va
                 y.a, y.uses, y.blk = [of(z) for z in x.a], [of(z) for z in x.uses], of(x.blk)
                 y.snap, y.sret, y.vt = of(x.snap), of(x.sret), of(x.vt)
+                y.of = x.of
             else:
                 for k, z in vars(x).items():
                     # what only the builder reads isn't worth a copy
@@ -1299,7 +1301,9 @@ class Builder:
             cc, k = c.imm
             if k == "fcmp" and cc not in ("eq", "ne"):
                 return self.new("lnot", [c], 4)
-            return self.new("cond", c.a, 4, (COND_INV[cc], k))
+            r = self.new("cond", c.a, 4, (COND_INV[cc], k))
+            r.of = c.of or c.n
+            return r
         if c.op == "bit":
             return self.new("bit", c.a, 4, (c.imm[0], not c.imm[1]))
         if c.op == "land":

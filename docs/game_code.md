@@ -4836,6 +4836,12 @@ References and what's made to be held by one:
 - **A mask with ones above the value's width** (`ldrh w8; and w8, w8, #0xfffffffe`) was
   applied to a `u16`: of a word's mask clang drops the bits that the load leaves zero.
   `short` gives that type to variables that are only stored as one.
+- **Bytes compared in an inline function of their own** (a key's `operator==`): `a == b` of
+  a loaded `u8` and a computed value compares ints, and clang puts the computed one first.
+  Where the loaded one is first (`cmp w12, w11` of an `ldrb` and a `ubfx`), the comparison was one of
+  bytes before it was inlined: `Unk_Equal<u8>(flags >> 17 & 1, item->field_4)`, with
+  what's made first in front, or in a local (`keyed`: `lift/compares.py`).
+  The climb can also swap the operands of a comparison that the lifted code negates (`Val.of`).
 - **Small functions climb systematically.** One instruction more changes most of a
   short function's score, so up to 32 instructions no score is too low to try the
   other variants and to climb, and up to 96 the climb starts with every single

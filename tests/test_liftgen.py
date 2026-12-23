@@ -3671,6 +3671,35 @@ def test_halfword_whose_bits_are_cleared():
     assert "u32 v1;" in lift(words, ["void*", "void*"], {"short": True})[1]
 
 
+def test_bytes_compared_in_a_function_of_their_own():
+    # ldr w9, [x1, #0x10]; ldrb w8, [x0, #4]; ubfx w9, w9, #17, #1; cmp w8, w9; cset w0, eq; ret
+    words = [0xB9401029, 0x39401008, 0x53114529, 0x6B09011F, 0x1A9F17E0, RET]
+    d, f = lift(words, ["void*", "void*"])
+    assert "Unk_Equal<u8>(" in f and "inline bool Unk_Equal(" in d
+    assert f.index(">> 0x11") < f.index("field_4")          # made before the item's byte is read
+    f = lift(words, ["void*", "void*"], {"keyed": "made"})[1]
+    assert f.index(">> 0x11") < f.index("Unk_Equal") < f.index("field_4")
+    assert "Unk_Equal" not in lift(words, ["void*", "void*"], {"keyed": False})[1]
+    words[3] = 0x6B08013F       # cmp w9, w8: the ints' order
+    assert "Unk_Equal" not in lift(words, ["void*", "void*"])[1]
+    words[2:4] = 0x53117D29, 0x6B09011F     # lsr w9, w9, #17: more than a byte
+    assert "Unk_Equal" not in lift(words, ["void*", "void*"])[1]
+
+
+def test_operands_of_an_opposite_condition_can_be_swapped():
+    # cbz x2, +24; ldr w8, [x0]; ldr w9, [x1]; cmp w8, w9; b.eq +8; str w3, [x0]; str w3, [x1]; ret
+    words = [cbz_x(2, 6), 0xB9400008, 0xB9400029, 0x6B09011F, 0x54000040, 0xB9000003, 0xB9000023, RET]
+    types = ["void*", "void*", "void*", "u32"]
+    assert "if (a2 != nullptr && *self != *p1_)" in lift(words, types)[1]
+
+    def swapped(i):
+        try:
+            return "&& *p1_ != *self)" in lift(words, types, {"mut": (("comm", i),)})[1]
+        except KeyError:
+            return False
+    assert any(map(swapped, range(12)))
+
+
 def test_every_single_change_of_a_small_function_is_tried_first(monkeypatch):
     # the seventh of eight changes gives the original's code
     from types import SimpleNamespace
