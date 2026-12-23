@@ -4963,6 +4963,15 @@ References and what's made to be held by one:
   way round (also with the tests around it as guards), and the constants that the last `if` returns in a variable.
 - **NEX's result codes** (`lib/nex/include/nn/nex/Unk_15bbc10.h`). A code passed by value is built in its parameter's copy:
   the setter's placeholder names the parameter's class, which the header derives from the code's.
+- **NEX's reads of a stream** (`tools/lift/nexreads.py`, off with `{"reads": False}`). The DDL's readers are made of the
+  inline functions of `nn/nex/ByteStream.h`: a length read byte by byte (three `bfi`s) is `ReadLength`, a test of the
+  buffer's size with a value or 0 and `m_error` is `ReadField`, and the structure's version and length around them end
+  with `EndStructure`. The lifter's locals for the position, the size and the error's place are those functions' own.
+- **Bytes copied from a bool** (`tools/lift/copiedbools.py`, off with `{"copied_bools": False}`). A member copied to or
+  from another object's `bool` is a `bool` in both: clang loads a `u8` and masks it first.
+- **NEX's lists of structures** (by hand: `lib/nex/ddl/Lists.cpp`). A reader is `clear`, `ReadLength`, `reserve` and
+  `push_back` on a `std::vector` with NEX's allocator. The vector's out-of-line parts are explicit instances, once the
+  element has a copy constructor that copies member by member in a base, and a derived class whose vtable it carries.
 - **`x8` over a loop.** The caller's place for a result can be used after a loop that doesn't touch `x8`; it's read there
   as before the loop.
 - **A static flag** (by hand so far). `ldrb w8, [flag]; tbz w8, #0` with the other way at the function's end is a file's own

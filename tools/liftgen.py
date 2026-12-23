@@ -47,7 +47,9 @@ from lift.conditions import with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
 from lift.equals import EQUAL, equals  # noqa: E402
 from lift.fors import fors  # noqa: E402
+from lift.copiedbools import with_bools  # noqa: E402
 from lift.newarrays import with_arrays  # noqa: E402
+from lift.nexreads import with_reads  # noqa: E402
 from lift.outcomes import dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
@@ -410,6 +412,10 @@ def lift(addr: int, opts=None):
                 r = with_steps(*r)
             if opts.get("arrays", True):
                 r = with_arrays(*r)
+            if opts.get("copied_bools", True):
+                r = with_bools(*r)
+            if opts.get("reads", True):
+                r = with_reads(*r)
             if e.owned and "typed" not in opts and ENV.typable(addr, opts.get("plain")):
                 opts["typed"] = True    # what these compile to shows that it isn't `void*` (lift/owners.py)
                 continue

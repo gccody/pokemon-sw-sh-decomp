@@ -11,7 +11,7 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, creators, edits, fitted, inserts, newarrays, outcomes, safestrings, search, sigs, steps
+from lift import argblocks, arranged, copiedbools, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
 from lift.counted import counted
 from lift.equals import equals
 from lift.fors import fors
@@ -4693,6 +4693,69 @@ def test_strings_that_a_call_takes():
 }"""
     other = func.replace("A_ l1", "B_ l1")
     assert safestrings.strung(other, "Unk_9") == other                              # another object's member
+
+
+NEX_READ = """void Unk_9_read(nn::nex::ByteStream* a0, Unk_9& a1) {
+    Unk_9_Self* self = reinterpret_cast<Unk_9_Self*>(a0);
+    Unk_9_Self_10* p1 = self->field_10;
+    u64 v4 = self->field_18;
+    if (p1->field_18 - v4 < 4) {
+        self->field_8 = 1;
+        return;
+    }
+    Unk_9_S0* p5 = reinterpret_cast<Unk_9_S0*>(static_cast<u8*>(reinterpret_cast<void*>(p1->field_10 + p1->field_28)) + v4);
+    u8 v6 = p5->field_0;
+    u8 v7 = p5->field_1;
+    u8 v8 = p5->field_2;
+    u8 v9 = p5->field_3;
+    self->field_18 = v4 + 4;
+    u64 v3 = ((static_cast<u64>(v6) & 0xff00ff | v7 << 8) & 0xff00ffff | v8 << 0x10) & 0xffffffff00ffffff | v9 << 0x18;
+    Unk_9_Self_10* p6 = self->field_10;
+    u64 v5 = self->field_18;
+    if (p6->field_18 != v5) {
+        a1.field_9 = static_cast<u8*>(reinterpret_cast<void*>(p6->field_10 + p6->field_28))[v5];
+        ++self->field_18;
+    } else {
+        self->field_8 = 1;
+        a1.field_9 = 0;
+    }
+    if (self->field_8 != 0) {
+        return;
+    }
+    Unk_7(v3);
+}"""
+
+
+def test_nex_reads_of_a_stream():
+    decls, text = nexreads.with_reads(Decls(), NEX_READ)
+    assert text == """void Unk_9_read(nn::nex::ByteStream* a0, Unk_9& a1) {
+    nn::nex::ByteStream* stream = a0;
+    u32 v3;
+    if (!nn::nex::ReadLength(stream, v3)) {
+        return;
+    }
+    nn::nex::ReadField(stream, a1.field_9);
+    if (stream->m_error != 0) {
+        return;
+    }
+    Unk_7(v3);
+}"""
+    assert nexreads.HEADER in decls.includes
+    other = NEX_READ.replace("self->field_8 =", "self->field_c =")                   # not a stream's member
+    assert nexreads.with_reads(Decls(), other)[1] == other
+
+
+def test_bytes_copied_from_a_bool_are_bools():
+    func = "void Unk_1(void* a0) {\n    A* p = f();\n    B* q = g();\n    p->field_8 = q->field_9;\n}"
+    d = Decls()
+    d.structs = {"A": StructDecl(), "B": StructDecl()}
+    d.structs["A"].items = {8: (1, "u8 field_8;")}
+    d.structs["B"].items = {9: (1, "bool field_9;"), 10: (1, "u8 field_a;")}
+    got = copiedbools.with_bools(d, func)[0].structs
+    assert got["A"].items == {8: (1, "bool field_8;")} and got["B"].items == d.structs["B"].items
+    assert d.structs["A"].items == {8: (1, "u8 field_8;")}
+    same = func.replace("q->field_9", "q->field_a")
+    assert copiedbools.with_bools(d, same)[0] is d
 
 
 STEP = "reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_{}))"
