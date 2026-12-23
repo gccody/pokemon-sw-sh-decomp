@@ -7,7 +7,6 @@
 #include <cstring>
 
 // 0x710137b110
-// NON_MATCHING: the inlined vf10, as vf10's.
 Unk_2432ba8::Unk_2432ba8() {
     vf10();
 }
@@ -17,15 +16,9 @@ Unk_2432ba8::Unk_2432ba8() {
 Unk_2432ba8::~Unk_2432ba8() {}
 
 // 0x710137b180
-// NON_MATCHING: the original computes the address of field_60.field_10c
-// (x20 = this + 0x16c) before the memset and keeps it across the call; this
-// computes it after (x8). Every spelling tried (two s32, an 8-byte pair, a
-// reference taken first, memset 0xff, value-initialising a block with
-// default member initialisers, in place or through a temporary) does that.
+// field_130 is cleared twice: by the block's Clear and here.
 void Unk_2432ba8::vf10() {
-    std::memset(&field_60, 0, sizeof(field_60));
-    field_60.field_10c = -1;
-    field_60.field_110 = -1;
+    field_60.Clear();
     field_60.field_130 = 0;
     field_27c = 0;
     field_27e = 0;
@@ -35,7 +28,6 @@ void Unk_2432ba8::vf10() {
 }
 
 // 0x710137b3b0
-// NON_MATCHING: the inlined vf10, as vf10's.
 void Unk_2432ba8::vf7() {
     vf10();
     vf9();
