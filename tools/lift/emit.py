@@ -5320,7 +5320,7 @@ class StructDecl:
 
     def text(self, nm, bases=None):
         offs = sorted(self.items)
-        asserts = [f"PKMN_OFFSET_ASSERT({nm}, {'m_ptr' if self.items[o][1].endswith(' m_ptr') else f'field_{o:x}'}, {o:#x});" for o in offs if self.items[o][0] != packed.SIZE] if "," not in nm else []
+        asserts = [f"PKMN_OFFSET_ASSERT({nm}, {'m_ptr' if self.items[o][1].endswith(' m_ptr') else f'field_{o:x}'}, {o:#x});" for o in offs if self.items[o][0] != packed.SIZE and " : " not in self.items[o][1]] if "," not in nm else []
         if self.vt and (self.base or len(self.vt) > 1 or self.family):
             lines = self.derived(nm, offs, bases)
             return "\n".join((self.with_union(nm, lines) if self.union else lines) + asserts)

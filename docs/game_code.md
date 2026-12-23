@@ -5106,6 +5106,15 @@ References and what's made to be held by one:
 - **Kept floats** (`returns` in `tools/lift/shape.py`). `mov v0.16b, v8.16b` in
   the last block means that a kept float is returned only after the last call.
   Before one it's that call's argument, and `mov w0, #1` is what's returned.
+- **Gaps closed** (`tools/lift/gaps.py`, `{"gaps": "pointer"}`). The loop that
+  moves an array's items down by one after an erased one is rolled up
+  (`reroll.py`) and becomes `Unk_CloseGap(item, end)`. Each item is copied whole:
+  member by member clang unrolls the loop by 4 instead of 8. An item of 12 bytes
+  in 16 is copied as 12 (`ldr x`, `ldr w`) only if it has a constructor.
+- **Bytes of a word** (`tools/lift/wordbits.py`, `{"words": ...}`). `ldrb w8 ; mul
+  w2, w8, w9` can be `u32 field_c : 8, : 24;` instead of `u8 field_c`, whose
+  product is widened to `mul x2`. It's tried for each byte that begins a word of
+  which nothing else is known, one at a time.
 - **Values found by a key** (`tools/lift/bundles.py`). `ldrb w11, [x10], #1 ;
   add w12, w11, #4 ; and x12, x12, #0x1fc` starts the search in a block of a
   count, that many keys and, aligned to 4, their values. The loop and its ways

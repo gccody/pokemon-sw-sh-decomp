@@ -74,6 +74,7 @@ from lift.distances import with_distances  # noqa: E402
 from lift.nulltwins import REFERENCE, one_way  # noqa: E402
 from lift.cleared import with_cleared  # noqa: E402
 from lift.dead import without_dead  # noqa: E402
+from lift.gaps import with_gaps  # noqa: E402
 from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
 from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
@@ -94,6 +95,7 @@ from lift.sums import summed  # noqa: E402
 from lift.uniform import with_uniform  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, OWN, OWN_TEXT, SIZE as VECTOR_SIZE, from_itself, unvector, vector_members  # noqa: E402
 from lift.views import FIND, views  # noqa: E402
+from lift.wordbits import first_bytes, with_words  # noqa: E402
 
 ENV: Env | None = None
 SYMS = None
@@ -617,6 +619,13 @@ def lift(addr: int, opts=None):
             if (made := guarded(r[1])) is not None:
                 r = (r[0], made) if opts.get("guarded") else r
                 e.more += [] if "guarded" in opts else [{"guarded": True}]
+            if opts.get("gaps", True) and (made := with_gaps(*r, opts.get("gaps", True))) is not None:
+                r = made
+                e.more += [] if "gaps" in opts else [{"gaps": "pointer"}, {"gaps": False}]
+            if opts.get("words"):
+                r = (with_words(*r, opts["words"]) or r[0]), r[1]
+            elif "edits" not in opts:
+                e.more += [{"words": (x,)} for x in first_bytes(*r)]
             return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
         except edits.Gone:
             raise LiftError("changes of another text") from None
