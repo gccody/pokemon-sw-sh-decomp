@@ -168,7 +168,11 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-Unk_111b550_Return Unk_111b770(void*);
+// 0x710111b770 (src/contents/pokecamp/source/Unk_113e530.h)
+class Unk_2418ee0;
+class Unk_239a418_Allocator;
+template <class T, class... Args>
+Unk_239a418_Ref<T> Unk_113edb0(Unk_239a418_Allocator* allocator, Args&&... args);
 void Unk_111b170(u64, u32, u64, u64);
 
 // 0x7101119f30
@@ -200,7 +204,9 @@ Unk_111b550_Return Unk_111b550(void* a0, u64 a1) {
     if (a1 != 2) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    new (&result) Unk_111b550_Return(Unk_111b770(self->field_0));
+    Unk_239a418_Ref<Unk_2418ee0> (*make)(Unk_239a418_Allocator*) = Unk_113edb0;
+    new (&result)
+        Unk_111b550_Return(reinterpret_cast<Unk_111b550_Return (*)(void*)>(make)(self->field_0));
     result.field_0->field_80 = self->field_0;
     result.field_0->field_88 = self->field_8;
     Unk_111b170(reinterpret_cast<u64>(result.field_0), 0, 0, 0x1200000);

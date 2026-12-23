@@ -136,7 +136,14 @@ bool Unk_c1bd10(Unk_c1b030*);
 Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
 bool Unk_b336a0(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_11577e0(void*, void*);
-Unk_239a418_Ref<void> Unk_110c6a0();
+template <class T>
+Unk_239a418_Ref<T> Unk_113e530();
+// 0x710110c6a0's call (src/contents/pokecamp/source/Unk_113e530.h).
+class Unk_241a1f8;
+static inline Unk_239a418_Ref<void> Unk_110c6a0_Get() {
+    Unk_239a418_Ref<Unk_241a1f8> (*get)() = Unk_113e530;
+    return reinterpret_cast<Unk_239a418_Ref<void> (*)()>(get)();
+}
 void Unk_1148c50(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
@@ -189,7 +196,7 @@ bool Unk_12265a0(void* a0) {
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_12265a0_Self_68_60_308_48*>(&p3->field_48)->vf3();
             }
-            Unk_239a418_Ref<void> l1 = Unk_110c6a0();
+            Unk_239a418_Ref<void> l1 = Unk_110c6a0_Get();
             Unk_1148c50(l1.m_ptr);
             return true;
         }

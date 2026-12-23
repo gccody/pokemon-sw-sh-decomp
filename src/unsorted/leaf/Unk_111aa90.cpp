@@ -5,19 +5,6 @@
 
 #include "gflib3/Unk_239a418.h"
 
-struct Unk_111bb10 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_111bb10, field_0, 0x0);
-
-// 0x710111bb10
-void Unk_111bb10_call(Unk_111bb10* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
-}
-
 struct Unk_1120d00 {
     u8 _0[0x908];
     u32 field_908;
@@ -27,19 +14,6 @@ PKMN_OFFSET_ASSERT(Unk_1120d00, field_908, 0x908);
 // 0x7101120d00
 u32 Unk_1120d00_getField908(const Unk_1120d00* self) {
     return self->field_908;
-}
-
-struct Unk_1121260 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1121260, field_0, 0x0);
-
-// 0x7101121260
-void Unk_1121260_call(Unk_1121260* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
 }
 
 // 0x7101123ea0

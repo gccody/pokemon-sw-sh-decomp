@@ -5,19 +5,6 @@
 
 #include "gflib3/Unk_239a418.h"
 
-struct Unk_1129340 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1129340, field_0, 0x0);
-
-// 0x7101129340
-void Unk_1129340_call(Unk_1129340* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
-}
-
 struct Unk_112e3d0 {
     u8 _0[0x75];
     u8 field_75;
