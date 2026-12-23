@@ -5023,6 +5023,11 @@ References and what's made to be held by one:
   is `switch (static_cast<s16>(a1))`. Tests for constants in the order clang
   makes of a switch (ascending, but the last one changed places) are tried as
   one (`{"chains": True}`).
+- **Switches of three or four cases** (`tools/lift/trees.py`, `{"cased":
+  True}`). `case 0: case 1: ...; case 2: ...;` has no table: `cmp w1, #2;
+  b.hs`, and where that goes a `b.ne` on the same flags (two ifs compare
+  twice). `case 3: case 4:` is `sub w8, w0, #3; cmp w8, #2`. Two ifs give the
+  second form as well, so the switch is only tried.
 - **An argument inside its object**: an argument that's only used with one
   negative offset, or as `a0 - 0x20`, is a member of what starts there
   (`{"rebased": "number"}`: the subtraction made of numbers).

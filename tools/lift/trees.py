@@ -15,7 +15,11 @@ its sign (`and w8, w1, #0xffff ; cmp ; b.eq ; sxth w8, w1 ; cmp`), is a switch's
 
 `Trees` (a part of shape.py's `Shaper`) finds what every value of x leads to
 and makes one switch of the tests again. Without a comparison that halves
-them, tests for constants stay the ifs they may have been."""
+them, tests for constants stay the ifs they may have been.
+
+A switch of three or four cases has no table: `case 0: case 1: ... case 2: ...` is `cmp w1, #2 ; b.hs next ; ... next:
+b.ne`, whose second test uses the first one's flags (two ifs compare twice), and `case 3: case 4:` is `sub w8, w0, #3 ;
+cmp w8, #2`. Two ifs may have been there as well, so that's an option of its own (`cased`)."""
 from __future__ import annotations
 
 MOST = 64       # the values one case may have
@@ -64,7 +68,7 @@ class Trees:
         c = self.resolve(t.a[1])
         return (self.resolve(t.a[0]), t.imm[0], c.imm) if c.op == "const" else None
 
-    def ways(self, b, x, ranges, size):
+    def ways(self, b, x, ranges, size, ranged=False):
         """(successor, values) of a block that tests x, None for one that doesn't."""
         if b.term[0] == "switch" and b.default is not None:
             y, lo = self.resolve(b.term[1]), 0
@@ -80,6 +84,9 @@ class Trees:
             every = [r for s in sets.values() for r in s]
             sets[b.default] = without([(0, size - 1)], every, size)
             return [(b.succ[k], meet(ranges, s)) for k, s in sets.items()]
+        if ranged:
+            yes = self.values_where(b.term[1], x, size) if b.term[0] == "cond" else None
+            return None if yes is None else [(b.succ[0], meet(ranges, yes)), (b.succ[1], without(ranges, yes, size))]
         t = self.compared_to(b)
         if t is None or not self.one_value(t[0], x):
             return None
@@ -87,6 +94,43 @@ class Trees:
         yes = cut("eq" if cc == "ne" else cc, c, size)
         yes, no = meet(ranges, yes), without(ranges, yes, size)
         return list(zip(b.succ, (no, yes) if cc == "ne" else (yes, no)))
+
+    def moved_down(self, x):
+        """(y, n) of an x that is y - n."""
+        c = self.resolve(x.a[1]) if x.op in ("add", "sub") else None
+        if c is None or c.op != "const":
+            return x, 0
+        size = 1 << 8 * x.w
+        return self.resolve(x.a[0]), (c.imm if x.op == "sub" else -c.imm) & size - 1
+
+    def compared_value(self, b):
+        """The value that a block's condition, or the first part of it, compares with a constant."""
+        c = self.resolve(b.term[1]) if b.term[0] == "cond" else None
+        while c is not None and c.op in ("lor", "land"):
+            c = self.resolve(c.a[0])
+        if c is None or c.op != "cond" or c.imm[1] != "sub" or self.resolve(c.a[1]).op != "const":
+            return None
+        return self.moved_down(self.resolve(c.a[0]))[0]
+
+    def values_where(self, c, x, size):
+        """The values of x that a condition holds for, None if it isn't about x alone. `x - low < n` tests both ends of a range."""
+        c = self.resolve(c)
+        if c.op in ("lor", "land"):
+            a, b = (self.values_where(y, x, size) for y in c.a)
+            if a is None or b is None:
+                return None
+            return meet(a, b) if c.op == "land" else without([(0, size - 1)], without(without([(0, size - 1)], a, size), b, size), size)
+        if c.op != "cond" or c.imm[1] != "sub" or c.imm[0] not in ("eq", "ne", "hi", "ls", "hs", "lo", *SIGNED) or self.resolve(c.a[1]).op != "const":
+            return None
+        y, low = self.resolve(c.a[0]), 0
+        if not self.one_value(y, x):
+            y, low = self.moved_down(y)
+        if not self.one_value(y, x):
+            return None
+        cc, n = c.imm[0], self.resolve(c.a[1]).imm & size - 1
+        yes = [r for lo, hi in cut("eq" if cc == "ne" else cc, n, size) for v, w in [(lo + low, hi + low)]
+               for r in ([(v - size, w - size)] if v >= size else [(v, w)] if w < size else [(v, size - 1), (0, w - size)])]
+        return without([(0, size - 1)], yes, size) if cc == "ne" else sorted(yes)
 
     def turned(self, x):
         """(y, the value of y for one of x) of an x that is y less the lowest case, rotated."""
@@ -179,38 +223,46 @@ class Trees:
                     self.turn_back(h)
             elif t is not None:
                 self.tree_of(h, t[0], t[1] in ("eq", "ne"))
+        for h in list(self.f.blocks):
+            x = self.compared_value(h) if h in self.f.blocks else None
+            if x is not None and self.ways(h, x, [], 1 << 8 * x.w, True) is not None:
+                self.tree_of(h, x, ranged=True)
         for b in self.f.blocks:         # `switch (x & 0xffffffff)`: clang tests 32 bits, but the `and` stays
             x = self.resolve(b.term[1]) if b.term[0] == "switch" else None
             y = self.resolve(x.a[0]) if x is not None and x.op == "trunc" and x.w == 4 else None
             if y is not None and y.op == "and" and y.w == 8 and self.resolve(y.a[1]).op == "const" and self.resolve(y.a[1]).imm == 0xFFFFFFFF:
                 b.term = ("switch", y)
 
-    def tree_of(self, h, x, chain=False, sure=False):
+    def tree_of(self, h, x, chain=False, sure=False, ranged=False):
         """Joins the tests of x from h on. A chain of tests for one constant each is a switch only if
-        the frame tells the order of its cases: all pass an object by value."""
+        the frame tells the order of its cases: all pass an object by value. Two tests of which one is for a range
+        (`ranged`) may be a switch of few cases in a row: `can_case`, and the option `cased` makes it."""
         size = 1 << 8 * x.w
         inner, leaves, tests, work = {h}, {}, int(chain), [(h, [(0, size - 1)])]
         while work:
             b, ranges = work.pop()
-            for s, rs in self.ways(b, x, ranges, size):
+            for s, rs in self.ways(b, x, ranges, size, ranged):
                 if not rs:
                     return              # a test that always fails isn't a switch's
                 if s not in inner and s.pred == [b] and not s.phis and not any(v.op != "load" or v.uses for v in s.ops) \
-                        and self.ways(s, x, rs, size) is not None:
+                        and self.ways(s, x, rs, size, ranged) is not None:
                     inner.add(s)
                     work.append((s, rs))
-                    tests += s.term[0] == "switch" or self.compared_to(s)[1] in ("eq", "ne")
+                    tests += ranged or s.term[0] == "switch" or self.compared_to(s)[1] in ("eq", "ne")
                 else:
                     ways = leaves.setdefault(s, ([], []))
                     ways[0].append(b)
                     ways[1].extend(rs)
-        if tests < 3 - sure or any(s in inner for s in leaves):
+        if (len(inner) < 2 if ranged else tests < 3 - sure) or any(s in inner for s in leaves):
             return
         wide = [s for s, (_, rs) in leaves.items() if sum(hi - lo + 1 for lo, hi in rs) > MOST]
-        if len(wide) != 1 or not chain and not sure and len(leaves[wide[0]][0]) < 2 or not all(
+        if len(wide) != 1 or not chain and not sure and not ranged and len(leaves[wide[0]][0]) < 2 or not all(
                 self.same_phi(s, ps[0], p) for s, (ps, _) in leaves.items() for p in ps[1:]):
             return
         if chain and not sure and any(self.top(s, None) is None for s in leaves if s is not wide[0]):
+            return
+        if ranged and not self.o["cased"]:
+            self.can_case = True
             return
         succ = sorted(leaves, key=lambda s: s.idx)
         for s, (ps, _) in leaves.items():
