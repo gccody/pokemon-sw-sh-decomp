@@ -804,9 +804,7 @@ throughout.
 - `0x7100333b10` (`m`): the Opus thread's constructor, 1,412 bytes, matches
   but for the first three instructions (the vtable's address is loaded after
   the first store).
-- `0x7100334cf0`, `0x7100334f70`, `0x71003351b0` (the object index), and
-  `0x7100335df0`, `0x7100335f00` (the audio manager's flushes: the original
-  tests the action type 0x503 before 0x403): see their `NON_MATCHING` notes.
+- `0x7100334cf0` (the object index): see its `NON_MATCHING` note.
 - `0x7100307b70` (`m`): two stores of the inlined constructor swapped.
 - `0x7100307f00`, `0x710030e250`, `0x710030f2c0` (slot 75, "can this node be
   a child"): the binary search over the children comes out without the
