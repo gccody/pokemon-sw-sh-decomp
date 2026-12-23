@@ -167,3 +167,41 @@ bool Unk_1616da0(Unk_1616da0_PollEntry* entries, u32 count, s32 timeout) {
     }
     return false;
 }
+
+// The web socket's receive (0x7101629f50).
+u32 Unk_1629f50(void* socket, void* buffer, size_t size, u64* received);
+
+namespace nn {
+namespace nex {
+
+// N2nn3nex21ClientWebSocketDriver15ClientWebSocketE: only what slot 13 uses.
+class ClientWebSocketDriver {
+public:
+    class ClientWebSocket : public SocketDriver::Socket {
+    public:
+        u32 vf13(void* buffer, size_t size, u64* received, u32 flags) override;
+
+        u8 _c[4];
+        u8 field_10[0xd9];
+        bool field_e9;
+    };
+};
+PKMN_OFFSET_ASSERT(ClientWebSocketDriver::ClientWebSocket, field_10, 0x10);
+PKMN_OFFSET_ASSERT(ClientWebSocketDriver::ClientWebSocket, field_e9, 0xe9);
+
+// 0x7101617ca0
+u32 ClientWebSocketDriver::ClientWebSocket::vf13(void* buffer, size_t size, u64* received, u32 flags) {
+    if (vf18() == -1) {
+        return 1;
+    }
+    if (!(flags & 1) && !field_e9) {
+        Unk_1616da0_PollEntry entry = {this, 1, 0};
+        if (!Unk_1616da0(&entry, 1, 100)) {
+            return 2;
+        }
+    }
+    return Unk_1629f50(field_10, buffer, size, received);
+}
+
+}  // namespace nex
+}  // namespace nn
