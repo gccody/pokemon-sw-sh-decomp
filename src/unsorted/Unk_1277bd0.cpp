@@ -10,7 +10,11 @@ struct Unk_12786c0_arg1;
 struct Unk_12786d0;
 struct Unk_12786d0_arg1;
 struct Unk_23f4660;
-namespace nn { namespace os { struct LightEventType; } }
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -37,7 +41,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -133,7 +138,11 @@ struct Unk_2427960 {
 };
 bool Unk_e807d0(Unk_23f4660*);
 void Unk_e80580(u64, u32, bool);
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_126cb10(void*, void*);
 void Unk_126cb20_update();
@@ -148,7 +157,8 @@ void Unk_12786d0_set(const Unk_12786d0*, Unk_12786d0_arg1*);
 
 template <class T0>
 inline void Unk_Part0(T0& p6) {
-    Unk_23d4470_Callable l0(&Unk_126cb10, &Unk_126cb20_update, &Unk_126cb30_set, &Unk_126cb40_set, Unk_Captures<u32>{0});
+    Unk_23d4470_Callable l0(&Unk_126cb10, &Unk_126cb20_update, &Unk_126cb30_set, &Unk_126cb40_set,
+                            Unk_Captures<u32>{0});
     p6->Unk_1127d00(0x235cabb6df3dbe20, l0, false);
 }
 
@@ -186,13 +196,15 @@ void Unk_1277bd0(void* a0) {
     Unk_1127d00_Owner* p6 = p3->field_10;
     u64 r4 = nn::os::GetCurrentThread();
     u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&p6->field_70, &c0, r4, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b0 = __atomic_compare_exchange_n(&p6->field_70, &c0, r4, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b0) {
         bool b1;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p6->field_64));
             u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&p6->field_70, &c1, r4, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&p6->field_70, &c1, r4, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
     Unk_Part0(p6);
@@ -214,17 +226,20 @@ void Unk_1277bd0(void* a0) {
     Unk_1127d00_Owner* p10 = p9->field_60;
     u64 r6 = nn::os::GetCurrentThread();
     u64 c2 = 0;
-    bool b2 = __atomic_compare_exchange_n(&p10->field_70, &c2, r6, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b2 = __atomic_compare_exchange_n(&p10->field_70, &c2, r6, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b2) {
         bool b3;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p10->field_64));
             u64 c3 = 0;
-            b3 = __atomic_compare_exchange_n(&*&p10->field_70, &c3, r6, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b3 = __atomic_compare_exchange_n(&*&p10->field_70, &c3, r6, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b3);
     }
     {
-        Unk_23d4470_Callable l1(&Unk_12786a0, &Unk_12786b0_update, &Unk_12786c0_set, &Unk_12786d0_set, Unk_Captures<u64>{r5});
+        Unk_23d4470_Callable l1(&Unk_12786a0, &Unk_12786b0_update, &Unk_12786c0_set,
+                                &Unk_12786d0_set, Unk_Captures<u64>{r5});
         p10->Unk_1127d00(0xdaef13b63d78cbff, l1, false);
     }
     __atomic_exchange_n(&*&p10->field_70, 0, __ATOMIC_RELEASE);
@@ -243,17 +258,20 @@ void Unk_1277bd0(void* a0) {
     Unk_1127d00_Owner* p14 = p11->field_10;
     u64 r9 = nn::os::GetCurrentThread();
     u64 c4 = 0;
-    bool b4 = __atomic_compare_exchange_n(&p14->field_70, &c4, r9, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b4 = __atomic_compare_exchange_n(&p14->field_70, &c4, r9, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b4) {
         bool b5;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p14->field_64));
             u64 c5 = 0;
-            b5 = __atomic_compare_exchange_n(&*&p14->field_70, &c5, r9, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b5 = __atomic_compare_exchange_n(&*&p14->field_70, &c5, r9, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b5);
     }
     {
-        Unk_23d4470_Callable l2(&Unk_126cb10, &Unk_126cb20_update, &Unk_126cb30_set, &Unk_126cb40_set, Unk_Captures<u32>{0});
+        Unk_23d4470_Callable l2(&Unk_126cb10, &Unk_126cb20_update, &Unk_126cb30_set,
+                                &Unk_126cb40_set, Unk_Captures<u32>{0});
         p14->Unk_1127d00(0x9768a06fda32b367, l2, false);
     }
     __atomic_exchange_n(&*&p14->field_70, 0, __ATOMIC_RELEASE);

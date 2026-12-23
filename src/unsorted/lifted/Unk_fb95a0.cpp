@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_27e2174_Data {
     u32 field_0;
@@ -68,7 +68,11 @@ PKMN_OFFSET_ASSERT(Unk_27e2174_Data, field_19c, 0x19c);
 PKMN_OFFSET_ASSERT(Unk_27e2174_Data, field_1a4, 0x1a4);
 PKMN_OFFSET_ASSERT(Unk_27e2174_Data, field_1ac, 0x1ac);
 PKMN_OFFSET_ASSERT(Unk_27e2174_Data, field_1b4, 0x1b4);
-namespace nn { namespace ldn { u32 MakeIpv4Address(u8, u8, u8, u8); }}
+namespace nn {
+namespace ldn {
+u32 MakeIpv4Address(u8, u8, u8, u8);
+}
+}  // namespace nn
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_fb9430(void*) __attribute__((visibility("hidden")));
 extern Unk_27e2174_Data Unk_27e2174 __attribute__((visibility("hidden")));
@@ -84,11 +88,13 @@ void Unk_fb95a0() {
     Unk_27e2174.field_c = 0;
     Unk_27e2174.field_14 = static_cast<u32>(-1);
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x3c) = 0xfd67dd1c92f2acc5;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x44) = "bin/archive/field/resident/skybox.gfpak";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x44) =
+        "bin/archive/field/resident/skybox.gfpak";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x4c) = 0x27;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x54) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x5c) = 0x8e7c2d7d3d5200b3;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x64) = "bin/field/model/buildmodel/skybox_01/";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x64) =
+        "bin/field/model/buildmodel/skybox_01/";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x6c) = 0x25;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x74) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x7c) = 0xa59fad1cba51fa67;
@@ -96,43 +102,54 @@ void Unk_fb95a0() {
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x8c) = 9;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x94) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x9c) = 0x72608583c0b2a1fb;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xa4) = "bin/archive/field/model/unit_obj_door_pc_01.gfpak";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xa4) =
+        "bin/archive/field/model/unit_obj_door_pc_01.gfpak";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xac) = 0x31;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xb4) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xbc) = 0x92e4e49d56f6b4bd;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xc4) = "bin/field/model/unit_obj/unit_obj_door_pc_01/";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xc4) =
+        "bin/field/model/unit_obj/unit_obj_door_pc_01/";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xcc) = 0x2d;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xd4) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xdc) = 0x16efccb44ccb1e24;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xe4) = "unit_obj_door_pc_01";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xe4) =
+        "unit_obj_door_pc_01";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xec) = 0x13;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xfc) = 0xebee1432c2d9065c;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0xf4) = 0;
-    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_104)) = "bin/archive/field/model/unit_obj_itemred01.gfpak";
+    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_104)) =
+        "bin/archive/field/model/unit_obj_itemred01.gfpak";
     *reinterpret_cast<u64*>(Unk_27e2174.field_10c) = 0x30;
     *reinterpret_cast<u64*>(Unk_27e2174.field_114) = 0;
     *reinterpret_cast<u64*>(Unk_27e2174.field_11c) = 0xed1d0d151995eac4;
-    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_124)) = "bin/field/model/unit_obj/unit_obj_itemred01/";
+    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_124)) =
+        "bin/field/model/unit_obj/unit_obj_itemred01/";
     *reinterpret_cast<u64*>(Unk_27e2174.field_12c) = 0x2c;
     *reinterpret_cast<u64*>(Unk_27e2174.field_134) = 0;
     u64* p0 = reinterpret_cast<u64*>(Unk_27e2174.field_13c);
     *p0 = 0x664123dd0391a54f;
-    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_144)) = "unit_obj_itemred01";
+    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_144)) =
+        "unit_obj_itemred01";
     *reinterpret_cast<u64*>(Unk_27e2174.field_14c) = 0x12;
     *reinterpret_cast<u64*>(Unk_27e2174.field_154) = 0;
     *reinterpret_cast<u64*>(Unk_27e2174.field_15c) = 0xf035e7b1b108d70d;
-    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_164)) = "bin/archive/field/model/unit_obj_itemyel01.gfpak";
+    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_164)) =
+        "bin/archive/field/model/unit_obj_itemyel01.gfpak";
     *reinterpret_cast<u64*>(Unk_27e2174.field_16c) = 0x30;
     *reinterpret_cast<u64*>(Unk_27e2174.field_174) = 0;
     *reinterpret_cast<u64*>(Unk_27e2174.field_17c) = 0x569cd2804fa1ce0b;
-    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_184)) = "bin/field/model/unit_obj/unit_obj_itemyel01/";
+    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_184)) =
+        "bin/field/model/unit_obj/unit_obj_itemyel01/";
     *reinterpret_cast<u64*>(Unk_27e2174.field_18c) = 0x2c;
     *reinterpret_cast<u64*>(Unk_27e2174.field_194) = 0;
     *reinterpret_cast<u64*>(Unk_27e2174.field_19c) = 0xd62ee1bfd5ca2bb2;
-    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_1a4)) = "unit_obj_itemyel01";
+    *const_cast<const char**>(reinterpret_cast<char**>(Unk_27e2174.field_1a4)) =
+        "unit_obj_itemyel01";
     *reinterpret_cast<u64*>(Unk_27e2174.field_1ac) = 0x12;
     *reinterpret_cast<u64*>(Unk_27e2174.field_1b4) = 0;
     __cxa_atexit(reinterpret_cast<void (*)(void*)>(&Unk_fb9430), nullptr, &__dso_handle);
-    *reinterpret_cast<float32x4_t*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x1c) = float32x4_t{2e+04f, 0.0f, 2e+04f, 0.0f};
-    *reinterpret_cast<float32x4_t*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x2c) = float32x4_t{0.0f, -9e+01f, 0.0f, 0.0f};
+    *reinterpret_cast<float32x4_t*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x1c) =
+        float32x4_t{2e+04f, 0.0f, 2e+04f, 0.0f};
+    *reinterpret_cast<float32x4_t*>(reinterpret_cast<u8*>(&Unk_27e2174) + 0x2c) =
+        float32x4_t{0.0f, -9e+01f, 0.0f, 0.0f};
 }

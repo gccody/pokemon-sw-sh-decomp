@@ -1,17 +1,24 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_ce0570_Table;
 struct Unk_ce0570_Table_2;
 struct Unk_ce0570_Table_2 : flatbuffers::Table {
-    const flatbuffers::Vector<s16>* field_4() const { return GetPointer<const flatbuffers::Vector<s16>*>(4); }
+    const flatbuffers::Vector<s16>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<s16>*>(4);
+    }
 };
 struct Unk_ce0570_Table : flatbuffers::Table {
-    const flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String>>* field_4() const { return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String>>*>(4); }
+    const flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String>>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<flatbuffers::String>>*>(4);
+    }
 };
 struct Unk_ce0570_Self_68_190;
 struct Unk_ce0570_Self_68 {
@@ -46,10 +53,17 @@ const char* Unk_ce0570(void* a0, void* a1, u32 a2, u32 a3, u32 a4) {
     }
     if (a2 <= 2) {
         s32 v5 = *p1_;
-        u16 v6 = reinterpret_cast<u16*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(reinterpret_cast<u64>(p1_) - v5)) + 0x10)[a2];
+        u16 v6 = reinterpret_cast<u16*>(
+            reinterpret_cast<u8*>(reinterpret_cast<void*>(reinterpret_cast<u64>(p1_) - v5)) +
+            0x10)[a2];
         u32* p0 = reinterpret_cast<u32*>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(v6));
         u32 v7 = *p0;
-        const Unk_ce0570_Table_2* p1 = flatbuffers::GetRoot<Unk_ce0570_Table_2>(reinterpret_cast<void*>(reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x4>*>(reinterpret_cast<u8*>(p0) + static_cast<u64>(v7)) + static_cast<u32>(v4)) + 4));
+        const Unk_ce0570_Table_2* p1 =
+            flatbuffers::GetRoot<Unk_ce0570_Table_2>(reinterpret_cast<void*>(
+                reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x4>*>(reinterpret_cast<u8*>(p0) +
+                                                                         static_cast<u64>(v7)) +
+                                      static_cast<u32>(v4)) +
+                4));
         if (p1 != nullptr) {
             const flatbuffers::Vector<s16>* p2 = p1->field_4();
             Unk_ce0570_Self_68* p3 = self->field_68;

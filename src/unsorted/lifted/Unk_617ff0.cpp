@@ -1,14 +1,19 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -88,7 +93,11 @@ PKMN_OFFSET_ASSERT(Unk_617ff0_Self_368_0_0, field_1dc, 0x1dc);
 extern u32 Unk_2771620;
 void Unk_61b200(void*, void*, void*, void*);
 void Unk_619f00(void*, void*, void*, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -139,7 +148,7 @@ void Unk_617ff0(void* a0, void* a1, void* a2) {
     p1 = self->field_368;
     if (p1 == self->field_370) {
         v0 = 0;
-        label0:;
+    label0:;
         p2 = self->field_370[-1].field_0;
         p3 = self->field_370[-1].field_8;
         if (p2 != p3) {

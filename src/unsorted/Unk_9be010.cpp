@@ -91,7 +91,8 @@ struct Unk_Pair {
 void Unk_9be010(void* a0, void* a1) {
     Unk_9be010_Self* self = static_cast<Unk_9be010_Self*>(a0);
     Unk_9be010_Arg1* p1_ = static_cast<Unk_9be010_Arg1*>(a1);
-    *reinterpret_cast<Unk_Pair*>(&p1_->field_0) = *reinterpret_cast<const Unk_Pair*>(&self->field_0);
+    *reinterpret_cast<Unk_Pair*>(&p1_->field_0) =
+        *reinterpret_cast<const Unk_Pair*>(&self->field_0);
     p1_->field_10 = nullptr;
     p1_->field_18 = 0xcbf29ce484222645;
     p1_->field_20 = "";

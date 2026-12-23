@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 #include <new>
 
 struct Unk_d20850_Request;
@@ -190,9 +190,9 @@ struct Unk_23dcdd0 {
 };
 struct Unk_23dd820 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
+        return &type;
+    }
 };
 bool Unk_d206a0(void*, void*);
 bool Unk_d33f90(void*, void*);
@@ -216,7 +216,9 @@ bool Unk_d20850(const s64& a0, const Unk_d20850_Request& a1) {
         p5 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&p4->field_50);
         void* r0 = p5->vf0();
         Unk_239a418_Type* p6 = Unk_23dd820::Unk_GetType();
-        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), p6) && reinterpret_cast<Unk_d20850_S0*>(reinterpret_cast<u8*>(p5) - 0x50)->field_1a0 == *reinterpret_cast<u64*>(const_cast<s64*>(&a0))) {
+        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), p6) &&
+            reinterpret_cast<Unk_d20850_S0*>(reinterpret_cast<u8*>(p5) - 0x50)->field_1a0 ==
+                *reinterpret_cast<u64*>(const_cast<s64*>(&a0))) {
             Unk_27d6158_Data_0_b0_0* p7 = *p3;
             if (!p7->vf17()) {
                 break;
@@ -226,9 +228,11 @@ bool Unk_d20850(const s64& a0, const Unk_d20850_Request& a1) {
             p3 = p3 + 1;
         }
     }
-    Unk_d20850_S1* p8 = reinterpret_cast<Unk_d20850_S2*>(reinterpret_cast<u8*>(p5) - 0x50)->field_48;
+    Unk_d20850_S1* p8 =
+        reinterpret_cast<Unk_d20850_S2*>(reinterpret_cast<u8*>(p5) - 0x50)->field_48;
     u64 v0 = p8->field_10;
-    reinterpret_cast<void (*)(void*)>(v0)(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p5) - 0x50) + 0x48);
+    reinterpret_cast<void (*)(void*)>(v0)(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p5) - 0x50) +
+                                          0x48);
     u64 v1 = reinterpret_cast<Unk_d20850_S3*>(reinterpret_cast<u8*>(p5) - 0x50)->field_4b8;
     Unk_d20850_Localc0 l0;
     l0.field_0 = v1;
@@ -257,22 +261,28 @@ bool Unk_d20850(const s64& a0, const Unk_d20850_Request& a1) {
         l0.field_58 = v11 ^ 1;
         u8 v12 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_34;
         l0.field_59 = v12;
-        u32 v13 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_30;
+        u32 v13 =
+            reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_30;
         l0.field_5c = 0;
         l0.field_60 = v13;
         l0.field_64 = 0;
         l0.field_68 = v13;
         u32 v14 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_0;
         l0.field_50 = v14;
-        u32 v15 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_28;
+        u32 v15 =
+            reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_28;
         l0.field_54 = v15;
         u64 v16 = reinterpret_cast<Unk_d20850_S8*>(reinterpret_cast<u8*>(p5) - 0x50)->field_4b8;
-        new (&l1) Unk_d20850_Locale8(Unk_d34070(Unk_Temporary(static_cast<u64>(v16)), Unk_Temporary(static_cast<u64>(reinterpret_cast<Unk_d20850_S9*>(reinterpret_cast<u8*>(p5) - 0x50)->field_4c0))));
+        new (&l1) Unk_d20850_Locale8(Unk_d34070(
+            Unk_Temporary(static_cast<u64>(v16)),
+            Unk_Temporary(static_cast<u64>(
+                reinterpret_cast<Unk_d20850_S9*>(reinterpret_cast<u8*>(p5) - 0x50)->field_4c0))));
         void* p9 = reinterpret_cast<Unk_d20850_S10*>(reinterpret_cast<u8*>(p5) - 0x50)->field_1f8;
         u64 v17 = reinterpret_cast<Unk_d20850_S9*>(reinterpret_cast<u8*>(p5) - 0x50)->field_4c0;
         if (p9 != nullptr) {
             u64 v18 = reinterpret_cast<u64>(p5) - 0x50;
-            Unk_d2d770(reinterpret_cast<void*>(reinterpret_cast<u64>(p5) - 0x50 + 0x200), p9, v18, &l0, &l1);
+            Unk_d2d770(reinterpret_cast<void*>(reinterpret_cast<u64>(p5) - 0x50 + 0x200), p9, v18,
+                       &l0, &l1);
             v19 = true;
         } else {
             v19 = true;
@@ -280,6 +290,8 @@ bool Unk_d20850(const s64& a0, const Unk_d20850_Request& a1) {
     } else {
         v19 = Unk_d206a0(const_cast<s64*>(&a0), const_cast<Unk_d20850_Request*>(&a1));
     }
-    reinterpret_cast<Unk_d20850_S11*>(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p5) - 0x50) + 0x48)->vf3();
+    reinterpret_cast<Unk_d20850_S11*>(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p5) - 0x50) +
+                                      0x48)
+        ->vf3();
     return v19;
 }

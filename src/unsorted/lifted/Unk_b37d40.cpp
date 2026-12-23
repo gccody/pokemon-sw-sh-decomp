@@ -5,7 +5,8 @@
 #include <new>
 
 struct Unk_239a418;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -23,7 +24,8 @@ inline void Unk_Release(T*& slot) {
     }
 }
 struct Unk_b37d40_Arg1_0;
-template <> struct Unk_239a418_Ref<Unk_239a418> {
+template <>
+struct Unk_239a418_Ref<Unk_239a418> {
     Unk_239a418_Ref() {}
     Unk_239a418_Ref(const Unk_239a418_Ref&);
     ~Unk_239a418_Ref();

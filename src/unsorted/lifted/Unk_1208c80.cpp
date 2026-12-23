@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <string.h>
 #include <types.h>
 #include <new>
-#include <string.h>
 
 struct Unk_120dcf0;
 struct Unk_120dcf0_arg1;
@@ -86,7 +86,12 @@ struct Unk_Holds<A, B, C> {
     C c;
 };
 template <class... T>
-inline void Unk_Hold(Unk_Callable* self, void* call, void* dispose, void* copy, void* move, T... held) {
+inline void Unk_Hold(Unk_Callable* self,
+                     void* call,
+                     void* dispose,
+                     void* copy,
+                     void* move,
+                     T... held) {
     self->~Unk_Callable();
     new (self->field_20) Unk_Holds<T...>{held...};
     self->field_0 = reinterpret_cast<u64>(call);
@@ -111,7 +116,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -187,7 +193,13 @@ struct Unk_2423168_b8 {
 struct Unk_2423168_c0 {
     virtual void vfc0_0();
 };
-struct Unk_2423168 : Unk_2423168_0, Unk_2423168_48, Unk_2423168_50, Unk_2423168_78, Unk_2423168_80, Unk_2423168_b8, Unk_2423168_c0 {
+struct Unk_2423168 : Unk_2423168_0,
+                     Unk_2423168_48,
+                     Unk_2423168_50,
+                     Unk_2423168_78,
+                     Unk_2423168_80,
+                     Unk_2423168_b8,
+                     Unk_2423168_c0 {
     virtual void vf11();
     ~Unk_2423168();
     u8 _c8[0x8];
@@ -212,9 +224,9 @@ struct Unk_27d1078 {
 };
 struct Unk_2423578 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x40];
@@ -321,7 +333,10 @@ void Unk_2423168::vf11() {
                 p10 = nullptr;
             }
             memcpy(p10->field_90, reinterpret_cast<const void*>(field_1d0), 0x2a4);
-            Unk_Hold(&field_d0, reinterpret_cast<void*>(&Unk_120dc20), reinterpret_cast<void*>(&Unk_120dce0_update), reinterpret_cast<void*>(&Unk_120dcf0_set), reinterpret_cast<void*>(&Unk_120dd00_set), this);
+            Unk_Hold(&field_d0, reinterpret_cast<void*>(&Unk_120dc20),
+                     reinterpret_cast<void*>(&Unk_120dce0_update),
+                     reinterpret_cast<void*>(&Unk_120dcf0_set),
+                     reinterpret_cast<void*>(&Unk_120dd00_set), this);
             return;
         }
     }

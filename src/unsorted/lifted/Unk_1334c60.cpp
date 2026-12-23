@@ -1,15 +1,18 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_16305b0;
 struct Unk_67bdb0;
 struct Unk_67bdd0;
-namespace nn { namespace nex { struct String; } }
+namespace nn {
+namespace nex {
+struct String;
+}
+}  // namespace nn
 struct Unk_1334c60_Self_80_48 {
     virtual void vf0();
     virtual void vf1();
@@ -118,7 +121,9 @@ bool Unk_1334c60(void* a0) {
             Unk_1334c60_S0 l1;
             memset(&l1, 0, 0x100);
             void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(self->field_80));
-            Unk_67c7e0(reinterpret_cast<char*>(&l1), 0x100, static_cast<const u16*>(r2), static_cast<u64>(Unk_67bdd0_getField78(reinterpret_cast<const Unk_67bdd0*>(self->field_80))));
+            Unk_67c7e0(reinterpret_cast<char*>(&l1), 0x100, static_cast<const u16*>(r2),
+                       static_cast<u64>(Unk_67bdd0_getField78(
+                           reinterpret_cast<const Unk_67bdd0*>(self->field_80))));
             void* r3 = Unk_105b2c0_get();
             nn::nex::String l2;
             new (&l2) Unk_23a2630;

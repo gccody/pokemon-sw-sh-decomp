@@ -12,7 +12,8 @@ struct Unk_1147c60;
 struct Unk_1147c60_arg1;
 struct Unk_1147fe0;
 struct Unk_1147fe0_arg1;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -82,7 +83,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -143,7 +145,8 @@ inline T* Unk_LockWith(void* ptr) {
     do {
         if (!Unk_IsKind(handle->type, GetType()))
             return nullptr;
-        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             u8* object = handle->object;
             return object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
         }
@@ -203,7 +206,8 @@ struct Unk_1144eb0_S0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1144eb0_S0, field_48, 0x48);
-template <class T0> Unk_239a418_Ref<T0> Unk_113e530();
+template <class T0>
+Unk_239a418_Ref<T0> Unk_113e530();
 bool Unk_1144590(void*);
 Unk_239a418_Type* Unk_1146270();
 void Unk_113f1d0(void*, void*);
@@ -245,7 +249,11 @@ bool Unk_1143d70(void* a0, u32 a1) {
             } else {
                 p3 = nullptr;
             }
-            Unk_113f1d0(p3, Unk_Temporary(Unk_23d4470_Callable(&Unk_1147c90, &Unk_1147f30, &Unk_1147f80, &Unk_1147fe0_set, Unk_Captures<u32, Unk_239a418_Ref<void>, Unk_239a418_Ref<void>>{a1, Unk_239a418_Ref<void>(*self), Unk_239a418_Ref<void>(l0.m_ptr)})));
+            Unk_113f1d0(
+                p3, Unk_Temporary(Unk_23d4470_Callable(
+                        &Unk_1147c90, &Unk_1147f30, &Unk_1147f80, &Unk_1147fe0_set,
+                        Unk_Captures<u32, Unk_239a418_Ref<void>, Unk_239a418_Ref<void>>{
+                            a1, Unk_239a418_Ref<void>(*self), Unk_239a418_Ref<void>(l0.m_ptr)})));
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_1143d70_S1*>(&p3->field_48)->vf3();
                 v0 = true;
@@ -278,7 +286,11 @@ bool Unk_11443c0(void* a0, u32 a1) {
             } else {
                 p3 = nullptr;
             }
-            Unk_113f1d0(p3, Unk_Temporary(Unk_23d4470_Callable(&Unk_1147170, &Unk_1147420, &Unk_11474f0, &Unk_1147550_set, Unk_Captures<Unk_239a418_Ref<void>, u32, Unk_239a418_Ref<void>>{Unk_239a418_Ref<void>(*self), a1, Unk_239a418_Ref<void>(l0.m_ptr)})));
+            Unk_113f1d0(
+                p3, Unk_Temporary(Unk_23d4470_Callable(
+                        &Unk_1147170, &Unk_1147420, &Unk_11474f0, &Unk_1147550_set,
+                        Unk_Captures<Unk_239a418_Ref<void>, u32, Unk_239a418_Ref<void>>{
+                            Unk_239a418_Ref<void>(*self), a1, Unk_239a418_Ref<void>(l0.m_ptr)})));
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_11443c0_S1*>(&p3->field_48)->vf3();
                 v0 = true;
@@ -311,7 +323,11 @@ bool Unk_1144ce0(void* a0, u32 a1) {
             } else {
                 p3 = nullptr;
             }
-            Unk_113f1d0(p3, Unk_Temporary(Unk_23d4470_Callable(&Unk_1147580, &Unk_1147820, &Unk_1147870, &Unk_11478d0_set, Unk_Captures<Unk_239a418_Ref<void>, u32, Unk_239a418_Ref<void>>{Unk_239a418_Ref<void>(*self), a1, Unk_239a418_Ref<void>(l0.m_ptr)})));
+            Unk_113f1d0(
+                p3, Unk_Temporary(Unk_23d4470_Callable(
+                        &Unk_1147580, &Unk_1147820, &Unk_1147870, &Unk_11478d0_set,
+                        Unk_Captures<Unk_239a418_Ref<void>, u32, Unk_239a418_Ref<void>>{
+                            Unk_239a418_Ref<void>(*self), a1, Unk_239a418_Ref<void>(l0.m_ptr)})));
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_1144ce0_S1*>(&p3->field_48)->vf3();
                 v0 = true;
@@ -344,7 +360,11 @@ bool Unk_1144eb0(void* a0, u32 a1) {
             } else {
                 p3 = nullptr;
             }
-            Unk_113f1d0(p3, Unk_Temporary(Unk_23d4470_Callable(&Unk_1147900, &Unk_1147bb0, &Unk_1147c00, &Unk_1147c60_set, Unk_Captures<Unk_239a418_Ref<void>, u32, Unk_239a418_Ref<void>>{Unk_239a418_Ref<void>(*self), a1, Unk_239a418_Ref<void>(l0.m_ptr)})));
+            Unk_113f1d0(
+                p3, Unk_Temporary(Unk_23d4470_Callable(
+                        &Unk_1147900, &Unk_1147bb0, &Unk_1147c00, &Unk_1147c60_set,
+                        Unk_Captures<Unk_239a418_Ref<void>, u32, Unk_239a418_Ref<void>>{
+                            Unk_239a418_Ref<void>(*self), a1, Unk_239a418_Ref<void>(l0.m_ptr)})));
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_1144eb0_S1*>(&p3->field_48)->vf3();
                 v0 = true;

@@ -108,71 +108,71 @@ bool Unk_1402080(void* a0) {
     Unk_24ba5a8_Data_0_b8_1d0* p6;
     v0 = self->field_68;
     switch (v0) {
-    case 0: {
-        if (!Unk_13fc250(self->field_90)) {
-            return false;
-        }
-        if (self->field_98 != 0) {
-            p0 = Unk_27d6158;
-            r0 = p0->vf13(1);
-            if (r0 || p0->vf8() || p0->vf10()) {
+        case 0: {
+            if (!Unk_13fc250(self->field_90)) {
                 return false;
             }
-        }
-        ++self->field_68;
-        p1 = &self->field_90;
+            if (self->field_98 != 0) {
+                p0 = Unk_27d6158;
+                r0 = p0->vf13(1);
+                if (r0 || p0->vf8() || p0->vf10()) {
+                    return false;
+                }
+            }
+            ++self->field_68;
+            p1 = &self->field_90;
         label0:;
-        Unk_13fbf90(*p1);
-        new (&l0) Unk_1402080_Local38(Unk_13fc060(*p1));
-        p2 = l0.field_0;
-        if (p2 != nullptr) {
-            reinterpret_cast<Unk_1402080_Local38_0_48*>(&p2->field_48)->vf3();
+            Unk_13fbf90(*p1);
+            new (&l0) Unk_1402080_Local38(Unk_13fc060(*p1));
+            p2 = l0.field_0;
+            if (p2 != nullptr) {
+                reinterpret_cast<Unk_1402080_Local38_0_48*>(&p2->field_48)->vf3();
+                return false;
+            }
+            ++self->field_68;
             return false;
         }
-        ++self->field_68;
-        return false;
-    }
-    case 1: {
-        p1 = &self->field_90;
-        goto label0;
-    }
-    case 2: {
-        p3 = Unk_24ba5a8->field_b8;
-        if (p3 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p3->field_48)->vf2();
+        case 1: {
+            p1 = &self->field_90;
+            goto label0;
         }
-        p4 = p3->field_1d0;
-        if (p4 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p4->field_48)->vf2();
+        case 2: {
+            p3 = Unk_24ba5a8->field_b8;
+            if (p3 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p3->field_48)->vf2();
+            }
+            p4 = p3->field_1d0;
+            if (p4 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p4->field_48)->vf2();
+            }
+            r1 = Unk_1402e00(p4);
+            if (p4 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p4->field_48)->vf3();
+            }
+            reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p3->field_48)->vf3();
+            if (!r1) {
+                return false;
+            }
+            ++self->field_68;
         }
-        r1 = Unk_1402e00(p4);
-        if (p4 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p4->field_48)->vf3();
+        case 3: {
+            p5 = Unk_24ba5a8->field_b8;
+            if (p5 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p5->field_48)->vf2();
+            }
+            p6 = p5->field_1d0;
+            if (p6 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p6->field_48)->vf2();
+            }
+            Unk_1402fa0(p6);
+            Unk_1402d50(p6);
+            p5->field_350 = 1;
+            if (p6 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p6->field_48)->vf3();
+            }
+            reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p5->field_48)->vf3();
         }
-        reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p3->field_48)->vf3();
-        if (!r1) {
-            return false;
-        }
-        ++self->field_68;
-    }
-    case 3: {
-        p5 = Unk_24ba5a8->field_b8;
-        if (p5 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p5->field_48)->vf2();
-        }
-        p6 = p5->field_1d0;
-        if (p6 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p6->field_48)->vf2();
-        }
-        Unk_1402fa0(p6);
-        Unk_1402d50(p6);
-        p5->field_350 = 1;
-        if (p6 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_b8_1d0_48*>(&p6->field_48)->vf3();
-        }
-        reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p5->field_48)->vf3();
-    }
-    default:
-        return true;
+        default:
+            return true;
     }
 }

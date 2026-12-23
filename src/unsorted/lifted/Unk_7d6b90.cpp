@@ -40,7 +40,10 @@ bool Unk_7d6b90(void* a0, void* a1, u64, u8 a3) {
     u32 v0 = a3;
     bool r0 = Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x4000);
     u32 v1;
-    if (r0 || Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x400) || Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x800) || Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x1000) || Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x80000)) {
+    if (r0 || Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x400) ||
+        Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x800) ||
+        Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x1000) ||
+        Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x80000)) {
         Unk_8aabb0(a1, 1, 0x1db);
     } else {
         if (Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(self->field_58)) == 2) {
@@ -53,13 +56,20 @@ bool Unk_7d6b90(void* a0, void* a1, u64, u8 a3) {
                     Unk_8aabb0(a1, 1, 0x4e);
                 } else {
                     u32 r1 = Unk_7c58b0_get(static_cast<const Unk_7c58b0*>(self->field_58));
-                    if (r1 == 0 && Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(self->field_58)) == 1 && Unk_Flag<0, 0xff>(Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_70))), 1)))) >= 2) {
+                    if (r1 == 0 &&
+                        Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(self->field_58)) ==
+                            1 &&
+                        Unk_Flag<0, 0xff>(Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(
+                            Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(
+                                           static_cast<const Unk_7fe1d0*>(self->field_70))),
+                                       1)))) >= 2) {
                         Unk_8aabb0(a1, 1, 0x4d);
                     } else {
                         if (Unk_7d6ac0(self)) {
                             Unk_8aabb0(a1, 1, 0x50);
                         } else {
-                            if (Unk_7c58b0_get(static_cast<const Unk_7c58b0*>(self->field_58)) != 0) {
+                            if (Unk_7c58b0_get(static_cast<const Unk_7c58b0*>(self->field_58)) !=
+                                0) {
                                 return true;
                             }
                             void* r2 = Unk_7d6d40(self);

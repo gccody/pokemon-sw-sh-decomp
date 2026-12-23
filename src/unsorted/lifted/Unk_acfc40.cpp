@@ -49,43 +49,44 @@ void Unk_acfc40(void* a0, u32 a1, void* a2) {
     Unk_acfc40_Self_5f8_2e8* p5;
     void* p6;
     Unk_acfc40_Self_5f8_2e8* p7;
-    label0:;
+label0:;
     if (a1 == 1) {
-        label1:;
+    label1:;
         v0 = 0xf46b125776a582c9;
-        label2:;
+    label2:;
         p0 = self->field_5e0;
         l0 = v0;
         p1 = self->field_5f8->field_2e8;
         if (p1 != nullptr) {
-            label3:;
+        label3:;
             reinterpret_cast<Unk_acfc40_Self_5f8_2e8_48*>(&p1->field_48)->vf2();
         }
-        label4:;
+    label4:;
         Unk_67d450(static_cast<Unk_239a418*>(p0), &l0, reinterpret_cast<Unk_239a418*>(p1));
         if (p1 != nullptr) {
-            label5:;
+        label5:;
             reinterpret_cast<Unk_acfc40_Self_5f8_2e8_48*>(&p1->field_48)->vf3();
         }
-        label6:;
+    label6:;
         p2 = self->field_100;
         p3 = self->field_5f8->field_2e8;
         if (p3 != nullptr) {
-            label7:;
+        label7:;
             reinterpret_cast<Unk_acfc40_Self_5f8_2e8_48*>(&p3->field_48)->vf2();
         }
-        label8:;
-        Unk_e83ac0(p2, static_cast<const char*>(a2), Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p3)), 0xa);
+    label8:;
+        Unk_e83ac0(p2, static_cast<const char*>(a2),
+                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p3)), 0xa);
         if (p3 != nullptr) {
-            label9:;
+        label9:;
             reinterpret_cast<Unk_acfc40_Self_5f8_2e8_48*>(&p3->field_48)->vf3();
         }
-        label10:;
+    label10:;
         return;
     }
-    label11:;
+label11:;
     if (a1 == 0) {
-        label12:;
+    label12:;
         v0 = 0xc595123f69540716;
         p4 = self->field_5e0;
         l0 = v0;
@@ -103,7 +104,8 @@ void Unk_acfc40(void* a0, u32 a1, void* a2) {
     if (p7 != nullptr) {
         reinterpret_cast<Unk_acfc40_Self_5f8_2e8_48*>(&p7->field_48)->vf2();
     }
-    Unk_e83ac0(p6, static_cast<const char*>(a2), Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p7)), 0xa);
+    Unk_e83ac0(p6, static_cast<const char*>(a2),
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p7)), 0xa);
     if (p7 != nullptr) {
         reinterpret_cast<Unk_acfc40_Self_5f8_2e8_48*>(&p7->field_48)->vf3();
     }

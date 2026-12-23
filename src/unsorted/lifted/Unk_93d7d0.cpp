@@ -5,7 +5,8 @@
 
 struct Unk_23f4660;
 struct Unk_ee72b0_Owner;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -50,7 +51,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -124,7 +126,8 @@ struct Unk_5cfad0_Literal {
 };
 struct Unk_239a418;
 struct Unk_790260_Owner {
-    template <class T0> Unk_239a418_Ref<T0> Unk_790140(Unk_239a418_Ref<Unk_239a418>, Unk_23f4660*, const char*);
+    template <class T0>
+    Unk_239a418_Ref<T0> Unk_790140(Unk_239a418_Ref<Unk_239a418>, Unk_23f4660*, const char*);
     u64 _0[0xb];
     Unk_239a418* field_58;
 };
@@ -210,9 +213,11 @@ void Unk_93d7d0(void* a0) {
         Unk_239a418_Ref<Unk_93d7d0_Local60_0> l0 = Unk_78f150(self);
         Unk_24ba5a8_Data_0* p0 = Unk_24ba5a8;
         Unk_93d7d0_Local60_0* p1 = l0.m_ptr;
-        Unk_239a418_Ref<Unk_24ba5a8_Data_0_88> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_88>&>(p0->field_88));
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_88> p2(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_88>&>(p0->field_88));
         {
-            Unk_239a418_Ref<Unk_93d7d0_Local38_0> l1 = Unk_ee78c0(reinterpret_cast<const Unk_ee72b0_Owner*>(p2.m_ptr));
+            Unk_239a418_Ref<Unk_93d7d0_Local38_0> l1 =
+                Unk_ee78c0(reinterpret_cast<const Unk_ee72b0_Owner*>(p2.m_ptr));
             Unk_Share(p1->field_58, l1.m_ptr);
         }
     }
@@ -228,13 +233,15 @@ void Unk_93d7d0(void* a0) {
         }
     }
     Unk_790260_Owner* p6 = self->field_548;
-    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23c0448>, p6, p6->field_58, nullptr, "StartingDemoView");
+    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23c0448>, p6, p6->field_58, nullptr,
+              "StartingDemoView");
     Unk_790260_Owner* p7 = self->field_548;
     Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23c0158>, p7, p7->field_58, nullptr, "MessageView");
     Unk_790260_Owner* p8 = self->field_548;
     Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23c0268>, p8, p8->field_58, nullptr, "TalkView");
     Unk_790260_Owner* p9 = self->field_548;
-    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23c0790>, p9, p9->field_58, nullptr, "RemainTimeView");
+    Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23c0790>, p9, p9->field_58, nullptr,
+              "RemainTimeView");
     r1->field_98 = self;
     r1->field_a0 = r1;
     r1->field_a8 = r0;

@@ -67,7 +67,8 @@ struct Unk_e90da0_Local80_18 {
 PKMN_OFFSET_ASSERT(Unk_e90da0_Local80_18, field_48, 0x48);
 const Unk_e90da0_Table* Unk_e905e0(void*, void*, void*);
 float32x4_t Unk_972c70(f32, f32, f32);
-Unk_e90da0_Local80 Unk_e90cc0(void*, void*);
+struct Unk_e90cc0_Self;
+Unk_e90da0_Local80 Unk_e90cc0(const Unk_e90cc0_Self*, const Unk_5cfaf0_Name&);
 
 // 0x7100e90da0
 bool Unk_e90da0(void* a0, void* a1, void* a2, void* a3, void* a4) {
@@ -115,7 +116,8 @@ bool Unk_e90da0(void* a0, void* a1, void* a2, void* a3, void* a4) {
             float32x4_t l2;
             l2 = Unk_972c70(v9 / 1.8e+02f * 3.1415927f, v8 / 1.8e+02f * 3.1415927f,
                             v10 / 1.8e+02f * 3.1415927f);
-            Unk_e90da0_Local80 l3 = Unk_e90cc0(a0, &l0);
+            Unk_e90da0_Local80 l3 = Unk_e90cc0(static_cast<const Unk_e90cc0_Self*>(a0),
+                                               *reinterpret_cast<const Unk_5cfaf0_Name*>(&l0));
             u64 v11 = *p1_;
             static_cast<Unk_c60e50*>(a3)->Unk_c60ed0(*reinterpret_cast<Unk_5cfaf0_Name*>(&l3), v11,
                                                      *reinterpret_cast<Unk_c60e50_Vec*>(&l1),

@@ -15,7 +15,7 @@ struct ErrorCode {
     u32 field_0;
     u32 field_4;
 };
-}
+}  // namespace err
 namespace pia {
 struct Unk_165e060 {
     Unk_165e060() : field_0(0) { field_4 = nn::Result{0}; }
@@ -23,8 +23,8 @@ struct Unk_165e060 {
     u32 field_0;
     nn::err::ErrorResultVariant field_4;
 };
-}
-}
+}  // namespace pia
+}  // namespace nn
 struct Unk_15bbc10;
 void Unk_15bbbe0(Unk_15bbc10*);
 struct Unk_15bbc10 {
