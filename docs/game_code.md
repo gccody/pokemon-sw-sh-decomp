@@ -1185,6 +1185,14 @@ What they needed:
 - **Its destructor as the key function**, as in Batch 18 (`explicit_dtor`):
   the classes on `Unk_239a4c0` define nothing in their D0's file (their
   vtables were emitted where they're created).
+- **A vf7 that sets callables up** (the classes on `Unk_24284d0`) fills a
+  struct on its stack: four hashes with a default value each, five callables,
+  one hash and one callable more, indexed by a running count. Assigning one is
+  "destroy the old, `Clear()`, destroy the new storage, store the captured
+  `this` and the four functions": `Unk_AddCallable` and `Unk_SetCallable` in
+  `src/unsorted/Unk_24284d0_Make.h`. The captured pointer goes through the
+  same member (`callable.field_20`) the destroy function gets, or the storage's
+  address is computed twice.
 - **One member for several callables.** `Unk_24284d0`'s D2 clears the
   first of five callables through a pointer to it (`add x9, x19, #0xa0`,
   then `stp xzr, xzr, [x9, ...]`). That's one member
