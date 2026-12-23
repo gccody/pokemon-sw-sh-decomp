@@ -175,7 +175,7 @@ public:
     virtual bool vf17();
 
     void Unk_ebb140(Unk_239a418_Ref<Unk_239a418> tips);
-    void Unk_ebb290(bool value);
+    void Unk_ebb290(u32 value);
 };
 
 // What an attention view shows (0x10 bytes): a kind and the message.
