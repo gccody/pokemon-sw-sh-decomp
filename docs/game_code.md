@@ -5304,6 +5304,8 @@ References and what's made to be held by one:
   is inlined: `n & (n - 1)` with a `udiv` beside it, then two loops over the bucket's nodes, one for each kind of `n`. All of it is one
   value, `Unk_FindNode<Node, K>(map, key)`, the node or null. When nothing asks for `end()` (`map.find(key)->second`), clang
   leaves out every test for the bucket's end. The `find` of a const map compares `cmp key, hash`, the other one `cmp hash, key`.
+- **Room to free a register** (`Builder.scavenges`). In a frame of more than 255 bytes with all of x19 to x28 saved, clang
+  keeps 8 bytes next to the saved registers. The stack object after them is that much smaller than it looks.
 - **What `vf0()` returns** (`tools/lift/typeslots.py`, off with `{"typeslots": False}`). The first virtual function of gflib3's
   objects returns an `Unk_239a418_Type*`. From a slot declared as `void*` it takes a cast, and that changes places in
   a comparison (`cmp x0, x22` for `cmp x22, x0`).
