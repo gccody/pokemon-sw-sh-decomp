@@ -48,7 +48,7 @@ public:
 };
 
 // 0x7101743d10
-Unk_165e060 ReliableSlidingWindow::vf2(u32 sent, u32 received, u16 stations, u32 protocol) {
+Unk_165e060 ReliableSlidingWindow::vf2(u32 sent, u32 received, u16 stations, Unk_1739e40_id protocol) {
     if (stations >= 33) {
         return Unk_165e060Value<0x10c07>();
     }

@@ -8,6 +8,7 @@ struct Unk_1739e40_id {
     u8 GetKind() const { return field_0 >> 24; }
     u16 GetPort() const { return field_0; }
     bool operator==(const Unk_1739e40_id& other) const { return field_0 == other.field_0; }
+    bool operator!=(const Unk_1739e40_id& other) const { return field_0 != other.field_0; }
 
     u32 field_0;
 };
