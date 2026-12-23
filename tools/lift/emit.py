@@ -2281,8 +2281,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return e
         cc, kind = c.imm
         x, y = a
-        turned = self.shape.turns.get(c.n, c.n) in self.comm
-        turned = (c.of or c.n) in self.comm
+        turned = (c.of or self.shape.turns.get(c.n, c.n)) in self.comm
         if turned:
             if y.op != "const" and kind in ("sub", "fcmp", "and") and cc not in ("mi", "pl", "vs", "vc"):
                 x, y = y, x
