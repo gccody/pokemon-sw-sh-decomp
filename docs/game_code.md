@@ -5306,6 +5306,11 @@ References and what's made to be held by one:
   eight elements that counts those with a value is unrolled whole. `mov w10, #2 ; csinc w10, w10, wzr, ne` for the first two
   is a loop in an inline function (`Unk_CountIf<4, 0x4>(&p->field_98, ...)`): written out, clang makes `mov w10, #1 ; cinc` of
   it. Where the second element is tested first, the loop is the function's own.
+- **Setters of `bytes`** (`tools/lift/bytefields.py`, off with `{"setters": False}`). A message whose one member is a structure's
+  bytes is set with protobuf's inline setter, which makes a `std::string` of them: a heap block of `size + 1` bytes, or up to 22 bytes in
+  the string itself, then `CreateInstanceNoArena` or an assignment. That's `Unk_SetBytes(p->field_18, value, size)`; written out in
+  the function, the string takes a place in the frame that a later heap scope has in the original. The scope of the message's heap
+  (`Unk_65da00_Scope`) lasts to the function's end, though nothing reads it, so it gets no block of its own.
 - **Keys looked up in an `unordered_map`** (`tools/lift/hashfinds.py`, off with `{"hashfinds": False}`). libc++'s `find`
   is inlined: `n & (n - 1)` with a `udiv` beside it, then two loops over the bucket's nodes, one for each kind of `n`. All of it is one
   value, `Unk_FindNode<Node, K>(map, key)`, the node or null. When nothing asks for `end()` (`map.find(key)->second`), clang
