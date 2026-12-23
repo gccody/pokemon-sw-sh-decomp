@@ -7484,3 +7484,55 @@ def test_guard_before_the_rest():
 }
 """
     assert guarded(text.replace("        return true;\n", "")) is None
+
+
+GROWN = [
+    0xF81B0FF9, 0xA9015FF8, 0xA90257F6, 0xA9034FF4, 0xA9047BFD, 0x910103FD, 0xAA0003F5, 0x294562B7, 0xAA0203F3, 0x2A0103F4,
+    0x6B1802FF, 0x54000443, 0xD0000019, 0xF9400339, 0xB9400320, 0x11001318, 0xD37CEF01, bl(17, BASE + 0x3045E0), 0xAA0003F6, 0xB40004B6,
+    0xF94012A1, 0xB40002C1, 0xEB16003F, 0x54000280, 0xB9402AA8, 0x34000208, 0xAA1F03E9, 0xAB0902CA, 0x54000060, 0x8B0902CB,
+    0xF900057F, 0xF94012AB, 0x8B09016B, 0x91004129, 0xF940056C, 0xF900054C, 0xF940016B, 0xF1000508, 0xF900014B, 0x54FFFE81,
+    0xF94012A1, 0xB9400320, bl(42, BASE + 0x3047C0), 0xF90012B6, 0xB9002EB8, 0x6B1802FF, 0x54000142, 0xB9402AA9, 0xF94012A8, 0x1100052A,
+    0xB9002AAA, 0xAB09110A, 0x54000080, 0x8B091108, 0xB9000154, 0xF9000513, 0xA9447BFD, 0xA9434FF4, 0xA94257F6, 0xA9415FF8,
+    0xF84507F9, RET]
+GROWN_ENV = {"callees": {BASE + 0x3045E0: Sig("Unk_3045e0", ["s32", "u64"]), BASE + 0x3047C0: Sig("Unk_3047c0", ["s32", "void*"])},
+             "got": {BASE + 0x3000: BASE + 0x2381488}}
+
+
+def test_item_added_to_an_array_that_grows(helpers):
+    # if (Item* item = self->field_20.AddLast()) { item->key = k; item->p = v; }, where the array grows by four items and
+    # an item's constructor clears the pointer
+    text, func = lift(GROWN, ["void*", "u32", "void*"], **GROWN_ENV)
+    assert "Unk_1000_Self_20* r0 = self->field_20.AddLast();" in func and "while" not in func and "Unk_3045e0" not in func
+    assert "r0->field_0 = a1;" in func and "r0->field_8 = " in func
+    assert "Unk_GrowArray<Unk_1000_Self_20, Unk_Pool2381488, 4> field_20;" in text and "Unk_KeyArray.h" in text
+    assert re.search(r"Unk_1000_Self_20\(\) : field_8\(\w+\) \{\}", text)
+    assert "operator=" not in text              # the loop copies whole items
+    assert "AddLast" not in lift(GROWN, ["void*", "u32", "void*"], {"grown": False}, **GROWN_ENV)[1]
+    # a length that's tested against something else than what is reserved
+    other = [*GROWN[:7], 0x294662B7, *GROWN[8:]]
+    assert "AddLast" not in lift(other, ["void*", "u32", "void*"], **GROWN_ENV)[1]
+
+
+def test_room_made_for_the_items_of_an_array(helpers):
+    # if (self->field_20.Reserve(n) != 1) return 2; for (u32 i = 0; i < n; i++) f(self, i); return 1;
+    words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0x2A0103F3, 0xAA0003F4, 0x34000233, 0x2A1303E8, 0xD37CED01, 0xD0000008,
+             0xF9400108, 0xB9400100, bl(12, BASE + 0x3045E0), 0xF9001280, 0xB40001C0, 0x2A1F03F5, 0xB9002E93, 0xAA1403E0, 0x2A1503E1,
+             bl(19, CALLEE), 0x110006B5, 0x6B15027F, 0x54FFFF61, 0x320003E0, 0xA9427BFD, 0xA9414FF4, 0xF84307F5, RET, 0x321F03E0,
+             0xA9427BFD, 0xA9414FF4, 0xF84307F5, RET]
+    env = {**GROWN_ENV, "callees": {**GROWN_ENV["callees"], CALLEE: Sig("Unk_2000", ["void*", "u32"])}}
+    text, func = lift(words, ["void*", "u32"], **env)
+    assert "->Reserve(a1) != 1) {" in func and "return 2;" in func and "Unk_3045e0" not in func
+    assert "if (v0 == a1) {" in func or "while (v0 != a1) {" in func           # the loop's test stays at its top
+    assert "a1 != 0" not in func and "a1 == 0" not in func and "Unk_Pool2381488, 1>" in func
+
+
+def test_item_of_an_array_looked_up():
+    # the search of test_search_in_an_array_tested_again as a function that gives back the item's value, or null
+    words = [0xF9401408, 0xB9403009, 0x340001A9, 0xD37CED2B, 0x9100410C, 0xAA0803EA, 0xB85F018D, 0x6B0101BF,
+             0x54000100, 0xAA0C03EA, 0xF100416B, 0x9100418C, 0x54FFFF41, 0xAA1F03E0, 0xD65F03C0, 0xAA0803EA,
+             0x8B091108, 0xEB08015F, 0x54000060, 0xF9400540, 0xD65F03C0, 0xAA1F03E0, 0xD65F03C0]
+    _, func = lift(words, ["void*", "u32"], {"arrays": "exists"})
+    end = "Unk_ArrayIterator<Unk_1000_Self_28>{&self->field_28[self->field_30]}"
+    assert f"while (it != {end}) {{" in func and f"return it != {end} ? &it.item->field_8 : nullptr;" in func
+    assert "auto* p1 = [&] {" in func and "if (p1 == nullptr) {" in func and "return *p1;" in func
+    assert "p0" not in func and "v0" not in func            # read again each time

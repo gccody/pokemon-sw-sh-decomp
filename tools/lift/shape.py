@@ -50,6 +50,7 @@ from .labels import Labels
 from .locks import Locks
 from .arrays import Arrays
 from .bundles import Bundles
+from .grown import Grown
 from .finds import Finds
 from .floats import doubles, floats
 from .lookups import lookups
@@ -112,7 +113,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Behind):
+class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Grown, Behind):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -123,7 +124,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         self.rebased = False    # the object starts before the argument
         self.treed = False      # a switch was made of tests (trees.py): the order of its cases isn't known
         self.parted = False     # split_objects found an object besides the calls' results
-        self.o = {"lookups": True, "finds": False, "arrays": False, "bundles": True, "entered": False, "floats": True, "rests": True, "halved": False, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
+        self.o = {"lookups": True, "finds": False, "arrays": False, "bundles": True, "grown": True, "entered": False, "floats": True, "rests": True, "halved": False, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
                   "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "chains": False, "cased": False, "rebased": True, "within": True, "packed": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
                   "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "counts": True, "ends": True, "zeros": True, "widened": True, "delegates": True, "index": False,
@@ -2862,6 +2863,13 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             self.array_searches()
         if self.o["bundles"]:
             self.bundles()
+        self.adds_last = {}         # the calls that add an item to an array (grown.py)
+        self.reserves = {}          # those that make room for the items
+        if self.o["grown"]:
+            self.grown()
+            self.reserved()
+        if self.o["arrays"] == "exists":
+            self.exists(self.array_tests)
         self.calls_apart()
         self.onces()
         self.kinds()

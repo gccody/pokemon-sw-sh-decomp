@@ -31,6 +31,7 @@ from .refs import CLASS, COPIED, COUNT, COUNTED, REF, RELEASE, RETAIN
 from .members import METHOD_ADDRESS, MEMBER
 from .bitreads import READ
 from .bundles import FIND
+from .grown import ALLOC, Items, existing
 from .pairs import Pairs
 from .hashes import BASIS, HASH
 from .labels import NAME, NAMES
@@ -162,7 +163,7 @@ class T:
 
 class S:
     """A placeholder struct: what's reached through one pointer."""
-    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "told", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags", "owners", "freers", "aligned", "rings")
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "told", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags", "owners", "freers", "aligned", "rings", "grown")
     all: list = []
 
     def __init__(self):
@@ -185,6 +186,7 @@ class S:
         self.extent = None    # a stack object's size
         self.vt = ()          # the offsets of its vptrs, for a class known by its vtables
         self.big = False      # returned in memory
+        self.grown = {}       # offset -> the array there that has items added (grown.py)
         self.rings = {}       # offset -> the elements of the list whose node is there (rings.py)
         self.fold = False     # the pointer's fields are the elements of an array: p[1].field_0
         S.all.append(self)
@@ -193,7 +195,7 @@ class S:
 COMPUTED = ("add", "sub", "mul", "and", "or", "xor", "shl", "lshr", "ashr")
 
 
-class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies, Getters, Accessors):
+class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Codes, Titles, Messages, Pairs, Bodies, Getters, Accessors, Items):
     def __init__(self, f, env, opts=None, shape=None):
         self.f, self.env, self.opts = f, env, opts or {}
         S.all = []
@@ -273,6 +275,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         a.freers |= b.freers
         a.aligned |= b.aligned
         a.rings = {**b.rings, **a.rings}
+        a.grown = {**b.grown, **a.grown}
         for k, x in b.flags.items():
             self.bitfields(a, k, x)
         a.stride = a.stride or b.stride
@@ -303,6 +306,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if t.st is None:
             t.st = S()
         return self.sfind(t.st)
+
+    @staticmethod
+    def field_of(s, off, size):
+        return s.fields.setdefault((off, size), T())
 
     def literal(self, v):
         try:
@@ -1351,6 +1358,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if t.st is not None and v.op == "callres":
                 c = v.a[0]
                 known = not c.snap and c.imm is not None
+                if c.n in self.shape.adds_last:
+                    later.append((t.st, f"{self.base}_Item"))
+                    continue
                 later.append((t.st, f"Unk_{c.imm - self.env.base:x}_Result" if known and c.imm < self.env.HELPERS else
                               f"{(self.env.callee(c.imm).types or [self.env.callee(c.imm).name])[0]}_Object" if known
                               else f"{self.base}_Result{len(later) or ''}"))
@@ -1383,7 +1393,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     k = max(n, 4)       # clang aligns a byte on the stack like a word, and a struct to 8
                     if any((off + room - n) // k * k != off for off, room in where.get(s, [])):
                         continue        # a scalar would be further up in its slot
-                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags and not s.big and not s.rings:
+                if not s.virt and not s.named and len(s.fields) == 1 and not s.sub and not s.flags and not s.big and not s.rings and id(s) not in self.item_classes:
                     (off, size), t = next(iter(s.fields.items()))
                     ft = self.find(t)
                     if off == 0 and (s.stride is None or s.stride == size) and not self.recursive(s, ft):
@@ -1588,6 +1598,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return "m_ptr"
         if s.named == STRING and self.shape.strings and (off, size) == (0, 8):
             return "m_ptr"
+        if s.grown and any(o <= off < o + 0x10 for o in s.grown):
+            return self.fname(s, off, size)
         return KNOWN[s.named].fields.get((off, size)) if self.is_known(s.named) else None
 
     def shift(self, b, off):
@@ -1637,7 +1649,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
     def fname(self, s, off, size):
         if s.owners and (o := self.deleter_at(s, off)) is not None:
             return f"field_{o:x}.field_{off - o:x}"
-        o = next((o for o in s.rings if o <= off < o + 0x10), None)
+        o = next((o for o in (*s.rings, *s.grown) if o <= off < o + 0x10), None)
         return f"field_{off:x}" if o is None else f"field_{o:x}.field_{off - o:x}"
 
     def object(self, v):
@@ -2336,6 +2348,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 return self.cast(e, t) if t not in ("void*", e[2]) else e
             if s.named in (URL, *LISTS) and self.is_known(s.named):
                 return self.cast((self.shift((f"&{pre[:-1]}" if pre.endswith(".") else pre[:-2] or "this", 15, ""), off), 15, "u8*"), t)
+            if off in s.grown:
+                return f"&{pre}field_{off:x}", 15, self.array_type(s, off) + "*"
             if off in s.rings:
                 return f"&{pre}field_{off:x}", 15, rings.links(self, s, off) + "*"
             if sizes:
@@ -2625,6 +2639,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         return (e[0] + ".Release()", 16, e[2][len(REF):-1] + "*") if c.n in self.shape.taken else e
 
     def call_as_it_is(self, c, res=None):
+        if c.n in self.shape.adds_last:
+            return self.added_last(c)
+        if c.n in self.shape.reserves:
+            return self.reserved_room(c)
         cal = self.env.callee(c.imm) if not c.snap else None
         rt = self.ret_override.get(c.n) or (cal.ret if cal and cal.ret else self.rtype(c))
         if c.snap:
@@ -3323,6 +3341,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 out.append(("text", f"{self.p(e, 16)}->~function();", here))
             elif k == "copy16" and (t := self.pair_copy(s[1], here)) is not None:
                 out.append(t)
+            elif k == "copy16" and s[1].vt == "item":
+                x = self.ex(s[1].a[0])
+                y = self.cast(self.ex(s[1].a[1]), x[2])
+                out.append(("text", f"*{self.p(x, 15)} = *{self.p(y, 15)};", here))
             elif k == "copy16":
                 align = s[1].vt or ("" if s[1].imm % 4 == 0 else 2 if s[1].imm % 2 == 0 else 1)
                 if align:
@@ -3708,6 +3730,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.own_getter = None      # this function's body, when it's one of them
         self.kinds = False
         self.starts = {}
+        self.grows, self.item_texts = False, {}     # whether an array's item is added (grown.py), the classes of those not used
         self.strided = False
         self.result = self.pair = None
         self.placement = False
@@ -3740,6 +3763,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.aliases = {}           # a parameter's local -> (type, value)
         self.after_noreturn = False
         tree = self.shape.run(self.opts.get("mut", ()))
+        if self.shape.adds_last or self.shape.reserves:
+            self.allocates[self.env.base + ALLOC] = True        # declared in grown.py's header
         if self.shape.for_byval:
             self.more.append({"byval": True})
         if self.shape.rebased:
@@ -3755,7 +3780,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.shape.can_enter and not self.shape.o["entered"]:
             self.more.append({"entered": True})
         if self.shape.can_go_on:
-            self.more.append({"arrays": True})
+            self.more += [{"arrays": True}, {"arrays": "exists"}]
+        if self.shape.adds_last or self.shape.reserves:
+            self.more.append({"grown": False})
         if self.shape.can_search:
             self.more.append({"finds": True})
         both = [x for x in self.more if x in ({"halved": True}, {"entered": True}, {"arrays": True}, {"finds": True})]
@@ -3787,6 +3814,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 raise e
         self.infer()
         self.doubt_told()
+        self.added_items()
         at = {i: n for n, i in self.shape.rank.items()}
         by = {v.n: v for v in self.shape.all}
         for k, i, *more in self.opts.get("mut", ()):
@@ -4624,6 +4652,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return lines
         if ends:
             return self.searched(lines, nm)
+        if self.shape.o["arrays"] == "exists" and (
+                made := existing([*lines[:first], *lines[first + 1:i]], inner, lines[j + 1:], head[:-1], nm, init, self.offsets_in(head[:-1]))) is not None:
+            self.array_iterators = True
+            return [*made[0], *(ind + x for x in made[1]), *made[2]]
         if self.shape.o["arrays"] and (made := self.compared(inner, lines[j + 1:], head[:-1], nm)) is not None:
             return [*lines[:first], *lines[first + 1:i], f"{ind}{head} {nm} = [&] {{",
                     f"{ind}    Unk_ArrayIterator<{head[:-1]}> it = {{{init}}};", *made[0], f"{ind}    return it;",
@@ -4632,6 +4664,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         return [*lines[:first], *lines[first + 1:i], f"{ind}{head} {nm} = [&] {{",
                 f"{ind}    Unk_Iterator<{head[:-1]}> it = {{{init}}};", *inner, f"{ind}    return it;",
                 f"{ind}}}().item;", *lines[j + 1:]]
+
+    def offsets_in(self, ty):
+        """The offsets of the members of the class `ty`."""
+        return {o for s in S.all if s.up is None and s.fields and not s.scalar and self.sname(s) == ty for o, _ in s.fields}
 
     def compared(self, inner, after, ty, nm):
         """The search's lines and those after it, with the comparisons of what was found with the end as iterators' ones."""
@@ -4893,6 +4929,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if (nm := (self.shape.result_class or "")).startswith(REF) and nm[len(REF):-1].isidentifier():
                 d.types.add(nm[len(REF):-1])
         self.pair_structs()
+        self.item_methods(d)
         d.raw.update(self.results)
         d.raw |= self.statics | self.empties
         if self.shape.flattened:
@@ -4954,7 +4991,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.includes.add("<arm_neon.h>")
         if self.math:
             d.includes.add(f'"{rotations.HEADER}"')
-        if self.placement or self.shape.captured:
+        if (self.placement or self.shape.captured) and not self.grows:      # (grown.py's header has the placement new)
             d.includes.add("<new>")
         if d.ext.pop("abort", None):
             d.includes.add("<stdlib.h>")
@@ -5054,7 +5091,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             key = f"{cal.name}({cal.text()}){' const' if cal.const else ''}"
             x.methods[cal.header + key] = f"{key};" if cal.kind else \
                 f"{cal.header}{'[[noreturn]] ' if id(cal) in self.fatal else ''}{'static ' if cal.static else ''}{cal.decl_ret or rt} {key};"
+        for off in s.grown:
+            x.items[off] = (0x10, f"{self.array_type(s, off)} field_{off:x}")
         for (off, size) in sorted(s.fields):
+            if any(o <= off < o + 0x10 for o in s.grown):
+                continue
             if self.fits(s, off, size):
                 x.items[off] = (size, f"{self.ftype(s, off, size)} {self.known_field(s, off, size) or f'field_{off:x}'}")
                 if s.owners and (o := self.deleter_at(s, off)) is not None:

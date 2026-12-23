@@ -5087,6 +5087,19 @@ References and what's made to be held by one:
   for an array's: the loop's end skips the test `it != End()`, so that way goes
   through it again. The two ends stay apart only where whole iterators are
   compared by reference (`Unk_ArrayIterator`), not their pointers.
+  With `{"arrays": "exists"}` the search is an inlined `Exists(key)`: `cmp x9,
+  x8 ; b.eq <none> ; add x0, x9, #8` gives back the item's value or null. It
+  has the search in a function of its own, reads the array's members again each
+  time, and where nothing can be added after it the null it gave back goes on.
+- **Items added to a growing array** (`tools/lift/grown.py`, off with
+  `{"grown": False}`). `ldp w23, w24, [x21, #0x28] ; cmp w23, w24 ; b.lo` and
+  an allocation, an unrolled loop that moves the items and a free behind it are
+  Wwise's `AddLast()` (`Unk_GrowArray` in `lib/wwise/src/Unk_KeyArray.h`, with
+  its pool and by how many items it grows). The loop says what an item is: its
+  size, the order its members are copied in, what its constructor sets. The
+  array must be a declared member (`self->field_2a8.AddLast()`), not a cast.
+  `cbz n ; <allocate n items> ; cbz x0 ; str n` is `Reserve(n)`; the loop behind
+  it has its test only at the top, or clang moves loads out of it too early.
 - **Values found by a key** (`tools/lift/bundles.py`). `ldrb w11, [x10], #1 ;
   add w12, w11, #4 ; and x12, x12, #0x1fc` starts the search in a block of a
   count, that many keys and, aligned to 4, their values. The loop and its ways
