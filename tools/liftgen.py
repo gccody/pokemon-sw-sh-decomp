@@ -1122,6 +1122,9 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 return addr, r
             if k > n:
                 n, text, opts = k, t, x[4]
+        for o in {id(x): x[4] for x in (first, best)}.values() if budget and best[0] >= 0.5 else ():
+            if (r := edited(addr, area, o, target, codes, whole, True)) is not None:
+                return addr, r
         if budget and (best[0] >= 0.7 or small):
             c = search.climb(lifted, best[4], (*best[:3], addr, best[3]), target, codes, budget)
             if small and c[0] < 1.0 and first is not best:      # the parameters may be right as they were
@@ -1141,8 +1144,9 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
 EDITS = 1500        # spellings of `edited`, per function
 
 
-def edited(addr: int, area: str, opts, target, codes, whole):
-    """The result of small changes of what the options opts give (lift/edits.py) that matches, or None."""
+def edited(addr: int, area: str, opts, target, codes, whole, few=False):
+    """The result of small changes of what the options opts give (lift/edits.py) that matches, or None. `few`: only
+    those that no score leads to, one at a time."""
     made: list = [None]
 
     def text(decls, func):
@@ -1162,6 +1166,13 @@ def edited(addr: int, area: str, opts, target, codes, whole):
         decls, func = lift(addr, opts)
     except (LiftError, *ERRORS):
         return None
+    if few:
+        lines = func.split("\n")
+        made_ = [(e,) for e in edits.arranged(lines, edits.body(lines))]
+        for e, code in zip(made_, codes([text(*edits.apply(decls, func, e)) for e in made_]) if made_ else ()):
+            if code is not None and target.score(code) == 1.0 and matches(e):
+                break
+        return made[0]
     code = codes([text(decls, func)])[0]
     if code is not None:
         edits.climb(decls, func, text, code, target, codes, EDITS, unnamed, matches)
