@@ -161,35 +161,35 @@ void Unk_862710(void* self, u8 pokeId) {
     Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, 1);
 }
 
+// The place of the event's variable 0x69 among the five values 0x7100862470
+// handles; 5 for any other.
+static inline u64 Unk_862470_Index(u8 value) {
+    switch (value) {
+        case 0x14:
+            return 0;
+        case 0x15:
+            return 1;
+        case 0x16:
+            return 2;
+        case 6:
+            return 3;
+        case 0x20:
+            return 4;
+        default:
+            return 5;
+    }
+}
+
 // 0x7100862470
-// NON_MATCHING: clang folds `stage < 0` into the switch's cases (a 0/1 per
-// case); the original keeps the -3..1 value and compares it (`cmp x20, #1`,
-// `cset hi`) after 0x7100819640.
 void Unk_862470(void* self, u8 pokeId) {
     if (Unk_819600_call(static_cast<const Unk_819600*>(self), 4) != pokeId)
         return;
-    s64 stage;
-    switch (static_cast<u8>(Unk_819600_call(static_cast<const Unk_819600*>(self), 0x69))) {
-        case 6:
-            stage = 0;
-            break;
-        case 0x14:
-            stage = -3;
-            break;
-        case 0x15:
-            stage = -2;
-            break;
-        case 0x16:
-            stage = -1;
-            break;
-        case 0x20:
-            stage = 1;
-            break;
-        default:
-            return;
-    }
+    u64 index = Unk_862470_Index(Unk_819600_call(static_cast<const Unk_819600*>(self), 0x69));
+    if (index == 5)
+        return;
     if (!Unk_819640_call(static_cast<const Unk_819640*>(self), 0x59, 0))
         return;
+    bool firstThree = index != 3 && index != 4;
     Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 0, 1);
-    Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, stage < 0);
+    Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, firstThree);
 }
