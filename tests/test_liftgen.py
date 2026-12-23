@@ -7742,6 +7742,77 @@ def test_room_that_clang_keeps_to_free_a_register():
     assert b.object_at(-0x70) == (-0x70, 0x10)
 
 
+def test_bool_converted_to_a_number():
+    text = "    f(l4 != 0 ? 1.0f : 0.0f, p0->field_8 == 0 ? 1.0 : 0.0, l4 != 0 ? 1.0f : 2.0f);\n"
+    assert spelled(text, "converted") == "    f(static_cast<f32>(l4 != 0), static_cast<f64>(p0->field_8 == 0), l4 != 0 ? 1.0f : 2.0f);\n"
+    assert spellings(text) == ["converted"]
+
+
+def test_steps_read_from_the_member():
+    text = """    u32 v0 = p0->field_8;
+    u32 v1 = v0;
+    do {
+        u32 v3;
+        switch (v1) {
+        case 0: {
+            f();
+            u32 v2 = p0->field_8;
+            v3 = v2;
+            break;
+        }
+        default: {
+            v3 = v1;
+            break;
+        }
+        case 6:
+            return true;
+        }
+        v1 = v3;
+    } while (v1 == 6);
+    return false;
+"""
+    assert spelled(text, "states") == """    do {
+        switch (p0->field_8) {
+        case 0: {
+            f();
+            break;
+        }
+        default: {
+            break;
+        }
+        case 6:
+            return true;
+        }
+    } while (p0->field_8 == 6);
+    return false;
+"""
+    assert spellings(text) == ["states"]
+    kept = text.replace("return false;", "return v1 == 3;")         # the last step is used after the loop
+    assert spelled(kept, "states") == kept
+
+
+def test_result_moved_from_before_the_arguments_go():
+    text = """    Unk_L0 l0 = Unk_10(Unk_239a418_Ref<Unk_A>(p0));
+    Unk_B* p1 = l0.field_0;
+    l0.field_0 = nullptr;
+    new (&l1) Unk_L1(Unk_20(Unk_239a418_Ref<Unk_A>(p0)));
+    p2 = l1.field_0;
+    l1.field_0 = nullptr;
+"""
+    assert spelled(text, "taken") == """    Unk_B* p1 = Unk_Take(Unk_10(Unk_239a418_Ref<Unk_A>(p0)));
+    p2 = Unk_Take(Unk_20(Unk_239a418_Ref<Unk_A>(p0)));
+"""
+    assert spellings(text) == ["taken"]
+    assert not spellings(text.replace("Unk_239a418_Ref<Unk_A>(p0)", "p0"))       # nothing to drop at the end of the statement
+
+
+def test_vector_of_computed_elements():
+    text = "    l4 = vsetq_lane_f32(g(a, 2) * b, vsetq_lane_f32(g(a, 1) * b, vsetq_lane_f32(g(a, 0) * b, vdupq_n_f32(0.0f), 0), 1), 2);\n"
+    assert spelled(text, "lanes") == "    l4 = float32x4_t{g(a, 0) * b, g(a, 1) * b, g(a, 2) * b, 0.0f};\n" and spellings(text) == ["lanes"]
+    for plain in (text.replace(" * b", ""), text.replace("vdupq_n_f32(0.0f)", "l3")):
+        assert spelled(plain, "lanes") == plain
+
+
 def test_condition_that_a_test_picks():
     # if (a0->field_0 >= 2 ? a0->field_4 == 0 && a0->field_8 < 6 : a0->field_c == 0) a0->field_0 = 1; g(5);
     words = [0xB9400008, 0x7100091F, 0x540000E3, 0xB9400408, 0x350000E8, 0xB9400808, 0x7100191F, 0x54000082,

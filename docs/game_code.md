@@ -5195,7 +5195,13 @@ References and what's made to be held by one:
   end of a pool's chunk computed as a number, or one store through a pointer
   that an `if` chose as a store in each of its arms, or an element's address
   from its array and index where two arrays shared the offset, or the size of
-  what's allocated as a local, computed before the pool's number is read.
+  what's allocated as a local, computed before the pool's number is read, or a bool that's converted to a float
+  (`fcsel s0, s9, s8, ne`, s9 being 1.0; from `x != 0 ? 1.0f : 0.0f` clang makes the opposite test), or a vector whose
+  elements are all computed before the first one is put in it (`float32x4_t{a * b, c * d, e * f, 0.0f}`), or a loop
+  over a state machine's steps whose `switch` and condition both read the member (`do { switch (self->step) { ... } } while
+  (self->step == 6)`: one register and no copies, where a local of the lifted text leaves a `mov w8, #6`), or a returned
+  reference that's moved from in the same statement as the call, so before the references made for the arguments are
+  dropped (`p = Unk_Take(f(Unk_239a418_Ref<X>(q)))`).
 - **References in registers** (`tools/lift/owned.py`, off with `{"owned": False}`). A getter returns a
   counted reference by value, and once it's inlined the reference is never in memory: only `if (p) count(p); ...
   if (p) drop(p);` is left, in several copies where the function has several ends, with the null pointer's path split

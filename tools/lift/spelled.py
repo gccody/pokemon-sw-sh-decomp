@@ -157,7 +157,104 @@ def after(text: str) -> str:
     return text[:m.start()] + head + "".join(out) + f"    }}\n    return {same};\n}}\n"
 
 
-SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after}
+CONVERTED = re.compile(r"((?:\w+->|\w+\.)*\w+ (?:!=|==) (?:0|nullptr)) \? 1\.0(f?) : 0\.0\2(?![\w.])")
+
+
+def converted(text: str) -> str:
+    """A bool converted to a number, which stays `fcsel s0, one, zero, ne`: clang turns a choice's `!=` into `==`."""
+    return CONVERTED.sub(lambda m: f"static_cast<{'f32' if m[2] else 'f64'}>({m[1]})", text)
+
+
+def arguments(text: str, at: int):
+    """(the arguments of the call whose `(` is at `at`, the end of the call)."""
+    out, depth, start = [], 0, at + 1
+    for i in range(at, len(text)):
+        c = text[i]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        if depth == 0 or depth == 1 and c == ",":
+            out.append(text[start:i].strip())
+            start = i + 1
+            if depth == 0:
+                return out, i + 1
+    return None, at
+
+
+LANE = "vsetq_lane_f32("
+
+
+def lanes(text: str) -> str:
+    """A vector's elements computed one after the other, then put in it: `float32x4_t{a * b, c * d, e * f, 0.0f}`. Written as one
+    `vsetq_lane_f32` in the other, each is computed just before it's put there."""
+    at = 0
+    while (at := text.find(LANE, at)) >= 0:
+        some, (args, end) = {}, arguments(text, at + len(LANE) - 1)
+        while args is not None and len(args) == 3 and args[2] in ("0", "1", "2", "3") and args[2] not in some:
+            some[args[2]] = args[0]
+            base = args[1]
+            if not base.startswith(LANE):
+                break
+            args, _ = arguments(base, len(LANE) - 1)
+        rest = re.fullmatch(r"vdupq_n_f32\((-?[\d.]+f|\w+)\)", base) if some else None
+        if (rest or len(some) == 4) and sum(" " in re.sub(r"\([^()]*\)|\([^()]*\([^()]*\)[^()]*\)", "", x) for x in some.values()) > 1:
+            new = "float32x4_t{" + ", ".join(some.get(k) or rest[1] for k in "0123") + "}"
+            text = text[:at] + new + text[end:]
+        at += 1
+    return text
+
+
+STATE = re.compile(r"""^( *)(?:\w+ )?(\w+) = (\w+->field_[0-9a-f]+);
+\1(?:\w+ )?(\w+) = \2;
+(\1(?:do|for \(;;\)) \{\n(?:.*\n)*?\1\}.*\n)""", re.M)
+
+
+def states(text: str) -> str:
+    """A loop over the steps of a state machine, whose `switch` and condition read the member that has the step:
+    `do { switch (p->step) { ... } } while (p->step == 6)`. Clang makes one variable of the reads, with a copy where the lifted text has one."""
+    for m in STATE.finditer(text):
+        _, first, member, step, loop = m.groups()
+        if not re.search(rf"^ *switch \({step}\) \{{$", loop, re.M):
+            continue
+        out, gone = loop, [first, step]
+        for r in re.finditer(rf"^ *(?:\w+ )?(\w+) = {re.escape(member)};\n *(\w+) = \1;\n", loop, re.M):
+            if len(re.findall(rf"\b{r[1]}\b", loop)) in (2, 3):
+                out = out.replace(r[0], "")
+                after = r[2]
+                gone += [r[1], after]
+                out = re.sub(rf"^ *(?:{after} = {step}|{step} = {after});\n| *\w+ {after};\n", "", out, flags=re.M)
+                out = re.sub(rf"\b{after}\b", member, out)
+        out = re.sub(rf"\b{step}\b", member, out)
+        if re.search(rf"{re.escape(member)} = {re.escape(member)};|= {re.escape(member)};\n *\w+ = \w+;\n", out) or not re.search(rf"\((?:{re.escape(member)}) [!=]= ", out):
+            continue
+        bare = text.replace(m[0], out)
+        names = "|".join(gone)
+        if not re.search(rf"^(?! *\w+ \w+;$).*\b(?:{names})\b", bare, re.M):
+            text = re.sub(rf"^ *\w+ (?:{names});\n", "", bare, flags=re.M)
+    return text
+
+
+RESULT = re.compile(r"^( *)(?:new \(&(\w+)\) [\w:]+\((.*)\)|[\w:]+ (\w+) = (.*));\n( *(?:[\w:]+\* )?\w+ = )(\w+)\.field_0;\n *(\w+)\.field_0 = nullptr;\n", re.M)
+MADE = re.compile(r"\bUnk_239a418_Ref2?<[^()]*>\(|\bUnk_Lock\w*<")
+TAKEN = """template <class T>
+inline auto Unk_Take(T&& from) {
+    auto taken = from.field_0;
+    from.field_0 = nullptr;
+    return taken;
+}"""
+
+
+def taken(text: str) -> str:
+    """A returned reference that's moved from in the statement that calls (`p = Unk_Take(f(Ref<X>(q)))`), so before the references
+    made for the arguments are dropped."""
+    def take(m):
+        ind, slot, made, own, value, to, a, b = m.groups()
+        return f"{ind}{to.strip()} Unk_Take({made or value});\n" if a == b == (slot or own) and MADE.search(made or value) else m[0]
+    return RESULT.sub(take, text)
+
+
+SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken}
 
 
 def spelled(text: str, names: str) -> str:
