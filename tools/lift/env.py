@@ -1214,6 +1214,11 @@ class Env:
         name = self.dyn.plt.get(r) or (self.by_addr[r].name if r in self.by_addr else "")
         return self.VARIADIC.get(name)
 
+    def ellipsis(self, t: int) -> bool:
+        """Whether t is a function of the program's with variable arguments that no format describes."""
+        s = self.callee(t)
+        return isinstance(s, Sig) and s.variadic and self.variadic(t) is None
+
     def format_types(self, a: int) -> list[str]:
         """The argument types the format string at a asks for."""
         end = self.img.find(b"\0", a - BASE)
@@ -1266,14 +1271,16 @@ class Env:
         size = self.sizes.get(r, 0)
         code = {a: (mn, ops) for a, mn, ops in A.decode(self.img, r, min(size, 0x2000), BASE)}
         work, seen = [r + BASE], set()
+        nine = False
         while work:
             a = work.pop()
             while a in code and a not in seen:
                 seen.add(a)
                 mn, ops = code[a]
                 reads, writes = A.access(mn, ops)
-                if any(n == 8 for n, *_x in reads):
-                    return True
+                if any(n == 8 for n, *_x in reads) or mn == "br" and nine and ops[0] != "x8":
+                    return True             # x9 taken and x8 not: a tail call through a pointer hands it on
+                nine |= any(n == 9 for n, *_x in writes)
                 if mn in ("ret", "br") or any(n == 8 for n, *_x in writes):     # a call writes it too
                     break
                 if mn == "b":

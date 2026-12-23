@@ -4866,6 +4866,16 @@ References and what's made to be held by one:
   result out of the stack only then: `Unk_Assign(slot, f())`. For a new object,
   which is counted before the drop, the reference is made in the argument; for
   any other pointer it's `Unk_Replace(slot, p)`.
+- **Tests that lead to one end** (`tools/lift/conditions.py`, `{"ors": n}`). `if (a) return x; if (b)
+  return x; return y;` and `if (!a && !b) return y; return x;` have the same graph,
+  but not the same order of blocks, nor the same copies of the shared end. The
+  variants join the tests with `||`, turn them round, return the condition, put the rest in the `if`,
+  or take an `||` apart.
+- **Variable arguments of the program's own functions.** A name that ends in `z` and no
+  format string: the arguments are the registers the block sets, up to the `0xffff0000` that ends
+  such a list.
+- **A result in memory that a tail call makes.** A function that reaches `br` through a pointer in
+  `x9` left `x8` alone: it returns, in memory, what that call returns.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
