@@ -212,7 +212,9 @@ class Built:
                 shape = self.env.groups.get(int(m[1], 16)) if m else None
                 own = dict(self.env.groups[abs(plan.layers[0][0])])
                 shape = shape or tuple(own.items())
-                if y.items and min(y.items) < shape[-1][0] + 8 or y.vt and y.vt != tuple(shape):
+                set_here = {int(o, 16) for b in plan.bodies.values() for o in re.findall(r"(?<![.>\w])field_([0-9a-f]+)\b", b)}
+                y.items = {o: x for o, x in y.items.items() if o < shape[-1][0] or o in RECORD or o not in set_here}
+                if any(o < r + 8 and o + max(1, n) > r for o, (n, _) in y.items.items() for r, _ in shape) or y.vt and y.vt != tuple(shape):
                     raise LiftError("base of a new object used otherwise")
                 self.vtables_shape(y, shape, m is not None and int(m[1], 16) in self.env.dtors)
                 key = f"{cal.name}({cal.text()})"
@@ -230,7 +232,7 @@ class Built:
                 used = {int(o, 16) for o in re.findall(r"(?<![.>\w])field_([0-9a-f]+)\b", plan.bodies[c])}
                 x.items = {o: whole.items[o] for o in used if o in whole.items and o >= max(end, x.vt[-1][0] + 8 if not below else 0)}
                 x.nests, x.aligned, x.needs = dict(whole.nests), set(whole.aligned), set(whole.needs)
-                if used - x.items.keys() - set().union(*({*d.structs[b].items} for b, *_ in plan.classes[:i])):
+                if used - x.items.keys() - set().union(*({*d.structs[b].items} for b in [*([plan.name] if plan.base is not None else []), *(b for b, *_ in plan.classes[:i])])):
                     raise LiftError("member of a new object's base")
                 if below:
                     y = d.structs[below]

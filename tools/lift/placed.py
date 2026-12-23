@@ -4,6 +4,9 @@ clang knows that `this` of a constructor isn't null, and what it finds out about
 find out about the `void*` that `new` got: a `std::unique_ptr` made of r1 is tested later, one made of r0 isn't."""
 from __future__ import annotations
 
+import copy
+import re
+
 
 class Placed:
     """A part of emit.py's `Emitter`."""
@@ -46,3 +49,27 @@ class Placed:
         self.where(nm, here, "def")
         self.types[nm] = ty
         return ("def", nm, ty, (self.cast(e, ty) if ty != e[2] else e)[0], here)
+
+
+def raw_memory(decls, func: str, own=False):
+    """(declarations, function) with the allocators' virtual functions returning `void*`, cast to what is built in
+    the memory, or None: clang writes the addresses in a `T*` that a call gave by T's members, and those of an
+    object and its base's subobject at +0 then differ, although they're one address. With `own`, cast to the class
+    itself whose constructor is called: where that pointer was tested before, clang splits the call, and the
+    constructor has a copy for a null `this`."""
+    made, text = None, func
+    for m in re.finditer(r"^( *)(?:(\w+)\* )?(\w+) = ([^;=\n]*(?:->|\.)vf(\d+)\([^;\n]*\));$", func, re.M):
+        ty = m[2] or next(iter(re.findall(rf"^ *(\w+)\* {m[3]};", func, re.M)), None)
+        news = re.findall(rf"\bnew \({m[3]}\) (\w+)", func)
+        if ty in (None, "void") or not news:
+            continue
+        slot = int(m[5])
+        made = made or copy.deepcopy(decls)
+        for x in made.structs.values():
+            if x.virt.get(slot) == f"virtual {ty}* vf{slot}(u64, u64);":
+                x.virt[slot] = f"virtual void* vf{slot}(u64, u64);"
+        to = news[-1] if own and (d := made.structs.get(news[-1])) is not None and d.base == ty else ty
+        text = text.replace(m[0], f"{m[1]}{to + '* ' if m[2] else ''}{m[3]} = static_cast<{to}*>({m[4]});")
+        if to != ty:
+            text = re.sub(rf"^( *){ty}\* {m[3]};", rf"\1{to}* {m[3]};", text, flags=re.M)
+    return None if text == func else (made, text)

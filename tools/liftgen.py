@@ -63,6 +63,7 @@ from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.holders import held  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
+from lift.placed import raw_memory  # noqa: E402
 from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
@@ -516,6 +517,9 @@ def lift(addr: int, opts=None):
             r = with_sums(*r) if opts.get("sums") else r
             if "<nn/util.h>" in r[0].includes:
                 without_os(r[0])
+            if (made := raw_memory(*r, opts.get("raw_memory") == "own")) is not None:
+                r = made if opts.get("raw_memory") else r
+                e.more += [] if "raw_memory" in opts else [{"raw_memory": True}, {"raw_memory": "own"}]
             if (made := null_copies(*r)) is not None:
                 r = (made, r[1]) if opts.get("null_copies") else r
                 e.more += [] if "null_copies" in opts else [{"null_copies": True}]

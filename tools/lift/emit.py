@@ -5447,7 +5447,7 @@ class Decls:
             x = structs[n]
             t = x.text(n, {x.base: structs[x.base].end() if x.base in structs else KNOWN[x.base].size} if x.base else None)
             for m in re.findall(r"\bUnk_\w+", t):
-                if m in structs and m not in done and m != n:
+                if m in structs and m not in done and (m != n or re.search(rf"\b{n}\b[^;{{]*;(?s:.*)^struct {n} ", t, re.M)):    # (its bases mention it)
                     out.append(f"struct {m};")
                     done.add(m)
             done.add(n)
