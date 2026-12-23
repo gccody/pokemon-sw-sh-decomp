@@ -158,7 +158,7 @@ class T:
 
 class S:
     """A placeholder struct: what's reached through one pointer."""
-    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags", "owners", "freers", "aligned", "rings")
+    __slots__ = ("up", "fields", "virt", "name", "stride", "sub", "named", "told", "methods", "scalar", "extent", "big", "vt", "nests", "ref", "fold", "flags", "owners", "freers", "aligned", "rings")
     all: list = []
 
     def __init__(self):
@@ -175,6 +175,7 @@ class S:
         self.name = None
         self.stride = None
         self.named = None     # a class a callee's name gives
+        self.told = None      # and one that its code does
         self.methods = {}
         self.scalar = False
         self.extent = None    # a stack object's size
@@ -272,6 +273,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         a.big |= b.big
         a.ref |= b.ref
         a.named = a.named or b.named
+        a.told = a.told or b.told
         a.fold |= b.fold
         a.vt = a.vt or b.vt
         a.methods.update(b.methods)
@@ -1168,6 +1170,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 x.big |= c.sret.op == "sret"
                 if x.named is None and cal.cls and c.imm is not None and self.opts.get("keys", True) and self.env.declared_result(c.imm) == cal.cls:
                     x.named = cal.cls       # `Node child(...) const;`
+                if x.named is None and c.imm is not None and self.opts.get("told", True) and self.env.copied_result(c.imm) in KNOWN:
+                    x.named = x.told = self.env.copied_result(c.imm)
                 y = self.sfind(self.in_memory.setdefault(c.imm, x))
                 if x.named is None or y.named in (None, x.named):
                     self.sunion(y, x)
@@ -1482,6 +1486,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             nm = self.object(base)
             if s.scalar:
                 return nm, 16, self.types[nm] if base.n in self.homes else fty
+            if nm in self.lengths and self.types[nm] == UT.get(size):
+                return f"{nm}[{off // size}]", 16, self.types[nm]
             if (k := self.known_field(s, off, size)) is not None:
                 return f"{nm}.{k}", 16, fty
             if not self.fits(s, off, size):
@@ -1602,6 +1608,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 ty = "u32"          # clang aligns a struct on the stack to 8
                 if s.extent > 4:
                     self.lengths[nm] = s.extent // 4
+            elif v.op == "local" and v.imm[0] % 8 == 4 and (n := self.uniform(s, v.imm[1])) and self.opts.get("slots", True):
+                ty = UT[n]              # an array isn't: a message's bytes
+                self.lengths[nm] = v.imm[1] // n
             else:
                 ty = self.sname(s)
             self.objects[v.n] = nm
@@ -1609,6 +1618,23 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if v.op == "local":
                 self.offsets[nm] = v.imm[0]
         return self.objects[v.n]
+
+    def doubt_told(self):
+        """A class that a callee's code told isn't the object's when it has other fields: its slot of the stack is
+        used again for something else."""
+        if any(s.told for s in S.all):
+            self.more.append({"told": False})
+        for s in S.all:
+            if s.up is None and s.told and s.named == s.told and not (
+                    s.fields.keys() <= KNOWN[s.told].fields.keys() and (s.extent or 0) <= KNOWN[s.told].size + 8):
+                s.named = None
+
+    @staticmethod
+    def uniform(s, room):
+        """The size of the elements when a stack object of several fields, all of one size, may be an array; else 0."""
+        n = next(iter(s.fields))[1] if len(s.fields) > 1 else 0
+        plain = not (s.virt or s.vt or s.sub or s.named or s.flags or s.ref or s.rings or s.nests or s.scalar)
+        return n if n in (1, 2, 4) and plain and not room % n and all(k == n and not off % n for off, k in s.fields) else 0
 
     def data(self, a):
         """env.data, but what the function reads as numbers is no string, even if it looks like one."""
@@ -1849,7 +1875,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return f"static_cast<{t}>(nullptr)", 16, t
         if op in ("local", "sret"):
             nm = self.object(v)
-            return (nm, 16, "u32*") if nm in self.lengths else (f"&{nm}", 15, self.types[nm] + "*")
+            return (nm, 16, self.types[nm] + "*") if nm in self.lengths else (f"&{nm}", 15, self.types[nm] + "*")
         if op in ("got", "addr") and self.data(v.imm)[0] == "func":
             cal = self.env.callee(v.imm)
             if cal.cls and not cal.static and not cal.kind and cal.decl is None:
@@ -3688,6 +3714,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                          self.low_uses(v) or ("w" if v.moved != "x" and all(u.op == "trunc" for u in v.uses) else "x"), v.w)
                 raise e
         self.infer()
+        self.doubt_told()
         at = {i: n for n, i in self.shape.rank.items()}
         by = {v.n: v for v in self.shape.all}
         for k, i, *more in self.opts.get("mut", ()):

@@ -371,6 +371,7 @@ class Env:
         self._creates = {}
         self.plain = set()          # constructors written as plain functions
         self._x8 = {}
+        self._copied = {}
         self.wider = {}             # named functions -> the parameters their code reads, where the name says fewer
         self.widths = {}            # functions whose integer parameters are tried with other types: {index: type}
         self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
@@ -1312,6 +1313,37 @@ class Env:
             self._x8[r] = False         # recursion
             self._x8[r] = self.reads_x8(r)
         return self._x8[r]
+
+    def copied_result(self, t: int) -> str | None:
+        """The class of the result that the function at t puts in memory, told by its code: the class whose copy
+        constructor it runs there (`return Unk_165e060Value<0>();`), or the function it hands the memory on to does."""
+        r = t - BASE
+        if r not in self._copied:
+            self._copied[r] = None      # recursion
+            try:
+                if r in self.by_addr and self.reads_x8(r):
+                    self._copied[r] = self.copies(r)
+            except LiftError:           # a callee whose name it can't read
+                pass
+        return self._copied[r]
+
+    def copies(self, r: int) -> str | None:
+        kept = {"x8"}           # the registers that have the address, going down the code
+        for _, mn, ops in A.decode(self.img, r, min(self.sizes[r], 0x2000), BASE):
+            if mn in ("bl", "b") and (to := A.target(ops)) - BASE in self.by_addr:
+                if "x0" in kept and re.match(r"_ZN\w+C[12]ERKS\d?_$", self.by_addr[to - BASE].name):
+                    return "::".join(names.parse(self.by_addr[to - BASE].name).scope)
+                if "x8" in kept and self.takes_x8(to) and (c := self.copied_result(to)):
+                    return c
+            if mn in ("bl", "blr"):
+                kept -= {f"x{i}" for i in range(19)}
+            elif mn == "mov" and ops[1] in kept:
+                kept.add(ops[0])
+            else:
+                kept -= {f"x{n}" for n, *_x in A.access(mn, ops)[1]}
+            if not kept:
+                break
+        return None
 
     def reads_x8(self, r: int) -> bool:
         """Whether x8 is live where the function at r starts: read on some path before it's written."""

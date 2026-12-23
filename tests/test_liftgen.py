@@ -88,6 +88,9 @@ class Env:
     def declared_result(self, t):
         return None
 
+    def copied_result(self, t):
+        return None
+
     def signature(self, t):
         return self.callees[t].reads()
 
@@ -6227,3 +6230,38 @@ def test_a_function_without_a_name_knows_its_own_address(monkeypatch):
     cf = SimpleNamespace(name="_Z8Unk_1110v", relocs={}, code=bytes(4))
     assert liftgen.compare_one(cf, row, [cf]) == (True, 1.0, [])
     assert seen == [{"_Z8Unk_2220v": 1, "_Z8Unk_1110v": row}]
+
+
+def test_the_class_of_a_result_its_code_copies():
+    copy, made, passed, other = 0x100, 0x200, 0x300, 0x400
+    code = bytearray(0x500)
+
+    def put(at, *words):
+        code[at:at + 4 * len(words)] = struct.pack(f"<{len(words)}I", *words)
+
+    def bl(at, to):
+        return 0x94000000 | (to - at) // 4 & 0x3FFFFFF
+    put(copy, 0xD65F03C0)
+    put(made, 0xAA0803F3, bl(made + 4, other), 0xAA1303E0, bl(made + 12, copy), 0xD65F03C0)     # x19 = x8; g(); T(x19, ..)
+    put(passed, 0xD2800021, 0x14000000 | (made - passed - 4) // 4 & 0x3FFFFFF)                  # hands x8 on
+    put(other, 0xAA0803F3, bl(other + 4, copy), 0xD65F03C0)                                     # x0 isn't the result's address
+    names_ = {copy: "_ZN2nn3pia11Unk_165e060C2ERKS1_"}
+    env = types.SimpleNamespace(img=bytes(code), sizes={copy: 4, made: 20, passed: 8, other: 12}, _copied={},
+                                by_addr={a: types.SimpleNamespace(name=names_.get(a, "")) for a in (copy, made, passed, other)},
+                                reads_x8=lambda r: r != copy, takes_x8=lambda t: t - BASE in (made, passed))
+    real = liftgen.Env
+    env.copies = lambda r: real.copies(env, r)
+    env.copied_result = lambda t: real.copied_result(env, t)
+    assert [env.copied_result(BASE + a) for a in (made, passed, other)] == ["nn::pia::Unk_165e060"] * 2 + [None]
+
+
+def test_bytes_on_the_stack_at_four_are_an_array():
+    def words(at):
+        return [0xD10083FF, 0xA9017BFD, 0x910043FD,             # a frame of 0x20
+                0x390003E1 | at << 10, 0x390003FF | at + 1 << 10, 0x910003E0 | at << 10, 0x94000040,
+                0xA9417BFD, 0x910083FF, 0xD65F03C0]
+    env = dict(callees={ADDR + 24 + 0x100: Sig("Unk_f", ["void*"], ret="void")})
+    _, func = lift(words(0xC), ["void*", "u8"], {"ret": "void"}, **env)
+    assert "u8 l0[0x4];" in func and "l0[0] = a1;" in func and "l0[1] = 0;" in func and "Unk_f(l0);" in func
+    _, func = lift(words(8), ["void*", "u8"], {"ret": "void"}, **env)
+    assert "l0.field_0 = a1;" in func and "Unk_f(&l0);" in func
