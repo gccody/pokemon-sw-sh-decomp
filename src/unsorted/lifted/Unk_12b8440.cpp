@@ -4,8 +4,7 @@
 #include <types.h>
 
 struct Unk_7658a0;
-template <typename>
-struct Unk_239a418_Ref;
+template <typename> struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();

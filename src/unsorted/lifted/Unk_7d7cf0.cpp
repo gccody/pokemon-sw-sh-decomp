@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_7ca1c0;
-struct Unk_7cb2c0;
 struct Unk_7ee6b0;
 struct Unk_7fc2e0;
 struct Unk_7fc430_Party;
@@ -19,7 +18,7 @@ struct Unk_7d7cf0_Self {
 PKMN_OFFSET_ASSERT(Unk_7d7cf0_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_7d7cf0_Self, field_2a6, 0x2a6);
 PKMN_OFFSET_ASSERT(Unk_7d7cf0_Self, field_340, 0x340);
-u32 Unk_7cb2c0_call(const Unk_7cb2c0*, u8);
+u32 Unk_7cb2c0(void*, u8);
 void* Unk_7ca1c0_getField150(const Unk_7ca1c0*);
 u8 Unk_7f8340_get(void*, u32);
 u8 Unk_7fc2e0_getField30(const Unk_7fc2e0*);
@@ -31,7 +30,7 @@ u32 Unk_7d7cf0(void* a0, void* a1) {
     Unk_7d7cf0_Self* self = static_cast<Unk_7d7cf0_Self*>(a0);
     void* p0 = self->field_58;
     u8 v0 = self->field_2a6;
-    u32 r0 = Unk_7cb2c0_call(static_cast<const Unk_7cb2c0*>(p0), v0);
+    u32 r0 = Unk_7cb2c0(p0, v0);
     void* p1 = self->field_58;
     void* r1 = Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(p1));
     u8 r2 = Unk_7f8340_get(r1, r0);

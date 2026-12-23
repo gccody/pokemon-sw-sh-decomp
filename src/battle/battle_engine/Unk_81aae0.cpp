@@ -106,9 +106,10 @@ bool Unk_81ad70(const Unk_819600_Self* self, u8 pokeId) {
 
 // 0x710081ae20
 bool Unk_81ae20(const Unk_819600_Self* self, u8 pokeId) {
-    u32 flagged = 0;
+    int i = 0;
     u32 others = 0;
-    for (u8 i = 0; i < Unk_82ccb0_getFieldb48(static_cast<const Unk_82ccb0*>(self->field_10));
+    u32 flagged = 0;
+    for (; i < Unk_82ccb0_getFieldb48(static_cast<const Unk_82ccb0*>(self->field_10));
          i++) {
         Unk_82ce80_Entry* entry = Unk_82ce80(const_cast<void*>(self->field_10), i);
         if (entry->field_0 != nullptr && Unk_7ee6b0_getField7d(entry->field_0) != pokeId) {

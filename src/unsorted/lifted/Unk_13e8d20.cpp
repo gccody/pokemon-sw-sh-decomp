@@ -150,21 +150,6 @@ struct Unk_13e92d0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_13e92d0_Arg1, field_8, 0x8);
 struct Unk_13e92d0_Self {};
-struct Unk_13ea750_Local70 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u32 field_28;
-    u8 _2c[0x4];
-};
-PKMN_OFFSET_ASSERT(Unk_13ea750_Local70, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_13ea750_Local70, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_13ea750_Local70, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_13ea750_Local70, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_13ea750_Local70, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_13ea750_Local70, field_28, 0x28);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 void Unk_766220(void*, u32);
 u8 Unk_765de0(void*);
@@ -181,9 +166,6 @@ void Unk_66efd0_update(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 u32 Unk_762930_call(const Unk_762930*);
-void Unk_12ffe00(void*, void*, bool, u32);
-u32 Unk_d63270();
-bool Unk_767f20(void*, void*, u64, void*, void*);
 
 // 0x71013e8d20
 u64 Unk_13e8d20(void*, void* a1) {
@@ -280,31 +262,4 @@ bool Unk_13ea710(void* a0, u32 a1) {
         return Unk_762930_call(static_cast<const Unk_762930*>(a0)) == a1;
     }
     return true;
-}
-
-// 0x71013ea750
-bool Unk_13ea750(void* a0, void* a1, void* a2) {
-    Unk_24ba5a8_Data_0* p0 = Unk_24ba5a8;
-    Unk_24ba5a8_Data_0_90* p1 = p0->field_90;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf2();
-    }
-    Unk_24ba5a8_Data_0_90_58* p2 = p1->field_58;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p2->field_48)->vf2();
-    }
-    Unk_13ea750_Local70 l0;
-    l0.field_28 = 0;
-    l0.field_18 = 0;
-    l0.field_20 = 0;
-    l0.field_0 = 0;
-    l0.field_8 = 0;
-    l0.field_10 = 0;
-    Unk_12ffe00(&l0, p0, 0, Unk_d63270());
-    bool r0 = Unk_767f20(a0, &l0, reinterpret_cast<u64>(p2), a1, a2);
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p2->field_48)->vf3();
-    }
-    reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf3();
-    return r0;
 }

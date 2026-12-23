@@ -3,17 +3,11 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_239a418;
 struct Unk_67bdb0;
 struct Unk_770ce0;
 struct Unk_770eb0;
 struct Unk_771270;
 struct Unk_77f5f0_Self;
-struct Unk_762700_Self {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_762700_Self, field_98, 0x98);
 struct Unk_7628f0_Self {
     u8 _0[0x98];
     void* field_98;
@@ -77,11 +71,6 @@ struct Unk_763d00_Self {
     void* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_763d00_Self, field_98, 0x98);
-struct Unk_764b40_Self {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_764b40_Self, field_98, 0x98);
 struct Unk_764ca0_Self {
     u8 _0[0x98];
     void* field_98;
@@ -166,16 +155,6 @@ struct Unk_7679c0_Self {
     void* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_7679c0_Self, field_98, 0x98);
-struct Unk_767c40_Self {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_767c40_Self, field_98, 0x98);
-struct Unk_767c40_Arg1 {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_767c40_Arg1, field_98, 0x98);
 struct Unk_76a5c0_Result {
     u8 _0[0x270];
     u64 field_270;
@@ -1111,15 +1090,6 @@ extern u64 Unk_1f0c2d8;
 void Unk_779db0(void*, u8, u16);
 void Unk_77a070(void*, u8, u8);
 void Unk_779f10(void*, u8, u8);
-u32 Unk_771ff0(void*);
-u32 Unk_774690(void*);
-u32 Unk_7723b0(void*);
-u8 Unk_77fd10(u16, u8, u32);
-void Unk_76be10(u32, u32);
-u8 Unk_76beb0();
-u16 Unk_76bec0_call(u16);
-u32 Unk_76bed0_call(u16);
-void Unk_766220(void*, u32);
 u32 Unk_771520(void*);
 void Unk_778230(void*, u16);
 void Unk_777d50(void*, u32);
@@ -1140,9 +1110,6 @@ bool Unk_770ce0_check(const Unk_770ce0*);
 bool Unk_771d70(void*);
 void Unk_777ea0(void*, u8);
 void Unk_763a60(void*, bool);
-u32 Unk_771c40(void*);
-void Unk_76bc60(u32, u32);
-u32 Unk_76bc80(u32);
 u32 Unk_7738d0(void*);
 u32 Unk_773a10(void*);
 u32 Unk_773b50(void*);
@@ -1167,9 +1134,6 @@ void Unk_77e650(void*, u8);
 void Unk_774050(void*);
 bool Unk_771270_get(const Unk_771270*);
 void Unk_77ac60(void*, u8);
-u32 Unk_774550(void*);
-bool Unk_780700(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 Unk_7807b0(u32, u32, u32, u32);
 Unk_76a5c0_Result* Unk_76a5c0_get();
 void Unk_782ee0(u64, void*);
 u32 Unk_774f50(void*);
@@ -1191,44 +1155,6 @@ void Unk_761f70() {
         return;
     }
     nn::diag::detail::AbortImpl("", "", "", 0);
-}
-
-// 0x7100762700
-void Unk_762700(void* a0) {
-    Unk_762700_Self* self = static_cast<Unk_762700_Self*>(a0);
-    Unk_779db0(self->field_98, 0, 0);
-    Unk_77a070(self->field_98, 0, 0);
-    Unk_779f10(self->field_98, 0, 0);
-    Unk_779db0(self->field_98, 1, 0);
-    Unk_77a070(self->field_98, 1, 0);
-    Unk_779f10(self->field_98, 1, 0);
-    Unk_779db0(self->field_98, 2, 0);
-    Unk_77a070(self->field_98, 2, 0);
-    Unk_779f10(self->field_98, 2, 0);
-    Unk_779db0(self->field_98, 3, 0);
-    Unk_77a070(self->field_98, 3, 0);
-    Unk_779f10(self->field_98, 3, 0);
-    u32 r0 = Unk_771ff0(self->field_98);
-    u32 r1 = Unk_774690(self->field_98);
-    u32 r2 = Unk_771ff0(self->field_98);
-    u32 r3 = Unk_774690(self->field_98);
-    u8 r4 = Unk_77fd10(static_cast<u16>(r2), static_cast<u8>(r3), Unk_7723b0(self->field_98));
-    Unk_76be10(static_cast<u64>(r0), r1);
-    if (Unk_76beb0() == 0) {
-        return;
-    }
-    u32 v0 = 0;
-    for (;;) {
-        if (Unk_76bec0_call(static_cast<u16>(v0)) > r4) {
-            break;
-        }
-        Unk_766220(self, Unk_76bed0_call(static_cast<u16>(v0)));
-        u32 v1 = v0 + 1;
-        if (v1 >= Unk_76beb0()) {
-            return;
-        }
-        v0 = v1;
-    }
 }
 
 // 0x71007628f0
@@ -1367,24 +1293,6 @@ void Unk_763d00(void* a0, u32 a1) {
     }
     Unk_777ea0(self->field_98, static_cast<u8>(a1));
     Unk_763a60(self, 1);
-}
-
-// 0x7100764b40
-u32 Unk_764b40(Unk_239a418* a0) {
-    Unk_764b40_Self* self = reinterpret_cast<Unk_764b40_Self*>(a0);
-    void* p0 = self->field_98;
-    bool r0 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(p0));
-    void* p1 = self->field_98;
-    if (r0) {
-        return Unk_771c40(p1);
-    }
-    u32 r1 = Unk_771ff0(p1);
-    void* p2 = self->field_98;
-    u32 r2 = Unk_774690(p2);
-    void* p3 = self->field_98;
-    u32 r3 = Unk_7723b0(p3);
-    u8 r4 = Unk_77fd10(static_cast<u16>(r1), static_cast<u8>(r2), r3);
-    return r4;
 }
 
 // 0x7100764ca0
@@ -1574,28 +1482,6 @@ void Unk_7679c0(void* a0) {
         return;
     }
     Unk_77ac60(self->field_98, 1);
-}
-
-// 0x7100767c40
-u32 Unk_767c40(void* a0, void* a1) {
-    Unk_767c40_Self* self = static_cast<Unk_767c40_Self*>(a0);
-    Unk_767c40_Arg1* p1_ = static_cast<Unk_767c40_Arg1*>(a1);
-    u32 r0 = Unk_771ff0(self->field_98);
-    Unk_76bc60(static_cast<u16>(r0), static_cast<u8>(Unk_774690(self->field_98)));
-    u32 r1 = Unk_76bc80(0x18);
-    u32 r2 = Unk_76bc80(0x19);
-    u32 r3 = Unk_771ff0(p1_->field_98);
-    Unk_76bc60(static_cast<u16>(r3), static_cast<u8>(Unk_774690(p1_->field_98)));
-    u32 r4 = Unk_76bc80(0x18);
-    u32 r5 = Unk_76bc80(0x19);
-    u32 r6 = Unk_771ff0(self->field_98);
-    u32 r7 = Unk_771ff0(p1_->field_98);
-    u32 r8 = Unk_774550(self->field_98);
-    if (!Unk_780700(r6, r8, r1, r2, r7, Unk_774550(p1_->field_98), r4, r5)) {
-        return 3;
-    }
-    u32 r9 = Unk_772270(self->field_98);
-    return Unk_7807b0(r6, r9, r7, Unk_772270(p1_->field_98));
 }
 
 // 0x7100767da0

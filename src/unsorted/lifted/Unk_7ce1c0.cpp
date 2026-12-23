@@ -14,7 +14,6 @@ struct Unk_7c58b0;
 struct Unk_7ca070;
 struct Unk_7ca1c0;
 struct Unk_7cb070;
-struct Unk_7cb2c0;
 struct Unk_7cb850;
 struct Unk_7cc3c0;
 struct Unk_7cc400;
@@ -373,17 +372,6 @@ PKMN_OFFSET_ASSERT(Unk_7d7170_Self, field_2a2, 0x2a2);
 PKMN_OFFSET_ASSERT(Unk_7d7170_Self, field_2a4, 0x2a4);
 PKMN_OFFSET_ASSERT(Unk_7d7170_Self, field_2a6, 0x2a6);
 PKMN_OFFSET_ASSERT(Unk_7d7170_Self, field_2aa, 0x2aa);
-struct Unk_7d7660_Self {
-    u8 _0[0x58];
-    void* field_58;
-    u8 _60[0x246];
-    u8 field_2a6;
-    u8 _2a7[0x99];
-    void* field_340;
-};
-PKMN_OFFSET_ASSERT(Unk_7d7660_Self, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_7d7660_Self, field_2a6, 0x2a6);
-PKMN_OFFSET_ASSERT(Unk_7d7660_Self, field_340, 0x340);
 struct Unk_7de720_Self_358 {
     virtual void vf0();
     virtual void vf1();
@@ -620,7 +608,6 @@ bool Unk_850420_check(const Unk_850420*);
 bool Unk_850440_check(const Unk_850440*);
 u8 Unk_7cb850_getField174(const Unk_7cb850*);
 void Unk_7cb9a0(const Unk_7c2d80_Main*, u8, u32);
-u8 Unk_7cb2c0_call(const Unk_7cb2c0*, u8);
 void Unk_7f8bc0(u64*, u32, u32);
 void* Unk_7e88f0_getField90(const Unk_7e88f0*);
 void Unk_8185f0_call(const Unk_8185f0*, u32, u32, void*);
@@ -1103,13 +1090,6 @@ void Unk_7d7170(void* a0) {
     self->field_2a2 = 0;
     self->field_2a4 = false;
     Unk_7cb9a0(static_cast<const Unk_7c2d80_Main*>(self->field_58), self->field_2a6, v13);
-}
-
-// 0x71007d7660
-bool Unk_7d7660(void* a0) {
-    Unk_7d7660_Self* self = static_cast<Unk_7d7660_Self*>(a0);
-    u8 r0 = Unk_7cb2c0_call(static_cast<const Unk_7cb2c0*>(self->field_58), self->field_2a6);
-    return Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(self->field_340)) > r0;
 }
 
 // 0x71007de720

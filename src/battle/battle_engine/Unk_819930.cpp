@@ -12,7 +12,7 @@ struct Unk_7cb2c0;
 u8 Unk_7cb490(u8 pokeId);
 Unk_7ecc90_Con* Unk_7fe1d0_getField8(const Unk_7fe1d0* self);
 const Unk_7fc430_Party* Unk_7ed1b0(const Unk_7ecc90_Con* self, u32 client);
-u8 Unk_7cb2c0_call(const Unk_7cb2c0* self, u8 value);
+u8 Unk_7cb2c0(void* self, u8 value);
 u8 Unk_7fc350(const Unk_7fc430_Party* self, u8 start);
 
 // The handler objects' functions (game/unk_82e410).
@@ -27,7 +27,7 @@ bool Unk_8199a0(const Unk_819600_Self* self, u8 pokeId) {
     const Unk_7fc430_Party* party =
         Unk_7ed1b0(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_8)), client);
     u8 owner = Unk_7cb490(pokeId);
-    u8 start = Unk_7cb2c0_call(static_cast<const Unk_7cb2c0*>(self->field_0), owner);
+    u8 start = Unk_7cb2c0(const_cast<void*>(self->field_0), owner);
     return Unk_7fc350(party, start);
 }
 

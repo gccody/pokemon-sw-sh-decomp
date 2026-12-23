@@ -174,7 +174,7 @@ void Unk_77fc60() {
 }
 
 // 0x710077fd10
-u8 Unk_77fd10(u16 species, u8 form, u32 exp) {
+u8 Unk_77fd10(u32 species, u32 form, u32 exp) {
     Unk_76bd60(species, form);
     u8 level;
     for (level = 1; level <= 100; level++) {

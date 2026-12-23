@@ -386,11 +386,11 @@ struct Unk_81be80 {
 };
 PKMN_OFFSET_ASSERT(Unk_81be80, field_0, 0x0);
 
-void Unk_7c5910_call(const Unk_7c5910*, u32);
+void Unk_7c5910(void*, u8);
 
 // 0x710081be80
 void Unk_81be80_call(const Unk_81be80* self, u32 value) {
-    Unk_7c5910_call(self->field_0, value);
+    Unk_7c5910(const_cast<struct Unk_7c5910*>(self->field_0), value);
 }
 
 struct Unk_81be90 {

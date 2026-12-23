@@ -11,7 +11,6 @@ struct Unk_136b690;
 struct Unk_67bea0_Buffer;
 struct Unk_7676e0;
 struct Unk_768ee0;
-struct Unk_7847d0;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -87,33 +86,6 @@ struct Unk_2432540 {
     void Unk_136b520(Unk_67be60*);
     void Unk_136b5b0(Unk_136b5b0_Out*);
 };
-struct Unk_13017e0_Self_58_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_13017e0_Self_58 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void* vf10(u32);
-    u8 _8[0x40];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_13017e0_Self_58, field_48, 0x48);
-struct Unk_13017e0_Self {
-    u8 _0[0x58];
-    Unk_13017e0_Self_58* field_58;
-};
-PKMN_OFFSET_ASSERT(Unk_13017e0_Self, field_58, 0x58);
 struct Unk_1303bf0_Self {
     u8 _0[0x548];
     void* field_548;
@@ -254,8 +226,6 @@ void Unk_7676e0_call(const Unk_7676e0*, u32);
 u8 Unk_136b580_getField105(const Unk_136b580*);
 void Unk_769330(void*, bool);
 extern u32 Unk_2771620;
-s32 Unk_7847d0_getField88(const Unk_7847d0*);
-void Unk_1301880(u64, void*);
 bool Unk_e7f200(void*);
 void Unk_e7f440(void*, u32);
 u32 Unk_130b1d0_get();
@@ -338,29 +308,6 @@ void Unk_1300e90(void* a0, void* a1, void* a2) {
         return;
     }
     reinterpret_cast<Unk_1300e90_Result1_48*>(&r2->field_48)->vf3();
-}
-
-// 0x71013017e0
-void Unk_13017e0(void* a0) {
-    Unk_13017e0_Self* self = static_cast<Unk_13017e0_Self*>(a0);
-    Unk_13017e0_Self_58* p0 = self->field_58;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_13017e0_Self_58_48*>(&p0->field_48)->vf2();
-    }
-    s32 r0 = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(p0));
-    if (r0 >= 1) {
-        u32 v0 = 0;
-        do {
-            void* r1 = p0->vf10(v0);
-            Unk_1301880(reinterpret_cast<u64>(r1), r1);
-            u32 v1 = v0 + 1;
-            v0 = v1;
-        } while (r0 != static_cast<s32>(v0));
-    }
-    if (p0 == nullptr) {
-        return;
-    }
-    reinterpret_cast<Unk_13017e0_Self_58_48*>(&p0->field_48)->vf3();
 }
 
 // 0x7101303bf0

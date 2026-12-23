@@ -24,7 +24,7 @@ u32 Unk_7cb310_get(const Unk_7cb310* self);
 struct Unk_7dfdb0;
 u8 Unk_7dfdb0_getField2a6(const Unk_7dfdb0* self);
 struct Unk_7cb390;
-void Unk_7cb390_call(const Unk_7cb390* self, u32 value);
+void Unk_7cb390(void* self, u8 value);
 struct Unk_7cad30;
 bool Unk_7cad30_call(const Unk_7cad30* self, u32 position);
 
@@ -129,5 +129,5 @@ u8 Unk_23b9048::vf276() {
 // 0x71008a9560
 void Unk_23b9048::vf279(u32 value) {
     if (field_58 != nullptr)
-        Unk_7cb390_call(static_cast<const Unk_7cb390*>(field_58), value);
+        Unk_7cb390(field_58, value);
 }

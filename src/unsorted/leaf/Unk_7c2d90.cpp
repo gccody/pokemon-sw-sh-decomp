@@ -99,28 +99,6 @@ u32 Unk_7c58b0_get(const Unk_7c58b0* self) {
     return self->field_88->field_0;
 }
 
-struct Unk_7c5910_88 {
-    u8 _0[0x3a5];
-    u8 field_3a5;
-};
-PKMN_OFFSET_ASSERT(Unk_7c5910_88, field_3a5, 0x3a5);
-
-struct Unk_7c5910 {
-    u8 _0[0x88];
-    Unk_7c5910_88* field_88;
-    u8 _90[0xc0];
-    u32 field_150;
-};
-PKMN_OFFSET_ASSERT(Unk_7c5910, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_7c5910, field_150, 0x150);
-
-void Unk_7faf80(u32, u8, u32);
-
-// 0x71007c5910
-void Unk_7c5910_call(const Unk_7c5910* self, u32 value) {
-    Unk_7faf80(self->field_150, self->field_88->field_3a5, value & 0xff);
-}
-
 void Unk_804810(u32);
 
 // 0x71007c7a00
@@ -641,28 +619,6 @@ PKMN_OFFSET_ASSERT(Unk_7cb070, field_88, 0x88);
 // 0x71007cb070
 u64 Unk_7cb070_get(const Unk_7cb070* self) {
     return self->field_88->field_a30;
-}
-
-struct Unk_7cb2c0_88 {
-    u8 _0[0x3a5];
-    u8 field_3a5;
-};
-PKMN_OFFSET_ASSERT(Unk_7cb2c0_88, field_3a5, 0x3a5);
-
-struct Unk_7cb2c0 {
-    u8 _0[0x88];
-    Unk_7cb2c0_88* field_88;
-    u8 _90[0xc0];
-    u32 field_150;
-};
-PKMN_OFFSET_ASSERT(Unk_7cb2c0, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_7cb2c0, field_150, 0x150);
-
-void Unk_7f9a10(u32, u8, u32);
-
-// 0x71007cb2c0
-void Unk_7cb2c0_call(const Unk_7cb2c0* self, u8 value) {
-    Unk_7f9a10(self->field_150, self->field_88->field_3a5, value);
 }
 
 struct Unk_7cb2e0_88 {

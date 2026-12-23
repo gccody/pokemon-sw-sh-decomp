@@ -38,12 +38,12 @@ struct Unk_856d80_arg1 {
     u8 field_0;
 };
 struct Unk_856d80_arg2;
-void Unk_856d80_call(void* self, Unk_856d80_arg1* value, Unk_856d80_arg2* arg2);
+void Unk_856d80(void* self, void* value, void* arg2);
 
 // 0x710081a3c0
 u8 Unk_81a3c0(const Unk_819600_Self* self, Unk_856d80_arg2* arg) {
     Unk_856d80_arg1 result;
-    Unk_856d80_call(Unk_7e0080_Getaa0(self->field_20), &result, arg);
+    Unk_856d80(Unk_7e0080_Getaa0(self->field_20), &result, arg);
     return result.field_0;
 }
 

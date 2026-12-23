@@ -9,8 +9,6 @@ struct Unk_239a418;
 struct Unk_23f4660;
 struct Unk_23f4760;
 struct Unk_5cfaf0_Name;
-struct Unk_762d70;
-struct Unk_762d90;
 struct Unk_e807f0;
 template <typename>
 struct Unk_239a418_Ref;
@@ -80,18 +78,7 @@ struct Unk_aac690_Self_78 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_aac690_Self_78, field_48, 0x48);
-struct Unk_24ba4e0_Data_0_1d8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_24ba4e0_Data_0_1d8;
-struct Unk_24ba4e0_Data_0 {
-    u64 _0[0x3b];
-    Unk_24ba4e0_Data_0_1d8* field_1d8;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_1d8, 0x1d8);
 struct Unk_24ba4e0_Data_0_1d8 {
     u64 _0[0x9];
     u64 field_48;
@@ -267,13 +254,6 @@ struct Unk_ab4140_Self_2b0_2e8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ab4140_Self_2b0_2e8, field_48, 0x48);
-void* Unk_aac6c0(void*, u32, u32, u32);
-u32 Unk_762d70_call(const Unk_762d70*);
-void Unk_1367100(void*, u16, u16, bool);
-bool Unk_aae0a0(void*, void*, u32);
-void* Unk_762d90_call(const Unk_762d90*, u32);
-void Unk_aae190(void*, u32, u32, u32);
-extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 Unk_14aadf0_Vector2 Unk_14aadf0(void*, void*);
 void Unk_ab1430(void*, u32);
 void Unk_14ab0c0(u64, u64);
@@ -305,29 +285,6 @@ Unk_aac690_Return Unk_aac690(void* a0) {
     }
     reinterpret_cast<Unk_aac690_Self_78_48*>(&p0->field_48)->vf2();
     return result;
-}
-
-// 0x7100aadfa0
-bool Unk_aadfa0(void* a0, u32 a1, u32 a2, u32 a3) {
-    void* r0 = Unk_aac6c0(a0, a1, a2, a3);
-    if (r0 != nullptr) {
-        u32 r1 = Unk_762d70_call(static_cast<const Unk_762d70*>(r0));
-        if (static_cast<u16>(r1) != 0) {
-            Unk_24ba4e0_Data_0_1d8* p0 = Unk_24ba4e0->field_1d8;
-            if (p0 != nullptr) {
-                reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf2();
-            }
-            Unk_1367100(p0, static_cast<u16>(r1), 1, true);
-            if (p0 != nullptr) {
-                reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf3();
-            }
-            bool r2 = Unk_aae0a0(Unk_762d90_call(static_cast<const Unk_762d90*>(r0), 0), r0, 0);
-            Unk_aae190(a0, a1, a2, a3);
-            u32 v0 = r2;
-            return v0 != 0;
-        }
-    }
-    return false;
 }
 
 // 0x7100aafbc0

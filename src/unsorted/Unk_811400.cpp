@@ -6,7 +6,7 @@
 struct Unk_7c5910;
 struct Unk_817c60;
 
-bool Unk_7c5910_call(const Unk_7c5910* self, u32 value);
+bool Unk_7c5910(void* self, u8 value);
 u32 Unk_817c60_call(const Unk_817c60* self);
 void Unk_817c40(const Unk_8139c0_Self* self);
 
@@ -33,7 +33,7 @@ void Unk_817e60(const Unk_8139c0_Self* self, u8 pokeId);
 // The server's +8: what says which clients are in the battle.
 struct Unk_811400_Self {
     u8 _0[0x8];
-    const Unk_7c5910* field_8;
+    const struct Unk_7c5910* field_8;
     u8 _10[0x8];
     u64 field_18;
     const Unk_8139c0_Self* field_20;
@@ -83,7 +83,7 @@ u32 Unk_811560(const Unk_811d90_Self* self) {
 
 // 0x71008116e0
 void Unk_8116e0(const Unk_811400_Self* self, u32 client) {
-    if (Unk_7c5910_call(self->field_8, client)) {
+    if (Unk_7c5910(const_cast<struct Unk_7c5910*>(self->field_8), client)) {
         Unk_817d70(self->field_20, client);
         Unk_8150c0(self->field_18, 0x3a, static_cast<u8>(client));
     }

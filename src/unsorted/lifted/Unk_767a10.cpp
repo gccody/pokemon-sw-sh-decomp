@@ -7,7 +7,6 @@
 
 struct Unk_17e9010_Result;
 struct Unk_67bdb0;
-struct Unk_770ce0;
 struct Unk_771270;
 template <typename>
 struct Unk_239a418_Ref;
@@ -54,31 +53,6 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-struct Unk_765250_Self {
-    u64 _0[0x13];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_765250_Self, field_98, 0x98);
-struct Unk_7652e0_Self {
-    u64 _0[0x13];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_7652e0_Self, field_98, 0x98);
-struct Unk_765370_Self {
-    u64 _0[0x13];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_765370_Self, field_98, 0x98);
-struct Unk_765400_Self {
-    u64 _0[0x13];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_765400_Self, field_98, 0x98);
-struct Unk_765490_Self {
-    u64 _0[0x13];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_765490_Self, field_98, 0x98);
 struct Unk_67be60;
 struct Unk_767a10_Arg1 {
     virtual void vf0();
@@ -132,25 +106,6 @@ struct Unk_767a10_Self {
     void* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_767a10_Self, field_98, 0x98);
-u16 Unk_763f00(void*);
-u16 Unk_763ff0(void*);
-u16 Unk_7640e0(void*);
-u16 Unk_7641d0(void*);
-u16 Unk_7642c0(void*);
-u16 Unk_7643b0(void*);
-u16 Unk_764540(void*);
-u16 Unk_764640(void*);
-u16 Unk_764740(void*);
-u16 Unk_764840(void*);
-u16 Unk_764940(void*);
-u16 Unk_764a40(void*);
-bool Unk_770ce0_check(const Unk_770ce0*);
-u32 Unk_771650(void*);
-u8 Unk_771d70(void*);
-u32 Unk_771780(void*);
-u32 Unk_7718b0(void*);
-u32 Unk_7719e0(void*);
-u32 Unk_771b10(void*);
 extern u32 Unk_2771620;
 void Unk_774050(void*);
 bool Unk_771270_get(const Unk_771270*);
@@ -185,126 +140,6 @@ struct Unk_2771620_Scope {
     ~Unk_2771620_Scope() { m_stack->count--; }
     Stack* m_stack;
 };
-
-// 0x7100763e60
-u32 Unk_763e60(u64 a0, u32 a1) {
-    switch (a1) {
-        case 0:
-            return Unk_763f00(reinterpret_cast<void*>(a0));
-        default:
-            return 0;
-        case 1:
-            return Unk_763ff0(reinterpret_cast<void*>(a0));
-        case 2:
-            return Unk_7640e0(reinterpret_cast<void*>(a0));
-        case 3:
-            return Unk_7641d0(reinterpret_cast<void*>(a0));
-        case 4:
-            return Unk_7642c0(reinterpret_cast<void*>(a0));
-        case 5:
-            return Unk_7643b0(reinterpret_cast<void*>(a0));
-    }
-}
-
-// 0x71007644a0
-u32 Unk_7644a0(u64 a0, u32 a1) {
-    switch (a1) {
-        case 0:
-            return Unk_764540(reinterpret_cast<void*>(a0));
-        default:
-            return 0;
-        case 1:
-            return Unk_764640(reinterpret_cast<void*>(a0));
-        case 2:
-            return Unk_764740(reinterpret_cast<void*>(a0));
-        case 3:
-            return Unk_764840(reinterpret_cast<void*>(a0));
-        case 4:
-            return Unk_764940(reinterpret_cast<void*>(a0));
-        case 5:
-            return Unk_764a40(reinterpret_cast<void*>(a0));
-    }
-}
-
-// 0x7100765250
-u32 Unk_765250(void* a0) {
-    Unk_765250_Self* self = static_cast<Unk_765250_Self*>(a0);
-    bool r0 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98));
-    void* p0 = self->field_98;
-    if (r0) {
-        return Unk_771650(p0);
-    }
-    bool r1 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(p0));
-    if (r1 && Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98)) &&
-        static_cast<u8>(Unk_771d70(self->field_98) - 1) <= 1) {
-        return Unk_764640(self);
-    }
-    return Unk_763ff0(self);
-}
-
-// 0x71007652e0
-u32 Unk_7652e0(void* a0) {
-    Unk_7652e0_Self* self = static_cast<Unk_7652e0_Self*>(a0);
-    bool r0 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98));
-    void* p0 = self->field_98;
-    if (r0) {
-        return Unk_771780(p0);
-    }
-    bool r1 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(p0));
-    if (r1 && Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98)) &&
-        static_cast<u8>(Unk_771d70(self->field_98) - 1) <= 1) {
-        return Unk_764740(self);
-    }
-    return Unk_7640e0(self);
-}
-
-// 0x7100765370
-u32 Unk_765370(void* a0) {
-    Unk_765370_Self* self = static_cast<Unk_765370_Self*>(a0);
-    bool r0 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98));
-    void* p0 = self->field_98;
-    if (r0) {
-        return Unk_7718b0(p0);
-    }
-    bool r1 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(p0));
-    if (r1 && Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98)) &&
-        static_cast<u8>(Unk_771d70(self->field_98) - 1) <= 1) {
-        return Unk_764840(self);
-    }
-    return Unk_7641d0(self);
-}
-
-// 0x7100765400
-u32 Unk_765400(void* a0) {
-    Unk_765400_Self* self = static_cast<Unk_765400_Self*>(a0);
-    bool r0 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98));
-    void* p0 = self->field_98;
-    if (r0) {
-        return Unk_7719e0(p0);
-    }
-    bool r1 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(p0));
-    if (r1 && Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98)) &&
-        static_cast<u8>(Unk_771d70(self->field_98) - 1) <= 1) {
-        return Unk_764940(self);
-    }
-    return Unk_7642c0(self);
-}
-
-// 0x7100765490
-u32 Unk_765490(void* a0) {
-    Unk_765490_Self* self = static_cast<Unk_765490_Self*>(a0);
-    bool r0 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98));
-    void* p0 = self->field_98;
-    if (r0) {
-        return Unk_771b10(p0);
-    }
-    bool r1 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(p0));
-    if (r1 && Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98)) &&
-        static_cast<u8>(Unk_771d70(self->field_98) - 1) <= 1) {
-        return Unk_764a40(self);
-    }
-    return Unk_7643b0(self);
-}
 
 // 0x7100767a10
 void Unk_767a10(void* a0, void* a1) {

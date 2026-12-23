@@ -32,7 +32,7 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_93b600(void*, void*, void*);
 
 // 0x7100938c90
-void Unk_938c90(u64 a0, u32 a1, u32 a2, bool) {
+void Unk_938c90(u64 a0, u8 a1, u32 a2, bool) {
     reinterpret_cast<Unk_938c90_Self*>(a0)->field_20 = 0;
     void* p0 = reinterpret_cast<Unk_938c90_Self*>(a0)->field_28;
     Unk_8cc930(reinterpret_cast<Unk_938c90_Self*>(a0)->field_40, a1, a2);

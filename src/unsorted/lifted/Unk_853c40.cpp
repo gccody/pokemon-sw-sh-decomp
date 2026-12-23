@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_23acc98;
-struct Unk_7cb2c0;
 struct Unk_7fc430_Party;
 struct Unk_812bf0;
 struct Unk_828df0;
@@ -25,7 +24,7 @@ struct Unk_853c40_Local50 {
 };
 PKMN_OFFSET_ASSERT(Unk_853c40_Local50, field_0, 0x0);
 void* Unk_82ac20(const Unk_23acc98*, u8);
-u32 Unk_7cb2c0_call(const Unk_7cb2c0*, u8);
+u32 Unk_7cb2c0(void*, u8);
 void* Unk_82a9b0_getField8(const Unk_82a9b0*);
 void* Unk_7fc450(Unk_7fc430_Party*, u8);
 bool Unk_7ef2b0_call(void*);
@@ -40,9 +39,7 @@ void Unk_853c40(void* a0, void* a1, u8 a2) {
     if (r0 == nullptr) {
         return;
     }
-    u32 r1 = Unk_7cb2c0_call(
-        static_cast<const Unk_7cb2c0*>(Unk_82a9b0_getField8(static_cast<const Unk_82a9b0*>(a0))),
-        a2);
+    u32 r1 = Unk_7cb2c0(Unk_82a9b0_getField8(static_cast<const Unk_82a9b0*>(a0)), a2);
     if (r1 == 0) {
         return;
     }
@@ -55,9 +52,7 @@ void Unk_853c40(void* a0, void* a1, u8 a2) {
             l0.field_1 = v0;
             l0.field_2 = v0;
             Unk_853c40_Local50 l1;
-            Unk_83d020(Unk_828df0_getField1420(static_cast<const Unk_828df0*>(
-                           Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
-                       &l1, &l0);
+            Unk_83d020(Unk_828df0_getField1420(static_cast<const Unk_828df0*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
             Unk_812c50_add(static_cast<Unk_812bf0*>(a1), l1.field_0);
         }
         u32 v1 = v0 + 1;

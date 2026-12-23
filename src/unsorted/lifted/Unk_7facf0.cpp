@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-u32 Unk_7f9ac0(u32, u32, u8);
+u32 Unk_7f9ac0(u32, u8, u8);
 u8 Unk_7fa500(u32, u32);
 
 // 0x71007facf0
