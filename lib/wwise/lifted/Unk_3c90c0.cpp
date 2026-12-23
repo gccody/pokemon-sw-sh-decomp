@@ -498,7 +498,7 @@ void Unk_3d3520(u64 a0, void* a1, u64 a2, u64 a3, void* a4, f32 a5) {
 }
 
 // 0x71003e1d40
-void Unk_3e1d40(void* a0, u64 a1, u64 a2, u64 a3, u64 a4, void* a5, void* a6, void* a7, u64 a8, u64, u32 a10, u32 a11) {
+void Unk_3e1d40(void* a0, u64 a1, u64 a2, u64 a3, u64 a4, void* a5, void* a6, void* a7, u64 a8, u32, u32 a10, u32 a11) {
     Unk_3e1d40_Self* self = static_cast<Unk_3e1d40_Self*>(a0);
     Unk_3c2900(reinterpret_cast<Unk_2383c58_Item*>(self), static_cast<Unk_23837d0_Object*>(a5), static_cast<Unk_2383c78_Key*>(a6), static_cast<Unk_2383c78_User*>(a7), 0);
     new (reinterpret_cast<Unk_237c100*>(self->field_58)) Unk_237c100(a1);
