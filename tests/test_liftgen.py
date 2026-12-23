@@ -3646,7 +3646,7 @@ def test_value_of_an_inline_function():
     }
     Unk_3000(Unk_239a418_Ref<void>(a0), r0);
 }""".split("\n")
-    one, two, both = inlineds.spots(lines, 1)
+    one, two, both, _ = inlineds.spots(lines, 1)
     assert "inline u32 Unk_1000_Part(T0& a0) {\n    return Unk_2000(Unk_239a418_Ref<void>(a0));\n}" in one[0][2]
     assert one[1][3] == ("    u32 r0 = Unk_1000_Part(a0);",) and two[1][3] == ("    Unk_1000_Part(a0, r0);",)
     assert [e[1] for e in both if e[0] == "body"] == ["Unk_1000_Part", "Unk_1000_Part1"]
@@ -7181,6 +7181,7 @@ def test_elements_moved_down():
     self->field_8 = std::move(p3 + 1, p1, p3);
 }
 """
+    assert "self->field_8 = std::move(p3 + 1, p1, p3);" in shifted(text.replace("&p3[v1]", "p3 + v1"))
     # the end is used later
     later = text.replace("    self->field_8", "    k();\n    self->field_8")
     assert "    X** p4 = std::move(p3 + 1, p1, p3);\n    k();\n    self->field_8 = p4;" in shifted(later)
@@ -7192,3 +7193,86 @@ def test_elements_moved_down():
     # another size than the count's, or a size used again
     assert shifted(text.replace("p3[v1]", "p2[v1]")) is None
     assert shifted(text.replace("    self->field_8", "    k(v0);\n    self->field_8")) is None
+
+
+def test_numbers_an_indirect_call_does_not_take():
+    from lift import edits, trailing
+    d = Decls()
+    d.structs["X"] = types.SimpleNamespace(virt={0x48: "virtual void vf48(void*, f32, f32);", 3: "virtual void vf3(f32, u32);"}, items={})
+    text = """void f(void* a0) {
+    p0->vf48(g(a0, 1), v2, 0.3f);
+    p0->vf3(v2, 1);
+}"""
+    one, both = trailing.spots(d, text, 1)
+    assert one[0] == ("virt", "X", 0x48, "virtual void vf48(void*, f32, f32);", "virtual void vf48(void*, f32);")
+    assert "    p0->vf48(g(a0, 1), v2);" in edits.apply(d, text, one)[1] and "    p0->vf48(g(a0, 1));" in edits.apply(d, text, both)[1]
+    # another class's function of the same slot has other parameters
+    assert not trailing.spots(d, text.replace("p0->vf3", "p1->vf48"), 1)
+
+
+def test_call_with_an_argument_of_each_arm():
+    from lift.edits import pushed
+    lines = """void f(void* a0) {
+    u32 v1;
+    if (a0 != nullptr) {
+        g(1);
+        v1 = 0xd;
+    } else {
+        v1 = 0x11;
+    }
+    h(a0, v1);
+}""".split("\n")
+    (i, old, new), = pushed(lines, 1)
+    assert [*lines[:i], *new, *lines[i + len(old):]] == """void f(void* a0) {
+    if (a0 != nullptr) {
+        g(1);
+        h(a0, 0xd);
+    } else {
+        h(a0, 0x11);
+    }
+}""".split("\n")
+    assert not pushed([*lines[:-1], "    k(v1);", "}"], 1)
+
+
+def test_every_short_use_of_a_reference_apart():
+    from lift import edits, inlineds
+    text = """void Unk_1000(void* a0) {
+    Unk_239a418_Ref<X> l0(self->field_8);
+    void* p1 = l0.m_ptr->field_60;
+    g(p1);
+    Unk_239a418_Ref<X> l1(self->field_10);
+    void* p3 = l1.m_ptr->field_60;
+    g(p3);
+}""".replace("self", "a0")
+    all_ = inlineds.spots(text.split("\n"), 1)[-1]
+    func = edits.apply(Decls(), text, all_)[1]
+    assert func.count("_Part") == 2 and "Unk_239a418_Ref" not in func
+
+
+def test_both_ways_do_the_same_with_a_reference():
+    from lift.nulltwins import one_way
+    text = """void f(void* a0) {
+    X* p0 = a0->field_100;
+    if (p0 != nullptr) {
+        reinterpret_cast<X_48*>(&p0->field_48)->vf2();
+        a0->field_8 = p0->field_78 & 1;
+        reinterpret_cast<X_48*>(&p0->field_48)->vf3();
+    } else {
+        a0->field_8 = p0->field_78 & 1;
+    }
+    g();
+}
+"""
+    assert one_way(text) == """void f(void* a0) {
+    X* p0 = a0->field_100;
+    if (p0 != nullptr) {
+        reinterpret_cast<X_48*>(&p0->field_48)->vf2();
+    }
+    a0->field_8 = p0->field_78 & 1;
+    if (p0 != nullptr) {
+        reinterpret_cast<X_48*>(&p0->field_48)->vf3();
+    }
+    g();
+}
+"""
+    assert one_way(text.replace("    } else {\n        a0->field_8 = p0->field_78 & 1;", "    } else {\n        a0->field_8 = 1;")) is None

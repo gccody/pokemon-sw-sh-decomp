@@ -14,7 +14,7 @@ from itertools import permutations
 
 from .conditions import parts
 
-from . import inlineds, sums, unrolls
+from . import inlineds, sums, trailing, unrolls
 
 INTS = ("u32", "s32", "u64", "s64", "bool", "u8", "u16", "s8", "s16")
 SAME = {"u8": ("bool", "s8"), "bool": ("u8",), "s8": ("u8", "bool"), "u16": ("s16",), "s16": ("u16",), "u32": ("s32", "f32"),
@@ -290,7 +290,7 @@ def lines_changed(lines, start: int):
                 new = [re.sub(r"= (true|false);", lambda v: f"= {int(v[1] == 'true')};", y) if k in at else y for k, y in enumerate(lines[i:max(at) + 1], i)]
                 new[0] = f"{m[1]}s32 {m[2]};"
                 put(i, max(at) + 1, new)
-    for put_ in (results, groups, summed, grouped, entries, tails, starts, exits, valued, operands):
+    for put_ in (results, groups, summed, grouped, entries, tails, starts, pushed, exits, valued, operands):
         out += put_(lines, start)
     return arranged(lines, start) + [("lines", *x) for x in out if x[1] != x[2]]
 
@@ -491,6 +491,28 @@ def starts(lines, start: int):
     return out
 
 
+def pushed(lines, start: int):
+    """`if (c) { ...; v = 1; } else { ...; v = 2; } f(v);`: a call in each arm, with its own argument."""
+    out = []
+    for us in blocks(lines):
+        for (i, k), (a, b) in zip(us, us[1:]):
+            t = branch(lines, i, k)
+            if t is None or t[2] is None or b != a + 1 or not SIMPLE.match(lines[a]) and not LEAVES.match(lines[a]):
+                continue
+            ends = [re.fullmatch(r" +(v\d+) = (.+);", x[-1]) if x else None for x in t[1:]]
+            if None in ends or ends[0][1] != ends[1][1]:
+                continue
+            v, s = word(ends[0][1]), " " * pad(lines[i])
+            uses = [j for j, x in enumerate(lines) if v.search(x) and not i <= j < k]
+            if a not in uses or len(uses) != 2 or len(v.findall(lines[a])) != 1 or not re.fullmatch(rf" +\w+ {ends[0][1]};", lines[uses[0]]):
+                continue
+            arms = [[*x[:-1], "    " + v.sub(lambda _, e=e: e[2], lines[a])] for x, e in zip(t[1:], ends)]
+            new = [f"{s}if ({t[0]}) {{", *arms[0], f"{s}}} else {{", *arms[1], f"{s}}}"]
+            between = lines[uses[0] + 1:i]
+            out.append((uses[0], tuple(lines[uses[0]:b]), (*between, *new)))
+    return out
+
+
 def exits(lines, start: int):
     """Where what a loop leaves to stands: after the loop or at the test in it. Each also with the tests around the
     loop made guards: what the arms share is laid out by both."""
@@ -615,7 +637,7 @@ def body(lines) -> int:
 def every(decls, func: str, named=lambda key: False):
     """The changes that a function's text can take, as lists of what `apply` takes."""
     lines = func.split("\n")
-    out = unrolls.spots(decls, func, body(lines)) + inlineds.spots(lines, body(lines)) + [(e,) for e in lines_changed(lines, body(lines))]
+    out = trailing.spots(decls, func, body(lines)) + unrolls.spots(decls, func, body(lines)) + inlineds.spots(lines, body(lines)) + [(e,) for e in lines_changed(lines, body(lines))]
     used = {int(x, 16) for x in re.findall(r"\bfield_([0-9a-f]+)\b", func)}
     for nm, x in decls.structs.items():
         for off, item in getattr(x, "items", {}).items():

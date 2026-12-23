@@ -153,4 +153,12 @@ def spots(lines: list[str], start: int) -> list[tuple]:
             single.append((i, k))
     if len(single) > 1:         # every statement with temporaries of its own
         out.append(tuple(x for n, (i, k) in enumerate(single) for x in change(i, k, first + n)))
+    # every short use of a reference, from the last on: a change of lines moves those after it
+    apart, low = [], len(lines)
+    for i, k in sorted(places(lines, start), key=lambda x: (-x[0], x[1])):
+        if k <= low and k - i <= 5 and "Unk_239a418_Ref<" in lines[i] and (e := change(i, k, first + len(apart))) is not None:
+            apart.append(e)
+            low = i
+    if len(apart) > 1:
+        out.append(tuple(x for e in apart for x in e))
     return out
