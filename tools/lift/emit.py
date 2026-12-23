@@ -45,7 +45,7 @@ from .funcobjs import CAPTURES, FUNCTION_OF, HOLDS
 from .seenas import SEEN, SEEN_AS
 from .spawns import BY_VALUE, STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, compares, current, labels, movednames, packed, rings, rotations, safebool, sigs, statics, vectors
+from . import absent, adjusted, argblocks, blank, compares, current, labels, movednames, packed, rings, rotations, safebool, sigs, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -4131,6 +4131,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.maybe_holes = sorted(holes)
             if isinstance(self.opts["holes"], tuple):
                 holes = set(self.opts["holes"])
+            elif self.opts["holes"] == "behind":
+                holes = adjusted.lay_out(cs, env.pairs.get(groups[0], ()), env.adjusted(groups[0])) or set()
             elif self.opts["holes"] != "all" and (seen := env.adjusted(groups[0])):
                 holes = {(o - t) % size for (t, o), this in seen.items() if this}
                 holes |= {-t % size for (t, _), this in seen.items() if this} - {
@@ -4138,6 +4140,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.took_holes = tuple(sorted(holes))
             for c in cs:
                 c.holes = holes
+            if cs[0].rows:
+                d.includes.add("<arm_neon.h>")
         what = env.deletes(groups[0])
         if what is not None:
             x.methods["operator delete"] = "static void operator delete(void*) {}"
@@ -4200,6 +4204,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if env.deletes(g) == "":
                 x.methods["operator delete"] = "static void operator delete(void*) {}"
         self.inline_getters(d, [nm, p.base[0]] if p.base is not None else [nm])
+        self.cut_holes(d, [nm, p.base[0]] if p.base is not None else [nm], {o for o, _ in x.vt if o})
 
     def inline_getters(self, d, names):
         """The class's type getters, inline, and the functions its thunks share, in all of its bases (`names`)."""
@@ -5169,6 +5174,7 @@ class StructDecl:
         self.body = False       # its destructor is defined inline after it: not the key function
         self.union = False      # it stores its vptrs in a destructor whose body is empty
         self.holes = set()      # offsets that no array of unknown members may cover
+        self.rows = set()       # offsets where an array of vectors starts
         self.copied = False
         self.bare = False       # declared somewhere without an initialiser
         self.inner = set()      # the classes declared in it
@@ -5207,7 +5213,7 @@ class StructDecl:
         x.base_slots = a.base_slots
         x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
         x.sides = a.sides
-        x.extra, x.body, x.holes = a.extra, a.body, self.holes | o.holes
+        x.extra, x.body, x.holes, x.rows = a.extra, a.body, self.holes | o.holes, self.rows | o.rows
         x.key, x.implicit, x.twins, x.late, x.sided, x.between = a.key, a.implicit, a.twins, a.late, a.sided, a.between
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
             return None
@@ -5307,12 +5313,12 @@ class StructDecl:
             if not pos and not n % w and not self.size % w:
                 return f"    {ty} _0[{n // w:#x}];"
         out, end = [], pos + n
-        for h in sorted(self.holes):
-            w = 8 if not h % 8 else 4 if not h % 4 else 1
+        for h in sorted(self.holes | self.rows):
+            w = 0x20 if h in self.rows else 8 if not h % 8 else 4 if not h % 4 else 1
             if pos <= h and h + w <= end:
                 if h > pos:
                     out.append(f"    u8 _{pos:x}[{h - pos:#x}];")
-                out.append(f"    {UT[w]} _{h:x};")
+                out.append(f"    float32x4_t _{h:x}[2];" if w == 0x20 else f"    {UT[w]} _{h:x};")
                 pos = h + w
         if end > pos:
             out.append(f"    u8 _{pos:x}[{end - pos:#x}];")

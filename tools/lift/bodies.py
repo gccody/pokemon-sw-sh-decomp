@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import re
 
+from . import adjusted
 from .ir import LiftError
 
 
@@ -256,12 +257,16 @@ class Bodies:
         self.maybe_holes = sorted(holes)
         if isinstance(self.opts["holes"], tuple):
             holes = set(self.opts["holes"])
+        elif self.opts["holes"] == "behind":
+            holes = adjusted.lay_out(cs, pairs, env.adjusted(g, self.plan.syms)) or set()
         elif self.opts["holes"] != "all" and (seen := env.adjusted(g, self.plan.syms)):
             holes = {(o - t) % size for (t, o), this in seen.items() if this}
             holes |= {-t % size for (t, _), this in seen.items() if this} - {(o - t) % size for (t, o), this in seen.items() if not this}
         self.took_holes = tuple(sorted(holes))
         for c in cs:
             c.holes = holes
+        if cs[0].rows:
+            d.includes.add("<arm_neon.h>")
 
 
 def classes_differ(env, g, b):

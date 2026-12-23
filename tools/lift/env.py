@@ -673,19 +673,18 @@ class Env:
         return True
 
     def adjusted(self, g, syms=None):
-        """(this-adjustment t, member offset) -> whether the class g's destructor thunk of t addresses the
+        """(this-adjustment t, member offset) -> whether the class g's destructor's (or member's) thunk of t addresses the
         member from the adjusted `this` rather than from its argument."""
         out = {}
         for s, a in (syms or self.families[g][1]).items():
-            m = re.match(r"_ZThn(\d+)_\w+D1Ev$", s)
-            if not m or a not in self.sizes:
+            m = re.match(r"_ZThn(\d+)_", s)
+            if not m or s.endswith("D0Ev") or a not in self.sizes:
                 continue
             t, regs, first = int(m[1]), {"x0": 0}, True          # register -> its distance from `this`, or None: the argument's
             regs["x0"] = None
             for _, mn, ops in A.decode(self.img, a, self.sizes[a], BASE):
                 if mn in ("bl", "blr"):
                     regs = {r: o for r, o in regs.items() if int(r[1:]) >= 19}
-                    first = False
                     continue
                 if mn[:2] in ("cb", "tb", "b."):
                     first = False
