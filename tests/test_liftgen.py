@@ -12,7 +12,7 @@ import pytest
 from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
+from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, inserts, unrolls, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
 from lift.counted import counted
 from lift.equals import equals
 from lift.fors import dos, fors, ranges
@@ -38,7 +38,9 @@ from lift.shape import Shaper
 from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
+from lift.cleared import twice_cleared
 from lift.nested import nested
+from lift.nulltwins import one_way
 from lift.placed import raw_memory
 from lift.refs import CLASS, null_copies
 from lift.rows import with_rows
@@ -3606,6 +3608,207 @@ def test_references_made_inside_of_a_statement():
     assert "Unk_3000(Unk_TakeAddress(Unk_239a418_Ref<void>(p0)));" in nested(
         "    Unk_239a418_Ref<void> l0(p0);\n    Unk_3000(&l0);\n}", "all")
     assert nested("    Unk_239a418_Ref<void> l0(p0);\n    Unk_3000(&l0);\n    Unk_3000(&l0);\n}", "all") is None
+
+
+def test_statements_of_an_inline_function():
+    func = """void Unk_1000(void* a0, Unk_9* a1) {
+    u32 v0 = a1->field_8;
+    {
+        Unk_239a418_Ref<void> l1(*a1);
+        Unk_2000(v0, &l1);
+    }
+    Unk_239a418_Ref<void> l0 = Unk_3000(a0);
+    p0 = l0.m_ptr;
+    return;
+}"""
+    lines = func.split("\n")
+    made = inlineds.spots(lines, edits.body(lines))
+    # the block, and the statement in it
+    assert [e[1][3] for e in made] == [("    Unk_1000_Part(a1, v0);",), ("        Unk_1000_Part(a1, v0);",)]
+    d, text = edits.apply(Decls(), func, made[0])
+    assert d.bodies["Unk_1000_Part"] == """template <class T0, class T1>
+inline void Unk_1000_Part(T0& a1, T1& v0) {
+    Unk_239a418_Ref<void> l1(*a1);
+    Unk_2000(v0, &l1);
+}
+"""
+    assert "a1->field_8;\n    Unk_1000_Part(a1, v0);\n    Unk_239a418_Ref<void> l0" in text
+
+
+def test_value_of_an_inline_function():
+    lines = """void Unk_1000(void* a0) {
+    u32 r0 = Unk_2000(Unk_239a418_Ref<void>(a0));
+    if (r0 != 0) {
+        return;
+    }
+    Unk_3000(Unk_239a418_Ref<void>(a0), r0);
+}""".split("\n")
+    one, two, both = inlineds.spots(lines, 1)
+    assert "inline u32 Unk_1000_Part(T0& a0) {\n    return Unk_2000(Unk_239a418_Ref<void>(a0));\n}" in one[0][2]
+    assert one[1][3] == ("    u32 r0 = Unk_1000_Part(a0);",) and two[1][3] == ("    Unk_1000_Part(a0, r0);",)
+    assert [e[1] for e in both if e[0] == "body"] == ["Unk_1000_Part", "Unk_1000_Part1"]
+
+
+def test_both_ways_of_a_reference_that_may_be_null():
+    func = """void Unk_1000(void* a0, u32 a1) {
+    if (p0 != nullptr) {
+        reinterpret_cast<X_48*>(&p0->field_48)->vf2();
+        X_48* p1 = reinterpret_cast<X_48*>(&p0->field_48);
+        p0->field_60 = a1;
+        p1->vf3();
+    } else {
+        static_cast<X*>(nullptr)->field_60 = a1;
+    }
+}"""
+    assert one_way(func) == """void Unk_1000(void* a0, u32 a1) {
+    if (p0 != nullptr) {
+        reinterpret_cast<X_48*>(&p0->field_48)->vf2();
+    }
+    p0->field_60 = a1;
+    if (p0 != nullptr) {
+        X_48* p1 = reinterpret_cast<X_48*>(&p0->field_48);
+        p1->vf3();
+    }
+}"""
+    assert one_way(func.replace("static_cast<X*>(nullptr)", "p2")) is None
+
+
+def test_lock_held_by_an_object():
+    func = """void Unk_1000(void* a0, u32 a1) {
+    X* p1;
+    if (p0 != nullptr) {
+        X* r0 = Unk_LockAs<X>(p0).Release();
+        p1 = r0;
+    } else {
+        p1 = nullptr;
+    }
+    if (p1 == nullptr) {
+        static_cast<X*>(nullptr)->field_60 = a1;
+        return;
+    }
+    p1->field_60 = a1;
+    reinterpret_cast<X_48*>(&p1->field_48)->vf3();
+}"""
+    assert "\n    p1->field_60 = a1;\n    if (p1 != nullptr) {" in one_way(func)
+    assert one_way(func, True) == """void Unk_1000(void* a0, u32 a1) {
+    {
+        Unk_239a418_Ref<X> l_p1 = Unk_LockHandle<X>(p0);
+        X* p1 = l_p1.m_ptr;
+        p1->field_60 = a1;
+    }
+}"""
+
+
+def test_member_cleared_whole_and_in_part():
+    base = "    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x60) = 0;\n    field_68 = 0;\n"
+    new = twice_cleared([base, "    field_90 = 1;\n    field_60 = 0;\n"])
+    assert new[0].startswith("    *reinterpret_cast<void**>(reinterpret_cast<u8*>(this) + 0x60) = nullptr;\n")
+    assert twice_cleared([base, "    field_90 = 1;\n"]) is None
+    assert twice_cleared(["    field_60 = 0;\n" + base]) is None
+
+
+def rounds_of(cls, items):
+    decls = Decls()
+    decls.structs[cls] = x = StructDecl()
+    x.items = items
+    return decls
+
+
+def looped_text(decls, func):
+    return edits.apply(decls, func, unrolls.spots(decls, func, 1)[0])
+
+
+def test_search_written_out():
+    # the last round tests the other way round
+    func = """bool Unk_1000(void* a0) {
+    if (self->field_8 != 0) {
+        return true;
+    }
+    if (self->field_18 != 0) {
+        return true;
+    }
+    if (self->field_28 != 0) {
+        return true;
+    }
+    return self->field_38 != 0;
+}"""
+    func = func.replace("{\n", "{\n    Unk_9* self = static_cast<Unk_9*>(a0);\n", 1)
+    decls = rounds_of("Unk_9", {o: (8, f"u64 field_{o:x}") for o in (8, 0x18, 0x28, 0x38)})
+    d, text = looped_text(decls, func)
+    assert d.bodies["Unk_1000_Row"] == "struct Unk_1000_Row {\n    u64 field_0;\n    u8 _8[0x8];\n};\n"
+    assert text.endswith("""(a0);
+    for (u32 i = 0; i < 4; ++i) {
+        if (reinterpret_cast<Unk_1000_Row*>(&self->field_8)[i].field_0 != 0) {
+            return true;
+        }
+    }
+    return false;
+}""")
+    # a member of another type isn't in the array
+    decls = rounds_of("Unk_9", {8: (8, "u64 field_8"), 0x18: (8, "u64 field_18"), 0x28: (8, "void* field_28"), 0x38: (8, "u64 field_38")})
+    assert unrolls.spots(decls, func, 1) == []
+
+
+def test_sum_written_out():
+    func = """u32 Unk_1000(Unk_9* a0, u32 a1) {
+    u16 v0 = a0->field_0;
+    if (a1 < v0) {
+        return 0;
+    }
+    s32 v1 = v0 + a0->field_2;
+    if (a1 < static_cast<u32>(v1)) {
+        return 1;
+    }
+    s32 v2 = v1 + a0->field_4;
+    if (a1 < static_cast<u32>(v2)) {
+        return 2;
+    }
+    s32 v3 = v2 + a0->field_6;
+    if (a1 < static_cast<u32>(v3)) {
+        return 3;
+    }
+    return a1 < static_cast<u32>(v3 + a0->field_8) ? 4 : static_cast<u32>(-1);
+}"""
+    _, text = looped_text(rounds_of("Unk_9", {o: (2, f"u16 field_{o:x}") for o in range(0, 10, 2)}), func)
+    assert text == """u32 Unk_1000(Unk_9* a0, u32 a1) {
+    u32 v1 = 0;
+    for (u32 i = 0; i < 5; ++i) {
+        v1 += (&a0->field_0)[i];
+        if (a1 < v1) {
+            return i;
+        }
+    }
+    return static_cast<u32>(-1);
+}"""
+
+
+def test_calls_written_out():
+    func = """void Unk_1000(Unk_9* a0) {
+    if (Unk_2000(a0, 1)) {
+        Unk_3000(a0, 10);
+    }
+    if (Unk_2000(a0, 2)) {
+        Unk_3000(a0, 8);
+    }
+    if (Unk_2000(a0, 3)) {
+        Unk_3000(a0, 6);
+    }
+    if (!Unk_2000(a0, 4)) {
+        return;
+    }
+    Unk_3000(a0, 4);
+}"""
+    _, text = looped_text(Decls(), func)
+    assert text.startswith("""void Unk_1000(Unk_9* a0) {
+    for (u32 i = 0; i < 4; ++i) {
+        if (Unk_2000(a0, (1 + i))) {
+            Unk_3000(a0, (10 - i * 2));
+        }
+    }
+    return;""")
+    # what a round makes is used later
+    func = "void f() {\n" + "".join(f"    u32 r{k} = Unk_2000({k});\n" for k in range(4)) + "    Unk_3000(r2);\n}"
+    assert unrolls.spots(Decls(), func.replace(" f()", " Unk_1000()"), 1) == []
 
 
 def test_name_moved_into_a_member(helpers, monkeypatch):
