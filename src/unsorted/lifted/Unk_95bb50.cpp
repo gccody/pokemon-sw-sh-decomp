@@ -4,7 +4,8 @@
 #include <types.h>
 #include <new>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -103,7 +104,13 @@ struct Unk_23bdd98 {
     static Unk_239a418_Type* Unk_GetType();
 };
 Unk_239a418_Ref<Unk_95bb50_Local38_0> Unk_14dd2a0(u64);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 
 // 0x710095bb50
 u64 Unk_23c4ef0_Owner::Unk_95bb50() {

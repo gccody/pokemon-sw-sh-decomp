@@ -52,7 +52,9 @@ void Unk_853c40(void* a0, void* a1, u8 a2) {
             l0.field_1 = v0;
             l0.field_2 = v0;
             Unk_853c40_Local50 l1;
-            Unk_83d020(Unk_828df0_getField1420(static_cast<const Unk_828df0*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+            Unk_83d020(Unk_828df0_getField1420(static_cast<const Unk_828df0*>(
+                           Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                       &l1, &l0);
             Unk_812c50_add(static_cast<Unk_812bf0*>(a1), l1.field_0);
         }
         u32 v1 = v0 + 1;

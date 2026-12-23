@@ -57,7 +57,10 @@ void Unk_84c140(void* a0, void* a1) {
     Unk_84c140_S0 l0;
     Unk_812ec0(reinterpret_cast<Unk_830590_Info*>(&l0));
     l1 = &l0;
-    Unk_82de70(static_cast<Unk_23ace78*>(Unk_828d40_getField12a0(static_cast<const Unk_828d40*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))), *reinterpret_cast<Unk_23acc98_Result*>(&l2), *reinterpret_cast<Unk_82de70_Arg*>(&l1));
+    Unk_82de70(static_cast<Unk_23ace78*>(Unk_828d40_getField12a0(static_cast<const Unk_828d40*>(
+                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),
+               *reinterpret_cast<Unk_23acc98_Result*>(&l2),
+               *reinterpret_cast<Unk_82de70_Arg*>(&l1));
     u32 r0 = Unk_7eb6b0(0);
     u32 v0 = r0;
     u32 v1 = 1;
@@ -69,7 +72,10 @@ void Unk_84c140(void* a0, void* a1) {
                 break;
             }
             Unk_84c250(a0, r1, v0);
-        } while (!Unk_82b7b0_check(static_cast<const Unk_82b7b0*>(Unk_82b500_getField28(static_cast<const Unk_82b500*>(Unk_82aa20_getField40(static_cast<const Unk_82aa20*>(a0))))), static_cast<u8>(5)));
+        } while (!Unk_82b7b0_check(
+            static_cast<const Unk_82b7b0*>(Unk_82b500_getField28(static_cast<const Unk_82b500*>(
+                Unk_82aa20_getField40(static_cast<const Unk_82aa20*>(a0))))),
+            static_cast<u8>(5)));
         bool r2 = Unk_82ad10(a0);
         if (r2 && Unk_82ad30_call(static_cast<const Unk_82ad30*>(a0))) {
             break;
@@ -78,7 +84,9 @@ void Unk_84c140(void* a0, void* a1) {
         v0 = Unk_7eb6b0(v1);
         v1 = v2;
     }
-    Unk_84d3a0(Unk_828550_getField280(static_cast<const Unk_828550*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l2, &l1);
+    Unk_84d3a0(Unk_828550_getField280(static_cast<const Unk_828550*>(
+                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+               &l2, &l1);
     *p1_ = l2.field_0;
 }
 
@@ -89,28 +97,28 @@ void Unk_84c460(void* a0, void* a1, u32 a2) {
     }
     Unk_84c570(a0, a1, a2);
     switch (a2) {
-    default:
-        return;
-    case 8:
-        Unk_84c9f0(a0, a1);
-        return;
-    case 0x12:
-        Unk_84c730(a0, a1);
-        return;
-    case 0x14:
-        Unk_84c650(a0, a1);
-        return;
-    case 0x15:
-        Unk_84c920(a0, a1);
-        return;
-    case 0x24:
-        Unk_84cc20(a0, a1);
-        return;
-    case 0x2b:
-        Unk_84cdd0(a0, a1);
-        return;
-    case 0x17:
-        Unk_84cd00(a0, a1);
-        return;
+        default:
+            return;
+        case 8:
+            Unk_84c9f0(a0, a1);
+            return;
+        case 0x12:
+            Unk_84c730(a0, a1);
+            return;
+        case 0x14:
+            Unk_84c650(a0, a1);
+            return;
+        case 0x15:
+            Unk_84c920(a0, a1);
+            return;
+        case 0x24:
+            Unk_84cc20(a0, a1);
+            return;
+        case 0x2b:
+            Unk_84cdd0(a0, a1);
+            return;
+        case 0x17:
+            Unk_84cd00(a0, a1);
+            return;
     }
 }

@@ -72,7 +72,10 @@ void Unk_84cdd0(void* a0, void* a1) {
         l0.field_8 = 2;
         l0.field_c = 0xaff;
         *reinterpret_cast<u8*>(reinterpret_cast<u8*>(&l0) + 0x19) = 1;
-        Unk_84a910(static_cast<Unk_23ae0a0*>(Unk_828b30_getFielde60(static_cast<const Unk_828b30*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))), *reinterpret_cast<Unk_23acc98_Result*>(&l1), *reinterpret_cast<Unk_84a910_Arg*>(&l0));
+        Unk_84a910(static_cast<Unk_23ae0a0*>(Unk_828b30_getFielde60(static_cast<const Unk_828b30*>(
+                       Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),
+                   *reinterpret_cast<Unk_23acc98_Result*>(&l1),
+                   *reinterpret_cast<Unk_84a910_Arg*>(&l0));
     }
     if (Unk_7f0d40(static_cast<const Unk_7ee6b0*>(a1), 4) < 1) {
         return;
@@ -93,5 +96,8 @@ void Unk_84cdd0(void* a0, void* a1) {
     l0.field_2 = r0;
     l0.field_8 = 4;
     *reinterpret_cast<u8*>(reinterpret_cast<u8*>(&l0) + 0x19) = v0 ^ 1;
-    Unk_84a910(static_cast<Unk_23ae0a0*>(Unk_828b30_getFielde60(static_cast<const Unk_828b30*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))), *reinterpret_cast<Unk_23acc98_Result*>(&l1), *reinterpret_cast<Unk_84a910_Arg*>(&l0));
+    Unk_84a910(static_cast<Unk_23ae0a0*>(Unk_828b30_getFielde60(static_cast<const Unk_828b30*>(
+                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),
+               *reinterpret_cast<Unk_23acc98_Result*>(&l1),
+               *reinterpret_cast<Unk_84a910_Arg*>(&l0));
 }

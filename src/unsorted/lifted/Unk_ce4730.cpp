@@ -1,10 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_239a418;
 struct Unk_239a418_Count {
@@ -111,11 +110,14 @@ void Unk_ce4730(void* a0) {
             Unk_Drop(reinterpret_cast<Unk_AnyHolder*>(p3));
             reinterpret_cast<Unk_Callable*>(reinterpret_cast<u8*>(p2) - 0x80)->~Unk_Callable();
             reinterpret_cast<Unk_Callable*>(reinterpret_cast<u8*>(p2) - 0x100)->~Unk_Callable();
-            Unk_ce4730_Self_0_m108* p6 = *reinterpret_cast<Unk_ce4730_Self_0_m108**>(reinterpret_cast<u8*>(p2) - 0x108);
-            Unk_ce4730_Self_0* p7 = reinterpret_cast<Unk_ce4730_Self_0*>(reinterpret_cast<u8*>(p2) - 0x210);
+            Unk_ce4730_Self_0_m108* p6 =
+                *reinterpret_cast<Unk_ce4730_Self_0_m108**>(reinterpret_cast<u8*>(p2) - 0x108);
+            Unk_ce4730_Self_0* p7 =
+                reinterpret_cast<Unk_ce4730_Self_0*>(reinterpret_cast<u8*>(p2) - 0x210);
             if (p6 != nullptr) {
                 reinterpret_cast<Unk_ce4730_Self_0_m108_48*>(&p6->field_48)->vf3();
-                *reinterpret_cast<Unk_ce4730_Self_0_m108**>(reinterpret_cast<u8*>(p2) - 0x108) = nullptr;
+                *reinterpret_cast<Unk_ce4730_Self_0_m108**>(reinterpret_cast<u8*>(p2) - 0x108) =
+                    nullptr;
             }
             p2 = p7;
         } while (p0 != p2);

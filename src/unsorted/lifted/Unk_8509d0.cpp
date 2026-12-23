@@ -69,7 +69,9 @@ void Unk_8509d0(void* a0, void* a1) {
             l0.field_0 = r1->field_0;
             l0.field_8 = r1->field_1f;
             Unk_8509d0_Local58 l1;
-            Unk_850c30(Unk_828dd0_getField13e0(static_cast<const Unk_828dd0*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+            Unk_850c30(Unk_828dd0_getField13e0(static_cast<const Unk_828dd0*>(
+                           Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                       &l1, &l0);
             Unk_812c50_add(static_cast<Unk_812bf0*>(a1), l1.field_0);
             r1->field_59 = 1 != 0;
         }
@@ -92,7 +94,9 @@ void Unk_850aa0(void* a0, void* a1) {
             l0.field_0 = r1->field_0;
             l0.field_8 = r1->field_1f;
             Unk_850aa0_Local58 l1;
-            Unk_850c30(Unk_828dd0_getField13e0(static_cast<const Unk_828dd0*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+            Unk_850c30(Unk_828dd0_getField13e0(static_cast<const Unk_828dd0*>(
+                           Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                       &l1, &l0);
             Unk_812c50_add(static_cast<Unk_812bf0*>(a1), l1.field_0);
             r1->field_59 = 1 != 0;
         }

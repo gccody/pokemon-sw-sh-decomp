@@ -52,7 +52,8 @@ bool Unk_6b0cd0(void*);
 // 0x71006c9570
 bool Unk_6c9570(void* a0, u32 a1, u64 a2, u64 a3, u64 a4) {
     Unk_6c9570_Self* self = static_cast<Unk_6c9570_Self*>(a0);
-    if ((self->field_98 != 1 || *self->field_90 != self->field_590) && Unk_6b0780_check(reinterpret_cast<const Unk_6b0780*>(self))) {
+    if ((self->field_98 != 1 || *self->field_90 != self->field_590) &&
+        Unk_6b0780_check(reinterpret_cast<const Unk_6b0780*>(self))) {
         return false;
     }
     bool r0 = Unk_6b0780_check(reinterpret_cast<const Unk_6b0780*>(self));

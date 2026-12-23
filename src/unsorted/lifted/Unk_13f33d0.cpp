@@ -6,7 +6,8 @@
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
 struct Unk_7670a0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -116,14 +117,20 @@ u64 Unk_13f33d0(void*, void* a1) {
     u32 v0 = p1_->field_8;
     u32 v1 = p1_->field_10;
     void* p0 = Unk_24ba560->field_68;
-    Unk_239a418_Ref<Unk_2431a38> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_2431a38>&>(Unk_24ba4e0->field_270));
+    Unk_239a418_Ref<Unk_2431a38> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_2431a38>&>(Unk_24ba4e0->field_270));
     s64 v2;
     {
-        Unk_239a418_Ref<void> l0 = p1.m_ptr->Unk_134a700(static_cast<Unk_239a418_Allocator*>(p0), v0, v1);
+        Unk_239a418_Ref<void> l0 =
+            p1.m_ptr->Unk_134a700(static_cast<Unk_239a418_Allocator*>(p0), v0, v1);
         Unk_24ba5a8_Data_0_b8_1e0_c0* p4;
         {
-            Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8>&>(Unk_24ba5a8->field_b8));
-            Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0> p3(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0>&>(p2.m_ptr->field_1e0));
+            Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8> p2(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8>&>(
+                    Unk_24ba5a8->field_b8));
+            Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0> p3(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_b8_1e0>&>(
+                    p2.m_ptr->field_1e0));
             p4 = p3.m_ptr->field_c0;
             if (p4 != nullptr) {
                 reinterpret_cast<Unk_24ba5a8_Data_0_b8_1e0_c0_48*>(&p4->field_48)->vf2();

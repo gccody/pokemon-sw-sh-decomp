@@ -148,7 +148,8 @@ void Unk_151cb60(void* a0) {
     Unk_151cb60_Self_6e8* p0 = self->field_6e8;
     Unk_15032c0(p0);
     Unk_151cb60_Self_6e8* p1 = self->field_6e8;
-    if (Unk_1505a20_check(reinterpret_cast<const Unk_1505a20*>(p1)) && self->field_734 != 0 && self->field_6e8->field_1f4 == 0) {
+    if (Unk_1505a20_check(reinterpret_cast<const Unk_1505a20*>(p1)) && self->field_734 != 0 &&
+        self->field_6e8->field_1f4 == 0) {
         Unk_151cf80(self, 0);
     }
     u32 v0 = self->field_70c;
@@ -192,7 +193,8 @@ void Unk_151cb60(void* a0) {
                 Unk_151cb60_Self_6e8* p6 = self->field_6e8;
                 Unk_1506100(p6);
                 Unk_151cb60_Self_6e8* p7 = Unk_Get(self->field_6e8);
-                Unk_1505fc0_Result* r0 = Unk_1505fc0_getField1b0Ptr(reinterpret_cast<Unk_1505fc0*>(p7));
+                Unk_1505fc0_Result* r0 =
+                    Unk_1505fc0_getField1b0Ptr(reinterpret_cast<Unk_1505fc0*>(p7));
                 u64 v5 = r0->field_0;
                 u64 v6 = r0->field_8;
                 self->field_720 = v5;
@@ -220,7 +222,9 @@ void Unk_152b850(void* a0) {
     Unk_152b850_S0 l2;
     u32 l1;
     l1 = 0x190;
-    Unk_Assign(self->field_5e0, Unk_239a418_Ref<Unk_152b850_Self_5e0>(Unk_152f130(&l2, static_cast<Unk_239a418_Allocator*>(p0), l1, *reinterpret_cast<Unk_239a418_Allocator**>(&l0))));
+    Unk_Assign(self->field_5e0, Unk_239a418_Ref<Unk_152b850_Self_5e0>(
+                                    Unk_152f130(&l2, static_cast<Unk_239a418_Allocator*>(p0), l1,
+                                                *reinterpret_cast<Unk_239a418_Allocator**>(&l0))));
     Unk_152bad0(self);
     Unk_152bc60(self);
     void* p2 = self->field_100;

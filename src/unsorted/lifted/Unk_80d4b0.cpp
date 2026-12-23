@@ -22,7 +22,10 @@ bool Unk_80d4b0(void* a0, void* a1) {
         return Unk_80d540(a0, a1);
     }
     bool r0 = Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(a0), 0x8000);
-    if (r0 && !Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(a1))), 0)))) {
+    if (r0 && !Unk_7fc2f0(static_cast<const Unk_7fc430_Party*>(
+                  Unk_7ed1b0(static_cast<const Unk_7ecc90_Con*>(
+                                 Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(a1))),
+                             0)))) {
         return true;
     }
     return Unk_80d5d0(a0, a1);

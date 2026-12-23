@@ -32,7 +32,8 @@ void Unk_86b630(void* a0, u8 a1) {
     }
     void* r1 = Unk_8196d0(reinterpret_cast<const Unk_819600_Self*>(self), a1);
     Unk_86b630_Local50 l0;
-    bool r2 = Unk_7f2650(static_cast<const Unk_7ee6b0*>(r1), 0, 0, reinterpret_cast<Unk_7ee6b0_Action*>(&l0));
+    bool r2 = Unk_7f2650(static_cast<const Unk_7ee6b0*>(r1), 0, 0,
+                         reinterpret_cast<Unk_7ee6b0_Action*>(&l0));
     if (r2) {
         u32 v0 = 1;
         bool r4;
@@ -44,7 +45,8 @@ void Unk_86b630(void* a0, u8 a1) {
                 return;
             }
             u32 v2 = v0 + 1;
-            r4 = Unk_7f2650(static_cast<const Unk_7ee6b0*>(r1), 0, static_cast<u8>(v0), reinterpret_cast<Unk_7ee6b0_Action*>(&l0));
+            r4 = Unk_7f2650(static_cast<const Unk_7ee6b0*>(r1), 0, static_cast<u8>(v0),
+                            reinterpret_cast<Unk_7ee6b0_Action*>(&l0));
             v0 = v2;
         } while (r4);
         Unk_819640_call(reinterpret_cast<const Unk_819640*>(self), 0x25, 0x27);

@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_17876e0_Info;
 struct Unk_1787ac0_Buffer;
@@ -13,7 +13,10 @@ template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_5e1dc0_Local90 {
     u32 field_0;
     u8 _4[0x4];
@@ -72,7 +75,10 @@ void Unk_17892a0(Unk_1787d90_CommandBuffer*, s32);
 u32 Unk_5f8bc0(void*);
 u32 Unk_5f8c40(void*);
 void* Unk_5f3260(u64);
-void Unk_1788b60(Unk_1787d90_CommandBuffer*, const Unk_1787ac0_Buffer*, const Unk_17887f0_Texture*, const Unk_1788980_Region*);
+void Unk_1788b60(Unk_1787d90_CommandBuffer*,
+                 const Unk_1787ac0_Buffer*,
+                 const Unk_17887f0_Texture*,
+                 const Unk_1788980_Region*);
 extern s32 Unk_2777120;
 
 // 0x71005e1dc0
@@ -89,10 +95,14 @@ void Unk_5e1dc0(void* a0) {
     Unk_17876e0(reinterpret_cast<Unk_17876e0_Info*>(&l0));
     s32 v1 = Unk_2777120;
     void* p2 = p0->field_58;
-    Unk_1789270(reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p2) + v1), 0x123);
+    Unk_1789270(
+        reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p2) + v1),
+        0x123);
     s32 v2 = Unk_2777120;
     void* p3 = p0->field_58;
-    Unk_17892a0(reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p3) + v2), 0x123);
+    Unk_17892a0(
+        reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p3) + v2),
+        0x123);
     Unk_5e1dc0_Self_160* p4 = self->field_160;
     Unk_5e1dc0_Self_160* p5 = self->field_168;
     Unk_5e1dc0_Self_160* p6 = p4;
@@ -120,13 +130,22 @@ void Unk_5e1dc0(void* a0) {
         void* r0 = Unk_5f3260(reinterpret_cast<u64>(p10));
         s32 v13 = Unk_2777120;
         void* p11 = p0->field_58;
-        Unk_1788b60(reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p11) + v13), reinterpret_cast<const Unk_1787ac0_Buffer*>(reinterpret_cast<u8*>(static_cast<Unk_Stride<0x70>*>(p1) + v0) + 0x58), static_cast<const Unk_17887f0_Texture*>(r0), reinterpret_cast<const Unk_1788980_Region*>(&l0));
+        Unk_1788b60(reinterpret_cast<Unk_1787d90_CommandBuffer*>(
+                        static_cast<Unk_Stride<0x170>*>(p11) + v13),
+                    reinterpret_cast<const Unk_1787ac0_Buffer*>(
+                        reinterpret_cast<u8*>(static_cast<Unk_Stride<0x70>*>(p1) + v0) + 0x58),
+                    static_cast<const Unk_17887f0_Texture*>(r0),
+                    reinterpret_cast<const Unk_1788980_Region*>(&l0));
         p6 = p6 + 1;
     }
     s32 v14 = Unk_2777120;
     void* p12 = p0->field_58;
-    Unk_1789270(reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p12) + v14), 0x123);
+    Unk_1789270(
+        reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p12) + v14),
+        0x123);
     s32 v15 = Unk_2777120;
     void* p13 = p0->field_58;
-    Unk_17892a0(reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p13) + v15), 0x123);
+    Unk_17892a0(
+        reinterpret_cast<Unk_1787d90_CommandBuffer*>(static_cast<Unk_Stride<0x170>*>(p13) + v15),
+        0x123);
 }

@@ -4,7 +4,10 @@
 #include <types.h>
 
 struct Unk_14aaec0_Parts;
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_7a33c0_Self_5f0;
 struct Unk_7a33c0_Self {
     u64 _0[0x20];
@@ -36,5 +39,7 @@ void Unk_7a33c0(void* a0) {
     Unk_12b8440(static_cast<Unk_Stride<0x218>*>(self->field_718) + v0);
     u32 v1 = self->field_5f0->field_1c;
     void* p0 = reinterpret_cast<Unk_Stride<0x8>*>(&Unk_23a8ba8) + v1;
-    Unk_e83c60(reinterpret_cast<u64>(self->field_100), Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(self->field_2b0), *static_cast<u64*>(p0)));
+    Unk_e83c60(reinterpret_cast<u64>(self->field_100),
+               Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(self->field_2b0),
+                           *static_cast<u64*>(p0)));
 }

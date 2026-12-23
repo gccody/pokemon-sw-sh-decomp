@@ -155,44 +155,46 @@ bool Unk_aa2df0(void* a0) {
     u64 r1;
     void* p6;
     u32 v8;
-    switch (Unk_BoxSlot(Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "poke_panel"))), &l0, &l1)) {
-    case 0: {
-        v0 = l0;
-        v1 = l1;
-        p0 = Unk_24ba5a8->field_90;
-        if (p0 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf2();
-        }
-        p1 = Unk_24ba4e0->field_228;
-        if (p1 != nullptr) {
-            reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf2();
-        }
-        r0 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p1));
-        if (p1 != nullptr) {
-            reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf3();
-        }
-        if (p0 != nullptr) {
-            reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf3();
-        }
-        v2 = r0;
-        v3 = Unk_aaf5d0(0, v0 - 1, v1);
+    switch (Unk_BoxSlot(Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(
+                            reinterpret_cast<Unk_23f4760*>(self->field_100), "poke_panel"))),
+                        &l0, &l1)) {
+        case 0: {
+            v0 = l0;
+            v1 = l1;
+            p0 = Unk_24ba5a8->field_90;
+            if (p0 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf2();
+            }
+            p1 = Unk_24ba4e0->field_228;
+            if (p1 != nullptr) {
+                reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf2();
+            }
+            r0 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p1));
+            if (p1 != nullptr) {
+                reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf3();
+            }
+            if (p0 != nullptr) {
+                reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf3();
+            }
+            v2 = r0;
+            v3 = Unk_aaf5d0(0, v0 - 1, v1);
         label0:;
-        v4 = v3;
-        v5 = v2;
-        break;
-    }
-    case 1: {
-        v6 = l1;
-        v7 = self->field_614;
-        v2 = v7;
-        v3 = Unk_aaf5d0(1, 0, v6);
-        goto label0;
-    }
-    default: {
-        v4 = static_cast<u32>(-1);
-        v5 = static_cast<u32>(-1);
-        break;
-    }
+            v4 = v3;
+            v5 = v2;
+            break;
+        }
+        case 1: {
+            v6 = l1;
+            v7 = self->field_614;
+            v2 = v7;
+            v3 = Unk_aaf5d0(1, 0, v6);
+            goto label0;
+        }
+        default: {
+            v4 = static_cast<u32>(-1);
+            v5 = static_cast<u32>(-1);
+            break;
+        }
     }
     p2 = Unk_24ba5a8->field_90;
     if (p2 != nullptr) {

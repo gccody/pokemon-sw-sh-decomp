@@ -61,7 +61,8 @@ bool Unk_82cd00(void* a0, u8 a1) {
         if (p0->field_59 == 0) {
             void* p1 = p0->field_0;
             if (p1 != nullptr) {
-                if (Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(p1)) == Unk_Flag<0, 0xff>(a1)) {
+                if (Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(p1)) ==
+                    Unk_Flag<0, 0xff>(a1)) {
                     break;
                 }
                 u8 v3 = self->field_b48;

@@ -33,43 +33,57 @@ void Unk_8530d0(void* a0, u64* a1, const Unk_81a250_Arg* a2) {
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0)) {
         v3 = false;
     } else {
-        v3 = Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0);
+        v3 = Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                            Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                        v0, v1, 0);
     }
     bool v4;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(1)) {
         v4 = v3;
     } else {
-        v4 = (v3 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 1)) != 0;
+        v4 = (v3 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                  Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                              v0, v1, 1)) != 0;
     }
     bool v5;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(2)) {
         v5 = v4;
     } else {
-        v5 = (v4 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 2)) != 0;
+        v5 = (v4 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                  Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                              v0, v1, 2)) != 0;
     }
     bool v6;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(3)) {
         v6 = v5;
     } else {
-        v6 = (v5 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 3)) != 0;
+        v6 = (v5 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                  Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                              v0, v1, 3)) != 0;
     }
     bool v7;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(4)) {
         v7 = v6;
     } else {
-        v7 = (v6 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 4)) != 0;
+        v7 = (v6 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                  Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                              v0, v1, 4)) != 0;
     }
     bool v8;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(5)) {
         v8 = v7;
     } else {
-        v8 = (v7 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 5)) != 0;
+        v8 = (v7 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                  Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                              v0, v1, 5)) != 0;
     }
     bool v9;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(6)) {
         v9 = v8;
     } else {
-        v9 = (v8 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 6)) != 0;
+        v9 = (v8 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                  Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                              v0, v1, 6)) != 0;
     }
     bool v10;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(7)) {
@@ -82,84 +96,112 @@ void Unk_8530d0(void* a0, u64* a1, const Unk_81a250_Arg* a2) {
     if (!reinterpret_cast<bool (*)(u32)>(v2)(8)) {
         v11 = v10;
     } else {
-        v11 = (v10 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 8)) != 0;
+        v11 = (v10 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 8)) != 0;
     }
     bool v12;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(9)) {
         v12 = v11;
     } else {
-        v12 = (v11 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 9)) != 0;
+        v12 = (v11 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 9)) != 0;
     }
     bool v13;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0xa)) {
         v13 = v12;
     } else {
-        v13 = (v12 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0xa)) != 0;
+        v13 = (v12 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0xa)) != 0;
     }
     bool v14;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0xb)) {
         v14 = v13;
     } else {
-        v14 = (v13 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0xb)) != 0;
+        v14 = (v13 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0xb)) != 0;
     }
     bool v15;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0xc)) {
         v15 = v14;
     } else {
-        v15 = (v14 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0xc)) != 0;
+        v15 = (v14 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0xc)) != 0;
     }
     bool v16;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0xd)) {
         v16 = v15;
     } else {
-        v16 = (v15 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0xd)) != 0;
+        v16 = (v15 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0xd)) != 0;
     }
     bool v17;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0xe)) {
         v17 = v16;
     } else {
-        v17 = (v16 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0xe)) != 0;
+        v17 = (v16 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0xe)) != 0;
     }
     bool v18;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0xf)) {
         v18 = v17;
     } else {
-        v18 = (v17 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0xf)) != 0;
+        v18 = (v17 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0xf)) != 0;
     }
     bool v19;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0x10)) {
         v19 = v18;
     } else {
-        v19 = (v18 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0x10)) != 0;
+        v19 = (v18 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0x10)) != 0;
     }
     bool v20;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0x11)) {
         v20 = v19;
     } else {
-        v20 = (v19 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0x11)) != 0;
+        v20 = (v19 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0x11)) != 0;
     }
     bool v21;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0x12)) {
         v21 = v20;
     } else {
-        bool r1 = Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0x12);
+        bool r1 = Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                 Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                             v0, v1, 0x12);
         v21 = (v20 | r1) != 0;
     }
     bool v22;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0x13)) {
         v22 = v21;
     } else {
-        v22 = (v21 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0x13)) != 0;
+        v22 = (v21 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0x13)) != 0;
     }
     bool v23;
     if (!reinterpret_cast<bool (*)(u32)>(v2)(0x14)) {
         v23 = v22;
     } else {
-        v23 = (v22 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0x14)) != 0;
+        v23 = (v22 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0x14)) != 0;
     }
     bool v24;
     if (reinterpret_cast<bool (*)(u32)>(v2)(0x15)) {
-        v24 = (v23 | Unk_80f280(static_cast<const Unk_80e920_Self*>(Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))), v0, v1, 0x15)) != 0;
+        v24 = (v23 | Unk_80f280(static_cast<const Unk_80e920_Self*>(
+                                    Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0))),
+                                v0, v1, 0x15)) != 0;
     } else {
         v24 = v23;
     }

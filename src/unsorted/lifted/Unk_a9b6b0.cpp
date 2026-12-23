@@ -103,7 +103,8 @@ bool Unk_23c81e8::Unk_a9b6b0() {
     Unk_e833a0(reinterpret_cast<Unk_23f4760*>(field_100), "anime_team_shift_reset");
     Unk_e833a0(reinterpret_cast<Unk_23f4760*>(field_100), "anime_L_header_team_00_arrow_reset");
     u64 l0;
-    l0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(field_100), "poke_panel")));
+    l0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(
+        Unk_e840a0(reinterpret_cast<Unk_23f4760*>(field_100), "poke_panel")));
     if (field_60c != 0 && field_620 == 0) {
         Unk_a95550(this, &l0, false);
     }

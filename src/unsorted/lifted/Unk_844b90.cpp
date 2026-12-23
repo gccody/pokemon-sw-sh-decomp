@@ -49,7 +49,9 @@ void Unk_844b90(void* a0, void* a1, void* a2) {
         u32 v0 = *p1;
         l0.field_c = r0;
         l0.field_8 = v0;
-        Unk_844620(Unk_8291f0_getField1c60(static_cast<const Unk_8291f0*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+        Unk_844620(Unk_8291f0_getField1c60(static_cast<const Unk_8291f0*>(
+                       Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                   &l1, &l0);
         *p1_ = true;
         return;
     }

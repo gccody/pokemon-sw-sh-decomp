@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();

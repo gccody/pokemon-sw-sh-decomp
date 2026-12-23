@@ -93,14 +93,19 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 // 0x71012acba0
 void Unk_12acba0(void* a0) {
     Unk_12acba0_Self* self = static_cast<Unk_12acba0_Self*>(a0);
-    Unk_239a418_Ref<Unk_2432938> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_2432938>&>(Unk_24ba4e0->field_268));
-    u8* r0 = Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr), self->field_190->field_838);
+    Unk_239a418_Ref<Unk_2432938> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_2432938>&>(Unk_24ba4e0->field_268));
+    u8* r0 =
+        Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr), self->field_190->field_838);
     self->field_190->Unk_12adf40(false);
     u8 v0 = *r0;
     if (v0 != 3) {
         if (v0 == 1) {
-            Unk_239a418_Ref<Unk_2432938> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_2432938>&>(Unk_24ba4e0->field_268));
-            Unk_239a418_Ref<Unk_24ba4e0_Data_0_220> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_220>&>(Unk_24ba4e0->field_220));
+            Unk_239a418_Ref<Unk_2432938> p1(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_2432938>&>(Unk_24ba4e0->field_268));
+            Unk_239a418_Ref<Unk_24ba4e0_Data_0_220> p2(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_220>&>(
+                    Unk_24ba4e0->field_220));
             if (p1.m_ptr->Unk_1373cb0()) {
                 if (Unk_1350ab0(p2.m_ptr, self->field_8, false) != 0) {
                     self->field_1b4 = 7;
@@ -120,8 +125,10 @@ void Unk_12acba0(void* a0) {
             return;
         }
     } else {
-        if (Unk_12995d0(reinterpret_cast<u64>(Unk_12a4650(self)->field_708), self->field_190->field_838, self->field_8)) {
-            Unk_1299900(Unk_12a4650(self)->field_708, self->field_190->field_838, reinterpret_cast<u64>(self->field_8));
+        if (Unk_12995d0(reinterpret_cast<u64>(Unk_12a4650(self)->field_708),
+                        self->field_190->field_838, self->field_8)) {
+            Unk_1299900(Unk_12a4650(self)->field_708, self->field_190->field_838,
+                        reinterpret_cast<u64>(self->field_8));
             self->field_1b4 = 0xd;
             if (p0.m_ptr == nullptr) {
                 return;

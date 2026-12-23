@@ -35,9 +35,13 @@ void Unk_84a910(Unk_23ae0a0* a0, Unk_23acc98_Result& a1, const Unk_84a910_Arg& a
         p0 = r1;
     }
     if (Unk_84a9f0(a0, const_cast<Unk_84a910_Arg*>(&a2))) {
-        Unk_810a90(static_cast<const Unk_811d90_Self*>(Unk_82a9e0_getField20(reinterpret_cast<const Unk_82a9e0*>(a0))), static_cast<const Unk_7ee6b0*>(p0));
+        Unk_810a90(static_cast<const Unk_811d90_Self*>(
+                       Unk_82a9e0_getField20(reinterpret_cast<const Unk_82a9e0*>(a0))),
+                   static_cast<const Unk_7ee6b0*>(p0));
         *reinterpret_cast<bool*>(&a1) = Unk_84aac0(a0, const_cast<Unk_84a910_Arg*>(&a2));
-        Unk_810b00(static_cast<const Unk_811d90_Self*>(Unk_82a9e0_getField20(reinterpret_cast<const Unk_82a9e0*>(a0))), static_cast<const Unk_7ee6b0*>(p0));
+        Unk_810b00(static_cast<const Unk_811d90_Self*>(
+                       Unk_82a9e0_getField20(reinterpret_cast<const Unk_82a9e0*>(a0))),
+                   static_cast<const Unk_7ee6b0*>(p0));
         return;
     }
     *reinterpret_cast<bool*>(&a1) = Unk_84aac0(a0, const_cast<Unk_84a910_Arg*>(&a2));

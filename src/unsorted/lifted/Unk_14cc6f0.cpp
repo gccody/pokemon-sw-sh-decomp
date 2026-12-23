@@ -111,9 +111,11 @@ u32 Unk_14cc6f0(void* a0) {
             l0.field_8 = 0;
             void* p0 = &self->field_80;
             if (self->field_80 != 0) {
-                snprintf(reinterpret_cast<char*>(&l0), 0x64, "anime_%s_%s", static_cast<const char*>(p0), reinterpret_cast<const char*>(v2));
+                snprintf(reinterpret_cast<char*>(&l0), 0x64, "anime_%s_%s",
+                         static_cast<const char*>(p0), reinterpret_cast<const char*>(v2));
             } else {
-                snprintf(reinterpret_cast<char*>(&l0), 0x64, "anime_%s", reinterpret_cast<const char*>(v2));
+                snprintf(reinterpret_cast<char*>(&l0), 0x64, "anime_%s",
+                         reinterpret_cast<const char*>(v2));
             }
             u64 v3 = Unk_Hash(reinterpret_cast<const char*>(&l0));
             l0.field_0 = v3;
@@ -139,7 +141,8 @@ u32 Unk_14cc6f0(void* a0) {
     l1.field_8 = 0;
     void* p1 = &self->field_80;
     if (self->field_80 != 0) {
-        snprintf(reinterpret_cast<char*>(&l1), 0x64, "anime_%s_%s", static_cast<const char*>(p1), reinterpret_cast<const char*>(v4));
+        snprintf(reinterpret_cast<char*>(&l1), 0x64, "anime_%s_%s", static_cast<const char*>(p1),
+                 reinterpret_cast<const char*>(v4));
     } else {
         snprintf(reinterpret_cast<char*>(&l1), 0x64, "anime_%s", reinterpret_cast<const char*>(v4));
     }

@@ -50,7 +50,8 @@ inline void* Unk_ByValue(T value) {
 }
 // what a function returns that holds a reference to one object while it reads another's
 template <typename T, typename U>
-inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&, const Unk_239a418_Ref<T>& member) {
+inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&,
+                                       const Unk_239a418_Ref<T>& member) {
     return member;
 }
 template <typename T, typename U>
@@ -129,7 +130,8 @@ struct Unk_24ba5a8_Data_0_90_790 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90_790, field_48, 0x48);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 bool Unk_135a1a0(Unk_239a418*, u64);
 void Unk_135a2d0(void*, u64);
 void Unk_14214e0(void*, void*);
@@ -167,52 +169,62 @@ bool Unk_d94e70(void* a0, u64 a1) {
     u32 v0 = self->field_68;
     void* p5 = reinterpret_cast<void*>(reinterpret_cast<u64>(p4) - 0x50);
     switch (v0) {
-    case 5:
-        return true;
-    case 0: {
-        {
-            Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p7 = Unk_ReadWith(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90)), reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
-            if (!Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p7.m_ptr), 0x6fe26b172c9b4e78)) {
-                Unk_135a2d0(p7.m_ptr, 0x6fe26b172c9b4e78);
-                u64 l0;
-                l0 = 0xe078f17b6a471655;
-                Unk_14214e0(reinterpret_cast<void*>(a1), &l0);
+        case 5:
+            return true;
+        case 0: {
+            {
+                Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p7 = Unk_ReadWith(
+                    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(
+                        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
+                            Unk_24ba5a8->field_90)),
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(
+                        Unk_24ba4e0->field_1b8));
+                if (!Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p7.m_ptr), 0x6fe26b172c9b4e78)) {
+                    Unk_135a2d0(p7.m_ptr, 0x6fe26b172c9b4e78);
+                    u64 l0;
+                    l0 = 0xe078f17b6a471655;
+                    Unk_14214e0(reinterpret_cast<void*>(a1), &l0);
+                }
+                ++self->field_68;
             }
-            ++self->field_68;
-        }
-        break;
-    }
-    case 1:
-        Unk_d44720(static_cast<Unk_d44720_Self*>(p5), Unk_ByValue(Unk_239a418_Ref<void>(self->field_88)));
-        ++self->field_68;
-        break;
-    case 3:
-        if (Unk_d46a20(p5)) {
             break;
         }
-        ++self->field_68;
-        break;
-    case 2:
-        if (Unk_d46a90(p5)) {
+        case 1:
+            Unk_d44720(static_cast<Unk_d44720_Self*>(p5),
+                       Unk_ByValue(Unk_239a418_Ref<void>(self->field_88)));
+            ++self->field_68;
+            break;
+        case 3:
             if (Unk_d46a20(p5)) {
                 break;
             }
-            self->field_68 = 5;
+            ++self->field_68;
+            break;
+        case 2:
+            if (Unk_d46a90(p5)) {
+                if (Unk_d46a20(p5)) {
+                    break;
+                }
+                self->field_68 = 5;
+                break;
+            }
+            self->field_68 = 3;
+            break;
+        case 4: {
+            {
+                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p8(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
+                        Unk_24ba5a8->field_90));
+                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790> p9(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790>&>(
+                        p8.m_ptr->field_790));
+                if (p8.m_ptr->field_7d0 != 1) {
+                    Unk_cb33d0_set(reinterpret_cast<Unk_cb33d0*>(p9.m_ptr));
+                }
+                ++self->field_68;
+            }
             break;
         }
-        self->field_68 = 3;
-        break;
-    case 4: {
-        {
-            Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p8(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-            Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790> p9(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790>&>(p8.m_ptr->field_790));
-            if (p8.m_ptr->field_7d0 != 1) {
-                Unk_cb33d0_set(reinterpret_cast<Unk_cb33d0*>(p9.m_ptr));
-            }
-            ++self->field_68;
-        }
-        break;
-    }
     }
     return false;
 }

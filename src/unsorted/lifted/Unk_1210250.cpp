@@ -169,7 +169,7 @@ u32 Unk_1210250(u64 a0) {
         }
         v1 = l0.field_50;
         l0.field_10->vf3(v1, v0 << 3, 8);
-        label0:;
+    label0:;
         reinterpret_cast<std::function<void()>*>(l0.field_20)->~function();
         l0.field_0 = false;
     }
@@ -214,7 +214,7 @@ u32 Unk_1210250(u64 a0) {
                         }
                         if (v11 != v4 || v12 != 6) {
                             v13 = v3;
-                            label1:;
+                        label1:;
                             if (p2 + 1 == p1) {
                                 break;
                             }

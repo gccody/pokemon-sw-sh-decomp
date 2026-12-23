@@ -52,12 +52,17 @@ void Unk_844620(void* a0, void*, void* a2) {
         Unk_844620_Local48 l0;
         l0.field_0 = p0;
         Unk_844620_Local50 l1;
-        Unk_844960(Unk_828690_getField4e0(static_cast<const Unk_828690*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+        Unk_844960(Unk_828690_getField4e0(static_cast<const Unk_828690*>(
+                       Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                   &l1, &l0);
         l0.field_0 = p2_->field_0;
         l0.field_10 = 0;
         l0.field_8 = 1;
-        Unk_8294b0(Unk_828600_getField3e0(static_cast<const Unk_828600*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
-        if (l1.field_0 != 0 && Unk_82ad10(a0) && Unk_82ad30_call(static_cast<const Unk_82ad30*>(a0))) {
+        Unk_8294b0(Unk_828600_getField3e0(static_cast<const Unk_828600*>(
+                       Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                   &l1, &l0);
+        if (l1.field_0 != 0 && Unk_82ad10(a0) &&
+            Unk_82ad30_call(static_cast<const Unk_82ad30*>(a0))) {
             return;
         }
     } else {
@@ -66,5 +71,7 @@ void Unk_844620(void* a0, void*, void* a2) {
     void* p1 = p2_->field_0;
     u32 v1 = p2_->field_8;
     u8 v2 = p2_->field_c;
-    Unk_80b6e0(static_cast<Unk_804630_Flow*>(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0))), static_cast<const Unk_7ee6b0*>(p1), v1, v2);
+    Unk_80b6e0(
+        static_cast<Unk_804630_Flow*>(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0))),
+        static_cast<const Unk_7ee6b0*>(p1), v1, v2);
 }

@@ -55,4 +55,5 @@ Unk_2385ed8::Unk_2385ed8() {}
 Unk_2385f30::Unk_2385f30(u64 a1) : Unk_2385ab8(a1) {}
 
 // 0x7100401220
-Unk_23862c0::Unk_23862c0(u64 a1) : Unk_2385ab8(a1), field_628(0), field_630(0), field_638(0), field_640(0) {}
+Unk_23862c0::Unk_23862c0(u64 a1)
+    : Unk_2385ab8(a1), field_628(0), field_630(0), field_638(0), field_640(0) {}

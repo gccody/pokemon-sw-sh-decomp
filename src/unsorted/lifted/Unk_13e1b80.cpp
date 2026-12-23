@@ -42,7 +42,8 @@ struct Unk_239a418_Ref {
 };
 // what a function returns that holds a reference to one object while it reads another's
 template <typename T, typename U>
-inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&, const Unk_239a418_Ref<T>& member) {
+inline Unk_239a418_Ref<T> Unk_ReadWith(const Unk_239a418_Ref<U>&,
+                                       const Unk_239a418_Ref<T>& member) {
     return member;
 }
 template <typename T, typename U>
@@ -196,7 +197,12 @@ u64 Unk_13e1b80(void* a0, void* a1) {
         l3.field_18 = nullptr;
     }
     {
-        Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p8 = Unk_ReadWith(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90)), reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
+        Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p8 =
+            Unk_ReadWith(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(
+                             reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
+                                 Unk_24ba5a8->field_90)),
+                         reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(
+                             Unk_24ba4e0->field_1b8));
         u32 r2 = Unk_135a760(p8.m_ptr, v0);
         if (r2 == r0) {
             Unk_67f4c0(p0->field_a0, &l2);

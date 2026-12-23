@@ -21,7 +21,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -69,12 +70,14 @@ extern Unk_5cfad0_Literal Unk_23c8348 __attribute__((visibility("hidden")));
 
 // 0x7100a9dc90
 void Unk_a9dc90(void* a0, u32 a1) {
-    Unk_ab1ad0_Result* r0 = Unk_ab1ad0_get(static_cast<const Unk_ab1ad0*>(static_cast<Unk_23c81e8*>(a0)->field_5f0));
+    Unk_ab1ad0_Result* r0 =
+        Unk_ab1ad0_get(static_cast<const Unk_ab1ad0*>(static_cast<Unk_23c81e8*>(a0)->field_5f0));
     u32 v0 = r0->field_0;
     void* p0 = static_cast<Unk_23c81e8*>(a0)->field_5e8;
     u32 v1 = static_cast<u8>(r0->field_4);
     u32 r1 = Unk_aaf5d0(v0, r0->field_4 >> 8 & 0x3f, r0->field_4 >> 0xe & 0x3f);
-    u32 r2 = Unk_aae740(p0, v0, v1, r1, r0->field_4 >> 0x14 & 0x3f, r0->field_4 >> 0x1a, a1, static_cast<Unk_23c81e8*>(a0)->field_622);
+    u32 r2 = Unk_aae740(p0, v0, v1, r1, r0->field_4 >> 0x14 & 0x3f, r0->field_4 >> 0x1a, a1,
+                        static_cast<Unk_23c81e8*>(a0)->field_622);
     u32 v2 = r0->field_4;
     if (r2 == 0) {
         u32 v3 = r0->field_0;

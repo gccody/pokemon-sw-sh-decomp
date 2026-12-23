@@ -431,71 +431,72 @@ bool Unk_9b20e0(void* a0) {
     u32 v0 = self->field_ac;
     u32 v2;
     switch (v0) {
-    case 0:
-        self->field_ac = 1;
-    case 1: {
-        u32 v1 = self->field_1704;
-        Unk_9b20e0_S0* p0;
-        if (v1 == 0xff) {
-            p0 = nullptr;
-        } else {
-            Unk_9b20e0_S0* p1 = reinterpret_cast<Unk_9b20e0_S0**>(reinterpret_cast<u8*>(self) + 0x548)[v1];
-            if (p1 != nullptr) {
-                reinterpret_cast<Unk_9b20e0_S1*>(&p1->field_48)->vf2();
-                p0 = p1;
-            } else {
+        case 0:
+            self->field_ac = 1;
+        case 1: {
+            u32 v1 = self->field_1704;
+            Unk_9b20e0_S0* p0;
+            if (v1 == 0xff) {
                 p0 = nullptr;
+            } else {
+                Unk_9b20e0_S0* p1 =
+                    reinterpret_cast<Unk_9b20e0_S0**>(reinterpret_cast<u8*>(self) + 0x548)[v1];
+                if (p1 != nullptr) {
+                    reinterpret_cast<Unk_9b20e0_S1*>(&p1->field_48)->vf2();
+                    p0 = p1;
+                } else {
+                    p0 = nullptr;
+                }
             }
+            p0->vf51(1);
+            Unk_963ad0(self);
+            Unk_965150(self);
+            Unk_95b4b0(self, false);
+            self->field_ac = 2;
+            if (p0 == nullptr) {
+                break;
+            }
+            reinterpret_cast<Unk_9b20e0_S1*>(&p0->field_48)->vf3();
+            return false;
         }
-        p0->vf51(1);
-        Unk_963ad0(self);
-        Unk_965150(self);
-        Unk_95b4b0(self, false);
-        self->field_ac = 2;
-        if (p0 == nullptr) {
+        case 2: {
+            if (!Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
+                break;
+            }
+            u32 l0;
+            l0 = 1;
+            Unk_95be10(self, reinterpret_cast<const u32*>(&l0), 1);
+            v2 = 3;
+            self->field_ac = v2;
             break;
         }
-        reinterpret_cast<Unk_9b20e0_S1*>(&p0->field_48)->vf3();
-        return false;
-    }
-    case 2: {
-        if (!Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
+        case 3: {
+            bool r0 = Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self));
+            if (!r0 || !Unk_94a940(self) || !Unk_94ba30(self) || self->field_1f71 == 0) {
+                break;
+            }
+            self->vf332();
+            Unk_9b1c00(self);
+            v2 = 4;
+            self->field_ac = v2;
             break;
         }
-        u32 l0;
-        l0 = 1;
-        Unk_95be10(self, reinterpret_cast<const u32*>(&l0), 1);
-        v2 = 3;
-        self->field_ac = v2;
-        break;
-    }
-    case 3: {
-        bool r0 = Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self));
-        if (!r0 || !Unk_94a940(self) || !Unk_94ba30(self) || self->field_1f71 == 0) {
+        case 4: {
+            if (!Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
+                break;
+            }
+            Unk_9b20e0_Local30 l1;
+            *reinterpret_cast<u64*>(&l1) = 0x200000000;
+            Unk_95be10(self, reinterpret_cast<const u32*>(&l1), 2);
+            v2 = 5;
+            self->field_ac = v2;
             break;
         }
-        self->vf332();
-        Unk_9b1c00(self);
-        v2 = 4;
-        self->field_ac = v2;
-        break;
-    }
-    case 4: {
-        if (!Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
+        case 5:
+            if (Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
+                return true;
+            }
             break;
-        }
-        Unk_9b20e0_Local30 l1;
-        *reinterpret_cast<u64*>(&l1) = 0x200000000;
-        Unk_95be10(self, reinterpret_cast<const u32*>(&l1), 2);
-        v2 = 5;
-        self->field_ac = v2;
-        break;
-    }
-    case 5:
-        if (Unk_95abd0_check(reinterpret_cast<const Unk_95abd0*>(self))) {
-            return true;
-        }
-        break;
     }
     return false;
 }

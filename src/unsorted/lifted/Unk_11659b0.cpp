@@ -6,8 +6,13 @@
 struct Unk_1139f10_Self;
 struct Unk_239a418;
 struct Unk_241c218_Pair;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct LightEventType; } }
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -82,7 +87,11 @@ struct Unk_11659b0_Local70__0 {
 };
 PKMN_OFFSET_ASSERT(Unk_11659b0_Local70__0, field_58, 0x58);
 Unk_239a418_Ref<Unk_11659b0_Local70__0> Unk_113a4d0(const Unk_1139f10_Self*);
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 bool Unk_1144c50(void*);
@@ -96,7 +105,8 @@ void Unk_113a5e0(Unk_1139f10_Self*);
 bool Unk_11659b0(void* a0, u32 a1) {
     bool v5;
     {
-        Unk_239a418_Ref<Unk_11659b0_Local70__0> l0 = Unk_113a4d0(static_cast<const Unk_1139f10_Self*>(a0));
+        Unk_239a418_Ref<Unk_11659b0_Local70__0> l0 =
+            Unk_113a4d0(static_cast<const Unk_1139f10_Self*>(a0));
         Unk_11659b0_Local70__0* p0 = l0.m_ptr;
         if (p0 == nullptr) {
             return false;
@@ -105,13 +115,15 @@ bool Unk_11659b0(void* a0, u32 a1) {
         if (p1 != nullptr) {
             u64 r0 = nn::os::GetCurrentThread();
             u64 c0 = 0;
-            bool b0 = __atomic_compare_exchange_n(&p1->field_4e0, &c0, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            bool b0 = __atomic_compare_exchange_n(&p1->field_4e0, &c0, r0, false, __ATOMIC_ACQUIRE,
+                                                  __ATOMIC_ACQUIRE);
             if (!b0) {
                 bool b1;
                 do {
                     Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p1->field_4d4));
                     u64 c1 = 0;
-                    b1 = __atomic_compare_exchange_n(&*&p1->field_4e0, &c1, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+                    b1 = __atomic_compare_exchange_n(&*&p1->field_4e0, &c1, r0, false,
+                                                     __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
                 } while (!b1);
             }
             bool v0 = p1->field_4c8;
@@ -124,28 +136,37 @@ bool Unk_11659b0(void* a0, u32 a1) {
                             v5 = true;
                         } else {
                             {
-                                Unk_239a418_Ref<Unk_11659b0_Local70__0> l2 = Unk_113a4d0(static_cast<const Unk_1139f10_Self*>(a0));
+                                Unk_239a418_Ref<Unk_11659b0_Local70__0> l2 =
+                                    Unk_113a4d0(static_cast<const Unk_1139f10_Self*>(a0));
                                 Unk_11659b0_Local70__0* p4 = l2.m_ptr;
                                 Unk_11659b0_Local70__0_58* p5 = p4->field_58;
                                 if (p5 != nullptr) {
                                     u64 r1 = nn::os::GetCurrentThread();
                                     u64 c2 = 0;
-                                    bool b2 = __atomic_compare_exchange_n(&p5->field_4e0, &c2, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+                                    bool b2 = __atomic_compare_exchange_n(&p5->field_4e0, &c2, r1,
+                                                                          false, __ATOMIC_ACQUIRE,
+                                                                          __ATOMIC_ACQUIRE);
                                     if (!b2) {
                                         bool b3;
                                         do {
-                                            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p5->field_4d4));
+                                            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(
+                                                p5->field_4d4));
                                             u64 c3 = 0;
-                                            b3 = __atomic_compare_exchange_n(&*&p5->field_4e0, &c3, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+                                            b3 = __atomic_compare_exchange_n(
+                                                &*&p5->field_4e0, &c3, r1, false, __ATOMIC_ACQUIRE,
+                                                __ATOMIC_ACQUIRE);
                                         } while (!b3);
                                     }
                                     p5->field_4c8 = false;
                                     __atomic_exchange_n(&*&p5->field_4e0, 0, __ATOMIC_RELEASE);
-                                    Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(p5->field_4d4));
+                                    Unk_5cf8e0(
+                                        reinterpret_cast<nn::os::LightEventType*>(p5->field_4d4));
                                     Unk_11659b0_Local70__0_58* p6 = p4->field_58;
                                     p4->field_58 = nullptr;
                                     if (p6 != nullptr) {
-                                        reinterpret_cast<Unk_11659b0_Local70__0_58_48*>(&p6->field_48)->vf3();
+                                        reinterpret_cast<Unk_11659b0_Local70__0_58_48*>(
+                                            &p6->field_48)
+                                            ->vf3();
                                     }
                                 }
                             }
@@ -167,7 +188,9 @@ bool Unk_11659b0(void* a0, u32 a1) {
                                     if (v6 >= v8) {
                                         break;
                                     }
-                                    Unk_113a5e0(static_cast<Unk_1139f10_Self*>(reinterpret_cast<void**>(reinterpret_cast<u8*>(p7) + 0x70)[v6]));
+                                    Unk_113a5e0(
+                                        static_cast<Unk_1139f10_Self*>(reinterpret_cast<void**>(
+                                            reinterpret_cast<u8*>(p7) + 0x70)[v6]));
                                     v6 = v6 + 1;
                                 }
                                 v5 = false;
@@ -195,12 +218,14 @@ bool Unk_11659b0(void* a0, u32 a1) {
                                 if (v2 >= v4) {
                                     break;
                                 }
-                                void* p3 = reinterpret_cast<void**>(reinterpret_cast<u8*>(p2) + 0x70)[v2];
+                                void* p3 =
+                                    reinterpret_cast<void**>(reinterpret_cast<u8*>(p2) + 0x70)[v2];
                                 Unk_11659b0_Local70 l1;
                                 {
                                     l1.field_0 = 0x240cb6698ff14b01;
                                     l1.field_8 = 0;
-                                    Unk_1160e20(static_cast<Unk_239a418*>(p3), *reinterpret_cast<Unk_241c218_Pair*>(&l1), 0);
+                                    Unk_1160e20(static_cast<Unk_239a418*>(p3),
+                                                *reinterpret_cast<Unk_241c218_Pair*>(&l1), 0);
                                 }
                                 v2 = v2 + 1;
                             }

@@ -1,17 +1,23 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_11061d0;
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+};
+}  // namespace os
+}  // namespace nn
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_236d378 {
     virtual void vf0();
     virtual void vf1();
@@ -101,7 +107,11 @@ struct Unk_24431b8 {
     virtual void vf3();
     Unk_24431b8() {}
 };
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 void Unk_11061d0_set(Unk_11061d0*);
 extern "C" void* memset(void*, int, unsigned long);
 extern u32 Unk_2771620;
@@ -155,7 +165,8 @@ Unk_2443150::Unk_2443150(void* a0, u32 a1) : Unk_236d378() {
         memset(reinterpret_cast<Unk_Stride<0x3d0>*>(r1) + v5, 0, 0x3d0);
         new (reinterpret_cast<Unk_Stride<0x3d0>*>(r1) + v5) Unk_2443000();
         new (reinterpret_cast<Unk_Stride<0x3d0>*>(r1) + v5) Unk_24431b8;
-        Unk_2443000* p1 = reinterpret_cast<Unk_2443000*>(reinterpret_cast<Unk_Stride<0x3d0>*>(r1) + v5);
+        Unk_2443000* p1 =
+            reinterpret_cast<Unk_2443000*>(reinterpret_cast<Unk_Stride<0x3d0>*>(r1) + v5);
         v5 = v5 + 1;
     }
     --r2->field_80;

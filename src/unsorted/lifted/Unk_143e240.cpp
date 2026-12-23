@@ -9,7 +9,10 @@ struct Unk_239a418;
 struct Unk_762fd0;
 struct Unk_763000;
 struct Unk_7847d0;
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_24ba5a8_Data_0_90_48 {
     virtual void vf0();
     virtual void vf1();
@@ -147,7 +150,9 @@ struct Unk_24ba4e0_Data_0_2a0 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_2a0, field_48, 0x48);
 bool Unk_135a1a0(Unk_239a418*, u64);
-namespace pkmn { u8 GetVersion(); }
+namespace pkmn {
+u8 GetVersion();
+}
 s32 Unk_1357f20_getField150(const Unk_1357f20*);
 Unk_143e240_Local78_ Unk_1357ee0(u64, u32);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
@@ -183,7 +188,7 @@ void Unk_143e240(void* a0) {
     p1 = Unk_24ba4e0->field_1b8;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1b8_48*>(&p1->field_48)->vf2();
-        label0:;
+    label0:;
         r0 = Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p1), 0x7d0b1ced4dbe8a87);
         self->field_3e0 = pkmn::GetVersion() != 0x2c ? 6 : 5;
         self->field_3e4 = 1;
@@ -204,7 +209,8 @@ void Unk_143e240(void* a0) {
                 do {
                     {
                         Unk_143e240_Local78_ l0 = Unk_1357ee0(reinterpret_cast<u64>(p2), v1);
-                        *static_cast<Unk_Block<0x24>*>(p4) = *reinterpret_cast<Unk_Block<0x24>*>(&l0);
+                        *static_cast<Unk_Block<0x24>*>(p4) =
+                            *reinterpret_cast<Unk_Block<0x24>*>(&l0);
                         v2 = v1 + 1;
                     }
                     r1 = Unk_1357f20_getField150(reinterpret_cast<const Unk_1357f20*>(p2));
@@ -238,10 +244,12 @@ void Unk_143e240(void* a0) {
                     l1.field_18 = static_cast<u32>(-1);
                     l1.field_1c = Unk_763000_call(static_cast<const Unk_763000*>(r2));
                     l1.field_20 = 0;
-                    Unk_12f9ef0(reinterpret_cast<Unk_12f9ef0_Info*>(&l1), static_cast<const Unk_762fd0*>(r2));
-                    *reinterpret_cast<Unk_Block<0x24>*>(self->field_f0) = *reinterpret_cast<Unk_Block<0x24>*>(&l1);
+                    Unk_12f9ef0(reinterpret_cast<Unk_12f9ef0_Info*>(&l1),
+                                static_cast<const Unk_762fd0*>(r2));
+                    *reinterpret_cast<Unk_Block<0x24>*>(self->field_f0) =
+                        *reinterpret_cast<Unk_Block<0x24>*>(&l1);
                 }
-                label1:;
+            label1:;
                 if (p5 != nullptr) {
                     reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p5->field_48)->vf3();
                 }

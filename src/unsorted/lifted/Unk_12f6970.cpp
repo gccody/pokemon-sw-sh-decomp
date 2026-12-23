@@ -15,7 +15,8 @@ extern u8 Unk_1f32810 __attribute__((visibility("hidden")));
 
 // 0x71012f6970
 void Unk_12f6970(void* a0, s32 a1) {
-    u8* v0 = static_cast<u8*>(reinterpret_cast<void*>(static_cast<s64>(a1))) + (static_cast<s64>(a1) << 1);
+    u8* v0 = static_cast<u8*>(reinterpret_cast<void*>(static_cast<s64>(a1))) +
+             (static_cast<s64>(a1) << 1);
     if (Unk_767950(a0, 2)) {
         return;
     }
