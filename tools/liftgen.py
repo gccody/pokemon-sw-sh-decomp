@@ -112,6 +112,8 @@ VARIANTS = [
     {"ors": 8},
     {"ors": 9},
     {"ors": 10},
+    {"ors": 11},
+    {"ors": 12},
     {"flip": 1},
     {"flip": 2},
     {"flip": 3},

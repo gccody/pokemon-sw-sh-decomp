@@ -17,14 +17,16 @@ text, like assigned.py's. `{"ors": n}`:
 3   and what follows them, to the end of the function, in the `if`
 4   and the result of the comparison returned, or picked by `?:`
 5   not joined: an `||` as one test for each of its operands, and an `&&` as one in the other
-6.. not joined: the last two operands of one `&&` or `||` the other way round: the last one in the function, the
+6 to 10     not joined: the last two operands of one `&&` or `||` the other way round: the last one in the function, the
     one before it, ...
+11  a test that reads nothing joined with the one behind it, which reads memory, and that one first
+12  the same for two tests that both read
 """
 from __future__ import annotations
 
 import re
 
-WAYS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+WAYS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
 IF = re.compile(r"^( *)if \((.*)\) \{$")
 OPPOSITE = {" == ": " != ", " != ": " == "}
 
@@ -140,11 +142,60 @@ def turned(line: str) -> str:
     return line
 
 
+READS = re.compile(r"->|\[|\(|(?<![\w)] )\*")
+CALL = re.compile(r"\w\(")
+VALUE = re.compile(r"^ *[\w:]+(?: [\w:]+)*[*&]* [a-z]\w* = [^;]*;$")
+
+
+def read_first(lines: list[str], both=False) -> list[str]:
+    """The lines with each test that reads nothing behind the one after it, which reads memory, in one condition.
+
+        cmp w1, #0x1e ; b.hi <end> ; ldrb w9, [x8, #8] ; cbz w9, <end>          if (self->field_8 != 0 && a1 <= 0x1e)
+
+    A source that reads the byte only after the first test gives each of the two its own way to the end (a `mov w0, wzr ;
+    ret` each). Here clang made one condition of them, which it can when the second test reads nothing: it's the first one
+    of the code. It takes them apart again later, puts that one first, and the read moves down to its only use."""
+    def pair(a, b):
+        return (both or not READS.search(a)) and READS.search(b) and not CALL.search(b)
+
+    def behind(j):
+        """The next `if` from j on, with only variables that are read from memory before it."""
+        while j < len(lines) and VALUE.match(lines[j]) and not CALL.search(lines[j]):
+            j += 1
+        return j
+
+    i = 0
+    while i < len(lines):
+        m = IF.match(lines[i])
+        k = end_of(lines, i, m[1]) if m else None
+        i += 1
+        if k is None:
+            continue
+        j = behind(k + 1)
+        n = IF.match(lines[j]) if j < len(lines) else None
+        if n and n[1] == m[1] and (e := end_of(lines, j, n[1])) and lines[i:k] == lines[j + 1:e] and re.match(r"^ *return\b", lines[k - 1]) \
+                and pair(m[2], n[2]):
+            lines = [*lines[:i - 1], *lines[k + 1:j], f"{m[1]}if ({any_of([n[2], m[2]])}) {{", *lines[j + 1:]]
+            continue
+        j = behind(i)
+        n = IF.match(lines[j])
+        e = end_of(lines, j, n[1]) if n and n[1] == m[1] + "    " else None
+        if e is None or e >= k or not pair(m[2], n[2]):
+            continue
+        rest = [x[4:] for x in lines[e + 1:k]]
+        if lines[k + 1:k + 1 + len(rest)] == rest if rest else lines[k + 1:] == ["}"]:
+            joint = " && ".join(f"({c})" if len(parts(c, " || ")) > 1 else c for c in (n[2], m[2]))
+            lines = [*lines[:i - 1], *(x[4:] for x in lines[i:j]), f"{m[1]}if ({joint}) {{", *(x[4:] for x in lines[j + 1:e]), *lines[k:]]
+    return lines
+
+
 def with_joined(text: str, way: int) -> str:
     """The function's text with the tests that lead to one end joined, and spelled as `way` says."""
     lines = text.rstrip("\n").split("\n")
     if way == 5:
         return "\n".join(apart(lines)) + "\n"
+    if way in (11, 12):
+        return "\n".join(read_first(lines, way == 12)) + "\n"
     if way > 5:
         at = [i for i, line in enumerate(lines) if turned(line) != line]
         if len(at) >= way - 5:
