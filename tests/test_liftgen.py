@@ -5845,3 +5845,11 @@ def test_views_looked_up_in_place():
     # another end, or something else for a missing view than for a null one
     for a, b in (("p5->field_80;", "p5->field_88;"), ("    } else {\n        p10 = nullptr;", "    } else {\n        p10 = p0;")):
         assert views(text.replace(a, b)) == (text.replace(a, b), 0)
+
+
+def test_the_titles_helper_reads_the_strings_own_member():
+    for member, read in (("void* m_ptr", "string.m_ptr"), ("Unk_1* field_0", "string.field_0")):
+        d = SimpleNamespace(raw={"Unk_Titled": "member = reinterpret_cast<T*>(string.field_0);"}, text=lambda m=member: (
+            f"struct Unk_d0c0_String {{\n    Unk_d0c0_String() {{}}\n    {m};\n}};"))
+        liftgen.entitled(d)
+        assert read in d.raw["Unk_Titled"]

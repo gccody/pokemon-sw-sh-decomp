@@ -436,6 +436,8 @@ def lift(addr: int, opts=None):
             if e.owned and "typed" not in opts and ENV.typable(addr, opts.get("plain")):
                 opts["typed"] = True    # what these compile to shows that it isn't `void*` (lift/owners.py)
                 continue
+            if "Unk_Titled" in r[0].raw:
+                entitled(r[0])
             if opts.get("moves"):
                 r = with_assignments(*r)
             if opts.get("owned", True):
@@ -527,6 +529,12 @@ def lift(addr: int, opts=None):
                 opts["current"] = False
             else:
                 raise
+
+
+def entitled(decls):
+    """The helper that sets a title with the name that the string class has for its pointer here."""
+    if re.search(r"^struct Unk_d0c0_String \{\n(?:    .*\n)*?    void\* m_ptr;", decls.text(), re.M):
+        decls.raw["Unk_Titled"] = decls.raw["Unk_Titled"].replace("string.field_0", "string.m_ptr")
 
 
 def with_assignments(decls, func: str):
