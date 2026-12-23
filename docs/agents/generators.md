@@ -286,7 +286,7 @@ page gave, each with a check.py count on its own base:
   as a block of its own (a type byte, then the value), seed the u64 trio of
   `src/unsorted/Unk_1365e80.cpp`. Every write (300 bytes) has one shape; it calls a test
   of the block's type (one per type, `cmp w8, #<type>`), a write over the block and an
-  add (one each per instance; the adds M, as the store's `Unk_13475a0`), and those call
+  add (one each per instance; the adds as the store's `Unk_13475a0`), and those call
   the writer's write (one per type, inlined for bool, type 3). Types 8-16 by width: 1, 2,
   4, 8 bytes for 8-11 and 12-15, 4 for 16. The test only matches with the type read
   through an inline function returning `u8` (`Unk_1345aa0_TypeOf`, src/unsorted/Unk_1345aa0.h):

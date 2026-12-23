@@ -3203,20 +3203,33 @@ of base classes (`*_Base`): the implicit copy constructor then copies them
 apart from the rest, as the original does, and the view's D2 is its base's
 (an alias), which `Unk_2433478` shares.
 
-Matched: the 46 instances each of the write (`Unk_13456e0`) and overwrite
-(`Unk_1347350`) templates and 44 of the read (`Unk_1346030`), the generator, the
-streams' small members and libc++'s `std::sort` instances on the entries.
-Not matching: the 46 instances of the add (`Unk_13475a0`): the original takes
-the mutex's address again for the sort's lock, and every spelling tried here
-shares it with the outer lock; the scrambled view's read and write
-(register allocation). The overload that takes the block by reference (the
-bytes of an object) has 6 instances each of the write and overwrite (matched)
-and of the add (not matching, as above). Not written yet: 4 writes of the
-same shape that call another check and other overwrites, and the overloads
-for scalars (a 300-byte write, 556-byte overwrite and 508-byte add per type,
-16 writes in all): their checks compare the block's type code (8, 9, 10, 13,
-... for u8, u16, u32, s16, ...) and are shared by the types of one code, as
-are their typed writers, which aren't decompiled.
+Matched: all instances of the write (`Unk_13456e0`), overwrite
+(`Unk_1347350`), add (`Unk_13475a0`) and read (`Unk_1346030`) templates, also
+the overloads that take the block by reference, the generator, the streams'
+small members and libc++'s `std::sort` instances on the entries. Not matching:
+the scrambled view's read and write (register allocation).
+
+What the add, the scalars', the arrays' and the bools' functions needed
+(2026-12-23):
+
+- The original takes the mutex's address again for the sort's lock (`add x21,
+  x20, #0x78`) although the outer lock has it. clang makes one address of two
+  `&field_78`, but not of one that's computed as a byte offset: a pointer to
+  member (`Unk_13471e0_MemberLock<T, &T::field_78>`) does that. It only works
+  in a function whose parameter has the store's type: from a `void*` cast to
+  it, both addresses are byte offsets, and one again.
+- `mov w20, wzr` shared by the paths that fail, after the store of the failed
+  add's `pop_back`: the result object has a block of its own inside the outer
+  lock's scope, with `return true` in it and `return false` after it. clang
+  ends the object's life once per way out, which keeps the two apart.
+- A read of a header's byte that isn't duplicated for its failure (`mov w22,
+  wzr` and one copy of the reader's advance): the value is read into a local
+  and copied out whether or not that worked (`ReadValue`).
+- `and w9, w8, #0xff; cmp w9, #5`: the test of a header's byte is an inline
+  function of a `u8`. Compared in place it's 64 bits wide.
+- The bools' writer and reader are inlined, and gave other registers until the
+  generator's constructor called a function for its loop (`Unk_Skip`).
+- A bool's block is its type alone: 1 is false and 2 is true.
 
 ### The block store's classes (`tools/blockgen.py`, 2026-11-28)
 

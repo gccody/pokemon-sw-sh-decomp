@@ -47,8 +47,7 @@ PKMN_OFFSET_ASSERT(Unk_2431980_Base, field_8, 0x8);
 class Unk_2431980 : public Unk_2431980_Base {
 public:
     explicit Unk_2431980(u32 seed) : field_10(0), field_14(seed) {
-        for (size_t i = 0, n = std::bitset<32>(seed).count(); i != n; i++)
-            vf2();
+        Unk_Skip(std::bitset<32>(seed).count());
         field_10 = field_14;
     }
     void vf0() override { field_14 = field_10; }
@@ -59,6 +58,12 @@ public:
         x ^= x >> 15;
         x ^= x << 13;
         field_14 = x;
+    }
+    // Skips `count` words. A function of its own: written out in the
+    // constructor, the bool writes and reads get other registers.
+    void Unk_Skip(size_t count) {
+        for (size_t i = 0; i != count; i++)
+            vf2();
     }
 
     u32 field_10;
@@ -234,6 +239,9 @@ PKMN_SIZE_ASSERT(Unk_24319f0, 0x58);
 
 // A block: its key, its bytes, how many there's room for and how many it uses.
 struct Unk_13471e0_Entry {
+    Unk_13471e0_Entry(const u32& key, u8* data, u64 size)
+        : field_0(key), field_8(data), field_10(size), field_18(size) {}
+
     u32 field_0;
     u8* field_8;
     u64 field_10;
@@ -268,8 +276,9 @@ public:
     virtual void vf12();
 };
 
-// What Unk_13471e0::Unk_1347cd0 returns.
+// What Unk_13471e0_Store::Unk_1347cd0 returns.
 struct Unk_1347cd0_Result {
+    Unk_1347cd0_Result(Unk_13471e0_Entry* entry) : field_0(entry) {}
     ~Unk_1347cd0_Result() {}
     Unk_13471e0_Entry* field_0;
 };
@@ -279,6 +288,32 @@ struct Unk_13471e0_Less {
     bool operator()(const Unk_13471e0_Entry& a, const Unk_13471e0_Entry& b) const {
         return a.field_0 < b.field_0;
     }
+};
+
+// Holds a mutex for its scope.
+class Unk_13471e0_Lock {
+public:
+    explicit Unk_13471e0_Lock(nn::os::MutexType* mutex) : field_0(mutex) {
+        nn::os::LockMutex(field_0);
+    }
+    ~Unk_13471e0_Lock() { nn::os::UnlockMutex(field_0); }
+
+    nn::os::MutexType* field_0;
+};
+
+// Holds the mutex that is the member M of a T. The store's helpers lock so
+// what its other functions have locked already: the original computes the
+// address again there, which it does for a pointer to member (LLVM keeps the
+// byte offset apart from the named field) and not for `&field_78`.
+template <class T, nn::os::MutexType T::* M>
+class Unk_13471e0_MemberLock {
+public:
+    explicit Unk_13471e0_MemberLock(T* owner) : field_0(&(owner->*M)) {
+        nn::os::LockMutex(field_0);
+    }
+    ~Unk_13471e0_MemberLock() { nn::os::UnlockMutex(field_0); }
+
+    nn::os::MutexType* field_0;
 };
 
 class Unk_13471e0_Store {
@@ -308,9 +343,8 @@ public:
     }
 
     void Unk_Sort() {
-        nn::os::LockMutex(&field_78);
+        Unk_13471e0_MemberLock<Unk_13471e0_Store, &Unk_13471e0_Store::field_78> lock(this);
         std::sort(field_8.begin(), field_8.end(), Unk_13471e0_Less());
-        nn::os::UnlockMutex(&field_78);
     }
 
     // A reader and a writer of an entry's bytes.
@@ -382,30 +416,24 @@ public:
     }
 
     // Adds a block.
-    // NON_MATCHING: the original takes the address of field_78 again for
-    // Unk_Sort's lock (`add x21, x20, #0x78`) instead of reusing the outer
-    // lock's, and keeps the result in w20, which lets the failure paths share
-    // their `mov w20, wzr`. Every spelling tried here (lock wrappers, the mutex
-    // in a base class, other result shapes) shares the address.
     template <class T>
     bool Unk_13475a0(const u32& key, T* const& data, const u64& size) {
-        nn::os::LockMutex(&field_78);
+        Unk_13471e0_Lock lock(&field_78);
         if (field_58 != nullptr)
             field_58->vf7(&key);
-        bool ok = false;
-        Unk_1347cd0_Result added = Unk_1347cd0(key, size + 5);
-        if (Unk_13471e0_Entry* entry = added.field_0) {
-            Unk_24319f0 writer = Unk_Writer(entry);
-            if (writer.Unk_1347af0(data, size)) {
-                Unk_Sort();
-                ok = true;
-            } else {
+        {
+            Unk_1347cd0_Result added = Unk_1347cd0(key, size + 5);
+            if (added.field_0 != nullptr) {
+                Unk_24319f0 writer = Unk_Writer(added.field_0);
+                if (writer.Unk_1347af0(data, size)) {
+                    Unk_Sort();
+                    return true;
+                }
                 field_38->vf3(added.field_0->field_8, added.field_0->field_10);
                 field_8.pop_back();
             }
         }
-        nn::os::UnlockMutex(&field_78);
-        return ok;
+        return false;
     }
 
     // The same, for a block passed by reference (the bytes of `data`).
@@ -442,26 +470,24 @@ public:
         return ok;
     }
 
-    // NON_MATCHING: as the add above.
     template <class T>
     bool Unk_13475a0(const u32& key, const T& data, const u64& size) {
-        nn::os::LockMutex(&field_78);
+        Unk_13471e0_Lock lock(&field_78);
         if (field_58 != nullptr)
             field_58->vf7(&key);
-        bool ok = false;
-        Unk_1347cd0_Result added = Unk_1347cd0(key, size + 5);
-        if (Unk_13471e0_Entry* entry = added.field_0) {
-            Unk_24319f0 writer = Unk_Writer(entry);
-            if (writer.Unk_1347af0(&data, size)) {
-                Unk_Sort();
-                ok = true;
-            } else {
+        {
+            Unk_1347cd0_Result added = Unk_1347cd0(key, size + 5);
+            if (added.field_0 != nullptr) {
+                Unk_24319f0 writer = Unk_Writer(added.field_0);
+                if (writer.Unk_1347af0(&data, size)) {
+                    Unk_Sort();
+                    return true;
+                }
                 field_38->vf3(added.field_0->field_8, added.field_0->field_10);
                 field_8.pop_back();
             }
         }
-        nn::os::UnlockMutex(&field_78);
-        return ok;
+        return false;
     }
 
     // Reads a block.

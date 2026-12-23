@@ -210,7 +210,7 @@ def test_select_and_render():
     one = out["Unk_100.cpp"]
     assert "bool Unk_100(Unk_13471e0_Store* self, const u32& key, const u16& value) {" in one
     assert "bool Unk_102(Unk_13471e0_Store* self, Unk_13471e0_Entry* entry, const u16& value);" in one
-    assert "// NON_MATCHING" in one and "bool Unk_103(Unk_13471e0_Store* self, const u32& key, " \
+    assert "self->Unk_Sort();\n                return true;" in one and "bool Unk_103(Unk_13471e0_Store* self, const u32& key, " \
         "const u16& value) {" in one
     assert "bool Unk_102(Unk_13471e0_Store* self, Unk_13471e0_Entry* entry, const u16& value) {" not in one
     bool_ = out["Unk_500.cpp"]

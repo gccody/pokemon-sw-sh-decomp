@@ -16,8 +16,8 @@ says what each instance's five functions are:
   read), one per type;
 - the write over an existing block (556 bytes; 564 when the value is copied
   first: its type isn't the writer's), one per instance;
-- the write of a new block (508 or 516 bytes; M: the store's Unk_13475a0
-  doesn't match either), one per instance;
+- the write of a new block (508 or 516 bytes; the store's Unk_13475a0), one
+  per instance;
 - the writer's write of the type byte and the value (352 or 356 bytes,
   `mov w8, #<type>`), one per type.
 
@@ -494,28 +494,23 @@ def render_instance(i: Instance, write: set[int]) -> str | None:
     if i.add in mine:
         out += [
             f"// {_a(i.add)}: adds the value's block.",
-            "// NON_MATCHING: as the store's Unk_13475a0 (src/unsorted/families/",
-            "// Unk_13471e0.h): the original takes the address of field_78 again for",
-            "// Unk_Sort's lock instead of reusing the outer lock's, and keeps the result in",
-            "// w20, which lets the failure paths share their `mov w20, wzr`.",
             f"{_add(i)} {{",
-            "    nn::os::LockMutex(&self->field_78);",
+            "    Unk_13471e0_Lock lock(&self->field_78);",
             "    if (self->field_58 != nullptr)",
             "        self->field_58->vf7(&key);",
-            "    bool ok = false;",
-            "    Unk_1347cd0_Result added = self->Unk_1347cd0(key, sizeof(kType) + sizeof(value));",
-            "    if (Unk_13471e0_Entry* entry = added.field_0) {",
-            "        Unk_24319f0 writer = Unk_13471e0_Store::Unk_Writer(entry);",
-            f"        if ({fn(i.writer)}(&writer, value)) {{",
-            "            self->Unk_Sort();",
-            "            ok = true;",
-            "        } else {",
+            "    {",
+            "        Unk_1347cd0_Result added = self->Unk_1347cd0(key, sizeof(kType) + sizeof(value));",
+            "        if (added.field_0 != nullptr) {",
+            "            Unk_24319f0 writer = Unk_13471e0_Store::Unk_Writer(added.field_0);",
+            f"            if ({fn(i.writer)}(&writer, value)) {{",
+            "                self->Unk_Sort();",
+            "                return true;",
+            "            }",
             "            self->field_38->vf3(added.field_0->field_8, added.field_0->field_10);",
             "            self->field_8.pop_back();",
             "        }",
             "    }",
-            "    nn::os::UnlockMutex(&self->field_78);",
-            "    return ok;",
+            "    return false;",
             "}",
             "",
         ]
@@ -679,11 +674,8 @@ def cmd_write(args) -> None:
         for a in sorted(plan.write | plan.name):
             r = rows[a]
             fh.write(f"{names[a]},{r.sword_str},{r.shield_str}\n")
-    adds = sorted(i.add for i in plan.instances if i.writer is not None and i.add in plan.write)
     print(f"{len(plan.write)} functions in {len(paths)} files ({len(plan.name)} callees only named);"
           f" names in {args.names}", file=sys.stderr)
-    if adds:
-        print("the adds are M (NON_MATCHING): " + " ".join(_a(a) for a in adds), file=sys.stderr)
 
 
 def cmd_census(args) -> None:
