@@ -108,7 +108,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
         self.cast_from = set()  # the type getters of seenas.py's calls
-        self.chained = False    # there are tests in an order that clang gives a switch's cases (trees.py)
+        self.case_order = False    # there are tests in an order that clang gives a switch's cases (trees.py)
         self.rebased = False    # the object starts before the argument
         self.treed = False      # a switch was made of tests (trees.py): the order of its cases isn't known
         self.parted = False     # split_objects found an object besides the calls' results

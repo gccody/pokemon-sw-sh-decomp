@@ -161,7 +161,7 @@ class Trees:
         for h in list(self.f.blocks):
             t = self.compared_to(h) if h in self.f.blocks else None
             if t is not None and self.swapped(h, t[0]):
-                self.chained = True
+                self.case_order = True
                 if self.o["chains"]:
                     self.tree_of(h, t[0], True, True)
 

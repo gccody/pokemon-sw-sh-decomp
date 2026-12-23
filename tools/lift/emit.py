@@ -3591,7 +3591,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.more.append({"byval": True})
         if self.shape.rebased:
             self.more += [{"rebased": "number"}, {"rebased": False}]
-        if self.shape.chained and not self.opts.get("chains"):
+        if self.shape.case_order and not self.opts.get("chains"):
             self.more += [{"chains": True}, {"chains": True, "cases": "number"}]
         if self.shape.treed:
             self.more.append({"cases": "number"})
