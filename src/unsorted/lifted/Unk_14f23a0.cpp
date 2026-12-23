@@ -441,8 +441,8 @@ void Unk_14f2620(Unk_239a418* a0, bool a1) {
 }
 
 // 0x71014f2750
-void Unk_14f2750(void* a0, bool a1) {
-    Unk_14f2750_Self* self = static_cast<Unk_14f2750_Self*>(a0);
+void Unk_14f2750(Unk_239a418* a0, bool a1) {
+    Unk_14f2750_Self* self = reinterpret_cast<Unk_14f2750_Self*>(a0);
     void* p0 = &self->field_50;
     if (Unk_14e8a40(p0)) {
         reinterpret_cast<Unk_14f2750_S0*>(reinterpret_cast<u64>(p0) - 0x50)->field_143 = 1 != 0;
@@ -455,7 +455,7 @@ void Unk_14f2750(void* a0, bool a1) {
         if (p2 != nullptr) {
             reinterpret_cast<Unk_14f2750_Self_78_48*>(&p2->field_48)->vf2();
         }
-        Unk_14f2750(p2, true);
+        Unk_14f2750(reinterpret_cast<Unk_239a418*>(p2), true);
         if (p2 != nullptr) {
             reinterpret_cast<Unk_14f2750_Self_78_48*>(&p2->field_48)->vf3();
         }
@@ -473,7 +473,7 @@ void Unk_14f2750(void* a0, bool a1) {
     if (p4 != nullptr) {
         reinterpret_cast<Unk_14f2750_Self_70_48*>(&p4->field_48)->vf2();
     }
-    Unk_14f2750(p4, true);
+    Unk_14f2750(reinterpret_cast<Unk_239a418*>(p4), true);
     if (p4 == nullptr) {
         return;
     }
@@ -481,8 +481,8 @@ void Unk_14f2750(void* a0, bool a1) {
 }
 
 // 0x71014f2890
-void Unk_14f2890(void* a0, void* a1, bool a2) {
-    Unk_14f2890_Self* self = static_cast<Unk_14f2890_Self*>(a0);
+void Unk_14f2890(Unk_239a418* a0, void* a1, bool a2) {
+    Unk_14f2890_Self* self = reinterpret_cast<Unk_14f2890_Self*>(a0);
     Unk_14f2890_Arg1* p1_ = static_cast<Unk_14f2890_Arg1*>(a1);
     void* p0 = &self->field_50;
     if (Unk_14e8a40(p0) &&
@@ -501,7 +501,7 @@ void Unk_14f2890(void* a0, void* a1, bool a2) {
         if (p3 != nullptr) {
             reinterpret_cast<Unk_14f2890_Self_78_48*>(&p3->field_48)->vf2();
         }
-        Unk_14f2890(p3, p1_, true);
+        Unk_14f2890(reinterpret_cast<Unk_239a418*>(p3), p1_, true);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_14f2890_Self_78_48*>(&p3->field_48)->vf3();
         }
@@ -519,7 +519,7 @@ void Unk_14f2890(void* a0, void* a1, bool a2) {
     if (p5 != nullptr) {
         reinterpret_cast<Unk_14f2890_Self_70_48*>(&p5->field_48)->vf2();
     }
-    Unk_14f2890(p5, p1_, true);
+    Unk_14f2890(reinterpret_cast<Unk_239a418*>(p5), p1_, true);
     if (p5 == nullptr) {
         return;
     }

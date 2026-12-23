@@ -26,7 +26,8 @@ void Unk_14e1a00(void*, bool);
 void Unk_14e1a30(u64, bool);
 void Unk_14eead0(void*, u32, u32);
 u32 Unk_14eebf0_call(const Unk_14eebf0*);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 
 // 0x7100f29990
 void Unk_f29990(void* a0, u32 a1) {
@@ -44,5 +45,5 @@ void Unk_f29990(void* a0, u32 a1) {
         return;
     }
     Unk_f29990_Self_5f0* p4 = self->field_5f0;
-    Unk_14e1b40(p4);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p4));
 }

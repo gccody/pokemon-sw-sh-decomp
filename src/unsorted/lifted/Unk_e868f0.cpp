@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_239a418;
 struct Unk_e868f0_Self_78_48 {
     virtual void vf0();
     virtual void vf1();
@@ -146,8 +147,8 @@ bool Unk_e86cc0(void*);
 bool Unk_e86f20(void*);
 
 // 0x7100e868f0
-void Unk_e868f0(void* a0, void* a1, bool a2) {
-    Unk_e868f0_Self* self = static_cast<Unk_e868f0_Self*>(a0);
+void Unk_e868f0(Unk_239a418* a0, void* a1, bool a2) {
+    Unk_e868f0_Self* self = reinterpret_cast<Unk_e868f0_Self*>(a0);
     Unk_e868f0_Arg1* p1_ = static_cast<Unk_e868f0_Arg1*>(a1);
     void* p0 = &self->field_50;
     if (Unk_e86a60(p0) &&
@@ -166,7 +167,7 @@ void Unk_e868f0(void* a0, void* a1, bool a2) {
         if (p3 != nullptr) {
             reinterpret_cast<Unk_e868f0_Self_78_48*>(&p3->field_48)->vf2();
         }
-        Unk_e868f0(p3, p1_, true);
+        Unk_e868f0(reinterpret_cast<Unk_239a418*>(p3), p1_, true);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_e868f0_Self_78_48*>(&p3->field_48)->vf3();
         }
@@ -184,7 +185,7 @@ void Unk_e868f0(void* a0, void* a1, bool a2) {
     if (p5 != nullptr) {
         reinterpret_cast<Unk_e868f0_Self_70_48*>(&p5->field_48)->vf2();
     }
-    Unk_e868f0(p5, p1_, true);
+    Unk_e868f0(reinterpret_cast<Unk_239a418*>(p5), p1_, true);
     if (p5 == nullptr) {
         return;
     }
@@ -192,8 +193,8 @@ void Unk_e868f0(void* a0, void* a1, bool a2) {
 }
 
 // 0x7100e86b50
-void Unk_e86b50(void* a0, void* a1, bool a2) {
-    Unk_e86b50_Self* self = static_cast<Unk_e86b50_Self*>(a0);
+void Unk_e86b50(Unk_239a418* a0, void* a1, bool a2) {
+    Unk_e86b50_Self* self = reinterpret_cast<Unk_e86b50_Self*>(a0);
     Unk_e86b50_Arg1* p1_ = static_cast<Unk_e86b50_Arg1*>(a1);
     void* p0 = &self->field_50;
     if (Unk_e86cc0(p0) &&
@@ -212,7 +213,7 @@ void Unk_e86b50(void* a0, void* a1, bool a2) {
         if (p3 != nullptr) {
             reinterpret_cast<Unk_e86b50_Self_78_48*>(&p3->field_48)->vf2();
         }
-        Unk_e86b50(p3, p1_, true);
+        Unk_e86b50(reinterpret_cast<Unk_239a418*>(p3), p1_, true);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_e86b50_Self_78_48*>(&p3->field_48)->vf3();
         }
@@ -230,7 +231,7 @@ void Unk_e86b50(void* a0, void* a1, bool a2) {
     if (p5 != nullptr) {
         reinterpret_cast<Unk_e86b50_Self_70_48*>(&p5->field_48)->vf2();
     }
-    Unk_e86b50(p5, p1_, true);
+    Unk_e86b50(reinterpret_cast<Unk_239a418*>(p5), p1_, true);
     if (p5 == nullptr) {
         return;
     }
@@ -238,8 +239,8 @@ void Unk_e86b50(void* a0, void* a1, bool a2) {
 }
 
 // 0x7100e86db0
-void Unk_e86db0(void* a0, void* a1, bool a2) {
-    Unk_e86db0_Self* self = static_cast<Unk_e86db0_Self*>(a0);
+void Unk_e86db0(Unk_239a418* a0, void* a1, bool a2) {
+    Unk_e86db0_Self* self = reinterpret_cast<Unk_e86db0_Self*>(a0);
     Unk_e86db0_Arg1* p1_ = static_cast<Unk_e86db0_Arg1*>(a1);
     void* p0 = &self->field_50;
     if (Unk_e86f20(p0) &&
@@ -258,7 +259,7 @@ void Unk_e86db0(void* a0, void* a1, bool a2) {
         if (p3 != nullptr) {
             reinterpret_cast<Unk_e86db0_Self_78_48*>(&p3->field_48)->vf2();
         }
-        Unk_e86db0(p3, p1_, true);
+        Unk_e86db0(reinterpret_cast<Unk_239a418*>(p3), p1_, true);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_e86db0_Self_78_48*>(&p3->field_48)->vf3();
         }
@@ -276,7 +277,7 @@ void Unk_e86db0(void* a0, void* a1, bool a2) {
     if (p5 != nullptr) {
         reinterpret_cast<Unk_e86db0_Self_70_48*>(&p5->field_48)->vf2();
     }
-    Unk_e86db0(p5, p1_, true);
+    Unk_e86db0(reinterpret_cast<Unk_239a418*>(p5), p1_, true);
     if (p5 == nullptr) {
         return;
     }
