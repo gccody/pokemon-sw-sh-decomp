@@ -25,10 +25,11 @@ PKMN_OFFSET_ASSERT(Unk_119e330_Object, field_68, 0x68);
 // The owner's child of a type (0x71027e9f48), if it has one (0x7101127360).
 // It's given an address second, which it doesn't read: the original's caller
 // passes 8 bytes of its frame it doesn't write. What they are isn't known.
-struct Unk_1127360_Arg {
-    u64 field_0;
-};
-Unk_239a418* Unk_1127360(Unk_27771c8* self, Unk_1127360_Arg* arg);
+class Unk_27e9f48;
+template <class T>
+struct Unk_59bee0_Tag {};
+template <class T>
+T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
 
 // The object of a weak reference as a T, if it's still there and is one
 // (not locked: the handle's count isn't raised).
@@ -47,8 +48,7 @@ inline T* Unk_119e330_Get(const Unk_239a418_Ref<Unk_239a418_Handle>& ref) {
 
 // 0x710119e330: whether the object's owner has no such child.
 bool Unk_119e330(void* storage, const Unk_239a418_Ref<Unk_119e330_Object>& object) {
-    Unk_1127360_Arg arg;
-    return Unk_1127360(Unk_119e330_Get<Unk_27771c8>(object.m_ptr->field_68), &arg) == nullptr;
+    return Unk_59bee0(Unk_119e330_Get<Unk_27771c8>(object.m_ptr->field_68), Unk_59bee0_Tag<Unk_27e9f48>()) == nullptr;
 }
 
 // A class on Unk_2399bf0 (vtable 0x71023dc4a0), 0x90 bytes: its constructor

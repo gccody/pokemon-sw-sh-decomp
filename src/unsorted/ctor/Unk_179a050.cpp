@@ -4,6 +4,8 @@
 // need (a base constructor to call, and a key function elsewhere, so that the
 // vtable is another TU's).
 
+#include <types.h>
+
 class Unk_246b3c8 {
 public:
     Unk_246b3c8();
@@ -78,13 +80,13 @@ public:
 
 class Unk_24937a0 {
 public:
-    Unk_24937a0();
+    Unk_24937a0(u64, u64);
     virtual ~Unk_24937a0();
 };
 
 class Unk_2493bf0 : public Unk_24937a0 {
 public:
-    Unk_2493bf0();
+    Unk_2493bf0(u64, u64);
     ~Unk_2493bf0() override;
 };
 
@@ -131,7 +133,7 @@ Unk_2493758::Unk_2493758() {}
 Unk_2493b18::Unk_2493b18() {}
 
 // 0x71017b2ff0
-Unk_2493bf0::Unk_2493bf0() {}
+Unk_2493bf0::Unk_2493bf0(u64 a1, u64 a2) : Unk_24937a0(a1, a2) {}
 
 // 0x71017b8f00
 Unk_2493f58::Unk_2493f58() {}
