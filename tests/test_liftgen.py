@@ -1494,6 +1494,19 @@ def test_tree_of_tests():
     assert "switch" not in func
 
 
+def test_switch_of_cases_in_a_row():
+    # switch (x0) { case 0: case 1: ...; case 2: ...; }: the b.ne uses the flags of the b.hs's comparison
+    words = [0x7100081F, 0x54000062, 0x52800160, 0x140003FD, 0x54000061, 0x52800180, 0x140003FA, RET]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"])}}
+    _, func = lift(words, ["u32"], {"ret": "void", "cased": True}, **env)
+    assert "if (" not in func and re.findall(r"case (\w+):", func) == ["0", "1", "2"]
+    assert "switch" not in lift(words, ["u32"], {"ret": "void"}, **env)[1]
+    # case 0: ...; case 3: case 4: ...;: `x0 - 3 < 2` tests both ends
+    words = [0x51000C08, 0x7100091F, 0x54000062, 0x52800160, 0x140003FC, 0x7100001F, 0x54000061, 0x52800180, 0x140003F8, RET]
+    _, func = lift(words, ["u32"], {"ret": "void", "cased": True}, **env)
+    assert "if (" not in func and sorted(re.findall(r"case (\w+):", func)) == ["0", "3", "4"]
+
+
 def test_values_a_comparison_holds_for():
     assert cut("gt", 0xFFFFFFFE, 1 << 32) == [(0, 0x7FFFFFFF), (0xFFFFFFFF, 0xFFFFFFFF)]
     assert cut("lt", 0, 1 << 32) == [(0x80000000, 0xFFFFFFFF)]

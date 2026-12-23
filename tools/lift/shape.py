@@ -114,13 +114,14 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
         self.cast_from = set()  # the type getters of seenas.py's calls
+        self.can_case = False      # tests of ranges and constants could be a switch's (trees.py)
         self.case_order = False    # there are tests in an order that clang gives a switch's cases (trees.py)
         self.rebased = False    # the object starts before the argument
         self.treed = False      # a switch was made of tests (trees.py): the order of its cases isn't known
         self.parted = False     # split_objects found an object besides the calls' results
         self.o = {"lookups": True, "finds": False, "arrays": False, "bundles": True, "entered": False, "floats": True, "rests": True, "halved": False, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
-                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "chains": False, "rebased": True, "within": True, "packed": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
+                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "chains": False, "cased": False, "rebased": True, "within": True, "packed": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
                   "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "counts": True, "ends": True, "zeros": True, "widened": True, "delegates": True, "index": False,
                   "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True,
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "here": True, "invoke": True, "peeled": True, "pass": False, "inside": False, "rejoin": True,
