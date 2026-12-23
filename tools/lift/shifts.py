@@ -67,6 +67,8 @@ def end_of(line: str, to: str, count: str, size: int):
         j = line.find(f"[{count}]", i)
         if j > 0 and bare(line[i:j]) == bare(to) and re.fullmatch(r"p\d+|(static|reinterpret)_cast<.*\)", line[i:j]):
             return line[m.start() : j + len(count) + 2], line[i:j]
+    if (m := re.search(rf"\b{re.escape(to)} \+ {count}\b", line)) is not None and re.fullmatch(r"p\d+", to):
+        return m[0], to
     m = re.search(rf"(?:reinterpret|static)_cast<Unk_Stride<({size:#x}|{size})>\*>\((.*?)\) \+ {count}\b", line)
     if m is not None and bare(m[2]) == bare(to):
         return m[0], m[0][: -len(f" + {count}")]

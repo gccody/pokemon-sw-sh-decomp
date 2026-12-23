@@ -10,8 +10,9 @@
 
 The source (`Ref<X> object = m_object; object->field_60 = a1;`) counts a reference and doesn't test it for its members.
 What stands between the two counts is what both ways do; what only the other one has stays in a test of its own. The
-null way is where the statements read or write an address near zero. A pass over a lifted function's text, before
-owned.py makes objects of the references. `held` writes the lock that such a pointer comes from as an object, too."""
+null way is where the statements read or write an address near zero, or do just what the other way does between the
+counts. A pass over a lifted function's text, before owned.py makes objects of the references. `held` writes the lock
+that such a pointer comes from as an object, too."""
 from __future__ import annotations
 
 import re
@@ -68,9 +69,11 @@ def split(p: str, some: list):
 
 def twin(p: str, some: list, none: list) -> list | None:
     """The statements of both ways, once."""
-    if not is_null(none) or (parts := split(p, some)) is None:
+    if (parts := split(p, some)) is None:
         return None
     first, both, last, after = parts
+    if not is_null(none) and (not first or lines_of(none) != lines_of([*both, *after])):
+        return None
     if not both or leaves(both):
         return None
 

@@ -4727,10 +4727,11 @@ References and what's made to be held by one:
   against a variable for each. The objects of an inlined function come before the caller's, whatever the order in
   the source: when an object made later has the higher slot, the statements around it are such a function.
   The climb puts each block, statement with temporaries or reference with its uses into one (`Unk_<addr>_Part`,
-  inlineds.py), a template that takes what it uses by reference.
+  inlineds.py), a template that takes what it uses by reference. One change puts all short uses of a reference
+  (`Ref<X>(m_object)->field_60`) into such functions: that's what reads a member at `mov w8, #0x60` on the null way.
 - **One statement on a reference that may be null** (`nulltwins.py`). `Lock<T>(x)->field_60 = v;` tests the reference
   to count it and to drop it, not for its member. Clang joins the tests and writes the statement twice, once for
-  address 0x60. Where one arm of a test reads or writes near zero, what stands between the two counts in the other
+  address 0x60. Where one arm of a test reads or writes near zero, or does just what the other does, what stands between the two counts in the other
   arm is written once, between two tests; `{"twins": "held"}` writes the lock as an object, too.
 - **A member cleared twice** (`cleared.py`). `str xzr, [x19, #0x60]`, then `str wzr, [x19, #0x60]`: clang folds the
   second zero into the first, unless that one is a pointer's (`nullptr`), a union's other member.
@@ -4741,6 +4742,10 @@ References and what's made to be held by one:
 - **Elements moved down** (`shifts.py`). An inlined `erase` subtracts and compares with one `subs`, counts with `asr` and
   calls `memmove`: `end = std::move(at + 1, end, at)`. With the count, the test and the call written out, clang keeps
   another count for the end.
+- **Floats an indirect call doesn't take** (`trailing.py`). Which float registers a virtual function reads doesn't
+  show, and what was worked out before the call is still in them. The climb leaves out the last ones.
+- **One call in two arms** (`edits.py`'s `pushed`). `f(x, 0xd)` in one arm and `f(x, 0x11)` in the other are merged into one
+  call, but the other arguments are read in each arm. As one call after the `if` they're read once.
 - **A static made of constants** (`statics.py`). `static const Color black(0, 0, 0, 255);` has a guard when the
   class's constructor isn't `constexpr`, though what runs under the guard only stores constants: a
   `Unk_<addr>_Value` with such a constructor. A static addressed with `adrp`+`add` and not through the GOT is this
