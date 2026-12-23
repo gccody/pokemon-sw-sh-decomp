@@ -15,7 +15,7 @@ struct Unk_15bbc10 {
 struct Unk_244c538 {
     virtual void vf0();
     virtual void vf1();
-    Unk_244c538(void*);
+    Unk_244c538(const Unk_244c538&);
     u8 field_8;
     u8 _9[0x7];
     u8 field_10[0x8];
@@ -89,8 +89,8 @@ bool Unk_15756e0(void*, void* a1) {
 }
 
 // 0x7101595fd0
-Unk_244c538::Unk_244c538(void* a0) {
-    Unk_1595fd0_Arg1* p1_ = static_cast<Unk_1595fd0_Arg1*>(a0);
+Unk_244c538::Unk_244c538(const Unk_244c538& a0) {
+    const Unk_1595fd0_Arg1* p1_ = reinterpret_cast<const Unk_1595fd0_Arg1*>(&a0);
     field_8 = p1_->field_8;
     new (reinterpret_cast<u8*>(this) + 0x10) Unk_23a2630;
     void* p0 = field_10;

@@ -4750,6 +4750,8 @@ def test_nex_reads_of_a_stream():
     Unk_7(v3);
 }"""
     assert nexreads.HEADER in decls.includes
+    typed = NEX_READ.replace("    Unk_9_Self* self = reinterpret_cast<Unk_9_Self*>(a0);\n", "").replace("self->", "a0->")
+    assert nexreads.with_reads(Decls(), typed)[1] == text
     other = NEX_READ.replace("self->field_8 =", "self->field_c =")                   # not a stream's member
     assert nexreads.with_reads(Decls(), other)[1] == other
 
