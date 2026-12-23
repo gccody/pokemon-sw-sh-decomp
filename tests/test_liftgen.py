@@ -583,7 +583,7 @@ def test_reference_or_none_that_is_passed_on(monkeypatch):
 
 def test_bool_made_wider_is_returned():
     env = {"callees": {CALLEE: Sig("Unk_2000", [], ret="bool")}}
-    for word, ret in ((0x92400000, "u64"), (0x12000000, "bool")):       # and x0, x0, #1 ; and w0, w0, #1
+    for word, ret in ((0x92400000, "u64"), (0x12000000, "u32")):        # and x0, x0, #1 ; and w0, w0, #1: a bool would be a tail call
         assert lift([0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), word, 0xA8C17BFD, RET], [], **env)[1].startswith(f"{ret} Unk_1000(")
 
 
@@ -6635,3 +6635,50 @@ def test_unrolled_loop_with_its_last_round_merged():
     assert applied("", text, ("last", "true")) == ("bool Unk_1(void* a0) {\n    for (u32 i = 0; i < 4; ++i) {\n        if (!f(a0, i)) {\n"
                                                    "            return false;\n        }\n    }\n    return true;\n}\n")
     assert ways("", text.replace("a0, 3", "a0, 7")) == ["all"]
+
+
+SELF_OF_INTS = "struct Unk_1_Self {\n    s32 field_0;\n    s32 field_4;\n    s32 field_8;\n    s32 field_c;\n};\n"
+SELF_IS_A0 = "    Unk_1_Self* self = static_cast<Unk_1_Self*>(a0);\n"
+
+
+
+
+
+
+def test_long_parameter_that_nobody_shows_more_than_a_word_of(monkeypatch):
+    from lift import env
+    e = object.__new__(env.Env)
+    at = BASE + 0x71f3a0
+    e.by_addr, e.sizes, e.narrow, e.widths, e.given = {0x71f3a0: types.SimpleNamespace(status="U", name="_Z10Unk_71f3a0Pvm")}, {0x71f3a0: 8}, {}, {}, set()
+    e.untyped = lambda a, plain=False: Sig("Unk_71f3a0", ["void*", "u64"])
+    e.wider, e.typed, e.dem, e.lacks, e.passed, e.img = {}, set(), None, {}, {}, b""
+    e.reader = types.SimpleNamespace(params=lambda a: None)
+    monkeypatch.setattr(env.A, "decode", lambda *_: [(at, "ret", [])])
+    e.calls = {0x71f3a0: [(0x100, {0: sigs.MOVE_X, 1: sigs.MOVE_W}, sigs.ANY, None)]}
+    assert e.narrower(at) == {1: ("u32",)}
+    e.narrow, e.calls = {}, {0x71f3a0: [*e.calls[0x71f3a0], (0x200, {0: sigs.MOVE_X, 1: sigs.MOVE_X}, sigs.ANY, None)]}
+    assert e.narrower(at) == {}
+
+
+
+
+
+
+def test_slot_that_a_large_frame_keeps():
+    from lift.ir import Builder
+    b = object.__new__(Builder)
+    b.saved, b.low = {f"x{i}": -8 * (31 - i) for i in range(19, 31)}, -0x150
+    assert b.spare() == -0x68
+    b.low = -0xf0
+    assert b.spare() is None
+    b.low = -0x150
+    del b.saved["x28"]
+    assert b.spare() is None            # clang can take x28
+
+
+def test_vector_whose_copy_on_the_stack_is_used():
+    from lift.vectors import parameters
+    insns = [(0, "str", ["q0", "[sp]"]), (4, "mov", ["x0", "sp"]), (8, "bl", ["#0x100"]), (12, "ret", [])]
+    assert parameters(insns, 0, 16, lambda t: []) == ["float32x4_t"]
+    insns[1] = 4, "mov", ["x0", "x19"]
+    assert parameters(insns, 0, 16, lambda t: []) == []

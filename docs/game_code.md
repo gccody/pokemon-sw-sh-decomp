@@ -5204,7 +5204,13 @@ References and what's made to be held by one:
 - **Loops of a few rounds** (`tools/lift/unrolled.py`, `{"rolled": "all"}`, a number for one of them, or `("last", "true")`). clang writes
   `for (u32 i = 0; i < 5; ++i)` out in full. The rounds are still laid out as a loop's (`r |= f(i)` is `orr w24, w24, w8` each time, where the same
   sums written by hand get sorted), and an early `return` in them shares one exit. Statements that repeat, with numbers and members at equal
-  distances, become the loop; the last round may be merged with the function's end (`if (!f(4)) return false; return true;`).
+  distances, become the loop; the last round may be merged with the function's end (`if (!f(4)) return false; return true;`), and the
+  first one reads `f(self)` where the others are `f(&self->field_10)`. Members that the loop goes through are declared as an array:
+  `(&self->field_10)[i]` costs an `add` of its own.
+- **`bl g; and w0, w0, #1; ret`** for a `bool g()`: the function returns a `u32`. As a `bool` it would end in `b g`. In the same way `bl g` with
+  an epilogue behind it is a narrower result than g's (`tools/lift/untailed.py`), also where only g's callers show that g returns a `u32`.
+- **Eight bytes below the saved registers** (`spare` in `tools/lift/ir.py`): a frame of 0x100 bytes or more in a function that uses x19 to x28
+  has a slot there to free a register with. A stack object that seems to reach the saved registers ends in front of it.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 

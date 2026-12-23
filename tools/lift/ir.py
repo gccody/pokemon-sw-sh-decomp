@@ -111,6 +111,7 @@ class Func:
         self.locals: dict[int, int] = {}   # address-taken stack objects: sp offset -> size
         self.ret_fp = False
         self.zeros = []         # (function, register, width) of each argument that is 0: `mov w1, wzr` or `mov x1, xzr`
+        self.spare = None       # the stack object that `Builder.spare` may be part of
         self.untailed = set()   # the addresses of calls that only the epilogue follows
         self.within = {}        # addr -> (the global whose address it was made from, how far)
         self.flagged = False    # some exchange's success is kept as a flag, a function's result
@@ -793,6 +794,12 @@ class Builder:
         end = min([x for x in self._starts[i + 1:i + 2]] + [x for x in self._saves if x > start] + [0])
         return (start, end - start) if off < end else None
 
+    def spare(self) -> int | None:
+        """The start of the slot below the saved registers that clang may need to reach a far part of a large frame with, when x19 to
+        x28 are all in use: 8 bytes that are no object's."""
+        ints = [at for r, at in self.saved.items() if r[0] == "x"]
+        return min(self.saved.values()) - 8 if len(ints) == 12 and self.low <= -0x100 else None
+
     def local(self, off):
         """The value `&object` for the object at off."""
         o = self.object_at(off)
@@ -801,6 +808,8 @@ class Builder:
         v = self.f.locals.get(o[0])
         if v is None:
             v = self.f.locals[o[0]] = Val("local", (), 8, o)
+            if sum(o) - 8 == self.spare() and o[1] > 8:
+                self.f.spare = v
             v.blk = self.f.entry
         return v, off - o[0]
 
