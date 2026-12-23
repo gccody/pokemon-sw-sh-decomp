@@ -8,9 +8,6 @@
 #include "gflib3/Unk_New.h"
 
 // 0x7100bb0bd0
-// NON_MATCHING: instruction selection only. The original computes the end of
-// the first move (madd) and its byte count (mul) separately, where this
-// shares the multiply.
 template Unk_23d3490* Unk_New::Create<Unk_23d3490>(Unk_239a418_Allocator*,
                                                    u32&,
                                                    Unk_239a418_Allocator*&);

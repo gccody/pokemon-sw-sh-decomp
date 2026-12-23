@@ -28,6 +28,9 @@ void Unk_15be1a0(void* key, const u32* value);
 namespace nn {
 namespace nex {
 
+// 0x71015cef80
+PseudoGlobalVariableRoot::PseudoGlobalVariableRoot() : field_8(0) {}
+
 // 0x71015cefa0 (D2), 0x71015cefb0 (D0)
 PseudoGlobalVariableRoot::~PseudoGlobalVariableRoot() {}
 

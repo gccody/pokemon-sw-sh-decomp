@@ -19,6 +19,8 @@ class PseudoGlobalVariableRoot;
 extern size_t Unk_244fbf0;
 // 0x71027f3828: the list of the pseudo-global variables.
 extern u8 Unk_27f3828[];
+// 0x71015cee20: adds a variable at the end of the list.
+void Unk_15cee20(void* list, nn::nex::PseudoGlobalVariableRoot* var);
 // 0x71015ceec0: takes a variable off the list.
 void Unk_15ceec0(void* list, nn::nex::PseudoGlobalVariableRoot* var);
 
@@ -29,6 +31,7 @@ namespace nex {
 // context, in a list (slots 5 and 6 get and set the next one).
 class PseudoGlobalVariableRoot : public RootObject {
 public:
+    PseudoGlobalVariableRoot();
     virtual ~PseudoGlobalVariableRoot();
     virtual void vf2() = 0;
     virtual void vf3() = 0;
@@ -45,6 +48,14 @@ PKMN_SIZE_ASSERT(PseudoGlobalVariableRoot, 0x10);
 template <class T>
 class PseudoGlobalVariable : public PseudoGlobalVariableRoot {
 public:
+    PseudoGlobalVariable() {
+        m_value = m_default;
+        m_instances = nullptr;
+        Unk_15cee20(Unk_27f3828, this);
+        if (Unk_244fbf0 >= 2) {
+            vf2();
+        }
+    }
     ~PseudoGlobalVariable() override {
         Unk_15ceec0(Unk_27f3828, this);
         vf3();

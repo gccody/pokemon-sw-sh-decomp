@@ -5,6 +5,8 @@
 // buffer) and the function that makes the path are copied into many TUs
 // (src/unsorted/Unk_5e20.cpp, and the ones tools/pathgen.py writes in
 // src/unsorted/paths). Placeholder names: rename once the classes are known.
+#include <algorithm>
+
 #include <types.h>
 
 #include "unsorted/Unk_d0c0.h"
@@ -62,6 +64,20 @@ public:
     Unk_5e20_Name(u64 hash, const char* chars, u64 length, const Unk_d0c0_String& str)
         : field_0(hash), field_8(chars), field_10(length) {
         field_18 = str;
+    }
+
+    // Drops up to `count` characters from the start.
+    void RemovePrefix(u64 count) {
+        count = std::min(count, field_10);
+        field_8 += count;
+        field_10 -= count;
+        field_0 = Hash(field_8, field_10);
+    }
+    static u64 Hash(const char* chars, u64 length) {
+        u64 hash = 0xcbf29ce484222645;
+        for (; length != 0; --length)
+            hash = (hash ^ static_cast<u8>(*chars++)) * 0x100000001b3;
+        return hash;
     }
 
     u64 field_0;
