@@ -1022,8 +1022,9 @@ def cmd_streams(args) -> int:
 # Calls the template recognizes but that aren't written: 0x710157a020 has a
 # different body; 0x71015b4fa0, 0x71015b5210 and 0x71015b5480 already have names,
 # as callees of lib/nx_middleware/leaf functions (which call them with other
-# arguments).
-CALLS_NOT_MATCHING = {0x157A020, 0x15B4FA0, 0x15B5210, 0x15B5480}
+# arguments). 0x7101577970 and 0x7101577d20 are written in
+# lib/nex/Unk_1577c60.cpp, with the functions that need to see their bodies.
+CALLS_NOT_MATCHING = {0x157A020, 0x15B4FA0, 0x15B5210, 0x15B5480, 0x1577970, 0x1577D20}
 
 
 def load_calls(verbose: bool = False) -> tuple[list[Call], dict[int, str]]:
