@@ -5944,3 +5944,9 @@ def test_file_with_a_callee_and_its_caller():
     clash.ext["g"] = "int g();"
     with pytest.raises(LiftError):
         liftgen.with_beside(a, clash, "", {g: (own, "")})
+
+
+def test_callees_of_callees():
+    h, g = (0x30, (("goto", True),)), (0x20, (("with", ((0x30, (("goto", True),)),)),))
+    assert list(beside.flat([g]).items()) == [h, g] and beside.flat([]) == {}
+    assert list(beside.flat([h, g])) == [0x30, 0x20]

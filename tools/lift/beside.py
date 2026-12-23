@@ -33,6 +33,15 @@ def is_one_of(symbol: str, names) -> bool:
     return path("_ZN" + symbol[m.end():] if m else symbol) in names
 
 
+def flat(some) -> dict[int, tuple]:
+    """{address: options} of the option `with`, and of what its callees have beside them in turn, callees first."""
+    out = {}
+    for a, how in some:
+        for b, x in (*flat(dict(how).get("with", ())).items(), (a, how)):
+            out.setdefault(b, x)
+    return out
+
+
 def merged(decls, parts):
     """The declarations of a function and of what's defined beside it, None where they contradict each other."""
     for d, _ in parts:
