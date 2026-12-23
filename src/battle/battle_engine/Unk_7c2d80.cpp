@@ -33,7 +33,7 @@ u32 Unk_7f9a10(u32 rule, u8 arg1, u32 arg2);
 u32 Unk_7f9ac0(u32 rule, u32 arg1, u8 position);
 u32 Unk_1367100(void* self, u16 arg1, u16 arg2, bool arg3);
 void Unk_1379f30(void* self, u32 species);
-void Unk_8ada60(void* self);
+void Unk_8ada60(void* self, u32 arg1, u32 arg2);
 
 // 0x71007ca080
 bool Unk_7ca080(const Unk_7c2d80_Main* self) {
@@ -198,7 +198,7 @@ void Unk_7cbb40(Unk_7c2d80_Main* self, u32 arg1, u32 arg2, bool force) {
         self->field_16c = arg1;
         self->field_170 = arg2;
         if (self->field_758 != nullptr)
-            Unk_8ada60(self->field_758);
+            Unk_8ada60(self->field_758, arg1, arg2);
     }
 }
 

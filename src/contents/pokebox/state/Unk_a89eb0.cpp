@@ -25,7 +25,7 @@ void Unk_23c7a90::vf7() {
     field_80 = tips;
     UNK_CHECK(field_80 != nullptr);
     reinterpret_cast<Unk_23c81e8*>(field_80)->Unk_CallE807f0(false);
-    field_80->Unk_ebb290(false);
+    field_80->Unk_ebb290(0);
 }
 
 // 0x7100a8a130
