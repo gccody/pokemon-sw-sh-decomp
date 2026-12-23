@@ -47,6 +47,14 @@ public:
     u32 field_1018;
 };
 
+// 0x7101743960
+ReliableSlidingWindow::ReliableSlidingWindow()
+    : field_8(nullptr), field_10(0xfd), field_12(0), field_330(), field_430(false), field_438(0),
+      field_440(Unk_1f452f4), field_448(nullptr), field_450(nullptr), field_458(0), field_460(0),
+      field_488(Unk_27fc088 * 33 / 1000), field_490(0), field_498(0), field_4a0(0xffff), field_4a4(0), field_4a8(0),
+      field_4b0(), field_4d0(true) {
+}
+
 // 0x7101743d10
 Unk_165e060 ReliableSlidingWindow::vf2(u32 sent, u32 received, u16 stations, Unk_1739e40_id protocol) {
     if (stations >= 33) {
