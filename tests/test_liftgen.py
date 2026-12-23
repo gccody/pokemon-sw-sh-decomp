@@ -5199,3 +5199,117 @@ def test_random_number_between_two_bounds():
     func = "    u64 v0 = 1 + Unk_2 * 0x5;\n    Unk_2 = v0;\n    return static_cast<u32>(v0 >> 0x21) % a1;\n"
     assert with_random(Decls(), func) is None
     assert with_random(Decls(), func, "all")[1] == "    return static_cast<u32>(Unk_Random()) % a1;\n"
+
+
+HOLDER_DROP = """    Unk_1_A_68* {0} = self->field_68;
+    if ({0} != nullptr) {{
+        Unk_5e2bc0(reinterpret_cast<Unk_239a418*>({0}), &self->field_60);
+        Unk_1_A_68* {1} = self->field_68;
+        self->field_68 = nullptr;
+        if ({1} != nullptr) {{
+            reinterpret_cast<Unk_1_A_68_48*>(&{1}->field_48)->vf3();
+        }}
+    }} else {{
+        self->field_68 = nullptr;
+    }}
+"""
+
+
+def test_holders_drop_and_go():
+    from lift.holders import held
+
+    drop = HOLDER_DROP.format("p0", "p1")
+    got, raw = held("void Unk_1(void* a0) {\n" + drop + "}")
+    assert got == "void Unk_1(void* a0) {\n    Unk_Drop(reinterpret_cast<Unk_AnyHolder*>(&self->field_60));\n}"
+    assert {"Unk_239a418_Count", "Unk_Drop"} == set(raw)
+    # another object's address, or a local that's read later
+    for text in (drop.replace("&self->field_60", "&self->field_50"), drop + "    g(p1);\n"):
+        assert "Unk_Drop" not in held("void Unk_1(void* a0) {\n" + text + "}")[0]
+    # the whole holder: its vtable, the drop, the two callables, and the reference
+    clear = """    u64 {0} = self->field_{1:x};
+    if ({0} != 0) {{
+        memset(&self->field_{2:x}, 0, 0x20);
+        reinterpret_cast<void (*)(void*)>({0})(self->field_{3:x});
+    }}
+"""
+    assert "~Unk_Callable" in held("{\n" + clear.format("v0", 0x78, 0x70, 0x90) + "}")[0]
+    text = ("void Unk_1(void* a0) {\n    new (&self->field_60) Unk_236d3d8;\n" + drop
+            + clear.format("v0", 0xF8, 0xF0, 0x110) + clear.format("v1", 0x78, 0x70, 0x90) + """    Unk_1_A_68* p4 = self->field_68;
+    if (p4 != nullptr) {
+        reinterpret_cast<Unk_1_A_68_48*>(&p4->field_48)->vf3();
+        self->field_68 = nullptr;
+    }
+}""")
+    got, raw = held(text)
+    assert got == "void Unk_1(void* a0) {\n    reinterpret_cast<Unk_236d3d8*>(&self->field_60)->~Unk_236d3d8();\n}"
+    assert "~Unk_236d3d8() { Unk_Drop(this); }" in raw["Unk_236d3d8"]
+
+
+HOLDER_LOAD = """    Unk_1_Local38 l1 = Unk_2(Unk_24ba738, 0, a1);
+    Unk_1_A_68* p2 = self->field_68;
+    if (p2 != nullptr) {
+        reinterpret_cast<Unk_1_A_68_48*>(&p2->field_48)->vf3();
+        self->field_68 = nullptr;
+    }
+    Unk_1_A_68* p3 = l1.field_0;
+    self->field_68 = p3;
+"""
+HOLDER_KEPT = """    reinterpret_cast<Unk_1_A_68_48*>(&p3->field_48)->vf2();
+    if (self->field_70 != 0 || self->field_f0 != 0) {
+        Unk_5e2930(reinterpret_cast<Unk_239a418*>(p3), &self->field_60, true);
+    }
+"""
+HOLDER_VF3 = "    reinterpret_cast<Unk_1_A_68_48*>(&p3->field_48)->vf3();\n"
+
+
+def test_holders_load():
+    from lift.holders import held
+
+    def indent(t):
+        return "".join("    " + x for x in t.splitlines(True))
+    kept = HOLDER_LOAD + "    if (p3 != nullptr) {\n" + indent(HOLDER_KEPT + HOLDER_VF3) + "    }\n"
+    call = "Unk_Load<{}>(&self->field_60, Unk_2, Unk_24ba738, 0, a1)"
+    got, raw = held("void Unk_1(void* a0, u32 a1) {\n" + kept + "}")
+    assert got == f"void Unk_1(void* a0, u32 a1) {{\n    {call.format('false')};\n}}" and "Unk_Load" in raw
+    assert held("void Unk_1(void* a0, u32 a1) {\n" + kept + "}", load=False)[0].count("Unk_Load") == 0
+    wait = kept.replace(indent(HOLDER_VF3), "        Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p3));\n" + indent(HOLDER_VF3))
+    assert call.format("true") in held("{\n" + wait + "}")[0]
+    # a name that's made for the call
+    text = "{\n    {\n        Unk_1_Name l0 = Unk_3(a2);\n" + indent(kept).replace("0, a1);", "0, &l0);") + "    }\n}"
+    assert "Unk_Load<false>(&self->field_60, Unk_2, Unk_24ba738, 0, Unk_AddressOf(Unk_3(a2)));" in held(text)[0]
+    # two ways to load, which end alike: the caller hears that there's nothing
+    arm = indent(HOLDER_LOAD + "    if (p3 == nullptr) {\n        return false;\n    }\n" + HOLDER_KEPT)
+    last = "reinterpret_cast<Unk_1_A_68_48*>(&p3->field_48);\n"
+    either = arm.replace("            Unk_5e2930(", "            Unk_5e2930(", 1).replace(
+        "true);\n        }\n", f"true);\n            p9 = {last}        }} else {{\n            p9 = {last}        }}\n")
+    text = f"{{\n    if (a4) {{\n{either}    }} else {{\n{arm}        p9 = {last}    }}\n    p9->vf3();\n    return true;\n}}"
+    got = held(text)[0]
+    want = f"        if (!{call.format('false')}) {{\n            return false;\n        }}\n"
+    assert got == f"{{\n    if (a4) {{\n{want}    }} else {{\n{want}    }}\n    return true;\n}}"
+
+
+def test_callables_are_assigned_as_members():
+    from lift import callmembers
+    from lift.emit import StructDecl
+
+    text = """void Unk_1::vf1() {
+    reinterpret_cast<Unk_Callable*>(&field_d0)->~Unk_Callable();
+    *reinterpret_cast<Unk_1**>(field_f0) = this;
+    field_d0 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_2));
+    field_d8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_3_update));
+    field_e0 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_4_set));
+    field_e8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_5_set));
+    u64 v0 = field_d8;
+}"""
+    got = callmembers.assigned(text)
+    fns = ", ".join(f"reinterpret_cast<void*>(&{x})" for x in ("Unk_2", "Unk_3_update", "Unk_4_set", "Unk_5_set"))
+    assert f"    Unk_Hold(reinterpret_cast<Unk_Callable*>(&field_d0), {fns}, this);\n    u64 v0" in got
+    d = StructDecl()
+    d.items = {o: (8, f"u64 field_{o:x}") for o in (0xD0, 0xD8, 0xE0, 0xE8)} | {0xF0: (0, "u8 field_f0"), 0x160: (8, "u64 field_160")}
+    new, found = callmembers.members(got, {"Unk_1": d})
+    assert found == {"Unk_1": {0xD0}} and "Unk_Hold(&field_d0, " in new and "v0 = reinterpret_cast<u64&>(field_d0.field_8);" in new
+    callmembers.retyped(d, 0xD0)
+    assert d.items == {0xD0: (0x80, "Unk_Callable field_d0"), 0x160: (8, "u64 field_160")}
+    # something else is known to be in what it holds
+    d.items = {0xD0: (8, "u64 field_d0"), 0x100: (8, "u64 field_100")}
+    assert callmembers.members(got.replace("v0 = field_d8", "v0 = field_100"), {"Unk_1": d})[1] == {}

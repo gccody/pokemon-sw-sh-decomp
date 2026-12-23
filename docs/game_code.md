@@ -4897,6 +4897,16 @@ References and what's made to be held by one:
   result out of the stack only then: `Unk_Assign(slot, f())`. For a new object,
   which is counted before the drop, the reference is made in the argument; for
   any other pointer it's `Unk_Replace(slot, p)`.
+- **Holders** (`tools/lift/holders.py`, off with `{"holders": False}`; loads alone with `{"loads": False}`).
+  A holder (`src/unsorted/Unk_236d3d8.h`) that's told to let go, and its destructor, test their pointer once for
+  two drops: `Unk_Drop(&field_60)` and a class whose destructor is inline. `Unk_Load<wait>(&field_60, load, ...)`
+  is the member that takes what a loader returns: the result is a local of that member, so its place in the frame comes
+  before the caller's locals. It says whether there was anything, and where a caller has two ways to load, clang keeps
+  one copy of their common end.
+- **Callables put in a member** (`tools/lift/callmembers.py`, off with `{"members": False}`).
+  `Unk_Hold(&field_d0, call, dispose, copy, move, this)` disposes of the callable that was there, then
+  copies the object and the four functions. The class has to declare the member as a callable: the address of
+  what it holds is computed on both paths, as one value only when it's the same member both times.
 - **Tests that lead to one end** (`tools/lift/conditions.py`, `{"ors": n}`). `if (a) return x; if (b)
   return x; return y;` and `if (!a && !b) return y; return x;` have the same graph,
   but not the same order of blocks, nor the same copies of the shared end. The

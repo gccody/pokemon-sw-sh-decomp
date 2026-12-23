@@ -39,7 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
-from lift import arranged, edits, fitted, inserts, search  # noqa: E402
+from lift import arranged, callmembers, edits, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
@@ -54,6 +54,7 @@ from lift.posts import posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
 from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
+from lift.holders import held  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.refs import CLASS, COUNT  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
@@ -197,6 +198,10 @@ VARIANTS = [
     {"rings": False},
     {"within": False},
     {"unvector": True},
+    {"holders": False},
+    {"loads": False},
+    {"slotted": False},
+    {"members": False},
     {"moves": True},
     {"moves": True, "inside": True},
     {"counts": False},
@@ -440,6 +445,12 @@ def lift(addr: int, opts=None):
                 r = r[0], counted(r[1], opts["counted"])
             if opts.get("equals", True):
                 r = with_comparisons(*r)
+            if opts.get("slotted", True):
+                r = with_own_slots(*r)
+            if opts.get("holders", True):
+                r = with_holders(*r, opts.get("loads", True))
+                if opts.get("members", True):
+                    r = with_callables(*r)
             r = with_vectors(addr, *r) if opts.get("unvector") else r
             return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
         except edits.Gone:
@@ -523,6 +534,46 @@ def with_comparisons(decls, func: str):
     func, found = equals(func)
     if found:
         decls.raw["Unk_Equal"] = EQUAL
+    return decls, func
+
+
+def with_holders(decls, func: str, loads=True):
+    """The function with what holders do with their objects called (lift/holders.py)."""
+    func, found = held(func, loads)
+    more = {}
+    for k, b in decls.bodies.items():
+        decls.bodies[k], x = held(b, loads)
+        more |= x
+    decls.raw |= found | more
+    for k in found | more:
+        decls.structs.pop(k, None)
+    if "Unk_Drop" in found | more:
+        decls.ext = {k: x for k, x in decls.ext.items() if not k.startswith("Unk_5e2bc0(")}
+    if "Unk_Load" in found | more:
+        decls.ext = {k: x for k, x in decls.ext.items() if not k.startswith(("Unk_5e2930(", "Unk_5e26a0("))}
+        decls.types.discard("Unk_239a418")
+    return decls, func
+
+
+def with_callables(decls, func: str):
+    """The function with the callables it assigns assigned as such, members of their classes (lift/callmembers.py)."""
+    func = callmembers.assigned(func)
+    if "Unk_Callable" not in decls.raw:
+        return decls, func
+    if "Unk_Hold(" in func:
+        decls.raw["Unk_Callable_Assign"] = callmembers.ASSIGN
+        decls.includes.add("<new>")
+    func, found = callmembers.members(func, decls.structs)
+    for s, offsets in found.items():
+        for at in offsets:
+            callmembers.retyped(decls.structs[s], at)
+    return decls, func
+
+
+def with_own_slots(decls, func: str):
+    """The function with its parameters passed on by reference as they are, not copied for a cast of their value."""
+    for f in [m[1] for x in decls.ext.values() if (m := re.search(r"\b(\w+)\(const char\* const&\)", x))]:
+        func = re.sub(rf"\b{f}\(reinterpret_cast<const char\*>\((a\d+)\)\)", rf"{f}(reinterpret_cast<const char* const&>(\1))", func)
     return decls, func
 
 
