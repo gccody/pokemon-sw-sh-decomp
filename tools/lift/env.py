@@ -948,7 +948,7 @@ class Env:
         """The signatures `have`, with the vectors the functions take (vectors.parameters) and the
         floating-point arguments they only hand on."""
         from . import vectors
-        p = CACHE / "lift-vectors.pickle"
+        p = CACHE / "lift-vectors-2.pickle"
         found = pickle.loads(p.read_bytes()) if p.exists() else {}
         if not unnamed <= found.keys():
             active = set()
@@ -1151,6 +1151,9 @@ class Env:
                         out[i] = tuple(x for x in sigs.narrowed(w) if x != t)
                     elif t == "u8" and r[0] == "p":
                         out[i] = ("bool",)
+                    elif t == "u64" and r[0] == "x" and (cs := self.calls.get(addr - BASE)) and not {c[1].get(int(r[1:])) for c in cs} & {
+                            sigs.WIDE, sigs.ZERO_X, sigs.EXTEND, sigs.MOVE_X}:
+                        out[i] = ("u32",)       # nobody shows more than a word
                 out.update({i: ("u8", "bool", "u16") for i, t in self.told(addr).items() if i >= len(s.params) and t == "u32"})
         return self.narrow[addr]
 

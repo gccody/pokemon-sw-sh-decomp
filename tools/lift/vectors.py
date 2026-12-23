@@ -673,6 +673,9 @@ def parameters(insns, start, end, callee):
     inserted: dict[int, set] = {}       # entry register -> the lanes set in it
     states = {0: {i: frozenset({i}) for i in range(8)}}
     work = [0]
+    taken = {f"{ops[1]}{'-' if mn == 'sub' else ''}{int(ops[2][1:], 0) if len(ops) > 2 else 0}" for _, mn, ops in insns     # `add x2, sp, #0x10`
+             if mn in ("add", "sub", "mov") and len(ops) > 1 and ops[1] in ("sp", "x29") and ops[0][0] == "x" and ops[0] != "x29"
+             and (len(ops) == 2 or ops[2][0] == "#")}
 
     def use(state, n, kind):
         for t in state.get(n, ()):
@@ -686,10 +689,12 @@ def parameters(insns, start, end, callee):
         store = mn.startswith(("st", "fcmp", "fccmp"))
         copied = None
         slots = spilled(mn, ops)
-        if slots:                           # a register put away whole tells nothing of its type
+        if slots:                           # a register put away whole tells nothing of its type, unless it's for its address
             for n, at in slots:
                 if store:
                     state[at] = state.get(n, frozenset())
+                    if at in taken:         # a variable of its own
+                        use(state, n, F4)
                 else:
                     state[n] = state.get(at, frozenset())
             ops = []

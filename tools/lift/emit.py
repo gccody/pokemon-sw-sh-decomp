@@ -1648,19 +1648,23 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if t.st is None:
                 t.st = S()
             s = self.sfind(t.st)
+            size = v.imm[1] if v.op == "local" else 0
+            if v is self.f.spare and self.opts.get("spare", True) and max((o + n for o, n in s.fields), default=0) <= size - 8:
+                size -= 8       # the end of it is nobody's
+                self.more += [] if "spare" in self.opts else [{"spare": False}]
             if not s.fields and not s.virt and not s.sub and not s.named or \
                     v.op == "local" and not s.scalar and not s.virt and not s.named:
-                s.extent = max(v.imm[1] if v.op == "local" else 0x18, s.extent or 0)
+                s.extent = max(size if v.op == "local" else 0x18, s.extent or 0)
             elif v.op == "local" and s.named and not s.ref and not s.scalar and not self.is_known(s.named) and self.opts.get("sized", True):
-                s.extent = min(v.imm[1], s.extent or v.imm[1])      # a class of the program's: what there is room for
+                s.extent = min(size, s.extent or size)      # a class of the program's: what there is room for
             if v.op == "local" and v.imm[0] % 8 == 4 and not (s.fields or s.virt or s.sub or s.named or s.extent % 4) \
                     and self.opts.get("slots", True):
                 ty = "u32"          # clang aligns a struct on the stack to 8
                 if s.extent > 4:
                     self.lengths[nm] = s.extent // 4
-            elif v.op == "local" and v.imm[0] % 8 == 4 and (n := self.uniform(s, v.imm[1])) and self.opts.get("slots", True):
+            elif v.op == "local" and v.imm[0] % 8 == 4 and (n := self.uniform(s, size)) and self.opts.get("slots", True):
                 ty = UT[n]              # an array isn't: a message's bytes
-                self.lengths[nm] = v.imm[1] // n
+                self.lengths[nm] = size // n
             else:
                 ty = self.sname(s)
             self.objects[v.n] = nm
@@ -4301,6 +4305,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             v = v.a[0]
         return v
 
+    def bool_call(self, c) -> bool:
+        """Whether c is the result of a call and nothing says that it gives anything but a bool."""
+        while c.op in ("trunc", "callres"):
+            c = c.a[0]
+        return c.op == "call" and (c.snap or self.env.returned(c.imm) in (None, "bool") and self.env.result_width(c.imm) in (None, "u8"))
+
     def return_type(self):
         vals = [b.term[1] for b in self.f.blocks if b.term[0] == "ret"]
         if self.opts.get("rtype"):
@@ -4332,6 +4342,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return "u64"
         if any(v.op == "and" and v.w == 8 and v.a[0].op == "callres" and v.a[1].op == "const" and v.a[1].imm == 1 for v in vals):
             return "u64"            # `and x0, x0, #1`: a bool made wider
+        if vals and not self.f.locals and all(v.op == "and" and v.w == 4 and v.a[1].op == "const" and v.a[1].imm == 1
+                                              and self.bool_call(v.a[0]) for v in vals):
+            return "u32"            # as a bool it would have been a tail call
         if all(self.is_bool(v) for v in vals) and not (all(v.op == "const" for v in vals)
                                                        and len({v.imm for v in vals}) == 1):
             return "bool"

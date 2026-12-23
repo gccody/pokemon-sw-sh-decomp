@@ -89,6 +89,8 @@ class Results:
             return None
         first = calls[0]
         ret = self.env.returned(first.imm) if not first.snap else None
+        if ret in (None, "void") and not first.snap and (t := self.env.result_width(first.imm)) == "u32":
+            ret = t         # its own source couldn't tell
         if ret is None and not first.snap and narrow(self.env, first.imm):
             ret = "u32"
         if ret in NARROWER:
