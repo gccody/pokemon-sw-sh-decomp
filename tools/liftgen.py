@@ -44,7 +44,7 @@ from lift import arms, arranged, callmembers, edits, fitted, inserts, search, un
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
-from lift.conditions import with_joined  # noqa: E402
+from lift.conditions import either, with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
 from lift.enumerated import enumerated  # noqa: E402
 from lift.equals import EQUAL, equals  # noqa: E402
@@ -70,6 +70,8 @@ from lift.placed import raw_memory  # noqa: E402
 from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
+from lift.tallied import tallied  # noqa: E402
+from lift.lanes import listed  # noqa: E402
 from lift.made import with_made  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
 from lift.reloads import reloads  # noqa: E402
@@ -519,6 +521,17 @@ def lift(addr: int, opts=None):
             if (t := appended(r[1])) != r[1]:
                 r = (r[0], t) if opts.get("appended") else r
                 e.more += [] if "appended" in opts else [{"appended": True}]
+            if (t := either(r[1])) != r[1]:
+                r = (r[0], t) if opts.get("either") else r
+                e.more += [] if "either" in opts else [{"either": True}]
+            if (t := listed(r[1])) != r[1]:
+                r = (r[0], t) if opts.get("lanes") else r
+                e.more += [] if "lanes" in opts else [{"lanes": True}]
+            if (t := tallied(r[1])) != r[1]:
+                for k in (True, "sums") if "tallied" not in opts else ():
+                    t = tallied(r[1], k)
+                    e.more += [{"tallied": k, **x} for x in ({}, *({"rolled": w} for w in unrolled.ways(r[0].text(), t)))]
+                r = (r[0], tallied(r[1], opts["tallied"])) if opts.get("tallied") else r
             if (t := reloads(r[1])) != r[1]:
                 if "reloads" not in opts:
                     e.more += [{"reloads": True, **k} for k in ({}, *({"rolled": k} for k in unrolled.ways(r[0].text(), t)))]
@@ -1340,7 +1353,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
                 r = run(on_top(LAST[0].more, part[0], LAST[0].opts))
             for _ in range(3 if r is None and not k and not variants and scored else 0):      # loops, one on top of the other
                 top = max(scored, key=lambda x: x[0])
-                r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads"} & {*x}])
+                r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads", "lanes", "tallied", "either"} & {*x}])
                 if r is not None or max(x[0] for x in scored) == top[0]:
                     break
             if r is not None:

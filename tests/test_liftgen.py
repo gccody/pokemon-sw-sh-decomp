@@ -6721,8 +6721,75 @@ def test_long_parameter_that_nobody_shows_more_than_a_word_of(monkeypatch):
     assert e.narrower(at) == {}
 
 
+def test_counts():
+    from lift.tallied import tallied
+    head = "u32 Unk_1(void* a0) {\n" + SELF_IS_A0
+    text = head + """    u32 v0 = self->field_0;
+    u32 v1 = self->field_4 == 3 ? v0 != 3 : v0 != 3 ? 2 : 1;
+    u32 v2 = self->field_8 != 3 ? v1 + 1 : v1;
+    return self->field_c != 3 ? v2 + 1 : v2;
+}
+"""
+    each = [f"self->field_{o} != 3" for o in "048c"]
+    assert tallied(text) == head + "    u32 v1 = 0;\n" + "".join(f"    if ({c}) {{\n        ++v1;\n    }}\n" for c in each) + "    return v1;\n}\n"
+    assert tallied(text, "sums") == head + "    u32 v1 = 0;\n" + "".join(f"    v1 += {c};\n" for c in each) + "    return v1;\n}\n"
+    # a value that's read later stays
+    kept = text.replace("return self", "g(v1);\n    return self")
+    assert tallied(kept) == kept
+    # the calls keep their order
+    calls = text.replace("u32 v0 = self->field_0;", "u32 r0 = f(0);").replace("v0", "r0").replace("self->field_4 == 3", "f(1) == 0")
+    assert "u32 v1 = 0;\n    if (r0 != 3) {" not in tallied(calls) and tallied(calls).index("f(0)") < tallied(calls).index("f(1)")
 
 
+def test_counts_with_more_in_the_arms():
+    from lift.tallied import tallied
+    head = "u32 Unk_1(void* a0) {\n" + SELF_IS_A0
+    text = head + """    u32 v0 = self->field_0;
+    s32 l0;
+    bool v1;
+    if (v0 == 3) {
+        v1 = false;
+    } else {
+        f(v0, &l0);
+        v1 = true;
+    }
+    u32 v2 = self->field_4;
+    s32 v3;
+    if (v2 == 3) {
+        v3 = v1;
+    } else {
+        f(v2, &l0);
+        v3 = v1 + 1;
+    }
+    u32 v4 = self->field_8;
+    s32 v5;
+    if (v4 != 3) {
+        f(v4, &l0);
+        v5 = v3 + 1;
+    } else {
+        v5 = v3;
+    }
+    return v5;
+}
+"""
+    body = "    u32 %s = self->field_%d;\n    if (%s != 3) {\n        f(%s, &l0);\n        ++v1;\n    }\n"
+    want = head + "    s32 l0;\n    s32 v1 = 0;\n" + "".join(body % (v, 4 * i, v, v) for i, v in enumerate(("v0", "v2", "v4"))) + "    return v1;\n}\n"
+    assert tallied(text) == want
+
+
+def test_vector_of_computed_floats():
+    from lift.lanes import listed
+    text = "    *p = vsetq_lane_f32(c * s, vsetq_lane_f32(b * s, vsetq_lane_f32(f(a, s), vdupq_n_f32(0.0f), 0), 1), 2);\n"
+    assert listed(text) == "    *p = float32x4_t{f(a, s), b * s, c * s, 0.0f};\n"
+    for other in (text.replace(", 1), 2)", ", 2), 1)"), text.replace("vdupq_n_f32(0.0f)", "v1"), "    *p = vsetq_lane_f32(a * s, vdupq_n_f32(0.0f), 0);\n"):
+        assert listed(other) == other
+
+
+def test_either_of_two_bools():
+    from lift.conditions import either
+    assert either("    return (v6 != 0 | ~a0) & 1 ? v6 : 1;") == "    return v6 != 0 || !a0 ? v6 : 1;"
+    assert either("    if (!((v1 | ~f(a4, 1)) & 1)) {") == "    if (!(v1 || !f(a4, 1))) {"
+    assert either("    if ((r3 | ~r1 & r2) & 1) {") == "    if ((r3 | ~r1 & r2) & 1) {"
 
 
 def test_slot_that_a_large_frame_keeps():
