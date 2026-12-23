@@ -173,6 +173,14 @@ def widths(types: list[str], first: int, calls) -> list[str]:
     return out
 
 
+def narrowed(reads: set[str]) -> tuple[str, ...]:
+    """The narrow types an integer parameter may have, whose reads are `reads` (argregs.width_use)."""
+    if not reads or "full" in reads or any(x[0] == "s" for x in reads):
+        return ()
+    small = ("bool", "u8") if reads == {"n8"} else ("u8",) if reads <= {"n8", "8", "u8"} else ()
+    return (*small, "u16")
+
+
 def extended(types: list[str], first: int, calls) -> list[str]:
     """`types` with the further parameters that callers write and no call lacks."""
     n = first + sum(t not in ("f32", "f64") for t in types)

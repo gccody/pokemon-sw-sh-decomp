@@ -375,6 +375,8 @@ class Env:
         self.widths = {}            # functions whose integer parameters are tried with other types: {index: type}
         self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
         self._second = {}
+        self.given = set()          # those of them that a caller's options give other types (`give`)
+        self.reader, self.narrow = None, {}
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
         self.static_imports = set()     # the SDK's member functions that take no object
         self.noreturns = self.find_noreturns()
@@ -1046,11 +1048,36 @@ class Env:
         f = self.by_addr[addr - BASE]
         return f.status != "O" and re.match(rf"_Z(?:N\d+Unk_[0-9a-f]+)?(?:\d+Unk_{addr - BASE:x}|\d+vf\d+E|C2E)", f.name) is not None
 
-    def resizable(self, addr: int, plain=False) -> bool:
+    def give(self, some):
+        """Other types for integer parameters of the callees `some`, ((address, ((index, type), ...)), ...), and no
+        longer for those of the call before."""
+        for a in self.given:
+            self.widths.pop(a, None)
+        self.given = {t - BASE for t, _ in some}
+        self.widths.update({t - BASE: dict(types) for t, types in some})
+
+    def narrower(self, addr: int) -> dict[int, tuple[str, ...]]:
+        """{index: other types} of the integer parameters of a placeholder that its code reads only the low 8 or 16
+        bits of: it says `u32` of one that is a `bool` as long as nobody knows better."""
+        if addr not in self.narrow:
+            out = self.narrow[addr] = {}
+            if addr - BASE in self.by_addr and addr - BASE in self.sizes and self.resizable(addr, callee=True):
+                s = self.untyped(addr)
+                if self.reader is None:
+                    self.reader = self.resolver()
+                code = A.decode(self.img, addr - BASE, self.sizes[addr - BASE], BASE)
+                read = A.analyze(code, addr, addr + self.sizes[addr - BASE], self.reader.params).widths
+                for i, (r, t) in enumerate(zip(s.regs(), s.params) if len(s.flat()) == len(s.params) else ()):
+                    if t in ("bool", "u8", "u16", "u32") and r[0] == "x" and (w := read.get(int(r[1:]))):
+                        out[i] = tuple(x for x in sigs.narrowed(w) if x != t)
+        return self.narrow[addr]
+
+    def resizable(self, addr: int, plain=False, callee=False) -> bool:
         """Whether the integers that the undecompiled function at addr takes may have other types: it has no name
-        but a placeholder of a free function."""
+        but a placeholder of a free function. `callee`: whether a caller may say so, of one that matches, too
+        (tools/retype.py checks it)."""
         f = self.by_addr[addr - BASE]
-        if f.status == "O" or f.name and (not re.fullmatch(rf"_Z\d+Unk_{addr - BASE:x}[A-Z]?\w*", f.name)):
+        if f.status == "O" and not callee or f.name and (not re.fullmatch(rf"_Z\d+Unk_{addr - BASE:x}[A-Z]?\w*", f.name)):
             return False
         s = self.untyped(addr, plain)
         return not s.cls and not s.kind and not s.targs and not s.variadic
@@ -1059,7 +1086,7 @@ class Env:
         s = self.untyped(addr, plain)
         if addr - BASE in self.wider and self.widenable(addr):
             s = replace(s, params=[*self.wider[addr - BASE]])
-        if (w := self.widths.get(addr - BASE)) and self.resizable(addr, plain):
+        if (w := self.widths.get(addr - BASE)) and self.resizable(addr, plain, addr - BASE in self.given):
             s = replace(s, params=[w.get(i, t) for i, t in enumerate(s.params)])
         if addr - BASE in self.typed and self.typable(addr, plain):
             c = f"Unk_{addr - BASE:x}_Self"
