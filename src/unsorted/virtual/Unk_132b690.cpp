@@ -17,7 +17,7 @@ public:
     void vf11() override;
     void vf12() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
     u64 _5d0;
     u64 _5d8;
     u64 _5e0;
@@ -28,8 +28,8 @@ public:
 PKMN_OFFSET_ASSERT(Unk_24306f8, field_5f8, 0x5f8);
 
 // 0x710132b690
-u32 Unk_24306f8::vf16() {
-    return 0;
+bool Unk_24306f8::vf16() {
+    return false;
 }
 
 // 0x710132b840; its type 0x710132ba40

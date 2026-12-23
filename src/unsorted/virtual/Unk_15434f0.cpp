@@ -16,15 +16,15 @@ public:
     void vf8() override;
     void vf10() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
 };
 
 // 0x71015434f0
 void Unk_2449970::vf10() {}
 
 // 0x7101543500
-u32 Unk_2449970::vf16() {
-    return 0;
+bool Unk_2449970::vf16() {
+    return false;
 }
 
 // 0x71015443e0; its type 0x7101544450

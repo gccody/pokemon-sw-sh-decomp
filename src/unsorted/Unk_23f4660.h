@@ -125,7 +125,7 @@ public:
     virtual void vf13() {}
     virtual void vf14() {}
     virtual void vf15() {}
-    virtual u32 vf16() { return 1; }
+    virtual bool vf16() { return true; }
 
     u64 field_60;
     u64 field_68;

@@ -36,3 +36,8 @@ void Unk_23ff270::Unk_f67380() {
         field_5e0 = 1;
     }
 }
+
+// 0x7100f67830
+bool Unk_27e15e0::vf16() {
+    return true;
+}

@@ -41,11 +41,6 @@ void Unk_f6c620(Unk_27e15d0* self, u32 state) {
 
 // 0x7100f6c5b0
 // Slot 16: Unk_27e15e0's, then, when the counter runs out, hides the view.
-// NON_MATCHING: the original calls Unk_27e15e0's slot 16 (0x7100f67830, out of
-// line); its header (src/unsorted/Unk_f67230.h) defines it inline, so this
-// folds it to true. The rest has the original's shape. Should match once that
-// one is out of line (the generators name 0x7100f67830 Unk_23ff270::vf16: it's
-// Unk_27e15e0's).
 bool Unk_f6c5b0(Unk_27e15d0* self) {
     bool result = self->Unk_27e15e0::vf16();
     if (self->field_670 > 0 && --self->field_670 == 0) {

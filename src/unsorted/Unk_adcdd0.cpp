@@ -66,7 +66,7 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
     void vf10() override;
-    u32 vf16() override;
+    bool vf16() override;
     virtual void vf17();
 
     void Unk_adcde0(u32 kind);
@@ -190,8 +190,8 @@ const Unk_239a418_Type* Unk_23ca1a8::vf_type() {
 }
 
 // 0x7100add260
-u32 Unk_23ca1a8::vf16() {
-    return 0;
+bool Unk_23ca1a8::vf16() {
+    return false;
 }
 
 // 0x7100add3d0

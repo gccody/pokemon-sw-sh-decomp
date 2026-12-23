@@ -52,14 +52,14 @@ struct Unk_f8d630_Self_5e0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_f8d630_Self_5e0, field_48, 0x48);
-struct Unk_23ff270 {
+struct Unk_27e15e0 {
     bool vf16();
     u64 _0[0xc5];
     u64 field_628;
     s32 field_630;
 };
-PKMN_OFFSET_ASSERT(Unk_23ff270, field_628, 0x628);
-PKMN_OFFSET_ASSERT(Unk_23ff270, field_630, 0x630);
+PKMN_OFFSET_ASSERT(Unk_27e15e0, field_628, 0x628);
+PKMN_OFFSET_ASSERT(Unk_27e15e0, field_630, 0x630);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -112,16 +112,16 @@ void Unk_f8d630(u64 a0, u32 a1, u64 a2, u32 a3) {
 
 // 0x7100f8d780
 bool Unk_f8d780(void* a0) {
-    bool r0 = static_cast<Unk_23ff270*>(a0)->Unk_23ff270::vf16();
-    s32 v0 = static_cast<Unk_23ff270*>(a0)->field_630;
+    bool r0 = static_cast<Unk_27e15e0*>(a0)->Unk_27e15e0::vf16();
+    s32 v0 = static_cast<Unk_27e15e0*>(a0)->field_630;
     if (v0 < 1) {
         return r0;
     }
-    static_cast<Unk_23ff270*>(a0)->field_630 = v0 - 1;
+    static_cast<Unk_27e15e0*>(a0)->field_630 = v0 - 1;
     if (v0 - 1 != 0) {
         return r0;
     }
     Unk_e80580(reinterpret_cast<u64>(a0), 1, 1);
-    Unk_14e1a30(static_cast<Unk_23ff270*>(a0)->field_628, 1);
+    Unk_14e1a30(static_cast<Unk_27e15e0*>(a0)->field_628, 1);
     return r0;
 }

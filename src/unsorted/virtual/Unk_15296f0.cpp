@@ -16,7 +16,7 @@ public:
     void vf8() override;
     void vf10() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
 };
 
 // 0x7101529700; its type 0x7101529770

@@ -44,8 +44,8 @@ public:
     static const Unk_239a418_Type* Unk_GetType();
 
     ~Unk_27e15e0() override {}
-    // 0x7100f67830
-    u32 vf16() override { return 1; }
+    // 0x7100f67830 (src/unsorted/Unk_f67230.cpp)
+    bool vf16() override;
     // 0x7100f67450 (and its thunk 0x7100f675f0)
     void vf17(void* arg) override {
         if (field_5d8)

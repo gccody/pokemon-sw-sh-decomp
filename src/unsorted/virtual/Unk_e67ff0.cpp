@@ -15,12 +15,12 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
     void vf14() override;
-    u32 vf16() override;
+    bool vf16() override;
 };
 
 // 0x7100e67ff0
-u32 Unk_23f2f10::vf16() {
-    return 0;
+bool Unk_23f2f10::vf16() {
+    return false;
 }
 
 // 0x7100e68190; its type 0x7100e68200
