@@ -1,6 +1,7 @@
 #pragma once
-// The program's random numbers: a xoroshiro128+ generator that a global object holds, as a URNG for libc++'s
-// distributions (inlined in some 60 functions; src/unsorted/Unk_1373970.cpp and Unk_13630d0.h have their own copies).
+// The program's random numbers: a xoroshiro128+ generator that a global object holds, as a URNG for
+// libc++'s distributions (inlined in some 60 functions; src/unsorted/Unk_1373970.cpp and
+// Unk_13630d0.h have their own copies).
 #include <types.h>
 
 #include <algorithm>
