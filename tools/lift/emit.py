@@ -909,7 +909,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             else:
                 yield x
         return v.op in ("and", "or") and any(b.term[0] == "ret" and b.term[1] is v for b in self.f.blocks) and any(
-            x.op in ("bool", "bit", "cond", "land", "lor", "lnot") or x.op in ("phi", "select") and self.is_bool(x) for x in leaves(v))
+            x.op in ("bool", "bit", "cond", "land", "lor", "either", "lnot") or x.op in ("phi", "select") and self.is_bool(x) for x in leaves(v))
 
     def masked(self, v):
         """Whether bit 0 of the loaded v is taken by an `and`: clang knows a bool to be 0 or 1."""
@@ -1267,7 +1267,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     ft.fp |= p[0] == "f"
 
     def is_bool(self, v):
-        if v.op in ("bool", "bit", "cond", "land", "lor", "lnot", "iskind", "same", "ismember", "safebool"):
+        if v.op in ("bool", "bit", "cond", "land", "lor", "either", "lnot", "iskind", "same", "ismember", "safebool"):
             return True
         if v.op == "const":
             return v.imm in (0, 1) and v.w != 8     # `mov x0, xzr` is a null pointer or a u64
@@ -1926,7 +1926,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return f"-{p(x, 15)}", 15, x[2] if SIZE[x[2]] >= 4 else "s32"
         if op == "bool":
             return self.cond(a[0])
-        if op in ("cond", "bit", "land", "lor", "lnot"):
+        if op in ("cond", "bit", "land", "lor", "either", "lnot"):
             return self.cond(v)
         if op == "select":
             least = self.least(v)
@@ -2468,6 +2468,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             ys = p(y, pr) if not (op == "lor" and y[1] == 4) else f"({y[0]})"
             xs = p(x, pr) if not (op == "lor" and x[1] == 4) else f"({x[0]})"
             return f"{xs} {sym} {ys}", pr, "bool"
+        if op == "either":
+            c, x, y = (self.cond(z) for z in a)
+            return f"{p(c, 3)} ? {p(x, 3)} : {p(y, 3)}", 2, "bool"
         if op == "lnot":
             if a[0].op == "cond" and a[0].imm[1] == "fcmp" and a[0].imm[0] in FCMP_NOT:
                 x, y = a[0].a       # `!!(x >= y)`

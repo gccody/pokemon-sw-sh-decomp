@@ -7740,3 +7740,13 @@ def test_room_that_clang_keeps_to_free_a_register():
     assert b.object_at(-0x70) == (-0x70, 8) and b.object_at(-0x90) == (-0x90, 0x20)
     b.low = -0xF0                       # a small frame
     assert b.object_at(-0x70) == (-0x70, 0x10)
+
+
+def test_condition_that_a_test_picks():
+    # if (a0->field_0 >= 2 ? a0->field_4 == 0 && a0->field_8 < 6 : a0->field_c == 0) a0->field_0 = 1; g(5);
+    words = [0xB9400008, 0x7100091F, 0x540000E3, 0xB9400408, 0x350000E8, 0xB9400808, 0x7100191F, 0x54000082,
+             0x14000005, 0xB9400C08, 0x34000068, 0x528000A0, 0x14000000 | (CALLEE - ADDR) // 4 - 12, 0x320003E8, 0xB9000008, 0x528000A0,
+             0x14000000 | (CALLEE - ADDR) // 4 - 16]
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["u32"])})
+    assert "if (self->field_0 >= 2 ? self->field_4 == 0 && self->field_8 < 6 : self->field_c == 0) {" in func
+    assert " ? " not in lift(words, ["void*"], {"ret": "void", "either": False}, callees={CALLEE: Sig("Unk_2000", ["u32"])})[1]

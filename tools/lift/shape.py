@@ -95,7 +95,7 @@ from .zeroes import Zeroes
 from .webs import built_for_calls, constructed, rvalues, webs
 
 PURE = {"rebase", "scope", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv", "urem", "srem", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
-        "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "memptr", "memfn", "fconst",
+        "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "either", "lnot", "addr", "got", "memptr", "memfn", "fconst",
         "pair", "clz", "rev", "rbit", "rev16", "bits", "fadd", "fsub", "fmul", "fdiv", "fneg", "fabs", "fsqrt", "fcvt",
         "fmax", "fmin", "fmaxnm", "fminnm", "fnmul", "frintm", "frintp", "frintz", "frinta", "scvtf", "ucvtf",
         "fcvtzs", "fcvtzu", "iskind", "ismember", "safebool", "umulh", "smulh", "grow", "arg", "phi", "callres", "casok", "undef", "fview", "sp", "init", "sret", "local", "null", "several", "part", *OPS}
@@ -123,6 +123,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         self.can_case = False      # tests of ranges and constants could be a switch's (trees.py)
         self.case_order = False    # there are tests in an order that clang gives a switch's cases (trees.py)
         self.rebased = False    # the object starts before the argument
+        self.chosen = False     # a condition is `c ? x : y` (either)
         self.treed = False      # a switch was made of tests (trees.py): the order of its cases isn't known
         self.parted = False     # split_objects found an object besides the calls' results
         self.o = {"lookups": True, "finds": False, "arrays": False, "bundles": True, "grown": True, "entered": False, "floats": True, "rests": True, "halved": False, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
@@ -134,7 +135,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "either": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -2323,11 +2324,11 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                     on = cb if b.succ[0] is x else self.negate(cb)
                     # clang laid b after a: (go && on) falls through to x or branches to it
                     if b.succ[1] is x:
-                        c = Val("land", [go, on], 4)
+                        c = Val("land", [go, on], 4, blk=a)
                         c = self.negate(c)      # the branch taken goes to `other`
                         succ = [other, x]
                     else:
-                        c = Val("land", [go, on], 4)
+                        c = Val("land", [go, on], 4, blk=a)
                         succ = [x, other]
                     self.pin(on, {v.n for v in b.ops})
                     for y in c.a:
@@ -2348,6 +2349,41 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                     break
                 if changed:
                     break
+            if not changed and self.o["either"] and any(
+                    a in self.f.blocks and a not in self.tops and a.term[0] == "cond" and self.either(a) for a in list(self.f.blocks)):
+                changed = self.chosen = True
+
+    def either(self, a) -> bool:
+        """`if (c ? x : y)`: both ways of a test end in a test of their own, with the same two ends."""
+        t, f = a.succ
+        if t is f or any(b.term[0] != "cond" or b.pred != [a] or b.phis or b is a or self.is_header(b) or not self.inlinable_block(b)
+                         for b in (t, f)):
+            return False
+        if {*t.succ} != {*f.succ} or len({*t.succ}) != 2 or a in t.succ or t in t.succ or f in t.succ \
+                or any(x.phis and not self.same_phi(x, t, f) for x in t.succ):
+            return False
+        # clang lays x out before y: a's branch goes to y
+        t, f = f, t
+        c = self.negate(a.term[1])
+        x, y = t.term[1], f.term[1] if f.succ[0] is t.succ[0] else self.negate(f.term[1])
+        new = Val("either", [c, x, y], 4, blk=a)
+        for b, v in ((t, x), (f, y)):
+            self.pin(v, {o.n for o in b.ops})
+            self.forced |= {o.n for o in b.ops}
+        for v in (c, x, y):
+            v.uses = [u for u in v.uses if u is not a.term[1]] + [new]
+        for s in t.succ:
+            i = s.pred.index(f)
+            del s.pred[i]
+            for p in s.phis:
+                del p.a[i]
+            s.pred[s.pred.index(t)] = a
+        a.term, a.succ = ("cond", new), t.succ
+        for b in (t, f):
+            self.relocate(b, a)
+            a.ops += b.ops
+            self.f.blocks.remove(b)
+        return True
 
     def pin(self, v, own, seen=None):
         """The loads and results a later operand of `&&` reads that were there before the first."""
@@ -2449,7 +2485,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             old.uses = [new]
             return
         for x in new.a:
-            if x.op in ("cond", "land", "lor", "lnot", "bit") and x not in old.a:
+            if x.op in ("cond", "land", "lor", "either", "lnot", "bit") and x not in old.a:
                 for y in x.a:
                     y.uses = [u for u in y.uses if u not in old.a] + [x]
                 x.uses = [new]
@@ -2649,7 +2685,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                     self.before(v) or self.carries(v)):
                 self.mat.add(v.n)
             elif v.op in PURE and v.op not in CHEAP and self.o["early"] and v.blk in effects and not (
-                    v.op == "add" and v.a[1].op == "const" and v.w == 8) and v.op not in ("cond", "land", "lor", "lnot", "bit") \
+                    v.op == "add" and v.a[1].op == "const" and v.w == 8) and v.op not in ("cond", "land", "lor", "either", "lnot", "bit") \
                     and self.kept(v, position):
                 self.mat.add(v.n)
             elif v.op in ("urem", "srem") and self.o["rests"] and self.rest_first(v):
@@ -2661,7 +2697,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             elif v.op in PURE and v.op not in CHEAP and len(v.uses) > 1:
                 if v.op == "add" and v.a[1].op == "const" and v.w == 8:
                     continue        # an address: written where it's used
-                if v.op in ("cond", "bit", "land", "lor", "lnot"):
+                if v.op in ("cond", "bit", "land", "lor", "either", "lnot"):
                     continue
                 self.mat.add(v.n)
         for v in self.all:
