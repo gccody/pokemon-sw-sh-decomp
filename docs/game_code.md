@@ -4955,6 +4955,8 @@ References and what's made to be held by one:
   can't read the member before the branch. The searches of the field objects' manager by an id are written this way.
 - **Floats moved whole** (`tools/lift/fpwidths.py`). `mov v8.16b, v0.16b` doesn't say whether a call gave a float or a
   double; a variable that is a float on another path (`fmov s8, wzr`) does.
+- **Downcasts by bytes** (`{"bytes": True}`). `reinterpret_cast<T*>(reinterpret_cast<u8*>(p) - 0x50)`, not a `u64`'s
+  difference: clang sees that `p` and the object are one, and keeps one of them.
 - **One full expression** (`tools/lift/fulls.py`, off with `{"fulls": False}`). `f(Unk_LockRef<T>(g(self, ref)).m_ptr, x)`:
   the reference passed by value, the handle that `g` gives and the object it locks are temporaries, released from the
   last to the first when `f` is back. `Unk_KindOf<U>(...)` is the object if it's a `U`, tested before they are. The lifter

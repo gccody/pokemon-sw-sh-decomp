@@ -5855,3 +5855,9 @@ def test_the_titles_helper_reads_the_strings_own_member():
             f"struct Unk_d0c0_String {{\n    Unk_d0c0_String() {{}}\n    {m};\n}};"))
         liftgen.entitled(d)
         assert read in d.raw["Unk_Titled"]
+
+
+def test_downcast_by_a_pointer_to_bytes():
+    text = "p5 = reinterpret_cast<Unk_1000_S0*>(reinterpret_cast<u64>(p3) - 0x50);"
+    assert liftgen.by_bytes(text) == "p5 = reinterpret_cast<Unk_1000_S0*>(reinterpret_cast<u8*>(p3) - 0x50);"
+    assert liftgen.by_bytes("Unk_1100(reinterpret_cast<u64>(p3) - 0x50);") == "Unk_1100(reinterpret_cast<u64>(p3) - 0x50);"
