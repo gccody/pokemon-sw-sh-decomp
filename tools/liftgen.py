@@ -31,6 +31,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+from functools import cache
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
@@ -42,11 +43,13 @@ from lift import arranged, edits, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
+from lift.counted import counted  # noqa: E402
 from lift.equals import EQUAL, equals  # noqa: E402
 from lift.fors import fors  # noqa: E402
 from lift.newarrays import with_arrays  # noqa: E402
 from lift.outcomes import dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
+from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.posts import posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
 from lift.steps import with_steps  # noqa: E402
@@ -111,6 +114,7 @@ VARIANTS = [
     {"laid": False, "spans": False},
     {"bytes": False},
     {"undup": False},
+    {"handles": False},
     {"neat": False, "orient": False},
     {"pre": False},
     {"tails": False},
@@ -233,6 +237,16 @@ VARIANTS = [
     {"casts": True},
     {"bottoms": True},
     {"fors": True},
+    {"owned": "pointers"},
+    {"owned": "blocks"},
+    {"owned": "both"},
+    {"owned": False},
+    {"counted": True},
+    {"counted": "u8"},
+    {"counted": "u16"},
+    {"counted": "u32"},
+    {"counted": "s32"},
+    {"counted": "u64"},
     {"posts": True},
     {"unthread": True, "goto": True},
     {"returns": False, "unthread": True, "goto": True},
@@ -364,7 +378,7 @@ def lift(addr: int, opts=None):
             GRAPHS[0] = None
             f, shape = graph(addr, code, opts.get("undup", True), opts.get("tails", True), opts.get("copy", 0x18),
                              opts.get("vecs", True), opts.get("split", False), opts.get("casts", False) or opts.get("downcasts", True) and "object",
-                             opts.get("elems", True)), None
+                             opts.get("elems", True), opts.get("handles", True)), None
         LAST[0] = e = Emitter(f, ENV, dict(opts), shape)
         if opts.get("mut") and e.shape.ready is None:
             GRAPHS[:] = key, f, e.shape
@@ -385,6 +399,8 @@ def lift(addr: int, opts=None):
                 continue
             if opts.get("moves"):
                 r = with_assignments(*r)
+            if opts.get("owned", True):
+                r = with_references(*r, opts.get("owned", True))
             if opts.get("ors"):
                 r = r[0], with_joined(r[1], opts["ors"])
             if opts.get("posts"):
@@ -405,6 +421,8 @@ def lift(addr: int, opts=None):
                 r = r[0], spelled(r[1], opts["spelled"])
             else:
                 e.more += [{"spelled": x} for x in spellings(r[1])]
+            if opts.get("counted"):
+                r = r[0], counted(r[1], opts["counted"])
             if opts.get("equals", True):
                 r = with_comparisons(*r)
             r = with_vectors(addr, *r) if opts.get("unvector") else r
@@ -453,6 +471,35 @@ def with_assignments(decls, func: str):
             for nm in [nm for nm in decls.structs if nm.startswith("Unk_239a418_Ref<")]:
                 del decls.structs[nm]
                 decls.types.add(nm)
+    return decls, func
+
+
+@cache
+def brings(header: str) -> str:
+    """The project's header that an include names, with those it includes; "" for another."""
+    path = ROOT / "src" / header
+    if not path.exists():
+        return ""
+    text = path.read_text()
+    return text + "".join(brings(x) for x in re.findall(r'^#include "(.+)"', text, re.M))
+
+
+def with_references(decls, func: str, how):
+    """The function with the references that clang keeps in registers as objects (lift/owned.py). `how`: "pointers" makes
+    them from the pointers that members hold, "blocks" has none as a temporary, "both"."""
+    func, found = owned(func, how not in ("pointers", "both"), how not in ("blocks", "both"))
+    if found:
+        decls.raw["Unk_239a418_Count"] = COUNT
+        if "Unk_239a418_Ref" in found and not any("class Unk_239a418_Ref " in brings(x.strip('"')) for x in decls.includes):
+            decls.raw["Unk_239a418_Ref"] = CLASS
+            for nm in [nm for nm in decls.structs if nm.startswith("Unk_239a418_Ref<")]:
+                del decls.structs[nm]
+                decls.types.add(nm)
+        decls.raw |= {n: (OWNERS | ASSIGNERS)[n] for n in found if n != "Unk_239a418_Ref"}
+        for nm in [nm for nm in decls.structs if nm.endswith("_48")]:       # their counters, which nothing calls now
+            if nm not in func:
+                del decls.structs[nm]
+                decls.types.discard(nm)
     return decls, func
 
 

@@ -12,8 +12,11 @@ import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift import argblocks, arranged, creators, edits, fitted, inserts, newarrays, outcomes, safestrings, search, sigs, steps
+from lift.counted import counted
 from lift.equals import equals
 from lift.fors import fors
+from lift.handles import rejoined
+from lift.owned import owned
 from lift.posts import posts
 from lift.ir import Builder, LiftError
 
@@ -4933,3 +4936,148 @@ def test_search_in_an_array_tested_again():
     assert "if (Unk_ArrayIterator<Unk_1000_Self_28>{p1} == Unk_ArrayIterator<Unk_1000_Self_28>{&p0[v0]}) {" in func
     assert "struct Unk_ArrayIterator {" in text and func.count("return 0;") == 1
     assert "Unk_ArrayIterator" not in lift(words, ["void*", "u32"])[0]
+
+
+def owned_text(*lines):
+    """The text of a function with the lines, and `+p0 p0` for a count of p0, `-p0` for its drop."""
+    out = ["void Unk_1(X_Self* self) {"]
+    for x in lines:
+        if m := re.fullmatch(r"([+-])(p\d)", x):
+            out += [f"    if ({m[2]} != nullptr) {{", f"        reinterpret_cast<X_48*>(&{m[2]}->field_48)->vf{2 if m[1] == '+' else 3}();", "    }"]
+        else:
+            out.append("    " + x)
+    return "\n".join([*out, "}"])
+
+
+def owned_body(*lines, **how):
+    func, found = owned(owned_text(*lines), **how)
+    return [x.strip() for x in func.split("\n")[1:-1]], found
+
+
+def test_references_in_registers_are_objects():
+    ref = "reinterpret_cast<const Unk_239a418_Ref<X>&>(self->field_8)"
+    # for one statement: a temporary of it
+    assert owned_body("X* p0 = self->field_8;", "+p0", "bool r1 = f(p0);", "-p0", "g(r1);")[0] == [
+        f"bool r1 = f(Unk_239a418_Ref<X>({ref}).m_ptr);", "g(r1);"]
+    # for several: a variable, in a block where more follows
+    body, found = owned_body("X* p0 = self->field_8;", "+p0", "f(p0);", "g(p0);", "-p0")
+    assert body == [f"Unk_239a418_Ref<X> p0({ref});", "f(p0.m_ptr);", "g(p0.m_ptr);"] and found == {"Unk_239a418_Ref"}
+    assert owned_body("X* p0 = self->field_8;", "+p0", "f(p0);", "g(p0);", "-p0", "h();", "h();")[0] == [
+        "{", f"Unk_239a418_Ref<X> p0({ref});", "f(p0.m_ptr);", "g(p0.m_ptr);", "}", "h();", "h();"]
+    assert owned_body("X* p0 = self->field_8;", "+p0", "f(p0);", "g(p0);", "-p0", copies=False)[0][0] == "Unk_239a418_Ref<X> p0(self->field_8);"
+    # what a call returned, taken out of the result
+    assert owned_body("X* p0 = f().Release();", "g(p0);", "h(p0);", "-p0")[0][0] == (
+        "Unk_239a418_Ref<X> p0(static_cast<Unk_239a418_Ref<X>&&>(f()));")
+    # no reference at all, and one that's never dropped
+    for lines in (["X* p0 = self->field_8;", "g(p0);"], ["X* p0 = self->field_8;", "+p0", "g(p0);"]):
+        assert owned(owned_text(*lines)) == (owned_text(*lines), set())
+
+
+def test_references_read_through_another():
+    # the second is made while the first lives, and outlives it
+    first, second = (["X* p0 = self->field_8;", "+p0", f"Y* p1 = {e}->field_20;", "+p1", "-p0", "h();", "g(p1);", "-p1"] for e in ("p0", "self"))
+    x = "Unk_239a418_Ref<X>(reinterpret_cast<const Unk_239a418_Ref<X>&>(self->field_8))"
+    assert owned_body(*first)[0] == [
+        f"Unk_239a418_Ref<Y> p1(reinterpret_cast<const Unk_239a418_Ref<Y>&>({x}.m_ptr->field_20));", "h();", "g(p1.m_ptr);"]
+    body, found = owned_body(*second)
+    assert body[0] == f"Unk_239a418_Ref<Y> p1 = Unk_ReadWith({x}, reinterpret_cast<const Unk_239a418_Ref<Y>&>(self->field_20));"
+    assert "Unk_ReadWith" in found
+
+
+def test_references_given_to_members():
+    start = ["X* p0 = a1->field_8;", "+p0", "X* p1 = self->field_10;"]
+    # the new one is counted and stored, then the old one dropped
+    assert owned_body(*start, "self->field_10 = p0;", "-p1") == (["Unk_Share(self->field_10, a1->field_8);"], {"Unk_Share"})
+    # the old one goes first, and leaves nothing: a reference made for the member moves in
+    text = owned_text(*start, "-p1", "self->field_10 = p0;").replace("vf3();\n", "vf3();\n        self->field_10 = nullptr;\n")
+    func, found = owned(text)
+    assert func.split("\n")[1:-1] == [
+        "    Unk_Assign(self->field_10, Unk_239a418_Ref<X>(reinterpret_cast<const Unk_239a418_Ref<X>&>(a1->field_8)));"]
+    assert found == {"Unk_Assign", "Unk_239a418_Ref"}
+
+
+def test_references_whose_null_path_was_split_off():
+    func = """bool Unk_1(X_Self* self) {
+    X* p0 = self->field_8;
+    if (p0 != nullptr) {
+        reinterpret_cast<X_48*>(&p0->field_48)->vf2();
+        bool r1 = f(p0);
+        reinterpret_cast<X_48*>(&p0->field_48)->vf3();
+        return r1;
+    }
+    return f(nullptr);
+}"""
+    assert owned(func)[0].split("\n")[2:-1] == ["    bool r1 = f(p0.m_ptr);", "    return r1;"]
+
+
+def test_loops_that_count():
+    text = """void Unk_1(u32 n) {
+    if (static_cast<u8>(n) != 0) {
+        u32 v0 = 0;
+        for (;;) {
+            f(v0);
+            u32 v1 = v0 + 1;
+            if (static_cast<u8>(v1) >= static_cast<u8>(n)) {
+                break;
+            }
+            v0 = v1;
+        }
+    }
+}"""
+    want = """void Unk_1(u32 n) {
+    for (u8 v0 = 0; v0 < static_cast<u8>(n); ++v0) {
+        f(v0);
+    }
+}"""
+    assert counted(text) == want
+    assert counted(text, "u32") != want and "for (u32 v0 = 0; " in counted(text, "u32")
+    # a limit that the loop computes isn't the loop's test
+    own = "void Unk_1() {\n    u32 v0 = 0;\n    do {\n        u32 v2 = f(v0);\n        v0 = v0 + 1;\n    } while (v0 < v2);\n}"
+    assert counted(own) == own
+    # a call that gets the old value, with the first one in front of the loop
+    text = """bool Unk_1(void* a0) {
+    if (!f(a0, 0)) {
+        return false;
+    }
+    u32 v0 = 1;
+    do {
+        g(a0);
+        u32 v1 = v0 + 1;
+        v0 = v1;
+    } while (f(a0, v0));
+    return false;
+}"""
+    assert "    u32 v0 = 0;\n    while (f(a0, v0++)) {\n        g(a0);\n    }\n    return false;" in counted(text)
+
+
+def test_small_changes_of_a_conditions_order():
+    line = "    if (a == 1 && b == 2 && c) {"
+    got = {x[2][0] for x in edits.operands(["void Unk_1() {", line, "    }", "}"], 1)}
+    assert "    if (b == 2 && a == 1 && c) {" in got and "    if (c && b == 2 && a == 1) {" in got and len(got) == 5
+    assert not edits.operands(["    if (a == 1) {"], 0)
+
+
+def null_handle(cleared):
+    """`(h ? h->Lock() : Ref()).m_ptr->field_60 = w9`, the null way with its copy of the store."""
+    head, here, gone, end = (Block(x) for x in (0x1000, 0x1010, 0x1030, 0x1040))
+    head.insns = [(0x1000, "add", ["x29", "sp", "#0x20"]), (0x1004, "cbz", ["x0", "#0x1030"])]
+    here.insns = [(0x1010, "sub", ["x8", "x29", "#0x18"]), (0x1014, "bl", ["#0x2000"]),
+                  (0x1018, "ldr", ["x0", "[sp, #8]"]), (0x101c, "str", ["w9", "[x0, #0x60]"]), (0x1020, "b", ["#0x1040"])]
+    gone.insns = [(0x1030, "str", ["xzr", "[sp, #8]"])] * cleared + [
+        (0x1034, "mov", ["w8", "#0x60"]), (0x1038, "str", ["w9", "[x8]"])]
+    end.insns = [(0x1040, "ret", [])]
+    head.succ, here.succ, gone.succ = [gone, here], [end], [end]
+    return {b.addr: b for b in (head, here, gone, end)}
+
+
+def test_null_handles_go_on_behind_the_call():
+    for cleared in (True, False):
+        blocks = null_handle(cleared)
+        assert rejoined(blocks) == 1
+        after = blocks[0x1018]
+        assert blocks[0x1010].succ == [after] and blocks[0x1030].succ == [after] and after.succ == [blocks[0x1040]]
+        assert [x[1:] for x in blocks[0x1030].insns] == [("str", ["xzr", "[sp, #8]" if cleared else "[sp, #0x8]"]), ("b", ["#0x1018"])]
+    # nothing near zero and no cleared slot: another branch
+    blocks = null_handle(False)
+    blocks[0x1030].insns = [(0x1038, "str", ["w9", "[x1]"])]
+    assert rejoined(blocks) == 0 and 0x1018 not in blocks

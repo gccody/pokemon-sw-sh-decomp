@@ -10,6 +10,9 @@ from __future__ import annotations
 
 import copy
 import re
+from itertools import permutations
+
+from .conditions import parts
 
 INTS = ("u32", "s32", "u64", "s64", "bool", "u8", "u16", "s8", "s16")
 SAME = {"u8": ("bool", "s8"), "bool": ("u8",), "s8": ("u8", "bool"), "u16": ("s16",), "s16": ("u16",), "u32": ("s32", "f32"),
@@ -271,7 +274,7 @@ def lines_changed(lines, start: int):
                 new = [re.sub(r"= (true|false);", lambda v: f"= {int(v[1] == 'true')};", y) if k in at else y for k, y in enumerate(lines[i:max(at) + 1], i)]
                 new[0] = f"{m[1]}s32 {m[2]};"
                 put(i, max(at) + 1, new)
-    for put_ in (results, groups, summed, grouped, entries, tails, starts, exits, valued):
+    for put_ in (results, groups, summed, grouped, entries, tails, starts, exits, valued, operands):
         out += put_(lines, start)
     return [("lines", *x) for x in out if x[1] != x[2]]
 
@@ -538,6 +541,23 @@ def valued(lines, start: int):
         if at:
             to = [re.sub(r"\breturn (.+);", r"result = \1;", x) if j in at else x for j, x in enumerate(lines[i:k], i)]
             out.append((i, tuple(lines[i:us[-1][1]]), (f"{s}{m[1]} result = {lines[us[-1][0]].split()[1]}", *to, f"{s}return result;")))
+    return out
+
+
+def operands(lines, start: int):
+    """The tests of a condition in another order: clang sorts what it computes at once by where the values come from, and
+    keeps the source's order only among equals."""
+    out = []
+    for i, x in enumerate(lines):
+        if i < start or not (m := re.fullmatch(r"( *(?:if|while) \(|.*? = |  +return )(.*)(\) \{|\);|;)", x)):
+            continue
+        for op in (" && ", " || "):
+            ps = parts(m[2], op)
+            if len(ps) < 2 or op == " && " and len(parts(m[2], " || ")) > 1:
+                continue
+            for q in permutations(ps) if len(ps) < 4 else ([*ps[:k], ps[k + 1], ps[k], *ps[k + 2:]] for k in range(len(ps) - 1)):
+                if list(q) != ps:
+                    out.append((i, (x,), (f"{m[1]}{op.join(q)}{m[3]}",)))
     return out
 
 

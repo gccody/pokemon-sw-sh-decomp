@@ -4970,6 +4970,21 @@ References and what's made to be held by one:
   that an `if` chose as a store in each of its arms, or an element's address
   from its array and index where two arrays shared the offset, or the size of
   what's allocated as a local, computed before the pool's number is read.
+- **References in registers** (`tools/lift/owned.py`, off with `{"owned": False}`). A getter returns a
+  counted reference by value, and once it's inlined the reference is never in memory: only `if (p) count(p); ...
+  if (p) drop(p);` is left, in several copies where the function has several ends, with the null pointer's path split
+  off. The drops tell the scope. For one statement it's a temporary (`f(Unk_239a418_Ref<X>(self->field_8).m_ptr)`),
+  for more a variable. One made while another lives, and dropped after it, is a getter's result read through a
+  getter's result (`Ref<Y> p1(Ref<X>(...).m_ptr->field_20)`), or `Unk_ReadWith(Ref<X>(...), member)`. A member that counts the
+  new object, stores it and drops the old one is `Unk_Share(slot, p)`; one that drops its own first is
+  `Unk_Assign(slot, Ref<X>(...))`. A result's slot that's dropped without being cleared
+  gave its reference away: `Ref<X> r0(static_cast<Ref<X>&&>(f()))`.
+- **Null handles** (`tools/lift/handles.py`, off with `{"handles": False}`). `h ? h->Lock() : Ref<T>()` clears the
+  result's slot when `h` is null, and clang copies what follows for that null pointer: its members are accesses near
+  zero (`mov w8, #0x60; str w9, [x8]`). The copy is cut off and the null way goes on behind the call.
+- **Loops that count** (`tools/lift/counted.py`, `{"counted": True}` or a type). clang tests at the end, counts in
+  words and compares with `!=`; `for (u8 i = 0; i < n; ++i)` puts the step last and gives the variable the type its
+  test is made in. The small changes of a near miss also try a condition's tests in other orders (`operands`).
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
