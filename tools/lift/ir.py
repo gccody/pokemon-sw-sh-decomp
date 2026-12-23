@@ -781,6 +781,11 @@ class Builder:
                 elif s.sp_in != sp:
                     raise LiftError("sp differs at a join")
 
+    def scavenges(self):
+        """Whether clang keeps 8 bytes next to the saved registers to free one in: in a frame of more than 255 bytes, when
+        every callee-saved register is taken."""
+        return self.low < -255 and all(f"x{i}" in self.saved for i in range(19, 31))
+
     def object_at(self, off):
         """The address-taken stack object an offset lies in: (start, extent), or None."""
         import bisect
@@ -792,6 +797,8 @@ class Builder:
             return None
         start = self._starts[i]
         end = min([x for x in self._starts[i + 1:i + 2]] + [x for x in self._saves if x > start] + [0])
+        if start < end - 8 and self.scavenges() and end == min(self.saved.values()):
+            end -= 8
         return (start, end - start) if off < end else None
 
     def spare(self) -> int | None:

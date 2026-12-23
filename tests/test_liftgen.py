@@ -7731,3 +7731,12 @@ def test_element_that_must_be_in_an_unordered_map():
              0xB9400540, 0x14000000 | (CALLEE - ADDR) // 4 - 33]
     _, func = lift(words, ["void*", "s32"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["u32"])})
     assert "= Unk_FindNode<Unk_1000_S0, s32>(self->field_8, a1);\n    Unk_2000(p0->field_14);" in func and "for (" not in func and "if (" not in func
+
+
+def test_room_that_clang_keeps_to_free_a_register():
+    b = object.__new__(Builder)
+    b.escapes, b.low = {-0x70, -0x90}, -0x120
+    b.saved = {f"x{i}": -8 * (i - 18) for i in range(19, 31)}
+    assert b.object_at(-0x70) == (-0x70, 8) and b.object_at(-0x90) == (-0x90, 0x20)
+    b.low = -0xF0                       # a small frame
+    assert b.object_at(-0x70) == (-0x70, 0x10)
