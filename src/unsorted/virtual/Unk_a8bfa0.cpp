@@ -49,6 +49,7 @@ public:
     u8 _8[0xe0];
     u32 field_e8;
 };
+
 PKMN_OFFSET_ASSERT(Unk_23c8000, field_e8, 0xe8);
 
 // 0x7100a91970
@@ -72,6 +73,7 @@ public:
     u8 _8[0xe0];
     u32 field_e8;
 };
+
 PKMN_OFFSET_ASSERT(Unk_23c80d0, field_e8, 0xe8);
 
 // 0x7100a92580
@@ -85,6 +87,7 @@ struct Unk_23f4660 {
         return &type;
     }
 };
+
 // 0x7100a7e740: the copy of its getter that others call (too big to be inlined
 // into them: clang emits it here).
 class Unk_23c81e8 {
@@ -121,7 +124,9 @@ public:
     Unk_239a418_Ref<Unk_239a418> field_60;
     Unk_239a418_Ref<Unk_239a418> field_68;
 };
+
 PKMN_OFFSET_ASSERT(Unk_23c8390, field_60, 0x60);
+
 PKMN_OFFSET_ASSERT(Unk_23c8390, field_68, 0x68);
 
 // 0x7100aac1f0: its key function

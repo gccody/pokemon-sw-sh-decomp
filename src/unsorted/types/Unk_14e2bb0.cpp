@@ -11,11 +11,6 @@ struct Unk_23c44f8 {
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-// The type 0x71027e0630: its getter is out of line.
-struct Unk_2444850 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-
 // The type 0x71027e0600.
 struct Unk_f49d90_Kind {
     static const Unk_239a418_Type* Unk_GetType() {
