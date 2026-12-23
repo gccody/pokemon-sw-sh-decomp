@@ -16,11 +16,14 @@ from lift.counted import counted
 from lift.equals import equals
 from lift.fors import dos, fors, ranges
 from lift.handles import rejoined
+from lift.oneexit import oneexit
 from lift.owned import owned
 from lift.fulls import fulls
 from lift.keys import keyed
 from lift.labels import fnv
 from lift.posts import posts
+from lift.twice import twice
+from lift.views import views
 from lift.ir import Builder, LiftError
 
 
@@ -5761,3 +5764,84 @@ def test_reference_that_one_statement_passes():
     }
     Unk_1100(p3, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p2)));
 """
+
+
+def test_a_statement_for_each_test():
+    text = "void Unk_1(void* a0, u32 a1) {\n    if (a1 != 3 && a1 != 2) {\n        return;\n    }\n    f(a0, true);\n}"
+    want = "void Unk_1(void* a0, u32 a1) {\n    if (a1 == 2) {\n        f(a0, true);\n    } else if (a1 == 3) {\n        f(a0, true);\n    }\n}"
+    assert twice(text, 2) == want
+    text = "void Unk_1() {\n    if (a || b) {\n        f();\n    }\n    g();\n}"
+    assert twice(text) == "void Unk_1() {\n    if (a) {\n        f();\n    } else if (b) {\n        f();\n    }\n    g();\n}"
+    longer = text.replace("        f();\n", "        f();\n        h();\n")
+    assert twice(longer) == longer
+
+
+def test_one_return_of_a_variable():
+    text = """u32 Unk_1(void* a0) {
+    if (a & 8) {
+        return 3;
+    }
+    if (b) {
+        if (c) {
+            return 5;
+        }
+        return 0x19;
+    }
+    return 0x19;
+}"""
+    assert oneexit(text, 3) == """u32 Unk_1(void* a0) {
+    u32 result = 0x19;
+    if (a & 8) {
+        result = 3;
+    } else if (b) {
+        if (c) {
+            result = 5;
+        }
+    }
+    return result;
+}"""
+    assert "    u32 result;\n" in oneexit(text, 2) and oneexit(text, 2).count("result = 0x19;") == 2
+    # a `return` in a loop stays
+    loop = "u32 Unk_1() {\n    for (;;) {\n        if (a) {\n            return 1;\n        }\n    }\n    return 0;\n}"
+    assert oneexit(loop, 1) == loop
+
+
+def test_views_looked_up_in_place():
+    text = """void Unk_1(void* a0) {
+    X** p6 = p5->field_78;
+    X** p7 = p5->field_80;
+    X** p8 = p6;
+    while (p7 != p8) {
+        u64 v1 = reinterpret_cast<Unk_d0c0_String*>((*p8)->field_5c0)->Unk_5cfaf0().field_0;
+        if (v1 == 0x2651d5ef7b32db44) {
+            break;
+        }
+        p8 = p8 + 1;
+    }
+    X* p10;
+    if (p5->field_80 != p8) {
+        X* p9 = *p8;
+        if (p9 != nullptr) {
+            p10 = f(p9) ? p9 : nullptr;
+        } else {
+            p10 = nullptr;
+        }
+    } else {
+        p10 = nullptr;
+    }
+    g(p10);
+}"""
+    got, n = views(text)
+    assert n == 1 and got == """void Unk_1(void* a0) {
+    X* p10;
+    X* p9 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<X*>&>(p5->field_78), Unk_HashedName(0x2651d5ef7b32db44));
+    if (p9 != nullptr) {
+        p10 = f(p9) ? p9 : nullptr;
+    } else {
+        p10 = nullptr;
+    }
+    g(p10);
+}"""
+    # another end, or something else for a missing view than for a null one
+    for a, b in (("p5->field_80;", "p5->field_88;"), ("    } else {\n        p10 = nullptr;", "    } else {\n        p10 = p0;")):
+        assert views(text.replace(a, b)) == (text.replace(a, b), 0)
