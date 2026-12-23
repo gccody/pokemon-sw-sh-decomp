@@ -1614,7 +1614,7 @@ def besides(found: dict, have: dict) -> dict[int, frozenset]:
     """{function: the callees to define beside it} of the matches `found`, which gets those callees: they come out of the
     generated files (`have`: {address: file}) that they're in. A function whose callee must stay where it is, is left
     out: another source defines it, or its file has a function that needs it there."""
-    out = {}
+    out, own = {}, {*found}
     for a in sorted(found):
         some = flat(found[a].get("with", ()))
         for b in some:
@@ -1632,7 +1632,9 @@ def besides(found: dict, have: dict) -> dict[int, frozenset]:
             for x in (a, *some) if some else ():
                 out[x] = out.get(x, frozenset()) | frozenset(some) & called_addresses(x)
     for a in [a for a in out if a in found]:
-        found.update({b: dict(how) for b, how in flat(found[a].get("with", ())).items()})
+        for b, how in flat(found[a].get("with", ())).items():
+            if b not in own:        # else it matches, as its caller may not have known
+                found[b] = dict(how)
     return {a: x for a, x in out.items() if x}
 
 
