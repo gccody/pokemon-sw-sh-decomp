@@ -29,6 +29,9 @@ PKMN_OFFSET_ASSERT(Unk_14f5fb0, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_14f5fb0, field_2c, 0x2c);
 
 struct Unk_14f5fb0_Pair {
+    Unk_14f5fb0_Pair() = default;
+    Unk_14f5fb0_Pair(s32 a, s32 b) : field_0(a), field_4(b) {}
+
     s32 field_0;
     s32 field_4;
 };
@@ -63,13 +66,8 @@ inline s32 Unk_14f5fb0_index(const Unk_14f5fb0& self, const Unk_14f5fb0_Pair& po
 
 // The position of the item at `index`.
 inline Unk_14f5fb0_Pair Unk_14f5fb0_position(const Unk_14f5fb0& self, s32 index) {
-    Unk_14f5fb0_Pair pair;
     if (self.field_28 != 0) {
-        pair.field_0 = index / self.field_24;
-        pair.field_4 = index % self.field_24;
-    } else {
-        pair.field_0 = index % self.field_20;
-        pair.field_4 = index / self.field_20;
+        return Unk_14f5fb0_Pair(index / self.field_24, index % self.field_24);
     }
-    return pair;
+    return Unk_14f5fb0_Pair(index % self.field_20, index / self.field_20);
 }
