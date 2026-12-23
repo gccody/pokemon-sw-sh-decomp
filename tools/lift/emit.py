@@ -50,6 +50,8 @@ from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
 from .strings import STRING, METHODS as STRING_METHODS
 from .tables import Accessors
+from .nexlists import LISTS
+from .stationurls import URL
 from .temps import BUILD, CODE, CODE_TAKEN, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, provided, unbuilt
 from .titles import TITLED, Titles
 from .untailed import Results
@@ -1542,6 +1544,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 return f"{nm}.{k}", 16, fty
             if not self.fits(s, off, size):
                 return f"*reinterpret_cast<{fty}*>({self.shift(('&' + nm, 15, ''), off)})", 15, fty
+            if s.named in (URL, *LISTS):
+                return f"*reinterpret_cast<{fty}*>({self.shift(('&' + nm, 15, ''), off)})", 15, fty
             return f"{nm}.{self.fname(s, off, size)}", 16, fty
         if base.n in self.starts and base.n not in self.names:
             e = self.index(base)
@@ -1565,7 +1569,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             b = self.cast(b, want)
         if (k := self.known_field(s, off, size)) is not None:
             return f"{b[0][1:]}.{k}" if re.fullmatch(r"&\w+", b[0]) else f"{self.p(b, 16)}->{k}", 16, fty
-        if not self.fits(s, off, size):
+        if s.named in (URL, *LISTS) and self.is_known(s.named) or not self.fits(s, off, size):
             tt = fty
             return f"*reinterpret_cast<{tt}*>({self.shift(b, off)})", 15, fty
         if b[0] == "this":
@@ -1575,7 +1579,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def is_known(self, name) -> bool:
         """Whether a class is used as a header has it."""
-        return name in KNOWN and (name != NEX_STRING or self.shape.nexes) and (name not in (CODE, CODE_TAKEN) or self.shape.coded)
+        return name in KNOWN and (name != NEX_STRING or self.shape.nexes) and (name != URL or self.shape.urls) and (name not in LISTS or self.shape.listed) and (name not in (CODE, CODE_TAKEN) or self.shape.coded)
 
     def known_field(self, s, off, size):
         """The field's name in a class that's defined as it is."""
@@ -2329,6 +2333,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if within:
                 e = (f"&{pre}{within[0]}", 15, within[1] + "*")
                 return self.cast(e, t) if t not in ("void*", e[2]) else e
+            if s.named in (URL, *LISTS) and self.is_known(s.named):
+                return self.cast((self.shift((f"&{pre[:-1]}" if pre.endswith(".") else pre[:-2] or "this", 15, ""), off), 15, "u8*"), t)
             if off in s.rings:
                 return f"&{pre}field_{off:x}", 15, rings.links(self, s, off) + "*"
             if sizes:
@@ -4853,7 +4859,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.getters |= self.shape.cast_from
         if self.getters or self.kinds:
             self.type_getters(d, methods)
-        for nm in sorted({*d.structs, *d.types} & KNOWN.keys()):
+        for nm in sorted({*d.structs, *d.types, *self.shape.pushed_lists} & KNOWN.keys()):
             if KNOWN[nm].header == argblocks.HEADER and not self.shape.argblocks:
                 continue        # only named
             if not self.is_known(nm):
@@ -4864,11 +4870,16 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             ours = (Path(__file__).parents[2] / "src" / k.header).exists()
             d.includes.add(f'"{k.header}"' if ours else f"<{k.header}>")
             d.types -= k.provides
+            if nm in LISTS:
+                d.types.discard(nm)
+                d.structs.pop(nm, None)
             for x in k.provides & d.structs.keys():
                 del d.structs[x]
-            for key in [key for key in d.ext if ours or "nn::" in d.ext[key] or "namespace nn" in d.ext[key]]:
+            for key in [key for key in d.ext if ours or nm in (URL, *LISTS) or "nn::" in d.ext[key] or "namespace nn" in d.ext[key]]:
                 f = re.search(r"(\w+)\(", d.ext[key][d.ext[key].rindex("{") + 1 if "{" in d.ext[key] else 0:])
-                if f and re.search(rf"^[^\s/].*\b{f.group(1)}\(", k.text, re.M):
+                if f and (at := re.search(rf"^[^\s/].*\b{f.group(1)}\(", k.text, re.M)):
+                    if at[0].startswith("void* ") and (its := re.match(r"(?!void\*)([\w:]+\*) ", d.ext[key].rpartition("{ ")[2])):
+                        self.shape.voided[f.group(1)] = its[1]
                     del d.ext[key]
         if self.classy:
             for nm in [nm for nm in d.structs if nm.startswith(REF)]:

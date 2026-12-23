@@ -1349,7 +1349,15 @@ class Builder:
             self.va = ()
             k = self.env.variadic(target)
             if k is not None:
-                self.va = self.formats(args[k])
+                try:
+                    self.va = self.formats(args[k])
+                except LiftError:
+                    if not self.env.ellipsis(target):
+                        raise
+                    self.va, k = self.rest(args), None
+            elif self.env.ellipsis(target):
+                self.va = self.rest(args)
+            if k is not None:
                 x, d = len(args), 0
                 for t in self.va:
                     if t == "f64":
@@ -1362,8 +1370,6 @@ class Builder:
                         x += 1
                 if d > 8:
                     raise LiftError("variable arguments on the stack")
-            elif self.env.ellipsis(target):
-                self.va = self.rest(args)
             return args, None
         return [], snap
 
