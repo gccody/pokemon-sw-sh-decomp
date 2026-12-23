@@ -4874,6 +4874,8 @@ References and what's made to be held by one:
 - **Variable arguments of the program's own functions.** A name that ends in `z` and no
   format string: the arguments are the registers the block sets, up to the `0xffff0000` that ends
   such a list.
+- **An array whose element's own address is taken.** `base + i * 0x30 + 0x78` that nothing is read
+  at is where the array starts; its fields count from there.
 - **A result in memory that a tail call makes.** A function that reaches `br` through a pointer in
   `x9` left `x8` alone: it returns, in memory, what that call returns.
 

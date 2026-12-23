@@ -4391,3 +4391,10 @@ def test_what_follows_the_tests_in_the_if():
 def test_the_opposite_of_a_condition(text, other):
     from lift.conditions import opposite
     assert opposite(text) == other
+
+
+def test_array_that_starts_at_an_elements_own_address():
+    # return &self->field_78[a1] when its field_28 is set: nothing is read at +0x78, but the address is taken there
+    words = [0x5280060A, 0x9B0A0029, add_x(8, 9, 0x78), ldr_x(9, 9, 0xA0), 0xF100013F, 0x9A8803E0, RET]
+    _, func = lift(words, ["void*", "u64"])
+    assert "+ 0x78)[a1]" in func and "field_28" in func and func.count("0x78") == 1

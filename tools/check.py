@@ -382,25 +382,45 @@ def strong_definition(name: str, builds) -> str | None:
     return next((c[name].source for c in builds if name in c and not c[name].mergeable), None)
 
 
+def past_template_args(name: str, i: int) -> int | None:
+    """The index after the template arguments that open at name[i] (`I...E`),
+    or None for one that isn't read (an expression, an address)."""
+    depth = 0
+    while i < len(name):
+        if m := re.compile(r"L[a-z]n?\d+E|S[0-9A-Z]*_|S[a-z]|[AT]\d*_|D[a-z]").match(name, i):
+            i = m.end()
+        elif m := re.compile(r"\d+").match(name, i):
+            i = m.end() + int(m[0])
+        elif name[i] in "LX_":
+            return None
+        else:
+            depth += (name[i] in "INJF") - (name[i] == "E")
+            i += 1
+            if not depth:
+                return i
+    return None
+
+
 def base_structor(name: str) -> str | None:
     """The base variant (C2/D2) of a complete constructor or destructor's
     name (C1/D1), or None. Without virtual bases they are the same function
     (clang emits one as an alias of the other), so a reference to a C1/D1
     that isn't compiled here reaches the C2/D2 row; with virtual bases they
     differ, and the reference then fails against that row's address. Only
-    nested names of plain `<length><name>` components are read, and of a
-    template only the destructor's, which ends the name."""
+    nested names of `<length><name>` components and their template
+    arguments are read."""
     if not name.startswith("_ZN"):
         return None
-    if name.endswith("ED1Ev"):
-        return f"{name[:-4]}D2Ev"
-    i = 3
-    while i < len(name) and name[i].isdigit():
+    i = start = 5 if name.startswith("_ZNSt") else 3
+    while i is not None and i < len(name) and (name[i].isdigit() or name[i] == "I" and i > start):
+        if name[i] == "I":
+            i = past_template_args(name, i)
+            continue
         j = i
         while j < len(name) and name[j].isdigit():
             j += 1
         i = j + int(name[i:j])
-    if i > 3 and name[i:i + 1] in ("C", "D") and name[i + 1:i + 3] == "1E":
+    if i is not None and i > start and name[i:i + 1] in ("C", "D") and name[i + 1:i + 3] == "1E":
         return f"{name[:i + 1]}2{name[i + 2:]}"
     return None
 

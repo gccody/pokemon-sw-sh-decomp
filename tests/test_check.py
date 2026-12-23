@@ -75,8 +75,12 @@ def test_tls_accesses_must_load_one_offset():
 
 def test_base_structor():
     assert check.base_structor("_ZN11Unk_23f4760D1Ev") == "_ZN11Unk_23f4760D2Ev"
-    assert check.base_structor("_ZN3FooIiEC1Ei") is None                 # a template: not read
-    assert check.base_structor("_ZN3FooIiED1Ev") == "_ZN3FooIiED2Ev"      # but its destructor ends the name
+    assert check.base_structor("_ZN3FooIiEC1Ei") == "_ZN3FooIiEC2Ei"
+    assert check.base_structor("_ZN3FooIiE3addEi") is None
+    assert check.base_structor("_ZN3FooILj20EED1Ev") == "_ZN3FooILj20EED2Ev"
+    assert check.base_structor("_ZN3FooIXadL_Z3barvEEEC1Ev") is None        # an expression: not read
+    name = "_ZNSt3__16vectorI12Unk_615070_TN3Foo5AllocIS1_JiS_EEEEC1ERKS4_"
+    assert check.base_structor(name) == name.replace("C1", "C2")
     assert check.base_structor("_ZN3Foo2C1C1ENS_2C1E") == "_ZN3Foo2C1C2ENS_2C1E"  # a class named C1
     assert check.base_structor("_ZN11Unk_23f4760D2Ev") is None
     assert check.base_structor("_ZN11Unk_23f4760D0Ev") is None
