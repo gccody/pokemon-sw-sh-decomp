@@ -19,6 +19,7 @@ from .layouts import plain
 from .names import IMPORTED
 from .shape import Shaper
 from .callables import INVOKE, VISIT, scoped
+from .corelocks import LOCK as SCOPED_LOCK, declared_void, included as core_lock_header
 from .casts import AS
 from .counts import COUNT_BY
 from .instances import INDEX, INSTANCE, KEY, REPORT, SEVERAL, TABLE
@@ -45,7 +46,7 @@ from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
 from .strings import STRING, METHODS as STRING_METHODS
-from .temps import BUILD, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, unbuilt
+from .temps import BUILD, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, provided, unbuilt
 from .titles import TITLED, Titles
 from .untailed import Results
 
@@ -1192,8 +1193,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             t = self.node(v)
             if t.st is not None and v.op == "callres":
                 c = v.a[0]
-                later.append((t.st, f"Unk_{c.imm - self.env.base:x}_Result" if not c.snap and c.imm < self.env.HELPERS else
-                              f"{(self.env.callee(c.imm).types or [self.env.callee(c.imm).name])[0]}_Object" if not c.snap
+                known = not c.snap and c.imm is not None
+                later.append((t.st, f"Unk_{c.imm - self.env.base:x}_Result" if known and c.imm < self.env.HELPERS else
+                              f"{(self.env.callee(c.imm).types or [self.env.callee(c.imm).name])[0]}_Object" if known
                               else f"{self.base}_Result{len(later) or ''}"))
         used = set()
         while work or later:
@@ -2486,6 +2488,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.helpers.add("Unk_Build")
             f = f"&{cal.cls}::{cal.name}{cal.targs}, {obj[:-2]}" if cal.cls else cal.name + cal.targs
             return f"Unk_Build({', '.join([f, *inside])})", 16, rt
+        if self.shape.core_locked and rt != "void*" and rt.endswith("*") and declared_void(cal.name, provided):
+            return f"static_cast<{rt}>({cal.name}({texts}))", 16, rt
         return f"{obj}{cal.name}{cal.targs}({texts})", 16, rt
 
     @staticmethod
@@ -2845,6 +2849,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 skip = 2
                 continue
             self.note_temps(s, here)
+            if k == "call" and self.shape.core_locked and s[1].op == "call" and s[1].imm == self.env.helper(SCOPED_LOCK, ""):
+                out.append(("text", f"{SCOPED_LOCK} lock;", here))
+                continue
             if k == "call" and s[1].sret is not None:
                 out.append(self.sret_call(s[1], here))
                 continue
@@ -4268,7 +4275,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         """The declarations with the stack objects by their address: clang gives the first the highest."""
         names = sorted((nm for nm in decl if nm in self.offsets), key=lambda nm: self.offsets[nm])
         first = low = None
+        ended = {self.objects.get(n) for n in self.shape.outlived}
         for nm in names:
+            if nm in ended:
+                continue            # its scope is what gives its slot away
             at, _ = decl[nm]
             if first is not None and at > first and nm not in self.once and self.offsets[nm] != low:
                 k = 0
@@ -4484,6 +4494,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.instanced:
             for at, ty in ((TABLE, "u8"), (SEVERAL, "u8"), (KEY, "void*")):
                 d.ext.setdefault(f"Unk_{at:x}", f"extern {ty} Unk_{at:x};")
+        if self.shape.core_locked:
+            core_lock_header(d, provided)
         if self.shape.spawned:
             d.raw |= self.shape.spawned
             d.raw["Unk_239a418_StepRefs"] = STEP

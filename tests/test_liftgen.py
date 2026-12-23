@@ -2974,9 +2974,9 @@ def test_jump_past_a_test_that_a_constant_passes():
     words = [*SAVE, 0xF100403F, onto(0x54000002, 5, 9), 0xD37FF821, onto(0xB4000001, 7, 13), b(2), 0xD2800801, 0xAA0103E0,
              bl(11, CALLEE), b(2), 0xD2800000, str_x(0, 19, 0), *LOAD]
     env = {"callees": {CALLEE: Sig("Unk_2000", ["u64"], ret="void*")}}
-    _, func = lift(words, ["void*", "u64"], {"unthread": True, "ret": "void"}, **env)
+    _, func = lift(words, ["void*", "u64"], {"laid": False, "unthread": True, "ret": "void"}, **env)
     assert re.search(r"else \{\n\s+(\w+) = 0x40;\n\s+\}\n.*\n\s+if \(\1 != 0\) \{\n\s+void\* r0 = Unk_2000\(\1\);", func)
-    _, func = lift(words, ["void*", "u64"], {"unthread": True, "jumps": False}, **env)
+    _, func = lift(words, ["void*", "u64"], {"laid": False, "unthread": True, "jumps": False}, **env)
     assert "!= 0" not in func
 
 
@@ -2986,7 +2986,7 @@ def test_jump_past_a_test_that_another_one_answers():
     words = [*SAVE, 0x2A0103F4, 0x7100169F, onto(0x54000003, 6, 17), bl(7, h), 0x71001E9F, onto(0x54000002, 9, 12), 0xAA1303E0,
              bl(11, g), 0xAA1303E0, bl(13, k), *LOAD, bl(17, f), b(-8)]
     env = {"callees": {f: Sig("F", []), g: Sig("G", ["void*"]), h: Sig("H", []), k: Sig("K", ["void*"])}}
-    _, func = lift(words, ["void*", "u32"], {"unthread": True, "ret": "void"}, **env)
+    _, func = lift(words, ["void*", "u32"], {"laid": False, "unthread": True, "ret": "void"}, **env)
     assert re.search(r"if \(a1 < 5\) \{\n\s+F\(\);\n\s+\} else \{\n\s+H\(\);\n\s+\}\n\s+if \(a1 < 7\) \{\n\s+G\(a0\);\n\s+\}\n\s+K\(a0\);\n\}", func)
 
 
@@ -4160,3 +4160,121 @@ def test_reference_that_nothing_takes_ends_before_the_callable(helpers, monkeypa
              0xA9497BFD, 0xF94043F3, 0x910283FF, RET]
     text, func = lift(words, ["void*", "u64"], {"ret": "void"}, **CALLABLE_ENV)
     assert "\n    Unk_2000(a0, Unk_23d4470_Callable(" in func and "l0" not in func and "vf3" not in func
+
+
+def core_locked(*rest):
+    """void f(T* a) { Unk_ScopedCoreLock lock; ...: x19 is a, x20 the critical section; the words `rest` come from 0xac on."""
+    at = BASE + INDEX, BASE + REPORT
+    words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0xD0000008, 0xF9400508, 0xD0000015, 0x39400108, 0xF94002B5, 0xAA0003F3,
+             0x9100A2B4, 0x340001E8, 0xD0000008, 0xF9400908, 0xF9400100, bl(15, at[0]), 0xB9400008, 0x34000128, 0xF94052AA, 0xA9402949,
+             0xCB09014A, 0x9343FD4A, 0xEB08015F, 0x54000129, 0xF8687928, 0x91008114, 0xF9400288, 0xB4000168, 0xF9400908, 0xB4000128,
+             0xF9400914, 0x14000008, 0x90000000, 0x91000000, 0x528008E1, 0x320313E2, 0x2A1F03E3, bl(37, at[1]), 0xAA1F03F4, 0xF8478E88,
+             0xF9400908, 0xAA1403E0, 0xD63F0100, *rest]
+    env = {"callees": {at[0]: Sig("Unk_6a5230", ["void*"]), at[1]: Sig("Unk_15b8dc0", ["void*", "u32", "u32", "u32"]),
+                       CALLEE: Sig("Unk_2000", ["void*"])},
+           "got": {BASE + 0x3000: BASE + TABLE, BASE + 0x3008: BASE + SEVERAL, BASE + 0x3010: BASE + KEY}}
+    return lift(words, ["void*"], **env)
+
+
+CORE_UNLOCK = [0xF9400288, 0xF9401108, 0xAA1403E0, 0xD63F0100]       # x20->vf4()
+CORE_LEAVE = [0xA9427BFD, 0xA9414FF4, 0xF84307F5]
+
+
+def test_core_lock_to_the_functions_end(helpers):
+    # { lock; if (a->busy) { return; } a->busy = 1; }, whose first unlock is a tail call
+    text, func = core_locked(ldr_w(8, 19, 8), 0x34000108, 0xF9400288, 0xF9401101, 0xAA1403E0, *CORE_LEAVE, 0xD61F0020,
+                             0x320003E8, 0xB9000A68, *CORE_UNLOCK, *CORE_LEAVE, RET)
+    assert "Unk_ScopedCoreLock lock;" in func and "#include <nn/nex/InstanceTable.h>" in text
+    assert "vf4" not in text and "Unk_GetInstance" not in text and "struct Unk_15b8dc0" not in text
+    assert "field_8 = 1;" in func
+
+
+def test_core_lock_of_a_block(helpers):
+    # { lock; if (a->busy) { return; } a->busy = 1; } g(a);, one unlock for both ways out, which w21 tells apart
+    words = [ldr_w(8, 19, 8), 0x34000068, 0x320003F5, 0x14000004, 0x320003E8, 0xB9000A68, 0x2A1F03F5, *CORE_UNLOCK]
+    text, func = core_locked(*words, 0x35000075, 0xAA1303E0, bl(43 + 13, CALLEE), *CORE_LEAVE, RET)
+    block = re.search(r"\n    \{\n        Unk_ScopedCoreLock lock;(.*?)\n    \}\n(.*)", func, re.S)
+    assert block and "return;" in block[1] and "field_8 = 1;" in block[1] and "Unk_2000(" in block[2]
+    assert "_End" not in text and "if (" not in block[2]
+
+
+def test_core_lock_read_for_something_else(helpers):
+    # x20 is stored: not (only) a lock
+    func = core_locked(0xF9000A74, *CORE_UNLOCK, *CORE_LEAVE, RET)[1]
+    assert "Unk_ScopedCoreLock" not in func and "vf4()" in func
+
+
+def test_constant_of_a_constructor_in_an_argument(monkeypatch):
+    # g(Unk_15bbc10(0x8001000a), 1); with Unk_15bbc10(const u32&)
+    from lift.env import CLASSES
+    from lift.layouts import Layout
+
+    monkeypatch.setitem(CLASSES, "Unk_15bbc10", Layout(memory=True))
+    words = [0xD100C3FF, 0xA9027BFD, 0x910083FD, 0x52800148, 0x72B00028, 0x910043E0, 0x910033E1, 0xB9000FE8, bl(8, CALLEE),
+             0x910043E0, 0x320003E1, bl(11, CALLEE + 0x100), 0xA9427BFD, 0x9100C3FF, RET]
+    callees = {CALLEE: Sig("Unk_15bbc10", ["const u32&"], "Unk_15bbc10", kind="ctor", types=["Unk_15bbc10"]),
+               CALLEE + 0x100: Sig("Unk_2100", ["Unk_15bbc10", "u32"])}
+    func = lift(words, [], callees=callees)[1]
+    assert "Unk_2100(Unk_15bbc10(0x8001000a), 1);" in func and "u32 " not in func
+
+
+def test_member_read_before_a_call_in_the_same_condition():
+    # if (a->x == 0 || f(a)) { g(a); }: the call comes after the read, and needs no local for it
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, ldr_w(8, 0, 8), 0xAA0003F3, 0x34000088, 0xAA1303E0, bl(7, CALLEE), 0x34000060,
+             0xAA1303E0, bl(10, CALLEE + 0x100), 0xA9417BFD, 0xA8C24FF4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"], ret="u32"), CALLEE + 0x100: Sig("Unk_2100", ["void*"])}
+    func = lift(words, ["void*"], callees=callees)[1]
+    assert "if (self->field_8 != 0 && Unk_2000(self) == 0) {" in func and "u32 " not in func
+
+
+def test_object_used_around_a_block_has_none_of_its_own():
+    # r = f(); if (r.ok) { r = g(); h(r); k(); }: the block inside isn't where r's life ends
+    r, other = (SimpleNamespace(op="local", n=n, imm=(-0x50, 16)) for n in (1, 2))
+
+    def mentions(stmts, at):
+        return any(x is at or isinstance(x, (list, tuple)) and mentions(x, at) for x in stmts)
+    s = Shaper.__new__(Shaper)
+    s.all, s.renewed, s.scoped, s.mentions, s.resolve = [r, other], {1, 2}, set(), mentions, lambda v: v
+    inner = [("store", r), ("call", r), ("call", None)]
+    tree = [("store", r), ("if", None, inner, [])]
+    assert s.blocks_of(tree) == tree
+    assert s.blocks_of([("if", r, inner, [])]) == [("if", r, inner, [])]
+    assert s.blocks_of([("if", None, inner, [])]) == [("if", None, [("scope", inner[:2]), inner[2]], [])]
+
+
+def test_arm_that_is_not_next_comes_first():
+    # cmp w8, #3 with g() next and h() elsewhere: what the branch is tells which arm the source has first
+    g, h = CALLEE, CALLEE + 0x100
+
+    def func(n, cc, opts=None, *less):
+        words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, ldr_w(8, 0, 8), mov_x(19, 0), *less, 0x7100011F | n << 10]
+        k = len(words)
+        words += [onto(0x54000000 | cc, k, k + 6), mov_x(0, 19), bl(k + 2, g), str_w(31, 19, 0), 0xA9417BFD, 0x14000005,
+                  mov_x(0, 19), bl(k + 7, h), str_w(31, 19, 4), 0xA9417BFD, 0xA8C24FF4, RET]
+        return lift(words, ["void*"], opts, callees={g: Sig("G", ["void*"]), h: Sig("H", ["void*"])})[1]
+    HS, LO, HI, LS = 2, 3, 8, 9
+    for n, cc, test, first in ((3, HS, "if (!(self->field_8 < 3)) {", "H"), (3, LO, "if (self->field_8 >= 3) {", "G"),
+                               (2, HI, "if (self->field_8 <= 2) {", "G"), (2, LS, "if (!(self->field_8 > 2)) {", "H")):
+        text = func(n, cc)
+        assert test in text and (text.index("H(") < text.index("G(")) == (first == "H"), text
+    less = 0x51000908           # sub w8, w8, #2
+    assert re.search(r"if \(!\((\w+) >= 2 && \1 <= 4\)\) \{\n\s+H\(", func(3, HS, None, less))
+    assert re.search(r" - 2 <= 2\) \{\n\s+G\(", func(2, HI, None, less))
+
+
+def test_values_tested_by_the_bits_of_a_number():
+    # switch (a->x) { case 1: case 2: case 3: case 4: case 6: return true; } return a->y;, by 0x2f >> (a->x - 1) & 1
+    words = [ldr_w(8, 0, 8), 0x51000508, 0x7100191F, onto(0x54000002, 3, 7), 0x528005E9, 0x1AC82528, onto(0x37000008, 6, 9),
+             ldr_w(0, 0, 12), RET, 0x52800020, RET]
+    func = lift(words, ["void*"])[1]
+    assert re.findall(r"case (\w+):", func) == ["1", "2", "3", "4", "6"] and "switch (" in func
+
+
+def test_abort_that_is_not_next_in_the_source(monkeypatch):
+    # if (a->n < 16) { a->n = 0; } else { abort(); }: `cmp #15; b.hi`, and `cmp #16; b.hs` for `if (a->n >= 16) { abort(); }`
+    def func(n, cc):
+        return lift([0xA9BF7BFD, 0x910003FD, ldr_x(8, 0, 8), 0xF100011F | n << 10, onto(0x54000000 | cc, 4, 9), str_x(31, 0, 8),
+                     str_x(31, 0, 16), 0xA8C17BFD, RET, bl(9, CALLEE)], ["void*"], callees={CALLEE: Sig("Fail", [])})[1]
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == CALLEE)
+    assert re.search(r"if \(self->field_8 <= 0xf\) \{\n\s+self->field_8 = 0;\n\s+\} else \{\n\s+\w+\(\);", func(15, 8))
+    assert re.search(r"if \(self->field_8 >= 0x10\) \{\n\s+\w+\(\);\n\s+\}\n\s+self->field_8 = 0;", func(16, 2))

@@ -39,10 +39,10 @@ class Slots:
                 self.relive_slot(at, 0x10 if at + 8 in ours else 0x18)
                 self.regains = True
 
-    def blocks_of(self, tree):
+    def blocks_of(self, tree, outside=frozenset()):
         """The tree with each of the objects that have one slot in a block that ends with its last use:
-        only then may clang give its slot to another one."""
-        out = list(tree)
+        only then may clang give its slot to another one. Those `outside` are used around the tree too."""
+        out, shared = list(tree), set(outside)
         places: dict = {}
         for x in self.all:
             if x.op == "local":
@@ -51,7 +51,11 @@ class Slots:
             for at in xs:
                 if len(xs) < 2 and at.n not in self.renewed or at.n in self.scoped:
                     continue
+                if at.n in outside:
+                    continue
                 used = self.used_in(out, at)
+                if len(used) > 1 or used and self.used_around(out[used[0]], at):
+                    shared.add(at.n)
                 if len(used) < 2 or used[-1] == len(out) - 1:
                     continue
                 if at.n in self.renewed:
@@ -61,8 +65,13 @@ class Slots:
                     continue            # what stores begin may be the rest of a larger object, and the last one needs no block
                 i, j = used[0], used[-1] + 1
                 out[i:j] = [("scope", out[i:j])]
-        return [tuple(self.blocks_of(y) if isinstance(y, list) and all(isinstance(z, tuple) and z and isinstance(
+        return [tuple(self.blocks_of(y, shared) if isinstance(y, list) and all(isinstance(z, tuple) and z and isinstance(
             z[0], str) for z in y) else y for y in s) if s[0] in ("if", "switch", "loop", "while", "dowhile", "scope") else s for s in out]
+
+    def used_around(self, s, at) -> bool:
+        """Whether more than one of the lists in the statement s use the object `at`, or what's around them."""
+        lists = [y for y in s if isinstance(y, list)]
+        return len([y for y in lists if self.used_in(y, at)]) != 1 or self.mentions([tuple([] if isinstance(y, list) else y for y in s)], at)
 
     def used_in(self, stmts, at):
         """Which of the statements use the object `at`, as a call's result too."""

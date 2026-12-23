@@ -23,6 +23,7 @@ from .classes import Classes  # noqa: E402
 from .ir import LiftError  # noqa: E402
 from .order import placed  # noqa: E402
 from .boxslots import SLOT  # noqa: E402
+from .corelocks import LOCK, UNLOCK  # noqa: E402
 from .movednames import MOVE, NAME as MOVED  # noqa: E402
 from .closures import CALLABLE  # noqa: E402
 from .news import NAME, RETURNED  # noqa: E402
@@ -1157,6 +1158,8 @@ class Env:
                 return Sig(name, [], name, kind="ctor", decl="")
             if name == MOVE:
                 return Sig(name, [f"{MOVED}&", f"{MOVED}&&"], types=[MOVED], ret="void", decl="")
+            if name in (LOCK, UNLOCK):
+                return Sig(name, [], ret="void", decl="")
             if name == SLOT:
                 return Sig(name, ["u64", "u32*", "u32*"], ret="u32", decl="")
             if name == "operator=":     # closures.py's

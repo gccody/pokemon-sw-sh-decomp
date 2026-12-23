@@ -48,6 +48,7 @@ from .locks import Locks
 from .lookups import lookups
 from .members import Members
 from .boxslots import BoxSlots
+from .corelocks import CoreLocks
 from .movednames import MovedNames
 from .news import News
 from .nullpaths import NullPaths
@@ -75,7 +76,7 @@ from .trees import Trees
 from .untailed import Untailed
 from .vectors import F2, F4, OPS, defined, settle, views
 from .zeroes import Zeroes
-from .webs import built_for_calls, rvalues, webs
+from .webs import built_for_calls, constructed, rvalues, webs
 
 PURE = {"rebase", "scope", "rvalue", "const", "add", "sub", "mul", "udiv", "sdiv", "urem", "srem", "and", "or", "xor", "shl", "lshr", "ashr", "ror", "not", "neg",
         "zext", "trunc", "sext", "bool", "cond", "bit", "select", "land", "lor", "lnot", "addr", "got", "memptr", "memfn", "fconst",
@@ -97,7 +98,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued):
+class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -113,7 +114,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -1831,13 +1832,13 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
     def bit_test(self, c):
         """(x, the values up to its limit for which c holds) of `x <= limit && (1 << x & mask) != 0`, or of its opposite
         as (x, values, False)."""
-        if c.op not in ("land", "lor") or any(x.op != "cond" for x in c.a):
+        if c.op not in ("land", "lor") or any(x.op not in ("cond", "bit") for x in c.a):
             return None
         for r, t in (c.a, c.a[::-1]):
             if c.op == "lor":
                 r, t = self.negate(r), self.negate(t)
             m = self.masked(t)
-            if m is None or r.imm not in (("ls", "sub"), ("lo", "sub")) or r.a[1].op != "const":
+            if m is None or r.op != "cond" or r.imm not in (("ls", "sub"), ("lo", "sub")) or r.a[1].op != "const":
                 continue
             x, mask, on = m
             y = r.a[0]
@@ -1853,6 +1854,11 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
     @staticmethod
     def masked(t):
         """(x, mask, whether a bit has to be set) of the test `(1 << x & mask) != 0`."""
+        if t.op == "bit" and not t.imm[0] and t.a[0].op == "lshr" and t.a[0].a[0].op == "const":      # `mask >> x & 1`
+            x = t.a[0].a[1]
+            while x.op in ("zext", "trunc"):
+                x = x.a[0]
+            return x, t.a[0].a[0].imm, bool(t.imm[1])
         if t.op != "cond" or t.imm[0] not in ("eq", "ne") or t.imm[1] not in ("sub", "and"):
             return None
         a, k = t.a
@@ -1869,6 +1875,35 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             x = x.a[0]
         return x, k.imm, t.imm[0] == "ne"
 
+    def one_of(self, b, c):
+        """`x < 2 || x > 4` for the test `x - 2 >= 3` whose outcome isn't what's next, `sub; cmp #3; b.hs`: a comparison with
+        a limit is never that (as_laid), so that clang made it of two. in_span() finds it again."""
+        if not self.o["spans"] or c.op != "cond" or c.imm != ("hs", "sub"):
+            return None
+        x, n = c.a
+        if n.op != "const" or n.imm < 2 or (less := self.lessened(x)) is None or sum(x in v.a for v in self.f.vals() if v is not c):
+            return None
+        x, k = less
+        self.spanned.add((k, k + n.imm - 1))
+        tests = [Val("cond", [x, Val("const", (), x.w, m)], 4, (cc, "sub"), blk=b) for cc, m in (("lo", k), ("hi", k + n.imm - 1))]
+        out = Val("lor", tests, 4, blk=b)
+        for y in (*tests, out):
+            y.pc = c.pc
+        return out
+
+    def from_lowest(self, x, values, on):
+        """The values of x that such a test is for, where it's x less its lowest one that is tested."""
+        less = self.lessened(x) if self.o["spans"] else None
+        return (x, values, on) if less is None else (less[0], {n + less[1] for n in values}, on)
+
+    @staticmethod
+    def lessened(v):
+        """(x, k) of v = x - k, for a small number k."""
+        if v.op not in ("add", "sub") or v.a[1].op != "const":
+            return None
+        k = v.a[1].imm if v.op == "sub" else -v.a[1].imm & (1 << 8 * v.w) - 1
+        return (v.a[0], k) if 0 < k < 64 else None
+
     def bit_tests(self):
         """`if (x <= 17 && (1 << x & 0x28001) != 0)` is what clang makes of a switch with few targets."""
         done = False
@@ -1884,9 +1919,11 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                     c2 = Val("land", [r, s.term[1] if k else self.negate(s.term[1])], 4, blk=b)
                     yes, no = s.succ[1 - k], b.succ[1 - i]
             t = self.bit_test(c2 or c)
+            if t is None and (x := self.one_of(b, c)) is not None:
+                b.term = ("cond", x)
             if t is None or b2 is not None and yes is no:
                 continue
-            x, values, on = t
+            x, values, on = self.from_lowest(*t)
             if b2 is not None:
                 k = no.pred.index(b2)
                 del no.pred[k]
@@ -2439,8 +2476,9 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                     continue
                 if ok:
                     p = position(us[0]) if us[0].op != "call" else (us[0].blk, us[0].n)
+                    later = self.later_operands(v) if self.o["operands"] and p == (v.blk, end) else ()
                     ok = p is not None and p[0] is v.blk and not any(
-                        v.n < e.n < p[1] and not (self.o["sink"] and self.disjoint(e, v)) for e in effects[v.blk])
+                        v.n < e.n < p[1] and e.n not in later and not (self.o["sink"] and self.disjoint(e, v)) for e in effects[v.blk])
                     if ok and self.o["order"]:
                         # not past another load that has a name: the scheduler keeps their order
                         ok = not any(v.n < e.n < p[1] and e.op == "load" and e.n in self.mat and e.n not in first for e in v.blk.ops)
@@ -2474,9 +2512,9 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                 if ok and v.uses:
                     p = position(v.uses[0])
                     ok = p is not None and p[0] is c.blk and not any(
-                        c.n < e.n < p[1] for e in c.blk.ops if e.op != "load" or self.uses_mem(e, c))
+                        c.n < e.n < p[1] for e in c.blk.ops if (e.op != "load" or self.uses_mem(e, c)) and not (self.core_locked and self.destroys(e)))
                 elif ok:
-                    ok = not any(c.n < e.n for e in c.blk.ops if e.op != "load")
+                    ok = not any(c.n < e.n for e in c.blk.ops if e.op != "load" and not (self.core_locked and self.destroys(e)))
                 if ok and self.o["calls"] is True and self.reads_first(v, c):
                     ok = False
                 if not ok:
@@ -2525,6 +2563,20 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                 self.o["each"] ^= 1 << i
             elif k == "later":
                 self.later.add(i)
+
+    def later_operands(self, v):
+        """The calls that come after v in its block's `v && f()`: they're written in the operands behind v's."""
+        def reached(x, out):
+            if x.n not in out:
+                out.add(x.n)
+                for y in x.a:
+                    reached(y, out)
+            return out
+        c, later = v.blk.term[1] if v.blk.term[0] == "cond" else None, set()
+        while c is not None and c.op in ("land", "lor") and v.n not in reached(c.a[1], set()):
+            later |= reached(c.a[1], set()) & self.forced
+            c = c.a[0]
+        return later - reached(c, set()) if c is not None else later
 
     def reads_first(self, v, c) -> bool:
         """Whether the call c, written in its place, would come after a load to its left that comes later:
@@ -2687,6 +2739,11 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.bitfields = {}         # the stores to bit fields (flags())
         self.argblocks = {}         # the parameter blocks on the stack (argblocks.py): a local -> its class
         self.extra = 0
+        self.core_locked = False
+        self.spanned = set()        # the limits of what one_of() found
+        self.tested = {t[1].pc: t[1].imm[0] for b in self.f.blocks if (t := b.term)[0] == "cond" and t[1].op == "cond"
+                       and t[1].imm[1] == "sub" and t[1].imm[0] not in ("eq", "ne") and t[1].a[1].op == "const" and t[1].a[1].imm}
+        self.outlived = set()       # locals whose slot a temporary has after them (webs.py, constructed)
         self.bytes = set()
         self.rematerialized()
         self.statics()
@@ -2700,6 +2757,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.kinds()
         self.counted_loops()
         self.instances()
+        if self.o["corelocks"]:
+            self.core_locks()
         self.successors()
         if self.o["recursed"] and not (self.o["recursion"] and self.o["rejoin"]):
             self.recursed()
@@ -2869,6 +2928,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                 self.clean()
         elif self.o["rvalues"] and built_for_calls(self, False, True):
             self.for_calls = True
+        if self.o["rvalues"] and constructed(self):
+            self.clean()
         if self.o["webs"] and webs(self):
             self.order()
         self.clean()
@@ -2880,6 +2941,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.table_type = None      # the type of a result that a table held
         if self.o["lookups"]:
             lookups(self)
+        if self.core_locked:
+            self.returns_apart()
         self.split_returns()
         self.clean()
         if self.o["flags"]:
@@ -2955,6 +3018,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             tree = self.blocks_of(tree)
         if self.argblocks:
             tree = argblocks.scoped(self, tree)
+        if self.core_locked:
+            tree = self.lock_scopes(tree)
         return tree
 
     def early(self, stmts):
@@ -2977,6 +3042,11 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                 out.append(s)
         return out
 
+    def in_span(self, c) -> bool:
+        """Whether c is `x >= 2 && x <= 4` for the test of one_of(): the source tested the opposite."""
+        return c.op == "land" and all(x.op == "cond" and x.a[1].op == "const" for x in c.a) and [x.imm[0] for x in c.a] == ["hs", "ls"] \
+            and tuple(x.a[1].imm for x in c.a) in self.spanned
+
     @staticmethod
     def bad(c):
         """A comparison clang would have written the other way round (`>= 16` is `> 15` to it):
@@ -2984,22 +3054,67 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         return c.op == "cond" and c.imm[1] == "sub" and c.imm[0] in ("hs", "ls", "ge", "le") \
             and c.a[1].op == "const" and c.a[1].imm != 0
 
+    LAID = {"hs": "lo", "ls": "hi", "ge": "lt", "le": "gt"}
+
+    def as_laid(self, c, x, y, rest):
+        """The `if` of a comparison with a number in the order that its branch tells, None where it tells nothing. clang tests
+        for the way to the arm that isn't next: `if (n < 3) { A } else { B }` is `cmp #2; b.hi B`, `if (n >= 3) { B } else { A }`
+        is `cmp #3; b.lo A`. `cmp #3; b.hs B` with A next is what it makes of a branch to A with B next when it lays A there after
+        all: `if (!(n < 3)) { B } else { A }`."""
+        how = self.tested.get(c.pc) if self.o["laid"] and c.op == "cond" and c.imm[1] == "sub" and c.a[1].op == "const" else None
+        if how is None or any(self.has_break(z) or self.has_continue(z) for z in (x, y, rest)):
+            return None
+        if self.dies(x) and not y and c.imm[0] == how and how not in self.LAID and rest:
+            # the `abort()` isn't next in the source either: `cmp #15; b.hi`
+            k = next((k for k, z in enumerate(rest) if z[0] != "def"), len(rest) - 1) + 1
+            return "whole", [("if", self.negate(c), self.orient(rest[:k]), x), *self.orient(rest[k:])]
+        if any(self.dies(z) for z in (x, y, rest)):
+            return None
+        if how in self.LAID:
+            if c.imm[0] == how:                     # x is the arm that isn't next
+                return ("if", self.not_of(self.negate(c)), x, y)
+            if y:
+                return ("if", self.not_of(c), y, x)
+            if self.leaves(x) and rest and self.leaves(rest := self.orient(rest)):
+                return "whole", [("if", self.not_of(c), rest, []), *x]
+            return None
+        if self.LAID.get(c.imm[0]) == how:          # x is next
+            return ("if", c, x, y)
+        return ("if", self.negate(c), y, x) if y else None
+
+    def not_of(self, c):
+        """`!(c)`, which isn't the opposite comparison to clang."""
+        n = Val("lnot", [c], 4, blk=c.blk)
+        n.pc = c.pc
+        self.all.append(n)
+        c.uses.append(n)
+        return n
+
+    def opposite(self, c):
+        """c negated: `!(x >= 2 && x <= 4)` as it is, which isn't `x < 2 || x > 4` to clang."""
+        return self.not_of(c) if self.in_span(c) else self.negate(c)
+
     def orient(self, stmts):
         out = []
         for i, s in enumerate(stmts):
             if s[0] == "if":
                 c, x, y = s[1], self.orient(s[2]), self.orient(s[3])
-                if self.bad(c) and not self.dies(x):
-                    rest = stmts[i + 1:]
+                if (z := self.as_laid(c, x, y, stmts[i + 1:])) is not None:
+                    if z[0] == "whole":
+                        return [*out, *z[1]]
+                    out.append(z)
+                    continue
+                if (self.bad(c) or self.in_span(c)) and not self.dies(x):
+                    rest, other = stmts[i + 1:], self.opposite(c)
                     if y:
-                        c, x, y = self.negate(c), y, x
+                        c, x, y = other, y, x
                     elif self.leaves(x) and rest:
                         rest = self.orient(rest)
                         if self.leaves(rest) or x[-1] != ("ret", None):
                             if self.leaves(rest):
-                                return [*out, ("if", self.negate(c), rest, []), *x]
+                                return [*out, ("if", other, rest, []), *x]
                         else:
-                            return [*out, ("if", self.negate(c), rest, [])] + (x if len(x) > 1 else [])
+                            return [*out, ("if", other, rest, [])] + (x if len(x) > 1 else [])
                 out.append(("if", c, x, y))
             elif s[0] == "loop":
                 out.append(("loop", self.orient(s[1])))
