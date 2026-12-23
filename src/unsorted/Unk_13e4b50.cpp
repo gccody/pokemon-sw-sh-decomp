@@ -50,8 +50,6 @@ Unk_239a418_Ref<Unk_242f498> Unk_13e4d60(Unk_13e4b50_Cache* cache,
     return Unk_13e4b60(cache, Unk_27f02d0->field_108, name, load, true);
 }
 
-// NON_MATCHING: the name's copy loads its last two fields as one ldp, where the
-// original has two ldr (and the stp); the rest is the same.
 // 0x71013e4d90
 Unk_239a418_Ref<Unk_242f498> Unk_13e4d90(Unk_13e4b50_Cache* cache,
                                          Unk_239a418_Allocator* allocator,
@@ -61,8 +59,6 @@ Unk_239a418_Ref<Unk_242f498> Unk_13e4d90(Unk_13e4b50_Cache* cache,
     return Unk_13e4b60(cache, allocator, found, true, false);
 }
 
-// NON_MATCHING: the name's copy loads its last two fields as one ldp, where the
-// original has two ldr (and the stp); the rest is the same.
 // 0x71013e4ea0
 Unk_239a418_Ref<Unk_242f498> Unk_13e4ea0(Unk_13e4b50_Cache* cache, const Unk_5cfaf0_Name& name) {
     Unk_239a418_Ref<Unk_13a2960_Table> table = Unk_13e4580_GetTable();

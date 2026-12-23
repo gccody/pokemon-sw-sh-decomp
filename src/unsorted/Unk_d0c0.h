@@ -59,7 +59,7 @@ public:
         : field_0(other.field_0),
           field_8(other.field_8),
           field_10(other.field_10),
-          field_18(other.field_18) {
+          field_18(other.String()) {
         if (field_18)
             static_cast<Unk_239a4f8*>(field_18)->vf3();
     }
@@ -88,6 +88,9 @@ public:
     }
 
     bool operator==(const Unk_5cfaf0_Name& other) const { return field_0 == other.field_0; }
+
+    // The string object that keeps the characters alive.
+    Unk_2399470* String() const { return field_18; }
 
     u64 field_0;
     const char* field_8;
