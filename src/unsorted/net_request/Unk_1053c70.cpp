@@ -156,25 +156,14 @@ inline void Unk_1053c70_Destroy(T* owner) {
 
 // The step at the front is done: it goes, and the next one starts. Each
 // instance has one caller (TU-local, so that clang inlines it there).
-//
-// NON_MATCHING (its ten callers): only the path for the last step. There the
-// original keeps the size it tested (`cmp x8, #1`) in its registers: the end
-// is `add x21, x20, x8, lsl #3` and the new size `sub x8, x8, #1`. Here GVN
-// propagates `size == 1` along that edge, so the end is `add x21, x20, #8`
-// and the size a `mov w9, #1` (four bytes more). The loop, the reloads after
-// it and the rest are the same. Not given by: an erase that takes the position
-// (the end then matches, not the size), a loop on pointers or indices with
-// `<`, a counted loop, an end one before the last.
 template <class T>
 static void Unk_1053c70_Next(T* owner) {
     Unk_23a45c8_Array& steps = owner->field_b0;
-    if (steps.field_48 == 0)
+    Unk_239a418_Ref<Unk_239a418>* first = steps.begin();
+    if (first == steps.end())
         return;
-    Unk_239a418_Ref<Unk_239a418>* first = steps.field_40;
-    std::move(first + 1, first + steps.field_48, first);
-    (steps.field_40 + steps.field_48 - 1)->~Unk_239a418_Ref();
-    --steps.field_48;
-    if (first == steps.field_40 + steps.field_48) {
+    first = steps.erase(first);
+    if (first == steps.end()) {
         Unk_1053c70_SetState(owner, 3);
         if (owner->field_120)
             owner->field_120();
@@ -244,7 +233,6 @@ Unk_240b590::~Unk_240b590() {
 }
 
 // 0x7101053f20 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_1053f20(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240b590*>(owner));
 }
@@ -297,7 +285,6 @@ Unk_240b8a8::~Unk_240b8a8() {
 }
 
 // 0x7101056680 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_1056680(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240b8a8*>(owner));
 }
@@ -350,7 +337,6 @@ Unk_240bb98::~Unk_240bb98() {
 }
 
 // 0x7101058900 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_1058900(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240bb98*>(owner));
 }
@@ -403,7 +389,6 @@ Unk_240d478::~Unk_240d478() {
 }
 
 // 0x7101084ff0 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_1084ff0(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240d478*>(owner));
 }
@@ -456,7 +441,6 @@ Unk_240db78::~Unk_240db78() {
 }
 
 // 0x7101088fc0 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_1088fc0(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240db78*>(owner));
 }
@@ -509,7 +493,6 @@ Unk_240e5d8::~Unk_240e5d8() {
 }
 
 // 0x710108f7f0 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_108f7f0(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240e5d8*>(owner));
 }
@@ -562,7 +545,6 @@ Unk_240ead8::~Unk_240ead8() {
 }
 
 // 0x71010926e0 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_10926e0(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240ead8*>(owner));
 }
@@ -615,7 +597,6 @@ Unk_240f778::~Unk_240f778() {
 }
 
 // 0x710109a420 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_109a420(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_240f778*>(owner));
 }
@@ -668,7 +649,6 @@ Unk_2415038::~Unk_2415038() {
 }
 
 // 0x71010d7cb0 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_10d7cb0(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_2415038*>(owner));
 }
@@ -721,7 +701,6 @@ Unk_2417000::~Unk_2417000() {
 }
 
 // 0x71010ee8f0 (slot 7)
-// NON_MATCHING: see Unk_1053c70_Next.
 void Unk_10ee8f0(Unk_1050c60_Owner* owner) {
     Unk_1053c70_Next(reinterpret_cast<Unk_2417000*>(owner));
 }

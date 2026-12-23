@@ -37,6 +37,16 @@ struct Unk_23a45c8_Array {
             field_0.deallocate(field_40, field_50);
     }
 
+    Unk_239a418_Ref<Unk_239a418>* begin() { return field_40; }
+    Unk_239a418_Ref<Unk_239a418>* end() { return field_40 + field_48; }
+    // Moves the elements after `position` down and destroys the last one.
+    Unk_239a418_Ref<Unk_239a418>* erase(Unk_239a418_Ref<Unk_239a418>* position) {
+        std::move(position + 1, end(), position);
+        (end() - 1)->~Unk_239a418_Ref();
+        --field_48;
+        return position;
+    }
+
     Unk_23a45c8_Allocator field_0;
     Unk_239a418_Ref<Unk_239a418>* field_40;
     u64 field_48;  // its size
