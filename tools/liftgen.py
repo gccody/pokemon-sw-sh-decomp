@@ -52,6 +52,7 @@ from lift.newarrays import with_arrays  # noqa: E402
 from lift.nexreads import with_reads  # noqa: E402
 from lift.outcomes import dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
+from lift.oneexit import oneexit  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
@@ -62,6 +63,7 @@ from lift.templates import Instances  # noqa: E402
 from lift.holders import held  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.refs import CLASS, COUNT  # noqa: E402
+from lift.twice import twice  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
 from lift.made import with_made  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
@@ -69,6 +71,7 @@ from lift.rows import with_rows  # noqa: E402
 from lift.spelled import spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, OWN, OWN_TEXT, SIZE as VECTOR_SIZE, from_itself, unvector, vector_members  # noqa: E402
+from lift.views import FIND, views  # noqa: E402
 
 ENV: Env | None = None
 SYMS = None
@@ -129,6 +132,12 @@ VARIANTS = [
     {"bytes": False},
     {"undup": False},
     {"handles": False},
+    {"views": False},
+    {"twice": 1},
+    {"twice": 2},
+    {"one": 1},
+    {"one": 2},
+    {"one": 3},
     {"neat": False, "orient": False},
     {"pre": False},
     {"tails": False},
@@ -431,8 +440,14 @@ def lift(addr: int, opts=None):
                 r = with_assignments(*r)
             if opts.get("owned", True):
                 r = with_references(*r, opts.get("owned", True))
+            if opts.get("views", True):
+                r = with_lookups(*r)
             if opts.get("ors"):
                 r = r[0], with_joined(r[1], opts["ors"])
+            if opts.get("twice"):
+                r = r[0], twice(r[1], opts["twice"])
+            if opts.get("one"):
+                r = r[0], oneexit(r[1], opts["one"])
             if opts.get("posts"):
                 r = r[0], posts(r[1])
             if opts.get("dos", True):
@@ -553,6 +568,15 @@ def with_references(decls, func: str, how):
             if nm not in func:
                 del decls.structs[nm]
                 decls.types.discard(nm)
+    return decls, func
+
+
+def with_lookups(decls, func: str):
+    """The function with the views it finds by name found by `std::find_if` (lift/views.py)."""
+    func, found = views(func)
+    if found:
+        decls.raw |= {"Unk_239a418_Count": COUNT, "Unk_HashedName": FIND}
+        decls.includes |= {"<algorithm>", "<vector>"}
     return decls, func
 
 

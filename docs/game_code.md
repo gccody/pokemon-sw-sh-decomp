@@ -5090,6 +5090,14 @@ References and what's made to be held by one:
 - **Null handles** (`tools/lift/handles.py`, off with `{"handles": False}`). `h ? h->Lock() : Ref<T>()` clears the
   result's slot when `h` is null, and clang copies what follows for that null pointer: its members are accesses near
   zero (`mov w8, #0x60; str w9, [x8]`). The copy is cut off and the null way goes on behind the call.
+- **Views found by name** (`tools/lift/views.py`, off with `{"views": False}`). `View_Top`'s lookup inlined is
+  `std::find_if` over the frame's vector of views, with the name captured **by value**: the name's other members and its
+  destructor are gone from the code, but only with them does the empty vector's path look at the vector's end again, as the
+  original does. The hash is all that's left of the name (`Unk_HashedName(0x2651d5ef7b32db44)`).
+- **One statement for several tests** (`tools/lift/twice.py`, `{"twice": 1}` or `2`). `if (a1 == 2) f(); else if (a1 == 3)
+  f();` keeps two compares where `a1 == 2 || a1 == 3` becomes `(a1 | 1) == 3`; clang merges the calls after that.
+- **One `return`** (`tools/lift/oneexit.py`, `{"one": 1}` to `3`): a `result` that the branches set, for functions that
+  keep branches where a `return` in each arm gives `csel`s.
 - **Loops that count** (`tools/lift/counted.py`, `{"counted": True}` or a type). clang tests at the end, counts in
   words and compares with `!=`; `for (u8 i = 0; i < n; ++i)` puts the step last and gives the variable the type its
   test is made in. The small changes of a near miss also try a condition's tests in other orders (`operands`).
