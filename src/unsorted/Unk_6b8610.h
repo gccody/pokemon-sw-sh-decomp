@@ -22,6 +22,11 @@ struct Unk_6b8610_Iter {
     T* ptr;
 };
 
+// Moves a table to `start`, with room for `capacity`, and makes `count`
+// elements at `pos` from `value`.
+using Unk_6b8610_Reallocate =
+    void(void* table, void* start, u64 capacity, void* pos, u64 count, void* value);
+
 template <class T>
 struct Unk_6b8610_Table {
     // Moves [first, last) to `out`: the end of where they went.
@@ -94,6 +99,47 @@ struct Unk_6b8610_Table {
         } else {
             Reallocate(NextCapacity(1), data + size, 1, value);
         }
+    }
+
+    // The same for elements that aren't copied with memmove: the full case ends in
+    // a function of its own (src/gflib3/Unk_5ca410.h's Unk_Insert).
+    template <class V>
+    __attribute__((always_inline)) void PushBackWith(V&& value, Unk_6b8610_Reallocate* reallocate) {
+        T* data = m_data;
+        u64 size = m_size;
+        if (__builtin_expect(size < m_capacity, 1)) {
+            Construct(data + size, static_cast<V&&>(value));
+            ++m_size;
+        } else {
+            u64 capacity = NextCapacity(1);
+            T* pos = data + size;
+            reallocate(this, m_allocator.allocate(capacity), capacity, pos, 1,
+                       const_cast<void*>(static_cast<const void*>(&value)));
+        }
+    }
+
+    // The same, with the new element returned.
+    template <class V>
+    __attribute__((always_inline)) T& EmplaceBackWith(V&& value,
+                                                      Unk_6b8610_Reallocate* reallocate) {
+        T* pos = m_data + m_size;
+        if (__builtin_expect(m_size < m_capacity, 1)) {
+            Construct(pos, static_cast<V&&>(value));
+            ++m_size;
+            return *pos;
+        }
+        ptrdiff_t index = pos - m_data;
+        u64 capacity = NextCapacity(1);
+        reallocate(this, m_allocator.allocate(capacity), capacity, pos, 1,
+                   const_cast<void*>(static_cast<const void*>(&value)));
+        return m_data[index];
+    }
+
+    // Makes `p` from `value` with the allocator current.
+    template <class V>
+    void Construct(T* p, V&& value) {
+        Unk_2771620_Scope scope(m_allocator.field_0);
+        ::new (p) T(static_cast<V&&>(value));
     }
 
     Unk_bb0bd0_Allocator<T> m_allocator;
