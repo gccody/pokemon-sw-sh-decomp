@@ -4929,6 +4929,43 @@ References and what's made to be held by one:
 - **A static flag** (by hand so far). `ldrb w8, [flag]; tbz w8, #0` with the other way at the function's end is a file's own
   `static bool` that only gets one value besides its first: LLVM made it an `i1`. In place of `extern u8` and `& 1` the text
   needs the flag's definition and the function that sets it, i.e. the whole file.
+- **Packed bit fields** (`tools/lift/packed.py`). A load of four bytes and one
+  of the fifth, put together, are the 40 bits of a `struct
+  __attribute__((packed))`; both parts of its stores become the fields' own.
+- **Switches without a jump table** (`tools/lift/trees.py`). Tests of a value
+  that was rotated are a switch whose cases are the same distance from each
+  other. A chain of tests of a `u16` that uses the sign after its first test
+  is `switch (static_cast<s16>(a1))`. Tests for constants in the order clang
+  makes of a switch (ascending, but the last one changed places) are tried as
+  one (`{"chains": True}`).
+- **An argument inside its object**: an argument that's only used with one
+  negative offset, or as `a0 - 0x20`, is a member of what starts there
+  (`{"rebased": "number"}`: the subtraction made of numbers).
+- **Searches in lists** (`tools/lift/finds.py`, `{"finds": True}`). An inlined
+  `Find` returns null for an empty hash table and at the list's end, and clang
+  sends each way straight to what follows. They go through one test of the
+  result again, and `x - x / n * n` is `x % n`, a local where it was computed
+  before the table was read.
+- **Floats that are only passed on** (`tools/lift/floats.py`). `mov v8.16b,
+  v0.16b` doesn't say what the call returned: a `float`, unless something
+  reads it as a `double`.
+- **Arrays that are members** (`tools/lift/rows.py`, `{"rows": True}`).
+  `add x9, x21, x8, lsl #4 ; ldr w8, [x9, #0x38]` is `p->field_30[i].field_8`;
+  with a pointer to the array's start, its offset is added first.
+- **Locals with a constructor** (`tools/lift/made.py`). Constants stored before
+  the rest, `mov w9, #0xff ; str x0, [sp] ; ... strb w9, [sp, #0x18]`, are a
+  constructor's initialisers, and the assignments after it are the function's
+  (`{"made": "object"}`) or, for an argument by value, those of a constructor
+  with a parameter (`{"made": "value"}`).
+- **Words in registers that were moved whole** (`{"halved": True}`): `mov x21,
+  x2` and only `w21` read after it is a struct of four bytes passed by value,
+  whose variable has 32 bits.
+- **Other spellings** (`tools/lift/spelled.py`, `{"spelled": name}`): a pass
+  over the finished text for each, tried where it changes something, like the
+  end of a pool's chunk computed as a number, or one store through a pointer
+  that an `if` chose as a store in each of its arms, or an element's address
+  from its array and index where two arrays shared the offset, or the size of
+  what's allocated as a local, computed before the pool's number is read.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose

@@ -9,6 +9,10 @@ cases, with tests for one constant and jump tables at their ends:
     case 41: ... case 48: ...
     default: ...
 
+Cases that are the same distance from each other, a power of two, are first moved next to each other: the value less
+its lowest case is rotated, and that is what's tested. And a chain of tests of a 16-bit value, one of which has it with
+its sign (`and w8, w1, #0xffff ; cmp ; b.eq ; sxth w8, w1 ; cmp`), is a switch's: an `if` always compares it the first way.
+
 `Trees` (a part of shape.py's `Shaper`) finds what every value of x leads to
 and makes one switch of the tests again. Without a comparison that halves
 them, tests for constants stay the ifs they may have been."""
@@ -84,10 +88,96 @@ class Trees:
         yes, no = meet(ranges, yes), without(ranges, yes, size)
         return list(zip(b.succ, (no, yes) if cc == "ne" else (yes, no)))
 
-    def trees(self):
+    def turned(self, x):
+        """(y, the value of y for one of x) of an x that is y less the lowest case, rotated."""
+        if x.op != "ror" or self.resolve(x.a[1]).op != "const":
+            return None
+        n, bits, y, low = self.resolve(x.a[1]).imm, 8 * x.w, self.resolve(x.a[0]), 0
+        if y.op == "add" and self.resolve(y.a[1]).op == "const":
+            low, y = -self.resolve(y.a[1]).imm, self.resolve(y.a[0])
+        return y, lambda v: ((v << n | v >> bits - n) + low) & (1 << bits) - 1
+
+    def turn_back(self, b):
+        """The switch on a rotated value as one on the value."""
+        x = self.resolve(b.term[1])
+        x = self.resolve(x.a[0]) if x.op == "zext" else x
+        if (t := self.turned(x)) is not None:
+            cases = b.cases.items() if isinstance(b.cases, dict) else enumerate(b.cases)
+            b.cases = {t[1](v): k for v, k in cases if k != b.default}
+            b.term = ("switch", t[0])
+            self.treed = True
+
+    def half_tested(self, b):
+        """(the value, whether with its sign, the constant, where it's equal, where it isn't) of a test of a 16-bit value."""
+        t = self.compared_to(b)
+        if t is None or t[1] not in ("eq", "ne"):
+            return None
+        x = t[0]
+        signed = x.op == "sext" and x.imm == 16
+        if not signed and not (x.op == "and" and self.resolve(x.a[1]).op == "const" and self.resolve(x.a[1]).imm == 0xFFFF):
+            return None
+        y = self.resolve(x.a[0])
+        return (x, y, signed, t[2] & 0xFFFF, *(b.succ if t[1] == "eq" else b.succ[::-1]))
+
+    def halfword_switch(self, h):
+        """Joins a chain of such tests from h on."""
+        chain, b = [], h
+        while (t := self.half_tested(b)) is not None and (b is h and not chain or b.pred == [chain[-1][0]] and not b.phis and not b.ops):
+            if chain and not self.one_value(t[1], chain[0][2]):
+                break
+            chain.append((b, t[0], *t[1:]))
+            b = t[5]
+        signed = next((c[1] for c in chain if c[3]), None)
+        leaves = [c[5] for c in chain]
+        if len(chain) < 2 or signed is None or all(c[3] for c in chain) or b in leaves or len(set(leaves)) != len(leaves):
+            return
+        for c in chain[1:]:
+            c[5].pred[c[5].pred.index(c[0])] = h
+            self.f.blocks.remove(c[0])
+        b.pred[b.pred.index(chain[-1][0])] = h
+        h.term, h.succ = ("switch", signed), sorted([*leaves, b], key=lambda s: s.idx)
+        h.default = h.succ.index(b)
+        h.cases = {c[4]: h.succ.index(c[5]) for c in chain}
+        self.treed = True
+        self.clean()
+
+    def swapped(self, h, x):
+        """Whether h starts a chain of tests for constants as clang makes one of a switch: in order, but for the last
+        one, which has changed places with the one whose block comes next."""
+        found, last, b, size = [], h, h, 1 << 8 * x.w
+        while (t := self.compared_to(b)) is not None and t[1] in ("eq", "ne") and self.one_value(t[0], x) and (
+                b is h and not found or b.pred == [last] and not b.phis and not any(v.op != "load" or v.uses for v in b.ops)):
+            found.append(t[2] & size - 1)
+            last, b = b, b.succ[t[1] == "eq"]
+        want = sorted(found)
+        i = next((i for i, (v, w) in enumerate(zip(found, want)) if v != w), None)
+        if i is None:
+            return False
+        want[i], want[-1] = want[-1], want[i]
+        return found == want
+
+    def chains(self):
+        """Makes switches of the chains in a switch's order, before the tests of one value are moved together."""
         for h in list(self.f.blocks):
             t = self.compared_to(h) if h in self.f.blocks else None
-            if t is not None:
+            if t is not None and self.swapped(h, t[0]):
+                self.chained = True
+                if self.o["chains"]:
+                    self.tree_of(h, t[0], True, True)
+
+    def trees(self):
+        for h in list(self.f.blocks):
+            if h in self.f.blocks and h.term[0] == "cond":
+                self.halfword_switch(h)
+            elif h.term[0] == "switch" and h.default is not None:
+                self.turn_back(h)
+        for h in list(self.f.blocks):
+            t = self.compared_to(h) if h in self.f.blocks else None
+            if t is not None and self.turned(t[0]) is not None:
+                self.tree_of(h, t[0], sure=True)
+                if h.term[0] == "switch":
+                    self.turn_back(h)
+            elif t is not None:
                 self.tree_of(h, t[0], t[1] in ("eq", "ne"))
         for b in self.f.blocks:         # `switch (x & 0xffffffff)`: clang tests 32 bits, but the `and` stays
             x = self.resolve(b.term[1]) if b.term[0] == "switch" else None
@@ -95,7 +185,7 @@ class Trees:
             if y is not None and y.op == "and" and y.w == 8 and self.resolve(y.a[1]).op == "const" and self.resolve(y.a[1]).imm == 0xFFFFFFFF:
                 b.term = ("switch", y)
 
-    def tree_of(self, h, x, chain=False):
+    def tree_of(self, h, x, chain=False, sure=False):
         """Joins the tests of x from h on. A chain of tests for one constant each is a switch only if
         the frame tells the order of its cases: all pass an object by value."""
         size = 1 << 8 * x.w
@@ -114,13 +204,13 @@ class Trees:
                     ways = leaves.setdefault(s, ([], []))
                     ways[0].append(b)
                     ways[1].extend(rs)
-        if tests < 3 or any(s in inner for s in leaves):
+        if tests < 3 - sure or any(s in inner for s in leaves):
             return
         wide = [s for s, (_, rs) in leaves.items() if sum(hi - lo + 1 for lo, hi in rs) > MOST]
-        if len(wide) != 1 or not chain and len(leaves[wide[0]][0]) < 2 or not all(
+        if len(wide) != 1 or not chain and not sure and len(leaves[wide[0]][0]) < 2 or not all(
                 self.same_phi(s, ps[0], p) for s, (ps, _) in leaves.items() for p in ps[1:]):
             return
-        if chain and any(self.top(s, None) is None for s in leaves if s is not wide[0]):
+        if chain and not sure and any(self.top(s, None) is None for s in leaves if s is not wide[0]):
             return
         succ = sorted(leaves, key=lambda s: s.idx)
         for s, (ps, _) in leaves.items():
@@ -130,6 +220,7 @@ class Trees:
                     del p.a[i]
             s.pred[s.pred.index(ps[0])] = h
         h.term, h.succ, h.default = ("switch", x), succ, succ.index(wide[0])
+        self.treed = True
         h.cases = {n: succ.index(s) for s, (_, rs) in leaves.items() if s is not wide[0] for lo, hi in rs for n in range(lo, hi + 1)}
         for b in inner - {h}:
             self.f.blocks.remove(b)

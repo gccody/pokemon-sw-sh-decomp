@@ -271,7 +271,7 @@ def lines_changed(lines, start: int):
                 new = [re.sub(r"= (true|false);", lambda v: f"= {int(v[1] == 'true')};", y) if k in at else y for k, y in enumerate(lines[i:max(at) + 1], i)]
                 new[0] = f"{m[1]}s32 {m[2]};"
                 put(i, max(at) + 1, new)
-    for put_ in (results, groups, summed, entries, tails, starts, exits, valued):
+    for put_ in (results, groups, summed, grouped, entries, tails, starts, exits, valued):
         out += put_(lines, start)
     return [("lines", *x) for x in out if x[1] != x[2]]
 
@@ -332,6 +332,18 @@ def summed(lines, start: int):
     at = [i for i, (x, y) in enumerate(zip(lines, every_)) if x != y]
     if len(at) > 1:
         out.append((at[0], tuple(lines[at[0]:at[-1] + 1]), tuple(every_[at[0]:at[-1] + 1])))
+    return out
+
+
+def grouped(lines, start: int):
+    """`a - b - c` as `a - (b + c)` and `a + b + c` as `a + (b + c)`: clang subtracts one by one again, but reads c before."""
+    out = []
+    for i, x in enumerate(lines):
+        for m in re.finditer(r" ([-+]) ", x) if i >= start else ():
+            a, b = term(x, m.start() - 1, -1), term(x, m.end(), 1)
+            left, right, before = x[a:m.start()], x[m.end():b], x[:a]
+            if left and right and before.endswith(f" {m[1]} ") and not left.startswith("("):
+                out.append((i, (x,), (f"{before}({left} + {right}){x[b:]}",)))
     return out
 
 
