@@ -4718,6 +4718,9 @@ References and what's made to be held by one:
   With the cast (`{"raw_memory": True}`) it does. A null path with a copy of the constructor (`mov x0, xzr ; bl
   Base::Base()`, often up to a trap) is LLVM's call site splitting: the pointer that was tested is the very one
   the constructor is called with, a `T*` of the class that is made (`{"raw_memory": "own"}`).
+- **The number of elements between two addresses** (`distances.py`). `asr` and `mul` by the inverse of an odd
+  number is the difference of two pointers to elements of that size. Written with integers it is a product like
+  any other, whose constant clang puts elsewhere or makes negative (`{"distances": False}`).
 - **The order of a constructor's statements** (`arranged.py`). Members with initialisers of their own, those of a
   parent whose vptrs were dead and assignments in the body aren't in the order of their offsets, and the code shows
   little of it. From the near misses `arrange` moves one statement at a time and keeps what helps. It does the
