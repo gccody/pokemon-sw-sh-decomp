@@ -34,9 +34,8 @@ void Unk_158cdc0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_158cee0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_158cf90_update();
 void Unk_158cfa0_update();
-void Unk_158cfb0(void*, void*);
+void Unk_158cfb0(u64, u64);
 void Unk_158d020_update();
-void Unk_158d030(void*, void*);
 void Unk_158d0a0();
 void Unk_158d1f0(void*, void*);
 void Unk_158d300(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
@@ -48,7 +47,7 @@ void Unk_158d680(void*, void*);
 void Unk_158d6f0(void*, void*);
 void Unk_158d760(void*, void*);
 void Unk_158d8a0_update();
-void Unk_158d8b0(void*, void*);
+void Unk_158d8b0(u64, u64);
 void Unk_158d920(void*, void*);
 void Unk_158d9c0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_158da60_update();
@@ -68,10 +67,9 @@ void Unk_158e270(void*, void*);
 void Unk_158e370(void*, void*);
 void Unk_158e480_update();
 void Unk_158e490_update();
-void Unk_158e4a0(void*, void*);
 void Unk_158e510(void*, void*);
 void Unk_158e610_update();
-void Unk_158e620(void*, void*);
+void Unk_158e620(u64, u64);
 void Unk_158e800(void*, void*);
 void Unk_158e900(void*, void*);
 void Unk_158e9d0_update();
@@ -89,7 +87,7 @@ void Unk_15a3b70_update();
 void Unk_15a3c50(void*, void*);
 void Unk_15a3d20(void*, void*);
 void Unk_15a3df0_update();
-void Unk_15a3e00(void*, void*);
+void Unk_15a3e00(u64, u64);
 void Unk_15a3e90_update();
 void Unk_15a3ea0();
 void Unk_15a3fc0();
@@ -107,7 +105,7 @@ void Unk_15a4a80(void*, void*);
 void Unk_15a4b50(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_15a4be0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_15a4c70(void*, void*);
-void Unk_15a4d00(void*, void*);
+void Unk_15a4d00(u64, u64);
 void Unk_15af680(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_15af720_update();
 void Unk_15af730(void*, void*);
@@ -566,78 +564,6 @@ bool Unk_15776d0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ct
             return true;
         }
         Unk_27f20d8.m_handlers[5] = Unk_158d020_update;
-        if (!self->m_canDefer || !Unk_1630b90(self, 0x10)) {
-            return Unk_162f1a0(self, ctx, &msg);
-        }
-    }
-    return Unk_162f1a0(self, ctx, &msg);
-}
-
-// 0x7101577970
-bool Unk_1577970(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const nn::nex::qVector<Unk_158a0f0>& arg3, const bool& arg4, void* arg5) {
-    nn::nex::Message msg;
-    {
-        Unk_ScopedCoreLock lock;
-        msg.Unk_1630b10(self->m_protocolId, true);
-        if (!Unk_1630a20(&msg, ctx)) {
-            return false;
-        }
-        msg.Unk_1630a90(0x27);
-        WriteContainer(&msg, arg2);
-        if (msg.m_error) {
-            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
-            return true;
-        }
-        WriteContainer(&msg, arg3, Unk_158a0f0_write);
-        if (msg.m_error) {
-            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
-            return true;
-        }
-        Unk_15c8ca0_write(&msg, arg4);
-        if (msg.m_error) {
-            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
-            return true;
-        }
-        if (ctx != nullptr) {
-            Unk_1630ac0(ctx, arg5);
-        }
-        Unk_27f20d8.m_handlers[38] = reinterpret_cast<void (*)()>(Unk_158e4a0);
-        if (!self->m_canDefer || !Unk_1630b90(self, 0x10)) {
-            return Unk_162f1a0(self, ctx, &msg);
-        }
-    }
-    return Unk_162f1a0(self, ctx, &msg);
-}
-
-// 0x7101577d20
-bool Unk_1577d20(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const nn::nex::qVector<Unk_158a2d0>& arg3, const bool& arg4, void* arg5) {
-    nn::nex::Message msg;
-    {
-        Unk_ScopedCoreLock lock;
-        msg.Unk_1630b10(self->m_protocolId, true);
-        if (!Unk_1630a20(&msg, ctx)) {
-            return false;
-        }
-        msg.Unk_1630a90(0x7);
-        WriteContainer(&msg, arg2);
-        if (msg.m_error) {
-            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
-            return true;
-        }
-        WriteContainer(&msg, arg3, Unk_158a2d0_write);
-        if (msg.m_error) {
-            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
-            return true;
-        }
-        Unk_15c8ca0_write(&msg, arg4);
-        if (msg.m_error) {
-            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
-            return true;
-        }
-        if (ctx != nullptr) {
-            Unk_1630ac0(ctx, arg5);
-        }
-        Unk_27f20d8.m_handlers[6] = reinterpret_cast<void (*)()>(Unk_158d030);
         if (!self->m_canDefer || !Unk_1630b90(self, 0x10)) {
             return Unk_162f1a0(self, ctx, &msg);
         }
