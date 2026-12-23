@@ -1,6 +1,9 @@
 // Scope: common
 #include "unsorted/Unk_14f5fb0.h"
+
 #include <math.h>
+
+#include <algorithm>
 
 s32 Unk_14f5e30(const Unk_14f5fb0* self);
 s32 Unk_14f5ea0(const Unk_14f5fb0* self, const Unk_14f5fb0_Pair* pos);
@@ -11,8 +14,6 @@ static inline s32 startLine(const Unk_14f5fb0* self) {
     return Unk_14f5fb0_major(*self, start);
 }
 
-// NON_MATCHING: register allocation: the quotient/remainder registers of the inlined
-// position() diamonds are swapped (w13/w14, w15/w16); instructions and order match.
 // 0x71014f5c70
 bool Unk_14f5c70(const Unk_14f5fb0* self, const Unk_14f5fb0_Pair* pos) {
     s32 step = Unk_14f5fb0_major(*self, *pos);
@@ -25,13 +26,10 @@ bool Unk_14f5c70(const Unk_14f5fb0* self, const Unk_14f5fb0_Pair* pos) {
     line = startLine(self);
     last = Unk_14f5e30(self);
     s32 index = Unk_14f5ea0(self, pos);
-    if (step > 0 && line == last - 1) {
-        return self->field_10 == self->field_c && index >= self->field_8;
-    }
-    return false;
+    bool past = index >= self->field_8;
+    return step > 0 && line == last - 1 && self->field_10 == self->field_c && past;
 }
 
-// NON_MATCHING: register allocation: w9/w10 swapped in the position() diamond.
 // 0x71014f5e30
 s32 Unk_14f5e30(const Unk_14f5fb0* self) {
     if (self->field_c > 0) {
@@ -57,7 +55,6 @@ s32 Unk_14f5f10(void* self, u32 minor, u32 major) {
     return minor + Unk_14f5fb0_lineSize(*static_cast<const Unk_14f5fb0*>(self)) * major;
 }
 
-// NON_MATCHING: register allocation: w9/w10 swapped in the position() diamond.
 // 0x71014f5f30
 bool Unk_14f5f30(const Unk_14f5fb0* self, const Unk_14f5fb0_Pair* delta) {
     Unk_14f5fb0_Pair start = Unk_14f5fb0_position(*self, self->field_14);
@@ -158,18 +155,18 @@ s32 Unk_14f6320(const Unk_14f5fb0* self, const Unk_14f5fb0_Pair* pos) {
     return Unk_14f5fb0_index(*self, *pos);
 }
 
-// NON_MATCHING: the original loads field_20/field_24 in two branches before a single
-// sdiv; this selects the address and loads once.
+// The line of the page that the item at `index` is on, with `lineSize` items per line.
+static inline s32 pageLine(const Unk_14f5fb0* self, s32 index, s32 lineSize) {
+    s32 line = index / lineSize - self->field_18;
+    return std::max(std::min(self->field_c, line), 0);
+}
+
 // 0x71014f6350
 s32 Unk_14f6350(const Unk_14f5fb0* self, s32 index) {
-    s32 line = index / Unk_14f5fb0_lineSize(*self) - self->field_18;
-    if (line > self->field_c) {
-        line = self->field_c;
+    if (self->field_28 != 0) {
+        return pageLine(self, index, self->field_24);
     }
-    if (line < 0) {
-        line = 0;
-    }
-    return line;
+    return pageLine(self, index, self->field_20);
 }
 
 // 0x71014f6390
