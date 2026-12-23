@@ -1,0 +1,89 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+
+struct Unk_239a418;
+struct Unk_239a498;
+struct Unk_2445a38;
+struct Unk_f71af0_S0 {
+    u8 _0[0x142];
+    bool field_142;
+};
+PKMN_OFFSET_ASSERT(Unk_f71af0_S0, field_142, 0x142);
+struct Unk_f71af0_Self_78_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_f71af0_Self_70_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_f71af0_Self_70;
+struct Unk_f71af0_Self_78;
+struct Unk_f71af0_Self {
+    u64 _0[0xa];
+    u64 field_50;
+    u8 _58[0x18];
+    Unk_f71af0_Self_70* field_70;
+    Unk_f71af0_Self_78* field_78;
+};
+PKMN_OFFSET_ASSERT(Unk_f71af0_Self, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_f71af0_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_f71af0_Self, field_78, 0x78);
+struct Unk_f71af0_Self_78 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_f71af0_Self_78, field_48, 0x48);
+struct Unk_f71af0_Self_70 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_f71af0_Self_70, field_48, 0x48);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
+
+// 0x7100f71af0
+void Unk_f71af0(Unk_239a418* a0, bool a1) {
+    Unk_f71af0_Self* self = reinterpret_cast<Unk_f71af0_Self*>(a0);
+    void* p0 = &self->field_50;
+    if (Unk_61a530<Unk_2445a38>(static_cast<Unk_239a498*>(p0))) {
+        reinterpret_cast<Unk_f71af0_S0*>(reinterpret_cast<u64>(p0) - 0x50)->field_142 = false;
+    }
+    Unk_f71af0_Self_78* p1 = self->field_78;
+    if (p1 != nullptr) {
+        reinterpret_cast<Unk_f71af0_Self_78_48*>(&p1->field_48)->vf2();
+        reinterpret_cast<Unk_f71af0_Self_78_48*>(&p1->field_48)->vf3();
+        Unk_f71af0_Self_78* p2 = self->field_78;
+        if (p2 != nullptr) {
+            reinterpret_cast<Unk_f71af0_Self_78_48*>(&p2->field_48)->vf2();
+        }
+        Unk_f71af0(reinterpret_cast<Unk_239a418*>(p2), true);
+        if (p2 != nullptr) {
+            reinterpret_cast<Unk_f71af0_Self_78_48*>(&p2->field_48)->vf3();
+        }
+    }
+    if (!a1) {
+        return;
+    }
+    Unk_f71af0_Self_70* p3 = self->field_70;
+    if (p3 == nullptr) {
+        return;
+    }
+    reinterpret_cast<Unk_f71af0_Self_70_48*>(&p3->field_48)->vf2();
+    reinterpret_cast<Unk_f71af0_Self_70_48*>(&p3->field_48)->vf3();
+    Unk_f71af0_Self_70* p4 = self->field_70;
+    if (p4 != nullptr) {
+        reinterpret_cast<Unk_f71af0_Self_70_48*>(&p4->field_48)->vf2();
+    }
+    Unk_f71af0(reinterpret_cast<Unk_239a418*>(p4), true);
+    if (p4 == nullptr) {
+        return;
+    }
+    reinterpret_cast<Unk_f71af0_Self_70_48*>(&p4->field_48)->vf3();
+}
