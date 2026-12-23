@@ -5207,6 +5207,10 @@ References and what's made to be held by one:
   distances, become the loop; the last round may be merged with the function's end (`if (!f(4)) return false; return true;`), and the
   first one reads `f(self)` where the others are `f(&self->field_10)`. Members that the loop goes through are declared as an array:
   `(&self->field_10)[i]` costs an `add` of its own.
+- **Conditions of a few equal tests** (`chained` in `tools/lift/unrolled.py`, `{"chained": True}`): `if (l0.field_0 == 0 && l0.field_10 == 0 &&
+  l0.field_20 == 0)` was such a loop with a `break` or `return` in it.
+- **A member that's read again in one arm** (`tools/lift/reloads.py`, `{"reloads": True}`): `p3 = c ? self->field_30 (read anew) : p1`, p1 the
+  same member read before the `if`, is one read behind the `if`: `if (c) { f(p1); } T* p3 = self->field_30;`.
 - **`bl g; and w0, w0, #1; ret`** for a `bool g()`: the function returns a `u32`. As a `bool` it would end in `b g`. In the same way `bl g` with
   an epilogue behind it is a narrower result than g's (`tools/lift/untailed.py`), also where only g's callers show that g returns a `u32`.
 - **Eight bytes below the saved registers** (`spare` in `tools/lift/ir.py`): a frame of 0x100 bytes or more in a function that uses x19 to x28

@@ -6641,8 +6641,69 @@ SELF_OF_INTS = "struct Unk_1_Self {\n    s32 field_0;\n    s32 field_4;\n    s32
 SELF_IS_A0 = "    Unk_1_Self* self = static_cast<Unk_1_Self*>(a0);\n"
 
 
+def test_conditions_that_were_a_loop():
+    from lift.unrolled import chained
+    text = "bool Unk_1(void* a0) {\n" + SELF_IS_A0 + """    if (self->field_4 == 3 || self->field_8 == 3 || self->field_c == 3) {
+        return true;
+    }
+    return false;
+}
+"""
+    loop = "    for (u32 i = 0; i < 3; ++i) {\n        if ((&self->field_4)[i] == 3) {\n            %s\n        }\n    }\n"
+    assert loop % "return true;" in chained(SELF_OF_INTS, text)
+    # other conditions behind them, in an `if` that doesn't leave
+    other = text.replace("==", "!=").replace("||", "&&").replace(") {\n        return", " && self->field_0) {\n        return")
+    assert ("    bool found = false;\n" + loop % "found = true;\n            break;" + "    if (!found && self->field_0) {\n") in chained(SELF_OF_INTS, other)
+    # members at other distances
+    odd = text.replace("field_8", "field_0")
+    assert chained(SELF_OF_INTS, odd) == odd
 
 
+def test_unrolled_loop_from_the_object_itself():
+    from lift.unrolled import applied
+    text = "void Unk_1(void* a0) {\n" + SELF_IS_A0 + "    f(self, 0);\n" + "".join(f"    f(&self->field_{4 * i:x}, {i});\n" for i in range(1, 4)) + "}\n"
+    assert "    for (u32 i = 0; i < 4; ++i) {\n        f(&(&self->field_0)[i], i);\n    }\n}" in applied(SELF_OF_INTS, text, "all")
+    assert "    f(self, 9);\n    for (u32 i = 0; i < 3; ++i) {\n" in applied(SELF_OF_INTS, text.replace("self, 0", "self, 9"), "all")
+
+
+def test_members_that_a_loop_goes_through_are_an_array():
+    from lift.unrolled import arrayed
+    own = SimpleNamespace(items={o: (4, f"s32 field_{o:x}") for o in (0, 4, 8, 12)})
+    decls = SimpleNamespace(structs={"Unk_1_Self": own})
+    text = "void Unk_1(void* a0) {\n" + SELF_IS_A0 + """    for (u32 i = 0; i < 3; ++i) {
+        f((&self->field_4)[i]);
+    }
+    g(self->field_c);
+}
+"""
+    d, func = arrayed(decls, text)
+    assert "f(self->field_4[i]);" in func and "g(self->field_4[2]);" in func
+    assert d.structs["Unk_1_Self"].items == {0: (4, "s32 field_0"), 4: (12, "s32 field_4[3]")} and len(own.items) == 4
+    own.items[8] = 4, "f32 field_8"         # not all of one type
+    assert arrayed(decls, text) == (decls, text)
+
+
+def test_member_read_again_behind_the_if():
+    from lift.reloads import reloads
+    head = "void Unk_1(void* a0, u32 a1) {\n" + SELF_IS_A0 + "    void* p1 = self->field_30;\n"
+    text = head + """    void* p3;
+    if (a1 != 0) {
+        f(p1);
+        void* p2 = self->field_30;
+        p3 = p2;
+    } else {
+        p3 = p1;
+    }
+    g(p3);
+}
+"""
+    want = head + "    if (a1 %s 0) {\n        f(p1);\n    }\n    void* p3 = self->field_30;\n    g(p3);\n}\n"
+    assert reloads(text) == want % "!="
+    swapped = text.replace("        f(p1);\n        void* p2 = self->field_30;\n        p3 = p2;\n", "@").replace("        p3 = p1;\n", "#")
+    swapped = swapped.replace("@", "        p3 = p1;\n").replace("#", "        f(p1);\n        void* p2 = self->field_30;\n        p3 = p2;\n")
+    assert reloads(swapped) == want % "=="
+    other = text.replace("p2 = self->field_30", "p2 = self->field_38")
+    assert reloads(other) == other
 
 
 def test_long_parameter_that_nobody_shows_more_than_a_word_of(monkeypatch):

@@ -72,6 +72,7 @@ from lift.twice import twice  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
 from lift.made import with_made  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
+from lift.reloads import reloads  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
 from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
@@ -518,9 +519,18 @@ def lift(addr: int, opts=None):
             if (t := appended(r[1])) != r[1]:
                 r = (r[0], t) if opts.get("appended") else r
                 e.more += [] if "appended" in opts else [{"appended": True}]
+            if (t := reloads(r[1])) != r[1]:
+                if "reloads" not in opts:
+                    e.more += [{"reloads": True, **k} for k in ({}, *({"rolled": k} for k in unrolled.ways(r[0].text(), t)))]
+                r = (r[0], t) if opts.get("reloads") else r
+            if (t := unrolled.chained(r[0].text(), r[1])) != r[1]:
+                r = (r[0], t) if opts.get("chained") else r
+                e.more += [] if "chained" in opts else [{"chained": True}]
             if (ways := unrolled.ways(r[0].text(), r[1])):
                 r = (r[0], unrolled.applied(r[0].text(), r[1], opts["rolled"])) if "rolled" in opts else r
                 e.more += [] if "rolled" in opts else [{"rolled": k} for k in ways]
+            if opts.get("chained") or "rolled" in opts:
+                r = unrolled.arrayed(*r)
             if opts.get("equals", True):
                 r = with_comparisons(*r)
             if opts.get("slotted", True):
@@ -1328,9 +1338,11 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
                     break
             if r is None and not k and not variants and LAST[0].more:
                 r = run(on_top(LAST[0].more, part[0], LAST[0].opts))
-            if r is None and not k and not variants and scored:
+            for _ in range(3 if r is None and not k and not variants and scored else 0):      # loops, one on top of the other
                 top = max(scored, key=lambda x: x[0])
-                r = run([{**top[4], **x} for x in top[2].more if "rolled" in x])
+                r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads"} & {*x}])
+                if r is not None or max(x[0] for x in scored) == top[0]:
+                    break
             if r is not None:
                 return addr, r
             if not k and not seen:

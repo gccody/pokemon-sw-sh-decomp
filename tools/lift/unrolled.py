@@ -11,8 +11,11 @@ of the array that they are.
 A sum of what the rounds give (`v3 = v1 | v2; v5 = v3 | v4; ...`) is taken out first, as a variable that each round adds to."""
 from __future__ import annotations
 
+import copy
 import functools
 import re
+
+from .conditions import opposite
 
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|\bfield_[0-9a-f]+\b|[A-Za-z_]\w*|\d+\.\d+f?|0x[0-9a-f]+|\d+|\s+|.')
 DECLARES = re.compile(r"^ +(?:const )?[\w:]+(?:<[^;=]*>)?[*&]* ([a-z]\d+)(?: = .*|\(.*\))?;$")
@@ -87,12 +90,22 @@ def number(x: str) -> int:
     return int(x[6:], 16) if x.startswith("field_") else int(x, 16 if x[:2] == "0x" else 10)
 
 
-def sizes(decls: str) -> dict[str, set[int]]:
-    """{member's name: the sizes of the members with it}."""
-    out: dict[str, set[int]] = {}
-    for m in re.finditer(r"^ +([\w:]+(?:<.*>)?)( ?\**) ?(field_[0-9a-f]+);$", decls, re.M):
-        out.setdefault(m[3], set()).add(8 if "*" in m[2] else SIZES.get(m[1], 0))
+def sizes(decls: str) -> dict[str, dict[str, tuple[int, bool]]]:
+    """{class: {member: (the size of it or of its elements, whether it's an array)}}."""
+    out: dict[str, dict[str, tuple[int, bool]]] = {}
+    for c in re.finditer(r"^struct (\w+)[^;{]*\{\n((?: [^\n]*\n)*)\};", decls, re.M):
+        own = out.setdefault(c[1], {})
+        for m in re.finditer(r"^ +([\w:]+(?:<.*>)?)( ?\**) ?(field_[0-9a-f]+)(\[\w+\])?;$", c[2], re.M):
+            own[m[3]] = 8 if "*" in m[2] else SIZES.get(m[1], 0), bool(m[4])
     return out
+
+
+def size_of(have, text: str, obj: list[str], x: str) -> tuple[int, bool] | None:
+    """What `sizes` says of the member x of the object that these tokens name."""
+    if len(obj) == 1 and (m := re.search(rf"\b(\w+)\*? {obj[0]}(?: = |[;,)])", text)) and x in have.get(m[1], ()):
+        return have[m[1]][x]
+    some = {f[x] for f in have.values() if x in f}
+    return some.pop() if len(some) == 1 else None
 
 
 def summed(text: str) -> str:
@@ -247,6 +260,47 @@ def loop(lines, us, real, tk, row, i, size, rounds):
     return a, b, body, steps, rounds
 
 
+def stepping(have, text: str, body: list[str], steps: dict[int, int]) -> tuple[int, list[str]] | None:
+    """(what `i` starts at, a round's tokens with it) of the first round `body` and the `steps` of its numbers."""
+    first = {number(body[p]) for p, d in steps.items() if not body[p].startswith("field_")}
+    start = first.pop() if len(first) == 1 and all(d == 1 for p, d in steps.items() if not body[p].startswith("field_")) and not any(
+        body[p].startswith("field_") for p in steps) else 0
+    out = list(body)
+    for p, d in steps.items():
+        x = body[p]
+        if x.startswith("field_"):
+            if body[p - 1] not in (".", ">"):
+                return None
+            q = p - 1 - (body[p - 1] == ">")
+            while q > 0 and re.fullmatch(r"[A-Za-z_]\w*|\.|>|-", body[q - 1]) and body[q - 1] != "return":
+                q -= 1
+            k, array = size_of(have, text, body[q:p - 1 - (body[p - 1] == ">")], x) or (0, False)
+            if x == "field_0" and not k and body[p - 1] == ">":         # the object itself, an array of structs
+                e = f"i * {d:#x}"
+                out[q] = "reinterpret_cast<u8*>(" + out[q]
+                out[p - 2] = out[p - 1] = ""
+                out[p] = f") + {e}"
+                continue
+            if not k or d % k:
+                return None
+            e = d // k
+            e = "i" if e == 1 else f"i * {e}" if e > 0 else f"-static_cast<s32>(i) * {-e}"
+            if array:
+                out[q] = "&" + out[q]
+                out[p] = f"{x}[{e}]"
+            else:
+                out[q] = "(&" + out[q]
+                out[p] = f"{x})[{e}]"
+        else:
+            c = number(x) - start * d
+            e = "i" if d == 1 else f"i * {d}" if d > 0 else f"static_cast<s32>(i) * {d}"
+            e = e if not c else f"{x if start == 0 else c} {'+' if d > 0 else '-'} {e if d > 0 else 'i' + (f' * {-d}' if d < -1 else '')}"
+            alone = p and body[p - 1] in ("(", " ") and p + 1 < len(body) and body[p + 1] in (")", ",", ";") and not (
+                body[p - 1] == " " and p > 1 and body[p - 2] in "+-*/%|&^<>")
+            out[p] = e if alone or e == "i" else f"({e})"
+    return start, out
+
+
 def lasts(lines: list[str], b: int, body: list[str], steps: dict[int, int], rounds: int) -> list[str]:
     """What the function may return behind a loop whose last round clang merged with the end of the function: `if (!f(4)) return
     false; return true;` behind rounds that leave with false. That round's numbers and members have to be there, in the lines from b."""
@@ -264,6 +318,33 @@ def lasts(lines: list[str], b: int, body: list[str], steps: dict[int, int], roun
     return [k for k in out if re.fullmatch(r"true|false|nullptr|-?\d+|0x[0-9a-f]+", k)]
 
 
+def before(lines: list[str], a: int, b: int, body: list[str], steps: dict[int, int], rounds: int) -> tuple[int, list[str]] | None:
+    """(its first line, its body) where the statements in front of a loop are another round, whose member at 0 is the object."""
+    n = (b - a) // rounds
+    if n * rounds != b - a or a - n < 1:
+        return None
+    first = [t for ln in lines[a - n:a] for t in [*TOKEN.findall(ln.strip()), "\n"]]
+    new = list(body)
+    for p, d in steps.items():
+        x = number(body[p]) - d
+        if x < 0:
+            return None
+        new[p] = f"field_{x:x}" if body[p].startswith("field_") else hex(x) if body[p][:2] == "0x" else str(x)
+    want = list(new)
+    for p in sorted(steps, reverse=True):
+        if want[p] == "field_0":
+            pointer = want[p - 1] == ">"
+            del want[p - 1 - pointer:p + 1]
+            if pointer and p > 3 and want[p - 4] == "&":        # `&self->field_0` is `self`
+                del want[p - 4]
+    names: dict[str, str] = {}
+    given = {m[1] for ln in "".join(body).split("\n") if (m := DECLARES.match(" " + ln))}
+    if len(want) == len(new) or not same(want, first, names) or any(x != y and x not in given for x, y in names.items()) or any(
+            x != y and x not in names for x, y in zip(want, first)):
+        return None
+    return a - n, new
+
+
 def rolled(decls: str, func: str, which: int = 0, sums: bool = True, last: str | None = None) -> str | None:
     """The function with one of its repetitions as a loop, the longest being the first; None without one. `last`: one of `lasts`, with
     the last round in the loop too."""
@@ -278,34 +359,11 @@ def rolled(decls: str, func: str, which: int = 0, sums: bool = True, last: str |
             return None
         rounds += 1
         lines[b:] = [f"    return {last};", "}", ""]
-    first = {number(body[p]) for p, d in steps.items() if not body[p].startswith("field_")}
-    start = first.pop() if len(first) == 1 and all(d == 1 for p, d in steps.items() if not body[p].startswith("field_")) and not any(
-        body[p].startswith("field_") for p in steps) else 0
-    out = list(body)
-    for p, d in steps.items():
-        x = body[p]
-        if x.startswith("field_"):
-            size = have.get(x, {0})
-            if len(size) != 1 or not (k := next(iter(size))) or d % k:
-                return None
-            q = p - 1       # the object: names, members and arrows before it
-            while q > 0 and (re.fullmatch(r"[A-Za-z_]\w*|\.|->|-|>", body[q - 1])):
-                q -= 1
-            if body[p - 1] not in (".", ">"):
-                return None
-            q = p - 1 - (body[p - 1] == ">")
-            while q > 0 and re.fullmatch(r"[A-Za-z_]\w*|\.|>|-", body[q - 1]) and body[q - 1] != "return":
-                q -= 1
-            e = d // k
-            out[q] = "(&" + out[q]
-            out[p] = f"{x})[{'i' if e == 1 else f'i * {e}' if e > 0 else f'-static_cast<s32>(i) * {-e}'}]"
-        else:
-            c = number(x) - start * d
-            e = "i" if d == 1 else f"i * {d}" if d > 0 else f"static_cast<s32>(i) * {d}"
-            e = e if not c else f"{x if start == 0 else c} {'+' if d > 0 else '-'} {e if d > 0 else 'i' + (f' * {-d}' if d < -1 else '')}"
-            alone = p and body[p - 1] in ("(", " ") and p + 1 < len(body) and body[p + 1] in (")", ",", ";") and not (
-                body[p - 1] == " " and p > 1 and body[p - 2] in "+-*/%|&^<>")
-            out[p] = e if alone or e == "i" else f"({e})"
+    if (r := before(lines, a, b, body, steps, rounds)) is not None:
+        a, body, rounds = *r, rounds + 1
+    if (r := stepping(have, text, body, steps)) is None:
+        return None
+    start, out = r
     pad = re.match(" *", lines[a])[0]
     form = "{}" if start + rounds < 10 or not any(body[p][:2] == "0x" for p in steps) else "{:#x}"
     new = [pad + f"for (u32 i = {form.format(start)}; i < {form.format(start + rounds)}; ++i) {{"]
@@ -339,3 +397,92 @@ def applied(decls: str, func: str, which) -> str:
             break
         func = r
     return func
+
+
+def arrayed(decls, func: str):
+    """(declarations, function) with the members that a loop goes through as arrays: `self->field_f0[i]` for
+    `(&self->field_f0)[i]`, of which clang adds the two offsets to one address only after the loop is gone."""
+    d, texts = None, func.split("\n")
+    for k, ln in enumerate(texts):
+        m = re.fullmatch(r"( *)for \(u32 i = 0; i < (\w+); \+\+i\) \{", ln)
+        if not m:
+            continue
+        end = next(j for j in range(k + 1, len(texts)) if texts[j] == m[1] + "}")
+        n = int(m[2], 0)
+        for obj, x in dict.fromkeys(re.findall(r"\(&(\w+)(?:->|\.)(field_[0-9a-f]+)\)\[i\]", "\n".join(texts[k:end]))):
+            c = re.search(rf"\b(\w+)\*? {obj}(?: = |[;,)])", func)
+            s = c and (d or decls).structs.get(c[1])
+            at = int(x[6:], 16)
+            if not s or at not in s.items or not (size := s.items[at][0]) or not s.items[at][1].endswith(f" {x}"):
+                continue
+            kind = s.items[at][1][:-len(x)]
+            gone = {o: v for o, v in s.items.items() if at <= o < at + n * size}
+            if any(v != (size, f"{kind}field_{o:x}") or (o - at) % size for o, v in gone.items()) or any(
+                    f"field_{o:x}" in v[1].split(" ") for t in (d or decls).structs.values() if t is not s for o, v in t.items.items() if o in gone):
+                continue
+            if d is None:
+                d = copy.copy(decls)
+                d.structs = dict(decls.structs)
+            s = d.structs[c[1]] = copy.copy(s)
+            s.items = {**{o: v for o, v in s.items.items() if o not in gone}, at: (n * size, f"{kind}{x}[{n}]")}
+            for j, t in enumerate(texts):
+                t = re.sub(rf"\(&(\w+(?:->|\.)){x}\)(?=\[)", rf"\1{x}", t)
+                for o in gone:
+                    t = re.sub(rf"\bfield_{o:x}\b(?!\[)", f"{x}[{(o - at) // size}]", t)
+                texts[j] = t
+    return (decls, func) if d is None else (d, "\n".join(texts))
+
+
+def split(cond: str, op: str) -> list[str]:
+    """The operands of the operator `op` that aren't in brackets."""
+    out, depth, at = [], 0, 0
+    for i, c in enumerate(cond):
+        depth += (c in "([") - (c in ")]")
+        if not depth and cond.startswith(f" {op} ", i):
+            out.append(cond[at:i])
+            at = i + len(op) + 2
+    return [*out, cond[at:]]
+
+
+def chained(decls: str, func: str) -> str:
+    """The function with conditions of three equal tests or more (`l0.field_0 == 0 && l0.field_10 == 0 && ...`) as loops that stop
+    at the first one that tells."""
+    have, lines, n = sizes(decls), func.split("\n"), 0
+    for k in range(len(lines) - 1, -1, -1):
+        if not (m := re.fullmatch(r"( *)if \((.*)\) \{", lines[k])):
+            continue
+        for op in ("||", "&&"):
+            terms = split(m[2], op)
+            if len(terms) < 3:
+                continue
+            used = k
+            if (v := re.fullmatch(r"!?(v\d+)(?: [!=]= 0)?", terms[0])) and k and (d := re.fullmatch(rf" *\w+ {v[1]} = (.*);", lines[k - 1])) and len(
+                    re.findall(rf"\b{v[1]}\b", func)) == 2:
+                terms[0], used = terms[0].replace(v[1], d[1]), k - 1
+            toks = [TOKEN.findall(t) for t in terms]
+            size = next((c for c in range(len(terms), 2, -1) if len({shape(t) for t in toks[:c]}) == 1), 0)
+            if not size:
+                continue
+            steps: dict[int, int] = {}
+            for p, x in enumerate(toks[0]):
+                if any(t[p] != x for t in toks[:size]):
+                    if not re.match(r"\d|0x|field_", x) or len({number(b[p]) - number(a[p]) for a, b in zip(toks[:size], toks[1:size])}) != 1:
+                        break
+                    steps[p] = number(toks[1][p]) - number(x)
+            else:
+                if not steps or (r := stepping(have, func, toks[0], steps)) is None:
+                    continue
+                start, test, pad = r[0], "".join(r[1]), m[1]
+                name = f"found{n}" if n else "found"
+                n += 1
+                test = test if op == "||" else opposite(test)
+                loop = [f"{pad}bool {name} = false;", f"{pad}for (u32 i = {start}; i < {start + size}; ++i) {{", f"{pad}    if ({test}) {{",
+                        f"{pad}        {name} = true;", f"{pad}        break;", f"{pad}    }}", f"{pad}}}"]
+                rest = [name if op == "||" else f"!{name}", *terms[size:]]
+                leaves = lines[k + 1:k + 3]
+                if op == "||" and len(terms) == size and len(leaves) == 2 and re.fullmatch(r" *return.*;", leaves[0]) and leaves[1] == pad + "}":
+                    lines[used:k + 3] = [loop[1], loop[2], "    " + leaves[0], loop[5], loop[6]]
+                else:
+                    lines[used:k + 1] = [*loop, f"{pad}if ({f' {op} '.join(rest)}) {{"]
+                break
+    return "\n".join(lines)
