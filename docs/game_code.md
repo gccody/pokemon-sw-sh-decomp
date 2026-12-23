@@ -4972,6 +4972,9 @@ References and what's made to be held by one:
 - **NEX's lists of structures** (by hand: `lib/nex/ddl/Lists.cpp`). A reader is `clear`, `ReadLength`, `reserve` and
   `push_back` on a `std::vector` with NEX's allocator. The vector's out-of-line parts are explicit instances, once the
   element has a copy constructor that copies member by member in a base, and a derived class whose vtable it carries.
+- **NEX's results of calls** (by hand: `lib/nex/ddl/Results.cpp`). `bl 0x71016340b0 ; cbz x0` is the caller's object for a
+  result or null, and then the result is read into a local one that's dropped (`ReadResult`). A global read before a loop or a
+  constructor although calls follow is `const`, or a default argument.
 - **`x8` over a loop.** The caller's place for a result can be used after a loop that doesn't touch `x8`; it's read there
   as before the loop.
 - **A static flag** (by hand so far). `ldrb w8, [flag]; tbz w8, #0` with the other way at the function's end is a file's own
