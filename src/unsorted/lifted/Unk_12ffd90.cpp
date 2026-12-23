@@ -287,7 +287,7 @@ u32 Unk_67bfc0(void*);
 extern void* Unk_24ba5c8;
 void Unk_130e6f0(void*, void*, void*, u64);
 void Unk_177dd60(void*);
-u32 Unk_67c490();
+u32 Unk_67c490(const void*);
 extern Unk_27ef000_Data Unk_27ef000 __attribute__((visibility("hidden")));
 
 // 0x71012ffd90
@@ -544,7 +544,7 @@ void Unk_130a340(void* a0) {
 bool Unk_130aab0(void* a0) {
     u16* self = static_cast<u16*>(a0);
     if (*self == 0x10) {
-        return (Unk_67c490() & 0xff00) == 0x1000;
+        return (Unk_67c490(self) & 0xff00) == 0x1000;
     }
     return false;
 }
