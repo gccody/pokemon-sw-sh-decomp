@@ -1466,6 +1466,12 @@ def out_dirs(root: Path = ROOT) -> set[Path]:
     return {out_dir(a, root) for a in ("", "wwise", "middleware/nex", "middleware/pia", "middleware-nw")}
 
 
+def function_named(addr: int, name: str) -> bool:
+    """Whether the function is called `name`: not a member of a class of that name, `<name>_read`..."""
+    row = ENV.by_addr.get(addr - BASE) if ENV is not None else None
+    return row is None or not row.name or bool(re.match(rf"_Z{len(name)}{name}(?=[A-Z]|[a-z])", row.name))
+
+
 class OutFile:
     """One source file being filled: functions that don't call each other and
     whose declarations agree."""
@@ -1480,10 +1486,11 @@ class OutFile:
             return False
         name = f"Unk_{addr - BASE:x}"
         d = decls if self.decls is None else self.decls.merged(decls)
-        if d is None or any(name == n for n in (*d.structs, *d.types)):
+        if d is None or function_named(addr, name) and any(name == n for n in (*d.structs, *d.types)):
             return False
         for a in self.defs:
-            if f"Unk_{a - BASE:x}" in decls.structs or f"Unk_{a - BASE:x}" in decls.types:
+            n = f"Unk_{a - BASE:x}"
+            if (n in decls.structs or n in decls.types) and function_named(a, n):
                 return False
         self.decls = d
         self.funcs.append((addr, decls, func, calls))
