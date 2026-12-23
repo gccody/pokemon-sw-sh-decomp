@@ -5125,6 +5125,7 @@ class StructDecl:
         self.tail = ()          # members that nothing reads
         self.twins = {}         # (offset, slot) of a secondary table -> the primary slot of the same function
         self.sided = 0          # the secondary base that clears the member after its vptr (lift/sided.py)
+        self.between = None     # what the inline constructor of a class between it and `base` passes (lift/midbases.py)
 
     def merged(self, o):
         """Both declarations in one, None where they contradict each other."""
@@ -5141,7 +5142,8 @@ class StructDecl:
             return None
         if self.vt and o.vt and (self.vt != o.vt or self.base != o.base or self.dtor != o.dtor or self.family != o.family
                                  or self.known != o.known or self.body != o.body or self.key != o.key
-                                 or self.implicit != o.implicit or self.twins != o.twins or self.sides != o.sides or self.late != o.late or self.sided != o.sided):
+                                 or self.implicit != o.implicit or self.twins != o.twins or self.sides != o.sides or self.late != o.late or self.sided != o.sided
+                                 or self.between != o.between):
             return None
         a, b = (self, o) if self.vt else (o, self)
         x.vt, x.dtor, x.base, x.inline = a.vt, a.dtor, a.base, self.inline or o.inline
@@ -5149,7 +5151,7 @@ class StructDecl:
         x.family, x.known, x.pairs, x.pure, x.base_pure = a.family, a.known, a.pairs, a.pure, a.base_pure
         x.sides = a.sides
         x.extra, x.body, x.holes = a.extra, a.body, self.holes | o.holes
-        x.key, x.implicit, x.twins, x.late, x.sided = a.key, a.implicit, a.twins, a.late, a.sided
+        x.key, x.implicit, x.twins, x.late, x.sided, x.between = a.key, a.implicit, a.twins, a.late, a.sided, a.between
         if a.vt and not b.vt and (b.slots > a.vt[0][1] or b.slots and a.dtor and any(k < 2 for k in b.virt)):
             return None
         x.size = self.size or o.size
@@ -5363,6 +5365,10 @@ class StructDecl:
             early = set(range(self.base_slots, self.key))
         else:
             early = set()
+        if self.between is not None:
+            r = f"{flat}_Inner"
+            lines += [f"struct {r} : {parents[0]} {{", f"    {r}() : {parents[0]}({self.between}) {{}}", "};"]
+            parents[0] = r
         lines.append(f"struct {nm} : {', '.join(parents)} {{")
         if self.family:             # the key function first
             if self.key is not None:
