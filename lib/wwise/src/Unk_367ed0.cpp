@@ -337,10 +337,6 @@ template Unk_368d30_Value* Unk_KeyArray<Unk_368d30_Key, Unk_368d30_Value>::Set(U
 
 // 0x7100368b20: sets or, without a buffer, removes the buffer of a key: 1,
 // or 0x34 without memory.
-// NON_MATCHING: the original has the failure's result twice (after the
-// buffer is freed, and in a block of its own for a buffer that isn't the
-// array's); here the two are one block, and the result 1 is set later in
-// the block before it (8 bytes less).
 u32 Unk_368b20(u32 a0, u64 a1, u32 a2, u32 a3, u32 a4, void* buffer, u32 size, bool own) {
     u32 result = 1;
     Unk_368d30_Key key(a0, a1, a2 + (a3 << 4) + (a4 << 16));
@@ -357,14 +353,14 @@ u32 Unk_368b20(u32 a0, u64 a1, u32 a2, u32 a3, u32 a4, void* buffer, u32 size, b
         }
     } else if (buffer != nullptr) {
         value = Unk_24bcc18.Set(key);
-        if (value != nullptr) {
-            value->field_0 = buffer;
-            value->field_8 = size;
-            value->field_c = own;
-        } else {
+        if (value == nullptr) {
             result = 0x34;
             if (own)
                 Unk_3047c0(Unk_2381488, buffer);
+        } else {
+            value->field_0 = buffer;
+            value->field_8 = size;
+            value->field_c = own;
         }
     }
     return result;

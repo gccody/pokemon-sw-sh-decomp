@@ -40,14 +40,12 @@ struct Unk_6811a0_State {
 PKMN_OFFSET_ASSERT(Unk_6811a0_State, field_48, 0x48);
 
 // 0x71006811a0
-// NON_MATCHING: ordering: the original reads field 4 and compares it with 1
-// before it tests `owner`; clang tests `owner` first.
 void Unk_6811a0(Unk_6811a0_State* self, f32 time, Unk_6811a0_Owner* owner) {
     const Unk_Table* table = self->field_0;
     if (time < static_cast<f32>(table->Get<u32>(8, 0))) {
         self->field_48 = 0;
     } else if (time >= static_cast<f32>(table->Get<u32>(10, 0))) {
-        if (table->Get<u32>(12, 0) == 1 && owner != nullptr && self->field_48 != 3 &&
+        if (table->Get<u32>(12, 0) == 1 && self->field_48 != 3 && owner != nullptr &&
             owner->field_1a0 != nullptr && !owner->field_1a0(&owner->field_1c0, self))
             self->field_48 = 2;
         else
