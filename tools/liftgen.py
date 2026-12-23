@@ -383,11 +383,14 @@ def decoded(addr: int) -> list:
 
 
 def resize(addr: int, opts):
-    """Gives the function at addr the integer parameters of `opts` (`widths`: (index, type) of each other one)."""
+    """Gives the function at addr the integer parameters of `opts` (`widths`: (index, type) of each other one), and
+    its callees theirs (`args`: (address, `widths`) of each)."""
+    ENV.give(())
     if (opts or {}).get("widths"):
         ENV.widths[addr - BASE] = dict(opts["widths"])
     else:
         ENV.widths.pop(addr - BASE, None)
+    ENV.give((opts or {}).get("args", ()))
 
 
 def lift(addr: int, opts=None):
@@ -751,8 +754,10 @@ BESIDE: dict = {}       # (address, options) -> its (declarations, function), of
 
 def beside(opts) -> dict:
     """{address: (declarations, function)} of what the options `with` define beside the function."""
-    out = {}
+    out, args = {}, (opts or {}).get("args", ())
     for a, how in flat((opts or {}).get("with", ())).items():
+        if args:
+            how = (*(x for x in how if x[0] != "args"), ("args", tuple(sorted({**dict(args), **dict(dict(how).get("args", ()))}.items()))))
         key = a, how
         if key not in BESIDE:
             last = LAST[0]
@@ -794,6 +799,11 @@ _TRAP_BRK = struct.pack("<I", 0xD4200020)
 _TRAP_NX = struct.pack("<I", 0xE7FFDEFE)
 
 
+def given_row(symbol: str):
+    """The function that a placeholder's symbol means with the types that the option `args` gives it."""
+    return next((ENV.by_addr[a] for a in ENV.given if ENV.symbol(a + BASE) == symbol), None)
+
+
 def unnamed_row(symbol: str):
     """The unnamed function a placeholder symbol means: `Unk_<addr>(...)`, one of
     Unk_New's, or a constructor of a class named by its vtable."""
@@ -828,6 +838,8 @@ def compare(obj: Path, addr: int, opts=None) -> tuple[bool, float, list[str], ob
     with its bases."""
     row = ENV.by_addr[addr - BASE]
     o = opts or {}
+    if o.get("args") or ENV.given:
+        resize(addr, o)
     if row.name and (o.get("typed") and ENV.typable(addr) or "wider" in o):      # it gets another name (`write` says which)
         if o.get("typed"):
             ENV.typed.add(addr - BASE)
@@ -877,7 +889,7 @@ def compare_one(cf, row, cfs) -> tuple[bool, float, list[str]]:
     extra = {}
     for c in cfs:
         for r in c.relocs.values():
-            f = None if r.sym in by_name else unnamed_row(r.sym)
+            f = None if r.sym in by_name else unnamed_row(r.sym) or given_row(r.sym)
             if f is not None:
                 extra[r.sym] = f
     names = {**by_name, **extra} if extra else by_name
@@ -951,7 +963,27 @@ def resized(run, best):
 INTS = ("bool", "u8", "u16", "u32", "u64")
 
 
+def narrowed(run, best):
+    """Tries the best spelling with integer parameters of its callees as the `bool`, `u8` or `u16` that these's own
+    code allows (env.narrower): a caller writes a narrow argument in another order, and extends it or doesn't. The
+    result once one is complete (`run`)."""
+    for _ in range(4):
+        n, opts = best()[0], best()[4]
+        if "insert" in opts or "instance" in opts:
+            return None
+        have = {t: dict(types) for t, types in opts.get("args", ())}
+        ways = [{**have, t: {**have.get(t, {}), i: x}} for t in sorted(called_addresses(best()[2].f.addr))
+                for i, some in ENV.narrower(t).items() for x in some if have.get(t, {}).get(i) != x]
+        r = run([{**opts, "args": tuple((t, tuple(sorted(x.items()))) for t, x in sorted(w.items()))} for w in ways[:40]])
+        if r is not None:
+            return r
+        if best()[0] <= n:
+            return None
+    return None
+
+
 INLINED = 96        # bytes: a smaller callee would be inlined if it were in the same file
+NEAR = 0x10000      # bytes: a callee further away is hardly in the same file
 
 
 def callee_job(x):
@@ -976,7 +1008,7 @@ def callee_job(x):
     return addr, None, False
 
 
-def callees(cands, areas, jobs, near=False, reach=0x10000) -> dict[int, tuple]:
+def callees(cands, areas, jobs, near=False) -> dict[int, tuple]:
     """{address: options} of the matching functions close to the ones that call them (`cands`) whose bodies show clang
     something, from build/cache/lift-beside.pickle and what that lacks. `near`: also of those that don't match."""
     from common import CACHE
@@ -986,7 +1018,7 @@ def callees(cands, areas, jobs, near=False, reach=0x10000) -> dict[int, tuple]:
     for a, _ in cands:
         for t in called_addresses(a):
             row = ENV.by_addr.get(t - BASE)
-            if t != a and abs(t - a) < reach and row and row.scope == "common" and row.sword_size >= INLINED and (near or row.status == "O"):
+            if t != a and abs(t - a) < NEAR and row and row.scope == "common" and row.sword_size >= INLINED and (near or row.status == "O"):
                 want.add(t)
     todo = [(a, area_at(areas, a)) for a in sorted(want) if a not in have or not have[a][1] and ENV.by_addr[a - BASE].status == "O" and have[a][0]]
     for _, area in todo:
@@ -1229,6 +1261,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
                 break
         first = max(scored, key=lambda x: x[0])
         if not variants and (r := resized(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
+            return addr, r
+        if not variants and (first[0] >= 0.6 or small) and (r := narrowed(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
             return addr, r
         best = max(scored, key=lambda x: x[0])
         n, cd, e, text, opts = best
@@ -1622,15 +1656,30 @@ def cmd_write(args) -> int:
     ENV.wider.update({a - BASE: found[a]["wider"] for a in found if "wider" in found[a]})
     for a in found:
         resize(a, found[a])
+    given, by_name = {}, SYMS[0]
+    told = {}       # callees that have to get another name for a caller's sake, and those callers
+    for a in sorted(found):
+        if found[a].get("args"):
+            resize(a, found[a])
+            for t, _ in found[a]["args"]:
+                row, n = ENV.by_addr[t - BASE], ENV.symbol(t)
+                if row.name and row.name != n:
+                    told.setdefault((t, n), []).append(a)
+                elif not row.name and n not in by_name:
+                    row.name = given[t] = n
+                    by_name[n] = row
+    ENV.give(())
     names = {a: n for a in sorted(found) if ENV.by_addr[a - BASE].name and (
         found[a].get("typed") and ENV.typable(a) or {"wider", "widths"} & {*found[a]}) and (n := ENV.symbol(a)) != ENV.by_addr[a - BASE].name}
+    wait = {a for x in told.values() for a in x if a in found}
+    names.update(sorted(told)[::-1])
     if names:
         out = ROOT / "build" / "cache" / "lift-retypes.csv"
         out.write_text("Address,Name\n" + "".join(f"{a:#x},{n}\n" for a, n in names.items()))
-        print(f"{len(names)} functions match under another name: tools/retype.py --from-file {out.relative_to(ROOT)} --apply, "
+        print(f"{len(names)} functions match, or have {len(wait)} callers that do, under another name: tools/retype.py --from-file {out.relative_to(ROOT)} --apply, "
               "then write again")
-        for a in names:
-            del found[a]
+        for a in names.keys() & found.keys() | wait:
+            found.pop(a, None)
             ENV.typed.discard(a - BASE)
             ENV.wider.pop(a - BASE, None)
             ENV.widths.pop(a - BASE, None)
@@ -1660,8 +1709,6 @@ def cmd_write(args) -> int:
     found = {a: o for a, o in found.items() if a in alone or a in wanted or a in whole}
     take_out(wanted & have.keys(), ROOT, set())
     # every function's name first, so that the files that call it agree on it
-    given = {}
-    by_name = SYMS[0]
     for a in sorted(found):
         row = ENV.by_addr[a - BASE]
         if not row.name:
@@ -1743,7 +1790,7 @@ def cmd_write(args) -> int:
         todo = again
     wanted = {t for f in kept for t in f.calls}         # what a kept file calls keeps its name
     for a in given:
-        if a not in wanted and (a in dropped or isinstance(lifted.get(a), str)):
+        if a not in wanted and (a in dropped or isinstance(lifted.get(a, ""), str)):
             ENV.by_addr[a - BASE].name = ""
     n = 0
     for name, r in names.items():
@@ -1863,23 +1910,41 @@ def _late(*_):
     raise TimeoutError(f"over {LIMIT} s")
 
 
-def _job(x):
+def _timed(seconds: int, f, *args):
+    """f(*args), given up after so many seconds where the system has alarms; args[0] is the function's address."""
     try:
         if hasattr(signal, "SIGALRM"):
             signal.signal(signal.SIGALRM, _late)
-            signal.alarm(LIMIT)
+            signal.alarm(seconds)
         try:
-            a, r = attempt(x[0], x[1], None, BUDGET[0])
-            if CALLEES[0] and not r[0] and r[1] >= 0.5 and len(r) > 4 and "instance" not in r[4]:
-                if hasattr(signal, "SIGALRM"):
-                    signal.alarm(2 * LIMIT)
-                return attempt_beside(a, x[1], r, CALLEES[0], BUDGET[0])
-            return a, r
+            return f(*args)
         finally:
             if hasattr(signal, "SIGALRM"):
                 signal.alarm(0)
     except Exception as e:  # noqa: BLE001 (one function's failure mustn't end the run)
-        return x[0], (False, -1.0, f"crash: {type(e).__name__} {e}", None)
+        return args[0], (False, -1.0, f"crash: {type(e).__name__} {e}", None)
+
+
+def may_gain(r) -> bool:
+    """Whether a result of `attempt` is a near miss that callees defined beside it may help."""
+    return not r[0] and r[1] >= 0.5 and len(r) > 4 and "instance" not in r[4]
+
+
+def _job(x):
+    a, r = _timed(LIMIT, attempt, x[0], x[1], None, BUDGET[0])
+    return _again((a, x[1], r)) if CALLEES[0] and may_gain(r) else (a, r)
+
+
+def _again(x):
+    """`_job` for a near miss that is known, with the callees there are."""
+    a, new = _timed(2 * LIMIT, attempt_beside, *x, CALLEES[0], BUDGET[0])
+    return a, new if new[1] >= 0 else x[2]
+
+
+def callers_of(new, results: dict, size) -> list[int]:
+    """The near misses of `results` with a callee among the matches `new`, that isn't too far or small (`size`)."""
+    return [a for a, r in results.items() if may_gain(r) and
+            any(t in new and abs(t - a) < NEAR and size(t) >= INLINED for t in called_addresses(a))]
 
 
 def main(argv=None) -> int:
@@ -1976,6 +2041,7 @@ def main(argv=None) -> int:
         model_command(area)
     results = {}
     BUDGET[0], PLAIN[0], QUICK[0] = args.climb, args.plain, args.quick
+    ENV.reader = ENV.resolver()
     if args.beside:
         CALLEES[0] = callees(cands, AreaMap(read_areas_csv(), "sword"), args.jobs, args.beside == "near")
     # what's loaded stays, so the workers' collector needn't look at it (nor copy its pages)
@@ -1989,6 +2055,15 @@ def main(argv=None) -> int:
                 print(f"{i + 1}/{len(cands)}: {sum(x[0] for x in results.values())} match", flush=True)
                 if args.out:
                     args.out.write_bytes(pickle.dumps(results))
+    # what matches now may be what a caller of it needs, and so on
+    new = {a for a, r in results.items() if r[0]} if args.beside else ()
+    while todo := callers_of(new, results, lambda t: ENV.by_addr[t - BASE].sword_size):
+        CALLEES[0].update({a: tuple(sorted(results[a][4].items())) for a in new if not {"typed", "wider", "widths", "instance"} & {*results[a][4]}})
+        with multiprocessing.Pool(args.jobs) as pool:
+            got = dict(pool.imap_unordered(_again, [(a, dict(cands)[a], results[a]) for a in todo]))
+        results.update(got)
+        new = {a for a, r in got.items() if r[0]}
+        print(f"beside what matched: {len(new)} of {len(todo)} more match", flush=True)
     if args.whole:
         results = {a: (*r[:4], {**r[4], "whole": True}) if len(r) > 4 else r for a, r in results.items()}
     if args.out:

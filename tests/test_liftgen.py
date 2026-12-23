@@ -5952,6 +5952,57 @@ def test_callees_of_callees():
     assert list(beside.flat([h, g])) == [0x30, 0x20]
 
 
+def test_narrow_parameters_of_callees(monkeypatch):
+    from lift import env
+    assert sigs.narrowed({"n8"}) == ("bool", "u8", "u16") and sigs.narrowed({"n8", "u8"}) == ("u8", "u16")
+    assert sigs.narrowed({"n16"}) == sigs.narrowed({"16", "n8"}) == ("u16",)
+    assert sigs.narrowed({"n8", "full"}) == sigs.narrowed({"s8"}) == sigs.narrowed(set()) == ()
+    e = object.__new__(env.Env)
+    row = types.SimpleNamespace(status="O", name="_Z10Unk_71f3a0Pvj")
+    e.by_addr, e.sizes, e.narrow, e.widths, e.given = {0x71f3a0: row}, {0x71f3a0: 8}, {}, {}, set()
+    e.untyped = lambda a, plain=False: Sig("Unk_71f3a0", ["void*", "u32"])
+    e.wider, e.typed, e.dem = {}, set(), None
+    e.reader = types.SimpleNamespace(params=lambda a: None)
+    at = BASE + 0x71f3a0
+    e.img = b""
+    monkeypatch.setattr(env.A, "decode", lambda *_: [(at, "tst", ["w1", "#1"]), (at + 4, "ret", [])])
+    assert e.narrower(at) == {1: ("bool", "u8", "u16")}
+    e.give(((at, ((1, "bool"),)),))
+    assert e.own(at).params == ["void*", "bool"] and e.symbol(at) == "_Z10Unk_71f3a0Pvb"
+    e.give(())
+    assert e.own(at).params == ["void*", "u32"] and e.symbol(at) == row.name and not e.widths
+
+
+def test_callees_tried_with_narrow_parameters(monkeypatch):
+    calls = types.SimpleNamespace(narrower=lambda t: {0x500: {1: ("bool", "u8")}, 0x600: {}, 0x700: {2: ("u16",)}}[t])
+    monkeypatch.setattr(liftgen, "ENV", calls)
+    monkeypatch.setattr(liftgen, "called_addresses", lambda a: {0x700, 0x600, 0x500})
+    best = [0.7, b"", types.SimpleNamespace(f=types.SimpleNamespace(addr=ADDR)), "", {"flip": 1}]
+    want = ((0x500, ((1, "u8"),)), (0x700, ((2, "u16"),)))
+
+    def run(group):
+        """Better with the byte, complete with that and the other callee's."""
+        for o in group:
+            if o["args"] == want[:1]:
+                best[0], best[4] = 0.8, o
+            if o["args"] == want:
+                return True, 1.0, "", "", o
+        return None
+    assert liftgen.narrowed(run, lambda: best)[4] == {"flip": 1, "args": want}
+    best[4] = {"instance": 3}
+    assert liftgen.narrowed(run, lambda: best) is None
+
+
+def test_callers_of_what_matches(monkeypatch):
+    calls = {0x100: {0x500, 0x900}, 0x200: {0x500}, 0x300: {0x600}, 0x400: {0x20000}, 0x500: {0x600}}
+    monkeypatch.setattr(liftgen, "called_addresses", calls.__getitem__)
+    near, far, done = (False, .8, "", "", {}), (False, .3, "", "", {}), (True, 1.0, "", "", {})
+    results = {0x100: near, 0x200: far, 0x300: near, 0x400: near, 0x500: done}
+    assert liftgen.callers_of({0x500, 0x20000}, results, lambda t: 200) == [0x100]
+    assert liftgen.callers_of({0x600}, results, lambda t: 200) == [0x300]
+    assert liftgen.callers_of({0x600}, results, lambda t: 20) == [] == liftgen.callers_of((), results, lambda t: 200)
+
+
 def test_two_values_picked_by_a_number():
     func = "    u32 v3 = v2 > 2 ? v0 : v2 != 1 ? a1 : v0;\n"
     text = spelled(func, "cases")
