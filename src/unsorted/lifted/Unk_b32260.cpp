@@ -1729,7 +1729,7 @@ void Unk_b423e0(void* a0) {
 }
 
 // 0x7100b426b0
-Unk_239a418_Type* Unk_b426b0(void*) {
+Unk_239a418_Type* Unk_b426b0() {
     return Unk_27d85c8::Unk_GetType();
 }
 

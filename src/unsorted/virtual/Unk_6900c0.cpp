@@ -4,8 +4,10 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_690e40(void* self);
+Unk_239a418_Type* Unk_690e40();
 
 class Unk_23a1be8 {
 public:
@@ -19,7 +21,7 @@ public:
 
 // 0x71006900c0
 void Unk_23a1be8::vf6() {
-    Unk_690e40(this);
+    Unk_690e40();
 }
 
 class Unk_23a1c30 {
@@ -34,7 +36,7 @@ public:
 
 // 0x71006900f0
 void Unk_23a1c30::vf5() {
-    Unk_690e40(this);
+    Unk_690e40();
 }
 
 class Unk_23a1c70 {
@@ -46,7 +48,7 @@ public:
 
 // 0x7100690100
 void Unk_23a1c70::vf0() {
-    Unk_690e40(this);
+    Unk_690e40();
 }
 
 class Unk_23a1f18 {

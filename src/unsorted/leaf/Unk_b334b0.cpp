@@ -439,7 +439,7 @@ struct Unk_b47ab0_90 {
     virtual void vf34();
     virtual void vf35();
     virtual void vf36();
-    virtual void vf37(u64, u64);
+    virtual void vf37(u64, u32);
 };
 
 struct Unk_b47ab0 {
@@ -449,7 +449,7 @@ struct Unk_b47ab0 {
 PKMN_OFFSET_ASSERT(Unk_b47ab0, field_90, 0x90);
 
 // 0x7100b47ab0
-void Unk_b47ab0_call(const Unk_b47ab0* self, u64 value, u64 arg2) {
+void Unk_b47ab0_call(const Unk_b47ab0* self, u64 value, u32 arg2) {
     self->field_90->vf37(value, arg2);
 }
 

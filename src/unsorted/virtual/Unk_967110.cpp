@@ -6,7 +6,7 @@
 #include "gflib3/Unk_239a418.h"
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_96c4a0(void* self);
+Unk_239a418_Type* Unk_96c4a0();
 
 // Lifted through their own placeholder structs (cast_member).
 struct Unk_967170 {
@@ -633,7 +633,7 @@ PKMN_OFFSET_ASSERT(Unk_23c1688, field_464, 0x464);
 
 // 0x71009780e0
 void Unk_23c1688::vf6() {
-    Unk_96c4a0(this);
+    Unk_96c4a0();
 }
 
 // 0x71009781b0
@@ -694,7 +694,7 @@ public:
 
 // 0x7100978470
 void Unk_23c18c8::vf5() {
-    Unk_96c4a0(this);
+    Unk_96c4a0();
 }
 
 class Unk_23c1908 {
@@ -706,7 +706,7 @@ public:
 
 // 0x7100978480
 void Unk_23c1908::vf0() {
-    Unk_96c4a0(this);
+    Unk_96c4a0();
 }
 
 class Unk_23c1b18 {

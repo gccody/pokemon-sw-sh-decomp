@@ -266,7 +266,7 @@ bool Unk_11441c0(Unk_239a418_Ref<Unk_239a418> a0) {
 }
 
 // 0x7101146270
-Unk_239a418_Type* Unk_1146270(void*) {
+Unk_239a418_Type* Unk_1146270() {
     return Unk_27ea220::Unk_GetType();
 }
 

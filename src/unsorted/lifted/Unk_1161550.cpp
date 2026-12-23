@@ -905,6 +905,6 @@ u64 Unk_1167c10(void* a0, u64 a1) {
 }
 
 // 0x7101168fa0
-Unk_239a418_Type* Unk_1168fa0(void*) {
+Unk_239a418_Type* Unk_1168fa0() {
     return Unk_27ea870::Unk_GetType();
 }

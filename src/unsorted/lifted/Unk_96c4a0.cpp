@@ -301,7 +301,7 @@ template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 
 // 0x710096c4a0
-Unk_239a418_Type* Unk_96c4a0(void*) {
+Unk_239a418_Type* Unk_96c4a0() {
     return Unk_27d61c0::Unk_GetType();
 }
 
