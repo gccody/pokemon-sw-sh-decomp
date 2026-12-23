@@ -64,6 +64,7 @@ from .order import arrange, byte_by_byte, carried
 from .blank import blanks
 from .pairs import halves_of
 from .peeled import Peeled
+from .behind import Behind
 from .selfcalls import SelfCalls
 from .refs import Refs
 from .reroll import Reroll
@@ -108,7 +109,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles):
+class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Behind):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -2834,6 +2835,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.instances()
         if self.o["corelocks"]:
             self.core_locks()
+        self.counts_behind()
         self.successors()
         if self.o["recursed"] and not (self.o["recursion"] and self.o["rejoin"]):
             self.recursed()

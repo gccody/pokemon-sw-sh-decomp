@@ -11,7 +11,7 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, copiedbools, beside, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
+from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
 from lift.counted import counted
 from lift.equals import equals
 from lift.fors import dos, fors, ranges
@@ -2336,7 +2336,7 @@ def test_argument_made_after_the_maker():
 def test_reference_moved_out_of_a_parameter():
     # Ref l0(std::move(*a0)); g(&l0); release l0: load, clear, store
     words = [0xD10083FF, 0xA9017BFD, 0x910043FD, ldr_x(8, 0, 0), str_x(31, 0, 0), str_x(8, 31, 8), 0x910023E0, bl(7, CALLEE),
-             ldr_x(0, 31, 8), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8), 0xA9417BFD, 0x910083FF, RET]
+             ldr_x(0, 31, 8), cbz_x(0, 5), ldr_step(8, 0, 0x48), ldr_x(8, 8, 0x18), 0xD63F0100, str_x(31, 31, 8), 0x52800000, 0xA9417BFD, 0x910083FF, RET]
     env = {"callees": {CALLEE: Sig("Unk_2000", ["Unk_239a418_Ref<Unk_30>*"])}, "sig": Sig("Unk_1000", ["void*"])}
     _, func = lift(words, None, {"ret": "void"}, **env)
     assert "Unk_239a418_Ref<void>&&>(*self)" in func and "m_ptr = nullptr" not in func
@@ -6265,3 +6265,29 @@ def test_bytes_on_the_stack_at_four_are_an_array():
     assert "u8 l0[0x4];" in func and "l0[0] = a1;" in func and "l0[1] = 0;" in func and "Unk_f(l0);" in func
     _, func = lift(words(8), ["void*", "u8"], {"ret": "void"}, **env)
     assert "l0.field_0 = a1;" in func and "Unk_f(&l0);" in func
+
+
+def test_counted_objects_behind_another_base():
+    # sub x10, x9, #K in the lock of a handle: the count is 8 bytes before the interface that the handle holds
+    code = struct.pack("<3I", 0xD10083FF, 0xD101612A, RET)          # sub sp, sp, #0x20 ; sub x10, x9, #0x58 ; ret
+    row = SimpleNamespace(name="_Z8Unk_LockI11Unk_27e1e60E15Unk_239a418_RefIT_EP18Unk_239a418_Handle", sword=0, sword_size=12)
+    env = SimpleNamespace(by_addr={0x1000: row}, base=BASE, img=code)
+    assert behind.counted_at(env, ADDR) == 0x50 and behind.counted_at(env, CALLEE) is None
+    assert behind.counted_at(SimpleNamespace(by_addr={0x1000: SimpleNamespace(**{**vars(row), "name": "Unk_1000"})}, base=BASE, img=code), ADDR) is None
+    assert behind.Behind.locked_class(SimpleNamespace(env=env), ADDR) == "Unk_27e1e60"
+    text = behind.overloads({"Unk_27e1e60": 0x50})
+    assert "Unk_CountOf(Unk_27e1e60* ptr)" in text and "+ 0x50)" in text and behind.overloads({}) == ""
+
+
+def test_reference_whose_class_counts_at_another_place(monkeypatch):
+    # Lock(&l0, x0); f(l0); if (l0) (l0 + 0x50)->vf3()
+    g = CALLEE + 0x10
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910023E8, bl(4, g), 0xF94007E0, bl(6, CALLEE), 0xF94007E0, cbz_x(0, 5),
+             0xF8450C08, 0xF9400D08, 0xD63F0100, str_x(31, 31, 8), 0x52800000, 0xA9417BFD, 0x910083FF, RET]
+    sigs = {CALLEE: Sig("Unk_2000", ["void*"]), g: Sig("Unk_Lock", ["void*"], ret="Unk_239a418_Ref<Unk_30>")}
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == g)
+    monkeypatch.setattr(behind, "counted_at", lambda env, addr: 0x50 if addr == g else None)
+    monkeypatch.setattr(behind.Behind, "locked_class", lambda self, addr: "Unk_30")
+    text, func = lift(words, ["void*"], callees=sigs)
+    assert "vf3" not in func and "Unk_239a418_Ref<" in func
+    assert "Unk_CountOf(Unk_30* ptr)" in text
