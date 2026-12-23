@@ -1,15 +1,16 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
-#include <new>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_27771c8;
 struct Unk_bc6eb0;
 struct Unk_bf05e0_Arg;
-template <typename> struct Unk_59bee0_Tag;
+template <typename>
+struct Unk_59bee0_Tag;
 struct Unk_239a418_0 {
     virtual void vf0();
     virtual void vf1();
@@ -76,8 +77,15 @@ struct Unk_115f5a0_Self_60 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_115f5a0_Self_60, field_48, 0x48);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 u64 Unk_bf05e0(Unk_bc6eb0*, const Unk_bf05e0_Arg&);
 
 // 0x710115f5a0
@@ -90,14 +98,16 @@ Unk_241b378::Unk_241b378(void* a0, void* a1) : Unk_239a418() {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     Unk_115f5a0_Local38 l0;
-    if (Unk_59bee0<Unk_27e9f48>(reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_59bee0_Tag<Unk_27e9f48>*>(&l0)) == nullptr) {
+    if (Unk_59bee0<Unk_27e9f48>(reinterpret_cast<Unk_27771c8*>(p0),
+                                *reinterpret_cast<Unk_59bee0_Tag<Unk_27e9f48>*>(&l0)) == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     Unk_115f5a0_Arg2_0* p1 = *p2_;
     if (p1 == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    if (Unk_bf05e0(reinterpret_cast<Unk_bc6eb0*>(p1), *reinterpret_cast<Unk_bf05e0_Arg*>(&l0)) == 0) {
+    if (Unk_bf05e0(reinterpret_cast<Unk_bc6eb0*>(p1), *reinterpret_cast<Unk_bf05e0_Arg*>(&l0)) ==
+        0) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     new (&l0) Unk_115f5a0_Local38((*p1_)->vf2());

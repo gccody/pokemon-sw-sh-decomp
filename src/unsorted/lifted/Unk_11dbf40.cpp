@@ -1,13 +1,14 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_2421b90;
 struct Unk_27771c8;
 struct Unk_ea3d20;
-template <typename> struct Unk_59bee0_Tag;
+template <typename>
+struct Unk_59bee0_Tag;
 struct Unk_Callable {
     ~Unk_Callable() {
         if (void (*dispose)(void*) = field_8) {
@@ -419,8 +420,10 @@ struct Unk_11dbf40_S2 {
 void* Unk_ea3d20_getField160Ptr(Unk_ea3d20*);
 void Unk_ea5de0(void*, u32);
 void Unk_ea5e60(u64, u32);
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
-template <class T0> void Unk_b94360(void*, void*);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+void Unk_b94360(void*, void*);
 extern void* Unk_24ba608;
 inline Unk_23c1b18::~Unk_23c1b18() {
     Unk_11dbf40_Self_58* p0 = static_cast<Unk_2421620*>(this)->field_58;
@@ -491,7 +494,9 @@ Unk_2421620::~Unk_2421620() {
         Unk_11dbf40_S2 l2;
         Unk_11dbf40_S1 l1;
         Unk_11dbf40_S0 l0;
-        Unk_24206e8* r1 = Unk_59bee0<Unk_24206e8>(reinterpret_cast<Unk_27771c8*>(p10), *reinterpret_cast<Unk_59bee0_Tag<Unk_24206e8>*>(&l0));
+        Unk_24206e8* r1 =
+            Unk_59bee0<Unk_24206e8>(reinterpret_cast<Unk_27771c8*>(p10),
+                                    *reinterpret_cast<Unk_59bee0_Tag<Unk_24206e8>*>(&l0));
         if (r1 != nullptr) {
             r1->field_75 = false;
         }
@@ -587,8 +592,11 @@ Unk_2421620::~Unk_2421620() {
             Unk_11dbf40_Self_3c8* p31 = p30;
             Unk_11dbf40_Self_3c8* p32 = p30;
             do {
-                Unk_11dbf40_Self_3c8_0* p33 = reinterpret_cast<Unk_11dbf40_Self_3c8*>(reinterpret_cast<u8*>(p32) - 0x8)->field_0;
-                Unk_11dbf40_Self_3c8* p34 = reinterpret_cast<Unk_11dbf40_Self_3c8*>(reinterpret_cast<u8*>(p32) - 0x8);
+                Unk_11dbf40_Self_3c8_0* p33 =
+                    reinterpret_cast<Unk_11dbf40_Self_3c8*>(reinterpret_cast<u8*>(p32) - 0x8)
+                        ->field_0;
+                Unk_11dbf40_Self_3c8* p34 =
+                    reinterpret_cast<Unk_11dbf40_Self_3c8*>(reinterpret_cast<u8*>(p32) - 0x8);
                 if (p33 != nullptr) {
                     reinterpret_cast<Unk_11dbf40_Self_3c8_0_48*>(&p33->field_48)->vf3();
                     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p31) - 0x8) = 0;

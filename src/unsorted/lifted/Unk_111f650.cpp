@@ -1,10 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_1124140;
 struct Unk_1124140_arg1;
@@ -36,11 +36,17 @@ struct Unk_241b428;
 struct Unk_27771c8;
 struct Unk_27d8f98;
 struct Unk_27e9f48;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_Collector;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_Collector;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -336,8 +342,15 @@ void Unk_1124100(void*, void*);
 void Unk_1124130_update();
 void Unk_1124140_set(const Unk_1124140*, Unk_1124140_arg1*);
 void Unk_1124150_set(const Unk_1124150*, Unk_1124150_arg1*);
-template <class T0, class T1> T0* Unk_Collect(Unk_27771c8*, const T1&);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+template <class T0, class T1>
+T0* Unk_Collect(Unk_27771c8*, const T1&);
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_11248e0(void*, void*);
 void Unk_1124910_update();
 void Unk_1124920_set(const Unk_1124920*, Unk_1124920_arg1*);
@@ -347,7 +360,11 @@ void Unk_1124f90_update();
 void Unk_1124fa0_set(const Unk_1124fa0*, Unk_1124fa0_arg1*);
 void Unk_1124fb0_set(const Unk_1124fb0*, Unk_1124fb0_arg1*);
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 void Unk_1127890(void*, void*);
 void Unk_11278c0_update();
 void Unk_11278d0_set(const Unk_11278d0*, Unk_11278d0_arg1*);
@@ -373,7 +390,8 @@ void Unk_111f650(void* a0) {
     Unk_111ea30_Result* r0 = Unk_111ea30(a0);
     Unk_239a418_Ref<void> l0((r0->field_620));
     {
-        Unk_239a418_Ref<Unk_111ea30_Result_358> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_111ea30_Result_358>&>(r0->field_358));
+        Unk_239a418_Ref<Unk_111ea30_Result_358> p0(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_111ea30_Result_358>&>(r0->field_358));
         Unk_111f650_Localc0 l2;
         Unk_111f650_Local140 l1;
         l1.field_20 = &l0;
@@ -425,7 +443,8 @@ void Unk_1123d10(void* a0, void* a1) {
     memset(&l2, 0, 0x100);
     l3.field_0 = &l2;
     l3.field_8 = &l0;
-    Unk_Collect<Unk_2419968, Unk_Collector<Unk_2419968>>(reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_2419968>*>(&l3));
+    Unk_Collect<Unk_2419968, Unk_Collector<Unk_2419968>>(
+        reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_2419968>*>(&l3));
     u64 v1 = l0;
     if (v1 <= 0x20) {
         if (v1 != 0) {
@@ -471,7 +490,8 @@ void Unk_1124740(void* a0, void* a1) {
     memset(&l2, 0, 0x100);
     l3.field_0 = &l2;
     l3.field_8 = &l0;
-    Unk_Collect<Unk_27e9f48, Unk_Collector<Unk_27e9f48>>(reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_27e9f48>*>(&l3));
+    Unk_Collect<Unk_27e9f48, Unk_Collector<Unk_27e9f48>>(
+        reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_27e9f48>*>(&l3));
     u64 v1 = l0;
     if (v1 <= 0x20) {
         if (v1 != 0) {
@@ -517,7 +537,8 @@ void Unk_1124b70(void* a0, void* a1) {
     memset(&l2, 0, 0x100);
     l3.field_0 = &l2;
     l3.field_8 = &l0;
-    Unk_Collect<Unk_241b428, Unk_Collector<Unk_241b428>>(reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_241b428>*>(&l3));
+    Unk_Collect<Unk_241b428, Unk_Collector<Unk_241b428>>(
+        reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_241b428>*>(&l3));
     u64 v1 = l0;
     if (v1 <= 0x20) {
         if (v1 != 0) {
@@ -603,7 +624,8 @@ void Unk_11276f0(void* a0, void* a1) {
     memset(&l2, 0, 0x100);
     l3.field_0 = &l2;
     l3.field_8 = &l0;
-    Unk_Collect<Unk_27d8f98, Unk_Collector<Unk_27d8f98>>(reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_27d8f98>*>(&l3));
+    Unk_Collect<Unk_27d8f98, Unk_Collector<Unk_27d8f98>>(
+        reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_27d8f98>*>(&l3));
     u64 v1 = l0;
     if (v1 <= 0x20) {
         if (v1 != 0) {

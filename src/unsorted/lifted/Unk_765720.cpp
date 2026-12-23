@@ -118,7 +118,8 @@ bool Unk_767430(void* a0, void* a1) {
     void* p0 = self->field_98;
     u32 r0 = Unk_776530(p0);
     u8 v0 = p1_->field_4;
-    if (r0 == v0 && Unk_772270(self->field_98) == p1_->field_0 && Unk_777700(self->field_98, p1_->field_6)) {
+    if (r0 == v0 && Unk_772270(self->field_98) == p1_->field_0 &&
+        Unk_777700(self->field_98, p1_->field_6)) {
         void* p1 = self->field_98;
         Unk_77d270(p1, false);
         return true;

@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_11278f0;
 struct Unk_11278f0_arg1;
@@ -186,7 +186,7 @@ void Unk_122de10(void* a0) {
     Unk_1165170_call(reinterpret_cast<Unk_1165170*>(p3));
     if (p3 != nullptr) {
         reinterpret_cast<Unk_122de10_S4*>(&p3->field_48)->vf3();
-        label0:;
+    label0:;
         if (!Unk_11802e0_check(reinterpret_cast<const Unk_11802e0*>(p1))) {
             p4 = p1->field_3d0;
             if (p4 != nullptr) {

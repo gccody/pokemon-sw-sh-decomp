@@ -144,7 +144,7 @@ void Unk_13a8730(void*, u64);
 Unk_239a418_Ref<void> Unk_13fa740_call(const Unk_13fa740*, u64, u64, u64, u64, u64);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_66c710(u64*, const void*, bool, bool, s64);
+void Unk_66c710(u64*, const void*, u32, u32, s64);
 u64 Unk_d1df20(void*);
 void Unk_135a2d0(void*, u64);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;

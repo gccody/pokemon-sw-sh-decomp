@@ -611,7 +611,7 @@ void Unk_61ba90(void*, u32, u8, u8);
 bool Unk_61c110(void*, u32, void*);
 void Unk_61b640(void*, void*);
 void Unk_618f40(void*, void*, u32, void*);
-void Unk_61b690(void*, u32, u32);
+void Unk_61b690(void*, bool, u32);
 void Unk_61c920(void*, u32);
 void Unk_61b770(void*);
 void Unk_6115c0(void*, void*, void*, bool);

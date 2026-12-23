@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_1124160;
 struct Unk_1124160_arg1;
@@ -132,7 +132,8 @@ void Unk_1157ef0(void*, void*);
 // 0x710122f450
 void Unk_122f450(void* a0) {
     Unk_122f450_Self* self = static_cast<Unk_122f450_Self*>(a0);
-    Unk_122f450_Self_60_50* p0 = reinterpret_cast<Unk_122f450_Self_60_50*>(&self->field_60->field_50);
+    Unk_122f450_Self_60_50* p0 =
+        reinterpret_cast<Unk_122f450_Self_60_50*>(&self->field_60->field_50);
     void* r0 = p0->vf0();
     Unk_239a418_Type* r1 = Unk_241cb78::Unk_GetType();
     Unk_122f450_Local38_0* p1;
@@ -143,12 +144,14 @@ void Unk_122f450(void* a0) {
     }
     Unk_122f450_Local38_0* l0;
     l0 = p1;
-    Unk_239a418_Ref<Unk_122f450_Local38_0_358> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_122f450_Local38_0_358>&>(p1->field_358));
+    Unk_239a418_Ref<Unk_122f450_Local38_0_358> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_122f450_Local38_0_358>&>(p1->field_358));
     if (p1->field_7c - 3 <= 2) {
         Unk_122f770(self);
         Unk_122fcf0(self);
         Unk_1230050(self);
-        Unk_239a418_Ref<Unk_122f450_Local38_0_358> p3(reinterpret_cast<const Unk_239a418_Ref<Unk_122f450_Local38_0_358>&>(p1->field_358));
+        Unk_239a418_Ref<Unk_122f450_Local38_0_358> p3(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_122f450_Local38_0_358>&>(p1->field_358));
         Unk_122f450_Localc0 l2;
         Unk_122f450_Local140 l1;
         l1.field_20 = &l0;

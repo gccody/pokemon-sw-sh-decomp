@@ -442,7 +442,7 @@ void Unk_13aac30(void*);
 u64 Unk_e91fe0(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_66c710(u64*, const void*, bool, bool, s64);
+void Unk_66c710(u64*, const void*, u32, u32, s64);
 bool Unk_13a3400(void*, void*);
 s32 Unk_680d80(void*, u64);
 u64 Unk_680c80(void*, void*);

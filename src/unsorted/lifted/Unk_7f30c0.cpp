@@ -117,7 +117,9 @@ void Unk_7f30c0(void* a0, u8 a1, u64 a2) {
     self->field_273 = 1;
     Unk_7f3670(self->field_278, &l0);
     u16 v0 = *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x87);
-    if (v0 & 0x200 || Unk_7f7b60(*reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + ((v0 & 0x20) == 0 ? 0x70 : 0x2a0)), self->field_33d, 0x35) == 0) {
+    if (v0 & 0x200 || Unk_7f7b60(*reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) +
+                                                         ((v0 & 0x20) == 0 ? 0x70 : 0x2a0)),
+                                 self->field_33d, 0x35) == 0) {
         Unk_7f31f0(reinterpret_cast<Unk_7ee6b0*>(self));
     }
     u8 v1 = self->field_298;
