@@ -91,3 +91,13 @@ public:
 private:
     nn::nex::CriticalSection* m_cs;
 };
+
+// A critical section, held for the scope.
+class Unk_ScopedLock {
+public:
+    explicit Unk_ScopedLock(nn::nex::CriticalSection& cs) : m_cs(&cs) { m_cs->vf2(); }
+    ~Unk_ScopedLock() { m_cs->vf4(); }
+
+private:
+    nn::nex::CriticalSection* m_cs;
+};
