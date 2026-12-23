@@ -1425,6 +1425,8 @@ class Builder:
         if mn in ("nop", "clrex"):
             return False
         if mn not in ("rmw", "cas") and self.vectors.step(self, mn, ops):
+            if (m := VCOPY.fullmatch(" ".join(ops))) is not None:
+                self.wrote.add("d" + m[1])          # an argument for a call through a pointer
             return False
         if mn in ("ldar", "ldarb", "ldarh"):
             size = {"b": 1, "h": 2}.get(mn[-1]) or W

@@ -751,7 +751,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
                 if r is None:
                     break
             if r is None and not k and not variants and LAST[0].more:
-                r = run([{**o, **x} for x in LAST[0].more for o in [LAST[0].opts]])
+                r = run(on_top(LAST[0].more, part[0], LAST[0].opts))
             if r is not None:
                 return addr, r
             if not k and not seen:
@@ -810,6 +810,15 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0):
         if r and not r[0] and "_ZTh" in r[2] and (given or budget and addr - BASE in ENV.destroys):
             r = nested(opts) or r
         return addr, r or (False, n, "", text, opts)
+
+
+def on_top(more, *bases):
+    """The options that only one function has, on top of each of the bases: every one on the first of them first."""
+    out = []
+    for o in ({**base, **x} for base in bases for x in more):
+        if o not in out:
+            out.append(o)
+    return out
 
 
 def _needs(addr):
