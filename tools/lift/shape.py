@@ -1708,8 +1708,15 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             if {v.w == 16 for s in d for v in s} == {True, False} and any(v.op == "arg" for s in d for v in s):
                 d_set = False           # a loop's vector on one path, the float it began with on another
         # `mov v0.16b, v8.16b` before the registers are restored: a float that was kept is returned
-        kept = mode == "auto" and any(mn == "mov" and re.fullmatch(r"v0\.16b,? v([89]|1[0-5])\.16b", " ".join(ops))
-                                      for b in rets for _, mn, ops in b.insns)
+        # (one before a call is the call's argument)
+        def last(insns):
+            for _, mn, ops in reversed(insns):
+                if mn in ("bl", "blr"):
+                    return False
+                if mn == "mov" and re.fullmatch(r"v0\.16b,? v([89]|1[0-5])\.16b", " ".join(ops)):
+                    return True
+            return False
+        kept = mode == "auto" and any(last(b.insns) for b in rets)
         d_set |= kept
         if untailed and mode == "auto" and not d_set and not any(map(self.empty_result, set().union(*x))):
             mode = "x0"

@@ -5103,6 +5103,9 @@ References and what's made to be held by one:
 - **Floats added to a member** (`compound` in `tools/lift/emit.py`). `bl f ; ldr
   s1, [x19, #0x18] ; fadd s0, s1, s0` is `x->field_18 += f()`: clang evaluates
   the right side first. `x->field_18 + f()` reads the member before the call.
+- **Kept floats** (`returns` in `tools/lift/shape.py`). `mov v0.16b, v8.16b` in
+  the last block means that a kept float is returned only after the last call.
+  Before one it's that call's argument, and `mov w0, #1` is what's returned.
 - **Values found by a key** (`tools/lift/bundles.py`). `ldrb w11, [x10], #1 ;
   add w12, w11, #4 ; and x12, x12, #0x1fc` starts the search in a block of a
   count, that many keys and, aligned to 4, their values. The loop and its ways
