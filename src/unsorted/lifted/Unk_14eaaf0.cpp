@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -137,7 +137,8 @@ PKMN_OFFSET_ASSERT(Unk_14edce0_Self, field_66c, 0x66c);
 // 0x71014eaaf0
 void Unk_14eaaf0(u64 a0, u32 a1, void* a2) {
     Unk_14eaaf0_Arg2* p2_ = static_cast<Unk_14eaaf0_Arg2*>(a2);
-    Unk_14eaaf0_S0* p0 = &reinterpret_cast<Unk_14eaaf0_S0*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) + 0x1e0)[a1];
+    Unk_14eaaf0_S0* p0 = &reinterpret_cast<Unk_14eaaf0_S0*>(
+        reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) + 0x1e0)[a1];
     p0->field_10 = p2_->field_0;
     p0->field_18 = p2_->field_8;
     p0->field_20 = p2_->field_10;
@@ -147,10 +148,18 @@ void Unk_14eaaf0(u64 a0, u32 a1, void* a2) {
 // 0x71014edce0
 void Unk_14edce0(void* a0) {
     Unk_14edce0_Self* self = static_cast<Unk_14edce0_Self*>(a0);
-    s32* r0 = Unk_239a418_Ref<Unk_14edce0_Self_98>(reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98)).m_ptr->vf24(self->field_650, "ScrollStartX");
-    s32* r1 = Unk_239a418_Ref<Unk_14edce0_Self_98>(reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98)).m_ptr->vf24(self->field_650, "ScrollStartY");
-    s32* r2 = Unk_239a418_Ref<Unk_14edce0_Self_98>(reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98)).m_ptr->vf24(self->field_650, "ScrollSpaceX");
-    s32* r3 = Unk_239a418_Ref<Unk_14edce0_Self_98>(reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98)).m_ptr->vf24(self->field_650, "ScrollSpaceY");
+    s32* r0 = Unk_239a418_Ref<Unk_14edce0_Self_98>(
+                  reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98))
+                  .m_ptr->vf24(self->field_650, "ScrollStartX");
+    s32* r1 = Unk_239a418_Ref<Unk_14edce0_Self_98>(
+                  reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98))
+                  .m_ptr->vf24(self->field_650, "ScrollStartY");
+    s32* r2 = Unk_239a418_Ref<Unk_14edce0_Self_98>(
+                  reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98))
+                  .m_ptr->vf24(self->field_650, "ScrollSpaceX");
+    s32* r3 = Unk_239a418_Ref<Unk_14edce0_Self_98>(
+                  reinterpret_cast<const Unk_239a418_Ref<Unk_14edce0_Self_98>&>(self->field_98))
+                  .m_ptr->vf24(self->field_650, "ScrollSpaceY");
     if (r0 == nullptr) {
         return;
     }

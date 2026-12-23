@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_e3a840;
 struct Unk_e3a850;
@@ -110,9 +110,12 @@ const Unk_e591a0_Table* Unk_e3bb80(u64, void*, u32);
 // 0x7100e59010
 u32 Unk_e59010(void* a0) {
     u16* self = static_cast<u16*>(a0);
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0>&>(p0.m_ptr->field_7b0));
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80>&>(p1.m_ptr->field_80));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0>&>(p0.m_ptr->field_7b0));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80>&>(p1.m_ptr->field_80));
     u32 v4;
     if (Unk_e3a8a0(p2.m_ptr)) {
         u16 v0 = *self;
@@ -121,7 +124,8 @@ u32 Unk_e59010(void* a0) {
             void* r0 = Unk_e3a850_call(reinterpret_cast<const Unk_e3a850*>(p2.m_ptr));
             const Unk_e59010_Table* p3;
             if (r0 != nullptr) {
-                const Unk_e59010_Table* r1 = Unk_e3b390(reinterpret_cast<u64>(l0.field_0), r0, v0 - 0x4ff);
+                const Unk_e59010_Table* r1 =
+                    Unk_e3b390(reinterpret_cast<u64>(l0.field_0), r0, v0 - 0x4ff);
                 p3 = r1;
             } else {
                 p3 = nullptr;
@@ -149,9 +153,12 @@ u32 Unk_e59010(void* a0) {
 
 // 0x7100e591a0
 bool Unk_e591a0() {
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0>&>(p0.m_ptr->field_7b0));
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80>&>(p1.m_ptr->field_80));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0>&>(p0.m_ptr->field_7b0));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_7b0_80>&>(p1.m_ptr->field_80));
     bool v2;
     if (Unk_e3a8a0(p2.m_ptr)) {
         Unk_e591a0_Local38 l0 = Unk_e3acb0(p2.m_ptr);

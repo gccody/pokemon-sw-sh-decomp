@@ -24,7 +24,8 @@ extern "C" int memcmp(const void*, const void*, unsigned long);
 // 0x71007e3e40
 u32 Unk_7e3e40(void* a0, u32 a1, void* a2, u32 a3) {
     Unk_7e3e40_Self* self = static_cast<Unk_7e3e40_Self*>(a0);
-    Unk_8139d0_clearField0(static_cast<Unk_8139d0*>(Unk_7e88d0_getField10(static_cast<const Unk_7e88d0*>(self->field_608))));
+    Unk_8139d0_clearField0(static_cast<Unk_8139d0*>(
+        Unk_7e88d0_getField10(static_cast<const Unk_7e88d0*>(self->field_608))));
     void* l0;
     l0 = nullptr;
     u32 l1;
@@ -34,57 +35,58 @@ u32 Unk_7e3e40(void* a0, u32 a1, void* a2, u32 a3) {
     u32 v2;
     u32 v3;
     switch (a1) {
-    case 1: {
-        v0 = 9;
-        void* p0 = self->field_5e8;
-        u16 v1 = self->field_78;
-        p1 = p0;
-        v2 = v0;
-        v3 = v1;
-        Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
-        break;
-    }
-    case 2: {
-        v0 = 0xa;
-        void* p2 = self->field_5e8;
-        u16 v4 = self->field_78;
-        p1 = p2;
-        v2 = v0;
-        v3 = v4;
-        Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
-        break;
-    }
-    case 3: {
-        v0 = 0xb;
-        void* p3 = self->field_5e8;
-        u16 v5 = self->field_78;
-        p1 = p3;
-        v2 = v0;
-        v3 = v5;
-        Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
-        break;
-    }
-    case 4: {
-        void* p4 = self->field_5e8;
-        u16 v6 = self->field_78;
-        p1 = p4;
-        v2 = 7;
-        v3 = v6;
-        Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
-        break;
-    }
-    case 5: {
-        void* p5 = self->field_5e8;
-        u16 v7 = self->field_78;
-        p1 = p5;
-        v2 = 8;
-        v3 = v7;
-        Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
-        break;
-    }
+        case 1: {
+            v0 = 9;
+            void* p0 = self->field_5e8;
+            u16 v1 = self->field_78;
+            p1 = p0;
+            v2 = v0;
+            v3 = v1;
+            Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
+            break;
+        }
+        case 2: {
+            v0 = 0xa;
+            void* p2 = self->field_5e8;
+            u16 v4 = self->field_78;
+            p1 = p2;
+            v2 = v0;
+            v3 = v4;
+            Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
+            break;
+        }
+        case 3: {
+            v0 = 0xb;
+            void* p3 = self->field_5e8;
+            u16 v5 = self->field_78;
+            p1 = p3;
+            v2 = v0;
+            v3 = v5;
+            Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
+            break;
+        }
+        case 4: {
+            void* p4 = self->field_5e8;
+            u16 v6 = self->field_78;
+            p1 = p4;
+            v2 = 7;
+            v3 = v6;
+            Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
+            break;
+        }
+        case 5: {
+            void* p5 = self->field_5e8;
+            u16 v7 = self->field_78;
+            p1 = p5;
+            v2 = 8;
+            v3 = v7;
+            Unk_892600(p1, &l0, &l1, static_cast<u8>(v2), v3);
+            break;
+        }
     }
     if (l1 == a3) {
-        s32 r0 = memcmp(static_cast<const void*>(l0), static_cast<const void*>(a2), static_cast<u64>(a3));
+        s32 r0 = memcmp(static_cast<const void*>(l0), static_cast<const void*>(a2),
+                        static_cast<u64>(a3));
         if (r0 == 0) {
             return r0;
         }

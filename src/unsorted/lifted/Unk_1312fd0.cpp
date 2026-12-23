@@ -1,16 +1,21 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_23f4660_Name;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -86,7 +91,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -194,7 +202,11 @@ extern u32 Unk_2771620;
 void* Unk_1318b50(void*, void*);
 u32 Unk_67d080(void*, u32, void*);
 Unk_1312fd0_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern void* Unk_24ba688;
 extern void* Unk_24ba738;
 struct Unk_2771620_Scope {
@@ -221,7 +233,8 @@ u32 Unk_1312fd0(void* a0, void* a1, void* a2, u32 a3) {
         return Unk_67d080(r0, a3, a1);
     }
     Unk_1312fd0_Self_68* p3;
-    Unk_Load<true>(self->field_60, Unk_5dd790, Unk_24ba738, 0, *static_cast<Unk_23f4660_Name*>(a2), 0, self->field_220, nullptr);
+    Unk_Load<true>(self->field_60, Unk_5dd790, Unk_24ba738, 0, *static_cast<Unk_23f4660_Name*>(a2),
+                   0, self->field_220, nullptr);
     p3 = self->field_68;
     Unk_1312fd0_Self_220* p4 = self->field_220;
     void* p5 = p3->field_190;

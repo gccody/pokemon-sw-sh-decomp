@@ -13,7 +13,6 @@ struct Unk_New {
     void* Unk_b14180(void* a);
 };
 
-
 class Unk_23cdea8 : public Unk_239a418 {
 public:
     static const Unk_239a418_Type* Unk_GetType() {

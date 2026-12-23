@@ -60,7 +60,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -274,7 +275,9 @@ f32 Unk_d22df0(void* a0, void* a1) {
         Unk_27d6158_Data_0_b0_0* p4 = *p3;
         p5 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&p4->field_50);
         void* r0 = p5->vf0();
-        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23dcdd0::Unk_GetType()) && reinterpret_cast<Unk_d22df0_S0*>(reinterpret_cast<u64>(p5) - 0x50)->field_1a0 == *self) {
+        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23dcdd0::Unk_GetType()) &&
+            reinterpret_cast<Unk_d22df0_S0*>(reinterpret_cast<u64>(p5) - 0x50)->field_1a0 ==
+                *self) {
             Unk_27d6158_Data_0_b0_0* p6 = *p3;
             if (!p6->vf17()) {
                 break;
@@ -284,12 +287,15 @@ f32 Unk_d22df0(void* a0, void* a1) {
             p3 = p3 + 1;
         }
     }
-    Unk_d22df0_S1* p7 = reinterpret_cast<Unk_d22df0_S2*>(reinterpret_cast<u64>(p5) - 0x50)->field_48;
+    Unk_d22df0_S1* p7 =
+        reinterpret_cast<Unk_d22df0_S2*>(reinterpret_cast<u64>(p5) - 0x50)->field_48;
     u64 v0 = p7->field_10;
-    reinterpret_cast<void (*)(void*)>(v0)(reinterpret_cast<u8*>(reinterpret_cast<u64>(p5) - 0x50) + 0x48);
+    reinterpret_cast<void (*)(void*)>(v0)(reinterpret_cast<u8*>(reinterpret_cast<u64>(p5) - 0x50) +
+                                          0x48);
     Unk_d22df0_S3* p8 = *reinterpret_cast<Unk_d22df0_S3**>(reinterpret_cast<u64>(p5) - 0x50);
     u64 v1 = p8->field_10;
-    Unk_d22df0_Local48 l0 = reinterpret_cast<Unk_d22df0_Local48 (*)(u64)>(v1)(reinterpret_cast<u64>(p5) - 0x50);
+    Unk_d22df0_Local48 l0 =
+        reinterpret_cast<Unk_d22df0_Local48 (*)(u64)>(v1)(reinterpret_cast<u64>(p5) - 0x50);
     Unk_d22df0_Local48_0* p9 = l0.field_0;
     l0.field_0 = nullptr;
     f32 v4;
@@ -320,6 +326,7 @@ f32 Unk_d22df0(void* a0, void* a1) {
     } else {
         v4 = 0.0f;
     }
-    reinterpret_cast<Unk_d22df0_S4*>(reinterpret_cast<u8*>(reinterpret_cast<u64>(p5) - 0x50) + 0x48)->vf3();
+    reinterpret_cast<Unk_d22df0_S4*>(reinterpret_cast<u8*>(reinterpret_cast<u64>(p5) - 0x50) + 0x48)
+        ->vf3();
     return v4;
 }

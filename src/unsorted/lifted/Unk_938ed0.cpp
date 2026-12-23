@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_e807f0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -97,7 +98,13 @@ struct Unk_939790_Self {
 PKMN_OFFSET_ASSERT(Unk_939790_Self, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_939790_Self, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_939790_Self, field_30, 0x30);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_93b980(void*);
 void Unk_93b9d0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -109,47 +116,55 @@ void Unk_938ed0(u64 a0) {
     u32 v0 = reinterpret_cast<Unk_938ed0_Self*>(a0)->field_20;
     Unk_938ed0_Self_28_0** p0;
     switch (v0) {
-    case 1: {
-        p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
-        break;
-    }
-    case 2: {
-        p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
-        break;
-    }
-    case 3: {
-        p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
-        break;
-    }
-    case 0: {
-        p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_28);
-        break;
-    }
-    default:
-        nn::diag::detail::AbortImpl("", "", "", 0);
+        case 1: {
+            p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
+            break;
+        }
+        case 2: {
+            p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
+            break;
+        }
+        case 3: {
+            p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
+            break;
+        }
+        case 0: {
+            p0 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                reinterpret_cast<Unk_938ed0_Self*>(a0)->field_28);
+            break;
+        }
+        default:
+            nn::diag::detail::AbortImpl("", "", "", 0);
     }
     Unk_938ed0_Self_28_0* p1 = *p0;
     if (p1->field_689 != 0 && p1->field_5cc == 1) {
         Unk_938ed0_Self_28_0** p2;
         switch (v0) {
-        case 1: {
-            p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
-            break;
-        }
-        case 2: {
-            p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
-            break;
-        }
-        case 3: {
-            p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
-            break;
-        }
-        case 0: {
-            p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(reinterpret_cast<Unk_938ed0_Self*>(a0)->field_28);
-            break;
-        }
-        default:
-            nn::diag::detail::AbortImpl("", "", "", 0);
+            case 1: {
+                p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                    reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
+                break;
+            }
+            case 2: {
+                p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                    reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
+                break;
+            }
+            case 3: {
+                p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                    reinterpret_cast<Unk_938ed0_Self*>(a0)->field_30);
+                break;
+            }
+            case 0: {
+                p2 = reinterpret_cast<Unk_938ed0_Self_28_0**>(
+                    reinterpret_cast<Unk_938ed0_Self*>(a0)->field_28);
+                break;
+            }
+            default:
+                nn::diag::detail::AbortImpl("", "", "", 0);
         }
         Unk_93b980(*p2);
         Unk_93b9d0(p1);
@@ -163,24 +178,24 @@ void Unk_939330(u64 a0, u32, u32 a2) {
     u32 v0 = reinterpret_cast<Unk_939330_Self*>(a0)->field_20;
     void** p0;
     switch (v0) {
-    case 1: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_30);
-        break;
-    }
-    case 2: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_30);
-        break;
-    }
-    case 3: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_30);
-        break;
-    }
-    case 0: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_28);
-        break;
-    }
-    default:
-        nn::diag::detail::AbortImpl("", "", "", 0);
+        case 1: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_30);
+            break;
+        }
+        case 2: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_30);
+            break;
+        }
+        case 3: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_30);
+            break;
+        }
+        case 0: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939330_Self*>(a0)->field_28);
+            break;
+        }
+        default:
+            nn::diag::detail::AbortImpl("", "", "", 0);
     }
     void* p1 = *p0;
     Unk_e807f0_call(static_cast<Unk_e807f0*>(p1), false);
@@ -192,24 +207,28 @@ bool Unk_9393b0(u64 a0, u64 a1) {
     u32 v0 = reinterpret_cast<Unk_9393b0_Self*>(a0)->field_20;
     Unk_9393b0_Self_28_0** p0;
     switch (v0) {
-    case 1: {
-        p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
-        break;
-    }
-    case 2: {
-        p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
-        break;
-    }
-    case 3: {
-        p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
-        break;
-    }
-    case 0: {
-        p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_28);
-        break;
-    }
-    default:
-        nn::diag::detail::AbortImpl("", "", "", 0);
+        case 1: {
+            p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
+            break;
+        }
+        case 2: {
+            p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
+            break;
+        }
+        case 3: {
+            p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
+            break;
+        }
+        case 0: {
+            p0 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_28);
+            break;
+        }
+        default:
+            nn::diag::detail::AbortImpl("", "", "", 0);
     }
     u8 v1 = (*p0)->field_688;
     if (a1 == 0) {
@@ -217,24 +236,28 @@ bool Unk_9393b0(u64 a0, u64 a1) {
     }
     Unk_9393b0_Self_28_0** p1;
     switch (v0) {
-    case 1: {
-        p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
-        break;
-    }
-    case 2: {
-        p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
-        break;
-    }
-    case 3: {
-        p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
-        break;
-    }
-    case 0: {
-        p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(reinterpret_cast<Unk_9393b0_Self*>(a0)->field_28);
-        break;
-    }
-    default:
-        nn::diag::detail::AbortImpl("", "", "", 0);
+        case 1: {
+            p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
+            break;
+        }
+        case 2: {
+            p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
+            break;
+        }
+        case 3: {
+            p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_30);
+            break;
+        }
+        case 0: {
+            p1 = reinterpret_cast<Unk_9393b0_Self_28_0**>(
+                reinterpret_cast<Unk_9393b0_Self*>(a0)->field_28);
+            break;
+        }
+        default:
+            nn::diag::detail::AbortImpl("", "", "", 0);
     }
     *reinterpret_cast<u32*>(a1) = (*p1)->field_680;
     return v1 != 0;
@@ -245,24 +268,24 @@ void Unk_939790(u64 a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6) {
     u32 v0 = reinterpret_cast<Unk_939790_Self*>(a0)->field_20;
     void** p0;
     switch (v0) {
-    case 1: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_30);
-        break;
-    }
-    case 2: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_30);
-        break;
-    }
-    case 3: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_30);
-        break;
-    }
-    case 0: {
-        p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_28);
-        break;
-    }
-    default:
-        nn::diag::detail::AbortImpl("", "", "", 0);
+        case 1: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_30);
+            break;
+        }
+        case 2: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_30);
+            break;
+        }
+        case 3: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_30);
+            break;
+        }
+        case 0: {
+            p0 = reinterpret_cast<void**>(reinterpret_cast<Unk_939790_Self*>(a0)->field_28);
+            break;
+        }
+        default:
+            nn::diag::detail::AbortImpl("", "", "", 0);
     }
     void* p1 = *p0;
     Unk_e807f0_call(static_cast<Unk_e807f0*>(p1), false);

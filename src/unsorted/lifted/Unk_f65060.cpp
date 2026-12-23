@@ -18,7 +18,8 @@ struct Unk_2400900;
 struct Unk_2400bd8;
 struct Unk_24013c0;
 struct Unk_f6c9f0_Views;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -67,7 +68,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -92,9 +94,13 @@ inline void Unk_Assign(T*& slot, Unk_239a418_Ref<U>&& value) {
     slot = reinterpret_cast<T*>(value.Release());
 }
 struct Unk_HashedName {
-    explicit Unk_HashedName(u64 hash) : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
+    explicit Unk_HashedName(u64 hash)
+        : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
     Unk_HashedName(const Unk_HashedName& other)
-        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10), field_18(other.field_18) {
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18) {
         if (field_18 != nullptr)
             Unk_CountOf(field_18)->vf2();
     }
@@ -207,7 +213,8 @@ struct Unk_f65060_Self_70 {
 PKMN_OFFSET_ASSERT(Unk_f65060_Self_70, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_f65060_Self_70, field_5c0, 0x5c0);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_2400078 {
     u64 _0[0x9];
@@ -265,7 +272,8 @@ struct Unk_f749a0_Self_60_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_f749a0_Self_60_60, field_4f8, 0x4f8);
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
     u64 _0[0xf];
     Unk_f749a0_Self_130** field_78;
     Unk_f749a0_Self_130** field_80;
@@ -319,16 +327,18 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 u64 Unk_f64be0(void*, void*);
 u64 Unk_f66c80(void*, void*);
 void Unk_f6c9f0(Unk_23ff8e0**, Unk_f6c9f0_Views*);
 void Unk_eb75e0(u64);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_f657c0(void*, u32);
 void Unk_eb7730(u64);
 
@@ -347,7 +357,9 @@ void Unk_f65060(void* a0, void* a1) {
     self->field_e8 = 0;
     self->field_f8 = 0;
     Unk_f65060_Self_70* p4;
-    Unk_f65060_Self_70* p3 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78), Unk_HashedName(0x53ffffdf53d3dd19));
+    Unk_f65060_Self_70* p3 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78),
+        Unk_HashedName(0x53ffffdf53d3dd19));
     if (p3 != nullptr) {
         p4 = Unk_61a530<Unk_2400128>(reinterpret_cast<Unk_239a498*>(p3->field_50)) ? p3 : nullptr;
     } else {
@@ -357,20 +369,24 @@ void Unk_f65060(void* a0, void* a1) {
     Unk_f65060_Self_70** p5 = p1_->field_78;
     Unk_f65060_Self_70** p6 = p1_->field_80;
     Unk_f65060_Self_70** p7 = p5;
-    p7 = [&] {
-        for (Unk_Iterator<Unk_f65060_Self_70*> it = {p7}; it.item != p6; ++it) {
-            u64 v1 = reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
-            if (v1 == 0x126b3107bd9a75c6) {
-                return it;
+    p7 =
+        [&] {
+            for (Unk_Iterator<Unk_f65060_Self_70*> it = {p7}; it.item != p6; ++it) {
+                u64 v1 =
+                    reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
+                if (v1 == 0x126b3107bd9a75c6) {
+                    return it;
+                }
             }
-        }
-        return Unk_Iterator<Unk_f65060_Self_70*>{p6};
-    }().item;
+            return Unk_Iterator<Unk_f65060_Self_70*>{p6};
+        }()
+            .item;
     Unk_f65060_Self_70* p9;
     if (p1_->field_80 != p7) {
         Unk_f65060_Self_70* p8 = *p7;
         if (p8 != nullptr) {
-            p9 = Unk_61a530<Unk_23ff270>(reinterpret_cast<Unk_239a498*>(p8->field_50)) ? p8 : nullptr;
+            p9 = Unk_61a530<Unk_23ff270>(reinterpret_cast<Unk_239a498*>(p8->field_50)) ? p8
+                                                                                       : nullptr;
         } else {
             p9 = nullptr;
         }
@@ -379,17 +395,23 @@ void Unk_f65060(void* a0, void* a1) {
     }
     self->field_80 = p9;
     Unk_f65060_Self_70* p14;
-    Unk_f65060_Self_70* p13 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78), Unk_HashedName(0x6e3174eac0f87762));
+    Unk_f65060_Self_70* p13 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78),
+        Unk_HashedName(0x6e3174eac0f87762));
     if (p13 != nullptr) {
-        p14 = Unk_61a530<Unk_2400bd8>(reinterpret_cast<Unk_239a498*>(p13->field_50)) ? p13 : nullptr;
+        p14 =
+            Unk_61a530<Unk_2400bd8>(reinterpret_cast<Unk_239a498*>(p13->field_50)) ? p13 : nullptr;
     } else {
         p14 = nullptr;
     }
     self->field_90 = p14;
     Unk_f65060_Self_70* p19;
-    Unk_f65060_Self_70* p18 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78), Unk_HashedName(0xb2125d844f43829f));
+    Unk_f65060_Self_70* p18 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78),
+        Unk_HashedName(0xb2125d844f43829f));
     if (p18 != nullptr) {
-        p19 = Unk_61a530<Unk_23ffb78>(reinterpret_cast<Unk_239a498*>(p18->field_50)) ? p18 : nullptr;
+        p19 =
+            Unk_61a530<Unk_23ffb78>(reinterpret_cast<Unk_239a498*>(p18->field_50)) ? p18 : nullptr;
     } else {
         p19 = nullptr;
     }
@@ -399,25 +421,34 @@ void Unk_f65060(void* a0, void* a1) {
     u64 r1 = Unk_f66c80(p1_, Unk_AddressOf(Unk_5cfaf0_Name("menu_method")));
     self->field_c0 = r1;
     Unk_f65060_Self_70* p24;
-    Unk_f65060_Self_70* p23 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78), Unk_HashedName(0xe5924411f3ea6de6));
+    Unk_f65060_Self_70* p23 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78),
+        Unk_HashedName(0xe5924411f3ea6de6));
     if (p23 != nullptr) {
-        p24 = Unk_61a530<Unk_2400560>(reinterpret_cast<Unk_239a498*>(p23->field_50)) ? p23 : nullptr;
+        p24 =
+            Unk_61a530<Unk_2400560>(reinterpret_cast<Unk_239a498*>(p23->field_50)) ? p23 : nullptr;
     } else {
         p24 = nullptr;
     }
     self->field_d0 = p24;
     Unk_f65060_Self_70* p29;
-    Unk_f65060_Self_70* p28 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78), Unk_HashedName(0x73942199cc4ddd8f));
+    Unk_f65060_Self_70* p28 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78),
+        Unk_HashedName(0x73942199cc4ddd8f));
     if (p28 != nullptr) {
-        p29 = Unk_61a530<Unk_24013c0>(reinterpret_cast<Unk_239a498*>(p28->field_50)) ? p28 : nullptr;
+        p29 =
+            Unk_61a530<Unk_24013c0>(reinterpret_cast<Unk_239a498*>(p28->field_50)) ? p28 : nullptr;
     } else {
         p29 = nullptr;
     }
     self->field_e0 = p29;
     Unk_f65060_Self_70* p34;
-    Unk_f65060_Self_70* p33 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78), Unk_HashedName(0xd0d556050ed178d0));
+    Unk_f65060_Self_70* p33 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f65060_Self_70*>&>(p1_->field_78),
+        Unk_HashedName(0xd0d556050ed178d0));
     if (p33 != nullptr) {
-        p34 = Unk_61a530<Unk_2400900>(reinterpret_cast<Unk_239a498*>(p33->field_50)) ? p33 : nullptr;
+        p34 =
+            Unk_61a530<Unk_2400900>(reinterpret_cast<Unk_239a498*>(p33->field_50)) ? p33 : nullptr;
     } else {
         p34 = nullptr;
     }
@@ -425,20 +456,24 @@ void Unk_f65060(void* a0, void* a1) {
     Unk_f65060_Self_70** p35 = p1_->field_78;
     Unk_f65060_Self_70** p36 = p1_->field_80;
     Unk_f65060_Self_70** p37 = p35;
-    p37 = [&] {
-        for (Unk_Iterator<Unk_f65060_Self_70*> it = {p37}; it.item != p36; ++it) {
-            u64 v7 = reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
-            if (v7 == 0x271ac17d884536c9) {
-                return it;
+    p37 =
+        [&] {
+            for (Unk_Iterator<Unk_f65060_Self_70*> it = {p37}; it.item != p36; ++it) {
+                u64 v7 =
+                    reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
+                if (v7 == 0x271ac17d884536c9) {
+                    return it;
+                }
             }
-        }
-        return Unk_Iterator<Unk_f65060_Self_70*>{p36};
-    }().item;
+            return Unk_Iterator<Unk_f65060_Self_70*>{p36};
+        }()
+            .item;
     Unk_f65060_Self_70* p39;
     if (p1_->field_80 != p37) {
         Unk_f65060_Self_70* p38 = *p37;
         if (p38 != nullptr) {
-            p39 = Unk_61a530<Unk_23ff3d0>(reinterpret_cast<Unk_239a498*>(p38->field_50)) ? p38 : nullptr;
+            p39 = Unk_61a530<Unk_23ff3d0>(reinterpret_cast<Unk_239a498*>(p38->field_50)) ? p38
+                                                                                         : nullptr;
         } else {
             p39 = nullptr;
         }
@@ -449,20 +484,24 @@ void Unk_f65060(void* a0, void* a1) {
     Unk_f65060_Self_70** p40 = p1_->field_78;
     Unk_f65060_Self_70** p41 = p1_->field_80;
     Unk_f65060_Self_70** p42 = p40;
-    p42 = [&] {
-        for (Unk_Iterator<Unk_f65060_Self_70*> it = {p42}; it.item != p41; ++it) {
-            u64 v8 = reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
-            if (v8 == 0x126b3107bd9a75c6) {
-                return it;
+    p42 =
+        [&] {
+            for (Unk_Iterator<Unk_f65060_Self_70*> it = {p42}; it.item != p41; ++it) {
+                u64 v8 =
+                    reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
+                if (v8 == 0x126b3107bd9a75c6) {
+                    return it;
+                }
             }
-        }
-        return Unk_Iterator<Unk_f65060_Self_70*>{p41};
-    }().item;
+            return Unk_Iterator<Unk_f65060_Self_70*>{p41};
+        }()
+            .item;
     Unk_f65060_Self_70* p44;
     if (p1_->field_80 != p42) {
         Unk_f65060_Self_70* p43 = *p42;
         if (p43 != nullptr) {
-            p44 = Unk_61a530<Unk_23ff270>(reinterpret_cast<Unk_239a498*>(p43->field_50)) ? p43 : nullptr;
+            p44 = Unk_61a530<Unk_23ff270>(reinterpret_cast<Unk_239a498*>(p43->field_50)) ? p43
+                                                                                         : nullptr;
         } else {
             p44 = nullptr;
         }
@@ -473,20 +512,24 @@ void Unk_f65060(void* a0, void* a1) {
     Unk_f65060_Self_70** p45 = p1_->field_78;
     Unk_f65060_Self_70** p46 = p1_->field_80;
     Unk_f65060_Self_70** p47 = p45;
-    p47 = [&] {
-        for (Unk_Iterator<Unk_f65060_Self_70*> it = {p47}; it.item != p46; ++it) {
-            u64 v9 = reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
-            if (v9 == 0x271ac17d884536c9) {
-                return it;
+    p47 =
+        [&] {
+            for (Unk_Iterator<Unk_f65060_Self_70*> it = {p47}; it.item != p46; ++it) {
+                u64 v9 =
+                    reinterpret_cast<Unk_d0c0_String*>((*it.item)->field_5c0)->Unk_5cfaf0().field_0;
+                if (v9 == 0x271ac17d884536c9) {
+                    return it;
+                }
             }
-        }
-        return Unk_Iterator<Unk_f65060_Self_70*>{p46};
-    }().item;
+            return Unk_Iterator<Unk_f65060_Self_70*>{p46};
+        }()
+            .item;
     Unk_f65060_Self_70* p49;
     if (p1_->field_80 != p47) {
         Unk_f65060_Self_70* p48 = *p47;
         if (p48 != nullptr) {
-            p49 = Unk_61a530<Unk_23ff3d0>(reinterpret_cast<Unk_239a498*>(p48->field_50)) ? p48 : nullptr;
+            p49 = Unk_61a530<Unk_23ff3d0>(reinterpret_cast<Unk_239a498*>(p48->field_50)) ? p48
+                                                                                         : nullptr;
         } else {
             p49 = nullptr;
         }
@@ -499,7 +542,8 @@ void Unk_f65060(void* a0, void* a1) {
 // 0x7100f749a0
 void Unk_f749a0(void* a0) {
     Unk_f749a0_Self* self = static_cast<Unk_f749a0_Self*>(a0);
-    Unk_2400078* r0 = Unk_New().Create<Unk_2400078>(static_cast<Unk_239a418_Allocator*>(self->field_8));
+    Unk_2400078* r0 =
+        Unk_New().Create<Unk_2400078>(static_cast<Unk_239a418_Allocator*>(self->field_8));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_f749a0_Self_148_48*>(&r0->field_48)->vf2();
     }
@@ -526,8 +570,12 @@ void Unk_f749a0(void* a0) {
     } else {
         p3 = nullptr;
     }
-    Unk_Assign(self->field_88, Unk_239a418_Ref<Unk_f749a0_Self_88>(reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_88>&>(p3->field_60)));
-    Unk_Assign(self->field_90, Unk_239a418_Ref<Unk_f749a0_Self_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_90>&>(p3->field_68)));
+    Unk_Assign(self->field_88,
+               Unk_239a418_Ref<Unk_f749a0_Self_88>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_88>&>(p3->field_60)));
+    Unk_Assign(self->field_90,
+               Unk_239a418_Ref<Unk_f749a0_Self_90>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_90>&>(p3->field_68)));
     Unk_f749a0_Self_60_60* p8 = self->field_60->field_60;
     Unk_239a418_Type* r2 = p8->vf0();
     Unk_239a418_Type* p9 = Unk_23f41d0::Unk_GetType();
@@ -540,11 +588,15 @@ void Unk_f749a0(void* a0) {
         p10 = p11;
     }
     Unk_a7bb80_Views* p12 = p8->field_4f8;
-    Unk_f6c9f0(reinterpret_cast<Unk_23ff8e0**>(self->field_a0), reinterpret_cast<Unk_f6c9f0_Views*>(p12));
+    Unk_f6c9f0(reinterpret_cast<Unk_23ff8e0**>(self->field_a0),
+               reinterpret_cast<Unk_f6c9f0_Views*>(p12));
     Unk_f749a0_Self_130* p17;
-    Unk_f749a0_Self_130* p16 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_f749a0_Self_130*>&>(p12->field_78), Unk_HashedName(0x53ffffdf53d3dd19));
+    Unk_f749a0_Self_130* p16 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f749a0_Self_130*>&>(p12->field_78),
+        Unk_HashedName(0x53ffffdf53d3dd19));
     if (p16 != nullptr) {
-        p17 = Unk_61a530<Unk_2400128>(reinterpret_cast<Unk_239a498*>(p16->field_50)) ? p16 : nullptr;
+        p17 =
+            Unk_61a530<Unk_2400128>(reinterpret_cast<Unk_239a498*>(p16->field_50)) ? p16 : nullptr;
     } else {
         p17 = nullptr;
     }
@@ -553,7 +605,10 @@ void Unk_f749a0(void* a0) {
     self->field_138 = r3;
     Unk_eb75e0(reinterpret_cast<u64>(r3));
     {
-        Unk_239a418_Ref<Unk_23ff1c0> l0 = self->field_90 != nullptr ? Unk_Lock<Unk_23ff1c0>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90)) : Unk_239a418_Ref<Unk_23ff1c0>();
+        Unk_239a418_Ref<Unk_23ff1c0> l0 =
+            self->field_90 != nullptr
+                ? Unk_Lock<Unk_23ff1c0>(reinterpret_cast<Unk_239a418_Handle*>(self->field_90))
+                : Unk_239a418_Ref<Unk_23ff1c0>();
         Unk_f657c0(l0.m_ptr, 2);
     }
     Unk_eb7730(reinterpret_cast<u64>(self->field_138));

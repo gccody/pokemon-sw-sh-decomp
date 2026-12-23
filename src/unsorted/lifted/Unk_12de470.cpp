@@ -28,7 +28,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -41,9 +42,13 @@ struct Unk_5cfaf0_Name {
     void* field_18;
 };
 struct Unk_HashedName {
-    explicit Unk_HashedName(u64 hash) : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
+    explicit Unk_HashedName(u64 hash)
+        : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
     Unk_HashedName(const Unk_HashedName& other)
-        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10), field_18(other.field_18) {
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18) {
         if (field_18 != nullptr)
             Unk_CountOf(field_18)->vf2();
     }
@@ -136,7 +141,8 @@ struct Unk_12de470_Self_60_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_12de470_Self_60_60, field_4f8, 0x4f8);
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
     u64 _0[0xf];
     Unk_12de470_Self_a8** field_78;
     Unk_12de470_Self_a8** field_80;
@@ -188,11 +194,12 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_12d1f00(void*, u32, bool);
 void Unk_12dbb00(void*);
 void Unk_12d5020(void*);
@@ -239,7 +246,8 @@ void Unk_12de470(void* a0) {
         Unk_239a418_Type* p11 = p10->field_0;
         p10 = p11;
     }
-    Unk_242e438* r5 = p8->field_4f8->Unk_a7bb80<Unk_242e438>(Unk_5cfaf0_Name("PokeStatusSkillView"));
+    Unk_242e438* r5 =
+        p8->field_4f8->Unk_a7bb80<Unk_242e438>(Unk_5cfaf0_Name("PokeStatusSkillView"));
     self->field_90 = r5;
     Unk_12de470_Self_60_60* p12 = self->field_60->field_60;
     Unk_239a418_Type* r6 = p12->vf0();
@@ -252,7 +260,8 @@ void Unk_12de470(void* a0) {
         Unk_239a418_Type* p15 = p14->field_0;
         p14 = p15;
     }
-    Unk_242d838* r7 = p12->field_4f8->Unk_a7bb80<Unk_242d838>(Unk_5cfaf0_Name("PokeStatusInfoView"));
+    Unk_242d838* r7 =
+        p12->field_4f8->Unk_a7bb80<Unk_242d838>(Unk_5cfaf0_Name("PokeStatusInfoView"));
     self->field_a0 = r7;
     Unk_12de470_Self_60_60* p16 = self->field_60->field_60;
     Unk_239a418_Type* r8 = p16->vf0();
@@ -265,7 +274,8 @@ void Unk_12de470(void* a0) {
         Unk_239a418_Type* p19 = p18->field_0;
         p18 = p19;
     }
-    Unk_242e268* r9 = p16->field_4f8->Unk_a7bb80<Unk_242e268>(Unk_5cfaf0_Name("PokeStatusRibbonView"));
+    Unk_242e268* r9 =
+        p16->field_4f8->Unk_a7bb80<Unk_242e268>(Unk_5cfaf0_Name("PokeStatusRibbonView"));
     self->field_98 = r9;
     Unk_12de470_Self_60_60* p20 = self->field_60->field_60;
     Unk_239a418_Type* r10 = p20->vf0();
@@ -280,9 +290,12 @@ void Unk_12de470(void* a0) {
     }
     Unk_a7bb80_Views* p24 = p20->field_4f8;
     Unk_12de470_Self_a8* p29;
-    Unk_12de470_Self_a8* p28 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_12de470_Self_a8*>&>(p24->field_78), Unk_HashedName(0xe61b0e0d5d60480e));
+    Unk_12de470_Self_a8* p28 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_12de470_Self_a8*>&>(p24->field_78),
+        Unk_HashedName(0xe61b0e0d5d60480e));
     if (p28 != nullptr) {
-        p29 = Unk_61a530<Unk_23f6218>(reinterpret_cast<Unk_239a498*>(p28->field_50)) ? p28 : nullptr;
+        p29 =
+            Unk_61a530<Unk_23f6218>(reinterpret_cast<Unk_239a498*>(p28->field_50)) ? p28 : nullptr;
     } else {
         p29 = nullptr;
     }

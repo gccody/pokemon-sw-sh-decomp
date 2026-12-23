@@ -29,7 +29,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -42,9 +43,13 @@ struct Unk_5cfaf0_Name {
     void* field_18;
 };
 struct Unk_HashedName {
-    explicit Unk_HashedName(u64 hash) : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
+    explicit Unk_HashedName(u64 hash)
+        : field_0(hash), field_8(nullptr), field_10(0), field_18(nullptr) {}
     Unk_HashedName(const Unk_HashedName& other)
-        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10), field_18(other.field_18) {
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.field_18) {
         if (field_18 != nullptr)
             Unk_CountOf(field_18)->vf2();
     }
@@ -138,7 +143,8 @@ struct Unk_150cf30_Self_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_150cf30_Self_60, field_60, 0x60);
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
     u64 _0[0xf];
     Unk_150cf30_Self_88** field_78;
     Unk_150cf30_Self_88** field_80;
@@ -162,11 +168,12 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_150a390(void*);
 void Unk_150a7b0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -193,7 +200,9 @@ void Unk_150cf30(void* a0) {
     }
     Unk_a7bb80_Views* p4 = p0->field_4f8;
     Unk_150cf30_Self_88* p9;
-    Unk_150cf30_Self_88* p8 = Unk_FindNamed<Unk_d0c0_String>(reinterpret_cast<const std::vector<Unk_150cf30_Self_88*>&>(p4->field_78), Unk_HashedName(0xf736fd1edafce6e));
+    Unk_150cf30_Self_88* p8 = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_150cf30_Self_88*>&>(p4->field_78),
+        Unk_HashedName(0xf736fd1edafce6e));
     if (p8 != nullptr) {
         p9 = Unk_61a530<Unk_23f6218>(reinterpret_cast<Unk_239a498*>(p8->field_50)) ? p8 : nullptr;
     } else {

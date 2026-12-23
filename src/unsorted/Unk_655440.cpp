@@ -1,7 +1,7 @@
 // Scope: common
 #include <types.h>
-#include "unsorted/Unk_2771620.h"
 #include <vector>
+#include "unsorted/Unk_2771620.h"
 void Unk_655850(u64, void*);
 struct alignas(0x10) Unk_655440_E0 {
     u8 _0[0x1c0];
@@ -153,10 +153,11 @@ inline Unk_2399fa8::~Unk_2399fa8() {
     u64 v0 = static_cast<Unk_239f338*>(this)->field_190;
     static_cast<Unk_239f338*>(this)->field_190 = 0;
     if (v0 != 0) {
-        static_cast<Unk_239f338*>(this)->field_198->vf3(v0, static_cast<Unk_239f338*>(this)->field_1a0, static_cast<Unk_239f338*>(this)->field_1a8);
+        static_cast<Unk_239f338*>(this)->field_198->vf3(v0,
+                                                        static_cast<Unk_239f338*>(this)->field_1a0,
+                                                        static_cast<Unk_239f338*>(this)->field_1a8);
     }
 }
-
 
 // 0x7100655440
 Unk_239f338::~Unk_239f338() {
@@ -178,5 +179,7 @@ Unk_239f338::~Unk_239f338() {
     }
     field_220 = nullptr;
     field_228 = 0;
-    reinterpret_cast<std::vector<Unk_655440_Self_1d0, Unk_2771620_Allocator<Unk_655440_Self_1d0>>*>(&field_1d0)->~vector();
+    reinterpret_cast<std::vector<Unk_655440_Self_1d0, Unk_2771620_Allocator<Unk_655440_Self_1d0>>*>(
+        &field_1d0)
+        ->~vector();
 }

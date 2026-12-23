@@ -7,7 +7,8 @@ struct Unk_137bba0;
 struct Unk_137bbc0;
 struct Unk_137bbe0;
 struct Unk_239a418;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -74,7 +75,8 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100d91790
 bool Unk_d91790() {
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_208> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_208>&>(Unk_24ba4e0->field_208));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_208> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_208>&>(Unk_24ba4e0->field_208));
     u32 r0 = Unk_137bb60(reinterpret_cast<Unk_239a418*>(p0.m_ptr));
     bool v0;
     if (r0 == 0 || Unk_137bbc0_update(reinterpret_cast<Unk_137bbc0*>(p0.m_ptr)) != 0) {
@@ -82,10 +84,13 @@ bool Unk_d91790() {
     } else {
         s32 r1 = Unk_137bba0_getField27c(reinterpret_cast<const Unk_137bba0*>(p0.m_ptr));
         {
-            Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(Unk_24ba4e0->field_1d8));
+            Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p1(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
+                    Unk_24ba4e0->field_1d8));
             u32 r2 = Unk_1367a30(reinterpret_cast<Unk_239a418*>(p1.m_ptr), static_cast<u16>(r1));
             Unk_137bbe0_clearField27c(reinterpret_cast<Unk_137bbe0*>(p0.m_ptr));
-            Unk_1401b20_call(reinterpret_cast<void*>(0x7664902f29cfbdeb), static_cast<s64>(r1), static_cast<u64>(r2), 0, 0);
+            Unk_1401b20_call(reinterpret_cast<void*>(0x7664902f29cfbdeb), static_cast<s64>(r1),
+                             static_cast<u64>(r2), 0, 0);
         }
         v0 = true;
     }

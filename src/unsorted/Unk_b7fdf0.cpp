@@ -1,7 +1,8 @@
 // Scope: common
 #include <types.h>
 struct Unk_23f4660_Name;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -77,7 +78,10 @@ struct Unk_As {
     typedef T Type;
 };
 template <bool Wait, class R, class... P>
-inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+inline bool Unk_Load(void* holder,
+                     R (*load)(void*, P...),
+                     void*& loader,
+                     typename Unk_As<P>::Type... args) {
     Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
     R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
     if (self->field_8 != nullptr) {
@@ -195,7 +199,8 @@ inline void* Unk_AddressOf(const T& object) {
 }
 inline Unk_23f4660_Name Unk_b7fdf0_Made(u64 table, u64 name) {
     if (table != 0)
-        return Unk_793480(Unk_AddressOf(Unk_b76310(Unk_AddressOf(Unk_b763b0(&table, &Unk_1aa9d90)), &name)));
+        return Unk_793480(
+            Unk_AddressOf(Unk_b76310(Unk_AddressOf(Unk_b763b0(&table, &Unk_1aa9d90)), &name)));
     return Unk_c46830(reinterpret_cast<const char* const&>(name));
 }
 
@@ -203,7 +208,9 @@ inline Unk_23f4660_Name Unk_b7fdf0_Made(u64 table, u64 name) {
 void Unk_b7fdf0(void* a0) {
     Unk_b7fdf0_Self* self = static_cast<Unk_b7fdf0_Self*>(a0);
     if (self->vf16()) {
-        Unk_Load<false>(self->field_f0, Unk_5dd790, Unk_24ba738, 1, Unk_b7fdf0_Made(self->field_88, self->field_90), self->field_200, self->field_98, nullptr);
+        Unk_Load<false>(self->field_f0, Unk_5dd790, Unk_24ba738, 1,
+                        Unk_b7fdf0_Made(self->field_88, self->field_90), self->field_200,
+                        self->field_98, nullptr);
         self->field_78 = 3;
     }
 }

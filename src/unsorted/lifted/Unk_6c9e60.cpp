@@ -1,20 +1,25 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_6cd780;
 struct Unk_6cd780_arg1;
 struct Unk_6cd790;
 struct Unk_6cd790_arg1;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -88,7 +93,12 @@ struct Unk_Holds<A, B, C> {
     C c;
 };
 template <class... T>
-inline void Unk_Hold(Unk_Callable* self, void* call, void* dispose, void* copy, void* move, T... held) {
+inline void Unk_Hold(Unk_Callable* self,
+                     void* call,
+                     void* dispose,
+                     void* copy,
+                     void* move,
+                     T... held) {
     self->~Unk_Callable();
     new (self->field_20) Unk_Holds<T...>{held...};
     self->field_0 = reinterpret_cast<u64>(call);
@@ -198,13 +208,21 @@ struct Unk_23f4118 : Unk_23994d8 {
 };
 PKMN_OFFSET_ASSERT(Unk_23f4118, field_300, 0x300);
 extern u32 Unk_2771620;
-namespace nn { namespace ldn { u32 GetState(); }}
+namespace nn {
+namespace ldn {
+u32 GetState();
+}
+}  // namespace nn
 void Unk_6cd740(void*) __attribute__((visibility("hidden")));
 void Unk_6cd770_update() __attribute__((visibility("hidden")));
 void Unk_6cd780_set(const Unk_6cd780*, Unk_6cd780_arg1*) __attribute__((visibility("hidden")));
 void Unk_6cd790_set(const Unk_6cd790*, Unk_6cd790_arg1*) __attribute__((visibility("hidden")));
 void Unk_5d0f90(void*, const void*, s32, s32);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -257,7 +275,9 @@ bool Unk_6c9e60(void* a0) {
     }
     p2->field_630 = r0;
     Unk_6c9e60_Self_10_630* p4 = self->field_10->field_630;
-    Unk_Hold(&p4->field_300, reinterpret_cast<void*>(&Unk_6cd740), reinterpret_cast<void*>(&Unk_6cd770_update), reinterpret_cast<void*>(&Unk_6cd780_set), reinterpret_cast<void*>(&Unk_6cd790_set), self);
+    Unk_Hold(&p4->field_300, reinterpret_cast<void*>(&Unk_6cd740),
+             reinterpret_cast<void*>(&Unk_6cd770_update), reinterpret_cast<void*>(&Unk_6cd780_set),
+             reinterpret_cast<void*>(&Unk_6cd790_set), self);
     Unk_5d0f90(self->field_10->field_630, reinterpret_cast<const void*>("InitializeLdn"), -1, 0x10);
     return true;
 }

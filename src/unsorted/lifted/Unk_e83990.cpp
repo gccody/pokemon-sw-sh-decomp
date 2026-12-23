@@ -14,7 +14,13 @@ struct Unk_e83990_Self {
     void* field_1b0;
 };
 PKMN_OFFSET_ASSERT(Unk_e83990_Self, field_1b0, 0x1b0);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 f32 Unk_14ab5c0(Unk_14aaec0_Parts*, const u64&);
 
 // 0x7100e83990

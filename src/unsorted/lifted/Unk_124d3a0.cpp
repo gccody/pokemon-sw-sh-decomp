@@ -20,7 +20,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -107,18 +108,18 @@ bool Unk_124d3a0(void* a0) {
     if (v0 != self->field_564) {
         self->field_564 = v0;
         switch (v0) {
-        case 1:
-            Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last3Sec")));
-            break;
-        case 2:
-            Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last3Sec")));
-            break;
-        case 3:
-            Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last3Sec")));
-            break;
-        case 0xa:
-            Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last10Sec")));
-            break;
+            case 1:
+                Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last3Sec")));
+                break;
+            case 2:
+                Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last3Sec")));
+                break;
+            case 3:
+                Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last3Sec")));
+                break;
+            case 0xa:
+                Unk_1128e40(Unk_AddressOf(Unk_5cfaf0_Name("Play_UI_Camp_Cooking_Last10Sec")));
+                break;
         }
     }
     Unk_7aaa50(self->field_80, 0);

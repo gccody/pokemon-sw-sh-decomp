@@ -1,12 +1,16 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_239a418;
 struct Unk_650800_arg1;
-namespace nn { namespace os { struct LightEventType; } }
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -69,7 +73,10 @@ inline void Unk_Share(T*& slot, T* const& other) {
     if (old != nullptr)
         Unk_CountOf(old)->vf3();
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_64e3c0_Self {
     u64 _0[0x1];
     u64 field_8;
@@ -307,22 +314,26 @@ void Unk_64e3c0(void* a0, void* a1, u32 a2) {
             self->field_3d0 = false;
             self->field_330 = 0;
             Unk_650260(self->field_80, reinterpret_cast<u64>(self->field_78), v0);
-            Unk_650800_call(self->field_80, static_cast<Unk_650800_arg1*>(self->field_78), v0, self->field_8);
+            Unk_650800_call(self->field_80, static_cast<Unk_650800_arg1*>(self->field_78), v0,
+                            self->field_8);
         }
     }
     s64 v1 = static_cast<s64>(static_cast<s32>(a2));
     Unk_64e3c0_S0* p0 = &reinterpret_cast<Unk_64e3c0_S0*>(self)[static_cast<s32>(a2)];
-    Unk_Drop(reinterpret_cast<Unk_AnyHolder*>(reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x130>*>(self) + v1) + 0xa0));
+    Unk_Drop(reinterpret_cast<Unk_AnyHolder*>(
+        reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x130>*>(self) + v1) + 0xa0));
     Unk_64e3c0_S3* p3 = &reinterpret_cast<Unk_64e3c0_S3*>(self)[v1];
     Unk_Share(p3->field_98, *p1_);
-    Unk_64e3c0_S4* p6 = reinterpret_cast<Unk_64e3c0_S4*>(reinterpret_cast<Unk_Stride<0x20>*>(self) + v1);
+    Unk_64e3c0_S4* p6 =
+        reinterpret_cast<Unk_64e3c0_S4*>(reinterpret_cast<Unk_Stride<0x20>*>(self) + v1);
     u64 v2 = p6->field_2f0;
     p6->field_2f0 = 0;
     if (v2 != 0) {
         p6->field_2f8->vf3(v2, p6->field_300, p6->field_308);
     }
     u32* p7 = (*p1_)->field_58;
-    reinterpret_cast<Unk_64e3c0_S6*>(self)[v1].field_90 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p7) + static_cast<u64>(*p7));
+    reinterpret_cast<Unk_64e3c0_S6*>(self)[v1].field_90 =
+        reinterpret_cast<u64>(reinterpret_cast<u8*>(p7) + static_cast<u64>(*p7));
 }
 
 // 0x710064ed00
