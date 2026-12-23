@@ -4,10 +4,6 @@
 #include <types.h>
 #include <new>
 
-struct Unk_239a418_Type {
-    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
-    Unk_239a418_Type* field_0;
-};
 struct Unk_f0a020_S0;
 struct Unk_23f43c8 {
     ~Unk_23f43c8();
@@ -133,9 +129,7 @@ struct Unk_f16c80_Self_0_68_60_38 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_f16c80_Self_0_68_60_38, field_48, 0x48);
-struct Unk_027e0f70 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+Unk_f16c80_Result* Unk_f0e420();
 void Unk_1313580(void*, u32, void*);
 void Unk_1314fd0(void*, u32, u32);
 
@@ -158,7 +152,7 @@ void Unk_f16c80(void* a0) {
     Unk_f16c80_Self_0* p0 = self->field_0;
     Unk_f16c80_Self_0_68_60* p1 = p0->field_68->field_60;
     Unk_f16c80_Result* r0 = p1->vf0();
-    Unk_f16c80_Result* r1 = reinterpret_cast<Unk_f16c80_Result*>(Unk_027e0f70::Unk_GetType());
+    Unk_f16c80_Result* r1 = Unk_f0e420();
     Unk_f16c80_Result* p2 = r0;
     for (;;) {
         if (p2 == r1) {

@@ -131,28 +131,7 @@ PKMN_OFFSET_ASSERT(Unk_ca2240_Self_70_208_0, field_50, 0x50);
 Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
 Unk_239a418_Ref<Unk_ca2240_Local48_0> Unk_b33a30(const Unk_b33500_Self*,
                                                  Unk_239a418_Ref<Unk_239a418>);
-inline Unk_239a418_Type& Unk_239a418_RootType() {
-    static Unk_239a418_Type type(nullptr);
-    return type;
-}
-inline Unk_239a418_Type* Unk_239a418_GetType() {
-    static Unk_239a418_Type type(&Unk_239a418_RootType());
-    return &type;
-}
-struct Unk_2399bf0 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-};
-// 0x7100b4a5e0: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
-struct Unk_23982a8 {
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-        return &type;
-    }
-};
+Unk_239a418_Type* Unk_b4a5e0();
 void Unk_59a520_set(Unk_59a520*, bool);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
@@ -173,7 +152,7 @@ void Unk_ca2240(void* a0) {
             Unk_ca2240_Local48_0* p1 = l1.m_ptr;
             Unk_ca2240_S0* p3;
             if (p1 != nullptr) {
-                Unk_ca2240_S0* p2 = Unk_LockWith<Unk_ca2240_S0, Unk_23982a8::Unk_GetType>(p1);
+                Unk_ca2240_S0* p2 = Unk_LockWith<Unk_ca2240_S0, Unk_b4a5e0>(p1);
                 p3 = p2;
             } else {
                 p3 = nullptr;

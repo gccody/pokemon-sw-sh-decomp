@@ -228,9 +228,7 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-struct Unk_23982a8 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+void* Unk_b4a5e0();
 bool Unk_d1d920(void*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 bool Unk_d24480(void*);
@@ -253,7 +251,7 @@ void Unk_d1b3c0(void* a0) {
             Unk_d1b3c0_Self_70_408_0_60* p3 = p2->field_60;
             if (p3 != nullptr) {
                 void* r0 = p3->vf0();
-                void* r1 = Unk_23982a8::Unk_GetType();
+                void* r1 = Unk_b4a5e0();
                 if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                static_cast<Unk_239a418_Type*>(r1))) {
                     self->field_80 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p3) - 0x50);

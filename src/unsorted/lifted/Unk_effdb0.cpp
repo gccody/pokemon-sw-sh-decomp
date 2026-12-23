@@ -263,9 +263,7 @@ Unk_b6f8c0* Unk_136b780_getField60Ptr(Unk_136b780*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_effcc0(void*, u64);
 void Unk_f0c0f0(void*);
-struct Unk_027e0f70 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+Unk_f16990_Result* Unk_f0e420();
 void Unk_1313580(void*, u32, void*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 u32 Unk_764b40(Unk_239a418*);
@@ -379,7 +377,7 @@ void Unk_f16990(void* a0) {
     Unk_f16990_Self_0* p0 = *self;
     Unk_f16990_Self_0_68_60* p1 = p0->field_68->field_60;
     Unk_f16990_Result* r0 = p1->vf0();
-    Unk_f16990_Result* r1 = reinterpret_cast<Unk_f16990_Result*>(Unk_027e0f70::Unk_GetType());
+    Unk_f16990_Result* r1 = Unk_f0e420();
     Unk_f16990_Result* p2 = r0;
     for (;;) {
         if (p2 == r1) {

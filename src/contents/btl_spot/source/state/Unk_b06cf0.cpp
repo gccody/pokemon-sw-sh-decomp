@@ -203,9 +203,7 @@ public:
 // src/unsorted/unk_ab9140/Unk_ab95a0.cpp, whose setters are next to
 // 0x7100abb710), and the type getter it's tested with, out of line.
 class Unk_abb0b0 : public Unk_239a418 {};
-struct Unk_23c8b68 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
+const Unk_239a418_Type* Unk_afa5a0();
 
 // Sets the object's optional value (+0x18f8) to the given one.
 void Unk_abb710(Unk_abb0b0* self, const Unk_23cd6f8_Optional<Unk_23cd6f8_Value>& value);
@@ -229,7 +227,7 @@ static inline Unk_abb0b0* Unk_b07170_AsObject(Unk_239a418_Handle* handle) {
         return nullptr;
     Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
     const Unk_239a418_Type* type = object->vf_type();
-    const Unk_239a418_Type* kind = Unk_23c8b68::Unk_GetType();
+    const Unk_239a418_Type* kind = Unk_afa5a0();
     for (; type != nullptr; type = type->field_0)
         if (type == kind)
             return static_cast<Unk_abb0b0*>(object);

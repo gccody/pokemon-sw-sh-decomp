@@ -406,9 +406,7 @@ struct Unk_23e44b8 {
         return &type;
     }
 };
-struct Unk_027f03d8 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+void* Unk_13f6d80();
 extern Unk_27d6158_Data_0* Unk_27d6158;
 f32 Unk_d05bc0(void*);
 Unk_13f2ea0_Local58 Unk_134f490(u64, u32, u32, void*);
@@ -439,7 +437,7 @@ u64 Unk_13f23b0(void*, void* a1) {
         }
         p4 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
         void* r0 = p4->vf0();
-        void* r1 = Unk_027f03d8::Unk_GetType();
+        void* r1 = Unk_13f6d80();
         if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), static_cast<Unk_239a418_Type*>(r1)) &&
             reinterpret_cast<Unk_13f23b0_S0*>(reinterpret_cast<u8*>(p4) - 0x50)->field_1a0 == v0) {
             if (!(*p3)->vf17()) {
@@ -475,7 +473,7 @@ u64 Unk_13f24a0(void*, void* a1) {
         }
         p4 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
         void* r0 = p4->vf0();
-        void* r1 = Unk_027f03d8::Unk_GetType();
+        void* r1 = Unk_13f6d80();
         if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), static_cast<Unk_239a418_Type*>(r1)) &&
             reinterpret_cast<Unk_13f24a0_S0*>(reinterpret_cast<u8*>(p4) - 0x50)->field_1a0 == v0) {
             if (!(*p3)->vf17()) {

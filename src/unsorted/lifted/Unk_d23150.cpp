@@ -116,11 +116,8 @@ struct Unk_24ba560_Data_0_68 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_d2a620_Arg;
-struct Unk_d2b820_Table;
 struct Unk_23e8ee0 {
     Unk_23e8ee0(void*);
-    Unk_d2b820_Table* Unk_d2a620(const Unk_d2a620_Arg& arg);
     u64 _0[0x1];
     Unk_24ba560_Data_0_68* field_8;
     Unk_23e8ee0* field_10;
@@ -365,6 +362,7 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
+void* Unk_d2a620(void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 extern Unk_ccb8c0_Owner* Unk_27d6158;
@@ -490,7 +488,7 @@ u64 Unk_d2a4f0(void* a0) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_d2a4f0_Result1_48*>(&r1->field_48)->vf2();
     }
-    void* r2 = r1->Unk_d2a620(*static_cast<const Unk_d2a620_Arg*>(a0));
+    void* r2 = Unk_d2a620(r1, a0);
     Unk_ccb8c0_Owner* p2 = Unk_27d6158;
     Unk_d3bdd0_Object* r3 = p2->Create<Unk_d3bdd0_Object>(static_cast<Unk_ccb8c0_Arg*>(r2));
     p2->vf7(1);

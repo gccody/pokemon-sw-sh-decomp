@@ -416,9 +416,7 @@ struct google::protobuf::internal::GenericTypeHandler<
     void* NewFromPrototype(const net_contents::battle::nbr::protocol_buffers::PlayerPosition*,
                            google::protobuf::Arena*);
 };
-struct Unk_2432a18 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+void* Unk_c3b970();
 void Unk_1377780_call(Unk_1377780*);
 bool Unk_1377d60_check(const Unk_1377d60*);
 void Unk_106e4e0(void*, u8);
@@ -519,7 +517,7 @@ void Unk_ffb220(void* a0, void* a1) {
             void* p4;
             if (p3 != nullptr) {
                 void* r0 = p3->vf0();
-                void* r1 = Unk_2432a18::Unk_GetType();
+                void* r1 = Unk_c3b970();
                 if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                 static_cast<Unk_239a418_Type*>(r1))) {
                     p4 = nullptr;
@@ -543,7 +541,7 @@ void Unk_ffb220(void* a0, void* a1) {
         void* p7;
         if (p6 != nullptr) {
             void* r2 = p6->vf0();
-            void* r3 = Unk_2432a18::Unk_GetType();
+            void* r3 = Unk_c3b970();
             if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r2),
                             static_cast<Unk_239a418_Type*>(r3))) {
                 p7 = nullptr;

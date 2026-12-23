@@ -416,9 +416,7 @@ struct Unk_23cd7c8 : Unk_23cd7c8_0, Unk_23cd7c8_48, Unk_23cd7c8_50 {
     void vf0();
     Unk_23cd7c8() {}
 };
-struct Unk_23c8b68 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+void* Unk_afa5a0();
 void Unk_abb710(Unk_abb0b0*, const Unk_23cd6f8_Optional<Unk_23cd6f8_Value>&);
 Unk_b08140_Local890 Unk_b077d0(const void*);
 bool Unk_ac0c90(void*, void*);
@@ -470,7 +468,7 @@ void* Unk_b07e90(void* a0) {
                 Unk_b07e90_Local28_0_60* p7 = p5->field_60;
                 if (p7 != nullptr) {
                     void* r2 = p7->vf0();
-                    void* r3 = Unk_23c8b68::Unk_GetType();
+                    void* r3 = Unk_afa5a0();
                     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r2),
                                     static_cast<Unk_239a418_Type*>(r3))) {
                         p6 = nullptr;

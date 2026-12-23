@@ -687,9 +687,7 @@ void Unk_e80580(u64, u32, u32);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 bool Unk_767950(void*, u32);
 void Unk_f12790(void*);
-struct Unk_027e0f70 {
-    static Unk_239a418_Type* Unk_GetType();
-};
+Unk_f16750_Result* Unk_f0e420();
 void Unk_1313580(void*, u32, void*);
 void Unk_1314fd0(void*, u32, u32);
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -1084,7 +1082,7 @@ void Unk_f16750(void* a0) {
     Unk_f16750_Self_0* p0 = self->field_0;
     Unk_f16750_Self_0_68_60* p1 = p0->field_68->field_60;
     Unk_f16750_Result* r0 = p1->vf0();
-    Unk_f16750_Result* r1 = reinterpret_cast<Unk_f16750_Result*>(Unk_027e0f70::Unk_GetType());
+    Unk_f16750_Result* r1 = Unk_f0e420();
     Unk_f16750_Result* p2 = r0;
     for (;;) {
         if (p2 == r1) {

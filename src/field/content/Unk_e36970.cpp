@@ -78,15 +78,13 @@ extern Unk_e36820_Manager* Unk_27d6158;
 
 // 0x7100d05ee0: the region's type. It takes no parameter: the original calls it
 // with x0 left as it was.
-struct Unk_027dbec0 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
+const Unk_239a418_Type* Unk_d05ee0();
 
 // A region of the field (its type getter is vtable 0x71023e7178's vf6): whether the
 // player is in it.
 class Unk_e36ac0_Region : public Unk_e36820_Object {
 public:
-    static const Unk_239a418_Type* Unk_GetType() { return Unk_027dbec0::Unk_GetType(); }
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_d05ee0(); }
 
     virtual void vf18();
     virtual void vf19();

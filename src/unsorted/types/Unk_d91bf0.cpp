@@ -6,29 +6,9 @@
 
 #include "gflib3/Unk_239a418.h"
 
-struct Unk_27771d8 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-struct Unk_27771c8 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23dc940 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
-        return &type;
-    }
-};
-// The type 0x71027d6230.
-// 0x71013a6920: the copy of its getter that others call (too big to be inlined
-// into them: clang emits it here).
+// The type 0x71027d6230: its getter is out of line.
 struct Unk_23dcdd0 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
-        return &type;
-    }
+    static const Unk_239a418_Type* Unk_GetType();
 };
 
 // The type 0x71027eff90.
