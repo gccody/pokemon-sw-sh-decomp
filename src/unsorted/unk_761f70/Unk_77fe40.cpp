@@ -119,15 +119,22 @@ u32 Unk_780440(u32 id, u32 pid) {
     return (pid & 0xffff) | (high << 16);
 }
 
+// Each check is an inline function: clang simplifies them apart before they
+// are inlined, so only the high halves stay shared.
+inline bool Unk_780480_IsNear(u32 id, u32 pid) {
+    return ((id >> 16) ^ (id & 0xffff) ^ (pid >> 16) ^ (pid & 0xffff)) < 16;
+}
+
+inline bool Unk_780480_IsSame(u32 id, u32 pid) {
+    return ((id >> 16) ^ (id & 0xffff) ^ (pid >> 16) ^ (pid & 0xffff)) == 0;
+}
+
 // 0x7100780480
-// NON_MATCHING: the original keeps (id ^ pid) >> 16 shared between the two
-// checks and masks the low halves separately; clang folds the whole xor here.
 u32 Unk_780480(u32 id, u32 pid) {
-    u32 xor_ = (id >> 16) ^ (id & 0xffff) ^ (pid >> 16) ^ (pid & 0xffff);
-    if (xor_ >= 16) {
+    if (!Unk_780480_IsNear(id, pid)) {
         return 0;
     }
-    return xor_ == 0 ? 2 : 1;
+    return Unk_780480_IsSame(id, pid) ? 2 : 1;
 }
 
 // 0x71007804c0
