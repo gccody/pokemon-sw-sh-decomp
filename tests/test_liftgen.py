@@ -7459,3 +7459,29 @@ def test_class_between_a_job_and_its_base():
     # what the caller passes on isn't the same for every object, and without an object there's no place to explain
     assert with_base_between(d, text.replace("0x2", "a1")) is None
     assert with_base_between(d, text.replace(", Unk_30_arg()", "")) is None
+
+
+def test_guard_before_the_rest():
+    from lift.guards import guarded
+    text = """bool f(void* a0) {
+    if (g(a0)) {
+        Unk_10 l0 = h(a0);
+        k(a0, l0);
+        return true;
+    }
+    k(a0, Unk_10(4));
+    return false;
+}
+"""
+    assert guarded(text) == """bool f(void* a0) {
+    if (!g(a0)) {
+        k(a0, Unk_10(4));
+        return false;
+    }
+    Unk_10 l0 = h(a0);
+    k(a0, l0);
+    return true;
+}
+"""
+    assert guarded(text.replace("Unk_10(4)", "4")) is None      # no objects whose places could differ
+    assert guarded(text.replace("        return true;\n", "")) is None

@@ -5273,6 +5273,8 @@ References and what's made to be held by one:
   block that uses it, and otherwise with the function. Most were written for a log that isn't there any more.
 - An object passed by value that's lower on the stack than the function's own objects is an inlined function's (`lift/midbases.py`): with the
   base's constructor, NEX's `StepSequenceJob(2, Unk_15c5880_arg())`, a class with an inline constructor stands between the two, as in 0x710163a980.
+- Two objects passed by value have their places in the source's order, the first the highest one, whatever the order of the blocks:
+  `if (!c) { f(Error(4)); return true; }` before the rest (`lift/guards.py`), as in 0x7101574230.
 - **Payloads of Pia's messages** (`tools/lift/payloads.py`, off with `{"payloads": False}`). The header's size, added up from
   the flags at 0x38, and the pointer at 8 before it are the message's `Data()`.
 - **The program's own functions with a format** (`PKcz` at the end of the name) take what the format asks for, or, where the
