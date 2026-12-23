@@ -11,7 +11,7 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, copiedbools, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
+from lift import argblocks, arranged, copiedbools, beside, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
 from lift.counted import counted
 from lift.equals import equals
 from lift.fors import dos, fors, ranges
@@ -5882,3 +5882,65 @@ def test_downcast_by_a_pointer_to_bytes():
     text = "p5 = reinterpret_cast<Unk_1000_S0*>(reinterpret_cast<u64>(p3) - 0x50);"
     assert liftgen.by_bytes(text) == "p5 = reinterpret_cast<Unk_1000_S0*>(reinterpret_cast<u8*>(p3) - 0x50);"
     assert liftgen.by_bytes("Unk_1100(reinterpret_cast<u64>(p3) - 0x50);") == "Unk_1100(reinterpret_cast<u64>(p3) - 0x50);"
+
+
+# ---- callees defined beside their callers (lift/beside.py)
+def test_names_in_a_namespace():
+    assert beside.path("_Z10Unk_d1f3d0Pv") == beside.path("_Z10Unk_d1f3d09Unk_Other") == "10Unk_d1f3d0"
+    assert beside.path("_ZNK7Unk_Foo3vf3Ev") == "7Unk_Foo3vf3" and beside.path("_ZN7Unk_FooD2Ev") == "7Unk_FooD2E"
+    others = {beside.path("_Z10Unk_d1f3d0Pv"), beside.path("_ZN7Unk_FooD2Ev")}
+    assert beside.is_one_of("_ZN3q0010Unk_d1f3d0EPv", others) and beside.is_one_of("_ZN3q127Unk_FooD2Ev", others)
+    assert not beside.is_one_of("_ZN3q0010Unk_d1f280EPv", others) and not beside.is_one_of("_ZN3q127Unk_FooD0Ev", others)
+
+
+def test_what_a_body_shows():
+    ir = '''define void @f(i8* nocapture readonly, i32) local_unnamed_addr #0 {
+define linkonce_odr i8* @g(i8* returned) #1 {
+declare void @h(i8* writeonly) #1
+attributes #0 = { norecurse nounwind "readnone"="x" }
+attributes #1 = { argmemonly nounwind }
+'''
+    assert beside.shows(ir) == {"nocapture", "readonly"}
+    assert beside.shows(ir.replace("@f(i8* nocapture readonly, i32)", "@f()")) == set()
+    assert beside.shows(ir.replace("linkonce_odr ", "")) >= {"returned", "argmemonly"}
+
+
+def test_which_callees_to_try():
+    assert beside.picks(0.8, {}) == []
+    assert beside.picks(0.8, {1: 0.9, 2: 0.85, 3: 0.5}) == [(1, 2), (1,), (2,)]
+    assert beside.picks(0.8, {1: 0.79}) == [(1,)]
+
+
+def test_functions_that_go_together():
+    f = frozenset
+    assert beside.units([1, 2, 3, 4], {1: f({3}), 2: f({3})}) == [[3, 1, 2], [4]]
+    needs = {1: f({3}), 2: f(), 3: f(), 4: f()}
+    # what doesn't match moves out with what it needs; the two of them alone: only the callee stays
+    assert beside.parted([3, 1, 2, 4], needs, {1}) == ([[2, 4], [3, 1]], [])
+    assert beside.parted([3, 1], needs, {1}) == ([[3]], [1])
+    assert beside.parted([2, 4], needs, {4}) == ([[2], [4]], [])
+    assert beside.parted([4], needs, {4}) == ([], [4])
+    # a callee that another function needs, too, stays with that one
+    assert beside.parted([3, 1, 2], {1: f({3}), 2: f({3})}, {1}) == ([[3, 2]], [1])
+    # a file that doesn't compile: two halves, but none through a pair
+    assert beside.parted([3, 1, 2, 4], needs, set()) == ([[3, 1], [2, 4]], []) or \
+        beside.parted([3, 1, 2, 4], needs, set()) == ([[3, 1], [2, 4]][::-1], [])
+    assert beside.parted([3, 1], needs, set()) == ([[3]], [1])
+
+
+def test_file_with_a_callee_and_its_caller():
+    own, other = Decls(), Decls()
+    own.ext["g"], other.ext["h"] = "void g();", "void h();"
+    a, g = ADDR, CALLEE
+    f = liftgen.OutFile(g)
+    assert f.add(g, own, "void g() {}", set())
+    assert not f.add(a, other, "void f() {}", {g})                      # not made with the definition in view
+    assert f.add_all([(a, other, "void f() {}", {g}, frozenset({g}))]) and f.beside[a] == {g}
+    assert not f.add_all([(BASE + 0x3000, other, "", set()), (BASE + 0x4000, other, "", {a})])
+    assert [x[0] for x in f.funcs] == [g, a] and f.defs == {g, a} and not f.calls
+    text = liftgen.with_beside(a, other, "void f() {}", {g: (own, "void g() {}")})
+    assert text.index("void h();") < text.index(f"// {a:#x}\nvoid f() {{}}") < text.index(f"// {g:#x}\nvoid g() {{}}")
+    clash = Decls()
+    clash.ext["g"] = "int g();"
+    with pytest.raises(LiftError):
+        liftgen.with_beside(a, clash, "", {g: (own, "")})

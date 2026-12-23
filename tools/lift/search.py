@@ -22,6 +22,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 import check
+from .beside import is_one_of
 from .getters import flag
 
 WIDTH = 12          # spellings per compiler run
@@ -129,24 +130,26 @@ def spaces(texts: list[str]) -> tuple[str, str]:
                          + "}" * len(c) + "\n" for c in chains) for own in (False, True))
 
 
-def batch(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes | None]:
-    """The code of each text's function, None where it doesn't compile."""
-    out = together(texts, cmd, area, tmp)
+def batch(texts: list[str], cmd: list[str], area: str, tmp: Path, beside=frozenset()) -> list[bytes | None]:
+    """The code of each text's function, None where it doesn't compile. `beside`: the other functions that
+    the texts define (beside.path)."""
+    out = together(texts, cmd, area, tmp, beside)
     if texts and not any(out):          # what can't be in a namespace: one at a time
-        out = [alone(x, cmd, area, tmp) for x in texts]
+        out = [alone(x, cmd, area, tmp, beside) for x in texts]
     return out
 
 
-def alone(text: str, cmd: list[str], area: str, tmp: Path) -> bytes | None:
+def alone(text: str, cmd: list[str], area: str, tmp: Path, beside=frozenset()) -> bytes | None:
     """The code of one text's function."""
     src, obj = tmp / "b.cpp", tmp / "b.o"
     src.write_text(text)
     if subprocess.run([*front(cmd, area, tmp), "-o", str(obj), "-x", "c++", str(src)], capture_output=True, cwd=tmp).returncode:
         return None
-    return max((cf.code for cf in check.read_object(obj, "b.cpp") if not cf.mergeable), key=len, default=None)
+    return max((cf.code for cf in check.read_object(obj, "b.cpp") if not cf.mergeable and not is_one_of(cf.name, beside)),
+               key=len, default=None)
 
 
-def together(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[bytes | None]:
+def together(texts: list[str], cmd: list[str], area: str, tmp: Path, beside=frozenset()) -> list[bytes | None]:
     """The code of each text's function out of one run of the compiler, each text in a namespace."""
     out: list[bytes | None] = [None] * len(texts)
     todo = list(range(len(texts)))
@@ -178,7 +181,7 @@ def together(texts: list[str], cmd: list[str], area: str, tmp: Path) -> list[byt
         if r.returncode == 0:
             for cf in check.read_object(obj, "b.cpp"):
                 m = re.match(r"_ZNK?3q(\d\d)(?!.*D0Ev$)", cf.name)
-                if m and not cf.mergeable and int(m.group(1)) in todo:
+                if m and not cf.mergeable and int(m.group(1)) in todo and not is_one_of(cf.name, beside):
                     i = int(m.group(1))
                     if out[i] is None or len(out[i]) < len(cf.code):
                         out[i] = cf.code
