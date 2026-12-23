@@ -11,7 +11,7 @@ pointer that an `if` chose,
     if (prev != nullptr) { p1 = &prev->next; } else { p1 = &list->first; }
     *p1 = p0;
 
-may have been one in each arm: clang makes one of them.
+may have been one in each arm: clang makes one of them. Two values picked by a number (`x > 6 ? a : x != 3 ? b : a`) come from a `switch`.
 
 `SPELLINGS` has a pass over the text for each; `spellings` names those that change a text, which liftgen.py then tries (`{"spelled": name}`)."""
 from __future__ import annotations
@@ -71,7 +71,24 @@ def sizes(text: str) -> str:
     return ALLOCATED.sub(named, text)
 
 
-SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes}
+PICKED = re.compile(r"^( *)(\w+) (\w+) = (\w+) > (\d) \? (\w+) : \4 (!=|==) (\d) \? (\w+) : (\w+);$", re.M)
+
+
+def cases(text: str) -> str:
+    """A `switch` whose cases give one of two values: `x > 6 ? a : x != 3 ? b : a`, with a test each for the largest case
+    and for the one that's like the default."""
+    def switch(m):
+        ind, ty, v, x, last, a, op, k, b, c = m.groups()
+        one, rest = (c, b) if op == "!=" else (b, c)
+        if int(k) >= int(last):
+            return m[0]
+        labels = "".join(f"{ind}case {i}:\n" for i in range(int(last) + 1) if i != int(k))
+        return (f"{ind}{ty} {v};\n{ind}switch ({x}) {{\n{labels}{ind}    {v} = {rest};\n{ind}    break;\n{ind}case {k}:\n{ind}    {v} = {one};\n"
+                f"{ind}    break;\n{ind}default:\n{ind}    {v} = {a};\n{ind}    break;\n{ind}}}")
+    return PICKED.sub(switch, text)
+
+
+SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases}
 
 
 def spelled(text: str, names: str) -> str:

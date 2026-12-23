@@ -5950,3 +5950,11 @@ def test_callees_of_callees():
     h, g = (0x30, (("goto", True),)), (0x20, (("with", ((0x30, (("goto", True),)),)),))
     assert list(beside.flat([g]).items()) == [h, g] and beside.flat([]) == {}
     assert list(beside.flat([h, g])) == [0x30, 0x20]
+
+
+def test_two_values_picked_by_a_number():
+    func = "    u32 v3 = v2 > 2 ? v0 : v2 != 1 ? a1 : v0;\n"
+    text = spelled(func, "cases")
+    assert "cases" in spellings(func) and re.sub(r"\s+", " ", text) == (
+        " u32 v3; switch (v2) { case 0: case 2: v3 = a1; break; case 1: v3 = v0; break; default: v3 = v0; break; } ")
+    assert spelled(func.replace("!= 1", "!= 5"), "cases") == func.replace("!= 1", "!= 5")
