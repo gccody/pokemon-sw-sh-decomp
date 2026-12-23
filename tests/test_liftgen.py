@@ -7701,3 +7701,33 @@ def test_first_virtual_function_returns_the_type():
     assert decls.structs["Unk_2"].virt == {0: "virtual void* vf0();"}
     # a use as something else
     assert typeslots(decls, text.replace("return v0", "u64 n = g(a0->vf0());\n    return v0")) is None
+
+
+def test_key_found_in_an_unordered_map():
+    # auto it = a0->field_8.find(a1); if (it != a0->field_8.end()) g(it->second);
+    words = [0xF940080A, 0xB400062A, 0xF9400028, 0xD100054C, 0xEA0A018D, 0x54000520, 0xEB0A011F, 0xAA0803E9,
+             0x54000063, 0x9ACA0909, 0x9B0AA129, 0xF940040B, 0xF869796B, 0xB40004AB, 0xF940016B, 0xB400046B,
+             0xB400022D, 0xF940056C, 0xEB08019F, 0x540000A1, 0xF940096C, 0xEB08019F, 0x54000101, 0x1400001C,
+             0xEB0A019F, 0x54000063, 0x9ACA098D, 0x9B0AB1AC, 0xEB09019F, 0x540002A1, 0xF940016B, 0xB5FFFE4B,
+             0x14000012, 0xF940056A, 0x8A0C014D, 0xEB08015F, 0xFA4911A4, 0x540001A1, 0xEB08015F, 0x54000081,
+             0xF940096A, 0xEB08015F, 0x54000120, 0xF940016B, 0xB5FFFEAB, 0x14000005, 0x8A080189, 0xF940040B,
+             0xF869796B, 0xB5FFFBAB, 0xD65F03C0, 0xB9401960, 0x14000000 | (CALLEE - ADDR) // 4 - 52]
+    g = {CALLEE: Sig("Unk_2000", ["u32"])}
+    text, func = lift(words, ["void*", "const u64&"], {"ret": "void"}, callees=g)
+    assert "= Unk_FindNode<Unk_1000_S0, u64>(self->field_8, " in func and "#include <unordered_map>" in text
+    assert "if (p0 != nullptr) {" in func or "if (p0 == nullptr) {" in func
+    # of a const map: the key is compared with the node's hash, not the other way round
+    turned = [{0xEB08019F: 0xEB0C011F, 0xEB08015F: 0xEB0A011F}.get(w, w) if i in (18, 35, 38) else w for i, w in enumerate(words)]
+    assert "Unk_FindConstNode<" in lift(turned, ["void*", "const u64&"], {"ret": "void"}, callees=g)[1]
+    assert "Unk_Find" not in lift(words, ["void*", "const u64&"], {"ret": "void", "hashfinds": False}, callees=g)[1]
+
+
+def test_element_that_must_be_in_an_unordered_map():
+    # g(a0->field_8.find(a1)->second): nothing asks for the end
+    words = [0xF9400809, 0xD100052A, 0x93407C28, 0xEA09015F, 0x54000220, 0xEB08013F, 0xAA0803EA, 0x54000068,
+             0x9AC9090A, 0x9B09A14A, 0xF9400409, 0xF86A7929, 0xF9400129, 0xF940052A, 0xEB08015F, 0x54FFFFA1,
+             0xAA0903EA, 0xB8410D4B, 0x6B01017F, 0x54FFFF21, 0x1400000C, 0x8A080149, 0xF940040A, 0xF8697949,
+             0xF9400129, 0xF940052A, 0xEB08015F, 0x54FFFFA1, 0xAA0903EA, 0xB8410D4B, 0x6B01017F, 0x54FFFF21,
+             0xB9400540, 0x14000000 | (CALLEE - ADDR) // 4 - 33]
+    _, func = lift(words, ["void*", "s32"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["u32"])})
+    assert "= Unk_FindNode<Unk_1000_S0, s32>(self->field_8, a1);\n    Unk_2000(p0->field_14);" in func and "for (" not in func and "if (" not in func

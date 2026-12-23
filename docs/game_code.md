@@ -5300,6 +5300,10 @@ References and what's made to be held by one:
   eight elements that counts those with a value is unrolled whole. `mov w10, #2 ; csinc w10, w10, wzr, ne` for the first two
   is a loop in an inline function (`Unk_CountIf<4, 0x4>(&p->field_98, ...)`): written out, clang makes `mov w10, #1 ; cinc` of
   it. Where the second element is tested first, the loop is the function's own.
+- **Keys looked up in an `unordered_map`** (`tools/lift/hashfinds.py`, off with `{"hashfinds": False}`). libc++'s `find`
+  is inlined: `n & (n - 1)` with a `udiv` beside it, then two loops over the bucket's nodes, one for each kind of `n`. All of it is one
+  value, `Unk_FindNode<Node, K>(map, key)`, the node or null. When nothing asks for `end()` (`map.find(key)->second`), clang
+  leaves out every test for the bucket's end. The `find` of a const map compares `cmp key, hash`, the other one `cmp hash, key`.
 - **What `vf0()` returns** (`tools/lift/typeslots.py`, off with `{"typeslots": False}`). The first virtual function of gflib3's
   objects returns an `Unk_239a418_Type*`. From a slot declared as `void*` it takes a cast, and that changes places in
   a comparison (`cmp x0, x22` for `cmp x22, x0`).

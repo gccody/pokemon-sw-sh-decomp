@@ -34,6 +34,7 @@ from .bundles import FIND
 from .grown import ALLOC, Items, existing
 from .pairs import Pairs
 from .hashes import BASIS, HASH
+from .hashfinds import CONST_HELPER as FIND_CONST_NODE, HELPER as FIND_NODE
 from .labels import NAME, NAMES
 from .movednames import NAME as MOVED
 from .fulls import PASSED
@@ -137,7 +138,7 @@ BLOCK2 = "template <u32 N> struct Unk_Block2 { u16 words[N / 2]; };"
 BLOCK1 = "template <u32 N> struct Unk_Block1 { u8 bytes[N]; };"
 HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_PassAll": PASS_ALL, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_ByValue": BY_VALUE, HOLDS: FUNCTION_OF, "Unk_Assign": ASSIGN, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Block2": BLOCK2, "Unk_Block1": BLOCK1, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
-           "Unk_Member": MEMBER, "Unk_MethodAddress": METHOD_ADDRESS, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ, "Unk_FindInBundle": FIND}
+           "Unk_Member": MEMBER, "Unk_MethodAddress": METHOD_ADDRESS, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ, "Unk_FindInBundle": FIND, "Unk_FindNode": FIND_NODE, "Unk_FindConstNode": FIND_CONST_NODE}
 
 
 COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
@@ -404,6 +405,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.node(v).ptr = self.treed = True
                 self.struct(v.a[0])
                 self.union(self.node(v), self.node(v.a[0]))
+                continue
+            if v.op == "hashfind":
+                self.node(v).ptr = self.node(v.a[0]).ptr = self.hashed = True
+                self.struct(v)
                 continue
             if v.op == "fb":
                 self.fb_infer(v)
@@ -2114,6 +2119,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if op == "treenext":
             ty, base = self.vtype(v), "std::__1::__tree_node_base<void*>*"
             return f"reinterpret_cast<{ty}>(std::__1::__tree_next_iter<std::__1::__tree_end_node<{base}>*>(reinterpret_cast<{base}>({ex(a[0], ty)[0]})))", 16, ty
+        if op == "hashfind":
+            key, const = v.imm
+            self.helpers.add(h := "Unk_FindConstNode" if const else "Unk_FindNode")
+            at = ex(a[0], to := "const void*" if const else "void*")[0]
+            at = f"static_cast<{to}>({at})" if "unordered_map" in at else at        # no lookup in a map that may not be complete
+            return f"{h}<{self.vtype(v)[:-1]}, {key}>({at}, {ex(a[1], key)[0]})", 16, self.vtype(v)
         if op == "getter":
             self.getters.add(v.imm)
             root = v.imm == "Unk_239a418_RootType"
@@ -3737,6 +3748,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.words = {}             # those of x0 and x1: name -> member -> its values
         self.helpers = set()        # refs.py's functions
         self.instanced = False      # whether NEX's instances are looked up (instances.py)
+        self.hashed = False         # whether a key is looked up in an unordered_map (hashfinds.py)
         self.treed = False          # whether it goes from a node of a map to the next (successors.py)
         self.classy = False
         self.getters = set()
@@ -4995,6 +5007,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.includes.add("<algorithm>")
         if self.treed:
             d.includes.add("<map>")
+        if self.hashed:
+            d.includes.add("<unordered_map>")
         if self.iterators:
             d.raw["Unk_Iterator"] = ITERATOR
         if self.array_iterators:
