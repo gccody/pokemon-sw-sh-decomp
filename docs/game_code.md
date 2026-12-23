@@ -4822,7 +4822,8 @@ References and what's made to be held by one:
   ever pass with a `mov w1, w21` is a `u32` (`refine` lists the named ones for retype.py),
   unless a later argument is made after it (`mov w1, w21; mov w2, #1`): the copies to the
   argument registers come last and in order, so that `mov` widens a word for a `u64`
-  (72 of 79 such calls between matched functions). `extended` does the same for virtual calls.
+  (72 of 79 such calls between matched functions). `extended` does the same for virtual calls;
+  the search also tries them without it.
 - **Type getters three levels deep** are inlined whole only with the `inline` keyword
   (clang's threshold is 325 then, 250 without). `attempt` tries that (`hinted`) where
   a getter is left as a call.
