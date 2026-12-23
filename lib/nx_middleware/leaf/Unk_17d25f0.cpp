@@ -168,13 +168,6 @@ void Unk_17de510_call(Unk_17de510* self, void* value) {
     self->field_80 = self->field_80 + 1;
 }
 
-void Unk_17de540(void*, void*, u64, u64, u64, u32, u64, u32);
-
-// 0x71017de780
-void Unk_17de780_call(void* self, void* value, u32 arg2, u32 arg3, u32 arg4, u64 arg5, bool arg6) {
-    Unk_17de540(self, value, arg2, arg3, arg4, 0, arg5, arg6);
-}
-
 struct Unk_17df790 {
     u8 _0[0x1188];
     u32 field_1188;

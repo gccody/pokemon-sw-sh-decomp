@@ -7,8 +7,6 @@ struct Unk_1311c60;
 struct Unk_14e4110;
 struct Unk_14e4120;
 struct Unk_239a418;
-struct Unk_762930;
-struct Unk_762940;
 struct Unk_7847d0;
 struct Unk_8e0670_Owner;
 struct Unk_8d0f10_Self_88_48 {
@@ -228,11 +226,6 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 bool Unk_14e4120_check(const Unk_14e4120*);
 void Unk_14e4110_set(Unk_14e4110*);
-u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
-void Unk_76bd60(u32, u32);
-u32 Unk_76bdf0(u8);
-void Unk_765830(void*, u32);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 u32 Unk_8dfba0(u64, u32);
 bool Unk_8de510(void*, void*);
@@ -386,19 +379,6 @@ void Unk_8d9250(void* a0, void* a1) {
     p1_->field_64 = 0x24;
     p1_->field_70 = 0x24;
     p1_->field_60 = false;
-}
-
-// 0x71008dddf0
-void Unk_8dddf0(void* a0, u32 a1) {
-    void** self = static_cast<void**>(a0);
-    void* p0 = *self;
-    u32 r0 = Unk_762930_call(static_cast<const Unk_762930*>(p0));
-    void* p1 = *self;
-    u32 r1 = Unk_762940_call(static_cast<const Unk_762940*>(p1));
-    Unk_76bd60(static_cast<u16>(r0), static_cast<u8>(r1));
-    u32 r2 = Unk_76bdf0(static_cast<u8>(a1));
-    void* p2 = *self;
-    Unk_765830(p2, r2);
 }
 
 // 0x71008de3d0

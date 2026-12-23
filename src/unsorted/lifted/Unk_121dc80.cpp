@@ -5,7 +5,6 @@
 
 struct Unk_120f9e0;
 struct Unk_ea3d20;
-struct Unk_ea5de0;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
@@ -76,7 +75,7 @@ void Unk_121c440(void*);
 Unk_239a418_Ref<void> Unk_1180360(void*);
 void Unk_120f9e0_setField70(Unk_120f9e0*, u64);
 void* Unk_ea3d20_getField160Ptr(Unk_ea3d20*);
-void Unk_ea5de0_call(const Unk_ea5de0*, u32);
+void Unk_ea5de0(void*, u32);
 void Unk_ea5e60(u64, u32);
 extern void* Unk_24ba608;
 
@@ -102,10 +101,10 @@ void Unk_121dc80(void* a0) {
         Unk_120f9e0_setField70(static_cast<Unk_120f9e0*>(l0.m_ptr), 0);
     }
     void* r0 = Unk_ea3d20_getField160Ptr(static_cast<Unk_ea3d20*>(Unk_24ba608));
-    Unk_ea5de0_call(static_cast<const Unk_ea5de0*>(r0), 1);
-    Unk_ea5de0_call(static_cast<const Unk_ea5de0*>(r0), 2);
-    Unk_ea5de0_call(static_cast<const Unk_ea5de0*>(r0), 0);
-    Unk_ea5de0_call(static_cast<const Unk_ea5de0*>(r0), 3);
+    Unk_ea5de0(r0, 1);
+    Unk_ea5de0(r0, 2);
+    Unk_ea5de0(r0, 0);
+    Unk_ea5de0(r0, 3);
     Unk_ea5e60(reinterpret_cast<u64>(r0), 1);
     Unk_ea5e60(reinterpret_cast<u64>(r0), 2);
 }

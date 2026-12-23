@@ -280,12 +280,6 @@ struct Unk_2460a58 {
     Unk_2460a58();
     u8 _8[0x4d0];
 };
-struct Unk_2460278 : Unk_2460a58 {
-    ~Unk_2460278();
-    Unk_2460278();
-    u64 field_4d8;
-};
-PKMN_OFFSET_ASSERT(Unk_2460278, field_4d8, 0x4d8);
 struct Unk_1739450_Self {
     u64 _0[0x1];
     u64 field_8;
@@ -447,7 +441,6 @@ void Unk_165c600_call(Unk_165c600*);
 s64* Unk_165c6b0();
 void* Unk_1746c70(void*, u32);
 Unk_1738d10_S0 Unk_1745350(void*, void*, u32);
-extern u64 Unk_27fc088;
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 extern void* Unk_27fc2d8;
 nn::pia::Unk_165e060 Unk_16615f0(void*, u64, u32);
@@ -734,11 +727,6 @@ void Unk_1738d10(void* a0) {
     u32 v1 = l0;
     u32 v2 = self->field_5c;
     self->field_5c = v2 - v1;
-}
-
-// 0x7101738de0
-Unk_2460278::Unk_2460278() : Unk_2460a58() {
-    field_4d8 = Unk_27fc088;
 }
 
 // 0x7101739430

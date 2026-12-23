@@ -153,7 +153,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 u32 Unk_f498c0_getField5cc(const Unk_f498c0*);
 void Unk_f3d800_setField6c(Unk_f3d800*, u32);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_f49830(Unk_f491c0_View*, bool);
 void Unk_f493e0(Unk_f491c0_View*, bool);
 Unk_f3d7e0_Result* Unk_f3d7e0_getField60(const Unk_f3d7e0*);

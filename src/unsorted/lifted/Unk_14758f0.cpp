@@ -57,7 +57,7 @@ struct Unk_14758f0_Self_5e0 {
 u16 Unk_1459e00(void*, u32);
 void Unk_14e1a00(void*, bool);
 void Unk_14e1a30(u64, bool);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x71014758f0

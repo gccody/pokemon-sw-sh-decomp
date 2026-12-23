@@ -2636,13 +2636,6 @@ PKMN_OFFSET_ASSERT(Unk_986140_Arg1_28, field_48, 0x48);
 struct Unk_986670_S0 {
     u8 _0[0x8];
 };
-struct Unk_986740_Self {
-    u8 _0[0x8];
-    u8* field_8;
-    u8* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_986740_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_986740_Self, field_10, 0x10);
 extern void* Unk_24ba608;
 bool Unk_98a7b0_call(const Unk_98a7b0*, u64);
 Unk_8a9060_Result* Unk_8a9060_getField58(const Unk_8a9060*);
@@ -2679,7 +2672,6 @@ void Unk_c51740(void*);
 template <class T>
 void Unk_b94360(void*, void*);
 struct Unk_23f7d18;
-void Unk_619130(void*, bool, void*);
 
 // 0x710095b660
 bool Unk_95b660(void* a0) {
@@ -3408,19 +3400,4 @@ void Unk_986670(void* a0, void* a1) {
     Unk_c51740(p0);
     Unk_986670_S0 l0;
     Unk_b94360<Unk_23f7d18>(p0, &l0);
-}
-
-// 0x7100986740
-bool Unk_986740(void* a0, void* a1) {
-    Unk_986740_Self* self = static_cast<Unk_986740_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
-    void* p0 = *p1_;
-    u8 v0 = *self->field_8;
-    u64 l0;
-    l0 = 9;
-    Unk_619130(p0, v0, &l0);
-    u8 v1 = *self->field_10;
-    l0 = 0x11;
-    Unk_619130(p0, v1, &l0);
-    return false;
 }

@@ -226,7 +226,7 @@ void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_243b718 __attribute__((visibility("hidden")));
 bool Unk_143b170(u64, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_14e1a30(u64, bool);
 s16 Unk_1443df0_get(const Unk_1443df0*);
 bool Unk_e90da0(void*, void*, void*, void*, void*);

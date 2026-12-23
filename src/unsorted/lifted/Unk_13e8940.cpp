@@ -73,14 +73,6 @@ struct Unk_13e89e0_Arg1 {
     u32 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_13e89e0_Arg1, field_8, 0x8);
-struct Unk_13e8c40_Arg1 {
-    u64 _0[0x1];
-    u32 field_8;
-    u8 _c[0x4];
-    u32 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_13e8c40_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_13e8c40_Arg1, field_10, 0x10);
 struct Unk_24ba4e0_Data_0_220_48 {
     virtual void vf0();
     virtual void vf1();
@@ -131,7 +123,6 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 bool Unk_767950(void*, u32);
-bool Unk_7669e0(void*, u32);
 Unk_13e9d90_Local38 Unk_134f490(u64, u32, u32, void*);
 bool Unk_765e60(void*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
@@ -186,34 +177,6 @@ u64 Unk_13e89e0(void*, void* a1) {
     }
     reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf3();
     return v1;
-}
-
-// 0x71013e8c40
-u64 Unk_13e8c40(void*, void* a1) {
-    Unk_13e8c40_Arg1* p1_ = static_cast<Unk_13e8c40_Arg1*>(a1);
-    u32 v0 = p1_->field_8;
-    Unk_24ba5a8_Data_0* p0 = Unk_24ba5a8;
-    u32 v1 = p1_->field_10;
-    Unk_24ba5a8_Data_0_90* p1 = p0->field_90;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf2();
-    }
-    Unk_24ba5a8_Data_0_90_58* p2 = p1->field_58;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p2->field_48)->vf2();
-    }
-    reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf3();
-    void* r0 = p2->vf10(v0);
-    u32 r1 = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(p2));
-    u64 v2;
-    if (r1 <= v0 || Unk_767950(r0, 2)) {
-        v2 = 0;
-    } else {
-        bool r2 = Unk_7669e0(r0, v1);
-        v2 = r2;
-    }
-    reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p2->field_48)->vf3();
-    return v2;
 }
 
 // 0x71013e9d90

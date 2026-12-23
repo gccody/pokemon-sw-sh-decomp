@@ -215,52 +215,6 @@ void Unk_38e020_call(const Unk_38e020* self, u64 value, u64 arg2, u64 arg3) {
     self->field_160->vf58(value, arg2, arg3);
 }
 
-struct Unk_38e030_200 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25(u64);
-};
-
-struct Unk_38e030 {
-    u8 _0[0x16d];
-    u8 field_16d;
-    u8 _16e[0x92];
-    Unk_38e030_200* field_200;
-};
-PKMN_OFFSET_ASSERT(Unk_38e030, field_16d, 0x16d);
-PKMN_OFFSET_ASSERT(Unk_38e030, field_200, 0x200);
-
-// 0x710038e030
-void Unk_38e030_call(const Unk_38e030* self, u32 value) {
-    if ((self->field_16d & 8) == 0) {
-        if (self->field_200 == nullptr) return;
-        self->field_200->vf25(value);
-    }
-}
-
 struct Unk_38e5c0_8 {
     u8 _0[0x10];
     u32 field_10;

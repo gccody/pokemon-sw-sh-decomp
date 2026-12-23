@@ -182,7 +182,7 @@ struct Unk_bf3470_S1 {
 };
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 
 // 0x7100bbf430
 void Unk_bbf430(void* a0) {

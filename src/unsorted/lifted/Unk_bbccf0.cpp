@@ -281,7 +281,7 @@ struct Unk_befdb0_Self_370 {
 PKMN_OFFSET_ASSERT(Unk_befdb0_Self_370, field_48, 0x48);
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 
 // 0x7100bbccf0
 void Unk_bbccf0(void* a0) {

@@ -3,7 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_14e62c0_Cell;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -53,33 +52,8 @@ inline T* Unk_Copied(T* const& other) {
     return ptr;
 }
 struct Unk_8d7250_Self_2b0;
-struct Unk_8d7250_Self {
-    u64 _0[0x56];
-    Unk_8d7250_Self_2b0* field_2b0;
-    u8 _2b8[0x320];
-    u64 field_5d8;
-};
-PKMN_OFFSET_ASSERT(Unk_8d7250_Self, field_2b0, 0x2b0);
-PKMN_OFFSET_ASSERT(Unk_8d7250_Self, field_5d8, 0x5d8);
 struct Unk_8d7250_Self_2b0 {
     u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_8d7250_Self_2b0, field_48, 0x48);
-void Unk_14ab040(u64, const u64&, u32);
-void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
-
-// 0x71008d7250
-void Unk_8d7250(void* a0, bool a1) {
-    Unk_8d7250_Self* self = static_cast<Unk_8d7250_Self*>(a0);
-    u64 l0;
-    {
-        Unk_239a418_Ref<Unk_8d7250_Self_2b0> p0(
-            reinterpret_cast<const Unk_239a418_Ref<Unk_8d7250_Self_2b0>&>(self->field_2b0));
-        l0 = 0xb141752e18271bb6;
-        Unk_14ab040(reinterpret_cast<u64>(p0.m_ptr), l0, a1);
-    }
-    u64 v0 = self->field_5d8;
-    l0 = 0x600000000;
-    Unk_14e6d90(v0, *reinterpret_cast<Unk_14e62c0_Cell*>(&l0), a1);
-}

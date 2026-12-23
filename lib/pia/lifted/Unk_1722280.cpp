@@ -131,11 +131,7 @@ struct Unk_2460a58_0 {
 struct Unk_2460a58 : Unk_2460a58_0 {
     ~Unk_2460a58();
 };
-struct Unk_2460278 : Unk_2460a58 {
-    ~Unk_2460278();
-};
 void Unk_1716390(void*);
-void Unk_17392a0(void*);
 
 // 0x7101722280
 Unk_245efe8::~Unk_245efe8() {
@@ -158,9 +154,4 @@ Unk_2460198::~Unk_2460198() {
         Unk_1716390(p0);
         field_68 = nullptr;
     }
-}
-
-// 0x7101738e20
-Unk_2460278::~Unk_2460278() {
-    Unk_17392a0(this);
 }

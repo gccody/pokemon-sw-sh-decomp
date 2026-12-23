@@ -3,7 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_179f4e0;
 struct Unk_17a5750_Self_20;
 struct Unk_17a5750_Self {
     u64 _0[0x4];
@@ -32,7 +31,7 @@ struct Unk_17a5750_S0 {
 bool Unk_17a5d70(void*, u64, void*, void*);
 bool Unk_17a5e40(void*, u64, void*);
 bool Unk_17a60c0(void*, void*, void*, void*);
-Unk_17a5750_Self_20* Unk_179f4e0_call(const Unk_179f4e0*, u64, u32, u64, u64);
+Unk_17a5750_Self_20* Unk_179f4e0(void*, u64, u32, u64, void*);
 u16 Unk_17b9050(void*, u32, u64, void*);
 
 // 0x71017a5750
@@ -54,7 +53,7 @@ void Unk_17a5750(void* a0, u64 a1, void* a2, void* a3) {
         return;
     }
     u64 v0 = l0;
-    Unk_17a5750_Self_20* r0 = Unk_179f4e0_call(static_cast<const Unk_179f4e0*>(p3_->field_38), a1, 0x4d524f4e, v0, reinterpret_cast<u64>(&l1));
+    Unk_17a5750_Self_20* r0 = Unk_179f4e0(p3_->field_38, a1, 0x4d524f4e, v0, &l1);
     self->field_20 = r0;
     u16 r1 = Unk_17b9050(r0->field_38, 0x4d524f4e, v0, &l1);
     self->field_48 |= 0xf0;

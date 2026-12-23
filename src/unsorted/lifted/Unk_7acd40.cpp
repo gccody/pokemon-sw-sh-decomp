@@ -58,25 +58,6 @@ PKMN_OFFSET_ASSERT(Unk_7acd40_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_7acd40_Self, field_88, 0x88);
 struct Unk_7b0780_Self_68;
 struct Unk_7b0780_Self_88;
-struct Unk_7b0780_Self {
-    u8 _0[0x68];
-    Unk_7b0780_Self_68* field_68;
-    u8 _70[0xc];
-    u32 field_7c;
-    u32 field_80;
-    u8 _84[0x4];
-    Unk_7b0780_Self_88* field_88;
-    void* field_90;
-    u8 field_98;
-    u8 field_99;
-};
-PKMN_OFFSET_ASSERT(Unk_7b0780_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_7b0780_Self, field_7c, 0x7c);
-PKMN_OFFSET_ASSERT(Unk_7b0780_Self, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_7b0780_Self, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_7b0780_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_7b0780_Self, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_7b0780_Self, field_99, 0x99);
 struct Unk_7b0780_Self_68_60 {
     virtual Unk_23a8358* vf0();
     u8 _8[0x40];
@@ -324,10 +305,8 @@ u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
 u32 Unk_7a21c0(void*);
 bool Unk_eb8c60(u64);
-void Unk_14eea30(void*);
 void Unk_eb8a30(void*, u32);
-void Unk_7a33c0(void*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
@@ -373,41 +352,6 @@ bool Unk_7acd40(void* a0) {
         }
     }
     return false;
-}
-
-// 0x71007b0780
-void Unk_7b0780(void* a0) {
-    Unk_7b0780_Self* self = static_cast<Unk_7b0780_Self*>(a0);
-    if (!Unk_eb8c60(reinterpret_cast<u64>(self->field_90))) {
-        return;
-    }
-    self->field_7c = 4;
-    Unk_7b0780_Self_68_60* p0 = self->field_68->field_60;
-    Unk_23a8358* r0 = p0->vf0();
-    Unk_23a8358* r1 = r0->Unk_GetType();
-    Unk_23a8358* p1 = r0;
-    while (p1 != r1) {
-        Unk_23a8358* p2 = p1->field_0;
-        p1 = p2;
-    }
-    if (*p0->field_48 - 1 > 1 || self->field_99 != 0) {
-        void** p4;
-        if (self->field_98 != 0) {
-            Unk_7b0780_Self_88* p3 = self->field_88;
-            self->field_80 = 1;
-            Unk_14eea30(p3->field_5e8);
-            p4 = reinterpret_cast<void**>(&self->field_88);
-        } else {
-            void* p5 = self->field_90;
-            self->field_80 = 0;
-            Unk_eb8a30(p5, 1);
-            self->field_88->field_810 = static_cast<u32>(-1);
-            p4 = reinterpret_cast<void**>(&self->field_88);
-        }
-        Unk_7a33c0(*p4);
-        return;
-    }
-    self->field_7c = 3;
 }
 
 // 0x71007b1940

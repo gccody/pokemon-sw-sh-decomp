@@ -4,10 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 
-struct Unk_762930;
-struct Unk_762940;
 struct Unk_763dc0;
-struct Unk_7847d0;
 struct Unk_7ee6b0;
 struct Unk_7fc740;
 struct Unk_804630_Poke;
@@ -637,19 +634,6 @@ struct Unk_7f4580_Self_3e8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_7f4580_Self_3e8, field_48, 0x48);
-struct Unk_7f5900_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void* vf10(u32);
-};
 struct Unk_7f59c0_Self {
     u64 field_0;
     u8 _8[0x308];
@@ -699,12 +683,6 @@ void Unk_7fc740_set(Unk_7fc740*);
 extern u32 Unk_2771620;
 void Unk_7ed7b0(void*);
 extern "C" void* memset(void*, int, unsigned long);
-u32 Unk_7847d0_getField88(const Unk_7847d0*);
-u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
-void Unk_76bd60(u32, u32);
-u32 Unk_76bdf0(u8);
-void Unk_765830(void*, u32);
 void Unk_7f38a0(void*, void*, void*, void*);
 void Unk_7f4000(void*, u64, void*);
 void Unk_7f5210(u64, u32, u64, void*);
@@ -1044,25 +1022,6 @@ Unk_7f4580_Self_3e8* Unk_7f4580(void* a0) {
     self->field_3f4 = -1;
     self->field_3f0 = static_cast<u32>(-1);
     return p21;
-}
-
-// 0x71007f5900
-void Unk_7f5900(void* a0, u8 a1) {
-    Unk_7f5900_Self* self = static_cast<Unk_7f5900_Self*>(a0);
-    if (Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(self)) == 0) {
-        return;
-    }
-    u32 v0 = a1;
-    u32 v1 = 0;
-    do {
-        void* r0 = self->vf10(v1);
-        u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(r0));
-        Unk_76bd60(static_cast<u16>(r1),
-                   static_cast<u8>(Unk_762940_call(static_cast<const Unk_762940*>(r0))));
-        Unk_765830(r0, Unk_76bdf0(static_cast<u8>(((v0 << 3) - v0) / 0xa)));
-        u32 v2 = static_cast<u8>(v1 + 1);
-        v1 = v2;
-    } while (Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(self)) > v1);
 }
 
 // 0x71007f59c0

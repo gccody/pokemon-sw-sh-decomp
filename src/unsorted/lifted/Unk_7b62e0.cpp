@@ -4,8 +4,6 @@
 #include <types.h>
 
 struct Unk_5cfaf0_Name;
-struct Unk_762930;
-struct Unk_762940;
 struct Unk_7b4bb0;
 struct Unk_23a8358;
 struct Unk_7b62e0_Self_68_60_48;
@@ -125,12 +123,6 @@ struct Unk_7b6ed0_Local28_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_7b6ed0_Local28_0, field_48, 0x48);
 struct Unk_7b9a60_Self_68_60_48;
-struct Unk_7b9a60_Self_68_60 {
-    virtual Unk_23a8358* vf0();
-    u8 _8[0x40];
-    Unk_7b9a60_Self_68_60_48* field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_7b9a60_Self_68_60, field_48, 0x48);
 struct Unk_7b9a60_Self_68_60_48_10 {
     virtual void vf0();
     virtual void vf1();
@@ -144,11 +136,6 @@ struct Unk_7b9a60_Self_68_60_48_10 {
     virtual void vf9();
     virtual void* vf10(u32);
 };
-struct Unk_7b9a60_Self_68 {
-    u8 _0[0x60];
-    Unk_7b9a60_Self_68_60* field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_7b9a60_Self_68, field_60, 0x60);
 struct Unk_7b9a60_Self_68_60_48 {
     u8 _0[0x10];
     Unk_7b9a60_Self_68_60_48_10* field_10;
@@ -157,11 +144,6 @@ struct Unk_7b9a60_Self_68_60_48 {
 };
 PKMN_OFFSET_ASSERT(Unk_7b9a60_Self_68_60_48, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_7b9a60_Self_68_60_48, field_1c, 0x1c);
-struct Unk_7b9a60_Self {
-    u8 _0[0x68];
-    Unk_7b9a60_Self_68* field_68;
-};
-PKMN_OFFSET_ASSERT(Unk_7b9a60_Self, field_68, 0x68);
 void Unk_eb8a30(void*, u32);
 void Unk_7b4a80(void*, u32);
 void Unk_7b4bb0_call(const Unk_7b4bb0*, bool);
@@ -171,11 +153,6 @@ u64 Unk_7a2ac0(void*, u8);
 void Unk_14d56d0(void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_23a9c78 __attribute__((visibility("hidden")));
-u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
-void Unk_76bc60(u32, u32);
-u32 Unk_76bcf0();
-u8 Unk_767170(void*);
 
 // 0x71007b62e0
 void Unk_7b62e0(void* a0) {
@@ -253,27 +230,4 @@ Unk_7b6ed0_Local28_0* Unk_7b6ed0(void* a0) {
         p7 = r0;
     }
     return p7;
-}
-
-// 0x71007b9a60
-bool Unk_7b9a60(void* a0) {
-    Unk_7b9a60_Self* self = static_cast<Unk_7b9a60_Self*>(a0);
-    Unk_7b9a60_Self_68_60* p0 = self->field_68->field_60;
-    Unk_23a8358* r0 = p0->vf0();
-    Unk_23a8358* r1 = r0->Unk_GetType();
-    Unk_23a8358* p1 = r0;
-    while (p1 != r1) {
-        Unk_23a8358* p2 = p1->field_0;
-        p1 = p2;
-    }
-    Unk_7b9a60_Self_68_60_48* p3 = p0->field_48;
-    Unk_7b9a60_Self_68_60_48_10* p4 = p3->field_10;
-    void* r2 = p4->vf10(p3->field_1c);
-    u32 r3 = Unk_762930_call(static_cast<const Unk_762930*>(r2));
-    Unk_76bc60(static_cast<u16>(r3),
-               static_cast<u8>(Unk_762940_call(static_cast<const Unk_762940*>(r2))));
-    if (Unk_76bcf0() == 2) {
-        return Unk_767170(r2) != 2;
-    }
-    return false;
 }

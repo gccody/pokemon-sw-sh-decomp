@@ -5,8 +5,6 @@
 #include <new>
 #include "unsorted/registry/Unk_236d228.h"
 
-struct Unk_e83430;
-struct Unk_ec5bc0_Self;
 struct Unk_23f41d0_0 {
     virtual ~Unk_23f41d0_0() {}
     virtual void vf2();
@@ -112,21 +110,6 @@ struct Unk_23daca0 {
     Unk_23daca0() {}
 };
 struct Unk_1432b80_Self_648;
-struct Unk_1432b80_Self {
-    u64 _0[0x20];
-    u8 field_100[0x4d8];
-    u32 field_5d8;
-    u8 _5dc[0x64];
-    u8 field_640;
-    u8 field_641;
-    u8 _642[0x6];
-    Unk_1432b80_Self_648* field_648;
-};
-PKMN_OFFSET_ASSERT(Unk_1432b80_Self, field_100, 0x100);
-PKMN_OFFSET_ASSERT(Unk_1432b80_Self, field_5d8, 0x5d8);
-PKMN_OFFSET_ASSERT(Unk_1432b80_Self, field_640, 0x640);
-PKMN_OFFSET_ASSERT(Unk_1432b80_Self, field_641, 0x641);
-PKMN_OFFSET_ASSERT(Unk_1432b80_Self, field_648, 0x648);
 struct Unk_1432b80_Self_648 {
     u64 _0[0x34];
     u8 field_1a0[0x1a0];
@@ -160,10 +143,7 @@ struct Unk_1432f50_Self_5d0_0 {
 PKMN_OFFSET_ASSERT(Unk_1432f50_Self_5d0_0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1432f50_Self_5d0_0, field_4, 0x4);
 extern u64 Unk_27f0920;
-void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_1432380(void*);
-void Unk_ec5bc0(Unk_ec5bc0_Self*, u8, u8);
-void Unk_e80580(u64, bool, bool);
 
 // 0x710142f550
 Unk_243a558::~Unk_243a558() {
@@ -175,24 +155,6 @@ Unk_243a558::~Unk_243a558() {
     }
     reinterpret_cast<Unk_236d228*>(field_578)->~Unk_236d228();
     new (reinterpret_cast<u8*>(this) + 0x550) Unk_23daca0;
-}
-
-// 0x7101432b80
-bool Unk_1432b80(void* a0) {
-    Unk_1432b80_Self* self = static_cast<Unk_1432b80_Self*>(a0);
-    void* p0 = self->field_100;
-    u64 l0;
-    l0 = 0xfa696beadfc1f85d;
-    Unk_e83430_call(static_cast<const Unk_e83430*>(p0), &l0);
-    Unk_1432380(self);
-    Unk_ec5bc0(reinterpret_cast<Unk_ec5bc0_Self*>(self->field_648->field_4e0), 1, 1);
-    Unk_ec5bc0(reinterpret_cast<Unk_ec5bc0_Self*>(self->field_648->field_1a0), 1, 1);
-    Unk_ec5bc0(reinterpret_cast<Unk_ec5bc0_Self*>(self->field_648), 0, 1);
-    Unk_ec5bc0(reinterpret_cast<Unk_ec5bc0_Self*>(self->field_648->field_340), 1, 1);
-    self->field_641 = 1;
-    Unk_e80580(reinterpret_cast<u64>(self), self->field_640, 1);
-    self->field_5d8 = 0;
-    return true;
 }
 
 // 0x7101432f50

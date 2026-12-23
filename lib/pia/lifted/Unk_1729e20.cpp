@@ -4,7 +4,6 @@
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
 
-struct Unk_16a9e40_message;
 struct Unk_174e350;
 struct Unk_174fd20_arg0;
 namespace nn { namespace pia { namespace transport { struct PacketWriter; } } }
@@ -29,11 +28,6 @@ struct Unk_1746d40_S0;
 struct nn::pia::transport::PacketWriter {
     Unk_1746d40_S0 Unk_173caa0();
 };
-struct Unk_1746d40_Arg3 {
-    u64 _0[0x27];
-    u8 field_138[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1746d40_Arg3, field_138, 0x138);
 struct Unk_1746d40_S0 {
     Unk_1746d40_S0() {}
     Unk_1746d40_S0(const Unk_1746d40_S0&);
@@ -63,7 +57,6 @@ void* Unk_173b750(void*);
 nn::pia::Unk_165e060 Unk_1741560(void*, u64, u32, u8);
 u32 Unk_174fd20(const Unk_174fd20_arg0*);
 extern Unk_27fc2d8_Data_0* Unk_27fc2d8;
-void Unk_173ef10(Unk_16a9e40_message*, const u8*);
 u64 Unk_174e350_get(const Unk_174e350*);
 
 // 0x7101729e20
@@ -118,17 +111,6 @@ nn::pia::Unk_165e060 Unk_17414c0(void* a0, u64 a1, u32 a2, void* a3) {
         return l0;
     }
     return Unk_1741560(a0, a1, a2, static_cast<u8>(Unk_174fd20(static_cast<const Unk_174fd20_arg0*>(a3))));
-}
-
-// 0x7101746d40
-bool Unk_1746d40(u64, void* a1, void* a2, void* a3) {
-    Unk_1746d40_Arg3* p3_ = static_cast<Unk_1746d40_Arg3*>(a3);
-    if (a1 == nullptr) {
-        return false;
-    }
-    Unk_173ef10(static_cast<Unk_16a9e40_message*>(a1), reinterpret_cast<const u8*>(p3_->field_138));
-    Unk_1746d40_S0 l0 = static_cast<nn::pia::transport::PacketWriter*>(a2)->Unk_173caa0();
-    return true;
 }
 
 // 0x710174ebf0

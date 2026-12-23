@@ -31,7 +31,7 @@ u64 Unk_8f3180(void*, void*);
 void Unk_14ba7b0(void*, u64, u64, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 extern u8 Unk_1f1aff0 __attribute__((visibility("hidden")));
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 
 // 0x7100924f30
 void Unk_924f30(void* a0) {

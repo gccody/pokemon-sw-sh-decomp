@@ -3,7 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_59b0c0;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -78,7 +77,7 @@ struct Unk_116f460_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_116f460_S0, field_48, 0x48);
 Unk_239a418_Type* Unk_b4a5e0();
-void Unk_59b0c0_call(const Unk_59b0c0*, u64, u32);
+void Unk_59b0c0(void*, void*, u32);
 
 // 0x710116f370
 void Unk_116f370(void* a0, u32 a1) {
@@ -95,7 +94,7 @@ void Unk_116f370(void* a0, u32 a1) {
     if (p2 == nullptr) {
         return;
     }
-    Unk_59b0c0_call(reinterpret_cast<const Unk_59b0c0*>(p2), reinterpret_cast<u64>(p0), a1);
+    Unk_59b0c0(p2, p0, a1);
     reinterpret_cast<Unk_116f370_S1*>(reinterpret_cast<u8*>(p2) + 0x48)->vf3();
 }
 
@@ -114,6 +113,6 @@ void Unk_116f460(void* a0, u32 a1) {
     if (p2 == nullptr) {
         return;
     }
-    Unk_59b0c0_call(reinterpret_cast<const Unk_59b0c0*>(p2), reinterpret_cast<u64>(p0), a1);
+    Unk_59b0c0(p2, p0, a1);
     reinterpret_cast<Unk_116f460_S1*>(reinterpret_cast<u8*>(p2) + 0x48)->vf3();
 }

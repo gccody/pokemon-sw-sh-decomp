@@ -1066,28 +1066,6 @@ PKMN_OFFSET_ASSERT(Unk_241caa8, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_241caa8, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_241caa8, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_241caa8, field_20, 0x20);
-struct Unk_1126410_Arg3_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_1126410_Arg2_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_1126410_Arg3_0 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_1126410_Arg3_0, field_48, 0x48);
-struct Unk_1126410_Arg2_0 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_1126410_Arg2_0, field_48, 0x48);
 namespace nn {
 namespace os {
 u64 GetCurrentThread();
@@ -1622,50 +1600,6 @@ Unk_241fd60* Unk_1126090(void*, void* a1, void* a2, void* a3, void* a4) {
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x80;
-    r1->field_20 = 8;
-    --r0->field_80;
-    return r1;
-}
-
-// 0x7101126410
-Unk_241caa8* Unk_1126410(void*, void* a1, void* a2, void* a3, void* a4) {
-    Unk_1126410_Arg1* p1_ = static_cast<Unk_1126410_Arg1*>(a1);
-    Unk_1126410_Arg2_0** p2_ = static_cast<Unk_1126410_Arg2_0**>(a2);
-    Unk_1126410_Arg3_0** p3_ = static_cast<Unk_1126410_Arg3_0**>(a3);
-    u8* p4_ = static_cast<u8*>(a4);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_241caa8* r1 = p1_->vf2(0xa0, 8);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    Unk_1126410_Arg2_0* p0 = *p2_;
-    *p2_ = nullptr;
-    Unk_1126410_Arg2_0* l0;
-    l0 = p0;
-    Unk_1126410_Arg3_0* p1 = *p3_;
-    *p3_ = nullptr;
-    Unk_1126410_Arg3_0* l1;
-    l1 = p1;
-    new (r1) Unk_241caa8(&l0, &l1, *p4_);
-    Unk_1126410_Arg3_0* p2 = l1;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_1126410_Arg3_0_48*>(&p2->field_48)->vf3();
-        l1 = nullptr;
-    }
-    Unk_1126410_Arg2_0* p3 = l0;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_1126410_Arg2_0_48*>(&p3->field_48)->vf3();
-        l0 = nullptr;
-    }
-    r1->field_8 = p1_;
-    r1->field_10 = r1;
-    r1->field_18 = 0xa0;
     r1->field_20 = 8;
     --r0->field_80;
     return r1;

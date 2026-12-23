@@ -14,7 +14,7 @@ void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg);
 void Unk_1315b90(void* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
 u64 Unk_e7f7c0_get(const struct Unk_e7f7c0* self);
 void Unk_e806b0(Unk_23f4660* view, bool visible, bool children);
-void Unk_e80580(u64 view, bool arg1, bool arg2);
+void Unk_e80580(u64 view, u32 arg1, bool arg2);
 
 // The parts the view's layout member (field_100) keeps at its +0x1b0.
 class Unk_8e7dd0_Parts : public Unk_239a418 {

@@ -47,7 +47,7 @@ struct Unk_242ea28 {
 };
 bool Unk_eb8e80(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x71012ddc50

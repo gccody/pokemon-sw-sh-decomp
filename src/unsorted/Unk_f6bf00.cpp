@@ -12,7 +12,7 @@ struct Unk_14e6d50_Pair {
 Unk_14e6d50_Pair Unk_14e6d50_split(const Unk_14e6d50* self);
 void Unk_14e6550(u64 handle, void* arg, bool arg2, bool arg3);
 
-void Unk_e80580(u64 view, bool arg1, bool arg2);
+void Unk_e80580(u64 view, u32 arg1, bool arg2);
 void Unk_e80810(u64 view);
 
 // 0x7100f6c620

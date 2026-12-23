@@ -96,7 +96,7 @@ PKMN_OFFSET_ASSERT(Unk_f3ab20_Self_90, field_608, 0x608);
 PKMN_OFFSET_ASSERT(Unk_f3ab20_Self_90, field_610, 0x610);
 PKMN_OFFSET_ASSERT(Unk_f3ab20_Self_90, field_618, 0x618);
 bool Unk_eb6530(void*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_14e1a00(void*, bool);
 void Unk_f38ca0_set(const Unk_f38ca0*, bool);
 bool Unk_eb8e80(u64);

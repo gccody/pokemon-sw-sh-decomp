@@ -41,16 +41,6 @@ struct Unk_7655b0_Self {
     void* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_7655b0_Self, field_98, 0x98);
-struct Unk_765830_Self {
-    u64 _0[0x13];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_765830_Self, field_98, 0x98);
-struct Unk_7658b0_Self {
-    u64 _0[0x13];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_7658b0_Self, field_98, 0x98);
 struct Unk_765b70_Self {
     u64 _0[0x13];
     void* field_98;
@@ -128,32 +118,10 @@ void Unk_77f9d0(Unk_77f5f0_Self*, u8);
 void Unk_763a60(void*, bool);
 void Unk_77ab10(void*, u8);
 u32 Unk_773f10(u64);
-u16 Unk_763f00(void*);
-u16 Unk_763ff0(void*);
-u16 Unk_7640e0(void*);
-u16 Unk_7641d0(void*);
-u16 Unk_7642c0(void*);
-u16 Unk_7643b0(void*);
-u16 Unk_764540(void*);
-u16 Unk_764640(void*);
-u16 Unk_764740(void*);
-u16 Unk_764840(void*);
-u16 Unk_764940(void*);
-u16 Unk_764a40(void*);
-bool Unk_7651c0(void*);
-bool Unk_765250(void*);
-bool Unk_7652e0(void*);
-bool Unk_765370(void*);
-bool Unk_765400(void*);
-bool Unk_765490(void*);
 u32 Unk_771520(void*);
 void Unk_778230(void*, u16);
 u32 Unk_771ff0(void*);
-void Unk_76bd60(u32, u32);
 u32 Unk_774690(void*);
-u32 Unk_76bdf0(u8);
-void Unk_778eb0(void*, u32);
-u32 Unk_7723b0(void*);
 u32 Unk_773210(void*, u8);
 u8 Unk_780ca0(u32, u8);
 u32 Unk_7734d0(void*, u8);
@@ -326,96 +294,12 @@ void Unk_763e20(void* a0, u32 a1) {
     Unk_77ab10(self->field_98, std::min<u8>(0xa, static_cast<u8>(v0)));
 }
 
-// 0x7100763e60
-u32 Unk_763e60(u64 a0, u32 a1) {
-    switch (a1) {
-        case 0:
-            return Unk_763f00(reinterpret_cast<void*>(a0));
-        default:
-            return 0;
-        case 1:
-            return Unk_763ff0(reinterpret_cast<void*>(a0));
-        case 2:
-            return Unk_7640e0(reinterpret_cast<void*>(a0));
-        case 3:
-            return Unk_7641d0(reinterpret_cast<void*>(a0));
-        case 4:
-            return Unk_7642c0(reinterpret_cast<void*>(a0));
-        case 5:
-            return Unk_7643b0(reinterpret_cast<void*>(a0));
-    }
-}
-
-// 0x71007644a0
-u32 Unk_7644a0(u64 a0, u32 a1) {
-    switch (a1) {
-        case 0:
-            return Unk_764540(reinterpret_cast<void*>(a0));
-        default:
-            return 0;
-        case 1:
-            return Unk_764640(reinterpret_cast<void*>(a0));
-        case 2:
-            return Unk_764740(reinterpret_cast<void*>(a0));
-        case 3:
-            return Unk_764840(reinterpret_cast<void*>(a0));
-        case 4:
-            return Unk_764940(reinterpret_cast<void*>(a0));
-        case 5:
-            return Unk_764a40(reinterpret_cast<void*>(a0));
-    }
-}
-
-// 0x7100765180
-bool Unk_765180(u64 a0, u32 a1) {
-    switch (a1) {
-        case 0:
-            return Unk_7651c0(reinterpret_cast<void*>(a0));
-        default:
-            return false;
-        case 1:
-            return Unk_765250(reinterpret_cast<void*>(a0));
-        case 2:
-            return Unk_7652e0(reinterpret_cast<void*>(a0));
-        case 3:
-            return Unk_765370(reinterpret_cast<void*>(a0));
-        case 4:
-            return Unk_765400(reinterpret_cast<void*>(a0));
-        case 5:
-            return Unk_765490(reinterpret_cast<void*>(a0));
-    }
-}
-
 // 0x71007655b0
 void Unk_7655b0(void* a0, u32 a1) {
     Unk_7655b0_Self* self = static_cast<Unk_7655b0_Self*>(a0);
     u32 r0 = Unk_771520(self->field_98);
     u32 v0 = r0 >= a1 ? a1 : r0;
     Unk_778230(self->field_98, static_cast<u16>(v0));
-}
-
-// 0x7100765830
-void Unk_765830(void* a0, u32 a1) {
-    Unk_765830_Self* self = static_cast<Unk_765830_Self*>(a0);
-    u32 r0 = Unk_771ff0(self->field_98);
-    Unk_76bd60(static_cast<u16>(r0), static_cast<u8>(Unk_774690(self->field_98)));
-    u32 r1 = Unk_76bdf0(0x64);
-    u32 v0 = r1 >= a1 ? a1 : r1;
-    void* p0 = self->field_98;
-    Unk_778eb0(p0, v0);
-    Unk_763a60(self, false);
-}
-
-// 0x71007658b0
-void Unk_7658b0(void* a0, u32 a1) {
-    Unk_7658b0_Self* self = static_cast<Unk_7658b0_Self*>(a0);
-    u32 v0 = Unk_7723b0(self->field_98) + a1;
-    u32 r0 = Unk_771ff0(self->field_98);
-    Unk_76bd60(static_cast<u16>(r0), static_cast<u8>(Unk_774690(self->field_98)));
-    u32 r1 = Unk_76bdf0(0x64);
-    u32 v1 = r1 < v0 ? r1 : v0;
-    Unk_778eb0(self->field_98, v1);
-    Unk_763a60(self, false);
 }
 
 // 0x7100765b70

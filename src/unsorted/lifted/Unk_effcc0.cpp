@@ -17,8 +17,6 @@ struct Unk_b6fb60;
 struct Unk_b6fb60_arg1;
 struct Unk_e807f0;
 struct Unk_e83430;
-struct Unk_ea3d20;
-struct Unk_ea5de0;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -322,24 +320,11 @@ struct Unk_f0da90_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_f0da90_Self, field_b8, 0xb8);
 struct Unk_f0dc10_Self_708;
-struct Unk_f0dc10_Self {
-    u8 _0[0x708];
-    Unk_f0dc10_Self_708* field_708;
-    u8 _710[0x10];
-    u8 field_720;
-};
-PKMN_OFFSET_ASSERT(Unk_f0dc10_Self, field_708, 0x708);
-PKMN_OFFSET_ASSERT(Unk_f0dc10_Self, field_720, 0x720);
 struct Unk_f0dc10_Self_708 {
     u8 _0[0x169];
     u8 field_169;
 };
 PKMN_OFFSET_ASSERT(Unk_f0dc10_Self_708, field_169, 0x169);
-struct Unk_f0de70_Self {
-    u8 _0[0x720];
-    u8 field_720;
-};
-PKMN_OFFSET_ASSERT(Unk_f0de70_Self, field_720, 0x720);
 struct Unk_f0e2d0_Self_60;
 struct Unk_f0e2d0_Self_68;
 struct Unk_f0e2d0_Self_70;
@@ -674,16 +659,12 @@ Unk_e84190_Result* Unk_e84190(Unk_23f4760*, const u64&);
 void Unk_1500c40(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 bool Unk_e7ea20(void*);
-void* Unk_ea3d20_getField160Ptr(Unk_ea3d20*);
-void Unk_ea5e60(u64, u32);
-void Unk_ea5de0_call(const Unk_ea5de0*, u32);
-extern void* Unk_24ba608;
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_e82ef0(void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_e833a0(Unk_23f4760*, const char*);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 bool Unk_767950(void*, u32);
 void Unk_f12790(void*);
@@ -912,34 +893,6 @@ bool Unk_f0da90(void* a0) {
         return true;
     }
     return Unk_e7ea20(p0);
-}
-
-// 0x7100f0dc10
-void Unk_f0dc10(void* a0) {
-    Unk_f0dc10_Self* self = static_cast<Unk_f0dc10_Self*>(a0);
-    if (self->field_720 == 0) {
-        return;
-    }
-    if (self->field_708->field_169 == 0) {
-        return;
-    }
-    void* r0 = Unk_ea3d20_getField160Ptr(static_cast<Unk_ea3d20*>(Unk_24ba608));
-    Unk_ea5e60(reinterpret_cast<u64>(r0), 3);
-    Unk_ea5de0_call(static_cast<const Unk_ea5de0*>(r0), 3);
-    self->field_720 = 0;
-}
-
-// 0x7100f0de70
-bool Unk_f0de70(void* a0) {
-    Unk_f0de70_Self* self = static_cast<Unk_f0de70_Self*>(a0);
-    if (self->field_720 == 0) {
-        return true;
-    }
-    void* r0 = Unk_ea3d20_getField160Ptr(static_cast<Unk_ea3d20*>(Unk_24ba608));
-    Unk_ea5e60(reinterpret_cast<u64>(r0), 3);
-    Unk_ea5de0_call(static_cast<const Unk_ea5de0*>(r0), 3);
-    self->field_720 = 0;
-    return true;
 }
 
 // 0x7100f0ed40

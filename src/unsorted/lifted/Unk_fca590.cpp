@@ -201,28 +201,12 @@ PKMN_OFFSET_ASSERT(Unk_fcbe70_Self_10, field_54, 0x54);
 PKMN_OFFSET_ASSERT(Unk_fcbe70_Self_10, field_55, 0x55);
 PKMN_OFFSET_ASSERT(Unk_fcbe70_Self_10, field_56, 0x56);
 struct Unk_fcc0f0_Self_70;
-struct Unk_fcc0f0_Self {
-    u8 _0[0x70];
-    Unk_fcc0f0_Self_70* field_70;
-    u8 _78[0x28];
-    void* field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_fcc0f0_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_fcc0f0_Self, field_a0, 0xa0);
 struct Unk_fcc0f0_Self_70 {
     u8 _0[0x197];
     u8 field_197;
 };
 PKMN_OFFSET_ASSERT(Unk_fcc0f0_Self_70, field_197, 0x197);
 struct Unk_fcc110_Self_10;
-struct Unk_fcc110_Self {
-    u8 _0[0x10];
-    Unk_fcc110_Self_10* field_10;
-    u8 _18[0x28];
-    void* field_40;
-};
-PKMN_OFFSET_ASSERT(Unk_fcc110_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_fcc110_Self, field_40, 0x40);
 struct Unk_fcc110_Self_10 {
     u8 _0[0x197];
     u8 field_197;
@@ -237,7 +221,6 @@ bool Unk_fcb0f0(void*, u32);
 void Unk_fcff40(void*, u8);
 void* Unk_fd0100(void*, u64);
 void* Unk_fcfff0(void*, u8);
-void* Unk_fd1ae0(void*, bool);
 
 // 0x7100fca590
 void Unk_fca590(void* a0, u64 a1, void* a2) {
@@ -355,34 +338,6 @@ void* Unk_fcbe70(void* a0) {
             return Unk_fd0100(p2, reinterpret_cast<u64>(p1->field_56));
         }
         return Unk_fcfff0(p2, v0);
-    }
-    return p0;
-}
-
-// 0x7100fcc0f0
-void* Unk_fcc0f0(void* a0) {
-    Unk_fcc0f0_Self* self = static_cast<Unk_fcc0f0_Self*>(a0);
-    void* p0 = self->field_a0;
-    if (p0 != nullptr) {
-        Unk_fcc0f0_Self_70* p1 = self->field_70;
-        if (p1 != nullptr) {
-            return Unk_fd1ae0(p0, p1->field_197);
-        }
-        return p0;
-    }
-    return p0;
-}
-
-// 0x7100fcc110
-void* Unk_fcc110(void* a0) {
-    Unk_fcc110_Self* self = static_cast<Unk_fcc110_Self*>(a0);
-    void* p0 = self->field_40;
-    if (p0 != nullptr) {
-        Unk_fcc110_Self_10* p1 = self->field_10;
-        if (p1 != nullptr) {
-            return Unk_fd1ae0(p0, p1->field_197);
-        }
-        return p0;
     }
     return p0;
 }

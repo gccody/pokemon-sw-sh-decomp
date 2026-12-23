@@ -975,7 +975,7 @@ extern u8 Unk_1f26828 __attribute__((visibility("hidden")));
 void* Unk_14e1a00(void*, bool);
 void Unk_ebc120(void*);
 void Unk_ebc3f0(void*, u32, u32);
-void Unk_e80580(u64, bool, bool);
+void Unk_e80580(u64, u32, bool);
 void Unk_eb8cb0(Unk_23f6328*);
 u8 Unk_136b590_getField107(const Unk_136b590*);
 u8 Unk_136b770_getField12c(const Unk_136b770*);

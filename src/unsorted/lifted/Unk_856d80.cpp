@@ -3,8 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_856d80_arg1;
-struct Unk_856d80_arg2;
 struct Unk_856d80_Arg2 {
     u8 field_0;
     u8 field_1;
@@ -12,7 +10,7 @@ struct Unk_856d80_Arg2 {
     u8 field_4;
     u8 _5[0x3];
     u8 field_8[0x24];
-    u8 field_2c;
+    bool field_2c;
 };
 PKMN_OFFSET_ASSERT(Unk_856d80_Arg2, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_856d80_Arg2, field_1, 0x1);
@@ -24,9 +22,9 @@ void Unk_856e00(void*, u8, bool, void*);
 void Unk_856e90(void*);
 
 // 0x7100856d80
-void Unk_856d80_call(void* a0, Unk_856d80_arg1* a1, Unk_856d80_arg2* a2) {
-    bool* p1_ = reinterpret_cast<bool*>(a1);
-    Unk_856d80_Arg2* p2_ = reinterpret_cast<Unk_856d80_Arg2*>(a2);
+void Unk_856d80(void* a0, void* a1, void* a2) {
+    bool* p1_ = static_cast<bool*>(a1);
+    Unk_856d80_Arg2* p2_ = static_cast<Unk_856d80_Arg2*>(a2);
     *p1_ = false;
     if (p2_->field_1 != 0) {
         *p1_ = Unk_856f50(a0, p2_);
