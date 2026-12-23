@@ -11,8 +11,8 @@ void Unk_e43620(void* manager,
                 Unk_d281c0_Target& target,
                 const float32x4_t& offset,
                 const void* arg3,
-                Unk_5cfaf0_Name& name,
-                float scale);
+                float scale,
+                Unk_5cfaf0_Name& name);
 
 // 0x7100d281c0
 void Unk_d281c0_call(u32 type,
@@ -21,5 +21,5 @@ void Unk_d281c0_call(u32 type,
                      const void* arg3,
                      Unk_5cfaf0_Name name,
                      float scale) {
-    Unk_e43620(Unk_27e0740, type, target, offset, arg3, name, scale);
+    Unk_e43620(Unk_27e0740, type, target, offset, arg3, scale, name);
 }

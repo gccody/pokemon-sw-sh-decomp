@@ -114,7 +114,7 @@ void Unk_67bf70_call(Unk_67bf70* self) {
 }
 
 // 0x710067c960
-void Unk_67c960() {}
+void Unk_67c960(void*, void*) {}
 
 struct Unk_67d360_90 {
     u8 _0[0x2];

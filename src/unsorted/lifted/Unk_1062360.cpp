@@ -112,7 +112,7 @@ void* Unk_1063950(void* a0, void* a1) {
 }
 
 // 0x7101064d50
-void Unk_1064d50() {
+void Unk_1064d50(void*) {
     Unk_10f7c30_call(static_cast<const Unk_10f7c30*>(Unk_27e1870));
 }
 

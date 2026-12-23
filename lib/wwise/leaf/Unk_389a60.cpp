@@ -201,7 +201,7 @@ struct Unk_38e020_160 {
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58(u64, u64, u64);
+    virtual void vf58(u32, u32, u32*);
 };
 
 struct Unk_38e020 {
@@ -211,7 +211,7 @@ struct Unk_38e020 {
 PKMN_OFFSET_ASSERT(Unk_38e020, field_160, 0x160);
 
 // 0x710038e020
-void Unk_38e020_call(const Unk_38e020* self, u64 value, u64 arg2, u64 arg3) {
+void Unk_38e020_call(const Unk_38e020* self, u32 value, u32 arg2, u32* arg3) {
     self->field_160->vf58(value, arg2, arg3);
 }
 
