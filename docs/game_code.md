@@ -4955,6 +4955,11 @@ References and what's made to be held by one:
   can't read the member before the branch. The searches of the field objects' manager by an id are written this way.
 - **Floats moved whole** (`tools/lift/fpwidths.py`). `mov v8.16b, v0.16b` doesn't say whether a call gave a float or a
   double; a variable that is a float on another path (`fmov s8, wzr`) does.
+- **One full expression** (`tools/lift/fulls.py`, off with `{"fulls": False}`). `f(Unk_LockRef<T>(g(self, ref)).m_ptr, x)`:
+  the reference passed by value, the handle that `g` gives and the object it locks are temporaries, released from the
+  last to the first when `f` is back. `Unk_KindOf<U>(...)` is the object if it's a `U`, tested before they are. The lifter
+  finds variables of a block, and no statement of its own can make the reference that's passed: `emit.py` writes
+  `Unk_Passed(&l0)` there, and a text that still has one is refused.
 - **Keys of documents** (`tools/lift/keys.py`, off with `{"keys": False}`). `node.Unk_11063e0("message")` makes an
   `Unk_112dd40` of the literal on the stack and gives a node that only the next call takes: it's one expression, or
   the objects get other places on the stack. `{"keys": "chain"}` does the same with a node got by an index. What a

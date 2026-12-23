@@ -17,6 +17,7 @@ from lift.equals import equals
 from lift.fors import dos, fors, ranges
 from lift.handles import rejoined
 from lift.owned import owned
+from lift.fulls import fulls
 from lift.keys import keyed
 from lift.labels import fnv
 from lift.posts import posts
@@ -5674,3 +5675,89 @@ def test_document_key_made_where_it_is_passed():
         "(&l0)->Unk_11063e0", "(&l3)->Unk_11063e0")
     assert "    Unk_1106320_Node l3 = (&l0)->Unk_1106320(i);\n" in keyed(indexed)[0]
     assert '    u64 r0 = Unk_1106cd0((&l0)->Unk_1106320(i).Unk_11063e0(Unk_112dd40("message")), 0);\n' in keyed(indexed, True)[0]
+
+
+def test_references_passed_and_locked_in_one_expression():
+    lock = """{0}if (p1 != nullptr) {{
+{0}    Unk_2000_T* r0 = Unk_LockAs<Unk_2000_T>(p1).Release();
+{0}    p2 = r0;
+{0}}} else {{
+{0}    p2 = nullptr;
+{0}}}
+"""
+    text = """void Unk_1000(Unk_1000_Self* self, u32 a1) {
+    {
+        Unk_239a418_Ref<void> l0((self->field_8));
+        Unk_239a418_Ref<void> l1 = Unk_1100(self->field_0, Unk_Passed(&l0));
+        void* p1 = l1.m_ptr;
+        Unk_2000_T* p2;
+""" + lock.format(" " * 8) + """        Unk_1200(p2, a1);
+        if (p2 != nullptr) {
+            reinterpret_cast<Unk_2000_T_48*>(&p2->field_48)->vf3();
+        }
+    }
+}"""
+    made = "Unk_1100(self->field_0, Unk_239a418_Ref<Unk_239a418>(static_cast<Unk_239a418*>(self->field_8)))"
+    func, helpers, _ = fulls(text)
+    assert func == f"""void Unk_1000(Unk_1000_Self* self, u32 a1) {{
+    Unk_1200(Unk_LockRef<Unk_2000_T>({made}).m_ptr, a1);
+}}"""
+    assert helpers == {"Unk_LockRef"}
+    # clang's two calls, one for the null object
+    twice = text.replace("""        Unk_1200(p2, a1);
+        if (p2 != nullptr) {
+""", """        if (p2 == nullptr) {
+            Unk_1200(nullptr, a1);
+        } else {
+            Unk_1200(p2, a1);
+""")
+    assert fulls(twice)[0] == func
+    # the object itself is used later on
+    assert "Unk_LockRef" not in fulls(text.replace("        }\n    }\n}", "        }\n        Unk_1300(p2);\n    }\n}"))[0]
+    # its class is tested
+    kind = text.replace("Unk_1200(p2, a1);", "p3 = Unk_61a530<Unk_3000_T>(reinterpret_cast<Unk_239a498*>(p2->field_50)) ? p2 : nullptr;")
+    func, helpers, _ = fulls(kind)
+    assert f"    p3 = Unk_KindOf<Unk_3000_T>(Unk_LockRef<Unk_2000_T>({made}));\n" in func and helpers == {"Unk_LockRef", "Unk_KindOf"}
+
+
+def test_locked_object_that_is_returned():
+    text = """Unk_1000_Return Unk_1000(Unk_1000_Self* self) {
+    Unk_1000_Return result;
+    Unk_239a418_Ref<void> l1 = Unk_1100(self->field_0);
+    void* p1 = l1.m_ptr;
+    if (p1 != nullptr) {
+        Unk_2000_T* r0 = Unk_LockAs<Unk_2000_T>(p1).Release();
+        if (r0 == nullptr) {
+            result.field_0 = nullptr;
+        } else {
+            result.field_0 = r0;
+        }
+    } else {
+        result.field_0 = nullptr;
+    }
+    return result;
+}"""
+    assert fulls(text)[0] == """Unk_239a418_Ref<Unk_2000_T> Unk_1000(Unk_1000_Self* self) {
+    Unk_239a418_Ref<void> l1 = Unk_1100(self->field_0);
+    Unk_239a418_Ref<Unk_2000_T> result = Unk_LockRef<Unk_2000_T>(l1);
+    return result;
+}"""
+
+
+def test_reference_that_one_statement_passes():
+    text = """    {
+        Unk_239a418_Ref<void> l0((self->field_8));
+        Unk_1100(self->field_0, Unk_Passed(&l0));
+    }
+    Unk_Retain(l1, p2);
+    Unk_1100(p3, Unk_Passed(&l1));
+    Unk_239a418* p4 = l1;
+    if (p4 != nullptr) {
+        reinterpret_cast<Unk_1000_48*>(&p4->field_48)->vf3();
+    }
+"""
+    assert fulls(text)[0] == """    {
+        Unk_1100(self->field_0, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(self->field_8)));
+    }
+    Unk_1100(p3, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p2)));
+"""
