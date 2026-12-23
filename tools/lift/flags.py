@@ -28,7 +28,7 @@ def possible(v, depth=0) -> int:
         return possible(v.a[0], depth + 1) & 0xFFFFFFFF
     if v.op == "load" and not v.imm[2]:
         return (1 << 8 * v.imm[1]) - 1 & full
-    if v.op in ("cond", "bit", "bool", "land", "lor", "lnot", "iskind"):
+    if v.op in ("cond", "bit", "bool", "land", "lor", "either", "lnot", "iskind"):
         return 1
     if v.op == "select":
         return possible(v.a[1], depth + 1) | possible(v.a[2], depth + 1)

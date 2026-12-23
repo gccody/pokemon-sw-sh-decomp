@@ -5306,6 +5306,9 @@ References and what's made to be held by one:
   leaves out every test for the bucket's end. The `find` of a const map compares `cmp key, hash`, the other one `cmp hash, key`.
 - **Room to free a register** (`Builder.scavenges`). In a frame of more than 255 bytes with all of x19 to x28 saved, clang
   keeps 8 bytes next to the saved registers. The stack object after them is that much smaller than it looks.
+- **Conditions that a test picks** (`Shaper.either`, off with `{"either": False}`). Where both ways of a test end in a test of
+  their own and those two have the same ends, the source has one `if (c ? x : y)`. What the `if` guards is there once, and
+  isn't next to either test in clang's own order: `cmp w8, #6 ; b.ge` for an `x < 6` whose way comes next, instead of `cmp w8, #5 ; b.gt`.
 - **What `vf0()` returns** (`tools/lift/typeslots.py`, off with `{"typeslots": False}`). The first virtual function of gflib3's
   objects returns an `Unk_239a418_Type*`. From a slot declared as `void*` it takes a cast, and that changes places in
   a comparison (`cmp x0, x22` for `cmp x22, x0`).

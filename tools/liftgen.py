@@ -505,6 +505,8 @@ def lift(addr: int, opts=None):
                 r = r[0], fors(r[1])
             if e.shape.headed:
                 e.more.append({"topped": False})
+            if e.shape.chosen:
+                e.more.append({"either": False})
             if opts.get("typeslots", True):
                 r = typeslots(*r) or r[0], r[1]
             if opts.get("tallies", True):

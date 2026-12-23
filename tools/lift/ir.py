@@ -1331,6 +1331,8 @@ class Builder:
             return self.new("lor", [self.negate(x) for x in c.a], 4)
         if c.op == "lor":
             return self.new("land", [self.negate(x) for x in c.a], 4)
+        if c.op == "either":
+            return self.new("either", [c.a[0], self.negate(c.a[1]), self.negate(c.a[2])], 4)
         if c.op == "lnot":
             return c.a[0]
         return self.new("lnot", [c], 4)
