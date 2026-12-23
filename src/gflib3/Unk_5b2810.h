@@ -165,6 +165,8 @@ PKMN_OFFSET_ASSERT(Unk_2398ab8, m_handle, 0x58);
 // a u32 (+0x68), a float (+0x98) or a bool (+0xc8).
 template <class T>
 struct Unk_2398848_Entry {
+    void Set(T value) { field_28 = value; }
+
     const void* field_0;
     Unk_8a9570_Name field_8;
     T field_28;

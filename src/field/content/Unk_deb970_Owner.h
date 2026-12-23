@@ -10,10 +10,7 @@
 // A rotation, as HaxeFieldFunc::GetPlayerRot (src/field/content/Unk_e36370.cpp) has it:
 // Unk_971950 turns it into angles in radians.
 struct Unk_e36820_Rotation {
-    float field_0;
-    float field_4;
-    float field_8;
-    float field_c;
+    float32x4_t field_0;
 };
 PKMN_SIZE_ASSERT(Unk_e36820_Rotation, 0x10);
 
@@ -34,7 +31,7 @@ struct Unk_deb970_Owner {
     Unk_deb970_Params Unk_GetParams() const { return field_8f0; }
     void Unk_SetRotation(float32x4_t rotation) {
         field_c0 = true;
-        vst1q_f32(&field_a0.field_0, rotation);
+        field_a0.field_0 = rotation;
     }
     void Unk_SetPosition(float32x4_t pos) {
         field_b0 = pos;

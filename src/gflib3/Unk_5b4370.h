@@ -8,6 +8,7 @@
 // The conditions (src/unsorted/Unk_5b89b0.h) and the move between a motion
 // object's children (src/gflib3/Unk_5b79e0.h) keep one too. Placeholder
 // names: rename once the classes are known.
+#include <algorithm>
 #include <cstring>
 
 #include <types.h>
@@ -44,6 +45,12 @@ PKMN_OFFSET_ASSERT(Unk_5b9680_Weak, field_c, 0xc);
 
 // 0x71005b4a50 (src/unsorted/locks/Unk_5b4a50.cpp)
 extern template Unk_239a418_Ref<Unk_27715a0> Unk_Lock<Unk_27715a0>(Unk_239a418_Handle*);
+
+// A value kept between two bounds.
+template <class T>
+inline const T& Unk_Clamp(const T& value, const T& min, const T& max) {
+    return std::max(std::min(value, max), min);
+}
 
 // A flatbuffers table (as Unk_5b9680_Table, src/unsorted/Unk_5b89b0.h): its
 // vtable (the table's start less the offset there), the offsets of its fields

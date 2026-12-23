@@ -77,8 +77,6 @@ void HaxeSymbolPokemonObject::SetPosition(HaxeVector3 pos) {
     Owner(this)->Unk_SetPosition(float32x4_t{pos.X, pos.Y, pos.Z, 0.0f});
 }
 
-// NON_MATCHING: the rotation's copy loads its two halves into x8/x9 the other way
-// round (as in HaxeFieldFunc::GetPlayerRot).
 // 0x7100debb10
 HaxeVector3 HaxeSymbolPokemonObject::GetRotation() const {
     Unk_e36820_Rotation rotation = Owner(this)->field_a0;
