@@ -1422,6 +1422,10 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
                 r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads", "lanes", "tallied", "either", "vargs", "through"} & {*x}])
                 if r is not None or max(x[0] for x in scored) == top[0]:
                     break
+            if r is None and not k and not variants and scored:
+                best = max(scored, key=lambda x: x[0])
+                if best[4] and "guarded" not in best[4] and guarded(best[3]) is not None:
+                    r = run([{**best[4], "guarded": True}])
             if r is not None:
                 return addr, r
             if not k and not seen:
