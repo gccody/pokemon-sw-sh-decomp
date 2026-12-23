@@ -169,11 +169,11 @@ void Unk_1386680_update();
 void Unk_1386690_update();
 void Unk_13866a0_update();
 void Unk_13866b0_update();
-void Unk_136d000_call();
+void Unk_136d000();
 
 // 0x7101385870
 void Unk_1385870_call() {
-    Unk_136d000_call();
+    Unk_136d000();
 }
 
 // 0x710137e4a0
