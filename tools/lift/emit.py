@@ -5361,7 +5361,8 @@ class Decls:
             out += [f"struct {n};" for n in simple]
             out += [x for x in [forward(other)] if x]
         # the root's getter before the one that calls it
-        out += [self.raw[k] for k in sorted(self.raw, key=lambda k: (k != "Unk_239a418_Type", k != "Unk_239a418_RootType", k.endswith("_Add"), k))]
+        out += [self.raw[k] for k in sorted(self.raw, key=lambda k: (k != "Unk_239a418_Type", k != "Unk_239a418_RootType", k.endswith("_Add"),
+                                                                "Unk_Drop(this)" in self.raw[k], k))]
         order, seen = [], set()
 
         def visit(n):
