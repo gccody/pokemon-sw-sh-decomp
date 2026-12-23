@@ -103,7 +103,61 @@ def flags(text: str) -> str:
     return text
 
 
-SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags}
+SWITCH = re.compile(r"^    switch \(.*\) \{\n((?:     .*\n|    (?:case .*|default):(?: \{)?\n|    \}\n(?=     |    case |    default|    \}))*)    \}\n((?:     *.*\n)*?)\}\n?\Z", re.M)
+ARM = re.compile(r"((?:    (?:case .*|default):\n)*    (?:case .*|default):(?: \{)?\n)((?:     .*\n)*)(    \}\n)?")
+RETURN = re.compile(r"^( +)return (.*);\n", re.M)
+
+
+def after(text: str) -> str:
+    """One `return x;` after the function's last switch for the cases that end in it, which `break`. What followed the switch is the end
+    of the case that went there; one that did more first falls into it."""
+    m = SWITCH.search(text)
+    if m is None or ":;" in m[0] or "goto" in m[0]:
+        return text
+    arms, rest = [(a[1], a[2], a[3] or "") for a in ARM.finditer(m[1])], m[2]
+    ends = [RETURN.search(body.splitlines(True)[-1]) if body else None for _, body, _ in arms]
+    ends = [e[2] for e in ends if e]
+    same = max(ends, key=ends.count, default=None)
+    if same is None or ends.count(same) < 2 or "".join(map("".join, arms)) != m[1] or same.startswith("Unk_") or "(" in same:
+        return text
+
+    def leave(body):
+        """The body with `break` where it returned that, None where a loop or switch is between."""
+        if re.search(r"^ +(for|while|do|switch)\b", body, re.M):
+            return None
+        return RETURN.sub(lambda r: f"{r[1]}break;\n" if r[2] == same else r[0], body)
+
+    go = [i for i, (_, body, _) in enumerate(arms) if body.endswith("        break;\n")]
+    if rest.strip() and rest.strip() != f"return {same};":
+        full = [i for i in go if arms[i][1] != "        break;\n"]
+        if len(full) > 1 or not go or not rest.splitlines()[-1].startswith("    return "):
+            return text
+        last = "".join("    " + x for x in rest.splitlines(True))
+        tail = [i for i in go if i not in full]
+        if not tail:
+            arms[full[0]] = (arms[full[0]][0], arms[full[0]][1][:-len("        break;\n")] + last, arms[full[0]][2])
+        else:
+            labels = "".join(arms[i][0] for i in tail)
+            if full and arms[full[0]][2] or "{" in labels:
+                return text
+            keep = [(labels, last, "")]
+            if full:
+                keep.insert(0, (arms[full[0]][0], arms[full[0]][1][:-len("        break;\n")], ""))
+            at = go[0]
+            arms = [x for i, x in enumerate(arms) if i < at and i not in go] + keep + [x for i, x in enumerate(arms) if i > at and i not in go]
+    out = []
+    for label, body, close in arms:
+        new = leave(body)
+        if new is None and same in [r[2] for r in RETURN.finditer(body)]:
+            return text
+        if label == "    default:\n" and new == "        break;\n":
+            continue
+        out.append(label + (body if new is None else new) + close)
+    head = m[0][:m[0].index("\n") + 1]
+    return text[:m.start()] + head + "".join(out) + f"    }}\n    return {same};\n}}\n"
+
+
+SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after}
 
 
 def spelled(text: str, names: str) -> str:

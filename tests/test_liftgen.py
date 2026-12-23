@@ -6157,3 +6157,56 @@ def test_member_cleared_by_a_secondary_base():
     assert "    Unk_8_48() : field_50(0) {}\n    u32 field_50;\n};\nstruct Unk_8 : Unk_9, Unk_8_48 {" in text
     assert text.count("u32 field_50;") == 1 and "u32 field_54;" in text and "PKMN_OFFSET_ASSERT(Unk_8, field_50, 0x50);" in text
     assert "field_50(0)" not in x.text("Unk_8") and with_sided(d, func.replace("field_50 = 0", "field_50 = 1")) is None
+
+
+def test_cases_that_return_after_the_switch():
+    text = """u32 Unk_1(u8 a0) {
+    switch (a0) {
+    case 0:
+        f();
+        return 0;
+    case 1:
+        if (g()) {
+            return 2;
+        }
+        h();
+        break;
+    case 3:
+        return 1;
+    case 2:
+        break;
+    default:
+        return 0;
+    }
+    if (!k()) {
+        return 0;
+    }
+    return 1;
+}
+"""
+    out = """u32 Unk_1(u8 a0) {
+    switch (a0) {
+    case 0:
+        f();
+        break;
+    case 1:
+        if (g()) {
+            return 2;
+        }
+        h();
+    case 2:
+        if (!k()) {
+            break;
+        }
+        return 1;
+    case 3:
+        return 1;
+    }
+    return 0;
+}
+"""
+    assert spelled(text, "after") == out and "after" in spellings(text)
+    # one case alone returns that: nothing to share
+    assert spelled(text.replace("f();\n        return 0;", "return 4;").replace("    default:\n        return 0;\n", ""), "after") != out
+    loop = text.replace("        f();\n", "        for (;;) {\n            return 0;\n        }\n")
+    assert spelled(loop, "after") == loop

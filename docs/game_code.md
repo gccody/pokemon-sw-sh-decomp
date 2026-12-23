@@ -5101,6 +5101,10 @@ References and what's made to be held by one:
   `{"sided": True}`). gflib3's reference-counted objects have their count at
   `+0x50`, after the interface at `+0x48`, and it's zeroed before the class's
   vptrs are stored: a base's constructor does that, not the class's.
+- **Cases that return after the switch** (`lift/spelled.py`, `{"spelled":
+  "after"}`). Several cases that `return 0` leave with `break` for one `return
+  0` after the switch; what followed the switch is the end of the case that went
+  there, and the case that does more first falls into it.
 - **Other spellings** (`tools/lift/spelled.py`, `{"spelled": name}`): a pass
   over the finished text for each, tried where it changes something, like the
   end of a pool's chunk computed as a number, or one store through a pointer
