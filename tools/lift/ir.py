@@ -1348,8 +1348,29 @@ class Builder:
                         x += 1
                 if d > 8:
                     raise LiftError("variable arguments on the stack")
+            elif self.env.ellipsis(target):
+                self.va = self.rest(args)
             return args, None
         return [], snap
+
+    def rest(self, args) -> tuple:
+        """Adds the variable arguments of a call without a format to args, and returns their types: the registers
+        that the block set for it, up to the 0xffff0000 that ends such a list where there is one."""
+        last = max((int(r[1:]) for r in self.wrote if r[0] == "x" and int(r[1:]) < 8), default=-1)
+        va = []
+        while len(args) <= last or last == 7:
+            n = len(args)
+            try:
+                v = self.get(f"w{n}") if n < 8 else self.stack_arg(f"pw{8 * (n - 8)}")
+            except LiftError:
+                if n < 8:
+                    raise
+                break
+            args.append(v)
+            va.append("u32")
+            if v.op == "const" and v.imm == 0xFFFF0000 or n > 15:
+                break
+        return tuple(va)
 
     def formats(self, v):
         """The argument types that the format v asks for: one literal, or some that ask for the same."""
@@ -1397,6 +1418,8 @@ class Builder:
         x8 = self.cur.regs.get("x8")
         if x8 is None and target is not None and self.env.takes_x8(target):
             x8 = self.read(self.cur, "x8")      # set before a branch
+        if x8 is None and target is None and br_reg not in (8, None) and self.env.takes_x8(self.f.addr) and tail:
+            x8 = self.read(self.cur, "x8")      # the function's own result, which the call makes
         x8 = self.resolve(x8) if x8 is not None else None
         c = self.new("call", args, 8, target)
         if target is not None:

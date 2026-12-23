@@ -41,6 +41,7 @@ from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift import arranged, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
+from lift.conditions import with_joined  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
@@ -73,6 +74,11 @@ VARIANTS = [
     {"whiles": False},
     {"returns": False},
     {"guards": True},
+    {"ors": 1},
+    {"ors": 2},
+    {"ors": 3},
+    {"ors": 4},
+    {"ors": 5},
     {"flip": 1},
     {"flip": 2},
     {"flip": 3},
@@ -357,6 +363,8 @@ def lift(addr: int, opts=None):
                 continue
             if opts.get("moves"):
                 r = with_assignments(*r)
+            if opts.get("ors"):
+                r = r[0], with_joined(r[1], opts["ors"])
             return with_vectors(addr, *r) if opts.get("unvector") else r
         except LiftError as x:
             if isinstance(x, Twice) and x.at not in opts.get("place", ()):

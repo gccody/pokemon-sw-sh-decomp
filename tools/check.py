@@ -388,10 +388,12 @@ def base_structor(name: str) -> str | None:
     (clang emits one as an alias of the other), so a reference to a C1/D1
     that isn't compiled here reaches the C2/D2 row; with virtual bases they
     differ, and the reference then fails against that row's address. Only
-    nested names of plain `<length><name>` components are read (no
-    templates)."""
+    nested names of plain `<length><name>` components are read, and of a
+    template only the destructor's, which ends the name."""
     if not name.startswith("_ZN"):
         return None
+    if name.endswith("ED1Ev"):
+        return f"{name[:-4]}D2Ev"
     i = 3
     while i < len(name) and name[i].isdigit():
         j = i

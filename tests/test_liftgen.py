@@ -74,6 +74,9 @@ class Env:
     def variadic(self, t):
         return None
 
+    def ellipsis(self, t):
+        return self.callees[t].variadic
+
     def takes_x8(self, t):
         return False
 
@@ -4331,3 +4334,60 @@ def test_abort_that_is_not_next_in_the_source(monkeypatch):
     monkeypatch.setattr(Env, "noreturn", lambda self, t: t == CALLEE)
     assert re.search(r"if \(self->field_8 <= 0xf\) \{\n\s+self->field_8 = 0;\n\s+\} else \{\n\s+\w+\(\);", func(15, 8))
     assert re.search(r"if \(self->field_8 >= 0x10\) \{\n\s+\w+\(\);\n\s+\}\n\s+self->field_8 = 0;", func(16, 2))
+
+
+def test_variable_arguments_without_a_format(monkeypatch):
+    monkeypatch.setattr(Env, "returned", lambda self, t: "bool")
+    # Unk_2000(a0, 5, Unk_2010() as a byte, 0xffff0000);, whose two named parameters are followed by `...`
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, mov_x(19, 0), bl(4, CALLEE + 0x10), 0x12001C02, mov_x(0, 19), 0x528000A1, 0x32103FE3,
+             bl(9, CALLEE), 0xA9417BFD, 0xA8C24FF4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*", "u16"], ret="void", variadic=True), CALLEE + 0x10: Sig("Unk_2010", [])}
+    text, func = lift(words, ["void*"], {"ret": "void"}, callees=callees)
+    assert "u8 Unk_2010();" in text                     # a bool would be `and w2, w0, #1`
+    assert re.search(r"Unk_2000\(a0, 5, .*, 0xffff0000\);", func)
+
+
+def test_result_in_memory_that_a_tail_call_makes(monkeypatch):
+    # return self->field_8->vf2();, whose result is written where this function's own is
+    words = [ldr_x(0, 0, 8), ldr_x(9, 0, 0), ldr_x(1, 9, 0x10), 0xD61F0020]
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == ADDR)
+    _, func = lift(words, ["void*"])
+    assert not func.startswith("void ") and "return self->field_8->vf2();" in func
+
+
+TWO_ENDS = """bool Unk_1(void* a0) {
+    if (self->field_8 != 5) {
+        return false;
+    }
+    if (self->field_10 != 0) {
+        return false;
+    }
+    return true;
+}
+"""
+
+
+@pytest.mark.parametrize("way, lines", [
+    (1, ["    if (self->field_8 != 5 || self->field_10 != 0) {", "        return false;", "    }", "    return true;"]),
+    (2, ["    if (self->field_8 == 5 && self->field_10 == 0) {", "        return true;", "    }", "    return false;"]),
+    (4, ["    return self->field_8 == 5 && self->field_10 == 0;"]),
+])
+def test_tests_that_lead_to_one_end(way, lines):
+    from lift.conditions import with_joined
+    assert with_joined(TWO_ENDS, way) == "\n".join(["bool Unk_1(void* a0) {", *lines, "}", ""])
+    assert with_joined(with_joined(TWO_ENDS, 1), 5) == TWO_ENDS
+
+
+def test_what_follows_the_tests_in_the_if():
+    from lift.conditions import with_joined
+    text = "void Unk_1(void* a0) {\n    if (a == 0) {\n        return;\n    }\n    if (b < 2 || c) {\n        return;\n    }\n    Unk_2();\n}\n"
+    assert with_joined(text, 3) == "void Unk_1(void* a0) {\n    if (a != 0 && !(b < 2) && !c) {\n        Unk_2();\n    }\n}\n"
+
+
+@pytest.mark.parametrize("text, other", [
+    ("a == b", "a != b"), ("!a", "a"), ("a", "!a"), ("a && (b || c)", "!a || (!b && !c)"), ("(a & 1) != 0", "(a & 1) == 0"),
+    ("a < b", "!(a < b)"), ("f(a, b == c)", "!f(a, b == c)"), ("a ? b : c", "!(a ? b : c)"),
+])
+def test_the_opposite_of_a_condition(text, other):
+    from lift.conditions import opposite
+    assert opposite(text) == other

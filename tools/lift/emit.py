@@ -853,7 +853,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         except LiftError:
             return False
         ps = [None] * bool(cal.cls and not cal.static) + cal.flat()
-        return any(x is v for x in c.a) and all(p == t for p, x in zip(ps, c.a) if x is v)
+        return {p for p, x in zip(ps, c.a) if x is v} == {t}
 
     LESS = {"lo": (0, 1, 1), "hi": (1, 0, 1), "hs": (0, 1, 0), "ls": (1, 0, 0)}
 
@@ -1024,6 +1024,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
     def is_vslot(self, v):
         return self.shape.is_vslot(v)
 
+    @staticmethod
+    def masked_byte(r) -> bool:
+        """Whether `and w1, w0, #0xff` reads the result r: of a bool clang takes bit 0."""
+        return any(u.op == "and" and u.a[1].op == "const" and u.a[1].imm == 0xFF
+                   for x in r.uses for u in ((x, *x.uses) if x.op == "trunc" else (x,)))
+
     def call_types(self, c):
         if self.ctor is not None and c is self.ctor[0] or c is self.base_call:
             self.node(c.a[0]).ptr = True
@@ -1046,7 +1052,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             elif not r.fp:
                 self.union(t, self.node(r))
             m = "bool" if self.bool_uses(r) else self.low_uses(r)
-            if m == "u8" and self.opts.get("rets", True) and not c.snap and self.env.returned(c.imm) == "bool":
+            if m == "u8" and self.opts.get("rets", True) and not c.snap and self.env.returned(c.imm) == "bool" and not self.masked_byte(r):
                 m = "bool"
             nt = self.node(r)
             if m == "bool":
