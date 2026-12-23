@@ -21,7 +21,8 @@ extern Unk_691ad0_Self* Unk_24ba320;
 s32 Unk_691ad0(Unk_691ad0_Self* self, Unk_23a1db8* loader);
 
 // 0x7100692840
-Unk_23a1db8::Unk_23a1db8() {}
+Unk_23a1db8::Unk_23a1db8(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+    : Unk_239b398(key, allocator) {}
 
 // Unk_239b398's slot 7 (0x71005fb0a0): inlined into this class's.
 inline nn::Result Unk_23a1db8::Unk_LoadFile() {

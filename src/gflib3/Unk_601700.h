@@ -54,7 +54,7 @@ PKMN_OFFSET_ASSERT(Unk_239bc48_Self, field_198, 0x198);
 // claims Unk_239bc48
 class Unk_239bc48 : public Unk_239b398 {
 public:
-    Unk_239bc48();
+    Unk_239bc48(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator);
 
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_239b398::Unk_GetType());

@@ -10,6 +10,8 @@
 // Unk_27e0b00, named after its type (0x71027e0b00, the parent of both their
 // types): the two vtables share its slots 13, 16, 18-21 and 24-26 and its
 // interface's overrides. It has no vtable of its own in the executable.
+#include <arm_neon.h>
+
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -73,10 +75,16 @@ public:
 
     u8 _68[0xc0 - 0x68];
     void* field_c0;
-    u8 _c8[0x380 - 0xc8];
+    u8 _c8[0x340 - 0xc8];
+    // Three vectors of what 0x71006835f0 makes at +0x2a0 (0x71006836a0). An
+    // array of 16-byte elements: where the destructor thunks at +0x50 of the
+    // classes on this one address their fields from depends on it.
+    float32x4_t field_340[3];
+    u8 _370[0x380 - 0x370];
     u32 field_380;
 };
 PKMN_OFFSET_ASSERT(Unk_2441f08, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_2441f08, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_2441f08, field_380, 0x380);
 
 // What it does with the layout (placeholders, over the view): sets its

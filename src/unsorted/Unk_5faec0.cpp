@@ -86,10 +86,14 @@ static Unk_5faec0_Variation* Unk_5faec0_GetVariation(Unk_5faec0_Container* conta
 }
 
 // 0x71005faec0
-Unk_239b2b0::Unk_239b2b0() : Unk_239b2b0(nullptr, nullptr, Unk_27736f0->field_10) {}
+Unk_239b2b0::Unk_239b2b0(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+    : Unk_239b2b0(key, allocator, Unk_27736f0->field_10) {}
 
 // 0x71005faf20
-Unk_239b2b0::Unk_239b2b0(void*, Unk_239a418_Allocator*, Unk_5f2480_Self* arg3) : field_1a0(arg3) {}
+Unk_239b2b0::Unk_239b2b0(const Unk_5e5840_Key& key,
+                         Unk_239a418_Allocator* allocator,
+                         Unk_5f2480_Self* arg3)
+    : Unk_239b398(key, allocator), field_1a0(arg3) {}
 
 // 0x71005faf70: Unk_239b2b0's slot 9.
 Unk_239b460_Ref Unk_5faf70(Unk_239b2b0_Self* self) {

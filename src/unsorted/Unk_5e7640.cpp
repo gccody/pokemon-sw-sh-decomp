@@ -9,7 +9,8 @@
 #include <types.h>
 
 // 0x71005e7640
-Unk_239a660::Unk_239a660() {}
+Unk_239a660::Unk_239a660(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+    : Unk_2399fa8(key, allocator) {}
 
 // 0x71005e76c0
 nn::Result Unk_239a660::vf7() {

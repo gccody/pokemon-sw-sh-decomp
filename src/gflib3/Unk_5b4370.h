@@ -115,6 +115,7 @@ struct Unk_5b4150_Name {
           field_8(other.field_8),
           field_10(other.field_10),
           field_18(other.field_18.m_ptr) {}
+    Unk_5b4150_Name(Unk_5b4150_Name&& other) = default;
     Unk_5b4150_Name& operator=(Unk_5b4150_Name&& other) = default;
     // Copied a word at a time, then the reference (0x71005b7910).
     Unk_5b4150_Name& operator=(const Unk_5b4150_Name& other) {
