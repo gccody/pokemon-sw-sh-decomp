@@ -60,21 +60,21 @@ Font::Font() : field_8(true), field_9(true) {}
 // 0x710177cde0
 Font::~Font() {}
 
-// NON_MATCHING: the original picks the encodings 1 and 2's readers with
-// selects after a branch for 3 (a switch of two cases after an `if`, as
-// SimplifyCFG leaves it); this switch of three cases is lowered as branches.
 // 0x710177ce00
 Unk_177ce00_Reader Font::Unk_177ce00(u32) {
+    Unk_177ce00_Reader::Read read = nullptr;
     switch (vf21()) {
     case 1:
-        return Unk_177ce00_Reader(nullptr, &Unk_177ce00_Reader::Unk_177cf20);
+        read = &Unk_177ce00_Reader::Unk_177cf20;
+        break;
     case 2:
-        return Unk_177ce00_Reader(nullptr, &Unk_177ce00_Reader::Unk_177cfa0);
+        read = &Unk_177ce00_Reader::Unk_177cfa0;
+        break;
     case 3:
-        return Unk_177ce00_Reader(nullptr, &Unk_177ce00_Reader::Unk_177cf80);
-    default:
-        return Unk_177ce00_Reader(nullptr, nullptr);
+        read = &Unk_177ce00_Reader::Unk_177cf80;
+        break;
     }
+    return Unk_177ce00_Reader(nullptr, read);
 }
 
 // 0x710177ce70
