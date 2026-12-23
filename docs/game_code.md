@@ -4879,6 +4879,12 @@ References and what's made to be held by one:
 - **A result in memory that a tail call makes.** A function that reaches `br` through a pointer in
   `x9` left `x8` alone: it returns, in memory, what that call returns.
 
+- **FlatBuffers tables** (`tools/lift/tables.py`, `{"tables": True}`). Reads of a table through its vtable are
+  the library's accessors inlined (section "FlatBuffers" of docs/compiler.md). Every address is taken for the sum that
+  it is, which tells the table, field, vector and element, and the tests that clang joined or left out go with the
+  accessor: `flatbuffers::GetRoot<T>(p)->field_4()->Get(i)->field_6()`, with a class like flatc's for each table and
+  the default value that the code has. A loop over a vector goes by `begin()` and `end()`.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
 placeholder name has fewer parameters than their code reads (`argument x1 not in
