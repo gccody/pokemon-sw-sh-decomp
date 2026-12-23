@@ -74,6 +74,28 @@ def opposite(text: str) -> str:
     return "!" + text
 
 
+def either(text: str) -> str:
+    """The text with `a != 0 || !b` for `(a != 0 | ~b) & 1`: with a bool b, clang makes `orn` of it, and tests bit 0."""
+    at = 0
+    while (m := re.compile(r"\) & 1\b").search(text, at)) is not None:
+        at, depth, i = m.end(), 0, m.start()
+        while i >= 0:
+            depth += (text[i] == ")") - (text[i] == "(")
+            if not depth:
+                break
+            i -= 1
+        ps = parts(text[i + 1:m.start()], " | ") if i >= 0 else []
+        if len(ps) == 2 and any(re.fullmatch(r"~[\w.>:\-]+(\(.*\))?", x) for x in ps):
+            new = " || ".join("!" + x[1:] if x[0] == "~" else x for x in ps)
+            j = m.end()
+            if text[i - 1:i] == "(" and text[j:j + 1] == ")" or text[j:j + 3] == " ? " and text[:i].endswith(("return ", " = ")):
+                text = text[:i] + new + text[j:]
+            else:
+                text = f"{text[:i]}({new}){text[j:]}"
+            at = i
+    return text
+
+
 def any_of(conditions: list[str]) -> str:
     return " || ".join(f"({c})" if len(parts(c, " && ")) > 1 else c for c in conditions)
 

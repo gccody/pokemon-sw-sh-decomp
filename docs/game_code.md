@@ -5213,6 +5213,12 @@ References and what's made to be held by one:
   same member read before the `if`, is one read behind the `if`: `if (c) { f(p1); } T* p3 = self->field_30;`.
 - **`bl g; and w0, w0, #1; ret`** for a `bool g()`: the function returns a `u32`. As a `bool` it would end in `b g`. In the same way `bl g` with
   an epilogue behind it is a narrower result than g's (`tools/lift/untailed.py`), also where only g's callers show that g returns a `u32`.
+- **Counts of what holds** (`tools/lift/tallied.py`, `{"tallied": True}` or `"sums"`): `v2 = c ? v1 + 1 : v1;` and so on, the first two folded to
+  `c ? a : a ? 2 : 1`, is `if (c) { ++n; }` for each, usually in a loop that's no longer there. `n += c;` folds the first two the other
+  way round (`csinc w9, w9, wzr, ne` for the later one).
+- **A vector of three computed floats** (`tools/lift/lanes.py`, `{"lanes": True}`): `{x * s, y * s, z * s, 0.0f}` computes the three in this
+  order and then sets the lanes. `vsetq_lane_f32(z * s, ...)` computes the last one first.
+- **`orn w9, w9, w1; tst w9, #1`** (`either` in `tools/lift/conditions.py`, `{"either": True}`): `n != 0 || !b`, b a bool.
 - **Eight bytes below the saved registers** (`spare` in `tools/lift/ir.py`): a frame of 0x100 bytes or more in a function that uses x19 to x28
   has a slot there to free a register with. A stack object that seems to reach the saved registers ends in front of it.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
