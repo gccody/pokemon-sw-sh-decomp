@@ -8,12 +8,21 @@
 // an item ID that 0x710137bb10 accepts only as 76, 77 or 79, and field_27e a
 // count it starts at 200, 250 or 100 with it. Placeholder names: rename once
 // the class is known.
+#include <cstring>
+
 #include <types.h>
 
 #include "unsorted/Unk_1392d70.h"
 
 // The block: what goes to the store.
 struct Unk_137b770_T {
+    void Clear() {
+        std::memset(this, 0, sizeof(*this));
+        field_130 = 0;
+        field_10c = -1;
+        field_110 = -1;
+    }
+
     u32 field_0;
     u32 field_4;
     u32 field_8;
