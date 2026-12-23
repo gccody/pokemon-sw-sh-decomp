@@ -5,6 +5,11 @@
 // owner is known.
 #include <types.h>
 
+struct Unk_7f8790 {
+    u64 field_0;
+};
+PKMN_SIZE_ASSERT(Unk_7f8790, 0x8);
+
 // 0x71007f87a0
 u64 Unk_7f87a0(u8 index, u8 b) {
     return (u64)(((index & 0x1f) << 3) | 2) | ((b << 8) & 0x3f00);
@@ -52,12 +57,12 @@ u64 Unk_7f88a0(u8 index) {
 }
 
 // 0x71007f88e0
-u32 Unk_7f88e0(const u64* value) {
-    switch (*value & 7) {
+u32 Unk_7f88e0(const Unk_7f8790* value) {
+    switch (value->field_0 & 7) {
         case 3:
-            return (*value >> 8) & 0x3f;
+            return (value->field_0 >> 8) & 0x3f;
         case 4:
-            return (*value >> 14) & 0x3f;
+            return (value->field_0 >> 14) & 0x3f;
         default:
             return 0x1f;
     }

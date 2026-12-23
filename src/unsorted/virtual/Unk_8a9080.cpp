@@ -8,7 +8,7 @@
 void Unk_7caf10(u64);
 void Unk_7cafe0(u64);
 void Unk_7cb860(u64);
-void Unk_7cb8c0(u64);
+void Unk_7cb8c0(u64, u32);
 void Unk_7cc170(u64);
 void Unk_7ccf60(u64);
 void Unk_7ccfa0(u64);
@@ -295,7 +295,7 @@ public:
     virtual void vf275();
     virtual void vf276();
     virtual void vf277();
-    virtual void vf278();
+    virtual void vf278(u32);
     virtual void vf279();
     virtual void vf280();
     virtual void vf281();
@@ -1221,9 +1221,9 @@ void Unk_23b9048::vf277() {
 }
 
 // 0x71008a9550
-void Unk_23b9048::vf278() {
+void Unk_23b9048::vf278(u32 a1) {
     if (field_58 != 0) {
-        Unk_7cb8c0(field_58);
+        Unk_7cb8c0(field_58, a1);
     }
 }
 

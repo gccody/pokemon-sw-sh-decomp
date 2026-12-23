@@ -29,7 +29,8 @@ void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 bool Unk_812980(const Unk_811d90_Self*, u32, u32);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_80ef50(const Unk_80e920_Self*, u32, u64*);
-u32 Unk_7f88e0(const u64*);
+struct Unk_7f8790;
+u32 Unk_7f88e0(const Unk_7f8790*);
 void Unk_80f050(const Unk_80e920_Self*, u32, u32);
 
 // 0x710082b7e0
@@ -59,7 +60,7 @@ bool Unk_82baf0(void* a0, u32 a1, void* a2, bool a3) {
     if (!(a3 & 1)) {
         return false;
     }
-    u32 r1 = Unk_7f88e0(static_cast<const u64*>(a2));
+    u32 r1 = Unk_7f88e0(static_cast<const Unk_7f8790*>(a2));
     if (static_cast<u8>(r1) == 0x1f) {
         return false;
     }

@@ -254,7 +254,7 @@ void Unk_7f0750(Unk_7ee6b0* self, u32 stat, u16 value) {
 u16 Unk_7f09e0(Unk_7ee6b0* self, const Unk_7ee6b0_Field* field) {
     if (Unk_7ffe20(field, 5))
         return 0;
-    if (self->field_60.field_30[0x13] & 7)
+    if (self->field_60.field_30[0x13].field_0 & 7)
         return 0;
     if (Unk_7eef50(self, 0x13) == 0x67)
         return 0;
@@ -467,7 +467,7 @@ u8 Unk_7f12d0(const Unk_7ee6b0* self) {
     u8 value = self->field_33f;
     if (self->field_35c[1] & 2)
         value += 2;
-    if (self->field_60.field_30[0x29] & 7)
+    if (self->field_60.field_30[0x29].field_0 & 7)
         value += 3;
     return value < 3 ? value : 3;
 }
@@ -514,7 +514,7 @@ void Unk_7f1460(Unk_7ee6b0* self, u32 flag) {
 }
 
 static inline void Unk_7ee6b0_ClearCondition(Unk_7ee6b0* self, u32 condition) {
-    self->field_60.field_30[condition] = Unk_7f8780_get();
+    self->field_60.field_30[condition].field_0 = Unk_7f8780_get();
     self->field_60.field_198[condition] = 0;
 }
 
@@ -533,15 +533,15 @@ void Unk_7f1490(Unk_7ee6b0* self, u32 condition, const u64* value) {
     Unk_7ee6b0_Core* core = &self->field_60;
     if (Unk_7f7c40(condition))
         Unk_7f1530(self);
-    u64* slot = &core->field_30[condition];
+    u64* slot = &core->field_30[condition].field_0;
     *slot = *value;
     core->field_198[condition] = 0;
 }
 
 // 0x71007f17c0
 bool Unk_7f17c0(Unk_7ee6b0* self) {
-    if (self->field_60.field_30[6] & 7) {
-        u8 turns = Unk_7f8960(&self->field_60.field_30[6]);
+    if (self->field_60.field_30[6].field_0 & 7) {
+        u8 turns = Unk_7f8960(&self->field_60.field_30[6].field_0);
         if (turns != 0) {
             self->field_60.field_198[6]++;
             if (self->field_60.field_198[6] >= turns)
@@ -552,15 +552,13 @@ bool Unk_7f17c0(Unk_7ee6b0* self) {
 }
 
 // 0x71007f18b0
-// NON_MATCHING: the store uses a register offset in the original
 void Unk_7f18b0(Unk_7ee6b0* self, u8 pokeId) {
     if (pokeId == 0x1f)
         return;
     for (u64 i = 0; i < 0x2d; i++) {
-        const u64* condition = &self->field_60.field_30[i];
-        if (!Unk_7f8790_check(reinterpret_cast<const Unk_7f8790*>(condition)) &&
-            Unk_7f88e0(condition) == pokeId) {
-            self->field_60.field_30[i] = Unk_7f8780_get();
+        const Unk_7f8790* condition = &self->field_60.field_30[i];
+        if (!Unk_7f8790_check(condition) && Unk_7f88e0(condition) == pokeId) {
+            self->field_60.field_30[i].field_0 = Unk_7f8780_get();
             if (i == 2)
                 Unk_7ee6b0_ClearCondition(self, 9);
         }
@@ -634,7 +632,7 @@ void Unk_7ef380(Unk_7ee6b0* self, u8 pokeId) {
 
 // 0x71007ef4c0
 bool Unk_7ef4c0(const Unk_7ee6b0* self, u32 condition) {
-    return (self->field_60.field_30[condition] & 7) != 0;
+    return (self->field_60.field_30[condition].field_0 & 7) != 0;
 }
 
 // 0x71007ef4e0
@@ -657,38 +655,38 @@ bool Unk_7ef580(Unk_7ee6b0* self) {
 bool Unk_7ef5d0(Unk_7ee6b0* self, u32 arg) {
     if (arg == 1 && Unk_7eef50(self, 0x13) == 0xd5)
         return true;
-    return (self->field_60.field_30[2] & 7) != 0;
+    return (self->field_60.field_30[2].field_0 & 7) != 0;
 }
 
 // 0x71007ef670
-// NON_MATCHING: the bitfield is extracted with ubfx and the selects come in the other order
-u16 Unk_7ef670(const Unk_7ee6b0* self) {
-    u64 condition = self->field_60.field_30[0x1a];
-    u32 kind = condition & 7;
-    if (kind == 1)
-        return static_cast<u16>(condition >> 14);
-    if (kind == 2)
-        return static_cast<u16>(condition >> 14);
+u32 Unk_7ef670(const Unk_7ee6b0* self) {
+    u64 condition = self->field_60.field_30[0x1a].field_0;
+    switch (condition & 7) {
+        case 2:
+            return (condition >> 14) & 0xffff;
+        case 1:
+            return (condition >> 14) & 0xffff;
+    }
     return 0;
 }
 
 // 0x71007ef710
-// NON_MATCHING: the bitfield extraction and the compares come in the other order
-u32 Unk_7ef710(const Unk_7ee6b0* self, u32 index) {
-    u64 condition = self->field_60.field_30[index];
-    u32 kind = condition & 7;
-    if (kind == 4)
-        return (condition >> 14) & 0x3f;
-    if (kind == 3)
-        return (condition >> 8) & 0x3f;
-    if (kind == 2)
-        return condition >> 14;
+u16 Unk_7ef710(const Unk_7ee6b0* self, u32 index) {
+    u64 condition = self->field_60.field_30[index].field_0;
+    switch (condition & 7) {
+        case 2:
+            return condition >> 14;
+        case 3:
+            return (condition >> 8) & 0x3f;
+        case 4:
+            return (condition >> 14) & 0x3f;
+    }
     return 0;
 }
 
 // 0x71007ef750
 u64 Unk_7ef750(const Unk_7ee6b0* self, u32 index) {
-    return self->field_60.field_30[index];
+    return self->field_60.field_30[index].field_0;
 }
 
 // 0x71007ef760
@@ -698,7 +696,7 @@ u8 Unk_7ef760(const Unk_7ee6b0* self, u32 index) {
 
 // 0x71007ef770
 bool Unk_7ef770(const Unk_7ee6b0* self, u32 index) {
-    u64 condition = self->field_60.field_30[index];
+    u64 condition = self->field_60.field_30[index].field_0;
     if (Unk_7f8790_check(reinterpret_cast<const Unk_7f8790*>(&condition)))
         return false;
     u8 turns = Unk_7f8960(&condition);
@@ -708,7 +706,7 @@ bool Unk_7ef770(const Unk_7ee6b0* self, u32 index) {
 
 // 0x71007ef8d0
 u32 Unk_7ef8d0(const Unk_7ee6b0* self) {
-    u64 condition = self->field_60.field_30[0x1c];
+    u64 condition = self->field_60.field_30[0x1c].field_0;
     if (Unk_7f8790_check(reinterpret_cast<const Unk_7f8790*>(&condition)))
         return 0;
     return Unk_7f89e0(&condition);

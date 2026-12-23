@@ -41,6 +41,12 @@ struct Unk_7ee6b0_Turn {
 };
 PKMN_SIZE_ASSERT(Unk_7ee6b0_Turn, 0x48);
 
+// A condition: its kind (0 for none) is in the low three bits.
+struct Unk_7f8790 {
+    u64 field_0;
+};
+PKMN_SIZE_ASSERT(Unk_7f8790, 0x8);
+
 // What the battle Pokemon holds at +0x460 (a field effect's state).
 struct Unk_7ee6b0_Field;
 bool Unk_7ffe20(const Unk_7ee6b0_Field* self, u32 effect);
@@ -65,7 +71,7 @@ struct Unk_7ee6b0_Core {
     u8 field_28_1 : 1;
     u8 _28_2 : 6;
     u8 _29[0x30 - 0x29];
-    u64 field_30[0x2d];
+    Unk_7f8790 field_30[0x2d];
     u8 field_198[0x2d];
     u8 field_1c5;
     u8 field_1c6[0x1e];
@@ -167,11 +173,10 @@ u32 Unk_7eef50(void* self, u32 value);
 
 u64 Unk_7f8780_get();
 // A leaf function (src/unsorted/leaf/Unk_7f8780.cpp) types the condition its own way.
-struct Unk_7f8790;
 bool Unk_7f8790_check(const Unk_7f8790* condition);
 bool Unk_7f7c40(s32 condition);
 u8 Unk_7f8960(const u64* condition);
-u8 Unk_7f88e0(const u64* condition);
+u8 Unk_7f88e0(const Unk_7f8790* condition);
 u16 Unk_7f89e0(const u64* condition);
 bool Unk_767950(void* party, u32 arg);
 

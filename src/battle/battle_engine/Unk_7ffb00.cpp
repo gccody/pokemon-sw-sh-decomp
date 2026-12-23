@@ -7,8 +7,9 @@
 struct Unk_7ecc90_Con;
 struct Unk_7ee6b0;
 
-u8 Unk_7f88e0(const u64* value);
 void Unk_7f8910(u64* value, u8 field);
+struct Unk_7f8790;
+u8 Unk_7f88e0(const Unk_7f8790* value);
 u8 Unk_7f8960(const u64* value);
 bool Unk_7cbf80(void* self, u8 arg1, u8 arg2);
 Unk_7ee6b0* Unk_7ed1e0(Unk_7ecc90_Con* self, u8 pokeId);
@@ -110,7 +111,7 @@ bool Unk_7ffbd0(void* object, u32 slot, void* value) {
     self->field_1a8[slot] = 0;
     for (u32 i = 0; i < Unk_7ee6b0_Field::kIds; i++)
         self->field_90[slot][i] = 0x1f;
-    u8 id = Unk_7f88e0(packed);
+    u8 id = Unk_7f88e0(reinterpret_cast<const Unk_7f8790*>(packed));
     if (id != 0x1f)
         addId(self, slot, id);
     return true;
@@ -161,7 +162,7 @@ bool Unk_7ffe50(void* object, u32 slot, u8 id8) {
         Unk_7ee6b0_Field_clearSlot(self, slot);
         return true;
     }
-    if (Unk_7f88e0(&self->field_18[slot]) == id8)
+    if (Unk_7f88e0(reinterpret_cast<const Unk_7f8790*>(&self->field_18[slot])) == id8)
         Unk_7f8910(&self->field_18[slot], self->field_90[slot][0]);
     return false;
 }
