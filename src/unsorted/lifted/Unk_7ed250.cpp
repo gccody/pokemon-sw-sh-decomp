@@ -38,7 +38,7 @@ struct Unk_7ed250_Arg1_0_48 {
 };
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 void* Unk_7fc430(const Unk_7fc430_Party*, u8);
-void Unk_7ef920(void*, u32);
+void Unk_7ef920(void*, bool);
 u64 Unk_7ef330_getField60(const Unk_7ef330*);
 
 // 0x71007ed250

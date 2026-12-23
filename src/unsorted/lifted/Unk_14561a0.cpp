@@ -152,7 +152,7 @@ PKMN_OFFSET_ASSERT(Unk_14561a0_Arg1_70, field_58, 0x58);
 struct Unk_243d2c8 {
     static Unk_239a418_Type* Unk_GetType();
 };
-void Unk_1345d20(u64, void*, u8, u16);
+void Unk_1345d20(u64, void*, u8, u32);
 extern u64 Unk_1b14200;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
