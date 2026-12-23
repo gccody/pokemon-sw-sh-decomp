@@ -212,6 +212,7 @@ Station* Unk_16b0630::Unk_16b0c30(u64 id) {
 }
 
 // 0x71016b0cf0
+// NON_MATCHING: the original tests the three parts of the condition in another order (result, then address, then index).
 Station* Unk_16b0630::Unk_16b0cf0(const StationLocation& location) {
     Lock lock(&m_Section);
     u64 id = location.Unk_1749d80();
