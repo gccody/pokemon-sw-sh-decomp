@@ -78,6 +78,8 @@ from .successors import Successors
 from .splits import Splits
 from .nexstrings import NexStrings
 from .strings import Strings
+from .nexlists import NexLists
+from .stationurls import StationUrls
 from .statics import Statics
 from .tables import Tables
 from .temps import REGISTERED, Temporaries
@@ -109,7 +111,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Behind):
+class Shaper(Strings, NexStrings, StationUrls, NexLists, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Behind):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -129,7 +131,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -1219,6 +1221,36 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                         done = True
                         break
         if done:
+            self.clean()
+            self.order()
+
+    def reheaded(self):
+        """The same for a loop: what was loaded before it, and used there, and is loaded again at its end is loaded
+        at its top."""
+        def same(x, y):
+            return x is y or x.op == y.op and x.op in ("got", "addr") and x.imm == y.imm
+
+        def written(x, q):
+            return any(e.op in EFFECTS and (b is not x.blk or e.n > x.n) for b in self.f.blocks for e in b.ops
+                       if self.dominates(x.blk, b) and self.dominates(b, q))
+        for b in self.f.blocks:
+            for phi in list(b.phis):
+                if len(b.pred) != 2 or phi.op != "phi":
+                    continue
+                for v, p, x, q in ((phi.a[1], b.pred[1], phi.a[0], b.pred[0]), (phi.a[0], b.pred[0], phi.a[1], b.pred[1])):
+                    if v.op != "load" or x.op != "load" or v.imm != x.imm or not same(v.a[0], x.a[0]) or v.uses != [phi] or len(set(x.uses)) < 2 \
+                            or v.w != phi.w or v not in p.ops or not self.dominates(b, p) or any(e.n > v.n and e.op in EFFECTS for e in p.ops) \
+                            or v.a[0].blk is not None and v.a[0].op not in ("got", "addr") and (
+                                v.a[0].blk is p or not self.dominates(v.a[0].blk, q)) or x.blk is None or written(x, q):
+                        continue
+                    p.ops.remove(v)
+                    v.blk, v.a = b, list(x.a)
+                    v.n = min(e.n for e in (*b.ops, *b.phis, self.resolve(b.term[1]) if b.term[0] == "cond" else phi)) - .5
+                    b.ops.insert(0, v)
+                    phi.op, phi.a = "copy", [v]
+                    self.headed = True
+                    break
+        if self.headed:
             self.clean()
             self.order()
 
@@ -2857,6 +2889,14 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.nexes = False          # whether NEX's strings are used as its header has them (nexstrings.py)
         if self.o["nexes"] and self.o["refs"] and self.o["strings"]:
             self.nex_strings()
+        self.urls = False           # and NEX's URLs (stationurls.py)
+        if self.o["urls"] and self.o["refs"] and self.o["strings"]:
+            self.station_urls()
+        self.listed = False          # and its lists (nexlists.py)
+        self.voided = {}           # function that a header declares to return a void* -> what it returns here (nexlists.py)
+        self.pushed_lists = set()   # those that aren't on the stack, but have something put at their end
+        if self.o["lists"] and self.o["refs"] and self.o["strings"]:
+            self.nex_lists()
         self.member_pointers()
         self.members()
         if self.o["delegates"]:
@@ -2991,6 +3031,9 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             self.unrotate()
         if self.o["pre"]:
             self.reloads()
+        self.headed = False
+        if self.o["topped"]:
+            self.reheaded()
         if self.o["equals"]:
             self.equals()
         if self.parents or self.once:

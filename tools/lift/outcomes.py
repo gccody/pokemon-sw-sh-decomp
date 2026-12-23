@@ -246,6 +246,29 @@ def scoped(text: str) -> str:
     return text
 
 
+def begun(text: str) -> str:
+    """The function with the results that stay without a value declared by the statement that makes them, where
+    that comes before every other use: `r l2; ...; new (&l2) r(f()); ... l2 = g();`."""
+    for name in dict.fromkeys(re.findall(rf"^ +{RESULT} (\w+);$", text, re.M)):
+        tree, _ = parse(text.split("\n"))
+        stmts, i, _ = next(d for d in declared(tree) if d[2] == name)
+        del stmts[i]
+        while True:         # the smallest block with all that mentions it
+            uses = [k for k, s in enumerate(stmts) if mentions(s, name)]
+            if len(uses) != 1 or isinstance(s := stmts[uses[0]], str):
+                break
+            inner = [b for h, b in s.parts if mentions(h, name) or any(mentions(x, name) for x in b)]
+            if len(inner) != 1 or mentions(s.end, name) or any(mentions(h, name) for h, _ in s.parts) or s.loop():
+                break
+            stmts = inner[0]
+        made = built(stmts[uses[0]], name) if uses else None
+        if made is None or mentions(made, name) or any(builds([stmts[k]], name) for k in uses[1:]):
+            continue
+        stmts[uses[0]] = f"{RESULT} {name}({'(' + made + ')' if re.fullmatch(r'[^(]*[(][)]', made) else made});"
+        text = "\n".join(printed(tree, "")) + "\n" * text.endswith("\n")
+    return text
+
+
 LABEL = re.compile(r"( *)(?:case (-?(?:0x[0-9a-f]+|\d+))|default):( \{)?")
 FEWEST = 4      # clang makes a table of this many runs of values
 

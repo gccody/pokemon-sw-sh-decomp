@@ -11,10 +11,12 @@ slots hold one (`strings`); refs.py has their lives and scopes and temps.py fold
 from __future__ import annotations
 
 from .closures import CALLABLE
+from .nexlists import LISTS
 from .nexstrings import STRING as NEX_STRING
+from .stationurls import URL
 
 STRING = "Unk_d0c0_String"
-OBJECTS = (STRING, NEX_STRING, CALLABLE)        # the classes whose objects live as strings do
+OBJECTS = (STRING, NEX_STRING, URL, *LISTS, CALLABLE)        # the classes whose objects live as strings do
 METHODS = {
     f"{STRING}({STRING}&&)": f"{STRING}({STRING}&& other) : m_ptr(other.m_ptr) {{ other.m_ptr = nullptr; }}",
     f"~{STRING}()": f"""~{STRING}() {{
@@ -33,7 +35,7 @@ class Strings:
         if not self.o["strings"] or v.op != "call":
             return None
         if v.sret is None:
-            x = self.resolve(v.a[0]) if self.constructs(v) in OBJECTS else None
+            x = self.resolve(v.a[0]) if (self.constructs(v) or self.copies(v)) in OBJECTS else None
         else:
             x, cal = self.resolve(v.sret), self.callee_of(v)
             ret = cal.ret if cal is not None else ""
@@ -51,7 +53,7 @@ class Strings:
         for v in [v for b in self.f.blocks for v in b.ops]:
             if (x := self.string_slot(v)) is not None and x.n in ends:
                 slots[x.n] = x
-                kinds[x.n] = self.constructs(v) if v.sret is None else self.callee_of(v).ret or STRING
+                kinds[x.n] = self.constructs(v) or self.copies(v) if v.sret is None else self.callee_of(v).ret or STRING
         self.strings = kinds        # value number -> class
         return {self.frame(x): x for x in slots.values()}
 

@@ -5260,6 +5260,20 @@ References and what's made to be held by one:
   parameter may be a `u32` or a `bool`: with a `u8` one clang puts the load behind the vtable's.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
+- **NEX's station URLs** (`tools/lift/stationurls.py`, off with `{"urls": False}`; `lib/nex/include/nn/nex/StationURL.h`).
+  `nn::nex::StationURL`'s constructors and destructor are inline and long: three maps, a new `InetAddress`, a call that
+  parses the text, then the text freed, the address deleted, the maps destroyed. They're one operation each for a URL on
+  the stack. Clang can have threaded the constructor's second test of the flag through the first; that's undone first.
+- **NEX's lists** (`tools/lift/nexlists.py`, off with `{"lists": False}`). `nn::nex::qList<T>` is a `std::list` with NEX's
+  allocator: its constructor, `clear()`'s loop, `push_back` of a number or a URL and `pop_front` are the list's functions
+  again, on the stack or in a member, and a loop over its links has its iterators.
+- **Payloads of Pia's messages** (`tools/lift/payloads.py`, off with `{"payloads": False}`). The header's size, added up from
+  the flags at 0x38, and the pointer at 8 before it are the message's `Data()`.
+- **The program's own functions with a format** (`PKcz` at the end of the name) take what the format asks for, or, where the
+  format isn't a literal, what the registers were set to. A result that stays without a value (`begun` in
+  `tools/lift/outcomes.py`) is declared by the statement that makes it.
+- **A load at a loop's top** (`reheaded` in `tools/lift/shape.py`, off with `{"topped": False}`): what was loaded and used
+  before the loop and is loaded again at its end is one load in the loop. Clang had moved it to the two ways in.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose

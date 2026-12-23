@@ -22,7 +22,9 @@ from .env import CLASSES, nontrivial
 from .layouts import plain
 from .ir import RETS, Block, LiftError, Val
 from .labels import NAME, NAMES
+from .nexlists import LISTS
 from .nexstrings import STRING as NEX_STRING
+from .stationurls import URL
 from .strings import STRING
 from .refs import REF
 from .webs import WIDTHS
@@ -71,7 +73,10 @@ PIA_RESULT = "nn::pia::Unk_165e060"
 REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it out of a table (shape.py, registered)
 KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
          REGISTERED: Known("unsorted/registry/Unk_236d228.h", 8, {}),
-         NEX_STRING: Known("nn/nex/String.h", 0x28, {(8, 1): "m_buf[0]", (0x18, 8): "m_ptr", (0x20, 8): "m_capacity"})}
+         NEX_STRING: Known("nn/nex/String.h", 0x28, {(8, 1): "m_buf[0]", (0x18, 8): "m_ptr", (0x20, 8): "m_capacity"}),
+         URL: Known("nn/nex/StationURL.h", 0x70, {(8, 8): "m_address", (0x10, 4): "m_scheme", (0x60, 8): "m_text",
+                                                  (0x68, 1): "field_68", (0x69, 1): "field_69", (0x6a, 1): "field_6a"})}
+KNOWN |= {c: Known("nn/nex/StationURL.h" if URL in c else "nn/nex/qList.h", 0x18, {(0x10, 8): "size()"}) for c in LISTS}
 # NEX's result code, by value: a setter's placeholder has another name for its class
 CODE, CODE_TAKEN = "Unk_15bbc10", "Unk_15bbd10_arg1"
 KNOWN |= {c: Known(f"nn/nex/{h}.h", 0x18, {(0, 4): "m_code", (8, 8): "m_file", (0x10, 4): "m_line"})

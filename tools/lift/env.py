@@ -27,6 +27,7 @@ from .corelocks import LOCK, UNLOCK  # noqa: E402
 from .movednames import MOVE, NAME as MOVED  # noqa: E402
 from .closures import CALLABLE  # noqa: E402
 from .news import NAME, RETURNED  # noqa: E402
+from .nexlists import CLEAR, LIST, POP, PUSH  # noqa: E402
 from .seenas import SEEN  # noqa: E402
 from .spawns import signature as spawned  # noqa: E402
 
@@ -1294,10 +1295,22 @@ class Env:
                 return Sig(name, ["u64", "u32*", "u32*"], ret="u32", decl="")
             if name == "operator=":     # closures.py's
                 return Sig(name, [f"const {cls}&"], cls, ret=cls + "&", decl="")
+            if name in ("pop_front", "clear"):
+                return Sig(name, [], cls, ret="void", decl="")
+            if name in (POP, CLEAR):
+                return Sig(f"{name}<{cls}>", ["void*"], ret="void", decl="")
+            if name == PUSH:
+                return Sig(f"{PUSH}<{cls}>", ["void*", e if "::" not in (e := cls[len(LIST):-1]) else f"const {e}&"], ret="void", decl="")
+            if name == "push_back":    # nexlists.py's
+                return Sig(name, [e if "::" not in (e := cls[len(LIST):-1]) else f"const {e}&"], cls, ret="void", decl="")
             if name == "ctor":          # an inline one of a class that a header has (nexstrings.py)
                 if cls == CALLABLE:
                     return Sig(cls, [], cls, kind="ctor", decl="")
-                own = cls.rstrip("=")
+                if cls.startswith(LIST):
+                    return Sig("qList", [], cls, kind="ctor", decl="")
+                own = cls.rstrip("=&")
+                if cls.endswith("&"):
+                    return Sig(own.rpartition("::")[2], [f"const {own}&"], own, kind="ctor", decl="")
                 return Sig(own.rpartition("::")[2], ["const char*"] if own != cls else [], own, kind="ctor", decl="")
             if (s := spawned(name)) is not None:
                 return Sig(name, s[0], types=s[1], ret=s[2], decl="")
@@ -1341,13 +1354,16 @@ class Env:
     def variadic(self, t: int):
         """The index of the format among t's parameters, None when t takes no variable arguments."""
         r = t - BASE
-        name = self.dyn.plt.get(r) or (self.by_addr[r].name if r in self.by_addr else "")
+        name = self.dyn.plt.get(r) or (self.by_addr[r].name if r in self.by_addr else "") or ""
+        if name not in self.VARIADIC and name.endswith("PKcz") and isinstance(s := self.callee(t), Sig):
+            return len(s.regs()) - 1            # the program's own
         return self.VARIADIC.get(name)
 
     def ellipsis(self, t: int) -> bool:
-        """Whether t is a function of the program's with variable arguments that no format describes."""
+        """Whether t is a function of the program's with variable arguments."""
         s = self.callee(t)
-        return isinstance(s, Sig) and s.variadic and self.variadic(t) is None
+        r = t - BASE
+        return isinstance(s, Sig) and s.variadic and r not in self.dyn.plt and self.by_addr[r].name not in self.VARIADIC
 
     def format_types(self, a: int) -> list[str]:
         """The argument types the format string at a asks for."""

@@ -12,7 +12,8 @@ import pytest
 from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, inserts, unrolls, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
+from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, inserts, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sigs
+from lift import stationurls, steps
 from lift.counted import counted
 from lift.equals import equals
 from lift.fors import dos, fors, ranges
@@ -7276,3 +7277,128 @@ def test_both_ways_do_the_same_with_a_reference():
 }
 """
     assert one_way(text.replace("    } else {\n        a0->field_8 = p0->field_78 & 1;", "    } else {\n        a0->field_8 = 1;")) is None
+
+
+# { nn::nex::StationURL l0; Unk_2000(&l0); }, and with a copy of the parameter; both ends of it inline
+URL_BUILT = [0xD10243FF, 0xA9074FF4, 0xA9087BFD, 0x910203FD, 0x90000014, 0xF9400294, 0xF90033FF, 0xA9027FFF, 0x91004288, 0xA903FFFF, 0xF90003E8,
+             0x910003E8, 0x91008109, 0xF9000FE9, 0x9100E109, 0x91014108, 0xF90027E8, 0x320003E8, 0x52801200, 0xF9001BE9, 0xA9057FFF, 0x7900D3E8,
+             0x3901ABE8, 0x9456D759, 0xAA0003F3, 0xB4000060, 0xAA1303E0, 0x94585C2D, 0x3941A3E8, 0xF90007F3, 0x35000068, 0x910003E0, 0x9457A2B0,
+             0x320003E8, 0x910003E0, 0x3901A7FF, 0xB90013E8, 0x940003DB, 0x91004288, 0xF90003E8, 0xF94033E8, 0xB40000A8, 0xD1001100, 0x9456E0B9,
+             0xF90033FF, 0x3901A7FF, 0xF94007E0, 0xB4000080, 0xF9400008, 0xF9400508, 0xD63F0100, 0xF9402BE1, 0x910003F3, 0x91012260, 0x9458402E,
+             0xF9401FE1, 0x9100C260, 0x9458402B, 0xF94013E1, 0x91006260, 0x94583F38, 0xA9487BFD, 0xA9474FF4, 0x910243FF, 0xD65F03C0]
+URL_COPIED = [0xD10283FF, 0xF9003BF5, 0xA9084FF4, 0xA9097BFD, 0x910243FD, 0x90000008, 0xF9400108, 0xF90033FF, 0xA9027FFF, 0x91004115, 0x910003E8,
+              0x91008109, 0xF9000FE9, 0x9100E109, 0x91014108, 0xAA0003F3, 0x52801200, 0xA903FFFF, 0xA9057FFF, 0xF90027E8, 0x320003E8, 0xF90003F5,
+              0xF9001BE9, 0x3901ABFF, 0x7900D3E8, 0x9456D757, 0xAA0003F4, 0xB4000060, 0xAA1403E0, 0x94585C2B, 0x910003E0, 0xAA1303E1, 0xF90007F4,
+              0x9457A21F, 0x910003E0, 0x940003DD, 0xF94033E8, 0xF90003F5, 0xB40000A8, 0xD1001100, 0x9456E0BC, 0xF90033FF, 0x3901A7FF, 0xF94007E0,
+              0xB4000080, 0xF9400008, 0xF9400508, 0xD63F0100, 0xF9402BE1, 0x910003F3, 0x91012260, 0x94584031, 0xF9401FE1, 0x9100C260, 0x9458402E,
+              0xF94013E1, 0x91006260, 0x94583F3B, 0xA9497BFD, 0xF9403BF5, 0xA9484FF4, 0x910283FF, 0xD65F03C0]
+# { nn::nex::qList<u64> l0; l0.push_back(a0); Unk_2000(&l0); }
+LIST_LOCAL = [0xD10103FF, 0xA9024FF4, 0xA9037BFD, 0x9100C3FD, 0xAA0003F3, 0x910023F4, 0x321D07E0, 0xA900D3F4, 0xF9000FFF, 0x9456E0C7, 0xA900CC14,
+              0xF900001F, 0xF94007E8, 0xF9000008, 0xF9000500, 0xF9400FE8, 0xF90007E0, 0x910023E0, 0x91000508, 0xF9000FE8, 0x940003EC, 0xF9400FE8,
+              0xB4000208, 0xA94083E8, 0xF9400509, 0xF940000A, 0xF9000549, 0xF9400508, 0xEB14001F, 0xF900010A, 0xF9000FFF, 0x540000E0, 0x910023F3,
+              0xF9400414, 0x9456E0C2, 0xEB13029F, 0xAA1403E0, 0x54FFFF81, 0xA9437BFD, 0xA9424FF4, 0x910103FF, 0xD65F03C0]
+# a0->push_back(a1); a0->pop_front();
+LIST_PUSHED = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F4, 0x321D07E0, 0xAA0103F3, 0x9456E0CA, 0xA900CC14, 0xF900001F, 0xF9400288, 0xF9000008,
+               0xF9000500, 0xF9400A88, 0x91000508, 0xF9000280, 0xF9000A88, 0xA9417BFD, 0xA8C24FF4, 0xD65F03C0]
+LIST_POPPED = [0xF9400408, 0xA9402909, 0xF900052A, 0xF940050A, 0xF9000149, 0xF9400809, 0xD1000529, 0xF9000809, 0xAA0803E0, 0x1456E0DB]
+
+
+def test_urls_of_nex(monkeypatch, helpers):
+    monkeypatch.setattr(Env, "point", lambda self, a: (stationurls.VTABLE, 0) if a == BASE + VTABLE + 0x10 else None)
+    callees = {CALLEE: Sig("Unk_2000", ["nn::nex::StationURL*"], ret="void")}
+    for a, params, ret in ((0x15B6DC0, ["u64"], "void*"), (0x1618120, ["void*"], "void"), (0x15E9B40, ["void*"], "void"), (0x15B9390, ["u64"], "void"),
+                           (0x15E9900, ["void*", "void*"], "void"), (0x1611190, ["u64", "void*"], "void"), (0x1610DD0, ["u64", "void*"], "void")):
+        callees[BASE + a] = Sig(f"Unk_{a:x}", params, ret=ret)
+    text, func = lift(URL_BUILT, ["void*"], {"ret": "void"}, callees=callees, got={ADDR: BASE + VTABLE})
+    assert "    nn::nex::StationURL l0;\n    Unk_2000(&l0);\n}" in func and "#include <nn/nex/StationURL.h>" in text
+    _, func = lift(URL_COPIED, ["const nn::nex::StationURL&"], {"ret": "void"}, callees=callees, got={ADDR: BASE + VTABLE})
+    assert "    nn::nex::StationURL l0(" in func and "    Unk_2000(&l0);\n}" in func and "Unk_1611190" not in func
+
+
+def test_lists_of_nex(helpers):
+    callees = {CALLEE: Sig("Unk_2000", ["void*"], ret="void"), BASE + nexlists.ALLOC: Sig("Unk_15b9340", ["u64"], ret="void*"),
+               BASE + nexlists.FREE: Sig("Unk_15b9390", ["u64"], ret="void")}
+    text, func = lift(LIST_LOCAL, ["u64"], {"ret": "void"}, callees=callees)
+    func = nexlists.iterated(func)
+    assert "nn::nex::qList<u64> l0;" in func and "    l0.push_back(a0);" in func and "15b93" not in func and "#include <nn/nex/qList.h>" in text
+    _, func = lift(LIST_PUSHED, ["void*", "u64"], {"ret": "void"}, callees=callees)
+    assert "reinterpret_cast<nn::nex::qList<u64>*>(a0)->push_back(a1);" in nexlists.iterated(func)
+    _, func = lift(LIST_POPPED, ["void*"], {"ret": "void"}, callees=callees)
+    assert "reinterpret_cast<nn::nex::qList<u64>*>(a0)->pop_front();" in nexlists.iterated(func)
+
+
+def test_iterators_of_a_list_of_nex():
+    text = """    nn::nex::qList<u32> l0;
+    nn::nex::qList<u32>* p0 = *reinterpret_cast<nn::nex::qList<u32>**>(reinterpret_cast<u8*>(&l0) + 0x8);
+    while (p0 != &l0) {
+        f(static_cast<u32>(p0->size()));
+        nn::nex::qList<u32>* p1 = *reinterpret_cast<nn::nex::qList<u32>**>(reinterpret_cast<u8*>(p0) + 0x8);
+        p0 = p1;
+    }
+"""
+    assert nexlists.iterated(text) == """    nn::nex::qList<u32> l0;
+    nn::nex::qList<u32>::iterator p0 = l0.begin();
+    while (p0 != l0.end()) {
+        f(static_cast<u32>(*p0));
+        ++p0;
+    }
+"""
+
+
+def test_result_that_a_header_declares_without_a_type():
+    text = "    Unk_1* r0 = Unk_15b9340(f(a0) + 5);\n    Unk_15b9340(4);\n    r0 = static_cast<Unk_1*>(Unk_15b9340(8));\n"
+    assert nexlists.retyped(text, {"Unk_15b9340": "Unk_1*"}) == text.replace("= Unk_15b9340(f(a0) + 5);", "= static_cast<Unk_1*>(Unk_15b9340(f(a0) + 5));")
+
+
+def test_payloads_of_messages():
+    text = """void f(Unk_1* p) {
+    u8 v0 = p->field_38;
+    s32 v1 = !(v0 & 1) ? 1 : 1 + 1;
+    s32 v2 = (v0 & 2) == 0 ? v1 : v1 + 2;
+    s32 v3 = (v0 & 4) == 0 ? v2 : v2 + 4;
+    u64 v4 = p->field_8;
+    s32 v5 = (v0 & 8) == 0 ? v3 : v3 + 8;
+    g(v4 + static_cast<u64>(static_cast<u32>((v0 & 0x10) == 0 ? v5 : v5 + 8)));
+}"""
+    assert payloads.payloads(text) == ("""void f(Unk_1* p) {
+    g(reinterpret_cast<u64>(reinterpret_cast<const Unk_173e5e0_Message*>(p)->Data()));
+}""", True)
+    other = text.replace("(v0 & 4)", "(v0 & 0x40)")
+    assert payloads.payloads(other) == (other, False)
+
+
+def test_result_declared_where_it_is_made():
+    text = """void f() {
+    nn::pia::Unk_165e060 l0;
+    if (a) {
+        g();
+        new (&l0) nn::pia::Unk_165e060(h(1));
+        k(l0);
+    }
+}"""
+    assert outcomes.begun(text) == """void f() {
+    if (a) {
+        g();
+        nn::pia::Unk_165e060 l0(h(1));
+        k(l0);
+    }
+}"""
+
+
+def test_formats_of_the_programs_own_functions():
+    env = SimpleNamespace(VARIADIC={"printf": 0}, dyn=types.SimpleNamespace(plt={}), by_addr={0x2000: SimpleNamespace(name="_Z5Unk_1PvjPKcz")},
+                          callee=lambda t: Sig("Unk_1", ["void*", "u32", "const char*"], variadic=True))
+    assert liftgen.Env.variadic(env, CALLEE) == 2
+    env.by_addr[0x2000].name = "_Z5Unk_1Pvjz"
+    assert liftgen.Env.variadic(env, CALLEE) is None
+
+
+def test_load_at_the_top_of_a_loop():
+    # u32 n = a0->field_8->field_0; while (Unk_2000(a0->field_8, n)) {}
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0xF9400400, 0xB9400014, 0x2A1403E1, 0x940003F9, 0x36000060, 0xF9400660, 0x17FFFFFC,
+             0xA9417BFD, 0xA8C24FF4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*", "u32"], ret="bool")}
+    _, func = lift(words, ["void*"], {"ret": "void", "pre": False}, callees=callees)
+    assert "    } while (Unk_2000(self->field_8, v0));" in func
+    _, func = lift(words, ["void*"], {"ret": "void", "pre": False, "topped": False}, callees=callees)
+    assert "Unk_2000(p1, v0)" in func

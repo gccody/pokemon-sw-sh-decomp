@@ -51,13 +51,16 @@ from lift.equals import EQUAL, equals  # noqa: E402
 from lift.fors import dos, fors, ranges  # noqa: E402
 from lift.copiedbools import with_bools  # noqa: E402
 from lift.newarrays import with_arrays  # noqa: E402
+from lift.nexlists import iterated, retyped  # noqa: E402
+from lift.stationurls import destroyed  # noqa: E402
 from lift.nexreads import with_reads  # noqa: E402
-from lift.outcomes import dropped, passed, scoped, with_cases  # noqa: E402
+from lift.outcomes import begun, dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.oneexit import oneexit  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
+from lift.payloads import with_payloads  # noqa: E402
 from lift.posts import appended, posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
 from lift.shifts import with_shifts  # noqa: E402
@@ -446,13 +449,17 @@ def lift(addr: int, opts=None):
         try:
             r = e.run()
             if opts.get("outcomes", True):
-                r = r[0], dropped(passed(scoped(r[1]), e.offsets))
+                r = r[0], dropped(passed(begun(iterated(destroyed(scoped(r[1])))), e.offsets))
+            if e.shape.voided:
+                r = r[0], retyped(r[1], e.shape.voided)
             if f.tables and opts.get("copied_cases", True):
                 r = r[0], with_cases(r[1], f.tables)
             if opts.get("strings", True):
                 r = with_strings(*r, ENV.data_names)
             if opts.get("jobs", True):
                 r = with_steps(*r)
+            if opts.get("payloads", True):
+                r = with_payloads(*r)
             if opts.get("arrays", True):
                 r = with_arrays(*r)
             if opts.get("copied_bools", True):
@@ -486,6 +493,8 @@ def lift(addr: int, opts=None):
                 r = r[0], ranges(r[1])
             if opts.get("fors"):
                 r = r[0], fors(r[1])
+            if e.shape.headed:
+                e.more.append({"topped": False})
             if (rows := with_rows(*r)) is not None:
                 if opts.get("rows"):
                     r = rows
