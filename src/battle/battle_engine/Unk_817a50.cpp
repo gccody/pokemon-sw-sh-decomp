@@ -35,8 +35,6 @@ void Unk_817bb0(const Unk_8139c0_Self* self, u8 pokeId, u8 value) {
     Unk_7ef310_setField342(reinterpret_cast<Unk_7ef310*>(Unk_8139c0_Poke(self, pokeId)), value);
 }
 
-// NON_MATCHING: the existing name gives Unk_817c40 no parameters, but it reads
-// the server's +0x10 (RENAME _Z10Unk_817c40v -> _Z10Unk_817c40PK15Unk_8139c0_Self).
 // 0x7100817c40
 void Unk_817c40(const Unk_8139c0_Self* self) {
     Unk_7ffb60_set(static_cast<Unk_7ffb60*>(
@@ -63,17 +61,12 @@ void Unk_817db0(const Unk_8139c0_Self* self, u8 pokeId) {
     Unk_7f1cf0(Unk_8139c0_Poke(self, pokeId));
 }
 
-// NON_MATCHING: the existing name gives Unk_817de0 no parameters, but it reads
-// the server's +0x10 (RENAME _Z10Unk_817de0v -> _Z10Unk_817de0PK15Unk_8139c0_Self).
 // 0x7100817de0
 void Unk_817de0(const Unk_8139c0_Self* self) {
     Unk_801870_set(static_cast<Unk_801870*>(
         Unk_7fe310_getField248(reinterpret_cast<const Unk_7fe310*>(self->field_10))));
 }
 
-// NON_MATCHING: the existing name takes a u8, but Unk_8018c0 uses the index as
-// a u32, so clang zero-extends it first
-// (RENAME _Z10Unk_817e00PK15Unk_8139c0_Selfh -> _Z10Unk_817e00PK15Unk_8139c0_Selfj).
 // 0x7100817e00
 void Unk_817e00(const Unk_8139c0_Self* self, u32 index) {
     Unk_8018c0(Unk_7fe310_getField248(reinterpret_cast<const Unk_7fe310*>(self->field_10)), index);
