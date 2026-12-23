@@ -38,6 +38,9 @@ PKMN_SIZE_ASSERT(Unk_2399fa8_Deleter, 0x18);
 
 class Unk_2399fa8 : public Unk_239a360 {
 public:
+    Unk_2399fa8(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+        : Unk_239a360(key, allocator) {}
+
     // Out of line: 0x71005e82b0.
     static const Unk_239a418_Type* Unk_GetType();
 
@@ -160,7 +163,7 @@ PKMN_OFFSET_ASSERT(Unk_239e300_Data, field_80, 0x80);
 // claims Unk_239e300
 class Unk_239e300 : public Unk_2399fa8 {
 public:
-    Unk_239e300();
+    Unk_239e300(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator);
 
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_2399fa8::Unk_GetType());
@@ -178,7 +181,8 @@ private:
 PKMN_SIZE_ASSERT(Unk_239e300, 0x1b0);
 
 // 0x7100637df0
-Unk_239e300::Unk_239e300() {}
+Unk_239e300::Unk_239e300(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+    : Unk_2399fa8(key, allocator) {}
 
 // 0x7100637e40
 nn::Result Unk_239e300::vf7() {

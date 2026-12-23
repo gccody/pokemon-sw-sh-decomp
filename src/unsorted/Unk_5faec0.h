@@ -111,7 +111,7 @@ Unk_5faec0_Block Unk_5f2480(Unk_5f2480_Self* self, s32 index, u64 size, s64 alig
 class Unk_239b130 : public Unk_239a4c0 {
 public:
     ~Unk_239b130() override = 0;
-    virtual void vf5();
+    virtual void vf5(void* context);
 };
 
 // The object Unk_239b398 loads the shader file into (vtable 0x710239b460,
@@ -133,7 +133,7 @@ public:
     // Its slot 5 is Unk_239b460's base's (above). Declared here, it keeps the
     // vtable, and so the destructors (0x71005fc3c0 and its D0 and thunks),
     // out of this file.
-    void vf5() override;
+    void vf5(void* context) override;
 
     std::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>> field_78;
     nn::util::BinaryFileHeader* field_a8;
@@ -219,6 +219,8 @@ public:
         return &type;
     }
 
+    Unk_239b398(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+        : Unk_239a360(key, allocator) {}
     ~Unk_239b398() override {}
     const Unk_239a418_Type* vf_type() override;
     virtual nn::Result vf7();
@@ -235,9 +237,8 @@ PKMN_OFFSET_ASSERT(Unk_239b398, field_190, 0x190);
 // claims Unk_239b2b0
 class Unk_239b2b0 : public Unk_239b398 {
 public:
-    Unk_239b2b0();
-    // The first two aren't used.
-    Unk_239b2b0(void* arg1, Unk_239a418_Allocator* arg2, Unk_5f2480_Self* arg3);
+    Unk_239b2b0(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator);
+    Unk_239b2b0(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator, Unk_5f2480_Self* arg3);
 
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_239b398::Unk_GetType());

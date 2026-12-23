@@ -37,6 +37,9 @@ PKMN_SIZE_ASSERT(Unk_2399fa8_Deleter, 0x18);
 
 class Unk_2399fa8 : public Unk_239a360 {
 public:
+    Unk_2399fa8(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+        : Unk_239a360(key, allocator) {}
+
     // Inline, but too big to inline into the getters of the classes on it:
     // its copy (0x71005e82b0) is emitted with Unk_239a660's.
     static const Unk_239a418_Type* Unk_GetType() {
@@ -176,7 +179,7 @@ PKMN_OFFSET_ASSERT(Unk_239a660_File, field_8, 0x8);
 // claims Unk_239a660
 class Unk_239a660 : public Unk_2399fa8 {
 public:
-    Unk_239a660();
+    Unk_239a660(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator);
 
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_2399fa8::Unk_GetType());

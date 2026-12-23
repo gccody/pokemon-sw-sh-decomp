@@ -28,7 +28,8 @@ struct Unk_602010_arg2;
 void Unk_602010_call(void*, u32, Unk_602010_arg2* arg2);
 
 // 0x7100601700
-Unk_239bc48::Unk_239bc48() {}
+Unk_239bc48::Unk_239bc48(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
+    : Unk_239b398(key, allocator) {}
 
 // 0x7100601d60: registers the font's texture: a descriptor slot for it, kept in
 // the object (`arg`), whose index goes to `slot`.

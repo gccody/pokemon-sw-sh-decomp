@@ -17,9 +17,13 @@
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5e2700_Task.h"
 
+// What a file is looked up by (src/gflib3/Unk_239a528.h).
+class Unk_5e5840_Key;
+
 class Unk_239a360 : public Unk_239a418 {
 public:
-    Unk_239a360();            // 0x71005e2180
+    // 0x71005e2180
+    Unk_239a360(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator);
     ~Unk_239a360() override;  // 0x71005e2ee0
 
     // Inline: the getters of the classes on it inline it, and its
