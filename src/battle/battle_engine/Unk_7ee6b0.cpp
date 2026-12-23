@@ -721,23 +721,24 @@ void Unk_7f1cf0(Unk_7ee6b0* self) {
 }
 
 // 0x71007f22a0
-// NON_MATCHING: register allocation: the two type bytes swap registers
 bool Unk_7f22a0(Unk_7ee6b0* self, u16 types, u32 arg2) {
     u8 old1 = self->field_2ac;
     u8 old2 = self->field_2ad;
     u8 old3 = self->field_2ae;
-    u8 type1 = types & 0x1f;
-    u8 type2 = (types >> 5) & 0x1f;
-    u8 type3 = (types >> 10) & 0x1f;
+    s32 type1 = types & 0x1f;
+    u32 type2 = (types >> 5) & 0x1f;
+    u32 type3 = (types >> 10) & 0x1f;
     self->field_2ac = type1;
     self->field_2ad = type2;
     self->field_2ae = type3;
     self->field_2b0 = arg2;
-    if (old1 == type1 && old2 == type2) {
-        if (old3 == type3)
+    if (old1 != static_cast<u8>(type1) || old2 != static_cast<u8>(type2)) {
+        if (old1 == static_cast<u8>(type2) && old2 == static_cast<u8>(type1) &&
+            old3 == static_cast<u8>(type3))
             return false;
-    } else if (old1 == type2 && old2 == type1 && old3 == type3) {
-        return false;
+    } else {
+        if (old3 == static_cast<u8>(type3))
+            return false;
     }
     return true;
 }
@@ -813,11 +814,8 @@ u32 Unk_7f2750(const Unk_7ee6b0* self, u8 index) {
 }
 
 // 0x71007f29e0
-// NON_MATCHING: the original branches to shared return blocks where this uses cset
 bool Unk_7f29e0(const Unk_7ee6b0* self, const Unk_7ee6b0* other) {
-    if (self->field_60.field_27_5 || other->field_60.field_27_5)
-        return false;
-    if (other->field_456 == 0)
+    if (!self->field_60.field_27_5 && !other->field_60.field_27_5 && other->field_456 == 0)
         return true;
     return false;
 }

@@ -131,8 +131,8 @@ struct Unk_7cdac0_View {
     virtual void vf55(Unk_7da180_Message* message);
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58(u32 arg1);
-    virtual void vf59(u32 arg1);
+    virtual void vf58(u32 arg1, const u32* args);
+    virtual void vf59(u32 arg1, const u32* args);
     virtual void vf60();
     virtual bool vf61();
     virtual void vf62();
@@ -913,10 +913,10 @@ bool Unk_7d9bf0(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
 }
 
 // 0x71007d9e10
-bool Unk_7d9e10(Unk_7cdac0_Self* self, u32* seq, const u32*) {
+bool Unk_7d9e10(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
     switch (*seq) {
         case 0:
-            Unk_7cdac0_GetView(self)->vf58(0x6f);
+            Unk_7cdac0_GetView(self)->vf58(0x6f, args);
             (*seq)++;
             break;
         case 1:
@@ -1242,41 +1242,41 @@ static inline bool Unk_7cdac0_Waiting(const Unk_7cdac0_Self* self) {
 }
 
 // 0x71007d92f0
-// NON_MATCHING: the original reads the argument with a post-indexed load and shares the return-true
-// block
+// NON_MATCHING: the return blocks are merged differently
 bool Unk_7d92f0(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
-    if (Unk_7cdac0_Waiting(self))
-        return true;
-    switch (*seq) {
-        case 0:
-            Unk_7cdac0_GetView(self)->vf58(args[0]);
-            (*seq)++;
+    if (!Unk_7cdac0_Waiting(self)) {
+        u32 step = *seq;
+        if (step == 0) {
+            u32 arg1 = *args++;
+            Unk_7cdac0_GetView(self)->vf58(arg1, args);
+            *seq = *seq + 1;
             return false;
-        case 1:
-            if (Unk_7cdac0_GetView(self)->vf61())
-                return true;
-            break;
+        }
+        if (step != 1)
+            return false;
+        if (!Unk_7cdac0_GetView(self)->vf61())
+            return false;
     }
-    return false;
+    return true;
 }
 
 // 0x71007d9530
-// NON_MATCHING: the original reads the argument with a post-indexed load and shares the return-true
-// block
+// NON_MATCHING: the return blocks are merged differently
 bool Unk_7d9530(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
-    if (Unk_7cdac0_Waiting(self))
-        return true;
-    switch (*seq) {
-        case 0:
-            Unk_7cdac0_GetView(self)->vf59(args[0]);
-            (*seq)++;
+    if (!Unk_7cdac0_Waiting(self)) {
+        u32 step = *seq;
+        if (step == 0) {
+            u32 arg1 = *args++;
+            Unk_7cdac0_GetView(self)->vf59(arg1, args);
+            *seq = *seq + 1;
             return false;
-        case 1:
-            if (Unk_7cdac0_GetView(self)->vf61())
-                return true;
-            break;
+        }
+        if (step != 1)
+            return false;
+        if (!Unk_7cdac0_GetView(self)->vf61())
+            return false;
     }
-    return false;
+    return true;
 }
 
 // 0x71007da180

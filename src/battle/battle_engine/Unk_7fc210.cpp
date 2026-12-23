@@ -40,11 +40,15 @@ u8 Unk_7fc2f0(const Unk_7fc430_Party* self) {
 }
 
 // 0x71007fc350
-// NON_MATCHING: register allocation: self and the count swap x19/x20
 u8 Unk_7fc350(const Unk_7fc430_Party* self, u8 start) {
-    u8 count = 0;
-    for (s32 i = start; i < self->field_30; i++)
+    if (self->field_30 <= start)
+        return 0;
+    u32 count = 0;
+    u64 i = start;
+    do {
         count += Unk_7ef580(self->field_0[i]);
+        i++;
+    } while (i < self->field_30);
     return count;
 }
 
