@@ -5189,7 +5189,8 @@ References and what's made to be held by one:
 - **Results as wide as other callers show** (`tools/lift/returned.py`, `env.result_width`, off with `{"results": False}`). One caller that
   masks a result (`and w8, w0, #0xff`) can't tell a `u8` function from a `u32` one of which it takes the low byte, but all callers
   together can: a `u32`'s test with a mask is `tst w0, #0xfe`, and somebody stores or compares the whole word. A masked value that's
-  converted with `scvtf` is an `int` or `u32`, too: a `u16`'s own conversion is `ucvtf`, a cast to `s32` between or not.
+  converted with `scvtf` is an `int` or `u32`, too: a `u16`'s own conversion is `ucvtf`, a cast to `s32` between or not. So is one that comes
+  first in a product or sum with something computed (`mul w8, w8, w25`, w8 the masked result).
 - **Parameters as wide as other callers show** (`returned.passed`, `env.told`). Nobody extends the `u8` that it passes on for a parameter that
   is one, and everybody does for a `u32`. What the calls show is tried with `given` before the types that the callee's code allows.
   Parameters that a placeholder's name lacks, because every caller passes them or its code reads them (`env.lacking`), are tried the
@@ -5200,6 +5201,10 @@ References and what's made to be held by one:
   could do the sum in 16 bits, so the difference was a `u16` first: `field += static_cast<u16>(a - b)`.
 - **A count that one arm steps** (`appended` in `tools/lift/posts.py`, `{"appended": True}`): `if (f(p)) { list[n++] = g(p); }`, which leaves
   a second variable for the count behind the `if`.
+- **Loops of a few rounds** (`tools/lift/unrolled.py`, `{"rolled": "all"}`, a number for one of them, or `("last", "true")`). clang writes
+  `for (u32 i = 0; i < 5; ++i)` out in full. The rounds are still laid out as a loop's (`r |= f(i)` is `orr w24, w24, w8` each time, where the same
+  sums written by hand get sorted), and an early `return` in them shares one exit. Statements that repeat, with numbers and members at equal
+  distances, become the loop; the last round may be merged with the function's end (`if (!f(4)) return false; return true;`).
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 

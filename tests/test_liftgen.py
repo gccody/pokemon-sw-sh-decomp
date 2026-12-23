@@ -6553,6 +6553,11 @@ def test_masked_result_converted_as_an_int():
     assert "u32 Unk_2000();" in decls and "static_cast<f32>(static_cast<s32>(static_cast<u16>(Unk_2000())))" in body
     words[2] = 0x1E230100       # ucvtf
     assert "u16 Unk_2000();" in lift(words, [], callees=callees)[0]
+    # sub w19, w1, w2 ; g() ; and w8, w0, #0xffff ; mul w0, w8, w19
+    words = [0x4B020033, bl(1, CALLEE), 0x12003C08, 0x1B137D00, RET]
+    assert "u32 Unk_2000();" in lift(words, ["u32", "u32", "u32"], callees=callees)[0]
+    words[3] = 0x1B087E60
+    assert "u16 Unk_2000();" in lift(words, ["u32", "u32", "u32"], callees=callees)[0]
 
 
 def test_sum_of_16_bits():
@@ -6582,3 +6587,51 @@ def test_parameters_that_a_name_lacks(monkeypatch):
     assert e.longer() == ()
     row.status, e.lacks, e.calls = "O", {}, {}          # one that matches reads what its name says
     assert e.told(at) == {}
+
+
+def test_unrolled_loops():
+    from lift.unrolled import applied, ways
+    decls = "struct Unk_1_Self {\n    void* field_10;\n    void* field_18;\n    void* field_20;\n    u8 field_28;\n};\n"
+    head = "void Unk_1(void* a0) {\n    Unk_1_Self* self = static_cast<Unk_1_Self*>(a0);\n"
+    rounds = "".join(f"    void* p{i} = self->field_{0x10 + 8 * i:x};\n    if (p{i} != nullptr) {{\n        f(p{i}, {i + 2});\n    }}\n" for i in range(3))
+    text = head + rounds + "}\n"
+    assert ways(decls, text) == ["all"]
+    assert applied(decls, text, "all") == head + ("    for (u32 i = 0; i < 3; ++i) {\n        void* p0 = (&self->field_10)[i];\n        if (p0 != nullptr) {\n"
+                                                  "            f(p0, 2 + i);\n        }\n    }\n}\n")
+    # members that aren't as far apart, a temporary that's read later, two rounds of one statement, hashes of numbered names: none
+    assert ways(decls, text.replace("field_20", "field_28")) == [] == ways(decls, text.replace("}\n}\n", "}\n    g(p2);\n}\n"))
+    assert ways("", head + "    f(1);\n    f(2);\n}\n") == [] == ways("", head + "    f(0xcbf29ce484222645);\n    f(0xcbf29ce484222646);\n    f(0xcbf29ce484222647);\n}\n")
+    # a sum of the rounds is a variable that each adds to, also where its statements come later
+    text = """u32 Unk_1(void* a0) {
+    Unk_1_Local l0;
+    g(a0, 1, &l0);
+    u8 v1 = l0.field_0;
+    g(a0, 2, &l0);
+    l0.field_8 = 0;
+    u8 v2 = l0.field_0;
+    s32 v3 = v1 | v2;
+    g(a0, 3, &l0);
+    return v3 | l0.field_0;
+}
+"""
+    text = text.replace("    return v3 | l0.field_0;", "    u8 v4 = v3 | l0.field_0;\n    return v4;").replace("    l0.field_8 = 0;\n", "")
+    assert applied("", text, "all") == """u32 Unk_1(void* a0) {
+    u32 v1 = 0;
+    Unk_1_Local l0;
+    for (u32 i = 1; i < 4; ++i) {
+        g(a0, i, &l0);
+        v1 |= l0.field_0;
+    }
+    return v1;
+}
+"""
+
+
+def test_unrolled_loop_with_its_last_round_merged():
+    from lift.unrolled import applied, ways
+    text = "bool Unk_1(void* a0) {\n" + "".join(f"    if (!f(a0, {i})) {{\n        return false;\n    }}\n" for i in range(3))
+    text += "    if (g() || f(a0, 3)) {\n        return true;\n    }\n    return false;\n}\n"
+    assert ways("", text) == ["all", ("last", "true"), ("last", "false")]
+    assert applied("", text, ("last", "true")) == ("bool Unk_1(void* a0) {\n    for (u32 i = 0; i < 4; ++i) {\n        if (!f(a0, i)) {\n"
+                                                   "            return false;\n        }\n    }\n    return true;\n}\n")
+    assert ways("", text.replace("a0, 3", "a0, 7")) == ["all"]

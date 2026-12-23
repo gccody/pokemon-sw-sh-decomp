@@ -1000,10 +1000,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         return y
 
     def masked_int(self, v, seen=None) -> bool:
-        """Whether v is masked and then converted to a float as an int: a u8 or u16 of its own would convert as unsigned."""
+        """Whether v is masked and then converted to a float as an int (a u8 or u16 of its own would convert as unsigned), or
+        the first operand beside something computed (clang puts a promoted one second)."""
         seen = {v.n} if seen is None else seen
         for u in v.uses:
-            if u.op == "and" and u.a[1].op == "const" and u.a[1].imm in (0xFF, 0xFFFF) and any(x.op == "scvtf" for x in u.uses):
+            if u.op == "and" and u.a[1].op == "const" and u.a[1].imm in (0xFF, 0xFFFF) and any(
+                    x.op == "scvtf" or x.op in ("add", "mul", "or", "xor") and x.w == 4 and x.a[0] is u and x.a[1].op in COMPUTED for x in u.uses):
                 return True
             if u.op in ("phi", "trunc") and u.n not in seen:
                 seen.add(u.n)
