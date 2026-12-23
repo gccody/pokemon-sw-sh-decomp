@@ -67,11 +67,17 @@ const Unk_239a418_Type* Unk_2404b58::vf_type() {
 }
 
 // 0x7100fd8150
-// NON_MATCHING: the two compares fold into a range check (sub, cmp, cset) here;
-// the original keeps them as a compare-and-branch chain (2, then 1).
 bool Unk_fd8150_check(const Unk_fd7eb0* self) {
-    u8 state = self->field_60->field_54;
-    return state == 2 || state == 1;
+    bool active = false;
+    switch (self->field_60->field_54) {
+        case 1:
+            active = true;
+            break;
+        case 2:
+            active = true;
+            break;
+    }
+    return active;
 }
 
 // 0x7100fd8190
