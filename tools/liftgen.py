@@ -114,6 +114,7 @@ VARIANTS = [
     {"whole_args": True},
     {"whole_args": "made"},
     {"extended": "all"},
+    {"extended": False},
     {"short": True},
     {"keyed": "made"},
     {"keyed": False},
