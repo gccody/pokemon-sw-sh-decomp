@@ -181,17 +181,13 @@ const Unk_23a7ca0_Entry* Unk_785ce0(u64 self, u16 id) {
 }
 
 // 0x7100785df0
-// NON_MATCHING: the length index after the loop is recomputed from `kind`
-// rather than kept, and the two length checks' blocks are laid out the other
-// way round.
 bool Unk_785df0(u64 self, u8 kind, u8 index, u16* out) {
     if (kind < 12) {
         const Unk_23a7ca0_Data* data = GetData(self);
         const u16* list = GetLists(data);
-        u32 i = 0;
-        for (; i < kind; i++)
+        for (u8 i = 0; i < kind; i++)
             list += data->field_8[i];
-        if (index < data->field_14[i]) {
+        if (index < data->field_14[kind]) {
             *out = list[index];
             return true;
         }
