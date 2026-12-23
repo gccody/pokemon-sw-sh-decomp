@@ -181,6 +181,8 @@ PKMN_SIZE_ASSERT(Unk_2398848_Entry<bool>, 0x30);
 // callable at +0x2b0 when it changes) and a flag (slot 27 sets it; slot 29
 // clears each entry's flag, or its value when the flag wasn't set).
 struct Unk_2398848_Trigger {
+    void Set(bool value) { field_28 = value; }
+
     const void* field_0;
     Unk_8a9570_Name field_8;
     bool field_28;

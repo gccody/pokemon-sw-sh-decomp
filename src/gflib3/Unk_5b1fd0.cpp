@@ -12,19 +12,12 @@ const Unk_8a9570_Name& Unk_2398848::vf24(const Unk_2398848_Id& id) {
 }
 
 // 0x71005b20c0, 0x71005b22d0 (its thunk from +0x48)
-// NON_MATCHING: the test that the value changed. The original tests both
-// values against zero, then the callable, then their exclusive or, in two
-// branches; this compares the bytes and merges both tests into one (ccmp).
-// As bytes, compared through their truths, the second value's load sinks
-// below the callable's test instead. The slot of the vector at +0xc8
-// (0x71005b1bc0) has the same shape, where the u32 and float ones
-// (0x71005b1140, 0x71005b1680) compare and merge.
 void Unk_2398848::vf25(const Unk_2398848_Id& id, bool value) {
     Unk_2398848_Trigger& entry = field_f8.at(id.field_4);
     bool before = entry.field_28;
-    entry.field_28 = value;
+    entry.Set(value);
     bool after = field_f8.at(id.field_4).field_28;
-    if (field_2b0 && before != after) {
+    if (field_2b0 && !before != !after) {
         Unk_2398848_Event event(Unk_2398848::vf24(id), id, before, after);
         field_2b0(&event);
     }

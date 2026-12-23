@@ -73,17 +73,12 @@ const Unk_8a9570_Name& Unk_2398848::vf19(const Unk_2398848_Id& id) {
 }
 
 // 0x71005b1bc0, 0x71005b1dd0 (its thunk from +0x48)
-// NON_MATCHING: the test that the value changed, as the triggers' setter's
-// (0x71005b20c0): the original tests both values against zero, then the
-// callable, then their exclusive or; this compares the bytes and merges both
-// tests into one (ccmp). Also tried `before ^ after` and the values' test
-// first.
 void Unk_2398848::vf20(const Unk_2398848_Id& id, bool value) {
     Unk_2398848_Entry<bool>& entry = field_c8.at(id.field_4);
     bool before = entry.field_28;
-    entry.field_28 = value;
+    entry.Set(value);
     bool after = field_c8.at(id.field_4).field_28;
-    if (field_230 && before != after) {
+    if (field_230 && !before != !after) {
         Unk_2398848_Event event(Unk_2398848::vf19(id), id, before, after);
         field_230(&event);
     }
