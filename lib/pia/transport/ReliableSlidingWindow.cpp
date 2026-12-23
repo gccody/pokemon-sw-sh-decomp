@@ -47,6 +47,39 @@ public:
     u32 field_1018;
 };
 
+// Read a number, its high byte first.
+static u16 Unk_17398e0_get16(const u8* from) {
+    return (from[0] << 8) | from[1];
+}
+
+static u64 Unk_17398e0_get64(const u8* from) {
+    return (static_cast<u64>(from[0]) << 56) | (static_cast<u64>(from[1]) << 48) | (static_cast<u64>(from[2]) << 40) |
+           (static_cast<u64>(from[3]) << 32) | (static_cast<u64>(from[4]) << 24) | (static_cast<u64>(from[5]) << 16) |
+           (static_cast<u64>(from[6]) << 8) | from[7];
+}
+
+// 0x71017398e0
+Unk_165e060 ReliableSlidingWindow::MessageHeader::vf3(const u8* from, u32 size) {
+    if (from == nullptr) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (size < 9) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    field_8 = from[0];
+    field_9 = from[1];
+    field_a = Unk_17398e0_get16(&from[2]);
+    field_c = Unk_17398e0_get16(&from[4]);
+    field_e = Unk_17398e0_get16(&from[6]);
+    field_10 = from[8];
+    from += 9;
+    for (u32 i = 0; i < field_10; ++i) {
+        field_18[i] = reinterpret_cast<Station*>(Unk_17398e0_get64(from));
+        from += 8;
+    }
+    return Unk_165e060Value<0>();
+}
+
 // 0x7101743960
 ReliableSlidingWindow::ReliableSlidingWindow()
     : field_8(nullptr), field_10(0xfd), field_12(0), field_330(), field_430(false), field_438(0),
