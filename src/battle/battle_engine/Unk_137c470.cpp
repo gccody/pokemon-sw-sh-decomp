@@ -171,14 +171,11 @@ bool Unk_2432c78::Unk_137cb30(s32 index, u32 bit) {
 }
 
 // 0x710137cb80
-// NON_MATCHING: the original's orr takes the old byte first (orr w9, w9, w10);
-// every way of writing it tried gives the operands swapped, or the orr before
-// the bic.
 void Unk_2432c78::Unk_137cb80(s32 index, u32 bit, bool value) {
     if (index < 0 || index >= 15 || bit >= 1024)
         return;
     u8& bits = field_68.field_780[index][bit / 8];
-    u8 old = bits;
+    u64 old = bits;
     u8 mask = 1 << (bit % 8);
     bits = value ? old & ~mask : old | mask;
 }
