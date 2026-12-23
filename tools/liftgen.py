@@ -1036,7 +1036,7 @@ def callee_job(x):
     BESIDE.clear()
     for QUICK[0] in (True, False):          # every spelling only of one whose body tells something
         _, r = _job((addr, area))
-        if len(r) < 5 or r[3] is None:
+        if len(r) < 5 or r[3] is None or len(r) < 5:      # no text, or one written without options
             break
         with tempfile.TemporaryDirectory(prefix="lift") as d:
             src = Path(d) / "t.cpp"
