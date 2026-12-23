@@ -7,13 +7,36 @@ struct Unk_239a418_Handle;
 struct Unk_27771c8;
 struct Unk_59b090;
 struct Unk_bc6eb0;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-template <typename> struct Unk_59bee0_Tag;
-namespace std { inline namespace __1 { template <typename> struct equal_to; } }
-namespace std { inline namespace __1 { template <typename> struct hash; } }
-namespace std { inline namespace __1 { template <typename, typename> struct pair; } }
-namespace std { inline namespace __1 { template <typename, typename, typename, typename, typename> struct unordered_map; } }
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+template <typename>
+struct Unk_59bee0_Tag;
+namespace std {
+inline namespace __1 {
+template <typename>
+struct equal_to;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename>
+struct hash;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct pair;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename, typename, typename, typename>
+struct unordered_map;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -68,7 +91,13 @@ inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
     return hash;
 }
 struct Unk_bc2290_Result_0;
-template <> struct std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>> {
+template <>
+struct std::__1::unordered_map<
+    s32,
+    Unk_239a418_Ref<Unk_bc6eb0>,
+    std::__1::hash<s32>,
+    std::__1::equal_to<s32>,
+    Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>> {
     Unk_bc2290_Result_0** operator[](const s32&);
 };
 struct Unk_bc2290_Result_0_48 {
@@ -127,8 +156,10 @@ struct Unk_23d9690 {
     u8 field_a0[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_23d9690, field_a0, 0xa0);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 u64 Unk_59b090_call(const Unk_59b090*, u64);
 void Unk_59b0c0(void*, void*, u32);
 
@@ -139,11 +170,20 @@ void Unk_c075d0(void* a0) {
     Unk_c075d0_Local28 l2;
     Unk_bc2290_Result_0* p1;
     {
-        Unk_239a418_Ref<Unk_23d9690> l0 = p0->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
-        p1 = Unk_Copied(*reinterpret_cast<std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(l0.m_ptr->field_a0)->operator[](*reinterpret_cast<s32*>(p0->field_60)));
+        Unk_239a418_Ref<Unk_23d9690> l0 =
+            p0->field_90 != nullptr
+                ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90))
+                : Unk_239a418_Ref<Unk_23d9690>();
+        p1 = Unk_Copied(
+            *reinterpret_cast<std::__1::unordered_map<
+                 s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>,
+                 Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(
+                 l0.m_ptr->field_a0)
+                 ->operator[](*reinterpret_cast<s32*>(p0->field_60)));
     }
     Unk_c075d0_Local50 l1;
-    Unk_23982a8* r0 = Unk_59bee0<Unk_23982a8>(reinterpret_cast<Unk_27771c8*>(p1), *reinterpret_cast<Unk_59bee0_Tag<Unk_23982a8>*>(&l1));
+    Unk_23982a8* r0 = Unk_59bee0<Unk_23982a8>(reinterpret_cast<Unk_27771c8*>(p1),
+                                              *reinterpret_cast<Unk_59bee0_Tag<Unk_23982a8>*>(&l1));
     if (p1 != nullptr) {
         reinterpret_cast<Unk_bc2290_Result_0_48*>(&p1->field_48)->vf3();
     }

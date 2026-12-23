@@ -29,7 +29,7 @@ u32 Unk_66efe0(Unk_66efd0* self, s64 index, u64** out);
 // bits when `wide`, else of 8).
 u32 Unk_66f050(void* dst, const u64* src, u32 wide, u64 size);
 // Packs the string at `src` into `dst`.
-u32 Unk_66c710(u64* dst, const void* src, bool arg2, bool arg3, s64 size);
+u32 Unk_66c710(u64* dst, const void* src, u32 arg2, u32 arg3, s64 size);
 
 // 0x71013b0e80
 s64 Unk_13b0e80(Unk_66efd0* self, const Unk_13f1360_Args* args) {

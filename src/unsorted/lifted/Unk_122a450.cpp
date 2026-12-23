@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_122a880;
 struct Unk_122a880_arg1;
@@ -10,7 +10,8 @@ struct Unk_122a890;
 struct Unk_122a890_arg1;
 struct Unk_241c508;
 struct Unk_27771c8;
-template <typename> struct Unk_Collector;
+template <typename>
+struct Unk_Collector;
 struct Unk_122a450_Local1d0 {
     u64 field_0;
     u64 field_8;
@@ -49,8 +50,15 @@ void Unk_122a840(void*, void*);
 void Unk_122a870_update();
 void Unk_122a880_set(const Unk_122a880*, Unk_122a880_arg1*);
 void Unk_122a890_set(const Unk_122a890*, Unk_122a890_arg1*);
-template <class T0, class T1> T0* Unk_Collect(Unk_27771c8*, const T1&);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+template <class T0, class T1>
+T0* Unk_Collect(Unk_27771c8*, const T1&);
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 
 // 0x710122a450
 void Unk_122a450(void* a0, void* a1) {
@@ -72,7 +80,8 @@ void Unk_122a450(void* a0, void* a1) {
     memset(&l2, 0, 0x100);
     l3.field_0 = &l2;
     l3.field_8 = &l0;
-    Unk_Collect<Unk_241c508, Unk_Collector<Unk_241c508>>(reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_241c508>*>(&l3));
+    Unk_Collect<Unk_241c508, Unk_Collector<Unk_241c508>>(
+        reinterpret_cast<Unk_27771c8*>(p0), *reinterpret_cast<Unk_Collector<Unk_241c508>*>(&l3));
     u64 v1 = l0;
     if (v1 <= 0x20) {
         if (v1 != 0) {

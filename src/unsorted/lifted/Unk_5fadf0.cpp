@@ -141,7 +141,7 @@ void Unk_61b640(void* a0, void* a1) {
 }
 
 // 0x710061b690
-void Unk_61b690(void* a0, u32 a1, u32 a2) {
+void Unk_61b690(void* a0, bool a1, u32 a2) {
     Unk_61b690_Self* self = static_cast<Unk_61b690_Self*>(a0);
     Unk_61b690_Self_0_0** p0 = self->field_0;
     Unk_61b690_Self_0_0** p1 = self->field_8;

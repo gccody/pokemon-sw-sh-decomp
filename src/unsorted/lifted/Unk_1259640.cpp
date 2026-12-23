@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_1259810;
 struct Unk_1259b90_Bound;
@@ -29,7 +29,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -49,7 +50,8 @@ struct Unk_1259640_Self_60_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_1259640_Self_60_60, field_4f8, 0x4f8);
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
 };
 struct Unk_2427748;
 struct Unk_1259640_Self_60;
@@ -113,9 +115,9 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 void Unk_1256a10(void*);
 void Unk_1257060(void*, bool);

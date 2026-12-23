@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_11278f0;
 struct Unk_11278f0_arg1;
@@ -124,7 +124,8 @@ void Unk_120aa20(void* a0) {
         Unk_239a418_Type* p2 = p1->field_0;
         p1 = p2;
     }
-    Unk_239a418_Ref<Unk_120aa20_Self_68_60_308> p3(reinterpret_cast<const Unk_239a418_Ref<Unk_120aa20_Self_68_60_308>&>(p0->field_308));
+    Unk_239a418_Ref<Unk_120aa20_Self_68_60_308> p3(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_120aa20_Self_68_60_308>&>(p0->field_308));
     Unk_120aa20_Localb0 l1;
     Unk_120aa20_Local130 l0;
     l0.field_0 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_120dd10));

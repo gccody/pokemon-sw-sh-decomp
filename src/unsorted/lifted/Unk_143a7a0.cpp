@@ -261,7 +261,7 @@ struct Unk_14490b0_Self {
     u64 _0[0x56];
     Unk_14490b0_Self_2b0* field_2b0;
     u8 _2b8[0x2f01];
-    u8 field_31b9;
+    bool field_31b9;
 };
 PKMN_OFFSET_ASSERT(Unk_14490b0_Self, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_14490b0_Self, field_31b9, 0x31b9);
