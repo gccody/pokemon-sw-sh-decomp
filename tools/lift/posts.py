@@ -10,10 +10,23 @@ As a value of its own the sum has one use, at the end of the loop, and clang mov
 the original adds before the call, the variable itself had its new value by then. With more than one use of the old
 value that is what gets a name, `u32 v1 = v0++;`. A pass over a lifted function's text (`{"posts": True}`), like
 assigned.py's.
+
+`appended` does the same for a count that only one arm of an `if` steps (`{"appended": True}`):
+
+    u8 v3;                                              if (f(p)) {
+    if (f(p)) {                                             l0[v2++] = g(p);
+        l0[v2] = g(p);                                  }
+        v3 = v2 + 1;
+    } else {
+        v3 = v2;
+    }
+    v2 = v3;
 """
 from __future__ import annotations
 
 import re
+
+from .conditions import opposite
 
 NEXT = re.compile(r"^( *)(\S.*?)([ *])([pv]\d+) = ([pv]\d+) \+ 1;$")
 LOOP = re.compile(r"^ *(?:do|for \(;;\)|while \(.*\)) \{$")
@@ -56,5 +69,54 @@ def posts(text: str) -> str:
     lines = text.split("\n")
     for i in reversed(range(len(lines))):
         if (r := one(lines, i)) is not None:
+            lines = r
+    return "\n".join(lines)
+
+
+def stepped(lines: list[str], i: int) -> list[str] | None:
+    """The lines with the count that the `if` at the line i steps in its first arm, or its second one, stepped there."""
+    m = re.fullmatch(r"( *)if \(.*\) \{", lines[i])
+    if not m:
+        return None
+    pad, ins = m[1], m[1] + "    "
+    ends = [k for k in range(i + 1, len(lines)) if re.match(rf"{pad}\S", lines[k])][:2]
+    if len(ends) < 2 or lines[ends[0]] != pad + "} else {" or lines[ends[1]] != pad + "}":
+        return None
+    arms = [lines[i + 1:ends[0]], lines[ends[0] + 1:ends[1]]]
+    for a, b in ((0, 1), (1, 0)):
+        k = next((k for k, x in enumerate(arms[a]) if re.fullmatch(rf"{ins}(v\d+) = (v\d+) \+ 1;", x)), None)
+        if k is None:
+            continue
+        new, old = re.findall(r"v\d+", arms[a][k])
+        if arms[b].count(f"{ins}{new} = {old};") != 1:
+            continue
+        own = next((n for n in range(i - 1, -1, -1) if re.fullmatch(rf"{pad}\w+ {new};", lines[n])), None)
+        back = next((n for n in range(ends[1] + 1, len(lines)) if lines[n] == f"{pad}{old} = {new};"), None)
+        if own is None or back is None or any(word(old).search(x) for x in lines[ends[1] + 1:back]) or len(word(new).findall("\n".join(lines))) != 4:
+            continue
+        arms[b].remove(f"{ins}{new} = {old};")
+        arm = arms[a]
+        del arm[k]
+        at = next((n for n in range(k - 1, -1, -1) if word(old).search(arm[n])), None)
+        sub = re.compile(rf"\[(?:static_cast<\w+>\()?{old}\)?\](?= = )")
+        if at is not None and arm[at].startswith(ins) and arm[at][len(ins)] != " " and len(word(old).findall(arm[at])) == 1 and sub.search(arm[at]):
+            arm[at] = sub.sub(f"[{old}++]", arm[at])
+        else:
+            arm.insert(k, f"{ins}++{old};")
+        head = lines[i]
+        if not arms[0]:
+            c = opposite(head[len(pad) + 4:-3])
+            if c is None:
+                return None
+            head, arms = f"{pad}if ({c}) {{", [arms[1], []]
+        return [*lines[:own], *lines[own + 1:i], head, *arms[0], *([pad + "} else {", *arms[1]] if arms[1] else []), pad + "}",
+                *lines[ends[1] + 1:back], *lines[back + 1:]]
+    return None
+
+
+def appended(text: str) -> str:
+    lines = text.split("\n")
+    for i in reversed(range(len(lines))):
+        if i < len(lines) and (r := stepped(lines, i)) is not None:
             lines = r
     return "\n".join(lines)

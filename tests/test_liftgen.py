@@ -6412,3 +6412,89 @@ def test_callee_that_matches_keeps_its_own_options(monkeypatch):
     found = {0x100: {"with": ((0x500, ()),)}, 0x500: {"each": 2, "with": ((0x600, (("flip", 1),)),)}}
     assert liftgen.besides(found, {}) == {0x100: {0x500}, 0x500: {0x600}}
     assert found[0x500]["each"] == 2 and found[0x600] == {"flip": 1}
+
+
+SWITCHED = """void Unk_1(u8 a0) {
+    u32 v0;
+    switch (a0) {
+    case 1: {
+        v0 = 7;
+        break;
+    }
+    case 3:
+        v0 = 8;
+        break;
+    default: {
+        if (v0 == 0) {
+            return;
+        } else {
+            return;
+        }
+    }
+    }
+    f(v0);
+}
+"""
+
+
+def test_cases_in_another_order():
+    from lift.arms import moved, moves
+    assert moves(SWITCHED)[:3] == [(0, 0, 2), (0, 0, 1), (0, 1, 2)] and (0, 2, 0) in moves(SWITCHED)
+    first = moved(SWITCHED, [(0, 2, 0)])
+    assert first.index("default: {") < first.index("case 1: {") < first.index("case 3:") and moved(first, [(0, 0, 2)]) == SWITCHED
+    assert first.count("break;") == 2 and sorted(first) == sorted(SWITCHED)
+    # a case that falls into the next one goes with it
+    falls = SWITCHED.replace("        v0 = 7;\n        break;\n", "        v0 = 7;\n")
+    assert moves(falls) == [(0, 0, 1), (0, 1, 0)][:len(moves(falls))]
+    assert moved(falls, [(0, 1, 0)]).index("default") < moved(falls, [(0, 1, 0)]).index("case 1")
+    # the last one gets the `break` it goes without, and a move that isn't there changes nothing
+    last = SWITCHED[:SWITCHED.index("    default")] + "    default:\n        v0 = 9;\n    }\n}\n"
+    assert "    default:\n        v0 = 9;\n        break;\n    case 1: {" in moved(last, [(0, 2, 0)])
+    assert moved(SWITCHED, [(1, 0, 1)]) == SWITCHED == moved(SWITCHED, [(0, 7, 0)])
+
+
+def test_switch_on_an_enum_of_a_byte():
+    from lift.enumerated import enumerated
+    kinds, func = enumerated("", SWITCHED, BASE + 0x1)
+    assert kinds == "enum class Unk_1_Kind : u8 {\n    Value_1 = 1,\n    Value_3 = 3,\n};\n"
+    assert "    switch (static_cast<Unk_1_Kind>(a0)) {\n    case Unk_1_Kind::Value_1: {" in func and "case Unk_1_Kind::Value_3:\n" in func
+    assert enumerated("", SWITCHED.replace("u8 a0", "u32 a0"), BASE + 0x1) is None
+    member = SWITCHED.replace("switch (a0)", "switch (p0->field_4)")
+    assert enumerated("struct Unk_2 {\n    u32 field_4;\n};\n", member, BASE + 0x1) is None
+    assert "enum class Unk_1_Kind16 : u16 {" in enumerated("struct Unk_2 {\n    u16 field_4;\n};\n", member, BASE + 0x1)[0]
+
+
+def test_variables_of_which_the_low_bits_are_read():
+    from lift.smallvars import groups, small
+    text = """    u32 v0 = r0 * 5;
+    u32 v1 = 0;
+    u32 v3 = r1;
+    while (static_cast<u8>(v1) < static_cast<u8>(static_cast<u64>(v0))) {
+        f(v3);
+        u32 v2 = v1 + 1;
+        v1 = v2;
+    }
+"""
+    assert groups(text) == [("u8", ["v0"]), ("u8", ["v1", "v2"])]
+    assert small(text, "all") == text.replace("static_cast<u8>(v1) < static_cast<u8>(static_cast<u64>(v0))", "v1 < v0").replace(
+        "u32 v0", "u8 v0").replace("u32 v1", "u8 v1").replace("u32 v2", "u8 v2")
+    assert "u32 v0" in small(text, 1) and "u8 v2" in small(text, 1) and small(text, False) is None is small(text, 2)
+    assert groups(text.replace("f(v3)", "f(v1)")) == [("u8", ["v0"])]
+
+
+def test_count_that_one_arm_steps():
+    from lift.posts import appended
+    text = """    u8 v1;
+    if (f(p0)) {
+        l0[static_cast<u8>(v0)] = g(p0);
+        v1 = v0 + 1;
+    } else {
+        v1 = v0;
+    }
+    h();
+    v0 = v1;
+"""
+    assert appended(text) == "    if (f(p0)) {\n        l0[v0++] = g(p0);\n    }\n    h();\n"
+    other = text.replace("        l0[static_cast<u8>(v0)] = g(p0);\n        v1 = v0 + 1;\n", "        v1 = v0;\n").replace("else {\n        v1 = v0;", "else {\n        v1 = v0 + 1;")
+    assert appended(other) == "    if (!f(p0)) {\n        ++v0;\n    }\n    h();\n"
+    assert appended(text.replace("h();", "h(v0);")) == text.replace("h();", "h(v0);")

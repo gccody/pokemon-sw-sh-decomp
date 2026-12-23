@@ -5180,6 +5180,16 @@ References and what's made to be held by one:
   cases are listed.
 - **A flag at each use** (`flags` there): a `!x` or `x == y` that a number holds for more than one use is written at each of them.
   Clang makes one of it again, but where the first use is.
+- **Cases in another order** (`tools/lift/arms.py`, `{"arms": ((switch, case, its new place), ...)}`). Where a variable that every
+  case sets gets one of its constants before the jump (`mov w20, #7` before `br x8` or `b.hi`), that is the value of the case that the source
+  has first, or of a `default` that stands first; the lifter writes the cases by their numbers. The best spelling of a near miss is tried with
+  its cases moved, one after the other, for as long as the code gets closer.
+- **Switches over an `enum class : u8`** (`tools/lift/enumerated.py`, `{"enumerated": True}`): the same code as a `u8`'s in nearly all
+  functions, except where the promotion to `int` leaves another mask.
+- **Variables of which the low bits are read** (`tools/lift/smallvars.py`, `{"small": False}` or the number of one group): a local that every use
+  casts to `u8` or `u16`, with those it's copied from and to, is one.
+- **A count that one arm steps** (`appended` in `tools/lift/posts.py`, `{"appended": True}`): `if (f(p)) { list[n++] = g(p); }`, which leaves
+  a second variable for the count behind the `if`.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 

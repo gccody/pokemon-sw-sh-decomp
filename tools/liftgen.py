@@ -40,12 +40,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check  # noqa: E402
 from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
-from lift import arranged, callmembers, edits, fitted, inserts, search  # noqa: E402
+from lift import arms, arranged, callmembers, edits, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
+from lift.enumerated import enumerated  # noqa: E402
 from lift.equals import EQUAL, equals  # noqa: E402
 from lift.fors import dos, fors, ranges  # noqa: E402
 from lift.copiedbools import with_bools  # noqa: E402
@@ -57,7 +58,7 @@ from lift.oneexit import oneexit  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
-from lift.posts import posts  # noqa: E402
+from lift.posts import appended, posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
 from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
@@ -73,6 +74,7 @@ from lift.made import with_made  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
 from lift.sided import with_sided  # noqa: E402
+from lift.smallvars import groups as small_groups, small  # noqa: E402
 from lift.spelled import spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.uniform import with_uniform  # noqa: E402
@@ -499,8 +501,19 @@ def lift(addr: int, opts=None):
                 r = with_sided(*r) or r
             elif with_sided(*r) is not None:
                 e.more.append({"sided": True})
+            if (made := enumerated(r[0].text(), r[1], addr)) is not None:
+                if opts.get("enumerated"):
+                    r[0].raw["enum"], r = made[0], (r[0], made[1])
+                else:
+                    e.more.append({"enumerated": True})
             if opts.get("counted"):
                 r = r[0], counted(r[1], opts["counted"])
+            if n := len(small_groups(r[1])):
+                e.more += [] if "small" in opts else [{"small": k} for k in (False, *(range(n) if 1 < n < 8 else ()))]
+                r = r[0], small(r[1], opts.get("small", "all")) or r[1]
+            if (t := appended(r[1])) != r[1]:
+                r = (r[0], t) if opts.get("appended") else r
+                e.more += [] if "appended" in opts else [{"appended": True}]
             if opts.get("equals", True):
                 r = with_comparisons(*r)
             if opts.get("slotted", True):
@@ -532,6 +545,8 @@ def lift(addr: int, opts=None):
             if (made := null_copies(*r)) is not None:
                 r = (made, r[1]) if opts.get("null_copies") else r
                 e.more += [] if "null_copies" in opts else [{"null_copies": True}]
+            if opts.get("arms"):
+                r = r[0], arms.moved(r[1], opts["arms"])
             return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
         except edits.Gone:
             raise LiftError("changes of another text") from None
@@ -1026,6 +1041,34 @@ def narrowed(run, best):
     return None
 
 
+def ordered(addr: int, best, target, codes, whole):
+    """Tries the best spelling's `switch`es with their cases in other orders (lift/arms.py), one move after the other as
+    long as they bring the code closer: (the result if one is complete, the best one's row of `scored` or None)."""
+    score, _, e, text, opts = best
+    if "insert" in opts or "instance" in opts or "edits" in opts or " switch (" not in text:
+        return None, None
+    at, seen, took = text.index(f"\n// {addr:#x}\n"), {text}, None
+    while score < 1.0:
+        new = [(m, text[:at] + arms.moved(text[at:], [m])) for m in arms.moves(text[at:])]
+        new = [x for i, x in enumerate(new) if x[1] not in seen and x[1] not in [y[1] for y in new[:i]]]
+        seen |= {x[1] for x in new}
+        top = None
+        got = [c for k in range(0, len(new), search.WIDTH) for c in codes([x[1] for x in new[k:k + search.WIDTH]])]
+        for (m, t), cd in zip(new, got):
+            n = target.score(cd) if cd is not None else 0.0
+            how = {**opts, "arms": (*opts.get("arms", ()), m)}
+            if n == 1.0:
+                if (r := whole(t, how)) is not None and r[0]:
+                    return r, None
+                n = 0.999
+            if n > score:
+                score, top = n, (n, cd, e, t, how)
+        if top is None:
+            break
+        took, text, opts = top, *top[3:]
+    return None, took
+
+
 INLINED = 96        # bytes: a smaller callee would be inlined if it were in the same file
 NEAR = 0x10000      # bytes: a callee further away is hardly in the same file
 
@@ -1309,6 +1352,13 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
         if NARROW[0] and not variants and (first[0] >= 0.6 or small) and (r := narrowed(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
             return addr, r
         best = max(scored, key=lambda x: x[0])
+        if not variants and best[0] >= 0.5:
+            r, new = ordered(addr, best, target, codes, whole)
+            if r is not None:
+                return addr, r
+            if new is not None:
+                scored.append(new)
+                best = new
         n, cd, e, text, opts = best
         # the order of a constructor's statements
         tops = {x[3]: x for x in sorted(scored[::-1], key=lambda x: x[0]) if x[0] >= 0.75 and (arranged.HEAD.search(x[3]) or arranged.runs(x[3]))}
