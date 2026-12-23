@@ -157,13 +157,14 @@ struct Unk_fd15c0 {
 };
 PKMN_OFFSET_ASSERT(Unk_fd15c0, field_730, 0x730);
 
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_fcd580(void*, u32);
 
 // 0x7100fd15c0
 void Unk_fd15c0_call(Unk_fd15c0* self) {
     Unk_fcd580(self, 0);
-    Unk_14e1b40(self->field_730);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(self->field_730));
 }
 
 struct Unk_fd2880 {

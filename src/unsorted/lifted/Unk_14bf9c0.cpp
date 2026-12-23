@@ -1395,7 +1395,7 @@ void Unk_14bb180(void*);
 void Unk_14ca6b0(void*);
 void Unk_14ba4c0(void*);
 void Unk_14ccc80(void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 void Unk_14d1d60(void*);
 u64 Unk_8f3180(void*, void*);
 void Unk_14ab0c0(u64, u64);

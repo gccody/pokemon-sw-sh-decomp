@@ -21,7 +21,8 @@ u32 Unk_eb6530(void*);
 
 // The pane of that name of the view's layout (its member at +0x100).
 void* Unk_e840a0(Unk_23f4760* self, const char* name);
-void Unk_14e1b40(void* pane);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self* pane);
 
 class Unk_23c9660 : public Unk_23c9470 {
 public:
@@ -83,7 +84,7 @@ void Unk_23c9660::vf19() {
 // 0x7100ad62a0
 void Unk_23c9788::Unk_ad62a0() {
     Unk_acf300_set(reinterpret_cast<const Unk_acf300*>(this), false);
-    Unk_14e1b40(Unk_e840a0(&field_100, "grid_TopMenu"));
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(Unk_e840a0(&field_100, "grid_TopMenu")));
 }
 
 // 0x7100ad6250

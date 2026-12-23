@@ -15,7 +15,7 @@ void Unk_3cbca0(Unk_2383f80* self);
 void Unk_3cbcd0(void* self);
 u32 Unk_3cc0e0(Unk_2383f80* self);
 u32 Unk_3cc4d0(Unk_2384080* self);
-u32 Unk_3cc6a0(Unk_2384080* self, Unk_3cc420_Arg* arg, bool arg2);
+u32 Unk_3cc6a0(Unk_2384080* self, Unk_3cc420_Arg* arg, u8 arg2);
 u32 Unk_3cc7b0(Unk_2384080* self, bool* result);
 u32 Unk_3ccf50(Unk_2384080* self, u32 position, u32* result);
 u32 Unk_405700(Unk_2384080* self);

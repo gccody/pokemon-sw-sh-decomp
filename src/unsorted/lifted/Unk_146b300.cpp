@@ -55,7 +55,8 @@ PKMN_OFFSET_ASSERT(Unk_146c950_Self_0, field_5e0, 0x5e0);
 void Unk_e769b0(void*);
 void Unk_14e6550(u64, void*, bool, bool);
 void Unk_14e1a30(u64, bool);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 
 // 0x710146b300
 bool Unk_146b300(void* a0) {
@@ -83,7 +84,7 @@ void Unk_146c8e0(void* a0) {
     Unk_146c8e0_Self_0* p0 = *self;
     p0->field_5d0 = 5;
     Unk_14e1a30(p0->field_5e0, 0);
-    Unk_14e1b40(p0->field_5d8);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p0->field_5d8));
 }
 
 // 0x710146c950
@@ -92,5 +93,5 @@ void Unk_146c950(void* a0) {
     Unk_146c950_Self_0* p0 = *self;
     p0->field_5d0 = 1;
     Unk_14e1a30(p0->field_5e0, 0);
-    Unk_14e1b40(p0->field_5d8);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p0->field_5d8));
 }

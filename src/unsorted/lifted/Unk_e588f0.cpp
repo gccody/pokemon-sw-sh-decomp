@@ -302,7 +302,7 @@ struct Unk_23f2880 {
 };
 void Unk_c8aa60(void*);
 void Unk_68d9f0(void*);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 Unk_68da30_Result* Unk_68da30_call(const Unk_68da30*);
 void Unk_17c1bd0(Unk_17c1ba0_T*, const char*, bool);
 void Unk_e58b50(void*);

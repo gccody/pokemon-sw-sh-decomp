@@ -442,7 +442,7 @@ void Unk_7dfb80(Unk_7cdac0_Self* self, const Unk_7dcde0_Data* data);
 bool Unk_7d8d00(void* self, void* seq, bool arg2);
 bool Unk_7d8960(void* self, void* seq, u32 arg2);
 Unk_7cdac0_Ref Unk_7cd0c0(const Unk_7c2d80_Main* self, u8 client);
-void Unk_8ac140(Unk_239a418* self, u8 pokeId, u8 arg2);
+void Unk_8ac140(Unk_239a418* self, u8 pokeId, u16 arg2);
 void Unk_8ac060(Unk_239a418* self, u8 pokeId);
 void Unk_8ac0d0(Unk_239a418* self, u8 pokeId, bool arg2);
 s32 Unk_7fc4e0(const Unk_7fc430_Party* self, u8 pokeId);

@@ -202,9 +202,9 @@ struct Unk_1501aa0_Local38_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_1501aa0_Local38_0, field_68, 0x68);
 void Unk_14f5630(void*, f32);
-void Unk_1501cb0(void*, void*, bool);
-void Unk_1501e20(void*, void*, bool);
-u64 Unk_1501fb0(void*, void*, bool);
+void Unk_1501cb0(Unk_239a418*, void*, bool);
+void Unk_1501e20(Unk_239a418*, void*, bool);
+u64 Unk_1501fb0(Unk_239a418*, void*, bool);
 
 // 0x71014ea9e0
 void Unk_14ea9e0(Unk_2444f50* a0, Unk_239a418_Ref<Unk_239a418> a1) {
@@ -399,7 +399,7 @@ u64 Unk_1501aa0(u64 a0, void* a1) {
     Unk_1501aa0_Local38_0* p14;
     l0 = nullptr;
     l1.field_0 = &l0;
-    Unk_1501cb0(a1, &l1, 0);
+    Unk_1501cb0(reinterpret_cast<Unk_239a418*>(a1), &l1, 0);
     p0 = l0;
     if (p0 != nullptr) {
         p1 = p0;
@@ -447,7 +447,7 @@ u64 Unk_1501aa0(u64 a0, void* a1) {
     l1.field_8 = a0;
     l0 = nullptr;
     l1.field_0 = &l0;
-    Unk_1501e20(a1, &l1, 0);
+    Unk_1501e20(reinterpret_cast<Unk_239a418*>(a1), &l1, 0);
     p5 = l0;
     if (p5 != nullptr) {
         p6 = p5;
@@ -494,7 +494,7 @@ u64 Unk_1501aa0(u64 a0, void* a1) {
     }
     l0 = nullptr;
     l1.field_0 = &l0;
-    r2 = Unk_1501fb0(a1, &l1, 0);
+    r2 = Unk_1501fb0(reinterpret_cast<Unk_239a418*>(a1), &l1, 0);
     p10 = l0;
     if (p10 != nullptr) {
         p11 = p10;

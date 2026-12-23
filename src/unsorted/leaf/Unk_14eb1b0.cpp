@@ -433,14 +433,15 @@ struct Unk_1500d10 {
 };
 PKMN_OFFSET_ASSERT(Unk_1500d10, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1500d10, field_62, 0x62);
-void Unk_1501470(void*, bool);
+struct Unk_239a418;
+void Unk_1501470(Unk_239a418*, bool);
 
 // 0x7101500d10
 void Unk_1500d10_update(const Unk_1500d10* self) {
     if (self->field_62 != 0) {
         return;
     }
-    Unk_1501470(self->field_58, 0);
+    Unk_1501470(reinterpret_cast<Unk_239a418*>(self->field_58), 0);
 }
 
 struct Unk_1500e20 {
@@ -449,11 +450,11 @@ struct Unk_1500e20 {
 };
 PKMN_OFFSET_ASSERT(Unk_1500e20, field_58, 0x58);
 
-void Unk_15016d0(void*, bool);
+void Unk_15016d0(Unk_239a418*, bool);
 
 // 0x7101500e20
 void Unk_1500e20_call(const Unk_1500e20* self) {
-    Unk_15016d0(self->field_58, 0);
+    Unk_15016d0(reinterpret_cast<Unk_239a418*>(self->field_58), 0);
 }
 
 extern void* Unk_27ce848;

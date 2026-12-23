@@ -364,7 +364,8 @@ void Unk_f28270(void*, u32);
 void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_e83c60(u64, void*);
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_14e1a30(u64, bool);
 bool Unk_eb8c60(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
@@ -433,7 +434,7 @@ void Unk_f2fc10(void* a0) {
     Unk_14e1a00(p0->field_600, p0->field_620);
     Unk_f2fc10_Self_88* p2 = self->field_88;
     Unk_14e1a00(p2->field_618, 0);
-    Unk_14e1b40(p2->field_618);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p2->field_618));
     Unk_14e1a30(reinterpret_cast<u64>(p2->field_618), 0);
     Unk_f2fc10_Self_88* p3 = self->field_88;
     Unk_14e1a00(p3->field_5f0, 0);

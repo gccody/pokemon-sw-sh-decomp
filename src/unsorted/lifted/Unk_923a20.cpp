@@ -106,7 +106,7 @@ struct Unk_239a418 {
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 u64 Unk_8f3180(void*, void*);
 void Unk_8f19b0(void*, const u64&, Unk_239a418_Ref<Unk_239a418>, const u64&, u32);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_e7f7f0(void*);
 Unk_e83e60_Result* Unk_e83e60(Unk_23f4760*, const u64&);
 extern u8 Unk_1f1afd0 __attribute__((visibility("hidden")));

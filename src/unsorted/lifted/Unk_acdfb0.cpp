@@ -66,7 +66,8 @@ bool Unk_ad23d0(void*);
 void Unk_ad3370(void*);
 void Unk_ad3480(void*);
 void Unk_ad3e00(void*);
-void Unk_ad4180(void*);
+struct Unk_ad4180_Self;
+void Unk_ad4180(Unk_ad4180_Self*);
 void Unk_ad30e0(void*);
 
 // 0x7100acdfb0
@@ -153,7 +154,7 @@ bool Unk_ad32d0(Unk_afd680_Object* a0, u32 a1) {
     Unk_ad3370(self);
     Unk_ad3480(self);
     Unk_ad3e00(self);
-    Unk_ad4180(self);
+    Unk_ad4180(reinterpret_cast<Unk_ad4180_Self*>(self));
     Unk_ad30e0(self);
     self->field_15a = 1;
     return true;

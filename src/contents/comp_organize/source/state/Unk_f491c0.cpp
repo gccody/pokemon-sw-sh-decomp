@@ -112,7 +112,8 @@ void Unk_eb6230(void* view, u32 arg);
 bool Unk_eb6530(void* view);
 void Unk_14e1a00(void* pane, bool visible);
 void Unk_14e1a30(u64 pane, bool visible);
-void Unk_14e1b40(void* pane);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self* pane);
 void Unk_14e6550(u64 pane, void* cell, bool arg2, bool arg3);
 bool Unk_ea4740(const void* input, u64 mask);
 bool Unk_ea4760(const void* input, u64 mask);
@@ -245,7 +246,7 @@ void Unk_f49830(Unk_f491c0_View* self, bool arg) {
     if (!self->field_5cb)
         return;
     Unk_f493e0(self, false);
-    Unk_14e1b40(Unk_e840a0(&self->field_100, "normal_panel"));
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(Unk_e840a0(&self->field_100, "normal_panel")));
     if (arg)
         Unk_eb6230(self, 1);
     Unk_eb6230(self, 3);

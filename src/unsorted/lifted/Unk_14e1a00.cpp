@@ -272,7 +272,7 @@ PKMN_OFFSET_ASSERT(Unk_24455f0, field_68, 0x68);
 void Unk_14f4620(void*, u64, void*, void*);
 void Unk_14e65e0(void*, u32, u32, bool);
 u64 Unk_14f4510(void*, u32);
-void Unk_14e9160(void*, void*, bool);
+void Unk_14e9160(Unk_239a418*, void*, bool);
 extern u32 Unk_2771620;
 namespace nn {
 namespace os {
@@ -389,7 +389,7 @@ void Unk_14e71e0(void* a0, void* a1, u32 a2) {
         l1.field_0 = &l2;
         l1.field_8 = r0;
         l2 = nullptr;
-        Unk_14e9160(self, &l1, false);
+        Unk_14e9160(reinterpret_cast<Unk_239a418*>(self), &l1, false);
         void* p4 = l2;
         Unk_14e71e0_Self_3b8* p5 = self->field_3b8;
         p5->vf31(Unk_239a418_Ref<void>(p4));
@@ -402,7 +402,7 @@ void Unk_14e71e0(void* a0, void* a1, u32 a2) {
     l1.field_0 = &l2;
     l1.field_8 = r1;
     l2 = nullptr;
-    Unk_14e9160(self, &l1, false);
+    Unk_14e9160(reinterpret_cast<Unk_239a418*>(self), &l1, false);
     void* p6 = l2;
     Unk_14e71e0_Self_3b8* p7 = self->field_3b8;
     p7->vf31(Unk_239a418_Ref<void>(p6));

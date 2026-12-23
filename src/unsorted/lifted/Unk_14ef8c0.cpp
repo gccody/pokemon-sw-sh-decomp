@@ -38,7 +38,8 @@ struct Unk_14ef8c0_Self {
 PKMN_OFFSET_ASSERT(Unk_14ef8c0_Self, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_14ef8c0_Self, field_6d8, 0x6d8);
 u64* Unk_14f7960_findUsed(Unk_14f7960*, s32);
-void Unk_14e9160(void*, void*, bool);
+struct Unk_239a418;
+void Unk_14e9160(Unk_239a418*, void*, bool);
 
 // 0x71014ef8c0
 void Unk_14ef8c0(void* a0, u32 a1, u64 a2) {
@@ -49,7 +50,7 @@ void Unk_14ef8c0(void* a0, u32 a1, u64 a2) {
     Unk_14ef8c0_Local38 l1;
     l1.field_0 = &l0;
     l1.field_8 = v0;
-    Unk_14e9160(self, &l1, false);
+    Unk_14e9160(reinterpret_cast<Unk_239a418*>(self), &l1, false);
     Unk_14ef8c0_Local28* p0 = l0.field_0->field_88;
     Unk_14ef8c0_Self_98* p1 = self->field_98;
     l1.field_0 = p0;

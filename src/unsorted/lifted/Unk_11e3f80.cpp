@@ -1268,7 +1268,7 @@ void* Unk_112ea00(Unk_241b710_Self*);
 void Unk_112e3e0(void*, bool);
 void* Unk_68d9f0(void*);
 void Unk_68d9b0(u64);
-void* Unk_68d950(void*, u32);
+void* Unk_68d950(void*, bool);
 Unk_112e830_Result* Unk_112e830(Unk_241b710_Self*);
 Unk_989700_Result* Unk_989700(void*, void*, void*);
 void Unk_618ec0(void*, Unk_239bd80*, const u64&);

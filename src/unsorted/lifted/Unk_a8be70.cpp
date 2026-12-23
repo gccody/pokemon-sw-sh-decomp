@@ -171,7 +171,7 @@ struct Unk_aa76e0_Local68 {
 PKMN_OFFSET_ASSERT(Unk_aa76e0_Local68, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_aa76e0_Local68, field_4, 0x4);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_8f3180(void*, void*);
 extern Unk_27d7008_Data_0* Unk_27d7008;
 void Unk_1315270(void*, u32, u32, u32);

@@ -60,7 +60,7 @@ void Unk_eb6230(void*, u32);
 void Unk_ec2920(void*, void*, u8, u32, void*, u64);
 Unk_ec6930_Self_5d0* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 u64 Unk_8f3180(void*, void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 namespace nn {
 namespace diag {
 namespace detail {

@@ -40,7 +40,8 @@ bool Unk_eb8e80(u64);
 void Unk_e80580(u64, u32, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_14e1a00(void*, bool);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_f38ca0_set(const Unk_f38ca0*, bool);
 void Unk_eb6230(void*, u32);
 void Unk_f269e0(void*, u32);
@@ -81,7 +82,7 @@ bool Unk_f3a2c0(void* a0) {
         case 7: {
             Unk_f3a2c0_Self_90* p0 = self->field_90;
             Unk_14e1a00(p0->field_5e0, 0);
-            Unk_14e1b40(p0->field_5e0);
+            Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p0->field_5e0));
             Unk_f38ca0_set(reinterpret_cast<const Unk_f38ca0*>(self->field_90), false);
             self->field_7c = 8;
             Unk_eb6230(self->field_90, self->field_80 != 5 ? 3 : 1);

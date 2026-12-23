@@ -66,7 +66,7 @@ bool Unk_fd46f0(void*);
 bool Unk_eb7790(void*);
 bool Unk_eb7830(void*);
 void Unk_fce9d0_call(const Unk_fce9d0*, u8, u32);
-void Unk_fce640(void*, u8, u32);
+void Unk_fce640(void*, u8, bool);
 u64 Unk_fce9e0(void*, u8, void*);
 u64 Unk_fce6b0(void*, u8);
 

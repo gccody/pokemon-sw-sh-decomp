@@ -56,7 +56,7 @@ struct Unk_12f2e50_Self_b8 {
 };
 PKMN_OFFSET_ASSERT(Unk_12f2e50_Self_b8, field_48, 0x48);
 void Unk_68da60_call(const Unk_68da60*, bool);
-bool Unk_68d950(void*, u32);
+bool Unk_68d950(void*, bool);
 void Unk_68d9b0(u64);
 
 // 0x71012f2e50

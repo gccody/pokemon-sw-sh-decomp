@@ -845,7 +845,7 @@ struct Unk_14c5800_Self_58 {
 };
 void Unk_14bf300(void*);
 struct Unk_14bfe80_Self;
-void Unk_14bfe80(void*);
+void Unk_14bfe80(Unk_14bfe80_Self*);
 void Unk_14bfff0(void*);
 void Unk_14c0080(void*);
 void Unk_14c02f0(void*);

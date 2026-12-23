@@ -255,7 +255,8 @@ struct Unk_NodeChildren {
     }
 };
 
-void Unk_381d40(void* self);
+struct Unk_381d40_Self;
+void Unk_381d40(Unk_381d40_Self* self);
 void Unk_37e0e0(void* self);
 void Unk_3820f0(void* self);
 
@@ -399,7 +400,7 @@ public:
     // earlier code gave it (Unk_381d40, see ~Unk_NodeParent), so that the row
     // keeps that name.
     ~Unk_2382098() override {}
-    void Destroy() { Unk_381d40(this); }
+    void Destroy() { Unk_381d40(reinterpret_cast<Unk_381d40_Self*>(this)); }
 
     // What a creator does with the new node: one flag says whether it is of
     // kind 0 or 10, and the node goes into the index (0x71003820f0).

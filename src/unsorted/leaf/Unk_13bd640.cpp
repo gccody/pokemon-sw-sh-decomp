@@ -161,7 +161,7 @@ struct Unk_13bedc0_arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_13bedc0_arg1, field_8, 0x8);
 
-void Unk_d28300(bool);
+void Unk_d28300(u8);
 
 // 0x71013bedc0
 u32 Unk_13bedc0_call(void* /*unused*/, const Unk_13bedc0_arg1* value) {

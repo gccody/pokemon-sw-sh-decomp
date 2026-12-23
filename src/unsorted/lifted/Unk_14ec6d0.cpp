@@ -198,13 +198,14 @@ PKMN_OFFSET_ASSERT(Unk_1506260_Arg1_20, field_48, 0x48);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 u64* Unk_14f7960_findUsed(Unk_14f7960*, s32);
-void Unk_14e9160(void*, void*, bool);
+struct Unk_239a418;
+void Unk_14e9160(Unk_239a418*, void*, bool);
 void Unk_14f1490(void*);
 bool Unk_14f1690(void*);
 void Unk_1501aa0(u64, void*);
-void Unk_15015a0(void*, bool);
-void Unk_1501800(void*, void*, bool);
-void Unk_15011c0(void*, bool);
+void Unk_15015a0(Unk_239a418*, bool);
+void Unk_1501800(Unk_239a418*, void*, bool);
+void Unk_15011c0(Unk_239a418*, bool);
 u64 Unk_5b90f0(const Unk_5b90b0&);
 void* Unk_5b95e0(void*);
 u64* Unk_5b9220(const Unk_5b9220_Motion&);
@@ -288,7 +289,7 @@ void Unk_14ef940(void* a0, u32 a1, u64 a2) {
     Unk_14ef940_Local40 l1;
     l1.field_0 = &l0;
     l1.field_8 = v0;
-    Unk_14e9160(p0, &l1, false);
+    Unk_14e9160(reinterpret_cast<Unk_239a418*>(p0), &l1, false);
     Unk_14ef940_Local28* p1 = l0.field_0->field_88;
     Unk_14ef940_Self_m8* p2 =
         *reinterpret_cast<Unk_14ef940_Self_m8**>(reinterpret_cast<u8*>(self) - 0x8);
@@ -332,7 +333,7 @@ void Unk_1500d30(void* a0) {
             reinterpret_cast<Unk_1500d30_Self_58_48*>(&p0->field_48)->vf3();
         }
     }
-    Unk_15015a0(self->field_58, false);
+    Unk_15015a0(reinterpret_cast<Unk_239a418*>(self->field_58), false);
     self->field_80 = 0;
     self->field_88 = 0;
     self->field_70 = 0;
@@ -345,7 +346,7 @@ void Unk_1500d30(void* a0) {
     l0 = 0;
     Unk_1500d30_Local48 l1;
     l1.field_0 = &l0;
-    Unk_1501800(p2, &l1, false);
+    Unk_1501800(reinterpret_cast<Unk_239a418*>(p2), &l1, false);
     if (l0 == 0) {
         return;
     }
@@ -353,7 +354,7 @@ void Unk_1500d30(void* a0) {
         return;
     }
     self->field_60 = 0;
-    Unk_15011c0(self->field_58, false);
+    Unk_15011c0(reinterpret_cast<Unk_239a418*>(self->field_58), false);
 }
 
 // 0x7101506260

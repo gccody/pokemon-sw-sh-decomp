@@ -547,7 +547,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 extern u8 Unk_1f36ba8 __attribute__((visibility("hidden")));
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_8f3180(void*, void*);
 extern Unk_27f1ed0_Data_0* Unk_27f1ed0;
 

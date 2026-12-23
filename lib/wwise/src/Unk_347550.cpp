@@ -100,7 +100,7 @@ static inline u32 Unk_347550_Read(Unk_347550_Self* self, const Unk_347550_Data* 
         return Unk_347550_Read<Unk_##addr##_Policy>(self, data, out, index);                      \
     }
 
-Unk_347550_Obj* Unk_391800(u32 id, bool a1);
+Unk_347550_Obj* Unk_391800(u32 id, u16 a1);
 u32 Unk_391040(Unk_347550_Obj* self, u32* source, u32 id);
 Unk_347550_Obj* Unk_34d7e0(u32 id);
 Unk_347550_Obj* Unk_36a820(u32 id, bool a1);

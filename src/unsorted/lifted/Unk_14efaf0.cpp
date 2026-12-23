@@ -135,7 +135,8 @@ struct Unk_14f79b0_Result {
 PKMN_OFFSET_ASSERT(Unk_14f79b0_Result, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_14f79b0_Result, field_10, 0x10);
 Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
-void Unk_14e9160(void*, void*, bool);
+struct Unk_239a418;
+void Unk_14e9160(Unk_239a418*, void*, bool);
 void Unk_14e1a30(u64, bool);
 void Unk_14f76f0_clear(Unk_14f76f0*);
 
@@ -151,7 +152,7 @@ void Unk_2445268::vf31(u32 a0) {
     Unk_14efaf0_Local48 l1;
     l1.field_0 = &l0;
     l1.field_8 = p0;
-    Unk_14e9160(this, &l1, false);
+    Unk_14e9160(reinterpret_cast<Unk_239a418*>(this), &l1, false);
     Unk_14efaf0_Local38_0* p1 = *reinterpret_cast<Unk_14efaf0_Local38_0**>(&l0);
     Unk_14e1a30(reinterpret_cast<u64>(p1), false);
     p1->vf29();

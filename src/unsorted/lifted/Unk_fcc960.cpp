@@ -470,7 +470,8 @@ namespace detail {
 }  // namespace nn
 void Unk_eb6230(void*, u32);
 void Unk_fcd580(void*, u32);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
 void Unk_14e1a00(void*, bool);
 Unk_e83fe0_Result* Unk_e83fe0(void*, u64);
@@ -600,7 +601,8 @@ void Unk_fcdf00(void* a0) {
         return;
     }
     Unk_fcd580(self, 0);
-    Unk_14e1b40(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "grid_VSSorting"));
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(
+        Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "grid_VSSorting")));
 }
 
 // 0x7100fce120

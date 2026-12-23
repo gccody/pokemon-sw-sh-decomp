@@ -175,7 +175,8 @@ struct Unk_31cd60_Self_80 {
 };
 void Unk_31deb0(void*);
 void Unk_31b1c0(void*);
-void Unk_308750(void*);
+struct Unk_308750_Self;
+void Unk_308750(Unk_308750_Self*);
 
 // 0x7100319e00
 void Unk_319e00(void* a0) {
@@ -202,7 +203,7 @@ void Unk_319e00(void* a0) {
         p2->vf3();
     }
     Unk_31b1c0(self->field_60);
-    Unk_308750(self);
+    Unk_308750(reinterpret_cast<Unk_308750_Self*>(self));
 }
 
 // 0x7100319f40
@@ -230,7 +231,7 @@ void Unk_319f40(void* a0) {
         p2->vf3();
     }
     Unk_31b1c0(self->field_60);
-    Unk_308750(self);
+    Unk_308750(reinterpret_cast<Unk_308750_Self*>(self));
     operator delete(self);
 }
 
@@ -246,7 +247,7 @@ void Unk_31cc80(void* a0) {
     }
     reinterpret_cast<Unk_379b60_Ref<Unk_379b60_A>*>(self->field_90)->Clear();
     Unk_31b1c0(self->field_60);
-    Unk_308750(self);
+    Unk_308750(reinterpret_cast<Unk_308750_Self*>(self));
 }
 
 // 0x710031cd60
@@ -261,6 +262,6 @@ void Unk_31cd60(void* a0) {
     }
     reinterpret_cast<Unk_379b60_Ref<Unk_379b60_A>*>(self->field_90)->Clear();
     Unk_31b1c0(self->field_60);
-    Unk_308750(self);
+    Unk_308750(reinterpret_cast<Unk_308750_Self*>(self));
     operator delete(self);
 }

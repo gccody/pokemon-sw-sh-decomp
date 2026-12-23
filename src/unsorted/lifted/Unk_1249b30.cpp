@@ -153,7 +153,7 @@ struct Unk_2426780 {
 };
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_8f3180(void*, void*);
 extern void* Unk_24269d0;
 void Unk_e83870(Unk_23f4760*, const char*, f32);

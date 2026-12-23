@@ -274,7 +274,8 @@ void Unk_142a480(void*, u32);
 void Unk_14eef90(void*);
 void Unk_14e7360(void*, void*);
 Unk_14f7960_Result* Unk_14f7960_setFirstFree(Unk_14f7960*, s32);
-void Unk_14e9160(void*, void*, bool);
+struct Unk_239a418;
+void Unk_14e9160(Unk_239a418*, void*, bool);
 void Unk_14e1a30(u64, bool);
 Unk_14ef9c0_Local48** Unk_14f7960_findUsed(Unk_14f7960*, s32);
 bool Unk_15052d0(void*, u32, u32);
@@ -343,7 +344,7 @@ s64 Unk_2445268::vf30(u32 a0) {
     Unk_14ef9c0_Local58 l1;
     l1.field_0 = &l0;
     l1.field_8 = p0;
-    Unk_14e9160(this, &l1, false);
+    Unk_14e9160(reinterpret_cast<Unk_239a418*>(this), &l1, false);
     Unk_14ef9c0_Local48_0* p1 = *reinterpret_cast<Unk_14ef9c0_Local48_0**>(&l0);
     Unk_14e1a30(reinterpret_cast<u64>(p1), 1);
     u64 r1 = p1->vf29();
@@ -373,7 +374,7 @@ s64 Unk_2445268::vf30(u32 a0) {
     *reinterpret_cast<Unk_14ef9c0_Local48_0**>(&l0) = nullptr;
     l1.field_0 = &l0;
     l1.field_8 = p4;
-    Unk_14e9160(this, &l1, false);
+    Unk_14e9160(reinterpret_cast<Unk_239a418*>(this), &l1, false);
     Unk_14ef9c0_Local48* p5 = (*reinterpret_cast<Unk_14ef9c0_Local48_0**>(&l0))->field_88;
     Unk_14ef9c0_Self_98* p6 = field_98;
     l1.field_0 = p5;

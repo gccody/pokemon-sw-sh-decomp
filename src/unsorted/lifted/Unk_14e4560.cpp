@@ -127,7 +127,8 @@ struct Unk_2444b38 {
         return &type;
     }
 };
-void Unk_14e9160(void*, void*, bool);
+struct Unk_239a418;
+void Unk_14e9160(Unk_239a418*, void*, bool);
 
 // 0x71014e4560
 void Unk_14e4560(void* a0) {
@@ -194,8 +195,8 @@ void Unk_14e4560(void* a0) {
 }
 
 // 0x71014e9160
-void Unk_14e9160(void* a0, void* a1, bool a2) {
-    Unk_14e9160_Self* self = static_cast<Unk_14e9160_Self*>(a0);
+void Unk_14e9160(Unk_239a418* a0, void* a1, bool a2) {
+    Unk_14e9160_Self* self = reinterpret_cast<Unk_14e9160_Self*>(a0);
     Unk_14e9160_Arg1* p1_ = static_cast<Unk_14e9160_Arg1*>(a1);
     Unk_14e9160_Self_50* p0 = reinterpret_cast<Unk_14e9160_Self_50*>(&self->field_50);
     void* r0 = p0->vf0();
@@ -215,7 +216,7 @@ void Unk_14e9160(void* a0, void* a1, bool a2) {
         if (p3 != nullptr) {
             reinterpret_cast<Unk_14e9160_Self_78_48*>(&p3->field_48)->vf2();
         }
-        Unk_14e9160(p3, p1_, true);
+        Unk_14e9160(reinterpret_cast<Unk_239a418*>(p3), p1_, true);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_14e9160_Self_78_48*>(&p3->field_48)->vf3();
         }
@@ -233,7 +234,7 @@ void Unk_14e9160(void* a0, void* a1, bool a2) {
     if (p5 != nullptr) {
         reinterpret_cast<Unk_14e9160_Self_70_48*>(&p5->field_48)->vf2();
     }
-    Unk_14e9160(p5, p1_, true);
+    Unk_14e9160(reinterpret_cast<Unk_239a418*>(p5), p1_, true);
     if (p5 == nullptr) {
         return;
     }

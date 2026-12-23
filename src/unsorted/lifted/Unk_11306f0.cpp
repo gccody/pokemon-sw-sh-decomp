@@ -159,7 +159,7 @@ void UnlockMutex(nn::os::MutexType*);
 void Unk_112fc80(void*);
 Unk_68da30_Result* Unk_68da30_call(const Unk_68da30*);
 void Unk_17c1b70_call(Unk_17c1b70*, bool);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

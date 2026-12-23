@@ -12,7 +12,8 @@ struct Unk_3c2c10;
 void Unk_3c2c10_update(Unk_3c2c10* self);
 void Unk_37cdf0_call();
 void operator delete(void* ptr) noexcept;
-void Unk_308750(void* a0);
+struct Unk_308750_Self;
+void Unk_308750(Unk_308750_Self* a0);
 void Unk_308eb0(void* a0);
 void Unk_308fa0(void* a0);
 void Unk_30a520(void* a0);
@@ -96,7 +97,7 @@ void Unk_30a6e0(void* a0) {
 
 // 0x710030ad30
 void Unk_30ad30(void* a0) {
-    Unk_308750(a0);
+    Unk_308750(reinterpret_cast<Unk_308750_Self*>(a0));
 }
 
 // 0x710030ad50

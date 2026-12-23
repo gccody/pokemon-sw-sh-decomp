@@ -80,7 +80,8 @@ bool Unk_14e68e0(void*);
 void Unk_14e6ac0(void*, bool);
 void Unk_14e69a0(void*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 u64 Unk_1500c40(u64);
 extern Unk_5cfad0_Literal Unk_242e538 __attribute__((visibility("hidden")));
 extern Unk_5cfad0_Literal Unk_242e550 __attribute__((visibility("hidden")));
@@ -132,7 +133,7 @@ u64 Unk_12eae90(void* a0) {
             l1.field_18 = nullptr;
         }
         p0->field_5cd = false;
-        Unk_14e1b40(p0->field_5e0);
+        Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p0->field_5e0));
     }
     u64 v0 = p0->field_4c0;
     if (v0 == 0) {

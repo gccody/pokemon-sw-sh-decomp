@@ -650,7 +650,7 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 u32 Unk_12fa520(u32);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_8f3180(void*, void*);
 extern Unk_27f1ce8_Data_0* Unk_27f1ce8;
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
