@@ -27,6 +27,7 @@ bool isActive(const Unk_7ee6b0_Field* self, u32 slot) {
     return isInRange(slot) && self->field_180[slot] != 0;
 }
 
+// Adds an id to a slot's list, unless it's there or the list is full.
 bool addId(Unk_7ee6b0_Field* self, u32 slot, u8 id) {
     if (isActive(self, slot)) {
         u32 count = self->field_158[slot];
@@ -35,8 +36,8 @@ bool addId(Unk_7ee6b0_Field* self, u32 slot, u8 id) {
                 if (self->field_90[slot][i] == id)
                     return false;
             }
-            self->field_90[slot][count] = id;
-            self->field_158[slot] = count + 1;
+            self->field_90[slot][count++] = id;
+            self->field_158[slot] = count;
             return true;
         }
     }
@@ -96,12 +97,8 @@ u8 Unk_7ffb80(Unk_7ee6b0_Field* self) {
     return active;
 }
 
-// NON_MATCHING: the slot's address is folded differently (the original keeps
-// self + slot * 4 and &field_180[slot] in registers of their own).
 // 0x71007ffbd0
-bool Unk_7ffbd0(void* object, u32 slot, void* value) {
-    Unk_7ee6b0_Field* self = static_cast<Unk_7ee6b0_Field*>(object);
-    const u64* packed = static_cast<const u64*>(value);
+bool Unk_7ffbd0(Unk_7ee6b0_Field* self, u32 slot, const u64* packed) {
     if (self->field_180[slot] != 0)
         return false;
     self->field_180[slot] = 1;
@@ -117,11 +114,24 @@ bool Unk_7ffbd0(void* object, u32 slot, void* value) {
     return true;
 }
 
-// NON_MATCHING: the search's index stays 32 bits here; the original widens it
-// to 64 bits and walks it from &field_90[slot].
+// addId, written out: calling it here leaves the search's index 32 bits wide,
+// where the original widens it.
 // 0x71007ffce0
-bool Unk_7ffce0(void* object, u32 slot, u32 id) {
-    return addId(static_cast<Unk_7ee6b0_Field*>(object), slot, id);
+bool Unk_7ffce0(Unk_7ee6b0_Field* self, u32 slot, u32 value) {
+    u8 id = value;
+    if (isActive(self, slot)) {
+        u32 count = self->field_158[slot];
+        if (count < Unk_7ee6b0_Field::kIds) {
+            for (u32 i = 0; i < count; i++) {
+                if (self->field_90[slot][i] == id)
+                    return false;
+            }
+            self->field_90[slot][count++] = id;
+            self->field_158[slot] = count;
+            return true;
+        }
+    }
+    return false;
 }
 
 // 0x71007ffd80
@@ -137,32 +147,28 @@ bool Unk_7ffe20(const Unk_7ee6b0_Field* self, u32 effect) {
     return isActive(self, effect);
 }
 
-// NON_MATCHING: the second search's index is kept in 32 bits and its address
-// rebuilt from the slot (the original widens it and walks a pointer), and the
-// registers differ.
 // 0x71007ffe50
-bool Unk_7ffe50(void* object, u32 slot, u8 id8) {
-    Unk_7ee6b0_Field* self = static_cast<Unk_7ee6b0_Field*>(object);
+bool Unk_7ffe50(Unk_7ee6b0_Field* self, u32 slot, u8 id) {
     if (!isActive(self, slot))
         return false;
-    if (!hasId(self, slot, id8))
+    if (!hasId(self, slot, id))
         return false;
     u32 count = self->field_158[slot];
     u32 index = 0;
     for (; index < count; index++) {
-        if (self->field_90[slot][index] == id8)
+        if (self->field_90[slot][index] == id)
             break;
     }
     if (index >= count)
         return false;
-    for (u32 i = index; i < Unk_7ee6b0_Field::kIds - 1; i++)
-        self->field_90[slot][i] = self->field_90[slot][i + 1];
-    self->field_90[slot][Unk_7ee6b0_Field::kIds - 1] = 0x1f;
+    for (; index < Unk_7ee6b0_Field::kIds - 1; index++)
+        self->field_90[slot][index] = self->field_90[slot][index + 1];
+    self->field_90[slot][index] = 0x1f;
     if (--self->field_158[slot] == 0) {
         Unk_7ee6b0_Field_clearSlot(self, slot);
         return true;
     }
-    if (Unk_7f88e0(reinterpret_cast<const Unk_7f8790*>(&self->field_18[slot])) == id8)
+    if (Unk_7f88e0(reinterpret_cast<const Unk_7f8790*>(&self->field_18[slot])) == id)
         Unk_7f8910(&self->field_18[slot], self->field_90[slot][0]);
     return false;
 }

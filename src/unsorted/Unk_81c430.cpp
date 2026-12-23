@@ -14,7 +14,8 @@ u64 Unk_7fe260_getFieldc8(const Unk_7fe260* self);
 u8 Unk_7cb420(const Unk_7c2d80_Main* self, Unk_7ecc90_Con* con, u8 pokeId);
 u8 Unk_7cb490(u8 pokeId);
 u8 Unk_7cb690(const Unk_7c2d80_Main* self, u8 position);
-void Unk_8028d0(void* self, u8 pokeId);
+struct Unk_802660_Self;
+void Unk_8028d0(Unk_802660_Self* self, u8 value);
 bool Unk_803d10_check(const Unk_803d10* self);
 void Unk_80dd60(void* self, const Unk_23acc98_Message* message);
 void Unk_810900(const Unk_811d90_Self* self, u8 pokeId, u16 value);
@@ -62,7 +63,7 @@ PKMN_OFFSET_ASSERT(Unk_81c460_Arg, field_4, 0x4);
 void Unk_81c460(Unk_23acbb8* self, Unk_23acc98_Result& /*result*/, const Unk_81c460_Arg& arg) {
     Unk_810900(static_cast<const Unk_811d90_Self*>(Unk_23acc98_Field20(self)), arg.field_0,
                arg.field_2);
-    Unk_8028d0(reinterpret_cast<void*>(Unk_7fe260_getFieldc8(
+    Unk_8028d0(reinterpret_cast<Unk_802660_Self*>(Unk_7fe260_getFieldc8(
                    static_cast<const Unk_7fe260*>(Unk_23acc98_Field10(self)))),
                arg.field_0);
     if (Unk_803d10_check(reinterpret_cast<const Unk_803d10*>(&arg.field_4)))

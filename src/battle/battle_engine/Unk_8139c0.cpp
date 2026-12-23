@@ -101,20 +101,23 @@ void Unk_8170d0(const Unk_8139c0_Self* self, u32 arg1, const u64* arg2) {
 
 // 0x7100817100
 void Unk_817100(const Unk_8139c0_Self* self, u32 arg1, void* arg2) {
-    Unk_7ffbd0(Unk_7fe1e0_getField28(reinterpret_cast<const Unk_7fe1e0*>(self->field_10)), arg1,
-               arg2);
+    Unk_7ffbd0(static_cast<Unk_7ee6b0_Field*>(
+                   Unk_7fe1e0_getField28(reinterpret_cast<const Unk_7fe1e0*>(self->field_10))),
+               arg1, static_cast<const u64*>(arg2));
 }
 
 // 0x7100817190
 void Unk_817190(const Unk_8139c0_Self* self, u32 arg1, u32 arg2) {
-    Unk_7ffce0(Unk_7fe1e0_getField28(reinterpret_cast<const Unk_7fe1e0*>(self->field_10)), arg1,
-               arg2);
+    Unk_7ffce0(static_cast<Unk_7ee6b0_Field*>(
+                   Unk_7fe1e0_getField28(reinterpret_cast<const Unk_7fe1e0*>(self->field_10))),
+               arg1, arg2);
 }
 
 // 0x71008171c0
 void Unk_8171c0(const Unk_8139c0_Self* self, u8 arg1, u32 arg2) {
-    Unk_7ffe50(Unk_7fe1e0_getField28(reinterpret_cast<const Unk_7fe1e0*>(self->field_10)), arg2,
-               arg1);
+    Unk_7ffe50(static_cast<Unk_7ee6b0_Field*>(
+                   Unk_7fe1e0_getField28(reinterpret_cast<const Unk_7fe1e0*>(self->field_10))),
+               arg2, arg1);
 }
 
 // 0x71008171f0
