@@ -9,9 +9,6 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
 
-struct Unk_New {
-    void* Unk_10c74a0(void* a);
-};
 
 struct Unk_2413c98_Field60 {
     u64 field_0 = 0;
@@ -45,7 +42,7 @@ inline void Unk_Record(void* p, Unk_239a418_Allocator* allocator) {
 }
 
 // 0x71010c74a0
-void* Unk_New::Unk_10c74a0(void* a) {
+void* Unk_10c74a0(void* /*unused*/, void* a) {
     Unk_239a418_Allocator* allocator = static_cast<Unk_239a418_Allocator*>(a);
     Unk_2771620_Scope scope(allocator);
     void* p = allocator->vf2(sizeof(Unk_2413c98), alignof(Unk_2413c98));

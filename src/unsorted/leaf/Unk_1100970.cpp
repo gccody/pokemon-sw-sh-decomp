@@ -3,6 +3,8 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/net_request/Unk_1100970.h"
+
 struct Unk_1100970 {
     u8 _0[0x60];
     u8 field_60;
@@ -19,9 +21,9 @@ PKMN_OFFSET_ASSERT(Unk_1100970, field_7c, 0x7c);
 void Unk_1100840(void*, u64);
 
 // 0x7101100970
-void Unk_1100970_call(Unk_1100970* self, u32 value, u64 arg2) {
-    if ((value & 0xff) != 0) {
-        Unk_1100840(&self->field_60, arg2);
+void Unk_1100970_call(Unk_1100970* self, Unk_1100970_Optional value) {
+    if (value) {
+        Unk_1100840(&self->field_60, value.Get());
         self->field_7c = 0;
         self->field_78 = 1;
         return;

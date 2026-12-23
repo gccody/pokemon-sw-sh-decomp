@@ -85,9 +85,6 @@ PKMN_OFFSET_ASSERT(Unk_239a418, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_239a418, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_239a418, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_239a418, field_c0, 0xc0);
-struct Unk_New {
-    Unk_239a418* Unk_10c8c30(void*);
-};
 struct Unk_2413f20_0 {
     virtual void vf0();
     virtual void vf1();
@@ -141,7 +138,7 @@ inline void Unk_10c8c30_Make(Unk_239a418* r1) {
 }
 
 // 0x71010c8c30
-Unk_239a418* Unk_New::Unk_10c8c30(void* a0) {
+Unk_239a418* Unk_10c8c30(void* /*unused*/, void* a0) {
     Unk_10c8c30_Arg1* p1_ = static_cast<Unk_10c8c30_Arg1*>(a0);
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r0->field_80;
