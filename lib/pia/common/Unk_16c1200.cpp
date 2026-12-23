@@ -30,22 +30,23 @@ Unk_16c1200::Unk_16c1200() {
 }
 
 // 0x71016c1250
-// NON_MATCHING: Unk_16c12f0 inlined, with its difference.
 Unk_16c1200::~Unk_16c1200() {
     Unk_16c12f0();
 }
 
+// Frees an array.
+inline void Unk_16c12f0_Free(void* memory) {
+    if (memory != nullptr) {
+        Unk_17163e0(memory);
+        Unk_1716390(memory);
+    }
+}
+
 // 0x71016c12f0
-// NON_MATCHING: when there are no entries, the original still tests the memory again before
-// freeing it (the path isn't threaded); the same code otherwise.
 void Unk_16c1200::Unk_16c12f0() {
     if (m_Memory != nullptr) {
         Unk_16c1530();
-        u64* memory = m_Memory;
-        if (memory != nullptr) {
-            Unk_17163e0(memory);
-            Unk_1716390(memory);
-        }
+        Unk_16c12f0_Free(m_Memory);
         m_Memory = nullptr;
     }
 }
