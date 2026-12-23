@@ -233,9 +233,10 @@ class Builder:
     registers (["x0", "w1", "s0", ...]) or None when unknown, plus whether the
     call returns; `env.got(slot)`, `env.float_at(addr, size)`."""
 
-    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18, vecs=True, calls=False, casts=False, elems=True):
+    def __init__(self, code: bytes, addr: int, env, undup=True, tails=True, least=0x18, vecs=True, calls=False, casts=False, elems=True, handles=True):
         from . import vectors
         self.vectors, self.vecs, self.calls = vectors, vecs, calls
+        self.handles = handles  # the ways of null handles put back (handles.py)
         self.elems = elems      # `x->field` of an array's element, not the first of a row
         self.casts = casts      # casts down from every member a load stepped to (`back`), or "object": from OBJECT
         self.code, self.addr, self.env, self.undup, self.tails, self.least = code, addr, env, undup, tails, least
@@ -318,11 +319,14 @@ class Builder:
                 else:
                     b.succ = [nxt]
         from .ints import split, unshare
+        from .handles import rejoined
         from .untailed import untailed
         entry = blocks[self.addr]
         self.f.untailed = untailed(blocks.values())
         if any(mn == "cas" for _, mn, _ in insns):
             self.f.flagged = self.known_flags(blocks)
+        if self.handles:
+            rejoined(blocks)
         if self.undup:
             self.unduplicate(blocks, entry)
             self.rejoin(blocks)
