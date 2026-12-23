@@ -132,9 +132,6 @@ void Unk_241e028::vf9() {
 }
 
 // 0x710119bf90
-// NON_MATCHING: register allocation: the original keeps the names' count in
-// x9 and the key's address in x8, the other way round here (as Unk_1139900,
-// src/contents/pokecamp/source/Unk_1139900.cpp).
 void Unk_241e028::vf10() {
     Unk_116c060(Unk_11971b0(this), 3);
     Unk_2419ad0* found = Unk_59bee0<Unk_2419ad0>(Unk_11633e0(this).m_ptr, {});

@@ -17,8 +17,6 @@ void Unk_11323a0(Unk_2419ad0* self, Unk_1132310_Key key, f32 value);
 void Unk_1132310(Unk_2419ad0* self, Unk_1132310_Key key);
 
 // 0x7101139900
-// NON_MATCHING: register allocation: the original keeps the name's count in
-// x9 and the key's address in x8, the other way round here.
 void Unk_1139900(Unk_1139f10_Self* self, u32 index, f32 value) {
     Unk_2419ad0* found = Unk_59bee0<Unk_2419ad0>(Unk_1139900_Owner(self), {});
     Unk_1132310_Key key = Unk_1139900_KeyOf(index);
@@ -26,8 +24,6 @@ void Unk_1139900(Unk_1139f10_Self* self, u32 index, f32 value) {
 }
 
 // 0x7101139a80
-// NON_MATCHING: register allocation: the original keeps the name's count in
-// x9 and the key's address in x8, the other way round here.
 void Unk_1139a80(Unk_1139f10_Self* self, u32 index) {
     if (index == 0x15)
         return;
