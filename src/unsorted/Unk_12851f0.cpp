@@ -11,14 +11,11 @@
 // vf11 lets go of field_78; vf12 and vf13 make another class the object
 // (field_70 or field_78) hands out; vf14 makes one by the member's value.
 //
-// Their vf7 sets the object's callables up (400 to 884 bytes, with the
-// lambdas it stores): not decompiled yet, like the larger vf8s and vf11s.
+// Their vf7 sets the object's callables up (Unk_AddCallable, in
+// src/unsorted/Unk_24284d0_Make.h). What the callables run is lambdas of the
+// vf7s in the original; here they're functions, most of them in
+// src/unsorted/lifted and src/unsorted/leaf.
 #include "unsorted/Unk_24284d0_Make.h"
-
-// Not decompiled yet: 0x7101266170 and 0x7101269880 (two tests without
-// arguments).
-bool Unk_1266170();
-bool Unk_1269880();
 
 // What an object does with a message's name (src/unsorted/Unk_1127d00.h),
 // an instance per size of name: "NoBerryMessage", "OnJoinSelected" and
@@ -48,25 +45,6 @@ UNK_12851F0_MADE(Unk_12856c0_Made);  // Unk_242a9d8
 
 namespace {
 
-// `to` becomes a copy of `from`.
-template <class T>
-void Unk_Copy(Unk_239a418_Ref<T>& to, const Unk_239a418_Ref<T>& from) {
-    Unk_239a418_Ref<T> copy(from);
-    T* old = to.m_ptr;
-    to.m_ptr = copy.m_ptr;
-    copy.m_ptr = old;
-}
-
-// Gives `object` what it hands out next. The new reference is taken by
-// value and moved on: the callable that does this (0x710128dfa0) has the
-// constructor's object in a slot of its own and the moved one in a slot that
-// is used again, which is what an argument slot and an inlined function's
-// give.
-template <class Made>
-void Unk_SetNext(Unk_24284d0* object, Made next) {
-    object->Unk_126ad50(std::move(next));
-}
-
 class Unk_12851f0_Base : public Unk_24284d0 {
 public:
     static const Unk_239a418_Type* Unk_GetType() {
@@ -78,7 +56,7 @@ public:
     // 0x7101286470
     void vf10() override {
         if (field_78.m_ptr) {
-            Unk_Copy(field_70, field_78);
+            field_70 = field_78;
             field_78.Reset();
         } else {
             vf7(Unk_126ac90_getField68(reinterpret_cast<const Unk_126ac90*>(this)));
@@ -290,6 +268,485 @@ void Unk_12851f0_Base::vf14() {
 
 }  // namespace
 
+// The vf7s: each sets its object's callables up.
+
+void Unk_1286d20(Unk_24284d0** captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_1286ec0);
+UNK_COPY(Unk_128a2b0);
+UNK_COPY(Unk_128a2c0);
+UNK_CALL(Unk_128a2d0);
+UNK_DESTROY(Unk_128a2e0);
+UNK_COPY(Unk_128a2f0);
+UNK_COPY(Unk_128a300);
+UNK_CALL(Unk_128a310);
+UNK_DESTROY(Unk_128a320);
+UNK_COPY(Unk_128a330);
+UNK_COPY(Unk_128a340);
+void Unk_128a350(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128a3b0);
+UNK_COPY(Unk_128a3c0);
+UNK_COPY(Unk_128a3d0);
+void Unk_128a3e0(void* captured, void* arg) UNK_HIDDEN;
+UNK_DESTROY(Unk_128a510);
+UNK_COPY(Unk_128a520);
+UNK_COPY(Unk_128a530);
+
+// 0x7101285f40
+void Unk_242a258::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    u32 count = 0;
+    Unk_AddCallable(desc.field_0, count, 0x5ea3bf811d532653, this, &Unk_1286d20,
+                    &Unk_1286ec0_update, &Unk_128a2b0_set, &Unk_128a2c0_set);
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c5811d533085, this, &Unk_128a2d0_call,
+                    &Unk_128a2e0_update, &Unk_128a2f0_set, &Unk_128a300_set);
+    if (Unk_1269900()) {
+        Unk_AddCallable(desc.field_0, count, 0x5ea3c2811d532b6c, this, &Unk_128a310_call,
+                        &Unk_128a320_update, &Unk_128a330_set, &Unk_128a340_set);
+    }
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c3811d532d1f, this, &Unk_128a350,
+                    &Unk_128a3b0_update, &Unk_128a3c0_set, &Unk_128a3d0_set);
+    desc.field_2a0 = 0xb0ae056561ffa53b;
+    Unk_SetCallable(desc.field_2b0, this, &Unk_128a3e0, &Unk_128a510_update, &Unk_128a520_set,
+                    &Unk_128a530_set);
+    Unk_126adb0(this, desc);
+}
+
+void Unk_1287bd0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_1287c70);
+UNK_COPY(Unk_1288750);
+UNK_COPY(Unk_1288760);
+
+// 0x71012873d0
+void Unk_242a348::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    desc.field_0.field_20[0].Clear();
+    desc.field_2a0 = 0xb0ae016561ff9e6f;
+    Unk_SetCallable(desc.field_0.field_20[4], this, &Unk_1287bd0, &Unk_1287c70_update,
+                    &Unk_1288750_set, &Unk_1288760_set);
+    Unk_126adb0(this, desc);
+}
+
+void Unk_1289690(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_1289720);
+UNK_COPY(Unk_1289730);
+UNK_COPY(Unk_1289740);
+
+// 0x7101288ea0
+void Unk_242a528::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_Notify(this);
+    Unk_126adb0_Arg desc;
+    desc.field_0.field_20[0].Clear();
+    desc.field_2a0 = 0xb0ae046561ffa388;
+    Unk_SetCallable(desc.field_0.field_20[4], this, &Unk_1289690, &Unk_1289720_update,
+                    &Unk_1289730_set, &Unk_1289740_set);
+    Unk_126adb0(this, desc);
+    Unk_126b5b0().m_ptr->Unk_126d2f0();
+}
+
+void Unk_128a1f0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128a280);
+UNK_COPY(Unk_128a290);
+UNK_COPY(Unk_128a2a0);
+
+// 0x7101289a00
+void Unk_242a618::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_Notify(this);
+    Unk_126adb0_Arg desc;
+    desc.field_0.field_20[0].Clear();
+    desc.field_2a0 = 0xb0b80e656208090b;
+    Unk_SetCallable(desc.field_0.field_20[4], this, &Unk_128a1f0, &Unk_128a280_update,
+                    &Unk_128a290_set, &Unk_128a2a0_set);
+    Unk_126adb0(this, desc);
+    Unk_126b5b0().m_ptr->Unk_126d2f0();
+}
+
+UNK_CALL(Unk_128b350);
+UNK_DESTROY(Unk_128b360);
+UNK_COPY(Unk_128b370);
+UNK_COPY(Unk_128b380);
+UNK_CALL(Unk_128b390);
+UNK_DESTROY(Unk_128b3a0);
+UNK_COPY(Unk_128b3b0);
+UNK_COPY(Unk_128b3c0);
+void Unk_128b3d0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128b410);
+UNK_COPY(Unk_128b420);
+UNK_COPY(Unk_128b430);
+
+// 0x710128a7f0
+void Unk_242a708::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    u32 count = 0;
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c5811d533085, this, &Unk_128b350_call,
+                    &Unk_128b360_update, &Unk_128b370_set, &Unk_128b380_set);
+    if (Unk_1269900()) {
+        Unk_AddCallable(desc.field_0, count, 0x5ea3c2811d532b6c, this, &Unk_128b390_call,
+                        &Unk_128b3a0_update, &Unk_128b3b0_set, &Unk_128b3c0_set);
+    }
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c3811d532d1f, this, &Unk_128b3d0,
+                    &Unk_128b410_update, &Unk_128b420_set, &Unk_128b430_set);
+    desc.field_2a0 = 0xb0b180656202ac13;
+    Unk_126adb0(this, desc);
+    Unk_126d290(Unk_126b5b0().m_ptr);
+}
+
+void Unk_128bfb0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128c0b0);
+UNK_COPY(Unk_128c0c0);
+UNK_COPY(Unk_128c0d0);
+
+// 0x710128b820
+void Unk_242a7f8::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126aca0()->field_70 = 7;
+    Unk_126adb0_Arg desc;
+    desc.field_0.field_20[0].Clear();
+    desc.field_2a0 = 0xb0ae006561ff9cbc;
+    desc.field_330 = 1.0f;
+    Unk_SetCallable(desc.field_0.field_20[4], this, &Unk_128bfb0, &Unk_128c0b0_update,
+                    &Unk_128c0c0_set, &Unk_128c0d0_set);
+    Unk_126adb0(this, desc);
+}
+
+void Unk_128ce90(Unk_24284d0** captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128cf70);
+UNK_COPY(Unk_128cf80);
+UNK_COPY(Unk_128cf90);
+void Unk_128cfa0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128cff0);
+UNK_COPY(Unk_128d000);
+UNK_COPY(Unk_128d010);
+void Unk_128d020(void* captured, void* arg) UNK_HIDDEN;
+UNK_DESTROY(Unk_128d150);
+UNK_COPY(Unk_128d160);
+UNK_COPY(Unk_128d170);
+
+// 0x710128c4f0
+void Unk_242a8e8::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    u32 count = 0;
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c8811d53359e, this, &Unk_128ce90,
+                    &Unk_128cf70_update, &Unk_128cf80_set, &Unk_128cf90_set);
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c3811d532d1f, this, &Unk_128cfa0,
+                    &Unk_128cff0_update, &Unk_128d000_set, &Unk_128d010_set);
+    desc.field_2a0 = 0xb0b186656202b645;
+    Unk_SetCallable(desc.field_2b0, this, &Unk_128d020, &Unk_128d150_update, &Unk_128d160_set,
+                    &Unk_128d170_set);
+    Unk_126adb0(this, desc);
+}
+
+void Unk_128dfa0(Unk_24284d0** captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128e240);
+UNK_COPY(Unk_1290c20);
+UNK_COPY(Unk_1290c30);
+UNK_CALL(Unk_1290c40);
+UNK_DESTROY(Unk_1290c50);
+UNK_COPY(Unk_1290c60);
+UNK_COPY(Unk_1290c70);
+UNK_CALL(Unk_1290c80);
+UNK_DESTROY(Unk_1290c90);
+UNK_COPY(Unk_1290ca0);
+UNK_COPY(Unk_1290cb0);
+void Unk_1290cc0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_1290d20);
+UNK_COPY(Unk_1290d30);
+UNK_COPY(Unk_1290d40);
+
+// 0x710128d430
+void Unk_242a9d8::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    u32 count = 0;
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c4811d532ed2, this, &Unk_128dfa0,
+                    &Unk_128e240_update, &Unk_1290c20_set, &Unk_1290c30_set);
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c5811d533085, this, &Unk_1290c40_call,
+                    &Unk_1290c50_update, &Unk_1290c60_set, &Unk_1290c70_set);
+    if (Unk_1269900()) {
+        Unk_AddCallable(desc.field_0, count, 0x5ea3c2811d532b6c, this, &Unk_1290c80_call,
+                        &Unk_1290c90_update, &Unk_1290ca0_set, &Unk_1290cb0_set);
+    }
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c3811d532d1f, this, &Unk_1290cc0,
+                    &Unk_1290d20_update, &Unk_1290d30_set, &Unk_1290d40_set);
+    desc.field_2a0 = 0xb0adfe6561ff9956;
+    Unk_126adb0(this, desc);
+}
+
+void Unk_128ed40(Unk_24284d0** captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128ef60);
+UNK_COPY(Unk_1290aa0);
+UNK_COPY(Unk_1290ab0);
+void Unk_1290ac0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_1290bf0);
+UNK_COPY(Unk_1290c00);
+UNK_COPY(Unk_1290c10);
+
+// 0x710128e500
+void Unk_242aac8::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    u32 count = 0;
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c9811d533751, this, &Unk_128ed40,
+                    &Unk_128ef60_update, &Unk_1290aa0_set, &Unk_1290ab0_set);
+    Unk_AddCallable(desc.field_0, count, 0x5ea746811d56418f, this, &Unk_1290ac0,
+                    &Unk_1290bf0_update, &Unk_1290c00_set, &Unk_1290c10_set);
+    desc.field_2a0 = 0xb0ae026561ffa022;
+    Unk_126adb0(this, desc);
+}
+
+void Unk_128fa10(Unk_24284d0** captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_128fb60);
+UNK_COPY(Unk_1290a80);
+UNK_COPY(Unk_1290a90);
+
+// 0x710128f220
+void Unk_242abb8::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    desc.field_0.field_20[0].Clear();
+    desc.field_2a0 = 0xb0ae036561ffa1d5;
+    Unk_SetCallable(desc.field_0.field_20[4], this, &Unk_128fa10, &Unk_128fb60_update,
+                    &Unk_1290a80_set, &Unk_1290a90_set);
+    Unk_126adb0(this, desc);
+}
+
+UNK_CALL(Unk_1290970);
+UNK_DESTROY(Unk_1290980);
+UNK_COPY(Unk_1290990);
+UNK_COPY(Unk_12909a0);
+UNK_CALL(Unk_12909b0);
+UNK_DESTROY(Unk_12909c0);
+UNK_COPY(Unk_12909d0);
+UNK_COPY(Unk_12909e0);
+void Unk_12909f0(void* captured) UNK_HIDDEN;
+UNK_DESTROY(Unk_1290a50);
+UNK_COPY(Unk_1290a60);
+UNK_COPY(Unk_1290a70);
+
+// 0x710128fe20
+void Unk_242aca8::vf7(u64 arg) {
+    Unk_24284d0::vf7(arg);
+    Unk_126adb0_Arg desc;
+    u32 count = 0;
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c5811d533085, this, &Unk_1290970_call,
+                    &Unk_1290980_update, &Unk_1290990_set, &Unk_12909a0_set);
+    if (Unk_1269900()) {
+        Unk_AddCallable(desc.field_0, count, 0x5ea3c2811d532b6c, this, &Unk_12909b0_call,
+                        &Unk_12909c0_update, &Unk_12909d0_set, &Unk_12909e0_set);
+    }
+    Unk_AddCallable(desc.field_0, count, 0x5ea3c3811d532d1f, this, &Unk_12909f0,
+                    &Unk_1290a50_update, &Unk_1290a60_set, &Unk_1290a70_set);
+    desc.field_2a0 = 0xb0adfe6561ff9956;
+    Unk_126adb0(this, desc);
+}
+
+// The vf8s, the vf11s to vf13s and two callables.
+
+// What five of the vf8s do with the owner's messages: each runs one of the
+// object's functions.
+inline void Unk_RunMessages(Unk_12851f0_Base* self) {
+    bool flag = false;
+    if (Unk_TakeFlag(self, 0xb562943c93a7ecfe, flag))
+        self->vf11();
+    else if (self->Unk_126aca0()->field_60->Unk_Take(0x21480a97cb258df7))
+        self->vf14();
+    else if (Unk_12889b0(self, "OnCookingRequestClosed"))
+        self->vf12();
+    else if (Unk_1288770(self, "OnCookingRequestCanceled"))
+        self->vf13();
+}
+
+// 0x71012862c0
+Unk_239a418_Ref<Unk_239a418> Unk_242a258::vf8() {
+    Unk_126b1f0();
+    Unk_RunMessages(this);
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x710128ab00
+Unk_239a418_Ref<Unk_239a418> Unk_242a708::vf8() {
+    Unk_126b1f0();
+    Unk_RunMessages(this);
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x710128c700
+Unk_239a418_Ref<Unk_239a418> Unk_242a8e8::vf8() {
+    Unk_126b1f0();
+    Unk_RunMessages(this);
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x710128d750
+Unk_239a418_Ref<Unk_239a418> Unk_242a9d8::vf8() {
+    Unk_126b1f0();
+    Unk_RunMessages(this);
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x7101290100
+Unk_239a418_Ref<Unk_239a418> Unk_242aca8::vf8() {
+    Unk_126b1f0();
+    Unk_RunMessages(this);
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x7101287560
+Unk_239a418_Ref<Unk_239a418> Unk_242a348::vf8() {
+    Unk_126b1f0();
+    bool flag = false;
+    if (Unk_TakeFlag(this, 0xb562943c93a7ecfe, flag))
+        Unk_Assign(field_78, Unk_12857e0_Made(field_8));
+    if (Unk_1288770(this, "OnCookingRequestCanceled"))
+        Unk_Assign(field_78, Unk_1288890_Made(field_8));
+    if (Unk_12889b0(this, "OnCookingRequestClosed"))
+        Unk_Assign(field_78, Unk_1288ad0_Made(field_8));
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x7101289080
+Unk_239a418_Ref<Unk_239a418> Unk_242a528::vf8() {
+    Unk_126b1f0();
+    bool flag = false;
+    if (Unk_TakeFlag(this, 0xb562943c93a7ecfe, flag)) {
+        Unk_Notify(this);
+        Unk_Assign(field_70, Unk_12855a0_Made(field_8));
+    }
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x7101289be0
+Unk_239a418_Ref<Unk_239a418> Unk_242a618::vf8() {
+    Unk_126b1f0();
+    bool flag = false;
+    if (Unk_TakeFlag(this, 0xb562943c93a7ecfe, flag)) {
+        Unk_Notify(this);
+        Unk_Assign(field_70, Unk_12855a0_Made(field_8));
+    }
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_239a418_Ref<Unk_239a418>(this);
+}
+
+// 0x710128e6e0
+Unk_239a418_Ref<Unk_239a418> Unk_242aac8::vf8() {
+    Unk_126b1f0();
+    bool flag = false;
+    if (Unk_TakeFlag(this, 0xb562943c93a7ecfe, flag)) {
+        Unk_Notify(this);
+        Unk_Assign(field_70, Unk_12855a0_Made(field_8));
+        static_cast<Unk_24284d0*>(field_70.m_ptr)->Unk_126ad50(Unk_12856c0_Made(field_8));
+    }
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_Self(*this);
+}
+
+// 0x710128f3b0
+Unk_239a418_Ref<Unk_239a418> Unk_242abb8::vf8() {
+    Unk_126b1f0();
+    bool flag = false;
+    if (Unk_TakeFlag(this, 0xb562943c93a7ecfe, flag)) {
+        Unk_Notify(this);
+        Unk_Assign(field_70, Unk_12855a0_Made(field_8));
+        static_cast<Unk_24284d0*>(field_70.m_ptr)->Unk_126ad50(Unk_12857e0_Made(field_8));
+    }
+    if (field_70.m_ptr)
+        return field_70;
+    return Unk_Self(*this);
+}
+
+// 0x710128d900
+void Unk_242a9d8::vf11() {
+    if (Unk_1266170()) {
+        Unk_Notify(this);
+        Unk_Assign(field_70, Unk_12855a0_Made(field_8));
+        static_cast<Unk_24284d0*>(field_70.m_ptr)->Unk_126ad50(Unk_12856c0_Made(field_8));
+    } else {
+        Unk_Assign(field_78, Unk_12855a0_Made(field_8));
+        static_cast<Unk_24284d0*>(field_78.m_ptr)->Unk_126ad50(Unk_12856c0_Made(field_8));
+    }
+}
+
+// 0x71012902b0
+void Unk_242aca8::vf11() {
+    if (Unk_1266170()) {
+        Unk_Notify(this);
+        Unk_Assign(field_70, Unk_12855a0_Made(field_8));
+        static_cast<Unk_24284d0*>(field_70.m_ptr)->Unk_126ad50(Unk_12856c0_Made(field_8));
+    } else {
+        if (!Unk_126a350(reinterpret_cast<void*>(Unk_GetArg(this))))
+            Unk_126a3e0(reinterpret_cast<void*>(Unk_GetArg(this)));
+        Unk_Assign(field_78, Unk_12855a0_Made(field_8));
+        static_cast<Unk_24284d0*>(field_78.m_ptr)->Unk_126ad50(Unk_12856c0_Made(field_8));
+    }
+}
+
+// 0x710128acb0
+void Unk_242a708::vf12() {
+    if (Unk_1266170()) {
+        Unk_Assign(field_70, Unk_128b440_Made(field_8));
+        Unk_Notify(this);
+    } else {
+        Unk_Assign(field_78, Unk_128b440_Made(field_8));
+        if (!Unk_126a350(reinterpret_cast<void*>(Unk_GetArg(this))))
+            Unk_126a3e0(reinterpret_cast<void*>(Unk_GetArg(this)));
+    }
+}
+
+// 0x710128ad70
+void Unk_242a708::vf13() {
+    Unk_Assign(Unk_1266170() ? field_70 : field_78, Unk_1288890_Made(field_8));
+    if (!Unk_1266170() && !Unk_126a350(reinterpret_cast<void*>(Unk_GetArg(this))))
+        Unk_126a3e0(reinterpret_cast<void*>(Unk_GetArg(this)));
+}
+
+// 0x7101286d20: what a callable of Unk_242a258 runs
+void Unk_1286d20(Unk_24284d0** captured) {
+    Unk_12851f0_Base* self = static_cast<Unk_12851f0_Base*>(*captured);
+    if (Unk_1269880()) {
+        self->Unk_126aca0()->field_60->Unk_Register(0x8c9861444bc53a2d, false);
+        self->field_3c0 = 6;
+    } else {
+        Unk_1286ed0(self, "NoBerryMessage", false);
+        Unk_Assign(self->field_70, Unk_1287000_Made(self->field_8));
+        Unk_SetNext(static_cast<Unk_24284d0*>(self->field_70.m_ptr),
+                    Unk_12857e0_Made(self->field_8));
+    }
+}
+
+// 0x710128ce90: what a callable of Unk_242a8e8 runs
+void Unk_128ce90(Unk_24284d0** captured) {
+    Unk_12851f0_Base* self = static_cast<Unk_12851f0_Base*>(*captured);
+    if (Unk_1269880()) {
+        Unk_1286ed0(self, "OnJoinSelected", false);
+        self->field_3c0 = 6;
+    } else {
+        Unk_1286ed0(self, "NoBerryMessage", false);
+        Unk_Assign(self->field_70, Unk_1287000_Made(self->field_8));
+        Unk_CopyNext(static_cast<Unk_24284d0*>(self->field_70.m_ptr), self->field_78);
+    }
+}
+
 // The constructors that make the classes, in the classes' order: the types'
 // statics are laid out in the order the classes are emitted in (see
 // Unk_127dd90.cpp).
@@ -297,10 +754,12 @@ void Unk_12851f0_Base::vf14() {
 // NON_MATCHING (the vf_types of Unk_242a348, Unk_242a438, Unk_242a528,
 // Unk_242a618 and Unk_242a708: 0x7101287270, 0x7101288020, 0x7101288d40,
 // 0x71012898a0, 0x710128a690): Unk_242a708 comes with the first vtable (vf14
-// makes it), where the original has it sixth: Unk_242a258's vf7, which isn't
-// written, reaches four classes before vf14 does. Until it is, these five
-// getters address their type's static one place off (`add x0, x8, #0x38`
-// for `#0x28`, ...); nothing else in them differs.
+// makes it), where the original has it sixth: there the callables Unk_242a258's
+// vf7 stores are lambdas of it, and the constructors below are local to the
+// TU, so vf7 reaches four classes before vf14 does. That needs every callable
+// of the TU in this file. Until then these five getters address their type's
+// static one place off (`add x0, x8, #0x38` for `#0x28`, ...); nothing else
+// in them differs.
 
 // 0x71012857e0
 Unk_12857e0_Made::Unk_12857e0_Made(Unk_239a418_Allocator* allocator)
