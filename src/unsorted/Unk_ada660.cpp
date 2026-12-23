@@ -23,7 +23,7 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
     void vf17() override;
     u32 vf18() override;
     void vf19() override;

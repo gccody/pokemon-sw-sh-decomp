@@ -19,7 +19,7 @@ public:
     void vf11() override;
     void vf12() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
     u8 _5d0[0x10];
     Unk_239a418_Ref<Unk_239a418> field_5e0;
     Unk_239a418_Ref<Unk_239a418> field_5e8;
@@ -39,8 +39,8 @@ u32 Unk_243b800::vf7() {
 }
 
 // 0x710143c910
-u32 Unk_243b800::vf16() {
-    return 0;
+bool Unk_243b800::vf16() {
+    return false;
 }
 
 // 0x710143cbb0; its type 0x710143cee0

@@ -16,7 +16,7 @@ public:
     void vf8() override;
     void vf10() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
 };
 
 // 0x710152a6b0
@@ -26,8 +26,8 @@ void Unk_2448020::vf8() {}
 void Unk_2448020::vf10() {}
 
 // 0x710152a6d0
-u32 Unk_2448020::vf16() {
-    return 0;
+bool Unk_2448020::vf16() {
+    return false;
 }
 
 // 0x710152a810; its type 0x710152a880

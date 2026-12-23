@@ -100,7 +100,7 @@ public:
     void vf8() override;
     u32 vf9() override;
     void vf13() override;
-    u32 vf16() override;
+    bool vf16() override;
     virtual void vf17(const Unk_eb8930_Params&, const Unk_eb8ec0_Params&);
     virtual u32 vf18() = 0;
 

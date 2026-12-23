@@ -30,7 +30,7 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf8() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
     void vf17() override;
     u32 vf18() override;
     void vf19() override;
@@ -66,7 +66,7 @@ void Unk_23c9da0::vf17() {
 }
 
 // 0x7100ada530
-u32 Unk_23c9da0::vf16() {
+bool Unk_23c9da0::vf16() {
     Unk_14d9c40(field_848.m_ptr);
     return 0;
 }

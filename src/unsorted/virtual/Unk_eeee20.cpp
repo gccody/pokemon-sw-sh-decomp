@@ -18,12 +18,12 @@ public:
     void vf11() override;
     void vf12() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
 };
 
 // 0x7100eef380
-u32 Unk_23f8b08::vf16() {
-    return 0;
+bool Unk_23f8b08::vf16() {
+    return false;
 }
 
 // 0x7100eef790; its type 0x7100eeee20

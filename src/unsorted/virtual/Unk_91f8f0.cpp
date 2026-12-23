@@ -27,7 +27,7 @@ public:
     void vf11() override;
     void vf12() override;
     void vf15() override;
-    u32 vf16() override;
+    bool vf16() override;
     virtual void vf17();
     virtual void vf18();
     u64 _5d0;
