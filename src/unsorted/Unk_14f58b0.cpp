@@ -1,14 +1,12 @@
 // Scope: common
 #include "unsorted/Unk_14f5fb0.h"
 
-// NON_MATCHING: ordering: the original speculates the field_24 division of
-// position() before the field_20 one (and selects field_4 first); same instructions.
 // 0x71014f58b0
 s32 Unk_14f58b0(const Unk_14f5fb0* self, s32 index) {
     s32 partial = index % Unk_14f5fb0_lineSize(*self) != 0;
     Unk_14f5fb0_Pair pos = Unk_14f5fb0_position(*self, index);
-    s32 count = partial - Unk_14f5fb0_lineCount(*self) + Unk_14f5fb0_major(*self, pos);
-    f32 value = static_cast<f32>(count);
+    s32 line = Unk_14f5fb0_major(*self, pos);
+    f32 value = static_cast<f32>(partial - Unk_14f5fb0_lineCount(*self) + line);
     return static_cast<s32>(value < 0.0f ? 0.0f : value);
 }
 
