@@ -485,7 +485,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                         # clang knows that a bool is 0 or 1, and compares it with 0 instead of testing the bit
                         if self.bool_uses(v) and not self.masked(v) and not any(u.op == "bit" for u in v.uses):
                             self.find(ft).isbool = True
-                        else:
+                        elif not self.may_be_bool(v):
                             self.find(ft).notbool = True
                 elif size == 1:
                     if val.op != "bool" and not self.is_bool(val):
@@ -872,6 +872,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 continue
             return False
         return True
+
+    def may_be_bool(self, v):
+        """Whether the uses of a loaded byte don't tell: it's passed as a bool, compared with 0 or stored."""
+        return all(u.op == "call" and not u.snap and self.bool_param(u, v) or u.op == "store" and u.imm[1] == 1 and u.a[1] is v or
+                   u.op == "cond" and u.imm[0] in ("eq", "ne") and u.a[1].op == "const" and u.a[1].imm == 0 for u in v.uses)
 
     def with_bools(self, v):
         """Whether the function returns v, `&` or `|` of values one of which is a bool: the others are too."""

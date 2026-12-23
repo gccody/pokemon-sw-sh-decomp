@@ -5119,7 +5119,7 @@ References and what's made to be held by one:
   does load the slot again isn't in its callee's translation unit. What matches in such a run is tried beside its
   callers in turn, so chains (`with` in a callee's own options) come out of one run. `--beside near` takes callees that don't match
   yet as well: their bodies tell the same. `write --near` puts those in as `NON_MATCHING` ones.
-- **Callees' narrow parameters** (`env.narrower`, `{"args": ((address, ((index, type), ...)), ...)}`). A placeholder says `u32` of
+- **Callees' narrow parameters** (`env.narrower`, `{"given": ((address, ((index, type), ...)), ...)}`). A placeholder says `u32` of
   an argument in `w2`, but a caller compiles differently for a `bool`, `u8` or `u16`: `ldrb w3` before `ldrb w2`, no `and
   w1, w1, #0xff`, a flag that's stored and passed. The callee's code tells which types are possible: all that it reads are the
   low bits (`tbz w2, #0`, `bfxil w9, w2, #0, #1`, `and w8, w2, #0xff`). The search tries those for each near miss.

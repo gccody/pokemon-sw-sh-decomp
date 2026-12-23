@@ -384,13 +384,13 @@ def decoded(addr: int) -> list:
 
 def resize(addr: int, opts):
     """Gives the function at addr the integer parameters of `opts` (`widths`: (index, type) of each other one), and
-    its callees theirs (`args`: (address, `widths`) of each)."""
+    its callees theirs (`given`: (address, `widths`) of each)."""
     ENV.give(())
     if (opts or {}).get("widths"):
         ENV.widths[addr - BASE] = dict(opts["widths"])
     else:
         ENV.widths.pop(addr - BASE, None)
-    ENV.give((opts or {}).get("args", ()))
+    ENV.give((opts or {}).get("given", ()))
 
 
 def lift(addr: int, opts=None):
@@ -754,10 +754,10 @@ BESIDE: dict = {}       # (address, options) -> its (declarations, function), of
 
 def beside(opts) -> dict:
     """{address: (declarations, function)} of what the options `with` define beside the function."""
-    out, args = {}, (opts or {}).get("args", ())
+    out, args = {}, (opts or {}).get("given", ())
     for a, how in flat((opts or {}).get("with", ())).items():
         if args:
-            how = (*(x for x in how if x[0] != "args"), ("args", tuple(sorted({**dict(args), **dict(dict(how).get("args", ()))}.items()))))
+            how = (*(x for x in how if x[0] != "given"), ("given", tuple(sorted({**dict(args), **dict(dict(how).get("given", ()))}.items()))))
         key = a, how
         if key not in BESIDE:
             last = LAST[0]
@@ -800,7 +800,7 @@ _TRAP_NX = struct.pack("<I", 0xE7FFDEFE)
 
 
 def given_row(symbol: str):
-    """The function that a placeholder's symbol means with the types that the option `args` gives it."""
+    """The function that a placeholder's symbol means with the types that the option `given` gives it."""
     return next((ENV.by_addr[a] for a in ENV.given if ENV.symbol(a + BASE) == symbol), None)
 
 
@@ -838,7 +838,7 @@ def compare(obj: Path, addr: int, opts=None) -> tuple[bool, float, list[str], ob
     with its bases."""
     row = ENV.by_addr[addr - BASE]
     o = opts or {}
-    if o.get("args") or ENV.given:
+    if o.get("given") or ENV.given:
         resize(addr, o)
     if row.name and (o.get("typed") and ENV.typable(addr) or "wider" in o):      # it gets another name (`write` says which)
         if o.get("typed"):
@@ -971,10 +971,10 @@ def narrowed(run, best):
         n, opts = best()[0], best()[4]
         if "insert" in opts or "instance" in opts:
             return None
-        have = {t: dict(types) for t, types in opts.get("args", ())}
+        have = {t: dict(types) for t, types in opts.get("given", ())}
         ways = [{**have, t: {**have.get(t, {}), i: x}} for t in sorted(called_addresses(best()[2].f.addr))
                 for i, some in ENV.narrower(t).items() for x in some if have.get(t, {}).get(i) != x]
-        r = run([{**opts, "args": tuple((t, tuple(sorted(x.items()))) for t, x in sorted(w.items()))} for w in ways[:40]])
+        r = run([{**opts, "given": tuple((t, tuple(sorted(x.items()))) for t, x in sorted(w.items()))} for w in ways[:40]])
         if r is not None:
             return r
         if best()[0] <= n:
@@ -1262,7 +1262,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
         first = max(scored, key=lambda x: x[0])
         if not variants and (r := resized(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
             return addr, r
-        if not variants and (first[0] >= 0.6 or small) and (r := narrowed(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
+        if NARROW[0] and not variants and (first[0] >= 0.6 or small) and (r := narrowed(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
             return addr, r
         best = max(scored, key=lambda x: x[0])
         n, cd, e, text, opts = best
@@ -1659,9 +1659,9 @@ def cmd_write(args) -> int:
     given, by_name = {}, SYMS[0]
     told = {}       # callees that have to get another name for a caller's sake, and those callers
     for a in sorted(found):
-        if found[a].get("args"):
+        if found[a].get("given"):
             resize(a, found[a])
-            for t, _ in found[a]["args"]:
+            for t, _ in found[a]["given"]:
                 row, n = ENV.by_addr[t - BASE], ENV.symbol(t)
                 if row.name and row.name != n:
                     told.setdefault((t, n), []).append(a)
@@ -1672,7 +1672,7 @@ def cmd_write(args) -> int:
     names = {a: n for a in sorted(found) if ENV.by_addr[a - BASE].name and (
         found[a].get("typed") and ENV.typable(a) or {"wider", "widths"} & {*found[a]}) and (n := ENV.symbol(a)) != ENV.by_addr[a - BASE].name}
     wait = {a for x in told.values() for a in x if a in found}
-    names.update(sorted(told)[::-1])
+    names.update({t: n for (t, n), _ in sorted(told.items(), key=lambda x: len(x[1]))})      # what most of them want
     if names:
         out = ROOT / "build" / "cache" / "lift-retypes.csv"
         out.write_text("Address,Name\n" + "".join(f"{a:#x},{n}\n" for a, n in names.items()))
@@ -1900,6 +1900,7 @@ FITTED = [True]     # look for the elements of containers' members (`fitted.inst
 ARRANGED = [240]    # orders of a constructor's statements to try (`arranged.arrange`)
 QUICK = [False]     # the first few variants only
 CALLEES: list = [None]      # {address: options} of what may be defined beside its callers (`callees`)
+NARROW = [True]
 PLAIN = [False]     # destructors as free functions, where their class's others can't be written
 
 
