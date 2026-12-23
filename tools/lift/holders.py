@@ -268,6 +268,7 @@ if ($d != 0 || $e != 0) {
 WAYS = re.compile(r"\n(?P<pad> *)    (?P<K>\w+) = kept;\n(?P=pad)\} else \{(?=\n)")
 CLEARED = [Pattern(f"""
 u64 $v = $f;
+?$y = $z;
 if ($v != 0) {{
     {x}
     reinterpret_cast<void (*)(void*)>($v)({"$d" if x[0] == "m" else "$p"});
@@ -373,7 +374,8 @@ def callables(text: str) -> str:
         if "g" in m.groupdict() and place(m["g"], m.string[:m.start()]) != f:
             return None
         c = m["c"][1:] if m["c"].startswith("*reinterpret_cast") else m["c"]
-        return f"{m['pad']}reinterpret_cast<Unk_Callable*>({c})->~Unk_Callable();"
+        between = f"{m['pad']}{m['y']} = {m['z']};\n" if m["y"] else ""
+        return f"{between}{m['pad']}reinterpret_cast<Unk_Callable*>({c})->~Unk_Callable();"
     for p in CLEARED:
         text = replaced(text, p, one)
     return text

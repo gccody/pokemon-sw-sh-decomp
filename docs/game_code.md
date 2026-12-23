@@ -4908,7 +4908,8 @@ References and what's made to be held by one:
   two drops: `Unk_Drop(&field_60)` and a class whose destructor is inline. `Unk_Load<wait>(&field_60, load, ...)`
   is the member that takes what a loader returns: the result is a local of that member, so its place in the frame comes
   before the caller's locals. It says whether there was anything, and where a caller has two ways to load, clang keeps
-  one copy of their common end.
+  one copy of their common end. A callable next to the holder goes with its destructor, also where a value that's
+  needed later is read between loading its dispose function and testing it.
 - **Callables put in a member** (`tools/lift/callmembers.py`, off with `{"members": False}`).
   `Unk_Hold(&field_d0, call, dispose, copy, move, this)` disposes of the callable that was there, then
   copies the object and the four functions. The class has to declare the member as a callable: the address of

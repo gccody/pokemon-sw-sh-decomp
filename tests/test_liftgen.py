@@ -5233,6 +5233,8 @@ def test_holders_drop_and_go():
     }}
 """
     assert "~Unk_Callable" in held("{\n" + clear.format("v0", 0x78, 0x70, 0x90) + "}")[0]
+    apart = clear.format("v0", 0x78, 0x70, 0x90).replace(";\n    if", ";\n    void* p9 = self->field_60;\n    if")
+    assert "    void* p9 = self->field_60;\n    reinterpret_cast<Unk_Callable*>(&self->field_70)->~" in held("{\n" + apart + "    g(p9);\n}")[0]
     text = ("void Unk_1(void* a0) {\n    new (&self->field_60) Unk_236d3d8;\n" + drop
             + clear.format("v0", 0xF8, 0xF0, 0x110) + clear.format("v1", 0x78, 0x70, 0x90) + """    Unk_1_A_68* p4 = self->field_68;
     if (p4 != nullptr) {
