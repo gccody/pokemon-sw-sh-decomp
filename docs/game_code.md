@@ -4950,6 +4950,15 @@ References and what's made to be held by one:
   a `do` with that test at its end: clang rotates the other form the other way round. One from a FlatBuffers vector's
   `begin()` to its `end()` is `for (const T* p : *vector)`, and one up to its `size()` reads that each time, as the
   source did: with the size in a variable of its own clang counts in another way.
+- **A null test after a read** (`tools/lift/nullsecond.py`, off with `{"null_second": False}`). `cmp x20, #0; ccmp x8,
+  x9, #0, ne`, where x8 was read through x20, comes from `p->id == id && p != nullptr`: with the null test first, clang
+  can't read the member before the branch. The searches of the field objects' manager by an id are written this way.
+- **Floats moved whole** (`tools/lift/fpwidths.py`). `mov v8.16b, v0.16b` doesn't say whether a call gave a float or a
+  double; a variable that is a float on another path (`fmov s8, wzr`) does.
+- **Keys of documents** (`tools/lift/keys.py`, off with `{"keys": False}`). `node.Unk_11063e0("message")` makes an
+  `Unk_112dd40` of the literal on the stack and gives a node that only the next call takes: it's one expression, or
+  the objects get other places on the stack. `{"keys": "chain"}` does the same with a node got by an index. What a
+  member function returns is read from its declaration in `src/`'s headers, where its address is in the comment above.
 - **Loops** (`tools/lift/fors.py`, `{"fors": True}`; `tools/lift/posts.py`, `{"posts": True}`). A
   test before a loop that returns what the loop's end returns is the loop's own:
   a `while`. `v0 + 1` made before the call that gets `v0` is `f(v0++)`.
