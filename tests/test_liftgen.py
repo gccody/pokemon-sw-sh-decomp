@@ -6340,3 +6340,14 @@ def test_test_that_reads_memory_goes_first():
         assert with_joined(row.replace(a, b), 11) == row.replace(a, b)
     other = nested.replace("        return 0;\n    }\n    return 0;", "        return 0;\n    }\n    return 2;")
     assert with_joined(other, 11) == other
+
+
+def test_callee_that_matches_keeps_its_own_options(monkeypatch):
+    """What a caller matched beside may be a callee's text that doesn't match yet."""
+    calls = {0x100: {0x500}, 0x500: {0x600}, 0x600: set()}
+    monkeypatch.setattr(liftgen, "called_addresses", calls.__getitem__)
+    monkeypatch.setattr(liftgen, "ENV", types.SimpleNamespace(
+        by_addr={x - liftgen.BASE: types.SimpleNamespace(status="U", name="") for x in calls}))
+    found = {0x100: {"with": ((0x500, ()),)}, 0x500: {"each": 2, "with": ((0x600, (("flip", 1),)),)}}
+    assert liftgen.besides(found, {}) == {0x100: {0x500}, 0x500: {0x600}}
+    assert found[0x500]["each"] == 2 and found[0x600] == {"flip": 1}
