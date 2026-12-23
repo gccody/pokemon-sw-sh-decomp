@@ -5771,6 +5771,13 @@ def test_result_moved_whole_that_is_a_float():
     assert func.startswith("f32 ") and "f64" not in func
 
 
+def test_float_parameter_that_is_kept_and_returned():
+    # return a0 != nullptr ? h(a0) : a1;, where nothing says that h's result is a float
+    words = [*FRAME_60, 0xFD000FE8, 0x4EA01C08, onto(0xB4000000, 7, 10), bl(8, CALLEE), 0x4EA01C08, 0x4EA81D00, 0xFD400FE8, *UNFRAME_60]
+    text, func = lift(words, ["void*", "f32"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert func.startswith("f32 ") and "f32 Unk_2000(void*);" in text and "f64" not in func
+
+
 def test_hashed_name_made_around_another_store(monkeypatch):
     # f(self, "some_name_of_12");, where the string object's zero was stored before ++self->field_8
     monkeypatch.setitem(globals(), "Env", Text)

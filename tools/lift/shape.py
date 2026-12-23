@@ -13,6 +13,8 @@ small enough to write twice (clang merges the copies again).
 """
 from __future__ import annotations
 
+import re
+
 from collections import defaultdict
 
 from . import argblocks, compares, packed
@@ -1668,6 +1670,10 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             d_set = any(not junk(v, "d0") and v.n not in used for s in d for v in s)
             if {v.w == 16 for s in d for v in s} == {True, False} and any(v.op == "arg" for s in d for v in s):
                 d_set = False           # a loop's vector on one path, the float it began with on another
+        # `mov v0.16b, v8.16b` before the registers are restored: a float that was kept is returned
+        kept = mode == "auto" and any(mn == "mov" and re.fullmatch(r"v0\.16b,? v([89]|1[0-5])\.16b", " ".join(ops))
+                                      for b in rets for _, mn, ops in b.insns)
+        d_set |= kept
         if untailed and mode == "auto" and not d_set and not any(map(self.empty_result, set().union(*x))):
             mode = "x0"
         takes = self.env.own(self.f.addr, self.o.get("plain")).regs()
@@ -1681,7 +1687,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         if mode == "auto":
             if x_set and (self.idle or self.env.returns_nothing(self.f.addr) or any(map(self.empty_result, set().union(*x)))):
                 x_set = x_ok = False        # left over
-            if d_ok and (not x_set or self.only_returned(d, x, junk)):
+            if d_ok and (kept or not x_set or self.only_returned(d, x, junk)):
                 self.ret = "d0"
             elif x_ok:
                 self.ret = "x0"

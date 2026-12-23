@@ -4228,7 +4228,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.shape.table_type and all(v.op == "const" for v in vals):
             return self.shape.table_type
         if any(v.fp for v in vals):
-            known = [v.w for v in vals if v.fp and v.op != "callres"]       # a call leaves d0 as it is, whatever it returns
+            wide = {r: SIZE[t] for r, t in zip(self.own_regs(), self.sig.params) if t in FT.values()}
+            # a call leaves d0 as it is, whatever it returns, and so does a copy of a parameter
+            known = [wide.get(v.imm, v.w) if v.op == "arg" else v.w for v in vals if v.fp and v.op != "callres"]
             return FT[max(known or (v.w for v in vals if v.fp))]
         if any(v.op == "trunc" and v.w == 4 and v.a[0].op == "callres" and v.pc in self.f.widened for v in vals):
             return "u64"        # `mov w0, w0`: a callee's u32, widened

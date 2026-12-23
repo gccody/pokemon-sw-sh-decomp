@@ -15,6 +15,9 @@ def floats(shape, read):
     new = {v.n: v for v in shape.all if v.fp and v.w == 8 and v.vt is None and v.n not in read and (
         v.op == "phi" or v.op == "callres" and shape.env.returned(v.a[0].imm) != "f64")}
 
+    own = shape.env.own(shape.f.addr, shape.o.get("plain"))
+    halves = {r for r, t in zip(own.regs(), ([None] if own.cls and not own.static else []) + own.flat()) if t == "f32"}
+
     def double(v):
         for u in v.uses:
             if u.op == "call":
@@ -24,7 +27,8 @@ def floats(shape, read):
                     return True
             elif u.op != "phi" or u.w == 8 and u.n not in new:
                 return True
-        return v.op == "phi" and any(x.n not in new and x.w != 4 and x.op not in ("undef", "init") for x in v.a)
+        return v.op == "phi" and any(x.n not in new and x.w != 4 and x.op not in ("undef", "init") and not (
+            x.op == "arg" and x.imm in halves) for x in v.a)
     while out := [v for v in new.values() if double(v)]:
         for v in out:
             del new[v.n]

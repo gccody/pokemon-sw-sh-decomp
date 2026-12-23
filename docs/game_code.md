@@ -5067,6 +5067,9 @@ References and what's made to be held by one:
   `{"null_copies": True}`). A copied reference on the way around its count,
   passed on as `mov x0, xzr` where the other way has `mov x0, x25`: the copy
   tests its own pointer, not the one it was copied from.
+- **Floats that are kept and returned** (`returns` in `tools/lift/shape.py`).
+  `mov v0.16b, v8.16b` before the registers are restored: the function returns
+  a `float`, although every value in it is a parameter or a call's result.
 - **Random numbers of a distribution** (`tools/lift/uniform.py`). `ror x, #40 ;
   ror x, #0x1b` is a step of the xoroshiro128+ generator; with `and #0x7f ; cmp
   #0x63 ; b.hi` around it, or a mask made from `clz`, libc++'s
