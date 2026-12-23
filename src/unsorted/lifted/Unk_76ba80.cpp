@@ -75,7 +75,7 @@ u32 Unk_76ba80(u64 a0, u32 a1, u32 a2) {
         void* p0 = Unk_2779b80;
         u32 r0 = Unk_76c560(a1, 0);
         void* p1 = reinterpret_cast<void**>(reinterpret_cast<u8*>(&Unk_2779b80) + 0x168)[a2];
-        u32 r1 = Unk_67d080(p1, r0, p0);
+        u32 r1 = Unk_67d080(static_cast<Unk_23a0ed0*>(p1), r0, p0);
         v0 = r1;
     } else {
         v0 = 0;

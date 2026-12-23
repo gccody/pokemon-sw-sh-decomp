@@ -141,7 +141,7 @@ void Unk_8cd0a0(void* a0, void* a1) {
     Unk_c4ac70_Result_60* p0 = r2->field_60;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_c4ac70_Result_60_48*>(&p0->field_48)->vf2();
-        Unk_67d080(p0, 0x16b, r1);
+        Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p0), 0x16b, r1);
         reinterpret_cast<Unk_c4ac70_Result_60_48*>(&p0->field_48)->vf3();
     } else {
         Unk_67d080(nullptr, 0x16b, r1);

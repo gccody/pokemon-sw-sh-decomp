@@ -36,7 +36,7 @@ void Unk_918980_call(Unk_918980* self) {
     self->field_67c = 0;
     self->field_61d = 0;
     Unk_918f70(self, 0, 0);
-    Unk_919060(self, self->field_61d);
+    Unk_919060(reinterpret_cast<Unk_919060_Self*>(self), self->field_61d);
     self->field_660 = Unk_27d3200;
 }
 

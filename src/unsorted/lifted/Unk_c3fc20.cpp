@@ -537,7 +537,7 @@ u64 Unk_c3fdb0(void* a0) {
                 if (r11 == nullptr) {
                     p0->vf23();
                 }
-                Unk_762950(r11, p0, p6);
+                Unk_762950(reinterpret_cast<Unk_762950_Self*>(r11), p0, p6);
                 r11->field_8 = p0;
                 r11->field_10 = r11;
                 r11->field_18 = 0xb8;

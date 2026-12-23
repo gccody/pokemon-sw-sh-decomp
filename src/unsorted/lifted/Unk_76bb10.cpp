@@ -24,7 +24,7 @@ bool Unk_76bb10(void* a0, u64 a1, u32 a2) {
     }
     u32 r0 = Unk_76c560(static_cast<u32>(a1), 0);
     void* p0 = reinterpret_cast<void**>(&Unk_2779b80 + 0x168)[a2];
-    return Unk_67d080(p0, r0, a0);
+    return Unk_67d080(static_cast<Unk_23a0ed0*>(p0), r0, a0);
 }
 
 // 0x710076bb80
@@ -35,7 +35,7 @@ bool Unk_76bb80(void* a0, u32 a1) {
         if (static_cast<u32>(v0 - 1) <= 9) {
             u32 r1 = Unk_76c560(a1, 0);
             void* p0 = reinterpret_cast<void**>(&Unk_2779b80 + 0x168)[v0];
-            return Unk_67d080(p0, r1, a0);
+            return Unk_67d080(static_cast<Unk_23a0ed0*>(p0), r1, a0);
         }
     }
     return false;

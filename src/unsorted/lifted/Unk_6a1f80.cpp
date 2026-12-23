@@ -92,7 +92,7 @@ u64 Unk_6a1f80(Unk_6a1f70* a0, std::__1::unique_ptr<Unk_6a1f80_Task, Unk_23f4660
                     v2 = v1;
                     return v2;
                 }
-                Unk_6a1d70(self);
+                Unk_6a1d70(reinterpret_cast<Unk_6a1d70_Self*>(self));
                 nn::os::SleepThread(nn::TimeSpan{0x5f5e100});
                 v3 = self->field_60 + 1;
                 self->field_60 = v3;

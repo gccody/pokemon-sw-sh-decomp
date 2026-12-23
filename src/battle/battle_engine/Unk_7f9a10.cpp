@@ -9,7 +9,7 @@ extern const u8 Unk_1f11b6c[5] __attribute__((visibility("hidden")));
 extern const u8 Unk_1f11b71[5] __attribute__((visibility("hidden")));
 extern const u8 Unk_1f11b76[5] __attribute__((visibility("hidden")));
 
-u32 Unk_7f9ac0(u32 rule, u8 arg1, u8 position);
+u32 Unk_7f9ac0(u32 rule, u32 arg1, u8 position);
 
 // 0x71007fa500
 u8 Unk_7fa500(u32 rule, u32 client) {

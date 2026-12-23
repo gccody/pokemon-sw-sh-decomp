@@ -540,7 +540,8 @@ extern u8 Unk_27e0740;
 u64 Unk_e95c40(void* a0, u32 a1, void* a2, void* a3) {
     Unk_e95c40_Self* self = static_cast<Unk_e95c40_Self*>(a0);
     u64* p2_ = static_cast<u64*>(a2);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27d6158)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27d6158)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x120, 8);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -580,7 +581,8 @@ u64 Unk_e95c40(void* a0, u32 a1, void* a2, void* a3) {
 // 0x7100e96510
 u64 Unk_e96510(void* a0, u32 a1) {
     Unk_e96510_Self* self = static_cast<Unk_e96510_Self*>(a0);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e06e8)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e06e8)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x88, 8);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -621,7 +623,8 @@ u64 Unk_e96510(void* a0, u32 a1) {
 u64 Unk_e96650(void* a0, u32 a1, void* a2, void* a3) {
     Unk_e96650_Self* self = static_cast<Unk_e96650_Self*>(a0);
     void** p2_ = static_cast<void**>(a2);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27d6160)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27d6160)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x240, 0x10);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -662,7 +665,8 @@ u64 Unk_e96650(void* a0, u32 a1, void* a2, void* a3) {
 u64 Unk_e967a0(void* a0, u32 a1, void* a2) {
     Unk_e967a0_Self* self = static_cast<Unk_e967a0_Self*>(a0);
     void** p2_ = static_cast<void**>(a2);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27d6178)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27d6178)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0xe80, 0x10);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -702,7 +706,8 @@ u64 Unk_e967a0(void* a0, u32 a1, void* a2) {
 // 0x7100e968f0
 u64 Unk_e968f0(void* a0, u32 a1) {
     Unk_e968f0_Self* self = static_cast<Unk_e968f0_Self*>(a0);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e06f0)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e06f0)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x4d0, 0x10);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -743,7 +748,8 @@ u64 Unk_e968f0(void* a0, u32 a1) {
 u64 Unk_e96a30(void* a0, u32 a1, void* a2) {
     Unk_e96a30_Self* self = static_cast<Unk_e96a30_Self*>(a0);
     void** p2_ = static_cast<void**>(a2);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e06f8)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e06f8)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x180, 0x10);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -783,7 +789,8 @@ u64 Unk_e96a30(void* a0, u32 a1, void* a2) {
 // 0x7100e96b80
 u64 Unk_e96b80(void* a0, u32 a1) {
     Unk_e96b80_Self* self = static_cast<Unk_e96b80_Self*>(a0);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e0700)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e0700)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x410, 0x10);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -823,7 +830,8 @@ u64 Unk_e96b80(void* a0, u32 a1) {
 // 0x7100e96cc0
 u64 Unk_e96cc0(void* a0, u32 a1) {
     Unk_e96cc0_Self* self = static_cast<Unk_e96cc0_Self*>(a0);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e0708)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e0708)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x270, 0x10);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -863,7 +871,8 @@ u64 Unk_e96cc0(void* a0, u32 a1) {
 // 0x7100e96e00
 u64 Unk_e96e00(void* a0, u32 a1) {
     Unk_e96e00_Self* self = static_cast<Unk_e96e00_Self*>(a0);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e0710)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e0710)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x80, 8);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -903,7 +912,8 @@ u64 Unk_e96e00(void* a0, u32 a1) {
 // 0x7100e96f40
 u64 Unk_e96f40(void* a0, u32 a1) {
     Unk_e96f40_Self* self = static_cast<Unk_e96f40_Self*>(a0);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e0718)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e0718)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x190, 8);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -944,7 +954,8 @@ u64 Unk_e96f40(void* a0, u32 a1) {
 u64 Unk_e97080(void* a0, u32 a1, void* a2) {
     Unk_e97080_Self* self = static_cast<Unk_e97080_Self*>(a0);
     void** p2_ = static_cast<void**>(a2);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e0720)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e0720)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0x60, 8);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -985,7 +996,8 @@ u64 Unk_e97080(void* a0, u32 a1, void* a2) {
 u64 Unk_e9b2f0(void* a0, u32 a1, void* a2) {
     Unk_e9b2f0_Self* self = static_cast<Unk_e9b2f0_Self*>(a0);
     void** p2_ = static_cast<void**>(a2);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e0738)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e0738)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0xa0, 8);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;
@@ -1098,7 +1110,8 @@ u64 Unk_e9be30(void* a0, void* a1) {
 // 0x7100e9c3a0
 u64 Unk_e9c3a0(void* a0, u32 a1) {
     Unk_e9c3a0_Self* self = static_cast<Unk_e9c3a0_Self*>(a0);
-    Unk_e937c0(Unk_27d92f8, reinterpret_cast<u64*>(&Unk_27e0740)[static_cast<s32>(a1)]);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               reinterpret_cast<u64*>(&Unk_27e0740)[static_cast<s32>(a1)]);
     void* r0 = self->vf2(0xc90, 0x10);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r1->field_80;

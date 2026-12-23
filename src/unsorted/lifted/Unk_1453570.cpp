@@ -248,7 +248,7 @@ void Unk_1453570(u64 a0, void* a1, u64 a2, u32 a3) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1453570_Result_48*>(&r0->field_48)->vf2();
     }
-    *p1_ = Unk_67d080(r0, v0, reinterpret_cast<void*>(a0));
+    *p1_ = Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(r0), v0, reinterpret_cast<void*>(a0));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1453570_Result_48*>(&r0->field_48)->vf3();
     }
@@ -342,7 +342,7 @@ void Unk_1453e30(void* a0, void* a1, void* a2, u32 a3) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1453e30_Result_48*>(&r0->field_48)->vf2();
     }
-    *p1_ = Unk_67d080(r0, a3, a0);
+    *p1_ = Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(r0), a3, a0);
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1453e30_Result_48*>(&r0->field_48)->vf3();
     }

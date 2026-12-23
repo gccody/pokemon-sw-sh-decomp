@@ -1325,10 +1325,10 @@ void Unk_12c1a10(void* a0, u32 a1, u64 a2, void* a3) {
     Unk_12c1a10_Self_2b0_2e8* p2 = p1->field_2e8;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_12c1a10_Self_2b0_2e8_48*>(&p2->field_48)->vf2();
-        Unk_67d080(p0, a1, p2);
+        Unk_67d080(static_cast<Unk_23a0ed0*>(p0), a1, p2);
         reinterpret_cast<Unk_12c1a10_Self_2b0_2e8_48*>(&p2->field_48)->vf3();
     } else {
-        Unk_67d080(p0, a1, nullptr);
+        Unk_67d080(static_cast<Unk_23a0ed0*>(p0), a1, nullptr);
     }
     reinterpret_cast<Unk_12c1a10_Self_2b0_48*>(&p1->field_48)->vf3();
     Unk_12c1a10_Self_2b0* p3 = self->field_2b0;

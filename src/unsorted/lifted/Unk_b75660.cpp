@@ -1215,7 +1215,7 @@ void Unk_b7ec90(void* a0, void* a1) {
     if (self->field_78 != 0) {
         return;
     }
-    Unk_b7ecd0(self, a1);
+    Unk_b7ecd0(reinterpret_cast<Unk_b7ecd0_Self*>(self), static_cast<Unk_b7ecd0_Arg1*>(a1));
     self->field_78 = 1;
 }
 

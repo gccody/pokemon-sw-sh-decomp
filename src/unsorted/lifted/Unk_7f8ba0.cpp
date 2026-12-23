@@ -16,7 +16,7 @@ struct Unk_7f8bd0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_7f8bd0_Self, field_8, 0x8);
 u64 Unk_ead110();
-u32 Unk_7f9ac0(u32, u8, u8);
+u32 Unk_7f9ac0(u32, u32, u8);
 u8 Unk_7fa500(u32, u32);
 
 // 0x71007f8ba0

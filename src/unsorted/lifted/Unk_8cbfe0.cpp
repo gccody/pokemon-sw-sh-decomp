@@ -121,7 +121,7 @@ void Unk_8cbfe0(void* a0, u16 a1, void* a2) {
         reinterpret_cast<Unk_27d17f8_Data_30_60_48*>(&p3->field_48)->vf2();
     }
     void* p4 = Unk_27d17f8.field_18;
-    Unk_67d080(p3, static_cast<u16>(v5), p4);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p3), static_cast<u16>(v5), p4);
     if (p3 != nullptr) {
         reinterpret_cast<Unk_27d17f8_Data_30_60_48*>(&p3->field_48)->vf3();
     }

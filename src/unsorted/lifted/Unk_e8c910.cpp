@@ -1263,7 +1263,8 @@ u64 Unk_e90930(void* a0, void* a1) {
 // 0x7100e93680
 u64 Unk_e93680(void* a0, u32 a1) {
     s64 v0 = static_cast<s64>(static_cast<s32>(a1)) << 3;
-    Unk_e937c0(Unk_27d92f8, *reinterpret_cast<u64*>(&Unk_27e06b8 + v0));
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               *reinterpret_cast<u64*>(&Unk_27e06b8 + v0));
     Unk_e93680_Local60 l0 = Unk_e938f0(a0);
     Unk_e93680_Local60_0* p0 = l0.field_0;
     p0->field_8 = a0;
@@ -1304,7 +1305,8 @@ u64 Unk_e93680(void* a0, u32 a1) {
 // 0x7100e94540
 u64 Unk_e94540(void* a0, u32 a1) {
     s64 v0 = static_cast<s64>(static_cast<s32>(a1)) << 3;
-    Unk_e937c0(Unk_27d92f8, *reinterpret_cast<u64*>(&Unk_27e06a8 + v0));
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               *reinterpret_cast<u64*>(&Unk_27e06a8 + v0));
     Unk_e94540_Local60 l0 = Unk_e94680(a0);
     Unk_e94540_Local60_0* p0 = l0.field_0;
     p0->field_8 = a0;
@@ -1345,7 +1347,8 @@ u64 Unk_e94540(void* a0, u32 a1) {
 // 0x7100e94d40
 u64 Unk_e94d40(void* a0, u32 a1) {
     s64 v0 = static_cast<s64>(static_cast<s32>(a1)) << 3;
-    Unk_e937c0(Unk_27d92f8, *reinterpret_cast<u64*>(&Unk_27e06a0 + v0));
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               *reinterpret_cast<u64*>(&Unk_27e06a0 + v0));
     Unk_e94d40_Local60 l0 = Unk_e94e70(a0);
     Unk_e94d40_Local60_0* p0 = l0.field_0;
     p0->field_8 = a0;
@@ -1487,7 +1490,8 @@ void Unk_e951a0(void* a0) {
 // 0x7100e95560
 u64 Unk_e95560(void* a0, u32 a1) {
     s64 v0 = static_cast<s64>(static_cast<s32>(a1)) << 3;
-    Unk_e937c0(Unk_27d92f8, *reinterpret_cast<u64*>(&Unk_27e0698 + v0));
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               *reinterpret_cast<u64*>(&Unk_27e0698 + v0));
     Unk_e95560_Local60 l0 = Unk_e95690(a0);
     Unk_e95560_Local60_0* p0 = l0.field_0;
     p0->field_8 = a0;
@@ -1739,7 +1743,7 @@ u64 Unk_e95d90(void* a0, u32 a1, void* a2) {
     Unk_27d92f8_Data_0* p0 = Unk_27d92f8;
     s64 v0 = static_cast<s64>(static_cast<s32>(a1)) << 3;
     u64 v1 = *reinterpret_cast<u64*>(&Unk_27e06e0 + v0);
-    Unk_e937c0(p0, v1);
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(p0), v1);
     Unk_e95d90_Local70 l0 = Unk_e95eb0(a0, a2);
     Unk_e95d90_Local70_0* p1 = l0.field_0;
     p1->field_8 = a0;

@@ -962,11 +962,13 @@ bool Unk_a96870(void* a0, u32 a1) {
     Unk_a96870_Self* self = static_cast<Unk_a96870_Self*>(a0);
     bool v0;
     if (a1 == 1) {
-        Unk_aa4440(self, &Unk_1f1fdd0, 2, 0x86c11712cabdfe94, false, false);
+        Unk_aa4440(reinterpret_cast<Unk_aa4440_Self*>(self), &Unk_1f1fdd0, 2, 0x86c11712cabdfe94,
+                   false, false);
         v0 = true;
     } else {
         if (Unk_aab070(self, 0)) {
-            Unk_aa4440(self, &Unk_1f1fdb0, 2, 0x86c11812cabe0047, false, false);
+            Unk_aa4440(reinterpret_cast<Unk_aa4440_Self*>(self), &Unk_1f1fdb0, 2,
+                       0x86c11812cabe0047, false, false);
             v0 = true;
         } else {
             v0 = false;

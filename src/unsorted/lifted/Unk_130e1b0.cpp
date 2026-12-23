@@ -225,7 +225,7 @@ void Unk_1313ef0(void* a0, u32 a1, void* a2) {
 // 0x7101313fa0
 void Unk_1313fa0(void* a0, u32 a1, void* a2, u32 a3) {
     Unk_1313fa0_Self* self = static_cast<Unk_1313fa0_Self*>(a0);
-    u16 r0 = Unk_67d080(a2, a3, self->field_170);
+    u16 r0 = Unk_67d080(static_cast<Unk_23a0ed0*>(a2), a3, self->field_170);
     if (self->field_198 <= a1) {
         return;
     }

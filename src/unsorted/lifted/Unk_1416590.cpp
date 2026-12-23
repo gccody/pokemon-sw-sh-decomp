@@ -187,9 +187,9 @@ u64 Unk_1416590(void* a0) {
     bool r2 = Unk_13575e0_check(reinterpret_cast<const Unk_13575e0*>(p6));
     void* p7 = Unk_24ba608;
     if (r2) {
-        Unk_ea3b30(p7);
+        Unk_ea3b30(static_cast<Unk_ea3b30_Self*>(p7));
     } else {
-        Unk_ea3c00(p7);
+        Unk_ea3c00(static_cast<Unk_ea3c00_Self*>(p7));
     }
     Unk_23a8100* p8 = reinterpret_cast<Unk_23a8100*>(Unk_24ba4f0->field_108);
     Unk_5cfad0_Literal l1;

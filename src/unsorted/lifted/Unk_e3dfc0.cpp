@@ -102,7 +102,7 @@ void Unk_e3e000(void* a0, void* a1, u32 a2, u64 a3) {
         return;
     }
     reinterpret_cast<Unk_e3e000_Arg1_0_60_48*>(&p2->field_48)->vf2();
-    Unk_67d080(p2, static_cast<u32>(a3), self->field_a0);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p2), static_cast<u32>(a3), self->field_a0);
     p1 = reinterpret_cast<Unk_e3e000_Arg1_0_60_48*>(&p2->field_48);
     p1->vf3();
     self->field_68->vf10(self->field_a0);

@@ -62,7 +62,7 @@ void Unk_6a0ab0() {
     if (p4 == nullptr) {
         return;
     }
-    Unk_6cdef0(Unk_6a1d70(p4));
+    Unk_6cdef0(Unk_6a1d70(static_cast<Unk_6a1d70_Self*>(p4)));
 }
 
 // 0x71006a0d40

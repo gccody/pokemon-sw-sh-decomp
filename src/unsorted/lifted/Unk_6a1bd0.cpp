@@ -96,7 +96,7 @@ void Unk_6a1bd0(void* a0) {
                 if (p5 == nullptr || p5->field_f8 == 0) {
                     break;
                 }
-                Unk_6a1d70(self);
+                Unk_6a1d70(reinterpret_cast<Unk_6a1d70_Self*>(self));
                 nn::os::SleepThread(nn::TimeSpan{0x5f5e100});
                 u32 v1 = self->field_60 + 1;
                 self->field_60 = v1;

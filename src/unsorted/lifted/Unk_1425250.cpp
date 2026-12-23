@@ -219,7 +219,7 @@ void Unk_1428f70(void* a0) {
     } else {
         p5 = nullptr;
     }
-    Unk_14246b0(p5);
+    Unk_14246b0(static_cast<Unk_14246b0_Self*>(p5));
     Unk_1428f70_Self_68* p6 = self->field_68;
     void* p7;
     if (p6 == nullptr) {
