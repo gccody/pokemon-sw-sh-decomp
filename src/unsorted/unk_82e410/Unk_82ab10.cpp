@@ -20,7 +20,7 @@ Unk_7ee6b0* Unk_7ecc90(Unk_7ecc90_Con* self, u8 pokeId);
 Unk_7fc430_Party* Unk_7ed1a0(Unk_7ecc90_Con* self, u32 client);
 const Unk_7ee6b0* Unk_7ed6f0(const Unk_7ecc90_Con* self, u8 client, u8 index);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
-u8 Unk_803600(void* self, u8 pokeId);
+u32 Unk_803600(void* self, u8 pokeId);
 // Placeholder names whose types came from callers that pass a u32 through.
 void Unk_7cc000(void* self, u8 pokeId);
 void Unk_7cbf80(void* self, u8 pokeId, u8 otherId);
@@ -50,13 +50,13 @@ const Unk_7ee6b0* Unk_82ab40(const Unk_23acc98* self, u8 client, u8 index) {
 }
 
 // 0x710082ab70
-u8 Unk_82ab70(const Unk_23acc98* self, const Unk_7ee6b0* poke) {
+u32 Unk_82ab70(const Unk_23acc98* self, const Unk_7ee6b0* poke) {
     u8 pokeId = Unk_7ee6b0_getField7d(poke);
     return Unk_803600(Unk_82ab10_Fielda8(self), pokeId);
 }
 
 // 0x710082abb0
-u8 Unk_82abb0(void* self, u8 index) {
+u32 Unk_82abb0(void* self, u8 index) {
     return Unk_803600(Unk_82ab10_Fielda8(self), index);
 }
 

@@ -84,22 +84,22 @@ bool Unk_81bba0(u32 id) {
     return true;
 }
 
+// The byte that a variable's value or an argument is used as.
+static inline u8 Unk_81bd40_Byte(u32 value) {
+    return value;
+}
+
 // 0x710081bd40
-// NON_MATCHING: the original compares in 8 bits (cmp uxtb) and zero-extends
-// count only for its call; here the zero-extension is shared. A u8-returning
-// getter gives the compare, not the rest
-void Unk_81bd40(const Unk_819600_Self* self, u8 pokeId, u8 count, u8 value) {
-    u8 current = Unk_7e9830(self->field_30, 0x61);
-    if (current < count) {
+void Unk_81bd40(const Unk_819600_Self* self, u8 pokeId, u32 count, u8 value) {
+    if (Unk_81bd40_Byte(Unk_7e9830(self->field_30, 0x61)) < Unk_81bd40_Byte(count)) {
         Unk_7e97b0(self->field_30, 4, pokeId);
-        Unk_7e97b0(self->field_30, 0x61, count);
+        Unk_7e97b0(self->field_30, 0x61, static_cast<u8>(count));
         Unk_7e97b0(self->field_30, 0x62, value);
     }
 }
 
 // 0x710081bc20
-// NON_MATCHING: Unk_81bd40's zero-extensions (see there).
-void Unk_81bc20(void* arg, u64 pokeId, u32 count, u32 value) {
+void Unk_81bc20(void* arg, u32 pokeId, u32 count, u32 value) {
     const Unk_819600_Self* self = static_cast<const Unk_819600_Self*>(arg);
     if (Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(self->field_0)) == 0)
         return;

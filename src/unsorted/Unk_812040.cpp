@@ -79,7 +79,7 @@ void Unk_8121b0(const Unk_811d90_Self* self, u8 arg1, u32 arg2, u32 arg3) {
 // NON_MATCHING: the original passes `value` on as it got it (a u32), but the
 // name callers use, _Z10Unk_8121d0Pvh, makes it a u8, which is zero-extended.
 // 0x71008121d0
-void Unk_8121d0(void* self, u8 value) {
+void Unk_8121d0(void* self, u32 value) {
     Unk_8150c0(static_cast<const Unk_811d90_Self*>(self)->field_18, 0xa9, value);
 }
 

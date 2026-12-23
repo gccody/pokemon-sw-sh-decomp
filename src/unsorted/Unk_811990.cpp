@@ -6,8 +6,8 @@
 void Unk_816320(u64, u16, ...);
 void Unk_817de0(const Unk_8139c0_Self* self);
 
-void Unk_817e00(const Unk_8139c0_Self* self, u8 pokeId);
-void Unk_817e30(const Unk_8139c0_Self* self, u8 pokeId);
+void Unk_817e00(const Unk_8139c0_Self* self, u32 pokeId);
+void Unk_817e30(const Unk_8139c0_Self* self, u32 pokeId);
 void Unk_817e90(const Unk_8139c0_Self* self, u8 arg1, u8 arg2);
 void Unk_817ed0(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_817f00(const Unk_8139c0_Self* self, u8 pokeId);
@@ -93,15 +93,15 @@ void Unk_811c90(const Unk_811d90_Self* self) {
 }
 
 // 0x7100811cc0
-void Unk_811cc0(const Unk_811d90_Self* self, u8 pokeId) {
+void Unk_811cc0(const Unk_811d90_Self* self, u32 pokeId) {
     Unk_817e00(self->field_20, pokeId);
-    Unk_8150c0(self->field_18, 0x66, pokeId);
+    Unk_8150c0(self->field_18, 0x66, static_cast<u8>(pokeId));
 }
 
 // 0x7100811d00
-void Unk_811d00(const Unk_811d90_Self* self, u8 pokeId) {
+void Unk_811d00(const Unk_811d90_Self* self, u32 pokeId) {
     Unk_817e30(self->field_20, pokeId);
-    Unk_8150c0(self->field_18, 0x67, pokeId);
+    Unk_8150c0(self->field_18, 0x67, static_cast<u8>(pokeId));
 }
 
 // 0x7100811d40

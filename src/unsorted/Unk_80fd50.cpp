@@ -9,7 +9,7 @@ u32 Unk_7f8b70_get(const Unk_7f8b70* self);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 u64 Unk_7ef750(const Unk_7ee6b0* self, u32 index);
 void Unk_816320(u64 que, u16 id, ...);
-void Unk_80fb90(void* self, void* object, u32 amount, u32 arg3, u32 arg4, u32 notify);
+void Unk_80fb90(void* self, void* object, u32 amount, u32 arg3, u32 arg4, bool notify);
 
 // 0x710080fd50
 void Unk_80fd50(const Unk_811d90_Self* self, Unk_7ee6b0* poke, u32 amount) {

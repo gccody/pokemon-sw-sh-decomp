@@ -102,7 +102,7 @@ u64 Unk_82ab10(void* self, u8 index);
 inline void* Unk_23acc98_Object(Unk_23acc98* self, u8 index) {
     return reinterpret_cast<void*>(Unk_82ab10(self, index));
 }
-u8 Unk_82abb0(void* self, u8 index);
+u32 Unk_82abb0(void* self, u8 index);
 
 // What they return: a flag (most only set it) and a value.
 struct Unk_23acc98_Result {
@@ -124,7 +124,7 @@ void Unk_82ec20(Unk_23aceb8* self, Unk_23acc98_Result& result, const Unk_82ec20_
 struct Unk_82ee70_Arg {
     void* field_0;
     u16 field_8;
-    u8 field_a;
+    bool field_a;
 };
 PKMN_OFFSET_ASSERT(Unk_82ee70_Arg, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_82ee70_Arg, field_a, 0xa);

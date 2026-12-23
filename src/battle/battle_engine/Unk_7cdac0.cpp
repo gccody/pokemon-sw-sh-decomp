@@ -1242,7 +1242,6 @@ static inline bool Unk_7cdac0_Waiting(const Unk_7cdac0_Self* self) {
 }
 
 // 0x71007d92f0
-// NON_MATCHING: the return blocks are merged differently
 bool Unk_7d92f0(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
     if (!Unk_7cdac0_Waiting(self)) {
         u32 step = *seq;
@@ -1254,14 +1253,14 @@ bool Unk_7d92f0(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
         }
         if (step != 1)
             return false;
-        if (!Unk_7cdac0_GetView(self)->vf61())
+        Unk_7cdac0_View* view = Unk_7cdac0_GetView(self);
+        if (!view->vf61())
             return false;
     }
     return true;
 }
 
 // 0x71007d9530
-// NON_MATCHING: the return blocks are merged differently
 bool Unk_7d9530(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
     if (!Unk_7cdac0_Waiting(self)) {
         u32 step = *seq;
@@ -1273,7 +1272,8 @@ bool Unk_7d9530(Unk_7cdac0_Self* self, u32* seq, const u32* args) {
         }
         if (step != 1)
             return false;
-        if (!Unk_7cdac0_GetView(self)->vf61())
+        Unk_7cdac0_View* view = Unk_7cdac0_GetView(self);
+        if (!view->vf61())
             return false;
     }
     return true;

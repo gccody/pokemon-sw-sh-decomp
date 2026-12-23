@@ -96,9 +96,11 @@ u32 Unk_23a7b38::Unk_781880() const {
 }
 
 // 0x71007818e0
-u8 Unk_23a7b38::Unk_7818e0() const {
-    u8 value = Unk_Root()->Get<u8>(18, 0);
-    return value == 101 ? 100 : value;
+u32 Unk_23a7b38::Unk_7818e0() const {
+    u32 value = Unk_Root()->Get<u8>(18, 0);
+    if (value == 101)
+        return 100;
+    return value;
 }
 
 // 0x7100781940

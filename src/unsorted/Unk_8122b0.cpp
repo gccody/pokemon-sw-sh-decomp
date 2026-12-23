@@ -86,18 +86,20 @@ void Unk_8123d0(const Unk_811d90_Self* self, Unk_8123d0_Arg* arg) {
 
 // NON_MATCHING: Unk_816500 is variadic; the original passes only the arguments
 // each command uses, and loads the two halfwords in the other order.
+// Replaces the command at `pos` of the queue: `id` is its first value.
+template <class... Args>
+static inline void Unk_812420_Set(u64 que, u16 id, u16 pos, u16 command, Args... args) {
+    Unk_816500(reinterpret_cast<void*>(que), pos, command, id, args...);
+}
+
 // 0x7100812420
 void Unk_812420(const Unk_811d90_Self* self, const Unk_8123d0_Arg* arg) {
-    if (arg->field_4) {
-        Unk_816500(reinterpret_cast<void*>(self->field_18), arg->field_6, 0xb6, arg->field_0, 0, 0,
-                   0, 0);
-    }
-    Unk_816500(reinterpret_cast<void*>(self->field_18), arg->field_8, 0x96, arg->field_0,
-               Unk_786d90(arg->field_2), 0, 0, 0);
-    if (arg->field_4) {
-        Unk_816500(reinterpret_cast<void*>(self->field_18), arg->field_a, 0xb7, arg->field_0, 0, 0,
-                   0, 0);
-    }
+    if (arg->field_4)
+        Unk_812420_Set(self->field_18, arg->field_0, arg->field_6, 0xb6);
+    bool flag = Unk_786d90(arg->field_2);
+    Unk_812420_Set(self->field_18, arg->field_0, arg->field_8, 0x96, flag);
+    if (arg->field_4)
+        Unk_812420_Set(self->field_18, arg->field_0, arg->field_a, 0xb7);
 }
 
 // 0x71008124b0

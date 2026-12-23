@@ -108,10 +108,6 @@ static inline u8 Unk_81b610_Target(const Unk_819600_Self* self, u8 index) {
 }
 
 // 0x710081b610
-// NON_MATCHING: Unk_7e9830's label is a u16 (as in Unk_81ad70): declared so,
-// the index is zero-extended at each use as in the original; the loop's latch
-// is still i < count where the original tests i != count. Unk_7ef2b0 is
-// named without the Pokemon it's given
 u32 Unk_81b610(const Unk_819600_Self* self, u8 pokeId) {
     if (Unk_7e9830(self->field_30, 3) != pokeId)
         return 0;
@@ -120,8 +116,9 @@ u32 Unk_81b610(const Unk_819600_Self* self, u8 pokeId) {
     for (u32 i = 0; i < count; i++) {
         u8 target = Unk_81b610_Target(self, i);
         if (target == 0x1f)
-            return 0;
-        total += Unk_7ef2b0_call(Unk_7ed1e0(Unk_81b200_Con(self), target));
+            continue;
+        bool counts = Unk_7ef2b0_call(Unk_7ed1e0(Unk_81b200_Con(self), target));
+        total += counts;
     }
     return total;
 }
