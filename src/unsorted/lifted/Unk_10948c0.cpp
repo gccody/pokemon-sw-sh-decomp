@@ -135,9 +135,6 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
     Unk_239a418();
     u8 _58[0x8];
 };
-struct Unk_New {
-    Unk_10948c0_Result* Unk_10948c0(void*);
-};
 struct Unk_23a2b20 {
     virtual void vf0();
     virtual void vf1();
@@ -203,7 +200,7 @@ inline void Unk_10948c0_Make(Unk_10948c0_Result* r0) {
 }
 
 // 0x71010948c0
-Unk_10948c0_Result* Unk_New::Unk_10948c0(void* a0) {
+Unk_10948c0_Result* Unk_10948c0(void* /*unused*/, void* a0) {
     Unk_10948c0_Arg1* p1_ = static_cast<Unk_10948c0_Arg1*>(a0);
     Unk_10948c0_Result* r0;
     {

@@ -148,7 +148,7 @@ struct Unk_f471e0_Self {
     virtual void vf1();
     virtual Unk_239a418_Ref<void> vf2();
 };
-bool Unk_10ade50(u32, void*, void*);
+bool Unk_10ade50(bool, void*, void*);
 void Unk_f48e70_call(const Unk_f48e70*) __attribute__((visibility("hidden")));
 void Unk_f48e90_call(Unk_f48e90*) __attribute__((visibility("hidden")));
 void Unk_f48ed0_call(const Unk_f48ed0*, Unk_f48ed0_arg1*) __attribute__((visibility("hidden")));
@@ -157,7 +157,7 @@ void Unk_f48f30_call(const Unk_f48f30*) __attribute__((visibility("hidden")));
 void Unk_f48f70_call(Unk_f48f70*) __attribute__((visibility("hidden")));
 void Unk_f48fb0_call(const Unk_f48fb0*, Unk_f48fb0_arg1*) __attribute__((visibility("hidden")));
 void Unk_f48fe0_call(const Unk_f48fe0*, Unk_f48fe0_arg1*) __attribute__((visibility("hidden")));
-bool Unk_10ad610(u64, void*, void*, u32, u32);
+bool Unk_10ad610(u64, void*, void*, bool, bool);
 void Unk_f48ad0_call(const Unk_f48ad0*) __attribute__((visibility("hidden")));
 void Unk_f48af0_call(Unk_f48af0*) __attribute__((visibility("hidden")));
 void Unk_f48b30_call(const Unk_f48b30*, Unk_f48b30_arg1*) __attribute__((visibility("hidden")));
