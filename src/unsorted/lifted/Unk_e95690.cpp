@@ -309,7 +309,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_e957d0(void*);
 extern u32 Unk_2771620;
-void Unk_e96210(void*, void*, u64, void*, u64, void*);
+struct Unk_e96210_Element;
+void Unk_e96210(void*, void*, u64, Unk_e96210_Element*, u64, void*);
 
 // 0x7100e95690
 Unk_e95690_Return Unk_e95690(void* a0) {
@@ -415,7 +416,8 @@ Unk_e95eb0_Return Unk_e95eb0(void* a0, void* a1) {
     r0->field_d8 = 0;
     r0->field_e0 = 0;
     Unk_e96210(p2, p1->vf2(0x2000, 8), 0x400,
-               reinterpret_cast<void*>(r0->field_d0 + (r0->field_d8 << 3)), 0, nullptr);
+               reinterpret_cast<Unk_e96210_Element*>(r0->field_d0 + (r0->field_d8 << 3)), 0,
+               nullptr);
     r0->field_48 = v1;
     result.field_0 = r0;
     result.field_8 = self;

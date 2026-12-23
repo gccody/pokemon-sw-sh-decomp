@@ -11,9 +11,29 @@ struct Unk_23d0eb0 {
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-// The type 0x71027d8740: its getter is out of line.
-struct Unk_27d8740 {
+struct Unk_27d8528 {
     static const Unk_239a418_Type* Unk_GetType();
+};
+struct Unk_27d85b8 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27d8528::Unk_GetType());
+        return &type;
+    }
+};
+struct Unk_23d0db0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27d85b8::Unk_GetType());
+        return &type;
+    }
+};
+// The type 0x71027d8740.
+// 0x7100b6e8c0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
+struct Unk_27d8740 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23d0db0::Unk_GetType());
+        return &type;
+    }
 };
 
 // vtable 0x71023d1358: a type getter in its slot 6, whose class

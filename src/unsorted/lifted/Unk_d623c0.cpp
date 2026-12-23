@@ -91,7 +91,35 @@ struct Unk_d623c0_Local60_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d623c0_Local60_18, field_48, 0x48);
-Unk_239a418_Type* Unk_d626f0();
+struct Unk_27771d8 {
+    static Unk_239a418_Type* Unk_GetType();
+};
+struct Unk_27771c8 {
+    static Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
+};
+struct Unk_23dc940 {
+    static Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771c8::Unk_GetType());
+        return &type;
+    }
+};
+struct Unk_27dcbe0 {
+    static Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23dc940::Unk_GetType());
+        return &type;
+    }
+};
+// 0x7100d626f0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
+struct Unk_23ead78 {
+    static Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27dcbe0::Unk_GetType());
+        return &type;
+    }
+};
 void Unk_794040(void*, void*);
 
 // 0x7100d623c0
@@ -111,7 +139,7 @@ void Unk_d623c0(void* a0, void* a1) {
     void* p2 = p1_->field_8;
     Unk_d623c0_S0* p4;
     if (p1 != nullptr) {
-        Unk_d623c0_S0* p3 = Unk_LockWith<Unk_d623c0_S0, Unk_d626f0>(p1);
+        Unk_d623c0_S0* p3 = Unk_LockWith<Unk_d623c0_S0, Unk_23ead78::Unk_GetType>(p1);
         p4 = p3;
     } else {
         p4 = nullptr;

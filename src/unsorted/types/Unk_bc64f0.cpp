@@ -6,9 +6,14 @@
 
 #include "gflib3/Unk_239a418.h"
 
-// The type 0x7102774038: its getter is out of line.
+// The type 0x7102774038.
+// 0x7100e9e9a0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
 struct Unk_2399590 {
-    static const Unk_239a418_Type* Unk_GetType();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
 };
 
 // The type 0x7102777228: its getter is out of line.

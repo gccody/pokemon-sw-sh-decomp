@@ -92,7 +92,8 @@ struct Unk_27791c0 {
         return &type;
     }
 };
-void Unk_6ce870(void*, void*, u64, void*, u64, void*);
+struct Unk_6ce870_Element;
+void Unk_6ce870(void*, void*, u64, Unk_6ce870_Element*, u64, void*);
 
 // 0x71006ce110
 Unk_23a45c8::Unk_23a45c8(Unk_239a418_Allocator* a0, const char*) : Unk_239a418() {
@@ -107,8 +108,8 @@ Unk_23a45c8::Unk_23a45c8(Unk_239a418_Allocator* a0, const char*) : Unk_239a418()
     field_f0 = 0;
     field_f8 = 0;
     field_100 = 0;
-    Unk_6ce870(&field_b0, p1_->vf2(0x40, 8), 8, reinterpret_cast<void*>(field_f0 + (field_f8 << 3)),
-               0, nullptr);
+    Unk_6ce870(&field_b0, p1_->vf2(0x40, 8), 8,
+               reinterpret_cast<Unk_6ce870_Element*>(field_f0 + (field_f8 << 3)), 0, nullptr);
     field_110 = 0;
 }
 

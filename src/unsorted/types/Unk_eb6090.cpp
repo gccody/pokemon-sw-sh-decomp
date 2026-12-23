@@ -11,9 +11,20 @@ struct Unk_23f65d0 {
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-// The type 0x71027f0448: its getter is out of line.
+struct Unk_23c0390 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+};
+// The type 0x71027f0448.
+// 0x71013fb3f0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
 struct Unk_2441f08 {
-    static const Unk_239a418_Type* Unk_GetType();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23c0390::Unk_GetType());
+        return &type;
+    }
 };
 
 // The type 0x71027e05b0.

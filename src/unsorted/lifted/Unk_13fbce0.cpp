@@ -191,7 +191,8 @@ PKMN_OFFSET_ASSERT(Unk_13fc2d0_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_13fc2d0_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_13fc2d0_Self, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(Unk_13fc2d0_Self, field_f8, 0xf8);
-void Unk_13fc550(void*, void*, u64, void*, u64, void*);
+struct Unk_13fc550_Element;
+void Unk_13fc550(void*, void*, u64, Unk_13fc550_Element*, u64, void*);
 void Unk_66efd0_update(Unk_66efd0*, u32);
 void Unk_13fc750(void*, void*);
 inline Unk_2437048_Base::Unk_2437048_Base(void* a0) : Unk_239a418() {
@@ -217,7 +218,9 @@ Unk_2437048::Unk_2437048(void* a0, void* a1, u32 a2) : Unk_2437048_Base(a0) {
     field_100 = 0;
     if (a2 != 0) {
         Unk_13fc550(p0, p1_->vf2(static_cast<u64>(a2) << 3, 8), static_cast<u64>(a2),
-                    static_cast<Unk_Stride<0x8>*>(field_f0) + field_f8, 0, nullptr);
+                    reinterpret_cast<Unk_13fc550_Element*>(static_cast<Unk_Stride<0x8>*>(field_f0) +
+                                                           field_f8),
+                    0, nullptr);
     }
     u64 v0 = *p2_;
     *p2_ = 0;

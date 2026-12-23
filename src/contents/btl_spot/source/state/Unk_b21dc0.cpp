@@ -134,7 +134,9 @@ public:
 
 // What that handle counts: the object the state's app keeps, and the type
 // getter it's tested with, out of line.
-const Unk_239a418_Type* Unk_afa5a0();
+struct Unk_23c8b68 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
 
 // The object's optional values (+0x18f8).
 Unk_23ce230_Optional<Unk_23ce230_998> Unk_abb780(const Unk_abb7d0* self);
@@ -158,7 +160,7 @@ static inline const Unk_abb7d0* Unk_b21dc0_AsObject(Unk_239a418_Handle* handle) 
         return nullptr;
     Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
     const Unk_239a418_Type* type = object->vf_type();
-    const Unk_239a418_Type* kind = Unk_afa5a0();
+    const Unk_239a418_Type* kind = Unk_23c8b68::Unk_GetType();
     for (; type != nullptr; type = type->field_0)
         if (type == kind)
             return reinterpret_cast<const Unk_abb7d0*>(static_cast<Unk_239a418*>(object));

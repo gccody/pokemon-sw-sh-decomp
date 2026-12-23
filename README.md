@@ -81,7 +81,7 @@ source matches **both** games. Details are in [docs/versions.md](docs/versions.m
 
 [`data/areas.csv`](data/areas.csv) maps address ranges to libraries and
 subsystems. That lets work be split further. It keeps third-party code (PhysX
-3.4.2, YEBIS 3, Wwise, Protocol Buffers 3.0.0, Lua, sol2, NEX, Pia,
+3.4.2, YEBIS 3, Wwise, Protocol Buffers 3.0.0, FlatBuffers, Lua, sol2, NEX, Pia,
 NintendoWare, nn SDK) apart from Game Freak code, and Game Freak's own
 libraries (gflib3, gflnet3) apart from the game ([docs/game_code.md](docs/game_code.md)).
 The map is a first approximation built from string evidence, so refine it

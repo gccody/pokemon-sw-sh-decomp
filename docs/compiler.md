@@ -2682,6 +2682,44 @@ python tools/compiler_sweep.py --compiler toolchain/candidates/clang-7.0.1 --var
 diff <(tr -d '\r' < toolchain/candidates/download/miniz/miniz.c) lib/miniz/miniz.c   # the 3 YEBIS lines
 ```
 
+## FlatBuffers
+
+**Result: Game Freak's code writes tables with the header-only
+`FlatBufferBuilder` of FlatBuffers v1.10.0 or v1.11.0, built with clang 7.0.1
+and the game's global flags. `lib/flatbuffers` has v1.10.0's three runtime
+headers, unchanged (Apache 2.0).**
+
+The builder's functions are instantiated in several Game Freak TUs, and the
+linker kept the first copy of each: most follow `0x7100c5b1b0` (4,976 bytes,
+which writes a whole file: `reallocate`, `EndTable`, `CreateString`,
+`StartVector`, `Finish`, `AddStruct`, `PushElement<s32>`/`<u32>`,
+`AddElement<f32>`), `AddElement<u64>` follows `0x7100d2ac00`, and
+`AddElement<u32>` follows `0x7100d9d210`. There are 14 instances of
+`AddOffset<T>`. No other code in `main` has this shape.
+
+### Version
+
+The TUs that use it, compiled against each release's headers:
+
+| Version | `reallocate`, `EndTable`, `PushElement`, `Create*` |
+|---|---|
+| 1.9.0 | none: `fill`, `TrackField` and `PushElement` have other shapes (no scratch space in `vector_downward`) |
+| **1.10.0, 1.11.0** | **all, byte for byte** |
+
+### The tables
+
+A schema's `Create` function adds the largest fields first and, within a size,
+the last one first, which is flatc's order, so a table's fields, offsets and
+types can be read off the code (`src/unsorted/Unk_d2b260.h`). The
+builders of run-time objects' tables (`Unk_23e8ee0`, the class with a
+`FlatBufferBuilder*` at `+0x78`) return `GetMutableTemporaryPointer(fbb, table)`.
+
+- Whether a `Create` or `AddOffset` is out of line depends on the TU: a TU with
+  few distinct `AddOffset<T>` inlines them and keeps `AddElement<u32>` out of
+  line (`0x7100da0390`), one with many does the reverse (`0x7100d2bfc0`).
+  Writing the callers gives the original's choice. An explicit instantiation
+  stands in for the caller where it isn't written yet (`0x7100c5b1b0`).
+
 ## Nintendo SDK middleware
 
 **Result: Nintendo's SDK 7.3.2 libraries were built with clang 7.0.x at `-O3`

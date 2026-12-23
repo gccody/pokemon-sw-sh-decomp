@@ -1451,7 +1451,9 @@ bool Unk_61a530(Unk_239a498*);
 void Unk_b414a0(u64, u32, u32);
 void Unk_ed0960(Unk_59b060*, u64, u32);
 void Unk_ed0a80(Unk_59b060*, u64);
-void* Unk_b4a5e0();
+struct Unk_23982a8 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_b56ba0(void*, void*);
 
@@ -2050,7 +2052,7 @@ void Unk_b4a070(void* a0) {
                 Unk_b4a070_Self_1b0_60* p2 = p1->field_60;
                 if (p2 != nullptr) {
                     void* r0 = p2->vf0();
-                    void* r1 = Unk_b4a5e0();
+                    void* r1 = Unk_23982a8::Unk_GetType();
                     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                     static_cast<Unk_239a418_Type*>(r1))) {
                         p3 = nullptr;
@@ -2070,7 +2072,7 @@ void Unk_b4a070(void* a0) {
                 Unk_b4a070_Self_1b0_60* p5 = p4->field_60;
                 if (p5 != nullptr) {
                     void* r2 = p5->vf0();
-                    void* r3 = Unk_b4a5e0();
+                    void* r3 = Unk_23982a8::Unk_GetType();
                     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r2),
                                     static_cast<Unk_239a418_Type*>(r3))) {
                         p6 = nullptr;
@@ -2099,7 +2101,7 @@ void Unk_b4a070(void* a0) {
         Unk_b4a070_Self_1b8_60* p9 = p8->field_60;
         if (p9 != nullptr) {
             void* r4 = p9->vf0();
-            void* r5 = Unk_b4a5e0();
+            void* r5 = Unk_23982a8::Unk_GetType();
             if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r4),
                             static_cast<Unk_239a418_Type*>(r5))) {
                 p10 = nullptr;
@@ -2119,7 +2121,7 @@ void Unk_b4a070(void* a0) {
         Unk_b4a070_Self_1b8_60* p12 = p11->field_60;
         if (p12 != nullptr) {
             void* r6 = p12->vf0();
-            void* r7 = Unk_b4a5e0();
+            void* r7 = Unk_23982a8::Unk_GetType();
             if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r6),
                             static_cast<Unk_239a418_Type*>(r7))) {
                 p13 = nullptr;

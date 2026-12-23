@@ -15,7 +15,9 @@ Unk_239a418_Ref<Unk_239a418> Unk_d7b040(const s64& id);
 Unk_239a418_Ref<Unk_239a418> Unk_d9cd00();
 
 // 0x71013f6d80
-const Unk_239a418_Type* Unk_13f6d80();
+struct Unk_027f03d8 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
 
 // 0x7100d25bd0: the player's object (src/field/content/Unk_e36370.cpp finds it
 // the same way).
@@ -46,7 +48,7 @@ void Unk_d20d30(const s64& id, const Unk_d20d30_Request& request);
 // The objects of type 0x71013f6d80.
 class Unk_13f6d80_Object : public Unk_13f1360_Object {
 public:
-    static const Unk_239a418_Type* Unk_GetType() { return Unk_13f6d80(); }
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_027f03d8::Unk_GetType(); }
 
     // 0x7100d05a80 (in radians)
     float32x4_t Unk_d05a80();

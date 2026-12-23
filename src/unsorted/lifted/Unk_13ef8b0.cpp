@@ -113,7 +113,9 @@ struct Unk_13f36b0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_13f36b0_Arg1, field_8, 0x8);
 void Unk_66efd0_update(Unk_66efd0*, u32);
-void* Unk_13f67a0();
+struct Unk_27f0388 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 extern Unk_27d6158_Data_0* Unk_27d6158;
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -132,7 +134,7 @@ bool Unk_13ef8b0(void* a0) {
         }
         p4 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
         void* r0 = p4->vf0();
-        void* r1 = Unk_13f67a0();
+        void* r1 = Unk_27f0388::Unk_GetType();
         if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), static_cast<Unk_239a418_Type*>(r1)) &&
             reinterpret_cast<Unk_13ef8b0_S0*>(reinterpret_cast<u64>(p4) - 0x50)->field_390 ==
                 0x2b7c87c0d370d576) {

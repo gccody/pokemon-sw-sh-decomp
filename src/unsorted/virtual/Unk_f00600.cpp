@@ -3,7 +3,12 @@
 // Placeholder classes, named after their vtables (Unk_<_ZTV address>): rename
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
+#include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23f43c8.h"
+
+struct Unk_027e0f70 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
 

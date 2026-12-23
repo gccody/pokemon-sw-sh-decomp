@@ -202,7 +202,7 @@ u32 Unk_6d67c0(void* a0) {
         return 0;
     }
     reinterpret_cast<Unk_6d67c0_Self_8_8_48*>(&p5->field_48)->vf2();
-    Unk_6d67c0_S0* p6 = Unk_LockWith<Unk_6d67c0_S0, Unk_6d6f30>(p5);
+    Unk_6d67c0_S0* p6 = Unk_LockWith<Unk_6d67c0_S0, Unk_23a4720::Unk_GetType>(p5);
     reinterpret_cast<Unk_6d67c0_Self_8_8_48*>(&p5->field_48)->vf3();
     if (p6 == nullptr) {
         return 0;
@@ -254,7 +254,7 @@ bool Unk_6d6910(void* a0, void* a1) {
         return false;
     }
     reinterpret_cast<Unk_6d6910_Self_8_8_48*>(&p5->field_48)->vf2();
-    Unk_6d6910_S0* p6 = Unk_LockWith<Unk_6d6910_S0, Unk_6d6f30>(p5);
+    Unk_6d6910_S0* p6 = Unk_LockWith<Unk_6d6910_S0, Unk_23a4720::Unk_GetType>(p5);
     reinterpret_cast<Unk_6d6910_Self_8_8_48*>(&p5->field_48)->vf3();
     if (p6 == nullptr) {
         return false;

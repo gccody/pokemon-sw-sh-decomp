@@ -294,7 +294,9 @@ bool Unk_d82ad0(void*);
 void Unk_d82c90(f32, void*);
 bool Unk_d82e70(void*);
 void Unk_d830e0(void*);
-Unk_239a418_Type* Unk_b4a5e0();
+struct Unk_23982a8 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 u64 Unk_59b250(Unk_59b250_Model*);
 bool Unk_5b9400(const Unk_5b9220_Motion&);
 void Unk_59a520_set(Unk_59a520*, bool);
@@ -405,7 +407,7 @@ label0:;
             p0 = self->field_a0;
             if (p0 != nullptr) {
             label11:;
-                p1 = Unk_LockWith<Unk_d828b0_S0, Unk_b4a5e0>(p0);
+                p1 = Unk_LockWith<Unk_d828b0_S0, Unk_23982a8::Unk_GetType>(p0);
                 p2 = p1;
             } else {
             label12:;
@@ -424,7 +426,7 @@ label0:;
                 p3 = self->field_a0;
                 if (p3 != nullptr) {
                 label17:;
-                    p4 = Unk_LockWith<Unk_d828b0_S2, Unk_b4a5e0>(p3);
+                    p4 = Unk_LockWith<Unk_d828b0_S2, Unk_23982a8::Unk_GetType>(p3);
                     p5 = p4;
                 } else {
                 label18:;

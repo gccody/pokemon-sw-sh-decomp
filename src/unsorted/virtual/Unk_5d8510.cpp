@@ -4,6 +4,29 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
+struct Unk_2771610 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(&Unk_239a418_RootType());
+        return &type;
+    }
+};
+struct Unk_2771600 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2771610::Unk_GetType());
+        return &type;
+    }
+};
+// 0x71005d8db0: the copy of its getter that others call (too big to be inlined
+// into them: clang emits it here).
+struct Unk_2773698 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2771600::Unk_GetType());
+        return &type;
+    }
+};
+
 // Called by forwarders. Placeholders: their real signatures aren't known.
 
 class Unk_2399a38 {

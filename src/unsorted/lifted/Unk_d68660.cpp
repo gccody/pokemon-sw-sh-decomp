@@ -479,7 +479,9 @@ void Unk_b97e40(void*, void*, bool);
 extern f32 Unk_1f24ff0;
 extern f32 Unk_1f24fe8;
 extern u8 Unk_27d9bd0;
-void* Unk_b4a5e0();
+struct Unk_23982a8 {
+    static Unk_239a418_Type* Unk_GetType();
+};
 u64 Unk_59b250(Unk_59b250_Model*);
 bool Unk_5b9400(const Unk_5b9220_Motion&);
 bool Unk_cf15b0(void*);
@@ -666,7 +668,7 @@ void Unk_d6b480(void* a0) {
             p3 = p2->field_60;
             if (p3 != nullptr) {
                 void* r0 = p3->vf0();
-                void* r1 = Unk_b4a5e0();
+                void* r1 = Unk_23982a8::Unk_GetType();
                 v0 = Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
                                 static_cast<Unk_239a418_Type*>(r1));
             } else {
