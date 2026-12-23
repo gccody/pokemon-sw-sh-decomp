@@ -326,35 +326,40 @@ static inline int Unk_17887f0_Max(int a, int b) {
     return a < b ? b : a;
 }
 
-// Array textures keep their layers in y (1D arrays) or z (2D arrays).
-// NON_MATCHING: the functions that inline this test the array targets with
-// `cmp #6; ccmp #4` (the second copy in Unk_1788d40 with two `cmp; b.eq`);
-// clang folds `target == 6 || target == 4` to `(target | 2) == 6`, and a
-// switch with the two cases gives two branches that aren't made a ccmp. The
-// rest of the four functions matches.
-static inline void Unk_17887f0_ToNvn(Unk_17887f0_NvnRegion* out, const Unk_17887f0_Region& in,
-                                     int target) {
-    int y = in.field_4;
-    int height = in.field_10;
-    int z;
-    int depth;
-    if (target == 6 || target == 4) {
-        z = in.field_18.field_4;
-        depth = Unk_17887f0_Max(1, in.field_20);
-    } else {
-        z = in.field_8;
-        depth = in.field_14;
-        if (target == 3) {
-            y = in.field_18.field_4;
-            height = Unk_17887f0_Max(1, in.field_20);
+// Where a region starts and how large it is in a texture: array textures keep
+// their layers in y (1D arrays) or z (2D arrays).
+struct Unk_17887f0_Layers {
+    Unk_17887f0_Layers(const Unk_17887f0_Region& in, int target)
+        : field_0(in.field_4), field_4(in.field_8), field_8(in.field_10), field_c(in.field_14) {
+        switch (target) {
+            case 3:
+                field_0 = in.field_18.field_4;
+                field_8 = Unk_17887f0_Max(1, in.field_20);
+                break;
+            case 4:
+            case 6:
+                field_4 = in.field_18.field_4;
+                field_c = Unk_17887f0_Max(1, in.field_20);
+                break;
+            default:
+                break;
         }
     }
+
+    int field_0;
+    int field_4;
+    int field_8;
+    int field_c;
+};
+
+static inline void Unk_17887f0_ToNvn(Unk_17887f0_NvnRegion* out, const Unk_17887f0_Region& in,
+                                     const Unk_17887f0_Layers& layers) {
     out->field_0 = in.field_0;
-    out->field_4 = y;
-    out->field_8 = z;
+    out->field_4 = layers.field_0;
+    out->field_8 = layers.field_4;
     out->field_c = in.field_c;
-    out->field_10 = height;
-    out->field_14 = depth;
+    out->field_10 = layers.field_8;
+    out->field_14 = layers.field_c;
 }
 
 // 0x71017887f0
@@ -367,7 +372,7 @@ void Unk_17887f0(Unk_1787d90_CommandBuffer* self, const Unk_17887f0_Texture* dst
     u8 dstView[0x28];
     int srcTarget = nvnTextureGetTarget(src->field_8);
     int dstTarget = nvnTextureGetTarget(dst->field_8);
-    Unk_17887f0_ToNvn(&nvnSrcRegion, *srcRegion, srcTarget);
+    Unk_17887f0_ToNvn(&nvnSrcRegion, *srcRegion, Unk_17887f0_Layers(*srcRegion, srcTarget));
     nvnDstRegion.field_0 = dstU;
     nvnDstRegion.field_4 = dstTarget == 3 ? dstSubresource->field_4 : dstV;
     nvnDstRegion.field_8 = dstTarget == 4 || dstTarget == 6 ? dstSubresource->field_4 : dstW;
@@ -416,7 +421,7 @@ void Unk_1788980(Unk_1787d90_CommandBuffer* self, const Unk_17887f0_Texture* dst
     Unk_17887f0_NvnRegion nvnRegion;
     u8 view[0x28];
     int target = nvnTextureGetTarget(dst->field_8);
-    Unk_17887f0_ToNvn(&nvnRegion, region->field_c, target);
+    Unk_17887f0_ToNvn(&nvnRegion, region->field_c, Unk_17887f0_Layers(region->field_c, target));
     nvnTextureViewSetDefaults(view);
     nvnTextureViewSetLevels(view, region->field_c.field_18.field_0, 1);
     u64 address = nvnBufferGetAddress(src->field_8) + region->field_0;
@@ -433,7 +438,7 @@ void Unk_1788b60(Unk_1787d90_CommandBuffer* self, const Unk_1787ac0_Buffer* dst,
     Unk_17887f0_NvnRegion nvnRegion;
     u8 view[0x28];
     int target = nvnTextureGetTarget(src->field_8);
-    Unk_17887f0_ToNvn(&nvnRegion, region->field_c, target);
+    Unk_17887f0_ToNvn(&nvnRegion, region->field_c, Unk_17887f0_Layers(region->field_c, target));
     nvnTextureViewSetDefaults(view);
     nvnTextureViewSetLevels(view, region->field_c.field_18.field_0, 1);
     u64 address = nvnBufferGetAddress(dst->field_8) + region->field_0;
@@ -445,6 +450,8 @@ void Unk_1788b60(Unk_1787d90_CommandBuffer* self, const Unk_1787ac0_Buffer* dst,
 }
 
 // 0x7101788d40
+// NON_MATCHING: only registers differ (dst, src and the entry point are in
+// x20, x21 and x19, the original has x19, x20 and x21).
 void Unk_1788d40(Unk_1787d90_CommandBuffer* self, const Unk_17887f0_Texture* dst,
                  const Unk_17887f0_Region* dstRegion, const Unk_17887f0_Texture* src,
                  const Unk_17887f0_Region* srcRegion, int copyFlags) {
@@ -452,8 +459,10 @@ void Unk_1788d40(Unk_1787d90_CommandBuffer* self, const Unk_17887f0_Texture* dst
     Unk_17887f0_NvnRegion nvnSrcRegion;
     u8 dstView[0x28];
     u8 srcView[0x28];
-    Unk_17887f0_ToNvn(&nvnDstRegion, *dstRegion, nvnTextureGetTarget(dst->field_8));
-    Unk_17887f0_ToNvn(&nvnSrcRegion, *srcRegion, nvnTextureGetTarget(src->field_8));
+    Unk_17887f0_Layers dstLayers(*dstRegion, nvnTextureGetTarget(dst->field_8));
+    Unk_17887f0_Layers srcLayers(*srcRegion, nvnTextureGetTarget(src->field_8));
+    Unk_17887f0_ToNvn(&nvnDstRegion, *dstRegion, dstLayers);
+    Unk_17887f0_ToNvn(&nvnSrcRegion, *srcRegion, srcLayers);
     nvnTextureViewSetDefaults(dstView);
     nvnTextureViewSetLevels(dstView, dstRegion->field_18.field_0, 1);
     nvnTextureViewSetDefaults(srcView);
