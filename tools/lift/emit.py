@@ -690,6 +690,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if not offs or st.virt or st.vt or st.named or st.stride not in (None, k):
                 continue
             o = min(offs)[0] // k * k
+            # an element's own address, which nothing is read at: the array starts there
+            own = {x.a[1].imm for x in self.adds if x.a[0] is v and any(u.op not in ("load", "store") or u.op == "store" and u.a[0] is not x for u in x.uses)}
+            if len(own) == 1 and all(0 <= a - c and a + z <= c + k for c in own for a, z in offs) and not any(a in own for a, _ in offs):
+                o = own.pop()
             if any(a < o or a + z > o + k for a, z in offs):
                 continue
             if o:
@@ -2118,6 +2122,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         tb = self.node(b)
         if not tb.ptr or b.op in ("const",):
             return None
+        if b.n in self.starts and self.starts[b.n][0]:
+            off -= self.starts[b.n][0]
+            if not off:
+                return self.ex(b)
         if off == -OBJECT and self.opts.get("downcasts", True) and not (tb.st is not None and self.sfind(tb.st).stride):
             # the object of an interface: through a number, or clang finds the pointer the interface came from
             return f"{self.p(self.cast(self.ex(b), 'u64'), 12)} - {-off:#x}", 12, "u64"
