@@ -56,7 +56,7 @@ u32 Unk_771ff0(void*);
 void Unk_76ba80(u64, u32, u32);
 u32 Unk_772950(void*);
 void Unk_77bec0(void*, u64);
-void Unk_77adb0(void*, u8);
+void Unk_77adb0(void*, bool);
 u32 Unk_771520(void*);
 void Unk_778230(void*, u16);
 void Unk_777d50(void*, u32);

@@ -350,7 +350,8 @@ struct Unk_1506390_Arg1_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_1506390_Arg1_18, field_48, 0x48);
 Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
-void Unk_15012f0(void*, void*, bool);
+struct Unk_239a418;
+void Unk_15012f0(Unk_239a418*, void*, bool);
 u64 Unk_ea4750_getField90(const Unk_ea4750*);
 u64 Unk_ea4770_getField98(const Unk_ea4770*);
 u64 Unk_ea4790_getFielda0(const Unk_ea4790*);
@@ -479,7 +480,7 @@ Unk_1500cb0_Arg1_0* Unk_1500cb0(void* a0, void* a1) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_1500cb0_Arg1_0_48*>(&p1->field_48)->vf2();
     }
-    Unk_15012f0(p0, &l0, 0);
+    Unk_15012f0(reinterpret_cast<Unk_239a418*>(p0), &l0, 0);
     Unk_1500cb0_Arg1_0* p2 = l0;
     if (p2 != nullptr) {
         u64 r0 = reinterpret_cast<Unk_1500cb0_Arg1_0_48*>(&p2->field_48)->vf3();

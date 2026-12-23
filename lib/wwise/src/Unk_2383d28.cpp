@@ -223,7 +223,8 @@ extern Unk_ListPolicy<Unk_2383d28_T, Unk_ListNoCount, Unk_ListNoLast> Unk_24df18
 
 void Unk_34e5d0(Unk_2383d28_T* self, void* arg1, void* arg2, bool arg3);  // the base class's
 void Unk_3a4560(Unk_2383d28_T* self, Unk_2383d28_Owner* owner, u64* arg2, bool arg3);
-bool Unk_3d0460(void* arg0);
+struct Unk_3d0460_Self;
+bool Unk_3d0460(Unk_3d0460_Self* arg0);
 
 // 0x71003c8e80: the constructor
 void Unk_3c8e80(Unk_2383d28_T* self, void* arg1, void* arg2) {
@@ -274,7 +275,7 @@ void Unk_3c94c0() {
     auto it = Unk_24df180.BeginEx();
     while (it != Unk_24df180.End()) {
         Unk_2383d28_T* p = *it;
-        if (Unk_3d0460(p->field_158)) {
+        if (Unk_3d0460(reinterpret_cast<Unk_3d0460_Self*>(p->field_158))) {
             ++it;
         } else {
             if (p->next != nullptr)

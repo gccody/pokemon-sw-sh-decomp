@@ -93,7 +93,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba608_Data_0, field_390, 0x390);
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_68d630(void*, void*);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 void Unk_ea7c40(Unk_ea8c70_List*, s32, u32);
 u32 Unk_ea8c70(const Unk_ea8c70_List*, const u64*);
 void Unk_1128e40(void*);

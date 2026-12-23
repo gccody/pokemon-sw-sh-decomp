@@ -1137,7 +1137,7 @@ bool Unk_e43c70(void*);
 void Unk_e44040_call(const Unk_e44040*);
 void Unk_e43c30(void*);
 void Unk_68d9f0(void*);
-void* Unk_68d950(void*, u32);
+void* Unk_68d950(void*, bool);
 void Unk_c5abb0(void*, f32);
 void Unk_68f650(void*);
 void Unk_e49e10(u64, u32);

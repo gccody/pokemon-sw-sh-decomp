@@ -193,7 +193,7 @@ extern u8 Unk_1f2f360 __attribute__((visibility("hidden")));
 Unk_11e7420_Self_a8* Unk_11cb730(void*, void*);
 void Unk_68d630(void*, void*);
 void Unk_68d910_set(Unk_68d910*, const Unk_68d910_arg1*);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 void* Unk_11e9830(void*, void*, void*);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 bool Unk_c1b2c0(Unk_c1b030*);

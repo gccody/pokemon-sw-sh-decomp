@@ -84,7 +84,7 @@ struct Unk_769270_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_769270_Self, field_98, 0x98);
 u32 Unk_772810(void*);
-u32 Unk_782d70(u32, u32);
+u32 Unk_782d70(u16, u32);
 u32 Unk_771ff0(void*);
 u16 Unk_774690(void*);
 void Unk_77f890(Unk_77f5f0_Self*);

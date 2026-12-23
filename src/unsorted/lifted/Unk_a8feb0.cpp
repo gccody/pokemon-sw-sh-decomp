@@ -251,7 +251,7 @@ void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_e837c0(Unk_23f4760*, const char*);
 void Unk_a8ecb0(void*, u32, u64);
 bool Unk_e807d0(Unk_23f4660*);
-void Unk_aabdb0(void*, void*, bool);
+void Unk_aabdb0(Unk_239a418*, void*, bool);
 bool Unk_ea47a0(void*, u64);
 void Unk_a96760(void*, u32);
 bool Unk_ea4760(const void*, u64);
@@ -343,7 +343,7 @@ label0:;
     label3:;
         l0 = 0;
         l1.field_0 = &l0;
-        Unk_aabdb0(p0, &l1, false);
+        Unk_aabdb0(reinterpret_cast<Unk_239a418*>(p0), &l1, false);
         v0 = l0;
         if (p0 != nullptr) {
         label4:;

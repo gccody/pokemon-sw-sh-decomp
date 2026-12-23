@@ -1212,7 +1212,7 @@ void Unk_765bc0(void*);
 void Unk_771120(void*, void*);
 extern u8 Unk_2779a18;
 u32 Unk_772810(void*);
-void Unk_782d70(u32, u32);
+void Unk_782d70(u16, u32);
 u32 Unk_782d90(u32, u32, u16);
 void Unk_779330(void*, u16);
 void Unk_778970(void*, u8);

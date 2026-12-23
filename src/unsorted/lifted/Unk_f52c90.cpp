@@ -69,7 +69,8 @@ struct Unk_f52c90_Local70_18 {
 PKMN_OFFSET_ASSERT(Unk_f52c90_Local70_18, field_48, 0x48);
 bool Unk_e807d0(Unk_23f4660*);
 bool Unk_eb6530(void*);
-void Unk_f535a0(void*, void*, bool);
+struct Unk_239a418;
+void Unk_f535a0(Unk_239a418*, void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 bool Unk_ea4740(const void*, u64);
@@ -99,7 +100,7 @@ bool Unk_f52c90(void* a0, void* a1) {
         l0 = 0;
         Unk_f52c90_Local70 l1;
         l1.field_0 = &l0;
-        Unk_f535a0(p0, &l1, false);
+        Unk_f535a0(reinterpret_cast<Unk_239a418*>(p0), &l1, false);
         u64 v0 = l0;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_f52c90_Self_4c0_58_48*>(&p0->field_48)->vf3();

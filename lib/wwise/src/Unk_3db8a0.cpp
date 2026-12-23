@@ -244,7 +244,8 @@ void Unk_38d280(Unk_3dd7b0_Ctx* self, u32 arg1);
 Unk_3dd7b0_T* Unk_3dd7e0(u32 arg0, u32 arg1, Unk_3dd7b0_Ctx* ctx);
 u32 Unk_3dc150(Unk_2384a98_T* self, Unk_3dd7b0_T* source, bool arg2, bool arg3);
 void Unk_3d0150(void* self);
-void Unk_3d0460(void* self);
+struct Unk_3d0460_Self;
+void Unk_3d0460(Unk_3d0460_Self* self);
 bool Unk_3c9b70(Unk_2383da8_T* self, void* arg1);
 bool Unk_3c9ae0(void* self, void* arg1, void* arg2);
 void Unk_3e0ab0();
@@ -450,7 +451,7 @@ void Unk_3dc000(Unk_2384a98_T* self) {
         return;
     }
     Unk_3d0150(self);
-    Unk_3d0460(self);
+    Unk_3d0460(reinterpret_cast<Unk_3d0460_Self*>(self));
 }
 
 // 0x71003dc0c0

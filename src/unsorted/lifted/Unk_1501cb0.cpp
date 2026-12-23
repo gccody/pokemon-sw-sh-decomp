@@ -42,11 +42,12 @@ struct Unk_1501cb0_Self_70 {
 };
 PKMN_OFFSET_ASSERT(Unk_1501cb0_Self_70, field_48, 0x48);
 Unk_1501cb0_Arg1_0_0* Unk_1501090(void*);
-void Unk_1501cb0(void*, void*, bool);
+struct Unk_239a418;
+void Unk_1501cb0(Unk_239a418*, void*, bool);
 
 // 0x7101501cb0
-void Unk_1501cb0(void* a0, void* a1, bool a2) {
-    Unk_1501cb0_Self* self = static_cast<Unk_1501cb0_Self*>(a0);
+void Unk_1501cb0(Unk_239a418* a0, void* a1, bool a2) {
+    Unk_1501cb0_Self* self = reinterpret_cast<Unk_1501cb0_Self*>(a0);
     Unk_1501cb0_Arg1_0_0*** p1_ = static_cast<Unk_1501cb0_Arg1_0_0***>(a1);
     Unk_1501cb0_Arg1_0_0* r0 = Unk_1501090(self->field_50);
     if (r0 != nullptr && r0->field_81 != 0) {
@@ -63,7 +64,7 @@ void Unk_1501cb0(void* a0, void* a1, bool a2) {
         if (p2 != nullptr) {
             reinterpret_cast<Unk_1501cb0_Self_78_48*>(&p2->field_48)->vf2();
         }
-        Unk_1501cb0(p2, p1_, true);
+        Unk_1501cb0(reinterpret_cast<Unk_239a418*>(p2), p1_, true);
         if (p2 != nullptr) {
             reinterpret_cast<Unk_1501cb0_Self_78_48*>(&p2->field_48)->vf3();
         }
@@ -81,7 +82,7 @@ void Unk_1501cb0(void* a0, void* a1, bool a2) {
     if (p4 != nullptr) {
         reinterpret_cast<Unk_1501cb0_Self_70_48*>(&p4->field_48)->vf2();
     }
-    Unk_1501cb0(p4, p1_, true);
+    Unk_1501cb0(reinterpret_cast<Unk_239a418*>(p4), p1_, true);
     if (p4 == nullptr) {
         return;
     }

@@ -58,7 +58,8 @@ struct Unk_f4c660_Local58_18 {
 PKMN_OFFSET_ASSERT(Unk_f4c660_Local58_18, field_48, 0x48);
 bool Unk_e807d0(Unk_23f4660*);
 bool Unk_eb6530(void*);
-void Unk_f4cff0(void*, void*, bool);
+struct Unk_239a418;
+void Unk_f4cff0(Unk_239a418*, void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_23fe158 __attribute__((visibility("hidden")));
@@ -89,7 +90,7 @@ label0:;
     label3:;
         l0 = 0;
         l1.field_0 = &l0;
-        Unk_f4cff0(p0, &l1, false);
+        Unk_f4cff0(reinterpret_cast<Unk_239a418*>(p0), &l1, false);
         v0 = l0;
         if (p0 != nullptr) {
         label4:;

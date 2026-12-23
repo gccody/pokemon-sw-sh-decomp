@@ -1081,9 +1081,12 @@ void* Unk_178df00();
 void Unk_17912b0_update();
 void Unk_17a9e80();
 void Unk_179cd30(u64);
-void Unk_179aa70(void*, u64);
-void Unk_17b8260(void*, u64);
-u64 Unk_17b3340(void*, void*);
+struct Unk_179aa70_Self;
+void Unk_179aa70(Unk_179aa70_Self*, u64);
+struct Unk_17b8260_Self;
+void Unk_17b8260(Unk_17b8260_Self*, u64);
+struct Unk_17b3340_Self;
+u64 Unk_17b3340(Unk_17b3340_Self*, void*);
 void* Unk_1789ca0(Unk_1789c10_MemoryPool*, Unk_1791080_Device*);
 namespace nn { namespace util { void SNPrintf(char*, u64, const char*, ...); }}
 u32 Unk_1799aa0(void*, void*);
@@ -1112,7 +1115,7 @@ void Unk_17a9da0(void*, void*);
 void Unk_1788310(Unk_1787d90_CommandBuffer*, const Unk_1788310_State*);
 void* Unk_179ba80(u64, u32);
 void Unk_179a780_set(Unk_179a780*);
-void Unk_17b3f70(void*, void*, u16);
+void Unk_17b3f70(void*, void*, u32);
 void Unk_1790f30_update(u64);
 void Unk_17bcc60(void*, void*, void*);
 void Unk_17bcf00(void*, void*, void*);
@@ -1297,9 +1300,9 @@ void* Unk_1797c00(void* a0, void* a1) {
     void* p0 = self->field_80;
     self->field_b8 = 0;
     self->field_c0 = 0;
-    Unk_179aa70(p0, reinterpret_cast<u64>(a1));
-    Unk_17b8260(self->field_90, reinterpret_cast<u64>(a1));
-    u64 r0 = Unk_17b3340(self->field_a0, a1);
+    Unk_179aa70(reinterpret_cast<Unk_179aa70_Self*>(p0), reinterpret_cast<u64>(a1));
+    Unk_17b8260(reinterpret_cast<Unk_17b8260_Self*>(self->field_90), reinterpret_cast<u64>(a1));
+    u64 r0 = Unk_17b3340(reinterpret_cast<Unk_17b3340_Self*>(self->field_a0), a1);
     Unk_1797c00_Self_b0* p1 = self->field_b0;
     if (p1 != nullptr) {
         void* p2 = p1->field_48;
@@ -1858,7 +1861,7 @@ f32 Unk_17b9db0(void* a0, f32 a1, f32 a2) {
 // 0x71017b9f00
 void Unk_17b9f00(void* a0, void* a1, void* a2, u32 a3) {
     if (Unk_179a8c0(a0, reinterpret_cast<u64>(a2), static_cast<u8>(a3))) {
-        Unk_17b3f70(a2, a1, static_cast<u16>(a3));
+        Unk_17b3f70(a2, a1, a3);
     }
     Unk_179a8a0(a0, a1);
 }

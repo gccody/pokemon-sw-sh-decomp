@@ -2927,7 +2927,7 @@ extern u8 Unk_1f2f288 __attribute__((visibility("hidden")));
 void Unk_ea8100(void*, u32, u32);
 Unk_11d7230_Self_1e0* Unk_11cb730(void*, void*);
 void Unk_68d630(void*, void*);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 void* Unk_112e3e0(void*, bool);
 u64 Unk_68d9b0(u64);
 

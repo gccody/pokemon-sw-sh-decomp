@@ -267,7 +267,7 @@ PKMN_OFFSET_ASSERT(Unk_14eead0_Self_6d8_0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_14eead0_Self_6d8_0, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_14eead0_Self_6d8_0, field_10, 0x10);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);
-void Unk_14f2750(void*, bool);
+void Unk_14f2750(Unk_239a418*, bool);
 s32 Unk_14f6350(const Unk_14f5fb0*, s32);
 void Unk_14f7d50(void*, f32);
 void Unk_14ee480(void*, u32, u32);
@@ -400,7 +400,7 @@ void Unk_14eea30(void* a0) {
 void Unk_14eead0(void* a0, u32 a1, u32 a2) {
     Unk_14eead0_Self* self = static_cast<Unk_14eead0_Self*>(a0);
     if (a2 & 1) {
-        Unk_14f2750(self, 0);
+        Unk_14f2750(reinterpret_cast<Unk_239a418*>(self), 0);
     }
     s32 r0 = Unk_14f6350(static_cast<const Unk_14f5fb0*>(self->field_750), a1);
     self->field_84c = false;

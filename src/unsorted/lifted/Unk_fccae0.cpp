@@ -182,7 +182,8 @@ void* Unk_e840a0(Unk_23f4760*, const char*);
 u64 Unk_e83d70(Unk_23f4760*, const char*);
 void Unk_fd0e60(void*);
 void Unk_fcd580(void*, u32);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 extern u32 Unk_2771620;
 u32 Unk_14a92b0_getField78(const Unk_14a92b0*);
 
@@ -309,7 +310,7 @@ void Unk_fd0bd0(void* a0) {
     }
     Unk_fd0e60(self);
     Unk_fcd580(self, 0);
-    Unk_14e1b40(self->field_730);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(self->field_730));
     self->field_5f0->field_58_0 = false;
 }
 

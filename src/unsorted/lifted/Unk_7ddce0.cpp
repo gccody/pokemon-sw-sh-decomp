@@ -165,7 +165,7 @@ Unk_7ecc90_Result* Unk_7ecc90(Unk_7ecc90_Con*, u8);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 u32 Unk_7cb490(u8);
 Unk_7ddce0_Local38 Unk_7cd0c0(const Unk_7c2d80_Main*, u8);
-void Unk_8ac140(Unk_239a418*, u8, u8);
+void Unk_8ac140(Unk_239a418*, u8, u16);
 
 // 0x71007ddce0
 bool Unk_7ddce0(void* a0, void* a1, void* a2) {

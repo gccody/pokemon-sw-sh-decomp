@@ -42,7 +42,8 @@ void Unk_91b3e0(void*, u32);
 void Unk_17919c0_set(Unk_17919c0*);
 void Unk_901450(u32);
 void Unk_91b4b0(void*, u32);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_91b530(void*);
 void* Unk_1500ea0(void*, void*);
 void Unk_14e62c0(u64, const u64&, Unk_14e62c0_Cell*, Unk_14e62c0_Cell*);
@@ -68,7 +69,7 @@ void Unk_91c230(void* a0, u32 a1) {
     if (a1 != 3) {
         return;
     }
-    Unk_14e1b40(self->field_630);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(self->field_630));
 }
 
 // 0x710091c920

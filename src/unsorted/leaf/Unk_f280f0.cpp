@@ -26,11 +26,12 @@ struct Unk_f28570 {
 };
 PKMN_OFFSET_ASSERT(Unk_f28570, field_5f0, 0x5f0);
 
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 
 // 0x7100f28570
 void Unk_f28570_call(const Unk_f28570* self) {
-    Unk_14e1b40(self->field_5f0);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(self->field_5f0));
 }
 
 struct Unk_f2a6c0_0 {

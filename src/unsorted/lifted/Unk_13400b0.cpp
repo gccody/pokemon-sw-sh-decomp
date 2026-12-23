@@ -353,7 +353,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 u64 Unk_8f3180(void*, void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

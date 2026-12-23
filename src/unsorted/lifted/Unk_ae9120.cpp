@@ -49,7 +49,7 @@ struct Unk_aef2f0_Self {
 PKMN_OFFSET_ASSERT(Unk_aef2f0_Self, field_100, 0x100);
 void Unk_ae91d0(void*);
 u64 Unk_ace030(void*, void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 namespace nn {
 namespace diag {
 namespace detail {

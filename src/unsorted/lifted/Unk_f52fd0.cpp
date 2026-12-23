@@ -13,7 +13,8 @@ PKMN_OFFSET_ASSERT(Unk_f52fd0_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_f52fd0_Self, field_5cb, 0x5cb);
 void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
 void Unk_eb6230(void*, u32);
 
@@ -24,7 +25,8 @@ void Unk_f52fd0(void* a0, bool a1) {
         return;
     }
     Unk_14e1a30(Unk_e84310(reinterpret_cast<Unk_23f4760*>(self->field_100), 0x84800ae152bcc465), 0);
-    Unk_14e1b40(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "normal_panel"));
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(
+        Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "normal_panel")));
     if (a1 & 1) {
         Unk_eb6230(self, 1);
     }

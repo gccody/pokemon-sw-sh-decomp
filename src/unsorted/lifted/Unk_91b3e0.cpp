@@ -70,8 +70,9 @@ struct Unk_91b4b0_Self {
 PKMN_OFFSET_ASSERT(Unk_91b4b0_Self, field_5d0, 0x5d0);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e80580(u64, u32, u32);
-void Unk_91b610(void*, bool);
-void Unk_91b7c0(void*, bool);
+struct Unk_239a418;
+void Unk_91b610(Unk_239a418*, bool);
+void Unk_91b7c0(Unk_239a418*, bool);
 void Unk_14e6550(u64, void*, bool, bool);
 
 // 0x710091b3e0
@@ -100,7 +101,7 @@ void Unk_91b3e0(void* a0, u32 a1) {
         p1 = p2;
     }
     reinterpret_cast<Unk_91b3e0_Self_4c0_58_48*>(&p1->field_48)->vf2();
-    Unk_91b610(p1, 0);
+    Unk_91b610(reinterpret_cast<Unk_239a418*>(p1), 0);
     reinterpret_cast<Unk_91b3e0_Self_4c0_58_48*>(&p1->field_48)->vf3();
 }
 
@@ -125,7 +126,7 @@ void Unk_91b5a0(void* a0, u64 a1) {
     if (a1 == 0) {
         return;
     }
-    Unk_91b7c0(reinterpret_cast<void*>(a1), 0);
+    Unk_91b7c0(reinterpret_cast<Unk_239a418*>(reinterpret_cast<void*>(a1)), 0);
 }
 
 // 0x710091b5c0

@@ -33,7 +33,8 @@ PKMN_OFFSET_ASSERT(Unk_ae7800_Self_630, field_58, 0x58);
 u64 Unk_acdfb0(Unk_23c9470*, const char*);
 void Unk_acf300_set(const Unk_acf300*, bool);
 void* Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 
 // 0x7100ae7800
 void Unk_ae7800(void* a0) {
@@ -54,33 +55,33 @@ void Unk_ae7800(void* a0) {
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r5 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                           "grid_Menu4");
-    Unk_14e1b40(r5);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r5));
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r6 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                           "grid_Menu4");
-    Unk_14e1b40(r6);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r6));
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r7 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                           "grid_Menu3");
-    Unk_14e1b40(r7);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r7));
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r8 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                           "grid_Menu3");
-    Unk_14e1b40(r8);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r8));
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r9 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                           "grid_Menu3");
-    Unk_14e1b40(r9);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r9));
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r10 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                            "grid_Menu3");
-    Unk_14e1b40(r10);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r10));
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r11 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                            "grid_Menu2");
-    Unk_14e1b40(r11);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r11));
     Unk_acf300_set(static_cast<const Unk_acf300*>(a0), false);
     void* r12 = Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c9470*>(a0)->field_100),
                            "grid_Menu2");
-    Unk_14e1b40(r12);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r12));
 }

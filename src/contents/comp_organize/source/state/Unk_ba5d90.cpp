@@ -9,7 +9,8 @@
 // Placeholders: the signatures are what the calls pass. Unk_e84190 finds a
 // node of the layout by its name's hash; Unk_14e1b40 hides the node's tree.
 Unk_2444570* Unk_e84190(Unk_23f4760* self, const u64& key);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 
 // The button's parts (Unk_23d3240_Parts' names): its prefix goes through a
@@ -43,7 +44,7 @@ void Unk_23d3008::Unk_ba5d90(const Unk_23d3008_Callable& second,
 
 // 0x7100ba60d0
 void Unk_23d3008::Unk_ba60d0(const Unk_23d3008_Callable& first) {
-    Unk_14e1b40(Unk_e84190(&field_100, 0xe82c915b1d8e649a));
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(Unk_e84190(&field_100, 0xe82c915b1d8e649a)));
     Unk_ba7290(false);
     field_5e0 = first;
     Unk_e83930(&field_100, 0x3ac4740992e97e9c, 1.0f);

@@ -141,7 +141,7 @@ struct Unk_e807f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_e807f0, field_60, 0x60);
 
-void Unk_e7f120(void*, void*, u32);
+void Unk_e7f120(void*, void*, bool);
 
 // 0x7100e807f0
 void Unk_e807f0_call(Unk_e807f0* self, bool value) {

@@ -24,7 +24,7 @@ struct Unk_d15000_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_d15000_Self, field_70, 0x70);
 void Unk_68d9f0(void*);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 namespace nn {
 namespace diag {
 namespace detail {

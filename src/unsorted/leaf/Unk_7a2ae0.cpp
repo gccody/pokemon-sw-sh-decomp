@@ -65,7 +65,8 @@ struct Unk_7a3830 {
     Unk_7a3830_5e8* field_5e8;
 };
 PKMN_OFFSET_ASSERT(Unk_7a3830, field_5e8, 0x5e8);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 
 // 0x71007a3830
 void Unk_7a3830_call(const Unk_7a3830* self, bool value) {
@@ -73,7 +74,7 @@ void Unk_7a3830_call(const Unk_7a3830* self, bool value) {
         self->field_5e8->vf10();
         return;
     }
-    Unk_14e1b40(self->field_5e8);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(self->field_5e8));
 }
 
 // 0x71007a3de0

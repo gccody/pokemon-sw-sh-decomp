@@ -59,7 +59,7 @@ PKMN_OFFSET_ASSERT(Unk_11d7ea0_Self, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_11d7ea0_Self, field_e8, 0xe8);
 void Unk_68d9f0(void*);
 void Unk_1128e40(void*);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 
 // 0x71011d7ea0
 void Unk_11d7ea0(void* a0, bool a1) {

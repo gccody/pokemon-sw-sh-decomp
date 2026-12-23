@@ -140,7 +140,8 @@ struct Unk_23fbb10 {
     static Unk_239a418_Type* Unk_GetType();
 };
 void Unk_14e1a00(void*, bool);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_f3abe0(void*, u64);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
@@ -165,7 +166,7 @@ void Unk_f3a5a0(void* a0) {
     switch (v0) {
         case 1: {
             Unk_14e1a00(p0->field_5e0, 0);
-            Unk_14e1b40(p0->field_5e0);
+            Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p0->field_5e0));
             Unk_f3a5a0_Self_90* p1 = self->field_90;
             Unk_14e1a00(p1->field_5e8, 0);
             Unk_14e1a00(p1->field_5f0, 0);
@@ -180,7 +181,7 @@ void Unk_f3a5a0(void* a0) {
         case 2: {
             self->field_7c = 4;
             Unk_14e1a00(p0->field_5e0, 0);
-            Unk_14e1b40(p0->field_5e0);
+            Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(p0->field_5e0));
             Unk_f3a5a0_Self_90* p2 = self->field_90;
             Unk_14e1a00(p2->field_5e8, 0);
             Unk_14e1a00(p2->field_5f0, 0);

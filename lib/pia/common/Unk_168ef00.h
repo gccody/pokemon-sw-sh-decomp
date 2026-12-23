@@ -221,7 +221,7 @@ struct Unk_16a7c70;
 bool Unk_16a7b10_check(const Unk_16a7b10* self);
 bool Unk_16a6bd0_get(const Unk_16a6bd0* self);
 void Unk_16a7cc0_set(Unk_16a7cc0* self, bool value);
-void Unk_16a7c70_set(Unk_16a7c70* self, bool value);
+void Unk_16a7c70_set(Unk_16a7c70* self, u8 value);
 nn::pia::Unk_165e060 Unk_16a6a80(Unk_16a8390* self, Unk_1655080* context);  // leaves, migrating the host
 nn::pia::Unk_165e060 Unk_16a7510(Unk_16a8390* self, Unk_1655080* context);  // leaves
 nn::pia::Unk_165e060 Unk_16a6490(Unk_16a8390* self, Unk_1655080* context);  // destroys it

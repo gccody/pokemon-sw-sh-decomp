@@ -96,7 +96,7 @@ PKMN_OFFSET_ASSERT(Unk_126cfb0_Self_528_180, field_7a0, 0x7a0);
 PKMN_OFFSET_ASSERT(Unk_126cfb0_Self_528_180, field_b70, 0xb70);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 Unk_8f3180_Result* Unk_8f3180(void*, void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_e83ac0(void*, const char*, void*, u32);
 extern Unk_2428660_Data Unk_2428660;

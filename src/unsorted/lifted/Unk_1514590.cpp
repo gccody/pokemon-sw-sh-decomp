@@ -330,7 +330,8 @@ bool Unk_1514fe0_call(void*);
 bool Unk_eb7790(void*);
 void Unk_15106e0_setField6c(Unk_15106e0*, u32);
 bool Unk_e807d0(Unk_23f4660*);
-void Unk_1516330(void*, void*, bool);
+struct Unk_239a418;
+void Unk_1516330(Unk_239a418*, void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2447598 __attribute__((visibility("hidden")));
@@ -397,7 +398,7 @@ bool Unk_1514d70(void* a0, void* a1) {
         l0 = 0;
         Unk_1514d70_Local58 l1;
         l1.field_0 = &l0;
-        Unk_1516330(p0, &l1, 0);
+        Unk_1516330(reinterpret_cast<Unk_239a418*>(p0), &l1, 0);
         u64 v0 = l0;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_1514d70_Self_4c0_58_48*>(&p0->field_48)->vf3();

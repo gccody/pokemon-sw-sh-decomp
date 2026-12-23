@@ -237,7 +237,7 @@ void Unk_11cdcf0(void*);
 void Unk_112e3e0(void*, bool);
 f32 Unk_ead150(Unk_ead0f0_Random*, f32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 void Unk_11d7680(void*, void*) __attribute__((visibility("hidden")));
 void Unk_11d7750_update() __attribute__((visibility("hidden")));
 void Unk_11d7760_set(const Unk_11d7760*, Unk_11d7760_arg1*) __attribute__((visibility("hidden")));

@@ -108,7 +108,7 @@ Unk_f35e20_Self_5d8* Unk_e83d70(Unk_23f4760*, const char*);
 Unk_f35e20_Self_5d0* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_f36040(void*);
 u64 Unk_8f3180(void*, void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 extern Unk_5cfad0_Literal Unk_23fd138 __attribute__((visibility("hidden")));
 extern u8 Unk_23fc9f8;
 

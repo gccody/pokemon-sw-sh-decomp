@@ -837,7 +837,7 @@ struct Unk_153b320_Self_b0 {
 Unk_151c360_Self_88* Unk_12a0ed0(void*, void*);
 void Unk_14b9a50(void*, bool);
 void Unk_14db790(void*, u32, bool);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_8f3180(void*, void*);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
 extern Unk_27f1ce8_Data_0* Unk_27f1ce8;
@@ -864,7 +864,7 @@ void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_1528510(void*);
 bool Unk_e807d0(Unk_23f4660*);
-void Unk_15298a0(void*, void*, bool);
+void Unk_15298a0(Unk_239a418*, void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_e80580(u64, u32, u32);
 Unk_239a418_Ref<Unk_15288e0_Local48_0> Unk_e7eb10(u64, u32);
@@ -1142,7 +1142,7 @@ bool Unk_1528680(void* a0, void* a1) {
         l0 = 0;
         Unk_1528680_Local48 l1;
         l1.field_0 = &l0;
-        Unk_15298a0(p0, &l1, 0);
+        Unk_15298a0(reinterpret_cast<Unk_239a418*>(p0), &l1, 0);
         u64 v0 = l0;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_1528680_Self_4c0_58_48*>(&p0->field_48)->vf3();

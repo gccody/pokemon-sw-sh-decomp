@@ -87,7 +87,7 @@ PKMN_OFFSET_ASSERT(Unk_8f3750_Self_10, field_3c8, 0x3c8);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 u64 Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 u64 Unk_8f3180(void*, void*);
-void Unk_14ba7b0(void*, u64, u64, u8);
+void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_e7f7f0(void*);
 
 // 0x71008f3750

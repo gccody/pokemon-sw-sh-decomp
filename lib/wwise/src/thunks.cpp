@@ -8,7 +8,8 @@ struct Unk_38d2c0;
 void Unk_38d2c0_set(Unk_38d2c0* self);
 struct Unk_3c2c10;
 void Unk_3c2c10_update(Unk_3c2c10* self);
-void Unk_308750(void* self);
+struct Unk_308750_Self;
+void Unk_308750(Unk_308750_Self* self);
 // The nodes' base class (Unk_237c170.h): only its destructor, 0x71003097b0.
 class Unk_237c170 {
 public:
@@ -32,7 +33,8 @@ void Unk_369110(void* self);
 void Unk_3791b0(void* self);
 void Unk_379400(void* self);
 void Unk_37e0e0(void* self);
-void Unk_381d40(void* self);
+struct Unk_381d40_Self;
+void Unk_381d40(Unk_381d40_Self* self);
 void Unk_38b400(void* self);
 void Unk_38c900(void* self);
 void Unk_38d590(void* self);
@@ -68,7 +70,7 @@ void Unk_309880(void* self) {
 
 // 0x710030ad40
 void Unk_30ad40(void* self) {
-    Unk_308750(static_cast<u8*>(self) - 0x18);
+    Unk_308750(reinterpret_cast<Unk_308750_Self*>(static_cast<u8*>(self) - 0x18));
 }
 
 // 0x710030fd90
@@ -158,7 +160,7 @@ void Unk_37e190(void* self) {
 
 // 0x71003820c0
 void Unk_3820c0(void* self) {
-    Unk_381d40(static_cast<u8*>(self) - 0x18);
+    Unk_381d40(reinterpret_cast<Unk_381d40_Self*>(static_cast<u8*>(self) - 0x18));
 }
 
 // 0x710038b5c0

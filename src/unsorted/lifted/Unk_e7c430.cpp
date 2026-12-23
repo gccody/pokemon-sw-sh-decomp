@@ -159,7 +159,7 @@ PKMN_OFFSET_ASSERT(Unk_e86780_Self_70, field_48, 0x48);
 void Unk_17919c0_set(Unk_17919c0*);
 void Unk_e83c60(u64, void*);
 Unk_e86780_Arg1_0_0* Unk_e86130(void*);
-void Unk_e86780(void*, void*, bool);
+void Unk_e86780(Unk_239a418*, void*, bool);
 
 // 0x7100e7c430
 Unk_23f43c8::Unk_23f43c8(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_239a418> a1)
@@ -200,8 +200,8 @@ void Unk_e83c60(u64 a0, void* a1) {
 }
 
 // 0x7100e86780
-void Unk_e86780(void* a0, void* a1, bool a2) {
-    Unk_e86780_Self* self = static_cast<Unk_e86780_Self*>(a0);
+void Unk_e86780(Unk_239a418* a0, void* a1, bool a2) {
+    Unk_e86780_Self* self = reinterpret_cast<Unk_e86780_Self*>(a0);
     Unk_e86780_Arg1* p1_ = static_cast<Unk_e86780_Arg1*>(a1);
     Unk_e86780_Arg1_0_0* r0 = Unk_e86130(self->field_50);
     if (r0 != nullptr && r0->field_60 == p1_->field_8) {
@@ -218,7 +218,7 @@ void Unk_e86780(void* a0, void* a1, bool a2) {
         if (p2 != nullptr) {
             reinterpret_cast<Unk_e86780_Self_78_48*>(&p2->field_48)->vf2();
         }
-        Unk_e86780(p2, p1_, true);
+        Unk_e86780(reinterpret_cast<Unk_239a418*>(p2), p1_, true);
         if (p2 != nullptr) {
             reinterpret_cast<Unk_e86780_Self_78_48*>(&p2->field_48)->vf3();
         }
@@ -236,7 +236,7 @@ void Unk_e86780(void* a0, void* a1, bool a2) {
     if (p4 != nullptr) {
         reinterpret_cast<Unk_e86780_Self_70_48*>(&p4->field_48)->vf2();
     }
-    Unk_e86780(p4, p1_, true);
+    Unk_e86780(reinterpret_cast<Unk_239a418*>(p4), p1_, true);
     if (p4 == nullptr) {
         return;
     }

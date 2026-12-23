@@ -514,7 +514,8 @@ void Unk_eb7b00(Unk_2444570*, Unk_eb7b00_Query*, bool);
 void Unk_14ea9a0(Unk_2444f50*, u32);
 void* Unk_e84250(void*, void*);
 void Unk_14e1a00(void*, bool);
-void Unk_14e1b40(void*);
+struct Unk_14e1b40_Self;
+void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_a8ce60(void*, u64);
 void Unk_a8d9b0(void*);
 void Unk_14e1a30(u64, bool);
@@ -655,7 +656,7 @@ void Unk_a8e100(void* a0, u32 a1) {
     l0 = 0x6aeb7356315d2e51;
     void* r0 = Unk_e84250(p0, &l0);
     Unk_14e1a00(r0, 0);
-    Unk_14e1b40(r0);
+    Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(r0));
     Unk_a8ce60(self, static_cast<u64>(self->field_608->field_0));
     Unk_a8d9b0(self);
     l0 = 0x81a47cc98377713f;

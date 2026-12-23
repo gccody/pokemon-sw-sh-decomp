@@ -1448,7 +1448,7 @@ extern u32 Unk_2771620;
 bool Unk_b406b0(u64, u32);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
-void Unk_b414a0(u64, u32, u32);
+void Unk_b414a0(u64, u32, bool);
 void Unk_ed0960(Unk_59b060*, u64, u32);
 void Unk_ed0a80(Unk_59b060*, u64);
 void* Unk_b4a5e0();

@@ -585,7 +585,7 @@ struct Unk_11e0cf0_S0 {
 PKMN_OFFSET_ASSERT(Unk_11e0cf0_S0, field_48, 0x48);
 Unk_11d7320_Self_208* Unk_11cb730(void*, void*);
 void Unk_68d630(void*, void*);
-void Unk_68d950(void*, u32);
+void Unk_68d950(void*, bool);
 Unk_68da30_Result* Unk_68da30_call(const Unk_68da30*);
 Unk_17c1ba0_Result* Unk_17c1ba0(Unk_17c1ba0_T*, u32);
 void Unk_112e3e0(void*, bool);
