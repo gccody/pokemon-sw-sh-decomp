@@ -53,6 +53,9 @@ from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.refs import CLASS, COUNT  # noqa: E402
+from lift.made import with_made  # noqa: E402
+from lift.rows import with_rows  # noqa: E402
+from lift.spelled import spelled, spellings  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, unvector  # noqa: E402
 
 ENV: Env | None = None
@@ -388,6 +391,20 @@ def lift(addr: int, opts=None):
                 r = r[0], posts(r[1])
             if opts.get("fors"):
                 r = r[0], fors(r[1])
+            if (rows := with_rows(*r)) is not None:
+                if opts.get("rows"):
+                    r = rows
+                else:
+                    e.more.append({"rows": True})
+            for how in ("object", "value"):
+                if opts.get("made") == how:
+                    r = with_made(*r, how) or r
+                elif not opts.get("made") and with_made(*r, how) is not None:
+                    e.more.append({"made": how})
+            if opts.get("spelled"):
+                r = r[0], spelled(r[1], opts["spelled"])
+            else:
+                e.more += [{"spelled": x} for x in spellings(r[1])]
             if opts.get("equals", True):
                 r = with_comparisons(*r)
             r = with_vectors(addr, *r) if opts.get("unvector") else r

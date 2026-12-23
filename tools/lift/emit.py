@@ -41,7 +41,7 @@ from .funcobjs import CAPTURES, FUNCTION_OF, HOLDS
 from .seenas import SEEN, SEEN_AS
 from .spawns import BY_VALUE, STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, compares, current, labels, movednames, rings, safebool, sigs, statics, vectors
+from . import absent, argblocks, blank, compares, current, labels, movednames, packed, rings, safebool, sigs, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -446,6 +446,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     self.bitfields(s, (off, size), {f[0]: f[1]})
                     s.big = True
                     self.find(ft).notbool = True
+                    continue
+                if v.n in self.shape.bitfields:         # packed.py
+                    self.bitfields(s, (off, size), dict([self.shape.bitfields[v.n]]))
+                    self.find(ft).notbool = s.big = True
                     continue
                 if v.fp:
                     self.find(ft).fp = True
@@ -1158,6 +1162,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return self.is_bool(v.a[0])
         if v.op in ("and", "or"):
             return self.is_bool(v.a[0]) and self.is_bool(v.a[1])
+        if v.op == "load" and v.n in self.shape.bitfields:
+            return self.shape.bitfields[v.n][1] == 1
         if v.op == "load" and v.imm[1] == 1 or v.op == "callres":
             t = self.node(v) if v.op == "callres" else None
             if v.op == "load":
@@ -1488,6 +1494,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if s.named == MOVED and MOVED in self.shape.name_texts and off in movednames.TYPES:
             return movednames.TYPES[off]
         t = self.find(s.fields[(off, size)])
+        if size == packed.SIZE:
+            return "u64"
         if size < 4:
             if size == 1 and t.isbool and not t.notbool:
                 return "bool"
@@ -1503,7 +1511,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             at = [x for x in at if x < (off, size)] + [(off, size)]
         kept = []               # each one is declared unless it overlaps one that is
         for o, n in at:
-            ok = o >= (8 if s.virt or s.vt else 0) and not any(o < x + 8 and o + n > x for x in s.vt) and o % n == 0 and not any(
+            ok = o >= (8 if s.virt or s.vt else 0) and not any(o < x + 8 and o + n > x for x in s.vt) and (o % n == 0 or n == packed.SIZE) and not any(
                 o2 < o + n and o < o2 + s2 for o2, s2 in kept)
             if (o, n) == (off, size):
                 return ok and (off, size) in s.fields
@@ -1661,7 +1669,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if op == "load":
             if len(a) == 2:
                 return self.indexed(v, a[0], a[1])
-            return self.field(a[0], v.imm[0], v.imm[1])
+            e = self.field(a[0], v.imm[0], v.imm[1])
+            f = self.shape.bitfields.get(v.n)
+            return e if f is None else (f"{e[0]}_{f[0]}", e[1], "bool" if f[1] == 1 else "u32")
         if v.n in self.starts:
             e = self.index(v)
             return f"&{e[0]}", 15, e[2] + "*"
@@ -1888,6 +1898,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 ty = f"{REF}{to[:-1] if to.endswith('*') else 'void'}>"
             return self.make(ty, a[0]), 16, ty
         if op == "rebase":
+            if self.opts.get("rebased") == "number":    # clang doesn't see that the members are the argument's too
+                return f"{p(self.cast(ex(a[0]), 'u64'), 12)} - {-v.imm:#x}", 12, "u64"
             return f"{p(self.cast(ex(a[0]), 'u8*'), 12)} - {-v.imm:#x}", 12, "u8*"
         if op == "same":
             e = self.cast(ex(a[0]), PIA_RESULT + "*")
@@ -2425,6 +2437,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return "void"
         t = self.find(t)
         fp = [r for r in self.shape.callres(c) if r.fp]
+        if not fp and not c.snap and not self.shape.callres(c):     # as another call of it has it
+            fp = [r for r in self.shape.all if r.op == "callres" and r.fp and r.a[0].op == "call" and r.a[0].imm == c.imm and not r.a[0].snap]
         if fp:
             return fp[0].vt or FT[fp[0].w]
         if t.ptr:
@@ -3232,9 +3246,14 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.mention(e, here)
                 d = set(self.dirty), dict(self.alias)
                 cases = []
+                half = x.op == "sext" and x.imm == 16
+
+                def label(c, x=x, lo=lo, half=half):
+                    c = c + lo & (1 << 8 * x.w) - 1
+                    return str(c - 0x10000) if half and c >> 15 == 1 else self.const(c, x.w)[0]
                 for n, (labels, body) in enumerate(s[2]):
                     self.dirty, self.alias = set(d[0]), dict(d[1])
-                    cases.append(([c if c == "default" else self.const(c + lo & (1 << 8 * x.w) - 1, x.w)[0] for c in labels],
+                    cases.append(([c if c == "default" else label(c) for c in labels],
                                   self.stmts(body, here + (n,))))
                 self.dirty, self.alias = d
                 out.append(("switch", e, cases, here))
@@ -3558,6 +3577,16 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         tree = self.shape.run(self.opts.get("mut", ()))
         if self.shape.for_byval:
             self.more.append({"byval": True})
+        if self.shape.rebased:
+            self.more += [{"rebased": "number"}, {"rebased": False}]
+        if self.shape.chained and not self.opts.get("chains"):
+            self.more += [{"chains": True}, {"chains": True, "cases": "number"}]
+        if self.shape.treed:
+            self.more.append({"cases": "number"})
+        if self.shape.can_halve:
+            self.more.append({"halved": True})
+        if self.shape.can_search:
+            self.more.append({"finds": True})
         if self.shape.for_calls:
             self.more += [{"rvalues": "own"}, {"rvalues": "all"}]
         sig = self.env.own(self.f.addr, self.opts.get("plain"))          # name, class, parameter types
@@ -4125,7 +4154,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.shape.table_type and all(v.op == "const" for v in vals):
             return self.shape.table_type
         if any(v.fp for v in vals):
-            return FT[max(v.w for v in vals if v.fp)]
+            known = [v.w for v in vals if v.fp and v.op != "callres"]       # a call leaves d0 as it is, whatever it returns
+            return FT[max(known or (v.w for v in vals if v.fp))]
         if any(v.op == "trunc" and v.w == 4 and v.a[0].op == "callres" and v.pc in self.f.widened for v in vals):
             return "u64"        # `mov w0, w0`: a callee's u32, widened
         nodes = [self.node(v) for v in vals if v.op != "const"]
@@ -4817,6 +4847,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                         del x.items[off]
                     else:
                         x.items[off] = (0x18, f"{self.deleter_type(s, o)} field_{o:x}")
+                elif size == packed.SIZE:
+                    x.items[off] = (size, packed.declared(off, s.flags.get((off, size), {})))
                 elif (off, size) in s.flags:
                     x.items[off] = (size, flags_text(x.items[off][1], off, size, s.flags[off, size]))
         for o in sorted(s.sub):
@@ -5011,7 +5043,7 @@ class StructDecl:
 
     def text(self, nm, bases=None):
         offs = sorted(self.items)
-        asserts = [f"PKMN_OFFSET_ASSERT({nm}, {'m_ptr' if self.items[o][1].endswith(' m_ptr') else f'field_{o:x}'}, {o:#x});" for o in offs] if "," not in nm else []
+        asserts = [f"PKMN_OFFSET_ASSERT({nm}, {'m_ptr' if self.items[o][1].endswith(' m_ptr') else f'field_{o:x}'}, {o:#x});" for o in offs if self.items[o][0] != packed.SIZE] if "," not in nm else []
         if self.vt and (self.base or len(self.vt) > 1 or self.family):
             lines = self.derived(nm, offs, bases)
             return "\n".join((self.with_union(nm, lines) if self.union else lines) + asserts)

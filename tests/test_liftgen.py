@@ -27,6 +27,9 @@ from lift.shape import Shaper
 from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
+from lift.rows import with_rows
+from lift.made import with_made
+from lift.spelled import spelled, spellings
 
 BASE = 0x7100000000
 ADDR = BASE + 0x1000
@@ -4746,3 +4749,174 @@ def test_parameter_whose_low_byte_is_all_that_counts():
     e = Emitter(f, decls_env)
     e.run()
     assert e.small_args() == {1: "u8"}
+
+
+def calling(words):
+    """The words, with each `bl` one to CALLEE."""
+    return [x if x != 0x94000000 else x | (CALLEE - ADDR - 4 * i) // 4 for i, x in enumerate(words)]
+
+
+def test_switch_on_a_value_that_was_rotated():
+    # switch (a) { case 0x4000000: ... case 0x7000000: }, by ror(a - 0x4000000, 24)
+    words = calling([0xA9BF7BFD, 0x910003FD, 0x320617E8, 0x0B080008, 0x13886108, 0x7100051F, 0x2A1F03E0, 0x5400012C,
+                     0x34000228, 0x7100051F, 0x540002E1, 0x321F03E0, 0x94000000, 0x2A1F03E0, 0xA8C17BFD, 0xD65F03C0,
+                     0x7100091F, 0x540001A0, 0x71000D1F, 0x540001C1, 0x320007E0, 0x94000000, 0x320003E0, 0xA8C17BFD,
+                     0xD65F03C0, 0x320003E0, 0x94000000, 0x2A1F03E0, 0xA8C17BFD, 0xD65F03C0, 0x52800120, 0x94000000,
+                     0x32000BE0, 0xA8C17BFD, 0xD65F03C0])
+    func = lift(words, ["u32"], callees={CALLEE: Sig("Unk_2000", ["u32"])})[1]
+    assert "switch (a0)" in func and sorted(re.findall(r"case (\w+):", func)) == ["0x4000000", "0x5000000", "0x6000000", "0x7000000"]
+
+
+def test_switch_on_a_halfword_with_its_sign():
+    # switch (static_cast<s16>(a1)) { case 3: ... case -2: ... }, whose first test has no sign
+    words = calling([0xA9BF7BFD, 0x910003FD, 0x12003C28, 0x321F3BE9, 0x6B09011F, 0x54000120, 0x13003C28, 0x320003E0,
+                     0x71000D1F, 0x54000101, 0x94000000, 0x32000BE0, 0xA8C17BFD, 0xD65F03C0, 0x321E03E0, 0x94000000,
+                     0x528000A0, 0xA8C17BFD, 0xD65F03C0])
+    func = lift(words, ["void*", "u16"], callees={CALLEE: Sig("Unk_2000", ["u32"])})[1]
+    assert "switch (static_cast<s16>(a1))" in func and re.findall(r"case (.+):", func) == ["3", "-2"]
+
+
+def test_tests_in_the_order_of_a_switch():
+    # switch (a) { case 9: ... case 2: ... case 0x700: ... }: 0x700, 9, 2
+    words = calling([0xA9BF7BFD, 0x910003FD, 0x711C001F, 0x54000140, 0x7100241F, 0x540001A0, 0x7100081F, 0x540001C1,
+                     0x320003E0, 0x94000000, 0x320007E0, 0xA8C17BFD, 0xD65F03C0, 0x321F03E0, 0x94000000, 0x321E03E0,
+                     0xA8C17BFD, 0xD65F03C0, 0x528000A0, 0xA8C17BFD, 0xD65F03C0, 0x2A1F03E0, 0xA8C17BFD, 0xD65F03C0])
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"])}}
+    assert "switch" not in lift(words, ["u32"], **env)[1]
+    func = lift(words, ["u32"], {"chains": True}, **env)[1]
+    assert "switch (a0)" in func and sorted(re.findall(r"case (\w+):", func)) == ["0x700", "2", "9"]
+
+
+def test_bit_field_in_five_packed_bytes():
+    # struct __attribute__((packed)) { u64 : 16, x : 1, : 23; } at 0x23
+    words = [0xB8423C09, 0x12000028, 0x3940100A, 0xB3601D49, 0x926FF929, 0x2A084128, 0xB9000008, 0xD65F03C0]
+    text, func = lift(words, ["void*", "bool"], {"ret": "void"})
+    assert "u64 : 16, field_23_16 : 1, : 23;" in text and func.count("self->") == 1 and "self->field_23_16 = a1;" in func
+
+
+def test_two_bit_fields_masked_one_after_the_other():
+    # a->x = b; a->y = true; with x of 11 bits and y the next one
+    text, func = lift([0xB9400008, 0x12144D08, 0x33002828, 0x32150108, 0xB9000008, 0xD65F03C0], ["void*", "u32"])
+    assert "field_0_0 : 11, field_0_11 : 1, : 20;" in text
+    assert "self->field_0_0 = a1;\n    self->field_0_11 = true;" in func
+
+
+def test_object_that_starts_before_the_argument():
+    # Self* self = reinterpret_cast<Self*>(a0 - 0x20);
+    words = calling([0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0xB9400A68, 0x71000D1F, 0x54000061, 0xD1008260,
+                     0x94000000, 0xF81E827F, 0xA9417BFD, 0xF84207F3, 0xD65F03C0])
+    text, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "reinterpret_cast<Unk_1000_S0*>(static_cast<u8*>(a0) - 0x20);" in func and "field_28 == 3" in func
+    assert "Unk_2000(self)" in func and "self->field_8 = 0" in func
+
+
+def test_end_of_a_block_tested_as_a_number():
+    text = "if (p2 <= p1 && static_cast<void*>(reinterpret_cast<u8*>(&p2->field_2800)) > p1) {"
+    assert spellings(text) == ["numbers"] and spellings("if (p2 <= p1) {") == []
+    assert spelled(text, "numbers") == "if (p2 <= p1 && reinterpret_cast<u64>(p2) + 0x2800 > reinterpret_cast<u64>(p1)) {"
+
+
+def test_search_in_a_list_tested_once():
+    # item = find(table, key); return item ? item->value : 0; where each way out of find() knows the answer
+    words = [0xB9400808, 0x340001A8, 0xF9400009, 0x1AC8082A, 0x1B088548, 0xF8685928, 0xB4000148, 0xB9400109, 0x6B01013F, 0x54000120,
+             0xF9400508, 0xB5FFFF88, 0xAA1F03E0, RET, 0xAA1F03E0, RET, 0xAA1F03E0, RET, 0xF9400900, RET]
+    func = lift(words, ["void*", "u32"], {"ret": "x0"})[1]
+    assert "a1 % v0" in func and func.count("return 0;") > 1
+    func = lift(words, ["void*", "u32"], {"ret": "x0", "finds": True})[1]
+    assert "p3 = p1;\n    } else {\n        p3 = nullptr;\n    }" in func and func.count("return 0;") == 1
+    assert "if (p1 == nullptr || p1->field_0 == a1) {\n                break;" in func
+
+
+def test_result_that_is_only_passed_on_is_a_float():
+    # float x = f(a); f(a); return b ? x : 0.0f;
+    words = calling([0xFC1D0FE8, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0x2A0103F3, 0xAA0003F4, 0x94000000, 0xAA1403E0, 0x4EA01C08,
+                     0x94000000, 0x7200027F, 0xA9427BFD, 0xA9414FF4, 0x1E2703E0, 0x1E201D00, 0xFC4307E8, RET])
+    text, func = lift(words, ["void*", "bool"], {"ret": "d0"}, callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert "f32 Unk_2000(void*);" in text and "f32 r0 = " in func and "f64" not in func
+
+
+def test_array_that_is_a_member():
+    decls = Decls()
+    item, owner = StructDecl(), StructDecl()
+    item.size, item.items = 16, {0: (8, "u64 field_0"), 8: (4, "u32 field_8")}
+    owner.items = {8: (8, "u64 field_8"), 0x70: (4, "u32 field_70")}
+    decls.structs = {"Unk_2": owner, "Unk_1": item}
+    func = "u32 Unk_3(void* a0, u32 a1) {{\n    Unk_2* p0 = static_cast<Unk_2*>(a0);\n    return {}[a1].field_8;\n}}"
+    d, text = with_rows(decls, func.format("reinterpret_cast<Unk_1*>(reinterpret_cast<u8*>(p0) + 0x30)"))
+    assert text == func.format("p0->field_30") and d.structs["Unk_2"].items[0x30] == (0x40, "Unk_1 field_30[4]")
+    assert 0x30 not in owner.items and "Unk_1" in d.structs["Unk_2"].needs
+    # there's something else at that place, or nothing tells how long an element is
+    assert with_rows(decls, func.format("reinterpret_cast<Unk_1*>(reinterpret_cast<u8*>(p0) + 0x8)")) is None
+    assert with_rows(decls, func.format("reinterpret_cast<Unk_9*>(reinterpret_cast<u8*>(p0) + 0x30)")) is None
+
+
+def test_store_through_a_pointer_that_was_chosen():
+    text = """    Unk_1** p1;
+    if (p0 != nullptr) {
+        p1 = &p0->field_8;
+    } else {
+        p1 = &self->field_0;
+    }
+    *p1 = p2;"""
+    assert spellings(text) == ["stores"]
+    assert spelled(text, "stores") == """    if (p0 != nullptr) {
+        p0->field_8 = p2;
+    } else {
+        self->field_0 = p2;
+    }"""
+    assert spellings(text + "\n    g(p1);") == []
+
+
+def test_same_place_in_two_arrays():
+    text = """        Unk_Stride<0x18>* v5 = static_cast<Unk_Stride<0x18>*>(nullptr) + v4;
+        Unk_1* p1 = reinterpret_cast<Unk_1*>(static_cast<u8*>(r0) + reinterpret_cast<u64>(v5));
+        *p1 = *reinterpret_cast<Unk_1*>(reinterpret_cast<u8*>(self->field_0) + reinterpret_cast<u64>(v5));
+"""
+    assert spellings(text) == ["strides"]
+    assert spelled(text, "strides") == """        Unk_1* p1 = reinterpret_cast<Unk_1*>(static_cast<Unk_Stride<0x18>*>(r0) + v4);
+        *p1 = *reinterpret_cast<Unk_1*>(reinterpret_cast<Unk_Stride<0x18>*>(self->field_0) + v4);
+"""
+
+
+def test_size_computed_before_the_pool_is_read():
+    text = "    u32 v0 = self->field_c + a1;\n    void* r0 = Unk_3045e0(Unk_237e820, static_cast<u64>(v0) * 0x18);\n"
+    assert spellings(text) == ["sizes"] and spellings(text.replace("static_cast<u64>(v0) * 0x18", "a1")) == []
+    assert spelled(text, "sizes").endswith("    u64 v1 = static_cast<u64>(v0) * 0x18;\n    void* r0 = Unk_3045e0(Unk_237e820, v1);\n")
+
+
+def test_terms_taken_together():
+    func = "u64 f(u64 a, u64 b, u64 c) {\n    u64 v0 = a - b - c;\n    return v0 + a + 1;\n}"
+    made = small_changes(func)
+    assert func.replace("a - b - c", "a - (b + c)") in made and func.replace("v0 + a + 1", "v0 + (a + 1)") in made
+
+
+def local_struct():
+    decls = Decls()
+    x = StructDecl()
+    x.items = {0: (8, "u64 field_0"), 8: (4, "u32 field_8"), 0x18: (1, "u8 field_18")}
+    decls.structs = {"Unk_1_Local20": x}
+    return decls
+
+
+def test_local_with_a_constructor():
+    func = """    u64 v0 = self->field_28;
+    Unk_1_Local20 l0;
+    l0.field_0 = v0;
+    l0.field_8 = 0;
+    l0.field_18 = -1;
+    f(&l0);
+"""
+    d, text = with_made(local_struct(), func)
+    assert text == "    Unk_1_Local20 l0;\n    l0.field_0 = self->field_28;\n    f(&l0);\n"
+    assert d.structs["Unk_1_Local20"].methods == {"Unk_1_Local20()": "Unk_1_Local20() : field_8(0), field_18(-1) {}"}
+    # all of them constants, or none: the same stores either way
+    assert with_made(local_struct(), func.replace("= v0", "= 1")) is None
+    assert with_made(local_struct(), func.replace("l0.field_8 = 0;\n    l0.field_18 = -1;", "g();")) is None
+
+
+def test_temporary_with_a_constructor():
+    func = "    Unk_1_Local20 l0;\n    l0.field_0 = a1;\n    l0.field_8 = 0;\n    if (a0->vf0({})) {{\n        return;\n    }}\n"
+    d, text = with_made(local_struct(), func.format("l0"), "value")
+    assert text == "    if (a0->vf0(Unk_1_Local20(a1))) {\n        return;\n    }\n"
+    assert d.structs["Unk_1_Local20"].methods["Unk_1_Local20(u64)"] == "Unk_1_Local20(u64 a0) : field_8(0) { field_0 = a0; }"
+    assert with_made(local_struct(), func.format("&l0"), "value") is None

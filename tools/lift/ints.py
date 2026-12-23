@@ -175,6 +175,11 @@ class Divisions:
         x, m = (self.real(y) for y in v.a)
         if (k := self.rounded(m, x)) is not None:
             return "srem", x, Val("const", (), v.w, k, blk=v.blk)
+        if m.op == "mul" and m.w == v.w:        # by a value
+            for q, d in (m.a, m.a[::-1]):
+                q, d = self.real(q), self.real(d)
+                if q.op in ("udiv", "sdiv") and q.w == v.w and d.op != "const" and self.same(q.a[0], x) and self.same(q.a[1], d):
+                    return q.op[0] + "rem", x, d
         q, n = m, 0
         while q.op not in ("udiv", "sdiv") and n < 4 and q.op in ("mul", "shl", "add", "sub"):
             q = self.real(q.a[0] if self.real(q.a[0]).op != "const" else q.a[1])

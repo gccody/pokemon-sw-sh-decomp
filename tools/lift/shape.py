@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from . import argblocks, compares
+from . import argblocks, compares, packed
 from .absent import absent
 from .assigns import Assigns
 from .callables import Callables
@@ -45,6 +45,8 @@ from .ivs import Ivs
 from .literals import literals
 from .labels import Labels
 from .locks import Locks
+from .finds import Finds
+from .floats import doubles, floats
 from .lookups import lookups
 from .members import Members
 from .boxslots import BoxSlots
@@ -99,16 +101,19 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks):
+class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
         self.f, self.env = f, env
         self.cast_from = set()  # the type getters of seenas.py's calls
+        self.chained = False    # there are tests in an order that clang gives a switch's cases (trees.py)
+        self.rebased = False    # the object starts before the argument
+        self.treed = False      # a switch was made of tests (trees.py): the order of its cases isn't known
         self.parted = False     # split_objects found an object besides the calls' results
-        self.o = {"lookups": True, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
+        self.o = {"lookups": True, "finds": False, "floats": True, "rests": True, "halved": False, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
-                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "within": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
+                  "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "chains": False, "rebased": True, "within": True, "packed": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
                   "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "counts": True, "ends": True, "zeros": True, "widened": True, "delegates": True, "index": False,
                   "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True,
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "here": True, "invoke": True, "peeled": True, "pass": False, "inside": False, "rejoin": True,
@@ -348,6 +353,18 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         Members count from there."""
         x = self.f.args.get("x0")
         offs = [v.imm[1] for b in self.f.blocks for v in b.ops if v.op == "vinit" and v.a[0] is x]
+        if x is not None and not offs and self.o["rebased"]:      # `sub x19, x0, #0x10`: the calls get the object
+            offs = [(v.a[1].imm + (1 << 63) & (1 << 64) - 1) - (1 << 63) for v in self.f.vals()
+                    if v.op == "add" and v.w == 8 and self.resolve(v.a[0]) is x and v.a[1].op == "const"]
+            for _, mn, ops in self.f.entry.insns:       # every use of it was a load's or a store's address
+                if mn == "sub" and ops[1] == "x0" and ops[2].startswith("#"):
+                    offs.append(-int(ops[2][1:], 0))
+                if mn == "bl" or ops and ops[0] == "x0":
+                    break
+            if offs and (min(offs) % 8 or any(
+                    v.op in ("load", "store") and v.a[0] is x and v.imm[0] < min(offs) for v in self.f.vals())):
+                offs = []
+            self.rebased = bool(offs) and min(offs) < 0
         if x is None or not offs or min(offs) >= 0:
             return
         d = -min(offs)
@@ -1153,7 +1170,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             for phi in b.phis:
                 for i, p in enumerate(b.pred):
                     v = self.resolve(phi.a[i])
-                    if v.op not in ("const", "undef", "init") and not v.fp and (self.is_null(p, b) is v or null(v, p)):
+                    if phi.n not in self.searched and v.op not in ("const", "undef", "init") and not v.fp and (self.is_null(p, b) is v or null(v, p)):
                         rest = [x for x in map(self.resolve, phi.a) if x is not v and x.op not in ("const", "undef")]
                         if v.op == "load" and any(x.op == "load" and x.imm == v.imm and self.resolve(x.a[0]) is self.resolve(
                                 v.a[0]) for x in rest):
@@ -1390,11 +1407,20 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             return x.w == 4 and x.op != "phi" or x.op in ("undef", "init") or x.n in cand or x.op == "zext" \
                 or x.op == "const" and x.imm < 1 << 32 and x.moved != "x"       # `mov x0, xzr`
         # a call's result or an argument is only known to be 64 bits wide where something reads them all
-        ends = {b.term[1].n for b in self.f.blocks if len(b.term) > 1 and hasattr(b.term[1], "n")}
+        ends = {b.term[1].n: b.term[1] for b in self.f.blocks if len(b.term) > 1 and hasattr(b.term[1], "n")}
         low = set()
 
+        def computed(x):
+            x = x.a[0] if x.op == "zext" else x
+            return x.w == 4 and x.op in ("and", "add", "lshr", "load")
+
+        halved = {p.n for p in phis if p.n not in ends}         # the phis of which no use takes more than 32 bits
+        while (more := {p.n for p in phis if p.n in halved and not all(u.op == "trunc" or u.n in halved for u in p.uses)}):
+            halved -= more
+
         def unknown(x):
-            return x.op in ("callres", "arg") and x.w == 8 and not x.fp and x.moved != "x"
+            return x.op in ("callres", "arg") and x.w == 8 and not x.fp and (x.moved != "x" or self.o["halved"])
+        self.can_halve = not self.o["halved"] and any(p.n in halved and any(x.op == "arg" and x.w == 8 and x.moved == "x" for x in p.a) for p in phis)
 
         def word(p):
             """Whether the variable p has 32 bits, of values that are read as 64."""
@@ -1402,7 +1428,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                 return not any(x.op == "const" and x.moved == "x" for x in p.a) and any(
                     x.w == 8 and x.op not in ("phi", "undef", "init", "const") for x in p.a)
             return any(map(unknown, p.a)) and all(narrow(x) or unknown(x) for x in p.a) and (
-                p.uses and p.n not in ends and all(u.op == "trunc" for u in p.uses) or any(x.n in low for x in p.a))
+                p.uses and p.n in halved or p.n in ends and any(map(computed, (*p.a, *ends.values()))) or any(x.n in low for x in p.a))
         again = True
         while again:
             again = False
@@ -1446,6 +1472,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                             continue
                         v.a[i] = Val("zext", [x], 8, blk=x.blk)
         # fp phis and arguments: single or double by how they're read
+        read = doubles(self.all)
         whole = {v.a[0].n for v in self.all if v.op == "fview" and v.w == 16 and v.a[0].op in ("arg", "phi", "callres", "undef")}
         for v in self.all:
             if v.op == "fview" and v.w < 16 and v.a[0].n in whole:      # of a vector that is read whole too
@@ -1467,6 +1494,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                     if len(ws) == 1 and v.w not in ws:
                         v.w = ws.pop()
                         ch = True
+        if self.o["floats"]:
+            floats(self, read)
         self.vector_phis()
 
     def vector_phis(self):
@@ -1992,6 +2021,9 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             cases = iter(sorted(tops, key=lambda s: -tops[s]))
             order = [s if s is rest else next(cases) for s in order]
         inner = (loop[0] if loop is not None else None, follow)
+        if self.o.get("cases") == "number" and not any(s in sets[t] for s in order for t in order if s is not t):
+            least = {b.succ[k]: n for n, k in sorted(b.cases.items() if isinstance(b.cases, dict) else enumerate(b.cases), reverse=True)}
+            order.sort(key=lambda s: (s is rest, least.get(s, 0)))
         out = []
         for i, s in enumerate(order):
             k = b.succ.index(s)
@@ -2540,6 +2572,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                     v.op == "add" and v.a[1].op == "const" and v.w == 8) and v.op not in ("cond", "land", "lor", "lnot", "bit") \
                     and self.kept(v, position):
                 self.mat.add(v.n)
+            elif v.op in ("urem", "srem") and self.o["rests"] and self.rest_first(v):
+                self.mat.add(v.n)       # `table[n]` with an n computed before the table's address is read
             elif self.o["far"] and len(v.uses) == 1 and self.far(v, position(v)):
                 self.mat.add(v.n)
             elif v.op in PURE and v.op not in CHEAP and len(v.uses) > 1:
@@ -2764,8 +2798,14 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             self.members_of_globals()
         if self.o["scalars"]:
             scalars(self)
+        if self.o["packed"]:
+            packed.packed(self)
         if self.o["blocks"]:
             argblocks.apart(self)
+        self.searched = set()       # what searches in lists left (finds.py)
+        self.can_search = not self.o["finds"] and self.searchable()
+        if self.o["finds"]:
+            self.searches()
         self.onces()
         self.kinds()
         self.counted_loops()
@@ -2927,6 +2967,9 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         if self.parents or self.once:
             self.merge_chains()
             self.order()
+        if self.o["trees"]:
+            self.chains()
+            self.order()
         if self.o["tests"]:
             self.tests()
         if self.o["evens"]:
@@ -2962,6 +3005,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.clean()
         if self.o["flags"]:
             self.flags()
+            if self.o["packed"]:
+                packed.Reads(self).run()
         self.order()
         if self.o["empties"]:
             self.empties()

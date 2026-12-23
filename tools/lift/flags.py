@@ -94,8 +94,8 @@ class Flags:
             v = work.pop()
             if v.op == "or":
                 work += v.a[::-1]
-            elif v.op == "and" and v.a[1].op == "const" and kept is None and (load := self.same_place(v.a[0], s)) is not None:
-                kept = load, v.a[1].imm & whole
+            elif v.op == "and" and v.a[1].op == "const" and kept is None and (load := self.kept_of(v, s)) is not None:
+                kept = load[0], load[1] & whole
             elif v.op in ("trunc", "zext") and v.a[0].op == "or":
                 work.append(v.a[0])
             else:
@@ -103,6 +103,9 @@ class Flags:
         if kept is None or len(terms) > 6:
             return None
         load, keep = kept
+        for t in terms:         # a bit that is set, whatever it was
+            if t.op == "const":
+                keep &= ~t.imm
         free = whole & ~keep
         if not free or keep & 1 << 8 * size - 1 and not free:
             return None
@@ -145,6 +148,14 @@ class Flags:
                         self.bytes.add(x.n)
                 out.append((a, b - a, y))
         return load, out
+
+    def kept_of(self, v, s):
+        """(the load, the bits) of what the store s writes back, however often it's masked."""
+        keep = -1
+        while v.op == "and" and v.a[1].op == "const":
+            keep, v = keep & v.a[1].imm, v.a[0]
+        load = self.same_place(v, s)
+        return load and (load, keep)
 
     @staticmethod
     def same_place(v, s):
