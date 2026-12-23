@@ -50,6 +50,7 @@ from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
 from .strings import STRING, METHODS as STRING_METHODS
 from .tables import Accessors
+from .fixedstrings import FIXED_STRINGS
 from .nexlists import LISTS
 from .stationurls import URL
 from .temps import BUILD, CODE, CODE_TAKEN, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, provided, unbuilt
@@ -1579,7 +1580,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def is_known(self, name) -> bool:
         """Whether a class is used as a header has it."""
-        return name in KNOWN and (name != NEX_STRING or self.shape.nexes) and (name != URL or self.shape.urls) and (name not in LISTS or self.shape.listed) and (name not in (CODE, CODE_TAKEN) or self.shape.coded)
+        return name in KNOWN and (name != NEX_STRING or self.shape.nexes) and (name != URL or self.shape.urls) and (name not in LISTS or self.shape.listed) and (name not in FIXED_STRINGS or self.shape.fixed) and (name not in (CODE, CODE_TAKEN) or self.shape.coded)
 
     def known_field(self, s, off, size):
         """The field's name in a class that's defined as it is."""
@@ -4870,7 +4871,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             ours = (Path(__file__).parents[2] / "src" / k.header).exists()
             d.includes.add(f'"{k.header}"' if ours else f"<{k.header}>")
             d.types -= k.provides
-            if nm in LISTS:
+            if nm in (*LISTS, *FIXED_STRINGS):
                 d.types.discard(nm)
                 d.structs.pop(nm, None)
             for x in k.provides & d.structs.keys():

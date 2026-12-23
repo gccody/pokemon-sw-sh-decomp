@@ -11,12 +11,13 @@ slots hold one (`strings`); refs.py has their lives and scopes and temps.py fold
 from __future__ import annotations
 
 from .closures import CALLABLE
+from .fixedstrings import FIXED_STRINGS
 from .nexlists import LISTS
 from .nexstrings import STRING as NEX_STRING
 from .stationurls import URL
 
 STRING = "Unk_d0c0_String"
-OBJECTS = (STRING, NEX_STRING, URL, *LISTS, CALLABLE)        # the classes whose objects live as strings do
+OBJECTS = (STRING, NEX_STRING, URL, *LISTS, *FIXED_STRINGS, CALLABLE)        # the classes whose objects live as strings do
 METHODS = {
     f"{STRING}({STRING}&&)": f"{STRING}({STRING}&& other) : m_ptr(other.m_ptr) {{ other.m_ptr = nullptr; }}",
     f"~{STRING}()": f"""~{STRING}() {{

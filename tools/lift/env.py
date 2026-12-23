@@ -27,6 +27,7 @@ from .corelocks import LOCK, UNLOCK  # noqa: E402
 from .movednames import MOVE, NAME as MOVED  # noqa: E402
 from .closures import CALLABLE  # noqa: E402
 from .news import NAME, RETURNED  # noqa: E402
+from .fixedstrings import FIXED  # noqa: E402
 from .nexlists import CLEAR, LIST, POP, PUSH  # noqa: E402
 from .seenas import SEEN  # noqa: E402
 from .spawns import signature as spawned  # noqa: E402
@@ -1306,6 +1307,8 @@ class Env:
             if name == "ctor":          # an inline one of a class that a header has (nexstrings.py)
                 if cls == CALLABLE:
                     return Sig(cls, [], cls, kind="ctor", decl="")
+                if cls.startswith(FIXED):
+                    return Sig("FixedString", [], cls, kind="ctor", decl="")
                 if cls.startswith(LIST):
                     return Sig("qList", [], cls, kind="ctor", decl="")
                 own = cls.rstrip("=&")
