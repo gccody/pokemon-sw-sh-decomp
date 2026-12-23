@@ -1292,6 +1292,10 @@ class Env:
                 return Sig(name, [f"{MOVED}&", f"{MOVED}&&"], types=[MOVED], ret="void", decl="")
             if name in (LOCK, UNLOCK):
                 return Sig(name, [], ret="void", decl="")
+            if name == "Unk_Reserve":
+                return Sig(name, ["void*", "u32"], ret="u32", decl="")
+            if name == "Unk_AddLast":       # grown.py's
+                return Sig(name, ["void*"], decl="")
             if name == SLOT:
                 return Sig(name, ["u64", "u32*", "u32*"], ret="u32", decl="")
             if name == "operator=":     # closures.py's

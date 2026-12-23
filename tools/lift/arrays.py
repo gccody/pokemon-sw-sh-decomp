@@ -15,11 +15,13 @@ from .ir import Val
 class Arrays:
     def array_searches(self):
         done = False
+        self.array_tests = []       # the tests of what was found, with the pointers to that
         for j in list(self.f.blocks):
             if (way := self.array_search(j)) is None:
                 continue
             m, out, k, q, nxt, step, end = way
             self.array_found.add(q.n)
+            self.array_tests.append((j, k))
             c = self.resolve(m.term[1])
             if nxt.op == "phi":                         # a second pointer, one ahead
                 n = Val("add", [q, Val("const", (), 8, step)], 8, None, False, m)
