@@ -41,7 +41,7 @@ from .funcobjs import CAPTURES, FUNCTION_OF, HOLDS
 from .seenas import SEEN, SEEN_AS
 from .spawns import BY_VALUE, STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, argblocks, blank, current, labels, movednames, rings, safebool, sigs, statics, vectors
+from . import absent, argblocks, blank, compares, current, labels, movednames, rings, safebool, sigs, statics, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -2282,6 +2282,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         cc, kind = c.imm
         x, y = a
         turned = self.shape.turns.get(c.n, c.n) in self.comm
+        turned = (c.of or c.n) in self.comm
         if turned:
             if y.op != "const" and kind in ("sub", "fcmp", "and") and cc not in ("mi", "pl", "vs", "vc"):
                 x, y = y, x
@@ -2372,6 +2373,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return f"{p(x2, 9)} {'<' if cc == 'mi' else '>='} 0", 9, "bool"
         if cc in ("vs", "vc"):
             raise LiftError(cc)
+        if (how := self.opts.get("keyed", True)) and (ty := compares.narrow(c)) is not None and not self.is_bool(x):
+            self.keyed = True
+            first, last = (y, x) if how is True and compares.made_first(c) else (x, y)
+            return f"{'!' * (cc == 'ne')}Unk_Equal<{ty}>({ex(first)[0]}, {ex(last)[0]})", 15 if cc == "ne" else 16, "bool"
         sg = None if cc in ("eq", "ne") else cc in SIGNED
         x2, y2 = self.num(x, x.w, sg), self.num(y, y.w, sg)
         if sg is None:
@@ -3496,7 +3501,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.result = self.pair = None
         self.placement = False
         self.vector_struct = False
-        self.algorithms = self.cleared = self.blocks = self.iterators = self.funcs = False
+        self.algorithms = self.cleared = self.blocks = self.iterators = self.funcs = self.keyed = False
         self.offsets = {}           # a stack object's name -> where it is
         self.by_reference = None        # "result": the function returns a reference, "call": what it calls does
         self.ended = {}             # an object -> where its destructor is called
@@ -4637,6 +4642,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.includes.add("<map>")
         if self.iterators:
             d.raw["Unk_Iterator"] = ITERATOR
+        if self.keyed:
+            d.raw["Unk_Equal"] = compares.EQUAL
         if self.blocks:
             d.raw["Unk_Block"] = "template <u32 N> struct Unk_Block { u32 words[N / 4]; };"
         if self.strided:
