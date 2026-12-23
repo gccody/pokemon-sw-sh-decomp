@@ -6,6 +6,7 @@
 #include <types.h>
 #include <stddef.h>
 #include "pia/common/Unk_165e060.h"
+#include "pia/transport/Unk_1739e40_id.h"
 
 namespace pead {
 class Heap;
@@ -18,7 +19,7 @@ pead::Heap* Unk_1652bd0();
 u64 Unk_17163e0(void* memory);
 void Unk_1716390(void* memory);
 
-extern const u32 Unk_1f452f4;  // no protocol
+extern const Unk_1739e40_id Unk_1f452f4;  // no protocol
 extern s64 Unk_27fc088;        // the ticks in a second
 
 namespace nn {
@@ -316,7 +317,7 @@ public:
 
     ReliableSlidingWindow();
     virtual ~ReliableSlidingWindow();
-    virtual Unk_165e060 vf2(u32 sent, u32 received, u16 stations, u32 protocol);  // allocates it
+    virtual Unk_165e060 vf2(u32 sent, u32 received, u16 stations, Unk_1739e40_id protocol);  // allocates it
     virtual void vf3();
     virtual bool vf4();
     virtual bool vf5(Station* station);  // whether it's connected
@@ -327,6 +328,7 @@ public:
     virtual void vf10(void* a1, u64 a2, void* a3, u32 a4);
     virtual u8 vf11();  // how many stations a message names
 
+    bool Unk_1743f00() const;  // whether it has a protocol
     Unk_165e060 Unk_1743f20(Buffer* buffer, void* a2, Station* station, u8 index);
     void Unk_1744090();
     Unk_165e060 Unk_17440f0(Station* station, u8 index);
@@ -337,6 +339,7 @@ public:
     s64 Unk_17459a0();
     Unk_165e060 Unk_1745ab0(void* writer, u32* size, u32 room);
     void Unk_1747620(u32 from, u16 sequence, Unk_17440f0_set after, u8 epoch);
+    bool Unk_1746d40(void* part, void* writer, const SendMessage& message);
     s32 Unk_1746410(s32* to, s32 count);  // the stations with messages waiting
     Unk_165e060 Unk_1746570(const void* data, u32 size, u16* sequence);
     Unk_165e060 Unk_1746650(Unk_17440f0_set to, const void* data, u32 size, u16* sequence);
@@ -359,7 +362,7 @@ public:
     Station* field_330[32];
     bool field_430;
     u64 field_438;
-    u32 field_440;  // the protocol
+    Unk_1739e40_id field_440;  // the protocol
     Buffer* field_448;
     void* field_450;
     u16 field_458;  // the most bytes in a message
