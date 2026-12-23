@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 import liftgen
 import pytest
+from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inserts, newarrays, nexreads, outcomes, safestrings, search, sigs, steps
@@ -3575,6 +3576,14 @@ def test_memory_of_a_new_object():
     assert "Unk_3000* r0;\n    r0 = static_cast<Unk_3000*>(p0->vf2(0x98, 8));" in raw(False)
     assert "Unk_5000* r0;\n    r0 = static_cast<Unk_5000*>(p0->vf2(0x98, 8));" in raw(True)
     assert raw_memory(Decls(), "    Unk_3000* r0 = p0->vf2(0x98, 8);\n    return r0;\n") is None
+
+
+def test_number_of_elements_between_two_addresses():
+    # elements of 0x58 bytes: clang shifts by three and multiplies by the inverse of eleven
+    assert distances("v0 = (static_cast<s64>(reinterpret_cast<u64>(p1) - v0) >> 3) * 0x2e8ba2e8ba2e8ba3;") == (
+        "v0 = static_cast<u64>(reinterpret_cast<Unk_Stride<0x58>*>(p1) - reinterpret_cast<Unk_Stride<0x58>*>(v0));")
+    assert distances("(static_cast<s64>(v1 - v0) >> 3) * 0x9e3779b97f4a7c15;") is None        # not an inverse of a size
+    assert distances("(static_cast<s64>(v1 - v0 - 8) >> 3) * 0x2e8ba2e8ba2e8ba3;") is None    # not one difference
 
 
 def test_name_moved_into_a_member(helpers, monkeypatch):
