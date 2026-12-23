@@ -4101,3 +4101,10 @@ def test_names_that_are_still_said():
     rows = {0x1000: Row(name=""), 0x1100: Row(name=""), 0x1200: Row(name="_ZN8Unk_90003vf2Ev"), 0x1300: Row(name="")}
     text = "void Unk_1000(void*);\nUnk_1200(); Unk_1300();"
     assert liftgen.still_named(before, rows, [text]) == {0x1000: "_Z8Unk_1000Pv"}
+
+
+def test_a_functions_own_options_are_tried_on_the_default_form_too():
+    from liftgen import on_top
+    more = [{"byval": True}, {"rvalues": "own"}]
+    assert on_top(more, {}, {"inline_loads": False}) == [*more, *({"inline_loads": False, **x} for x in more)]
+    assert on_top(more, {}, {}) == more
