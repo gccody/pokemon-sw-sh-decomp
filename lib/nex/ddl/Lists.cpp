@@ -5,40 +5,9 @@
 // structures' classes (the DDL's data in a base, which copies its members one
 // by one) are placeholders named after their vtable and the base's stream-in
 // function.
-#include <nn/nex/ByteStream.h>
+#include "ListReader.h"
+
 #include <nn/nex/String.h>
-#include <nn/nex/qVector.h>
-
-namespace {
-
-template <class T>
-using List = std::vector<T, nn::nex::MemAllocator<T>>;
-
-template <class T>
-__attribute__((always_inline)) inline void ReadList(void* stream, void* target) {
-    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(stream);
-    List<T>& list = *static_cast<List<T>*>(target);
-    list.clear();
-    u32 size;
-    if (!nn::nex::ReadLength(s, size)) {
-        return;
-    }
-    list.reserve(size);
-    for (u32 i = 0; i < size; ++i) {
-        if (s->m_error) {
-            return;
-        }
-        T value;
-        Read(s, value);
-        if (s->m_error) {
-            list.clear();
-            return;
-        }
-        list.push_back(value);
-    }
-}
-
-}  // namespace
 
 class Unk_15913f0 {
 public:
