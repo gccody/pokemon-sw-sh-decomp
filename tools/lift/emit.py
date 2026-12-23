@@ -79,6 +79,18 @@ struct Unk_Iterator {
     }
 };"""
 
+# one that's compared as a whole, by reference: clang takes the two searches' ends apart (arrays.py)
+ARRAY_ITERATOR = """template <typename T>
+struct Unk_ArrayIterator {
+    T* item;
+    Unk_ArrayIterator& operator++() {
+        ++item;
+        return *this;
+    }
+    bool operator==(const Unk_ArrayIterator& other) const { return item == other.item; }
+    bool operator!=(const Unk_ArrayIterator& other) const { return item != other.item; }
+};"""
+
 # what comes back in x0 and x1
 KIND = """inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
@@ -3548,7 +3560,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.result = self.pair = None
         self.placement = False
         self.vector_struct = False
-        self.algorithms = self.cleared = self.blocks = self.iterators = self.funcs = self.keyed = False
+        self.algorithms = self.cleared = self.blocks = self.iterators = self.array_iterators = self.funcs = self.keyed = False
         self.offsets = {}           # a stack object's name -> where it is
         self.by_reference = None        # "result": the function returns a reference, "call": what it calls does
         self.ended = {}             # an object -> where its destructor is called
@@ -3585,6 +3597,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.more.append({"cases": "number"})
         if self.shape.can_halve:
             self.more.append({"halved": True})
+        if self.shape.can_go_on:
+            self.more.append({"arrays": True})
         if self.shape.can_search:
             self.more.append({"finds": True})
         if self.shape.for_calls:
@@ -4317,7 +4331,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         lines[:0] = ["    " + x for x in head]
         block(out, "    ", ())
         for v in self.shape.all:
-            if v.n in self.shape.finds and v.op == "phi":
+            if (v.n in self.shape.finds or v.n in self.shape.array_found) and v.op == "phi":
                 lines = self.iterated(lines, self.phi_name(v)[0], v.n in self.shape.ends)
         return self.counted_down(lines) if self.opts.get("olds") else lines
 
@@ -4438,10 +4452,28 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return lines
         if ends:
             return self.searched(lines, nm)
+        if self.shape.o["arrays"] and (made := self.compared(inner, lines[j + 1:], head[:-1], nm)) is not None:
+            return [*lines[:first], *lines[first + 1:i], f"{ind}{head} {nm} = [&] {{",
+                    f"{ind}    Unk_ArrayIterator<{head[:-1]}> it = {{{init}}};", *made[0], f"{ind}    return it;",
+                    f"{ind}}}().item;", *made[1]]
         self.iterators = True
         return [*lines[:first], *lines[first + 1:i], f"{ind}{head} {nm} = [&] {{",
                 f"{ind}    Unk_Iterator<{head[:-1]}> it = {{{init}}};", *inner, f"{ind}    return it;",
                 f"{ind}}}().item;", *lines[j + 1:]]
+
+    def compared(self, inner, after, ty, nm):
+        """The search's lines and those after it, with the comparisons of what was found with the end as iterators' ones."""
+        m = re.fullmatch(r"( *while \()it\.item != (.*)\) \{", inner[0])
+        if m is None:
+            return None
+        it, end = f"Unk_ArrayIterator<{ty}>", m[2]
+        test = re.compile(rf"(?<![.>\w]){re.escape(nm)} ([!=]=) {re.escape(end)}(?=[ );])")
+        k = next((k for k, x in enumerate(after) if test.search(x)), None)
+        if k is None:
+            return None
+        self.array_iterators = True
+        new = test.sub(lambda v: f"{it}{{{nm}}} {v[1]} {it}{{{end}}}", after[k])
+        return [f"{m[1]}it != {it}{{{end}}}) {{", *inner[1:]], [*after[:k], new, *after[k + 1:]]
 
     def searched(self, lines, nm):
         """The loop that looks for `nm` up to an end as `std::find_if`, which gives back the end where there is nothing."""
@@ -4728,6 +4760,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.includes.add("<map>")
         if self.iterators:
             d.raw["Unk_Iterator"] = ITERATOR
+        if self.array_iterators:
+            d.raw["Unk_ArrayIterator"] = ARRAY_ITERATOR
         if self.keyed:
             d.raw["Unk_Equal"] = compares.EQUAL
         if self.blocks:

@@ -4946,6 +4946,10 @@ References and what's made to be held by one:
   sends each way straight to what follows. They go through one test of the
   result again, and `x - x / n * n` is `x % n`, a local where it was computed
   before the table was read.
+- **Searches in arrays** (`tools/lift/arrays.py`, `{"arrays": True}`). The same
+  for an array's: the loop's end skips the test `it != End()`, so that way goes
+  through it again. The two ends stay apart only where whole iterators are
+  compared by reference (`Unk_ArrayIterator`), not their pointers.
 - **Floats that are only passed on** (`tools/lift/floats.py`). `mov v8.16b,
   v0.16b` doesn't say what the call returned: a `float`, unless something
   reads it as a `double`.
