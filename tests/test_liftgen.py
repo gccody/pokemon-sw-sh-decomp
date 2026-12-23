@@ -6009,3 +6009,11 @@ def test_two_values_picked_by_a_number():
     assert "cases" in spellings(func) and re.sub(r"\s+", " ", text) == (
         " u32 v3; switch (v2) { case 0: case 2: v3 = a1; break; case 1: v3 = v0; break; default: v3 = v0; break; } ")
     assert spelled(func.replace("!= 1", "!= 5"), "cases") == func.replace("!= 1", "!= 5")
+
+
+def test_flag_written_at_each_use():
+    func = "    u32 v0;\n    {\n        v0 = !a0;\n        Unk_1000(v0 != 0);\n    }\n    Unk_2000(v0);\n"
+    text = spelled(func, "flags")
+    assert "flags" in spellings(func) and text == "    {\n        Unk_1000(!a0);\n    }\n    Unk_2000((!a0));\n"
+    once = "    u32 v0 = a1 == 3;\n    Unk_1000(v0);\n"
+    assert spelled(once, "flags") == once
