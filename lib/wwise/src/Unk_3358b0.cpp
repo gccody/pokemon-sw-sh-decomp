@@ -65,11 +65,14 @@ __attribute__((always_inline)) static inline void Unk_335df0_Flush(L& list) {
         Unk_3358b0_Params params;
         params.field_0 = 0;
         Unk_3358b0_Obj* obj = action->field_8;
-        if (obj->field_34 == 0x503) {
-            Unk_341ca0_get(reinterpret_cast<const Unk_341ca0*>(obj));
-            action->field_8->vf11(&params);
-        } else if (obj->field_34 == 0x403) {
-            obj->vf11(&params);
+        switch (obj->field_34) {
+            case 0x403:
+                action->field_8->vf11(&params);
+                break;
+            case 0x503:
+                Unk_341ca0_get(reinterpret_cast<const Unk_341ca0*>(obj));
+                action->field_8->vf11(&params);
+                break;
         }
         Unk_38fcb0(Unk_24bbc08, action->field_30);
         it = list.Erase(it);
@@ -80,13 +83,11 @@ __attribute__((always_inline)) static inline void Unk_335df0_Flush(L& list) {
     }
 }
 
-// NON_MATCHING: the original tests the type 0x503 before 0x403, in two branches and a jump
 // 0x7100335df0
 void Unk_335df0(Unk_3358b0_T* self) {
     Unk_335df0_Flush(self->field_50);
 }
 
-// NON_MATCHING: as Unk_335df0
 // 0x7100335f00
 void Unk_335f00(Unk_3358b0_T* self) {
     Unk_335df0_Flush(self->field_28);
