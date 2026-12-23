@@ -11,9 +11,13 @@
 #include "gflib3/Unk_65f110.h"
 #include "unsorted/Unk_2771620.h"
 
-// The type 0x7102774000: its getter is out of line (0x71005eb880).
+// The type 0x7102774000. Its getter (0x71005eb880) is too big to be inlined into the
+// functions below.
 struct Unk_2774000 {
-    static const Unk_239a418_Type* Unk_GetType();
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
 };
 
 // A listener: told the list's handle when it's added (slot 0, the reference

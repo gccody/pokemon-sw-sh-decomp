@@ -23,8 +23,3 @@ public:
 
 // 0x7101128c40: its key function
 Unk_24194a0::~Unk_24194a0() {}
-
-// 0x71011291f0
-const Unk_239a418_Type* Unk_24194a0::vf_type() {
-    return Unk_GetType();
-}
