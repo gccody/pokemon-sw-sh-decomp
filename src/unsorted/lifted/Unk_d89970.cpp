@@ -60,7 +60,8 @@ extern u8 Unk_27dc880;
 // 0x7100d89970
 u64 Unk_d89970(void* a0, u32 a1) {
     s64 v0 = static_cast<s64>(static_cast<s32>(a1)) << 3;
-    Unk_e937c0(Unk_27d92f8, *reinterpret_cast<u64*>(&Unk_27dc880 + v0));
+    Unk_e937c0(reinterpret_cast<Unk_e937c0_Self*>(Unk_27d92f8),
+               *reinterpret_cast<u64*>(&Unk_27dc880 + v0));
     Unk_d89970_Local60 l0 = Unk_d89aa0(a0);
     Unk_d89970_Local60_0* p0 = l0.field_0;
     p0->field_8 = a0;

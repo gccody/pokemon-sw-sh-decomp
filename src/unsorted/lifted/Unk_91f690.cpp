@@ -216,7 +216,7 @@ void Unk_91f690(void* a0) {
     l1 = 0xb2a2c394b0ba413b;
     Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(p8), reinterpret_cast<u64>(&l1), 0xa);
     reinterpret_cast<Unk_91f690_Self_2b0_48*>(&p8->field_48)->vf3();
-    Unk_67d080(self->field_5e0, p4->field_0, self->field_5e8);
+    Unk_67d080(static_cast<Unk_23a0ed0*>(self->field_5e0), p4->field_0, self->field_5e8);
     l1 = 0x5c87c917e2849780;
     Unk_e83b20_call(static_cast<const Unk_e83b20*>(p1), &l1,
                     Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(self->field_5e8)), 0xa);

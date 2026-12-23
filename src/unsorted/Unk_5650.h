@@ -4,21 +4,8 @@
 // are written as free functions over the fields they use (src/unsorted/
 // Unk_5650.cpp and Unk_5e20.cpp). Placeholder names: rename once the class
 // is known.
+#include <nn/os.h>
 #include <types.h>
-
-namespace nn {
-namespace os {
-
-// Only its size: the application keeps one at +0x1050.
-struct SystemEventType {
-    u8 _0[0x28];
-};
-
-bool TryWaitSystemEvent(SystemEventType* event);
-void DestroySystemEvent(SystemEventType* event);
-
-}  // namespace os
-}  // namespace nn
 
 // What the application's slots 5 and 6 forward to (slot 1).
 class Unk_236d258_Target {

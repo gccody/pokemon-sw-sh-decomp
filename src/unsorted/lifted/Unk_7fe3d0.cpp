@@ -566,6 +566,6 @@ void Unk_7fe3d0(void* a0) {
     if (p11 == nullptr) {
         return;
     }
-    Unk_7ec260(p11);
+    Unk_7ec260(static_cast<Unk_7ec260_Self*>(p11));
     self->field_10->vf3(p11, self->field_18, self->field_20);
 }

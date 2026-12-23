@@ -247,7 +247,7 @@ void Unk_7a27c0(void* a0, u32 a1) {
     if (a1 == static_cast<u32>(-1)) {
         return;
     }
-    Unk_79f7a0(self);
+    Unk_79f7a0(reinterpret_cast<Unk_79f7a0_Self*>(self));
     u32 v0 = static_cast<s32>(a1) < 7 ? a1 : 7;
     Unk_7a27c0_Self_4c0* p0 = self->field_4c0;
     void* p4;

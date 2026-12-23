@@ -307,7 +307,7 @@ bool Unk_7b0f30(void* a0) {
         default:
             return false;
         case 1:
-            Unk_7b0fd0(self);
+            Unk_7b0fd0(reinterpret_cast<Unk_7b0fd0_Self*>(self));
             return false;
         case 2:
             self->field_7c = 3;
@@ -385,7 +385,7 @@ bool Unk_7b96a0(void* a0) {
             Unk_7b9760(self);
             return false;
         case 2:
-            Unk_7b9980(self);
+            Unk_7b9980(reinterpret_cast<Unk_7b9980_Self*>(self));
             return false;
         case 3:
             self->field_7c = 4;

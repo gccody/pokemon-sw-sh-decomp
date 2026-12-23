@@ -501,7 +501,7 @@ void Unk_12c00e0(void* a0, u32 a1) {
     if (a1 == static_cast<u32>(-1)) {
         return;
     }
-    Unk_12c01f0(self);
+    Unk_12c01f0(reinterpret_cast<Unk_12c01f0_Self*>(self));
     u32 v0 = a1 < 7 ? a1 : 7;
     Unk_12c00e0_Self_4c0* p0 = self->field_4c0;
     void* p4;

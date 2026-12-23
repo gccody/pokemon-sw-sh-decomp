@@ -96,7 +96,7 @@ extern void* Unk_24ba5d8;
 // 0x71013131d0
 void Unk_13131d0(void* a0, u32 a1, void* a2, u32 a3, u8 a4) {
     Unk_13131d0_Self* self = static_cast<Unk_13131d0_Self*>(a0);
-    u16 r0 = Unk_67d080(a2, a3, self->field_170);
+    u16 r0 = Unk_67d080(static_cast<Unk_23a0ed0*>(a2), a3, self->field_170);
     if (self->field_198 <= a1) {
         return;
     }

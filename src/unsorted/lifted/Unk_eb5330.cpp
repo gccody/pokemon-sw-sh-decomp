@@ -528,7 +528,7 @@ label2:;
     if (p15 != nullptr) {
         reinterpret_cast<Unk_ec6b00_Self_9b0_60_48*>(&p15->field_48)->vf2();
     }
-    Unk_67d080(p15, static_cast<u16>(a1), p3);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p15), static_cast<u16>(a1), p3);
     Unk_14ac040(reinterpret_cast<u64>(p2), reinterpret_cast<u64>(&Unk_1f269c8),
                 reinterpret_cast<u64>(p3), 0xa);
     if (p15 != nullptr) {

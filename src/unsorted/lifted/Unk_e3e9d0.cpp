@@ -238,7 +238,8 @@ void Unk_e3e9d0(void* a0, void* a1, u32 a2, void* a3, u64 a4) {
         Unk_e3e9d0_Arg1_0_60* p0 = (*p1_)->field_60;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_e3e9d0_Arg1_0_60_48*>(&p0->field_48)->vf2();
-            Unk_67d080(p0, static_cast<u32>(reinterpret_cast<u64>(p3_)), self->field_a0);
+            Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p0),
+                       static_cast<u32>(reinterpret_cast<u64>(p3_)), self->field_a0);
             reinterpret_cast<Unk_e3e9d0_Arg1_0_60_48*>(&p0->field_48)->vf3();
         } else {
             Unk_67d080(nullptr, static_cast<u32>(reinterpret_cast<u64>(p3_)), self->field_a0);

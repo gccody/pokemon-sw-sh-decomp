@@ -461,8 +461,6 @@ void Unk_165af80_update(u64);
 void Unk_16922d0(void*);
 namespace nn { namespace ldn { u32 MakeIpv4Address(u8, u8, u8, u8); }}
 Unk_167fc40_S0 Unk_167fcb0(void*);
-namespace nn { namespace os { void DestroySystemEvent(nn::os::SystemEventType*); }}
-namespace nn { namespace os { void TryWaitSystemEvent(nn::os::SystemEventType*); }}
 namespace nn { namespace ldn { u32 GetNetworkInfo(nn::ldn::NetworkInfo*); }}
 extern const u32 Unk_1b15f60[] __attribute__((visibility("hidden")));
 extern "C" void* memcpy(void*, const void*, unsigned long);

@@ -96,7 +96,7 @@ void Unk_8cd330(void* a0, u32 a1) {
     Unk_27d17f8_Data_48_60* p0 = Unk_27d17f8.field_48->field_60;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_27d17f8_Data_48_60_48*>(&p0->field_48)->vf2();
-        Unk_67d080(p0, a1, Unk_27d17f8.field_18);
+        Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p0), a1, Unk_27d17f8.field_18);
         reinterpret_cast<Unk_27d17f8_Data_48_60_48*>(&p0->field_48)->vf3();
     } else {
         Unk_67d080(nullptr, a1, Unk_27d17f8.field_18);

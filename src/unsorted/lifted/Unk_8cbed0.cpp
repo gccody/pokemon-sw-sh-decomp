@@ -79,7 +79,7 @@ void Unk_8cbed0(void* a0, u32 a1, void* a2) {
     if (p3 != nullptr) {
         reinterpret_cast<Unk_27d17f8_Data_30_60_48*>(&p3->field_48)->vf2();
         void* p4 = Unk_27d17f8.field_18;
-        Unk_67d080(p3, static_cast<u16>(v5), p4);
+        Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p3), static_cast<u16>(v5), p4);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_27d17f8_Data_30_60_48*>(&p3->field_48)->vf3();
         }
@@ -89,7 +89,7 @@ void Unk_8cbed0(void* a0, u32 a1, void* a2) {
         return;
     }
     void* p7 = Unk_27d17f8.field_18;
-    Unk_67d080(p3, static_cast<u16>(v5), p7);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p3), static_cast<u16>(v5), p7);
     if (p3 != nullptr) {
         reinterpret_cast<Unk_27d17f8_Data_30_60_48*>(&p3->field_48)->vf3();
     }

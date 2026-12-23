@@ -628,7 +628,7 @@ void Unk_67d450(Unk_239a418* a0, u64* a1, Unk_239a418* a2) {
     } else {
         v0 = static_cast<u32>(-1);
     }
-    Unk_67d080(self, v0, a2);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(self), v0, a2);
 }
 
 // 0x710067d750

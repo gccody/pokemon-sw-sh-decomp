@@ -277,7 +277,8 @@ bool Unk_aa1040(void* a0) {
     Unk_Slot slot;
     self->ToSlot(cell, &slot);
     self->ShowSummary(Unk_aac6b0_call(self->field_5e8, slot.kind, slot.box, slot.index));
-    Unk_aa4440(self, Unk_1f1fac0, 3, 0xd670b269319411f8, true, true);
+    Unk_aa4440(reinterpret_cast<Unk_aa4440_Self*>(self), Unk_1f1fac0, 3, 0xd670b269319411f8, true,
+               true);
     return true;
 }
 
@@ -288,7 +289,8 @@ bool Unk_aa1240(void* a0) {
     Unk_Slot slot;
     self->ToSlot(cell, &slot);
     self->ShowSummary(Unk_aac6b0_call(self->field_5e8, slot.kind, slot.box, slot.index));
-    Unk_aa4440(self, Unk_1f1faf0, 3, 0xd670b269319411f8, true, true);
+    Unk_aa4440(reinterpret_cast<Unk_aa4440_Self*>(self), Unk_1f1faf0, 3, 0xd670b269319411f8, true,
+               true);
     return true;
 }
 
@@ -338,14 +340,16 @@ bool Unk_aa4c70(void* a0) {
     if (pokemon == nullptr || Unk_762d70_call(pokemon) == 0)
         return false;
     self->Unk_CallSummary1315270(pokemon);
-    Unk_aa4440(self, Unk_1f1fb20, 2, 0xba831c1f4d00ca55, true, false);
+    Unk_aa4440(reinterpret_cast<Unk_aa4440_Self*>(self), Unk_1f1fb20, 2, 0xba831c1f4d00ca55, true,
+               false);
     return true;
 }
 
 // 0x7100aa4eb0
 void Unk_aa4eb0(void* a0) {
     Unk_View* self = static_cast<Unk_View*>(a0);
-    Unk_aa4440(self, Unk_1f1fb40, 2, 0x9997fef9c3317512, true, false);
+    Unk_aa4440(reinterpret_cast<Unk_aa4440_Self*>(self), Unk_1f1fb40, 2, 0x9997fef9c3317512, true,
+               false);
     self->field_684 = 1;
     const Unk_14e6d50_Pair cell = self->GetCell();
     void* lists = self->field_5e8;

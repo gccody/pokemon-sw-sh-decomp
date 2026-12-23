@@ -101,7 +101,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-u32 Unk_7f9ac0(u32, u8, u8);
+u32 Unk_7f9ac0(u32, u32, u8);
 u32 Unk_7fb890(u32, u8, u32, u8);
 
 // 0x71007c4ab0

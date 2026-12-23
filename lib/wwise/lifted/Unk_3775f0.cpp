@@ -1440,10 +1440,10 @@ void Unk_383a50(void* a0, u32 a1, u64 a2) {
     Unk_383a50_Self* self = static_cast<Unk_383a50_Self*>(a0);
     Unk_383a50_Self_60* p0 = self->field_60;
     if (p0 != nullptr) {
-        Unk_383850(self, p0->field_24, a1, a2, 0);
+        Unk_383850(reinterpret_cast<Unk_383850_Self*>(self), p0->field_24, a1, a2, 0);
         return;
     }
-    Unk_383850(self, 0, a1, a2, 0);
+    Unk_383850(reinterpret_cast<Unk_383850_Self*>(self), 0, a1, a2, 0);
 }
 
 // 0x71003840e0

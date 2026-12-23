@@ -378,7 +378,8 @@ label0:;
                     return true;
                 }
             label16:;
-                Unk_aa4440(a0, &Unk_1f1fdb0, 2, 0x86c11812cabe0047, false, false);
+                Unk_aa4440(static_cast<Unk_aa4440_Self*>(a0), &Unk_1f1fdb0, 2, 0x86c11812cabe0047,
+                           false, false);
                 static_cast<Unk_23c81e8*>(a0)->field_684 = 1;
                 if (static_cast<Unk_23c81e8*>(a0)->field_620 == 0) {
                 label17:;

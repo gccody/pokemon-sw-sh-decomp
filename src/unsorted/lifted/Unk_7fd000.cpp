@@ -350,7 +350,7 @@ Unk_23ac8d8::Unk_23ac8d8(const Unk_23ac8d8_Args& a0) {
     u64* p9;
     u64* p10;
     if (p7 != nullptr) {
-        Unk_7ec260(p7);
+        Unk_7ec260(reinterpret_cast<Unk_7ec260_Self*>(p7));
         field_10->vf3(p7, field_18, field_20);
         p8 = &field_10;
         p9 = &field_18;

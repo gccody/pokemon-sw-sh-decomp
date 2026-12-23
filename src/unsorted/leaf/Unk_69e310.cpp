@@ -57,7 +57,8 @@ void Unk_69df60(Unk_69df60_Self*);
 
 // 0x710069e360
 u32 Unk_69e360_call(const Unk_69e360* self) {
-    Unk_69df60(self->field_50);
+    Unk_69df60(
+        reinterpret_cast<Unk_69df60_Self*>(const_cast<Unk_69e360_50* const>(self->field_50)));
     return self->field_50->field_20->field_48;
 }
 

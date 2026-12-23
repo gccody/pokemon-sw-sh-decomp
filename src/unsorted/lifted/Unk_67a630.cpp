@@ -941,7 +941,7 @@ Unk_23a14a8::~Unk_23a14a8() {
     Unk_687470_Self_58* p0 = field_58;
     if (p0 != nullptr) {
         p0->vf4(reinterpret_cast<void*>(&Unk_687870), &field_170);
-        Unk_17987b0(field_58);
+        Unk_17987b0(reinterpret_cast<Unk_17987b0_Self*>(field_58));
         field_58->vf7(&Unk_2773708);
         field_58->vf1();
         field_8->vf3(field_58, 0x48, 8);

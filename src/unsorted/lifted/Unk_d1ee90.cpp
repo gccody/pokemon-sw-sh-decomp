@@ -823,7 +823,7 @@ void Unk_d35d10(void* a0) {
 // 0x7100d36590
 void Unk_d36590(void* a0) {
     Unk_d36590_Self* self = static_cast<Unk_d36590_Self*>(a0);
-    Unk_c641e0(self);
+    Unk_c641e0(reinterpret_cast<Unk_c641e0_Self*>(self));
     self->vf49();
 }
 

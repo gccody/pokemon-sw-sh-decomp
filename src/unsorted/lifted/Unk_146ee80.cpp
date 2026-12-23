@@ -466,16 +466,16 @@ bool Unk_146ee80(void* a0) {
                 *reinterpret_cast<Unk_Block<0x54>*>(r0->field_170);
         }
         Unk_239a418_Ref<void> l1 = self->vf2();
-        bool r1 =
-            Unk_10e4d10(&l0,
-                        Unk_Temporary(Unk_23d4470_Callable(
-                            &Unk_146f640, &Unk_146f910_call, &Unk_146f950_call, &Unk_146f980_call,
-                            Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{
-                                self, Unk_239a418_Ref<void>(l1.m_ptr)})),
-                        Unk_Temporary(Unk_23d4470_Callable(
-                            &Unk_146f9b0, &Unk_146fb90_call, &Unk_146fbd0_call, &Unk_146fc00_call,
-                            Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{
-                                self, Unk_239a418_Ref<void>(l1.m_ptr)})));
+        bool r1 = Unk_10e4d10(
+            &l0,
+            *reinterpret_cast<const Unk_6ce3d0_Callable*>(Unk_Temporary(Unk_23d4470_Callable(
+                &Unk_146f640, &Unk_146f910_call, &Unk_146f950_call, &Unk_146f980_call,
+                Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{
+                    self, Unk_239a418_Ref<void>(l1.m_ptr)}))),
+            *reinterpret_cast<const Unk_6ce3d0_Callable*>(Unk_Temporary(Unk_23d4470_Callable(
+                &Unk_146f9b0, &Unk_146fb90_call, &Unk_146fbd0_call, &Unk_146fc00_call,
+                Unk_Captures<Unk_146ee80_Self*, const Unk_239a418_Ref<void>>{
+                    self, Unk_239a418_Ref<void>(l1.m_ptr)}))));
         u32 v1;
         if (r1) {
             v1 = 1;
