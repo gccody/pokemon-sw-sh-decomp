@@ -17,7 +17,8 @@ Unk_239a418_Ref<Unk_7814e0_Data> Unk_5dd790(void* loader,
                                             void* arg5);
 // Registers a holder of the object with it (0x71005e2930, not decompiled).
 void Unk_5e2930(Unk_239a418* object, void* holder, bool arg);
-void Unk_5e26a0(void* object);
+struct Unk_239a418;
+void Unk_5e26a0(Unk_239a418* object);
 
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;

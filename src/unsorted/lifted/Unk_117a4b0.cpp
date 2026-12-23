@@ -57,7 +57,7 @@ Unk_117a4b0_Local40 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, 
 void Unk_11061d0_set(Unk_11061d0*);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
 void Unk_5e2930(Unk_239a418*, void*, bool);
-void Unk_5e26a0(void*);
+void Unk_5e26a0(Unk_239a418*);
 extern void* Unk_24ba738;
 
 // 0x710117a4b0
@@ -118,7 +118,7 @@ void Unk_117a4b0(void* a0, void* a1, bool a2) {
         if (self->field_70 != 0 || self->field_f0 != 0) {
             Unk_5e2930(reinterpret_cast<Unk_239a418*>(p7), p1, true);
         }
-        Unk_5e26a0(p7);
+        Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p7));
         p5 = reinterpret_cast<Unk_117a4b0_Self_68_48*>(&p7->field_48);
     }
     p5->vf3();

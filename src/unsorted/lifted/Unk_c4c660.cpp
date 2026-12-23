@@ -1,0 +1,196 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+
+struct Unk_239a418_Allocator;
+struct Unk_239a418_Count {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
+    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
+}
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref() : m_ptr(nullptr) {}
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+    }
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+    }
+    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
+    template <typename U>
+    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Release() {
+        T* ptr = m_ptr;
+        m_ptr = nullptr;
+        return ptr;
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
+struct Unk_23f4660_Name {
+    static void Release(void*& ref) {
+        if (ref != nullptr) {
+            Unk_CountOf(ref)->vf3();
+            ref = nullptr;
+        }
+    }
+    void Reset() {
+        if (field_18 != 0)
+            Release(field_0);
+        field_0 = nullptr;
+        field_8 = 0xcbf29ce484222645;
+        field_10 = "";
+        field_18 = 0;
+        Release(field_20);
+        field_20 = nullptr;
+        field_28 = 0;
+    }
+    ~Unk_23f4660_Name() { Reset(); }
+    void* field_0;
+    u64 field_8;
+    const char* field_10;
+    u64 field_18;
+    void* field_20;
+    u32 field_28;
+};
+template <class T>
+inline void* Unk_AddressOf(const T& object) {
+    return const_cast<T*>(&object);
+}
+template <typename T, typename U>
+inline void Unk_Assign(T*& slot, Unk_239a418_Ref<U>&& value) {
+    if (slot != nullptr) {
+        Unk_CountOf(slot)->vf3();
+        slot = nullptr;
+    }
+    slot = reinterpret_cast<T*>(value.Release());
+}
+struct Unk_239a418;
+void Unk_5e2bc0(Unk_239a418*, void*);
+struct Unk_Kept {
+    ~Unk_Kept() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    Unk_239a418* m_ptr;
+};
+template <class T>
+inline void Unk_Drop(T* holder) {
+    if (holder->field_8.m_ptr != nullptr)
+        Unk_5e2bc0(holder->field_8.m_ptr, holder);
+    Unk_239a418* object = holder->field_8.m_ptr;
+    holder->field_8.m_ptr = nullptr;
+    if (object != nullptr)
+        Unk_CountOf(object)->vf3();
+}
+struct Unk_AnyHolder {
+    void* field_0;
+    Unk_Kept field_8;
+};
+void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e26a0(Unk_239a418*);
+struct Unk_Loaded;
+struct Unk_LoadedHolder {
+    void* field_0;
+    Unk_Loaded* field_8;
+    u64 field_10;
+    u64 _18[0xf];
+    u64 field_90;
+};
+template <class T>
+struct Unk_As {
+    typedef T Type;
+};
+template <bool Wait, class R, class... P>
+inline bool Unk_Load(void* holder, R (*load)(void*, P...), void*& loader, typename Unk_As<P>::Type... args) {
+    Unk_LoadedHolder* self = static_cast<Unk_LoadedHolder*>(holder);
+    R object = load(loader, static_cast<typename Unk_As<P>::Type>(args)...);
+    if (self->field_8 != nullptr) {
+        Unk_CountOf(self->field_8)->vf3();
+        self->field_8 = nullptr;
+    }
+    self->field_8 = reinterpret_cast<Unk_Loaded*>(object.field_0);
+    if (Unk_Loaded* ptr = self->field_8) {
+        Unk_CountOf(ptr)->vf2();
+        if (self->field_10 != 0 || self->field_90 != 0)
+            Unk_5e2930(reinterpret_cast<Unk_239a418*>(ptr), self, true);
+        if (Wait)
+            Unk_5e26a0(reinterpret_cast<Unk_239a418*>(ptr));
+        Unk_CountOf(ptr)->vf3();
+        return true;
+    }
+    return false;
+}
+struct Unk_c4c660_Self_198;
+struct Unk_c4c660_Local38 {
+    Unk_c4c660_Local38() {}
+    Unk_c4c660_Local38(const Unk_c4c660_Local38&);
+    Unk_c4c660_Self_198* field_0;
+};
+PKMN_OFFSET_ASSERT(Unk_c4c660_Local38, field_0, 0x0);
+struct Unk_c4c660_Self_198_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_23a14a8;
+struct Unk_c4c660_Self {
+    u64 _0[0x13];
+    void* field_98;
+    u8 _a0[0xf0];
+    u8 field_190[0x8];
+    Unk_c4c660_Self_198* field_198;
+    u64 field_1a0;
+    u8 _1a8[0x78];
+    u64 field_220;
+    u8 _228[0x78];
+    Unk_23a14a8* field_2a0;
+};
+PKMN_OFFSET_ASSERT(Unk_c4c660_Self, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_c4c660_Self, field_190, 0x190);
+PKMN_OFFSET_ASSERT(Unk_c4c660_Self, field_198, 0x198);
+PKMN_OFFSET_ASSERT(Unk_c4c660_Self, field_1a0, 0x1a0);
+PKMN_OFFSET_ASSERT(Unk_c4c660_Self, field_220, 0x220);
+PKMN_OFFSET_ASSERT(Unk_c4c660_Self, field_2a0, 0x2a0);
+struct Unk_New {
+    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+};
+struct Unk_23a14a8 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_23a14a8, field_48, 0x48);
+struct Unk_c4c660_Self_198 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_c4c660_Self_198, field_48, 0x48);
+Unk_23f4660_Name Unk_c46830(const char* const&);
+Unk_c4c660_Local38 Unk_c47200(void*, u32, void*, u32, u64, u64);
+void Unk_687680(void*, void*);
+extern void* Unk_24ba738;
+
+// 0x7100c4c660
+void Unk_c4c660(void* a0, u64 a1) {
+    Unk_c4c660_Self* self = static_cast<Unk_c4c660_Self*>(a0);
+    void* p0 = self->field_190;
+    Unk_Load<true>(self->field_190, Unk_c47200, Unk_24ba738, 0, Unk_AddressOf(Unk_c46830(reinterpret_cast<const char* const&>(a1))), 0, reinterpret_cast<u64>(self->field_98), 0);
+    Unk_Assign(self->field_2a0, Unk_239a418_Ref<Unk_23a14a8>(Unk_New().Create<Unk_23a14a8>(static_cast<Unk_239a418_Allocator*>(self->field_98))));
+    Unk_687680(self->field_2a0, p0);
+}

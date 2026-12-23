@@ -529,7 +529,7 @@ void Unk_14c6690(void*, void*, u32);
 bool Unk_1308340(void*);
 Unk_14d6620_Local38 Unk_c47200(void*, u32, void*, u32, u64, u64);
 void Unk_5e2930(Unk_239a418*, void*, bool);
-void Unk_5e26a0(void*);
+void Unk_5e26a0(Unk_239a418*);
 extern void* Unk_24ba738;
 void Unk_1313580(void*, u32, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
@@ -708,7 +708,7 @@ u64 Unk_14d6620(void* a0, void* a1, bool a2) {
         if (self->field_70 != 0 || self->field_f0 != 0) {
             Unk_5e2930(reinterpret_cast<Unk_239a418*>(p2), p0, true);
         }
-        Unk_5e26a0(p2);
+        Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p2));
         p3 = reinterpret_cast<Unk_14d6620_Self_68_48*>(&p2->field_48);
     } else {
         Unk_14d6620_Local38 l1 = Unk_c47200(Unk_24ba738, 1, a1, 0, v0, 0);

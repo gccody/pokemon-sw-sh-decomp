@@ -88,7 +88,8 @@ extern "C" unsigned long strlen(const char*);
 extern u32 Unk_2771620;
 Unk_5ba8a0_Return Unk_5bbe70(void*, u64, u64);
 void* Unk_5ba8e0(void*, void*);
-void Unk_5e26a0(void*);
+struct Unk_239a418;
+void Unk_5e26a0(Unk_239a418*);
 bool Unk_5ba880(void*, void*);
 
 // 0x71005b3ab0
@@ -156,7 +157,7 @@ void Unk_5bb490(void* a0) {
     if (p3 == nullptr) {
         return;
     }
-    Unk_5e26a0(p3);
+    Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p3));
 }
 
 // 0x71005bd6d0

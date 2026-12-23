@@ -93,9 +93,10 @@ Unk_239a360_Weak* Unk_5e25c0(Unk_239a360_Self* self) {
     return Unk_5e3aa0(&self->field_160) ? &self->field_160 : nullptr;
 }
 
+struct Unk_239a418;
 // 0x71005e26a0: waits until it's done.
-void Unk_5e26a0(void* object) {
-    Unk_239a360_Self* self = static_cast<Unk_239a360_Self*>(object);
+void Unk_5e26a0(Unk_239a418* object) {
+    Unk_239a360_Self* self = reinterpret_cast<Unk_239a360_Self*>(object);
     nn::os::LockMutex(&self->field_130);
     while (!self->field_170)
         nn::os::WaitConditionVariable(&self->field_150, &self->field_130);
