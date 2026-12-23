@@ -7444,3 +7444,18 @@ def test_scope_of_a_string_of_pia():
     f(&l0);
     return g();
 """
+
+
+def test_class_between_a_job_and_its_base():
+    from lift.midbases import with_base_between
+    d = Decls()
+    d.structs["Unk_70"] = x = StructDecl()
+    x.vt, x.base, x.base_slots = ((0, 3),), "Unk_30", 3
+    text = "Unk_70::Unk_70(void* a0) : Unk_30(0x2, Unk_30_arg()) {\n    field_8 = a0;\n}\n"
+    made, func = with_base_between(d, text)
+    assert func == "Unk_70::Unk_70(void* a0) {\n    field_8 = a0;\n}\n" and x.between is None
+    lines = "\n".join(made.structs["Unk_70"].derived("Unk_70", [], None))
+    assert lines.startswith("struct Unk_70_Inner : Unk_30 {\n    Unk_70_Inner() : Unk_30(0x2, Unk_30_arg()) {}\n};\nstruct Unk_70 : Unk_70_Inner {")
+    # what the caller passes on isn't the same for every object, and without an object there's no place to explain
+    assert with_base_between(d, text.replace("0x2", "a1")) is None
+    assert with_base_between(d, text.replace(", Unk_30_arg()", "")) is None

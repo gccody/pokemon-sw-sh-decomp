@@ -82,6 +82,7 @@ from lift.tallied import tallied  # noqa: E402
 from lift.throughrefs import through  # noqa: E402
 from lift.lanes import listed  # noqa: E402
 from lift.made import with_made  # noqa: E402
+from lift.midbases import with_base_between  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
 from lift.reloads import reloads  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
@@ -609,6 +610,9 @@ def lift(addr: int, opts=None):
                 e.more += [] if "null_copies" in opts else [{"null_copies": True}]
             if opts.get("arms"):
                 r = r[0], arms.moved(r[1], opts["arms"])
+            if (made := with_base_between(*r)) is not None:
+                r = made if opts.get("between") else r
+                e.more += [] if "between" in opts else [{"between": True}]
             return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
         except edits.Gone:
             raise LiftError("changes of another text") from None
