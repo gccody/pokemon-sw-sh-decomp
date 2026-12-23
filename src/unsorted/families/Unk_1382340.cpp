@@ -62,6 +62,17 @@ PKMN_OFFSET_ASSERT(Unk_1382340_Func, field_20, 0x20);
 
 using Unk_1382340_Vector = std::vector<Unk_1382340_Func, Unk_2771620_Allocator<Unk_1382340_Func>>;
 
+// The object that keeps three of them (0x710137e200 makes it and fills them).
+struct Unk_137e4a0_Self {
+    u8 _0[0xe0];
+    Unk_1382340_Vector field_e0;
+    Unk_1382340_Vector field_110;
+    Unk_1382340_Vector field_140;
+};
+PKMN_OFFSET_ASSERT(Unk_137e4a0_Self, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_137e4a0_Self, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_137e4a0_Self, field_140, 0x140);
+
 // The operations, in src/unsorted/leaf (and one here).
 void Unk_13825d0_call();
 void Unk_13825e0_update();
@@ -163,6 +174,86 @@ void Unk_136d000_call();
 // 0x7101385870
 void Unk_1385870_call() {
     Unk_136d000_call();
+}
+
+// 0x710137e4a0
+void Unk_137e4a0(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_13825d0_call, Unk_13825e0_update,
+                                                      Unk_13825f0_update, Unk_1382600_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_13828a0_update, Unk_13828b0_update,
+                                                       Unk_13828c0_update, Unk_13828d0_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_1382b70_update, Unk_1382b80_update,
+                                                       Unk_1382b90_update, Unk_1382ba0_update>());
+}
+
+// 0x710137e690
+void Unk_137e690(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_1382e40_call, Unk_1382e50_update,
+                                                      Unk_1382e60_update, Unk_1382e70_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_1383110_update, Unk_1383120_update,
+                                                       Unk_1383130_update, Unk_1383140_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_13833e0_update, Unk_13833f0_update,
+                                                       Unk_1383400_update, Unk_1383410_update>());
+}
+
+// 0x710137e880
+void Unk_137e880(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_13836b0_call, Unk_13836c0_update,
+                                                      Unk_13836d0_update, Unk_13836e0_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_1383980_update, Unk_1383990_update,
+                                                       Unk_13839a0_update, Unk_13839b0_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_1383c50_update, Unk_1383c60_update,
+                                                       Unk_1383c70_update, Unk_1383c80_update>());
+}
+
+// 0x710137ea70
+void Unk_137ea70(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_1383f20_call, Unk_1383f30_update,
+                                                      Unk_1383f40_update, Unk_1383f50_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_13841f0_update, Unk_1384200_update,
+                                                       Unk_1384210_update, Unk_1384220_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_13844c0_update, Unk_13844d0_update,
+                                                       Unk_13844e0_update, Unk_13844f0_update>());
+}
+
+// 0x710137ec60
+void Unk_137ec60(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_1384790_call, Unk_13847a0_update,
+                                                      Unk_13847b0_update, Unk_13847c0_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_1384a60_update, Unk_1384a70_update,
+                                                       Unk_1384a80_update, Unk_1384a90_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_1384d30_update, Unk_1384d40_update,
+                                                       Unk_1384d50_update, Unk_1384d60_update>());
+}
+
+// 0x710137ee50
+void Unk_137ee50(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_1385000_call, Unk_1385010_update,
+                                                      Unk_1385020_update, Unk_1385030_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_13852d0_update, Unk_13852e0_update,
+                                                       Unk_13852f0_update, Unk_1385300_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_13855a0_call, Unk_13855b0_update,
+                                                       Unk_13855c0_update, Unk_13855d0_update>());
+}
+
+// 0x710137f040
+void Unk_137f040(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_1385870_call, Unk_1385880_update,
+                                                      Unk_1385890_update, Unk_13858a0_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_1385b40_update, Unk_1385b50_update,
+                                                       Unk_1385b60_update, Unk_1385b70_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_1385e10_update, Unk_1385e20_update,
+                                                       Unk_1385e30_update, Unk_1385e40_update>());
+}
+
+// 0x710137f230
+void Unk_137f230(Unk_137e4a0_Self* self) {
+    self->field_e0.emplace_back(Unk_1382340_Func::Ops<Unk_13860e0_call, Unk_13860f0_update,
+                                                      Unk_1386100_update, Unk_1386110_update>());
+    self->field_110.emplace_back(Unk_1382340_Func::Ops<Unk_13863b0_update, Unk_13863c0_update,
+                                                       Unk_13863d0_update, Unk_13863e0_update>());
+    self->field_140.emplace_back(Unk_1382340_Func::Ops<Unk_1386680_update, Unk_1386690_update,
+                                                       Unk_13866a0_update, Unk_13866b0_update>());
 }
 
 // 0x7101382340
