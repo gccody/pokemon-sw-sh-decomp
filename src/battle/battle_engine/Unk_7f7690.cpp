@@ -254,11 +254,11 @@ s32 Unk_7f8050(s32 value, s32 min, s32 max) {
 }
 
 // 0x71007f8070
-// NON_MATCHING: the original materialises the default argument before the tail call
 u8 Unk_7f8070(u32 move, const Unk_7ee6b0* poke) {
     if (move == 0xae) {
         if (poke != nullptr)
             return Unk_7f0670(poke, 7) ? 0 : 7;
+        return Unk_7811e0(0xae);
     }
     return Unk_7811e0(move);
 }

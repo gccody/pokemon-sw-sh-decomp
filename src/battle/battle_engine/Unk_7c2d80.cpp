@@ -177,16 +177,10 @@ u32 Unk_7cb9a0(const Unk_7c2d80_Main* self, u8 side, u32 arg2) {
 }
 
 // 0x71007cb9e0
-// NON_MATCHING: the original branches on field_3a7 where this uses cset
 bool Unk_7cb9e0(const Unk_7c2d80_Main* self) {
-    if (self->field_88->field_ae8 == nullptr)
-        return false;
-    switch (self->field_88->field_3a7) {
-        case 1:
-            return false;
-        default:
-            return true;
-    }
+    if (self->field_88->field_ae8 != nullptr && self->field_88->field_3a7 != 1)
+        return true;
+    return false;
 }
 
 // 0x71007cbad0
