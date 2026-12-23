@@ -53,6 +53,7 @@ from lift.nexreads import with_reads  # noqa: E402
 from lift.outcomes import dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
+from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
 from lift.posts import posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
@@ -269,6 +270,7 @@ VARIANTS = [
     {"dos": False},
     {"math": False},
     {"keys": False},
+    {"fulls": False},
     {"keys": "chain"},
     {"ranges": False},
     {"posts": True},
@@ -471,6 +473,8 @@ def lift(addr: int, opts=None):
                 r = with_holders(*r, opts.get("loads", True))
                 if opts.get("members", True):
                     r = with_callables(*r)
+            if opts.get("fulls", True):
+                r = with_fulls(*r)
             if opts.get("keys", True):
                 r = with_keys(*r, opts.get("keys") == "chain")
             r = with_vectors(addr, *r) if opts.get("unvector") else r
@@ -619,6 +623,17 @@ def shared_names() -> frozenset[str]:
         out |= set(re.findall(r"^(?:struct|class) (\w+)(?: final)?(?: : .*)? ?(?:\{|$)", text, re.M))
         todo += re.findall(r'^#include "(.+)"', text, re.M)
     return frozenset(out)
+
+
+def with_fulls(decls, func: str):
+    """The function with the temporaries of one full expression made there (lift/fulls.py)."""
+    func, found, classes = fulls(func)
+    decls.raw.update((k, FULLS[k]) for k in found)
+    for (cls, name), ref in classes.items():
+        decls.ext.update((k, v.replace(f"{cls} {name}(", f"{ref} {name}(", 1)) for k, v in decls.ext.items() if v.startswith(f"{cls} {name}("))
+    if PASSED + "(" in func:
+        raise LiftError("by-value argument of a reference")
+    return decls, func
 
 
 def with_keys(decls, func: str, chain: bool):

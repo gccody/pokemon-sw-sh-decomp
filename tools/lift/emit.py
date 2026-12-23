@@ -34,6 +34,7 @@ from .pairs import Pairs
 from .hashes import BASIS, HASH
 from .labels import NAME, NAMES
 from .movednames import NAME as MOVED
+from .fulls import PASSED
 from .news import text as making
 from .sigs import EMPTY
 from .assigns import ASSIGN
@@ -2733,6 +2734,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 e = self.cast(e, t)
             elif t.endswith("*") and e[2] != t and t != "void*" and not (e[2] == "nullptr" or e[0] == "nullptr"):
                 e = self.cast(e, t) if e[2] != "const char*" or t != "const void*" else e
+            elif t == "Unk_239a418_Ref<Unk_239a418>" and self.opts.get("fulls", True) and re.fullmatch(r"&l\d+", e[0]):
+                e = f"{PASSED}({e[0]})", 16, t      # lift/fulls.py makes it there
             elif nontrivial(t):
                 raise LiftError("by-value argument " + t[:60])
             elif t in ENUMS:
