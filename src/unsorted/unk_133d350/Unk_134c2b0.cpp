@@ -43,31 +43,39 @@ s32 Unk_134c6e0(Unk_13b09f0_Object* self, s32 index) {
     return Unk_134c630(self, index == 0 ? object->field_74 : object->field_75);
 }
 
+// Goes to the next of the groups 1-10 at a group's last step.
+static inline void Unk_134c7a0_NextGroup(u8& group, u8 step) {
+    if (step == 33) {
+        u8 next = group + 1;
+        group = next > 10 ? 1 : next;
+    }
+}
+
 // 0x710134c7a0: counts one (up to 9,999,999) in field_64, and in field_6c
 // (back to 200 past 300); field_70 goes round 1-10 when field_72 is at its
 // last step.
-// NON_MATCHING: the original stores the incremented count and then 200 on a
-// branch (`b.ls` over it); here the two stores become one of a csinc.
 void Unk_134c7a0(Unk_13b09f0_Object* self, s32 index) {
     Unk_134c2b0_Object* object = Unk_134c2b0_View(self);
     if (index == 0) {
         if (object->field_64 < 9999999) {
             object->field_64++;
-            if (++object->field_6c > 300)
+            object->field_6c++;
+            if (object->field_6c <= 300) {
+                Unk_134c7a0_NextGroup(object->field_70, object->field_72);
+            } else {
                 object->field_6c = 201;
-            if (object->field_72 == 33) {
-                u8 next = object->field_70 + 1;
-                object->field_70 = next > 10 ? 1 : next;
+                Unk_134c7a0_NextGroup(object->field_70, object->field_72);
             }
         }
     } else {
         if (object->field_68 < 9999999) {
             object->field_68++;
-            if (++object->field_6e > 300)
+            object->field_6e++;
+            if (object->field_6e <= 300) {
+                Unk_134c7a0_NextGroup(object->field_71, object->field_73);
+            } else {
                 object->field_6e = 200;
-            if (object->field_73 == 33) {
-                u8 next = object->field_71 + 1;
-                object->field_71 = next > 10 ? 1 : next;
+                Unk_134c7a0_NextGroup(object->field_71, object->field_73);
             }
         }
     }

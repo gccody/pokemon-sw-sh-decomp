@@ -36,14 +36,13 @@ void Unk_8ea250(void* p, u32 id, bool arg2, bool arg3) {
 }
 
 // 0x71008ea2b0
-// NON_MATCHING: only the order of two of the stores differs.
 void Unk_8ea2b0(void* p, u32 id, bool arg2, bool arg3, bool arg4) {
     Unk_23bd130* self = static_cast<Unk_23bd130*>(p);
     if (self->field_10->field_370->vf275()) {
         Unk_8faa60_Flags flags;
         flags.field_0 = arg2;
-        flags.field_1 = arg3;
         flags.field_2 = arg2;
+        flags.field_1 = arg3;
         Unk_8faa60(self->field_38, self->field_10->field_370, id, &flags);
     } else {
         Unk_905af0_Flags flags = {};
@@ -57,7 +56,6 @@ void Unk_8ea2b0(void* p, u32 id, bool arg2, bool arg3, bool arg4) {
 }
 
 // 0x71008ea3b0
-// NON_MATCHING: the constant 1 isn't hoisted above the branch.
 void Unk_8ea3b0(u64 p, bool arg1) {
     Unk_23bd130* self = reinterpret_cast<Unk_23bd130*>(p);
     if (self->field_10->field_370->vf275()) {
@@ -70,7 +68,7 @@ void Unk_8ea3b0(u64 p, bool arg1) {
         Unk_905af0_Flags flags = {};
         flags.field_0 = true;
         flags.field_1 = false;
-        flags.field_2 = arg1;
+        flags.field_2 = flags.field_0 && arg1;
         Unk_9059f0_call(self->field_20, self->field_10->field_370, 2, &flags);
         if (self->field_10->field_370->vf267() == 2)
             Unk_8ef110(self->field_28, 2, 1);

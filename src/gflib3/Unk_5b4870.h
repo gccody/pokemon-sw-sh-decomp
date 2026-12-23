@@ -79,7 +79,7 @@ public:
     void Unk_5b4fb0(void* pose, void* arg);
     bool Unk_5b5030(void* pose, void* arg);
     Unk_5b9120 Unk_5b50c0();
-    u8* Unk_5b5130();
+    u8& Unk_5b5130();
 
     const Unk_5b4150_Table* field_58;
     u64 field_60;

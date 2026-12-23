@@ -32,10 +32,6 @@ Unk_5b9120 Unk_2398c40::Unk_5b50c0() {
 }
 
 // 0x71005b5130
-// NON_MATCHING: the original calls the getter (bl) and returns, where this
-// tail-calls it. Returning void doesn't change that; what the original
-// returns (a narrower value, so that the call isn't in tail position?) isn't
-// known.
-u8* Unk_2398c40::Unk_5b5130() {
-    return Unk_5b6ea0_getField130Ptr(reinterpret_cast<Unk_5b6ea0*>(field_1b0.get()));
+u8& Unk_2398c40::Unk_5b5130() {
+    return *Unk_5b6ea0_getField130Ptr(reinterpret_cast<Unk_5b6ea0*>(field_1b0.get()));
 }
