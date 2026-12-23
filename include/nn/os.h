@@ -93,8 +93,8 @@ struct LightEventType {
 static_assert(sizeof(LightEventType) == 0xc, "LightEventType");
 
 // How an event clears: an enum, from the imports' mangled names. Its
-// enumerators aren't known.
-enum EventClearMode : int {};
+// enumerators' names aren't known.
+enum EventClearMode : int { EventClearMode_0, EventClearMode_1 };
 
 // nn::os::Tick, passed in one register: a 64-bit system tick count.
 struct Tick {
@@ -180,6 +180,31 @@ Result AllocateTlsSlot(TlsSlot* slot, TlsDestructor destructor) noexcept;
 void FreeTlsSlot(TlsSlot slot) noexcept;
 uintptr_t GetTlsValue(TlsSlot slot) noexcept;
 void SetTlsValue(TlsSlot slot, uintptr_t value) noexcept;
+
+// An event of the system, 0x30 bytes in game code (src/unsorted/Unk_23f59f0.cpp),
+// which tests the byte at +0x28 before it destroys one.
+struct alignas(8) SystemEventType {
+    uint8_t _0[0x28];
+    uint8_t field_28;
+};
+static_assert(sizeof(SystemEventType) == 0x30, "SystemEventType");
+static_assert(offsetof(SystemEventType, field_28) == 0x28, "SystemEventType::field_28");
+
+void DestroySystemEvent(SystemEventType* event) noexcept;
+bool TryWaitSystemEvent(SystemEventType* event) noexcept;
+void ClearSystemEvent(SystemEventType* event) noexcept;
+
+// Destroys its event when it goes, if it was initialised.
+class SystemEvent {
+public:
+    SystemEvent() { field_0.field_28 = 0; }
+    ~SystemEvent() {
+        if (field_0.field_28 != 0)
+            DestroySystemEvent(&field_0);
+    }
+
+    SystemEventType field_0;
+};
 
 }  // namespace os
 
