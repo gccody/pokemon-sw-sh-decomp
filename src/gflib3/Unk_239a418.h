@@ -75,6 +75,10 @@ public:
     Unk_239a418_Ref2(Unk_239a418_Ref2&& other) : m_ptr(other.Release()) {}
     ~Unk_239a418_Ref2();
 
+    // As Unk_239a418_Ref's: what a vector's insert and erase do.
+    Unk_239a418_Ref2& operator=(Unk_239a418_Ref2&& other);
+    Unk_239a418_Ref2& operator=(const Unk_239a418_Ref2& other);
+
     // Gives up the reference without dropping it.
     T* Release() {
         T* p = m_ptr;
@@ -392,6 +396,28 @@ Unk_239a418_Ref<T>& Unk_239a418_Ref<T>::operator=(Unk_239a418_Ref&& other) {
 
 template <class T>
 Unk_239a418_Ref<T>& Unk_239a418_Ref<T>::operator=(const Unk_239a418_Ref& other) {
+    T* p = other.m_ptr;
+    if (p)
+        static_cast<Unk_239a458*>(p)->vf4();
+    T* old = m_ptr;
+    m_ptr = p;
+    if (old)
+        static_cast<Unk_239a458*>(old)->vf5();
+    return *this;
+}
+
+template <class T>
+Unk_239a418_Ref2<T>& Unk_239a418_Ref2<T>::operator=(Unk_239a418_Ref2&& other) {
+    if (m_ptr) {
+        static_cast<Unk_239a458*>(m_ptr)->vf5();
+        m_ptr = nullptr;
+    }
+    m_ptr = other.Release();
+    return *this;
+}
+
+template <class T>
+Unk_239a418_Ref2<T>& Unk_239a418_Ref2<T>::operator=(const Unk_239a418_Ref2& other) {
     T* p = other.m_ptr;
     if (p)
         static_cast<Unk_239a458*>(p)->vf4();
