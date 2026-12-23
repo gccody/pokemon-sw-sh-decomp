@@ -8,7 +8,6 @@
 void Unk_104bf60(u64);
 void Unk_104c020(u64);
 void Unk_104c080(u64);
-void Unk_104c140(u64);
 void Unk_104c220(u64);
 void Unk_104c330(u64);
 
@@ -52,11 +51,6 @@ void Unk_240c0f0::vf0() {
 // 0x710105ce00
 void Unk_240c0f0::vf1() {
     Unk_104c220(Unk_24ba150);
-}
-
-// 0x710105ce10
-void Unk_240c0f0::vf2() {
-    Unk_104c140(Unk_24ba150);
 }
 
 class Unk_240c2d8 {
@@ -103,24 +97,6 @@ void Unk_240c3e8::vf1() {
     Unk_104c330(Unk_24ba150);
 }
 
-class Unk_240c4e8 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-};
-
-// 0x710105e000
-void Unk_240c4e8::vf7() {
-    Unk_104c140(Unk_24ba150);
-}
-
 class Unk_240c5a8 {
 public:
     virtual void vf0();
@@ -132,11 +108,6 @@ public:
 
 // 0x710105e1b0
 void Unk_240c5a8::vf0() {}
-
-// 0x710105e1c0
-void Unk_240c5a8::vf1() {
-    Unk_104c140(Unk_24ba150);
-}
 
 // 0x710105e1d0
 void Unk_240c5a8::vf2() {}
