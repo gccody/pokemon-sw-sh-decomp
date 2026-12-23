@@ -817,24 +817,6 @@ bool Unk_6745f0_call(const Unk_6745f0* self, const Unk_6745f0_arg1* value) {
     return r0 == 1;
 }
 
-void Unk_675ea0(void*, u32, u64, u32);
-
-// 0x7100674800
-void Unk_674800_call(u32 self, u64 value, u32 arg2, u64 /*unused*/, void* arg4) {
-    if (arg4 != nullptr) {
-        Unk_675ea0(arg4, self, value, arg2);
-    }
-}
-
-void Unk_676c60(void*, u32, u64, u32);
-
-// 0x7100674c30
-void Unk_674c30_call(u32 self, u64 value, u32 arg2, u64 /*unused*/, void* arg4) {
-    if (arg4 != nullptr) {
-        Unk_676c60(arg4, self, value, arg2);
-    }
-}
-
 struct Unk_675040_a0 {
     virtual void vf0();
     virtual void vf1();
@@ -881,23 +863,6 @@ u32 Unk_675040_call(const Unk_675040* self, u64 value) {
     }
     Unk_6750b0(self->field_20, value);
     return 1;
-}
-
-struct Unk_675720 {
-    u8 _0[0x20];
-    void* field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_675720, field_20, 0x20);
-
-u32 Unk_675600(void*, u32);
-
-// 0x7100675720
-bool Unk_675720_call(const Unk_675720* self, u64 value) {
-    if (self->field_20 == nullptr) {
-        return false;
-    }
-    u32 r0 = Unk_675600(self->field_20, value);
-    return r0 != 0;
 }
 
 struct Unk_675750_80 {

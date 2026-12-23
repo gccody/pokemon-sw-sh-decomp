@@ -43,17 +43,6 @@ u8* Unk_596e80_getFieldc8Ptr(Unk_596e80* self) {
     return &self->field_c8;
 }
 
-struct Unk_597920 {
-    u8 _0[0x8];
-    u8 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_597920, field_8, 0x8);
-
-// 0x7100597920
-u8* Unk_597920_getField8Ptr(Unk_597920* self) {
-    return &self->field_8;
-}
-
 struct Unk_597930_arg1 {
     u64 field_0;
 };
@@ -75,17 +64,6 @@ extern u64 Unk_2771598;
 // 0x7100597960
 u64 Unk_597960_get() {
     return Unk_2771598;
-}
-
-struct Unk_597b40 {
-    u8 _0[0x8];
-    u8 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_597b40, field_8, 0x8);
-
-// 0x7100597b40
-u8* Unk_597b40_getField8Ptr(Unk_597b40* self) {
-    return &self->field_8;
 }
 
 struct Unk_597b50 {

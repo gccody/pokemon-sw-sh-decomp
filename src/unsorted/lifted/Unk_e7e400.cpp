@@ -3,7 +3,14 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_239a360;
+struct Unk_239a360_Weak;
 struct Unk_239a418;
+struct Unk_239a418_Allocator;
+struct Unk_239bc48;
+struct Unk_5e5840_Key;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_e7e400_Local38_0;
 struct Unk_e7e400_S0 {
     u8 _0[0x7f];
@@ -14,12 +21,22 @@ struct Unk_e7e400_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_e7e400_S0, field_7f, 0x7f);
 PKMN_OFFSET_ASSERT(Unk_e7e400_S0, field_88, 0x88);
-struct Unk_e7e400_Local38 {
-    Unk_e7e400_Local38() {}
-    Unk_e7e400_Local38(const Unk_e7e400_Local38&);
-    Unk_e7e400_Local38_0* field_0;
+struct Unk_239a528 {
+    template <class T0, class... T1>
+    Unk_239a418_Ref<Unk_239a360> Load(u32,
+                                      const Unk_5e5840_Key&,
+                                      s32,
+                                      Unk_239a418_Allocator*,
+                                      const Unk_239a360_Weak*,
+                                      T1&&...);
 };
-PKMN_OFFSET_ASSERT(Unk_e7e400_Local38, field_0, 0x0);
+template <>
+struct Unk_239a418_Ref<Unk_239a360> {
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
+    Unk_e7e400_Local38_0* m_ptr;
+};
+PKMN_OFFSET_ASSERT(Unk_239a418_Ref<Unk_239a360>, m_ptr, 0x0);
 struct Unk_e7e400_Local38_0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -28,7 +45,7 @@ struct Unk_e7e400_Local38_0_48 {
 };
 struct Unk_e7e400_Self {
     u64 _0[0x1];
-    u64 field_8;
+    void* field_8;
     u8 field_10[0xc80];
     u32 field_c90;
 };
@@ -60,48 +77,49 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 extern "C" char* strncpy(char*, const char*, unsigned long);
-Unk_e7e400_Local38 Unk_5de890(void*, u32, void*, u32, u64, u64);
 void Unk_5e2930(Unk_239a418*, void*, bool);
-extern void* Unk_24ba738;
+extern Unk_239a528* Unk_24ba738;
 
 // 0x7100e7e400
 bool Unk_e7e400(void* a0, void* a1, void* a2) {
     Unk_e7e400_Self* self = static_cast<Unk_e7e400_Self*>(a0);
-    u64 v0 = self->field_8;
-    if (v0 == 0) {
+    void* p0 = self->field_8;
+    if (p0 == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    u32 v1 = self->field_c90;
-    if (v1 > 7) {
-        return false;
-    }
-    strncpy(reinterpret_cast<char*>(
-                static_cast<u8*>(reinterpret_cast<void*>(static_cast<u64>(v1) * 0x190)) +
-                reinterpret_cast<u64>(self->field_10)),
-            static_cast<const char*>(a2), 0x7f);
-    u32 v2 = self->field_c90;
-    Unk_e7e400_S0* p0 = &reinterpret_cast<Unk_e7e400_S0*>(self->field_10)[v2];
-    p0->field_7f = false;
-    u64 v3 = self->field_8;
-    void* p1 = Unk_24ba738;
-    Unk_e7e400_Local38 l0 = Unk_5de890(p1, 1, a1, 0, v3, 0);
-    Unk_e7e400_Local38_0* p2 = p0->field_88;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_e7e400_Local38_0_48*>(&p2->field_48)->vf3();
-        p0->field_88 = nullptr;
-    }
-    Unk_e7e400_Local38_0* p3 = l0.field_0;
-    p0->field_88 = p3;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_e7e400_Local38_0_48*>(&p3->field_48)->vf2();
-        u64 v4 = reinterpret_cast<Unk_e7e400_S1*>(self)[v2].field_a0;
-        if (v4 != 0 || reinterpret_cast<Unk_e7e400_S2*>(self)[v2].field_120 != 0) {
-            Unk_5e2930(reinterpret_cast<Unk_239a418*>(p3),
-                       reinterpret_cast<u8*>(self) + static_cast<u64>(v2) * 0x190 + 0x90, true);
+    u32 v0 = self->field_c90;
+    if (!(v0 > 7)) {
+        strncpy(reinterpret_cast<char*>(
+                    static_cast<u8*>(reinterpret_cast<void*>(static_cast<u64>(v0) * 0x190)) +
+                    reinterpret_cast<u64>(self->field_10)),
+                static_cast<const char*>(a2), 0x7f);
+        u32 v1 = self->field_c90;
+        Unk_e7e400_S0* p1 = &reinterpret_cast<Unk_e7e400_S0*>(self->field_10)[v1];
+        p1->field_7f = false;
+        void* p2 = self->field_8;
+        Unk_239a528* p3 = Unk_24ba738;
+        Unk_239a418_Ref<Unk_239a360> l0 =
+            p3->Load<Unk_239bc48>(1, *static_cast<Unk_5e5840_Key*>(a1), 0,
+                                  static_cast<Unk_239a418_Allocator*>(p2), nullptr);
+        Unk_e7e400_Local38_0* p4 = p1->field_88;
+        if (p4 != nullptr) {
+            reinterpret_cast<Unk_e7e400_Local38_0_48*>(&p4->field_48)->vf3();
+            p1->field_88 = nullptr;
         }
-        reinterpret_cast<Unk_e7e400_Local38_0_48*>(&p3->field_48)->vf3();
+        Unk_e7e400_Local38_0* p5 = l0.m_ptr;
+        p1->field_88 = p5;
+        if (p5 != nullptr) {
+            reinterpret_cast<Unk_e7e400_Local38_0_48*>(&p5->field_48)->vf2();
+            u64 v2 = reinterpret_cast<Unk_e7e400_S1*>(self)[v1].field_a0;
+            if (v2 != 0 || reinterpret_cast<Unk_e7e400_S2*>(self)[v1].field_120 != 0) {
+                Unk_5e2930(reinterpret_cast<Unk_239a418*>(p5),
+                           reinterpret_cast<u8*>(self) + static_cast<u64>(v1) * 0x190 + 0x90, true);
+            }
+            reinterpret_cast<Unk_e7e400_Local38_0_48*>(&p5->field_48)->vf3();
+        }
+        u32 v3 = self->field_c90;
+        self->field_c90 = v3 + 1;
+        return true;
     }
-    u32 v5 = self->field_c90;
-    self->field_c90 = v5 + 1;
-    return true;
+    return false;
 }

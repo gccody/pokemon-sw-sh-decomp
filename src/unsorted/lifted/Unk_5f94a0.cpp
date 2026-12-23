@@ -111,13 +111,6 @@ PKMN_OFFSET_ASSERT(Unk_239bb58, field_220, 0x220);
 PKMN_OFFSET_ASSERT(Unk_239bb58, field_228, 0x228);
 PKMN_OFFSET_ASSERT(Unk_239bb58, field_230, 0x230);
 PKMN_OFFSET_ASSERT(Unk_239bb58, field_290, 0x290);
-struct Unk_239bd80 {
-    Unk_239a418_Type* vf_type();
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239bb58::Unk_GetType());
-        return &type;
-    }
-};
 struct Unk_60c0a0_Local28;
 struct Unk_60c0a0_Arg1 {
     virtual void vf0();
@@ -230,11 +223,6 @@ Unk_5f94a0_Return Unk_5f94a0(void* a0) {
         self->field_188)
         ->__push_back_slow_path<Unk_5f9f50* const&>(*reinterpret_cast<Unk_5f9f50* const*>(&l0));
     return result;
-}
-
-// 0x7100603670
-Unk_239a418_Type* Unk_239bd80::vf_type() {
-    return Unk_239bd80::Unk_GetType();
 }
 
 // 0x710060c0a0

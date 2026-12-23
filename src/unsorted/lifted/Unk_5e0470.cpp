@@ -189,14 +189,6 @@ struct Unk_239a1a8_48 {
     virtual void vf48_0();
     virtual void vf48_1();
 };
-struct Unk_239a1a8 : Unk_239a1a8_0, Unk_239a1a8_48 {
-    ~Unk_239a1a8();
-    static void operator delete(void*) {}
-    u8 field_50[0x128];
-    u8 field_178[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_239a1a8, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_239a1a8, field_178, 0x178);
 struct Unk_239bd80_0 {
     virtual ~Unk_239bd80_0() {}
     virtual void vf2();
@@ -260,8 +252,6 @@ struct Unk_5e3aa0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_5e3aa0_Self, field_8, 0x8);
 void Unk_5e2bc0(Unk_239a418*, void*);
-void Unk_5e09f0(void*);
-void Unk_5e0bd0(void*);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 extern u8 Unk_27736f1;
 
@@ -342,12 +332,6 @@ Unk_239a158::~Unk_239a158() {
         u64 r0 = reinterpret_cast<Unk_5e0470_Self_58_48*>(&p12->field_48)->vf3();
         field_58 = nullptr;
     }
-}
-
-// 0x71005e0870
-Unk_239a1a8::~Unk_239a1a8() {
-    Unk_5e09f0(field_178);
-    Unk_5e0bd0(field_50);
 }
 
 // 0x71005e3aa0
