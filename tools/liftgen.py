@@ -64,6 +64,7 @@ from lift.templates import Instances  # noqa: E402
 from lift.holders import held  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.distances import with_distances  # noqa: E402
+from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
 from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
@@ -521,6 +522,10 @@ def lift(addr: int, opts=None):
             if opts.get("distances", True) and (made := with_distances(*r)) is not None:
                 r = made
                 e.more += [] if "distances" in opts else [{"distances": False}]
+            if opts.get("nested"):
+                r = with_nested(*r, opts["nested"])
+            else:
+                e.more += [{"nested": how} for how in HOWS if nested(r[1], how) is not None]
             if (made := raw_memory(*r, opts.get("raw_memory") == "own")) is not None:
                 r = made if opts.get("raw_memory") else r
                 e.more += [] if "raw_memory" in opts else [{"raw_memory": True}, {"raw_memory": "own"}]
@@ -566,6 +571,14 @@ def entitled(decls):
     """The helper that sets a title with the name that the string class has for its pointer here."""
     if re.search(r"^struct Unk_d0c0_String \{\n(?:    .*\n)*?    void\* m_ptr;", decls.text(), re.M):
         decls.raw["Unk_Titled"] = decls.raw["Unk_Titled"].replace("string.field_0", "string.m_ptr")
+
+
+def with_nested(decls, func: str, how: str):
+    """The function with the references that one statement uses made in it (lift/nested.py)."""
+    func = nested(func, how) or func
+    if "Unk_TakeAddress(" in func:
+        decls.raw = {**decls.raw, "Unk_TakeAddress": ADDRESS}
+    return decls, func
 
 
 def with_assignments(decls, func: str):

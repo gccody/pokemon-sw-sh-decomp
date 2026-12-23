@@ -38,6 +38,7 @@ from lift.shape import Shaper
 from lift.temps import Temporaries
 from lift.trees import cut, without
 from lift.names import parse
+from lift.nested import nested
 from lift.placed import raw_memory
 from lift.refs import CLASS, null_copies
 from lift.rows import with_rows
@@ -3584,6 +3585,22 @@ def test_number_of_elements_between_two_addresses():
         "v0 = static_cast<u64>(reinterpret_cast<Unk_Stride<0x58>*>(p1) - reinterpret_cast<Unk_Stride<0x58>*>(v0));")
     assert distances("(static_cast<s64>(v1 - v0) >> 3) * 0x9e3779b97f4a7c15;") is None        # not an inverse of a size
     assert distances("(static_cast<s64>(v1 - v0 - 8) >> 3) * 0x2e8ba2e8ba2e8ba3;") is None    # not one difference
+
+
+def test_references_made_inside_of_a_statement():
+    func = """    Unk_239a418_Ref<void> l0 = Unk_1000();
+    Unk_239a418_Ref<Unk_5000> l1 = Unk_2000<Unk_5000>(l0.m_ptr);
+    r0 = Unk_3000(l1.m_ptr, &l2);
+    Unk_239a418_Ref<void> l3 = Unk_4000(r0);
+}"""
+    assert nested(func, "all") == """    r0 = Unk_3000(Unk_2000<Unk_5000>(Unk_1000().m_ptr).m_ptr, &l2);
+    Unk_4000(r0);
+}"""
+    assert "= Unk_1000();\n    r0 = Unk_3000(Unk_2000<Unk_5000>(l0.m_ptr).m_ptr" in nested(func, "last")
+    assert "l1 = Unk_2000<Unk_5000>(Unk_1000().m_ptr);\n" in nested(func, "first")
+    assert "Unk_3000(Unk_TakeAddress(Unk_239a418_Ref<void>(p0)));" in nested(
+        "    Unk_239a418_Ref<void> l0(p0);\n    Unk_3000(&l0);\n}", "all")
+    assert nested("    Unk_239a418_Ref<void> l0(p0);\n    Unk_3000(&l0);\n    Unk_3000(&l0);\n}", "all") is None
 
 
 def test_name_moved_into_a_member(helpers, monkeypatch):
