@@ -1,0 +1,56 @@
+#pragma once
+// Loading a file into a holder. Unk_5dd790 loads the data a name names;
+// Unk_5e2930 registers a holder of the object with it, so that the holder's
+// callables hear of it. About 220 functions have it inlined, each with its
+// own holder class (src/unsorted/Unk_236d3d8.h). Placeholder names: rename
+// once the classes are known.
+#include <types.h>
+
+#include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_23f4660.h"
+
+// What is known of the loaded object: its size and its data.
+struct Unk_5dd790_File : Unk_239a418 {
+    u8 _170[0x180 - sizeof(Unk_239a418)];
+    u64 field_180;
+    u8 _188[0x8];
+    const void* field_190;
+};
+PKMN_OFFSET_ASSERT(Unk_5dd790_File, field_180, 0x180);
+PKMN_OFFSET_ASSERT(Unk_5dd790_File, field_190, 0x190);
+
+// 0x71005dd790: loads the data `name` names.
+Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void* loader,
+                                        u32 arg1,
+                                        const Unk_23f4660_Name& name,
+                                        u32 arg3,
+                                        void* heap,
+                                        void* arg5);
+// 0x71005e2930: registers a holder of the object with it.
+void Unk_5e2930(Unk_239a418* object, void* holder, bool arg);
+// 0x71005e26a0: waits until it's loaded (src/gflib3/Unk_5e2700.cpp). Not
+// called after a load with a second argument of 1.
+void Unk_5e26a0(Unk_239a418* object);
+// What loads the data (0x71024ba738).
+extern void* Unk_24ba738;
+
+// Loads the data `name` names into the holder and registers the holder with
+// it when either callable is set. The reference is to a class of its own:
+// with the type the callees take, clang makes the conversion once and picks
+// other registers (src/unsorted/Unk_ead240.cpp).
+template <class Holder>
+inline void Unk_5dd790_Load(Holder& holder, const Unk_23f4660_Name& name, void* heap) {
+    holder.field_8 = Unk_5dd790(Unk_24ba738, 0, name, 0, heap, nullptr);
+    Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(holder.field_8.m_ptr));
+    if (file.m_ptr) {
+        if (holder.field_10.field_0 || holder.field_90.field_0)
+            Unk_5e2930(file.m_ptr, &holder, true);
+        Unk_5e26a0(file.m_ptr);
+    }
+}
+
+// The holder's file.
+template <class Holder>
+inline const Unk_5dd790_File* Unk_5dd790_FileOf(const Holder& holder) {
+    return static_cast<const Unk_5dd790_File*>(holder.field_8.m_ptr);
+}
