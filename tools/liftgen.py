@@ -90,7 +90,7 @@ from lift.reloads import reloads  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
 from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
-from lift.spelled import spelled, spellings  # noqa: E402
+from lift.spelled import TAKEN, spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.tallies import tallied  # noqa: E402
 from lift.typeslots import typed as typeslots  # noqa: E402
@@ -538,6 +538,8 @@ def lift(addr: int, opts=None):
                     e.more.append({"made": how})
             if opts.get("spelled"):
                 r = r[0], spelled(r[1], opts["spelled"])
+                if "Unk_Take(" in r[1]:
+                    r[0].raw = {**r[0].raw, "Unk_Take": TAKEN}
             else:
                 e.more += [{"spelled": x} for x in spellings(r[1])]
             if opts.get("sided"):
