@@ -129,6 +129,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
         self.returned = None        # and each return has its value (temps.py)
         self.result_class = None
         self.temp_classes, self.destroyed = set(), set()
+        self.coded = False          # whether NEX's result codes are used as their header has them
         self.handing = set()        # calls made in an inline function that got their arguments by value (temps.py)
         self.taken = set()          # calls whose reference is given up at once
         self.dropped_names = {}     # frame offset -> the slot of a name that dies (movednames.py)

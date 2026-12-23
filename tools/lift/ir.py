@@ -102,6 +102,7 @@ _imm = imm_of
 
 class Func:
     def __init__(self, addr: int, size: int):
+        self.tables = 0                 # its jump tables
         self.addr, self.size = addr, size
         self.blocks: list[Block] = []
         self.entry: Block | None = None
@@ -1409,6 +1410,21 @@ class Builder:
             raise LiftError("stack slot of mixed types")
         return (self.trunc(v) if v.w == 8 else v) if kind == "w" else self.zext(v) if v.w == 4 else v
 
+    def before(self, b, r):
+        """What the register r holds where the control enters the loop of the block b, None when that isn't one value."""
+        found, seen, work = set(), {b}, list(b.pred)
+        while work:
+            p = work.pop()
+            if p in seen:
+                continue
+            seen.add(p)
+            v = self.resolve(p.regs[r]) if r in p.regs else None
+            if v is None or v.op == "phi" and v.imm == r and not v.a:
+                work += p.pred
+            else:
+                found.add(v)
+        return found.pop() if len(found) == 1 else None
+
     def address_of(self, v):
         v = self.resolve(v)
         return v.imm if v.op in ("got", "addr") else None
@@ -1421,6 +1437,9 @@ class Builder:
         if x8 is None and target is None and br_reg not in (8, None) and self.env.takes_x8(self.f.addr) and tail:
             x8 = self.read(self.cur, "x8")      # the function's own result, which the call makes
         x8 = self.resolve(x8) if x8 is not None else None
+        if target is None and br_reg not in (8, None) and x8 is not None and x8.op == "phi" and not x8.a and x8.imm in CALLEE_SAVED \
+                and self.before(x8.blk, x8.imm) is self.f.args.get("x8"):
+            x8 = self.f.args["x8"]              # kept over a loop, whose phi isn't known yet
         c = self.new("call", args, 8, target)
         if target is not None:
             c.va = self.va
@@ -1808,6 +1827,7 @@ class Builder:
                 if x.op != "shl" or x.a[1].imm != 2:
                     raise LiftError("jump table's index")
                 b.term = ("switch", x.a[0])
+                self.f.tables += 1
                 return True
             if v.op not in ("load", "phi"):
                 raise LiftError("jump table")
