@@ -7548,3 +7548,12 @@ def test_float_added_to_a_member_read_after_the_call():
     before = [0xFC1D0FE8, 0xA90153F3, 0xA9027BFD, 0x910083FD, 0xAA0003F3, 0xBD401808, bl(6, CALLEE), 0x1E202900, 0xBD001A60,
               0xA9427BFD, 0xA94153F3, 0xFC4307E8, RET]
     assert "+=" not in lift(before, ["void*"], callees=callees)[1]
+
+
+def test_kept_float_moved_before_a_call_is_an_argument():
+    # str d8,[sp,#-0x20]!; stp x29,x30; mov v8,v0; bl f; mov v0,v8; bl g; mov w0,#1; ret
+    words = [0xFC1E0FE8, 0xA9017BFD, 0x910043FD, 0x4EA01C08, bl(4, CALLEE), 0x4EA81D00, bl(6, CALLEE + 0x10), 0x320003E0,
+             0xA9417BFD, 0xFC4207E8, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["f32"], ret="f32"), CALLEE + 0x10: Sig("Unk_2010", ["f32"], ret="f32")}
+    func = lift(words, ["f32"], callees=callees)[1]
+    assert func.startswith("bool ") and "return true;" in func
