@@ -1,11 +1,11 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <nn/nex/Unk_StringMap.h>
 #include <types.h>
 #include <new>
 #include <types.h>
 
-namespace nn { namespace nex { struct String; } }
 void Unk_15b6e10(void*);
 struct Unk_15d8030_Self_18;
 struct Unk_15d8030_Self {
@@ -212,8 +212,6 @@ struct Unk_23a2630 {
 };
 bool Unk_15ed0b0(void*, void*, u32, void*);
 void Unk_15b9390(u64);
-void Unk_1611190(u64, void*);
-void Unk_1610dd0(u64, void*);
 extern Unk_27f3aa8_Data_0* Unk_27f3aa8;
 void Unk_15e9b40(void*);
 u32 Unk_1618500(void*);
@@ -259,9 +257,9 @@ Unk_2450a60::~Unk_2450a60() {
                 if (p2 != nullptr) {
                     p2->vf1();
                 }
-                Unk_1611190(reinterpret_cast<u64>(field_58), field_60);
-                Unk_1611190(reinterpret_cast<u64>(field_40), field_48);
-                Unk_1610dd0(reinterpret_cast<u64>(field_28), field_30);
+                reinterpret_cast<Unk_1611190*>(field_58)->~map();
+                reinterpret_cast<Unk_1611190*>(field_40)->~map();
+                reinterpret_cast<Unk_1610dd0*>(field_28)->~map();
                 return;
             }
             p3 = p1;
@@ -289,9 +287,9 @@ Unk_2450a60::~Unk_2450a60() {
     if (p4 != nullptr) {
         p4->vf1();
     }
-    Unk_1611190(reinterpret_cast<u64>(field_58), field_60);
-    Unk_1611190(reinterpret_cast<u64>(field_40), field_48);
-    Unk_1610dd0(reinterpret_cast<u64>(field_28), field_30);
+    reinterpret_cast<Unk_1611190*>(field_58)->~map();
+    reinterpret_cast<Unk_1611190*>(field_40)->~map();
+    reinterpret_cast<Unk_1610dd0*>(field_28)->~map();
 }
 
 // 0x71015e1900
@@ -307,9 +305,9 @@ Unk_2451228::~Unk_2451228() {
     if (p0 != nullptr) {
         p0->vf1();
     }
-    Unk_1611190(reinterpret_cast<u64>(field_50), field_58);
-    Unk_1611190(reinterpret_cast<u64>(field_38), field_40);
-    Unk_1610dd0(reinterpret_cast<u64>(field_20), field_28);
+    reinterpret_cast<Unk_1611190*>(field_50)->~map();
+    reinterpret_cast<Unk_1611190*>(field_38)->~map();
+    reinterpret_cast<Unk_1610dd0*>(field_20)->~map();
 }
 
 // 0x71015e9580

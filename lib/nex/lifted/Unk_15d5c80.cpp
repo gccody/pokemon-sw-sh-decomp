@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <nn/nex/Unk_StringMap.h>
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -12,7 +13,6 @@ namespace nn { namespace nex { struct InetAddress; } }
 namespace nn { namespace nex { struct Key; } }
 namespace nn { namespace nex { struct RC4PacketEncDec; } }
 namespace nn { namespace nex { struct StationURL; } }
-namespace nn { namespace nex { struct String; } }
 struct Unk_15d5c80_Self {
     u64 _0[0x1];
     u8 field_8[0x8];
@@ -115,10 +115,6 @@ PKMN_OFFSET_ASSERT(Unk_15d6280_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_15d6280_Self, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_15d6280_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_15d6280_Self, field_128, 0x128);
-struct nn::nex::String {
-    void Unk_15bc310();
-    void operator=(const nn::nex::String&);
-};
 struct Unk_24510d8 {
     virtual ~Unk_24510d8();
     virtual void vf2();
@@ -716,7 +712,6 @@ void Unk_15d5de0(void*, void*);
 void Unk_15d7c90();
 bool Unk_15ece10(void*, u8, u8);
 void Unk_15b6e10(void*);
-nn::nex::InetAddress* Unk_15b6dc0(u64);
 void Unk_15e9900(void*, void*);
 void Unk_15e9b40(void*);
 void Unk_1618410_call(Unk_1618410*, u16);
@@ -725,8 +720,6 @@ Unk_15df280_S0 Unk_15ea440(void*, u64, u64);
 extern u8 Unk_1f3c149 __attribute__((visibility("hidden")));
 u64 Unk_15ea560(void*, u64, u64);
 void Unk_15b9390(u64);
-void Unk_1611190(u64, void*);
-void Unk_1610dd0(u64, void*);
 
 // 0x71015d5c80
 void Unk_15d5c80(void* a0, void* a1) {
@@ -911,7 +904,7 @@ Unk_2450a60::Unk_2450a60(u64 a0, void* a1) {
     field_70 = 0;
     field_78 = 1;
     field_7a = false;
-    nn::nex::InetAddress* r0 = Unk_15b6dc0(0x90);
+    nn::nex::InetAddress* r0 = static_cast<nn::nex::InetAddress*>(Unk_15b6dc0(0x90));
     if (r0 != nullptr) {
         new (r0) nn::nex::InetAddress();
     }
@@ -1164,9 +1157,9 @@ nn::nex::StationURL::~StationURL() {
     if (p0 != nullptr) {
         p0->vf1();
     }
-    Unk_1611190(reinterpret_cast<u64>(field_48), field_50);
-    Unk_1611190(reinterpret_cast<u64>(field_30), field_38);
-    Unk_1610dd0(reinterpret_cast<u64>(field_18), field_20);
+    reinterpret_cast<Unk_1611190*>(field_48)->~map();
+    reinterpret_cast<Unk_1611190*>(field_30)->~map();
+    reinterpret_cast<Unk_1610dd0*>(field_18)->~map();
 }
 
 // 0x71015e9ac0
@@ -1183,8 +1176,8 @@ void Unk_15e9ac0(void* a0) {
     if (p0 != nullptr) {
         p0->vf1();
     }
-    Unk_1611190(reinterpret_cast<u64>(self->field_48), self->field_50);
-    Unk_1611190(reinterpret_cast<u64>(self->field_30), self->field_38);
-    Unk_1610dd0(reinterpret_cast<u64>(self->field_18), self->field_20);
+    reinterpret_cast<Unk_1611190*>(self->field_48)->~map();
+    reinterpret_cast<Unk_1611190*>(self->field_30)->~map();
+    reinterpret_cast<Unk_1610dd0*>(self->field_18)->~map();
     Unk_15b6e10(self);
 }

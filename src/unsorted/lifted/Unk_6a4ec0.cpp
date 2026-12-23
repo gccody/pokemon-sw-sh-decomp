@@ -3,8 +3,11 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_15bbc10;
-struct Unk_15bbd10;
+struct Unk_15bbc10 {
+    Unk_15bbc10& operator=(const Unk_15bbc10& other);
+
+    u64 _0[0x3];
+};
 struct Unk_SafeBool {
     void Unk_6a5220() const;
 };
@@ -35,9 +38,6 @@ PKMN_OFFSET_ASSERT(Unk_6a4ec0_Self_138, field_54, 0x54);
 struct Unk_6a4ec0_Self_140 {
     virtual void vf0(bool);
 };
-struct Unk_15bbd10_arg1 {
-    u64 _0[0x3];
-};
 struct Unk_6a4ec0_Local38 {
     s32 field_0;
     u8 _4[0x14];
@@ -49,7 +49,9 @@ struct Unk_6a4ec0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_6a4ec0_Arg1, field_58, 0x58);
 void Unk_15bbbe0(Unk_15bbc10*);
-void Unk_15bbd10_set(Unk_15bbd10*, Unk_15bbd10_arg1);
+inline void Unk_Set(Unk_15bbc10* self, Unk_15bbc10 value) {
+    *self = value;
+}
 
 // 0x71006a4ec0
 void Unk_6a4ec0(void* a0, void* a1) {
@@ -59,8 +61,7 @@ void Unk_6a4ec0(void* a0, void* a1) {
     Unk_15bbbe0(reinterpret_cast<Unk_15bbc10*>(&l0));
     self->field_98 = 0;
     self->field_93 = false;
-    Unk_15bbd10_set(reinterpret_cast<Unk_15bbd10*>(&l0),
-                    *reinterpret_cast<Unk_15bbd10_arg1*>(p1_->field_58));
+    Unk_Set(reinterpret_cast<Unk_15bbc10*>(&l0), *reinterpret_cast<Unk_15bbc10*>(p1_->field_58));
     Unk_6a4ec0_Self_138* p0 = self->field_138;
     if (p0 == nullptr) {
         return;

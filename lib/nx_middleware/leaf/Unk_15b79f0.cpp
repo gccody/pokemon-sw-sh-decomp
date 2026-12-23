@@ -356,31 +356,21 @@ bool Unk_15bbc90_check(const Unk_15bbc90* self, const Unk_15bbc90_arg1* value) {
     return ((self->field_0 >> 0x1f) ^ 1) == value->field_0;
 }
 
-struct Unk_15bbd10_arg1 {
-    u32 field_0;
-    u8 _4[0x4];
-    u64 field_8;
-    u32 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_15bbd10_arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_15bbd10_arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15bbd10_arg1, field_10, 0x10);
+// NEX's result code with where it was made (lib/nex/include/nn/nex/Unk_15bbc10.h).
+struct Unk_15bbc10 {
+    Unk_15bbc10& operator=(const Unk_15bbc10& other);
 
-struct Unk_15bbd10 {
-    u32 field_0;
-    u8 _4[0x4];
-    u64 field_8;
-    u32 field_10;
+    u32 m_code;
+    const char* m_file;
+    u32 m_line;
 };
-PKMN_OFFSET_ASSERT(Unk_15bbd10, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_15bbd10, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15bbd10, field_10, 0x10);
 
 // 0x71015bbd10
-void Unk_15bbd10_set(Unk_15bbd10* self, Unk_15bbd10_arg1 value) {
-    self->field_0 = value.field_0;
-    self->field_8 = value.field_8;
-    self->field_10 = value.field_10;
+Unk_15bbc10& Unk_15bbc10::operator=(const Unk_15bbc10& other) {
+    m_code = other.m_code;
+    m_file = other.m_file;
+    m_line = other.m_line;
+    return *this;
 }
 
 struct Unk_15bd7f0 {

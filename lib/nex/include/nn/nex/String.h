@@ -36,6 +36,8 @@ public:
             Unk_15ac280(other);
         }
     }
+    // 0x71015bd3a0: `first` and `second`, one after the other.
+    String(const char* first, size_t firstLength, const char* second, size_t secondLength);
     virtual ~String() { Unk_15bc310(); }
 
     // 0x71015bab00: its callers evaluate the right operand first (C++17's order

@@ -39,20 +39,12 @@ void Unk_15bbbe0(Unk_15bbc10* self);
 // A flag the protocol jobs check before they take or give back their object.
 extern bool Unk_27f9808;
 
-// 0x71015ce860, 0x71015bbd10 (lib/nx_middleware/leaf)
+// 0x71015ce860 (lib/nx_middleware/leaf)
 struct Unk_15ce860 {
     u8 _0[0x38];
 };
 PKMN_SIZE_ASSERT(Unk_15ce860, 0x38);
-struct Unk_15bbd10;
-struct Unk_15bbd10_arg1 {
-    u32 field_0;
-    u64 field_8;
-    u32 field_10;
-};
-PKMN_SIZE_ASSERT(Unk_15bbd10_arg1, 0x18);
 u64 Unk_15ce860_get(const Unk_15ce860* self);
-void Unk_15bbd10_set(Unk_15bbd10* self, Unk_15bbd10_arg1 value);
 
 // A result code as a case label (the codes are signed: NEX compares them so).
 #define UNK_CODE(code) static_cast<s32>(code)
@@ -479,10 +471,18 @@ struct Unk_1630bf0 {
 };
 PKMN_OFFSET_ASSERT(Unk_1630bf0, field_58, 0x58);
 
+struct Unk_1630bf0_Target {
+    void Set(Unk_15bbc10 value) { m_result = value; }  // an inline helper (its name isn't the executable's)
+
+    u8 _0[0x40];
+    Unk_15bbc10 m_result;
+};
+PKMN_OFFSET_ASSERT(Unk_1630bf0_Target, m_result, 0x40);
+
 // 0x7101630bf0
-void Unk_1630bf0(Unk_1630bf0* self, const Unk_15bbd10_arg1& value) {
+void Unk_1630bf0(Unk_1630bf0* self, const Unk_15bbc10& value) {
     u64 target = Unk_15ce860_get(&self->field_58->field_50);
-    Unk_15bbd10_set(reinterpret_cast<Unk_15bbd10*>(target + 0x40), value);
+    reinterpret_cast<Unk_1630bf0_Target*>(target)->Set(value);
 }
 
 // What the Job constructor takes by value after the job's type: an empty
