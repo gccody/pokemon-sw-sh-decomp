@@ -5,6 +5,7 @@
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/Message.h>
 #include <nn/nex/String.h>
+#include <nn/nex/Unk_15bbc10.h>
 
 namespace nn {
 namespace nex {
@@ -25,16 +26,6 @@ PKMN_OFFSET_ASSERT(ClientProtocol, m_canDefer, 0x70);
 
 }  // namespace nex
 }  // namespace nn
-
-// 0x71015bbc10: a call's result code (with where it was made).
-struct Unk_15bbc10 {
-    Unk_15bbc10(const u32& code);
-
-    u32 m_code;
-    const char* m_file;
-    u32 m_line;
-};
-PKMN_SIZE_ASSERT(Unk_15bbc10, 0x18);
 
 // 0x7101630a20: gives the message the context's call ID (false: no context).
 bool Unk_1630a20(nn::nex::Message* msg, nn::nex::ProtocolCallContext* ctx);

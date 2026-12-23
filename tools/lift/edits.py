@@ -271,7 +271,7 @@ def lines_changed(lines, start: int):
                 new = [re.sub(r"= (true|false);", lambda v: f"= {int(v[1] == 'true')};", y) if k in at else y for k, y in enumerate(lines[i:max(at) + 1], i)]
                 new[0] = f"{m[1]}s32 {m[2]};"
                 put(i, max(at) + 1, new)
-    for put_ in (results, groups, summed, entries, tails, starts):
+    for put_ in (results, groups, summed, entries, tails, starts, exits, valued):
         out += put_(lines, start)
     return [("lines", *x) for x in out if x[1] != x[2]]
 
@@ -427,6 +427,105 @@ def starts(lines, start: int):
                 if len(z) == 1 and (m := re.fullmatch(r" +([vp]\d+) = (.+);", z[0])) and not word(m[1]).search(c) \
                         and any(re.fullmatch(rf" +{m[1]} = .+;", v) for v in y):
                     out.append((i, tuple(lines[i:k]), (f"{s}{m[1]} = {m[2]};", f"{s}if ({c}) {{", *y, f"{s}}}")))
+    return out
+
+
+def exits(lines, start: int):
+    """Where what a loop leaves to stands: after the loop or at the test in it. Each also with the tests around the
+    loop made guards: what the arms share is laid out by both."""
+    out = []
+    for us in blocks(lines):
+        for n, (i, k) in enumerate(us):
+            if lines[i].strip() != "for (;;) {" or k != i + 1 and lines[k - 1].strip() != "}":
+                continue
+            s, body = " " * pad(lines[i]), lines[i + 1:k - 1]
+            rest = lines[us[n + 1][0]:us[-1][1]] if n + 1 < len(us) else []
+            inner = [u for u in units(body, 0, pad(lines[i]) + 4)]
+            loops = [u for u in inner if re.match(r" *(for|while|do|switch)\b", body[u[0]])]
+            breaks = [j for j, x in enumerate(body) if x.strip() == "break;" and not any(a <= j < b for a, b in loops)]
+            found = []
+            if len(breaks) == 1 and rest and LEAVES.match(rest[-1]):
+                j = breaks[0]
+                more = " " * (pad(body[j]) - len(s))
+                body = [*body[:j], *(more + x for x in rest), *body[j + 1:]]
+                found.append([lines[i], *body, s + "}"])
+            elif breaks or rest:
+                continue
+            for a, b in units(body, 0, len(s) + 4):
+                t = branch(body, a, b)
+                if t and t[2] is None and t[1] and re.match(r" *return\b", t[1][-1]) and not any(x.strip() in ("break;", "continue;") for x in t[1]):
+                    new = [lines[i], *body[:a + 1], " " * (len(s) + 8) + "break;", *body[b - 1:], s + "}", *(x[8:] for x in t[1])]
+                    if new != lines[i:us[-1][1]]:
+                        found.append(new)
+            for new in found:
+                out.append((i, tuple(lines[i:us[-1][1]]), tuple(new)))
+                g = guarded([*lines[:i], *new, *lines[us[-1][1]:]], start)
+                a, b = common(lines, g)
+                if g != [*lines[:i], *new, *lines[us[-1][1]:]]:
+                    out.append((a, tuple(lines[a:len(lines) - b]), tuple(g[a:len(g) - b])))
+    return out
+
+
+def common(x: list[str], y: list[str]) -> tuple[int, int]:
+    """How many lines at the start and at the end are the same."""
+    a = next((i for i, (u, v) in enumerate(zip(x, y)) if u != v), min(len(x), len(y)))
+    n = min(len(x), len(y)) - a
+    return a, next((i for i in range(n) if x[-1 - i] != y[-1 - i]), n)
+
+
+def guarded(lines: list[str], start: int) -> list[str]:
+    """Every `if (c) { much; return a; } return b;` of the function's own block as `if (!c) { return b; } much`."""
+    while True:
+        i = next((i for i in range(start, len(lines) - 1) if pad(lines[i]) == 4 and lines[i + 1:] and lines[i].endswith("{")
+                  and (b := own(lines, i)) and b[2] is None and len(b[1]) > 1 and leaves(b[1])
+                  and re.match(r"    return\b", lines[i + len(b[1]) + 2]) and lines[i + len(b[1]) + 3] == "}"), None)
+        if i is None:
+            return lines
+        c, y, _ = own(lines, i)
+        k = i + len(y) + 2
+        lines = [*lines[:i], f"    if ({negated(c)}) {{", "    " + lines[k], "    }", *(v[4:] for v in y), *lines[k + 1:]]
+
+
+def own(lines: list[str], i: int):
+    """`branch` of the `if` at line i."""
+    k = next((k for k in range(i + 1, len(lines)) if lines[k] == " " * pad(lines[i]) + "}"), None)
+    return branch(lines, i, k + 1) if k is not None else None
+
+
+def leaves(y: list[str]) -> bool:
+    """Whether nothing follows these statements: a `return` or a loop without `break` at the end."""
+    if re.match(r" *return\b", y[-1]):
+        return True
+    k = max((i for i, x in enumerate(y) if pad(x) == pad(y[0]) and x.strip() == "for (;;) {"), default=None)
+    return k is not None and y[-1].strip() == "}" and not any(x.strip() == "break;" for x in y[k:]) and units(y, k, pad(y[0]))[0][1] == len(y)
+
+
+def valued(lines, start: int):
+    """The constants that a function returns kept in a variable first: the last `if`'s arms set it, and it's returned after."""
+    m = re.match(r"((?:[us](?:8|16|32|64)|bool)) (?=\w+\()", lines[start - 1])
+    if not m or any(re.search(r"\bresult\b", x) for x in lines):
+        return []
+    out = []
+
+    def last(i, k):
+        """The returns that an `if`'s arms end in."""
+        b = branch(lines, i, k)
+        if b is None:
+            return []
+        found = []
+        for a, y in ((i + 1, b[1]), (i + len(b[1]) + 2, b[2] or [])):
+            us = units(lines, a, pad(lines[i]) + 4)[-1:] if y else []
+            for p, q in us:
+                found += [p] if re.fullmatch(r" *return [\w-]+;", lines[p]) else last(p, q)
+        return found
+    for us in blocks(lines):
+        if len(us) < 2 or not re.fullmatch(r" *return [\w-]+;", lines[us[-1][0]]):
+            continue
+        i, k = us[-2]
+        s, at = " " * pad(lines[i]), last(i, k)
+        if at:
+            to = [re.sub(r"\breturn (.+);", r"result = \1;", x) if j in at else x for j, x in enumerate(lines[i:k], i)]
+            out.append((i, tuple(lines[i:us[-1][1]]), (f"{s}{m[1]} result = {lines[us[-1][0]].split()[1]}", *to, f"{s}return result;")))
     return out
 
 

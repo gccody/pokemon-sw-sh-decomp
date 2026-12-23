@@ -14,8 +14,17 @@ class Slots:
         """Objects of the class `cls` that share their slot with others: each builder begins an object,
         and so does the first plain store after one. What reads the slot belongs to the objects that
         reach it, which are then one."""
-        starts = {self.frame(t[0]) for b in self.f.blocks for v in b.ops
-                  if (t := self.builder(v)) is not None and t[1] == cls}
+        starts = set()
+        for v in (v for b in self.f.blocks for v in b.ops):
+            if (t := self.builder(v)) is not None:
+                starts |= {self.frame(t[0])} if t[1] == cls else set()
+            if (cal := self.callee_of(v)) is not None and v.op == "call":     # a call's result is of the class of what takes it
+                member = cal.cls is not None and not cal.static
+                if member and cal.cls == cls and v.a:
+                    starts.add(self.frame(v.a[0]))
+                starts |= {self.frame(x) for x, p in zip(v.a[member:], cal.params) if p in (f"const {cls}&", f"{cls}&", f"{cls}&&")}
+                if cal.ret == cls and v.sret is not None:
+                    starts.add(self.frame(v.sret))
         for at in sorted(x for x in starts if x is not None):
             self.relive_slot(at, size)
 

@@ -44,8 +44,12 @@ from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
 from lift.equals import EQUAL, equals  # noqa: E402
 from lift.fors import fors  # noqa: E402
+from lift.newarrays import with_arrays  # noqa: E402
+from lift.outcomes import dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.posts import posts  # noqa: E402
+from lift.safestrings import with_strings  # noqa: E402
+from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.refs import CLASS, COUNT  # noqa: E402
@@ -363,6 +367,16 @@ def lift(addr: int, opts=None):
             GRAPHS[:] = key, f, e.shape
         try:
             r = e.run()
+            if opts.get("outcomes", True):
+                r = r[0], dropped(passed(scoped(r[1]), e.offsets))
+            if f.tables and opts.get("copied_cases", True):
+                r = r[0], with_cases(r[1], f.tables)
+            if opts.get("strings", True):
+                r = with_strings(*r, ENV.data_names)
+            if opts.get("jobs", True):
+                r = with_steps(*r)
+            if opts.get("arrays", True):
+                r = with_arrays(*r)
             if e.owned and "typed" not in opts and ENV.typable(addr, opts.get("plain")):
                 opts["typed"] = True    # what these compile to shows that it isn't `void*` (lift/owners.py)
                 continue

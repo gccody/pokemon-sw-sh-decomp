@@ -4902,6 +4902,34 @@ References and what's made to be held by one:
   test before a loop that returns what the loop's end returns is the loop's own:
   a `while`. `v0 + 1` made before the call that gets `v0` is `f(v0++)`.
 
+- **Pia's results in scopes** (`tools/lift/outcomes.py`, off with `{"outcomes": False}`). A result that's only returned
+  when it's an error is built in the caller's place for it (`mov x8, x19`) if every `return` in its scope returns it:
+  `{ Unk_165e060 r(f()); if (r.m_Value != 0) { return r; } }`. The lifter saw one variable without a first value, which the
+  class doesn't have. A result that nothing reads is in a block of its own: where its life ends after what two arms do
+  alike, LLVM doesn't share that. A copy used once whose place on the stack a later one has is a temporary: `if
+  (Unk_165e060(*p) == Unk_165e060Value<0xc406>())`.
+- **Pia's arrays** (`tools/lift/newarrays.py`, off with `{"arrays": False}`). Memory from the current heap where a loop makes
+  each element is one inline function: the size is computed after the heap is asked for, and memory is tested before the count.
+- **Cases with the same statements** (off with `{"copied_cases": False}`). clang makes a jump table of four runs of values
+  or more. A table with fewer was one of cases whose copies were merged after (`case 5:`, `case 7:` and `case 8:` alike): each
+  is written with its own.
+- **A Pia job's next step** (`tools/lift/steps.py`, off with `{"jobs": False}`). `SetStep(&Job::Next, "Job::Next")`
+  is inline: a member function's pointer at 0x30 and its name at 0x40, one call for each way the function goes on. As three
+  stores wherever the lifter found them only the straight ones matched. Where paths choose the function, its address is
+  `Unk_MethodAddress(&Job::Next)`, a member function's pointer read as its first word. A time compared with the jobs' clock is an inline
+  function too, with the time by reference: the clock's pointer, then the time, then the tick are read.
+- **pead's strings for a call** (`tools/lift/safestrings.py`, off with `{"strings": False}`). `f(5, "pia nex heap")`
+  makes a `pead::SafeStringBase<char>` on the stack: a store of its vtable's address and one of the text's.
+- **More small changes of a text** (`tools/lift/edits.py`): what follows a loop at the test that leaves it or the other
+  way round (also with the tests around it as guards), and the constants that the last `if` returns in a variable.
+- **NEX's result codes** (`lib/nex/include/nn/nex/Unk_15bbc10.h`). A code passed by value is built in its parameter's copy:
+  the setter's placeholder names the parameter's class, which the header derives from the code's.
+- **`x8` over a loop.** The caller's place for a result can be used after a loop that doesn't touch `x8`; it's read there
+  as before the loop.
+- **A static flag** (by hand so far). `ldrb w8, [flag]; tbz w8, #0` with the other way at the function's end is a file's own
+  `static bool` that only gets one value besides its first: LLVM made it an `i1`. In place of `extern u8` and `& 1` the text
+  needs the flag's definition and the function that sets it, i.e. the whole file.
+
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose
 placeholder name has fewer parameters than their code reads (`argument x1 not in

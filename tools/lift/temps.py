@@ -72,6 +72,10 @@ REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it ou
 KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
          REGISTERED: Known("unsorted/registry/Unk_236d228.h", 8, {}),
          NEX_STRING: Known("nn/nex/String.h", 0x28, {(8, 1): "m_buf[0]", (0x18, 8): "m_ptr", (0x20, 8): "m_capacity"})}
+# NEX's result code, by value: a setter's placeholder has another name for its class
+CODE, CODE_TAKEN = "Unk_15bbc10", "Unk_15bbd10_arg1"
+KNOWN |= {c: Known(f"nn/nex/{h}.h", 0x18, {(0, 4): "m_code", (8, 8): "m_file", (0x10, 4): "m_line"})
+          for c, h in ((CODE, CODE), (CODE_TAKEN, "Unk_15bbd10"))}
 VARIANT = "_ZN2nn3err18ErrorResultVariantC1Ev"
 ASSIGN = "_ZN2nn3err18ErrorResultVariantaSERKNS_6ResultE"
 
@@ -361,6 +365,8 @@ class Temporaries:
                     done = True
                     if s.term[0] == "goto" and len(s.ops) <= 4 and s.succ[0] is not s and not self.dominates(s.succ[0], s):
                         self.unmerge(s)
+        if done:
+            self.chained()
         work = list(self.f.blocks)
         while work:
             b = work.pop()
@@ -387,6 +393,20 @@ class Temporaries:
                 ends.append(p)
         self.f.blocks.remove(b)
         return ends
+
+    def chained(self):
+        """Each block and the only one that goes there as one, also when it was read before that one: its values are
+        numbered after them then."""
+        for a in self.f.blocks:
+            b = a.succ[0] if a.term[0] == "goto" else None
+            if b is None or b is a or b.pred != [a] or b.phis or not (a.ops and b.ops) or a.ops[-1].n < b.ops[0].n:
+                continue
+            vs = sorted((v for v in self.f.vals() if v.blk is b), key=lambda v: v.n)
+            for k, v in enumerate(vs):
+                n = a.ops[-1].n + (k + 1) / 4096
+                self.taken |= {n} if v.n in self.taken else set()
+                v.n = n
+        self.merge_chains(clean=False)
 
     def shared_call(self, b):
         """The call in the block b, which several paths share, that takes an object each of them built, None without one.
@@ -711,6 +731,9 @@ class Temporaries:
         if not self.slots and not any(self.imported(v) == ASSIGN or v.op in ("make", "pick", "release") or v.op == "call" and (
                 v.sret is not None or self.copies(v) or self.constructs(v) or self.takes_copy(v)) for b in self.f.blocks for v in b.ops):
             return
+        if any(self.imported(v) == ASSIGN for b in self.f.blocks for v in b.ops):
+            self.chained()          # a result's constructor in one block with what copies it
+            self.order()
         if self.split_tails():
             self.order()
             self.merge_chains(clean=False)
@@ -891,8 +914,9 @@ class Temporaries:
         if how is None:
             return
         f = x.imm[0]
+        makes = CODE if how[1] == CODE_TAKEN else how[1]
         mine = [v for v in b.ops if (t := self.builder(v)) is not None and t[0] is x
-                or how != "any" and how[0] == "value" and self.constructs(v) == how[1] and self.resolve(v.a[0]) is x]
+                or how != "any" and how[0] == "value" and self.constructs(v) == makes and self.resolve(v.a[0]) is x]
         before = [m for m in mine if m.n < c.n]
         if not before:
             return
@@ -930,6 +954,7 @@ class Temporaries:
         if new:
             e = Val("temp", m.a[1:], 8, (k, "construct", m.imm), blk=m.blk)
             e.n, e.pc = m.n, m.pc
+            self.coded |= k == CODE_TAKEN
         else:
             e = self.expression(m)
         if e.op == "temp" and e.imm[0] == REF and how != "any":

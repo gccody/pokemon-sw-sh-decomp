@@ -27,7 +27,7 @@ from .held import HELD, LOCK_IF, LOCK_KNOWN, LOCK as LOCK_WITH
 from .locks import LOCK
 from .codes import RESULT_CODE, Codes
 from .refs import CLASS, COPIED, COUNT, COUNTED, REF, RELEASE, RETAIN
-from .members import MEMBER
+from .members import METHOD_ADDRESS, MEMBER
 from .bitreads import READ
 from .pairs import Pairs
 from .hashes import BASIS, HASH
@@ -47,7 +47,7 @@ from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
 from .strings import STRING, METHODS as STRING_METHODS
 from .tables import Accessors
-from .temps import BUILD, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, provided, unbuilt
+from .temps import BUILD, CODE, CODE_TAKEN, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, provided, unbuilt
 from .titles import TITLED, Titles
 from .untailed import Results
 
@@ -118,7 +118,7 @@ BLOCK2 = "template <u32 N> struct Unk_Block2 { u16 words[N / 2]; };"
 BLOCK1 = "template <u32 N> struct Unk_Block1 { u8 bytes[N]; };"
 HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_PassAll": PASS_ALL, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_ByValue": BY_VALUE, HOLDS: FUNCTION_OF, "Unk_Assign": ASSIGN, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Block2": BLOCK2, "Unk_Block1": BLOCK1, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
-           "Unk_Member": MEMBER, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
+           "Unk_Member": MEMBER, "Unk_MethodAddress": METHOD_ADDRESS, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ}
 
 
 COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
@@ -1459,7 +1459,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def is_known(self, name) -> bool:
         """Whether a class is used as a header has it."""
-        return name in KNOWN and (name != NEX_STRING or self.shape.nexes)
+        return name in KNOWN and (name != NEX_STRING or self.shape.nexes) and (name not in (CODE, CODE_TAKEN) or self.shape.coded)
 
     def known_field(self, s, off, size):
         """The field's name in a class that's defined as it is."""
@@ -1788,6 +1788,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             return (nm, 16, "u32*") if nm in self.lengths else (f"&{nm}", 15, self.types[nm] + "*")
         if op in ("got", "addr") and self.data(v.imm)[0] == "func":
             cal = self.env.callee(v.imm)
+            if cal.cls and not cal.static and not cal.kind and cal.decl is None:
+                self.helpers.add("Unk_MethodAddress")      # the first half of a pointer that paths choose
+                self.callees.setdefault(v.imm, (cal, cal.ret or "void"))
+                return f"Unk_MethodAddress(&{cal.cls}::{cal.name})", 16, "u64"
             if cal.cls or cal.kind or cal.decl is not None:
                 raise LiftError("address of a member")
             self.callees.setdefault(v.imm, (cal, "void"))
@@ -4027,7 +4031,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 out[i] = "u8"
                 continue
             uses = [w for u in v.uses for w in (u.uses if u.op == "trunc" and u.w == 4 else [u])]
-            if not all(u.op == "and" and u.a[1].op == "const" for u in uses):
+            if t == "u32" and (k := self.low_bits(v)):
+                out[i] = k
+                continue
+            if not uses or not all(u.op == "and" and u.a[1].op == "const" for u in uses):
                 continue
             masks = [u.a[1].imm for u in uses]
             size = next((k for k in (8, 16) if max(masks) < 1 << k), None)
@@ -4037,6 +4044,27 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     for u, m in zip(uses, masks)):
                 out[i] = f"u{size}"
         return out
+
+    def low_bits(self, v):
+        """u8 or u16 where a parameter's uses read that many bits alone and one of them zero-extends it to 64 bits (of
+        a word's low bits clang masks the word) or masks what's added to it (a byte from a range)."""
+        masks = {0xff: "u8", 0xffff: "u16"}
+        kinds, sure = set(), False
+        work = [(u, v, False) for u in v.uses]
+        while work:
+            u, x, moved = work.pop()
+            if u.op in ("trunc", "zext") and u.w in (4, 8) and not moved:
+                work += [(w, u, False) for w in u.uses]
+            elif u.op == "and" and u.a[0] is x and u.a[1].op == "const" and u.a[1].imm in masks:
+                kinds.add(masks[u.a[1].imm])
+                sure |= u.w == 8 or moved
+            elif u.op in ("add", "sub") and u.a[0] is x and u.a[1].op == "const" and not moved:
+                work += [(w, u, True) for w in u.uses]
+            elif u.op == "store" and u.a[1] is x and u.w in (1, 2) and not moved:
+                kinds.add(f"u{u.w * 8}")
+            else:
+                return None
+        return next(iter(kinds)) if sure and len(kinds) == 1 else None
 
     def several_type(self, imm, name):
         """The struct of `n` floats, doubles or vectors that a function returns in registers."""

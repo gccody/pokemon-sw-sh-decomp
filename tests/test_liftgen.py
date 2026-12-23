@@ -11,7 +11,7 @@ import liftgen
 import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, creators, edits, fitted, inserts, search, sigs
+from lift import argblocks, arranged, creators, edits, fitted, inserts, newarrays, outcomes, safestrings, search, sigs, steps
 from lift.equals import equals
 from lift.fors import fors
 from lift.posts import posts
@@ -4545,3 +4545,204 @@ def test_small_changes_climb_to_the_original():
     score, made = climb(lambda e: True)
     assert score == 1.0 and edits.apply(Decls(), func, made)[1] == want
     assert climb(lambda e: False)[0] < 1.0
+
+
+def test_pia_results_in_scopes_of_their_own():
+    r = "nn::pia::Unk_165e060"
+    func = f"""{r} Unk_1(void* a0) {{
+    {r} result;
+    if (g(a0)) {{
+        new (&result) {r}(f(a0));
+        if (result.m_Value != 0) {{
+            return result;
+        }}
+    }}
+    new (&result) {r}({r}Value<0>());
+    return result;
+}}"""
+    assert outcomes.scoped(func) == f"""{r} Unk_1(void* a0) {{
+    if (g(a0)) {{
+        {r} r_0(f(a0));
+        if (r_0.m_Value != 0) {{
+            return r_0;
+        }}
+    }}
+    return {r}Value<0>();
+}}"""
+
+
+def test_pia_results_of_one_place_are_temporaries():
+    r = "nn::pia::Unk_165e060"
+    func = f"""void Unk_1(void* a0) {{
+    {r} l1(*p->result);
+    if (l1 == {r}Value<5>()) {{
+        {r} l3(*p->result);
+        *p->last = l3;
+    }}
+}}"""
+    want = func.replace(f"    {r} l1(*p->result);\n    if (l1 ==", f"    if ({r}(*p->result) ==")
+    assert outcomes.passed(func, {"l1": 0x10, "l3": 0x10}) == want
+    assert outcomes.passed(func.replace("(*p->result);\n        *p->last = l3;", "(5);"), {"l1": 0x10, "l3": 0x20}).count("l1") == 2
+    used = func.replace("*p->last = l3;", "*p->last = l1;")                         # read again: a variable
+    assert outcomes.passed(used, {"l1": 0x10, "l3": 0x10}) == used
+
+
+def test_array_made_in_memory_from_pias_heap():
+    func = """void Unk_1(u32 a1) {
+    void* r0 = operator new(static_cast<u64>(a1) << 7, static_cast<pead::Heap*>(Unk_2()));
+    if (r0 != nullptr && a1 != 0) {
+        u32 v1 = 0;
+        do {
+            new (static_cast<Unk_Stride<0x80>*>(r0) + v1) n::Place();
+            u32 v2 = v1 + 1;
+            v1 = v2;
+        } while (v1 != a1);
+    }
+    self->field_8 = static_cast<Unk_1_Self_8*>(r0);
+}"""
+    decls, text = newarrays.with_arrays(Decls(), func)
+    assert text == """void Unk_1(u32 a1) {
+    n::Place* r0 = Unk_NewArray<n::Place, 0x80>(static_cast<pead::Heap*>(Unk_2()), a1);
+    self->field_8 = reinterpret_cast<Unk_1_Self_8*>(r0);
+}"""
+    assert decls.text().index("struct Unk_Stride") < decls.text().index("Unk_NewArray")
+    other = func.replace("v1 != a1);", "v1 != a2);")
+    assert newarrays.arrays(other) == other
+
+
+def test_results_that_nothing_reads_end_at_once():
+    func = "void Unk_1() {\n    T l0(f());\n    T l1 = g();\n    h();\n    T l2 = g();\n    k(&l2);\n    u32 l3 = g();\n}"
+    assert outcomes.dropped(func) == func.replace("    T l0(f());\n    T l1 = g();", "    {\n        T l0(f());\n        T l1 = g();\n    }")
+
+
+def test_cases_of_a_table_that_clang_merged():
+    func = "void Unk_1() {\n    switch (v0) {\n    case 5:\n    case 7:\n    case 8:\n        f();\n        return;\n    case 6:\n        g();\n        return;\n    default:\n        return;\n    }\n}"
+    got = outcomes.with_cases(func, 1)
+    assert got.count("f();") == 3 and "case 5:\n        f();\n        return;\n    case 7:\n        f();" in got
+    assert outcomes.with_cases(func, 0) == func                                     # tests made these
+    more = func.replace("case 8:\n        f();", "case 9:\n        f();")          # four runs are a table anyway
+    assert outcomes.with_cases(more, 1) == more
+
+
+def test_strings_that_a_call_takes():
+    func = """void Unk_1() {
+    A l0;
+    {
+        new (&l0) Unk_9;
+    }
+    B();
+    {
+        A_ l1;
+        l1.field_8 = "a heap";
+        f(5, *reinterpret_cast<pead::SafeStringBase<char>*>(&l1));
+    }
+}"""
+    got = safestrings.strung(func.replace("A l0", "T_Local40 l0").replace("A_ l1", "T_Local40_ l1"), "Unk_9")
+    assert got == """void Unk_1() {
+    B();
+    {
+        f(5, pead::SafeStringBase<char>("a heap"));
+    }
+}"""
+    other = func.replace("A_ l1", "B_ l1")
+    assert safestrings.strung(other, "Unk_9") == other                              # another object's member
+
+
+STEP = "reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_{}))"
+
+
+def test_a_jobs_next_step():
+    func = f"""bool Unk_1(void* a0) {{
+    self->field_30 = {STEP.format(2)};
+    self->field_38 = 0;
+    self->field_40 = "Job::Next";
+    self->field_58 = p0 + v0;
+    return true;
+}}"""
+    text, used = steps.stepped(func)
+    assert text == f"""bool Unk_1(void* a0) {{
+    self->field_58 = p0 + v0;
+    Unk_SetStep(self, {STEP.format(2)}, "Job::Next");
+    return true;
+}}"""
+    assert [o for o, _ in used] == [0x30]
+    assert steps.stepped(func.replace("Job::Next", "a name")) == (func.replace("Job::Next", "a name"), [])
+    decls, _ = steps.with_steps(Decls(), func)
+    assert "inline void Unk_SetStep(T* job, u64 function, const char* name)" in decls.text()
+
+
+def test_a_jobs_next_step_in_each_arm():
+    a, b = STEP.format(2), STEP.format(3)
+    want = f"""    if (v0 == 1) {{
+        Unk_SetStep(self, {a}, "Job::A");
+    }} else {{
+        Unk_SetStep(self, {b}, "Job::B");
+    }}"""
+    choice = f"""    self->field_30 = v0 == 1 ? {a} : {b};
+    self->field_38 = 0;
+    self->field_40 = v0 != 1 ? "Job::B" : "Job::A";"""
+    arms = f"""    const char* p0;
+    if (v0 == 1) {{
+        self->field_30 = {a};
+        p0 = "Job::A";
+    }} else {{
+        self->field_30 = {b};
+        p0 = "Job::B";
+    }}
+    self->field_38 = 0;
+    self->field_40 = p0;"""
+    for text in (choice, arms):
+        assert steps.stepped("void f() {\n" + text + "\n}")[0] == "void f() {\n" + want + "\n}"
+    member = arms.replace(a, "&Job::A").replace(b, "&Job::B").replace("    self->field_38 = 0;\n", "")
+    assert steps.stepped("void f() {\n" + member + "\n}")[0] == "void f() {\n" + want.replace(a, "&Job::A").replace(b, "&Job::B") + "\n}"
+    chosen = choice.replace(a, "Unk_MethodAddress(&Job::A)").replace(b, "Unk_MethodAddress(&Job::B)")
+    assert steps.stepped("void f() {\n" + chosen + "\n}")[0] == "void f() {\n" + want.replace(a, "&Job::A").replace(b, "&Job::B") + "\n}"
+
+
+def test_a_time_before_the_clocks():
+    text = "    if (v0 && self->field_58 > Unk_27fa890->field_30) {"
+    assert steps.timed(text) == "    if (v0 && Unk_IsBefore(Unk_27fa890, self->field_58)) {"
+    assert steps.timed("    return self->field_58 >= Unk_27fa890->field_30;") == "    return !Unk_IsPast(Unk_27fa890, self->field_58);"
+    other = "    if (Unk_27fa890->field_30 > self->field_58) {"
+    assert steps.timed(other) == other
+
+
+def test_small_changes_of_what_a_loop_leaves_to():
+    loop = """    for (;;) {
+        if (p1 == a1) {
+            return 1;
+        }
+        if (f(p1)) {
+            break;
+        }
+        p1 = p1->n;
+    }
+    g();
+    return 0;"""
+    got = small_changes("u32 Unk_1(T* a0) {\n    if (a0 != nullptr) {\n" + "\n".join("    " + x for x in loop.split("\n")) + "\n    }\n    return 2;\n}")
+    turned = """    for (;;) {
+        if (p1 == a1) {
+            break;
+        }
+        if (f(p1)) {
+            g();
+            return 0;
+        }
+        p1 = p1->n;
+    }
+    return 1;"""
+    assert "u32 Unk_1(T* a0) {\n    if (a0 == nullptr) {\n        return 2;\n    }\n" + turned + "\n}" in got
+
+
+def test_small_changes_keep_a_result_in_a_variable():
+    got = small_changes("u32 Unk_1() {\n    if (f()) {\n        g();\n        return 7;\n    }\n    return 5;\n}")
+    assert "u32 Unk_1() {\n    u32 result = 5;\n    if (f()) {\n        g();\n        result = 7;\n    }\n    return result;\n}" in got
+
+
+def test_parameter_whose_low_byte_is_all_that_counts():
+    # a byte passed on in 64 bits: `and x0, x20, #0xff`, not a word's low bits
+    decls_env = Env(Sig("Unk_1000", ["void*", "u32"]))
+    f = Builder(struct.pack("<3I", 0x92401C28, 0xF9000008, RET), ADDR, decls_env).run()
+    e = Emitter(f, decls_env)
+    e.run()
+    assert e.small_args() == {1: "u8"}

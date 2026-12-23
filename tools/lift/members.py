@@ -3,6 +3,10 @@ from __future__ import annotations
 
 from .ir import Val
 
+METHOD_ADDRESS = """template <typename F>
+inline u64 Unk_MethodAddress(F function) {
+    return *reinterpret_cast<const u64*>(&function);
+}"""
 MEMBER = "template <typename T, typename F> using Unk_Member = F T::*;"
 
 
