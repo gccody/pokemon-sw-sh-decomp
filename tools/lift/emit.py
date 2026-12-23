@@ -26,6 +26,7 @@ from .instances import INDEX, INSTANCE, KEY, REPORT, SEVERAL, TABLE
 from .held import HELD, LOCK_IF, LOCK_KNOWN, LOCK as LOCK_WITH
 from .locks import LOCK
 from .codes import RESULT_CODE, Codes
+from .behind import overloads
 from .refs import CLASS, COPIED, COUNT, COUNTED, REF, RELEASE, RETAIN
 from .members import METHOD_ADDRESS, MEMBER
 from .bitreads import READ
@@ -4840,7 +4841,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             x.items, x.copied, x.size = {0: (8, "void* m_ptr")}, False, 8
         if self.classy or STRING in self.shape.strings.values() or NAME in d.raw or MOVED in d.raw \
                 or self.helpers & {"Unk_Retain", "Unk_Release", "Unk_Counted", "Unk_Copied"}:
-            d.raw["Unk_239a418_Count"] = COUNT
+            d.raw["Unk_239a418_Count"] = COUNT + overloads(self.shape.behind)
         if self.funcs:
             d.includes.add("<functional>")
         if self.cleared:

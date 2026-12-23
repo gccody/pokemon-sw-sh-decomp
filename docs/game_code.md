@@ -5120,6 +5120,9 @@ References and what's made to be held by one:
   new object, stores it and drops the old one is `Unk_Share(slot, p)`; one that drops its own first is
   `Unk_Assign(slot, Ref<X>(...))`. A result's slot that's dropped without being cleared
   gave its reference away: `Ref<X> r0(static_cast<Ref<X>&&>(f()))`.
+- **Counts at another place** (`tools/lift/behind.py`). In a class with a base before gflib3's object the count isn't
+  at +0x48. The lock of a handle says where: it subtracts the interface's place from the interface's address, and the
+  count is 8 bytes before that. What such an `Unk_Lock<T>` returned is counted through an overload of `Unk_CountOf` for T.
 - **Null handles** (`tools/lift/handles.py`, off with `{"handles": False}`). `h ? h->Lock() : Ref<T>()` clears the
   result's slot when `h` is null, and clang copies what follows for that null pointer: its members are accesses near
   zero (`mov w8, #0x60; str w9, [x8]`). The copy is cut off and the null way goes on behind the call.
