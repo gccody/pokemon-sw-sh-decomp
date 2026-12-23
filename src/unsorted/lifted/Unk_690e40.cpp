@@ -23,6 +23,6 @@ struct Unk_2778ab0 {
 };
 
 // 0x7100690e40
-Unk_239a418_Type* Unk_690e40(void*) {
+Unk_239a418_Type* Unk_690e40() {
     return Unk_2778ab0::Unk_GetType();
 }

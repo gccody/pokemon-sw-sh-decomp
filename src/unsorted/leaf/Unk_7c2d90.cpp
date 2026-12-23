@@ -47,7 +47,7 @@ u8 Unk_7c4c70_get(const Unk_7c4c70* self) {
 }
 
 // 0x71007c5070
-void Unk_7c5070() {}
+void Unk_7c5070(void* /*unused*/, u32 /*unused*/) {}
 
 struct Unk_7c5520_88 {
     u8 _0[0x3a7];
@@ -971,7 +971,7 @@ void Unk_7cc070_call(const Unk_7cc070* self, u8 value) {
 }
 
 // 0x71007cc160
-void Unk_7cc160() {}
+void Unk_7cc160(void* /*unused*/, u32 /*unused*/, u32 /*unused*/) {}
 
 struct Unk_7cc3c0 {
     u8 _0[0x168];

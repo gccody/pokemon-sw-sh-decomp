@@ -3349,6 +3349,6 @@ Unk_239f820::~Unk_239f820() {
 }
 
 // 0x710065b030
-Unk_239a418_Type* Unk_65b030(void*) {
+Unk_239a418_Type* Unk_65b030() {
     return Unk_2777828::Unk_GetType();
 }

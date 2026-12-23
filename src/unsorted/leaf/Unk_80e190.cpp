@@ -12,13 +12,8 @@ PKMN_OFFSET_ASSERT(Unk_80e190, field_18, 0x18);
 void Unk_816320(u64, u16, ...);
 
 // 0x710080e190
-void Unk_80e190_call(const Unk_80e190* self,
-                     u32 value,
-                     u64 /*unused*/,
-                     u64 /*unused*/,
-                     u32 arg4,
-                     u32 arg5) {
-    Unk_816320(self->field_18, 0xb9, value & 0xffff, 0xffff0000, arg4, arg5);
+void Unk_80e190_call(const Unk_80e190* self, u32 value) {
+    Unk_816320(self->field_18, 0xb9, value & 0xffff, 0xffff0000);
 }
 
 struct Unk_80e1b0 {
@@ -30,13 +25,8 @@ PKMN_OFFSET_ASSERT(Unk_80e1b0, field_18, 0x18);
 void Unk_816320(u64, u16, ...);
 
 // 0x710080e1b0
-void Unk_80e1b0_call(const Unk_80e1b0* self,
-                     u32 value,
-                     u32 arg2,
-                     u64 /*unused*/,
-                     u64 /*unused*/,
-                     u32 arg5) {
-    Unk_816320(self->field_18, 0xb9, value & 0xffff, arg2, 0xffff0000, arg5);
+void Unk_80e1b0_call(const Unk_80e1b0* self, u32 value, u32 arg2) {
+    Unk_816320(self->field_18, 0xb9, value & 0xffff, arg2, 0xffff0000);
 }
 
 struct Unk_80e1d0 {
@@ -61,13 +51,8 @@ PKMN_OFFSET_ASSERT(Unk_80e230, field_18, 0x18);
 void Unk_816320(u64, u16, ...);
 
 // 0x710080e230
-void Unk_80e230_call(const Unk_80e230* self,
-                     u32 value,
-                     u32 arg2,
-                     u64 /*unused*/,
-                     u64 /*unused*/,
-                     u32 arg5) {
-    Unk_816320(self->field_18, 0xba, value & 0xffff, arg2, 0xffff0000, arg5);
+void Unk_80e230_call(const Unk_80e230* self, u32 value, u32 arg2) {
+    Unk_816320(self->field_18, 0xba, value & 0xffff, arg2, 0xffff0000);
 }
 
 struct Unk_80e250 {
@@ -105,13 +90,8 @@ PKMN_OFFSET_ASSERT(Unk_80e820, field_18, 0x18);
 void Unk_816320(u64, u16, ...);
 
 // 0x710080e820
-void Unk_80e820_call(const Unk_80e820* self,
-                     u64 /*unused*/,
-                     u64 /*unused*/,
-                     u64 /*unused*/,
-                     u32 arg4,
-                     u32 arg5) {
-    Unk_816320(self->field_18, 0xb9, 0x55, 0xffff0000, arg4, arg5);
+void Unk_80e820_call(const Unk_80e820* self) {
+    Unk_816320(self->field_18, 0xb9, 0x55, 0xffff0000);
 }
 
 struct Unk_810a70 {

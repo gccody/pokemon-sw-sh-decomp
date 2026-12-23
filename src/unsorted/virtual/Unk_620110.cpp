@@ -4,10 +4,12 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_59b970(void* self);
 void Unk_634540(void* self);
-void Unk_65b030(void* self);
+Unk_239a418_Type* Unk_65b030();
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_60f060(u64);
@@ -1843,7 +1845,7 @@ public:
 
 // 0x710065aa90
 void Unk_239f770::vf6() {
-    Unk_65b030(this);
+    Unk_65b030();
 }
 
 class Unk_239f7b8 {
@@ -1858,7 +1860,7 @@ public:
 
 // 0x710065abc0
 void Unk_239f7b8::vf5() {
-    Unk_65b030(this);
+    Unk_65b030();
 }
 
 class Unk_239f7f8 {
@@ -1870,5 +1872,5 @@ public:
 
 // 0x710065abd0
 void Unk_239f7f8::vf0() {
-    Unk_65b030(this);
+    Unk_65b030();
 }
