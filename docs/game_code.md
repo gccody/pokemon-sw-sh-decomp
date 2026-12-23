@@ -5296,6 +5296,13 @@ References and what's made to be held by one:
   the count's `vf2` and `vf3` and once without, or `brk #1` for the null one, is `Unk_239a418_Ref<T>(self->field_10).m_ptr->vf14(3)`.
 - **Bytes that virtual functions take** (`{"vargs": "u32"}` or `"bool"`): `ldrb w1, [sp, #0xc]` in front of the call shows a byte, but the
   parameter may be a `u32` or a `bool`: with a `u8` one clang puts the load behind the vtable's.
+- **Counts of an array's elements** (`tools/lift/tallies.py`, `{"tallies": "wide"}`, `"turned"` or `False`). A loop over four or
+  eight elements that counts those with a value is unrolled whole. `mov w10, #2 ; csinc w10, w10, wzr, ne` for the first two
+  is a loop in an inline function (`Unk_CountIf<4, 0x4>(&p->field_98, ...)`): written out, clang makes `mov w10, #1 ; cinc` of
+  it. Where the second element is tested first, the loop is the function's own.
+- **What `vf0()` returns** (`tools/lift/typeslots.py`, off with `{"typeslots": False}`). The first virtual function of gflib3's
+  objects returns an `Unk_239a418_Type*`. From a slot declared as `void*` it takes a cast, and that changes places in
+  a comparison (`cmp x0, x22` for `cmp x22, x0`).
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 - **NEX's station URLs** (`tools/lift/stationurls.py`, off with `{"urls": False}`; `lib/nex/include/nn/nex/StationURL.h`).

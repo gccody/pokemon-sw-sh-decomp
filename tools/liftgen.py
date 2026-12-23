@@ -92,6 +92,8 @@ from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
 from lift.spelled import spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
+from lift.tallies import tallied  # noqa: E402
+from lift.typeslots import typed as typeslots  # noqa: E402
 from lift.uniform import with_uniform  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, OWN, OWN_TEXT, SIZE as VECTOR_SIZE, from_itself, unvector, vector_members  # noqa: E402
 from lift.views import FIND, views  # noqa: E402
@@ -503,6 +505,14 @@ def lift(addr: int, opts=None):
                 r = r[0], fors(r[1])
             if e.shape.headed:
                 e.more.append({"topped": False})
+            if opts.get("typeslots", True):
+                r = typeslots(*r) or r[0], r[1]
+            if opts.get("tallies", True):
+                func, helpers = tallied(r[1], opts.get("tallies", True))
+                if helpers:
+                    r[0].raw |= helpers
+                    r = r[0], func
+                    e.more += [] if "tallies" in opts else [{"tallies": "wide"}, {"tallies": "turned"}, {"tallies": False}]
             if (rows := with_rows(*r)) is not None:
                 if opts.get("rows"):
                     r = rows

@@ -52,6 +52,8 @@ from lift.randoms import with_random
 from lift.sided import with_sided
 from lift.spelled import spelled, spellings
 from lift.wordbits import first_bytes, with_words
+from lift.tallies import tallied
+from lift.typeslots import typed as typeslots
 
 BASE = 0x7100000000
 ADDR = BASE + 0x1000
@@ -7659,3 +7661,43 @@ def test_byte_as_bit_field_of_a_word():
     text = with_words(d, func, [("Unk_1000_Self", 0xC)]).text()
     assert "    u32 field_c : 8, : 24;\n" in text and "Self, field_c, 0xc)" not in text
     assert first_bytes(d, func + "    Unk_2000(&self->field_c);\n") == []
+
+
+def test_unrolled_count_is_a_call_or_a_loop():
+    """clang unrolls a loop over four elements whole; the count's steps are chained."""
+    text = """void Unk_1(void* a0) {
+    Unk_2* self = static_cast<Unk_2*>(a0);
+    u32 v0 = self->field_98;
+    u32 v1 = self->field_9c == 0 ? v0 != 0 : v0 != 0 ? 2 : 1;
+    u32 v2 = self->field_a0 != 0 ? v1 + 1 : v1;
+    f(self->field_a4 != 0 ? v2 + 1 : v2);
+}
+"""
+    out, helpers = tallied(text)
+    assert list(helpers) == ["Unk_CountIf"] and out == """void Unk_1(void* a0) {
+    Unk_2* self = static_cast<Unk_2*>(a0);
+    f(static_cast<s32>(Unk_CountIf<4, 0x4>(&self->field_98, [](const auto& x) { return x != 0; })));
+}
+"""
+    assert "f(Unk_CountIf<4, 0x4>(" in tallied(text, "wide")[0]
+    out, helpers = tallied(text, "turned")
+    assert list(helpers) == ["Unk_Item"] and "    for (u32 i = 0; i < 4; ++i) {\n        if (Unk_Item<0x4>(&self->field_98, i) != 0) {\n" in out
+    # places that aren't evenly spaced, another number, and too few elements
+    for old, new in (("field_a4", "field_a8"), ("field_a0 != 0", "field_a0 != 1"), ("    u32 v2 = self->field_a0 != 0 ? v1 + 1 : v1;\n", "")):
+        assert tallied(text.replace(old, new)) == (text.replace(old, new), {})
+
+
+def test_first_virtual_function_returns_the_type():
+    decls = Decls()
+    decls.structs["Unk_2"] = StructDecl()
+    decls.structs["Unk_2"].virt = {0: "virtual void* vf0();"}
+    text = """bool Unk_1(Unk_2* a0, void* a1) {
+    Unk_239a418_Type* v0 = static_cast<Unk_239a418_Type*>(a0->vf0());
+    return v0 == a1;
+}
+"""
+    out = typeslots(decls, text)
+    assert out.structs["Unk_2"].virt == {0: "virtual Unk_239a418_Type* vf0();"} and "Unk_239a418_Type" in out.types
+    assert decls.structs["Unk_2"].virt == {0: "virtual void* vf0();"}
+    # a use as something else
+    assert typeslots(decls, text.replace("return v0", "u64 n = g(a0->vf0());\n    return v0")) is None
