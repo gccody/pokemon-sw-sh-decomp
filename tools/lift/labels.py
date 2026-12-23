@@ -70,6 +70,7 @@ class Labels:
     def hashed_names(self):
         """Every name built from a literal, as one effect."""
         self.labelled = {}          # frame offset -> the slot
+        self.shown = self.kept_addresses()
         for _ in range(8):
             if not self.split_names():
                 break
@@ -84,6 +85,10 @@ class Labels:
         if self.labelled or any(v.op == "call" and v.sret is not None and not v.snap and self.env.returned(v.imm) == NAME
                                 for b in self.f.blocks for v in b.ops):
             self.returned_names()
+
+    def kept_addresses(self):
+        """The slots whose addresses are stored somewhere."""
+        return {f for b in self.f.blocks for v in b.ops if v.op == "store" and len(v.a) == 2 and (f := self.frame(v.a[1])) is not None}
 
     def narrowed(self, v):
         """v, which a `mov w8, #5` could have set."""
@@ -129,10 +134,14 @@ class Labels:
         i = b.ops.index(v)
         for way in (b.ops[i + 1:], b.ops[:i][::-1]):
             for u in way:
-                if u.op == "load":
-                    continue
-                if u.op != "store" or len(u.a) != 2 or (f := self.frame(u.a[0])) is None:
+                if u.op == "load" or u.op == "make" and u.imm == NAME and self.frame(u.a[0]) != at:
+                    continue        # another name's, too, which clang makes along with this one
+                if u.op != "store" or len(u.a) != 2:
                     break
+                if (f := self.frame(u.a[0])) is None:
+                    if at in self.shown:
+                        break       # it could be the name's own
+                    continue
                 k = f + u.imm[0] - at
                 if k in (8, 0x10, OWNER) and u.imm[1] == 8:
                     got.setdefault(k, u)

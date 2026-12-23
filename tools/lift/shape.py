@@ -30,6 +30,7 @@ from .early import Early
 from .exits import Exits
 from .parts import Parts
 from .flags import Flags
+from .fpwidths import float_results
 from .funcobjs import FunctionObjects
 from .halves import halves
 from .hashes import Hashes
@@ -56,6 +57,7 @@ from .corelocks import CoreLocks
 from .movednames import MovedNames
 from .news import News
 from .nullpaths import NullPaths
+from .nullsecond import null_second
 from .order import arrange, byte_by_byte, carried
 from .blank import blanks
 from .pairs import halves_of
@@ -123,7 +125,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -2903,6 +2905,7 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
                 v.a[1].uses = [u for u in v.a[1].uses if u is not v]
                 v.op, v.a, v.imm = "bit", v.a[:1], (0, v.imm[0] == "ne")
         self.phi_widths()
+        float_results(self)
         self.parts()
         halves_of(self)
         if self.o["halves"]:
@@ -3028,6 +3031,8 @@ class Shaper(Strings, NexStrings, FunctionObjects, Assigns, SeenAs, Closures, Te
             self.empties()
         if self.o["aborts"] is True:
             self.split_aborts()
+        if self.o["null_second"]:
+            null_second(self)
         self.short_circuit()
         if self.o["aborts"] == "late":      # `if (a || b) abort();`
             self.split_aborts()

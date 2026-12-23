@@ -17,6 +17,8 @@ from lift.equals import equals
 from lift.fors import dos, fors, ranges
 from lift.handles import rejoined
 from lift.owned import owned
+from lift.keys import keyed
+from lift.labels import fnv
 from lift.posts import posts
 from lift.ir import Builder, LiftError
 
@@ -75,6 +77,9 @@ class Env:
 
     def callee(self, t):
         return self.callees[t]
+
+    def declared_result(self, t):
+        return None
 
     def signature(self, t):
         return self.callees[t].reads()
@@ -5544,6 +5549,15 @@ def test_type_getter_after_the_class_it_calls():
     assert text.index("struct Unk_40 {") < text.index("Unk_50_Type()")
 
 
+def test_constructor_of_an_unnamed_function(monkeypatch):
+    row = SimpleNamespace(name="")
+    monkeypatch.setattr(liftgen, "ENV", SimpleNamespace(by_addr={0x1230: row}))
+    monkeypatch.setattr(liftgen, "INSTANCES", SimpleNamespace(names={}))
+    monkeypatch.setattr(liftgen.ENV, "structor_names", {}, raising=False)
+    assert liftgen.unnamed_row("_ZN8Unk_1230C2Ev") is row and liftgen.unnamed_row("_Z8Unk_1230v") is row
+    assert liftgen.unnamed_row("_ZN8Unk_1230D2Ev") is None
+
+
 def test_loop_with_its_test_at_the_end():
     text = """    u32 v1 = 0;
     for (;;) {
@@ -5606,3 +5620,57 @@ def test_loop_over_a_flatbuffers_vector_as_a_range():
     return v1;"""
     want = "    u32 v1 = 0;\n    for (u32 v2 = 0; v2 < p0->size(); ++v2) {\n        v1 = v1 + p0->Get(v2)->field_4();\n    }\n    return v1;"
     assert ranges(text) == want
+
+
+def test_null_test_after_a_read_through_the_pointer():
+    # return self->field_10 == a1 && self != nullptr;, whose read comes before the test: ldr ; cmp x0, #0 ; ccmp x8, x1, #0, ne
+    words = [ldr_x(8, 0, 0x10), 0xF100001F, 0xFA411100, onto(0x54000001, 3, 6), str_w(31, 0, 0x18), RET, RET]
+    _, func = lift(words, ["void*", "u64"], {"ret": "void"})
+    assert re.search(r"if \(self->field_10 == a1 && self != nullptr\)|if \(self->field_10 != a1 \|\| self == nullptr\)", func)
+    _, func = lift(words, ["void*", "u64"], {"ret": "void", "null_second": False})
+    assert re.search(r"if \(self [!=]= nullptr", func)
+
+
+def test_result_moved_whole_that_is_a_float():
+    # f32 v = a1 ? self->vf1() : 1.0f; h(); return v;, where vf1's result is moved as a double would be
+    words = [*FRAME_60, 0xFD000FE8, onto(0xB4000001, 6, 12), ldr_x(8, 0, 0), ldr_x(8, 8, 8), 0xD63F0100, 0x4EA01C08, b(2), 0x1E2E1008,
+             bl(13, CALLEE), 0x4EA81D00, 0xFD400FE8, *UNFRAME_60]
+    _, func = lift(words, ["void*", "u64"], callees={CALLEE: Sig("H", [])})
+    assert func.startswith("f32 ") and "f64" not in func
+
+
+def test_hashed_name_made_around_another_store(monkeypatch):
+    # f(self, "some_name_of_12");, where the string object's zero was stored before ++self->field_8
+    monkeypatch.setitem(globals(), "Env", Text)
+    name = named(9)
+    words = [*FRAME_60, name.pop(), ldr_w(9, 0, 8), 0x11000529, str_w(9, 0, 8), *name, 0xAA1303E0, 0x910003E1, bl(20, CALLEE), *dropped(), *UNFRAME_60]
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["void*", "void*"])}}
+    _, func = lift(words, ["void*"], {"ret": "void"}, **env)
+    assert f"Unk_2000(self, Unk_AddressOf({NAMED}));" in func and "vf3" not in func
+
+
+def test_document_key_made_where_it_is_passed():
+    text = """    Unk_1000_Local50 l1;
+    l1.field_0 = 0xaf6345e527a0d8c4;
+    l1.field_8 = "message";
+    l1.field_10 = 7;
+    Unk_1106320_Node l2 = (&l0)->Unk_11063e0(*reinterpret_cast<Unk_112dd40*>(&l1));
+    u64 r0 = Unk_1106cd0(l2, 0);
+    return r0;
+}"""
+    text = text.replace("0xaf6345e527a0d8c4", hex(fnv(b"message")))
+    assert keyed(text) == ("""    u64 r0 = Unk_1106cd0((&l0)->Unk_11063e0(Unk_112dd40("message")), 0);
+    return r0;
+}""", True)
+    # another number than the literal's hash, or a node that's used twice
+    assert keyed(text.replace('"message"', '"massage"')) == (text.replace('"message"', '"massage"'), False)
+    twice = keyed(text.replace("return r0;", "return r0 + (&l2)->Unk_11065b0(0);"))[0]
+    assert '    Unk_1106320_Node l2 = (&l0)->Unk_11063e0(Unk_112dd40("message"));\n    u64 r0 = Unk_1106cd0(l2, 0);' in twice
+    # a loop's test runs again
+    loop = text.replace("u64 r0 = Unk_1106cd0(l2, 0);", "while (Unk_1106cd0(l2, 0)) {}")
+    assert "while (Unk_1106cd0(l2, 0)) {}" in keyed(loop)[0]
+    # a node that an index gave is a variable, or a part of the next statement as well
+    indexed = text.replace("Unk_1106320_Node l2", "Unk_1106320_Node l3 = (&l0)->Unk_1106320(i);\n    Unk_1106320_Node l2").replace(
+        "(&l0)->Unk_11063e0", "(&l3)->Unk_11063e0")
+    assert "    Unk_1106320_Node l3 = (&l0)->Unk_1106320(i);\n" in keyed(indexed)[0]
+    assert '    u64 r0 = Unk_1106cd0((&l0)->Unk_1106320(i).Unk_11063e0(Unk_112dd40("message")), 0);\n' in keyed(indexed, True)[0]

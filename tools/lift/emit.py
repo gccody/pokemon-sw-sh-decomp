@@ -1160,6 +1160,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             elif c.sret is not None:        # one class, whichever object a call's result goes to
                 x = self.struct(c.sret)
                 x.big |= c.sret.op == "sret"
+                if x.named is None and cal.cls and c.imm is not None and self.opts.get("keys", True) and self.env.declared_result(c.imm) == cal.cls:
+                    x.named = cal.cls       # `Node child(...) const;`
                 y = self.sfind(self.in_memory.setdefault(c.imm, x))
                 if x.named is None or y.named in (None, x.named):
                     self.sunion(y, x)

@@ -53,6 +53,7 @@ from lift.nexreads import with_reads  # noqa: E402
 from lift.outcomes import dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
+from lift.keys import HEADER as KEYS, keyed  # noqa: E402
 from lift.posts import posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
 from lift.steps import with_steps  # noqa: E402
@@ -267,6 +268,8 @@ VARIANTS = [
     {"counted": "u64"},
     {"dos": False},
     {"math": False},
+    {"keys": False},
+    {"keys": "chain"},
     {"ranges": False},
     {"posts": True},
     {"unthread": True, "goto": True},
@@ -468,6 +471,8 @@ def lift(addr: int, opts=None):
                 r = with_holders(*r, opts.get("loads", True))
                 if opts.get("members", True):
                     r = with_callables(*r)
+            if opts.get("keys", True):
+                r = with_keys(*r, opts.get("keys") == "chain")
             r = with_vectors(addr, *r) if opts.get("unvector") else r
             r = with_sums(*r) if opts.get("sums") else r
             return edits.apply(*r, opts["edits"]) if opts.get("edits") else r
@@ -616,6 +621,14 @@ def shared_names() -> frozenset[str]:
     return frozenset(out)
 
 
+def with_keys(decls, func: str, chain: bool):
+    """The function with the keys it passes made where it passes them (lift/keys.py)."""
+    func, found = keyed(func, chain)
+    if found:
+        decls.includes.add(KEYS)
+    return decls, func
+
+
 def with_vectors(addr: int, decls, func: str):
     """The function with the vectors it destroys destroyed as such (lift/unvector.py)."""
     prefix = f"Unk_{addr - BASE:x}"
@@ -692,11 +705,12 @@ _TRAP_NX = struct.pack("<I", 0xE7FFDEFE)
 def unnamed_row(symbol: str):
     """The unnamed function a placeholder symbol means: `Unk_<addr>(...)`, one of
     Unk_New's, or a constructor of a class named by its vtable."""
-    m = re.match(r"_Z(?:N7Unk_New)?(\d+)(?=Unk_)", symbol)
+    m = re.match(r"_Z(?:N7Unk_New)?(\d+)(?=Unk_)|_ZN(\d+)(?=Unk_[0-9a-f]+C[12]E)", symbol)    # or the constructor of a class with that name
     if m:                       # cut by its length: the `f` of a first f32 is a hexadecimal digit too
-        m = re.fullmatch(r"Unk_([0-9a-f]+)", symbol[m.end():m.end() + int(m.group(1))])
+        m = re.fullmatch(r"Unk_([0-9a-f]+)", symbol[m.end():m.end() + int(m.group(1) or m.group(2))])
         f = ENV.by_addr.get(int(m.group(1), 16)) if m else None
-        return f if f is not None and not f.name else None
+        if f is not None or not symbol.startswith("_ZN") or symbol.startswith("_ZN7Unk_New"):
+            return f if f is not None and not f.name else None
     a = INSTANCES.names.get(symbol)     # a container's member
     if a is not None:
         f = ENV.by_addr.get(a - BASE)

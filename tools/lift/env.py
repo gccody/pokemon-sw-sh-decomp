@@ -366,6 +366,7 @@ class Env:
         self.data_range = (nso.data.mem_off, nso.data.end + nso.bss_size)
         self.memo = {}
         self.returns = None
+        self.declares = None
         self.helpers = {}           # (helper, class) -> its "address"
         self._creates = {}
         self.plain = set()          # constructors written as plain functions
@@ -732,6 +733,15 @@ class Env:
             self.returns = {int(m[1], 16): m[2] for top in ("src", "lib") for p in (ROOT / top).rglob("*.cpp")
                             for m in self.DEFINED.finditer(p.read_text("utf-8", "replace"))}
         return self.returns.get(addr)
+
+    DECLARED = re.compile(r'^ +// 0x(71[0-9a-f]{8})[^\n]*\n(?: +//[^\n]*\n)*'
+                          r' +(?:static |virtual )*(\w+) [\w~]+\([^;{]*\)[^;{]*;', re.M)
+
+    def declared_result(self, addr: int) -> str | None:
+        """What a member function returns by its declaration in one of this tree's headers."""
+        if self.declares is None:
+            self.declares = {int(m[1], 16): m[2] for p in (ROOT / "src").rglob("*.h") for m in self.DECLARED.finditer(p.read_text("utf-8", "replace"))}
+        return self.declares.get(addr)
 
     # ---- signatures of functions without a name
     SIGNATURES = CACHE / "lift-signatures2.pickle"
