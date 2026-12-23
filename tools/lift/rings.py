@@ -9,7 +9,7 @@ and moves behind what it's compared with."""
 
 def linked(e, t):
     """Whether the struct t is an element: its first words are links to others, and nothing else."""
-    at = {k for k in t.fields if k[0] < 0x10}
+    at = {k for k in t.fields if 0 <= k[0] < 0x10}      # what's before the links is the rest of the element
     if not at or not at <= {(0, 8), (8, 8)} or t.named or t.virt or t.vt or t.ref or 8 in t.sub:
         return False
     return any(x.st is not None and e.sfind(x.st) is t for x in (e.find(t.fields[k]) for k in at))

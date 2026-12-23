@@ -29,6 +29,10 @@ class Members:
                         x.n, v.n, z.n = z.n, x.n, v.n
                     else:
                         x.n, v.n = v.n, x.n     # and its name after it, whichever the compiler stores first
+                elif b.ops[i + 1:i + 2] == [z] and (x := self.name_before(b, i, base, off + 16)) is not None:
+                    run = b.ops[b.ops.index(x):i + 2]
+                    for y, n in zip([v, z, *run[:-2]], [y.n for y in run]):
+                        y.n = n
                 if at is None:
                     b.ops.sort(key=lambda e: e.n)
                     continue
@@ -37,6 +41,18 @@ class Members:
                 v.a, v.imm = [v.a[0], p], (off, 16, False)
                 b.ops.remove(z)
                 b.ops.sort(key=lambda e: e.n)
+
+    def name_before(self, b, i, base, off):
+        """The store of a name at `off`, before the i-th operation with only other stores to the same object between
+        them, whose address is made after the function's: what the source has after the function."""
+        fn = self.resolve(b.ops[i].a[1])
+        for x in reversed(b.ops[:i]):
+            if x.op != "store" or len(x.a) != 2 or self.resolve(x.a[0]) is not base:
+                return None
+            if x.imm[0] == off:
+                y = self.resolve(x.a[1])
+                return x if self.address_of(y) is not None and fn.pc and y.pc and fn.pc < y.pc else None
+        return None
 
     def delegates(self):
         """Four functions stored one after another (a delegate's: call, destroy, move and copy) were stored in

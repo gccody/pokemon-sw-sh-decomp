@@ -12,6 +12,9 @@ import pytest
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift import argblocks, arranged, creators, fitted, inserts, search, sigs
+from lift.equals import equals
+from lift.fors import fors
+from lift.posts import posts
 from lift.ir import Builder, LiftError
 
 
@@ -4425,3 +4428,70 @@ def test_loop_over_a_flatbuffers_vector():
     assert "u64 field_4() const { return GetField<u64>(4, 0); }" in decls
     assert "->begin();" in func and "->end();" in func and re.search(r"\(\*\w+\)->field_4\(\)", func)
     assert "::const_iterator" in func and "reinterpret_cast" not in func
+
+
+def test_member_function_stored_after_its_name():
+    # x0->field_10 = &T::f; x0->field_20 = "name"; x0->field_30 = 0;, stored from the name on: f's address is made first
+    slot = BASE + 0xA000
+    name_first = [0xB0000048, 0xF9400108, 0xF0000009, 0x91010129, str_x(9, 0, 0x20), str_x(31, 0, 0x30), 0xA9017C08, RET]
+    env = {"got": {slot: CALLEE}, "callees": {CALLEE: Sig("Unk_2000", [], cls="Unk_9")}}
+    func = lift(name_first, ["void*"], {"ret": "void"}, **env)[1]
+    assert func.index("field_10 =") < func.index("field_20 =") < func.index("field_30 =")
+    # the name's address first: it was stored first
+    func = lift([0xF0000009, 0x91010129, 0xB0000048, 0xF9400108, *name_first[4:]], ["void*"], {"ret": "void"}, **env)[1]
+    assert func.index("field_20 =") < func.index("field_10 =")
+
+
+def test_names_compared_by_an_inline_function():
+    text = """void* f(void* a0, void* a1) {
+    u64 v0 = 0;
+    for (;;) {
+        u8 v1 = static_cast<u8*>(a0)[v0];
+        if (v1 != static_cast<u8*>(a1)[v0]) {
+            break;
+        }
+        if (v1 == 0 || v0 + 1 >= 0x1c) {
+            return a0;
+        }
+        v0 = v0 + 1;
+    }
+    return nullptr;
+}"""
+    call = "Unk_Equal<0x1c>(reinterpret_cast<const char*>(a0), reinterpret_cast<const char*>(a1))"
+    assert equals(text) == (f"void* f(void* a0, void* a1) {{\n    if ({call}) {{\n        return a0;\n    }}\n    return nullptr;\n}}", True)
+    # an index that's used after the loop isn't the function's own
+    used = text.replace("return nullptr;", "return g(v0);")
+    assert equals(used) == (used, False)
+
+
+def test_loop_whose_first_test_is_its_own():
+    text = """    if (p0 == p9) {
+        return nullptr;
+    }
+    T* p1 = p0;
+    do {
+        T* p2 = p1->field_0;
+        p1 = p2;
+    } while (p1 != p9);
+    return nullptr;"""
+    want = """    T* p1 = p0;
+    while (p1 != p9) {
+        T* p2 = p1->field_0;
+        p1 = p2;
+    }
+    return nullptr;"""
+    assert fors(text) == want
+    for other in (text.replace("p0 == p9", "p0 == p8"), text.replace("    return nullptr;\n    }", "    return p0;\n    }", 1)):
+        assert fors(other) == other
+
+
+def test_variable_that_steps_where_it_is_used():
+    text = """    do {
+        u32 v1 = v0 + 1;
+        if (!f(p0, v0)) {
+            return;
+        }
+        v0 = v1;
+    } while (v0 < 4);"""
+    assert posts(text) == "    do {\n        if (!f(p0, v0++)) {\n            return;\n        }\n    } while (v0 < 4);"
+    assert posts(text + "\n    g(v0);") == text + "\n    g(v0);"

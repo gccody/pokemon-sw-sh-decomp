@@ -4484,6 +4484,9 @@ control flow:
   go. Loads and stores of other members between them follow in the source: the
   scheduler moved them up while it made the addresses (`delegates` in
   `tools/lift/members.py`).
+- A job's name is stored before its function (`str x9, [x0, #0x20]; ...;
+  stp x8, xzr, [x0, #0x10]`) with the function in front of it in the source, if
+  the function's address is made first (`name_before` in the same file).
 - An odd number of zeroed members next to each other is written in order. clang
   pairs them from the bottom and stores the one left over before the pair below
   it (`zeros` in `tools/lift/members.py`).
@@ -4884,6 +4887,13 @@ References and what's made to be held by one:
   it is, which tells the table, field, vector and element, and the tests that clang joined or left out go with the
   accessor: `flatbuffers::GetRoot<T>(p)->field_4()->Get(i)->field_6()`, with a class like flatc's for each table and
   the default value that the code has. A loop over a vector goes by `begin()` and `end()`.
+
+- **Names compared** (`tools/lift/equals.py`, off with `{"equals": False}`). The loop over two
+  names of a fixed size has three ways out. Written in place, clang counts its
+  passes and unrolls it, so it's an inline function: `Unk_Equal<0x1c>(a, b)`.
+- **Loops** (`tools/lift/fors.py`, `{"fors": True}`; `tools/lift/posts.py`, `{"posts": True}`). A
+  test before a loop that returns what the loop's end returns is the loop's own:
+  a `while`. `v0 + 1` made before the call that gets `v0` is `f(v0++)`.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose

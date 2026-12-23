@@ -42,7 +42,10 @@ from lift import arranged, fitted, inserts, search  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.conditions import with_joined  # noqa: E402
+from lift.equals import EQUAL, equals  # noqa: E402
+from lift.fors import fors  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
+from lift.posts import posts  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
 from lift.refs import CLASS, COUNT  # noqa: E402
@@ -222,6 +225,8 @@ VARIANTS = [
     {"members": True},
     {"casts": True},
     {"bottoms": True},
+    {"fors": True},
+    {"posts": True},
     {"unthread": True, "goto": True},
     {"returns": False, "unthread": True, "goto": True},
     {"undup": False, "unthread": True, "goto": True},
@@ -365,6 +370,12 @@ def lift(addr: int, opts=None):
                 r = with_assignments(*r)
             if opts.get("ors"):
                 r = r[0], with_joined(r[1], opts["ors"])
+            if opts.get("posts"):
+                r = r[0], posts(r[1])
+            if opts.get("fors"):
+                r = r[0], fors(r[1])
+            if opts.get("equals", True):
+                r = with_comparisons(*r)
             return with_vectors(addr, *r) if opts.get("unvector") else r
         except LiftError as x:
             if isinstance(x, Twice) and x.at not in opts.get("place", ()):
@@ -408,6 +419,14 @@ def with_assignments(decls, func: str):
             for nm in [nm for nm in decls.structs if nm.startswith("Unk_239a418_Ref<")]:
                 del decls.structs[nm]
                 decls.types.add(nm)
+    return decls, func
+
+
+def with_comparisons(decls, func: str):
+    """The function with the names it compares compared by an inline function (lift/equals.py)."""
+    func, found = equals(func)
+    if found:
+        decls.raw["Unk_Equal"] = EQUAL
     return decls, func
 
 
