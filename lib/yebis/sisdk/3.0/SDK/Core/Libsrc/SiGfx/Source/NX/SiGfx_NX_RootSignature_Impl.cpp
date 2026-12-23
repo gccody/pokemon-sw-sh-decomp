@@ -143,8 +143,14 @@ SiGfxNXRootSignature::SiGfxNXRootSignature(ISiAllocator* pAllocator, SiGfxNXDevi
 // (Round 8: any pointer form of SiCore_Memory.h's delete loop also stops it
 // being inlined into SiCore_Array.h's clear, so the clear's code changes
 // everywhere; the index loop is the one the other deletes need. `(p +
-// i)->~T()` is the same as `p[i].~T()`. The permuter can't reach header
-// code.)
+// i)->~T()` is the same as `p[i].~T()`.)
+// (Round 9: the cause is the inliner. The entry's destructor (cost 170) isn't
+// inlined into the array delete Unk_56de40 (cost 95, one caller) because that
+// would stop the delete being inlined into the clear, so the two are inlined
+// one after the other and InstCombine merges the element's address last, which
+// puts it before the index's increment in the use list LSR follows. The
+// original's order needs the destructor inlined first: a cost of 155 or less,
+// or a second caller of Unk_56de40 for this type. No evidence for either.)
 // 0x7100556db0 (D2), 0x7100556fb0 (D0)
 SiGfxNXRootSignature::~SiGfxNXRootSignature() {
     field_28.Unk_FreeAll();

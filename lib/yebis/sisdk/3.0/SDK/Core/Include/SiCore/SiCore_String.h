@@ -28,7 +28,12 @@ template <class T>
 class SiString {
 public:
     // the kernel's allocator for a null one (inline in every caller)
-    explicit SiString(ISiAllocator* pAllocator = nullptr)
+    // (a constructor of its own without one: with a constant null here the
+    // zeroes are one memset, as the FreeType face's constructor shows)
+    SiString() : m_pAllocator(nullptr), m_pBuffer(nullptr), field_10(0), field_18(0), field_20(0), field_28(0) {
+        m_pAllocator = Unk_4bc690() != nullptr ? Unk_4bc690() : Unk_4bc640();
+    }
+    explicit SiString(ISiAllocator* pAllocator)
         : m_pAllocator(pAllocator), m_pBuffer(nullptr), field_10(0), field_18(0), field_20(0), field_28(0) {
         if (m_pAllocator == nullptr) {
             m_pAllocator = Unk_4bc690() != nullptr ? Unk_4bc690() : Unk_4bc640();

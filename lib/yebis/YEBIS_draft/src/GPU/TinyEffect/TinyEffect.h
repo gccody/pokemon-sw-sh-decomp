@@ -189,12 +189,17 @@ PKMN_SIZE_ASSERT(Unk_TinyEntry, 0x100);
 struct Unk_TinyProgram {
     Unk_TinyProgram(CTinyEffect* effect) : field_0(effect), field_8(""), field_18(false) {
         field_20 = "";
+        Unk_ClearCode();
         field_30.field_0 = nullptr;
         field_30.field_8 = nullptr;
         field_30.field_10 = nullptr;
         field_48 = 0;
         field_4c = 0;
         field_50 = 0;
+    }
+    // a function of its own: its two stores are one memset before they are
+    // inlined, which keeps them in front of the constructor's
+    void Unk_ClearCode() {
         field_58 = nullptr;
         field_60 = nullptr;
     }

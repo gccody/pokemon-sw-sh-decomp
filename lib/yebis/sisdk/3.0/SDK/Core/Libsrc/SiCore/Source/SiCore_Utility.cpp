@@ -219,45 +219,35 @@ void* Unk_4c9380(void* dst, const void* src, size_t size) {
     return memcpy(dst, src, size);
 }
 
-// Whether a starts with b, with case or without (placeholder name).
-static inline bool Unk_MatchRest(const char* a, const char* b, bool caseSensitive) {
-    for (;;) {
-        u8 cb = *b;
-        if (!caseSensitive) {
-            cb = toupper(cb);
+// Whether a starts with b (placeholder names).
+static inline bool Unk_StartsWith(const char* a, const char* b) {
+    for (size_t i = 0; b[i] != 0; i++) {
+        if (a[i] != b[i]) {
+            return false;
         }
-        if (cb == 0) {
-            return true;
-        }
-        u8 ca = *a;
-        if (!caseSensitive) {
-            ca = toupper(ca);
-        }
+    }
+    return true;
+}
+
+static inline bool Unk_StartsWithNoCase(const char* a, const char* b) {
+    u8 cb = toupper(*b);
+    while (cb != 0) {
+        u8 ca = toupper(*a);
         if (ca != cb) {
             return false;
         }
         a++;
         b++;
+        cb = toupper(*b);
     }
+    return true;
 }
 
 // 0x71004c99a0: where sub is in a string from start on, with case or without
 // (-1: nowhere)
-// NON_MATCHING: three instructions. Before the case-sensitive comparison's
-// loop the original copies its two pointers ahead of the test for the end of
-// sub, in the same block; here they're in a preheader of their own after it
-// (PHI elimination splits that edge: -disable-phi-elim-edge-splitting moves
-// them, among much else). Tried: the helper's tests in other orders, both
-// characters read first, a result variable, index loops, `&buffer[i] + 1`,
-// the helper not static or returning int, the match nested, `return i`.
-// What decides it: the inner loop's empty preheader falls through to the
-// loop here, so Early Tail Duplication keeps it; in the original it doesn't
-// (the copies land in the test's block, as when a block comes between the
-// two in the IR's order: see SiPool<SiGfxFreeTypeGlyph>::Unk_4be7d0, the
-// other way round). Also tried: the increments before the compare, the loop
-// written with for-init pointers or an index, a case-sensitive helper of its
-// own (for/while forms), two outer loops, the case tests as ternaries.
-// (Round 8: the permuter, 600 s, 5k compiles: nothing.)
+// The two cases are loops of their own, and the comparison with case goes by
+// index: only then does the block before its loop end up in the one that tests
+// for sub's end.
 s64 Unk_4c99a0(const SiSDK3::SiString<char>* self, const char* sub, size_t start, bool caseSensitive) {
     s64 result = -1;
     size_t length = self->field_10;
@@ -275,14 +265,18 @@ s64 Unk_4c99a0(const SiSDK3::SiString<char>* self, const char* sub, size_t start
         return result;
     }
     const char* buffer = self->m_pBuffer;
-    for (size_t i = start; i < length; i++) {
-        u8 c = buffer[i];
-        if (!caseSensitive) {
-            c = toupper(c);
+    if (caseSensitive) {
+        for (size_t i = start; i < length; i++) {
+            if (static_cast<u8>(buffer[i]) == first && Unk_StartsWith(buffer + i + 1, sub + 1)) {
+                return i;
+            }
         }
-        if (c == first && Unk_MatchRest(buffer + i + 1, sub + 1, caseSensitive)) {
-            result = i;
-            break;
+    } else {
+        for (size_t i = start; i < length; i++) {
+            u8 c = toupper(buffer[i]);
+            if (c == first && Unk_StartsWithNoCase(buffer + i + 1, sub + 1)) {
+                return i;
+            }
         }
     }
     return result;
@@ -523,14 +517,9 @@ static inline void Unk_StringMove(SiSDK3::SiString<char>* self, size_t dst, size
 
 // 0x71004ca0b0: replaces every from in a string by to, between start and end
 // (0: the string's end)
-// NON_MATCHING: the backward loop and registers. The original loads each node
-// through a phi of addresses (&m_pTail at the entry, the decrement's select
-// in the latch), which late SimplifyCFG makes by sinking the two loads into
-// the header; here LICM hoists &m_pBuffer into the preheader after the tail's
-// load, so the loads aren't sunk (with any m_pBuffer access before the loop
-// they are). toLength and the difference also swap callee-saved registers.
-// (Round 8) The node's step written first in a do-while (`node = node ?
-// node->m_pPrev : found.m_pTail`) is worse (149 lines).
+// The backward loop writes through a reference to the buffer pointer: that
+// puts the pointer's address ahead of the loop, and lets the loads of the first
+// node and of each next one become one load in the loop's header.
 void Unk_4ca0b0(SiSDK3::SiString<char>* self, const char* from, const char* to, size_t start, size_t end,
                 bool caseSensitive) {
     if (end == 0) {
@@ -561,9 +550,10 @@ void Unk_4ca0b0(SiSDK3::SiString<char>* self, const char* from, const char* to, 
     if (toLength < fromLength) {
         s64 offset = 0;
         for (SiSDK3::SiLinkedList<size_t>::Node* node = found.m_pHead; node != nullptr; node = node->m_pNext) {
+            size_t current = self->field_10;
             size_t at = node->m_value + offset;
             size_t src = at + fromLength;
-            size_t rest = self->field_10 - src;
+            size_t rest = current - src;
             size_t dst = at + toLength;
             Unk_StringMove(self, dst, src, rest);
             if (rest == 0) {
@@ -571,11 +561,12 @@ void Unk_4ca0b0(SiSDK3::SiString<char>* self, const char* from, const char* to, 
                 self->field_10 = dst;
             }
             memcpy(self->m_pBuffer + at, to, toLength);
-            offset += diff;
+            offset = offset + toLength - fromLength;
         }
         self->m_pBuffer[newLength] = 0;
     } else {
         s64 offset = diff * (count - 1);
+        char*& buffer = self->m_pBuffer;
         size_t last = self->field_10;
         SiSDK3::SiLinkedList<size_t>::Node* node = found.m_pTail;
         for (;;) {
@@ -583,7 +574,7 @@ void Unk_4ca0b0(SiSDK3::SiString<char>* self, const char* from, const char* to, 
             size_t src = at + fromLength;
             size_t dst = at + offset;
             Unk_StringMove(self, dst + toLength, src, last - src);
-            memcpy(self->m_pBuffer + dst, to, toLength);
+            memcpy(buffer + dst, to, toLength);
             if (dst + toLength >= length) {
                 self->m_pBuffer[newLength] = 0;
             }

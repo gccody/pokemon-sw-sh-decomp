@@ -6881,22 +6881,16 @@ static inline bool Unk_428030_A(s32 format) {
     }
 }
 
+// whether a format is a floating-point one (inline; every test made before
+// the first is used)
+static inline bool Unk_428030_IsFloat(s32 format) {
+    bool f32 = PPFX::Unk_IsFloat32Format(format);
+    bool f16 = PPFX::Unk_IsFloat16Format(format);
+    bool is26 = format == 26;
+    return f32 || f16 || is26;
+}
+
 // 0x7100428030: whether a format is one of a kind (placeholder)
-// NON_MATCHING: 4 instructions: the 32-bit flag's `eor #1; and` where the
-// original has `bic`, and the return of `format != 26` goes through the
-// result's phi (`cset w8; mov w0, w8`, the original sets w0 directly). What
-// decided the rest: the comparison with 26 made first, at the entry: with
-// it there, `return !is26` can't be folded on the 16-bit edge, which keeps
-// the 16-bit switch a bit test that branches to the shared return (as the
-// original's two `cmp w0, #0x1a`). Before that (19 instructions): the
-// 16-bit test came out as a bitmap lookup returning true. Tried: the 16-bit
-// test nested around the last two tests, `||`, `&`, ternaries, int and u8
-// flags, the tests in other orders. The inline helper that gave
-// 0x7100457f00's bic (both flags into locals, then `f32 || f16 || format ==
-// 26`) gives it here too, but then the 16-bit test folds into a bitmap lookup
-// again (39-44 instructions); composed from Unk_4385e0 it isn't inlined. The
-// original's second `cmp w0, #0x1a` is CodeGenPrepare sinking the entry's
-// compare into the block that uses it.
 bool Unk_428030(s32 format) {
     bool is26 = format == 26;
     if (format == 0) {
@@ -6905,15 +6899,11 @@ bool Unk_428030(s32 format) {
     if (Unk_428030_A(format)) {
         return true;
     }
-    bool f32 = PPFX::Unk_IsFloat32Format(format);
-    bool f16 = PPFX::Unk_IsFloat16Format(format);
-    if (!(f16 || (is26 | f32))) {
-        return false;
+    bool result = false;
+    if (Unk_428030_IsFloat(format) && !Unk_425410_Format(format) && !is26) {
+        result = true;
     }
-    if (Unk_425410_Format(format)) {
-        return false;
-    }
-    return !is26;
+    return result;
 }
 
 namespace PPFX {

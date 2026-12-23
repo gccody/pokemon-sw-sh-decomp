@@ -16,17 +16,6 @@ void Unk_4c5520(char* dst, size_t size, const char* src, s64 count);
 namespace SiSDK3 {
 
 // 0x71004bd0e0, 0x71004bec50, 0x71004bcfa0, 0x71004be3f0
-// NON_MATCHING (0x71004bcfa0, Unk_4bcfa0): two instructions swapped where the
-// first list takes the allocator (a register copy before the stores).
-// Tried: every order of SiDirectLinkedList::Unk_SetAllocator's four stores,
-// its allocator as if/else, a swapped ternary, a local, or assigned then
-// tested; m_pAllocator or field_120 set first.
-// (Round 8: in the IR, JumpThreading has already given each allocator path
-// its own copy of the first list's stores (the allocator's store and a
-// 24-byte memset of the rest), and the second list takes a phi of the
-// argument and the second Unk_4bc640 call. The swap is where the machine
-// scheduler puts the phi's copy (`mov x0, x20`) among those stores. The code
-// is SiCore_Pool.h's, out of the permuter's reach.)
 template bool SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::vf2(size_t count);
 template bool SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::vf5(size_t count);
 template void SiPool<SiFixedHeapAllocator2::MemoryBlockHeader, 16>::Unk_4bcfa0(ISiAllocator* pAllocator);

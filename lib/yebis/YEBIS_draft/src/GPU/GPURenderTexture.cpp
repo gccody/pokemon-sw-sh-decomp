@@ -184,12 +184,6 @@ s32 CRenderTexture::Unk_49ab20(const Unk_49ab20_Desc* desc) {
 
 // 0x710049ad30: a render texture's viewport (0: the whole texture, negative:
 // unchanged). The name is the one GPUPostEffect.h, which calls it, gave it.
-// NON_MATCHING: 1 instruction: the original adds y and field_9c with the
-// operands the other way round (`add w9, w4, w9`; x's add has the load first).
-// Reassociate's canonicalizeOperands puts the argument (lower rank) first; a
-// reload of the field (forwarded by EarlyCSE), a local for the offset and a
-// reference parameter (selects, far worse) don't change that, nor did 600 s
-// of the permuter.
 s32 Unk_49ad30(PPFX::CRenderTexture* self, s32 width, s32 height, s32 x, s32 y) {
     using namespace PPFX;
     if (width == 0)
@@ -237,8 +231,11 @@ s32 Unk_49ad30(PPFX::CRenderTexture* self, s32 width, s32 height, s32 x, s32 y) 
             self->field_88 = 1.0f / static_cast<f32>(self->field_80->field_8);
             self->field_8c = 1.0f / static_cast<f32>(self->field_80->field_c);
         }
-        f32 offsetX = static_cast<f32>(static_cast<u32>(self->field_9c + x));
-        f32 offsetY = static_cast<f32>(static_cast<u32>(y + self->field_9c));
+        // read back through a pointer: Reassociate still sees two loads here,
+        // which decides the operands' order of the two adds
+        const s32* origin = &self->field_5c;
+        f32 offsetX = static_cast<f32>(static_cast<u32>(origin[0] + self->field_9c));
+        f32 offsetY = static_cast<f32>(static_cast<u32>(origin[1] + self->field_9c));
         self->field_90 = self->field_88 * offsetX;
         self->field_94 = self->field_8c * offsetY;
     }

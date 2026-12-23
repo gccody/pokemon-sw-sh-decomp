@@ -706,8 +706,8 @@ static inline f32 Unk_Knee(s32 mode, const f32* params) {
 // NON_MATCHING: the copy of arg1 back to s5 after the knee is made in each of
 // the recursive path's blocks here, in the block they share in the original
 // (and the blocks after it are laid out one block earlier)
-f32 CTextureUtil::Unk_47c090(f32 x, s32 mode, const f32* params, f32 white, f32 limit, f32 count, f32 arg0,
-                             f32 arg1, f32 exposure) {
+f32 CTextureUtil::Unk_47c090(f32 x, f32 white, f32 limit, f32 count, s32 mode, f32 arg0, f32 arg1,
+                             const f32* params, f32 exposure) {
     if (count <= 0.0f) {
         return x;
     }
@@ -721,7 +721,7 @@ f32 CTextureUtil::Unk_47c090(f32 x, s32 mode, const f32* params, f32 white, f32 
         current = x;
         knee = Unk_Knee(mode, params);
     } else {
-        current = Unk_47c090(x, mode, params, white, limit, ceilf(n - 1.0f), arg0, arg1, exposure);
+        current = Unk_47c090(x, white, limit, ceilf(n - 1.0f), mode, arg0, arg1, params, exposure);
         if (current == x || current >= limit) {
             return current;
         }
@@ -772,19 +772,17 @@ static inline f32 Unk_Encode(s32 encoding, f32 x) {
 
 // 0x710047c2f0: Unk_47c090 with the white point encoded as `encoding` and
 // raised to `gamma` (when `threshold` is over 1), in units of `scale`
-// NON_MATCHING: the store of `gamma` and `arg0` to the stack and the copy of
-// `mode` are in each other's order (the parameters' positions were searched;
-// the white point, the tail call or the whole body in an inline function, the
-// encoding test's operands swapped and the divisions reordered don't move it)
+// Where `mode` and `params` stand among the floats, here and in Unk_47c090,
+// decides the entry's copies and s8/s9.
 f32 CTextureUtil::Unk_47c2f0(f32 value, f32 base, f32 scale, s32 encoding, f32 exponent, f32 gamma, f32 threshold,
-                             f32 count, f32 arg0, s32 mode, const f32* params, f32 arg1, f32 exposure) {
+                             f32 count, s32 mode, f32 arg0, f32 arg1, const f32* params, f32 exposure) {
     f32 limit = 1000.0f / scale;
     f32 x = value / scale;
     f32 white = powf(base, exponent);
     if (encoding != -1 && threshold > 1.0f) {
         white = powf(Unk_Encode(encoding, white), gamma);
     }
-    return Unk_47c090(x, mode, params, white, limit, count, arg0, arg1, exposure) * scale;
+    return Unk_47c090(x, white, limit, count, mode, arg0, arg1, params, exposure) * scale;
 }
 
 // clamped to the smallest normal float, and to 1 with `saturate` (inline)
@@ -4932,12 +4930,11 @@ s32 CTextureUtil::Unk_474570(f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0
 // The sixteen coordinates are four vectors built in an initializer (their
 // stores' order), and the third texture's flag is a local after `same` (the
 // order of the last arguments' stores).
-// NON_MATCHING: the same instructions, but the copies of the parameters at
-// the entry come in another order (the original copies x2 and x1 before w5
-// and x4).
-s32 CTextureUtil::Unk_474e70(f32 arg9, f32 arg10, f32 arg11, CRenderTexture* target, Unk_GPUTexture* targetTexture,
-                             CRenderTexture* source0, CRenderTexture* source1, s32 arg20, CRenderTexture* source2,
-                             bool im, const Unk_Vector3* arg19, s32 mode, CRenderTexture* source3,
+// Where the floats stand among the other parameters decides the order of the
+// copies at the entry: `arg10` and `arg11` are not before `arg20`.
+s32 CTextureUtil::Unk_474e70(CRenderTexture* target, Unk_GPUTexture* targetTexture, CRenderTexture* source0,
+                             CRenderTexture* source1, f32 arg9, s32 arg20, CRenderTexture* source2, f32 arg10,
+                             f32 arg11, bool im, const Unk_Vector3* arg19, s32 mode, CRenderTexture* source3,
                              const Unk_Vector3* arg22, const Unk_Vector3* arg23, s32 linear, bool clear) {
     if ((targetTexture != nullptr) == (target != nullptr)) {
         return -6;
@@ -4992,14 +4989,10 @@ s32 CTextureUtil::Unk_474e70(f32 arg9, f32 arg10, f32 arg11, CRenderTexture* tar
 
 // 0x71004784e0: an angle and two scales from a projection's numbers (by
 // `mode`); every output is optional
-// NON_MATCHING: `value` and `arg7` have each other's callee-saved registers
-// (s8/s9); the instructions are otherwise the original's. Storing *valueOut
-// before the other outputs gives the original's registers (the live ranges'
-// lengths decide them) but reorders the stores. Tried: a local power, the ifs
-// in Ghidra's order, `*=`, a named half, commuted operands, `value * -1`;
-// permuter (20 min): no gain.
-s32 Unk_4784e0(s32 mode, f32* angleOut, f32* xOut, f32* yOut, f32* valueOut, f32 angle, f32 aspect, f32 value,
-               f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
+// The integer parameters stand between `value` and `arg7`: the live ranges'
+// lengths decide which of the two gets s8.
+s32 Unk_4784e0(f32 angle, f32 aspect, f32 value, s32 mode, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
+               f32* angleOut, f32* xOut, f32* yOut, f32* valueOut) {
     if (arg3 > 0.0f && arg3 <= 3.14159274f) {
         if (angle >= arg3) {
             if (angle < arg5) {
@@ -5071,7 +5064,7 @@ Unk_Float2 Unk_4786d0(bool flag, const Unk_Float2* position, s32 mode, f32 angle
     f32 fov;
     f32 scaleX;
     f32 scaleY;
-    Unk_4784e0(mode, &fov, &scaleX, &scaleY, &power, angle, aspect, value, arg3, arg4, arg5, arg6, arg7);
+    Unk_4784e0(angle, aspect, value, mode, arg3, arg4, arg5, arg6, arg7, &fov, &scaleX, &scaleY, &power);
     f32 ix = 1.0f / (scaleX + scaleX);
     f32 iy = 1.0f / (scaleY + scaleY);
     f32 sy = 1.0f / iy;
@@ -5159,7 +5152,7 @@ s32 CTextureUtil::Unk_478890(f32 x, f32 y, f32 width, f32 height, f32 u0, f32 v0
     f32 fov;
     f32 scaleX;
     f32 scaleY;
-    Unk_4784e0(mode, &fov, &scaleX, &scaleY, &value, angle, ratio, value, arg11, arg12, arg13, arg14, arg18);
+    Unk_4784e0(angle, ratio, value, mode, arg11, arg12, arg13, arg14, arg18, &fov, &scaleX, &scaleY, &value);
     f32 sx = u1 / (scaleX + scaleX);
     f32 cx = u1 * 0.5f;
     f32 sy = v1 / (scaleY + scaleY);
@@ -6319,10 +6312,10 @@ s32 CTextureUtil::DrawRectGPU_OptoElectronicTransfer(
     const f32* params = &color->field_0[0].field_0;
     f32 curveCount = (powf(64.0f, arg34) - 1.0f) * 0.253968269f;
     s32 encoding = arg28 ? arg29 : -1;
-    f32 white = Unk_47c2f0(arg22, arg36, arg21, encoding, arg24, arg30, arg31, curveCount, arg16, mode, params,
-                           arg17, 1.0f);
-    f32 white2 = Unk_47c2f0(arg21, arg36, arg21, encoding, arg24, arg30, arg31, curveCount, arg16, mode, params,
-                            arg17, 1.0f);
+    f32 white = Unk_47c2f0(arg22, arg36, arg21, encoding, arg24, arg30, arg31, curveCount, mode, arg16, arg17,
+                           params, 1.0f);
+    f32 white2 = Unk_47c2f0(arg21, arg36, arg21, encoding, arg24, arg30, arg31, curveCount, mode, arg16, arg17,
+                            params, 1.0f);
     Unk_47bf10(arg36, white, arg21, mode, params, arg16, arg17, 1.0f);
     Unk_47bf10(arg36, arg22, arg21, mode, params, arg16, arg17, 1.0f);
     f32 top = arg22;
@@ -9694,7 +9687,7 @@ s32 CTextureUtil::Unk_48cc30(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f
         Unk_Float4 half(0.5f, 0.5f, 0.5f, 0.5f);
         Unk_Float4 ones(1.0f, 1.0f, 1.0f, 1.0f);
         Unk_Float4 zeros(0.0f, 0.0f, 0.0f, 0.0f);
-        Unk_474e70(arg11, blur2, blur3, composite, nullptr, blur0, copy, 0, nullptr, true,
+        Unk_474e70(composite, nullptr, blur0, copy, arg11, 0, nullptr, blur2, blur3, true,
                    reinterpret_cast<const Unk_Vector3*>(&half), 0, nullptr, reinterpret_cast<const Unk_Vector3*>(&ones),
                    reinterpret_cast<const Unk_Vector3*>(&zeros), 0, false);
         blurred = composite;
@@ -9702,7 +9695,7 @@ s32 CTextureUtil::Unk_48cc30(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f
     if (targetTexture != nullptr) {
         ::Unk_49e3a0(1, 0, 0, nullptr, nullptr, 0, nullptr, nullptr, 1.0f);
     }
-    s32 result = Unk_474e70(arg11, blur2, blur3, target, targetTexture, blurred, source, arg20, source2, false, arg19,
+    s32 result = Unk_474e70(target, targetTexture, blurred, source, arg11, arg20, source2, blur2, blur3, false, arg19,
                             mode, source3, arg22, arg23, linear, false);
     return result < 0 ? result : 0;
 }

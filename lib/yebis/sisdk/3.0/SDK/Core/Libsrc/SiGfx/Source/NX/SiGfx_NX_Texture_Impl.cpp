@@ -475,15 +475,10 @@ SiGfxNXVolume* SiGfxNXTexture::vf29(s32 level) {
 // slot for the last loop, as in the original). The inner loop has no test of
 // its own for a single level (its guard is the loop's), and the second
 // image's index is a local.
-// NON_MATCHING: two loads: the views' loop's guard (after the two arrays'
-// SetCount) reads the count through the address the phi keeps (`ldr w8,
-// [x21]`) where the original folds it (`ldr w8, [x19, #0x358]`): CodeGenPrepare
-// sinks the address only into blocks where `this` is already used, and here
-// the guard is one block for the SetCount's four exits until it is
-// tail-duplicated after instruction selection. Tried: s32/s64/u64 indices, the
-// count's casts, the flags' order.
+// The reference to the handles' pointer taken before the views' loop is what
+// the loop's guard shows: CodeGenPrepare folds the count's address into that
+// block (`ldr w8, [x19, #0x358]`) only because `this` is used there.
 // 0x71005611d0
-// (Round 8: the permuter, 600 s, 1.7k compiles: nothing.)
 bool SiGfxNXTexture::vf30(Unk_NXTextureDrawContext* pContext) {
     void* commandBuffer = pContext->vf102();
     bool first = field_3e8.m_itemCount == 0;
@@ -491,10 +486,11 @@ bool SiGfxNXTexture::vf30(Unk_NXTextureDrawContext* pContext) {
     if (first) {
         field_3e8.Unk_SetCount(field_348.m_itemCount);
         field_398.Unk_SetCount(field_348.m_itemCount);
+        u64*& handles = field_3e8.m_pData;
         for (s64 i = 0; i < static_cast<s32>(field_348.m_itemCount); i++) {
             field_398.m_pData[i] =
                 field_28->Unk_4fb230(reinterpret_cast<u64>(field_328), reinterpret_cast<u64>(field_348.m_pData[i]));
-            field_3e8.m_pData[i] = nvnDeviceGetImageHandle(Unk_NXDevice(field_28)->vf85(), field_398.m_pData[i]);
+            handles[i] = nvnDeviceGetImageHandle(Unk_NXDevice(field_28)->vf85(), field_398.m_pData[i]);
         }
     }
     SiGfxNXCommandList* pList = nullptr;

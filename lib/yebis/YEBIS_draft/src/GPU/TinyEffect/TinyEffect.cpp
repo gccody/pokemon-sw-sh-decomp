@@ -151,14 +151,6 @@ s32 CTinyEffect::Unk_44afa0() {
 }
 
 // 0x710044b1d0
-// NON_MATCHING: 5 instructions (one short): with the `size_t` index the
-// registers are the original's, but the result's phi is 64-bit (`sub x21`,
-// `mov x21, xzr`, the count's `cbz x22` where the original has `sub w21`,
-// `mov w21, wzr` and a separate 32-bit `cbz w10` before the count's
-// zero-extension). A u32 index (10 instructions: -1 in the result's register
-// and the indices moved into it), s32, the size read in the loop's test, a
-// result variable with `break`, `while`, nested or `continue` forms of the
-// semantic test, and `static_cast<s32>(i)` returns are no better.
 s32 CTinyEffect::Unk_44b1d0(const char* name, bool semantic) {
     if (field_2f1) {
         if (field_328.empty()) {
@@ -183,15 +175,17 @@ s32 CTinyEffect::Unk_44b1d0(const char* name, bool semantic) {
         return middle;
     }
     u32 count = field_328.size();
-    for (size_t i = 0; i < count; i++) {
-        if (field_328[i]->field_8 == name) {
-            return i;
+    u32 i = 0;
+    for (; i < count; i++) {
+        bool found = field_328[i]->field_8 == name;
+        if (!found && semantic) {
+            found = field_328[i]->field_30 == name;
         }
-        if (semantic && field_328[i]->field_30 == name) {
-            return i;
+        if (found) {
+            break;
         }
     }
-    return -1;
+    return i < count ? static_cast<s32>(i) : -1;
 }
 
 // 0x710044b380
@@ -694,10 +688,8 @@ s32 CTinyEffect::CreateSiGfxProgramResources(Unk_TinyPass* pass) {
 // 0x710044c370 (its log lines name it)
 // The shaders' Create() takes the size as a size_t: the zero extension of the
 // 32-bit size is the first of the call's argument copies.
-// NON_MATCHING: the order of the zeros of the path without an effect file
-// (the original: vertexSize, shaderProgram, fragment, vertex, fragmentSize,
-// fragmentCode, vertexCode); the locals' declaration order decides it, and
-// none of the orders tried (270 before the size_t, ~2000 after) gives it.
+// The effect file's code pointers and sizes are locals of their own: the
+// original's two sets of phis have different orders, so different variables.
 s32 CTinyEffect::CreateProgram(Unk_TinyProgram* program) {
     Unk_TinyGfxDevice* device = reinterpret_cast<Unk_TinyGfxDevice*>(field_80);
     const Unk_TFXString& programNames = program->field_8;
@@ -714,34 +706,38 @@ s32 CTinyEffect::CreateProgram(Unk_TinyProgram* program) {
         vertexCodeName = Token(&codes, " \t\n\r", "//", "\"'", -1, -1, -1);
         fragmentCodeName = Token(&codes, " \t\n\r", "//", "\"'", -1, -1, -1);
     }
+    const char* vertexCode = nullptr;
     const char* fragmentCode = nullptr;
+    u32 fragmentSize = 0;
     Unk_TinyShader* vertex = nullptr;
     Unk_TinyShader* fragment = nullptr;
-    Unk_TinyShaderProgram* shaderProgram = nullptr;
-    const char* vertexCode = nullptr;
     u32 vertexSize = 0;
-    u32 fragmentSize = 0;
+    Unk_TinyShaderProgram* shaderProgram = nullptr;
     if (field_348 != nullptr) {
+        u32 vertexDataSize = 0;
+        u32 fragmentDataSize = 0;
+        const char* vertexData = nullptr;
+        const char* fragmentData = nullptr;
         if (field_368 != 6) {
             s32 index = Unk_FindEntry(this, vertexCodeName);
             if (index >= 0) {
                 Unk_TinyEntry* entry = &field_370[index];
                 u32 offset = atoi(entry->field_e0);
-                vertexCode = field_378 + offset;
-                vertexSize = atoi(entry->field_f0);
+                vertexData = field_378 + offset;
+                vertexDataSize = atoi(entry->field_f0);
             }
             index = Unk_FindEntry(this, fragmentCodeName);
             if (index >= 0) {
                 Unk_TinyEntry* entry = &field_370[index];
                 u32 offset = atoi(entry->field_e0);
-                fragmentCode = field_378 + offset;
-                fragmentSize = atoi(entry->field_f0);
+                fragmentData = field_378 + offset;
+                fragmentDataSize = atoi(entry->field_f0);
             }
         }
         vertex = device->vf42(1, nullptr, 0, nullptr);
-        bool vertexCreated = vertex != nullptr ? vertex->vf18(vertexSize, vertexCode, 1) : false;
+        bool vertexCreated = vertex != nullptr ? vertex->vf18(vertexDataSize, vertexData, 1) : false;
         fragment = device->vf42(2, nullptr, 0, nullptr);
-        bool fragmentCreated = fragment != nullptr ? fragment->vf18(fragmentSize, fragmentCode, 1) : false;
+        bool fragmentCreated = fragment != nullptr ? fragment->vf18(fragmentDataSize, fragmentData, 1) : false;
         if (!(vertexCreated & fragmentCreated)) {
             if (vertex != nullptr) {
                 vertex->vf3();
@@ -774,6 +770,10 @@ s32 CTinyEffect::CreateProgram(Unk_TinyProgram* program) {
             PPFX_ERROR("CTinyEffect::CreateProgram(): pSiGfxShaderProgram->Create() failed.\n");
             return -1;
         }
+        vertexCode = vertexData;
+        fragmentCode = fragmentData;
+        vertexSize = vertexDataSize;
+        fragmentSize = fragmentDataSize;
     }
     program->field_30.field_0 = vertex;
     program->field_30.field_8 = fragment;
@@ -789,10 +789,6 @@ s32 CTinyEffect::CreateProgram(Unk_TinyProgram* program) {
 }
 
 // 0x710044c920
-// NON_MATCHING: the order of the local program's zero stores (the original
-// stores field_58/field_60 second, here last); the rest is the same.
-// Every order of the constructor's body gives this one (MemCpyOpt makes it
-// two memsets).
 s32 CTinyEffect::Unk_44c920(const Unk_TFXString& name, const Unk_TFXString& code, u32 arg,
                             Unk_TinyResult objects) {
     if (!(objects.field_0 != nullptr && objects.field_8 != nullptr && objects.field_10 != nullptr &&

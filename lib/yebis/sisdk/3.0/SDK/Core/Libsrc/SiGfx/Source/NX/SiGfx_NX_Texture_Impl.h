@@ -185,7 +185,8 @@ public:
             : field_0(format), field_4(0), field_8(0), field_c(0), field_10(width), field_14(height), field_18(a18),
               field_1c(a1c), field_20(a20), field_24(0), field_28(0), field_2c(0), field_30(a30), field_34(8), field_38(a38), field_3c(0),
               field_40(0), field_44(0), field_50(0), field_54(a54), field_58(0), field_60(a60),
-              field_68(), field_78(1.0f), field_7c(0), field_80(nullptr), field_e8(0),
+              field_68(), field_78(1.0f), field_7c(0), field_80(nullptr), field_88(nullptr),
+              field_b8(nullptr), field_e8(0),
               field_ec(-1), field_f0(-1) {
             field_f4 = Unk_Pair();
             field_fe = false;

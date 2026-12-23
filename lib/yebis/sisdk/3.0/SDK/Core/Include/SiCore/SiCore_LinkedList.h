@@ -29,7 +29,11 @@ public:
 
     // empties the list for another allocator (the kernel's for a null pointer)
     void Unk_SetAllocator(ISiAllocator* pAllocator) {
-        field_8 = pAllocator != nullptr ? pAllocator : Unk_4bc640();
+        if (pAllocator == nullptr) {
+            field_8 = Unk_4bc640();
+        } else {
+            field_8 = pAllocator;
+        }
         m_pHead = nullptr;
         m_pTail = nullptr;
         m_count = 0;

@@ -284,18 +284,6 @@ bool SiGfxNXBuffer::Unk_537df0(const Unk_MakeDesc* desc) {
     return true;
 }
 
-// NON_MATCHING: the failed nvnBufferInitialize sets the result before its
-// test instead of sharing the other failure's block (as in 0x7100537df0),
-// and the heap's flags are read as a byte (ldrb) where the original reads
-// the word.
-// (Round 3: the flags in a u32 local, as a bool, `% 2`, `== 0`; the result in a
-// variable with one exit, nested tests, the initialisation's result in a
-// local: none changes either difference.)
-// (Round 8: the flags in a local, the aligned size computed before the
-// initialisation or after the address, the tests nested: the byte load
-// stays (DAG ReduceLoadWidth narrows it when its only use is the bit test),
-// and the failure's `mov w0, wzr` stays in the block before since that edge
-// isn't split.)
 // 0x7100538090
 bool SiGfxNXBuffer::Unk_538090(const Unk_MakeDesc* desc) {
     void* device = Unk_NXDevice(field_20)->vf85();
@@ -329,6 +317,7 @@ bool SiGfxNXBuffer::Unk_538090(const Unk_MakeDesc* desc) {
     if (desc->field_38 != nullptr) {
         desc->field_38->vf2();
     }
+    s32 storageSize = (static_cast<s32>(total) + alignment - 1) & ~(alignment - 1);
     if (field_108 != nullptr) {
         field_108->vf3();
     }
@@ -337,14 +326,15 @@ bool SiGfxNXBuffer::Unk_538090(const Unk_MakeDesc* desc) {
     if (!Unk_5386d0(&total, &align, desc)) {
         return false;
     }
-    s32 storageSize = (static_cast<s32>(total) + alignment - 1) & ~(alignment - 1);
     nvnBufferBuilderSetStorage(builder, field_108->vf16(), field_120, storageSize);
     if (Unk_nvnBufferInitialize(field_d0, builder) != 1) {
         return false;
     }
     s32 alignedSize = (size + alignment - 1) & ~(alignment - 1);
     field_100 = nvnBufferGetAddress(field_d0);
-    if (!(field_108->field_74 & 1) && desc->field_30 != nullptr) {
+    u32 poolFlags = field_108->field_74;
+    const void* data = desc->field_30;
+    if (!(poolFlags & 1) && data != nullptr) {
         memcpy(nvnBufferMap(field_d0), desc->field_30, desc->field_4);
     }
     field_128 = true;
