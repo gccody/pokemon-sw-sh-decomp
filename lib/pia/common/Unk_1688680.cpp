@@ -82,11 +82,20 @@ void FixedString<N>::vf3() {
 
 // 0x7101688880: FixedString<8>'s deleting destructor
 
+// Copies up to `capacity` characters of `src` and terminates the copy; returns
+// its length.
+inline size_t Unk_1688890_Copy(char* dst, const char* src, size_t capacity) {
+    size_t i = 0;
+    while (*src != '\0' && i < capacity) {
+        *dst++ = *src++;
+        i++;
+    }
+    *dst = '\0';
+    return i;
+}
+
 // 0x7101688890 (FixedString<8>'s): copies a string (1 UTF-8, 2 UTF-16) into
 // the buffer
-// NON_MATCHING: the copy loops are rotated differently: the original tests the
-// first character before its loop and each later one at the loop's end (as in
-// FixedString<256>'s, lib/pia/common/Unk_1655180.cpp).
 template <u32 N>
 Unk_165e060 FixedString<N>::vf5(const void* text, u32 length, u32 encoding) {
     if (text == nullptr || field_10 < length) {
@@ -108,19 +117,13 @@ Unk_165e060 FixedString<N>::vf5(const void* text, u32 length, u32 encoding) {
     }
     u32 size = 0;
     if (encoding == 1) {
-        const char* src = static_cast<const char*>(text);
-        u32 i = 0;
-        while (i < field_10 && src[i] != '\0') {
-            m_Buffer[i] = src[i];
-            i++;
-        }
-        m_Buffer[i] = '\0';
-        size = i;
+        size = Unk_1688890_Copy(m_Buffer, static_cast<const char*>(text), field_10);
     } else if (encoding == 2) {
         const u16* src = static_cast<const u16*>(text);
         u16* dst = reinterpret_cast<u16*>(m_Buffer);
-        u32 i = 0;
-        while (src[i] != 0 && i < field_10 / 4) {
+        size_t capacity = field_10 / 4 * 2;
+        size_t i = 0;
+        while (src[i] != 0 && i * 2 < capacity) {
             dst[i] = src[i];
             i++;
         }
