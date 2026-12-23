@@ -66,9 +66,9 @@ void Unk_40f6e0(const MATRIXT44* m, bool arg1, bool* arg2, f32* left, f32* right
     f32 width = (n + n) / m->field_0[0][0];
     f32 height = (n + n) / m->field_0[1][1];
     f32 x = sign * m->field_0[2][0];
-    f32 y = sign * m->field_0[2][1];
     f32 l = width * (x + 1.0f) * -0.5f;
     f32 r = width * (1.0f - x) * 0.5f;
+    f32 y = sign * m->field_0[2][1];
     f32 bo = height * (y + 1.0f) * -0.5f;
     f32 t = height * (1.0f - y) * 0.5f;
     f32 rx;
@@ -159,9 +159,6 @@ void Unk_40f980(const MATRIXT44* matrix, f32* x, f32* y) {
 // 0x710040f9b0: a perspective projection rebuilt (with Unk_40f8d0's depth
 // range of -1 to 1) from one with a depth range of 0 to 1 (Unk_40f6e0 inlined:
 // its two atanf calls stay, nothing uses them)
-// NON_MATCHING: register allocation only: the left edge's product and the
-// constant -0.5 are in s6 and s7 here, s7 and s16 in the original (and far
-// times -2 in s3, not s6)
 MATRIXT44* Unk_40f9b0(MATRIXT44* out, const MATRIXT44* m, bool flip) {
     bool positive;
     f32 left;
@@ -570,11 +567,7 @@ static const Unk_Float4 Unk_Table2[97] = {
 // so not a function-local static: that would need a guard). The last loop is
 // unrolled only with a pointer induction variable (an indexed one costs the
 // unroller more than its threshold of 300).
-// NON_MATCHING: the inner loop's pointer to the space's maxima: the original
-// keeps it at the maxima's fourth element (the elements at -12, -8, -4); here
-// at the first. The 64-bit index and the three maxima computed before they
-// are stored (all loads first) are the original's; tried for the pointer: an
-// index, a reference, a float pointer, the increment in the body, `while`.
+// The whole element is assigned, the largest one (not worked out yet) as it is.
 static Unk_Float4 s_max[24];
 Unk_Float4 Unk_410450(s32 space) {
     static bool s_initialized;
@@ -587,19 +580,16 @@ Unk_Float4 Unk_410450(s32 space) {
             f32 x = Unk_Table2[i].field_0[0].field_0;
             f32 y = Unk_Table2[i].field_0[1].field_0;
             f32 z = Unk_Table2[i].field_0[2].field_0;
-            Unk_Float4* max = s_max;
-            for (s64 j = 0; j < 24; j++, max++) {
+            for (s64 j = 0; j < 24; j++) {
                 MATRIXT44 m;
                 Unk_4114f0(&m, j);
                 f32 r = x * m.field_0[0][0] + y * m.field_0[1][0] + z * m.field_0[2][0] + m.field_0[3][0];
                 f32 g = x * m.field_0[0][1] + y * m.field_0[1][1] + z * m.field_0[2][1] + m.field_0[3][1];
                 f32 b = x * m.field_0[0][2] + y * m.field_0[1][2] + z * m.field_0[2][2] + m.field_0[3][2];
-                f32 maxR = r > max->field_0[0].field_0 ? r : max->field_0[0].field_0;
-                f32 maxG = g > max->field_0[1].field_0 ? g : max->field_0[1].field_0;
-                f32 maxB = b > max->field_0[2].field_0 ? b : max->field_0[2].field_0;
-                max->field_0[0].field_0 = maxR;
-                max->field_0[1].field_0 = maxG;
-                max->field_0[2].field_0 = maxB;
+                Unk_Float4& max = s_max[j];
+                max = Unk_Float4(r > max.field_0[0].field_0 ? r : max.field_0[0].field_0,
+                                 g > max.field_0[1].field_0 ? g : max.field_0[1].field_0,
+                                 b > max.field_0[2].field_0 ? b : max.field_0[2].field_0, max.field_0[3].field_0);
             }
         }
         Unk_Float4* max = s_max;
@@ -1047,18 +1037,19 @@ MATRIXT44* Unk_411b00(MATRIXT44* out, const Unk_410f90_Point* red, const Unk_410
     return out;
 }
 
+// whether an even count's mode (2) finds the count odd
+static inline bool Unk_IsOddInEvenMode(s32 mode, s32 count) {
+    return mode == 2 && (count & 1) != 0;
+}
+
 // 0x7100411c70: how many levels of a pyramid that shrinks by `base` each
 // level a `size` needs (at most `maxLevels` when that is not negative), the
 // first level's count (odd for mode 1, even for mode 2) and the scale that
 // goes with them
-// The adjustment as an if/else into a local gives the original's `csel ne`
-// and the sample count's product as a local its register.
-// NON_MATCHING: two instructions: the even case's `(mode == 2) & count`
-// (cset; and) is a `csel` of `count & 1` and zero here; written as the `&`,
-// the outer select turns into `csel eq` with the operands swapped. Tried:
-// ternaries, switch, if/else chains, the even case in eleven spellings; in
-// round 8 about forty more (a `bool odd` local with `mode == 2 && odd`: 3
-// instructions; `(mode == 2 ? count : 0) & 1`: the same 2).
+// The adjustment is an if/else into a local: the outer branch survives to the
+// late if-conversion (`csel ne`). That takes the even case's test in an
+// inline function: its `&&` is one `and` of two compares by the time it is
+// inlined, too dear for SimplifyCFG to speculate, and becomes `cset; and`.
 void Unk_411c70(f32 size, f32 ratio, s32 base, s32 mode, s32 maxLevels, s32* outLevels, s32* outCount, f32* outScale) {
     f32 b = static_cast<f32>(base);
     if (ratio > 1.0f && b * ratio >= size) {
@@ -1078,7 +1069,7 @@ void Unk_411c70(f32 size, f32 ratio, s32 base, s32 mode, s32 maxLevels, s32* out
         if (mode == 1) {
             adjust = ~count & 1;
         } else {
-            adjust = mode == 2 ? count & 1 : 0;
+            adjust = Unk_IsOddInEvenMode(mode, count);
         }
         count += adjust;
         bool over = count > base;
@@ -1971,10 +1962,10 @@ void Unk_4141e0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
 }
 
 // 0x71004146f0: Unk_4141e0's body with 15 pairs (thirty-one samples), its
-// loops not unrolled; the sum is taken before the kernel is filled (the loads
-// stay in front of the branch) and position[0] is set after it
-// NON_MATCHING: Unk_414af0's 2 sigma times sigma, and the last tap's load for
-// the sum, which the original reloads in the branch (one register)
+// loops not unrolled
+// The sum is taken in the loop that fills the kernel, as its last statement.
+// NON_MATCHING: Unk_414af0's 2 sigma times sigma: with that factor another
+// value (see there) this is the original.
 void Unk_4146f0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma, f32 x) {
     sigma = fmaxf(sigma, 1e-8f);
     bool scaled = false;
@@ -1999,18 +1990,16 @@ void Unk_4146f0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
     f32 centre = expf(-(t * t * k)) * 0.5f;
     f32 kernel[31];
     f32 position[31];
-    kernel[0] = centre;
     f32 sum = centre;
-    for (s32 i = 0; i < 15; i++) {
-        sum += 2.0f * taps[i];
-    }
+    kernel[0] = centre;
+    position[0] = 0.0f;
     for (s32 i = 0; i < 15; i++) {
         kernel[1 + i] = taps[i];
         position[1 + i] = step * pos[i];
         kernel[16 + i] = taps[i];
         position[16 + i] = -(step * pos[i]);
+        sum += 2.0f * taps[i];
     }
-    position[0] = 0.0f;
     f32 scale = scaled ? 1.0f / (sigma * 2.5066283f) * 2.0f : 1.0f / sum;
     for (s32 j = 0; j < 31; j++) {
         s32 index = 0;
@@ -2106,8 +2095,9 @@ void Unk_414af0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
 
 // 0x7100414be0: seven samples of a Gaussian at 0 and +-1 .. +-3 / `count`, its
 // taps at 0 and +-1 .. +-3 times `x`; Unk_414af0's body with 3 taps a side
-// NON_MATCHING: Unk_414af0's 2 sigma times sigma, which moves the registers
-// of what follows (the sum and the memcpys come out interleaved differently)
+// The sum is taken in the loop that fills the kernel, as its last statement.
+// NON_MATCHING: Unk_414af0's 2 sigma times sigma: with that factor another
+// value (see there) this is the original.
 void Unk_414be0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma, f32 x) {
     sigma = fmaxf(sigma, 1e-8f);
     f32 s = sigma * 2.5066283f;
@@ -2129,6 +2119,7 @@ void Unk_414be0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
     f32 centre = expf(-(t * t * k));
     f32 kernel[7];
     f32 position[7];
+    f32 sum = centre;
     kernel[0] = centre;
     position[0] = 0.0f;
     for (s32 i = 0; i < 3; i++) {
@@ -2136,9 +2127,6 @@ void Unk_414be0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
         position[1 + i] = step * static_cast<f32>(i + 1);
         kernel[4 + i] = taps[i];
         position[4 + i] = -(step * static_cast<f32>(i + 1));
-    }
-    f32 sum = centre;
-    for (s32 i = 0; i < 3; i++) {
         sum += 2.0f * taps[i];
     }
     f32 scale = 1.0f / (scaled ? s : sum);
@@ -2159,8 +2147,9 @@ void Unk_414be0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
 
 // 0x7100414db0: eleven samples of a Gaussian at 0 and +-1 .. +-5 / `count`, its
 // taps at 0 and +-1 .. +-5 times `x`; Unk_414af0's body with 5 taps a side
-// NON_MATCHING: Unk_414af0's 2 sigma times sigma, which moves the registers
-// of what follows (the sum and the memcpys come out interleaved differently)
+// The sum is taken in the loop that fills the kernel, as its last statement.
+// NON_MATCHING: Unk_414af0's 2 sigma times sigma: with that factor another
+// value (see there) this is the original.
 void Unk_414db0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma, f32 x) {
     sigma = fmaxf(sigma, 1e-8f);
     f32 s = sigma * 2.5066283f;
@@ -2182,6 +2171,7 @@ void Unk_414db0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
     f32 centre = expf(-(t * t * k));
     f32 kernel[11];
     f32 position[11];
+    f32 sum = centre;
     kernel[0] = centre;
     position[0] = 0.0f;
     for (s32 i = 0; i < 5; i++) {
@@ -2189,9 +2179,6 @@ void Unk_414db0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
         position[1 + i] = step * static_cast<f32>(i + 1);
         kernel[6 + i] = taps[i];
         position[6 + i] = -(step * static_cast<f32>(i + 1));
-    }
-    f32 sum = centre;
-    for (s32 i = 0; i < 5; i++) {
         sum += 2.0f * taps[i];
     }
     f32 scale = 1.0f / (scaled ? s : sum);
@@ -2212,9 +2199,9 @@ void Unk_414db0(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
 
 // 0x7100415030: fifteen samples of a Gaussian at 0 and +-1 .. +-7 / `count`, its
 // taps at 0 and +-1 .. +-7 times `x`; Unk_414af0's body with 7 taps a side
-// NON_MATCHING: Unk_414af0's 2 sigma times sigma, which moves the registers
-// of what follows; with the kernel filled after the scale (as in its siblings) it is
-// also 32 bytes shorter, so the sum comes first here
+// The sum is taken in the loop that fills the kernel, as its last statement.
+// NON_MATCHING: Unk_414af0's 2 sigma times sigma: with that factor another
+// value (see there) this is the original.
 void Unk_415030(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma, f32 x) {
     sigma = fmaxf(sigma, 1e-8f);
     f32 s = sigma * 2.5066283f;
@@ -2234,13 +2221,9 @@ void Unk_415030(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
     }
     f32 t = x * 0.0f;
     f32 centre = expf(-(t * t * k));
-    f32 sum = centre;
-    for (s32 i = 0; i < 7; i++) {
-        sum += 2.0f * taps[i];
-    }
-    f32 scale = 1.0f / (scaled ? s : sum);
     f32 kernel[15];
     f32 position[15];
+    f32 sum = centre;
     kernel[0] = centre;
     position[0] = 0.0f;
     for (s32 i = 0; i < 7; i++) {
@@ -2248,7 +2231,9 @@ void Unk_415030(u32 count, f32* offsets, f32* weights, bool normalize, f32 sigma
         position[1 + i] = step * static_cast<f32>(i + 1);
         kernel[8 + i] = taps[i];
         position[8 + i] = -(step * static_cast<f32>(i + 1));
+        sum += 2.0f * taps[i];
     }
+    f32 scale = 1.0f / (scaled ? s : sum);
     // the centre, then +1, -1, +2, -2, ...
     for (s32 j = 0; j < 15; j++) {
         s32 index = 0;

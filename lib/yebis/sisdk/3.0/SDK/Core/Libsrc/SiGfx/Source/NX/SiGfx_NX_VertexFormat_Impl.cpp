@@ -112,16 +112,17 @@ void SiGfxNXVertexFormat::Unk_564cd0() {
 // The streams' tables and the elements' checksum, after a change: what slots
 // 17 and 20 end with (inlined in both; the checksum's size shares the
 // sign-extended count with the loop's test only when this is a function of its
-// own)
+// own. The `&` keeps the row's sign extension apart from its load, and with the
+// offset read before the tests it is sunk to the first store, as there.)
 inline void SiGfxNXVertexFormat::Unk_UpdateTables() {
     memset(field_448, 0xff, sizeof(field_448) + sizeof(field_4e8));
     memset(field_628, 0, sizeof(field_628));
     for (s32 i = 0; i < field_3fc; i++) {
         const Unk_Element& element = field_7c[i];
+        u32 format = element.field_8;
+        s32 offset = element.field_10;
         if (element.field_c <= 15) {
-            u32 format = element.field_8;
-            if (format != 0 && element.field_4 <= 15) {
-                s32 offset = element.field_10;
+            if ((format != 0) & (element.field_4 <= 15)) {
                 field_448[element.field_0][element.field_4] = element.field_c;
                 field_4e8[element.field_0][element.field_4] = offset;
                 field_628[element.field_0][element.field_4] = format;
@@ -131,20 +132,7 @@ inline void SiGfxNXVertexFormat::Unk_UpdateTables() {
     field_444 = field_3fc < 1 ? 0 : Unk_4c3410(field_3fc * sizeof(Unk_Element), reinterpret_cast<const u8*>(field_7c));
 }
 
-// NON_MATCHING (and slot 20, which has the same code): 1 instruction: the
-// first of the three stores' row index is sign-extended by a `sxtw` of its
-// own in the original (`ldr w13, [x9, #4]` for the test, `sxtw x13, w13`
-// where the address is computed); here CodeGenPrepare moves the extension to
-// the test's load and it becomes `ldrsw`. The extension's operand is the load
-// in the IR here, so it moves whatever the source order; the original's was
-// something else (a phi?). Tried: the test as `< 16`, as a 64-bit compare, the
-// index in an s32 or s64 local, the row through a pointer.
-// (Round 3: with `(format != 0) & (element.field_4 <= 15)` the extension
-// stays at the address (a `sxtw` of its own), but the stream's load is then
-// scheduled after it: 6 instructions instead of 1, in every order of the
-// stores and with the stream or the row in locals.)
 // 0x7100564ac0
-// (Round 8: the permuter, 600 s, 3.5k compiles: nothing.)
 bool SiGfxNXVertexFormat::vf17(s32 count, const Unk_Element* elements) {
     vf21();
     SiGfxNXDevice* device = field_20;
@@ -178,9 +166,7 @@ bool SiGfxNXVertexFormat::vf19(u32 a1, s32 a2, u32 a3, s32 a4, s32 a5, u32 a6, u
     return true;
 }
 
-// NON_MATCHING: see slot 17 (1 instruction)
 // 0x7100564ee0
-// (Round 8: the permuter, 600 s: nothing.)
 bool SiGfxNXVertexFormat::vf20() {
     field_78 = false;
     UNK_VERTEXFORMAT_OFFSETS();

@@ -1559,3 +1559,55 @@ more variants of the existing source. What decided matches and large drops:
   types, named intermediates, extracted helpers) ran about 30 times for 5 to
   30 minutes each and pointed to one natural fix (0x71005006c0). Its other
   wins needed meaningless temporaries.
+
+### Eighth pass: reading the passes, parameter interleaving, exhaustive orders
+
+- Where a function's float parameters stand among its integer and pointer
+  parameters is free in the ABI, but it decides the order of the copies at
+  the entry and of the arguments at each call, and so the registers. It
+  counts for the callees' lists too (0x7100474e70, 0x71004784e0,
+  0x710047c2f0 together with 0x710047c090). Try it before rewriting a body.
+- `csel ne` with the `if` arm's value second is the late machine
+  if-converter's, so the if/else has to survive SimplifyCFG, which folds one
+  whose arms cost at most two instructions each. A test in an inline `bool`
+  function (`mode == 2 && (count & 1) != 0`) arrives as one `and` of two
+  compares: dear enough, and it becomes `cset; and` (0x7100411c70).
+- A helper with a `bool` mode, unswitched by LLVM, gives one block layout
+  however its loop is written. When only one of the two copies is wrong, the
+  source had two loops, each with its own helper (0x71004c99a0).
+- Order the definitions of a block's locals in every way their dependencies
+  allow, member reads given a local of their own included (`size_t current =
+  self->field_10;` first in 0x71004ca0b0's loop, the kind and the two
+  references in 0x71004b8b50, 0x710040f9b0).
+- `offset = offset + a - b` and `offset += a - b` give the add's operands in
+  different orders (0x71004ca0b0).
+- A reference to a member taken before a loop puts its address there: LICM
+  then has nothing to hoist past the loads that are to be sunk into the
+  header (`char*& buffer = self->m_pBuffer;`, 0x71004ca0b0), and
+  CodeGenPrepare folds other addresses off `this` into that block
+  (0x71005611d0).
+- The same variables give the same phi order at every join: two orders in
+  one function are two sets of locals (0x710044c370).
+- An inline function that only stores zeros is one memset before it is
+  inlined, which keeps it ahead of the caller's own zeros (0x710044c920). A
+  constructor with a constant null argument merges its zeros differently
+  from a constructor without the parameter (0x71004ffd70).
+- `for (; i < n; i++) { bool found = a; if (!found && flag) found = b; if
+  (found) break; } return i < n ? i : -1;` gives 32-bit results per exit that
+  early returns don't (0x710044b1d0).
+- `if (p == nullptr) { x = Default(); } else { x = p; }` and the ternary the
+  other way round schedule the phi's copy differently (0x71004bcfa0).
+- A flag local returned at the end, against early returns, keeps the last
+  test's value apart from the return value's phi (0x7100428030).
+- A whole-element assignment that includes an unchanged component leaves no
+  instruction but moves LSR's base offset for the loop's pointer
+  (0x7100410450).
+- A load repeated in one branch (the others of its series before it) means
+  the sum was the last statement of the loop that fills the arrays: the
+  Gaussians 0x71004146f0 to 0x7100415030, now one source difference away.
+- The Gaussians' last difference, `2 sigma * sigma`'s operand order, needs a
+  second factor that is another value until instruction selection. A second
+  clamp of the raw parameter is one, and eight of the twelve match with it,
+  but nothing shows that the source clamped twice, so it isn't used.
+- A match of a snippet compiled on its own is only a lead: check
+  the function in its real file.

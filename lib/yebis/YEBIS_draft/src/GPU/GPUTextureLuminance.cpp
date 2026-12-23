@@ -553,14 +553,6 @@ static inline CTextureLuminanceManage::Unk_Value Unk_LerpValue(const CTextureLum
 }
 
 // 0x71004b8b50
-// NON_MATCHING: scheduling only (9 instructions): the original computes
-// &field_360 before the second index's remainder and &field_360[i1] after
-// the first's; here both come right after the first. (Round 6: the colour
-// read into a local before the copy, the indices computed one after the
-// other, a reference to the newer luminance before the kind test and the
-// two interpolations of the last call in the order of their loads gave the
-// rest; a pointer to the history, a reference to the older one, the
-// reference before or after the factor: the same.)
 s32 CTextureLuminanceManage::Unk_4b8b50() {
     field_58++;
     s32 result = 0;
@@ -610,16 +602,18 @@ s32 CTextureLuminanceManage::Unk_4b8b50() {
     if (offset1 < 0)
         offset1 = 16;
     s32 i1 = (offset1 + field_50) % 17;
-    f32& luminance1 = field_360[i1];
     f32 t = static_cast<f32>(field_58) / static_cast<f32>(field_74[i1]);
     t = t < 0.0f ? 0.0f : std::min(t, 1.0f);
-    if (field_2c.field_0 == 1) {
-        f32 la = logf(field_360[i2] + 1.17549435e-38f);
+    s32 kind = field_2c.field_0;
+    f32& luminance2 = field_360[i2];
+    f32& luminance1 = field_360[i1];
+    if (kind == 1) {
+        f32 la = logf(luminance2 + 1.17549435e-38f);
         field_60 = expf(Unk_Lerp(la, logf(luminance1 + 1.17549435e-38f), t)) - 1.17549435e-38f;
         f32 lb = logf(field_3a4[i2] + 1.17549435e-38f);
         field_5c = expf(Unk_Lerp(lb, logf(field_3a4[i1] + 1.17549435e-38f), t)) - 1.17549435e-38f;
     } else {
-        field_60 = Unk_Lerp(field_360[i2], luminance1, t);
+        field_60 = Unk_Lerp(luminance2, luminance1, t);
         field_5c = Unk_Lerp(field_3a4[i2], field_3a4[i1], t);
     }
     field_64 = Unk_LerpValue(field_250[i2], field_250[i1], t);

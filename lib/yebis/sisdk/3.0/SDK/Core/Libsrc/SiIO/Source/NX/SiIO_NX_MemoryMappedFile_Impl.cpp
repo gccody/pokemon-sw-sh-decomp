@@ -26,24 +26,6 @@ SiIONXMemoryMappedFile::~SiIONXMemoryMappedFile() {
 }
 
 // 0x710058bab0
-// NON_MATCHING: 2 instructions: the tail's two tests are in the other order.
-// The original branches on the read's comparison first (`cset w0, eq; b.ne
-// ret; tbz w19, #3, ret; mov w0, #1`). Here SimplifyCFG joins the two tests
-// into one `and i1` and Reassociate puts the operand of lower rank first: the
-// mode's test (computed from an argument) ranks below the read's (computed
-// from a call), whatever the source order. The mode's test must stay the one
-// the mode string's 'r' test uses (two uses keep that branch's polarity and so
-// the blocks' layout at the top); a separate `(mode & 8) != 8` gives the
-// tail's order but flips the top. With the mode string's scope ending before
-// `return true` the test stays at all (without it clang folds the two results
-// into one; 38 instructions off). Tried: the tests split, nested, joined
-// either way, `!(a == b)`, a goto, the read as int/u8/size_t.
-// (Round 14: the `and` is already there after the first InstCombine: the
-// scope's returns become selects of the cleanup's destination in the first
-// SimplifyCFG, whatever form the tests have; Reassociate then puts the mode's
-// test first. Also tried: the mode's test as a bool local shared with the 'r'
-// test, `return false` for the failed read, a u8 result.)
-// (Round 8: the permuter, 600 s, 5k compiles: nothing.)
 bool SiIONXMemoryMappedFile::vf5(const char* path, u32 mode) {
     vf6();
     {
@@ -81,9 +63,14 @@ bool SiIONXMemoryMappedFile::vf5(const char* path, u32 mode) {
                 Unk_582d70(field_18);
                 return false;
             }
-            bool read = fread(field_88, field_20, 1, field_18) == 1;
-            if (!(read && (mode & 8) == 8)) {
-                return read;
+            // (tested with `!=` and returned with `==`: the two compares keep the
+            // read's test before the mode's)
+            size_t count = fread(field_88, field_20, 1, field_18);
+            if (count != 1) {
+                return false;
+            }
+            if (!((mode & 8) == 8)) {
+                return count == 1;
             }
         }
     }

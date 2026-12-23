@@ -30,12 +30,6 @@ void Unk_50b590(void* library, void* face);
 namespace SiSDK3 {
 
 // 0x71004ffd70
-// NON_MATCHING: registers only: this keeps the name's buffer's address from
-// the string's construction in x22 for the allocator's change; the original
-// computes it again there (4 bytes).
-// Also tried: the zeroes before or after the allocator's change, the scales
-// in the body, field_20 in the initialiser list, field_18 in the body.
-// (Round 8: the permuter, 600 s: nothing.)
 SiGfxFreeTypeFace::SiGfxFreeTypeFace(ISiAllocator* pAllocator)
     : field_8(nullptr), field_18(nullptr), field_60(nullptr), field_68(0), field_70(pAllocator), field_98(pAllocator, true),
       field_1c0(nullptr), field_1c8(0), field_1cc(0), field_1d0(0), field_1d4(0), field_1d8(0.0f), field_1dc(0.0f),

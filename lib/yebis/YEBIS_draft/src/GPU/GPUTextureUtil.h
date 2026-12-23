@@ -956,8 +956,8 @@ public:
     // time by the fraction of `count`
     // 0x710047c2f0
     f32 Unk_47c2f0(f32 value, f32 base, f32 scale, s32 encoding, f32 exponent, f32 gamma, f32 threshold, f32 count,
-                   f32 arg0, s32 mode, const f32* params, f32 arg1, f32 exposure);
-    f32 Unk_47c090(f32 x, s32 mode, const f32* params, f32 white, f32 limit, f32 count, f32 arg0, f32 arg1,
+                   s32 mode, f32 arg0, f32 arg1, const f32* params, f32 exposure);
+    f32 Unk_47c090(f32 x, f32 white, f32 limit, f32 count, s32 mode, f32 arg0, f32 arg1, const f32* params,
                    f32 exposure);
     // 0x710048d220 (not written yet; placeholder signature)
     s32 Unk_48d220(f32 scale, f32 power, void* target, s32 count, CRenderTexture** sources, const Unk_Float4* colors,
@@ -1360,9 +1360,9 @@ public:
                    Unk_GPUTexture* texture2, Unk_GPUTexture* texture3, bool mc, bool im, const Unk_Vector3* arg19,
                    s32 arg20, s32 mode, const Unk_Vector3* arg22, const Unk_Vector3* arg23, s32 linear, bool arg25,
                    u32 flags);
-    s32 Unk_474e70(f32 arg9, f32 arg10, f32 arg11, CRenderTexture* target, Unk_GPUTexture* targetTexture,
-                   CRenderTexture* source0, CRenderTexture* source1, s32 arg20, CRenderTexture* source2, bool im,
-                   const Unk_Vector3* arg19, s32 mode, CRenderTexture* source3, const Unk_Vector3* arg22,
+    s32 Unk_474e70(CRenderTexture* target, Unk_GPUTexture* targetTexture, CRenderTexture* source0,
+                   CRenderTexture* source1, f32 arg9, s32 arg20, CRenderTexture* source2, f32 arg10, f32 arg11,
+                   bool im, const Unk_Vector3* arg19, s32 mode, CRenderTexture* source3, const Unk_Vector3* arg22,
                    const Unk_Vector3* arg23, s32 linear, bool clear);
     s32 Unk_47d960(f32 arg1, f32 arg2, f32 arg3, f32 arg4, void* arg5, CRenderTexture* target,
                    Unk_GPUTexture* targetTexture, s32 arg8, void* arg9, s32 arg10, bool arg11, bool clear, s32 arg13,
