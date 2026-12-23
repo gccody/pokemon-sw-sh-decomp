@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <nn/nex/Unk_StringMap.h>
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -772,7 +773,6 @@ u32 Unk_1618840_get(const Unk_1618840*);
 void Unk_16182b0(void*, void*);
 void Unk_1618410_call(Unk_1618410*, u16);
 u32 Unk_1616be0_get();
-nn::nex::InetAddress* Unk_15b6dc0(u64);
 void Unk_15e9900(void*, void*);
 Unk_15ed940_Local48 Unk_15b8d60();
 void Unk_15ee350(void*, u64, void*);
@@ -819,8 +819,6 @@ void Unk_1611e60(u64, void*);
 extern "C" int strcmp(const char*, const char*);
 void Unk_1610500(u64, void*);
 void Unk_1610880(u64, void*);
-void Unk_1611190(u64, void*);
-void Unk_1610dd0(u64, void*);
 void Unk_1610970(u64, void*);
 void Unk_15ceec0(void*, nn::nex::PseudoGlobalVariableRoot*);
 extern u8 Unk_27f3828;
@@ -914,7 +912,7 @@ Unk_2451228::Unk_2451228(void* a0, u32 a1, u32 a2, u32 a3) {
     field_68 = 0;
     field_70 = 1;
     field_72 = false;
-    nn::nex::InetAddress* r0 = Unk_15b6dc0(0x90);
+    nn::nex::InetAddress* r0 = static_cast<nn::nex::InetAddress*>(Unk_15b6dc0(0x90));
     if (r0 != nullptr) {
         new (r0) nn::nex::InetAddress();
     }
@@ -1454,9 +1452,9 @@ void Unk_1610880(u64 a0, void* a1) {
     if (p0 != nullptr) {
         p0->vf1();
     }
-    Unk_1611190(reinterpret_cast<u64>(p1_->field_78), p1_->field_80);
-    Unk_1611190(reinterpret_cast<u64>(p1_->field_60), p1_->field_68);
-    Unk_1610dd0(reinterpret_cast<u64>(p1_->field_48), p1_->field_50);
+    reinterpret_cast<Unk_1611190*>(p1_->field_78)->~map();
+    reinterpret_cast<Unk_1611190*>(p1_->field_60)->~map();
+    reinterpret_cast<Unk_1610dd0*>(p1_->field_48)->~map();
     Unk_15b9390(reinterpret_cast<u64>(p1_));
 }
 

@@ -4,9 +4,8 @@
 #include <types.h>
 #include <nn/nex/String.h>
 #include <nn/nex/Unk_15bbc10.h>
-#include <nn/nex/Unk_15bbd10.h>
+#include <nn/nex/Unk_StringMap.h>
 
-struct Unk_15bbd10;
 namespace nn { namespace nex { struct Buffer; } }
 namespace nn { namespace nex { struct ByteStream; } }
 namespace nn { namespace nex { struct Message; } }
@@ -120,24 +119,12 @@ struct Unk_15ea870_Self {
     u8 field_30[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_15ea870_Self, field_30, 0x30);
-struct Unk_16132b0_Result {
-    u64 _0[0x9];
-    u8 field_48[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_16132b0_Result, field_48, 0x48);
-struct Unk_15ea870_S0 {
-    u64 _0[0x1];
-};
 void Unk_15bbbe0(Unk_15bbc10*);
 void Unk_15de180(void*);
-void Unk_15bbd10_set(Unk_15bbd10*, Unk_15bbd10_arg1);
 void Unk_15e9b40(void*);
 bool Unk_15bc650(void*, void*);
-extern "C" unsigned long strtoull(const char*, char**, int);
 Unk_15ea560_Local90 Unk_15ea440(void*, u64, u64);
-Unk_16132b0_Result* Unk_16132b0(void*, void*, void*, void*, void*);
 extern u8 Unk_1f3c134 __attribute__((visibility("hidden")));
-extern u8 Unk_1f3cb7a __attribute__((visibility("hidden")));
 
 // 0x71015de0e0
 nn::nex::Message::Message() : nn::nex::ByteStream() {
@@ -150,7 +137,7 @@ nn::nex::Message::Message() : nn::nex::ByteStream() {
     field_38 = 0;
     field_40 = 0;
     Unk_15de180(this);
-    Unk_15bbd10_set(reinterpret_cast<Unk_15bbd10*>(reinterpret_cast<Unk_15bbc10*>(field_20)), Unk_15bbd10_arg1(0x10001));
+    *reinterpret_cast<Unk_15bbc10*>(field_20) = Unk_15bbc10(0x10001);
     if (field_10->field_18 < 4) {
         return;
     }
@@ -168,7 +155,7 @@ Unk_2450ce0::Unk_2450ce0(void* a0) : nn::nex::ByteStream(static_cast<nn::nex::Bu
     field_48 = 0;
     field_58 = 0;
     field_60 = false;
-    Unk_15bbd10_set(reinterpret_cast<Unk_15bbd10*>(reinterpret_cast<Unk_15bbc10*>(field_20)), Unk_15bbd10_arg1(0x10001));
+    *reinterpret_cast<Unk_15bbc10*>(field_20) = Unk_15bbc10(0x10001);
     if (field_10->field_18 < 4) {
         return;
     }
@@ -231,10 +218,6 @@ u64 Unk_15ea560(void* a0, u64 a1, u64 a2) {
 // 0x71015ea870
 void Unk_15ea870(void* a0, void* a1) {
     Unk_15ea870_Self* self = static_cast<Unk_15ea870_Self*>(a0);
-    nn::nex::String* l1;
-    Unk_15ea870_S0 l2;
-    nn::nex::String l0(reinterpret_cast<const char*>(&Unk_1f3c134));
-    void* p0 = self->field_30;
-    l1 = &l0;
-    *reinterpret_cast<nn::nex::String*>(Unk_16132b0(p0, &l0, &Unk_1f3cb7a, &l1, &l2)->field_48) = *static_cast<nn::nex::String*>(a1);
+    nn::nex::String key(reinterpret_cast<const char*>(&Unk_1f3c134));
+    (*reinterpret_cast<Unk_1611190*>(self->field_30))[std::move(key)] = *static_cast<nn::nex::String*>(a1);
 }

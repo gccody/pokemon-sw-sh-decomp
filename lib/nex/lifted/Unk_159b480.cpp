@@ -269,8 +269,8 @@ extern Unk_27f3770_Data Unk_27f3770;
 void Unk_10ff360(u64, void*);
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
 void Unk_15a6710(void*);
-void Unk_15b74e0(void*, void*, void*, u32);
-extern u8 Unk_1aac704 __attribute__((visibility("hidden")));
+void Unk_15b74e0(nn::nex::String*, const char*, ...);
+extern const char Unk_1aac704[] __attribute__((visibility("hidden")));
 void Unk_15ac520(void*, void*, u64);
 inline Unk_244d868_Base::Unk_244d868_Base() {
     field_8 = false;
@@ -379,17 +379,13 @@ Unk_244d868::Unk_244d868() : Unk_244d868_Base() {
 // 0x71015a6830
 void Unk_15a6830(void* a0, u32 a1, u64, u32 a3) {
     Unk_15a6830_Self* self = static_cast<Unk_15a6830_Self*>(a0);
-    void* p0 = &Unk_1aac704;
-    void* p1 = reinterpret_cast<void*>(static_cast<u64>(a1));
-    Unk_15b74e0(self->field_28, p0, p1, a3);
+    Unk_15b74e0(reinterpret_cast<nn::nex::String*>(self->field_28), Unk_1aac704, a1, a3);
 }
 
 // 0x71015a6850
 void Unk_15a6850(void* a0, u32 a1, u64, u32 a3) {
     Unk_15a6850_Self* self = static_cast<Unk_15a6850_Self*>(a0);
-    void* p0 = &Unk_1aac704;
-    void* p1 = reinterpret_cast<void*>(static_cast<u64>(a1));
-    Unk_15b74e0(self->field_a0, p0, p1, a3);
+    Unk_15b74e0(reinterpret_cast<nn::nex::String*>(self->field_a0), Unk_1aac704, a1, a3);
 }
 
 // 0x71015a6ac0

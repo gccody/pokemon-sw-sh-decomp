@@ -4,7 +4,10 @@
 
 // 0x71015bbc10
 struct Unk_15bbc10 {
+    Unk_15bbc10() {}  // for 0x71015bbc30, which makes the result in place
     Unk_15bbc10(const u32& code);
+    // 0x71015bbd10
+    Unk_15bbc10& operator=(const Unk_15bbc10& other);
 
     u32 m_code;
     const char* m_file;

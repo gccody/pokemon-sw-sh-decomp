@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <nn/nex/Unk_StringMap.h>
 #include <types.h>
 #include <atomic>
 #include <map>
@@ -1758,7 +1759,6 @@ void Unk_160b010(void*);
 void Unk_15f6c50(void*);
 void Unk_1611470(void*, Unk_1611470_Node*);
 void Unk_15d4b50(void*, Unk_15d4b50_Node*);
-Unk_2451a60* Unk_15b6dc0(u64);
 Unk_2451a60* Unk_15bbf80(u64, u32);
 Unk_15fd760_Local58 Unk_15fafa0(void*, void*);
 bool Unk_1602860(void*, void*);
@@ -1768,13 +1768,10 @@ u8 Unk_15ea560(void*, u64, u64);
 extern u8 Unk_1f3c0f7 __attribute__((visibility("hidden")));
 bool Unk_15bbc90_check(const Unk_15bbc90*, const Unk_15bbc90_arg1*);
 bool Unk_15ece10(void*, u8, u8);
-void Unk_1611190(u64, void*);
-void Unk_1610dd0(u64, void*);
 void Unk_1619730(void*);
 void Unk_161ceb0(void*, void*);
 void Unk_1620bc0(void*);
 void Unk_1621a60(void*);
-Unk_16214d0_Self* Unk_15b9340(u64);
 void Unk_16230c0(u64, void*);
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
@@ -2364,7 +2361,7 @@ void Unk_15fd760(void* a0, void* a1, u16 a2, u8 a3) {
     Unk_15fd760_Arg1* p1_ = static_cast<Unk_15fd760_Arg1*>(a1);
     Unk_2451a60* p0;
     if (!(p1_->field_30 & 4)) {
-        Unk_2451a60* r0 = Unk_15b6dc0(0x238);
+        Unk_2451a60* r0 = static_cast<Unk_2451a60*>(Unk_15b6dc0(0x238));
         if (r0 != nullptr) {
             new (r0) Unk_2451a60(reinterpret_cast<u64>(self), 2, 0x2000, reinterpret_cast<u64>(p1_), 0);
             p0 = r0;
@@ -2921,9 +2918,9 @@ Unk_1612790_Arg1* Unk_1612790(void* a0, void* a1) {
     if (p2 != nullptr) {
         p2->vf1();
     }
-    Unk_1611190(reinterpret_cast<u64>(p1_->field_78), p1_->field_80);
-    Unk_1611190(reinterpret_cast<u64>(p1_->field_60), p1_->field_68);
-    Unk_1610dd0(reinterpret_cast<u64>(p1_->field_48), p1_->field_50);
+    reinterpret_cast<Unk_1611190*>(p1_->field_78)->~map();
+    reinterpret_cast<Unk_1611190*>(p1_->field_60)->~map();
+    reinterpret_cast<Unk_1610dd0*>(p1_->field_48)->~map();
     Unk_15b9390(reinterpret_cast<u64>(p1_));
     return p1;
 }
@@ -3082,7 +3079,7 @@ void Unk_161ee80(void* a0, void* a1) {
 void Unk_16214d0(void* a0, void* a1) {
     Unk_16214d0_Self* self = static_cast<Unk_16214d0_Self*>(a0);
     Unk_16214d0_Arg1* p1_ = static_cast<Unk_16214d0_Arg1*>(a1);
-    Unk_16214d0_Self* r0 = Unk_15b9340(0x48);
+    Unk_16214d0_Self* r0 = static_cast<Unk_16214d0_Self*>(Unk_15b9340(0x48));
     r0->field_0 = nullptr;
     new (reinterpret_cast<u8*>(r0) + 0x18) Unk_24537c0;
     r0->field_20 = nullptr;
