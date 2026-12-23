@@ -1,8 +1,6 @@
 // Scope: common
 // The rest of Unk_23a7b38's accessors (src/unsorted/unk_761f70/Unk_7814e0.h):
 // fields of the root table of its holder's data.
-#include <algorithm>
-
 #include "unsorted/unk_761f70/Unk_7814e0.h"
 
 // 0x7100781ac0
@@ -90,11 +88,12 @@ u32 Unk_23a7b38::Unk_782120() const {
 }
 
 // 0x7100782180: the field's value when it's positive, 0 otherwise.
-// NON_MATCHING: the original shares one `return 0` between the two absent-field
-// paths; this has one each (the rest is the same, the and #0xff included).
 s32 Unk_23a7b38::Unk_782180() const {
     s8 value = Unk_Root()->Get<s8>(44, 0);
-    return std::max<s8>(value, 0);
+    if (value < 0) {
+        return 0;
+    }
+    return value;
 }
 
 // 0x71007821e0: its magnitude when it's negative, 0 otherwise.
@@ -104,11 +103,12 @@ s32 Unk_23a7b38::Unk_7821e0() const {
 }
 
 // 0x7100782240: the field's value when it's positive, 0 otherwise.
-// NON_MATCHING: the original shares one `return 0` between the two absent-field
-// paths; this has one each (the rest is the same, the and #0xff included).
 s32 Unk_23a7b38::Unk_782240() const {
     s8 value = Unk_Root()->Get<s8>(46, 0);
-    return std::max<s8>(value, 0);
+    if (value < 0) {
+        return 0;
+    }
+    return value;
 }
 
 // 0x71007822a0
