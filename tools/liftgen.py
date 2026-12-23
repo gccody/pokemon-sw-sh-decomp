@@ -52,6 +52,7 @@ from lift.fors import dos, fors, ranges  # noqa: E402
 from lift.copiedbools import with_bools  # noqa: E402
 from lift.newarrays import with_arrays  # noqa: E402
 from lift.nexlists import iterated, retyped  # noqa: E402
+from lift.fixedstrings import returned  # noqa: E402
 from lift.stationurls import destroyed  # noqa: E402
 from lift.nexreads import with_reads  # noqa: E402
 from lift.outcomes import begun, dropped, passed, scoped, with_cases  # noqa: E402
@@ -450,6 +451,8 @@ def lift(addr: int, opts=None):
             r = e.run()
             if opts.get("outcomes", True):
                 r = r[0], dropped(passed(begun(iterated(destroyed(scoped(r[1])))), e.offsets))
+            if e.shape.fixed:
+                r = r[0], returned(r[1], e.shape.fixed_whole)
             if e.shape.voided:
                 r = r[0], retyped(r[1], e.shape.voided)
             if f.tables and opts.get("copied_cases", True):

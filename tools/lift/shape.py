@@ -80,6 +80,7 @@ from .nexstrings import NexStrings
 from .strings import Strings
 from .nexlists import NexLists
 from .stationurls import StationUrls
+from .fixedstrings import FixedStrings
 from .statics import Statics
 from .tables import Tables
 from .temps import REGISTERED, Temporaries
@@ -111,7 +112,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, StationUrls, NexLists, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Behind):
+class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Behind):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -131,7 +132,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FunctionObjects, Assign
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -2889,6 +2890,9 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FunctionObjects, Assign
         self.nexes = False          # whether NEX's strings are used as its header has them (nexstrings.py)
         if self.o["nexes"] and self.o["refs"] and self.o["strings"]:
             self.nex_strings()
+        self.fixed = False          # and Pia's (fixedstrings.py)
+        if self.o["fixed"] and self.o["refs"] and self.o["strings"]:
+            self.fixed_strings()
         self.urls = False           # and NEX's URLs (stationurls.py)
         if self.o["urls"] and self.o["refs"] and self.o["strings"]:
             self.station_urls()

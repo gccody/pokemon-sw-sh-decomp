@@ -12,7 +12,7 @@ import pytest
 from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, inserts, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sigs
+from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, fixedstrings, inserts, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sigs
 from lift import stationurls, steps
 from lift.counted import counted
 from lift.equals import equals
@@ -7402,3 +7402,45 @@ def test_load_at_the_top_of_a_loop():
     assert "    } while (Unk_2000(self->field_8, v0));" in func
     _, func = lift(words, ["void*"], {"ret": "void", "pre": False, "topped": False}, callees=callees)
     assert "Unk_2000(p1, v0)" in func
+
+
+def test_strings_of_pia(monkeypatch, helpers):
+    # nn::pia::common::FixedString<48> l0; Unk_2000(&l0);, the constructor with its unrolled loop inline
+    words = [0xD103C3FF, 0xA90E7BFD, 0x910383FD, 0xB9001BFF, 0x9000000A, 0xF940014A, 0x910003E9, 0x9100712B, 0x9100414A, 0xAA1F03E8, 0xA9002FEA,
+             0x321A07EA, 0xF9000BEA, 0x8B08012A, 0xF103011F, 0x3900715F, 0x54000100, 0x7801D15F, 0x91001108, 0x39007D5F, 0x8B08012A, 0xF103011F,
+             0x3900715F, 0x54FFFF41, 0x910003E0, 0xF80143FF, 0x940003E6, 0xA94E7BFD, 0x9103C3FF, RET]
+    table = next(iter(fixedstrings.VTABLES))
+    monkeypatch.setattr(Env, "point", lambda self, a: (table, 0) if a == BASE + VTABLE + 0x10 else None)
+    text, func = lift(words, [], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*"], ret="void")}, got={ADDR: BASE + VTABLE})
+    assert "    nn::pia::common::FixedString<48> l0;\n    Unk_2000(&l0);\n" in func and "do {" not in func and "for (" not in func
+    assert "pia/common/Unk_23a2c98.h" in text
+
+
+def test_scope_of_a_string_of_pia():
+    text = """    nn::pia::Unk_165e060 l1;
+    {
+        nn::pia::common::FixedString<48> l0;
+        f(&l0);
+        new (&l1) nn::pia::Unk_165e060Value<0>();
+    }
+    return l1;
+"""
+    inside = """    {
+        nn::pia::common::FixedString<48> l0;
+        f(&l0);
+        return nn::pia::Unk_165e060Value<0>();
+    }
+"""
+    assert fixedstrings.returned(text, False) == inside
+    # what shares its place with nothing lives until the return
+    text = """    {
+        nn::pia::common::FixedString<48> l0;
+        f(&l0);
+    }
+    return g();
+"""
+    assert fixedstrings.returned(text, False) == text
+    assert fixedstrings.returned(text, True) == """    nn::pia::common::FixedString<48> l0;
+    f(&l0);
+    return g();
+"""

@@ -22,6 +22,7 @@ from .env import CLASSES, nontrivial
 from .layouts import plain
 from .ir import RETS, Block, LiftError, Val
 from .labels import NAME, NAMES
+from .fixedstrings import FIXED_STRINGS
 from .nexlists import LISTS
 from .nexstrings import STRING as NEX_STRING
 from .stationurls import URL
@@ -76,6 +77,8 @@ KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}
          NEX_STRING: Known("nn/nex/String.h", 0x28, {(8, 1): "m_buf[0]", (0x18, 8): "m_ptr", (0x20, 8): "m_capacity"}),
          URL: Known("nn/nex/StationURL.h", 0x70, {(8, 8): "m_address", (0x10, 4): "m_scheme", (0x60, 8): "m_text",
                                                   (0x68, 1): "field_68", (0x69, 1): "field_69", (0x6a, 1): "field_6a"})}
+KNOWN |= {c: Known("pia/common/Unk_23a2c98.h", (0x1d + 4 * int(c.partition("<")[2][:-1]) + 7) // 8 * 8,
+                   {(8, 8): "field_8", (0x10, 4): "field_10", (0x14, 4): "field_14", (0x18, 4): "field_18"}) for c in FIXED_STRINGS}
 KNOWN |= {c: Known("nn/nex/StationURL.h" if URL in c else "nn/nex/qList.h", 0x18, {(0x10, 8): "size()"}) for c in LISTS}
 # NEX's result code, by value: a setter's placeholder has another name for its class
 CODE, CODE_TAKEN = "Unk_15bbc10", "Unk_15bbd10_arg1"
@@ -910,6 +913,8 @@ class Temporaries:
             return
         if self.is_string(x) and self.strings[x.n] == CALLABLE:
             how = ("ref", CALLABLE)         # whatever the name says it's a reference to
+        if self.strings.get(x.n) in FIXED_STRINGS:
+            return              # not one of those that calls take by value
         if self.is_string(x) and (t := self.param(c, i)) is not None and (
                 t[-1] == "&" and not t.startswith("const ") and t[-2] != "&" or t[-1] == "*" and not t.endswith("void*")):
             return              # no temporary

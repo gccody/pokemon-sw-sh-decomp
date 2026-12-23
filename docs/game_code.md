@@ -5267,6 +5267,10 @@ References and what's made to be held by one:
 - **NEX's lists** (`tools/lift/nexlists.py`, off with `{"lists": False}`). `nn::nex::qList<T>` is a `std::list` with NEX's
   allocator: its constructor, `clear()`'s loop, `push_back` of a number or a URL and `pop_front` are the list's functions
   again, on the stack or in a member, and a loop over its links has its iterators.
+- **Pia's strings** (`tools/lift/fixedstrings.py`, off with `{"fixed": False}`; `lib/pia/common/Unk_23a2c98.h`). The
+  constructor of `nn::pia::common::FixedString<48>` (and 256) is inline: the members, then a loop over 0xc0 bytes, four at a
+  time. The destructor is empty, so the frame tells the string's scope: its slot shared with other objects, it ends with the
+  block that uses it, and otherwise with the function. Most were written for a log that isn't there any more.
 - **Payloads of Pia's messages** (`tools/lift/payloads.py`, off with `{"payloads": False}`). The header's size, added up from
   the flags at 0x38, and the pointer at 8 before it are the message's `Data()`.
 - **The program's own functions with a format** (`PKcz` at the end of the name) take what the format asks for, or, where the
