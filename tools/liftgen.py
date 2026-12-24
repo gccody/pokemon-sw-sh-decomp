@@ -1524,7 +1524,8 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
         tops = {x[3]: x for x in sorted(scored[::-1], key=lambda x: x[0]) if x[0] >= 0.75 and (arranged.HEAD.search(x[3]) or arranged.runs(x[3]))}
         for x in [] if variants or not ARRANGED[0] else list(tops.values())[:-4:-1]:
             k, t = arranged.arrange(x[3], x[1], target, codes, ARRANGED[0] // (1 if x is best else 2))
-            if k == 1.0 and (r := whole(t, x[4])) is not None and r[0]:
+            how = arranged.changes(x[3], t, addr) if k == 1.0 else None
+            if k == 1.0 and (r := whole(t, {**x[4], "edits": (*x[4].get("edits", ()), *how)} if how else x[4])) is not None and r[0]:
                 return addr, r
             if k > n:
                 n, text, opts = k, t, x[4]
