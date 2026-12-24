@@ -5059,10 +5059,21 @@ References and what's made to be held by one:
   A sum that clang did where the field is read, and by itself for the default, is worked out for both (`worth`).
   Where clang made copies of all that follows a test, a store or a call among it, both ways are run side by side
   (`tools/lift/sideways.py`) with what's known on them: a table too short for one field has none of the later ones.
+  A test that's turned round in one of the copies (`b.eq` for `b.ne`) goes with the other's ways exchanged.
+  An accessor used twice is read into a variable, or again at each use (`tools/lift/readagain.py`, `{"read_again": "vectors"}` or
+  `"tables"`): clang drops the way on which the vector is null only where the read is its first use, so
+  `if (t->field_4()->size() <= i) ...; t->field_4()->Get(i)` has one `ldrh` where the kept vector has the tests of `GetField`.
 - **Arguments that a call doesn't set** (`tools/lift/leftregs.py`). The register holds what was left in it. A callee
   that only passes it on, or never reads it, doesn't take it: the caller's option `given` says so of its name, as an
   empty class (`Unk_Tag`) before other parameters. For one that does read it, it's a variable without a value, as is
   a loop's variable that gets its first one in the loop (declared in front of it).
+  A callee whose name has `Unk_Tag` for a word that its callers do set is tried with a `u32` or `u8` there.
+- **Square roots** (`tools/lift/roots.py`). `fsqrt ; fcmp s0, s0 ; b.vc ; bl sqrtf` is one `sqrtf(x)`: clang calls the function
+  only for a result that isn't a number.
+- **A first parameter that's a number** (`numbered` in `tools/liftgen.py`). From a placeholder's `void*` clang makes a member's address in
+  bytes, and picks between offsets or steps through them where the original picks addresses. The best spelling is tried again with a `u64`.
+- **Locals without their padding** (`tools/lift/snug.py`, `{"snug": True}`). A local's class reaches up to the next local that the code uses. Cut off
+  behind its last member it leaves room in the frame for what's between them, as a register that's saved or a local that nothing reads.
 - **Vector math** (`tools/lift/rotations.py`, `{"math": True}`). Sums of lanes, lengths, normalisation and products of
   quaternions are inline functions in `src/gflib3/Unk_VectorMath.h`: written out, their operations come in the order that
   clang scheduled them in. A normalised vector is computed before the branch that MachineSink moved it past.
