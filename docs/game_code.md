@@ -4891,9 +4891,13 @@ References and what's made to be held by one:
   the others have a value in those registers: a parameter that is still in place.
 - **Classes of the source alone.** A vtable that's addressed with `adrp` and `add`,
   not through the GOT, belongs to a class only this source knows, like the one a
-  `std::function` holds for a lambda; its placeholder has hidden visibility. The
+  `std::function` holds for a lambda; its placeholder has hidden visibility,
+  and so has a class whose constructor or destructor stores such a vptr. The
   `std::function`'s pointer to such an object in its own buffer is written after
   the object is built.
+- **Destructors of a `std::function<void()>`** name `std::function<bool()>` when a
+  callee's signature has the file declare a placeholder of the former: that one's
+  destructor does nothing, and the instructions don't depend on the signature.
 - **Objects by value end with their statement.** What is built after a by-value
   argument, or assigned before one ends, is part of the same statement: a
   `std::function` made of a lambda (`Unk_FunctionOf<vtable, captures...>`,

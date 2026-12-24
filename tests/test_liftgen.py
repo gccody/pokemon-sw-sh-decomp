@@ -859,6 +859,26 @@ def test_destructor_of_a_std_function():
     assert "~function" not in func and "self->field_20->vf5()" in func
 
 
+def test_destructor_of_a_std_function_that_is_declared_here():
+    # a0.swap(a1); a0.~function();, where the placeholder that has the `swap` has a destructor that does nothing
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F3, bl(4, CALLEE), ldr_x(0, 19, 0x20), 0xEB13001F, 0x540000A0, cbz_x(0, 7),
+             ldr_x(8, 0, 0), ldr_x(8, 8, 0x28), b(3), ldr_x(8, 0, 0), ldr_x(8, 8, 0x20), 0xD63F0100, 0xA9417BFD, 0xA8C24FF4, RET]
+    name = "std::__1::function<void ()>"
+    swap = Sig("swap", [f"{name}&"], cls=name, ret="void", types=[name])
+    text, func = lift(words, ["void*", "void*"], {"ret": "void"}, callees={CALLEE: swap})
+    assert "template <> struct" in text and "_cast<std::function<bool()>*>" in func and "->~function();" in func
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["void*"], ret="void")})
+    assert "_cast<std::function<void()>*>" in func
+
+
+def test_class_of_this_source_with_a_base():
+    d = StructDecl()
+    d.vt, d.base, d.base_slots = [(0, 3)], "Unk_2", 3
+    assert d.text("Unk_1").startswith("struct Unk_1 : Unk_2 {")
+    d.hidden = True
+    assert d.text("Unk_1").startswith('struct __attribute__((visibility("hidden"))) Unk_1 : Unk_2 {')
+
+
 def test_divisions_by_a_constant():
     # mov x8, #0x1845c8a0ce512957; smulh x8, x0, x8; asr x9, x8, #13; add x0, x9, x8, lsr #63
     words = [0xD2852AE8, 0xF2B9CA28, 0xF2D91408, 0xF2E308A8, 0x9B487C08, 0x934DFD09, 0x8B48FD20, RET]

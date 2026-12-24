@@ -4108,6 +4108,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         d = self.declarations()
         if f"{self.sig.cls}::{self.sig.name}" in self.getters:
             func = f"// ({self.sig.cls}::{self.sig.name}, in its class: `used`, the copy is from a TU that calls it out of line)\n"
+        if self.funcs and "std::__1::function<void ()>" in d.structs:       # one declared here, whose destructor does nothing
+            func = func.replace("_cast<std::function<void()>*>", "_cast<std::function<bool()>*>")
         return d, func
 
     def typed(self, r, ty) -> bool:
@@ -4135,6 +4137,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         for s in tree:
             if s[0] == "vinit" and s[1].a[0] is this and not s[1].imm[1]:
                 g = s[1].imm[0]
+                self.hidden |= {g} if s[1].snap == "local" else set()
                 if not layers:
                     if self.env.class_name(g) != sig.cls or any(x[0] not in ("def", "store") for x in cur):
                         raise LiftError("destructor without its class")
@@ -4193,6 +4196,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             y.pure = {o: env.pure.get((g, o), set()) for o, _ in y.vt}
             y.known = base is not None and i == len(names) - 1      # its destructor is elsewhere
             y.body = 0 < i < len(layers)
+            y.hidden = i < len(layers) and g in self.hidden
             y.union = i < len(layers) and self.stored_own and not self.shape.strip(layers[i][1])
             y.items, y.extra = {}, []
             y.methods = {k: v for k, v in y.methods.items() if not k.startswith("~")}
@@ -5453,7 +5457,8 @@ class StructDecl:
         asserts = [f"PKMN_OFFSET_ASSERT({nm}, {'m_ptr' if self.items[o][1].endswith(' m_ptr') else f'field_{o:x}'}, {o:#x});" for o in offs if self.items[o][0] != packed.SIZE and " : " not in self.items[o][1]] if "," not in nm else []
         if self.vt and (self.base or len(self.vt) > 1 or self.family):
             lines = self.derived(nm, offs, bases)
-            return "\n".join((self.with_union(nm, lines) if self.union else lines) + asserts)
+            t = "\n".join((self.with_union(nm, lines) if self.union else lines) + asserts)
+            return t.replace(f"struct {nm} : ", f'struct __attribute__((visibility("hidden"))) {nm} : ') if self.hidden else t
         slots = self.vt[0][1] if self.vt else self.slots
         if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm or self.inner or self.whole):
             return f"struct {nm};"
