@@ -772,6 +772,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     continue
                 st.fields = {(a - o, z): t for (a, z), t in st.fields.items()}
                 st.sub = {a - o: t for a, t in st.sub.items()}
+                st.owners, st.freers = {a - o for a in st.owners}, {a - o for a in st.freers}
             st.stride = k
             self.starts[v.n] = o, e
 

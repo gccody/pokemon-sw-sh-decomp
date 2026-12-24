@@ -13,6 +13,7 @@ split here: `record` is the one gflib3's factories make (src/gflib3/Unk_New.h)."
 from __future__ import annotations
 
 from .ir import Block, Val
+from .ivs import split
 
 RECORD = """struct Unk_Allocation {
     u64 _0;
@@ -380,6 +381,29 @@ class Splits:
         r = Val("record", [p, *(at[k].a[1] for k in (8, 0x18, 0x20))], 8, blk=t)
         r.n, r.pc = last.n, last.pc
         t.ops = [r if v is last else v for v in t.ops if v is last or v not in vs]
+
+    def same_sums(self):
+        """An address that both ways to a block work out is one: clang makes it where it's used (`ldr x2, [x22, #0x30]!` in one
+        arm, `add x22, x21, #0x30` in the other), which leaves a variable of each."""
+        def same(x, y):
+            x, y = self.resolve(x), self.resolve(y)
+            return x is y or x.op == y.op == "const" and x.imm == y.imm or x.op == y.op in ("add", "sub") and x.w == y.w and len(x.a) == len(y.a) and all(
+                same(p, q) for p, q in zip(x.a, y.a))
+        met, found = set(), True
+        while found:
+            found = False
+            for b in self.f.blocks:
+                for p in list(b.phis):
+                    xs = [self.resolve(x) for x in p.a]
+                    if p.op == "phi" and len(xs) > 1 and all(x.op in ("add", "sub") and x.w == 8 for x in xs) and xs[1] is not xs[0] and all(same(x, xs[0]) for x in xs[1:]):
+                        p.op, p.a, p.imm = xs[0].op, list(xs[0].a), xs[0].imm
+                        met.add(p.n)
+                        found = True
+                b.phis = [p for p in b.phis if p.op == "phi"]
+        for v in self.f.vals() if met else ():
+            if v.op in ("load", "store") and self.resolve(v.a[0]).n in met:
+                base, off = split(v.a[0])
+                v.a[0], v.imm = base, (v.imm[0] + off, *v.imm[1:])
 
     def rematerialized(self):
         """An address in a register that the slow path of a static loads anew after its calls is one value,

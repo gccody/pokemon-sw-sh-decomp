@@ -178,10 +178,11 @@ class Owners:
         if stores is None or {x[1].n for x in tree[i:i + 3] if x[0] == "store"} != {x.n for x in stores}:
             return None
         s = self.sfind(self.node(v.a[0]).st)
-        o = self.deleter_at(s, v.imm[0])
-        if o is None or v.a[0].n in self.starts:
+        start = self.starts.get(v.a[0].n, (0,))[0]
+        o = self.deleter_at(s, v.imm[0] - start)
+        if o is None:
             return None
-        lhs = self.field(v.a[0], o, 8)[0]
+        lhs = self.field(v.a[0], o + start, 8)[0]
         if not lhs.endswith(".field_0"):
             return None
         ty = self.ftype(s, o, 8)
