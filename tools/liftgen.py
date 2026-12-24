@@ -57,7 +57,7 @@ from lift.equals import EQUAL, equals  # noqa: E402
 from lift.fors import dos, fors, ranges  # noqa: E402
 from lift.copiedbools import with_bools  # noqa: E402
 from lift.newarrays import heap_first, with_arrays  # noqa: E402
-from lift.nexlists import iterated, retyped  # noqa: E402
+from lift.nexlists import ALLOC as NEX_ALLOC, FREE as NEX_FREE, iterated, retyped  # noqa: E402
 from lift.fixedstrings import returned  # noqa: E402
 from lift.stationurls import destroyed  # noqa: E402
 from lift.nexreads import with_reads  # noqa: E402
@@ -73,6 +73,7 @@ from lift.heldparts import held_part, ways as part_ways  # noqa: E402
 from lift.realowners import real_owners  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.aftercases import after_cases  # noqa: E402
+from lift.apiece import apiece  # noqa: E402
 from lift.contexts import with_context  # noqa: E402
 from lift.codetemps import CODE, as_header, asked_in_arms, by_name, code_first, handed, with_temporaries  # noqa: E402
 from lift.temps import PASS  # noqa: E402
@@ -92,6 +93,7 @@ from lift.pieces import with_pieces  # noqa: E402
 from lift.payloads import with_payloads  # noqa: E402
 from lift.posts import appended, posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
+from lift.shared import shareable, with_shared  # noqa: E402
 from lift.shifts import with_shifts  # noqa: E402
 from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
@@ -385,13 +387,20 @@ VARIANTS = [
 
 # The middleware area's two libraries: the first function of Pia, after the last of NEX.
 PIA = 0x7101652940
+MIDDLEWARE = range(0x7101570900, 0x7101750EA0)
 NEW = "inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }"
 
 
 def area_at(areas, addr: int) -> str:
-    """The area of the function at addr, NEX and Pia told apart."""
+    """The area of the function at addr, NEX and Pia told apart. PiaNex, the part of Pia that calls NEX, was built
+    with NEX's options: what holds the code of NEX's containers is NEX's."""
     a = areas.area_of(addr - BASE) or ""
-    return a if a != "middleware" else "middleware/pia" if addr >= PIA else "middleware/nex"
+    return a if a != "middleware" else "middleware/pia" if addr >= PIA and not nex_container(addr) else "middleware/nex"
+
+
+def nex_container(addr: int) -> bool:
+    """Whether the function allocates or frees a node or a buffer of NEX's containers itself."""
+    return addr - BASE in ENV.sizes and not {NEX_ALLOC, NEX_FREE}.isdisjoint(t - BASE for t in called_addresses(addr))
 
 
 LEAST = """template <typename T>
@@ -674,6 +683,16 @@ def lift(addr: int, opts=None):
             if (made := numbered(r[1])) != r[1]:
                 r = (r[0], made) if opts.get("numbered") else r
                 e.more += [] if "numbered" in opts else [{"numbered": True}]
+            for k in (1, 2):
+                if (made := apiece(r[1], k == 2)) != r[1]:
+                    e.more += [] if "apiece" in opts else [{"apiece": k}]
+                    if opts.get("apiece") == k:
+                        r = r[0], made
+                        break
+            if addr in MIDDLEWARE:
+                given = opts.get("shared", ())
+                e.more += [{"shared": (*given, x)} for x in shareable(*r) if x not in given] if len(given) < 2 else []
+                r = with_shared(*r, given) or r if given else r
             if (made := enumerated(r[0].text(), r[1], addr)) is not None:
                 if opts.get("enumerated"):
                     r[0].raw["enum"], r = made[0], (r[0], made[1])
