@@ -68,6 +68,7 @@ from lift.askedthere import asked_there  # noqa: E402
 from lift.fallout import run_on  # noqa: E402
 from lift.headers import with_headers  # noqa: E402
 from lift.leafwise import leafwise  # noqa: E402
+from lift.nodesums import FREE, itemtypes, offset_first, with_freed, with_item_types  # noqa: E402
 from lift.ticks import with_ticks  # noqa: E402
 from lift.guards import guarded  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
@@ -697,6 +698,18 @@ def lift(addr: int, opts=None):
             if (made := asked_there(r[1])) is not None:
                 r = (r[0], made) if opts.get("askedthere") else r
                 e.more += [] if "askedthere" in opts else [{"askedthere": True}]
+            if (made := with_freed(r[1], opts.get("freed") != "late")) is not None:
+                if opts.get("freed", True):
+                    r[0].raw = {**r[0].raw, "Unk_1658120_Free": FREE}
+                    r = r[0], made
+                e.more += [] if "freed" in opts else [{"freed": "late"}, {"freed": False}]
+            if (made := offset_first(r[1])) is not None:
+                r = (r[0], made) if opts.get("nodesums", True) else r
+                e.more += [] if "nodesums" in opts else [{"nodesums": False}]
+            if opts.get("itemtypes") and (made := with_item_types(*r)) is not None:
+                r = made
+            elif "itemtypes" not in opts and itemtypes(*r):
+                e.more += [{"itemtypes": True}]
             if made := leafwise(r[1]):
                 r = (r[0], made[opts["leafwise"] % len(made)]) if "leafwise" in opts else r
                 e.more += [] if "leafwise" in opts else [{"leafwise": i} for i in range(min(len(made), 6))]

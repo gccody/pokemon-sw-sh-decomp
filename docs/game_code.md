@@ -5388,7 +5388,11 @@ References and what's made to be held by one:
   the result of a call read in the condition itself (`lift/askedthere.py`, `{"askedthere": True}`); a case of the last `switch` behind it
   (`lift/aftercases.py`, `{"aftercase": 0}`); and deadlines as sums of ticks (`lift/ticks.py`, `{"ticks": "early"}` or `"late"`). 0x7101703f90 takes three.
 - **Pia's log functions** are empty, but are still told flags (`lift/printouts.py`, off with `{"printouts": False}`): a temporary
-  `nn::pia::Unk_1653bb0_flags`.
+  `nn::pia::Unk_1653bb0_flags`. Virtual functions of the same kind are told only 0x10000 or 0x20000.
+- **Pia's pools** (`lift/nodesums.py`). An element is freed through the object in it: the list in use gives up `object - 0x10`, and the free
+  list 0x18 behind it takes that node plus the word at 0x2c, the word first in the sum (off with `{"nodesums": False}`). The inline function is
+  `Unk_1658120_Free`; `{"freed": "late"}` takes the object's address at the call instead of where the element is known, and `{"freed": False}`
+  leaves the two calls. `{"itemtypes": True}` gives a deleted `void*` member its class, which keeps its test and `delete`'s apart.
 - A function that a header the text includes declares with another result (`operator new`'s in `<nn/nex/RootObject.h>`) keeps the header's
   declaration, and its result is cast (`lift/headers.py`).
 - **Payloads of Pia's messages** (`tools/lift/payloads.py`, off with `{"payloads": False}`). The header's size, added up from
