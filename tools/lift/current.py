@@ -307,7 +307,7 @@ class Current:
 # follows is there once; written out, the lifter gives each path what follows, and clang keeps the copies apart.
 RESULT_OF = f"{RESULT}* stack = nn::os::GetTlsValue(nn::os::TlsSlot{{Unk_2771620}});"
 READ = "reinterpret_cast<T*>(reinterpret_cast<u8*>(stack) - 0x8)[stack->field_80]"
-TOP = f"""// The allocator on top of this thread's stack, null without one.
+TOP_READ = f"""// The allocator on top of this thread's stack, null without one.
 template <class T>
 inline T Unk_Top() {{
     {RESULT_OF}
@@ -316,7 +316,7 @@ inline T Unk_Top() {{
     }}
     return {READ};
 }}"""
-CURRENT = f"""// The allocator on top of this thread's stack, or the default heap.
+CURRENT_READ = f"""// The allocator on top of this thread's stack, or the default heap.
 template <class T>
 inline T Unk_Current() {{
     {RESULT_OF}
@@ -376,5 +376,5 @@ def with_current(decls, func: str):
     if new == func:
         return None
     d = copy.copy(decls)
-    d.bodies = {**{k: v for k, v in (("Unk_Current", CURRENT), ("Unk_Top", TOP)) if f"{k}<" in new}, **decls.bodies}
+    d.bodies = {**{k: v for k, v in (("Unk_Current", CURRENT_READ), ("Unk_Top", TOP_READ)) if f"{k}<" in new}, **decls.bodies}
     return d, new
