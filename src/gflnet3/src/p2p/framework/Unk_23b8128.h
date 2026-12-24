@@ -24,6 +24,7 @@
 #include "gflib3/Unk_65da00.h"
 #include "gflib3/Unk_Growth.h"
 #include "gflib3/Unk_New.h"
+#include "gflib3/Unk_SpanIterator.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "gflnet3/src/p2p/framework/Unk_23b8590.h"
 #include "unsorted/Unk_23f4660.h"
@@ -64,35 +65,16 @@ struct Unk_6d1360;
 void Unk_6d1360_call(const Unk_6d1360* self);
 
 // The peers the session keeps at +0x100 (what Unk_6d7aa0_getFieldc0Ptr gives,
-// +0x40): an array of them. Its iterator is a class with a copy constructor of
-// its own: a search copies it through memory, and its first test is peeled.
-struct Unk_23a4be8_c0_Iterator {
-    typedef std::forward_iterator_tag iterator_category;
-    typedef u64 value_type;
-    typedef s64 difference_type;
-    typedef const u64* pointer;
-    typedef const u64& reference;
-
-    explicit Unk_23a4be8_c0_Iterator(const u64* peer) : field_0(peer) {}
-    Unk_23a4be8_c0_Iterator(const Unk_23a4be8_c0_Iterator& other) : field_0(other.field_0) {}
-    const u64& operator*() const { return *field_0; }
-    Unk_23a4be8_c0_Iterator& operator++() {
-        ++field_0;
-        return *this;
-    }
-    bool operator==(const Unk_23a4be8_c0_Iterator& other) const { return field_0 == other.field_0; }
-    bool operator!=(const Unk_23a4be8_c0_Iterator& other) const { return field_0 != other.field_0; }
-
-    const u64* field_0;
-};
-
+// +0x40): an array of them.
 struct Unk_23a4be8_c0 {
-    Unk_23a4be8_c0_Iterator begin() const { return Unk_23a4be8_c0_Iterator(field_40); }
-    Unk_23a4be8_c0_Iterator end() const { return Unk_23a4be8_c0_Iterator(field_40 + field_48); }
+    Unk_SpanIterator<const u64> begin() const { return Unk_SpanIterator<const u64>(field_40); }
+    Unk_SpanIterator<const u64> end() const {
+        return Unk_SpanIterator<const u64>(field_40 + field_48);
+    }
 
     // Whether it holds a peer, and the one it holds.
     bool Unk_Find(const u64& peer, u64* found) const {
-        Unk_23a4be8_c0_Iterator it = std::find(begin(), end(), peer);
+        Unk_SpanIterator<const u64> it = std::find(begin(), end(), peer);
         if (end() == it)
             return false;
         if (found != nullptr)

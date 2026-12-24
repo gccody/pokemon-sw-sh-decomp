@@ -34,10 +34,6 @@ void Unk_23d3490::vf8(u32 a, u32 b) {
 }
 
 // 0x7100bb10b0
-// NON_MATCHING: control flow. The original peels the first test of the
-// search for a flagged entry and keeps the compares of what it found with
-// the end on the path that found none (computing the end first); this folds
-// them.
 void Unk_23d3490::vf9() {
     field_a0.erase(std::remove_if(field_a0.begin(), field_a0.end(),
                                   [](const Unk_23d3490_Entry& entry) { return entry.field_18; }),
