@@ -11,7 +11,10 @@ template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-template <u32 Size> struct Unk_Item { u64 _0[Size / 8]; };
+template <u32 Size>
+struct Unk_Item {
+    u64 _0[Size / 8];
+};
 template <typename T, u32 At, typename K>
 struct Unk_KeyIs {
     const K& key;
@@ -69,7 +72,8 @@ s32 Unk_614680(Unk_614680_Self*, const Unk_5b4150_Name&);
 void Unk_d53020(void* a0, f32 a1, void* a2) {
     Unk_d53020_Self* self = static_cast<Unk_d53020_Self*>(a0);
     Unk_d53020_Local50 l0 = static_cast<Unk_5cfad0_Literal*>(a2)->Unk_5cfad0();
-    s32 r0 = Unk_614680(reinterpret_cast<Unk_614680_Self*>(self->field_210), *reinterpret_cast<Unk_5b4150_Name*>(&l0));
+    s32 r0 = Unk_614680(reinterpret_cast<Unk_614680_Self*>(self->field_210),
+                        *reinterpret_cast<Unk_5b4150_Name*>(&l0));
     Unk_d53020_Local50_18* p0 = Unk_Get(l0.field_18);
     if (p0 != nullptr) {
         reinterpret_cast<Unk_d53020_Local50_18_48*>(&p0->field_48)->vf3();
@@ -78,14 +82,21 @@ void Unk_d53020(void* a0, f32 a1, void* a2) {
     if (r0 < 0) {
         return;
     }
-    s32 v0 = Unk_KeyedIndexTo<0x20, 0x0, u64>(reinterpret_cast<const void*>(static_cast<u8*>(reinterpret_cast<void*>(static_cast<s64>(r0) * 0x4c0)) + reinterpret_cast<u64>(self->field_218->field_290) + 0xa8), 0xbcf3e15f7b373ae4);
+    s32 v0 = Unk_KeyedIndexTo<0x20, 0x0, u64>(
+        reinterpret_cast<const void*>(
+            static_cast<u8*>(reinterpret_cast<void*>(static_cast<s64>(r0) * 0x4c0)) +
+            reinterpret_cast<u64>(self->field_218->field_290) + 0xa8),
+        0xbcf3e15f7b373ae4);
     if (v0 == -1) {
         return;
     }
     if (v0 < 0) {
         return;
     }
-    Unk_d53020_S0* p1 = reinterpret_cast<Unk_d53020_S0*>(&reinterpret_cast<std::vector<Unk_Item<0xc8>>*>(self->field_320)->at(static_cast<s64>(r0)));
-    f32* p2 = reinterpret_cast<f32*>(&reinterpret_cast<std::vector<u32>*>(reinterpret_cast<u8*>(p1) + 0x50)->at(static_cast<s64>(v0)));
+    Unk_d53020_S0* p1 = reinterpret_cast<Unk_d53020_S0*>(
+        &reinterpret_cast<std::vector<Unk_Item<0xc8>>*>(self->field_320)->at(static_cast<s64>(r0)));
+    f32* p2 = reinterpret_cast<f32*>(
+        &reinterpret_cast<std::vector<u32>*>(reinterpret_cast<u8*>(p1) + 0x50)
+             ->at(static_cast<s64>(v0)));
     *p2 = a1;
 }

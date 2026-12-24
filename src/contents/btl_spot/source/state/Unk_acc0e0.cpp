@@ -53,8 +53,8 @@ public:
     u32 vf8() override;
     void vf9() override;
 
-    u64 field_88;
-    u64 field_90;
+    Unk_Ref field_88;
+    Unk_Ref field_90;
     u32 field_98;
     bool field_9c;
     u64 field_a0;
@@ -94,14 +94,14 @@ class Unk_23ce570 : public Unk_23c93a0 {
 public:
     // 0x7100acc700
     Unk_23ce570(Unk_Ref field_60, Unk_Ref field_68)
-        : Unk_23c93a0(field_60, field_68), field_88(0), field_90(0), field_98(0), field_9c(false) {}
+        : Unk_23c93a0(field_60, field_68), field_88(), field_90(), field_98(0), field_9c(false) {}
     ~Unk_23ce570() override;
     void vf7() override;
     u32 vf8() override;
     void vf9() override;
 
-    u64 field_88;
-    u64 field_90;
+    Unk_Ref field_88;
+    Unk_Ref field_90;
     u32 field_98;
     bool field_9c;
     u64 field_a0;
@@ -109,6 +109,9 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23ce570, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_23ce570, field_9c, 0x9c);
 PKMN_SIZE_ASSERT(Unk_23ce570, 0xa8);
+
+// 0x7100b29b90
+Unk_23ce570::~Unk_23ce570() {}
 
 // 0x7100b294d0
 void Unk_23ce570::vf9() {}
