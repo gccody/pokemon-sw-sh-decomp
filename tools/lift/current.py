@@ -34,9 +34,188 @@ TEXT = f"""struct {NAME} {{
     Stack* m_stack;
 }};"""
 
+HEAP = 0x65D700         # the default heap: what allocates on a thread without a current allocator
+TOP, NOW = "Unk_2771620_Top", "Unk_2771620_Current"
+TOPS = {TOP: f"""inline void* {TOP}() {{
+    struct Stack {{
+        void* items[{MOST}];
+        u64 count;
+    }};
+    Stack* stack = reinterpret_cast<Stack*>(nn::os::GetTlsValue(nn::os::TlsSlot{{Unk_2771620}}));
+    if (stack == nullptr || stack->count == 0)
+        return nullptr;
+    return stack->items[stack->count - 1];
+}}""", NOW: f"""inline void* {NOW}() {{
+    struct Stack {{
+        void* items[{MOST}];
+        u64 count;
+    }};
+    Stack* stack = reinterpret_cast<Stack*>(nn::os::GetTlsValue(nn::os::TlsSlot{{Unk_2771620}}));
+    if (stack != nullptr && stack->count != 0) {{
+        if (void* allocator = stack->items[stack->count - 1])
+            return allocator;
+    }}
+    return reinterpret_cast<void*>(HEAP());
+}}"""}
+EMPTY = "Unk_2771620_Vector"
+VECTOR = f"""struct {EMPTY} {{
+    struct Allocator {{
+        Allocator() : field_0({NOW}()), field_8(0), field_10(0) {{}}
+        void* field_0;
+        u64 field_8;
+        u32 field_10;
+    }};
+    {EMPTY}() : field_0(0), field_8(0), field_10(0) {{}}
+    explicit {EMPTY}(const Allocator& allocator) : field_0(0), field_8(0), field_10(0), field_18(allocator) {{}}
+    u64 field_0;
+    u64 field_8;
+    u64 field_10;
+    Allocator field_18;
+}};"""
+TOPS[EMPTY] = VECTOR
+
 
 class Current:
     """The part of `Shaper` that finds them."""
+
+    def ambient(self):
+        """Each inlined look at the thread's current allocator as one effect: `top`, null without one, or `now`, the
+        default heap then."""
+        done = False
+        for b in list(self.f.blocks):
+            if b in self.f.blocks and b.term[0] == "cond":
+                c = next((v for v in b.ops[::-1] if v.op == "call"), None)
+                if c is not None and not c.snap and c.imm == self.env.base + TLS and self.top_of(b, c):
+                    done = True
+        if done:
+            self.unreachable()
+            self.order()
+            self.merge_chains(clean=False)
+            self.order()
+
+    def empty_vectors(self):
+        """The vectors constructed empty with that allocator (src/unsorted/Unk_2771620.h's), each as one effect:
+        `emptied` of the vector's address. Its three words are zero before the allocator is looked up, or after it where
+        the constructor takes the allocator from a temporary."""
+        for b in list(self.f.blocks):
+            for now in [v for v in b.ops if v.op == "current" and v.imm == NOW]:
+                after = b.succ[0] if b.term[0] == "goto" and b.ops[-1] is now and b.succ[0].pred == [b] else b
+                mine = {}
+                for v in [*b.ops, *(after.ops if after is not b else ())]:
+                    if v.op == "store" and len(v.a) == 2 and not v.fp:
+                        mine.setdefault((self.resolve(v.a[0]).n, v.imm[0]), []).append(v)
+                at = next((v for vs in mine.values() for v in vs if self.resolve(v.a[1]) is now and v.imm[1] == 8), None)
+                if at is None:
+                    continue
+                base, off = self.resolve(at.a[0]), at.imm[0] - 0x18
+                own = []
+                for k, w in ((0, 8), (8, 8), (0x10, 8), (0x20, 8), (0x28, 4)):
+                    v = next((v for v in mine.get((base.n, off + k), [])[::-1] if v.imm[1] == w and self.zero(v.a[1]) and (k < 0x20 or v.n > now.n)), None)
+                    own.append(v)
+                if None in own or off < 0 or any(e.op == "call" and own[0].n < e.n < own[-1].n for e in (*b.ops, *after.ops)):
+                    continue
+                temp = all(v.pc > now.pc for v in own[:3])
+                d = Val("add", [base, Val("const", (), 8, off)], 8, blk=b)
+                d.n = now.n - 0.25
+                new = Val("emptied", [d], 8, temp, blk=b)
+                new.n, new.pc = now.n, now.pc
+                b.ops[b.ops.index(now)] = new
+                gone = {v.n for v in (*own, at)}
+                for q in {b, after}:
+                    q.ops = [v for v in q.ops if v.n not in gone or v is new]
+                for q in self.f.blocks:             # what's left in x0
+                    if hasattr(q, "ret_x0") and self.resolve(q.ret_x0) is now:
+                        q.ret_x0 = Val("undef", [], 8)
+
+    def led_to(self, b, s):
+        """(the first block on the way from b over s that does something or isn't left by a jump, the one before it)."""
+        while not s.ops and not s.phis and s.term[0] == "goto" and s.succ[0] is not s:
+            b, s = s, s.succ[0]
+        return s, b
+
+    def top_of(self, b, c) -> bool:
+        r = self.resolve
+        t = self.zero_test(b)
+        if t is None or r(t[0]).op != "callres" or r(r(t[0]).a[0]) is not c or t[2].pred != [b] or t[2].phis:
+            return False
+        stack, n = r(t[0]), t[2]
+        u = self.zero_test(n)
+        if u is None or len(n.ops) != 1 or (count := n.ops[0]).op != "load" or count.imm[:2] != (COUNT, 8) \
+                or r(count.a[0]) is not stack or r(u[0]) is not count or u[2].pred != [n] or u[2].phis:
+            return False
+        m = u[2]
+        last = m.ops[0] if m.ops else None
+        if last is None or last.op != "load" or last.imm[:2] != (-8 & (1 << 64) - 1, 8) and last.imm[:2] != (-8, 8) \
+                or not self.last_item(last, stack, count):
+            return False
+        (x, px), (y, py) = self.led_to(b, t[1]), self.led_to(n, u[1])
+        w = self.zero_test(m)
+        heap = x if len(x.ops) == 1 and x.ops[0].op == "call" and x.ops[0].imm == self.env.base + HEAP and x.term[0] == "goto" else None
+        ways = {}           # where they meet: what each of them brings
+        if heap is not None:
+            if len(m.ops) != 1 or w is None or r(w[0]) is not last or y is not x or self.led_to(m, w[1])[0] is not x \
+                    or {self.led_to(p, x)[0] for p in x.pred} != {x} or x.phis:
+                return False
+            j, pj = self.led_to(m, w[2])
+            h, ph = self.led_to(x, x.succ[0])
+            if h is not j or pj is ph:
+                return False
+            ways = {pj: lambda v: r(v) is last, ph: lambda v: r(v).op == "callres" and r(r(v).a[0]) is x.ops[0]}
+        else:
+            if len(m.ops) != 1 or m.term[0] != "goto":
+                return False
+            j, pj = self.led_to(m, m.succ[0])
+            if x is not j or y is not j or len({pj, px, py}) != 3 and px is not py:
+                return False
+            ways = {pj: lambda v: r(v) is last, px: self.zero, py: lambda v: self.zero(v) or r(v) is count}
+        if any(p not in j.pred for p in ways):
+            return False
+        now = Val("current", [], 8, NOW if heap is not None else TOP, blk=b)
+        now.n, now.pc = c.n, c.pc
+        at = {p: j.pred.index(p) for p in ways}
+        rest = [k for k, p in enumerate(j.pred) if p not in ways]
+        want = {}
+        for p in j.phis:
+            if all(ok(p.a[at[q]]) for q, ok in ways.items()):
+                v = now
+            elif len({r(p.a[k]).n for k in at.values()}) == 1:
+                v = r(p.a[at[pj]])
+            elif not self.used(p):
+                v = Val("undef", [], 8)
+            else:
+                return False
+            want[p.n] = v
+        gone = {n, m, *([heap] if heap is not None else [])}
+        todo, seen = [], set()
+        for q in self.f.blocks:
+            if q not in gone:
+                todo += [o for v in q.ops for o in v.a] + [x for x in q.term[1:] if q is not b and isinstance(x, Val)]
+                todo += [o for p in q.phis for k, o in enumerate(p.a) if q is not j or k in rest]
+        while todo:
+            v = r(todo.pop())
+            if v in (stack, count, last):
+                return False
+            if v.n not in seen and v.op not in ("load", "call", "phi"):
+                seen.add(v.n)
+                todo += v.a
+        for p in list(j.phis):
+            p.a = [p.a[k] for k in rest] + [want[p.n]]
+            if len(p.a) == 1:
+                p.op = "copy"
+        j.phis = [p for p in j.phis if p.op == "phi"]
+        j.pred = [j.pred[k] for k in rest] + [b]
+        b.ops[b.ops.index(c)] = now
+        b.term, b.succ = ("goto",), [j]
+        self.f.blocks = [q for q in self.f.blocks if q not in gone]
+        return True
+
+    def last_item(self, v, stack, count) -> bool:
+        """Whether v loads the stack's item before the count: of an address `stack + count * 8`."""
+        r = self.resolve
+        a = [r(x) for x in v.a]
+        if len(a) == 1 and a[0].op == "add":
+            a = [r(x) for x in a[0].a]
+        return len(a) == 2 and a[0] is stack and a[1].op == "shl" and r(a[1].a[0]) is count and r(a[1].a[1]).imm == 3
 
     def current(self):
         """Whether there was one."""

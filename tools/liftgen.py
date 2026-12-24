@@ -223,6 +223,8 @@ VARIANTS = [
     {"pins": False},
     {"refs": False},
     {"current": False},
+    {"ambient": False},
+    {"emptied": False},
     {"valued": False},
     {"closing": False},
     {"byval": True},

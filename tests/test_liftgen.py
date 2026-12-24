@@ -3688,6 +3688,35 @@ def test_allocator_made_the_threads_current_one(monkeypatch):
     assert re.search(r"    Unk_2771620_Scope s0\(a0\);\n    \w+->field_8 = 0;\n\}", func), func
 
 
+def test_threads_current_allocator_looked_up():
+    heap = BASE + 0x65D700
+    callees = {TLS: Sig("_ZN2nn2os11GetTlsValueENS0_7TlsSlotE", ["u32"]), heap: Sig("Unk_65d700", [], ret="void*")}
+    zeros = [str_x(31, 19, 0x60), str_x(31, 19, 0x68), str_x(31, 19, 0x70)]
+    rest = [str_x(31, 19, 0x80), 0xB9008A7F]
+
+    def look(before, after, default=True, opts=None):
+        words = [0xA9BE7BFD, 0xF9000BF3, 0x910003FD, 0xAA0003F3, *before]
+        words.append(bl(len(words), TLS))
+        words += [0xB40000C0, ldr_x(8, 0, 0x80), 0xB4000088, 0x8B080C08, 0xF85F8100]
+        words += [0xB5000040, bl(len(words) + 1, heap)] if default else [0x14000002, 0xAA1F03E0]
+        return lift([*words, str_x(0, 19, 0x78), *after, 0xF9400BF3, 0xA8C27BFD, RET], ["void*"], callees=callees, opts=opts)
+
+    # an empty vector with it: its words are zero before, or after it where the allocator is a temporary
+    text, func = look(zeros, rest)
+    assert func.startswith("void ") and func.endswith("    new (self->field_60) Unk_2771620_Vector();\n}\n"), func
+    assert "return reinterpret_cast<void*>(Unk_65d700());" in text and text.index("Unk_2771620_Current() {") < text.index("struct Unk_2771620_Vector")
+    assert "Unk_2771620_Vector(Unk_2771620_Vector::Allocator());" in look([], [*zeros, *rest])[1]
+    # not a vector's
+    text, func = look([], rest)
+    assert "->field_78 = " in func and "Unk_2771620_Current()" in func and "Unk_2771620_Vector" not in text
+    assert "Unk_2771620_Vector" not in look(zeros, rest, opts={"emptied": False})[0]
+    # null without one
+    text, func = look([], rest, default=False)
+    assert "Unk_2771620_Top()" in func and "stack == nullptr || stack->count == 0" in text
+    _, func = look(zeros, rest, opts={"ambient": False})
+    assert "GetTlsValue" in func
+
+
 def test_new_object_whose_constructor_was_inlined(monkeypatch):
     slot, base = BASE + 0x9000, BASE + 0x3000
     page = (slot >> 12) - (ADDR >> 12)

@@ -108,7 +108,7 @@ CHEAP = {"vconst", "scope", "local", "null", "const", "arg", "phi", "addr", "got
 
 
 LOOKUPS = ("vectorfind", "vectorindex", "vectorat")          # effects that write nothing
-EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "unfunc", "record", "visit", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat", "enter", "leave")
+EFFECTS = ("store", "call", "vinit", "atomic", "getter", "make", "pick", "release", "copy16", "clear", "emptied", "unfunc", "record", "visit", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "current", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat", "enter", "leave")
 CALLS = ("call", "made")
 STAY = ("ret", "tail", "trap")
 # what a registered object's destructor is made of (src/unsorted/registry/Unk_236d228.h)
@@ -141,7 +141,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "met": True, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "ambient": True, "emptied": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -2293,7 +2293,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
         """Whether all that b computes can be written inside its condition."""
         c = b.term[1]
         for v in b.ops:
-            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "hash", "text", "built", "instance", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat", "enter", "leave"):
+            if v.op in ("store", "vinit", "atomic", "getter", "copy16", "clear", "emptied", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "hash", "text", "built", "instance", "current", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat", "enter", "leave"):
                 return False
         inside = set()
 
@@ -2622,7 +2622,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                 q = v.uses[0]           # set at the end of the way it comes from
                 at = [p for p, x in zip(q.blk.pred, q.a) if x is v]
                 return (at[0], end) if len(at) == 1 else None
-            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "visit", "release", "text", "built", "enter", "leave"):
+            if v.n in self.mat and v.op != "call" or v.op in ("store", "vinit", "copy16", "clear", "emptied", "unfunc", "record", "visit", "release", "text", "built", "enter", "leave"):
                 return (v.blk, v.n)
             if v.op == "call":
                 return (v.blk, v.n)
@@ -2635,7 +2635,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
 
         first = set()
         # in reverse program order, so that users are decided first
-        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "text", "built", "enter", "leave")), key=lambda v: -v.n)
+        vals = sorted((v for v in self.all if v.op not in ("store", "vinit", "phi", "const", "copy16", "clear", "emptied", "unfunc", "record", "visit", "make", "pick", "release", "text", "built", "enter", "leave")), key=lambda v: -v.n)
         for v in vals:
             if v.op == "rebase" or v.n in self.pinned and self.o["pins"]:
                 self.mat.add(v.n)
@@ -2666,7 +2666,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                         ok = not any(v.n < e.n < p[1] and e.op == "load" and e.n in self.mat and e.n not in first for e in v.blk.ops)
                 if not ok:
                     self.mat.add(v.n)
-            elif v.op in ("atomic", "getter", "lock", "as", "once", "same", "hash", "instance", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat"):
+            elif v.op in ("atomic", "getter", "lock", "as", "once", "same", "hash", "instance", "current", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat"):
                 if v.op == "atomic" and v.imm[2] in ("cas", "store") or not self.o["inline_loads"]:
                     continue
                 if not v.uses and v is v.blk.term[-1] and v.blk.term[0] == "ret" and not any(
@@ -2980,6 +2980,10 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
         self.kinds()
         self.counted_loops()
         self.instances()
+        if self.o["ambient"]:
+            self.ambient()
+            if self.o["emptied"]:
+                self.empty_vectors()
         if self.o["corelocks"]:
             self.core_locks()
         self.counts_behind()
@@ -3421,7 +3425,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
         for v in vals:
             if v is tail:
                 continue
-            if v.op in ("store", "vinit", "copy16", "clear", "unfunc", "record", "visit", "release", "text", "built", "enter", "leave"):
+            if v.op in ("store", "vinit", "copy16", "clear", "emptied", "unfunc", "record", "visit", "release", "text", "built", "enter", "leave"):
                 out.append((v.op, v))
             elif v.op in ("make", "pick"):
                 out.append((v.op, v))
@@ -3432,7 +3436,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                 if any(r.n in self.mat for r in res):
                     continue            # its callres is the statement
                 out.append(("call", v))
-            elif v.op in ("getter", "atomic", "lock", "as", "once", "same", "hash", "instance", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat") and (not v.uses and v.n not in self.termed or v.op == "atomic" and v.imm[2]
+            elif v.op in ("getter", "atomic", "lock", "as", "once", "same", "hash", "instance", "current", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat") and (not v.uses and v.n not in self.termed or v.op == "atomic" and v.imm[2]
                                                    in ("cas", "store")):
                 out.append(("atomic", v))
             else:
@@ -4043,6 +4047,6 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
             return True
         if x.op != y.op or x.imm != y.imm or x.w != y.w or len(x.a) != len(y.a):
             return False
-        if x.op in ("load", "fb", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat", "enter", "leave"):
+        if x.op in ("load", "fb", "call", "callres", "phi", "undef", "store", "atomic", "casok", "getter", "copy16", "clear", "emptied", "unfunc", "record", "visit", "make", "pick", "release", "alloca", "lock", "as", "once", "same", "hash", "text", "built", "instance", "current", "treenext", "hashfind", "vectorfind", "vectorindex", "vectorat", "enter", "leave"):
             return False
         return all(Shaper.same(p, q) for p, q in zip(x.a, y.a))
