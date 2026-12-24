@@ -73,6 +73,7 @@ from lift.fallout import run_on  # noqa: E402
 from lift.headers import with_headers  # noqa: E402
 from lift.leafwise import leafwise  # noqa: E402
 from lift.nexsteps import CLASS as STEP_CLASS, STEP, with_job_steps  # noqa: E402
+from lift.nextimes import with_times  # noqa: E402
 from lift.pseudoglobals import PSEUDO_GLOBAL, pseudo_globals  # noqa: E402
 from lift.nodesums import FREE, itemtypes, offset_first, with_freed, with_item_types  # noqa: E402
 from lift.ticks import with_ticks  # noqa: E402
@@ -717,6 +718,11 @@ def lift(addr: int, opts=None):
             elif "itemtypes" not in opts and itemtypes(*r):
                 e.more += [{"itemtypes": True}]
             r = r[0], re.sub(r"^( *[\w:]+(?:<[^\n;=()]*>)? l\d+)\(\);$", r"\1;", r[1], flags=re.M)        # an object, not a function
+            if (made := with_times(r[1])) is not None:
+                if opts.get("nextimes", True):
+                    r[0].includes.add("<new>")
+                    r = r[0], made
+                e.more += [] if "nextimes" in opts else [{"nextimes": False}]
             if (made := pseudo_globals(r[1])) is not None:
                 if opts.get("pseudoglobals", True):
                     r[0].bodies = {**r[0].bodies, "Unk_PseudoGlobal": PSEUDO_GLOBAL}

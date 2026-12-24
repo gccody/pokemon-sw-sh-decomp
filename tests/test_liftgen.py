@@ -8718,3 +8718,31 @@ def test_pseudo_global_variables():
     # the index is read again, and two values
     assert pseudo_globals(text.replace("VALUE", value).replace("f(p3)", "f(v8)")) is None
     assert pseudo_globals(text.replace("VALUE", value, 1).replace("VALUE", "p4")) is None
+
+
+def test_current_time_of_nex():
+    from lift.nextimes import with_times
+    text = """void Unk_1(void* a0) {
+    if (Unk_244f0f0 != 0) {
+        Unk_2 l0 = Unk_15bde80(0);
+    } else {
+        Unk_3 l1 = Unk_15be030();
+    }
+    u64 l2;
+    u64 v0 = l2;
+    Unk_27f3570 = v0;
+}"""
+    made = """void Unk_1(void* a0) {
+    Unk_3 l2;
+    if (Unk_244f0f0 != 0) {
+        new (&l2) Unk_2(Unk_15bde80(0));
+    } else {
+        new (&l2) Unk_3(Unk_15be030());
+    }
+    u64 v0 = *reinterpret_cast<u64*>(&l2);
+    Unk_27f3570 = v0;
+}"""
+    assert with_times(text) == made and with_times(made) is None
+    top = text.replace("    u64 l2;\n", "").replace("{\n    if (Unk_244", "{\n    u64 l2;\n    if (Unk_244", 1)
+    assert with_times(top) == made
+    assert with_times(text.replace("    u64 v0", "    f(&l2);\n    u64 v0")) is None         # written
