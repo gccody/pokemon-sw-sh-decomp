@@ -146,7 +146,7 @@ struct Unk_13f9d50_Local40_0_68 {
     u8 field_58[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_13f9d50_Local40_0_68, field_58, 0x58);
-Unk_13f9d50_Local38 Unk_e3fe50(void*, void*, u64, u64, u64);
+Unk_13f9d50_Local38 Unk_e3fe50(void*, void*, u32, u64, u64);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern u8 Unk_1b14200;
 

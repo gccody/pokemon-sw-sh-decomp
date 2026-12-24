@@ -328,7 +328,7 @@ u64 Unk_66b730(void*, u32);
 void Unk_13fb8e0(void*, u64, u64, u64, u64, void*);
 void Unk_13f7f10(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-Unk_13f9150_Local58 Unk_e3fe50(void*, void*, u64, u64, u64);
+Unk_13f9150_Local58 Unk_e3fe50(void*, void*, u32, u64, u64);
 void Unk_13f9360(void*, void*);
 void Unk_14a9460_call(Unk_14a9460*, u32, u8);
 void Unk_14a9580_set(Unk_14a9580*, bool);
