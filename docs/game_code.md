@@ -4816,6 +4816,10 @@ References and what's made to be held by one:
   (`Unk_5e7640_String::Empty()`, `Unk_8a9570_Name::Default()`), the class is
   declared with that function. A name copied from such a one, or from any other,
   is an object made by the class's copy constructor (`copied_names`, labels.py).
+  So is the static weak reference that there's one of for each class (`Unk_113e530_Instance<T>()`); a function that
+  does nothing but lock it returns what the lock gives, a `Unk_239a418_Ref<T>`.
+  Registers that clang keeps in the frame while a static is made (`tools/lift/spills.py`) aren't members of the
+  local next to them.
 - **What a constructor computes for its base** (`tools/lift/bases.py`) goes into
   the initializer: the objects made for the call are temporaries in it, and an
   argument that takes branches is an inline function's result. References by

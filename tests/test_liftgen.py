@@ -30,7 +30,7 @@ from lift.views import views
 from lift.ir import Builder, LiftError
 
 
-from lift import nexstrings
+from lift import nexstrings, statics
 from lift.ir import Fewer
 from lift.ir import Twice
 from lift.instances import INDEX, KEY, REPORT, SEVERAL, TABLE
@@ -3485,6 +3485,7 @@ def test_copy_of_a_name():
 @pytest.mark.parametrize("symbol, size, call", [
     ("_ZGVZN15Unk_8a9570_Name7DefaultEvE9s_default", 0x20, "Unk_8a9570_Name::Default().field_0"),
     ("_ZGVZN17Unk_5e7640_String5EmptyEvE5empty", 8, "Unk_5e7640_String::Empty().m_ptr"),
+    ("_ZGVZ20Unk_113e530_InstanceI8Unk_3000ER16Unk_113e530_WeakIT_EvE8instance", 8, "Unk_113e530_Instance<Unk_3000>().m_handle.m_ptr"),
 ])
 def test_static_of_a_class_in_the_sources(monkeypatch, symbol, size, call):
     # u64 f() { return Default().field_0; }: what constructs it doesn't matter
@@ -3498,7 +3499,7 @@ def test_static_of_a_class_in_the_sources(monkeypatch, symbol, size, call):
     monkeypatch.setattr(Env, "__init__", lambda self, *a, _init=Env.__init__, **kw: (_init(self, *a, **kw), self.data_names.update({
         GUARD - BASE: [symbol]}))[0])
     text, func = lift(words, [], callees=callees, got=got, plt=plt)
-    assert call in func and "__cxa" not in func and call.split("::")[1].split(".")[0] + " {" in text
+    assert call in func and "__cxa" not in func and re.sub(r".*::|<.*?>", "", call).split(".")[0] + " {" in text
 
 
 def test_reference_locked_unless_its_handle_is_null(monkeypatch):
@@ -7880,3 +7881,41 @@ def test_condition_that_a_test_picks():
     _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["u32"])})
     assert "if (self->field_0 >= 2 ? self->field_4 == 0 && self->field_8 < 6 : self->field_c == 0) {" in func
     assert " ? " not in lift(words, ["void*"], {"ret": "void", "either": False}, callees={CALLEE: Sig("Unk_2000", ["u32"])})[1]
+
+
+def test_object_of_a_static_weak_reference_returned():
+    body = """void* p0 = Unk_113e530_Instance<Unk_3000>().m_handle.m_ptr;
+    if (p0 != nullptr) {
+        %s
+        if (p1 != nullptr) {
+            result.field_0 = p1;
+            return result;
+        }
+    }
+    result.field_0 = nullptr;
+    return result;
+}
+"""
+    head = "Unk_1000_Return Unk_1000() {\n    Unk_1000_Return result;\n    "
+    func, lock, gone = statics.objects(head + body % "void* p1 = Unk_LockWith<void, Unk_2000>(p0);")
+    assert func == ("Unk_239a418_Ref<void> Unk_1000() {\n    return Unk_LockWithRef<void, Unk_2000>("
+                    "reinterpret_cast<const Unk_239a418_Ref<void>&>(Unk_113e530_Instance<Unk_3000>().m_handle));\n}\n")
+    assert (lock, gone) == ("Unk_LockWithRef", "Unk_1000_Return")
+    func, lock, _ = statics.objects(head + body % "Unk_3000* p1 = Unk_LockAs<Unk_3000>(p0).Release();")
+    assert func.startswith("Unk_239a418_Ref<Unk_3000> ") and lock == "Unk_LockRef" and "Unk_LockRef<Unk_3000>(" in func
+    assert statics.objects(head + body % "Unk_3000* p1 = Unk_2000(p0);") is None
+
+
+def test_registers_kept_while_a_static_is_made(monkeypatch):
+    # u32 l0 = 0; Unk_2020(&l0, a0, Empty().m_ptr): w0 is stored next to l0 for the time of __cxa_guard_acquire
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xB9000BFF, 0x90000008, 0xF9400108, 0x08DFFD08, 0x36000000 | 10 << 5 | 8,
+             0x90000008, 0xF9400508, ldr_x(2, 8, 0), 0x2A0003E1, 0x910023E0, bl(13, CALLEE + 0x20), 0xA9417BFD, 0x910083FF, RET,
+             0xB9000FE0, 0x90000000, 0xF9400000, bl(20, CALLEE), 0x2A0003E9, 0xB9400FE0, 0x34000000 | (8 - 23 & 0x7FFFF) << 5 | 9,
+             0x90000008, 0xF9400508, str_x(31, 8, 0), 0x90000000, 0xF9400000, bl(29, CALLEE + 0x10), 0xB9400FE0, b(8 - 31)]
+    plt = {CALLEE - BASE: "__cxa_guard_acquire", CALLEE + 0x10 - BASE: "__cxa_guard_release"}
+    callees = {CALLEE: Sig("__cxa_guard_acquire", ["void*"]), CALLEE + 0x10: Sig("__cxa_guard_release", ["void*"]),
+               CALLEE + 0x20: Sig("Unk_2020", ["void*", "u32", "void*"])}
+    monkeypatch.setattr(Env, "__init__", lambda self, *a, _init=Env.__init__, **kw: (_init(self, *a, **kw), self.data_names.update({
+        GUARD - BASE: ["_ZGVZN17Unk_5e7640_String5EmptyEvE5empty"]}))[0])
+    text, func = lift(words, ["u32"], {"ret": "void"}, callees=callees, got={ADDR: GUARD, ADDR + 8: GUARD - 8}, plt=plt)
+    assert "Unk_2020(&l0, a0, Unk_5e7640_String::Empty().m_ptr)" in func and "u32 l0" in func, func

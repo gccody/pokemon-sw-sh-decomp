@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import re
 
+from .optionals import optional
+
 END = re.compile(r"static_cast<void\*>\(reinterpret_cast<\w+\*>\(&(\w+)->field_([0-9a-f]+)\)\) (>|<|<=|>=) (\w+)")
 
 
@@ -254,7 +256,7 @@ def taken(text: str) -> str:
     return RESULT.sub(take, text)
 
 
-SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken}
+SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional}
 
 
 def spelled(text: str, names: str) -> str:

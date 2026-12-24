@@ -77,13 +77,14 @@ from .scalars import scalars
 from .slots import Slots
 from .spawns import Spawns
 from .successors import Successors
+from .spills import guard_spills
 from .splits import Splits
 from .nexstrings import NexStrings
 from .strings import Strings
 from .nexlists import NexLists
 from .stationurls import StationUrls
 from .fixedstrings import FixedStrings
-from .statics import Statics
+from .statics import Statics, known
 from .tables import Tables
 from .temps import REGISTERED, Temporaries
 from .texts import Texts
@@ -456,6 +457,8 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         if guard is None or load not in a.ops:
             return False
         guard += load.imm[0]
+        if known(self.env.data_names.get(guard - self.env.base, ())) is not None:
+            return False        # not a type's (statics.py)
         join, b = a.succ if c.imm[1] else a.succ[::-1]
         self.kept_over(b, guard)
         if b.pred != [a] or b.term[0] != "cond" or not self.guard_call(b, "__cxa_guard_acquire", guard):
@@ -2911,6 +2914,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         self.outlived = set()       # locals whose slot a temporary has after them (webs.py, constructed)
         self.bytes = set()
         self.rematerialized()
+        guard_spills(self)
         self.statics()
         if self.o["within"]:
             self.members_of_globals()
