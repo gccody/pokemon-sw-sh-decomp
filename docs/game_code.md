@@ -5265,7 +5265,8 @@ References and what's made to be held by one:
 - **One statement for several tests** (`tools/lift/twice.py`, `{"twice": 1}` or `2`). `if (a1 == 2) f(); else if (a1 == 3)
   f();` keeps two compares where `a1 == 2 || a1 == 3` becomes `(a1 | 1) == 3`; clang merges the calls after that.
 - **One `return`** (`tools/lift/oneexit.py`, `{"one": 1}` to `3`): a `result` that the branches set, for functions that
-  keep branches where a `return` in each arm gives `csel`s.
+  keep branches where a `return` in each arm gives `csel`s. A `switch` that ends the function sets it in its cases,
+  with a `break` each.
 - **A result's class told by code** (`Env.copied_result`, off with `{"told": False}`). An unnamed function that puts its
   result in memory says which class it is by the copy constructor it runs on x8 (`return Unk_165e060Value<0>();`), or by
   the function it hands x8 on to. The object is only named so when it has the class's fields alone.
@@ -5381,6 +5382,11 @@ References and what's made to be held by one:
   base's constructor, NEX's `StepSequenceJob(2, Unk_15c5880_arg())`, a class with an inline constructor stands between the two, as in 0x710163a980.
 - Two objects passed by value have their places in the source's order, the first the highest one, whatever the order of the blocks:
   `if (!c) { f(Error(4)); return true; }` before the rest (`lift/guards.py`), as in 0x7101574230.
+- **Pia's jobs** set a state, a result and the next step in each arm, and clang merges the ends. The spellings, each a further option of the
+  best one: what follows an `if` in its arms, with the values they'd have set for it (`lift/leafwise.py`, `{"leafwise": 0}`); one `return` after
+  arms that would each give the same constant, in both orders (`lift/fallout.py`, `{"fallout": 0}`), which moves `mov w0, #5` behind the step's stores;
+  the result of a call read in the condition itself (`lift/askedthere.py`, `{"askedthere": True}`); a case of the last `switch` behind it
+  (`lift/aftercases.py`, `{"aftercase": 0}`); and deadlines as sums of ticks (`lift/ticks.py`, `{"ticks": "early"}` or `"late"`). 0x7101703f90 takes three.
 - **Pia's log functions** are empty, but are still told flags (`lift/printouts.py`, off with `{"printouts": False}`): a temporary
   `nn::pia::Unk_1653bb0_flags`.
 - A function that a header the text includes declares with another result (`operator new`'s in `<nn/nex/RootObject.h>`) keeps the header's

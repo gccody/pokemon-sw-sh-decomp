@@ -63,7 +63,12 @@ from lift.env import FP, NODE, Env  # noqa: E402
 from lift.oneexit import oneexit  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
+from lift.aftercases import after_cases  # noqa: E402
+from lift.askedthere import asked_there  # noqa: E402
+from lift.fallout import run_on  # noqa: E402
 from lift.headers import with_headers  # noqa: E402
+from lift.leafwise import leafwise  # noqa: E402
+from lift.ticks import with_ticks  # noqa: E402
 from lift.guards import guarded  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
 from lift.payloads import with_payloads  # noqa: E402
@@ -686,6 +691,21 @@ def lift(addr: int, opts=None):
             if (made := with_base_between(*r)) is not None:
                 r = made if opts.get("between") else r
                 e.more += [] if "between" in opts else [{"between": True}]
+            if with_ticks(r[1], "late") is not None:
+                r = (r[0], with_ticks(r[1], opts["ticks"])) if "ticks" in opts else r
+                e.more += [] if "ticks" in opts else [{"ticks": "early"}, {"ticks": "late"}]
+            if (made := asked_there(r[1])) is not None:
+                r = (r[0], made) if opts.get("askedthere") else r
+                e.more += [] if "askedthere" in opts else [{"askedthere": True}]
+            if made := leafwise(r[1]):
+                r = (r[0], made[opts["leafwise"] % len(made)]) if "leafwise" in opts else r
+                e.more += [] if "leafwise" in opts else [{"leafwise": i} for i in range(min(len(made), 6))]
+            if made := run_on(r[1]):
+                r = (r[0], made[opts["fallout"] % len(made)]) if "fallout" in opts else r
+                e.more += [] if "fallout" in opts else [{"fallout": i} for i in range(min(len(made), 4))]
+            if made := after_cases(r[1]):
+                r = (r[0], made[opts["aftercase"] % len(made)]) if "aftercase" in opts else r
+                e.more += [] if "aftercase" in opts else [{"aftercase": i} for i in range(min(len(made), 8))]
             r = with_headers(*r)
             if (made := guarded(r[1])) is not None:
                 r = (r[0], made) if opts.get("guarded") else r

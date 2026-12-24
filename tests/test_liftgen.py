@@ -8363,6 +8363,121 @@ def test_flags_told_to_an_empty_function(monkeypatch):
     assert "Unk_1653bb0_flags" not in lift(words, ["void*"], {"ret": "void", "printouts": False}, callees=callees)[1]
 
 
+def test_deadline_in_ticks():
+    from lift.ticks import with_ticks
+    text = "    u64 v0 = *Unk_165c6b0();\n    void* p0 = Unk_2000();\n    self->field_8 = static_cast<Unk_Stride<0x7d0>*>(p0) + v0;\n"
+    assert with_ticks(text, "late") == text.replace("static_cast<Unk_Stride<0x7d0>*>(p0) + v0", "reinterpret_cast<void*>(reinterpret_cast<u64>(p0) + v0 * 2000)")
+    early = with_ticks(text, "early")
+    assert "u64 v0 = *Unk_165c6b0() * 2000;" in early and "reinterpret_cast<u64>(p0) + v0);" in early
+    assert with_ticks(text.replace("165c6b0", "3000"), "late") is None
+
+
+def test_case_behind_its_switch():
+    from lift.aftercases import after_cases
+    text = """void Unk_1(u32 a0) {
+    switch (a0) {
+    case 1:
+        f();
+        return;
+    default: {
+        g();
+        return;
+    }
+    }
+}
+"""
+    assert after_cases(text) == [text.replace("        f();\n        return;", "        break;").replace("    }\n}", "    }\n    f();\n    return;\n}"),
+                                 """void Unk_1(u32 a0) {
+    switch (a0) {
+    case 1:
+        f();
+        return;
+    default:
+        break;
+    }
+    g();
+    return;
+}
+"""]
+    assert after_cases(text.replace("        g();\n        return;", "        g();")) == []
+
+
+def test_what_follows_in_each_arm():
+    from lift.leafwise import leafwise
+    text = """u32 Unk_1(void* a0) {
+    u32 v1;
+    if (f()) {
+        g();
+        v1 = 4;
+    } else {
+        v1 = 6;
+    }
+    self->field_8 = v1;
+    return 5;
+}
+"""
+    assert leafwise(text) == ["""u32 Unk_1(void* a0) {
+    if (f()) {
+        g();
+        self->field_8 = 4;
+        return 5;
+    } else {
+        self->field_8 = 6;
+        return 5;
+    }
+}
+"""]
+    assert leafwise(text.replace("v1 = 6", "h()")) == []        # not each arm's
+    assert leafwise(text.replace("    return 5;", "    return v2;").replace("(void* a0) {", "(void* a0) {\n    u32 v2 = f();"))[0].count("return v2;") == 2
+
+
+def test_one_return_behind_the_arms():
+    from lift.fallout import run_on
+    text = """u32 Unk_1(void* a0) {
+    if (f()) {
+        g();
+        return 5;
+    }
+    if (h()) {
+        return 1;
+    }
+    i();
+    return 5;
+}
+"""
+    plain, turned = run_on(text)
+    assert plain == """u32 Unk_1(void* a0) {
+    if (f()) {
+        g();
+    } else {
+        if (h()) {
+            return 1;
+        }
+        i();
+    }
+    return 5;
+}
+"""
+    assert turned.startswith("u32 Unk_1(void* a0) {\n    if (!f()) {\n        if (h()) {\n") and turned.endswith("    } else {\n        g();\n    }\n    return 5;\n}\n")
+    assert run_on(text.replace("return 1", "return 2").replace("i();\n    return 5", "i();\n    return 3")) == []
+
+
+def test_result_read_where_the_call_is():
+    from lift.askedthere import asked_there
+    text = """    u32 v0;
+    {
+        nn::pia::Unk_165e060 l0 = f(p1);
+        v0 = l0.m_Value;
+    }
+    u32 v1;
+    if (v0 != 0 || g()) {
+"""
+    assert asked_there(text) == "    u32 v1;\n    if (f(p1).m_Value != 0 || g()) {\n"
+    assert asked_there(text + "        h(v0);\n") is None
+    compared = text.replace("l0.m_Value", "l0 == Value<3>()")
+    assert asked_there(compared) == "    u32 v1;\n    if (f(p1) == Value<3>() || g()) {\n"
+
+
 def test_function_that_a_header_declares_otherwise():
     from lift.emit import Decls
     from lift.headers import with_headers
@@ -8371,3 +8486,41 @@ def test_function_that_a_header_declares_otherwise():
     d, func = with_headers(d, "    Unk_7* r0 = Unk_1(f(8));\n    Unk_7* r1 = Unk_3(8);\n", {"Unk_1": "void*", "Unk_2": "void*"})
     assert func == "    Unk_7* r0 = static_cast<Unk_7*>(Unk_1(f(8)));\n    Unk_7* r1 = Unk_3(8);\n"
     assert [*d.ext] == ["Unk_2(u64)", "Unk_3(u64)"]
+
+
+def test_one_result_of_a_switch():
+    text = """bool Unk_1(u32 a0) {
+    switch (a0) {
+    case 0:
+        return true;
+    default:
+        return false;
+    case 4: {
+        if (f()) {
+            return false;
+        }
+        g();
+        return false;
+    }
+    }
+}
+"""
+    assert oneexit(text, 3) == """bool Unk_1(u32 a0) {
+    bool result = false;
+    switch (a0) {
+    case 0:
+        result = true;
+        break;
+    case 4: {
+        if (!f()) {
+            g();
+        }
+        break;
+    }
+    }
+    return result;
+}
+"""
+    broken = text.replace("        return true;", "        break;").replace("    }\n}", "    }\n    return true;\n}")
+    assert "    case 0:\n        result = true;\n        break;\n" in oneexit(broken, 2) and oneexit(broken, 2).endswith("    }\n    return result;\n}\n")
+    assert oneexit(text.replace("        g();\n        return false;", "        g();"), 3).count("return") == 3       # it falls into the next one
