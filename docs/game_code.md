@@ -4827,6 +4827,10 @@ References and what's made to be held by one:
   elements of up to three parts. For a member of a larger one `fit` starts from an element of plain numbers with the
   size that the code divides by, and replaces its words with what else they can be (a reference, a string, an owned
   object, a vector) as long as the member comes closer to the original.
+  An element's constructors and destructor can be functions elsewhere, which are called for each of them (`+`, `&`, `~`
+  before the parts). All of it zeroed before the constructor is called: the element only holds the object that has it.
+  A vector in the element that is copied, not moved, when the memory grows: the element declares its copy constructor
+  (`=`). A hashed name (0x20 bytes) starts with 0xcbf29ce484222645, and its reference is at 0x18.
 - **What an inlined constructor takes.** A `bool` that the function takes by value is made 0 or 1 once, before the
   allocation, so T's constructor takes a `const bool&`. Overlapping copies at an object's end are one struct copy,
   whose size is no multiple of 8.
