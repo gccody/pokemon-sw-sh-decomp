@@ -95,7 +95,7 @@ from lift.statics import objects  # noqa: E402
 from lift.optionals import HELPER as OPTIONAL  # noqa: E402
 from lift.spelled import TAKEN, spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
-from lift.tallies import tallied  # noqa: E402
+from lift.tallies import tallied as items_tallied  # noqa: E402
 from lift.typeslots import typed as typeslots  # noqa: E402
 from lift.uniform import with_uniform  # noqa: E402
 from lift.unvector import HEADER as VECTOR_HEADER, OWN, OWN_TEXT, SIZE as VECTOR_SIZE, from_itself, unvector, vector_members  # noqa: E402
@@ -509,14 +509,14 @@ def lift(addr: int, opts=None):
             if e.shape.headed:
                 e.more.append({"topped": False})
             if e.shape.chosen:
-                e.more.append({"either": False})
+                e.more.append({"bytest": False})
             if opts.get("typeslots", True):
                 r = typeslots(*r) or r[0], r[1]
             if opts.get("setters", True) and (made := with_setters(*r)) is not None:
                 r = made
                 e.more += [] if "setters" in opts else [{"setters": False}]
             if opts.get("tallies", True):
-                func, helpers = tallied(r[1], opts.get("tallies", True))
+                func, helpers = items_tallied(r[1], opts.get("tallies", True))
                 if helpers:
                     r[0].raw |= helpers
                     r = r[0], func
