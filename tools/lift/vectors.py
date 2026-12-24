@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 import struct
 
-from .ir import LiftError, Val, imm_of
+from .ir import COND_INV, LiftError, Val, imm_of
 
 REG = re.compile(r"v(\d+)\.(4s|2s|16b|8b|2d|8h|4h|1d)")
 LANE = re.compile(r"v(\d+)\.([sdbh])\[(\d+)\]")
@@ -269,13 +269,31 @@ def select(b, m, x, y):
     return new(b, "vcall", [m, x, y], 16, ("vbslq", None), F4)
 
 
+def held(b, v):
+    """v, or the number that a register holds on all ways here. A loop keeps the bytes that its `tbl`s pick by in one:
+    its phi has no values yet, but what it had before the loop."""
+    found, seen, work = {}, set(), [v]
+    while work:
+        x = b.resolve(work.pop())
+        if x.n in seen:
+            continue
+        seen.add(x.n)
+        if x.op == "phi":
+            work += x.a or [p.regs[x.imm] for p in x.blk.pred if x.imm in p.regs]
+        elif x.op == "fconst":
+            found[struct.pack("<d", x.imm)] = x
+        else:
+            return v
+    return found.popitem()[1] if len(found) == 1 else v
+
+
 def swizzle(b, mn, ops, dst, arr):
     """tbl: bytes picked from one or two vectors."""
     regs = re.findall(r"v(\d+)\.16b", ops[1])
     m = REG.fullmatch(ops[2])
     if arr != "8b" or len(regs) not in (1, 2):
         raise LiftError(mn)
-    idx = raw(b, m[1])
+    idx = held(b, raw(b, m[1]))
     if idx.op != "fconst" or idx.w != 8:
         raise LiftError(mn + " by a variable")
     k = new(b, "vconst", (), 8, struct.pack("<d", idx.imm), B8)
@@ -342,9 +360,12 @@ def step(b, mn, ops) -> bool:
     if mn == "dup" and m:
         if (m2 := LANE.fullmatch(ops[1])):
             v = raw(b, m2[1])
-            if v.op == "vcall" and v.imm[0].rstrip("q") in CONDITION and m2[3] == "0" and w == 16:
+            no = v.op == "vcall" and v.imm[0].removesuffix("q") == "vmvn"         # `!(x >= y)`, true for a NaN
+            v = b.resolve(v.a[0]) if no else v
+            if v.op == "vcall" and v.imm[0].removesuffix("q") in CONDITION and m2[3] == "0" and w == 16:
                 x, y = (first(b, a) for a in v.a)
-                c = b.new("cond", [x, y], 4, (CONDITION[v.imm[0].rstrip("q")], "fcmp"))
+                cc = CONDITION[v.imm[0].removesuffix("q")]
+                c = b.new("cond", [x, y], 4, (COND_INV[cc] if no else cc, "fcmp"))
                 return put(new(b, "vmask", [c], 16, vt=U4))
             x = lane(b, m2[1], int(m2[3]), 4 if m2[2] == "s" else 8)
             if m2[2] != "s":
