@@ -173,10 +173,10 @@ void Unk_3df860(void* a0, void* a1) {
     Unk_3df860_Self* self = static_cast<Unk_3df860_Self*>(a0);
     Unk_3dd7b0(reinterpret_cast<Unk_3dd7b0_T*>(self), static_cast<Unk_3dd7b0_Ctx*>(a1));
     self->field_40 = 0;
-    self->field_6c = 0;
     self->field_78 = 0;
-    self->field_80 = 0;
     new (self) Unk_23852e8;
+    self->field_6c = 0;
+    self->field_80 = 0;
     self->field_b0 = 0;
     memset(self->field_98, 0, 0x14);
     new (reinterpret_cast<u8*>(self) + 0x88) Unk_23855d0;

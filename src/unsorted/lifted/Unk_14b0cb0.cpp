@@ -6,6 +6,7 @@
 #include <types.h>
 #include <new>
 
+struct Unk_17e9010_Result;
 template <typename>
 struct Unk_239a418_Ref;
 namespace nn {
@@ -50,26 +51,6 @@ struct Unk_239a418_Ref {
         }
     }
     T* m_ptr;
-};
-template <u32 N>
-struct Unk_Block {
-    u32 words[N / 4];
-};
-struct Unk_14ad840_Self_68;
-struct Unk_17e9010_Result {
-    u64 _0[0x10];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_14ad840_Self_68 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_14ad840_Self_68, field_48, 0x48);
-struct Unk_23dba78 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_23dba78() {}
 };
 struct Unk_14b0cb0_Result;
 struct Unk_14b0cb0_Arg1 {
@@ -184,6 +165,11 @@ struct Unk_23f5ec8 : Unk_23f5ec8_0, Unk_23f5ec8_48, Unk_23f5ec8_50 {
 struct Unk_New {
     Unk_14b0cb0_Result* Unk_14b0cb0(void*);
 };
+struct Unk_23dba78 {
+    virtual void vf0();
+    virtual void vf1();
+    Unk_23dba78() {}
+};
 struct Unk_23f2df0 : Unk_23f5ec8 {
     virtual void vf13();
     virtual void vf14();
@@ -260,13 +246,13 @@ struct Unk_23f3840 : Unk_23f3840_0, Unk_23f3840_48, Unk_23f3840_50 {
     ~Unk_23f3840();
     Unk_23f3840();
 };
+extern u32 Unk_2771620;
+extern "C" void* memset(void*, int, unsigned long);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-extern u32 Unk_2771620;
-extern "C" void* memset(void*, int, unsigned long);
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -290,7 +276,6 @@ inline Unk_23f2df0::Unk_23f2df0() : Unk_23f5ec8() {
     field_b8 = 0;
     new (reinterpret_cast<u8*>(reinterpret_cast<Unk_14b0cb0_Result*>(this)) + 0x90) Unk_23dba78;
     field_98 = 0;
-    field_1d0 = 0;
     field_a0 = 0;
     field_a8 = 0;
     field_1a0 = 0;
@@ -299,6 +284,7 @@ inline Unk_23f2df0::Unk_23f2df0() : Unk_23f5ec8() {
     field_1c8 = 0;
     field_1b0 = 0xcbf29ce484222645;
     field_1b8 = "";
+    field_1d0 = 0;
 }
 
 inline Unk_23f3840::Unk_23f3840() {}

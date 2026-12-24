@@ -182,7 +182,7 @@ void Unk_1312f50(void* a0) {
 }
 
 // 0x7101313c10
-void Unk_1313c10(void* a0, u32 a1, u64 a2) {
+void Unk_1313c10(void* a0, u32 a1, u32 a2) {
     Unk_1313c10_Self* self = static_cast<Unk_1313c10_Self*>(a0);
     u16 r0 = Unk_76bb80(self->field_170, static_cast<u32>(a2));
     if (self->field_198 <= a1) {

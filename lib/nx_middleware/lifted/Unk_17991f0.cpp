@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_1799310_Self;
 struct Unk_17991f0_Self_10_Links {
     Unk_17991f0_Self_10_Links* field_0;
     Unk_17991f0_Self_10_Links* field_8;
@@ -103,16 +104,15 @@ PKMN_OFFSET_ASSERT(Unk_179acc0_Self_8, field_98, 0x98);
 Unk_17b3550_Result* Unk_17b3550(void*, void*);
 u32 Unk_17b9050(void*, u32, u64, void*);
 u64 Unk_17b33d0(void*, void*, bool);
-Unk_1799310_Result* Unk_1799310(void*, u32, u64, u64);
+Unk_1799310_Result* Unk_1799310(Unk_1799310_Self*, u32, u64, u64);
 
 // 0x71017991f0
-Unk_17b3550_Result* Unk_17991f0(void* a0, u64 a1, u32 a2, u64 a3, void* a4) {
-    Unk_17991f0_Self* self = static_cast<Unk_17991f0_Self*>(a0);
-    Unk_17b3550_Result* r0 = Unk_17b3550(self->field_38, const_cast<char*>("__arcsh"));
+Unk_17b3550_Result* Unk_17991f0(Unk_17991f0_Self* a0, u64 a1, u32 a2, u64 a3, void* a4) {
+    Unk_17b3550_Result* r0 = Unk_17b3550(a0->field_38, const_cast<char*>("__arcsh"));
     if (r0 == nullptr) {
-        Unk_17991f0_Self_10* p0 = reinterpret_cast<Unk_17991f0_Self_10*>(self->field_8.field_8);
+        Unk_17991f0_Self_10* p0 = reinterpret_cast<Unk_17991f0_Self_10*>(a0->field_8.field_8);
         Unk_17991f0_Self_10* p1 = p0;
-        while (&self->field_8 != &p1->field_0) {
+        while (&a0->field_8 != &p1->field_0) {
             Unk_17b3550_Result* r1 = Unk_17b3550(p1->field_10->field_a0, const_cast<char*>("__arcsh"));
             if (r1 != nullptr && Unk_17b9050(r1->field_38, a2, a3, a4) != static_cast<u32>(-1)) {
                 return r1;
@@ -120,21 +120,20 @@ Unk_17b3550_Result* Unk_17991f0(void* a0, u64 a1, u32 a2, u64 a3, void* a4) {
             Unk_17991f0_Self_10* p2 = reinterpret_cast<Unk_17991f0_Self_10*>(p1->field_0.field_8);
             p1 = p2;
         }
-        u64 r2 = Unk_17b33d0(Unk_1799310(self, a2, a3, reinterpret_cast<u64>(a4))->field_a0, const_cast<char*>("__arcsh"), true);
+        u64 r2 = Unk_17b33d0(Unk_1799310(reinterpret_cast<Unk_1799310_Self*>(a0), a2, a3, reinterpret_cast<u64>(a4))->field_a0, const_cast<char*>("__arcsh"), true);
         if (r2 == 0) {
             return nullptr;
         }
-        self->vf22(r2, a1, a2, a3, a4);
+        a0->vf22(r2, a1, a2, a3, a4);
         return reinterpret_cast<Unk_17b3550_Result*>(r2);
     }
     return r0;
 }
 
 // 0x710179ac60
-void Unk_179ac60(void* a0, u64 a1, void* a2) {
-    Unk_179ac60_Self* self = static_cast<Unk_179ac60_Self*>(a0);
-    Unk_179ac60_Self_8* p0 = reinterpret_cast<Unk_179ac60_Self_8*>(self->field_0.field_8);
-    if (&self->field_0 == &p0->field_0) {
+void Unk_179ac60(Unk_179ac60_Self* a0, u64 a1, void* a2) {
+    Unk_179ac60_Self_8* p0 = reinterpret_cast<Unk_179ac60_Self_8*>(a0->field_0.field_8);
+    if (&a0->field_0 == &p0->field_0) {
         return;
     }
     Unk_179ac60_Self_8* p1 = p0;
@@ -144,14 +143,13 @@ void Unk_179ac60(void* a0, u64 a1, void* a2) {
         }
         Unk_179ac60_Self_8* p2 = reinterpret_cast<Unk_179ac60_Self_8*>(p1->field_0.field_8);
         p1 = p2;
-    } while (&self->field_0 != &p1->field_0);
+    } while (&a0->field_0 != &p1->field_0);
 }
 
 // 0x710179acc0
-void Unk_179acc0(void* a0, u64 a1, void* a2) {
-    Unk_179acc0_Self* self = static_cast<Unk_179acc0_Self*>(a0);
-    Unk_179acc0_Self_8* p0 = reinterpret_cast<Unk_179acc0_Self_8*>(self->field_0.field_8);
-    if (&self->field_0 == &p0->field_0) {
+void Unk_179acc0(Unk_179acc0_Self* a0, u64 a1, void* a2) {
+    Unk_179acc0_Self_8* p0 = reinterpret_cast<Unk_179acc0_Self_8*>(a0->field_0.field_8);
+    if (&a0->field_0 == &p0->field_0) {
         return;
     }
     Unk_179acc0_Self_8* p1 = p0;
@@ -161,5 +159,5 @@ void Unk_179acc0(void* a0, u64 a1, void* a2) {
         }
         Unk_179acc0_Self_8* p2 = reinterpret_cast<Unk_179acc0_Self_8*>(p1->field_0.field_8);
         p1 = p2;
-    } while (&self->field_0 != &p1->field_0);
+    } while (&a0->field_0 != &p1->field_0);
 }

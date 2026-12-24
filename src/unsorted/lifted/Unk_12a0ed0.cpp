@@ -217,19 +217,19 @@ struct Unk_2771620_Scope {
 };
 inline Unk_2444020_Parent::Unk_2444020_Parent() {
     field_50 = 0;
-    new (reinterpret_cast<u8*>(reinterpret_cast<Unk_12a0ed0_Result*>(this)) + 0x60) Unk_236d618;
     field_68 = 0;
     memset(field_70, 0, 0x20);
     memset(field_f0, 0, 0x20);
+    new (reinterpret_cast<u8*>(reinterpret_cast<Unk_12a0ed0_Result*>(this)) + 0x60) Unk_236d618;
 }
 
 inline Unk_2444020::Unk_2444020() : Unk_2444020_Parent() {
     field_170 = 0;
     field_178 = 0xcbf29ce484222645;
+    field_198 = 0;
     field_180 = "";
     field_188 = 0;
     field_190 = 0;
-    field_198 = 0;
     field_1a0 = 0;
     field_1a8 = 0;
     field_1b0 = 0;

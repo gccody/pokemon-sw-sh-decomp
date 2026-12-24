@@ -106,7 +106,7 @@ u32 Unk_762930_call(const Unk_762930*);
 bool Unk_767950(void*, u32);
 u16 Unk_762d70_call(const Unk_762d70*);
 u32 Unk_767160_call(const Unk_767160*);
-void Unk_762d90_call(const Unk_762d90*, u32);
+void Unk_762d90_call(const Unk_762d90*, u16);
 u32 Unk_de6fd0(void*, u32);
 u32 Unk_764b40(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;

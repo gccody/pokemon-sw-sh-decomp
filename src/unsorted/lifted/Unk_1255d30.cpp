@@ -258,9 +258,9 @@ inline Unk_2427748::Unk_2427748(void** p2_, void** p3_, u64* p4_)
     new (reinterpret_cast<Unk_2443000*>(field_5f0)) Unk_2443000();
     field_9e0 = 0;
     new (reinterpret_cast<u8*>(reinterpret_cast<Unk_1255d30_Result*>(this)) + 0x5f0) Unk_2428358;
-    memset(field_9c0, 0, 0x10);
-    field_9e8 = 0x100000000;
     field_9d0 = 0;
+    field_9e8 = 0x100000000;
+    memset(field_9c0, 0, 0x10);
     field_9d8 = false;
     new (reinterpret_cast<Unk_2443000*>(field_9f0)) Unk_2443000();
     new (reinterpret_cast<u8*>(reinterpret_cast<Unk_1255d30_Result*>(this)) + 0x9f0) Unk_2428328;

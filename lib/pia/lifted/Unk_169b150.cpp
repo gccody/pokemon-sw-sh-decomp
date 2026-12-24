@@ -230,7 +230,7 @@ void Unk_169b890(void*);
 extern u64* Unk_27fc2d8;
 extern Unk_27fa890_Data_0* Unk_27fa890;
 void Unk_1655190_update(Unk_1655190*);
-void Unk_16a6900_call(void*, u64);
+void Unk_16a6900_call(void*, u32);
 void Unk_16a8570(void*);
 extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
 void Unk_16a8670(void*);

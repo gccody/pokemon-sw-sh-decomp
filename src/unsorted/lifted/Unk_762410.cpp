@@ -129,7 +129,7 @@ u32 Unk_780910(u32);
 u32 Unk_782e00_get(void*, u8);
 void* Unk_77f890(Unk_77f5f0_Self*);
 void Unk_77f740(Unk_77f5f0_Self*, u32);
-void Unk_778c10(void*, u32);
+void Unk_778c10(void*, u16);
 void Unk_77a1d0(void*, u8, u16);
 void Unk_77b050(void*, bool);
 

@@ -85,16 +85,18 @@ extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
 Unk_245c118::Unk_245c118() : nn::pia::common::StepSequenceJob() {
     field_68 = 0;
     field_70 = 0;
+    field_58 = 0;
     field_78 = 0;
     field_80 = 0;
-    field_58 = 0;
     field_60 = 0x2710;
+    void* p0 = field_91;
     field_82 = false;
     field_84 = 0;
-    memset(field_91, 0, 0x20);
+    memset(p0, 0, 0x20);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(this) + 0xb1) = 0;
     field_b8 = 0;
     field_b3 = -3;
+    void* p1 = field_f0;
     field_c0 = 0;
     field_c2 = false;
     field_90 = -3;
@@ -103,6 +105,6 @@ Unk_245c118::Unk_245c118() : nn::pia::common::StepSequenceJob() {
     u32 v0 = Unk_27fb2d8->field_b8;
     field_e8 = 0;
     field_c4 = v0 == 2;
-    memset(field_f0, 0, 0x20);
+    memset(p1, 0, 0x20);
     memset(field_c5, 0xfd, 0x20);
 }

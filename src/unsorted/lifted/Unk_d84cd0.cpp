@@ -167,6 +167,7 @@ inline Unk_23edfd0_Base::Unk_23edfd0_Base(void* a0, void* a1)
 Unk_23edfd0::Unk_23edfd0(void* a0, void* a1) : Unk_23edfd0_Base(a0, a1) {
     void** p1_ = static_cast<void**>(a0);
     void** p2_ = static_cast<void**>(a1);
+    field_8c = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x84) = 0;
     field_a8 = 0;
     field_98 = 0xcbf29ce484222645;
@@ -174,7 +175,6 @@ Unk_23edfd0::Unk_23edfd0(void* a0, void* a1) : Unk_23edfd0_Base(a0, a1) {
     field_e0 = 0;
     field_e8 = 0;
     void* p0 = field_f0;
-    field_8c = 0;
     memset(field_b0, 0, 0x30);
     Unk_7c2da0_set(static_cast<Unk_7c2da0*>(p0));
     Unk_2399178* p1 = reinterpret_cast<Unk_2399178*>(field_110);

@@ -198,18 +198,18 @@ Unk_1168e60_Result* Unk_New::Unk_1168e60(void* a0, void* a1, void* a2) {
         } else {
             p2 = nullptr;
         }
-        r0->field_50 = 0;
-        new (r0) Unk_241be60;
-        r0->field_58 = p0;
         r0->field_8 = p2;
+        r0->field_50 = 0;
+        r0->field_58 = p0;
+        new (r0) Unk_241be60;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_1168e60_Arg2_0_48*>(&p0->field_48)->vf2();
         }
-        r0->field_60 = v0;
         r0->field_8 = p1_;
         r0->field_10 = r0;
         r0->field_18 = 0x68;
         r0->field_20 = 8;
+        r0->field_60 = v0;
     }
     return r0;
 }

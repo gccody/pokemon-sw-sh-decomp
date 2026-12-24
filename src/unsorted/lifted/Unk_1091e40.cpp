@@ -180,8 +180,8 @@ inline Unk_240ea28::Unk_240ea28() : Unk_239a418() {
     field_60 = 0;
     field_78 = false;
     memset(field_80, 0, 0x20);
-    new (reinterpret_cast<u8*>(reinterpret_cast<Unk_1091e40_Result*>(this)) + 0x70) Unk_23a2a10;
     field_a0 = 0;
+    new (reinterpret_cast<u8*>(reinterpret_cast<Unk_1091e40_Result*>(this)) + 0x70) Unk_23a2a10;
     field_a8 = 0;
     field_7c = 0;
 }

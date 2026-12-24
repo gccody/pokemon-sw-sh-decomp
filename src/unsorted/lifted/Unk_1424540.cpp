@@ -172,8 +172,8 @@ Unk_2439900::Unk_2439900(u64 a0) : Unk_23f4318(reinterpret_cast<void*>(a0)) {
     field_c8 = 0;
     Unk_11061d0_set(static_cast<Unk_11061d0*>(p0));
     Unk_11061d0_set(reinterpret_cast<Unk_11061d0*>(field_1e0));
-    field_1f0 = v1;
     field_1f8 = 0;
+    field_1f0 = v1;
     memset(field_200, 0, 0xd);
     field_210 = 0;
 }

@@ -242,10 +242,15 @@ inline Unk_2421620_Base::Unk_2421620_Base() : Unk_2399bf0(0) {
 
 // 0x71011dbb20
 Unk_2421620::Unk_2421620() : Unk_2421620_Base() {
-    field_75 = 1;
-    field_100 = 0;
-    memset(field_80, 0, 0x20);
     field_110 = 0;
+    field_100 = 0;
+    field_75 = 1;
+    std::__1::vector<Unk_239a418_Ref2<Unk_11dbd90>,
+                     Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_11dbd90>>>* p0 =
+        reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_11dbd90>,
+                                          Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_11dbd90>>>*>(
+            field_3c8);
+    memset(field_80, 0, 0x20);
     field_120 = 0;
     field_130 = 0;
     field_140 = 0;
@@ -320,8 +325,5 @@ Unk_2421620::Unk_2421620() : Unk_2421620_Base() {
     memset(field_52c, 0, 0x10);
     field_53c = 0;
     memset(field_51c, 0, 0x10);
-    reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_11dbd90>,
-                                      Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_11dbd90>>>*>(
-        field_3c8)
-        ->reserve(0x40);
+    p0->reserve(0x40);
 }

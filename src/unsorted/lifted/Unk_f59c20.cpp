@@ -108,8 +108,8 @@ Unk_23feb78::Unk_23feb78(u64 a0, void* a1) : Unk_236d228() {
     field_30 = nullptr;
     field_48 = 0;
     field_50 = nullptr;
-    field_38 = 0xcbf29ce484222645;
     field_40 = "";
+    field_38 = 0xcbf29ce484222645;
     field_38 = p2_->field_8;
     field_40 = p2_->field_10;
     field_48 = p2_->field_18;

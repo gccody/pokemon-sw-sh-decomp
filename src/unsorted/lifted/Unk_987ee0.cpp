@@ -134,7 +134,7 @@ Unk_23c2378::Unk_23c2378(void* a0, void* a1, void* a2, void* a3) : Unk_23c1688(a
     field_5c0 = 0;
     memset(field_660, 0, 0x20);
     memset(field_5e0, 0, 0x20);
-    new (reinterpret_cast<u8*>(this) + 0x5d0) Unk_23c2620;
     field_5d8 = 0;
+    new (reinterpret_cast<u8*>(this) + 0x5d0) Unk_23c2620;
     memset(field_6e0, 0, 0x11);
 }

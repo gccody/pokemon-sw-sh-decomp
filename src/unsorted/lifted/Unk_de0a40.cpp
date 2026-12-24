@@ -141,11 +141,11 @@ void Unk_de28b0(void*, void*, u64, Unk_de28b0_Element*, u64, void*);
 // 0x7100de0a40
 Unk_23f0bf0::Unk_23f0bf0(void* a0) : Unk_239a418() {
     Unk_de0a40_Arg1* p1_ = static_cast<Unk_de0a40_Arg1*>(a0);
-    void* p0 = &field_b0;
     field_60 = p1_;
+    field_a0 = 0;
     field_70 = p1_;
     field_78 = 0x1fffffffffffffff;
-    field_a0 = 0;
+    void* p0 = &field_b0;
     field_b0 = p1_;
     field_b8 = 0x1fffffffffffffff;
     field_e0 = 0;
@@ -170,11 +170,11 @@ Unk_23f0bf0::Unk_23f0bf0(void* a0) : Unk_239a418() {
         p1, p1_->vf2(0x320, 8), 0x64,
         reinterpret_cast<Unk_de26b0_Element*>(static_cast<Unk_Stride<0x8>*>(field_190) + field_198),
         0, nullptr);
-    void* p2 = &field_210;
     field_1b0 = static_cast<u64>(-1);
+    field_200 = 0;
     field_1d0 = p1_;
     field_1d8 = 0x1fffffffffffffff;
-    field_200 = 0;
+    void* p2 = &field_210;
     field_210 = p1_;
     field_218 = 0x1fffffffffffffff;
     field_240 = 0;
@@ -183,9 +183,9 @@ Unk_23f0bf0::Unk_23f0bf0(void* a0) : Unk_239a418() {
         p2, p1_->vf2(0x320, 8), 0x64,
         reinterpret_cast<Unk_de28b0_Element*>(static_cast<Unk_Stride<0x8>*>(field_250) + field_258),
         0, nullptr);
+    field_288 = 0x100000001;
     field_1b8 = 0x400000001;
     field_1c0 = 0x4000000010;
-    field_288 = 0x100000001;
     field_290 = 0;
     memset(field_270, 0, 0x18);
     field_1c8 = 0x40000000100;

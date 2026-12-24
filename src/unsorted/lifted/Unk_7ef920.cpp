@@ -44,7 +44,7 @@ void Unk_7655b0(void*, u32);
 void Unk_765ac0_call(const Unk_765ac0*, u32);
 void Unk_7ee820(void*);
 void Unk_768270(void*, u32, void*);
-void Unk_762d90_call(const Unk_762d90*, u32);
+void Unk_762d90_call(const Unk_762d90*, u16);
 
 // 0x71007ef920
 void Unk_7ef920(void* a0, bool a1) {

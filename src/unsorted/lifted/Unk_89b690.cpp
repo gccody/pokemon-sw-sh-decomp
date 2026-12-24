@@ -258,9 +258,9 @@ inline Unk_23b8348::Unk_23b8348(u16 a1, u64 a2, Unk_89b690_Self* self, const boo
     field_78 = 0;
     field_80 = self;
     field_88 = 0;
-    field_90 = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(reinterpret_cast<Unk_89b690_Local68_0*>(this)) +
                             0x95) = 0;
+    field_90 = 0;
 }
 
 // 0x710089b690

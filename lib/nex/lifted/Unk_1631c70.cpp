@@ -25,11 +25,11 @@ PKMN_OFFSET_ASSERT(Unk_1631c70_Self, field_30, 0x30);
 // 0x7101631c70
 void Unk_1631c70(void* a0) {
     Unk_1631c70_Self* self = static_cast<Unk_1631c70_Self*>(a0);
-    self->field_28 = 0xffffffff00000000;
     self->field_8 = 0;
     self->field_10 = 0;
+    self->field_20 = 0;
+    self->field_28 = 0xffffffff00000000;
     self->field_30 = 1;
     self->field_0 = 1;
     self->field_18 = 0;
-    self->field_20 = 0;
 }

@@ -50,15 +50,15 @@ extern u32 Unk_2771620;
 // 0x7100663d40
 void Unk_663d40(void* a0, u64 a1, u32 a2, u64 a3) {
     Unk_663d40_Self* self = static_cast<Unk_663d40_Self*>(a0);
-    self->field_18 = 0x20000;
     self->field_0 = a1;
     self->field_8 = a3;
     self->field_10 = a2;
+    self->field_18 = 0x20000;
+    memset(self->field_20, 0, 0x20);
     memset(self->field_200, 0, 0x18);
     self->field_238 = 0x100;
-    memset(self->field_250, 0, 0x10);
-    memset(self->field_20, 0, 0x20);
     memset(self->field_240, 0, 0x10);
+    memset(self->field_250, 0, 0x10);
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     if (r0 != nullptr) {
         u64 v0 = r0->field_80;

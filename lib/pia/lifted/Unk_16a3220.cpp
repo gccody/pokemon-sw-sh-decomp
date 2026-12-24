@@ -292,7 +292,7 @@ Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 void Unk_16aff40(void*);
 extern void* Unk_27fc2d8;
 u64* Unk_165c6b0();
-void Unk_16a6900_call(void*, u64);
+void Unk_16a6900_call(void*, u32);
 void Unk_16b5660(void*);
 extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
 extern Unk_27fa890_Data_0* Unk_27fa890;

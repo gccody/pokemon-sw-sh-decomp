@@ -52,7 +52,7 @@ struct Unk_1307060_Result {
 };
 bool Unk_13077f0_check(const Unk_13077f0*, u32);
 Unk_1307060_Result* Unk_1307060(void*, u32, u32);
-u32 Unk_1307740(void*, u16*);
+u32 Unk_1307740(void*, void*);
 u16* Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_67bf00(Unk_67bea0_Buffer*, u16);
 bool Unk_67c270(const u16*, const u16*);
@@ -258,45 +258,6 @@ void Unk_13128d0(void* self, void* buffer, void* tag) {
             Unk_67bf00(static_cast<Unk_67bea0_Buffer*>(buffer), *p++);
     }
     Unk_67c470(static_cast<const u16*>(tag));
-}
-
-// 0x7101312b90
-u32 Unk_1312b90(void* arg0, u32 kind, u32 index) {
-    Unk_1312f50_Self* self = static_cast<Unk_1312f50_Self*>(arg0);
-    Unk_1312f50_Attr attr(Unk_1312d30(self, index));
-    u32 number = attr.Get_18_3();
-    if (number == 2)
-        number = 0;
-    u32 gender = attr.Get_0_2();
-    switch (kind) {
-        case 0:
-            return gender;
-        case 1:
-            return number;
-        case 2:
-            return gender + number * 2;
-        case 3:
-            return number == 1 ? 3 : gender;
-        case 4:
-            return Unk_1307740(Unk_24ba698,
-                               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
-                                   self->field_1a0[index].field_0)));
-        case 5:
-            return attr.m_value & 0x200000 ? 2 : number;
-        case 6: {
-            const u16* p = Unk_67bdb0_getField58(
-                reinterpret_cast<const Unk_67bdb0*>(self->field_1a0[index].field_0));
-            while (*p != 0) {
-                if (Unk_67c270(p, Unk_1f1ea0c) || Unk_67c270(p, Unk_1f1e8f0))
-                    return 0;
-                if (*p != 0x30)
-                    return 1;
-                ++p;
-            }
-            return 1;
-        }
-    }
-    return 0;
 }
 
 // 0x7101312fd0

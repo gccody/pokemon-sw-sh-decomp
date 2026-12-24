@@ -115,7 +115,7 @@ u32 Unk_7eef50(void*, u32);
 void Unk_765830(void*, u32);
 void Unk_765ac0_call(const Unk_765ac0*, u32);
 u32 Unk_7ef6a0(const Unk_7ee6b0*);
-void Unk_762d90_call(const Unk_762d90*, u32);
+void Unk_762d90_call(const Unk_762d90*, u16);
 u32 Unk_7f09c0_getField76(const Unk_7f09c0*);
 u8 Unk_7efe10(void*);
 void Unk_7664a0(void*, u8, u32);

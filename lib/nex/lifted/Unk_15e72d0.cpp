@@ -48,13 +48,12 @@ u16 Unk_1618110(void*);
 void Unk_15e9900(void*, void*);
 
 // 0x71015e72d0
-bool Unk_15e72d0(void* a0, void* a1) {
-    Unk_15e72d0_Self* self = static_cast<Unk_15e72d0_Self*>(a0);
+bool Unk_15e72d0(Unk_15e72d0_Self* a0, void* a1) {
     Unk_15e72d0_Arg1* p1_ = static_cast<Unk_15e72d0_Arg1*>(a1);
-    reinterpret_cast<Unk_15e72d0_Self_88*>(&self->field_88)->vf2();
-    Unk_15e72d0_Self_d8* p0 = reinterpret_cast<Unk_15e72d0_Self_d8*>(self->field_d0.field_8);
+    reinterpret_cast<Unk_15e72d0_Self_88*>(&a0->field_88)->vf2();
+    Unk_15e72d0_Self_d8* p0 = reinterpret_cast<Unk_15e72d0_Self_d8*>(a0->field_d0.field_8);
     bool v2;
-    if (&self->field_d0 != &p0->field_0) {
+    if (&a0->field_d0 != &p0->field_0) {
         Unk_15e72d0_Self_d8* p1 = p0;
         bool v0 = false;
         do {
@@ -79,11 +78,11 @@ bool Unk_15e72d0(void* a0, void* a1) {
             Unk_15e72d0_Self_d8* p2 = reinterpret_cast<Unk_15e72d0_Self_d8*>(p1->field_0.field_8);
             p1 = p2;
             v0 = v1;
-        } while (&self->field_d0 != &p1->field_0);
+        } while (&a0->field_d0 != &p1->field_0);
         v2 = v0;
     } else {
         v2 = false;
     }
-    reinterpret_cast<Unk_15e72d0_Self_88*>(&self->field_88)->vf4();
+    reinterpret_cast<Unk_15e72d0_Self_88*>(&a0->field_88)->vf4();
     return v2;
 }

@@ -588,7 +588,7 @@ bool Unk_16a63d0_check(const Unk_16a63d0* self) {
 void Unk_16a7d00(void*, u32, u8);
 
 // 0x71016a6900
-void Unk_16a6900_call(void* self, u64 value) {
+void Unk_16a6900_call(void* self, u32 value) {
     Unk_16a7d00(self, value, 1);
 }
 

@@ -315,7 +315,7 @@ bool Unk_16b7dc0(void*);
 void Unk_16bcaa0(void*);
 void Unk_16a5730(void*, u32, u32);
 void Unk_165c600_call(Unk_165c600*);
-void Unk_16a6900_call(void*, u64);
+void Unk_16a6900_call(void*, u32);
 extern Unk_27fac38_Data Unk_27fac38;
 
 // 0x710168de10
@@ -508,7 +508,7 @@ bool Unk_16b62b0(void* a0) {
 }
 
 // 0x71016b7ab0
-void Unk_16b7ab0(u64 a0, u8 a1, u32 a2) {
+void Unk_16b7ab0(u64 a0, u8 a1, bool a2) {
     if (a1 >= Unk_27fb2d8->field_a8) {
         return;
     }
