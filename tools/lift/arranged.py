@@ -172,3 +172,32 @@ def arrange(text: str, code: bytes, target, codes, budget: int):
         if k == 1.0:
             break
     return best
+
+
+def changes(old: str, new: str, addr: int):
+    """What `arrange` made of a function's whole text, as `edits` (lift/edits.py) that the lifted function can be given
+    again: the statements of the function, and those of the constructors declared before it. None: not only their order."""
+    a, b = old.split("\n"), new.split("\n")
+    if len(a) != len(b) or sorted(a) != sorted(b) or a.count(f"// {addr:#x}") != 1:
+        return None
+    top = a.index(f"// {addr:#x}") + 1
+    out, i = [], 0
+    while i < len(a):
+        if a[i] == b[i]:
+            i += 1
+            continue
+        k = i + 1
+        while sorted(a[i:k]) != sorted(b[i:k]):
+            k += 1
+        if i >= top:
+            if any(x.startswith("// 0x") for x in a[top:k]):       # another function's
+                return None
+            out.append(("lines", i - top, tuple(a[i:k]), tuple(b[i:k])))
+        else:
+            if k >= top:
+                return None
+            while i and not re.match(r"\w", a[i]):       # from the constructor's name on: there's only one of these
+                i -= 1
+            out.append(("order", "\n".join(a[i:k]), "\n".join(b[i:k])))
+        i = k
+    return tuple(out)

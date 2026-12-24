@@ -61,6 +61,8 @@ def apply(decls, func: str, edits):
                 d.includes = {*d.includes, "<new>"}
             if any("Unk_Same(" in x for x in new):
                 d.raw = {**decls.raw, "Unk_Same": SAME_TEXT}
+        elif e[0] == "order":           # the statements of a constructor (arranged.py)
+            d.orders = {**d.orders, e[1]: e[2]}
         elif e[0] == "body":
             d.bodies = {**d.bodies, e[1]: e[2]}
         elif e[0] == "ext":

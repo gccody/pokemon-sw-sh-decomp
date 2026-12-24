@@ -4771,6 +4771,8 @@ References and what's made to be held by one:
   same with what gives locals or an object's members their first values in a row, and tries the offsets' order
   there first. The vptrs are tried last there too: members with
   initialisers of their own are set before them.
+  The order that matched is kept as `edits` (`changes`: `lines` of the function, `order` of a constructor's lines among
+  the declarations), for `write` lifts the function anew.
 - **Struct of a vector, copied** (`copies`, vectors.py). Its second half can be stored first, and clang puts the
   object's other stores between the two halves.
 - **Operands built for a call** (`built_for_calls`, webs.py). A callee's `void*` can be a `const T&`: a local that

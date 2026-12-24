@@ -7919,3 +7919,19 @@ def test_registers_kept_while_a_static_is_made(monkeypatch):
         GUARD - BASE: ["_ZGVZN17Unk_5e7640_String5EmptyEvE5empty"]}))[0])
     text, func = lift(words, ["u32"], {"ret": "void"}, callees=callees, got={ADDR: GUARD, ADDR + 8: GUARD - 8}, plt=plt)
     assert "Unk_2020(&l0, a0, Unk_5e7640_String::Empty().m_ptr)" in func and "u32 l0" in func, func
+
+
+def test_order_that_was_found_is_an_edit():
+    head = "#include <types.h>\nstruct Unk_40 {\n    inline Unk_40();\n};\ninline Unk_40::Unk_40() {\n    field_0 = 0;\n    field_8 = 0;\n}\n"
+    old = head + "\n// 0x7100001000\nvoid Unk_1000() {\n    Unk_40 l0;\n    l0.field_18 = 0;\n    l0.field_10 = 0;\n    f(&l0);\n}\n"
+    new = old.replace("    field_0 = 0;\n    field_8 = 0;\n", "    field_8 = 0;\n    field_0 = 0;\n").replace(
+        "    l0.field_18 = 0;\n    l0.field_10 = 0;\n", "    l0.field_10 = 0;\n    l0.field_18 = 0;\n")
+    order, lines = arranged.changes(old, new, BASE + 0x1000)
+    assert order[0] == "order" and order[1].startswith("inline Unk_40::Unk_40() {\n    field_0") and lines[:2] == ("lines", 2)
+    d = Decls()
+    d.raw["Unk_40"] = head.split("\n", 1)[1].rstrip("\n")
+    func = old[old.index("void Unk_1000"):]
+    e, text = edits.apply(d, func, (order, lines))
+    assert text == new[new.index("void Unk_1000"):] and e.text().index("field_8 = 0") < e.text().index("field_0 = 0")
+    assert not d.orders and d.merged(e) is None and e.merged(e).orders == e.orders
+    assert arranged.changes(old, new.replace("f(&l0)", "g(&l0)"), BASE + 0x1000) is None
