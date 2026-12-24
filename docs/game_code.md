@@ -5447,8 +5447,21 @@ References and what's made to be held by one:
   A literal of up to three characters is told from other data by its hash (`Labels.short_texts`).
 - **Objects of one expression** (`at_once` in `tools/lift/spelled.py`): `a = Find(items, name.Get())->b;` drops what `Find` returned
   only after the assignment, then the name.
+- **Initial values in the members' order** (`tools/lift/ascending.py`, `{"ascending": True}`). Constants stored in a row are the
+  initializers of a constructor, so they ran from the lowest offset to the highest; store merging and pairing leave them in another
+  order in the code, and written in that one they're merged differently again. 0x710098af30 matches only sorted. `"own"` leaves the
+  inline constructors as they are.
+- **Members with a getter of their own** (`tools/lift/heldparts.py`, `{"held_part": which}`). `ldr x8, [sp, #8]` for a test and
+  `ldr x0, [sp, #8]` again for the destructor of the same reference: jump threading keeps the pointer only when the first read is within
+  six instructions of the branch. A member of a class with an inline getter is one address more when it looks, as in 0x7100f69e90.
+- **Structs copied whole** (`tools/lift/wholecopies.py`, `{"whole_copies": True}`). An assignment of a struct stays one `memcpy` until
+  clang selects instructions, so `ldp`/`stp` pairs of its members come out in an odd order, and what's set next is stored a second time.
+  Members that go from one object to the same places of another with no call between are one assignment: `Local l0 = Unk_1f0dde8;`.
 - **Numbers of a range** (`oneof` and `limits` in `tools/lift/spelled.py`): `x - 1 <= 1` is `x == 1 || x == 2` or `x >= 1 && x < 3`. The
   first becomes one comparison only after the conditions around it are joined, so `ccmp`s and the order of the tests differ.
+- **Addresses taken before earlier calls** (`tools/lift/foretold.py`, `{"foretold": (offset, use, calls back)}`). `add x21, x19, #0xa0` in
+  front of a call and `mov x0, x21` after it: the source had the address in a name, or as `this` of a member whose inline constructor
+  calls something first. Clang makes the address again at each use otherwise. A fourth part of the option names an inline constructor.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 - **NEX's station URLs** (`tools/lift/stationurls.py`, off with `{"urls": False}`; `lib/nex/include/nn/nex/StationURL.h`).

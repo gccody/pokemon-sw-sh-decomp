@@ -38,6 +38,8 @@ from lift.ir import Block
 from lift.shape import Shaper
 from lift.temps import Temporaries
 from lift.trees import cut, without
+from lift.ascending import ascending
+from lift.foretold import foretold, offsets, ways
 from lift.names import parse
 from lift.cleared import twice_cleared
 from lift.gaps import with_gaps
@@ -59,6 +61,7 @@ from lift.setbytes import set_bytes
 from lift.sided import with_sided
 from lift.pieces import with_pieces
 from lift.spelled import bracketed, spelled, spellings
+from lift.wholecopies import with_whole_copies
 from lift.wordbits import first_bytes, with_words
 from lift.tallies import tallied
 from lift.thunked import thunked
@@ -9515,6 +9518,107 @@ def test_calls_that_return_in_the_same_place():
     assert not same(shaper, "a", "c") and not same(shaper, "p", "q") and not same(shaper, None, "a")
     shaper.o = {"placed": False}
     assert not same(shaper, "a", "b")
+
+
+def test_initial_values_in_the_order_of_their_offsets():
+    text = """{
+    field_18 = 0x3f800000;
+    void* p1 = field_30;
+    field_10 = nullptr;
+    memset(p1, 0, 0x20);
+    field_8 = a0;
+    field_58 = v0;
+    field_4c = -1;
+    memset(field_40, 0, 0xc);
+}"""
+    assert ascending(text) == """{
+    field_8 = a0;
+    field_10 = nullptr;
+    field_18 = 0x3f800000;
+    void* p1 = field_30;
+    memset(p1, 0, 0x20);
+    field_58 = v0;
+    memset(field_40, 0, 0xc);
+    field_4c = -1;
+}"""
+    assert ascending(ascending(text)) == ascending(text)
+    over = """    field_44 = 1;
+    memset(field_40, 0, 0xc);"""
+    assert ascending(over) == over              # one store on top of the other
+    assert ascending("    p0->field_8 = 1;\n    p0->field_4 = 2;") == "    p0->field_8 = 1;\n    p0->field_4 = 2;"
+    # an object that the function made: a run ends where another object is set
+    made = "    r0->field_8 = p1;\n    r0->field_0 = 0;\n    r1->field_4 = 1;\n    r1->field_0 = r0;"
+    assert ascending(made) == "    r0->field_0 = 0;\n    r0->field_8 = p1;\n    r1->field_0 = r0;\n    r1->field_4 = 1;"
+
+
+def test_address_of_a_member_taken_before_the_calls():
+    call = 0x94000010
+    words = [0x910283F5, call, 0x91028275, 0x91004000, call, 0x91030276, RET]      # sp + 0xa0; x21 = x19 + 0xa0; x0; x22 = x19 + 0xc0
+    assert offsets(words) == {0xA0}             # nothing is called after x22 is set
+    classes = "struct Unk_1 {\n    u8 field_a0[0x390];\n    u32 field_b0;\n};\n"
+    text = """void Unk_2(Unk_1* self) {
+    Unk_3();
+    if (self->field_b0 != 0) {
+        Unk_4(1);
+    }
+    Unk_5(self->field_b0);
+    memset(self->field_a0, 0, 0x390);
+}"""
+    assert ways(classes, text, words) == [(0xA0, 1, 1), (0xA0, 1, 2)]
+    early = foretold(classes, text, (0xA0, 1, 2))
+    assert early.startswith("void Unk_2(Unk_1* self) {\n    auto* q0 = self->field_a0;\n    Unk_3();\n")
+    assert "    memset(q0, 0, 0x390);\n" in early
+    assert foretold(classes, text, (0xA0, 1, 3)) == text
+    assert ways(classes.replace("field_a0[0x390]", "field_a0"), text, words) == []         # a value, not an address
+    assert ways(classes, text.replace("    Unk_5(", "    self = Unk_6();\n    Unk_5("), words) == [(0xA0, 1, 1)]
+
+
+def test_member_with_a_getter_of_its_own():
+    from lift.heldparts import held_part, ways
+    items = {0x20: (4, "u32 field_20"), 0x28: (8, "void* field_28")}
+    decls = SimpleNamespace(structs={"Unk_2": SimpleNamespace(items=items)}, raw={}, bodies={})
+    text = """{
+    Unk_239a418_Ref<Unk_2> l0(p0);
+    if (l0.m_ptr->field_20 == a1) {
+        l0.m_ptr->field_20 = 0;
+    }
+    if (l0.m_ptr->field_28 != nullptr) {
+        Unk_3();
+    }
+}"""
+    assert ways(decls, text) == [0]         # the pointer's a plain member
+    d, new = held_part(decls, text, 0)
+    assert "if (l0.m_ptr->field_20.Unk_Get() == a1) {\n        l0.m_ptr->field_20.value = 0;" in new
+    assert d.structs["Unk_2"].items[0x20] == (4, "Unk_Part<u32> field_20") and "Unk_Part" in d.raw
+    assert items[0x20] == (4, "u32 field_20") and not decls.raw
+    assert held_part(decls, text, 1) is None
+
+
+def test_struct_copied_whole():
+    items = {0: (8, "u64 field_0"), 8: (8, "u64 field_8"), 0x10: (4, "u32 field_10"), 0x18: (8, "void* field_18")}
+    decls = SimpleNamespace(structs={"Unk_1_Local60": SimpleNamespace(items=items)}, ext={"Unk_5": "extern Unk_5_Data Unk_5"}, raw={})
+    text = """{
+    u64 v0 = Unk_5.field_8;
+    Unk_1_Local60 l0;
+    l0.field_8 = v0;
+    l0.field_10 = Unk_5.field_10;
+    u64 v1 = Unk_5.field_0;
+    self->field_8 = 1;
+    void* p1 = Unk_5.field_18;
+    l0.field_0 = v1;
+    l0.field_18 = p1;
+    Unk_2(&l0);
+}"""
+    d, new = with_whole_copies(decls, text)
+    assert new == """{
+    Unk_1_Local60 l0 = *reinterpret_cast<Unk_1_Local60*>(&Unk_5);
+    self->field_8 = 1;
+    Unk_2(&l0);
+}"""
+    assert d is decls
+    d, new = with_whole_copies(decls, text.replace("    l0.field_18 = p1;\n", "    Unk_3(p1);\n    l0.field_18 = nullptr;\n"))
+    assert "    *reinterpret_cast<Unk_Block<0x14>*>(&l0) = *reinterpret_cast<Unk_Block<0x14>*>(&Unk_5);\n" in new and "Unk_Block" in d.raw
+    assert with_whole_copies(decls, text.replace("    self->field_8 = 1;\n", "    Unk_3();\n").replace("v0 = Unk_5", "v0 = Unk_6")) is None
 
 
 def test_numbers_of_a_range():

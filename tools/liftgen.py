@@ -64,7 +64,11 @@ from lift.outcomes import begun, dropped, passed, scoped, with_cases  # noqa: E4
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.oneexit import oneexit  # noqa: E402
 from lift.outscoped import outscoped  # noqa: E402
+from lift.wholecopies import with_whole_copies  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
+from lift.ascending import ascending  # noqa: E402
+from lift.foretold import foretold, ways as foretellings  # noqa: E402
+from lift.heldparts import held_part, ways as part_ways  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.aftercases import after_cases  # noqa: E402
 from lift.contexts import with_context  # noqa: E402
@@ -801,6 +805,26 @@ def lift(addr: int, opts=None):
                     r[0].raw["Unk_Pass"] = PASS
                     r = r[0], made
                 e.more += [] if "handed" in opts else [{"handed": True}]
+            if (made := with_whole_copies(*r)) is not None:
+                r = made if opts.get("whole_copies") else r
+                e.more += [] if "whole_copies" in opts else [{"whole_copies": True}]
+            if (made := {k: x for k, t in r[0].bodies.items() if (x := ascending(t)) != t}) or ascending(r[1]) != r[1]:
+                e.more += [] if "ascending" in opts else [{"ascending": True}, *([{"ascending": "own"}] if made and ascending(r[1]) != r[1] else [])]
+                if opts.get("ascending"):
+                    r[0].bodies = {**r[0].bodies, **(made if opts["ascending"] is True else {})}
+                    r = r[0], ascending(r[1])
+            texts, classes = {"": r[1], **r[0].bodies}, r[0].text()
+            if "foretold" in opts and (name := (*opts["foretold"], "")[3]) in texts:
+                texts[name] = foretold(classes, texts[name], opts["foretold"][:3])
+                r[0].bodies = {k: texts[k] for k in r[0].bodies}
+                r = r[0], texts[""]
+            elif "foretold" not in opts:
+                words = [int.from_bytes(code[i:i + 4], "little") for i in range(0, len(code), 4)]
+                e.more += [{"foretold": (*w, k) if k else w} for k, t in texts.items() for w in foretellings(classes, t, words)]
+            if "held_part" not in opts:
+                e.more += [{"held_part": k} for k in part_ways(*r)]
+            else:
+                r = held_part(*r, opts["held_part"]) or r
             if (made := asked_in_arms(r[1])) is not None:
                 r = (r[0], made) if opts.get("askedarms") else r
                 e.more += [] if "askedarms" in opts else [{"askedarms": True}]
