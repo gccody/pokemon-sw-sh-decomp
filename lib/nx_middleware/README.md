@@ -19,3 +19,6 @@ in the executable: a function that the original calls instead of inlining
 is in another file. `PrimitiveShape.cpp` is `nn::gfx::util::PrimitiveShape`
 and `CircleShape` (RTTI names). See docs/compiler.md, "NintendoSDK_gfx".
 
+`sort/` is `std::sort`, instantiated for five comparisons of small entries with a
+key: libc++ 7.0.1's headers, which is why the directory has settings of its own
+in `CMakeLists.txt`.
