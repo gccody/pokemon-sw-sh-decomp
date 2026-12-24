@@ -136,7 +136,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "either": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -2352,7 +2352,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                     break
                 if changed:
                     break
-            if not changed and self.o["either"] and any(
+            if not changed and self.o["bytest"] and any(
                     a in self.f.blocks and a not in self.tops and a.term[0] == "cond" and self.either(a) for a in list(self.f.blocks)):
                 changed = self.chosen = True
 

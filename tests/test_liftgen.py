@@ -7880,7 +7880,7 @@ def test_condition_that_a_test_picks():
              0x14000000 | (CALLEE - ADDR) // 4 - 16]
     _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["u32"])})
     assert "if (self->field_0 >= 2 ? self->field_4 == 0 && self->field_8 < 6 : self->field_c == 0) {" in func
-    assert " ? " not in lift(words, ["void*"], {"ret": "void", "either": False}, callees={CALLEE: Sig("Unk_2000", ["u32"])})[1]
+    assert " ? " not in lift(words, ["void*"], {"ret": "void", "bytest": False}, callees={CALLEE: Sig("Unk_2000", ["u32"])})[1]
 
 
 def test_object_of_a_static_weak_reference_returned():
