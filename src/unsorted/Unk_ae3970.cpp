@@ -9,7 +9,7 @@
 // 0x7100ae3970
 void Unk_23ca420::Unk_ae3970() {
     field_700.field_8 = "msg_ui_btlspot_competition_overview_confirm_00";
-    field_700.field_50 = false;
+    field_700.field_50.field_0 = false;
 
     field_700.field_90[0] = 0;
     Unk_ae3230_SetPane(field_b28.m_ptr, 0x5e232742a66b2ce8, field_700.field_a8[0]);
@@ -33,7 +33,7 @@ void Unk_23ca420::Unk_ae3a90() {
     Unk_1315b90(field_b38.m_ptr, 1, field_b48.field_14, 4, 0, 1);
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
                      field_b30.m_ptr);
-    field_700.field_50 = false;
+    field_700.field_50.field_0 = false;
     Unk_ae1080();
 }
 

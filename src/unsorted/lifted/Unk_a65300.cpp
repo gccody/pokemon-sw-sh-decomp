@@ -361,18 +361,7 @@ struct Unk_a6b690_Self_8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_a6b690_Self_8, field_48, 0x48);
-struct Unk_a6b8e0_Self_0_5c0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_a6b8e0_Self_0_5c0;
-struct Unk_a6b8e0_Self_0 {
-    u8 _0[0x5c0];
-    Unk_a6b8e0_Self_0_5c0* field_5c0;
-};
-PKMN_OFFSET_ASSERT(Unk_a6b8e0_Self_0, field_5c0, 0x5c0);
 struct Unk_a6b8e0_Self_0_5c0 {
     u8 _0[0x48];
     u64 field_48;
@@ -512,7 +501,6 @@ void Unk_983840(void*, void*, u32);
 void Unk_954960(u64, void*);
 void Unk_954a00(u64, void*);
 void Unk_954a90(void*, void*);
-void Unk_619300(u64, u32);
 void Unk_94e8d0(u64, u8);
 void Unk_97d380(void*, bool, u32);
 void Unk_962ec0(u64, bool, u32);
@@ -850,19 +838,6 @@ Unk_a6b690_Self_8* Unk_a6b690(void* a0) {
         return reinterpret_cast<Unk_a6b690_Self_8*>(r0);
     }
     return p2;
-}
-
-// 0x7100a6b8e0
-void Unk_a6b8e0(void* a0) {
-    Unk_a6b8e0_Self_0** self = static_cast<Unk_a6b8e0_Self_0**>(a0);
-    Unk_a6b8e0_Self_0_5c0* p0 = (*self)->field_5c0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_a6b8e0_Self_0_5c0_48*>(&p0->field_48)->vf2();
-        Unk_619300(reinterpret_cast<u64>(p0), 1);
-        reinterpret_cast<Unk_a6b8e0_Self_0_5c0_48*>(&p0->field_48)->vf3();
-        return;
-    }
-    Unk_619300(0, 1);
 }
 
 // 0x7100a6bc40

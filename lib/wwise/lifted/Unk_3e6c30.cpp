@@ -3,7 +3,11 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <typename, typename, u32> struct Unk_AllocSortedSet;
+template <typename, u32> struct Unk_HybridAlloc;
+struct Unk_358840_Self {
+    void Unk_358a80();
+};
 struct Unk_2385828;
 struct Unk_24df3c0_Data {
     u32 field_0;
@@ -33,23 +37,32 @@ PKMN_OFFSET_ASSERT(Unk_2385850, field_60, 0x60);
 struct Unk_2385828 : Unk_2385850 {
     ~Unk_2385828();
 };
-struct Unk_3f4880_Self {
-    u64 _0[0x1c];
-    void* field_e0;
-    u32 field_e8;
+template <> struct Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1u>, 1u> {
+    void Set(u64);
+    u64 _0[0x1];
+    Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1u>, 1u>* field_8;
+    u32 field_10;
+    u32 field_14;
 };
-PKMN_OFFSET_ASSERT(Unk_3f4880_Self, field_e0, 0xe0);
-PKMN_OFFSET_ASSERT(Unk_3f4880_Self, field_e8, 0xe8);
-struct Unk_3f4c80_Self {
-    u64 _0[0x1e];
-    void* field_f0;
-    u32 field_f8;
+struct Unk_397bc0_Result {
+    virtual void vf0();
+    u8 _8[0x40];
+    u64 field_48;
+    u32 field_50;
 };
-PKMN_OFFSET_ASSERT(Unk_3f4c80_Self, field_f0, 0xf0);
-PKMN_OFFSET_ASSERT(Unk_3f4c80_Self, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_397bc0_Result, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_397bc0_Result, field_50, 0x50);
 void Unk_35a060(void*);
-void Unk_358a80(void*);
 template <class T0> struct Unk_Registered { static Unk_24df3c0_Data s_list; };
+Unk_397bc0_Result* Unk_397bc0(void*, u64);
+void Unk_397c20(void*, u64, u64);
+void Unk_398060(void*, u64, void*, u32);
+u64 Unk_3e8220(void*);
+void Unk_397ad0(void*, u64);
+void Unk_3047c0(s32, void*);
+void Unk_304740(s32, void*);
+extern void* Unk_24bbbd8;
+extern u32 Unk_237e820;
 inline Unk_2385850::~Unk_2385850() {
     Unk_2385828* p0 = static_cast<Unk_2385828*>(this)->field_10;
     Unk_2385828* p2;
@@ -71,80 +84,51 @@ inline Unk_2385850::~Unk_2385850() {
 // 0x71003e6c30
 Unk_2385828::~Unk_2385828() {
     Unk_35a060(this);
-    Unk_358a80(field_60);
-    Unk_358a80(field_20);
+    reinterpret_cast<Unk_358840_Self*>(field_60)->Unk_358a80();
+    reinterpret_cast<Unk_358840_Self*>(field_20)->Unk_358a80();
 }
 
-// 0x71003f4880
-void* Unk_3f4880(void* a0, u32 a1) {
-    Unk_3f4880_Self* self = static_cast<Unk_3f4880_Self*>(a0);
-    u32 v0 = self->field_e8;
-    if (static_cast<s32>(v0 - 1) < 0) {
+// 0x71003e7dd0
+Unk_397bc0_Result* Unk_3e7dd0(u64 a0, u64 a1) {
+    Unk_397bc0_Result* r0 = Unk_397bc0(Unk_24bbbd8, a0);
+    if (r0 != nullptr) {
+        return r0;
+    }
+    Unk_397c20(Unk_24bbbd8, a0, 0);
+    Unk_397bc0_Result* r1 = Unk_397bc0(Unk_24bbbd8, a0);
+    if (r1 == nullptr) {
         return nullptr;
     }
-    void* p0 = self->field_e0;
-    s32 v1 = v0 - 1;
-    s32 v2 = 0;
-    s64 v5;
-    for (;;) {
-        s32 v3 = v1 - v2;
-        s32 v4 = v2 + v3 / 2;
-        v5 = static_cast<s64>(v4);
-        u32 v6 = *reinterpret_cast<u32*>(static_cast<u8*>(p0) + static_cast<s64>(v4) * static_cast<s64>(0x18));
-        s32 v7;
-        s32 v8;
-        if (v6 > a1) {
-            v7 = v4 - 1;
-            v8 = v2;
+    Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1u>, 1u> l0;
+    l0.field_8 = nullptr;
+    *reinterpret_cast<void**>(reinterpret_cast<u8*>(&l0) + 0x10) = nullptr;
+    (&l0)->Set(a1);
+    Unk_398060(Unk_24bbbd8, r1->field_48, &l0, 0);
+    Unk_397bc0_Result* p0;
+    if (Unk_3e8220(r1) == 0) {
+        Unk_397ad0(Unk_24bbbd8, a0);
+        u32 v0 = r1->field_50 - 1;
+        r1->field_50 = v0;
+        if (v0 == 0) {
+            u32 v1 = Unk_237e820;
+            r1->vf0();
+            Unk_3047c0(v1, r1);
+            p0 = nullptr;
         } else {
-            if (v6 >= a1) {
-                break;
-            }
-            v7 = v1;
-            v8 = v4 + 1;
+            p0 = nullptr;
         }
-        if (v7 < v8) {
-            return nullptr;
-        }
-        v1 = v7;
-        v2 = v8;
+    } else {
+        p0 = r1;
     }
-    return static_cast<Unk_Stride<0x18>*>(p0) + v5;
-}
-
-// 0x71003f4c80
-void* Unk_3f4c80(void* a0, u32 a1) {
-    Unk_3f4c80_Self* self = static_cast<Unk_3f4c80_Self*>(a0);
-    u32 v0 = self->field_f8;
-    if (static_cast<s32>(v0 - 1) < 0) {
-        return nullptr;
+    Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1u>, 1u>* p1 = l0.field_8;
+    if (p1 == nullptr) {
+        return p0;
     }
-    void* p0 = self->field_f0;
-    s32 v1 = v0 - 1;
-    s32 v2 = 0;
-    s64 v5;
-    for (;;) {
-        s32 v3 = v1 - v2;
-        s32 v4 = v2 + v3 / 2;
-        v5 = static_cast<s64>(v4);
-        u32 v6 = *reinterpret_cast<u32*>(static_cast<u8*>(p0) + static_cast<s64>(v4) * static_cast<s64>(0x18));
-        s32 v7;
-        s32 v8;
-        if (v6 > a1) {
-            v7 = v4 - 1;
-            v8 = v2;
-        } else {
-            if (v6 >= a1) {
-                break;
-            }
-            v7 = v1;
-            v8 = v4 + 1;
-        }
-        if (v7 < v8) {
-            return nullptr;
-        }
-        v1 = v7;
-        v2 = v8;
+    l0.field_10 = 0;
+    if (&l0 != p1) {
+        Unk_304740(Unk_237e820, p1);
     }
-    return static_cast<Unk_Stride<0x18>*>(p0) + v5;
+    l0.field_8 = nullptr;
+    l0.field_14 = 0;
+    return p0;
 }

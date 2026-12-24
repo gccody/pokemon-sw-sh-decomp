@@ -465,7 +465,7 @@ Unk_3351b0_Result* Unk_3351b0(void*, u32, u32);
 void Unk_382b10(void*, u64, u32, u32, u32);
 extern Unk_24bbbc0_Data_0* Unk_24bbbc0;
 extern void* Unk_24bbbb8;
-void Unk_34fa00(void*, u32);
+void Unk_34fa00(void*, bool);
 u32 Unk_38b400(void*);
 u32 Unk_3be010(Unk_3bdca0*, Unk_3bd6b0*, Unk_3bdca0_User*);
 bool Unk_3be190_check(void*, const Unk_3be190_arg1*);

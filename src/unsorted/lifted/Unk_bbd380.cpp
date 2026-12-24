@@ -661,7 +661,7 @@ void Unk_140bcf0(void*, void*, s32, u32);
 extern "C" unsigned long strlen(const char*);
 void Unk_794330(Unk_23a8100_Self*, const void*);
 extern Unk_24ba4f0_Data_0* Unk_24ba4f0;
-u32 Unk_12fec50(u32, u32, u32, u32);
+u32 Unk_12fec50(u32, u32, u32, bool);
 void Unk_140b6b0(void*, void*, u32);
 void* Unk_c51740(void*);
 void Unk_794220(Unk_23a8100_Self*, const Unk_5cfaf0_Name*, const Unk_5cfaf0_Name*);

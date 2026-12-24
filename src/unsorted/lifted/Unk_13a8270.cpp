@@ -78,7 +78,7 @@ u32 Unk_136e780(u32, u32);
 u32 Unk_136e710(u32);
 bool Unk_791db0_call(void*, u32);
 extern void* Unk_24ba4f0;
-u32 Unk_12fec50(u32, u32, u32, u32);
+u32 Unk_12fec50(u32, u32, u32, bool);
 u32 Unk_eaf6b0(bool);
 bool Unk_ce08f0_check(const Unk_ce08f0*);
 extern void* Unk_27e06e8;

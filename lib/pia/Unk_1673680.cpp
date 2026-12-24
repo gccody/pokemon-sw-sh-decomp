@@ -1,0 +1,37 @@
+// Scope: common
+#include <types.h>
+struct Unk_1655190;
+struct Unk_165c600;
+template <u32 N> struct Unk_Stride { u8 _0[N]; };
+struct Unk_1655080 {
+    void Unk_1655110();
+};
+struct Unk_1673680_Self {
+    u64 _0[0x25b];
+    u32 field_12d8;
+    u8 _12dc[0x2c];
+    void* field_1308;
+};
+PKMN_OFFSET_ASSERT(Unk_1673680_Self, field_12d8, 0x12d8);
+PKMN_OFFSET_ASSERT(Unk_1673680_Self, field_1308, 0x1308);
+void Unk_1655190_update(Unk_1655190*);
+void Unk_1673700(void*);
+u64* Unk_165c6b0();
+void Unk_165c600_call(Unk_165c600*);
+
+// 0x7101673680
+bool Unk_1673680(void* a0) {
+    Unk_1673680_Self* self = static_cast<Unk_1673680_Self*>(a0);
+    if (self->field_12d8 == 1) {
+        return false;
+    }
+    reinterpret_cast<Unk_1655080*>(&self->field_12d8)->Unk_1655110();
+    Unk_1655190_update(reinterpret_cast<Unk_1655190*>(reinterpret_cast<Unk_1655080*>(&self->field_12d8)));
+    Unk_1673700(self);
+    s64 v0 = static_cast<s64>(*Unk_165c6b0()) * 2000;
+    void* l0;
+    l0 = nullptr;
+    Unk_165c600_call(reinterpret_cast<Unk_165c600*>(&l0));
+    self->field_1308 = reinterpret_cast<void*>(reinterpret_cast<u64>(l0) + v0);
+    return true;
+}

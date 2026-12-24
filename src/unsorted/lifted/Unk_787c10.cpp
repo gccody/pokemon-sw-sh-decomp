@@ -5,6 +5,7 @@
 #include <types.h>
 #include <new>
 
+struct Unk_Tag {};
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -102,7 +103,7 @@ void Unk_769330(void*, bool);
 extern u32 Unk_2771620;
 
 // 0x7100787c10
-void Unk_787c10(void* a0, void* a1, void* a2, u64, void* a4) {
+void Unk_787c10(void* a0, void* a1, void* a2, Unk_Tag, void* a4) {
     Unk_787c10_Self* self = static_cast<Unk_787c10_Self*>(a0);
     Unk_787c10_Arg2* p2_ = static_cast<Unk_787c10_Arg2*>(a2);
     Unk_787c10_Arg4* p4_ = static_cast<Unk_787c10_Arg4*>(a4);

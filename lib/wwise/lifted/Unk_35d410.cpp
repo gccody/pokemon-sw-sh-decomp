@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-void Unk_34fa00(void*, u32);
+void Unk_34fa00(void*, bool);
 
 // 0x710035d410
 void Unk_35d410(void* a0, bool a1) {

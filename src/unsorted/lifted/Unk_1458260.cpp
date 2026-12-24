@@ -8,13 +8,6 @@
 struct Unk_1345c90;
 struct Unk_e807f0;
 struct Unk_e83430;
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 struct Unk_1458260_Self_58_10;
 struct Unk_1458260_Self_58_20;
 struct Unk_1458260_Self_58_28;
@@ -294,16 +287,6 @@ struct Unk_14594f0_Self_10 {
 };
 PKMN_OFFSET_ASSERT(Unk_14594f0_Self_10, field_48, 0x48);
 struct Unk_1459970_Return_0;
-struct Unk_1459970_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_1459970_Return_0* vf2(u64, u64);
-};
-struct Unk_17e9010_Result {
-    u8 _0[0x80];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_1459970_Return_0_10;
 struct Unk_1459970_Return_0 {
     u8 _0[0x8];
@@ -334,26 +317,6 @@ PKMN_OFFSET_ASSERT(Unk_1459970_Return_0, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_1459970_Return_0, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1459970_Return_0, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_1459970_Return_0, field_68, 0x68);
-struct Unk_1459970_Return_0_10_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-struct Unk_1459970_Return {
-    Unk_1459970_Return_0* field_0;
-    Unk_1459970_Self* field_8;
-    u64 field_10;
-    u64 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_1459970_Return, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1459970_Return, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1459970_Return, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1459970_Return, field_18, 0x18);
-struct Unk_24ba4e0_Data_0 {
-    u8 _0[0x288];
-    Unk_1459970_Return_0_10* field_288;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_288, 0x288);
 struct Unk_1459970_Return_0_10 {
     u8 _0[0x48];
     u64 field_48;
@@ -619,24 +582,6 @@ struct Unk_145fd00_Self {
     u64 field_2b0;
 };
 PKMN_OFFSET_ASSERT(Unk_145fd00_Self, field_2b0, 0x2b0);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-void Unk_145d050(void*);
-void Unk_145a5d0(u64);
-void Unk_145a6d0(u64);
-void Unk_145a820(u64);
-void Unk_145a970(u64);
-void Unk_145ab10(u64);
-void Unk_145ac90(u64);
-void Unk_145ae10(u64);
-void Unk_145af90(u64);
-void Unk_145b110(u64);
-void Unk_145b290(u64);
-extern u32 Unk_2771620;
-extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void* Unk_1345c90_get(const Unk_1345c90*);
 void Unk_145a440(u64);
 void Unk_145cef0(void*);
@@ -794,57 +739,6 @@ void Unk_14594f0(void* a0) {
         reinterpret_cast<Unk_14594f0_Self_10_48*>(&p4->field_48)->vf3();
     }
     operator delete(self);
-}
-
-// 0x7101459970
-Unk_1459970_Return Unk_1459970(void* a0, void* a1) {
-    Unk_1459970_Self* self = static_cast<Unk_1459970_Self*>(a0);
-    u64* p1_ = static_cast<u64*>(a1);
-    Unk_1459970_Return result;
-    Unk_1459970_Return_0* r0 = self->vf2(0x70, 8);
-    Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r1->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r1)[v0] = reinterpret_cast<u64>(self);
-    ++r1->field_80;
-    u64 v1 = *p1_;
-    new (r0) Unk_243cdf0;
-    r0->field_8 = v1;
-    Unk_1459970_Return_0_10* p0 = Unk_24ba4e0->field_288;
-    r0->field_10 = p0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_1459970_Return_0_10_48*>(&p0->field_48)->vf2();
-    }
-    r0->field_60 = 0;
-    r0->field_68 = 0;
-    r0->field_50 = 0;
-    r0->field_58 = 0;
-    r0->field_18 = 0;
-    r0->field_40 = 0;
-    r0->field_48 = 0;
-    r0->field_30 = 0;
-    r0->field_38 = 0;
-    r0->field_20 = 0;
-    r0->field_28 = 0;
-    Unk_145d050(r0);
-    Unk_145a5d0(reinterpret_cast<u64>(r0));
-    Unk_145a6d0(reinterpret_cast<u64>(r0));
-    Unk_145a820(reinterpret_cast<u64>(r0));
-    Unk_145a970(reinterpret_cast<u64>(r0));
-    Unk_145ab10(reinterpret_cast<u64>(r0));
-    Unk_145ac90(reinterpret_cast<u64>(r0));
-    Unk_145ae10(reinterpret_cast<u64>(r0));
-    Unk_145af90(reinterpret_cast<u64>(r0));
-    Unk_145b110(reinterpret_cast<u64>(r0));
-    Unk_145b290(reinterpret_cast<u64>(r0));
-    result.field_0 = r0;
-    result.field_8 = self;
-    result.field_10 = 0x70;
-    result.field_18 = 8;
-    --r1->field_80;
-    return result;
 }
 
 // 0x7101459d20

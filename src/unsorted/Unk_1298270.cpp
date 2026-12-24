@@ -8,10 +8,6 @@
 #include <algorithm>
 
 // 0x7101298270
-// It matches, but its row keeps the name `_Z11Unk_1298270Pvj`
-// (`Unk_1298270(void*, unsigned int)`): the generated
-// src/unsorted/leaf/Unk_12994f0.cpp calls it by that name. The row can take
-// this one when that file is regenerated.
 void Unk_1298270_Jobs::Unk_1298270(bool sort) {
     Unk_239a418_Ref<Unk_13736e0_Owner> owner = Unk_24ba4e0->field_268;
     s32 count = 0;

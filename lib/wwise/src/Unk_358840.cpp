@@ -41,7 +41,7 @@ struct Unk_358840_Self {
 
     // 1, or 2 without memory.
     u32 Copy(const Unk_358840_Self& other);
-    void Clear();
+    void Unk_358a80();
     bool SetGain(f32 gain, Unk_358840_Key key);
     // The item of a key, added when it isn't there.
     Unk_358840_Item* Set(Unk_358840_Key key);
@@ -182,7 +182,7 @@ void Unk_358840_Ids::Union(const Unk_358840_Ids& other) {
 template bool Unk_AllocArray<Unk_358840_Item, Unk_HybridAlloc<Unk_358840_Item, 1>, 4>::Resize(u32);
 
 // 0x7100358a80
-void Unk_358840_Self::Clear() {
+void Unk_358840_Self::Unk_358a80() {
     field_0.Term();
     field_28.Term();
 }

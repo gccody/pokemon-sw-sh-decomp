@@ -6,15 +6,16 @@
 
 namespace nn {
 namespace pia {
+struct Unk_1653bb0_flags;
 namespace transport {
 class StationLocation {
 public:
-    void vf4();
+    void vf4(const Unk_1653bb0_flags&) const;
 };
 }  // namespace transport
 }  // namespace pia
 }  // namespace nn
 
 // 0x710174a450
-void nn::pia::transport::StationLocation::vf4() {
+void nn::pia::transport::StationLocation::vf4(const Unk_1653bb0_flags&) const {
 }

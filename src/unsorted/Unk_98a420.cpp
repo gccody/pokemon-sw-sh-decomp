@@ -33,15 +33,11 @@ void Unk_8ec680_set(Unk_8ec680* self, const Unk_8ec680_Value* value);
 bool Unk_8ec6b0_get(const Unk_8ec680* self, Unk_8ec6b0_Out* out);
 void Unk_8ec6f0(Unk_8ec680* self);
 
-// NON_MATCHING: the placeholder name (_Z10Unk_98a4b0m) has no second
-// parameter, which the original passes on: see the unit's report.
 // 0x710098a4b0
 void Unk_98a4b0(u64 scene, const Unk_8ec680_Value* value) {
     Unk_8ec680_set(reinterpret_cast<Unk_8ec680*>(Unk_98a420_Sub470(scene)), value);
 }
 
-// NON_MATCHING: the placeholder name (_Z10Unk_98a4e0m) has no second
-// parameter, which the original passes on: see the unit's report.
 // 0x710098a4e0
 bool Unk_98a4e0(u64 scene, Unk_8ec6b0_Out* out) {
     return Unk_8ec6b0_get(reinterpret_cast<Unk_8ec680*>(Unk_98a420_Sub470(scene)), out);

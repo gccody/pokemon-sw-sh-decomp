@@ -68,7 +68,7 @@ void Unk_1301880(u64, void*);
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
 void Unk_768270(void*, u32, void*);
-void Unk_1301930(void*, u32);
+void Unk_1301930(void*, u16);
 void Unk_13019b0(void*, u32);
 
 // 0x71013017e0
