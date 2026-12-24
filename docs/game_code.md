@@ -5108,9 +5108,17 @@ References and what's made to be held by one:
   (Unk_165e060(*p) == Unk_165e060Value<0xc406>())`.
 - **Pia's arrays** (`tools/lift/newarrays.py`, off with `{"arrays": False}`). Memory from the current heap where a loop makes
   each element is one inline function: the size is computed after the heap is asked for, and memory is tested before the count.
+  Arrays that a loop clears come from the same function (`Unk_NewZeroes<T>(heap, n)`), which has its pointer tested first
+  and counts with 32 bits. The heap is an argument, so it's asked for before the size is worked out (`{"heap_first": False}` for the
+  size first). The way of no elements, which clang takes past every loop over them, isn't written out.
 - **Cases with the same statements** (off with `{"copied_cases": False}`). clang makes a jump table of four runs of values
   or more. A table with fewer was one of cases whose copies were merged after (`case 5:`, `case 7:` and `case 8:` alike): each
   is written with its own.
+- **Pia's critical section** (`nn::pia::Unk_1655c60`, `tools/lift/sectionlocks.py`, off with `{"sectionlocks": False}`) held for a scope is
+  an object, `Unk_SectionLock<nn::pia::Unk_1655c60> lock(section);`: clang shares the unlocks of a scope's ways out as it shares cleanups.
+  The returns in it lose the variable that carried their value past the unlock. `{"sectionlocks": "named"}` keeps it for a call's result,
+  which is then copied into the function's (a variable of a scope with other returns). `{"outcomes": "whole"}` leaves a result that nothing
+  reads the function's scope, where its slot isn't shared.
 - **A Pia job's next step** (`tools/lift/steps.py`, off with `{"jobs": False}`). `SetStep(&Job::Next, "Job::Next")`
   is inline: a member function's pointer at 0x30 and its name at 0x40, one call for each way the function goes on. As three
   stores wherever the lifter found them only the straight ones matched. Where paths choose the function, its address is
@@ -5345,6 +5353,8 @@ References and what's made to be held by one:
   case sets gets one of its constants before the jump (`mov w20, #7` before `br x8` or `b.hi`), that is the value of the case that the source
   has first, or of a `default` that stands first; the lifter writes the cases by their numbers. The best spelling of a near miss is tried with
   its cases moved, one after the other, for as long as the code gets closer.
+- **A switch's cases in the order of their numbers** (`tools/lift/numbered.py`, `{"numbered": True}`), `default` last, instead of the
+  blocks' order: the places of temporaries on the stack follow the source's.
 - **Switches over an `enum class : u8`** (`tools/lift/enumerated.py`, `{"enumerated": True}`): the same code as a `u8`'s in nearly all
   functions, except where the promotion to `int` leaves another mask.
 - **Results as wide as other callers show** (`tools/lift/returned.py`, `env.result_width`, off with `{"results": False}`). One caller that

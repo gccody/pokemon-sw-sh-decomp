@@ -56,7 +56,7 @@ from lift.enumerated import enumerated  # noqa: E402
 from lift.equals import EQUAL, equals  # noqa: E402
 from lift.fors import dos, fors, ranges  # noqa: E402
 from lift.copiedbools import with_bools  # noqa: E402
-from lift.newarrays import with_arrays  # noqa: E402
+from lift.newarrays import heap_first, with_arrays  # noqa: E402
 from lift.nexlists import iterated, retyped  # noqa: E402
 from lift.fixedstrings import returned  # noqa: E402
 from lift.stationurls import destroyed  # noqa: E402
@@ -124,8 +124,10 @@ from lift.rows import with_rows  # noqa: E402
 from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
 from lift.statics import objects  # noqa: E402
+from lift.numbered import numbered  # noqa: E402
 from lift.optionals import HELPER as OPTIONAL  # noqa: E402
 from lift.reshaped import THREADLOCK  # noqa: E402
+from lift.sectionlocks import with_section_locks  # noqa: E402
 from lift.spelled import ITEMS, TAKEN, bracketed, spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.tallies import tallied as items_tallied  # noqa: E402
@@ -530,8 +532,14 @@ def lift(addr: int, opts=None):
             GRAPHS[:] = key, f, e.shape
         try:
             r = e.run()
+            if opts.get("sectionlocks", True) and (made := with_section_locks(*r, opts.get("sectionlocks") == "named")) is not None:
+                r = made
+                e.more += [] if "sectionlocks" in opts else [{"sectionlocks": "named"}, {"sectionlocks": False}]
             if opts.get("outcomes", True):
-                r = r[0], dropped(passed(begun(iterated(destroyed(scoped(r[1])))), e.offsets))
+                r = r[0], passed(begun(iterated(destroyed(scoped(r[1])))), e.offsets)
+                if (inner := dropped(r[1])) != r[1]:
+                    e.more += [] if "outcomes" in opts else [{"outcomes": "whole"}]
+                    r = r if opts.get("outcomes") == "whole" else (r[0], inner)
             if e.shape.fixed:
                 r = r[0], returned(r[1], e.shape.fixed_whole)
             if e.shape.voided:
@@ -546,6 +554,9 @@ def lift(addr: int, opts=None):
                 r = with_payloads(*r)
             if opts.get("arrays", True):
                 r = with_arrays(*r)
+            if opts.get("heap_first", True) and (made := heap_first(r[1])) != r[1]:
+                r = r[0], made
+                e.more += [] if "heap_first" in opts else [{"heap_first": False}]
             if opts.get("copied_bools", True):
                 r = with_bools(*r)
             if opts.get("reads", True):
@@ -660,6 +671,9 @@ def lift(addr: int, opts=None):
                 r = with_sided(*r) or r
             elif with_sided(*r) is not None:
                 e.more.append({"sided": True})
+            if (made := numbered(r[1])) != r[1]:
+                r = (r[0], made) if opts.get("numbered") else r
+                e.more += [] if "numbered" in opts else [{"numbered": True}]
             if (made := enumerated(r[0].text(), r[1], addr)) is not None:
                 if opts.get("enumerated"):
                     r[0].raw["enum"], r = made[0], (r[0], made[1])
