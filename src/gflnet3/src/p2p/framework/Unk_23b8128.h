@@ -64,10 +64,41 @@ struct Unk_6d1360;
 void Unk_6d1360_call(const Unk_6d1360* self);
 
 // The peers the session keeps at +0x100 (what Unk_6d7aa0_getFieldc0Ptr gives,
-// +0x40): an array of them.
+// +0x40): an array of them. Its iterator is a class with a copy constructor of
+// its own: a search copies it through memory, and its first test is peeled.
+struct Unk_23a4be8_c0_Iterator {
+    typedef std::forward_iterator_tag iterator_category;
+    typedef u64 value_type;
+    typedef s64 difference_type;
+    typedef const u64* pointer;
+    typedef const u64& reference;
+
+    explicit Unk_23a4be8_c0_Iterator(const u64* peer) : field_0(peer) {}
+    Unk_23a4be8_c0_Iterator(const Unk_23a4be8_c0_Iterator& other) : field_0(other.field_0) {}
+    const u64& operator*() const { return *field_0; }
+    Unk_23a4be8_c0_Iterator& operator++() {
+        ++field_0;
+        return *this;
+    }
+    bool operator==(const Unk_23a4be8_c0_Iterator& other) const { return field_0 == other.field_0; }
+    bool operator!=(const Unk_23a4be8_c0_Iterator& other) const { return field_0 != other.field_0; }
+
+    const u64* field_0;
+};
+
 struct Unk_23a4be8_c0 {
-    const u64* begin() const { return field_40; }
-    const u64* end() const { return field_40 + field_48; }
+    Unk_23a4be8_c0_Iterator begin() const { return Unk_23a4be8_c0_Iterator(field_40); }
+    Unk_23a4be8_c0_Iterator end() const { return Unk_23a4be8_c0_Iterator(field_40 + field_48); }
+
+    // Whether it holds a peer, and the one it holds.
+    bool Unk_Find(const u64& peer, u64* found) const {
+        Unk_23a4be8_c0_Iterator it = std::find(begin(), end(), peer);
+        if (end() == it)
+            return false;
+        if (found != nullptr)
+            *found = *it;
+        return true;
+    }
 
     u8 _0[0x40];
     u64* field_40;
@@ -432,10 +463,6 @@ public:
         const Unk_23a4be8_c0* peers =
             Unk_6d7aa0_getFieldc0Ptr(reinterpret_cast<Unk_6d7aa0*>(field_2a0.Get()));
         for (u64 other : *peers) {
-            // NON_MATCHING (the task's invoker, 0x710089ac00 in the first
-            // instance): the original peels the search's first element (as
-            // Unk_b57be0_Contains's, src/battle/battle_engine/Unk_b57be0.cpp);
-            // neither std::find, std::find_if nor a loop of its own does.
             TaskPtr task = MakeTask([this, client, other] {
                 static_cast<void>(client);
                 gflnet::p2p::framework::pb::CancelAccepted cancelAccepted;
@@ -443,7 +470,7 @@ public:
                 cancelAccepted.set_isforced(true);
                 const Unk_23a4be8_c0* peers =
                     Unk_6d7aa0_getFieldc0Ptr(reinterpret_cast<Unk_6d7aa0*>(field_2a0.Get()));
-                if (std::find(peers->begin(), peers->end(), other) == peers->end())
+                if (!peers->Unk_Find(other, nullptr))
                     return true;
                 if (!field_2b8.Get()->Unk_89a730(cancelAccepted, other))
                     return false;
