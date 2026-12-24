@@ -8568,3 +8568,126 @@ def test_elements_put_back_in_their_pool():
     late = with_freed(text, False)
     assert freed % "reinterpret_cast<Unk_1658120_Element*>(p0)->object" in late and "Unk_16580f0" not in late
     assert with_freed(text.replace("a0->field_34", "a0->field_38")) is None             # not the pool's offset
+
+
+def test_steps_of_nex_jobs():
+    from lift.nexsteps import with_job_steps
+    job = "static_cast<nn::nex::StepSequenceJob*>(a0)->"
+    function = "reinterpret_cast<u64>(reinterpret_cast<void*>(&%s))"
+    fields = "{0}l0.field_8 = {1};\n{0}l0.field_10 = 0;\n{0}l0.field_18 = \"\";\n"
+    call = "%sUnk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l0));\n" % job
+    text = "void Unk_1(void* a0) {\n    Unk_1_Local30 l0;\n    new (&l0) Unk_244dbc8;\n" + fields.format("    ", function % "Unk_2000") + "    " + call + "}\n"
+    assert with_job_steps(text) == f'void Unk_1(void* a0) {{\n    {job}Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_2000, ""));\n}}\n'
+    # each arm's own
+    arms = text.replace("    new (", "    u64 v0;\n    if (f()) {\n        g();\n        v0 = %s;\n    } else {\n        v0 = %s;\n    }\n    new (" % (
+        function % "Unk_2000", function % "Unk_3000")).replace("l0.field_8 = " + function % "Unk_2000", "l0.field_8 = v0")
+    assert with_job_steps(arms) == f"""void Unk_1(void* a0) {{
+    if (f()) {{
+        g();
+        {job}Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_2000, ""));
+    }} else {{
+        {job}Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_3000, ""));
+    }}
+}}
+"""
+    assert with_job_steps(arms.replace("    new (&l0)", "    h();\n    new (&l0)")) is None        # not what the arms end with
+    # a new one
+    made = """void Unk_1(void* a0) {
+    Unk_15b6dc0_Result* r0 = Unk_15b6dc0(0x20);
+    if (r0 != nullptr) {
+        new (r0) Unk_244dbc8();
+""" + fields.format("        ", function % "Unk_2000").replace("l0.", "r0->") + "    }\n    Unk_15cc0b0(a0, p0, reinterpret_cast<u64>(r0));\n}\n"
+    assert with_job_steps(made) == ('void Unk_1(void* a0) {\n    Unk_15cc0b0(a0, p0, reinterpret_cast<u64>('
+                                    'new nn::nex::StepSequenceJob::Step(&Unk_2000, "")));\n}\n')
+    assert with_job_steps(made.replace("0x20", "0x28")) is None
+
+
+def test_result_codes_as_temporaries():
+    from lift.codetemps import asked_in_arms, code_first, with_temporaries
+    text = """void Unk_1(void* a0) {
+    Unk_1_Local30 l0;
+    Unk_15bbc10 l1;
+    l0.field_0 = 0x80010001;
+    new (&l1) Unk_15bbc10(*reinterpret_cast<u32*>(&l0));
+    Unk_15bbc10* p0 = self->field_280;
+    *p0 = l1;
+}
+"""
+    assert with_temporaries(text) == "void Unk_1(void* a0) {\n    *self->field_280 = Unk_15bbc10(0x80010001);\n}\n"
+    assert with_temporaries(text.replace("    *p0 = l1;", "    *p0 = l1;\n    f(l0.field_0);")) is None        # read again
+    told = """void Unk_1(void* a0) {
+    Unk_15bbc10 l1(0x80010001);
+    Unk_2000(a0, &l1);
+}
+"""
+    assert "    Unk_2000(a0, Unk_ByValue(Unk_15bbc10(0x80010001)));\n" in with_temporaries(told)
+    assert "    Unk_2000(a0, Unk_Temporary(Unk_15bbc10(0x80010001)));\n" in with_temporaries(told, False)
+    # the arm that passes one goes first
+    arms = "void Unk_1(void* a0) {\n    if (v0 == 2) {\n        f();\n        return;\n    }\n    Unk_2000(a0, Unk_ByValue(Unk_15bbc10(1)));\n}\n"
+    assert code_first(arms) == "void Unk_1(void* a0) {\n    if (v0 != 2) {\n        Unk_2000(a0, Unk_ByValue(Unk_15bbc10(1)));\n        return;\n    }\n    f();\n}\n"
+    assert code_first(code_first(arms)) is None
+    asked = "    bool v1;\n    if (a) {\n        v1 = f();\n    } else {\n        v1 = g();\n    }\n    if (!v1) {\n        h();\n        return;\n    }\n"
+    assert asked_in_arms(asked) == """    if (a) {
+        if (!f()) {
+            h();
+            return;
+        }
+    } else {
+        if (!g()) {
+            h();
+            return;
+        }
+    }
+"""
+
+
+def test_results_of_calls_as_temporaries():
+    from lift.codetemps import results
+    text = ["    new (&l0) Unk_2(p6->vf2());", "    void* p7 = l0.field_0;", "    f(p7);", "    Unk_15bbc10 l1(1);"]
+    assert results(text) == ["    void* p7 = p6->vf2().field_0;", *text[2:]]
+    assert results(text[:-1]) is None       # no function of NEX's
+
+
+def test_an_object_of_one_block():
+    from lift.codetemps import scoped
+    text = """void Unk_1(void* a0) {
+    nn::nex::Unk_2 l0;
+    if (a0 != nullptr) {
+        new (&l0) nn::nex::Unk_2(a0);
+        f(&l0);
+        (&l0)->~Unk_2();
+    }
+}"""
+    assert "\n".join(scoped(text.split("\n"))) == """void Unk_1(void* a0) {
+    if (a0 != nullptr) {
+        {
+            nn::nex::Unk_2 l0(a0);
+            f(&l0);
+        }
+    }
+}"""
+    # destroyed elsewhere as well, or not at the block's own depth
+    assert scoped(text.replace("        f(&l0);", "        if (g()) {\n            (&l0)->~Unk_2();\n        }").replace("\n        (&l0)", "\n    }\n    (&l0)", 1).split("\n")) is None
+    assert scoped(text.replace("        (&l0)->~Unk_2();\n    }", "    }\n    (&l0)->~Unk_2();").split("\n")) is None
+
+
+def test_call_context_of_a_nex_job():
+    from lift.contexts import with_context
+    from lift.emit import Decls, StructDecl
+    decls = Decls()
+    x = decls.structs["Unk_1_Self"] = StructDecl()
+    x.items = {0x18: (8, "u64 field_18"), 0x100: (0, "u8 field_100"), 0x114: (4, "u32 field_114"), 0x1c8: (8, "u64 field_1c8")}
+    text = "    if (self->field_114 == 1) {\n        self->field_1c8 = self->field_18;\n        Unk_15cc0b0(self, self->field_100, r0);\n    }\n"
+    made, func = with_context(decls, text)
+    assert func == ("    if (self->field_100.field_14 == 1) {\n        self->field_1c8 = self->field_18;\n"
+                    "        Unk_15cc0b0(self, &self->field_100, r0);\n    }\n")
+    assert made.structs["Unk_1_Self"].items[0x100] == (0xc0, "Unk_15cc0b0_Context field_100") and 0x114 not in made.structs["Unk_1_Self"].items
+    assert "    u32 field_14;\n" in made.text() and decls.structs["Unk_1_Self"] is x
+    assert with_context(decls, text.replace("Unk_15cc0b0(", "Unk_2000(")) is None
+
+
+def test_results_handed_to_their_context():
+    from lift.codetemps import handed
+    text = "    Unk_15c95d0(static_cast<nn::nex::CallContext*>(r0), 2, *static_cast<Unk_15bbc10*>(a1), true);\n"
+    assert handed(text) == text.replace("Unk_15c95d0(", "Unk_Pass(Unk_15c95d0, ")
+    assert handed(handed(text)) is None and handed(text.replace("true", "false")) is None

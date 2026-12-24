@@ -5586,6 +5586,7 @@ class Decls:
         self.raw = {}       # definitions by name, before the structs: the type getters' parts
         self.bodies = {}    # class -> its inline destructor
         self.orders = {}    # lines of the text -> the same in another order (arranged.py)
+        self.inners = {}    # a class of a class -> its definition there
         self.real = False   # the classes are the project's headers', not placeholders
 
     def merged(self, o):
@@ -5604,6 +5605,7 @@ class Decls:
         if f'"{INSERTS}"' in self.includes ^ o.includes:
             return None
         d.structs, d.ext, d.raw, d.bodies = dict(self.structs), dict(self.ext), dict(self.raw), dict(self.bodies)
+        d.inners = self.inners | o.inners
         for k, v in o.bodies.items():
             if d.bodies.setdefault(k, v) != v:
                 return None
@@ -5640,7 +5642,7 @@ class Decls:
                 raise LiftError("class in a class")
             x = structs.get(outer)
             x = structs[outer] = copy.copy(x) if x is not None else StructDecl()
-            x.inner = x.inner | {forward([cs[-1]])}
+            x.inner = x.inner | {self.inners.get(n) or forward([cs[-1]])}
             if n in structs:
                 y = structs[n] = copy.copy(structs[n])
                 y.needs = y.needs | {outer}

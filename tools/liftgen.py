@@ -64,10 +64,15 @@ from lift.oneexit import oneexit  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.aftercases import after_cases  # noqa: E402
+from lift.contexts import with_context  # noqa: E402
+from lift.codetemps import CODE, as_header, asked_in_arms, by_name, code_first, handed, with_temporaries  # noqa: E402
+from lift.temps import PASS  # noqa: E402
+from lift.spawns import BY_VALUE, TEMPORARY  # noqa: E402
 from lift.askedthere import asked_there  # noqa: E402
 from lift.fallout import run_on  # noqa: E402
 from lift.headers import with_headers  # noqa: E402
 from lift.leafwise import leafwise  # noqa: E402
+from lift.nexsteps import CLASS as STEP_CLASS, STEP, with_job_steps  # noqa: E402
 from lift.nodesums import FREE, itemtypes, offset_first, with_freed, with_item_types  # noqa: E402
 from lift.ticks import with_ticks  # noqa: E402
 from lift.guards import guarded  # noqa: E402
@@ -710,6 +715,38 @@ def lift(addr: int, opts=None):
                 r = made
             elif "itemtypes" not in opts and itemtypes(*r):
                 e.more += [{"itemtypes": True}]
+            r = r[0], re.sub(r"^( *[\w:]+(?:<[^\n;=()]*>)? l\d+)\(\);$", r"\1;", r[1], flags=re.M)        # an object, not a function
+            if (made := with_job_steps(r[1])) is not None:
+                if opts.get("jobsteps", True):
+                    r[0].includes.add("<nn/nex/RootObject.h>")
+                    r[0].types |= {STEP, STEP.removesuffix("::Step")}
+                    r[0].inners[STEP] = STEP_CLASS
+                    r = r[0], made
+                e.more += [] if "jobsteps" in opts else [{"jobsteps": False}]
+            if (made := with_temporaries(r[1], opts.get("codetemps") != "told")) is not None:
+                if opts.get("codetemps", True):
+                    helpers = {k: v for k, v in (("Unk_Temporary", TEMPORARY), ("Unk_ByValue", BY_VALUE)) if k in made}
+                    r[0].raw |= helpers
+                    if CODE in made and as_header(r[0], made):
+                        r[0].structs = {k: v for k, v in r[0].structs.items() if k != CODE}
+                        r[0].includes.add(f"<nn/nex/{CODE}.h>")
+                        made = by_name(made)
+                    r = r[0], made
+                e.more += [] if "codetemps" in opts else [{"codetemps": "told"}, {"codetemps": False}]
+            if (made := code_first(r[1])) is not None:
+                r = (r[0], made) if opts.get("codefirst", True) else r
+                e.more += [] if "codefirst" in opts else [{"codefirst": False}]
+            if (made := handed(r[1])) is not None:
+                if opts.get("handed"):
+                    r[0].raw["Unk_Pass"] = PASS
+                    r = r[0], made
+                e.more += [] if "handed" in opts else [{"handed": True}]
+            if (made := asked_in_arms(r[1])) is not None:
+                r = (r[0], made) if opts.get("askedarms") else r
+                e.more += [] if "askedarms" in opts else [{"askedarms": True}]
+            if (made := with_context(*r)) is not None:
+                r = made if opts.get("context", True) else r
+                e.more += [] if "context" in opts else [{"context": False}]
             if made := leafwise(r[1]):
                 r = (r[0], made[opts["leafwise"] % len(made)]) if "leafwise" in opts else r
                 e.more += [] if "leafwise" in opts else [{"leafwise": i} for i in range(min(len(made), 6))]
