@@ -3303,7 +3303,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
         """A comparison clang would have written the other way round (`>= 16` is `> 15` to it):
         the source tested the opposite."""
         return c.op == "cond" and c.imm[1] == "sub" and c.imm[0] in ("hs", "ls", "ge", "le") \
-            and c.a[1].op == "const" and c.a[1].imm != 0
+            and c.a[1].op == "const" and (c.a[1].imm != 0 or c.imm[0] == "le")
 
     LAID = {"hs": "lo", "ls": "hi", "ge": "lt", "le": "gt"}
 

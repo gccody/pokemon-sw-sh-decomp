@@ -13,7 +13,7 @@ from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
 from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, fixedstrings, inserts, leftregs, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sigs
-from lift import stationurls, steps
+from lift import current, stationurls, steps
 from lift.counted import counted
 from lift.equals import equals
 from lift.fors import dos, fors, ranges
@@ -50,10 +50,13 @@ from lift.rows import with_rows
 from lift.bundles import with_defaults
 from lift.bytefields import with_bytes
 from lift.grown import existing
+from lift.checked import with_checks
+from lift.lowresults import with_low_results
 from lift.made import with_made
 from lift.randoms import with_random
 from lift.setbytes import set_bytes
 from lift.sided import with_sided
+from lift.pieces import with_pieces
 from lift.spelled import bracketed, spelled, spellings
 from lift.wordbits import first_bytes, with_words
 from lift.tallies import tallied
@@ -1734,6 +1737,13 @@ def test_values_compared_as_pointers():
     assert e.more[:2] == [{"pointers": "all"}, {"pointers": "all", "bottoms": True}]
     text, func = lift(words, ["void*", "u64"], {"pointers": "all", "bottoms": True})
     assert "void** field_0;" in text and "    while (p1 != &p0[v0]) {\n        if (*p1 == reinterpret_cast<void*>(a1)) {\n            return true;" in func
+
+
+def test_an_atomic_load_compared_as_a_pointer():
+    # ldar x8, [x0] ; cmp x8, x1 ; b.ne +8 ; str wzr, [x0] ; ret
+    words = [0xC8DFFC08, 0xEB01011F, 0x54000041, 0xB900001F, RET]
+    _, func = lift(words, ["void*", "u64"], {"pointers": "all"})
+    assert "reinterpret_cast<void*>(a1)" in func and "__ATOMIC_ACQUIRE)" in func
 
 
 def test_blocks_of_several_sizes():
@@ -8746,3 +8756,198 @@ def test_current_time_of_nex():
     top = text.replace("    u64 l2;\n", "").replace("{\n    if (Unk_244", "{\n    u64 l2;\n    if (Unk_244", 1)
     assert with_times(top) == made
     assert with_times(text.replace("    u64 v0", "    f(&l2);\n    u64 v0")) is None         # written
+
+
+def test_current_allocator_read():
+    asked = """    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
+    u64 v2;
+    if (r0 != nullptr) {
+        u64 v0 = r0->field_80;
+        if (v0 != 0) {
+            u64 v1 = reinterpret_cast<u64*>(reinterpret_cast<u8*>(r0) - 0x8)[v0];
+"""
+    joined = asked + """            v2 = v1;
+        } else {
+            v2 = 0;
+        }
+    } else {
+        v2 = 0;
+    }
+"""
+    default = """    u64 v3;
+    if (v2 == 0) {
+        u64 r1 = Unk_65d700();
+        v3 = r1;
+    } else {
+        v3 = v2;
+    }
+"""
+    decls = Decls()
+    d, func = current.with_current(decls, joined + "    field_8 = v2;\n")
+    assert func == "    u64 v2 = Unk_Top<u64>();\n    field_8 = v2;\n" and [*d.bodies] == ["Unk_Top"]
+    d, func = current.with_current(decls, joined + default + "    field_8 = v3;\n")
+    assert func == "    u64 v3 = Unk_Current<u64>();\n    field_8 = v3;\n" and [*d.bodies] == ["Unk_Current"] and not decls.bodies
+    # what follows, up to the return, on both paths
+    copied = asked + """            if (v1 != 0) {
+                v2 = v1;
+                field_8 = v2;
+                return;
+            }
+        }
+    }
+    u64 r1 = Unk_65d700();
+    v2 = r1;
+    field_8 = v2;
+"""
+    assert current.with_current(decls, copied)[1] == "    u64 v2 = Unk_Current<u64>();\n    field_8 = v2;\n"
+    assert current.with_current(decls, copied.replace("                return;\n", "")) is None
+    assert current.with_current(decls, asked) is None
+
+
+def test_first_element_or_null():
+    text = """    Unk_1** p0 = l0.m_ptr->field_148;
+    Unk_1** p1 = l0.m_ptr->field_150;
+    if (p0 == p1) {
+        p2 = nullptr;
+    } else {
+        p2 = *p0;
+    }
+"""
+    assert spelled(text, "firsts") == """    if (l0.m_ptr->field_150 - l0.m_ptr->field_148 == 0) {
+        p2 = nullptr;
+    } else {
+        p2 = *l0.m_ptr->field_148;
+    }
+"""
+    assert "firsts" in spellings(text)
+    direct = "    if (p3->field_10 != p3->field_8) {\n        p4 = *p3->field_8;\n    }\n"
+    assert spelled(direct, "firsts") == direct.replace("p3->field_10 != p3->field_8", "p3->field_10 - p3->field_8 != 0")
+    # the elements after the first, too
+    for other in (text + "    p0 = p0 + 1;\n", text.replace("field_150", "field_158"), direct.replace("*p3->field_8", "nullptr")):
+        assert spelled(other, "firsts") == other
+
+
+def test_results_that_are_bytes():
+    decls = Decls()
+    decls.ext = {"Unk_1(void*)": "u32 Unk_1(void*);", "Unk_2(u32)": "u32 Unk_2(u32);"}
+    decls.structs = {"Unk_3": StructDecl()}
+    decls.structs["Unk_3"].methods = {"Unk_4()": "u32 Unk_4();"}
+    func = "u32 Unk_5(void* a0) {\n    u32 r0 = %s;\n    return static_cast<u8>(r0) > 7 ? 0x64 : r0 + 1;\n}\n"
+    d, new = with_low_results(decls, func % "Unk_1(a0)", "u8")
+    assert d.ext["Unk_1(void*)"] == "u8 Unk_1(void*);" and d.ext["Unk_2(u32)"] == "u32 Unk_2(u32);" and "    u8 r0 = Unk_1(a0);" in new
+    assert decls.ext["Unk_1(void*)"] == "u32 Unk_1(void*);" and new.startswith("u32 ")
+    d, new = with_low_results(decls, func % "static_cast<Unk_3*>(a0)->Unk_4()", "u8", True)
+    assert d.structs["Unk_3"].methods == {"Unk_4()": "u8 Unk_4();"} and new.startswith("u8 Unk_5(") and "    u8 r0 = " in new
+    assert with_low_results(decls, func % "Unk_1(a0)", "u16") is None
+    assert with_low_results(decls, func % "Unk_6(a0)", "u8") is None
+
+
+def test_bits_joined_with_a_call_first():
+    assert spelled("    return (v4 | Unk_1(self, p1_)) != 0;\n", "shorts") == "    return Unk_1(self, p1_) || v4;\n"
+    assert spelled("    v5 = (v4 & self->vf3()) != 0;\n", "shorts") == "    v5 = self->vf3() && v4;\n"
+    assert "shorts" in spellings("    return (v4 | Unk_1(self)) != 0;\n") and "shorts" not in spellings("    return (v4 | v5) != 0;\n")
+
+
+def test_a_check_of_a_pointer_and_what_it_points_to():
+    decls = Decls()
+    func = """bool Unk_1(void* a0, u32 a1) {
+    void* p0 = Unk_2;
+    bool v0;
+    if (p0 != nullptr) {
+        v0 = Unk_3(p0);
+    } else {
+        v0 = true;
+    }
+    return v0;
+}
+"""
+    d, new = with_checks(decls, func)
+    assert "    bool v0 = Unk_3_OrTrue(p0);\n    return v0;\n" in new and not decls.bodies
+    assert d.bodies == {"Unk_3_OrTrue(void* p)": """inline bool Unk_3_OrTrue(void* p) {
+    if (p != nullptr) {
+        return Unk_3(p);
+    }
+    return true;
+}
+"""}
+    d, new = with_checks(decls, func.replace("Unk_3(p0)", "static_cast<const Unk_4*>(p0)->Unk_3(a1)").replace("true", "false"))
+    assert "v0 = Unk_3_OrFalse(p0, a1);" in new and "static_cast<const Unk_4*>(p)->Unk_3(a0_);" in d.bodies["Unk_3_OrFalse(void* p, u32 a0_)"]
+    # a number of its own, and a call without the pointer
+    assert with_checks(decls, func.replace("bool v0;", "u32 v0;")) is None and with_checks(decls, func.replace("Unk_3(p0)", "Unk_3(a1)")) is None
+
+
+def test_results_read_a_member_at_a_time():
+    decls = Decls()
+    decls.ext = {"Unk_1(void*)": "u64 Unk_1(void*);"}
+    func = """u64 Unk_2(void* a0) {
+    u64 r0 = Unk_1(a0);
+    u64 v0 = r0 >> 0x20;
+    u64 v1;
+    if (!static_cast<u8>(r0)) {
+        u64 r1 = Unk_3();
+        v1 = r1;
+    } else {
+        v1 = r0;
+    }
+    self->field_8 = (r0 & 0xff00) != 0;
+    return v1;
+}
+"""
+    d, new = with_pieces(decls, func)
+    assert d.ext["Unk_1(void*)"] == """struct Unk_1_Pieces {
+    u8 field_0;
+    u8 field_1;
+    u32 field_4;
+};
+Unk_1_Pieces Unk_1(void*);"""
+    assert new == """void Unk_2(void* a0) {
+    Unk_1_Pieces r0 = Unk_1(a0);
+    u64 v0 = r0.field_4;
+    if (!r0.field_0) {
+        Unk_3();
+    }
+    self->field_8 = r0.field_1 != 0;
+}
+"""
+    # a member at the end of a word ; all of the number
+    d, new = with_pieces(decls, "    u64 r0 = Unk_1(a0);\n    f(static_cast<u8>(r0), static_cast<u32>(r0) >> 0x10);\n")
+    assert "    u8 field_0;\n    u16 field_2;\n" in d.ext["Unk_1(void*)"] and "f(r0.field_0, r0.field_2);" in new
+    for x in ("r0", "r0 >> 3", "r0 & 0xffffffff", "static_cast<u8>(r0)"):
+        assert with_pieces(decls, f"    u64 r0 = Unk_1(a0);\n    f(static_cast<u8>(r0), {x});\n") is None
+
+
+def test_conditions_with_a_constant():
+    # x > 0x1f3 ? 2 : 3 as clang has it: cmp w0, #0x1f3 ; mov w8, #2 ; cinc w0, w8, ls ; ret
+    _, func = lift([0x7107CC1F, 0x52800048, 0x1A888500, RET], ["u32"])
+    assert "a0 > 0x1f3 ? 2 : 3" in func
+    # if (!(x > 0)) : cmp w1, #0 ; b.le +8 ; str wzr, [x0] ; ret
+    _, func = lift([0x7100003F, 0x5400004D, 0xB900001F, RET], ["void*", "s32"])
+    assert "a1 > 0" in func and "a1 <= 0" not in func
+
+
+FOUND = [0xA9402408, 0xEB08013F, 0x54000280, 0xF940050A, 0xEB01015F, 0xAA0803EA, 0x54000120, 0x9100810A, 0xEB0A013F, 0x540001A0,
+         0xF940054B, 0x9100814A, 0xEB01017F, 0x54FFFF61, 0xD100814A, 0xEB09015F, 0x540000C0, 0xCB080148, 0xD345FD00, 0x3100041F,
+         0x54000040]
+
+
+def test_object_that_outlives_its_call():
+    text = """    s32 r0;
+    {
+        Unk_5cfaf0_Name l0(("Leye"));
+        r0 = f(p0, &l0);
+    }
+    if (r0 != -1) {
+        g(r0);
+    }
+"""
+    assert spelled(text, "unscoped") == """    Unk_5cfaf0_Name l0(("Leye"));
+    s32 r0 = f(p0, &l0);
+    if (r0 != -1) {
+        g(r0);
+    }
+"""
+    assert "unscoped" in spellings(text)
+    two = text.replace("    }\n    if (r0", "        g(1);\n    }\n    if (r0")        # more happens in the scope
+    assert spelled(two, "unscoped") == two
+
+

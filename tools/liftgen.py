@@ -47,6 +47,8 @@ from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa:
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.thunked import thunked  # noqa: E402
 from lift.setbytes import set_bytes  # noqa: E402
+from lift.checked import with_checks  # noqa: E402
+from lift.current import with_current  # noqa: E402
 from lift.conditions import either, with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
 from lift.enumerated import enumerated  # noqa: E402
@@ -79,6 +81,7 @@ from lift.nodesums import FREE, itemtypes, offset_first, with_freed, with_item_t
 from lift.ticks import with_ticks  # noqa: E402
 from lift.guards import guarded  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
+from lift.pieces import with_pieces  # noqa: E402
 from lift.payloads import with_payloads  # noqa: E402
 from lift.posts import appended, posts  # noqa: E402
 from lift.safestrings import with_strings  # noqa: E402
@@ -101,6 +104,7 @@ from lift.bundles import with_defaults  # noqa: E402
 from lift.tallied import tallied  # noqa: E402
 from lift.throughrefs import through  # noqa: E402
 from lift.lanes import listed  # noqa: E402
+from lift.lowresults import with_low_results  # noqa: E402
 from lift.made import with_made  # noqa: E402
 from lift.namedlambdas import named_lambdas  # noqa: E402
 from lift.midbases import with_base_between  # noqa: E402
@@ -562,6 +566,12 @@ def lift(addr: int, opts=None):
             if opts.get("setters", True) and (made := with_setters(*r)) is not None:
                 r = made
                 e.more += [] if "setters" in opts else [{"setters": False}]
+            if opts.get("currents", True) and (made := with_current(*r)) is not None:
+                r = made
+                e.more += [] if "currents" in opts else [{"currents": False}]
+            if opts.get("pieces", True) and (made := with_pieces(*r)) is not None:
+                r = made
+                e.more += [] if "pieces" in opts else [{"pieces": False}]
             if opts.get("tallies", True):
                 func, helpers = items_tallied(r[1], opts.get("tallies", True))
                 if helpers:
@@ -601,6 +611,15 @@ def lift(addr: int, opts=None):
                 r[0].raw = {k: YIELDING if x == CLASS else x for k, x in r[0].raw.items()}
             elif "&&>(*" in r[1] and CLASS in r[0].raw.values():       # a reference moved out of a member or a parameter
                 e.more.append({"yields": True})
+            if opts.get("checked"):
+                r = with_checks(*r) or r
+            elif "checked" not in opts and with_checks(*r) is not None:
+                e.more.append({"checked": True})
+            for low in ((ty, own) for ty in ("u8", "u16") for own in (False, True)):
+                if opts.get("low_results") == low:
+                    r = with_low_results(*r, *low) or r
+                elif "low_results" not in opts and with_low_results(*r, *low) is not None:
+                    e.more.append({"low_results": low})
             if opts.get("sided"):
                 r = with_sided(*r) or r
             elif with_sided(*r) is not None:

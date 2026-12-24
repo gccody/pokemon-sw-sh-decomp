@@ -1971,6 +1971,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 x.op not in ("const", "fconst", "phi", "arg") and x.n not in self.names and x.blk is v.blk for x in a[1:]) and a[1].n > a[2].n
             if a[0].op == "cond" and a[0].a[0].fp:
                 swap = False            # `>` isn't the opposite of `<=` for a NaN: the code says which it was
+            elif self.shape.bad(a[0]) and self.opts.get("arms", True):
+                swap = v.n not in self.comm     # `x > 0x1f3 ? 2 : 3` is `cinc ls`, `x <= 0x1f3 ? 3 : 2` a `cinc lo` after `cmp #0x1f4`
             elif v.n in self.comm:
                 swap = not swap
             if swap:                    # the arm that was computed first comes first
@@ -2601,7 +2603,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             ex1, ey = ex(x), ex(y)
             if cc in ("eq", "ne") and x.w == y.w == 8 and "const" not in (x.op, y.op) and not (ex1[2].endswith("*") and ey[2].endswith("*")):
                 # clang takes two pointers to be different, more often than two numbers
-                kept = {x.op, y.op} <= {"load", "arg", "phi", "callres"}
+                kept = {x.op, y.op} <= {"load", "arg", "phi", "callres", "atomic", "select"}
                 if kept and "pointers" not in self.opts and {"pointers": "all"} not in self.more:
                     self.more += [{"pointers": "all", **more} for more in ({}, *[{"bottoms": True}] * self.shape.two_ends)]
                 if (how := self.opts.get("pointers")) == "all" and kept or how and ex1[2].endswith("*") != ey[2].endswith("*"):

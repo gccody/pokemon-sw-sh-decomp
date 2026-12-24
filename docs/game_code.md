@@ -5365,6 +5365,24 @@ References and what's made to be held by one:
 - **What `vf0()` returns** (`tools/lift/typeslots.py`, off with `{"typeslots": False}`). The first virtual function of gflib3's
   objects returns an `Unk_239a418_Type*`. From a slot declared as `void*` it takes a cast, and that changes places in
   a comparison (`cmp x0, x22` for `cmp x22, x0`).
+- **The thread's current allocator, read** (`with_current` in `tools/lift/current.py`, off with `{"currents": False}`). `ldur x0, [x8, #-8] ;
+  cbnz x0` and else a call of `Unk_65d700`, with one tail behind both, is an inline function's result: `Unk_Current<T>()`, and
+  `Unk_Top<T>()` without the default. Written out, clang copies what follows for each way.
+- **The first element or null** (`firsts` in `tools/lift/spelled.py`): `v.empty() ? nullptr : v[0]`, `empty` counting the elements. `last - first
+  == 0` puts the null way first (`cmp x9, x8 ; b.ne`); `first == last` compares two pointers, which clang takes to be different.
+- **Numbers that are pointers** compared with each other (`{"pointers": "all"}`): the same goes for what an `ldar` loads, as the
+  thread that holds a lock. The way for equal ones is laid out last (`cmp x0, x19 ; b.eq`).
+- **Results that are bytes** (`tools/lift/lowresults.py`, `{"low_results": ("u8", own)}`). `and w8, w0, #0xff ; cmp w8, #7` is the test of
+  a `u8` result; of a `u32` cast to `u8`, clang makes `tst w0, #0xf8`. With `own` the function itself returns one, too.
+- **Results that are small structs** (`tools/lift/pieces.py`, off with `{"pieces": False}`). `tst w0, #0xff ; lsr x21, x0, #0x20` right after
+  the call: clang takes `{u8, u32}` in x0 apart at once, and shifts a `u64` where it's used.
+- **Checks of a pointer and what it points to** (`tools/lift/checked.py`, `{"checked": True}`): `p == nullptr || f(p)` in a function of its own.
+  The bool that an inline function returns is one bit (`mov w20, w0`), a local's is a byte (`and w20, w0, #1`).
+- **A bool joined with a call's** (`shorts` in `tools/lift/spelled.py`): `orr w8, w21, w0 ; and w0, w8, #1` is `f() || v`, v a local, or `f() && v`.
+- **Conditions with a constant** (`Shaper.bad`). `cmp w1, #0 ; b.le` is `!(x > 0)`, since clang makes `x < 1` of
+  `x <= 0`, and `cmp w0, #0x1f3 ; cinc w0, w8, ls` is `x > 0x1f3 ? 2 : 3`: the arms are the other way round.
+- **Objects that outlive the call that reads them** (`unscoped` in `tools/lift/spelled.py`): `Name l0("..."); s32 r = Find(items, l0);`
+  with its destructor at the end of everything rather than right after the call, so what follows is in its scope.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 - **NEX's station URLs** (`tools/lift/stationurls.py`, off with `{"urls": False}`; `lib/nex/include/nn/nex/StationURL.h`).
