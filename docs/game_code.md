@@ -5243,6 +5243,19 @@ References and what's made to be held by one:
   (self->step == 6)`: one register and no copies, where a local of the lifted text leaves a `mov w8, #6`), or a returned
   reference that's moved from in the same statement as the call, so before the references made for the arguments are
   dropped (`p = Unk_Take(f(Unk_239a418_Ref<X>(q)))`).
+- **Elements found by a member function** (`elements` in `tools/lift/spelled.py`). `add x8, x0, x1, lsl #3; ldr x0, [x8,
+  #0x18]!`-like code, which reaches an array's element without folding the array's offset into its address, comes from an
+  inline member that returns `items[at]` by reference (`Unk_ItemsAt<T, 0x18>`). `literal` hashes a string literal in the
+  call that takes it instead of in a variable declared before.
+- **Where a function returns** (`tools/lift/reshaped.py`). The lifter gives a path that ends early its own `return`. `nested`
+  puts what follows under its condition instead, `merged` joins such conditions with `&&`, and `joined` writes a call
+  that each arm makes with one other argument once, with a variable that the arms set. `threadlocks` writes the lock that
+  has a thread as its owner (`nn::os::GetCurrentThread`, a compare and exchange, an event) as an object whose
+  destructor gives it back on each way out.
+- **`for` loops** (`tools/lift/looped.py`). A `do` under the test for its first round is a `for` over its index
+  (`looped`), and the pointers that step with it are `array[i]` (`indexed`). The bound that such a loop reads each time
+  is in its test. `narrowed` makes the index a `u32`, which clang widens when the bound is one. Spellings are tried one on
+  top of the other.
 - **References in registers** (`tools/lift/owned.py`, off with `{"owned": False}`). A getter returns a
   counted reference by value, and once it's inlined the reference is never in memory: only `if (p) count(p); ...
   if (p) drop(p);` is left, in several copies where the function has several ends, with the null pointer's path split

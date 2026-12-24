@@ -8993,3 +8993,147 @@ def test_items_of_two_vectors_in_one_expression(monkeypatch):
     g = {THROW: Sig("_ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv", ["void*"])}
     _, func = lift(words, ["void*", "u32", "u32"], {"ret": "void", "vectorats": "joined"}, callees=g)
     assert func.count("->at(") == 2 and "if (" not in func
+
+
+def test_array_elements_found_by_a_member():
+    text = "    u32* p0 = &reinterpret_cast<u32*>(reinterpret_cast<u8*>(a0) + 0x18)[v0 + 1];\n    return reinterpret_cast<u64*>(reinterpret_cast<u8*>(p0) + 0x20)[3];\n"
+    out = "    u32* p0 = &reinterpret_cast<Unk_ItemsAt<u32, 0x18>*>(a0)->Unk_At(v0 + 1);\n    return reinterpret_cast<u64*>(reinterpret_cast<u8*>(p0) + 0x20)[3];\n"
+    assert spelled(text, "elements") == out and spellings(text) == ["elements"]
+
+
+def test_literal_hashed_where_it_is_passed():
+    text = """    Unk_5cfad0_Literal l0;
+    l0.field_0 = "name";
+    l0.field_8 = 4;
+    l0.field_10 = 1;
+    f(a0, (&l0)->Unk_5cfad0());
+"""
+    assert spelled(text, "literal") == '    f(a0, Unk_5cfad0_Literal{"name", 4, 1}.Unk_5cfad0());\n'
+    kept = text + "    g(&l0);\n"
+    assert spelled(kept, "literal") == kept
+
+
+def test_returns_nested_under_what_they_need():
+    text = """bool Unk_1000(Unk_1000_S0* p0, u32 a1) {
+    if (p0 == nullptr) {
+        return false;
+    }
+    if (!Unk_2000(p0) || a1 == 3) {
+        return false;
+    }
+    return Unk_3000(p0);
+}
+"""
+    assert spelled(text, "nested") == """bool Unk_1000(Unk_1000_S0* p0, u32 a1) {
+    if (p0 != nullptr) {
+        if (Unk_2000(p0) && a1 != 3) {
+            return Unk_3000(p0);
+        }
+    }
+    return false;
+}
+"""
+    assert spelled(text, "merged") == """bool Unk_1000(Unk_1000_S0* p0, u32 a1) {
+    if (p0 != nullptr && Unk_2000(p0) && a1 != 3) {
+        return Unk_3000(p0);
+    }
+    return false;
+}
+"""
+
+
+def test_one_call_with_the_value_that_was_chosen():
+    text = """void Unk_1000(Unk_1000_S0* p0, u32 a1) {
+    if (a1 == 3) {
+        u32 v0 = p0->field_8;
+        Unk_2000(p0, v0);
+        return;
+    }
+    Unk_2000(p0, 7);
+}
+"""
+    assert spelled(text, "joined") == """void Unk_1000(Unk_1000_S0* p0, u32 a1) {
+    u32 q0;
+    if (a1 == 3) {
+        u32 v0 = p0->field_8;
+        q0 = v0;
+    } else {
+        q0 = 7;
+    }
+    Unk_2000(p0, q0);
+}
+"""
+
+
+def test_lock_with_a_thread_as_its_owner():
+    text = """void Unk_1000(Unk_1000_S0* p0, u32 a1) {
+    u64 r0 = nn::os::GetCurrentThread();
+    u64 l0 = 0;
+    bool v0 = __atomic_compare_exchange_n(&p0->field_18, &l0, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    if (!v0) {
+        do {
+            l0 = 0;
+            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(p0->field_c));
+        } while (!__atomic_compare_exchange_n(&p0->field_18, &l0, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE));
+    }
+    if (a1 == 3) {
+        __atomic_exchange_n(&p0->field_18, 0, __ATOMIC_RELEASE);
+        Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(p0->field_c));
+        return;
+    }
+    p0->field_20 = a1;
+    __atomic_exchange_n(&p0->field_18, 0, __ATOMIC_RELEASE);
+    Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(p0->field_c));
+}
+"""
+    assert spelled(text, "threadlocks") == """void Unk_1000(Unk_1000_S0* p0, u32 a1) {
+    Unk_ThreadLock s90(p0->field_c - 4);
+    if (a1 == 3) {
+        return;
+    }
+    p0->field_20 = a1;
+}
+"""
+
+
+def test_loop_over_an_index():
+    text = """void Unk_1000(Unk_1000_S0* p0) {
+    u32 v0 = p0->field_8;
+    if (v0 != 0) {
+        u32* p1 = p0->field_10;
+        u64 v1 = 0;
+        do {
+            Unk_2000(*p1);
+            p1 = p1 + 1;
+            v1 = v1 + 1;
+        } while (v1 < v0);
+    }
+}
+"""
+    assert spelled(text, "looped") == """void Unk_1000(Unk_1000_S0* p0) {
+    u32 v0 = p0->field_8;
+    u32* p1 = p0->field_10;
+    for (u64 v1 = 0; v1 < v0; ++v1) {
+        Unk_2000(*p1);
+        p1 = p1 + 1;
+    }
+}
+"""
+    assert spelled(text, "indexed") == """void Unk_1000(Unk_1000_S0* p0) {
+    u32 v0 = p0->field_8;
+    for (u64 v1 = 0; v1 < v0; ++v1) {
+        Unk_2000(p0->field_10[v1]);
+    }
+}
+"""
+
+
+def test_loop_over_a_narrower_index():
+    text = """void Unk_1000(Unk_1000_S0* p0) {
+    u32 v0 = p0->field_8;
+    for (u64 v1 = 0; v1 != static_cast<u64>(v0); ++v1) {
+        Unk_2000(p0->field_10[v1]);
+    }
+}
+"""
+    assert "for (u32 v1 = 0; v1 < v0; ++v1) {" in spelled(text, "narrowed")

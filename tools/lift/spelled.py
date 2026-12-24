@@ -18,7 +18,9 @@ from __future__ import annotations
 
 import re
 
+from .looped import LOOPS
 from .optionals import optional
+from .reshaped import RESHAPES
 
 END = re.compile(r"static_cast<void\*>\(reinterpret_cast<\w+\*>\(&(\w+)->field_([0-9a-f]+)\)\) (>|<|<=|>=) (\w+)")
 
@@ -321,7 +323,61 @@ def unscoped(text: str) -> str:
     return SCOPED.sub(r"\1\4\n\1\2 \3 = \5\n", text)
 
 
-SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional, "firsts": firsts, "shorts": shorts, "unscoped": unscoped}
+# an array in the middle of what a pointer is to, whose element a member function finds: its place is worked out before the
+# member's own offset is added (`add x8, x0, x1, lsl #3; ldr x0, [x8, #0x18]`), also where the two are one instruction away
+ITEMS = """template <class T, u64 Offset>
+struct Unk_ItemsAt {
+    template <class Index>
+    T& Unk_At(Index at) { return items[at]; }
+    u8 _0[Offset];
+    T items[1];
+};"""
+PLACED = re.compile(r"(&?)reinterpret_cast<([\w<>, ]+\**)\*>\(reinterpret_cast<u8\*>\(((?:[\w>&-]|(?:const|static|reinterpret)_cast<\w+\*>\(\w+\))+)\) \+ (0x[0-9a-f]+)\)\[")
+
+
+def closed(text: str, at: int) -> int:
+    """Where the bracket that opens at `at` ends."""
+    depth = 0
+    for k in range(at, len(text)):
+        depth += (text[k] in "([{") - (text[k] in ")]}")
+        if depth == 0:
+            return k
+    return len(text)
+
+
+def elements(text: str) -> str:
+    out, at = [], 0
+    for m in PLACED.finditer(text):
+        if m.start() < at:
+            continue
+        end = closed(text, m.end() - 1)
+        if re.match(r"\d", index := text[m.end():end]):
+            continue
+        out.append(f"{text[at:m.start()]}{m[1]}reinterpret_cast<Unk_ItemsAt<{m[2]}, {m[4]}>*>({m[3]})->Unk_At({index})")
+        at = end + 1
+    return "".join(out) + text[at:]
+
+
+LITERAL = re.compile(r"^ *Unk_5cfad0_Literal (l\d+);\n", re.M)
+
+
+def literal(text: str) -> str:
+    """A string literal's hash worked out in the call that takes it, not of a variable."""
+    for m in [*LITERAL.finditer(text)]:
+        name = m[1]
+        sets = [re.search(rf"^ *{name}\.field_{k} = (.*);\n", text, re.M) for k in ("0", "8", "10")]
+        use = re.search(rf"\(&{name}\)->Unk_5cfad0\(\)|\b{name}\.Unk_5cfad0\(\)", text)
+        if not all(sets) or use is None or len(re.findall(rf"\b{name}\b", text)) != 5:
+            continue
+        new = text.replace(use[0], f"Unk_5cfad0_Literal{{{', '.join(x[1] for x in sets)}}}.Unk_5cfad0()")
+        for x in (m[0], *(y[0] for y in sets)):
+            new = new.replace(x, "", 1)
+        text = new
+    return text
+
+
+SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional, "firsts": firsts, "shorts": shorts, "unscoped": unscoped,
+             "elements": elements, "literal": literal, **RESHAPES, **LOOPS}
 
 
 def spelled(text: str, names: str) -> str:
@@ -332,5 +388,6 @@ def spelled(text: str, names: str) -> str:
 
 def spellings(text: str) -> list[str]:
     """The passes that change the text, all of them together first."""
-    found = [k for k, f in SPELLINGS.items() if f(text) != text]
+    made = {k: t for k, f in SPELLINGS.items() if (t := f(text)) != text}
+    found = [k for k, t in made.items() if t not in [made[x] for x in [*made][:[*made].index(k)]]]
     return ["+".join(found), *found] if len(found) > 1 else found
