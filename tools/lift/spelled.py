@@ -376,8 +376,31 @@ def literal(text: str) -> str:
     return text
 
 
+OBJECTS = re.compile(r"^( +)(?:Unk_5cfaf0_Name|Unk_239a418_Ref<[^\n;=()]*>) (l\d+)(?: = ([^\n]*)|\(([^\n]*)\));\n", re.M)
+
+
+def at_once(text: str) -> str:
+    """Objects that one statement needs, in it: `{ Name l0 = f(); Ref<T> l1 = g(l0); a = l1->b; }` is `a = g(f())->b;`. Both end
+    after it, in the frame's order of what's made in one expression."""
+    done = 0
+    while (m := OBJECTS.search(text, done)) is not None:
+        ind, var, made = m[1], m[2], m[3] or m[4]
+        line = text[m.end():text.index("\n", m.end()) + 1]
+        uses = re.findall(rf"\b{var}\b", text)
+        if len(uses) != 2 or not line.startswith(ind) or line[len(ind)] in " }" or not line.endswith(";\n") or f"&{var}" in line \
+                or m[3] is None and not re.search(rf"\b{var}\.", line) or re.search(rf"\b{var}\b", line) is None:
+            done = m.end()
+            continue
+        value = made if m[3] is not None else f"{text[m.start() + len(ind):m.start(2) - 1]}({made})"
+        text = text[:m.start()] + re.sub(rf"\b{var}\b", lambda _, x=value: x, line) + text[m.end() + len(line):]
+        done = 0
+        if len(ind) > 4:            # braces around that statement alone
+            text = re.sub(rf"^{ind[4:]}\{{\n({ind}[^ }}][^\n]*;\n){ind[4:]}\}}\n", lambda k: k[1][4:], text, flags=re.M)
+    return text
+
+
 SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional, "firsts": firsts, "shorts": shorts, "unscoped": unscoped,
-             "elements": elements, "literal": literal, **RESHAPES, **LOOPS}
+             "elements": elements, "literal": literal, **RESHAPES, **LOOPS, "at_once": at_once}
 
 
 def spelled(text: str, names: str) -> str:

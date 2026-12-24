@@ -104,6 +104,7 @@ from lift.bundles import with_defaults  # noqa: E402
 from lift.tallied import tallied  # noqa: E402
 from lift.throughrefs import through  # noqa: E402
 from lift.lanes import listed  # noqa: E402
+from lift.namedliterals import with_named_literals  # noqa: E402
 from lift.lowresults import with_low_results  # noqa: E402
 from lift.vectorfinds import with_real_vector  # noqa: E402
 from lift.made import with_made  # noqa: E402
@@ -579,6 +580,11 @@ def lift(addr: int, opts=None):
             if opts.get("currents", True) and (made := with_current(*r)) is not None:
                 r = made
                 e.more += [] if "currents" in opts else [{"currents": False}]
+            if "namedliterals" not in opts and with_named_literals(*r, True) is not None:
+                e.more += [{"namedliterals": "passed"}]
+            if opts.get("namedliterals", True) and (made := with_named_literals(*r, opts.get("namedliterals") == "passed")) is not None:
+                r = made
+                e.more += [] if "namedliterals" in opts else [{"namedliterals": False}]
             if opts.get("pieces", True) and (made := with_pieces(*r)) is not None:
                 r = made
                 e.more += [] if "pieces" in opts else [{"pieces": False}]
