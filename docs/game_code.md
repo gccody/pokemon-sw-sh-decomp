@@ -4213,7 +4213,8 @@ Vectors, floats and unusual integer instructions (`vectors.py`, `hoist.py`, `int
   sinks them into the block, but the operands keep the order they had above
   (`hoist`; `{"hoist": "all"}` does it for any longer expression).
 - **Divisions by a constant** are found from the multiplier: it has to be exactly
-  the one clang computes for some divisor.
+  the one clang computes for some divisor. An `s32` loaded by `ldrsw` has its sign
+  already: its product is `mul x9, x8, x9`, not `smull`.
 - **Tail merging** can cut an expression in two, leaving `cset w1, ne` after two
   different comparisons or the last `movk` of two constants. The source had the whole
   call in each path, and `unshare` puts it back.
@@ -5146,7 +5147,9 @@ References and what's made to be held by one:
   other. A chain of tests of a `u16` that uses the sign after its first test
   is `switch (static_cast<s16>(a1))`. Tests for constants in the order clang
   makes of a switch (ascending, but the last one changed places) are tried as
-  one (`{"chains": True}`).
+  one (`{"chains": True}`). A member loaded between two of the tests was read
+  before the switch: clang sinks a load behind the test of a case that doesn't
+  use it (0x71012dee30 and 3 more).
 - **Switches of three or four cases** (`tools/lift/trees.py`, `{"cased":
   True}`). `case 0: case 1: ...; case 2: ...;` has no table: `cmp w1, #2;
   b.hs`, and where that goes a `b.ne` on the same flags (two ifs compare
@@ -5444,6 +5447,8 @@ References and what's made to be held by one:
   A literal of up to three characters is told from other data by its hash (`Labels.short_texts`).
 - **Objects of one expression** (`at_once` in `tools/lift/spelled.py`): `a = Find(items, name.Get())->b;` drops what `Find` returned
   only after the assignment, then the name.
+- **Numbers of a range** (`oneof` and `limits` in `tools/lift/spelled.py`): `x - 1 <= 1` is `x == 1 || x == 2` or `x >= 1 && x < 3`. The
+  first becomes one comparison only after the conditions around it are joined, so `ccmp`s and the order of the tests differ.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 - **NEX's station URLs** (`tools/lift/stationurls.py`, off with `{"urls": False}`; `lib/nex/include/nn/nex/StationURL.h`).
@@ -5462,7 +5467,8 @@ References and what's made to be held by one:
 - Two objects passed by value have their places in the source's order, the first the highest one, whatever the order of the blocks:
   `if (!c) { f(Error(4)); return true; }` before the rest (`lift/guards.py`), as in 0x7101574230.
 - **Pia's jobs** set a state, a result and the next step in each arm, and clang merges the ends. The spellings, each a further option of the
-  best one: what follows an `if` in its arms, with the values they'd have set for it (`lift/leafwise.py`, `{"leafwise": 0}`); one `return` after
+  best one: what follows an `if` in its arms, with the values they'd have set for it (`lift/leafwise.py`, `{"leafwise": 0}`; also in the cases of a `switch`,
+  and up to the end of a void function); one `return` after
   arms that would each give the same constant, in both orders (`lift/fallout.py`, `{"fallout": 0}`), which moves `mov w0, #5` behind the step's stores;
   the result of a call read in the condition itself (`lift/askedthere.py`, `{"askedthere": True}`); a case of the last `switch` behind it
   (`lift/aftercases.py`, `{"aftercase": 0}`); and deadlines as sums of ticks (`lift/ticks.py`, `{"ticks": "early"}` or `"late"`). 0x7101703f90 takes three.

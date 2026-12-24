@@ -29,7 +29,14 @@ def divisor(m, shift, bits, sign, pre=0):
 
 class Divisions:
     def __init__(self, vals, real):
-        self.vals, self.real = vals, real
+        self.vals, self.real, self.lows = vals, real, {}
+
+    def low(self, x):
+        """The 32 bits of a value loaded with their sign (`ldrsw`)."""
+        if x not in self.lows:
+            v = self.lows[x] = Val("trunc", [x], 4, blk=x.blk)
+            v.pc, v.n = x.pc, x.n + 0.25
+        return self.lows[x]
 
     def shift(self, v, *kinds):
         """(what is shifted, by how much)"""
@@ -60,6 +67,9 @@ class Divisions:
                     c = self.real(c)
                     if k is not None and (c.op != "const" or k >> 32 in ((0, 0xFFFFFFFF) if sign else (0,))):
                         return self.real(x.a[0]), k & 0xFFFFFFFF, 32, 0
+                elif sign and x.op == "load" and not x.fp and x.imm[1:] == (4, True) and self.constant(c, 64) is not None \
+                        and self.constant(c, 64) >> 32 in (0, 0xFFFFFFFF):
+                    return self.low(x), self.constant(c, 64) & 0xFFFFFFFF, 32, 0
         return None
 
     def high(self, v, sign, w):

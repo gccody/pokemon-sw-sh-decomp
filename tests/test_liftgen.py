@@ -892,6 +892,10 @@ def test_divisions_by_a_constant():
     words = [0x529999A8, 0x72B99988, 0x9BA87C08, 0xD363FD08, 0x52800149, 0x1B098100, RET]
     _, func = lift(words, ["u32"])
     assert "return a0 % 10;" in func
+    # return self->field_14 % 100: ldrsw x8, [x0, #0x14] has the sign already, so that it's mul x9, x8, x9 and no smull
+    words = [0xB9801408, 0x5290A3E9, 0x72AA3D69, 0x9B097D09, 0xD37FFD2A, 0x9365FD29, 0x0B0A0129, 0x52800C8A, 0x1B0AA120, RET]
+    _, func = lift(words, ["void*"])
+    assert "field_14 % 100;" in func and "0x51eb851f" not in func
 
 
 def test_sum_compared_with_zero():
@@ -5502,6 +5506,19 @@ def test_tests_in_the_order_of_a_switch():
     assert "switch (a0)" in func and sorted(re.findall(r"case (\w+):", func)) == ["0x700", "2", "9"]
 
 
+def test_member_loaded_between_the_tests_of_a_switch():
+    # u32 v = self->field_8; switch (a) { ... }: case 2 doesn't use v, so that its load was sunk behind the first test
+    words = calling([0xA9BF7BFD, 0x910003FD, 0x7100083F, 0x540001E0, 0xB9400808, 0x7100043F, 0x540000E0, 0x35000201,
+                     0x2A0803E0, 0x94000000, 0x320003E0, 0xA8C17BFD, 0xD65F03C0, 0x11001500, 0x94000000, 0x321F03E0,
+                     0xA8C17BFD, 0xD65F03C0, 0x321E03E0, 0x94000000, 0x320007E0, 0xA8C17BFD, 0xD65F03C0, 0x2A1F03E0,
+                     0xA8C17BFD, 0xD65F03C0])
+    env = {"callees": {CALLEE: Sig("Unk_2000", ["u32"])}}
+    assert "switch" not in lift(words, ["void*", "u32"], **env)[1]
+    func = lift(words, ["void*", "u32"], {"chains": True}, **env)[1]
+    assert "    u32 v0 = self->field_8;\n    switch (a1) {\n    case 0:\n        Unk_2000(v0);" in func
+    assert re.findall(r"case (\w+):", func) == ["0", "1", "2"]
+
+
 def test_bit_field_in_five_packed_bytes():
     # struct __attribute__((packed)) { u64 : 16, x : 1, : 23; } at 0x23
     words = [0xB8423C09, 0x12000028, 0x3940100A, 0xB3601D49, 0x926FF929, 0x2A084128, 0xB9000008, 0xD65F03C0]
@@ -8622,6 +8639,42 @@ def test_what_follows_in_each_arm():
     assert leafwise(text.replace("    return 5;", "    return v2;").replace("(void* a0) {", "(void* a0) {\n    u32 v2 = f();"))[0].count("return v2;") == 2
 
 
+def test_what_follows_in_each_case():
+    from lift.leafwise import leafwise
+    text = """void Unk_1(void* a0, u32 a1) {
+    u32 v1;
+    switch (a1) {
+    case 0:
+        v1 = 4;
+        break;
+    default:
+        g();
+        v1 = 6;
+        break;
+    }
+    self->field_8 = v1;
+    h();
+}
+"""
+    near, whole = leafwise(text)
+    assert near == """void Unk_1(void* a0, u32 a1) {
+    switch (a1) {
+    case 0:
+        self->field_8 = 4;
+        break;
+    default:
+        g();
+        self->field_8 = 6;
+        break;
+    }
+    h();
+}
+"""
+    assert whole.count("h();") == 2 and whole.endswith("        self->field_8 = 6;\n        h();\n        break;\n    }\n}\n")
+    assert leafwise(text.replace("    default:", "    case 1:")) == []                 # other values go past it
+    assert leafwise(text.replace("        v1 = 4;\n        break;", "        v1 = 4;")) == []      # case 0 goes on in the next one
+
+
 def test_one_return_behind_the_arms():
     from lift.fallout import run_on
     text = """u32 Unk_1(void* a0) {
@@ -9462,3 +9515,12 @@ def test_calls_that_return_in_the_same_place():
     assert not same(shaper, "a", "c") and not same(shaper, "p", "q") and not same(shaper, None, "a")
     shaper.o = {"placed": False}
     assert not same(shaper, "a", "b")
+
+
+def test_numbers_of_a_range():
+    text = "    if (static_cast<u16>(r3 - 1) <= 1 && x) {\n    v0 = p0->field_8 - 7 > 2 ? 4 : 5;\n    if (a1 % 10 - 1 > 1) {"
+    assert spelled(text, "oneof") == ("    if ((r3 == 1 || r3 == 2) && x) {\n    v0 = (p0->field_8 != 7 && p0->field_8 != 8 && p0->field_8 != 9) ? 4 : 5;\n"
+                                      "    if (a1 % 10 != 1 && a1 % 10 != 2) {")
+    assert spelled(text, "limits").startswith("    if ((r3 >= 1 && r3 < 3) && x) {\n    v0 = (p0->field_8 < 7 || p0->field_8 >= 10) ? 4 : 5;\n")
+    for other in ("if (v12 - (v11 + 8) <= 3)", "x + v1 - 3 < 2", "v1 - 5 < 2.5f", "y - 2 < 200"):
+        assert spelled(other, "oneof") == other
