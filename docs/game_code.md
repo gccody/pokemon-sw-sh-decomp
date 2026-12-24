@@ -5396,6 +5396,9 @@ References and what's made to be held by one:
   the constant used most as the one it makes the others from. `{"handed": True}` gives a call its result through an inline function, which
   copies it once more (0x7101642bc0). The call context a job waits for is a member of 0xc0 bytes (`lift/contexts.py`, off with
   `{"context": False}`): its address comes before its fields. 0x710163c620 and 0x71015dceb0 have most of it.
+- **NEX's pseudo-global variables** (`lift/pseudoglobals.py`, off with `{"pseudoglobals": False}`) have an instance for each context: those
+  at 0x10, or the value at 0x18 without contexts and for the first one. `Unk_PseudoGlobal<T>(variable)` is the inline accessor. Its two ways to
+  the value are one `return`: written out in two arms, clang makes a `csel` of the inner test. 0x71015d9560 and 0x7101609350 have it.
 - **Pia's log functions** are empty, but are still told flags (`lift/printouts.py`, off with `{"printouts": False}`): a temporary
   `nn::pia::Unk_1653bb0_flags`. Virtual functions of the same kind are told only 0x10000 or 0x20000.
 - **Pia's pools** (`lift/nodesums.py`). An element is freed through the object in it: the list in use gives up `object - 0x10`, and the free
