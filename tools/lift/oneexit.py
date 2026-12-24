@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import re
 
+from .arms import arms as cases
 from .edits import branch, negated, units
 
 HEAD = re.compile(r"(?:inline |static )*([\w:]+(?: ?\*)*) ?\*?[\w:]+\(.*\) (?:const )?\{")
@@ -28,6 +29,22 @@ RETURN = re.compile(r" *return (.*);")
 
 class Cannot(Exception):
     """A `return` that isn't at the end of a branch."""
+
+
+def statements(lines, n):
+    """units() of all the lines, a `switch` whole though its cases' braces stand where its own does."""
+    out, i = [], 0
+    while i < len(lines):
+        if re.match(rf" {{{n}}}switch \(.*\) \{{$", lines[i]):
+            k = cases(lines, i)[0] + 1
+        else:
+            us = units(lines, i, n)
+            if not us:
+                break
+            k = us[0][1]
+        out.append((i, k))
+        i = k
+    return out
 
 
 def leaves(lines) -> bool:
@@ -68,7 +85,7 @@ def told(cond, yes, no, n):
 
 def folded(lines, n, leaf):
     """The statements `lines` (all at the indentation n or in a block of it) with `leaf(value)`'s lines for each `return`."""
-    us, out = units(lines, 0, n), []
+    us, out = statements(lines, n), []
     if sum(b - a for a, b in us) != len(lines):
         raise Cannot
     for a, b in us:
@@ -84,6 +101,8 @@ def folded(lines, n, leaf):
         if not leaves(lines[a:b]):
             out += lines[a:b]
             continue
+        if re.match(r" *switch \(", lines[a]):
+            return out + chosen(lines[a:b], lines[b:], n, leaf)
         arms = branch(lines, a, b)
         if arms is None:
             raise Cannot
@@ -98,6 +117,29 @@ def folded(lines, n, leaf):
     raise Cannot
 
 
+def chosen(lines, rest, n, leaf):
+    """A `switch` whose cases all end in a `return`, or in a `break` to the one `return` after it, each with its `break;`."""
+    after = RETURN.fullmatch(rest[0]) if len(rest) == 1 else None
+    if rest and after is None:
+        raise Cannot
+    out, end, p = [lines[0]], cases(lines, 0), " " * (n + 4)
+    for s, e in end[1]:
+        k = next(i for i in range(s, e) if not re.match(rf" {{{n}}}(?:case .*|default):(?: \{{)?$", lines[i]))
+        body, close = lines[k:e], []
+        if lines[k - 1].endswith("{"):
+            body, close = body[:-1], body[-1:]
+        if body and body[-1].strip() == "break;" and after is not None:
+            body = [*body[:-1], f"{p}return {after[1]};"]
+        if not closed(body, 0, n + 4) or any(x.strip() == "break;" for x in body):
+            raise Cannot
+        new = folded(body, n + 4, leaf)
+        out += [*lines[s:k], *new, f"{p}break;", *close] if new or "default:" not in lines[k - 1] else []
+    if after is not None and not any("default:" in x for x in lines):
+        new = leaf(after[1], n + 4)
+        out += [f"{' ' * n}default:", *new, f"{p}break;"] if new else []
+    return out + [lines[-1]]
+
+
 def oneexit(func: str, how=1) -> str:
     """The function's text with one `return`; as it is where that can't be."""
     lines = func.split("\n")
@@ -110,6 +152,9 @@ def oneexit(func: str, how=1) -> str:
     if sum(x.lstrip().startswith("return") for x in body) < 2 or re.search(r"\bresult\b", func):
         return func
     last = RETURN.fullmatch(body[-1])
+    if last is None and (us := statements(body, 4)) and re.match(r" *switch \(", body[us[-1][0]]):
+        k = next((k for k in range(us[-1][0], len(body)) if body[k].startswith("    default:")), 0)
+        last = RETURN.fullmatch(body[k + 1]) or next(m for x in reversed(body) if (m := RETURN.fullmatch(x)))
     if last is None:
         return func
     first = last[1] if SMALL.fullmatch(last[1]) else None
