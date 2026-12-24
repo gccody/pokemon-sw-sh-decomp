@@ -77,6 +77,9 @@ class Env:
     dyn = Dyn()
     HELPERS = 1 << 60
 
+    def empty(self, a):
+        return a in self.empties
+
     def __init__(self, own, callees=None, got=None, plt=None, second=True):
         self.sig, self.callees, self.slots = own, callees or {}, got or {}
         self.groups = {VTABLE: [(0, 4)]}
@@ -85,6 +88,7 @@ class Env:
         self.guards = {}
         self.img, self.sizes = b"", {}
         self.data_names = {}
+        self.empties = set()
         self.dyn = types.SimpleNamespace(plt=plt or self.dyn.plt)
         self._second = second
         self.img = b""
@@ -8346,3 +8350,24 @@ def test_destructor_inlined_in_a_thunk():
     assert "u64 _48;" in thunked(d, func)[0].text()
     # something else reads the argument
     assert thunked(d, func.replace("f(self->", "f(a0, self->")) is None
+
+
+def test_flags_told_to_an_empty_function(monkeypatch):
+    # a0->print(Flags(0x20000)): x1 is a slot with a u64 and a u32 of zero, and the callee a `ret` alone
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xD2A00048, 0xF90003E8, 0xB9000BFF, 0x910003E1, bl(7, CALLEE), 0xA9417BFD, 0x910083FF, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*", "void*"])}
+    assert "Unk_1653bb0_flags" not in lift(words, ["void*"], {"ret": "void"}, callees=callees)[1]
+    monkeypatch.setattr(Env, "empty", lambda self, a: a == CALLEE)
+    text, func = lift(words, ["void*"], {"ret": "void"}, callees=callees)
+    assert "Unk_2000(a0, Unk_Temporary(nn::pia::Unk_1653bb0_flags(0x20000)));" in func and "Unk_1653bb0_flags.h" in text
+    assert "Unk_1653bb0_flags" not in lift(words, ["void*"], {"ret": "void", "printouts": False}, callees=callees)[1]
+
+
+def test_function_that_a_header_declares_otherwise():
+    from lift.emit import Decls
+    from lift.headers import with_headers
+    d = Decls()
+    d.ext = {"Unk_1(u64)": "Unk_7* Unk_1(u64);", "Unk_2(u64)": "void* Unk_2(u64);", "Unk_3(u64)": "Unk_7* Unk_3(u64);"}
+    d, func = with_headers(d, "    Unk_7* r0 = Unk_1(f(8));\n    Unk_7* r1 = Unk_3(8);\n", {"Unk_1": "void*", "Unk_2": "void*"})
+    assert func == "    Unk_7* r0 = static_cast<Unk_7*>(Unk_1(f(8)));\n    Unk_7* r1 = Unk_3(8);\n"
+    assert [*d.ext] == ["Unk_2(u64)", "Unk_3(u64)"]

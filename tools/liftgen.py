@@ -63,6 +63,7 @@ from lift.env import FP, NODE, Env  # noqa: E402
 from lift.oneexit import oneexit  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
+from lift.headers import with_headers  # noqa: E402
 from lift.guards import guarded  # noqa: E402
 from lift.keys import HEADER as KEYS, keyed  # noqa: E402
 from lift.payloads import with_payloads  # noqa: E402
@@ -685,6 +686,7 @@ def lift(addr: int, opts=None):
             if (made := with_base_between(*r)) is not None:
                 r = made if opts.get("between") else r
                 e.more += [] if "between" in opts else [{"between": True}]
+            r = with_headers(*r)
             if (made := guarded(r[1])) is not None:
                 r = (r[0], made) if opts.get("guarded") else r
                 e.more += [] if "guarded" in opts else [{"guarded": True}]
