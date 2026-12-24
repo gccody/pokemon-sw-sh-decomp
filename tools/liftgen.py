@@ -116,7 +116,8 @@ from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
 from lift.statics import objects  # noqa: E402
 from lift.optionals import HELPER as OPTIONAL  # noqa: E402
-from lift.spelled import TAKEN, bracketed, spelled, spellings  # noqa: E402
+from lift.reshaped import THREADLOCK  # noqa: E402
+from lift.spelled import ITEMS, TAKEN, bracketed, spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.tallies import tallied as items_tallied  # noqa: E402
 from lift.typeslots import typed as typeslots  # noqa: E402
@@ -611,6 +612,11 @@ def lift(addr: int, opts=None):
                     r[0].raw = {**r[0].raw, "Unk_Take": TAKEN}
                 if "Unk_ReadOptional<" in r[1]:
                     r[0].raw = {**r[0].raw, "Unk_Optional": OPTIONAL}
+                if "Unk_ItemsAt<" in r[1]:
+                    r[0].raw = {**r[0].raw, "Unk_ItemsAt": ITEMS}
+                if "Unk_ThreadLock " in r[1]:
+                    r[0].raw = {**r[0].raw, "Unk_ThreadLock": THREADLOCK}
+                e.more += [{"spelled": f"{opts['spelled']}+{x}"} for x in spellings(r[1]) if "+" not in x]      # one on top of the other
             else:
                 e.more += [{"spelled": x} for x in spellings(r[1])]
             if opts.get("yields"):
@@ -1629,7 +1635,7 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
                 r = run(on_top(LAST[0].more, part[0], LAST[0].opts))
             for _ in range(3 if r is None and not k and not variants and scored else 0):      # loops, one on top of the other
                 top = max(scored, key=lambda x: x[0])
-                r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads", "lanes", "tallied", "either", "vargs", "through"} & {*x}])
+                r = run([{**top[4], **x} for x in top[2].more if {"rolled", "chained", "reloads", "lanes", "tallied", "either", "vargs", "through", "spelled"} & {*x}])
                 if r is not None or max(x[0] for x in scored) == top[0]:
                     break
             if r is None and not k and not variants and scored:
