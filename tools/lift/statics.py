@@ -8,6 +8,7 @@ address: `&Unk_27a0b18()`. Where the guard's symbol says which inline function o
 from __future__ import annotations
 
 import struct
+import re
 from dataclasses import dataclass
 
 from .ir import LiftError, Val
@@ -22,6 +23,8 @@ class Known:
     size: int                   # the static's
     named: bool                 # a hashed name (labels.py), or else a reference (refs.py)
     text: str                   # its class, as far as this function needs it
+    where: str = ""             # the reference in it
+    of: str | None = None       # what it's an instance for
 
     @property
     def held(self):
@@ -54,6 +57,32 @@ struct Unk_5e7640_String {
     }
 };"""),
 }
+# the weak reference that there is one of for each class (src/contents/pokecamp/source/Unk_113e530.h)
+WEAK = """struct Unk_239a418;
+template <class T>
+class Unk_113e530_Weak {
+public:
+    Unk_113e530_Weak() {}
+    Unk_239a418_Ref<Unk_239a418> m_handle;
+};
+template <class T>
+Unk_113e530_Weak<T>& Unk_113e530_Instance() {
+    static Unk_113e530_Weak<T> instance;
+    return instance;
+}"""
+WEAK_GUARD = re.compile(r"_ZGVZ20Unk_113e530_InstanceI(\d+)(Unk_\w+?)ER16Unk_113e530_WeakIT_EvE8instance")
+
+
+def known(names) -> Known | None:
+    """The function whose static has a guard of one of these names."""
+    for n in names:
+        if n in KNOWN_STATICS:
+            return KNOWN_STATICS[n]
+        if (m := WEAK_GUARD.fullmatch(n)) and int(m[1]) == len(m[2]):
+            return Known(f"Unk_113e530_Instance<{m[2]}>", "Unk_113e530_Weak", 8, False, WEAK, ".m_handle", m[2])
+    return None
+
+
 UNSIGNED = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
 
 
@@ -162,7 +191,7 @@ class Statics:
         if r is None:
             return False
         gone, ops = r
-        k = next((KNOWN_STATICS[n] for n in self.env.data_names.get(guard - self.env.base, ()) if n in KNOWN_STATICS), None)
+        k = known(self.env.data_names.get(guard - self.env.base, ()))
         if k is not None:
             at, how = guard - k.size, (k.cls, k, None)
         else:
@@ -266,3 +295,32 @@ def values(name, members, own):
 def text(name, ty, init):
     """The inline function around a static."""
     return f"inline {ty}& {name}() {{\n    static {ty} value = {init};\n    return value;\n}}"
+
+
+# the object of a static weak reference, returned
+OBJECT = re.compile(r"""^(?P<c>Unk_\w+_Return) (?P<head>\w+\([^\n]*\)) \{
+    (?P=c) result;
+    (?:void|\w+)\* (?P<h>p\d+) = (?P<of>Unk_113e530_Instance<\w+>\(\)\.m_handle)\.m_ptr;
+    if \((?P=h) != nullptr\) \{
+        (?:void|\w+)\* (?P<p>\w+) = (?:Unk_LockAs<(?P<t>\w+)>\((?P=h)\)\.Release\(\)|Unk_LockWith<(?P<g>(?P<gt>\w+)[^<>]*)>\((?P=h)\));
+        if \((?P=p) != nullptr\) \{
+            result\.field_0 = (?P=p);
+            return result;
+        \}
+    \}
+    result\.field_0 = nullptr;
+    return result;
+\}
+""", re.M)
+
+
+def objects(func: str):
+    """The function that returns what a static weak reference refers to: (its text, the helper it needs, the class it
+    returned), or None."""
+    m = OBJECT.search(func)
+    if m is None:
+        return None
+    lock = "Unk_LockRef" if m["t"] else "Unk_LockWithRef"
+    text = f"Unk_239a418_Ref<{m['t'] or m['gt']}> {m['head']} {{\n" \
+           f"    return {lock}<{m['t'] or m['g']}>(reinterpret_cast<const Unk_239a418_Ref<void>&>({m['of']}));\n}}\n"
+    return func[:m.start()] + text + func[m.end():], lock, m["c"]

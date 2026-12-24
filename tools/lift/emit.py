@@ -1756,12 +1756,14 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def known_static(self, k):
         """The address of a class's static (KNOWN_STATICS), its class declared with the function that holds it."""
-        self.statics[k.cls] = k.text
+        self.statics[k.cls if not k.of else "Unk_239a418_Weak"] = k.text       # (raw texts are sorted: after the reference's)
+        if k.of:
+            self.weak_statics.add(k.of)
         if k.named:
             self.shape.hashed_objects = self.shape.hashed_objects or {None: NAME}
         else:
             self.classy = True
-        return f"&{k.function}()", 15, k.held + "*"
+        return f"&{k.function}(){k.where}", 15, k.held + "*"
 
     def static_of(self, at):
         """The address of the static at `at`, through the inline function that holds it."""
@@ -3757,6 +3759,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.getters = set()
         self.empties = {}           # classes of no size with a destructor
         self.fb_methods, self.fb_roles, self.fb_names, self.fb_places, self.fb_order = {}, {}, {}, {}, []      # the tables' classes (tables.py)
+        self.weak_statics = set()   # the classes that a static is there for each of
         self.statics = {}           # the inline functions around statics (statics.py)
         self.own_getter = None      # this function's body, when it's one of them
         self.kinds = False
@@ -4968,6 +4971,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.item_methods(d)
         d.raw.update(self.results)
         d.raw |= self.statics | self.empties
+        d.types |= self.weak_statics
         if self.shape.flattened:
             self.fb_declare(d)
         for nm in d.raw.keys() & {k.cls for k in statics.KNOWN_STATICS.values()}:

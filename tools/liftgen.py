@@ -91,6 +91,8 @@ from lift.reloads import reloads  # noqa: E402
 from lift.rows import with_rows  # noqa: E402
 from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
+from lift.statics import objects  # noqa: E402
+from lift.optionals import HELPER as OPTIONAL  # noqa: E402
 from lift.spelled import TAKEN, spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.tallies import tallied  # noqa: E402
@@ -544,6 +546,8 @@ def lift(addr: int, opts=None):
                 r = r[0], spelled(r[1], opts["spelled"])
                 if "Unk_Take(" in r[1]:
                     r[0].raw = {**r[0].raw, "Unk_Take": TAKEN}
+                if "Unk_ReadOptional<" in r[1]:
+                    r[0].raw = {**r[0].raw, "Unk_Optional": OPTIONAL}
             else:
                 e.more += [{"spelled": x} for x in spellings(r[1])]
             if opts.get("sided"):
@@ -604,6 +608,8 @@ def lift(addr: int, opts=None):
                 r = r[0], by_bytes(r[1])
             if opts.get("fulls", True):
                 r = with_fulls(*r)
+            if "Unk_113e530_Instance<" in r[1]:
+                r = with_objects(*r)
             if opts.get("keys", True):
                 r = with_keys(*r, opts.get("keys") == "chain")
             r = with_vectors(addr, *r) if opts.get("unvector") else r
@@ -854,6 +860,17 @@ def with_fulls(decls, func: str):
         decls.ext.update((k, v.replace(f"{cls} {name}(", f"{ref} {name}(", 1)) for k, v in decls.ext.items() if v.startswith(f"{cls} {name}("))
     if PASSED + "(" in func:
         raise LiftError("by-value argument of a reference")
+    return decls, func
+
+
+def with_objects(decls, func: str):
+    """The function that returns a static weak reference's object, as the reference that the lock gives (lift/statics.py)."""
+    made = objects(func)
+    if made is None:
+        return decls, func
+    func, lock, result = made
+    decls.raw[lock] = FULLS[lock]
+    decls.structs.pop(result, None)
     return decls, func
 
 
