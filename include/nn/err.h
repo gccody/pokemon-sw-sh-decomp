@@ -26,6 +26,7 @@ static_assert(sizeof(ErrorCode) == 0x8, "ErrorCode");
 class ErrorResultVariant {
 public:
     ErrorResultVariant() noexcept;
+    ErrorResultVariant(const Result& result) noexcept;
     ErrorResultVariant(const ErrorCode& code) noexcept;
     ErrorResultVariant& operator=(const Result& result) noexcept;
     ErrorResultVariant& operator=(const ErrorCode& code) noexcept;
