@@ -8524,3 +8524,47 @@ def test_one_result_of_a_switch():
     broken = text.replace("        return true;", "        break;").replace("    }\n}", "    }\n    return true;\n}")
     assert "    case 0:\n        result = true;\n        break;\n" in oneexit(broken, 2) and oneexit(broken, 2).endswith("    }\n    return result;\n}\n")
     assert oneexit(text.replace("        g();\n        return false;", "        g();"), 3).count("return") == 3       # it falls into the next one
+
+
+def test_flags_told_to_a_virtual_call():
+    # a0->vf2(Flags(0x20000)), and the same with 0x30000, which nothing says are flags
+    def words(flags):
+        return [0xD10083FF, 0xA9017BFD, 0x910043FD, 0xD2A00008 | flags >> 16 << 5, 0xF90003E8, 0xB9000BFF, ldr_x(8, 0, 0), ldr_x(8, 8, 0x10),
+                0x910003E1, 0xD63F0100, 0xA9417BFD, 0x910083FF, RET]
+    assert "->vf2(nn::pia::Unk_1653bb0_flags(0x20000));" in lift(words(0x20000), ["void*"], {"ret": "void"})[1]
+    assert "Unk_1653bb0_flags" not in lift(words(0x30000), ["void*"], {"ret": "void"})[1]
+
+
+def test_node_of_an_element_offset_first():
+    from lift.nodesums import offset_first
+    text = "    v0->f(reinterpret_cast<Unk_1_node*>(reinterpret_cast<u8*>(p0) + self->field_34));\n"
+    assert offset_first(text) == "    v0->f(reinterpret_cast<Unk_1_node*>(self->field_34 + reinterpret_cast<u64>(p0)));\n"
+    assert offset_first("    v0->f(reinterpret_cast<u8*>(p0) + self->field_34);\n") is None
+
+
+def test_owned_members_get_their_class():
+    from types import SimpleNamespace
+
+    from lift.nodesums import with_item_types
+    text = "    void* p0 = self->field_10;\n    if (p0 != nullptr) {\n        Unk_2000(p0);\n        self->field_10 = nullptr;\n    }\n"
+    decls = SimpleNamespace(structs={"Unk_1_arg0": SimpleNamespace(items={0x10: (8, "void* field_10"), 0x18: (8, "void* field_18")})})
+    assert with_item_types(decls, text)[0].structs["Unk_1_arg0"].items == {0x10: (8, "struct Unk_2000_arg0* field_10"), 0x18: (8, "void* field_18")}
+    assert with_item_types(decls, text.replace("Unk_2000(p0)", "Unk_2000(self)")) is None
+
+
+def test_elements_put_back_in_their_pool():
+    from lift.nodesums import with_freed
+    text = """void Unk_1(Unk_1_arg0* a0) {
+    Unk_1_node* p0 = a0->field_10;
+    if (p0->field_18 == 3) {
+        a0->field_8->Unk_1658120(reinterpret_cast<Unk_1_node*>(p0));
+        a0->field_20->Unk_16580f0(reinterpret_cast<Unk_1_node*>(a0->field_20), reinterpret_cast<Unk_1_node*>(reinterpret_cast<u8*>(p0) + a0->field_34));
+    }
+}
+"""
+    freed = "Unk_1658120_Free<Unk_1_node>(a0->field_8, reinterpret_cast<u64>(%s) - 0x10);\n"
+    early = with_freed(text)
+    assert "field_10;\n    u8* p1 = reinterpret_cast<Unk_1658120_Element*>(p0)->object;\n    if (" in early and freed % "p1" in early
+    late = with_freed(text, False)
+    assert freed % "reinterpret_cast<Unk_1658120_Element*>(p0)->object" in late and "Unk_16580f0" not in late
+    assert with_freed(text.replace("a0->field_34", "a0->field_38")) is None             # not the pool's offset
