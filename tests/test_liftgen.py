@@ -12,7 +12,7 @@ import pytest
 from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, fixedstrings, inserts, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sigs
+from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, fixedstrings, inserts, leftregs, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sigs
 from lift import stationurls, steps
 from lift.counted import counted
 from lift.equals import equals
@@ -121,6 +121,11 @@ class Env:
 
     def takes_x8(self, t):
         return False
+
+    untaken = {}        # (address, register) -> the parameter's index: what a callee's own code doesn't read
+
+    def not_taken(self, t, r):
+        return self.untaken.get((t, r))
 
     def returns_value(self, addr):
         return False
@@ -4593,15 +4598,18 @@ def test_callable_assigned_to_a_member(helpers):
     assert "*reinterpret_cast<Unk_23d4470_Callable*>(self->field_40) = l0;" in func and "if (" not in func
 
 
+# Unk_2000(a0, [a0, r = Ref(a1)] { ... });
+COPYING = [0xD10283FF, 0xA9084FF4, 0xA9097BFD, 0x910243FD, 0xAA0103F3, 0xAA0003F4, 0xB40000A1, 0xAA1303E0,
+           0xF8448C08, 0xF9400908, 0xD63F0100, 0xA9017FFF, 0xA9007FFF, 0xA9024FF4, 0xB40000B3, 0xAA1303E0,
+           0xF8448C08, 0xF9400908, 0xD63F0100, 0x90000008, 0x90000009, 0x9000000A, 0xF9400508, 0xF9400929,
+           0xF9400D4A, 0xA90027E8, 0xF9000BEA, 0x90000008, 0xF9401108, 0x910003E1, 0xAA1403E0, 0xF9000FE8, bl(32,
+           CALLEE), 0xF94007E8, 0xB40000C8, 0x910003E9, 0x91008120, 0xA9017FFF, 0xA9007FFF, 0xD63F0100, 0xB40000B3,
+           0xF8448E68, 0xF9400D08, 0xAA1303E0, 0xD63F0100, 0xA9497BFD, 0xA9484FF4, 0x910283FF, RET]
+
+
 def test_reference_that_a_callable_copies(helpers):
-    # Unk_2000(a0, [a0, r = Ref(a1)] { ... });: moving a constant reference copies it, and the lambda's own ends after the callable
-    words = [0xD10283FF, 0xA9084FF4, 0xA9097BFD, 0x910243FD, 0xAA0103F3, 0xAA0003F4, 0xB40000A1, 0xAA1303E0,
-             0xF8448C08, 0xF9400908, 0xD63F0100, 0xA9017FFF, 0xA9007FFF, 0xA9024FF4, 0xB40000B3, 0xAA1303E0,
-             0xF8448C08, 0xF9400908, 0xD63F0100, 0x90000008, 0x90000009, 0x9000000A, 0xF9400508, 0xF9400929,
-             0xF9400D4A, 0xA90027E8, 0xF9000BEA, 0x90000008, 0xF9401108, 0x910003E1, 0xAA1403E0, 0xF9000FE8, bl(32,
-             CALLEE), 0xF94007E8, 0xB40000C8, 0x910003E9, 0x91008120, 0xA9017FFF, 0xA9007FFF, 0xD63F0100, 0xB40000B3,
-             0xF8448E68, 0xF9400D08, 0xAA1303E0, 0xD63F0100, 0xA9497BFD, 0xA9484FF4, 0x910283FF, RET]
-    _, func = lift(words, ["void*", "void*"], {"ret": "void", "temps": "value"}, **CALLABLE_ENV)
+    # moving a constant reference copies it, and the lambda's own ends after the callable
+    _, func = lift(COPYING, ["void*", "void*"], {"ret": "void", "temps": "value"}, **CALLABLE_ENV)
     assert "const Unk_239a418_Ref<" in func and "vf2" not in func and "vf3" not in func and "if (" not in func
 
 
@@ -7940,3 +7948,127 @@ def test_order_that_was_found_is_an_edit():
     new = new.replace("    field_0 = 0;\n    field_8 = 0;\n", "    field_8 = 0;\n    field_0 = 0;\n").replace("    a = 0;\n    b = 0;\n", "    b = 0;\n    a = 0;\n")
     (e,), = [arranged.changes(old, new, BASE + 0x1000)]
     assert e[0] == "order" and e[2].endswith("    field_8 = 0;\n    field_0 = 0;\n    g();\n    b = 0;\n    a = 0;")
+
+
+# h(t->field_4(), t->field_6(), t->field_8()), whose defaults are 0, 7 and 0: a table too short for one is so for the next
+FIELDS = [0xB9800009, 0xCB090009, 0x7940012A, 0x7100155F, onto(0x54000003, 4, 20), 0x7940092B, 0xAA0003E8, onto(0xB400000B, 7, 24), 0xB86B6900,
+          0x71001D5F, onto(0x54000003, 10, 21), 0x79400D2B, onto(0xB400000B, 12, 28), 0xB86B6901, 0x7100255F, onto(0x54000003, 15, 31),
+          0x79401129, onto(0xB4000009, 17, 33), 0xB8696902, b((CALLEE - ADDR) // 4 - 19), 0x2A1F03E0, 0x2A1F03E2, 0x32000BE1,
+          b((CALLEE - ADDR) // 4 - 23), 0x2A1F03E0, 0x71001D5F, onto(0x54000002, 26, 11), b(21 - 27), 0x32000BE1, 0x7100255F,
+          onto(0x54000002, 30, 16), 0x2A1F03E2, b((CALLEE - ADDR) // 4 - 32), 0x2A1F03E2, b((CALLEE - ADDR) // 4 - 34)]
+
+
+def test_table_too_short_for_one_field_and_the_next():
+    callees = {CALLEE: Sig("Unk_2000", ["u32", "u32", "u32"])}
+    decls, func = lift(FIELDS, ["void*"], {"ret": "void"}, callees=callees)
+    assert re.sub(r"static_cast<const Unk_1000_Table\*>\(a0\)", "t", func).endswith("{\n    Unk_2000(t->field_4(), t->field_6(), t->field_8());\n}\n"), func
+    assert "u32 field_6() const { return GetField<u32>(6, 7); }" in decls
+    other = [*FIELDS]
+    other[22] = 0x320007E1          # another number where it's too short than where the field is absent
+    _, func = lift(other, ["void*"], {"ret": "void"}, callees=callees)
+    assert "field_4(), " not in func
+
+
+# f(a0, a1); g(a0, 0, w2): w2 is what the first call left in it
+LEFT = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, mov_x(19, 0), bl(4, CALLEE), mov_x(0, 19), 0x2A1F03E1, bl(7, CALLEE + 0x10), 0xA9417BFD, 0xF84207F3, RET]
+LEFT_CALLEES = {CALLEE: Sig("Unk_2000", ["void*", "u32"]), CALLEE + 0x10: Sig("Unk_2010", ["void*", "u32", "u32"])}
+
+
+def test_registers_that_a_call_leaves_alone():
+    _, func = lift(LEFT, ["void*", "u32"], {"ret": "void"}, callees=LEFT_CALLEES)
+    assert "    u32 v0;\n" in func and "Unk_2010(a0, 0, v0);" in func, func
+
+
+def test_registers_that_the_callee_does_not_read(monkeypatch):
+    monkeypatch.setattr(Env, "untaken", {(CALLEE + 0x10, "w2"): 2})
+    with pytest.raises(leftregs.LeftOver) as e:
+        lift(LEFT, ["void*", "u32"], {"ret": "void"}, callees=LEFT_CALLEES)
+    assert e.value.given == {CALLEE + 0x10: {2: sigs.EMPTY}}
+    assert e.value.options(((CALLEE, ((2, "bool"),)), (CALLEE + 0x10, ((0, "u8"),)))) == (
+        (CALLEE, ((2, "bool"),)), (CALLEE + 0x10, ((0, "u8"), (2, sigs.EMPTY))))
+
+
+def test_loop_variable_without_a_first_value():
+    # u32 last; bool any = false; do { u32 v = h(n); if (any) g(v, last); any = true; last = v; } while (v != 0);
+    words = [0xD10083FF, 0xA9017BFD, 0xF90003F3, 0xB9000BF4, 0x2A1F03E8, bl(5, CALLEE), 0x2A0003F4, 0x34000000 | 3 << 5 | 8, 0x2A1303E1,
+             bl(9, CALLEE + 0x10), 0x2A1403F3, 0x320003E8, 0x2A1403E0, 0x35000000 | (5 - 13 & 0x7FFFF) << 5 | 20, 0xF94003F3, 0xB9400BF4,
+             0xA9417BFD, 0x910083FF, RET]
+    words[4] = 0x2A1F03F5       # w21, which the calls keep
+    words[7], words[11] = 0x34000000 | 3 << 5 | 21, 0x320003F5
+    callees = {CALLEE: Sig("Unk_2000", ["u32"], ret="u32"), CALLEE + 0x10: Sig("Unk_2010", ["u32", "u32"])}
+    _, func = lift(words, ["u32"], {"ret": "void"}, callees=callees)
+    m = re.search(r"\n    u32 (v\d+);\n    do \{", func)
+    assert m and f", {m[1]});" in func and re.search(rf"\n        {m[1]} = ", func), func
+
+
+@pytest.mark.parametrize("mangled, param, functions", [
+    ("_Z1fRA8_KcPA4_j", ["const char (&)[8]", "u32 (*)[4]"], []),
+    ("_Z1gIXadL_Z7Unk_510PvjEEEvS0_", ["void*"], [("Unk_510", "void*, u32")]),
+])
+def test_arrays_and_functions_in_names(mangled, param, functions):
+    n = parse(mangled)
+    assert n.params == param and n.functions == functions
+
+
+def test_range_that_a_vector_takes():
+    v = "NSt3__16vectorIjNS_9allocatorIjEEE"
+    n = parse("_Z" + v + "6assignIPjEENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIjNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_")
+    assert n.name == "assign" and n.params == ["u32*", "u32*"] and n.ret == "void"
+    assert "is_constructible<u32, typename iterator_traits<T0>::reference>" in n.decl_ret
+
+
+def test_what_an_area_has_no_header_for():
+    text = "#include <algorithm>\n#include <types.h>\n\nu32 f(u32 a) { return std::min<u32>(std::max<u32>(a, 1), 5); }\n"
+    own = liftgen.own_new(text, "middleware/pia")
+    assert "<algorithm>" not in own and "return Unk_Min<u32>(Unk_Max<u32>(a, 1), 5);" in own and "return b < a ? b : a;" in own
+    assert liftgen.own_new(text, "game/pokecamp") == text
+    text = "#include <nn/nex/String.h>\n#include <types.h>\n"
+    assert "class String" in (own := liftgen.own_new(text, "game/pokecamp")) and "<nn/nex/" not in own
+    assert liftgen.own_new(text, "middleware/nex") == text
+
+
+def test_what_no_call_passes():
+    calls = [(0, {0, 2}, 4), (0, {0, 2}, 4)]
+    assert sigs.passed(["void*", "u32", "u32", "u32"], calls, {0, 1, 2, 3}) == ["void*", sigs.EMPTY, "u32"]      # read to be passed on
+
+
+def test_class_that_is_complete_without_members():
+    d = StructDecl()
+    d.whole = True
+    assert d.text("Unk_1") == "struct Unk_1 {\n};" and StructDecl().text("Unk_1") == "struct Unk_1;"
+
+
+def test_object_that_starts_with_a_reference():
+    d = StructDecl()
+    d.over, d.size = "Unk_239a418_Ref<Unk_3000>", 0x18
+    d.items = {8: (4, "u32 field_8"), 0x10: (8, "void* field_10")}
+    text = d.text("Unk_1000_Holder")
+    assert text.startswith("struct Unk_1000_Holder : Unk_239a418_Ref<Unk_3000> {\n    using Unk_239a418_Ref<Unk_3000>::Unk_239a418_Ref;\n")
+    assert "u32 field_8;" in text and "_0[" not in text        # nothing stands for the reference's own bytes
+    d.aggregate = True                                         # `Unk_1000_Holder l0{f()};`
+    assert "using" not in d.text("Unk_1000_Holder")
+    other = StructDecl()
+    assert d.merged(other) is None
+
+
+def test_static_with_virtual_functions():
+    out = statics.interface("Unk_9008", "Unk_5000", ((8, 4, 0x3F800000),), False)
+    assert "    Unk_5000() : field_8(1.0f) {}\n    virtual void vf0();\n    f32 field_8;\n" in out
+    assert "\ninline Unk_5000& Unk_9008() {\n    static Unk_5000 value;\n    return value;\n}" in out
+    assert "    Unk_5000() {}\n" in statics.interface("Unk_9008", "Unk_5000", (), True)
+
+
+def test_result_that_a_call_builds_for_the_caller(monkeypatch):
+    # f(); T result(g()); f(); return result; the caller's x8 is only handed on
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE + 0x10)
+    words = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, mov_x(19, 8), bl(4, CALLEE), mov_x(8, 19), bl(6, CALLEE + 0x10), bl(7, CALLEE),
+             0xA9417BFD, 0xF84207F3, RET]
+    _, func = lift(words, [], callees={CALLEE: Sig("Unk_2000", []), CALLEE + 0x10: Sig("Unk_2010", [])})
+    assert func.startswith("Unk_1000_Return Unk_1000() {\n    Unk_1000_Return result;\n") and "return result;" in func, func
+
+
+def test_pointer_to_constants_by_reference():
+    # void f(const char*& a) { g(a); }: a `char*&` doesn't bind to it
+    words = [b((CALLEE - ADDR) // 4)]
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["const char*&"])})
+    assert "Unk_2000(*const_cast<const char**>(" in func, func

@@ -87,6 +87,7 @@ def shape(x: list[str]) -> tuple[str, ...]:
 
 
 def number(x: str) -> int:
+    x = re.sub(r"^(field_[0-9a-f]+)_\w+$", r"\1", x)         # (a member of a class of its own there)
     return int(x[6:], 16) if x.startswith("field_") else int(x, 16 if x[:2] == "0x" else 10)
 
 

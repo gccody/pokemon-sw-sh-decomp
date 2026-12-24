@@ -141,9 +141,56 @@ class Closures:
         if done:
             self.merge_chains(clean=False)
 
+    def counts_apart(self, p):
+        """`if (p != nullptr) { p->vf2(); p->vf2(); }`, of two references made after another, as a test for each."""
+        done = False
+        for h in list(self.f.blocks):
+            r = self.null_test(h)
+            if r is None or r[0] is not p or r[1].pred != [h] or r[1].term[0] != "goto" or r[1] is r[2]:
+                continue
+            a, other = r[1:]
+            j = a.succ[0]
+            if other is not j:
+                if other.ops or other.phis or other.pred != [h] or other.succ != [j]:
+                    continue
+                i, k = j.pred.index(other), j.pred.index(a)
+                if any(self.resolve(y.a[i]).op not in ("undef", "init", "arg") and self.resolve(y.a[i]) is not self.resolve(y.a[k]) for y in j.phis):
+                    continue
+                j.pred[i] = h               # an empty block
+                h.succ = [j if z is other else z for z in h.succ]
+                self.f.blocks.remove(other)
+                done = True
+            calls = [i for i, v in enumerate(a.ops) if v.op == "call"]
+            if len(calls) < 2:
+                continue
+            parts = [a.ops[i:e + 1] for i, e in zip([0, *(e + 1 for e in calls)], calls)]
+            each = [self.counting(v[-1], p) for v in parts]
+            if len(a.ops) != calls[-1] + 1 or None in each or any(set(v) != {v[-1], *of} for v, of in zip(parts, each)):
+                continue
+            last, arms = h, [z is a for z in h.succ]
+            for n, ops in enumerate(parts[:-1]):
+                k, m = Block(a.addr + 2 * n + 1), Block(a.addr + 2 * n + 2)
+                k.ops, k.term, k.succ, k.pred = ops, ("goto",), [m], [last]
+                m.term, m.pred = h.term, [last, k]
+                for v in ops:
+                    v.blk = k
+                last.succ = [k if arm else m for arm in arms]
+                self.f.blocks[self.f.blocks.index(a):self.f.blocks.index(a)] = [k, m]
+                last = m
+            last.succ = [a if arm else j for arm in arms]
+            a.ops, a.pred = parts[-1], [last]
+            j.pred = [last if z is h else z for z in j.pred]
+            done = True
+        if done:
+            self.order()
+
     def own_references(self, x):
         """The references that the lambda x is made of holds itself: made for it and, if x got a copy, dropped after x."""
         found = True
+        c = next((v for b in self.f.blocks for v in b.ops if v.op == "call" and v.n in self.captured and self.resolve(v.a[0]) is x), None)
+        for i in self.captured[c.n][1] if c is not None else ():
+            if c.a[i + 5].op != "temp":
+                self.counts_apart(self.resolve(c.a[i + 5]))
         while found:
             found = False
             self.merge_chains(clean=False)
@@ -291,7 +338,9 @@ class Closures:
             return False
         if self.frame(e.a[1]) != at + STORAGE or not at_place(e.a[2], STORAGE) or w.imm != STORAGE or not at_place(w.a[0], 0) or self.frame(w.a[1]) != at:
             return False
-        x = next(self.resolve(v.a[0]) for y in self.f.blocks for v in y.ops if v.op == "store" and self.frame(v.a[0]) == at and v.imm[0] == 0)
+        x = next((self.resolve(v.a[0]) for y in self.f.blocks for v in y.ops if v.op == "store" and self.frame(v.a[0]) == at and v.imm[0] == 0), None)
+        if x is None:
+            return False
         k = q.imm[0] - 8
         mine = self.resolve(q.a[0])
         if k:

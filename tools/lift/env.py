@@ -133,6 +133,7 @@ class Sig:
     ret: str | None = None
     decl_params: list | None = None
     decl_ret: str | None = None
+    functions: list = field(default_factory=list)       # (name, parameters) of the functions among the templates' arguments
 
     def text(self) -> str:
         """The parameter list, as it's declared."""
@@ -234,7 +235,7 @@ def member(t: str) -> str:
 
 def words(t: str) -> list[str]:
     """The registers' parts of a class passed by value in registers, none for other types."""
-    if t[-1:] in "*&" or t in BYVALUE or t in ENUMS or "(" in layouts.plain(t):
+    if t[-1:] in "*&" or t in BYVALUE or t in ENUMS or t == sigs.EMPTY or "(" in layouts.plain(t):
         return []
     k = CLASSES.get(layouts.plain(t))
     return [] if k is None or k.memory or k.enum else list(k.words)
@@ -252,7 +253,7 @@ def forward(classes) -> str:
         tail = " }" * (len(comps) - 1)
         m = re.fullmatch(r"(\w+)<(.*)>", last)
         if m:
-            ps = ", ".join("typename" if not re.fullmatch(r"-?\d+(u|l|ul)?|true|false", a) else
+            ps = ", ".join("auto" if a[0] == "&" else "typename" if not re.fullmatch(r"-?\d+(u|l|ul)?|true|false", a) else
                            names.literal(a) for a in split_params(m.group(2)))
             d = f"template <{ps}> struct {m.group(1)};"
         elif n in ENUMS:
@@ -381,6 +382,7 @@ class Env:
         self.widths = {}            # functions whose integer parameters are tried with other types: {index: type}
         self.typed = set()          # those whose first parameter is a pointer to a class of their own, not `void*`
         self._second = {}
+        self.uses = {}              # address -> the argument registers that its own code reads (`not_taken`)
         self.given = set()          # those of them that a caller's options give other types (`give`)
         self.reader, self.narrow = None, {}
         self.retyped = {}           # placeholders with a name -> the parameters their code and calls show
@@ -1080,9 +1082,9 @@ class Env:
             raise LiftError("deleting destructor called")
         for p in n.params:
             if not (p in names.BUILTINS.values() or p[-1] in "*&" or isinstance(p, names.FnPtr) or p in BYVALUE
-                    or p in ENUMS or p in VECTORS or nontrivial(p) or words(p)):
+                    or p in ENUMS or p in VECTORS or p == sigs.EMPTY or nontrivial(p) or words(p)):
                 raise LiftError("by-value or odd parameter " + p.split("<")[0][:40])
-        s = Sig(n.name, n.params, types=n.classes, const=n.const, kind=n.kind, variadic=n.variadic)
+        s = Sig(n.name, n.params, types=n.classes, const=n.const, kind=n.kind, variadic=n.variadic, functions=n.functions)
         if n.name in ("operator new", "operator new[]"):
             s.ret = "void*"
         if n.targs is not None:
@@ -1132,9 +1134,10 @@ class Env:
         self.widths.update({t - BASE: dict(types) for t, types in some})
 
     def longer(self) -> tuple:
-        """The `given` parameters of callees that come behind those of their names: a call passes them besides."""
+        """The `given` parameters of callees that come behind those of their names: a call passes them besides. And those that
+        it doesn't pass."""
         return tuple(sorted((a, i, t) for a in self.given for i, t in self.widths.get(a, {}).items()
-                            if i >= len(self.untyped(a + BASE).params)))
+                            if t == sigs.EMPTY or i >= len(self.untyped(a + BASE).params)))
 
     def narrower(self, addr: int) -> dict[int, tuple[str, ...]]:
         """{index: other types} of the integer parameters of a placeholder that its code allows: it says `u32` of one that
@@ -1168,12 +1171,28 @@ class Env:
         s = self.untyped(addr, plain)
         return not s.cls and not s.kind and not s.targs and not s.variadic
 
+    def not_taken(self, addr: int, r: str) -> int | None:
+        """The index of the parameter in the register r (`w2`) of a placeholder whose own code doesn't read it, but passes
+        it on at most: a caller says that it isn't one."""
+        if r[0] not in "wx" or addr - BASE not in self.by_addr or addr - BASE not in self.sizes or not self.resizable(addr, callee=True):
+            return None
+        if addr not in self.uses:
+            code = A.decode(self.img, addr - BASE, self.sizes[addr - BASE], BASE)
+            self.uses[addr] = frozenset(A.analyze(code, addr, addr + self.sizes[addr - BASE]).uses)
+        s = self.untyped(addr)
+        if int(r[1:]) in self.uses[addr] or len(s.flat()) != len(s.params):
+            return None
+        return s.regs().index(f"x{r[1:]}")
+
     def own(self, addr: int, plain=False) -> Sig:
         s = self.untyped(addr, plain)
         if addr - BASE in self.wider and self.widenable(addr):
             s = replace(s, params=[*self.wider[addr - BASE]])
         if (w := self.widths.get(addr - BASE)) and self.resizable(addr, plain, addr - BASE in self.given):
-            s = replace(s, params=[w.get(i, t) for i, t in enumerate([*s.params, *[None] * (max(w) + 1 - len(s.params))])])
+            ps = [w.get(i, t) for i, t in enumerate([*s.params, *[None] * (max(w) + 1 - len(s.params))])]
+            while ps and ps[-1] == sigs.EMPTY:      # not there at all
+                ps.pop()
+            s = replace(s, params=ps)
         if addr - BASE in self.typed and self.typable(addr, plain):
             c = f"Unk_{addr - BASE:x}_Self"
             return replace(s, params=[c + "*", *s.params[1:]], types=[c, *s.types])

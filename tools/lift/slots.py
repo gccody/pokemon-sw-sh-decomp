@@ -184,6 +184,8 @@ class Slots:
                     if o is None:
                         o = fresh[rep(n)] = Val("local", (), 8, (at, 8), blk=self.f.entry)
                         self.renewed.add(o.n)
+                    if not k and (y := self.resolve(x)).n in self.strings:      # a string is one still
+                        self.strings[o.n] = self.strings[y.n]
                     return Val("add", [o, Val("const", (), 8, k)], 8, blk=b) if k else o
                 new, old = v.n if v.n in group else None, owner.get(v.n)
                 to = self.started(v)

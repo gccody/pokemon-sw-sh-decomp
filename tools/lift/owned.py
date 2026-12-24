@@ -358,8 +358,8 @@ class Owned:
             if inside:
                 last = len(out)
                 if tested(v, x, "!="):
-                    if len(arms) == 1 and not arms[0][1]:
-                        continue
+                    if len(arms) == 1 and (not arms[0][1] or text(arms[0][1]) == text(items[i + 1:])):
+                        continue        # (both ways return alike)
                     if len(arms) == 2 and arms[1][0] == "} else {" and (not arms[0][1] or text(arms[0][1]) == text(arms[1][1])):
                         out += arms[1][1]
                         last = len(out) - 1 if arms[1][1] and ends(arms[1][1]) else last

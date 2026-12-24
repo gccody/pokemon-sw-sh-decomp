@@ -29,7 +29,11 @@ class Fn(str):
 
 
 class FnPtr(str):
-    """A pointer to function's, or a pointer or reference to one."""
+    """A pointer to function's, or a pointer or reference to one, or a reference to an array's."""
+
+
+class Arr(str):
+    """An array type's text."""
 
 
 @dataclass
@@ -46,6 +50,7 @@ class Name:
     header: str = ""                    # `template <class T0>`
     variadic: bool = False
     classes: list[str] = field(default_factory=list)     # class names mentioned
+    functions: list[tuple[str, str]] = field(default_factory=list)      # (name, parameters) of those among the arguments
 
 
 class Pack(list):
@@ -58,6 +63,7 @@ class Parser:
         self.subs: list = []            # (concrete text, symbolic text)
         self.targs: list | None = None  # the function template's, once parsed
         self.classes: list[str] = []
+        self.functions: list = []       # those that are template arguments
 
     def fail(self, what="name"):
         raise LiftError(f"mangled {what} {self.s[self.i:self.i + 2]}")
@@ -121,7 +127,15 @@ class Parser:
             else:
                 v = ("-" if m.group(1) else "") + v + {"j": "u", "m": "ul", "l": "l"}.get(t, "")
             return v, v
-        if self.peek("X"):
+        if self.eat("XadL_Z") and self.s[self.i].isdigit():         # a function's address
+            n, ps = self.source(), []
+            while not self.eat("E"):
+                ps.append(self.type()[0])
+            if not self.eat("E"):
+                self.fail("expression")
+            self.functions.append((n, ", ".join(x for x in ps if x != "void")))
+            return f"&{n}", f"&{n}"
+        if self.s[self.i - 1] == "Z" or self.peek("X"):
             raise LiftError("mangled expression")
         return self.type()
 
@@ -202,7 +216,10 @@ class Parser:
             x = self.type()
             out = []
             for t in x:
-                if isinstance(t, Fn):
+                if isinstance(t, Arr):
+                    a, _, b = t.partition(" [")
+                    out.append(FnPtr(f"{a} ({'&' if c == 'R' else '&&' if c == 'O' else '*'})[{b}"))
+                elif isinstance(t, Fn):
                     a, _, b = t.partition(" (")
                     out.append(FnPtr(f"{a} ({'&' if c == 'R' else '*'})({b}"))
                 elif isinstance(t, FnPtr):
@@ -217,6 +234,8 @@ class Parser:
         if c == "K":
             self.i += 1
             x = self.type()
+            if any(isinstance(t, Arr) for t in x):
+                return self.add(tuple(Arr("const " + t) if isinstance(t, Arr) else "const " + t for t in x))
             if any(isinstance(t, (Fn, FnPtr)) for t in x):
                 return self.add(tuple(FnPtr(t.replace("(*", "(* const")) for t in x))
             return self.add(tuple(t + " const" if t[-1] in "*)" else t if t[-1] == "&" else "const " + t for t in x))
@@ -227,6 +246,21 @@ class Parser:
             while not self.eat("E"):
                 ps.append(self.type())
             return self.add(tuple(Fn(f"{r[k]} ({', '.join(p[k] for p in ps if p[k] != 'void')})") for k in (0, 1)))
+        if c == "A" and (m := re.compile(r"A(\d+|T\d*_)_").match(s, self.i)):
+            self.i += 1
+            n = (m[1], m[1]) if m[1].isdigit() else None
+            if n is None:
+                self.i += 1
+                k = self.seq()
+                if self.targs is None or k >= len(self.targs) or isinstance(self.targs[k], Pack):
+                    self.fail("template parameter")
+                self.add((self.targs[k][0], f"T{k}"))
+                n = re.sub(r"\D+$", "", self.targs[k][0]), f"T{k}"
+            else:
+                self.i = m.end() - 1
+            self.i += 1
+            t = self.type()
+            return self.add(tuple(Arr(f"{t[k]} [{n[k]}]") for k in (0, 1)))
         if c == "N":
             self.i += 1
             comps, _, kind, _ = self.nested()
@@ -311,7 +345,29 @@ def literal(v: str) -> str:
     return "bool" if v in ("true", "false") else {"u": "u32", "l": "s64", "ul": "u64"}.get(v.lstrip("-0123456789"), "s32")
 
 
+# the ranges that a vector takes from iterators: `enable_if<__is_forward_iterator<T>::value && ..., void>::type`
+FORWARD = re.compile(r"(_ZNSt3__16vectorI.*E6assignI(.*))ENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructible"
+                     r".*E5valueEvE4typeE(S\w*_)\3")
+
+RANGE = "typename enable_if<__is_forward_iterator<T0>::value && is_constructible<{}, typename iterator_traits<T0>::reference>::value, void>::type"
+
+
+def split_vector(cls: str) -> str:
+    """What the vector `cls` holds."""
+    depth, i = 0, cls.index("<") + 1
+    for k in range(i, len(cls)):
+        if cls[k] == "," and not depth:
+            return cls[i:k]
+        depth += (cls[k] in "<(") - (cls[k] in ">)")
+    raise LiftError("mangled vector")
+
+
 def parse(mangled: str) -> Name:
+    if m := FORWARD.fullmatch(mangled):
+        out = parse(m[1] + "EvT_T_")
+        out.ret = "void"
+        out.decl_ret = RANGE.format(split_vector(out.scope[-1]))
+        return out
     p = Parser(mangled)
     if not p.eat("_Z") or p.peek("Z") or p.peek("T") or p.peek("G") or p.peek("L"):
         raise LiftError("mangled name")
@@ -349,9 +405,10 @@ def parse(mangled: str) -> Name:
         out.targs = [x[0] for a in targs for x in (a if isinstance(a, Pack) else [a])]
         out.ret, out.decl_ret = ret
         out.header = "template <" + ", ".join(
-            f"class... T{k}" if isinstance(a, Pack) else f"class T{k}" if not re.fullmatch(r"-?\d+(u|l|ul)?|true|false", a[0])
+            f"class... T{k}" if isinstance(a, Pack) else f"auto T{k}" if a[0][0] == "&" else f"class T{k}" if not re.fullmatch(r"-?\d+(u|l|ul)?|true|false", a[0])
             else f"{literal(a[0])} T{k}" for k, a in enumerate(targs)) + ">"
     seen = set()
+    out.functions = [*dict.fromkeys(p.functions)]
     out.classes = [c for c in p.classes if not (c in seen or seen.add(c))]
     if p.i < len(p.s) and not variadic:
         p.fail()

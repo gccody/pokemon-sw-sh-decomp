@@ -71,6 +71,7 @@ from lift.steps import with_steps  # noqa: E402
 from lift.templates import Instances  # noqa: E402
 from lift.holders import held  # noqa: E402
 from lift.ir import Builder, Fewer, LiftError, Twice  # noqa: E402
+from lift.leftregs import LeftOver  # noqa: E402
 from lift.distances import with_distances  # noqa: E402
 from lift.nulltwins import REFERENCE, one_way  # noqa: E402
 from lift.cleared import with_cleared  # noqa: E402
@@ -349,9 +350,37 @@ def area_at(areas, addr: int) -> str:
     return a if a != "middleware" else "middleware/pia" if addr >= PIA else "middleware/nex"
 
 
+LEAST = """template <typename T>
+inline const T& Unk_{}(const T& a, const T& b) {{
+    return {} ? b : a;
+}}
+"""
+
+
+def nex_header(name: str, seen: set) -> str:
+    """The NEX header `name` and those it includes, without comments: as lib/nex declares it, for a file that isn't NEX's."""
+    if name in seen:
+        return ""
+    seen.add(name)
+    text = re.sub(r"^#pragma once\n", "", (ROOT / "lib/nex/include/nn/nex" / name).read_text(), flags=re.M)
+    text = re.sub(r"[ \t]*//[^\n]*", "", text)
+    return re.sub(r"^#include <nn/nex/(\w+\.h)>\n", lambda m: nex_header(m[1], seen), text, flags=re.M)
+
+
 def own_new(text: str, area: str) -> str:
-    """The placement new, declared by the file itself where the library has no libc++."""
+    """The text with what the area's include path doesn't have declared by the file itself: NEX's classes, and the placement
+    new, `std::min` and `std::max` where the library has no libc++."""
+    if area != "middleware/nex" and "#include <nn/nex/" in text:
+        seen: set = set()
+        text = re.sub(r"^#include <nn/nex/(\w+\.h)>\n", lambda m: nex_header(m[1], seen), text, flags=re.M)
+        lines = text.split("\n")
+        text = "\n".join(x for i, x in enumerate(lines) if x or i and lines[i - 1])
     if area.split("/")[0] in ("wwise", "middleware-nw") or area == "middleware/pia":
+        if "#include <algorithm>\n" in text and not re.search(r"\bstd::(?!m(?:in|ax)<)", text):
+            own = "".join(LEAST.format(n, c) for n, c in (("Min", "b < a"), ("Max", "a < b")) if f"std::{n.lower()}<" in text)
+            text = re.sub(r"\bstd::(m)(in|ax)<", r"Unk_M\2<", text.replace("#include <algorithm>\n", "", 1))
+            k = max(m.end() for m in re.finditer(r"^#include .*\n", text, re.M))
+            text = text[:k] + own + text[k:]
         lines = text.splitlines(keepends=True)
         if "#include <new>\n" in lines:
             lines.remove("#include <new>\n")
@@ -659,6 +688,9 @@ def lift(addr: int, opts=None):
                 opts["place"] = (*opts.get("place", ()), x.at)
             elif isinstance(x, Fewer) and (fewer := dict(opts.get("fewer", ())) | x.calls) != dict(opts.get("fewer", ())):
                 opts["fewer"] = tuple(sorted(fewer.items()))
+            elif isinstance(x, LeftOver) and (given := x.options(opts.get("given", ()))) != opts.get("given", ()):
+                opts["given"] = given
+                resize(addr, opts)
             elif (more := wider(addr, x)) is not None:
                 opts["wider"] = more
             elif str(x).startswith("goto") and "unthread" not in opts:

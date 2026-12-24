@@ -83,6 +83,8 @@ def known(names) -> Known | None:
     return None
 
 
+VPTR = "vptr"
+
 UNSIGNED = {1: "u8", 2: "u16", 4: "u32", 8: "u64"}
 
 
@@ -195,7 +197,8 @@ class Statics:
         if k is not None:
             at, how = guard - k.size, (k.cls, k, None)
         else:
-            c = self.static_count(ops) or self.static_values(ops, self.direct(load.a[0]))
+            own = self.direct(load.a[0])
+            c = self.static_count(ops) or self.static_values(ops, own) or self.static_interface(ops, own)
             if c is None:
                 return False
             at, how = c
@@ -237,6 +240,22 @@ class Statics:
                 self.resolve(x.a[1]).op != "const" or self.resolve(x.a[1]).imm != 1 or self.address_of(out.a[0]) in (None, counter):
             return None
         return self.address_of(out.a[0]), (UNSIGNED[size], "%s++", self.resolve(n.a[0]))
+
+    def static_interface(self, ops, own):
+        """`static Category instance;`, of a class with virtual functions: (its address, (its class, (`VPTR`, its other
+        members), whether it's this source's `own`))."""
+        first = next((v for v in ops if v.op == "store" and v.imm[1:] == (8, False) and self.resolve(v.a[1]).op not in ("const", "vconst")), None)
+        at, x = (self.address_of(first.a[0]), self.address_of(first.a[1])) if first is not None else (None, None)
+        p = self.env.point(x) if at is not None and x is not None else None
+        if p is None or p[1]:
+            return None
+        at += first.imm[0]
+        rest = [v for v in ops if v is not first]
+        members = self.static_values(rest, own) if rest else (at, (None, (), own))
+        if members is None or rest and members[0] < at + 8:
+            return None
+        some = tuple((members[0] - at + off, size, y) for off, size, y in members[1][1])
+        return at, (self.env.class_name(p[0]), (VPTR, some), own)
 
     def direct(self, v):
         """Whether v is an address in this module that isn't read from the GOT: of something no other source sees."""
@@ -290,6 +309,15 @@ def values(name, members, own):
     inits = ", ".join(f"field_{off:x}{f'{{{x}}}' if t[-2:] == '_t' else f'({x})'}" for off, t, x in some)
     return (f"struct {name}_Value {{\n    {name}_Value() : {inits} {{}}\n{fields}}};\n"
             f"{'static ' if own else ''}inline {name}_Value& {name}() {{\n    static {name}_Value value;\n    return value;\n}}")
+
+
+def interface(name, cls, members, own):
+    """The class of a static that has a vptr, and the inline function around it."""
+    some = [(off, *member(off, size, x)) for off, size, x in members]
+    inits = ", ".join(f"field_{off:x}({x})" for off, _, x in some)
+    return (f"struct {cls} {{\n    {cls}(){f' : {inits}' if some else ''} {{}}\n    virtual void vf0();\n"
+            + "".join(f"    {t} field_{off:x};\n" for off, t, _ in some) + "};\n"
+            f"{'static ' if own else ''}inline {cls}& {name}() {{\n    static {cls} value;\n    return value;\n}}")
 
 
 def text(name, ty, init):
