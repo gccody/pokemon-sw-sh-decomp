@@ -5355,6 +5355,14 @@ References and what's made to be held by one:
   its cases moved, one after the other, for as long as the code gets closer.
 - **A switch's cases in the order of their numbers** (`tools/lift/numbered.py`, `{"numbered": True}`), `default` last, instead of the
   blocks' order: the places of temporaries on the stack follow the source's.
+- **What ends a function, in each branch that leads to it** (`tools/lift/apiece.py`, `{"apiece": 1}`, 2 for the branches at their
+  ends, too): `case 3: ...; f(context); return true;` for every case instead of once after the `switch`. Clang merges the copies when
+  registers are chosen already, so a value that only the end uses is computed before the first branch and kept.
+- **Members that threads share** (`tools/lift/shared.py`, `{"shared": ((struct, member), ...)}`, NEX and Pia only). A plain member's
+  instructions where clang wasn't free to join two stores of a constant, or to take the value it has: a relaxed `std::atomic`. One member
+  each explains eight functions of Pia: positions of the queues between its threads, the threads' states.
+- **PiaNex is NEX's** (`liftgen.nex_container`). The part of Pia that calls NEX (`nn::pia::nex`) was built with NEX's options: strict
+  aliasing, libc++'s containers. A function of Pia that takes or frees a node of NEX's containers itself is lifted as `lib/nex`'s.
 - **Switches over an `enum class : u8`** (`tools/lift/enumerated.py`, `{"enumerated": True}`): the same code as a `u8`'s in nearly all
   functions, except where the promotion to `int` leaves another mask.
 - **Results as wide as other callers show** (`tools/lift/returned.py`, `env.result_width`, off with `{"results": False}`). One caller that

@@ -364,13 +364,16 @@ def test_parse_name(mangled, scope, params):
     assert n.params == params
 
 
-def test_area_at_tells_pia_from_nex():
+def test_area_at_tells_pia_from_nex(monkeypatch):
     class Areas:
         def area_of(self, a):
             return "middleware"
     rows = Areas()
     assert liftgen.area_at(rows, liftgen.PIA - 4) == "middleware/nex"
+    monkeypatch.setattr(liftgen, "called_addresses", lambda addr: {liftgen.BASE + (liftgen.NEX_FREE if addr > liftgen.PIA else 0x1655190)})
+    monkeypatch.setattr(liftgen, "ENV", types.SimpleNamespace(sizes={liftgen.PIA - liftgen.BASE: 8, liftgen.PIA + 8 - liftgen.BASE: 8}))
     assert liftgen.area_at(rows, liftgen.PIA) == "middleware/pia"
+    assert liftgen.area_at(rows, liftgen.PIA + 8) == "middleware/nex"       # PiaNex: frees a node of NEX's containers
 
 
 def test_placement_new_is_declared_where_there_is_no_libcxx():
@@ -5372,6 +5375,82 @@ def test_cases_in_the_order_of_their_numbers():
 }"""
     goes_on = func.replace("        g();\n        break;", "        g();")
     assert numbered(goes_on) == goes_on
+
+
+def test_members_that_threads_share():
+    from lift.shared import shareable, with_shared
+    d = StructDecl()
+    d.items = {0: (4, "u32 field_0"), 8: (8, "void* field_8"), 0x18: (4, "u32 field_18"), 0x1c: (4, "u32 field_1c"), 0x20: (4, "u32 field_20")}
+    decls = Decls()
+    decls.structs["Unk_1_Self"] = d
+    func = "void Unk_1(void* a0) {\n    self->field_18 = -1;\n    self->field_1c = -1;\n    ++self->field_0;\n    f(&self->field_20, self->field_20);\n}\n"
+    assert shareable(decls, func) == [("Unk_1_Self", "field_18"), ("Unk_1_Self", "field_1c")]
+    assert shareable(decls, func + "self->field_0")[0] == ("Unk_1_Self", "field_0")
+    new, text = with_shared(decls, func, [("Unk_1_Self", "field_0"), ("Unk_1_Self", "field_1c")])
+    assert new.structs["Unk_1_Self"].items[0x1c] == (4, "Unk_Shared<u32> field_1c") and "Unk_Shared" in new.raw
+    assert d.items[0x1c] == (4, "u32 field_1c") and "Unk_Shared" not in decls.raw
+    assert "    self->field_0 = self->field_0 + 1;\n" in text
+    assert with_shared(decls, func, [("Unk_1_Self", "field_8")]) is None
+
+
+def test_what_ends_a_function_in_each_branch():
+    from lift.apiece import apiece
+    func = """bool Unk_1(void* a0) {
+    u32 v0 = p->field_4;
+    if (v0 == 3) {
+        f();
+        if (v1) {
+            g();
+        }
+    } else {
+        if (v0 != 2) {
+            return false;
+        }
+        h();
+    }
+    k(p0);
+    return true;
+}
+"""
+    once = apiece(func)
+    assert once == func.replace("        }\n    } else", "        }\n        k(p0);\n        return true;\n    } else").replace(
+        "        h();\n    }\n    k(p0);\n    return true;\n", "        h();\n        k(p0);\n        return true;\n    }\n")
+    assert apiece(once) == once
+    deep = apiece(func.replace("            g();\n        }", "            g();\n        } else {\n            return true;\n        }"), True)
+    assert "            g();\n            k(p0);\n            return true;\n        } else {\n            return true;\n        }\n    } else" in deep
+    cases = """void Unk_1(void* a0) {
+    switch (v0) {
+    case 1: {
+        f();
+        break;
+    }
+    case 2:
+        return;
+    default:
+        g();
+        break;
+    }
+    k(p0);
+}
+"""
+    assert apiece(cases) == """void Unk_1(void* a0) {
+    switch (v0) {
+    case 1: {
+        f();
+        k(p0);
+        break;
+    }
+    case 2:
+        return;
+    default:
+        g();
+        k(p0);
+        break;
+    }
+}
+"""
+    assert apiece(cases.replace("    default:\n", "    case 3:\n")) == cases.replace("    default:\n", "    case 3:\n")
+    assert apiece(func.replace("    k(p0);\n", "")) == func.replace("    k(p0);\n", "")
 
 
 def test_pias_lock_for_a_scope():
