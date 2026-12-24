@@ -66,27 +66,29 @@ void Unk_f841a0(void* a0, u32 a1) {
     Unk_f841a0_Self* self = static_cast<Unk_f841a0_Self*>(a0);
     u32 v0;
     switch (a1) {
-    case 2:
-        self->field_2ac = 0;
-        self->field_2a8 = 1;
-        break;
-    case 3: {
-        v0 = 3;
-        self->field_2ac = v0;
-        self->field_2a8 = 1;
-        break;
-    }
-    case 4: {
-        Unk_239a418_Ref<Unk_24ba4e0_Data_0_210> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_210>&>(Unk_24ba4e0->field_210));
-        self->field_2ac = !Unk_138be60(p0.m_ptr) ? 5 : 4;
-        self->field_2a8 = 1;
-        return;
-    }
-    case 5: {
-        v0 = 6;
-        self->field_2ac = v0;
-        self->field_2a8 = 1;
-        break;
-    }
+        case 2:
+            self->field_2ac = 0;
+            self->field_2a8 = 1;
+            break;
+        case 3: {
+            v0 = 3;
+            self->field_2ac = v0;
+            self->field_2a8 = 1;
+            break;
+        }
+        case 4: {
+            Unk_239a418_Ref<Unk_24ba4e0_Data_0_210> p0(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_210>&>(
+                    Unk_24ba4e0->field_210));
+            self->field_2ac = !Unk_138be60(p0.m_ptr) ? 5 : 4;
+            self->field_2a8 = 1;
+            return;
+        }
+        case 5: {
+            v0 = 6;
+            self->field_2ac = v0;
+            self->field_2a8 = 1;
+            break;
+        }
     }
 }
