@@ -3,7 +3,11 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-namespace nn { namespace hid { struct NpadHandheldState; } }
+namespace nn {
+namespace hid {
+struct NpadHandheldState;
+}
+}  // namespace nn
 struct Unk_ea3fc0_Vector3 {
     f32 field_0;
     f32 field_4;
@@ -41,9 +45,19 @@ PKMN_OFFSET_ASSERT(Unk_ea4450_Local48, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_ea4450_Local48, field_14, 0x14);
 PKMN_OFFSET_ASSERT(Unk_ea4450_Local48, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_ea4450_Local48, field_1c, 0x1c);
-namespace nn { namespace hid { void GetNpadState(nn::hid::NpadHandheldState*, const u32&); }}
+namespace nn {
+namespace hid {
+void GetNpadState(nn::hid::NpadHandheldState*, const u32&);
+}
+}  // namespace nn
 Unk_ea3fc0_Vector3 Unk_ea3fc0(void*, u32, u32, f32, f32, f32);
-namespace nn { namespace hid { namespace NpadId { extern u8 Handheld; } } }
+namespace nn {
+namespace hid {
+namespace NpadId {
+extern u8 Handheld;
+}
+}  // namespace hid
+}  // namespace nn
 
 // 0x7100ea4450
 void Unk_ea4450(void* a0) {
@@ -58,7 +72,8 @@ void Unk_ea4450(void* a0) {
     }
     self->field_10 = v2;
     Unk_ea4450_Local48 l0;
-    nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadHandheldState*>(&l0), *reinterpret_cast<u32*>(const_cast<u8*>(&nn::hid::NpadId::Handheld)));
+    nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadHandheldState*>(&l0),
+                          *reinterpret_cast<u32*>(const_cast<u8*>(&nn::hid::NpadId::Handheld)));
     s32 v3 = l0.field_18;
     s32 v4 = l0.field_1c;
     s32 v5 = l0.field_10;
