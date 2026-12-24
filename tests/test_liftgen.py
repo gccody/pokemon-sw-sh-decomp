@@ -7933,5 +7933,10 @@ def test_order_that_was_found_is_an_edit():
     func = old[old.index("void Unk_1000"):]
     e, text = edits.apply(d, func, (order, lines))
     assert text == new[new.index("void Unk_1000"):] and e.text().index("field_8 = 0") < e.text().index("field_0 = 0")
-    assert not d.orders and d.merged(e) is None and e.merged(e).orders == e.orders
+    assert not d.orders and d.merged(e) is None and e.merged(d) is None
     assert arranged.changes(old, new.replace("f(&l0)", "g(&l0)"), BASE + 0x1000) is None
+    # two places of one constructor are one change
+    old, new = (x.replace("    field_8 = 0;\n}", "    field_8 = 0;\n    g();\n    a = 0;\n    b = 0;\n}") for x in (old, old))
+    new = new.replace("    field_0 = 0;\n    field_8 = 0;\n", "    field_8 = 0;\n    field_0 = 0;\n").replace("    a = 0;\n    b = 0;\n", "    b = 0;\n    a = 0;\n")
+    (e,), = [arranged.changes(old, new, BASE + 0x1000)]
+    assert e[0] == "order" and e[2].endswith("    field_8 = 0;\n    field_0 = 0;\n    g();\n    b = 0;\n    a = 0;")

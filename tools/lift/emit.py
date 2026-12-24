@@ -5521,9 +5521,9 @@ class Decls:
     def merged(self, o):
         """The declarations of both, None where they conflict."""
         d = Decls()
-        if self.real != o.real or self.orders != o.orders:
+        if self.real != o.real or self.orders or o.orders:
             return None
-        d.real, d.orders = self.real, self.orders
+        d.real = self.real
         d.includes, d.types = self.includes | o.includes, self.types | o.types
         if {"<vector>", "<unordered_map>"} & (self.includes ^ o.includes):      # libc++'s own classes, and what stands for them
             return None
@@ -5639,7 +5639,6 @@ class Decls:
             declare(n)
         text = "\n".join(out)
         for old, new in self.orders.items():
-            if f"\n{text}\n".count(f"\n{old}\n") != 1:
-                raise LiftError("order of another text")
-            text = f"\n{text}\n".replace(f"\n{old}\n", f"\n{new}\n")[1:-1]
+            if f"\n{text}\n".count(f"\n{old}\n") == 1:       # (else it doesn't match, which `write` sees)
+                text = f"\n{text}\n".replace(f"\n{old}\n", f"\n{new}\n")[1:-1]
         return text

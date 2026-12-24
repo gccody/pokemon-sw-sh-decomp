@@ -1837,21 +1837,22 @@ class OutFile:
 
 
 def declared(a: int, opts) -> str | None:
-    """The name of an unnamed function whose parameters `opts` give other types than its signature has."""
+    """The name of an unnamed function whose parameters get other types than its signature has: `opts` say so, or the
+    lift does (a pointer that a list's nodes are compared with isn't declared `void*`)."""
     from dataclasses import replace
     if "insert" in opts:
         types = inserts.params(opts, a, ENV)
-    elif opts.get("typed") or opts.get("widths") or any(m[0] == "param" for m in opts.get("mut", ())):
+    elif "instance" in opts or "whole" in opts:
+        return None
+    else:
         try:
             lift(a, opts)
         except (LiftError, *ERRORS):
             return None
         e = LAST[0]
         types = [e.argtype[r] if r in e.free else t for r, t in zip(e.own_regs(), e.sig.params)]
-        if len(types) != len(e.sig.params):
+        if len(types) != len(e.sig.params) or types == e.sig.params:
             return None
-    else:
-        return None
     return ENV.mangle(replace(ENV.own(a), params=types))
 
 
