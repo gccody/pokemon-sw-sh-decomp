@@ -67,8 +67,16 @@ struct Unk_fefcb0_Weak {
     T* m_ptr;
 };
 
-// The peer manager, and what takes a listener off its list.
+// The peer manager, the peers it has, and what adds a listener to its list
+// and takes one off.
 extern u64 Unk_24ba170;
+struct Unk_6ae890_Result {
+    u8 _0[0x40];
+    u64* field_40;  // the peers
+    u64 field_48;
+};
+Unk_6ae890_Result* Unk_6ae890(void* self);
+void Unk_6aea40(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
 void Unk_6aeb70(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
 
 // A player's 16-byte id.
@@ -113,6 +121,20 @@ struct Unk_27fc0a8_Type {
 extern Unk_27fc0a8_Type* Unk_27fc0a8;
 nn::pia::Unk_165e060 Unk_16b0030(u64 station, void* id);  // a station's id
 void Unk_6b9da0(void* listener, void* peer);              // adds a peer to the ping listener
+
+// What 0x71006be8b0 is given: an object's handle, taken over from the
+// object's getter (src/contents/pokecamp/source/Unk_11490b0.cpp).
+class Unk_6be8b0_Target {
+public:
+    Unk_6be8b0_Target(Unk_239a418_Ref<Unk_239a418_Handle>&& handle) : m_handle(std::move(handle)) {}
+
+    Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
+};
+
+// What the channel is registered with.
+class Unk_23a3a80;
+void Unk_6be8b0(Unk_23a3a80* self, const Unk_6be8b0_Target& target, bool flag);
+extern Unk_23a3a80* Unk_2778c08;
 
 // What the block session keeps for each peer. It has a constructor (not a
 // POD), so assigning one copies 0x1e bytes, not the tail padding.
@@ -166,8 +188,8 @@ public:
 
     Unk_239a418_Allocator* field_70;
     s32 field_78;
-    bool field_7c;
-    Unk_23a34b8* field_80;  // the channel
+    u8 field_7c;
+    Unk_239a418_Ref<Unk_23a34b8> field_80;  // the channel
     u8 _88[0x88];
     Unk_23a33b8_Ids field_110;  // the ids of the ones to block
     u8 _120[0x10];
@@ -233,7 +255,7 @@ void Unk_6b6930(void* a0) {
     if (u64 peers = Unk_24ba170)
         Unk_6aeb70(peers, Unk_6b6930_WeakOf(self));
     self->field_78 = 0;
-    self->field_7c = false;
+    self->field_7c = 0;
     self->field_130.clear();
     if (self->field_168 != nullptr) {
         self->field_168->Unk_6b9260();
@@ -241,17 +263,51 @@ void Unk_6b6930(void* a0) {
     }
 }
 
+// Registers what `target` refers to. The target is taken by value: its stack
+// slot is shared with no other temporary's in 0x71006b6a90.
+inline void Unk_6b6a90_Register(Unk_23a3a80* channels, Unk_6be8b0_Target target) {
+    Unk_6be8b0(channels, target, false);
+}
+
+// 0x71006b6a90: starts the session with the peers there are now.
+bool Unk_6b6a90(void* a0, u8 a1) {
+    Unk_23a33b8* self = static_cast<Unk_23a33b8*>(a0);
+    u64 manager = Unk_24ba170;
+    if (manager == 0)
+        return false;
+    Unk_6ae890_Result* list = Unk_6ae890(reinterpret_cast<void*>(manager));
+    if (list->field_48 == 0)
+        return false;
+    Unk_6b6930(self);
+    if (self->field_80.Get() != nullptr) {
+        self->field_80.Get()->field_168 = self;
+        if (Unk_23a3a80* channels = Unk_2778c08)
+            Unk_6b6a90_Register(channels, self->field_80.Get()->vf2());
+    }
+    std::vector<u64, Unk_2771620_Allocator<u64>> peers{Unk_2771620_Allocator<u64>(self->field_70)};
+    self->field_168 =
+        Unk_2771620_MakeUnique<Unk_23a3638>(self->field_70, self->field_70, 0x61, peers);
+    self->field_168->Unk_6b92c0();
+    for (const u64 *peer = list->field_40, *end = peer + list->field_48; peer != end; ++peer)
+        self->Unk_6b6d70(*peer, false);
+    Unk_6aea40(manager, Unk_6b6930_WeakOf(self));
+    self->field_7c = a1;
+    if (self->field_78 != 4)
+        self->field_78 = 1;
+    return true;
+}
+
 // Sends each peer a Result, once.
 // 0x71006b7350
 void Unk_23a33b8::Unk_6b7350() {
-    if (field_80 == nullptr || Unk_AnyBlocked())
+    if (field_80.Get() == nullptr || Unk_AnyBlocked())
         return;
     for (Unk_6b87e0& peer : field_130) {
         if (peer.field_19)
             continue;
         Unk_6b8ad0_Message<pb::Result> message(field_70);
         message->set_isblocking(peer.field_1b);
-        if (field_80->Unk_6b7820(*message.get(), peer.field_0))
+        if (field_80.Get()->Unk_6b7820(*message.get(), peer.field_0))
             peer.field_19 = true;
     }
 }
