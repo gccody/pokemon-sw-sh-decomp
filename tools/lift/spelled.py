@@ -187,6 +187,18 @@ def arguments(text: str, at: int):
 LANE = "vsetq_lane_f32("
 
 
+def bracketed(text: str) -> str:
+    """The arguments of a lane's intrinsic that have braces, in brackets: it's a macro, and their commas would end them."""
+    at = 0
+    while m := re.compile(r"\bv[gs]etq?_lane_\w+\(").search(text, at):
+        at = m.end()
+        args, end = arguments(text, at - 1)
+        if args and any("{" in re.sub(r"\([^()]*\)", "", x) for x in args):
+            some = [f"({x})" if "{" in x and not (x[0] == "(" and x[-1] == ")") else x for x in args]
+            text = text[:at] + ", ".join(some) + text[end - 1:]
+    return text
+
+
 def lanes(text: str) -> str:
     """A vector's elements computed one after the other, then put in it: `float32x4_t{a * b, c * d, e * f, 0.0f}`. Written as one
     `vsetq_lane_f32` in the other, each is computed just before it's put there."""

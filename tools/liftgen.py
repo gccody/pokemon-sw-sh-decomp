@@ -79,13 +79,14 @@ from lift.dead import without_dead  # noqa: E402
 from lift.gaps import with_gaps  # noqa: E402
 from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
-from lift.refs import CLASS, COUNT, null_copies  # noqa: E402
+from lift.refs import CLASS, COUNT, YIELDING, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
 from lift.tallied import tallied  # noqa: E402
 from lift.throughrefs import through  # noqa: E402
 from lift.lanes import listed  # noqa: E402
 from lift.made import with_made  # noqa: E402
+from lift.namedlambdas import named_lambdas  # noqa: E402
 from lift.midbases import with_base_between  # noqa: E402
 from lift.randoms import with_random  # noqa: E402
 from lift.reloads import reloads  # noqa: E402
@@ -94,7 +95,7 @@ from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
 from lift.statics import objects  # noqa: E402
 from lift.optionals import HELPER as OPTIONAL  # noqa: E402
-from lift.spelled import TAKEN, spelled, spellings  # noqa: E402
+from lift.spelled import TAKEN, bracketed, spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.tallies import tallied as items_tallied  # noqa: E402
 from lift.typeslots import typed as typeslots  # noqa: E402
@@ -519,6 +520,7 @@ def lift(addr: int, opts=None):
                 r = with_one_way(*r, opts.get("twins") == "held", e.more if "twins" not in opts else [])
             if opts.get("owned", True):
                 r = with_references(*r, opts.get("owned", True))
+            r = with_lambdas(*r)
             if opts.get("views", True):
                 r = with_lookups(*r)
             if opts.get("ors"):
@@ -579,6 +581,10 @@ def lift(addr: int, opts=None):
                     r[0].raw = {**r[0].raw, "Unk_Optional": OPTIONAL}
             else:
                 e.more += [{"spelled": x} for x in spellings(r[1])]
+            if opts.get("yields"):
+                r[0].raw = {k: YIELDING if x == CLASS else x for k, x in r[0].raw.items()}
+            elif "&&>(*" in r[1] and CLASS in r[0].raw.values():       # a reference moved out of a member or a parameter
+                e.more.append({"yields": True})
             if opts.get("sided"):
                 r = with_sided(*r) or r
             elif with_sided(*r) is not None:
@@ -645,6 +651,7 @@ def lift(addr: int, opts=None):
             r = with_sums(*r) if opts.get("sums") else r
             if "<nn/util.h>" in r[0].includes:
                 without_os(r[0])
+            r = r[0], bracketed(r[1])
             if opts.get("shifts", True) and (made := with_shifts(*r)) is not None:
                 r = made
                 e.more += [] if "shifts" in opts else [{"shifts": False}]
@@ -800,6 +807,14 @@ def with_references(decls, func: str, how):
     return decls, func
 
 
+def with_lambdas(decls, func: str):
+    """The function with the lambdas that hold a reference and are made into callables later as variables
+    (lift/namedlambdas.py)."""
+    if (func := named_lambdas(func)) is None:
+        raise LiftError("a copied reference of a lambda")
+    return decls, func
+
+
 def with_lookups(decls, func: str):
     """The function with the views it finds by name found by `std::find_if` (lift/views.py)."""
     func, found = views(func)
@@ -919,6 +934,7 @@ def without_os(decls):
     os = (ROOT / "include/nn/os.h").read_text()
     decls.ext = {k: x for k, x in decls.ext.items() if not (
         (m := re.match(r"namespace nn \{ namespace (?:os|diag) \{ [^(]*?(\w+)\(", x)) and re.search(rf"\b{m[1]}\(", os))}
+    decls.types.discard("nn::os::TlsSlot")
 
 
 def with_vectors(addr: int, decls, func: str):

@@ -14,7 +14,7 @@ from .temps import REGISTERED
 
 
 def _calls(s) -> bool:
-    return s[0] not in ("store", "def", "vinit")
+    return s[0] not in ("store", "def", "vinit", "clear")
 
 
 def built_in_place(lines, nm, cls):

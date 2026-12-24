@@ -16,6 +16,7 @@ from .ctors import Ctors, built_in_place
 from .env import BYVALUE, CLASSES, ENUMS, NONTRIVIAL, components, forward, member, nontrivial, words
 from .ir import OBJECT, Builder, Fewer, LiftError, Twice, Val
 from .layouts import plain
+from .namedlambdas import MARK as LAMBDA_HOLDS
 from .names import IMPORTED
 from .shape import Shaper
 from .callables import INVOKE, VISIT, scoped
@@ -3080,7 +3081,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 texts.append(e[0])
                 continue
             if i in copied:
-                raise LiftError("a copied reference of a lambda")
+                e = self.ex(y)
+                if e[2][-1:] != "*" or not e[0].isidentifier() or w != 8:
+                    raise LiftError("a copied reference of a lambda")
+                types.append(f"const {REF}{e[2][:-1]}>")
+                texts.append(f"{LAMBDA_HOLDS}({e[0]})")
+                continue
             e = self.ex(y)
             t = e[2] if SIZE.get(e[2], 16 if e[2].startswith("float32x4") else 8 if e[2].endswith("*") else 0) == w else f"u{8 * w}"
             if y.op == "const" and t[-1] != "*":
@@ -5329,7 +5335,8 @@ class StructDecl:
     def vf(self, k, define=False):
         """The declaration of the virtual function of slot k of the primary vtable, with its body
         where it's inline (`define`)."""
-        t = self.virt.get(k, f"virtual void vf{k}();")
+        named = [m for m in self.methods.values() if m.endswith(";") and re.match(rf"[\w:<>*& ]+ vf{k}\(", m) and not m.startswith(("static ", "virtual "))]
+        t = self.virt.get(k, f"virtual {named[0]}" if len(named) == 1 else f"virtual void vf{k}();")        # one that's called by its name
         if t.endswith("}"):
             if define:
                 return t

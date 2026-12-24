@@ -26,10 +26,11 @@ CLASS = f"""struct {CALLABLE} {{
     {CALLABLE}(Call call, Destroy destroy, Copy copy, Move move, T&& captures)
         : field_0(0), field_8(nullptr), field_10(0), field_18(0) {{
         new (storage) T(static_cast<T&&>(captures));
-        field_0 = reinterpret_cast<u64>(call);
-        field_8 = reinterpret_cast<void (*)(void*)>(destroy);
-        field_10 = reinterpret_cast<u64>(copy);
-        field_18 = reinterpret_cast<u64>(move);
+        u64* words = reinterpret_cast<Functions*>(this)->words;
+        words[0] = reinterpret_cast<u64>(call);
+        words[1] = reinterpret_cast<u64>(destroy);
+        words[2] = reinterpret_cast<u64>(copy);
+        words[3] = reinterpret_cast<u64>(move);
     }}
     {CALLABLE}& operator=(const {CALLABLE}& other) {{
         if (void (*destroy)(void*) = field_8) {{
@@ -77,6 +78,7 @@ class Closures:
             return
         self.merge_chains(clean=False)
         self.own_calls()
+        self.threaded_reads()
         self.copied_references(found)
         found = where()
         done = False
@@ -141,6 +143,87 @@ class Closures:
         if done:
             self.merge_chains(clean=False)
 
+    def threaded_reads(self):
+        """`T a(ref); T b(ref);`: where the reference is null for a, clang knows that it's null for b too and goes past
+        both. The second is read and tested on both ways again."""
+        done = False
+        for h in list(self.f.blocks):
+            r = self.null_test(h) if h in self.f.blocks else None
+            if r is None or r[0].op != "load" or r[0].blk is not h or r[1].pred != [h] or r[1].term[0] != "cond":
+                continue
+            p, a, none = r
+            if (t := self.null_test(a)) is None:
+                continue
+            q = t[0]
+            if q.op != "load" or q not in a.ops[-1:] or q.imm != p.imm or self.place(q.a[0]) != self.place(p.a[0]) or t[1].pred != [a]:
+                continue
+            count = next((v for v in a.ops if v.op == "call"), None)
+            of = self.counting(count, p) if count is not None else None
+            last = h.ops[h.ops.index(p) + 1:] if p in h.ops else [p]
+            if of is None or set(a.ops) != {count, *of, q} or any(v.op in ("store", "call", "copy16", "atomic") for v in last):
+                continue
+            # both null ways lead to the end of the second one's, through nothing
+            join, gone, ways = t[1].succ[0] if t[1].term[0] == "goto" else None, [], []
+            for b, k in ((h, none), (a, t[2])):
+                while k is not join and not k.ops and k.term[0] == "goto" and k.succ[0] is not k:
+                    gone.append(k)
+                    b, k = k, k.succ[0]
+                ways.append((b, k))
+            if join is None or any(k is not join for _, k in ways) or any(x not in (h, a, *gone) for k in gone for x in k.pred) \
+                    or set(map(id, join.pred)) != {id(t[1]), *(id(b) for b, _ in ways)} or not self.says_null(join, t[1], q):
+                continue
+            m = Block(a.addr + 1)
+            i = join.pred.index(t[1])
+            for phi in join.phis:
+                x = self.resolve(phi.a[i])
+                phi.op, phi.a = ("copy", [x]) if x is q else ("undef", [])
+            join.phis = []
+            m.ops, m.term, m.succ, m.pred = [q], a.term, [t[1] if k is t[1] else join for k in a.succ], [h, a]
+            q.blk = m
+            h.succ = [a if k is a else m for k in h.succ]
+            a.ops, a.term, a.succ = a.ops[:-1], ("goto",), [m]
+            t[1].pred, join.pred = [m], [t[1], m]
+            self.f.blocks = [b for b in self.f.blocks if b not in gone]
+            self.f.blocks.insert(self.f.blocks.index(a) + 1, m)
+            done = True
+        if done:
+            self.order()
+
+    def says_null(self, join, some, q) -> bool:
+        """Whether join's phis only say what q, which isn't null on the way from `some`, is; tests of a flag that says so
+        become tests of q."""
+        def values(x, seen):
+            x = self.resolve(x)
+            if x.op != "phi" or x.n in seen or x.blk is join:
+                return [x]
+            return [z for y in x.a for z in values(y, seen | {x.n})]
+        i, tests = join.pred.index(some), []
+        for phi in join.phis:
+            x, others = self.resolve(phi.a[i]), [z for k, y in enumerate(phi.a) if k != i for z in values(y, set())]
+            if x is q and all(self.zero(y) or y is q for y in others):
+                continue
+            mine, work = [], [phi]
+            while work:
+                y = work.pop()
+                for u in self.f.vals():
+                    if u is not y and u not in mine and not (u.op == "call" and u.snap) and any(self.resolve(z) is y for z in u.a):
+                        mine.append(u)
+                        work.append(u)
+            if not mine:
+                continue
+            terms = [b for b in self.f.blocks if b.term[0] == "cond" and any(self.resolve(b.term[1]) is u for u in mine)]
+            if x.op != "const" or len({y.imm for y in others}) != 1 or others[0].op != "const" or (x.imm ^ others[0].imm) & 1 == 0 or any(
+                    u.op not in ("trunc", "zext", "bit") or u.op == "bit" and u.imm[0] for u in mine):
+                if any(u.op != "phi" for u in mine):
+                    return False
+                continue
+            tests += [(b, self.resolve(b.term[1]), others[0].imm & 1) for b in terms]
+        for b, u, null in tests:
+            c = Val("cond", [q, Val("const", (), 8, 0)], u.w, ("eq" if bool(null) == bool(u.imm[1]) else "ne", "sub"), blk=b)
+            c.n, c.pc = u.n, u.pc
+            b.term = ("cond", c)
+        return True
+
     def counts_apart(self, p):
         """`if (p != nullptr) { p->vf2(); p->vf2(); }`, of two references made after another, as a test for each."""
         done = False
@@ -154,7 +237,7 @@ class Closures:
                 if other.ops or other.phis or other.pred != [h] or other.succ != [j]:
                     continue
                 i, k = j.pred.index(other), j.pred.index(a)
-                if any(self.resolve(y.a[i]).op not in ("undef", "init", "arg") and self.resolve(y.a[i]) is not self.resolve(y.a[k]) for y in j.phis):
+                if any(self.resolve(y.a[i]) is not self.resolve(y.a[k]) and self.used(y) for y in j.phis):
                     continue
                 j.pred[i] = h               # an empty block
                 h.succ = [j if z is other else z for z in h.succ]

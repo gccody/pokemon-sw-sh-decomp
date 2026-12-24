@@ -4765,6 +4765,26 @@ References and what's made to be held by one:
 - **An object that starts with a reference** (`emit.py`'s `carriers`). Where a count is taken of what an object's
   first word points at and the object has more members, it's a struct derived from `Unk_239a418_Ref<T>`, made by the
   reference's constructors, or with braces around what a call returns. Members inside the first word are still refused.
+- **Lambdas that are variables** (`closures.py`, `namedlambdas.py`). `auto yes = [this, a, ref] {...}; auto no = [this,
+  b, ref] {...}; f(yes, no);` counts `ref` for each lambda first and drops both after what follows the call, where a
+  lambda made in the call is dropped right after its callable. clang tests a reference that is read again only where the
+  first copy wasn't null, and keeps that in a flag: both tests are written out again. The callable's constructor
+  stores its four functions as words of one struct: as members, clang goes past the next lambda's test.
+- **A call's result passed by value to the next** (`fulls.py`'s `converted`). `p = Unk_ObjectAs<T, GetType>(find(self,
+  Ref<X>(obj->vf2())))`, or `Unk_LockRef<T>(...)`: what `vf2` returned moves into the parameter, and both it and the
+  handle `find` gives are let go of at the end of the one expression, after the type's test. A counted parameter whose
+  release is followed by a jump of its own is `f(Ref<X>(p)); break;`.
+- **Small memsets and cleared bases** (`zeroes.py`, `ctors.py`). A `memset` of 0xb bytes is `strb`, `strh`, `str` from
+  the last member down. A base's inlined constructor may clear its members that way before the class's own vptr.
+- **Nothing in x0 after a result in memory.** A function that takes x8 returns nothing in x0: a call that comes next
+  without setting x0 has a parameter that its callee doesn't read (`leftregs.py`), often `this` of a function in the same file.
+- **Formats that show at run time** (`ir.py`'s `unknown_format`). `snprintf(buf, n, format, x)` with a format from a
+  table or a global: the registers that the block set since its last call are what it's given. Formats that differ in
+  `%d` and `%u` ask for the same.
+- **References that are cleared first** (`{"yields": True}`). `ldr x8, [x22]; str xzr, [x22]; str x8, [sp, #8]` is a
+  move constructor that takes `other.Release()`, as src/gflib3/Unk_239a418.h has it: with `other.m_ptr` and a store of
+  null after it, the new reference is stored first. `Unk_New::Create<T>` shows it with references it's given.
+- **A virtual function called by its name** (`self->Base::vf7(x)`) is declared with the parameters that the call has.
 - **A table's field read as two types** (`tables.py`). The FlatBuffers table is one of two kinds, told by another
   field or by the caller: the class gets `field_6` and `field_6_u32`.
 - **Names with more in them** (`names.py`). Arrays by reference (`const char (&)[8]`), functions as template

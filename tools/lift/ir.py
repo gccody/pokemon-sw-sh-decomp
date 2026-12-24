@@ -1361,9 +1361,7 @@ class Builder:
                 try:
                     self.va = self.formats(args[k])
                 except LiftError:
-                    if not self.env.ellipsis(target):
-                        raise
-                    self.va, k = self.rest(args), None
+                    self.va, k = self.rest(args) if self.env.ellipsis(target) else self.unknown_format(args), None
             elif self.env.ellipsis(target):
                 self.va = self.rest(args)
             if k is not None:
@@ -1401,6 +1399,21 @@ class Builder:
                 break
         return tuple(va)
 
+    def unknown_format(self, args) -> tuple:
+        """Adds what goes with a format that only shows at run time to args: the registers that the block set since the
+        last call, as wide as they were set. Returns their types."""
+        if any(r[0] in "dsqv" for r in self.wrote):
+            raise LiftError("format that isn't a literal")
+        last = max((int(r[1:]) for r in self.wrote if r[0] == "x" and int(r[1:]) < 8), default=-1)
+        va = []
+        for n in range(len(args), last + 1):
+            if f"x{n}" not in self.wrote:
+                raise LiftError("format that isn't a literal")
+            w = self.read(self.cur, f"x{n}").w
+            args.append(self.get(f"{'w' if w <= 4 else 'x'}{n}"))
+            va.append("u32" if w <= 4 else "u64")
+        return tuple(va)
+
     def formats(self, v):
         """The argument types that the format v asks for: one literal, or some that ask for the same."""
         found, seen, work = set(), set(), [v]
@@ -1417,9 +1430,9 @@ class Builder:
                 found.add(tuple(self.env.format_types(at)))
             else:
                 raise LiftError("format that isn't a literal")
-        if len(found) != 1:
+        if len({tuple("u32" if x == "s32" else x for x in t) for t in found}) != 1:       # `%d` or `%u`
             raise LiftError("format that isn't a literal")
-        return found.pop()
+        return max(found)
 
     def stack_arg(self, r):
         """What a call finds in its caller's frame: `pw8` is the 32-bit integer at sp + 8."""
@@ -1489,7 +1502,7 @@ class Builder:
         for i in range(1, 4):
             regs[f"d{i}"].snap = c      # of a result in several registers (shape.py, Shaper.parts)
         regs["x1"].snap = c             # (pairs.py)
-        regs["x0"] = self.new("callres", [c], 8, "x0")
+        regs["x0"] = self.new("callres", [c], 8, "x0") if c.sret is None or target is None else Val("undef", w=8, imm="x0", blk=self.cur)
         regs["d0"] = self.new("callres", [c], 8, "d0", fp=True)
         regs["nzcv"] = Val("undef")
         return c
