@@ -5256,6 +5256,9 @@ References and what's made to be held by one:
   (`looped`), and the pointers that step with it are `array[i]` (`indexed`). The bound that such a loop reads each time
   is in its test. `narrowed` makes the index a `u32`, which clang widens when the bound is one. Spellings are tried one on
   top of the other.
+- **Addresses that both arms work out** (`met`, off with `{"met": False}`). Where `ldr x2, [x22, #0x30]!` in one arm and
+  `add x22, x21, #0x30` in the other make one address, it's one expression after the `if`, not a variable that each arm
+  sets. An owner that is an array's element (`self->field_20[i]`) gets its deleter in one assignment as other owners do.
 - **References in registers** (`tools/lift/owned.py`, off with `{"owned": False}`). A getter returns a
   counted reference by value, and once it's inlined the reference is never in memory: only `if (p) count(p); ...
   if (p) drop(p);` is left, in several copies where the function has several ends, with the null pointer's path split

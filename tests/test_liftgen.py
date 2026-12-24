@@ -9137,3 +9137,21 @@ def test_loop_over_a_narrower_index():
 }
 """
     assert "for (u32 v1 = 0; v1 < v0; ++v1) {" in spelled(text, "narrowed")
+
+
+def test_address_that_both_ways_work_out():
+    # ldr x8, [x0, #0x30]! in one arm and add x0, x0, #0x30 in the other
+    words = [cbz_x(1, 4), 0xF8430C08, str_x(8, 1, 0), b(2), add_x(0, 0, 0x30), ldr_x(0, 0, 8), RET]
+    apart, one = (lift(words, ["void*", "void*"], {"met": x})[1] for x in (False, True))
+    assert "field_38" in one and "field_38" not in apart, (apart, one)
+
+
+def test_owner_in_an_array_gets_another_object():
+    # The object at a0 + a1 * 0x20 + 0x20 goes, then a deleter with its place, size and alignment is set after it
+    words = [0xA9BE7BFD, 0xA90153F3, 0x910003FD, 0xD37BE828, 0x8B080013, 0xAA0203F4, ldr_x(8, 19, 0x20), str_x(3, 19, 0x20), cbz_x(8, 6),
+             0xAA0803E1, ldr_x(0, 19, 0x28), 0xA9430E62, ldr_x(8, 0, 0), ldr_x(8, 8, 0x18), 0xD63F0100,
+             0x52800808, str_x(20, 19, 0x28), 0x52800109, 0xA9032668, 0xA94153F3, 0xA8C27BFD, RET]
+    words[8] = cbz_x(8, 7)
+    text, func = lift(words, ["void*", "u64", "void*", "void*"])
+    print(func)
+    assert "= Unk_Deleter<" in func
