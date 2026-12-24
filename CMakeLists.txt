@@ -313,6 +313,13 @@ pkmn_library_settings(lib/yebis/YEBIS_draft
   DEFINES _GNU_SOURCE _LIBCPP_HAS_MUSL_LIBC _LIBCPP_HAS_THREAD_API_PTHREAD
   SYSTEM_INCLUDES include/libcxx)
 
+# The middleware's std::sort instances: the global flags like the rest of
+# lib/nx_middleware, and libc++'s headers.
+pkmn_library_settings(lib/nx_middleware/sort
+  EVIDENCE "docs/compiler.md, section Other middleware"
+  DEFINES _GNU_SOURCE _LIBCPP_HAS_MUSL_LIBC _LIBCPP_HAS_THREAD_API_PTHREAD
+  SYSTEM_INCLUDES include/libcxx)
+
 # Game Freak's protobuf messages: protoc 3.0.0 output for the .proto files
 # under src/ (gflnet3's and the game's), which `python tools/protos.py generate`
 # writes next to each .proto. It isn't committed: each .pb.cc embeds its file's
