@@ -96,9 +96,11 @@ bool Unk_12983a0(void* a0) {
 
 // 0x7101298f90
 void Unk_1298f90(void* a0, u32 a1, void* a2) {
-    Unk_239a418_Ref<Unk_2432938> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_2432938>&>(Unk_24ba4e0->field_268));
+    Unk_239a418_Ref<Unk_2432938> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_2432938>&>(Unk_24ba4e0->field_268));
     Unk_12990b0(p0.m_ptr->Unk_1373730(a1, Unk_12a3c50()), a1, a2);
-    p0.m_ptr->Unk_1373f70(Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr), a1)->field_18);
+    p0.m_ptr->Unk_1373f70(
+        Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr), a1)->field_18);
     Unk_13736e0_Result* r0 = Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0.m_ptr), a1);
     if (r0->field_1 == 2 && static_cast<Unk_1298270_Jobs*>(a0)->Unk_129e870(a1) == 0) {
         p0.m_ptr->Unk_1373f90(1);

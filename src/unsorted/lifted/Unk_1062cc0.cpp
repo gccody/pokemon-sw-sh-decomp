@@ -84,7 +84,8 @@ bool Unk_1062cc0(void* a0) {
             Unk_1062cc0_Local38 l1;
             l1.field_0 = static_cast<u32>(r1);
             l1.field_4 = static_cast<u32>(r1 >> 0x20);
-            if (Unk_6c1cb0(Unk_6c2000_getField2Ptr(reinterpret_cast<Unk_6c2000*>(&l1)), &Unk_27790e8)) {
+            if (Unk_6c1cb0(Unk_6c2000_getField2Ptr(reinterpret_cast<Unk_6c2000*>(&l1)),
+                           &Unk_27790e8)) {
                 u64 r2 = Unk_6c1f90(self->vf2());
                 Unk_1062cc0_Local40 l2;
                 l2.field_0 = static_cast<u32>(r2);
@@ -119,7 +120,8 @@ bool Unk_10633b0(void* a0) {
             Unk_10633b0_Local38 l1;
             l1.field_0 = static_cast<u32>(r1);
             l1.field_4 = static_cast<u32>(r1 >> 0x20);
-            if (Unk_6c1cb0(Unk_6c2000_getField2Ptr(reinterpret_cast<Unk_6c2000*>(&l1)), &Unk_27790e8)) {
+            if (Unk_6c1cb0(Unk_6c2000_getField2Ptr(reinterpret_cast<Unk_6c2000*>(&l1)),
+                           &Unk_27790e8)) {
                 u64 r2 = Unk_6c1f90(self->vf2());
                 Unk_10633b0_Local40 l2;
                 l2.field_0 = static_cast<u32>(r2);

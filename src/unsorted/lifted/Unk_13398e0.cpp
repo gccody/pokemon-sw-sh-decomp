@@ -1,11 +1,12 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_23f4760;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -49,7 +50,12 @@ inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
 }
 struct Unk_13398e0_Self_98 {
     u64 _0[0xb];
-    union { u8 field_58; struct { u8 field_58_0 : 1, : 7; }; };
+    union {
+        u8 field_58;
+        struct {
+            u8 field_58_0 : 1, : 7;
+        };
+    };
 };
 struct Unk_13398e0_Localb8 {
     u64 field_0;
@@ -109,49 +115,53 @@ void Unk_13398e0(void* a0, u32 a1) {
     Unk_13398e0_Self_10* p0;
     void* p1;
     Unk_13398e0_Self_10_438* p2;
-    label0:;
+label0:;
     self->field_98->field_58_0 = a1 != 0;
     if (a1 != 0) {
-        label1:;
+    label1:;
         p0 = self->field_10;
         memset(&l0, 0, 0x64);
         p1 = &self->field_20;
         if (self->field_20 != 0) {
-            label2:;
-            snprintf(reinterpret_cast<char*>(&l0), 0x64, "pane_%s_%s", static_cast<const char*>(p1), "T_rental_skill_00");
+        label2:;
+            snprintf(reinterpret_cast<char*>(&l0), 0x64, "pane_%s_%s", static_cast<const char*>(p1),
+                     "T_rental_skill_00");
         } else {
-            label3:;
+        label3:;
             snprintf(reinterpret_cast<char*>(&l0), 0x64, "pane_%s", "T_rental_skill_00");
         }
-        label4:;
+    label4:;
         l0.field_0 = Unk_Hash(reinterpret_cast<const char*>(&l0));
-        Unk_923fb0(p0, reinterpret_cast<u64>(&l0), Unk_239a418_Ref<Unk_239a418>(self->field_88), self->field_90, 0, a1);
+        Unk_923fb0(p0, reinterpret_cast<u64>(&l0), Unk_239a418_Ref<Unk_239a418>(self->field_88),
+                   self->field_90, 0, a1);
         p2 = p0->field_438;
         if (p2 != nullptr) {
-            label5:;
+        label5:;
             reinterpret_cast<Unk_13398e0_Self_10_438_48*>(&p2->field_48)->vf2();
         }
-        label6:;
+    label6:;
         Unk_14d6920(p2, Unk_780d40(a1), 0, self->field_a0, 0, 0);
         memset(&l0, 0, 0x64);
         if (self->field_20 != 0) {
-            label7:;
-            snprintf(reinterpret_cast<char*>(&l0), 0x64, "anime_%s_%s", static_cast<const char*>(p1), "skill_color_pattern");
+        label7:;
+            snprintf(reinterpret_cast<char*>(&l0), 0x64, "anime_%s_%s",
+                     static_cast<const char*>(p1), "skill_color_pattern");
         } else {
-            label8:;
+        label8:;
             snprintf(reinterpret_cast<char*>(&l0), 0x64, "anime_%s", "skill_color_pattern");
         }
-        label9:;
+    label9:;
         l0.field_0 = Unk_Hash(reinterpret_cast<const char*>(&l0));
-        Unk_e83930(reinterpret_cast<Unk_23f4760*>(p0), *reinterpret_cast<u64*>(&l0), static_cast<f32>(Unk_780d40(a1)));
+        Unk_e83930(reinterpret_cast<Unk_23f4760*>(p0), *reinterpret_cast<u64*>(&l0),
+                   static_cast<f32>(Unk_780d40(a1)));
         if (p2 != nullptr) {
-            label10:;
+        label10:;
             reinterpret_cast<Unk_13398e0_Self_10_438_48*>(&p2->field_48)->vf3();
-            label11:;
+        label11:;
             return;
         }
-        label12:;
+    label12:;
         return;
     }
-    label13:;
+label13:;
 }

@@ -5,7 +5,8 @@
 
 struct Unk_14abe00_Parts;
 struct Unk_239a418;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -75,7 +76,16 @@ void Unk_923fb0(void* a0, u64 a1, Unk_239a418_Ref<Unk_239a418> a2, void* a3, u32
     Unk_923fb0_Self* self = static_cast<Unk_923fb0_Self*>(a0);
     Unk_923fb0_Self_1b0* p0 = self->field_1b0;
     void* p1 = a2.m_ptr;
-    Unk_67d450(static_cast<Unk_239a418*>(p1), static_cast<u64*>(a3), reinterpret_cast<Unk_239a418*>(Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e8>(reinterpret_cast<const Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e8>&>(p0->field_2e8)).m_ptr));
-    Unk_1314fd0(Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e0>(reinterpret_cast<const Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e0>&>(self->field_1b0->field_2e0)).m_ptr, a4, a5);
+    Unk_67d450(
+        static_cast<Unk_239a418*>(p1), static_cast<u64*>(a3),
+        reinterpret_cast<Unk_239a418*>(
+            Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e8>(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e8>&>(p0->field_2e8))
+                .m_ptr));
+    Unk_1314fd0(Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e0>(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_923fb0_Self_1b0_2e0>&>(
+                        self->field_1b0->field_2e0))
+                    .m_ptr,
+                a4, a5);
     Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(self->field_1b0), a1, 0xa);
 }

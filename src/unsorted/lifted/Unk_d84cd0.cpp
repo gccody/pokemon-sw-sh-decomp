@@ -1,13 +1,14 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
-#include <new>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_7c2da0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -159,7 +160,9 @@ void Unk_7c2da0_set(Unk_7c2da0*);
 void Unk_68ac20(void*);
 
 // 0x7100d84cd0
-Unk_23edfd0::Unk_23edfd0(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_239a418> a1) : Unk_23f5318(Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(a0.m_ptr)), Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(a1.m_ptr))) {
+Unk_23edfd0::Unk_23edfd0(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_239a418> a1)
+    : Unk_23f5318(Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(a0.m_ptr)),
+                  Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(a1.m_ptr))) {
     field_90 = 0;
     field_8c = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x84) = 0;
