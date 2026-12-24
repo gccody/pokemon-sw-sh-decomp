@@ -74,6 +74,7 @@ from .selfcalls import SelfCalls
 from .refs import Refs
 from .reroll import Reroll
 from .results import Results
+from .roots import Roots
 from .rotations import far_stores, loads_after, rotations
 from .safebool import safe_bools
 from .scalars import scalars
@@ -120,7 +121,7 @@ def is_effect(v) -> bool:
     return v.op in ("load", *EFFECTS)
 
 
-class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, HashFinds, VectorFinds, VectorAts, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Grown, Behind):
+class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts, FunctionObjects, Assigns, SeenAs, Closures, Temporaries, Refs, Reroll, Splits, Recursion, Locks, Held, Ivs, Flags, Members, Compared, Spawns, News, NullPaths, Slots, Hashes, HashFinds, VectorFinds, VectorAts, Texts, Trees, Exits, Untailed, Zeroes, Counts, Instances, SelfCalls, Parts, Successors, Casts, Statics, Callables, Peeled, Threads, Labels, Early, BitReads, Results, Current, MovedNames, BoxSlots, Valued, CoreLocks, Finds, Arrays, Bundles, Grown, Behind, Roots):
     effects = EFFECTS
 
     def __init__(self, f, env, opts=None):
@@ -2957,6 +2958,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                        and t[1].imm[1] == "sub" and t[1].imm[0] not in ("eq", "ne") and t[1].a[1].op == "const" and t[1].a[1].imm}
         self.outlived = set()       # locals whose slot a temporary has after them (webs.py, constructed)
         self.bytes = set()
+        self.square_roots()
         self.rematerialized()
         if self.o["met"]:
             self.same_sums()

@@ -109,6 +109,7 @@ from lift.dead import without_dead  # noqa: E402
 from lift.gaps import with_gaps  # noqa: E402
 from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
+from lift.readagain import tables_reread  # noqa: E402
 from lift.refs import CLASS, COUNT, YIELDING, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
 from lift.unusedvalues import unused_values, ways as unused_ways  # noqa: E402
@@ -133,6 +134,7 @@ from lift.numbered import numbered  # noqa: E402
 from lift.optionals import HELPER as OPTIONAL  # noqa: E402
 from lift.reshaped import THREADLOCK  # noqa: E402
 from lift.sectionlocks import with_section_locks  # noqa: E402
+from lift.snug import snug  # noqa: E402
 from lift.spelled import ITEMS, TAKEN, bracketed, spelled, spellings  # noqa: E402
 from lift.sums import summed  # noqa: E402
 from lift.tallies import tallied as items_tallied  # noqa: E402
@@ -632,6 +634,11 @@ def lift(addr: int, opts=None):
             if opts.get("namedliterals", True) and (made := with_named_literals(*r, opts.get("namedliterals") == "passed")) is not None:
                 r = made
                 e.more += [] if "namedliterals" in opts else [{"namedliterals": False}]
+            if opts.get("read_again"):
+                r = r[0], tables_reread(r[1], opts["read_again"] == "tables") or r[1]
+            elif "read_again" not in opts:
+                some, every = tables_reread(r[1]), tables_reread(r[1], True)
+                e.more += [{"read_again": "vectors"}] * (some is not None) + [{"read_again": "tables"}] * (every != some)
             if opts.get("pieces", True) and (made := with_pieces(*r)) is not None:
                 r = made
                 e.more += [] if "pieces" in opts else [{"pieces": False}]
@@ -751,6 +758,8 @@ def lift(addr: int, opts=None):
                 r = with_comparisons(*r)
             if opts.get("slotted", True):
                 r = with_own_slots(*r)
+            if opts.get("snug"):
+                r = snug(*r) or r[0], r[1]
             if opts.get("holders", True):
                 r = with_holders(*r, opts.get("loads", True))
                 if opts.get("members", True):
@@ -1793,6 +1802,9 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
                 return addr, r
             if max(x[0] for x in scored) == best[0]:
                 break
+        for again in (numbered, fitting) if not variants else ():
+            if (o := again(addr, max(scored, key=lambda x: x[0]))) is not None and (r := run([o])) is not None:
+                return addr, r
         first = max(scored, key=lambda x: x[0])
         if not variants and (r := resized(run, lambda: max(scored, key=lambda x: x[0]))) is not None:
             return addr, r
@@ -1835,6 +1847,26 @@ def attempt(addr: int, area: str, variants=None, budget: int = 0, given=None):
         if r and not r[0] and "_ZTh" in r[2] and (inside or budget and addr - BASE in ENV.destroys):
             r = nested(opts) or r
         return addr, r or (False, n, "", text, opts)
+
+
+def numbered(addr: int, best):
+    """The options of the best spelling with the function's first parameter a number, not the `void*` that a placeholder's name says; None
+    where it isn't one. clang makes a member's address from a `void*` in bytes, and then picks offsets or steps through them
+    where the original, whose parameter has a type, picks addresses. A number made a pointer gives that code too."""
+    opts = best[4]
+    ENV.typed.discard(addr - BASE)
+    ENV.wider.pop(addr - BASE, None)
+    params = ENV.own(addr).params
+    if "wider" in opts or params[:1] != ["void*"] or not ENV.widenable(addr):
+        return None
+    return {**{k: v for k, v in opts.items() if k != "typed"}, "wider": ("u64", *params[1:])}
+
+
+def fitting(addr: int, best):
+    """The options of the best spelling with the locals' classes as small as they can be (lift/snug.py), None where they are."""
+    if "snug" in best[4] or "insert" in best[4] or "_Local" not in best[3]:
+        return None
+    return {**best[4], "snug": True}
 
 
 EDITS = 1500        # spellings of `edited`, per function

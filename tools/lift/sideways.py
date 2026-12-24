@@ -6,7 +6,7 @@ gone from that copy. `SideBySide` runs both ways side by side, with what is know
 and return the same."""
 from __future__ import annotations
 
-from .ir import RETS
+from .ir import COND_INV, RETS
 
 PURE = {"add", "sub", "shl", "lshr", "ashr", "mul", "and", "or", "xor", "not", "neg", "zext", "sext", "trunc", "bool", "cond", "select", "bit", "land",
         "lor", "lnot", "fadd", "fsub", "fmul", "fdiv", "fneg", "fcvt", "scvtf", "ucvtf", "fb"}
@@ -227,12 +227,13 @@ class SideBySide:
                 return False
             v, w = e[1], g[1]
             if e[0] == "cond":
-                if not self.alike(v, w, x, y, facts, seen):
+                other = v.op == w.op == "cond" and v.imm[1] == w.imm[1] and COND_INV.get(v.imm[0]) == w.imm[0]     # one's test is turned
+                if not (other and all(self.alike(p, q, x, y, facts, seen) for p, q in zip(v.a, w.a)) or self.alike(v, w, x, y, facts, seen)):
                     return False
                 for i in (0, 1):
                     p, q = x.copy(), y.copy()
                     self.turn(p, i)
-                    self.turn(q, i)
+                    self.turn(q, i ^ other)
                     if not self.run(p, q, facts, dict(seen), epoch, depth + 1):
                         return False
                 return True

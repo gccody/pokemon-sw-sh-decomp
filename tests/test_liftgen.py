@@ -60,8 +60,10 @@ from lift.lowresults import with_low_results
 from lift.namedliterals import with_named_literals
 from lift.made import with_made
 from lift.randoms import with_random
+from lift.readagain import tables_reread
 from lift.setbytes import set_bytes
 from lift.sided import with_sided
+from lift.snug import snug
 from lift.pieces import with_pieces
 from lift.spelled import bracketed, spelled, spellings
 from lift.unusedvalues import unused_values, ways as unused_ways
@@ -7067,6 +7069,14 @@ def test_narrow_parameters_of_callees(monkeypatch):
     assert e.own(at).params == ["void*", "bool"] and e.symbol(at) == "_Z10Unk_71f3a0Pvb"
     e.give(())
     assert e.own(at).params == ["void*", "u32"] and e.symbol(at) == row.name and not e.widths
+    # one that its name says nobody passes may be passed after all
+    e.narrow = {}
+    e.untyped = lambda a, plain=False: Sig("Unk_71f3a0", ["void*", sigs.EMPTY])
+    assert e.longer() == ()
+    monkeypatch.setattr(env.A, "decode", lambda *_: [(at, "mov", ["x2", "x1"]), (at + 4, "ret", [])])
+    assert e.narrower(at) == {1: ("u32", "u8")}
+    e.give(((at, ((1, "u32"),)),))
+    assert e.longer() == ((0x71f3a0, 1, "u32"),)
 
 
 def test_callees_tried_with_narrow_parameters(monkeypatch):
@@ -8621,6 +8631,25 @@ def test_table_too_short_for_one_field_and_the_next():
     assert "field_4(), " not in func
 
 
+def test_ways_whose_tests_are_turned():
+    """`x == 5 ? 1 : 2` is `x != 5 ? 2 : 1`."""
+    from lift.sideways import SideBySide
+    x, five = Val("init", (), 4, "w0"), Val("const", (), 4, 5)
+
+    def way(at, cc, *numbers):
+        top = Block(at)
+        top.term, top.succ = ("cond", Val("cond", (x, five), 4, (cc, "sub"))), [Block(at + 4), Block(at + 8)]
+        for b, n in zip(top.succ, numbers):
+            b.term, b.pred, b.ret_x0 = ("ret", None), [top], Val("const", (), 4, n)
+        return top
+    tables = SimpleNamespace(resolve=lambda v: v, under=lambda v: v, offsets={}, used=lambda v: True)
+
+    def one(*args):
+        return SideBySide(tables, {}).same(way(0x10, "eq", 1, 2), way(0x20, *args), Block(0), Val("arg"), 4, True)
+    assert one("eq", 1, 2) and one("ne", 2, 1)
+    assert not one("ne", 1, 2) and not one("eq", 2, 1) and not one("lo", 2, 1)
+
+
 # f(a0, a1); g(a0, 0, w2): w2 is what the first call left in it
 LEFT = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, mov_x(19, 0), bl(4, CALLEE), mov_x(0, 19), 0x2A1F03E1, bl(7, CALLEE + 0x10), 0xA9417BFD, 0xF84207F3, RET]
 LEFT_CALLEES = {CALLEE: Sig("Unk_2000", ["void*", "u32"]), CALLEE + 0x10: Sig("Unk_2010", ["void*", "u32", "u32"])}
@@ -10098,3 +10127,53 @@ def test_block_constructed_where_it_goes():
 def test_choice_of_something_else_than_its_bounds():
     text = BOUNDS.replace("l1 = 1.0f", "l1 = 2.0f")
     assert bounded(text) == (text, {})
+
+
+def test_square_root_with_the_librarys_call():
+    # fsqrt s1, s0; fcmp s1, s1; b.vc next; bl sqrtf; fmov s1, s0; next: fmov s0, s1
+    words = [0xA9BF7BFD, 0x910003FD, 0x1E21C001, 0x1E212020, onto(0x54000007, 4, 7), bl(5, CALLEE), 0x1E204001, 0x1E204020, 0xA8C17BFD, RET]
+    callees = {CALLEE: Sig("sqrtf", ["f32"], ret="f32")}
+    _, func = lift(words, ["f32"], {"ret": "d0"}, callees=callees, plt={CALLEE - BASE: "sqrtf"})
+    assert "return sqrtf(a0);" in func and "if" not in func, func
+    _, func = lift(words, ["f32"], {"ret": "d0"}, callees=callees, plt={CALLEE - BASE: "fabsf"})
+    assert "if" in func
+
+
+def test_vectors_read_again():
+    func = """void Unk_1(void* a0, u32 a1) {
+    const flatbuffers::Vector<u32>* p0 = static_cast<const Unk_1_Table*>(a0)->field_4();
+    if (p0->size() <= a1) {
+        return;
+    }
+    Unk_2(p0->Get(a1));
+}
+"""
+    new = tables_reread(func)
+    assert new.count("static_cast<const Unk_1_Table*>(a0)->field_4()->") == 2 and "p0" not in new
+    assert tables_reread(func.replace("if (p0->size() <= a1)", "if (a1 == 0)")) is None           # one use only
+    assert tables_reread(func.replace("        return;", "        p0 = nullptr;")) is None         # set again
+    table = func.replace("flatbuffers::Vector<u32>", "Unk_3_Table")
+    assert tables_reread(table) is None and "p0" not in tables_reread(table, True)
+
+
+def test_locals_without_what_is_behind_their_members():
+    decls = Decls()
+    x = decls.structs["Unk_1_Local20"] = StructDecl()
+    x.size, x.items = 0x20, {0: (8, "u64 field_0"), 8: (4, "u32 field_8")}
+    func = "void Unk_1() {\n    Unk_1_Local20 l0;\n%s    Unk_2(&l0);\n}\n"
+    assert snug(decls, func % "").structs["Unk_1_Local20"].size == 0x10 and x.size == 0x20
+    assert snug(decls, func % "    memset(&l0, 0, 0x10);\n") is not None
+    assert snug(decls, func % "    memset(&l0, 0, 0x20);\n") is None        # all of it is set
+    x.size = 0x10
+    assert snug(decls, func % "") is None
+
+
+def test_first_parameter_a_number(monkeypatch):
+    env = SimpleNamespace(typed={0x1000}, wider={}, own=lambda a: Sig("Unk_1000", ["void*", "u32"]), widenable=lambda a: True)
+    monkeypatch.setattr(liftgen, "ENV", env)
+    best = (.9, b"", None, "Unk_1_Local20 l0;", {"flip": 1, "typed": True})
+    assert liftgen.numbered(ADDR, best) == {"flip": 1, "wider": ("u64", "u32")} and not env.typed
+    assert liftgen.fitting(ADDR, best) == {"flip": 1, "typed": True, "snug": True}
+    assert liftgen.fitting(ADDR, (*best[:3], "", {})) is None
+    env.own = lambda a: Sig("Unk_1000", ["u64"])
+    assert liftgen.numbered(ADDR, best) is None

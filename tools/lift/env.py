@@ -1136,9 +1136,9 @@ class Env:
 
     def longer(self) -> tuple:
         """The `given` parameters of callees that come behind those of their names: a call passes them besides. And those that
-        it doesn't pass."""
+        it doesn't pass, or does after all."""
         return tuple(sorted((a, i, t) for a in self.given for i, t in self.widths.get(a, {}).items()
-                            if t == sigs.EMPTY or i >= len(self.untyped(a + BASE).params)))
+                            if sigs.EMPTY in (t, *self.untyped(a + BASE).params[i:i + 1]) or i >= len(self.untyped(a + BASE).params)))
 
     def narrower(self, addr: int) -> dict[int, tuple[str, ...]]:
         """{index: other types} of the integer parameters of a placeholder that its code allows: it says `u32` of one that
@@ -1156,6 +1156,8 @@ class Env:
                         out[i] = tuple(x for x in sigs.narrowed(w) if x != t)
                     elif t == "u8" and r[0] == "p":
                         out[i] = ("bool",)
+                    elif t == sigs.EMPTY and r[0] == "x":
+                        out[i] = ("u32", "u8")      # a word that this one passes on, or doesn't read, which its callers do set
                     elif t == "u64" and r[0] == "x" and (cs := self.calls.get(addr - BASE)) and not {c[1].get(int(r[1:])) for c in cs} & {
                             sigs.WIDE, sigs.ZERO_X, sigs.EXTEND, sigs.MOVE_X}:
                         out[i] = ("u32",)       # nobody shows more than a word
