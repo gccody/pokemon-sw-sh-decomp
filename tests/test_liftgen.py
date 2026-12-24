@@ -4457,6 +4457,25 @@ def test_element_of_a_containers_member_is_searched_for(tmp_path, monkeypatch):
     assert text == "template void std::vector<Unk_1_T, Unk_2771620_Allocator<Unk_1_T>>::reserve(size_t);\n"
     assert "    Unk_239a418_Ref<Unk_1_T_Object> f0;\n    std::unique_ptr<Unk_1_T_Plain, Unk_1_T_Deleter> f1;\n};" in d.raw["Unk_1_T"]
     assert "Unk_9((void*)this, p);" in d.raw["Unk_1_T"] and d.raw["Unk_9"] == "void Unk_9(void*, void*);"
+    # functions of the element that are elsewhere, an element that isn't moved, one that holds another, first members
+    d = Decls()
+    fitted.source("Unk_1_T", ("fit vector", "own", "0+&ww", 0, 0, 7, "", None, "Unk_Free|void*|void*;+|Unk_2|void*;&|Unk_3|void*|void*"), d)
+    assert d.raw["Unk_1_T"] == """void Unk_2(void*);
+void Unk_3(void*, void*);
+struct Unk_1_T_Base {
+    Unk_1_T_Base() { Unk_2(this); }
+    Unk_1_T_Base(const Unk_1_T_Base& other) { Unk_3(this, const_cast<void*>(static_cast<const void*>(&other))); }
+    u64 f0[2];
+};
+struct Unk_1_T {
+    Unk_1_T_Base f0;
+};""" and "Unk_Free" not in d.raw
+    assert fitted.element("A", "=!Ph") == "struct A {\n    A() = default;\n    A(const A&) = default;\n    const char* f0 = nullptr;\n    u32 f1 = 0;\n};\n"
+    assert fitted.size_of("0+~qw") == 0x20 and fitted.own_parts("0+~qw") == "qw"
+    # where it reads references: an object whose counter at 0x48 is called
+    f = fitted.Fitter(ADDR, words(7, "w"), [("ldur", ["x0", "[x8", "#-8]"]), ("cbz", ["x0", "#0x10"]), ("ldr", ["x8", "[x0", "#0x48]!"]),
+                                            ("mov", ["w2", "#0x10"])], [], tmp_path)
+    assert f.counted() == [-8] and f.wide and fitted.paired("wwwr") == "qwr" and fitted.element("A", "n") == "struct A {\n    Unk_Named f0;\n};\n"
 
 
 def test_bool_that_a_constructor_in_a_scope_takes(monkeypatch):
