@@ -23,6 +23,7 @@
 #include "btl_cmd_data_holder.pb.h"
 #include "btl_data_holder.pb.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_SpanIterator.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
 
@@ -119,23 +120,23 @@ PKMN_SIZE_ASSERT(Unk_23b7ee8_Station, 0x10);
 
 // An array of stations (pointer, count).
 struct Unk_23b7ee8_Stations {
-    const Unk_23b7ee8_Station* begin() const { return field_0; }
-    const Unk_23b7ee8_Station* end() const { return field_0 + field_8; }
+    typedef Unk_SpanIterator<const Unk_23b7ee8_Station> Iterator;
+
+    Iterator begin() const { return Iterator(field_0); }
+    Iterator end() const { return Iterator(field_0 + field_8); }
 
     // The entry of a station, or end().
-    const Unk_23b7ee8_Station* Find(u64 stationId) const {
-        for (const Unk_23b7ee8_Station* it = begin(); it != end(); ++it) {
-            if (it->field_0 == stationId)
-                return it;
-        }
-        return end();
+    Iterator Find(u64 stationId) const {
+        return std::find_if(begin(), end(), [stationId](const Unk_23b7ee8_Station& s) {
+            return s.field_0 == stationId;
+        });
     }
 
     // The station of a client, 0 if it has none.
     u64 FindClient(u8 clientId) const {
-        const Unk_23b7ee8_Station* it = std::find_if(
-            begin(), end(),
-            [clientId](const Unk_23b7ee8_Station& s) { return s.field_8 == clientId; });
+        Iterator it = std::find_if(begin(), end(), [clientId](const Unk_23b7ee8_Station& s) {
+            return s.field_8 == clientId;
+        });
         return it != end() ? it->field_0 : 0;
     }
 

@@ -117,9 +117,9 @@ static Unk_239a418_Ref<T> Unk_LockOrNone(Unk_239a418_Handle* handle) {
 }
 
 // 0x7100896c70, its thunk from +0x60 0x71008972b0
-// NON_MATCHING: the five station searches. The original tests the first
-// station before each loop (the search's first iteration is peeled, as in
-// vf13); the rest is the same. The thunk matches.
+// NON_MATCHING: the last allocator pushed is checked with `cmp #0x10 ; b.hs`
+// (here `cmp #0xf ; b.hi`), and push_back's slow path is named as the one for
+// pointers (0x71006bb230, the same code). The thunk matches.
 bool Unk_23b7ee8::vf7() {
     std::vector<u64, Unk_2771620_Allocator<u64>> stations{Unk_2771620_Allocator<u64>(field_80)};
     for (s32 i = 0; i < 5; ++i) {
@@ -143,8 +143,6 @@ void Unk_23b7ee8::vf10() {
 }
 
 // 0x71008973c0, its thunk from +0x60 0x71008974a0
-// NON_MATCHING: the station search, in both: the original peels its first
-// iteration (as in vf13 and vf7); the rest is the same.
 bool Unk_23b7ee8::vf8() {
     u64 stationId = field_a0.field_80.FindClient(field_190.field_81);
     bool result = true;
@@ -179,16 +177,9 @@ void Unk_23b7ee8::vf12() {
 }
 
 // 0x71008978f0, its thunk from +0x60 0x7100897960
-// NON_MATCHING: the original tests the first station before the loop (the
-// search's first iteration is peeled); the rest is the same. A loop that
-// returns from inside, a while loop with both tests and std::find_if (end
-// computed once or twice) don't peel it.
 u8 Unk_23b7ee8::vf13(u64 stationId) {
-    const Unk_23b7ee8_Station* end = field_a0.field_80.end();
-    const Unk_23b7ee8_Station* it =
-        std::find_if(field_a0.field_80.begin(), end,
-                     [stationId](const Unk_23b7ee8_Station& s) { return s.field_0 == stationId; });
-    if (it != end)
+    Unk_23b7ee8_Stations::Iterator it = field_a0.field_80.Find(stationId);
+    if (it != field_a0.field_80.end())
         return it->field_8;
     return 5;
 }

@@ -14,6 +14,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_Growth.h"
+#include "gflib3/Unk_SpanIterator.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_bb0bd0_Allocator.h"
 
@@ -59,15 +60,17 @@ public:
         return out;
     }
 
-    T* begin() { return m_data; }
-    T* end() { return m_data + m_size; }
+    typedef Unk_SpanIterator<T> Iterator;
+
+    Iterator begin() { return Iterator(m_data); }
+    Iterator end() { return Iterator(m_data + m_size); }
     T& operator[](u64 index) { return m_data[index]; }
 
     // Room for `n` elements: an insertion of none at the end.
     void reserve(u64 n) {
         if (n > m_capacity) {
             T* p = m_allocator.allocate(n);
-            MoveTo(p, n, end());
+            MoveTo(p, n, m_data + m_size);
         }
     }
 
@@ -126,10 +129,10 @@ public:
         m_capacity = grow;
     }
 
-    T* erase(T* first, T* last) {
+    Iterator erase(Iterator first, Iterator last) {
         if (first != last) {
-            Move(last, end(), first);
-            m_size -= last - first;
+            Move(last.field_0, m_data + m_size, first.field_0);
+            m_size -= last.field_0 - first.field_0;
         }
         return first;
     }
