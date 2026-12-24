@@ -101,6 +101,15 @@ def members(data, stores, end: int, size: int, arrays=False, called=None) -> lis
     return out
 
 
+def quads(field: str, size: int = 16) -> list[str]:
+    """An array of zeros as one of its first `size` bytes and another of the rest."""
+    m = re.fullmatch(r"u(\d+) field_(\w+)\[(\w+)\] = \{\};", field)
+    if m is None or (rest := int(m[3], 16) - (n := size * 8 // int(m[1]))) <= 0:
+        return [field]
+    last = f"u{m[1]} field_{int(m[2], 16) + size:x}"
+    return [f"u{m[1]} field_{m[2]}[{n:#x}] = {{}};", f"{last}[{rest:#x}] = {{}};" if rest > 1 else f"{last} = 0;"]
+
+
 def assigned(field: str) -> str | None:
     """The statement that gives a member what its initialiser does, None for one without."""
     m = re.match(r"\w+\*? (\w+)(?:\[(\w+)\])? = (.*);", field)
@@ -229,7 +238,10 @@ class Creators:
     def created(self, cls, group, size, fields, make, base="Unk_23f4660", above=0x23f4660):
         """The text with T's class. One with more virtual functions than Unk_23f4660 has a class between
         them (`<T>_Parent`) that adds them, whose constructor sets the first few members: the option
-        `parent` says how many, and `spellings` has the choices."""
+        `parent` says how many, and `spellings` has the choices. With `quads`, a longer array's first 16 bytes
+        are a member of their own. With `seconded`, the first few are a second base's (`<T>_<offset>`): what it
+        sets comes before the vtables' addresses. With `nearer`, the class itself has the other interfaces,
+        not its parent."""
         from .emit import Decls
         out = []
         more = []
@@ -239,9 +251,19 @@ class Creators:
                 out.append(f"class {more[-1]} {{\npublic:\n" + "".join(f"    virtual void vf{o:x}_{k}();\n" for k in range(n)) + "};")
         first = dict(self.env.groups.get(above, ())).get(0, 0)
         added = [f"virtual void vf{k + first}();" for k in range(dict(self.env.groups.get(group, ())).get(0, 0) - first)]
+        if self.opts.get("quads"):
+            fields = [y for i, x in enumerate(fields) for y in (quads(x, self.opts["quads"]) if i < 2 else [x])]
         k = self.opts.get("parent", 0 if added else None)
         self.spellings = [{"parent": i} for i in (*([None] if added else []), *range(len(fields) + 1)) if i != k][:60]
         self.spellings += [{**x, "arrays": True} for x in ({"parent": k}, *self.spellings) if size is not None]
+        if size is not None and not self.opts.get("quads"):
+            first = next((i for i, x in enumerate(fields[:2]) if not x.startswith("u8 _")), 0)
+            self.spellings += [{"quads": n, **x, **y} for y in ({}, {"arrays": True}) for i in (first + 1, 5, None) for n in (16, 8, 24, 2) if any(len(quads(x, n)) > 1 for x in fields[:2])
+                               for x in ({} if i is None else {"parent": i},)]
+        if size is not None and more and not self.opts.get("nearer"):
+            self.spellings += [{"nearer": True, "parent": i} for i in range(min(len(fields), 4) + 1)]
+        if size is not None and not added and fields:
+            self.spellings += [{"seconded": i} for i in range(1, min(len(fields), 5))]
         self.spellings += [{"body": True}] if size is not None else []
 
         def written(nm, base, bases, inside):
@@ -253,11 +275,25 @@ class Creators:
         body = [y for y in map(assigned, fields) if y] if self.opts.get("body") else []
         if self.opts.get("body"):
             k, fields = None, [re.sub(r" = .*;", ";", x) for x in fields]
+        own = [] if k is None or not self.opts.get("nearer") else more
+        if own:
+            more = []
+            if k and base == "Unk_23f4660" and (m := re.search(r" field_(\w+)", fields[0])) is not None and int(m[1], 16) > BASE_END:
+                fields, k = [f"u8 _{BASE_END:x}[{int(m[1], 16) - BASE_END:#x}];", *fields], k + 1
+            at = [o for o, _ in self.env.groups[group] if o > 0x50]
+            fields = [x for x in fields if (m := re.fullmatch(r"u8 _(\w+)\[(\w+)\];", x)) is None
+                      or not any(int(m[1], 16) <= o < int(m[1], 16) + int(m[2], 16) for o in at)]
+        if k is None and (n := self.opts.get("seconded")) and not self.opts.get("body"):
+            f = fields[re.fullmatch(r"u8 _\w+\[\w+\];", fields[0]) is not None:]
+            start = int(re.search(r"field_(\w+)", f[0])[1], 16)
+            more.append(f"{cls}_{start:x}")
+            out.append(f"struct alignas({min(start & -start, 16)}) {more[-1]} {{\n" + "".join(f"    {x}\n" for x in f[:n]) + "};")
+            fields = f[n:]
         if k is None:
             out.append(written(cls, base, more, added + fields))
         else:
             out.append(written(cls + "_Parent", base, more, added + fields[:k]))
-            out.append(written(cls, cls + "_Parent", (), [x.replace(";", " override;") for x in added] + fields[k:]))
+            out.append(written(cls, cls + "_Parent", own, [x.replace(";", " override;") for x in added] + fields[k:]))
         if size is not None:
             out.append(f"static_assert(sizeof({cls}) == {size:#x}, \"{cls}\");")
         d = Decls()
