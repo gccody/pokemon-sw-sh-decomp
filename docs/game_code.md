@@ -4720,6 +4720,10 @@ References and what's made to be held by one:
 - **The thread's current allocator** (`current.py`). 1,348 functions left over inline a push on and a pop off the
   stack that `nn::os::GetTlsValue` returns, around a constructor. It is a local `Unk_2771620_Scope` in a block:
   with its count and stack written out, they are locals of the function and get other registers.
+  A look at the top of that stack with the default heap (0x710065d700) for an empty one is `Unk_2771620_Current()`, null
+  for an empty one `Unk_2771620_Top()`. Three zeros, that allocator, a zero and a `wzr` are an empty vector: with the
+  zeros before the call its constructor has no arguments, with all of them after it the allocator is a temporary
+  (`new (p) Unk_2771620_Vector(Unk_2771620_Vector::Allocator())`).
 - **New objects with their constructor inlined** (`built.py`). In that scope, what follows the call of a base's
   constructor is `new (p) T(args)`, with T's constructor in a class of its own that derives from the base. Its
   members are set in their order, whatever order the stores have. What records the allocation (8 to 0x20) comes

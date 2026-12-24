@@ -403,6 +403,14 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if v.op == "text":
                 self.name_struct(self.struct(v.a[0]), f"char[{v.imm[1]}]")
                 continue
+            if v.op == "emptied":
+                self.node(v.a[0]).ptr = self.placement = True
+                self.ambients |= {current.NOW, current.EMPTY}
+                continue
+            if v.op == "current":
+                self.node(v).ptr = True
+                self.ambients.add(v.imm)
+                continue
             if v.op == "instance":
                 self.node(v).ptr = self.instanced = True
                 continue
@@ -2164,6 +2172,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.helpers.add("Unk_Hash")
             more = "" if a[1].op == "const" and a[1].imm == BASIS else ", " + ex(a[1], "u64")[0]
             return f"Unk_Hash({ex(a[0], 'const char*')[0]}{more})", 16, "u64"
+        if op == "current":
+            ty = self.vtype(v)
+            return (f"{v.imm}()", 16, ty) if ty == "void*" else (f"reinterpret_cast<{ty}>({v.imm}())", 16, ty)
         if op == "instance":
             ty = self.vtype(v)
             return f"Unk_GetInstance<{ty[:-1]}, {v.imm:#x}>()", 16, ty
@@ -3407,6 +3418,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.cleared = True
                 out.append(("def", nm, self.types[nm], "{}", here))
                 out.append(("text", f'strcpy({nm}, "{self.env.data(v.imm[0])[1]}");', here))
+            elif k == "emptied":
+                temp = f"{current.EMPTY}::Allocator()" if s[1].imm else ""
+                out.append(("text", f"new ({self.ex(s[1].a[0], 'void*')[0]}) {current.EMPTY}({temp});", here))
             elif k == "clear":
                 self.cleared = True
                 out.append(("text", f"memset({self.ex(s[1].a[0], 'void*')[0]}, 0, {s[1].imm:#x});", here))
@@ -3854,6 +3868,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.temps_at = {}          # a statement's path -> where its temporaries are
         self.locals_ = set()        # the functions whose address isn't in the GOT
         self.agreements = {}        # (struct, slot) -> the result and parameters of its first call
+        self.ambients = set()       # the names of the functions that look the allocator up (current.py)
         self.scopes = {}            # the scopes of the thread's current allocator (current.py): their names
         self.plans = []             # the new objects whose constructors were inlined (built.py)
         self.once = set()
@@ -4936,8 +4951,13 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if self.plans:
             self.constructed_classes(d)
         d.bodies = d.bodies | self.outlines
-        if self.scopes:
-            d.bodies = {current.NAME: current.TEXT, **d.bodies}
+        if current.NOW in self.ambients:
+            t = self.env.base + current.HEAP
+            cal = self.callees.setdefault(t, (self.env.callee(t), "void*"))[0]
+        if self.scopes or self.ambients:
+            d.bodies = {nm: text.replace("HEAP()", f"{cal.name}()") if nm == current.NOW else text for nm, text in current.TOPS.items() if nm in self.ambients} | d.bodies
+            if self.scopes:
+                d.bodies = {current.NAME: current.TEXT, **d.bodies}
             t = self.env.base + current.TLS
             if self.callees.get(t, ("", "void"))[1] == "void":
                 self.callees[t] = self.env.callee(t), current.RESULT + "*"
