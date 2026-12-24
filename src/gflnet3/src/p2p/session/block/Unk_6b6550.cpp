@@ -7,6 +7,7 @@
 // messages' generated code). Placeholder names: rename once the classes are
 // known.
 #include <algorithm>
+#include <memory>
 #include <vector>
 
 #include <types.h>
@@ -16,6 +17,7 @@
 #include "gflnet3/src/p2p/Unk_23a3578.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_23a3638.h"
+#include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
 
 namespace pb = gflnet::p2p::block::pb;
@@ -44,12 +46,28 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23a34b8, field_168, 0x168);
 
-// What the block session hears about peers (its interface at +0x60): one
-// joined (0) or left (1).
-class Unk_23a3480 {
+// What the peer manager (Unk_24ba170) calls (vtable 0x71023b8fb8, its slot
+// pure), the block session's interface at +0x60: a peer joined (0) or left
+// (1).
+class Unk_23b8fb8 {
 public:
-    virtual void vf0(s32 event, u64 peer);
+    virtual void vf0(s32 event, u64 peer) = 0;
 };
+
+// A weak reference: a reference to the object's handle, and the object.
+template <class T>
+struct Unk_fefcb0_Weak {
+    Unk_fefcb0_Weak() : m_ptr(nullptr) {}
+    Unk_fefcb0_Weak(const Unk_239a418_Ref<Unk_239a418_Handle>& handle, T* ptr)
+        : m_handle(handle), m_ptr(ptr) {}
+
+    Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
+    T* m_ptr;
+};
+
+// The peer manager, and what takes a listener off its list.
+extern u64 Unk_24ba170;
+void Unk_6aeb70(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
 
 // What the block session keeps for each peer. Its members are initialised
 // (not a POD), so assigning one copies 0x1e bytes, not the tail padding.
@@ -69,7 +87,7 @@ PKMN_OFFSET_ASSERT(Unk_23a33b8_Peer, field_1d, 0x1d);
 
 // The block session (vtable 0x71023a33c8): listens to its channel and to
 // the peers coming and going.
-class Unk_23a33b8 : public Unk_239a418, public Unk_23a3480, public Unk_23a34b8_Listener {
+class Unk_23a33b8 : public Unk_239a418, public Unk_23b8fb8, public Unk_23a34b8_Listener {
 public:
     const Unk_239a418_Type* vf_type() override;
     void vf0(const pb::Result& result, u64 peer) override;
@@ -90,18 +108,45 @@ public:
     }
 
     Unk_239a418_Allocator* field_70;
-    u8 _78[0x8];
+    s32 field_78;
+    bool field_7c;
     Unk_23a34b8* field_80;  // the channel
     u8 _88[0x88];
     u8 _110[0x20];
     std::vector<Unk_23a33b8_Peer, Unk_2771620_Allocator<Unk_23a33b8_Peer>> field_130;
     u8 _160[0x8];
-    Unk_23a3638* field_168;  // the ping listener
+    std::unique_ptr<Unk_23a3638, Unk_23f4660_Deleter> field_168;  // the ping listener
 };
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_130, 0x130);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_168, 0x168);
+
+// Unk_239a418::vf2, inlined: the handle's reference.
+inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_6b6930_Handle(const Unk_23a33b8* session) {
+    return session->m_handle;
+}
+
+// A weak reference to `session` (none when it's null).
+inline Unk_fefcb0_Weak<Unk_23b8fb8> Unk_6b6930_WeakOf(Unk_23a33b8* session) {
+    if (session == nullptr)
+        return Unk_fefcb0_Weak<Unk_23b8fb8>();
+    return Unk_fefcb0_Weak<Unk_23b8fb8>(Unk_6b6930_Handle(session), session);
+}
+
+// 0x71006b6930
+void Unk_6b6930(void* a0) {
+    Unk_23a33b8* self = static_cast<Unk_23a33b8*>(a0);
+    if (u64 peers = Unk_24ba170)
+        Unk_6aeb70(peers, Unk_6b6930_WeakOf(self));
+    self->field_78 = 0;
+    self->field_7c = false;
+    self->field_130.clear();
+    if (self->field_168 != nullptr) {
+        self->field_168->Unk_6b9260();
+        self->field_168.reset();
+    }
+}
 
 // Sends each peer a Result, once.
 // 0x71006b7350

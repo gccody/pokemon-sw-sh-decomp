@@ -41,6 +41,8 @@ public:
     void vf1(const gflnet::p2p::sync::ping::pb::PingReply& pingReply, u64 peer) override;
     void vf2(const gflnet::p2p::sync::ping::pb::PingSynced& pingSynced, u64 peer) override;
 
+    ~Unk_23a3638();  // out of line (0x71006b90e0)
+
     void Unk_6b9260();
     bool Unk_6b9910(const u64& peer);
     void Unk_6b9f50(const u64& peer);
