@@ -67,7 +67,7 @@ from .nullpaths import NullPaths
 from .nullsecond import null_second
 from .order import arrange, byte_by_byte, carried
 from .blank import blanks
-from .pairs import halves_of
+from .pairs import halves_of, has_second
 from .peeled import Peeled
 from .behind import Behind
 from .selfcalls import SelfCalls
@@ -1748,8 +1748,11 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
         zeros = [v for s in x for v in s if v.op == "const" and v.imm == 0]
         self.wide = bool(zeros) and all(v.w == 8 and v.n not in self.nulled for v in zeros) and all(v.op in ("const", "callres") for s in x for v in s)
 
+        def half(v):            # x1 after a call whose result has two parts
+            return v.op == "undef" and v.imm == "x1" and v.snap is not None and has_second(self, v.snap)
+
         def junk(v, r):
-            return v.op in ("undef", "init") or v.op == "arg" and v.imm == r or v.op == "callres" or v in self.spent
+            return v.op in ("undef", "init") and not (r == "x0" and half(v)) or v.op == "arg" and v.imm == r or v.op == "callres" or v in self.spent
         x_set = any(not junk(v, "x0") for s in x for v in s)
         d_set = any(not junk(v, "d0") for s in d for v in s)
         if d_set and mode == "auto":        # what a store or a call read may only be left in the register
@@ -1774,12 +1777,12 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
 
         def whole(vals, r):
             """Whether every path leaves a value: not what its caller had in a register that isn't a parameter."""
-            return all(v.op != "undef" and (v.op != "arg" or v.imm != r or r in takes) for s in vals for v in s)
+            return all((v.op != "undef" or r == "x0" and half(v)) and (v.op != "arg" or v.imm != r or r in takes) for s in vals for v in s)
         d_ok = d_set and whole(d, "d0")
         # after a call whose result is in memory x0 holds nothing
         x_ok = x_set and whole(x, "x0") and not any(v.op == "callres" and v.a[0].sret is not None for s in x for v in s)
         if mode == "auto":
-            if x_set and (self.idle or self.env.returns_nothing(self.f.addr) or any(map(self.empty_result, set().union(*x)))):
+            if x_set and not any(map(half, set().union(*x))) and (self.idle or self.env.returns_nothing(self.f.addr) or any(map(self.empty_result, set().union(*x)))):
                 x_set = x_ok = False        # left over
             if d_ok and (kept or not x_set or self.only_returned(d, x, junk)):
                 self.ret = "d0"

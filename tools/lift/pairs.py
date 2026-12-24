@@ -64,17 +64,26 @@ def named(shape, c) -> str:
     return t if t.isidentifier() and ws and not set(ws) & {"f32", "f64"} else ""
 
 
+def has_second(shape, c) -> bool:
+    """Whether the result of the call c is known to have a second part, in x1."""
+    return c.op == "call" and c.sret is None and not c.snap and bool(named(shape, c) or shape.env.second(c.imm))
+
+
 def halves_of(shape):
     """The results of calls that are read in x0 and x1, as members of one struct."""
     found = False
+    returned = [b.term[1] for b in shape.f.blocks if b.term[0] == "ret" and len(b.term) > 1]
+
+    def read(v):
+        return v.op == "undef" and v.imm == "x1" and v.snap is not None and (v.uses or any(v is r for r in returned))
     for c in [v for v in shape.all if v.op == "call"]:
         first = [r for r in shape.callres(c) if not r.fp]
-        both = [*first, *[u for u in shape.all if u.op == "undef" and u.imm == "x1" and u.snap is c and u.uses]]
+        both = [*first, *[u for u in shape.all if read(u) and u.snap is c]]
         if both and (t := named(shape, c)):
             whole = members(c, both, first)
             whole.vt = t
             found = True
-    for v in [v for v in shape.all if v.op == "undef" and v.imm == "x1" and v.snap is not None and v.uses]:
+    for v in filter(read, list(shape.all)):
         c = v.snap
         if c.op != "call" or c.sret is not None or (
                 not shape.env.second(c.imm) if not c.snap else any(u.op == "call" and u.imm and u.a.index(v) == 1 for u in v.uses)):
