@@ -337,6 +337,7 @@ VARIANTS = [
     {"counted": "u64"},
     {"dos": False},
     {"math": False},
+    {"waits": False},
     {"keys": False},
     {"fulls": False},
     {"keys": "chain"},

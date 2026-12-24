@@ -6138,6 +6138,60 @@ def test_vector_math_by_the_games_inline_functions():
     assert "vrsqrteq_f32" in lift(words, ["void*", "void*"], {"ret": "void", "math": False})[1]
 
 
+class Constants(Env):
+    """With data in .rodata, at BASE + 0x9000."""
+    def __init__(self, data, *a, **k):
+        super().__init__(*a, **k)
+        self.img = bytes(0x9000) + data
+
+    def is_rodata(self, a):
+        return a - BASE >= 0x9000
+
+    def float_at(self, a, w):
+        return struct.unpack_from("<f" if w == 4 else "<d", self.img, a - BASE)[0]
+
+
+def test_rows_of_a_rotations_matrix():
+    # u64 v = self->field_20; self->field_20 = a1; Unk_Rows r = Unk_RowsOf(self->field_0, self->field_10); ... self->field_20 = v & -13 | 4;
+    words = [0x90000048, 0x90000049, 0x3DC00101, 0xAD400007, 0x90000048, 0xFD400D03, 0x90000048, 0xFD400922, 0x90000049, 0x4E211CE1, 0xFD401105, 0xFD401524,
+             0x90000049, 0xFD401926, 0x90000049, 0x2E012030, 0x0E020022, 0x0E050025, 0x0E040024, 0x6E180450, 0x0E030023, 0x6E180445, 0x0E060022, 0x6E180483,
+             0x90000048, 0x6E180482, 0xFD401D26, 0x6E21DCA1, 0x3DC01105, 0x4FA79842, 0x90000048, 0x4E21D421, 0x90000049, 0x6E30DE04, 0x4E22D442, 0x4E22D430,
+             0x4EA2D431, 0xFD402901, 0x6E23DC62, 0x90000048, 0x4E24D483, 0xFD402D24, 0x4E22D442, 0x90000049, 0x0E012201, 0x4E23D442, 0xFD403103, 0x4EA2D4B2,
+             0x90000048, 0x0E032203, 0xFD403522, 0x0E042205, 0x90000049, 0xFD403D27, 0x0E062213, 0x6E180465, 0x6E180433, 0xFD403901, 0x90000048, 0xFD404106,
+             0x90000048, 0x0E062243, 0xFD404506, 0x90000048, 0xFD404910, 0x4EB21E44, 0x0E022082, 0xF9401008, 0x0E062246, 0xF9001001, 0x927CF508, 0x0E012081,
+             0xB27E0108, 0x0E072087, 0xF9001008, 0x0E102084, 0x6E180422, 0x6E1804C3, 0x6E180487, 0x4F809042, 0x4F809861, 0x4FA090E0, 0x3D800C02, 0xAD020400,
+             0xD65F03C0]
+    data = bytes.fromhex(
+        "ffffffffffffffffffffffff00000000000102030c0d0e0f08090a0b08090a0b0405060708090a0b040506070c0d0e0f08090a0b0001020308090a0b"
+        "141516170000803f0000803f0000803f000000001c1d1e1f1c1d1e1f0001020318191a1b10111213040506070001020310111213141516170c0d0e0f"
+        "18191a1b04050607101112131415161708090a0b0c0d0e0f1c1d1e1f0c0d0e0f")
+    env = Constants(data, Sig("Unk_1000", ["void*", "u64"]))
+    f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+    decls, func = Emitter(f, env, {}).run()
+    assert re.search(r"Unk_Rows (\w+) = Unk_RowsOf\(self->field_0, self->field_10\);", func) and "vtbl" not in func
+    assert [m for m in re.findall(r"self->field_(\w+) = ", func)] == ["20", "30", "40", "50", "20"]     # the second flag's store last
+
+
+def test_what_is_read_after_a_products_arguments():
+    # float32x4_t r = Unk_2000(); float32x4_t v = Unk_Multiply(self->field_0, r); self->field_20 = self->field_10 + v;
+    words = [0xF81E0FF3, 0xA9017BFD, 0x910043FD, 0xAA0003F3, 0x940003FC, 0x90000048, 0xFD400102, 0x90000048, 0xAD401261, 0xFD400505, 0x90000048, 0x0E020003,
+             0xFD400907, 0x90000048, 0xFD400D12, 0x6E180463, 0x0E070010, 0x0E050006, 0x4EB01E11, 0x0E020022, 0x0E120032, 0x6E180642, 0x6E180411, 0x90000048,
+             0x6E1804C0, 0x6E180606, 0x6E23DC23, 0x6E22DC00, 0x0E050022, 0x0E070025, 0xFD401107, 0x90000048, 0xFD401512, 0x90000048, 0x0E070027, 0x6E180421,
+             0x0E120021, 0x6E1804E5, 0x6E180422, 0x3DC00D01, 0x4E20CC23, 0x6E22DE22, 0x4E22CC23, 0x4EA5CCC3, 0x4E23D480, 0x3D800A60, 0xA9417BFD, 0xF84207F3,
+             0xD65F03C0]
+    data = bytes.fromhex(
+        "0c0d0e0f0c0d0e0f08090a0b000102030405060708090a0b0c0d0e0f000102030001020308090a0b04050607040506070000803f0000803f0000803f"
+        "000080bf")
+    env = Constants(data, Sig("Unk_1000", ["void*"]), callees={CALLEE: Sig("Unk_2000", [], ret="float32x4_t")})
+
+    def lifted(opts):
+        return Emitter(Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run(), env, opts).run()[1]
+    func = lifted({"ret": "void"})
+    assert re.search(r"float32x4_t (\w+) = Unk_2000\(\);\n    float32x4_t (\w+) = Unk_Multiply\(self->field_0, \1\);\n"
+                     r"    self->field_20 = self->field_10 \+ \2;", func)
+    assert "self->field_10 + Unk_Multiply(" in lifted({"ret": "void", "waits": False})
+
+
 def test_vector_of_structs_read_by_a_pointer_past_its_element():
     # for (const P* p : *flatbuffers::GetRoot<T>(a)->field_4()) { if (p->b == k) return p->c; } return 0;
     # clang's pointer starts at the member c, and it counts down to 0

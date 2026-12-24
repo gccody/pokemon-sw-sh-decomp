@@ -74,7 +74,7 @@ from .selfcalls import SelfCalls
 from .refs import Refs
 from .reroll import Reroll
 from .results import Results
-from .rotations import rotations
+from .rotations import far_stores, loads_after, rotations
 from .safebool import safe_bools
 from .scalars import scalars
 from .slots import Slots
@@ -141,7 +141,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "met": True, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "ambient": True, "emptied": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "ambient": True, "emptied": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "waits": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -1374,7 +1374,8 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                         last = min(len(keep), fewer[c.pc][bank == "d"])
                     self.could[c.pc] = (*self.could.get(c.pc, ()), len(keep))
                     out[bank] = keep[:last]
-                    if bank == "d" and last and all(v.w == 16 and v.op not in ("arg", "phi") and self.read_elsewhere(v, c) for v in keep[:last]):
+                    if bank == "d" and any(v.w == 16 for v in keep[:last]) and all(
+                            v.w >= 8 and v.op not in ("arg", "phi") and (v.op == "fconst" or self.read_elsewhere(v, c)) for v in keep[:last]):
                         out[bank] = []          # what a computation before the call left in the registers
                 c.a = c.a[:2] + out["x"] + out["d"]
 
@@ -3082,6 +3083,8 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
         defined(self.all, self.resolve)
         if self.o["math"]:
             rotations(self)
+            far_stores(self)
+        after = loads_after(self) if self.o["waits"] else set()
         for v in self.all:          # a tst of bit 0 is a tbz's test
             if v.op == "cond" and v.imm[1] == "and" and v.imm[0] in ("eq", "ne") and v.a[1].op == "const" and v.a[1].imm == 1:
                 v.a[1].uses = [u for u in v.a[1].uses if u is not v]
@@ -3127,7 +3130,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                        and v.a[1].op == "const"} | {v.n for v in self.all if v.op == "callres" and v.a[0].n in self.lapsed} | {
                        v.n for v in self.all if v.op == "load" and v.n in self.lapsed}
         self.ahead = argblocks.before(self)
-        self.pinned |= self.ahead | self.members_first
+        self.pinned |= self.ahead | self.members_first | after
         if self.o["wide"]:
             self.early_conversions()
         self.two_ends = False

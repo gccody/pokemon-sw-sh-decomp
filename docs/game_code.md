@@ -5060,6 +5060,12 @@ References and what's made to be held by one:
 - **Vector math** (`tools/lift/rotations.py`, `{"math": True}`). Sums of lanes, lengths, normalisation and products of
   quaternions are inline functions in `src/gflib3/Unk_VectorMath.h`: written out, their operations come in the order that
   clang scheduled them in. A normalised vector is computed before the branch that MachineSink moved it past.
+  `Unk_RowsOf(q, scale)` is a rotation's matrix, each row times a lane of the scale: 60 or so functions update an
+  object's matrix that way when its flag says so (`if (p->field_c0) { p->field_c0 = false; ... }`). The matrix is computed
+  before the position is loaded. Two stores to one field with only such math between them (`flags |= 4;` ... `flags &= ~8;`)
+  were a hundred instructions apart, or clang would have dropped the first: the second goes behind the math.
+  What a statement adds to a product after its arguments were computed was read after them, so the product gets a
+  statement (off with `{"waits": False}`).
 
 - **Names compared** (`tools/lift/equals.py`, off with `{"equals": False}`). The loop over two
   names of a fixed size has three ways out. Written in place, clang counts its
