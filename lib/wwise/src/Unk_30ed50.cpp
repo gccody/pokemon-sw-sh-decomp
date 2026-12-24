@@ -149,13 +149,13 @@ u32 Unk_237cbc8::vf71(Unk_NodeArg71* a1) {
     return 1;
 }
 
-u32 Unk_35c1b0(Unk_35b620* self);
+u32 Unk_35c1b0(Unk_35b620* self, u32 id);
 u32 Unk_382d00(u32 a0);
 u32 Unk_382d80(u32 a0);
 
-u32 Unk_237cbc8::vf83(u64, bool a2) {
+u32 Unk_237cbc8::vf83(u64 id, bool a2) {
     if (field_108 != 0 && field_110.field_0 == 1) {
-        u32 result = Unk_35c1b0(&field_110);
+        u32 result = Unk_35c1b0(&field_110, static_cast<u32>(id));
         if (result != 0) {
             if (a2)
                 return Unk_382d00(result);
