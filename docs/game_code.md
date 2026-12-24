@@ -4761,8 +4761,17 @@ References and what's made to be held by one:
   `Unk_<addr>_Value` with such a constructor. A static addressed with `adrp`+`add` and not through the GOT is this
   source's own (`static inline`). clang puts all of a source's own statics into one object, so such functions may
   only match when all that use its statics are in one file.
+  A static of a class with virtual functions stores its vptr first (`statics.interface`): the class is the vtable's.
+- **An object that starts with a reference** (`emit.py`'s `carriers`). Where a count is taken of what an object's
+  first word points at and the object has more members, it's a struct derived from `Unk_239a418_Ref<T>`, made by the
+  reference's constructors, or with braces around what a call returns. Members inside the first word are still refused.
 - **A table's field read as two types** (`tables.py`). The FlatBuffers table is one of two kinds, told by another
   field or by the caller: the class gets `field_6` and `field_6_u32`.
+- **Names with more in them** (`names.py`). Arrays by reference (`const char (&)[8]`), functions as template
+  arguments (`Unk_ceb0<&Unk_d510, ...>`) and libc++'s `vector::assign` of a range are parsed and declared.
+  What an area's include path lacks (NEX's headers, `std::min` in PIA) the file declares itself (`liftgen.own_new`).
+- **A type getter itself** (`emit.py`'s `type_getters`). It's inline, so it's a static member of its class with
+  `__attribute__((used))`: the copy in the executable comes from a file that calls it out of line.
 - **A jump past an object's declaration** (`dead.py`). What stands after a loop without a `break` goes, and statements
   after a block that end with a jump back into it belong to the block: the object is alive in them.
 - **The order of a constructor's statements** (`arranged.py`). Members with initialisers of their own, those of a
@@ -5006,6 +5015,12 @@ References and what's made to be held by one:
   one that counts down, the vtable's distance read ahead for the next pass (`reread`), a pointer that the loop's test
   read and its body goes on from (`together`), and the test of one field joined with the next accessor's (`part_tests`).
   A sum that clang did where the field is read, and by itself for the default, is worked out for both (`worth`).
+  Where clang made copies of all that follows a test, a store or a call among it, both ways are run side by side
+  (`tools/lift/sideways.py`) with what's known on them: a table too short for one field has none of the later ones.
+- **Arguments that a call doesn't set** (`tools/lift/leftregs.py`). The register holds what was left in it. A callee
+  that only passes it on, or never reads it, doesn't take it: the caller's option `given` says so of its name, as an
+  empty class (`Unk_Tag`) before other parameters. For one that does read it, it's a variable without a value, as is
+  a loop's variable that gets its first one in the loop (declared in front of it).
 - **Vector math** (`tools/lift/rotations.py`, `{"math": True}`). Sums of lanes, lengths, normalisation and products of
   quaternions are inline functions in `src/gflib3/Unk_VectorMath.h`: written out, their operations come in the order that
   clang scheduled them in. A normalised vector is computed before the branch that MachineSink moved it past.

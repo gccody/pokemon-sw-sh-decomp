@@ -48,13 +48,13 @@ class Strings:
         """offset in the frame -> the slot, of each string that is dropped: what a call returns is one when its name
         says so, or when one of the class's functions is called on it."""
         self.strings = {x.n: STRING for b in self.f.blocks for v in b.ops if v.op == "call" and (cal := self.callee_of(v)) is not None
-                        and cal.cls == STRING and not cal.static and (x := self.resolve(v.a[0])).op == "local"}
+                        and cal.cls == STRING and not cal.static and (x := self.resolve(v.a[0])).op == "local"} | self.nex_ends
         ends = {self.resolve(v.a[0]).n for b in self.f.blocks for v in b.ops if v.op == "release"}
         slots, kinds = {}, {}
         for v in [v for b in self.f.blocks for v in b.ops]:
             if (x := self.string_slot(v)) is not None and x.n in ends:
                 slots[x.n] = x
-                kinds[x.n] = self.constructs(v) or self.copies(v) if v.sret is None else self.callee_of(v).ret or STRING
+                kinds[x.n] = self.constructs(v) or self.copies(v) if v.sret is None else (cal := self.callee_of(v)) is not None and cal.ret or self.strings[x.n]
         self.strings = kinds        # value number -> class
         return {self.frame(x): x for x in slots.values()}
 

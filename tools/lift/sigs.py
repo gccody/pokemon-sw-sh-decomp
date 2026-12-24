@@ -216,8 +216,10 @@ def lacking(types: list[str], calls) -> set[int]:
 
 def passed(types: list[str], calls, reads) -> list[str]:
     """`types` without the last ones that neither the code reads (`reads`: its registers) nor every call
-    passes. One that comes before another is an empty class."""
+    passes, or no call does. One that comes before another is an empty class."""
     regs, without = registers(types), lacking(types, calls) - set(reads)
+    known = [c for c in calls if c[2] != ANY]           # what no call passes is read to be passed on, as it is
+    without |= {r for r in regs if r and known and all(r not in c[1] for c in known)}
     last = max((r for r in regs if r is not None and r not in without), default=-1)
     if len(regs) - regs.count(None) == 8:       # maybe more on the stack
         last = 8

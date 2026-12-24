@@ -99,6 +99,8 @@ struct Unk_ArrayIterator {
     bool operator!=(const Unk_ArrayIterator& other) const { return item != other.item; }
 };"""
 
+# A type getter that's inline in its class, where the file has no function that calls it out of line.
+USED = "__attribute__((used)) static "
 # what comes back in x0 and x1
 KIND = """inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
@@ -798,10 +800,14 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if any(a + z > b for (a, z), (b, _) in zip(at, at[1:])) or any(
                     len({self.find(t).fp for t in ts}) > 1 for ts in new.values()):
                 continue
+            old = {*s.fields}
             for ts in new.values():
                 for t in ts[1:]:
                     self.union(ts[0], t)
             s = self.sfind(s)
+            if {*s.fields} - old:           # what the elements point to is of this class too: no array of them
+                s.stride = None
+                continue
             s.fields = {key: ts[0] for key, ts in new.items()}
             s.fold, s.stride = True, k
 
@@ -1111,7 +1117,13 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     t.st = S()
                 self.hint(self.sfind(t.st), nm)
             if set(s.fields) != {(0, 8)} or s.virt:
-                raise LiftError("a reference's other fields")
+                if s.virt or s.grown or s.vt or any(0 < o + z and o < 8 for o, z in s.fields if (o, z) != (0, 8)):
+                    raise LiftError("a reference's other fields")
+                self.carriers[id(s)] = f"Unk_{self.f.addr - self.env.base:x}_Holder" + (str(len(self.carriers)) if self.carriers else "")
+
+    def carrier(self, x, ty):
+        """The class of the object at x: ty, or the one that starts with a reference (ty) and has more members."""
+        return self.carriers.get(id(self.sfind(self.struct(x))), ty)
 
     @staticmethod
     def name_struct(s, name):
@@ -1486,6 +1498,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             raise LiftError("reads a loop variable after its step")
         if v.op == "const":
             return self.const(v.imm, v.w, want)
+        if v.op == "phi" and v.n not in self.names and self.starts_unset(v):
+            self.valueless.add(self.phi_name(v)[0])
+        if v.op == "undef" and v.imm == "left" and v.n not in self.names:      # a variable that has no value yet (leftregs.py)
+            nm = self.local(v)
+            self.types[nm] = want if want in SIZE and SIZE[want] == v.w else self.vtype(v)
+            self.names[v.n] = nm, 16, self.types[nm]
         nm = self.name_of(v)
         e = nm if nm is not None else self.got(v, self.inline(v))
         if want is None:
@@ -1502,6 +1520,11 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 return f"{self.p(e, 9)} != 0", 8, "bool"
             return e
         return e
+
+    def starts_unset(self, p):
+        """Whether a loop's variable has no value yet when the loop starts, and gets one in it."""
+        return p.blk in getattr(self.shape, "headers", {}) and any(x.op == "undef" for x in p.a) and any(
+            x.op != "undef" and x is not p for x in p.a)
 
     def num(self, v, w, signed=None):
         """v as an integer operand of width w; signed True/False forces the kind."""
@@ -1600,7 +1623,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
 
     def known_field(self, s, off, size):
         """The field's name in a class that's defined as it is."""
-        if s.ref or (off, size) == (0, 8) and (s.named or "").startswith(REF):
+        if (off, size) == (0, 8) and (s.ref or (s.named or "").startswith(REF)):
             return "m_ptr"
         if s.named == STRING and self.shape.strings and (off, size) == (0, 8):
             return "m_ptr"
@@ -1616,7 +1639,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         return f"{p} {'+' if off > 0 else '-'} {abs(off):#x}"
 
     def ftype(self, s, off, size):
-        if s.ref and s.named and s.named.startswith(REF):
+        if s.ref and (off, size) == (0, 8) and s.named and s.named.startswith(REF):
             return s.named[len(REF):-1] + "*"
         if (o := rings.at(self, s, off)) is not None:
             return rings.links(self, s, o) + "*"
@@ -1774,6 +1797,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             name = f"Unk_{at - self.env.base:x}"
             self.statics[name] = statics.values(name, init, counter)
             return f"&{name}()", 15, name + "_Value*"
+        if init[0] == statics.VPTR:
+            name = f"Unk_{at - self.env.base:x}"
+            self.statics[name] = statics.interface(name, ty, init[1], counter)
+            return f"&{name}()", 15, ty + "*"
         g = self.data(counter.imm)
         if g[0] != "sym" or "::" in g[1]:
             raise LiftError("static local's counter")
@@ -2882,7 +2909,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 w = self.env.byvalue(t)
                 e = (f"{t}{{{self.cast(e, w)[0] if x.op != 'const' else e[0]}}}", 16, t)
             elif t.endswith("&"):
-                e = self.ex(x, (w[:-6] if (w := t.rstrip("&")).endswith("* const") else w.replace("const ", "")) + "*")
+                e = self.ex(x, (w[:-6] if (w := t.rstrip("&")).endswith("* const") else w if w[-1:] == "*" else w.replace("const ", "")) + "*")
                 e = (e[0][1:], 16, t) if re.fullmatch(r"&\w+", e[0]) else (f"*{self.p(e, 15)}", 15, t)
                 if t.endswith("&&"):
                     e = (f"static_cast<{t}>({e[0]})", 16, t)
@@ -3024,6 +3051,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if e[2] != want and e[2].endswith("*") and not e[2].startswith("const "):
                 return f"{REF}{e[2][:-1]}>({e[0]})"
             other = "void" if want != "void*" else "Unk_239a418"
+            self.held_root = self.held_root or other != "void"
             return f"{REF}{other}>({self.cast(e, other + '*')[0] if other != 'void' or not e[2].endswith('*') else e[0]})"
         e = self.ex(value, want)
         if value.n in self.names and e[0] == self.names[value.n][0] and self.shape.tests_other(value) and e[2].endswith("*"):
@@ -3228,7 +3256,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.mention(e, here)
                 self.where(nm, here, "def")
                 self.once.add(nm)
-                out.append(("def", nm, ty, f"\0({e})" if e else "\0", here))
+                out.append(("def", nm, self.carrier(s[1].a[0], ty), f"\0({e})" if e else "\0", here))
                 continue
             if k == "make":
                 v = s[1]
@@ -3498,6 +3526,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.mention(t[1], here)
             elif t[0] == "def":
                 self.mention(t[3], here)
+            if k in ("loop", "dowhile", "while"):       # declared in front of the loop that keeps their values
+                for nm in self.valueless:
+                    self.where(nm, here, "use")
         return out
 
     def cas(self, v, here, spin=None):
@@ -3542,7 +3573,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         s.big, s.scalar = True, False
         nm = self.object(x) if x.op in ("local", "sret") else None
         ty = self.types[nm] if nm else self.sname(s)
-        self.ret_override[c.n] = ty
+        plain = c.snap or (self.env.callee(c.imm).ret or "").startswith(REF)        # it gives the reference that the object starts with
+        whole = self.carrier(x, ty) if x.op == "local" else ty
+        self.ret_override[c.n] = ty if plain else whole
         e = self.call(c)
         self.mention(e[0], here)
         if c.n in self.shape.unused_results:
@@ -3552,7 +3585,10 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 nm = self.again(x, nm, here)
             self.where(nm, here, "def")
             self.once.add(nm)
-            return ("def", nm, ty, e[0], here)
+            if whole != ty and plain:
+                self.aggregates.add(whole)
+                return ("def", nm, whole, f"\0{{{e[0]}}}", here)
+            return ("def", nm, whole, e[0], here)
         self.placement = True
         at = self.ex(x, "void*")[0]
         self.mention(at, here)
@@ -3761,7 +3797,6 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.fb_methods, self.fb_roles, self.fb_names, self.fb_places, self.fb_order = {}, {}, {}, {}, []      # the tables' classes (tables.py)
         self.weak_statics = set()   # the classes that a static is there for each of
         self.statics = {}           # the inline functions around statics (statics.py)
-        self.own_getter = None      # this function's body, when it's one of them
         self.kinds = False
         self.starts = {}
         self.grows, self.item_texts = False, {}     # whether an array's item is added (grown.py), the classes of those not used
@@ -3781,6 +3816,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.scopes = {}            # the scopes of the thread's current allocator (current.py): their names
         self.plans = []             # the new objects whose constructors were inlined (built.py)
         self.once = set()
+        self.aggregates = set()     # those of them that are initialised with braces
+        self.carriers = {}          # structs that start with a reference and have more members -> their names
+        self.valueless = set()      # loops' variables without a first value
         self.packed = set()         # classes passed in registers
         self.bare = set()           # the types of objects declared without an initialiser
         self.comm = set()           # values whose operands come the other way round (search.py)
@@ -3957,7 +3995,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             s.big, s.scalar = True, False
             self.fret = self.sname(s)
             ret = None
-        elif sr is not None and sr.op == "sret" and (sr.uses or self.shape.memory):
+        elif sr is not None and sr.op == "sret" and (sr.uses or self.shape.memory or any(c.sret is sr for c in self.vals)):
             s = self.sfind(self.struct(sr))
             s.big, s.scalar = True, False
             self.result = self.object(sr)
@@ -4027,8 +4065,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if any(nm in cal.types for cal, _ in self.callees.values()):    # a function named like a class
                 func = re.sub(rf"(?<![\w:&])(?<!struct ){nm}(?![\w(])", "struct " + nm, func)
         d = self.declarations()
-        if self.own_getter:         # the function is itself a type getter
-            func = f"{head} {{\n{self.own_getter}\n}}\n"
+        if f"{self.sig.cls}::{self.sig.name}" in self.getters:
+            func = f"// ({self.sig.cls}::{self.sig.name}, in its class: `used`, the copy is from a TU that calls it out of line)\n"
         return d, func
 
     def typed(self, r, ty) -> bool:
@@ -4770,6 +4808,12 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                     continue
                 if s.ref or nm.startswith(REF) and nm in used:
                     d.types.add(nm)
+                    if id(s) in self.carriers:
+                        x = d.structs[self.carriers[id(s)]] = self.struct_decl(s, [])
+                        x.big, x.over = False, nm
+                        x.aggregate = self.carriers[id(s)] in self.aggregates
+                        d.types |= {t for t in (nm[len(REF):-1],) if t.isidentifier() and t != "void"}
+                        x.items.pop(0, None)
                     continue
                 if nm in used and nm.startswith("const ") and not s.fields and not s.virt and not s.sub:
                     continue        # a FlatBuffers class, of two fields
@@ -4861,6 +4905,18 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 self.callees[self.env.base + t] = self.env.callee(self.env.base + t), ret
         for t, (cal, rt) in self.callees.items():
             nr = "[[noreturn]] " if self.env.noreturn(t) else ""
+            for name, ps in cal.functions:      # what templates are made with
+                at = self.env.base + int(name[4:], 16) if re.fullmatch(r"Unk_[0-9a-f]+", name) else 0
+                ret = self.env.callee(at).ret if at - self.env.base in self.env.by_addr else None
+                d.types |= {ret} if ret and ret.isidentifier() and ret not in SIZE and ret != "void" else set()
+                d.raw[f"&{name}"] = f"{ret or 'void'} {name}({ps});"
+            if cal.decl_ret and "__is_forward_iterator" in cal.decl_ret:
+                d.includes |= {"<iterator>", "<type_traits>"}
+                own = re.search(r"is_constructible<([\w:]+),", cal.decl_ret)      # what the vector holds: complete, for the trait
+                if own and own[1] == "nn::nex::String" and own[1] not in d.structs:
+                    d.includes.add("<nn/nex/String.h>")
+                elif own and own[1].isidentifier() and own[1] not in SIZE:
+                    d.structs.setdefault(own[1], StructDecl()).whole = True
             if cal.cls:
                 continue
             if t == self.f.addr and not cal.targs:      # itself, whose address it passes on
@@ -5090,12 +5146,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 if not scope.isidentifier():
                     raise LiftError("getter in a template")
                 y = d.structs.setdefault(scope, StructDecl())
-                if key == f"{self.sig.cls}::{self.sig.name}":
-                    raise LiftError("a type getter itself")     # inline: it comes with a function that calls it
-                y.methods["Unk_GetType()"] = ("static inline " if self.opts.get("hinted") else "static ") + text
-                if key == f"{self.sig.cls}::{self.sig.name}":
-                    y.methods["Unk_GetType()"] = f"static Unk_239a418_Type* {name}();"
-                    self.own_getter = "\n".join(text.split("\n")[1:-1])
+                own = key == f"{self.sig.cls}::{self.sig.name}"     # inline: the copy is from a TU that calls it out of line
+                y.methods["Unk_GetType()"] = ("static inline " if self.opts.get("hinted") else USED if own else "static ") + text
                 if cls:
                     y.needs.add(cls)
             else:
@@ -5197,6 +5249,9 @@ class StructDecl:
         self.holes = set()      # offsets that no array of unknown members may cover
         self.rows = set()       # offsets where an array of vectors starts
         self.copied = False
+        self.whole = False      # complete, though nothing of it is known
+        self.aggregate = False  # initialised with braces: without constructors
+        self.over = None        # the reference that it starts with: a base class
         self.bare = False       # declared somewhere without an initialiser
         self.inner = set()      # the classes declared in it
         self.aligned = set()    # offsets of structs aligned to 16: of those, or 0
@@ -5220,6 +5275,10 @@ class StructDecl:
             return None
         x.nests = {**self.nests, **o.nests}
         x.aligned = self.aligned | o.aligned
+        x.whole = self.whole or o.whole
+        if self.over != o.over or self.aggregate != o.aggregate:
+            return None
+        x.over, x.aggregate = self.over, self.aggregate
         x.bare, x.inner, x.tail = self.bare or o.bare, self.inner | o.inner, self.tail or o.tail
         x.slots, x.big, x.copied = max(self.slots, o.slots), self.big or o.big, self.copied or o.copied
         if self.size and o.size and self.size != o.size:
@@ -5352,12 +5411,14 @@ class StructDecl:
             lines = self.derived(nm, offs, bases)
             return "\n".join((self.with_union(nm, lines) if self.union else lines) + asserts)
         slots = self.vt[0][1] if self.vt else self.slots
-        if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm or self.inner):
+        if not (slots or self.items or self.methods or self.size or self.inline or self.copied or self.big or "<" in nm or self.inner or self.whole):
             return f"struct {nm};"
         me = components(nm)[-1].split("<")[0]
         wide = "alignas(16) " if 0 in self.aligned and not self.vt and not self.slots and not self.size % 16 else ""
         wide += '__attribute__((visibility("hidden"))) ' * self.hidden
         lines = [f"{'template <> ' if nm.endswith('>') else ''}struct {wide}{nm} {{"]
+        if self.over:
+            lines = [f"struct {nm} : {self.over} {{"] + [f"    using {self.over}::Unk_239a418_Ref;"] * (not self.aggregate)
         lines += ["    " + t for t in sorted(self.inner)]
         lines += ["    " + t for k in range(slots) if (t := self.slot(me, k))]
         lines += ["    " + m for k, m in self.methods.items() if not (self.dtor and k == f"~{me}()")
@@ -5373,7 +5434,7 @@ class StructDecl:
                 lines.append(f"    {me}(const {me}&);")
             if f"~{me}()" not in self.methods and not self.dtor:
                 lines.append(f"    ~{me}();")
-        pos = self.members(lines, 8 if slots else 0, offs, self.size, True)
+        pos = self.members(lines, 8 if slots or self.over else 0, offs, self.size, True)
         if self.big and not self.copied and max(pos, self.size) <= 0x10:
             own = f"{me}()" in self.methods or self.inline or self.bare and any(k.startswith(me + "(") for k in self.methods)
             lines.insert(1, "\n".join([f"    {me}() {{}}"] * (not own) + [f"    {me}(const {me}&);"] * (not self.copies(me))))

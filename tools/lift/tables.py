@@ -31,6 +31,7 @@ import re
 import struct
 
 from .ir import RETS, LiftError, Val
+from .sideways import SideBySide
 
 SIGN32 = 1 << 31
 WIDE = (1 << 64) - 1
@@ -101,6 +102,10 @@ class Tables:
                     self.offsets[v.n] = x
             if not found and not any(f for _, f in self.offsets.values()):
                 return False
+            for p in [p for b in self.f.blocks for p in b.phis]:        # a vtable's length, read again on one of the ways
+                xs = [self.offsets.get(self.under(x).n) for x in p.a]
+                if xs and None not in xs and not any(f or t.key != xs[0][0].key for t, f in xs):
+                    self.offsets[p.n] = xs[0]
             self.follows = {v.n: self.address(v) for v in loads if v.imm[1:] == (4, False)}
             again = self.part_tests() or self.unsink() or self.together() or self.iterators() or self.unscale()
             if not again:
@@ -145,6 +150,14 @@ class Tables:
                 for p in [p for p in b.phis if p.w == 8 and len(p.a) > 1 and not p.fp]:
                     self.sums, self.parts = {}, {}
                     ways = [self.reads_distance(x) for x in p.a]
+                    if None not in ways and (t := self.carried(p, ways, b)) is not None:
+                        v = Val("load", [t], 8, (0, 4, True), blk=b)
+                        v.n, v.pc = p.n + 0.001, p.pc
+                        b.ops.insert(0, v)
+                        p.op, p.a, p.imm = "sub" if ways[0][1].t else "neg" if ways[0][2] < 0 else "copy", [t, v] if ways[0][1].t else [v], None
+                        b.phis.remove(p)
+                        again = True
+                        continue
                     if None in ways or len({(v.imm, self.address(v).key, r.key, k) for v, r, k in ways}) > 1 or len({v.n for v, _, _ in ways}) < 2:
                         continue
                     x, rest, k = ways[0]
@@ -159,6 +172,16 @@ class Tables:
                     b.phis.remove(p)
                     again = True
         self.sums, self.parts = {}, {}
+
+    def carried(self, p, ways, b):
+        """The phi of b whose table's vtable (`ways`: each one's) the phi p is: a pointer to one of two tables, and with it
+        the address of its vtable."""
+        for q in b.phis:
+            if q is not p and q.w == 8 and all(
+                    v.imm[0] == 0 and self.address(v).key == (t := self.total(x)).key and k == ways[0][2] and bool(r.t) == bool(ways[0][1].t)
+                    and (not r.t or k < 0 and r.key == t.key) and self.still(v, c) for (v, r, k), x, c in zip(ways, q.a, b.pred)):
+                return q
+        return None
 
     def sign(self):
         """Such a distance read as `ldrsw` on one way and `ldr w` on the other, then used as `w, sxtw`: a signed one on each."""
@@ -175,7 +198,7 @@ class Tables:
             ways = [self.resolve(x) for x in p.a]
             halves = users.get(p.n, [])
             if {(x.op, x.imm) for x in ways if x.op != "load"} or len({x.imm for x in ways}) != 2 or any(x.imm[1] != 4 for x in ways) \
-                    or any(v.op != "trunc" for v in halves) or any(u is not p for x in ways if not x.imm[2] for u in users[x.n]):
+                    or any(v.op != "trunc" for v in halves) or any(u is not p for x in ways if not x.imm[2] for u in users.get(x.n, ())):
                 continue
             if all(u.op == "sext" and u.imm == 32 and u.w == 8 for v in halves for u in users.get(v.n, [])):
                 for x in ways:
@@ -998,6 +1021,7 @@ class Tables:
     # ---- the tests
     def untest(self) -> bool:
         """The accessors' own tests, and those that clang has joined to them, go."""
+        self.prune()                # of a load that only an address was read from
         again, changed = True, False
         while again:
             again = False
@@ -1053,10 +1077,11 @@ class Tables:
             return False
         b, x = a.succ[not there], a.succ[there]
         o = next((v for v in b.ops if v.n in self.offsets and self.offsets[v.n][1] == field and self.offsets[v.n][0].key == table.key), None)
-        if o is None or b.pred != [a] or b.phis or any(v.op not in ("load", "fb") for v in b.ops):
+        if b.pred != [a] or b.phis:
             return False
         most = {("most", t[0].n): field}        # the length on that way
-        if not self.same_way(b, {o.n: 0, **most}, a, x, most):
+        if not (o is not None and all(v.op in ("load", "fb") for v in b.ops) and self.same_way(b, {o.n: 0, **most}, a, x, most)) \
+                and not self.beside(b, x, a, table, field, True):
             return False
         self.take_over(a, b, x)
         return True
@@ -1081,6 +1106,13 @@ class Tables:
 
     def present(self, a) -> bool:
         """`offset != 0`: gone where the value for an absent field takes the same way."""
+        c = self.resolve(a.term[1])
+        if c.op == "cond" and c.imm[1] == "sub" and c.imm[0] in ("eq", "ne") and self.zero(c.a[1]) and (h := self.resolve(c.a[0])).op == "fb" and h.imm[0] == "has":
+            b, x = a.succ if c.imm[0] == "ne" else a.succ[::-1]         # left over before the tests around it went
+            if b is x or b.pred != [a] or b.phis or not self.beside(b, x, a, h.a[0], h.imm[1], False):
+                return False
+            self.take_over(a, b, x)
+            return True
         t = self.field_test(a)
         if t is None or not self.offsets[t[0].n][1] or t[1] not in ("eq", "ne") or t[2]:
             return False
@@ -1094,7 +1126,10 @@ class Tables:
         if len(reads) == 1:
             g = reads[0]
             for d in self.defaults(g, x):
-                if self.same_way(b, {g.n: d, o.n: 0}, a, x, {o.n: 0}):
+                was, g.imm = g.imm, (*g.imm[:5], d) if g.imm[0] == "field" else g.imm
+                same = self.same_way(b, {g.n: d, o.n: 0}, a, x, {o.n: 0}) or self.beside(b, x, a, table, field, False)
+                g.imm = was
+                if same:
                     if g.imm[0] == "field":
                         g.imm = (*g.imm[:5], d)
                     self.take_over(a, b, x)
@@ -1165,6 +1200,14 @@ class Tables:
     def same_way(self, b, known, a, x, there=()) -> bool:
         """Whether b, with the values `known`, goes on where a goes with x (`there`) and with the same values."""
         return self.arrives(self.travel(b, None, known, True), self.travel(x, a, dict(there), False))
+
+    def beside(self, b, x, a, table, field, length) -> bool:
+        """Whether a's successors b and x are one where the table (or the sum that is its address) is too short for the
+        field (`length`), or has 0 for its offset."""
+        try:
+            return SideBySide(self, FOLDS).same(b, x, a, self.table_at(table, a) if isinstance(table, Sum) else table, field, length)
+        except LiftError:           # a table whose address nothing is
+            return False
 
     def travel(self, b, frm, known, first):
         """(the block, where it's reached from, what's known) that b leads to, past blocks that do nothing."""
@@ -1483,7 +1526,7 @@ class Accessors:
             r = self.fb_roles[id(self.struct(v.a[0]))]
             if r[0] == "string":
                 return f"{b}->c_str()", 16, "const char*"
-            return f"{b}->Data()", 16, "const u8*"
+            return f"const_cast<u8*>({b}->Data())", 16, "u8*"
         i = self.num(v.a[1], 4)
         return f"{b}->Get({i[0]})", 16, self.fb_number(*imm) if what == "item" else self.fb_result(v)
 

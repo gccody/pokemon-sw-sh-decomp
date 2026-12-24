@@ -32,6 +32,8 @@ class NexStrings:
         last = b.term[0] == "tail" and self.resolve(b.term[1]) is c
         end = Val("release", [self.resolve(v.a[0])], 8, blk=b)
         end.n, end.pc = v.n, v.pc
+        if end.a[0].op == "local":
+            self.nex_ends[end.a[0].n] = STRING
         b.ops = [end if e is v else e for e in b.ops if e is not c]
         if last:
             b.term = ("ret", None)

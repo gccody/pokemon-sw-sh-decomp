@@ -48,6 +48,7 @@ from .ir import RETS, Block, LiftError, Twice, Val
 from .ivs import Ivs
 from .literals import literals
 from .labels import Labels
+from .leftregs import left_over
 from .locks import Locks
 from .arrays import Arrays
 from .bundles import Bundles
@@ -169,6 +170,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         self.name_copies = set()
         self.hashed_objects = {}         # -> their class
         self.unnamed = False        # whether references are passed where a name says `void*`
+        self.nex_ends = {}          # those that a string of NEX's is dropped in (nexstrings.py)
         self.strings = {}           # the stack slots of strings -> their class (strings.py)
         self.lapsed = {}             # the calls whose statements such a name's life ends with -> where it does
         self.counts = False         # whether some reference is an object
@@ -487,7 +489,10 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         if len(stores) != 1 or len(stores[0].a) != 2 or stores[0].imm[:2] != (0, 8) or self.address_of(stores[0].a[0]) != at:
             return False
         key = self.env.getter(at)
-        parent = self.parent(self.resolve(stores[0].a[1]), [v for v in ops if v is not stores[0]])
+        try:
+            parent = self.parent(self.resolve(stores[0].a[1]), [v for v in ops if v is not stores[0]])
+        except LiftError:
+            return False            # another static of eight bytes (statics.py)
         if self.parents.setdefault(key, parent) != parent:
             raise LiftError("getter of two parents")
         call = b.ops[-1]
@@ -1428,6 +1433,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             v.a = [self.resolve(x) for x in v.a]
             v.uses = []
             if v.sret is not None:
+                v.sret = self.resolve(v.sret)
                 visit(v.sret)
             if v.op == "phi":
                 v.blk.phis.append(v)
@@ -1803,7 +1809,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         """A result in several registers: a struct of up to four floats, doubles or vectors. What the last
         of them holds is read nowhere else."""
         got = [[leaves(getattr(b, r), set()) for b in rets] for r in RETS[2:]]
-        work, seen, used = [*self.f.vals(), *(getattr(b, r) for b in rets for r in RETS)], set(), set()
+        work, seen, used = [*self.f.vals(), *(getattr(b, r) for b in rets for r in RETS if hasattr(b, r))], set(), set()
         while work:
             v = self.resolve(work.pop())
             if v.n not in seen:
@@ -2633,7 +2639,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                     p = position(us[0]) if us[0].op != "call" else (us[0].blk, us[0].n)
                     later = self.later_operands(v) if self.o["operands"] and p == (v.blk, end) else ()
                     ok = p is not None and p[0] is v.blk and not any(
-                        v.n < e.n < p[1] and e.n not in later and not (self.o["sink"] and self.disjoint(e, v)) for e in effects[v.blk])
+                        v.n < e.n < p[1] and e.n not in later and not (self.o["sink"] and self.disjoint(e, v)) for e in effects.get(v.blk, ()))
                     if ok and self.o["order"]:
                         # not past another load that has a name: the scheduler keeps their order
                         ok = not any(v.n < e.n < p[1] and e.op == "load" and e.n in self.mat and e.n not in first for e in v.blk.ops)
@@ -3067,10 +3073,12 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             divisions(self.all, self.resolve)
             self.clean()
         self.unset()
+        if left_over([v for v in self.all if v.op == "call"], self.env, self.resolve):
+            self.clean()
         for v in self.all:
             if v.op == "sp":
                 raise LiftError("stack address")
-            if v.op in ("undef", "init"):
+            if v.op in ("undef", "init") and v.imm != "left":
                 if any(u.op != "phi" for u in v.uses) or not v.uses:
                     raise LiftError("reads " + v.op)
         self.forced = set()
