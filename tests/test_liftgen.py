@@ -8691,3 +8691,30 @@ def test_results_handed_to_their_context():
     text = "    Unk_15c95d0(static_cast<nn::nex::CallContext*>(r0), 2, *static_cast<Unk_15bbc10*>(a1), true);\n"
     assert handed(text) == text.replace("Unk_15c95d0(", "Unk_Pass(Unk_15c95d0, ")
     assert handed(handed(text)) is None and handed(text.replace("true", "false")) is None
+
+
+def test_pseudo_global_variables():
+    from lift.pseudoglobals import pseudo_globals
+    text = """void Unk_1(void* a0) {
+    Unk_2* p3;
+    if (Unk_27f3838 != 0) {
+        u32 v8 = *Unk_6a5230(Unk_27f3830);
+        if (v8 != 0) {
+            p3 = &static_cast<Unk_2*>(reinterpret_cast<Unk_3*>(&Unk_27f3b38)[v7].field_10)[v8];
+        } else {
+            p3 = VALUE;
+        }
+    } else {
+        p3 = VALUE;
+    }
+    f(p3);
+}"""
+    value = "reinterpret_cast<Unk_2*>(reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x2a8>*>(&Unk_27f3b38) + v7) + 0x18)"
+    made = "void Unk_1(void* a0) {\n    Unk_2* p3 = Unk_PseudoGlobal<Unk_2>(%s);\n    f(p3);\n}"
+    assert pseudo_globals(text.replace("VALUE", value)) == made % "reinterpret_cast<Unk_Stride<0x2a8>*>(&Unk_27f3b38) + v7"
+    one = text.replace("reinterpret_cast<Unk_3*>(&Unk_27f3b38)[v7].field_10", "Unk_27f38c0.field_10")
+    assert pseudo_globals(one.replace("VALUE", "reinterpret_cast<Unk_2*>(Unk_27f38c0.field_18)")) == made % "&Unk_27f38c0"
+    assert pseudo_globals(one.replace("VALUE", "&Unk_27f38c0.field_2c0")) == made % "reinterpret_cast<u8*>(&Unk_27f38c0) + 0x2a8"
+    # the index is read again, and two values
+    assert pseudo_globals(text.replace("VALUE", value).replace("f(p3)", "f(v8)")) is None
+    assert pseudo_globals(text.replace("VALUE", value, 1).replace("VALUE", "p4")) is None
