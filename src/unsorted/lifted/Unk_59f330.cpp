@@ -1,19 +1,30 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
 struct Unk_59f510_T;
 struct Unk_59fe00_T;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -53,7 +64,9 @@ struct Unk_239a418_Ref {
 struct Unk_59f330_Table;
 struct Unk_59f330_Table_c;
 struct Unk_59f330_Table_c : flatbuffers::Table {
-    const flatbuffers::Vector<flatbuffers::Offset<void>>* field_4() const { return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<void>>*>(4); }
+    const flatbuffers::Vector<flatbuffers::Offset<void>>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<void>>*>(4);
+    }
 };
 struct Unk_59f330_Table : flatbuffers::Table {
     const Unk_59f330_Table_c* field_c() const { return GetPointer<const Unk_59f330_Table_c*>(12); }
@@ -77,7 +90,8 @@ PKMN_OFFSET_ASSERT(Unk_59f330_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_59f330_Self, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_59f330_Self, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_59f330_Self, field_30, 0x30);
-template <> struct std::__1::vector<Unk_59f510_T, Unk_2771620_Allocator<Unk_59f510_T>> {
+template <>
+struct std::__1::vector<Unk_59f510_T, Unk_2771620_Allocator<Unk_59f510_T>> {
     u64 reserve(u64);
 };
 struct Unk_59f330_Local80_20;
@@ -116,12 +130,18 @@ struct Unk_59f330_Local80_20 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_59f330_Local80_20, field_48, 0x48);
-template <> struct std::__1::vector<Unk_59fe00_T, Unk_2771620_Allocator<Unk_59fe00_T>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_59fe00_T, Unk_2771620_Allocator<Unk_59fe00_T>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
 };
 extern u32 Unk_2771620;
 void Unk_5a04c0(void*, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -150,7 +170,8 @@ Unk_59f330_Self* Unk_59f330(Unk_59f330_Self* a0, u64 a1, void* a2) {
             Unk_59f330_Self_18* p3 = p2 - 1;
             Unk_59f330_Local80_20* p4 = p3->field_20;
             if (p4 != nullptr) {
-                Unk_59f330_Self* r0 = reinterpret_cast<Unk_59f330_Local80_20_48*>(&p4->field_48)->vf3();
+                Unk_59f330_Self* r0 =
+                    reinterpret_cast<Unk_59f330_Local80_20_48*>(&p4->field_48)->vf3();
                 p3->field_20 = nullptr;
                 p5 = r0;
             } else {
@@ -169,8 +190,11 @@ Unk_59f330_Self* Unk_59f330(Unk_59f330_Self* a0, u64 a1, void* a2) {
     if (static_cast<const Unk_59f330_Table*>(a2)->CheckField(0xc) == 0) {
         return p6;
     }
-    const flatbuffers::Vector<flatbuffers::Offset<void>>* p7 = static_cast<const Unk_59f330_Table*>(a2)->field_c()->field_4();
-    u64 r1 = reinterpret_cast<std::__1::vector<Unk_59f510_T, Unk_2771620_Allocator<Unk_59f510_T>>*>(&a0->field_18)->reserve(static_cast<u64>(p7->size()));
+    const flatbuffers::Vector<flatbuffers::Offset<void>>* p7 =
+        static_cast<const Unk_59f330_Table*>(a2)->field_c()->field_4();
+    u64 r1 = reinterpret_cast<std::__1::vector<Unk_59f510_T, Unk_2771620_Allocator<Unk_59f510_T>>*>(
+                 &a0->field_18)
+                 ->reserve(static_cast<u64>(p7->size()));
     if (p7->size() != 0) {
         u32 v0 = 0;
         u64 v1;
@@ -192,11 +216,18 @@ Unk_59f330_Self* Unk_59f330(Unk_59f330_Self* a0, u64 a1, void* a2) {
                 }
                 ++a0->field_20;
             } else {
-                reinterpret_cast<std::__1::vector<Unk_59fe00_T, Unk_2771620_Allocator<Unk_59fe00_T>>*>(reinterpret_cast<std::__1::vector<Unk_59f510_T, Unk_2771620_Allocator<Unk_59f510_T>>*>(&a0->field_18))->__push_back_slow_path<Unk_59fe00_T>(static_cast<Unk_59fe00_T&&>(*reinterpret_cast<Unk_59fe00_T*>(&l0)));
+                reinterpret_cast<
+                    std::__1::vector<Unk_59fe00_T, Unk_2771620_Allocator<Unk_59fe00_T>>*>(
+                    reinterpret_cast<
+                        std::__1::vector<Unk_59f510_T, Unk_2771620_Allocator<Unk_59f510_T>>*>(
+                        &a0->field_18))
+                    ->__push_back_slow_path<Unk_59fe00_T>(
+                        static_cast<Unk_59fe00_T&&>(*reinterpret_cast<Unk_59fe00_T*>(&l0)));
             }
             Unk_59f330_Local80_20* p10 = l0.field_20;
             if (p10 != nullptr) {
-                u64 r2 = reinterpret_cast<u64>(reinterpret_cast<Unk_59f330_Local80_20_48*>(&p10->field_48)->vf3());
+                u64 r2 = reinterpret_cast<u64>(
+                    reinterpret_cast<Unk_59f330_Local80_20_48*>(&p10->field_48)->vf3());
                 l0.field_20 = nullptr;
                 v1 = r2;
             } else {
