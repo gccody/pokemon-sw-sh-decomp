@@ -5433,6 +5433,13 @@ References and what's made to be held by one:
   that error as `.at(0)`, and `False` turns it off.
 - **Objects that outlive the call that reads them** (`unscoped` in `tools/lift/spelled.py`): `Name l0("..."); s32 r = Find(items, l0);`
   with its destructor at the end of everything rather than right after the call, so what follows is in its scope.
+- **Literals with their hashes** (`tools/lift/namedliterals.py`, off with `{"namedliterals": False}`). The object that 0x71005cfad0
+  makes a name of is a temporary, `Unk_5cfad0_Literal("PM_G").Unk_5cfad0()`: it lies below the name in the frame, and
+  `stp x8, x9, [sp, #8]` stores its hash and text at once. A local that's filled member by member lies above it.
+  `{"namedliterals": "passed"}` does the same for literals that are passed by reference.
+  A literal of up to three characters is told from other data by its hash (`Labels.short_texts`).
+- **Objects of one expression** (`at_once` in `tools/lift/spelled.py`): `a = Find(items, name.Get())->b;` drops what `Find` returned
+  only after the assignment, then the name.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As
   a `u8` the call would convert it.
 - **NEX's station URLs** (`tools/lift/stationurls.py`, off with `{"urls": False}`; `lib/nex/include/nn/nex/StationURL.h`).

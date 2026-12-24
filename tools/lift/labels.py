@@ -71,6 +71,7 @@ class Labels:
         """Every name built from a literal, as one effect."""
         self.labelled = {}          # frame offset -> the slot
         self.shown = self.kept_addresses()
+        self.short_texts()
         for _ in range(8):
             if not self.split_names():
                 break
@@ -85,6 +86,19 @@ class Labels:
         if self.labelled or any(v.op == "call" and v.sret is not None and not v.snap and self.env.returned(v.imm) == NAME
                                 for b in self.f.blocks for v in b.ops):
             self.returned_names()
+
+    def short_texts(self):
+        """Literals of up to three characters (`"ID"`), which don't tell themselves from other data: their hashes, which are
+        stored before their addresses, do."""
+        for b in self.f.blocks:
+            words = {(self.resolve(v.a[0]).n, v.imm[0]): self.resolve(v.a[1]) for v in b.ops if v.op == "store" and v.imm[1] == 8 and len(v.a) == 2}
+            for (of, at), x in words.items():
+                h = words.get((of, at - 8))
+                if x.op != "addr" or h is None or h.op != "const" or not self.env.is_rodata(x.imm):
+                    continue
+                raw = self.env.img[max(x.imm - self.env.base, 0):][:4].split(b"\0")[0]
+                if 0 < len(raw) < 4 and fnv(raw) == h.imm:
+                    self.env.formats.add(x.imm)
 
     def kept_addresses(self):
         """The slots whose addresses are stored somewhere."""

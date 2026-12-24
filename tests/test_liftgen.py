@@ -22,7 +22,7 @@ from lift.oneexit import oneexit
 from lift.owned import owned
 from lift.fulls import fulls
 from lift.keys import keyed
-from lift.labels import fnv
+from lift.labels import Labels, fnv
 from lift.posts import posts
 from lift.twice import twice
 from lift.uniform import with_uniform
@@ -52,6 +52,7 @@ from lift.bytefields import with_bytes
 from lift.grown import existing
 from lift.checked import with_checks
 from lift.lowresults import with_low_results
+from lift.namedliterals import with_named_literals
 from lift.made import with_made
 from lift.randoms import with_random
 from lift.setbytes import set_bytes
@@ -9309,3 +9310,56 @@ def test_members_a_creator_sets_in_parts():
     assert text.index("field_5d0[0x4]") < text.index("class alignas(16) Unk_40 :") < text.index("field_5e0[0x4]")
     text = Stub(nearer=True, parent=1).created("Unk_80", 0x80, 0x600, ["u8 field_5d0[0x11] = {};", "u8 _5e1[0xf];", "u64 field_5f0 = 0;"], MAKE % CREATE)[0].raw["Unk_80"]
     assert "Unk_80 : public Unk_80_Parent, public Unk_80_5e8 {" in text and "    u8 _5cb[0x5];\n    u8 field_5d0[0x11] = {};\n};" in text and "_5e1" not in text
+
+
+def test_literals_made_where_they_are_used():
+    def filled(text, at="    "):
+        return f"{at}l0.field_0 = {fnv(text.encode()):#x};\n{at}l0.field_8 = \"{text}\";\n{at}l0.field_10 = {len(text)};\n"
+    decls = Decls()
+    decls.raw["Unk_5cfaf0_Name"] = "struct Unk_5cfaf0_Name {};"
+    x = decls.structs["Unk_5cfad0_Literal"] = StructDecl()
+    x.methods = {"Unk_5cfad0() const": "Unk_5cfaf0_Name Unk_5cfad0() const;"}
+    x.items = {0: (8, "u64 field_0"), 8: (8, "const char* field_8"), 0x10: (8, "u64 field_10")}
+    func = "void Unk_1(void* a0) {\n    Unk_5cfad0_Literal l0;\n" + filled("PM_G") + "    f(a0, (&l0)->Unk_5cfad0());\n%s}\n"
+    d, new = with_named_literals(decls, func % "")
+    assert new == 'void Unk_1(void* a0) {\n    f(a0, Unk_5cfad0_Literal("PM_G").Unk_5cfad0());\n}\n'
+    assert "Unk_5cfad0_Literal" in d.raw and "Unk_5cfad0_Literal" not in d.structs and "Unk_5cfad0_Literal" in decls.structs
+    again = with_named_literals(decls, func % (filled("Off") + "    g((&l0)->Unk_5cfad0());\n"))[1]
+    assert '    g(Unk_5cfad0_Literal("Off").Unk_5cfad0());\n' in again and "l0" not in again
+    assert with_named_literals(decls, func % "    g((&l0)->Unk_5cfad0());\n") is None        # one object for two calls
+    assert with_named_literals(decls, (func % "").replace("PM_G", "PM_H")) is None           # not its hash
+    x.items[0x18] = (8, "u64 field_18")
+    assert with_named_literals(decls, func % "") is None
+    del x.items[0x18]
+    passed = (func % "").replace("Unk_5cfad0_Literal l0", "Unk_1_Local30 l0").replace("(&l0)->Unk_5cfad0()", "*reinterpret_cast<Unk_5cfad0_Literal*>(&l0)")
+    assert '    f(a0, Unk_5cfad0_Literal("PM_G"));\n' in with_named_literals(Decls(), passed, True)[1]
+    assert with_named_literals(Decls(), passed) is None
+
+
+def test_objects_of_one_expression():
+    text = """    {
+        Unk_5cfaf0_Name l0 = p0->Unk_1();
+        Unk_239a418_Ref<Unk_2> l1 = Unk_3(self, l0, Unk_4());
+        Unk_Assign(self->field_8, Unk_5(l1.m_ptr->field_60));
+    }
+    Unk_6(self);
+"""
+    assert spelled(text, "at_once") == """    Unk_Assign(self->field_8, Unk_5(Unk_3(self, p0->Unk_1(), Unk_4()).m_ptr->field_60));
+    Unk_6(self);
+"""
+    assert "at_once" in spellings(text)
+    held = text.replace("Unk_4()", "&l0")          # its address is taken
+    assert "l0 = p0->Unk_1();" in spelled(held, "at_once")
+
+
+def test_short_literal_told_by_its_hash():
+    def told(data, text=b"ID"):
+        base, start = SimpleNamespace(op="local", n=1, a=()), 0x7100000000
+        value = SimpleNamespace(op="const", n=2, a=(), imm=fnv(text))
+        address = SimpleNamespace(op="addr", n=3, a=(), imm=start + 4)
+        stores = [SimpleNamespace(op="store", n=4, a=(base, value), imm=(0x18, 8)), SimpleNamespace(op="store", n=5, a=(base, address), imm=(0x20, 8))]
+        env = SimpleNamespace(img=b"\0\0\0\0" + data + b"\0\0\0\0", base=start, formats=set(), is_rodata=lambda a: True)
+        Labels.short_texts(SimpleNamespace(f=SimpleNamespace(blocks=[SimpleNamespace(ops=stores)]), env=env, resolve=lambda v: v))
+        return env.formats
+    assert told(b"ID") == {0x7100000004}
+    assert told(b"IE") == set() and told(b"long", b"long") == set()
