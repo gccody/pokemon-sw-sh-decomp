@@ -5399,6 +5399,8 @@ References and what's made to be held by one:
 - **NEX's pseudo-global variables** (`lift/pseudoglobals.py`, off with `{"pseudoglobals": False}`) have an instance for each context: those
   at 0x10, or the value at 0x18 without contexts and for the first one. `Unk_PseudoGlobal<T>(variable)` is the inline accessor. Its two ways to
   the value are one `return`: written out in two arms, clang makes a `csel` of the inner test. 0x71015d9560 and 0x7101609350 have it.
+- **NEX's current time** is an object that one of two functions returns (`lift/nextimes.py`, off with `{"nextimes": False}`): 0x71015bde80 with
+  the network's clock, 0x71015be030 without it. Their placeholder classes made three objects of its slot. 0x71015f99f0 reads it.
 - **Pia's log functions** are empty, but are still told flags (`lift/printouts.py`, off with `{"printouts": False}`): a temporary
   `nn::pia::Unk_1653bb0_flags`. Virtual functions of the same kind are told only 0x10000 or 0x20000.
 - **Pia's pools** (`lift/nodesums.py`). An element is freed through the object in it: the list in use gives up `object - 0x10`, and the free
