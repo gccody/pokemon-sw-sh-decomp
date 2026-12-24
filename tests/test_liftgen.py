@@ -4260,6 +4260,32 @@ def test_every_single_change_of_a_small_function_is_tried_first(monkeypatch):
     assert n == 1.0 and opts == {"mut": (("mat", 6),)} and len(set(tried)) == len(tried) == 8
 
 
+def test_code_of_a_function_kept_in_its_class(monkeypatch, tmp_path):
+    # mergeable as every member defined in its class is; without `used`, such code is another function's
+    from types import SimpleNamespace
+
+    from lift import search
+    monkeypatch.setattr(search, "front", lambda cmd, area, tmp: ["true"])
+    monkeypatch.setattr(search.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0))
+    monkeypatch.setattr(search.check, "read_object", lambda obj, src: [
+        SimpleNamespace(name="_ZN10Unk_1000001fEv", code=b"code", mergeable=True)])
+    assert search.alone("struct A { __attribute__((used)) static void f() {} };", [], "", tmp_path) == b"code"
+    assert search.alone("struct A { static void f() {} };", [], "", tmp_path) is None
+
+
+def test_x8_of_a_function_without_a_declaration_is_read_from_its_code(monkeypatch):
+    from types import SimpleNamespace
+    from lift.env import Env as Real
+    env = Real.__new__(Real)
+    env.by_addr, env._x8 = {0x40: SimpleNamespace(name="Curl_close")}, {}
+
+    def unknown(t):
+        raise LiftError("C callee Curl_close")
+    monkeypatch.setattr(env, "callee", unknown, raising=False)
+    monkeypatch.setattr(env, "reads_x8", lambda r: r == 0x40, raising=False)
+    assert env.takes_x8(BASE + 0x40)
+
+
 def test_integer_parameters_tried_with_other_types(monkeypatch):
     from types import SimpleNamespace
     env = SimpleNamespace(resizable=lambda a, plain: True, matched_callers=lambda a: [])

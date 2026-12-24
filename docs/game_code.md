@@ -4792,6 +4792,9 @@ References and what's made to be held by one:
   move constructor that takes `other.Release()`, as src/gflib3/Unk_239a418.h has it: with `other.m_ptr` and a store of
   null after it, the new reference is stored first. `Unk_New::Create<T>` shows it with references it's given.
 - **A virtual function called by its name** (`self->Base::vf7(x)`) is declared with the parameters that the call has.
+- **Members kept with `used` in a search** (`search.py`'s `alone`). A type getter that the lifter writes in its class is
+  mergeable, as every member defined there is; the search takes its code all the same. And whether a tail call hands x8
+  on is read from the callee's code when its symbol (`Curl_close`) says nothing about its result.
 - **A table's field read as two types** (`tables.py`). The FlatBuffers table is one of two kinds, told by another
   field or by the caller: the class gets `field_6` and `field_6_u32`.
 - **Names with more in them** (`names.py`). Arrays by reference (`const char (&)[8]`), functions as template
