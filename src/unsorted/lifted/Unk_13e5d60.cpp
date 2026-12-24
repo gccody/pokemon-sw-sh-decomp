@@ -114,7 +114,7 @@ struct Unk_13e5d60_Local60__20 {
 PKMN_OFFSET_ASSERT(Unk_13e5d60_Local60__20, field_48, 0x48);
 Unk_13e5d60_Local60_ Unk_8c2c10(const Unk_11069b0_String&);
 Unk_13e5d60_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_13e4800(Unk_2435f38*);
 extern void* Unk_24ba738;
 extern u8 Unk_1b14200;

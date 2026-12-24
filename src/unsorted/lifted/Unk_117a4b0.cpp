@@ -56,7 +56,7 @@ struct Unk_117a4b0_S0 {
 Unk_117a4b0_Local40 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_11061d0_set(Unk_11061d0*);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_5e26a0(Unk_239a418*);
 extern void* Unk_24ba738;
 

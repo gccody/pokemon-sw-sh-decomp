@@ -374,7 +374,7 @@ bool Unk_1308340(void*);
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_e87dd0(const char*);
 Unk_dea190_Local80 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_1307dd0_call(void*, void*, bool);
 namespace nn {
 namespace os {

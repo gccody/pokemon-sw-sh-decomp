@@ -134,7 +134,7 @@ struct Unk_AnyHolder {
     void* field_0;
     Unk_Kept field_8;
 };
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_5e26a0(Unk_239a418*);
 struct Unk_Loaded;
 struct Unk_LoadedHolder {

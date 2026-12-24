@@ -485,7 +485,7 @@ void Unk_14d3f20_set(const Unk_14d3f20*, bool);
 void Unk_b33760(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>);
 bool Unk_1308340(void*);
 Unk_14d6620_Local38 Unk_c47200(void*, u32, void*, u32, u64, u64);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_5e26a0(Unk_239a418*);
 extern void* Unk_24ba738;
 void Unk_1313580(void*, u32, void*);

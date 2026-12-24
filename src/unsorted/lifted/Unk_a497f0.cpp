@@ -1,0 +1,239 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
+#include <types.h>
+#include <new>
+#include <unordered_map>
+
+struct Unk_17e9010_Result;
+struct Unk_239a418;
+struct Unk_23c4ef0_Owner;
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
+    u32 _innerValue;
+};
+}  // namespace os
+}  // namespace nn
+struct Unk_239a418_Count {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
+    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
+}
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref() : m_ptr(nullptr) {}
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+    }
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+    }
+    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
+    template <typename U>
+    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Release() {
+        T* ptr = m_ptr;
+        m_ptr = nullptr;
+        return ptr;
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
+template <typename T, typename K>
+inline T* Unk_FindNode(void* map, const K& key) {
+    auto it = static_cast<std::unordered_map<K, u64>*>(map)->find(key);
+    return *reinterpret_cast<T**>(&it);
+}
+struct Unk_a497f0_S0;
+struct Unk_a497f0_S2;
+struct Unk_a497f0_S1 {
+    u64 _0[0x3];
+    Unk_a497f0_S2* field_18;
+};
+PKMN_OFFSET_ASSERT(Unk_a497f0_S1, field_18, 0x18);
+struct Unk_a497f0_S3 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_a497f0_S4 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual Unk_239a418_Ref<void> vf2();
+};
+struct Unk_23c2c68;
+struct Unk_a497f0_Arg1_d8 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual Unk_23c2c68* vf2(u64, u64);
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+};
+struct Unk_23c2c68 {
+    Unk_23c2c68(const Unk_239a418_Ref<Unk_239a418>&, s32);
+    u64 _0[0x1];
+    Unk_a497f0_Arg1_d8* field_8;
+    Unk_23c2c68* field_10;
+    u64 field_18;
+    u64 field_20;
+    u8 _28[0x20];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_23c2c68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23c2c68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23c2c68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23c2c68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23c2c68, field_48, 0x48);
+struct Unk_a497f0_Result_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_23c4ef0_List {
+    void Unk_142a660(Unk_239a418_Ref<Unk_239a418>, u32);
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_List, field_48, 0x48);
+struct Unk_a497f0_S2 {
+    u64 _0[0x9];
+    u64 field_48;
+    u8 _50[0x50];
+    Unk_a497f0_S4** field_a0;
+    u64 field_a8;
+};
+PKMN_OFFSET_ASSERT(Unk_a497f0_S2, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_a497f0_S2, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_a497f0_S2, field_a8, 0xa8);
+struct Unk_a497f0_Arg1_640;
+struct Unk_a497f0_Arg1 {
+    u64 _0[0x1b];
+    Unk_a497f0_Arg1_d8* field_d8;
+    u8 _e0[0x450];
+    Unk_23c4ef0_List* field_530;
+    u8 _538[0x108];
+    Unk_a497f0_Arg1_640* field_640;
+};
+PKMN_OFFSET_ASSERT(Unk_a497f0_Arg1, field_d8, 0xd8);
+PKMN_OFFSET_ASSERT(Unk_a497f0_Arg1, field_530, 0x530);
+PKMN_OFFSET_ASSERT(Unk_a497f0_Arg1, field_640, 0x640);
+struct Unk_a497f0_Arg2 {
+    u64 _0[0x2];
+    s32 field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_a497f0_Arg2, field_10, 0x10);
+struct Unk_a497f0_Arg1_640 {
+    u64 _0[0x1];
+    u8 field_8[0x8];
+};
+PKMN_OFFSET_ASSERT(Unk_a497f0_Arg1_640, field_8, 0x8);
+extern u32 Unk_2771620;
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
+struct Unk_2771620_Scope {
+    struct Stack {
+        void* items[16];
+        u64 count;
+    };
+    explicit Unk_2771620_Scope(void* allocator)
+        : m_stack(reinterpret_cast<Stack*>(nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620}))) {
+        if (m_stack->count >= 16)
+            abort();
+        m_stack->items[m_stack->count] = allocator;
+        m_stack->count++;
+    }
+    ~Unk_2771620_Scope() { m_stack->count--; }
+    Stack* m_stack;
+};
+template <class T0, class T1, class T2>
+inline void Unk_a497f0_Part(T0& p7, T1& r0, T2& l0) {
+    Unk_2771620_Scope s0(p7);
+    r0 = p7->vf2(0x90, 8);
+    if (r0 == nullptr) {
+        p7->vf23();
+    }
+    new (r0) Unk_23c2c68(Unk_239a418_Ref<Unk_239a418>(static_cast<Unk_239a418_Ref<Unk_239a418>&&>(
+                             reinterpret_cast<Unk_239a418_Ref<Unk_239a418>&>(l0))),
+                         0);
+    r0->field_8 = p7;
+    r0->field_10 = r0;
+    r0->field_18 = 0x90;
+    r0->field_20 = 8;
+}
+
+// 0x7100a497f0
+void Unk_a497f0(void* a0, Unk_23c4ef0_Owner* a1, const u64* a2) {
+    Unk_a497f0_Arg1* p1_ = reinterpret_cast<Unk_a497f0_Arg1*>(a1);
+    Unk_a497f0_Arg2* p2_ = reinterpret_cast<Unk_a497f0_Arg2*>(const_cast<u64*>(a2));
+    Unk_a497f0_Arg1_640* p0 = p1_->field_640;
+    s32 v0 = p2_->field_10;
+    if (Unk_FindNode<Unk_a497f0_S0, s32>(p0->field_8, v0) == nullptr) {
+        return;
+    }
+    Unk_a497f0_S1* p1 = Unk_FindNode<Unk_a497f0_S1, s32>(p0->field_8, v0);
+    Unk_239a418_Ref<Unk_a497f0_S2> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_a497f0_S2>&>(p1->field_18));
+    u64 v1 = p2.m_ptr->field_a8;
+    Unk_a497f0_S4** p3 = p2.m_ptr->field_a0;
+    Unk_a497f0_S4** p4 = &p3[v1];
+    Unk_a497f0_S4** p5 = p3;
+    while (p5 != p4) {
+        Unk_a497f0_S4* p6 = *p5;
+        Unk_a497f0_Arg1_d8* p7 = p1_->field_d8;
+        Unk_23c2c68* r0;
+        {
+            Unk_239a418_Ref<void> l0 = p6->vf2();
+            Unk_a497f0_Part(p7, r0, l0);
+            if (r0 != nullptr) {
+                reinterpret_cast<Unk_a497f0_Result_48*>(&r0->field_48)->vf2();
+            }
+        }
+        Unk_239a418_Ref<Unk_23c4ef0_List>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_23c4ef0_List>&>(p1_->field_530))
+            .m_ptr->Unk_142a660(Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(r0)),
+                                0x40);
+        if (r0 != nullptr) {
+            reinterpret_cast<Unk_a497f0_Result_48*>(&r0->field_48)->vf3();
+        }
+        p5 = p5 + 1;
+    }
+}

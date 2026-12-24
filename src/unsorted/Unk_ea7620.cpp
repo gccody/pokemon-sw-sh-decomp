@@ -80,7 +80,7 @@ struct Unk_ea7620_Self {
     }
 };
 Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 
 static inline s32 Unk_ea7620_FindEmpty(Unk_ea7620_Self* self) {

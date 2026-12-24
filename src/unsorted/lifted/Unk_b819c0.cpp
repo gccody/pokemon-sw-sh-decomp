@@ -115,7 +115,7 @@ struct Unk_b819c0_Local58_0 {
 PKMN_OFFSET_ASSERT(Unk_b819c0_Local58_0, field_48, 0x48);
 Unk_23f4660_Name Unk_c46830(const char* const&);
 Unk_b819c0_Local58 Unk_ec20(void*, u32, void*, u32, u64, u64);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 
 // 0x7100b819c0

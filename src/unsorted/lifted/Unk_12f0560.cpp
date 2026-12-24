@@ -270,7 +270,7 @@ extern "C" char* strncpy(char*, const char*, unsigned long);
 Unk_12f0560_Local178 Unk_76d0d0(const char*);
 Unk_5e3870 Unk_12f4990(void*, void*, void*, void*);
 Unk_12f0560_Local1b0 Unk_793480(void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern const char* Unk_236d888;
 extern Unk_239a528* Unk_24ba738;
 

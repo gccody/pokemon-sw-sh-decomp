@@ -103,7 +103,7 @@ void Unk_1133b10(void*) __attribute__((visibility("hidden")));
 void Unk_1133c00_update() __attribute__((visibility("hidden")));
 void Unk_1133c10_set(const Unk_1133c10*, Unk_1133c10*) __attribute__((visibility("hidden")));
 void Unk_1133c20_set(const Unk_1133c20*, Unk_1133c20*) __attribute__((visibility("hidden")));
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_11326a0_Locale0 Unk_96bb80(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 
