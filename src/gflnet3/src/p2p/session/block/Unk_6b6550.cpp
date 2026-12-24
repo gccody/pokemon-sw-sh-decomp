@@ -12,8 +12,10 @@
 
 #include <types.h>
 
+#include <pia/common/Unk_165e060.h>
 #include "block_data_holder.pb.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_SpanIterator.h"
 #include "gflnet3/src/p2p/Unk_23a3578.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_23a3638.h"
@@ -69,21 +71,73 @@ struct Unk_fefcb0_Weak {
 extern u64 Unk_24ba170;
 void Unk_6aeb70(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
 
-// What the block session keeps for each peer. Its members are initialised
-// (not a POD), so assigning one copies 0x1e bytes, not the tail padding.
-struct Unk_23a33b8_Peer {
-    u64 field_0 = 0;  // the peer
-    u8 _8[0x10] = {};
-    bool field_18 = false;
-    bool field_19 = false;  // it was sent a Result
-    bool field_1a = false;  // its ImReady's isReady
-    bool field_1b = false;
-    bool field_1c = false;  // a Result came
-    bool field_1d = false;  // its Result's isBlocking
+// A player's 16-byte id.
+struct Unk_23a33b8_Id {
+    bool operator==(const Unk_23a33b8_Id& other) const {
+        return field_0 == other.field_0 && field_8 == other.field_8;
+    }
+
+    u64 field_0;
+    u64 field_8;
 };
-PKMN_SIZE_ASSERT(Unk_23a33b8_Peer, 0x20);
-PKMN_OFFSET_ASSERT(Unk_23a33b8_Peer, field_1a, 0x1a);
-PKMN_OFFSET_ASSERT(Unk_23a33b8_Peer, field_1d, 0x1d);
+
+// gflib3's list of them: a pointer and a size.
+struct Unk_23a33b8_Ids {
+    typedef Unk_SpanIterator<const Unk_23a33b8_Id> Iterator;
+    Iterator begin() const { return Iterator(field_0); }
+    Iterator end() const { return Iterator(field_0 + field_8); }
+
+    Unk_23a33b8_Id* field_0;
+    u64 field_8;
+};
+
+// Pia's stations: slot 7 finds one by its peer.
+class Unk_174de50_Result {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual u64 vf7(u64 peer);
+};
+struct Unk_174de50;
+extern Unk_174de50* Unk_27fc2d8;
+Unk_174de50_Result* Unk_174de50_get(const Unk_174de50* self);
+struct Unk_27fc0a8_Type {
+    u8 _0[0xf0];
+    u64 field_f0;  // the own peer
+};
+extern Unk_27fc0a8_Type* Unk_27fc0a8;
+nn::pia::Unk_165e060 Unk_16b0030(u64 station, void* id);  // a station's id
+void Unk_6b9da0(void* listener, void* peer);              // adds a peer to the ping listener
+
+// What the block session keeps for each peer. It has a constructor (not a
+// POD), so assigning one copies 0x1e bytes, not the tail padding.
+struct Unk_6b87e0 {
+    Unk_6b87e0(u64 peer, const Unk_23a33b8_Id& id, bool arg3, bool arg4)
+        : field_0(peer),
+          field_8(id),
+          field_18(arg3),
+          field_19(false),
+          field_1a(false),
+          field_1b(arg4),
+          field_1c(false) {}
+
+    u64 field_0;  // the peer
+    Unk_23a33b8_Id field_8;
+    bool field_18;
+    bool field_19;  // it was sent a Result
+    bool field_1a;  // its ImReady's isReady
+    bool field_1b;
+    bool field_1c;  // a Result came
+    bool field_1d;  // its Result's isBlocking
+};
+PKMN_SIZE_ASSERT(Unk_6b87e0, 0x20);
+PKMN_OFFSET_ASSERT(Unk_6b87e0, field_1a, 0x1a);
+PKMN_OFFSET_ASSERT(Unk_6b87e0, field_1d, 0x1d);
 
 // The block session (vtable 0x71023a33c8): listens to its channel and to
 // the peers coming and going.
@@ -96,15 +150,18 @@ public:
 
     void Unk_6b6d70(const u64& peer, bool arg2);
     void Unk_6b7350();
+    // Keeps a peer (inlined).
+    void Unk_AddPeer(u64 peer, const Unk_23a33b8_Id& id, bool arg3, bool arg4) {
+        field_130.push_back(Unk_6b87e0(peer, id, arg3, arg4));
+    }
     // Whether a peer keeps the session from sending its Results (inlined).
     bool Unk_AnyBlocked() const {
-        for (const Unk_23a33b8_Peer& peer : field_130) {
+        for (const Unk_6b87e0& peer : field_130) {
             if (!peer.field_18 && peer.field_1c && peer.field_1d)
                 return true;
         }
-        return std::any_of(field_130.begin(), field_130.end(), [](const Unk_23a33b8_Peer& peer) {
-            return !peer.field_18 && peer.field_1b;
-        });
+        return std::any_of(field_130.begin(), field_130.end(),
+                           [](const Unk_6b87e0& peer) { return !peer.field_18 && peer.field_1b; });
     }
 
     Unk_239a418_Allocator* field_70;
@@ -112,8 +169,9 @@ public:
     bool field_7c;
     Unk_23a34b8* field_80;  // the channel
     u8 _88[0x88];
-    u8 _110[0x20];
-    std::vector<Unk_23a33b8_Peer, Unk_2771620_Allocator<Unk_23a33b8_Peer>> field_130;
+    Unk_23a33b8_Ids field_110;  // the ids of the ones to block
+    u8 _120[0x10];
+    std::vector<Unk_6b87e0, Unk_2771620_Allocator<Unk_6b87e0>> field_130;
     u8 _160[0x8];
     std::unique_ptr<Unk_23a3638, Unk_23f4660_Deleter> field_168;  // the ping listener
 };
@@ -125,6 +183,41 @@ PKMN_OFFSET_ASSERT(Unk_23a33b8, field_168, 0x168);
 // Unk_239a418::vf2, inlined: the handle's reference.
 inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_6b6930_Handle(const Unk_23a33b8* session) {
     return session->m_handle;
+}
+
+// The id of the peer's player (zero when it has none).
+inline Unk_23a33b8_Id Unk_6b6d70_IdOf(const u64& peer) {
+    if (Unk_27fc2d8 == nullptr)
+        return {};
+    Unk_174de50_Result* stations = Unk_174de50_get(Unk_27fc2d8);
+    if (stations == nullptr)
+        return {};
+    u64 station = stations->vf7(peer);
+    if (station == 0)
+        return {};
+    Unk_23a33b8_Id id;
+    if (Unk_16b0030(station, &id).m_Value != 0)
+        return {};
+    return id;
+}
+
+// 0x71006b6d70
+void Unk_23a33b8::Unk_6b6d70(const u64& peer, bool arg2) {
+    Unk_27fc0a8_Type* own = Unk_27fc0a8;
+    if (own == nullptr)
+        return;
+    Unk_23a33b8_Id id = Unk_6b6d70_IdOf(peer);
+    if (id.field_0 == 0 && id.field_8 == 0)
+        return;
+    auto it = std::find_if(field_130.begin(), field_130.end(),
+                           [&](const Unk_6b87e0& p) { return p.field_0 == peer; });
+    if (it != field_130.end())
+        return;
+    if (field_168 != nullptr)
+        Unk_6b9da0(field_168.get(), const_cast<u64*>(&peer));
+    bool blocked = own->field_f0 != peer &&
+                   std::find(field_110.begin(), field_110.end(), id) != field_110.end();
+    Unk_AddPeer(peer, id, arg2, blocked);
 }
 
 // A weak reference to `session` (none when it's null).
@@ -153,7 +246,7 @@ void Unk_6b6930(void* a0) {
 void Unk_23a33b8::Unk_6b7350() {
     if (field_80 == nullptr || Unk_AnyBlocked())
         return;
-    for (Unk_23a33b8_Peer& peer : field_130) {
+    for (Unk_6b87e0& peer : field_130) {
         if (peer.field_19)
             continue;
         Unk_6b8ad0_Message<pb::Result> message(field_70);
@@ -213,7 +306,7 @@ Unk_23a34b8::Message Unk_23a34b8::Unk_6b8e80(const pb::ImReady& imReady,
 // 0x71006b79c0
 void Unk_23a33b8::vf0(const pb::Result& result, u64 peer) {
     auto it = std::find_if(field_130.begin(), field_130.end(),
-                           [peer](const Unk_23a33b8_Peer& p) { return p.field_0 == peer; });
+                           [peer](const Unk_6b87e0& p) { return p.field_0 == peer; });
     if (it == field_130.end())
         return;
     it->field_1d = result.isblocking();
@@ -223,7 +316,7 @@ void Unk_23a33b8::vf0(const pb::Result& result, u64 peer) {
 // 0x71006b7a60
 void Unk_23a33b8::vf1(const pb::ImReady& imReady, u64 peer) {
     auto it = std::find_if(field_130.begin(), field_130.end(),
-                           [peer](const Unk_23a33b8_Peer& p) { return p.field_0 == peer; });
+                           [peer](const Unk_6b87e0& p) { return p.field_0 == peer; });
     if (it == field_130.end())
         return;
     it->field_1a = imReady.isready();
@@ -238,10 +331,9 @@ void Unk_23a33b8::vf0(s32 event, u64 peer) {
         case 1:
             if (field_168 != nullptr)
                 field_168->Unk_6b9f50(peer);
-            field_130.erase(
-                std::remove_if(field_130.begin(), field_130.end(),
-                               [&](const Unk_23a33b8_Peer& p) { return p.field_0 == peer; }),
-                field_130.end());
+            field_130.erase(std::remove_if(field_130.begin(), field_130.end(),
+                                           [&](const Unk_6b87e0& p) { return p.field_0 == peer; }),
+                            field_130.end());
             break;
     }
 }
