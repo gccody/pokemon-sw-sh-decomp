@@ -5,8 +5,10 @@
 #include <types.h>
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_98a4b0(u64);
-void Unk_98a4e0(u64);
+struct Unk_8ec680_Value;
+struct Unk_8ec6b0_Out;
+void Unk_98a4b0(u64, const Unk_8ec680_Value*);
+bool Unk_98a4e0(u64, Unk_8ec6b0_Out*);
 void Unk_98a510(u64);
 void Unk_9bbe20(u64);
 
@@ -1229,8 +1231,8 @@ public:
     virtual void vf206();
     virtual void vf207();
     virtual void vf208();
-    virtual void vf209();
-    virtual void vf210();
+    virtual void vf209(const Unk_8ec680_Value*);
+    virtual bool vf210(Unk_8ec6b0_Out*);
     virtual void vf211();
     virtual void vf212();
     virtual void vf213();
@@ -1833,13 +1835,13 @@ u32 Unk_23c0960::vf195() {
 }
 
 // 0x71009b35d0
-void Unk_23c0960::vf209() {
-    Unk_98a4b0(field_5c8);
+void Unk_23c0960::vf209(const Unk_8ec680_Value* value) {
+    Unk_98a4b0(field_5c8, value);
 }
 
 // 0x71009b35e0
-void Unk_23c0960::vf210() {
-    Unk_98a4e0(field_5c8);
+bool Unk_23c0960::vf210(Unk_8ec6b0_Out* out) {
+    return Unk_98a4e0(field_5c8, out);
 }
 
 // 0x71009b35f0

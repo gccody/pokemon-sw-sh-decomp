@@ -45,7 +45,7 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_23c81e8 {
-    void Unk_aa4680(u32, bool);
+    void Unk_aa4680(u32, u32);
     Unk_239a418_Ref<void> Unk_aa5350();
 };
 struct Unk_a87030_Local48 {

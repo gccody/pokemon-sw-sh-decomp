@@ -423,7 +423,7 @@ void Unk_1504d70(void*, u32, bool);
 void Unk_12feda0();
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
-Unk_12bed00_Self_70* Unk_12fec50(u32, u32, u32, u32);
+Unk_12bed00_Self_70* Unk_12fec50(u32, u32, u32, bool);
 bool Unk_763d50(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 bool Unk_12bd0e0(void*, u32, u32);

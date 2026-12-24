@@ -39,8 +39,6 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1b8, field_48, 0x48);
 bool Unk_135a1a0(Unk_239a418*, u64);
 u64 Unk_129eee0(u64, u32);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
-void Unk_12986e0(void*, u32);
-void Unk_1298270(void*, u32);
 
 // 0x71012985d0
 u32 Unk_12985d0(u64 a0) {
@@ -81,10 +79,4 @@ u32 Unk_12985d0(u64 a0) {
         return v1;
     }
     return v1;
-}
-
-// 0x71012994f0
-void Unk_12994f0(void* a0, u32 a1) {
-    Unk_12986e0(a0, a1);
-    Unk_1298270(a0, 1);
 }

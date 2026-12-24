@@ -6,15 +6,16 @@
 
 namespace nn {
 namespace pia {
+struct Unk_1653bb0_flags;
 namespace nex {
 class NatProbeList {
 public:
-    void vf2();
+    void vf2(const Unk_1653bb0_flags&) const;
 };
 }  // namespace nex
 }  // namespace pia
 }  // namespace nn
 
 // 0x71016cd590
-void nn::pia::nex::NatProbeList::vf2() {
+void nn::pia::nex::NatProbeList::vf2(const Unk_1653bb0_flags&) const {
 }

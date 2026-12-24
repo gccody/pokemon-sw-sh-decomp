@@ -98,6 +98,18 @@ u32 Unk_aad1b0(void*,
                u32 columns,
                u32 rows);
 u32 Unk_aad400(void*, u32 fromKind, u32 fromBox, u32 fromIndex, u32 kind, u32 box, u32 index);
+void Unk_aad520(void*,
+                u32 fromKind,
+                u32 fromBox,
+                u32 fromIndex,
+                u32 kind,
+                u32 box,
+                u32 index,
+                u32 columns,
+                u32 rows);
+bool Unk_aa8470(void*, u32 kind, u32 box, u32 index);
+// 0: a box's slot, 3: the party's.
+void Unk_ab2d40(void*, u32 kind, u32 index, u32 state, bool);
 void Unk_ab2ae0(void*, u32 kind, u32 box, u32 index);
 bool Unk_ab2b20(void*, u32 kind, u32 box, u32 index);
 void Unk_ab2050(void*, u32, u32);
@@ -111,6 +123,20 @@ void Unk_1313580(void*, u32, void*);
 void Unk_1315270(void*, u32, u32, u32);
 bool Unk_14ab2b0(u64 self, u64 key);
 void Unk_14e1a00(void* pane, bool visible);
+void Unk_14e1a30(u64 pane, bool visible);
+u64 Unk_e84310(Unk_23f4760* self, const u64& key);
+void Unk_1313e50(void*, u32, void*);
+struct Unk_1311c60;
+void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
+void Unk_67d450(Unk_239a418* object, u64* arg1, Unk_239a418* arg2);
+
+// What Unk_e7eb10 returns a reference to: a reference of its own.
+class Unk_e7eb10_Object : public Unk_239a418 {
+public:
+    Unk_239a418_Ref<Unk_239a418> field_60;
+};
+PKMN_OFFSET_ASSERT(Unk_e7eb10_Object, field_60, 0x60);
+Unk_239a418_Ref<Unk_e7eb10_Object> Unk_e7eb10(u64 owner, u32 id);
 void Unk_e833a0(Unk_23f4760* self, const char* name);
 Unk_d0c0_String Unk_a993f0(void* prefix, void* suffix);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
@@ -122,6 +148,10 @@ struct Unk_1f1fac0_Entry {
 };
 struct Unk_aa4440_Self;
 void Unk_aa4440(Unk_aa4440_Self*, void*, u32 count, u64 key, bool, bool);
+extern Unk_1f1fac0_Entry Unk_1f1fa60[] __attribute__((visibility("hidden")));
+extern Unk_1f1fac0_Entry Unk_1f1fa90[] __attribute__((visibility("hidden")));
+// The guide's messages, by what the view asks.
+extern u64 Unk_1f1fbc0[] __attribute__((visibility("hidden")));
 extern Unk_1f1fac0_Entry Unk_1f1fac0[] __attribute__((visibility("hidden")));
 extern Unk_1f1fac0_Entry Unk_1f1faf0[] __attribute__((visibility("hidden")));
 extern Unk_1f1fac0_Entry Unk_1f1fb20[] __attribute__((visibility("hidden")));
@@ -153,6 +183,13 @@ struct Unk_Slot {
     u32 box;
 };
 
+// One of the slots that are chosen.
+struct Unk_Chosen {
+    u32 kind;
+    u16 box;
+    u16 index;
+};
+
 inline u32 Unk_CurrentBox() {
     Unk_239a418_Ref<Unk_239a418> p = Unk_24ba5a8->field_90;
     Unk_239a418_Ref<Unk_239a418> boxes = Unk_24ba4e0->field_228;
@@ -169,6 +206,8 @@ inline u32 Unk_PartyCount() {
 struct Unk_View_2b0 : Unk_239a418 {
     u8 _60[0x280];
     Unk_239a418_Ref<Unk_239a418> field_2e0;
+    Unk_239a418_Ref<Unk_239a418> field_2e8;
+    Unk_239a418_Ref<Unk_239a418> field_2f0;
 };
 PKMN_OFFSET_ASSERT(Unk_View_2b0, field_2e0, 0x2e0);
 
@@ -231,7 +270,24 @@ struct Unk_View {
         Unk_1315270(summary.Get(), 0, Unk_762d70_call(pokemon), 1);
     }
 
-    u8 _0[0x100];
+    // Which of the chosen slots one is, their count if it's none.
+    u32 FindChosen(const Unk_Slot& slot) const {
+        for (u32 i = 0; i < field_6d8; ++i) {
+            const Unk_Chosen& chosen = field_6d0[i];
+            if (chosen.kind == slot.kind && chosen.box == slot.box && chosen.index == slot.index)
+                return i;
+        }
+        return field_6d8;
+    }
+
+    bool IsChosen(const Unk_Slot& slot) const { return FindChosen(slot) != field_6d8; }
+
+    u8 _0[0x60];
+    struct {
+        u8 _0[0xb0];
+        u64 field_b0;
+    }* field_60;
+    u8 _68[0x98];
     u8 field_100[0x1b0];  // the layout
     Unk_239a418_Ref<Unk_View_2b0> field_2b0;
     u8 _2b8[0x330];
@@ -242,10 +298,18 @@ struct Unk_View {
     bool field_60c;
     u8 _60d[0x7];
     u32 field_614;
-    u8 _618[0x4];
+    u32 field_618;
     u32 field_61c;
-    u8 _620[0x64];
+    bool field_620;
+    u8 _621[0x60];
+    bool field_681;
+    u8 _682[0x2];
     u32 field_684;
+    u32 field_688;
+    u32 field_68c;
+    u8 _690[0x40];
+    Unk_Chosen* field_6d0;  // the slots chosen
+    u16 field_6d8;
 };
 PKMN_OFFSET_ASSERT(Unk_View, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_View, field_2b0, 0x2b0);
@@ -254,6 +318,8 @@ PKMN_OFFSET_ASSERT(Unk_View, field_60c, 0x60c);
 PKMN_OFFSET_ASSERT(Unk_View, field_614, 0x614);
 PKMN_OFFSET_ASSERT(Unk_View, field_61c, 0x61c);
 PKMN_OFFSET_ASSERT(Unk_View, field_684, 0x684);
+PKMN_OFFSET_ASSERT(Unk_View, field_68c, 0x68c);
+PKMN_OFFSET_ASSERT(Unk_View, field_6d0, 0x6d0);
 
 }  // namespace
 
@@ -513,4 +579,167 @@ bool Unk_aab670(void* a0) {
     if (pokemon == nullptr)
         return true;
     return Unk_767950(pokemon, 2);
+}
+
+// Shows a pokemon's summary, and what the keys do meanwhile.
+static inline void Unk_ShowWithKeys(Unk_View* self, Unk_762d70* pokemon, Unk_1f1fac0_Entry* keys) {
+    self->ShowSummary(pokemon);
+    Unk_aa4440(reinterpret_cast<Unk_aa4440_Self*>(self), keys, 3, 0xd670b269319411f8, true, true);
+}
+
+// Shows or hides a pane.
+static inline void Unk_SetVisible(Unk_View* self, u64 key, bool visible) {
+    Unk_14e1a30(Unk_e84310(self->GetLayout(), key), visible);
+}
+
+// Marks a slot.
+static inline void Unk_SetMark(void* marks, const Unk_Slot& slot, u32 state, bool empty) {
+    if (slot.kind != 0)
+        Unk_ab2d40(marks, 3, slot.index, state, empty);
+    else
+        Unk_ab2d40(marks, 0, slot.index, state, empty);
+}
+// 0x7100aa0d50
+bool Unk_aa0d50(void* a0) {
+    Unk_View* self = static_cast<Unk_View*>(a0);
+    const Unk_14e6d50_Pair cell = self->GetCell();
+    Unk_Slot slot;
+    self->ToSlot(cell, &slot);
+    Unk_762d70* pokemon = Unk_aac6b0_call(self->field_5e8, slot.kind, slot.box, slot.index);
+    if (pokemon == nullptr)
+        return false;
+    if (!self->IsChosen(slot)) {
+        Unk_ShowWithKeys(self, pokemon, Unk_1f1fa60);
+    } else {
+        Unk_ShowWithKeys(self, pokemon, Unk_1f1fa90);
+    }
+    return true;
+}
+
+// 0x7100aa27b0
+bool Unk_aa27b0(void* a0) {
+    Unk_View* self = static_cast<Unk_View*>(a0);
+    const Unk_14e6d50_Pair cell = self->GetCell();
+    Unk_Slot slot;
+    self->ToSlot(cell, &slot);
+    const Unk_ab1ad0_Result* from = Unk_ab1ad0_get(static_cast<Unk_ab1ad0*>(self->field_5f0));
+    if (slot.kind == 0) {
+        if (from->kind != 0 || slot.index != Unk_aaf5d0(0, from->column, from->row))
+            return false;
+    } else if (from->kind != 1 || slot.index != from->row) {
+        return false;
+    }
+    return from->box == slot.box;
+}
+
+// 0x7100aa2960
+void Unk_aa2960(void* a0) {
+    Unk_View* self = static_cast<Unk_View*>(a0);
+    const Unk_ab1ad0_Result* from = Unk_ab1ad0_get(static_cast<Unk_ab1ad0*>(self->field_5f0));
+    const u32 fromIndex = Unk_aaf5d0(from->kind, from->column, from->row);
+    const Unk_14e6d50_Pair cell = self->GetCell();
+    Unk_Slot slot;
+    self->ToSlot(cell, &slot);
+    Unk_aad520(self->field_5e8, from->kind, from->box, fromIndex, slot.kind, slot.box, slot.index,
+               from->columns, from->rows);
+}
+
+// 0x7100aa50d0
+void Unk_23c81e8::Unk_aa50d0(bool value) {
+    Unk_View* self = reinterpret_cast<Unk_View*>(this);
+    if (self->field_68c != 0)
+        return;
+    const Unk_14e6d50_Pair cell = self->GetCell();
+    Unk_Slot slot;
+    self->ToSlot(cell, &slot);
+    if (slot.kind != 2) {
+        bool empty = false;
+        switch (self->field_618) {
+            case 2:
+                empty = self->field_620;
+                break;
+            case 1: {
+                const Unk_762d70* pokemon =
+                    Unk_aac6b0_call(self->field_5e8, slot.kind, slot.box, slot.index);
+                empty = pokemon != nullptr && Unk_762d70_call(pokemon) == 0;
+                break;
+            }
+        }
+        const Unk_ab1ad0_Result* from = Unk_ab1ad0_get(static_cast<Unk_ab1ad0*>(self->field_5f0));
+        if (!self->field_620 || (from->kind == slot.kind && from->box == slot.box))
+            Unk_SetMark(self->field_5f0, slot,
+                        value                                               ? 1
+                        : Unk_aa8470(self, slot.kind, slot.box, slot.index) ? 0
+                                                                            : 2,
+                        empty);
+        else
+            Unk_SetMark(self->field_5f0, slot,
+                        Unk_aa8470(self, slot.kind, slot.box, slot.index) ? 0 : 2, empty);
+    }
+    if (!self->field_620)
+        Unk_SetVisible(self, 0x24b1606b667538d3, !value);
+}
+
+// A reference to the message Unk_1311c60_call takes. It's let go of without a
+// test: the callee's parameter is a C++ reference in the original.
+struct Unk_aa4680_Message {
+    explicit Unk_aa4680_Message(Unk_239a418* ptr) : m_ptr(ptr) {
+        Unk_239a458& count = *ptr;
+        if (ptr)
+            count.vf4();
+    }
+    ~Unk_aa4680_Message() {
+        Unk_239a458& count = *m_ptr;
+        count.vf5();
+    }
+
+    Unk_239a418* m_ptr;
+};
+
+// 0x7100aa4680
+void Unk_23c81e8::Unk_aa4680(u32 arg1, u32 arg2) {
+    Unk_View* self = reinterpret_cast<Unk_View*>(this);
+    Unk_239a418_Ref<Unk_239a418> target = Unk_e7eb10(self->field_60->field_b0, 0).m_ptr->field_60;
+    Unk_239a418_Ref<Unk_View_2b0> window = self->field_2b0;
+    Unk_239a418_Ref<Unk_239a418> summary = window.Get()->field_2e0;
+    self->field_681 = false;
+    switch (arg1) {
+        case 0x23:
+        case 0x29:
+        case 0x2a:
+            self->field_681 = true;
+            break;
+        case 0:
+            Unk_1315270(summary.Get(), 0, arg2, 1);
+            break;
+        case 0xd: {
+            const Unk_14e6d50_Pair cell = self->GetCell();
+            void* lists = self->field_5e8;
+            Unk_Slot slot;
+            self->ToSlot(cell, &slot);
+            if (Unk_762d70* pokemon = Unk_aac6b0_call(lists, slot.kind, slot.box, slot.index))
+                Unk_1313580(summary.Get(), 0, pokemon);
+            break;
+        }
+        case 0xf: {
+            const Unk_14e6d50_Pair cell = self->GetCell();
+            void* lists = self->field_5e8;
+            Unk_Slot slot;
+            self->ToSlot(cell, &slot);
+            if (Unk_762d70* pokemon = Unk_aac6b0_call(lists, slot.kind, slot.box, slot.index))
+                Unk_1313e50(summary.Get(), 0, pokemon);
+            break;
+        }
+    }
+    {
+        u64* key = &Unk_1f1fbc0[static_cast<s32>(arg1)];
+        Unk_239a418_Ref2<Unk_239a418> message(window.Get()->field_2e8);
+        Unk_67d450(target.Get(), key, message.Get());
+    }
+    {
+        Unk_239a418_Ref<Unk_239a418> value = window.Get()->field_2f0;
+        Unk_aa4680_Message message(window.Get()->field_2e8.m_ptr);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(summary.Get()), value.Get(), message.m_ptr);
+    }
+    self->field_688 = arg1;
 }

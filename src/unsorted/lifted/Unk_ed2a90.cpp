@@ -520,27 +520,6 @@ struct Unk_ed2a90_Self_248 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ed2a90_Self_248, field_48, 0x48);
-struct Unk_ed2fe0_Self_148_148 {
-    u64 _0[0x26];
-    void* field_130;
-};
-PKMN_OFFSET_ASSERT(Unk_ed2fe0_Self_148_148, field_130, 0x130);
-struct Unk_ed2fe0_Self_148 {
-    u64 _0[0x1c];
-    u32 field_e0;
-    u8 _e4[0x64];
-    Unk_ed2fe0_Self_148_148* field_148;
-};
-PKMN_OFFSET_ASSERT(Unk_ed2fe0_Self_148, field_e0, 0xe0);
-PKMN_OFFSET_ASSERT(Unk_ed2fe0_Self_148, field_148, 0x148);
-struct Unk_ed2fe0_Self {
-    u64 _0[0x29];
-    Unk_ed2fe0_Self_148* field_148;
-};
-PKMN_OFFSET_ASSERT(Unk_ed2fe0_Self, field_148, 0x148);
-struct Unk_ed2fe0_S0 {
-    u64 _0[0x3e];
-};
 struct Unk_ed30d0_Self_148_60 {
     u64 _0[0x25];
     u64 field_128;
@@ -1453,10 +1432,6 @@ struct Unk_ee3440_S0 {
 };
 void Unk_63d820(void*, void*);
 void Unk_63b210(void*, void*, void*);
-Unk_ed2fe0_S0 Unk_5f32b0(void*);
-void Unk_619250(void*, void*);
-void Unk_619300(u64, u32);
-void Unk_682dd0(void*);
 Unk_ed74f0_Local38 Unk_ee72b0(const Unk_ee72b0_Owner*);
 namespace nn {
 namespace os {
@@ -1690,15 +1665,6 @@ bool Unk_ed2a90(void* a0) {
     }
     self->field_2a4 = v2 + 1;
     return v1;
-}
-
-// 0x7100ed2fe0
-void Unk_ed2fe0(u64 a0, u64 a1) {
-    Unk_ed2fe0_S0 l0 =
-        Unk_5f32b0(reinterpret_cast<Unk_ed2fe0_Self*>(a0)->field_148->field_148->field_130);
-    Unk_619250(reinterpret_cast<void*>(a1), &l0);
-    Unk_619300(a1, reinterpret_cast<Unk_ed2fe0_Self*>(a0)->field_148->field_e0);
-    Unk_682dd0(&l0);
 }
 
 // 0x7100ed30d0

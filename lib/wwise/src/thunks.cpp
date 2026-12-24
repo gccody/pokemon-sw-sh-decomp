@@ -30,8 +30,10 @@ void Unk_360ba0(void* self);
 void Unk_3627c0(void* self);
 void Unk_3636d0(void* self);
 void Unk_369110(void* self);
-void Unk_3791b0(void* self);
-void Unk_379400(void* self);
+struct Unk_378d40_Array;
+struct Unk_378d40_Obj;
+void Unk_3791b0(Unk_378d40_Array*, const Unk_378d40_Array*);
+void Unk_379400(const Unk_378d40_Array*, const Unk_378d40_Obj*);
 void Unk_37e0e0(void* self);
 struct Unk_381d40_Self;
 void Unk_381d40(Unk_381d40_Self* self);
@@ -43,7 +45,9 @@ void Unk_38ddf0(void* self);
 void Unk_3a7f50(void* self);
 void Unk_3b3970(void* self);
 void Unk_3c2c30(void* self);
-void Unk_3ce3e0(void* self);
+struct Unk_3ce3e0_Self;
+struct Unk_3ce3e0_Buffer;
+void Unk_3ce3e0(Unk_3ce3e0_Self*, const Unk_3ce3e0_Buffer*, u32);
 void Unk_3ce490(void* self);
 void Unk_3d17f0(void* self);
 void Unk_3d4310(void* self);
@@ -99,13 +103,13 @@ void Unk_31c5d0(void* self) {
 }
 
 // 0x7100341c80
-void Unk_341c80(void* self, void*) {
-    Unk_3791b0(static_cast<u8*>(self) + 0x110);
+void Unk_341c80(void* self, void* other) {
+    Unk_3791b0(reinterpret_cast<Unk_378d40_Array*>(static_cast<u8*>(self) + 0x110), static_cast<const Unk_378d40_Array*>(other));
 }
 
 // 0x7100341c90
-void Unk_341c90(void* self, void*) {
-    Unk_379400(static_cast<u8*>(self) + 0x110);
+void Unk_341c90(void* self, void* obj) {
+    Unk_379400(reinterpret_cast<const Unk_378d40_Array*>(static_cast<u8*>(self) + 0x110), static_cast<const Unk_378d40_Obj*>(obj));
 }
 
 // 0x710034b260
@@ -224,8 +228,8 @@ void Unk_3d1350(void* self, void*, void*, u32) {
 }
 
 // 0x71003d1360
-void Unk_3d1360(void* self, void*, u32) {
-    Unk_3ce3e0(static_cast<u8*>(self) + 0x10);
+void Unk_3d1360(void* self, void* buffer, u32 count) {
+    Unk_3ce3e0(reinterpret_cast<Unk_3ce3e0_Self*>(static_cast<u8*>(self) + 0x10), static_cast<const Unk_3ce3e0_Buffer*>(buffer), count);
 }
 
 // 0x71003d1bb0

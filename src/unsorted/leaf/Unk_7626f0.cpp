@@ -192,7 +192,7 @@ struct Unk_763dd0 {
 };
 PKMN_OFFSET_ASSERT(Unk_763dd0, field_98, 0x98);
 
-void Unk_77bc20(void*, u32);
+void Unk_77bc20(void*, bool);
 
 // 0x7100763dd0
 void Unk_763dd0_call(const Unk_763dd0* self) {

@@ -43,15 +43,16 @@ PKMN_OFFSET_ASSERT(Unk_145a0f0_Self_58_68, field_e8, 0xe8);
 void Unk_1345e40(u64, u16);
 void Unk_145a440(u64);
 void Unk_145a5d0(u64);
-void Unk_145a6d0(u64);
-void Unk_145a820(u64);
-void Unk_145a970(u64);
+struct Unk_145b7b0_Self;
+void Unk_145a6d0(Unk_145b7b0_Self*);
+void Unk_145a820(Unk_145b7b0_Self*);
+void Unk_145a970(Unk_145b7b0_Self*);
 void Unk_145ab10(u64);
 void Unk_145ac90(u64);
 void Unk_145ae10(u64);
 void Unk_145af90(u64);
 void Unk_145b110(u64);
-void Unk_145b290(u64);
+void Unk_145b290(Unk_145b7b0_Self*);
 
 template <u32 N>
 struct Unk_Element {
@@ -102,15 +103,15 @@ void Unk_145a0f0(void* a0) {
         }
         Unk_145a440(reinterpret_cast<u64>(p0));
         Unk_145a5d0(reinterpret_cast<u64>(p0));
-        Unk_145a6d0(reinterpret_cast<u64>(p0));
-        Unk_145a820(reinterpret_cast<u64>(p0));
-        Unk_145a970(reinterpret_cast<u64>(p0));
+        Unk_145a6d0(reinterpret_cast<Unk_145b7b0_Self*>(p0));
+        Unk_145a820(reinterpret_cast<Unk_145b7b0_Self*>(p0));
+        Unk_145a970(reinterpret_cast<Unk_145b7b0_Self*>(p0));
         Unk_145ab10(reinterpret_cast<u64>(p0));
         Unk_145ac90(reinterpret_cast<u64>(p0));
         Unk_145ae10(reinterpret_cast<u64>(p0));
         Unk_145af90(reinterpret_cast<u64>(p0));
         Unk_145b110(reinterpret_cast<u64>(p0));
-        Unk_145b290(reinterpret_cast<u64>(p0));
+        Unk_145b290(reinterpret_cast<Unk_145b7b0_Self*>(p0));
     }
     if (p1 == nullptr) {
         return;

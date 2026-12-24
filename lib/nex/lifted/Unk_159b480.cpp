@@ -217,11 +217,6 @@ struct Unk_15a6830_Self {
     u8 field_28[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_15a6830_Self, field_28, 0x28);
-struct Unk_15a6850_Self {
-    u64 _0[0x14];
-    u8 field_a0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15a6850_Self, field_a0, 0xa0);
 struct Unk_15a6ac0_Self {
     u32 _0[0x33];
     u32 field_cc;
@@ -380,12 +375,6 @@ Unk_244d868::Unk_244d868() : Unk_244d868_Base() {
 void Unk_15a6830(void* a0, u32 a1, u64, u32 a3) {
     Unk_15a6830_Self* self = static_cast<Unk_15a6830_Self*>(a0);
     Unk_15b74e0(reinterpret_cast<nn::nex::String*>(self->field_28), Unk_1aac704, a1, a3);
-}
-
-// 0x71015a6850
-void Unk_15a6850(void* a0, u32 a1, u64, u32 a3) {
-    Unk_15a6850_Self* self = static_cast<Unk_15a6850_Self*>(a0);
-    Unk_15b74e0(reinterpret_cast<nn::nex::String*>(self->field_a0), Unk_1aac704, a1, a3);
 }
 
 // 0x71015a6ac0

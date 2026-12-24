@@ -6,8 +6,6 @@
 #include <new>
 #include <types.h>
 
-struct Unk_15b7b20;
-struct Unk_15b7b20_arg1;
 struct Unk_Core;
 namespace nn { namespace nex { struct CallContext; } }
 namespace nn { namespace nex { struct Job; } }
@@ -161,19 +159,6 @@ struct nn::nex::String {
 struct nn::nex::StationURL {
     void operator=(const nn::nex::StationURL&);
 };
-struct Unk_163c4e0_S0 {
-    u64 _0[0x3];
-    void* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_163c4e0_S0, field_18, 0x18);
-struct Unk_15bbc10 {
-    u64 _0[0x3];
-};
-struct Unk_163c4e0_S1 {
-    u64 _0[0x2];
-    Unk_163c4e0_S0* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_163c4e0_S1, field_10, 0x10);
 struct Unk_163c4e0_Self_180 {
     u64 _0[0x2];
     u8 field_10[0xf8];
@@ -265,9 +250,6 @@ extern void* Unk_27f3830;
 bool Unk_15c5370(nn::nex::ProtocolCallContext*);
 Unk_2455570* Unk_15b6dc0(u64);
 void Unk_15c5460(Unk_Core*, nn::nex::Job*, bool);
-void Unk_15b7b20_set(Unk_15b7b20*, const Unk_15b7b20_arg1*);
-void* Unk_15c5e40(void*, u32);
-void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
 void Unk_15cd920();
 extern Unk_27f3840_Data Unk_27f3840;
 template <class T, u32 N>
@@ -389,27 +371,6 @@ bool Unk_163a760(u64 a0, void* a1, u64 a2, u64 a3, void* a4, u64 a5, u64 a6, u64
     }
     (&p3->field_78)->vf4();
     return v0;
-}
-
-// 0x710163c4e0
-void Unk_163c4e0(void* a0, u32 a1, void* a2) {
-    static_cast<nn::nex::Job*>(a0)->Unk_15c5ee0();
-    if (a1 == 2) {
-        *static_cast<nn::nex::Job*>(a0)->field_170 = static_cast<nn::nex::Job*>(a0)->field_2f8;
-        nn::nex::String* p0 = static_cast<nn::nex::Job*>(a0)->field_178;
-        if (p0 != nullptr) {
-            *p0 = *reinterpret_cast<nn::nex::String*>(static_cast<nn::nex::Job*>(a0)->field_3b0);
-        }
-        void* p1 = static_cast<nn::nex::Job*>(a0)->field_338;
-        *reinterpret_cast<nn::nex::StationURL*>(static_cast<nn::nex::Job*>(a0)->field_180->field_10) = *static_cast<nn::nex::StationURL*>(p1);
-        void* p2 = static_cast<nn::nex::Job*>(a0)->field_3a8;
-        Unk_15b7b20_set(reinterpret_cast<Unk_15b7b20*>(static_cast<nn::nex::Job*>(a0)->field_180->field_108), static_cast<const Unk_15b7b20_arg1*>(p2));
-    }
-    void* r0 = Unk_15c5e40(Unk_GetInstance<Unk_163c4e0_S1, 0x28>()->field_10->field_18, static_cast<nn::nex::Job*>(a0)->field_a0);
-    if (r0 == nullptr) {
-        return;
-    }
-    Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(r0), a1, *static_cast<Unk_15bbc10*>(a2), true);
 }
 
 // 0x710163de40

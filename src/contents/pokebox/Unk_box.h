@@ -71,7 +71,7 @@ public:
     bool Unk_aa9ba0(u32* state);
     void* Unk_aab510();
     void Unk_aa3140();
-    void Unk_aa4680(u32 arg1, bool arg2);
+    void Unk_aa4680(u32 arg1, u32 arg2);
     bool Unk_aa6570();
     void Unk_aa6660();
     bool Unk_aa66e0();

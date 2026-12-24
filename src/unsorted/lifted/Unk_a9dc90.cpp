@@ -35,7 +35,7 @@ struct Unk_5cfaf0_Name {
     void* field_18;
 };
 struct Unk_23c81e8 {
-    void Unk_aa4680(u32, bool);
+    void Unk_aa4680(u32, u32);
     u64 _0[0x98];
     u64 field_4c0;
     u8 _4c8[0x120];

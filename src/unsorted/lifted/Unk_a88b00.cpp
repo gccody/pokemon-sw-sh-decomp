@@ -26,7 +26,7 @@ struct Unk_23c63c8 {
     bool Unk_a77470(u32) const;
 };
 struct Unk_23c81e8 {
-    void Unk_aa4680(u32, bool);
+    void Unk_aa4680(u32, u32);
 };
 struct Unk_a88b00_Self_68;
 struct Unk_a88b00_Self {

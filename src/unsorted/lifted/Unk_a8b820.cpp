@@ -204,7 +204,7 @@ struct Unk_aaa5d0_Self_5d0;
 struct Unk_23c81e8 {
     void Unk_a94960(bool);
     bool Unk_a9b6b0();
-    void Unk_aa4680(u32, bool);
+    void Unk_aa4680(u32, u32);
     void Unk_aa6660();
     bool Unk_aaa5d0();
     Unk_14aad40_Result* Unk_aab420();

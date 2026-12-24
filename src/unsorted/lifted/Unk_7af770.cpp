@@ -166,7 +166,7 @@ void Unk_eb8a30(void*, u32);
 Unk_239a418_Ref<void> Unk_7a79d0(u64, u32);
 void Unk_14d5750(void*);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_12fec50(u32, u32, u32, u32);
+u32 Unk_12fec50(u32, u32, u32, bool);
 u16 Unk_762940_call(const Unk_762940*);
 
 // 0x71007af770

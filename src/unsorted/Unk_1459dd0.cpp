@@ -19,7 +19,8 @@ struct Unk_1459dd0_Self {
     Unk_1459dd0_Self_58* field_58;
 };
 PKMN_OFFSET_ASSERT(Unk_1459dd0_Self, field_58, 0x58);
-void Unk_145a970(u64);
+struct Unk_145b7b0_Self;
+void Unk_145a970(Unk_145b7b0_Self*);
 
 template <u32 N>
 struct Unk_Element {
@@ -42,5 +43,5 @@ void Unk_1459dd0(void* a0) {
                                     static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v0)) + v0)
                                 << 2);
     }
-    Unk_145a970(reinterpret_cast<u64>(p0));
+    Unk_145a970(reinterpret_cast<Unk_145b7b0_Self*>(p0));
 }

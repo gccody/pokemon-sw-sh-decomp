@@ -485,16 +485,6 @@ struct Unk_23f41d0 : Unk_23f41d0_0, Unk_23f41d0_48, Unk_23f41d0_50 {
     u8 _58[0x4f8];
 };
 struct Unk_ba26b0_Self_708;
-struct Unk_23d2d88 : Unk_23f41d0 {
-    ~Unk_23d2d88();
-    Unk_23d2d88(void*, void*);
-    u8 field_550[0x1b0];
-    u64 field_700;
-    Unk_ba26b0_Self_708* field_708;
-};
-PKMN_OFFSET_ASSERT(Unk_23d2d88, field_550, 0x550);
-PKMN_OFFSET_ASSERT(Unk_23d2d88, field_700, 0x700);
-PKMN_OFFSET_ASSERT(Unk_23d2d88, field_708, 0x708);
 struct Unk_23d2ee8 {
     Unk_23d2ee8();
 };
@@ -649,7 +639,6 @@ Unk_239a418_Ref<Unk_b97e40_Local28_0> Unk_b33c60(const Unk_b33500_Self*,
 void Unk_b46a10_call(const Unk_b46a10*, bool);
 Unk_239a418_Type* Unk_b9f960();
 void Unk_598de0(u64, u64, u64, u8);
-u64 Unk_e76a20();
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -952,20 +941,6 @@ bool Unk_ba03c0(void* a0, void* a1) {
     }
     reinterpret_cast<Unk_ba03c0_S1*>(&p3->field_48)->vf3();
     return false;
-}
-
-// 0x7100ba26b0
-Unk_23d2d88::Unk_23d2d88(void* a0, void* a1)
-    : Unk_23f41d0(static_cast<Unk_239a418_Allocator*>(a0)) {
-    Unk_ba26b0_Self_708** p2_ = static_cast<Unk_ba26b0_Self_708**>(a1);
-    new (reinterpret_cast<Unk_23d2ee8*>(field_550)) Unk_23d2ee8();
-    field_700 = Unk_e76a20();
-    Unk_ba26b0_Self_708* p0 = *p2_;
-    field_708 = p0;
-    if (p0 == nullptr) {
-        return;
-    }
-    reinterpret_cast<Unk_ba26b0_Self_708_48*>(&p0->field_48)->vf2();
 }
 
 // 0x7100ba2ff0

@@ -6,10 +6,11 @@
 
 namespace nn {
 namespace pia {
+struct Unk_1653bb0_flags;
 namespace lan {
 class LanSessionSearchCriteria {
 public:
-    void vf4();
+    void vf4(const Unk_1653bb0_flags&) const;
     u32 vf7();
 };
 }  // namespace lan
@@ -22,5 +23,5 @@ u32 nn::pia::lan::LanSessionSearchCriteria::vf7() {
 }
 
 // 0x710167aec0
-void nn::pia::lan::LanSessionSearchCriteria::vf4() {
+void nn::pia::lan::LanSessionSearchCriteria::vf4(const Unk_1653bb0_flags&) const {
 }

@@ -11,6 +11,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_New.h"
 #include "unsorted/Unk_23f6328.h"
 
 // Its base (vtable 0x71023bca28), as far as these use it.
@@ -32,6 +33,13 @@ static_assert(sizeof(Unk_23ca420_Request) == 0x28, "Unk_23ca420_Request");
 PKMN_OFFSET_ASSERT(Unk_23ca420_Request, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23ca420_Request, field_20, 0x20);
 
+// Three flags of a message, copied together.
+struct Unk_23ca420_Flags {
+    bool field_0;
+    bool field_1;
+    bool field_2;
+};
+
 // What it's showing (+0x700), 0x200 bytes: reset by 0x7100acae90, destroyed
 // by 0x7100ae41c0. The message's label (hashed for its pane), the words put
 // into it, a callback given the option chosen (or 999), and up to six options:
@@ -42,15 +50,15 @@ struct Unk_23ca420_Message {
     u64 field_10;
     u32 field_18;
     u32 field_1c;
-    u8 _20[0x30 - 0x20];
+    u32 field_20;
+    u32 field_24;
+    u32 field_28;
     u64 field_30;
-    u16 field_38;
-    u16 field_3a;
+    s16 field_38;
+    s16 field_3a;
     u64 field_40;
     u64 field_48;
-    bool field_50;
-    bool field_51;
-    bool field_52;
+    Unk_23ca420_Flags field_50;
     std::function<void(u32)> field_60;
     u32 field_90[6];
     Unk_239a418_Ref<Unk_239a418> field_a8[6];
@@ -71,6 +79,13 @@ public:
     // Shows what field_700 holds (0x7100ae1080).
     void Unk_ae1080();
 
+    void Unk_ae22d0();
+    void Unk_ae2470();
+    void Unk_ae2610();
+    void Unk_ae27b0();
+    void Unk_ae28d0();
+    void Unk_ae2b60();
+    void Unk_ae2e20();
     void Unk_ae3230();
     void Unk_ae3380();
     void Unk_ae3430();
@@ -91,12 +106,11 @@ public:
     u8 field_940;
     u64 field_948;
     u64 field_950;
-    u16 field_958;
-    u8 field_95a;
+    Unk_23ca420_Flags field_958;
     std::function<void(u32)> field_960;
     std::function<void()> field_990[6];
     std::function<void()> field_ab0;
-    u64 field_ae0[6];
+    Unk_239a418* field_ae0[6];
     u8 _b10[8];
     u8 field_b18;
     Unk_239a418_Ref<Unk_239a418> field_b20;
@@ -126,10 +140,22 @@ PKMN_OFFSET_ASSERT(Unk_23ca420, field_b44, 0xb44);
 PKMN_OFFSET_ASSERT(Unk_23ca420, field_b48, 0xb48);
 PKMN_OFFSET_ASSERT(Unk_23ca420, field_b70, 0xb70);
 
+// A text object of field_0 characters at most (0x710067b990).
+class Unk_67be60 : public Unk_239a418 {
+public:
+    explicit Unk_67be60(u32 size);
+    u8 _60[0x20];
+};
+static_assert(sizeof(Unk_67be60) == 0x80, "Unk_67be60");
+void Unk_ae3c70(u32 index,
+                Unk_239a418_Ref<Unk_239a418> object,
+                Unk_239a418_Ref<Unk_239a418> target);
+void Unk_13133a0(void* self, u32 index, void* object, u32 a3, u32 a4);
+void Unk_1313430(Unk_239a418* self, u32 index, u64 object, u32 a3, u32 a4, u32 a5);
+
 // The calls these make on the text objects (gflib3's message words).
 struct Unk_67bdb0;
 u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
-struct Unk_67be60;
 u32 Unk_67be60_call(Unk_67be60* self, u64 value);
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 

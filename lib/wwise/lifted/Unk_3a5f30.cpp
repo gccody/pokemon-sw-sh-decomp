@@ -424,7 +424,7 @@ void Unk_3a7bb0(void*);
 void Unk_3a7300(void*);
 void Unk_3a6ce0(void*, void*);
 void Unk_3a7340(void*, void*);
-void Unk_34fa00(void*, u32);
+void Unk_34fa00(void*, bool);
 void Unk_38e860(void*);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;

@@ -1,14 +1,13 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <arm_neon.h>
-#include <string.h>
 #include <types.h>
+#include <arm_neon.h>
 #include <new>
+#include <string.h>
 
 struct Unk_7c2da0;
-template <typename>
-struct Unk_239a418_Ref;
+template <typename> struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -89,19 +88,14 @@ struct Unk_23f5318 : Unk_23f5318_0, Unk_23f5318_48, Unk_23f5318_50 {
     Unk_23f5318(void*, void*);
     u8 _58[0x34];
 };
-struct Unk_23edfd0_Base : Unk_23f5318 {
+struct Unk_239a418;
+struct Unk_23edfd0 : Unk_23f5318 {
+    virtual void vf19();
     void vf0();
-    Unk_23edfd0_Base(void*, void*);
+    Unk_23edfd0(Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>);
     u16 field_8c;
     u8 _8e[0x2];
     u32 field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_23edfd0_Base, field_8c, 0x8c);
-PKMN_OFFSET_ASSERT(Unk_23edfd0_Base, field_90, 0x90);
-struct Unk_23edfd0 : Unk_23edfd0_Base {
-    virtual void vf19();
-    ~Unk_23edfd0();
-    Unk_23edfd0(void*, void*);
     u8 _94[0x4];
     u64 field_98;
     u64 field_a0;
@@ -130,6 +124,8 @@ struct Unk_23edfd0 : Unk_23edfd0_Base {
     u8 _678[0x8];
     float32x4_t field_680;
 };
+PKMN_OFFSET_ASSERT(Unk_23edfd0, field_8c, 0x8c);
+PKMN_OFFSET_ASSERT(Unk_23edfd0, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_23edfd0, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_23edfd0, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_23edfd0, field_a8, 0xa8);
@@ -155,18 +151,16 @@ PKMN_OFFSET_ASSERT(Unk_23edfd0, field_680, 0x680);
 struct Unk_2399178 {
     Unk_2399178();
 };
+struct Unk_239a418 {
+    Unk_239a418() {}
+    Unk_239a418(const Unk_239a418&);
+};
 void Unk_7c2da0_set(Unk_7c2da0*);
 void Unk_68ac20(void*);
-inline Unk_23edfd0_Base::Unk_23edfd0_Base(void* a0, void* a1)
-    : Unk_23f5318(Unk_Temporary(Unk_239a418_Ref<void>(*static_cast<void**>(a0))),
-                  Unk_Temporary(Unk_239a418_Ref<void>(*static_cast<void**>(a1)))) {
-    field_90 = 0;
-}
 
 // 0x7100d84cd0
-Unk_23edfd0::Unk_23edfd0(void* a0, void* a1) : Unk_23edfd0_Base(a0, a1) {
-    void** p1_ = static_cast<void**>(a0);
-    void** p2_ = static_cast<void**>(a1);
+Unk_23edfd0::Unk_23edfd0(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_239a418> a1) : Unk_23f5318(Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(a0.m_ptr)), Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(a1.m_ptr))) {
+    field_90 = 0;
     field_8c = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x84) = 0;
     field_a8 = 0;

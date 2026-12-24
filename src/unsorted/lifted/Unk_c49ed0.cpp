@@ -1,0 +1,22 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+
+struct Unk_239a418_Type {
+    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
+    Unk_239a418_Type* field_0;
+};
+inline Unk_239a418_Type& Unk_239a418_RootType() {
+    static Unk_239a418_Type type(nullptr);
+    return type;
+}
+struct Unk_27d93e8 {
+    __attribute__((used)) static Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(&Unk_239a418_RootType());
+        return &type;
+    }
+};
+
+// 0x7100c49ed0
+// (Unk_27d93e8::Unk_GetType, in its class: `used`, the copy is from a TU that calls it out of line)
