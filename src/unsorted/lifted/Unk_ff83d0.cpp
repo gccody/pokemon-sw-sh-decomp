@@ -177,16 +177,16 @@ void Unk_ff83d0(void* a0, void* a1, void* a2, u64 a3) {
     if (p0 != nullptr) {
         reinterpret_cast<Unk_ff83d0_Self_18_48*>(&p0->field_48)->vf2();
     }
-    self->field_38 = 0x101;
+    self->field_20 = a3;
     self->field_28 = 0;
     self->field_30 = 0;
-    self->field_78 = 1;
-    self->field_20 = a3;
+    self->field_38 = 0x101;
     self->field_3a = false;
     self->field_40 = 0;
+    memset(self->field_48, 0, 0x30);
+    self->field_78 = 1;
     *reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x7a) = 0xffff;
     self->field_80 = false;
-    memset(self->field_48, 0, 0x30);
     memset(self->field_90, 0, 0x100);
     Unk_67be60* r0;
     {

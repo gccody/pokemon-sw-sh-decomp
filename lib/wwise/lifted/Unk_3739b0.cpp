@@ -34,12 +34,12 @@ PKMN_OFFSET_ASSERT(Unk_373fd0, field_78, 0x78);
 
 // 0x71003739b0
 Unk_373fd0::Unk_373fd0() {
-    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x44) = 0;
     memset(field_10, 0, 0x30);
     field_70 = 0;
     field_78 = 0;
     field_8 = 0;
     field_40 = -1;
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x44) = 0;
     field_50 = 0;
     field_58 = 0x7fffffff00000000;
     field_60 = 0;

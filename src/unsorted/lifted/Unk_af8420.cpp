@@ -217,12 +217,12 @@ void Unk_af8420(void* a0, u32 a1, u32 a2, u32 a3) {
     u64 r0 = Unk_ab97f0_getFielda38(
         static_cast<const Unk_ab97f0*>(Unk_af7320(reinterpret_cast<Unk_23f43c8*>(self))));
     Unk_af8420_Local8b8 l1;
-    memset(&l1, 0, 0x18);
     Unk_af8420_Local8d8 l2;
+    memset(&l1, 0, 0x18);
     l2.field_8 = false;
     new (&l2) Unk_23cd468;
-    l2.field_10 = r0;
     l2.field_18 = v0;
+    l2.field_10 = r0;
     Unk_afab30(&l1, &l2);
     {
         Unk_239a418_Ref<void> l3 = self->vf2();

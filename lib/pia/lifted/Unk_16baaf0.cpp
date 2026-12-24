@@ -57,7 +57,7 @@ PKMN_OFFSET_ASSERT(Unk_16baaf0_Self, field_100, 0x100);
 extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
 bool Unk_16a34e0(void*, void*);
 void Unk_16bc3a0(void*);
-void Unk_16a6900_call(void*, u64);
+void Unk_16a6900_call(void*, u32);
 void Unk_16bc2d0(void*);
 
 // 0x71016baaf0

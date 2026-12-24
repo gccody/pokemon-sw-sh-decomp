@@ -76,8 +76,8 @@ inline Unk_236d378::Unk_236d378() {
 
 // 0x7100eada50
 Unk_23f5d70::Unk_23f5d70() : Unk_236d378() {
+    memset(field_50, 0, 0x9);
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x5c) = 0xa00000000;
     field_64 = 0;
     field_68 = 0;
-    memset(field_50, 0, 0x9);
 }

@@ -94,10 +94,10 @@ void Unk_e47160(void* a0) {
     } else {
         v2 = 0;
     }
-    self->field_58 = 0x100;
     new (self) Unk_23f1f08;
-    memset(self->field_5b, 0, 0x9);
-    self->field_5a = 1;
     self->field_8 = v2;
     self->field_50 = 0;
+    self->field_58 = 0x100;
+    self->field_5a = 1;
+    memset(self->field_5b, 0, 0x9);
 }

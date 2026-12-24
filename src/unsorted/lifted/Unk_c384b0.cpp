@@ -155,10 +155,10 @@ inline void Unk_c384b0_Make(Unk_c384b0_Result* r0) {
     r0->field_40 = 0;
     memset(&r0->field_10, 0, 0x24);
     nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    new (r0) Unk_23dabf8;
+    r0->field_50 = 0x200000000;
     r0->field_58 = 0;
     r0->field_5c = false;
-    r0->field_50 = 0x200000000;
+    new (r0) Unk_23dabf8;
 }
 
 // 0x7100c384b0

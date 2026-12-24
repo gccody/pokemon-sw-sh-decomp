@@ -30,7 +30,7 @@ struct contents::pokecamp::pb::KwSyncData_EventData {
     KwSyncData_EventData();
 };
 struct google::protobuf::Arena {
-    contents::pokecamp::pb::KwSyncData_EventData* AllocateAligned(const std::type_info*, u64);
+    void* AllocateAligned(const std::type_info*, u64);
     void AddListNode(void*, void (*)(void*));
 };
 template <>
@@ -46,17 +46,17 @@ void* google::protobuf::internal::GenericTypeHandler<contents::pokecamp::pb::KwS
     NewFromPrototype(const contents::pokecamp::pb::KwSyncData_EventData* a0,
                      google::protobuf::Arena*) {
     if (a0 != nullptr) {
-        contents::pokecamp::pb::KwSyncData_EventData* r0 =
-            reinterpret_cast<google::protobuf::Arena*>(
-                const_cast<contents::pokecamp::pb::KwSyncData_EventData*>(a0))
-                ->AllocateAligned(nullptr, 0x38);
-        new (r0) contents::pokecamp::pb::KwSyncData_EventData();
+        void* r0 = reinterpret_cast<google::protobuf::Arena*>(
+                       const_cast<contents::pokecamp::pb::KwSyncData_EventData*>(a0))
+                       ->AllocateAligned(nullptr, 0x38);
+        contents::pokecamp::pb::KwSyncData_EventData* r1 =
+            new (r0) contents::pokecamp::pb::KwSyncData_EventData();
         reinterpret_cast<google::protobuf::Arena*>(
             const_cast<contents::pokecamp::pb::KwSyncData_EventData*>(a0))
-            ->AddListNode(r0, reinterpret_cast<void (*)(void*)>(&Unk_1148810_call));
-        return r0;
+            ->AddListNode(r1, reinterpret_cast<void (*)(void*)>(&Unk_1148810_call));
+        return r1;
     }
-    void* r1 = operator new(0x38);
-    new (r1) contents::pokecamp::pb::KwSyncData_EventData();
-    return r1;
+    void* r2 = operator new(0x38);
+    new (r2) contents::pokecamp::pb::KwSyncData_EventData();
+    return r2;
 }

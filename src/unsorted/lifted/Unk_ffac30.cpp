@@ -6,7 +6,6 @@
 #include <new>
 #include <typeinfo>
 
-struct Unk_1004840;
 struct Unk_106eb00;
 struct Unk_1377780;
 struct Unk_1377d60;
@@ -435,7 +434,6 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_10032b0(void*, void*);
 void Unk_6d7ac0(u64, u64, bool);
 extern u32 Unk_2771620;
-void Unk_1004840_call(Unk_1004840*);
 
 // 0x7100ffac30
 void Unk_ffac30(void* a0) {
@@ -668,25 +666,4 @@ void Unk_24067f8::vf10(void* a0, u64 a1) {
         return;
     }
     p1->vf3(r1, 0x2300, 1);
-}
-
-// 0x71010047d0
-void* google::protobuf::internal::GenericTypeHandler<
-    net_contents::battle::nbr::protocol_buffers::PlayerPosition>::
-    NewFromPrototype(const net_contents::battle::nbr::protocol_buffers::PlayerPosition* a0,
-                     google::protobuf::Arena*) {
-    if (a0 != nullptr) {
-        net_contents::battle::nbr::protocol_buffers::PlayerPosition* r0 =
-            reinterpret_cast<google::protobuf::Arena*>(
-                const_cast<net_contents::battle::nbr::protocol_buffers::PlayerPosition*>(a0))
-                ->AllocateAligned(nullptr, 0x28);
-        new (r0) net_contents::battle::nbr::protocol_buffers::PlayerPosition();
-        reinterpret_cast<google::protobuf::Arena*>(
-            const_cast<net_contents::battle::nbr::protocol_buffers::PlayerPosition*>(a0))
-            ->AddListNode(r0, reinterpret_cast<void (*)(void*)>(&Unk_1004840_call));
-        return r0;
-    }
-    void* r1 = operator new(0x28);
-    new (r1) net_contents::battle::nbr::protocol_buffers::PlayerPosition();
-    return r1;
 }

@@ -72,10 +72,10 @@ Unk_240a538::Unk_240a538(u64 a0, u64 a1, bool a2) {
     if (p0 != nullptr) {
         reinterpret_cast<Unk_103da00_Self_30_48*>(&p0->field_48)->vf2();
     }
-    field_38 = 0;
     field_40 = 0;
     field_58 = false;
     field_59 = v0;
+    field_38 = 0;
     field_5a = false;
     field_74 = false;
     memset(field_64, 0, 0x9);

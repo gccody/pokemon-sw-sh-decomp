@@ -229,11 +229,11 @@ Unk_23c44f8* Unk_New::Unk_14f3380(void* a0, void* a1, void* a2, void* a3, void* 
                 reinterpret_cast<Unk_14f3380_Arg2_0_48*>(&p0.m_ptr->field_48)->vf2();
             }
             reinterpret_cast<Unk_Vector&>(r0->field_90) = reinterpret_cast<Unk_Vector&>(*p3_);
-            new (r0) Unk_24457e0;
-            r0->field_b8 = 0;
             reinterpret_cast<Unk_Vector&>(r0->field_a0) = reinterpret_cast<Unk_Vector&>(*p4_);
             r0->field_b0 = v1;
             r0->field_b4 = v0;
+            r0->field_b8 = 0;
+            new (r0) Unk_24457e0;
         }
         r0->field_8 = p1_;
         r0->field_10 = r0;

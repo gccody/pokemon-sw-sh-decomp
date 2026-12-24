@@ -143,10 +143,10 @@ struct Unk_2771620_Scope {
 // 0x7100d730b0
 void Unk_d730b0(void* a0) {
     Unk_d730b0_Self* self = static_cast<Unk_d730b0_Self*>(a0);
+    Unk_d730b0_Self_c0* p0 = self->field_c0;
     self->field_88 = 4;
     self->field_98 = 0;
     self->field_9c = false;
-    Unk_d730b0_Self_c0* p0 = self->field_c0;
     Unk_67be60* r0;
     {
         Unk_2771620_Scope s0(p0);
@@ -155,8 +155,8 @@ void Unk_d730b0(void* a0) {
             p0->vf23();
         }
         new (r0) Unk_67be60(4);
-        r0->field_8 = p0;
         r0->field_10 = r0;
+        r0->field_8 = p0;
         r0->field_18 = 0x80;
         r0->field_20 = 8;
     }

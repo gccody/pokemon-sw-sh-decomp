@@ -108,7 +108,7 @@ struct Unk_24570f8 {
 };
 void Unk_1655190_update(Unk_1655190*);
 u64* Unk_165c6b0();
-void Unk_16a6900_call(void*, u64);
+void Unk_16a6900_call(void*, u32);
 void Unk_16a3600(void*);
 void Unk_16bcaa0(void*);
 void Unk_16b6db0_call(Unk_16b6db0*);

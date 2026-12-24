@@ -77,8 +77,8 @@ Unk_23bc550::Unk_23bc550(u64 a0) : Unk_239a418() {
     field_180 = 0;
     field_188 = 0;
     field_80 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_8e1620));
+    field_a0 = this;
     field_88 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_8e16c0_update));
     field_90 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_8e16d0_set));
     field_98 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_8e16e0_set));
-    field_a0 = this;
 }

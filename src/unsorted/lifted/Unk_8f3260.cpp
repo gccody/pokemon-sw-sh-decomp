@@ -204,8 +204,8 @@ inline Unk_2443dd8::Unk_2443dd8() : Unk_2443dd8_Parent() {
     field_e0 = 0;
     field_e8 = 0;
     field_f4 = 1;
-    field_f0 = 0;
     memset(field_80, 0, 0x60);
+    field_f0 = 0;
 }
 
 inline void Unk_8f3260_Make(Unk_8f3260_Result* r0) {

@@ -129,7 +129,7 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_762d90_call(const Unk_762d90*, u32);
+void Unk_762d90_call(const Unk_762d90*, u16);
 void Unk_764df0(void*, u32, u32);
 void Unk_763e00(void*, u32);
 void Unk_763dd0_call(const Unk_763dd0*);

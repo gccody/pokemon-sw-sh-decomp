@@ -166,6 +166,6 @@ Unk_23d3560::Unk_23d3560(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_23
     field_1b0 = 0;
     field_1b8 = 0;
     field_1c0 = 0;
-    memset(field_1d0, 0, 0x18);
     field_1c8 = 1;
+    memset(field_1d0, 0, 0x18);
 }

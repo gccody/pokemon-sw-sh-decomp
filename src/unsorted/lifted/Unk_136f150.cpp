@@ -90,8 +90,8 @@ Unk_2432798::Unk_2432798() : Unk_239a418() {
     field_80 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_136f790));
     field_88 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_136f7c0_update));
     field_90 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_136f7d0_set));
-    field_98 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_136f7e0_set));
     field_a0 = this;
+    field_98 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_136f7e0_set));
     Unk_5d7c40(static_cast<Unk_5d7c40_Self*>(p1), 0, static_cast<Unk_5edec0*>(p0));
     field_60 = 0;
     field_68 = 0;

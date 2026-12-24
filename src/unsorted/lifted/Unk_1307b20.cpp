@@ -71,9 +71,9 @@ struct Unk_236d638 {
 Unk_242f498::Unk_242f498() : Unk_239a418() {
     memset(field_100, 0, 0x20);
     memset(field_80, 0, 0x20);
-    new (reinterpret_cast<u8*>(this) + 0x70) Unk_236d618;
     field_228 = 0;
     field_60 = 0;
+    new (reinterpret_cast<u8*>(this) + 0x70) Unk_236d618;
     field_68 = 0;
     memset(field_210, 0, 0x18);
     field_78 = 0;

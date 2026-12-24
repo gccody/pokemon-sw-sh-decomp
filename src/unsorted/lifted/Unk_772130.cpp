@@ -2592,7 +2592,7 @@ u32 Unk_7779a0(void* a0) {
 }
 
 // 0x7100778c10
-void Unk_778c10(void* a0, u32 a1) {
+void Unk_778c10(void* a0, u16 a1) {
     Unk_778c10_Self* self = static_cast<Unk_778c10_Self*>(a0);
     if (self->field_18 != 0) {
         Unk_778c10_Self_10* p0 = self->field_10;
@@ -3281,7 +3281,7 @@ void Unk_77b2f0(void* a0, u16 a1) {
 }
 
 // 0x710077b440
-void Unk_77b440(void* a0, u8 a1) {
+void Unk_77b440(void* a0, u32 a1) {
     Unk_77b440_Self* self = static_cast<Unk_77b440_Self*>(a0);
     if (self->field_18 != 0) {
         Unk_77b440_Self_10* p0 = self->field_10;
@@ -3334,7 +3334,7 @@ void Unk_77b440(void* a0, u8 a1) {
 }
 
 // 0x710077b590
-void Unk_77b590(void* a0, u8 a1) {
+void Unk_77b590(void* a0, u32 a1) {
     Unk_77b590_Self* self = static_cast<Unk_77b590_Self*>(a0);
     if (self->field_18 != 0) {
         Unk_77b590_Self_10* p0 = self->field_10;

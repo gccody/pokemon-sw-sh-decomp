@@ -202,12 +202,12 @@ struct Unk_2771620_Scope {
     Stack* m_stack;
 };
 inline Unk_23f9a80::Unk_23f9a80() : Unk_23f4e40() {
-    field_88 = 0;
     field_90 = 0;
     field_98 = 0xffffffff00000008;
     field_a0 = 0x6ffffffff;
     field_a8 = static_cast<u32>(-1);
     field_ac = 0;
+    field_88 = 0;
     field_b0 = 0;
     field_b8 = 0;
     field_c0 = 0;

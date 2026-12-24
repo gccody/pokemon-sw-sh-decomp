@@ -276,7 +276,6 @@ inline Unk_23f2df0::Unk_23f2df0() : Unk_23f5ec8() {
     field_b8 = 0;
     new (reinterpret_cast<u8*>(reinterpret_cast<Unk_14b0fb0_Result*>(this)) + 0x90) Unk_23dba78;
     field_98 = 0;
-    field_1d0 = 0;
     field_a0 = 0;
     field_a8 = 0;
     field_1a0 = 0;
@@ -285,6 +284,7 @@ inline Unk_23f2df0::Unk_23f2df0() : Unk_23f5ec8() {
     field_1c8 = 0;
     field_1b0 = 0xcbf29ce484222645;
     field_1b8 = "";
+    field_1d0 = 0;
 }
 
 inline Unk_23f3940::Unk_23f3940() {}

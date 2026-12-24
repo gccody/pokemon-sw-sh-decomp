@@ -199,12 +199,12 @@ Unk_23ed510::Unk_23ed510(void* a0, void* a1, u64 a2) : Unk_23f4e40() {
     Unk_d6f220_Arg1* p1_ = static_cast<Unk_d6f220_Arg1*>(a0);
     field_88 = 0;
     Unk_a74910(field_90);
+    field_238 = 0;
     field_240 = 0xffffffff00000008;
     field_248 = 0x6ffffffff;
     field_254 = 0;
     memset(field_260, 0, 0x19);
     field_250 = static_cast<u32>(-1);
-    field_238 = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x27c) = 0x100000003;
     field_258 = 0;
     memset(field_288, 0, 0x10);

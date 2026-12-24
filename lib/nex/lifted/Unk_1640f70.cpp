@@ -141,11 +141,11 @@ inline Unk_2455620::Unk_2455620() : Unk_2454788() {
     field_88 = &field_90;
     field_90 = 0;
     field_98 = 0;
-    field_a0 = 0;
     new (reinterpret_cast<u8*>(reinterpret_cast<Unk_15b6dc0_Result*>(this)) + 0xa8) Unk_2450348;
     field_b0 = 0;
     field_b8 = static_cast<u64>(-1);
     field_c0 = 1;
+    field_a0 = 0;
     field_c8 = static_cast<u64>(-1);
 }
 

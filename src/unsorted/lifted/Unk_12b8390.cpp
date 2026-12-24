@@ -816,7 +816,7 @@ void Unk_12bdd50(void*);
 void Unk_12f9ef0(Unk_12f9ef0_Info*, const Unk_762fd0*);
 void Unk_1503280(void*, void*, bool);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-void Unk_762d90_call(const Unk_762d90*, u32);
+void Unk_762d90_call(const Unk_762d90*, u16);
 u32 Unk_762d70_call(const Unk_762d70*);
 void Unk_14e38b0(void*);
 void Unk_14e3680(void*, u32, const Unk_14e3680_Value&, bool);
