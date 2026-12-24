@@ -55,9 +55,11 @@ public:
 // (not a POD), so assigning one copies 0x1e bytes, not the tail padding.
 struct Unk_23a33b8_Peer {
     u64 field_0 = 0;  // the peer
-    u8 _8[0x12] = {};
+    u8 _8[0x10] = {};
+    bool field_18 = false;
+    bool field_19 = false;  // it was sent a Result
     bool field_1a = false;  // its ImReady's isReady
-    u8 field_1b = 0;
+    bool field_1b = false;
     bool field_1c = false;  // a Result came
     bool field_1d = false;  // its Result's isBlocking
 };
@@ -75,15 +77,46 @@ public:
     void vf0(s32 event, u64 peer) override;
 
     void Unk_6b6d70(const u64& peer, bool arg2);
+    void Unk_6b7350();
+    // Whether a peer keeps the session from sending its Results (inlined).
+    bool Unk_AnyBlocked() const {
+        for (const Unk_23a33b8_Peer& peer : field_130) {
+            if (!peer.field_18 && peer.field_1c && peer.field_1d)
+                return true;
+        }
+        return std::any_of(field_130.begin(), field_130.end(), [](const Unk_23a33b8_Peer& peer) {
+            return !peer.field_18 && peer.field_1b;
+        });
+    }
 
-    u8 _70[0xa0];
+    Unk_239a418_Allocator* field_70;
+    u8 _78[0x8];
+    Unk_23a34b8* field_80;  // the channel
+    u8 _88[0x88];
     u8 _110[0x20];
     std::vector<Unk_23a33b8_Peer, Unk_2771620_Allocator<Unk_23a33b8_Peer>> field_130;
     u8 _160[0x8];
     Unk_23a3638* field_168;  // the ping listener
 };
+PKMN_OFFSET_ASSERT(Unk_23a33b8, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_23a33b8, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_130, 0x130);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_168, 0x168);
+
+// Sends each peer a Result, once.
+// 0x71006b7350
+void Unk_23a33b8::Unk_6b7350() {
+    if (field_80 == nullptr || Unk_AnyBlocked())
+        return;
+    for (Unk_23a33b8_Peer& peer : field_130) {
+        if (peer.field_19)
+            continue;
+        Unk_6b8ad0_Message<pb::Result> message(field_70);
+        message->set_isblocking(peer.field_1b);
+        if (field_80->Unk_6b7820(*message.get(), peer.field_0))
+            peer.field_19 = true;
+    }
+}
 
 // 0x71006b7820
 bool Unk_23a34b8::Unk_6b7820(const pb::Result& result, u64 peer) {
