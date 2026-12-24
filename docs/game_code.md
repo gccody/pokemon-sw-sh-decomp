@@ -4685,6 +4685,9 @@ References and what's made to be held by one:
   on the project's own headers, as `src/gflib3/families/Unk_790260.cpp` is: only T differs. Its members
   come from what its inlined constructor stores. A T with more virtual functions than `Unk_23f4660`
   has a class in between that sets the first few members; the search tries how many (`parent`).
+  Two runs of zeros that touch are the two classes' (`quads`: the first 8, 16 or 24 bytes are the parent's array). Members
+  set before the vtables' addresses are loaded are a second base's (`seconded`), and ones that lie before another
+  interface and are set before its vptr are the parent's of a class that has the interface itself (`nearer`).
 - **Copies** (`refs.py`, `tests_other`). `Ref(const Ref& other)` tests `other.m_ptr`, which clang doesn't
   connect with the pointer it has loaded: the null path passes the register on (`mov x0, x20`), where one made
   from a pointer passes `xzr`. The lifter reads from the null path which of the two it was, and writes a copy

@@ -9155,3 +9155,28 @@ def test_owner_in_an_array_gets_another_object():
     text, func = lift(words, ["void*", "u64", "void*", "void*"])
     print(func)
     assert "= Unk_Deleter<" in func
+
+
+def test_members_a_creator_sets_in_parts():
+    from lift.creators import CREATE, MAKE, Creators, quads
+
+    assert quads("u32 field_5d0[0x6] = {};") == ["u32 field_5d0[0x4] = {};", "u32 field_5e0[0x2] = {};"]
+    assert quads("u8 field_78[0x19] = {};", 24) == ["u8 field_78[0x18] = {};", "u8 field_90 = 0;"]
+    assert quads("u64 field_78 = 0;") == ["u64 field_78 = 0;"]
+
+    class Stub(Creators):
+        env = types.SimpleNamespace(groups={0x23f4660: [(0, 17), (0x48, 6)], 0x40: [(0, 17), (0x48, 6)], 0x80: [(0, 18), (0x48, 6), (0x5e8, 1)]})
+        aligned = True
+
+        def __init__(self, **opts):
+            self.opts = opts
+    fields = ["u8 _5cb[0x5];", "u32 field_5d0[0x8] = {};", "u64 field_5f0 = 0;"]
+    e = Stub()
+    e.created("Unk_40", 0x40, 0x600, fields, MAKE % CREATE)
+    assert {"seconded": 1} in e.spellings and {"quads": 16, "parent": 2} in e.spellings
+    text = Stub(seconded=1).created("Unk_40", 0x40, 0x600, fields, MAKE % CREATE)[0].raw["Unk_40"]
+    assert "struct alignas(16) Unk_40_5d0 {\n    u32 field_5d0[0x8] = {};\n};" in text and "class alignas(16) Unk_40 : public Unk_23f4660, public Unk_40_5d0 {" in text
+    text = Stub(quads=16, parent=2).created("Unk_40", 0x40, 0x600, fields, MAKE % CREATE)[0].raw["Unk_40"]
+    assert text.index("field_5d0[0x4]") < text.index("class alignas(16) Unk_40 :") < text.index("field_5e0[0x4]")
+    text = Stub(nearer=True, parent=1).created("Unk_80", 0x80, 0x600, ["u8 field_5d0[0x11] = {};", "u8 _5e1[0xf];", "u64 field_5f0 = 0;"], MAKE % CREATE)[0].raw["Unk_80"]
+    assert "Unk_80 : public Unk_80_Parent, public Unk_80_5e8 {" in text and "    u8 _5cb[0x5];\n    u8 field_5d0[0x11] = {};\n};" in text and "_5e1" not in text
