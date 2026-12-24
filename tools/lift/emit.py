@@ -56,6 +56,7 @@ from .tables import Accessors
 from .fixedstrings import FIXED_STRINGS
 from .nexlists import LISTS
 from .stationurls import URL
+from .printouts import PRINTED
 from .temps import BUILD, CODE, CODE_TAKEN, KNOWN, NEX_STRING, PASS, PASS_ALL, PIA_RESULT, REGISTERED, known, provided, unbuilt
 from .titles import TITLED, Titles
 from .untailed import Results
@@ -4998,7 +4999,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             self.getters |= self.shape.cast_from
         if self.getters or self.kinds:
             self.type_getters(d, methods)
-        for nm in sorted({*d.structs, *d.types, *self.shape.pushed_lists} & KNOWN.keys()):
+        for nm in sorted({*d.structs, *d.types, *self.shape.pushed_lists, *self.shape.temp_classes & {PRINTED}} & KNOWN.keys()):
             if KNOWN[nm].header == argblocks.HEADER and not self.shape.argblocks:
                 continue        # only named
             if not self.is_known(nm):

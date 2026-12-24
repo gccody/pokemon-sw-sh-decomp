@@ -1542,6 +1542,10 @@ class Env:
     def is_function(self, a: int) -> bool:
         return a - BASE in self.by_addr
 
+    def empty(self, a: int) -> bool:
+        """Whether the function at a is a `ret` alone."""
+        return self.is_function(a) and struct.unpack_from("<I", self.img, a - BASE)[0] == RET
+
     def is_rodata(self, a: int) -> bool:
         return a in self.imports or self.ro[0] <= a - BASE < self.ro[1]
 

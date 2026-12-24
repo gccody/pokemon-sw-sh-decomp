@@ -5381,6 +5381,10 @@ References and what's made to be held by one:
   base's constructor, NEX's `StepSequenceJob(2, Unk_15c5880_arg())`, a class with an inline constructor stands between the two, as in 0x710163a980.
 - Two objects passed by value have their places in the source's order, the first the highest one, whatever the order of the blocks:
   `if (!c) { f(Error(4)); return true; }` before the rest (`lift/guards.py`), as in 0x7101574230.
+- **Pia's log functions** are empty, but are still told flags (`lift/printouts.py`, off with `{"printouts": False}`): a temporary
+  `nn::pia::Unk_1653bb0_flags`.
+- A function that a header the text includes declares with another result (`operator new`'s in `<nn/nex/RootObject.h>`) keeps the header's
+  declaration, and its result is cast (`lift/headers.py`).
 - **Payloads of Pia's messages** (`tools/lift/payloads.py`, off with `{"payloads": False}`). The header's size, added up from
   the flags at 0x38, and the pointer at 8 before it are the message's `Data()`.
 - **The program's own functions with a format** (`PKcz` at the end of the name) take what the format asks for, or, where the

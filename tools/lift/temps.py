@@ -25,6 +25,7 @@ from .labels import NAME, NAMES
 from .fixedstrings import FIXED_STRINGS
 from .nexlists import LISTS
 from .nexstrings import STRING as NEX_STRING
+from .printouts import PRINTED
 from .stationurls import URL
 from .strings import STRING
 from .refs import REF
@@ -73,6 +74,7 @@ inline R Unk_PassAll(R (*function)(Params...), Args... args) {
 PIA_RESULT = "nn::pia::Unk_165e060"
 REGISTERED = "Unk_236d228"      # the object whose inline destructor takes it out of a table (shape.py, registered)
 KNOWN = {PIA_RESULT: Known("pia/common/Unk_165e060.h", 0x10, {(0, 4): "m_Value"}),
+         PRINTED: Known("pia/common/Unk_1653bb0_flags.h", 0x10, {(0, 8): "field_0", (8, 4): "field_8"}),
          REGISTERED: Known("unsorted/registry/Unk_236d228.h", 8, {}),
          NEX_STRING: Known("nn/nex/String.h", 0x28, {(8, 1): "m_buf[0]", (0x18, 8): "m_ptr", (0x20, 8): "m_capacity"}),
          URL: Known("nn/nex/StationURL.h", 0x70, {(8, 8): "m_address", (0x10, 4): "m_scheme", (0x60, 8): "m_text",
