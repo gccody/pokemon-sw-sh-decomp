@@ -4,6 +4,7 @@
 // own code is that of containers.h and sorted_array.h, with the allocator's
 // functions called on the object. Placeholder names.
 #include "containers.h"
+#include <string.h>
 
 void* Unk_3046a0(int poolId, size_t size, u32 align);
 u32 Unk_304740(int poolId, void* ptr);
@@ -22,6 +23,15 @@ struct Unk_HybridAlloc {
     void Free(void* items) {
         if (field_0 != items)
             Unk_304740(Unk_237e820, items);
+    }
+
+    void TransferMem(T*& items, Unk_HybridAlloc& other, T* otherItems) {
+        if (static_cast<void*>(other.field_0) == otherItems) {
+            memcpy(field_0, other.field_0, sizeof(field_0));
+            items = reinterpret_cast<T*>(field_0);
+        } else {
+            items = otherItems;
+        }
     }
 };
 
@@ -96,7 +106,38 @@ struct Unk_AllocArray : A {
             field_c = 0;
         }
     }
+
+    // The array with `size` items, the new ones constructed.
+    bool Resize(u32 size);
+
+    // Takes the items of another array, or a copy of those in its own room.
+    void Transfer(Unk_AllocArray& other) {
+        Term();
+        this->TransferMem(field_0, other, other.field_0);
+        field_8 = other.field_8;
+        field_c = other.field_c;
+        other.field_0 = nullptr;
+        other.field_8 = 0;
+        other.field_c = 0;
+    }
 };
+
+template <class T, class A, u32 GrowBy>
+inline bool Unk_AllocArray<T, A, GrowBy>::Resize(u32 size) {
+    u32 length = Length();
+    if (size < length) {
+        field_8 = size;
+        return true;
+    }
+    if (size > field_c) {
+        if (!GrowArray(size - length))
+            return false;
+    }
+    for (u32 i = length; i < size; i++)
+        new (field_0 + i, Unk_Placement()) T;
+    field_8 = size;
+    return true;
+}
 
 // The array kept sorted, its items their own keys.
 template <class K, class A, u32 GrowBy = 1>
@@ -124,6 +165,9 @@ struct Unk_AllocSortedSet : Unk_AllocArray<K, A, GrowBy> {
     // The caller sets it.
     K* AddNoSetKey(K key);
 
+    // The item of `key`, added when it isn't there.
+    K* Set(K key);
+
     K* Add(K key) {
         K* item = AddNoSetKey(key);
         if (item != nullptr)
@@ -142,6 +186,22 @@ K* Unk_AllocSortedSet<K, A, GrowBy>::AddNoSetKey(K key) {
         item = this->Insert(index);
     } else {
         item = this->AddLastGrow();
+    }
+    return item;
+}
+
+// Not inline either.
+template <class K, class A, u32 GrowBy>
+K* Unk_AllocSortedSet<K, A, GrowBy>::Set(K key) {
+    bool found;
+    K* item = BinarySearch(key, found);
+    if (!found) {
+        if (item != nullptr)
+            item = this->Insert(static_cast<u32>(item - this->field_0));
+        else
+            item = this->AddLastGrow();
+        if (item != nullptr)
+            *item = key;
     }
     return item;
 }
