@@ -27,7 +27,7 @@ F4, F2, U4, U2, B16, B8 = "float32x4_t", "float32x2_t", "uint32x4_t", "uint32x2_
 S4, D2 = "int32x4_t", "float64x2_t"
 SHORT = {F4: "f32", F2: "f32", U4: "u32", U2: "u32", B16: "u8", B8: "u8", S4: "s32", D2: "f64"}
 WIDE = {F4, U4, B16, S4, D2}
-OPS = {"lane", "vlow", "vhigh", "vdup", "vset", "vcombine", "vcall", "vconst", "vfma", "vlanes", "vhelp"}
+OPS = {"lane", "vlow", "vhigh", "vdup", "vset", "vcombine", "vcall", "vconst", "vfma", "vlanes", "vhelp", "vrow"}
 # operations with a name of their own: mnemonic -> (4s, 2s)
 NAMED = {"frsqrte": "vrsqrte", "frsqrts": "vrsqrts", "frecpe": "vrecpe", "frecps": "vrecps", "fsqrt": "vsqrt",
          "fabs": "vabs", "fmin": "vmin", "fmax": "vmax", "fminnm": "vminnm", "fmaxnm": "vmaxnm", "faddp": "vpadd",
@@ -576,7 +576,9 @@ def expr(e, v):
         return call(e, v, ft, q)
     if op == "vhelp":
         e.math = True
-        return f"{v.imm}({', '.join(arg(e, x, F4)[0] for x in a)})", 16, F4 if v.w == 16 else "f32"
+        return f"{v.imm}({', '.join(arg(e, x, F4)[0] for x in a)})", 16, F4 if v.vt == F4 else v.vt or "f32"
+    if op == "vrow":
+        return f"{e.ex(a[0])[0]}.{v.imm}", 16, F4
     raise LiftError("render " + op)
 
 

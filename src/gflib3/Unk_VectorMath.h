@@ -76,3 +76,60 @@ inline float32x4_t Unk_Cross(float32x4_t a, float32x4_t b) {
     return vfmsq_f32(vmulq_f32(Unk_Swizzle<1, 2, 0, 3>(a), Unk_Swizzle<2, 0, 1, 3>(b)),
                      Unk_Swizzle<2, 0, 1, 3>(a), Unk_Swizzle<1, 2, 0, 3>(b));
 }
+
+// Lanes of two vectors, the second's as 4 to 7.
+template <u8 A, u8 B, u8 C, u8 D>
+inline float32x4_t Unk_Shuffle(float32x4_t a, float32x4_t b) {
+    uint8x8x4_t table = {
+        {vreinterpret_u8_f32(vget_low_f32(a)), vreinterpret_u8_f32(vget_high_f32(a)),
+         vreinterpret_u8_f32(vget_low_f32(b)), vreinterpret_u8_f32(vget_high_f32(b))}};
+    const uint8x8_t low = {4 * A, 4 * A + 1, 4 * A + 2, 4 * A + 3,
+                           4 * B, 4 * B + 1, 4 * B + 2, 4 * B + 3};
+    const uint8x8_t high = {4 * C, 4 * C + 1, 4 * C + 2, 4 * C + 3,
+                            4 * D, 4 * D + 1, 4 * D + 2, 4 * D + 3};
+    return vcombine_f32(vreinterpret_f32_u8(vtbl4_u8(table, low)),
+                        vreinterpret_f32_u8(vtbl4_u8(table, high)));
+}
+
+// The first three rows of a matrix.
+struct Unk_Rows {
+    float32x4_t x;
+    float32x4_t y;
+    float32x4_t z;
+};
+
+// The matrix of a rotation.
+inline Unk_Rows Unk_RowsOf(float32x4_t q) {
+    const uint32x4_t xyz = {~0u, ~0u, ~0u, 0u};
+    const float32x4_t one = {1.0f, 1.0f, 1.0f, 0.0f};
+    float32x4_t v = vreinterpretq_f32_u32(vandq_u32(vreinterpretq_u32_f32(q), xyz));
+    float32x4_t yxx = Unk_Swizzle<1, 0, 0, 3>(v);
+    yxx = vmulq_f32(yxx, yxx);
+    float32x4_t zzy = Unk_Swizzle<2, 2, 1, 3>(v);
+    zzy = vmulq_f32(zzy, zzy);
+    yxx = vaddq_f32(yxx, yxx);
+    zzy = vaddq_f32(zzy, zzy);
+    float32x4_t diagonal = vsubq_f32(one, vaddq_f32(zzy, yxx));
+    float32x4_t product = vmulq_f32(Unk_Swizzle<1, 2, 0, 3>(v), v);
+    product = vaddq_f32(product, product);
+    float32x4_t byW = vmulq_f32(Unk_Swizzle<2, 0, 1, 3>(v), vdupq_laneq_f32(q, 3));
+    byW = vaddq_f32(byW, byW);
+    float32x4_t sum = vaddq_f32(product, byW);
+    float32x4_t difference = vsubq_f32(product, byW);
+    float32x4_t last = Unk_Shuffle<2, 5, 7, 7>(sum, difference);
+    float32x4_t others = Unk_Shuffle<0, 6, 4, 1>(sum, difference);
+    Unk_Rows rows;
+    rows.x = Unk_Shuffle<0, 4, 5, 3>(diagonal, others);
+    rows.y = Unk_Shuffle<6, 1, 7, 3>(diagonal, others);
+    rows.z = Unk_Shuffle<4, 5, 2, 3>(diagonal, last);
+    return rows;
+}
+
+// The matrix of a rotation after a scale.
+inline Unk_Rows Unk_RowsOf(float32x4_t q, float32x4_t scale) {
+    Unk_Rows rows = Unk_RowsOf(q);
+    rows.x = vmulq_f32(rows.x, vdupq_laneq_f32(scale, 0));
+    rows.y = vmulq_f32(rows.y, vdupq_laneq_f32(scale, 1));
+    rows.z = vmulq_f32(rows.z, vdupq_laneq_f32(scale, 2));
+    return rows;
+}
