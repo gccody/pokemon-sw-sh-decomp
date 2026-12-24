@@ -80,7 +80,7 @@ struct Unk_ec84a0_Local60_20 {
 PKMN_OFFSET_ASSERT(Unk_ec84a0_Local60_20, field_48, 0x48);
 Unk_ec84a0_Local60 Unk_9b4980(const char*);
 Unk_ec84a0_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 
 // 0x7100ec84a0

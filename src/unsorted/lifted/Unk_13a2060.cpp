@@ -196,7 +196,7 @@ extern u32 Unk_2771620;
 void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String&);
 Unk_13a2060_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

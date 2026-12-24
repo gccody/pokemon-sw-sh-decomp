@@ -209,7 +209,7 @@ struct Unk_12f9920_Local60_8 {
 PKMN_OFFSET_ASSERT(Unk_12f9920_Local60_8, field_48, 0x48);
 Unk_23f4660_Name Unk_955da0(const char*);
 Unk_12f9920_Local48 Unk_96a5a0(void*, u32, void*, u32, u64, u64);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_23f4660_Name Unk_96a3a0(const char*);
 Unk_12f9920_Local48_ Unk_b77710(void*, u32, void*, u32, u64, u64);
 Unk_23f4660_Name Unk_956130(const char*);

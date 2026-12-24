@@ -14,7 +14,7 @@ struct Unk_23dcdd0 {
     void vf12();
     void vf19();
 };
-void Unk_c697c0(void*, void*, u32);
+void Unk_c697c0(void*, void*, bool);
 void Unk_c6a2d0(void*);
 void Unk_c63170(void*);
 

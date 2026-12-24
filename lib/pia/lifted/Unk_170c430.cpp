@@ -94,7 +94,7 @@ PKMN_OFFSET_ASSERT(Unk_1713d10_Self, field_230, 0x230);
 bool Unk_16c6880_get(const Unk_16c6880*);
 u64 Unk_1749cd0_get(const Unk_1749cd0*);
 Unk_174de60_Result* Unk_174de60_get(const Unk_174de60*);
-nn::pia::Unk_165e060 Unk_1710e30(void*, void*, u32, void*, u32);
+nn::pia::Unk_165e060 Unk_1710e30(void*, void*, u32, void*, u8);
 void* Unk_16d5170(void*, void*);
 extern Unk_27fb310_Data_0* Unk_27fb310;
 extern void* Unk_27fc2d8;

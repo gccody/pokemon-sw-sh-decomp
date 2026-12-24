@@ -249,7 +249,7 @@ extern u32 Unk_2771620;
 void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_23f4660_Name Unk_7950c0(const char*);
 Unk_de3660_Local90 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_1307dd0_call(void*, void*, bool);
 namespace nn {
 namespace os {

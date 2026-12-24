@@ -77,7 +77,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 extern "C" char* strncpy(char*, const char*, unsigned long);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern Unk_239a528* Unk_24ba738;
 
 // 0x7100e7e400

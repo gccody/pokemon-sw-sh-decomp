@@ -181,7 +181,7 @@ Unk_a6de60_Local80 Unk_9b2290(const char*);
 void Unk_95ae30(void*, const Unk_23f4660_Name*, bool);
 Unk_a6dfc0_Local70 Unk_a49010(const char*);
 Unk_a6dfc0_Local28 Unk_b77710(void*, u32, void*, u32, u64, u64);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 
 // 0x7100a6de60

@@ -2,7 +2,7 @@
 #include <types.h>
 #include "unsorted/Unk_236d3d8.h"
 #include "unsorted/Unk_23f4660.h"
-void Unk_5e2930(Unk_239a418* object, void* holder, bool arg);
+void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 void Unk_5e26a0(Unk_239a418* object);
 struct Unk_96e6e0_File : Unk_239a418 {
     u8 _60[0x130];

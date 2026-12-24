@@ -32,7 +32,7 @@ extern template u64* Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>, 1>::Set(u6
 
 struct Unk_358840_Ids : Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>, 1> {
     // Adds the items of another set.
-    void Union(const Unk_358840_Ids& other);
+    void Unk_35aef0(const Unk_358840_Ids& other);
 };
 
 struct Unk_358840_Self {
@@ -42,7 +42,7 @@ struct Unk_358840_Self {
     // 1, or 2 without memory.
     u32 Copy(const Unk_358840_Self& other);
     void Unk_358a80();
-    bool SetGain(f32 gain, Unk_358840_Key key);
+    bool Unk_359150(f32 gain, Unk_358840_Key key);
     // The item of a key, added when it isn't there.
     Unk_358840_Item* Set(Unk_358840_Key key);
 
@@ -129,7 +129,7 @@ Unk_358840_Item* Unk_358840_Self::Set(Unk_358840_Key key) {
 // 0x710035aef0
 // NON_MATCHING: the original reads *b again before it stores *a, and loads this array's items before
 // the other's.
-void Unk_358840_Ids::Union(const Unk_358840_Ids& other) {
+void Unk_358840_Ids::Unk_35aef0(const Unk_358840_Ids& other) {
     u32 count = Length() + other.Length();
     u32 common = 0;
     if (Length() != 0) {
@@ -188,7 +188,7 @@ void Unk_358840_Self::Unk_358a80() {
 }
 
 // 0x7100359150
-bool Unk_358840_Self::SetGain(f32 gain, Unk_358840_Key key) {
+bool Unk_358840_Self::Unk_359150(f32 gain, Unk_358840_Key key) {
     Unk_358840_Item* item = Exists(key);
     if (item == nullptr)
         item = Add(key);
@@ -257,8 +257,8 @@ struct Unk_2385828 : Unk_2385850 {
     const Unk_358840_Self& Sends() const { return field_b8 ? field_20 : Default()->Sends(); }
     const Unk_358840_Self& Outputs() const { return field_b9 ? field_60 : Default()->Outputs(); }
 
-    void AddSends() { field_a0.Union(Sends().field_28); }
-    void AddOutputs() { field_a0.Union(Outputs().field_28); }
+    void AddSends() { field_a0.Unk_35aef0(Sends().field_28); }
+    void AddOutputs() { field_a0.Unk_35aef0(Outputs().field_28); }
     // Updates every object of field_a0.
     void Notify();
 
@@ -389,7 +389,7 @@ bool Unk_35a8f0(Unk_2385828* self, const Unk_35a8f0_Item* items, const u32& coun
         const f32& gain = items[i].field_c;
         u32 device = items[i].field_8;
         if (device != 0 && gain > 0.0f)
-            ok &= self->field_60.SetGain(gain, Unk_358840_Key(items[i].field_0, device));
+            ok &= self->field_60.Unk_359150(gain, Unk_358840_Key(items[i].field_0, device));
     }
     if (!ok)
         return false;
@@ -400,7 +400,7 @@ bool Unk_35a8f0(Unk_2385828* self, const Unk_35a8f0_Item* items, const u32& coun
 // 0x710035a190
 bool Unk_35a190(Unk_2385828* self, u64 id, f32 gain) {
     self->OwnSends();
-    if (!self->field_20.SetGain(gain, Unk_358840_Key(id, 0)))
+    if (!self->field_20.Unk_359150(gain, Unk_358840_Key(id, 0)))
         return false;
     Unk_35a2f0(self);
     return true;
@@ -420,7 +420,7 @@ bool Unk_35a790(Unk_2385828* self, f32 gain) {
 bool Unk_35a9a0(Unk_2385828* self, u64 id, u32 device, f32 gain) {
     if (!self->OwnOutputs())
         return false;
-    if (!self->field_60.SetGain(gain, Unk_358840_Key(id, device)))
+    if (!self->field_60.Unk_359150(gain, Unk_358840_Key(id, device)))
         return false;
     Unk_35a2f0(self);
     return true;

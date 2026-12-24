@@ -76,7 +76,7 @@ struct Unk_14991e0_Local60_20 {
 PKMN_OFFSET_ASSERT(Unk_14991e0_Local60_20, field_48, 0x48);
 Unk_14991e0_Local60 Unk_1306f20(const Unk_5cfad0_Literal&);
 Unk_14991e0_Local28 Unk_c47200(void*, u32, void*, u32, u64, u64);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern u8 Unk_2441528 __attribute__((visibility("hidden")));
 extern void* Unk_24ba738;
 

@@ -303,7 +303,7 @@ struct Unk_14afe60_Local98_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_14afe60_Local98_0, field_48, 0x48);
 Unk_14afe60_Local80 Unk_9b2290(const char*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_14afe60_Local80_ Unk_e884e0(const char*);
 void Unk_14b5b70(u64, u32, u64);
 Unk_14afe60_Local80__ Unk_948390(const char*);

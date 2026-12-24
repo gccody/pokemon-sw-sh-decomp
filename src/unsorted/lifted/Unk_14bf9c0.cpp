@@ -1402,7 +1402,7 @@ extern u8 Unk_1f36298 __attribute__((visibility("hidden")));
 void* Unk_691560(void*);
 void Unk_17c1b70_call(Unk_17c1b70*, bool);
 Unk_14d5190_Local28 Unk_96bb80(void*, u32, void*, u32, u64, u64);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 void Unk_17c19e0_set(Unk_17c19e0*);
 void Unk_5e2bc0(Unk_239a418*, void*);

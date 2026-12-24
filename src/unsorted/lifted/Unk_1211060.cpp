@@ -174,7 +174,7 @@ PKMN_OFFSET_ASSERT(Unk_1211060_Self_2b8, field_48, 0x48);
 void* Unk_1133c30_call(u32);
 Unk_23f4660_Name Unk_1306f20(const Unk_5cfad0_Literal&);
 Unk_1211060_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_1211c20(void*) __attribute__((visibility("hidden")));
 void Unk_12121f0_update() __attribute__((visibility("hidden")));
 void Unk_1213420_set(const Unk_1213420*, Unk_1213420*) __attribute__((visibility("hidden")));

@@ -177,7 +177,7 @@ Unk_f94850_Local70 Unk_ece390(u16, u16, bool, u32);
 u32 Unk_7670a0_call(const Unk_7670a0*);
 Unk_f94850_Locala0 Unk_ece2d0(u16, u16, u32);
 Unk_f94850_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 extern Unk_239a528* Unk_24ba738;
 
 // 0x7100f94850

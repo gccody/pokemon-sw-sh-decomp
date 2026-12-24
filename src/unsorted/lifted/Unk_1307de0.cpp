@@ -190,7 +190,7 @@ struct Unk_1307de0_Local88___20 {
 PKMN_OFFSET_ASSERT(Unk_1307de0_Local88___20, field_48, 0x48);
 Unk_1307de0_Local88_ Unk_130b6b0(void*, u32);
 Unk_1307de0_Local58 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, bool);
+void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_1307de0_Local88__ Unk_130be10(void*, u32);
 void Unk_5e26a0(Unk_239a418*);
 void Unk_1308200(void*);
