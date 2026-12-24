@@ -5381,6 +5381,18 @@ References and what's made to be held by one:
 - **A bool joined with a call's** (`shorts` in `tools/lift/spelled.py`): `orr w8, w21, w0 ; and w0, w8, #1` is `f() || v`, v a local, or `f() && v`.
 - **Conditions with a constant** (`Shaper.bad`). `cmp w1, #0 ; b.le` is `!(x > 0)`, since clang makes `x < 1` of
   `x <= 0`, and `cmp w0, #0x1f3 ; cinc w0, w8, ls` is `x > 0x1f3 ? 2 : 3`: the arms are the other way round.
+- **Items searched in a vector** (`tools/lift/vectorfinds.py`). A look at the first item, then a loop from the
+  second one that ends with `ldr x12, [x10], #0x20 ; cmp ; b.ne ; sub x10, x10, #0x20`, is `std::find_if` over a
+  `std::vector`. Its iterators are what counts: a loop over pointers, even in an inlined function, is turned once
+  and not twice. The key goes by reference into a function object (`Unk_KeyIs`), and what was found is compared
+  with `items.end()`. If all that's read of it is its index (`cmp x10, x9 ; csinv w9, w10, wzr, ne`, or a second
+  test for -1 after the one for the end), an inlined function returned that: `Unk_KeyedIndex`. It has `auto end =
+  items.end();` first where the two members aren't loaded by one `ldp`. `{"vectorfinds": "items"}` keeps the
+  item, `{"vectorfinds": False}` the loop.
+- **`items.at(i)`** (`tools/lift/vectorats.py`). A count of items compared with an index, and libc++'s
+  `__throw_out_of_range` for the vector where it isn't below that. `{"vectorats": "joined"}` leaves the item in the
+  expression that uses it (`a.at(i).b.at(j) = x`), `{"vectorats": "first"}` writes a test of `begin == end` before
+  that error as `.at(0)`, and `False` turns it off.
 - **Objects that outlive the call that reads them** (`unscoped` in `tools/lift/spelled.py`): `Name l0("..."); s32 r = Find(items, l0);`
   with its destructor at the end of everything rather than right after the call, so what follows is in its scope.
 - **Bytes that are bools**: a member's byte that's only compared with 0, stored, or passed to a `bool` parameter is a `bool`. As

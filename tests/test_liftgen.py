@@ -62,6 +62,7 @@ from lift.wordbits import first_bytes, with_words
 from lift.tallies import tallied
 from lift.thunked import thunked
 from lift.typeslots import typed as typeslots
+from lift.vectorats import THROW
 
 BASE = 0x7100000000
 ADDR = BASE + 0x1000
@@ -8930,6 +8931,36 @@ FOUND = [0xA9402408, 0xEB08013F, 0x54000280, 0xF940050A, 0xEB01015F, 0xAA0803EA,
          0x54000040]
 
 
+def test_item_searched_in_a_vector():
+    # auto it = std::find_if(items.begin(), items.end(), [&](const Item& i) { return i.key == a1; }); if (it != items.end()) g(&*it);
+    words = [0xAA0003E8, 0xF9400000, 0xF9400508, 0xEB08001F, 0x54000180, 0xF9400409, 0xEB01013F, 0x54000120, 0x91008009, 0xEB09011F,
+             0x54000120, 0xF940052A, 0x91008129, 0xEB01015F, 0x54FFFF61, 0xD1008120, 0xEB08001F, 0x54000040, 0x14000000 | (CALLEE - ADDR) // 4 - 18, RET]
+    g = {CALLEE: Sig("Unk_2000", ["void*"])}
+    text, func = lift(words, ["void*", "u64"], {"ret": "void"}, callees=g)
+    assert "std::find_if(" in func and "Unk_KeyIs<Unk_Item<0x20>, 0x8, u64>{a1}" in func and "->end())" in func and "for (" not in func
+    assert "#include <algorithm>" in text and "#include <vector>" in text and "struct Unk_KeyIs {" in text
+    assert "find_if" not in lift(words, ["void*", "u64"], {"ret": "void", "vectorfinds": False}, callees=g)[1]
+
+
+def test_index_of_an_item_searched_in_a_vector():
+    # s32 i = it != items.end() ? it - items.begin() : -1; if (i != -1) g(i);
+    words = [*FOUND, 0x14000000 | (CALLEE - ADDR) // 4 - 21, RET]
+    g = {CALLEE: Sig("Unk_2000", ["s32"])}
+    text, func = lift(words, ["void*", "u64"], {"ret": "void"}, callees=g)
+    assert "s32 v0 = Unk_KeyedIndex<0x20, 0x8, u64>(static_cast<const void*>(a0), a1);" in func and "-1" in func and "for (" not in func
+    assert text.index("struct Unk_Item") < text.index("struct Unk_KeyIs {") < text.index("inline s32 Unk_KeyedIndex(")
+    assert "Unk_KeyedIndex" not in lift(words, ["void*", "u64"], {"ret": "void", "vectorfinds": "items"}, callees=g)[1]
+
+
+def test_item_of_a_vector_whose_index_is_checked(monkeypatch):
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == THROW)
+    # a0->at(a1) = a2: the vector throws the error, a call of libc++'s
+    words = [0xA9402809, 0xCB09014A, 0x2A0103E8, 0x9342FD4A, 0xEB08015F, 0x54000069, 0xB8287922, RET, 0xA9BF7BFD, 0x910003FD, bl(10, THROW)]
+    g = {THROW: Sig("_ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv", ["void*"])}
+    _, func = lift(words, ["void*", "u32", "u32"], {"ret": "void"}, callees=g)
+    assert "->at(static_cast<u64>(a1)))" in func and "throw" not in func and "if (" not in func
+
+
 def test_object_that_outlives_its_call():
     text = """    s32 r0;
     {
@@ -8951,3 +8982,14 @@ def test_object_that_outlives_its_call():
     assert spelled(two, "unscoped") == two
 
 
+def test_items_of_two_vectors_in_one_expression(monkeypatch):
+    # a0->at(a1) and more, in one block: {"vectorats": "joined"} goes on after the first one
+    monkeypatch.setattr(Env, "noreturn", lambda self, t: t == THROW)
+    one = [0xA9402809, 0xCB09014A, 0x2A0103E8, 0x9343FD4A, 0xEB08015F]          # u64s
+    words = [*one, 0x54000129, 0xF8687920, 0xA9402809, 0xCB09014A, 0x9342FD4A, 0xEB08015F, 0x54000069, 0xB8287922, RET, 0xD503201F, 0xD503201F]
+    words[5] = 0x54000009 | (14 - 5) << 5
+    words[11] = 0x54000009 | (14 - 11) << 5
+    words[14:] = [bl(14, THROW)]
+    g = {THROW: Sig("_ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv", ["void*"])}
+    _, func = lift(words, ["void*", "u32", "u32"], {"ret": "void", "vectorats": "joined"}, callees=g)
+    assert func.count("->at(") == 2 and "if (" not in func

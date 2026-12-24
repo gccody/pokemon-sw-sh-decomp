@@ -105,6 +105,7 @@ from lift.tallied import tallied  # noqa: E402
 from lift.throughrefs import through  # noqa: E402
 from lift.lanes import listed  # noqa: E402
 from lift.lowresults import with_low_results  # noqa: E402
+from lift.vectorfinds import with_real_vector  # noqa: E402
 from lift.made import with_made  # noqa: E402
 from lift.namedlambdas import named_lambdas  # noqa: E402
 from lift.midbases import with_base_between  # noqa: E402
@@ -566,6 +567,11 @@ def lift(addr: int, opts=None):
             if opts.get("setters", True) and (made := with_setters(*r)) is not None:
                 r = made
                 e.more += [] if "setters" in opts else [{"setters": False}]
+            r = with_real_vector(*r) or r
+            if "vectorats" not in opts and ("->at(" in r[1] or "__throw_out_of_range" in r[1]):
+                e.more += [{"vectorats": "joined"}, {"vectorats": "first"}, {"vectorats": False}]
+            if "vectorfinds" not in opts and "Unk_Key" in r[1]:
+                e.more += [{"vectorfinds": "items"}, {"vectorfinds": False}]
             if opts.get("currents", True) and (made := with_current(*r)) is not None:
                 r = made
                 e.more += [] if "currents" in opts else [{"currents": False}]
