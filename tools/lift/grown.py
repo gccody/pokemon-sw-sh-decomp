@@ -415,6 +415,15 @@ class Grown:
             for v in x.ops:
                 if v is alloc or v.op == "load":
                     continue
+                if v.op == "call" and not v.snap and v.imm != self.env.base + FREE and (cal := self.env.callee(v.imm)) and cal.name == "memcpy":
+                    # an item too large for a few loads and stores
+                    if len(v.a) != 3 or (n := self.resolve(v.a[2])).op != "const" or n.imm != made.size:
+                        return False
+                    (to, at), (root, off) = self.grown_place([v.a[0]], 0), self.grown_place([v.a[1]], 0)
+                    if to is not r or at % made.size or root is None or root.op != "load" or off % made.size or not self.grown_member(root, array, 0):
+                        return False
+                    made.moves = words(made.size)
+                    continue
                 if v.op == "call":
                     if v.snap or v.imm != self.env.base + FREE or done["free"]:
                         return False
@@ -536,9 +545,18 @@ def existing(before, inner, after, ty, nm, init, fields=()):
     if m is None:
         return None
     it, end = f"Unk_ArrayIterator<{ty}>", m[2]
+    # the test of a null pointer that the function gives back goes with that of the end
+    v, e = re.escape(nm), re.escape(end)
+    after = [re.sub(rf"(?<![.>\w]){e} ([!=]=) {v}(?=[ );])", rf"{nm} \1 {end}", x) for x in after]
+    after = [re.sub(rf"(?<![.>\w]){v} (!= nullptr &&|== nullptr \|\|) {v} ([!=]=) {e}(?=[ );])",
+                    lambda m: f"{nm} {m[2]} {end}" if m[1][0] == m[2][0] else m[0], x) for x in after]
+    given = member_given(after, nm, end)
     test = re.compile(rf"(?<![.>\w]){re.escape(nm)} ([!=]=) {re.escape(end)}(?=[ );])")
     k = next((k for k, x in enumerate(after) if test.search(x)), None)
     use = re.compile(rf"(?<![.>\w]){re.escape(nm)}\b(?!\()")
+    if given is not None:
+        after, head, nm, item = given
+        return with_reads(before, inner, after, (head, nm, item), it, init, end)
     if k is None or any(use.search(x) for x in after[:k]) or any(test.search(x) for x in after[k + 1:]):
         return None
     after = [*after[:k], test.sub(rf"{nm} \1 nullptr", after[k]), *after[k + 1:]]
@@ -554,6 +572,36 @@ def existing(before, inner, after, ty, nm, init, fields=()):
         after = [re.sub("&" + whole + r"(?!\[|->)", nm, x) for x in after]
         after = [re.sub(whole + r"(?=\[|->)", f"(*{nm})", x) for x in after]
         after = [re.sub(whole, f"*{nm}", x) for x in after]
+    return with_reads(before, inner, after, (head, nm, item), it, init, end)
+
+
+def member_given(after, nm, end):
+    """Where the lines `after` a search make a pointer to a member of what was found, or null, and test nothing but that:
+    (the lines without that, the pointer's type and name, what it is of the iterator's item), else None."""
+    same = {end: None}
+    v = re.escape(nm)
+    for k, x in enumerate(after):
+        if d := re.fullmatch(rf" *[\w:<>]+\* (\w+) = {re.escape(end)};", x):
+            same[d[1]] = k
+            continue
+        ends = "|".join(map(re.escape, same))
+        d = re.fullmatch(rf" *([\w:<>]+\*) (\w+) = {v} == (?:{ends}) \? nullptr : (.*\b{v}->field_\w+\)?);", x)
+        if d is None:
+            if re.search(rf"(?<![.>\w]){v}\b", x):
+                return None
+            continue
+        test = re.compile(rf"(?<![.>\w])(?:{v} ([!=]=) (?:{ends})|(?:{ends}) ([!=]=) {v})(?=[ );])")
+        rest = [test.sub(lambda e, d=d: f"{d[2]} {e[1] or e[2]} nullptr", y) for y in after[k + 1:]]
+        if any(re.search(rf"(?<![.>\w]){v}\b", y) for y in rest):
+            return None
+        gone = {i for n, i in same.items() if i is not None and not any(re.search(rf"\b{n}\b", y) for y in (*after[i + 1:k], *rest))}
+        return [*(y for i, y in enumerate(after[:k]) if i not in gone), *rest], d[1], d[2], re.sub(rf"\b{v}->", "(*it).", d[3])
+    return None
+
+
+def with_reads(before, inner, after, made, it, init, end):
+    """`existing`'s lines: `made` is the type and the name of what is given back, and its text."""
+    head, nm, item = made
     names, i = {}, len(before)
     while i and (d := re.fullmatch(r" *(?!return\b)[\w:<>, ]+?[ *&]+(\w+) = ([^;]*);", before[i - 1])) and not re.search(r"\w\(|[-+=]=|\+\+|--", re.sub(CASTS, "", d[2])):
         i -= 1

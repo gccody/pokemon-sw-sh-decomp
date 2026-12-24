@@ -5388,6 +5388,19 @@ References and what's made to be held by one:
   `tools/lift/outcomes.py`) is declared by the statement that makes it.
 - **A load at a loop's top** (`reheaded` in `tools/lift/shape.py`, off with `{"topped": False}`): what was loaded and used
   before the loop and is loaded again at its end is one load in the loop. Clang had moved it to the two ways in.
+- **Unrolled loops with the rest behind them** (`epilogue` in `tools/lift/reroll.py`). Where the index starts with a constant, clang puts
+  the rounds that are left after the loop of two, four or eight: `and w9, w8, #3 ; cmp ; b.lo`, the long loop, then a loop that counts `n % 4`
+  down. The last copy is the loop, and it goes on to `n`. From 1, the odd round's test is `mvn w8, w10 ; and w8, w8, #1`.
+- **Results that are tested and returned** (`{"held_results": True}`): `u32 r = f(); if (r != 1) ...; return r;` keeps the call's result in a
+  register of its own, where `return f() ...` converts it twice.
+- **What a call leaves in d0** counts as a float result only while x0's isn't read: a loop that calls a virtual function with an integer
+  result doesn't pass its own float along to the next round's call.
+- **Members of an item that was looked up** (`existing` in `tools/lift/grown.py`): `add x8, x10, #8 ; cmp x10, x11 ; csel x8, xzr, x8, eq` is a
+  Wwise lookup that gives back the address of the item's value, or null. Items too large for a few registers are moved with `memcpy` when the array grows.
+- **Words set byte by byte** (`tools/lift/setbytes.py`, `{"set_bytes": 1}`, or 2 for halves). `mov w8, #0xb0 ; movk w8, #0x40, lsl #16` again for every
+  value, next to each other, was four stores of a byte (Wwise's MIDI events). A constant that is one in the source is kept in a register and added to.
+- **Destructors inlined in their thunks** (`tools/lift/thunked.py`, `{"thunked": True, "typed": True}`): `mov x19, x0 ; str x9, [x19, #-0x18]!`, where the
+  thunk goes on by the pointer it was given. The parameter is typed as a class of the object's size, and calls the destructor, inline, of the whole.
 
 `liftgen.py unwrite <file>` takes functions out again, to search them anew once
 the lifter knows a better way to write them. Undecompiled functions whose

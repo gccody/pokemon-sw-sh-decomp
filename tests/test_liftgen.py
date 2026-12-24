@@ -49,12 +49,15 @@ from lift.refs import CLASS, YIELDING, null_copies
 from lift.rows import with_rows
 from lift.bundles import with_defaults
 from lift.bytefields import with_bytes
+from lift.grown import existing
 from lift.made import with_made
 from lift.randoms import with_random
+from lift.setbytes import set_bytes
 from lift.sided import with_sided
 from lift.spelled import bracketed, spelled, spellings
 from lift.wordbits import first_bytes, with_words
 from lift.tallies import tallied
+from lift.thunked import thunked
 from lift.typeslots import typed as typeslots
 
 BASE = 0x7100000000
@@ -7741,6 +7744,21 @@ def test_item_added_to_an_array_that_grows(helpers):
     assert "AddLast" not in lift(other, ["void*", "u32", "void*"], **GROWN_ENV)[1]
 
 
+def test_large_item_added_to_an_array_that_grows(helpers):
+    # Item* item = self->field_20.AddLast(); if (item) { item->key = k; } return item; with items of 0x78 bytes: memcpy moves them
+    words = [0xA9BB67FA, 0xA9015FF8, 0xA90257F6, 0xA9034FF4, 0xA9047BFD, 0x910103FD, 0xAA0003F4, 0x29455E96, 0x2A0103F3,
+             0x6B1702DF, 0x54000403, 0xD0000018, 0xF9400318, 0x110006F7, 0x321D0FE8, 0x9BA87EE1, 0xB9400300,
+             bl(17, BASE + 0x3045E0), 0xAA0003F5, 0xB4000475, 0xF9401281, 0xB4000261, 0xEB15003F, 0x54000220, 0xB9402A99,
+             0x340001B9, 0xAA1F03FA, 0xAB1A02A0, 0x54000040, 0xB83A6ABF, 0xF9401288, 0x8B1A0101, 0x321D0FE2, bl(33, CALLEE),
+             0xF1000739, 0x9101E35A, 0x54FFFEE1, 0xF9401281, 0xB9400300, bl(39, BASE + 0x3047C0), 0xF9001295, 0xB9002E97,
+             0x6B1702DF, 0x54000142, 0xB9402A89, 0xF9401288, 0x1100052A, 0xB9002A8A, 0x321D0FEA, 0x9B0A2120, 0xB4000080,
+             0xB9000013, 0x14000002, 0xAA1F03E0, 0xA9447BFD, 0xA9434FF4, 0xA94257F6, 0xA9415FF8, 0xA8C567FA, RET]
+    env = {**GROWN_ENV, "callees": {**GROWN_ENV["callees"], CALLEE: Sig("memcpy", ["void*", "const void*", "u64"], ret="void*")}}
+    text, func = lift(words, ["void*", "u32"], **env)
+    assert "self->field_20.AddLast();" in func and "memcpy" not in func and "Unk_3045e0" not in func, func
+    assert "Unk_GrowArray<Unk_1000_Self_20, Unk_Pool2381488, 1> field_20;" in text and "operator=" not in text
+
+
 def test_room_made_for_the_items_of_an_array(helpers):
     # if (self->field_20.Reserve(n) != 1) return 2; for (u32 i = 0; i < n; i++) f(self, i); return 1;
     words = [0xF81D0FF5, 0xA9014FF4, 0xA9027BFD, 0x910083FD, 0x2A0103F3, 0xAA0003F4, 0x34000233, 0x2A1303E8, 0xD37CED01, 0xD0000008,
@@ -8243,3 +8261,88 @@ def test_pointer_to_constants_by_reference():
     words = [b((CALLEE - ADDR) // 4)]
     _, func = lift(words, ["void*"], {"ret": "void"}, callees={CALLEE: Sig("Unk_2000", ["const char*&"])})
     assert "Unk_2000(*const_cast<const char**>(" in func, func
+
+
+def test_unrolled_loop_with_its_rest_behind_it():
+    # for (u32 i = 1; i < self->field_8; ++i) self->field_0[i] += 5; two rounds at a time, the odd one after them
+    words = [0xB940080A, 0x7100095F, 0x54000403, 0x2A2A03E8, 0x12000108, 0x7100095F, 0x54000081, 0x320003E9, 0x350002A8, 0x14000019,
+             0xD100054A, 0xAA1F03E9, 0xCB08014A, 0xF940000B, 0xD37EF52C, 0x91000929, 0xEB09015F, 0x8B0C016B, 0xB940056D, 0x110015AD,
+             0xB900056D, 0xF940000B, 0x8B0C016B, 0xB940096C, 0x1100158C, 0xB900096C, 0x54FFFE61, 0x91000529, 0x340000C8, 0xF9400008,
+             0xD37EF529, 0xB869690A, 0x1100154A, 0xB829690A, RET]
+    _, func = lift(words, ["void*"])
+    assert func.count(" + 5;") == 1 and "& 1" not in func and "- 1" not in func and "= 1;" in func, func
+    assert lift(words, ["void*"], {"reroll": False})[1].count("= 5;") + lift(words, ["void*"], {"reroll": False})[1].count("+ 5;") == 3
+
+
+def test_result_that_is_tested_and_returned_is_kept():
+    # u32 r = f(a0); if (r != 1) g(a0); return r;
+    words = [0xA9BE4FF4, 0xA9017BFD, 0x910043FD, 0xAA0003F4, bl(4, CALLEE), 0x2A0003F3, 0x7100067F, 0x54000060, 0xAA1403E0,
+             bl(9, CALLEE + 0x10), 0x2A1303E0, 0xA9417BFD, 0xA8C24FF4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"], ret="u32"), CALLEE + 0x10: Sig("Unk_2010", ["void*"])}
+    _, func = lift(words, ["void*"], callees=callees)
+    assert func.count("Unk_2000(") == 1 and "return r0;" in func, func
+
+
+def test_float_that_a_call_with_an_integer_result_left():
+    # do { if (p->vf1() == 2) return; p = p->next; } while (p); h(nullptr, true, a1); the call finds a1 in s0 the first time only
+    words = [0xFC1E0FE8, 0xF90007F3, 0xA9017BFD, 0x910043FD, 0x4EA01C08, 0xAA0003F3, 0xF9400268, 0xF9400508, 0xAA1303E0, 0xD63F0100,
+             0x7100081F, 0x54000140, 0xF9400673, 0xB5FFFF33, 0xA9417BFD, 0xF94007F3, 0x320003E1, 0xAA1F03E0, 0x4EA81D00, 0xFC4207E8,
+             b((CALLEE - ADDR) // 4 - 20), 0xA9417BFD, 0xF94007F3, 0xFC4207E8, RET]
+    _, func = lift(words, ["void*", "f32"], callees={CALLEE: Sig("Unk_2000", ["void*", "bool", "f32"])})
+    assert "->vf1() == 2" in func and "Unk_2000(nullptr, true, a1);" in func, func
+
+
+def test_member_of_an_item_looked_up_that_is_tested_twice():
+    before = ["    T* p0 = self->field_0;", "    u32 v0 = self->field_8;"]
+    inner = ["        while (it.item != &p0[v0]) {", "            if (it.item->field_0 == a1) {", "                break;", "            }",
+             "            ++it;", "        }"]
+    after = ["    T* p2 = &p0[v0];", "    U* p3 = p1 == p2 ? nullptr : reinterpret_cast<U*>(p1->field_8);", "    if (p1 != p2) {",
+             "        f(p3->field_0);", "    }"]
+    _, lines, rest = existing(before, inner, after, "T", "p1", "p0")
+    text = "\n".join(lines)
+    assert lines[0].strip() == "U* p3 = [&] {" and "? reinterpret_cast<U*>((*it).field_8) : nullptr;" in text
+    assert "p0" not in text and rest == ["    if (p3 != nullptr) {", "        f(p3->field_0);", "    }"]
+    # the item is used besides
+    assert existing(before, inner, [*after, "    f(p1);"], "T", "p1", "p0") is None
+    # a test for null first, that says nothing new
+    end = ["    if (p1 != nullptr && &p0[v0] != p1) {", "        f(p1->field_8, p1->field_c);", "    }"]
+    _, lines, rest = existing(before, inner, end, "T", "p1", "p0")
+    assert lines[0].strip() == "T* p1 = [&] {" and rest[0] == "    if (p1 != nullptr) {", rest
+
+
+def test_words_set_by_their_bytes():
+    func = "void Unk_1() {\n    Unk_1_Local l0;\n    l0.field_0 = 0x4000b0;\n    f(&l0);\n    l0.field_0 = 0x4001b0;\n    f(&l0);\n}\n"
+    d = Decls()
+    d.structs["Unk_1_Local"] = x = StructDecl()
+    x.items = {0: (4, "u32 field_0")}
+    decls, text = set_bytes(d, func)
+    assert text.count("    l0.field_0[1] = 0x1;\n    l0.field_0[2] = 0x40;\n") == 1 and "u8 field_0[4];" in decls.text()
+    assert "l0.field_0[0] = 0x1b0;" in set_bytes(d, func, 2)[1] and x.items == {0: (4, "u32 field_0")}
+    whole = func.replace("l0.field_0 =", "*reinterpret_cast<u32*>(&l0) =")
+    assert "    reinterpret_cast<u8*>(&l0)[0] = 0xb0;\n" in set_bytes(d, whole)[1]
+    # one word alone, words that aren't near each other, and one that's read
+    assert set_bytes(d, func.replace("0x4001b0", "0x4000b0")) is None and set_bytes(d, func.replace("0x4001b0", "0x1234567")) is None
+    assert set_bytes(d, func.replace("f(&l0);\n}", "f(l0.field_0);\n}")) is None
+
+
+def test_destructor_inlined_in_a_thunk():
+    func = """void Unk_1(void* a0) {
+    Unk_1_S0* self = reinterpret_cast<Unk_1_S0*>(static_cast<u8*>(a0) - 0x18);
+    new (self) Unk_2;
+    f(self->field_40);
+}
+"""
+    d = Decls()
+    d.structs["Unk_1_S0"], d.structs["Unk_2"] = x, c = StructDecl(), StructDecl()
+    x.items, c.vt, c.inline = {0x40: (8, "void* field_40")}, ((0, 2), (0x18, 3)), True
+    decls, text = thunked(d, func)
+    assert text == "void Unk_1(Unk_1_Self* a0) {\n    reinterpret_cast<Unk_2*>(reinterpret_cast<u8*>(a0) - 0x18)->~Unk_2();\n}\n"
+    out = decls.text()
+    assert "    inline ~Unk_2();\n" in out and "Unk_2() {}" not in out and "struct Unk_1_Self : Unk_1_S0 {};" in out
+    assert "u64 field_30;" in out           # what is at the class's size less 0x18
+    assert "inline Unk_2::~Unk_2() {\n    Unk_1_S0* self = reinterpret_cast<Unk_1_S0*>(this);\n    f(self->field_40);\n}\n" in out
+    # an array of bytes there: the class is bigger
+    x.items[0x30] = 0, "u8 field_30"
+    assert "u64 _48;" in thunked(d, func)[0].text()
+    # something else reads the argument
+    assert thunked(d, func.replace("f(self->", "f(a0, self->")) is None
