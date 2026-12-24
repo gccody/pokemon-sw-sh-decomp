@@ -5387,6 +5387,15 @@ References and what's made to be held by one:
   arms that would each give the same constant, in both orders (`lift/fallout.py`, `{"fallout": 0}`), which moves `mov w0, #5` behind the step's stores;
   the result of a call read in the condition itself (`lift/askedthere.py`, `{"askedthere": True}`); a case of the last `switch` behind it
   (`lift/aftercases.py`, `{"aftercase": 0}`); and deadlines as sums of ticks (`lift/ticks.py`, `{"ticks": "early"}` or `"late"`). 0x7101703f90 takes three.
+- **NEX's jobs** go on in steps (`lift/nexsteps.py`, off with `{"jobsteps": False}`): `SetStep(Step(&F, ""))` makes a temporary with a vtable for
+  0x71015cc060, `new Step(&F, "")` one for 0x71015cc0b0, and each arm that goes on has its own. Their result codes are temporaries too
+  (`lift/codetemps.py`, off with `{"codetemps": False}`): `*p = Unk_15bbc10(0x80010001)`, whose slot is free again for the next. What a job
+  is completed with goes by value, or with `{"codetemps": "told"}` as a temporary, whose slot others share: the frame's size tells.
+  One passed by value has a place of its own, the first of the source the highest, and the arm that fails comes first in the source
+  (`{"codefirst": False}` leaves the order). `{"askedarms": True}` asks two calls' answers in their arms, with the failure in each: clang takes
+  the constant used most as the one it makes the others from. `{"handed": True}` gives a call its result through an inline function, which
+  copies it once more (0x7101642bc0). The call context a job waits for is a member of 0xc0 bytes (`lift/contexts.py`, off with
+  `{"context": False}`): its address comes before its fields. 0x710163c620 and 0x71015dceb0 have most of it.
 - **Pia's log functions** are empty, but are still told flags (`lift/printouts.py`, off with `{"printouts": False}`): a temporary
   `nn::pia::Unk_1653bb0_flags`. Virtual functions of the same kind are told only 0x10000 or 0x20000.
 - **Pia's pools** (`lift/nodesums.py`). An element is freed through the object in it: the list in use gives up `object - 0x10`, and the free
