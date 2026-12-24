@@ -12,7 +12,7 @@ import pytest
 from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
 from lift.env import Sig, mangle
-from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, fixedstrings, inserts, leftregs, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sigs
+from lift import argblocks, arranged, behind, copiedbools, beside, creators, edits, fitted, inlineds, fixedstrings, inserts, leftregs, unrolls, newarrays, nexlists, nexreads, outcomes, payloads, safestrings, search, sectionlocks, sigs
 from lift import current, stationurls, steps
 from lift.counted import counted
 from lift.equals import equals
@@ -5269,6 +5269,145 @@ def test_array_made_in_memory_from_pias_heap():
     assert decls.text().index("struct Unk_Stride") < decls.text().index("Unk_NewArray")
     other = func.replace("v1 != a1);", "v1 != a2);")
     assert newarrays.arrays(other) == other
+
+
+def test_array_of_zeroes_in_memory_from_pias_heap():
+    func = """void Unk_1() {
+    u64 v1 = static_cast<u64>(v0) * static_cast<u64>(v0);
+    void* r0 = operator new(v1 << 2, static_cast<pead::Heap*>(Unk_2()));
+    if (static_cast<u32>(v1) != 0 && r0 != nullptr) {
+        u64 v2 = 0;
+        do {
+            static_cast<u32*>(r0)[v2] = 0;
+            v2 = v2 + 1;
+        } while (v1 != v2);
+    }
+    field_8 = static_cast<Unk_1_8*>(r0);
+}"""
+    decls, text = newarrays.with_arrays(Decls(), func)
+    assert text == """void Unk_1() {
+    u64 v1 = static_cast<u64>(v0) * static_cast<u64>(v0);
+    u32* r0 = Unk_NewZeroes<u32>(static_cast<pead::Heap*>(Unk_2()), static_cast<u32>(v1));
+    field_8 = reinterpret_cast<Unk_1_8*>(r0);
+}"""
+    assert "Unk_NewZeroes" in decls.raw
+    assert newarrays.zeroes(func.replace("<< 2", "<< 3")) == func.replace("<< 2", "<< 3")       # not the elements' size
+    assert newarrays.zeroes(func.replace(" && r0 != nullptr", "")) == func.replace(" && r0 != nullptr", "")
+
+
+def test_array_without_elements_goes_the_same_way():
+    func = """void Unk_1() {
+    if (r0 != nullptr) {
+        if (v1 == 0) {
+            field_8 = r0;
+            f();
+            return;
+        }
+        LOOP;
+    }
+    field_8 = r0;
+    if (v1 != 0) {
+        g();
+    }
+    f();
+    return;
+}
+"""
+    want = """void Unk_1() {
+    if (r0 != nullptr && v1 != 0) {
+        LOOP;
+    }
+    field_8 = r0;
+    if (v1 != 0) {
+        g();
+    }
+    f();
+    return;
+}
+"""
+    assert newarrays.without_empty(func) == want
+    other = func.replace("            f();", "            h();")
+    assert newarrays.without_empty(other) == other
+
+
+def test_heap_comes_before_the_size():
+    line = "    void* r0 = operator new(static_cast<u64>(v0) << 3, static_cast<pead::Heap*>(Unk_2()));"
+    assert newarrays.heap_first(line) == """    pead::Heap* heap = static_cast<pead::Heap*>(Unk_2());
+    void* r0 = operator new(static_cast<u64>(v0) << 3, heap);"""
+    for size in ("0x30", "f(v0)"):
+        x = line.replace("static_cast<u64>(v0) << 3", size)
+        assert newarrays.heap_first(x) == x
+
+
+def test_cases_in_the_order_of_their_numbers():
+    from lift.numbered import numbered
+    func = """void Unk_1() {
+    switch (v0) {
+    case 4: {
+        f();
+        break;
+    }
+    default:
+        g();
+        break;
+    case 1:
+    case 6:
+        h();
+    }
+}"""
+    assert numbered(func) == """void Unk_1() {
+    switch (v0) {
+    case 1:
+    case 6:
+        h();
+        break;
+    case 4: {
+        f();
+        break;
+    }
+    default:
+        g();
+        break;
+    }
+}"""
+    goes_on = func.replace("        g();\n        break;", "        g();")
+    assert numbered(goes_on) == goes_on
+
+
+def test_pias_lock_for_a_scope():
+    r, lock, unlock = outcomes.RESULT, "    p->Unk_1655c80();\n", "    p->Unk_1655c90();\n"
+    func = f"""{r} Unk_1(void* a0) {{
+{lock}    if (f()) {{
+        {r} result = {r}Value<3>();
+    {unlock}        return result;
+    }}
+    {r} result(g());
+{unlock}    return result;
+}}"""
+    decls, text = sectionlocks.with_section_locks(Decls(), func)
+    assert text == f"""{r} Unk_1(void* a0) {{
+    Unk_SectionLock<nn::pia::Unk_1655c60> lock(p);
+    if (f()) {{
+        return {r}Value<3>();
+    }}
+    return g();
+}}"""
+    assert "Unk_SectionLock" in decls.raw
+    assert f"    {r} result(g());\n    return result;" in sectionlocks.with_section_locks(Decls(), func, True)[1]
+    # a block of its own, with another lock in it, and what's read after it
+    inner = f"void Unk_1() {{\n{lock}{lock}    u32 v0 = f();\n{unlock}    g(v0);\n{unlock}}}"
+    assert sectionlocks.with_section_locks(Decls(), inner)[1] == """void Unk_1() {
+    Unk_SectionLock<nn::pia::Unk_1655c60> lock1(p);
+    u32 v0;
+    {
+        Unk_SectionLock<nn::pia::Unk_1655c60> lock(p);
+        v0 = f();
+    }
+    g(v0);
+}"""
+    # a way out that holds it, and a value computed after the unlock
+    assert sectionlocks.with_section_locks(Decls(), func.replace(f"    {unlock}        return result;", "        return result;")) is None
+    assert sectionlocks.with_section_locks(Decls(), func.replace("return result;", "return h();")) is None
 
 
 def test_results_that_nothing_reads_end_at_once():
