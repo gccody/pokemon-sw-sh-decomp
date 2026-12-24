@@ -45,6 +45,8 @@ from lift.bytefields import with_setters  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
+from lift.thunked import thunked  # noqa: E402
+from lift.setbytes import set_bytes  # noqa: E402
 from lift.conditions import either, with_joined  # noqa: E402
 from lift.counted import counted  # noqa: E402
 from lift.enumerated import enumerated  # noqa: E402
@@ -672,6 +674,12 @@ def lift(addr: int, opts=None):
             if (made := null_copies(*r)) is not None:
                 r = (made, r[1]) if opts.get("null_copies") else r
                 e.more += [] if "null_copies" in opts else [{"null_copies": True}]
+            if (made := thunked(*r)) is not None:
+                r = made if opts.get("thunked") else r
+                e.more += [] if "thunked" in opts else [{"thunked": True, "typed": True}]
+            if (made := set_bytes(*r)) is not None:
+                r = set_bytes(*r, opts["set_bytes"]) if opts.get("set_bytes") else r
+                e.more += [] if "set_bytes" in opts else [{"set_bytes": 1}, {"set_bytes": 2}]
             if opts.get("arms"):
                 r = r[0], arms.moved(r[1], opts["arms"])
             if (made := with_base_between(*r)) is not None:

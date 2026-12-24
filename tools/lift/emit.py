@@ -96,6 +96,7 @@ struct Unk_ArrayIterator {
         ++item;
         return *this;
     }
+    T& operator*() const { return *item; }
     bool operator==(const Unk_ArrayIterator& other) const { return item == other.item; }
     bool operator!=(const Unk_ArrayIterator& other) const { return item != other.item; }
 };"""
