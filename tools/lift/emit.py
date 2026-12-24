@@ -47,7 +47,7 @@ from .funcobjs import CAPTURES, FUNCTION_OF, HOLDS
 from .seenas import SEEN, SEEN_AS
 from .spawns import BY_VALUE, STEP, TEMPORARY
 from .splits import RECORD
-from . import absent, adjusted, argblocks, blank, compares, current, labels, movednames, packed, rings, rotations, safebool, sigs, statics, vectors
+from . import absent, adjusted, argblocks, blank, compares, current, labels, movednames, packed, rings, rotations, safebool, sigs, statics, vectorats, vectorfinds, vectors
 from .messages import Messages
 from .owners import DELETER, FREER, PAIR, Owners
 from .placed import Placed
@@ -143,7 +143,7 @@ BLOCK2 = "template <u32 N> struct Unk_Block2 { u16 words[N / 2]; };"
 BLOCK1 = "template <u32 N> struct Unk_Block1 { u8 bytes[N]; };"
 HELPERS = {"Unk_As": AS, "Unk_Get": GET, "Unk_Flag": FLAG, "Unk_Pass": PASS, "Unk_Build": BUILD, "Unk_PassAll": PASS_ALL, "Unk_Invoke": INVOKE, "Unk_VisitAll": VISIT, "Unk_Retain": RETAIN, "Unk_Release": RELEASE, "Unk_Counted": COUNTED, "Unk_Copied": COPIED, "Unk_Temporary": TEMPORARY, "Unk_ByValue": BY_VALUE, HOLDS: FUNCTION_OF, "Unk_Assign": ASSIGN, "Unk_Titled": TITLED, "Unk_Grow": GROW, "Unk_Record": RECORD, "Unk_239a418_Held": HELD, "Unk_LockWith": LOCK_WITH,
            "Unk_Block16": BLOCK16, "Unk_Block2": BLOCK2, "Unk_Block1": BLOCK1, "Unk_Deleter": DELETER, "Unk_Freer": FREER, "Unk_Owner": PAIR, "Unk_LockIf": LOCK_IF, "Unk_LockKnown": LOCK_KNOWN, "Unk_Bits": BITS, "Unk_FromBits": FROM_BITS,
-           "Unk_Member": MEMBER, "Unk_MethodAddress": METHOD_ADDRESS, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ, "Unk_FindInBundle": FIND, "Unk_FindNode": FIND_NODE, "Unk_FindConstNode": FIND_CONST_NODE}
+           "Unk_Member": MEMBER, "Unk_MethodAddress": METHOD_ADDRESS, "Unk_Hash": HASH, "Unk_ResultCode": RESULT_CODE, "Unk_CountBy": COUNT_BY, EMPTY: f"struct {EMPTY} {{}};", "Unk_ReadBits": READ, "Unk_FindInBundle": FIND, "Unk_FindNode": FIND_NODE, "Unk_FindConstNode": FIND_CONST_NODE, "Unk_Item": vectorfinds.ITEM, "Unk_KeyIs": vectorfinds.KEY_IS, "Unk_KeyedIndex": vectorfinds.INDEX_OF, "Unk_KeyedIndexTo": vectorfinds.INDEX_OF_ENDED}
 
 
 COMPOUND = {"add": "+", "or": "|", "and": "&", "xor": "^"}
@@ -414,6 +414,22 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             if v.op == "hashfind":
                 self.node(v).ptr = self.node(v.a[0]).ptr = self.hashed = True
                 self.struct(v)
+                continue
+            if v.op == "vectorfind":
+                self.node(v).ptr = self.node(v.a[0]).ptr = self.searching = True
+                self.struct(v)
+                continue
+            if v.op == "vectorat":
+                self.node(v).ptr = self.node(v.a[0]).ptr = self.searching = True
+                self.struct(v)
+                if v.imm > 4 and v.imm % 8:
+                    self.strided = True
+                continue
+            if v.op == "vectorindex":
+                self.node(v.a[0]).ptr = self.searching = True
+                continue
+            if v.op == "vectorend":
+                self.node(v).ptr = self.node(v.a[0]).ptr = True
                 continue
             if v.op == "fb":
                 self.fb_infer(v)
@@ -2159,6 +2175,19 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             at = ex(a[0], to := "const void*" if const else "void*")[0]
             at = f"static_cast<{to}>({at})" if "unordered_map" in at else at        # no lookup in a map that may not be complete
             return f"{h}<{self.vtype(v)[:-1]}, {key}>({at}, {ex(a[1], key)[0]})", 16, self.vtype(v)
+        if op == "vectorfind":
+            self.helpers |= {"Unk_Item", "Unk_KeyIs"}
+            kind = f"{'s' if v.imm[3] else 'u'}{v.imm[2] * 8}"
+            return vectorfinds.found(v, ex(a[0], "void*")[0], ex(a[1], kind)[0], self.vtype(v), kind), 16, self.vtype(v)
+        if op == "vectorat":
+            self.helpers |= {"Unk_Item"} if v.imm % 8 == 0 else set()
+            return vectorats.expr(v, ex(a[0], "void*")[0], ex(a[1], "u64")[0], self.vtype(v)), 16, self.vtype(v)
+        if op == "vectorindex":
+            self.helpers |= {"Unk_Item", "Unk_KeyIs", h := "Unk_KeyedIndexTo" if v.imm[4] else "Unk_KeyedIndex"}
+            kind = f"{'s' if v.imm[3] else 'u'}{v.imm[2] * 8}"
+            return f"{h}<{v.imm[0]:#x}, {v.imm[1]:#x}, {kind}>({ex(a[0], 'const void*')[0]}, {ex(a[1], kind)[0]})", 16, "s32"
+        if op == "vectorend":
+            return f"reinterpret_cast<{self.vtype(v)}>(&*{vectorfinds.items(ex(a[0], 'void*')[0], v.imm)}->end())", 16, self.vtype(v)
         if op == "getter":
             self.getters.add(v.imm)
             root = v.imm == "Unk_239a418_RootType"
@@ -3799,6 +3828,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         self.words = {}             # those of x0 and x1: name -> member -> its values
         self.helpers = set()        # refs.py's functions
         self.instanced = False      # whether NEX's instances are looked up (instances.py)
+        self.searching = False      # whether an item is searched in a vector (vectorfinds.py)
         self.hashed = False         # whether a key is looked up in an unordered_map (hashfinds.py)
         self.treed = False          # whether it goes from a node of a map to the next (successors.py)
         self.classy = False
@@ -5080,6 +5110,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.includes.add("<algorithm>")
         if self.treed:
             d.includes.add("<map>")
+        if self.searching:
+            d.includes |= {"<algorithm>", "<vector>"}
         if self.hashed:
             d.includes.add("<unordered_map>")
         if self.iterators:
