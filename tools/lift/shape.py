@@ -131,7 +131,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
         self.o = {"lookups": True, "finds": False, "arrays": False, "bundles": True, "grown": True, "entered": False, "floats": True, "rests": True, "halved": False, "inline_loads": True, "inline_calls": True, "ret": "auto", "flip": 0, "each": 0, "whiles": True,
                   "returns": True, "neat": True, "orient": True, "sink": True, "objects": True, "steps": True, "order": True, "copies": False,
                   "place": (), "apart": True, "hashes": True, "lives": True, "tests": True, "trees": True, "blocks": True, "scalars": True, "chains": False, "cased": False, "rebased": True, "within": True, "packed": True, "last": "auto", "unthread": False, "joined": True, "dup": 8, "goto": False,
-                  "pre": True, "empties": True, "reroll": True, "ivs": True, "scaled": True, "narrow": True, "counts": True, "ends": True, "zeros": True, "widened": True, "delegates": True, "index": False,
+                  "pre": True, "empties": True, "reroll": True, "held_results": True, "ivs": True, "scaled": True, "narrow": True, "counts": True, "ends": True, "zeros": True, "widened": True, "delegates": True, "index": False,
                   "masks": True, "calls": True, "flags": True, "unrotate": True, "early": True, "vptrs": True, "pins": True,
                   "arms": True, "addresses": True, "refs": True, "args": False, "aborts": True, "heads": False, "here": True, "invoke": True, "peeled": True, "pass": False, "inside": False, "rejoin": True,
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
@@ -1334,6 +1334,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             return {v}
         mine = self.env.own(self.f.addr).regs()
         fewer = dict(self.o.get("fewer", ()))
+        self.integers = None
         self.could = {}             # how many arguments each could pass, with what its registers hold
         for b in self.f.blocks:
             for c in b.ops:
@@ -1357,7 +1358,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                         if any(x.op in ("undef", "init") for x in ls) \
                                 or len(ls) > 1 and any(x.op == "arg" and x.imm not in mine for x in ls) \
                                 or not ls or all(x.op == "callres" for x in ls) and bank == "d" and i == 0 \
-                                and not self.fp_call(ls):
+                                and not self.fp_call(ls) or bank == "d" and any(self.gives_integer(x) for x in ls):
                             break
                         keep.append(self.resolve(v))
                         if f"{bank}{i}" in c.snap[4] \
@@ -1372,6 +1373,16 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                     if bank == "d" and last and all(v.w == 16 and v.op not in ("arg", "phi") and self.read_elsewhere(v, c) for v in keep[:last]):
                         out[bank] = []          # what a computation before the call left in the registers
                 c.a = c.a[:2] + out["x"] + out["d"]
+
+    def gives_integer(self, v):
+        """Whether v is what a call left in d0 whose result something computes with is in x0: a call in a loop whose
+        first round finds the function's own argument there still, and the next ones that."""
+        if v.op != "callres" or v.imm != "d0":
+            return False
+        if self.integers is None:
+            read = {self.resolve(x).n for u in self.f.vals() if u.op not in ("copy", "phi", "call", "callres") for x in u.a if x is not None}
+            self.integers = {self.resolve(u.a[0]).n for u in self.f.vals() if u.op == "callres" and u.imm == "x0" and u.n in read}
+        return self.resolve(v.a[0]).n in self.integers
 
     def keeps_count(self, c):
         """Whether c adds or drops a reference: `p->field_48.vf2()` or `vf3()` of the program's counted objects, which
@@ -2569,6 +2580,12 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
             b = n
 
     # ---- locals
+    def converted_twice(self, v) -> bool:
+        """Whether v is used once, by a conversion whose result is used several times."""
+        while len(v.uses) == 1 and v.n not in self.termed and v.uses[0].op in ("zext", "trunc"):
+            v = v.uses[0]
+        return v.op in ("zext", "trunc") and len(v.uses) + (v.n in self.termed) > 1
+
     def decide(self):
         """self.mat: the values that get a local (or are statements)."""
         self.mat = set()
@@ -2666,6 +2683,9 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, FunctionO
                     continue
                 if len(v.uses) == 1 and v.uses[0].op == "part" and len(v.uses[0].uses) + (v.uses[0].n in self.termed) > 1:
                     self.mat.add(v.n)       # its member is written where it's used, each time
+                    continue
+                if len(v.uses) == 1 and self.o["held_results"] and self.converted_twice(v):
+                    self.mat.add(v.n)       # so is a narrower number
                     continue
                 ok = self.o["inline_calls"] and len(v.uses) == 1 and len(self.callres(c)) == 1 \
                     and v.n not in self.termed and v.uses[0].op not in ("phi", *TWICE) or (len(v.uses) == 0 and c.blk.term[0] in ("cond", "ret", "switch")
