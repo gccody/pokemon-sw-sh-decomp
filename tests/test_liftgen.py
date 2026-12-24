@@ -9594,6 +9594,56 @@ def test_member_with_a_getter_of_its_own():
     assert held_part(decls, text, 1) is None
 
 
+def test_member_that_is_a_unique_ptr():
+    from lift.realowners import real_owners
+    items = {8: (8, "Unk_3* field_8"), 0x70: (8, "Unk_2* field_70"), 0x78: (0x18, "Unk_Deleter<Unk_3*> field_78")}
+    decls = SimpleNamespace(structs={"Unk_1_Self": SimpleNamespace(items=items)}, raw={}, bodies={}, includes={"<types.h>"})
+    text = """void Unk_1(Unk_1_Self* a0) {
+    Unk_2* r0 = a0->field_8->vf2(0x30, 8);
+    Unk_2* p0 = a0->field_70;
+    a0->field_70 = r0;
+    if (p0 != nullptr) {
+        void* p1 = p0->field_0;
+        if (p1 != nullptr) {
+            Unk_5(p1);
+        }
+        a0->field_78.field_0->vf3(p0, a0->field_78.field_8, a0->field_78.field_10);
+    }
+    a0->field_78 = Unk_Deleter<Unk_3*>{a0->field_8, 0x30, 8};
+    Unk_4(a0->field_70);
+}"""
+    d, new = real_owners(decls, text, 0x7100000001)
+    assert new.split("\n")[2:] == [
+        "    a0->field_70 = std::unique_ptr<Unk_2, Unk_1_Freer>(r0, Unk_1_Freer{a0->field_8, 0x30, 8});",
+        "    Unk_4(a0->field_70.get());", "}"]
+    assert d.structs["Unk_1_Self"].items[0x70] == (0x20, "std::unique_ptr<Unk_2, Unk_1_Freer> field_70") and len(items) == 3
+    assert "void* p1 = ptr->field_0;" in d.bodies["Unk_1_Freer"] and "field_0->vf3(ptr, field_8, field_10);" in d.bodies["Unk_1_Freer"]
+    assert "Unk_3* field_0;" in d.raw["Unk_1_Freer"] and "<memory>" in d.includes and not decls.raw
+    d, new = real_owners(decls, text, 0x7100000001, member=False)
+    assert "reinterpret_cast<std::unique_ptr<Unk_2, Unk_1_Freer>&>(a0->field_70) = std::unique_ptr<" in new and d.structs == decls.structs
+    # the three words as members of their own
+    split = {**items, 0x78: (8, "Unk_3* field_78"), 0x80: (8, "u64 field_80"), 0x88: (8, "u64 field_88")}
+    apart = SimpleNamespace(**{**vars(decls), "structs": {"Unk_1_Self": SimpleNamespace(items=split)}})
+    words = text.replace("field_78 = Unk_Deleter<Unk_3*>{a0->field_8, 0x30, 8};",
+                         "field_78 = a0->field_8;\n    a0->field_80 = 0x30;\n    a0->field_88 = 8;")
+    words = words.replace("78.field_0", "78").replace("78.field_8", "80").replace("78.field_10", "88")
+    assert real_owners(apart, words, 0x7100000001)[1] == real_owners(decls, text, 0x7100000001)[1]
+    # a constructor doesn't write the zeros that are the owner's
+    made = """Unk_1_Self::Unk_1_Self(Unk_2* a0) : Unk_6() {
+    field_50 = 0;
+    field_70 = nullptr;
+    memset(&field_78.field_0, 0, 0x18);
+""" + "\n".join(text.replace("a0->", "").replace("r0", "a0").split("\n")[2:])
+    d, new = real_owners(decls, made, 0x7100000001)
+    assert new.startswith("Unk_1_Self::Unk_1_Self(Unk_2* a0) : Unk_6(), field_50(0) {\n    field_70 = std::unique_ptr<Unk_2, Unk_1_Freer>(a0, ")
+    lasts = {**items, 0x90: (8, "void* field_90")}
+    apart = SimpleNamespace(**{**vars(decls), "structs": {"Unk_1_Self": SimpleNamespace(items=lasts)}})
+    d, new = real_owners(apart, made.replace("0, 0x18", "0, 0x20"), 0x7100000001)
+    assert "{\n    memset(&field_90, 0, 0x8);\n    field_70 = " in new
+    # what's destroyed with something of the function's isn't an operator() of its own
+    assert real_owners(decls, text.replace("Unk_5(p1)", "Unk_5(r0)"), 0x7100000001) is None
+
+
 def test_struct_copied_whole():
     items = {0: (8, "u64 field_0"), 8: (8, "u64 field_8"), 0x10: (4, "u32 field_10"), 0x18: (8, "void* field_18")}
     decls = SimpleNamespace(structs={"Unk_1_Local60": SimpleNamespace(items=items)}, ext={"Unk_5": "extern Unk_5_Data Unk_5"}, raw={})

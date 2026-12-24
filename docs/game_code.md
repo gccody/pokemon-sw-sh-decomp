@@ -5454,6 +5454,12 @@ References and what's made to be held by one:
 - **Members with a getter of their own** (`tools/lift/heldparts.py`, `{"held_part": which}`). `ldr x8, [sp, #8]` for a test and
   `ldr x0, [sp, #8]` again for the destructor of the same reference: jump threading keeps the pointer only when the first read is within
   six instructions of the branch. A member of a class with an inline getter is one address more when it looks, as in 0x7100f69e90.
+- **Members that are a `std::unique_ptr`** (`tools/lift/realowners.py`, `{"real_owner": True}`). `field_78 = Unk_Deleter<A*>{...}`
+  after a call through the old one's keeps the addresses of its words in registers over the call. Where the code makes them twice
+  (`b 1f ; add x22, x19, #0x78 ; add x23, x19, #0x80 ; 1:`), the member is a `std::unique_ptr<T, D>` with a trivially copied `D`,
+  whose `operator()` destroys the object and frees it. A constructor's own zeros for such a member are left out, since the code
+  would share their addresses: they're the pointer's default constructor. 0x710082b0f0, 0x71010dacc0 and 9 more. `"cast"` leaves
+  the class as it is.
 - **Structs copied whole** (`tools/lift/wholecopies.py`, `{"whole_copies": True}`). An assignment of a struct stays one `memcpy` until
   clang selects instructions, so `ldp`/`stp` pairs of its members come out in an odd order, and what's set next is stored a second time.
   Members that go from one object to the same places of another with no call between are one assignment: `Local l0 = Unk_1f0dde8;`.

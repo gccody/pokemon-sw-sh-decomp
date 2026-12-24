@@ -69,6 +69,7 @@ from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.ascending import ascending  # noqa: E402
 from lift.foretold import foretold, ways as foretellings  # noqa: E402
 from lift.heldparts import held_part, ways as part_ways  # noqa: E402
+from lift.realowners import real_owners  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.aftercases import after_cases  # noqa: E402
 from lift.contexts import with_context  # noqa: E402
@@ -808,6 +809,9 @@ def lift(addr: int, opts=None):
             if (made := with_whole_copies(*r)) is not None:
                 r = made if opts.get("whole_copies") else r
                 e.more += [] if "whole_copies" in opts else [{"whole_copies": True}]
+            if (made := real_owners(*r, addr, opts.get("real_owner") != "cast")) is not None:
+                r = made if opts.get("real_owner") else r
+                e.more += [] if "real_owner" in opts else [{"real_owner": True}, {"real_owner": "cast"}]
             if (made := {k: x for k, t in r[0].bodies.items() if (x := ascending(t)) != t}) or ascending(r[1]) != r[1]:
                 e.more += [] if "ascending" in opts else [{"ascending": True}, *([{"ascending": "own"}] if made and ascending(r[1]) != r[1] else [])]
                 if opts.get("ascending"):
