@@ -63,3 +63,16 @@ void Unk_34a800(Unk_34aa50_Table* self, Unk_34aa50_Key key, Unk_34aa50_Item* ite
     }
     nn::os::UnlockMutex(&Unk_24bca78);
 }
+
+struct Unk_34a900_Lock {
+    nn::os::MutexType* field_0;
+
+    explicit Unk_34a900_Lock(nn::os::MutexType* mutex) : field_0(mutex) { nn::os::LockMutex(field_0); }
+    ~Unk_34a900_Lock() { nn::os::UnlockMutex(field_0); }
+};
+
+// 0x710034a900
+Unk_34aa50_Item* Unk_34a900(Unk_34aa50_Table* self, Unk_34aa50_Key key) {
+    Unk_34a900_Lock lock(&Unk_24bca78);
+    return self->Exists(key);
+}
