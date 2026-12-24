@@ -108,6 +108,7 @@ class Built:
                     layers.append((vt, cur))
                     cur = []
                 vt = s[1].imm[0]
+                self.hidden |= {vt} if s[1].snap == "local" else set()
                 continue
             cur.append(s)
         layers.append((vt, cur))
@@ -249,7 +250,7 @@ class Built:
                     elif x.items:
                         y.size = max(y.size, min(x.items))
                 x.methods[decl] = decl + ";"
-                x.inline = False
+                x.inline, x.hidden = False, abs(g) in self.hidden
                 d.bodies[c] = plan.bodies[c]
                 below, end = c, max(x.end(), *(o + 8 for o, _ in x.vt))
                 n += 1
