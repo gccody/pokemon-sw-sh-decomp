@@ -41,17 +41,18 @@ def overlapped(us):
 
 def falling(us):
     """The units among us, from the first on, that a memset makes: each ends where the one before starts, and all but
-    the first are of 16 bytes, or the last of 8. Between them may be members that are set again."""
+    the first are of 16 bytes, or the last of 8. What 8 bytes don't fill starts it (0xb bytes: 1, 2, 8). Between them may
+    be members that are set again."""
     run, hi = us[:1], us[0][0] + us[0][1]
     for u in us[1:]:
         (lo, size, _), (at, k, _) = run[-1], u
         end = at + k
         if lo <= at and end <= hi:
             continue
-        if end != lo and not (len(run) == 1 and size < 16 and lo < end < lo + size) or k not in (8, 16) or len(run) > 1 and size == 8 and lo < PAIRS:
+        if end != lo and not (len(run) == 1 and size < 16 and lo < end < lo + size) or k not in (8, 16) and not size < k < 8 or len(run) > 1 and size == 8 and lo < PAIRS:
             break
         run.append(u)
-    return run
+    return run if run[-1][1] >= 8 else us[:1]
 
 
 class Zeroes:

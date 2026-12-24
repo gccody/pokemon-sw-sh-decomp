@@ -27,7 +27,7 @@ from lift.posts import posts
 from lift.twice import twice
 from lift.uniform import with_uniform
 from lift.views import views
-from lift.ir import Builder, LiftError
+from lift.ir import Builder, LiftError, Val
 
 
 from lift import nexstrings, statics
@@ -43,15 +43,16 @@ from lift.cleared import twice_cleared
 from lift.gaps import with_gaps
 from lift.nested import nested
 from lift.nulltwins import one_way
+from lift.namedlambdas import named_lambdas
 from lift.placed import raw_memory
-from lift.refs import CLASS, null_copies
+from lift.refs import CLASS, YIELDING, null_copies
 from lift.rows import with_rows
 from lift.bundles import with_defaults
 from lift.bytefields import with_bytes
 from lift.made import with_made
 from lift.randoms import with_random
 from lift.sided import with_sided
-from lift.spelled import spelled, spellings
+from lift.spelled import bracketed, spelled, spellings
 from lift.wordbits import first_bytes, with_words
 from lift.tallies import tallied
 from lift.typeslots import typed as typeslots
@@ -1498,6 +1499,65 @@ def test_calls_with_different_formats_stay_apart(monkeypatch):
     end = [("bl", [f"#{CALLEE:#x}"]), ("ldrb", ["w8", "[sp]"])]
     assert f.after_formats([("mov", ["x0", "x3"]), *end], 3) == 1
     assert f.after_formats([("mov", ["x1", "x3"]), *end], 3) == 3
+
+
+def test_format_that_shows_at_run_time(monkeypatch):
+    # Unk_2000(a0, 0x10, a1, a2) with a1 a format
+    monkeypatch.setattr(Env, "variadic", lambda self, t: 2 if t == CALLEE else None)
+    words = [0xA9BF7BFD, 0x910003FD, 0x2A0203E3, 0xAA0103E2, 0x52800201, bl(5, CALLEE), 0xA8C17BFD, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["char*", "u64", "const char*"])}
+    _, func = lift(words, ["char*", "const char*", "u32"], {"ret": "void"}, callees=callees)
+    assert "Unk_2000(a0, 0x10, a1, a2);" in func
+
+
+def test_formats_that_differ_in_a_sign(monkeypatch):
+    f = Builder(b"", ADDR, Env(Sig("Unk_1000", [])))
+    asked = {1: ["s32"], 2: ["u32"], 3: ["u64"]}
+    monkeypatch.setattr(f, "address_of", lambda v: v.imm if v.op == "const" else None)
+    monkeypatch.setattr(f.env, "format_types", asked.__getitem__, raising=False)
+    cond, one, two, three = (Val("const", (), 8, k) for k in (0, 1, 2, 3))
+    assert f.formats(Val("select", (cond, one, two))) == ("u32",)
+    with pytest.raises(LiftError):
+        f.formats(Val("select", (cond, one, three)))
+
+
+def test_virtual_function_that_is_called_by_its_name():
+    x = StructDecl()
+    x.slots, x.methods = 2, {"vf1(u64)": "Unk_5 vf1(u64);"}
+    text = x.text("Unk_1")
+    assert "virtual void vf0();" in text and "virtual Unk_5 vf1(u64);" in text and text.count("vf1") == 1
+
+
+def test_braces_in_a_macros_argument():
+    assert bracketed("v = vsetq_lane_f32(0.0f, float32x4_t{a, b, c, d}, 3);") == "v = vsetq_lane_f32(0.0f, (float32x4_t{a, b, c, d}), 3);"
+    assert bracketed("v = vsetq_lane_f32(f(a, b), c, 3);") == "v = vsetq_lane_f32(f(a, b), c, 3);"
+
+
+def test_parameters_of_a_function_without_a_name_are_a_guess():
+    env = SimpleNamespace(by_addr={0x1000: SimpleNamespace(status="U", name=""), 0x2000: SimpleNamespace(status="U", name="_Z4realv"),
+                                   0x3000: SimpleNamespace(status="O", name="")})
+    assert [liftgen.Env.widenable(env, BASE + a) for a in (0x1000, 0x2000, 0x3000)] == [True, False, False]
+
+
+def test_reference_cleared_before_it_is_stored():
+    assert YIELDING != CLASS and "Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.Release()) {}" in YIELDING
+
+
+def test_nothing_is_in_x0_after_a_result_in_memory(monkeypatch):
+    # R r = Unk_2000(); then Unk_3000, whose x0 nobody sets
+    monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
+    words = [0xD10083FF, 0xA9017BFD, 0x910043FD, 0x910023E8, bl(4, CALLEE), bl(5, CALLEE + 0x1000), 0xA9417BFD, 0x910083FF, RET]
+    env = Env(Sig("Unk_1000", []), callees={CALLEE: Sig("Unk_2000", [], ret="Unk_7"), CALLEE + 0x1000: Sig("Unk_3000", ["void*"])})
+    f = Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run()
+    calls = [v for b in f.blocks for v in b.ops if v.op == "call"]
+    assert [c.sret is not None for c in calls] == [True, False] and calls[1].a[0].op == "undef"
+
+
+def test_header_declares_the_thread_slot():
+    decls = Decls()
+    decls.types.add("nn::os::TlsSlot")
+    liftgen.without_os(decls)
+    assert "nn::os::TlsSlot" not in decls.types
 
 
 def test_stack_slot_of_two_objects(monkeypatch):
@@ -4613,6 +4673,45 @@ def test_reference_that_a_callable_copies(helpers):
     assert "const Unk_239a418_Ref<" in func and "vf2" not in func and "vf3" not in func and "if (" not in func
 
 
+def test_lambda_that_is_a_variable(helpers):
+    # auto l = [a0, r = Ref(a1)] { ... }; Unk_2000(a0, l); Unk_2040();: its reference is dropped after what follows the call
+    words = [*COPYING[:40], bl(40, CALLEE + 0x40), *COPYING[40:]]
+    env = CALLABLE_ENV | {"callees": CALLABLE_ENV["callees"] | {CALLEE + 0x40: Sig("Unk_2040", [], ret="void")}}
+    _, func = lift(words, ["void*", "void*"], {"ret": "void", "temps": "value"}, **env)
+    assert "{a0, Unk_CapturedOf(p1_)}" in func and func.count("->vf2()") == func.count("->vf3()") == 1
+    lines = ["    Unk_239a418_Ref<X> p0(a1);", "    f(C(&g, Unk_Captures<void*, const Unk_239a418_Ref<X>>{a0, Unk_CapturedOf(p0.m_ptr)}));", "    Unk_2040();", ""]
+    ty = "Unk_Captures<void*, const Unk_239a418_Ref<X>>"
+    assert named_lambdas("\n".join(lines)).split("\n") == [
+        f"    {ty} p0{{a0, Unk_239a418_Ref<X>(a1)}};", f"    f(C(&g, static_cast<{ty}&&>(p0)));", *lines[2:]]
+
+
+def test_lambda_that_cannot_be_a_variable():
+    line = "    Unk_239a418_Ref<X> p0(a1);\n%s    f(C(&g, Unk_Captures<u32, const Unk_239a418_Ref<X>>{v0, Unk_CapturedOf(p0.m_ptr)}));%s\n"
+    assert named_lambdas(line % ("", "")) is not None
+    assert named_lambdas(line % ("    v0 = 2;\n", "")) is None        # another value where the lambda is made
+    assert named_lambdas(line % ("", " h(p0.m_ptr);")) is None        # something else reads the reference
+    # a lambda made for the call
+    assert named_lambdas("f(Unk_CapturedOf(Unk_239a418_Ref<X>(g(a1)).m_ptr));") == "f(Unk_239a418_Ref<X>(g(a1)));"
+
+
+def test_two_counts_after_one_test(helpers):
+    # Ref l0(a1); Unk_2000(a0, [a0, l0] { ... });: both references are made, and dropped, after one test
+    retain, release = COPYING[7:11], [0xF9400268, 0xF9400D08, 0xAA1303E0, 0xD63F0100]
+    words = [*COPYING[:6], 0xB4000121, *retain, *retain, *COPYING[11:40], 0xB4000133, *COPYING[41:45], *release, *COPYING[45:]]
+    words[36] = bl(36, CALLEE)
+    _, func = lift(words, ["void*", "void*"], {"ret": "void", "temps": "value"}, **CALLABLE_ENV)
+    assert re.search(r"const Unk_239a418_Ref<\w+>>\{a0, Unk_239a418_Ref<\w+>\(", func), func
+    assert func.count("->vf2()") == func.count("->vf3()") == 1        # l0's own: owned.py's
+
+
+def test_memset_of_eleven_bytes():
+    from lift.zeroes import falling
+    units = [[0x6a, 1, "a"], [0x68, 2, "b"], [0x60, 8, "c"], [0x50, 8, "d"]]
+    assert falling(units) == units[:3]
+    assert falling(units[:2]) == units[:1]          # two members
+    assert falling([[0x6a, 1, "a"], [0x69, 1, "b"], [0x60, 8, "c"]]) == [[0x6a, 1, "a"]]
+
+
 def test_reference_that_nothing_takes_ends_before_the_callable(helpers, monkeypatch):
     # Unk_2000(a0, [a1] { ... });, which returns a reference: a variable of its own would end after the callable
     monkeypatch.setattr(Env, "takes_x8", lambda self, t: t == CALLEE)
@@ -6246,6 +6345,78 @@ def test_reference_that_one_statement_passes():
     }
     Unk_1100(p3, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p2)));
 """
+
+
+def test_reference_let_go_before_a_jump():
+    text = """            Unk_239a418* l1;
+            Unk_Retain(l1, p2);
+            Unk_1100(p3, Unk_Passed(&l1));
+            Unk_239a418* p4 = l1;
+            if (p4 != nullptr) {
+                reinterpret_cast<Unk_1000_48*>(&p4->field_48)->vf3();
+                l1 = nullptr;
+                v1 = false;
+                break;
+            }
+            v1 = false;
+            break;
+"""
+    assert fulls(text)[0] == """            Unk_1100(p3, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p2)));
+            v1 = false;
+            break;
+"""
+    twice = text.replace("break", "Unk_1200()")         # both ways go on: that's done twice
+    assert fulls(twice)[0] == twice
+
+
+def test_call_result_passed_by_value():
+    text = """void Unk_1000(Unk_1000_Self* self) {
+    void* p6;
+    {
+        Unk_1000_Self_60* p0 = self->field_60;
+        Unk_239a418_Ref<void> l1 = p0->vf2();
+        Unk_239a418_Ref<void> l2((static_cast<Unk_239a418_Ref<void>&&>(l1)));
+        Unk_1000_Local28 l3 = Unk_1100(self->field_8, Unk_Passed(&l2));
+        Unk_1000_Local28_0* p2 = l3.field_0;
+        if (p2 != nullptr) {
+            Unk_1000_Local28_0_60* p3 = p2->field_60;
+            void* p5;
+            if (p3 != nullptr) {
+                void* r0 = p3->vf0();
+                Unk_239a418_Type* p4 = Unk_1200();
+                if (r0 != nullptr) {
+                    if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), p4)) {
+                        p5 = nullptr;
+                    } else {
+                        p5 = reinterpret_cast<void*>(reinterpret_cast<u64>(p3) - 0x50);
+                    }
+                } else {
+                    p5 = nullptr;
+                }
+            } else {
+                p5 = nullptr;
+            }
+            Unk_Release(l3.field_0);
+            p6 = p5;
+        } else {
+            p6 = nullptr;
+        }
+    }
+    Unk_1300(p6);
+}"""
+    func, helpers, classes = fulls(text)
+    assert func == """void Unk_1000(Unk_1000_Self* self) {
+    void* p6 = Unk_ObjectAs<void, Unk_1200>(Unk_1100(self->field_8, Unk_239a418_Ref<Unk_239a418>(self->field_60->vf2())));
+    Unk_1300(p6);
+}"""
+    assert "Unk_ObjectAs" in helpers and classes["Unk_1000_Local28", "Unk_1100"] == "Unk_239a418_Ref<void>"
+    more = text.replace("        }\n    }\n    Unk_1300", "        }\n        Unk_1400(p6);\n    }\n    Unk_1300")
+    assert "Unk_ObjectAs" not in fulls(more)[0]          # the handle outlives that call
+
+
+def test_base_constructor_that_clears_members():
+    from lift.ctors import _calls
+    assert not _calls(("clear", None)) and _calls(("call", None))
 
 
 def test_a_statement_for_each_test():

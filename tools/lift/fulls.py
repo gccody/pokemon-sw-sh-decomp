@@ -42,6 +42,18 @@ template <class T0> bool Unk_61a530(Unk_239a498*);
 template <typename T, typename U>
 inline U* Unk_KindOf(const Unk_239a418_Ref<U>& ref) {
     return Unk_61a530<T>(reinterpret_cast<Unk_239a498*>(reinterpret_cast<u8*>(ref.m_ptr) + 0x50)) ? ref.m_ptr : nullptr;
+}""", "Unk_ObjectAs": """// The object of a handle if it's a T, without a reference of its own.
+struct Unk_Typed {
+    virtual Unk_239a418_Type* vf0();
+};
+template <typename T, auto GetType>
+inline T* Unk_ObjectAs(const Unk_239a418_Ref<void>& handle) {
+    if (handle.m_ptr == nullptr)
+        return nullptr;
+    Unk_Typed* object = *reinterpret_cast<Unk_Typed**>(static_cast<u8*>(handle.m_ptr) + 0x60);
+    if (object == nullptr || !Unk_IsKind(object->vf0(), GetType()))
+        return nullptr;
+    return reinterpret_cast<T*>(reinterpret_cast<u8*>(object) - 0x50);
 }"""}
 
 LOCK = re.compile(r"""(?P<i> +)void\* (?P<h>p\d+) = (?P<l>l\d+)\.m_ptr;
@@ -188,39 +200,162 @@ def passed(func: str) -> str:
     return func
 
 
+# what a call returned, moved into the parameter of the next one
+CONVERTED = re.compile(r"""(?P<i> +)Unk_239a418_Ref<void> (?P<a>l\d+) = (?P<x>[^\n]*);
+(?P=i)Unk_239a418_Ref<void> (?P<b>l\d+)\(\(static_cast<Unk_239a418_Ref<void>&&>\((?P=a)\)\)\);
+(?P<m>(?:(?P=i)\w+\* \w+ = [^\n]*;
+)*)(?P<s>(?P=i)[^\n]*\bUnk_Passed\(&(?P=b)\)[^\n]*;
+)""")
+# what the handle that it gives is used for: its object with a type tested, or locked
+TYPED = re.compile(r"""(?P<i> +)\w+\* (?P<h>p\d+) = (?P<l>l\d+)\.(?:field_0|m_ptr);
+(?P=i)if \((?P=h) != nullptr\) \{
+(?P=i)    \w+\* (?P<o>p\d+) = (?P=h)->field_60;
+(?P=i)    void\* (?P<q>p\d+);
+(?P=i)    if \((?P=o) != nullptr\) \{
+(?P=i)        void\* (?P<r>r\d+) = (?P=o)->vf0\(\);
+(?P=i)        Unk_239a418_Type\* (?P<k>p\d+) = (?P<g>[\w:]+)\(\);
+(?P=i)        if \((?P=r) != nullptr\) \{
+(?P=i)            if \(!Unk_IsKind\(static_cast<Unk_239a418_Type\*>\((?P=r)\), (?P=k)\)\) \{
+(?P=i)                (?P=q) = nullptr;
+(?P=i)            \} else \{
+(?P=i)                (?P=q) = reinterpret_cast<void\*>\(reinterpret_cast<u64>\((?P=o)\) - 0x50\);
+(?P=i)            \}
+(?P=i)        \} else \{
+(?P=i)            (?P=q) = nullptr;
+(?P=i)        \}
+(?P=i)    \} else \{
+(?P=i)        (?P=q) = nullptr;
+(?P=i)    \}
+(?P=i)    Unk_Release\((?P=l)\.field_0\);
+(?P=i)    (?P<x>p\d+) = (?P=q);
+(?P=i)\} else \{
+(?P=i)    (?P=x) = nullptr;
+(?P=i)\}
+""")
+LOCKING = re.compile(r"""(?P<i> +)void\* (?P<h>p\d+) = (?P<l>l\d+)\.(?:field_0|m_ptr);
+(?P=i)if \((?P=h) != nullptr\) \{
+(?P=i)    Unk_239a418_Ref<(?P<t>\w+)> (?P<r>r\d+) = Unk_LockAs<(?P=t)>\((?P=h)\);
+(?P=i)    bool (?P<f>v\d+);
+(?P=i)    (?P=t)\* (?P<q>p\d+);
+(?P=i)    if \((?P=r)\.m_ptr == nullptr\) \{
+(?P=i)        (?P=f) = true;
+(?P=i)        (?P=q) = nullptr;
+(?P=i)    \} else \{
+(?P=i)        (?P=f) = false;
+(?P=i)        (?P=q) = (?P=r)\.m_ptr;
+(?P=i)    \}
+(?P=i)    Unk_Release\((?P=l)\.field_0\);
+(?P=i)    (?P<n>v\d+) = (?P=f);
+(?P=i)    (?P<x>p\d+) = (?P=q);
+(?P=i)\} else \{
+(?P=i)    (?P=n) = true;
+(?P=i)    (?P=x) = nullptr;
+(?P=i)\}
+""")
+MADE = re.compile(r"(?P<c>\w+|Unk_239a418_Ref<void>) (?P<l>l\d+) = (?P<e>(?P<f>\w+)\(.*\));")
+
+
+def folded(lines: list[str], text: str) -> str | None:
+    """`text` with the variables that the lines declare, each used once, written out: the last that's declared first."""
+    for x in reversed(lines):
+        m = re.fullmatch(r" +(?:[\w:]+\*+|Unk_239a418_Ref<void>) (\w+) = (.*);", x)
+        if m is None or len(re.findall(rf"\b{m[1]}\b", text)) != 1:
+            return None
+        text = re.sub(rf"\b{m[1]}\b", lambda _, m=m: m[2], text)
+    return text
+
+
+def converted(func: str, classes: dict) -> tuple[str, set]:
+    """(the text with references that a call returns passed by value to another in one expression with all that's done
+    with the handle this one gives, the helpers it uses)."""
+    helpers, at = set(), 0
+    while m := CONVERTED.search(func, at):
+        at, i = m.start() + 1, m["i"]
+        s = m["s"].replace(f"{PASSED}(&{m['b']})", f"{REF}({m['x']})")
+        rest = func[m.end():]
+        if any(re.search(rf"\b{x}\b", s + m["m"]) for x in (m["a"], m["b"])) or (s := folded(m["m"].splitlines(), s)) is None:
+            continue
+        if re.match(rf"{i[4:]}\}}", rest):              # all that's in the scope
+            func = func[:m.start()] + s + rest
+            continue
+        c, use = MADE.fullmatch(s.strip()), TYPED.match(rest) or LOCKING.match(rest)
+        if c is None or use is None or use["l"] != c["l"] or use["i"] != i or not (end := re.match(rf"{i[4:]}\}}\n", rest[use.end():])):
+            continue
+        # what the scope starts with, and the variables in front of it
+        top = func[:m.start()].rfind(f"\n{i[4:]}{{\n")
+        if top < 0:
+            continue
+        scope = func[top + 1:m.start()].splitlines()[1:]
+        call = folded(scope, c["e"]) if all(x.startswith(i) and x[len(i)] != " " for x in scope) else None
+        locks = "n" in use.groupdict()
+        ty = use["t"] if locks else "void"
+        ahead = re.search(rf"((?:{i[4:]}[\w* ]+;\n)+)$", func[:top + 1])
+        want = {f"{i[4:]}{ty}* {use['x']};", *([f"{i[4:]}bool {use['n']};"] if locks else [])}
+        if call is None or ahead is None or not want <= set(ahead[1].splitlines()):
+            continue
+        left = "".join(x + "\n" for x in ahead[1].splitlines() if x not in want)
+        value = f"Unk_LockRef<{ty}>({call}).m_ptr" if locks else f"Unk_ObjectAs<void, {use['g']}>({call})"
+        helpers.add(value.split("<", 1)[0])
+        after = rest[use.end() + end.end():]
+        if locks:
+            if re.search(rf"\b{use['n']}\b(?! *\))", after):
+                continue
+            after = re.sub(rf"\b{use['n']}\b", f"{use['x']} == nullptr", re.sub(rf"!{use['n']}\b", f"{use['x']} != nullptr", after))
+        if c["c"] != "Unk_239a418_Ref<void>":
+            classes[c["c"], c["f"]] = "Unk_239a418_Ref<void>"
+        at = ahead.start()
+        func = func[:at] + left + f"{i[4:]}{ty}* {use['x']} = {value};\n" + after
+    return func, helpers
+
+
 ONLY = re.compile(r"""(?P<i> +)Unk_239a418_Ref<\w+> (?P<a>l\d+)\(\((?P<x>[^\n]*)\)\);
 (?P<m>(?:(?P=i)[\w.]+ = [^\n()]*;
 )*)(?P<s>(?P=i)[^\n=]*\bUnk_Passed\(&(?P=a)\)[^\n]*;
 )(?= *\})""")
 KEPT = re.compile(r"""(?P<i> +)Unk_Retain\((?P<a>l\d+), (?P<x>[^\n]*)\);
-(?P<s>(?P=i)[^\n=]*\bUnk_Passed\(&(?P=a)\)[^\n]*;
-)(?P=i)[\w* ]*?(?P<p>p\d+) = (?P=a);
-(?P=i)if \((?P=p) != nullptr\) \{
-(?P=i)    reinterpret_cast<\w+\*>\(&(?P=p)->field_48\)->vf3\(\);
-(?:(?P=i)    (?P=a) = nullptr;
+(?P<m>(?:(?P=i)\w+\* p\d+ = &(?!\w+->)[^\n]*\];
+)*)(?P<s>(?P=i)[^\n=]*\bUnk_Passed\(&(?P=a)\)[^\n]*;
+(?P<c> *\}
+)?)(?P<j> *)[\w* ]*?(?P<p>p\d+) = (?P=a);
+(?P=j)if \((?P=p) != nullptr\) \{
+(?P=j)    reinterpret_cast<\w+\*>\(&(?P=p)->field_48\)->vf3\(\);
+(?:(?P=j)    (?P=a) = nullptr;
 )?""")
 
 
 def alone(func: str) -> str:
     """A reference that one statement passes, at the end of its scope or released behind it."""
     def made(m):
-        return m["s"].replace(f"{PASSED}(&{m['a']})", f"{REF}(reinterpret_cast<Unk_239a418*>({m['x']}))")
+        ahead, s = "", m["s"]
+        for x in reversed(m["m"].splitlines() if m.re is KEPT else ()):     # where an element is: worked out after the copy
+            p, e = re.fullmatch(r" +\w+\* (\w+) = (.*);", x).groups()
+            if re.search(rf"\b{p}\b", func[m.end():]):
+                ahead = x + "\n" + ahead
+            else:
+                s = re.sub(rf"\b{p}\b", lambda _, e=e: e, re.sub(rf"\b{p}->", lambda _, e=e: e[1:] + ".", s))
+        return ahead + s.replace(f"{PASSED}(&{m['a']})", f"{REF}(reinterpret_cast<Unk_239a418*>({m['x']}))")
 
     def only(m):
         return m[0] if "&&>(" in m["x"] or len(re.findall(rf"\b{m['a']}\b", m[0])) != 2 else m["m"] + made(m)
 
     def kept(m):
         rest = func[m.end():]
-        end = re.match(rf"{m['i']}\}}\n", rest)
-        more = re.match(rf"((?:{m['i']}    [^\n]*\n)*{m['i']}\}} else \{{\n(?:{m['i']}    [^\n]*\n)*{m['i']}\}}\n)", rest)
+        if re.search(rf"\b{m['a']}\b|->|\w\(\w*\(", m["m"]) or len(m["i"]) - len(m["j"]) != 4 * bool(m["c"]):
+            return m[0]
+        end = re.match(rf"{m['j']}\}}\n", rest)
+        more = re.match(rf"((?:{m['j']}    [^\n]*\n)*{m['j']}\}} else \{{\n(?:{m['j']}    [^\n]*\n)*{m['j']}\}}\n)", rest)
         if end:
             cut.append((m.end(), m.end() + end.end(), ""))
             return made(m)
         if more:        # what both ways do after it
-            one, two = re.split(rf"(?m)^{m['i']}\}} else \{{\n", more[1])
-            if one + m["i"] + "}\n" == two:
+            one, two = re.split(rf"(?m)^{m['j']}\}} else \{{\n", more[1])
+            if one + m["j"] + "}\n" == two:
                 cut.append((m.end(), m.end() + more.end(), re.sub(r"(?m)^    ", "", one)))
                 return made(m)
+        more = re.match(rf"((?:{m['j']}    [^\n]*\n)*{m['j']}    (?:goto \w+|return[^\n]*|break|continue);\n){m['j']}\}}\n", rest)
+        if more and rest[more.end():].startswith(re.sub(r"(?m)^    ", "", more[1])):
+            cut.append((m.end(), m.end() + more.end(), ""))     # the same follows where there is none
+            return made(m)
         return m[0]
     func = ONLY.sub(only, func)
     at = 0
@@ -228,7 +363,12 @@ def alone(func: str) -> str:
         cut = []
         text, at = kept(m), m.start() + 1
         if cut:
-            func = func[:m.start()] + text + cut[0][2] + func[cut[0][1]:]
+            head = func[:m.start()]
+            if not re.search(rf"\b{m['a']}\b", func[cut[0][1]:]):      # its declaration, if that's all that's left of it
+                gone = re.sub(rf"(?m)^ *[\w:]+\* {m['a']};\n", "", head)
+                head = head if re.search(rf"\b{m['a']}\b", gone) else gone
+            at -= m.start() - len(head)
+            func = head + text + cut[0][2] + func[cut[0][1]:]
     return func
 
 
@@ -248,6 +388,8 @@ def result(func: str) -> str:
 def fulls(func: str) -> tuple[str, set, dict]:
     """(the text, the helpers it uses, what `owned` says of classes)."""
     func, classes = owned(func)
+    func, more = converted(func, classes)
     func, helpers = locked(func)
+    helpers |= more
     helpers |= {k for k in HELPERS if k + "<" in func}
     return result(alone(passed(func))), helpers, classes

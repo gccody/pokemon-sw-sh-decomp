@@ -1123,7 +1123,7 @@ class Env:
     def widenable(self, addr: int) -> bool:
         """Whether the undecompiled function at addr has a placeholder's name, whose parameters are a guess."""
         f = self.by_addr[addr - BASE]
-        return f.status != "O" and re.match(rf"_Z(?:N\d+Unk_[0-9a-f]+)?(?:\d+Unk_{addr - BASE:x}|\d+vf\d+E|C2E)", f.name) is not None
+        return f.status != "O" and (not f.name or re.match(rf"_Z(?:N\d+Unk_[0-9a-f]+)?(?:\d+Unk_{addr - BASE:x}|\d+vf\d+E|C2E)", f.name) is not None)
 
     def give(self, some):
         """Other types for integer parameters of the callees `some`, ((address, ((index, type), ...)), ...), and no

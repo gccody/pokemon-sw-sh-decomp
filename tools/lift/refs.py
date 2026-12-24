@@ -64,6 +64,8 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };"""
+# the same class, whose references are cleared before what they pointed at is stored
+YIELDING = CLASS.replace("m_ptr(other.m_ptr) { other.m_ptr = nullptr; }", "m_ptr(other.Release()) {}")
 COPIES = """        if (other.m_ptr != nullptr)
             Unk_CountOf(other.m_ptr)->vf2();
 """

@@ -92,13 +92,13 @@ class Unk_5e20_Path {
 public:
     Unk_5e20_Path() : field_28(0) {}
     Unk_5e20_Path(const Unk_5e20_Path& other);
-    explicit Unk_5e20_Path(const char* path)
+    explicit Unk_5e20_Path(const char* path, u32 kind = 0)
         : field_0(path),
           field_8(Unk_5e20_Hash(field_0),
                   Unk_5e20_Chars(field_0),
                   Unk_5e20_Length(field_0),
                   field_0),
-          field_28(0) {
+          field_28(kind) {
         Unk_105b0();
     }
     Unk_5e20_Path(const Unk_d0c0_String& path, u32 kind);  // 0x71005e6180
