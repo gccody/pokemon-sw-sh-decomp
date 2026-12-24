@@ -268,7 +268,60 @@ def taken(text: str) -> str:
     return RESULT.sub(take, text)
 
 
-SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional}
+MEMBER = r"(?:\w+(?:->|\.))+field_[0-9a-f]+"
+BOUND = re.compile(rf"^ +(?:[\w:]+\*+ )?(p\d+) = ({MEMBER});\n", re.M)
+ENDS = re.compile(rf"({MEMBER}|p\d+) (==|!=) ({MEMBER}|p\d+)")
+
+
+BOTH = re.compile(r"\((\w+) ([|&]) ((?:\w|->|\.)+\([^\n]*\))\) != 0;$", re.M)
+
+
+def shorts(text: str) -> str:
+    """`return f(...) || v`: with a local on the right, clang tests nothing, and both bits are joined before the others are cleared."""
+    return BOTH.sub(r"\3 \2\2 \1;", text)
+
+
+def firsts(text: str) -> str:
+    """The first element of a vector, or null for an empty one: `size() == 0 ? nullptr : front()`. With the number of elements, clang loads
+    the ends as numbers, and puts the way for none first (`cmp x9, x8 ; b.ne`). Of two pointers that are compared, it takes them to be
+    different, and the way for none comes last (`b.eq`)."""
+    read = {}
+    for m in BOUND.finditer(text):
+        read.setdefault(m[1], []).append(m)
+
+    def member(x):
+        """(what it's a member of, its offset, the variable that holds it) of a side."""
+        m = read[x][0] if len(read.get(x, ())) == 1 and len(re.findall(rf"\b{x} = ", text)) == 1 else None
+        x, var = (m[2], x) if m else (x, None)
+        of, _, off = x.rpartition("field_")
+        return (of, int(off, 16), var) if of else None
+
+    out = text
+    for m in ENDS.finditer(text):
+        a, b = member(m[1]), member(m[3])
+        if a is None or b is None or a[0] != b[0] or abs(a[1] - b[1]) != 8:
+            continue
+        (of, lo, first), (_, hi, last) = sorted((a, b), key=lambda k: k[1])
+        first_member, new = f"{of}field_{lo:x}", out.replace(m[0], f"{of}field_{hi:x} - {of}field_{lo:x} {m[2]} 0", 1)
+        for var in filter(None, (first, last)):
+            new = re.sub(rf"^ +[\w:]+\*+ {var};\n", "", new.replace(read[var][0][0], "", 1), flags=re.M)
+        if first:
+            new = re.sub(rf"(?<![\w*])\*{first}\b(?!\+)", f"*{first_member}", new)
+        if f"*{first_member}" in new and not any(re.search(rf"\b{var}\b", new) for var in (first, last) if var):
+            out = new
+    return out
+
+
+SCOPED = re.compile(r"^( *)([\w:<>, ]+[\w>][*&]*) (\w+);\n\1\{\n\1    ([\w:]+ l\d+[({= ][^\n]*;)\n\1    \3 = ([^\n]*;)\n\1\}\n", re.M)
+
+
+def unscoped(text: str) -> str:
+    """An object that lives on after the one call that reads it: `Name l0("..."); s32 r0 = f(l0); if (r0 != -1) ...`, whose destructor
+    comes after everything. What follows is in its scope, or in that of an inlined function with the object for a parameter."""
+    return SCOPED.sub(r"\1\4\n\1\2 \3 = \5\n", text)
+
+
+SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional, "firsts": firsts, "shorts": shorts, "unscoped": unscoped}
 
 
 def spelled(text: str, names: str) -> str:

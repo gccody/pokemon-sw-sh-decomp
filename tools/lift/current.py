@@ -9,6 +9,9 @@ in other registers than what is inlined. `Current` (a part of shape.py's `Shaper
 pushes and `leave` of what pops; refs.py's `scopes` finds the block between them."""
 from __future__ import annotations
 
+import copy
+import re
+
 from .ir import Val
 
 TLS = 0x17E9010         # nn::os::GetTlsValue
@@ -118,3 +121,81 @@ class Current:
             return False
         k = self.resolve(v.a[1])
         return k.op == "const" and k.imm & (1 << 64) - 1 == by & (1 << 64) - 1
+
+
+# What reads the current one instead: `Unk_Top<T>()` is the allocator on top of the thread's stack, null without one, and
+# `Unk_Current<T>()` that or the default heap's. Inlined, the path without a stack joins the one with a null on top, and what
+# follows is there once; written out, the lifter gives each path what follows, and clang keeps the copies apart.
+RESULT_OF = f"{RESULT}* stack = nn::os::GetTlsValue(nn::os::TlsSlot{{Unk_2771620}});"
+READ = "reinterpret_cast<T*>(reinterpret_cast<u8*>(stack) - 0x8)[stack->field_80]"
+TOP = f"""// The allocator on top of this thread's stack, null without one.
+template <class T>
+inline T Unk_Top() {{
+    {RESULT_OF}
+    if (stack == nullptr || stack->field_80 == 0) {{
+        return 0;
+    }}
+    return {READ};
+}}"""
+CURRENT = f"""// The allocator on top of this thread's stack, or the default heap.
+template <class T>
+inline T Unk_Current() {{
+    {RESULT_OF}
+    if (stack != nullptr && stack->field_80 != 0) {{
+        T top = {READ};
+        if (top != 0) {{
+            return top;
+        }}
+    }}
+    return Unk_65d700();
+}}"""
+_DECL = r"(?:[\w:]+\*? +)?"
+_NONE = r"(?:0|nullptr)"
+_ASKED = rf"""^(?P<i> +)(?:{RESULT}\* )?(?P<r>\w+) = nn::os::GetTlsValue\(nn::os::TlsSlot\{{Unk_2771620\}}\);
+(?:(?P=i)[\w:]+\*? \w+;
+)?(?P=i)if \((?P=r) != nullptr\) \{{
+(?P=i)    {_DECL}(?P<n>\w+) = (?P=r)->field_80;
+(?P=i)    if \((?P=n) != 0\) \{{
+(?P=i)        {_DECL}(?P<e>\w+) = reinterpret_cast<(?P<t>[\w:]+\*?)\*>\(reinterpret_cast<u8\*>\((?P=r)\) - 0x8\)\[(?P=n)\];
+"""
+# a null where there is none, then perhaps the default for a null
+JOINED = re.compile(_ASKED + rf"""(?P=i)        (?P<w>\w+) = (?P=e);
+(?P=i)    \}} else \{{
+(?P=i)        (?P=w) = {_NONE};
+(?P=i)    \}}
+(?P=i)\}} else \{{
+(?P=i)    (?P=w) = {_NONE};
+(?P=i)\}}
+(?P<rest>(?:(?P=i)[\w:]+\*? \w+;
+)?(?P=i)if \((?P=w) == {_NONE}\) \{{
+(?P=i)    {_DECL}(?P<d>\w+) = Unk_65d700\(\);
+(?P=i)    (?P<x>\w+) = (?P=d);
+(?P=i)\}} else \{{
+(?P=i)    (?P=x) = (?P=w);
+(?P=i)\}}
+)?""", re.M)
+# what follows, up to a return, inside the test for a null and again after all
+COPIED = re.compile(_ASKED + rf"""(?P=i)        if \((?P=e) != {_NONE}\) \{{
+(?P<tail>(?:(?P=i)            [^\n]*\n)+)(?P=i)        \}}
+(?P=i)    \}}
+(?P=i)\}}
+(?P=i){_DECL}(?P<d>\w+) = Unk_65d700\(\);
+(?P=i)(?P<x>\w+) = (?P=d);
+""", re.M)
+
+
+def with_current(decls, func: str):
+    """(declarations, function) with the calls in place of what they inline, or None."""
+    def taken(m, v, what):
+        declared = re.search(rf"^ +[\w:]+\*? {v};\n", m[0], re.M)
+        return f"{m['i']}{m['t'] + ' ' if declared else ''}{v} = {what}<{m['t']}>();\n"
+
+    if "Unk_2771620}" not in func:
+        return None
+    new = JOINED.sub(lambda m: taken(m, m["x"], "Unk_Current") if m["rest"] else taken(m, m["w"], "Unk_Top"), func)
+    new = COPIED.sub(lambda m: taken(m, m["x"], "Unk_Current") if re.search(r"\breturn\b[^\n]*\n$", m["tail"]) else m[0], new)
+    if new == func:
+        return None
+    d = copy.copy(decls)
+    d.bodies = {**{k: v for k, v in (("Unk_Current", CURRENT), ("Unk_Top", TOP)) if f"{k}<" in new}, **decls.bodies}
+    return d, new
