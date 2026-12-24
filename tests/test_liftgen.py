@@ -3002,6 +3002,13 @@ def test_struct_result_in_two_registers():
         lift(words, ["void*"], callees=callees, second=False)
 
 
+def test_second_part_of_a_result_is_returned():
+    # P p = f(a0); return p.field_8;
+    words = [0xA9BF7BFD, 0x910003FD, bl(2, CALLEE), 0xAA0103E0, 0xA8C17BFD, RET]
+    _, func = lift(words, ["void*"], callees={CALLEE: Sig("Unk_2000", ["void*"])})
+    assert func.startswith("u64 ") and "return Unk_2000(a0).field_8;" in func
+
+
 def test_second_register_of_a_result():
     from lift.pairs import second
     mov, ret = ("mov", ["x1", "#1"]), ("ret", [])

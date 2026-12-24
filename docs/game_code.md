@@ -4841,7 +4841,8 @@ References and what's made to be held by one:
   function that writes it before its `ret` is a 16-byte struct's second half.
   Where the callee's name has the class, x0 and x1 are its members. `if
   (!r.field_0)` on a `u8` there is `tst w0, #0xff`, and `r.field_0 == 0` is `tst
-  x0, #0xff`: clang widens the comparison of an int.
+  x0, #0xff`: clang widens the comparison of an int. A function that returns such a call's second half
+  has `mov x0, x1` and nothing else to tell that it returns something.
 - **Checked casts used at once** (`tools/lift/casts.py`). `Unk_As<T,
   GetType>(p)->field_90 = x` walks the type list, but clang drops the way out
   that finds nothing, and keeps the null object's as a store near zero.
