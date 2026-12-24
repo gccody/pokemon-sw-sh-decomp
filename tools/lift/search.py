@@ -145,7 +145,8 @@ def alone(text: str, cmd: list[str], area: str, tmp: Path, beside=frozenset()) -
     src.write_text(text)
     if subprocess.run([*front(cmd, area, tmp), "-o", str(obj), "-x", "c++", str(src)], capture_output=True, cwd=tmp).returncode:
         return None
-    return max((cf.code for cf in check.read_object(obj, "b.cpp") if not cf.mergeable and not is_one_of(cf.name, beside)),
+    kept = "__attribute__((used))" in text      # the function is one of its class's, and mergeable as they are
+    return max((cf.code for cf in check.read_object(obj, "b.cpp") if (kept or not cf.mergeable) and not is_one_of(cf.name, beside)),
                key=len, default=None)
 
 

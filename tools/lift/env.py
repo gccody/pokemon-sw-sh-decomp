@@ -1430,8 +1430,11 @@ class Env:
     def takes_x8(self, t: int) -> bool:
         """Whether t's code reads x8 (the address of a result in memory) before writing it."""
         r = t - BASE
-        if r in self.by_addr and self.by_addr[r].name and nontrivial(self.callee(t).ret or ""):
-            return True
+        try:
+            if r in self.by_addr and self.by_addr[r].name and nontrivial(self.callee(t).ret or ""):
+                return True
+        except LiftError:
+            pass                        # a C or file-local function without a declaration here: its code says it
         if r not in self._x8:
             self._x8[r] = False         # recursion
             self._x8[r] = self.reads_x8(r)
