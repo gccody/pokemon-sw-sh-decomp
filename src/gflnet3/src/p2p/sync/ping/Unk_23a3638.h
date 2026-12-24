@@ -35,15 +35,19 @@ struct Unk_23a3638_Peer {
 PKMN_SIZE_ASSERT(Unk_23a3638_Peer, 0x10);
 
 // The ping channel's listener (vtable 0x71023a3648).
-class Unk_23a3638 : public Unk_23a3660_Listener {
+class alignas(0x10) Unk_23a3638 : public Unk_23a3660_Listener {
 public:
     void vf0(const gflnet::p2p::sync::ping::pb::Ping& ping, u64 peer) override;
     void vf1(const gflnet::p2p::sync::ping::pb::PingReply& pingReply, u64 peer) override;
     void vf2(const gflnet::p2p::sync::ping::pb::PingSynced& pingSynced, u64 peer) override;
 
+    Unk_23a3638(Unk_239a418_Allocator* allocator,
+                u8 arg1,
+                const std::vector<u64, Unk_2771620_Allocator<u64>>& peers);
     ~Unk_23a3638();  // out of line (0x71006b90e0)
 
     void Unk_6b9260();
+    void Unk_6b92c0();
     bool Unk_6b9910(const u64& peer);
     void Unk_6b9f50(const u64& peer);
     bool Unk_6ba2b0(const u64& peer);
@@ -54,7 +58,9 @@ public:
     std::vector<u64, Unk_2771620_Allocator<u64>> field_20;
     std::vector<Unk_23a3638_Peer, Unk_2771620_Allocator<Unk_23a3638_Peer>> field_50;
     bool field_80;
+    u8 _81[0xaf];
 };
+PKMN_SIZE_ASSERT(Unk_23a3638, 0x130);
 PKMN_OFFSET_ASSERT(Unk_23a3638, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23a3638, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_23a3638, field_80, 0x80);
