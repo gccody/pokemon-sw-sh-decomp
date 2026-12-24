@@ -34,7 +34,7 @@ u32 Unk_3b1200(Unk_37d6b0_T* self, f32 arg1, Unk_24df148_Config arg2, f32 arg3, 
 u32 Unk_3c0e30(Unk_3c0e30_T* self, Unk_3c0e30_Alloc* alloc, u32 count);
 void Unk_3c0fb0(Unk_3c0e30_T* self, Unk_3c0e30_Alloc* alloc);
 void Unk_3c10c0(Unk_3c0e30_T* self, void* arg1, u32 arg2);
-void Unk_3c1450(void* arg0, u32 arg1, void* arg2);
+void Unk_3c1450(void* arg0, u32 arg1, void* arg2, f32, f32);
 Unk_24df148_Value* Unk_3c9600(Unk_KeyArray<u32, Unk_24df148_Value>* self, u32 key, u32 id);
 void Unk_3ca400(Unk_3ca240_T* self, u32 key, u32* result);
 void Unk_3cfa80(Unk_24df148_Bus* self);
@@ -389,14 +389,14 @@ u32 Unk_3d36b0(Unk_24df148_Sub* self, Unk_3c0e30_Alloc* alloc, void* arg2, u32 c
 }
 
 // 0x71003d3770
-u32 Unk_3d3770(Unk_24df148_Bus* self, void* arg1, u32 arg2, void* arg3) {
-    Unk_3c1450(arg1, arg2, arg3);
+u32 Unk_3d3770(Unk_24df148_Bus* self, void* arg1, u32 arg2, void* arg3, f32 a4, f32 a5) {
+    Unk_3c1450(arg1, arg2, arg3, a4, a5);
     return 1;
 }
 
 // 0x71003d37a0
-u32 Unk_3d37a0(Unk_24df148_Sub* self, void* arg1, u32 arg2, void* arg3) {
-    return Unk_3d3770(Unk_24df148_Outer(self), arg1, arg2, arg3);
+u32 Unk_3d37a0(Unk_24df148_Sub* self, void* arg1, u32 arg2, void* arg3, f32 a4, f32 a5) {
+    return Unk_3d3770(Unk_24df148_Outer(self), arg1, arg2, arg3, a4, a5);
 }
 
 // 0x71003d37d0: and destroys it

@@ -21,10 +21,10 @@ struct Unk_6de880_Self {
 PKMN_OFFSET_ASSERT(Unk_6de880_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_6de880_Self, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_6de880_Self, field_30, 0x30);
-void Unk_6a0cb0();
+void Unk_6a0cb0(f64);
 
 // 0x71006de880
-bool Unk_6de880(void* a0) {
+bool Unk_6de880(void* a0, f64 a1) {
     Unk_6de880_Self* self = static_cast<Unk_6de880_Self*>(a0);
     Unk_6de880_Self_18* p0 = self->field_18;
     Unk_6de880_Self_20* p2;
@@ -40,7 +40,7 @@ bool Unk_6de880(void* a0) {
     }
     Unk_6de880_Self_20* p3 =
         p2 == nullptr ? reinterpret_cast<Unk_6de880_Self_20*>(self->field_30) : p2;
-    Unk_6a0cb0();
+    Unk_6a0cb0(a1);
     p3->vf0();
     return true;
 }

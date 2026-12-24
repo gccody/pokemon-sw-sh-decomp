@@ -3,11 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-namespace nn {
-namespace hid {
-struct NpadJoyLeftState;
-}
-}  // namespace nn
+namespace nn { namespace hid { struct NpadJoyLeftState; } }
 struct Unk_ea4310_Self {
     u64 _0[0x1];
     u64 field_8;
@@ -41,12 +37,8 @@ PKMN_OFFSET_ASSERT(Unk_ea4310_Local48, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_ea4310_Local48, field_14, 0x14);
 PKMN_OFFSET_ASSERT(Unk_ea4310_Local48, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_ea4310_Local48, field_1c, 0x1c);
-namespace nn {
-namespace hid {
-void GetNpadState(nn::hid::NpadJoyLeftState*, const u32&);
-}
-}  // namespace nn
-void Unk_ea3fc0(void*, u32, u32, f32, f32);
+namespace nn { namespace hid { void GetNpadState(nn::hid::NpadJoyLeftState*, const u32&); }}
+void Unk_ea3fc0(void*, u32, u32, f32, f32, f32);
 
 // 0x7100ea4310
 void Unk_ea4310(void* a0) {
@@ -61,8 +53,7 @@ void Unk_ea4310(void* a0) {
     void* p0 = self->field_28;
     self->field_10 = v1;
     Unk_ea4310_Local48 l0;
-    nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadJoyLeftState*>(&l0),
-                          *static_cast<u32*>(p0));
+    nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadJoyLeftState*>(&l0), *static_cast<u32*>(p0));
     s32 v2 = l0.field_18;
     s32 v3 = l0.field_1c;
     s32 v4 = l0.field_10;
@@ -71,8 +62,9 @@ void Unk_ea4310(void* a0) {
     self->field_18 = static_cast<f32>(v2) / 32767.0f;
     self->field_1c = static_cast<f32>(v3) / 32767.0f;
     f32 v6 = static_cast<f32>(v4) / 32767.0f;
-    f32 v7 = static_cast<f32>(v5) / 32767.0f;
+    f32 v7 = static_cast<f32>(v5);
+    f32 v8 = v7 / 32767.0f;
     self->field_20 = v6;
-    self->field_24 = v7;
-    Unk_ea3fc0(self, 1, 1, v6, v7);
+    self->field_24 = v8;
+    Unk_ea3fc0(self, 1, 1, v6, v8, v7);
 }

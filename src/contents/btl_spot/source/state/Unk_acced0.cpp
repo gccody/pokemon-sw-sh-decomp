@@ -105,5 +105,8 @@ PKMN_SIZE_ASSERT(Unk_23ce4a0, 0x938);
 // 0x7100b27050
 void Unk_23ce4a0::vf9() {}
 
+// 0x7100b28570
+Unk_23ce4a0::~Unk_23ce4a0() {}
+
 // 0x7100acd3e0
 template Unk_23ce4a0* Unk_New::Create<Unk_23ce4a0>(Unk_239a418_Allocator*, Unk_Ref&&, Unk_Ref&&);

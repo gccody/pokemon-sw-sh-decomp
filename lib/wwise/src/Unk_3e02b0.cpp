@@ -18,9 +18,9 @@ extern void* Unk_24bbc08;
 extern void* const Unk_2380be8[8];
 
 u32 Unk_34fb90_get(const Unk_34fb90* self);
-u64 Unk_34fc00(void* arg);
-u64 Unk_34fc50(void* arg);
-u64 Unk_34fdc0(void* arg);
+u64 Unk_34fc00(void* arg, u32, u64);
+u64 Unk_34fc50(void* arg, u64, u64);
+u64 Unk_34fdc0(void* arg, u32, u64);
 u64 Unk_38ddf0(void* ctx);
 void* Unk_38fd40(void* self, u32 id);
 Unk_395920_T* Unk_395920(void* arg);
@@ -108,13 +108,13 @@ void* Unk_3e0790(Unk_3e02b0_T* self) {
 }
 
 // 0x71003e07a0
-u64 Unk_3e07a0(Unk_3e02b0_T* self) {
-    return Unk_34fdc0(Unk_3e02b0_Sub(self->field_18));
+u64 Unk_3e07a0(Unk_3e02b0_T* self, u32 a1, u64 a2) {
+    return Unk_34fdc0(Unk_3e02b0_Sub(self->field_18), a1, a2);
 }
 
 // 0x71003e0810
-u64 Unk_3e0810(Unk_3e02b0_T* self) {
-    return Unk_34fc00(Unk_3e02b0_Sub(self->field_18));
+u64 Unk_3e0810(Unk_3e02b0_T* self, u32 a1, u64 a2) {
+    return Unk_34fc00(Unk_3e02b0_Sub(self->field_18), a1, a2);
 }
 
 // 0x71003e0820
@@ -123,8 +123,8 @@ bool Unk_3e0820(Unk_3e02b0_T* self, u64* items, u32* count) {
 }
 
 // 0x71003e08c0
-u64 Unk_3e08c0(Unk_3e02b0_T* self) {
-    return Unk_34fc50(Unk_3e02b0_Sub(self->field_18));
+u64 Unk_3e08c0(Unk_3e02b0_T* self, u64 a1, u64 a2) {
+    return Unk_34fc50(Unk_3e02b0_Sub(self->field_18), a1, a2);
 }
 
 // 0x71003e0900
@@ -148,8 +148,8 @@ void* Unk_3e0940(Unk_3e02b0_Third* self) {
 }
 
 // 0x71003e0950
-u64 Unk_3e0950(Unk_3e02b0_Third* self) {
-    return Unk_34fdc0(Unk_3e02b0_Sub(Unk_3e02b0_Ctx(self)));
+u64 Unk_3e0950(Unk_3e02b0_Third* self, u32 a1, u64 a2) {
+    return Unk_34fdc0(Unk_3e02b0_Sub(Unk_3e02b0_Ctx(self)), a1, a2);
 }
 
 // 0x71003e0960
@@ -158,8 +158,8 @@ u16 Unk_3e0960(Unk_3e02b0_Third* self) {
 }
 
 // 0x71003e0980
-u64 Unk_3e0980(Unk_3e02b0_Third* self) {
-    return Unk_34fc00(Unk_3e02b0_Sub(Unk_3e02b0_Ctx(self)));
+u64 Unk_3e0980(Unk_3e02b0_Third* self, u32 a1, u64 a2) {
+    return Unk_34fc00(Unk_3e02b0_Sub(Unk_3e02b0_Ctx(self)), a1, a2);
 }
 
 // 0x71003e0990
@@ -178,8 +178,8 @@ bool Unk_3e09d0(Unk_3e02b0_Third* self, u64* items, u32* count) {
 }
 
 // 0x71003e0a70
-u64 Unk_3e0a70(Unk_3e02b0_Third* self) {
-    return Unk_34fc50(Unk_3e02b0_Sub(Unk_3e02b0_Ctx(self)));
+u64 Unk_3e0a70(Unk_3e02b0_Third* self, u64 a1, u64 a2) {
+    return Unk_34fc50(Unk_3e02b0_Sub(Unk_3e02b0_Ctx(self)), a1, a2);
 }
 
 // 0x71003e0a80

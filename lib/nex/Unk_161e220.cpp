@@ -48,17 +48,17 @@ struct Unk_161e220_Self {
     u8 _b8[0x18];
     Unk_161e220_Ptr field_d0;
 };
-int Unk_161e310(Unk_161e220_Target* self, void* data, u64 size, u64* received, Unk_161e220_InetAddress* address);
+int Unk_161e310(Unk_161e220_Target* self, void* data, u64 size, u64* received, Unk_161e220_InetAddress* address, u32);
 bool Unk_1619ac0(void* self, u32 code);
 
 // 0x710161e220
-s32 Unk_161e220(void* a0, void* data, u64 size, void* out, void* a4, u32) {
+s32 Unk_161e220(void* a0, void* data, u64 size, void* out, void* a4, u32 a5) {
     Unk_161e220_Self* self = static_cast<Unk_161e220_Self*>(a0);
     Unk_161e220_InetAddress* address = static_cast<Unk_161e220_InetAddress*>(a4);
     u64 received = 0;
     int code;
     if (self->field_d0) {
-        code = Unk_161e310(self->field_d0.m_ptr->field_10, data, size, &received, address);
+        code = Unk_161e310(self->field_d0.m_ptr->field_10, data, size, &received, address, a5);
     } else {
         Unk_161e220_Address from;
         code = self->field_b0->field_10->vf4(data, size, &from, &received);
