@@ -5065,7 +5065,8 @@ References and what's made to be held by one:
   before the position is loaded. Two stores to one field with only such math between them (`flags |= 4;` ... `flags &= ~8;`)
   were a hundred instructions apart, or clang would have dropped the first: the second goes behind the math.
   What a statement adds to a product after its arguments were computed was read after them, so the product gets a
-  statement (off with `{"waits": False}`).
+  statement (off with `{"waits": False}`). The bytes that a loop's `tbl`s pick by were loaded before the loop, and `mvn`
+  before a mask's `dup` is `!(x >= y)`, true for a NaN also.
 
 - **Names compared** (`tools/lift/equals.py`, off with `{"equals": False}`). The loop over two
   names of a fixed size has three ways out. Written in place, clang counts its

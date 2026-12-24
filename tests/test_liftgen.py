@@ -6193,6 +6193,30 @@ def test_what_is_read_after_a_products_arguments():
     assert "self->field_10 + Unk_Multiply(" in lifted({"ret": "void", "waits": False})
 
 
+def test_bytes_that_a_loop_picks_by():
+    # for (s32 i = 0; i < a2; i++) { self[i].field_0 = Unk_Multiply(self[i].field_0, p1_[i].field_0); }
+    # clang loads the numbers of the bytes that `tbl` picks before the loop
+    words = [0x7100045F, 0x540005EB, 0x90000049, 0xFD400120, 0x90000049, 0xFD400521, 0x90000049, 0xFD400922, 0x90000049, 0x3DC00923, 0x90000049, 0xFD401924,
+             0x90000049, 0xFD401D25, 0x90000049, 0xFD402126, 0x2A0203E8, 0xAA0003E9, 0x3CC10527, 0x0E0000F0, 0x3CC10431, 0x0E000232, 0x0E010233, 0x4EB11E34,
+             0x0E0200F5, 0x6E180652, 0x0E0600F6, 0x6E180674, 0xF1000508, 0x6E1806B0, 0x0E040235, 0x6E1806B3, 0x6E180635, 0x6E32DCF1, 0x0E0100F2, 0x6E30DE90,
+             0x0E0400F4, 0x6E1804E7, 0x4E30CC71, 0x6E1806D4, 0x0E0500E7, 0x6E1804F2, 0x6E32DEA7, 0x4E27CC71, 0x4EB4CE71, 0x3D800011, 0xAA0903E0, 0x54FFFC61,
+             0xD65F03C0]
+    data = bytes.fromhex(
+        "0c0d0e0f0c0d0e0f08090a0b000102030c0d0e0f0001020300000000000000000000803f0000803f0000803f000080bf0405060708090a0b04050607"
+        "040506070001020308090a0b")
+    env = Constants(data, Sig("Unk_1000", ["void*", "void*", "s32"]))
+    func = Emitter(Builder(struct.pack(f"<{len(words)}I", *words), ADDR, env).run(), env, {"ret": "void"}).run()[1]
+    assert re.search(r"= Unk_Multiply\(", func) and "vtbl" not in func
+
+
+def test_vector_picked_by_a_comparison_that_is_not_true():
+    # float32x4_t v = self->field_0 + self->field_10; self->field_20 = v[1] >= self->field_30 ? [v with field_30 in lane 1] : v;
+    # fcmge, mvn and a dup of the first lane: what is picked where it isn't greater or equal, for a NaN also
+    words = [0xAD400400, 0x4E21D400, 0xBD403001, 0x4E0C0402, 0x6E21E442, 0x4EA01C03, 0x6E0C0423, 0x6E205842, 0x4E040441, 0x6E631C01, 0x3D800801, 0xD65F03C0]
+    func = lift(words, ["void*"], {"ret": "void"})[1]
+    assert "if (vgetq_lane_f32(v0, 1) >= v1) {\n        v2 = vsetq_lane_f32(v1, v0, 1);" in func and "vmvn" not in func
+
+
 def test_vector_of_structs_read_by_a_pointer_past_its_element():
     # for (const P* p : *flatbuffers::GetRoot<T>(a)->field_4()) { if (p->b == k) return p->c; } return 0;
     # clang's pointer starts at the member c, and it counts down to 0
