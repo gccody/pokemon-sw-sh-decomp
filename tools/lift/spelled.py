@@ -399,8 +399,35 @@ def at_once(text: str) -> str:
     return text
 
 
+SPAN = re.compile(r"(?<![\w.>)\]])(?<![-+*/%^] )(?:(?P<c>static_cast<u(?:8|16|32|64)>)\((?P<a>X) - (?P<k>\d+|0x[0-9a-f]+)\)|(?P<b>static_cast<u\d+>\(\w+\)|X) - (?P<n>\d+|0x[0-9a-f]+)) (?P<op><=|<|>=|>) (?P<z>\d+)\b(?![.\w])"
+                  .replace("X", r"(?:\w+(?:->|\.))*\w+(?: % \d+)?"))
+
+
+def joined(m, tests: str) -> str:
+    return tests if m.string[:m.start()].endswith("(") and m.string[m.end():].startswith(")") else f"({tests})"
+
+
+def oneof(text: str) -> str:
+    """`x - 1 <= 1`, a range tested with one comparison, as the numbers it's for: `(x == 1 || x == 2)`."""
+    def listed(m):
+        first, n = int(m["k"] or m["n"], 0), int(m["z"]) + (m["op"] in ("<=", ">"))
+        if not 1 < n <= 8:
+            return m[0]
+        op, to = ("==", " || ") if m["op"] in ("<=", "<") else ("!=", " && ")
+        return joined(m, to.join(f"{m['a'] or m['b']} {op} {first + i}" for i in range(n)))
+    return SPAN.sub(listed, text)
+
+
+def limits(text: str) -> str:
+    """The same as two comparisons: `(x >= 1 && x <= 2)`."""
+    def both(m):
+        x, first, n = m["a"] or m["b"], int(m["k"] or m["n"], 0), int(m["z"]) + (m["op"] in ("<=", ">"))
+        return joined(m, f"{x} >= {first} && {x} < {first + n}" if m["op"] in ("<=", "<") else f"{x} < {first} || {x} >= {first + n}")
+    return SPAN.sub(both, text)
+
+
 SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional, "firsts": firsts, "shorts": shorts, "unscoped": unscoped,
-             "elements": elements, "literal": literal, **RESHAPES, **LOOPS, "at_once": at_once}
+             "elements": elements, "literal": literal, **RESHAPES, **LOOPS, "at_once": at_once, "oneof": oneof, "limits": limits}
 
 
 def spelled(text: str, names: str) -> str:

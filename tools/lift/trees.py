@@ -185,12 +185,15 @@ class Trees:
         self.treed = True
         self.clean()
 
-    def swapped(self, h, x):
+    def swapped(self, h, x, sunk=None):
         """Whether h starts a chain of tests for constants as clang makes one of a switch: in order, but for the last
-        one, which has changed places with the one whose block comes next."""
+        one, which has changed places with the one whose block comes next. Loads that some of the cases use were sunk
+        behind the test of one that doesn't: `sunk`, a list, takes the blocks that have such."""
         found, last, b, size = [], h, h, 1 << 8 * x.w
         while (t := self.compared_to(b)) is not None and t[1] in ("eq", "ne") and self.one_value(t[0], x) and (
-                b is h and not found or b.pred == [last] and not b.phis and not any(v.op != "load" or v.uses for v in b.ops)):
+                b is h and not found or b.pred == [last] and not b.phis and not any(v.op != "load" or v.uses and sunk is None for v in b.ops)):
+            if sunk is not None and b is not h and any(v.uses for v in b.ops):
+                sunk.append(b)
             found.append(t[2] & size - 1)
             last, b = b, b.succ[t[1] == "eq"]
         want = sorted(found)
@@ -204,9 +207,13 @@ class Trees:
         """Makes switches of the chains in a switch's order, before the tests of one value are moved together."""
         for h in list(self.f.blocks):
             t = self.compared_to(h) if h in self.f.blocks else None
-            if t is not None and self.swapped(h, t[0]):
+            if t is not None and self.swapped(h, t[0], sunk := []):
                 self.case_order = True
                 if self.o["chains"]:
+                    for b in sunk:
+                        for v in b.ops:
+                            v.blk = h
+                        h.ops, b.ops = [*h.ops, *b.ops], []
                     self.tree_of(h, t[0], True, True)
 
     def trees(self):
