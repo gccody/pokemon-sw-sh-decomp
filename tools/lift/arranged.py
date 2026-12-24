@@ -198,6 +198,8 @@ def changes(old: str, new: str, addr: int):
                 return None
             while i and not re.match(r"\w", a[i]):       # from the constructor's name on: there's only one of these
                 i -= 1
+            if out and out[-1][1].startswith(a[i] + "\n"):       # and one change of it
+                out.pop()
             out.append(("order", "\n".join(a[i:k]), "\n".join(b[i:k])))
         i = k
     return tuple(out)
