@@ -22,9 +22,9 @@ void Unk_3191e0(void* self);
 struct Unk_237dba8;
 void Unk_31b340(Unk_237dba8* self, void* owner);
 void Unk_34d6a0(void* self);
-void Unk_34fc00(void* self);
-void Unk_34fc50(void* self);
-void Unk_34fdc0(void* self);
+void Unk_34fc00(void* self, u32, u64);
+void Unk_34fc50(void* self, u64, u64);
+void Unk_34fdc0(void* self, u32, u64);
 void Unk_35d580(void* self);
 void Unk_360ba0(void* self);
 void Unk_3627c0(void* self);
@@ -51,15 +51,15 @@ void Unk_3ce3e0(Unk_3ce3e0_Self*, const Unk_3ce3e0_Buffer*, u32);
 void Unk_3ce490(void* self);
 void Unk_3d17f0(void* self);
 void Unk_3d4310(void* self);
-void Unk_3d6cf0(void* self);
+void Unk_3d6cf0(void* self, u64, u64);
 void Unk_3dfb80(void* self);
 void Unk_3e03b0(void* self);
 void Unk_3e1e50(void* self);
-void Unk_3e25d0(void* self);
+void Unk_3e25d0(void* self, u32);
 void Unk_3e5be0(void* self);
 void Unk_3f4910(void* self);
 void Unk_3fc760(void* self);
-void Unk_3fcc60(void* self);
+void Unk_3fcc60(void* self, u32);
 void Unk_3fcf30(void* self);
 void Unk_3fd7a0(void* self);
 void Unk_400590(void* self);
@@ -208,18 +208,18 @@ void Unk_3cbcd0(void* self) {
 }
 
 // 0x71003d11e0
-void Unk_3d11e0(void* self) {
-    Unk_34fdc0(reinterpret_cast<void**>(self)[4]);
+void Unk_3d11e0(void* self, u32 a1, u64 a2) {
+    Unk_34fdc0(reinterpret_cast<void**>(self)[4], a1, a2);
 }
 
 // 0x71003d1210
-void Unk_3d1210(void* self) {
-    Unk_34fc00(reinterpret_cast<void**>(self)[4]);
+void Unk_3d1210(void* self, u32 a1, u64 a2) {
+    Unk_34fc00(reinterpret_cast<void**>(self)[4], a1, a2);
 }
 
 // 0x71003d1300
-void Unk_3d1300(void* self) {
-    Unk_34fc50(reinterpret_cast<void**>(self)[4]);
+void Unk_3d1300(void* self, u64 a1, u64 a2) {
+    Unk_34fc50(reinterpret_cast<void**>(self)[4], a1, a2);
 }
 
 // 0x71003d1350
@@ -243,8 +243,8 @@ void Unk_3d43c0(void* self) {
 }
 
 // 0x71003dc6d0
-void Unk_3dc6d0(void* self) {
-    Unk_3d6cf0(static_cast<u8*>(self) + 0xa0);
+void Unk_3dc6d0(void* self, u64 a1, u64 a2) {
+    Unk_3d6cf0(static_cast<u8*>(self) + 0xa0, a1, a2);
 }
 
 // 0x71003ddb80
@@ -283,8 +283,8 @@ void Unk_3e1fc0(void* self) {
 }
 
 // 0x71003e2690
-void Unk_3e2690(void* self) {
-    Unk_3e25d0(static_cast<u8*>(self) - 0x58);
+void Unk_3e2690(void* self, u32 a1) {
+    Unk_3e25d0(static_cast<u8*>(self) - 0x58, a1);
 }
 
 // 0x71003e2c60
@@ -313,8 +313,8 @@ void Unk_3fcc50(void* self) {
 }
 
 // 0x71003fcda0
-void Unk_3fcda0(void* self) {
-    Unk_3fcc60(static_cast<u8*>(self) - 0x70);
+void Unk_3fcda0(void* self, u32 a1) {
+    Unk_3fcc60(static_cast<u8*>(self) - 0x70, a1);
 }
 
 // 0x71003fcfe0

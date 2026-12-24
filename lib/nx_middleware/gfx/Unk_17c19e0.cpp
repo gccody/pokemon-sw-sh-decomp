@@ -428,7 +428,7 @@ PKMN_OFFSET_ASSERT(Unk_17c1f70_T, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_17c1f70_T, field_118, 0x118);
 
 void Unk_17d2920(void* self, void* arg, void* owner);
-void Unk_17d2b10(void* self);
+void Unk_17d2b10(void* self, u64);
 
 // 0x71017c1f70
 void Unk_17c1f70(Unk_17c1f70_T* self, void* arg) {
@@ -436,8 +436,8 @@ void Unk_17c1f70(Unk_17c1f70_T* self, void* arg) {
 }
 
 // 0x71017c1f90
-void Unk_17c1f90(Unk_17c1f70_T* self, void*) {
-    Unk_17d2b10(self->field_118);
+void Unk_17c1f90(Unk_17c1f70_T* self, void* a1) {
+    Unk_17d2b10(self->field_118, reinterpret_cast<u64>(a1));
 }
 
 // The blocks an object takes from a heap: the heap, and where each block

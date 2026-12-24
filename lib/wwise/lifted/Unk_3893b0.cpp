@@ -102,7 +102,7 @@ void Unk_38b7f0(void*, u32);
 void Unk_3bfce0(Unk_3be850_Ctx*, u32, u32, f32);
 void Unk_38a390_set(Unk_38a390*, u32);
 void Unk_38a3a0_set(Unk_38a3a0*, u32);
-bool Unk_388140(Unk_23837d0*);
+bool Unk_388140(Unk_23837d0*, u64);
 
 // 0x71003893b0
 void Unk_3893b0(void* a0) {
@@ -166,10 +166,10 @@ void Unk_38e920(void* a0, void* a1) {
 }
 
 // 0x7100393460
-bool Unk_393460(void* a0) {
+bool Unk_393460(void* a0, u64 a1) {
     Unk_393460_Self* self = static_cast<Unk_393460_Self*>(a0);
     if (self->field_fd & 0x40 && self->field_f4 == 0) {
         return true;
     }
-    return Unk_388140(reinterpret_cast<Unk_23837d0*>(self));
+    return Unk_388140(reinterpret_cast<Unk_23837d0*>(self), a1);
 }

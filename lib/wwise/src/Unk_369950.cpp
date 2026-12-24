@@ -6,7 +6,7 @@
 #include "Unk_369950.h"
 
 void Unk_34fd40(void* sound, u64 a1, u64 a2, u64 a3);
-void Unk_34fc50(void* sound);
+void Unk_34fc50(void* sound, u64, u64);
 
 // 0x7100369950
 void Unk_369950(Unk_369950_Base2* self) {
@@ -44,13 +44,13 @@ void Unk_369ab0(Unk_369950_Base2* self, u64 a1, u64 a2) {
 }
 
 // 0x7100369b20
-void Unk_369b20(Unk_369950_T* self) {
-    Unk_34fc50(self->field_48->field_20);
+void Unk_369b20(Unk_369950_T* self, u64 a1, u64 a2) {
+    Unk_34fc50(self->field_48->field_20, a1, a2);
 }
 
 // 0x7100369b30
-void Unk_369b30(Unk_369950_Base2* self) {
-    Unk_34fc50(self->field_40->field_20);
+void Unk_369b30(Unk_369950_Base2* self, u64 a1, u64 a2) {
+    Unk_34fc50(self->field_40->field_20, a1, a2);
 }
 
 // 0x7100369c50

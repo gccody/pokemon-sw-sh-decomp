@@ -143,7 +143,7 @@ struct Unk_3b5280_Self {
 PKMN_OFFSET_ASSERT(Unk_3b5280_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_3b5280_Self, field_8, 0x8);
 void Unk_38ca70(void*, void*, u32, f32);
-bool Unk_388140(Unk_23837d0*);
+bool Unk_388140(Unk_23837d0*, u64);
 extern u64 Unk_24bbc28;
 
 // 0x71003a74c0
@@ -166,7 +166,7 @@ void Unk_3a74c0(void* a0, void* a1, u32, f32 a3) {
 }
 
 // 0x71003a7940
-bool Unk_3a7940(void* a0) {
+bool Unk_3a7940(void* a0, u64 a1) {
     Unk_3a7940_Self* self = static_cast<Unk_3a7940_Self*>(a0);
     u32 v0 = Unk_GetFromBundle<u8, u32>(self->field_90, 0x3a, 1);
     Unk_3a7940_S0* p1 = Unk_FindInBundle<u8, Unk_3a7940_S0>(self->field_a0, 0x3a);
@@ -179,7 +179,7 @@ bool Unk_3a7940(void* a0) {
     if (static_cast<u16>(v4) == 0) {
         return true;
     }
-    return Unk_388140(reinterpret_cast<Unk_23837d0*>(self));
+    return Unk_388140(reinterpret_cast<Unk_23837d0*>(self), a1);
 }
 
 // 0x71003b4650
