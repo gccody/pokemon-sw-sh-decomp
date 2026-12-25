@@ -36,7 +36,7 @@ PKMN_OFFSET_ASSERT(Unk_AppStart_App, field_2b8, 0x2b8);
 PKMN_OFFSET_ASSERT(Unk_AppStart_App, field_2c8, 0x2c8);
 PKMN_OFFSET_ASSERT(Unk_AppStart_App, field_548, 0x548);
 
-void Unk_e7c0f0(void* app, void* heap, u64 size);
+void* Unk_e7c0f0(void* app, void* heap, u64 size);
 Unk_239a418_Ref<Unk_239a418> Unk_78f150(void* app);
 void* Unk_78f240(void* app);
 void Unk_794e80(void* app);

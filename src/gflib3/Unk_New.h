@@ -47,3 +47,12 @@ struct Unk_New {
         object->field_20 = alignof(T);
     }
 };
+
+// The same, handed out as a reference. Assigning that to a member copies it:
+// the reference's own drop then tests a flag (`tbnz wN, #0`) in place of the
+// pointer (0x7100f1fc50).
+template <class T, class... Args>
+inline Unk_239a418_Ref<T> Unk_NewRef(void* heap, Args&&... args) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(static_cast<Unk_239a418_Allocator*>(heap),
+                                                  std::forward<Args>(args)...));
+}
