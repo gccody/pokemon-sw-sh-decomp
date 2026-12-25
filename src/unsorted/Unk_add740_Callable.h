@@ -105,6 +105,14 @@ public:
         Unk_Hold(Unk_Vacate(field_0.field_8), captured, invoke, dispose, copy, move);
     }
 
+    // The same with a member function to call on an object. A callable that starts out empty and
+    // takes its content this way is one the compiler has seen `dispose` get: what the first call
+    // after it does to it is unknown (0x7101475620 loads field_10 again).
+    template <class T, class F, class A, class B, class C, class D>
+    void Unk_Take(T* object, F function, A invoke, B dispose, C copy, D move) {
+        Unk_Hold(Unk_Vacate(field_0.field_8), object, function, invoke, dispose, copy, move);
+    }
+
     // Holds a callable that captures one pointer, which is made at `storage` (its field_20).
     template <class T, class A, class B, class C, class D>
     void Unk_Hold(void* storage, T* captured, A invoke, B dispose, C copy, D move) {

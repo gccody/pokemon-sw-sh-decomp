@@ -17,21 +17,6 @@ struct Unk_146c9b0;
 struct Unk_146c9b0_arg1;
 struct Unk_23f4760;
 
-// Makes a node, named by a hash, appends it to the state's panes and keeps it.
-inline void Unk_146b320_Append(void* self, Unk_239a418_Ref<Unk_24450e8>& kept, u64 key) {
-    Unk_24450e8_State* state = static_cast<Unk_24450e8_State*>(self);
-    Unk_239a418_Ref<Unk_2444570> root = state->field_4c0->field_58;
-    Unk_239a418_Ref<Unk_24450e8> child(Unk_New().Create<Unk_24450e8>(state->field_8));
-    Unk_24450e8* node = child.m_ptr;
-    node->field_60 = key;
-    {
-        Unk_239a418_Ref<Unk_2444570> base =
-            Unk_24450e8_ToBase<Unk_2444570>(static_cast<Unk_239a418_Ref<Unk_24450e8>&&>(child));
-        root.m_ptr->vf26(base);
-    }
-    Unk_24450e8_Assign(kept, node);
-}
-
 struct Unk_146b320_Self {
     u8 _0[0x8];
     Unk_239a418_Allocator* field_8;
@@ -68,7 +53,7 @@ void Unk_146b320(void* a0) {
                                                    0x20b4a3ce93c6338));
     if (self->field_5e0.m_ptr != nullptr)
         Unk_14e1a30(reinterpret_cast<u64>(self->field_5e0.m_ptr), false);
-    Unk_146b320_Append(a0, self->field_5e8, 0xabf83ca4ec065b2e);
+    Unk_24450e8_AppendTo(a0, self->field_5e8, 0xabf83ca4ec065b2e);
     self->field_5e8.m_ptr->field_a8 = 0x2000000000000;
     {
         Unk_24450e8* node = self->field_5e8.m_ptr;
@@ -78,7 +63,7 @@ void Unk_146b320(void* a0) {
         self->field_5e8.m_ptr->field_130.Assign(self->field_5e8.m_ptr->field_130.field_0.field_8,
                                                 callback);
     }
-    Unk_146b320_Append(a0, self->field_5f0, 0xa421b07d91c3d8ae);
+    Unk_24450e8_AppendTo(a0, self->field_5f0, 0xa421b07d91c3d8ae);
     self->field_5f0.m_ptr->field_a8 = 0x8000000000;
     {
         Unk_add740_Callable& slot = self->field_5f0.m_ptr->field_130;
