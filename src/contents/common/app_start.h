@@ -69,6 +69,15 @@ inline Unk_239a418_Ref<T> Unk_AddView(Unk_AppStart_App* app,
     return app->field_548->Unk_790140<T>(Unk_Ref(parent.m_ptr), nullptr, name);
 }
 
+// A view under the maker's parent, for another view.
+template <class T>
+inline Unk_239a418_Ref<T> Unk_AddViewFor(Unk_AppStart_App* app,
+                                         Unk_23f4660* view,
+                                         const char* name) {
+    Unk_790260_Owner* owner = app->field_548;
+    return owner->Unk_790140<T>(owner->field_58, view, name);
+}
+
 // A view of the app's, which it keeps no reference to.
 template <class T>
 inline void Unk_NewView(Unk_AppStart_App* app, T*& kept, const char* name) {
@@ -133,14 +142,14 @@ public:
 
     // A part of a kind, in the last free entry.
     template <class F>
-    void Unk_Add(const u32& kind, u64 size, F make) {
+    Unk_239f910* Unk_Add(const u32& kind, u64 size, F make) {
         Unk_7be640_Entry* free = nullptr;
         for (Unk_7be640_Entry& entry : m_entries) {
             if (entry.field_8 == nullptr)
                 free = &entry;
         }
         UNK_CHECK(free != nullptr);
-        make(free, kind, size, reinterpret_cast<Unk_239f910_Base*>(vf3()));
+        return make(free, kind, size, reinterpret_cast<Unk_239f910_Base*>(vf3()));
     }
 
     Unk_Inner m_inner;
