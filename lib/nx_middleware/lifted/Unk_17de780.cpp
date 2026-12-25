@@ -1,11 +1,10 @@
 // Scope: common
-// Lifted from the original's instructions by tools/liftgen.py: placeholder
-// types and names. Rename and move once the owning classes are known.
+// Placeholder names: rename once the owning class is known.
 #include <types.h>
 
-void Unk_17de540(void*, void*, u64, u64, u64, u32, u64, u32);
+bool Unk_17de540(void*, void*, u32, u32, u32, u32, u64, bool);
 
 // 0x71017de780
-void Unk_17de780(void* a0, void* a1, u64 a2, u64 a3, u64 a4, u64 a5, u32 a6) {
-    Unk_17de540(a0, a1, a2, a3, a4, 0, a5, a6 & 1);
+bool Unk_17de780(void* a0, void* a1, u32 a2, u32 a3, u32 a4, u64 a5, bool a6) {
+    return Unk_17de540(a0, a1, a2, a3, a4, 0, a5, a6);
 }

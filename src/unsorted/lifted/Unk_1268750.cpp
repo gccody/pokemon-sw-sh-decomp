@@ -4,6 +4,8 @@
 #include <string.h>
 #include <types.h>
 
+class Unk_23f4660_Name;
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -90,9 +92,9 @@ struct Unk_1268b10_Local60_20 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1268b10_Local60_20, field_48, 0x48);
-void Unk_1268850(void*, void*, u32);
+void Unk_1268850(Unk_23f4660_Name*, u32*, u32);
 void Unk_14ba820(void*, void*, u32, u32, u32, void*);
-void Unk_1268c10(void*, void*, u32);
+void Unk_1268c10(Unk_23f4660_Name*, u32*, u32);
 
 // 0x7101268750
 u64 Unk_1268750(void* a0, u32 a1) {
@@ -105,7 +107,7 @@ u64 Unk_1268750(void* a0, u32 a1) {
     l0.field_28 = 0;
     u32 l1;
     l1 = 0;
-    Unk_1268850(&l0, &l1, a1);
+    Unk_1268850(reinterpret_cast<Unk_23f4660_Name*>(&l0), &l1, a1);
     u32 v0 = l1;
     Unk_1268750_Localf0 l2;
     memset(&l2, 0, 0x80);
@@ -143,7 +145,7 @@ u64 Unk_1268b10(void* a0, u32 a1) {
     l0.field_28 = 0;
     u32 l1;
     l1 = 0;
-    Unk_1268c10(&l0, &l1, a1);
+    Unk_1268c10(reinterpret_cast<Unk_23f4660_Name*>(&l0), &l1, a1);
     u32 v0 = l1;
     Unk_1268b10_Localf0 l2;
     memset(&l2, 0, 0x80);

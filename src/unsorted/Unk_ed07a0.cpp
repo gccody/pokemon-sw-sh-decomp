@@ -81,7 +81,6 @@ Unk_ed07a0_Name Unk_ed0920() {
 // forwarders (src/unsorted/leaf/Unk_596d30.cpp) take: each reads its +0x270.
 struct Unk_59b060;
 struct Unk_59b090;
-struct Unk_59b0c0;
 struct Unk_59b100;
 struct Unk_59b130;
 struct Unk_59b170;
@@ -99,7 +98,7 @@ PKMN_SIZE_ASSERT(Unk_ed0960_Handle, 0x8);
 
 bool Unk_59b060_check(const Unk_59b060* self);
 Unk_ed0960_Handle Unk_59b090_call(const Unk_59b090* self, u64 key);
-void Unk_59b0c0_call(const Unk_59b0c0* self, u64 handle, u32 value);
+void Unk_59b0c0(void* self, void* handle, u32 value);
 Unk_ed0960_Handle Unk_59b100_call(const Unk_59b100* self, u64 key);
 void Unk_59b130_call(const Unk_59b130* self, u64 handle, f32);
 Unk_ed0960_Handle Unk_59b170_call(const Unk_59b170* self, u64 key);
@@ -113,8 +112,7 @@ void Unk_ed0960(Unk_59b060* object, u64 key, u32 value) {
         Unk_ed0960_Handle handle =
             Unk_59b090_call(reinterpret_cast<const Unk_59b090*>(object), key);
         if (handle.field_0) {
-            Unk_59b0c0_call(reinterpret_cast<const Unk_59b0c0*>(object),
-                            reinterpret_cast<u64>(&handle), value);
+            Unk_59b0c0(object, &handle, value);
         }
     }
 }

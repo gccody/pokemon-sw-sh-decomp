@@ -2,6 +2,7 @@
 // A string and its hash, the key of Game Freak's tables and data documents.
 // Placeholder names: rename once the type is known.
 #include <cstddef>
+#include <cstring>
 
 #include <types.h>
 
@@ -20,6 +21,15 @@ constexpr u64 Unk_112dd40_Hash(const char* str) {
 
 // A string and its hash.
 struct Unk_112dd40 {
+    Unk_112dd40() : hash(0xcbf29ce484222645), str(""), len(0) {}
+    // The length is counted when it's 0.
+    Unk_112dd40(const char* str, size_t len) {
+        if (len == 0)
+            len = strlen(str);
+        hash = Unk_112dd40_Hash(str);
+        this->str = str;
+        this->len = len;
+    }
     template <size_t N>
     constexpr Unk_112dd40(const char (&str)[N])
         : hash(Unk_112dd40_Hash(str)), str(str), len(N - 1) {}

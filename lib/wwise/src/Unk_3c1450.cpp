@@ -3,12 +3,12 @@
 #include <math.h>
 #include <types.h>
 
-void Unk_3c1560(void* self, u32 count, void* gains);
+void Unk_3c1560(void* self, u32 count, void* gains, f32 a3, f32 a4);
 
 // 0x71003c1450
 void Unk_3c1450(void* self, u32 count, void* gains, f32 a3, f32 a4) {
     f32* v = static_cast<f32*>(gains);
-    Unk_3c1560(self, count, gains);
+    Unk_3c1560(self, count, gains, a3, a4);
     if (count == 0)
         return;
     f32 sum = 0.0f;

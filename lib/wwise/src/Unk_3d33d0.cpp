@@ -1,6 +1,6 @@
 // Scope: common
 #include <types.h>
-#include <types.h>
+#include "wwise/src/Unk_24df148.h"
 struct Unk_24df148_Ctx;
 struct Unk_3d33d0_Arg1 {
     f32 field_0;
@@ -13,8 +13,7 @@ struct Unk_3d33d0_Self {
     u8 field_70[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_3d33d0_Self, field_70, 0x70);
-void* Unk_37d6b0(Unk_24df148_Ctx*);
-void Unk_3ad140(u32, f32, f32, f32, u64, u64, void*, void*);
+u32 Unk_3ad140(u32, Unk_24df148_Config, Unk_24df148_Config, void*, void*, f32, f32, f32);
 
 // 0x71003d33d0
 u32 Unk_3d33d0(u64 a0, void* a1, f32 a5, u64 a2, u64 a3, void* a4) {
@@ -51,6 +50,6 @@ u32 Unk_3d33d0(u64 a0, void* a1, f32 a5, u64 a2, u64 a3, void* a4) {
     if (r0 == nullptr) {
         return 2;
     }
-    Unk_3ad140(1, v5, v7, a5, static_cast<u64>(v1), static_cast<u64>(v3), a4, r0);
+    Unk_3ad140(1, *reinterpret_cast<Unk_24df148_Config*>(&v1), *reinterpret_cast<Unk_24df148_Config*>(&v3), a4, r0, v5, v7, a5);
     return 1;
 }
