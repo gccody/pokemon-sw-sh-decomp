@@ -724,7 +724,9 @@ hunk-by-hunk rule. It checks each result against the SHA-256 in
 (`lib/physx/README.md`). The TU
 list, the include directories (in makefile order) and `PX_BUILD_NUMBER` come
 from `v3.4.2`'s `linux64` makefiles. The 22 libc++ 7.0.1 headers that PhysX
-reads are vendored, unchanged, in `include/libcxx`.
+reads are vendored, unchanged, in `include/libcxx`. (Of the ones added since,
+`random` has one change: the SDK's `random_device` has a state of its own, whose
+size the frame of `0x7101446460` shows.)
 
 **`__FILE__`.** The vendor built from
 `C:/gitlab-runner/builds/ba119cc0/0/research_and_development/physx/PhysX/`.

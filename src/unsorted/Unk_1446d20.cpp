@@ -1,8 +1,13 @@
 // Scope: common
 //
 // A map view with up to 60 places (0x7101448c80 and its neighbours): sets the weather icon of each,
-// marks where one is, and places the four Pokemon seen there. The panes and animations are found by
-// names made at run time (Unk_12b1550.h). Placeholder names: rename once the class is known.
+// marks where one is, and places the four Pokemon seen there, in a random order for one. The panes
+// and animations are found by names made at run time (Unk_12b1550.h). Placeholder names: rename
+// once the class is known.
+#include <algorithm>
+#include <array>
+#include <random>
+
 #include "unsorted/Unk_12b1550.h"
 
 // Placeholders: the signatures are what the calls pass.
@@ -12,6 +17,8 @@ struct Unk_e83430;
 void Unk_e83430_call(const Unk_e83430*, void*);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 s32 Unk_d62e30(u64);
+void* Unk_8f3180(void* parts, void* key);
+void Unk_14ba7b0(void* picture, u64 object, u64 pane, u32);
 
 struct Unk_1446d20_Vec {
     f32 x, y, z;
@@ -53,18 +60,70 @@ struct Unk_1446d20_Item {
 };
 static_assert(sizeof(Unk_1446d20_Item) == 0x78, "Unk_1446d20_Item");
 
+// A Pokemon's picture.
+struct Unk_1446d20_Picture {
+    u8 _0[0x3e0];
+};
+
 struct Unk_1446d20_View {
     Unk_1446d20_Item& Unk_At(u32 index) { return field_888[index]; }
     Unk_14aad40_Result* Unk_Find(u64 key) { return Unk_14aad40(field_2b0, key); }
 
-    u8 _0[0x100];
+    void* Unk_FindPicture(u64 key) {
+        return Unk_8f3180(const_cast<Unk_14aaec0_Parts*>(field_2b0), &key);
+    }
+
+    u64 field_0;
+    u64 field_8;
+    u8 _10[0xf0];
     u8 field_100[0x1b0];
     const Unk_14aaec0_Parts* field_2b0;
-    u8 _2b8[0x888 - 0x2b8];
+    u8 _2b8[0x4c8 - 0x2b8];
+    Unk_1446d20_Picture* field_4c8;  // the four Pokemon's
+    u8 _4d0[0x880 - 0x4d0];
+    u16 field_880;  // the place that's shown
     Unk_1446d20_Item field_888[60];
 };
 PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_2b0, 0x2b0);
+PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_4c8, 0x4c8);
+PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_880, 0x880);
 PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_888, 0x888);
+
+// The Pokemon's animations (0x710243c100).
+static const char* const Unk_Animations[] = {"keep", "keep_00", "keep_01", "keep_02"};
+
+static inline void Unk_Play(const Unk_e83430* layout, u64 key) {
+    Unk_e83430_call(layout, &key);
+}
+
+// 0x7101446460
+// Shows the four Pokemon of the place, each with another animation.
+void Unk_1446460(void* a0) {
+    Unk_1446d20_View* self = static_cast<Unk_1446d20_View*>(a0);
+    Unk_1446d20_Spot* spot = self->Unk_At(self->field_880).field_68->field_28->field_8;
+    const Unk_e83430* layout = reinterpret_cast<const Unk_e83430*>(self->field_100);
+    Unk_1446d20_Picture* pictures = self->field_4c8;
+    std::array<u8, 4> order;
+    std::iota(order.begin(), order.end(), 0);
+    std::random_device device;
+    std::mt19937 engine(device());
+    std::shuffle(order.begin(), order.end(), engine);
+    for (u32 i = 0; i < 4; ++i) {
+        Unk_12b1550_Parts parts = {Unk_12b1550_Name("L_pokemon_%02d", i)};
+        Unk_Play(layout, parts.Anime(Unk_Animations[order[i]]));
+        Unk_14aad40_Result* pane = self->Unk_Find(parts.Pane());
+        void* picture = self->Unk_FindPicture(parts.Pane("P_icon_pokemon_00"));
+        Unk_14ba7b0(&pictures[i], self->field_8, reinterpret_cast<u64>(picture), 0);
+        pane->field_58 &= ~1;
+        Unk_1446d20_Vec position = spot->field_28;
+        const Unk_1446d20_Vec origin = self->Unk_At(self->field_880).field_68->field_30;
+        position.x += origin.x;
+        position.y += origin.y;
+        pane->field_58 |= 0x10;
+        pane->field_30 = position;
+        spot = spot->field_8;
+    }
+}
 
 // 0x7101446d20
 void Unk_1446d20(u64 a0) {
@@ -123,3 +182,12 @@ void Unk_1448c80(void* a0, u64 a1) {
         return;
     }
 }
+
+// 0x7101449b60
+template std::ptrdiff_t std::uniform_int_distribution<std::ptrdiff_t>::operator()(
+    std::mt19937&,
+    const std::uniform_int_distribution<std::ptrdiff_t>::param_type&);
+
+// 0x7101449cf0
+template std::uint64_t std::__independent_bits_engine<std::mt19937, std::uint64_t>::__eval(
+    std::true_type);
