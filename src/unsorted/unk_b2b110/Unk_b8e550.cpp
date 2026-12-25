@@ -61,11 +61,6 @@ static inline T* Unk_23d2148_Cast(const Unk_23d2148_Handle& h) {
         return nullptr;
     return static_cast<T*>(o);
 }
-static inline Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_23d2148_ObjectOf(Unk_23d2148* self, u64 i) {
-    if (self->field_270 == nullptr)
-        return Unk_239a418_Ref<Unk_b7c4f0_Object>();
-    return Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
-}
 static inline void Unk_23d2148_SetObjects(Unk_23d2148* self, Unk_239a418_Ref<Unk_239a418> object) {
     for (int i = 0; i < 16; ++i) {
         if (i == 0)
@@ -190,27 +185,6 @@ static inline void* Unk_23d2148_Address(Unk_23d2148_Handle&& handle) {
     return &handle;
 }
 
-// As Unk_Lock, inline.
-template <class T>
-static inline Unk_239a418_Ref<T> Unk_23d2148_LockIn(const Unk_23d2148_Handle& h) {
-    if (h.Get() == nullptr)
-        return Unk_239a418_Ref<T>();
-    Unk_239a418_Handle* handle = h.Get();
-    s32 count = handle->field_54.load(std::memory_order_relaxed);
-    if (count == 0)
-        return Unk_239a418_Ref<T>();
-    do {
-        if (!Unk_23d2148_IsKind(static_cast<const Unk_239a418_Type*>(handle->field_58),
-                                T::Unk_GetType()))
-            return Unk_239a418_Ref<T>();
-        if (handle->field_54.compare_exchange_weak(count, count + 1, std::memory_order_relaxed)) {
-            Unk_239a418_Ref<T> result;
-            result.m_ptr = static_cast<T*>(reinterpret_cast<Unk_239a498*>(handle->field_60));
-            return result;
-        }
-    } while (count != 0);
-    return Unk_239a418_Ref<T>();
-}
 // 0x7100b91cd0
 void Unk_b91cd0(Unk_23d2148* self) {
     for (u64 i = 0; i < 16; ++i) {

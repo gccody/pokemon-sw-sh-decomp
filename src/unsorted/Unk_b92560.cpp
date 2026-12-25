@@ -184,12 +184,6 @@ static inline void Unk_b921c0_Show(Unk_239a418_Ref<Unk_b7c4f0_Object> object,
                                    const s32* digits) {
     Unk_b92560(object.Get(), const_cast<Unk_5b4150_Name*>(&name), const_cast<s32*>(digits));
 }
-static inline Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_b921c0_ObjectOf(Unk_23d2148* self, u64 i) {
-    if (self->field_270 == nullptr)
-        return Unk_239a418_Ref<Unk_b7c4f0_Object>();
-    return Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
-}
-
 // Shows a number of up to three digits on two objects ("inner_num" and
 // "bottoms_num"), or hides the first's.
 // 0x7100b921c0
@@ -201,7 +195,7 @@ void Unk_b921c0(Unk_23d2148* self, const char* number) {
             digits[count++] = number[i] - '0';
     for (; count < 3; ++count)
         digits[count] = -1;
-    Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_b921c0_ObjectOf(self, 9);
+    Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_23d2148_ObjectOf(self, 9);
     if (self->field_5f4) {
         Unk_b921c0_Show(object, Unk_5b4150_Name("inner_num"), digits);
     } else if (object.Get() != nullptr) {
@@ -215,5 +209,5 @@ void Unk_b921c0(Unk_23d2148* self, const char* number) {
                                   false);
         }
     }
-    Unk_b921c0_Show(Unk_b921c0_ObjectOf(self, 12), Unk_5b4150_Name("bottoms_num"), digits);
+    Unk_b921c0_Show(Unk_23d2148_ObjectOf(self, 12), Unk_5b4150_Name("bottoms_num"), digits);
 }
