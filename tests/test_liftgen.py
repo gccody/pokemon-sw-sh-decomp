@@ -54,6 +54,7 @@ from lift.nested import nested
 from lift.nulltwins import one_way
 from lift.namedlambdas import named_lambdas
 from lift.placed import raw_memory
+from lift.pointed import pointed
 from lift.refs import CLASS, YIELDING, null_copies
 from lift.rows import with_rows
 from lift.bundles import with_defaults
@@ -10128,6 +10129,15 @@ def test_block_constructed_where_it_goes():
     # two blocks in one statement, or of two sizes, stay
     for func in ("    *reinterpret_cast<Unk_Block<0x4c>*>(a0) = *reinterpret_cast<Unk_Block<0x28>*>(a1);\n", "    l0 = l1;\n"):
         assert constructed(func) == func
+
+
+def test_object_from_its_base_by_pointer():
+    # ldr x8, [x20, #-8]!: the two offsets are one, which an integer in between prevents
+    assert pointed("    v0 = reinterpret_cast<Unk_1*>(reinterpret_cast<u64>(p4) - 0x50)->field_48;\n") == (
+        "    v0 = reinterpret_cast<Unk_1*>(reinterpret_cast<u8*>(p4) - 0x50)->field_48;\n")
+    # where the number itself is asked for
+    assert pointed("    f(reinterpret_cast<u64>(p4) - 0x50);\n") == "    f(reinterpret_cast<u64>(reinterpret_cast<u8*>(p4) - 0x50));\n"
+    assert pointed("    v1 = reinterpret_cast<u64>(p2) - v0;\n") == "    v1 = reinterpret_cast<u64>(p2) - v0;\n"
 
 
 def test_choice_of_something_else_than_its_bounds():
