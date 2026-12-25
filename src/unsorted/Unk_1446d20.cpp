@@ -56,7 +56,7 @@ struct Unk_1446d20_Item {
     u64 field_0;
     u8 _8[0x60];
     Unk_1446d20_Place* field_68;
-    u64 _70;
+    u64 field_70;  // its pane
 };
 static_assert(sizeof(Unk_1446d20_Item) == 0x78, "Unk_1446d20_Item");
 
@@ -80,8 +80,9 @@ struct Unk_1446d20_View {
     const Unk_14aaec0_Parts* field_2b0;
     u8 _2b8[0x4c8 - 0x2b8];
     Unk_1446d20_Picture* field_4c8;  // the four Pokemon's
-    u8 _4d0[0x880 - 0x4d0];
-    u16 field_880;  // the place that's shown
+    u8 _4d0[0x5d0 - 0x4d0];
+    u8 field_5d0[0x880 - 0x5d0];  // the map and the cursor (Unk_1443210.cpp)
+    u16 field_880;                // the place that's shown
     Unk_1446d20_Item field_888[60];
 };
 PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_2b0, 0x2b0);
@@ -94,6 +95,52 @@ static const char* const Unk_Animations[] = {"keep", "keep_00", "keep_01", "keep
 
 static inline void Unk_Play(const Unk_e83430* layout, u64 key) {
     Unk_e83430_call(layout, &key);
+}
+
+struct Unk_24ba5a8_Type {
+    u8 _0[0x90];
+    Unk_239a418_Ref<Unk_239a418> field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_90, 0x90);
+extern Unk_24ba5a8_Type* Unk_24ba5a8;
+u64 Unk_d25c50();
+u64 Unk_e90870(void* table, void* name);
+void Unk_1443380(void* scroll, void* parts, u64 pane, bool side);
+
+// A place's name, hashed.
+struct Unk_14462a0_Name {
+    u64 field_0;
+};
+
+inline void Unk_ShowAround(void* scroll, Unk_239a418_Ref2<Unk_239a418> parts, u64 pane, bool side) {
+    Unk_1443380(scroll, &parts, pane, side);
+}
+
+// 0x71014462a0
+// Shows the map where the player is, and marks the place.
+void Unk_14462a0(Unk_1446d20_View* self, bool side) {
+    Unk_14462a0_Name name = {Unk_d25c50()};
+    Unk_14462a0_Name found;
+    {
+        const Unk_239a418_Ref<Unk_239a418> table(Unk_24ba5a8->field_90.m_ptr);
+        found.field_0 = Unk_e90870(table.m_ptr, &name);
+    }
+    const Unk_14462a0_Name place = found.field_0 == 0xcbf29ce484222645 ? name : found;
+    for (u16 i = 0; i < 60; ++i) {
+        const u64 key = self->field_888[i].field_0;
+        if (key == 0xaf670d4c860758cf)
+            break;
+        if (key != place.field_0)
+            continue;
+        Unk_ShowAround(self->field_5d0,
+                       reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418>&>(self->field_2b0),
+                       self->field_888[i].field_70, side);
+        self->field_880 = i;
+        const u64 mark = 0x4f9df3c354ab690d;
+        Unk_14aad40_Result* pane = Unk_14aad40(self->field_2b0, mark);
+        pane->field_30 = self->field_888[self->field_880].field_68->field_30;
+        pane->field_58 |= 0x10;
+    }
 }
 
 // 0x7101446460
