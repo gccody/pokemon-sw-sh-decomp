@@ -337,8 +337,13 @@ public:
     u32 field_c4;
     u8 _c8[0xd8 - 0xc8];
     Unk_174bc30* field_d8;
-    u8 _e0[0x4f0 - 0xe0];
+    u8 _e0[0x4d8 - 0xe0];
+    Unk_171e0e0 field_4d8;
+    bool field_4e8;  // whether it drops packets
+    u8 _4e9[0x4f0 - 0x4e9];
 };
+PKMN_OFFSET_ASSERT(TransportThreadStream, field_4d8, 0x4d8);
+PKMN_OFFSET_ASSERT(TransportThreadStream, field_4e8, 0x4e8);
 PKMN_OFFSET_ASSERT(TransportThreadStream, field_18, 0x18);
 PKMN_OFFSET_ASSERT(TransportThreadStream, field_30, 0x30);
 PKMN_OFFSET_ASSERT(TransportThreadStream, field_c4, 0xc4);
