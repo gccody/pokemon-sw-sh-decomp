@@ -139,7 +139,7 @@ struct Unk_3cce10_Self_58 {
     virtual void vf11();
     virtual u32 vf12();
 };
-u32 Unk_3cc970(void*, u64, u32);
+u32 Unk_3cc970(void*, u64, bool);
 u32 Unk_3cc0e0(Unk_2383f80*);
 u32 Unk_3ccf50(Unk_2384080*, u32, u32*);
 
@@ -192,7 +192,7 @@ u32 Unk_3cc4d0(Unk_2384080* a0) {
     } else {
         u64 r2 = self->field_58->vf14(0);
         u32 v1 = self->field_74;
-        u32 r3 = Unk_3cc970(self, l0, 0);
+        u32 r3 = Unk_3cc970(self, l0, false);
         u32 v2 = self->field_30 - (v1 + static_cast<u32>(r2));
         u64 v3 = static_cast<u64>(v2);
         self->field_60 += v3;

@@ -3,13 +3,9 @@
 // Written from the executable. Placeholder names.
 #include "Unk_3dd7b0.h"
 
-// Its constructor (0x71003cbc30) is not here: the table of functions has it
-// without a parameter, which is how the matched constructors of the classes
-// on it call it, and the playing context it passes on to the constructor of
-// the base class is a parameter.
 class Unk_2383f80 {
 public:
-    Unk_2383f80();
+    explicit Unk_2383f80(Unk_3dd7b0_Ctx* ctx);
 
     void** field_0;  // vptr
     u64 field_8;

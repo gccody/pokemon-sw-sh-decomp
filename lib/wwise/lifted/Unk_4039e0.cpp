@@ -4,6 +4,7 @@
 #include <types.h>
 #include <string.h>
 
+struct Unk_3dd7b0_Ctx;
 struct Unk_2383f80 {
     virtual ~Unk_2383f80();
     virtual void vf2();
@@ -34,7 +35,7 @@ struct Unk_2383f80 {
     virtual void vf27();
     virtual void vf28();
     virtual void vf29();
-    Unk_2383f80();
+    explicit Unk_2383f80(Unk_3dd7b0_Ctx* ctx);
     u8 _8[0x50];
 };
 struct Unk_2386960 : Unk_2383f80 {
@@ -75,7 +76,7 @@ struct Unk_2384080 {
     virtual void vf29();
     virtual void vf30();
     virtual void vf31();
-    Unk_2384080();
+    explicit Unk_2384080(Unk_3dd7b0_Ctx* ctx);
     u8 _8[0x80];
 };
 struct Unk_2386a60 : Unk_2384080 {
@@ -94,12 +95,12 @@ PKMN_OFFSET_ASSERT(Unk_408370_Self, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_408370_Self, field_8, 0x8);
 
 // 0x71004039e0
-Unk_2386960::Unk_2386960(u64) : Unk_2383f80() {
+Unk_2386960::Unk_2386960(u64 ctx) : Unk_2383f80(reinterpret_cast<Unk_3dd7b0_Ctx*>(ctx)) {
     for (u64 i = 0; i < 0xc0; ++i) field_58[i] = 0;
 }
 
 // 0x7100404dc0
-Unk_2386a60::Unk_2386a60(u64) : Unk_2384080() {
+Unk_2386a60::Unk_2386a60(u64 ctx) : Unk_2384080(reinterpret_cast<Unk_3dd7b0_Ctx*>(ctx)) {
     for (u64 i = 0; i < 0xc1; ++i) field_88[i] = 0;
 }
 

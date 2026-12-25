@@ -8,6 +8,24 @@ void Unk_390a10(void* self, u32 id, void* args, void* source);
 
 extern void* Unk_2383f80_Vtable[];
 
+struct Unk_369090;
+void Unk_369090_set(Unk_369090* self);
+
+// 0x71003cbc30
+Unk_2383f80::Unk_2383f80(Unk_3dd7b0_Ctx* ctx) {
+    Unk_3dd7b0(reinterpret_cast<Unk_3dd7b0_T*>(this), ctx);
+    field_0 = Unk_2383f80_Vtable + 2;
+    field_24 = 0;
+    field_28 = 0;
+    field_2c = 0;
+    field_30 = 0;
+    field_34 = 0;
+    field_38 = 0;
+    Unk_369090_set(reinterpret_cast<Unk_369090*>(field_40));
+    field_50 = 0;
+    field_54 = field_18 != nullptr ? field_18->field_268 : 1;
+}
+
 // 0x71003cbca0: the destructor
 void Unk_3cbca0(Unk_2383f80* self) {
     self->field_0 = Unk_2383f80_Vtable + 2;

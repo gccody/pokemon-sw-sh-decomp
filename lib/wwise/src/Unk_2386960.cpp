@@ -268,7 +268,7 @@ u32 Unk_405700(Unk_2384080* self) {
     return result;
 }
 
-u32 Unk_3cc970(void*, u64, u32);
+u32 Unk_3cc970(void*, u64, bool);
 u32 Unk_3ccc50(Unk_2384080*);
 struct Unk_405890_Bits {
     u8 _0;
@@ -295,13 +295,13 @@ u32 Unk_405890(void* a0) {
     case 0x2d:
     case 0x11:
         if (self->field_88.field_8 != 0) {
-            result = Unk_3cc970(self, data, 0);
+            result = Unk_3cc970(self, data, false);
         } else {
             result = reinterpret_cast<Unk_405890_Source*>(self)->vf30(data);
             if (result != 1) return result;
             self->field_28 = 0;
             self->field_54 = self->field_18 != nullptr ? self->field_18->field_268 : 1;
-            result = Unk_3cc970(self, data, 0);
+            result = Unk_3cc970(self, data, false);
             if (result != 1) return result;
             self->Unk_Consume(self->field_30);
         }
