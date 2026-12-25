@@ -54,7 +54,15 @@ public:
     Unk_1366540_Entry* Unk_1366b40(u16 id);
 
     Unk_1366540_T field_60;
-    Unk_1366540_Entry* field_1358[9];
+    Unk_1366540_Entry* field_1358;
+    Unk_1366540_Entry* field_1360;
+    Unk_1366540_Entry* field_1368;
+    Unk_1366540_Entry* field_1370;
+    Unk_1366540_Entry* field_1378;
+    Unk_1366540_Entry* field_1380;
+    Unk_1366540_Entry* field_1388;
+    Unk_1366540_Entry* field_1390;
+    Unk_1366540_Entry* field_1398;
 };
 PKMN_OFFSET_ASSERT(Unk_2432458, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_2432458, field_1358, 0x1358);

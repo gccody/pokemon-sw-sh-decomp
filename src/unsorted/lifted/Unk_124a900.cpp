@@ -206,7 +206,8 @@ void Unk_e83ac0(void*, const char*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern void* Unk_2426bc8;
 void Unk_eb8a30(void*, u32);
-void Unk_1367100(void*, u16, u16, bool);
+class Unk_2432458;
+void Unk_1367100(Unk_2432458*, u16, u16, bool);
 void Unk_7a3810_call(const Unk_7a3810*, bool);
 void Unk_1253270_call(const Unk_1253270*) __attribute__((visibility("hidden")));
 void Unk_1253280_update() __attribute__((visibility("hidden")));
@@ -309,7 +310,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p0 = Unk_24ba4e0->field_1d8;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf2(v0);
-            Unk_1367100(p0, static_cast<u16>(self->field_98), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p0), static_cast<u16>(self->field_98), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v0), 1, true);
@@ -320,7 +322,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p1 = Unk_24ba4e0->field_1d8;
         if (p1 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p1->field_48)->vf2(v1);
-            Unk_1367100(p1, static_cast<u16>(self->field_9c), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p1), static_cast<u16>(self->field_9c), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p1->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v1), 1, true);
@@ -331,7 +334,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p2 = Unk_24ba4e0->field_1d8;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p2->field_48)->vf2(v2);
-            Unk_1367100(p2, static_cast<u16>(self->field_a0), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p2), static_cast<u16>(self->field_a0), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p2->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v2), 1, true);
@@ -342,7 +346,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p3 = Unk_24ba4e0->field_1d8;
         if (p3 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p3->field_48)->vf2(v3);
-            Unk_1367100(p3, static_cast<u16>(self->field_a4), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p3), static_cast<u16>(self->field_a4), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p3->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v3), 1, true);
@@ -353,7 +358,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p4 = Unk_24ba4e0->field_1d8;
         if (p4 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p4->field_48)->vf2(v4);
-            Unk_1367100(p4, static_cast<u16>(self->field_a8), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p4), static_cast<u16>(self->field_a8), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p4->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v4), 1, true);
@@ -364,7 +370,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p5 = Unk_24ba4e0->field_1d8;
         if (p5 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p5->field_48)->vf2(v5);
-            Unk_1367100(p5, static_cast<u16>(self->field_ac), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p5), static_cast<u16>(self->field_ac), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p5->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v5), 1, true);
@@ -375,7 +382,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p6 = Unk_24ba4e0->field_1d8;
         if (p6 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p6->field_48)->vf2(v6);
-            Unk_1367100(p6, static_cast<u16>(self->field_b0), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p6), static_cast<u16>(self->field_b0), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p6->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v6), 1, true);
@@ -386,7 +394,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p7 = Unk_24ba4e0->field_1d8;
         if (p7 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p7->field_48)->vf2(v7);
-            Unk_1367100(p7, static_cast<u16>(self->field_b4), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p7), static_cast<u16>(self->field_b4), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p7->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v7), 1, true);
@@ -397,7 +406,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p8 = Unk_24ba4e0->field_1d8;
         if (p8 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p8->field_48)->vf2(v8);
-            Unk_1367100(p8, static_cast<u16>(self->field_b8), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p8), static_cast<u16>(self->field_b8), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p8->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v8), 1, true);
@@ -408,7 +418,8 @@ void Unk_124fa30(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p9 = Unk_24ba4e0->field_1d8;
         if (p9 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p9->field_48)->vf2(v9);
-            Unk_1367100(p9, static_cast<u16>(self->field_bc), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p9), static_cast<u16>(self->field_bc), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p9->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v9), 1, true);

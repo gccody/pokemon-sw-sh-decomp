@@ -383,7 +383,8 @@ void Unk_1251aa0_set(const Unk_1251aa0*, Unk_1251aa0_arg1*) __attribute__((visib
 void Unk_1251ab0_set(const Unk_1251ab0*, Unk_1251ab0_arg1*) __attribute__((visibility("hidden")));
 void Unk_7a9f80(void*, u32);
 void Unk_eb8a30(void*, u32);
-void Unk_1367510(Unk_239a418*, u16, u16);
+class Unk_2432458;
+void Unk_1367510(Unk_2432458*, u16, u16);
 void Unk_1253230_call(const Unk_1253230*) __attribute__((visibility("hidden")));
 void Unk_1253240_update() __attribute__((visibility("hidden")));
 void Unk_1253250_set(const Unk_1253250*, Unk_1253250_arg1*) __attribute__((visibility("hidden")));
@@ -561,7 +562,7 @@ void Unk_124f370(void* a0) {
     Unk_24ba4e0_Data_0_1d8* p0 = Unk_24ba4e0->field_1d8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf2();
-        Unk_1367510(reinterpret_cast<Unk_239a418*>(p0), static_cast<u16>(self->field_c0),
+        Unk_1367510(reinterpret_cast<Unk_2432458*>(p0), static_cast<u16>(self->field_c0),
                     static_cast<u16>(self->field_c4));
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf3();
     } else {

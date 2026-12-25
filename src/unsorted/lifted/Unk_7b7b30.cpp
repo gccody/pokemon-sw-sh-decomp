@@ -105,8 +105,9 @@ u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_eb8a30(void*, u32);
 bool Unk_7b7e50(void*);
 u32 Unk_7a21c0(void*);
-u32 Unk_1367a30(Unk_239a418*, u16);
-bool Unk_1367510(Unk_239a418*, u16, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
+bool Unk_1367510(Unk_2432458*, u16, u16);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -168,12 +169,12 @@ bool Unk_7b7b30(void* a0) {
                         u32 r2 = Unk_7a21c0(self->field_78);
                         Unk_7b7b30_S1* p4 = p2->field_98;
                         void* r3 = p4->field_10->vf10(p4->field_1c);
-                        if (Unk_1367a30(reinterpret_cast<Unk_239a418*>(p3), static_cast<u16>(r2)) ==
+                        if (Unk_1367a30(reinterpret_cast<Unk_2432458*>(p3), static_cast<u16>(r2)) ==
                                 1 ||
                             p2->field_98->field_2a != 0) {
                             self->field_88 = 1;
                         }
-                        if (!Unk_1367510(reinterpret_cast<Unk_239a418*>(p3), static_cast<u16>(r2),
+                        if (!Unk_1367510(reinterpret_cast<Unk_2432458*>(p3), static_cast<u16>(r2),
                                          1)) {
                             nn::diag::detail::AbortImpl("", "", "", 0);
                         }
@@ -204,7 +205,7 @@ bool Unk_7b7b30(void* a0) {
                     if (p6 != nullptr) {
                         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p6->field_48)->vf2();
                     }
-                    u32 r4 = Unk_1367a30(reinterpret_cast<Unk_239a418*>(p6),
+                    u32 r4 = Unk_1367a30(reinterpret_cast<Unk_2432458*>(p6),
                                          static_cast<u16>(self->field_90));
                     if (p6 != nullptr) {
                         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p6->field_48)->vf3();

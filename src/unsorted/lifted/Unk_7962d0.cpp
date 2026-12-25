@@ -132,7 +132,8 @@ struct Unk_24ba4e0_Data_0_1d8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1d8, field_48, 0x48);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -166,7 +167,7 @@ Unk_7962d0_Return Unk_7962d0(void* a0) {
                 if (p2 != nullptr) {
                     reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p2->field_48)->vf2();
                 }
-                if (Unk_1367a30(reinterpret_cast<Unk_239a418*>(p2),
+                if (Unk_1367a30(reinterpret_cast<Unk_2432458*>(p2),
                                 static_cast<u16>(self->field_718)) != 0) {
                     result.field_0 =
                         reinterpret_cast<Unk_23a9820*>(Unk_e7c160_New<Unk_23a9908>(self).Release());

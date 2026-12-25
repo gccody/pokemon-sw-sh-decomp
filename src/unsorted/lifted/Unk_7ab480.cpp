@@ -156,10 +156,11 @@ struct Unk_23f41d0 {
     }
 };
 u32 Unk_7a21c0(void*);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 u32 Unk_7a7e60_getField120(const Unk_7a7e60*);
 void Unk_7a7d00(u64, u32, void*, bool);
-void Unk_1367510(Unk_239a418*, u16, u16);
+void Unk_1367510(Unk_2432458*, u16, u16);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x71007ab480
@@ -240,7 +241,7 @@ void Unk_7ab480(void* a0) {
     u32 r6 = Unk_7a21c0(self->field_80);
     u8 v0 = p18->field_2a;
     void* p20;
-    if (v0 == 0 && Unk_1367a30(reinterpret_cast<Unk_239a418*>(p19), static_cast<u16>(r6)) >
+    if (v0 == 0 && Unk_1367a30(reinterpret_cast<Unk_2432458*>(p19), static_cast<u16>(r6)) >
                        Unk_7a7e60_getField120(static_cast<const Unk_7a7e60*>(p17))) {
         self->field_91 = true;
         void* r7 = p18->field_10->vf10(p18->field_1c);
@@ -251,7 +252,7 @@ void Unk_7ab480(void* a0) {
         p20 = r8;
     }
     Unk_7a7d00(reinterpret_cast<u64>(p17), r6, p20, true);
-    Unk_1367510(reinterpret_cast<Unk_239a418*>(p19), static_cast<u16>(r6),
+    Unk_1367510(reinterpret_cast<Unk_2432458*>(p19), static_cast<u16>(r6),
                 static_cast<u16>(Unk_7a7e60_getField120(static_cast<const Unk_7a7e60*>(p17))));
     p18->field_24 = r6;
     if (p19 == nullptr) {

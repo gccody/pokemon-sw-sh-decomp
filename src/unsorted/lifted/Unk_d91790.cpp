@@ -68,7 +68,8 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1d8, field_48, 0x48);
 u32 Unk_137bb60(Unk_239a418*);
 u32 Unk_137bbc0_update(Unk_137bbc0*);
 s32 Unk_137bba0_getField27c(const Unk_137bba0*);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 void Unk_137bbe0_clearField27c(Unk_137bbe0*);
 Unk_239a418_Ref<void> Unk_1401b20_call(void*, u64, u64, u64, u64);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -87,7 +88,7 @@ bool Unk_d91790() {
             Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p1(
                 reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
                     Unk_24ba4e0->field_1d8));
-            u32 r2 = Unk_1367a30(reinterpret_cast<Unk_239a418*>(p1.m_ptr), static_cast<u16>(r1));
+            u32 r2 = Unk_1367a30(reinterpret_cast<Unk_2432458*>(p1.m_ptr), static_cast<u16>(r1));
             Unk_137bbe0_clearField27c(reinterpret_cast<Unk_137bbe0*>(p0.m_ptr));
             Unk_1401b20_call(reinterpret_cast<void*>(0x7664902f29cfbdeb), static_cast<s64>(r1),
                              static_cast<u64>(r2), 0, 0);

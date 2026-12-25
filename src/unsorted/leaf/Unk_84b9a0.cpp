@@ -3,11 +3,12 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
-void Unk_1367890(void*, u16, u16);
+class Unk_2432458;
+void Unk_1367890(Unk_2432458*, u16, u16);
 
 // 0x710084b9a0
 void Unk_84b9a0_call(void* self, u64 value) {
-    Unk_1367890(self, value, 1);
+    Unk_1367890(reinterpret_cast<Unk_2432458*>(self), value, 1);
 }
 
 struct Unk_27d0304_Data {

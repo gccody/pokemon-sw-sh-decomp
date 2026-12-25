@@ -31,7 +31,8 @@ u8 Unk_804920(u8 value);
 u32 Unk_7fb890(u32 rule, u8 arg1, u32 arg2, u8 arg3);
 u32 Unk_7f9a10(u32 rule, u8 arg1, u32 arg2);
 u32 Unk_7f9ac0(u32 rule, u8 arg1, u8 position);
-u32 Unk_1367100(void* self, u16 arg1, u16 arg2, bool arg3);
+class Unk_2432458;
+u32 Unk_1367100(Unk_2432458* self, u16 arg1, u16 arg2, bool arg3);
 void Unk_1379f30(void* self, u32 species);
 void Unk_8ada60(void* self, u32 arg1, u32 arg2);
 
@@ -173,7 +174,7 @@ u32 Unk_7cb9a0(const Unk_7c2d80_Main* self, u8 side, u32 arg2) {
         return 0;
     if (self->field_174 != side)
         return 0;
-    return Unk_1367100(self->field_88->field_a30, arg2, 1, 1);
+    return Unk_1367100(reinterpret_cast<Unk_2432458*>(self->field_88->field_a30), arg2, 1, 1);
 }
 
 // 0x71007cb9e0

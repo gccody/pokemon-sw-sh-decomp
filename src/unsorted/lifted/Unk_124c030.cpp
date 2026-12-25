@@ -180,7 +180,8 @@ struct Unk_124e0e0_Self;
 void Unk_124e0e0(void*);
 void Unk_124de50(void*);
 void Unk_124ef20(void*);
-void Unk_1367510(Unk_239a418*, u16, u16);
+class Unk_2432458;
+void Unk_1367510(Unk_2432458*, u16, u16);
 void Unk_14eea30(void*);
 u32 Unk_7a2250(void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -314,7 +315,7 @@ void Unk_1250300(void* a0) {
     Unk_24ba4e0_Data_0_1d8* p0 = Unk_24ba4e0->field_1d8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf2();
-        Unk_1367510(reinterpret_cast<Unk_239a418*>(p0),
+        Unk_1367510(reinterpret_cast<Unk_2432458*>(p0),
                     static_cast<u16>(Unk_7a21c0(self->field_78)), 1);
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf3();
     } else {

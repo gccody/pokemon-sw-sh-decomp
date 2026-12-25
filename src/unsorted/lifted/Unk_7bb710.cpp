@@ -150,7 +150,8 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 bool Unk_eb8c60(u64);
 void Unk_7a33c0(void*);
 void Unk_7a3180(void*, u32);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 u32 Unk_7a21c0(void*);
 bool Unk_eb8e80(u64);
 extern Unk_5cfad0_Literal Unk_23aa0d0 __attribute__((visibility("hidden")));
@@ -250,7 +251,7 @@ bool Unk_7bb710(void* a0) {
                     reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
                         p15->field_1d8));
                 void* p17 = self->field_78;
-                Unk_7a3180(p17, Unk_1367a30(reinterpret_cast<Unk_239a418*>(p16.m_ptr),
+                Unk_7a3180(p17, Unk_1367a30(reinterpret_cast<Unk_2432458*>(p16.m_ptr),
                                             static_cast<u16>(Unk_7a21c0(p17))));
                 return true;
             }

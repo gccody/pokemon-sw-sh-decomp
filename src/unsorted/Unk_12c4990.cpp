@@ -198,8 +198,9 @@ void Unk_eb77f0(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, bool, bool);
 u16 Unk_762d70_call(const Unk_762d70*);
-bool Unk_1367350(Unk_239a418*, u16, u16);
-void Unk_1367100(void*, u16, u16, bool);
+class Unk_2432458;
+bool Unk_1367350(Unk_2432458*, u16, u16);
+void Unk_1367100(Unk_2432458*, u16, u16, bool);
 void Unk_1313580(void*, u32, void*);
 void Unk_1315270(void*, u32, u32, u32);
 void Unk_12c5f00(void*, u64, bool, bool);
@@ -277,10 +278,10 @@ void Unk_12c4990(void* a0) {
                 Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p6(
                     reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
                         Unk_24ba4e0->field_1d8));
-                if (Unk_1367350(reinterpret_cast<Unk_239a418*>(p6.m_ptr),
+                if (Unk_1367350(reinterpret_cast<Unk_2432458*>(p6.m_ptr),
                                 Unk_762d70_call(static_cast<const Unk_762d70*>(r2)), 1)) {
-                    Unk_1367100(p6.m_ptr, Unk_762d70_call(static_cast<const Unk_762d70*>(r2)), 1,
-                                true);
+                    Unk_1367100(reinterpret_cast<Unk_2432458*>(p6.m_ptr),
+                                Unk_762d70_call(static_cast<const Unk_762d70*>(r2)), 1, true);
                     Unk_1313580(self->field_88->field_5d8, 0, r2);
                     void* p7 = self->field_88->field_5d8;
                     Unk_1315270(p7, 1, Unk_762d70_call(static_cast<const Unk_762d70*>(r2)), 1);

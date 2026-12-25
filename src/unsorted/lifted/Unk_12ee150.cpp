@@ -115,7 +115,8 @@ u32 Unk_7635d0(void*, u32);
 void Unk_763a10(void*, u32);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_134f3e0(u64, void*, u32, u32);
-bool Unk_1367510(Unk_239a418*, u16, u16);
+class Unk_2432458;
+bool Unk_1367510(Unk_2432458*, u16, u16);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -247,7 +248,7 @@ void Unk_12ee150(void* a0) {
     if (p5 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p5->field_48)->vf2();
     }
-    bool r2 = Unk_1367510(reinterpret_cast<Unk_239a418*>(p5), self->field_5d0->field_42,
+    bool r2 = Unk_1367510(reinterpret_cast<Unk_2432458*>(p5), self->field_5d0->field_42,
                           static_cast<u16>(v0));
     if (p5 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p5->field_48)->vf3();

@@ -2287,7 +2287,8 @@ u16 Unk_7eef40_getField70(const Unk_7eef40*);
 u32 Unk_7fa500(u32, u32);
 void Unk_7fa950(u8, u8);
 u32 Unk_7f7ae0_call(u16, u32);
-void Unk_1367510(Unk_239a418*, u16, u16);
+class Unk_2432458;
+void Unk_1367510(Unk_2432458*, u16, u16);
 bool Unk_7f0500(const Unk_7ee6b0*, u32);
 void* Unk_7ecc90(Unk_7ecc90_Con*, u8);
 u32 Unk_7f0e50(Unk_7ee6b0*, u32, u8);
@@ -3112,7 +3113,7 @@ bool Unk_7cb8f0(void* a0, u8 a1, u32 a2) {
     if (Unk_7f7ae0_call(static_cast<u16>(a2), 0x14) == 1) {
         return false;
     }
-    Unk_1367510(static_cast<Unk_239a418*>(self->field_88->field_a30), static_cast<u16>(a2), 1);
+    Unk_1367510(reinterpret_cast<Unk_2432458*>(self->field_88->field_a30), static_cast<u16>(a2), 1);
     return true;
 }
 

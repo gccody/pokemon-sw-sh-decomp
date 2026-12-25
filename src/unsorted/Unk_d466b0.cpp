@@ -171,7 +171,8 @@ bool Unk_cf2010(void*);
 bool Unk_dcc9a0();
 u64 Unk_59b250(Unk_59b250_Model*);
 u64* Unk_5b9220(const Unk_5b9220_Motion&);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 extern u8 Unk_27d9c90;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -252,8 +253,8 @@ bool Unk_d466b0(void* a0) {
                                         const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
                                         Unk_24ba4e0->field_1d8));
                                 u32 r2 =
-                                    Unk_1367a30(reinterpret_cast<Unk_239a418*>(p9.m_ptr), 0x439);
-                                v1 = Unk_1367a30(reinterpret_cast<Unk_239a418*>(p9.m_ptr), 0x4f2) |
+                                    Unk_1367a30(reinterpret_cast<Unk_2432458*>(p9.m_ptr), 0x439);
+                                v1 = Unk_1367a30(reinterpret_cast<Unk_2432458*>(p9.m_ptr), 0x4f2) |
                                      r2;
                             }
                             if (v1 != 0) {

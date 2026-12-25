@@ -59,7 +59,8 @@ struct Unk_24ba4e0_Data_0_1d8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1d8, field_48, 0x48);
-void Unk_1367100(void*, u16, u16, bool);
+class Unk_2432458;
+void Unk_1367100(Unk_2432458*, u16, u16, bool);
 void Unk_124a7e0(void*);
 void Unk_7a3810_call(const Unk_7a3810*, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -74,8 +75,8 @@ void Unk_1252c90(void* a0) {
             Unk_24ba4e0_Data_0_1d8* p1 = Unk_24ba4e0->field_1d8;
             if (p1 != nullptr) {
                 reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p1->field_48)->vf2();
-                Unk_1367100(p1, static_cast<u16>(*reinterpret_cast<u32*>(p0->field_98 + v0)), 1,
-                            true);
+                Unk_1367100(reinterpret_cast<Unk_2432458*>(p1),
+                            static_cast<u16>(*reinterpret_cast<u32*>(p0->field_98 + v0)), 1, true);
                 reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p1->field_48)->vf3();
             } else {
                 Unk_1367100(nullptr, static_cast<u16>(v1), 1, true);
@@ -88,7 +89,8 @@ void Unk_1252c90(void* a0) {
         Unk_24ba4e0_Data_0_1d8* p2 = Unk_24ba4e0->field_1d8;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p2->field_48)->vf2();
-            Unk_1367100(p2, static_cast<u16>(p0->field_cc), 1, true);
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(p2), static_cast<u16>(p0->field_cc), 1,
+                        true);
             reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p2->field_48)->vf3();
         } else {
             Unk_1367100(nullptr, static_cast<u16>(v2), 1, true);

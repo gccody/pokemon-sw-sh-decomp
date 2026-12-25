@@ -122,7 +122,8 @@ struct Unk_23a8358 {
 };
 u32 Unk_7a21c0(void*);
 void Unk_7a7d00(u64, u32, void*, bool);
-void Unk_1367510(Unk_239a418*, u16, u16);
+class Unk_2432458;
+void Unk_1367510(Unk_2432458*, u16, u16);
 bool Unk_eb8c60(u64);
 void Unk_eb8a30(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -149,7 +150,7 @@ void Unk_7b0fd0(Unk_7b0fd0_Self* a0) {
         u32 r2 = Unk_7a21c0(p3);
         Unk_7a7d00(v0, r2, p4->field_10->vf10(p4->field_1c), true);
         p4->field_24 = r2;
-        Unk_1367510(reinterpret_cast<Unk_239a418*>(
+        Unk_1367510(reinterpret_cast<Unk_2432458*>(
                         Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>(Unk_24ba4e0->field_1d8).m_ptr),
                     static_cast<u16>(r2), 1);
         a0->field_7c = 2;

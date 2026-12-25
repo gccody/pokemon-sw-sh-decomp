@@ -24,39 +24,39 @@ inline Unk_1366540_Entry* Unk_13682d0_GetTable(Unk_2432458* self, s32 kind, u32*
     switch (kind) {
         case 0:
             n = 60;
-            table = self->field_1358[0];
+            table = self->field_1358;
             break;
         case 1:
             n = 30;
-            table = self->field_1358[1];
+            table = self->field_1360;
             break;
         case 2:
             n = 20;
-            table = self->field_1358[2];
+            table = self->field_1368;
             break;
         case 3:
             n = 80;
-            table = self->field_1358[3];
+            table = self->field_1370;
             break;
         case 4:
             n = 550;
-            table = self->field_1358[4];
+            table = self->field_1378;
             break;
         case 5:
             n = 210;
-            table = self->field_1358[5];
+            table = self->field_1380;
             break;
         case 6:
             n = 100;
-            table = self->field_1358[6];
+            table = self->field_1388;
             break;
         case 7:
             n = 100;
-            table = self->field_1358[7];
+            table = self->field_1390;
             break;
         case 8:
             n = 64;
-            table = self->field_1358[8];
+            table = self->field_1398;
             break;
         default:
             n = 0;

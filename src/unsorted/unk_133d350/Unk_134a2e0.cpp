@@ -60,7 +60,8 @@ u32 Unk_762930_call(const Unk_762930* self);
 u16 Unk_762940_call(const Unk_762940* self);
 
 // 0x7101367890
-bool Unk_1367890(void* self, u16 id, u16 arg2);
+class Unk_2432458;
+bool Unk_1367890(Unk_2432458* self, u16 id, u16 arg2);
 
 // 0x7100ead110: a random seed (8 random bytes from the SDK).
 u64 Unk_ead110();
@@ -347,7 +348,7 @@ void Unk_2431a38::Unk_134aa70(Unk_239a418_Allocator* allocator) {
             continue;
         entry.field_294 = 0;
         Unk_239a418_Ref<Unk_239a418> owner = Unk_24ba4e0->field_1d8;
-        bool flag = Unk_1367890(owner.m_ptr, 0x277, 1);
+        bool flag = Unk_1367890(reinterpret_cast<Unk_2432458*>(owner.m_ptr), 0x277, 1);
         if (entry.field_2a0 == 0) {
             u32 result = Unk_134ad20(allocator, i);
             if (Unk_24ba5a8->field_98->Unk_Below(101) < Unk_1aa1c40[result][flag]) {
@@ -381,7 +382,7 @@ Unk_239a418_Ref<Unk_23a7aa8> Unk_2431a38::Unk_134ae00(Unk_239a418_Allocator* all
     Unk_7871c0_Arg arg = {
         Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(owner_1e8.m_ptr)),
         object.m_ptr,
-        Unk_1367890(owner_1d8.m_ptr, 0x278, 1),
+        Unk_1367890(reinterpret_cast<Unk_2432458*>(owner_1d8.m_ptr), 0x278, 1),
         Unk_134a210,
         static_cast<u8>(
             Unk_137baf0_getField190(reinterpret_cast<const Unk_137baf0*>(owner_208.m_ptr))),
