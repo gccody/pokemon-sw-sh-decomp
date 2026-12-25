@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <pia/common/Unk_1652d50.h>
 #include <pia/common/Unk_165e060.h>
 #include <types.h>
 
@@ -106,7 +107,7 @@ PKMN_OFFSET_ASSERT(nn::pia::nex::NexCreateSessionSetting, field_638, 0x638);
 struct nn::pia::Unk_1652c70 {
     void operator=(const nn::pia::Unk_1652c70&);
     Unk_1652c70();
-    void Unk_1652d50(u32);
+    void Unk_1652d50(nn::pia::Unk_1652d50_Host);
     void Unk_16538d0();
     bool Unk_1652f60() const;
     ~Unk_1652c70();

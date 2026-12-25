@@ -7,6 +7,7 @@
 // none of the pool's delay members, Unk_1660390's copy or the mutex's lock),
 // so a file includes one header or the other. Placeholder names
 // (lib/pia/README.md).
+#include "pia/common/Unk_1652d50.h"
 #include "pia/common/Unk_1734ed0.h"
 
 // The reserved placement form (<new>; Pia builds without libc++'s headers).
@@ -129,7 +130,7 @@ public:
     }
     virtual ~Unk_1652c70();
 
-    void Unk_1652d50(u32 host);  // sets the host (the first 4 of the 16 bytes)
+    void Unk_1652d50(Unk_1652d50_Host host);  // sets the host (the first 4 of the 16 bytes)
     void Unk_1652fe0(Unk_23a2c98* out) const;  // writes itself as text
 
     u8 field_8[0x10];

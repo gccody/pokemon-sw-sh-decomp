@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include <pia/common/Unk_1652d50.h>
 #include <pia/common/Unk_165e060.h>
 #include <pia/common/Unk_23a2c98.h>
 
@@ -9,7 +10,7 @@ struct nn::pia::Unk_1652c70 {
     bool Unk_1652f60() const;
     void operator=(const nn::pia::Unk_1652c70&);
     nn::pia::Unk_165e060 Unk_1652de0(u32*) const;
-    void Unk_1652d50(u32);
+    void Unk_1652d50(nn::pia::Unk_1652d50_Host);
     void Unk_1652fe0(Unk_23a2c98*) const;
     u64 _0[0x4];
     u32 field_20;

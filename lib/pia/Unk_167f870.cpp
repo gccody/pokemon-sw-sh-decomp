@@ -1,6 +1,8 @@
 // Scope: common
 #include <types.h>
+#include <pia/common/Unk_1652d50.h>
 #include <pia/common/Unk_165e060.h>
+#include <pia/common/Unk_1653bb0_flags.h>
 using nn::pia::Unk_165e060;
 using nn::pia::Unk_165e060Value;
 namespace nn { namespace pia { namespace local { struct LocalProtocol { bool Unk_1694a60(); u64 _0[0x91]; u8 field_488[8]; }; class LdnProtocol : public LocalProtocol { public: Unk_165e060 Unk_167fab0(const nn::Result& result); }; } } }
@@ -52,8 +54,23 @@ Unk_165e060 nn::pia::local::LdnProtocol::Unk_167fab0(const nn::Result& result) {
 
 struct Unk_1653890_arg0;
 namespace nn { namespace pia {
-struct Unk_1652c70 { Unk_165e060 Unk_1652de0(u32*) const; };
+// common::InetAddress
+class Unk_1652c70 {
+public:
+    Unk_1652c70(Unk_1652d50_Host address, u16 port) {
+        Unk_1652d50(address);
+        field_18 = port;
+    }
+    virtual ~Unk_1652c70();
+    void Unk_1652d50(Unk_1652d50_Host address);
+    Unk_165e060 Unk_1652de0(u32*) const;
+    u8 field_8[0x10];
+    u16 field_18;
+};
+PKMN_SIZE_ASSERT(Unk_1652c70, 0x20);
 struct Unk_1655c60 { void Unk_1655c80(); void Unk_1655c90(); };
+struct Unk_165fb30 { Unk_165e060 Unk_165fd90(const Unk_1652c70& value); };
+namespace common { struct StationAddress { void vf5(const Unk_1653bb0_flags& flags) const; }; }
 } }
 namespace nn { namespace ldn { struct Ipv4Address { u32 field_0; }; Result Reject(Ipv4Address); } }
 bool Unk_1653890(const Unk_1653890_arg0*);
@@ -117,5 +134,29 @@ Unk_165e060 Unk_167f870(void* a0) {
         }
     }
     nn::ldn::AttachStateChangeEvent(&self->field_1738);
+    return Unk_165e060Value<0>();
+}
+
+namespace nn { namespace ldn { Ipv4Address MakeBroadcastAddress(Ipv4Address, SubnetMask); } }
+struct Unk_16821c0_Self : nn::pia::local::LdnProtocol {
+    // The address everyone in the network hears.
+    nn::pia::Unk_165fb30* Unk_GetBroadcast() { return reinterpret_cast<nn::pia::Unk_165fb30*>(reinterpret_cast<u8*>(this) + 0x58); }
+    nn::pia::Unk_1655c60* Unk_GetBroadcastLock() { return reinterpret_cast<nn::pia::Unk_1655c60*>(reinterpret_cast<u8*>(this) + 0x80); }
+};
+
+// 0x71016821c0
+Unk_165e060 Unk_16821c0(void* a0) {
+    Unk_16821c0_Self* self = static_cast<Unk_16821c0_Self*>(a0);
+    nn::ldn::Ipv4Address address;
+    nn::ldn::SubnetMask mask;
+    nn::Result sdk = nn::ldn::GetIpv4Address(&address, &mask);
+    Unk_165e060 result = self->Unk_167fab0(sdk);
+    if (result.m_Value != 0) {
+        return result;
+    }
+    nn::pia::Unk_1652c70 broadcast(nn::ldn::MakeBroadcastAddress(address, mask).field_0, 12345);
+    Unk_SectionLock<nn::pia::Unk_1655c60> lock(self->Unk_GetBroadcastLock());
+    self->Unk_GetBroadcast()->Unk_165fd90(broadcast);
+    reinterpret_cast<nn::pia::common::StationAddress*>(self->Unk_GetBroadcast())->vf5(nn::pia::Unk_1653bb0_flags(0x10));
     return Unk_165e060Value<0>();
 }

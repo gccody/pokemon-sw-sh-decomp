@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include <pia/common/Unk_1652d50.h>
 #include <pia/common/Unk_165e060.h>
 #include <pia/common/Unk_23a2c98.h>
 
@@ -13,7 +14,7 @@ struct nn::pia::Unk_1652c70 {
     nn::pia::Unk_165e060 Unk_1653520(const u8*, u32);
     void Unk_1652fe0(Unk_23a2c98*) const;
     u32 Unk_16532e0() const;
-    void Unk_1652d50(u32);
+    void Unk_1652d50(nn::pia::Unk_1652d50_Host);
 };
 struct Unk_174a210_Self {
     u64 _0[0x1];

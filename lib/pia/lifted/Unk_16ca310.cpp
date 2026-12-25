@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <pia/common/Unk_1652d50.h>
 #include <types.h>
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
@@ -32,7 +33,7 @@ struct Unk_16ca310_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_16ca310_Self, field_18, 0x18);
 struct nn::pia::Unk_1652c70 {
-    void Unk_1652d50(u32);
+    void Unk_1652d50(nn::pia::Unk_1652d50_Host);
     void operator=(const nn::pia::Unk_1652c70&);
     ~Unk_1652c70();
     u64 _0[0x3];

@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <pia/common/Unk_1652d50.h>
 #include <pia/common/Unk_165e060.h>
 #include <types.h>
 
@@ -45,7 +46,7 @@ struct Unk_165b880_Local60 {
 PKMN_OFFSET_ASSERT(Unk_165b880_Local60, field_4, 0x4);
 struct nn::pia::Unk_1652c70 {
     bool Unk_1652f60() const;
-    void Unk_1652d50(u32);
+    void Unk_1652d50(nn::pia::Unk_1652d50_Host);
     u64 _0[0x3];
     u16 field_18;
 };
