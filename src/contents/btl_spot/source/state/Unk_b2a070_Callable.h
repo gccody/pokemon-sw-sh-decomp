@@ -33,6 +33,7 @@ static inline T* Unk_b2a070_As(Unk_239a418_Handle* handle) {
 class Unk_23cd4a8 : public Unk_239a418 {
 public:
     static const Unk_239a418_Type* Unk_GetType();  // 0x7100ac5b50
+    Unk_239a418_Ref<Unk_239a418> Unk_afb660() const;
     Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb6e0() const;
     Unk_239a418_Ref<Unk_239a418> Unk_afb760() const;
     void Unk_afb780(const char* name);

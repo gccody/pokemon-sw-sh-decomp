@@ -77,7 +77,9 @@ struct Unk_23ce160_70 {
     u32 field_4c;
     u32 field_50;
     u32 field_54;
-    u8 _58[0x18];
+    u8 _58[0x10];
+    u16 field_68;
+    u8 _6a[6];
 };
 PKMN_OFFSET_ASSERT(Unk_23ce160_70, field_4c, 0x4c);
 PKMN_OFFSET_ASSERT(Unk_23ce160_70, field_54, 0x54);

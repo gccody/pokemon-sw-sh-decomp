@@ -16,6 +16,26 @@ Unk_23ce230::~Unk_23ce230() {}
 // 0x7100b1f0c0
 void Unk_23ce230::vf9() {}
 
+// What 0x7100abb780 gives for the block the state uses: the first two values or the last two.
+struct Unk_b214d0_Pair {
+    u8 field_0;
+    u32 field_4;
+};
+// 0x7100b214d0
+Unk_23ce230_Optional<Unk_b214d0_Pair> Unk_b214d0(void* a0) {
+    Unk_23ce230* self = static_cast<Unk_23ce230*>(a0);
+    Unk_23ce230_Optional<Unk_23ce230_998> current =
+        Unk_abb780(Unk_10eb5b0_AsObject(Unk_10eb5b0_ObjectRef(self).m_ptr));
+    if (current.m_engaged) {
+        if (self->field_a0)
+            return Unk_23ce230_Optional<Unk_b214d0_Pair>(
+                reinterpret_cast<const Unk_b214d0_Pair&>(current.m_value.field_0));
+        return Unk_23ce230_Optional<Unk_b214d0_Pair>(
+            reinterpret_cast<const Unk_b214d0_Pair&>(current.m_value.field_8));
+    }
+    return Unk_23ce230_Optional<Unk_b214d0_Pair>();
+}
+
 // What the game's owner keeps at +0x228, and its setter of a bit of +0x56c
 // (0x7101354690).
 class Unk_24ba4e0_228 : public Unk_239a418 {};
