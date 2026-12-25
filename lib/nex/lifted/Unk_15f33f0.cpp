@@ -460,9 +460,7 @@ struct Unk_1624330_Self {
 PKMN_OFFSET_ASSERT(Unk_1624330_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1624330_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1624330_Self, field_10, 0x10);
-struct Unk_24537c0 {
-    Unk_24537c0();
-};
+void Unk_1623280(void*);
 struct Unk_1624330_Arg1_8;
 struct Unk_1624330_Arg1 {
     u64 _0[0x1];
@@ -921,7 +919,7 @@ u64 Unk_1624330(void* a0, void* a1) {
     }
     --self->field_10;
     std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p1), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p8));
-    new (reinterpret_cast<Unk_24537c0*>(p8->field_20)) Unk_24537c0();
+    Unk_1623280(p8->field_20);
     Unk_15b9390(p8);
     return 1;
 }

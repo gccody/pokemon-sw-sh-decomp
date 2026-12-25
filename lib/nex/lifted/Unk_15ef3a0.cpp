@@ -327,9 +327,7 @@ struct Unk_1623070_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_1623070_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1623070_Arg1, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1623070_Arg1, field_b0, 0xb0);
-struct Unk_24537c0 {
-    Unk_24537c0();
-};
+void Unk_1623280(void*);
 struct Unk_1623230_Arg1 {
     void* field_0;
     void* field_8;
@@ -654,7 +652,7 @@ void Unk_1623230(u64 a0, void* a1) {
     }
     Unk_1623230(a0, p1_->field_0);
     Unk_1623230(a0, p1_->field_8);
-    new (reinterpret_cast<Unk_24537c0*>(p1_->field_20)) Unk_24537c0();
+    Unk_1623280(p1_->field_20);
     Unk_15b9390(p1_);
 }
 
