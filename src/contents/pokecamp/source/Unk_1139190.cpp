@@ -41,7 +41,7 @@ bool Unk_11441c0(Unk_239a418_Ref<Unk_239a418> object);
 // The owner's child of a type (src/contents/pokecamp/source/Unk_119e200.cpp),
 // and what's told the object's owner (0x710115b300).
 class Unk_27e9f48;
-void Unk_115b300(Unk_239a418* self, Unk_239a418_Ref<Unk_27771c8> owner);
+void Unk_115b300(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner);
 
 // An id: its first word, the second zero.
 inline Unk_241c218_Pair Unk_1139190_Id(u64 value) {
@@ -58,8 +58,8 @@ void Unk_11393a0(Unk_1139f10_Self* self) {
     if (!Unk_1160e20(self, Unk_1139190_Id(0x5d4ac55afe52e7c7), 0))
         return;
     if (Unk_27771c8* owner = Unk_1139900_TargetOwner(self).Get()) {
-        Unk_239a418* child =
-            reinterpret_cast<Unk_239a418*>(Unk_59bee0(owner, Unk_59bee0_Tag<Unk_27e9f48>()));
+        Unk_27e9f48* child =
+            reinterpret_cast<Unk_27e9f48*>(Unk_59bee0(owner, Unk_59bee0_Tag<Unk_27e9f48>()));
         Unk_115b300(child, Unk_1139f10_Lock<Unk_27771c8>(self->field_68));
     }
     self->SetState(0);
