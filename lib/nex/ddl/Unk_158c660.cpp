@@ -3,6 +3,7 @@
 // NEX's DDL stream functions that tools/nexddl.py doesn't generate: writers and
 // readers of structures with maps, times, buffers of bytes and lists of structures
 // (Streams.h's, which has the others and the structures they share).
+#include "../Unk_15a5390.h"
 #include "Streams.h"
 #include <nn/nex/Unk_StringMap.h>
 
@@ -640,6 +641,39 @@ void Unk_15a5ca0_read(nn::nex::ByteStream* s, Unk_15a5ca0& structure) {
     if (s->m_error) return;
     Unk_162d000_read(s, v.field_128);
     bool err = s->m_error;
+    if (noHeader | err) return;
+    EndStructure(s, start, length);
+}
+
+// 0x71015a75f0
+void Unk_15a75f0(void* a0, void* a1) {
+    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(a0);
+    Unk_244d958& v = *static_cast<Unk_244d958*>(a1);
+    Unk_15b2f20_read(s, v);
+    if (s->m_error) return;
+    v.m_version = 0;
+    bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        ReadField(s, v.m_version);
+        if (s->m_error) return;
+        if (!ReadLength(s, length)) return;
+    }
+    if (noHeader && s->m_error) return;
+    size_t start = s->m_pos;
+    if (!ReadField(s, v.field_64)) return;
+    Unk_162d000_read(s, v.field_68);
+    if (s->m_error) return;
+    Unk_15a6180(s, &v.field_90);
+    if (s->m_error) return;
+    Unk_ReadBytes(s, v.field_a8);
+    if (s->m_error) return;
+    Unk_ReadDate(s, reinterpret_cast<Unk_DateTimeValue&>(v.field_c0));
+    if (s->m_error) return;
+    Unk_ReadDate(s, reinterpret_cast<Unk_DateTimeValue&>(v.field_c8));
+    if (s->m_error) return;
+    if (!ReadField(s, v.field_d0)) return;
+    bool err = !ReadField(s, v.field_d4);
     if (noHeader | err) return;
     EndStructure(s, start, length);
 }

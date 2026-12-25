@@ -4,16 +4,6 @@
 #include <types.h>
 #include <vector>
 
-struct Unk_15abec0_T {
-    Unk_15abec0_T() : field_0() {}
-    Unk_15abec0_T(const Unk_15abec0_T& other) : field_0(other.field_0) {}
-    u32 field_0;
-};
-struct Unk_15ac880_T {
-    Unk_15ac880_T() : field_0() {}
-    Unk_15ac880_T(const Unk_15ac880_T& other) : field_0(other.field_0) {}
-    u32 field_0;
-};
 struct Unk_15acea0_T {
     Unk_15acea0_T() : field_0() {}
     Unk_15acea0_T(const Unk_15acea0_T& other) : field_0(other.field_0) {}
@@ -44,10 +34,10 @@ public:
 } }
 
 // 0x71015abec0
-template void std::vector<Unk_15abec0_T, nn::nex::MemAllocator<Unk_15abec0_T>>::assign<const Unk_15abec0_T*>(const Unk_15abec0_T*, const Unk_15abec0_T*);
+template void std::vector<u32, nn::nex::MemAllocator<u32>>::assign<const u32*>(const u32*, const u32*);
 
 // 0x71015ac880
-template void std::vector<Unk_15ac880_T, nn::nex::MemAllocator<Unk_15ac880_T>>::assign<const Unk_15ac880_T*>(const Unk_15ac880_T*, const Unk_15ac880_T*);
+template void std::vector<u32, nn::nex::MemAllocator<u32>>::assign<u32*>(u32*, u32*);
 
 // 0x71015acea0
 template void std::vector<Unk_15acea0_T, nn::nex::MemAllocator<Unk_15acea0_T>>::assign<const Unk_15acea0_T*>(const Unk_15acea0_T*, const Unk_15acea0_T*);

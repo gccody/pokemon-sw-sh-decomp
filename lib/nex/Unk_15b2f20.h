@@ -19,9 +19,16 @@ nn::nex::String* Unk_15bb6c0(nn::nex::String* self, const char* str);
 // Vtable 0x710244e510 (8 slots): type name "Gathering". The fields are the
 // structure 0x71015b2f20 reads; 0x71015b2dc0 writes the same fields (its
 // parameter is the stream generator's placeholder for them, Unk_15b2dc0).
+class Unk_15b2f20;
+// 0x71015b38f0: the assignment.
+Unk_15b2f20& Unk_15b38f0(Unk_15b2f20* self, const Unk_15b2f20& other);
+
 class Unk_15b2f20 : public nn::nex::RootObject {
 public:
     Unk_15b2f20() : m_version(0) {}
+    Unk_15b2f20(const Unk_15b2f20& other)
+        : m_version(other.m_version), field_c(other.field_c), field_10(other.field_10), field_18(other.field_18), field_20(other.field_20), field_22(other.field_22), field_24(other.field_24), field_28(other.field_28), field_2c(other.field_2c), field_30(other.field_30), field_38(other.field_38) {}
+    Unk_15b2f20& operator=(const Unk_15b2f20& other) { return Unk_15b38f0(this, other); }
     ~Unk_15b2f20() override {}
     virtual Unk_15b2f20* vf2() const;
     virtual nn::nex::String vf3() const;

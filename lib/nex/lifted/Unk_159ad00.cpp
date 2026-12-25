@@ -161,30 +161,6 @@ PKMN_OFFSET_ASSERT(nn::nex::_DDL_MatchmakeSession, field_128, 0x128);
 struct nn::nex::String {
     void Unk_15bc310();
 };
-struct Unk_244e308 {
-    ~Unk_244e308();
-};
-struct Unk_244d8e0 {
-    virtual ~Unk_244d8e0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    Unk_244d8e0() {}
-};
-struct Unk_23a2630 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_23a2630() {}
-};
-struct Unk_244dcc8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244dcc8() {}
-};
 Unk_159ad00_Return Unk_159a690(void*, void*, u32, void*, u64, u64, u64, void*, u32, u64, u64);
 bool Unk_1647dc0_call(void*, void*, void*);
 void Unk_159bfa0(void*);
@@ -200,8 +176,6 @@ void Unk_159cc10(void*, void*);
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
-void Unk_10ff360(u64, void*);
-void Unk_15b9390(u64);
 
 // 0x710159ad00
 Unk_159ad00_Return Unk_159ad00(void* a0, void* a1, u32 a2, void* a3, void* a4, void* a5, u32 a6) {
@@ -292,29 +266,3 @@ void Unk_159cac0(void* a0) {
     Unk_159cc10(a0, &l0);
 }
 
-// 0x710159cf80
-nn::nex::_DDL_MatchmakeSession::~_DDL_MatchmakeSession() {
-    new (this) Unk_244d8e0;
-    new (reinterpret_cast<u8*>(this) + 0x128) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(field_128)->Unk_15bc310();
-    new (reinterpret_cast<u8*>(this) + 0xf8) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(field_f8)->Unk_15bc310();
-    new (reinterpret_cast<u8*>(this) + 0xc8) Unk_244dcc8;
-    Unk_10ff360(reinterpret_cast<u64>(field_d8), field_e0);
-    u64 v0 = field_a8;
-    if (v0 != 0) {
-        field_b0 = v0;
-        Unk_15b9390(v0);
-    }
-    u64 v1 = field_88;
-    if (v1 != 0) {
-        field_90 = v1;
-        Unk_15b9390(v1);
-    }
-    u64 v2 = field_68;
-    if (v2 != 0) {
-        field_70 = v2;
-        Unk_15b9390(v2);
-    }
-    reinterpret_cast<Unk_244e308*>(this)->~Unk_244e308();
-}

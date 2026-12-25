@@ -47,13 +47,13 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_15beca0_Value, 0x10);
 
-template <class K, class V>
-using Unk_Map = std::map<K, V, std::less<K>, nn::nex::MemAllocator<std::pair<const K, V>>>;
-template <class K, class V>
+template <class K, class T>
+using Unk_Map = std::map<K, T, std::less<K>, nn::nex::MemAllocator<std::pair<const K, T>>>;
+template <class K, class T>
 using Unk_Tree =
-    std::__tree<std::__value_type<K, V>,
-                std::__map_value_compare<K, std::__value_type<K, V>, std::less<K>, true>,
-                nn::nex::MemAllocator<std::__value_type<K, V>>>;
+    std::__tree<std::__value_type<K, T>,
+                std::__map_value_compare<K, std::__value_type<K, T>, std::less<K>, true>,
+                nn::nex::MemAllocator<std::__value_type<K, T>>>;
 
 // Named after their trees' destroy().
 typedef Unk_Map<nn::nex::String, u64> Unk_1610dd0;

@@ -15,6 +15,9 @@ template std::pair<ValueTree::iterator, bool> ValueTree::__emplace_unique_key_ar
     String, const std::piecewise_construct_t&, std::tuple<const String&>, std::tuple<>>(
     const String&, const std::piecewise_construct_t&, std::tuple<const String&>&&, std::tuple<>&&);
 
+// 0x71015ac520
+template void ValueTree::__assign_multi(ValueTree::const_iterator, ValueTree::const_iterator);
+
 // 0x71015ac780
 template ValueTree::iterator ValueTree::__emplace_multi(
     const std::pair<const String, Unk_15beca0_Value>&);

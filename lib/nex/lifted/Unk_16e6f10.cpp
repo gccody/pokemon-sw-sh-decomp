@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
+#include "../Unk_15a5390.h"
 
 struct Unk_15a37e0;
 struct Unk_15a37e0_arg1;
@@ -50,7 +51,8 @@ struct Unk_16e6f10_Self_b8 {
     u8 field_10[0x16c];
     u32 field_17c;
     u8 _180[0x30];
-    u8 field_1b0[0x30];
+    nn::nex::qList<Unk_244d868> field_1b0;
+    u8 _1c8[0x18];
     u8 field_1e0[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_16e6f10_Self_b8, field_10, 0x10);
@@ -78,9 +80,6 @@ struct Unk_16e6f10_Self_88 {
 PKMN_OFFSET_ASSERT(Unk_16e6f10_Self_88, field_8, 0x8);
 Unk_16e6f10_Local58 Unk_16e7130(void*, void*, u8);
 Unk_16e6f10_Local58_ Unk_16e5e40(void*, void*, u32);
-void Unk_15a95d0(void*);
-void Unk_15a9a70(void*, void*, void*, u64);
-void Unk_15a5940(void*, void*);
 void Unk_15a37e0_set(Unk_15a37e0*, const Unk_15a37e0_arg1*);
 bool Unk_16c4dd0_get(const Unk_16c4dd0*);
 bool Unk_16c5180_get(const Unk_16c5180*);
@@ -108,16 +107,13 @@ nn::pia::Unk_165e060 Unk_16e6f10(void* a0, void* a1, bool a2) {
     }
     void* r1 = static_cast<nn::pia::nex::NexJoinRandomSessionSetting*>(a1)->vf8();
     Unk_16e6f10_Self_b8* p0 = self->field_b8;
-    Unk_15a95d0(p0);
+    Unk_15a95d0(reinterpret_cast<nn::nex::AutoMatchmakeParam*>(p0));
     Unk_16e6f10_Self_b8* p1 = self->field_b8;
     Unk_16e6f10_Self_88* p2 = self->field_88;
-    if (static_cast<void*>(reinterpret_cast<Unk_16e6f10_Self_88*>(p1->field_1b0)) != p2) {
-        void* p3 = p2->field_8;
-        Unk_15a9a70(reinterpret_cast<Unk_16e6f10_Self_88*>(p1->field_1b0), p3, p2, 0);
-    }
+    p1->field_1b0 = *reinterpret_cast<const nn::nex::qList<Unk_244d868>*>(p2);
     Unk_16e6f10_Self_b8* p4 = self->field_b8;
     void* p5 = self->field_80;
-    Unk_15a5940(p4->field_10, p5);
+    *reinterpret_cast<nn::nex::_DDL_MatchmakeSession*>(p4->field_10) = *reinterpret_cast<const nn::nex::_DDL_MatchmakeSession*>(p5);
     Unk_16e6f10_Self_110* p6 = self->field_110;
     p6->field_c = 3;
     bool r2 = static_cast<nn::pia::nex::NexJoinRandomSessionSetting*>(a1)->Unk_16d34a0();

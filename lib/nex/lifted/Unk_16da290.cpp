@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <nn/nex/Unk_StringMap.h>
 #include <pia/common/Unk_165e060.h>
 
 struct Unk_16efd90_Self_2d8_10_10_Links {
@@ -414,12 +415,20 @@ struct Unk_16efe70_Self_2d8_10 {
 };
 PKMN_OFFSET_ASSERT(Unk_16efe70_Self_2d8_10, field_8, 0x8);
 void Unk_15b9390(u64);
-void Unk_15a5450(void*);
-void Unk_10ff360(u64, void*);
-void Unk_15a95d0(void*);
-void Unk_15ab4f0(void*);
-void Unk_15ab920(void*);
-void Unk_15abbf0(void*);
+namespace nn {
+namespace nex {
+class MatchmakeSession;
+}  // namespace nex
+}  // namespace nn
+void Unk_15a5450(nn::nex::MatchmakeSession*);
+namespace nn { namespace nex { class AutoMatchmakeParam; } }
+void Unk_15a95d0(nn::nex::AutoMatchmakeParam*);
+namespace nn { namespace nex { class CreateMatchmakeSessionParam; } }
+void Unk_15ab4f0(nn::nex::CreateMatchmakeSessionParam*);
+namespace nn { namespace nex { class JoinMatchmakeSessionParam; } }
+void Unk_15ab920(nn::nex::JoinMatchmakeSessionParam*);
+class Unk_244df48;
+void Unk_15abbf0(Unk_244df48*);
 void Unk_15a7310(void*);
 void Unk_15c90e0(void*);
 void Unk_15c9c60(void*);
@@ -504,30 +513,27 @@ void Unk_16da290(void* a0) {
     void* p29 = self->field_a8;
     self->field_138 = 0;
     if (p29 != nullptr) {
-        Unk_15a5450(p29);
+        Unk_15a5450(static_cast<nn::nex::MatchmakeSession*>(p29));
     }
     Unk_16da290_Self_b0* p30 = self->field_b0;
     if (p30 != nullptr) {
-        Unk_10ff360(reinterpret_cast<u64>(&p30->field_10), p30->field_18);
-        p30->field_18 = nullptr;
-        p30->field_20 = 0;
-        p30->field_10 = &p30->field_18;
+        reinterpret_cast<Unk_Map<nn::nex::String, Unk_15beca0_Value>*>(&p30->field_10)->clear();
     }
     void* p31 = self->field_b8;
     if (p31 != nullptr) {
-        Unk_15a95d0(p31);
+        Unk_15a95d0(reinterpret_cast<nn::nex::AutoMatchmakeParam*>(p31));
     }
     void* p32 = self->field_c0;
     if (p32 != nullptr) {
-        Unk_15ab4f0(p32);
+        Unk_15ab4f0(reinterpret_cast<nn::nex::CreateMatchmakeSessionParam*>(p32));
     }
     void* p33 = self->field_c8;
     if (p33 != nullptr) {
-        Unk_15ab920(p33);
+        Unk_15ab920(reinterpret_cast<nn::nex::JoinMatchmakeSessionParam*>(p33));
     }
     void* p34 = self->field_d0;
     if (p34 != nullptr) {
-        Unk_15abbf0(p34);
+        Unk_15abbf0(reinterpret_cast<Unk_244df48*>(p34));
     }
     void* p35 = self->field_d8;
     if (p35 != nullptr) {

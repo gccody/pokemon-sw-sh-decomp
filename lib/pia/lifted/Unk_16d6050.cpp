@@ -142,8 +142,16 @@ struct Unk_27fc0a8_Data_0 {
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_Data_0, field_162, 0x162);
 void Unk_1655290(void*);
 Unk_16e6e40_Local48 Unk_16e5e40(void*, void*, u32);
-void Unk_15ab4f0(void*);
-void Unk_15a5940(void*, void*);
+namespace nn { namespace nex { class CreateMatchmakeSessionParam; } }
+void Unk_15ab4f0(nn::nex::CreateMatchmakeSessionParam*);
+namespace nn {
+namespace nex {
+class _DDL_MatchmakeSession {
+public:
+    void operator=(const _DDL_MatchmakeSession& other);
+};
+}  // namespace nex
+}  // namespace nn
 bool Unk_16c5180_get(const Unk_16c5180*);
 u32 Unk_16c5170_get(const Unk_16c5170*);
 void Unk_16c7d20(void*);
@@ -186,10 +194,10 @@ nn::pia::Unk_165e060 Unk_16e6e40(void* a0, void* a1, bool a2) {
         return nn::pia::Unk_165e060Value<0x10c08>();
     }
     Unk_16e6e40_Self_c0* p0 = self->field_c0;
-    Unk_15ab4f0(p0);
+    Unk_15ab4f0(reinterpret_cast<nn::nex::CreateMatchmakeSessionParam*>(p0));
     Unk_16e6e40_Self_c0* p1 = self->field_c0;
     void* p2 = self->field_80;
-    Unk_15a5940(p1->field_10, p2);
+    *reinterpret_cast<nn::nex::_DDL_MatchmakeSession*>(p1->field_10) = *reinterpret_cast<const nn::nex::_DDL_MatchmakeSession*>(p2);
     if (Unk_16c5180_get(static_cast<const Unk_16c5180*>(a1))) {
         Unk_16e6e40_Self_c0* p3 = self->field_c0;
         p3->field_17c = Unk_16c5170_get(static_cast<const Unk_16c5170*>(a1));

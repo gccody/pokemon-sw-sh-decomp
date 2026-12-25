@@ -19,11 +19,14 @@ namespace nex {
 // link order (no RTTI there).
 class String : public RootObject {
 public:
-    String() : m_ptr(m_buf), m_capacity(sizeof(m_buf)) { m_buf[0] = '\0'; }
-    // A copy of `text`: the buffer's first character is stored before the rest (0x710162eed0).
-    explicit String(const char* text) {
+    // The capacity is stored last (0x71015a5390).
+    String() : m_ptr(m_buf) {
         m_buf[0] = '\0';
-        m_ptr = m_buf;
+        m_capacity = sizeof(m_buf);
+    }
+    // A copy of `text` (0x710162eed0).
+    explicit String(const char* text) : m_ptr(m_buf) {
+        m_buf[0] = '\0';
         m_capacity = sizeof(m_buf);
         Unk_15bc1e0(this, text, static_cast<size_t>(-1));
     }

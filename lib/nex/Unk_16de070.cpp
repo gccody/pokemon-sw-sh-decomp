@@ -81,7 +81,6 @@ struct Unk_16de070_S0 {
 u8 Unk_172dec0(void*);
 bool Unk_172dea0_call(const Unk_172dea0*);
 u64 Unk_16c6860_call(const Unk_16c6860*);
-void Unk_15a9930(void*, void*, void*, u64);
 namespace nn { namespace util { s32 SNPrintf(char*, u64, const char*, ...); }}
 bool Unk_159d5a0(void*, void*, void*, void*);
 void Unk_1655190_update(Unk_1655190*);
@@ -113,9 +112,7 @@ nn::pia::Unk_165e060 Unk_16de070(void* a0, void* a1) {
             }
         }
         nn::nex::qList<u64>* ids = self->field_128;
-        if (&self->field_c0->field_160 != ids) {
-            Unk_15a9930(&self->field_c0->field_160, reinterpret_cast<void**>(ids)[1], ids, 0);
-        }
+        self->field_c0->field_160 = *ids;
         u8 rest = count - used;
         if (used == 0) {
             self->field_c0->Unk_SetRest(rest);

@@ -71,7 +71,6 @@ PKMN_OFFSET_ASSERT(Unk_16ecdc0_Self, field_154, 0x154);
 PKMN_OFFSET_ASSERT(Unk_16ecdc0_Self, field_2c0, 0x2c0);
 void* Unk_17159d0_get(const Unk_17159d0*);
 u32 Unk_17159e0_get(const Unk_17159e0*);
-void Unk_15a9930(void*, void*, void*, u64);
 bool Unk_17159f0_get(const Unk_17159f0*);
 bool Unk_1715a00_get(const Unk_1715a00*);
 void Unk_15a37e0_set(Unk_15a37e0*, const Unk_15a37e0_arg1*);
@@ -105,10 +104,7 @@ nn::pia::Unk_165e060 Unk_16ecdc0(void* a0, void* a1, void* a2) {
     for (u32 i = 0; i < Unk_17159e0_get(static_cast<const Unk_17159e0*>(a2)); ++i, ++id) {
         ids.push_back(*id);
     }
-    nn::nex::qList<u64>& list = self->field_108->field_10;
-    if (&list != &ids) {
-        Unk_15a9930(&list, reinterpret_cast<void**>(&ids)[1], &ids, 0);
-    }
+    self->field_108->field_10 = ids;
     self->field_110->Unk_Set(1, Unk_17159f0_get(static_cast<const Unk_17159f0*>(a2)));
     self->field_110->Unk_Set(2, Unk_1715a00_get(static_cast<const Unk_1715a00*>(a2)));
     Unk_15a37e0_set(reinterpret_cast<Unk_15a37e0*>(&self->field_108->field_30), reinterpret_cast<const Unk_15a37e0_arg1*>(self->field_110));

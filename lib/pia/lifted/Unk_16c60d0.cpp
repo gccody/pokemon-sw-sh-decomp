@@ -221,7 +221,12 @@ void Unk_1710480(void*);
 void Unk_16c6590(void*);
 void Unk_16d6ac0(void*);
 void Unk_16d3ae0(void*);
-void Unk_15a5450(void*);
+namespace nn {
+namespace nex {
+class MatchmakeSession;
+}  // namespace nex
+}  // namespace nn
+void Unk_15a5450(nn::nex::MatchmakeSession*);
 void Unk_15c90e0(void*);
 void Unk_17163e0(void*);
 void Unk_1655290(void*);
@@ -307,7 +312,7 @@ void Unk_16c60d0(void* a0) {
     }
     p9 = self->field_70;
     if (p9 != nullptr) {
-        Unk_15a5450(p9);
+        Unk_15a5450(reinterpret_cast<nn::nex::MatchmakeSession*>(p9));
         p10 = self->field_70;
         if (p10 != nullptr) {
             p10->vf0();
