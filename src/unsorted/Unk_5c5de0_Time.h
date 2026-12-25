@@ -48,12 +48,6 @@ struct TimeZoneRule {
 };
 static_assert(sizeof(TimeZoneRule) == 0x4000, "TimeZoneRule");
 
-// 0x18 bytes on 0x71005c6490's stack.
-struct SteadyClockTimePoint {
-    u8 _0[0x18];
-};
-static_assert(sizeof(SteadyClockTimePoint) == 0x18, "SteadyClockTimePoint");
-
 // Built by its (imported) constructor; only passed by reference here.
 class ClockSnapshot {
 public:
