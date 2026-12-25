@@ -13,7 +13,7 @@ namespace nn { namespace pia { namespace transport { struct StationLocation; } }
 struct Unk_245ca48 {
     virtual ~Unk_245ca48();
     virtual void vf2();
-    Unk_245ca48(void*, void*, void*, u8, u8, u8);
+    Unk_245ca48(void*, const Unk_165c600&, const Unk_165c600&, u8, u8, u8);
     u8 field_8[0x80];
     u64 field_88;
     u64 field_90;
@@ -71,9 +71,9 @@ u64* Unk_165c6b0();
 void Unk_165c600_call(Unk_165c600*);
 
 // 0x71016cd850
-Unk_245ca48::Unk_245ca48(void* a0, void* a1, void* a2, u8 a3, u8 a4, u8 a5) {
-    u64* p2_ = static_cast<u64*>(a1);
-    u64* p3_ = static_cast<u64*>(a2);
+Unk_245ca48::Unk_245ca48(void* a0, const Unk_165c600& now, const Unk_165c600& wait, u8 a3, u8 a4, u8 a5) {
+    const u64* p2_ = reinterpret_cast<const u64*>(&now);
+    const u64* p3_ = reinterpret_cast<const u64*>(&wait);
     new (reinterpret_cast<nn::pia::transport::StationLocation*>(field_8)) nn::pia::transport::StationLocation(*static_cast<nn::pia::transport::StationLocation*>(a0));
     u64 v0 = *p2_;
     field_98 = 0;
