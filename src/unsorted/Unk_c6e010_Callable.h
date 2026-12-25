@@ -83,6 +83,13 @@ public:
             field_0 = other.field_0;
         }
     }
+    Unk_c6e010_Callable(Unk_c6e010_Callable&& other) {
+        if (other.field_0.field_18 != nullptr) {
+            other.field_0.field_18(other.field_20, field_20);
+            field_0 = other.field_0;
+            other.Unk_Dispose();
+        }
+    }
     ~Unk_c6e010_Callable() { Unk_Dispose(); }
 
     Unk_c6e010_Callable& operator=(const Unk_c6e010_Callable& other) {
