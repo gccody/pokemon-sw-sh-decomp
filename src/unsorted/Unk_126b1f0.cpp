@@ -94,7 +94,10 @@ bool Unk_126a460(void*, void*, void*);
 inline bool Unk_Call126a460(void* a, void* b, const Unk_126b1f0_Callable& c) {
     return Unk_126a460(a, b, const_cast<Unk_126b1f0_Callable*>(&c));
 }
-void Unk_126a7b0(void*, void*);
+// src/unsorted/Unk_126a7b0.cpp
+struct Unk_126a7b0 {
+    Unk_126a7b0& operator=(const Unk_126a7b0& other);
+};
 
 class Unk_2427960 : public Unk_239a418 {
 public:
@@ -156,8 +159,10 @@ void Unk_24284d0::Unk_126b1f0() {
         field_80 = Unk_126b1f0_Args();
         return;
     }
-    if (!Unk_126ae80(&field_80))
-        Unk_126a7b0(&field_80, &field_80);
+    if (!Unk_126ae80(&field_80)) {
+        Unk_126a7b0& state = reinterpret_cast<Unk_126a7b0&>(field_80);
+        state = state;
+    }
     if (!Unk_125a0f0_getField90(Unk_Find())->Unk_1263620())
         return;
     Unk_125a0f0_getField90(Unk_Find())->Unk_12639a0(false);
