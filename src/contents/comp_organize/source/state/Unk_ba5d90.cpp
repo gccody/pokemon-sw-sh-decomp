@@ -13,18 +13,6 @@ struct Unk_14e1b40_Self;
 void Unk_14e1b40(Unk_14e1b40_Self*);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 
-// The button's parts (Unk_23d3240_Parts' names): its prefix goes through a
-// name made from the copy, not assigned from the string. That's the original's
-// frame: the copy's array comes before the name, and the parts' strings share it.
-class Unk_23d3008_Parts : public Unk_23d3240_Parts {
-public:
-    explicit Unk_23d3008_Parts(const Unk_23d3240_Name& prefix) {
-        char str[100] = {};
-        snprintf(str, sizeof(str), "%s", prefix.field_0);
-        field_0 = Unk_23d3240_Name(str);
-    }
-};
-
 // 0x7100ba5d90
 void Unk_23d3008::Unk_ba5d90(const Unk_23d3008_Callable& second,
                              const Unk_23d3008_Callable& third,

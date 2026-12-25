@@ -86,3 +86,15 @@ public:
 
     Unk_23d3240_Name field_0;
 };
+
+// The parts as Unk_23d3008's button and some of the detail switches have them: the prefix goes
+// through a name made from the copy, not assigned from the string. That's the original's
+// frame: the copy's array comes before the name, and the parts' strings share it.
+class Unk_23d3008_Parts : public Unk_23d3240_Parts {
+public:
+    explicit Unk_23d3008_Parts(const Unk_23d3240_Name& prefix) {
+        char str[100] = {};
+        snprintf(str, sizeof(str), "%s", prefix.field_0);
+        field_0 = Unk_23d3240_Name(str);
+    }
+};
