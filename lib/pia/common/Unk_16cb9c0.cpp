@@ -3,6 +3,7 @@
 // A TU's own random number generator (lib/pia/common/Unk_174be20.h's
 // xorshift128), constructed by the TU's static initialiser.
 #include "pia/common/Unk_174be20.h"
+#include "../Unk_16caf10.h"
 
 namespace nn {
 namespace pia {
@@ -34,4 +35,20 @@ u16 Unk_16ca7f0() {
         }
     }
     return 0;
+}
+
+// Tries five random ports.
+// 0x71016cb060
+bool Unk_16cb060(void* a0) {
+    Unk_16caf10_Self* self = static_cast<Unk_16caf10_Self*>(a0);
+    u8* waited = self->field_20;
+    for (int i = 0; i < 5; ++i) {
+        self->m_port = Unk_16ca7f0();
+        Unk_165e060 result = Unk_165b0f0(self->field_8, waited, static_cast<u32>(-1), false);
+        if (result.m_Value == 0) {
+            return true;
+        }
+        Unk_Write(waited, nn::pia::Unk_1653bb0_flags(0x20000));
+    }
+    return false;
 }
