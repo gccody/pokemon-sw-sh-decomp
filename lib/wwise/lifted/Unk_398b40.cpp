@@ -27,6 +27,7 @@ struct Unk_398b40_S1 {
 PKMN_OFFSET_ASSERT(Unk_398b40_S1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_398b40_S1, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_398b40_S1, field_10, 0x10);
+struct Unk_398c10_Object;
 struct Unk_398c10_Self {
     u64 _0[0x6];
     void* field_30;
@@ -93,7 +94,7 @@ u32 Unk_398b40(void* a0, u64 a1, u64 a2, f32 a3, f32 a4) {
 }
 
 // 0x7100398c10
-u32 Unk_398c10(void* a0, void* a1, u64 a2, f32 a3, f32 a4) {
+u32 Unk_398c10(void* a0, Unk_398c10_Object* a1, u64 a2, f32 a3, f32 a4) {
     Unk_398c10_Self* self = static_cast<Unk_398c10_Self*>(a0);
     u32 v0 = self->field_38;
     if (v0 != 0) {

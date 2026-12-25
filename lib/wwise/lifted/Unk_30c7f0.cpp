@@ -594,14 +594,6 @@ struct Unk_237c170 : Unk_237c170_0, Unk_237c170_18, Unk_237c170_30 {
     Unk_237c170(u32);
     u8 _38[0xb0];
 };
-struct Unk_237d540 : Unk_237c170 {
-    ~Unk_237d540();
-    Unk_237d540(u32);
-    u64 field_e8;
-    u64 field_f0;
-};
-PKMN_OFFSET_ASSERT(Unk_237d540, field_e8, 0xe8);
-PKMN_OFFSET_ASSERT(Unk_237d540, field_f0, 0xf0);
 Unk_3351b0_Result* Unk_3351b0(void*, u32, u32);
 void Unk_309380_call(Unk_309380*);
 extern void* Unk_24bbbb8;
@@ -885,10 +877,4 @@ u32 Unk_314880(void* a0) {
     u16 v4 = self->field_f8;
     self->field_f8 = static_cast<u16>(v4 + 1) >= self->field_d8 ? 0 : v4 + 1;
     return static_cast<u16>(v4 + 1) >= self->field_d8 ? 0 : v4 + 1;
-}
-
-// 0x71003150a0
-Unk_237d540::Unk_237d540(u32 a0) : Unk_237c170(a0) {
-    field_e8 = 0;
-    field_f0 = 0;
 }

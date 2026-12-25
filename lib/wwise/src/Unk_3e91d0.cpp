@@ -57,7 +57,8 @@ PKMN_OFFSET_ASSERT(Unk_3e91d0_Arg1, field_60, 0x60);
 
 Unk_3e7dd0_Result* Unk_3e7dd0(u64, u64);
 void Unk_398880(void*, void*, void*, u32);
-void Unk_398c10(void*, void*, u64, f32, f32);
+struct Unk_398c10_Object;
+void Unk_398c10(void*, Unk_398c10_Object*, u64, f32, f32);
 void Unk_3047c0(s32, void*);
 extern void* Unk_24bbbd8;
 extern u32 Unk_237e820;
@@ -88,11 +89,11 @@ void Unk_3e91d0(void* a0, void* a1) {
     f32 mix = p1_->field_40 * p1_->field_60 + p1_->field_58 * (1.0f - p1_->field_60);
     f32 v5 = v4 > mix ? v4 : mix;
     if (self->field_60 > 0.0f) {
-        Unk_398c10(Unk_24bbbd8, r0,
+        Unk_398c10(Unk_24bbbd8, reinterpret_cast<Unk_398c10_Object*>(r0),
                    self->field_38 == static_cast<u64>(-1) ? static_cast<u64>(-4) : self->field_38,
                    0.0f, v5);
     }
-    Unk_398c10(Unk_24bbbd8, r0, p1_->field_8->field_48, 0.0f, v5);
+    Unk_398c10(Unk_24bbbd8, reinterpret_cast<Unk_398c10_Object*>(r0), p1_->field_8->field_48, 0.0f, v5);
     u32 v10 = r0->field_50 - 1;
     r0->field_50 = v10;
     if (v10 != 0) {
