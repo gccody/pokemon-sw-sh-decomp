@@ -11,6 +11,20 @@ namespace nn {
 namespace pia {
 namespace transport {
 
+// 0x710173d4d0 (D2), 0x710173d5e0 (D0)
+ProtocolManager::~ProtocolManager() {
+    field_28 = false;
+    field_8 = nullptr;
+    while (m_List.m_Count != 0) {
+        Protocol* protocol = m_List.PopFront();
+        protocol->~Protocol();
+        if (protocol != nullptr) {
+            Unk_17163e0(protocol);
+            Unk_1716390(protocol);
+        }
+    }
+}
+
 // 0x710173d9d0
 void ProtocolManager::Unk_173d9d0(u32 id) {
     List::iterator end = m_List.end();
@@ -61,8 +75,6 @@ Protocol* ProtocolManager::Unk_173db30(Unk_173db30_arg1 id, u8 type) {
 }
 
 // 0x710173dbc0
-// NON_MATCHING: the original reads the list's offset once; the list iterator
-// reads it again after the stores to each protocol.
 Unk_165e060 ProtocolManager::Unk_173dbc0(void* arg1, void* arg2) {
     if (arg1 == nullptr || arg2 == nullptr) {
         return Unk_165e060Value<0x10c07>();
@@ -81,8 +93,6 @@ Unk_165e060 ProtocolManager::Unk_173dbc0(void* arg1, void* arg2) {
 }
 
 // 0x710173dc90
-// NON_MATCHING: as Unk_173dbc0, the list's offset is read again after the
-// stores.
 void ProtocolManager::Unk_173dc90() {
     List::iterator end = m_List.end();
     for (List::iterator it = m_List.begin(); it != end; ++it) {

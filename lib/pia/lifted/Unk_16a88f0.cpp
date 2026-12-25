@@ -125,9 +125,6 @@ struct Unk_16b0e40_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_16b0e40_Self, field_138, 0x138);
 PKMN_OFFSET_ASSERT(Unk_16b0e40_Self, field_160, 0x160);
-struct Unk_2460d78 {
-    Unk_2460d78();
-};
 struct Unk_2460778 {
     virtual ~Unk_2460778();
     virtual void vf2();
@@ -502,12 +499,6 @@ void Unk_16b0e40(void* a0) {
     reinterpret_cast<nn::pia::Unk_1655c60*>(self->field_138)->Unk_1655c80();
     memset(self->field_160, 0, 0x100);
     reinterpret_cast<nn::pia::Unk_1655c60*>(self->field_138)->Unk_1655c90();
-}
-
-// 0x71016b0f10
-void Unk_16b0f10(void* a0) {
-    new (a0) Unk_2460d78();
-    operator delete(a0);
 }
 
 // 0x71016b1680

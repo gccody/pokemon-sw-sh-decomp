@@ -54,12 +54,6 @@ PKMN_OFFSET_ASSERT(Unk_2460b28, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_2460b28, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_2460b28, field_62, 0x62);
 
-class Unk_2460d78 {
-public:
-    Unk_2460d78();
-    virtual ~Unk_2460d78();
-};
-
 class Unk_2460f78 : public Unk_2460778 {
 public:
     Unk_2460f78();
@@ -80,9 +74,6 @@ Unk_24603f8::Unk_24603f8() {}
 
 // 0x7101747bc0
 Unk_2460b28::Unk_2460b28() : field_58(0), field_60(0), field_62(0) {}
-
-// 0x710174a680
-Unk_2460d78::Unk_2460d78() {}
 
 // 0x710174e3c0
 Unk_2460f78::Unk_2460f78() {}

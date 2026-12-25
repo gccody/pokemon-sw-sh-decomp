@@ -11,3 +11,26 @@ static Unk_171e0e0 sRandom;
 
 }  // namespace pia
 }  // namespace nn
+
+extern u16 Unk_27fb422;  // the first port
+extern u16 Unk_27fb424;  // the one after the last
+extern u16 Unk_27fb426;  // the last one given
+
+// A random number in the range that isn't 0 and isn't the last one (0 after
+// 100 tries).
+// NON_MATCHING: the loop's end compares with 99 (b.ls), the original's with
+// 100 (b.lo).
+// 0x71016ca7f0
+u16 Unk_16ca7f0() {
+    for (u32 i = 0; i < 100; ++i) {
+        u16 first = Unk_27fb422;
+        u16 number =
+            first + static_cast<u32>((static_cast<u64>(static_cast<u32>(Unk_27fb424 - first)) *
+                                      nn::pia::sRandom.Unk_171e1e0()) >>
+                                     32);
+        if (Unk_27fb426 != number && number != 0) {
+            return number;
+        }
+    }
+    return 0;
+}

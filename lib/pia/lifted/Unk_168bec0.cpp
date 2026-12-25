@@ -26,9 +26,6 @@ struct Unk_16afcc0_Return {
     Unk_16afcc0_Return() {}
     Unk_16afcc0_Return(const Unk_16afcc0_Return&);
 };
-struct Unk_2460d78 {
-    Unk_2460d78();
-};
 struct nn::pia::lan::LanProtocol {
     void vf8();
 };
@@ -66,11 +63,6 @@ void Unk_16a56b0(void* a0) {
 // 0x71016afcc0
 Unk_16afcc0_Return Unk_16afcc0(void* a0, u64 a1) {
     return static_cast<Unk_2460778*>(a0)->Unk_2460778::vf7(a1);
-}
-
-// 0x71016b0f00
-void Unk_16b0f00(void* a0) {
-    new (a0) Unk_2460d78();
 }
 
 // 0x71016b17a0

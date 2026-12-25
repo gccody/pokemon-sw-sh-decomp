@@ -116,7 +116,3 @@ void Unk_173e7d0(void* a0) {
     operator delete(a0);
 }
 
-// 0x710174a6a0
-void Unk_174a6a0() {
-    __builtin_trap();
-}

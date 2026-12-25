@@ -49,6 +49,12 @@ public:
     iterator begin() { return iterator(this, ToElement(m_Root.next)); }
     iterator end() { return iterator(this, ToElement(&m_Root)); }
 
+    // Takes the first element out (none: nullptr).
+    T* PopFront() {
+        Unk_16580b0_node* node = Unk_16581f0();
+        return node != nullptr ? reinterpret_cast<T*>(reinterpret_cast<u8*>(node) - m_Offset) : nullptr;
+    }
+
     T* ToElement(Unk_16580b0_node* node) {
         return reinterpret_cast<T*>(reinterpret_cast<uintptr_t>(node) + -m_Offset);
     }
