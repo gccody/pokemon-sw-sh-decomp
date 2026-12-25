@@ -10,47 +10,7 @@
 // second one's address after the stack's.
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5e2bc0.h"
-
-class Unk_c6e010_Callable {
-public:
-    struct Unk_Words {
-        void* field_0 = nullptr;
-        void (*field_8)(void*) = nullptr;
-        void* field_10 = nullptr;
-        // Moves the storage to another callable's.
-        void (*field_18)(void* from, void* to) = nullptr;
-    };
-
-    Unk_c6e010_Callable() = default;
-    ~Unk_c6e010_Callable() { Unk_Dispose(); }
-
-    Unk_c6e010_Callable& operator=(Unk_c6e010_Callable&& other) {
-        Unk_Dispose();
-        if (other.field_0.field_18 != nullptr) {
-            other.field_0.field_18(other.field_20, field_20);
-            field_0 = other.field_0;
-            other.Unk_Dispose();
-        }
-        return *this;
-    }
-
-    void Unk_Zero() {
-        field_0.field_18 = nullptr;
-        field_0.field_10 = nullptr;
-        field_0.field_8 = nullptr;
-        field_0.field_0 = nullptr;
-    }
-    void Unk_Dispose() {
-        if (void (*dispose)(void*) = field_0.field_8) {
-            Unk_Zero();
-            dispose(field_20);
-        }
-    }
-
-    Unk_Words field_0;
-    alignas(16) u8 field_20[0x60];
-};
-static_assert(sizeof(Unk_c6e010_Callable) == 0x80, "Unk_c6e010_Callable");
+#include "unsorted/Unk_c6e010_Callable.h"
 
 class Unk_23c14c0 {
 public:
@@ -66,6 +26,7 @@ public:
         if (object)
             static_cast<Unk_239a458*>(object)->vf5();
     }
+    Unk_23c14c0& operator=(const Unk_23c14c0&) = default;
     Unk_23c14c0& operator=(Unk_23c14c0&&) = default;
 
     Unk_239a418_Ref<Unk_239a418> field_8;
