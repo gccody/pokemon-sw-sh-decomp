@@ -16,6 +16,10 @@ void Unk_67be60_call(Unk_67be60*, u64);
 struct Unk_b6f8c0 {
     void Unk_b6fa70(Unk_67be60*) const;
 };
+struct Unk_14abe00_Parts;
+void Unk_14ab040(u64, const u64&, bool);
+void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg);
+void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_14cea80(void*, void*, u8, u8);
 void Unk_14cec60(void*, u32);
 void Unk_14cefc0(void*, void*, u8);
@@ -61,7 +65,99 @@ inline void Unk_Start(u64 parts, u64 key) {
     Unk_14ab0c0(parts, reinterpret_cast<u64>(&key));
 }
 
+// A name with two references, as Unk_23f4660_Name (Unk_23f4660.h), that is copied: the copy shares
+// what the other holds.
+struct Unk_14d15b0_Name {
+    Unk_14d15b0_Name(const Unk_14d15b0_Name& other) {
+        field_8 = 0xcbf29ce484222645;  // the hash of ""
+        field_10 = "";
+        field_0 = 0;
+        field_18 = 0;
+        field_20 = nullptr;
+        field_28 = 0;
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        field_18 = other.field_18;
+        Unk_239a418* second = other.field_20;
+        if (second)
+            static_cast<Unk_239a458*>(second)->vf4();
+        field_20 = second;
+        field_28 = other.field_28;
+        u64 first;
+        if (other.field_18) {
+            Unk_239a418* object = other.First();
+            if (object)
+                static_cast<Unk_239a458*>(object)->vf4();
+            first = reinterpret_cast<u64>(object);
+        } else {
+            first = other.field_0;
+        }
+        field_0 = first;
+    }
+    ~Unk_14d15b0_Name() {
+        if (field_18)
+            Release(First());
+        field_0 = 0;
+        field_8 = 0xcbf29ce484222645;
+        field_10 = "";
+        field_18 = 0;
+        Release(field_20);
+        field_20 = nullptr;
+        field_28 = 0;
+    }
+
+    static void Release(Unk_239a418*& ref) {
+        if (ref) {
+            static_cast<Unk_239a458*>(ref)->vf5();
+            ref = nullptr;
+        }
+    }
+
+    // The first word is a reference only if the name has characters.
+    Unk_239a418*& First() { return reinterpret_cast<Unk_239a418*&>(field_0); }
+    Unk_239a418* const& First() const { return reinterpret_cast<Unk_239a418* const&>(field_0); }
+
+    u64 field_0;
+    u64 field_8;
+    const char* field_10;
+    u64 field_18;
+    Unk_239a418* field_20;
+    u32 field_28;
+};
+PKMN_SIZE_ASSERT(Unk_14d15b0_Name, 0x30);
+
+struct Unk_14d15b0_Number {
+    u16 field_0[3];
+    u16 field_6[9];
+};
+
+struct Unk_14d15b0_Entry {
+    u8 field_0;
+    Unk_14d15b0_Name field_8;
+    Unk_14d15b0_Number field_38;
+};
+PKMN_OFFSET_ASSERT(Unk_14d15b0_Entry, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_14d15b0_Entry, field_38, 0x38);
+PKMN_SIZE_ASSERT(Unk_14d15b0_Entry, 0x50);
+
+struct Unk_14cc210_Parts {
+    u8 _0[0x2e0];
+    Unk_239a418_Ref2<Unk_239a418> field_2e0;
+};
+PKMN_OFFSET_ASSERT(Unk_14cc210_Parts, field_2e0, 0x2e0);
+
 struct Unk_14cc210_View {
+    const Unk_14d15b0_Entry& Entry(s64 index) const { return field_b58[index]; }
+
+    void Unk_ShowPane(const char* name, bool visible) {
+        Unk_14ab040(field_78, field_80.Pane(name), visible);
+    }
+    void Unk_SetPane(const char* name) {
+        Unk_14abe00_Parts* parts = reinterpret_cast<Unk_14abe00_Parts*>(field_78);
+        u64 pane = field_80.Pane(name);
+        Unk_14ac370(parts, reinterpret_cast<u64>(&pane), field_554);
+    }
+
     // Stops an animation at a frame.
     void Unk_SetFrame(u64 key, f32 frame) {
         Unk_14ab0c0(field_78, reinterpret_cast<u64>(&key));
@@ -73,9 +169,12 @@ struct Unk_14cc210_View {
     Unk_12b1550_Parts field_80;
     u8 _e4[0x530 - 0xe4];
     Unk_14cc210_Slot field_530;
-    u8 _550[0x8];
+    u8 _550[0x4];
+    u32 field_554;
     Unk_14cc210_Pane* field_558;
-    u8 _560[0x1760 - 0x560];
+    u8 _560[0xb58 - 0x560];
+    Unk_14d15b0_Entry* field_b58;
+    u8 _b60[0x1760 - 0xb60];
     Unk_12b1550_Parts field_1760;
     bool field_17c4;
     u8 _17c5[0x17d0 - 0x17c5];
@@ -84,7 +183,9 @@ struct Unk_14cc210_View {
 };
 PKMN_OFFSET_ASSERT(Unk_14cc210_View, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_14cc210_View, field_530, 0x530);
+PKMN_OFFSET_ASSERT(Unk_14cc210_View, field_554, 0x554);
 PKMN_OFFSET_ASSERT(Unk_14cc210_View, field_558, 0x558);
+PKMN_OFFSET_ASSERT(Unk_14cc210_View, field_b58, 0xb58);
 PKMN_OFFSET_ASSERT(Unk_14cc210_View, field_1760, 0x1760);
 PKMN_OFFSET_ASSERT(Unk_14cc210_View, field_17d0, 0x17d0);
 
@@ -161,4 +262,22 @@ void Unk_14ce1f0(void* a0, void* a1) {
     Unk_14d0e80(view, card->field_22);
     view->Unk_SetFrame(view->field_80.Anime("pattern_npc"), 1.0f);
     view->Unk_SetFrame(view->field_80.Anime("pattern_prog"), 0.0f);
+}
+
+// 0x71014d15b0
+void Unk_14d15b0(u64 a0, s32 a1) {
+    Unk_14cc210_View* view = reinterpret_cast<Unk_14cc210_View*>(a0);
+    Unk_14d15b0_Entry entry = view->Entry(a1);
+    const bool visible = a1 != 26 && a1 != 30 && a1 != 27;
+    if (visible) {
+        Unk_67bfa0(view->field_17d8);
+        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(view->field_17d8),
+                        reinterpret_cast<u64>(entry.field_38.field_6));
+        Unk_13133a0(Unk_239a418_Ref2<Unk_239a418>(
+                        reinterpret_cast<Unk_14cc210_Parts*>(view->field_78)->field_2e0)
+                        .m_ptr,
+                    0, view->field_17d8, 0, 0);
+        view->Unk_SetPane("T_number_01");
+    }
+    view->Unk_ShowPane("T_number_01", visible);
 }

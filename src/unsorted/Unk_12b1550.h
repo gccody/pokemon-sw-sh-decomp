@@ -4,6 +4,7 @@
 // prefix is a part of the layout ("L_icon_03"), joined to the prefix it's in. The functions take
 // the names' hashes. Placeholder names: rename once the classes are known.
 #include <stdio.h>
+#include <string.h>
 #include <types.h>
 
 #include "unsorted/Unk_d0c0.h"
@@ -20,6 +21,14 @@ struct Unk_12b1550_Name {
     Unk_12b1550_Name& operator=(const char* str) {
         *this = Unk_12b1550_Name(str);
         return *this;
+    }
+
+    // A literal's, copied.
+    static Unk_12b1550_Name Literal(const char* str) {
+        Unk_12b1550_Name name;
+        memset(name.field_0, 0, sizeof(name.field_0));
+        strcpy(name.field_0, str);
+        return name;
     }
 
     bool Empty() const { return field_0[0] == '\0'; }
@@ -62,8 +71,13 @@ struct Unk_12b1550_Parts {
         } else {
             return Unk_12b1550_Parts{};
         }
+        return Of(Unk_12b1550_Name(str));
+    }
+
+    // The prefix that is this name.
+    static Unk_12b1550_Parts Of(const Unk_12b1550_Name& name) {
         Unk_12b1550_Parts parts;
-        parts.field_0 = Unk_12b1550_Name(str);
+        parts.field_0 = name;
         return parts;
     }
 
