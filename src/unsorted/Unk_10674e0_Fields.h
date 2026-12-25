@@ -38,6 +38,9 @@ public:
         return *this;
     }
 
+    bool Has() const { return field_0; }
+    const T& Get() const { return field_4; }
+
 private:
     void Construct(T&& other) {
         ::new (static_cast<void*>(&field_4)) T(std::move(other));
@@ -152,11 +155,11 @@ struct Unk_1048160_Field {
     static Type Read(u8* data) { return Unk_1048160(data, kSize); }
 };
 struct Unk_106dae0_Field {
-    typedef u64 Type;
+    typedef void* Type;
     static const u64 kSize = 8;
     static Type Read(u8* data) {
         u64 size = kSize;
-        return Unk_106dae0(data, &size);
+        return reinterpret_cast<void*>(Unk_106dae0(data, &size));
     }
 };
 struct Unk_106dc40_Field {

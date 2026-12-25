@@ -39,11 +39,10 @@ PKMN_OFFSET_ASSERT(Unk_1077d90_Fields, field_0, 0x18);
 PKMN_OFFSET_ASSERT(Unk_1077b80_Fields, field_0, 0x80);
 PKMN_OFFSET_ASSERT(Unk_1077a10_Fields, field_0, 0x1d0);
 
-// Not matched yet (0x71010676e0 and 0x7101077d90): the original stores the 8
-// bytes of Unk_106dae0_Field once for each way of the assignment.
-extern template void Unk_10676e0_Fields::Read(const Unk_10674e0_Data&);
+// Not matched yet: 0x7101077d90 returns once more at its end.
 extern template void Unk_1077d90_Fields::Read(const Unk_10674e0_Data&);
 
+extern template void Unk_10676e0_Fields::Read(const Unk_10674e0_Data&);
 // 0x71010674e0
 template void Unk_10674e0_AllFields::Read(const Unk_10674e0_Data&);
 extern template void Unk_1077b80_Fields::Read(const Unk_10674e0_Data&);
@@ -51,3 +50,5 @@ extern template void Unk_1077b80_Fields::Read(const Unk_10674e0_Data&);
 template void Unk_1077a10_Fields::Read(const Unk_10674e0_Data&);
 // 0x7101077b80
 template void Unk_1077b80_Fields::Read(const Unk_10674e0_Data&);
+// 0x71010676e0
+template void Unk_10676e0_Fields::Read(const Unk_10674e0_Data&);

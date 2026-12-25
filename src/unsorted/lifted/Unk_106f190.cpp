@@ -65,16 +65,6 @@ PKMN_OFFSET_ASSERT(Unk_106f1c0_Arg1, field_2b, 0x2b);
 void Unk_106ef80(void*, void*);
 bool Unk_1074f20_check(const Unk_1074f20*, const Unk_1074f20_arg1*);
 
-// 0x710106f190
-Unk_106f190_S0 Unk_106f190(u64 a0, u64 a1) {
-    Unk_106f190_S0 result;
-    Unk_106f190_Local20 l0;
-    l0.field_0 = a0;
-    l0.field_8 = a1;
-    Unk_106ef80(&result, &l0);
-    return result;
-}
-
 struct Unk_106f1c0_Value;
 
 // 0x710106f1c0

@@ -38,12 +38,3 @@ void Unk_1075d00(void* a0, u8 a1, u8 a2, u8 a3, u8 a4, void* a5) {
     memcpy(self->field_10, static_cast<const void*>(a5), 0x90);
 }
 
-// 0x7101075ee0
-Unk_1075ee0_S0 Unk_1075ee0(u64 a0, u64 a1) {
-    Unk_1075ee0_S0 result;
-    Unk_1075ee0_Local20 l0;
-    l0.field_0 = a0;
-    l0.field_8 = a1;
-    Unk_1075d30(&result, &l0);
-    return result;
-}
