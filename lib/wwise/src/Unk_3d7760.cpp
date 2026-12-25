@@ -1,13 +1,18 @@
 // Scope: common
 // Wwise: resamplers: they read samples at another rate, with a straight line
 // between two of them. Placeholder names.
+#include <string.h>
 #include <types.h>
 
 struct Unk_3d7760_Buffer {
     void* field_0;
-    u8 _8[8];
+    u32 field_8 : 8;  // the channels
+    u32 field_9 : 24;
+    u32 field_c;
     u16 field_10;  // the most frames: the distance between two channels
     u16 field_12;  // the frames
+
+    f32* Unk_Channel(u32 i) { return reinterpret_cast<f32*>(static_cast<u8*>(field_0) + i * sizeof(f32) * field_10); }
 };
 PKMN_OFFSET_ASSERT(Unk_3d7760_Buffer, field_12, 0x12);
 struct Unk_3d7760_State {
@@ -274,4 +279,30 @@ u32 used = Unk_3d7760_Min(index, frames);
     state->field_30 = position - (used << 16);
     in->field_12 -= used;
     return Unk_3d7760_End(out, state, left, used, done, index < frames);
+}
+
+// Floats, any channels, at the rate they have: copied.
+// 0x71003d8d60
+u32 Unk_3d8d60(Unk_3d7760_Buffer* in, Unk_3d7760_Buffer* out, u32 count, Unk_3d7760_State* state) {
+    u32 frames = in->field_12;
+    u32 left = count - state->field_2c;
+    u32 done = Unk_3d7760_Min(left, frames);
+    u32 channels = in->field_8;
+    for (u32 i = 0; i < channels; i++) {
+        f32* source = in->Unk_Channel(i) + state->field_28;
+        f32* dest = out->Unk_Channel(i) + state->field_2c;
+        memcpy(dest, source, done * sizeof(f32));
+        static_cast<f32*>(state->field_20)[i] = source[static_cast<s32>(done - 1)];
+    }
+    in->field_12 -= done;
+    out->field_12 = state->field_2c + done;
+    state->field_30 = 0x10000;
+    if (done < frames)
+        state->field_28 += done;
+    else
+        state->field_28 = 0;
+    if (done == left)
+        return 0x2d;
+    state->field_2c += done;
+    return 0x2b;
 }
