@@ -614,3 +614,139 @@ void Unk_f749a0(void* a0) {
     Unk_eb7730(reinterpret_cast<u64>(self->field_138));
     self->field_80 = 0;
 }
+
+struct Unk_24013c0;
+struct Unk_f89880_View {
+    void Unk_SetField638(void* value) { field_638 = value; }
+    u64 _0[0xa];
+    u8 field_50[0x570];
+    u8 field_5c0[0x78];
+    void* field_638;
+};
+PKMN_OFFSET_ASSERT(Unk_f89880_View, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_f89880_View, field_5c0, 0x5c0);
+PKMN_OFFSET_ASSERT(Unk_f89880_View, field_638, 0x638);
+class Unk_f89880_Self {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17(u32);
+
+    void* field_8;
+    u8 _10[0x50];
+    Unk_f749a0_Self_60* field_60;
+    Unk_f749a0_Self_68* field_68;
+    u8 _70[0x8];
+    u8 field_78[0x8];
+    u32 field_80;
+    u8 _84[0x4];
+    Unk_f749a0_Self_88* field_88;
+    Unk_f749a0_Self_90* field_90;
+    u8 _98[0x8];
+    u8 field_a0[0x90];
+    u8 field_130[0xb0];
+    Unk_f89880_View* field_1e0;
+    Unk_23f6118* field_1e8;
+    Unk_2400078* field_1f0;
+};
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_130, 0x130);
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_1e0, 0x1e0);
+PKMN_OFFSET_ASSERT(Unk_f89880_Self, field_1f0, 0x1f0);
+void Unk_f7e300(void*, void*, u64, u64);
+template <typename T>
+inline Unk_f89880_View* Unk_FindView(Unk_a7bb80_Views* views, u64 hash) {
+    Unk_f89880_View* view = Unk_FindNamed<Unk_d0c0_String>(
+        reinterpret_cast<const std::vector<Unk_f89880_View*>&>(views->field_78),
+        Unk_HashedName(hash));
+    if (view == nullptr)
+        return nullptr;
+    return Unk_61a530<T>(reinterpret_cast<Unk_239a498*>(view->field_50)) ? view : nullptr;
+}
+inline void Unk_Open(void* menu,
+                     Unk_239a418_Ref<Unk_f749a0_Self_90> page,
+                     Unk_f89880_View* cursor,
+                     Unk_23f6118* bar) {
+    Unk_f7e300(menu, &page, reinterpret_cast<u64>(cursor), reinterpret_cast<u64>(bar));
+}
+
+// 0x7100f89880
+void Unk_f89880(void* a0) {
+    Unk_f89880_Self* self = static_cast<Unk_f89880_Self*>(a0);
+    Unk_2400078* r0 =
+        Unk_New().Create<Unk_2400078>(static_cast<Unk_239a418_Allocator*>(self->field_8));
+    if (r0 != nullptr) {
+        reinterpret_cast<Unk_f749a0_Self_148_48*>(&r0->field_48)->vf2();
+    }
+    Unk_2400078* p0 = self->field_1f0;
+    if (p0 != nullptr) {
+        reinterpret_cast<Unk_f749a0_Self_148_48*>(&p0->field_48)->vf3();
+        self->field_1f0 = nullptr;
+    }
+    Unk_f749a0_Self_68* p1 = self->field_68;
+    self->field_1f0 = r0;
+    Unk_f749a0_S0* p3;
+    if (p1 != nullptr) {
+        Unk_f749a0_Self_68_60* p2 = p1->field_60;
+        if (p2 != nullptr) {
+            void* r1 = p2->vf0();
+            if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1), Unk_23ff000::Unk_GetType())) {
+                p3 = nullptr;
+            } else {
+                p3 = reinterpret_cast<Unk_f749a0_S0*>(reinterpret_cast<u64>(p2) - 0x50);
+            }
+        } else {
+            p3 = nullptr;
+        }
+    } else {
+        p3 = nullptr;
+    }
+    Unk_Assign(self->field_88,
+               Unk_239a418_Ref<Unk_f749a0_Self_88>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_88>&>(p3->field_60)));
+    Unk_Assign(self->field_90,
+               Unk_239a418_Ref<Unk_f749a0_Self_90>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_90>&>(p3->field_68)));
+    Unk_f749a0_Self_60_60* p8 = self->field_60->field_60;
+    Unk_239a418_Type* r2 = p8->vf0();
+    Unk_239a418_Type* p9 = Unk_23f41d0::Unk_GetType();
+    Unk_239a418_Type* p10 = r2;
+    for (;;) {
+        if (p10 == p9) {
+            break;
+        }
+        Unk_239a418_Type* p11 = p10->field_0;
+        p10 = p11;
+    }
+    Unk_a7bb80_Views* p12 = p8->field_4f8;
+    Unk_f6c9f0(reinterpret_cast<Unk_23ff8e0**>(self->field_a0),
+               reinterpret_cast<Unk_f6c9f0_Views*>(p12));
+    Unk_f89880_View* cursor = Unk_FindView<Unk_2400128>(p12, 0x53ffffdf53d3dd19);
+    self->field_1e0 = Unk_FindView<Unk_24013c0>(p12, 0x73942199cc4ddd8f);
+    Unk_23f6118* bar = p12->Unk_a7bb80<Unk_23f6118>(Unk_5cfaf0_Name("optionbar"));
+    self->field_1e8 = bar;
+    Unk_Open(self->field_130, Unk_239a418_Ref<Unk_f749a0_Self_90>(self->field_90), cursor,
+             self->field_1e8);
+    self->field_1e0->Unk_SetField638(self->field_78);
+    self->field_80 = 0;
+    self->vf17(0);
+}
