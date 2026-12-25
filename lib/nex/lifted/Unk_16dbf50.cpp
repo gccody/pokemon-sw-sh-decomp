@@ -17,7 +17,7 @@ inline T Unk_Get(const T& member) {
 template <u32 N> struct Unk_Stride { u8 _0[N]; };
 struct Unk_16dbf50_Self_b8 {
     u64 _0[0x2c];
-    u8 field_160[0x18];
+    nn::nex::qList<u64> field_160;
     u32 field_178;
 };
 PKMN_OFFSET_ASSERT(Unk_16dbf50_Self_b8, field_160, 0x160);
@@ -210,7 +210,7 @@ PKMN_OFFSET_ASSERT(Unk_16dece0_Self, field_154, 0x154);
 PKMN_OFFSET_ASSERT(Unk_16dece0_Self, field_2c0, 0x2c0);
 struct Unk_16dece0_Self_c0 {
     u64 _0[0x2c];
-    u8 field_160[0x18];
+    nn::nex::qList<u64> field_160;
     u32 field_178;
 };
 PKMN_OFFSET_ASSERT(Unk_16dece0_Self_c0, field_160, 0x160);
@@ -315,7 +315,7 @@ PKMN_OFFSET_ASSERT(Unk_16e20b0_Self, field_560, 0x560);
 struct Unk_16e20b0_Self_c8 {
     u32 _0[0x3];
     u32 field_c;
-    u8 field_10[0x18];
+    nn::nex::qList<u64> field_10;
     u32 field_28;
 };
 PKMN_OFFSET_ASSERT(Unk_16e20b0_Self_c8, field_c, 0xc);
@@ -794,7 +794,6 @@ struct Unk_16ed0e0_Self_100_0 {
 PKMN_OFFSET_ASSERT(Unk_16ed0e0_Self_100_0, field_8, 0x8);
 u8 Unk_172dec0(void*);
 bool Unk_172dea0_call(const Unk_172dea0*);
-void Unk_15a9930(void*, void*, void*, u64);
 bool Unk_159d3a0(void*, void*, void*, void*);
 void Unk_1655190_update(Unk_1655190*);
 extern void* Unk_27fc0a8;
@@ -845,10 +844,7 @@ nn::pia::Unk_165e060 Unk_16dbf50(void* a0, void* a1, void* a2, u16 a3, u32 a4) {
     Unk_16dbf50_Self_b8* p3 = self->field_b8;
     Unk_16dbf50_Self_128* p4 = self->field_128;
     void* p5 = self->field_140;
-    if (static_cast<void*>(reinterpret_cast<Unk_16dbf50_Self_128*>(p3->field_160)) != p4) {
-        void* p6 = p4->field_8;
-        Unk_15a9930(reinterpret_cast<Unk_16dbf50_Self_128*>(p3->field_160), p6, p4, 0);
-    }
+    p3->field_160 = *reinterpret_cast<const nn::nex::qList<u64>*>(p4);
     Unk_16dbf50_Self_b8* p7 = self->field_b8;
     p7->field_178 = a4;
     void* p8 = self->field_58;
@@ -1066,10 +1062,7 @@ nn::pia::Unk_165e060 Unk_16dece0(void* a0, void* a1, void* a2, u16 a3, u32 a4) {
     Unk_16dece0_Self_c0* p3 = self->field_c0;
     Unk_16dece0_Self_128* p4 = self->field_128;
     void* p5 = self->field_140;
-    if (static_cast<void*>(reinterpret_cast<Unk_16dece0_Self_128*>(p3->field_160)) != p4) {
-        void* p6 = p4->field_8;
-        Unk_15a9930(reinterpret_cast<Unk_16dece0_Self_128*>(p3->field_160), p6, p4, 0);
-    }
+    p3->field_160 = *reinterpret_cast<const nn::nex::qList<u64>*>(p4);
     Unk_16dece0_Self_c0* p7 = self->field_c0;
     p7->field_178 = a4;
     void* p8 = self->field_58;
@@ -1235,10 +1228,7 @@ nn::pia::Unk_165e060 Unk_16e20b0(void* a0, void* a1, u32 a2, void* a3, u16 a4, u
     Unk_16e20b0_Self_c8* p4 = self->field_c8;
     Unk_16e20b0_Self_128* p5 = self->field_128;
     void* p6 = self->field_140;
-    if (static_cast<void*>(reinterpret_cast<Unk_16e20b0_Self_128*>(p4->field_10)) != p5) {
-        void* p7 = p5->field_8;
-        Unk_15a9930(reinterpret_cast<Unk_16e20b0_Self_128*>(p4->field_10), p7, p5, 0);
-    }
+    p4->field_10 = *reinterpret_cast<const nn::nex::qList<u64>*>(p5);
     Unk_16e20b0_Self_c8* p8 = self->field_c8;
     p8->field_28 = a5;
     void* p9 = self->field_58;

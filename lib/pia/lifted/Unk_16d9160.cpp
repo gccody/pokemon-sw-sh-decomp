@@ -197,7 +197,12 @@ void Unk_1655190_update(Unk_1655190*);
 void Unk_15c90e0(void*);
 u64 Unk_15b8cf0(const Unk_15bbc10*);
 void Unk_15c9c60(void*);
-void Unk_15a5450(void*);
+namespace nn {
+namespace nex {
+class MatchmakeSession;
+}  // namespace nex
+}  // namespace nn
+void Unk_15a5450(nn::nex::MatchmakeSession*);
 void Unk_16ef5f0_call(const Unk_16ef5f0*, u32);
 void Unk_1713a40(void*);
 extern Unk_27fa890_Data_0* Unk_27fa890;
@@ -306,7 +311,7 @@ bool Unk_16e2e60(void* a0) {
         return false;
     }
     Unk_15c9c60(p0);
-    Unk_15a5450(self->field_a8);
+    Unk_15a5450(static_cast<nn::nex::MatchmakeSession*>(self->field_a8));
     self->field_2c0 = nullptr;
     void* p1 = Unk_27fc0a8->field_8;
     if (p1 != nullptr) {
@@ -388,7 +393,7 @@ bool Unk_16e3d30(void* a0) {
         return false;
     }
     Unk_15c9c60(p0);
-    Unk_15a5450(self->field_a8);
+    Unk_15a5450(static_cast<nn::nex::MatchmakeSession*>(self->field_a8));
     self->field_2c0 = nullptr;
     void* p1 = Unk_27fc0a8->field_8;
     if (p1 != nullptr) {
