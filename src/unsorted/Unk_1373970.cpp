@@ -137,3 +137,12 @@ u32 Unk_2432938::Unk_1373fe0(u32 max) {
     random.Unk_ead0f0(field_52be0);
     return std::uniform_int_distribution<u32>(0, max)(random);
 }
+
+// 0x7101374180
+u32 Unk_2432938::Unk_1374180(s32 list, u32 max) {
+    u64& seed = field_52be8.field_0[list];
+    seed = Unk_NextSeed(seed);
+    Unk_ead0f0_Random random;
+    random.Unk_ead0f0(seed);
+    return std::uniform_int_distribution<u32>(0, max)(random);
+}

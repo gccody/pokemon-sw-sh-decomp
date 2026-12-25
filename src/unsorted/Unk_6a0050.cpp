@@ -1,17 +1,36 @@
 // Scope: common
 #include <types.h>
+
+#include "gflib3/Unk_239a418.h"
+#include "nn/os.h"
+
 namespace nn {
 namespace bcat {
 struct DeliveryCacheFile;
-}
+struct DeliveryCacheDirectory;
+struct DeliveryCacheDirectoryEntry;
+}  // namespace bcat
 }  // namespace nn
 struct nn::bcat::DeliveryCacheFile {
     DeliveryCacheFile();
-    u64 Open(const char*);
+    nn::Result Open(const char*);
     u64 GetSize();
-    u64 Read(u64*, s64, void*, u64);
+    nn::Result Read(u64*, s64, void*, u64);
     void Close();
     ~DeliveryCacheFile();
+    u64 _0[0x1];
+};
+struct nn::bcat::DeliveryCacheDirectoryEntry {
+    char field_0[0x20];
+    u8 _20[0x18];
+};
+PKMN_SIZE_ASSERT(nn::bcat::DeliveryCacheDirectoryEntry, 0x38);
+struct nn::bcat::DeliveryCacheDirectory {
+    DeliveryCacheDirectory();
+    nn::Result Open(const char*);
+    nn::Result Read(int*, DeliveryCacheDirectoryEntry*, int);
+    void Close();
+    ~DeliveryCacheDirectory();
     u64 _0[0x1];
 };
 struct Unk_6a0050_Arg1_0 {
@@ -24,51 +43,87 @@ struct Unk_6a0050_Arg1_0 {
     virtual void vf6();
     virtual void* vf7(u64);
 };
-struct Unk_6a0050_Self {
-    u64 _0[0x8];
+extern "C" int snprintf(char*, unsigned long, const char*, ...);
+
+namespace {
+
+// A file of the cache, read.
+struct Unk_6a0140_File {
+    char field_0[0x40];
     void* field_40;
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_6a0050_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_6a0050_Self, field_48, 0x48);
-extern "C" int snprintf(char*, unsigned long, const char*, ...);
+PKMN_SIZE_ASSERT(Unk_6a0140_File, 0x50);
+PKMN_OFFSET_ASSERT(Unk_6a0140_File, field_40, 0x40);
+
+// A temporary, to pass by pointer.
+template <class T>
+inline T* Unk_Temporary(T&& value) {
+    return &value;
+}
+
+}  // namespace
 
 // 0x71006a0050
-u64 Unk_6a0050(void* a0, void* a1, void* a2, void* a3) {
-    Unk_6a0050_Self* self = static_cast<Unk_6a0050_Self*>(a0);
-    Unk_6a0050_Arg1_0** p1_ = static_cast<Unk_6a0050_Arg1_0**>(a1);
-    u32* p3_ = static_cast<u32*>(a3);
-    u64 l0;
-    l0 = 0;
-    u64 v1;
-    {
-        nn::bcat::DeliveryCacheFile l1;
-        u64 r0 = (&l1)->Open(static_cast<const char*>(a2));
-        if (static_cast<u32>(r0) == 0) {
-            u64 r1 = (&l1)->GetSize();
-            void* r2 = (*p1_)->vf7(r1);
-            u64 r3 = (&l1)->Read(&l0, 0, r2, r1);
-            if (static_cast<u32>(r3) == 0) {
-                if (p3_ != nullptr) {
-                    *p3_ = 1;
-                }
-                if (self != nullptr) {
-                    u64 v0 = l0;
-                    snprintf(reinterpret_cast<char*>(self), 0x3f, "%s",
-                             static_cast<const char*>(a2));
-                    self->field_40 = r2;
-                    self->field_48 = v0;
-                    v1 = 0;
-                } else {
-                    v1 = 0;
-                }
-            } else {
-                v1 = r3;
+// Reads a file of the cache into memory of the allocator.
+nn::Result Unk_6a0050(void* a0, void* a1, void* a2, void* a3) {
+    Unk_6a0140_File* out = static_cast<Unk_6a0140_File*>(a0);
+    Unk_6a0050_Arg1_0** allocator = static_cast<Unk_6a0050_Arg1_0**>(a1);
+    const char* path = static_cast<const char*>(a2);
+    u32* count = static_cast<u32*>(a3);
+    u64 read = 0;
+    nn::bcat::DeliveryCacheFile file;
+    nn::Result result = file.Open(path);
+    if (result.field_0 == 0) {
+        const u64 size = file.GetSize();
+        void* data = (*allocator)->vf7(size);
+        result = file.Read(&read, 0, data, size);
+        if (result.field_0 == 0) {
+            if (count != nullptr)
+                *count = 1;
+            if (out != nullptr) {
+                const u64 length = read;
+                snprintf(out->field_0, 0x3f, "%s", path);
+                out->field_40 = data;
+                out->field_48 = length;
             }
-        } else {
-            v1 = r0;
+            result = nn::Result{0};
         }
-        (&l1)->Close();
     }
-    return v1 & 0xffffffff;
+    file.Close();
+    return result;
+}
+
+// 0x71006a0140
+// Reads the files of a directory of the cache, until one fails or `stop` is set.
+nn::Result Unk_6a0140(void* a0, const void* a1, const bool* stop, const char* path, s32* count) {
+    Unk_6a0140_File* files = static_cast<Unk_6a0140_File*>(a0);
+    nn::bcat::DeliveryCacheDirectory directory;
+    nn::bcat::DeliveryCacheDirectoryEntry entries[100] = {};
+    s32 found = 0;
+    nn::Result result = directory.Open(path);
+    if (result.field_0 == 0) {
+        result = directory.Read(&found, entries, 100);
+        if (result.field_0 == 0) {
+            s32 i = 0;
+            for (; i < found; ++i) {
+                if (*stop)
+                    break;
+                char name[0x40];
+                snprintf(name, 0x3f, "%s/%s", path, entries[i].field_0);
+                result = Unk_6a0050(&files[i],
+                                    Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(
+                                        *static_cast<const Unk_239a418_Ref<Unk_239a418>*>(a1))),
+                                    name, nullptr);
+                if (result.field_0 != 0)
+                    goto done;
+            }
+            result = nn::Result{0};
+            if (count != nullptr)
+                *count = i;
+        }
+    }
+done:
+    directory.Close();
+    return result;
 }
