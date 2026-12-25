@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_126ac90;
-struct Unk_239a418_Allocator;
 struct Unk_23d4470_Callable;
 namespace nn {
 namespace os {
@@ -16,27 +15,6 @@ struct Unk_239a418_Type {
     Unk_239a418_Type* field_0;
 };
 struct Unk_1287bd0_Local28_0;
-struct Unk_1287db0_Made {
-    Unk_1287db0_Made(Unk_239a418_Allocator*);
-    Unk_1287bd0_Local28_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1287db0_Made, field_0, 0x0);
-struct Unk_1287bd0_Local28_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual Unk_1287bd0_Local28_0* vf3();
-};
-struct Unk_1287bd0_Self_0 {
-    u64 _0[0x1];
-    void* field_8;
-    u8 _10[0x60];
-    Unk_1287bd0_Local28_0* field_70;
-    Unk_1287bd0_Local28_0* field_78;
-};
-PKMN_OFFSET_ASSERT(Unk_1287bd0_Self_0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1287bd0_Self_0, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_1287bd0_Self_0, field_78, 0x78);
 struct Unk_1287bd0_Local28_0 {
     u64 _0[0x9];
     u64 field_48;
@@ -109,7 +87,6 @@ struct Unk_126aca0_Result {
     Unk_1127d00_Owner* field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_126aca0_Result, field_60, 0x60);
-void Unk_1287c80(Unk_24284d0*, const char*, bool);
 Unk_126ac90_Result* Unk_126ac90_getField68(const Unk_126ac90*);
 void Unk_13149a0(void*, u32, void*);
 namespace nn {
@@ -123,36 +100,6 @@ void Unk_1260820_update();
 void Unk_1260830_update();
 void Unk_1260840_update();
 void Unk_5cf8e0(nn::os::LightEventType*);
-
-// 0x7101287bd0
-Unk_1287bd0_Local28_0* Unk_1287bd0(void* a0) {
-    Unk_1287bd0_Self_0** self = static_cast<Unk_1287bd0_Self_0**>(a0);
-    Unk_1287bd0_Self_0* p0 = *self;
-    Unk_1287c80(reinterpret_cast<Unk_24284d0*>(p0), "OnMessageClosed", false);
-    Unk_1287bd0_Local28_0* p1 = p0->field_78;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_1287bd0_Local28_0_48*>(&p1->field_48)->vf2();
-        Unk_1287bd0_Local28_0* p2 = p0->field_70;
-        p0->field_70 = p1;
-        if (p2 != nullptr) {
-            return reinterpret_cast<Unk_1287bd0_Local28_0_48*>(&p2->field_48)->vf3();
-        }
-        return p2;
-    }
-    Unk_1287db0_Made l0(static_cast<Unk_239a418_Allocator*>(p0->field_8));
-    Unk_1287bd0_Local28_0* p3 = p0->field_70;
-    Unk_1287bd0_Local28_0* p4;
-    if (p3 != nullptr) {
-        Unk_1287bd0_Local28_0* r0 =
-            reinterpret_cast<Unk_1287bd0_Local28_0_48*>(&p3->field_48)->vf3();
-        p0->field_70 = nullptr;
-        p4 = r0;
-    } else {
-        p4 = p3;
-    }
-    p0->field_70 = l0.field_0;
-    return p4;
-}
 
 // 0x710128a3e0
 void Unk_128a3e0(void* a0, void* a1) {
