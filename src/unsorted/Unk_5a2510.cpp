@@ -167,6 +167,33 @@ float32x4_t Unk_5a26f0(void* a0, f32 a1) {
     return static_cast<const Unk_5a2510_Table<u8, Unk_5a2510_Vectors>*>(a0)->Sample(a1);
 }
 
+// Rotations for every whole time: no keys, field 4 has the values.
+struct Unk_5a2900_Table : flatbuffers::Table {
+    using Values = flatbuffers::Vector<const Unk_5a2510_Rotations::Value*>;
+    const Values* field_4() const { return GetPointer<const Values*>(4); }
+
+    float32x4_t Sample(f32 time) const {
+        const Values* values = field_4();
+        const u32 index = time;
+        const f32 t = time - index;
+        const float32x4_t p1 = Unk_5a2510_Rotations::Read(values->Get(index));
+        if (t <= 0.0f)
+            return p1;
+        const float32x4_t p2 = Unk_5a2510_Rotations::Read(values->Get(index + 1));
+        if (t >= 1.0f)
+            return p2;
+        return vfmaq_n_f32(p1, p2 - p1, t);
+    }
+};
+struct Unk_5a2900_Vector {
+    float32x4_t field_0;
+};
+
+// 0x71005a2900
+Unk_5a2900_Vector Unk_5a2900(void* a0, f32 a1) {
+    return Unk_5a2900_Vector{static_cast<const Unk_5a2900_Table*>(a0)->Sample(a1)};
+}
+
 // 0x71005a29c0
 float32x4_t Unk_5a29c0(void* a0, f32 a1) {
     return static_cast<const Unk_5a2510_Table<u16, Unk_5a2510_Rotations>*>(a0)->Sample(a1);

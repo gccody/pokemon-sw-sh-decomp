@@ -334,7 +334,7 @@ void Unk_686e00_set(const Unk_686e00*, Unk_686e00_arg1*) __attribute__((visibili
 void Unk_1787f70(Unk_1787d90_CommandBuffer*);
 void Unk_1789270(Unk_1787d90_CommandBuffer*, s32);
 void Unk_1787fd0(Unk_1787d90_CommandBuffer*);
-void Unk_5f7540(void*, u64);
+void Unk_5f7540(u64, u64);
 void Unk_686b00(void*);
 extern s32 Unk_2777120;
 extern void* Unk_24ba120;
@@ -430,7 +430,7 @@ void Unk_684340(void* a0) {
             p8->field_168 = 0;
         }
         Unk_1787fd0(reinterpret_cast<Unk_1787d90_CommandBuffer*>(p8));
-        Unk_5f7540(Unk_24ba120, reinterpret_cast<u64>(p7));
+        Unk_5f7540(reinterpret_cast<u64>(Unk_24ba120), reinterpret_cast<u64>(p7));
     } else {
         Unk_684340_S2* p9 = &static_cast<Unk_684340_S2*>(p7->field_58)[v6];
         Unk_1787f70(reinterpret_cast<Unk_1787d90_CommandBuffer*>(p9));
