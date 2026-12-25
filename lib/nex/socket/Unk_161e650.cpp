@@ -390,7 +390,7 @@ template void std::vector<Unk_SocketPtr, nn::nex::MemAllocator<Unk_SocketPtr>>::
 // 0x7101623f20: push_back's growth.
 // 0x71016209c0: the queue's push.
 // 0x71016214d0: the list's push_back.
-// 0x710161ec10 (Unk_1623c10_Value), 0x71016216d0 (Unk_1621a60_Entry): destructors.
+// 0x710161ec10 (Unk_1623c10_Value), 0x71016216d0 (Unk_1621a60_Entry), 0x710161f0a0: destructors.
 // 0x7101624600: Unk_1621a60_Entry's move assignment.
 // 0x7101624170, 0x7101624330: the maps' erase, by position and by key.
 
