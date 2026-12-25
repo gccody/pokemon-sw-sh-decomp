@@ -2,7 +2,8 @@
 #include <types.h>
 struct Unk_239a418_Handle;
 struct Unk_abf2c0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -25,7 +26,8 @@ inline T* Unk_Copied(T* const& other) {
     return ptr;
 }
 struct Unk_abf2d0_Self_70;
-template <> struct Unk_239a418_Ref<Unk_239a418_Handle> {
+template <>
+struct Unk_239a418_Ref<Unk_239a418_Handle> {
     Unk_239a418_Ref() {}
     Unk_239a418_Ref(const Unk_239a418_Ref&);
     ~Unk_239a418_Ref();
@@ -63,34 +65,32 @@ struct Unk_abf2d0_Self_70 {
 };
 PKMN_OFFSET_ASSERT(Unk_abf2d0_Self_70, field_48, 0x48);
 
-struct Unk_abf2d0_Ref {
-    Unk_abf2d0_Ref(const Unk_abf2d0_Ref& other) : m_ptr(other.m_ptr) {
-        if (m_ptr != nullptr)
-            Unk_CountOf(m_ptr)->vf2();
-    }
-    ~Unk_abf2d0_Ref() {
-        if (m_ptr != nullptr)
-            Unk_CountOf(m_ptr)->vf3();
-    }
-    Unk_abf2d0_Ref& operator=(const Unk_abf2d0_Ref& other) {
-        Unk_abf2d0_Ref(other).Swap(*this);
-        return *this;
-    }
-    void Swap(Unk_abf2d0_Ref& other) { Unk_abf2d0_Self_70* p = m_ptr; m_ptr = other.m_ptr; other.m_ptr = p; }
-    Unk_abf2d0_Self_70* m_ptr;
-};
+template <class T>
+inline void Unk_Assign(T*& slot, T* p) {
+    if (p != nullptr)
+        Unk_CountOf(p)->vf2();
+    T* old = slot;
+    slot = p;
+    if (old != nullptr)
+        Unk_CountOf(old)->vf3();
+}
 // 0x7100abf2d0
-bool Unk_abf2d0(Unk_abf2c0* a0, Unk_239a418_Ref<Unk_239a418_Handle> a1, Unk_239a418_Ref<Unk_239a418_Handle> a2, bool a3) {
+bool Unk_abf2d0(Unk_abf2c0* a0,
+                Unk_239a418_Ref<Unk_239a418_Handle> a1,
+                Unk_239a418_Ref<Unk_239a418_Handle> a2,
+                bool a3) {
     Unk_abf2d0_Self* self = reinterpret_cast<Unk_abf2d0_Self*>(a0);
-    if (self->field_68 == 5 || self->field_90 != 0)
+    if (self->field_68 == 5)
+        return false;
+    if (self->field_90 != 0)
         return false;
     if (self->field_68 == 0)
         self->field_68 = 1;
     if (self->field_70 != nullptr)
-        reinterpret_cast<Unk_abf2d0_Ref&>(self->field_78) = reinterpret_cast<Unk_abf2d0_Ref&>(a1);
+        Unk_Assign(self->field_78, reinterpret_cast<Unk_abf2d0_Self_70*>(a1.m_ptr));
     else
-        reinterpret_cast<Unk_abf2d0_Ref&>(self->field_70) = reinterpret_cast<Unk_abf2d0_Ref&>(a1);
-    reinterpret_cast<Unk_abf2d0_Ref&>(self->field_80) = reinterpret_cast<Unk_abf2d0_Ref&>(a2);
+        Unk_Assign(self->field_70, reinterpret_cast<Unk_abf2d0_Self_70*>(a1.m_ptr));
+    Unk_Assign(self->field_80, reinterpret_cast<Unk_abf2d0_Self_70*>(a2.m_ptr));
     self->field_91 = a3;
     self->field_92 = false;
     return true;
