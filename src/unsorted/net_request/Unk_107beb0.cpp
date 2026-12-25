@@ -5,6 +5,7 @@
 // SearchCompetition, GetCompetition, GetRankMatchSetting, GetOrCreateStats,
 // GetStats, StartRound, EndRound, GetCompetitionRankingRank,
 // CheckConnectivity. Placeholder names: rename once the classes are known.
+#include "unsorted/net_request/Unk_23cd468.h"
 #include "unsorted/net_request/Unk_6ce3d0.h"
 
 class Unk_240d268 : public Unk_239a418 {
@@ -275,19 +276,6 @@ public:
     Unk_6ce3d0_Callable field_60;
 };
 PKMN_SIZE_ASSERT(Unk_240f050, 0xe0);
-
-void Unk_1083e90(void* self, void* begin, void* end);
-struct Unk_1081100_List {
-    Unk_1081100_List& operator=(const Unk_1081100_List& other) {
-        if (this != &other)
-            Unk_1083e90(this, other.field_0, other.field_8);
-        return *this;
-    }
-
-    void* field_0;
-    void* field_8;
-    void* field_10;
-};
 
 // The request.
 class Unk_240f100 : public Unk_239a418 {

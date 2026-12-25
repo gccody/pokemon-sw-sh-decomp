@@ -2896,25 +2896,3 @@ void Unk_23cd350::vf4() {}
 void Unk_23cd350::vf5() {
     ::operator delete(this);
 }
-
-class Unk_23cd468 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-};
-
-// 0x7100afa580
-void Unk_23cd468::vf1() {
-    Unk_15b6e10(this);
-}
-
-class Unk_23cd488 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-};
-
-// 0x7100afa590
-void Unk_23cd488::vf1() {
-    Unk_15b6e10(this);
-}
