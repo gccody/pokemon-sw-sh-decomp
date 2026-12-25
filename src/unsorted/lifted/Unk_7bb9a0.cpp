@@ -132,9 +132,10 @@ u32 Unk_7a21c0(void*);
 u32 Unk_7a7e60_getField120(const Unk_7a7e60*);
 u8 Unk_763de0_call(const Unk_763de0*);
 void Unk_763e20(void*, u32);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 void Unk_7a7d00(u64, u32, void*, bool);
-void Unk_1367510(Unk_239a418*, u16, u16);
+void Unk_1367510(Unk_2432458*, u16, u16);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_7a7ac0(void*, u64, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -197,12 +198,12 @@ bool Unk_7bb9a0(void* a0) {
     } else {
         Unk_763e20(r3, r2);
         self->field_90 = false;
-        if (Unk_1367a30(reinterpret_cast<Unk_239a418*>(p6.m_ptr), 0x469) > r2 &&
+        if (Unk_1367a30(reinterpret_cast<Unk_2432458*>(p6.m_ptr), 0x469) > r2 &&
             p5->field_2a == 0) {
             self->field_90 = true;
         }
         Unk_7a7d00(reinterpret_cast<u64>(p4), 0x469, r3, true);
-        Unk_1367510(reinterpret_cast<Unk_239a418*>(p6.m_ptr), 0x469, static_cast<u16>(r2));
+        Unk_1367510(reinterpret_cast<Unk_2432458*>(p6.m_ptr), 0x469, static_cast<u16>(r2));
         Unk_1315b90(self->field_88->field_5d8, 0, r2, 2, 0, 1);
         u8 v3 = self->field_9c;
         Unk_7bb9a0_Self_68* p11 = self->field_68;

@@ -106,7 +106,8 @@ struct Unk_23a8358 {
 u32 Unk_764b40(Unk_239a418*);
 void Unk_7a33c0(void*);
 void Unk_7a3180(void*, u32);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 u32 Unk_7a21c0(void*);
 void Unk_12ffe00(void*, void*, bool, u32);
 u32 Unk_d63270();
@@ -208,7 +209,7 @@ label6:;
                         }
                     label20:;
                         p9 = self->field_80;
-                        Unk_7a3180(p9, Unk_1367a30(reinterpret_cast<Unk_239a418*>(p8),
+                        Unk_7a3180(p9, Unk_1367a30(reinterpret_cast<Unk_2432458*>(p8),
                                                    static_cast<u16>(Unk_7a21c0(p9))));
                         if (p8 != nullptr) {
                         label21:;
@@ -248,7 +249,7 @@ label6:;
                     reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p12->field_48)->vf2();
                 }
                 p13 = self->field_80;
-                Unk_7a3180(p13, Unk_1367a30(reinterpret_cast<Unk_239a418*>(p12),
+                Unk_7a3180(p13, Unk_1367a30(reinterpret_cast<Unk_2432458*>(p12),
                                             static_cast<u16>(Unk_7a21c0(p13))));
                 if (p12 != nullptr) {
                     reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p12->field_48)->vf3();

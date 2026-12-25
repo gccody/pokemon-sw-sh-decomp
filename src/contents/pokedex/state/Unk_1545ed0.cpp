@@ -40,7 +40,8 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_1f8, 0x1f8);
 extern Unk_24ba4e0_Type* Unk_24ba4e0;
 struct Unk_13576f0;
 u32 Unk_13576f0_get(const Unk_13576f0* self);
-bool Unk_1367100(void* items, u16 item, u16 count, bool arg3);
+class Unk_2432458;
+bool Unk_1367100(Unk_2432458* items, u16 item, u16 count, bool arg3);
 
 inline u32 Unk_CatchSetting() {
     Unk_239a418_Ref<Unk_239a418> settings = Unk_24ba4e0->field_1f0;
@@ -48,7 +49,7 @@ inline u32 Unk_CatchSetting() {
 }
 inline bool Unk_AddItem(u16 item) {
     Unk_239a418_Ref<Unk_239a418> items = Unk_24ba4e0->field_1d8;
-    return Unk_1367100(items.m_ptr, item, 1, true);
+    return Unk_1367100(reinterpret_cast<Unk_2432458*>(items.m_ptr), item, 1, true);
 }
 
 inline Unk_239a418_Ref<Unk_239a418> Unk_MessageText(Unk_2449670* view,

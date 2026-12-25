@@ -25,10 +25,11 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_208, 0x208);
 extern Unk_24ba4e0_Type* Unk_24ba4e0;
 
 // The functions of the object at +0x1d8. They take the values as u16s.
-bool Unk_1367100(void* self, u16 arg1, u16 arg2, bool arg3);
-bool Unk_1367350(Unk_239a418* self, u16 arg1, u16 arg2);
-bool Unk_1367510(Unk_239a418* self, u16 arg1, u16 arg2);
-u32 Unk_1367a30(Unk_239a418* self, u16 arg1);
+class Unk_2432458;
+bool Unk_1367100(Unk_2432458* self, u16 arg1, u16 arg2, bool arg3);
+bool Unk_1367350(Unk_2432458* self, u16 arg1, u16 arg2);
+bool Unk_1367510(Unk_2432458* self, u16 arg1, u16 arg2);
+u32 Unk_1367a30(Unk_2432458* self, u16 arg1);
 
 // The functions of the object at +0x208: 0x710137bb10 sets the pair at +0x27c
 // (the value and 200, 100 or 250 for 0x4c, 0x4f and 0x4d; false for any other
@@ -53,7 +54,7 @@ s64 Unk_13e6570(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     u16 value = args->field_8;
     u16 arg = args->field_10;
     Unk_239a418_Ref2<Unk_239a418> object = Unk_24ba4e0->field_1d8;
-    return Unk_1367100(object.m_ptr, value, arg, 1);
+    return Unk_1367100(reinterpret_cast<Unk_2432458*>(object.m_ptr), value, arg, 1);
 }
 
 // 0x71013e6610
@@ -61,14 +62,14 @@ s64 Unk_13e6610(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     u16 value = args->field_8;
     u16 arg = args->field_10;
     Unk_239a418_Ref2<Unk_239a418> object = Unk_24ba4e0->field_1d8;
-    return Unk_1367510(object.m_ptr, value, arg);
+    return Unk_1367510(reinterpret_cast<Unk_2432458*>(object.m_ptr), value, arg);
 }
 
 // 0x71013e66a0
 s64 Unk_13e66a0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     u16 value = args->field_8;
     Unk_239a418_Ref2<Unk_239a418> object = Unk_24ba4e0->field_1d8;
-    return Unk_1367a30(object.m_ptr, value);
+    return Unk_1367a30(reinterpret_cast<Unk_2432458*>(object.m_ptr), value);
 }
 
 // 0x71013e6730
@@ -76,7 +77,7 @@ s64 Unk_13e6730(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     u16 value = args->field_8;
     u16 arg = args->field_10;
     Unk_239a418_Ref2<Unk_239a418> object = Unk_24ba4e0->field_1d8;
-    return Unk_1367350(object.m_ptr, value, arg);
+    return Unk_1367350(reinterpret_cast<Unk_2432458*>(object.m_ptr), value, arg);
 }
 
 // 0x71013e67e0

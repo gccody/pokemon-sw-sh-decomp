@@ -34,15 +34,15 @@ void Unk_1366680() {
 
 // 0x71013667b0
 Unk_2432458::Unk_2432458() {
-    field_1358[0] = field_60.field_0;
-    field_1358[1] = field_60.field_f0;
-    field_1358[2] = field_60.field_168;
-    field_1358[3] = field_60.field_1b8;
-    field_1358[4] = field_60.field_2f8;
-    field_1358[5] = field_60.field_b90;
-    field_1358[6] = field_60.field_ed8;
-    field_1358[7] = field_60.field_1068;
-    field_1358[8] = field_60.field_11f8;
+    field_1358 = field_60.field_0;
+    field_1360 = field_60.field_f0;
+    field_1368 = field_60.field_168;
+    field_1370 = field_60.field_1b8;
+    field_1378 = field_60.field_2f8;
+    field_1380 = field_60.field_b90;
+    field_1388 = field_60.field_ed8;
+    field_1390 = field_60.field_1068;
+    field_1398 = field_60.field_11f8;
     Unk_2432458::vf13(nullptr);
 }
 
@@ -62,39 +62,39 @@ Unk_1366540_Entry* Unk_2432458::Unk_1366a40(s32 kind, u32* count) {
     switch (kind) {
         case 0:
             n = 60;
-            table = field_1358[0];
+            table = field_1358;
             break;
         case 1:
             n = 30;
-            table = field_1358[1];
+            table = field_1360;
             break;
         case 2:
             n = 20;
-            table = field_1358[2];
+            table = field_1368;
             break;
         case 3:
             n = 80;
-            table = field_1358[3];
+            table = field_1370;
             break;
         case 4:
             n = 550;
-            table = field_1358[4];
+            table = field_1378;
             break;
         case 5:
             n = 210;
-            table = field_1358[5];
+            table = field_1380;
             break;
         case 6:
             n = 100;
-            table = field_1358[6];
+            table = field_1388;
             break;
         case 7:
             n = 100;
-            table = field_1358[7];
+            table = field_1390;
             break;
         case 8:
             n = 64;
-            table = field_1358[8];
+            table = field_1398;
             break;
         default:
             n = 0;

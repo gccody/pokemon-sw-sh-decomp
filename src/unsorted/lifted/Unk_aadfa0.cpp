@@ -54,7 +54,8 @@ struct Unk_24ba4e0_Data_0_1d8 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1d8, field_48, 0x48);
 void* Unk_aac6c0(void*, u32, u32, u32);
 u32 Unk_762d70_call(const Unk_762d70*);
-void Unk_1367100(void*, u16, u16, bool);
+class Unk_2432458;
+void Unk_1367100(Unk_2432458*, u16, u16, bool);
 bool Unk_aae0a0(void*, void*, u32);
 void* Unk_762d90_call(const Unk_762d90*, u16);
 void Unk_aae190(void*, u32, u32, u32);
@@ -66,10 +67,11 @@ bool Unk_aadfa0(void* a0, u32 a1, u32 a2, u32 a3) {
     if (r0 != nullptr) {
         u32 r1 = Unk_762d70_call(static_cast<const Unk_762d70*>(r0));
         if (static_cast<bool>(static_cast<u16>(r1))) {
-            Unk_1367100(Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>(
-                            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
-                                Unk_24ba4e0->field_1d8))
-                            .m_ptr,
+            Unk_1367100(reinterpret_cast<Unk_2432458*>(
+                            Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>(
+                                reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
+                                    Unk_24ba4e0->field_1d8))
+                                .m_ptr),
                         static_cast<u16>(r1), 1, true);
             bool r2 = Unk_aae0a0(Unk_762d90_call(static_cast<const Unk_762d90*>(r0), 0), r0, 0);
             Unk_aae190(a0, a1, a2, a3);

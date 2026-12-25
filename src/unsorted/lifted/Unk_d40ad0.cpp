@@ -394,7 +394,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 extern u32 Unk_2771620;
 bool Unk_cf2010(void*);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 Unk_969be0_Result* Unk_969be0(void*, void*);
 bool Unk_135a1a0(Unk_239a418*, u64);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -498,9 +499,9 @@ u32 Unk_d40e20(void* a0) {
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf2();
     }
-    u32 r0 = Unk_1367a30(reinterpret_cast<Unk_239a418*>(p0), 0x439);
+    u32 r0 = Unk_1367a30(reinterpret_cast<Unk_2432458*>(p0), 0x439);
     u32 v1;
-    if ((Unk_1367a30(reinterpret_cast<Unk_239a418*>(p0), 0x4f2) | r0) != 0) {
+    if ((Unk_1367a30(reinterpret_cast<Unk_2432458*>(p0), 0x4f2) | r0) != 0) {
         Unk_d40e20_S0 l0;
         if (Unk_969be0(Unk_27d6158, &l0)->field_488 != 0) {
             Unk_24ba5a8_Data_0_90* p1 = Unk_24ba5a8->field_90;

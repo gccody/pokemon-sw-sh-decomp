@@ -355,7 +355,8 @@ void Unk_7aa1a0(void*);
 void Unk_7aa190(void*);
 u32 Unk_7a2250(void*);
 void Unk_7a1c30(void*);
-void Unk_1367510(Unk_239a418*, u16, u16);
+class Unk_2432458;
+void Unk_1367510(Unk_2432458*, u16, u16);
 void Unk_7aab50(void*);
 void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
@@ -562,7 +563,7 @@ void Unk_7ba920(void* a0) {
     if (p2 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p2->field_48)->vf2();
     }
-    Unk_1367510(reinterpret_cast<Unk_239a418*>(p2), static_cast<u16>(Unk_7a21c0(self->field_88)),
+    Unk_1367510(reinterpret_cast<Unk_2432458*>(p2), static_cast<u16>(Unk_7a21c0(self->field_88)),
                 static_cast<u16>(self->field_90->field_640));
     Unk_7aab50(self->field_90);
     self->field_88->field_5cc = 0;

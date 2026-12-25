@@ -132,7 +132,8 @@ void Unk_79eb80(void*, u32);
 void Unk_7863b0(Unk_7863b0_Accessor*, u32);
 u32 Unk_7a21c0(void*);
 s32 Unk_786420(const Unk_7863b0_Accessor*, u32);
-u32 Unk_1367a30(Unk_239a418*, u16);
+class Unk_2432458;
+u32 Unk_1367a30(Unk_2432458*, u16);
 void Unk_7aa720(void*);
 void Unk_7a0940(void*, bool);
 void Unk_14e1a00(void*, bool);
@@ -174,7 +175,7 @@ void Unk_7ba2d0(void* a0) {
                     reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(
                         p3->field_1d8));
                 Unk_7ba2d0_Self_88* p5 = self->field_88;
-                self->field_a0 = Unk_1367a30(reinterpret_cast<Unk_239a418*>(p4.m_ptr),
+                self->field_a0 = Unk_1367a30(reinterpret_cast<Unk_2432458*>(p4.m_ptr),
                                              static_cast<u16>(Unk_7a21c0(p5))) == 1;
                 Unk_7ba2d0_Self_90* p6 = self->field_90;
                 p6->field_640 = 1;

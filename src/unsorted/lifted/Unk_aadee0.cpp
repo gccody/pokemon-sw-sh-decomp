@@ -24,7 +24,8 @@ struct Unk_24ba4e0_Data_0_1d8 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1d8, field_48, 0x48);
 void* Unk_aac6c0(void*, u32, u32, u32);
 u16 Unk_762d70_call(const Unk_762d70*);
-bool Unk_1367350(Unk_239a418*, u16, u16);
+class Unk_2432458;
+bool Unk_1367350(Unk_2432458*, u16, u16);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100aadee0
@@ -40,7 +41,7 @@ bool Unk_aadee0(void* a0, u32 a1, u32 a2, u32 a3) {
     Unk_24ba4e0_Data_0_1d8* p0 = Unk_24ba4e0->field_1d8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf2();
-        bool r2 = Unk_1367350(reinterpret_cast<Unk_239a418*>(p0), r1, 1);
+        bool r2 = Unk_1367350(reinterpret_cast<Unk_2432458*>(p0), r1, 1);
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p0->field_48)->vf3();
         return r2;
     }
