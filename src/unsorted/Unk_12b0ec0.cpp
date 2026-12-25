@@ -18,6 +18,7 @@ struct Unk_e83850;
 void Unk_e83430_call(const Unk_e83430* self, void* key);
 void Unk_e83850_call(const Unk_e83850* self, void* key);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
+void Unk_14e1a00(void* pane, bool visible);
 void Unk_14ab040(u64 self, const u64& pane, bool visible);
 void Unk_12aff60(void* self);
 void Unk_14bbf30(void* self, void* pokemon, u32 arg2, u32 arg3, void* done);
@@ -42,6 +43,19 @@ struct Unk_PokeView {
 };
 PKMN_OFFSET_ASSERT(Unk_PokeView, field_4c8, 0x4c8);
 
+// The derived class that counts up to six (the buttons at +0x770 and +0x778
+// are for more and for less).
+struct Unk_CountView {
+    u8 _0[0x6e0];
+    s32 field_6e0;
+    u8 _6e4[0x8c];
+    void* field_770;
+    void* field_778;
+};
+PKMN_OFFSET_ASSERT(Unk_CountView, field_6e0, 0x6e0);
+PKMN_OFFSET_ASSERT(Unk_CountView, field_770, 0x770);
+PKMN_OFFSET_ASSERT(Unk_CountView, field_778, 0x778);
+
 // What these functions read of the derived classes.
 struct Unk_View : public Unk_242be70 {
     // Shows a text (the names' strings aren't in the executable) on a pane.
@@ -65,6 +79,10 @@ PKMN_OFFSET_ASSERT(Unk_View, field_6e8, 0x6e8);
 PKMN_OFFSET_ASSERT(Unk_View, field_830, 0x830);
 PKMN_OFFSET_ASSERT(Unk_View, field_838, 0x838);
 PKMN_OFFSET_ASSERT(Unk_View, field_840, 0x840);
+
+inline void Unk_SetVisible(Unk_View* self, u64 pane, bool visible) {
+    Unk_14ab040(reinterpret_cast<u64>(self->Unk_Parts().Get()), u64(pane), visible);
+}
 
 inline void Unk_Play(Unk_23f4760* player, const u64& anime) {
     Unk_e83430_call(reinterpret_cast<const Unk_e83430*>(player), const_cast<u64*>(&anime));
@@ -107,6 +125,25 @@ inline void Unk_SetPokemon(Unk_PokeIcon* icon, void* pokemon, Unk_c6e010_Callabl
 }
 
 }  // namespace
+
+// 0x71012aff60
+void Unk_12aff60(void* a0) {
+    Unk_View* self = static_cast<Unk_View*>(a0);
+    Unk_23d3240_Parts parts{};
+    for (s32 i = 0; i < 30; ++i) {
+        Unk_23d3240_Parts icon = Unk_23d3240_Sub(parts, Unk_23d3240_Numbered("L_icon_%02d", i));
+        Unk_e83930(&self->field_100, icon.Anime("lvup"), 0.0f);
+        Unk_Stop(&self->field_100, icon.Anime("lvup"));
+        Unk_e83930(&self->field_100, icon.Anime("add"), 0.0f);
+        Unk_Stop(&self->field_100, icon.Anime("add"));
+        Unk_e83930(&self->field_100, icon.Anime("add_effort"), 0.0f);
+        Unk_Stop(&self->field_100, icon.Anime("add_effort"));
+        Unk_e83930(&self->field_100, icon.Anime("effort"), 0.0f);
+        Unk_Stop(&self->field_100, icon.Anime("effort"));
+        Unk_Stop(&self->field_100, icon.Anime("emotion"));
+        Unk_Play(&self->field_100, icon.Anime("emotion_off"));
+    }
+}
 
 // 0x71012b07a0
 void Unk_12b07a0(void* a0, const Unk_239a418_Ref<Unk_239a418>* a1, s32 a2) {
@@ -202,6 +239,34 @@ void Unk_12b2070(void* a0) {
         self->Unk_SetText(icon.Pane("T_00"), 0x28629f26a53bc8f, 0);
         self->Unk_SetText(icon.Pane("T_effort_00"), 0x29a35f26a6479fd, 0);
     }
+}
+
+// 0x71012b32d0
+void Unk_12b32d0(void* a0, u32 a1) {
+    static constexpr u64 texts[] = {
+        0x2892ef26a55fae5, 0x2892df26a55f932, 0x2892ff26a55fc98, 0x28930f26a55fe4b,
+        0x28931f26a55fffe, 0x28932f26a5601b1, 0x28933f26a560364,
+    };
+    Unk_View* self = static_cast<Unk_View*>(a0);
+    Unk_CountView* view = static_cast<Unk_CountView*>(a0);
+    s32 count = a1;
+    view->field_6e0 = std::min(std::max(count, 0), 6);
+    if (view->field_6e0 == 0) {
+        Unk_14e1a00(view->field_778, false);
+        Unk_14e1a00(view->field_770, true);
+    } else if (view->field_6e0 == 6) {
+        Unk_14e1a00(view->field_778, true);
+        Unk_14e1a00(view->field_770, false);
+    } else {
+        Unk_14e1a00(view->field_778, true);
+        Unk_14e1a00(view->field_770, true);
+    }
+    Unk_SetVisible(self, 0xc0b802cc3afa6c58, std::max(count, 0) < 6);
+    Unk_SetVisible(self, 0xc0b803cc3afa6e0b, count > 0);
+    u64 text = 0;
+    if (view->field_6e0 >= 0 && view->field_6e0 < 7)
+        text = texts[view->field_6e0];
+    self->Unk_SetText(Unk_23d3240_Parts{}.Pane("T_pw_counter_00"), text, 0);
 }
 
 // 0x71012b52e0
