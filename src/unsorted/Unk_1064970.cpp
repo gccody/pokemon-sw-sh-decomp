@@ -7,8 +7,9 @@
 struct Unk_10783f0 {
     u8 _0[0x240];
 };
-void* Unk_10783f0_getField1e8Ptr(Unk_10783f0*);
-bool Unk_106dfe0(void*, void*);
+struct Unk_106dcb0_Return;
+Unk_106dcb0_Return* Unk_10783f0_getField1e8Ptr(Unk_10783f0*);
+bool Unk_106dfe0(const Unk_106dcb0_Return&, const Unk_106dcb0_Return&);
 
 struct Unk_1064970_Iterator {
     explicit Unk_1064970_Iterator(Unk_10783f0* record) : field_0(record) {}
@@ -62,7 +63,8 @@ Unk_1064970_Handle Unk_1064970(void* self, void* key) {
     Unk_1064970_Records& records = static_cast<Unk_1064970_Self*>(self)->field_a0;
     const Unk_1064970_Iterator it =
         Unk_1064970_FindIf(records.Unk_Begin(), records.Unk_End(), [key](Unk_10783f0& record) {
-            return Unk_106dfe0(Unk_10783f0_getField1e8Ptr(&record), key);
+            return Unk_106dfe0(*Unk_10783f0_getField1e8Ptr(&record),
+                               *static_cast<const Unk_106dcb0_Return*>(key));
         });
     return it == records.Unk_End() ? nullptr : &*it;
 }

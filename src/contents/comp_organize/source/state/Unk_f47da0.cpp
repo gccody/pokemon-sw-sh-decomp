@@ -35,6 +35,11 @@ Unk_23fdc28::~Unk_23fdc28() {}
 // 0x7100f48c70
 template Unk_23fdc28* Unk_New::Create<Unk_23fdc28>(Unk_239a418_Allocator*);
 
+// 0x7100f411d0: the state that shows it.
+template Unk_23fda38* Unk_New::Create<Unk_23fda38>(Unk_239a418_Allocator*,
+                                                   Unk_239a418_Ref<Unk_239a418>&&,
+                                                   Unk_239a418_Ref<Unk_239a418>&&);
+
 // Tail-called by slot 15. A placeholder.
 void Unk_6d7ac0(u64, u64, bool);
 

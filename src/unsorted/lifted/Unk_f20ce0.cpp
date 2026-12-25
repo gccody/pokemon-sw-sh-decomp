@@ -5,6 +5,7 @@
 
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
+class Unk_23fc910;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -55,7 +56,6 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 struct Unk_New {
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
-    void* Unk_f238d0(void*, void*, void*);
 };
 struct Unk_239a418;
 struct Unk_e7c160_New_Other {
@@ -95,21 +95,6 @@ inline Unk_239a418_Ref<T> Unk_e7c160_New(void* self) {
 template <typename T>
 inline Unk_239a418_Ref<Unk_239a418> Unk_e7c160_Next(void* self) {
     return Unk_e7c160_New<T>(self);
-}
-inline Unk_239a418_Ref<void> Unk_f238d0_Make(void* allocator,
-                                             Unk_239a418_Ref<Unk_239a418> a,
-                                             Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<void>(static_cast<void*>(Unk_New().Unk_f238d0(allocator, &a, &b)));
-}
-inline Unk_239a418_Ref<void> Unk_f238d0_From(void* allocator, Unk_e7c160_New_Self* self) {
-    Unk_239a418_Ref<void> made = Unk_f238d0_Make(allocator, self->vf2(), Unk_e7c160_New_Get(self));
-    return static_cast<Unk_239a418_Ref<void>&&>(made);
-}
-inline Unk_239a418_Ref<void> Unk_f238d0_New(void* self) {
-    return Unk_f238d0_From(Unk_e7c160(self), static_cast<Unk_e7c160_New_Self*>(self));
-}
-inline Unk_239a418_Ref<Unk_239a418> Unk_f238d0_Next(void* self) {
-    return Unk_f238d0_New(self);
 }
 struct Unk_23fd150;
 struct Unk_f20ce0_Return {
@@ -225,7 +210,7 @@ Unk_f20ce0_Return Unk_f20ce0(void* a0) {
         Unk_23fd150* r0 = Unk_e7c160_New<Unk_23fd150>(self).Release();
         p0 = r0;
     } else {
-        void* r1 = Unk_f238d0_New(self).Release();
+        void* r1 = Unk_e7c160_New<Unk_23fc910>(self).Release();
         p0 = static_cast<Unk_23fd150*>(r1);
     }
     result.field_0 = p0;
@@ -251,7 +236,7 @@ Unk_f21080_Return Unk_f21080(void* a0, void* a1) {
     u32 v0 = p1->field_80;
     Unk_23fc7a8* p2;
     if (v0 == 0) {
-        void* r1 = Unk_f238d0_New(a0).Release();
+        void* r1 = Unk_e7c160_New<Unk_23fc910>(a0).Release();
         p2 = static_cast<Unk_23fc7a8*>(r1);
     } else {
         if (v0 != 5) {
@@ -288,7 +273,7 @@ Unk_f21290_Return Unk_f21290(void* a0, void* a1) {
     if (p1->field_80 != 0) {
         return result;
     }
-    void* r1 = Unk_f238d0_New(a0).Release();
+    void* r1 = Unk_e7c160_New<Unk_23fc910>(a0).Release();
     Unk_f21290_Return_0* p2 = result.field_0;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_f21290_Return_0_48*>(&p2->field_48)->vf3();

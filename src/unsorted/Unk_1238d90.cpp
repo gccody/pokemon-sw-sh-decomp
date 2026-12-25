@@ -567,15 +567,13 @@ Unk_239a418_Ref<Unk_239a418> Unk_2425200::vf8() {
 }
 
 // 0x710123b260
-// NON_MATCHING: field_70 is loaded again after it's stored (one instruction
-// more). With the reference the other vf8s take first it isn't, but then not
-// after the copy of field_78 either, where the original does.
 Unk_239a418_Ref<Unk_239a418> Unk_2425410::vf8() {
     if (Unk_123b760(this, "OnMessageClosed") && !Unk_IsClosing(field_70)) {
-        if (field_78.m_ptr)
-            field_70 = field_78;
-        else
+        if (!field_78.m_ptr) {
             Unk_Assign(field_70, Unk_123a7d0_Made(field_8));
+            return Unk_GetNext();
+        }
+        field_70 = field_78;
     }
     return Unk_GetNext();
 }

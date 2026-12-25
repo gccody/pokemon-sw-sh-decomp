@@ -160,6 +160,8 @@ bool Unk_106e890(const Unk_106e890_Value& a, const Unk_106e890_Value& b);
 bool Unk_1075f10(const Unk_1075f10_Value& a, const Unk_1075f10_Value& b);
 bool Unk_106fc70(const Unk_106fa30_Return& a, const Unk_106fa30_Return& b);
 bool Unk_106dd10(const Unk_106dcb0_Return& a, const Unk_106dcb0_Return& b);
+// As Unk_106dd10, without the last field.
+bool Unk_106dfe0(const Unk_106dcb0_Return& a, const Unk_106dcb0_Return& b);
 
 inline bool operator==(const Unk_1048190_Return& a, const Unk_1048190_Return& b) {
     return Unk_10482f0(a, b);
