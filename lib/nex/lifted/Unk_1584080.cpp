@@ -60,7 +60,10 @@ struct Unk_244bae8 {
     Unk_244bae8() {}
 };
 void Unk_15b9390(void*);
-void Unk_107ab40(void*);
+class Unk_240d0f8 {
+public:
+    ~Unk_240d0f8();
+};
 
 // 0x7101584080
 void Unk_1584080(void* a0) {
@@ -78,7 +81,7 @@ void Unk_1584080(void* a0) {
         Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     reinterpret_cast<nn::nex::_DDL_DataStoreReqPostInfo*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_2f0)->~_DDL_DataStoreReqPostInfo();
-    Unk_107ab40(static_cast<nn::nex::StepSequenceJob*>(a0)->field_1b8);
+    reinterpret_cast<Unk_240d0f8*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_1b8)->~Unk_240d0f8();
     reinterpret_cast<nn::nex::ProtocolCallContext*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_f8)->~ProtocolCallContext();
     static_cast<nn::nex::StepSequenceJob*>(a0)->~StepSequenceJob();
 }

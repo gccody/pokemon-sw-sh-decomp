@@ -4,24 +4,7 @@
 // with the class on it, Unk_2410040 (src/unsorted/virtual/Unk_109ef80.cpp
 // writes the accessors their vtables share, under Unk_2410040's name).
 // Placeholder classes, named after their vtables.
-#include <atomic>
-
-#include <types.h>
-
-#include "gflib3/Unk_239a418.h"
-
-// Stands for the interface at +0x60: only its vptr's place matters here.
-class Unk_109f300_Interface {
-public:
-    virtual void vf0();
-};
-
-// src/gflib3/Unk_New.h, instantiated in src/gflib3/families/Unk_1085320.cpp
-// (declared here: its inline body would be inlined).
-struct Unk_New {
-    template <class T, class... Args>
-    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
-};
+#include "unsorted/net_request/Unk_109f300.h"
 
 // What the object heard: whether it's done, and whether it went well. The step
 // reads it whole (one 16-bit load), as a getter's return value.
@@ -58,45 +41,6 @@ static_assert(sizeof(Unk_240ff08) == 0x78, "Unk_240ff08");
 // (0x710109f1c0, 0x710109f250) and +0x50 (0x710109f300, 0x710109f390) come
 // from here; the D0 deletes nothing (the family's operator delete is empty).
 Unk_240ff08::~Unk_240ff08() {}
-
-// The object a weak handle refers to (src/gflib3/Unk_Lock.h, instantiated in
-// src/unsorted/locks/Unk_109f670.cpp).
-template <class T>
-Unk_239a418_Ref<T> Unk_Lock(Unk_239a418_Handle* handle);
-
-// An object it doesn't keep alive: the handle it counts in, and the object.
-// Null once the handle's count is down to zero.
-template <class T>
-struct Unk_109f300_Weak {
-    T* Get() const {
-        if (m_handle.m_ptr == nullptr)
-            return nullptr;
-        if (m_handle.m_ptr->field_54.load() == 0)
-            return nullptr;
-        return m_ptr;
-    }
-
-    Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
-    T* m_ptr;
-};
-
-// A flag the listener may set, cleared when it goes.
-struct Unk_109f300_Flag {
-    Unk_109f300_Flag() : m_set(false) {}
-    ~Unk_109f300_Flag() {
-        if (m_set)
-            m_set = false;
-    }
-
-    bool m_set;
-};
-
-// What a step tells when it's done (vf0 or vf1).
-class Unk_109f300_Listener {
-public:
-    virtual void vf0();
-    virtual void vf1(Unk_109f300_Flag flag);
-};
 
 // What the step's handle at +0x28 refers to: the allocator the object is made
 // from, and the value the request is given.

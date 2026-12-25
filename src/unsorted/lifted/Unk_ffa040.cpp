@@ -173,3 +173,52 @@ bool Unk_ffa040(void* a0) {
     }
     return v0;
 }
+
+struct Unk_ffaf80;
+struct Unk_ffafc0;
+struct Unk_ffafc0_arg1;
+struct Unk_ffaff0;
+struct Unk_ffaff0_arg1;
+struct Unk_ffb050;
+struct Unk_ffb090;
+struct Unk_ffb090_arg1;
+struct Unk_ffb0c0;
+struct Unk_ffb0c0_arg1;
+struct Unk_ffa300_Self_58;
+struct Unk_ffa300_Self {
+    u64 _0[0xb];
+    Unk_ffa300_Self_58* field_58;
+};
+struct Unk_ffa300_Self_58 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+bool Unk_10ab170(const Unk_6ce3d0_Callable&, const Unk_6ce3d0_Callable&);
+void Unk_ffaf40(void*) __attribute__((visibility("hidden")));
+void Unk_ffaf80_call(Unk_ffaf80*) __attribute__((visibility("hidden")));
+void Unk_ffafc0_call(const Unk_ffafc0*, Unk_ffafc0_arg1*) __attribute__((visibility("hidden")));
+void Unk_ffaff0_call(const Unk_ffaff0*, Unk_ffaff0_arg1*) __attribute__((visibility("hidden")));
+void Unk_ffb020(void*) __attribute__((visibility("hidden")));
+void Unk_ffb050_call(Unk_ffb050*) __attribute__((visibility("hidden")));
+void Unk_ffb090_call(const Unk_ffb090*, Unk_ffb090_arg1*) __attribute__((visibility("hidden")));
+void Unk_ffb0c0_call(const Unk_ffb0c0*, Unk_ffb0c0_arg1*) __attribute__((visibility("hidden")));
+
+// 0x7100ffa300
+bool Unk_ffa300(void* a0) {
+    Unk_ffa300_Self* self = static_cast<Unk_ffa300_Self*>(a0);
+    bool r0;
+    {
+        Unk_239a418_Ref<Unk_ffa300_Self_58> p0(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_ffa300_Self_58>&>(self->field_58));
+        r0 = Unk_10ab170(
+            *reinterpret_cast<const Unk_6ce3d0_Callable*>(Unk_Temporary(Unk_23d4470_Callable(
+                &Unk_ffaf40, &Unk_ffaf80_call, &Unk_ffafc0_call, &Unk_ffaff0_call,
+                Unk_Captures<Unk_ffa300_Self*, const Unk_239a418_Ref<Unk_ffa300_Self_58>>{
+                    self, Unk_239a418_Ref<Unk_ffa300_Self_58>(p0.m_ptr)}))),
+            *reinterpret_cast<const Unk_6ce3d0_Callable*>(Unk_Temporary(Unk_23d4470_Callable(
+                &Unk_ffb020, &Unk_ffb050_call, &Unk_ffb090_call, &Unk_ffb0c0_call,
+                Unk_Captures<Unk_ffa300_Self*, const Unk_239a418_Ref<Unk_ffa300_Self_58>>{
+                    self, Unk_239a418_Ref<Unk_ffa300_Self_58>(p0.m_ptr)}))));
+    }
+    return r0;
+}

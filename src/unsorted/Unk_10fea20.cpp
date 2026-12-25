@@ -1,7 +1,6 @@
 // Scope: common
-#include <types.h>
-#include <new>
-
+#include <list>
+#include <memory>
 #include <new>
 
 #include <types.h>
@@ -497,4 +496,40 @@ void Unk_10fea20(void* a0, void* a1) {
     p2->field_8 = r0;
     p0->field_0 = r0;
     ++p0->field_10;
+}
+
+// What frees the lists: gives them back to the allocator, with the size and
+// alignment they were allocated with.
+struct Unk_10feb60_Deleter {
+    template <class T>
+    void operator()(T* object) const;
+
+    void* field_0;
+    u64 field_8;
+    u64 field_10;
+};
+// The messages' base: only its destructor is used here.
+class Unk_10feb60_Message {
+public:
+    virtual ~Unk_10feb60_Message();
+
+    u64 field_8[14];
+};
+typedef std::list<Unk_10feb60_Message, nn::nex::MemAllocator<Unk_10feb60_Message>> Unk_10feb60_List;
+struct Unk_10feb60_Self {
+    u8 _0[0x10];
+    // The messages that are being handled, and the ones that arrive.
+    std::unique_ptr<Unk_10feb60_List, Unk_10feb60_Deleter> field_10;
+    std::unique_ptr<Unk_10feb60_List, Unk_10feb60_Deleter> field_30;
+};
+PKMN_OFFSET_ASSERT(Unk_10feb60_Self, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_10feb60_Self, field_30, 0x30);
+
+// 0x71010feb60: drops the messages that were handled and takes the new ones.
+Unk_10feb60_List* Unk_10feb60(void* a0) {
+    Unk_10feb60_Self* self = static_cast<Unk_10feb60_Self*>(a0);
+    Unk_ScopedCoreLock lock;
+    self->field_10->clear();
+    std::swap(self->field_10, self->field_30);
+    return self->field_10.get();
 }

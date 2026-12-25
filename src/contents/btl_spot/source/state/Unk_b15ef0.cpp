@@ -14,6 +14,7 @@
 #include <types.h>
 
 #include "unsorted/Unk_23f43c8.h"
+#include "unsorted/net_request/Unk_b07bb0.h"
 
 // A value that may be there: a flag, then the value. Going clears the flag.
 template <class T>
@@ -43,43 +44,6 @@ public:
         T m_value;
     };
 };
-
-void Unk_15b9390(void* p);
-void* Unk_15b9340(size_t size);
-
-namespace nn {
-namespace nex {
-
-// NEX's allocator and vector, as lib/nex/include/nn/nex/qVector.h declares
-// them (src/ doesn't have NEX's include path): freed through 0x71015b9390.
-template <class T>
-class MemAllocator {
-public:
-    typedef T value_type;
-    MemAllocator() {}
-    template <class U>
-    MemAllocator(const MemAllocator<U>&) {}
-    T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(p); }
-    template <class U, class... Args>
-    void construct(U* p, Args&&... args) {
-        ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
-    }
-    template <class U>
-    bool operator==(const MemAllocator<U>&) const {
-        return true;
-    }
-    template <class U>
-    bool operator!=(const MemAllocator<U>&) const {
-        return false;
-    }
-};
-
-template <class T>
-class qVector : public std::vector<T, MemAllocator<T>> {};
-
-}  // namespace nex
-}  // namespace nn
 
 // A time as NEX packs it (seconds, minutes, hours, day, month and year in
 // bit fields of a u64).
@@ -118,10 +82,6 @@ PKMN_OFFSET_ASSERT(Unk_b077d0_Arg, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_b077d0_Arg, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_b077d0_Arg, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_b077d0_Arg, field_90, 0x90);
-
-// 0x7100b07bb0: the vector takes the bytes of [first, last) (the vector's
-// assign; its iterators are passed by reference).
-void Unk_b07bb0(nn::nex::qVector<u8>* self, const u8* const& first, const u8* const& last);
 
 // What 0x7100b077d0 makes from the callable's argument (0x850 bytes): values
 // (the first four aren't initialised: they're always set), then up to 0x800
@@ -182,7 +142,7 @@ Unk_b077d0_Result Unk_b077d0(const void* arg_) {
     result.field_38 = Unk_15b8140(&arg.field_20);
     result.field_40 = Unk_15b8140(&arg.field_28);
     nn::nex::qVector<u8> bytes;
-    Unk_b07bb0(&bytes, &*arg.field_70.begin(), &*arg.field_70.end());
+    Unk_b07bb0_Copy(bytes, arg.field_70);
     size_t size = bytes.size();
     if (size != 0) {
         std::memcpy(result.field_48, bytes.data(), size);

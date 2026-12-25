@@ -6,52 +6,10 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/net_request/Unk_b07bb0.h"
 
 template <class T>
 Unk_239a418_Ref<T> Unk_Lock(Unk_239a418_Handle* handle);
-
-void Unk_15b9390(void* p);
-void* Unk_15b9340(size_t size);
-
-namespace nn {
-namespace nex {
-
-// NEX's allocator and vector, as lib/nex/include/nn/nex/qVector.h declares
-// them (src/ doesn't have NEX's include path): freed through 0x71015b9390.
-template <class T>
-class MemAllocator {
-public:
-    typedef T value_type;
-    MemAllocator() {}
-    template <class U>
-    MemAllocator(const MemAllocator<U>&) {}
-    T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(p); }
-    template <class U, class... Args>
-    void construct(U* p, Args&&... args) {
-        ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
-    }
-    template <class U>
-    bool operator==(const MemAllocator<U>&) const {
-        return true;
-    }
-    template <class U>
-    bool operator!=(const MemAllocator<U>&) const {
-        return false;
-    }
-};
-
-template <class T>
-class qVector : public std::vector<T, MemAllocator<T>> {};
-
-}  // namespace nex
-}  // namespace nn
-
-// The vector takes the bytes of [first, last).
-void Unk_b07bb0(nn::nex::qVector<u8>* self, const u8* const& first, const u8* const& last);
-inline void Unk_10dacc0_Copy(nn::nex::qVector<u8>& self, const nn::nex::qVector<u8>& other) {
-    Unk_b07bb0(&self, &*other.begin(), &*other.end());
-}
 
 // What frees the owned bytes: gives them back to the allocator, with the size
 // and alignment they were allocated with.
@@ -115,7 +73,7 @@ PKMN_OFFSET_ASSERT(Unk_2415538, field_70, 0x70);
 void Unk_2415538::vf7(const Unk_10dacc0_Arg* arg) {
     Unk_239a418_Ref<Unk_2414f88> target = Unk_Target();
     nn::nex::qVector<u8> bytes;
-    Unk_10dacc0_Copy(bytes, arg->field_50);
+    Unk_b07bb0_Copy(bytes, arg->field_50);
     u64 size = bytes.size();
     if (size != 0) {
         Unk_239a418_Allocator* allocator = target.m_ptr->field_60;
