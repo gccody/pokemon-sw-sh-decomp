@@ -55,6 +55,16 @@ public:
         field_10 = reinterpret_cast<Copy>(copy);
         field_18 = reinterpret_cast<u64>(move);
     }
+    // The same with a function object that's kept elsewhere too: copied in place.
+    template <class I, class D, class C, class M, class F>
+    Unk_6ce3d0_Callable(I invoke, D dispose, C copy, M move, const F& function)
+        : field_0(0), field_8(nullptr), field_10(nullptr), field_18(0) {
+        ::new (static_cast<void*>(field_20)) F(function);
+        field_0 = reinterpret_cast<u64>(invoke);
+        field_8 = reinterpret_cast<Dispose>(dispose);
+        field_10 = reinterpret_cast<Copy>(copy);
+        field_18 = reinterpret_cast<u64>(move);
+    }
     Unk_6ce3d0_Callable(const Unk_6ce3d0_Callable& other) {
         *reinterpret_cast<Words*>(this) = Words();
         if (Copy copy = other.field_10) {
