@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include <pia/JointSessionJob.h>
 #include <pia/common/Unk_165e060.h>
 struct Unk_16a7cc0;
 struct Unk_16a8390;
@@ -63,7 +64,6 @@ void Unk_16f8540(void*);
 nn::pia::Unk_165e060 Unk_16a77c0(Unk_16a8390*);
 bool Unk_17255e0(void*);
 void Unk_16a7cc0_set(Unk_16a7cc0*, bool);
-void Unk_1725e40(void*);
 void Unk_16dba70(void*);
 void Unk_16f8680(void*);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
@@ -138,7 +138,7 @@ u64 Unk_1703f90(void* a0) {
                     }
                     void* p12 = Unk_27fb2d8;
                     Unk_16a7cc0_set(static_cast<Unk_16a7cc0*>(p12), false);
-                    Unk_1725e40(self);
+                    reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
                     return 1;
                 }
                 Unk_27fc0a8_Data_0* p13 = Unk_27fc0a8;

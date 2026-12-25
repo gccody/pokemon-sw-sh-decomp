@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include <pia/JointSessionJob.h>
 #include <pia/common/Unk_165e060.h>
 struct Unk_16a7cc0;
 struct Unk_16a8390;
@@ -72,7 +73,6 @@ struct Unk_27fa890_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27fa890_Data_0, field_30, 0x30);
 nn::pia::Unk_165e060 Unk_16a77c0(Unk_16a8390*);
-void Unk_1725e40(void*);
 u32 Unk_172be20(void*);
 void Unk_1725280(void*);
 void Unk_16a7cc0_set(Unk_16a7cc0*, bool);
@@ -93,10 +93,10 @@ u64 Unk_16f74f0(void* a0) {
         if (p1 != nullptr) {
             p1->Unk_1655220(nn::pia::Unk_165e060Value<0x8c56>());
             self->field_58 = nullptr;
-            Unk_1725e40(self);
+            reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
             return 1;
         }
-        Unk_1725e40(self);
+        reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
         return 1;
     }
     Unk_27fc0a8_Data_0* p2 = Unk_27fc0a8;
@@ -105,10 +105,10 @@ u64 Unk_16f74f0(void* a0) {
         if (p3 != nullptr) {
             p3->Unk_1655220(nn::pia::Unk_165e060Value<0xc406>());
             self->field_58 = nullptr;
-            Unk_1725e40(self);
+            reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
             return 1;
         }
-        Unk_1725e40(self);
+        reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
         return 1;
     }
     Unk_27fc0a8_Data_0* p4 = Unk_27fc0a8;
@@ -117,10 +117,10 @@ u64 Unk_16f74f0(void* a0) {
         if (p5 != nullptr) {
             p5->Unk_1655220(nn::pia::Unk_165e060Value<0xa471>());
             self->field_58 = nullptr;
-            Unk_1725e40(self);
+            reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
             return 1;
         }
-        Unk_1725e40(self);
+        reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
         return 1;
     }
     Unk_27fc0a8_Data_0* p6 = Unk_27fc0a8;
@@ -129,10 +129,10 @@ u64 Unk_16f74f0(void* a0) {
         if (p7 != nullptr) {
             p7->Unk_1655220(nn::pia::Unk_165e060Value<0xc420>());
             self->field_58 = nullptr;
-            Unk_1725e40(self);
+            reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
             return 1;
         }
-        Unk_1725e40(self);
+        reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
         return 1;
     }
     Unk_27fc0a8_Data_0* p8 = Unk_27fc0a8;
@@ -141,10 +141,10 @@ u64 Unk_16f74f0(void* a0) {
         if (p9 != nullptr) {
             p9->Unk_1655220(nn::pia::Unk_165e060Value<0xc421>());
             self->field_58 = nullptr;
-            Unk_1725e40(self);
+            reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
             return 1;
         }
-        Unk_1725e40(self);
+        reinterpret_cast<nn::pia::session::JointSessionJob*>(self)->Unk_1725e40();
         return 1;
     }
     Unk_1725280(self);

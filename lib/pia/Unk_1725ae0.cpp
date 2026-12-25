@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include <pia/JointSessionJob.h>
 #include <pia/common/Unk_165e060.h>
 struct Unk_16a8390;
 namespace nn { namespace pia { namespace common { struct Unk_16c1200; } } }
@@ -51,13 +52,14 @@ static inline bool Unk_Contains(Unk_1725ae0_Self* self, const u64& id) {
 }
 
 // 0x7101725ae0
-void Unk_1725ae0(Unk_1725ae0_Self* a0) {
+void nn::pia::session::JointSessionJob::Unk_1725ae0() {
+    auto* self = reinterpret_cast<Unk_1725ae0_Self*>(this);
     nn::pia::common::Unk_16c1200* stations = Unk_16a8390_get(static_cast<const Unk_16a8390*>(Unk_27fb2d8));
     nn::pia::common::Unk_1734ed0* p1 = Unk_27fc0a8->field_b8;
     u64 ids[0x10];
     u16 count = 0;
     for (nn::pia::common::Unk_16c1200* p = stations->field_8; p != stations; p = p->field_8) {
-        if (Unk_Contains(a0, p->field_10)) {
+        if (Unk_Contains(self, p->field_10)) {
             continue;
         }
         if (!p1->Unk_1735640(p->field_10)) {
