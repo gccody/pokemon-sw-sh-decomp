@@ -5,7 +5,8 @@
 
 struct Unk_239a418;
 struct Unk_5cfaf0_Name;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -29,7 +30,8 @@ PKMN_OFFSET_ASSERT(Unk_f57880_Local40, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_f57880_Local40, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_f57880_Local40, field_18, 0x18);
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
 };
 struct Unk_23f6118 {
     void Unk_eb7570(u32, u32, const Unk_239a418_Ref<Unk_239a418>&);
@@ -81,9 +83,9 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 void Unk_eb75e0(u64);
 Unk_f57880_Local48 Unk_f43ab0(void*, u32);

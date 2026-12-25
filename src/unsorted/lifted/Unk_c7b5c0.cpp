@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -21,7 +21,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -40,7 +41,10 @@ struct Unk_8a9570_Name : Unk_5cfaf0_Name {
         return s_default;
     }
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_c7b5c0_Return_18;
 struct Unk_c7b5c0_Return {
     u64 field_0;

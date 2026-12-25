@@ -7,7 +7,8 @@ struct Unk_239a418_Allocator;
 struct Unk_242cc00;
 struct Unk_242cd18;
 struct Unk_242ce00;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -46,7 +47,8 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_239a418;
 struct Unk_e7c160_New_Other {
@@ -66,13 +68,17 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_e7c160_New_Get(Unk_e7c160_New_Self* self
     return self->field_2c8->vf2();
 }
 template <typename T>
-inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator, Unk_239a418_Ref<Unk_239a418> a, Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<T>(Unk_New().Create<T>(
-        static_cast<Unk_239a418_Allocator*>(allocator), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
+inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator,
+                                              Unk_239a418_Ref<Unk_239a418> a,
+                                              Unk_239a418_Ref<Unk_239a418> b) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
 }
 template <typename T>
 inline Unk_239a418_Ref<T> Unk_e7c160_New_From(void* allocator, Unk_e7c160_New_Self* self) {
-    Unk_239a418_Ref<T> made = Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
+    Unk_239a418_Ref<T> made =
+        Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
     return static_cast<Unk_239a418_Ref<T>&&>(made);
 }
 template <typename T>

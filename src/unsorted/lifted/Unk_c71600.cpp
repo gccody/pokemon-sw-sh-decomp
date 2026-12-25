@@ -81,7 +81,7 @@ u64 Unk_c71600(void* a0) {
     p1 = Unk_24ba4e0->field_1b8;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1b8_48*>(&p1->field_48)->vf2();
-        label0:;
+    label0:;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf3();
         }
@@ -98,7 +98,7 @@ u64 Unk_c71600(void* a0) {
                         v3 = p4->field_8;
                         v4 = v1;
                         v5 = v3;
-                        label1:;
+                    label1:;
                         if (p3 == p4 + 1) {
                             v6 = v4;
                             break;

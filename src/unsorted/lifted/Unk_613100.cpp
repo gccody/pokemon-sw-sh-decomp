@@ -1,15 +1,18 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_cfa610_Model;
 template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_613100_Self_1b0 {
     u64 _0[0x27];
     u32 field_138;
@@ -72,7 +75,8 @@ extern u64 Unk_24ba120;
 // 0x7100613100
 void Unk_613100(void* a0) {
     Unk_613100_Self* self = static_cast<Unk_613100_Self*>(a0);
-    u64 v0 = static_cast<u64>(reinterpret_cast<Unk_Stride<0x130>*>(self->field_1c0) - reinterpret_cast<Unk_Stride<0x130>*>(self->field_1b8));
+    u64 v0 = static_cast<u64>(reinterpret_cast<Unk_Stride<0x130>*>(self->field_1c0) -
+                              reinterpret_cast<Unk_Stride<0x130>*>(self->field_1b8));
     if (static_cast<s32>(static_cast<u32>(v0)) < 1) {
         return;
     }
@@ -90,12 +94,19 @@ void Unk_613100(void* a0) {
     u32 v3 = 0;
     do {
         void* p3 = self->field_1b8;
-        Unk_613100_S0* p4 = reinterpret_cast<Unk_613100_S0*>(*reinterpret_cast<u64*>(static_cast<u8*>(p3) + reinterpret_cast<u64>(static_cast<Unk_Stride<0x130>*>(reinterpret_cast<void*>(0x128)) + v3)));
-        Unk_Stride<0x130>* v4 = static_cast<Unk_Stride<0x130>*>(reinterpret_cast<void*>(0x128)) + v3;
+        Unk_613100_S0* p4 = reinterpret_cast<Unk_613100_S0*>(*reinterpret_cast<u64*>(
+            static_cast<u8*>(p3) +
+            reinterpret_cast<u64>(static_cast<Unk_Stride<0x130>*>(reinterpret_cast<void*>(0x128)) +
+                                  v3)));
+        Unk_Stride<0x130>* v4 =
+            static_cast<Unk_Stride<0x130>*>(reinterpret_cast<void*>(0x128)) + v3;
         Unk_5f7110_Result* p7;
         if (p4->field_104 != 0) {
             if (p4->field_100 == 1) {
-                Unk_613100_S1* p5 = *reinterpret_cast<Unk_613100_S1**>(reinterpret_cast<u8*>(reinterpret_cast<Unk_613100_S2*>(reinterpret_cast<u64>(p3) + reinterpret_cast<u64>(v4))) - 0x8);
+                Unk_613100_S1* p5 = *reinterpret_cast<Unk_613100_S1**>(
+                    reinterpret_cast<u8*>(reinterpret_cast<Unk_613100_S2*>(
+                        reinterpret_cast<u64>(p3) + reinterpret_cast<u64>(v4))) -
+                    0x8);
                 s32 v5 = p4->field_40;
                 Unk_612f70(reinterpret_cast<Unk_cfa610_Model*>(p5), v5);
                 Unk_613100_S3* p6 = &static_cast<Unk_613100_S3*>(p5->field_1b8)[v5];

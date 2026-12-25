@@ -54,19 +54,58 @@ void Unk_fcbad0(void* a0) {
     Unk_fcc990(self->field_88);
     Unk_fd08c0(self->field_90);
     if (self->field_78 == 4) {
-        label0:;
+    label0:;
         Unk_fcff00_call(static_cast<Unk_fcff00*>(self->field_98));
         v0 = self->field_78;
         v1 = v0;
-        label1:;
+    label1:;
         switch (v1) {
-        case 0x13:
-        case 0x14:
-        case 0x15:
-        case 0x16:
-        case 0x18:
-        case 0x19:
-        case 0x1a:
+            case 0x13:
+            case 0x14:
+            case 0x15:
+            case 0x16:
+            case 0x18:
+            case 0x19:
+            case 0x1a:
+            case 0x1b:
+            case 0x1c:
+            case 0x1d:
+            case 0x1e:
+            case 0x1f:
+            case 0x20:
+            case 0x21:
+            case 0x22:
+            case 0x23:
+            case 0x24:
+            case 0x27:
+            case 0x28:
+            case 0x29:
+            case 0x2a:
+                Unk_fcff20_call(static_cast<Unk_fcff20*>(self->field_98));
+                return;
+            default:
+                return;
+        }
+    }
+    p0 = self->field_d8;
+    v2 = p0->field_58;
+    if (!(v2 & 1)) {
+        p0->field_58 = v2 | 1;
+        Unk_eb7730(self->field_d0);
+    }
+    v3 = self->field_78;
+    switch (v3) {
+        case 0:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 0xa:
+        case 0xb:
+        case 0xc:
+        case 0xd:
+        case 0xf:
         case 0x1b:
         case 0x1c:
         case 0x1d:
@@ -80,86 +119,47 @@ void Unk_fcbad0(void* a0) {
         case 0x27:
         case 0x28:
         case 0x29:
-        case 0x2a:
-            Unk_fcff20_call(static_cast<Unk_fcff20*>(self->field_98));
-            return;
-        default:
-            return;
+        case 0x2a: {
+            Unk_fce1d0(self->field_a8);
+            v4 = self->field_78;
+            v5 = v4;
+            break;
+        }
+        default: {
+            v5 = v3;
+            break;
         }
     }
-    p0 = self->field_d8;
-    v2 = p0->field_58;
-    if (!(v2 & 1)) {
-        p0->field_58 = v2 | 1;
-        Unk_eb7730(self->field_d0);
-    }
-    v3 = self->field_78;
-    switch (v3) {
-    case 0:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 0xa:
-    case 0xb:
-    case 0xc:
-    case 0xd:
-    case 0xf:
-    case 0x1b:
-    case 0x1c:
-    case 0x1d:
-    case 0x1e:
-    case 0x1f:
-    case 0x20:
-    case 0x21:
-    case 0x22:
-    case 0x23:
-    case 0x24:
-    case 0x27:
-    case 0x28:
-    case 0x29:
-    case 0x2a: {
-        Unk_fce1d0(self->field_a8);
-        v4 = self->field_78;
-        v5 = v4;
-        break;
-    }
-    default: {
-        v5 = v3;
-        break;
-    }
-    }
     switch (v5) {
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x18:
-    case 0x19:
-    case 0x1a: {
-        Unk_fd2b90(self->field_a0);
-        v6 = self->field_78;
-        v7 = v6;
-        break;
-    }
-    default: {
-        v7 = v5;
-        break;
-    }
+        case 0x13:
+        case 0x14:
+        case 0x15:
+        case 0x16:
+        case 0x18:
+        case 0x19:
+        case 0x1a: {
+            Unk_fd2b90(self->field_a0);
+            v6 = self->field_78;
+            v7 = v6;
+            break;
+        }
+        default: {
+            v7 = v5;
+            break;
+        }
     }
     switch (v7) {
-    default:
-        goto label0;
-    case 0x10:
-    case 0x11:
-    case 0x12:
-    case 0x26:
-    case 0x2b:
-    case 0x2c: {
-        v1 = v7;
-        break;
-    }
+        default:
+            goto label0;
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x26:
+        case 0x2b:
+        case 0x2c: {
+            v1 = v7;
+            break;
+        }
     }
     goto label1;
 }

@@ -36,8 +36,12 @@ PKMN_SIZE_ASSERT(Unk_11631c0_Bound, 0x18);
 // that's returned, from the object and the function: a constructor, or a
 // Unk_11631c0_Bound by reference, gives other registers.
 template <class Call, class Dispose, class Copy, class Move>
-inline Unk_23d4470_Callable Unk_11631c0_Bind(
-    void* object, void* function, Call call, Dispose dispose, Copy copy, Move move) {
+inline Unk_23d4470_Callable Unk_11631c0_Bind(void* object,
+                                             void* function,
+                                             Call call,
+                                             Dispose dispose,
+                                             Copy copy,
+                                             Move move) {
     Unk_23d4470_Callable callable;
     ::new (callable.field_20) Unk_11631c0_Bound{object, function, 0};
     callable.field_0 = reinterpret_cast<u64>(call);

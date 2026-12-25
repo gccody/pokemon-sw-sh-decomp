@@ -5,7 +5,8 @@
 
 struct Unk_7913f0_arg4;
 struct Unk_793620;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -51,7 +52,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -142,7 +144,8 @@ bool Unk_791180(void* a0) {
     if (self->field_e != 0) {
         return false;
     }
-    Unk_Share<Unk_791180_Self_0>(self->field_0, reinterpret_cast<Unk_791180_Self_0*>(Unk_5e7640_String::Empty().m_ptr));
+    Unk_Share<Unk_791180_Self_0>(
+        self->field_0, reinterpret_cast<Unk_791180_Self_0*>(Unk_5e7640_String::Empty().m_ptr));
     self->field_c = false;
     self->field_10 = 0;
     return true;
@@ -160,62 +163,68 @@ bool Unk_7912b0(void* a0) {
     bool v5;
     bool r1;
     bool v6;
-    label0:;
+label0:;
     p0 = static_cast<Unk_d0c0_String*>(a0)->field_0;
     if (p0 != nullptr) {
-        label1:;
+    label1:;
         v0 = *p0->field_60;
         v1 = v0;
     } else {
-        label2:;
+    label2:;
         v1 = 0;
     }
-    label3:;
+label3:;
     if (v1 != 0) {
-        label4:;
+    label4:;
         v2 = static_cast<Unk_d0c0_String*>(a0)->field_8;
         if (v2 >= 2) {
-            label5:;
+        label5:;
             static_cast<Unk_d0c0_String*>(a0)->field_8 = v2 + 1;
             v3 = true;
         } else {
-            label6:;
+        label6:;
             if (static_cast<Unk_d0c0_String*>(a0)->field_c != 0) {
-                label7:;
+            label7:;
                 static_cast<Unk_d0c0_String*>(a0)->field_d = true;
-                r0 = Unk_793620_call(static_cast<const Unk_793620*>(Unk_27ce848), Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()), true, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_7913f0_set)), reinterpret_cast<u64>(a0));
+                r0 = Unk_793620_call(
+                    static_cast<const Unk_793620*>(Unk_27ce848),
+                    Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()), true,
+                    reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_7913f0_set)),
+                    reinterpret_cast<u64>(a0));
                 v4 = true;
                 v5 = r0;
             } else {
-                label8:;
-                r1 = Unk_793620_call(static_cast<const Unk_793620*>(Unk_27ce848), Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()), false, 0, 0);
+            label8:;
+                r1 = Unk_793620_call(static_cast<const Unk_793620*>(Unk_27ce848),
+                                     Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()),
+                                     false, 0, 0);
                 v4 = r1;
                 v5 = true;
             }
-            label9:;
+        label9:;
             if (v4) {
-                label10:;
+            label10:;
                 v6 = v5;
             } else {
-                label11:;
+            label11:;
                 v6 = false;
             }
-            label12:;
+        label12:;
             if (!v6) {
-                label13:;
+            label13:;
                 static_cast<Unk_d0c0_String*>(a0)->field_d = false;
                 v3 = false;
             } else {
-                label14:;
+            label14:;
                 static_cast<Unk_d0c0_String*>(a0)->field_8 = 1;
                 static_cast<Unk_d0c0_String*>(a0)->field_10 = 0x384;
                 v3 = true;
             }
         }
     } else {
-        label15:;
+    label15:;
         v3 = false;
     }
-    label16:;
+label16:;
     return v3;
 }

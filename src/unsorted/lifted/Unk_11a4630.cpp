@@ -33,7 +33,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -54,7 +55,10 @@ struct Unk_23d4470_Callable {
     u64 field_18;
     alignas(16) u8 storage[0x60];
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 template <typename... T>
 struct Unk_Captures {};
 template <typename A>
@@ -128,12 +132,18 @@ extern Unk_1f2da68_Data Unk_1f2da68;
 Unk_11a4630_Return Unk_11a4630(void* a0) {
     Unk_11a4630_Self* self = static_cast<Unk_11a4630_Self*>(a0);
     if (Unk_116cc60(Unk_11971b0(reinterpret_cast<Unk_241b640*>(self)), 3)) {
-        *reinterpret_cast<Unk_Block<0x10>*>(reinterpret_cast<u8*>(self) + 0xb0) = *reinterpret_cast<Unk_Block<0x10>*>(&Unk_27eb7a0);
-        Unk_1197240(self, &self->field_b0, Unk_Temporary(Unk_23d4470_Callable(&Unk_11a5110, &Unk_11a5180_update, &Unk_11a5190_set, &Unk_11a51a0_set, Unk_Captures<Unk_11a4630_Self*>{self})));
+        *reinterpret_cast<Unk_Block<0x10>*>(reinterpret_cast<u8*>(self) + 0xb0) =
+            *reinterpret_cast<Unk_Block<0x10>*>(&Unk_27eb7a0);
+        Unk_1197240(self, &self->field_b0,
+                    Unk_Temporary(Unk_23d4470_Callable(&Unk_11a5110, &Unk_11a5180_update,
+                                                       &Unk_11a5190_set, &Unk_11a51a0_set,
+                                                       Unk_Captures<Unk_11a4630_Self*>{self})));
         Unk_116d920(Unk_11971b0(reinterpret_cast<Unk_241b640*>(self)), 3);
         Unk_11973d0(self, reinterpret_cast<u64>(&self->field_b0), 3);
         self->field_c0 = 1;
-        Unk_1137490(static_cast<Unk_1139f10_Self*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))), 1, false, 1.1920929e-07f);
+        Unk_1137490(
+            static_cast<Unk_1139f10_Self*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))), 1,
+            false, 1.1920929e-07f);
         return {0xe039d45ae674ef1f, 0};
     }
     u64 v1 = Unk_1f2da68.field_0;

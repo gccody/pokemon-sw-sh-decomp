@@ -6,7 +6,8 @@
 struct Unk_1139f10_Self;
 struct Unk_239a418;
 struct Unk_241b640;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -72,7 +73,8 @@ extern Unk_1f2da68_Data Unk_1f2da68;
 // 0x710119d0f0
 Unk_119d0f0_Return Unk_119d0f0(void* a0) {
     Unk_119d0f0_Self* self = static_cast<Unk_119d0f0_Self*>(a0);
-    Unk_239a418_Ref<void> l0 = Unk_113a4d0(static_cast<const Unk_1139f10_Self*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))));
+    Unk_239a418_Ref<void> l0 = Unk_113a4d0(
+        static_cast<const Unk_1139f10_Self*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))));
     if (l0.m_ptr != nullptr) {
         u64 v0;
         u64 v1;
@@ -90,7 +92,8 @@ Unk_119d0f0_Return Unk_119d0f0(void* a0) {
         } else {
             if (self->field_d0) {
                 self->field_d0 = false;
-                Unk_1161430(static_cast<Unk_239a418*>(Unk_1165de0(l0.m_ptr, 0)), 0xd423ea61c9f2ba34);
+                Unk_1161430(static_cast<Unk_239a418*>(Unk_1165de0(l0.m_ptr, 0)),
+                            0xd423ea61c9f2ba34);
             }
             u64 v2 = Unk_1f2da68.field_0;
             u64 v3 = Unk_1f2da68.field_8;

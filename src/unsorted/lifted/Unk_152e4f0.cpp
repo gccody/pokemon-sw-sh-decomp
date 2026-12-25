@@ -48,7 +48,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -60,7 +61,10 @@ struct Unk_5cfaf0_Name {
     u64 field_10;
     void* field_18;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_152e4f0_Localf0 {
     u64 field_0;
     const char* field_8;
@@ -156,7 +160,12 @@ u32 Unk_152e4f0(u64) {
     l0.field_a8 = 0x9dcbb703391e8d70;
     l0.field_b0 = "Play_me_or_st_rating_lv3";
     l0.field_b8 = 0x18;
-    u32 r0 = Unk_137a340(Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>&>(Unk_24ba4e0->field_1f8)).m_ptr);
-    u32 r1 = Unk_1502120(reinterpret_cast<Unk_5cfad0_Literal*>(reinterpret_cast<Unk_Stride<0x18>*>(&l0) + (r0 < 8 ? r0 : 0))->Unk_5cfad0());
+    u32 r0 = Unk_137a340(Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>(
+                             reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>&>(
+                                 Unk_24ba4e0->field_1f8))
+                             .m_ptr);
+    u32 r1 = Unk_1502120(reinterpret_cast<Unk_5cfad0_Literal*>(
+                             reinterpret_cast<Unk_Stride<0x18>*>(&l0) + (r0 < 8 ? r0 : 0))
+                             ->Unk_5cfad0());
     return r1;
 }

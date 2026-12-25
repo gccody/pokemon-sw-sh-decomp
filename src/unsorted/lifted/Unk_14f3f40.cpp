@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_14f7960;
 struct Unk_611220;
@@ -88,9 +88,9 @@ struct Unk_14f3f40_Self_0_770_0 {
 PKMN_OFFSET_ASSERT(Unk_14f3f40_Self_0_770_0, field_50, 0x50);
 struct Unk_24458e0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_14e8b30());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_14e8b30());
+        return &type;
+    }
 };
 struct Unk_14fbac0_Local40_0;
 struct Unk_New {
@@ -225,7 +225,8 @@ void Unk_14f3f40(void* a0) {
     Unk_14f3f40_Self_0_770_0* p1 = *p0->field_770;
     if (p1 != nullptr) {
         void* r0 = reinterpret_cast<Unk_14f3f40_Self_0_770_0_50*>(&p1->field_50)->vf0();
-        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_24458e0::Unk_GetType()) && p0->field_7e0 == 0) {
+        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_24458e0::Unk_GetType()) &&
+            p0->field_7e0 == 0) {
             Unk_14ee900(p0);
             return;
         }
@@ -234,7 +235,8 @@ void Unk_14f3f40(void* a0) {
         return;
     }
     Unk_14f3f40_Self_0_750* p2 = p0->field_750;
-    Unk_14f79b0_Result* r1 = Unk_14f7960_findUsed(reinterpret_cast<Unk_14f7960*>(p0->field_6d8), Unk_14f5f10(p2, p2->field_14, p2->field_10));
+    Unk_14f79b0_Result* r1 = Unk_14f7960_findUsed(reinterpret_cast<Unk_14f7960*>(p0->field_6d8),
+                                                  Unk_14f5f10(p2, p2->field_14, p2->field_10));
     Unk_14f3f40_Self_0_750* p3 = p0->field_750;
     u32 r2 = Unk_14f5f10(p3, p3->field_14, p3->field_10);
     u64 v0 = r1->field_0;
@@ -245,7 +247,8 @@ void Unk_14f3f40(void* a0) {
     u32 l1;
     l1 = v1;
     l2 = r2;
-    reinterpret_cast<void (*)(void*, void*, void*, void*)>(p0->field_240)(p0->field_260, &l2, &l0, &l1);
+    reinterpret_cast<void (*)(void*, void*, void*, void*)>(p0->field_240)(p0->field_260, &l2, &l0,
+                                                                          &l1);
 }
 
 // 0x71014fbac0
@@ -315,5 +318,6 @@ void Unk_1506570() {
     reinterpret_cast<Unk_27f1a90_Data_a0*>(&Unk_27f1a90.field_a0)->field_8 = "to_kw30_hate01";
     reinterpret_cast<Unk_27f1a90_Data_a0*>(&Unk_27f1a90.field_a0)->field_10 = 0xe;
     reinterpret_cast<Unk_27f1a90_Data_a0*>(&Unk_27f1a90.field_a0)->field_18 = 0;
-    __cxa_atexit(reinterpret_cast<void (*)(void*)>(&Unk_611220_call), reinterpret_cast<Unk_27f1a90_Data_a0*>(&Unk_27f1a90.field_a0), &__dso_handle);
+    __cxa_atexit(reinterpret_cast<void (*)(void*)>(&Unk_611220_call),
+                 reinterpret_cast<Unk_27f1a90_Data_a0*>(&Unk_27f1a90.field_a0), &__dso_handle);
 }

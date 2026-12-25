@@ -1,15 +1,20 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -255,7 +260,11 @@ PKMN_OFFSET_ASSERT(Unk_dd2900_Self, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_dd2900_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_dd2900_Self, field_38, 0x38);
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 inline Unk_23efe08_Base::Unk_23efe08_Base() : Unk_239a418() {
     field_60 = false;
 }
@@ -353,7 +362,8 @@ void Unk_dd2900(void* a0, void* a1) {
             Unk_dd2900_Self_10* p1 = p1_->field_0;
             Unk_dd2900_Self_10* p2 = p1_->field_8;
             (*reinterpret_cast<Unk_dd2900_Self_10**>(p2))->field_8 = p1->field_8;
-            *reinterpret_cast<Unk_dd2900_Self_10**>(p1->field_8) = *reinterpret_cast<Unk_dd2900_Self_10**>(p2);
+            *reinterpret_cast<Unk_dd2900_Self_10**>(p1->field_8) =
+                *reinterpret_cast<Unk_dd2900_Self_10**>(p2);
             r0->field_10->field_8 = p2;
             *reinterpret_cast<Unk_dd2900_Self_10**>(p2) = r0->field_10;
             r0->field_10 = p1;
@@ -367,5 +377,6 @@ void Unk_dd2900(void* a0, void* a1) {
     r0->field_0 = p3;
     p3->field_8 = r0;
     self->field_0 = r0;
-    self->field_10 = reinterpret_cast<Unk_dd2900_Self_10*>(reinterpret_cast<u8*>(self->field_10) + 0x1);
+    self->field_10 =
+        reinterpret_cast<Unk_dd2900_Self_10*>(reinterpret_cast<u8*>(self->field_10) + 0x1);
 }

@@ -96,7 +96,8 @@ void Unk_82fe80(void* a0, void* a1, void* a2) {
     void* r4 = Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0));
     void* r5 = Unk_828570_getField2c0(static_cast<const Unk_828570*>(r4));
     Unk_82fe80_S0 l1;
-    Unk_82c210(static_cast<Unk_23acd98*>(r5), *reinterpret_cast<Unk_23acc98_Result*>(&l1), *reinterpret_cast<Unk_82c210_Arg*>(&l0));
+    Unk_82c210(static_cast<Unk_23acd98*>(r5), *reinterpret_cast<Unk_23acc98_Result*>(&l1),
+               *reinterpret_cast<Unk_82c210_Arg*>(&l0));
     void* r6 = Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0));
     void* p6 = p2_->field_0;
     u32 v6 = p2_->field_8;

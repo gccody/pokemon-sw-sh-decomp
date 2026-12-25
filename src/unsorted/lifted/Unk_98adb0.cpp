@@ -1,17 +1,22 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_239a418;
 struct Unk_23c1b18;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -100,9 +105,9 @@ struct Unk_23f4318 {
 };
 struct Unk_23c06c0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f4318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f4318::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_9ad300_Result;
 struct Unk_9ad300_Arg1 {
@@ -198,10 +203,20 @@ struct Unk_23c45d0 : Unk_2399bf0 {
 };
 PKMN_OFFSET_ASSERT(Unk_23c45d0, field_78, 0x78);
 Unk_239a418_Ref<Unk_98adb0_Local30_0> Unk_14dd6a0(u64);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 extern u32 Unk_2771620;
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -267,6 +282,7 @@ Unk_9ad300_Result* Unk_9ad300(void* a0, void* a1, void* a2, void* a3) {
         r0->field_18 = 0x80;
         r0->field_20 = 8;
     }
-    Unk_5d99d0(static_cast<Unk_239a418*>(a0), Unk_239a418_Ref<Unk_23c1b18>(Unk_239a418_Ref<Unk_9ad300_Result>(r0)));
+    Unk_5d99d0(static_cast<Unk_239a418*>(a0),
+               Unk_239a418_Ref<Unk_23c1b18>(Unk_239a418_Ref<Unk_9ad300_Result>(r0)));
     return r0;
 }

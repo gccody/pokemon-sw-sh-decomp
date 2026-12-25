@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_27d18a4_Data {
     u32 field_0;
@@ -26,7 +26,11 @@ struct Unk_27d17f8_Data {
     u8 field_10[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_27d17f8_Data, field_10, 0x10);
-namespace nn { namespace ldn { u32 MakeIpv4Address(u8, u8, u8, u8); }}
+namespace nn {
+namespace ldn {
+u32 MakeIpv4Address(u8, u8, u8, u8);
+}
+}  // namespace nn
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_8ca380(void*);
 void Unk_8ca460() __attribute__((visibility("hidden")));
@@ -46,23 +50,28 @@ void Unk_8ca510() {
     memset(Unk_27d17f8.field_10, 0, 0x40);
     __cxa_atexit(reinterpret_cast<void (*)(void*)>(&Unk_8ca380), &Unk_27d17f8, &__dso_handle);
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x1c) = 0xcfb7180bd66ee8fc;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x24) = "common/btl_std.dat";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x24) =
+        "common/btl_std.dat";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x2c) = 0x12;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x34) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x3c) = 0x8251fe08e844de0d;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x44) = "common/btl_set.dat";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x44) =
+        "common/btl_set.dat";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x4c) = 0x12;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x54) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x5c) = 0xffc684a5eac0de91;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x64) = "common/btl_attack.dat";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x64) =
+        "common/btl_attack.dat";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x6c) = 0x15;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x74) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x7c) = 0x61c60f9c1720116d;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x84) = "common/gwazamessage.dat";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x84) =
+        "common/gwazamessage.dat";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x8c) = 0x17;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x94) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0x9c) = 0x35e410f68ec8eb;
-    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0xa4) = "common/btl_talk.dat";
+    *reinterpret_cast<const char**>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0xa4) =
+        "common/btl_talk.dat";
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0xac) = 0x13;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&Unk_27d18a4) + 0xb4) = 0;
     __cxa_atexit(reinterpret_cast<void (*)(void*)>(&Unk_8ca460), nullptr, &__dso_handle);

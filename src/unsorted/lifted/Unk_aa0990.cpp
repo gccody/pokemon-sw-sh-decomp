@@ -51,7 +51,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -156,8 +157,12 @@ inline void Unk_aa0990_Part(T0& r0, T1& v0, T2& v1, T3& v2, T4& l0, T5& l1, T6& 
             u32 v4 = l1;
             u32 r1;
             {
-                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-                Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(Unk_24ba4e0->field_228));
+                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
+                        Unk_24ba5a8->field_90));
+                Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p1(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(
+                        Unk_24ba4e0->field_228));
                 r1 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p1.m_ptr));
             }
             v0 = 0;
@@ -185,8 +190,12 @@ inline void Unk_aaaa60_Part(T0& r0, T1& v0, T2& v1, T3& v2, T4& l0, T5& l1, T6& 
             u32 v4 = l1;
             u32 r1;
             {
-                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-                Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(Unk_24ba4e0->field_228));
+                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
+                        Unk_24ba5a8->field_90));
+                Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p1(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(
+                        Unk_24ba4e0->field_228));
                 r1 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p1.m_ptr));
             }
             v0 = 0;
@@ -206,7 +215,11 @@ inline void Unk_aaaa60_Part(T0& r0, T1& v0, T2& v1, T3& v2, T4& l0, T5& l1, T6& 
 bool Unk_aa0990(void* a0) {
     u32 l1;
     u32 l0;
-    u32 r0 = Unk_BoxSlot(Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c81e8*>(a0)->field_100), "poke_panel"))), &l0, &l1);
+    u32 r0 =
+        Unk_BoxSlot(Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(
+                        reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c81e8*>(a0)->field_100),
+                        "poke_panel"))),
+                    &l0, &l1);
     u32 v0;
     u32 v1;
     u32 v2;
@@ -225,51 +238,55 @@ bool Unk_aa0990(void* a0) {
 bool Unk_aaaa60(void* a0, bool a1) {
     u32 l1;
     u32 l0;
-    u32 r0 = Unk_BoxSlot(Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c81e8*>(a0)->field_100), "poke_panel"))), &l0, &l1);
+    u32 r0 =
+        Unk_BoxSlot(Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(
+                        reinterpret_cast<Unk_23f4760*>(static_cast<Unk_23c81e8*>(a0)->field_100),
+                        "poke_panel"))),
+                    &l0, &l1);
     u32 v0;
     u32 v1;
     u32 v2;
     Unk_aaaa60_Part(r0, v0, v1, v2, l0, l1, a0);
     u32 v7;
     switch (Unk_aaf040(static_cast<Unk_23c81e8*>(a0)->field_5e8, v0, v1, v2, a1)) {
-    case 1: {
-        v7 = 0x1d;
-        static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
-        return false;
-    }
-    case 2: {
-        v7 = 0x1e;
-        static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
-        return false;
-    }
-    case 3: {
-        v7 = 0x1f;
-        static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
-        return false;
-    }
-    case 4: {
-        v7 = 2;
-        static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
-        return false;
-    }
-    case 5: {
-        v7 = 0x20;
-        static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
-        return false;
-    }
-    case 6: {
-        v7 = 0x21;
-        static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
-        return false;
-    }
-    default: {
-        if (a1 || Unk_aa8470(a0, v0, v1, v2)) {
-            return true;
+        case 1: {
+            v7 = 0x1d;
+            static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
+            return false;
         }
-        v7 = 0x20;
-        static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
-        return false;
-    }
+        case 2: {
+            v7 = 0x1e;
+            static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
+            return false;
+        }
+        case 3: {
+            v7 = 0x1f;
+            static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
+            return false;
+        }
+        case 4: {
+            v7 = 2;
+            static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
+            return false;
+        }
+        case 5: {
+            v7 = 0x20;
+            static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
+            return false;
+        }
+        case 6: {
+            v7 = 0x21;
+            static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
+            return false;
+        }
+        default: {
+            if (a1 || Unk_aa8470(a0, v0, v1, v2)) {
+                return true;
+            }
+            v7 = 0x20;
+            static_cast<Unk_23c81e8*>(a0)->Unk_aa4680(v7, 0);
+            return false;
+        }
     }
 }
 
@@ -280,7 +297,8 @@ void Unk_aaac40(void* a0, void* a1, void* a2, void* a3, void* a4) {
     u32* p2_ = static_cast<u32*>(a2);
     u32* p3_ = static_cast<u32*>(a3);
     u32* p4_ = static_cast<u32*>(a4);
-    u64 r0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "poke_panel")));
+    u64 r0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(
+        Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "poke_panel")));
     u32 v0 = static_cast<u32>(r0 >> 0x20) - 2;
     u32 l1;
     u32 l0;
@@ -288,35 +306,39 @@ void Unk_aaac40(void* a0, void* a1, void* a2, void* a3, void* a4) {
     u32 v3;
     u32 v4;
     switch (Unk_BoxSlot(r0, &l0, &l1)) {
-    case 0: {
-        u32 v1 = l0;
-        *p2_ = 0;
-        u32 r1;
-        {
-            Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-            Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(Unk_24ba4e0->field_228));
-            r1 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p1.m_ptr));
+        case 0: {
+            u32 v1 = l0;
+            *p2_ = 0;
+            u32 r1;
+            {
+                Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(
+                        Unk_24ba5a8->field_90));
+                Unk_239a418_Ref<Unk_24ba4e0_Data_0_228> p1(
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(
+                        Unk_24ba4e0->field_228));
+                r1 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p1.m_ptr));
+            }
+            *p3_ = r1;
+            v2 = false;
+            v3 = v1 - 1;
+            v4 = Unk_aaf5d0(v2, v3, v0);
+            break;
         }
-        *p3_ = r1;
-        v2 = false;
-        v3 = v1 - 1;
-        v4 = Unk_aaf5d0(v2, v3, v0);
-        break;
-    }
-    case 1: {
-        *p2_ = 1;
-        *p3_ = self->field_614;
-        v2 = true;
-        v3 = 0;
-        v4 = Unk_aaf5d0(v2, v3, v0);
-        break;
-    }
-    default: {
-        *p2_ = 2;
-        *p3_ = static_cast<u32>(-1);
-        v4 = static_cast<u32>(-1);
-        break;
-    }
+        case 1: {
+            *p2_ = 1;
+            *p3_ = self->field_614;
+            v2 = true;
+            v3 = 0;
+            v4 = Unk_aaf5d0(v2, v3, v0);
+            break;
+        }
+        default: {
+            *p2_ = 2;
+            *p3_ = static_cast<u32>(-1);
+            v4 = static_cast<u32>(-1);
+            break;
+        }
     }
     *p4_ = v4;
     void* p2 = *p1_;

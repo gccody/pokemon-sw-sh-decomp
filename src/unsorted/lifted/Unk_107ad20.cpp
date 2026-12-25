@@ -1,14 +1,20 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_16305b0;
-namespace nn { namespace nex { struct String; } }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+namespace nn {
+namespace nex {
+struct String;
+}
+}  // namespace nn
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_107ad20_Local1c0 {
     u16 field_0;
     u8 _2[0x6];
@@ -57,7 +63,7 @@ bool Unk_107ad20(void* a0, u64 a1, void* a2) {
     u64 v0;
     u64 v1;
     bool v2;
-    label0:;
+label0:;
     memset(&l0, 0, 0x80);
     l1.field_8 = 0;
     memset(l1.field_10, 0, 0xf0);
@@ -69,38 +75,43 @@ bool Unk_107ad20(void* a0, u64 a1, void* a2) {
     Unk_15bc1e0(&l2, static_cast<const char*>(a2), static_cast<u64>(-1));
     Unk_107ad20_Local208 l3 = Unk_158a790(&l2, a1);
     nn::nex::String l4 = Unk_16305f0(reinterpret_cast<const Unk_16305b0*>(&l3));
-    r0 = Unk_15bccf0(reinterpret_cast<const nn::nex::String*>(&l4), reinterpret_cast<char*>(&l0), 0x80);
+    r0 = Unk_15bccf0(reinterpret_cast<const nn::nex::String*>(&l4), reinterpret_cast<char*>(&l0),
+                     0x80);
     Unk_67c910(reinterpret_cast<u16*>(&l1), 0x80, reinterpret_cast<const char*>(&l0), 0x80);
     if (r0 - 1 < 0xf) {
-        label1:;
+    label1:;
         v0 = 0xf - r0;
         if (v0 != 0) {
-            label2:;
+        label2:;
             v1 = 0;
             for (;;) {
-                label3:;
-                *reinterpret_cast<u16*>(reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2>*>(self) + v1) + 8) = 0x30;
+            label3:;
+                *reinterpret_cast<u16*>(
+                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2>*>(self) + v1) + 8) =
+                    0x30;
                 if (v0 == v1 + 1) {
                     break;
                 }
-                label4:;
+            label4:;
                 v1 = v1 + 1;
             }
-            label5:;
+        label5:;
         }
-        label6:;
+    label6:;
         if (v0 <= 0xd) {
-            label7:;
-            memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x2>*>(self) + v0) + 8), reinterpret_cast<const void*>(&l1), (r0 << 1) - 2);
+        label7:;
+            memcpy(reinterpret_cast<void*>(
+                       reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x2>*>(self) + v0) + 8),
+                   reinterpret_cast<const void*>(&l1), (r0 << 1) - 2);
         }
-        label8:;
+    label8:;
         *self = a1;
         v2 = true;
     } else {
-        label9:;
+    label9:;
         v2 = false;
     }
-    label10:;
+label10:;
     new (&l4) Unk_23a2630;
     (&l4)->Unk_15bc310();
     new (&l2) Unk_23a2630;

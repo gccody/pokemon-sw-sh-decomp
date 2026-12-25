@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_1787ac0_Pool;
 struct Unk_1787d90_CommandBuffer;
@@ -11,12 +11,23 @@ struct Unk_17e9010_Result;
 struct Unk_5f2480_Self;
 struct Unk_5f7190;
 struct Unk_5faec0_Block;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -54,9 +65,14 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
-template <> struct std::__1::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>> {
-    template <class... T0> void __emplace_back_slow_path(T0&&...);
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
+template <>
+struct std::__1::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>> {
+    template <class... T0>
+    void __emplace_back_slow_path(T0&&...);
 };
 struct Unk_5f3e90_Local50_8;
 struct Unk_5f3e90_Self_f0 {
@@ -121,7 +137,11 @@ u64 Unk_1787cc0(const Unk_1791080_Device*);
 void Unk_5f7130(Unk_5faec0_Block*);
 void* Unk_5f7190_call(const Unk_5f7190*);
 void Unk_1787f00(Unk_1787d90_CommandBuffer*, const Unk_1787ac0_Pool*, s64, u64);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern u8 Unk_2773708;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -144,8 +164,12 @@ void Unk_5f3e90(void* a0) {
     Unk_5f3e90_Self* self = static_cast<Unk_5f3e90_Self*>(a0);
     void* p0 = self->field_e8;
     Unk_5f3e90_Self_f0* p1 = self->field_f0;
-    std::__1::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>>* p2 = reinterpret_cast<std::__1::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>>*>(&self->field_e8);
-    if (static_cast<u64>(static_cast<s64>(reinterpret_cast<u64>(p1) - reinterpret_cast<u64>(p0)) >> 5) <= self->field_160) {
+    std::__1::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>>* p2 =
+        reinterpret_cast<
+            std::__1::vector<Unk_5faec0_Block, Unk_2771620_Allocator<Unk_5faec0_Block>>*>(
+            &self->field_e8);
+    if (static_cast<u64>(static_cast<s64>(reinterpret_cast<u64>(p1) - reinterpret_cast<u64>(p0)) >>
+                         5) <= self->field_160) {
         Unk_5f3e90_Self_f0* p3 = self->field_f8;
         if (p3 > p1) {
             u64 v1 = self->field_100;
@@ -164,7 +188,9 @@ void Unk_5f3e90(void* a0) {
         Unk_5f3e90_Self_f0* p5 = self->field_f0;
         void* p6 = self->field_150;
         s32 v2 = self->field_158;
-        Unk_5f3e90_Local50 l0 = Unk_5f2480(static_cast<Unk_5f2480_Self*>(p6), 0, v2, Unk_1787cc0(reinterpret_cast<const Unk_1791080_Device*>(&Unk_2773708)));
+        Unk_5f3e90_Local50 l0 =
+            Unk_5f2480(static_cast<Unk_5f2480_Self*>(p6), 0, v2,
+                       Unk_1787cc0(reinterpret_cast<const Unk_1791080_Device*>(&Unk_2773708)));
         u64 v3 = l0.field_0;
         Unk_5f3e90_Local50_8* p7 = p5[-1].field_8;
         p5[-1].field_0 = v3;
@@ -195,12 +221,14 @@ void Unk_5f3e90(void* a0) {
         }
     }
     s32 v6 = self->field_160;
-    void* r0 = Unk_5f7190_call(reinterpret_cast<const Unk_5f7190*>(static_cast<Unk_Stride<0x20>*>(self->field_e8) + v6));
+    void* r0 = Unk_5f7190_call(
+        reinterpret_cast<const Unk_5f7190*>(static_cast<Unk_Stride<0x20>*>(self->field_e8) + v6));
     s32 v7 = self->field_160;
     void* p12 = self->field_e8;
     u64 v8 = static_cast<Unk_5f3e90_S0*>(p12)[v7].field_10;
     s32 v9 = self->field_158;
-    Unk_1787f00(reinterpret_cast<Unk_1787d90_CommandBuffer*>(self), static_cast<const Unk_1787ac0_Pool*>(r0), v8, v9);
+    Unk_1787f00(reinterpret_cast<Unk_1787d90_CommandBuffer*>(self),
+                static_cast<const Unk_1787ac0_Pool*>(r0), v8, v9);
     s32 v10 = self->field_160;
     self->field_160 = v10 + 1;
 }

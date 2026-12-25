@@ -100,7 +100,8 @@ void Unk_bc5ad0(void* a0) {
     void* r0;
     bool r1;
     p0 = self->field_2b8;
-    if (p0->field_78c == 0 && Unk_c178a0_call(reinterpret_cast<const Unk_c178a0*>(p0), p0->field_788)) {
+    if (p0->field_78c == 0 &&
+        Unk_c178a0_call(reinterpret_cast<const Unk_c178a0*>(p0), p0->field_788)) {
         Unk_c583e0(self->field_2b8->field_780);
     }
     Unk_eafd60(self->field_2b8->field_150);
@@ -121,7 +122,7 @@ void Unk_bc5ad0(void* a0) {
     p2 = self->field_2b8->field_120;
     p3 = p2;
     for (;;) {
-        label0:;
+    label0:;
         if (p3 == nullptr) {
             self->field_2c0 = 4;
             return;

@@ -66,7 +66,8 @@ bool Unk_6dd830(void* a0) {
     } else {
         p2 = nullptr;
     }
-    Unk_6dd830_Self_20* p3 = p2 == nullptr ? reinterpret_cast<Unk_6dd830_Self_20*>(self->field_30) : p2;
+    Unk_6dd830_Self_20* p3 =
+        p2 == nullptr ? reinterpret_cast<Unk_6dd830_Self_20*>(self->field_30) : p2;
     void* p4 = Unk_2778be8;
     Unk_6dd830_Local28 l4;
     if (p4 != nullptr) {

@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_1108730;
 struct Unk_1134fa0;
@@ -93,7 +93,8 @@ void Unk_1189ee0(void* a0, void* a1) {
     Unk_112e750(static_cast<Unk_241b710_Self*>(p7), *reinterpret_cast<Unk_11364d0_Vector*>(&l1));
     void* p8 = p1_->field_10;
     void* p9 = *Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p8));
-    u32 r2 = Unk_765ab0_call(static_cast<const Unk_765ab0*>(Unk_1108730_getField58(static_cast<const Unk_1108730*>(p9))));
+    u32 r2 = Unk_765ab0_call(static_cast<const Unk_765ab0*>(
+        Unk_1108730_getField58(static_cast<const Unk_1108730*>(p9))));
     if (r2 == 3) {
         void* p10 = p1_->field_10;
         Unk_1138460(static_cast<Unk_1139f10_Self*>(p10));

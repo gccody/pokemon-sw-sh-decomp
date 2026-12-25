@@ -1,23 +1,38 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <types.h>
+#include <new>
 
 struct Unk_1398280;
 struct Unk_1398430_Callable;
 struct Unk_139a410;
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref2;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct MutexType; } }
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref2;
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct MutexType;
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -155,13 +170,17 @@ PKMN_OFFSET_ASSERT(Unk_13980e0_Self, field_150, 0x150);
 PKMN_OFFSET_ASSERT(Unk_13980e0_Self, field_158, 0x158);
 PKMN_OFFSET_ASSERT(Unk_13980e0_Self, field_160, 0x160);
 PKMN_OFFSET_ASSERT(Unk_13980e0_Self, field_168, 0x168);
-template <> struct std::__1::vector<Unk_139a410, Unk_2771620_Allocator<Unk_139a410>> {
+template <>
+struct std::__1::vector<Unk_139a410, Unk_2771620_Allocator<Unk_139a410>> {
     void reserve(u64);
 };
-template <> struct std::__1::vector<Unk_239a418_Ref2<Unk_1398280>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_1398280>>> {
+template <>
+struct std::__1::vector<Unk_239a418_Ref2<Unk_1398280>,
+                        Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_1398280>>> {
     void reserve(u64);
 };
-template <> struct std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>> {
+template <>
+struct std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>> {
     void reserve(u64);
 };
 struct Unk_2433428 {
@@ -173,8 +192,16 @@ struct Unk_2433408 {
     Unk_2433408() {}
 };
 extern u32 Unk_2771620;
-namespace nn { namespace os { void InitializeMutex(nn::os::MutexType*, bool, s32); }}
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+void InitializeMutex(nn::os::MutexType*, bool, s32);
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -218,7 +245,9 @@ void Unk_13980e0(void* a0, void* a1, u64 a2, u64 a3, u64 a4) {
     self->field_70 = 0;
     nn::os::InitializeMutex(reinterpret_cast<nn::os::MutexType*>(self->field_78), true, 0);
     self->field_98 = false;
-    reinterpret_cast<std::__1::vector<Unk_139a410, Unk_2771620_Allocator<Unk_139a410>>*>(&self->field_8)->reserve(a2);
+    reinterpret_cast<std::__1::vector<Unk_139a410, Unk_2771620_Allocator<Unk_139a410>>*>(
+        &self->field_8)
+        ->reserve(a2);
     new (self) Unk_2433408;
     self->field_a0 = 0;
     self->field_a8 = 0;
@@ -246,8 +275,20 @@ void Unk_13980e0(void* a0, void* a1, u64 a2, u64 a3, u64 a4) {
     self->field_158 = p1_;
     self->field_160 = 0;
     self->field_168 = 0;
-    reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_1398280>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_1398280>>>*>(&self->field_b0)->reserve(a3);
-    reinterpret_cast<std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>*>(&self->field_e0)->reserve(a4);
-    reinterpret_cast<std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>*>(&self->field_110)->reserve(a4);
-    reinterpret_cast<std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>*>(&self->field_140)->reserve(a4);
+    reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_1398280>,
+                                      Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_1398280>>>*>(
+        &self->field_b0)
+        ->reserve(a3);
+    reinterpret_cast<
+        std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>*>(
+        &self->field_e0)
+        ->reserve(a4);
+    reinterpret_cast<
+        std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>*>(
+        &self->field_110)
+        ->reserve(a4);
+    reinterpret_cast<
+        std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>*>(
+        &self->field_140)
+        ->reserve(a4);
 }

@@ -46,7 +46,9 @@ void Unk_850000(void* a0, void* a1) {
             if (r0->field_8 == 1 && r0->field_14 != 0) {
                 Unk_850000_Localbf8 l1;
                 Unk_803c60_set(reinterpret_cast<Unk_803c60*>(l1.field_30));
-                l2 = 6 | (Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0->field_0)) & 0x1f & 0x1f) << 4;
+                l2 = 6 | (Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0->field_0)) &
+                          0x1f & 0x1f)
+                             << 4;
                 Unk_850120(a0, &l1, &l2, r0->field_58);
                 Unk_82cd90(&l0, &l1);
             }

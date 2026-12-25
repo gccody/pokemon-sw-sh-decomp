@@ -8,7 +8,9 @@ struct Unk_14eebe0;
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -63,7 +65,8 @@ void Unk_ef3c90(void* a0) {
     u64 v0 = static_cast<u64>(r1 + r0);
     u64 v1 = static_cast<Unk_ef3c90_S0*>(self->field_5f0->field_e0)[v0].field_0;
     bool v2;
-    if (v1 == reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(Unk_eefa60(self->field_5dc, self->field_5d0->field_1f8->field_58))) {
+    if (v1 == reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(
+                  Unk_eefa60(self->field_5dc, self->field_5d0->field_1f8->field_58))) {
         v2 = false;
     } else {
         if (self->field_690 != 0) {
@@ -74,13 +77,15 @@ void Unk_ef3c90(void* a0) {
     }
     u8 r2 = Unk_eefa60(self->field_5dc, self->field_5d0->field_1f8->field_58);
     u64 v3 = reinterpret_cast<Unk_ItemsAt<u64, 0x638>*>(self)->Unk_At(r2);
-    u64 v4 = reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(Unk_eefa60(self->field_5dc, self->field_5d0->field_1f8->field_58));
+    u64 v4 = reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(
+        Unk_eefa60(self->field_5dc, self->field_5d0->field_1f8->field_58));
     u8 v5 = self->field_690;
     u32 v6 = self->field_5dc;
     s32 v7 = v3 != v4 & (v5 == 0 | v6 != 1);
     bool v8;
     if (v6 == 1) {
-        v8 = (v7 & reinterpret_cast<Unk_ItemsAt<u64, 0x638>*>(self)->Unk_At(Unk_eefa60(1, self->field_5d0->field_1f8->field_58)) != 0xd009f2ab0d98b2d7) != 0;
+        v8 = (v7 & reinterpret_cast<Unk_ItemsAt<u64, 0x638>*>(self)->Unk_At(Unk_eefa60(
+                       1, self->field_5d0->field_1f8->field_58)) != 0xd009f2ab0d98b2d7) != 0;
     } else {
         v8 = v7 != 0;
     }

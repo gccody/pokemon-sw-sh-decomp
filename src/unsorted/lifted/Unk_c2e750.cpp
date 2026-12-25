@@ -117,7 +117,11 @@ void Unk_c2e750(void* a0, void* a1, void* a2, void* a3) {
     if (*p2_ != 0) {
         return;
     }
-    Unk_239a418_Ref<Unk_c2e750_Self_2b0_2e0> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_c2e750_Self_2b0_2e0>&>(Unk_239a418_Ref<Unk_c2e750_Self_2b0>(reinterpret_cast<const Unk_239a418_Ref<Unk_c2e750_Self_2b0>&>(self->field_2b0)).m_ptr->field_2e0));
+    Unk_239a418_Ref<Unk_c2e750_Self_2b0_2e0> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_c2e750_Self_2b0_2e0>&>(
+            Unk_239a418_Ref<Unk_c2e750_Self_2b0>(
+                reinterpret_cast<const Unk_239a418_Ref<Unk_c2e750_Self_2b0>&>(self->field_2b0))
+                .m_ptr->field_2e0));
     new (&l0) Unk_c2e750_Local38(Unk_c20f60(self->field_60->field_b0));
     Unk_1315b90(p2.m_ptr, 0, *p3_, 7, 1, 1);
     Unk_c2e750_Local38_0* p3 = l0.field_0;

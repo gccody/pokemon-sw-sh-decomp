@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_239a418;
 struct Unk_239a418_Count {
@@ -44,7 +44,9 @@ struct Unk_239a418_Ref {
 };
 struct Unk_e9cf10_Table;
 struct Unk_e9cf10_Table : flatbuffers::Table {
-    const flatbuffers::Vector<u16>* field_6() const { return GetPointer<const flatbuffers::Vector<u16>*>(6); }
+    const flatbuffers::Vector<u16>* field_6() const {
+        return GetPointer<const flatbuffers::Vector<u16>*>(6);
+    }
 };
 struct Unk_24ba5a8_Data_0_90;
 struct Unk_24ba5a8_Data_0 {
@@ -70,9 +72,21 @@ struct Unk_24ba4e0_Data_0_1b8 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1b8, field_48, 0x48);
 struct Unk_ead710_Result;
 Unk_ead710_Result* Unk_ead710(void*);
-namespace nn { namespace time { bool IsLeapYear(s32); }}
-namespace nn { namespace time { u32 DateToDays(s32, s32, s32); }}
-namespace nn { namespace time { bool IsValidDate(s32, s32, s32); }}
+namespace nn {
+namespace time {
+bool IsLeapYear(s32);
+}
+}  // namespace nn
+namespace nn {
+namespace time {
+u32 DateToDays(s32, s32, s32);
+}
+}  // namespace nn
+namespace nn {
+namespace time {
+bool IsValidDate(s32, s32, s32);
+}
+}  // namespace nn
 bool Unk_135a1a0(Unk_239a418*, u64);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -97,10 +111,15 @@ u32 Unk_e9cf10(void* a0, u32 a1, u32 a2, u32 a3) {
         return 0;
     }
     u32 v3 = p0->Get(v2);
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
-    u32 v4 = Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p2.m_ptr), 0x5ef93375d158283e) ? v3 & -257 : v3;
-    u32 v5 = Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p2.m_ptr), 0x1f02f78d7b3217a1) ? v4 & -33 : v4;
-    u32 v6 = Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p2.m_ptr), 0xd59b9da4a17bc4da) ? v5 & -129 : v5;
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1b8>&>(Unk_24ba4e0->field_1b8));
+    u32 v4 =
+        Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p2.m_ptr), 0x5ef93375d158283e) ? v3 & -257 : v3;
+    u32 v5 =
+        Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p2.m_ptr), 0x1f02f78d7b3217a1) ? v4 & -33 : v4;
+    u32 v6 =
+        Unk_135a1a0(reinterpret_cast<Unk_239a418*>(p2.m_ptr), 0xd59b9da4a17bc4da) ? v5 & -129 : v5;
     return v6;
 }

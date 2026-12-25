@@ -51,15 +51,15 @@ u32 Unk_7f98e0(const Unk_7f98e0_Arg* a0, u32 a1, u32 a2, Unk_7ecc90_Con* a3, voi
         l1.field_0 = 0x5050505;
         l1.field_4 = 5;
         switch (a1) {
-        case 2:
-            Unk_7f9400(self, &l1, a2);
-            break;
-        case 1:
-            Unk_7f8f60(self, &l1, a2);
-            break;
-        default:
-            Unk_7f8df0(self, &l1, a2);
-            break;
+            case 2:
+                Unk_7f9400(self, &l1, a2);
+                break;
+            case 1:
+                Unk_7f8f60(self, &l1, a2);
+                break;
+            default:
+                Unk_7f8df0(self, &l1, a2);
+                break;
         }
         u8 v3 = *reinterpret_cast<u8*>(reinterpret_cast<u8*>(&l1) + 0x5);
         if (static_cast<u64>(v3) != 0) {

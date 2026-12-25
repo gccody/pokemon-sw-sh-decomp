@@ -3,7 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_11bd380_Self_80_m10_48 {
     virtual void vf0();
     virtual void vf1();
@@ -107,30 +110,36 @@ void Unk_11bd380(void* a0, u64 a1) {
         }
         p2 = p2 + 1;
     }
-    *reinterpret_cast<Unk_Block<0x18>*>(p2) = *reinterpret_cast<Unk_Block<0x18>*>(reinterpret_cast<u8*>(p1) - 0x48);
+    *reinterpret_cast<Unk_Block<0x18>*>(p2) =
+        *reinterpret_cast<Unk_Block<0x18>*>(reinterpret_cast<u8*>(p1) - 0x48);
     Unk_11bdb10(p2->field_18, reinterpret_cast<u8*>(p1) - 0x30);
     Unk_11bd380_Self_80* p3 = self->field_88;
-    Unk_11bd380_Self_80_m10* p4 = *reinterpret_cast<Unk_11bd380_Self_80_m10**>(reinterpret_cast<u8*>(p3) - 0x10);
+    Unk_11bd380_Self_80_m10* p4 =
+        *reinterpret_cast<Unk_11bd380_Self_80_m10**>(reinterpret_cast<u8*>(p3) - 0x10);
     if (p4 != nullptr) {
         reinterpret_cast<Unk_11bd380_Self_80_m10_48*>(&p4->field_48)->vf3();
         *reinterpret_cast<Unk_11bd380_Self_80_m10**>(reinterpret_cast<u8*>(p3) - 0x10) = nullptr;
     }
-    Unk_11bd380_Self_80_m18* p5 = *reinterpret_cast<Unk_11bd380_Self_80_m18**>(reinterpret_cast<u8*>(p3) - 0x18);
+    Unk_11bd380_Self_80_m18* p5 =
+        *reinterpret_cast<Unk_11bd380_Self_80_m18**>(reinterpret_cast<u8*>(p3) - 0x18);
     if (p5 != nullptr) {
         reinterpret_cast<Unk_11bd380_Self_80_m18_48*>(&p5->field_48)->vf3();
         *reinterpret_cast<Unk_11bd380_Self_80_m18**>(reinterpret_cast<u8*>(p3) - 0x18) = nullptr;
     }
-    Unk_11bd380_Self_80_m20* p6 = *reinterpret_cast<Unk_11bd380_Self_80_m20**>(reinterpret_cast<u8*>(p3) - 0x20);
+    Unk_11bd380_Self_80_m20* p6 =
+        *reinterpret_cast<Unk_11bd380_Self_80_m20**>(reinterpret_cast<u8*>(p3) - 0x20);
     if (p6 != nullptr) {
         reinterpret_cast<Unk_11bd380_Self_80_m20_48*>(&p6->field_48)->vf3();
         *reinterpret_cast<Unk_11bd380_Self_80_m20**>(reinterpret_cast<u8*>(p3) - 0x20) = nullptr;
     }
-    Unk_11bd380_Self_80_m28* p7 = *reinterpret_cast<Unk_11bd380_Self_80_m28**>(reinterpret_cast<u8*>(p3) - 0x28);
+    Unk_11bd380_Self_80_m28* p7 =
+        *reinterpret_cast<Unk_11bd380_Self_80_m28**>(reinterpret_cast<u8*>(p3) - 0x28);
     if (p7 != nullptr) {
         reinterpret_cast<Unk_11bd380_Self_80_m28_48*>(&p7->field_48)->vf3();
         *reinterpret_cast<Unk_11bd380_Self_80_m28**>(reinterpret_cast<u8*>(p3) - 0x28) = nullptr;
     }
-    Unk_11bd380_Self_80_m30* p8 = *reinterpret_cast<Unk_11bd380_Self_80_m30**>(reinterpret_cast<u8*>(p3) - 0x30);
+    Unk_11bd380_Self_80_m30* p8 =
+        *reinterpret_cast<Unk_11bd380_Self_80_m30**>(reinterpret_cast<u8*>(p3) - 0x30);
     if (p8 != nullptr) {
         reinterpret_cast<Unk_11bd380_Self_80_m30_48*>(&p8->field_48)->vf3();
         *reinterpret_cast<Unk_11bd380_Self_80_m30**>(reinterpret_cast<u8*>(p3) - 0x30) = nullptr;

@@ -13,14 +13,24 @@ inline R Unk_Invoke(void* callable, Args... args) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_685250_Result {
     u64 _0[0xb];
-    union { u8 field_58; struct { u8 field_58_0 : 1, : 7; }; };
+    union {
+        u8 field_58;
+        struct {
+            u8 field_58_0 : 1, : 7;
+        };
+    };
 };
 struct Unk_14b71a0_Self_388;
 struct Unk_14b71a0_Self {
@@ -36,7 +46,12 @@ PKMN_OFFSET_ASSERT(Unk_14b71a0_Self, field_388, 0x388);
 PKMN_OFFSET_ASSERT(Unk_14b71a0_Self, field_394, 0x394);
 struct Unk_14b71a0_Self_388 {
     u64 _0[0xb];
-    union { u8 field_58; struct { u8 field_58_0 : 1, : 7; }; };
+    union {
+        u8 field_58;
+        struct {
+            u8 field_58_0 : 1, : 7;
+        };
+    };
 };
 struct Unk_14bab40_Self_18;
 struct Unk_14bab40_Self {
@@ -153,7 +168,8 @@ void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_14b71a0(void* a0) {
     Unk_14b71a0_Self* self = static_cast<Unk_14b71a0_Self*>(a0);
     void* p0 = self->field_c0;
-    Unk_685250_call(static_cast<const Unk_685250*>(p0), reinterpret_cast<u64>(&Unk_1ac8a33))->field_58_0 = false;
+    Unk_685250_call(static_cast<const Unk_685250*>(p0), reinterpret_cast<u64>(&Unk_1ac8a33))
+        ->field_58_0 = false;
     u32 v0 = self->field_394;
     void* p1 = self->field_c0;
     if (v0 != 0) {
@@ -205,7 +221,8 @@ void Unk_14bab40(void* a0) {
         Unk_14bab40_Self_18* p0 = self->field_18;
         Unk_17ac6a0_Result* r0 = Unk_17ac6a0(p0);
         s32 v3 = self->field_20;
-        static_cast<Unk_14bab40_S1*>(r0->field_18)[v3].field_8 = reinterpret_cast<u64>(reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x160>*>(self) + v0) + 0x178);
+        static_cast<Unk_14bab40_S1*>(r0->field_18)[v3].field_8 = reinterpret_cast<u64>(
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x160>*>(self) + v0) + 0x178);
         u8 v4 = self->field_2f1;
         self->field_2f1 = !((v4 & 1) != 0);
     }
@@ -231,7 +248,8 @@ void Unk_14bab40(void* a0) {
         p4->field_158 = nullptr;
         if (p5 != nullptr) {
             Unk_682dd0(p5);
-            Unk_14bab40_S4* p6 = &reinterpret_cast<Unk_ItemsAt<Unk_14bab40_S4, 0x160>*>(self)->Unk_At(v8);
+            Unk_14bab40_S4* p6 =
+                &reinterpret_cast<Unk_ItemsAt<Unk_14bab40_S4, 0x160>*>(self)->Unk_At(v8);
             u64 v10 = p6->field_8;
             u64 v11 = p6->field_10;
             Unk_14bab40_S5* p7 = p6->field_0;

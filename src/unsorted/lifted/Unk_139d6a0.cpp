@@ -5,7 +5,8 @@
 
 struct Unk_139d560_T;
 struct Unk_24ba4e0_Type;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_1346860_Result {
     u8 field_0;
     u64 field_8;
@@ -49,7 +50,8 @@ struct Unk_239a418_Ref {
 };
 struct Unk_137e480_Result_58;
 struct Unk_13471e0_Store {
-    template <class T0> Unk_1346860_Result Unk_1346030(const u32&, T0* const&, const u64&);
+    template <class T0>
+    Unk_1346860_Result Unk_1346030(const u32&, T0* const&, const u64&);
     u64 _0[0xb];
     Unk_137e480_Result_58* field_58;
 };
@@ -102,7 +104,9 @@ void Unk_139d6a0(u64 a0) {
     l1 = a0 + 0x60;
     u64 l2;
     l2 = 0x6010;
-    if (!r0->Unk_1346030<Unk_139d560_T>(*reinterpret_cast<u32*>(&Unk_1f347f8), *reinterpret_cast<Unk_139d560_T**>(&l1), l2).field_0) {
+    if (!r0->Unk_1346030<Unk_139d560_T>(*reinterpret_cast<u32*>(&Unk_1f347f8),
+                                        *reinterpret_cast<Unk_139d560_T**>(&l1), l2)
+             .field_0) {
         Unk_137e480_Result_58* p1 = r0->field_58;
         if (p1 != nullptr) {
             p1->vf10(&Unk_1f347f8);

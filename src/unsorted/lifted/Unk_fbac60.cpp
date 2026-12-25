@@ -70,16 +70,16 @@ bool Unk_fbac60(void* a0) {
     u8 v4 = p0->field_3a5;
     if (v3 == 2) {
         switch (v4) {
-        case 5:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 1;
-        default:
-            return true;
-        case 0:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 4;
-        case 6:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 2;
-        case 7:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 3;
+            case 5:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 1;
+            default:
+                return true;
+            case 0:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 4;
+            case 6:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 2;
+            case 7:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p1)) != 3;
         }
     }
     if (v4 != 1) {

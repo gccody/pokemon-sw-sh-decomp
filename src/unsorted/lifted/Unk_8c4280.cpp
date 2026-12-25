@@ -52,12 +52,15 @@ u64 Unk_8c4280(void* a0, void* a1) {
             do {
                 u32 r5 = Unk_7efef0(r0, static_cast<u8>(v4));
                 bool r6 = Unk_7f0500(static_cast<const Unk_7ee6b0*>(r0), r5);
-                if (r6 && static_cast<bool>(Unk_7f0160(static_cast<const Unk_7ee6b0*>(r0), r5)) && !Unk_7dfdd0_call(r3, reinterpret_cast<u64>(r0), r5)) {
+                if (r6 && static_cast<bool>(Unk_7f0160(static_cast<const Unk_7ee6b0*>(r0), r5)) &&
+                    !Unk_7dfdd0_call(r3, reinterpret_cast<u64>(r0), r5)) {
                     Unk_8c1f30_getField60(static_cast<const Unk_8c1f30*>(a0));
                     void* r7 = Unk_8c1f10_getField68(static_cast<const Unk_8c1f10*>(a0));
                     if (r7 != nullptr && Unk_780ec0(r5)) {
                         u8 r8 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0));
-                        u32 r9 = Unk_8a8770(r7, r8, Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r1)), r5, false);
+                        u32 r9 = Unk_8a8770(
+                            r7, r8, Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r1)), r5,
+                            false);
                         if (r9 != 0xe && r9 == v2) {
                             v5 = 1;
                             break;

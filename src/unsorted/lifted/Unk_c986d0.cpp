@@ -133,7 +133,7 @@ void Unk_c986d0(void* a0) {
         v5 = !r1;
         if (!((r0 ^ v5) & 1)) {
             if (r1) {
-                label0:;
+            label0:;
                 p1 = self->field_88;
                 if (p1->field_43c != 0) {
                     r2 = p1->vf56(reinterpret_cast<void*>(reinterpret_cast<u64>(p1) + 0x43c), 0.0f);
@@ -159,7 +159,7 @@ void Unk_c986d0(void* a0) {
                 v11 = v6 + v8;
                 if (!(v11 > v7)) {
                     v10 = v11;
-                    label2:;
+                label2:;
                     self->field_88->vf48(&Unk_27d9bd0, v10, v8);
                     if (v10 < 1.6f) {
                         v12 = self->field_100 + 1;
@@ -169,7 +169,7 @@ void Unk_c986d0(void* a0) {
                     self->field_100 = v12;
                     return;
                 }
-                label1:;
+            label1:;
                 v10 = v7;
                 goto label2;
             }

@@ -32,7 +32,8 @@ PKMN_OFFSET_ASSERT(Unk_ec0d20_Local50, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_ec0d20_Local50, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_ec0d20_Local50, field_18, 0x18);
 struct Unk_a7bb80_Views {
-    template <class T0> T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
 };
 struct Unk_23f6328;
 struct Unk_ec0d20_Local50_18_48 {
@@ -65,12 +66,18 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 extern "C" unsigned long strlen(const char*);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 
 // 0x7100ec0d20
 void Unk_ec0d20(void* a0, void* a1) {

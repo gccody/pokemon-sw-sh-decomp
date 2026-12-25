@@ -101,9 +101,9 @@ struct Unk_27effc0 {
 };
 struct Unk_23e0920 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27effc0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27effc0::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_13c5b10_S5 {
     virtual Unk_239a418_Type* vf0();
@@ -169,7 +169,8 @@ u64 Unk_13c5990(void*, void* a1) {
         }
         p4 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
         void* r0 = p4->vf0();
-        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23dcdd0::Unk_GetType()) && reinterpret_cast<Unk_13c5990_S0*>(reinterpret_cast<u8*>(p4) - 0x50)->field_1a0 == v0) {
+        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23dcdd0::Unk_GetType()) &&
+            reinterpret_cast<Unk_13c5990_S0*>(reinterpret_cast<u8*>(p4) - 0x50)->field_1a0 == v0) {
             if (!(*p3)->vf17()) {
                 break;
             }
@@ -178,9 +179,13 @@ u64 Unk_13c5990(void*, void* a1) {
             p3 = p3 + 1;
         }
     }
-    reinterpret_cast<void (*)(void*)>(reinterpret_cast<Unk_13c5990_S2*>(reinterpret_cast<u8*>(p4) - 0x50)->field_48->field_10)(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) + 0x48);
-    Unk_13c5990_S3** p5 = reinterpret_cast<Unk_13c5990_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_208;
-    Unk_13c5990_S3** p6 = reinterpret_cast<Unk_13c5990_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_210;
+    reinterpret_cast<void (*)(void*)>(
+        reinterpret_cast<Unk_13c5990_S2*>(reinterpret_cast<u8*>(p4) - 0x50)->field_48->field_10)(
+        reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) + 0x48);
+    Unk_13c5990_S3** p5 =
+        reinterpret_cast<Unk_13c5990_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_208;
+    Unk_13c5990_S3** p6 =
+        reinterpret_cast<Unk_13c5990_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_210;
     Unk_13c5990_S3** p7 = p5;
     u64 v1;
     for (;;) {
@@ -197,7 +202,9 @@ u64 Unk_13c5990(void*, void* a1) {
         }
         p7 = p7 + 1;
     }
-    reinterpret_cast<Unk_13c5990_S6*>(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) + 0x48)->vf3();
+    reinterpret_cast<Unk_13c5990_S6*>(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) +
+                                      0x48)
+        ->vf3();
     return v1;
 }
 
@@ -216,7 +223,8 @@ u64 Unk_13c5b10(void*, void* a1) {
         }
         p4 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
         void* r0 = p4->vf0();
-        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23dcdd0::Unk_GetType()) && reinterpret_cast<Unk_13c5b10_S0*>(reinterpret_cast<u8*>(p4) - 0x50)->field_1a0 == v0) {
+        if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23dcdd0::Unk_GetType()) &&
+            reinterpret_cast<Unk_13c5b10_S0*>(reinterpret_cast<u8*>(p4) - 0x50)->field_1a0 == v0) {
             if (!(*p3)->vf17()) {
                 break;
             }
@@ -225,9 +233,13 @@ u64 Unk_13c5b10(void*, void* a1) {
             p3 = p3 + 1;
         }
     }
-    reinterpret_cast<void (*)(void*)>(reinterpret_cast<Unk_13c5b10_S2*>(reinterpret_cast<u8*>(p4) - 0x50)->field_48->field_10)(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) + 0x48);
-    Unk_13c5b10_S3** p5 = reinterpret_cast<Unk_13c5b10_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_208;
-    Unk_13c5b10_S3** p6 = reinterpret_cast<Unk_13c5b10_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_210;
+    reinterpret_cast<void (*)(void*)>(
+        reinterpret_cast<Unk_13c5b10_S2*>(reinterpret_cast<u8*>(p4) - 0x50)->field_48->field_10)(
+        reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) + 0x48);
+    Unk_13c5b10_S3** p5 =
+        reinterpret_cast<Unk_13c5b10_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_208;
+    Unk_13c5b10_S3** p6 =
+        reinterpret_cast<Unk_13c5b10_S4*>(reinterpret_cast<u8*>(p4) - 0x50)->field_210;
     Unk_13c5b10_S3** p7 = p5;
     u64 v1;
     for (;;) {
@@ -244,6 +256,8 @@ u64 Unk_13c5b10(void*, void* a1) {
         }
         p7 = p7 + 1;
     }
-    reinterpret_cast<Unk_13c5b10_S6*>(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) + 0x48)->vf3();
+    reinterpret_cast<Unk_13c5b10_S6*>(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p4) - 0x50) +
+                                      0x48)
+        ->vf3();
     return v1;
 }

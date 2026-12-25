@@ -1,23 +1,37 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_7c2da0;
 struct Unk_c66b10;
 struct Unk_c66cc0;
-template <typename> struct Unk_239a418_Ref2;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref2;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_236d378 {
     virtual void vf0();
     virtual void vf1();
@@ -84,16 +98,23 @@ PKMN_OFFSET_ASSERT(Unk_23dcd48, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_23dcd48, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_23dcd48, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_23dcd48, field_118, 0x118);
-template <> struct std::__1::vector<Unk_239a418_Ref2<Unk_c66b10>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_c66b10>>> {
+template <>
+struct std::__1::vector<Unk_239a418_Ref2<Unk_c66b10>,
+                        Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_c66b10>>> {
     void reserve(u64);
 };
-template <> struct std::__1::vector<Unk_c66cc0, Unk_2771620_Allocator<Unk_c66cc0>> {
+template <>
+struct std::__1::vector<Unk_c66cc0, Unk_2771620_Allocator<Unk_c66cc0>> {
     void reserve(u64);
 };
 extern u32 Unk_2771620;
 void Unk_7c2da0_set(Unk_7c2da0*);
 void* Unk_65d700();
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 inline void* Unk_2771620_Top() {
     struct Stack {
         void* items[16];
@@ -124,7 +145,8 @@ struct Unk_2771620_Vector {
         u32 field_10;
     };
     Unk_2771620_Vector() : field_0(0), field_8(0), field_10(0) {}
-    explicit Unk_2771620_Vector(const Allocator& allocator) : field_0(0), field_8(0), field_10(0), field_18(allocator) {}
+    explicit Unk_2771620_Vector(const Allocator& allocator)
+        : field_0(0), field_8(0), field_10(0), field_18(allocator) {}
     u64 field_0;
     u64 field_8;
     u64 field_10;
@@ -150,11 +172,16 @@ Unk_23dcd48::Unk_23dcd48(u64 a0, void* a1) : Unk_236d378() {
     field_c8 = a0;
     field_d0 = 0;
     field_78 = 0;
-    new (reinterpret_cast<std::__1::vector<Unk_c66cc0, Unk_2771620_Allocator<Unk_c66cc0>>*>(field_e0)) Unk_2771620_Vector();
+    new (reinterpret_cast<std::__1::vector<Unk_c66cc0, Unk_2771620_Allocator<Unk_c66cc0>>*>(
+        field_e0)) Unk_2771620_Vector();
     field_110 = 0;
     field_118 = 7;
-    reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_c66b10>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_c66b10>>>*>(field_b0)->reserve(0x800);
-    reinterpret_cast<std::__1::vector<Unk_c66cc0, Unk_2771620_Allocator<Unk_c66cc0>>*>(field_e0)->reserve(0x800);
+    reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_c66b10>,
+                                      Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_c66b10>>>*>(
+        field_b0)
+        ->reserve(0x800);
+    reinterpret_cast<std::__1::vector<Unk_c66cc0, Unk_2771620_Allocator<Unk_c66cc0>>*>(field_e0)
+        ->reserve(0x800);
     *reinterpret_cast<Unk_Block<0x10>*>(&field_78) = *static_cast<Unk_Block<0x10>*>(a1);
     field_48 = a0;
 }

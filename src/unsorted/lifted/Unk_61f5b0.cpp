@@ -1,19 +1,23 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_5cfaf0_Name;
 struct Unk_cfa610_Model;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -51,8 +55,14 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_239bb58_0 {
     virtual void vf0();
     virtual void vf1();
@@ -326,9 +336,19 @@ u32 Unk_612ef0(const Unk_cfa610_Model*, const Unk_5cfaf0_Name&);
 extern u32 Unk_2771620;
 Unk_65af00_Result_60* Unk_65b300(void*, void*, void*, void*);
 void Unk_5d0f90(void*, const void*, s32, s32);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern u8 Unk_1f07a88 __attribute__((visibility("hidden")));
-namespace nn { namespace hid { namespace VibrationNode { extern u8 DefaultVibrationSampleInterval; } } }
+namespace nn {
+namespace hid {
+namespace VibrationNode {
+extern u8 DefaultVibrationSampleInterval;
+}
+}  // namespace hid
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -360,13 +380,15 @@ Unk_239cfd0::Unk_239cfd0(void* a0, u32 a1) : Unk_239bb58(1, false) {
     u64 v0 = p0->field_c0;
     if (v0 != 0) {
         reinterpret_cast<void (*)(void*, void*)>(v0)(p0->field_d0, field_e0);
-        *reinterpret_cast<Unk_Block<0x20>*>(&field_c0) = *reinterpret_cast<Unk_Block<0x20>*>(p0->field_b0);
+        *reinterpret_cast<Unk_Block<0x20>*>(&field_c0) =
+            *reinterpret_cast<Unk_Block<0x20>*>(p0->field_b0);
     }
     memset(field_140, 0, 0x20);
     u64 v1 = p0->field_140;
     if (v1 != 0) {
         reinterpret_cast<void (*)(void*, void*)>(v1)(p0->field_150, field_160);
-        *reinterpret_cast<Unk_Block<0x20>*>(field_140) = *reinterpret_cast<Unk_Block<0x20>*>(p0->field_130);
+        *reinterpret_cast<Unk_Block<0x20>*>(field_140) =
+            *reinterpret_cast<Unk_Block<0x20>*>(p0->field_130);
     }
     new (reinterpret_cast<u8*>(this) + 0xb0) Unk_23c1440;
     Unk_61f5b0_Self_1c0* p2 = p1_->field_20;
@@ -384,7 +406,12 @@ Unk_239cfd0::Unk_239cfd0(void* a0, u32 a1) : Unk_239bb58(1, false) {
     field_1d8 = 1;
     field_1dc = 0;
     if (!Unk_615d40(field_1c8, a1)) {
-        field_1d4 = Unk_612ef0(reinterpret_cast<const Unk_cfa610_Model*>(field_1c0), *reinterpret_cast<Unk_5cfaf0_Name*>(reinterpret_cast<u8*>(static_cast<Unk_Stride<0x60>*>(field_1c8->field_68->field_260) + static_cast<s32>(a1)) + 0x20));
+        field_1d4 = Unk_612ef0(reinterpret_cast<const Unk_cfa610_Model*>(field_1c0),
+                               *reinterpret_cast<Unk_5cfaf0_Name*>(
+                                   reinterpret_cast<u8*>(static_cast<Unk_Stride<0x60>*>(
+                                                             field_1c8->field_68->field_260) +
+                                                         static_cast<s32>(a1)) +
+                                   0x20));
     }
     Unk_61f5b0_Self_b8* p4 = field_b8;
     s32 v2 = field_1d0;
@@ -392,11 +419,13 @@ Unk_239cfd0::Unk_239cfd0(void* a0, u32 a1) : Unk_239bb58(1, false) {
     u64 v3 = field_a0;
     u64 v4;
     if (static_cast<Unk_61f5b0_S0*>(p5)[v2].field_4c != 0) {
-        v4 = static_cast<u64>(static_cast<Unk_61f5b0_S2*>(p5)[v2].field_50->field_8 + 3 & 7) << 0x22;
+        v4 = static_cast<u64>(static_cast<Unk_61f5b0_S2*>(p5)[v2].field_50->field_8 + 3 & 7)
+             << 0x22;
     } else {
         v4 = 0xc00000000;
     }
-    field_a0 = v4 | v3 & 0xffffffe3fffffc1f | (static_cast<u64>(static_cast<Unk_61f5b0_S3*>(p5)[v2].field_48) & 0x1f) << 5;
+    field_a0 = v4 | v3 & 0xffffffe3fffffc1f |
+               (static_cast<u64>(static_cast<Unk_61f5b0_S3*>(p5)[v2].field_48) & 0x1f) << 5;
 }
 
 // 0x710065af00
@@ -410,7 +439,9 @@ Unk_239a418* Unk_New::Unk_65af00(void* a0) {
         if (r0 != nullptr) {
             new (r0) Unk_239a418();
             new (r0) Unk_239f770;
-            Unk_65af00_Result_60* r1 = Unk_65b300(&l0, r0->field_8, &Unk_1f07a88, const_cast<u8*>(&nn::hid::VibrationNode::DefaultVibrationSampleInterval));
+            Unk_65af00_Result_60* r1 = Unk_65b300(
+                &l0, r0->field_8, &Unk_1f07a88,
+                const_cast<u8*>(&nn::hid::VibrationNode::DefaultVibrationSampleInterval));
             if (r1 != nullptr) {
                 reinterpret_cast<Unk_65af00_Result_60_48*>(&r1->field_48)->vf2();
             }
@@ -425,7 +456,9 @@ Unk_239a418* Unk_New::Unk_65af00(void* a0) {
         p1_->vf23();
         new (r0) Unk_239a418();
         new (r0) Unk_239f770;
-        Unk_65af00_Result_60* r2 = Unk_65b300(&l0, r0->field_8, &Unk_1f07a88, const_cast<u8*>(&nn::hid::VibrationNode::DefaultVibrationSampleInterval));
+        Unk_65af00_Result_60* r2 =
+            Unk_65b300(&l0, r0->field_8, &Unk_1f07a88,
+                       const_cast<u8*>(&nn::hid::VibrationNode::DefaultVibrationSampleInterval));
         if (r2 != nullptr) {
             reinterpret_cast<Unk_65af00_Result_60_48*>(&r2->field_48)->vf2();
         }

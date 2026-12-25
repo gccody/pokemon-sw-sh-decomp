@@ -54,64 +54,65 @@ bool Unk_124b740(void* a0) {
     Unk_1249dd0(self->field_a8);
     u32 v0 = self->field_78;
     switch (v0) {
-    case 0:
-        Unk_124b910(self);
-        result = false;
-        break;
-    case 1:
-        Unk_124b9c0(self);
-        result = false;
-        break;
-    case 2:
-        Unk_124bb40(self);
-        result = false;
-        break;
-    case 3:
-        if (!Unk_eb8c60(reinterpret_cast<u64>(self->field_a0))) {
+        case 0:
+            Unk_124b910(self);
             result = false;
-        } else {
-            self->field_78 = 4;
-            Unk_eb8a30(self->field_a0, 1);
-            self->field_98->field_5cc = 0;
+            break;
+        case 1:
+            Unk_124b9c0(self);
             result = false;
+            break;
+        case 2:
+            Unk_124bb40(self);
+            result = false;
+            break;
+        case 3:
+            if (!Unk_eb8c60(reinterpret_cast<u64>(self->field_a0))) {
+                result = false;
+            } else {
+                self->field_78 = 4;
+                Unk_eb8a30(self->field_a0, 1);
+                self->field_98->field_5cc = 0;
+                result = false;
+            }
+            break;
+        case 4:
+            Unk_124bf80(self);
+            result = false;
+            break;
+        case 5:
+            Unk_124c030(self);
+            result = false;
+            break;
+        case 6:
+            result = true;
+            break;
+        case 7: {
+            if (Unk_eb6530(self->field_98)) {
+                result = false;
+            } else {
+                Unk_124b740_Self_98* p0 = self->field_98;
+                self->field_78 = 1;
+                Unk_79eb80(p0, p0->field_824 != 0);
+                result = false;
+            }
+            break;
         }
-        break;
-    case 4:
-        Unk_124bf80(self);
-        result = false;
-        break;
-    case 5:
-        Unk_124c030(self);
-        result = false;
-        break;
-    case 6:
-        result = true;
-        break;
-    case 7: {
-        if (Unk_eb6530(self->field_98)) {
-            result = false;
-        } else {
-            Unk_124b740_Self_98* p0 = self->field_98;
-            self->field_78 = 1;
-            Unk_79eb80(p0, p0->field_824 != 0);
-            result = false;
+        case 8: {
+            if (Unk_eb6530(self->field_98)) {
+                result = false;
+            } else {
+                self->field_78 = 7;
+                Unk_124b740_Self_98* p1 = self->field_98;
+                u64 l0;
+                l0 = 0x7e6282327890dd21;
+                Unk_14aad40_Result* r0 =
+                    Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p1->field_2b0), l0);
+                r0->field_58 |= 1;
+                result = false;
+            }
+            break;
         }
-        break;
-    }
-    case 8: {
-        if (Unk_eb6530(self->field_98)) {
-            result = false;
-        } else {
-            self->field_78 = 7;
-            Unk_124b740_Self_98* p1 = self->field_98;
-            u64 l0;
-            l0 = 0x7e6282327890dd21;
-            Unk_14aad40_Result* r0 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p1->field_2b0), l0);
-            r0->field_58 |= 1;
-            result = false;
-        }
-        break;
-    }
     }
     return result;
 }

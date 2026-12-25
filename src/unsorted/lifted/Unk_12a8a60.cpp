@@ -78,7 +78,8 @@ void Unk_12a8a60(void* a0) {
     Unk_2432938* p0 = self->field_428;
     u32 v1 = self->field_414;
     Unk_1298270_Jobs* p1 = self->field_420;
-    Unk_129f050_Return r1 = Unk_129f050(p1, r0, v0, Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0), v1)->field_1);
+    Unk_129f050_Return r1 =
+        Unk_129f050(p1, r0, v0, Unk_13736e0(reinterpret_cast<Unk_13736e0_Owner*>(p0), v1)->field_1);
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x434) = r1.field_0;
     self->field_43c = r1.field_8;
     Unk_24ba4e0_Data_0_1d8_48* p3;
@@ -95,7 +96,8 @@ void Unk_12a8a60(void* a0) {
     } else {
         Unk_24ba4e0_Data_0_1d8* p4 = Unk_24ba4e0->field_1d8;
         if (p4 == nullptr) {
-            Unk_1367100(nullptr, static_cast<u16>(static_cast<u32>(r1.field_0 >> 0x10)), static_cast<u16>(static_cast<u32>(r1.field_0 >> 0x20)), true);
+            Unk_1367100(nullptr, static_cast<u16>(static_cast<u32>(r1.field_0 >> 0x10)),
+                        static_cast<u16>(static_cast<u32>(r1.field_0 >> 0x20)), true);
             return;
         }
         reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p4->field_48)->vf2();

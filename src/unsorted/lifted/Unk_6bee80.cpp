@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <pia/common/Unk_165e060.h>
+#include <types.h>
 
 struct Unk_1738980;
 struct Unk_6bee80_Self {
@@ -83,7 +83,8 @@ bool Unk_6bee80(u64 a0, u64 a1, u64 a2, u32 a3, u16 a4, u8 a5) {
     reinterpret_cast<Unk_6bee80_Self*>(a0)->field_240f2 = v0;
     reinterpret_cast<Unk_6bee80_Self*>(a0)->field_240f3 = false;
     u64 v1 = static_cast<u64>(a3);
-    memcpy(reinterpret_cast<Unk_6bee80_Self*>(a0)->field_240f4, reinterpret_cast<const void*>(a2), v1);
+    memcpy(reinterpret_cast<Unk_6bee80_Self*>(a0)->field_240f4, reinterpret_cast<const void*>(a2),
+           v1);
     u64 v2 = Unk_24ba160;
     if (v2 == 0) {
         return false;
@@ -98,7 +99,8 @@ bool Unk_6bee80(u64 a0, u64 a1, u64 a2, u32 a3, u16 a4, u8 a5) {
     }
     u64 v3 = p1->field_f0;
     if (v3 == a1) {
-        Unk_6bf020(reinterpret_cast<void*>(a0), a1, p0, static_cast<u32>(static_cast<u64>(a3) + 4), a5);
+        Unk_6bf020(reinterpret_cast<void*>(a0), a1, p0, static_cast<u32>(static_cast<u64>(a3) + 4),
+                   a5);
     } else {
         if (!r0->vf16(a1)) {
             return false;
@@ -130,7 +132,8 @@ bool Unk_6bf240(u64 a0, u64 a1, u32 a2, u16 a3, u8 a4) {
     reinterpret_cast<Unk_6bf240_Self*>(a0)->field_240f0 = a3;
     reinterpret_cast<Unk_6bf240_Self*>(a0)->field_240f2 = v0;
     reinterpret_cast<Unk_6bf240_Self*>(a0)->field_240f3 = false;
-    memcpy(reinterpret_cast<Unk_6bf240_Self*>(a0)->field_240f4, reinterpret_cast<const void*>(a1), static_cast<u64>(a2));
+    memcpy(reinterpret_cast<Unk_6bf240_Self*>(a0)->field_240f4, reinterpret_cast<const void*>(a1),
+           static_cast<u64>(a2));
     u64 v1 = Unk_24ba160;
     if (v1 == 0) {
         return false;
@@ -145,10 +148,12 @@ bool Unk_6bf240(u64 a0, u64 a1, u32 a2, u16 a3, u8 a4) {
     }
     u64 v2 = p1->field_f0;
     if (v2 != 0) {
-        Unk_6bf020(reinterpret_cast<void*>(a0), v2, p0, static_cast<u32>(static_cast<u64>(a2) + 4), a4);
+        Unk_6bf020(reinterpret_cast<void*>(a0), v2, p0, static_cast<u32>(static_cast<u64>(a2) + 4),
+                   a4);
     }
     if (Unk_1738980_call(static_cast<Unk_1738980*>(r0))) {
-        nn::pia::Unk_165e060 l0 = Unk_17385b0(r0, static_cast<const void*>(p0), static_cast<u32>(static_cast<u64>(a2) + 4), nullptr);
+        nn::pia::Unk_165e060 l0 = Unk_17385b0(r0, static_cast<const void*>(p0),
+                                              static_cast<u32>(static_cast<u64>(a2) + 4), nullptr);
         u32 v3 = l0.m_Value;
         if (v3 != 0) {
             {

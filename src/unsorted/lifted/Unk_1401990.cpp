@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -68,7 +69,8 @@ inline T* Unk_LockWith(void* ptr) {
     do {
         if (!Unk_IsKind(handle->type, GetType()))
             return nullptr;
-        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             u8* object = handle->object;
             return object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
         }
@@ -109,9 +111,9 @@ struct Unk_2433b70 {
 };
 struct Unk_2436f28 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2433b70::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2433b70::Unk_GetType());
+        return &type;
+    }
 };
 Unk_239a418_Ref<void> Unk_13fa750(void*, u64);
 
@@ -124,7 +126,8 @@ void Unk_1401990(void* a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6) {
     if (p0 != nullptr) {
         Unk_1401990_S0* p1 = Unk_LockWith<Unk_1401990_S0, Unk_2436f28::Unk_GetType>(p0);
         if (p1 != nullptr) {
-            Unk_1401990_S1* p2 = reinterpret_cast<Unk_1401990_S1*>(reinterpret_cast<u8*>(p1) + 0x2c0);
+            Unk_1401990_S1* p2 =
+                reinterpret_cast<Unk_1401990_S1*>(reinterpret_cast<u8*>(p1) + 0x2c0);
             reinterpret_cast<Unk_1401990_S2*>(reinterpret_cast<u8*>(p1) + 0x48)->vf3();
             p3 = p2;
         } else {

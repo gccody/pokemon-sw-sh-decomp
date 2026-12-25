@@ -64,16 +64,16 @@ bool Unk_8931a0(void* a0) {
     u8 v4 = self->field_3a5;
     if (v3 == 2) {
         switch (v4) {
-        case 5:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 1;
-        default:
-            return true;
-        case 0:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 4;
-        case 6:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 2;
-        case 7:
-            return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 3;
+            case 5:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 1;
+            default:
+                return true;
+            case 0:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 4;
+            case 6:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 2;
+            case 7:
+                return Unk_10619f0(static_cast<Unk_27d1048_Object*>(p0)) != 3;
         }
     }
     if (v4 != 1) {

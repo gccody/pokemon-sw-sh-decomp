@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 #include <new>
 
 struct Unk_23f4660_Name;
@@ -21,11 +21,15 @@ inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
-struct Unk_Vector { float32x4_t value; };
+struct Unk_Vector {
+    float32x4_t value;
+};
 struct Unk_93b600_Self {
     u64 _0[0x20];
     u8 field_100[0x4cc];
@@ -239,11 +243,14 @@ void Unk_93b600(void* a0, void* a1, void* a2) {
                         for (;;) {
                             u32 v5 = v4 == 0xa ? v2 + 1 : v2;
                             if (v3 >= r0) {
-                                if (v5 != 2 || Unk_93b7e0(r1, self->field_638, a1) > Unk_93cbf0(self->field_620)) {
+                                if (v5 != 2 || Unk_93b7e0(r1, self->field_638, a1) >
+                                                   Unk_93cbf0(self->field_620)) {
                                     v6 = 0;
                                     break;
                                 }
-                                v6 = Unk_93cbe0_call(static_cast<const Unk_93cbe0*>(self->field_620), self->field_638);
+                                v6 =
+                                    Unk_93cbe0_call(static_cast<const Unk_93cbe0*>(self->field_620),
+                                                    self->field_638);
                                 break;
                             }
                             u16 v7 = reinterpret_cast<u16*>(r1)[v3];
@@ -283,7 +290,8 @@ void Unk_93b600(void* a0, void* a1, void* a2) {
     } else {
         Unk_93cbc0_call(static_cast<const Unk_93cbc0*>(p0), reinterpret_cast<u64>(a1));
     }
-    Unk_93cc30_call(static_cast<const Unk_93cc30*>(self->field_620), static_cast<u64>(self->field_634));
+    Unk_93cc30_call(static_cast<const Unk_93cc30*>(self->field_620),
+                    static_cast<u64>(self->field_634));
     Unk_93b8e0(self, p2_->field_1, p2_->field_8);
     self->field_630 = p2_->field_4;
     if (p2_->field_a != 0 && self->field_6a8 == 0) {
@@ -314,12 +322,14 @@ void Unk_23c4ef0_Owner::Unk_952f90(u32 a0, bool) {
         static_cast<Unk_952f90_S0*>(nullptr)->field_3c8 = l0.field_8;
         static_cast<Unk_952f90_S0*>(nullptr)->field_3c0 = l0.field_0;
     } else {
-        Unk_952f90_S1** p0 = &reinterpret_cast<Unk_ItemsAt<Unk_952f90_S1*, 0x580>*>(this)->Unk_At(a0);
+        Unk_952f90_S1** p0 =
+            &reinterpret_cast<Unk_ItemsAt<Unk_952f90_S1*, 0x580>*>(this)->Unk_At(a0);
         Unk_952f90_S1* p1 = *p0;
         if (p1 != nullptr) {
             reinterpret_cast<Unk_952f90_S2*>(&p1->field_48)->vf2();
         }
-        reinterpret_cast<Unk_Vector&>(p1->field_3c0) = reinterpret_cast<Unk_Vector&>(*reinterpret_cast<float32x4_t*>(&l0));
+        reinterpret_cast<Unk_Vector&>(p1->field_3c0) =
+            reinterpret_cast<Unk_Vector&>(*reinterpret_cast<float32x4_t*>(&l0));
         if (p1 != nullptr) {
             reinterpret_cast<Unk_952f90_S2*>(&p1->field_48)->vf3();
         }
@@ -358,7 +368,10 @@ void Unk_95ae30(void* a0, const Unk_23f4660_Name* a1, bool a2) {
     Unk_17e90d0_Result* p2;
     if (l1.field_18 != 0) {
         Unk_95ae30_Local70_0* p1 = l1.field_0;
-        char* r0 = strrchr(static_cast<const char*>(*(p1 == nullptr ? &Unk_236d888 : reinterpret_cast<void**>(p1->field_60))), 0x2f);
+        char* r0 =
+            strrchr(static_cast<const char*>(
+                        *(p1 == nullptr ? &Unk_236d888 : reinterpret_cast<void**>(p1->field_60))),
+                    0x2f);
         v1 = false;
         p2 = reinterpret_cast<Unk_17e90d0_Result*>(r0);
     } else {
@@ -366,7 +379,8 @@ void Unk_95ae30(void* a0, const Unk_23f4660_Name* a1, bool a2) {
         v1 = true;
         p2 = reinterpret_cast<Unk_17e90d0_Result*>(r1);
     }
-    u64 v2 = Unk_Hash(static_cast<const char*>(p2 == nullptr ? nullptr : static_cast<void*>(p2->field_1)));
+    u64 v2 = Unk_Hash(
+        static_cast<const char*>(p2 == nullptr ? nullptr : static_cast<void*>(p2->field_1)));
     self->field_1dc8 = v2;
     self->field_a0 = 1;
     self->field_16f9 = v0;

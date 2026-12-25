@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_1164130;
 struct Unk_239a418;
@@ -34,7 +34,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -99,13 +100,15 @@ bool Unk_11aae50(void* a0, void* a1) {
             Unk_11aae50_Local40___ l0;
             l0.field_0 = 0x3c766c0b2b688619;
             l0.field_8 = 0;
-            Unk_1160e20(static_cast<Unk_239a418*>(r2), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+            Unk_1160e20(static_cast<Unk_239a418*>(r2), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
+                        0);
         } else {
             void* r3 = Unk_1162eb0(static_cast<Unk_241b640*>(a0));
             Unk_11aae50_Local40__ l1;
             l1.field_0 = 0xa7b94615d661f69e;
             l1.field_8 = 0;
-            Unk_1160e20(static_cast<Unk_239a418*>(r3), *reinterpret_cast<Unk_241c218_Pair*>(&l1), 0);
+            Unk_1160e20(static_cast<Unk_239a418*>(r3), *reinterpret_cast<Unk_241c218_Pair*>(&l1),
+                        0);
         }
         {
             Unk_5cfaf0_Name l2(("Play_Camp_Get_Ball"));

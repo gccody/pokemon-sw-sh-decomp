@@ -1,11 +1,14 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <functional>
-#include <stdlib.h>
 
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_ff3ce0_Self_0;
 struct Unk_ff3ce0_Local80_30;
 struct Unk_ff3ce0_Local80 {
@@ -124,13 +127,19 @@ void Unk_ff3ce0(Unk_ff3ce0_Self* a0, Unk_ff3ce0_Arg1* a1) {
         if (a0->field_8 < v3) {
             abort();
         }
-        a0->field_40 = a0->field_0->vf2(reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v3)) + v3) << 3, 4);
+        a0->field_40 = a0->field_0->vf2(
+            reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v3)) + v3)
+                << 3,
+            4);
         a0->field_50 = v3;
     }
-    reinterpret_cast<std::function<void()>*>(reinterpret_cast<Unk_ff3ce0_Local80_30*>(l0.field_10))->~function();
+    reinterpret_cast<std::function<void()>*>(reinterpret_cast<Unk_ff3ce0_Local80_30*>(l0.field_10))
+        ->~function();
     u64 v4 = a1->field_48;
     if (v4 == 0) {
         return;
     }
-    memmove(a0->field_40, static_cast<const void*>(a1->field_40), reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v4)) + v4) << 3);
+    memmove(a0->field_40, static_cast<const void*>(a1->field_40),
+            reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(v4)) + v4)
+                << 3);
 }

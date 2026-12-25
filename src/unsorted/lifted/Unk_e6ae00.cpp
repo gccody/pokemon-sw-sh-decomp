@@ -40,9 +40,9 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_e6b340_Self_60_60 {
     virtual Unk_239a418_Type* vf0();
@@ -70,7 +70,8 @@ struct Unk_e6b340_S1 {
     u8 field_50[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_e6b340_S1, field_50, 0x50);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_e6afa0(void*, bool);
 
 // 0x7100e6ae00
@@ -102,7 +103,8 @@ bool Unk_e6ae00(void* a0) {
     } else {
         p4 = nullptr;
     }
-    Unk_e6ae00_S0* p6 = Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p4->field_50)) ? p4 : nullptr;
+    Unk_e6ae00_S0* p6 =
+        Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p4->field_50)) ? p4 : nullptr;
     if (p6->field_700 == 0) {
         return true;
     }
@@ -132,7 +134,9 @@ bool Unk_e6ae00(void* a0) {
     } else {
         p11 = nullptr;
     }
-    Unk_e6afa0(Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p11->field_50)) ? p11 : nullptr, true);
+    Unk_e6afa0(
+        Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p11->field_50)) ? p11 : nullptr,
+        true);
     return false;
 }
 
@@ -165,7 +169,8 @@ bool Unk_e6b340(void* a0) {
     } else {
         p4 = nullptr;
     }
-    Unk_e6b340_S0* p6 = Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p4->field_50)) ? p4 : nullptr;
+    Unk_e6b340_S0* p6 =
+        Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p4->field_50)) ? p4 : nullptr;
     if (p6->field_700 != 0) {
         return true;
     }
@@ -195,6 +200,8 @@ bool Unk_e6b340(void* a0) {
     } else {
         p11 = nullptr;
     }
-    Unk_e6afa0(Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p11->field_50)) ? p11 : nullptr, false);
+    Unk_e6afa0(
+        Unk_61a530<Unk_23f31e8>(reinterpret_cast<Unk_239a498*>(p11->field_50)) ? p11 : nullptr,
+        false);
     return false;
 }

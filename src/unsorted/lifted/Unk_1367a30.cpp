@@ -34,53 +34,53 @@ u32 Unk_1367a30(Unk_239a418* a0, u16 a1) {
     u32 v1;
     void** p0;
     switch (Unk_786a40(v0, 0xe)) {
-    case 0: {
-        v1 = 0x3c;
-        p0 = reinterpret_cast<void**>(self->field_1358);
-        break;
-    }
-    default:
-        return 0;
-    case 1: {
-        v1 = 0x1e;
-        p0 = reinterpret_cast<void**>(self->field_1360);
-        break;
-    }
-    case 2: {
-        v1 = 0x14;
-        p0 = reinterpret_cast<void**>(self->field_1368);
-        break;
-    }
-    case 3: {
-        v1 = 0x50;
-        p0 = reinterpret_cast<void**>(self->field_1370);
-        break;
-    }
-    case 4: {
-        v1 = 0x226;
-        p0 = reinterpret_cast<void**>(self->field_1378);
-        break;
-    }
-    case 5: {
-        v1 = 0xd2;
-        p0 = reinterpret_cast<void**>(self->field_1380);
-        break;
-    }
-    case 6: {
-        v1 = 0x64;
-        p0 = reinterpret_cast<void**>(self->field_1388);
-        break;
-    }
-    case 7: {
-        v1 = 0x64;
-        p0 = reinterpret_cast<void**>(self->field_1390);
-        break;
-    }
-    case 8: {
-        v1 = 0x40;
-        p0 = reinterpret_cast<void**>(self->field_1398);
-        break;
-    }
+        case 0: {
+            v1 = 0x3c;
+            p0 = reinterpret_cast<void**>(self->field_1358);
+            break;
+        }
+        default:
+            return 0;
+        case 1: {
+            v1 = 0x1e;
+            p0 = reinterpret_cast<void**>(self->field_1360);
+            break;
+        }
+        case 2: {
+            v1 = 0x14;
+            p0 = reinterpret_cast<void**>(self->field_1368);
+            break;
+        }
+        case 3: {
+            v1 = 0x50;
+            p0 = reinterpret_cast<void**>(self->field_1370);
+            break;
+        }
+        case 4: {
+            v1 = 0x226;
+            p0 = reinterpret_cast<void**>(self->field_1378);
+            break;
+        }
+        case 5: {
+            v1 = 0xd2;
+            p0 = reinterpret_cast<void**>(self->field_1380);
+            break;
+        }
+        case 6: {
+            v1 = 0x64;
+            p0 = reinterpret_cast<void**>(self->field_1388);
+            break;
+        }
+        case 7: {
+            v1 = 0x64;
+            p0 = reinterpret_cast<void**>(self->field_1390);
+            break;
+        }
+        case 8: {
+            v1 = 0x40;
+            p0 = reinterpret_cast<void**>(self->field_1398);
+            break;
+        }
     }
     void* p1 = *p0;
     if (p1 == nullptr) {

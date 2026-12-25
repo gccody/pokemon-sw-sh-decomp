@@ -56,26 +56,35 @@ extern u8 Unk_1f354b0 __attribute__((visibility("hidden")));
 void Unk_14449e0(void* a0) {
     Unk_14449e0_Self* self = static_cast<Unk_14449e0_Self*>(a0);
     void* p0 = self->field_2b0;
-    u64 r0 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p0), *reinterpret_cast<u64*>(&Unk_1f354a0));
+    u64 r0 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p0),
+                         *reinterpret_cast<u64*>(&Unk_1f354a0));
     Unk_14449e0_Local58 l0;
     l0.field_0 = r0;
     void* p1 = self->field_2b0;
-    u64 r1 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p1), *reinterpret_cast<u64*>(&Unk_1f354a8));
+    u64 r1 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p1),
+                         *reinterpret_cast<u64*>(&Unk_1f354a8));
     l0.field_8 = r1;
     void* p2 = self->field_2b0;
-    u64 r2 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p2), *reinterpret_cast<u64*>(&Unk_1f354b0));
+    u64 r2 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p2),
+                         *reinterpret_cast<u64*>(&Unk_1f354b0));
     l0.field_10 = r2;
     f32 r3;
     {
-        r3 = reinterpret_cast<Unk_1106320_Node*>(self->field_850)->Unk_11063e0(Unk_112dd40("cursorSpeed")).Unk_11067c0(0.0f);
+        r3 = reinterpret_cast<Unk_1106320_Node*>(self->field_850)
+                 ->Unk_11063e0(Unk_112dd40("cursorSpeed"))
+                 .Unk_11067c0(0.0f);
     }
     l0.field_18 = r3;
     f32 r4;
     {
-        r4 = reinterpret_cast<Unk_1106320_Node*>(self->field_850)->Unk_11063e0(Unk_112dd40("cursorBoostRate")).Unk_11067c0(0.0f);
+        r4 = reinterpret_cast<Unk_1106320_Node*>(self->field_850)
+                 ->Unk_11063e0(Unk_112dd40("cursorBoostRate"))
+                 .Unk_11067c0(0.0f);
     }
     l0.field_1c = r4;
-    f32 r5 = reinterpret_cast<Unk_1106320_Node*>(self->field_850)->Unk_11063e0(Unk_112dd40("startScrollOffset")).Unk_11067c0(0.0f);
+    f32 r5 = reinterpret_cast<Unk_1106320_Node*>(self->field_850)
+                 ->Unk_11063e0(Unk_112dd40("startScrollOffset"))
+                 .Unk_11067c0(0.0f);
     void* p3 = self->field_5d0;
     l0.field_20 = r5;
     Unk_1443180(p3, &l0);

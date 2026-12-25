@@ -73,35 +73,35 @@ void Unk_7aea00(void* a0, bool a1) {
     Unk_7aea00_Local38_0* p6;
     Unk_7aea00_Local38_0* p7;
     Unk_7aea00_Local38_0* p8;
-    label0:;
+label0:;
     p0 = self->field_68;
     if (p0 != nullptr) {
-        label1:;
+    label1:;
         p1 = p0->field_60;
         if (p1 != nullptr) {
-            label2:;
+        label2:;
             r0 = p1->vf0();
             r1 = Unk_23a8358::Unk_GetType();
-            label3:;
+        label3:;
             if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), r1)) {
-                label4:;
+            label4:;
                 v0 = 0;
             } else {
-                label5:;
+            label5:;
                 v0 = reinterpret_cast<u64>(p1) - 0x50;
             }
         } else {
-            label6:;
+        label6:;
             v0 = 0;
         }
     } else {
-        label7:;
+    label7:;
         v0 = 0;
     }
-    label8:;
+label8:;
     v1 = self->field_9c;
     if (v1 == 0x320) {
-        label9:;
+    label9:;
         {
             {
                 Unk_7aea00_Local38 l0 = Unk_7a79d0(v0, 2);
@@ -110,41 +110,41 @@ void Unk_7aea00(void* a0, bool a1) {
             v2 = 3;
             p3 = p2;
         }
-        label10:;
+    label10:;
         {
             Unk_7aea00_Local38 l1 = Unk_7a79d0(v0, v2);
             p4 = l1.field_0;
         }
         p5 = p3;
         p6 = p4;
-        label11:;
+    label11:;
         Unk_14d5750(p5);
         if (a1) {
-            label12:;
+        label12:;
             Unk_14d5120(p6);
         }
-        label13:;
+    label13:;
         if (p6 != nullptr) {
-            label14:;
+        label14:;
             reinterpret_cast<Unk_7aea00_Local38_0_48*>(&p6->field_48)->vf3();
         }
-        label15:;
+    label15:;
         if (p5 != nullptr) {
-            label16:;
+        label16:;
             reinterpret_cast<Unk_7aea00_Local38_0_48*>(&p5->field_48)->vf3();
-            label17:;
+        label17:;
             return;
         }
-        label18:;
+    label18:;
         return;
     }
-    label19:;
+label19:;
     if (v1 != 0x286) {
-        label20:;
+    label20:;
         p5 = nullptr;
         p6 = nullptr;
     } else {
-        label21:;
+    label21:;
         {
             {
                 Unk_7aea00_Local38 l2 = Unk_7a79d0(v0, 0);

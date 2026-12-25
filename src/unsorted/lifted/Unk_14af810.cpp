@@ -1,21 +1,36 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_62d4f0_Item;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -53,7 +68,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_14af810_Self_38;
 struct Unk_14af810_Self_50;
 struct Unk_14af810_Self {
@@ -72,10 +90,12 @@ PKMN_OFFSET_ASSERT(Unk_14af810_Self, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_14af810_Self, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_14af810_Self, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_14af810_Self, field_58, 0x58);
-template <> struct std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>> {
+template <>
+struct std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>> {
     vector(const std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>&);
 };
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_length_error() const;
 };
 struct Unk_14af810_Self_50 {
@@ -183,7 +203,11 @@ struct Unk_236d4b8 {
     Unk_236d4b8() {}
 };
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -205,7 +229,12 @@ void* Unk_14af810(void* a0, void* a1) {
     Unk_14af810_Self* self = static_cast<Unk_14af810_Self*>(a0);
     Unk_14af810_Arg1* p1_ = static_cast<Unk_14af810_Arg1*>(a1);
     self->field_0 = p1_->field_0;
-    new (reinterpret_cast<std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>*>(self->field_8)) std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>(*reinterpret_cast<std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>*>(p1_->field_8));
+    new (reinterpret_cast<
+         std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>*>(self->field_8))
+        std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>(
+            *reinterpret_cast<
+                std::__1::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>*>(
+                p1_->field_8));
     Unk_14af810_Self_50* p0 = p1_->field_50;
     self->field_38 = nullptr;
     self->field_48 = nullptr;
@@ -218,7 +247,8 @@ void* Unk_14af810(void* a0, void* a1) {
     if (p2 != p1) {
         u64 v1 = (static_cast<s64>(v0) >> 4) * 0xf0f0f0f0f0f0f0f1;
         if (v1 >= 0xf0f0f0f0f0f0f1) {
-            reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_38)->__throw_length_error();
+            reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_38)
+                ->__throw_length_error();
         }
         Unk_14af810_Self_38* r0 = p0->vf2(v0, 0x10);
         Unk_14af810_Self_38* p3;
@@ -258,8 +288,10 @@ void* Unk_14af810(void* a0, void* a1) {
                 u64 v4;
                 if (v3 != 0) {
                     auto* q0 = p7->field_10;
-                    u64 r3 = reinterpret_cast<u64 (*)(void*, void*)>(v3)(p7->field_30, p6->field_30);
-                    *reinterpret_cast<Unk_Block<0x20>*>(&p6->field_10) = *reinterpret_cast<Unk_Block<0x20>*>(q0);
+                    u64 r3 =
+                        reinterpret_cast<u64 (*)(void*, void*)>(v3)(p7->field_30, p6->field_30);
+                    *reinterpret_cast<Unk_Block<0x20>*>(&p6->field_10) =
+                        *reinterpret_cast<Unk_Block<0x20>*>(q0);
                     v4 = r3;
                 } else {
                     v4 = v2;
@@ -268,8 +300,10 @@ void* Unk_14af810(void* a0, void* a1) {
                 memset(p6->field_98, 0, 0x18);
                 u64 v5 = p7->field_a0;
                 if (v5 != 0) {
-                    u64 r4 = reinterpret_cast<u64 (*)(void*, void*)>(v5)(p7->field_b0, p6->field_b0);
-                    *reinterpret_cast<Unk_Block<0x20>*>(&p6->field_90) = *reinterpret_cast<Unk_Block<0x20>*>(p7->field_90);
+                    u64 r4 =
+                        reinterpret_cast<u64 (*)(void*, void*)>(v5)(p7->field_b0, p6->field_b0);
+                    *reinterpret_cast<Unk_Block<0x20>*>(&p6->field_90) =
+                        *reinterpret_cast<Unk_Block<0x20>*>(p7->field_90);
                     v6 = r4;
                 } else {
                     v6 = v4;

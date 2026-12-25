@@ -1,11 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_1787360;
 struct Unk_17e9010_Result;
@@ -13,10 +12,17 @@ struct Unk_5f2480_Self;
 struct Unk_5f7190;
 struct Unk_5faec0_Block;
 struct Unk_681620;
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+};
+}  // namespace os
+}  // namespace nn
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_680440_Arg4 {
     u64 _0[0x4];
     u64 field_20;
@@ -212,7 +218,11 @@ extern u32 Unk_2771620;
 Unk_681620_Result* Unk_681620_getField58Ptr(Unk_681620*);
 void Unk_1798ad0(u64, void*, u64);
 void* Unk_65d700();
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern void* Unk_24ba130;
 extern void* Unk_236d888;
 inline void* Unk_2771620_Top() {
@@ -245,7 +255,8 @@ struct Unk_2771620_Vector {
         u32 field_10;
     };
     Unk_2771620_Vector() : field_0(0), field_8(0), field_10(0) {}
-    explicit Unk_2771620_Vector(const Allocator& allocator) : field_0(0), field_8(0), field_10(0), field_18(allocator) {}
+    explicit Unk_2771620_Vector(const Allocator& allocator)
+        : field_0(0), field_8(0), field_10(0), field_18(allocator) {}
     u64 field_0;
     u64 field_8;
     u64 field_10;
@@ -312,7 +323,8 @@ void Unk_680440(void* a0, void* a1, u32 a2, u32 a3, void* a4, f32 a5) {
             f32 l0;
             l0 = v9;
             u64 v10 = p4_->field_a0;
-            reinterpret_cast<void (*)(void*, void*, void*, f32, f32)>(v10)(p4_->field_c0, a1, &l0, v9, v8);
+            reinterpret_cast<void (*)(void*, void*, void*, f32, f32)>(v10)(p4_->field_c0, a1, &l0,
+                                                                           v9, v8);
         }
     }
 }
@@ -330,9 +342,13 @@ void Unk_684f90(void* a0, void* a1) {
     l0.field_0 = 0x22;
     u64 v0 = p1_->field_0;
     u64 v1 = p1_->field_8;
-    Unk_684f90_Local90_8* p0 = reinterpret_cast<Unk_684f90_Local90_8*>(static_cast<u8*>(reinterpret_cast<void*>(v1)) + v0);
+    Unk_684f90_Local90_8* p0 =
+        reinterpret_cast<Unk_684f90_Local90_8*>(static_cast<u8*>(reinterpret_cast<void*>(v1)) + v0);
     u64 r0 = Unk_1789bd0_get(reinterpret_cast<u64>(&Unk_2773708), &l0);
-    u64 v2 = reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(r0)) + reinterpret_cast<u64>(p0)) - 1 & -r0;
+    u64 v2 = reinterpret_cast<u64>(static_cast<Unk_Stride<0x2>*>(reinterpret_cast<void*>(r0)) +
+                                   reinterpret_cast<u64>(p0)) -
+                 1 &
+             -r0;
     u64 r1 = Unk_1789bc0_get(reinterpret_cast<u64>(&Unk_2773708), &l0);
     Unk_2773ff0_Data_0* p1 = Unk_27736f0;
     void* p2 = p1->field_10;

@@ -51,9 +51,9 @@ struct Unk_14e69a0_Self_428_0 {
 PKMN_OFFSET_ASSERT(Unk_14e69a0_Self_428_0, field_50, 0x50);
 struct Unk_24458e0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_14e8b30());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_14e8b30());
+        return &type;
+    }
 };
 struct Unk_14e6e10_Self_428_0 {
     virtual void vf0();
@@ -136,12 +136,15 @@ u64 Unk_14e6e10(void* a0) {
         u64 r0 = p0->vf11();
         Unk_14e6e10_Self_428_0* p1 = *self->field_428;
         if (p1 != nullptr) {
-            Unk_14e6e10_Self_428_0_50* p2 = reinterpret_cast<Unk_14e6e10_Self_428_0_50*>(&p1->field_50);
+            Unk_14e6e10_Self_428_0_50* p2 =
+                reinterpret_cast<Unk_14e6e10_Self_428_0_50*>(&p1->field_50);
             void* r1 = p2->vf0();
             if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1), Unk_24458e0::Unk_GetType())) {
                 v0 = 0;
             } else {
-                u64 r2 = reinterpret_cast<u64 (*)(u64)>((*reinterpret_cast<Unk_14e6e10_S0**>(reinterpret_cast<u64>(p2) - 0x50))->field_60)(reinterpret_cast<u64>(p2) - 0x50);
+                u64 r2 = reinterpret_cast<u64 (*)(u64)>(
+                    (*reinterpret_cast<Unk_14e6e10_S0**>(reinterpret_cast<u64>(p2) - 0x50))
+                        ->field_60)(reinterpret_cast<u64>(p2) - 0x50);
                 if (static_cast<u32>(r2) & 1) {
                     u64 r3 = Unk_14e7360(self->field_428, self->field_8);
                     if (self->field_130 != 0) {

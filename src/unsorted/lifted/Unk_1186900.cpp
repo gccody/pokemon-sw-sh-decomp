@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_115a6e0;
 struct Unk_115ba20;
@@ -76,9 +76,9 @@ struct Unk_27771d8 {
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
 };
 bool Unk_115ba20_getField3b0(const Unk_115ba20*);
 void Unk_112e920(Unk_239a418*, const Unk_241c218_Pair&);
@@ -104,11 +104,15 @@ void Unk_1186900(void* a0) {
             float32x4_t l0;
             if (Unk_115ba20_getField3b0(static_cast<const Unk_115ba20*>(p2->field_8))) {
                 l0 = Unk_27eb210.field_30 + Unk_27eb210.field_0;
-                Unk_112e920(static_cast<Unk_239a418*>(p2->field_8), *reinterpret_cast<Unk_241c218_Pair*>(&l0));
+                Unk_112e920(static_cast<Unk_239a418*>(p2->field_8),
+                            *reinterpret_cast<Unk_241c218_Pair*>(&l0));
             } else {
                 u8 r0 = Unk_115a6f0(static_cast<const Unk_115a6e0*>(p2->field_8));
                 u32 v0 = static_cast<u8>(r0);
-                u8 v1 = (Unk_115bb40_getField3b1(static_cast<const Unk_115bb40*>(p2->field_8)) & v0 == 0xfd) == 0 ? r0 : 1;
+                u8 v1 = (Unk_115bb40_getField3b1(static_cast<const Unk_115bb40*>(p2->field_8)) &
+                         v0 == 0xfd) == 0
+                            ? r0
+                            : 1;
                 if (v1 == 0xfd) {
                     if (static_cast<void*>(p2 + 1) == p1) {
                         break;
@@ -116,8 +120,11 @@ void Unk_1186900(void* a0) {
                     p2 = p2 + 1;
                     continue;
                 }
-                l0 = reinterpret_cast<float32x4_t*>(reinterpret_cast<u8*>(&Unk_27eb1e0) + 0x60)[v1] + Unk_27eb1e0.field_30;
-                Unk_112e920(static_cast<Unk_239a418*>(p2->field_8), *reinterpret_cast<Unk_241c218_Pair*>(&l0));
+                l0 =
+                    reinterpret_cast<float32x4_t*>(reinterpret_cast<u8*>(&Unk_27eb1e0) + 0x60)[v1] +
+                    Unk_27eb1e0.field_30;
+                Unk_112e920(static_cast<Unk_239a418*>(p2->field_8),
+                            *reinterpret_cast<Unk_241c218_Pair*>(&l0));
             }
             Unk_1186900_Self_a0_0* p3 = p2->field_0;
             p2->field_10 = 1 != 0;
@@ -126,7 +133,8 @@ void Unk_1186900(void* a0) {
                 Unk_1186900_Self_a0_0_60* p4 = p3->field_60;
                 if (p4 != nullptr) {
                     void* r1 = p4->vf0();
-                    if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1), Unk_27771c8::Unk_GetType())) {
+                    if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1),
+                                    Unk_27771c8::Unk_GetType())) {
                         p5 = nullptr;
                     } else {
                         p5 = reinterpret_cast<Unk_1186900_S0*>(reinterpret_cast<u64>(p4) - 0x50);
@@ -138,7 +146,8 @@ void Unk_1186900(void* a0) {
                 p5 = nullptr;
             }
             float32x4_t v2 = Unk_27eb000.field_230 - p5->field_b0;
-            float32x4_t r2 = Unk_972c70(atan2f(vgetq_lane_f32(v2, 0), vgetq_lane_f32(v2, 2)), 0.0f, 0.0f);
+            float32x4_t r2 =
+                Unk_972c70(atan2f(vgetq_lane_f32(v2, 0), vgetq_lane_f32(v2, 2)), 0.0f, 0.0f);
             p5->field_c0 = 1 != 0;
             p5->field_a0 = r2;
         }

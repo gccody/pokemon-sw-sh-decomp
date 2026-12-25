@@ -5,7 +5,8 @@ struct Unk_239a418_Handle;
 struct Unk_23d3560;
 struct Unk_23d3f58;
 struct Unk_23d4028;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -43,7 +44,8 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_239a418;
 struct Unk_e7c160_New_Other {
@@ -63,13 +65,17 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_e7c160_New_Get(Unk_e7c160_New_Self* self
     return self->field_2c8->vf2();
 }
 template <typename T>
-inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator, Unk_239a418_Ref<Unk_239a418> a, Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<T>(Unk_New().Create<T>(
-        static_cast<Unk_239a418_Allocator*>(allocator), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a), static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
+inline Unk_239a418_Ref<T> Unk_e7c160_New_Make(void* allocator,
+                                              Unk_239a418_Ref<Unk_239a418> a,
+                                              Unk_239a418_Ref<Unk_239a418> b) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
 }
 template <typename T>
 inline Unk_239a418_Ref<T> Unk_e7c160_New_From(void* allocator, Unk_e7c160_New_Self* self) {
-    Unk_239a418_Ref<T> made = Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
+    Unk_239a418_Ref<T> made =
+        Unk_e7c160_New_Make<T>(allocator, self->vf2(), Unk_e7c160_New_Get(self));
     return static_cast<Unk_239a418_Ref<T>&&>(made);
 }
 template <typename T>
@@ -94,7 +100,8 @@ struct Unk_ba3640_Self {
     u8 field_708[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_ba3640_Self, field_708, 0x708);
-template <class T0> T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
+template <class T0>
+T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 
 // 0x7100ba3640
 Unk_239a418_Ref<Unk_239a418> Unk_ba3640(void* a0, u64 a1) {
@@ -102,15 +109,16 @@ Unk_239a418_Ref<Unk_239a418> Unk_ba3640(void* a0, u64 a1) {
     if (a1 != 0) {
         return Unk_239a418_Ref<Unk_239a418>();
     }
-    Unk_23d2c28* r0 = Unk_60cb50<Unk_23d2c28>(*reinterpret_cast<Unk_239a418_Ref<Unk_239a418_Handle>*>(self->field_708));
+    Unk_23d2c28* r0 = Unk_60cb50<Unk_23d2c28>(
+        *reinterpret_cast<Unk_239a418_Ref<Unk_239a418_Handle>*>(self->field_708));
     if (r0 != nullptr) {
         switch (r0->field_60) {
-        case 0:
-            return Unk_e7c160_Next<Unk_23d3560>(self);
-        case 1:
-            return Unk_e7c160_Next<Unk_23d4028>(self);
-        case 2:
-            return Unk_e7c160_Next<Unk_23d3f58>(self);
+            case 0:
+                return Unk_e7c160_Next<Unk_23d3560>(self);
+            case 1:
+                return Unk_e7c160_Next<Unk_23d4028>(self);
+            case 2:
+                return Unk_e7c160_Next<Unk_23d3f58>(self);
         }
     }
     return Unk_e7c160_Next<Unk_23d4028>(self);

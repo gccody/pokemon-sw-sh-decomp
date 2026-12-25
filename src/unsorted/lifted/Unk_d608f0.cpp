@@ -5,7 +5,8 @@
 #include <new>
 
 struct Unk_5cfaf0_Name;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -129,13 +130,15 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 void Unk_d608f0(void* a0, void* a1) {
     Unk_d608f0_Self* self = static_cast<Unk_d608f0_Self*>(a0);
     u64* p1_ = static_cast<u64*>(a1);
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
     Unk_239a660* p1 = p0.m_ptr->field_558;
     Unk_d0c0_String l0;
     if (p1 != nullptr) {
         new (&l0) Unk_d0c0_String(p1->Unk_5e7a30(*reinterpret_cast<Unk_5cfaf0_Name*>(p1_)));
     } else {
-        Unk_d608f0_Local38_0* p2 = reinterpret_cast<Unk_d608f0_Local38_0*>(Unk_5e7640_String::Empty().m_ptr);
+        Unk_d608f0_Local38_0* p2 =
+            reinterpret_cast<Unk_d608f0_Local38_0*>(Unk_5e7640_String::Empty().m_ptr);
         l0.field_0 = p2;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_d608f0_Local38_0_48*>(&p2->field_48)->vf2();
