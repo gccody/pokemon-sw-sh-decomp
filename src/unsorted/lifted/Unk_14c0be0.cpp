@@ -1725,7 +1725,7 @@ void Unk_14cc8e0(void* a0) {
 }
 
 // 0x71014cea80
-void Unk_14cea80(void* a0, void* a1, u32 a2, u32 a3) {
+void Unk_14cea80(void* a0, void* a1, u8 a2, u8 a3) {
     Unk_14cea80_Self* self = static_cast<Unk_14cea80_Self*>(a0);
     void** p1_ = static_cast<void**>(a1);
     void* p0 = self->field_68;
