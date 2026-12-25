@@ -39,21 +39,6 @@ void Unk_126fb00_set(const Unk_126fb00* self, Unk_126fb00_arg1* value) {
 // 0x710126fb90
 void Unk_126fb90_update() {}
 
-struct Unk_126fba0_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_126fba0_arg1, field_0, 0x0);
-
-struct Unk_126fba0 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_126fba0, field_0, 0x0);
-
-// 0x710126fba0
-void Unk_126fba0_set(const Unk_126fba0* self, Unk_126fba0_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
 struct Unk_126fbb0_arg1 {
     u64 field_0;
 };

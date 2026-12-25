@@ -19,6 +19,7 @@
 // yet. Placeholder names: rename once the class is known.
 class Unk_23a0820 : public Unk_239a418 {
 public:
+    Unk_23a0820();
     ~Unk_23a0820() override;
     const Unk_239a418_Type* vf_type() override;
     virtual void vf7();

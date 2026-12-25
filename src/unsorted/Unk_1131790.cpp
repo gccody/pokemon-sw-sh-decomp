@@ -9,10 +9,16 @@ public:
     struct Header {
         void* field_0;
         void (*field_8)(void* storage);
-        void* field_10;
+        void (*field_10)(const void* from, void* to);
         void (*field_18)(void* from, void* to);
     };
 
+    Unk_1131790_Callable(const Unk_1131790_Callable& other) : header() {
+        if (other.header.field_10 != nullptr) {
+            other.header.field_10(other.storage, storage);
+            header = other.header;
+        }
+    }
     Unk_1131790_Callable(Unk_1131790_Callable&& other) noexcept : header() {
         if (other.header.field_18 != nullptr) {
             other.header.field_18(other.storage, storage);
@@ -42,3 +48,14 @@ struct Unk_1131790 {
 template void std::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>>::reserve(size_type);
 template void std::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>>::__push_back_slow_path<
     Unk_1131790>(Unk_1131790&&);
+
+struct Unk_11323f0_Self {
+    u8 _0[0x110];
+    std::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>> field_110;
+};
+PKMN_OFFSET_ASSERT(Unk_11323f0_Self, field_110, 0x110);
+
+// 0x71011323f0
+void Unk_11323f0(void* a0, u64 id, const Unk_1131790_Callable& callable) {
+    static_cast<Unk_11323f0_Self*>(a0)->field_110.push_back(Unk_1131790{id, callable});
+}
