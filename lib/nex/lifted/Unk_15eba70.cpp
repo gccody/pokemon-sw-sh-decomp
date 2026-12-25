@@ -731,8 +731,10 @@ void Unk_15f7470(void*);
 void Unk_15fde50(void*, void*);
 void Unk_15e9b40(void*);
 u16 Unk_1618110(void*);
-void Unk_16054a0(void*, void*);
-void Unk_1605740(void*, void*);
+struct Unk_1602860_Self {
+    void Unk_16054a0(const s64* now);
+    void Unk_1605740(const s64* now);
+};
 void Unk_1601710(void*, void*, bool);
 extern u64 Unk_27f3570;
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
@@ -1024,8 +1026,8 @@ void Unk_1605c00(void* a0, void* a1) {
     u64* p1_ = static_cast<u64*>(a1);
     u64 l0;
     l0 = *(p1_ == nullptr ? &Unk_27f3570 : p1_);
-    Unk_16054a0(a0, &l0);
-    Unk_1605740(a0, &l0);
+    static_cast<Unk_1602860_Self*>(a0)->Unk_16054a0(reinterpret_cast<s64*>(&l0));
+    static_cast<Unk_1602860_Self*>(a0)->Unk_1605740(reinterpret_cast<s64*>(&l0));
     Unk_1601710(a0, &l0, 0);
 }
 

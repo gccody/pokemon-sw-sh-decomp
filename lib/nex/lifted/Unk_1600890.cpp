@@ -97,7 +97,8 @@ Unk_1600890_Local28 Unk_15bde80(u32);
 Unk_1600890_Local28 Unk_15be030();
 void Unk_15fd920(void*, u32);
 u32* Unk_6a5230(void*);
-Unk_1600890_S2 Unk_15fafa0(void*, void*);
+class Unk_2451a60;
+Unk_1600890_S2 Unk_15fafa0(void*, Unk_2451a60*);
 void Unk_15fa9f0(void*, void*);
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;
@@ -158,7 +159,7 @@ void Unk_1600890(void* a0) {
                     self->field_388 = v8 + 1;
                     self->field_4a0 = p2->field_70;
                     Unk_1600890_S2 l1;
-                    new (&l1) Unk_1600890_S2(Unk_15fafa0(self, p2));
+                    new (&l1) Unk_1600890_S2(Unk_15fafa0(self, reinterpret_cast<Unk_2451a60*>(p2)));
                 }
             }
             Unk_15fa9f0(self->field_8->field_40, self->field_f8);
