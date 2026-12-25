@@ -19,6 +19,20 @@ struct Unk_241b428_Refs {
 };
 PKMN_SIZE_ASSERT(Unk_241b428_Refs, 0x100);
 
+// Four floats, copied as two words.
+struct Unk_1f2da68_Data {
+    u64 field_0;
+    u64 field_8;
+};
+
+// What the vectors at +0x1a0 and +0x1e0 hold, known by size only.
+struct alignas(8) Unk_11600b0 {
+    u8 _0[0x10];
+};
+struct alignas(8) Unk_1160210 {
+    u8 _0[0x8];
+};
+
 template <class T>
 using Unk_241b428_Vector = std::vector<T, Unk_2771620_Allocator<T>>;
 
@@ -33,6 +47,7 @@ public:
         return &type;
     }
 
+    Unk_241b428();
     ~Unk_241b428() override;
     const Unk_239a418_Type* vf_type() override;
     // 0x7101160470
@@ -42,11 +57,14 @@ public:
     virtual void vf19() = 0;
 
     Unk_241b428_Refs field_80;
-    u8 _180[0x20];
-    Unk_241b428_Vector<u64> field_1a0;
+    Unk_1f2da68_Data field_180;
+    Unk_1f2da68_Data field_190;
+    Unk_241b428_Vector<Unk_11600b0> field_1a0;
     Unk_239a418_Ref<Unk_239a418> field_1d0;
-    u8 _1d8[0x8];
-    Unk_241b428_Vector<u64> field_1e0;
+    u8 field_1d8;
+    u8 field_1d9;
+    u8 field_1da;
+    Unk_241b428_Vector<Unk_1160210> field_1e0;
     Unk_241b428_Vector<Unk_241c218_Callable> field_210;
     Unk_241c218_Callable field_240;
     Unk_2778770 field_2c0;
