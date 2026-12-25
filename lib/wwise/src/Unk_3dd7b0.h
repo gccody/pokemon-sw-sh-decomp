@@ -32,7 +32,9 @@ struct Unk_3dd7b0_Ctx {
     u16 field_16c;
     u8 _16e[0x6a];
     u32 field_1d8;
-    u8 _1dc[0x2c];
+    u8 _1dc[0x1c];
+    const u8* field_1f8;
+    u8 _200[8];
     u32 field_208;
     u32 field_20c;
     u16 field_210_0 : 6;
@@ -71,6 +73,7 @@ struct Unk_3dd7b0_Ctx {
     void ResetSeek() { SetSeek(0); }
 };
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_1d8, 0x1d8);
+PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_1f8, 0x1f8);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_208, 0x208);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_268, 0x268);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_29c, 0x29c);

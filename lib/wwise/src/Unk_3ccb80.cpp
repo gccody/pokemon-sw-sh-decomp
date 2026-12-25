@@ -44,7 +44,7 @@ struct Unk_3ccb80_Self_18 {
     f32 field_270;
 };
 PKMN_OFFSET_ASSERT(Unk_3ccb80_Self_18, field_270, 0x270);
-u32 Unk_3cc970(void*, u64, u32);
+u32 Unk_3cc970(void*, u64, bool);
 
 // 0x71003ccb80
 u32 Unk_3ccb80(void* a0) {
@@ -65,7 +65,7 @@ u32 Unk_3ccb80(void* a0) {
             return 2;
         }
         self->field_68 = l2;
-        result = Unk_3cc970(self, l1, 0);
+        result = Unk_3cc970(self, l1, false);
         if (result == 1) {
             result = 0x2d;
         }

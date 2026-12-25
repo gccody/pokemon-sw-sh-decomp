@@ -48,7 +48,7 @@ struct Unk_3cd170_Data {
 
 class Unk_2384080 : public Unk_2383f80 {
 public:
-    Unk_2384080();
+    explicit Unk_2384080(Unk_3dd7b0_Ctx* ctx);
 
     Unk_2384080_Stream* field_58;
     u8* field_60;  // where it is in what the stream gave

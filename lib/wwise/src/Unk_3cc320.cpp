@@ -28,7 +28,7 @@ u32 Unk_3cc320(Unk_2384080* self, bool last) {
 }
 
 // 0x71003cc350
-Unk_2384080::Unk_2384080() {
+Unk_2384080::Unk_2384080(Unk_3dd7b0_Ctx* ctx) : Unk_2383f80(ctx) {
     field_0 = Unk_2384080_Vtable + 2;
     field_58 = nullptr;
     field_60 = nullptr;
