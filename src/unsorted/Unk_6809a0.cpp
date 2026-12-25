@@ -86,3 +86,13 @@ struct Unk_14fa400_Item : Unk_239a418_Ref2<Unk_239a418> {};
 // 0x71014fa400
 template void std::vector<Unk_14fa400_Item, Unk_683020_Allocator<Unk_14fa400_Item>>::
     __push_back_slow_path<Unk_14fa400_Item>(Unk_14fa400_Item&&);
+
+struct Unk_b13f60_Item : Unk_239a418_Ref2<Unk_239a418> {};
+struct Unk_b14550_Item : Unk_239a418_Ref2<Unk_239a418> {};
+
+// 0x7100b13f60
+template void std::vector<Unk_b13f60_Item, Unk_683020_Allocator<Unk_b13f60_Item>>::
+    __push_back_slow_path<const Unk_b13f60_Item&>(const Unk_b13f60_Item&);
+// 0x7100b14550
+template void std::vector<Unk_b14550_Item, Unk_683020_Allocator<Unk_b14550_Item>>::
+    __push_back_slow_path<const Unk_b14550_Item&>(const Unk_b14550_Item&);

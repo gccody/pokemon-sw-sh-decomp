@@ -668,6 +668,34 @@ bool Unk_b17c40(Unk_23ce028* self) {
     return false;
 }
 
+// 0x7100afd7e0: the same, for another state.
+bool Unk_afd7e0(void* self) {
+    if (Unk_23cd4a8* app = Unk_b16c90_App(static_cast<Unk_23ce028*>(self))) {
+        if (Unk_abc650* owner = Unk_b16c90_Owner(app)) {
+            if (Unk_abf2c0* target = Unk_b16c90_Target(owner)) {
+                Unk_239a418_Ref<Unk_239a418_Handle> ref = Unk_abc680(owner);
+                if (Unk_1052c20_Data* data = Unk_1052c20(Unk_27f0358).m_ptr)
+                    return Unk_abf2d0(target, data->field_10, ref, 0);
+            }
+        }
+    }
+    return false;
+}
+
+// 0x7100af8260: the same, for another state.
+bool Unk_af8260(void* self) {
+    if (Unk_23cd4a8* app = Unk_b16c90_App(static_cast<Unk_23ce028*>(self))) {
+        if (Unk_abc650* owner = Unk_b16c90_Owner(app)) {
+            if (Unk_abf2c0* target = Unk_b16c90_Target(owner)) {
+                Unk_239a418_Ref<Unk_239a418_Handle> ref = Unk_abc680(owner);
+                if (Unk_1052c20_Data* data = Unk_1052c20(Unk_27f0358).m_ptr)
+                    return Unk_abf2d0(target, data->field_10, ref, 0);
+            }
+        }
+    }
+    return false;
+}
+
 // 0x7100b17e00
 bool Unk_b17e00(Unk_23ce028* self) {
     Unk_23cd4a8* app = Unk_b16c90_App(self);

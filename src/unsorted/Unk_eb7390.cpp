@@ -95,24 +95,29 @@ void Unk_23f6118::Unk_eb76b0(const Unk_23f6118_Callable& callable) {
 }
 
 // 0x7100eb7b00
-// NON_MATCHING: the original converts the node to its +0x50 interface (for
-// the type test) without a null test, but keeps the null test of the
-// references it recurses on, and turns the recursion on a null sibling into a
-// loop. Here the conversion tests the node; as a reference or a member of
-// Unk_2444570 (tried), clang takes the recursion's node to be non-null and
-// keeps the call.
 void Unk_eb7b00(Unk_2444570* node, Unk_eb7b00_Query* query, bool siblings) {
-    if (Unk_61a530<Unk_2444f50>(node)) {
-        if (node->field_60 == query->field_8 && *query->field_0 == nullptr)
-            *query->field_0 = static_cast<Unk_2444f50*>(node);
+    Unk_239a498* interface = reinterpret_cast<Unk_239a498*>(&reinterpret_cast<u8*>(node)[0x50]);
+    if (Unk_61a530<Unk_2444f50>(interface)) {
+        Unk_2444f50* object =
+            reinterpret_cast<Unk_2444f50*>(reinterpret_cast<u64>(interface) - 0x50);
+        if (object->field_60 == query->field_8 && *query->field_0 == nullptr)
+            *query->field_0 = object;
     }
     if (Unk_239a418_Ref<Unk_2444570>(node->field_78).Get()) {
-        Unk_239a418_Ref<Unk_2444570> child = node->field_78;
-        Unk_eb7b00(child.Get(), query, true);
+        Unk_2444570* child = node->field_78.m_ptr;
+        if (child != nullptr)
+            static_cast<Unk_239a458*>(child)->vf4();
+        Unk_eb7b00(child, query, true);
+        if (child != nullptr)
+            static_cast<Unk_239a458*>(child)->vf5();
     }
     if (siblings && Unk_239a418_Ref<Unk_2444570>(node->field_70).Get()) {
-        Unk_239a418_Ref<Unk_2444570> next = node->field_70;
-        Unk_eb7b00(next.Get(), query, true);
+        Unk_2444570* next = node->field_70.m_ptr;
+        if (next != nullptr)
+            static_cast<Unk_239a458*>(next)->vf4();
+        Unk_eb7b00(next, query, true);
+        if (next != nullptr)
+            static_cast<Unk_239a458*>(next)->vf5();
     }
 }
 
