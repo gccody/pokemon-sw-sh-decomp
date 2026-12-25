@@ -155,12 +155,6 @@ struct Unk_c5d480_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_c5d480_Self, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_c5d480_Self, field_b0, 0xb0);
-struct Unk_c5f030_Arg1 {
-    void* field_0;
-    void* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_c5f030_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_c5f030_Arg1, field_8, 0x8);
 struct Unk_c62900_Self_208_0 {
     virtual void vf0();
     virtual void vf1();
@@ -439,7 +433,6 @@ void UnlockMutex(MutexType*);
 }  // namespace os
 }  // namespace nn
 extern const u32 Unk_1f247a4[] __attribute__((visibility("hidden")));
-void Unk_c5f030(u64, void*);
 void Unk_c65130(void*, void*);
 u64 Unk_c65570(void*, void*);
 extern u32 Unk_27d9b88;
@@ -561,17 +554,6 @@ void Unk_c5d480(void* a0) {
         return;
     }
     reinterpret_cast<void (*)(void*)>(v0)(self->field_b0);
-}
-
-// 0x7100c5f030
-void Unk_c5f030(u64 a0, void* a1) {
-    Unk_c5f030_Arg1* p1_ = static_cast<Unk_c5f030_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_c5f030(a0, p1_->field_0);
-    Unk_c5f030(a0, p1_->field_8);
-    operator delete(p1_);
 }
 
 // 0x7100c62900
