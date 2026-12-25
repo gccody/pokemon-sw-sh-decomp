@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_b2ed40.h"
+
 struct Unk_239a418_Allocator;
 struct Unk_23f41d0_0 {
     virtual ~Unk_23f41d0_0();
@@ -65,24 +67,12 @@ PKMN_OFFSET_ASSERT(Unk_23cec70, field_710, 0x710);
 struct Unk_23cedd0 {
     Unk_23cedd0();
 };
-struct Unk_b2e630_Arg2 {
-    u8 field_0;
-    u8 _1[0xf];
-    u8 field_10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_b2e630_Arg2, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_b2e630_Arg2, field_10, 0x10);
-void Unk_b2f890(void*, void*);
 
 // 0x7100b2e630
 Unk_23cec70::Unk_23cec70(void* a0, void* a1, u64 a2)
     : Unk_23f41d0(static_cast<Unk_239a418_Allocator*>(a0)) {
-    Unk_b2e630_Arg2* p2_ = static_cast<Unk_b2e630_Arg2*>(a1);
     new (reinterpret_cast<Unk_23cedd0*>(field_550)) Unk_23cedd0();
     field_700 = a2;
-    field_710 = false;
-    if (p2_->field_0 == 0) {
-        return;
-    }
-    Unk_b2f890(&field_710, p2_->field_10);
+    using Unk_Message = Unk_b2f890_Optional<Unk_b2f890_Message>;
+    new (&field_710) Unk_Message(*static_cast<const Unk_Message*>(a1));
 }
