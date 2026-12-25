@@ -95,18 +95,16 @@ nn::pia::common::Unk_165bb20_result Unk_16bd020(void* a0);
 nn::pia::common::Unk_165bb20_result Unk_16bd330(void* a0);
 
 // 0x71016bcf60
-// NON_MATCHING: the original tests whether it runs before the epoch; here the two tests are
-// joined the other way round, which also changes where false is returned.
 // Starts it, if a station has something new to say.
 bool Unk_16bcf60(void* a0, u8 station, u32 epoch, u32 version) {
     auto* self = static_cast<Unk_16bcf60_Self*>(a0);
     if (static_cast<nn::pia::common::Unk_1655760*>(a0)->Unk_16559c0()) {
         return false;
     }
-    if (epoch == 0 || station >= static_cast<u8>(self->m_MaxStations)) {
+    if (station >= static_cast<u8>(self->m_MaxStations) || epoch == 0) {
         return false;
     }
-    if (self->m_Epoch > epoch || (self->m_Epoch == epoch && self->m_Versions[station] >= version)) {
+    if (self->m_Epoch > epoch || (self->m_Epoch == epoch && version <= self->m_Versions[station])) {
         return false;
     }
     self->vf2(true);

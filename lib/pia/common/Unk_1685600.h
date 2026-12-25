@@ -11,6 +11,7 @@
 // placeholders (vf<slot>, field_<offset>), the nn::ldn types' names their
 // imports' (_ZN2nn3ldn14GetNetworkInfoEPNS0_11NetworkInfoE,
 // _ZN2nn3ldn14GetIpv4AddressEPNS0_11Ipv4AddressEPNS0_10SubnetMaskE).
+#include "pia/common/Unk_1652d50.h"
 #include "pia/common/Unk_165e060.h"
 
 namespace nn {
@@ -75,7 +76,7 @@ public:
     }
     virtual ~Unk_1652c70();
 
-    void Unk_1652d50(u32 address);  // sets an IPv4 address
+    void Unk_1652d50(Unk_1652d50_Host address);  // sets an IPv4 address
     Unk_165e060 Unk_1652de0(u32* address) const;  // gets it
 
     u8 field_8[0x10];
