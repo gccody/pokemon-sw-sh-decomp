@@ -123,7 +123,7 @@ void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);
 void Unk_7a0940(void*, bool);
-void Unk_1248380(void*, u64, u32, u32);
+void Unk_1248380(void*, u64, bool, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_124d6a0(void*);
 void Unk_12515d0_call(Unk_12515d0_Bound*);
