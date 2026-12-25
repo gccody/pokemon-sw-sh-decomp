@@ -2,86 +2,12 @@
 // The UI node Unk_24450e8 (vtable 0x71024450e8) that the battle spot's states append to their
 // panes, and what they give it: a callable and a sound. Placeholder names: rename once the classes
 // are known.
-#include <new>
-
 #include <types.h>
 
 #include "gflib3/Unk_New.h"
+#include "unsorted/Unk_add740_Callable.h"
 #include "unsorted/Unk_d0c0.h"
 #include "unsorted/unk_14b14a0/Unk_2444570.h"
-
-// A type-erased callable, 0x80 bytes (as Unk_af5070_Callable,
-// src/contents/btl_spot/source/state/Unk_af5070.cpp): an invoker (+0x0) that takes the storage
-// (+0x20), what disposes of it (+0x8), what copies it (+0x10) and what moves it
-// (+0x18).
-class Unk_add740_Callable {
-public:
-    using Invoke = void (*)(void* storage);
-    using Dispose = void (*)(void* storage);
-    using Copy = void (*)(const void* from, void* to);
-
-    struct Ops {
-        Invoke field_0;
-        Dispose field_8;
-        Copy field_10;
-        Copy field_18;
-    };
-
-    struct alignas(16) Words {
-        u64 field_0[4];
-    };
-
-    Unk_add740_Callable() : field_0() {}
-    // Holds a callable that captures one pointer. The functions are stored as plain words: their
-    // stores are no pointers' to the compiler (0x7100add740 loads another callable's field_8 before
-    // them).
-    template <class T, class A, class B, class C, class D>
-    Unk_add740_Callable(T* captured, A invoke, B dispose, C copy, D move) : field_0() {
-        *reinterpret_cast<T**>(&field_20) = captured;
-        u64* words = reinterpret_cast<Words*>(this)->field_0;
-        words[0] = reinterpret_cast<u64>(invoke);
-        words[1] = reinterpret_cast<u64>(dispose);
-        words[2] = reinterpret_cast<u64>(copy);
-        words[3] = reinterpret_cast<u64>(move);
-    }
-    // Holds a callable that calls a member function on an object.
-    template <class T, class F, class A, class B, class C, class D>
-    Unk_add740_Callable(T* object, F function, A invoke, B dispose, C copy, D move) : field_0() {
-        *reinterpret_cast<T**>(&field_20) = object;
-        *reinterpret_cast<u64*>(field_20 + 0x8) = reinterpret_cast<u64>(function);
-        *reinterpret_cast<u64*>(field_20 + 0x10) = 0;
-        u64* words = reinterpret_cast<Words*>(this)->field_0;
-        words[0] = reinterpret_cast<u64>(invoke);
-        words[1] = reinterpret_cast<u64>(dispose);
-        words[2] = reinterpret_cast<u64>(copy);
-        words[3] = reinterpret_cast<u64>(move);
-    }
-    ~Unk_add740_Callable() { Unk_Drop(field_0.field_8); }
-
-    // Holds a copy of the other's instead of its own, which `dispose` disposes of.
-    void Assign(Dispose dispose, const Unk_add740_Callable& other) {
-        Unk_Drop(dispose);
-        if (other.field_0.field_10) {
-            other.field_0.field_10(other.field_20, field_20);
-            field_0 = other.field_0;
-        }
-    }
-
-    Ops field_0;
-    alignas(16) u8 field_20[0x60];
-
-private:
-    void Unk_Drop(Dispose dispose) {
-        if (dispose) {
-            field_0.field_18 = nullptr;
-            field_0.field_10 = nullptr;
-            field_0.field_8 = nullptr;
-            field_0.field_0 = nullptr;
-            dispose(field_20);
-        }
-    }
-};
-static_assert(sizeof(Unk_add740_Callable) == 0x80, "Unk_add740_Callable");
 
 // A name that keeps its string object's reference when assigned: what the
 // node's sound is.
@@ -157,4 +83,28 @@ inline Unk_239a418_Ref<Base> Unk_24450e8_ToBase(Unk_239a418_Ref<T>&& ref) {
     Unk_239a418_Ref<Base> result;
     result.m_ptr = ref.Release();
     return result;
+}
+
+// Makes a node, named by a hash, and appends it to a state's panes.
+inline Unk_24450e8* Unk_24450e8_Append(void* self, u64 key) {
+    Unk_24450e8_State* state = static_cast<Unk_24450e8_State*>(self);
+    Unk_239a418_Ref<Unk_2444570> root = state->field_4c0->field_58;
+    Unk_239a418_Ref<Unk_24450e8> child(Unk_New().Create<Unk_24450e8>(state->field_8));
+    Unk_24450e8* node = child.m_ptr;
+    node->field_60 = key;
+    Unk_239a418_Ref<Unk_2444570> base =
+        Unk_24450e8_ToBase<Unk_2444570>(static_cast<Unk_239a418_Ref<Unk_24450e8>&&>(child));
+    root.m_ptr->vf26(base);
+    return node;
+}
+
+// Holds `ptr`: its reference added, stored, then the old one dropped.
+template <class T>
+inline void Unk_24450e8_Assign(Unk_239a418_Ref<T>& ref, T* ptr) {
+    if (ptr != nullptr)
+        static_cast<Unk_239a458*>(ptr)->vf4();
+    T* old = ref.m_ptr;
+    ref.m_ptr = ptr;
+    if (old != nullptr)
+        static_cast<Unk_239a458*>(old)->vf5();
 }
