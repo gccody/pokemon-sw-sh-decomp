@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_239a498;
 struct Unk_23e0920;
@@ -73,7 +73,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -91,14 +92,17 @@ inline T* Unk_LockWith(void* ptr) {
     do {
         if (!Unk_IsKind(handle->type, GetType()))
             return nullptr;
-        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             u8* object = handle->object;
             return object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
         }
     } while (count != 0);
     return nullptr;
 }
-struct Unk_Vector { float32x4_t value; };
+struct Unk_Vector {
+    float32x4_t value;
+};
 struct Unk_d30060_Self_70_2b8_80 {
     u32 _0[0x15];
     u32 field_54;
@@ -242,7 +246,8 @@ struct Unk_d31040_Self_70_208_0 {
 PKMN_OFFSET_ASSERT(Unk_d31040_Self_70_208_0, field_50, 0x50);
 Unk_239a418_Type* Unk_b4a5e0();
 void Unk_59a520_set(Unk_59a520*, bool);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_c9e5f0(void*);
 void Unk_c63670_set(const Unk_c63670*, bool);
 

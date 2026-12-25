@@ -46,7 +46,8 @@ u64 Unk_110bec0(void* a0) {
             return 7;
         }
     }
-    if (!(Unk_Flag<0, 0xff>(Unk_763020_call(static_cast<const Unk_763020*>(Unk_Get(self->field_58)))) <= 0xf9)) {
+    if (!(Unk_Flag<0, 0xff>(
+              Unk_763020_call(static_cast<const Unk_763020*>(Unk_Get(self->field_58)))) <= 0xf9)) {
         if (Unk_ead150(static_cast<Unk_ead0f0_Random*>(Unk_24ba5a8->field_98), 1.0f) < 0.075f) {
             return 7;
         }

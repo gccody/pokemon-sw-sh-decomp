@@ -6,8 +6,13 @@
 struct Unk_27771c8;
 struct Unk_b334e0;
 struct Unk_b33500;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct LightEventType; } }
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -199,7 +204,11 @@ struct Unk_11782b0_Local1e0_40 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_11782b0_Local1e0_40, field_48, 0x48);
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_ea0fd0(u64, void*);
 u64* Unk_b334c0(const Unk_b33500*, s32);
@@ -229,12 +238,14 @@ void Unk_11782b0(void* a0, const Unk_239a418_Ref<Unk_27771c8>& a1, void* a2, voi
     Unk_11782b0_Local1e0_40* p3;
     r0 = nn::os::GetCurrentThread();
     c0 = 0;
-    b0 = __atomic_compare_exchange_n(&self->field_78, &c0, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    b0 = __atomic_compare_exchange_n(&self->field_78, &c0, r0, false, __ATOMIC_ACQUIRE,
+                                     __ATOMIC_ACQUIRE);
     if (!b0) {
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(self->field_6c));
             c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&self->field_78, &c1, r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&self->field_78, &c1, r0, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
     v0 = Unk_1f23098;
@@ -244,14 +255,17 @@ void Unk_11782b0(void* a0, const Unk_239a418_Ref<Unk_27771c8>& a1, void* a2, voi
     p1 = p0->field_60;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_60_48*>(&p1->field_48)->vf2();
-        label0:;
+    label0:;
         Unk_ea0fd0(reinterpret_cast<u64>(p1), &l0);
         if (p1 != nullptr) {
             reinterpret_cast<Unk_24ba5a8_Data_0_60_48*>(&p1->field_48)->vf3();
         }
         v1 = *Unk_b334c0(static_cast<const Unk_b33500*>(self->field_60), 0x18);
         {
-            Unk_239a418_Ref<Unk_11782b0_Local1e0_40> l1 = (*reinterpret_cast<Unk_11782b0_Arg1_0**>(const_cast<Unk_239a418_Ref<Unk_27771c8>*>(&a1)))->vf2();
+            Unk_239a418_Ref<Unk_11782b0_Local1e0_40> l1 =
+                (*reinterpret_cast<Unk_11782b0_Arg1_0**>(
+                     const_cast<Unk_239a418_Ref<Unk_27771c8>*>(&a1)))
+                    ->vf2();
             p2 = l1.m_ptr;
             l1.m_ptr = nullptr;
             l2.field_0 = 0;

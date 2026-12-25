@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
@@ -45,7 +45,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -63,7 +66,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -90,9 +94,9 @@ struct Unk_23de150 {
 };
 struct Unk_23e7b38 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23de150::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23de150::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x350];
@@ -226,7 +230,8 @@ Unk_ca90d0_Return Unk_ca90d0(void* a0) {
         result.field_20 = v4;
         return result;
     }
-    *reinterpret_cast<Unk_Block<0x34>*>(&result) = *reinterpret_cast<Unk_Block<0x34>*>(p2->field_3a0);
+    *reinterpret_cast<Unk_Block<0x34>*>(&result) =
+        *reinterpret_cast<Unk_Block<0x34>*>(p2->field_3a0);
     reinterpret_cast<Unk_23e7b38_Object_48*>(&p2->field_48)->vf3();
     return result;
 }

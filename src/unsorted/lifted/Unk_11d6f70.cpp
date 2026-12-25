@@ -4,8 +4,12 @@
 #include <types.h>
 
 struct Unk_27771c8;
-template <typename> struct Unk_59bee0_Tag;
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <typename>
+struct Unk_59bee0_Tag;
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_11d6f70_S1 {
     virtual void vf0();
     virtual void vf1();
@@ -102,7 +106,8 @@ struct Unk_11d6f70_Localb0__18 {
 PKMN_OFFSET_ASSERT(Unk_11d6f70_Localb0__18, field_48, 0x48);
 void Unk_68d950(void*, bool);
 void Unk_1128e40(void*);
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_11d7ea0(void*, bool);
 void Unk_112e3e0(void*, bool);
 extern u8 Unk_1f2f2e0 __attribute__((visibility("hidden")));
@@ -110,7 +115,8 @@ extern u8 Unk_1f2f2e0 __attribute__((visibility("hidden")));
 // 0x71011d6f70
 void Unk_11d6f70(void* a0) {
     Unk_11d6f70_Self* self = static_cast<Unk_11d6f70_Self*>(a0);
-    Unk_11d6f70_S0* p0 = reinterpret_cast<Unk_11d6f70_S0**>(reinterpret_cast<u8*>(self) + 0x1e8)[self->field_228];
+    Unk_11d6f70_S0* p0 =
+        reinterpret_cast<Unk_11d6f70_S0**>(reinterpret_cast<u8*>(self) + 0x1e8)[self->field_228];
     if (p0 != nullptr) {
         reinterpret_cast<Unk_11d6f70_S1*>(&p0->field_48)->vf2();
         Unk_68d950(p0, true);
@@ -131,7 +137,9 @@ void Unk_11d6f70(void* a0) {
     l0.field_58 = 1;
     s32 v0 = self->field_228;
     if (*reinterpret_cast<Unk_11d6f70_S2*>(&l0)[v0].field_8 != 0) {
-        Unk_11d6f70_Localb0_ l1 = reinterpret_cast<Unk_5cfad0_Literal*>(reinterpret_cast<Unk_Stride<0x18>*>(&l0) + v0)->Unk_5cfad0();
+        Unk_11d6f70_Localb0_ l1 =
+            reinterpret_cast<Unk_5cfad0_Literal*>(reinterpret_cast<Unk_Stride<0x18>*>(&l0) + v0)
+                ->Unk_5cfad0();
         Unk_1128e40(&l1);
         Unk_11d6f70_Localb0__18* p1 = l1.field_18;
         if (p1 != nullptr) {
@@ -146,7 +154,8 @@ void Unk_11d6f70(void* a0) {
         l2.field_0 = self->field_7c;
         reinterpret_cast<void (*)(void*, void*)>(v1)(p2, &l2);
     }
-    Unk_2421120* r0 = Unk_59bee0<Unk_2421120>(static_cast<Unk_27771c8*>(self->field_c8), *reinterpret_cast<Unk_59bee0_Tag<Unk_2421120>*>(&l2));
+    Unk_2421120* r0 = Unk_59bee0<Unk_2421120>(static_cast<Unk_27771c8*>(self->field_c8),
+                                              *reinterpret_cast<Unk_59bee0_Tag<Unk_2421120>*>(&l2));
     if (r0 != nullptr) {
         Unk_11d7ea0(r0, self->field_80);
     }

@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_239a418;
 struct Unk_239a498;
@@ -11,7 +11,8 @@ struct Unk_23c1b18;
 struct Unk_23dc940;
 struct Unk_5cbe70;
 struct Unk_5cbe70_arg1;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -98,9 +99,9 @@ struct Unk_5cbe20 {
 struct Unk_2399268 {
     void vf7();
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_d10e30_Self_2b8 {
     u64 _0[0x9];
@@ -150,7 +151,8 @@ Unk_d10e30_Self_2b8* Unk_d0c5d0(void*, void*, void*, void*);
 f32 Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 void Unk_5cbe70_update(Unk_5cbe70*, const Unk_5cbe70_arg1*, f32);
 void Unk_c74370(void*, u32);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void* Unk_d137f0(void*);
 
 // 0x7100d10e30
@@ -169,7 +171,8 @@ bool Unk_d10e30(void* a0, void* a1, u32 a2, f32 a3) {
             reinterpret_cast<Unk_d10e30_Self_2b8_48*>(&r0->field_48)->vf2();
         }
         l2 = r0;
-        f32 r1 = Unk_5d99d0(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l2));
+        f32 r1 = Unk_5d99d0(reinterpret_cast<Unk_239a418*>(self),
+                            *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l2));
         Unk_d10e30_Self_2b8* p1 = l2;
         f32 v0;
         if (p1 != nullptr) {
@@ -195,7 +198,8 @@ bool Unk_d10e30(void* a0, void* a1, u32 a2, f32 a3) {
                 Unk_d10e30_Self_2b8_80_60* p5 = p4->field_60;
                 if (p5 != nullptr) {
                     void* r3 = p5->vf0(v1);
-                    if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r3), Unk_2399268::Unk_GetType())) {
+                    if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r3),
+                                    Unk_2399268::Unk_GetType())) {
                         p6 = nullptr;
                     } else {
                         p6 = reinterpret_cast<Unk_2399268*>(reinterpret_cast<u64>(p5) - 0x50);
@@ -207,16 +211,19 @@ bool Unk_d10e30(void* a0, void* a1, u32 a2, f32 a3) {
                 p6 = nullptr;
             }
             p6->Unk_2399268::vf7();
-            Unk_5cbe70_update(reinterpret_cast<Unk_5cbe70*>(p6), static_cast<const Unk_5cbe70_arg1*>(a1), a3);
+            Unk_5cbe70_update(reinterpret_cast<Unk_5cbe70*>(p6),
+                              static_cast<const Unk_5cbe70_arg1*>(a1), a3);
             Unk_c74370(p2, p2->field_a8);
         }
     }
     Unk_c74370(self->field_2b8, a2);
-    const Unk_239a418_Ref<Unk_d10e30_Self_2b8_80>& w7 = reinterpret_cast<const Unk_239a418_Ref<Unk_d10e30_Self_2b8_80>&>(self->field_2b8->field_80);
+    const Unk_239a418_Ref<Unk_d10e30_Self_2b8_80>& w7 =
+        reinterpret_cast<const Unk_239a418_Ref<Unk_d10e30_Self_2b8_80>&>(self->field_2b8->field_80);
     if (w7.Get() == nullptr) {
         return false;
     }
-    u32 v2 = __atomic_load_n(&Unk_239a418_Ref<Unk_d10e30_Self_2b8_80>(w7).m_ptr->field_54, __ATOMIC_ACQUIRE) != 0;
+    u32 v2 = __atomic_load_n(&Unk_239a418_Ref<Unk_d10e30_Self_2b8_80>(w7).m_ptr->field_54,
+                             __ATOMIC_ACQUIRE) != 0;
     return v2 != 0;
 }
 
@@ -240,10 +247,13 @@ float32x4_t Unk_d13100(void* a0, void* a1, u32 a2) {
                     float32x4_t v8;
                     if (p3 != nullptr) {
                         Unk_d13100_Self_8a8_f0_0_60* p4 = p3->field_60;
-                        if (p4 != nullptr && Unk_61a530<Unk_23dc940>(reinterpret_cast<Unk_239a498*>(p4))) {
+                        if (p4 != nullptr &&
+                            Unk_61a530<Unk_23dc940>(reinterpret_cast<Unk_239a498*>(p4))) {
                             void* r0 = p4->vf0();
                             void* r1 = Unk_d137f0(r0);
-                            if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), static_cast<Unk_239a418_Type*>(r1)) && p4->field_852 == 0) {
+                            if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
+                                           static_cast<Unk_239a418_Type*>(r1)) &&
+                                p4->field_852 == 0) {
                                 float32x4_t v4 = p4->field_60;
                                 float32x4_t v5 = v3 - v4;
                                 f32 v6 = Unk_Length(v5);

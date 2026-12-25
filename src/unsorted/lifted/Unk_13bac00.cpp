@@ -45,7 +45,8 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 inline bool Unk_IsAlive(void* handle) {
-    return __atomic_load_n(reinterpret_cast<s32*>(static_cast<u8*>(handle) + 0x54), __ATOMIC_ACQUIRE) != 0;
+    return __atomic_load_n(reinterpret_cast<s32*>(static_cast<u8*>(handle) + 0x54),
+                           __ATOMIC_ACQUIRE) != 0;
 }
 inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
@@ -64,7 +65,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -86,9 +88,9 @@ struct Unk_23de150 {
 };
 struct Unk_23e7b38 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23de150::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23de150::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x450];
@@ -121,15 +123,15 @@ PKMN_OFFSET_ASSERT(Unk_27d6178_Data_0_50, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_27d6178_Data_0_50, field_54, 0x54);
 struct Unk_23df930 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23de150::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23de150::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_23e9640 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23df930::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23df930::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -140,7 +142,8 @@ void Unk_d36930(void*);
 
 // 0x71013bac00
 u64 Unk_13bac00() {
-    const Unk_239a418_Ref<Unk_27d6178_Data_0_60>& w0 = reinterpret_cast<const Unk_239a418_Ref<Unk_27d6178_Data_0_60>&>(Unk_27d6178->field_60);
+    const Unk_239a418_Ref<Unk_27d6178_Data_0_60>& w0 =
+        reinterpret_cast<const Unk_239a418_Ref<Unk_27d6178_Data_0_60>&>(Unk_27d6178->field_60);
     if (w0.Get() == nullptr) {
         return 0;
     }
@@ -168,7 +171,8 @@ u64 Unk_13bca30() {
     if (p0 == nullptr) {
         return 0;
     }
-    const Unk_239a418_Ref<Unk_27d6178_Data_0_50>& w1 = reinterpret_cast<const Unk_239a418_Ref<Unk_27d6178_Data_0_50>&>(p0->field_50);
+    const Unk_239a418_Ref<Unk_27d6178_Data_0_50>& w1 =
+        reinterpret_cast<const Unk_239a418_Ref<Unk_27d6178_Data_0_50>&>(p0->field_50);
     if (w1.Get() == nullptr) {
         return 0;
     }

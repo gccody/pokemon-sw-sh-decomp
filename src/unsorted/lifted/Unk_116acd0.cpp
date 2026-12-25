@@ -56,22 +56,22 @@ void Unk_116acd0(void* a0, void* a1, u32 a2) {
     l2.field_c = v2;
     u32 v3;
     switch (a2) {
-    case 0: {
-        if (l0.field_41 != 0) {
+        case 0: {
+            if (l0.field_41 != 0) {
+                break;
+            }
+            v3 = 0x3f000000;
+            l2.field_8 = v3;
             break;
         }
-        v3 = 0x3f000000;
-        l2.field_8 = v3;
-        break;
-    }
-    case 4: {
-        if (l0.field_40 != 0) {
+        case 4: {
+            if (l0.field_40 != 0) {
+                break;
+            }
+            v3 = 0x40000000;
+            l2.field_8 = v3;
             break;
         }
-        v3 = 0x40000000;
-        l2.field_8 = v3;
-        break;
-    }
     }
     Unk_116d040(a1, &l2);
     Unk_116ce50(a1, a2);

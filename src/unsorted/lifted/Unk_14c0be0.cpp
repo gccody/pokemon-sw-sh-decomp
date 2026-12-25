@@ -1791,7 +1791,8 @@ void Unk_14d1930(void* a0, u64 a1) {
         v5 = 0xcbf29ce484222645;
     }
     *reinterpret_cast<u64*>(&l1) = v5;
-    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p1), reinterpret_cast<const u64&>(l1), reinterpret_cast<Unk_239a418*>(p0), 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p1), reinterpret_cast<const u64&>(l1),
+                reinterpret_cast<Unk_239a418*>(p0), 0xa);
     if (p0 == nullptr) {
         return;
     }

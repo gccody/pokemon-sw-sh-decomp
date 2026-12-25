@@ -62,7 +62,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -195,9 +196,9 @@ struct Unk_5cbe20 {
 };
 struct Unk_2399268 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     Unk_2399268_Object_48 field_48;
     u8 _50[0x10];
@@ -233,9 +234,9 @@ struct Unk_d45de0_Self_2b8_80 {
 PKMN_OFFSET_ASSERT(Unk_d45de0_Self_2b8_80, field_48, 0x48);
 struct Unk_23e44b8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
+        return &type;
+    }
 };
 void Unk_cf18c0(void*);
 void Unk_e51bf0_setField1c8(Unk_e51bf0*, u8);

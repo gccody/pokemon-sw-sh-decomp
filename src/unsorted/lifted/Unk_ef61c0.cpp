@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <string.h>
 #include <types.h>
 #include <new>
-#include <string.h>
 
 struct Unk_b4c070;
 struct Unk_eef950_Set;
@@ -13,7 +13,8 @@ struct Unk_ef7e10;
 struct Unk_ef7e20;
 struct Unk_ef7ed0;
 struct Unk_ef7ef0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -74,7 +75,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -122,7 +124,9 @@ struct Unk_Captures<A, B, C, D> {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -216,7 +220,10 @@ void Unk_ef61c0(void* a0, u32 a1) {
     Unk_ef61c0_Self* self = static_cast<Unk_ef61c0_Self*>(a0);
     u32 l0;
     l0 = a1;
-    Unk_239a418_Ref<void> l1 = Unk_b4c070_call(reinterpret_cast<const Unk_b4c070*>(Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>&>(Unk_24ba5a8->field_78)).m_ptr));
+    Unk_239a418_Ref<void> l1 = Unk_b4c070_call(reinterpret_cast<const Unk_b4c070*>(
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>&>(Unk_24ba5a8->field_78))
+            .m_ptr));
     u32 v0 = l0;
     u32 l2;
     l2 = Unk_ef04b0(v0);
@@ -224,7 +231,8 @@ void Unk_ef61c0(void* a0, u32 a1) {
         Unk_ef61c0_Local188_ l3;
         if (!(v0 - 3 < 2)) {
             if (v0 == 7) {
-                if (reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(Unk_eefa60(7, self->field_5d0->field_1f8->field_58)) == 0x67c6affac77e74ab) {
+                if (reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(Unk_eefa60(
+                        7, self->field_5d0->field_1f8->field_58)) == 0x67c6affac77e74ab) {
                     Unk_c33910(self->field_5d0->field_1f8, 5);
                     return;
                 }
@@ -236,7 +244,12 @@ void Unk_ef61c0(void* a0, u32 a1) {
             l3.field_10 = 0;
             l3.field_18 = 0;
             l3.field_20 = 0;
-            bool r0 = Unk_b75330(reinterpret_cast<u64>(p1), self->field_5d0->field_1f8->field_58, Unk_Temporary(Unk_23d4470_Callable(&Unk_ef7e30, &Unk_ef7ec0_update, &Unk_ef7ed0_set, &Unk_ef7ef0_set, Unk_Captures<u32*, u32*, Unk_ef61c0_Self*>{&l2, &l0, self})), &l3);
+            bool r0 =
+                Unk_b75330(reinterpret_cast<u64>(p1), self->field_5d0->field_1f8->field_58,
+                           Unk_Temporary(Unk_23d4470_Callable(
+                               &Unk_ef7e30, &Unk_ef7ec0_update, &Unk_ef7ed0_set, &Unk_ef7ef0_set,
+                               Unk_Captures<u32*, u32*, Unk_ef61c0_Self*>{&l2, &l0, self})),
+                           &l3);
             if (r0) {
                 Unk_c338b0(self->field_5d0->field_1f8, l2, l3.field_10);
             }
@@ -248,7 +261,12 @@ void Unk_ef61c0(void* a0, u32 a1) {
             l3.field_10 = 0;
             l3.field_18 = 0;
             l3.field_20 = 0;
-            bool r1 = Unk_b75330(reinterpret_cast<u64>(p2), self->field_5d0->field_1f8->field_58, Unk_Temporary(Unk_23d4470_Callable(&Unk_ef7d30, &Unk_ef7e00_update, &Unk_ef7e10_set, &Unk_ef7e20_set, Unk_Captures<u32*, Unk_ef61c0_Self*>{&l2, self})), &l3);
+            bool r1 =
+                Unk_b75330(reinterpret_cast<u64>(p2), self->field_5d0->field_1f8->field_58,
+                           Unk_Temporary(Unk_23d4470_Callable(
+                               &Unk_ef7d30, &Unk_ef7e00_update, &Unk_ef7e10_set, &Unk_ef7e20_set,
+                               Unk_Captures<u32*, Unk_ef61c0_Self*>{&l2, self})),
+                           &l3);
             if (r1) {
                 Unk_c338b0(self->field_5d0->field_1f8, l2, l3.field_10);
             }
@@ -262,7 +280,11 @@ void Unk_ef61c0(void* a0, u32 a1) {
         l4.field_10 = 0;
         l4.field_18 = 0;
         l4.field_20 = 0;
-        bool r2 = Unk_b75330(reinterpret_cast<u64>(p3), self->field_5d0->field_1f8->field_58, Unk_Temporary(Unk_23d4470_Callable(&Unk_ef7bc0, &Unk_ef7d00_update, &Unk_ef7d10_set, &Unk_ef7d20_set, Unk_Captures<u32*, Unk_ef61c0_Self*>{&l2, self})), &l4);
+        bool r2 = Unk_b75330(reinterpret_cast<u64>(p3), self->field_5d0->field_1f8->field_58,
+                             Unk_Temporary(Unk_23d4470_Callable(
+                                 &Unk_ef7bc0, &Unk_ef7d00_update, &Unk_ef7d10_set, &Unk_ef7d20_set,
+                                 Unk_Captures<u32*, Unk_ef61c0_Self*>{&l2, self})),
+                             &l4);
         if (r2) {
             Unk_c338b0(self->field_5d0->field_1f8, l2, l4.field_10);
             if (Unk_eef950(static_cast<const Unk_eef950_Set*>(self->field_5d0->field_60), 1)) {
@@ -270,7 +292,8 @@ void Unk_ef61c0(void* a0, u32 a1) {
             }
             if (self->field_5d0->field_1f8->field_58 == 1 && l0 == 0) {
                 u64 r3 = Unk_ef04d0(1, &l4);
-                reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(Unk_eefa60(1, self->field_5d0->field_1f8->field_58)) = r3;
+                reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(
+                    Unk_eefa60(1, self->field_5d0->field_1f8->field_58)) = r3;
             }
         }
     }

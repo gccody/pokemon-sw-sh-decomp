@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_23f8090;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -63,7 +64,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -130,9 +132,9 @@ struct Unk_2399bf0 {
 };
 struct Unk_23f7e30 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -148,9 +150,9 @@ struct Unk_27771d8 {
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -165,7 +167,8 @@ struct Unk_b41c90_S0 {
     u64 _0[0x1];
 };
 void Unk_ee17c0(void*, void*);
-template <class T0> void Unk_b94360(void*, void*);
+template <class T0>
+void Unk_b94360(void*, void*);
 template <class T0>
 inline void Unk_b41c90_Part(T0& p6) {
     Unk_b41c90_S0 l1;

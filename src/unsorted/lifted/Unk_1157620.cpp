@@ -5,8 +5,13 @@
 
 struct Unk_239a418_Allocator;
 struct Unk_ea9e40;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct LightEventType; } }
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -59,7 +64,9 @@ inline T* Unk_Copied(T* const& other) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -70,7 +77,8 @@ inline void Unk_Retain(T*& slot, T* ptr) {
         Unk_CountOf(ptr)->vf2();
 }
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_23c1a68 {
     u64 _0[0x9];
@@ -144,7 +152,11 @@ struct Unk_1157620_Local50_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_1157620_Local50_8, field_48, 0x48);
 void Unk_ea9e40_call(const Unk_ea9e40*, void*);
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 
@@ -169,7 +181,9 @@ Unk_1157620_Return Unk_1157620(void* a0, u32 a1) {
     Unk_23c1a68* p6;
     r0 = Unk_New().Create<Unk_23c1a68>(static_cast<Unk_239a418_Allocator*>(self->field_60));
     Unk_Retain(result.field_0, r0);
-    p0 = reinterpret_cast<Unk_ItemsAt<Unk_1157620_S0, 0x80>*>(self)->Unk_At(static_cast<s32>(a1)).field_8;
+    p0 = reinterpret_cast<Unk_ItemsAt<Unk_1157620_S0, 0x80>*>(self)
+             ->Unk_At(static_cast<s32>(a1))
+             .field_8;
     v0 = static_cast<s64>(static_cast<s32>(a1));
     if (p0 != nullptr) {
         reinterpret_cast<Unk_1157620_Local50_0_48*>(&p0->field_48)->vf2();
@@ -178,7 +192,7 @@ Unk_1157620_Return Unk_1157620(void* a0, u32 a1) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_1157620_Local50_8_48*>(&p1->field_48)->vf2();
         reinterpret_cast<Unk_1157620_Local50_8_48*>(&p1->field_48)->vf3();
-        label0:;
+    label0:;
         if (p0 != nullptr) {
             reinterpret_cast<Unk_1157620_Local50_0_48*>(&p0->field_48)->vf3();
         }
@@ -190,12 +204,14 @@ Unk_1157620_Return Unk_1157620(void* a0, u32 a1) {
         }
         r1 = nn::os::GetCurrentThread();
         c0 = 0;
-        b0 = __atomic_compare_exchange_n(&self->field_e8, &c0, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+        b0 = __atomic_compare_exchange_n(&self->field_e8, &c0, r1, false, __ATOMIC_ACQUIRE,
+                                         __ATOMIC_ACQUIRE);
         if (!b0) {
             do {
                 Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(self->field_dc));
                 c1 = 0;
-                b1 = __atomic_compare_exchange_n(&*&self->field_e8, &c1, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+                b1 = __atomic_compare_exchange_n(&*&self->field_e8, &c1, r1, false,
+                                                 __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
             } while (!b1);
         }
         p2 = self->field_f0;

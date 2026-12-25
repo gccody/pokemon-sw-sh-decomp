@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_7a3810;
 struct Unk_Callable {
@@ -74,7 +74,8 @@ void Unk_1252c90(void* a0) {
             Unk_24ba4e0_Data_0_1d8* p1 = Unk_24ba4e0->field_1d8;
             if (p1 != nullptr) {
                 reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p1->field_48)->vf2();
-                Unk_1367100(p1, static_cast<u16>(*reinterpret_cast<u32*>(p0->field_98 + v0)), 1, true);
+                Unk_1367100(p1, static_cast<u16>(*reinterpret_cast<u32*>(p0->field_98 + v0)), 1,
+                            true);
                 reinterpret_cast<Unk_24ba4e0_Data_0_1d8_48*>(&p1->field_48)->vf3();
             } else {
                 Unk_1367100(nullptr, static_cast<u16>(v1), 1, true);

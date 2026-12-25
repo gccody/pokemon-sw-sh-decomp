@@ -1,14 +1,15 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include "gflib3/Unk_VectorMath.h"
 #include <arm_neon.h>
-#include <new>
 #include <stdlib.h>
+#include <types.h>
+#include <new>
+#include "gflib3/Unk_VectorMath.h"
 
 struct Unk_670800;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -64,7 +65,9 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -78,7 +81,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -87,15 +91,18 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     } while (count != 0);
     return Unk_239a418_Ref<T>();
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_27771d8 {
     static Unk_239a418_Type* Unk_GetType();
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x10];
@@ -226,7 +233,8 @@ f32 Unk_b8b8f0(void* a0, void* a1) {
     if (v0 >= 0) {
         Unk_b8b8f0_Self_0* p0 = *self;
         Unk_b8b8f0_Self_0_100* p1 = p0->field_100;
-        if (static_cast<u64>(reinterpret_cast<Unk_Stride<0xc8>*>(p1->field_328) - reinterpret_cast<Unk_Stride<0xc8>*>(p1->field_320)) > v0) {
+        if (static_cast<u64>(reinterpret_cast<Unk_Stride<0xc8>*>(p1->field_328) -
+                             reinterpret_cast<Unk_Stride<0xc8>*>(p1->field_320)) > v0) {
             void* p2 = p0->field_f0;
             Unk_27771c8* p3;
             if (p2 != nullptr) {
@@ -278,7 +286,9 @@ void Unk_b8fc50(void* a0, void* a1) {
         void* p0 = self->field_270;
         Unk_b8fc50_Local48 l0;
         if (p0 != nullptr) {
-            new (&l0) Unk_b8fc50_Local48(Unk_b7c4f0(Unk_b7d410(p0, reinterpret_cast<Unk_ItemsAt<Unk_b8fc50_S0, 0x2dc>*>(self)->Unk_At(v0).field_7)));
+            new (&l0) Unk_b8fc50_Local48(Unk_b7c4f0(Unk_b7d410(
+                p0,
+                reinterpret_cast<Unk_ItemsAt<Unk_b8fc50_S0, 0x2dc>*>(self)->Unk_At(v0).field_7)));
             Unk_b8fc50_Local48_0* p1 = l0.field_0;
             if (p1 != nullptr) {
                 {

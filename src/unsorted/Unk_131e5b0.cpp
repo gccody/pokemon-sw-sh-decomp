@@ -86,7 +86,8 @@ void Unk_131e5b0(void* a0, u32 index, u64, u32 row) {
                          Unk_239a418_Ref2<Unk_239a418>(parts.m_ptr->field_2e8).m_ptr,
                          self->Unk_At(index).field_10);
         u64 key = Unk_Hash(name);
-        Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr), reinterpret_cast<u64>(&key), 10);
+        Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr), reinterpret_cast<u64>(&key),
+                    10);
     }
     bool visible = !item->field_2c && self->Unk_At(index).field_2d;
     snprintf(name, sizeof(name), "pane_L_list_button_%02d_L_new_00", row);

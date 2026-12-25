@@ -122,7 +122,9 @@ void Unk_23bcc08::Unk_8e7c70() {
                 reinterpret_cast<Unk_8e7c70_Local48_0_48*>(&p4->field_48)->vf3();
                 l0.field_0 = nullptr;
             }
-            Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(Unk_1f19e18), reinterpret_cast<Unk_239a418*>(p1), 0xa);
+            Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0),
+                        reinterpret_cast<const u64&>(Unk_1f19e18),
+                        reinterpret_cast<Unk_239a418*>(p1), 0xa);
             if (p1 != nullptr) {
                 reinterpret_cast<Unk_8e7c70_Self_2b0_2e8_48*>(&p1->field_48)->vf3();
             }

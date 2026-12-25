@@ -57,7 +57,8 @@ struct Unk_f12790_Cell {
         field_148 = value;
     }
     void Unk_SetFrame(u64 key, u32 value) {
-        Unk_e83930(reinterpret_cast<Unk_23f4760*>(field_138->field_100), key, static_cast<f32>(100 - value));
+        Unk_e83930(reinterpret_cast<Unk_23f4760*>(field_138->field_100), key,
+                   static_cast<f32>(100 - value));
     }
 
     u8 _0[0xc4];
@@ -109,9 +110,11 @@ void Unk_f12790(void* a0) {
                     Unk_f125c0(self, 1);
                     self->Unk_SetGauge(next % 100);
                     if (self->field_168) {
-                        Unk_1502120(Unk_5cfad0_Literal("Play_UI_common_lv_gauge_full").Unk_5cfad0());
+                        Unk_1502120(
+                            Unk_5cfad0_Literal("Play_UI_common_lv_gauge_full").Unk_5cfad0());
                         if (!self->Unk_Done())
-                            Unk_1502120(Unk_5cfad0_Literal("Play_UI_common_lv_gauge_up").Unk_5cfad0());
+                            Unk_1502120(
+                                Unk_5cfad0_Literal("Play_UI_common_lv_gauge_up").Unk_5cfad0());
                     }
                 } else {
                     self->Unk_SetGauge(next % 100);
@@ -130,9 +133,11 @@ void Unk_f12790(void* a0) {
                     self->Unk_SetGauge(0);
                     Unk_f125c0(self, 1);
                     if (self->field_168) {
-                        Unk_1502120(Unk_5cfad0_Literal("Play_UI_common_lv_gauge_full").Unk_5cfad0());
+                        Unk_1502120(
+                            Unk_5cfad0_Literal("Play_UI_common_lv_gauge_full").Unk_5cfad0());
                         if (!self->Unk_Done())
-                            Unk_1502120(Unk_5cfad0_Literal("Play_UI_common_lv_gauge_up").Unk_5cfad0());
+                            Unk_1502120(
+                                Unk_5cfad0_Literal("Play_UI_common_lv_gauge_up").Unk_5cfad0());
                     }
                     self->field_17c = 0;
                     self->field_164 = 6.5f;
@@ -142,7 +147,8 @@ void Unk_f12790(void* a0) {
             } else {
                 u32 from = self->field_170;
                 u32 to = self->field_174;
-                u32 value = static_cast<u32>(static_cast<f32>(from) + t * (t * static_cast<f32>(to - from)));
+                u32 value = static_cast<u32>(static_cast<f32>(from) +
+                                             t * (t * static_cast<f32>(to - from)));
                 if (value > 100)
                     value = 100;
                 self->Unk_SetGauge(value);
