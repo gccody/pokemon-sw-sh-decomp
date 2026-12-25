@@ -2,7 +2,7 @@
 // More ID classifiers (0x71007ebdb0 to 0x71007ebf50, in the style of
 // Unk_7eb5d0.cpp), what makes the object Unk_27cec58 holds (0x71007ec0c0 lets
 // it go: src/unsorted/leaf/Unk_7e89c0.cpp), and a constructor that makes 30
-// Unk_23ac818s. Placeholder names: rename once the functions are known.
+// Unk_23ac808s. Placeholder names: rename once the functions are known.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -141,14 +141,14 @@ void Unk_7ebfc0(Unk_239a418_Allocator* allocator) {
 
 // 0x470 bytes, allocated 16-aligned (its constructor, 0x71007ed820, stores the
 // vtable 0x71023ac818 and keeps its last argument at +0x460).
-class Unk_23ac818 : public Unk_239a4c0 {
+class Unk_23ac808 : public Unk_239a4c0 {
 public:
-    Unk_23ac818(Unk_239a418_Allocator* allocator, void* arg);
+    Unk_23ac808(Unk_239a418_Allocator* allocator, void* arg);
 
     alignas(16) u8 _60[0x410];
 };
-static_assert(sizeof(Unk_23ac818) == 0x470, "Unk_23ac818");
-static_assert(alignof(Unk_23ac818) == 0x10, "Unk_23ac818");
+static_assert(sizeof(Unk_23ac808) == 0x470, "Unk_23ac808");
+static_assert(alignof(Unk_23ac808) == 0x10, "Unk_23ac808");
 
 // Cleared by 0x71007fc1c0 (src/unsorted/leaf/Unk_7f8780.cpp).
 struct Unk_7fc1c0 {
@@ -176,7 +176,7 @@ struct Unk_7ec0f0 {
     u64 field_0;
     Unk_7fc1c0 field_8[5];
     Unk_7ebdb0_Ref<Unk_239a4c0> field_120[30];
-    Unk_7ebdb0_Ref<Unk_23ac818> field_210[30];
+    Unk_7ebdb0_Ref<Unk_23ac808> field_210[30];
 };
 PKMN_OFFSET_ASSERT(Unk_7ec0f0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_7ec0f0, field_120, 0x120);
@@ -188,6 +188,6 @@ Unk_7ec0f0::Unk_7ec0f0(Unk_239a418_Allocator* allocator, u64 value, void* arg) :
     for (u32 i = 0; i < 30; i++) {
         field_120[i].Reset();
         field_210[i] =
-            Unk_7ebdb0_Ref<Unk_23ac818>(Unk_New().Create<Unk_23ac818>(allocator, allocator, arg));
+            Unk_7ebdb0_Ref<Unk_23ac808>(Unk_New().Create<Unk_23ac808>(allocator, allocator, arg));
     }
 }
