@@ -300,8 +300,8 @@ void Unk_3e2c70(void* self) {
 }
 
 // 0x71003f4900
-void Unk_3f4900(void* self, u32 a1) {
-    Unk_3f4910(static_cast<u8*>(self) + 0xe0, a1);
+void* Unk_3f4900(void* self, u32 a1) {
+    return Unk_3f4910(static_cast<u8*>(self) + 0xe0, a1);
 }
 
 // 0x71003f4c70
