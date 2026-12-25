@@ -417,3 +417,192 @@ Unk_110d070_Optional Unk_11131c0(const Unk_110d070_Closure* const* bound, const 
     u32 value = *kind;
     return Unk_110d070_Pick(**bound, value, Unk_1113920());
 }
+
+// The same for two Pokemon at once: a row has a side for each, and the name they share.
+struct Unk_1113dc0 {
+    struct Unk_Side {
+        Unk_110da00::Unk_Range field_0;
+        Unk_110da00::Unk_Range field_8;
+        Unk_110da00::Unk_Range field_10;
+        Unk_110da00::Unk_Motion field_18[4];
+        s32 field_38;
+        s32 field_3c;
+        bool field_40;
+    };
+
+    Unk_Side field_0;
+    Unk_Side field_44;
+    char field_88[0x40];
+};
+PKMN_OFFSET_ASSERT(Unk_1113dc0, field_44, 0x44);
+PKMN_OFFSET_ASSERT(Unk_1113dc0, field_88, 0x88);
+PKMN_SIZE_ASSERT(Unk_1113dc0, 0xc8);
+
+struct Unk_110bd20_Result {
+    u32 kind;
+    u32 field_4;
+    s64 count;
+    u32 field_10;
+    bool field_14;
+};
+PKMN_SIZE_ASSERT(Unk_110bd20_Result, 0x18);
+
+struct Unk_110a8a0_Result {
+    u64 name;
+    Unk_110bd20_Result first;
+    Unk_110bd20_Result second;
+};
+PKMN_SIZE_ASSERT(Unk_110a8a0_Result, 0x38);
+
+struct Unk_110a8a0_Optional {
+    Unk_110a8a0_Optional() : has(false) {}
+    explicit Unk_110a8a0_Optional(const Unk_110a8a0_Result& other) : value(other) { has = true; }
+    bool has;
+    Unk_110a8a0_Result value;
+};
+
+// 0x710110bd20
+// The last of a side's motions that the object has.
+// NON_MATCHING: the order of the epilogue's loads. The original's result pointer is known not to
+// alias (an internal function that returns the struct, probably), but such a function is inlined
+// here.
+void Unk_110bd20(Unk_110bd20_Result& result,
+                 const Unk_1108a80_Self* self,
+                 const Unk_1113dc0::Unk_Side& side) {
+    s64 count = 1;
+    u32 motion = 0x55;
+    for (int i = 0; i < side.field_38; ++i) {
+        u32 value = Unk_24189c8[side.field_18[i].kind];
+        if ((value == 0x24 || value == 0x22) && !self->Has(value))
+            value = 0x23;
+        if (self->Has(value)) {
+            count = side.field_18[i].count;
+            motion = value;
+        }
+    }
+    u32 field_10 = Unk_2418a00[side.field_3c];
+    result.kind = motion;
+    result.field_4 = 0;
+    result.count = count;
+    result.field_10 = field_10;
+    result.field_14 = side.field_40;
+}
+
+// 0x710110abe0
+inline Unk_1113dc0 (&Unk_110abe0())[25] {
+    static Unk_1113dc0 table[25] = {
+        {{{0, 255}, {0, 49}, {0, 255}, {{10, 1}}, 1, 0, false},
+         {{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_03"},
+        {{{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {0, 49}, {0, 255}, {{10, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_04"},
+        {{{0, 255}, {0, 49}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {0, 49}, {0, 255}, {{2, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_05"},
+        {{{0, 255}, {0, 49}, {0, 255}, {{10, 1}}, 1, 0, false},
+         {{0, 255}, {0, 49}, {0, 255}, {{10, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_06"},
+        {{{0, 255}, {0, 49}, {0, 255}, {{12, 1}}, 1, 0, true},
+         {{0, 255}, {0, 49}, {0, 255}, {{12, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_07"},
+        {{{0, 255}, {0, 49}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {0, 49}, {0, 255}, {{2, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_08"},
+        {{{0, 255}, {50, 124}, {0, 255}, {{0, 0}}, 0, 0, true},
+         {{0, 255}, {50, 124}, {0, 255}, {{0, 0}}, 0, 0, true},
+         "msg_pokecamp_poke7talk_09"},
+        {{{0, 255}, {50, 124}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {50, 124}, {0, 255}, {{2, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_10"},
+        {{{0, 255}, {75, 149}, {0, 255}, {{0, 0}}, 0, 0, true},
+         {{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_11"},
+        {{{0, 255}, {75, 149}, {0, 255}, {{2, 1}}, 1, 0, true},
+         {{0, 255}, {0, 255}, {0, 255}, {{0, 0}}, 0, 0, true},
+         "msg_pokecamp_poke7talk_12"},
+        {{{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {75, 149}, {0, 255}, {{0, 0}}, 0, 0, false},
+         "msg_pokecamp_poke7talk_13"},
+        {{{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {75, 149}, {0, 255}, {{0, 0}}, 0, 0, false},
+         "msg_pokecamp_poke7talk_14"},
+        {{{0, 255}, {75, 149}, {0, 255}, {{6, 1}}, 1, 0, true},
+         {{0, 255}, {75, 149}, {0, 255}, {{6, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_15"},
+        {{{0, 255}, {75, 149}, {0, 255}, {{6, 1}}, 1, 0, true},
+         {{0, 255}, {75, 149}, {0, 255}, {{6, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_16"},
+        {{{0, 255}, {125, 255}, {0, 255}, {{6, 1}}, 1, 0, true},
+         {{0, 255}, {125, 255}, {0, 255}, {{6, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_17"},
+        {{{0, 255}, {125, 255}, {0, 255}, {{6, 1}}, 1, 0, true},
+         {{0, 255}, {125, 255}, {0, 255}, {{6, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_18"},
+        {{{0, 255}, {150, 255}, {0, 255}, {{4, 1}}, 1, 0, true},
+         {{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_19"},
+        {{{0, 255}, {150, 255}, {0, 255}, {{4, 1}}, 1, 0, true},
+         {{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_20"},
+        {{{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {150, 255}, {0, 255}, {{4, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_21"},
+        {{{0, 255}, {0, 255}, {0, 255}, {{2, 1}}, 1, 0, false},
+         {{0, 255}, {150, 255}, {0, 255}, {{4, 1}}, 1, 0, false},
+         "msg_pokecamp_poke7talk_22"},
+        {{{0, 255}, {150, 255}, {0, 255}, {{7, 1}}, 1, 0, true},
+         {{0, 255}, {150, 255}, {0, 255}, {{7, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_23"},
+        {{{0, 255}, {150, 255}, {0, 255}, {{7, 1}}, 1, 0, true},
+         {{0, 255}, {150, 255}, {0, 255}, {{7, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_24"},
+        {{{0, 255}, {200, 255}, {0, 255}, {{8, 1}}, 1, 0, true},
+         {{0, 255}, {200, 255}, {0, 255}, {{8, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_25"},
+        {{{0, 255}, {200, 255}, {0, 255}, {{8, 1}}, 1, 0, true},
+         {{0, 255}, {200, 255}, {0, 255}, {{8, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_26"},
+        {{{0, 255}, {255, 255}, {0, 255}, {{8, 1}}, 1, 0, true},
+         {{0, 255}, {255, 255}, {0, 255}, {{8, 1}}, 1, 0, true},
+         "msg_pokecamp_poke7talk_27"},
+    };
+    return table;
+}
+
+// 0x710110a8a0
+Unk_110a8a0_Optional Unk_110a8a0(const Unk_1108a80_Self* first, const Unk_1108a80_Self* second) {
+    // 0x7101113dc0: its push_back's slow path.
+    std::vector<Unk_1113dc0*, Unk_2771620_Allocator<Unk_1113dc0*>> rows(
+        Unk_2771620_Allocator<Unk_1113dc0*>(first->field_8));
+    for (Unk_1113dc0& row : Unk_110abe0()) {
+        if (!row.field_0.field_0.Has(
+                Unk_767720_call(static_cast<const Unk_767720*>(first->field_58))))
+            continue;
+        if (!row.field_44.field_0.Has(
+                Unk_767720_call(static_cast<const Unk_767720*>(second->field_58))))
+            continue;
+        if (!row.field_0.field_8.Has(
+                Unk_767870_call(static_cast<const Unk_767870*>(first->field_58))))
+            continue;
+        if (!row.field_44.field_8.Has(
+                Unk_767870_call(static_cast<const Unk_767870*>(second->field_58))))
+            continue;
+        if (!row.field_0.field_10.Has(
+                Unk_763020_call(static_cast<const Unk_763020*>(first->field_58))))
+            continue;
+        if (!row.field_44.field_10.Has(
+                Unk_763020_call(static_cast<const Unk_763020*>(second->field_58))))
+            continue;
+        rows.push_back(&row);
+    }
+    if (rows.empty())
+        return Unk_110a8a0_Optional();
+    Unk_1113dc0* row =
+        rows[std::uniform_int_distribution<u64>(0, rows.size() - 1)(*Unk_24ba5a8->field_98)];
+    Unk_110bd20_Result a;
+    Unk_110bd20(a, first, row->field_0);
+    Unk_110bd20_Result b;
+    Unk_110bd20(b, second, row->field_44);
+    return Unk_110a8a0_Optional(Unk_110a8a0_Result{Unk_110d070_Hash(row->field_88), a, b});
+}
