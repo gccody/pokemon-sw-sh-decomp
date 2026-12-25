@@ -211,6 +211,8 @@ struct Unk_Vector {
 };
 struct Unk_c63670;
 void Unk_c63670_set(const Unk_c63670*, bool);
+float32x4_t Unk_972c70(f32, f32, f32);
+f32 Unk_990590(f32, f32);
 void Unk_d1f3d0(void* a0);
 
 // 0x7100d1f280
@@ -403,6 +405,48 @@ label1:;
     }
     v1 = v0;
     goto label2;
+}
+
+// 0x7100d1fb70
+bool Unk_d1fb70(const s64& a0, f32 a1, f32 a2, bool a3) {
+    Unk_27d6158_Data_0* p0 = Unk_27d6158;
+    Unk_27d6158_Data_0_b0_0** p1 = p0->field_b0;
+    Unk_27d6158_Data_0_b0_0** p2 = p0->field_b8;
+    if (p1 == p2) {
+        return false;
+    }
+    Unk_27d6158_Data_0_b0_0** p3 = p1;
+    Unk_27d6158_Data_0_b0_0* p4;
+    for (;;) {
+        p4 = *p3;
+        if (p4->field_1a0 == *reinterpret_cast<u64*>(const_cast<s64*>(&a0)) && p4 != nullptr &&
+            !p4->vf17()) {
+            break;
+        }
+        if (p2 == p3 + 1) {
+            return false;
+        }
+        p3 = p3 + 1;
+    }
+    reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf2();
+    float32x4_t v = p4->field_b0;
+    p4->field_a0 =
+        Unk_972c70(Unk_990590(a1 - vgetq_lane_f32(v, 0), a2 - vgetq_lane_f32(v, 2)), 0.0f, 0.0f);
+    p4->field_c0 = 1;
+    Unk_27d6158_Data_0_b0_0_208_0** p5 = p4->field_208;
+    Unk_27d6158_Data_0_b0_0_208_0** p6 = p4->field_210;
+    for (Unk_27d6158_Data_0_b0_0_208_0** p7 = p5; p7 != p6; ++p7) {
+        void* p9 = &(*p7)->field_50;
+        if (Unk_61a530<Unk_23e0920>(static_cast<Unk_239a498*>(p9))) {
+            Unk_c9e5f0(static_cast<u8*>(p9) - 0x50);
+            break;
+        }
+    }
+    if (a3) {
+        Unk_d1f3d0(Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(p4->vf2())));
+    }
+    reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf3();
+    return true;
 }
 
 // 0x7100d1fd00

@@ -32,6 +32,12 @@
 template <class T>
 class Unk_239a4c0_Ref {
 public:
+    Unk_239a4c0_Ref() : m_ptr(nullptr) {}
+    // Holds `ptr`, adding a reference.
+    explicit Unk_239a4c0_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr)
+            static_cast<Unk_239a4f8*>(ptr)->vf3();
+    }
     Unk_239a4c0_Ref(const Unk_239a4c0_Ref& other) : m_ptr(other.m_ptr) {
         if (m_ptr)
             static_cast<Unk_239a4f8*>(m_ptr)->vf3();
@@ -53,6 +59,8 @@ public:
         return *this;
     }
 
+    // The object, as a pointer (as Unk_239a418_Ref::Get).
+    T* Get() const { return m_ptr; }
     // Lets go of the object: cleared first, then released.
     void Reset() {
         T* p = m_ptr;
