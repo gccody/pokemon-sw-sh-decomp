@@ -2,41 +2,11 @@
 // NintendoWare_Vfx 7.3.2: colour, alpha and scale of an emitter's particles: fixed, or between two keys, with a
 // wave laid over them. Placeholder names.
 #include "Unk_17cd230.h"
-
-#include <math.h>
-#include <nn/util.h>
+#include "Unk_17cd230_Math.h"
 
 static inline f32 Unk_17cd230_GetX(const float32x4_t* v) { return (*v)[0]; }
 static inline f32 Unk_17cd230_GetY(const float32x4_t* v) { return (*v)[1]; }
 static inline f32 Unk_17cd230_GetZ(const float32x4_t* v) { return (*v)[2]; }
-
-static inline float32x4_t Unk_17cd230_Make(f32 x, f32 y, f32 z) {
-    float32x4_t v = vdupq_n_f32(0.0f);
-    v = vsetq_lane_f32(x, v, 0);
-    v = vsetq_lane_f32(y, v, 1);
-    return vsetq_lane_f32(z, v, 2);
-}
-
-// nn::util's quick cosine.
-static inline f32 Unk_17cd230_Cos(f32 radian) {
-    using namespace nn::util::detail;
-    f32 half = radian >= 0.0f ? 0.5f : -0.5f;
-    f32 turns = static_cast<f32>(static_cast<s32>(Float1Divided2Pi * radian + half));
-    f32 x = radian - Float2Pi * turns;
-    f32 sign;
-    if (x > FloatPiDivided2) {
-        x = FloatPi - x;
-        sign = -1.0f;
-    } else if (x < -FloatPiDivided2) {
-        x = -FloatPi - x;
-        sign = -1.0f;
-    } else {
-        sign = 1.0f;
-    }
-    f32 x2 = x * x;
-    const f32* c = CosCoefficients;
-    return sign * (((((-c[0] * x2 + c[1]) * x2 - c[2]) * x2 + c[3]) * x2 - c[4]) * x2 + 1.0f);
-}
 
 // Leaves `wave` alone when the kind isn't known.
 static inline void Unk_17cd230_Wave(f32* wave, u32 kind, f32 size, f32 length, f32 randomRate, f32 start, const f32& random, f32 time) {
@@ -75,7 +45,7 @@ static inline void Unk_17cd230_Keys(u64 a0, float32x4_t* color, Unk_17d6a00_View
     }
     if (emitter->settings->colorKind[which] == 2 && emitter->constants->count[which * 2] > 0) {
         Unk_17cd230_Vec3 value;
-        f32 length = emitter->settings->looped[which * 2] ? static_cast<f32>(emitter->settings->length[which * 2]) : 0.0f;
+        f32 length = emitter->settings->looped[which * 2] ? static_cast<f32>(emitter->settings->keysLength[which * 2]) : 0.0f;
         Unk_17cd3e0(Unk_17cd230_Calculator(), &value, emitter->constants->keys[which * 2], emitter->constants->count[which * 2], (*random)[0], time,
                     length,
                     static_cast<f32>(emitter->settings->random[which * 2]), life);
@@ -87,7 +57,7 @@ static inline void Unk_17cd230_Keys(u64 a0, float32x4_t* color, Unk_17d6a00_View
     }
     if (emitter->settings->alphaKind[which] == 2 && emitter->constants->count[which * 2 + 1] > 0) {
         Unk_17cd230_Vec3 value;
-        f32 length = emitter->settings->looped[which * 2 + 1] ? static_cast<f32>(emitter->settings->length[which * 2 + 1]) : 0.0f;
+        f32 length = emitter->settings->looped[which * 2 + 1] ? static_cast<f32>(emitter->settings->keysLength[which * 2 + 1]) : 0.0f;
         Unk_17cd3e0(Unk_17cd230_Calculator(), &value, emitter->constants->keys[which * 2 + 1], emitter->constants->count[which * 2 + 1], (*random)[0],
                     time, length,
                     static_cast<f32>(emitter->settings->random[which * 2 + 1]), life);
@@ -120,7 +90,7 @@ void Unk_17cee80(u64 a0, float32x4_t* scale, Unk_17d6a00_View* emitter, const fl
         return;
     if (emitter->constants->count[4] > 1) {
         Unk_17cd230_Vec3 value;
-        f32 length = emitter->settings->looped[4] ? static_cast<f32>(emitter->settings->length[4]) : 0.0f;
+        f32 length = emitter->settings->looped[4] ? static_cast<f32>(emitter->settings->keysLength[4]) : 0.0f;
         Unk_17cd3e0(Unk_17cd230_Calculator(), &value, emitter->constants->scale, emitter->constants->count[4], *random, time, length,
                     static_cast<f32>(emitter->settings->random[4]), life);
         float32x4_t v = *scale;

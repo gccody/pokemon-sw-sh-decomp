@@ -51,7 +51,7 @@ PKMN_OFFSET_ASSERT(Unk_17dccb0_Arg2_58, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_17dccb0_Arg2_58, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_17dccb0_Arg2_58, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_17dccb0_Arg2_58, field_60, 0x60);
-void Unk_17ccee0(void*, void*, void*, void*, void*, f32);
+void Unk_17ccee0(float32x4_t*, const float32x4_t*, const float32x4_t*, const float32x4_t*, const float32x4_t*, f32);
 
 // 0x71017dccb0
 void Unk_17dccb0(void* a0, void* a1, void* a2, u32 a3, u32 a4, f32 a5) {
@@ -113,7 +113,7 @@ void Unk_17dccb0(void* a0, void* a1, void* a2, u32 a3, u32 a4, f32 a5) {
             }
         }
         *p1_ = v2;
-        Unk_17ccee0(a0, &l0, &l2, &l1, &l3, v3);
+        Unk_17ccee0(static_cast<float32x4_t*>(a0), &l0, &l2, &l1, &l3, v3);
         return;
     }
     Unk_17dccb0_Arg2_58* p9 = p2_->field_58;
@@ -134,5 +134,5 @@ void Unk_17dccb0(void* a0, void* a1, void* a2, u32 a3, u32 a4, f32 a5) {
     v2 = v6 * vdupq_n_f32(v7) + p5->field_20 * vdupq_n_f32(a5);
     v3 = a5;
     *p1_ = v2;
-    Unk_17ccee0(a0, &l0, &l2, &l1, &l3, v3);
+    Unk_17ccee0(static_cast<float32x4_t*>(a0), &l0, &l2, &l1, &l3, v3);
 }

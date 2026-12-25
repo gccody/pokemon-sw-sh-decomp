@@ -23,9 +23,41 @@ struct Unk_17cd230_Key {
 };
 PKMN_SIZE_ASSERT(Unk_17cd230_Key, 0x10);
 
+// Which part of a circle or a sphere new particles start on.
+struct Unk_17cc7d0_Arc {
+    u8 _0;
+    u8 randomStart;
+    u8 cap;
+    u8 _3;
+    u8 table;
+    u8 pointCount;
+    u8 axis;
+    u8 _7;
+    f32 range;
+    f32 height;
+    f32 start;
+};
+PKMN_SIZE_ASSERT(Unk_17cc7d0_Arc, 0x14);
+
 // The emitter's settings.
 struct Unk_17cd230_Settings {
-    u8 _0[0x8ad];
+    u8 _0[0x753];
+    u8 follow;  // 0: the particles move with the emitter, 1: not, 2: only with its position
+    u8 _754[0xe4];
+    Unk_17cc7d0_Arc arc;
+    f32 arcRandom;
+    f32 hollow;
+    f32 center;
+    f32 length;
+    Unk_17cd230_Vec3 size;
+    u8 _868[0xc];
+    u32 order;
+    u8 _878[8];
+    s32 arcDivisions;
+    u32 arcRate;
+    s32 lineDivisions;
+    u32 lineRate;
+    u8 _890[0x1d];
     u8 turnBothWays[3];
     u8 _8b0[8];
     s32 life;
@@ -33,7 +65,7 @@ struct Unk_17cd230_Settings {
     u8 looped[5];  // colour 0, alpha 0, colour 1, alpha 1, scale
     u8 random[5];
     u8 _8e2[2];
-    s32 length[5];
+    s32 keysLength[5];
     u8 _8f8[0xa4];
     u8 colorKind[2];
     u8 alphaKind[2];
@@ -45,10 +77,15 @@ struct Unk_17cd230_Settings {
     u8 _9e7 : 4;
     u8 waveKind : 4;
 };
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, follow, 0x753);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, arc, 0x838);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, size, 0x85c);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, order, 0x874);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, lineDivisions, 0x888);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, turnBothWays, 0x8ad);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, looped, 0x8d8);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, random, 0x8dd);
-PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, length, 0x8e4);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, keysLength, 0x8e4);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, colorKind, 0x99c);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, color, 0x9a0);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, waveOnAlpha, 0x9e4);
@@ -82,16 +119,9 @@ PKMN_OFFSET_ASSERT(Unk_17cd230_Constants, scale, 0x5b0);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Constants, turnRandom, 0x6c0);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Constants, turnSpeedRandom, 0x6e0);
 
-struct Unk_17d6a00_View {
-    u8 _0[0x10];
-    Unk_17cd230_Settings* settings;
-    Unk_17cd230_Constants* constants;
-};
-
 // The keys of one of an emitter's fields.
 struct Unk_17cd230_Table {
-    u8 enabled;
-    u8 _1[3];
+    s32 enabled;
     u32 looped;
     u32 randomRate;
     s32 count;
@@ -100,6 +130,74 @@ struct Unk_17cd230_Table {
 };
 PKMN_OFFSET_ASSERT(Unk_17cd230_Table, keys, 0x14);
 
+// Turns the particles about an axis and drives them away from it.
+struct Unk_17cd230_Spin {
+    f32 speed;
+    s32 axis;
+    f32 outward;
+    Unk_17cd230_Table speedKeys;
+    Unk_17cd230_Table outwardKeys;
+};
+PKMN_OFFSET_ASSERT(Unk_17cd230_Spin, speedKeys, 0xc);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Spin, outwardKeys, 0xa0);
+
+// Draws the particles towards a point.
+struct Unk_17cd550_Magnet {
+    u8 inWorld;
+    u8 onX;
+    u8 onY;
+    u8 onZ;
+    f32 strength;
+    Unk_17cd230_Vec3 point;
+    Unk_17cd230_Table strengthKeys;
+};
+PKMN_OFFSET_ASSERT(Unk_17cd550_Magnet, strengthKeys, 0x14);
+
+// A floor that they bounce off or stop at.
+struct Unk_17cdea0_Plane {
+    u8 kind;
+    u8 inWorld;
+    f32 height;
+    f32 bounce;
+    s32 count;
+    f32 friction;
+};
+PKMN_SIZE_ASSERT(Unk_17cdea0_Plane, 0x14);
+
+// Moves them to a point.
+struct Unk_17ce1e0_Goal {
+    u8 inWorld;
+    Unk_17cd230_Vec3 point;
+    f32 rate;
+    Unk_17cd230_Table rateKeys;
+};
+PKMN_OFFSET_ASSERT(Unk_17ce1e0_Goal, rateKeys, 0x14);
+
+// Moves them all the same way.
+struct Unk_17ce670_Push {
+    u8 inWorld;
+    Unk_17cd230_Vec3 speed;
+    Unk_17cd230_Table speedKeys;
+};
+PKMN_OFFSET_ASSERT(Unk_17ce670_Push, speedKeys, 0x10);
+
+struct Unk_17d6a00_View {
+    u8 _0[0x10];
+    Unk_17cd230_Settings* settings;
+    Unk_17cd230_Constants* constants;
+    u8 _20[0x238];
+    const Unk_17cd550_Magnet* magnet;
+    const Unk_17cd230_Spin* spin;
+    const Unk_17cdea0_Plane* plane;
+    const Unk_17ce1e0_Goal* goal;
+    const Unk_17ce670_Push* push;
+};
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, magnet, 0x258);
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, plane, 0x268);
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, goal, 0x270);
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, push, 0x278);
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, spin, 0x260);
+
 struct Unk_17cd230_Random {
     f32 x;
     f32 y;
@@ -107,13 +205,51 @@ struct Unk_17cd230_Random {
     f32 w;
 };
 
+// A linear congruential generator.
+struct Unk_17cd230_Generator {
+    u32 Unk_NextInt() {
+        u32 value = state;
+        state = value * 0x41c64e6d + 0x3039;
+        return value;
+    }
+
+    // From 0 to 1.
+    f32 Unk_Next() { return Unk_NextInt() * (1.0f / 4294967296.0f); }
+
+    u8 _0[4];
+    u32 state;
+};
+PKMN_OFFSET_ASSERT(Unk_17cd230_Generator, state, 4);
+
 // An emitter with its particles' arrays.
 struct Unk_17cd230_Particles {
-    u8 _0[0xa0];
+    u8 _0[0x28];
+    s32 last;
+    u8 _2c[0xc];
+    s32 next;
+    u8 _3c[0x10];
+    f32 rate;
+    u8 _50[0x50];
     Unk_17cd230_Settings* settings;
-    u8 _a8[0x148];
+    Unk_17cd230_Generator generator;
+    u8 _b0[0x140];
     const Unk_17cd230_Random* random;
+    u8 _1f8[0x18];
+    const Unk_17cd230_Random* rows[3];
+    u8 _228[0x10];
+    Unk_17d6a00_View* view;
+    u8 _240[0x100];
+    float32x4_t matrix[4];
+    float32x4_t rotation[4];
 };
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, last, 0x28);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, rows, 0x210);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, matrix, 0x340);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, rotation, 0x380);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, next, 0x38);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, rate, 0x4c);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, generator, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, view, 0x238);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, settings, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, random, 0x1f0);
 
