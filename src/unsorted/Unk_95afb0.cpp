@@ -1,4 +1,5 @@
 // Scope: common
+#include <alloca.h>
 #include <cstring>
 
 #include "unsorted/Unk_5e20.h"
@@ -14,7 +15,17 @@ struct Unk_95afb0_Name {
     const char* field_10;
     u64 field_18;
 };
-Unk_d0c0_String Unk_96d300(void* mount, void* path);
+
+// 0x710096d300: a mount's name and a path joined, in a buffer on the stack.
+Unk_d0c0_String Unk_96d300(void* mount, void* a1) {
+    const Unk_95afb0_Name* path = static_cast<const Unk_95afb0_Name*>(a1);
+    char* buffer =
+        static_cast<char*>(alloca(strlen(static_cast<char*>(mount)) + path->field_18 + 1));
+    buffer[0] = '\0';
+    strcat(buffer, static_cast<char*>(mount));
+    strcat(buffer, path->Unk_Chars());
+    return Unk_d0c0_String(buffer);
+}
 
 // 0x710095afb0
 Unk_5e20_Path Unk_95afb0(void* self) {

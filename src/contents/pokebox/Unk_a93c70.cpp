@@ -24,6 +24,7 @@ struct Unk_14e6d50_Pair {
 };
 
 // Placeholders: the signatures are what the calls pass.
+bool Unk_14ab2b0(u64 self, u64 key);
 void Unk_e833a0(Unk_23f4760* self, const char* name);
 void Unk_e837c0(Unk_23f4760* self, const char* name);
 void Unk_e83870(Unk_23f4760* self, const char* name, f32 frame);
@@ -314,6 +315,31 @@ bool Unk_a9a7e0(void* a0, u32 a1) {
 void Unk_a9ad10(u64 a0, u32 a1, bool a2) {
     Unk_TopView* self = reinterpret_cast<Unk_TopView*>(a0);
     Unk_SetWallpaper(self, a1, a2);
+}
+
+// Whether the animation of a part has ended: true without the parts.
+inline bool Unk_IsEnded(const Unk_239a418_Ref<Unk_239a418>& parts, u64 key) {
+    if (!parts.m_ptr)
+        return true;
+    return Unk_14ab2b0(reinterpret_cast<u64>(parts.m_ptr), reinterpret_cast<u64>(&key));
+}
+
+// 0x7100a9adf0: whether the box still moves.
+bool Unk_23c81e8::Unk_a9adf0() {
+    Unk_TopView* self = reinterpret_cast<Unk_TopView*>(this);
+    if (Unk_IsEnded(self->field_2b0, 0x81cae6c1bd03d3a6) &&
+        Unk_IsEnded(self->field_2b0, 0x824bc2d1741eeefb))
+        return false;
+    return true;
+}
+
+// 0x7100a9b5f0
+bool Unk_23c81e8::Unk_a9b5f0() {
+    Unk_TopView* self = reinterpret_cast<Unk_TopView*>(this);
+    if (Unk_IsEnded(self->field_2b0, 0x4310f5ece1bce576) &&
+        Unk_IsEnded(self->field_2b0, 0x630413d3a394d6cb))
+        return false;
+    return true;
 }
 
 // 0x7100aa75c0
