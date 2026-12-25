@@ -73,14 +73,14 @@ Unk_165e060 Unk_16a7650(void* self);              // leaves it
 // 0x7101723d30
 Unk_165bb20_result Unk_245f3e8::MeshStartup() {
     JOIN_SESSION_CHECK_STATE();
-    if (field_11c) {
+    if (m_Flags.field_4) {
         return vf15(Unk_165e060Value<0x6439>());
     }
     Unk_27fc0a8_type* session = Unk_27fc0a8;
-    field_11a = false;
-    field_11b = false;
-    field_11d = false;
-    field_11e = false;
+    m_Flags.field_2 = false;
+    m_Flags.field_3 = false;
+    m_Flags.field_5 = false;
+    m_Flags.field_6 = false;
     Unk_165e060 result = session->field_8->vf4(session->field_168[session->field_162]);
     if (result.m_Value != 0) {
         return vf15(result);
@@ -147,7 +147,7 @@ Unk_165bb20_result Unk_245f3e8::WaitJoinMesh() {
         Unk_165e060 result = Unk_16a73f0(Unk_27fb2d8);
         if (result.m_Value != 0) {
             if (result == Unk_165e060Value<0x6c05>() &&
-                (field_11c || field_11d || field_11a || field_11b || field_11e)) {
+                (m_Flags.field_4 || m_Flags.field_5 || m_Flags.field_2 || m_Flags.field_3 || m_Flags.field_6)) {
                 result = Unk_165e060Value<0x6439>();
             }
             return vf15(result);
@@ -159,7 +159,7 @@ Unk_165bb20_result Unk_245f3e8::WaitJoinMesh() {
         vf14();
         return {0};
     }
-    if (field_11c || field_11d || field_11a || field_11b || field_11e || vf9()) {
+    if (m_Flags.field_4 || m_Flags.field_5 || m_Flags.field_2 || m_Flags.field_3 || m_Flags.field_6 || vf9()) {
         Unk_16a7480_call(Unk_27fb2d8);
         return {5};
     }
@@ -167,7 +167,7 @@ Unk_165bb20_result Unk_245f3e8::WaitJoinMesh() {
         (Unk_16a7c60_get(reinterpret_cast<Unk_16a7c60*>(Unk_27fb2d8)) ||
          Unk_16a8080_check(reinterpret_cast<Unk_16a8080*>(Unk_27fb2d8))) &&
         Unk_16a8010(Unk_27fb2d8) != 3) {
-        field_11d = true;
+        m_Flags.field_5 = true;
         Unk_16a7480_call(Unk_27fb2d8);
     }
     return {5};
@@ -239,7 +239,7 @@ Unk_165bb20_result Unk_245f3e8::CompleteProcess() {
     if (vf9()) {
         JOIN_SESSION_LEAVE(0x6c05);
     }
-    if (field_11c || field_11d || field_11a) {
+    if (m_Flags.field_4 || m_Flags.field_5 || m_Flags.field_2) {
         JOIN_SESSION_LEAVE(0x6439);
     }
     if (Unk_16a6bd0_get(reinterpret_cast<Unk_16a6bd0*>(Unk_27fb2d8)) &&
@@ -251,7 +251,7 @@ Unk_165bb20_result Unk_245f3e8::CompleteProcess() {
         field_120 = Unk_165e060Value<0x6439>();
         return vf16();
     }
-    field_118 = true;
+    m_Flags.field_0 = true;
     Unk_27fc0a8_type* session = Unk_27fc0a8;
     session->field_d4 = 2;
     Unk_16c1b60_set(reinterpret_cast<Unk_16c1b60*>(Unk_16a8390_get(Unk_27fb2d8)),
@@ -282,8 +282,6 @@ Unk_165bb20_result Unk_245f3e8::CompleteProcess() {
 }
 
 // 0x7101724d60
-// NON_MATCHING: clang clears field_110 to field_11e with one memset (two
-// overlapping 8-byte stores); the original stores them in 4, 2, 1 and 8 bytes.
 void Unk_245f3e8::vf10() {
     vf13();
     if (m_Context != nullptr) {
@@ -296,15 +294,9 @@ void Unk_245f3e8::vf10() {
         Unk_1655290(&field_60);
     }
     field_60.Unk_1655110();
+    m_Flags = Unk_245f3e8_Flags();
     field_110 = 0;
     field_114 = 0;
-    field_118 = false;
-    field_119 = false;
-    field_11a = false;
-    field_11b = false;
-    field_11c = false;
-    field_11d = false;
-    field_11e = false;
     field_120 = Unk_165e060Value<0>();
     nn::pia::transport::StationLocation location;
     field_90.Unk_1749960(location);
