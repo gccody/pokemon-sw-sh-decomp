@@ -100,10 +100,54 @@ PKMN_OFFSET_ASSERT(Unk_23bc550, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_23bc550, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23bc550, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_23bc550, field_48, 0x48);
+struct Unk_104a190;
+struct Unk_239a418_Type {
+    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
+    Unk_239a418_Type* field_0;
+};
+struct Unk_27d1078 {
+    static Unk_239a418_Type* Unk_GetType();
+};
+// The object the handle at +0xf0 is of: its interface at +0x50, and a file's data (+0x88).
+struct Unk_f46580_Interface {
+    virtual Unk_239a418_Type* vf0();
+};
+struct Unk_23d39b8 {
+    static Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
+        return &type;
+    }
+    u8 _0[0x88];
+    u8 field_88[0x8];
+};
+PKMN_OFFSET_ASSERT(Unk_23d39b8, field_88, 0x88);
+struct Unk_f46580_Handle {
+    u8 _0[0x60];
+    Unk_f46580_Interface* field_60;
+};
+PKMN_OFFSET_ASSERT(Unk_f46580_Handle, field_60, 0x60);
+// What +0x100 is: whether there's a card (+0x60) and where it's kept (+0x68).
+struct Unk_f46580_Card {
+    u8 _0[0x60];
+    bool field_60;
+    alignas(8) u8 field_68[0x8];
+};
+PKMN_OFFSET_ASSERT(Unk_f46580_Card, field_68, 0x68);
+struct Unk_104a7a0_Return {
+    explicit Unk_104a7a0_Return(void* value) : field_0(value) {}
+    Unk_104a7a0_Return(const Unk_104a7a0_Return&);
+    void* field_0;
+};
 struct Unk_f46580_Self {
     u64 _0[0x1];
     Unk_f46580_Self_8* field_8;
+    u8 _10[0xe0];
+    Unk_f46580_Handle* field_f0;
+    u8 _f8[0x8];
+    Unk_f46580_Card* field_100;
 };
+PKMN_OFFSET_ASSERT(Unk_f46580_Self, field_f0, 0xf0);
+PKMN_OFFSET_ASSERT(Unk_f46580_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_f46580_Self, field_8, 0x8);
 struct Unk_f46580_Local29a8 {
     u8 _0[0xb];
@@ -113,7 +157,9 @@ PKMN_OFFSET_ASSERT(Unk_f46580_Local29a8, field_b, 0xb);
 extern u32 Unk_2771620;
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_138c900(u64);
-void Unk_8e0080(void*, void*);
+Unk_104a7a0_Return Unk_104a7a0(void*);
+u64 Unk_104a190_getField8(const Unk_104a190*);
+void Unk_8e0080(Unk_8e0670_Owner*, void*);
 bool Unk_8e0670(void*);
 bool Unk_8e06c0(Unk_8e0670_Owner*);
 namespace nn {
@@ -149,17 +195,6 @@ inline Unk_23bc550* Unk_f46580_Make(Unk_f46580_Self_8* allocator) {
     object->field_20 = 0x10;
     return object;
 }
-struct Unk_f46580_File;
-struct Unk_f46580_Holder {
-    Unk_f46580_Holder(Unk_f46580_Self_8* a) {
-        field_8 = Unk_239a418_Ref<Unk_23bc550>(Unk_f46580_Make(a));
-    }
-    Unk_239a418_Ref<Unk_23bc550> field_8;
-};
-inline Unk_239a418_Ref<Unk_23bc550> Unk_f46580_New(Unk_f46580_Self_8* a) {
-    Unk_23bc550* object = Unk_f46580_Make(a);
-    return Unk_239a418_Ref<Unk_23bc550>(object);
-}
 inline bool Unk_f46580_IsReady(Unk_239a418_Ref<Unk_23bc550> ref) {
     return ref.m_ptr != nullptr && Unk_8e0670(ref.m_ptr) &&
            Unk_8e06c0(reinterpret_cast<Unk_8e0670_Owner*>(ref.m_ptr));
@@ -170,10 +205,72 @@ Unk_239a418_Ref<Unk_23bc550> Unk_f46580(void* a0) {
     Unk_f46580_Local29a8 data;
     memset(&data, 0, 0x2961);
     Unk_138c900(reinterpret_cast<u64>(&data));
-    Unk_239a418_Ref<Unk_23bc550> object = Unk_239a418_Ref<Unk_f46580_File>(
-        reinterpret_cast<Unk_f46580_File*>(Unk_f46580_Make(self->field_8)));
-    Unk_8e0080(object.m_ptr, data.field_b);
+    Unk_239a418_Ref<Unk_23bc550> object = Unk_239a418_Ref<Unk_8e0670_Owner>(
+        reinterpret_cast<Unk_8e0670_Owner*>(Unk_f46580_Make(self->field_8)));
+    Unk_8e0080(reinterpret_cast<Unk_8e0670_Owner*>(object.m_ptr), data.field_b);
     if (Unk_f46580_IsReady(object))
         return Unk_239a418_Ref<Unk_23bc550>(object);
     return Unk_239a418_Ref<Unk_23bc550>();
+}
+
+inline void* Unk_f46580_DataOf(void* data) {
+    return data;
+}
+inline void* Unk_f46580_DataOf(const Unk_104a7a0_Return& found) {
+    return reinterpret_cast<void*>(
+        Unk_104a190_getField8(static_cast<const Unk_104a190*>(found.field_0)));
+}
+
+// Reads a file's data: the file, if it's one that can be used.
+inline Unk_239a418_Ref<Unk_8e0670_Owner> Unk_f46580_NewFile(Unk_f46580_Self_8* a) {
+    return Unk_239a418_Ref<Unk_8e0670_Owner>(
+        reinterpret_cast<Unk_8e0670_Owner*>(Unk_f46580_Make(a)));
+}
+template <class T>
+static Unk_239a418_Ref<Unk_23bc550> Unk_f46580_Read(Unk_f46580_Self* self, const T& source) {
+    Unk_239a418_Ref<Unk_23bc550> object = Unk_f46580_NewFile(self->field_8);
+    Unk_8e0080(reinterpret_cast<Unk_8e0670_Owner*>(object.m_ptr), Unk_f46580_DataOf(source));
+    if (Unk_f46580_IsReady(object))
+        return Unk_239a418_Ref<Unk_23bc550>(object);
+    return Unk_239a418_Ref<Unk_23bc550>();
+}
+
+template <class T>
+inline T* Unk_f46580_As(Unk_f46580_Interface* object) {
+    if (object != nullptr) {
+        Unk_239a418_Type* type = object->vf0();
+        for (Unk_239a418_Type* kind = T::Unk_GetType(); type != nullptr; type = type->field_0) {
+            if (type == kind)
+                return reinterpret_cast<T*>(reinterpret_cast<u8*>(object) - 0x50);
+        }
+    }
+    return nullptr;
+}
+
+// 0x7100f47380
+Unk_239a418_Ref<Unk_23bc550> Unk_f47380(void* a0) {
+    Unk_f46580_Self* self = static_cast<Unk_f46580_Self*>(a0);
+    if (self->field_f0 != nullptr) {
+        if (Unk_23d39b8* found = Unk_f46580_As<Unk_23d39b8>(self->field_f0->field_60)) {
+            return Unk_f46580_Read(self, static_cast<void*>(found->field_88));
+        }
+    }
+    return Unk_239a418_Ref<Unk_23bc550>();
+}
+
+inline Unk_104a7a0_Return Unk_f46580_Find(Unk_f46580_Card* card) {
+    if (!card->field_60)
+        return Unk_104a7a0_Return(nullptr);
+    return Unk_104a7a0(card->field_68);
+}
+
+// 0x7100f47590
+Unk_239a418_Ref<Unk_23bc550> Unk_f47590(void* a0) {
+    Unk_f46580_Self* self = static_cast<Unk_f46580_Self*>(a0);
+    if (self->field_100 == nullptr)
+        return Unk_239a418_Ref<Unk_23bc550>();
+    Unk_104a7a0_Return found = Unk_f46580_Find(self->field_100);
+    if (found.field_0 == nullptr)
+        return Unk_239a418_Ref<Unk_23bc550>();
+    return Unk_f46580_Read(self, found);
 }

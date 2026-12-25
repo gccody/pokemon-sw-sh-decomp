@@ -728,8 +728,8 @@ void Unk_8dfff0(void* a0, void* a1) {
 }
 
 // 0x71008e0080
-void Unk_8e0080(void* a0, void* a1) {
-    Unk_8e0080_Self* self = static_cast<Unk_8e0080_Self*>(a0);
+void Unk_8e0080(Unk_8e0670_Owner* a0, void* a1) {
+    Unk_8e0080_Self* self = reinterpret_cast<Unk_8e0080_Self*>(a0);
     Unk_8e0080_Arg1* p1_ = static_cast<Unk_8e0080_Arg1*>(a1);
     Unk_23bc600* p0 = self->field_180;
     Unk_New l1;

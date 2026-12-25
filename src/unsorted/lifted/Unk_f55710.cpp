@@ -127,7 +127,7 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_8e0080(void*, void*);
+void Unk_8e0080(Unk_8e0670_Owner*, void*);
 bool Unk_8e0670(void*);
 bool Unk_8e06c0(Unk_8e0670_Owner*);
 u32 Unk_8dfba0(u64, u32);
@@ -170,7 +170,7 @@ Unk_f55710_Return Unk_f55710(void* a0) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_f55710_Result1_48*>(&r1->field_48)->vf2();
     }
-    Unk_8e0080(r1, l0.field_b);
+    Unk_8e0080(reinterpret_cast<Unk_8e0670_Owner*>(r1), l0.field_b);
     bool r2 = Unk_8e0670(r1);
     if (r2 && Unk_8e06c0(reinterpret_cast<Unk_8e0670_Owner*>(r1))) {
         u32 r3 = Unk_8dfba0(reinterpret_cast<u64>(r1), 0x1b);
