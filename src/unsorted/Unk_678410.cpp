@@ -40,14 +40,6 @@ template void Unk_2771620_AlignedMap<s32, Unk_bd59a0, 4>::__table::rehash(size_t
 // 0x7100bd59a0
 template void Unk_2771620_AlignedMap<s32, Unk_bd59a0, 4>::__table::__rehash(size_t);
 
-// The mapped type of the map whose __rehash is 0x7100c50eb0.
-struct Unk_c50eb0 {};  // its layout isn't known (nothing here reads it)
-
-// 0x7100c50c10
-template void Unk_2771620_AlignedMap<u64, Unk_c50eb0, 16>::__table::rehash(size_t);
-// 0x7100c50eb0
-template void Unk_2771620_AlignedMap<u64, Unk_c50eb0, 16>::__table::__rehash(size_t);
-
 // The mapped type of the map whose __rehash is 0x7100c80a70.
 struct Unk_c80a70 {};  // its layout isn't known (nothing here reads it)
 
