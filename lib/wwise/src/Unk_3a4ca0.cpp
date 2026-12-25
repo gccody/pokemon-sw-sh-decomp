@@ -69,7 +69,8 @@ struct Unk_3a4ca0_Self_8_10 {
 PKMN_OFFSET_ASSERT(Unk_3a4ca0_Self_8_10, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_3a4ca0_Self_8_10, field_38, 0x38);
 void Unk_3a50a0(void*, u32, void*, void*, f32, f32);
-void Unk_3a4eb0(void*, u32, f32, f32, void*);
+struct Unk_3babc0_Key;
+void Unk_3a4eb0(void*, u32, const Unk_3babc0_Key&, f32, f32);
 
 // 0x71003a4ca0
 void Unk_NodeC::c_vf0(u32 a0, Unk_NodeKey* a1, void* a2, f32 a3, f32 a4) {
@@ -143,5 +144,5 @@ void Unk_NodeC::c_vf0(u32 a0, Unk_NodeKey* a1, void* a2, f32 a3, f32 a4) {
             return;
         }
     }
-    Unk_3a4eb0(this, a0, a3, a4, p2_);
+    Unk_3a4eb0(this, a0, reinterpret_cast<const Unk_3babc0_Key&>(*a1), a3, a4);
 }
