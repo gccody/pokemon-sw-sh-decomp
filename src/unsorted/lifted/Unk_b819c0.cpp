@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_239b5e8;
+
 struct Unk_239a418;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -68,11 +72,14 @@ PKMN_OFFSET_ASSERT(Unk_b819c0_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_b819c0_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_b819c0_Self, field_178, 0x178);
 struct Unk_b819c0_Local58_0;
-struct Unk_b819c0_Local58 {
-    Unk_b819c0_Local58() {}
-    Unk_b819c0_Local58(const Unk_b819c0_Local58&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_b819c0_Local58_0* field_0;
 };
+using Unk_b819c0_Local58 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b819c0_Local58, field_0, 0x0);
 struct Unk_b819c0_Local58_0_48 {
     virtual void vf0();
@@ -114,7 +121,6 @@ struct Unk_b819c0_Local58_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_b819c0_Local58_0, field_48, 0x48);
 Unk_23f4660_Name Unk_c46830(const char* const&);
-Unk_b819c0_Local58 Unk_ec20(void*, u32, void*, u32, u64, u64);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 
@@ -136,7 +142,7 @@ void Unk_b819c0(void* a0) {
             void* p2 = Unk_24ba738;
             Unk_b819c0_Local58_0* p4;
             {
-                Unk_b819c0_Local58 l1 = Unk_ec20(p2, 1, &l0, v1, v2, 0);
+                Unk_b819c0_Local58 l1 = Unk_239a528_Load<Unk_239b5e8>(p2, 1, &l0, v1, v2, 0);
                 Unk_b819c0_Local58_0* p3 = p1->field_8;
                 if (p3 != nullptr) {
                     reinterpret_cast<Unk_b819c0_Local58_0_48*>(&p3->field_48)->vf3();
@@ -161,7 +167,7 @@ void Unk_b819c0(void* a0) {
             u32 v4 = self->field_178;
             u64 v5 = self->field_a0;
             void* p6 = Unk_24ba738;
-            Unk_b819c0_Local58 l3 = Unk_ec20(p6, 1, &l2, v4, v5, 0);
+            Unk_b819c0_Local58 l3 = Unk_239a528_Load<Unk_239b5e8>(p6, 1, &l2, v4, v5, 0);
             Unk_b819c0_Local58_0* p7 = p5->field_8;
             if (p7 != nullptr) {
                 reinterpret_cast<Unk_b819c0_Local58_0_48*>(&p7->field_48)->vf3();

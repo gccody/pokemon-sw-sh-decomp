@@ -3,6 +3,10 @@
 // hand: placeholder types and names. Rename and move once the owning classes
 // are known.
 #include <types.h>
+
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -104,11 +108,14 @@ inline void* Unk_AddressOf(const T& object) {
     return const_cast<T*>(&object);
 }
 struct Unk_c77f20_Self_88;
-struct Unk_c77f20_Local38 {
-    Unk_c77f20_Local38() {}
-    Unk_c77f20_Local38(const Unk_c77f20_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_c77f20_Self_88* field_0;
 };
+using Unk_c77f20_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_c77f20_Local38, field_0, 0x0);
 struct Unk_c77f20_Self_88_48 {
     virtual void vf0();
@@ -136,7 +143,6 @@ struct Unk_c77f20_Self_88 {
 };
 PKMN_OFFSET_ASSERT(Unk_c77f20_Self_88, field_48, 0x48);
 Unk_23f4660_Name Unk_bf3a10(void*);
-Unk_c77f20_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern void* Unk_24ba738;
 // 0x7100c77f20
 void Unk_c77f20(void* a0, void* a1, void* a2) {
@@ -144,10 +150,10 @@ void Unk_c77f20(void* a0, void* a1, void* a2) {
     if (self->field_0 == 0)
         return;
     if (a2 != nullptr) {
-        Unk_Load<false>(self->field_80, Unk_5dd790, Unk_24ba738, 1,
+        Unk_Load<false>(self->field_80, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1,
                         Unk_bf3a10(Unk_AddressOf(static_cast<void*>(self))), 0, a1, a2);
     } else {
-        Unk_Load<false>(self->field_80, Unk_5dd790, Unk_24ba738, 1,
+        Unk_Load<false>(self->field_80, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1,
                         Unk_bf3a10(Unk_AddressOf(static_cast<void*>(self))), 0, a1, nullptr);
     }
 }

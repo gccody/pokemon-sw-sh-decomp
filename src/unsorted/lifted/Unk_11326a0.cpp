@@ -5,6 +5,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_23a1db8;
+
 struct Unk_1133c10;
 struct Unk_1133c20;
 struct Unk_239a418;
@@ -14,8 +18,15 @@ struct alignas(16) Unk_Block16 {
 };
 struct Unk_1133b10_Data;
 struct Unk_11326a0_Self_a8;
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
+    Unk_1133b10_Data* m_ptr;
+};
 struct alignas(16) Unk_11326a0_Locale0 {
-    Unk_1133b10_Data* field_0;
+    Unk_239a418_Ref<Unk_239a360> field_0;
     u64 field_8;
     u64 field_10;
     u64 field_18;
@@ -104,7 +115,6 @@ void Unk_1133c00_update() __attribute__((visibility("hidden")));
 void Unk_1133c10_set(const Unk_1133c10*, Unk_1133c10*) __attribute__((visibility("hidden")));
 void Unk_1133c20_set(const Unk_1133c20*, Unk_1133c20*) __attribute__((visibility("hidden")));
 void Unk_5e2930(Unk_239a418*, void*, u32);
-Unk_11326a0_Locale0 Unk_96bb80(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 
 // 0x71011326a0
@@ -142,7 +152,8 @@ label0:;
                 r0 = Unk_1133c30_call(0xe);
                 l0.field_20 = p2;
                 l0.field_28 = r0;
-                l0.field_0 = static_cast<Unk_1133b10_Data*>(reinterpret_cast<void*>(&Unk_1133b10));
+                l0.field_0.m_ptr =
+                    static_cast<Unk_1133b10_Data*>(reinterpret_cast<void*>(&Unk_1133b10));
                 l0.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1133c00_update));
                 l0.field_10 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1133c10_set));
                 l0.field_18 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1133c20_set));
@@ -207,7 +218,8 @@ label0:;
             } else {
             label14:;
                 v5 = self->field_8;
-                new (&l0) Unk_11326a0_Locale0(Unk_96bb80(Unk_24ba738, 1, p2->field_8, 0, v5, 0));
+                new (&l0.field_0) Unk_239a418_Ref<Unk_239a360>(
+                    Unk_239a528_Load<Unk_23a1db8>(Unk_24ba738, 1, p2->field_8, 0, v5, 0));
                 p6 = p2->field_158;
                 if (p6 != nullptr) {
                 label15:;
@@ -215,7 +227,7 @@ label0:;
                     p2->field_158 = nullptr;
                 }
             label16:;
-                p7 = l0.field_0;
+                p7 = l0.field_0.m_ptr;
                 p2->field_158 = p7;
                 if (p7 != nullptr) {
                 label17:;

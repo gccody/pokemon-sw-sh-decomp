@@ -12,6 +12,7 @@
 #include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_5dd790.h"
 
 class Unk_23f16c8 : public Unk_239a4c0 {
 public:
@@ -40,15 +41,6 @@ PKMN_OFFSET_ASSERT(Unk_e3c0b0_Data, field_190, 0x190);
 // The file's name (src/field/content/Unk_e3bd20.cpp).
 extern Unk_11069b0_String Unk_27dff10 __attribute__((visibility("hidden")));
 
-// Loads the data `name` names (0x71005dd790, not decompiled).
-Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void* loader,
-                                        u32 arg1,
-                                        const Unk_23f4660_Name& name,
-                                        u32 arg3,
-                                        void* heap,
-                                        void* arg5);
-// Registers a holder of the object with it (0x71005e2930, not decompiled).
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;
 // 0x71008c2c10 (not decompiled): the name of a file.
@@ -68,7 +60,7 @@ void Unk_e3c4a0(Unk_23f16c8* self, void* heap) {
     Unk_23f4660_Name name = Unk_8c2c10(Unk_27dff10);
     void* arg = Unk_c50b30(Unk_27e06a0, 5);
     Unk_236d618& holder = self->field_60;
-    holder.field_8 = Unk_5dd790(Unk_24ba738, 1, name, 0, heap, arg);
+    holder.field_8 = Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, name, 0, heap, arg);
     Unk_239a418_Ref2<Unk_239a418> data(holder.field_8);
     if (data.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)

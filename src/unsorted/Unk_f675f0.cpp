@@ -49,9 +49,12 @@ struct Unk_e7f7e0;
 struct Unk_e7ea90_Self;
 Unk_e7ea90_Self* Unk_e7f7e0_get(const Unk_e7f7e0* self);
 
+// What an entry holds, a class of its own: with the type Unk_8f19b0 takes,
+// clang makes the conversion to it once and picks other registers.
+class Unk_f67840_Object : public Unk_239a418 {};
 class Unk_e7ea90_Entry : public Unk_239a418 {
 public:
-    Unk_239a418_Ref<Unk_239a418> field_60;
+    Unk_239a418_Ref<Unk_f67840_Object> field_60;
 };
 static_assert(__builtin_offsetof(Unk_e7ea90_Entry, field_60) == 0x60, "Unk_e7ea90_Entry::field_60");
 
@@ -66,20 +69,18 @@ void Unk_8f19b0(void* self,
 
 // The object of the entry of kind 10 named `name` (inline: its temporary is
 // the function's first stack object).
-inline Unk_239a418_Ref<Unk_239a418> Unk_f67840_Find(Unk_23f4660* self,
-                                                    const Unk_5cfaf0_Name& name) {
+inline Unk_239a418_Ref<Unk_f67840_Object> Unk_f67840_Find(Unk_23f4660* self,
+                                                          const Unk_5cfaf0_Name& name) {
     return Unk_e7ea90(Unk_e7f7e0_get(reinterpret_cast<const Unk_e7f7e0*>(self)), name, 10)
         .m_ptr->field_60;
 }
 
 // 0x7100f67840
-// NON_MATCHING: register allocation: the original keeps the object's pointer
-// and adjusts it to its +0x48 interface twice (for the copy's reference and
-// the final release); this adjusts it once and keeps that.
 void Unk_f67840(Unk_23f4660* self, u64 arg1, const Unk_5cfaf0_Name& name, u64 arg3) {
-    Unk_239a418_Ref<Unk_239a418> object = Unk_f67840_Find(self, name);
+    Unk_239a418_Ref<Unk_f67840_Object> object = Unk_f67840_Find(self, name);
     if (object.m_ptr)
-        Unk_8f19b0(&self->field_100, arg1, object, arg3, 10);
+        Unk_8f19b0(&self->field_100, arg1,
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(object), arg3, 10);
 }
 
 // 0x7100f67aa0 (its D0; its D2 folds into Unk_23ff270's, 0x7100f673c0), and its

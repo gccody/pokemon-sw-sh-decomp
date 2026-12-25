@@ -5,6 +5,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_11069b0_String;
 struct Unk_17e9010_Result;
 struct Unk_239a418_Allocator;
@@ -172,11 +176,14 @@ inline bool Unk_Load(void* holder,
     return false;
 }
 struct Unk_b56ba0_Self_138;
-struct Unk_b56ba0_Local48 {
-    Unk_b56ba0_Local48() {}
-    Unk_b56ba0_Local48(const Unk_b56ba0_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_b56ba0_Self_138* field_0;
 };
+using Unk_b56ba0_Local48 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b56ba0_Local48, field_0, 0x0);
 struct Unk_b56ba0_Self_138_48 {
     virtual void vf0();
@@ -322,7 +329,6 @@ struct Unk_b56ba0_Self_138 {
 PKMN_OFFSET_ASSERT(Unk_b56ba0_Self_138, field_48, 0x48);
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String&);
-Unk_b56ba0_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_ead3a0(Unk_23f5d00*, void*, void*);
 void Unk_b83100(void*, void*, void*);
 namespace nn {
@@ -351,7 +357,7 @@ struct Unk_2771620_Scope {
 void Unk_b56ba0(void* a0, void* a1) {
     Unk_b56ba0_Self* self = static_cast<Unk_b56ba0_Self*>(a0);
     Unk_5cfaf0_Name l0(("bin/chara/table/chara_model_data_nx64.bin"));
-    Unk_Load<true>(self->field_130, Unk_5dd790, Unk_24ba738, 0,
+    Unk_Load<true>(self->field_130, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0,
                    Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(&l0)), 0, self->field_120, a1);
     Unk_b56ba0_Self_120* p2 = self->field_120;
     {

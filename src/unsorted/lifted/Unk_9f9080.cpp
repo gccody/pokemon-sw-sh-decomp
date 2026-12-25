@@ -4,6 +4,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_239a418;
 struct Unk_23f4660_Name;
 inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
@@ -12,11 +16,14 @@ inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
     return hash;
 }
 struct Unk_9f9080_Self_88;
-struct Unk_9f9080_Local28 {
-    Unk_9f9080_Local28() {}
-    Unk_9f9080_Local28(const Unk_9f9080_Local28&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_9f9080_Self_88* field_0;
 };
+using Unk_9f9080_Local28 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_9f9080_Local28, field_0, 0x0);
 struct Unk_9f9080_Self_88_48 {
     virtual void vf0();
@@ -334,7 +341,6 @@ struct Unk_a6abf0_Local40_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_a6abf0_Local40_18, field_48, 0x48);
-Unk_9f9080_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 void Unk_140b690(u64, void*, u32);
@@ -355,7 +361,8 @@ void Unk_9f9080(void* a0, void* a1) {
     Unk_9f9080_Self_8* p0 = self->field_8;
     void* p1 = p0->field_d8;
     void* p2 = Unk_24ba738;
-    Unk_9f9080_Local28 l0 = Unk_5dd790(p2, 1, *static_cast<Unk_23f4660_Name*>(a1), 0, p1, nullptr);
+    Unk_9f9080_Local28 l0 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+        p2, 1, *static_cast<Unk_23f4660_Name*>(a1), 0, p1, nullptr);
     Unk_9f9080_Self_88* p3 = self->field_88;
     if (p3 != nullptr) {
         reinterpret_cast<Unk_9f9080_Self_88_48*>(&p3->field_48)->vf3();

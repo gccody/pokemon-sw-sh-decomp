@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_23a1510;
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -100,11 +104,14 @@ inline bool Unk_Load(void* holder,
     return false;
 }
 struct Unk_14a9a90_Self_68;
-struct Unk_14a9a90_Local38 {
-    Unk_14a9a90_Local38() {}
-    Unk_14a9a90_Local38(const Unk_14a9a90_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_14a9a90_Self_68* field_0;
 };
+using Unk_14a9a90_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_14a9a90_Local38, field_0, 0x0);
 struct Unk_14a9a90_Self_68_48 {
     virtual void vf0();
@@ -132,7 +139,6 @@ struct Unk_14a9a90_Self_68 {
 };
 PKMN_OFFSET_ASSERT(Unk_14a9a90_Self_68, field_48, 0x48);
 Unk_23f4660_Name Unk_14b1a10(u64, bool);
-Unk_14a9a90_Local38 Unk_c47200(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 
 // 0x71014a9a90
@@ -142,8 +148,10 @@ void Unk_14a9a90(void* a0, bool a1) {
         Unk_14b1a10(reinterpret_cast<u64>("bin/appli/icon_language/bin/lang_icon.arc"), true);
     u64 v0 = self->field_58;
     if (a1) {
-        Unk_Load<true>(self->field_60, Unk_c47200, Unk_24ba738, 0, &l0, 0, v0, 0);
+        Unk_Load<true>(self->field_60, Unk_239a528_Load<Unk_23a1510>, Unk_24ba738, 0, &l0, 0, v0,
+                       0);
     } else {
-        Unk_Load<false>(self->field_60, Unk_c47200, Unk_24ba738, 1, &l0, 0, v0, 0);
+        Unk_Load<false>(self->field_60, Unk_239a528_Load<Unk_23a1510>, Unk_24ba738, 1, &l0, 0, v0,
+                        0);
     }
 }

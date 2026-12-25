@@ -5,6 +5,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_1310150;
 struct Unk_239a418;
 struct Unk_23f4660_Name;
@@ -66,11 +70,14 @@ PKMN_OFFSET_ASSERT(Unk_130cff0_Local60, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_130cff0_Local60, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_130cff0_Local60, field_20, 0x20);
 struct Unk_130cff0_Self_b18;
-struct Unk_130cff0_Local28 {
-    Unk_130cff0_Local28() {}
-    Unk_130cff0_Local28(const Unk_130cff0_Local28&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_130cff0_Self_b18* field_0;
 };
+using Unk_130cff0_Local28 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_130cff0_Local28, field_0, 0x0);
 struct Unk_130cff0_Self_b18_48 {
     virtual void vf0();
@@ -382,7 +389,6 @@ PKMN_OFFSET_ASSERT(Unk_131ef40_Self_2b0, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_131ef40_Self_2b0, field_2f0, 0x2f0);
 void Unk_130fd30(void*, u32, u64, u64);
 Unk_130cff0_Local60 Unk_130dae0(const char*);
-Unk_130cff0_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 bool Unk_130ff50(void*);
@@ -435,8 +441,8 @@ u64 Unk_130cff0(void* a0) {
     Unk_130cff0_Local60 l0 = Unk_130dae0("bin/font/font_data.prmb");
     void* p0 = self->field_1b8;
     void* p1 = Unk_24ba738;
-    Unk_130cff0_Local28 l1 =
-        Unk_5dd790(p1, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, p0, nullptr);
+    Unk_130cff0_Local28 l1 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+        p1, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, p0, nullptr);
     Unk_130cff0_Self_b18* p2 = self->field_b18;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_130cff0_Self_b18_48*>(&p2->field_48)->vf3();

@@ -11,6 +11,7 @@
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_23f5d00.h"
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_5dd790.h"
 
 // The file name vf5 gives (an empty one), set by its static initialiser
 // (Unk_eada10_init, src/unsorted/Unk_ead840.cpp).
@@ -43,15 +44,6 @@ extern template Unk_239a418_Ref<Unk_27e0a38> Unk_Lock<Unk_27e0a38>(Unk_239a418_H
 // is none.
 const u8* Unk_101b7d0(Unk_27e0a38* self);
 
-// Loads the data `name` names (0x71005dd790, not decompiled).
-Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void* loader,
-                                        u32 arg1,
-                                        const Unk_23f4660_Name& name,
-                                        u32 arg3,
-                                        void* heap,
-                                        void* arg5);
-// Registers a holder of the object with it (0x71005e2930, not decompiled).
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 struct Unk_239a418;
 void Unk_5e26a0(Unk_239a418* object);
 // What loads the data (0x71024ba738).
@@ -108,28 +100,15 @@ inline bool Unk_HasOwnFile(Unk_23f5d00* self) {
 }  // namespace
 
 // 0x7100ead3a0
-// NON_MATCHING: register allocation. The original keeps the loaded object in
-// x21 and its +0x48 interface pointer in x20, and drops the copy's reference
-// through [x20]; this swaps them and loads the vtable through [object, #0x48]
-// (as Unk_ea92e0_load, src/unsorted/Unk_ea92e0.cpp). Without the Unk_5e26a0
-// call the same code matches (Unk_ead4e0, below).
 void Unk_ead3a0(Unk_23f5d00* self, void* heap, void* arg) {
-    Unk_23f4660_Name name = Unk_8c2c10(Unk_FileName(self));
-    Unk_236d618& holder = self->field_60;
-    holder.field_8 = Unk_5dd790(Unk_24ba738, 0, name, 0, heap, arg);
-    Unk_239a418_Ref2<Unk_239a418> data(holder.field_8);
-    if (data.m_ptr) {
-        if (holder.field_10.field_0 || holder.field_90.field_0)
-            Unk_5e2930(data.m_ptr, &holder, true);
-        Unk_5e26a0(data.m_ptr);
-    }
+    Unk_5dd790_Load(self->field_60, Unk_8c2c10(Unk_FileName(self)), heap, arg);
 }
 
 // 0x7100ead4e0
 void Unk_ead4e0(Unk_23f5d00* self, void* heap, void* arg) {
     Unk_23f4660_Name name = Unk_8c2c10(Unk_FileName(self));
     Unk_236d618& holder = self->field_60;
-    holder.field_8 = Unk_5dd790(Unk_24ba738, 1, name, 0, heap, arg);
+    holder.field_8 = Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, name, 0, heap, arg);
     Unk_239a418_Ref2<Unk_239a418> data(holder.field_8);
     if (data.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)

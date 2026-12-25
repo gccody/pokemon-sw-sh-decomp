@@ -5,6 +5,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_140b040_Self;
 struct Unk_239a418_Allocator;
 struct Unk_23f4660_Name;
@@ -142,11 +146,14 @@ PKMN_OFFSET_ASSERT(Unk_2438308, field_188, 0x188);
 PKMN_OFFSET_ASSERT(Unk_2438308, field_198, 0x198);
 PKMN_OFFSET_ASSERT(Unk_2438308, field_1c0, 0x1c0);
 PKMN_OFFSET_ASSERT(Unk_2438308, field_1e0, 0x1e0);
-struct Unk_140ae90_Local48 {
-    Unk_140ae90_Local48() {}
-    Unk_140ae90_Local48(const Unk_140ae90_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_140ae90_Self_68* field_0;
 };
+using Unk_140ae90_Local48 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_140ae90_Local48, field_0, 0x0);
 struct Unk_140ae90_Self_68_48 {
     virtual void vf0();
@@ -177,7 +184,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-Unk_140ae90_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_140b040(Unk_140b040_Self*, Unk_239a418_Allocator*);
 extern u32 Unk_2771620;
 extern void* Unk_24ba738;
@@ -212,8 +218,8 @@ Unk_2438308::Unk_2438308(void* a0, void* a1, u64 a2, void* a3) : Unk_236d378() {
     memset(field_1c0, 0, 0x20);
     field_1e0 = a2;
     Unk_140ae90_Self_68* p4;
-    Unk_Load<true>(field_60, Unk_5dd790, Unk_24ba738, 0, *static_cast<Unk_23f4660_Name*>(a1), 0, a0,
-                   a3);
+    Unk_Load<true>(field_60, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0,
+                   *static_cast<Unk_23f4660_Name*>(a1), 0, a0, a3);
     p4 = field_68;
     u64 v3 = p4->field_190;
     field_170 = v3;

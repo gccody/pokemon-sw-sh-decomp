@@ -1,13 +1,20 @@
 #pragma once
-// Loading a file into a holder. Unk_5dd790 loads the data a name names;
-// Unk_5e2930 registers a holder of the object with it, so that the holder's
-// callables hear of it. About 220 functions have it inlined, each with its
-// own holder class (src/unsorted/Unk_236d3d8.h). Placeholder names: rename
-// once the classes are known.
+// Loading a file into a holder. Unk_239a528::Load<Unk_2399fa8> (0x71005dd790)
+// loads the file a name names; Unk_5e2930 registers a holder of the object with it, so that the
+// holder's callables hear of it. About 220 functions have it inlined, each with its own holder
+// class (src/unsorted/Unk_236d3d8.h). Placeholder names: rename once the classes are known.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_239a528_Load.h"
 #include "unsorted/Unk_23f4660.h"
+
+class Unk_2399fa8;
+
+// A loaded file's reference. The holders keep it as one to the files' base
+// (src/gflib3/Unk_239a360.h), so that's all it is here.
+template <>
+class Unk_239a418_Ref<Unk_239a360> : public Unk_239a418_Ref<Unk_239a418> {};
 
 // What is known of the loaded object: its size and its data.
 struct Unk_5dd790_File : Unk_239a418 {
@@ -19,13 +26,6 @@ struct Unk_5dd790_File : Unk_239a418 {
 PKMN_OFFSET_ASSERT(Unk_5dd790_File, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_5dd790_File, field_190, 0x190);
 
-// 0x71005dd790: loads the data `name` names.
-Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void* loader,
-                                        u32 arg1,
-                                        const Unk_23f4660_Name& name,
-                                        u32 arg3,
-                                        void* heap,
-                                        void* arg5);
 // 0x71005e2930: registers a holder of the object with it.
 void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 // 0x71005e26a0: waits until it's loaded (src/gflib3/Unk_5e2700.cpp). Not
@@ -39,8 +39,11 @@ extern void* Unk_24ba738;
 // with the type the callees take, clang makes the conversion once and picks
 // other registers (src/unsorted/Unk_ead240.cpp).
 template <class Holder>
-inline void Unk_5dd790_Load(Holder& holder, const Unk_23f4660_Name& name, void* heap) {
-    holder.field_8 = Unk_5dd790(Unk_24ba738, 0, name, 0, heap, nullptr);
+inline void Unk_5dd790_Load(Holder& holder,
+                            const Unk_23f4660_Name& name,
+                            void* heap,
+                            void* arg = nullptr) {
+    holder.field_8 = Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 0, name, 0, heap, arg);
     Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(holder.field_8.m_ptr));
     if (file.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)

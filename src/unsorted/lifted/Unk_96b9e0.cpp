@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_23a1db8;
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -112,11 +116,14 @@ struct Unk_5e3870 {
 };
 PKMN_OFFSET_ASSERT(Unk_5e3870, field_8, 0x8);
 struct Unk_96b9e0_Local28_0;
-struct Unk_96b9e0_Local28 {
-    Unk_96b9e0_Local28() {}
-    Unk_96b9e0_Local28(const Unk_96b9e0_Local28&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_96b9e0_Local28_0* field_0;
 };
+using Unk_96b9e0_Local28 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_96b9e0_Local28, field_0, 0x0);
 struct Unk_96b9e0_Local28_0_48 {
     virtual void vf0();
@@ -179,7 +186,6 @@ struct Unk_96b9e0_Local40_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_96b9e0_Local40_8, field_48, 0x48);
 Unk_23f4660_Name Unk_9569e0(const char*);
-Unk_96b9e0_Local28 Unk_96bb80(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 
 // 0x710096b9e0
@@ -189,7 +195,7 @@ u64 Unk_96b9e0(void* a0) {
     Unk_96b9e0_Self_0_938* p1 = p0->field_938;
     Unk_5e3870 l0(reinterpret_cast<Unk_239a418*>(p1), static_cast<const u8*>(p1->field_190));
     Unk_Load<true>(
-        p0->field_a40, Unk_96bb80, Unk_24ba738, 0,
+        p0->field_a40, Unk_239a528_Load<Unk_23a1db8>, Unk_24ba738, 0,
         Unk_AddressOf(Unk_9569e0("bin/battle/waza/particle/ee090/ee090_finder00_cam.ptcl")), 0,
         self->field_8, reinterpret_cast<u64>(&l0));
     Unk_Drop(reinterpret_cast<Unk_AnyHolder*>(p0->field_930));

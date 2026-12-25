@@ -3,18 +3,25 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_11061d0;
 struct Unk_1106200;
 struct Unk_1106200_arg1;
 struct Unk_239a418;
 struct Unk_23f4660_Name;
 struct Unk_117a4b0_Self_68;
-struct Unk_117a4b0_Local40 {
-    Unk_117a4b0_Local40() {}
-    Unk_117a4b0_Local40(const Unk_117a4b0_Local40&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_117a4b0_Self_68* field_0;
     u8 _8[0x8];
 };
+using Unk_117a4b0_Local40 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_117a4b0_Local40, field_0, 0x0);
 struct Unk_117a4b0_Self_68_48 {
     virtual void vf0();
@@ -53,7 +60,6 @@ PKMN_OFFSET_ASSERT(Unk_117a4b0_Arg1, field_8, 0x8);
 struct Unk_117a4b0_S0 {
     u64 _0[0x2];
 };
-Unk_117a4b0_Local40 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_11061d0_set(Unk_11061d0*);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
@@ -72,8 +78,8 @@ void Unk_117a4b0(void* a0, void* a1, bool a2) {
     if (a2 & 1) {
         Unk_117a4b0_Self_68* p4;
         {
-            Unk_117a4b0_Local40 l0 =
-                Unk_5dd790(Unk_24ba738, 1, *static_cast<Unk_23f4660_Name*>(p2), 0, p0, nullptr);
+            Unk_117a4b0_Local40 l0 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+                Unk_24ba738, 1, *static_cast<Unk_23f4660_Name*>(p2), 0, p0, nullptr);
             Unk_117a4b0_Self_68* p3 = self->field_68;
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_117a4b0_Self_68_48*>(&p3->field_48)->vf3();
@@ -98,8 +104,8 @@ void Unk_117a4b0(void* a0, void* a1, bool a2) {
     } else {
         Unk_117a4b0_Self_68* p7;
         {
-            Unk_117a4b0_Local40 l2 =
-                Unk_5dd790(Unk_24ba738, 0, *static_cast<Unk_23f4660_Name*>(p2), 0, p0, nullptr);
+            Unk_117a4b0_Local40 l2 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+                Unk_24ba738, 0, *static_cast<Unk_23f4660_Name*>(p2), 0, p0, nullptr);
             Unk_117a4b0_Self_68* p6 = self->field_68;
             if (p6 != nullptr) {
                 reinterpret_cast<Unk_117a4b0_Self_68_48*>(&p6->field_48)->vf3();

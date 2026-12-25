@@ -6,6 +6,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_11069b0_String;
 struct Unk_17e9010_Result;
 struct Unk_239a418;
@@ -155,11 +159,14 @@ struct Unk_13a2060_Local38_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_13a2060_Local38 {
-    Unk_13a2060_Local38() {}
-    Unk_13a2060_Local38(const Unk_13a2060_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_13a2060_Local38_0* field_0;
 };
+using Unk_13a2060_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_13a2060_Local38, field_0, 0x0);
 struct Unk_13a2060_Arg1 {
     u64 field_0;
@@ -195,7 +202,6 @@ struct Unk_236d3d8 {
 extern u32 Unk_2771620;
 void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String&);
-Unk_13a2060_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 namespace nn {
 namespace os {
@@ -277,7 +283,7 @@ void Unk_13a2060(Unk_13a2060_Self* a0, Unk_13a2060_Arg1* a1) {
     Unk_23f4660_Name l0 = Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(a1));
     Unk_13a2060_Self_8* p11 = a0->field_8;
     void* p12 = Unk_24ba738;
-    Unk_13a2060_Local38 l1 = Unk_5dd790(p12, 1, l0, 0, p11, nullptr);
+    Unk_13a2060_Local38 l1 = Unk_239a528_LoadNamed<Unk_2399fa8>(p12, 1, l0, 0, p11, nullptr);
     Unk_13a2060_Local38_0* p13 = p10->field_8;
     if (p13 != nullptr) {
         reinterpret_cast<Unk_13a2060_Local38_0_48*>(&p13->field_48)->vf3();

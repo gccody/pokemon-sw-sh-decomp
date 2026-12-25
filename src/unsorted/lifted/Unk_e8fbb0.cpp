@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_23a1db8;
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -80,11 +84,14 @@ struct Unk_e8fbb0_Local38_0_48 {
     virtual void vf3();
 };
 struct Unk_e8fbb0_Local38_0;
-struct Unk_e8fbb0_Local38 {
-    Unk_e8fbb0_Local38() {}
-    Unk_e8fbb0_Local38(const Unk_e8fbb0_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_e8fbb0_Local38_0* field_0;
 };
+using Unk_e8fbb0_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_e8fbb0_Local38, field_0, 0x0);
 struct Unk_e8fbb0_Self_70 {
     Unk_e8fbb0_Self_70* field_0;
@@ -115,7 +122,6 @@ struct Unk_e8fbb0_Local38_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_e8fbb0_Local38_0, field_48, 0x48);
-Unk_e8fbb0_Local38 Unk_96bb80(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 
 // 0x7100e8fbb0
@@ -143,7 +149,8 @@ void Unk_e8fbb0(void* a0, u64 a1, bool a2) {
             if (p6->field_160 != 0) {
                 Unk_e8fbb0_Local38_0* p8;
                 {
-                    Unk_e8fbb0_Local38 l0 = Unk_96bb80(Unk_24ba738, 1, p6->field_20, 0, a1, 0);
+                    Unk_e8fbb0_Local38 l0 =
+                        Unk_239a528_Load<Unk_23a1db8>(Unk_24ba738, 1, p6->field_20, 0, a1, 0);
                     Unk_e8fbb0_Local38_0* p7 = p6->field_58;
                     if (p7 != nullptr) {
                         reinterpret_cast<Unk_e8fbb0_Local38_0_48*>(&p7->field_48)->vf3();
@@ -168,7 +175,8 @@ void Unk_e8fbb0(void* a0, u64 a1, bool a2) {
     Unk_e8fbb0_Self_70* p10 = p5;
     do {
         if (p10->field_160 != 0) {
-            Unk_Load<true>(p10->field_50, Unk_96bb80, Unk_24ba738, 0, p10->field_20, 0, a1, 0);
+            Unk_Load<true>(p10->field_50, Unk_239a528_Load<Unk_23a1db8>, Unk_24ba738, 0,
+                           p10->field_20, 0, a1, 0);
         }
         Unk_e8fbb0_Self_70* p13 = p10->field_0;
         p10 = p13;

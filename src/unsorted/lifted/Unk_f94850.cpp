@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+class Unk_2399fa8;
 struct Unk_239a360;
 struct Unk_239a360_Weak;
 struct Unk_239a418;
@@ -46,12 +47,6 @@ PKMN_OFFSET_ASSERT(Unk_f94850_Locala0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_f94850_Locala0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_f94850_Locala0, field_20, 0x20);
 struct Unk_f94850_Self_1a8;
-struct Unk_f94850_Local38 {
-    Unk_f94850_Local38() {}
-    Unk_f94850_Local38(const Unk_f94850_Local38&);
-    Unk_f94850_Self_1a8* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_f94850_Local38, field_0, 0x0);
 struct Unk_f94850_Self_1a8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -176,7 +171,6 @@ bool Unk_768dd0(void*);
 Unk_f94850_Local70 Unk_ece390(u16, u16, bool, u32);
 u32 Unk_7670a0_call(const Unk_7670a0*);
 Unk_f94850_Locala0 Unk_ece2d0(u16, u16, u32);
-Unk_f94850_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern Unk_239a528* Unk_24ba738;
 
@@ -194,14 +188,15 @@ u64 Unk_f94850(void* a0, void* a1) {
     Unk_239a528* p1 = Unk_24ba738;
     Unk_f94850_Self_1a8* p3;
     {
-        Unk_f94850_Local38 l3 =
-            Unk_5dd790(p1, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, p0, nullptr);
+        Unk_239a418_Ref<Unk_239a360> l3 =
+            p1->Load<Unk_2399fa8>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l0), 0,
+                                  static_cast<Unk_239a418_Allocator*>(p0), nullptr);
         Unk_f94850_Self_1a8* p2 = self->field_1a8;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_f94850_Self_1a8_48*>(&p2->field_48)->vf3();
             self->field_1a8 = nullptr;
         }
-        p3 = l3.field_0;
+        p3 = reinterpret_cast<Unk_f94850_Self_1a8*>(l3.m_ptr);
     }
     self->field_1a8 = p3;
     if (p3 != nullptr) {

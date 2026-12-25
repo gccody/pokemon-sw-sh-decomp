@@ -12,6 +12,7 @@
 
 #include "unsorted/Unk_23a7ca0_Base.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_5dd790.h"
 
 // An entry, 0x30 bytes (its fields: src/unsorted/unk_761f70/Unk_786ad0.cpp).
 struct Unk_23a7ca0_Entry {
@@ -83,15 +84,6 @@ static_assert(__builtin_offsetof(Unk_7863b0_Accessor, field_8) == 0x8,
 
 // The name of the table's file (0x710076d030, not decompiled).
 Unk_23f4660_Name Unk_76d030();
-// Loads the data `name` names (0x71005dd790, not decompiled).
-Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void* loader,
-                                        u32 arg1,
-                                        const Unk_23f4660_Name& name,
-                                        u32 arg3,
-                                        void* heap,
-                                        void* arg5);
-// Registers a holder of the object with it (0x71005e2930, not decompiled).
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 struct Unk_239a418;
 void Unk_5e26a0(Unk_239a418* object);
 // What loads the data (0x71024ba738).
@@ -127,19 +119,6 @@ const u16* GetLists(const Unk_23a7ca0_Data* data) {
     return reinterpret_cast<const u16*>(GetPairs(data) + 200);
 }
 
-// Loads the data `name` names into the holder and registers the holder with
-// it when either callable is set (Unk_277a1a0_Entry::Unk_Load's shape,
-// src/unsorted/unk_761f70/Unk_7814e0.cpp).
-void Load(Unk_236d3d8& holder, const Unk_23f4660_Name& name, void* heap) {
-    holder.field_8 = Unk_5dd790(Unk_24ba738, 0, name, 0, heap, nullptr);
-    Unk_239a418_Ref<Unk_239a418> object(holder.field_8);
-    if (object.m_ptr) {
-        if (holder.field_10.field_0 || holder.field_90.field_0)
-            Unk_5e2930(object.m_ptr, &holder, true);
-        Unk_5e26a0(object.m_ptr);
-    }
-}
-
 // The index of the entry of `id`: aborts without a table, or when the id or
 // its index is out of range.
 u16 GetIndex(const Unk_23a7ca0_Data* data, u16 id) {
@@ -162,12 +141,8 @@ void Unk_23a7ca0::vf2() {
 }
 
 // 0x7100785b40
-// NON_MATCHING: register allocation, as Unk_7814e0 (src/unsorted/unk_761f70/
-// Unk_7814e0.cpp). The original keeps the object in x21 and its +0x48
-// interface pointer in x20, and drops the copy's reference through [x20];
-// this swaps them and drops it through [object, #0x48].
 void Unk_23a7ca0::Unk_785b40(void* heap) {
-    Load(field_50, Unk_76d030(), heap);
+    Unk_5dd790_Load(field_50, Unk_76d030(), heap);
     field_160 = static_cast<Unk_23a7ca0_Object*>(field_50.field_8.m_ptr)->field_190;
 }
 

@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_239a418;
 struct Unk_23f4660_Name;
 struct Unk_e899a0_Local80_0;
@@ -21,11 +25,14 @@ PKMN_OFFSET_ASSERT(Unk_e899a0_Local80, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_e899a0_Local80, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_e899a0_Local80, field_20, 0x20);
 struct Unk_e899a0_Self_58;
-struct Unk_e899a0_Local48 {
-    Unk_e899a0_Local48() {}
-    Unk_e899a0_Local48(const Unk_e899a0_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_e899a0_Self_58* field_0;
 };
+using Unk_e899a0_Local48 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_e899a0_Local48, field_0, 0x0);
 struct Unk_e899a0_Self_58_48 {
     virtual void vf0();
@@ -317,7 +324,6 @@ PKMN_OFFSET_ASSERT(Unk_27e074c_Data, field_184, 0x184);
 PKMN_OFFSET_ASSERT(Unk_27e074c_Data, field_18c, 0x18c);
 PKMN_OFFSET_ASSERT(Unk_27e074c_Data, field_194, 0x194);
 Unk_e899a0_Local80 Unk_5e20(const char*);
-Unk_e899a0_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_e899a0_Local80_ Unk_e89e40(const char*);
 Unk_e899a0_Local80__ Unk_e89f70(const char*);
@@ -341,7 +347,7 @@ u64 Unk_e899a0(void* a0, void* a1) {
         Unk_e899a0_Local80 l0 = Unk_5e20("bin/battle/data_table/trainer_data.prmb");
         Unk_e899a0_Self_58* p1;
         {
-            Unk_e899a0_Local48 l1 = Unk_5dd790(
+            Unk_e899a0_Local48 l1 = Unk_239a528_LoadNamed<Unk_2399fa8>(
                 Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, a1, nullptr);
             Unk_e899a0_Self_58* p0 = self->field_58;
             if (p0 != nullptr) {
@@ -379,7 +385,7 @@ u64 Unk_e899a0(void* a0, void* a1) {
         Unk_e899a0_Local80_ l2 = Unk_e89e40("bin/battle/data_table/poke_data.prmb");
         Unk_e899a0_Self_58* p5;
         {
-            Unk_e899a0_Local48 l3 = Unk_5dd790(
+            Unk_e899a0_Local48 l3 = Unk_239a528_LoadNamed<Unk_2399fa8>(
                 Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l2), 0, a1, nullptr);
             Unk_e899a0_Self_58* p4 = self->field_168;
             if (p4 != nullptr) {
@@ -418,7 +424,7 @@ u64 Unk_e899a0(void* a0, void* a1) {
             Unk_e89f70("bin/battle/default_placement/battle_default_placement_data.bin");
         Unk_e899a0_Self_58* p9;
         {
-            Unk_e899a0_Local48 l5 = Unk_5dd790(
+            Unk_e899a0_Local48 l5 = Unk_239a528_LoadNamed<Unk_2399fa8>(
                 Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l4), 0, a1, nullptr);
             Unk_e899a0_Self_58* p8 = self->field_278;
             if (p8 != nullptr) {
@@ -457,7 +463,7 @@ u64 Unk_e899a0(void* a0, void* a1) {
             Unk_96e0d0("bin/battle/common/battle_common_field_parameter.bin");
         Unk_e899a0_Self_58* p13;
         {
-            Unk_e899a0_Local48 l7 = Unk_5dd790(
+            Unk_e899a0_Local48 l7 = Unk_239a528_LoadNamed<Unk_2399fa8>(
                 Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l6), 0, a1, nullptr);
             Unk_e899a0_Self_58* p12 = self->field_388;
             if (p12 != nullptr) {
@@ -492,8 +498,8 @@ u64 Unk_e899a0(void* a0, void* a1) {
         }
     }
     Unk_e899a0_Local80____ l8 = Unk_948390("bin/battle/data_table/battle_talk.prmb");
-    Unk_e899a0_Local48 l9 =
-        Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l8), 0, a1, nullptr);
+    Unk_e899a0_Local48 l9 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+        Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l8), 0, a1, nullptr);
     Unk_e899a0_Self_58* p16 = self->field_498;
     if (p16 != nullptr) {
         reinterpret_cast<Unk_e899a0_Self_58_48*>(&p16->field_48)->vf3();

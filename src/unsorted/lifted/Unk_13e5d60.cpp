@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_11069b0_String;
 struct Unk_239a418;
 struct Unk_23f4660_Name;
@@ -71,11 +75,14 @@ PKMN_OFFSET_ASSERT(Unk_13e5d60_Local60_, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_13e5d60_Local60_, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_13e5d60_Local60_, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_13e5d60_Local60_, field_20, 0x20);
-struct Unk_13e5d60_Local28 {
-    Unk_13e5d60_Local28() {}
-    Unk_13e5d60_Local28(const Unk_13e5d60_Local28&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_13e5d60_Self_88* field_0;
 };
+using Unk_13e5d60_Local28 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_13e5d60_Local28, field_0, 0x0);
 struct Unk_13e5d60_Self_88_48 {
     virtual void vf0();
@@ -113,7 +120,6 @@ struct Unk_13e5d60_Local60__20 {
 };
 PKMN_OFFSET_ASSERT(Unk_13e5d60_Local60__20, field_48, 0x48);
 Unk_13e5d60_Local60_ Unk_8c2c10(const Unk_11069b0_String&);
-Unk_13e5d60_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_13e4800(Unk_2435f38*);
 extern void* Unk_24ba738;
@@ -135,8 +141,8 @@ void* Unk_13e5d60(Unk_2436008* a0, const Unk_5cfaf0_Name& a1) {
     Unk_13e5d60_Local60_ l1 =
         Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(const_cast<Unk_5cfaf0_Name*>(&a1)));
     void* p1 = self->field_8;
-    Unk_13e5d60_Local28 l2 =
-        Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l1), 0, p1, nullptr);
+    Unk_13e5d60_Local28 l2 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+        Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l1), 0, p1, nullptr);
     Unk_13e5d60_Self_88* p2 = self->field_88;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_13e5d60_Self_88_48*>(&p2->field_48)->vf3();

@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_239b5e8;
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -128,11 +132,14 @@ PKMN_OFFSET_ASSERT(Unk_b820f0_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_b820f0_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_b820f0_Self, field_178, 0x178);
 struct Unk_b820f0_Local68_0;
-struct Unk_b820f0_Local68 {
-    Unk_b820f0_Local68() {}
-    Unk_b820f0_Local68(const Unk_b820f0_Local68&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_b820f0_Local68_0* field_0;
 };
+using Unk_b820f0_Local68 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b820f0_Local68, field_0, 0x0);
 struct Unk_b820f0_Local68_0_48 {
     virtual void vf0();
@@ -174,7 +181,6 @@ struct Unk_b820f0_Local68_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_b820f0_Local68_0, field_48, 0x48);
 Unk_23f4660_Name Unk_c46830(const char* const&);
-Unk_b820f0_Local68 Unk_ec20(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 
 // 0x7100b820f0
@@ -197,7 +203,7 @@ void Unk_b820f0(void* a0, u64 a1, u32 a2) {
             void* p2 = Unk_24ba738;
             Unk_b820f0_Local68_0* p4;
             {
-                Unk_b820f0_Local68 l1 = Unk_ec20(p2, 0, &l0, a2, v2, a1);
+                Unk_b820f0_Local68 l1 = Unk_239a528_Load<Unk_239b5e8>(p2, 0, &l0, a2, v2, a1);
                 Unk_b820f0_Local68_0* p3 = p1->field_8;
                 if (p3 != nullptr) {
                     reinterpret_cast<Unk_b820f0_Local68_0_48*>(&p3->field_48)->vf3();
@@ -221,7 +227,7 @@ void Unk_b820f0(void* a0, u64 a1, u32 a2) {
             Unk_23f4660_Name l2 = Unk_c46830(*const_cast<const char**>(
                 reinterpret_cast<char**>(reinterpret_cast<u8*>(p0) + 0xe8)));
             u64 v4 = self->field_a0;
-            Unk_Load<true>(p5, Unk_ec20, Unk_24ba738, 0, &l2, a2, v4, a1);
+            Unk_Load<true>(p5, Unk_239a528_Load<Unk_239b5e8>, Unk_24ba738, 0, &l2, a2, v4, a1);
         }
         v1 = v1 + 0x60;
     } while (v1 != 0xc0);

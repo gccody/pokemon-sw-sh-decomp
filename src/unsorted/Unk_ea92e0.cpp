@@ -6,11 +6,15 @@
 // known.
 #include <types.h>
 
+#include "gflib3/Unk_239a360.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_1106320.h"
+#include "unsorted/Unk_239a528_Load.h"
 #include "unsorted/Unk_23d4470.h"
 #include "unsorted/Unk_23f4660.h"
+
+class Unk_2399fa8;
 
 // The loaded file: an object on gflib3's reference-counted one, with the
 // document's data at +0x190 and its size at +0x180.
@@ -48,13 +52,6 @@ struct Unk_ea92e0 {
 PKMN_OFFSET_ASSERT(Unk_ea92e0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_ea92e0, field_120, 0x120);
 
-// Loads the data `name` names (0x71005dd790, not decompiled).
-Unk_239a418_Ref<Unk_ea92e0_Data> Unk_5dd790(void* loader,
-                                            u32 arg1,
-                                            const Unk_23f4660_Name& name,
-                                            u32 arg3,
-                                            void* heap,
-                                            void* arg5);
 // Registers a holder of the object with it (0x71005e2930, not decompiled).
 void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 struct Unk_239a418;
@@ -82,7 +79,8 @@ extern Unk_11069b0_String Unk_27e0a08 __attribute__((visibility("hidden")));
 // Loads the data `name` names and registers with it: as a holder of it when
 // either callable is set.
 inline void Unk_ea92e0_Holder::Unk_Load(const Unk_23f4660_Name& name, void* heap) {
-    field_8 = Unk_5dd790(Unk_24ba738, 0, name, 0, heap, nullptr);
+    field_8 = Unk_239a528_As<Unk_ea92e0_Data>(
+        Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 0, name, 0, heap, nullptr));
     Unk_239a418_Ref<Unk_ea92e0_Data> data(field_8);
     if (data.m_ptr) {
         if (field_10.field_0 || field_90.field_0)
@@ -92,10 +90,6 @@ inline void Unk_ea92e0_Holder::Unk_Load(const Unk_23f4660_Name& name, void* heap
 }
 
 // 0x7100ea92e0
-// NON_MATCHING: register allocation. The original keeps the loaded file in
-// x21 and its +0x48 interface pointer in x20, and drops the copy's reference
-// through [x20]; this swaps them and drops it through [file, #0x48] (as
-// Unk_7814e0, src/unsorted/unk_761f70/Unk_7814e0.cpp).
 void Unk_ea92e0_load(Unk_ea92e0* self, void* heap) {
     self->field_10.Unk_Load(Unk_8c2c10(Unk_27e0a08), heap);
     Unk_ea92e0_Data* data = self->field_10.field_8.m_ptr;

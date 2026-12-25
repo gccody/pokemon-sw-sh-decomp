@@ -4,6 +4,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_1106200;
 struct Unk_1106200_arg1;
 struct Unk_112dd40;
@@ -25,11 +29,14 @@ PKMN_OFFSET_ASSERT(Unk_eb9000_Local60, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_eb9000_Local60, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_eb9000_Local60, field_20, 0x20);
 struct Unk_eb9000_Self_68;
-struct Unk_eb9000_Local28 {
-    Unk_eb9000_Local28() {}
-    Unk_eb9000_Local28(const Unk_eb9000_Local28&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_eb9000_Self_68* field_0;
 };
+using Unk_eb9000_Local28 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_eb9000_Local28, field_0, 0x0);
 struct Unk_eb9000_Self_68_48 {
     virtual void vf0();
@@ -125,7 +132,6 @@ struct Unk_eb9200_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_eb9200_Self, field_170, 0x170);
 Unk_eb9000_Local60 Unk_c46830(const char* const&);
-Unk_eb9000_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern u8 Unk_23f6440 __attribute__((visibility("hidden")));
 extern void* Unk_24ba738;
@@ -141,8 +147,8 @@ u64 Unk_eb9000(void* a0) {
         Unk_c46830(*const_cast<const char**>(reinterpret_cast<char**>(&Unk_23f6440)));
     void* p0 = self->field_8;
     void* p1 = Unk_24ba738;
-    Unk_eb9000_Local28 l1 =
-        Unk_5dd790(p1, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, p0, nullptr);
+    Unk_eb9000_Local28 l1 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+        p1, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, p0, nullptr);
     Unk_eb9000_Self_68* p2 = self->field_68;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_eb9000_Self_68_48*>(&p2->field_48)->vf3();
