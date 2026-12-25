@@ -1,0 +1,361 @@
+// Scope: common
+//
+// The UI's icons (Pokemon, items, ribbons, companies: bin/appli/icon_*): where the picture of each
+// is, its loading into an icon, and where its pane goes. Placeholder names: rename once the classes
+// are known.
+#include <stdio.h>
+#include <string.h>
+
+#include "gflib3/Unk_239a418.h"
+#include "battle/battle_engine/Unk_1379600.h"
+#include "unsorted/Unk_12adc20.h"
+#include "unsorted/Unk_14bb6b0.h"
+#include "unsorted/Unk_5dd790.h"
+#include "unsorted/Unk_d0c0.h"
+
+Unk_14bb6b0_Path Unk_f1db30(const char* path);
+void Unk_14ba820(void* icon, void* path, u32 frame, u32, u32, void* callable);
+u32 Unk_786050(u64 data, u16 item);
+extern u64 Unk_27cecf0;
+bool Unk_76bc00(u32 species, u32 form);
+void Unk_76bc60(u32 species, u32 form);
+u32 Unk_76bc80(u32 field);
+
+// A picture of a Pokemon's: its species and form, which sexes it's for, and whether it's the
+// Gigantamax one's.
+struct Unk_14bc490_Key {
+    u16 field_0;
+    u16 field_2;
+    u16 field_4;
+    u8 field_6;
+    bool field_7;
+};
+PKMN_SIZE_ASSERT(Unk_14bc490_Key, 0x8);
+
+// What an icon keeps of one picture: the file, who hears of it, and what's made of it.
+struct Unk_14ba9a0_Callable {
+    void* field_0;
+    u8 _8[0x78];
+};
+struct Unk_14ba9a0_Heap {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(u64 size, u64 align);
+    virtual void vf3(void* data, u64 size, u64 align);
+};
+struct Unk_14ba9a0_Slot {
+    Unk_14ba9a0_Heap* field_0;
+    u64 field_8;
+    void* field_10;
+    Unk_239a418_Ref<Unk_239a418> field_18;
+    Unk_14ba9a0_Callable field_20;
+    Unk_14ba9a0_Callable field_a0;
+    u32 field_120;
+    void* field_128;
+    Unk_14ba9a0_Heap* field_130;
+    u64 field_138;
+    u64 field_140;
+    u64 field_148;
+    s64 field_150;
+    u64 field_158;
+};
+PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_120, 0x120);
+PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_150, 0x150);
+PKMN_SIZE_ASSERT(Unk_14ba9a0_Slot, 0x160);
+Unk_239a418_Ref<Unk_239a418> Unk_ec20(void* loader, u32, void* path, u32, u64 heap, u64);
+void Unk_5e2bc0(Unk_239a418* object, void* holder);
+void Unk_682dd0(void* data);
+void Unk_14bb280(void* slot);
+
+// Loads the file at the path into the slot.
+inline void Unk_Load(Unk_14ba9a0_Slot* self, void* path, u64 heap) {
+    self->field_18 = Unk_ec20(Unk_24ba738, 0, path, 0, heap, 0);
+    Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(self->field_18.m_ptr));
+    if (file.m_ptr) {
+        if (self->field_20.field_0 || self->field_a0.field_0)
+            Unk_5e2930(file.m_ptr, &self->field_10, true);
+        Unk_5e26a0(file.m_ptr);
+    }
+}
+
+// 0x71014ba9a0: loads the file at the path into the slot.
+void Unk_14ba9a0(void* a0, void* a1, u32 frame) {
+    Unk_14ba9a0_Slot* self = static_cast<Unk_14ba9a0_Slot*>(a0);
+    Unk_14bb6b0_Path* path = static_cast<Unk_14bb6b0_Path*>(a1);
+    if (self->field_150 != -1) {
+        self->field_150 = -1;
+        void* data = self->field_128;
+        self->field_128 = nullptr;
+        if (data != nullptr) {
+            Unk_682dd0(data);
+            self->field_130->vf3(data, self->field_138, self->field_140);
+        }
+    }
+    if (self->field_18.m_ptr) {
+        Unk_5e2bc0(self->field_18.m_ptr, &self->field_10);
+        Unk_239a418* old = self->field_18.m_ptr;
+        self->field_18.m_ptr = nullptr;
+        if (old)
+            static_cast<Unk_239a458*>(old)->vf5();
+        self->field_8 = 0;
+    }
+    Unk_Load(self, path, reinterpret_cast<u64>(self->field_0));
+    self->field_8 = path->Unk_Key();
+    self->field_120 = frame;
+    Unk_14bb280(self);
+}
+
+// 0x71014bb6b0: an item's picture.
+void Unk_14bb6b0(void* path, void* frame, u16 item) {
+    s32 number = Unk_786050(Unk_27cecf0, item);
+    char name[0x104] = {};
+    if (number >= 0)
+        snprintf(name, sizeof(name), "bin/appli/icon_item/item_%04d.bntx", number);
+    else
+        strcpy(name, "bin/appli/icon_item/item_dummy.bntx");
+    *static_cast<Unk_14bb6b0_Path*>(path) = Unk_f1db30(name);
+    *static_cast<u32*>(frame) = 0;
+}
+
+
+// What of a pane an icon writes: where it is and its size.
+struct Unk_14ba820_Vec2 {
+    f32 field_0;
+    f32 field_4;
+};
+struct Unk_14ba820_Vec3 {
+    f32 field_0;
+    f32 field_4;
+    f32 field_8;
+};
+struct Unk_14ba820_Pane {
+    void Unk_SetScale(const Unk_14ba820_Vec2& scale) {
+        field_48 = scale;
+        field_58_4 = true;
+    }
+    void Unk_SetPosition(const Unk_14ba820_Vec3& position) {
+        field_30 = position;
+        field_58_4 = true;
+    }
+
+    u8 _0[0x30];
+    Unk_14ba820_Vec3 field_30;
+    u8 _3c[0xc];
+    Unk_14ba820_Vec2 field_48;
+    u8 _50[0x8];
+    u8 field_58_0 : 1;
+    u8 : 3;
+    u8 field_58_4 : 1;
+};
+struct Unk_14ba820_Icon {
+    u8 _0[0x8];
+    u32 field_8;
+    u8 _c[0xc];
+    Unk_14ba820_Pane* field_18;
+    s32 field_20;
+    u8 _24[0xc];
+    Unk_14ba9a0_Slot field_30[2];
+    u8 field_2f0;
+    u8 field_2f1;
+    u8 _2f2[6];
+    Unk_14bb6b0_Path field_2f8;
+    u32 field_328;
+    void* field_330;
+    u32 field_338;
+    alignas(16) Unk_242be70_Callable field_340;
+    bool field_3c0;
+    u32 field_3c4;
+    bool field_3c8;
+    f32 field_3cc;
+    f32 field_3d0;
+    f32 field_3d4;
+    f32 field_3d8;
+};
+PKMN_OFFSET_ASSERT(Unk_14ba820_Icon, field_340, 0x340);
+PKMN_OFFSET_ASSERT(Unk_14ba820_Icon, field_3c0, 0x3c0);
+PKMN_SIZE_ASSERT(Unk_14ba820_Icon, 0x3e0);
+
+
+struct Unk_14bc1d0_List {
+    u64 Unk_Count() const { return field_180 / sizeof(Unk_14bc490_Key); }
+
+    u8 _0[0x180];
+    u64 field_180;
+    u8 _188[8];
+    const Unk_14bc490_Key* field_190;
+};
+PKMN_OFFSET_ASSERT(Unk_14bc1d0_List, field_190, 0x190);
+class Unk_14bc1d0_Owner : public Unk_239a418 {
+public:
+    u8 _60[0x9f8];
+    const Unk_14bc1d0_List* field_a58;
+};
+PKMN_OFFSET_ASSERT(Unk_14bc1d0_Owner, field_a58, 0xa58);
+struct Unk_24ba588_Type {
+    u8 _0[0x90];
+    Unk_239a418_Ref<Unk_14bc1d0_Owner> field_90;
+};
+extern Unk_24ba588_Type* Unk_24ba588;
+
+
+// 0x71014bc1d0: finds a Pokemon's picture: the first of its form that's for its sex, or if `kind` is
+// 2 the Gigantamax one, else the last of its form. A key of zeros if there's none.
+//
+// NON_MATCHING: clang makes two loops of the second kind's (sex 2 and the others) as in the original,
+// and also two of the first's, which the original has once.
+void Unk_14bc1d0(void*, u32 species, u32 form, u32 sex, u32 kind, void* a5) {
+    Unk_14bc490_Key* key = static_cast<Unk_14bc490_Key*>(a5);
+    if (Unk_76bc00(species, form)) {
+        Unk_76bc60(species, form);
+        u32 number = Unk_76bc80(0x2c);
+        const Unk_14bc1d0_Owner* owner = Unk_239a418_Ref<Unk_14bc1d0_Owner>(Unk_24ba588->field_90).m_ptr;
+        const Unk_14bc1d0_List* list = owner->field_a58;
+        u64 count = list->Unk_Count();
+        const Unk_14bc490_Key* keys = list->field_190;
+        
+u64 i = 0;
+const Unk_14bc490_Key* found = nullptr;
+for (; count > i; ++i) {
+const Unk_14bc490_Key& entry = keys[i];
+if (number != entry.field_0)
+continue;
+if (!(kind == 2 && entry.field_7) && entry.field_2 != static_cast<u16>(form))
+continue;
+switch (entry.field_4) {
+                    case 0:
+                        if (sex > 1)
+                            continue;
+                        break;
+                    case 1:
+                        if (sex != 0)
+                            continue;
+                        break;
+                    case 2:
+                        if (sex != 1)
+                            continue;
+                        break;
+                    case 3:
+                        if (sex != 2)
+                            continue;
+                        break;
+                    default:
+                        continue;
+                }
+found = &entry;
+if (kind != 2 || entry.field_7)
+break;
+}
+        if (found != nullptr) {
+            *key = *found;
+            return;
+        }
+    }
+    *key = Unk_14bc490_Key();
+}
+
+void Unk_14bc490(void* key, void* path);
+
+// A callable that takes another's.
+struct Unk_14bc060_Head {
+    void* _0[4];
+};
+struct Unk_14bc060_Callable : Unk_242be70_Callable {
+    explicit Unk_14bc060_Callable(Unk_242be70_Callable& other) {
+        field_18 = 0;
+        field_10 = 0;
+        field_8 = nullptr;
+        field_0 = nullptr;
+        if (other.field_10) {
+            reinterpret_cast<void (*)(void*, void*)>(other.field_10)(other.field_20, field_20);
+            *reinterpret_cast<Unk_14bc060_Head*>(this) = reinterpret_cast<const Unk_14bc060_Head&>(other);
+        }
+    }
+};
+
+
+inline void Unk_GetKey(void* self, u32 kind, u32 sex, u32 form, u32 species, bool egg, Unk_14bc490_Key* key) {
+    if (species - 0x37b < 2 || egg)
+        *key = {0, 1};
+    else
+        Unk_14bc1d0(self, species, form, sex, kind, key);
+}
+
+// 0x71014bc060: loads a Pokemon's picture.
+void Unk_14bc060(void* a0, void* a1, u32 a2, void* a3) {
+    Unk_14ba820_Icon* self = static_cast<Unk_14ba820_Icon*>(a0);
+    const Unk_12f9ef0_Info* pokemon = static_cast<const Unk_12f9ef0_Info*>(a1);
+    Unk_14bb6b0_Path path;
+    Unk_14bc490_Key key;
+    Unk_GetKey(self, pokemon->field_14, pokemon->field_8, pokemon->field_4, pokemon->field_0, pokemon->field_d, &key);
+    Unk_14bc490(&key, &path);
+    self->field_3c4 = pokemon->field_14;
+    Unk_14bc060_Callable callable(*static_cast<Unk_242be70_Callable*>(a3));
+    Unk_14ba820(self, &path, 0, 1, a2, &callable);
+}
+
+// 0x71014bc490: a Pokemon's picture.
+void Unk_14bc490(void* a0, void* a1) {
+    const Unk_14bc490_Key* key = static_cast<const Unk_14bc490_Key*>(a0);
+    Unk_14bb6b0_Path* path = static_cast<Unk_14bb6b0_Path*>(a1);
+    if (path == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    char name[0x104] = {};
+    s32 sex;
+    switch (key->field_4) {
+        case 1:
+            sex = 'm';
+            break;
+        case 2:
+            sex = 'f';
+            break;
+        case 3:
+            sex = 'n';
+            break;
+        default:
+            sex = 's';
+            break;
+    }
+    const char* kind = key->field_7 ? "_g" : "";
+    snprintf(name, sizeof(name), "bin/appli/icon_pokemon/poke_icon_%04d_%02d%c_n%s.bntx", key->field_0,
+             key->field_2, sex, kind);
+    *path = Unk_f1db30(name);
+}
+
+// 0x71014bc620: puts the pane where the picture of this kind goes.
+void Unk_14bc620(void* a0) {
+    Unk_14ba820_Icon* self = static_cast<Unk_14ba820_Icon*>(a0);
+    u32 kind = self->field_3c4;
+    Unk_14ba820_Pane* pane = self->field_18;
+    if (pane == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    if (!self->field_3c8)
+        return;
+    f32 scale = kind == 0 ? 1.0f : 2.0f;
+    pane->Unk_SetScale({scale * self->field_3cc, scale * self->field_3d0});
+    f32 y = kind == 0 ? 0.0f : 44.0f;
+    pane->Unk_SetPosition({0.0f * self->field_3cc + self->field_3d4, y * self->field_3d0 + self->field_3d8, 0.0f});
+}
+
+// 0x71014bc7a0: a ribbon's picture.
+void Unk_14bc7a0(void* path, void* frame, void* a2) {
+    const Unk_5cfaf0_Name* ribbon = static_cast<const Unk_5cfaf0_Name*>(a2);
+    char name[0x104] = {};
+    if (ribbon->field_10 != 0)
+        snprintf(name, sizeof(name), "bin/appli/icon_ribbon/%s.bntx", ribbon->field_8);
+    else
+        strcpy(name, "bin/appli/icon_ribbon/item_dummy.bntx");
+    *static_cast<Unk_14bb6b0_Path*>(path) = Unk_f1db30(name);
+    *static_cast<u32*>(frame) = 0;
+}
+
+// 0x71014bcb60: a company's picture.
+void Unk_14bcb60(void* path, void* frame, void* a2) {
+    const Unk_5cfaf0_Name* company = static_cast<const Unk_5cfaf0_Name*>(a2);
+    char name[0x104] = {};
+    if (company->field_10 != 0)
+        snprintf(name, sizeof(name), "bin/appli/icon_company/%s.bntx", company->field_8);
+    else
+        strcpy(name, "bin/appli/icon_company/icon_company_logo_00.bntx");
+    *static_cast<Unk_14bb6b0_Path*>(path) = Unk_f1db30(name);
+    *static_cast<u32*>(frame) = 0;
+}
