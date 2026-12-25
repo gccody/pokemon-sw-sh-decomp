@@ -6,13 +6,28 @@
 
 #include "Unk_2383b58.h"
 
+struct Unk_402fb0_Block {
+    u64 field_0;  // where it starts
+    u8 _8[0x10];
+    u32 field_18;  // its size
+};
+PKMN_OFFSET_ASSERT(Unk_402fb0_Block, field_18, 0x18);
+
 // A buffer that is being transferred.
 struct Unk_402fb0_Buffer {
     Unk_402fb0_Buffer* field_0;  // the next one
-    void* field_8;
-    u32 field_10;
+    Unk_402fb0_Block* field_8;
+    u32 field_10;  // how much of the block has been used
     u8 field_14_0 : 3;  // 0: not done, 2: cancelled; 1 and 3: done, with or without success
     u8 field_14_3 : 5;
+
+    // What is left of the block, or how far into it the position is.
+    u32 Size(u32 position) const {
+        u64 start = field_8->field_0 + field_10;
+        if (start < position && field_8->field_0 + field_8->field_18 > position)
+            return position - start;
+        return field_8->field_18 - field_10;
+    }
 };
 PKMN_OFFSET_ASSERT(Unk_402fb0_Buffer, field_10, 0x10);
 
@@ -24,6 +39,18 @@ struct Unk_402fb0_List {
     // The first buffer, when its transfer is over.
     Unk_402fb0_Buffer* FirstDone() const {
         return field_8 != nullptr && field_8->field_14_0 != 0 ? field_8 : nullptr;
+    }
+
+    // Takes the item after `prev` out and returns the next.
+    Unk_402fb0_Buffer* Erase(Unk_402fb0_Buffer* item, Unk_402fb0_Buffer* prev) {
+        Unk_402fb0_Buffer* next = item->field_0;
+        if (item == field_8)
+            field_8 = next;
+        else
+            prev->field_0 = next;
+        if (item == field_0)
+            field_0 = prev;
+        return next;
     }
 
     void RemoveFirst() {
@@ -57,6 +84,16 @@ struct Unk_402fb0_List {
 struct Unk_402fb0_LightList {
     Unk_402fb0_Buffer* field_0;  // first
 
+    void AddFirst(Unk_402fb0_Buffer* item) {
+        if (field_0 == nullptr) {
+            field_0 = item;
+            item->field_0 = nullptr;
+        } else {
+            item->field_0 = field_0;
+            field_0 = item;
+        }
+    }
+
     void Remove(Unk_402fb0_Buffer* item) {
         Unk_402fb0_Buffer* prev = nullptr;
         Unk_402fb0_Buffer* p = field_0;
@@ -76,6 +113,11 @@ struct Unk_402fb0_LightList {
 };
 
 struct Unk_3ffe00;
+struct Unk_402fb0_Stream {
+    u8 _0[0x608];
+    void* field_608;
+};
+void Unk_4035f0(void*, void*, bool, void*);
 void Unk_3ffe00_call(Unk_3ffe00* self);
 void Unk_3fbd50(void* self, void* buffer, bool done);  // takes the buffer's data
 struct Unk_2385cf8;
@@ -89,7 +131,11 @@ struct Unk_402fb0_Base {
     u8 _0[0x28];
     u8 field_28[0x28];  // a mutex
     Unk_3ffe00* field_50;
-    u8 _58[0x58];
+    u8 _58[0x34];
+    u32 field_8c;
+    u8 _90[4];
+    u32 field_94;
+    u8 _98[0x18];
 };
 PKMN_OFFSET_ASSERT(Unk_402fb0_Base, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_402fb0_Base, field_50, 0x50);
@@ -106,6 +152,7 @@ struct Unk_402fb0_Self : Unk_402fb0_Base {
 
     Unk_402fb0_Lists& Lists() { return field_b0; }
     void Finish(Unk_402fb0_Buffer* buffer, bool done) { Unk_3fbd50(this, buffer, done); }
+    void Cancelled(Unk_402fb0_Buffer*) {}
     void Finish(u32 result) { Unk_3fbe70(this, result); }
 };
 PKMN_SIZE_ASSERT(Unk_402fb0_Self, 0xc8);
@@ -118,9 +165,42 @@ struct Unk_403270_Self : Unk_402fb0_Base {
     void Finish(Unk_402fb0_Buffer* buffer, bool done) {
         Unk_3fde80(reinterpret_cast<Unk_2385cf8*>(this), reinterpret_cast<Unk_3fde80_View*>(buffer), done);
     }
+    void Cancelled(Unk_402fb0_Buffer* buffer) {
+        field_94 -= buffer->Size(field_8c);
+        buffer->field_10 = buffer->field_8->field_18;
+    }
     void Finish(u32 result) { Unk_3fcd40_call(reinterpret_cast<Unk_3fcd40*>(this), result); }
 };
 PKMN_SIZE_ASSERT(Unk_403270_Self, 0xd8);
+
+// Gives the buffers back whose transfer is over.
+template <class T>
+static inline void Unk_402fb0_GiveBack(T* self) {
+    Unk_402fb0_Buffer* next = self->Lists().field_0.FirstDone();
+    if (next != nullptr) do {
+        if (next->field_14_0 == 2) {
+            Unk_402fb0_Buffer* p = self->Lists().field_10.field_0;
+            Unk_402fb0_Buffer* prev = nullptr;
+            while (p != nullptr) {
+                Unk_402fb0_Buffer* after = p->field_0;
+                if (next == p) {
+                    if (next == self->Lists().field_10.field_0)
+                        self->Lists().field_10.field_0 = after;
+                    else
+                        prev->field_0 = after;
+                    break;
+                }
+                prev = p;
+                p = after;
+            }
+        } else {
+            self->Lists().field_0.RemoveFirst();
+        }
+        self->Finish(next, true);
+        Unk_3ffe00_call(self->field_50);
+        next = self->Lists().field_0.FirstDone();
+    } while (next != nullptr);
+}
 
 // `buffer` has been transferred, or not, as `result` and `success` say. Returns
 // whether anything has been given back.
@@ -155,30 +235,7 @@ static inline bool Unk_402fb0_Done(T* self, Unk_402fb0_Buffer* buffer, u32 resul
         ret = true;
 
         // The ones after it that were done before.
-        Unk_402fb0_Buffer* next = self->Lists().field_0.FirstDone();
-        if (next != nullptr) do {
-            if (next->field_14_0 == 2) {
-                Unk_402fb0_Buffer* p = self->Lists().field_10.field_0;
-                Unk_402fb0_Buffer* prev = nullptr;
-                while (p != nullptr) {
-                    Unk_402fb0_Buffer* after = p->field_0;
-                    if (next == p) {
-                        if (next == self->Lists().field_10.field_0)
-                            self->Lists().field_10.field_0 = after;
-                        else
-                            prev->field_0 = after;
-                        break;
-                    }
-                    prev = p;
-                    p = after;
-                }
-            } else {
-                self->Lists().field_0.RemoveFirst();
-            }
-            self->Finish(next, true);
-            Unk_3ffe00_call(self->field_50);
-            next = self->Lists().field_0.FirstDone();
-        } while (next != nullptr);
+        Unk_402fb0_GiveBack(self);
     }
     self->Finish(result);
     Unk_3ffe00_call(self->field_50);
@@ -193,4 +250,45 @@ bool Unk_402fb0(Unk_402fb0_Self* self, Unk_402fb0_Buffer* buffer, u32 result, bo
 // 0x7100403270
 bool Unk_403270(Unk_403270_Self* self, Unk_402fb0_Buffer* buffer, u32 result, bool success) {
     return Unk_402fb0_Done(self, buffer, result, success);
+}
+
+// Takes the buffers of `list`: the ones in flight are cancelled, the others
+// given back.
+template <class T>
+static inline void Unk_4020c0_Cancel(T* self, Unk_402fb0_List* list, bool flag) {
+    Unk_402fb0_Buffer* prev = nullptr;
+    Unk_402fb0_Buffer* item = list->field_8;
+    while (item != nullptr) {
+        Unk_402fb0_Buffer* next = list->Erase(item, prev);
+        if (item->field_14_0 == 0) {
+            item->field_14_0 = 2;
+            self->Cancelled(item);
+            self->Lists().field_10.AddFirst(item);
+        } else {
+            self->Finish(item, false);
+            Unk_3ffe00_call(self->field_50);
+        }
+        item = next;
+    }
+    Unk_402fb0_GiveBack(self);
+    bool first = true;
+    for (Unk_402fb0_Buffer* p = self->Lists().field_10.field_0; p != nullptr;) {
+        Unk_402fb0_Buffer* next = p->field_0;
+        Unk_4035f0(p, reinterpret_cast<Unk_402fb0_Stream*>(self->field_50)->field_608, first, &flag);
+        first = !flag;
+        p = next;
+    }
+}
+
+// NON_MATCHING: the original compares the first buffer with itself before the
+// loop, a test that is worked out here.
+// 0x71004020c0
+void Unk_4020c0(void* self, void* list, bool flag) {
+    Unk_4020c0_Cancel(static_cast<Unk_402fb0_Self*>(self), static_cast<Unk_402fb0_List*>(list), flag);
+}
+
+// NON_MATCHING: see 0x71004020c0.
+// 0x71004025b0
+void Unk_4025b0(void* self, void* list, bool flag) {
+    Unk_4020c0_Cancel(static_cast<Unk_403270_Self*>(self), static_cast<Unk_402fb0_List*>(list), flag);
 }

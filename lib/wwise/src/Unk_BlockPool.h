@@ -32,12 +32,12 @@ struct Unk_BlockPool {
         }
 
         void Put(Link* link) {
-            if (free.next != nullptr) {
-                link->next = free.next;
-                free.next = link;
-            } else {
+            if (free.next == nullptr) {
                 free.next = link;
                 link->next = nullptr;
+            } else {
+                link->next = free.next;
+                free.next = link;
             }
             ++count;
         }

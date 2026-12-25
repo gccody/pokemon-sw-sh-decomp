@@ -795,7 +795,7 @@ namespace nn { namespace os { void InitializeConditionVariable(nn::os::Condition
 namespace nn { namespace os { void SleepThread(nn::TimeSpan); }}
 namespace nn { namespace os { void WaitConditionVariable(nn::os::ConditionVariableType*, nn::os::MutexType*); }}
 namespace nn { namespace os { void SignalConditionVariable(nn::os::ConditionVariableType*); }}
-void Unk_4025b0(void*, void*, u32);
+void Unk_4025b0(void*, void*, bool);
 
 // 0x71003f51c0
 Unk_3f51c0_Result* Unk_3f51c0(void* a0) {
