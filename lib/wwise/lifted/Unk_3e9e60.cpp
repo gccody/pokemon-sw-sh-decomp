@@ -100,7 +100,7 @@ bool Unk_3e6ea0(void*, u32);
 Unk_2382b80* Unk_3045e0(s32, u64);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
-void Unk_3f09f0(void*, void*);
+void Unk_3f09f0(void*, void*) __asm__("_ZN5RTreeIPvfLi3EfLi8ELi4EE12RemoveAllRecEPNS1_4NodeE");
 void Unk_304740(s32, void*);
 extern u32 Unk_2385820;
 void Unk_3e7d80(void*, void*, void*);

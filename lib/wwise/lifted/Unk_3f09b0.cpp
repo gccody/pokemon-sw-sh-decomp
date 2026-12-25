@@ -15,7 +15,7 @@ struct Unk_2385918 {
     virtual ~Unk_2385918();
     Unk_2385918() {}
 };
-void Unk_3f09f0(void*, void*);
+void Unk_3f09f0(void*, void*) __asm__("_ZN5RTreeIPvfLi3EfLi8ELi4EE12RemoveAllRecEPNS1_4NodeE");
 
 // 0x71003f09b0
 void Unk_3f09b0(void* a0) {

@@ -22,6 +22,10 @@ template or macro stands for every member of a family; the constants are
 the original's. Wwise is built with floating-point contraction
 (docs/compiler.md, "Wwise").
 
+`rtree/` is the public `RTree.h`, which Wwise has with changes of its own
+(`rtree/README.md`); `src/Unk_3ef2f0.cpp` instantiates it. `src/Unk_BlockPool.h`
+is the pool its nodes come from, and other objects' items too.
+
 
 ## Range 0x710035ead0-0x71003b6ee0
 
