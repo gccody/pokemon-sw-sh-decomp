@@ -38,3 +38,41 @@ bool Unk_15b19c0(u64, void* a1) {
     Unk_27f26f0->push_back(gathering);
     return true;
 }
+
+// Removes the model with the type name.
+// 0x71015b1be0
+bool Unk_15b1be0(u64, const nn::nex::String& name) {
+    Unk_ScopedLock lock(Unk_27f2660);
+    for (auto it = Unk_27f26f0->begin(); it != Unk_27f26f0->end(); ++it) {
+        if ((*it)->vf3() == name) {
+            delete *it;
+            Unk_27f26f0->erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+struct Unk_244e2d8_View {
+    void* field_0;
+    s32 field_8;
+};
+extern Unk_244e2d8_View Unk_27f2650;
+extern void* Unk_27f2570;
+
+// 0x71015b17e0
+s32 Unk_15b17e0() {
+    Unk_ScopedLock lock(Unk_27f2660);
+    if (--Unk_27f2650.field_8 == 0) {
+        {
+            Unk_ScopedLock lock2(Unk_27f2660);
+            while (Unk_27f26f0->begin() != Unk_27f26f0->end()) {
+                Unk_15b1be0(0, (*Unk_27f26f0->begin())->vf3());
+            }
+        }
+        Unk_27f2570 = nullptr;
+        delete Unk_27f26f0;
+        Unk_27f26f0 = nullptr;
+    }
+    return Unk_27f2650.field_8;
+}
