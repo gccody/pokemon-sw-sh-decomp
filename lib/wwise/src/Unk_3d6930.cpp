@@ -126,7 +126,8 @@ struct Unk_3d7350_Buffer : Unk_3d7350_Base {
 PKMN_SIZE_ASSERT(Unk_3d7350_Buffer, 0x30);
 
 u32 Unk_390480(void* buffer, u16 count, u64 config);
-void Unk_3da1d0(Unk_3d7350_Buffer* self, Unk_3d7350_Buffer* to);
+struct Unk_24df148_Buffer;
+void Unk_3da1d0(Unk_24df148_Buffer* from, Unk_24df148_Buffer* to);
 
 // 0x71003d7350: the samples of a buffer go to memory of its own
 u32 Unk_3d7350(void* /*self*/, Unk_3d7350_Buffer* buffer) {
@@ -135,7 +136,8 @@ u32 Unk_3d7350(void* /*self*/, Unk_3d7350_Buffer* buffer) {
     if (result != 1)
         return result;
     copy.field_12 = buffer->field_12;
-    Unk_3da1d0(buffer, &copy);
+    Unk_3da1d0(reinterpret_cast<Unk_24df148_Buffer*>(buffer),
+               reinterpret_cast<Unk_24df148_Buffer*>(&copy));
     Unk_390500_call(reinterpret_cast<Unk_390500*>(buffer));
     static_cast<Unk_3d7350_Base&>(*buffer) = copy;
     return 1;

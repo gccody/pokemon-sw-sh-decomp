@@ -2,6 +2,9 @@
 // The effect between a source and what plays it that gives other samples
 // than it gets (on the class with the vtable 0x7102384c90): two buffers.
 // Written from the executable. Placeholder names.
+#include <stddef.h>
+#include <string.h>
+
 #include "Unk_2384c90.h"
 #include "Unk_3dd7b0.h"
 
@@ -10,6 +13,17 @@ void Unk_390440_set(Unk_390440* self);
 void Unk_3dce10(Unk_2384c90_T* self);
 
 // The same up to the effect, then its own members.
+// What it belongs to: at 0x20 the playing context, from 0x18 of it.
+struct Unk_3dd380_Owner {
+    u8 _0[0x20];
+    void* field_20;
+};
+static inline Unk_3dd7b0_Ctx* Unk_3dd1c0_Ctx(void* base) {
+    return base != nullptr
+               ? reinterpret_cast<Unk_3dd7b0_Ctx*>(reinterpret_cast<u8*>(base) - 0x18)
+               : nullptr;
+}
+
 struct Unk_3dd380_T {
     virtual void vf0();
     virtual void vf1();
@@ -27,7 +41,7 @@ struct Unk_3dd380_T {
     virtual void vf13();
 
     Unk_2384c90_Prev* field_8;
-    void* field_10;
+    Unk_3dd380_Owner* field_10;
     Unk_24df148_Object* field_18;
     Unk_24df148_SlotCtx field_20;
     bool field_88;
@@ -38,12 +52,63 @@ struct Unk_3dd380_T {
     u8 _a0[8];
     Unk_3dd7b0_Buffer field_a8;  // what it gets
     Unk_3dd7b0_Buffer field_e0;  // what it gives
-    u8 _118[8];
+    u32 field_118;  // where in its samples the effect is
+    u32 field_11c;  // how many there were before the effect took some
     u32 field_120;  // samples it got
     u32 field_124;  // samples the effect was asked for
+    f32 field_128;  // samples it takes, a mean over the last buffers
+    f32 field_12c;  // and samples it gives
+    u32 field_130;  // samples taken for this buffer
 };
 PKMN_OFFSET_ASSERT(Unk_3dd380_T, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_3dd380_T, field_e0, 0xe0);
+
+void Unk_3d6160(Unk_3dd7b0_Buffer* from, Unk_3dd7b0_Buffer* to, u32 start, u32 count);
+
+// What a buffer has at 0x20: where its samples come from.
+struct Unk_3dd1c0_Position {
+    u32 field_0;
+    f32 field_4;
+    u32 field_8;
+    u32 field_c;
+};
+
+// 0x71003dd1c0: what the effect took and gave goes to the buffer
+void Unk_3dd1c0(Unk_3dd380_T* self, Unk_3dd7b0_Buffer* buffer) {
+    u32 count = self->field_11c - self->field_a8.field_12;
+    Unk_3d6160(&self->field_a8, &self->field_e0, self->field_118, count);
+    if (Unk_3dd1c0_Ctx(self->field_10->field_20)->field_a_4) {
+        self->field_130 += count;
+        if (self->field_e0.field_c == 0x2d || self->field_e0.field_c == 0x11) {
+            self->field_128 = (self->field_128 * 7.0f + static_cast<f32>(self->field_130)) / 8.0f;
+            self->field_12c =
+                (self->field_12c * 7.0f + static_cast<f32>(self->field_e0.field_12)) / 8.0f;
+            self->field_130 = 0;
+            if (self->field_a8.field_20 != 0xffffffff) {
+                buffer->field_2c = self->field_a8.field_2c;
+                buffer->field_20 = self->field_a8.field_20 + self->field_118;
+                buffer->field_28 = self->field_a8.field_28;
+                buffer->field_24 = self->field_128 / self->field_12c;
+            }
+        }
+    }
+    self->field_118 += count;
+    self->field_124 += count;
+    self->field_120 = self->field_124;
+    if (self->field_a8.field_12 == 0) {
+        self->field_8->vf3();
+        Unk_390440_set(reinterpret_cast<Unk_390440*>(&self->field_a8));
+        self->field_a8.Clear();
+        buffer->field_0 = nullptr;
+        buffer->field_12 = 0;
+    }
+    if (self->field_e0.field_c == 0x2d || self->field_e0.field_c == 0x11) {
+        reinterpret_cast<Unk_3dd1c0_Position&>(self->field_e0.field_20) =
+            reinterpret_cast<Unk_3dd1c0_Position&>(buffer->field_20);
+        memcpy(buffer, &self->field_e0, offsetof(Unk_3dd7b0_Buffer, field_30));
+    }
+    buffer->field_30 = self->field_e0.field_c;
+}
 
 // 0x71003dd380
 void Unk_3dd380(Unk_3dd380_T* self) {
