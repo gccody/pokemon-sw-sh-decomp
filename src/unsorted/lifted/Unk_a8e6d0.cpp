@@ -176,7 +176,8 @@ void Unk_14e1a00(void*, bool);
 void Unk_e80580(u64, bool, bool);
 void Unk_1500c40(u64);
 void Unk_a8de80(void*);
-void Unk_aa8050(void*, u32, bool);
+struct Unk_23c81e8;
+void Unk_aa8050(Unk_23c81e8*, u32, u32);
 
 // 0x7100a8e6d0
 void Unk_a8e6d0(void* a0, u32 a1, u64 a2, u64 a3) {
