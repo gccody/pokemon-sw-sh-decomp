@@ -68,6 +68,18 @@ public:
         callable.Unk_Hold(callable.field_20, captured, invoke, dispose, copy, move);
         return callable;
     }
+    // The same with captures that are taken over.
+    template <class T, class A, class B, class C, class D>
+    static Unk_add740_Callable Unk_OfAll(T&& captures, A invoke, B dispose, C copy, D move) {
+        Unk_add740_Callable callable(nullptr);
+        ::new (static_cast<void*>(callable.field_20)) T(static_cast<T&&>(captures));
+        u64* words = reinterpret_cast<Words*>(&callable)->field_0;
+        words[0] = reinterpret_cast<u64>(invoke);
+        words[1] = reinterpret_cast<u64>(dispose);
+        words[2] = reinterpret_cast<u64>(copy);
+        words[3] = reinterpret_cast<u64>(move);
+        return callable;
+    }
     // Holds a callable that captures nothing.
     template <class A, class B, class C, class D>
     Unk_add740_Callable(A invoke, B dispose, C copy, D move) : field_0() {
@@ -76,6 +88,12 @@ public:
         words[1] = reinterpret_cast<u64>(dispose);
         words[2] = reinterpret_cast<u64>(copy);
         words[3] = reinterpret_cast<u64>(move);
+    }
+    Unk_add740_Callable(const Unk_add740_Callable& other) {
+        if (other.field_0.field_10) {
+            other.field_0.field_10(other.field_20, field_20);
+            field_0 = other.field_0;
+        }
     }
     ~Unk_add740_Callable() { Unk_Drop(field_0.field_8); }
 
