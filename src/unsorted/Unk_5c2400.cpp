@@ -6,19 +6,7 @@
 
 #include "unsorted/Unk_2771620.h"
 
-void Unk_5ad090(void* self, u64, u64, u32, void*);
 void Unk_5c2670(void* self, u64, u32, u64, u64, u64, u32);
-
-struct alignas(16) Unk_5ace70_Item {
-    Unk_5ace70_Item(u64 a, u64 b, u32 c, void* d) { Unk_5ad090(this, a, b, c, d); }
-
-    u8 field_0[0xf0];
-};
-PKMN_SIZE_ASSERT(Unk_5ace70_Item, 0xf0);
-
-// 0x71005ace70
-template void std::vector<Unk_5ace70_Item, Unk_2771620_Allocator<Unk_5ace70_Item>>::
-    __emplace_back_slow_path<u64&, u64&, u32&, void*&>(u64&, u64&, u32&, void*&);
 
 struct Unk_5c2400_Pair {
     u64 field_0;
