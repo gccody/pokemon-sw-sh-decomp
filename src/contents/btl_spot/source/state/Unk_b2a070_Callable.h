@@ -2,8 +2,8 @@
 // What the battle spot's states (classes on Unk_23c93a0, src/contents/
 // btl_spot/source/state/Unk_b182f0.h) use to reach their app and to make the
 // callables their vf8 hands out: written so the next state's file can include
-// it instead of another copy (Unk_b16c90.cpp, Unk_b1c2d0.cpp, Unk_b21dc0.cpp
-// and Unk_b22560.cpp each still have one). Placeholder names: rename once the
+// it instead of another copy (Unk_b16c90.cpp, Unk_b1c2d0.cpp and
+// Unk_b22560.cpp each still have one). Placeholder names: rename once the
 // classes are known.
 #include <new>
 

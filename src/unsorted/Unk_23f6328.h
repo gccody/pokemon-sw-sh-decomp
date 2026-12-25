@@ -76,10 +76,10 @@ static_assert(sizeof(Unk_eb8ec0_Messages) == 0x38, "Unk_eb8ec0_Messages");
 // What a view's slot 17 shows with Unk_eb8930_Params (contents/common/
 // framework.h), 0x40 bytes: the messages and three values it copies on.
 struct Unk_eb8ec0_Params {
-    Unk_eb8ec0_Messages field_0;
-    bool field_38;
-    u16 field_3a;
-    u16 field_3c;
+    Unk_eb8ec0_Messages field_0 = {};
+    bool field_38 = true;
+    u16 field_3a = 0xffff;
+    u16 field_3c = 0;
 };
 static_assert(sizeof(Unk_eb8ec0_Params) == 0x40, "Unk_eb8ec0_Params");
 PKMN_OFFSET_ASSERT(Unk_eb8ec0_Params, field_38, 0x38);
