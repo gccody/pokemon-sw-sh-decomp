@@ -63,7 +63,8 @@ struct Unk_12f0000_Local50_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_12f0000_Local50_18, field_48, 0x48);
 bool Unk_12efb40(void*, void*, void*);
-void Unk_12f4a60(void*, void*, void*);
+struct Unk_12f4a60_Self;
+void Unk_12f4a60(Unk_12f4a60_Self*, const Unk_5cfaf0_Name*, void*);
 
 // 0x71012f0000
 u64 Unk_12f0000(void* a0, void* a1, void* a2) {
@@ -85,7 +86,8 @@ u64 Unk_12f0000(void* a0, void* a1, void* a2) {
         p2 = nullptr;
     }
     if (Unk_12efb40(p2, a2, &l0)) {
-        Unk_12f4a60(a0, &l0, a1);
+        Unk_12f4a60(reinterpret_cast<Unk_12f4a60_Self*>(a0),
+                    reinterpret_cast<const Unk_5cfaf0_Name*>(&l0), a1);
     }
     Unk_12f0000_Local50_18* p3 = l0.field_18;
     if (p3 == nullptr) {
