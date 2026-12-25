@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_e93d00.h"
+
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -519,7 +521,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_e93d00(void*, void*, void*);
 extern Unk_27d92f8_Data_0* Unk_27d92f8;
 extern u8 Unk_27d6158;
 extern u32 Unk_2771620;
@@ -567,7 +568,7 @@ u64 Unk_e95c40(void* a0, u32 a1, void* a2, void* a3) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23dcd48* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -608,7 +609,7 @@ u64 Unk_e96510(void* a0, u32 a1) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23e37d0* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -650,7 +651,7 @@ u64 Unk_e96650(void* a0, u32 a1, void* a2, void* a3) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23dd7c0* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -692,7 +693,7 @@ u64 Unk_e967a0(void* a0, u32 a1, void* a2) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23e0e18* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -733,7 +734,7 @@ u64 Unk_e968f0(void* a0, u32 a1) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23ec8f8* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -775,7 +776,7 @@ u64 Unk_e96a30(void* a0, u32 a1, void* a2) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23e11d0* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -816,7 +817,7 @@ u64 Unk_e96b80(void* a0, u32 a1) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23e12f8* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -857,7 +858,7 @@ u64 Unk_e96cc0(void* a0, u32 a1) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23f2048* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -898,7 +899,7 @@ u64 Unk_e96e00(void* a0, u32 a1) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23ec8d8* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -939,7 +940,7 @@ u64 Unk_e96f40(void* a0, u32 a1) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23f2308* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -981,7 +982,7 @@ u64 Unk_e97080(void* a0, u32 a1, void* a2) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23f10b8* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -1023,7 +1024,7 @@ u64 Unk_e9b2f0(void* a0, u32 a1, void* a2) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23f4db0* p3 = l0.field_0;
     l0.field_0 = nullptr;
@@ -1137,7 +1138,7 @@ u64 Unk_e9c3a0(void* a0, u32 a1) {
     void* p1 = &p0->field_50;
     void* p2 = p0->field_50;
     if (p0->field_58 - reinterpret_cast<u64>(p2) < p0->field_60 - reinterpret_cast<u64>(p2)) {
-        Unk_e93d00(p1, p2, &l0);
+        Unk_e93d00_Insert(p1, p2, &l0);
     }
     Unk_23f1c98* p3 = l0.field_0;
     l0.field_0 = nullptr;

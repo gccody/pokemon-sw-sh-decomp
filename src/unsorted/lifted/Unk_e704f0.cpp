@@ -114,7 +114,7 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 extern u8 Unk_1f1ebc4 __attribute__((visibility("hidden")));
 
 // 0x7100e704f0
-void Unk_e704f0(void* a0, u64 a1, u32 a2, u32 a3) {
+void Unk_e704f0(void* a0, u64 a1, u8 a2, u8 a3) {
     Unk_e704f0_Self* self = static_cast<Unk_e704f0_Self*>(a0);
     u64 l1;
     u64 v0;
@@ -144,7 +144,7 @@ label0:;
             reinterpret_cast<void*>(reinterpret_cast<u64>(p0) + 0x48))
             ->vf3();
         Unk_67be60_call(static_cast<Unk_67be60*>(self->field_848), v0);
-        Unk_1314a80(p1, 0, self->field_848, static_cast<u8>(a2), static_cast<u8>(a3));
+        Unk_1314a80(p1, 0, self->field_848, a2, a3);
         {
             Unk_e704f0_Local48_ l0 =
                 Unk_e7eb10(Unk_e7f7b0_get(reinterpret_cast<const Unk_e7f7b0*>(self)), 0);

@@ -637,35 +637,6 @@ struct Unk_23f4ad8 {
     virtual void vf3();
     Unk_23f4ad8() {}
 };
-struct Unk_e943b0_Arg2;
-struct Unk_e943b0_Arg1 {
-    Unk_e943b0_Arg2* field_0;
-    Unk_e943b0_Arg2* field_8;
-    Unk_e943b0_Arg2* field_10;
-    u64 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_e943b0_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_e943b0_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_e943b0_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_e943b0_Arg1, field_18, 0x18);
-struct Unk_e943b0_Arg2 {
-    u64 field_0;
-    struct {
-        u8 field_8[0x18];
-    };
-};
-PKMN_OFFSET_ASSERT(Unk_e943b0_Arg2, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_e943b0_Arg2, field_8, 0x8);
-struct Unk_e943b0_Self {
-    Unk_e943b0_Arg2* field_0;
-    Unk_e943b0_Arg2* field_8;
-    u64 field_10;
-    u64 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_e943b0_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_e943b0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_e943b0_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_e943b0_Self, field_18, 0x18);
 struct Unk_e94680_Return_0;
 struct Unk_e94680_Self {
     virtual void vf0();
@@ -1279,88 +1250,6 @@ Unk_e938f0_Return Unk_e938f0(void* a0) {
     result.field_18 = 8;
     --r1->field_80;
     return result;
-}
-
-// 0x7100e943b0
-Unk_e943b0_Arg2* Unk_e943b0(void* a0, void* a1, void* a2) {
-    Unk_e943b0_Self* self = static_cast<Unk_e943b0_Self*>(a0);
-    Unk_e943b0_Arg1* p1_ = static_cast<Unk_e943b0_Arg1*>(a1);
-    Unk_e943b0_Arg2* p2_ = static_cast<Unk_e943b0_Arg2*>(a2);
-    Unk_e943b0_Arg2* p0 = p1_->field_8;
-    Unk_e943b0_Arg2* p1 = self->field_0;
-    Unk_e943b0_Arg2* p2 = p0;
-    Unk_e943b0_Arg2* p3 = p2_;
-    while (p1 != p3) {
-        u32 v0 = Unk_2771620;
-        u64 v1 = self->field_18;
-        Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{v0});
-        u64 v2 = r0->field_80;
-        Unk_e943b0_Arg2* p4 = p3 - 1;
-        if (v2 >= 0x10) {
-            abort();
-        }
-        reinterpret_cast<u64*>(r0)[v2] = v1;
-        u64 v3 = r0->field_80;
-        r0->field_80 = v3 + 1;
-        u64 v4 = p4->field_0;
-        p4->field_0 = 0;
-        *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2) - 0x20) = v4;
-        *reinterpret_cast<Unk_Block<0x18>*>(reinterpret_cast<u8*>(p2) - 0x18) =
-            *reinterpret_cast<Unk_Block<0x18>*>(p4->field_8);
-        u64 v5 = r0->field_80;
-        r0->field_80 = v5 - 1;
-        Unk_e943b0_Arg2* p5 = p1_->field_8;
-        p1_->field_8 = p5 - 1;
-        p2 = p5 - 1;
-        p3 = p4;
-    }
-    Unk_e943b0_Arg2* p6 = self->field_8;
-    Unk_e943b0_Arg2* p12;
-    if (p6 != p2_) {
-        Unk_e943b0_Arg2* p7 = p2_;
-        do {
-            Unk_e943b0_Arg2* p8 = p1_->field_10;
-            u32 v6 = Unk_2771620;
-            u64 v7 = self->field_18;
-            Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{v6});
-            u64 v8 = r1->field_80;
-            if (v8 >= 0x10) {
-                abort();
-            }
-            reinterpret_cast<u64*>(r1)[v8] = v7;
-            u64 v9 = r1->field_80;
-            r1->field_80 = v9 + 1;
-            u64 v10 = p7->field_0;
-            p7->field_0 = 0;
-            p8->field_0 = v10;
-            *reinterpret_cast<Unk_Block<0x18>*>(p8->field_8) =
-                *reinterpret_cast<Unk_Block<0x18>*>(p7->field_8);
-            u64 v11 = r1->field_80;
-            r1->field_80 = v11 - 1;
-            Unk_e943b0_Arg2* p9 = p1_->field_10;
-            Unk_e943b0_Arg2* p10 = p7 + 1;
-            p1_->field_10 = p9 + 1;
-            p7 = p10;
-        } while (p7 != p6);
-        Unk_e943b0_Arg2* p11 = p1_->field_8;
-        p12 = p11;
-    } else {
-        p12 = p2;
-    }
-    Unk_e943b0_Arg2* p13 = self->field_0;
-    self->field_0 = p12;
-    Unk_e943b0_Arg2* p14 = p1_->field_10;
-    p1_->field_8 = p13;
-    Unk_e943b0_Arg2* p15 = self->field_8;
-    self->field_8 = p14;
-    u64 v12 = p1_->field_18;
-    p1_->field_10 = p15;
-    u64 v13 = self->field_10;
-    self->field_10 = v12;
-    p1_->field_18 = v13;
-    Unk_e943b0_Arg2* p16 = p1_->field_8;
-    p1_->field_0 = p16;
-    return p0;
 }
 
 // 0x7100e94680
