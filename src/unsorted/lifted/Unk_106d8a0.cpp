@@ -63,7 +63,8 @@ struct Unk_240b178 {
     virtual void vf3();
     Unk_240b178() {}
 };
-void Unk_1063fe0(u64);
+struct Unk_1063fe0_Self;
+void Unk_1063fe0(Unk_1063fe0_Self*);
 Unk_106d8a0_Local270 Unk_1064a20(void*);
 Unk_106d8a0_Local3f0 Unk_104ba50(const Unk_106c9a0_Source&, u8);
 void Unk_1049b40(void*, const Unk_240b178_Base&);
@@ -78,7 +79,7 @@ void Unk_106d8a0(void* a0) {
     if (p0 == nullptr || p1 == nullptr) {
         return;
     }
-    Unk_1063fe0(reinterpret_cast<u64>(p1));
+    Unk_1063fe0(static_cast<Unk_1063fe0_Self*>(p1));
     Unk_106d8a0_Local270 l0 = Unk_1064a20(p1);
     Unk_106d8a0_Local3f0 l1 =
         Unk_104ba50(*reinterpret_cast<Unk_106c9a0_Source*>(&l0), self->field_60);

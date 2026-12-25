@@ -63,10 +63,12 @@ PKMN_OFFSET_ASSERT(Unk_106dfe0_Arg1, field_18, 0x18);
 extern "C" int memcmp(const void*, const void*, unsigned long);
 extern u8 Unk_1f2b440 __attribute__((visibility("hidden")));
 
+struct Unk_106dcb0_Return;
+
 // 0x710106dd10
-bool Unk_106dd10(void* a0, void* a1) {
-    Unk_106dd10_Self* self = static_cast<Unk_106dd10_Self*>(a0);
-    Unk_106dd10_Arg1* p1_ = static_cast<Unk_106dd10_Arg1*>(a1);
+bool Unk_106dd10(const Unk_106dcb0_Return& a0, const Unk_106dcb0_Return& a1) {
+    const Unk_106dd10_Self* self = reinterpret_cast<const Unk_106dd10_Self*>(&a0);
+    const Unk_106dd10_Arg1* p1_ = reinterpret_cast<const Unk_106dd10_Arg1*>(&a1);
     if (memcmp(reinterpret_cast<const void*>(self), reinterpret_cast<const void*>(p1_), 0x10) !=
         0) {
         return false;

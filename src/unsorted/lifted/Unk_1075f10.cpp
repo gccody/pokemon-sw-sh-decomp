@@ -85,11 +85,13 @@ PKMN_OFFSET_ASSERT(Unk_1075f10_Arg1, field_71, 0x71);
 PKMN_OFFSET_ASSERT(Unk_1075f10_Arg1, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_1075f10_Arg1, field_90, 0x90);
 
+struct Unk_1075f10_Value;
+
 // 0x7101075f10
-bool Unk_1075f10(void* a0, void* a1) {
+bool Unk_1075f10(const Unk_1075f10_Value& a0, const Unk_1075f10_Value& a1) {
     bool result = false;
-    Unk_1075f10_Self* self = static_cast<Unk_1075f10_Self*>(a0);
-    Unk_1075f10_Arg1* p1_ = static_cast<Unk_1075f10_Arg1*>(a1);
+    const Unk_1075f10_Self* self = reinterpret_cast<const Unk_1075f10_Self*>(&a0);
+    const Unk_1075f10_Arg1* p1_ = reinterpret_cast<const Unk_1075f10_Arg1*>(&a1);
     if (self->field_0 == p1_->field_0) {
         if (self->field_1 == p1_->field_1) {
             if (self->field_2 == p1_->field_2) {

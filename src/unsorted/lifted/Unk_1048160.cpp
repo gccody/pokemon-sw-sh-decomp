@@ -191,9 +191,9 @@ Unk_1048190_Return Unk_1048190() {
 }
 
 // 0x71010482f0
-bool Unk_10482f0(void* a0, void* a1) {
-    Unk_10482f0_Self* self = static_cast<Unk_10482f0_Self*>(a0);
-    Unk_10482f0_Arg1* p1_ = static_cast<Unk_10482f0_Arg1*>(a1);
+bool Unk_10482f0(const Unk_1048190_Return& a0, const Unk_1048190_Return& a1) {
+    const Unk_10482f0_Self* self = reinterpret_cast<const Unk_10482f0_Self*>(&a0);
+    const Unk_10482f0_Arg1* p1_ = reinterpret_cast<const Unk_10482f0_Arg1*>(&a1);
     if (self->field_0 != p1_->field_0) {
         return false;
     }

@@ -40,7 +40,9 @@ struct Unk_fe3b00_S0 {
 void Unk_ff3390(void*, u64);
 void Unk_ff22f0(void*, u32);
 void Unk_106e130_set(Unk_106e130*, const Unk_106e130_arg1*, u16, u32, u16);
-void Unk_1064840(void*, void*);
+struct Unk_1063fe0_Self;
+struct Unk_106e210_Value;
+void Unk_1064840(Unk_1063fe0_Self*, const Unk_106e210_Value&);
 extern void* Unk_24ba5b8;
 
 // 0x7100fe3b00
@@ -65,5 +67,6 @@ void Unk_fe3b00(void* a0, u32 a1, u32 a2) {
     l0 = 0;
     Unk_106e130_set(reinterpret_cast<Unk_106e130*>(&l1),
                     reinterpret_cast<const Unk_106e130_arg1*>(&l0), static_cast<u16>(a1), 0, 0);
-    Unk_1064840(Unk_24ba5b8, &l1);
+    Unk_1064840(static_cast<Unk_1063fe0_Self*>(Unk_24ba5b8),
+                reinterpret_cast<const Unk_106e210_Value&>(l1));
 }

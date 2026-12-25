@@ -107,7 +107,8 @@ void Unk_10f67d0(void*);
 void Unk_10fb9f0(void*, void*);
 void Unk_10f7120(void*);
 extern void* Unk_27e4f70;
-void Unk_1063fe0(u64);
+struct Unk_1063fe0_Self;
+void Unk_1063fe0(Unk_1063fe0_Self*);
 void Unk_1063f50(void*);
 void Unk_10fad50(void*, void*);
 void Unk_10fadb0(void*, void*);
@@ -154,7 +155,7 @@ void Unk_10f77f0(Unk_2417bd8* a0) {
     }
     void* p1 = Unk_24ba5b8;
     if (p1 != nullptr) {
-        Unk_1063fe0(reinterpret_cast<u64>(p1));
+        Unk_1063fe0(static_cast<Unk_1063fe0_Self*>(p1));
         Unk_1063f50(p1);
     }
     Unk_10fad50(p0, self->field_348);

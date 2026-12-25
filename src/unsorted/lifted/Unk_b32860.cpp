@@ -1114,7 +1114,9 @@ float32x4_t Unk_10759a0(void*);
 void* Unk_1076260_getField10Ptr(Unk_1076260*);
 void Unk_1076180(void*, u8, void*, f32);
 f32 Unk_10759c0_getField20(const Unk_10759c0*);
-void Unk_1064370(void*, void*);
+struct Unk_1063fe0_Self;
+struct Unk_1075f10_Value;
+void Unk_1064370(Unk_1063fe0_Self*, const Unk_1075f10_Value&);
 extern void* Unk_27e0708;
 extern void* Unk_24ba5b8;
 extern Unk_27e0700_Data_0* Unk_27e0700;
@@ -1250,7 +1252,8 @@ void Unk_b32860() {
     Unk_1076180(l1.field_10, 4, &l0,
                 Unk_10759c0_getField20(static_cast<const Unk_10759c0*>(
                     Unk_1076260_getField10Ptr(reinterpret_cast<Unk_1076260*>(l1.field_10)))));
-    Unk_1064370(p1, l1.field_10);
+    Unk_1064370(static_cast<Unk_1063fe0_Self*>(p1),
+                reinterpret_cast<const Unk_1075f10_Value&>(l1.field_10));
     if (l1.field_0 == 0) {
         return;
     }

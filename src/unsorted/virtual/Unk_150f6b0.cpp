@@ -6,7 +6,8 @@
 #include "unsorted/Unk_23f4e40.h"
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_1063fe0(u64);
+struct Unk_1063fe0_Self;
+void Unk_1063fe0(Unk_1063fe0_Self*);
 
 // Globals other TUs define, named after their addresses.
 extern u64 Unk_24ba5b8;
@@ -35,7 +36,7 @@ u32 Unk_2447078::vf7(Unk_23f4e40_Context*) {
 
 // 0x710150f900
 void Unk_2447078::vf8(Unk_23f4e40_Context*) {
-    Unk_1063fe0(Unk_24ba5b8);
+    Unk_1063fe0(reinterpret_cast<Unk_1063fe0_Self*>(Unk_24ba5b8));
 }
 
 // 0x710150f910

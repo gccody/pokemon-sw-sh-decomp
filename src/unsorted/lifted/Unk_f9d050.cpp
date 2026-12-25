@@ -66,7 +66,9 @@ PKMN_OFFSET_ASSERT(Unk_f9d320_Local70, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_f9d320_Local70, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_f9d320_Local70, field_28, 0x28);
 void Unk_1074c90_set(Unk_1074c90*);
-void Unk_10646f0(void*, void*);
+struct Unk_1063fe0_Self;
+struct Unk_106f1c0_Value;
+void Unk_10646f0(Unk_1063fe0_Self*, const Unk_106f1c0_Value&);
 void Unk_106e4e0(void*, u8);
 void Unk_f18350(void*, void*);
 extern void* Unk_24ba5b8;
@@ -98,7 +100,8 @@ void Unk_f9d320(u64 a0) {
         l0.field_20 = 0;
         *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x1c) = 0;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x24) = 0;
-        Unk_10646f0(p0, &l0);
+        Unk_10646f0(static_cast<Unk_1063fe0_Self*>(p0),
+                    reinterpret_cast<const Unk_106f1c0_Value&>(l0));
     }
     void* p1 = Unk_24ba708;
     if (p1 == nullptr) {
