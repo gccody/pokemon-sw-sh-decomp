@@ -880,10 +880,11 @@ struct Unk_17ca1b0_Arg5 {
 };
 PKMN_OFFSET_ASSERT(Unk_17ca1b0_Arg5, field_6c, 0x6c);
 f64 Unk_17ac5d0(void*, void*, bool);
-void Unk_1791a80(void*, f64);
-void Unk_17924d0(void*, f64);
-void Unk_1792690(void*, f64);
-void Unk_1793100(void*);
+struct Unk_1791a80_Alignment;
+void Unk_1791a80(Unk_1791a80_Alignment*);
+void Unk_17924d0(Unk_1791a80_Alignment*);
+void Unk_1792690(Unk_1791a80_Alignment*);
+void Unk_1793100(Unk_1791a80_Alignment*);
 void Unk_17ab570(void*, void*, void*, bool);
 u16 Unk_17ac720_get(const Unk_17ac720*);
 void* Unk_17ac750(void*);
@@ -929,18 +930,19 @@ void Unk_17919d0(void* a0, void* a1, void* a2, bool a3) {
     u8 v0 = self->field_dd;
     if (v0 & 1) {
         self->field_dd = v0 & 0xfe;
-        f64 r0 = Unk_17ac5d0(self, a2, true);
+        Unk_17ac5d0(self, a2, true);
+        Unk_1791a80_Alignment* pane = reinterpret_cast<Unk_1791a80_Alignment*>(self);
         if (!(self->field_dd & 2)) {
             if (self->field_d4 <= 1) {
-                Unk_1791a80(self, r0);
+                Unk_1791a80(pane);
             } else {
-                Unk_17924d0(self, r0);
+                Unk_17924d0(pane);
             }
         } else {
             if (self->field_d4 <= 1) {
-                Unk_1792690(self, r0);
+                Unk_1792690(pane);
             } else {
-                Unk_1793100(self);
+                Unk_1793100(pane);
             }
         }
     }
