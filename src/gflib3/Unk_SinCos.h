@@ -49,3 +49,69 @@ inline float32x4_t Unk_RotationAbout(float32x4_t axis, f32 angle) {
     Unk_SinCosValue half = Unk_SinCos(angle * 0.5f);
     return vsetq_lane_f32(half.cos, vmulq_n_f32(unit, half.sin), 3);
 }
+
+// The same for four angles at once.
+struct Unk_SinCosValues {
+    float32x4_t sin;
+    float32x4_t cos;
+};
+
+inline float32x4_t Unk_SinCosPolynomials(const float (&c)[5], float32x4_t sq) {
+    float32x4_t value = vdupq_n_f32(-c[0]);
+    value = vfmaq_f32(vdupq_n_f32(c[1]), value, sq);
+    value = vfmaq_f32(vdupq_n_f32(-c[2]), value, sq);
+    value = vfmaq_f32(vdupq_n_f32(c[3]), value, sq);
+    value = vfmaq_f32(vdupq_n_f32(-c[4]), value, sq);
+    return vfmaq_f32(vdupq_n_f32(1.0f), value, sq);
+}
+
+inline Unk_SinCosValues Unk_SinCos(float32x4_t angles) {
+    float32x4_t turns = vmulq_f32(angles, vdupq_n_f32(nn::util::detail::Float1Divided2Pi));
+    float32x4_t half =
+        vbslq_f32(vcgeq_f32(turns, vdupq_n_f32(0.0f)), vdupq_n_f32(0.5f), vdupq_n_f32(-0.5f));
+    turns = vcvtq_f32_s32(vcvtq_s32_f32(vaddq_f32(turns, half)));
+    float32x4_t x = vfmsq_n_f32(angles, turns, nn::util::detail::Float2Pi);
+    uint32x4_t over = vcgtq_f32(x, vdupq_n_f32(nn::util::detail::FloatPiDivided2));
+    x = vbslq_f32(over, vsubq_f32(vdupq_n_f32(nn::util::detail::FloatPi), x), x);
+    float32x4_t sign = vbslq_f32(over, vdupq_n_f32(-1.0f), vdupq_n_f32(1.0f));
+    uint32x4_t under = vcltq_f32(x, vdupq_n_f32(-nn::util::detail::FloatPiDivided2));
+    x = vbslq_f32(under, vsubq_f32(vdupq_n_f32(-nn::util::detail::FloatPi), x), x);
+    sign = vbslq_f32(under, vdupq_n_f32(-1.0f), sign);
+    float32x4_t sq = vmulq_f32(x, x);
+    Unk_SinCosValues values;
+    values.sin = vmulq_f32(Unk_SinCosPolynomials(nn::util::detail::SinCoefficients, sq), x);
+    values.cos = vmulq_f32(Unk_SinCosPolynomials(nn::util::detail::CosCoefficients, sq), sign);
+    return values;
+}
+
+// The rows of a rotation around x, then y, then z.
+inline Unk_Rows Unk_RowsOfAngles(float32x4_t angles) {
+    Unk_SinCosValues of = Unk_SinCos(angles);
+    f32 sinY = vgetq_lane_f32(of.sin, 1);
+    f32 sinZ = vgetq_lane_f32(of.sin, 2);
+    f32 cosY = vgetq_lane_f32(of.cos, 1);
+    f32 cosZ = vgetq_lane_f32(of.cos, 2);
+    float32x4_t x = vmulq_f32(vcombine_f32(float32x2_t{cosY, cosY}, float32x2_t{-1.0f, 0.0f}),
+                              vcombine_f32(float32x2_t{cosZ, sinZ}, float32x2_t{sinY, 0.0f}));
+    float32x4_t along = vmulq_f32(vcombine_f32(float32x2_t{sinY, sinY}, float32x2_t{1.0f, 0.0f}),
+                                  vcombine_f32(float32x2_t{cosZ, sinZ}, float32x2_t{cosY, 0.0f}));
+    float32x4_t across = vcombine_f32(float32x2_t{sinZ, cosZ}, float32x2_t{0.0f, 0.0f});
+    float32x4_t y =
+        vmulq_f32(vmulq_laneq_f32(across, of.cos, 0), float32x4_t{-1.0f, 1.0f, 0.0f, 0.0f});
+    float32x4_t z =
+        vmulq_f32(vmulq_laneq_f32(across, of.sin, 0), float32x4_t{1.0f, -1.0f, 0.0f, 0.0f});
+    Unk_Rows rows;
+    rows.x = x;
+    rows.y = vaddq_f32(y, vmulq_laneq_f32(along, of.sin, 0));
+    rows.z = vaddq_f32(z, vmulq_laneq_f32(along, of.cos, 0));
+    return rows;
+}
+
+// Degrees as radians.
+inline float32x4_t Unk_RadiansOf(float32x4_t degrees) {
+    f32 scale = nn::util::detail::FloatPi / nn::util::detail::FloatDegree180;
+    f32 x = scale * vgetq_lane_f32(degrees, 0);
+    f32 y = scale * vgetq_lane_f32(degrees, 1);
+    f32 z = scale * vgetq_lane_f32(degrees, 2);
+    return vcombine_f32(float32x2_t{x, y}, float32x2_t{z, 0.0f});
+}

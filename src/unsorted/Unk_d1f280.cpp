@@ -6,6 +6,7 @@
 // types and names.
 #include <arm_neon.h>
 #include <types.h>
+#include "gflib3/Unk_SinCos.h"
 
 #include <new>
 struct Unk_239a418;
@@ -284,6 +285,46 @@ void Unk_d1f3d0(void* a0) {
         }
         Unk_Release(l3.field_0);
     }
+}
+
+// 0x7100d1f640
+bool Unk_d1f640(const s64& a0, f32 a1, bool a2) {
+    Unk_27d6158_Data_0* p0 = Unk_27d6158;
+    Unk_27d6158_Data_0_b0_0** p1 = p0->field_b0;
+    Unk_27d6158_Data_0_b0_0** p2 = p0->field_b8;
+    if (p1 == p2) {
+        return false;
+    }
+    Unk_27d6158_Data_0_b0_0** p3 = p1;
+    Unk_27d6158_Data_0_b0_0* p4;
+    for (;;) {
+        p4 = *p3;
+        if (p4->field_1a0 == *reinterpret_cast<u64*>(const_cast<s64*>(&a0)) && p4 != nullptr &&
+            !p4->vf17()) {
+            break;
+        }
+        if (p2 == p3 + 1) {
+            return false;
+        }
+        p3 = p3 + 1;
+    }
+    reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf2();
+    p4->field_a0 = Unk_RotationAbout(float32x4_t{0.0f, 1.0f, 0.0f, 0.0f}, a1);
+    p4->field_c0 = 1;
+    Unk_27d6158_Data_0_b0_0_208_0** p5 = p4->field_208;
+    Unk_27d6158_Data_0_b0_0_208_0** p6 = p4->field_210;
+    for (Unk_27d6158_Data_0_b0_0_208_0** p7 = p5; p7 != p6; ++p7) {
+        void* p9 = &(*p7)->field_50;
+        if (Unk_61a530<Unk_23e0920>(static_cast<Unk_239a498*>(p9))) {
+            Unk_c9e5f0(static_cast<u8*>(p9) - 0x50);
+            break;
+        }
+    }
+    if (a2) {
+        Unk_d1f3d0(Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(p4->vf2())));
+    }
+    reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf3();
+    return true;
 }
 
 // 0x7100d1f910

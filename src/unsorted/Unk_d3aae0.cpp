@@ -6,7 +6,132 @@
 // known.
 #include "unsorted/Unk_d3aae0.h"
 
+#include "gflib3/Unk_LockHandle.h"
+#include "gflib3/Unk_VectorMath.h"
+
+struct Unk_d3aae0_Local18_0_390;
+class Unk_23de150 : public Unk_239a418 {
+public:
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual float32x4_t vf47();
+
+    u8 _60[0x40];
+    float32x4_t field_a0;
+    float32x4_t field_b0;
+    u8 field_c0;
+    u8 _c1[0x2cf];
+    Unk_d3aae0_Local18_0_390* field_390;
+    u8 _398[0x8];
+    float32x4_t field_3a0;
+    float32x4_t field_3b0;
+    u8 _3c0[0x8];
+    f32 field_3c8;
+    u32 field_3cc;
+    u32 field_3d0;
+};
+PKMN_OFFSET_ASSERT(Unk_23de150, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_390, 0x390);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_3a0, 0x3a0);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_3b0, 0x3b0);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_3c8, 0x3c8);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_3cc, 0x3cc);
+PKMN_OFFSET_ASSERT(Unk_23de150, field_3d0, 0x3d0);
+struct Unk_d3aae0_Local18_0_390_a0 {
+    u64 _0[0x1a];
+    u32 field_d0;
+    u32 field_d4;
+};
+PKMN_OFFSET_ASSERT(Unk_d3aae0_Local18_0_390_a0, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_d3aae0_Local18_0_390_a0, field_d4, 0xd4);
+struct Unk_d3aae0_Local18_0_390 {
+    u64 _0[0x14];
+    Unk_d3aae0_Local18_0_390_a0* field_a0;
+};
+PKMN_OFFSET_ASSERT(Unk_d3aae0_Local18_0_390, field_a0, 0xa0);
+float32x4_t Unk_972c70(f32, f32, f32);
+
 // 0x7100d3b000: its key function (the D0; the thunks follow it)
 // 0x7100d3b050
 // 0x7100d3b0a0
 Unk_23e9aa8::~Unk_23e9aa8() {}
+
+// 0x7100d3aae0
+void Unk_23e9aa8::vf11() {
+    Unk_239a418_Handle* p0 = reinterpret_cast<Unk_239a418_Handle*>(field_58.m_ptr);
+    if (p0 == nullptr) {
+        return;
+    }
+    if (p0->field_54.load(std::memory_order_acquire) == 0) {
+        return;
+    }
+    Unk_239a418_Ref<Unk_23de150> l0 =
+        field_58.m_ptr != nullptr
+            ? Unk_Lock<Unk_23de150>(reinterpret_cast<Unk_239a418_Handle*>(field_58.m_ptr))
+            : Unk_239a418_Ref<Unk_23de150>();
+    Unk_23de150* p1 = l0.m_ptr;
+    Unk_23de150* p2;
+    float32x4_t v1;
+    if (field_ec == 0) {
+        float32x4_t v0 = p1->field_3b0;
+        p2 = p1;
+        v1 = v0;
+    } else {
+        float32x4_t r0 = p1->vf47();
+        Unk_23de150* p3 = l0.m_ptr;
+        p2 = p3;
+        v1 = r0 + p3->field_3b0;
+    }
+    float32x4_t v2 = p2->field_3a0;
+    float32x4_t v3 = v2 - v1;
+    p2->field_b0 = v2;
+    p2->field_c0 = 1;
+    Unk_Rows facing = Unk_RowsFacing(v3);
+    Unk_Rows turned = Unk_MultiplyRows(facing, Unk_RowsOf(Unk_972c70(0.0f, 0.0f, p2->field_3c8)));
+    Unk_23de150* p4 = l0.m_ptr;
+    p4->field_c0 = 1;
+    p4->field_a0 = Unk_RotationOf(turned);
+    p4->field_390->field_a0->field_d0 = p4->field_3cc;
+    p4->field_390->field_a0->field_d4 = p4->field_3d0;
+}
