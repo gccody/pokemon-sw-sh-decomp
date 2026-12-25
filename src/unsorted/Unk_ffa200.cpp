@@ -70,7 +70,7 @@ struct Unk_24ba4e0_Data_0_288 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_288, field_48, 0x48);
 Unk_ffa200_Local28 Unk_1052c20(Unk_240b460*);
-u16 Unk_1345d20(u64, void*, u8, u32);
+u16 Unk_1345d20(void*, void*, u8, u32);
 u8 Unk_6a0d40();
 void Unk_1345f00(void*, u16);
 extern void* Unk_27f0358;
@@ -91,7 +91,7 @@ bool Unk_ffa200() {
     Unk_239a418_Ref<Unk_24ba4e0_Data_0_288> p2(
         reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_288>&>(Unk_24ba4e0->field_288));
     const bool second = Unk_6a0d40() == 2;
-    u16 r0 = Unk_1345d20(reinterpret_cast<u64>(p2.m_ptr), p1.m_ptr->field_60, 3, second);
+    u16 r0 = Unk_1345d20(p2.m_ptr, p1.m_ptr->field_60, 3, second);
     bool v0;
     if (static_cast<u16>(~r0) != 0) {
         Unk_1345f00(p2.m_ptr, static_cast<u16>(r0));
