@@ -5119,6 +5119,9 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
             d.types.discard(nm)
         if self.shape.captured or HOLDS in self.helpers:
             d.raw["Unk_Captures"] = CAPTURES
+        if any(re.search(rf"\b{EMPTY}\b", t) for t in (*self.sig.params, *d.ext.values(), *(m for x in d.structs.values() for m in x.methods.values()))):
+            self.helpers.add(EMPTY)
+            d.types.discard(EMPTY)
         for nm in self.helpers:
             d.raw[nm] = HELPERS[nm]
         for nm in self.nodes:

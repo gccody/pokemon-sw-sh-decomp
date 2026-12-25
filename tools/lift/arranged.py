@@ -21,7 +21,7 @@ DECLARED = r"(?!return\b)[\w:]+(?:<[^\n;()]*>)?\*? (?:l\d+(?:\[\w+\])*|p\d+ = \w
 VPTRS = rf"new \({OBJECT}\) \w+(?:::\w+)*"
 VECTOR = rf"reinterpret_cast<Unk_Vector&>\({PLACE}\) = reinterpret_cast<Unk_Vector&>\(\*?{PLACE}\)"
 RUN = re.compile(rf"(?:^ +(?:{PLACE} = {VALUE}|{VPTRS}|{VECTOR}|memset\(&?{OBJECT}[\w.>-]*, 0, \w+(?:\(\w+\))?\)|{DECLARED});\n){{2,}}", re.M)
-MEMBER = re.compile(rf" *(?:memset\(|new \(|reinterpret_cast<Unk_Vector&>\(|\*reinterpret_cast<\w+\*+>\(reinterpret_cast<u8\*>\()?&?({OBJECT})(?:(?:\.|->)field_([0-9a-f]+)|\) \+ 0x([0-9a-f]+))?")
+MEMBER = re.compile(rf" *(?:memset\(|new \(|reinterpret_cast<Unk_Vector&>\(\*?|\*reinterpret_cast<\w+\*+>\(reinterpret_cast<u8\*>\()*&?({OBJECT})(?:(?:\.|->)field_([0-9a-f]+)|\) \+ 0x([0-9a-f]+))?")
 
 
 def statements(body: str) -> list[str]:
