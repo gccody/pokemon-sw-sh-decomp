@@ -7,6 +7,7 @@
 #include <memory>
 #include <unordered_map>
 #include <utility>
+#include <vector>
 
 #include <nn/os.h>
 
@@ -140,6 +141,10 @@ template <class T, class U>
 bool operator!=(const Unk_2771620_Allocator<T>& a, const Unk_2771620_Allocator<U>& b) {
     return !(a == b);
 }
+
+// gflib3's array: a vector whose memory comes from the current allocator.
+template <class T>
+class Unk_2771620_Array : public std::vector<T, Unk_2771620_Allocator<T>> {};
 
 // Allocates a T from `allocator` and constructs it with the allocator current.
 template <class T, class... Args>

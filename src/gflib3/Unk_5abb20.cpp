@@ -7,25 +7,10 @@
 
 #include <types.h>
 
-#include "gflib3/Unk_5ab480.h"
+#include "gflib3/Unk_2398480.h"
+#include "gflib3/Unk_2398808_Owner.h"
 #include "gflib3/Unk_5ac2f0.h"
 #include "unsorted/Unk_2771620.h"
-
-struct Unk_2398808_Owner;
-struct Unk_596e80;
-struct Unk_59f2f0;
-
-// The base (vtable 0x7102398490): its constructor is out of line, its
-// destructor empty.
-class Unk_2398480 {
-public:
-    Unk_2398480();
-    virtual ~Unk_2398480() {}
-    virtual void vf2() = 0;
-    virtual void vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg, f32 weight) = 0;
-    virtual void vf4(Unk_2398808_Owner* owner, f32 t) = 0;
-    virtual void vf5(Unk_2398808_Owner* owner, Unk_596e80* arg) = 0;
-};
 
 u8* Unk_596e80_getFieldc8Ptr(Unk_596e80* self);
 void Unk_59f2f0_call(const Unk_59f2f0* self, void* value, f32 weight);
@@ -57,45 +42,33 @@ struct Unk_2398808_State {
 PKMN_OFFSET_ASSERT(Unk_2398808_State, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_2398808_State, field_170, 0x170);
 
-struct Unk_2398808_Owner {
-    u8 _0[0x360];
-    Unk_2398808_State* field_360;
-};
-PKMN_OFFSET_ASSERT(Unk_2398808_Owner, field_360, 0x360);
-
 class Unk_2398808 : public Unk_2398480 {
 public:
     explicit Unk_2398808(Unk_2398808_Owner* owner);
     ~Unk_2398808() override;
-    void vf2() override;
+    void vf2(Unk_2398808_Owner* owner, void* mask) override;
     void vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg, f32 weight) override;
     void vf4(Unk_2398808_Owner* owner, f32 t) override;
     void vf5(Unk_2398808_Owner* owner, Unk_596e80* arg) override;
 
-    u8 field_8;
-    std::vector<Unk_5ab480, Unk_2771620_Allocator<Unk_5ab480>> field_10;
+    Unk_2398480_Values<Unk_5ab480> field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_2398808, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_2398808, field_10, 0x10);
 PKMN_SIZE_ASSERT(Unk_2398808, 0x40);
 
 // 0x71005abb20
-// NON_MATCHING: register allocation: this+0x10 stays in a callee-saved register
-// across the TLS call; the original recomputes it after the call.
-Unk_2398808::Unk_2398808(Unk_2398808_Owner* owner) : field_8(0) {
-    field_10.resize(static_cast<u32>(owner->field_360->field_68->field_260.size()));
+Unk_2398808::Unk_2398808(Unk_2398808_Owner* owner) {
+    field_8.field_8.resize(static_cast<u32>(owner->field_360->field_68->field_260.size()));
+}
+
+static inline Unk_5ab480 Unk_5abc00_Clear() {
+    return {1, 0.0f, 0.0f};
 }
 
 // 0x71005abc00
-// NON_MATCHING: the loop index: LSR makes it a 64-bit offset induction variable;
-// the original keeps the 32-bit counter (zero-extended, madd) each iteration.
-void Unk_2398808::vf2() {
-    for (u32 i = 0; static_cast<s32>(field_10.size()) > i; i++) {
-        Unk_5ab480& entry = field_10.at(i);
-        entry.field_4 = 0.0f;
-        entry.field_0 = 1;
-        entry.field_8 = 0.0f;
-    }
+void Unk_2398808::vf2(Unk_2398808_Owner* owner, void* mask) {
+    for (u32 i = 0; i < field_8.Size(); ++i)
+        field_8.At(i) = Unk_5abc00_Clear();
 }
 
 // 0x71005abc80
@@ -107,24 +80,24 @@ void Unk_2398808::vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg, f32 weigh
 void Unk_2398808::vf4(Unk_2398808_Owner* owner, f32 t) {
     if (t >= 0.999999f)
         return;
-    for (u32 i = 0; static_cast<s32>(field_10.size()) > i; i++) {
-        const bool idle = !(field_10.at(i).field_4 > 0.0f);
+    for (u32 i = 0; i < field_8.Size(); i++) {
+        const bool idle = !(field_8.At(i).field_4 > 0.0f);
         if (idle) {
             continue;
         }
         f32 value = owner->field_360->field_170[i * 3 + 1] ? 1.0f : 0.0f;
-        (field_10.at(i).*Unk_2398678[field_10.at(i).field_0])(1.0f - t, &value);
+        (field_8.At(i).*Unk_2398678[field_8.At(i).field_0])(1.0f - t, &value);
     }
 }
 
 // 0x71005abde0
 void Unk_2398808::vf5(Unk_2398808_Owner* owner, Unk_596e80* arg) {
     u8* set = Unk_596e80_getFieldc8Ptr(arg);
-    for (u32 i = 0; i < static_cast<u32>(field_10.size()); i++) {
+    for (u32 i = 0; i < field_8.Size(); i++) {
         if (Unk_5971f0(set, &owner->field_360->field_68->field_260[static_cast<s32>(i)].field_20)) {
             bool value = true;
-            if (field_10.at(i).field_4 > 0.0f)
-                value = field_10.at(i).field_8 > 0.5f;
+            if (field_8.At(i).field_4 > 0.0f)
+                value = field_8.At(i).field_8 > 0.5f;
             Unk_615c50(owner->field_360, i, value, 1);
         }
     }
