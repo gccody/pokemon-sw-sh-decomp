@@ -199,32 +199,3 @@ Unk_10f4660_Self* Unk_10f4660(void* a0, void* a1) {
     }
     return self;
 }
-
-// 0x71010f51d0
-void Unk_10f51d0(void* a0) {
-    Unk_10f51d0_Self* self = static_cast<Unk_10f51d0_Self*>(a0);
-    void* r0 = Unk_6a3240_getField98Ptr(static_cast<Unk_6a3240*>(Unk_2778be8));
-    u64 r1 = strlen(static_cast<const char*>(r0));
-    void* p0 = self->field_68;
-    void* p1;
-    if (static_cast<u32>(r1 + 1) != 0) {
-        if (p0 != nullptr) {
-            u32 v0 = self->field_70;
-            if (v0 != 0) {
-                self->field_60->vf3(p0, v0, 8);
-                self->field_68 = nullptr;
-                self->field_70 = 0;
-            }
-        }
-        self->field_70 = static_cast<u32>(r1 + 1);
-        void* r2 = self->field_60->vf2(r1 + 1 & 0xffffffff, 8);
-        self->field_68 = r2;
-        p1 = r2;
-    } else {
-        p1 = p0;
-    }
-    memcpy(p1, static_cast<const void*>(r0), r1 + 1);
-    Unk_6de0b0(self->field_78,
-               const_cast<char*>("https://v3-lp1.vp.n.srv.nintendo.net/v1/public_key"),
-               self->field_68, static_cast<u64>(self->field_70));
-}

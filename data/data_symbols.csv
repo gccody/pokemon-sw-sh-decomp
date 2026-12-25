@@ -638,6 +638,7 @@ Sword,Shield,Size,Name
 0x7101f2b030,0x7101f2b030,4,_ZZN12net_contents5trade6common13pokemon_trade16protocol_buffers43protobuf_AssignDesc_pokemon_5ftrade_2eprotoEvE16Pokemon_offsets_@pokemon_trade.pb
 0x7101f2b1cc,0x7101f2b1cc,4,_ZZN12net_contents5trade6common9sync_save16protocol_buffers42protobuf_AssignDesc_sync_5fcommand_2eprotoEvE20SyncCommand_offsets_@sync_command.pb
 0x7101f2b440,0x7101f2b440,,Unk_1f2b440
+0x7101f2b598,0x7101f2b598,,Unk_1f2b598
 0x7101f2b5f8,0x7101f2b5f8,,Unk_1f2b5f8
 0x7101f2b5fc,0x7101f2b5fc,,Unk_1f2b5fc
 0x7101f2d918,0x7101f2d918,,Unk_1f2d918
@@ -12601,6 +12602,7 @@ Sword,Shield,Size,Name
 0x71027e51d0,0x71027e51d0,,_ZGVZN11Unk_27e51c811Unk_GetTypeEvE4type
 0x71027e51dc,0x71027e51dc,,Unk_27e51dc
 0x71027e51fc,0x71027e51fc,,Unk_27e51fc
+0x71027e5216,0x71027e5216,,Unk_27e5216
 0x71027e5218,0x71027e5218,,_ZZ11Unk_110d7d0vE5table
 0x71027e5498,0x71027e5498,,_ZGVZ11Unk_110d7d0vE5table
 0x71027e54a0,0x71027e54a0,,_ZZ11Unk_110e340vE5table
