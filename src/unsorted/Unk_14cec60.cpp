@@ -7,8 +7,12 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23d3240_Parts.h"
+#include "unsorted/Unk_c6e010_Callable.h"
 
 struct Unk_14abe00_Parts;
+struct Unk_14d13a0_Bound;
+
+extern const u32 Unk_1f36288[] __attribute__((visibility("hidden")));
 
 // The parts a layout refers to, as these functions read them: two references.
 class Unk_14cec60_Object : public Unk_239a418 {
@@ -22,13 +26,46 @@ PKMN_OFFSET_ASSERT(Unk_14cec60_Object, field_2e8, 0x2e8);
 
 // Placeholders: the signatures are what the calls pass.
 void Unk_67d450(Unk_239a418* self, u64* key, Unk_239a418* text);
+void Unk_1314a80(void* self, u32 index, void* arg2, u8 arg3, u8 arg4);
 void Unk_14ab040(u64 self, const u64& pane, bool visible);
 void Unk_14ac040(Unk_14abe00_Parts* self, const u64& pane, Unk_239a418* text, u32 arg3);
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 pane, u32 arg2);
+void Unk_14bc060(void* self, void* value, u32 arg2, void* done);
+void Unk_14d13a0_call(Unk_14d13a0_Bound* bound, const u64* arg1);
+void Unk_14d13c0_update();
 void Unk_1315b90(void* self, u32 index, u32 number, u32 width, u32 arg4, u32 arg5);
 void Unk_13133a0(void* self, u32 index, void* arg2, u32 arg3, u32 arg4);
 
+struct Unk_14d1390_arg1 {
+    u8 _0[0x58];
+    bool field_58_0 : 1;
+};
+
+// An object and one of its member functions, as a callable stores them.
+struct Unk_14d13d0 {
+    void* field_0;
+    u64 field_8;
+    u64 field_10;
+};
+PKMN_SIZE_ASSERT(Unk_14d13d0, 0x18);
+
 namespace {
+
+// What a line's counted text shows.
+struct Unk_14cf290_Value {
+    u32 field_0;
+    u16 field_4 = 0;
+    u32 field_8 = 0;
+    u16 field_c = 0;
+    u64 field_10 = 0;
+    u32 field_18 = static_cast<u32>(-1);
+};
+
+// A callable, passed by value.
+template <class T>
+inline void* Unk_ByValue(T value) {
+    return &value;
+}
 
 struct Unk_14cec60_Self {
     Unk_239a418_Ref2<Unk_239a418> Text() const { return field_78.m_ptr->field_2e8; }
@@ -44,9 +81,14 @@ struct Unk_14cec60_Self {
     u8 _70[0x8];
     Unk_239a418_Ref<Unk_14cec60_Object> field_78;
     Unk_23d3240_Parts field_80;
-    u8 _e4[0x554 - 0xe4];
+    u8 _e4[0x110 - 0xe4];
+    u8 field_110[0x418];
+    Unk_14d1390_arg1* field_528;
+    u8 _530[0x24];
     u32 field_554;
 };
+PKMN_OFFSET_ASSERT(Unk_14cec60_Self, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_14cec60_Self, field_528, 0x528);
 PKMN_OFFSET_ASSERT(Unk_14cec60_Self, field_554, 0x554);
 
 // Reads a message of the panel's file.
@@ -62,6 +104,14 @@ inline void Unk_Set(Unk_14cec60_Object* self, const u64& pane, const u32& arg) {
 }
 
 }  // namespace
+
+// 0x71014cea80
+void Unk_14cea80(void* a0, void* a1, u8 a2, u8 a3) {
+    Unk_14cec60_Self* self = static_cast<Unk_14cec60_Self*>(a0);
+    Unk_Read(self->field_68, 0xe87e4e463c318d5f, self->Text().Get());
+    Unk_1314a80(self->Words().Get(), 0, *static_cast<void**>(a1), a2, a3);
+    Unk_Set(self->field_78.m_ptr, self->field_80.Pane("T_playername_01"), self->field_554);
+}
 
 // 0x71014cec60
 void Unk_14cec60(void* a0, u32 a1) {
@@ -85,6 +135,40 @@ void Unk_14cefc0(void* a0, void* a1, u8 a2) {
     self->Unk_SetVisible("T_number_01", a2 == 1);
 }
 
+// 0x71014d1390
+void Unk_14d1390_set(void* /*unused*/, Unk_14d1390_arg1* value) {
+    value->field_58_0 = true;
+}
+
+// 0x71014d13d0
+void Unk_14d13d0_set(const void* from, void* to) {
+    ::new (to) Unk_14d13d0(*static_cast<const Unk_14d13d0*>(from));
+}
+
+// 0x71014d13f0
+void Unk_14d13f0_set(void* from, void* to) {
+    ::new (to) Unk_14d13d0(*static_cast<const Unk_14d13d0*>(from));
+}
+
+// 0x71014cf290
+void Unk_14cf290(void* a0, u8 a1) {
+    Unk_14cec60_Self* self = static_cast<Unk_14cec60_Self*>(a0);
+    u32 value = a1 != 0xff ? Unk_1f36288[a1] : 0;
+    Unk_Read(self->field_68, 0x42f2875f8492255f, self->Text().Get());
+    Unk_Set(self->field_78.m_ptr, self->field_80.Pane("T_info_title_00"), self->Text().Get(),
+            self->field_554);
+    self->Unk_SetVisible("T_info_title_00", value != 0);
+    self->field_528->field_58_0 = false;
+    Unk_14cf290_Value shown;
+    shown.field_0 = value;
+    // Once it's shown: Unk_14d1390_set on the panel.
+    Unk_c6e010_Callable done(&Unk_14d13a0_call, &Unk_14d13c0_update, &Unk_14d13d0_set,
+                             &Unk_14d13f0_set,
+                             Unk_14d13d0{self, reinterpret_cast<u64>(&Unk_14d1390_set), 0});
+    if (value != 0)
+        Unk_14bc060(self->field_110, &shown, 2, Unk_ByValue(done));
+}
+
 // 0x71014cf610
 void Unk_14cf610(void* a0, u16 a1, u8 a2, u8 a3) {
     Unk_14cec60_Self* self = static_cast<Unk_14cec60_Self*>(a0);
@@ -99,7 +183,7 @@ void Unk_14cf610(void* a0, u16 a1, u8 a2, u8 a3) {
 }
 
 // 0x71014cfa60
-void Unk_14cfa60(void* a0, u16 a1) {
+void Unk_14cfa60(void* a0, u16 a1, u8) {
     Unk_14cec60_Self* self = static_cast<Unk_14cec60_Self*>(a0);
     if (a1 != 0xffff) {
         Unk_Read(self->field_68, 0x42f90f5f84977825, self->Text().Get());

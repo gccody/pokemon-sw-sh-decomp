@@ -41,6 +41,21 @@ public:
         ::new (static_cast<void*>(field_20)) T(object);
         field_0 = words;
     }
+    // From the four functions: `object` is moved in by `move`, which takes it
+    // as untyped (the call is through a cast: it's inlined late, after what
+    // reads the storage has been, and Unk_14cf290 shows that order).
+    template <class C, class D, class T>
+    Unk_c6e010_Callable(C call,
+                        D dispose,
+                        void (*copy)(const void* from, void* to),
+                        void (*move)(void* from, void* to),
+                        T object) {
+        reinterpret_cast<void (*)(T*, void*)>(move)(&object, field_20);
+        field_0.field_0 = reinterpret_cast<void*>(call);
+        field_0.field_8 = reinterpret_cast<void (*)(void*)>(dispose);
+        field_0.field_10 = copy;
+        field_0.field_18 = move;
+    }
     Unk_c6e010_Callable(const Unk_c6e010_Callable& other) {
         if (other.field_0.field_10 != nullptr) {
             other.field_0.field_10(other.field_20, field_20);

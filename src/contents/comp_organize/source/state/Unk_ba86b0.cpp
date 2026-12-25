@@ -2,8 +2,10 @@
 //
 // The other detail switches of Unk_23d3130's views (Unk_ba7ac0.h): each plays the layout's switch
 // for one of its six prefixes and hands panes on, with a key each (hashed names, their strings
-// aren't in the executable). Placeholder names: rename once the class is known.
+// aren't in the executable). Last, a derived class's switch, which also takes its two callables.
+// Placeholder names: rename once the class is known.
 #include "contents/comp_organize/source/state/Unk_ba7ac0.h"
+#include "unsorted/Unk_c6e010_Callable.h"
 
 // Placeholders: the signatures are what the calls pass.
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
@@ -12,6 +14,23 @@ struct Unk_ba75f0;
 void Unk_ba7530_call(const Unk_ba7530*, u32, void*);
 void Unk_ba75f0_call(const Unk_ba75f0*, u32, u32);
 void Unk_14ab040(u64, const u64&, bool);
+void Unk_badb70(void* self);
+
+namespace {
+
+struct Unk_bad910_Self : public Unk_23d3130 {
+    u8 _5e0[0x20];
+    Unk_c6e010_Callable field_600;
+    u8 _680[0x80];
+    Unk_c6e010_Callable field_700;
+    u8 _780[0x98];
+    u32 field_818;
+};
+PKMN_OFFSET_ASSERT(Unk_bad910_Self, field_600, 0x600);
+PKMN_OFFSET_ASSERT(Unk_bad910_Self, field_700, 0x700);
+PKMN_OFFSET_ASSERT(Unk_bad910_Self, field_818, 0x818);
+
+}  // namespace
 
 inline void Unk_ba8e00_Show(Unk_23d3130* self, const u64& pane, bool on) {
     Unk_14ab040(
@@ -212,4 +231,20 @@ void Unk_baad90(void* a0, u32 a1) {
             self->Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
         } break;
     }
+}
+
+// 0x7100bad910
+void Unk_bad910(void* a0, void* a1, void* a2, void* a3, void* a4) {
+    Unk_bad910_Self* self = static_cast<Unk_bad910_Self*>(a0);
+    self->field_818 = 1;
+    self->field_600 = *static_cast<const Unk_c6e010_Callable*>(a4);
+    self->field_700 = *static_cast<const Unk_c6e010_Callable*>(a3);
+    Unk_23d3240_Parts parts{};
+    Unk_e83930(&self->field_100, parts.Anime("switch"), 1.0f);
+    self->Unk_ba7750(*static_cast<const Unk_ba7540_Arg*>(a1),
+                     *static_cast<const Unk_ba7540_Arg*>(a2));
+    u64 pane = parts.Pane("T_co_date_00");
+    u64 name = 0x55891d39e75e3606;
+    self->Unk_ba7840(reinterpret_cast<u64>(&pane), &name);
+    Unk_badb70(self);
 }

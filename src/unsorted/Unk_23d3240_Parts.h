@@ -61,21 +61,48 @@ public:
 
     u64 Anime(const char* name) const {
         char str[100] = {};
-        if (field_0.field_0[0] != '\0')
-            snprintf(str, sizeof(str), "anime_%s_%s", field_0.field_0, name);
-        else
+        if (field_0.field_0[0] == '\0')
             snprintf(str, sizeof(str), "anime_%s", name);
+        else
+            snprintf(str, sizeof(str), "anime_%s_%s", field_0.field_0, name);
         return Unk_23d3240_Hash(str);
     }
 
     u64 Pane(const char* name) const {
         char str[100] = {};
-        if (field_0.field_0[0] != '\0')
-            snprintf(str, sizeof(str), "pane_%s_%s", field_0.field_0, name);
-        else
+        if (field_0.field_0[0] == '\0')
             snprintf(str, sizeof(str), "pane_%s", name);
+        else
+            snprintf(str, sizeof(str), "pane_%s_%s", field_0.field_0, name);
         return Unk_23d3240_Hash(str);
     }
 
     Unk_23d3240_Name field_0;
 };
+
+// A name with a number in it.
+inline Unk_23d3240_Name Unk_23d3240_Numbered(const char* format, u32 number) {
+    Unk_23d3240_Name name{};
+    snprintf(name.field_0, sizeof(name.field_0), format, number);
+    return name;
+}
+
+// The parts of a part: its prefix is "<prefix>_<name>", or the one there is
+// (none at all without either).
+inline Unk_23d3240_Parts Unk_23d3240_Sub(const Unk_23d3240_Parts& parent,
+                                         const Unk_23d3240_Name& name) {
+    char str[100] = {};
+    if (parent.field_0.field_0[0] != '\0') {
+        if (name.field_0[0] != '\0')
+            snprintf(str, sizeof(str), "%s_%s", parent.field_0.field_0, name.field_0);
+        else
+            snprintf(str, sizeof(str), "%s", parent.field_0.field_0);
+    } else {
+        if (name.field_0[0] == '\0')
+            return Unk_23d3240_Parts{};
+        snprintf(str, sizeof(str), "%s", name.field_0);
+    }
+    Unk_23d3240_Parts parts;
+    parts.field_0 = str;
+    return parts;
+}
