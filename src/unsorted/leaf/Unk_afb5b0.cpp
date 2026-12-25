@@ -12,15 +12,15 @@ struct Unk_afb5b0 {
 PKMN_OFFSET_ASSERT(Unk_afb5b0, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_afb5b0, field_80, 0x80);
 
-u64 Unk_ac4880(void*);
-void Unk_abc3e0();
+void* Unk_ac4880(void*);
+void Unk_abc3e0(void*);
 
 // 0x7100afb5b0
 void Unk_afb5b0_call(Unk_afb5b0* self) {
     self->field_68 = 0xdb3043b95cd0f137;
-    u64 r0 = Unk_ac4880(&self->field_80);
-    if (r0 != 0) {
-        Unk_abc3e0();
+    void* r0 = Unk_ac4880(&self->field_80);
+    if (r0 != nullptr) {
+        Unk_abc3e0(r0);
     }
 }
 

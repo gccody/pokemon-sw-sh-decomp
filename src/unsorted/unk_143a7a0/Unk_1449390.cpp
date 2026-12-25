@@ -19,6 +19,7 @@ class Unk_243c120 : public Unk_23f4660 {
 public:
     ~Unk_243c120() override;
     const Unk_239a418_Type* vf_type() override;
+    void Unk_1449290(bool value);
 
     u8 _5d0[0x628 - 0x5d0];
     Unk_239a418_Ref<Unk_239a418> field_628;
@@ -37,6 +38,23 @@ static_assert(sizeof(Unk_243c120) == 0x31d0, "Unk_243c120");
 static_assert(__builtin_offsetof(Unk_243c120, field_640) == 0x640, "Unk_243c120::field_640");
 static_assert(__builtin_offsetof(Unk_243c120, field_2e60) == 0x2e60, "Unk_243c120::field_2e60");
 static_assert(__builtin_offsetof(Unk_243c120, field_3198) == 0x3198, "Unk_243c120::field_3198");
+
+void Unk_14ab040(u64 parts, const u64& key, bool visible);
+
+// The parts of its layout.
+inline const Unk_239a418_Ref2<Unk_239a418>& Unk_PartsOf(const Unk_243c120* self) {
+    return reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418>&>(self->field_100._8[0x1b0 - 0x8]);
+}
+
+// 0x7101449290: shows its two panes, or not.
+void Unk_243c120::Unk_1449290(bool value) {
+    {
+        Unk_239a418_Ref2<Unk_239a418> parts(Unk_PartsOf(this));
+        Unk_14ab040(reinterpret_cast<u64>(parts.m_ptr), 0x14931ab191c23d9d, !value);
+    }
+    Unk_239a418_Ref2<Unk_239a418> parts(Unk_PartsOf(this));
+    Unk_14ab040(reinterpret_cast<u64>(parts.m_ptr), 0x2290c1214c31fbed, !value);
+}
 
 // 0x7101449390 (its D0 tail-calls it)
 Unk_243c120::~Unk_243c120() {}

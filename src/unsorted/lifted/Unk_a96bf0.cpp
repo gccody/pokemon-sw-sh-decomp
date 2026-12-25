@@ -167,7 +167,7 @@ void Unk_aaf5f0(u32, u32, void*, void*);
 void Unk_a93c70(void*, u32, bool);
 void Unk_13547b0(void*, u32);
 void Unk_14e6550(u64, void*, bool, bool);
-void Unk_aafb90_set(Unk_aafb90*, u32, u32, u8, u16);
+void Unk_aafb90_set(Unk_aafb90*, u32, u32, u8, u32);
 
 // 0x7100a96bf0
 void Unk_a96bf0(void* a0) {
