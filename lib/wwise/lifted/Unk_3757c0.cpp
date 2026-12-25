@@ -211,7 +211,7 @@ void Unk_341cd0_set(Unk_341cd0*, u32);
 void Unk_341cb0_set(Unk_341cb0*, bool);
 void Unk_341b70_set(Unk_341b70*, u32);
 bool Unk_3a4250(void*, void*);
-void Unk_39dd10(void*, u64, u64);
+void Unk_39dd10(void*, void*, u64);
 void Unk_3a40f0(void*, u64, void*);
 bool Unk_388a80(void*, void*);
 extern void* Unk_24bbbf8;
@@ -362,7 +362,7 @@ void Unk_381030(void* a0, void* a1, u64 a2, u16 a3, u8 a4, u8 a5) {
             } else {
                 u64 v2 = v0 & 0x10000;
                 if (p0->field_18 == 0) {
-                    Unk_39dd10(Unk_24bbbf8, reinterpret_cast<u64>(p1_->field_30), v0);
+                    Unk_39dd10(Unk_24bbbf8, p1_->field_30, v0);
                 }
                 Unk_381030_Arg1_38* p2 = p1_->field_38;
                 Unk_381030_S0 l0;
