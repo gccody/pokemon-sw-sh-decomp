@@ -75,9 +75,10 @@ void Unk_f2db00(void*, bool);
 void Unk_14e1a00(void*, bool);
 void Unk_f248d0_set(const Unk_f248d0*, bool);
 void Unk_f34b50(void*);
-void Unk_f35810(void*);
+struct Unk_f2a0d0_Stamps;
+void Unk_f35810(Unk_f2a0d0_Stamps*);
 void Unk_f2e130(void*, u32);
-void Unk_f25a90(void*, u32);
+void Unk_f25a90(void*, bool);
 void Unk_f34940(void*);
 extern u8 Unk_23fc908;
 extern Unk_24ba708_Data_0* Unk_24ba708;
@@ -126,7 +127,7 @@ void Unk_f35760(void* a0, void* a1) {
         }
     } else {
         Unk_23fc908 = 1;
-        Unk_f35810(Unk_24ba708->field_108);
+        Unk_f35810(reinterpret_cast<Unk_f2a0d0_Stamps*>(Unk_24ba708->field_108));
     }
     Unk_f2e130(p0->field_88, Unk_23fc908);
     Unk_f25a90(p0->field_88, Unk_23fc908 == 0);
@@ -146,7 +147,7 @@ void Unk_f35a90(void* a0, void* a1) {
         }
     } else {
         Unk_23fc908 = false;
-        Unk_f35810(Unk_24ba708->field_108);
+        Unk_f35810(reinterpret_cast<Unk_f2a0d0_Stamps*>(Unk_24ba708->field_108));
     }
     Unk_f2e130(p0->field_88, Unk_23fc908);
     Unk_f25a90(p0->field_88, Unk_23fc908 == 0);
