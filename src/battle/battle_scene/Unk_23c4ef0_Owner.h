@@ -19,6 +19,7 @@ struct Unk_23c4ef0_Light;
 class Unk_5cfaf0_Name;
 struct Unk_23c4ef0_Scene;
 struct Unk_23c4ef0_List;
+struct Unk_762fd0;
 
 // What the view system holds at +0x4e8.
 struct Unk_23c4ef0_Flags {
@@ -484,7 +485,7 @@ public:
     virtual void vf252();
     virtual void* vf253(u32 arg1);
     virtual void vf254();
-    virtual void vf255();
+    virtual const Unk_762fd0* vf255(u32 position);  // the Pokemon
     virtual void vf256();
     virtual void vf257();
     virtual void vf258();

@@ -50,6 +50,10 @@ struct Unk_14d5b10_Result1 {
     Unk_14d5b10_Result1_18* field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_14d5b10_Result1, field_18, 0x18);
+bool Unk_7ef2b0_call(void*);
+bool Unk_7ef630(void*);
+struct Unk_7ee6b0;
+u32 Unk_7ef6a0(const Unk_7ee6b0*);
 u32 Unk_765520(void*);
 u32 Unk_765ab0_call(const Unk_765ab0*);
 Unk_687a20_Result* Unk_687a20(void*, u64);
@@ -88,6 +92,47 @@ bool Unk_14d5b10(void* a0, void* a1, void* a2, bool a3, u32, u32) {
         }
     } else {
         index = 6;
+    }
+    if (self->field_68 == nullptr || self->field_68->field_170 == 0)
+        return true;
+    u64 key = Unk_2443ae8[index];
+    Unk_687a20_Result* r1 = Unk_687a20(self->field_170, key);
+    if (r1->vf7() != 0)
+        Unk_687a40(self->field_170, r1, reinterpret_cast<void*>(key));
+    p2_->vf11(0)->field_18->field_8 = r1;
+    Unk_687770(self->field_170);
+    return true;
+}
+
+// 0x71014d5ca0: the same of a Pokemon in battle.
+bool Unk_14d5ca0(void* a0, void* a1, void* a2, u32, u32) {
+    Unk_14d5b10_Self* self = static_cast<Unk_14d5b10_Self*>(a0);
+    Unk_14d5b10_Arg2* p2_ = static_cast<Unk_14d5b10_Arg2*>(a2);
+    u32 index;
+    if (Unk_7ef2b0_call(a1)) {
+        index = 6;
+    } else if (Unk_7ef630(a1)) {
+        index = 5;
+    } else {
+        switch (Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(a1))) {
+            case 1:
+                index = 0;
+                break;
+            case 2:
+                index = 1;
+                break;
+            case 3:
+                index = 2;
+                break;
+            case 4:
+                index = 3;
+                break;
+            case 5:
+                index = 4;
+                break;
+            default:
+                return false;
+        }
     }
     if (self->field_68 == nullptr || self->field_68->field_170 == 0)
         return true;
