@@ -21,6 +21,13 @@ public:
     Unk_11069b0_String(const char* str, size_t len) : Unk_112dd40(str, len) {}
     Unk_11069b0_String(const Unk_11069b0_String& other)
         : Unk_112dd40(other), field_18(other.field_18) {}
+    Unk_11069b0_String& operator=(const Unk_11069b0_String& other) = default;
+    // Lets go of its own reference before it takes the other's.
+    Unk_11069b0_String& operator=(Unk_11069b0_String&& other) {
+        Unk_112dd40::operator=(other);
+        field_18 = static_cast<Unk_239a418_Ref<Unk_239a418>&&>(other.field_18);
+        return *this;
+    }
 
     Unk_239a418_Ref<Unk_239a418> field_18;
 };

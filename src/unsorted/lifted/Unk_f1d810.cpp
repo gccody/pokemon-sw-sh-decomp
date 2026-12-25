@@ -5,6 +5,9 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_1106320.h"
+#include "unsorted/Unk_add740_Callable.h"
+
 struct Unk_239a418_Allocator;
 namespace nn {
 namespace os {
@@ -302,9 +305,9 @@ void Unk_f1d810(void* a0) {
 }
 
 // 0x7100f1d9b0
-Unk_f1d9b0_Local80_20* Unk_f1d9b0(void* a0, void* a1, u32 a2, void* a3) {
-    Unk_f1d9b0_Arg1* p1_ = static_cast<Unk_f1d9b0_Arg1*>(a1);
-    Unk_f1d9b0_Arg3* p3_ = static_cast<Unk_f1d9b0_Arg3*>(a3);
+Unk_f1d9b0_Local80_20* Unk_f1d9b0(void* a0, Unk_11069b0_String a1, u32 a2, Unk_add740_Callable a3) {
+    Unk_f1d9b0_Arg1* p1_ = reinterpret_cast<Unk_f1d9b0_Arg1*>(&a1);
+    Unk_f1d9b0_Arg3* p3_ = reinterpret_cast<Unk_f1d9b0_Arg3*>(&a3);
     Unk_f1d9b0_Local80 l0;
     l0.field_0 = nullptr;
     l0.field_8 = 0xcbf29ce484222645;

@@ -27,6 +27,8 @@ Unk_239a418_Ref<Unk_239a418> Unk_97dfd0(void*);
 struct Unk_11061e0;
 struct Unk_11061e0_arg1;
 void Unk_11061e0_set(Unk_11061e0*, const Unk_11061e0_arg1*);
+bool Unk_1106220(void*);
+void Unk_97f790(void*, u32);
 
 void* Unk_a66220(void*) __attribute__((visibility("hidden")));
 void Unk_a66290_update() __attribute__((visibility("hidden")));
@@ -384,5 +386,79 @@ void Unk_a5d720(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
             Unk_a662c0(&maker, owner->field_d8, &callable, &frames));
         Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
         list.m_ptr->Unk_142a660(object, 0x40);
+    }
+}
+
+// The motion a command asks for by number.
+static inline u32 Unk_a3fb50_Motion(s32 type) {
+    switch (type) {
+        case 0:
+            return 1;
+        case 1:
+            return 2;
+        case 2:
+            return 3;
+        case 6:
+            return 1;
+        case 7:
+            return 14;
+        case 8:
+            return 4;
+        case 9:
+            return 5;
+        case 10:
+            return 6;
+        case 11:
+            return 7;
+        case 12:
+            return 8;
+        case 13:
+            return 9;
+        case 14:
+            return 10;
+        case 15:
+            return 11;
+        case 16:
+            return 12;
+        case 17:
+            return 13;
+        default:
+            return 15;
+    }
+}
+
+// 0x7100a3fb50
+void Unk_a3fb50(void* seq, Unk_23c4ef0_Owner* owner, const u64*) {
+    s32 id;
+    s32 type;
+    Unk_23c4ef0_ReadS32(seq, &id);
+    Unk_23c4ef0_ReadS32(seq, &type);
+    s32 count = 1;
+    if (id == 1)
+        count = owner->Unk_9526f0(true);
+    for (s32 i = 0; i < count; i++) {
+        u32 pos = owner->Unk_952670(id, i);
+        if (pos == 0xff)
+            continue;
+        Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = owner->field_548[pos];
+        if (type >= 30) {
+            Unk_11061e0_Copy motions(poke.m_ptr->field_530);
+            if (Unk_1106220(&motions)) {
+                if (owner->field_1754 == motions.Get().Unk_11063e0("spWazaNo").Unk_11065b0(0) &&
+                    motions.Get().Unk_11063e0("spWazaNo").Unk_11065b0(0) != 0) {
+                    type = motions.Get().Unk_11063e0("spMotType").Unk_11065b0(0) + 8;
+                } else {
+                    const s32 index = type - 30;
+                    type = motions.Get()
+                               .Unk_11063e0("motTypeArray")
+                               .Unk_1106320(index)
+                               .Unk_11065b0(0) +
+                           8;
+                }
+            } else {
+                type = 8;
+            }
+        }
+        Unk_97f790(poke.m_ptr, Unk_a3fb50_Motion(type));
     }
 }
