@@ -43,20 +43,21 @@ struct Unk_16aa1b0_Ring {
     // The packets, and how far their two users are.
     struct Pool {
         struct User {
+            explicit User(Pool* pool) : m_Pool(pool), field_0(-1), field_4(-1), field_8(0) {}
+
+            Pool* m_Pool;
             volatile s32 field_0;
             volatile s32 field_4;
             volatile s32 field_8;
         };
 
+        Pool();
         Unk_16aa1b0_Packet* Unk_At(u32 i) const { return i < field_0 ? &field_8[static_cast<s32>(i)] : nullptr; }
 
         u32 field_0;
         Unk_16aa1b0_Packet* field_8;
-        u8 _10[8];
-        User field_18;
-        u8 _24[0xc];
-        User field_30;
-        u8 _3c[4];
+        User field_10;
+        User field_28;
         s32 field_40;
     };
 
