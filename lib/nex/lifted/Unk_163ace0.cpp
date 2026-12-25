@@ -9,6 +9,7 @@
 
 struct Unk_15c9350;
 struct Unk_163b070_arg1;
+namespace nn { namespace nex { class ByteStream; class ProtocolCallContext; } }
 namespace nn { namespace nex { struct Message; } }
 namespace nn { namespace nex { struct StepSequenceJob; } }
 template <class T>
@@ -186,7 +187,7 @@ struct Unk_163e130_Self_c0_78_20 {
     Unk_163e130_Self_c0_78_20_50* field_50;
 };
 PKMN_OFFSET_ASSERT(Unk_163e130_Self_c0_78_20, field_50, 0x50);
-void Unk_16373e0(void*, void*, u64, u64, u64, u64, u64);
+bool Unk_16373e0(nn::nex::ProtocolCallContext*, nn::nex::ByteStream*, void*, const u64*, const u64*, void*, void*);
 namespace nn {
 namespace nex {
 class CallContext {
@@ -213,7 +214,7 @@ void Unk_163ace0(void* a0) {
         void* p2 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_b8;
         void* p3 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_188;
         static_cast<nn::nex::StepSequenceJob*>(a0)->field_150 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_a8->field_20->field_40;
-        Unk_16373e0(static_cast<nn::nex::StepSequenceJob*>(a0)->field_c8, &l0, reinterpret_cast<u64>(p0), reinterpret_cast<u64>(p1), reinterpret_cast<u64>(p2), reinterpret_cast<u64>(p3), 0);
+        Unk_16373e0(reinterpret_cast<nn::nex::ProtocolCallContext*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_c8), reinterpret_cast<nn::nex::ByteStream*>(&l0), reinterpret_cast<void*>(p0), static_cast<const u64*>(p1), static_cast<const u64*>(p2), p3, nullptr);
         Unk_163ace0_Locald0 l1;
         l1.field_0 = static_cast<nn::nex::StepSequenceJob*>(a0);
         reinterpret_cast<nn::nex::CallContext*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_c8)->Unk_15ca030(reinterpret_cast<void*>(&Unk_163b070_call), *reinterpret_cast<void* const*>(&l1), false);

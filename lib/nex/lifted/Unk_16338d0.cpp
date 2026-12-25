@@ -141,17 +141,6 @@ struct Unk_1638870_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_1638870_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1638870_Arg1, field_8, 0x8);
-struct Unk_1638d00_Self {
-    u64 _0[0x3];
-    u8 field_18[0x38];
-    u8 field_50[0x78];
-    u8 field_c8[0x28];
-    u8 field_f0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1638d00_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_1638d00_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_1638d00_Self, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_1638d00_Self, field_f0, 0xf0);
 struct nn::nex::String {
     void Unk_15bc310();
 };
@@ -161,22 +150,6 @@ struct nn::nex::StationURL {
 struct nn::nex::Buffer {
     ~Buffer();
 };
-struct Unk_24551c8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_24551c8() {}
-};
-struct Unk_1638d70_Self {
-    u64 _0[0x3];
-    u8 field_18[0x38];
-    u8 field_50[0x78];
-    u8 field_c8[0x28];
-    u8 field_f0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1638d70_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_1638d70_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_1638d70_Self, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_1638d70_Self, field_f0, 0xf0);
 struct Unk_1638e40_Self_40;
 struct Unk_1638e40_Self {
     u64 _0[0x2];
@@ -416,32 +389,6 @@ void Unk_1638870(u64 a0, void* a1) {
     Unk_1638870(a0, p1_->field_0);
     Unk_1638870(a0, p1_->field_8);
     Unk_15b9390(p1_);
-}
-
-// 0x7101638d00
-void Unk_1638d00(void* a0) {
-    Unk_1638d00_Self* self = static_cast<Unk_1638d00_Self*>(a0);
-    new (self) Unk_24551c8;
-    new (reinterpret_cast<u8*>(self) + 0xf0) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_f0)->Unk_15bc310();
-    new (reinterpret_cast<u8*>(self) + 0xc8) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_c8)->Unk_15bc310();
-    reinterpret_cast<nn::nex::StationURL*>(self->field_50)->~StationURL();
-    reinterpret_cast<nn::nex::Buffer*>(self->field_18)->~Buffer();
-    Unk_15b6e10(self);
-}
-
-// 0x7101638d70
-void Unk_1638d70(void* a0) {
-    Unk_1638d70_Self* self = static_cast<Unk_1638d70_Self*>(a0);
-    new (self) Unk_24551c8;
-    new (reinterpret_cast<u8*>(self) + 0xf0) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_f0)->Unk_15bc310();
-    new (reinterpret_cast<u8*>(self) + 0xc8) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_c8)->Unk_15bc310();
-    reinterpret_cast<nn::nex::StationURL*>(self->field_50)->~StationURL();
-    reinterpret_cast<nn::nex::Buffer*>(self->field_18)->~Buffer();
-    Unk_15b6e10(self);
 }
 
 // 0x7101638e40
