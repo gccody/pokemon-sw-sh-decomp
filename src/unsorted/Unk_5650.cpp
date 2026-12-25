@@ -170,7 +170,8 @@ void Unk_e88360(void* self);
 void Unk_e89880(void* self);
 
 // The base class's (Unk_239a068's) vf3 and vf8.
-void Unk_5dfda0(void* self);
+struct Unk_5dfda0_Self;
+void Unk_5dfda0(Unk_5dfda0_Self* self);
 void Unk_5df950(void* self);
 
 // What 0x7100005ab0 gives Unk_24ba728's object: constructed out of line,
@@ -291,7 +292,7 @@ void Unk_59c0(Unk_236d258_Self* self) {
 // 0x7100005990
 void Unk_5990(Unk_236d258_Self* self) {
     Unk_59c0(self);
-    Unk_5dfda0(self);
+    Unk_5dfda0(reinterpret_cast<Unk_5dfda0_Self*>(self));
 }
 
 // 0x7100005ab0
