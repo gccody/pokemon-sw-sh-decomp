@@ -4,8 +4,6 @@
 #include <types.h>
 
 struct Unk_66efd0;
-struct Unk_765a90;
-struct Unk_765ae0;
 struct Unk_7847d0;
 struct Unk_8e1ef0_Manager;
 template <typename>
@@ -186,10 +184,6 @@ bool Unk_767950(void*, u32);
 void Unk_7628f0(void*);
 void Unk_762890(void*);
 void Unk_d839d0(u64, u64, u32);
-bool Unk_765670(void*);
-u32 Unk_765ae0_call(const Unk_765ae0*, u8);
-u32 Unk_765b70(u64, u32);
-bool Unk_765a90_call(const Unk_765a90*);
 
 // 0x71013e7ef0
 u64 Unk_13e7ef0(void* a0, void* a1) {
@@ -320,29 +314,4 @@ u64 Unk_13e8f50(void* a0, void* a1) {
     }
     reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf3();
     return v3;
-}
-
-// 0x71013ea640
-bool Unk_13ea640(void* a0) {
-    void** self = static_cast<void**>(a0);
-    if (!Unk_765670(*self)) {
-        return true;
-    }
-    u32 r0 = Unk_765ae0_call(static_cast<const Unk_765ae0*>(*self), 0);
-    if (r0 != Unk_765b70(reinterpret_cast<u64>(*self), 0)) {
-        return true;
-    }
-    u32 r1 = Unk_765ae0_call(static_cast<const Unk_765ae0*>(*self), 1);
-    if (r1 != Unk_765b70(reinterpret_cast<u64>(*self), 1)) {
-        return true;
-    }
-    u32 r2 = Unk_765ae0_call(static_cast<const Unk_765ae0*>(*self), 2);
-    if (r2 != Unk_765b70(reinterpret_cast<u64>(*self), 2)) {
-        return true;
-    }
-    u32 r3 = Unk_765ae0_call(static_cast<const Unk_765ae0*>(*self), 3);
-    if (r3 != Unk_765b70(reinterpret_cast<u64>(*self), 3)) {
-        return true;
-    }
-    return Unk_765a90_call(static_cast<const Unk_765a90*>(*self));
 }

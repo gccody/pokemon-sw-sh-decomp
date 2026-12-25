@@ -11,12 +11,13 @@
 struct Unk_13736e0_Entry {
     u8 field_0;
     u8 _1[0x7];
-    u32 field_8;
-    u8 _c[0xc];
-    u8 field_18;
+    s64 field_8;  // when it was started
+    u8 _10[0x8];
+    u8 field_18;  // how many hours it takes
     bool field_19;
     u8 _1a[0x16];
 };
+PKMN_OFFSET_ASSERT(Unk_13736e0_Entry, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_13736e0_Entry, field_19, 0x19);
 PKMN_SIZE_ASSERT(Unk_13736e0_Entry, 0x30);
 
@@ -38,6 +39,8 @@ class Unk_1298270_Jobs {
 public:
     // 0x7101298270
     void Unk_1298270(bool sort);
+    // 0x71012996a0: marks the jobs whose time is over as done; how many.
+    u32 Unk_12996a0(bool sort);
 
     // The job table's fields, by index (src/unsorted/Unk_129e3b0.cpp).
     s32 Unk_129e3b0(s32 index);                 // required_job

@@ -26,7 +26,7 @@ u32 Unk_130ffe0_get(const Unk_130ffe0* self) {
 }
 
 // 0x7101310140
-void Unk_1310140() {}
+void Unk_1310140(void*) {}
 
 struct Unk_1310150 {
     u8 _0[0x60];

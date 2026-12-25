@@ -12,31 +12,39 @@
 // A name that keeps its string object's reference when assigned: what the
 // node's sound is.
 struct Unk_24450e8_Name {
+    explicit Unk_24450e8_Name(const Unk_5cfad0_Literal& name) : field_0(name.Unk_5cfad0()) {}
+
     Unk_24450e8_Name& operator=(const Unk_5cfaf0_Name& other) {
-        field_0 = other.field_0;
-        field_8 = other.field_8;
-        field_10 = other.field_10;
+        field_0.field_0 = other.field_0;
+        field_0.field_8 = other.field_8;
+        field_0.field_10 = other.field_10;
         Unk_2399470* string = other.field_18;
         if (string)
             static_cast<Unk_239a4f8*>(string)->vf3();
-        Unk_2399470* old = field_18;
-        field_18 = string;
+        Unk_2399470* old = field_0.field_18;
+        field_0.field_18 = string;
         if (old)
             static_cast<Unk_239a4f8*>(old)->vf4();
         return *this;
     }
 
-    u64 field_0;
-    const char* field_8;
-    u64 field_10;
-    Unk_2399470* field_18;
+    Unk_5cfaf0_Name field_0;
 };
 static_assert(sizeof(Unk_24450e8_Name) == 0x20, "Unk_24450e8_Name");
 
-// A UI node (vtable 0x71024450e8), 0x2d0 bytes: three callables (+0x130,
-// +0x1b0, +0x230) and a sound's name (+0x2b0). Its constructor is
+// A kind of node (vtable 0x7102444b48): three functions more than their base's. It has no
+// constructor of its own.
+class Unk_2444b38 : public Unk_2444570 {
+public:
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+};
+
+// A UI node (vtable 0x71024450e8), 0x2d0 bytes: four callables (+0xb0,
+// +0x130, +0x1b0, +0x230) and a sound's name (+0x2b0). Its constructor is
 // 0x71014ec620.
-class Unk_24450e8 : public Unk_2444570 {
+class Unk_24450e8 : public Unk_2444b38 {
 public:
     Unk_24450e8();
     ~Unk_24450e8() override;
@@ -49,9 +57,15 @@ public:
     void vf22() override;
     void vf23() override;
 
-    u8 _a0[0xa8 - 0xa0];
+    bool field_a0 = false;
+    bool field_a1 = true;
+    bool field_a2 = false;
+    bool field_a3;
+    bool field_a4;
+    bool field_a5;
+    bool field_a6;
     u64 field_a8;
-    u8 _b0[0x130 - 0xb0];
+    Unk_add740_Callable field_b0;
     Unk_add740_Callable field_130;
     Unk_add740_Callable field_1b0;
     Unk_add740_Callable field_230;
