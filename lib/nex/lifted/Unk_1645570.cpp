@@ -130,7 +130,11 @@ struct Unk_244dbc8 {
     virtual void vf1();
     Unk_244dbc8() {}
 };
-void Unk_15cbc00(void*, void*, u32, void*);
+struct Unk_15cbc00_Connection;
+struct Unk_15bbc10;
+struct Unk_15c90e0_Registry {
+    void Unk_15cbc00(Unk_15cbc00_Connection* connection, u32 callId, const Unk_15bbc10& result);
+};
 void Unk_1645730(void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
@@ -192,7 +196,7 @@ Unk_24557b8::Unk_24557b8(u32 a0, u64 a1, void* a2) {
         if (p0 != nullptr) {
             void* p1 = Unk_GetInstance<Unk_1645570_S1, 0x28>()->field_10->field_18;
             new (&l0) Unk_15bbc10(0x80010004);
-            Unk_15cbc00(p1, p0, 0, &l0);
+            static_cast<Unk_15c90e0_Registry*>(p1)->Unk_15cbc00(static_cast<Unk_15cbc00_Connection*>(p0), 0, l0);
         }
     }
     new (&l0) Unk_244dbc8;

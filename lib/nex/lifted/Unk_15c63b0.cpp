@@ -23,27 +23,7 @@ template <> struct std::__1::vector<u8, nn::nex::MemAllocator<u8>> {
     template <class T0> typename enable_if<__is_forward_iterator<T0>::value && is_constructible<u8, typename iterator_traits<T0>::reference>::value, void>::type assign(T0, T0);
 };
 struct Unk_15c5cf0_Arg1;
-struct Unk_15c5cf0_Self {
-    u64 _0[0x5];
-    u64 field_28;
-    u8 field_30[0x10];
-    u32 field_40;
-    u8 _44[0x20];
-    u32 field_64;
-    u8 _68[0x88];
-    Unk_15c5cf0_Arg1* field_f0;
-};
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_Self, field_64, 0x64);
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_Self, field_f0, 0xf0);
 struct Unk_15c5cf0_S3;
-struct Unk_15c5cf0_S0 {
-    u64 _0[0xa];
-    Unk_15c5cf0_S3* field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_S0, field_50, 0x50);
 struct Unk_15c5cf0_S3 {
     u64 _0[0x4];
     u32 field_20;
@@ -52,16 +32,6 @@ struct Unk_15c5cf0_S3 {
 };
 PKMN_OFFSET_ASSERT(Unk_15c5cf0_S3, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_15c5cf0_S3, field_28, 0x28);
-struct Unk_15c5cf0_S1 {
-    u64 _0[0x3];
-    Unk_15c5cf0_S0* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_S1, field_18, 0x18);
-struct Unk_15c5cf0_S2 {
-    u64 _0[0x2];
-    Unk_15c5cf0_S1* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_15c5cf0_S2, field_10, 0x10);
 struct Unk_15c5cf0_Arg1 {
     u64 _0[0x2];
     void* field_10;
@@ -69,10 +39,6 @@ struct Unk_15c5cf0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_15c5cf0_Arg1, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_15c5cf0_Arg1, field_18, 0x18);
-struct Unk_15bbc10 {
-    Unk_15bbc10(const u32&);
-    u64 _0[0x3];
-};
 struct nn::nex::KeyedChecksumAlgorithm {
     virtual void vf0();
     virtual void vf1();
@@ -177,7 +143,6 @@ struct Unk_15d1bd0_S3 {
 };
 PKMN_OFFSET_ASSERT(Unk_15d1bd0_S3, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_15d1bd0_S3, field_60, 0x60);
-void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -208,42 +173,6 @@ inline T* Unk_GetInstance() {
         }
     }
     return *reinterpret_cast<T**>(slot);
-}
-
-// 0x71015c5cf0
-void Unk_15c5cf0(void* a0, void* a1) {
-    Unk_15c5cf0_Self* self = static_cast<Unk_15c5cf0_Self*>(a0);
-    Unk_15c5cf0_Arg1* p1_ = static_cast<Unk_15c5cf0_Arg1*>(a1);
-    Unk_15c5cf0_S0* p0 = Unk_GetInstance<Unk_15c5cf0_S2, 0x28>()->field_10->field_18;
-    u32 v0 = self->field_64;
-    Unk_15c5cf0_S3* p1 = p0->field_50;
-    if (p1 != nullptr) {
-        Unk_15c5cf0_S3* p2 = p1;
-        Unk_15c5cf0_S3* p3 = reinterpret_cast<Unk_15c5cf0_S3*>(&p0->field_50);
-        do {
-            u32 v1 = p2->field_20;
-            Unk_15c5cf0_S3* p4 = v1 < v0 ? p3 : p2;
-            Unk_15c5cf0_S3* p5 = reinterpret_cast<Unk_15c5cf0_S3*>(reinterpret_cast<u64*>(p2)[v1 < v0]);
-            p2 = p5;
-            p3 = p4;
-        } while (p2 != nullptr);
-        if (p3 != reinterpret_cast<Unk_15c5cf0_S3*>(&p0->field_50) && p3->field_20 <= v0) {
-            void* p6 = p3->field_28;
-            if (p6 != nullptr) {
-                Unk_15c5cf0_Arg1* p7 = self->field_f0;
-                if (p7 != p1_) {
-                    reinterpret_cast<std::__1::vector<u8, nn::nex::MemAllocator<u8>>*>(&p7->field_10)->assign<u8*>(static_cast<u8*>(p1_->field_10), static_cast<u8*>(p1_->field_18));
-                }
-                Unk_15c95d0(static_cast<nn::nex::CallContext*>(p6), 2, Unk_15bbc10(0x10001), true);
-            }
-        }
-    }
-    self->field_40 = 5;
-    u64 v2 = self->field_28;
-    if (v2 == 0) {
-        return;
-    }
-    reinterpret_cast<void (*)(void*, void*)>(v2)(self, self->field_30);
 }
 
 // 0x71015c63b0

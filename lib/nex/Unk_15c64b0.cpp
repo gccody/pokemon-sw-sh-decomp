@@ -14,7 +14,7 @@ bool MD5Checksum::vf2(const Buffer& in, Buffer* out) {
     Unk_15c64b0_Md5Context context;
     context.Update(in.m_data + in.m_offset, in.m_size);
     context.Final();
-    Unk_15c3ee0(reinterpret_cast<u64>(out), context.m_digest, 0x10, -1);
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(out), context.m_digest, 0x10, -1);
     return true;
 }
 
@@ -87,7 +87,7 @@ bool MD5ChecksumWithKey::vf2(const Buffer& in, Buffer* out) {
         context.Update(m_key.m_data.empty() ? nullptr : key, keyLength);
     }
     context.Final();
-    Unk_15c3ee0(reinterpret_cast<u64>(out), context.m_digest, 0x10, -1);
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(out), context.m_digest, 0x10, -1);
     return true;
 }
 

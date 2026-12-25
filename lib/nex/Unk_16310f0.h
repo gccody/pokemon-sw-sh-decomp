@@ -60,10 +60,6 @@ public:
     HMACChecksum();
     // 0x71015c40b0
     ~HMACChecksum() override;
-    // 0x71015c4620: appends the buffer's checksum to it.
-    bool Unk_15c4620(Buffer* buffer);
-    // 0x71015c47c0: whether the buffer ends with its checksum, which it takes off.
-    bool Unk_15c47c0(Buffer* buffer);
 
     u8 _50[0x88];
 };

@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+namespace nn { namespace nex { class Buffer; } }
 #include <new>
 #include <types.h>
 
@@ -139,7 +140,7 @@ struct Unk_15df3a0_S0 {
 };
 void Unk_15b6e10(void*);
 void Unk_15ece10(void*, u32, u8);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 Unk_15df3a0_S0 Unk_15ea440(void*, u64, u64);
 extern u8 Unk_1f3c13f __attribute__((visibility("hidden")));
 void Unk_15ea560(void*, u64, u64);
@@ -176,7 +177,7 @@ Unk_15de370_Self_10* Unk_15de370(void* a0) {
     l0.field_1 = v1 >> 8;
     l0.field_2 = v1 >> 0x10;
     l0.field_3 = v1 >> 0x18;
-    Unk_15c3ee0(reinterpret_cast<u64>(static_cast<nn::nex::ByteStream*>(a0)->field_10), &l0, 4, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(static_cast<nn::nex::ByteStream*>(a0)->field_10), &l0, 4, static_cast<u64>(-1));
     static_cast<nn::nex::ByteStream*>(a0)->Unk_15c8aa0(v0);
     return static_cast<nn::nex::ByteStream*>(a0)->field_10;
 }

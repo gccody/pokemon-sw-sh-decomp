@@ -20,7 +20,7 @@ public:
     ~HMACChecksum() override;
     bool vf2(const Buffer& in, Buffer* out) override;
     bool vf3(const void* const* data, const size_t* sizes, size_t count, Unk_15c6560_Digest* out) override;
-    u32 vf4() override;
+    bool vf4() override;
     u32 vf6(const void* const* data, const size_t* sizes, size_t count) override;
     u8 vf7() override;
 
@@ -109,7 +109,7 @@ void Unk_15a0eb0(const nn::nex::String& text) {
     nn::nex::Buffer out(algorithm.vf7(), 0);
     {
         Unk_15ba6a0_Text copy(text);
-        Unk_15c3ee0(reinterpret_cast<u64>(&in), copy.m_text, Unk_15bca70(&text), static_cast<u64>(-1));
+        Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&in), copy.m_text, Unk_15bca70(&text), static_cast<u64>(-1));
     }
     algorithm.vf2(in, &out);
     Unk_SetKey(Unk_27f22d8, out);

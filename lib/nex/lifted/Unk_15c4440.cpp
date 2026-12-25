@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+namespace nn { namespace nex { class Buffer; } }
 
 namespace nn { namespace crypto { namespace detail { struct Md5Impl; } } }
 struct nn::crypto::detail::Md5Impl {
@@ -33,7 +34,7 @@ struct Unk_15c44e0_Arg4 {
 };
 PKMN_OFFSET_ASSERT(Unk_15c44e0_Arg4, field_10, 0x10);
 void Unk_15c4310(void*, void*, void*, u64, void*);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
 // 0x71015c4440
@@ -48,7 +49,7 @@ bool Unk_15c4440(u64 a0, void* a1, u64 a2) {
     u64 l2;
     l2 = p1_->field_18;
     Unk_15c4310(reinterpret_cast<void*>(a0), &l1, &l2, 1, &l0);
-    Unk_15c3ee0(a2, l0.field_60, 0x10, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(a2), l0.field_60, 0x10, static_cast<u64>(-1));
     return true;
 }
 

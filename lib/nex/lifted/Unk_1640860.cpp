@@ -148,7 +148,11 @@ struct Unk_16410c0_Self_68 {
 PKMN_OFFSET_ASSERT(Unk_16410c0_Self_68, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_16410c0_Self_68, field_c, 0xc);
 Unk_1640860_Local58 Unk_15d91f0(u32);
-void Unk_15cbc00(void*, void*, u32, void*);
+struct Unk_15cbc00_Connection;
+struct Unk_15bbc10;
+struct Unk_15c90e0_Registry {
+    void Unk_15cbc00(Unk_15cbc00_Connection* connection, u32 callId, const Unk_15bbc10& result);
+};
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -194,7 +198,7 @@ u64 Unk_1640860(void*, void* a1, u32 a2) {
     }
     reinterpret_cast<Unk_1640860_S3*>(&p3->field_78)->vf2();
     Unk_1640860_Local58 l0 = Unk_15d91f0(a2);
-    Unk_15cbc00(Unk_GetInstance<Unk_1640860_S5, 0x28>()->field_10->field_18, a1, 0, &l0);
+    static_cast<Unk_15c90e0_Registry*>(Unk_GetInstance<Unk_1640860_S5, 0x28>()->field_10->field_18)->Unk_15cbc00(reinterpret_cast<Unk_15cbc00_Connection*>(a1), 0, reinterpret_cast<const Unk_15bbc10&>(l0));
     return reinterpret_cast<Unk_1640860_S3*>(&p3->field_78)->vf4();
 }
 

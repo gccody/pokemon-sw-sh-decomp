@@ -124,7 +124,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 u32* Unk_6a5230(void*);
 u64 Unk_15c42b0_get(const Unk_15c42b0*);
 void* Unk_15ce600_get(const Unk_15ce600*);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 struct Unk_2452ee8 {
     virtual void vf0();
@@ -222,9 +222,9 @@ void Unk_1606420(void* a0, u64 a1, u32 a2, u64 a3, u32 a4, u64 a5, void* a6) {
         new (&buffer) Unk_244f8e8;
         buffer.Unk_15c7dd0(size, 0);
         void* r2 = Unk_15ce600_get(reinterpret_cast<const Unk_15ce600*>(a3));
-        Unk_15c3ee0(reinterpret_cast<u64>(&buffer), r2, Unk_15c42b0_get(reinterpret_cast<const Unk_15c42b0*>(a3)), static_cast<u64>(-1));
-        Unk_15c3ee0(reinterpret_cast<u64>(&buffer), &v0, 2, static_cast<u64>(-1));
-        Unk_15c3ee0(reinterpret_cast<u64>(&buffer), &v1, 1, static_cast<u64>(-1));
+        Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&buffer), r2, Unk_15c42b0_get(reinterpret_cast<const Unk_15c42b0*>(a3)), static_cast<u64>(-1));
+        Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&buffer), &v0, 2, static_cast<u64>(-1));
+        Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&buffer), &v1, 1, static_cast<u64>(-1));
         result = Unk_Sum(a4, reinterpret_cast<u8*>(buffer.field_10) + buffer.field_28, buffer.field_18, p1_);
         break;
     }

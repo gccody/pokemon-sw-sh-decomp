@@ -202,7 +202,7 @@ bool Unk_1608290(void* self, nn::nex::ByteStream* s, Unk_2451a00* packet, size_t
         if (source->m_size < s->m_pos + size) {
             return false;
         }
-        ok = Unk_15c3ee0(reinterpret_cast<u64>(data), source->m_data + source->m_offset + s->m_pos, size, static_cast<u64>(-1));
+        ok = Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(data), source->m_data + source->m_offset + s->m_pos, size, static_cast<u64>(-1));
         if (ok) {
             Unk_Skip(s, size);
             if (static_cast<nn::nex::Buffer*>(packet->field_138)->m_size != 0) {

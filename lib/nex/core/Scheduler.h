@@ -118,6 +118,8 @@ public:
     bool Unk_15d0710(const Unk_Time& now);
     // 0x71015d0500: puts a job where its state says: with the jobs to run, those done, or those that wait.
     void Unk_15d0500(Job* job, bool front);
+    // 0x71015cb8d0: takes a job out, and drops it; whether it was there.
+    bool Unk_15cb8d0(Job* job);
     // Puts a job where its state says, under the locks when other threads run jobs.
     void Unk_Put(Job* job);
     // (the names are from the condition's text in 0x71015cd070)

@@ -21,7 +21,7 @@ void Unk_162d000_read(ByteStream* s, String& v);
 void Unk_15bbbe0(Unk_15bbc10* self);
 void Unk_162d130(ByteStream* s, Unk_15bbc10* result);
 void* Unk_15de370(void* stream);  // the stream's Buffer
-bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
+bool Unk_15c3ee0(nn::nex::Buffer* buffer, void* data, u64 size, u64 pos);
 
 // 0x7101638ca0 (D2), 0x7101638d70 (D0)
 inline Unk_24551c8::~Unk_24551c8() {}
@@ -37,7 +37,7 @@ static inline bool Unk_ReadBuffer(ByteStream* s, Buffer& v) {
         s->m_error = true;
         return false;
     }
-    Unk_15c3ee0(reinterpret_cast<u64>(&v), static_cast<Buffer*>(Unk_15de370(s))->GetData() + s->m_pos, length,
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&v), static_cast<Buffer*>(Unk_15de370(s))->GetData() + s->m_pos, length,
                 static_cast<u64>(-1));
     size_t pos = s->m_pos + length;
     if (s->m_buffer->m_size >= pos) {

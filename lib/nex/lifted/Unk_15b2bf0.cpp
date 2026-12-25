@@ -92,7 +92,7 @@ void* Unk_15bb6c0(nn::nex::String*, const char*);
 Unk_15b2bf0_Arg2_0* Unk_15b2930(void*, void*);
 u64 Unk_15c7dc0_get();
 Unk_15de370_Result* Unk_15de370(void*);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 
 // 0x71015b2bf0
 void Unk_15b2bf0(void*, void* a1, void* a2) {
@@ -133,7 +133,7 @@ void Unk_15b2bf0(void*, void* a1, void* a2) {
             p1_->field_8 = 1;
         } else {
             Unk_15de370_Result* r2 = Unk_15de370(p1_);
-            Unk_15c3ee0(reinterpret_cast<u64>(&l1), static_cast<u8*>(reinterpret_cast<void*>(r2->field_10)) + r2->field_28 + p1_->field_18, v7, static_cast<u64>(-1));
+            Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&l1), static_cast<u8*>(reinterpret_cast<void*>(r2->field_10)) + r2->field_28 + p1_->field_18, v7, static_cast<u64>(-1));
             u8* v8 = static_cast<u8*>(reinterpret_cast<void*>(p1_->field_18)) + v7;
             if (p1_->field_10->field_18 >= reinterpret_cast<u64>(v8)) {
                 p1_->field_18 = reinterpret_cast<u64>(v8);

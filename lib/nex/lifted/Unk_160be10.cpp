@@ -43,7 +43,7 @@ PKMN_OFFSET_ASSERT(Unk_160be10_Local50_10, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_160be10_Local50_10, field_28, 0x28);
 void Unk_16184b0_call(Unk_16184b0*, u32);
 void Unk_1618410_call(Unk_1618410*, u16);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 
 // 0x710160be10
 void Unk_160be10(void* a0, void* a1, void* a2) {
@@ -90,5 +90,5 @@ void Unk_160be10(void* a0, void* a1, void* a2) {
     u64 v11 = p1->field_18;
     u8* v12 = static_cast<u8*>(reinterpret_cast<void*>(v10)) + v9;
     u64 v13 = l0.field_18;
-    Unk_15c3ee0(reinterpret_cast<u64>(p2_), v12 + v13, v11 - v13, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(p2_), v12 + v13, v11 - v13, static_cast<u64>(-1));
 }

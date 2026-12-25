@@ -6,7 +6,6 @@
 #include <new>
 #include <types.h>
 
-struct Unk_15b9c70;
 namespace nn { namespace nex { struct Buffer; } }
 template <class T>
 inline T Unk_CountBy(std::atomic<T>& count, T n) {
@@ -81,9 +80,6 @@ PKMN_OFFSET_ASSERT(Unk_27f3770_Data_a0, field_8, 0x8);
 void Unk_15b6e10(void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
-u64 Unk_15b9c70_get(const Unk_15b9c70*);
-void Unk_15b9e10(void*, u64);
-void Unk_15b9340(u64);
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
@@ -134,76 +130,4 @@ void Unk_15c7660(void* a0) {
     }
     self->field_10 = nullptr;
     Unk_15b6e10(self);
-}
-
-// 0x71015c7e10
-void nn::nex::Buffer::Unk_15c7e10(u64 a0) {
-    u32 v0;
-    u32 v1;
-    Unk_27f3770_Data_a0* p0;
-    void* p1;
-    void* p2;
-    void* p3;
-    void* p4;
-    u32 v2;
-    u32 v3;
-    Unk_27f3770_Data_a0* p5;
-    void* p6;
-    void* p7;
-    void* p8;
-    void* p9;
-    if (Unk_GetInstance<void, 0x80>() != nullptr) {
-        if (Unk_27f3838 == 0) {
-            v0 = 0;
-            goto label0;
-        }
-        v1 = *Unk_6a5230(Unk_27f3830);
-        v0 = v1;
-        label0:;
-        if (v0 != 0) {
-            p0 = Unk_27f3770.field_a0;
-            p1 = p0->field_0;
-            if (static_cast<u64>(static_cast<s64>(p0->field_8 - reinterpret_cast<u64>(p1)) >> 3) > static_cast<u64>(v0)) {
-                p2 = reinterpret_cast<Unk_15c7e10_S0*>(static_cast<u64*>(p1)[v0])->field_78;
-                p3 = p2;
-            } else {
-                Unk_15b8dc0("..\\..\\..\\..\\.\\OnlineCore/src/Core/InstanceTable.h", 0x47, 0xe0000003, 0);
-                p3 = nullptr;
-            }
-        } else {
-            p4 = Unk_27f3770.field_80;
-            p3 = p4;
-        }
-        if (Unk_15b9c70_get(static_cast<const Unk_15b9c70*>(p3)) >= a0) {
-            label1:;
-            if (field_30 & 4) {
-                if (Unk_27f3838 != 0) {
-                    v2 = *Unk_6a5230(Unk_27f3830);
-                    v3 = v2;
-                } else {
-                    v3 = 0;
-                }
-                if (v3 != 0) {
-                    p5 = Unk_27f3770.field_a0;
-                    p6 = p5->field_0;
-                    if (static_cast<u64>(static_cast<s64>(p5->field_8 - reinterpret_cast<u64>(p6)) >> 3) > static_cast<u64>(v3)) {
-                        p7 = reinterpret_cast<Unk_15c7e10_S1*>(static_cast<u64*>(p6)[v3])->field_78;
-                        p8 = p7;
-                    } else {
-                        Unk_15b8dc0("..\\..\\..\\..\\.\\OnlineCore/src/Core/InstanceTable.h", 0x47, 0xe0000003, 0);
-                        p8 = nullptr;
-                    }
-                } else {
-                    p9 = Unk_27f3770.field_80;
-                    p8 = p9;
-                }
-                Unk_15b9e10(p8, a0);
-                return;
-            }
-            Unk_15b9340(a0);
-            return;
-        }
-    }
-    field_30_2 = false;
-    goto label1;
 }

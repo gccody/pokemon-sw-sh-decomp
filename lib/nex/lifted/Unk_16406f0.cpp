@@ -19,7 +19,11 @@ struct Unk_16406f0_S1 {
     Unk_16406f0_S0* field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_16406f0_S1, field_10, 0x10);
-void Unk_15cbc00(void*, void*, u32, void*);
+struct Unk_15cbc00_Connection;
+struct Unk_15bbc10;
+struct Unk_15c90e0_Registry {
+    void Unk_15cbc00(Unk_15cbc00_Connection* connection, u32 callId, const Unk_15bbc10& result);
+};
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
     u8* slot = reinterpret_cast<u8*>(&Unk_27f3770) + N;
@@ -46,5 +50,5 @@ void Unk_16406f0(void*, void* a1) {
     Unk_ScopedCoreLock lock;
     void* p0 = Unk_GetInstance<Unk_16406f0_S1, 0x28>()->field_10->field_18;
     Unk_15bbc10 l0(0x800300d2);
-    Unk_15cbc00(p0, a1, 0, &l0);
+    static_cast<Unk_15c90e0_Registry*>(p0)->Unk_15cbc00(reinterpret_cast<Unk_15cbc00_Connection*>(a1), 0, l0);
 }

@@ -2,7 +2,7 @@
 #include <types.h>
 #include <nn/nex/ByteStream.h>
 void* Unk_15bbf80(u64 size, u32);
-bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
+bool Unk_15c3ee0(nn::nex::Buffer* buffer, void* data, u64 size, u64 pos);
 // A buffer that is only made if the memory for its object and its bytes is there.
 class Unk_24527b8 : public nn::nex::Buffer {
 public:
@@ -111,7 +111,7 @@ bool Unk_15e7810(Unk_15e7810_Self* a0, Unk_15e7810_Arg1* a1, u32 a2, bool a3) {
                         delete static_cast<Unk_24527b8*>(data);
                         return false;
                     }
-                    Unk_15c3ee0(reinterpret_cast<u64>(data), a1->field_138->GetData(), a1->field_138->m_capacity - a1->field_138->m_offset, static_cast<u64>(-1));
+                    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(data), a1->field_138->GetData(), a1->field_138->m_capacity - a1->field_138->m_offset, static_cast<u64>(-1));
                 }
             }
             if (!(a1->field_60 & 0x20)) {

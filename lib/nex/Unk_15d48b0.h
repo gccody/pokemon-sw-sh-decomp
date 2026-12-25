@@ -19,6 +19,7 @@ class Job : public RefCountedObject {
 public:
     // 0x71015c5880
     Job(u32 type, Unk_15c5880_arg arg);
+    explicit Job(u32 type) : Job(type, Unk_15c5880_arg()) {}
     ~Job() override;
     virtual void vf2();
     virtual void vf3() = 0;
@@ -32,6 +33,8 @@ public:
     virtual void vf11();
     // 0x71015c5ee0: the job is done.
     void Unk_15c5ee0();
+    // 0x71015ce010: waits until it's done, at most that long.
+    bool Unk_15ce010(u32 timeout);
 
     // the links of the chain (qChain) the job is in
     Job* m_chainNext;

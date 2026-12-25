@@ -3,9 +3,7 @@
 // initialisation and destruction), the disposal of an object, and the
 // recursive call (under the core's lock) of a call context and the contexts
 // registered under it.
-#include <map>
-
-#include <nn/nex/InstanceTable.h>
+#include "Unk_15c90e0.h"
 
 // 0x71015c8ce0
 void Unk_15c8ce0_read(nn::nex::ByteStream* s, bool& v) {
@@ -73,31 +71,6 @@ void Unk_15c8d50(const Unk_15c8d50_Self* self, Unk_15c8d50_Object* const* object
     }
 }
 
-// The call contexts registered with the core, by id (a placeholder: the
-// object at 0x18 of what the instance holds).
-struct Unk_15c90e0_Registry {
-    u8 _0[0x48];
-    std::map<u32, void*, std::less<u32>, nn::nex::MemAllocator<std::pair<const u32, void*>>>
-        m_contexts;
-
-    // The context with the id, or null (an inline helper; the name isn't the
-    // executable's).
-    void* Find(u32 id) {
-        auto it = m_contexts.find(id);
-        return it != m_contexts.end() ? it->second : nullptr;
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_15c90e0_Registry, m_contexts, 0x48);
-
-struct Unk_15c90e0_Holder : Unk_CoreHolder {
-    Unk_15c90e0_Registry* m_registry;
-};
-PKMN_OFFSET_ASSERT(Unk_15c90e0_Holder, m_registry, 0x18);
-
-inline Unk_15c90e0_Registry* GetRegistry() {
-    return static_cast<Unk_15c90e0_Holder*>(GetInstance()->m_holder)->m_registry;
-}
-
 // A call context (N2nn3nex11CallContextE): only what this code reads.
 struct Unk_15c90e0_Context {
     u8 _0[0x18];
@@ -105,8 +78,6 @@ struct Unk_15c90e0_Context {
 };
 PKMN_OFFSET_ASSERT(Unk_15c90e0_Context, m_id, 0x18);
 
-// 0x71015ca170: the ids of the contexts registered under `id`.
-void Unk_15ca170(Unk_15c90e0_Registry* registry, u32 id, nn::nex::qVector<u32>* out);
 // 0x71015ca400
 bool Unk_15ca400(void* context);
 

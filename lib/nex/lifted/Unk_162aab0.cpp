@@ -65,7 +65,7 @@ PKMN_OFFSET_ASSERT(Unk_162d7d0_Self_10, field_18, 0x18);
 void Unk_15baaf0_set(Unk_15baaf0*);
 Unk_162cb90_Self_0* Unk_162cac0(u64);
 Unk_15de370_Result* Unk_15de370(void*);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 
 // 0x710162aab0
 void Unk_162aab0(void* a0) {
@@ -123,7 +123,7 @@ void Unk_162d7d0_read(nn::nex::ByteStream* a0, nn::nex::Buffer& a1) {
         return;
     }
     Unk_15de370_Result* r0 = Unk_15de370(self);
-    Unk_15c3ee0(reinterpret_cast<u64>(&a1), static_cast<u8*>(reinterpret_cast<void*>(r0->field_10)) + r0->field_28 + self->field_18, v1 - v0, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&a1), static_cast<u8*>(reinterpret_cast<void*>(r0->field_10)) + r0->field_28 + self->field_18, v1 - v0, static_cast<u64>(-1));
     u8* v2 = static_cast<u8*>(reinterpret_cast<void*>(self->field_18)) + (v1 - v0);
     if (self->field_10->field_18 < reinterpret_cast<u64>(v2)) {
         return;

@@ -4,7 +4,7 @@
 #include <string.h>
 
 void Unk_15b9390(void* p);
-bool Unk_15c3ee0(u64 self, void* data, u64 size, u64 pos);
+bool Unk_15c3ee0(nn::nex::Buffer* self, void* data, u64 size, u64 pos);
 
 // Moves the bytes to an allocation of `size` bytes.
 inline void Unk_Reallocate(nn::nex::Buffer* self, size_t size) {
@@ -37,7 +37,7 @@ nn::nex::Buffer& Unk_15c4e00(nn::nex::Buffer* self, const nn::nex::Buffer& other
         if (size > self->m_capacity) {
             Unk_Reallocate(self, size);
         }
-        Unk_15c3ee0(reinterpret_cast<u64>(self), other.m_data, size, static_cast<u64>(-1));
+        Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(self), other.m_data, size, static_cast<u64>(-1));
         Unk_SetOffset(self, other.m_offset);
         self->field_30 = (self->field_30 & 4) | (other.field_30 & ~4);
         self->field_31 = other.field_31;
