@@ -48,7 +48,8 @@ struct Unk_9bbd10_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_9bbd10_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_9bbd10_Arg1, field_8, 0x8);
 void Unk_9bb850(void*);
-void Unk_9b9ef0(void*);
+struct Unk_9b9ef0_Self;
+void Unk_9b9ef0(Unk_9b9ef0_Self*);
 void Unk_9baaf0(void*);
 void Unk_9ba7a0(void*);
 void Unk_9ba9d0(void*);
@@ -71,7 +72,7 @@ void Unk_9b9e40(void* a0) {
     u32 v1;
     switch (v0) {
         case 0: {
-            Unk_9b9ef0(self);
+            Unk_9b9ef0(reinterpret_cast<Unk_9b9ef0_Self*>(self));
             v1 = 1;
             break;
         }
