@@ -14,6 +14,13 @@
 #include "unsorted/Unk_23c4ef0.h"
 #include "unsorted/Unk_d0c0.h"
 
+// A position and a rotation, in degrees.
+struct Unk_27d6e30_Data {
+    Unk_23c4ef0_Vec field_0;
+    Unk_23c4ef0_Vec field_10;
+};
+extern Unk_27d6e30_Data Unk_27d6e30 __attribute__((visibility("hidden")));
+
 // The sequence's readers (0x710140b690 ...): each copies the value at the
 // sequence's cursor (+0x178) and moves it past the value if told to. Their
 // names are the placeholders they were given where they were first seen.

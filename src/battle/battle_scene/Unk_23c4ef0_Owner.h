@@ -7,6 +7,7 @@
 // functions see this class. Placeholder names: rename once the class is known.
 #include <arm_neon.h>
 
+#include <cstdlib>
 #include <memory>
 #include <unordered_map>
 
@@ -20,6 +21,7 @@ class Unk_5cfaf0_Name;
 struct Unk_23c4ef0_Scene;
 struct Unk_23c4ef0_List;
 struct Unk_762fd0;
+struct Unk_ed32d0_Env;
 
 // What the view system holds at +0x4e8.
 struct Unk_23c4ef0_Flags {
@@ -160,7 +162,8 @@ public:
     float32x4_t field_400;
     u8 _410[0x440 - 0x410];
     Unk_23c4ef0_Float4 field_440;
-    u8 _450[0x463 - 0x450];
+    Unk_23c4ef0_Vec field_450;
+    u8 _460[0x463 - 0x460];
     bool field_463;
     u8 _464[0x488 - 0x464];
     std::unique_ptr<Unk_975390_Attached, Unk_975390_Deleter> field_488;
@@ -174,6 +177,7 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3d0, 0x3d0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3f0, 0x3f0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_488, 0x488);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_440, 0x440);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_450, 0x450);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_463, 0x463);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4a8, 0x4a8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4b0, 0x4b0);
@@ -184,6 +188,11 @@ template <class T>
 struct Unk_23c4ef0_Array {
     T* begin() const { return field_0; }
     T* end() const { return field_0 + field_8; }
+    T& operator[](u64 index) const {
+        if (index >= field_8)
+            abort();
+        return field_0[index];
+    }
 
     T* field_0;
     u64 field_8;
@@ -625,7 +634,10 @@ public:
     Unk_239a418_Allocator* field_b8;
     u8 _c0[0xd8 - 0xc0];
     void* field_d8;
-    u8 _e0[0x458 - 0xe0];
+    u8 _e0[0x3f8 - 0xe0];
+    Unk_239a418_Ref<Unk_ed32d0_Env> field_3f8;  // the environments (Unk_ed32d0.h)
+    Unk_239a418_Ref<Unk_ed32d0_Env> field_400;
+    u8 _408[0x458 - 0x408];
     void* field_458;
     u8 _460[0x4a8 - 0x460];
     Unk_23c4ef0_Light* field_4a8;
@@ -659,12 +671,19 @@ public:
     // Set while a sequence object (src/battle/battle_scene/Unk_9901f0.cpp)
     // moves a position's object, cleared when it's done.
     bool field_17a0;
-    u8 _17a1[0x1f40 - 0x17a1];
+    u8 _17a1[0x17d4 - 0x17a1];
+    bool field_17d4;
+    bool field_17d5;
+    u8 _17d6[0x17e0 - 0x17d6];
+    Unk_23c4ef0_Vec field_17e0;
+    Unk_23c4ef0_Vec field_17f0;
+    u8 _1800[0x1f40 - 0x1800];
     Unk_23c4ef0_Range field_1f40[3];
 };
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_d8, 0xd8);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_3f8, 0x3f8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_458, 0x458);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_4a8, 0x4a8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_4c8, 0x4c8);
@@ -680,4 +699,6 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_6a0, 0x6a0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1754, 0x1754);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1760, 0x1760);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17a0, 0x17a0);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17d4, 0x17d4);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17e0, 0x17e0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f40, 0x1f40);
