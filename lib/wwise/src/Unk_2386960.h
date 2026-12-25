@@ -3,6 +3,7 @@
 // has all of its data (vtable 0x7102386960) and the one that streams it
 // (vtable 0x7102386a60). Written from the executable. Placeholder names.
 #include "Unk_2384080.h"
+#include "Unk_StreamStatus.h"
 
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
@@ -188,34 +189,6 @@ struct Unk_2386960_T : Unk_2383f80 {
 PKMN_OFFSET_ASSERT(Unk_2386960_T, field_108, 0x108);
 
 // What the stream says about itself.
-struct Unk_2386a60_Rate {
-    f32 field_0;
-    u32 field_4;
-    u64 field_8;
-};
-
-// The stream, as far as its status is asked here.
-struct Unk_2386a60_Stream {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(f32* info);
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual u32 vf10(u32* size);
-    virtual u32 vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual u32 vf16(u64* data, u32* size, u32 arg3);
-    virtual void vf17();
-};
-
 struct Unk_2386a60_T : Unk_2384080 {
     Unk_2386960_State field_88;
     u32 field_130;  // how much of the table there is

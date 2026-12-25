@@ -68,7 +68,7 @@ extern "C" unsigned long strlen(const char*);
 void* Unk_3045e0(s32, u64);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 extern u32 Unk_2385a38;
-void Unk_3fb8f0(void*, u32, u64, u32, u32, s8, void*, f32);
+void Unk_3fb8f0(void*, bool, u64, u32, bool, s8, void*, f32);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 void Unk_3fa180(void*);
@@ -121,12 +121,12 @@ u32 Unk_3fb5a0(void* a0, void* a1) {
 
 // 0x71003fbb80
 void Unk_3fbb80(u64 a0, u64 a1, u32 a2, u32 a3, u32 a4, void* a5, f32 a6) {
-    Unk_3fb8f0(reinterpret_cast<void*>(a0 - 0x70), 0, a1, a2, a3 & 1, static_cast<s8>(a4), a5, a6);
+    Unk_3fb8f0(reinterpret_cast<void*>(a0 - 0x70), false, a1, a2, a3 & 1, static_cast<s8>(a4), a5, a6);
 }
 
 // 0x71003fbbb0
 void Unk_3fbbb0(void* a0, u64 a1, u32 a2, u32 a3, u32 a4, void* a5, f32 a6) {
-    Unk_3fb8f0(a0, 1, a1, a2, a3 & 1, static_cast<s8>(a4), a5, a6);
+    Unk_3fb8f0(a0, true, a1, a2, a3 & 1, static_cast<s8>(a4), a5, a6);
 }
 
 // 0x71003fc6d0
