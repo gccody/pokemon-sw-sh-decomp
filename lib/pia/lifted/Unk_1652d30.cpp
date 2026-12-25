@@ -27,7 +27,6 @@ struct nn::pia::Unk_1655c60 {
 namespace nn { namespace os { void FinalizeMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
-void Unk_16573f0(void*, u64);
 namespace nn { namespace crypto { void GenerateCryptographicallyRandomBytes(void*, u64); }}
 namespace nn { namespace os { void GetSystemTick(); }}
 
@@ -60,11 +59,6 @@ void nn::pia::Unk_1655c60::Unk_1655c80() {
 // 0x7101655c90
 void nn::pia::Unk_1655c60::Unk_1655c90() {
     nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(this));
-}
-
-// 0x7101656e10
-void Unk_1656e10(void* a0) {
-    Unk_16573f0(a0, 0xb0);
 }
 
 // 0x7101657430
