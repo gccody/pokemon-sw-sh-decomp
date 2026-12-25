@@ -3,22 +3,48 @@
 // the file they load: their destructors, which let go of a file that has
 // arrived before the holder goes. Placeholder names: rename once the classes
 // are known.
-#include "unsorted/Unk_23f5d00.h"
+//
+// The holder is src/unsorted/Unk_23f5d00.h's, with the types these functions
+// show: it's a listener of the object it loads (Unk_239a360,
+// src/gflib3/Unk_5e2700_Task.h), and Unk_5e2bc0 takes it out of the object's
+// list. The object's class is only declared where the holder is, and the
+// reference is dropped by swapping it with an empty one.
+#include "gflib3/Unk_239a360_Ref.h"
+#include "gflib3/Unk_239a4c0.h"
+#include "unsorted/Unk_23d4470.h"
 
-// The object the holder loads, with whether the file is in.
-class Unk_cacd90_Data : public Unk_239a418 {
+// vtable 0x710236d3d8.
+class Unk_236d3d8 : public Unk_239a360_Listener {
 public:
-    u8 _60[0x110];
-    bool field_170;
+    void vf0() override;
+    virtual void vf1();
+
+    ~Unk_236d3d8() { Reset(); }
+
+    void Reset() {
+        if (field_8.m_ptr)
+            Unk_5e2bc0(field_8.Get(), this);
+        Unk_239a360_Ref().Swap(field_8);
+    }
+
+    Unk_239a360_Ref field_8;
+    Unk_23d4470_Callable field_10;
+    Unk_23d4470_Callable field_90;
 };
-PKMN_OFFSET_ASSERT(Unk_cacd90_Data, field_170, 0x170);
+static_assert(sizeof(Unk_236d3d8) == 0x110, "Unk_236d3d8");
 
 // vtable 0x71023e0ed8.
 class Unk_23e0ed8 : public Unk_239a4c0 {
 public:
     ~Unk_23e0ed8() override;
 
-    Unk_236d618 field_60;
+    // Whether the file has arrived.
+    bool IsLoaded() const {
+        return field_60.field_8.m_ptr &&
+               reinterpret_cast<Unk_239a360_Self*>(field_60.field_8.m_ptr)->field_170;
+    }
+
+    Unk_236d3d8 field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_23e0ed8, field_60, 0x60);
 
@@ -27,7 +53,13 @@ class Unk_23e0fe0 : public Unk_239a4c0 {
 public:
     ~Unk_23e0fe0() override;
 
-    Unk_236d618 field_60;
+    // Whether the file has arrived.
+    bool IsLoaded() const {
+        return field_60.field_8.m_ptr &&
+               reinterpret_cast<Unk_239a360_Self*>(field_60.field_8.m_ptr)->field_170;
+    }
+
+    Unk_236d3d8 field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_23e0fe0, field_60, 0x60);
 
@@ -36,34 +68,33 @@ class Unk_23e11f0 : public Unk_239a4c0 {
 public:
     ~Unk_23e11f0() override;
 
-    Unk_236d618 field_60;
+    // Whether the file has arrived.
+    bool IsLoaded() const {
+        return field_60.field_8.m_ptr &&
+               reinterpret_cast<Unk_239a360_Self*>(field_60.field_8.m_ptr)->field_170;
+    }
+
+    Unk_236d3d8 field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_23e11f0, field_60, 0x60);
 
 // 0x7100cacd90
-// NON_MATCHING: the original keeps the address of the holder's reference
-// (this + 0x68) in x20, formed anew after the first release and shared by
-// the paths; here the holder's own address is kept instead. The two others
-// below have the same difference.
 // (D0 0x7100cacf30, thunks 0x7100cacf20/0x7100cacf40)
 Unk_23e0ed8::~Unk_23e0ed8() {
-    Unk_cacd90_Data* data = static_cast<Unk_cacd90_Data*>(field_60.field_8.m_ptr);
-    if (data && data->field_170)
+    if (IsLoaded())
         field_60.Reset();
 }
 
 // 0x7100caf600
 // (D0 0x7100caf7a0, thunks 0x7100caf790/0x7100caf7b0)
 Unk_23e0fe0::~Unk_23e0fe0() {
-    Unk_cacd90_Data* data = static_cast<Unk_cacd90_Data*>(field_60.field_8.m_ptr);
-    if (data && data->field_170)
+    if (IsLoaded())
         field_60.Reset();
 }
 
 // 0x7100cb6260
 // (D0 0x7100cb6400, thunks 0x7100cb63f0/0x7100cb6410)
 Unk_23e11f0::~Unk_23e11f0() {
-    Unk_cacd90_Data* data = static_cast<Unk_cacd90_Data*>(field_60.field_8.m_ptr);
-    if (data && data->field_170)
+    if (IsLoaded())
         field_60.Reset();
 }

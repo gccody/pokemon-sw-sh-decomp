@@ -148,7 +148,14 @@ inline Unk_239a418_Type* Unk_b4a5e0() {
     static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
     return &type;
 }
-bool Unk_c69f10(void*, void*, void*, void*, void*, u64, u64);
+struct Unk_23dcdd0 {
+    bool vf13(void*,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              u64,
+              u64);
+};
 Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
 void Unk_b33570(const Unk_b33500_Self*, void*, Unk_239a418_Ref<Unk_239a418>);
 Unk_239a418_Ref<Unk_d10750_Local78__0> Unk_b33800(const Unk_b33500_Self*,
@@ -169,9 +176,10 @@ bool Unk_d10750(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6
     Unk_d10750_Arg2_0** p2_ = static_cast<Unk_d10750_Arg2_0**>(a2);
     void** p3_ = static_cast<void**>(a3);
     void** p4_ = static_cast<void**>(a4);
-    if (!Unk_c69f10(self, a1, Unk_ByValue(Unk_239a418_Ref<Unk_d10750_Arg2_0>(*p2_)),
-                    Unk_ByValue(Unk_239a418_Ref<void>(*p3_)),
-                    Unk_ByValue(Unk_239a418_Ref<void>(*p4_)), a5, a6)) {
+    if (!static_cast<Unk_23dcdd0*>(a0)->Unk_23dcdd0::vf13(
+            a1, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p2_)),
+            Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p3_)),
+            Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p4_)), a5, a6)) {
         return false;
     }
     Unk_239a418_Ref<void> l0 =
