@@ -19,7 +19,9 @@ void Unk_36a5e0_set(Unk_36a5e0* self);
 void Unk_3cd470(void* self);
 // The destructor of the member's base, which sets the vtable 0x7102384190:
 // its row has a constructor's name (src/unsorted/ctor).
-void Unk_3cd300(void* self) __asm__("_ZN11Unk_2384190C2Ev");
+struct Unk_2384190 {
+    Unk_2384190();
+};
 
 static inline void Unk_369510_Dtor(Unk_369950_T* self) {
     self->vptr = Unk_2381490 + 2;
@@ -30,7 +32,7 @@ static inline void Unk_369510_Dtor(Unk_369950_T* self) {
     Unk_36a5e0_set(&self->field_20);
     Unk_3cd470(self->field_f0);
     self->field_e0 = Unk_2384248 + 2;
-    Unk_3cd300(self->field_f0);
+    new (self->field_f0) Unk_2384190;
     // The base at 0x68 has its own vtable back, and its destructor calls the
     // sixth virtual function through it.
     Unk_SetVtable(&self->field_68, Unk_2380be8);

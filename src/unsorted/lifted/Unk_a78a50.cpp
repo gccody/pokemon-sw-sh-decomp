@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_11061e0;
 struct Unk_11061e0_arg1;
 struct Unk_239a418;
@@ -462,7 +464,6 @@ namespace detail {
 }  // namespace nn
 void Unk_a77170(void*);
 void Unk_a77360(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_a76720(void*);
 
 // 0x7100a78a50

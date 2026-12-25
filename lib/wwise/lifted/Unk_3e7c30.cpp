@@ -2,7 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
-#include <types.h>
+#include "wwise/src/Unk_RTree.h"
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 
@@ -239,7 +239,6 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 extern u32 Unk_2385820;
 bool Unk_3eb5a0(void*, void*, void*, void*, void*);
 void Unk_3ed770(void*);
-u64 Unk_3f09f0(void*, void*) __asm__("_ZN5RTreeIPvfLi3EfLi8ELi4EE12RemoveAllRecEPNS1_4NodeE");
 void Unk_3f1150(void*);
 bool Unk_3f2960(u64, void*, void*, void*, void*);
 bool Unk_3f2b00(void*, void*);
@@ -354,17 +353,15 @@ void Unk_3ed6e0(void* a0) {
 }
 
 // 0x71003ed720
-void* Unk_3ed720(void* a0) {
+void Unk_3ed720(void* a0) {
     Unk_3ed720_Self* self = static_cast<Unk_3ed720_Self*>(a0);
     Unk_3ed770(self);
     new (reinterpret_cast<u8*>(self) + 0x48) Unk_2385918;
     void* p0 = self->field_50;
     if (p0 != nullptr) {
-        u64 r0 = Unk_3f09f0(self->field_48, p0);
+        Unk_RemoveAllRec(self->field_48, p0);
         self->field_50 = nullptr;
-        return reinterpret_cast<void*>(r0);
     }
-    return self->field_48;
 }
 
 // 0x71003edcb0

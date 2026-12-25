@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_23f4660;
 struct Unk_5cfaf0_Name;
@@ -1081,7 +1083,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_eed080_Local38 Unk_eed170(void*, void*, void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 void Unk_e806b0(Unk_23f4660*, bool, bool);

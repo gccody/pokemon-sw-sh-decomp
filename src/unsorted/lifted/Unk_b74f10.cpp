@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_239a418_Handle;
 struct Unk_23f5d00;
@@ -364,7 +366,6 @@ extern u32 Unk_2771620;
 void Unk_b6c990(void*);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_611220_call(Unk_611220*);
 extern Unk_27d8828_Data Unk_27d8828 __attribute__((visibility("hidden")));

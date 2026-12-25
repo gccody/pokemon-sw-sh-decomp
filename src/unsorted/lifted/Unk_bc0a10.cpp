@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_1253b10_Manager;
 struct Unk_239a418;
 struct Unk_239a498;
@@ -1455,7 +1457,6 @@ extern Unk_5cfad0_Literal Unk_23a1838;
 extern Unk_5cfad0_Literal Unk_23a1850;
 extern Unk_5cfad0_Literal Unk_23a1868;
 extern Unk_5cfad0_Literal Unk_23a1880;
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_14e0350(void*, u32, u32);
 void Unk_14e0450(void*, u32, bool);
 

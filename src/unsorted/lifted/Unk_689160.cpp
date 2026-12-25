@@ -7,6 +7,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
 struct Unk_239a418_Handle;
@@ -453,7 +455,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 void Unk_610520(void*, void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_60e130(void*, void*);
 extern u32 Unk_2771620;
 void Unk_69c1f0(void*, void*);

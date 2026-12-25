@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_13083a0;
 struct Unk_239a418;
 template <typename>
@@ -245,7 +247,6 @@ void Unk_13709a0(Unk_1370f00_Save*,
                  const Unk_5cfaf0_Name&,
                  u64,
                  const Unk_239a418_Ref<Unk_1370f00_Party>&);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);

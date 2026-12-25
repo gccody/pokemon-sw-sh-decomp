@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418_Allocator;
 struct Unk_68bde0;
 struct Unk_ee72b0_Owner;
@@ -1351,7 +1353,6 @@ u32 Unk_63a9a0(void*, void*, void*);
 void Unk_63a930(void*, void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern u32 Unk_2771620;
-void Unk_5e2bc0(Unk_239a418*, void*);
 inline Unk_239a418::~Unk_239a418() {
     Unk_ed7ce0_Self_58* p0 = static_cast<Unk_23f79b0*>(this)->field_58;
     if (p0 == nullptr) {

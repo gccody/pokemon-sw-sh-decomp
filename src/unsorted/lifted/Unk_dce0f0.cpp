@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a458;
 struct Unk_239a418;
 struct Unk_5d1b50;
@@ -432,7 +434,6 @@ void Unk_dcec70_set(const Unk_dcec70*, Unk_dcec70_arg1*);
 void* Unk_dce9d0(void*);
 void* Unk_dcf2b0(void*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_dd78e0(void*, void*);
 void Unk_dd2c30(void*);
 void Unk_dd7320(void*);

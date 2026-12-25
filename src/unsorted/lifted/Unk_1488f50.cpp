@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/registry/Unk_236d228.h"
 
 struct Unk_14aaec0_Parts;
@@ -1584,7 +1585,6 @@ f32 Unk_14ab5c0(Unk_14aaec0_Parts*, const u64&);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2441c28 __attribute__((visibility("hidden")));
-void Unk_5e2bc0(Unk_239a418*, void*);
 inline Unk_239a418::~Unk_239a418() {
     Unk_14a7fd0_Self_58* p0 = static_cast<Unk_2441f08*>(this)->field_58;
     if (p0 == nullptr) {

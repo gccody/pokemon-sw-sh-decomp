@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
 struct Unk_23f4660;
@@ -384,7 +386,6 @@ extern u32 Unk_2771620;
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_c444b0(void*, u32, s32);
 extern void* Unk_24ba638;
-void Unk_5e2bc0(Unk_239a418*, void*);
 bool Unk_ea4760(const void*, u64);
 
 // 0x71012fef00

@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_23d4298;
 struct Unk_eb1810;
@@ -209,7 +211,6 @@ bool Unk_eb1810_check(const Unk_eb1810*);
 bool Unk_14a8b70_get(u64);
 template <class T0>
 void Unk_b94360(void*, void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_ee3bd0();
 
 // 0x7100bc5cc0

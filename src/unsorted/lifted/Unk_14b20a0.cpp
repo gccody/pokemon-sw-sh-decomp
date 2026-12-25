@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_b6fb60;
 struct Unk_b6fb60_arg1;
@@ -263,7 +265,6 @@ struct Unk_b6f8c0 {
 PKMN_OFFSET_ASSERT(Unk_b6f8c0, field_3, 0x3);
 PKMN_OFFSET_ASSERT(Unk_b6f8c0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_b6f8c0, field_88, 0x88);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
 namespace nn {

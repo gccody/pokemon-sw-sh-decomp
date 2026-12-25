@@ -1,5 +1,7 @@
 // Scope: common
 #include <types.h>
+
+#include "gflib3/Unk_5e2bc0.h"
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -36,7 +38,6 @@ struct Unk_23f4660_Name {
     u32 field_28;
 };
 struct Unk_239a418;
-void Unk_5e2bc0(Unk_239a418*, void*);
 struct Unk_Kept {
     ~Unk_Kept() {
         if (m_ptr != nullptr) {

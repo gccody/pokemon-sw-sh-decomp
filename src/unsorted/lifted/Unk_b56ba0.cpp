@@ -5,6 +5,7 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_2399fa8;
@@ -115,7 +116,6 @@ inline void Unk_Assign(T*& slot, Unk_239a418_Ref<U>&& value) {
     slot = reinterpret_cast<T*>(value.Release());
 }
 struct Unk_239a418;
-void Unk_5e2bc0(Unk_239a418*, void*);
 struct Unk_Kept {
     ~Unk_Kept() {
         if (m_ptr != nullptr) {

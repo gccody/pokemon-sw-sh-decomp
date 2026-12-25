@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_23f44d8_0 {
     virtual ~Unk_23f44d8_0() {}
@@ -51,7 +53,6 @@ struct Unk_2399f88 {
     Unk_2399f88() {}
 };
 void Unk_e7e5e0(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x7100e7d2b0
 Unk_23f44d8::~Unk_23f44d8() {

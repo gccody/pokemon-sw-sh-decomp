@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_178fdd0;
 struct Unk_1790120;
 struct Unk_239a418;
@@ -1098,7 +1100,6 @@ void AppendAudioOutBuffer(AudioOut*, AudioOutBuffer*);
 }  // namespace nn
 void Unk_1790120_set(Unk_1790120*, u64);
 u64 Unk_178fdd0_get(const Unk_178fdd0*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern u8 Unk_2773708;
 namespace nn {
 namespace os {

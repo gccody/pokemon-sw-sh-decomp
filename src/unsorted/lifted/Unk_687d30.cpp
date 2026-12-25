@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a360_Self;
 namespace nn {
 namespace os {
@@ -877,7 +879,6 @@ void Unk_1797b20(void*, void*, void*, u64, u64, u64);
 extern u8 Unk_1aaa02b __attribute__((visibility("hidden")));
 void Unk_5cf8d0(nn::os::LightEventType*);
 void* Unk_68ca30(void*, void*, void*, void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 struct Unk_6903b0_Refs {
     ~Unk_6903b0_Refs();
 };

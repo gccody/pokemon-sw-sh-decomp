@@ -11,7 +11,8 @@ void Unk_7a7b40(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_1313580(void*, u32, void*);
 void Unk_1314fd0(void*, u32, u32);
-bool Unk_1367890(void*, u16, u16);
+class Unk_2432458;
+bool Unk_1367890(Unk_2432458*, u16, u16);
 
 extern const u32 Unk_1f0df50[];
 
@@ -96,7 +97,8 @@ static inline Unk_23a8358& Unk_7b0870_Owner(Unk_7b0870_Self* self) {
 
 static inline bool Unk_7b0870_Has(Unk_7b0870_Self* self, u8 count) {
     Unk_239a418_Ref<Unk_239a418> bag = Unk_24ba4e0->field_1d8;
-    return Unk_1367890(bag.m_ptr, Unk_7a21c0(self->field_88), count);
+    return Unk_1367890(reinterpret_cast<Unk_2432458*>(bag.m_ptr), Unk_7a21c0(self->field_88),
+                       count);
 }
 
 // 0x71007b0870

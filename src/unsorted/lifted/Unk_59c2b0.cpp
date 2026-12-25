@@ -7,6 +7,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_5a0610_Object;
 struct Unk_5abb00;
@@ -263,7 +265,6 @@ extern u32 Unk_2771620;
 u8* Unk_5abb00_getField10Ptr(Unk_5abb00*);
 u64 Unk_596d30_get();
 void Unk_59ea80(void*, void*, u64, u64);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern "C" unsigned long strlen(const char*);
 void Unk_5a0610(Unk_5a0610_Object*);
 void Unk_5c54a0_set(Unk_5c54a0*);

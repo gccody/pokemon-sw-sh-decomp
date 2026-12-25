@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a360_Self;
 struct Unk_239a418;
 struct Unk_61fec0_Matrix4 {
@@ -525,7 +527,6 @@ struct Unk_635520_Self_58 {
 PKMN_OFFSET_ASSERT(Unk_635520_Self_58, field_48, 0x48);
 Unk_622680_Return_0* Unk_6227d0(void*, void*, void*, void*, void*, void*);
 extern Unk_5cfad0_Literal Unk_239b878;
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern "C" unsigned long strlen(const char*);
 u64 Unk_5e2850(Unk_239a360_Self*, void*, s64);
 extern "C" char* strcat(char*, const char*);

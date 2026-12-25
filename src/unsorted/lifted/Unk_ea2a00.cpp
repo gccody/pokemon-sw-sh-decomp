@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 template <typename>
 struct Unk_239a418_Ref;
@@ -179,7 +181,6 @@ template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(void*, void*);
 u32 Unk_ea7b30(void*, u32);
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x7100ea2a00
 void Unk_ea2a00(void* a0, void* a1) {

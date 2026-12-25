@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_126cb30;
 struct Unk_126cb30_arg1;
 struct Unk_126cb40;
@@ -235,7 +237,6 @@ struct Unk_239a418_Ref<Unk_239a418> {
     Unk_1215d70_Self_90* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_239a418_Ref<Unk_239a418>, field_0, 0x0);
-void Unk_5e2bc0(Unk_239a418*, void*);
 namespace nn {
 namespace os {
 u64 GetCurrentThread();

@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 namespace nn {
 namespace os {
@@ -231,7 +233,6 @@ struct Unk_236d3d8 {
     Unk_236d3d8() {}
 };
 void Unk_5cf8d0(nn::os::LightEventType*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 inline Unk_23e4758::~Unk_23e4758() {
     Unk_d5c100_Self_580* p0 = static_cast<Unk_23ec020*>(this)->field_580;
     if (p0 != nullptr) {

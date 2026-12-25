@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 namespace nn {
 struct TimeSpan {
     s64 nanoseconds;
@@ -1074,7 +1076,6 @@ struct Unk_b82d70_Self_10_8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_b82d70_Self_10_8, field_48, 0x48);
-void Unk_5e2bc0(Unk_239a418*, void*);
 struct Unk_b79c10_Self;
 struct Unk_b79c10_Paths;
 void Unk_b78ed0(Unk_b79c10_Self*, Unk_b79c10_Paths*, void*, void*, u32);

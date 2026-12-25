@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_12eff80_Self_270;
 struct Unk_New {
@@ -388,7 +390,6 @@ void Unk_12f0000(void*, void*, void*);
 extern "C" char* strrchr(const char*, int);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 void Unk_682dd0(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 bool Unk_1308340(void*);
 extern void* Unk_27ef230 __attribute__((visibility("hidden")));
 extern void* Unk_27ef238 __attribute__((visibility("hidden")));

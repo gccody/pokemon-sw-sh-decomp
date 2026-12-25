@@ -45,7 +45,9 @@ struct Unk_2383688 {
     Unk_2383688() {}
 };
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
-void Unk_363510(Unk_Indexed*, u32) __asm__("_ZN11Unk_2380db0C2Ej");
+struct Unk_2380db0 {
+    explicit Unk_2380db0(u32);
+};
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 extern u32 Unk_237e820;
@@ -55,7 +57,7 @@ extern Unk_24bbbb8_Data_0* Unk_24bbbb8;
 Unk_3045e0_Result* Unk_3b1950(u32 a0) {
     Unk_3045e0_Result* r0 = Unk_3045e0(Unk_237e820, 0x28);
     if (r0 != nullptr) {
-        Unk_363510(reinterpret_cast<Unk_Indexed*>(r0), a0);
+        new (r0) Unk_2380db0(a0);
         new (r0) Unk_2383688;
         r0->field_18 = 0;
         r0->field_20 = 0;

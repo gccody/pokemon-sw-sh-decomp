@@ -6,6 +6,7 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_2399fa8;
@@ -253,7 +254,6 @@ struct Unk_236d3d8 {
     Unk_236d3d8() {}
 };
 extern u32 Unk_2771620;
-void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_23f4660_Name Unk_7950c0(const char*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_1307dd0_call(void*, void*, bool);

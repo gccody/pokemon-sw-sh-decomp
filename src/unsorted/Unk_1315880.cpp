@@ -2,6 +2,8 @@
 #include <string.h>
 #include <types.h>
 #include <new>
+
+#include "gflib3/Unk_5e2bc0.h"
 struct Unk_239a418;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -115,7 +117,6 @@ struct Unk_236d658 {
 Unk_1315880_Local150 Unk_1318f70(void*, void*);
 Unk_23f4660_Name Unk_130b6b0(void*, u32);
 void Unk_13156f0(void*, u32, u32);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern void* Unk_24ba688;
 
 // 0x7101315880

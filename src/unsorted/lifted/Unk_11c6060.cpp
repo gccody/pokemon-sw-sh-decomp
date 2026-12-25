@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_23c1b18;
 struct Unk_23d4470_Callable;
@@ -714,7 +716,6 @@ struct Unk_11c9a30_Local48_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 namespace nn {
 namespace os {
 u64 GetCurrentThread();

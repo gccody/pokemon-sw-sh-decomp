@@ -8,6 +8,7 @@
 
 #include "battle/battle_engine/Unk_1379600.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_12adc20.h"
 #include "unsorted/Unk_14bb6b0.h"
 #include "unsorted/Unk_5dd790.h"
@@ -64,7 +65,6 @@ PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_150, 0x150);
 PKMN_SIZE_ASSERT(Unk_14ba9a0_Slot, 0x160);
 Unk_239a418_Ref<Unk_239a418> Unk_ec20(void* loader, u32, void* path, u32, u64 heap, u64);
-void Unk_5e2bc0(Unk_239a418* object, void* holder);
 void Unk_682dd0(void* data);
 void Unk_14bb280(void* slot);
 

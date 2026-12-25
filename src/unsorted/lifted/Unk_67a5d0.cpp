@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_1796d40;
 namespace nn {
 namespace os {
@@ -248,7 +250,6 @@ PKMN_OFFSET_ASSERT(Unk_686e10_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_686e10_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_686e10_Self, field_38, 0x38);
 void Unk_67f970(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

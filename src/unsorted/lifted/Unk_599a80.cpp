@@ -5,6 +5,8 @@
 #include <string.h>
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_5a0580_Vector2 {
     f32 field_0;
@@ -260,7 +262,6 @@ struct Unk_5aaf40_Self_0 {
 PKMN_OFFSET_ASSERT(Unk_5aaf40_Self_0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_5aaf40_Self_0, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_5aaf40_Self_0, field_70, 0x70);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_59c410(void*);
 void Unk_59c6a0(void*);
 void Unk_5e0bd0(void*);

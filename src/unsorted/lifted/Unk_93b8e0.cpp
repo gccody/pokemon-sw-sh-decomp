@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_93cc50;
 struct Unk_93cc80;
@@ -317,7 +319,6 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_98e3e0(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x710093b8e0
 bool Unk_93b8e0(void* a0, bool a1, bool a2) {

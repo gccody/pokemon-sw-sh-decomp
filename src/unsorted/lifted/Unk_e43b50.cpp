@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
 struct Unk_23c1b18;
@@ -489,7 +491,6 @@ void Unk_96c8a0(void*, void*);
 void Unk_68f670(void*, u64);
 void Unk_68f170(void*, u32);
 bool Unk_e44e10(void*, u32, u32);
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x7100e43b50
 void Unk_e43b50(void* a0, void* a1) {

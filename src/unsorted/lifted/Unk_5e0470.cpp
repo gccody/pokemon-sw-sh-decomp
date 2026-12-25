@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a360_Weak;
 struct Unk_239a418;
 struct Unk_239a360_0 {
@@ -251,7 +253,6 @@ struct Unk_5e3aa0_Self {
     Unk_5e3aa0_Self_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_5e3aa0_Self, field_8, 0x8);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 extern u8 Unk_27736f1;
 

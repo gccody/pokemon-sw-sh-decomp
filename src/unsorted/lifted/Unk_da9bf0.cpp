@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_da9bf0_Self_58;
 struct Unk_da9bf0_Self_80;
 struct Unk_da9bf0_Self_1da0;
@@ -248,7 +250,6 @@ struct Unk_23c14c0 {
     virtual void vf1();
     Unk_23c14c0() {}
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 inline Unk_239a418::~Unk_239a418() {
     Unk_da9bf0_Self_58* p0 = static_cast<Unk_23ef3e8*>(this)->field_58;
     if (p0 == nullptr) {

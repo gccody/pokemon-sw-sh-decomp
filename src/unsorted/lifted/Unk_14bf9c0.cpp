@@ -5,6 +5,7 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_23a1db8;
@@ -1411,7 +1412,6 @@ void Unk_17c1b70_call(Unk_17c1b70*, bool);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 void Unk_17c19e0_set(Unk_17c19e0*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_687a20_Result* Unk_687a20(void*, u64);
 void Unk_687a40(void*, void*, void*);
 void Unk_687770(void*);

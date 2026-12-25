@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_14b18e0_Self_8_8;
 struct Unk_14b18e0_Self_8 {
@@ -71,7 +73,6 @@ struct Unk_14b9640_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_14b9640_Self, field_360, 0x360);
 void Unk_14b21c0(void*, u64);
-void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_14b1a10_Return Unk_14b1a60(u64, bool, u32);
 u32 Unk_7c2b60(void*);
 extern void* Unk_24ba5d8;

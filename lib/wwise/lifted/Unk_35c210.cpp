@@ -87,6 +87,7 @@ PKMN_OFFSET_ASSERT(Unk_36d2d0_Arg1, field_24, 0x24);
 struct Unk_23817a8;
 struct Unk_2380db0 {
     Unk_2380db0();
+    explicit Unk_2380db0(u32);
     u64 _0[0x4];
     void* field_20;
     void* field_28;
@@ -154,7 +155,6 @@ struct Unk_2381750 {
     Unk_2381750() {}
 };
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
-void Unk_363510(Unk_Indexed*, u32) __asm__("_ZN11Unk_2380db0C2Ej");
 void Unk_35b620_set(Unk_35b620*);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
@@ -173,7 +173,7 @@ extern void* Unk_24bbc18;
 Unk_3045e0_Result* Unk_35c210(u32 a0) {
     Unk_3045e0_Result* r0 = Unk_3045e0(Unk_237e820, 0x40);
     if (r0 != nullptr) {
-        Unk_363510(reinterpret_cast<Unk_Indexed*>(r0), a0);
+        new (r0) Unk_2380db0(a0);
         new (r0) Unk_2380688;
         Unk_35b620_set(reinterpret_cast<Unk_35b620*>(r0->field_18));
         r0->field_30 = 0;

@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_b76440_Self_58;
 struct Unk_b76440_Self_80;
 struct Unk_b76440_Self {
@@ -279,7 +281,6 @@ struct Unk_23d1660 : Unk_23d1660_0, Unk_23d1660_48, Unk_23d1660_50 {
     void vf0();
     Unk_23d1660() {}
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x7100b76440
 Unk_b76440_Self_58* Unk_b76440(void* a0) {

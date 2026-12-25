@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_14da520_Self_58;
 struct Unk_14da520_Self_d8;
@@ -282,7 +284,6 @@ struct Unk_14ddb90_Self_50 {
     virtual void vf23();
 };
 void Unk_5e5560(void*, void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 inline Unk_24440a0::~Unk_24440a0() {
     new (reinterpret_cast<u8*>(static_cast<Unk_2444020*>(this)) + 0x60) Unk_236d3d8;
     Unk_14dbb70_Self_68* p0 = static_cast<Unk_2444020*>(this)->field_68;
