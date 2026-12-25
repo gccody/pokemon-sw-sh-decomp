@@ -10,8 +10,8 @@
 
 #include <types.h>
 
-#include "contents/btl_spot/source/state/Unk_23a2b20.h"
 #include "contents/btl_spot/source/state/Unk_b21dc0.h"
+#include "contents/btl_spot/source/state/Unk_b22560.h"
 #include "gflib3/Unk_239a418.h"
 
 // The battle spot's state class (src/contents/btl_spot/source/state/

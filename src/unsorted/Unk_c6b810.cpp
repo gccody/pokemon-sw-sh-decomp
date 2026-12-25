@@ -46,7 +46,8 @@ PKMN_SIZE_ASSERT(Unk_ed0960_Handle, 0x8);
 Unk_ed0960_Handle Unk_59b100_call(const Unk_59b100* self, u64 key);
 
 inline Unk_c6b810_Self_408_0_60* Unk_c6b810_Cast(Unk_c6b810_Self_408_0_60* object) {
-    if (object != nullptr && Unk_IsKind(static_cast<Unk_239a418_Type*>(object->vf0()), Unk_b4a5e0()))
+    if (object != nullptr &&
+        Unk_IsKind(static_cast<Unk_239a418_Type*>(object->vf0()), Unk_b4a5e0()))
         return object;
     return nullptr;
 }
@@ -61,7 +62,8 @@ Unk_ed0960_Handle Unk_c6b810(void* a0, u64 key) {
         if (p1 != nullptr) {
             Unk_c6b810_Self_408_0_60* object = Unk_c6b810_Cast(p1->field_60);
             if (object != nullptr)
-                handle = Unk_59b100_call(reinterpret_cast<const Unk_59b100*>(reinterpret_cast<u8*>(object) - 0x50), key);
+                handle = Unk_59b100_call(
+                    reinterpret_cast<const Unk_59b100*>(reinterpret_cast<u8*>(object) - 0x50), key);
         }
     }
     return handle;

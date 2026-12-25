@@ -72,7 +72,8 @@ PKMN_OFFSET_ASSERT(Unk_f19000_Self, field_dc20, 0xdc20);
 Unk_106bb30_Result* Unk_106bb30_getFieldc0Ptr(Unk_106bb30*);
 void* Unk_1064e20_getFieldc0Ptr(Unk_1064e20*);
 bool Unk_106de30(void*);
-bool Unk_106dfe0(void*, void*);
+struct Unk_106dcb0_Return;
+bool Unk_106dfe0(const Unk_106dcb0_Return&, const Unk_106dcb0_Return&);
 void Unk_106dc30_set(Unk_106dc30*);
 Unk_106bb20_Result* Unk_106bb20_getField60Ptr(Unk_106bb20*);
 Unk_f19000_Local78_ Unk_1064970(void*, void*);
@@ -103,7 +104,8 @@ void Unk_f19000(void* a0) {
                 u64 v1 = 0;
                 for (;;) {
                     bool r1 = Unk_106de30(p4);
-                    if (r1 && Unk_106dfe0(p4, &l0)) {
+                    if (r1 && Unk_106dfe0(*reinterpret_cast<const Unk_106dcb0_Return*>(p4),
+                                          *reinterpret_cast<const Unk_106dcb0_Return*>(&l0))) {
                         Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l1));
                         *static_cast<Unk_Block<0x28>*>(p4) =
                             *reinterpret_cast<Unk_Block<0x28>*>(&l1);

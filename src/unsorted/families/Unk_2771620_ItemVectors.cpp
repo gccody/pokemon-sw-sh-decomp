@@ -35,7 +35,6 @@ PKMN_SIZE_ASSERT(Unk_1332440, 0x158);
 
 // 0x7101332440
 // 0x7101434ea0 ~ its __swap_out_circular_buffer
-// NON_MATCHING: the item's member copies are loaded and stored in another order (0.908)
 template void Unk_2771620_ItemVector<Unk_1332440>::__push_back_slow_path<Unk_1332440>(
     Unk_1332440&&);
 // 0x7101435000

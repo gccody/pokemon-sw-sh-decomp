@@ -32,7 +32,8 @@ Unk_652800_Entry* Unk_652800(void* self, u32 index);
 
 // 0x7100c784d0
 Unk_239a418_Ref<Unk_239ca40> Unk_c784d0(void* self, u32 group, u32 index) {
-    const Unk_239a418_Ref2<Unk_239a418_Handle>& handle = Unk_652800(Unk_6527d0(self, group), index)->field_20;
+    const Unk_239a418_Ref2<Unk_239a418_Handle>& handle =
+        Unk_652800(Unk_6527d0(self, group), index)->field_20;
     return handle.m_ptr != nullptr ? Unk_Lock<Unk_239ca40>(handle.m_ptr)
                                    : Unk_239a418_Ref<Unk_239ca40>();
 }

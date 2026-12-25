@@ -136,17 +136,20 @@ bool Unk_c6bf30(void* a0, u64 a1, f32 a2, f32 a3) {
     bool all = true;
     s32 count = 0;
     {
-    Unk_23d4470_Callable call(&Unk_c6ee90, &Unk_c6f030_update, &Unk_c6f040_set, &Unk_c6f060_set,
-                              Unk_c6bf30_Captures{&all, reinterpret_cast<const Unk_5cfaf0_Name*>(a1), &l0, &l1, &count});
-    for (Unk_c6bf30_Part **it = self->field_408, **end = self->field_410; it != end; ++it) {
-        Unk_c6bf30_Part* part = *it;
-        if (part != nullptr) {
-            Unk_c6bf30_Interface* object = part->field_60;
-            if (object != nullptr && Unk_IsKind(static_cast<Unk_239a418_Type*>(object->vf0()), Unk_b4a5e0())) {
-                Unk_Invoke<void>(&call, reinterpret_cast<u64>(object) - 0x50);
+        Unk_23d4470_Callable call(
+            &Unk_c6ee90, &Unk_c6f030_update, &Unk_c6f040_set, &Unk_c6f060_set,
+            Unk_c6bf30_Captures{&all, reinterpret_cast<const Unk_5cfaf0_Name*>(a1), &l0, &l1,
+                                &count});
+        for (Unk_c6bf30_Part **it = self->field_408, **end = self->field_410; it != end; ++it) {
+            Unk_c6bf30_Part* part = *it;
+            if (part != nullptr) {
+                Unk_c6bf30_Interface* object = part->field_60;
+                if (object != nullptr &&
+                    Unk_IsKind(static_cast<Unk_239a418_Type*>(object->vf0()), Unk_b4a5e0())) {
+                    Unk_Invoke<void>(&call, reinterpret_cast<u64>(object) - 0x50);
+                }
             }
         }
-    }
     }
     return all && count != 0;
 }
