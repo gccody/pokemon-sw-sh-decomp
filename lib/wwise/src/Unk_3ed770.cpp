@@ -38,7 +38,7 @@ struct Unk_3ed770_Self {
 void Unk_3edaa0(void*);
 void Unk_3ebb80(void*, void*);
 void Unk_3eba40(void*, void*);
-void Unk_3f09f0(void*, void*);
+void Unk_3f09f0(void*, void*) __asm__("_ZN5RTreeIPvfLi3EfLi8ELi4EE12RemoveAllRecEPNS1_4NodeE");
 
 // 0x71003ed770
 void Unk_3ed770(void* a0) {

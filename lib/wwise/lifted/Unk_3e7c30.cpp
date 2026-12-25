@@ -239,7 +239,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 extern u32 Unk_2385820;
 bool Unk_3eb5a0(void*, void*, void*, void*, void*);
 void Unk_3ed770(void*);
-u64 Unk_3f09f0(void*, void*);
+u64 Unk_3f09f0(void*, void*) __asm__("_ZN5RTreeIPvfLi3EfLi8ELi4EE12RemoveAllRecEPNS1_4NodeE");
 void Unk_3f1150(void*);
 bool Unk_3f2960(u64, void*, void*, void*, void*);
 bool Unk_3f2b00(void*, void*);
