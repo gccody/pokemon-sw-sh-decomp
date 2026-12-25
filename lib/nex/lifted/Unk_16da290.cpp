@@ -414,7 +414,7 @@ struct Unk_16efe70_Self_2d8_10 {
     Unk_16efe70_Self_2d8_10_10_Links field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_16efe70_Self_2d8_10, field_8, 0x8);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 namespace nn {
 namespace nex {
 class MatchmakeSession;
@@ -451,7 +451,7 @@ void Unk_16da290(void* a0) {
         while (p5 != p0) {
             Unk_16da290_Self_88* p6 = p5->field_8;
             reinterpret_cast<Unk_16da290_Self_88_10*>(&p5->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p5));
+            Unk_15b9390(p5);
             p5 = p6;
         }
     }
@@ -468,7 +468,7 @@ void Unk_16da290(void* a0) {
         while (p12 != p7) {
             Unk_16da290_Self_98* p13 = p12->field_8;
             reinterpret_cast<Unk_16da290_Self_98_10*>(&p12->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p12));
+            Unk_15b9390(p12);
             p12 = p13;
         }
     }
@@ -489,7 +489,7 @@ void Unk_16da290(void* a0) {
         while (p20 != p15) {
             Unk_16da290_Self_90* p21 = p20->field_8;
             reinterpret_cast<Unk_16da290_Self_90_10*>(&p20->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p20));
+            Unk_15b9390(p20);
             p20 = p21;
         }
     }
@@ -506,7 +506,7 @@ void Unk_16da290(void* a0) {
         while (p27 != p22) {
             Unk_16da290_Self_118* p28 = p27->field_8;
             reinterpret_cast<Unk_16da290_Self_118_10*>(&p27->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p27));
+            Unk_15b9390(p27);
             p27 = p28;
         }
     }
@@ -552,7 +552,7 @@ void Unk_16da290(void* a0) {
         while (p41 != p36) {
             Unk_16da290_Self_e0* p42 = p41->field_8;
             reinterpret_cast<Unk_16da290_Self_e0_10*>(&p41->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p41));
+            Unk_15b9390(p41);
             p41 = p42;
         }
     }
@@ -572,7 +572,7 @@ void Unk_16da290(void* a0) {
         Unk_16da290_Self_f0* p49 = p46;
         while (p49 != p44) {
             Unk_16da290_Self_f0* p50 = p49->field_8;
-            Unk_15b9390(reinterpret_cast<u64>(p49));
+            Unk_15b9390(p49);
             p49 = p50;
         }
     }
@@ -588,7 +588,7 @@ void Unk_16da290(void* a0) {
         Unk_16da290_Self_128* p56 = p53;
         while (p56 != p51) {
             Unk_16da290_Self_128* p57 = p56->field_8;
-            Unk_15b9390(reinterpret_cast<u64>(p56));
+            Unk_15b9390(p56);
             p56 = p57;
         }
     }
@@ -613,7 +613,7 @@ void Unk_16da290(void* a0) {
         while (p63 != p58) {
             Unk_16da290_Self_100* p64 = p63->field_8;
             reinterpret_cast<Unk_16da290_Self_100_10*>(&p63->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p63));
+            Unk_15b9390(p63);
             p63 = p64;
         }
     }
@@ -633,7 +633,7 @@ void Unk_16da290(void* a0) {
             Unk_16da290_Self_108_18* p71 = p68;
             while (p71 != p66) {
                 Unk_16da290_Self_108_18* p72 = p71->field_8;
-                Unk_15b9390(reinterpret_cast<u64>(p71));
+                Unk_15b9390(p71);
                 p71 = p72;
             }
         }

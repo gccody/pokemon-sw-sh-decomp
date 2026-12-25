@@ -59,7 +59,7 @@ struct Unk_6a8ff0_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_6a8ff0_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_6a8ff0_Arg1, field_8, 0x8);
 void Unk_6a8ff0(void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71006a89f0
 Unk_6a89f0_Self_38* Unk_6a89f0(void* a0) {
@@ -112,5 +112,5 @@ void Unk_6a8ff0(void* a0, void* a1) {
     }
     Unk_6a8ff0(a0, p1_->field_0);
     Unk_6a8ff0(a0, p1_->field_8);
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }

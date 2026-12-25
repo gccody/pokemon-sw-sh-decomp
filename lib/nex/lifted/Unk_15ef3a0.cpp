@@ -388,7 +388,7 @@ void Unk_1611e10(void*, Unk_1611e10_Node*);
 Unk_160c220_Local28 Unk_15b8d60();
 void Unk_160bf20(void*);
 extern u32 Unk_27f3b18;
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_1611ec0(u64, void*);
 extern u8 Unk_27f9198 __attribute__((visibility("hidden")));
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -511,7 +511,7 @@ void Unk_1611ec0(u64 a0, void* a1) {
     Unk_1611ec0(a0, p1_->field_0);
     Unk_1611ec0(a0, p1_->field_8);
     reinterpret_cast<nn::nex::InetAddress*>(p1_->field_20)->~InetAddress();
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x7101616910
@@ -643,7 +643,7 @@ void Unk_1623070(u64 a0, void* a1) {
     Unk_1623070(a0, p1_->field_0);
     Unk_1623070(a0, p1_->field_8);
     Unk_161ec10(p1_->field_b0);
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x7101623230
@@ -655,7 +655,7 @@ void Unk_1623230(u64 a0, void* a1) {
     Unk_1623230(a0, p1_->field_0);
     Unk_1623230(a0, p1_->field_8);
     new (reinterpret_cast<Unk_24537c0*>(p1_->field_20)) Unk_24537c0();
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x7101624b30
@@ -676,7 +676,7 @@ void Unk_1624b30(void* a0) {
             } while (p1 != p3);
         }
         p0->field_10 = p1;
-        Unk_15b9390(reinterpret_cast<u64>(p0->field_8));
+        Unk_15b9390(p0->field_8);
     }
     Unk_15b6e10(p0);
 }
@@ -691,7 +691,7 @@ void Unk_1624bd0(void* a0) {
     u64 v0 = p0->field_0;
     if (v0 != 0) {
         p0->field_8 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_15b6e10(p0);
 }
@@ -714,7 +714,7 @@ void Unk_1624c30(void* a0) {
             } while (p1 != p3);
         }
         p0->field_8 = p1;
-        Unk_15b9390(reinterpret_cast<u64>(p0->field_0));
+        Unk_15b9390(p0->field_0);
     }
     Unk_15b6e10(p0);
 }

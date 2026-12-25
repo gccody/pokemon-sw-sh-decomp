@@ -11,7 +11,7 @@
 #include "unsorted/net_request/Unk_10ff440.h"
 
 void* Unk_15b9340(size_t size);
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 
 namespace nn {
 namespace nex {
@@ -25,7 +25,7 @@ public:
     template <class U>
     MemAllocator(const MemAllocator<U>&) {}
     T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    void deallocate(T* p, size_t) { Unk_15b9390(p); }
     template <class U>
     bool operator==(const MemAllocator<U>&) const {
         return true;

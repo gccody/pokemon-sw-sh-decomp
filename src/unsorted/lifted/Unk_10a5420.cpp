@@ -45,7 +45,7 @@ PKMN_OFFSET_ASSERT(Unk_10a54c0_Self, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_10a54c0_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_10a54c0_Self, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_10a54c0_Self, field_50, 0x50);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_10a5510(u64, void*);
 void Unk_15b6e10(void*);
 
@@ -56,7 +56,7 @@ void Unk_10a5420(void* a0) {
     u64 v0 = self->field_48;
     if (v0 != 0) {
         self->field_50 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_10a5510(reinterpret_cast<u64>(self->field_28), self->field_30);
     Unk_15b6e10(self);
@@ -69,7 +69,7 @@ void Unk_10a5470(void* a0) {
     u64 v0 = self->field_48;
     if (v0 != 0) {
         self->field_50 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_10a5510(reinterpret_cast<u64>(self->field_28), self->field_30);
 }
@@ -81,7 +81,7 @@ void Unk_10a54c0(void* a0) {
     u64 v0 = self->field_48;
     if (v0 != 0) {
         self->field_50 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_10a5510(reinterpret_cast<u64>(self->field_28), self->field_30);
     Unk_15b6e10(self);

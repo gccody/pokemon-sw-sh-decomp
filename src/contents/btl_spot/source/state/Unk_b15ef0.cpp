@@ -44,7 +44,7 @@ public:
     };
 };
 
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 void* Unk_15b9340(size_t size);
 
 namespace nn {
@@ -60,7 +60,7 @@ public:
     template <class U>
     MemAllocator(const MemAllocator<U>&) {}
     T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    void deallocate(T* p, size_t) { Unk_15b9390(p); }
     template <class U, class... Args>
     void construct(U* p, Args&&... args) {
         ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);

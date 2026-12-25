@@ -95,7 +95,7 @@ PKMN_OFFSET_ASSERT(Unk_15cbc00_S4, field_10, 0x10);
 void Unk_15ca170(Unk_15c90e0_Registry*, u32, nn::nex::qVector<u32>*);
 void Unk_15cb450(void*, void*, void*, void*);
 void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15c90e0(void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
@@ -146,7 +146,7 @@ void Unk_15cbc00(void* a0, void* a1, u32 a2, void* a3) {
             void* p5 = l1.field_0;
             if (p5 != nullptr) {
                 l1.field_8 = p5;
-                Unk_15b9390(reinterpret_cast<u64>(p5));
+                Unk_15b9390(p5);
             }
             p1 = p3;
         } else {
@@ -181,5 +181,5 @@ void Unk_15cbc00(void* a0, void* a1, u32 a2, void* a3) {
         return;
     }
     l0.field_8 = p18;
-    Unk_15b9390(reinterpret_cast<u64>(p18));
+    Unk_15b9390(p18);
 }

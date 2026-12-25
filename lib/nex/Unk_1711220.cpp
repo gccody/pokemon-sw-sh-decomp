@@ -1,6 +1,6 @@
 // Scope: common
 #include <types.h>
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 // NEX's list (libc++'s std::list with its allocator), as far as it's used here.
 struct Unk_15b9390_Links {
     Unk_15b9390_Links* field_0;
@@ -31,7 +31,7 @@ struct Unk_15b9390_List {
                 it = it->field_8;
                 T* value = &node->field_10;
                 value->~T();
-                Unk_15b9390(reinterpret_cast<u64>(node));
+                Unk_15b9390(node);
             }
         }
     }

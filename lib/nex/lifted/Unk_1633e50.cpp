@@ -71,7 +71,7 @@ struct Unk_2454750 {
     Unk_2454750() {}
 };
 void Unk_15c90e0(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -133,7 +133,7 @@ nn::nex::ProtocolCallContext::~ProtocolCallContext() {
     u64 v1 = field_90;
     if (v1 != 0) {
         field_98 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     reinterpret_cast<Unk_244f928*>(this)->~Unk_244f928();
 }

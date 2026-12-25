@@ -70,7 +70,7 @@ struct Unk_23a2630 {
     virtual void vf1();
     Unk_23a2630() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern u32 Unk_27f9600;
 extern Unk_27f9608_Data_0* Unk_27f9608;
 
@@ -83,7 +83,7 @@ void Unk_16258d0(void* a0) {
         return;
     }
     self->field_18 = v0;
-    Unk_15b9390(v0);
+    Unk_15b9390(reinterpret_cast<void*>(v0));
 }
 
 // 0x7101627150
@@ -102,7 +102,7 @@ void Unk_1627150(void* a0) {
     u64 v0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_e0;
     if (v0 != 0) {
         static_cast<nn::nex::StepSequenceJob*>(a0)->field_e8 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     new (static_cast<u8*>(a0) + 0xb0) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_b0)->Unk_15bc310();

@@ -378,7 +378,7 @@ PKMN_OFFSET_ASSERT(Unk_162d790_Arg1, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_162d790_Arg1, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_162d790_Arg1, field_28, 0x28);
 void Unk_15ba7a0(nn::nex::ObjectThreadRoot*, s32);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
 extern u32 Unk_27f9600;
 extern Unk_27f9608_Data_0* Unk_27f9608;
@@ -482,7 +482,7 @@ void Unk_16271f0(void* a0) {
     u64 v0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_e0;
     if (v0 != 0) {
         static_cast<nn::nex::StepSequenceJob*>(a0)->field_e8 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     new (static_cast<u8*>(a0) + 0xb0) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_b0)->Unk_15bc310();
@@ -498,17 +498,17 @@ void Unk_1628340(void* a0) {
     u64 v0 = self->field_c0;
     if (v0 != 0) {
         self->field_c8 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     u64 v1 = self->field_a8;
     if (v1 != 0) {
         self->field_b0 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     u64 v2 = self->field_90;
     if (v2 != 0) {
         self->field_98 = v2;
-        Unk_15b9390(v2);
+        Unk_15b9390(reinterpret_cast<void*>(v2));
     }
     new (reinterpret_cast<u8*>(self) + 0x30) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(self->field_30)->Unk_15bc310();
@@ -626,7 +626,7 @@ void Unk_162a900(void* a0) {
     u64 v0 = self->field_10;
     if (v0 != 0) {
         self->field_18 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_15b6e10(self);
 }

@@ -261,7 +261,7 @@ extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 void Unk_15fd920(void*, u32);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 bool Unk_15f68e0(void*, void*, void*);
 extern u32 Unk_1f3d290;
 extern u32 Unk_1f3d294;
@@ -429,7 +429,7 @@ Unk_2451670::~Unk_2451670() {
         return;
     }
     field_10 = p12;
-    Unk_15b9390(reinterpret_cast<u64>(p12));
+    Unk_15b9390(p12);
 }
 
 // 0x710160fc50

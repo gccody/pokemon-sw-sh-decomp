@@ -68,7 +68,7 @@ struct Unk_158a830_S0 {
     u64 _0[0x3];
 };
 bool Unk_1576640(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, const nn::nex::qVector<Unk_158c660>&, const bool&, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_1572cf0(void*, void*, u64, u64, u64, u64, u32, u64, u64, u64, bool);
 bool Unk_1579280(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, const Unk_158ec60&, const bool&, void*);
 bool Unk_1579610(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<Unk_158f560>&, const nn::nex::qVector<Unk_158ec60>&, const bool&, const bool&, void*, void*);
@@ -102,7 +102,7 @@ bool Unk_1572790(void* a0, void* a1, void* a2, void* a3, bool a4, void* a5) {
             } while (p0 != p2);
         }
         l1.field_8 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(l1.field_0));
+        Unk_15b9390(l1.field_0);
         return r0;
     }
     return r0;

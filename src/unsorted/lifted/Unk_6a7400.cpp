@@ -65,7 +65,7 @@ struct Unk_23a2830 {
 };
 void Unk_158c1f0_set(Unk_158c1f0*, const Unk_158c1f0_arg1*);
 bool Unk_6a7540(void*, u64, u64, u32);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71006a7400
 bool Unk_6a7400(u64 a0, u64 a1, void* a2, u32 a3) {
@@ -116,7 +116,7 @@ bool Unk_6a7400(u64 a0, u64 a1, void* a2, u32 a3) {
             } while (p4 != p6);
         }
         l0.field_50 = p4;
-        Unk_15b9390(reinterpret_cast<u64>(l0.field_48));
+        Unk_15b9390(l0.field_48);
         return r0;
     }
     return r0;

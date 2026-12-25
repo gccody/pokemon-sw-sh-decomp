@@ -96,7 +96,7 @@ u64 Unk_15bca70(const nn::nex::String*);
 void Unk_15bd5a0(void*, void*, u64);
 Unk_15cc060_Local28 Unk_15b8d60();
 Unk_15d2490_Result* Unk_15d2490(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71015c8090
 void Unk_15c8090(void* a0, void* a1) {
@@ -141,5 +141,5 @@ void Unk_15d2720(void* a0) {
     *p0->field_8 = p1;
     --r0->field_10;
     reinterpret_cast<Unk_15d2490_Result_8_10*>(&p0->field_10)->vf0();
-    Unk_15b9390(reinterpret_cast<u64>(p0));
+    Unk_15b9390(p0);
 }

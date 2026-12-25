@@ -394,7 +394,7 @@ struct Unk_2450b98 {
     virtual void vf6();
     Unk_2450b98() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15cac40(void*);
 void Unk_15db1b0(void*);
 bool Unk_15da940(void*);
@@ -435,7 +435,7 @@ Unk_24508c0::~Unk_24508c0() {
         Unk_15d6fd0_Self_118* p4 = p1;
         while (p4 != reinterpret_cast<Unk_15d6fd0_Self_118*>(&field_110)) {
             Unk_15d6fd0_Self_118* p5 = p4->field_8;
-            Unk_15b9390(reinterpret_cast<u64>(p4));
+            Unk_15b9390(p4);
             p4 = p5;
         }
     }
@@ -510,7 +510,7 @@ void Unk_15db100(void* a0) {
         *p0->field_8 = p1;
         --static_cast<nn::nex::StepSequenceJob*>(a0)->field_108;
         reinterpret_cast<Unk_15db100_Self_100_10*>(&p0->field_10)->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p0));
+        Unk_15b9390(p0);
         return;
     }
     Unk_15db100_Local40 l0;
@@ -608,7 +608,7 @@ Unk_2450e10::~Unk_2450e10() {
     new (reinterpret_cast<u8*>(this) + 0x158) Unk_24510b0;
     u64 v0 = field_1b8;
     if (v0 != 0) {
-        Unk_15b9390(v0 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v0 - 4));
         field_1b8 = 0;
         field_1c1 = false;
     }
@@ -631,7 +631,7 @@ Unk_2450e10::~Unk_2450e10() {
         while (p5 != reinterpret_cast<Unk_15e53f0_Self_148*>(&field_140)) {
             Unk_15e53f0_Self_148* p6 = p5->field_8;
             reinterpret_cast<Unk_15e53f0_Self_148_10*>(&p5->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p5));
+            Unk_15b9390(p5);
             p5 = p6;
         }
     }

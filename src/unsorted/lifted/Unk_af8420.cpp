@@ -202,7 +202,7 @@ void Unk_afaf60_call(const Unk_afaf60*, Unk_afaf60_arg1*) __attribute__((visibil
 void Unk_afaf90_call(const Unk_afaf90*, Unk_afaf90_arg1*) __attribute__((visibility("hidden")));
 void Unk_11009c0_clearField78(Unk_11009c0*);
 Unk_e71830_Result* Unk_e71830(const Unk_239a418_Ref<Unk_239a418_Handle>&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern Unk_24ba668_Data_0* Unk_24ba668;
 
 // 0x7100af8420
@@ -257,5 +257,5 @@ void Unk_af8420(void* a0, u32 a1, u32 a2, u32 a3) {
         } while (p0 != p2);
     }
     l1.field_8 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(l1.field_0));
+    Unk_15b9390(l1.field_0);
 }

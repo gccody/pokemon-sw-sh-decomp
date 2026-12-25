@@ -323,7 +323,7 @@ extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 bool Unk_15cb8d0(void*, void*);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 void Unk_15bfdb0();
@@ -408,14 +408,14 @@ void Unk_15c6ab0(void* a0, u64 a1) {
     if (v1 >= v0) {
         v2 = v0;
         memcpy(p0, static_cast<const void*>(p1), v2);
-        Unk_15b9390(reinterpret_cast<u64>(static_cast<nn::nex::Buffer*>(a0)->field_10));
+        Unk_15b9390(static_cast<nn::nex::Buffer*>(a0)->field_10);
         static_cast<nn::nex::Buffer*>(a0)->field_20 = v0;
         static_cast<nn::nex::Buffer*>(a0)->field_10 = p0;
         return;
     }
     v2 = v1;
     memcpy(p0, static_cast<const void*>(p1), v2);
-    Unk_15b9390(reinterpret_cast<u64>(static_cast<nn::nex::Buffer*>(a0)->field_10));
+    Unk_15b9390(static_cast<nn::nex::Buffer*>(a0)->field_10);
     static_cast<nn::nex::Buffer*>(a0)->field_20 = v0;
     static_cast<nn::nex::Buffer*>(a0)->field_10 = p0;
 }

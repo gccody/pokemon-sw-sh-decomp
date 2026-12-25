@@ -1706,7 +1706,7 @@ void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15c5370(nn::nex::ProtocolCallContext*);
 void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
 void Unk_15b6e10(void*);
@@ -1807,7 +1807,7 @@ Unk_2451150::~Unk_2451150() {
     Unk_15ebe40_Self_10* p5 = p2;
     do {
         Unk_15ebe40_Self_10* p6 = p5->field_8;
-        Unk_15b9390(reinterpret_cast<u64>(p5));
+        Unk_15b9390(p5);
         p5 = p6;
     } while (p5 != p0);
 }
@@ -1841,7 +1841,7 @@ void Unk_15eda40(void* a0) {
     do {
         Unk_15eda40_Self_10* p6 = p5->field_8;
         reinterpret_cast<Unk_15eda40_Self_10_10*>(&p5->field_10)->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p5));
+        Unk_15b9390(p5);
         p5 = p6;
     } while (p5 != p0);
 }
@@ -1862,7 +1862,7 @@ void Unk_15edac0(void* a0) {
         while (p5 != p0) {
             Unk_15edac0_Self_10* p6 = p5->field_8;
             reinterpret_cast<Unk_15edac0_Self_10_10*>(&p5->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p5));
+            Unk_15b9390(p5);
             p5 = p6;
         }
     }
@@ -2084,7 +2084,7 @@ void Unk_15f6fe0(void* a0, void* a1) {
             }
             --self->field_18;
             std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p0), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p2));
-            Unk_15b9390(reinterpret_cast<u64>(p2));
+            Unk_15b9390(p2);
         }
     }
     u32 v2 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p1_->field_8), -1);
@@ -2217,27 +2217,27 @@ Unk_2451418::~Unk_2451418() {
     p18->~Unk_244f090();
     u64 v3 = field_200;
     if (v3 != 0) {
-        Unk_15b9390(v3);
+        Unk_15b9390(reinterpret_cast<void*>(v3));
     }
     u64 v4 = field_1d0;
     if (v4 != 0) {
         field_1d8 = v4;
-        Unk_15b9390(v4);
+        Unk_15b9390(reinterpret_cast<void*>(v4));
     }
     Unk_15f8840_Self_1b8_0** p19 = field_1b8;
     if (p19 != nullptr) {
         field_1c0 = p19;
-        Unk_15b9390(reinterpret_cast<u64>(p19));
+        Unk_15b9390(p19);
     }
     Unk_15f8840_Self_e0_0** p20 = field_e0;
     if (p20 != nullptr) {
         field_e8 = p20;
-        Unk_15b9390(reinterpret_cast<u64>(p20));
+        Unk_15b9390(p20);
     }
     Unk_15f8840_Self_c8_0** p21 = field_c8;
     if (p21 != nullptr) {
         field_d0 = p21;
-        Unk_15b9390(reinterpret_cast<u64>(p21));
+        Unk_15b9390(p21);
     }
     reinterpret_cast<Unk_2450a60*>(this)->~Unk_2450a60();
 }
@@ -2695,7 +2695,7 @@ void Unk_160cc70(void* a0) {
         p2->vf1();
     }
     reinterpret_cast<nn::nex::InetAddress*>(p0->field_18)->~InetAddress();
-    Unk_15b9390(reinterpret_cast<u64>(p0));
+    Unk_15b9390(p0);
 }
 
 // 0x710160e2b0
@@ -2717,7 +2717,7 @@ void Unk_160e2b0(void* a0) {
             p2->vf1();
         }
         reinterpret_cast<nn::nex::InetAddress*>(p0->field_18)->~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(p0));
+        Unk_15b9390(p0);
         u64 v3 = self->field_50;
         v1 = v3;
     }
@@ -2740,7 +2740,7 @@ void Unk_160e2b0(void* a0) {
             p5->vf1();
         }
         reinterpret_cast<nn::nex::InetAddress*>(p3->field_18)->~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(p3));
+        Unk_15b9390(p3);
         u64 v7 = self->field_20;
         v5 = v7;
     } while (v5 != 0);
@@ -2825,7 +2825,7 @@ void Unk_1611f10(void* a0) {
             p2->vf1();
         }
         reinterpret_cast<nn::nex::InetAddress*>(p0->field_18)->~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(p0));
+        Unk_15b9390(p0);
         u64 v3 = self->field_18;
         v1 = v3;
     } while (v1 != 0);
@@ -2845,7 +2845,7 @@ Unk_1612790_Arg1* Unk_1612790(void* a0, void* a1) {
     new (reinterpret_cast<u8*>(p1_) + 0x30) Unk_24510b0;
     u64 v0 = p1_->field_90;
     if (v0 != 0) {
-        Unk_15b9390(v0 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v0 - 4));
         p1_->field_90 = 0;
         p1_->field_99 = false;
     }
@@ -2856,7 +2856,7 @@ Unk_1612790_Arg1* Unk_1612790(void* a0, void* a1) {
     reinterpret_cast<Unk_1611190*>(p1_->field_78)->~map();
     reinterpret_cast<Unk_1611190*>(p1_->field_60)->~map();
     reinterpret_cast<Unk_1610dd0*>(p1_->field_48)->~map();
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
     return p1;
 }
 
@@ -2879,7 +2879,7 @@ void Unk_1616630(void* a0) {
             p2->vf1();
         }
         reinterpret_cast<nn::nex::InetAddress*>(p0->field_18)->~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(p0));
+        Unk_15b9390(p0);
         u64 v3 = self->field_18;
         v1 = v3;
     }
@@ -2905,7 +2905,7 @@ void Unk_1616740(void* a0) {
             p2->vf1();
         }
         reinterpret_cast<nn::nex::InetAddress*>(p0->field_18)->~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(p0));
+        Unk_15b9390(p0);
         u64 v3 = self->field_18;
         v1 = v3;
     }
@@ -3115,7 +3115,7 @@ void Unk_16230c0(u64 a0, void* a1) {
             }
         }
     }
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x7101624170
@@ -3141,6 +3141,6 @@ Unk_1624170_Arg1* Unk_1624170(void* a0, void* a1) {
             }
         }
     }
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
     return p1;
 }

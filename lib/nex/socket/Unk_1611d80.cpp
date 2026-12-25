@@ -15,7 +15,7 @@ void Unk_1611d80(void* tree, Unk_1611d80_Node* node) {
     if (node != nullptr) {
         Unk_1611d80(tree, node->m_left);
         Unk_1611d80(tree, node->m_right);
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }
 
@@ -34,7 +34,7 @@ void Unk_1611dc0(void* tree, Unk_1611dc0_Node* node) {
         Unk_1611dc0(tree, node->m_left);
         Unk_1611dc0(tree, node->m_right);
         node->m_value.~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }
 
@@ -54,6 +54,6 @@ void Unk_1611e10(void* tree, Unk_1611e10_Node* node) {
         Unk_1611e10(tree, node->m_left);
         Unk_1611e10(tree, node->m_right);
         node->m_value.~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }

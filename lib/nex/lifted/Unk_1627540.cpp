@@ -132,7 +132,7 @@ extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern "C" void curl_easy_cleanup(void*);
-u64 Unk_15b9390(u64);
+u64 Unk_15b9390(void*);
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
     u8* slot = reinterpret_cast<u8*>(&Unk_27f3770) + N;
@@ -206,7 +206,7 @@ u64 Unk_162a640(void* a0) {
     u64 v0 = self->field_120;
     if (v0 != 0) {
         self->field_128 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     new (reinterpret_cast<u8*>(self) + 0xf8) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(self->field_f8)->Unk_15bc310();
@@ -223,5 +223,5 @@ u64 Unk_162a640(void* a0) {
         return 0;
     }
     self->field_20 = v1;
-    return Unk_15b9390(v1);
+    return Unk_15b9390(reinterpret_cast<void*>(v1));
 }

@@ -90,7 +90,7 @@ struct Unk_244fd40 {
 };
 void Unk_15bbbe0(Unk_15bbc10*);
 void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15d4b50(void*, Unk_15d4b50_Node*);
 void Unk_15d4b90(void*, Unk_15d4b90_Node*);
 extern u8 Unk_27f3738;
@@ -113,7 +113,7 @@ Unk_244f960::~Unk_244f960() {
     u64 v0 = field_88;
     if (v0 != 0) {
         field_90 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_15d4b50(field_60, static_cast<Unk_15d4b50_Node*>(field_68));
     Unk_15d4b90(&field_48, static_cast<Unk_15d4b90_Node*>(field_50));

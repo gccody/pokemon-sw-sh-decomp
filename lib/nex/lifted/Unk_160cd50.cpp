@@ -89,7 +89,7 @@ PKMN_OFFSET_ASSERT(Unk_1610660_Self_138, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1610660_Self_138, field_c, 0xc);
 Unk_160cd50_Local28 Unk_15b8d60();
 void Unk_1618200(void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 inline Unk_244dc08::~Unk_244dc08() {
 
 }
@@ -129,7 +129,7 @@ void Unk_160cd50(void* a0) {
         p4->vf1();
     }
     reinterpret_cast<nn::nex::InetAddress*>(p2->field_18)->~InetAddress();
-    Unk_15b9390(reinterpret_cast<u64>(p2));
+    Unk_15b9390(p2);
     Unk_160cd50_Localc8_0* p5 = l1.field_0;
     u32 v1 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p5->field_8), -1);
     if (v1 == 0 && p5->field_c == 0) {

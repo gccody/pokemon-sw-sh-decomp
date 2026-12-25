@@ -211,7 +211,7 @@ struct Unk_23a2630 {
     Unk_23a2630() {}
 };
 bool Unk_15ed0b0(void*, void*, u32, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern Unk_27f3aa8_Data_0* Unk_27f3aa8;
 void Unk_15e9b40(void*);
 u32 Unk_1618500(void*);
@@ -249,7 +249,7 @@ Unk_2450a60::~Unk_2450a60() {
                 new (reinterpret_cast<u8*>(this) + 0x10) Unk_24510b0;
                 u64 v1 = field_70;
                 if (v1 != 0) {
-                    Unk_15b9390(v1 - 4);
+                    Unk_15b9390(reinterpret_cast<void*>(v1 - 4));
                     field_70 = 0;
                     field_79 = false;
                 }
@@ -279,7 +279,7 @@ Unk_2450a60::~Unk_2450a60() {
     new (reinterpret_cast<u8*>(this) + 0x10) Unk_24510b0;
     u64 v3 = field_70;
     if (v3 != 0) {
-        Unk_15b9390(v3 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v3 - 4));
         field_70 = 0;
         field_79 = false;
     }
@@ -297,7 +297,7 @@ Unk_2451228::~Unk_2451228() {
     new (reinterpret_cast<u8*>(this) + 0x8) Unk_24510b0;
     u64 v0 = field_68;
     if (v0 != 0) {
-        Unk_15b9390(v0 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v0 - 4));
         field_68 = 0;
         field_71 = false;
     }

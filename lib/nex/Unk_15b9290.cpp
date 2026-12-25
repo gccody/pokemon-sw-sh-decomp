@@ -189,7 +189,7 @@ void* Unk_15b9340(size_t size) {
 }
 
 // 0x71015b9390
-void Unk_15b9390(u64 p) {
+void Unk_15b9390(void* p) {
     if (p != 0) {
         Unk_Free(reinterpret_cast<void*>(p));
     }

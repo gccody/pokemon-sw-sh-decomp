@@ -45,7 +45,7 @@ PKMN_OFFSET_ASSERT(Unk_1573aa0_Arg3, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1573aa0_Arg3, field_8, 0x8);
 std::__1::__vector_base_common<true>* Unk_15b9340(u64);
 Unk_15734a0_Return Unk_15735d0(void*, void*, u64, void*, u64, u64);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 Unk_1573aa0_Return Unk_1573bd0(void*, void*, u64, void*, u64, u64);
 
 // 0x71015734a0
@@ -107,7 +107,7 @@ Unk_15734a0_Return Unk_244ade8::vf88(void* a0, u64 a1, void* a2, u64 a3, u64 a4)
         return result;
     }
     l0.field_8 = p12;
-    Unk_15b9390(reinterpret_cast<u64>(p12));
+    Unk_15b9390(p12);
     return result;
 }
 
@@ -170,6 +170,6 @@ Unk_1573aa0_Return Unk_244ade8::vf89(void* a0, u64 a1, void* a2, u64 a3, u64 a4)
         return result;
     }
     l0.field_8 = p12;
-    Unk_15b9390(reinterpret_cast<u64>(p12));
+    Unk_15b9390(p12);
     return result;
 }

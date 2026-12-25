@@ -144,7 +144,7 @@ template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_b07bb0(nn::nex::qVector<u8>*, const u8* const&, const u8* const&);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71010dacc0
 void Unk_2415538::vf7(void* a0) {
@@ -178,6 +178,6 @@ void Unk_2415538::vf7(void* a0) {
     field_68 = 0x101;
     if (p7 != nullptr) {
         l1.field_8 = p7;
-        Unk_15b9390(reinterpret_cast<u64>(p7));
+        Unk_15b9390(p7);
     }
 }

@@ -66,7 +66,7 @@ bool Unk_6a3fa0(Unk_6a4020*);
 u64 Unk_6a4020_getFieldb8(const Unk_6a4020*);
 bool Unk_6a6fa0(u64, Unk_10e4280_Listener*);
 u32 Unk_6a7920(u64, const nn::nex::qVector<u64>&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_6a7050(u64, Unk_10e4280_Listener*);
 void Unk_6a4030(Unk_6a4020*);
 extern void* Unk_2778bf8;
@@ -115,7 +115,7 @@ bool Unk_10ea0c0(void* a0) {
                 u64 v2 = l0.field_0;
                 if (v2 != 0) {
                     l0.field_8 = v2;
-                    Unk_15b9390(v2);
+                    Unk_15b9390(reinterpret_cast<void*>(v2));
                 }
                 return false;
             }

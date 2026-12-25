@@ -155,7 +155,7 @@ void Unk_157fb60(void*, void*);
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x710157fcb0
 void Unk_157fcb0(void* a0) {
@@ -211,7 +211,7 @@ Unk_244b9e0::~Unk_244b9e0() {
     u64 v0 = field_f8;
     if (v0 != 0) {
         field_100 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_1581eb0_Self_c8* p0 = field_c8;
     if (p0 != nullptr) {
@@ -233,18 +233,18 @@ Unk_244b9e0::~Unk_244b9e0() {
                 }
                 Unk_1581eb0_Self_c8_m10* p9 = p5->field_0;
                 *reinterpret_cast<Unk_1581eb0_Self_c8_m10**>(reinterpret_cast<u8*>(p2) - 0x10) = p4;
-                Unk_15b9390(reinterpret_cast<u64>(p9));
+                Unk_15b9390(p9);
             }
             p2 = p5;
             p3 = p5;
         }
         field_d0 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(field_c8));
+        Unk_15b9390(field_c8);
     }
     u64 v1 = field_b0;
     if (v1 != 0) {
         field_b8 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     reinterpret_cast<nn::nex::StepSequenceJob*>(this)->~StepSequenceJob();
 }

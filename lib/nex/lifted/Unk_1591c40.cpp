@@ -78,7 +78,7 @@ struct Unk_244cd98 : Unk_244cd98_Fields {
     Unk_244cd98(const Unk_244cd98& other) : Unk_244cd98_Fields(other) {}
 };
 void* Unk_15b9340(size_t);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 namespace nn { namespace nex {
 template <class T>
@@ -89,7 +89,7 @@ public:
     template <class U>
     MemAllocator(const MemAllocator<U>&) {}
     T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    void deallocate(T* p, size_t) { Unk_15b9390(p); }
     template <class U, class... Args>
     void construct(U* p, Args&&... args) {
         ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);

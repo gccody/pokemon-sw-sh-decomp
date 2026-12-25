@@ -94,7 +94,7 @@ PKMN_OFFSET_ASSERT(Unk_161e5f0_Arg1, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_161e5f0_Arg1, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_161e5f0_Arg1, field_28, 0x28);
 void Unk_1611e60(u64, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 namespace nn { namespace socket { void InetNtop(s32, const void*, char*, u32); }}
 void Unk_15bd510(void*, void*, u64);
 void Unk_15bbf60(void*);
@@ -117,7 +117,7 @@ void Unk_1611e60(u64 a0, void* a1) {
     nn::nex::InetAddress* p1 = reinterpret_cast<nn::nex::InetAddress*>(p1_->field_20);
     p0->~InetAddress();
     p1->~InetAddress();
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x7101618510

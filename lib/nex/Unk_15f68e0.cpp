@@ -107,7 +107,7 @@ public:
 void Unk_15f67d0(void*, void*);
 struct Unk_15f6560_Entry {
     static void* operator new(size_t size) noexcept { return Unk_15b9340(size); }
-    static void operator delete(void* p) noexcept { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    static void operator delete(void* p) noexcept { Unk_15b9390(p); }
 
     nn::nex::Buffer* field_0;
     nn::nex::InetAddress field_8;

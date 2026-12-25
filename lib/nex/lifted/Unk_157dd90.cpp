@@ -86,7 +86,7 @@ struct Unk_23a2630 {
     virtual void vf1();
     Unk_23a2630() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x710157dd90
 Unk_244b758::~Unk_244b758() {
@@ -97,13 +97,13 @@ Unk_244b758::~Unk_244b758() {
     u64 v0 = field_280;
     if (v0 != 0) {
         field_288 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     new (reinterpret_cast<u8*>(this) + 0x1e0) Unk_244c258;
     u64 v1 = field_268;
     if (v1 != 0) {
         field_270 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     new (reinterpret_cast<u8*>(this) + 0x240) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(field_240)->Unk_15bc310();

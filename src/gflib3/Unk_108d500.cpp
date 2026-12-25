@@ -19,7 +19,7 @@
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_23f4660.h"
 
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 void* Unk_15b9340(size_t size);
 
 namespace nn {
@@ -35,7 +35,7 @@ public:
     template <class U>
     MemAllocator(const MemAllocator<U>&) {}
     T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    void deallocate(T* p, size_t) { Unk_15b9390(p); }
     template <class U>
     bool operator==(const MemAllocator<U>&) const {
         return true;

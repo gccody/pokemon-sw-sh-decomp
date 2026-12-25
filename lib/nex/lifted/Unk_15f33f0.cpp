@@ -501,7 +501,7 @@ bool Unk_15fde50(void*, void*);
 extern u8 Unk_244fa11;
 void Unk_1618200(void*, void*);
 bool Unk_1611690(const Unk_1611690_Key&, const Unk_1611690_Key&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15f90d0(void*);
 void Unk_1611d00(void*, Unk_1611d00_Node*);
 void Unk_15ebab0(void*);
@@ -719,7 +719,7 @@ void Unk_1602a60(void* a0, void* a1, u8 a2) {
             --self->field_10;
             std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(self->field_8), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p2));
             reinterpret_cast<nn::nex::InetAddress*>(p2->field_20)->~InetAddress();
-            Unk_15b9390(reinterpret_cast<u64>(p2));
+            Unk_15b9390(p2);
         }
     }
 }
@@ -846,7 +846,7 @@ Unk_2452a28::~Unk_2452a28() {
             p2->vf1();
         }
         reinterpret_cast<nn::nex::InetAddress*>(p0->field_18)->~InetAddress();
-        Unk_15b9390(reinterpret_cast<u64>(p0));
+        Unk_15b9390(p0);
         u64 v3 = field_18;
         v1 = v3;
     } while (v1 != 0);
@@ -922,6 +922,6 @@ u64 Unk_1624330(void* a0, void* a1) {
     --self->field_10;
     std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p1), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p8));
     new (reinterpret_cast<Unk_24537c0*>(p8->field_20)) Unk_24537c0();
-    Unk_15b9390(reinterpret_cast<u64>(p8));
+    Unk_15b9390(p8);
     return 1;
 }

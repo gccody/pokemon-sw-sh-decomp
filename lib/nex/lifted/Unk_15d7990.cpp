@@ -147,7 +147,7 @@ struct nn::nex::InetAddress {
     InetAddress();
 };
 void Unk_15cf150(u32);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 nn::nex::InetAddress* Unk_15b6dc0(u64);
 void Unk_15e9b40(void*);
 
@@ -197,14 +197,14 @@ nn::nex::RC4PacketEncDec::~RC4PacketEncDec() {
     void* p6 = field_20;
     if (p6 != nullptr) {
         field_28 = p6;
-        Unk_15b9390(reinterpret_cast<u64>(p6));
+        Unk_15b9390(p6);
     }
     void* p7 = field_8;
     if (p7 == nullptr) {
         return;
     }
     field_10 = p7;
-    Unk_15b9390(reinterpret_cast<u64>(p7));
+    Unk_15b9390(p7);
 }
 
 // 0x71015e9650

@@ -125,7 +125,7 @@ struct Unk_1599540_Self {
     Unk_1599540_Self_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_1599540_Self, field_8, 0x8);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_107ab40(void*);
 void Unk_15b6e10(void*);
 void Unk_15c90e0(void*);
@@ -143,7 +143,7 @@ void Unk_1584100(void* a0) {
     }
     u64 v0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_378;
     if (v0 != 0) {
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     reinterpret_cast<nn::nex::_DDL_DataStoreReqPostInfo*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_2f0)->~_DDL_DataStoreReqPostInfo();
     Unk_107ab40(static_cast<nn::nex::StepSequenceJob*>(a0)->field_1b8);

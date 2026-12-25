@@ -78,3 +78,6 @@ template bool JobDataStoreGetObject<Unk_DataStoreApiV0>::vf16(const void* data, 
 
 }  // namespace nex
 }  // namespace nn
+
+// 0x7101597be0
+template void std::vector<nn::nex::DataStoreKeyValue, nn::nex::MemAllocator<nn::nex::DataStoreKeyValue>>::assign<nn::nex::DataStoreKeyValue*>(nn::nex::DataStoreKeyValue*, nn::nex::DataStoreKeyValue*);

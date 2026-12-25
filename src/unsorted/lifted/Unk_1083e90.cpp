@@ -56,7 +56,7 @@ struct Unk_23cd468 {
     virtual void vf1();
     Unk_23cd468() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 Unk_1083e90_Self_0* Unk_15b9340(u64);
 void Unk_15b05a0_set(Unk_15b05a0*, const Unk_15b05a0_arg1*);
 
@@ -83,8 +83,8 @@ void Unk_1083e90(void* a0, void* a1, void* a2) {
                 } while (p1 != p3);
             }
             static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = p1;
-            Unk_15b9390(reinterpret_cast<u64>(
-                static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0));
+            Unk_15b9390(
+                static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0);
             memset(a0, 0, 0x18);
             p5 = nullptr;
         } else {

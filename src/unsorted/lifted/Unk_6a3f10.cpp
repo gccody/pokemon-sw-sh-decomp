@@ -146,7 +146,7 @@ extern Unk_2778bf8_Data_0* Unk_2778bf8;
 Unk_23a2790* Unk_15b9340(u64);
 bool Unk_6a6e70(void*, u64);
 void Unk_6a6bb0(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_6a89f0(void*);
 void Unk_6a9640(void*);
 void Unk_6a5900_call(Unk_6a5900*);
@@ -196,7 +196,7 @@ Unk_6a4030_Self_b8* Unk_6a4030(Unk_6a4020* a0) {
         Unk_6a4030_Self_b8* p1 = self->field_b8;
         if (p1 != nullptr) {
             p1->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p1));
+            Unk_15b9390(p1);
             self->field_b8 = nullptr;
         }
         return reinterpret_cast<Unk_6a4030_Self_b8*>(0x1);
@@ -213,7 +213,7 @@ Unk_6a4110_Self_c0* Unk_6a4110(void* a0) {
         Unk_6a4110_Self_c0* p1 = self->field_c0;
         if (p1 != nullptr) {
             p1->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p1));
+            Unk_15b9390(p1);
             self->field_c0 = nullptr;
         }
         return reinterpret_cast<Unk_6a4110_Self_c0*>(0x1);
@@ -230,7 +230,7 @@ Unk_6a41f0_Self_c8* Unk_6a41f0(Unk_6a41e0* a0) {
         Unk_6a41f0_Self_c8* p1 = self->field_c8;
         if (p1 != nullptr) {
             p1->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p1));
+            Unk_15b9390(p1);
             self->field_c8 = nullptr;
         }
         return reinterpret_cast<Unk_6a41f0_Self_c8*>(0x1);
@@ -247,7 +247,7 @@ Unk_6a42d0_Self_d0* Unk_6a42d0(Unk_6a42c0* a0) {
         Unk_6a42d0_Self_d0* p1 = self->field_d0;
         if (p1 != nullptr) {
             p1->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p1));
+            Unk_15b9390(p1);
             self->field_d0 = nullptr;
         }
         return reinterpret_cast<Unk_6a42d0_Self_d0*>(0x1);
@@ -264,7 +264,7 @@ Unk_6a43b0_Self_d8* Unk_6a43b0(Unk_6a43a0* a0) {
         Unk_6a43b0_Self_d8* p1 = self->field_d8;
         if (p1 != nullptr) {
             p1->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p1));
+            Unk_15b9390(p1);
             self->field_d8 = nullptr;
         }
         return reinterpret_cast<Unk_6a43b0_Self_d8*>(0x1);
@@ -281,7 +281,7 @@ Unk_6a4490_Self_e0* Unk_6a4490(Unk_6a4480* a0) {
         Unk_6a4490_Self_e0* p1 = self->field_e0;
         if (p1 != nullptr) {
             p1->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p1));
+            Unk_15b9390(p1);
             self->field_e0 = nullptr;
         }
         return reinterpret_cast<Unk_6a4490_Self_e0*>(0x1);

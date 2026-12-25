@@ -159,7 +159,7 @@ void Unk_15d4930(void* tree, Unk_15d4930_Node* node) {
         Unk_15d4930(tree, node->m_left);
         Unk_15d4930(tree, node->m_right);
         node->m_key.~String();
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }
 
@@ -173,7 +173,7 @@ void Unk_15d4b50(void* tree, Unk_15d4b50_Node* node) {
     if (node != nullptr) {
         Unk_15d4b50(tree, node->m_left);
         Unk_15d4b50(tree, node->m_right);
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }
 
@@ -187,6 +187,6 @@ void Unk_15d4b90(void* tree, Unk_15d4b90_Node* node) {
     if (node != nullptr) {
         Unk_15d4b90(tree, node->m_left);
         Unk_15d4b90(tree, node->m_right);
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }

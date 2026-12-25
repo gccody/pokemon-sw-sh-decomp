@@ -84,7 +84,7 @@ PKMN_OFFSET_ASSERT(Unk_23a2920, field_18, 0x18);
 struct Unk_6a90b0_Self_10 {};
 void Unk_6a8ff0(void*, void*);
 void Unk_15b6e10(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71006a8740
 Unk_23a28a0::Unk_23a28a0() {
@@ -139,5 +139,5 @@ Unk_23a2920::~Unk_23a2920() {
         } while (p0 != p2);
     }
     field_18 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(field_10));
+    Unk_15b9390(field_10);
 }

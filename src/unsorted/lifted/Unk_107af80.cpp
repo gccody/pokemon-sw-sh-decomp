@@ -125,7 +125,7 @@ extern u64 Unk_24ba150;
 void Unk_107ab40(void*);
 void Unk_15b6e10(void*);
 void Unk_107baf0(void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x710107af80
 void Unk_107af80(void* a0, void* a1, u32 a2) {
@@ -202,7 +202,7 @@ void Unk_107baf0(void* a0, void* a1) {
     }
     Unk_107baf0(a0, p1_->field_0);
     Unk_107baf0(a0, p1_->field_8);
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x710107bb30
@@ -212,7 +212,7 @@ void Unk_107bb30(void* a0) {
     u64 v0 = self->field_10;
     if (v0 != 0) {
         self->field_18 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_15b6e10(self);
 }

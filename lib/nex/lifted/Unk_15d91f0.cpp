@@ -173,7 +173,7 @@ struct Unk_15eb050_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_15eb050_Arg1, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_15eb050_Arg1, field_69, 0x69);
 Unk_15d91f0_Return Unk_15d9130(u32, const Unk_15bbc10&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void* Unk_15c5e40(void*, u32);
 void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
 u32* Unk_6a5230(void*);
@@ -232,7 +232,7 @@ Unk_2450be8::~Unk_2450be8() {
     u64 v2 = field_338;
     if (v2 != 0) {
         field_340 = v2;
-        Unk_15b9390(v2);
+        Unk_15b9390(reinterpret_cast<void*>(v2));
     }
     reinterpret_cast<nn::nex::InetAddress*>(field_280)->~InetAddress();
     Unk_15da690_Self_268* p2 = reinterpret_cast<Unk_15da690_Self_268*>(&field_260);
@@ -248,7 +248,7 @@ Unk_2450be8::~Unk_2450be8() {
         while (p7 != p2) {
             Unk_15da690_Self_268* p8 = p7->field_8;
             reinterpret_cast<Unk_15da690_Self_268_10*>(&p7->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p7));
+            Unk_15b9390(p7);
             p7 = p8;
         }
     }
@@ -267,7 +267,7 @@ Unk_2450be8::~Unk_2450be8() {
         while (p14 != p9) {
             Unk_15da690_Self_100* p15 = p14->field_8;
             reinterpret_cast<Unk_15da690_Self_100_10*>(&p14->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p14));
+            Unk_15b9390(p14);
             p14 = p15;
         }
     }

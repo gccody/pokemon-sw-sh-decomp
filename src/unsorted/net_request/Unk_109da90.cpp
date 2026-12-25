@@ -16,7 +16,7 @@
 
 #include "gflib3/Unk_239a418.h"
 
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 void* Unk_15b9340(size_t size);
 void Unk_15b6e10(void* p);
 
@@ -33,7 +33,7 @@ public:
     template <class U>
     MemAllocator(const MemAllocator<U>&) {}
     T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    void deallocate(T* p, size_t) { Unk_15b9390(p); }
     // A construct() of its own: libc++'s vector then moves its elements one
     // by one when it grows (as the executable's do), not with memcpy.
     template <class U, class... Args>

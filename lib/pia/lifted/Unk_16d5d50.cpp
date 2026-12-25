@@ -316,7 +316,7 @@ bool Unk_15a0790(void*, nn::nex::ProtocolCallContext*, const Unk_15a7420&);
 void Unk_1655190_update(Unk_1655190*);
 Unk_16eab60_Self_f0* Unk_15b9340(u64);
 u64 Unk_15b8cf0(const Unk_15bbc10*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15c9c60(void*);
 void Unk_16ea670(void*, void*, void*);
 void Unk_15c90e0(void*);
@@ -510,7 +510,7 @@ bool Unk_16ead50(void* a0) {
             while (p6 != p1) {
                 Unk_16ead50_Self_e0* p7 = p6->field_8;
                 reinterpret_cast<Unk_16ead50_Self_e0_10*>(&p6->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p6));
+                Unk_15b9390(p6);
                 p6 = p7;
             }
         }
@@ -526,7 +526,7 @@ bool Unk_16ead50(void* a0) {
             Unk_16ead50_Self_f0* p13 = p10;
             while (p13 != p8) {
                 Unk_16ead50_Self_f0* p14 = p13->field_8;
-                Unk_15b9390(reinterpret_cast<u64>(p13));
+                Unk_15b9390(p13);
                 p13 = p14;
             }
         }
@@ -576,7 +576,7 @@ bool Unk_16ead50(void* a0) {
             while (p25 != p20) {
                 Unk_16ead50_Self_e0* p26 = p25->field_8;
                 reinterpret_cast<Unk_16ead50_Self_e0_10*>(&p25->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p25));
+                Unk_15b9390(p25);
                 p25 = p26;
             }
         }
@@ -592,7 +592,7 @@ bool Unk_16ead50(void* a0) {
             Unk_16ead50_Self_f0* p32 = p29;
             while (p32 != p27) {
                 Unk_16ead50_Self_f0* p33 = p32->field_8;
-                Unk_15b9390(reinterpret_cast<u64>(p32));
+                Unk_15b9390(p32);
                 p32 = p33;
             }
         }

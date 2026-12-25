@@ -18,7 +18,7 @@ struct Unk_2410540 : Unk_2410540_0 {
 PKMN_OFFSET_ASSERT(Unk_2410540, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_2410540, field_20, 0x20);
 struct Unk_10a1660_Self_18 {};
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71010a1660
 Unk_2410540::~Unk_2410540() {
@@ -36,5 +36,5 @@ Unk_2410540::~Unk_2410540() {
         } while (p0 != p2);
     }
     field_20 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(field_18));
+    Unk_15b9390(field_18);
 }

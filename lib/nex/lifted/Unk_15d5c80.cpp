@@ -719,7 +719,7 @@ void Unk_15c3ee0(u64, void*, u64, u64);
 Unk_15df280_S0 Unk_15ea440(void*, u64, u64);
 extern u8 Unk_1f3c149 __attribute__((visibility("hidden")));
 u64 Unk_15ea560(void*, u64, u64);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71015d5c80
 void Unk_15d5c80(void* a0, void* a1) {
@@ -1149,7 +1149,7 @@ nn::nex::StationURL::~StationURL() {
     new (this) Unk_24510b0;
     u64 v0 = field_60;
     if (v0 != 0) {
-        Unk_15b9390(v0 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v0 - 4));
         field_60 = 0;
         field_69 = false;
     }
@@ -1168,7 +1168,7 @@ void Unk_15e9ac0(void* a0) {
     new (self) Unk_24510b0;
     u64 v0 = self->field_60;
     if (v0 != 0) {
-        Unk_15b9390(v0 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v0 - 4));
         self->field_60 = 0;
         self->field_69 = false;
     }

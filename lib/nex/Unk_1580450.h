@@ -135,9 +135,18 @@ PKMN_SIZE_ASSERT(StepSequenceJob, 0xa0);
 // N2nn3nex22_DDL_DataStoreKeyValueE (lib/nex/DataStoreDDLDeclarations.cpp)
 class _DDL_DataStoreKeyValue : public RootObject {
 public:
+    _DDL_DataStoreKeyValue() {}
+    _DDL_DataStoreKeyValue(const _DDL_DataStoreKeyValue& other)
+        : m_version(other.m_version), m_key(other.m_key), m_value(other.m_value) {}
     ~_DDL_DataStoreKeyValue() override;
+    _DDL_DataStoreKeyValue& operator=(const _DDL_DataStoreKeyValue& other) {
+        m_version = other.m_version;
+        m_key = other.m_key;
+        m_value = other.m_value;
+        return *this;
+    }
 
-    u8 _8[0x8];
+    u8 m_version;
     String m_key;
     String m_value;
 };
@@ -146,6 +155,9 @@ PKMN_SIZE_ASSERT(_DDL_DataStoreKeyValue, 0x60);
 // N2nn3nex17DataStoreKeyValueE
 class DataStoreKeyValue : public _DDL_DataStoreKeyValue {
 public:
+    DataStoreKeyValue() {}
+    DataStoreKeyValue(const DataStoreKeyValue& other) : _DDL_DataStoreKeyValue(other) {}
+    DataStoreKeyValue& operator=(const DataStoreKeyValue& other) = default;
     ~DataStoreKeyValue() override;
 };
 

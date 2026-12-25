@@ -44,7 +44,7 @@ struct Unk_244f8e8 {
     Unk_244f8e8() {}
 };
 void Unk_15c4e00(nn::nex::Buffer*, const nn::nex::Buffer&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern u64 Unk_244f8e0 __attribute__((visibility("hidden")));
 
 // 0x71015c6d20
@@ -71,6 +71,6 @@ u32 Unk_15c6d20(void* a0, void* a1) {
     }
     u64 v1 = l0.field_10;
     new (&l0) Unk_244f8e8;
-    Unk_15b9390(v1);
+    Unk_15b9390(reinterpret_cast<void*>(v1));
     return r0;
 }

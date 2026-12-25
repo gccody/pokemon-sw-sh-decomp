@@ -146,7 +146,7 @@ struct Unk_24511e8 {
 };
 void Unk_1610970(u64, void*);
 void Unk_15b6e10(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15ece10(void*, u32, u8);
 
 // 0x71015e88a0
@@ -191,7 +191,7 @@ void Unk_15e88a0(void* a0) {
     Unk_15e88a0_Self_1e0* p10 = self->field_1e0;
     if (p10 != nullptr) {
         self->field_1e8 = p10;
-        Unk_15b9390(reinterpret_cast<u64>(p10));
+        Unk_15b9390(p10);
     }
     new (reinterpret_cast<u8*>(self) + 0x148) Unk_2450d00;
     new (reinterpret_cast<u8*>(self) + 0x180) Unk_23a2630;
@@ -210,7 +210,7 @@ void Unk_15e88a0(void* a0) {
         Unk_15e88a0_Self_138* p16 = p13;
         while (p16 != p11) {
             Unk_15e88a0_Self_138* p17 = p16->field_8;
-            Unk_15b9390(reinterpret_cast<u64>(p16));
+            Unk_15b9390(p16);
             p16 = p17;
         }
     }
@@ -227,7 +227,7 @@ void Unk_15e88a0(void* a0) {
     }
     if (p18 != nullptr) {
         self->field_108 = p18;
-        Unk_15b9390(reinterpret_cast<u64>(p18));
+        Unk_15b9390(p18);
     }
     reinterpret_cast<nn::nex::CriticalSection*>(self->field_50)->~CriticalSection();
     reinterpret_cast<nn::nex::CriticalSection*>(self->field_8)->~CriticalSection();

@@ -34,7 +34,7 @@ struct Unk_157ad40_Self {
     u8 field_8[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_157ad40_Self, field_8, 0x8);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 u64* Unk_15b9340(u64);
 bool Unk_157aad0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, const bool&, void*);
 
@@ -55,7 +55,7 @@ bool Unk_157aa40(void* a0, void* a1, void* a2) {
     u64* p1 = l0.field_0;
     if (p1 != nullptr) {
         l0.field_8 = p1;
-        Unk_15b9390(reinterpret_cast<u64>(p1));
+        Unk_15b9390(p1);
         return r1;
     }
     return r1;
@@ -77,7 +77,7 @@ bool Unk_157ad40(void* a0, void* a1, void* a2) {
     bool r1 = Unk_157aad0(static_cast<nn::nex::ClientProtocol*>(p0), static_cast<nn::nex::ProtocolCallContext*>(a1), *reinterpret_cast<nn::nex::qVector<u64>*>(&l0), *reinterpret_cast<bool*>(&l1), nullptr);
     if (r0 != nullptr) {
         l0.field_8 = r0;
-        Unk_15b9390(reinterpret_cast<u64>(r0));
+        Unk_15b9390(r0);
         return r1;
     }
     return r1;

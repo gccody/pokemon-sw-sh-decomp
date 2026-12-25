@@ -104,7 +104,7 @@ public:
     }
     void FreeText() {
         if (m_text != nullptr) {
-            Unk_15b9390(reinterpret_cast<u64>(m_text) - 4);
+            Unk_15b9390(reinterpret_cast<void*>(reinterpret_cast<u64>(m_text) - 4));
             m_text = nullptr;
             field_69 = false;
         }
