@@ -166,11 +166,13 @@ struct Unk_236d3f8 {
     virtual ~Unk_236d3f8();
     Unk_236d3f8() {}
 };
-void Unk_7ec0(void*);
+struct Unk_236d3b8 {
+    ~Unk_236d3b8();
+};
 
 // 0x7100007a10
 Unk_236d328::~Unk_236d328() {
-    Unk_7ec0(field_390);
+    reinterpret_cast<Unk_236d3b8*>(field_390)->~Unk_236d3b8();
     new (reinterpret_cast<u8*>(this) + 0x160) Unk_236d398;
     Unk_7a10_Self_370* p0 = field_370;
     field_370 = nullptr;

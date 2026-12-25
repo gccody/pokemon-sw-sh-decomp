@@ -72,11 +72,13 @@ struct Unk_c590_Self {
     Unk_c590_Self_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_c590_Self, field_8, 0x8);
-void Unk_7ec0(void*);
+struct Unk_236d3b8 {
+    ~Unk_236d3b8();
+};
 
 // 0x7100008160
 void Unk_8160(void* a0) {
-    Unk_7ec0(a0);
+    static_cast<Unk_236d3b8*>(a0)->~Unk_236d3b8();
     operator delete(a0);
 }
 
