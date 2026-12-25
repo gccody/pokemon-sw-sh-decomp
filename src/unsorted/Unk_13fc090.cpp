@@ -139,7 +139,8 @@ void Unk_13fc090(void* a0) {
     u64 v0 = self->field_f8;
     Unk_13fc090_S0* p1;
     if (v0 != 0) {
-        Unk_13fc090_S0* p0 = reinterpret_cast<Unk_13fc090_S0**>(reinterpret_cast<u8*>(self->field_f0) - 0x8)[v0];
+        Unk_13fc090_S0* p0 =
+            reinterpret_cast<Unk_13fc090_S0**>(reinterpret_cast<u8*>(self->field_f0) - 0x8)[v0];
         p1 = p0;
     } else {
         p1 = nullptr;
@@ -151,7 +152,8 @@ void Unk_13fc090(void* a0) {
     u64 v1 = self->field_f8;
     Unk_13fc090_S2* p3;
     if (v1 >= 2) {
-        Unk_13fc090_S2* p2 = reinterpret_cast<Unk_13fc090_S2**>(reinterpret_cast<u8*>(self->field_f0) - 0x10)[v1];
+        Unk_13fc090_S2* p2 =
+            reinterpret_cast<Unk_13fc090_S2**>(reinterpret_cast<u8*>(self->field_f0) - 0x10)[v1];
         p3 = p2;
     } else {
         p3 = nullptr;
@@ -188,11 +190,11 @@ void Unk_13fc090(void* a0) {
         p4 = nullptr;
     }
     p1->vf14();
-    Unk_13fc090_S4** p5 = &static_cast<Unk_13fc090_S4**>(self->field_f0)[self->field_f8];
-    Unk_13fc090_S4* p6 = p5[-1];
-    if (p6 != nullptr) {
-        reinterpret_cast<Unk_13fc090_S5*>(&p6->field_48)->vf3();
-        p5[-1] = nullptr;
+    Unk_13fc090_S4** end = reinterpret_cast<Unk_13fc090_S4**>(self->field_f0) + self->field_f8;
+    Unk_13fc090_S4*& last = end[-1];
+    if (last != nullptr) {
+        reinterpret_cast<Unk_13fc090_S5*>(&last->field_48)->vf3();
+        last = nullptr;
     }
     --self->field_f8;
     if (!v2) {

@@ -1,0 +1,196 @@
+// Scope: common
+#include <arm_neon.h>
+#include <types.h>
+struct Unk_b4c060;
+struct Unk_13c3af0_Local70_0;
+struct Unk_13c3af0_Local70 {
+    Unk_13c3af0_Local70() {}
+    Unk_13c3af0_Local70(const Unk_13c3af0_Local70&);
+    Unk_13c3af0_Local70_0* field_0;
+};
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Local70, field_0, 0x0);
+struct Unk_13c3af0_Locala8;
+struct Unk_27d6158_Data_0_b0_0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual Unk_13c3af0_Locala8 vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual bool vf17();
+    u8 _8[0x40];
+    u64 field_48;
+    u8 _50[0x150];
+    u64 field_1a0;
+};
+PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0_b0_0, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0_b0_0, field_1a0, 0x1a0);
+struct Unk_27d6158_Data_0_b0_0_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_13c3af0_Local70_0_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_13c3af0_Locala8_0;
+struct Unk_13c3af0_Locala8 {
+    Unk_13c3af0_Locala8_0* field_0;
+    const char* field_8;
+    u64 field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Locala8, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Locala8, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Locala8, field_10, 0x10);
+struct Unk_13c3af0_Locala8_0_48 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_13c3af0_Arg1 {
+    u64 _0[0x1];
+    u64 field_8;
+    f64 field_10;
+    f64 field_18;
+    u32 field_20;
+    u8 _24[0x4];
+    u64 field_28;
+    u64 field_30;
+};
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Arg1, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Arg1, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Arg1, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Arg1, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Arg1, field_28, 0x28);
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Arg1, field_30, 0x30);
+struct Unk_24ba5a8_Data_0 {
+    u64 _0[0xf];
+    void* field_78;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0, field_78, 0x78);
+struct Unk_27d6158_Data_0 {
+    u64 _0[0x16];
+    Unk_27d6158_Data_0_b0_0** field_b0;
+    Unk_27d6158_Data_0_b0_0** field_b8;
+};
+PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b8, 0xb8);
+struct Unk_13c3af0_Self_84 {
+    u32 _0[0xa1];
+    u32 field_284;
+};
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Self_84, field_284, 0x284);
+struct Unk_13c3af0_Self;
+struct Unk_13c3af0_Local70_0 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Local70_0, field_48, 0x48);
+struct Unk_13c3af0_Locala8_0 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_13c3af0_Locala8_0, field_48, 0x48);
+Unk_13c3af0_Local70 Unk_b4c060_call(const Unk_b4c060*);
+float32x4_t Unk_13c9280(f32, f32, void*);
+u32 Unk_13c7f70(void*, void*, void*, u64, u32, u32, u32);
+void Unk_13c87e0(void*, void*, void*, u32);
+extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
+extern Unk_27d6158_Data_0* Unk_27d6158;
+
+// 0x71013c3af0
+u64 Unk_13c3af0(void* a0, void* a1) {
+    Unk_13c3af0_Self* self = static_cast<Unk_13c3af0_Self*>(a0);
+    Unk_13c3af0_Arg1* p1_ = static_cast<Unk_13c3af0_Arg1*>(a1);
+    u64 v0 = p1_->field_8;
+    u64 l0;
+    l0 = v0;
+    u32 v1 = p1_->field_20;
+    f32 v2 = p1_->field_10;
+    f32 v3 = p1_->field_18;
+    u64 v4 = p1_->field_28;
+    u64 v5 = p1_->field_30;
+    u32 v6 = v1 != 0 ? v1 : 1;
+    Unk_13c3af0_Local70 l1 = Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
+    Unk_27d6158_Data_0* p0 = Unk_27d6158;
+    Unk_27d6158_Data_0_b0_0** p1 = p0->field_b0;
+    Unk_27d6158_Data_0_b0_0** p2 = p0->field_b8;
+    u64 v9;
+    if (p1 != p2) {
+        Unk_27d6158_Data_0_b0_0** p3 = p1;
+        do {
+            Unk_27d6158_Data_0_b0_0* p4 = *p3;
+            if (p4->field_1a0 == v0 && p4 != nullptr && !p4->vf17()) {
+                reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf2();
+                float32x4_t r0 = Unk_13c9280(v2, v3, &l0);
+                Unk_13c3af0_Local70_0* p5 = l1.field_0;
+                float32x4_t l3;
+                Unk_13c3af0_Local70_0* l2;
+                l2 = p5;
+                l3 = r0;
+                if (p5 != nullptr) {
+                    reinterpret_cast<Unk_13c3af0_Local70_0_48*>(&p5->field_48)->vf2();
+                }
+                u32 v7 = v5 != 0;
+                u32 v8 = v4 != 0;
+                Unk_13c3af0_Locala8_0* l5;
+                Unk_13c3af0_Locala8 l4 = p4->vf2();
+                Unk_13c3af0_Locala8_0* p6 = l4.field_0;
+                l4.field_0 = nullptr;
+                l5 = p6;
+                u32 r1 = Unk_13c7f70(&l2, &l0, &l5, reinterpret_cast<u64>(&l3), v6, v8, v7);
+                if (p6 != nullptr) {
+                    reinterpret_cast<Unk_13c3af0_Locala8_0_48*>(&p6->field_48)->vf3();
+                    l5 = nullptr;
+                }
+                Unk_13c3af0_Locala8_0* p7 = l4.field_0;
+                if (p7 != nullptr) {
+                    reinterpret_cast<Unk_13c3af0_Locala8_0_48*>(&p7->field_48)->vf3();
+                    l4.field_0 = nullptr;
+                }
+                if (p5 != nullptr) {
+                    reinterpret_cast<Unk_13c3af0_Local70_0_48*>(&p5->field_48)->vf3();
+                    l2 = nullptr;
+                }
+                Unk_13c3af0_Self_84* p8 =
+                    *reinterpret_cast<Unk_13c3af0_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
+                if (p8->field_284 == 1) {
+                    l4.field_0 = reinterpret_cast<Unk_13c3af0_Locala8_0*>(0x4c1d933cee18a4ea);
+                    l4.field_8 = "LookAtWait";
+                    l4.field_10 = 0xa;
+                    Unk_13c87e0(p8, &l4, &l0, r1);
+                }
+                reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf3();
+                v9 = 1;
+                break;
+            }
+            v9 = 0;
+            p3 = p3 + 1;
+        } while (p2 != p3);
+    } else {
+        v9 = 0;
+    }
+    Unk_13c3af0_Local70_0* p9 = l1.field_0;
+    if (p9 == nullptr) {
+        return v9;
+    }
+    reinterpret_cast<Unk_13c3af0_Local70_0_48*>(&p9->field_48)->vf3();
+    l1.field_0 = nullptr;
+    return v9;
+}

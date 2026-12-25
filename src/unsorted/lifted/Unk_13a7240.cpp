@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_e93d00.h"
+
 struct Unk_13fa740;
 struct Unk_66efd0;
 template <typename>
@@ -140,7 +142,6 @@ struct Unk_24ba5a8_Data_0_90_60 {
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90_60, field_630, 0x630);
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
-void Unk_13a8730(void*, u64);
 Unk_239a418_Ref<void> Unk_13fa740_call(const Unk_13fa740*, u64, u64, u64, u64, u64);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_66efe0(Unk_66efd0*, s64, u64**);
@@ -224,7 +225,7 @@ u64 Unk_13a7fe0(void* a0) {
         }
         self->field_68 = v0;
     } else {
-        Unk_13a8730(&self->field_60, 1);
+        Unk_13a8730_Append(&self->field_60, 1);
     }
     return self->field_68 - 0x220;
 }

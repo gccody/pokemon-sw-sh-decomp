@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_e93d00.h"
+
 struct Unk_239a418;
 namespace nn {
 namespace os {
@@ -936,7 +938,6 @@ s32* Unk_e905e0(void*, void*, void*);
 struct Unk_e937c0_Self;
 void Unk_e937c0(Unk_e937c0_Self*, u64);
 Unk_e93680_Local60 Unk_e938f0(void*);
-void Unk_e93d00(void*, void*, void*);
 extern Unk_27d92f8_Data_0* Unk_27d92f8;
 extern u8 Unk_27e06b8;
 Unk_e94540_Local60 Unk_e94680(void*);
@@ -1282,7 +1283,7 @@ u64 Unk_e93680(void* a0, u32 a1) {
     l0.field_0 = nullptr;
     void* p3 = p2->field_50;
     if (p2->field_58 - reinterpret_cast<u64>(p3) < p2->field_60 - reinterpret_cast<u64>(p3)) {
-        Unk_e93d00(&p2->field_50, p3, &l1);
+        Unk_e93d00_Insert(&p2->field_50, p3, &l1);
     }
     Unk_e93680_Local60_0* p4 = l1.field_0;
     l1.field_0 = nullptr;
@@ -1324,7 +1325,7 @@ u64 Unk_e94540(void* a0, u32 a1) {
     l0.field_0 = nullptr;
     void* p3 = p2->field_50;
     if (p2->field_58 - reinterpret_cast<u64>(p3) < p2->field_60 - reinterpret_cast<u64>(p3)) {
-        Unk_e93d00(&p2->field_50, p3, &l1);
+        Unk_e93d00_Insert(&p2->field_50, p3, &l1);
     }
     Unk_e94540_Local60_0* p4 = l1.field_0;
     l1.field_0 = nullptr;
@@ -1366,7 +1367,7 @@ u64 Unk_e94d40(void* a0, u32 a1) {
     l0.field_0 = nullptr;
     void* p3 = p2->field_50;
     if (p2->field_58 - reinterpret_cast<u64>(p3) < p2->field_60 - reinterpret_cast<u64>(p3)) {
-        Unk_e93d00(&p2->field_50, p3, &l1);
+        Unk_e93d00_Insert(&p2->field_50, p3, &l1);
     }
     Unk_e94d40_Local60_0* p4 = l1.field_0;
     l1.field_0 = nullptr;
@@ -1509,7 +1510,7 @@ u64 Unk_e95560(void* a0, u32 a1) {
     l0.field_0 = nullptr;
     void* p3 = p2->field_50;
     if (p2->field_58 - reinterpret_cast<u64>(p3) < p2->field_60 - reinterpret_cast<u64>(p3)) {
-        Unk_e93d00(&p2->field_50, p3, &l1);
+        Unk_e93d00_Insert(&p2->field_50, p3, &l1);
     }
     Unk_e95560_Local60_0* p4 = l1.field_0;
     l1.field_0 = nullptr;
@@ -1765,7 +1766,7 @@ u64 Unk_e95d90(void* a0, u32 a1, void* a2) {
     u64 v4 = p3->field_58;
     u64 v5 = p3->field_60;
     if (v4 - reinterpret_cast<u64>(p4) < v5 - reinterpret_cast<u64>(p4)) {
-        Unk_e93d00(&p3->field_50, p4, &l1);
+        Unk_e93d00_Insert(&p3->field_50, p4, &l1);
     }
     Unk_e95d90_Local70_0* p5 = l1.field_0;
     l1.field_0 = nullptr;
