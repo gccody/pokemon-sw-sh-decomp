@@ -22,14 +22,14 @@ class ResourceAccessor {
 public:
     u64 vf5();
     void vf6();
-    void vf7();
+    void vf7(void* device);
     void vf9(u64 value, u64 arg2, u64 arg3);
 };
 }  // namespace ui2d
 }  // namespace nn
 
 // 0x71017b2d00
-void nn::ui2d::ResourceAccessor::vf7() {
+void nn::ui2d::ResourceAccessor::vf7(void*) {
 }
 
 // 0x71017b2f40

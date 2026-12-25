@@ -154,3 +154,21 @@ void Unk_17a9ca0(void* a0, void* a1, void* a2) {
         Unk_1789690(buffer, self->field_20->Unk_28(self->field_4a), 4, Unk_17a9a00_Cast(address), size);
     }
 }
+
+// 0x71017a9da0
+void Unk_17a9da0(void* a0, void* a1) {
+    Unk_17a9a00_Self* self = static_cast<Unk_17a9a00_Self*>(a0);
+    Unk_1787d90_CommandBuffer* buffer = static_cast<Unk_1787d90_CommandBuffer*>(a1);
+    if (self->field_10 & 0x200) {
+        u32 flags = self->field_10;
+        const Unk_17a9a00_State* state = reinterpret_cast<const Unk_17a9a00_State*>(self->field_18 + ((flags & 3) * 0x10ul + ((flags >> 2) & 3) * 0x14ul + ((flags >> 4) & 3) * 0x10ul));
+        Unk_17a9a00_Self_40* p1 = self->field_40;
+        Unk_27fcf78(p1->field_8, Unk_1b15f80[state->field_0]);
+        Unk_27fd408(static_cast<Unk_17a9a00_Arg1*>(a1)->field_b8, state->field_4);
+        Unk_1788310(buffer, reinterpret_cast<const Unk_1788310_State*>(self->field_40));
+        Unk_17a9a00_Self_40* p2 = self->field_40;
+        Unk_27fcf78(p2->field_8, 8);
+    } else {
+        Unk_1788310(buffer, reinterpret_cast<const Unk_1788310_State*>(self->field_40));
+    }
+}
