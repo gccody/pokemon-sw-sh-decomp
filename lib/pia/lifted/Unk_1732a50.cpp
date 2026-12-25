@@ -132,7 +132,7 @@ struct nn::pia::Unk_165dad0 {
 };
 u64 Unk_165c9a0_get(const Unk_165c9a0*);
 nn::pia::common::Unk_16c1200* Unk_16a8390_get(const Unk_16a8390*);
-Unk_1732a50_Local80 Unk_1733880(void*, u32, u32, void*, u32, u64, u64, u32);
+Unk_1732a50_Local80 Unk_1733880(void*, u32, u32, const u64*, u16, u64, const u64*, u16);
 u32 Unk_172be20(void*);
 nn::pia::Unk_165e060 Unk_1732ee0(void*, u8, u64);
 extern void* Unk_27fb2d8;
@@ -170,7 +170,7 @@ void Unk_1732a50(void* a0, void* a1) {
         if (p2->field_f9 == 0) {
             return;
         }
-        Unk_1732a50_Local80 l3 = Unk_1733880(a0, 0x14, v1, &l0, 1, p1->field_f0, 0, 0);
+        Unk_1732a50_Local80 l3 = Unk_1733880(a0, 0x14, v1, &l0, 1, p1->field_f0, nullptr, 0);
     } else {
         u32 r1 = Unk_172be20(p1);
         if (r1 != 3 && Unk_172be20(Unk_27fc0a8) != 1) {
@@ -179,7 +179,7 @@ void Unk_1732a50(void* a0, void* a1) {
             }
             return;
         }
-        Unk_1732a50_Local80 l5 = Unk_1733880(a0, 0x14, v1, &l0, 1, Unk_27fc0a8->field_f0, 0, 0);
+        Unk_1732a50_Local80 l5 = Unk_1733880(a0, 0x14, v1, &l0, 1, Unk_27fc0a8->field_f0, nullptr, 0);
     }
 }
 
