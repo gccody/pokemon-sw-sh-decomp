@@ -600,8 +600,10 @@ struct Unk_c51fd0_Arg1 {
     virtual void vf22();
     virtual void vf23();
 };
+class Unk_239f128;
+struct Unk_64e0a0_Model;
 struct Unk_239f010 {
-    Unk_239f010(u64, void*);
+    Unk_239f010(Unk_64e0a0_Model*, const Unk_239f128&);
     u64 _0[0x1];
     Unk_c51fd0_Arg1* field_8;
     Unk_239f010* field_10;
@@ -1054,7 +1056,8 @@ Unk_239f010* Unk_c51fd0(void* a0, void* a1, void* a2, void* a3) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    new (r1) Unk_239f010(*p2_, a3);
+    new (r1) Unk_239f010(reinterpret_cast<Unk_64e0a0_Model*>(*p2_),
+                         *static_cast<const Unk_239f128*>(a3));
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x430;

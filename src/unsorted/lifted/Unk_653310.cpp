@@ -10,11 +10,6 @@ struct Unk_239a418_Allocator;
 struct Unk_653450_T;
 template <typename>
 struct Unk_2771620_Allocator;
-namespace nn {
-namespace os {
-struct LightEventType;
-}
-}  // namespace nn
 namespace std {
 inline namespace __1 {
 template <bool>
@@ -245,49 +240,6 @@ PKMN_OFFSET_ASSERT(Unk_64d590_Arg1_18, field_48, 0x48);
 struct Unk_64d590_S0 {
     u64 _0[0x3e];
 };
-struct Unk_64ebb0_Self {
-    u64 _0[0x7d];
-    void* field_3e8;
-    u8 _3f0[0x2c];
-    u8 field_41c[0xc];
-    u64 field_428;
-};
-PKMN_OFFSET_ASSERT(Unk_64ebb0_Self, field_3e8, 0x3e8);
-PKMN_OFFSET_ASSERT(Unk_64ebb0_Self, field_41c, 0x41c);
-PKMN_OFFSET_ASSERT(Unk_64ebb0_Self, field_428, 0x428);
-struct Unk_64ebb0_S0 {
-    u64 _0[0x1];
-    u64 field_8;
-    u8 _10[0x70];
-    f32 field_80;
-    f32 field_84;
-    u32 field_88;
-    f32 field_8c;
-    u8 _90[0xa0];
-    struct {
-        u8 _130[0x20];
-    };
-    u8 _150[0x80];
-};
-PKMN_OFFSET_ASSERT(Unk_64ebb0_S0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_64ebb0_S0, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_64ebb0_S0, field_84, 0x84);
-PKMN_OFFSET_ASSERT(Unk_64ebb0_S0, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_64ebb0_S0, field_8c, 0x8c);
-struct Unk_64ebb0_S1 {
-    u64 _0[0x38];
-    u8 field_1c0;
-    u8 _1c1[0xf];
-};
-PKMN_OFFSET_ASSERT(Unk_64ebb0_S1, field_1c0, 0x1c0);
-struct Unk_64ebb0_Arg2 {
-    u64 _0[0x2];
-    u64 field_10;
-    u8 _18[0x8];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_64ebb0_Arg2, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_64ebb0_Arg2, field_20, 0x20);
 struct Unk_653310_Self_18;
 struct Unk_653310_Self_20;
 struct Unk_653310_Self_40;
@@ -402,59 +354,7 @@ struct Unk_653310_Self_20 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_653310_Self_20, field_48, 0x48);
-namespace nn {
-namespace os {
-u64 GetCurrentThread();
-}
-}  // namespace nn
-void Unk_5cf8f0(nn::os::LightEventType*);
-void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_614c50(void*, void*, u64, u64, u64);
-
-// 0x710064ebb0
-void Unk_64ebb0(void* a0, u64 a1, f32 a2, f32 a3, f32 a4, void* a5) {
-    Unk_64ebb0_Self* self = static_cast<Unk_64ebb0_Self*>(a0);
-    Unk_64ebb0_Arg2* p2_ = static_cast<Unk_64ebb0_Arg2*>(a5);
-    u64 r0 = nn::os::GetCurrentThread();
-    u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&self->field_428, &c0, r0, false, __ATOMIC_ACQUIRE,
-                                          __ATOMIC_ACQUIRE);
-    if (!b0) {
-        bool b1;
-        do {
-            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(self->field_41c));
-            u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&self->field_428, &c1, r0, false, __ATOMIC_ACQUIRE,
-                                             __ATOMIC_ACQUIRE);
-        } while (!b1);
-    }
-    void* p0 = self->field_3e8;
-    Unk_64ebb0_S0* p1 = &reinterpret_cast<Unk_64ebb0_S0*>(reinterpret_cast<u8*>(p0) + 0x130)[a1];
-    p1->field_80 = a2;
-    p1->field_84 = a3 - a2;
-    p1->field_88 = 0;
-    p1->field_8c = a4;
-    u64 v0 = p1->field_8;
-    f32 v2;
-    if (v0 != 0) {
-        u8* v1 = reinterpret_cast<u8*>(static_cast<Unk_Stride<0x1d0>*>(p0) + a1) + 0x150;
-        memset(p1, 0, 0x20);
-        f32 r1 = reinterpret_cast<f32 (*)(void*, f32)>(v0)(v1, a3 - a2);
-        v2 = r1;
-    } else {
-        v2 = a3 - a2;
-    }
-    u64 v3 = p2_->field_10;
-    if (v3 != 0) {
-        reinterpret_cast<void (*)(void*, void*, f32)>(v3)(
-            p2_->field_20, reinterpret_cast<u8*>(static_cast<Unk_Stride<0x1d0>*>(p0) + a1) + 0x150,
-            v2);
-        *reinterpret_cast<Unk_Block<0x20>*>(p1) = *reinterpret_cast<Unk_Block<0x20>*>(p2_);
-    }
-    static_cast<Unk_64ebb0_S1*>(p0)[a1].field_1c0 = 1;
-    __atomic_exchange_n(&*&self->field_428, 0, __ATOMIC_RELEASE);
-    Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(self->field_41c));
-}
 
 // 0x7100653310
 void Unk_653310(void* a0, void* a1) {
