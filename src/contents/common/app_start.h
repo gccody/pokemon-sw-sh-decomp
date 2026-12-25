@@ -69,6 +69,16 @@ inline Unk_239a418_Ref<T> Unk_AddView(Unk_AppStart_App* app,
     return app->field_548->Unk_790140<T>(Unk_Ref(parent.m_ptr), nullptr, name);
 }
 
+// A view of the app's, which it keeps no reference to.
+template <class T>
+inline void Unk_NewView(Unk_AppStart_App* app, T*& kept, const char* name) {
+    {
+        Unk_239a418_Ref<T> view = Unk_AddView<T>(app, name);
+        kept = view.Get();
+    }
+    UNK_CHECK(kept != nullptr);
+}
+
 // A font file, by its path and the name it gets.
 void Unk_e7e400(void* fonts, void* path, void* name);
 inline void Unk_LoadFont(Unk_AppStart_App* app, const Unk_23f4660_Name& path, const char* name) {
