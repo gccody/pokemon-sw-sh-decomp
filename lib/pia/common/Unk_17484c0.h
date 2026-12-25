@@ -48,6 +48,8 @@ class Station {
 public:
     virtual ~Station();
 
+    u32 Unk_Index() const { return field_38; }
+
     u8 _8[0x38 - 0x8];
     u8 field_38;  // station index
     u64 field_40;  // station id
@@ -69,6 +71,10 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual Station* vf11(const Unk_165fb30* address);
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual Station* vf15(u64 id);
 };
 
 class PacketWriter {
@@ -146,16 +152,38 @@ public:
         Unk_165e060 vf3(const u8* buffer, u32 bufferSize) override;
         u32 vf4() override;  // 0x10
 
-        u32 field_8;
+        u32 field_8;  // 0: a request, 1: the answer
         u32 field_c;
-        u64 field_10;
+        u64 field_10;  // when the request was sent
+    };
+
+    // A received message (a view of it): the payload follows the header,
+    // whose size depends on what field_38 says it holds.
+    struct Message {
+        u32 Unk_HeaderSize() const {
+            u32 size = 1;
+            if (field_38 & 1) size += 1;
+            if (field_38 & 2) size += 2;
+            if (field_38 & 4) size += 4;
+            if (field_38 & 8) size += 8;
+            if (field_38 & 0x10) size += 8;
+            return size;
+        }
+        u32 field_0;  // the payload's size
+        const u8* field_8;
+        u8 _10[0x28];
+        u8 field_38;
+        u8 _39[0xf];
+        u64 field_48;  // the station it is from
     };
 
     ~RttProtocol() override;
     u32 vf4() override;  // 0x58
     Unk_165e060 vf10(const Unk_173d270_arg1* event) override;
-
+    Unk_165e060 Unk_1748160(u8 index);         // sends a request
+    void Unk_1748260(const Message* message);  // receives one, or the answer
     void Unk_17483b0(u8 index);
+    void Unk_1748490(u8 index);
     Unk_165e060 Unk_1748690(u8 index, const common::ISerializable* data);
     s32 Unk_1748810(u8 index);
     s32 Unk_1748850(u8 index, u32 count);
@@ -163,9 +191,12 @@ public:
     s32 Unk_1748900(u8 index);
     s32 Unk_1748930(u8 index);
 
+    u8 Unk_Count() const { return field_60; }
+
     u8 field_48[0x10];  // a Data, written
     Unk_1748ab0* field_58;
-    u8 field_60;
+    u16 field_60;
+    bool field_62;
 };
 PKMN_OFFSET_ASSERT(RttProtocol::Data, field_8, 0x8);
 PKMN_OFFSET_ASSERT(RttProtocol::Data, field_c, 0xc);
