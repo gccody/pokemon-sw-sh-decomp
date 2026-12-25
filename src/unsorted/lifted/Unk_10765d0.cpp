@@ -112,42 +112,7 @@ PKMN_OFFSET_ASSERT(Unk_10765d0_Local270_, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_10765d0_Local270_, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_10765d0_Local270_, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_10765d0_Local270_, field_1e0, 0x1e0);
-struct Unk_1077a10_Locald0 {
-    u64 _0[0x14];
-};
-struct Unk_1077a10_Self {
-    u64 _0[0x1a];
-    u8 field_d0;
-    u8 _d1[0xf];
-    u8 field_e0[0xa0];
-    u8 field_180;
-    u8 _181[0x3];
-    u8 field_184[0x4c];
-    u8 field_1d0;
-    u8 _1d1[0x7];
-    struct {
-        u8 field_1d8[0x28];
-    };
-};
-PKMN_OFFSET_ASSERT(Unk_1077a10_Self, field_d0, 0xd0);
-PKMN_OFFSET_ASSERT(Unk_1077a10_Self, field_e0, 0xe0);
-PKMN_OFFSET_ASSERT(Unk_1077a10_Self, field_180, 0x180);
-PKMN_OFFSET_ASSERT(Unk_1077a10_Self, field_184, 0x184);
-PKMN_OFFSET_ASSERT(Unk_1077a10_Self, field_1d0, 0x1d0);
-PKMN_OFFSET_ASSERT(Unk_1077a10_Self, field_1d8, 0x1d8);
-struct Unk_1077a10_Locald0_ {
-    u64 _0[0x14];
-};
-struct Unk_1077a10_Locald0__ {
-    u64 _0[0x14];
-};
 struct Unk_1077a10_Arg1_0;
-struct Unk_1077a10_Arg1 {
-    Unk_1077a10_Arg1_0* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1077a10_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1077a10_Arg1, field_8, 0x8);
 struct Unk_1077a10_Arg1_0 {
     u64 _0[0x5];
     u8 field_28[0x30];
@@ -159,11 +124,7 @@ void Unk_106dc30_set(Unk_106dc30*);
 Unk_10765d0_Local270_ Unk_1064a20(void*);
 void* Unk_10783f0_getField1e8Ptr(Unk_10783f0*);
 extern void* Unk_24ba5b8;
-Unk_1077a10_Locald0 Unk_106dc40(void*, u64);
-Unk_1077a10_Locald0_ Unk_106f8b0(void*, u64);
-Unk_1077a10_Locald0__ Unk_1075ee0(u64, u64);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_1077b80(void*, void*);
 
 // 0x71010765d0
 void* Unk_10765d0(void* a0, u64 a1) {
@@ -273,47 +234,4 @@ void* Unk_10765d0(void* a0, u64 a1) {
         return r0;
     }
     return r0;
-}
-
-// 0x7101077a10
-void Unk_1077a10(void* a0, void* a1) {
-    Unk_1077a10_Self* self = static_cast<Unk_1077a10_Self*>(a0);
-    Unk_1077a10_Arg1* p1_ = static_cast<Unk_1077a10_Arg1*>(a1);
-    Unk_1077a10_Arg1_0* p0 = p1_->field_0;
-    if (p0 != nullptr && p1_->field_8 >= 0x28) {
-        u8 v0;
-        {
-            Unk_1077a10_Locald0 l0 = Unk_106dc40(p0, 0x28);
-            v0 = self->field_1d0;
-            *reinterpret_cast<Unk_Block<0x28>*>(self->field_1d8) =
-                *reinterpret_cast<Unk_Block<0x28>*>(&l0);
-        }
-        if (v0 == 0) {
-            self->field_1d0 = 1;
-        }
-        Unk_1077a10_Arg1_0* p1 = p1_->field_0;
-        if (p1 != nullptr && p1_->field_8 >= 0x58) {
-            {
-                Unk_1077a10_Locald0_ l1 = Unk_106f8b0(p1->field_28, 0x30);
-                if (self->field_180 != 0) {
-                    *reinterpret_cast<Unk_Block2<0x4a>*>(self->field_184) =
-                        *reinterpret_cast<Unk_Block2<0x4a>*>(&l1);
-                } else {
-                    *reinterpret_cast<Unk_Block<0x4c>*>(self->field_184) =
-                        *reinterpret_cast<Unk_Block<0x4c>*>(&l1);
-                    self->field_180 = 1;
-                }
-            }
-            Unk_1077a10_Arg1_0* p2 = p1_->field_0;
-            if (p2 != nullptr && p1_->field_8 >= 0x8e) {
-                Unk_1077a10_Locald0__ l2 = Unk_1075ee0(reinterpret_cast<u64>(p2->field_58), 0x36);
-                u8 v1 = self->field_d0;
-                memcpy(self->field_e0, reinterpret_cast<const void*>(&l2), 0xa0);
-                if (v1 == 0) {
-                    self->field_d0 = 1;
-                }
-            }
-        }
-    }
-    Unk_1077b80(self, p1_);
 }
