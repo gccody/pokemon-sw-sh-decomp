@@ -20,10 +20,11 @@ inline const void* Unk_GetState(const void* object) {
 }
 
 // 0x710082f6e0
-// NON_MATCHING: the original has one block that returns false.
 bool Unk_82f6e0(void* /*self*/, void* object1, void* object2) {
-    return object1 != nullptr && !Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(object1)) &&
-           Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(object2)) &&
-           Unk_7fc7f0_getField0(static_cast<const Unk_7fc7f0*>(Unk_GetState(object2))) &&
-           !Unk_7fc820_check(static_cast<const Unk_7fc820*>(Unk_GetState(object2)));
+    if (object1 == nullptr || Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(object1)) ||
+        !Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(object2)) ||
+        !Unk_7fc7f0_getField0(static_cast<const Unk_7fc7f0*>(Unk_GetState(object2))) ||
+        Unk_7fc820_check(static_cast<const Unk_7fc820*>(Unk_GetState(object2))))
+        return false;
+    return true;
 }

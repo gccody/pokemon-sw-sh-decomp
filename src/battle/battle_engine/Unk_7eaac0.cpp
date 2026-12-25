@@ -128,15 +128,13 @@ void Unk_7eab50(Unk_7eaac0_Pool* self, const Unk_7eaac0_Pool* other) {
     }
 }
 
-// NON_MATCHING: register allocation: the original keeps the walked node in
-// x20 and self in x21, without the copy between them in the loop.
 // 0x71007eac70
 void Unk_7eac70(Unk_7eaac0_Pool* self, Unk_7e9b00_Node* node) {
     if (self->field_1588 != nullptr) {
         if (Unk_7eaac0_Priority(self->field_1588) >= Unk_7eaac0_Priority(node)) {
             Unk_7e9b00_Node* current = self->field_1588;
-            Unk_7e9b00_Node* next;
-            while ((next = Unk_7eaac0_Next(current)) != nullptr) {
+            for (Unk_7e9b00_Node* next = Unk_7eaac0_Next(current); next != nullptr;
+                 next = Unk_7eaac0_Next(current)) {
                 if (Unk_7eaac0_Priority(next) < Unk_7eaac0_Priority(node)) {
                     Unk_7e9b00(Unk_7eaac0_Prev(next), node);
                     Unk_7e9b00(node, next);
