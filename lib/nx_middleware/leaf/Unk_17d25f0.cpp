@@ -127,14 +127,15 @@ struct Unk_17d9ec0 {
     Unk_17d9ec0_0* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_17d9ec0, field_0, 0x0);
-void Unk_17dca00(u64, void*);
+struct Unk_17dca00_Emitter;
+void Unk_17dca00(void*, Unk_17dca00_Emitter*);
 
 // 0x71017d9ec0
 void Unk_17d9ec0_update(const Unk_17d9ec0* self) {
     if (self->field_0->field_a0->field_752 != 0) {
         return;
     }
-    Unk_17dca00(Unk_27fdb28, self->field_0);
+    Unk_17dca00(reinterpret_cast<void*>(Unk_27fdb28), reinterpret_cast<Unk_17dca00_Emitter*>(self->field_0));
 }
 
 struct Unk_17de500_arg1 {
