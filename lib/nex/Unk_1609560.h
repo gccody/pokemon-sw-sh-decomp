@@ -79,6 +79,9 @@ inline void Unk_Split(u8 value, u8& high, u8& low) {
 inline Unk_2451a00_Port Unk_GetPort(u8 value) {
     return Unk_2451a00_Port(value >> 4, value & 0xf);
 }
+inline u8 Unk_GetByte(const Unk_2451a00_Port& port) {
+    return port.field_0 << 4 | (port.field_1 & 0xf);
+}
 inline bool Unk_IsBadKind(const u8& kind) {
     return kind > 0xb;
 }
@@ -87,7 +90,7 @@ inline bool Unk_IsBadKind(const u8& kind) {
 struct Unk_1609560_Codec {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(const nn::nex::Buffer* data, nn::nex::Buffer* coded);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5(nn::nex::Buffer* data);
@@ -97,7 +100,11 @@ struct Unk_27f3b38_t {
     u8 field_24;  // the checksums' seed
     u8 _25[0xb];
     Unk_1609560_Codec* field_30;
-    u8 _38[0x110];
+    u8 _38[0x8];
+    bool field_40;
+    u8 _41[0xbf];
+    void* field_100;
+    u8 _108[0x40];
 };
 PKMN_SIZE_ASSERT(Unk_27f3b38_t, 0x148);
 extern nn::nex::PseudoGlobalVariable<Unk_27f3b38_t> Unk_27f3b38[];
@@ -109,4 +116,29 @@ static inline T& Unk_GetValue(nn::nex::PseudoGlobalVariable<T>& variable) {
         if (index != 0) return variable.m_instances[index];
     }
     return variable.m_value;
+}
+
+// 0x71015c8c60: appends a buffer's bytes to a stream.
+void Unk_15c8c60(nn::nex::ByteStream* s, const nn::nex::Buffer& buffer);
+
+inline void Unk_WriteByte(nn::nex::ByteStream* s, u8 value) {
+    u8 b[8];
+    b[0] = value;
+    Unk_15c3ee0(reinterpret_cast<u64>(s->m_buffer), b, 1, static_cast<u64>(-1));
+}
+inline void Unk_WriteBytes(nn::nex::ByteStream* s, u32 value) {
+    u8 b[8];
+    b[0] = value;
+    b[1] = value >> 8;
+    Unk_15c3ee0(reinterpret_cast<u64>(s->m_buffer), b, 2, static_cast<u64>(-1));
+}
+// A signature, or as many zeros.
+inline bool Unk_WriteSignature(nn::nex::ByteStream* s, const Unk_2451a00_Signature& signature, u32 size) {
+    if (signature.field_10 != 0) {
+        return s->Write(signature.field_0, signature.field_10);
+    }
+    for (u32 i = 0; i < size; ++i) {
+        Unk_WriteByte(s, 0);
+    }
+    return true;
 }
