@@ -1,31 +1,29 @@
 #pragma once
-// What an object of gflib3's (Unk_23c1a68, src/unsorted/Unk_23c1a68.h) keeps of its children:
-// objects with their own count, by reference. They run in their order (slot 6) under the owner's
-// locks (src/unsorted/Unk_5d9320.cpp). Placeholder names: rename once the classes are known.
+// Scope: common
+// An object with its own count (slots 2 and 3), a reference to one and a
+// vector of them (src/unsorted/Unk_5d9320.cpp).
+#include <vector>
+
 #include <types.h>
 
-struct Unk_5da0d0_Order {
-    u32 field_0;
-};
-inline bool operator<(const Unk_5da0d0_Order& a, const Unk_5da0d0_Order& b) {
-    return a.field_0 < b.field_0;
-}
+#include "unsorted/Unk_2771620.h"
 
-struct Unk_5da0d0_Context;
+class Unk_5d9320_Arg;
 
-struct Unk_5da0d0_Object {
+class Unk_5da0d0_Object {
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual Unk_5da0d0_Order vf6();
+    virtual u64 vf6();
     virtual u32 vf7();
     virtual void vf8();
-    virtual bool vf9();  // whether it's to be dropped
-    virtual void vf10(Unk_5da0d0_Context* context);
-    virtual void vf11(Unk_5da0d0_Context* context);
+    virtual bool vf9();
+    virtual void vf10(Unk_5d9320_Arg* arg);
+    virtual void vf11(Unk_5d9320_Arg* arg);
 };
 class Unk_5da0d0_Ref {
 public:
@@ -35,27 +33,27 @@ public:
             m_ptr->vf2();
     }
     Unk_5da0d0_Ref(Unk_5da0d0_Ref&& other) : m_ptr(other.Unk_Release()) {}
-    ~Unk_5da0d0_Ref() { Unk_Reset(); }
-
+    ~Unk_5da0d0_Ref() { Drop(); }
     Unk_5da0d0_Ref& operator=(Unk_5da0d0_Ref&& other) {
-        Unk_Reset();
+        Drop();
         m_ptr = other.Unk_Release();
         return *this;
     }
-
-    Unk_5da0d0_Object* Unk_Release() {
-        Unk_5da0d0_Object* ptr = m_ptr;
-        m_ptr = nullptr;
-        return ptr;
-    }
-    void Unk_Reset() {
-        if (m_ptr) {
+    void Drop() {
+        if (m_ptr != nullptr) {
             m_ptr->vf3();
             m_ptr = nullptr;
         }
+    }
+    Unk_5da0d0_Object* Unk_Release() {
+        Unk_5da0d0_Object* p = m_ptr;
+        m_ptr = nullptr;
+        return p;
     }
     Unk_5da0d0_Object* operator->() const { return m_ptr; }
 
 private:
     Unk_5da0d0_Object* m_ptr;
 };
+
+using Unk_5da0d0_Vector = std::vector<Unk_5da0d0_Ref, Unk_2771620_Allocator<Unk_5da0d0_Ref>>;
