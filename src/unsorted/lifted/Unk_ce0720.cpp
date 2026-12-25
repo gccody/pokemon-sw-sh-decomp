@@ -184,7 +184,8 @@ struct Unk_24ba4e0_Data_0_298 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_298, field_48, 0x48);
 extern u32 Unk_2771620;
 bool Unk_137fc10(void*);
-void Unk_eac930(void*, void*);
+class Unk_eac930_Callable;
+void Unk_eac930(void*, const Unk_eac930_Callable&);
 void Unk_ce0d90(void*) __attribute__((visibility("hidden")));
 void Unk_ce0de0_update() __attribute__((visibility("hidden")));
 void Unk_ce0df0_set(const Unk_ce0df0*, Unk_ce0df0_arg1*) __attribute__((visibility("hidden")));
@@ -234,9 +235,10 @@ void Unk_ce0720(Unk_ce0720_Self* a0) {
         a0->field_50.field_0->vf3(p1, a0->field_50.field_8, a0->field_50.field_10);
     }
     a0->field_50 = Unk_Deleter<Unk_ce0720_Self_50*>{p0, 0xc, 4};
-    Unk_eac930(Unk_24ba5f8, Unk_Temporary(Unk_23d4470_Callable(
-                                &Unk_ce0d90, &Unk_ce0de0_update, &Unk_ce0df0_set, &Unk_ce0e00_set,
-                                Unk_Captures<Unk_ce0720_Self*>{a0})));
+    Unk_eac930(Unk_24ba5f8,
+               *reinterpret_cast<const Unk_eac930_Callable*>(Unk_Temporary(
+                   Unk_23d4470_Callable(&Unk_ce0d90, &Unk_ce0de0_update, &Unk_ce0df0_set,
+                                        &Unk_ce0e00_set, Unk_Captures<Unk_ce0720_Self*>{a0}))));
     if (a0->field_84 == 0) {
         Unk_239a418_Ref<Unk_24ba4e0_Data_0_298> p2(Unk_24ba4e0->field_298);
         Unk_136f5c0_set(reinterpret_cast<Unk_136f5c0*>(p2.m_ptr));

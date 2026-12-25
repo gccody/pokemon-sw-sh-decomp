@@ -195,10 +195,8 @@ PKMN_OFFSET_ASSERT(Unk_1361a20_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_1361a20_Self, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_1361a20_Self, field_198, 0x198);
 struct nn::time::StandardUserSystemClock {
-    void GetCurrentTime(nn::time::PosixTime*);
-    u64 field_0;
+    static void GetCurrentTime(nn::time::PosixTime*);
 };
-PKMN_OFFSET_ASSERT(nn::time::StandardUserSystemClock, field_0, 0x0);
 struct Unk_13658f0_Self {
     u64 _0[0xc];
     u64 field_60;
@@ -496,11 +494,11 @@ void Unk_1361a20(void* a0) {
 }
 
 // 0x71013658f0
-void Unk_13658f0(void* a0, u64 a1) {
+void Unk_13658f0(void* a0) {
     Unk_13658f0_Self* self = static_cast<Unk_13658f0_Self*>(a0);
-    nn::time::StandardUserSystemClock l0;
-    (&l0)->GetCurrentTime(reinterpret_cast<nn::time::PosixTime*>(a1));
-    self->field_60 = l0.field_0;
+    u64 l0;
+    nn::time::StandardUserSystemClock::GetCurrentTime(reinterpret_cast<nn::time::PosixTime*>(&l0));
+    self->field_60 = l0;
 }
 
 // 0x7101377a40
