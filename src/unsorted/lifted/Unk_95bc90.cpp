@@ -1571,7 +1571,7 @@ extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
-void Unk_793fb0(Unk_23a8158*, u64, u32, f32);
+void Unk_793fb0(Unk_23a8158*, u64, f32, u32);
 Unk_b85840_Result* Unk_b85840(void*, u32);
 bool Unk_b336a0(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
 Unk_239a418_Ref<void> Unk_b33c60(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
@@ -1913,7 +1913,7 @@ void Unk_97d9a0(void* a0, u64 a1, f32 a2, u32 a3) {
     if (r0 != nullptr) {
         Unk_986bc0_Result_c0* p0 = r0->field_c0;
         if (p0 != nullptr) {
-            Unk_793fb0(static_cast<Unk_23a8158*>(p0->field_78), a1, a3, a2);
+            Unk_793fb0(static_cast<Unk_23a8158*>(p0->field_78), a1, a2, a3);
         }
     }
     Unk_23d1af8* r1 = Unk_59bee0<Unk_23d1af8>(static_cast<Unk_27771c8*>(a0),
@@ -1928,7 +1928,7 @@ void Unk_97d9a0(void* a0, u64 a1, f32 a2, u32 a3) {
     do {
         Unk_b85840_Result* r2 = Unk_b85840(r1, v0);
         if (r2 != nullptr) {
-            Unk_793fb0(static_cast<Unk_23a8158*>(r2->field_78), a1, a3, a2);
+            Unk_793fb0(static_cast<Unk_23a8158*>(r2->field_78), a1, a2, a3);
         }
         u32 v1 = v0 + 1;
         v0 = v1;

@@ -44,7 +44,7 @@ struct Unk_59bee0_Tag {
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 Unk_b85840_Result* Unk_b85840(void*, u32);
-void Unk_793fb0(Unk_23a8158*, u64, u32, f32);
+void Unk_793fb0(Unk_23a8158*, u64, f32, u32);
 // 0x710098cdc0
 void Unk_98cdc0(void* a0, bool a1) {
     reinterpret_cast<u8*>(a0)[0x4fa] = a1;
@@ -56,8 +56,8 @@ void Unk_98cdc0(void* a0, bool a1) {
         for (u32 i = 0; i < static_cast<u32>(r0->field_c0.size()); ++i) {
             Unk_b85840_Result* m = Unk_b85840(r0, i);
             if (m != nullptr) {
-                Unk_793fb0(static_cast<Unk_23a8158*>(m->field_78), reinterpret_cast<u64>(&name), 0,
-                           v);
+                Unk_793fb0(static_cast<Unk_23a8158*>(m->field_78), reinterpret_cast<u64>(&name), v,
+                           0);
             }
         }
     }
