@@ -1,6 +1,7 @@
 // Scope: common
 // NintendoWare_Vfx 7.3.2: the value of a row of keys at a particle's age. Placeholder names.
 #include "Unk_17cd230.h"
+#include "Unk_17cd230_Math.h"
 
 #include <math.h>
 
@@ -107,4 +108,82 @@ void Unk_17cd230(Unk_17cd230_Calculator, Unk_17cd230_Vec3* out, const Unk_17cd23
     out->x = 0.0f;
     out->y = 0.0f;
     out->z = 0.0f;
+}
+
+static inline f32 Unk_17cda60_Radian(f32 degree) {
+    return degree * (nn::util::detail::FloatPi / nn::util::detail::FloatDegree180);
+}
+
+// Turns a particle about one of the axes, and moves it away from it.
+// 0x71017cda60
+void Unk_17cda60(Unk_17cd230_Calculator calculator, float32x4_t* v, const Unk_17cd230_Particles* particles,
+                 const Unk_17cdea0_State* state, s32 index, f32 time) {
+    const Unk_17cd230_Spin* spin = particles->view->spin;
+    f32 rate = particles->rate;
+    f32 random = state->velocity[index].w;
+    Unk_17cd230_Vec3 value;
+    if (spin->speedKeys.enabled) {
+        Unk_17cd230(calculator, &value, particles, &spin->speedKeys, index, time);
+        value.x = Unk_17cda60_Radian(value.x);
+    } else {
+        value.x = spin->speed;
+    }
+    Unk_17cd230_Vec3 push;
+    if (particles->view->spin->outwardKeys.enabled) {
+        Unk_17cd230(calculator, &push, particles, &particles->view->spin->outwardKeys, index, time);
+        push.x = Unk_17cda60_Radian(push.x);
+    } else {
+        push.x = spin->outward;
+    }
+    f32 outward = push.x;
+    f32 sin;
+    f32 cos;
+    Unk_17cd230_SinCos(&sin, &cos, rate * (random * value.x));
+    switch (spin->axis) {
+        case 0: {
+            f32 y = cos * vgetq_lane_f32(*v, 1) + sin * vgetq_lane_f32(*v, 2);
+            f32 z = cos * vgetq_lane_f32(*v, 2) - sin * vgetq_lane_f32(*v, 1);
+            Unk_17cd230_PutY(v, y);
+            Unk_17cd230_PutZ(v, z);
+            if (outward != 0.0f) {
+                f32 square = y * y + z * z;
+                if (!(square <= 0.0f)) {
+                    f32 scale = rate * (random * (outward * (1.0f / sqrtf(square))));
+                    Unk_17cd230_PutY(v, vgetq_lane_f32(*v, 1) + y * scale);
+                    Unk_17cd230_PutZ(v, vgetq_lane_f32(*v, 2) + z * scale);
+                }
+            }
+            break;
+        }
+        case 1: {
+            f32 z = cos * vgetq_lane_f32(*v, 2) + sin * vgetq_lane_f32(*v, 0);
+            f32 x = -sin * vgetq_lane_f32(*v, 2) + cos * vgetq_lane_f32(*v, 0);
+            Unk_17cd230_PutX(v, x);
+            Unk_17cd230_PutZ(v, z);
+            if (outward != 0.0f) {
+                f32 square = z * z + x * x;
+                if (!(square <= 0.0f)) {
+                    f32 scale = rate * (random * (outward * (1.0f / sqrtf(square))));
+                    Unk_17cd230_PutZ(v, vgetq_lane_f32(*v, 2) + z * scale);
+                    Unk_17cd230_PutX(v, vgetq_lane_f32(*v, 0) + x * scale);
+                }
+            }
+            break;
+        }
+        case 2: {
+            f32 x = cos * vgetq_lane_f32(*v, 0) + sin * vgetq_lane_f32(*v, 1);
+            f32 y = cos * vgetq_lane_f32(*v, 1) - sin * vgetq_lane_f32(*v, 0);
+            Unk_17cd230_PutX(v, x);
+            Unk_17cd230_PutY(v, y);
+            if (outward != 0.0f) {
+                f32 square = x * x + y * y;
+                if (!(square <= 0.0f)) {
+                    f32 scale = rate * (random * (outward * (1.0f / sqrtf(square))));
+                    Unk_17cd230_PutX(v, vgetq_lane_f32(*v, 0) + x * scale);
+                    Unk_17cd230_PutY(v, vgetq_lane_f32(*v, 1) + y * scale);
+                }
+            }
+            break;
+        }
+    }
 }
