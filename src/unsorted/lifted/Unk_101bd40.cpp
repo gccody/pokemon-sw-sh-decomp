@@ -212,41 +212,6 @@ void Unk_1104b30(void*, u64);
 void* Unk_76f7d0(void*, void*);
 bool Unk_101dab0(void*, void*);
 
-// 0x710101bd40
-void Unk_101bd40(void* a0) {
-    Unk_101bd40_Self* self = static_cast<Unk_101bd40_Self*>(a0);
-    Unk_101bd40_Self_0* p0 = self->field_0;
-    if (p0 != nullptr) {
-        Unk_101bd40_Self_0_60* p1 = p0->field_60;
-        if (p1 != nullptr) {
-            Unk_138da00(p1->field_c, reinterpret_cast<u64>(p1));
-        }
-    }
-    Unk_101bd40_Self_8* p2 = self->field_8;
-    if (p2 != nullptr) {
-        Unk_101bd40_Self_8_60* p3 = p2->field_60;
-        if (p3 != nullptr) {
-            Unk_138da00(p3->field_c, reinterpret_cast<u64>(p3));
-        }
-    }
-    Unk_101bd40_Self_10* p4 = self->field_10;
-    if (p4 != nullptr) {
-        Unk_101bd40_Self_10_60* p5 = p4->field_60;
-        if (p5 != nullptr) {
-            Unk_138da00(p5->field_c, reinterpret_cast<u64>(p5));
-        }
-    }
-    Unk_101bd40_Self_18* p6 = self->field_18;
-    if (p6 == nullptr) {
-        return;
-    }
-    Unk_101bd40_Self_18_60* p7 = p6->field_60;
-    if (p7 == nullptr) {
-        return;
-    }
-    Unk_138da00(p7->field_c, reinterpret_cast<u64>(p7));
-}
-
 // 0x710101c660
 Unk_239a418_Type* Unk_101c660(void*) {
     return Unk_27e0a38::Unk_GetType();

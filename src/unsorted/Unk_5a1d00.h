@@ -14,6 +14,7 @@ template <class T, size_t Alignment = alignof(T)>
 class Unk_5a1d00_Allocator {
 public:
     using value_type = T;
+    using propagate_on_container_move_assignment = std::true_type;
     using propagate_on_container_swap = std::true_type;
     template <class U>
     struct rebind {
