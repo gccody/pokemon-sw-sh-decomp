@@ -59,7 +59,8 @@ struct Unk_1780720_Self {
     Unk_1780720_List field_80[0x100];
     Unk_1780720_List& Unk_At(u32 i) { return field_80[i]; }
 };
-void Unk_1781b10(void*, u32, u16, u16);
+struct Unk_17818c0_Tree;  // font/Unk_17818c0.cpp
+void Unk_1781b10(Unk_17818c0_Tree*, u32, u16, u16);
 void Unk_1782290(void*);
 
 // 0x7101780720
@@ -80,7 +81,7 @@ void Unk_1780720(Unk_1780720_Self* self) {
             }
             self->Unk_At(item->field_3b).field_12 = end;
         }
-        Unk_1781b10(&self->field_30, item->field_30, item->field_36, item->field_34);
+        Unk_1781b10(reinterpret_cast<Unk_17818c0_Tree*>(&self->field_30), item->field_30, item->field_36, item->field_34);
             p = n;
         } while (self->field_60.Unk_End() != p);
     }

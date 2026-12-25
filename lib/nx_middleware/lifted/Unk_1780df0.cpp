@@ -138,14 +138,15 @@ int Unk_1780c10(void* a0, u32 code, u32 size, u16 face) {
     return 0;
 }
 
-struct Unk_1781870_Self_0;
-Unk_1781870_Self_0* Unk_1781870(void* self, u32 code, u32 size, u16 font);
+struct Unk_17818c0_Tree;  // font/Unk_17818c0.cpp
+struct Unk_17818c0_Node;
+Unk_17818c0_Node* Unk_1781870(Unk_17818c0_Tree* tree, u32 code, u32 size, u16 font);
 
 // 0x7101781520: the glyph of a character from the first font that has it.
-Unk_1781870_Self_0* Unk_1781520(void* a0, u32 code, u32 size, u16 face) {
+Unk_17818c0_Node* Unk_1781520(void* a0, u32 code, u32 size, u16 face) {
     Unk_1780df0_T* self = static_cast<Unk_1780df0_T*>(a0);
     u8 font;
     if (!Unk_1780c10_FindFont(self, code, face, &font))
         return nullptr;
-    return Unk_1781870(self->field_30, code, size, font);
+    return Unk_1781870(reinterpret_cast<Unk_17818c0_Tree*>(self->field_30), code, size, font);
 }
