@@ -9,7 +9,8 @@ struct Unk_27fc0a8_Data_0;
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 u32 Unk_172be20(void*);  // the session's state
 bool Unk_16936b0(void*);
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 
 // Inline: whether the tick is past `time`.
 static inline bool Unk_IsAfter(const u64& time) {

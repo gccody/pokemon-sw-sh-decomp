@@ -133,7 +133,14 @@ Unk_6a6590_Self_10* Unk_6a3f40(bool, u32);
 Unk_15b9340_Result* Unk_15b9340(u64);
 void Unk_6a66e0(void*, void*);
 void Unk_15caa30_set(Unk_15caa30*, u32);
-void Unk_15ca0c0(void*, u64, bool, bool);
+namespace nn {
+namespace nex {
+class CallContext {
+public:
+    void Unk_15ca0c0(void* argument, bool a2, bool last);
+};
+}  // namespace nex
+}  // namespace nn
 u32 Unk_6a6130_call();
 void Unk_15bbc30(Unk_15bbc10*, const bool&);
 
@@ -156,7 +163,7 @@ bool Unk_6a6590(u64 a0, const Unk_2417660& a1) {
             r1->field_18 = 0;
             r1->field_20 = r0;
             Unk_15caa30_set(reinterpret_cast<Unk_15caa30*>(r0), 2);
-            Unk_15ca0c0(r0, reinterpret_cast<u64>(r1), false, true);
+            reinterpret_cast<nn::nex::CallContext*>(r0)->Unk_15ca0c0(r1, false, true);
             return true;
         }
         Unk_6a6590_Self_18* p0 = reinterpret_cast<Unk_6a6590_Self*>(a0)->field_18;

@@ -264,27 +264,6 @@ struct Unk_157aa10_Self {
     u8 field_8[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_157aa10_Self, field_8, 0x8);
-struct Unk_157d5d0_Self {
-    u64 _0[0xd];
-    u64 field_68;
-    u64 field_70;
-    u8 _78[0x8];
-    u64 field_80;
-    u64 field_88;
-};
-PKMN_OFFSET_ASSERT(Unk_157d5d0_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_157d5d0_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_157d5d0_Self, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_157d5d0_Self, field_88, 0x88);
-struct Unk_244b718 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    Unk_244b718() {}
-};
 struct Unk_244b9e0 {
     ~Unk_244b9e0();
 };
@@ -728,23 +707,6 @@ bool Unk_157aa10(void* a0, void* a1, void* a2, u64 a3) {
     u64 l0;
     l0 = a3;
     return Unk_157a800(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_8), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<Unk_158f560*>(a2), *&l0);
-}
-
-// 0x710157d5d0
-void Unk_157d5d0(void* a0) {
-    Unk_157d5d0_Self* self = static_cast<Unk_157d5d0_Self*>(a0);
-    new (self) Unk_244b718;
-    u64 v0 = self->field_80;
-    if (v0 != 0) {
-        self->field_88 = v0;
-        Unk_15b9390(reinterpret_cast<void*>(v0));
-    }
-    u64 v1 = self->field_68;
-    if (v1 != 0) {
-        self->field_70 = v1;
-        Unk_15b9390(reinterpret_cast<void*>(v1));
-    }
-    Unk_15b6e10(self);
 }
 
 // 0x7101581f90

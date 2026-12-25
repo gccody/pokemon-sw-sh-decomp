@@ -148,7 +148,8 @@ extern void* Unk_27fc2d8;
 Unk_174e330_Result* Unk_174e330_get(const Unk_174e330*);
 void* Unk_16a8380_get(const Unk_16a8380*);
 void Unk_16c1160(void*, u32);
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 bool Unk_16a5480(void*, u8);
 void Unk_16a54e0(void*, u32);
 void Unk_1749400_set(Unk_1749400*, u64, u8);
@@ -229,7 +230,7 @@ void Unk_16b5360(void* a0) {
     u32* p0 = static_cast<nn::pia::common::Unk_1655760*>(a0)->field_78;
     static_cast<nn::pia::common::Unk_1655760*>(a0)->field_58 = 0;
     if (*p0 == 1) {
-        Unk_1655290(p0);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
     }
     if (!static_cast<nn::pia::common::Unk_1655760*>(a0)->Unk_16559c0()) {
         return;

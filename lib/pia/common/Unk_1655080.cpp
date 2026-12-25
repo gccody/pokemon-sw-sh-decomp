@@ -36,8 +36,7 @@ void Unk_1655080::Unk_1655220(Unk_165e060 result) {
 }
 
 // 0x7101655290
-void Unk_1655290(void* self) {
-    Unk_1655080* context = static_cast<Unk_1655080*>(self);
+void Unk_1655290(Unk_1655080* context) {
     context->SetResult(Unk_165e060Value<0x6c05>());
     context->m_State = 4;
     context->Notify(context->m_Result);

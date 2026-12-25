@@ -28,7 +28,8 @@ struct Unk_163b080_Station {
 PKMN_OFFSET_ASSERT(Unk_163b080_Station, field_90, 0x90);
 
 // 0x710163b080: the object's station of a kind (none for 0).
-Unk_163b080_Station* Unk_163b080(void* object, u16 kind);
+struct Unk_163b080_Object;
+Unk_163b080_Station* Unk_163b080(Unk_163b080_Object* object, u16 kind);
 
 // The call's context, as lib/nex/Unk_164ae50.cpp has it.
 struct Unk_15c9350 {
@@ -84,7 +85,8 @@ bool Unk_1574ce0(Unk_244ade8* self, Unk_15c9350* ctx) {
                 return false;
             }
         }
-        Unk_163b080_Station* station = Unk_163b080(object, 0x73);
+        Unk_163b080_Station* station =
+            Unk_163b080(static_cast<Unk_163b080_Object*>(object), 0x73);
         if (station == nullptr) {
             return false;
         }

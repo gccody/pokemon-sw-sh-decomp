@@ -35,7 +35,7 @@ struct Unk_16c9e60_Self_200 {
 };
 PKMN_OFFSET_ASSERT(Unk_16c9e60_Self_200, field_6a8, 0x6a8);
 bool Unk_16a8050(u64);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_16c9b10(void*);
 extern u64 Unk_27fb2d8;
 extern Unk_27fa8b8_Data Unk_27fa8b8;

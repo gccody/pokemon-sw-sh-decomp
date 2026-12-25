@@ -868,7 +868,7 @@ void* Unk_1670ea0(void*);
 void Unk_1661ba0(void*);
 extern Unk_27fc2d8_Data_0* Unk_27fc2d8;
 extern u32 Unk_1f452f4;
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_1677bb0(void*);
 bool Unk_1662330(void*, u32);
 void* Unk_16620c0_get();
@@ -1215,14 +1215,14 @@ Unk_2457888::Unk_2457888() : nn::pia::common::SocketStreamBase() {
 void Unk_1664590(void* a0) {
     void* p0 = static_cast<nn::pia::session::CommonMatchmakeSession*>(a0)->field_16d8;
     if (p0 != nullptr) {
-        Unk_1655290(p0);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
     }
     void* p1 = static_cast<nn::pia::session::CommonMatchmakeSession*>(a0)->field_16e0;
     if (p1 != nullptr) {
-        Unk_1655290(p1);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(p1));
     }
     if (static_cast<nn::pia::session::CommonMatchmakeSession*>(a0)->field_16e8 == 1) {
-        Unk_1655290(&static_cast<nn::pia::session::CommonMatchmakeSession*>(a0)->field_16e8);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(&static_cast<nn::pia::session::CommonMatchmakeSession*>(a0)->field_16e8));
     }
     Unk_1677bb0(static_cast<nn::pia::session::CommonMatchmakeSession*>(a0)->field_18);
     Unk_1677bb0(static_cast<nn::pia::session::CommonMatchmakeSession*>(a0)->field_900);
@@ -1426,7 +1426,7 @@ nn::pia::Unk_165e060 Unk_1666a30(void* a0) {
     Unk_1666a30_Self* self = static_cast<Unk_1666a30_Self*>(a0);
     void* p0 = self->field_16e0;
     if (p0 != nullptr) {
-        Unk_1655290(p0);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
         self->field_16e0 = nullptr;
     }
     return nn::pia::Unk_165e060Value<0>();
@@ -1665,15 +1665,15 @@ void Unk_1670d70(void* a0) {
 void Unk_1670fe0(void* a0) {
     Unk_1670fe0_Self* self = static_cast<Unk_1670fe0_Self*>(a0);
     if (self->field_12a0 == 1) {
-        Unk_1655290(&self->field_12a0);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(&self->field_12a0));
     }
     if (self->field_12d8 == 1) {
-        Unk_1655290(&self->field_12d8);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(&self->field_12d8));
     }
     if (self->field_1310 != 1) {
         return;
     }
-    Unk_1655290(&self->field_1310);
+    Unk_1655290(reinterpret_cast<Unk_1655080*>(&self->field_1310));
 }
 
 // 0x71016710b0

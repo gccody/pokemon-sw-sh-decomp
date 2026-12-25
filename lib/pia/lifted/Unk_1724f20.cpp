@@ -156,7 +156,7 @@ PKMN_OFFSET_ASSERT(Unk_1725e40_Self, field_d4, 0xd4);
 PKMN_OFFSET_ASSERT(Unk_1725e40_Self, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(Unk_1725e40_Self, field_fc, 0xfc);
 PKMN_OFFSET_ASSERT(Unk_1725e40_Self, field_100, 0x100);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 // 0x7101724f20
 Unk_245f510::Unk_245f510() : nn::pia::common::StepSequenceJob() {
@@ -194,7 +194,7 @@ void nn::pia::session::JointSessionJob::Unk_1725e40() {
     u32* p0 = self->field_58;
     if (p0 != nullptr) {
         if (*p0 == 1) {
-            Unk_1655290(p0);
+            Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
         }
         self->field_58 = nullptr;
     }

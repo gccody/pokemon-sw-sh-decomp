@@ -229,7 +229,7 @@ class MatchmakeSession;
 void Unk_15a5450(nn::nex::MatchmakeSession*);
 void Unk_15c90e0(void*);
 void Unk_17163e0(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_165af80_update(u64);
 void Unk_15c9c60(void*);
 

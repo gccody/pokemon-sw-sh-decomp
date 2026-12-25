@@ -430,7 +430,7 @@ PKMN_OFFSET_ASSERT(Unk_167c070_Self, field_228, 0x228);
 nn::pia::Unk_165e060 Unk_1674f90(void*, void*, u32);
 void Unk_165af60_set(Unk_165af60*);
 extern "C" void* memset(void*, int, unsigned long);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 Unk_16767e0_S0 Unk_165b040(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_1733d50_set(Unk_1733d50*, const Unk_1733d50_arg1*);
@@ -462,7 +462,7 @@ Unk_24586f8::Unk_24586f8(u64 a0) : nn::pia::common::StepSequenceJob() {
 void Unk_16767e0(void* a0) {
     Unk_16767e0_Self* self = static_cast<Unk_16767e0_Self*>(a0);
     if (self->field_d88 == 1) {
-        Unk_1655290(&self->field_d88);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(&self->field_d88));
     }
     if (self->field_64 < 1) {
         return;

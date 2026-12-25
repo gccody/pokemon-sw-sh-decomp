@@ -16,7 +16,8 @@ struct Unk_168ab60 {
 PKMN_OFFSET_ASSERT(Unk_168ab60, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_168ab60, field_60, 0x60);
 
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 void Unk_168ad20(void*);
 
 // 0x710168ab60
@@ -25,7 +26,7 @@ u32 Unk_168ab60_call(Unk_168ab60* self) {
         return 5;
     }
     Unk_168ad20(self);
-    Unk_1655290(self->field_58);
+    Unk_1655290(reinterpret_cast<Unk_1655080*>(self->field_58));
     self->field_58 = nullptr;
     return 1;
 }
@@ -366,12 +367,12 @@ struct Unk_16980a0 {
 };
 PKMN_OFFSET_ASSERT(Unk_16980a0, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_16980a0, field_60, 0x60);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 // 0x71016980a0
 u32 Unk_16980a0_get(Unk_16980a0* self) {
     if (self->field_60->field_0 >= 2 && self->field_60->field_0 <= 4) {
-        Unk_1655290(self->field_58);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(self->field_58));
         self->field_58 = nullptr;
         return 1;
     }
@@ -391,14 +392,14 @@ struct Unk_1698540 {
 PKMN_OFFSET_ASSERT(Unk_1698540, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1698540, field_60, 0x60);
 
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 // 0x7101698540
 u32 Unk_1698540_call(Unk_1698540* self) {
     if (self->field_60->field_0 == 1) {
         return 5;
     }
-    Unk_1655290(self->field_58);
+    Unk_1655290(reinterpret_cast<Unk_1655080*>(self->field_58));
     self->field_58 = nullptr;
     return 1;
 }
@@ -416,14 +417,14 @@ struct Unk_1698dc0 {
 PKMN_OFFSET_ASSERT(Unk_1698dc0, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1698dc0, field_60, 0x60);
 
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 // 0x7101698dc0
 u32 Unk_1698dc0_call(Unk_1698dc0* self) {
     if (self->field_60->field_0 == 1) {
         return 5;
     }
-    Unk_1655290(self->field_58);
+    Unk_1655290(reinterpret_cast<Unk_1655080*>(self->field_58));
     self->field_58 = nullptr;
     return 1;
 }

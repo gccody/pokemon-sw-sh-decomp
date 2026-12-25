@@ -133,7 +133,7 @@ struct Unk_16c0230_Self {
 PKMN_OFFSET_ASSERT(Unk_16c0230_Self, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_16c0230_Self, field_3c, 0x3c);
 PKMN_OFFSET_ASSERT(Unk_16c0230_Self, field_4c, 0x4c);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_169b890(void*);
 void Unk_174e2e0(void*);
 extern void* Unk_27fc2d8;

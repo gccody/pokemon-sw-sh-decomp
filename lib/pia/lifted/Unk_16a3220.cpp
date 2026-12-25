@@ -282,7 +282,8 @@ PKMN_OFFSET_ASSERT(Unk_27fa890_Data_0, field_30, 0x30);
 void Unk_16a1c50(void*, nn::pia::Unk_165e060);
 void Unk_16a3a80(void*);
 void Unk_16b8790(void*);
-void Unk_16bcaa0(void*);
+struct Unk_16bcaa0_Job;
+void Unk_16bcaa0(Unk_16bcaa0_Job*);
 void Unk_16a88f0(void*);
 void Unk_16b5780_set(Unk_16b5780*);
 void Unk_16b6db0_call(Unk_16b6db0*);
@@ -319,7 +320,7 @@ void Unk_16a5820(void* a0) {
     self->field_10->vf2(0);
     Unk_16b8790(self->field_18);
     self->field_18->vf2(0);
-    Unk_16bcaa0(self->field_20);
+    Unk_16bcaa0(reinterpret_cast<Unk_16bcaa0_Job*>(self->field_20));
     self->field_20->vf2(0);
     Unk_16a88f0(self->field_28);
     self->field_28->vf2(0);
@@ -363,7 +364,7 @@ bool Unk_16b54b0(void* a0) {
     if (self->field_64 == 0) {
         Unk_27fb2d8_Data_0_20* p0 = Unk_27fb2d8->field_20;
         if (p0->field_f4 != 0) {
-            Unk_16bcaa0(p0);
+            Unk_16bcaa0(reinterpret_cast<Unk_16bcaa0_Job*>(p0));
             p0->vf2(0);
         }
         Unk_27fb2d8_Data_0* p1 = Unk_27fb2d8;

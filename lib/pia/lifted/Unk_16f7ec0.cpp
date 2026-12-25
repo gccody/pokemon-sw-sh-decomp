@@ -549,7 +549,7 @@ nn::pia::Unk_165e060 Unk_16eed40(u64);
 void Unk_17069f0(void*);
 void Unk_1706ee0(void*);
 void Unk_17076e0(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_16dba70(void*);
 void Unk_170df90(void*);
 void Unk_170e400(void*);

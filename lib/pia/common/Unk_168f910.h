@@ -47,7 +47,7 @@ PKMN_SIZE_ASSERT(Unk_1655080, 0x30);
 void Unk_1655170_update(u64 self);  // its destructor (empty)
 struct Unk_1655190;
 u32 Unk_1655190_update(Unk_1655190* self);  // state 1
-void Unk_1655290(void* self);               // state 4 (cancelled), callback
+void Unk_1655290(Unk_1655080* self);               // state 4 (cancelled), callback
 
 // One of the networks the object behind Unk_27fc0a8 runs (placeholder).
 class Unk_27fc0a8_network {

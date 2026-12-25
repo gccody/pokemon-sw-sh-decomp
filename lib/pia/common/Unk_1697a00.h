@@ -47,7 +47,7 @@ PKMN_SIZE_ASSERT(Unk_1655080, 0x30);
 void Unk_1655170_update(u64 self);          // its destructor (empty)
 u32 Unk_1655190_update(Unk_1655190* self);  // state 1
 void Unk_1655330_set(Unk_1655330* self);    // asks it to cancel (field_28)
-void Unk_1655290(void* self);               // state 4 (cancelled), callback
+void Unk_1655290(Unk_1655080* self);               // state 4 (cancelled), callback
 
 // The system tick (lib/nx_middleware/leaf/Unk_16598a0.cpp) and the ticks in a
 // millisecond (as lib/pia/common/Unk_1730630.h declares them).

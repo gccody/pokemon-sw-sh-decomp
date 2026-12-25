@@ -465,7 +465,7 @@ void Unk_15b9390(void*);
 u32 Unk_172be20(void*);
 void Unk_16f0450(void*);
 extern void* Unk_27fc0a8;
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_1655170_update(u64);
 
 // 0x71016d9860

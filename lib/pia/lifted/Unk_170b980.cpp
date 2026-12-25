@@ -49,7 +49,8 @@ struct Unk_17138f0_Arg1 {
 void* Unk_16dba70(void*);
 void Unk_15c90e0(void*);
 void Unk_15c9c60(void*);
-u64 Unk_1655290(void*);
+struct Unk_1655080;
+u64 Unk_1655290(Unk_1655080*);
 void Unk_16c7ef0(void*, u64);
 extern void* Unk_27fb310;
 void Unk_16c8540(void*, void*, u32, u32);
@@ -82,7 +83,7 @@ u32* Unk_1710480(void* a0) {
     u32* p0 = self->field_58;
     if (p0 != nullptr) {
         if (*p0 == 1) {
-            u64 r0 = Unk_1655290(p0);
+            u64 r0 = Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
             self->field_58 = nullptr;
             return reinterpret_cast<u32*>(r0);
         }

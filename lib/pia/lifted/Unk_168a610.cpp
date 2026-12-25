@@ -199,7 +199,7 @@ struct Unk_1696bb0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_1696bb0_Self, field_4e8, 0x4e8);
 PKMN_OFFSET_ASSERT(Unk_1696bb0_Self, field_518, 0x518);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 nn::pia::Unk_165e060 Unk_1694ea0(void*, void*);
 void Unk_1655190_update(Unk_1655190*);
 nn::pia::Unk_165e060 Unk_1689b50(void*, void*, u32);

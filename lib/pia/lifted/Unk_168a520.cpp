@@ -968,7 +968,7 @@ nn::pia::Unk_165e060 Unk_1689450(void*);
 u32 Unk_1689e30_call(const Unk_1689e30*);
 void* Unk_16898a0_check(const Unk_16898a0*);
 void Unk_1694080(void*, void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_1653900(void*);
@@ -1269,7 +1269,7 @@ u32 Unk_168ee80(void* a0) {
     if (!reinterpret_cast<Unk_168ee80_S0**>(reinterpret_cast<u8*>(p0) + 0x168)[p0->field_162]->vf11()) {
         return 5;
     }
-    Unk_1655290(self->field_58);
+    Unk_1655290(reinterpret_cast<Unk_1655080*>(self->field_58));
     self->field_58 = nullptr;
     self->vf10();
     return 1;
@@ -1722,7 +1722,7 @@ void Unk_169bef0(void* a0) {
     static_cast<nn::pia::common::Unk_1655760*>(a0)->field_58 = 0;
     if (p0 != nullptr) {
         if (*p0 - 2 >= 3) {
-            Unk_1655290(p0);
+            Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
         }
         static_cast<nn::pia::common::Unk_1655760*>(a0)->field_68 = nullptr;
     }

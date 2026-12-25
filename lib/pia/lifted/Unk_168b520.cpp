@@ -746,7 +746,7 @@ s64* Unk_165c6b0();
 void Unk_16a14d0();
 bool Unk_16a8050(u64);
 void Unk_16a7cd0(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 extern Unk_27fc2d8_Data_0* Unk_27fc2d8;
 extern Unk_27fa8b8_Data Unk_27fa8b8;
 

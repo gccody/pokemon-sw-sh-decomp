@@ -147,7 +147,8 @@ u32 Unk_165c9d0_get(const Unk_165c9d0*);
 u16 Unk_174b0e0_get(const Unk_174b0e0*);
 void Unk_16adfd0(void*, u32, u32, u32);
 u32 Unk_16a7eb0_get(const Unk_16a7eb0*);
-u32 Unk_16bc3e0(void*, void*, u32, bool);
+struct Unk_16bcaa0_Job;
+u32 Unk_16bc3e0(Unk_16bcaa0_Job*, const u8*, u32, bool);
 u32 Unk_16b8cb0(void*, void*, u32, bool);
 void Unk_16a7f80(void*, u64);
 extern void* Unk_27fc2d8;
@@ -242,7 +243,7 @@ void Unk_16ad590(void* a0, void* a1) {
             if (p9->field_f0 >= r2 & ~v7 & 1) {
                 return;
             }
-            if (Unk_16bc3e0(p9, p1, v0, v7) != 4) {
+            if (Unk_16bc3e0(reinterpret_cast<Unk_16bcaa0_Job*>(p9), reinterpret_cast<const u8*>(p1), v0, v7) != 4) {
                 return;
             }
         } else {

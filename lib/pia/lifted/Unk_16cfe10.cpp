@@ -72,7 +72,8 @@ PKMN_OFFSET_ASSERT(Unk_16cfe10_Local40, field_8, 0x8);
 void Unk_16cffb0(void*, u32);
 u32 Unk_1749da0_get(const Unk_1749da0*);
 Unk_16ca680_Result* Unk_16ca680_get(const Unk_16ca680*);
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 void Unk_16cd370(void*, void*);
 Unk_16ccdb0_Result* Unk_16ccdb0(void*, u32);
 u64* Unk_165c6b0();
@@ -98,7 +99,7 @@ void Unk_16cfe10(void* a0, void* a1, bool a2) {
                 r0->vf11();
             }
             if (self->field_148 == 1) {
-                Unk_1655290(p1);
+                Unk_1655290(reinterpret_cast<Unk_1655080*>(p1));
             }
         }
         self->field_17c4 = false;

@@ -116,7 +116,7 @@ struct nn::pia::local::LocalAllowParticipatingJob {
 };
 bool Unk_16895e0_call(const Unk_16895e0*);
 nn::pia::Unk_165e060 Unk_1689670(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_168ee80(void*);
 void Unk_172e100(Unk_27fc0a8_type*, u32);
 void Unk_1724c60(u64, u32);

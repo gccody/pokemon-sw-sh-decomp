@@ -63,7 +63,7 @@ nn::pia::Unk_165e060 Unk_165b040(void*);
 void Unk_15c90e0(void*);
 void Unk_15c9c60(void*);
 void Unk_16c6590(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 // 0x71016c7d20
 void Unk_16c7d20(void* a0) {
