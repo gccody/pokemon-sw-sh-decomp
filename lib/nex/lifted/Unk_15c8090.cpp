@@ -95,7 +95,8 @@ PKMN_OFFSET_ASSERT(Unk_15d2720_Self, field_8, 0x8);
 u64 Unk_15bca70(const nn::nex::String*);
 void Unk_15bd5a0(void*, void*, u64);
 Unk_15cc060_Local28 Unk_15b8d60();
-Unk_15d2490_Result* Unk_15d2490(void*);
+struct Unk_15d2490_Self;
+void* Unk_15d2490(Unk_15d2490_Self*);
 void Unk_15b9390(void*);
 
 // 0x71015c8090
@@ -134,7 +135,7 @@ void nn::nex::StepSequenceJob::Unk_15cc060(const nn::nex::StepSequenceJob::Step&
 // 0x71015d2720
 void Unk_15d2720(void* a0) {
     Unk_15d2720_Self* self = static_cast<Unk_15d2720_Self*>(a0);
-    Unk_15d2490_Result* r0 = Unk_15d2490(self->field_8);
+    Unk_15d2490_Result* r0 = static_cast<Unk_15d2490_Result*>(Unk_15d2490(reinterpret_cast<Unk_15d2490_Self*>(self->field_8)));
     Unk_15d2490_Result_8* p0 = r0->field_8;
     Unk_15d2490_Result_8* p1 = p0->field_0;
     p1->field_8 = p0->field_8;

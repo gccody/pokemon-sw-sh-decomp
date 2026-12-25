@@ -316,7 +316,8 @@ struct Unk_15d2eb0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_15d2eb0_Arg1, field_8, 0x8);
 bool Unk_15c9de0(void*);
-void Unk_15c98c0(void*);
+struct Unk_15c98c0_Context;
+void Unk_15c98c0(Unk_15c98c0_Context*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -333,7 +334,8 @@ extern Unk_27f3840_Data Unk_27f3840;
 void Unk_15bffa0();
 extern u32 Unk_27f373c;
 extern bool Unk_27f2ad0;
-Unk_15d29a0_Result* Unk_15d29a0(void*);
+struct Unk_15d2490_Self;
+void* Unk_15d29a0(Unk_15d2490_Self*);
 Unk_15d2eb0_Local28 Unk_15b8d60();
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
@@ -378,7 +380,7 @@ bool Unk_15c5370(nn::nex::ProtocolCallContext* a0) {
     (&p3->field_78)->vf2();
     bool v0;
     if (Unk_15c9de0(a0)) {
-        Unk_15c98c0(a0);
+        Unk_15c98c0(reinterpret_cast<Unk_15c98c0_Context*>(a0));
         v0 = true;
     } else {
         v0 = false;
@@ -564,10 +566,10 @@ u64 Unk_15d2780() {
     if (p2 == nullptr) {
         return 0;
     }
-    if (Unk_15d29a0(p2->field_8)->field_10 == 0) {
+    if (static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(p2->field_8)))->field_10 == 0) {
         return 0;
     }
-    return Unk_15d29a0(p2->field_8)->field_8->field_18;
+    return static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(p2->field_8)))->field_8->field_18;
 }
 
 // 0x71015d2890
@@ -584,10 +586,10 @@ u32 Unk_15d2890() {
     if (p2 == nullptr) {
         return 0;
     }
-    if (Unk_15d29a0(p2->field_8)->field_10 == 0) {
+    if (static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(p2->field_8)))->field_10 == 0) {
         return 0;
     }
-    return Unk_15d29a0(p2->field_8)->field_8->field_20;
+    return static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(p2->field_8)))->field_8->field_20;
 }
 
 // 0x71015d2dd0

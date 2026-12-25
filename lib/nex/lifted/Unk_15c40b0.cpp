@@ -351,7 +351,8 @@ extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;
 extern Unk_27f3840_Data Unk_27f3840;
 void Unk_15bbef0_signal(Unk_15bbdb0*);
-Unk_15d29a0_Result* Unk_15d29a0(void*);
+struct Unk_15d2490_Self;
+void* Unk_15d29a0(Unk_15d2490_Self*);
 u64 Unk_15ba080();
 
 // 0x71015c40b0
@@ -663,19 +664,19 @@ void Unk_15d06f0(Unk_Core* a0, bool a1) {
 // 0x71015d2c30
 u32 Unk_15d2c30(void* a0) {
     Unk_15d2c30_Self* self = static_cast<Unk_15d2c30_Self*>(a0);
-    if (Unk_15d29a0(self->field_8)->field_10 == 0) {
+    if (static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(self->field_8)))->field_10 == 0) {
         return 0;
     }
-    return Unk_15d29a0(self->field_8)->field_8->field_24;
+    return static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(self->field_8)))->field_8->field_24;
 }
 
 // 0x71015d2c80
 u16 Unk_15d2c80(void* a0) {
     Unk_15d2c80_Self* self = static_cast<Unk_15d2c80_Self*>(a0);
-    if (Unk_15d29a0(self->field_8)->field_10 == 0) {
+    if (static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(self->field_8)))->field_10 == 0) {
         return 0;
     }
-    return Unk_15d29a0(self->field_8)->field_8->field_28;
+    return static_cast<Unk_15d29a0_Result*>(Unk_15d29a0(reinterpret_cast<Unk_15d2490_Self*>(self->field_8)))->field_8->field_28;
 }
 
 // 0x71015d2ce0

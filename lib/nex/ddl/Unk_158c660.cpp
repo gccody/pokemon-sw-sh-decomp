@@ -442,7 +442,8 @@ struct Unk_164da60;
 struct Unk_162d6a0;
 void Unk_162d6a0_read(nn::nex::ByteStream* s, Unk_162d6a0& v);
 void Unk_158fad0(void*, void*);
-void Unk_15a25f0(void*, void*);
+struct Unk_15a25f0_Map;
+void Unk_15a25f0(nn::nex::ByteStream*, Unk_15a25f0_Map*);
 void Unk_15a6180(void*, void*);
 void Unk_16307d0(nn::nex::ByteStream*, void*);
 struct Unk_15b2f20;
@@ -530,7 +531,7 @@ void Unk_15a21d0_read(nn::nex::ByteStream* s, Unk_15a21d0& structure) {
     if (s->m_error) return;
     if (!ReadField(s, v.field_34)) return;
     if (!ReadField(s, v.field_38)) return;
-    Unk_15a25f0(s, v.field_40);
+    Unk_15a25f0(s, reinterpret_cast<Unk_15a25f0_Map*>(v.field_40));
     if (s->m_error) return;
     Unk_162d6a0_read(s, reinterpret_cast<Unk_162d6a0&>(v.field_58));
     if (s->m_error) return;

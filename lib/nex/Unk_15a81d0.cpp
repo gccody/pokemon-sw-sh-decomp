@@ -17,7 +17,8 @@ struct Unk_15a81d0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_15a81d0_Arg1, field_38, 0x38);
 void Unk_15b7b20_set(Unk_15b7b20*, const Unk_15b7b20_arg1*);
-void Unk_15a25f0(void*, void*);
+struct Unk_15a25f0_Map;
+void Unk_15a25f0(nn::nex::ByteStream*, Unk_15a25f0_Map*);
 void Unk_162d6a0_read(nn::nex::ByteStream*, Unk_162d6a0&);
 
 // A date: the value goes through a local of its own.
@@ -45,7 +46,7 @@ void Unk_15a81d0_read(nn::nex::ByteStream* s, Unk_15a81d0& a1) {
     if (!nn::nex::ReadField(s, v.field_c)) return;
     if (!Unk_ReadDate(s, v.field_10)) return;
     if (!Unk_ReadDate(s, v.field_18)) return;
-    Unk_15a25f0(s, v.field_20);
+    Unk_15a25f0(s, reinterpret_cast<Unk_15a25f0_Map*>(v.field_20));
     if (s->m_error) return;
     Unk_162d6a0_read(s, reinterpret_cast<Unk_162d6a0&>(v.field_38));
     bool err = s->m_error;

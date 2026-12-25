@@ -100,7 +100,8 @@ struct Unk_2450668 {
 };
 void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
-Unk_15d2490_Result* Unk_15d2490(void*);
+struct Unk_15d2490_Self;
+void* Unk_15d2490(Unk_15d2490_Self*);
 Unk_15d2490_Result* Unk_15b9340(u64);
 
 // 0x71015c58e0
@@ -151,7 +152,7 @@ void Unk_15c5980(void* a0) {
 // 0x71015d2410
 void Unk_15d2410(void* a0, u64 a1, u32 a2, u32 a3, u16 a4) {
     Unk_15d2410_Self* self = static_cast<Unk_15d2410_Self*>(a0);
-    Unk_15d2490_Result* r0 = Unk_15d2490(self->field_8);
+    Unk_15d2490_Result* r0 = static_cast<Unk_15d2490_Result*>(Unk_15d2490(reinterpret_cast<Unk_15d2490_Self*>(self->field_8)));
     Unk_15d2490_Result* r1 = Unk_15b9340(0x30);
     new (reinterpret_cast<u8*>(r1) + 0x10) Unk_2450668;
     r1->field_20 = a2;
