@@ -132,28 +132,12 @@ bool Unk_7eb4b0(u16 value) {
     return false;
 }
 
-// NON_MATCHING: the 0x284 test selects with the inverted condition
-// (csel wzr, w9, ne instead of csel w9, wzr, eq).
 // 0x71007eb4f0
 bool Unk_7eb4f0(u16 item) {
-    switch (item) {
-        case 0x12a:
-        case 0x12b:
-        case 0x12c:
-        case 0x12d:
-        case 0x12e:
-        case 0x12f:
-        case 0x130:
-        case 0x131:
-        case 0x132:
-        case 0x133:
-        case 0x134:
-        case 0x135:
-        case 0x136:
-        case 0x137:
-        case 0x138:
-        case 0x139:
-        case 0x284:
+    static const u16 list[] = {0x12a, 0x12b, 0x12c, 0x12d, 0x12e, 0x12f, 0x130, 0x131, 0x132,
+                               0x133, 0x134, 0x135, 0x136, 0x137, 0x138, 0x139, 0x284};
+    for (u32 i = 0; i < 17; ++i) {
+        if (list[i] == item)
             return true;
     }
     return false;

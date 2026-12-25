@@ -33,16 +33,17 @@ extern const u64 Unk_1f1af90[8] __attribute__((visibility("hidden")));
 
 void Unk_923a20(void* item, void* params);
 
-// NON_MATCHING: the loop is told by the counter, not by the item's offset.
 // 0x71009225f0
 void Unk_9225f0(Unk_9225f0_List* self, const Unk_23d3240_Parts* parts) {
     self->field_18 = *parts;
-    for (s32 i = 0; i < 8; ++i) {
+    s32 i = 0;
+    for (const char* const& name : Unk_23beac8) {
         Unk_923a20_Params params{};
         params.field_64 = i;
-        params.field_0 = Unk_23d3240_SubCopied(self->field_18, Unk_23beac8[i]);
+        params.field_0 = Unk_23d3240_SubCopied(self->field_18, name);
         params.field_68 = Unk_1f1af90[i];
         Unk_923a20(&self->field_80[i], &params);
+        ++i;
     }
 }
 

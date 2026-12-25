@@ -2183,33 +2183,20 @@ u8 Unk_804820(u32 index, u8 offset) {
     return Unk_1f124f0[index] + (offset > 5 ? 0 : offset);
 }
 
+// Which of the table's bases a value is counted from: the first that has it among its six.
 // 0x71008048c0
-// NON_MATCHING: the second check compares with 0xb (b.hi) in the original, with 0xc (b.hs) here
 u8 Unk_8048c0(u8 value) {
-    u8 kind = 0;
-    if (value >= 6) {
-        if (value <= 0xb)
-            kind = 2;
-        else if (!(value >= 0x12))
-            kind = 1;
-        else if (!(value >= 0x18))
-            kind = 3;
-        else if (!(value > 0x1d))
-            kind = 4;
+    static const u8 bases[] = {0, 12, 6, 18, 24};
+    for (u8 i = 0; i < 5; ++i) {
+        if (value >= bases[i] && value <= bases[i] + 5)
+            return i;
     }
-    return kind;
-}
-
-// Which of the table's bases a value is counted from.
-inline u64 Unk_804840_Kind(u8 value) {
-    if (value >= 6)
-        return value < 0xc ? 2 : value < 0x12 ? 1 : value < 0x18 ? 3 : value > 0x1d ? 0 : 4;
     return 0;
 }
 
 // 0x7100804840
 u8 Unk_804840(u8 value) {
-    u8 base = Unk_1f124f0[Unk_804840_Kind(value)];
+    u8 base = Unk_1f124f0[Unk_8048c0(value)];
     if (value < base)
         return 0;
     return value < base + 6 ? value - base : 0;
