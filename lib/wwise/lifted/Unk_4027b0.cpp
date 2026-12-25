@@ -47,7 +47,7 @@ struct Unk_4027b0_Self_c0_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_4027b0_Self_c0_8, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_4027b0_Self_c0_8, field_18, 0x18);
-void Unk_4025b0(void*, void*, u32);
+void Unk_4025b0(void*, void*, bool);
 
 // 0x71004027b0
 void Unk_4027b0(void* a0, u64 a1) {

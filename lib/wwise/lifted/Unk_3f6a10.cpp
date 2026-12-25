@@ -318,7 +318,7 @@ void Unk_3ffe40(void*, void*);
 void Unk_3fbd50(void*, void*, bool);
 void Unk_3fbe70(void*, u32);
 void Unk_3fa180(void*);
-void Unk_4020c0(void*, void*, u32);
+void Unk_4020c0(void*, void*, bool);
 
 // 0x71003f6a10
 void Unk_3f6a10(void* a0) {
@@ -625,7 +625,7 @@ void Unk_401d20(void* a0) {
         void* p0 = self->field_b0;
         Unk_3fbc10(self, 3);
         Unk_3ff910_call(reinterpret_cast<Unk_3ff910*>(self));
-        Unk_4020c0(self, p0, 1);
+        Unk_4020c0(self, p0, true);
         nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_28));
         Unk_3ffe40(self->field_50, self);
         return;
@@ -644,7 +644,7 @@ void Unk_401e70(void* a0) {
     if (self->field_b8 != 0 || self->field_c0 != 0) {
         void* p0 = self->field_b0;
         Unk_3ff910_call(reinterpret_cast<Unk_3ff910*>(self));
-        Unk_4020c0(self, p0, 1);
+        Unk_4020c0(self, p0, true);
         nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_28));
         void* p1 = self->field_50;
         Unk_3ffe40(p1, self);
