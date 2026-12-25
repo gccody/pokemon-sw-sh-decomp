@@ -44,6 +44,13 @@ public:
     virtual ~FixedString() {}
     virtual void vf3();  // empties it
     virtual Unk_165e060 vf5(const void* text, u32 length, u32 encoding);
+    void Unk_Clear() {  // what vf3 does, inline
+        for (u32 i = 0; i < sizeof(m_Buffer); ++i) {
+            m_Buffer[i] = '\0';
+        }
+        field_14 = 0;
+        field_18 = 0;
+    }
 
     char m_Buffer[N * 4 + 1];
 };

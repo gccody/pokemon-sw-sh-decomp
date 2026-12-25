@@ -45,6 +45,17 @@ public:
         }
         m_List.Unk_16580b0_init();
     }
+    // Takes an element that isn't in use (there has to be one).
+    T* Unk_Add() {
+        nn::pia::common::Unk_16580b0_node* node = m_Pool.Unk_16581f0();
+        Entry* entry =
+            node != nullptr
+                ? reinterpret_cast<Entry*>(reinterpret_cast<u64>(node) - static_cast<s64>(m_Pool.m_Offset))
+                : nullptr;
+        new (&entry->data) T();
+        m_List.Unk_16580c0(&m_List.m_Root, &entry->node);
+        return &entry->data;
+    }
     nn::pia::common::Unk_16580b0_node* ToNode(void* entry) {
         return reinterpret_cast<nn::pia::common::Unk_16580b0_node*>(m_Pool.m_Offset + reinterpret_cast<u64>(entry));
     }

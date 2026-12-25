@@ -1087,8 +1087,8 @@ Unk_2450d00::Unk_2450d00() {
 }
 
 // 0x71015df280
-void Unk_15df280(void* a0, u64 a1) {
-    Unk_15df280_S0 l0 = Unk_15ea440(a0, reinterpret_cast<u64>(&Unk_1f3c149), a1 & 1);
+void Unk_15df280(void* a0, bool a1) {
+    Unk_15df280_S0 l0 = Unk_15ea440(a0, reinterpret_cast<u64>(&Unk_1f3c149), a1);
 }
 
 // 0x71015df3d0
