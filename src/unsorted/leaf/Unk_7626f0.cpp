@@ -108,16 +108,16 @@ void Unk_762fd0_call(const Unk_762fd0* self) {
     Unk_772950(self->field_98);
 }
 
-struct Unk_762fe0 {
+struct Unk_765dd0 {
     u8 _0[0x98];
     void* field_98;
 };
-PKMN_OFFSET_ASSERT(Unk_762fe0, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_765dd0, field_98, 0x98);
 
 void Unk_775390(void*);
 
 // 0x7100762fe0
-void Unk_762fe0_call(const Unk_762fe0* self) {
+void Unk_762fe0_call(const Unk_765dd0* self) {
     Unk_775390(self->field_98);
 }
 
@@ -292,12 +292,6 @@ u32 Unk_765d90_call(const Unk_765d90* self, u8 value) {
     u32 r0 = Unk_7734d0(self->field_98, value);
     return r0 & 0xff;
 }
-
-struct Unk_765dd0 {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_765dd0, field_98, 0x98);
 
 void Unk_773210(void*, u8);
 
