@@ -362,6 +362,7 @@ VARIANTS = [
     {"meeting": False},
     {"lived": False},
     {"finished": False},
+    {"placed": False},
     {"onward": False},
     {"unthread": True},
     {"unthread": True, "goto": True, "recalled": "all"},

@@ -141,7 +141,7 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "met": True, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "meeting": True, "recalled": True, "onward": True, "lived": True, "finished": True, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "ambient": True, "emptied": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "waits": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "meeting": True, "recalled": True, "onward": True, "lived": True, "placed": True, "hoisted": True, "finished": True, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "ambient": True, "emptied": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "waits": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
         if self.o["goto"] and self.o["recalled"] is True:
             self.o["recalled"] = False          # what clang threaded stays: the `goto`s say it
         self.flips = 0
@@ -996,9 +996,16 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
         if x.op == "clear":
             return x.imm == y.imm and self.alike(x.a[0], y.a[0], p, seen)
         if x.op == "call":
-            return x.imm is not None and x.imm == y.imm and x.sret is y.sret is None and all(
+            return x.imm is not None and x.imm == y.imm and self.same_result(x.sret, y.sret) and all(
                 self.alike(i, j, p, seen) or self.resolve(i).op == "undef" for i, j in zip(x.a, y.a))
         return False
+
+    def same_result(self, x, y):
+        """Whether two calls return in the same place: a register, or an object of the frame or the caller's."""
+        if x is y is None:
+            return True
+        return self.o["placed"] and x is not None and y is not None and (
+            self.resolve(x) is self.resolve(y) or (at := self.frame(x)) is not None and at == self.frame(y))
 
     def meet(self):
         """`if (p) p->retain(); x = p->m; if (p) p->release();`: clang has a path of its own for a null

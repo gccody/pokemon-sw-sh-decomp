@@ -9445,3 +9445,20 @@ def test_result_built_before_paths_that_meet():
     assert Temporaries.finished(shaper, end, sr)
     d.ops, way.ops = [], [made]
     assert not Temporaries.finished(shaper, end, sr)
+
+
+def test_signed_comparison_with_a_large_constant():
+    # static_cast<s64>(a0) > -0x7000000000000000: with the constant as a u64, C++ would compare without signs
+    _, func = lift([0xD2F20008, 0xEB08001F, 0x1A9FD7E0, RET], ["u64"])
+    assert "static_cast<s64>(a0) > static_cast<s64>(0x9000000000000000)" in func
+
+
+def test_calls_that_return_in_the_same_place():
+    # `if (p) { p->retain(); r = f(p); p->release(); } else { r = f(nullptr); }`: both return in r
+    at = {"a": 8, "b": 8, "c": 0x10, "p": None, "q": None}
+    shaper = SimpleNamespace(o={"placed": True}, resolve=lambda v: v, frame=at.get)
+    same = Shaper.same_result
+    assert same(shaper, None, None) and same(shaper, "a", "b") and same(shaper, "p", "p")
+    assert not same(shaper, "a", "c") and not same(shaper, "p", "q") and not same(shaper, None, "a")
+    shaper.o = {"placed": False}
+    assert not same(shaper, "a", "b")

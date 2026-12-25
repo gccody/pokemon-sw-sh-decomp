@@ -38,7 +38,7 @@ def pieces(func: str, r: str) -> list | None:
             size = 4 - off
         else:
             bit, mask = int(k["s"] or "0", 0), int(k["m"] or "0", 0)
-            if bit % 8 or k["c"] and not k["e"] or not k["c"] and not k["s"] or mask & mask + 1:
+            if bit % 8 or k["c"] and (not k["e"] or k["c"] not in WIDTH) or not k["c"] and not k["s"] or mask & mask + 1:
                 return None
             sizes = [WIDTH[k["c"]]] if k["c"] else []
             sizes += [(mask.bit_length() + 7) // 8] if mask else []

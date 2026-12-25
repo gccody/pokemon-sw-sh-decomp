@@ -244,7 +244,7 @@ class Trees:
             for s, rs in self.ways(b, x, ranges, size, ranged):
                 if not rs:
                     return              # a test that always fails isn't a switch's
-                if s not in inner and s.pred == [b] and not s.phis and not any(v.op != "load" or v.uses for v in s.ops) \
+                if s not in inner and s.pred == [b] and not s.phis and not any(v.op != "load" or v.uses and not self.o["hoisted"] for v in s.ops) \
                         and self.ways(s, x, rs, size, ranged) is not None:
                     inner.add(s)
                     work.append((s, rs))
@@ -274,6 +274,11 @@ class Trees:
         h.term, h.succ, h.default = ("switch", x), succ, succ.index(wide[0])
         self.treed = True
         h.cases = {n: succ.index(s) for s, (_, rs) in leaves.items() if s is not wide[0] for lo, hi in rs for n in range(lo, hi + 1)}
-        for b in inner - {h}:
+        for b in sorted(inner - {h}, key=lambda s: s.idx):
+            read = [v for v in b.ops if v.uses]     # by several cases: clang reads it once, before the last tests
+            h.ops += read
+            for v in self.f.vals() if read else ():
+                if v.blk is b:
+                    v.blk = h
             self.f.blocks.remove(b)
         self.clean()
