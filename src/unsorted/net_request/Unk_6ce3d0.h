@@ -217,9 +217,14 @@ inline Unk_1050c60_Owner* Unk_OwnerOf(const Unk_239a418_Ref<Unk_239a418>& owner)
     return static_cast<Unk_1050c60_Owner*>(owner.m_ptr);
 }
 
+template <class T, class... Args>
+inline T* Unk_6ce3d0_Create(Unk_239a418_Allocator* allocator, Args&&... args) {
+    return Unk_New().Create<T>(allocator, static_cast<Args&&>(args)...);
+}
+
 template <class T>
 inline Unk_239a418_Ref<T> Unk_MakeOwner(Unk_239a418_Allocator* allocator, const char* name) {
-    return Unk_239a418_Ref<T>(Unk_New().Create<T>(allocator, allocator, name));
+    return Unk_239a418_Ref<T>(Unk_6ce3d0_Create<T>(allocator, allocator, name));
 }
 
 // The handle that an object's references are counted in, as a step keeps it.

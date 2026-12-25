@@ -55,23 +55,16 @@ void Unk_2411318::vf5(const Unk_15bbc70* result) {
     SetResult(Unk_15bbc70_check(result, &code));
 }
 
-// NON_MATCHING: case 2's control flow and registers: the original keeps the
-// result in a callee-saved register (w20, set before the vf1 call) up to one
-// return and duplicates the vf1 call into both arms of the code's test, which
-// moves the target to x21; the rest (case 0 to the handle's release) is the
-// same. Unk_24108f0::vf2 (src/unsorted/net_request/Unk_10a30a0.cpp) matches
-// with the same statements.
 // 0x71010a9130
 bool Unk_2411420::vf2() {
     Unk_10a9050_Callable* target = vf11();
-    bool done = false;
     switch (field_14) {
         case 0: {
             Unk_6a41e0* system = Unk_2778bf8;
             field_40 = Unk_6a4160(system);
             if (!field_40) {
                 field_14 = 2;
-                break;
+                return false;
             }
             u32 value = field_28;
             Unk_6a9270* connection = Unk_6a41e0_getFieldc8(system);
@@ -86,14 +79,14 @@ bool Unk_2411420::vf2() {
             }
             if (object == nullptr) {
                 field_14 = 2;
-                break;
+                return false;
             }
             Unk_24108a8* listener = object;
             Unk_239a418_Ref2<Unk_239a418_Handle> handle =
                 Unk_239a418_HoldHandle<Unk_239a418_Ref2<Unk_239a418_Handle>>(object);
             Unk_6a96f0(connection, Unk_6a96f0_Arg(handle, listener));
             field_14 = Unk_6aa010(connection, value) ? 1 : 2;
-            break;
+            return false;
         }
         case 1: {
             Unk_2411318_State state = field_38.m_ptr->GetState();
@@ -101,7 +94,7 @@ bool Unk_2411420::vf2() {
                 field_41 = state.field_1;
                 field_14 = 2;
             }
-            break;
+            return false;
         }
         case 2:
             if (field_40)
@@ -109,14 +102,14 @@ bool Unk_2411420::vf2() {
             if (field_41) {
                 target->vf0();
             } else {
-                Unk_10a9050_Error error = {
-                    1, field_38.m_ptr != nullptr ? field_38.m_ptr->field_6c : 0};
-                target->vf1(error);
+                if (field_38.m_ptr != nullptr)
+                    target->vf1({1, field_38.m_ptr->field_6c});
+                else
+                    target->vf1({1, 0});
             }
-            done = true;
-            break;
+            return true;
     }
-    return done;
+    return false;
 }
 
 // 0x71010a93a0
