@@ -36,9 +36,9 @@ template void Unk_2771620_Vector<Unk_5c4f90*>::__push_back_slow_path<Unk_5c4f90*
     Unk_5c4f90* const&);
 
 // 0x71005d34c0
-struct Unk_5d34c0;
-template void Unk_2771620_Vector<Unk_5d34c0*>::__push_back_slow_path<Unk_5d34c0* const&>(
-    Unk_5d34c0* const&);
+struct Unk_2399590;
+template void Unk_2771620_Vector<Unk_2399590*>::__push_back_slow_path<Unk_2399590* const&>(
+    Unk_2399590* const&);
 
 // 0x71005d3680
 struct Unk_5d3680;

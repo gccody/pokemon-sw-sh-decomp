@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 
-struct Unk_5d34c0;
+struct Unk_2399590;
 template <typename>
 struct Unk_239a418_Ref;
 template <typename>
@@ -195,7 +195,7 @@ struct Unk_5d3f50_Self_10 {
 };
 PKMN_OFFSET_ASSERT(Unk_5d3f50_Self_10, field_48, 0x48);
 template <>
-struct std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>> {
+struct std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
 };
@@ -227,9 +227,13 @@ PKMN_OFFSET_ASSERT(Unk_5d4c20_Self, field_128, 0x128);
 PKMN_OFFSET_ASSERT(Unk_5d4c20_Self, field_130, 0x130);
 PKMN_OFFSET_ASSERT(Unk_5d4c20_Self, field_138, 0x138);
 void Unk_5d1f00(void*, u64);
-void Unk_5d40d0(void*);
+struct Unk_5d3890 {
+    void Unk_5d40d0();
+};
 void Unk_5d0e50(void*);
-void Unk_5d5c60(void*);
+struct Unk_5d5980 {
+    ~Unk_5d5980();
+};
 void Unk_5cf8d0(nn::os::LightEventType*);
 namespace nn {
 namespace os {
@@ -274,7 +278,7 @@ void Unk_2399590::Unk_5d1ea0(Unk_239a418_Ref<Unk_2399590> a0) {
 
 // 0x71005d3f50
 Unk_5d3f50_Self_0* Unk_5d3f50(u64 a0) {
-    Unk_5d40d0(reinterpret_cast<void*>(a0));
+    reinterpret_cast<Unk_5d3890*>(a0)->Unk_5d40d0();
     u8 v0 = reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_161;
     u64 v1 = static_cast<u64>(v0) << 3;
     do {
@@ -293,7 +297,7 @@ Unk_5d3f50_Self_0* Unk_5d3f50(u64 a0) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_5d3f50_Self_8_48*>(&p1->field_48)->vf3();
     }
-    Unk_5d40d0(reinterpret_cast<void*>(a0));
+    reinterpret_cast<Unk_5d3890*>(a0)->Unk_5d40d0();
     u64 v2 = reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_120;
     if (v2 != 0) {
         reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_128 = v2;
@@ -312,7 +316,7 @@ Unk_5d3f50_Self_0* Unk_5d3f50(u64 a0) {
         reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_d8->vf3(
             v4, reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_d0 - v4, 8);
     }
-    Unk_5d5c60(reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_60);
+    reinterpret_cast<Unk_5d5980*>(reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_60)->~Unk_5d5980();
     Unk_5cf8d0(reinterpret_cast<nn::os::LightEventType*>(
         reinterpret_cast<Unk_5d3f50_Self*>(a0)->field_4c));
     nn::os::FinalizeMutex(
@@ -373,10 +377,10 @@ void Unk_5d4c20(void* a0, Unk_2399590* a1) {
             u64* p2 = self->field_128;
             self->field_128 = p2 + 1;
         } else {
-            reinterpret_cast<std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>*>(
+            reinterpret_cast<std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>*>(
                 self->field_120)
-                ->__push_back_slow_path<Unk_5d34c0* const&>(
-                    *reinterpret_cast<Unk_5d34c0* const*>(&l0));
+                ->__push_back_slow_path<Unk_2399590* const&>(
+                    *reinterpret_cast<Unk_2399590* const*>(&l0));
         }
         return;
     }
@@ -401,9 +405,10 @@ void Unk_5d4c20(void* a0, Unk_2399590* a1) {
         u64* p5 = self->field_f8;
         self->field_f8 = p5 + 1;
     } else {
-        reinterpret_cast<std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>*>(
+        reinterpret_cast<std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>*>(
             self->field_f0)
-            ->__push_back_slow_path<Unk_5d34c0* const&>(*reinterpret_cast<Unk_5d34c0* const*>(&l0));
+            ->__push_back_slow_path<Unk_2399590* const&>(
+                *reinterpret_cast<Unk_2399590* const*>(&l0));
     }
     nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_28));
 }

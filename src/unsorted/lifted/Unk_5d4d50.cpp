@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 
-struct Unk_5d34c0;
+struct Unk_2399590;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace nn {
@@ -42,7 +42,7 @@ PKMN_OFFSET_ASSERT(Unk_5d4d50_Self, field_c8, 0xc8);
 PKMN_OFFSET_ASSERT(Unk_5d4d50_Self, field_d0, 0xd0);
 PKMN_OFFSET_ASSERT(Unk_5d4d50_Self, field_d8, 0xd8);
 template <>
-struct std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>> {
+struct std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
 };
@@ -103,9 +103,10 @@ void Unk_5d4d50(void* a0, u64 a1) {
         u64* p2 = self->field_c8;
         self->field_c8 = p2 + 1;
     } else {
-        reinterpret_cast<std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>*>(
+        reinterpret_cast<std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>*>(
             self->field_c0)
-            ->__push_back_slow_path<Unk_5d34c0* const&>(*reinterpret_cast<Unk_5d34c0* const*>(&l0));
+            ->__push_back_slow_path<Unk_2399590* const&>(
+                *reinterpret_cast<Unk_2399590* const*>(&l0));
     }
     __atomic_exchange_n(&*&self->field_58, 0, __ATOMIC_RELEASE);
     Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(self->field_4c));
