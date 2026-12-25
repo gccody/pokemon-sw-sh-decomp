@@ -1,6 +1,8 @@
 // Scope: common
 #include <arm_neon.h>
 #include <types.h>
+
+#include "../gflib3/Unk_Random128.h"
 struct Unk_239a498;
 struct Unk_239ca40;
 struct Unk_239a418_Count {
@@ -108,7 +110,7 @@ struct Unk_d9fa10_S1 {
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
-    virtual void vf50();
+    virtual void vf50(void*, s32);
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
@@ -151,7 +153,8 @@ struct Unk_d9fa10_Self {
     u64 _0[0x1e];
     u32 field_f0[6];
     Unk_d9fa10_S1* field_108[0xc];
-    Unk_d9fa10_S2* field_168[0xe];
+    Unk_d9fa10_S2* field_168[0xd];
+    Unk_d9fa10_S1* field_1d0;
     Unk_d9fa10_Self_1d8* field_1d8;
     Unk_d9fa10_Self_1e0* field_1e0;
     u8 _1e8[0x8];
@@ -159,10 +162,15 @@ struct Unk_d9fa10_Self {
     Unk_d9fa10_Pair field_200;
     bool field_210;
     s32 field_214;
-    u8 _218[0x20];
+    u8 _218[0x8];
+    s32 field_220[4];
+    s32 field_230;
+    u8 _234[0x4];
     const char* field_238;
     u8 _240[0x40];
     u8 field_280[0x8];
+    u8 _288[0x78];
+    u8 field_300[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_1d8, 0x1d8);
 PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_1e0, 0x1e0);
@@ -170,7 +178,11 @@ PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_1f0, 0x1f0);
 PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_200, 0x200);
 PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_210, 0x210);
 PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_214, 0x214);
+PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_1d0, 0x1d0);
+PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_220, 0x220);
+PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_230, 0x230);
 PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_238, 0x238);
+PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_300, 0x300);
 PKMN_OFFSET_ASSERT(Unk_d9fa10_Self, field_280, 0x280);
 struct Unk_d9fa10_S0 {
     u64 _0[0x21];
@@ -270,4 +282,21 @@ void Unk_d9fa10(void* a0) {
             Unk_615c50(p5->field_360, index, false, 0);
         }
     }
+}
+
+// 0x7100d9fc20
+// Passes one of the four numbers on, picked at random among those not picked yet.
+void Unk_d9fc20(Unk_d9fa10_Self* self) {
+    s32 index;
+    if (self->field_230 == 0) {
+        self->field_230 = 3;
+        index = 0;
+    } else {
+        index = Unk_RandomUpTo(self->field_230);
+    }
+    const s32 picked = self->field_220[index];
+    self->field_220[index] = self->field_220[self->field_230];
+    self->field_220[self->field_230] = picked;
+    --self->field_230;
+    self->field_1d0->vf50(self->field_300, picked);
 }
