@@ -3,6 +3,8 @@
 // condition's end, what the weather does.
 #include "unsorted/unk_82e410/Sections.h"
 
+void Unk_840b50(Unk_23adad8* self, Unk_23acc98_Result& result, const Unk_840b50_Arg& arg);
+
 inline u8 Unk_849740_Take(u32 most, u8 left) {
     if (most < left && most != 0x7f)
         return most;
@@ -30,6 +32,44 @@ bool Unk_849740(Unk_23acc98* self, Unk_7ee6b0* poke, u16 move, u32, u8 slot) {
     Unk_AddValue(arg.field_8, pokeId);
     Unk_AddValue(arg.field_8, Unk_7eff10(poke, slot));
     Unk_84a7a0(Unk_7e0080_Getf00(Unk_23acc98_Holder(self)), result, arg);
+    return true;
+}
+
+inline void Unk_84a520_Take(Unk_23acc98* self, u8 pokeId, u8 slot, u8 value) {
+    Unk_23acc98_Result out;
+    Unk_84a7a0_Arg arg;
+    arg.field_1 = slot;
+    arg.field_0 = pokeId;
+    arg.field_2 = value;
+    arg.field_4 = 1;
+    Unk_84a7a0(Unk_7e0080_Getf00(Unk_23acc98_Holder(self)), out, arg);
+}
+
+// 0x710084a520
+// Takes points from every slot, at most `most` of each (0: all of them).
+bool Unk_84a520(void* a0, void* a1, u8 most, u32) {
+    Unk_23acc98* self = static_cast<Unk_23acc98*>(a0);
+    const Unk_7ee6b0* poke = static_cast<const Unk_7ee6b0*>(a1);
+    u8 pokeId = Unk_7ee6b0_getField7d(poke);
+    u32 count = Unk_7efe10(a1);
+    bool any = false;
+    for (u32 i = 0; i < count; ++i) {
+        u8 value = Unk_7f0110(poke, i);
+        if (most != 0 && value > most)
+            value = most;
+        if (value != 0) {
+            Unk_84a520_Take(self, pokeId, i, value);
+            any = true;
+        }
+    }
+    if (!any)
+        return false;
+    Unk_23acc98_Result out;
+    Unk_840b50_Arg arg;
+    arg.field_0 = pokeId;
+    Unk_SetMessage(arg.field_4, 2, 0x214);
+    Unk_AddValue(arg.field_4, pokeId);
+    Unk_840b50(Unk_7e0080_Getdc0(Unk_23acc98_Holder(self)), out, arg);
     return true;
 }
 

@@ -3,6 +3,16 @@
 // battlers one after another, and what stops a condition (0x7100836da0).
 #include "unsorted/unk_82e410/Sections.h"
 
+u32 Unk_7eef50(void* self, u32 index);
+void Unk_80a0d0(Unk_804630_Flow* self,
+                const Unk_7ee6b0* user,
+                const Unk_7ee6b0* poke,
+                u32 condition,
+                void* turns);
+u32 Unk_82ab70(const Unk_23acc98* self, const Unk_7ee6b0* poke);
+void Unk_836520(Unk_23ad2b8* self, Unk_23acc98_Result& result, const Unk_836520_Arg& arg);
+void Unk_838710(Unk_8383b0_Record* self, u8 place, u32 condition);
+
 // Whether a Pokemon that hasn't fainted is one of those Unk_803560 knows.
 inline bool Unk_833af0_Test(const Unk_23acc98* self, const Unk_7ee6b0* poke) {
     if (Unk_7ef2b0_call(const_cast<Unk_7ee6b0*>(poke)))
@@ -86,6 +96,49 @@ bool Unk_835ac0(Unk_23acc98* self, Unk_8383b0_Record* record) {
     Unk_82c6b0(Unk_7e0080_Getb20(Unk_23acc98_Holder(self)), reinterpret_cast<Unk_819c80_Out*>(&out),
                &arg);
     return out.field_0;
+}
+
+// 0x7100835f30
+// Gives a condition to one of a move's targets; two that attract each other
+// have to be of different kinds (value 0x14).
+bool Unk_835f30(void* a0, void* a1, void* a2, u32 kind, void* a4, void* a5) {
+    Unk_23acc98* self = static_cast<Unk_23acc98*>(a0);
+    Unk_8383b0_Record* record = static_cast<Unk_8383b0_Record*>(a1);
+    const Unk_7ee6b0* poke = static_cast<const Unk_7ee6b0*>(a2);
+    bool flag = Unk_838420(record);
+    const Unk_7ee6b0* user = static_cast<const Unk_7ee6b0*>(
+        Unk_8384c0_getField10(reinterpret_cast<const Unk_8384c0*>(record)));
+    if (kind == 7) {
+        u32 a = Unk_7eef50(const_cast<Unk_7ee6b0*>(user), 0x14);
+        u32 b = Unk_7eef50(a2, 0x14);
+        if (a == 2 || b == 2 || a == b)
+            return false;
+    } else if (kind == 8) {
+        Unk_80a0d0(Unk_Rules(self), user, poke, 8, a4);
+    }
+    Unk_836520_Arg arg;
+    arg.field_0 = Unk_7ee6b0_getField7d(user);
+    arg.field_1 = Unk_7ee6b0_getField7d(poke);
+    arg.field_4 = kind;
+    arg.field_8 = *static_cast<u64*>(a4);
+    arg.field_10 = 0;
+    arg.field_11 = 0;
+    arg.field_13 = 0;
+    arg.field_14 = !flag;
+    arg.field_15 = flag;
+    if (a5 != nullptr)
+        Unk_803cb0(&arg.field_18, a5);
+    if (kind == 0x16 && !flag) {
+        Unk_SetMessage(arg.field_18, 2, 0x49c);
+        Unk_AddValue(arg.field_18, Unk_7ee6b0_getField7d(poke));
+    }
+    Unk_23acc98_Result out;
+    Unk_836520(Unk_7e0080_Get9a0(Unk_23acc98_Holder(self)), out, arg);
+    if (out.field_0) {
+        Unk_838710(record, Unk_82ab70(self, poke), kind);
+        return out.field_0;
+    }
+    return false;
 }
 
 struct Unk_836da0_Arg {
