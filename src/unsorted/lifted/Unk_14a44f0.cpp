@@ -58,7 +58,7 @@ struct Unk_14a44f0_Self_600 {
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10(f64);
+    virtual void vf10();
 };
 struct Unk_14a4600_Self_6f8;
 struct Unk_14a4600_Self {
@@ -102,7 +102,7 @@ struct Unk_14a4600_Self_6f8 {
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10(f64);
+    virtual void vf10();
 };
 struct Unk_14a61f0_Self_5d0;
 struct Unk_14a61f0_Self_5d8;
@@ -116,56 +116,36 @@ struct Unk_14a61f0_Self_5d0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_14a61f0_Self_5d0, field_48, 0x48);
-f64 Unk_14e1a00(void*, bool);
+void Unk_14e1a00(void*, bool);
 void Unk_14e1a30(u64, bool);
 void Unk_1500c40(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x71014a44f0
-void Unk_14a44f0(void* a0, f64 a1) {
+void Unk_14a44f0(void* a0) {
     Unk_14a44f0_Self* self = static_cast<Unk_14a44f0_Self*>(a0);
     self->field_5cc = 0;
     void* p0 = self->field_5d8;
-    f64 v0;
     if (p0 != nullptr) {
-        f64 r0 = Unk_14e1a00(p0, 1);
-        v0 = r0;
-    } else {
-        v0 = a1;
+        Unk_14e1a00(p0, 1);
     }
     void* p1 = self->field_5e0;
-    f64 v1;
     if (p1 != nullptr) {
-        f64 r1 = Unk_14e1a00(p1, 1);
-        v1 = r1;
-    } else {
-        v1 = v0;
+        Unk_14e1a00(p1, 1);
     }
     void* p2 = self->field_5e8;
-    f64 v2;
     if (p2 != nullptr) {
-        f64 r2 = Unk_14e1a00(p2, 1);
-        v2 = r2;
-    } else {
-        v2 = v1;
+        Unk_14e1a00(p2, 1);
     }
     void* p3 = self->field_5f0;
-    f64 v3;
     if (p3 != nullptr) {
-        f64 r3 = Unk_14e1a00(p3, 1);
-        v3 = r3;
-    } else {
-        v3 = v2;
+        Unk_14e1a00(p3, 1);
     }
     void* p4 = self->field_5f8;
-    f64 v4;
     if (p4 != nullptr) {
-        f64 r4 = Unk_14e1a00(p4, 1);
-        v4 = r4;
-    } else {
-        v4 = v3;
+        Unk_14e1a00(p4, 1);
     }
-    self->field_600->vf10(v4);
+    self->field_600->vf10();
     Unk_14e1a30(self->field_628, 1);
     u64 v5 = self->field_610;
     if (v5 != 0) {
@@ -194,61 +174,37 @@ void Unk_14a44f0(void* a0, f64 a1) {
 }
 
 // 0x71014a4600
-void Unk_14a4600(void* a0, f64 a1) {
+void Unk_14a4600(void* a0) {
     Unk_14a4600_Self* self = static_cast<Unk_14a4600_Self*>(a0);
     self->field_5cc = 0;
     void* p0 = self->field_5d8;
-    f64 v0;
     if (p0 != nullptr) {
-        f64 r0 = Unk_14e1a00(p0, 0);
-        v0 = r0;
-    } else {
-        v0 = a1;
+        Unk_14e1a00(p0, 0);
     }
     void* p1 = self->field_5e0;
-    f64 v1;
     if (p1 != nullptr) {
-        f64 r1 = Unk_14e1a00(p1, 0);
-        v1 = r1;
-    } else {
-        v1 = v0;
+        Unk_14e1a00(p1, 0);
     }
     void* p2 = self->field_5e8;
-    f64 v2;
     if (p2 != nullptr) {
-        f64 r2 = Unk_14e1a00(p2, 1);
-        v2 = r2;
-    } else {
-        v2 = v1;
+        Unk_14e1a00(p2, 1);
     }
     void* p3 = self->field_5f0;
-    f64 v3;
     if (p3 != nullptr) {
-        f64 r3 = Unk_14e1a00(p3, 0);
-        v3 = r3;
-    } else {
-        v3 = v2;
+        Unk_14e1a00(p3, 0);
     }
     void* p4 = self->field_5f8;
-    f64 v4;
     if (p4 != nullptr) {
-        f64 r4 = Unk_14e1a00(p4, 0);
-        v4 = r4;
-    } else {
-        v4 = v3;
+        Unk_14e1a00(p4, 0);
     }
     void* p5 = self->field_608;
-    f64 v5;
     if (p5 != nullptr) {
-        f64 r5 = Unk_14e1a00(p5, 0);
-        v5 = r5;
-    } else {
-        v5 = v4;
+        Unk_14e1a00(p5, 0);
     }
     Unk_14a4600_Self_6f8* p6 = self->field_6f8;
     self->field_5d0 = 1;
     if (p6 != nullptr) {
-        p6->vf10(v5);
+        p6->vf10();
     }
     u64 v6 = self->field_630;
     if (v6 != 0) {
