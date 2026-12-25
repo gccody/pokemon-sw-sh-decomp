@@ -48,7 +48,6 @@ PKMN_OFFSET_ASSERT(Unk_1686510_Self, field_a6c, 0xa6c);
 void Unk_1733e70_set(Unk_1733e70*, u32);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_1733e40(u64);
 
 // 0x7101686410
 void Unk_1686410(void* a0) {
@@ -79,10 +78,4 @@ nn::pia::Unk_165e060 Unk_1686510(void* a0, void* a1, u32 a2) {
         return nn::pia::Unk_165e060Value<0>();
     }
     return nn::pia::Unk_165e060Value<0x10c07>();
-}
-
-// 0x7101686940
-void Unk_1686940(void* a0) {
-    Unk_1733e40(reinterpret_cast<u64>(a0));
-    operator delete(a0);
 }

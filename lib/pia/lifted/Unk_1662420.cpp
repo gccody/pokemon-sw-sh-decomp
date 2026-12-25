@@ -238,7 +238,9 @@ struct Unk_2458938 : Unk_2458938_0, Unk_2458938_10 {
     ~Unk_2458938();
 };
 void Unk_1655170_update(u64);
-void Unk_1733e40(u64);
+struct Unk_245fef0 {
+    ~Unk_245fef0();
+};
 
 // 0x7101662420
 Unk_2457318::~Unk_2457318() {
@@ -283,5 +285,5 @@ Unk_2458558::~Unk_2458558() {
 
 // 0x710167af50
 Unk_2458938::~Unk_2458938() {
-    Unk_1733e40(reinterpret_cast<u64>(this));
+    reinterpret_cast<Unk_245fef0*>(this)->~Unk_245fef0();
 }

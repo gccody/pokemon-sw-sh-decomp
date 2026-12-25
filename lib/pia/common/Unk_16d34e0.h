@@ -15,6 +15,7 @@ public:
     virtual nn::pia::Unk_165e060 vf5(const void* text, u32 length, u32 encoding);
 
     void Unk_Clear() { vf3(); }
+    void Unk_Copy(const Unk_23a2c98& other) { vf2(&other); }
 
     char* field_8;  // the text
     u32 field_10;   // the buffer's size

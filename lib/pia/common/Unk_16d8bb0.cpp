@@ -1,6 +1,6 @@
 // Scope: common
 //
-// Resetting two objects with a string in them (common::FixedString, RTTI
+// Resetting an object with a string in it (common::FixedString, RTTI
 // N2nn3pia6common11FixedStringILj48EEE).
 #include <string.h>
 #include <types.h>
@@ -52,16 +52,4 @@ void Unk_16d8bb0(void* a0) {
     self->field_40.vf3();
     memset(self->field_10, 0, sizeof(self->field_10));
     memset(self->field_460, 0, sizeof(self->field_460));
-}
-
-void Unk_1733e60(void*);
-struct Unk_16868f0_Self { u8 _0[0x10]; FixedString<32> field_10; u64 field_b0; };
-PKMN_OFFSET_ASSERT(Unk_16868f0_Self, field_b0, 0xb0);
-
-// 0x71016868f0
-void Unk_16868f0(void* a0) {
-    Unk_16868f0_Self* self = static_cast<Unk_16868f0_Self*>(a0);
-    Unk_1733e60(self);
-    self->field_10.vf3();
-    self->field_b0 = 0;
 }

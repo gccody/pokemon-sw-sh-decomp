@@ -15,11 +15,6 @@ struct nn::pia::session::JoinSessionSetting {
 struct nn::pia::session::SessionSearchCriteria {
     ~SessionSearchCriteria();
 };
-struct Unk_1733e60_Self {
-    u64 _0[0x1];
-    u32 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1733e60_Self, field_8, 0x8);
 struct nn::pia::transport::PacketReader {
     void vf9(Unk_16a9320_arg1*);
     u64 _0[0x7];
@@ -64,22 +59,6 @@ void Unk_1733d40(void* a0) {
     operator delete(a0);
 }
 
-// 0x7101733e40
-void Unk_1733e40(u64 a0) {
-
-}
-
-// 0x7101733e50
-void Unk_1733e50(void* a0) {
-    operator delete(a0);
-}
-
-// 0x7101733e60
-void Unk_1733e60(void* a0) {
-    Unk_1733e60_Self* self = static_cast<Unk_1733e60_Self*>(a0);
-    self->field_8 = 0;
-}
-
 // 0x710173a310
 void Unk_173a310() {
     __builtin_trap();
@@ -115,4 +94,3 @@ void Unk_173cfb0() {
 void Unk_173e7d0(void* a0) {
     operator delete(a0);
 }
-
