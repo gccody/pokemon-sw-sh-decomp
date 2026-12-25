@@ -93,7 +93,7 @@ struct Unk_15d2720_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_15d2720_Self, field_8, 0x8);
 u64 Unk_15bca70(const nn::nex::String*);
-void Unk_15bd5a0(void*, void*, u64);
+void Unk_15bd5a0(const char*, u8*, u64);
 Unk_15cc060_Local28 Unk_15b8d60();
 struct Unk_15d2490_Self;
 void* Unk_15d2490(Unk_15d2490_Self*);
@@ -115,7 +115,7 @@ void Unk_15c8090(void* a0, void* a1) {
         static_cast<nn::nex::Buffer*>(a0)->field_20 = v0;
         void* r1 = static_cast<nn::nex::Buffer*>(a0)->Unk_15c7e10(v0);
         static_cast<nn::nex::Buffer*>(a0)->field_10 = r1;
-        Unk_15bd5a0(p1_->field_18, r1, static_cast<nn::nex::Buffer*>(a0)->field_20);
+        Unk_15bd5a0(reinterpret_cast<const char*>(p1_->field_18), reinterpret_cast<u8*>(r1), static_cast<nn::nex::Buffer*>(a0)->field_20);
         *reinterpret_cast<u16*>(reinterpret_cast<u8*>(static_cast<nn::nex::Buffer*>(a0)) + 0x31) = 0;
         return;
     }

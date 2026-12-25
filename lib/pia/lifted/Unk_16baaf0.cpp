@@ -58,7 +58,8 @@ extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
 bool Unk_16a34e0(void*, void*);
 void Unk_16bc3a0(void*);
 void Unk_16a6900_call(void*, u32);
-void Unk_16bc2d0(void*);
+struct Unk_16bcaa0_Job;
+u32 Unk_16bc2d0(Unk_16bcaa0_Job*);
 
 // 0x71016baaf0
 u64 Unk_16baaf0(void* a0) {

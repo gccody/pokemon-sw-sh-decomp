@@ -330,7 +330,7 @@ nn::nex::String Unk_15e17d0(void*);
 void Unk_16182b0(void*, void*);
 u16 Unk_15e18e0(void*);
 extern u8 Unk_27fb320;
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_1655180_set(Unk_1655180*, u64, u64);
 void Unk_16c6f30_call();
 void Unk_1655190_update(Unk_1655190*);

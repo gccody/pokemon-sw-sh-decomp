@@ -7,7 +7,7 @@
 // placeholders (lib/pia/README.md).
 #include "pia/common/Unk_1698930.h"
 
-void Unk_1655290(void* self);  // state 4 (cancelled), callback
+void Unk_1655290(Unk_1655080* self);  // state 4 (cancelled), callback
 
 // The object behind the global Unk_27fb2d8 (placeholder; lib/pia/common/
 // Unk_1730630.h): what it sets up a station with.

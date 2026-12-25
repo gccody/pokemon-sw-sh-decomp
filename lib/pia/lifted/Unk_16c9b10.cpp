@@ -31,7 +31,7 @@ struct Unk_1655080 {
     u8 field_28;
 };
 PKMN_OFFSET_ASSERT(Unk_1655080, field_28, 0x28);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_16d2310(void*);
 
 // 0x71016c9b10

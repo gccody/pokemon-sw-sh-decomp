@@ -132,7 +132,8 @@ Unk_165e060 Unk_16808e0(void*);
 Unk_165e060 Unk_1682310(void*);
 Unk_165e060 Unk_1683bb0(void*);
 void Unk_16928b0_set(Unk_16928b0*, u32);
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 void Unk_167f930(void*);
 struct Unk_1655080 {
     void Unk_1655220(nn::pia::Unk_165e060);

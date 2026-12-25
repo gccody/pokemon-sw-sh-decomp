@@ -106,7 +106,7 @@ struct Unk_16ab2e0_Self_80 {
     virtual void vf0();
     u8 _8[0x4d0];
 };
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_1655170_update(u64);
 void Unk_1716390(void*);
 u64 Unk_17163e0(void*);

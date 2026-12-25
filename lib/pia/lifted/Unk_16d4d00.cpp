@@ -43,7 +43,14 @@ PKMN_OFFSET_ASSERT(Unk_16d4d00_Self, field_58, 0x58);
 bool Unk_16c6880_get(const Unk_16c6880*);
 void Unk_15c9c60(void*);
 Unk_16d4d00_Local38 Unk_15bead0(u32);
-void Unk_15ca030(void*, u64, void*, bool);
+namespace nn {
+namespace nex {
+class CallContext {
+public:
+    void Unk_15ca030(void* function, void* const& argument, bool last);
+};
+}  // namespace nex
+}  // namespace nn
 void Unk_16d4e00_update() __attribute__((visibility("hidden")));
 void Unk_15c90e0(void*);
 void Unk_15b5470_call(const Unk_15b5470*, void*, u64, u64, u64, u64, u64, u64);
@@ -69,7 +76,7 @@ void Unk_16d4d00(void* a0) {
     p1->field_88 = l0.field_0;
     Unk_16d4d00_Self_48* p2 = self->field_48;
     l0.field_0 = 0;
-    Unk_15ca030(p2, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_16d4e00_update)), &l0, true);
+    reinterpret_cast<nn::nex::CallContext*>(p2)->Unk_15ca030(reinterpret_cast<void*>(&Unk_16d4e00_update), *reinterpret_cast<void* const*>(&l0), true);
     Unk_16d4d00_Self_48* p3 = self->field_48;
     u64 v0 = self->field_50;
     if (!Unk_16c6880_get(reinterpret_cast<const Unk_16c6880*>(Unk_27fb310))) {

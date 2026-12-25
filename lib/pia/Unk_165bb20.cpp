@@ -51,7 +51,7 @@ PKMN_OFFSET_ASSERT(Unk_1655080, field_28, 0x28);
 PKMN_SIZE_ASSERT(Unk_1655080, 0x30);
 void Unk_1655170_update(u64 self);            // its destructor (empty)
 u32 Unk_1655190_update(Unk_1655190* self);    // state 1
-void Unk_1655290(void* self);                 // state 4 (cancelled), callback
+void Unk_1655290(Unk_1655080* self);                 // state 4 (cancelled), callback
 
 namespace nn {
 namespace pia {

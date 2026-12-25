@@ -140,7 +140,7 @@ struct Unk_27fc0a8_Data_0 {
     u8 field_162;
 };
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_Data_0, field_162, 0x162);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 Unk_16e6e40_Local48 Unk_16e5e40(void*, void*, u32);
 namespace nn { namespace nex { class CreateMatchmakeSessionParam; } }
 void Unk_15ab4f0(nn::nex::CreateMatchmakeSessionParam*);

@@ -221,7 +221,8 @@ struct Unk_16b04f0_Self_158;
 struct nn::pia::transport::StationLocation {
     StationLocation();
 };
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 void Unk_165c600_call(Unk_165c600*);
 bool Unk_169b300(void*);
 u64* Unk_165c6b0();
@@ -244,7 +245,7 @@ u64 Unk_169b150(void* a0) {
     Unk_169b150_Self_68* p0 = self->field_68;
     if (p0 != nullptr && p0->field_28 != 0) {
         if (p0->field_0 - 2 >= 3) {
-            Unk_1655290(p0);
+            Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
         }
         Unk_169b150_Self_70* p1 = self->field_70;
         self->field_68 = nullptr;

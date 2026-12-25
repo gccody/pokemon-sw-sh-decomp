@@ -466,7 +466,7 @@ PKMN_OFFSET_ASSERT(Unk_16bfc20_Self, field_3c, 0x3c);
 void Unk_1655330_set(Unk_1655330*);
 void Unk_168ab60_call(Unk_168ab60*);
 void Unk_168b670(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_168ec70(void*);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 void Unk_1690c70(void*, void*, u32);

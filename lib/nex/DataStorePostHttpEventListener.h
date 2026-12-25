@@ -19,6 +19,7 @@ public:
     // the next `size` bytes of the body; returns how many there were
     virtual size_t vf3(Unk_16418e0_Request* request, char* buffer, size_t size, bool* last) = 0;
     virtual void vf4() = 0;
+    virtual u32 vf5() = 0;
 };
 
 // N2nn3nex30DataStorePostHttpEventListenerE: a form (multipart/form-data) with the fields
@@ -44,7 +45,8 @@ public:
     ~DataStorePostHttpEventListener() override;
     void vf2(Unk_16418e0_Request* request) override;
     size_t vf3(Unk_16418e0_Request* request, char* buffer, size_t size, bool* last) override;
-    void vf4() override;
+    void vf4() override {}
+    u32 vf5() override { return 1; }
 
     u32 m_callId;
     qVector<DataStoreKeyValue>* m_headers;

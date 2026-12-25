@@ -84,7 +84,9 @@ Unk_16a8370_Result* Unk_16a8370_get(const Unk_16a8370*);
 u32 Unk_16bfb50(void*);
 u8 Unk_16a65e0(Unk_16a8390*);
 void Unk_165c9b0_set(Unk_165c9b0*, u32);
-nn::pia::Unk_165e060 Unk_16bf6f0(void*, void*, u32, void*);
+struct Unk_16bd550 {
+    nn::pia::Unk_165e060 Unk_16bf6f0(u8*, u32, u32*) const;
+};
 void Unk_165da20(Unk_165d9b0_arg0*, s64);
 void* Unk_165d8e0(Unk_165d8e0_arg0*, s32);
 extern void* Unk_27fc2d8;
@@ -114,7 +116,7 @@ bool Unk_16af1c0(void* a0) {
                 Unk_165c9b0_set(reinterpret_cast<Unk_165c9b0*>(p1->field_8), r1->field_34);
                 u32 l0;
                 l0 = 0;
-                nn::pia::Unk_165e060 l1 = Unk_16bf6f0(r1, p1->field_c, self->field_8c - 0xc, &l0);
+                nn::pia::Unk_165e060 l1 = reinterpret_cast<Unk_16bd550*>(r1)->Unk_16bf6f0(reinterpret_cast<u8*>(p1->field_c), self->field_8c - 0xc, reinterpret_cast<u32*>(&l0));
                 if (l1.m_Value != 0) {
                     return false;
                 }

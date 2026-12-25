@@ -236,7 +236,8 @@ extern Unk_27fb000_Data Unk_27fb000 __attribute__((visibility("hidden")));
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_1670010(void*);
 bool Unk_16669a0(void*);
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 Unk_1670270_S0 Unk_1666a30(void*);
 void Unk_16b6d30(void*);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
@@ -320,7 +321,7 @@ void Unk_1670270(void* a0) {
         Unk_27fc0a8_Data_0* p0 = Unk_27fc0a8;
         void* p1 = reinterpret_cast<void**>(reinterpret_cast<u8*>(p0) + 0x168)[p0->field_162];
         if (p1 == nullptr || Unk_16669a0(p1)) {
-            Unk_1655290(&self->field_118);
+            Unk_1655290(reinterpret_cast<Unk_1655080*>(&self->field_118));
         } else {
             Unk_1670270_S0 l0 = Unk_1666a30(p1);
         }

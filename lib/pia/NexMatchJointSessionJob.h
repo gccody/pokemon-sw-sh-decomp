@@ -274,7 +274,7 @@ bool Unk_172c120(Unk_27fc0a8_type*);
 void Unk_172e0d0(Unk_27fc0a8_type*, u32);
 void Unk_172e120(Unk_27fc0a8_type*, u32);
 void Unk_172e0e0(Unk_27fc0a8_type*, u32);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 Unk_JobResult Unk_16f8540(void*);
 Unk_JobResult Unk_16f8680(void*);
 Unk_JobResult Unk_16f9260(void*);

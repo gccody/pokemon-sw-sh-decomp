@@ -9,7 +9,7 @@
 
 #include "pia/common/Unk_1698930.h"
 
-void Unk_1655290(void* self);  // state 4 (cancelled), callback
+void Unk_1655290(Unk_1655080* self);  // state 4 (cancelled), callback
 void Unk_16a6900_call(void* self, u32 value);
 const s64* Unk_165c6b0();  // the ticks in a millisecond
 

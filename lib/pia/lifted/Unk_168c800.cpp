@@ -341,9 +341,10 @@ bool Unk_1653890(const Unk_1653890_arg0*);
 bool Unk_1653b50(const Unk_1653890_arg0*, const Unk_1653890_arg0*);
 s16 Unk_1693f60(void*, void*);
 void Unk_1653900(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_16a1880();
-void Unk_16bcaa0(void*);
+struct Unk_16bcaa0_Job;
+void Unk_16bcaa0(Unk_16bcaa0_Job*);
 bool Unk_16a8050(u64);
 s64* Unk_165c6b0();
 void Unk_16a14d0();
@@ -495,12 +496,12 @@ bool Unk_169ecd0(void* a0) {
     Unk_16a1880();
     Unk_27fb2d8_Data_0_20* p1 = Unk_27fb2d8->field_20;
     if (p1->field_f4 != 0) {
-        Unk_16bcaa0(p1);
+        Unk_16bcaa0(reinterpret_cast<Unk_16bcaa0_Job*>(p1));
         p1->vf2(0);
     }
     Unk_169ecd0_Self_58* p2 = self->field_58;
     if (p2->field_0 == 1) {
-        Unk_1655290(p2);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(p2));
     }
     self->field_58 = nullptr;
     if (!Unk_16a8050(reinterpret_cast<u64>(Unk_27fb2d8))) {
@@ -526,7 +527,7 @@ bool Unk_16a1a30(void* a0) {
     Unk_27fb2d8->field_b4 = 2;
     Unk_1655290(self->field_60);
     self->field_60->Unk_1655110();
-    Unk_1655290(self->field_58);
+    Unk_1655290(reinterpret_cast<Unk_1655080*>(self->field_58));
     self->field_58 = nullptr;
     if (!Unk_16a8050(reinterpret_cast<u64>(Unk_27fb2d8))) {
         u64 v0 = Unk_27fa890->field_30 - self->field_b0;

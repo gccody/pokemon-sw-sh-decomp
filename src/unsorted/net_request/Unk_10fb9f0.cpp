@@ -57,7 +57,14 @@ struct Unk_10ff520;
 bool Unk_10ff520_check(const Unk_10ff520* self);
 struct Unk_15caa30;
 void Unk_15caa30_set(Unk_15caa30* self, u32 value);
-void Unk_15ca0c0(void* call, u64 callback, bool, bool);
+namespace nn {
+namespace nex {
+class CallContext {
+public:
+    void Unk_15ca0c0(void* argument, bool a2, bool last);
+};
+}  // namespace nex
+}  // namespace nn
 void* Unk_6a3f40(bool, u32 timeout);
 
 // What a call does when it's over: a member function of the step's.
@@ -142,7 +149,7 @@ inline bool Unk_10fb9f0_Start(Unk_2418090* step,
             Callback* callback = new (std::nothrow) Callback(step, &Unk_2418090::Unk_10ff4b0, call);
             if (callback != nullptr) {
                 Unk_15caa30_set(reinterpret_cast<Unk_15caa30*>(call), 2);
-                Unk_15ca0c0(call, reinterpret_cast<u64>(callback), false, true);
+                reinterpret_cast<nn::nex::CallContext*>(call)->Unk_15ca0c0(callback, false, true);
             }
             return true;
         }

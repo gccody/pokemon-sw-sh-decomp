@@ -110,7 +110,8 @@ void Unk_1655190_update(Unk_1655190*);
 u64* Unk_165c6b0();
 void Unk_16a6900_call(void*, u32);
 void Unk_16a3600(void*);
-void Unk_16bcaa0(void*);
+struct Unk_16bcaa0_Job;
+void Unk_16bcaa0(Unk_16bcaa0_Job*);
 void Unk_16b6db0_call(Unk_16b6db0*);
 extern Unk_27fa890_Data_0* Unk_27fa890;
 extern Unk_27fb2d8_Data_0* Unk_27fb2d8;
@@ -144,7 +145,7 @@ bool Unk_16a34e0(void* a0, void* a1) {
     u8 v3 = p3->field_f4;
     Unk_27fb2d8_Data_0* p5;
     if (v3 != 0) {
-        Unk_16bcaa0(p3);
+        Unk_16bcaa0(reinterpret_cast<Unk_16bcaa0_Job*>(p3));
         p3->field_48 = 1;
         Unk_27fb2d8_Data_0* p4 = Unk_27fb2d8;
         p5 = p4;

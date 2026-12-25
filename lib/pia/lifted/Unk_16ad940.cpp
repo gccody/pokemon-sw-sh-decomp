@@ -111,7 +111,9 @@ bool Unk_16a7b10_check(const Unk_16a7b10*);
 Unk_16a8370_Result* Unk_16a8370_get(const Unk_16a8370*);
 u32 Unk_165c9d0_get(const Unk_165c9d0*);
 void Unk_16bf6e0_update(u64, void*);
-Unk_16add70_Local50 Unk_16bf900(void*, void*, u32);
+struct Unk_16bd550 {
+    Unk_16add70_Local50 Unk_16bf900(const u8*, u32);
+};
 Unk_16b5c20_Local30 Unk_16b00e0(void*, void*);
 
 // 0x71016ad940
@@ -185,7 +187,7 @@ void Unk_16add70(void*, void* a1) {
     l0.field_0 = 0x80000000000;
     l0.field_8 = 0;
     Unk_16bf6e0_update(reinterpret_cast<u64>(r0), &l0);
-    new (&l0) Unk_16add70_Local50(Unk_16bf900(r0, p0->field_c, v0 - 0xc));
+    new (&l0) Unk_16add70_Local50(reinterpret_cast<Unk_16bd550*>(r0)->Unk_16bf900(reinterpret_cast<const u8*>(p0->field_c), v0 - 0xc));
     r0->field_34 = r2;
     r0->field_38 = r1;
 }

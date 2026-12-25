@@ -434,7 +434,7 @@ extern Unk_27fac38_Data Unk_27fac38;
 void* Unk_16a83a0_set(Unk_16a83a0*, u16);
 extern void* Unk_27fb2d8;
 void* Unk_16a83b0_set(Unk_16a83b0*, u16);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_17163e0(void*);
 void Unk_1716390(void*);
 void Unk_165c600_call(Unk_165c600*);
@@ -554,7 +554,7 @@ void Unk_1731550(void* a0) {
     u32* p0 = self->field_60;
     if (p0 != nullptr) {
         if (*p0 == 1) {
-            Unk_1655290(p0);
+            Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
         }
         self->field_60 = nullptr;
     }

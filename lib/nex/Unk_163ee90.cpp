@@ -52,14 +52,20 @@ struct Unk_163ee90_Self {
 PKMN_OFFSET_ASSERT(Unk_163ee90_Self, field_118, 0x118);
 PKMN_OFFSET_ASSERT(Unk_163ee90_Self, field_120, 0x120);
 
-void Unk_15ca030(void* call, u64 callback, void* argument, bool);
+namespace nn {
+namespace nex {
+class CallContext {
+public:
+    void Unk_15ca030(void* function, void* const& argument, bool last);
+};
+}  // namespace nex
+}  // namespace nn
 void Unk_163fab0() __attribute__((visibility("hidden")));
 
 // 0x710163f9c0
 void Unk_163f9c0(void*, void* call, u64 operation) {
-    u64 argument = operation;
-    Unk_15ca030(call, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_163fab0)), &argument,
-                false);
+    static_cast<nn::nex::CallContext*>(call)->Unk_15ca030(
+        reinterpret_cast<void*>(&Unk_163fab0), reinterpret_cast<void*>(operation), false);
     Unk_ScopedCoreLock lock;
 }
 

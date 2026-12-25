@@ -98,7 +98,8 @@ u32 Unk_16a7a50_get(const Unk_16a7a50*);
 Unk_16a8300_Result* Unk_16a8300_get(const Unk_16a8300*);
 bool Unk_16b54b0(void*);
 extern void* Unk_27fc2d8;
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 void Unk_1655170_update(u64);
 void Unk_1716390(void*);
 void Unk_16bcb70(void*, u64);
@@ -158,7 +159,7 @@ void Unk_16b47e0(void* a0) {
     if (p0 != nullptr) {
         u32* p2;
         if (*p0 == 1) {
-            Unk_1655290(p0);
+            Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
             u32* p1 = static_cast<nn::pia::common::StepSequenceJob*>(a0)->field_78;
             if (p1 == nullptr) {
                 static_cast<nn::pia::common::StepSequenceJob*>(a0)->field_78 = nullptr;

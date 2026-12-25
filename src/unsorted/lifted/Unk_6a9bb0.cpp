@@ -74,7 +74,14 @@ bool Unk_15a14f0(void*, nn::nex::ProtocolCallContext*, const Unk_15a2c60&, void*
 Unk_15b9340_Result* Unk_15b9340(u64);
 void Unk_6a9d00(void*, void*);
 void Unk_15caa30_set(Unk_15caa30*, u32);
-void Unk_15ca0c0(void*, u64, bool, bool);
+namespace nn {
+namespace nex {
+class CallContext {
+public:
+    void Unk_15ca0c0(void* argument, bool a2, bool last);
+};
+}  // namespace nex
+}  // namespace nn
 u32 Unk_6a6130_call();
 void Unk_15bbc30(Unk_15bbc10*, const bool&);
 
@@ -98,7 +105,7 @@ bool Unk_6a9bb0(void* a0, void* a1) {
                 r1->field_20 = r0;
                 r1->field_10 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_6a9d00));
                 Unk_15caa30_set(reinterpret_cast<Unk_15caa30*>(r0), 2);
-                Unk_15ca0c0(r0, reinterpret_cast<u64>(r1), false, true);
+                reinterpret_cast<nn::nex::CallContext*>(r0)->Unk_15ca0c0(r1, false, true);
                 return true;
             }
             Unk_6a9bb0_Self_18* p0 = self->field_18;

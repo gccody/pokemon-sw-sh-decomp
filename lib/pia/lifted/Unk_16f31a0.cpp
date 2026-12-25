@@ -37,7 +37,7 @@ PKMN_OFFSET_ASSERT(Unk_16f31a0_Self, field_108, 0x108);
 struct Unk_16f31a0_S0 {
     u64 _0[0x4];
 };
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 u32 Unk_1749da0_get(const Unk_1749da0*);
 u64 Unk_1749d80_get(const Unk_1749d80*);
 nn::pia::common::Unk_16c1200* Unk_16a8390_get(const Unk_16a8390*);

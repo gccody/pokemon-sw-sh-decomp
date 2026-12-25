@@ -39,7 +39,7 @@ namespace nn { namespace ldn { u32 Disconnect(); }}
 void Unk_16822d0(void*);
 nn::pia::Unk_165e060 Unk_1680850(u64);
 void Unk_16928b0_set(Unk_16928b0*, u32);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 struct Unk_1683050_Result { u16 field_0; u16 field_2; Unk_1683050_Result(u32 a, u32 b) : field_0(a), field_2(b) {} };
 // lib/pia/Unk_1687ae0.cpp has its steps.

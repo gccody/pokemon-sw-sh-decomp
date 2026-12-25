@@ -312,7 +312,8 @@ s64* Unk_165c6b0();
 void Unk_16b4b80(void*);
 u64 Unk_16a7c10(void*);
 bool Unk_16b7dc0(void*);
-void Unk_16bcaa0(void*);
+struct Unk_16bcaa0_Job;
+void Unk_16bcaa0(Unk_16bcaa0_Job*);
 void Unk_16a5730(void*, u32, u32);
 void Unk_165c600_call(Unk_165c600*);
 void Unk_16a6900_call(void*, u32);
@@ -485,7 +486,7 @@ bool Unk_16b5dc0(u64) {
     Unk_27fb2d8->field_18->Unk_1655850(false);
     Unk_27fb2d8_Data_0_20* p1 = Unk_27fb2d8->field_20;
     if (p1->field_f4 != 0) {
-        Unk_16bcaa0(p1);
+        Unk_16bcaa0(reinterpret_cast<Unk_16bcaa0_Job*>(p1));
         Unk_27fb2d8->field_20->vf2(0);
     }
     return true;

@@ -73,7 +73,9 @@ Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 u64 Unk_173c720(void*, void*, u64, u32, bool, bool, bool);
 void Unk_173ef30(u64, u8, u32);
 void* Unk_16a8370_get(const Unk_16a8370*);
-Unk_16b1b40_Local40 Unk_16bff90(void*, u8);
+struct Unk_16bd550 {
+    Unk_16b1b40_Local40 Unk_16bff90(u8);
+};
 extern void* Unk_27fc2d8;
 extern void* Unk_27fb2d8;
 
@@ -122,7 +124,7 @@ void Unk_16b1b40(void* a0, void* a1) {
         }
     }
     if (Unk_16a8370_get(static_cast<const Unk_16a8370*>(Unk_27fb2d8)) != nullptr && p2->field_38 <= 0x1f) {
-        new (&l1) Unk_16b1b40_Local40(Unk_16bff90(Unk_16a8370_get(static_cast<const Unk_16a8370*>(Unk_27fb2d8)), p2->field_38));
+        new (&l1) Unk_16b1b40_Local40(reinterpret_cast<Unk_16bd550*>(Unk_16a8370_get(static_cast<const Unk_16a8370*>(Unk_27fb2d8)))->Unk_16bff90(p2->field_38));
     }
     p2->field_48 = 6;
 }

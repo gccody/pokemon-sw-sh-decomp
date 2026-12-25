@@ -106,7 +106,7 @@ namespace nn { namespace os { void SetThreadCoreMask(nn::os::ThreadType*, s32, u
 extern pead::IDisposer* Unk_27fc090;
 extern Unk_27fc098_Data_0* Unk_27fc098;
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 // 0x7101721e70
 void Unk_1721e70(void* a0, u32 a1) {

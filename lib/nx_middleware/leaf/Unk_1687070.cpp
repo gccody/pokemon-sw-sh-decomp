@@ -20,12 +20,13 @@ struct Unk_1688620 {
 };
 PKMN_OFFSET_ASSERT(Unk_1688620, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1688620, field_60, 0x60);
-void Unk_1655290(void*);
+struct Unk_1655080;
+void Unk_1655290(Unk_1655080*);
 
 // 0x7101688620
 u32 Unk_1688620_get(Unk_1688620* self) {
     if (self->field_60->field_0 >= 2 && self->field_60->field_0 <= 4) {
-        Unk_1655290(self->field_58);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(self->field_58));
         self->field_58 = nullptr;
         return 1;
     }

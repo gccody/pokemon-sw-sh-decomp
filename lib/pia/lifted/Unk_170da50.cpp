@@ -54,7 +54,7 @@ void Unk_170db30(void*);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 void Unk_16c1160(void*, u32);
 void* Unk_16a8380_get(const Unk_16a8380*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_16b6d30(void*);
 extern void* Unk_27fb2d8;
 

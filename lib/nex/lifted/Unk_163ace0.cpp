@@ -187,7 +187,14 @@ struct Unk_163e130_Self_c0_78_20 {
 };
 PKMN_OFFSET_ASSERT(Unk_163e130_Self_c0_78_20, field_50, 0x50);
 void Unk_16373e0(void*, void*, u64, u64, u64, u64, u64);
-void Unk_15ca030(void*, u64, void*, bool);
+namespace nn {
+namespace nex {
+class CallContext {
+public:
+    void Unk_15ca030(void* function, void* const& argument, bool last);
+};
+}  // namespace nex
+}  // namespace nn
 void Unk_163b070_call(void*, const Unk_163b070_arg1*);
 void Unk_15c9350_set(Unk_15c9350*, u64, u32);
 u64 Unk_15de370(void*);
@@ -209,7 +216,7 @@ void Unk_163ace0(void* a0) {
         Unk_16373e0(static_cast<nn::nex::StepSequenceJob*>(a0)->field_c8, &l0, reinterpret_cast<u64>(p0), reinterpret_cast<u64>(p1), reinterpret_cast<u64>(p2), reinterpret_cast<u64>(p3), 0);
         Unk_163ace0_Locald0 l1;
         l1.field_0 = static_cast<nn::nex::StepSequenceJob*>(a0);
-        Unk_15ca030(static_cast<nn::nex::StepSequenceJob*>(a0)->field_c8, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_163b070_call)), &l1, false);
+        reinterpret_cast<nn::nex::CallContext*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_c8)->Unk_15ca030(reinterpret_cast<void*>(&Unk_163b070_call), *reinterpret_cast<void* const*>(&l1), false);
         Unk_163ace0_Self_a8_20_10_80* p4 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_a8->field_20->field_10->field_80;
         Unk_15c9350_set(reinterpret_cast<Unk_15c9350*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_c8), reinterpret_cast<u64>(p4), p4->field_90);
         u64 r0 = Unk_15de370(&l0);

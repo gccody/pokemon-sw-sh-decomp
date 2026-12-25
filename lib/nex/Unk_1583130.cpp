@@ -6,6 +6,7 @@
 // its result. No RTTI name: placeholders.
 #include <algorithm>
 
+#include "DataStorePostHttpEventListener.h"
 #include "Unk_1585020.h"
 #include "Unk_158c550.h"
 
@@ -57,46 +58,12 @@ struct Unk_1583130_Info {
     bool field_8;
     DataId m_dataId;
     nn::nex::String m_url;
-    nn::nex::qVector<u8> field_38;
-    nn::nex::qVector<u8> field_50;
-    nn::nex::qVector<u8> field_68;
+    nn::nex::qVector<nn::nex::DataStoreKeyValue> m_headers;
+    nn::nex::qVector<nn::nex::DataStoreKeyValue> m_form;
+    nn::nex::qVector<u8> m_rootCa;
 };
 PKMN_SIZE_ASSERT(Unk_1583130_Info<u32>, 0x80);
 PKMN_SIZE_ASSERT(Unk_1583130_Info<u64>, 0x88);
-
-// The request that posts the data (its vtable: 0x710244b718).
-class Unk_244b718 : public nn::nex::RootObject {
-public:
-    Unk_244b718(u32 callId, nn::nex::qVector<u8>* a2, nn::nex::qVector<u8>* a3,
-                nn::nex::qVector<u8>* a4, u32 a5, u64 a6, u64 a7, u64 a8, const void* data,
-                size_t size, u64 a11)
-        : m_callId(callId), field_10(a2), field_18(a3), field_20(a4), field_28(a5), field_30(a6),
-          field_38(a7), field_40(a8), m_data(data), m_size(size), field_58(a11), field_60(0),
-          field_68(0), field_70(0), field_78(0), field_80(0), field_88(0), field_90(0),
-          field_98(false) {}
-    ~Unk_244b718() override;
-
-    u32 m_callId;
-    nn::nex::qVector<u8>* field_10;
-    nn::nex::qVector<u8>* field_18;
-    nn::nex::qVector<u8>* field_20;
-    u32 field_28;
-    u64 field_30;
-    u64 field_38;
-    u64 field_40;
-    const void* m_data;
-    size_t m_size;
-    u64 field_58;
-    u64 field_60;
-    u64 field_68;
-    u64 field_70;
-    u64 field_78;
-    u64 field_80;
-    u64 field_88;
-    u64 field_90;
-    bool field_98;
-};
-PKMN_SIZE_ASSERT(Unk_244b718, 0xa0);
 
 struct Unk_Time {
     Unk_Time() {}
@@ -119,7 +86,7 @@ inline int Unk_15bce60(const nn::nex::String& string, const char* text) {
 // 0x71016418e0
 Unk_15bbc10 Unk_16418e0_call(void* self, void* context, u64 url, u64 request, u64 a5);
 inline Unk_15bbc10 Unk_16418e0(Unk_2455720* self, nn::nex::ProtocolCallContext* context,
-                               const nn::nex::String& url, Unk_244b718* request, u64 a5) {
+                               const nn::nex::String& url, nn::nex::DataStorePostHttpEventListener* request, u64 a5) {
     return Unk_16418e0_call(self, context, reinterpret_cast<u64>(&url),
                             reinterpret_cast<u64>(request), a5);
 }
@@ -155,7 +122,7 @@ struct Unk_1583130_Traits<0> {
         void* m_copy;
         const void* m_data;
         Unk_15bbc10 m_result;
-        Unk_244b718* m_request;
+        nn::nex::DataStorePostHttpEventListener* m_request;
     };
     static void Copy(Unk_1583130_Param* to, const Unk_1583130_Param& from) {
         typedef nn::nex::_DDL_DataStorePreparePostParamV1 Class;
@@ -183,7 +150,7 @@ struct Unk_1583130_Traits<1> {
         void* m_copy;
         const void* m_data;
         Unk_15bbc10 m_result;
-        Unk_244b718* m_request;
+        nn::nex::DataStorePostHttpEventListener* m_request;
     };
     static void Copy(Unk_1583130_Param* to, const Unk_1583130_Param& from) {
         typedef Unk_158c550 Class;
@@ -233,7 +200,7 @@ struct Unk_1583130_Traits<2> {
         void* m_copy;
         const void* m_data;
         Unk_15bbc10 m_result;
-        Unk_244b718* m_request;
+        nn::nex::DataStorePostHttpEventListener* m_request;
     };
     static bool Prepare(Unk_1583130_Client* client, nn::nex::ProtocolCallContext* context,
                         const Param& param, void* info) {
@@ -406,9 +373,10 @@ void Unk_1583130<Version>::Unk_1583700() {
         return;
     }
     Unk_15c9c60(&m_context);
-    m.m_request = new Unk_244b718(
-        m_callId, &m.m_info.field_38, &m.m_info.field_50, &m.m_info.field_68, field_d8, field_c0,
-        field_c8, field_d0, m.m_copy != nullptr ? m.m_copy : m.m_data, m.m_param.m_size, field_e8);
+    m.m_request = new nn::nex::DataStorePostHttpEventListener(
+        m_callId, &m.m_info.m_headers, &m.m_info.m_form, &m.m_info.m_rootCa, field_d8, field_c0,
+        field_c8, field_d0, m.m_copy != nullptr ? m.m_copy : m.m_data, m.m_param.m_size,
+        reinterpret_cast<nn::nex::DataStorePostHttpEventListener::Source*>(field_e8));
     nn::nex::String url =
         Unk_15bce60(m.m_info.m_url, "http://") != 0 && Unk_15bce60(m.m_info.m_url, "https://") != 0
             ? (field_b8 ? "https://" : "http://") + m.m_info.m_url

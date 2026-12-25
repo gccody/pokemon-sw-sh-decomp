@@ -128,7 +128,7 @@ struct Unk_16cf550_Self_270 {
 };
 PKMN_OFFSET_ASSERT(Unk_16cf550_Self_270, field_10, 0x10);
 Unk_16ca680_Result* Unk_16ca680_get(const Unk_16ca680*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 
 // 0x71016cf550
 void Unk_16cf550(void* a0) {

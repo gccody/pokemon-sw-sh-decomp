@@ -328,7 +328,7 @@ PKMN_OFFSET_ASSERT(Unk_16cb950_Self, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_16cb950_Self, field_5e8, 0x5e8);
 PKMN_OFFSET_ASSERT(Unk_16cb950_Self, field_5f0, 0x5f0);
 PKMN_OFFSET_ASSERT(Unk_16cb950_Self, field_5f8, 0x5f8);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_16d2350(void*);
 void Unk_16cf550(void*);
 void Unk_16cf400(void*, void*);
@@ -363,7 +363,7 @@ void Unk_16c9550(void* a0) {
     u32* p0 = self->field_8;
     self->field_20 = 0;
     if (p0 != nullptr && *p0 == 1) {
-        Unk_1655290(p0);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(p0));
     }
     void* p1 = self->field_18;
     self->field_8 = nullptr;

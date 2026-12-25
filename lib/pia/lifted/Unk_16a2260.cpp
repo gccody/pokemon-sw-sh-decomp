@@ -206,7 +206,7 @@ Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 extern void* Unk_27fc2d8;
 extern void* Unk_27fb2d8;
 void Unk_16a27b0(void*);
-void Unk_1655290(void*);
+void Unk_1655290(Unk_1655080*);
 void Unk_1655190_update(Unk_1655190*);
 
 // 0x71016a2260
@@ -287,7 +287,7 @@ void Unk_16a29c0(void* a0) {
     self->field_148 = -3;
     self->field_150 = -3;
     if (self->field_160 != 1) {
-        Unk_1655290(&self->field_160);
+        Unk_1655290(reinterpret_cast<Unk_1655080*>(&self->field_160));
     }
     Unk_1655080* p0 = self->field_190;
     if (p0 != nullptr) {
