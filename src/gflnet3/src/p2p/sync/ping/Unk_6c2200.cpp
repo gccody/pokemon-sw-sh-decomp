@@ -40,10 +40,10 @@ Unk_23a3d58::Unk_23a3d58(const Unk_23a3d58_Base& other) {
     field_170 = other.vf3();
 }
 
-// 0x71006c26e0 (and the deleting one, 0x71006c2870)
-Unk_23a3d58::~Unk_23a3d58() {}
-
-// 0x71006c27d0 is in src/unsorted/virtual/Unk_6c27d0.cpp.
+// 0x71006c27d0
+const u8* Unk_23a3d58::vf2() const {
+    return field_8;
+}
 
 // 0x71006c27e0
 Unk_23a3d58_OptionalValue Unk_23a3d58::vf3() const {
@@ -59,8 +59,13 @@ Unk_23a3d58_OptionalValue Unk_23a3d88::vf3() const {
     return field_10;
 }
 
-// 0x71006c2890 (and the deleting one, 0x71006c28b0)
-Unk_23a3d88::~Unk_23a3d88() {}
+// 0x71006c2840
+const u8* Unk_23a3d88::vf2() const {
+    return field_8;
+}
+
+// Emitted with the vtable (its key function is vf2): the destructor
+// 0x71006c2890 and the deleting one, 0x71006c28b0.
 
 // The gflnet3 object with a thread (Unk_6c2a10.h), which knows the id.
 class Unk_23a3db8 {

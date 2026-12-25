@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <pia/SessionSearchCriteria.h>
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
 
@@ -124,17 +125,6 @@ struct Unk_16756d0_Arg1 {
     u32 field_c;
 };
 PKMN_OFFSET_ASSERT(Unk_16756d0_Arg1, field_c, 0xc);
-struct Unk_245fea8 {
-    virtual ~Unk_245fea8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    Unk_245fea8();
-    u8 _8[0x4];
-    u32 field_c;
-    u8 _10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_c, 0xc);
 struct Unk_2458878_18 {
     virtual void vf18_0();
     virtual void vf18_1();
@@ -142,7 +132,7 @@ struct Unk_2458878_18 {
     virtual void vf18_3();
     virtual void vf18_4();
 };
-struct Unk_2458878 : Unk_245fea8, Unk_2458878_18 {
+struct Unk_2458878 : nn::pia::session::SessionSearchCriteria, Unk_2458878_18 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
@@ -310,7 +300,7 @@ nn::pia::Unk_165e060 Unk_16756d0(void* a0, void* a1, u32 a2) {
 }
 
 // 0x7101679c10
-Unk_2458878::Unk_2458878() : Unk_245fea8() {
+Unk_2458878::Unk_2458878() : nn::pia::session::SessionSearchCriteria() {
     field_20 = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x256) = static_cast<u64>(-1);
     field_25e = 0x101;

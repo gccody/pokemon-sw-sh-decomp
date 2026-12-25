@@ -103,6 +103,6 @@ void Unk_ff2ba0(void* a0) {
         Unk_104ba50(reinterpret_cast<const Unk_106c9a0_Source&>(source), 1);
     if (message) {
         Unk_23a3d58 packet = Unk_6c2450((*message).vf2(), Unk_Temporary<u64>(0xff));
-        Unk_1061740(Unk_27d1048, packet.Unk_23a3d58::vf2(), 0x168);
+        Unk_1061740(Unk_27d1048, const_cast<u8*>(packet.Unk_23a3d58::vf2()), 0x168);
     }
 }

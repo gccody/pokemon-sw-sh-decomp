@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <pia/SessionSearchCriteria.h>
 #include <types.h>
 #include <new>
 
@@ -33,31 +34,6 @@ struct LocalCreateSessionSetting;
 }
 }  // namespace pia
 }  // namespace nn
-namespace nn {
-namespace pia {
-namespace session {
-struct SessionSearchCriteria;
-}
-}  // namespace pia
-}  // namespace nn
-struct Unk_245fea8 {
-    Unk_245fea8();
-    u32 _0[0x5];
-    u32 field_14;
-    u8 field_18;
-    u8 field_19;
-    u8 _1a[0x6];
-    u64 field_20;
-    u16 field_28;
-    u8 _2a[0x2];
-    u32 field_2c;
-};
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_19, 0x19);
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_2c, 0x2c);
 struct Unk_6ca2d0_Local70 {
     Unk_6ca2d0_Local70() {}
     Unk_6ca2d0_Local70(const Unk_6ca2d0_Local70&);
@@ -124,9 +100,6 @@ struct Unk_6ca2d0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_6ca2d0_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_6ca2d0_Self, field_10, 0x10);
-struct nn::pia::session::SessionSearchCriteria {
-    ~SessionSearchCriteria();
-};
 struct Unk_2459a98 {
     virtual ~Unk_2459a98();
     virtual void vf2();
@@ -400,12 +373,7 @@ bool Unk_6ca2d0(void* a0) {
     if (p0 == nullptr) {
         return false;
     }
-    Unk_245fea8 l0;
-    l0.field_14 = static_cast<u32>(-1);
-    *reinterpret_cast<u16*>(reinterpret_cast<u8*>(&l0) + 0x18) = 1;
-    new (&l0) Unk_2459a98;
-    l0.field_20 = 0;
-    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x28) = 0;
+    nn::pia::local::LdnSessionSearchCriteria l0;
     Unk_6ca2d0_Self_10* p1 = self->field_10;
     u32 v0;
     if (p1->field_638 != 0) {
@@ -413,13 +381,13 @@ bool Unk_6ca2d0(void* a0) {
     } else {
         v0 = 1;
     }
-    l0.field_20 = *Unk_6a0d90();
+    l0.field_20.field_0 = *Unk_6a0d90();
     Unk_6ca2d0_Self_8* p2 = self->field_8;
     u8 v1 = p2->field_278;
     u16 v2 = p2->field_1f8;
     u16 v3 = p2->field_27a;
-    l0.field_2c = v0;
-    l0.field_28 = (v1 == 0 ? 0 : v3) + v2;
+    l0.field_20.field_c = v0;
+    l0.field_20.field_8 = (v1 == 0 ? 0 : v3) + v2;
     u8 v4 = self->field_10->field_6e0;
     l0.field_18 = v4;
     l0.field_19 = v4;
@@ -433,7 +401,6 @@ bool Unk_6ca2d0(void* a0) {
         Unk_6ca2d0_Self_10* p3 = self->field_10;
         p3->field_6e0 ^= 1;
     }
-    reinterpret_cast<nn::pia::session::SessionSearchCriteria*>(&l0)->~SessionSearchCriteria();
     return true;
 }
 
