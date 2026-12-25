@@ -284,7 +284,7 @@ void Unk_817d10(const Unk_8139c0_Self* self, u32 arg1, u32 arg2) {
 }
 
 // 0x7100817d40
-void Unk_817d40(const Unk_8139c0_Self* self, u32 arg1, u32 arg2) {
+void Unk_817d40(const Unk_8139c0_Self* self, u8 arg1, u8 arg2) {
     Unk_7ff570(Unk_7fe350_getField2a8(reinterpret_cast<const Unk_7fe350*>(self->field_10)), arg1,
                arg2);
 }

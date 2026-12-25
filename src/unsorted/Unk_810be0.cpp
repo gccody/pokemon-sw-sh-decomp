@@ -42,7 +42,7 @@ void Unk_817a50(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_817c80(const Unk_8139c0_Self* self, u16 index);
 void Unk_817ce0(const Unk_8139c0_Self* self, u8 index);
 void Unk_817d10(const Unk_8139c0_Self* self, u32 arg1, u32 arg2);
-void Unk_817d40(const Unk_8139c0_Self* self, u32 arg1, u32 arg2);
+void Unk_817d40(const Unk_8139c0_Self* self, u8 arg1, u8 arg2);
 
 // The server, for the wrappers that also read the main module at +0x10.
 struct Unk_810be0_Self {
@@ -226,9 +226,9 @@ void Unk_8110f0(const Unk_811d90_Self* self, u32 arg1, u32 arg2) {
 }
 
 // 0x7100811140
-void Unk_811140(const Unk_811d90_Self* self, u32 arg1, u32 arg2) {
+void Unk_811140(const Unk_811d90_Self* self, u8 arg1, u8 arg2) {
     Unk_817d40(self->field_20, arg1, arg2);
-    Unk_8150c0(self->field_18, 0x2d, static_cast<u8>(arg1), static_cast<u8>(arg2));
+    Unk_8150c0(self->field_18, 0x2d, arg1, arg2);
 }
 
 // 0x7100811190
