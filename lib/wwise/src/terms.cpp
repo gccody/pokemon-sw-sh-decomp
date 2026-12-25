@@ -11,13 +11,13 @@ struct Unk_30b010 {
 PKMN_OFFSET_ASSERT(Unk_30b010, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_30b010, field_60, 0x60);
 
-void Unk_30c140(u64 a0);
+void Unk_30c140(u64 a0, u64 a1, u32 a2);
 void Unk_308aa0(void* self);
 
 // 0x710030b010
-void Unk_30b010_call(Unk_30b010* self, void*, u32) {
+void Unk_30b010_call(Unk_30b010* self, void* a1, u32 a2) {
     if (self->field_10 == nullptr)
-        Unk_30c140(self->field_60);
+        Unk_30c140(self->field_60, reinterpret_cast<u64>(a1), a2);
     Unk_308aa0(self);
 }
 

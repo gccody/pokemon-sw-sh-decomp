@@ -73,21 +73,14 @@ void Unk_34f7b0(Unk_24df148_Mix*, u32, f32);
 // 0x710034f5e0
 void Unk_34f5e0(void* a0, u32 a1, f32 a2, f32 a3) {
     Unk_34f5e0_Self* self = static_cast<Unk_34f5e0_Self*>(a0);
+    f32 v0;
     switch (a1) {
-    case 0x12:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16: {
-        Unk_34f7b0(reinterpret_cast<Unk_24df148_Mix*>(self), a1, a3);
-        return;
-    }
     default: {
-        Unk_34f7b0(reinterpret_cast<Unk_24df148_Mix*>(self), a1, a2);
-        return;
+        v0 = a2;
+        break;
     }
     case 0:
-        self->field_e8 = self->field_e8 + a3;
+        self->field_e8 += a3;
         self->field_154 |= 0x200;
         return;
     case 5:
@@ -167,5 +160,14 @@ void Unk_34f5e0(void* a0, u32 a1, f32 a2, f32 a3) {
     case 0x38:
         self->field_dc = self->field_dc + a3;
         return;
+    case 0x12:
+    case 0x13:
+    case 0x14:
+    case 0x15:
+    case 0x16: {
+        v0 = a3;
+        break;
     }
+    }
+    Unk_34f7b0(reinterpret_cast<Unk_24df148_Mix*>(self), a1, v0);
 }

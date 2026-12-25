@@ -9,7 +9,7 @@ void* Unk_3046a0(int poolId, size_t size, u32 alignment);
 void Unk_304740(int poolId, void* ptr);
 void Unk_3b3970(void* self);
 void Unk_3b2860(Unk_2380c68* self, bool a1);
-void Unk_3b1cc0();
+void Unk_3b1cc0(void* self);
 void Unk_3b1ce0(Unk_2380c68* self, u32 a1, u64 a2, bool a3);
 void Unk_3b1f90(Unk_2380c68* self);
 
@@ -54,7 +54,7 @@ void Unk_362a20(void* self_) {
         Unk_Delete(Unk_362a20_Get(self));
         Unk_362a20_Get(self) = nullptr;
     }
-    reinterpret_cast<void (*)(Unk_2380c68*)>(Unk_3b1cc0)(self);
+    Unk_3b1cc0(self);
 }
 
 // 0x7100362710

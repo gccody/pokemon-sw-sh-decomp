@@ -652,7 +652,7 @@ void Unk_3a7330() {
 }
 
 // 0x71003b1cc0
-void Unk_3b1cc0() {
+void Unk_3b1cc0(void*) {
 }
 
 // 0x71003b1cd0

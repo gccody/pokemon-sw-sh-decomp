@@ -314,9 +314,9 @@ void Unk_237ff98::c_vf1(bool a1, u32 a2) {
 }
 
 // Slot 80 and its copy for the vtable at 0x30:
-// 0x7100353c00 (_ZN11Unk_237ff985c_vf2Ebj)
-// 0x7100353c20 (_ZThn48_N11Unk_237ff985c_vf2Ebj)
-void Unk_237ff98::c_vf2(bool a1, u32 a2) {
+// 0x7100353c00 (_ZN11Unk_237ff985c_vf2EbPv)
+// 0x7100353c20 (_ZThn48_N11Unk_237ff985c_vf2EbPv)
+void Unk_237ff98::c_vf2(bool a1, void* a2) {
     field_164_4 = 1;
     field_164_5 = 1;
     Unk_NodeC::c_vf2(a1, a2);

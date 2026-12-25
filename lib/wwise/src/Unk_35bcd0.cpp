@@ -24,12 +24,12 @@ PKMN_OFFSET_ASSERT(Unk_35bcd0_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_35bcd0_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_35bcd0_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_35bcd0_Self, field_12, 0x12);
-Unk_35bcd0_Self_8* Unk_35b870(void*, void*, u32, u32, u64, void*, u64, u64);
+Unk_35bcd0_Self_8* Unk_35b870(void*, void*, u32, u32, u32, void*, u64, u64);
 Unk_35bcd0_Self_8* Unk_35be10(void*, void*, void*, u32, u32, u64, u64);
 extern u64 Unk_24bbc28;
 
 // 0x710035bcd0
-u32 Unk_35bcd0(void* a0, u32 a1, void* a2, u32 a3, u64 a4, u64 a5, u64 a6) {
+u32 Unk_35bcd0(void* a0, u32 a1, void* a2, u32 a3, u32 a4, u64 a5, u64 a6) {
     Unk_35bcd0_Self* self = static_cast<Unk_35bcd0_Self*>(a0);
     u32 v0 = self->field_0;
     if (v0 != a3) {
