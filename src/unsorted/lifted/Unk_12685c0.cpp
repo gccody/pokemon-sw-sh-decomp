@@ -72,7 +72,8 @@ struct Unk_12685c0_Local80_20 {
 };
 PKMN_OFFSET_ASSERT(Unk_12685c0_Local80_20, field_48, 0x48);
 void Unk_1268410(void*, void*, u32, u32);
-void Unk_14ba820(void*, void*, u32, u32, u32, void*);
+class Unk_add740_Callable;
+void Unk_14ba820(void*, void*, u32, u32, u32, const Unk_add740_Callable&);
 
 // 0x71012685c0
 u64 Unk_12685c0(void* a0, u32 a1, u32 a2, u32 a3, void* a4) {
@@ -97,7 +98,7 @@ u64 Unk_12685c0(void* a0, u32 a1, u32 a2, u32 a3, void* a4) {
         reinterpret_cast<void (*)(void*, void*)>(v1)(p4_->field_20, l2.field_20);
         *reinterpret_cast<Unk_Block<0x20>*>(&l2) = *reinterpret_cast<Unk_Block<0x20>*>(p4_);
     }
-    Unk_14ba820(self, &l0, v0, 1, a3, &l2);
+    Unk_14ba820(self, &l0, v0, 1, a3, reinterpret_cast<Unk_add740_Callable&>(l2));
     u64 v2 = l2.field_8;
     if (v2 != 0) {
         void* p0 = l2.field_20;

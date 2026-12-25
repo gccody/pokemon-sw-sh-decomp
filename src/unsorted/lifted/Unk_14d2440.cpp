@@ -7,7 +7,6 @@
 
 struct Unk_239f910_Base;
 struct Unk_5cfaf0_Name;
-struct Unk_765a90;
 struct Unk_765ae0;
 struct Unk_7c2da0;
 template <typename>
@@ -366,10 +365,6 @@ Unk_14d6770_Local50 Unk_14b1a60(u64, bool, u32);
 u32 Unk_765520(void*);
 void Unk_14d7670(void*, f32, u32);
 u32 Unk_7651c0(void*);
-bool Unk_765a90_call(const Unk_765a90*);
-void Unk_14ab040(u64, const u64&, bool);
-void* Unk_8f3180(void*, void*);
-void Unk_14d5b10(void*, void*, void*, bool, u32, u32);
 Unk_14d9ee0_Local50 Unk_14d6af0(u64, void*, u32, u32, u32, u32);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2443f18 __attribute__((visibility("hidden")));
@@ -505,48 +500,6 @@ void Unk_14d7a00(void* a0) {
     Unk_14d7a00_Self* self = static_cast<Unk_14d7a00_Self*>(a0);
     f32 v0 = static_cast<f32>(Unk_765520(self->field_78));
     Unk_14d7670(self, v0, Unk_7651c0(self->field_78));
-}
-
-// 0x71014d87a0
-void Unk_14d87a0(void* a0, void* a1, u64 a2, u64 a3, void* a4, void* a5, bool a6) {
-    void** p1_ = static_cast<void**>(a1);
-    void** p4_ = static_cast<void**>(a4);
-    void** p5_ = static_cast<void**>(a5);
-    u64 l1;
-    u64 l0;
-    l0 = a3;
-    l1 = a2;
-    void* p0 = *p4_;
-    if (p0 == nullptr || a2 == 0xcbf29ce484222645 || a2 == 0) {
-        return;
-    }
-    void* p1 = *p5_;
-    bool r0 = Unk_765a90_call(static_cast<const Unk_765a90*>(p1));
-    if (!r0 && !(a6 & 1) && Unk_765520(*p5_) != 0) {
-        if (a3 == 0xcbf29ce484222645) {
-            return;
-        }
-        if (a3 == 0) {
-            return;
-        }
-        void* p2 = *p1_;
-        Unk_14ab040(reinterpret_cast<u64>(p2), *&l0, 0);
-    } else {
-        void* p3 = *p1_;
-        void* r1 = Unk_8f3180(p3, &l1);
-        void* p4 = *p4_;
-        void* p5 = *p5_;
-        Unk_14d5b10(p4, p5, r1, (a6 & 1) != 0, 0, 0);
-        u64 v0 = l0;
-        if (v0 == 0xcbf29ce484222645) {
-            return;
-        }
-        if (v0 == 0) {
-            return;
-        }
-        void* p6 = *p1_;
-        Unk_14ab040(reinterpret_cast<u64>(p6), *&l0, 1);
-    }
 }
 
 // 0x71014d9ee0

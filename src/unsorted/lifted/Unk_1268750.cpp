@@ -93,7 +93,8 @@ struct Unk_1268b10_Local60_20 {
 };
 PKMN_OFFSET_ASSERT(Unk_1268b10_Local60_20, field_48, 0x48);
 void Unk_1268850(Unk_23f4660_Name*, u32*, u32);
-void Unk_14ba820(void*, void*, u32, u32, u32, void*);
+class Unk_add740_Callable;
+void Unk_14ba820(void*, void*, u32, u32, u32, const Unk_add740_Callable&);
 void Unk_1268c10(Unk_23f4660_Name*, u32*, u32);
 
 // 0x7101268750
@@ -111,7 +112,7 @@ u64 Unk_1268750(void* a0, u32 a1) {
     u32 v0 = l1;
     Unk_1268750_Localf0 l2;
     memset(&l2, 0, 0x80);
-    Unk_14ba820(a0, &l0, v0, 0, 2, &l2);
+    Unk_14ba820(a0, &l0, v0, 0, 2, reinterpret_cast<Unk_add740_Callable&>(l2));
     u64 v1 = l2.field_8;
     if (v1 != 0) {
         void* p0 = l2.field_20;
@@ -149,7 +150,7 @@ u64 Unk_1268b10(void* a0, u32 a1) {
     u32 v0 = l1;
     Unk_1268b10_Localf0 l2;
     memset(&l2, 0, 0x80);
-    Unk_14ba820(a0, &l0, v0, 0, 2, &l2);
+    Unk_14ba820(a0, &l0, v0, 0, 2, reinterpret_cast<Unk_add740_Callable&>(l2));
     u64 v1 = l2.field_8;
     if (v1 != 0) {
         void* p0 = l2.field_20;

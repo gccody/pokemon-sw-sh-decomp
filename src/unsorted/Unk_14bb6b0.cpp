@@ -15,7 +15,7 @@
 #include "unsorted/Unk_d0c0.h"
 
 Unk_14bb6b0_Path Unk_f1db30(const char* path);
-void Unk_14ba820(void* icon, void* path, u32 frame, u32, u32, void* callable);
+void Unk_14ba820(void* icon, void* path, u32 frame, u32, u32, const Unk_add740_Callable&);
 u32 Unk_786050(u64 data, u16 item);
 extern u64 Unk_27cecf0;
 bool Unk_76bc00(u32 species, u32 form);
@@ -171,10 +171,14 @@ void Unk_14ba9a0(void* a0, void* a1, u32 frame);
 // 0x71014ba820: shows the picture at the path. It's loaded, or with `keep` only noted (and with
 // `kind` 0 the pane is hidden, with 1 it shows a picture of the icon's own). `callback` hears of
 // it.
-void Unk_14ba820(void* a0, void* a1, u32 frame, u32 keep, u32 kind, void* a5) {
+void Unk_14ba820(void* a0,
+                 void* a1,
+                 u32 frame,
+                 u32 keep,
+                 u32 kind,
+                 const Unk_add740_Callable& callback) {
     Unk_14ba820_Icon* self = static_cast<Unk_14ba820_Icon*>(a0);
     Unk_14bb6b0_Path* path = static_cast<Unk_14bb6b0_Path*>(a1);
-    const Unk_add740_Callable* callback = static_cast<const Unk_add740_Callable*>(a5);
     const bool loaded = self->field_3c0;
     if (loaded || self->Unk_Shows(*path, frame)) {
         if (loaded)
@@ -201,7 +205,7 @@ void Unk_14ba820(void* a0, void* a1, u32 frame, u32 keep, u32 kind, void* a5) {
         }
         self->field_2f0 = self->field_2f1;
     }
-    self->field_340.Assign(self->field_340.field_0.field_8, *callback);
+    self->field_340.Assign(self->field_340.field_0.field_8, callback);
 }
 
 // 0x71014ba9a0: loads the file at the path into the slot.
@@ -234,7 +238,7 @@ void Unk_14ba9a0(void* a0, void* a1, u32 frame) {
 void Unk_14bb6b0(void* path, void* frame, u16 item);
 
 inline void Unk_Show(void* icon, void* path, u32 frame, const Unk_add740_Callable& callback) {
-    Unk_14ba820(icon, path, frame, 0, 0, const_cast<Unk_add740_Callable*>(&callback));
+    Unk_14ba820(icon, path, frame, 0, 0, callback);
 }
 
 // 0x71014bb4c0: shows an item's picture.
@@ -386,7 +390,7 @@ void Unk_14bc060(void* a0, void* a1, u32 a2, void* a3) {
     Unk_14bc490(&key, &path);
     self->field_3c4 = pokemon->field_14;
     Unk_14bc060_Callable callable(*static_cast<Unk_242be70_Callable*>(a3));
-    Unk_14ba820(self, &path, 0, 1, a2, &callable);
+    Unk_14ba820(self, &path, 0, 1, a2, reinterpret_cast<Unk_add740_Callable&>(callable));
 }
 
 // 0x71014bc490: a Pokemon's picture.
