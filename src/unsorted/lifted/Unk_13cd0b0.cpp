@@ -126,27 +126,3 @@ bool Unk_13cd0b0(void* a0, void* a1) {
     **p1_ = v1;
     return v1 >= self->field_8;
 }
-
-// 0x71013cf530
-void Unk_13cf530(void* a0, void* a1) {
-    Unk_13cf530_Self* self = static_cast<Unk_13cf530_Self*>(a0);
-    Unk_13cf530_Arg1_0** p1_ = static_cast<Unk_13cf530_Arg1_0**>(a1);
-    Unk_13cf530_Arg1_0** p0 = self->field_110;
-    if (p0 != self->field_118) {
-        {
-            Unk_2771620_Scope s0(reinterpret_cast<void*>(self->field_120));
-            Unk_13cf530_Arg1_0* p1 = *p1_;
-            *p0 = p1;
-            if (p1 != nullptr) {
-                reinterpret_cast<Unk_13cf530_Arg1_0_48*>(&p1->field_48)->vf2();
-            }
-        }
-        ++self->field_110;
-        return;
-    }
-    reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_13cffe0>,
-                                      Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_13cffe0>>>*>(
-        self->field_108)
-        ->__push_back_slow_path<const Unk_239a418_Ref2<Unk_13cffe0>&>(
-            *reinterpret_cast<Unk_239a418_Ref2<Unk_13cffe0>*>(p1_));
-}
