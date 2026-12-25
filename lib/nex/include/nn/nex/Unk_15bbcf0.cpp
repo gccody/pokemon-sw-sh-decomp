@@ -11,6 +11,7 @@
 #include <nn/nex/Call.h>
 #include <nn/nex/String.h>
 #include <nn/os.h>
+#include <nn/nex/Unk_ThreadVariable.h>
 
 extern "C" void* malloc(size_t size);
 extern "C" void free(void* p);
@@ -206,20 +207,18 @@ struct Unk_15bbf80_Table {
 };
 PKMN_OFFSET_ASSERT(Unk_15bbf80_Table, m_default, 0x80);
 
-// 0x71015be1a0
-void Unk_15be1a0(void* list, const u32* value);
 // Where errors are reported (0x71015b8dc0 is the out-of-line copy of
 // Unk_ReportError, with a source file and line it doesn't use).
 struct Unk_27f35d8_t {
     u8 _0[0x38];
-    u8 m_codes[0x80];
-    u8 m_args[0x10];
+    Unk_ThreadVariable<u32> m_codes;
+    Unk_ThreadVariable<u32> m_args;
 };
 extern Unk_27f35d8_t* Unk_27f35d8;
 
 inline void Unk_ReportError(u32 code, u32 arg) {
-    Unk_15be1a0(Unk_27f35d8->m_codes, &code);
-    Unk_15be1a0(Unk_27f35d8->m_args, &arg);
+    Unk_27f35d8->m_codes = code;
+    Unk_27f35d8->m_args = arg;
 }
 
 inline Unk_15bbf80_Allocator* Unk_GetAllocator() {

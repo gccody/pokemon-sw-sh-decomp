@@ -9,6 +9,7 @@
 #include <nn/nex/Call.h>
 #include <nn/nex/RefCountedObject.h>
 #include <nn/nex/qVector.h>
+#include <nn/nex/Unk_ThreadVariable.h>
 
 #include "Unk_15d48b0.h"
 
@@ -125,9 +126,6 @@ void JobSignalCallContext::vf3() {
 }  // namespace nex
 }  // namespace nn
 
-// 0x71015be1a0: sets the calling thread's value of a thread-local key.
-void Unk_15be1a0(void* key, const u32* value);
-
 namespace nn {
 namespace nex {
 
@@ -135,7 +133,7 @@ namespace nex {
 void Scheduler::SchedulerWorkerThread::vf2() {
     if (Unk_27f3838) {
         u32 index = m_scheduler->m_instanceIndex;
-        Unk_15be1a0(Unk_27f3830, &index);
+        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = index;
     }
 }
 
