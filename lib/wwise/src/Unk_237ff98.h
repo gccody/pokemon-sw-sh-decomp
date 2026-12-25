@@ -231,7 +231,7 @@ public:
     void* b_vf12(u32 a1, bool a2) override;
     void b_vf11(u32 a1, bool a2) override;
     u32 b_vf13(u32 a1, void* a2, void* a3) override;
-    virtual void vf77();
+    virtual u32 vf77(u32* source, u32 size);
     // Slots 78 to 80 are those of the base at 0x30.
     void c_vf0(u32 a1, Unk_NodeKey* a2, void* a3, f32 a4, f32 a5) override;
     void c_vf1(bool a1, u32 a2) override;
