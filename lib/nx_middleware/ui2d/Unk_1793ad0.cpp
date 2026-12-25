@@ -1,0 +1,256 @@
+// Scope: common
+// How far a pane and the ones in it reach, in the space of a matrix. Placeholder names.
+#include <float.h>
+#include <types.h>
+
+// A class's type: the one of its base class (src/gflib3/Unk_239a418.h).
+struct Unk_239a418_Type {
+    explicit Unk_239a418_Type(const Unk_239a418_Type* parent) : field_0(parent) {}
+
+    const Unk_239a418_Type* field_0;
+};
+
+// The type 0x71027789a0 (as in src/unsorted/types/Unk_1785210.cpp).
+struct Unk_27789a0 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(nullptr);
+        return &type;
+    }
+};
+
+struct Unk_1793ad0_Vec2 {
+    f32 field_0;
+    f32 field_4;
+};
+
+struct Unk_1793ad0_Rect {
+    f32 field_0;  // left
+    f32 field_4;  // top
+    f32 field_8;  // right
+    f32 field_c;  // bottom
+
+    f32 Unk_Width() const { return field_8 - field_0; }
+    f32 Unk_Height() const { return field_4 - field_c; }
+};
+
+// The same, returned in memory.
+struct Unk_17b5e50_Rect : Unk_1793ad0_Rect {
+    Unk_17b5e50_Rect(const Unk_17b5e50_Rect& other);
+};
+
+struct Unk_1793ad0_Node {
+    Unk_1793ad0_Node* field_0;  // the one before
+    Unk_1793ad0_Node* field_8;  // the next one
+};
+
+struct Unk_1793ad0_Pane {
+    virtual void vf0();
+    virtual void vf1();
+    virtual const Unk_239a418_Type* vf_type();
+
+    Unk_1793ad0_Node field_8;
+    Unk_1793ad0_Pane* field_18;
+    Unk_1793ad0_Node field_20;  // the panes in it
+    u8 _30[0x20];
+    Unk_1793ad0_Vec2 field_50;  // size
+    u8 field_58;  // flags: 1 visible
+    u8 _59[2];
+    u8 field_5b_0 : 2;  // where the position is in x: 0 centre, 1 left, 2 right
+    u8 field_5b_2 : 2;  // the same in y: 0 centre, 1 top, 2 bottom
+    u8 field_5b_4 : 4;
+
+    // From the position to the left and top edges of something of a size.
+    f32 Unk_Left(f32 width) const {
+        switch (field_5b_0) {
+        case 1:
+            return 0.0f;
+        case 2:
+            return -width;
+        default:
+            return width * -0.5f;
+        }
+    }
+    f32 Unk_Top(f32 height) const {
+        switch (field_5b_2) {
+        case 1:
+            return 0.0f;
+        case 2:
+            return height;
+        default:
+            return height * 0.5f;
+        }
+    }
+};
+PKMN_OFFSET_ASSERT(Unk_1793ad0_Pane, field_50, 0x50);
+
+// A pane of text.
+struct Unk_27789b0 : Unk_1793ad0_Pane {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27789a0::Unk_GetType());
+        return &type;
+    }
+
+    f32 Unk_TextWidth() const;
+    f32 Unk_TextHeight() const;
+
+    u8 _5c[0xb9];
+    u8 field_115_0 : 4;
+    u8 field_115_4 : 1;
+    u8 : 0;
+    u8 field_116_0 : 2;  // where the lines are in x
+    u8 field_116_2 : 2;  // and in y
+};
+
+struct Unk_2778990 : Unk_1793ad0_Pane {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27789a0::Unk_GetType());
+        return &type;
+    }
+};
+
+struct Unk_27789c0 : Unk_1793ad0_Pane {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27789a0::Unk_GetType());
+        return &type;
+    }
+};
+
+// The pane as a T, or null when it isn't one.
+template <class T>
+static inline T* Unk_1793ad0_As(Unk_1793ad0_Pane* pane) {
+    const Unk_239a418_Type* kind = T::Unk_GetType();
+    for (const Unk_239a418_Type* type = pane->vf_type(); type != nullptr; type = type->field_0) {
+        if (type == kind)
+            return static_cast<T*>(pane);
+    }
+    return nullptr;
+}
+
+template <class T>
+static inline const T& Unk_1793ad0_Min(const T& a, const T& b) {
+    return b < a ? b : a;
+}
+template <class T>
+static inline const T& Unk_1793ad0_Max(const T& a, const T& b) {
+    return a < b ? b : a;
+}
+
+struct Unk_17ac650_Self;
+bool Unk_17acea0(const Unk_17ac650_Self* pane);  // whether alignments pass over it
+// The room the text takes.
+Unk_17b5e50_Rect Unk_17b5e50(const Unk_27789b0* pane);
+// The rectangle of a size and a corner, turned by the pane's matrix and `matrix`.
+void Unk_1793fd0(Unk_1793ad0_Rect* out, const Unk_1793ad0_Pane* pane, const void* matrix, f32 width, f32 height,
+                 f32 left, f32 top);
+
+inline f32 Unk_27789b0::Unk_TextWidth() const {
+    return Unk_17b5e50(this).Unk_Width();
+}
+inline f32 Unk_27789b0::Unk_TextHeight() const {
+    return Unk_17b5e50(this).Unk_Height();
+}
+
+static inline void Unk_1793ad0_GetRect(Unk_1793ad0_Rect* out, const Unk_1793ad0_Pane* pane, const void* matrix) {
+    f32 width = pane->field_50.field_0;
+    f32 height = pane->field_50.field_4;
+    Unk_1793fd0(out, pane, matrix, width, height, pane->Unk_Left(width), pane->Unk_Top(height));
+}
+
+// In x.
+// 0x7101793ad0
+void Unk_1793ad0(Unk_1793ad0_Pane* pane, f32* left, f32* right, const void* matrix) {
+    if (!(pane->field_58 & 1))
+        return;
+    if (!Unk_17acea0(reinterpret_cast<const Unk_17ac650_Self*>(pane))) {
+        f32 min = FLT_MAX;
+        f32 max = -FLT_MAX;
+        if (Unk_27789b0* text = Unk_1793ad0_As<Unk_27789b0>(pane)) {
+            Unk_1793ad0_Rect area;
+            Unk_1793ad0_GetRect(&area, text, matrix);
+            f32 width = text->Unk_TextWidth();
+            f32 height = text->Unk_TextHeight();
+            Unk_1793ad0_Rect rect;
+            Unk_1793fd0(&rect, text, matrix, width, height, text->Unk_Left(width), text->Unk_Top(height));
+            f32 size = rect.Unk_Width();
+            switch (text->field_116_0) {
+            case 2:
+                max = area.field_8;
+                min = max - size;
+                break;
+            case 1:
+                min = area.field_0;
+                max = size + min;
+                break;
+            default:
+                min = rect.field_0;
+                max = rect.field_8;
+                break;
+            }
+        } else {
+            Unk_2778990* picture = Unk_1793ad0_As<Unk_2778990>(pane);
+            Unk_27789c0* window = Unk_1793ad0_As<Unk_27789c0>(pane);
+            if (picture != nullptr || window != nullptr) {
+                Unk_1793ad0_Rect rect;
+                Unk_1793ad0_GetRect(&rect, pane, matrix);
+                min = rect.field_0;
+                max = rect.field_8;
+            }
+        }
+        *left = Unk_1793ad0_Min(*left, min);
+        *right = Unk_1793ad0_Max(*right, max);
+    }
+    for (Unk_1793ad0_Node* node = pane->field_20.field_8; node != &pane->field_20; node = node->field_8)
+        Unk_1793ad0(reinterpret_cast<Unk_1793ad0_Pane*>(reinterpret_cast<u8*>(node) - 8), left, right, matrix);
+}
+
+// In y, which points up.
+// 0x7101794220
+void Unk_1794220(Unk_1793ad0_Pane* pane, f32* top, f32* bottom, const void* matrix) {
+    if (!(pane->field_58 & 1))
+        return;
+    if (!Unk_17acea0(reinterpret_cast<const Unk_17ac650_Self*>(pane))) {
+        f32 min = FLT_MAX;
+        f32 max = -FLT_MAX;
+        if (Unk_27789b0* text = Unk_1793ad0_As<Unk_27789b0>(pane)) {
+            Unk_1793ad0_Rect area;
+            Unk_1793ad0_GetRect(&area, text, matrix);
+            f32 width = text->Unk_TextWidth();
+            f32 height = text->Unk_TextHeight();
+            Unk_1793ad0_Rect rect;
+            Unk_1793fd0(&rect, text, matrix, width, height, text->Unk_Left(width), text->Unk_Top(height));
+            f32 size = rect.Unk_Height();
+            if (text->field_115_4) {
+                min = rect.field_c;
+                max = rect.field_4;
+            } else {
+                switch (text->field_116_2) {
+                case 1:
+                    max = area.field_4;
+                    min = max - size;
+                    break;
+                case 2:
+                    min = area.field_c;
+                    max = size + min;
+                    break;
+                default:
+                    min = rect.field_c;
+                    max = rect.field_4;
+                    break;
+                }
+            }
+        } else {
+            Unk_2778990* picture = Unk_1793ad0_As<Unk_2778990>(pane);
+            Unk_27789c0* window = Unk_1793ad0_As<Unk_27789c0>(pane);
+            if (picture != nullptr || window != nullptr) {
+                Unk_1793ad0_Rect rect;
+                Unk_1793ad0_GetRect(&rect, pane, matrix);
+                min = rect.field_c;
+                max = rect.field_4;
+            }
+        }
+        *top = Unk_1793ad0_Max(*top, max);
+        *bottom = Unk_1793ad0_Min(*bottom, min);
+    }
+    for (Unk_1793ad0_Node* node = pane->field_20.field_8; node != &pane->field_20; node = node->field_8)
+        Unk_1794220(reinterpret_cast<Unk_1793ad0_Pane*>(reinterpret_cast<u8*>(node) - 8), top, bottom, matrix);
+}
