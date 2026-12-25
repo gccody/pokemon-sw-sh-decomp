@@ -39,8 +39,6 @@ PKMN_OFFSET_ASSERT(Unk_16305b0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_16305b0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_16305b0, field_18, 0x18);
 
-// 0x710162fcf0: the 32-bit ID a code gives.
-u64 Unk_162fcf0(const Unk_162fef0* self, const nn::nex::String& code);
 // 0x710162fbd0: whether a scrambled 32-bit ID's checksum is the name's.
 bool Unk_162fbd0(const Unk_162fef0* self, const nn::nex::String& name, u64 value);
 
@@ -94,6 +92,47 @@ static inline u8 ByteSum(u64 value, int skip) {
         if (i != skip) sum ^= bytes[i];
     }
     return sum;
+}
+
+// Compares two characters (bsearch's comparison).
+// 0x710162fa70
+int Unk_162fa70(const void* a, const void* b) {
+    u8 x = *static_cast<const u8*>(a);
+    u8 y = *static_cast<const u8*>(b);
+    if (x < y) return -1;
+    return x > y;
+}
+
+// The value of a code (the unset value if it's too long, the key if it has a
+// character that isn't a digit).
+// 0x710162fcf0
+u64 Unk_162fcf0(const Unk_162fef0* self, const nn::nex::String& code) {
+    if (Unk_15bca70(&code) >= 10) return self->field_0;
+    u64 value = 0;
+    for (const char* p = code.m_ptr; *p != '\0'; ++p) {
+        // The letters read as the digits they look like.
+        char c = toupper(*p);
+        switch (c) {
+        case 'O':
+        case 'Q':
+            c = '0';
+            break;
+        case 'I':
+            c = '1';
+            break;
+        case 'Z':
+            c = '2';
+            break;
+        case 'S':
+            c = '5';
+            break;
+        }
+        const char* digit = static_cast<const char*>(
+            bsearch(&c, Unk_1f3e014, sizeof(Unk_1f3e014), 1, Unk_162fa70));
+        if (digit == nullptr) return self->field_8;
+        value = value * 28 + (digit - Unk_1f3e014);
+    }
+    return value;
 }
 
 // 0x710162fe60: sets the ID from a code, if it is valid for the name.
@@ -158,11 +197,9 @@ static int Unk_1630270(const void* a, const void* b) {
     return x > y;
 }
 
-// 0x7101630140: the value of a code (the unset value if it's too long, the key
-// if it has a character that isn't a digit).
-// NON_MATCHING: the 'I' case stores its '1' itself (the original branches to the 'S'
-// case's store), so the cases' blocks are laid out differently.
-
+// The value of a code (the unset value if it's too long, the key if it has a
+// character that isn't a digit).
+// 0x7101630140
 u64 Unk_1630140(const Unk_16305b0* self, const nn::nex::String& code) {
     if (Unk_15bca70(&code) >= 15) return self->field_0;
     u64 value = 0;
@@ -170,18 +207,18 @@ u64 Unk_1630140(const Unk_16305b0* self, const nn::nex::String& code) {
         // The letters read as the digits they look like.
         char c = toupper(*p);
         switch (c) {
-        case 'I':
-            c = '1';
-            break;
         case 'O':
         case 'Q':
             c = '0';
             break;
-        case 'S':
-            c = '5';
+        case 'I':
+            c = '1';
             break;
         case 'Z':
             c = '2';
+            break;
+        case 'S':
+            c = '5';
             break;
         }
         const char* digit = static_cast<const char*>(
