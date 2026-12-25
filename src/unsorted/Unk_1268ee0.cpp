@@ -1,6 +1,8 @@
 // Scope: common
 #include <string.h>
 #include <types.h>
+
+class Unk_23f4660_Name;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -62,7 +64,7 @@ struct Unk_1268ee0_Local80_20 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1268ee0_Local80_20, field_48, 0x48);
-void Unk_1268da0(void*, void*, u32);
+void Unk_1268da0(Unk_23f4660_Name*, u32*, u32);
 void Unk_14ba820(void*, void*, u32, u32, u32, void*);
 
 // 0x7101268ee0
@@ -76,7 +78,7 @@ u64 Unk_1268ee0(void* a0, u32 a1, u32 a2, void* a3) {
     l0.field_18 = 0;
     memset(&l0.field_20, 0, 0xc);
     l1 = 0;
-    Unk_1268da0(&l0, &l1, a1);
+    Unk_1268da0(reinterpret_cast<Unk_23f4660_Name*>(&l0), &l1, a1);
     Unk_1268ee0_Local100 l2;
     memset(&l2, 0, 0x20);
     u32 v0 = l1;

@@ -40,7 +40,7 @@ u64 GetCurrentThread();
 }  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 u32 Unk_17df770(void*, void*, u32);
-bool Unk_17de780_call(void*, void*, u32, u32, u32, u64, bool);
+bool Unk_17de780(void*, void*, u32, u32, u32, u64, bool);
 void Unk_17c1a10(Unk_17c1a10_T*, const Unk_17c1a10_Matrix*);
 void* Unk_17c1c30(const Unk_17c1c30_T*);
 void Unk_5cf8e0(nn::os::LightEventType*);
@@ -69,7 +69,7 @@ bool Unk_695020(void* a0, u32 a1, u32 a2, void* a3, void* a4, void* a5) {
         v0 = 0;
     }
     bool v1;
-    if (Unk_17de780_call(self->field_78, p5_, v0, a2, a1, 0, false)) {
+    if (Unk_17de780(self->field_78, p5_, v0, a2, a1, 0, false)) {
         Unk_695020_Arg5_0* p0 = p5_->field_0;
         if (p0 != nullptr) {
             if (p5_->field_8 == p0->field_2c) {

@@ -103,7 +103,10 @@ inline nn::nex::String operator+(const char* text, const nn::nex::String& string
     return Unk_15b9f90(const_cast<char*>(text), const_cast<nn::nex::String*>(&string));
 }
 // 0x71015bce60: compares the string with the text, for the text's length.
-int Unk_15bce60(const nn::nex::String& string, const char* text);
+u32 Unk_15bce60(void* string, void* text);
+inline int Unk_15bce60(const nn::nex::String& string, const char* text) {
+    return Unk_15bce60(const_cast<nn::nex::String*>(&string), const_cast<char*>(text));
+}
 // 0x71016418e0
 Unk_15bbc10 Unk_16418e0_call(void* self, void* context, u64 url, u64 request, u64 a5);
 inline Unk_15bbc10 Unk_16418e0(Unk_2455720* self, nn::nex::ProtocolCallContext* context,
