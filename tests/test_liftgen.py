@@ -61,6 +61,7 @@ from lift.setbytes import set_bytes
 from lift.sided import with_sided
 from lift.pieces import with_pieces
 from lift.spelled import bracketed, spelled, spellings
+from lift.unusedvalues import unused_values, ways as unused_ways
 from lift.wholecopies import with_whole_copies
 from lift.wordbits import first_bytes, with_words
 from lift.tallies import tallied
@@ -9704,6 +9705,59 @@ def test_struct_copied_whole():
     d, new = with_whole_copies(decls, text.replace("    l0.field_18 = p1;\n", "    Unk_3(p1);\n    l0.field_18 = nullptr;\n"))
     assert "    *reinterpret_cast<Unk_Block<0x14>*>(&l0) = *reinterpret_cast<Unk_Block<0x14>*>(&Unk_5);\n" in new and "Unk_Block" in d.raw
     assert with_whole_copies(decls, text.replace("    self->field_8 = 1;\n", "    Unk_3();\n").replace("v0 = Unk_5", "v0 = Unk_6")) is None
+
+
+def test_values_that_a_switch_lists_without_using_them():
+    text = """{
+    switch (v1) {
+    case 1:
+        return Unk_1();
+    default:
+        return Unk_2();
+    case 0xb:
+        return Unk_3();
+    case 8:
+        if (v2) {
+            return Unk_4();
+        }
+        break;
+    }
+}
+"""
+    assert unused_values(text) == """{
+    switch (v1) {
+    case 1:
+        return Unk_1();
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 9:
+    case 0xa:
+        return Unk_2();
+    case 0xb:
+        return Unk_3();
+    case 8:
+        if (v2) {
+            return Unk_4();
+        }
+        break;
+    default:
+        return Unk_2();
+    }
+}
+"""
+    assert "    case 0:\n    case 2:\n" in unused_values(text, 0)
+    assert "        return Unk_2();\n    default:\n        return Unk_2();\n    case 0xb:\n" in unused_values(text, 1, False)
+    # the smallest value is 1: nothing new when it begins there
+    assert unused_ways(text) == [(1, True), (0, True), (1, False), (0, False)]
+    without = text.replace("    default:\n        return Unk_2();\n", "")
+    assert "    case 0xa:\n        break;\n    }\n" in unused_values(without)
+    assert unused_ways(text.replace("case 0xb", "case 2").replace("case 8", "case 3")) == [(0, True), (0, False)]
+    for other in (text.replace("case 8:", "case Unk_5:"), text.replace("return Unk_2();", "goto L1;\n    L1:"), "{\n    if (v1) {\n    }\n}\n"):
+        assert unused_values(other.replace("    L1:", "        L1:")) is None
 
 
 def test_numbers_of_a_range():
