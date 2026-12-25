@@ -162,7 +162,8 @@ class Unk_23a3d58 : public Unk_23a3d58_Base {
 public:
     Unk_23a3d58() {}
     explicit Unk_23a3d58(const Unk_23a3d58_Base& other);
-    ~Unk_23a3d58() override;
+    // 0x71006c26e0 (and the deleting one, 0x71006c2870)
+    ~Unk_23a3d58() override {}
     const u8* vf2() const override;
     Unk_23a3d58_OptionalValue vf3() const override;
 
@@ -177,7 +178,7 @@ PKMN_SIZE_ASSERT(Unk_23a3d58, 0x180);
 class Unk_23a3d88 : public Unk_23a3d58_Base {
 public:
     Unk_23a3d88(const u8* data, const Unk_23a3d58_OptionalValue& value);
-    ~Unk_23a3d88() override;
+    ~Unk_23a3d88() override {}
     const u8* vf2() const override;
     Unk_23a3d58_OptionalValue vf3() const override;
 

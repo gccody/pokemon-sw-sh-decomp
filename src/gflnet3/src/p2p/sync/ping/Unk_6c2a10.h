@@ -16,6 +16,8 @@
 
 #include "gflib3/Unk_23994d8.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_239a4c0.h"
+#include "gflnet3/src/p2p/sync/ping/Unk_6c2200.h"
 #include "pia/common/Unk_165e060.h"
 
 // Holds a mutex while it's alive. (include/nn/os.h gives MutexType
@@ -35,6 +37,7 @@ template <class T>
 class Unk_23a3db8_Optional {
 public:
     Unk_23a3db8_Optional() : m_has(false) {}
+    explicit Unk_23a3db8_Optional(const T& value) : m_has(false) { Construct(value); }
     Unk_23a3db8_Optional(const Unk_23a3db8_Optional& other) : m_has(false) {
         if (other.m_has)
             Construct(other.m_value);
@@ -78,6 +81,9 @@ public:
 // A request, 8 bytes, set and taken as a whole: whether there is one, and its
 // value.
 struct Unk_23a3db8_Request {
+    Unk_23a3db8_Request() {}
+    explicit Unk_23a3db8_Request(u32 value) : field_0(true), field_4(value) {}
+
     bool field_0 = false;
     u32 field_4;
 };
@@ -135,46 +141,62 @@ struct Unk_23a3db8_Config {
 };
 PKMN_SIZE_ASSERT(Unk_23a3db8_Config, 0x50);
 
-// What the thread is handed (vtable 0x71023a3d58, 0x180 bytes; slot 2 is in
-// src/unsorted/virtual/Unk_6c27d0.cpp): its destructor is inline, and clears
-// the value at +0x170.
-struct Unk_23a3d58_Value {
-    u32 field_0;
-    u16 field_4;
-};
-
-class Unk_23a3d58 {
-public:
-    virtual ~Unk_23a3d58() {}
-    virtual u8* vf2();
-    virtual void vf3();
-
-    u8 field_8[0x168];
-    Unk_23a3db8_Optional<Unk_23a3d58_Value> field_170;
-};
-PKMN_OFFSET_ASSERT(Unk_23a3d58, field_170, 0x170);
-PKMN_SIZE_ASSERT(Unk_23a3d58, 0x180);
-
 // Makes what the thread is handed (0x71006c2450). The arguments' types aren't
 // known.
 Unk_23a3d58 Unk_6c2450(const void* arg1, const void* arg2);
 
-// The thread (vtable 0x71023a3e08), on gflib3's thread class.
+// The thread (vtable 0x71023a3e08), on gflib3's thread class. What it does
+// in each state is in Unk_6c3910.cpp.
 class Unk_23a3e08 : public Unk_23994d8 {
 public:
     explicit Unk_23a3e08(const Unk_23a3db8_Config& config);
 
+    void vf8() override;  // what the thread runs
+    void vf9() override;  // asks it to stop
+
     void Unk_6c3950(const Unk_23a3d58& value);
     void Unk_6c3a00(const Unk_239a418_Ref<Unk_239a418>& ref);
     void Unk_6c3a70(const Unk_239a418_Ref<Unk_239a418>& ref);
+    void Unk_6c3b70();
+    void Unk_6c3c20();
+    void Unk_6c3cf0();
+    bool Unk_6c3e00();
+    bool Unk_6c3f00();
+    bool Unk_6c4010();
+    bool Unk_6c4120();
+    bool Unk_6c4530();
+    bool Unk_6c4620();
+    bool Unk_6c4a00();
+    bool Unk_6c4de0();
 
-    // What the thread runs: slot 8 of its vtable (0x71006c3ae0), pure in
-    // its base's.
-    void vf8() override;
-
-    u8 _300[0x580 - 0x300];
+    // Milliseconds: +0x28 between two looks at a job; +0x30 and +0x40 the
+    // shortest waits, with the most that's added to each at random.
+    Unk_23a3db8_Config field_300;
+    u32 field_350 = 0;  // the state
+    Unk_23a3db8_Request field_354;
+    Unk_23a3d58 field_360;
+    bool field_4e0 = false;
+    alignas(8) nn::os::Mutex field_4e8{false};
+    Unk_239a4c0_Ref<Unk_239a4c0> field_508;
+    alignas(8) nn::os::Mutex field_510{false};
+    Unk_239a4c0_Ref<Unk_239a4c0> field_530;
+    alignas(8) nn::os::Mutex field_538{false};
+    bool field_558 = false;  // asked to stop
+    alignas(8) nn::os::Mutex field_560{false};
 };
 PKMN_OFFSET_ASSERT(Unk_23a3e08, field_2fa, 0x2fa);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_300, 0x300);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_350, 0x350);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_354, 0x354);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_360, 0x360);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_4e0, 0x4e0);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_4e8, 0x4e8);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_508, 0x508);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_510, 0x510);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_530, 0x530);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_538, 0x538);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_558, 0x558);
+PKMN_OFFSET_ASSERT(Unk_23a3e08, field_560, 0x560);
 PKMN_SIZE_ASSERT(Unk_23a3e08, 0x580);
 
 // gflib3's thread functions: start (the name, the priority and the core) and

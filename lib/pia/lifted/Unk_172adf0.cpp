@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <pia/SessionSearchCriteria.h>
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
 
@@ -111,17 +112,6 @@ struct Unk_17314d0_Self {
     Unk_1655080* field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_17314d0_Self, field_60, 0x60);
-struct Unk_245fea8 {
-    virtual ~Unk_245fea8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    Unk_245fea8();
-    u64 field_8;
-    u32 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_245fea8, field_10, 0x10);
 struct Unk_1733d80_Self {
     u8 _0[0x8];
     u32 field_8;
@@ -393,9 +383,10 @@ bool Unk_17314d0(void* a0) {
 }
 
 // 0x7101733d10
-Unk_245fea8::Unk_245fea8() {
+nn::pia::session::SessionSearchCriteria::SessionSearchCriteria() {
     field_10 = 0;
-    field_8 = 0x1400000000;
+    field_8 = 0;
+    field_c = 0x14;
 }
 
 // 0x7101733d80
