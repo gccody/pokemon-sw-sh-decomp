@@ -44,3 +44,15 @@ PKMN_OFFSET_ASSERT(Unk_5b3080, field_2c, 0x2c);
 
 // 0x71005b3080
 template void Unk_2771620_Vector<Unk_5b3080>::reserve(size_t);
+
+// Another vector's element of the same layout.
+struct Unk_5b3620 {
+    const void* field_0;
+    Unk_5b3080_Name field_8;
+    u32 field_28;
+    u8 field_2c;
+};
+PKMN_SIZE_ASSERT(Unk_5b3620, 0x30);
+
+// 0x71005b3620
+template void Unk_2771620_Vector<Unk_5b3620>::reserve(size_t);
