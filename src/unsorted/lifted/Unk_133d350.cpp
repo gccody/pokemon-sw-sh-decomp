@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+struct Unk_14abe00_Parts;
+
 struct Unk_14aaec0_Parts;
 struct Unk_239a418_Allocator;
 struct Unk_5cfaf0_Name;

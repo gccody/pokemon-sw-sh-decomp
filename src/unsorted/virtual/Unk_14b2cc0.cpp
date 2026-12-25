@@ -4,6 +4,9 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
+struct Unk_14abe00_Parts;
+struct Unk_239a418;
+
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_14b70f0(void* self, u32 state);
 void Unk_14b8030(void* self);
