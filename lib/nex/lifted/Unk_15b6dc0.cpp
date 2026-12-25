@@ -30,45 +30,6 @@ struct Unk_15b9c20_Self {
     u64 field_40;
 };
 PKMN_OFFSET_ASSERT(Unk_15b9c20_Self, field_40, 0x40);
-struct nn::nex::ObjectThreadRoot {
-    virtual ~ObjectThreadRoot();
-    virtual void vf2();
-    ObjectThreadRoot(const nn::nex::String&, u32);
-    u8 field_8[0x28];
-    void* field_30;
-    u64 field_38;
-    u32 field_40;
-    u8 _44[0x4];
-    u64 field_48;
-    bool field_50;
-    u8 _51[0x1];
-    bool field_52;
-    u8 _53[0x1];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_8, 0x8);
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_30, 0x30);
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_38, 0x38);
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_40, 0x40);
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_48, 0x48);
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_50, 0x50);
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_52, 0x52);
-PKMN_OFFSET_ASSERT(nn::nex::ObjectThreadRoot, field_54, 0x54);
-struct Unk_15b9ef0_Self_8 {
-    Unk_15b9ef0_Self_8() {}
-    Unk_15b9ef0_Self_8(const Unk_15b9ef0_Self_8&);
-};
-struct Unk_15b9ef0_Result {
-    u64 field_0;
-    u8 _8[0x8];
-    u64 field_10;
-    u64 field_18;
-    bool field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_15b9ef0_Result, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_15b9ef0_Result, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15b9ef0_Result, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_15b9ef0_Result, field_20, 0x20);
 struct Unk_15babe0_Self {
     virtual void vf0();
     virtual void vf1();
@@ -197,7 +158,6 @@ extern "C" void* malloc(unsigned long);
 extern u64 Unk_27f2a70;
 extern u64 Unk_27f2a78;
 namespace nn { namespace nex { extern Unk_27f2a80_Data Unk_27f2a80; } }
-Unk_15b9ef0_Self_8 Unk_15b9f90(void*, void*);
 extern "C" unsigned long strlen(const char*);
 extern "C" void free(void*);
 namespace nn { namespace time { void Finalize(); }}
@@ -229,31 +189,6 @@ void Unk_15b9c20(void* a0) {
     const_cast<Unk_27f2a80_Data*>(&nn::nex::Unk_27f2a80)->vf2();
     --self->field_40;
     const_cast<Unk_27f2a80_Data*>(&nn::nex::Unk_27f2a80)->vf4();
-}
-
-// 0x71015b9ef0
-nn::nex::ObjectThreadRoot::ObjectThreadRoot(const nn::nex::String& a0, u32 a1) {
-    new (reinterpret_cast<Unk_15b9ef0_Self_8*>(field_8)) Unk_15b9ef0_Self_8(Unk_15b9f90(const_cast<char*>("NEX "), const_cast<nn::nex::String*>(&a0)));
-    u64 v0 = Unk_27f2a70;
-    Unk_15b9ef0_Result* p0;
-    if (v0 != 0) {
-        Unk_15b9ef0_Result* r0 = reinterpret_cast<Unk_15b9ef0_Result* (*)(u32)>(v0)(0x28);
-        p0 = r0;
-    } else {
-        void* r1 = malloc(0x28);
-        p0 = static_cast<Unk_15b9ef0_Result*>(r1);
-    }
-    p0->field_0 = Unk_27f2a78;
-    p0->field_10 = 0;
-    p0->field_18 = 0;
-    p0->field_20 = false;
-    field_40 = a1;
-    field_30 = &p0->field_10;
-    field_38 = 0;
-    field_48 = 0;
-    field_50 = false;
-    field_52 = false;
-    field_54 = 0x80000000;
 }
 
 // 0x71015babe0

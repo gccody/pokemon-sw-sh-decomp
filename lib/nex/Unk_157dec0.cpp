@@ -39,7 +39,7 @@ inline bool Unk_Is(const Unk_15bbc10& result, u32 code) {
 // 0x71015bc850, 0x71015b77e0, 0x71015b9f90: two texts, one after the other.
 nn::nex::String Unk_15bc850(const nn::nex::String& a, const nn::nex::String& b);
 nn::nex::String Unk_15b77e0(const nn::nex::String& a, const char* b);
-nn::nex::String Unk_15b9f90(void* a, void* b);
+nn::nex::String Unk_15b9f90(const char* a, const nn::nex::String& b);
 inline nn::nex::String operator+(const nn::nex::String& a, const nn::nex::String& b) {
     return Unk_15bc850(a, b);
 }
@@ -47,7 +47,7 @@ inline nn::nex::String operator+(const nn::nex::String& a, const char* b) {
     return Unk_15b77e0(a, b);
 }
 inline nn::nex::String operator+(const char* a, const nn::nex::String& b) {
-    return Unk_15b9f90(const_cast<char*>(a), const_cast<nn::nex::String*>(&b));
+    return Unk_15b9f90(a, b);
 }
 
 template <class T>

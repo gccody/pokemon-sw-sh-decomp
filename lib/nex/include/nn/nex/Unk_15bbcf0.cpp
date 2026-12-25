@@ -9,9 +9,11 @@
 #include <atomic>
 
 #include <nn/nex/Call.h>
+#include <nn/nex/ObjectThread.h>
 #include <nn/nex/String.h>
 #include <nn/os.h>
 #include <nn/nex/Unk_ThreadVariable.h>
+#include <nn/nex/qChain.h>
 
 extern "C" void* malloc(size_t size);
 extern "C" void free(void* p);
@@ -382,4 +384,233 @@ void nn::nex::String::Unk_15bc310() {
     if (m_ptr != nullptr && m_ptr != m_buf) {
         Unk_Free(m_ptr - 4);
     }
+}
+
+namespace nn {
+namespace os {
+
+Result CreateThread(ThreadType* thread, ThreadFunction function, void* argument, void* stack, size_t stackSize,
+                    int priority, int core) noexcept;
+void SetThreadName(ThreadType* thread, const char* name) noexcept;
+
+}  // namespace os
+
+namespace nex {
+
+// N2nn3nex18ThreadVariableRootE (lib/nex/Unk_15be1a0.cpp)
+class ThreadVariableRoot : public RootObject {
+public:
+    ~ThreadVariableRoot() override;
+    virtual void vf2();
+    virtual void vf3();
+    // Forgets a thread's value.
+    virtual void vf4(u64 threadId);
+
+    ThreadVariableRoot* m_chainNext;
+    ThreadVariableRoot* m_chainPrev;
+};
+
+}  // namespace nex
+}  // namespace nn
+
+// The chain of all thread variables and its lock (as lib/nex/Unk_15be1a0.cpp has it).
+struct Unk_27f3628_t {
+    typedef nn::nex::qChain<nn::nex::ThreadVariableRoot*, nn::nex::DefaultChainPolicy<nn::nex::ThreadVariableRoot*>>
+        Chain;
+
+    virtual ~Unk_27f3628_t();
+
+    Chain field_8;
+    nn::nex::CriticalSection field_30;
+};
+PKMN_OFFSET_ASSERT(Unk_27f3628_t, field_30, 0x30);
+extern Unk_27f3628_t* Unk_27f3628 __attribute__((visibility("hidden")));
+extern bool D_27f35d0;  // whether there is one
+
+// Forgets a thread's values.
+inline void Unk_ForgetValues(u64 threadId) {
+    Unk_27f3628_t* variables = Unk_27f3628;
+    if (D_27f35d0) {
+        Unk_ScopedLock lock(variables->field_30);
+        for (Unk_27f3628_t::Chain::Iterator it = variables->field_8.Begin(); it != variables->field_8.End(); ++it) {
+            (*it)->vf4(threadId);
+        }
+    }
+}
+
+// Whether threads run on stacks they weren't given one for: no stack is allocated then.
+extern bool Unk_27f2ad8 __attribute__((visibility("hidden")));
+extern size_t Unk_244ef10;  // the default stack size
+
+// 0x71015b9f90: `prefix` and the name.
+nn::nex::String Unk_15b9f90(const char* prefix, const nn::nex::String& name);
+// 0x71015ba0a0: what the thread runs (ObjectThreadRoot's slot 2, between setting up and clearing).
+void Unk_15ba0a0(void* thread);
+
+// Copies `src` into the `size` bytes of `dst`, and fills the rest with zeros.
+inline void Unk_CopyString(char* dst, const char* src, size_t size) {
+    for (; size > 1 && *src != '\0'; size--) {
+        *dst++ = *src++;
+    }
+    for (; size != 0; size--) {
+        *dst++ = '\0';
+    }
+}
+
+inline char* Unk_CopyString(const char* str) {
+    size_t size = strlen(str) + 1;
+    char* copy = Unk_AllocateString(size);
+    Unk_CopyString(copy, str, size);
+    return copy;
+}
+
+inline void Unk_FreeString(char* p) {
+    Unk_Free(p - 4);
+}
+
+namespace nn {
+namespace nex {
+
+struct Unk_ThreadData {
+    static void* operator new(size_t size) { return Unk_Allocate(size); }
+    static void operator delete(void* p) { Unk_Free(p); }
+
+    Unk_ThreadData() : m_thread(nullptr), m_stack(nullptr), m_isDestroyed(false) {}
+    ~Unk_ThreadData() {
+        if (m_thread != nullptr) {
+            if (!m_isDestroyed) {
+                nn::os::WaitThread(m_thread);
+                nn::os::DestroyThread(m_thread);
+            }
+            if (m_thread != nullptr) {
+                Unk_Free(m_thread);
+            }
+            m_thread = nullptr;
+        }
+        if (m_stack != nullptr) {
+            Unk_FreeString(m_stack);
+            m_stack = nullptr;
+        }
+    }
+
+    nn::os::ThreadType* m_thread;
+    char* m_stack;
+    bool m_isDestroyed;
+};
+PKMN_SIZE_ASSERT(Unk_ThreadData, 0x18);
+
+// 0x71015b9ef0
+ObjectThreadRoot::ObjectThreadRoot(const String& name, u32 priority) : m_name(Unk_15b9f90("NEX ", name)) {
+    m_data = new Unk_ThreadData;
+    m_priority = priority;
+    m_threadId = 0;
+    m_stackSize = 0;
+    m_isStarted = false;
+    m_hasEnded = false;
+    field_54 = 0x80000000;
+}
+
+// 0x71015c03c0 (D2), 0x71015ba070 (D0)
+ObjectThreadRoot::~ObjectThreadRoot() {
+    if (m_isStarted) {
+        Unk_ForgetValues(m_threadId);
+    }
+    delete m_data;
+    m_data = nullptr;
+}
+
+// 0x71015ba430
+bool ObjectThreadRoot::Unk_15ba430() {
+    if (!Unk_27f2ad8 && m_data->m_stack == nullptr) {
+        m_data->m_stack = Unk_AllocateString(m_stackSize + 0xfff);
+    }
+    if (m_data->m_thread == nullptr) {
+        // (larger than nn/os.h's ThreadType)
+        m_data->m_thread = static_cast<nn::os::ThreadType*>(Unk_Allocate(0x1c0));
+    }
+    m_data->m_isDestroyed = false;
+    char* stack = m_data->m_stack - (reinterpret_cast<u64>(m_data->m_stack) & 0xfff) + 0x1000;
+    nn::Result result = field_54 == static_cast<s32>(0x80000000)
+        ? nn::os::CreateThread(m_data->m_thread, Unk_15ba0a0, this, stack, m_stackSize, m_priority)
+        : nn::os::CreateThread(m_data->m_thread, Unk_15ba0a0, this, stack, m_stackSize, m_priority, field_54);
+    if (result.field_0 != 0) {
+        if (m_data->m_thread != nullptr) {
+            Unk_Free(m_data->m_thread);
+        }
+        m_data->m_thread = nullptr;
+        return false;
+    }
+    char* name = Unk_CopyString(m_name.m_ptr);
+    if (strlen(name) > 0x20) {
+        name[0x1f] = '\0';
+    }
+    nn::os::SetThreadName(m_data->m_thread, name);
+    Unk_FreeString(name);
+    nn::os::StartThread(m_data->m_thread);
+    m_threadId = reinterpret_cast<u64>(m_data->m_thread);
+    return true;
+}
+
+}  // namespace nex
+}  // namespace nn
+
+// 0x71015ba370
+// NON_MATCHING: clears field_51 and sets m_isStarted with one store; the original has two.
+bool Unk_15ba370(nn::nex::ObjectThreadRoot* thread, size_t stackSize) {
+    thread->m_stackSize = stackSize == 0 ? Unk_244ef10 : stackSize;
+    if (thread->m_data->m_thread != nullptr) {
+        Unk_ReportError(0xe000000e, 0);
+        return false;
+    }
+    thread->field_51 = false;
+    thread->m_isStarted = true;
+    thread->Unk_15ba430();
+    while (!thread->field_51) {
+        nn::TimeSpan time = {1000000};
+        nn::os::SleepThread(time);
+    }
+    return true;
+}
+
+// Waits for the thread to end, at most `timeout` ms.
+static void Unk_WaitForEnd(nn::nex::ObjectThreadRoot* thread, u32 timeout) {
+    bool isTimed = timeout != 0;
+    u64 start = Unk_GetTime().m_value;
+    while (!thread->m_hasEnded) {
+        if (isTimed) {
+            nn::TimeSpan time = {100000000};
+            nn::os::SleepThread(time);
+        }
+        u32 elapsed = static_cast<u32>(Unk_GetTime().m_value - start);
+        if (!((elapsed <= timeout) & isTimed)) {
+            break;
+        }
+    }
+}
+
+// 0x71015ba7a0
+// NON_MATCHING: the loop with a timeout doesn't test `timeout != 0` again after each wait.
+bool Unk_15ba7a0(nn::nex::ObjectThreadRoot* thread, s32 timeout) {
+    if (thread->m_data->m_thread == nullptr) {
+        return true;
+    }
+    if (timeout == -1) {
+        while (!thread->m_hasEnded) {
+            Unk_WaitForEnd(thread, 100);
+        }
+    } else {
+        Unk_WaitForEnd(thread, timeout);
+        if (!thread->m_hasEnded) {
+            Unk_ReportError(0xe000000c, 0);
+            return false;
+        }
+    }
+    nn::os::WaitThread(thread->m_data->m_thread);
+    nn::os::DestroyThread(thread->m_data->m_thread);
+    thread->m_data->m_isDestroyed = true;
+    if (thread->m_data->m_thread != nullptr) {
+        Unk_Free(thread->m_data->m_thread);
+    }
+    thread->m_data->m_thread = nullptr;
+    return true;
 }

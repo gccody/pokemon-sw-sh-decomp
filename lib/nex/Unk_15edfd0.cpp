@@ -11,13 +11,13 @@ extern s32 Unk_2450f88;
 
 void Unk_15ee0e0(void* self);  // what the thread does
 
-// N2nn3nex12ObjectThreadI...E (Unk_1616a50.h), for a class that isn't known: the member
-// function's two words.
+// N2nn3nex12ObjectThreadINS0_26TransportBufferMultiThreadEiEE, with the member function's two words.
 class Unk_2452d78 : public nn::nex::ObjectThreadRoot {
 public:
     Unk_2452d78(const nn::nex::String& name, u32 priority)
         : ObjectThreadRoot(name, priority), field_58(0), field_60(0), field_68(nullptr) {}
     ~Unk_2452d78() override;
+    void vf2() override;  // 0x7101614340
 
     u64 field_58;
     u64 field_60;

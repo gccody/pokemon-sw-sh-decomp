@@ -1,100 +1,88 @@
 // Scope: common
-// 0x71015d1a30 called once for each of the core's threads, like
-// lib/nex/lifted/Unk_15d1dc0.cpp.
-#include <types.h>
+// The jobs of the calling thread's instance of NEX's core run, and that done for each of the
+// instances, like lib/nex/lifted/Unk_15d1dc0.cpp.
+#include <nn/nex/InstanceTable.h>
 #include <nn/nex/Unk_ThreadVariable.h>
 
-struct Unk_27f3840_Data {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-};
-struct Unk_27f3770_Data_a0;
-struct Unk_27f3770_Data {
-    u64 _0[0x14];
-    Unk_27f3770_Data_a0* field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data, field_a0, 0xa0);
-struct Unk_27f3770_Data_a0 {
-    void* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data_a0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data_a0, field_8, 0x8);
-u32* Unk_6a5230(void*);
-void Unk_15d1a30(u32);
-extern u8 Unk_244fc80;
-extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
-extern Unk_27f3840_Data Unk_27f3840;
-extern Unk_27f3770_Data Unk_27f3770;
+#include "core/Scheduler.h"
+
+extern bool Unk_244fc80;  // whether there may be more than one instance
+extern nn::nex::CriticalSection Unk_27f3840;  // the instances' lock
+// 0x71015cd770, 0x71015cd920: before and after the jobs run.
+void Unk_15cd770();
+void Unk_15cd920();
+// 0x71015d0da0: runs the scheduler's jobs.
+void Unk_15d0da0(void* scheduler, u32 timeout, u32 arg);
+
+// The calling thread's instance.
+inline u32 Unk_GetIndex() { return Unk_27f3838 ? *Unk_6a5230(Unk_27f3830) : 0; }
+inline void Unk_SetIndex(u32 index) {
+    if (Unk_27f3838) {
+        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = index;
+    }
+}
+inline u32 Unk_GetLastIndex() {
+    Unk_ScopedLock lock(Unk_27f3840);
+    return Unk_27f3770.m_threads != nullptr ? static_cast<u32>(Unk_27f3770.m_threads->size()) - 1 : 0;
+}
+inline bool Unk_Exists(u32 index) {
+    nn::nex::CriticalSection* lock = &Unk_27f3840;
+    lock->vf2();
+    if (index != 0) {
+        if (index >= Unk_27f3770.m_threads->size() || (*Unk_27f3770.m_threads)[index] == nullptr) {
+            lock->vf4();
+            return false;
+        }
+    }
+    lock->vf4();
+    return true;
+}
+
+// The scheduler of the calling thread's instance.
+static nn::nex::Scheduler* Unk_GetScheduler() {
+    if (!Unk_Exists(Unk_GetIndex())) {
+        return nullptr;
+    }
+    Unk_Instance* instance = GetInstance();
+    if (instance == nullptr || instance->m_holder == nullptr) {
+        return nullptr;
+    }
+    return reinterpret_cast<nn::nex::Scheduler*>(instance->m_holder->m_core);
+}
+
+// Whether the calling thread is to run the jobs of its instance's scheduler (no worker threads do).
+static bool Unk_BeginDispatch(nn::nex::Scheduler*& scheduler) {
+    Unk_ScopedLock lock(Unk_27f3840);
+    scheduler = Unk_GetScheduler();
+    if (scheduler != nullptr && scheduler->m_worker->m_threads.size() == 0) {
+        Unk_15cd770();
+        return true;
+    }
+    return false;
+}
+
+// 0x71015d1a30: runs the jobs of the calling thread's instance, unless worker threads do.
+void Unk_15d1a30(u32 timeout) {
+    nn::nex::Scheduler* scheduler;
+    if (Unk_BeginDispatch(scheduler)) {
+        Unk_15d0da0(scheduler, timeout, 0);
+        Unk_15cd920();
+    }
+}
 
 // 0x71015ca890
-void Unk_15ca890(u32 a0) {
-    if (Unk_244fc80 != 0) {
-        u32 v1;
-        if (Unk_27f3838 != 0) {
-            u32 v0 = *Unk_6a5230(Unk_27f3830);
-            v1 = v0;
-        } else {
-            v1 = 0;
-        }
-        (&Unk_27f3840)->vf2();
-        Unk_27f3770_Data_a0* p0 = Unk_27f3770.field_a0;
-        u32 v2;
-        if (p0 != nullptr) {
-            v2 = static_cast<u32>(p0->field_8 - reinterpret_cast<u64>(p0->field_0) >> 3) - 1;
-        } else {
-            v2 = 0;
-        }
-        (&Unk_27f3840)->vf4();
-        u32 v3 = 0;
-        for (;;) {
-            (&Unk_27f3840)->vf2();
-            if (v3 != 0) {
-                Unk_27f3770_Data_a0* p1 = Unk_27f3770.field_a0;
-                void* p2 = p1->field_0;
-                u64 v5;
-                if (static_cast<u64>(v3) < static_cast<u64>(static_cast<s64>(p1->field_8 - reinterpret_cast<u64>(p2)) >> 3)) {
-                    u64 v4 = static_cast<u64*>(p2)[v3];
-                    v5 = v4;
-                } else {
-                    v5 = 0;
-                }
-                if (v5 == 0) {
-                    (&Unk_27f3840)->vf4();
-                    u32 v6 = v3 + 1;
-                    if (v6 > v2) {
-                        break;
-                    }
-                    v3 = v6;
-                    continue;
-                }
-            }
-            (&Unk_27f3840)->vf4();
-            u8 v7 = Unk_27f3838;
-            u32 l0;
-            l0 = v3;
-            if (v7 != 0) {
-                *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = l0;
-            }
-            Unk_15d1a30(a0);
-            u32 v8 = v3 + 1;
-            if (v8 > v2) {
-                break;
-            }
-            v3 = v8;
-        }
-        u8 v9 = Unk_27f3838;
-        u32 l1;
-        l1 = v1;
-        if (v9 == 0) {
-            return;
-        }
-        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = l1;
+void Unk_15ca890(u32 timeout) {
+    if (!Unk_244fc80) {
+        Unk_15d1a30(timeout);
         return;
     }
-    Unk_15d1a30(a0);
+    u32 current = Unk_GetIndex();
+    u32 last = Unk_GetLastIndex();
+    for (u32 i = 0; i <= last; i++) {
+        if (Unk_Exists(i)) {
+            Unk_SetIndex(i);
+            Unk_15d1a30(timeout);
+        }
+    }
+    Unk_SetIndex(current);
 }
