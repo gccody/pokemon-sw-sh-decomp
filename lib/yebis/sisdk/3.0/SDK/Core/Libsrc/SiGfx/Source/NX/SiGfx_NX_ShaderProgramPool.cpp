@@ -234,10 +234,6 @@ bool SiGfxNXShaderProgramPool::Unk_559bf0(s32* index) {
 }
 
 // 0x7100559b60
-// NON_MATCHING: the original tail-calls the base's slot 7. Here the index's
-// address escapes into Unk_559bf0, which isn't written yet: in the original
-// it's in this translation unit, where clang can tell that it doesn't keep
-// the address (nocapture), which allows the tail call.
 void SiGfxNXShaderProgramPool::vf7() {
     const Unk_4f96c0_Desc* desc = reinterpret_cast<const Unk_4f96c0_Desc*>(field_178->vf11());
     if (desc->field_52 != 0 && Unk_NXKernel()->vf27()->field_60) {

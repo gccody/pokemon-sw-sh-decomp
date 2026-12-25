@@ -47,7 +47,9 @@ class Unk_2771620_Scope {
 public:
     explicit Unk_2771620_Scope(Unk_239a418_Allocator* allocator)
         : m_stack(reinterpret_cast<Unk_2771620_Stack*>(nn::os::GetTlsValue(Unk_2771620))) {
-        if (m_stack->field_80 >= 16)
+        // Written like an assertion: the order of the branch's two ways decides
+        // where some functions' blocks go (the message channels' vf8).
+        if (!(m_stack->field_80 < 16))
             abort();
         m_stack->field_0[m_stack->field_80] = allocator;
         m_stack->field_80++;

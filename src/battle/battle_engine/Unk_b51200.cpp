@@ -54,9 +54,6 @@ void Unk_23d0310::vf3(u64 index) {
 }
 
 // 0x7100b51420, 0x7100b515e0 (D0)
-// NON_MATCHING: the D2, which inlines the inner object's D2 and then
-// Unk_236d228's, whose search for `this` doesn't match (see there). The D0
-// calls it and matches.
 Unk_23d0340::~Unk_23d0340() {
     vf3();
 }

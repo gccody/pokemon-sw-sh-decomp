@@ -157,10 +157,6 @@ const Unk_239a418_Type* Unk_23f3728::vf_type() {
 }
 
 // 0x7100e71ea0
-// NON_MATCHING: the original materialises each animation key once, in a
-// callee-saved register before the first block's reference goes, and stores
-// it on both paths; here each path builds it again (the same instructions
-// otherwise).
 void Unk_23f3728::vf8() {
     std::unique_ptr<Unk_23f3690, Unk_23f4660_Deleter> made =
         Unk_2771620_MakeUnique<Unk_23f3690>(field_8, this, &field_100);

@@ -38,7 +38,7 @@ class Unk_241a398 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<contents::pokecamp::pb::PokecampDataHolder>;
 
-    Unk_241a398() : field_168(nullptr) {}
+    explicit Unk_241a398(u16 id) : Unk_23a3578(id), field_168(nullptr) {}
     void vf8(const void* data, int size, u64 peer) override;
 
     // A message holding a KwSyncData (0x710114a200).

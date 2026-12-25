@@ -25,6 +25,7 @@ public:
         return &type;
     }
 
+    explicit Unk_23a3578(u16 id) : field_160(id) {}
     ~Unk_23a3578() override {}
     // 0x71006b7f20
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }

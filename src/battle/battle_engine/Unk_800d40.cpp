@@ -14,9 +14,6 @@ Unk_23ac978::Unk_23ac978(Unk_239a418_Allocator* allocator) : field_8() {
 }
 
 // 0x7100800d90
-// NON_MATCHING: the first allocator push's stack check is `cmp #0xf; b.hi` where
-// the original has `cmp #0x10; b.hs` (the same test; Unk_800760's matched loop
-// has the original's form). Tried u64/u32/u8/int counters and range-for.
 void Unk_23ac978::Unk_800d90(Unk_239a418_Allocator* allocator) {
     for (int row = 0; row < 6; row++) {
         for (int column = 0; column < 5; column++)
