@@ -55,6 +55,7 @@ struct Unk_NexMatchMesh_36 {
 // The mesh of a session (Unk_27fc0a8's two).
 namespace nn { namespace pia { namespace common {
 struct Unk_1734ed0 {
+    void Unk_17350e0();
     void Unk_1735110(u64, bool);
     u32 Unk_1735150(const u64*, u16) const;
     bool Unk_1735ab0(u64, u8*) const;
@@ -66,6 +67,9 @@ struct Unk_1734ed0 {
     void Unk_1735440();
     void Unk_1735470(u64, bool);
     void Unk_1735540(u64, bool);
+    bool Unk_17352d0(const u64*, u16) const;
+    void Unk_1735260();
+    void Unk_1735510();
     u32 Unk_1735590(u64) const;
     void Unk_17355d0();
 };
@@ -100,7 +104,7 @@ struct Unk_NexMatchMesh {
     virtual void vf24();
     virtual void vf25();
     virtual void vf26();
-    virtual void vf27();
+    virtual nn::pia::Unk_165e060 vf27(u32);
     virtual bool vf28();
     virtual void vf29();
     virtual u64 vf30();
@@ -110,15 +114,25 @@ struct Unk_NexMatchMesh {
     virtual void vf34();
     virtual void vf35();
     virtual Unk_NexMatchMesh_36* vf36();
+    u8 _8[0x560];
+    u8 field_568[0x20];
 };
+PKMN_OFFSET_ASSERT(Unk_NexMatchMesh, field_568, 0x568);
 
 struct Unk_27fc0a8_Data_8 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual nn::pia::Unk_165e060 vf4(Unk_NexMatchMesh*);
     virtual void vf5();
+    virtual void vf6();
+    virtual void vf7(const nn::pia::Unk_1653bb0_flags& flags);
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual bool vf12(u32, u64);
 };
 
 struct Unk_27fc0a8_Data {
@@ -130,7 +144,8 @@ struct Unk_27fc0a8_Data {
     void* field_c8;
     u8 _d0[0x20];
     u64 field_f0;
-    u8 _f8[0x64];
+    u64 field_f8;
+    u8 _100[0x5c];
     bool field_15c;
     bool field_15d;
     u16 field_15e[2];
@@ -182,14 +197,14 @@ public:
     nn::pia::transport::StationLocation field_138;
     u64 field_1b8;
     u64 field_1c0;
-    u8 _1c8[0x8];
+    u64 field_1c8;
     u64 field_1d0;
     u8 _1d8[0x8];
     u64 field_1e0;
     u64 field_1e8;
     u64 field_1f0;
     u64 field_1f8;
-    u8 _200[0x8];
+    u64 field_200;
     u64 field_208;
     u64 field_210;
     u8 _218[0x8];
