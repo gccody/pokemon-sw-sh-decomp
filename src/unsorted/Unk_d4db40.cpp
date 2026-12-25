@@ -79,20 +79,6 @@ extern Unk_5cfaf0_Name Unk_27dc730;
 extern const f32 Unk_1f24fe8;
 extern const u32 Unk_1f24ffc;
 
-// The type between Unk_27effd0's and Unk_23ea798's.
-class Unk_27da210 : public Unk_27effd0 {
-public:
-    Unk_27da210() {
-        field_6a = false;
-        field_70 = nullptr;
-    }
-
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
-        return &type;
-    }
-};
-
 // claims Unk_23ea798
 class Unk_23ea798 : public Unk_27da210 {
 public:
@@ -118,7 +104,7 @@ PKMN_OFFSET_ASSERT(Unk_23ea798, field_7d, 0x7d);
 
 // 0x7100d4db40
 Unk_23ea798::Unk_23ea798() : field_78(0), field_7c(false), field_7d(false) {
-    field_60 = 0;
+    Unk_SetState(0);
 }
 
 // 0x7100d4dba0

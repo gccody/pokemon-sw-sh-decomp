@@ -151,6 +151,18 @@ public:
     }
 };
 
+// The type between Unk_27effd0's and those of Unk_23ef868, Unk_23ea598 and
+// Unk_23ea798 (0x71027da210).
+class Unk_27da210 : public Unk_27effd0 {
+public:
+    Unk_27da210() { field_70 = nullptr; }
+
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
+        return &type;
+    }
+};
+
 // The class of the type 0x71027d9b90 (declared here with only what the
 // controllers on it need).
 class Unk_23dcb30 : public Unk_27f0240 {
