@@ -101,19 +101,20 @@ struct Unk_179acc0_Self_8 {
 PKMN_OFFSET_ASSERT(Unk_179acc0_Self_8, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_179acc0_Self_8, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_179acc0_Self_8, field_98, 0x98);
-Unk_17b3550_Result* Unk_17b3550(void*, void*);
+struct Unk_17b3550_List;
+Unk_17b3550_Result* Unk_17b3550(Unk_17b3550_List*, const char*);
 u32 Unk_17b9050(void*, u32, u64, void*);
 u64 Unk_17b33d0(void*, void*, bool);
 Unk_1799310_Result* Unk_1799310(Unk_1799310_Self*, u32, u64, u64);
 
 // 0x71017991f0
 Unk_17b3550_Result* Unk_17991f0(Unk_17991f0_Self* a0, u64 a1, u32 a2, u64 a3, void* a4) {
-    Unk_17b3550_Result* r0 = Unk_17b3550(a0->field_38, const_cast<char*>("__arcsh"));
+    Unk_17b3550_Result* r0 = Unk_17b3550(reinterpret_cast<Unk_17b3550_List*>(a0->field_38), "__arcsh");
     if (r0 == nullptr) {
         Unk_17991f0_Self_10* p0 = reinterpret_cast<Unk_17991f0_Self_10*>(a0->field_8.field_8);
         Unk_17991f0_Self_10* p1 = p0;
         while (&a0->field_8 != &p1->field_0) {
-            Unk_17b3550_Result* r1 = Unk_17b3550(p1->field_10->field_a0, const_cast<char*>("__arcsh"));
+            Unk_17b3550_Result* r1 = Unk_17b3550(reinterpret_cast<Unk_17b3550_List*>(p1->field_10->field_a0), "__arcsh");
             if (r1 != nullptr && Unk_17b9050(r1->field_38, a2, a3, a4) != static_cast<u32>(-1)) {
                 return r1;
             }
