@@ -176,7 +176,7 @@ u32 Unk_7d6f50(void*, void*, void*);
 void Unk_8aabe0(void*, u32);
 void Unk_7f8cf0_set(Unk_7f8cf0*, u32, u8);
 u32 Unk_7ca890_get(const Unk_7ca890*);
-u8 Unk_7f98e0(const Unk_7f98e0_Arg*, u32, u8, Unk_7ecc90_Con*, void*);
+u8 Unk_7f98e0(const Unk_7f98e0_Arg*, u32, u32, Unk_7ecc90_Con*, void*);
 u64 Unk_7f8c20(void*, u64);
 u64 Unk_7ecc90(Unk_7ecc90_Con*, u8);
 u32 Unk_7efef0(void*, u8);

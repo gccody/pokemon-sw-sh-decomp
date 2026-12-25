@@ -173,7 +173,7 @@ void Unk_7c22f0(u8, u64, u32);
 void Unk_13574d0_set(Unk_13574d0*, u32);
 u32 Unk_7c2af0(u8, bool);
 void Unk_136b5a0_setField107(Unk_136b5a0*, u8);
-void Unk_1104d80(void*);
+void Unk_1104d80(u64);
 extern const u8 Unk_1f27050[] __attribute__((visibility("hidden")));
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba648_Data_0* Unk_24ba648;
@@ -238,7 +238,7 @@ void Unk_f09640(void* a0, u32 a1) {
         Unk_136b5a0_setField107(reinterpret_cast<Unk_136b5a0*>(p1), v0);
         reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p1->field_48)->vf3();
     }
-    Unk_1104d80(Unk_24ba648->field_60);
+    Unk_1104d80(reinterpret_cast<u64>(Unk_24ba648->field_60));
 }
 
 // 0x7100f139c0

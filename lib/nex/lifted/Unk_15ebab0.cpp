@@ -1767,7 +1767,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 u8 Unk_15ea560(void*, u64, u64);
 extern u8 Unk_1f3c0f7 __attribute__((visibility("hidden")));
 bool Unk_15bbc90_check(const Unk_15bbc90*, const Unk_15bbc90_arg1*);
-bool Unk_15ece10(void*, u8, u8);
+bool Unk_15ece10(void*, u32, u8);
 void Unk_1619730(void*);
 void Unk_161ceb0(void*, void*);
 void Unk_1620bc0(void*);

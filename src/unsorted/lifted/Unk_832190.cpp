@@ -68,7 +68,7 @@ void Unk_832970(Unk_23ad178*, Unk_23acc98_Result&, const Unk_832970_Arg&);
 void* Unk_828430_getField40(const Unk_828430*);
 
 // 0x7100832190
-u32 Unk_832190(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, u32 a6, bool a7) {
+u32 Unk_832190(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, u32 a6, u8 a7) {
     u32* p3_ = static_cast<u32*>(a3);
     u32 r0 = Unk_7f7fe0_call(a6);
     Unk_832190_S0 l2;
