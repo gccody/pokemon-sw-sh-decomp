@@ -75,7 +75,10 @@ PKMN_OFFSET_ASSERT(Unk_3fd5f0_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_3fd5f0_Self, field_94, 0x94);
 PKMN_OFFSET_ASSERT(Unk_3fd5f0_Self, field_bb, 0xbb);
 namespace nn { namespace os { void InitializeMutex(nn::os::MutexType*, bool, s32); }}
-void Unk_3fe0b0(void*);
+struct Unk_2385eb8 {
+    Unk_2385eb8();
+};
+inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 u64 Unk_3fd490(void*, void*);
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
@@ -86,7 +89,7 @@ void Unk_3ffe40(void*, void*);
 Unk_2385ab8::Unk_2385ab8(u64 a0) : Unk_2385ef8() {
     memset(field_270, 0, 0x10);
     nn::os::InitializeMutex(reinterpret_cast<nn::os::MutexType*>(field_280), true, 0);
-    Unk_3fe0b0(field_2a0);
+    new (reinterpret_cast<Unk_2385eb8*>(field_2a0)) Unk_2385eb8();
     field_608 = a0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x61c) = 0xffffffff;
 }

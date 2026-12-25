@@ -173,7 +173,7 @@ struct Unk_3fa180_Self {
 PKMN_OFFSET_ASSERT(Unk_3fa180_Self, field_280, 0x280);
 PKMN_OFFSET_ASSERT(Unk_3fa180_Self, field_2a0, 0x2a0);
 struct Unk_2385eb8 {
-    Unk_2385eb8();
+    virtual ~Unk_2385eb8();
 };
 struct Unk_2385ab8 {
     virtual ~Unk_2385ab8();
@@ -939,7 +939,7 @@ void Unk_3f8a70(void* a0) {
 void Unk_3fa180(void* a0) {
     Unk_3fa180_Self* self = static_cast<Unk_3fa180_Self*>(a0);
     new (self) Unk_2385ab8;
-    new (reinterpret_cast<Unk_2385eb8*>(self->field_2a0)) Unk_2385eb8();
+    reinterpret_cast<Unk_2385eb8*>(self->field_2a0)->Unk_2385eb8::~Unk_2385eb8();
     nn::os::FinalizeMutex(reinterpret_cast<nn::os::MutexType*>(self->field_280));
     Unk_3ff9c0(self);
 }

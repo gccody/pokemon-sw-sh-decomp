@@ -884,11 +884,6 @@ void Unk_3fc150() {
     __builtin_trap();
 }
 
-// 0x71003fe250
-void Unk_3fe250(void* self) {
-    operator delete(self);
-}
-
 // 0x71003ff900
 void Unk_3ff900(void* self) {
     operator delete(self);
