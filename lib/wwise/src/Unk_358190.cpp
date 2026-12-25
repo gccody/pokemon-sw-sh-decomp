@@ -28,7 +28,7 @@ struct Unk_358190_T {
     }
 };
 // 0x7100358190
-u32 Unk_358190(void* a0, f64) {
+u32 Unk_358190(void* a0) {
     Unk_358190_T* self = static_cast<Unk_358190_T*>(a0);
     if (self->field_60 == nullptr) return 1;
     u32 size = 0;

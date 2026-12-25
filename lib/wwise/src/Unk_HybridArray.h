@@ -133,7 +133,7 @@ inline bool Unk_AllocArray<T, A, GrowBy>::Resize(u32 size) {
         if (!GrowArray(size - length))
             return false;
     }
-    for (u32 i = length; i < size; i++)
+    for (size_t i = length; i < size; i++)
         new (field_0 + i, Unk_Placement()) T;
     field_8 = size;
     return true;

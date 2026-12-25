@@ -43,16 +43,6 @@ struct Unk_377930_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_377930_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_377930_Arg1, field_14, 0x14);
 struct Unk_24bce80_Data_10_110;
-struct Unk_24bce80_Data_10 {
-    u64 _0[0x1];
-    Unk_24bce80_Data_10* field_8;
-    u8 _10[0xf8];
-    void* field_108;
-    Unk_24bce80_Data_10_110* field_110;
-};
-PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10, field_108, 0x108);
-PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10, field_110, 0x110);
 struct Unk_24bce80_Data_10_110 {
     void* field_0;
     u32 field_8;
@@ -62,11 +52,6 @@ struct Unk_24bce80_Data_10_110 {
 PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10_110, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10_110, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10_110, field_10, 0x10);
-struct Unk_24bce80_Data {
-    u64 _0[0x2];
-    Unk_24bce80_Data_10* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_24bce80_Data, field_10, 0x10);
 struct Unk_382ac0_Local40 {
     u32 field_0;
     u8 _4[0x4];
@@ -120,13 +105,6 @@ struct Unk_382ac0_Self {
 };
 u32 Unk_36ad60(void*, void*, void*, void*, void*);
 u32 Unk_377930(void*, Unk_NodeTarget*, void*, void*);
-f64 Unk_358190(void*, f64);
-f64 Unk_304740(s32, void*);
-f64 Unk_3047c0(s32, void*);
-extern Unk_24bce80_Data Unk_24bce80;
-extern u32 Unk_2381488;
-extern void* Unk_24bcc68;
-extern u32 Unk_237e820;
 
 // 0x7100377930
 u32 Unk_377930(void* a0, Unk_NodeTarget* a1, void* a2, void* a3) {
@@ -179,67 +157,6 @@ u32 Unk_377930(void* a0, Unk_NodeTarget* a1, void* a2, void* a3) {
         v3 = 1;
     }
     return v3;
-}
-
-// 0x710037dc90
-f64 Unk_37dc90(u64 a0, f64 a1) {
-    Unk_24bce80_Data_10* p0 = Unk_24bce80.field_10;
-    f64 v5;
-    if (p0 != nullptr) {
-        f64 v0 = a1;
-        Unk_24bce80_Data_10* p1 = p0;
-        do {
-            void* p2 = p1->field_108;
-            f64 v1;
-            if (p2 != nullptr) {
-                f64 r0 = Unk_358190(p2, v0);
-                p1->field_108 = nullptr;
-                v1 = r0;
-            } else {
-                v1 = v0;
-            }
-            Unk_24bce80_Data_10_110* p3 = p1->field_110;
-            f64 v4;
-            if (p3 != nullptr) {
-                void* p4 = p3->field_0;
-                p3->field_10 = 0;
-                p3->field_8 = 0;
-                p3->field_0 = nullptr;
-                f64 v2;
-                if (p4 != nullptr) {
-                    f64 r1 = Unk_304740(Unk_2381488, p4);
-                    v2 = r1;
-                } else {
-                    v2 = v1;
-                }
-                Unk_24bce80_Data_10_110* p5 = p1->field_110;
-                f64 v3;
-                if (p5 != nullptr) {
-                    f64 r2 = Unk_3047c0(Unk_2381488, p5);
-                    v3 = r2;
-                } else {
-                    v3 = v2;
-                }
-                p1->field_110 = nullptr;
-                v4 = v3;
-            } else {
-                v4 = v1;
-            }
-            Unk_24bce80_Data_10* p6 = p1->field_8;
-            v0 = v4;
-            p1 = p6;
-        } while (p1 != nullptr);
-        v5 = v0;
-    } else {
-        v5 = a1;
-    }
-    void* p7 = Unk_24bcc68;
-    if (p7 == nullptr) {
-        return v5;
-    }
-    f64 r3 = Unk_3047c0(Unk_237e820, p7);
-    Unk_24bcc68 = nullptr;
-    return r3;
 }
 
 // 0x7100382ac0

@@ -206,7 +206,7 @@ extern u64 Unk_24bbd50;
 void Unk_332940(u32, u64, u32, u32, u32, void*, u32);
 extern u64 Unk_24bbc28;
 Unk_357ea0_Result* Unk_357ea0();
-void Unk_358190(void*, f64);
+void Unk_358190(void*);
 namespace nn { namespace os { void InitializeMutex(nn::os::MutexType*, bool, s32); }}
 namespace nn { namespace os { void DestroySystemEvent(nn::os::SystemEventType*); }}
 void Unk_3a5800(u32);
@@ -295,9 +295,9 @@ void Unk_333490(void*, u64 a1, u32 a2, u32 a3, u32 a4, u64 a5) {
 }
 
 // 0x71003334f0
-void Unk_3334f0(void*, void* a1, f64 a2) {
+void Unk_3334f0(void*, void* a1) {
     void** p1_ = static_cast<void**>(a1);
-    Unk_358190(*p1_, a2);
+    Unk_358190(*p1_);
     *p1_ = nullptr;
 }
 
