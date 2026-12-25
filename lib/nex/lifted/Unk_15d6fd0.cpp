@@ -418,7 +418,7 @@ u32 Unk_1618110(void*);
 void Unk_1618410_call(Unk_1618410*, u16);
 Unk_15dfd50_Local28 Unk_15b8d60();
 void Unk_15bacd0_set(Unk_15bacd0*, u32);
-void Unk_15ece10(void*, u8, u8);
+void Unk_15ece10(void*, u32, u8);
 void Unk_15b6e10(void*);
 
 // 0x71015d6fd0

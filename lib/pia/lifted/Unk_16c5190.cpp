@@ -130,7 +130,7 @@ void Unk_16c8390(void* a0, void* a1) {
 }
 
 // 0x71016c8b60
-nn::pia::Unk_165e060 Unk_16c8b60(void* a0, void* a1, void* a2, bool a3, bool a4, u8 a5, void* a6) {
+nn::pia::Unk_165e060 Unk_16c8b60(void* a0, void* a1, void* a2, u32 a3, bool a4, u8 a5, void* a6) {
     Unk_16c8b60_Self* self = static_cast<Unk_16c8b60_Self*>(a0);
     void* p0 = self->field_90;
     if (p0 != nullptr) {

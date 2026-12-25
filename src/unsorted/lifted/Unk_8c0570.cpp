@@ -42,7 +42,7 @@ void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 void Unk_7f8cf0_set(Unk_7f8cf0*, u32, u8);
 u32 Unk_7cb420(const Unk_7c2d80_Main*, Unk_7ecc90_Con*, u8);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-u8 Unk_7f98e0(const Unk_7f98e0_Arg*, u32, u8, Unk_7ecc90_Con*, void*);
+u8 Unk_7f98e0(const Unk_7f98e0_Arg*, u32, u32, Unk_7ecc90_Con*, void*);
 
 // 0x71008c0570
 u32 Unk_8c0570(void* a0) {

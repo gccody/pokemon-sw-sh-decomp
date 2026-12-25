@@ -710,7 +710,7 @@ struct Unk_15e9ac0_Self_8 {
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
 void Unk_15d5de0(void*, void*);
 void Unk_15d7c90();
-bool Unk_15ece10(void*, u8, u8);
+bool Unk_15ece10(void*, u32, u8);
 void Unk_15b6e10(void*);
 void Unk_15e9900(void*, void*);
 void Unk_15e9b40(void*);

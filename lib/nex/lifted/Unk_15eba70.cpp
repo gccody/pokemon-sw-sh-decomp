@@ -720,7 +720,7 @@ u64 Unk_15ee9d0(void*);
 u64 Unk_15eecc0(void*);
 void Unk_15b8e10(u32);
 extern u8 Unk_27f9498;
-u32 Unk_15ece10(void*, u8, u8);
+u32 Unk_15ece10(void*, u32, u8);
 void Unk_15d8640(void*);
 void Unk_15efa70(void*, void*, void*, u64, u64, void*);
 void Unk_15b9390(u64);

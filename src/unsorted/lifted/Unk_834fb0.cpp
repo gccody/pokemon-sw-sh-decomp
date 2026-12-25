@@ -24,7 +24,7 @@ void Unk_7f8cf0_set(Unk_7f8cf0*, u32, u8);
 u32 Unk_82abb0(void*, u8);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void* Unk_8384c0_getField10(const Unk_8384c0*);
-u8 Unk_7f98e0(const Unk_7f98e0_Arg*, u32, u8, Unk_7ecc90_Con*, void*);
+u8 Unk_7f98e0(const Unk_7f98e0_Arg*, u32, u32, Unk_7ecc90_Con*, void*);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 bool Unk_835d30(void*, void*, void*, u32, u32);

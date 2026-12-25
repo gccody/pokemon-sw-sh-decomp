@@ -138,7 +138,7 @@ struct Unk_15df3a0_S0 {
     u64 _0[0x3];
 };
 void Unk_15b6e10(void*);
-void Unk_15ece10(void*, u8, u8);
+void Unk_15ece10(void*, u32, u8);
 void Unk_15c3ee0(u64, void*, u64, u64);
 Unk_15df3a0_S0 Unk_15ea440(void*, u64, u64);
 extern u8 Unk_1f3c13f __attribute__((visibility("hidden")));

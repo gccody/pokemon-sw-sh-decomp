@@ -31,7 +31,7 @@ void Unk_7f8ce0_set(Unk_7f8ce0* self);
 void Unk_7f8cf0_set(Unk_7f8cf0* self, u32 value, u8 arg2);
 void Unk_7f8d00_set(Unk_7f8d00* self, const Unk_7f8d00_arg1* value);
 // The number of ids written to `out`.
-u8 Unk_7f98e0(const Unk_7f98e0_Arg* arg, u32 rule, u8 value, Unk_7ecc90_Con* con, void* out);
+u8 Unk_7f98e0(const Unk_7f98e0_Arg* arg, u32 rule, u32 value, Unk_7ecc90_Con* con, void* out);
 u8 Unk_7f8d20(const Unk_7f98e0_Arg* arg, u32 rule, u32 value, u8* out);
 u64 Unk_7f8c20(void* random, u64 range);
 

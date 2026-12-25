@@ -72,7 +72,7 @@ bool Unk_767da0(void* object);
 // Elsewhere in the battle engine.
 u8 Unk_84f4e0(const void* self, u32 client);
 struct Unk_7f98e0_Arg;
-void Unk_7f98e0(const Unk_7f98e0_Arg* arg, u32 rule, u8 value, Unk_7ecc90_Con* con, void* out);
+void Unk_7f98e0(const Unk_7f98e0_Arg* arg, u32 rule, u32 value, Unk_7ecc90_Con* con, void* out);
 struct Unk_82b4f0;
 u64 Unk_82b4f0_getField8(const Unk_82b4f0* self);
 u8* Unk_82afd0(void* self);

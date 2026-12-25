@@ -23,7 +23,7 @@ struct Unk_16ca5a0 {
 };
 PKMN_OFFSET_ASSERT(Unk_16ca5a0, field_18, 0x18);
 
-void Unk_16d2390(u64, void*, u32);
+void Unk_16d2390(u64, void*, bool);
 
 // 0x71016ca5a0
 void Unk_16ca5a0_call(const Unk_16ca5a0* self, void* value, bool arg2) {

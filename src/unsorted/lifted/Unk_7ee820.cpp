@@ -1059,7 +1059,7 @@ void Unk_7f5a90(void* a0, u64 a1, u64 a2, void* a3, void* a4) {
 }
 
 // 0x71007f7bc0
-bool Unk_7f7bc0(u64 a0, u32 a1, u8 a2) {
+bool Unk_7f7bc0(u32 a0, u32 a1, u8 a2) {
     Unk_76bf30(a0, a1);
     u8 r0 = Unk_76bfa0_call();
     if (r0 == 0) {
