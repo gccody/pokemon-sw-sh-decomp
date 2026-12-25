@@ -50,12 +50,16 @@ struct Unk_686e90_Self_18 {
     u16 field_e;
 };
 PKMN_OFFSET_ASSERT(Unk_686e90_Self_18, field_e, 0xe);
-void Unk_1796d50(void*, void*);
+struct Unk_1796d50_T;
+struct Unk_1796d50_File;
+void Unk_1796d50(Unk_1796d50_T*, const Unk_1796d50_File*);
 void* Unk_687a00_call(const Unk_687a00*, u64);
 u16 Unk_1796e70_get(const Unk_1796e70*);
 void* Unk_1796e90(void*);
 void* Unk_179cc10(Unk_179cc10_List*, const char*);
-u32 Unk_1796f10(void*, void*, bool);
+struct Unk_1796f10_T;
+struct Unk_1796f10_Layout;
+u32 Unk_1796f10(Unk_1796f10_T*, Unk_1796f10_Layout*, bool);
 bool Unk_1796eb0_get(const Unk_1796eb0*);
 u64 Unk_687aa0_getField58(const Unk_687aa0*);
 extern u8 Unk_2773708;
@@ -66,7 +70,9 @@ void Unk_686e90(void* a0, void* a1, void* a2, void* a3, u64 a4, u64) {
     Unk_686e90_Arg1* p1_ = static_cast<Unk_686e90_Arg1*>(a1);
     Unk_686e90_Arg2* p2_ = static_cast<Unk_686e90_Arg2*>(a2);
     self->field_8 = p2_;
-    Unk_1796d50(self->field_10, Unk_687a00_call(static_cast<const Unk_687a00*>(a3), a4));
+    Unk_1796d50(reinterpret_cast<Unk_1796d50_T*>(self->field_10),
+                static_cast<const Unk_1796d50_File*>(
+                    Unk_687a00_call(static_cast<const Unk_687a00*>(a3), a4)));
     u16 r0 = Unk_1796e70_get(reinterpret_cast<const Unk_1796e70*>(self->field_10));
     u32 v5;
     if (static_cast<bool>(static_cast<u16>(r0))) {
@@ -80,7 +86,8 @@ void Unk_686e90(void* a0, void* a1, void* a2, void* a3, u64 a4, u64) {
             u32 v3;
             if (r2 != nullptr) {
                 v3 = Unk_1796f10(
-                         self->field_10, r2,
+                         reinterpret_cast<Unk_1796f10_T*>(self->field_10),
+                         reinterpret_cast<Unk_1796f10_Layout*>(r2),
                          Unk_1796eb0_get(reinterpret_cast<const Unk_1796eb0*>(self->field_10))) +
                      v2;
             } else {

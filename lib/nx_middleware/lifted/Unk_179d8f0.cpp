@@ -121,7 +121,8 @@ PKMN_OFFSET_ASSERT(Unk_179d8f0_S0, field_1c, 0x1c);
 Unk_17aa9f0_Result* Unk_17aa9f0(void*, u32);
 void Unk_179da90(void*, Unk_179da90_Arg1*, void*);
 void Unk_17aaa70(void*, u32, void*, u32);
-void Unk_1796bd0(void*, void*, f32);
+struct Unk_17b48f0_Model;
+void Unk_1796bd0(Unk_17b48f0_Model*, void*, f32);
 extern u64 Unk_27fd798;
 extern u64 Unk_27fd788;
 
@@ -214,7 +215,7 @@ void Unk_179d8f0(void* a0, void* a1, u64 a2, void* a3) {
                 }
                 v6 = v3 & 0xffffffff;
                 if (static_cast<Unk_Stride<0x28>*>(p3) + v6 != nullptr) {
-                    Unk_1796bd0(r1, p4, *reinterpret_cast<f32*>(static_cast<u64>(Unk_Get(static_cast<Unk_179d8f0_S0*>(p3)[v6].field_1c)) + static_cast<u8*>(p3_->field_10)));
+                    Unk_1796bd0(reinterpret_cast<Unk_17b48f0_Model*>(r1), p4, *reinterpret_cast<f32*>(static_cast<u64>(Unk_Get(static_cast<Unk_179d8f0_S0*>(p3)[v6].field_1c)) + static_cast<u8*>(p3_->field_10)));
                     break;
                 }
                 break;
