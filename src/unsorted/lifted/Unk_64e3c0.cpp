@@ -285,7 +285,22 @@ PKMN_OFFSET_ASSERT(Unk_64ed00_Self_58, field_48, 0x48);
 void Unk_650260(void*, u64, u64);
 void Unk_650800_call(void*, Unk_650800_arg1*, u64, u64);
 void Unk_5cf8d0(nn::os::LightEventType*);
-void Unk_64ee60(void*);
+struct Unk_64ee60_Item;
+template <class T>
+class Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <class T, class Allocator>
+class __vector_base;
+template <>
+class __vector_base<Unk_64ee60_Item, Unk_2771620_Allocator<Unk_64ee60_Item>> {
+public:
+    ~__vector_base();
+};
+}  // namespace __1
+}  // namespace std
+using Unk_64ee60_VectorBase =
+    std::__1::__vector_base<Unk_64ee60_Item, Unk_2771620_Allocator<Unk_64ee60_Item>>;
 void Unk_64f000(void*);
 inline Unk_23c1b18::~Unk_23c1b18() {
     Unk_64ed00_Self_58* p0 = static_cast<Unk_239f010*>(this)->field_58;
@@ -346,7 +361,7 @@ Unk_239f010::~Unk_239f010() {
         Unk_650800_call(field_80, static_cast<Unk_650800_arg1*>(field_78), v0, field_8);
     }
     Unk_5cf8d0(reinterpret_cast<nn::os::LightEventType*>(field_41c));
-    Unk_64ee60(field_3e8);
+    reinterpret_cast<Unk_64ee60_VectorBase*>(field_3e8)->~Unk_64ee60_VectorBase();
     reinterpret_cast<Unk_Callable*>(field_340)->~Unk_Callable();
     u64 v2 = field_310;
     field_310 = 0;
