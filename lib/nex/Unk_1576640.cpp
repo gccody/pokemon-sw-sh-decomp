@@ -10,13 +10,15 @@ struct Unk_158a620;
 
 // A call's input (0x130 bytes, as in lib/nex/ddl/Calls.cpp): a NEX data
 // object, destroyed through its vtable's slot 0.
-struct Unk_158c660 {
-    Unk_158c660(const Unk_158c660& other);
-    virtual ~Unk_158c660();
+struct Unk_240d0d8 {
+    Unk_240d0d8(const Unk_240d0d8& other);
+    virtual ~Unk_240d0d8();
 
     u8 _8[0x128];
 };
-PKMN_SIZE_ASSERT(Unk_158c660, 0x130);
+PKMN_SIZE_ASSERT(Unk_240d0d8, 0x130);
+// lib/nex/ddl/Vectors.cpp has it.
+extern template void std::vector<Unk_240d0d8, nn::nex::MemAllocator<Unk_240d0d8>>::__push_back_slow_path(const Unk_240d0d8&);
 
 // A call's input (as in lib/nex/ddl/Streams.h); 0x7101574e80 resizes the list
 // at 0x28 before it's sent.
@@ -28,7 +30,7 @@ PKMN_SIZE_ASSERT(Unk_158cb70, 0x40);
 PKMN_OFFSET_ASSERT(Unk_158cb70, field_28, 0x28);
 
 bool Unk_15724c0(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, bool arg3, void* arg4);
-bool Unk_1576640(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const nn::nex::qVector<Unk_158c660>& arg3, const bool& arg4, void* arg5);
+bool Unk_1576640(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const nn::nex::qVector<Unk_240d0d8>& arg3, const bool& arg4, void* arg5);
 bool Unk_1576a50(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158cb70& arg2, void* arg3);
 bool Unk_1576ca0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158a620& arg2);
 void Unk_1574e80(void* self, void* list);
@@ -38,8 +40,8 @@ static nn::nex::ClientProtocol* Unk_Protocol(void* self, u32 offset) {
 }
 
 // 0x7101576930: the call on a list of one input.
-bool Unk_1576930(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const Unk_158c660& arg3, bool arg4, void* arg5) {
-    nn::nex::qVector<Unk_158c660> list;
+bool Unk_1576930(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const Unk_240d0d8& arg3, bool arg4, void* arg5) {
+    nn::nex::qVector<Unk_240d0d8> list;
     list.push_back(arg3);
     return Unk_1576640(Unk_Protocol(self, 8), ctx, arg2, list, arg4, arg5);
 }

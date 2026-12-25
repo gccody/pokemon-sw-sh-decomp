@@ -14,45 +14,57 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_240d0f8, 0x130);
 
-class Unk_158c660 : public Unk_240d0f8 {
+class Unk_240d0d8 : public Unk_240d0f8 {
 public:
-    Unk_158c660(const Unk_158c660& other) : Unk_240d0f8(other) {}
-    virtual ~Unk_158c660();
+    Unk_240d0d8(const Unk_240d0d8& other) : Unk_240d0f8(other) {}
+    virtual ~Unk_240d0d8();
 };
 
 // 0x71015984f0
-template void std::vector<Unk_158c660, nn::nex::MemAllocator<Unk_158c660>>::__push_back_slow_path(const Unk_158c660&);
+template void std::vector<Unk_240d0d8, nn::nex::MemAllocator<Unk_240d0d8>>::__push_back_slow_path(const Unk_240d0d8&);
 
-class Unk_244ced8 {
+namespace nn {
+namespace nex {
+
+class _DDL_DataStoreChangeMetaParam {
 public:
-    Unk_244ced8(const Unk_244ced8& other);
-    virtual ~Unk_244ced8();
+    _DDL_DataStoreChangeMetaParam(const _DDL_DataStoreChangeMetaParam& other);
+    virtual ~_DDL_DataStoreChangeMetaParam();
 
     u8 field_8[0x200];
 };
-PKMN_SIZE_ASSERT(Unk_244ced8, 0x208);
+PKMN_SIZE_ASSERT(_DDL_DataStoreChangeMetaParam, 0x208);
 
-class Unk_158a0f0 : public Unk_244ced8 {
+}  // namespace nex
+}  // namespace nn
+
+class Unk_158a0f0 : public nn::nex::_DDL_DataStoreChangeMetaParam {
 public:
-    Unk_158a0f0(const Unk_158a0f0& other) : Unk_244ced8(other) {}
+    Unk_158a0f0(const Unk_158a0f0& other) : nn::nex::_DDL_DataStoreChangeMetaParam(other) {}
     virtual ~Unk_158a0f0();
 };
 
 // 0x7101598870
 template void std::vector<Unk_158a0f0, nn::nex::MemAllocator<Unk_158a0f0>>::__push_back_slow_path(const Unk_158a0f0&);
 
-class Unk_244ce58 {
+namespace nn {
+namespace nex {
+
+class _DDL_DataStoreChangeMetaParamV1 {
 public:
-    Unk_244ce58(const Unk_244ce58& other);
-    virtual ~Unk_244ce58();
+    _DDL_DataStoreChangeMetaParamV1(const _DDL_DataStoreChangeMetaParamV1& other);
+    virtual ~_DDL_DataStoreChangeMetaParamV1();
 
     u8 field_8[0xf0];
 };
-PKMN_SIZE_ASSERT(Unk_244ce58, 0xf8);
+PKMN_SIZE_ASSERT(_DDL_DataStoreChangeMetaParamV1, 0xf8);
 
-class Unk_158a2d0 : public Unk_244ce58 {
+}  // namespace nex
+}  // namespace nn
+
+class Unk_158a2d0 : public nn::nex::_DDL_DataStoreChangeMetaParamV1 {
 public:
-    Unk_158a2d0(const Unk_158a2d0& other) : Unk_244ce58(other) {}
+    Unk_158a2d0(const Unk_158a2d0& other) : nn::nex::_DDL_DataStoreChangeMetaParamV1(other) {}
     virtual ~Unk_158a2d0();
 };
 
