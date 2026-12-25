@@ -16,7 +16,7 @@ struct Unk_308750_Self;
 void Unk_308750(Unk_308750_Self* a0);
 void Unk_308eb0(void* a0);
 void Unk_308fa0(void* a0);
-void Unk_30a520(void* a0);
+void Unk_30a520(void* a0, u32 a1, f32 a2, f32 a3, f32 a4);
 void Unk_3191e0(void* a0);
 void Unk_32ee10(void* a0);
 void Unk_3338a0(void* a0);
@@ -26,7 +26,7 @@ void Unk_3463b0(void* a0, u64);
 void Unk_349ab0(void* a0, void*, u64, u64);
 void Unk_34e6e0(void* a0);
 void Unk_37e0e0(void* a0);
-void Unk_37e350(void* a0);
+void Unk_37e350(void* a0, u32 a1, s32 a2, s32 a3, s32 a4);
 void Unk_3862d0(void* a0);
 void Unk_3a44a0(void* a0);
 void Unk_3c2c30(void* a0);
@@ -91,8 +91,8 @@ void Unk_3098a0() {
 }
 
 // 0x710030a6e0
-void Unk_30a6e0(void* a0) {
-    Unk_37e350(a0);
+void Unk_30a6e0(void* a0, u32 a1, s32 a2, s32 a3, s32 a4) {
+    Unk_37e350(a0, a1, a2, a3, a4);
 }
 
 // 0x710030ad30
@@ -123,8 +123,8 @@ void Unk_30d8a0() {
 }
 
 // 0x710030f220
-void Unk_30f220(void* a0) {
-    Unk_30a520(a0);
+void Unk_30f220(void* a0, u32 a1, f32 a2, f32 a3, f32 a4) {
+    Unk_30a520(a0, a1, a2, a3, a4);
 }
 
 // 0x710030fd80

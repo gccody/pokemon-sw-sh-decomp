@@ -21,6 +21,7 @@
 // the two classes below it, are in Unk_NodeParentImpl.h: the executable has
 // one copy of each, with the first class of the instantiation (Unk_34ae50.cpp,
 // Unk_34d760.cpp).
+#include <string.h>
 #include <types.h>
 #include "Unk_KeyArray.h"
 #include "containers.h"
@@ -106,6 +107,8 @@ struct Unk_NodeArg35 {
     bool field_1c;
 };
 
+struct Unk_NodeKey;
+
 struct Unk_NodeA {
     virtual ~Unk_NodeA() {}
     virtual void vf2();  // adds a reference
@@ -130,7 +133,7 @@ struct Unk_NodeA {
     virtual void vf21(Unk_NodeArg19* a1);
     virtual void vf22(void* a1, void* a2, u32 a3);
     virtual void vf23(Unk_NodeArg23* a1);
-    virtual void vf24();
+    virtual void vf24(f32 a1, u32 a2, const Unk_NodeKey& a3, void* a4);
     virtual void vf25(void* a1, bool a2, f32 a3);
     virtual void vf26(f32 a1, void* a2, void* a3, bool a4);
     virtual void vf27(f32 a1, u32 a2, void* a3, void* a4);
@@ -159,7 +162,8 @@ struct Unk_NodeA {
     virtual void vf50();
     virtual void vf51();
     virtual void vf52();
-    virtual void vf53(u32 a1, u8 a2);
+    // Sets a property that is a whole number, and the bounds of its random part.
+    virtual void vf53(u32 prop, s32 value, s32 low, s32 high);
     virtual void vf54();
     virtual u32 vf55(u32 a1, bool a2, s32 a3);
     virtual void vf56();
@@ -169,7 +173,7 @@ struct Unk_NodeA {
     virtual void vf60();
     virtual bool vf61(u32 a1);
     virtual bool vf62(u32 a1);
-    virtual void vf63();
+    virtual void vf63(f32 a1, u32 a2, void* a3, void* a4);
     virtual void vf64();
     virtual u32 vf65(u8*& data);
     virtual void vf66();
@@ -270,13 +274,11 @@ struct Unk_PropBundle {
 
     T* FindProp(Id id) const {
         if (field_0 != nullptr) {
-            Id count = *reinterpret_cast<Id*>(field_0);
-            T* values = reinterpret_cast<T*>(
-                field_0 + ((sizeof(Id) + count * sizeof(Id) + 3) & ~3));
+            u32 count = *reinterpret_cast<Id*>(field_0);
             u32 i = 0;
             do {
                 if (reinterpret_cast<Id*>(field_0)[i + 1] == id)
-                    return values + i;
+                    return reinterpret_cast<T*>(field_0 + ValuesOffset(count)) + i;
                 i++;
             } while (i < count);
         }
@@ -287,6 +289,44 @@ struct Unk_PropBundle {
     T& GetProp(Id id, T& def) const {
         T* value = FindProp(id);
         return value != nullptr ? *value : def;
+    }
+
+    // Where the values of a set with `count` properties start.
+    static u32 ValuesOffset(u32 count) {
+        return (sizeof(Id) + count * sizeof(Id) + 3) & ~3;
+    }
+
+    // Adds a property the set doesn't have: null without memory.
+    T* AddProp(Id id) {
+        u32 count = field_0 != nullptr ? *reinterpret_cast<Id*>(field_0) : 0;
+        u32 offset = ValuesOffset(count + 1);
+        u8* data = static_cast<u8*>(Unk_PoolDefault::Alloc(offset + (count + 1) * sizeof(T)));
+        if (data == nullptr)
+            return nullptr;
+        if (field_0 != nullptr) {
+            memcpy(data + sizeof(Id), field_0 + sizeof(Id), count * sizeof(Id));
+            memcpy(data + offset, field_0 + ValuesOffset(count), count * sizeof(T));
+            Unk_3047c0(Unk_237e820, field_0);
+        }
+        reinterpret_cast<Id*>(data)[count + 1] = id;
+        *reinterpret_cast<Id*>(data) = static_cast<Id>(count + 1);
+        field_0 = data;
+        return reinterpret_cast<T*>(data + offset) + count;
+    }
+
+    // The property's value, added when the set doesn't have it: null without
+    // memory.
+    T* FindOrAddProp(Id id) {
+        T* value = FindProp(id);
+        if (value == nullptr)
+            value = AddProp(id);
+        return value;
+    }
+
+    void Term() {
+        if (field_0 != nullptr)
+            Unk_PoolDefault::Free(field_0);
+        field_0 = nullptr;
     }
 };
 
@@ -299,7 +339,8 @@ union Unk_PropValue {
 // A value of the sets with 16 bytes for each.
 struct Unk_PropValue16 {
     f32 field_0;
-    u8 _4[0xc];
+    u8 _4[4];
+    void* field_8;
 };
 
 // What says which instance of a node a value is for: 0x30 bytes.
@@ -649,7 +690,7 @@ void Unk_308aa0(void* self);
 void Unk_309380_call(Unk_309380* self);
 u32 Unk_30ae10(Unk_310160_T* self);
 void Unk_309110(Unk_310160_T* self, Unk_309110_Arg* arg);
-void Unk_30a6e0(void* self);
+void Unk_30a6e0(void* self, u32 prop, s32 value, s32 low, s32 high);
 void Unk_30a0c0(Unk_237c170* self, Unk_NodeArg19* a1);
 void Unk_30a210(Unk_237c170* self, Unk_NodeArg19* a1);
 void Unk_306630(u64 inst, Unk_237c170* owner, void* a2, u32 a3, u32 value, bool a5);

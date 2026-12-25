@@ -61,7 +61,7 @@ public:
     }
 
     void vf19(Unk_NodeArg19* a1) override;
-    void vf53(u32 a1, u8 a2) override;
+    void vf53(u32 prop, s32 value, s32 low, s32 high) override;
     u32 vf71(Unk_NodeArg71* a1) override;
     u32 p_vf1(Unk_2382098* child) override;  // slot 75, 0x710030f2c0: not written
     Unk_310160_T* vf76(void* a1, void* a2, void* a3, bool a4) override;
@@ -95,11 +95,11 @@ Unk_3476d0_Obj* Unk_30ef90(u32 id) {
 }
 
 // 0x710030f230
-void Unk_237cbc8::vf53(u32 a1, u8 a2) {
-    if (a1 == 0x12)
-        field_110.field_12 = a2;
+void Unk_237cbc8::vf53(u32 prop, s32 value, s32 low, s32 high) {
+    if (prop == 0x12)
+        field_110.field_12 = static_cast<u8>(value);
     else
-        Unk_30a6e0(this);
+        Unk_30a6e0(this, prop, value, low, high);
 }
 
 // 0x710030f260
