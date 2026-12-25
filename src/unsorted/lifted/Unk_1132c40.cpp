@@ -195,11 +195,13 @@ struct Unk_1132c40_Self_58 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1132c40_Self_58, field_48, 0x48);
-void Unk_1131da0(void*);
+struct Unk_11315f0 {
+    ~Unk_11315f0();
+};
 struct alignas(0x10) Unk_1132c40_E0 {
     ~Unk_1132c40_E0() {
         void* p11 = reinterpret_cast<void*>(this + 1);
-        Unk_1131da0(static_cast<u8*>(p11) - 0x300);
+        reinterpret_cast<Unk_11315f0*>(static_cast<u8*>(p11) - 0x300)->~Unk_11315f0();
     }
     u8 _0[0x300];
 };

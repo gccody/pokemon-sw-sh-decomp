@@ -189,7 +189,9 @@ u32 Unk_10619f0(Unk_27d1048_Object*);
 extern void* Unk_27d1048;
 bool Unk_126a460(void*, void*, void*);
 bool Unk_126ae80(void*);
-void Unk_126a7b0(void*, void*);
+struct Unk_126a7b0 {
+    Unk_126a7b0& operator=(const Unk_126a7b0& other);
+};
 
 // 0x71012683e0
 void Unk_12683e0(void* a0) {
@@ -333,7 +335,7 @@ bool Unk_126adb0(Unk_24284d0* a0, const Unk_126adb0_Arg& a1) {
         return true;
     }
     if (!Unk_126ae80(self->field_80)) {
-        Unk_126a7b0(self->field_80, const_cast<Unk_126adb0_Arg*>(&a1));
+        *reinterpret_cast<Unk_126a7b0*>(self->field_80) = reinterpret_cast<const Unk_126a7b0&>(a1);
     }
     return false;
 }
