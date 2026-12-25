@@ -41,10 +41,11 @@ PKMN_OFFSET_ASSERT(Unk_1498d90_Self_18, field_170, 0x170);
 void Unk_14991e0(void*);
 void Unk_687680(void*, void*);
 void Unk_687770(void*);
-void Unk_1499310(void*);
-void Unk_1499790(void*);
-void Unk_1499c10(void*);
-void Unk_149a090(void*);
+struct Unk_1499310_Self;
+void Unk_1499310(Unk_1499310_Self*);
+void Unk_1499790(Unk_1499310_Self*);
+void Unk_1499c10(Unk_1499310_Self*);
+void Unk_149a090(Unk_1499310_Self*);
 
 // 0x7101498d90
 bool Unk_1498d90(void* a0) {
@@ -78,10 +79,10 @@ bool Unk_1498d90(void* a0) {
         }
             // fallthrough
         case 3:
-            Unk_1499310(self);
-            Unk_1499790(self);
-            Unk_1499c10(self);
-            Unk_149a090(self);
+            Unk_1499310(reinterpret_cast<Unk_1499310_Self*>(self));
+            Unk_1499790(reinterpret_cast<Unk_1499310_Self*>(self));
+            Unk_1499c10(reinterpret_cast<Unk_1499310_Self*>(self));
+            Unk_149a090(reinterpret_cast<Unk_1499310_Self*>(self));
             ++self->field_1cd;
             // fallthrough
         case 4:

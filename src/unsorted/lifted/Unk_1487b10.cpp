@@ -2394,31 +2394,6 @@ void Unk_14a7830(void* a0) {
     Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self), false);
 }
 
-// 0x71014a8240
-void Unk_14a8240(void* a0, void* a1) {
-    Unk_14a8240_Self* self = static_cast<Unk_14a8240_Self*>(a0);
-    Unk_14a8240_Self_c8** p1_ = static_cast<Unk_14a8240_Self_c8**>(a1);
-    Unk_14a8240_Self_c8* p0 = *p1_;
-    if (p0 == nullptr) {
-        return;
-    }
-    if (self->field_c0 == nullptr) {
-        return;
-    }
-    reinterpret_cast<Unk_14a8240_Self_c8_48*>(&p0->field_48)->vf2();
-    Unk_14a8240_Self_c8* p1 = self->field_c8;
-    self->field_c8 = p0;
-    Unk_14a8240_Self_c8* p3;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_14a8240_Self_c8_48*>(&p1->field_48)->vf3();
-        Unk_14a8240_Self_c8* p2 = self->field_c8;
-        p3 = p2;
-    } else {
-        p3 = p0;
-    }
-    Unk_602930(p3, self->field_c0);
-}
-
 // 0x71014a8a10
 void Unk_14a8a10(void* a0) {
     Unk_14a8a10_Self* self = static_cast<Unk_14a8a10_Self*>(a0);
