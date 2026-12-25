@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_1225e60_Self;
 struct Unk_17e9010_Result;
@@ -190,7 +191,10 @@ struct Unk_c1c1c0_Self_78 {
 };
 PKMN_OFFSET_ASSERT(Unk_c1c1c0_Self_78, field_48, 0x48);
 extern u32 Unk_2771620;
-void Unk_13a4980(void*);
+struct Unk_13a4f20 {
+    Unk_13a4f20();
+    u64 _0[0x87];
+};
 void Unk_1225e60(Unk_1225e60_Self*, void*);
 void Unk_c1b030(void*, void*, void*);
 namespace nn {
@@ -216,7 +220,7 @@ struct Unk_2771620_Scope {
 
 // 0x7100c1c1c0
 Unk_23d99a8::Unk_23d99a8(void* a0) : Unk_23f5318() {
-    Unk_13a4980(field_88);
+    ::new (static_cast<void*>(field_88)) Unk_13a4f20();
     memset(field_4c0, 0, 0x14);
     Unk_1225e60(reinterpret_cast<Unk_1225e60_Self*>(field_88), a0);
     Unk_c1c1c0_Self_70* p0 = field_70;
