@@ -159,7 +159,8 @@ protected:
             Unk_Set(field_138, object);
         }
         field_1f0 = data;
-        field_210 = 0;
+        field_210 = false;
+        field_211 = false;
         field_218 = 0;
         field_220 = 0;
     }
@@ -171,7 +172,8 @@ public:
     u64 field_1f8;
     u32 field_200;
     u64 field_208;
-    u16 field_210;
+    bool field_210;
+    bool field_211;
     u64 field_218;
     u32 field_220;
     u64 field_228;

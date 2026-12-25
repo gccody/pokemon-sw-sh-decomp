@@ -241,3 +241,66 @@ bool Unk_16084e0(void*, nn::nex::ByteStream* s, Unk_2451a00* packet, size_t* siz
     }
     return true;
 }
+
+// 0x71016086a0: makes the options.
+bool Unk_16086a0(void* self, void* packet);
+
+// 0x7101608e90
+bool Unk_1608e90(void* self, Unk_2451a60* packet, nn::nex::ByteStream* s) {
+    if (packet->Unk_Type() == 7) {
+        Unk_15c8c60(s, *static_cast<nn::nex::Buffer*>(packet->field_138));
+        packet->field_218 = s->m_buffer->m_size;
+        return true;
+    }
+    u8 kind = packet->field_42.field_0;
+    if (!packet->field_cd) {
+        Unk_1608290_Header& header = reinterpret_cast<Unk_1608290_Header&>(packet->field_b0);
+        packet->field_cd = true;
+        header.field_4 = Unk_GetByte(packet->field_42);
+        header.field_5 = Unk_GetByte(packet->field_44);
+        header.field_6 = packet->field_60;
+        header.field_8 = packet->field_a1[0];
+        header.field_9 = packet->field_a4;
+        header.field_a = packet->field_68.field_8;
+        if (!Unk_16086a0(self, packet)) {
+            return false;
+        }
+    }
+    nn::nex::Buffer* data = static_cast<nn::nex::Buffer*>(packet->field_138);
+    bool coded = false;
+    u16 size = 0;
+    if (data != nullptr) {
+        Unk_1609560_Codec* codec = Unk_GetValue(Unk_27f3b38[kind]).field_30;
+        if (codec != nullptr) {
+            nn::nex::Buffer* buffer = new nn::nex::Buffer(data->m_size, 0);
+            codec->vf2(data, buffer);
+            data = buffer;
+            coded = true;
+        }
+        size = data->m_size;
+    }
+    Unk_WriteByte(s, 0xea);
+    Unk_WriteByte(s, 0xd0);
+    Unk_1608290_Header& header = reinterpret_cast<Unk_1608290_Header&>(packet->field_b0);
+    header.field_0 = 1;
+    header.field_1 = packet->field_d8.field_10.field_8;
+    header.field_2 = size;
+    if (!s->Write(&header, sizeof(header))) {
+        return false;
+    }
+    if (!Unk_WriteSignature(s, packet->field_48, 0x10)) {
+        return false;
+    }
+    size_t optionsSize = packet->field_d8.field_10.field_8;
+    if (optionsSize != 0 && !s->Write(packet->field_d8.field_10._10, optionsSize)) {
+        return false;
+    }
+    if (packet->field_138 != nullptr) {
+        Unk_15c8c60(s, *data);
+    }
+    packet->field_218 = s->m_buffer->m_size;
+    if (data != nullptr && coded) {
+        delete data;
+    }
+    return true;
+}
