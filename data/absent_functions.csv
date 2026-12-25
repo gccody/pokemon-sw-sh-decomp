@@ -113,7 +113,11 @@ _Z13SetNbCCDPairsPN5physx22PxSimulationStatisticsENS_14PxGeometryType4EnumES3_j,
 _Z15Unk_24e00f8_setPFvPKcE,"not in the executable: a stand-in for what the linker dropped that set PPFX's log callback static 0x71024e00f8 (lib/yebis/YEBIS_draft/src/ppfx.cpp); without a store LLVM folds the callback to null and Unk_417a30's test goes away"
 _Z15Unk_276ccc0_addv,not in the executable: a stand-in for the function the linker dropped that changed SiCore's static counter 0x710276ccc0 (lib/yebis/sisdk/3.0/SDK/Core/Libsrc/SiCore/Source/Unk_4cad50.cpp); the static initialiser 0x71004cadf0 only keeps the counter's store with one
 _Z15Unk_276ce30_getb,"not in the executable: a stand-in for what the linker dropped that read the two static versions 0x710276ce30 and 0x710276ce40 (lib/yebis/sisdk/3.0/SDK/Core/Libsrc/SiGfx/Source/Unk_4cbc40.cpp); without a reader the compiler drops the variables and the static initialiser's stores"
+_Z15Unk_609420_SortPvS_,part of 0x7100609420 (inlined there) which isn't written yet
+_Z15Unk_6264e0_SortPvS_,part of 0x71006264e0 (inlined there) which isn't written yet
+_Z15Unk_e4c670_SortPPvS0_RK13__Float32x4_t,part of 0x7100e4c670 (inlined there) which isn't written yet
 _Z16PxInitExtensionsRN5physx9PxPhysicsEPNS_5PxPvdE,"PhysX: not in the executable (inlined into every caller, or unreferenced and dropped by the linker)"
+_Z16Unk_1207ed0_SortPP11Unk_1134fa0S1_,part of 0x7101207ed0 (inlined there) which isn't written yet
 _Z16getPxScene_FlagsPKN5physx7PxSceneE,"PhysX: not in the executable (inlined into every caller, or unreferenced and dropped by the linker)"
 _Z17GetNbTriggerPairsPKN5physx22PxSimulationStatisticsENS_14PxGeometryType4EnumES4_,"PhysX: not in the executable (inlined into every caller, or unreferenced and dropped by the linker)"
 _Z17PxCloseExtensionsv,"PhysX: not in the executable (inlined into every caller, or unreferenced and dropped by the linker)"
