@@ -1,75 +1,10 @@
 // Scope: common
 // Reading the entries of a code book out of a bit stream into one or two outputs: the variants by
 // output, by values in an entry and by the format of the leaves. Placeholder names.
+#include "Unk_40b690.h"
 #include <arm_neon.h>
 #include <types.h>
 
-// Where a code book's values go: field_34 + (value & field_38) * field_3c, the values in one entry
-// field_50 bits apart. The vectors at the start are the same for four values.
-struct Unk_40b690_Params {
-    int32x4_t field_0;
-    int32x4_t field_10;
-    int32x4_t field_20;
-    s32 field_30;
-    s32 field_34;
-    s32 field_38;
-    s32 field_3c;
-    u8 _40[0x10];
-    u8 field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_40b690_Params, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_40b690_Params, field_50, 0x50);
-
-struct Unk_40b690_Table {
-    const s16* field_0;  // by the next bits: the entry (negative) or where its tree starts
-    const u8* field_8;   // by the next bits: how many of them count
-    const Unk_40b690_Params* field_10;
-    u16 field_18;  // mask of the next bits
-    u8 _1a[0x2];
-    u8 field_1c;  // the longest code
-};
-PKMN_OFFSET_ASSERT(Unk_40b690_Table, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_40b690_Table, field_1c, 0x1c);
-
-struct Unk_40b690_Bits {
-    const u32* field_0;
-    u8 field_8;   // bits of *field_0 already read
-    s32 field_c;  // words left
-
-    u64 Peek() const { return *reinterpret_cast<const u64*>(field_0) >> field_8; }
-    void Skip(s32 n) {
-        s32 bits = field_8 + n;
-        field_8 = bits & 0x1f;
-        field_c -= bits >> 5;
-        field_0 += bits >> 5;
-    }
-};
-PKMN_SIZE_ASSERT(Unk_40b690_Bits, 0x10);
-
-// One entry. A tree's leaves are the entry itself or, if Wide, an index into the u16 after it.
-template <bool Wide>
-inline s32 Unk_40b690_Decode(const Unk_40b690_Table* t, u64& acc, s32& length) {
-    u32 i = acc & t->field_18;
-    s16 e = t->field_0[i];
-    u32 n = t->field_8[i];
-    acc >>= n;
-    u32 r;
-    if (e < 0) {
-        r = static_cast<u16>(e) & 0x7fff;
-    } else {
-        const s8* p = reinterpret_cast<const s8*>(t->field_0 + static_cast<u16>(e));
-        s8 v = 0;
-        do {
-            p += static_cast<u8>(v) * 2;
-            v = p[acc & 1];
-            acc >>= 1;
-            ++n;
-        } while (v >= 0);
-        r = Wide ? reinterpret_cast<const u16*>(p)[v & 0x7f] : v & 0x7f;
-    }
-    length = n;
-    return r;
-}
 template <bool Wide>
 inline s32 Unk_40ba60_Decode(const Unk_40b690_Table* t, u64& acc, s32& left) {
     s32 n;
@@ -147,7 +82,7 @@ inline __attribute__((always_inline)) void Unk_40b690_Read(const Unk_40b690_Tabl
     u64 acc = 0;
     while (!out.Done()) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && !out.Done()) {
             s32 n;
@@ -169,7 +104,7 @@ inline __attribute__((always_inline)) void Unk_40bc70_Read(const Unk_40b690_Tabl
     u64 acc = 0;
     while (end != out.Last()) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && end != out.Last()) {
             s32 n;
@@ -313,7 +248,7 @@ static void Unk_40bb40_Read(const Unk_40b690_Table* t,
     u64 acc = 0;
     while (!out.Done()) {
         acc |= b->Peek();
-        const s32 bits = 64 - b->field_8;
+        const s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (!out.Done() && left >= max) {
             s32 n;
@@ -358,7 +293,7 @@ void Unk_40b930(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             const int32x4_t v = vaddq_s32(
@@ -390,7 +325,7 @@ void Unk_40b7a0(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             s32 x = Unk_40ba60_Decode<false>(t, acc, left);
@@ -420,7 +355,7 @@ void Unk_40bda0(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             const int32x4_t v0 = vaddq_s32(
@@ -460,7 +395,7 @@ void Unk_40bf50(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             const s32 x = Unk_40ba60_Decode<false>(t, acc, left);
@@ -490,7 +425,7 @@ void Unk_40c360(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             const int32x4_t v = vaddq_s32(
@@ -522,7 +457,7 @@ void Unk_40c1c0(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             s32 x = Unk_40ba60_Decode<true>(t, acc, left);
@@ -552,7 +487,7 @@ void Unk_40c7d0(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             const int32x4_t v0 = vaddq_s32(
@@ -592,7 +527,7 @@ void Unk_40c990(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             const s32 x = Unk_40ba60_Decode<true>(t, acc, left);
@@ -615,7 +550,7 @@ void Unk_40ba60(const Unk_40b690_Table* t, s32* const*, s32 i, Unk_40b690_Bits* 
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             Unk_40ba60_Decode<false>(t, acc, left);
@@ -632,7 +567,7 @@ void Unk_40c490(const Unk_40b690_Table* t, s32* const*, s32 i, Unk_40b690_Bits* 
     u64 acc = 0;
     while (i < end) {
         acc |= b->Peek();
-        s32 bits = 64 - b->field_8;
+        s32 bits = 64 - b->headbit;
         s32 left = bits;
         while (left >= max && i < end) {
             Unk_40ba60_Decode<true>(t, acc, left);
@@ -640,4 +575,25 @@ void Unk_40c490(const Unk_40b690_Table* t, s32* const*, s32 i, Unk_40b690_Bits* 
         }
         b->Skip(bits - left);
     }
+}
+
+extern u32 Unk_238aa70[];  // masks of 0 to 32 bits
+
+// One entry (Tremor's vorbis_book_decode).
+// 0x710040b570
+s32 vorbis_book_decode(const Unk_40b690_Table* book, Unk_40b690_Bits* b) {
+    u32 mask = Unk_238aa70[24];
+    u64 acc = static_cast<s32>(mask & b->Peek());
+    s32 length = 0;
+    s32 entry = 0;
+    switch (book->dec_type) {
+        case 1:
+            entry = Unk_40b690_Decode<false>(book, acc, length);
+            break;
+        case 2:
+            entry = Unk_40b690_Decode<true>(book, acc, length);
+            break;
+    }
+    b->Skip(length);
+    return entry;
 }

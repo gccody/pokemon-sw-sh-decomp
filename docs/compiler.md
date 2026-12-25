@@ -2117,11 +2117,38 @@ shape.
 | Candidate | Found? | Usable as a corpus? |
 |---|---|---|
 | **TLSF** | `tlsf_create: Pool size must be at least %d bytes.` (`0x71003049d0`) | **Yes**, see below |
-| libvorbis | The float window tables `vwin256` to `vwin4096` of `window.c` are in `.data`, all used by `0x7100406560` | No. That function and the rest of the decoder are Wwise's own rewrite: libvorbis + libogg compiled with clang 6.0.1/7.0.1 at `-O2`/`-O3`/`-Os` give 0 hits, and the closest functions have similarity < 0.4. The fixed-point Tremor tables aren't present. |
+| libvorbis | The float window tables `vwin256` to `vwin4096` of `window.c` are in `.data`, all used by `0x7100406560` | No: libvorbis + libogg compiled with clang 6.0.1/7.0.1 at `-O2`/`-O3`/`-Os` give 0 hits, and the closest functions have similarity < 0.4. The decoder is Xiph's Tremor with libvorbis's float windows, see "Tremor" below. |
 | libopus | No | Opus goes through the SDK's `nn::codec::HardwareOpusDecoder` (imported). `AK::OpusDecodingThread` is the thread that drives it. |
 | Kiss FFT | `kiss fft usage error: improper alloc` | Not Wwise: it's referenced from game code (`0x710078e07c`), and upstream `kiss_fft.c`/`kiss_fftr.c` give 0 hits there. |
 | zlib, CRC-32, MurmurHash3, xxHash32 | No strings, no CRC-32 table, no `movz`/`movk` of their constants in the Wwise range | |
 | FNV-1 | The 32-bit prime and offset basis (`0x01000193`, `0x811c9dc5`) are built 14 and 12 times | No. Wwise's ID hashing, a few instructions with no library code around it. |
+
+### Tremor
+
+Wwise's Vorbis decoder (`0x7100406560`-`0x710040f550`) is made from Xiph's
+**Tremor**, its `lowmem` branch: the same functions in the same order
+(`mdct.c`, `info.c`, `floor1.c`, `codebook.c`, `mapping0.c`, `res012.c`), the
+same structures with the per-packet state in `vorbis_dsp_state`, and
+`lowmem`'s decode tables. No upstream file compiles to the executable's code as
+published. Written on upstream's structure with these changes, the functions
+match:
+
+- The bit reader reads 64 bits at a word address and masks them with a table.
+  Reads of a constant number of bits are inlined with the number already folded
+  in (a template or macro: a plain inline function gives other code).
+- The setup header is a short form without the fields a sound engine doesn't
+  need: a floor has no type, a mode no window and transform types, and code
+  books are numbers into a table in the executable. Counts and book numbers are
+  bytes, and the checks on the values are fewer.
+- The setup's arrays are cut from one block of memory, so nothing is freed on
+  an error, and the working memory is one buffer for all decoders.
+- Coupling is done four values at a time with NEON, the floor curve multiplies
+  by a float table (the values of `FLOOR_fromdB_LOOKUP` times 65536, rounded),
+  and the windows are libvorbis's (`vwin256` to `vwin4096`).
+
+`lib/wwise/tremor` has those functions under Tremor's own names and license
+(`COPYING`, BSD-style); its `README.md` lists what comes from which file. It
+is built with Wwise's settings.
 
 ### TLSF corpus
 
