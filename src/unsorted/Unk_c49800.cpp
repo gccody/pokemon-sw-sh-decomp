@@ -36,8 +36,11 @@ static inline const char* Unk_c49800_Chars(const Unk_5e7640_String& string) {
     return string.m_ptr ? string.m_ptr->field_60 : Unk_236d888;
 }
 
+// A parameter that nothing sets: an empty class.
+struct Unk_c49800_Tag {};
+
 // 0x7100c49800
-u64 Unk_c49800(void*, u64 name) {
+u64 Unk_c49800(Unk_c49800_Tag, u64 name) {
     const Unk_5cfaf0_Name text = Unk_c49800_Text(name);
     Unk_12b1550_Parts parts{Unk_12b1550_Name("b")};
     parts = parts.Sub(Unk_c49800_Chars(Unk_5e7640_String(text.field_8)));
