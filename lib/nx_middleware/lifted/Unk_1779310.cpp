@@ -551,7 +551,7 @@ void Unk_1781680(void* a0) {
 }
 
 // 0x7101781870
-Unk_1781870_Self_0* Unk_1781870(void* a0, u32 a1, u64 a2, u16 a3) {
+Unk_1781870_Self_0* Unk_1781870(void* a0, u32 a1, u32 a2, u16 a3) {
     Unk_1781870_Self_0** self = static_cast<Unk_1781870_Self_0**>(a0);
     Unk_1781870_Self_0* p0 = *self;
     u64 v0 = (static_cast<u64>(a1) & 0xffffffffffff | static_cast<u64>(static_cast<u16>(a2)) << 0x30) & 0xffff0000ffffffff | static_cast<u64>(static_cast<u16>(static_cast<u64>(a3))) << 0x20;
