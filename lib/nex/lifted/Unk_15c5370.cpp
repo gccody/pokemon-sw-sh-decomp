@@ -331,7 +331,13 @@ extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_15b9390(void*);
-bool Unk_15cb8d0(void*, void*);
+namespace nn { namespace nex {
+class Job;
+class Scheduler {
+public:
+    bool Unk_15cb8d0(Job* job);
+};
+} }
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 void Unk_15bfdb0();
 nn::nex::Core* Unk_15b6dc0(u64);
@@ -454,7 +460,7 @@ Unk_15cafb0_Self_80* Unk_15cafb0(void* a0) {
     } else {
         p3 = nullptr;
     }
-    if (!Unk_15cb8d0(p3, self->field_80)) {
+    if (!static_cast<nn::nex::Scheduler*>(p3)->Unk_15cb8d0(reinterpret_cast<nn::nex::Job*>(self->field_80))) {
         Unk_15cafb0_Self_80* p4 = self->field_80;
         p4->field_40 = 5;
         u64 v0 = p4->field_28;

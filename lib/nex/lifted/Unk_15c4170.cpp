@@ -10,6 +10,7 @@ struct Unk_27f9810_t;
 namespace nn { namespace crypto { namespace detail { struct Md5Impl; } } }
 namespace nn { namespace nex { struct Buffer; } }
 namespace nn { namespace nex { struct Key; } }
+namespace nn { namespace nex { class Job { public: bool Unk_15ce010(u32); }; } }
 // A result code: success when it isn't negative. It tests as a pointer to an empty member function.
 struct Unk_ResultCode {
     typedef void (Unk_ResultCode::*SafeBool)() const;
@@ -113,7 +114,7 @@ struct Unk_15d3370_Local28 {
 PKMN_OFFSET_ASSERT(Unk_15d3370_Local28, field_0, 0x0);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 extern "C" unsigned long strlen(const char*);
 bool Unk_15c5fd0(Unk_27f9810_t*, u64, const nn::nex::Buffer&, nn::nex::Key*);
 void Unk_15b9390(void*);
@@ -222,7 +223,7 @@ bool Unk_15c5f00(Unk_27f9810_t* a0, u64 a1, const char* a2, nn::nex::Key* a3) {
     u64 v0 = Unk_244f8e0;
     l0.field_10 = (&l0)->Unk_15c7e10(v0);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(&l0) + 0x31) = 0;
-    Unk_15c3ee0(reinterpret_cast<u64>(&l0), const_cast<char*>(a2), strlen(a2), static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&l0), const_cast<char*>(a2), strlen(a2), static_cast<u64>(-1));
     bool r0 = Unk_15c5fd0(a0, a1, l0, a3);
     Unk_15b9390(reinterpret_cast<void*>(l0.field_10));
     return r0;
@@ -254,8 +255,8 @@ u32 Unk_15c6c50(void* a0, void* a1) {
 }
 
 // 0x71015ce010
-bool Unk_15ce010(void* a0, u32 a1) {
-    Unk_15ce010_Self* self = static_cast<Unk_15ce010_Self*>(a0);
+bool nn::nex::Job::Unk_15ce010(u32 a1) {
+    Unk_15ce010_Self* self = reinterpret_cast<Unk_15ce010_Self*>(this);
     u8 l0;
     l0 = 0;
     if (Unk_15ca6e0(a1 != 0, a1, false, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_15ce000_call)), reinterpret_cast<u64>(self), &l0)) {

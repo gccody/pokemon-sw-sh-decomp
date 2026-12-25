@@ -38,7 +38,7 @@ struct Unk_244f8e8 {
     virtual void vf1();
     Unk_244f8e8() {}
 };
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 extern "C" unsigned long strlen(const char*);
 void Unk_15c61e0(Unk_27f9810_t*, u64, const nn::nex::Buffer&, const nn::nex::Key&);
 void Unk_15b9390(void*);
@@ -58,7 +58,7 @@ void Unk_15c6100(Unk_27f9810_t* a0, u64 a1, const char* a2, const nn::nex::Key& 
     l0.field_30 = false;
     l0.field_10 = (&l0)->Unk_15c7e10(v0);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(&l0) + 0x31) = 0;
-    Unk_15c3ee0(reinterpret_cast<u64>(&l0), const_cast<char*>(a2), strlen(a2), static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&l0), const_cast<char*>(a2), strlen(a2), static_cast<u64>(-1));
     Unk_15c61e0(a0, a1, l0, a3);
     u64 v1 = l0.field_10;
     new (&l0) Unk_244f8e8;

@@ -402,7 +402,7 @@ extern "C" void* malloc(unsigned long);
 extern Unk_27f9000_Data Unk_27f9000 __attribute__((visibility("hidden")));
 extern Unk_27f9610_Data Unk_27f9610 __attribute__((visibility("hidden")));
 u64 Unk_15de370(void*);
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 
 // 0x7101625e20
 void Unk_1625e20(void* a0) {
@@ -738,5 +738,5 @@ void Unk_162d790_write(nn::nex::ByteStream* a0, const nn::nex::Buffer& a1) {
     u64 v1 = reinterpret_cast<Unk_162d790_Arg1*>(const_cast<nn::nex::Buffer*>(&a1))->field_28;
     u64 v2 = reinterpret_cast<Unk_162d790_Arg1*>(const_cast<nn::nex::Buffer*>(&a1))->field_10;
     u64 v3 = reinterpret_cast<Unk_162d790_Arg1*>(const_cast<nn::nex::Buffer*>(&a1))->field_18;
-    Unk_15c3ee0(r0, reinterpret_cast<void*>(v2 + v1), v3, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(r0), reinterpret_cast<void*>(v2 + v1), v3, static_cast<u64>(-1));
 }

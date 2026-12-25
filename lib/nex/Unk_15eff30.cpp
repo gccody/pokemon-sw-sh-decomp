@@ -113,7 +113,7 @@ extern s64 Unk_27f3570;  // now
 // Moves where a buffer's data starts, its end kept.
 void Unk_15c81e0(void* buffer, u64 offset);
 // Writes into a buffer at a position (-1: its end).
-bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
+bool Unk_15c3ee0(nn::nex::Buffer* buffer, void* data, u64 size, u64 pos);
 bool Unk_15c8ad0(void* stream, u64 data, u64 size);
 // Unk_15c64b0_Md5Context's, out of line.
 void Unk_15c6470(void* context);
@@ -124,7 +124,7 @@ void Unk_15ef980(void* digest, u32 kind, u64 key, u64 keySize, u64 header, u64 d
 void Unk_15c8c60(ByteStream* stream, const Buffer& buffer);
 
 inline void Unk_Append(Buffer* buffer, const void* data, size_t size) {
-    Unk_15c3ee0(reinterpret_cast<u64>(buffer), const_cast<void*>(data), size, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(buffer), const_cast<void*>(data), size, static_cast<u64>(-1));
 }
 // Little-endian.
 template <class T>

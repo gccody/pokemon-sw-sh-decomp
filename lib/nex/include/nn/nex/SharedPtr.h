@@ -82,6 +82,13 @@ public:
         return *this;
     }
 
+    // Without an object again (likewise).
+    void Unk_Reset() {
+        if (m_counter != nullptr) {
+            Release();
+            m_counter = nullptr;
+        }
+    }
     // The object (an inline helper; the names here aren't the executable's).
     T* Unk_Get() const {
         return m_counter != nullptr

@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+namespace nn { namespace nex { class Buffer; } }
 
 namespace nn { namespace nex { struct SecurityContext; } }
 namespace nn { namespace nex { template <typename> struct ThreadVariable; } }
@@ -29,7 +30,7 @@ PKMN_OFFSET_ASSERT(Unk_244fca8, field_8, 0x8);
 template <> struct nn::nex::ThreadVariable<nn::nex::qList<nn::nex::SecurityContext>> {
     ~ThreadVariable();
 };
-void Unk_15c3ee0(u64, void*, u64, u64);
+void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
 
 // 0x71015c8350
 u64 Unk_15c8350(u64 a0, void* a1) {
@@ -37,7 +38,7 @@ u64 Unk_15c8350(u64 a0, void* a1) {
     u64 v0 = p1_->field_28;
     u64 v1 = p1_->field_10;
     u64 v2 = p1_->field_18;
-    Unk_15c3ee0(a0, reinterpret_cast<void*>(v1 + v0), v2, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(a0), reinterpret_cast<void*>(v1 + v0), v2, static_cast<u64>(-1));
     return a0;
 }
 

@@ -15,6 +15,7 @@
 
 #include "Unk_1580450.h"
 #include "Unk_163bcc0.h"
+#include "Unk_244f928.h"
 #include "Unk_StationURL.h"
 
 // 0x71015bbbe0: a result that isn't one yet.
@@ -40,37 +41,6 @@ u32 Unk_15beb70(void* time);
 inline u32 Unk_Remaining(Unk_Time time) { return Unk_15beb70(&time); }
 // 0x7101643830: connects a stream.
 bool Unk_1643830(void* manager, void* context, void* url, u64 a3, u32 timeout, u64 a5);
-
-// N2nn3nex11CallContextE (vtable 0x710244f928): a call and its result.
-class Unk_244f928 : public nn::nex::RefCountedObject {
-public:
-    Unk_244f928()
-        : field_10(0), m_state(0), m_callId(0), field_50(nullptr), field_38(0),
-          field_40(0), field_48(0), m_result(0x80010001), field_70(0), field_78(0), field_80(0),
-          field_88(0) {}
-    ~Unk_244f928() override;
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-
-    u32 field_10;
-    u32 m_state;  // 2: the call succeeded
-    u32 m_callId;
-    std::list<std::pair<void*, void*>, nn::nex::MemAllocator<std::pair<void*, void*>>> m_callbacks;
-    u64 field_38;
-    u64 field_40;
-    u64 field_48;
-    void* field_50;
-    Unk_15bbc10 m_result;
-    u64 field_70;
-    u32 field_78;
-    u64 field_80;
-    u64 field_88;
-};
-PKMN_OFFSET_ASSERT(Unk_244f928, m_state, 0x14);
-PKMN_OFFSET_ASSERT(Unk_244f928, m_callbacks, 0x20);
-PKMN_OFFSET_ASSERT(Unk_244f928, m_result, 0x58);
-PKMN_SIZE_ASSERT(Unk_244f928, 0x90);
 
 // 0x7101641ea0's last part (0x71015d8af0): finds a host's address.
 class Unk_2450a40 {
@@ -370,7 +340,7 @@ u64 Unk_15bca70(const nn::nex::String* self);
 // 0x71015bc5d0: whether the two texts are equal.
 bool Unk_15bc5d0(const char* a, const char* b);
 // 0x71015c9c60: starts the call's context again.
-void Unk_15c9c60(void* context);
+bool Unk_15c9c60(void* context);
 // 0x71015ce0f0: the job's state.
 void Unk_15ce0f0(u64 job, u32 state);
 // 0x71015cc0b0: the step to run once the call is done.

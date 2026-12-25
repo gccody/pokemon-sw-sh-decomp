@@ -9,6 +9,6 @@ struct Unk_15ea7c0_S0 {
 Unk_15ea7c0_S0 Unk_15ea440(void*, u64, u64);
 
 // 0x71015ea7c0
-void Unk_15ea7c0(void* a0, u64 a1) {
-    Unk_15ea7c0_S0 l0 = Unk_15ea440(a0, reinterpret_cast<u64>("upnp"), a1 & 1);
+void Unk_15ea7c0(void* a0, bool a1) {
+    Unk_15ea7c0_S0 l0 = Unk_15ea440(a0, reinterpret_cast<u64>("upnp"), a1);
 }

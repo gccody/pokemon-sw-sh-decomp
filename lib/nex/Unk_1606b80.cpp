@@ -99,7 +99,7 @@ bool Unk_1606b80(void*, nn::nex::ByteStream* s, Unk_2451a00* packet, size_t* end
         if (left < pos) {
             return false;
         }
-        if (Unk_15c3ee0(reinterpret_cast<u64>(data), buffer->GetData() + pos, left - pos, static_cast<u64>(-1))) {
+        if (Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(data), buffer->GetData() + pos, left - pos, static_cast<u64>(-1))) {
             if (static_cast<nn::nex::Buffer*>(packet->field_138)->m_size != 0) {
                 Unk_1609560_Codec* codec = Unk_GetValue(Unk_27f3b38[kind]).field_30;
                 if (codec != nullptr) {

@@ -30,6 +30,13 @@ class PluginObject : public RootObject {};
 // N2nn3nex17ChecksumAlgorithmE
 class ChecksumAlgorithm : public PluginObject {
 public:
+    // 0x71015c4620: appends the buffer's checksum to it.
+    bool Unk_15c4620(Buffer* buffer);
+    // 0x71015c47c0: whether the buffer ends with its checksum, which it takes off.
+    bool Unk_15c47c0(Buffer* buffer);
+    // 0x71015c4b80: the key that hashing the bytes `iterations` times gives.
+    Key Unk_15c4b80(const Buffer& in, u32 iterations);
+
     u64 field_8;
     u8 field_10;
 };

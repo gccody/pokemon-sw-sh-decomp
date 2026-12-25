@@ -9,7 +9,7 @@
 #include "Unk_2451a60.h"
 
 // 0x71015c3ee0: appends bytes to a buffer.
-bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
+bool Unk_15c3ee0(nn::nex::Buffer* buffer, void* data, u64 size, u64 pos);
 
 // A buffer as these functions read it: only its bytes' stores are followed by
 // its members' loads.
@@ -124,13 +124,13 @@ void Unk_15c8c60(nn::nex::ByteStream* s, const nn::nex::Buffer& buffer);
 inline void Unk_WriteByte(nn::nex::ByteStream* s, u8 value) {
     u8 b[8];
     b[0] = value;
-    Unk_15c3ee0(reinterpret_cast<u64>(s->m_buffer), b, 1, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(s->m_buffer), b, 1, static_cast<u64>(-1));
 }
 inline void Unk_WriteBytes(nn::nex::ByteStream* s, u32 value) {
     u8 b[8];
     b[0] = value;
     b[1] = value >> 8;
-    Unk_15c3ee0(reinterpret_cast<u64>(s->m_buffer), b, 2, static_cast<u64>(-1));
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(s->m_buffer), b, 2, static_cast<u64>(-1));
 }
 // A signature, or as many zeros.
 inline bool Unk_WriteSignature(nn::nex::ByteStream* s, const Unk_2451a00_Signature& signature, u32 size) {

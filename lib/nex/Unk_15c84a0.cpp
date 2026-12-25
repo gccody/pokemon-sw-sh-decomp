@@ -7,7 +7,7 @@
 
 // 0x71015c3ee0: writes `size` bytes at `data` into the buffer at `pos` (-1:
 // its end).
-bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
+bool Unk_15c3ee0(nn::nex::Buffer* buffer, void* data, u64 size, u64 pos);
 // 0x71015b9390: frees a block of NEX's allocator.
 void Unk_15b9390(void* p);
 // 0x71015bca80: makes room for `size` characters in the string.
@@ -69,7 +69,7 @@ inline u8 Checksum(const u8* data, size_t size, u8 seed) {
 // apart for the tail pointer and adds the word's bytes in another order.
 void Buffer::Unk_15c84a0(u8 seed) {
     u8 sum = Checksum(GetData(), m_size, seed);
-    Unk_15c3ee0(reinterpret_cast<u64>(this), &sum, 1, ~0ull);
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(this), &sum, 1, ~0ull);
 }
 
 // 0x71015c85d0
@@ -151,7 +151,7 @@ using nn::nex::ByteStream;
 
 // 0x71015c8ad0
 bool Unk_15c8ad0(void* stream, u64 data, u64 size) {
-    Unk_15c3ee0(reinterpret_cast<u64>(static_cast<ByteStream*>(stream)->m_buffer),
+    Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(static_cast<ByteStream*>(stream)->m_buffer),
                 reinterpret_cast<void*>(data), size, ~0ull);
     return true;
 }

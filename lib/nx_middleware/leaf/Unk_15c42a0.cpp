@@ -173,11 +173,13 @@ void Unk_15caa30_set(Unk_15caa30* self, u32 value) {
     self->field_10 = self->field_10 | value;
 }
 
-void Unk_15cb150(void*);
+struct Unk_15c90e0_Registry {
+    void Unk_15cb150();
+};
 
 // 0x71015cb140
 void Unk_15cb140_call(void* self) {
-    Unk_15cb150(self);
+    static_cast<Unk_15c90e0_Registry*>(self)->Unk_15cb150();
 }
 
 struct Unk_15cc220 {
@@ -194,11 +196,18 @@ void Unk_15cc220_set(Unk_15cc220* self) {
     self->field_20 = 0;
 }
 
-void Unk_15ce010(void*, u32);
+namespace nn {
+namespace nex {
+class Job {
+public:
+    bool Unk_15ce010(u32 timeout);
+};
+}  // namespace nex
+}  // namespace nn
 
 // 0x71015ce000
 void Unk_15ce000_call(void* self, u32 value) {
-    Unk_15ce010(self, value);
+    static_cast<nn::nex::Job*>(self)->Unk_15ce010(value);
 }
 
 struct Unk_15ce600 {

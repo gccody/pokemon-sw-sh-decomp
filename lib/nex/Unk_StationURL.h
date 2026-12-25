@@ -13,6 +13,8 @@ public:
     StationURL();
     // 0x71015e9780
     explicit StationURL(const char* text);
+    // 0x71015e9870
+    StationURL(const StationURL& other);
     // 0x71015e9a40
     ~StationURL() override;
     // 0x71015e47e0

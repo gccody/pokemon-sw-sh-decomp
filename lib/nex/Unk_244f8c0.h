@@ -18,10 +18,10 @@ struct Unk_15c7560;
 void Unk_15c7560_set(Unk_15c7560* self);
 
 // A stream over a buffer, its own or the caller's.
-struct Unk_244f8c0 {
+struct Unk_244f8c0 : nn::nex::RootObject {
     Unk_244f8c0();
     Unk_244f8c0(void* buffer);
-    ~Unk_244f8c0();
+    ~Unk_244f8c0() override;
 
     // How many bits are left.
     bool Unk_HasMore() const { return field_28 != field_18 * 8 + (7 - field_20); }
@@ -34,7 +34,6 @@ struct Unk_244f8c0 {
         Unk_15c7bc0(this, const_cast<T*>(&value), sizeof(T), 1);
     }
 
-    u64 _0;
     bool field_8;  // it failed
     nn::nex::Buffer* field_10;
     u64 field_18;  // the byte and the bit it's at

@@ -212,6 +212,43 @@ inline void Scheduler::Unk_Put(Job* job) {
     }
 }
 
+inline Scheduler::JobChain::Iterator Unk_Find(Scheduler::JobChain& jobs, Job* job) {
+    Scheduler::JobChain::Iterator it = Scheduler::JobChain::Find(jobs.Begin(), jobs.End(), job);
+    return it;
+}
+
+// NON_MATCHING: the blocks that move the second chain's ends come where they're skipped, not after
+// the function's others.
+// 0x71015cb8d0
+bool Scheduler::Unk_15cb8d0(Job* job) {
+    Unk_ScopedLock lock(field_78);
+    Unk_ScopedLock jobLock(m_jobLock);
+    WaitingJobs::iterator it = m_waiting.begin();
+    while (it != m_waiting.end() && it->second != job) {
+        ++it;
+    }
+    if (it != m_waiting.end()) {
+        m_waiting.erase(it);
+        Unk_15bbef0_signal(&m_condition);
+    } else {
+        JobChain::Iterator ready = Unk_Find(field_108, job);
+        if (ready != field_108.End()) {
+            field_108.Erase(ready);
+        } else {
+            JobChain::Iterator other = Unk_Find(field_130, job);
+            if (other != field_130.End()) {
+                field_130.Erase(other);
+            } else if (field_8 == reinterpret_cast<u64>(job)) {
+                field_10 = false;
+            } else {
+                return false;
+            }
+        }
+    }
+    job->Release();
+    return true;
+}
+
 // NON_MATCHING: the job that's released is in the other of the loop's two registers that hold it.
 // 0x71015d0710
 bool Scheduler::Unk_15d0710(const Unk_Time& now) {

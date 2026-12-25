@@ -12,6 +12,7 @@
 #include <cstring>
 
 #include <nn/nex/ByteStream.h>
+#include <nn/nex/CriticalSection.h>
 #include <nn/nex/RefCountedObject.h>
 #include <nn/nex/qVector.h>
 
@@ -66,32 +67,9 @@ PKMN_OFFSET_ASSERT(Unk_15c64b0_Md5Context, m_done, 0x70);
 
 // 0x71015c3ee0: writes `size` bytes at `data` into the buffer at `pos` (-1:
 // its end).
-bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
+bool Unk_15c3ee0(nn::nex::Buffer* buffer, void* data, u64 size, u64 pos);
 // 0x71015c4e00: copies another buffer.
 void Unk_15c4e00(nn::nex::Buffer* self, const nn::nex::Buffer& other);
-
-namespace nn {
-namespace nex {
-
-// N2nn3nex15CriticalSectionE (its destructor's vtable, 0x71015b9300's): the
-// lock the RC4 encryption takes (slot 2 enters it, slot 4 leaves it). Only
-// what this code uses; nn/nex/InstanceTable.h declares it too.
-class CriticalSection {
-public:
-    // 0x71015b78f0
-    CriticalSection(u32 arg, bool recursive);
-    // 0x71015b9300
-    virtual ~CriticalSection();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-
-    u8 _8[0x40];
-};
-PKMN_SIZE_ASSERT(CriticalSection, 0x48);
-
-}  // namespace nex
-}  // namespace nn
 
 // Holds the lock for its scope (an inline helper; the name isn't the executable's).
 class Unk_15b78f0_Scope {
@@ -137,20 +115,31 @@ class ChecksumAlgorithm : public PluginObject {
 public:
     ChecksumAlgorithm() : field_8(0), field_10(0) {}
 
+    // 0x71015c4620: appends the buffer's checksum to it.
+    bool Unk_15c4620(Buffer* buffer);
+    // 0x71015c47c0: whether the buffer ends with its checksum, which it takes off.
+    bool Unk_15c47c0(Buffer* buffer);
+    // 0x71015c4b80: the key that hashing the bytes `iterations` times gives.
+    Key Unk_15c4b80(const Buffer& in, u32 iterations);
+    // the checksum of `in` in field_10 bytes (inline; the name isn't the executable's)
+    void Unk_Compute(const Buffer& in, Buffer* out);
+
     // the checksum of `in`, written to `out`
     virtual bool vf2(const Buffer& in, Buffer* out) = 0;
     // the checksum of `count` blocks
     virtual bool vf3(const void* const* data, const size_t* sizes, size_t count,
                      Unk_15c6560_Digest* out) = 0;
-    virtual u32 vf4() = 0;
+    // whether it makes checksums
+    virtual bool vf4() = 0;
     // 0x71015d4600: vf6 of one block
     virtual u32 vf5(const void* data, size_t size);
     // a 32-bit checksum of `count` blocks
     virtual u32 vf6(const void* const* data, const size_t* sizes, size_t count) = 0;
+    // the checksum's size
     virtual u8 vf7() = 0;
 
     u64 field_8;
-    u8 field_10;
+    u8 field_10;  // the size of the checksums at the buffers' ends (0: vf7's)
 };
 PKMN_OFFSET_ASSERT(ChecksumAlgorithm, field_10, 0x10);
 
@@ -161,10 +150,12 @@ public:
     MD5Checksum();
     // 0x71015c3ed0
     ~MD5Checksum() override;
+    // 0x71015c4f10: the key derived from a password, hashed `iterations` times.
+    Key Unk_15c4f10(const char* password, u32 iterations);
     bool vf2(const Buffer& in, Buffer* out) override;
     bool vf3(const void* const* data, const size_t* sizes, size_t count,
              Unk_15c6560_Digest* out) override;
-    u32 vf4() override;
+    bool vf4() override;
     u32 vf6(const void* const* data, const size_t* sizes, size_t count) override;
     u8 vf7() override;
 };
@@ -197,7 +188,7 @@ public:
     bool vf2(const Buffer& in, Buffer* out) override;
     bool vf3(const void* const* data, const size_t* sizes, size_t count,
              Unk_15c6560_Digest* out) override;
-    u32 vf4() override;
+    bool vf4() override;
     u32 vf6(const void* const* data, const size_t* sizes, size_t count) override;
     u8 vf7() override;
 };
