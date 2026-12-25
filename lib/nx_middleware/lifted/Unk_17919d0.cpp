@@ -886,7 +886,7 @@ void Unk_1792690(void*, f64);
 void Unk_1793100(void*);
 void Unk_17ab570(void*, void*, void*, bool);
 u16 Unk_17ac720_get(const Unk_17ac720*);
-u64 Unk_17ac750(void*);
+void* Unk_17ac750(void*);
 namespace nn { namespace util { void SNPrintf(char*, u64, const char*, ...); }}
 u32 Unk_1799aa0(void*, void*);
 void* Unk_1799a20(void*, void*, u32);
@@ -1003,7 +1003,7 @@ u64 Unk_17952e0(void* a0, void* a1) {
                 v2 = 0;
                 v3 = static_cast<u64>(-12);
                 for (;;) {
-                    if (static_cast<u8*>(reinterpret_cast<void*>(Unk_17ac750(p1_))) + (v3 + 0xc) == reinterpret_cast<u8*>(p1->field_0)) {
+                    if (static_cast<u8*>(Unk_17ac750(p1_)) + (v3 + 0xc) == reinterpret_cast<u8*>(p1->field_0)) {
                         break;
                     }
                     v4 = v2 + 1;

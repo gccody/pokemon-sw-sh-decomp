@@ -744,7 +744,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 void Unk_687680(void*, void*);
 void Unk_687770(void*);
-u64 Unk_17ac750(void*);
+void* Unk_17ac750(void*);
 u16 Unk_17ac720_get(const Unk_17ac720*);
 
 // 0x710148f340
@@ -1332,13 +1332,13 @@ Unk_14afc90_S0* Unk_14afc90(void* a0) {
 // 0x71014afd70
 void Unk_14afd70(u64, void* a1) {
     Unk_14afd70_Arg1* p1_ = static_cast<Unk_14afd70_Arg1*>(a1);
-    u64 r0 = Unk_17ac750(p1_);
+    void* r0 = Unk_17ac750(p1_);
     if (Unk_17ac720_get(reinterpret_cast<const Unk_17ac720*>(p1_)) == 0) {
         return;
     }
     u64 v0 = 0;
     do {
-        Unk_14afd70_S0* p0 = &static_cast<Unk_14afd70_S0*>(reinterpret_cast<void*>(r0))[v0];
+        Unk_14afd70_S0* p0 = &static_cast<Unk_14afd70_S0*>(r0)[v0];
         u32 v1 = p0->field_0;
         Unk_14afd70_S1* p1 = v1 == 0 ? nullptr
                                      : reinterpret_cast<Unk_14afd70_S1*>(reinterpret_cast<u8*>(p0) +
