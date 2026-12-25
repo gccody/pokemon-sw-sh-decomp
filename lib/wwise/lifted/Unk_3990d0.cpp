@@ -73,7 +73,7 @@ struct Unk_2382df8 {
 PKMN_OFFSET_ASSERT(Unk_2382df8, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_2382df8, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_2382df8, field_40, 0x40);
-bool Unk_3e6ea0(void*, u32);
+struct Unk_3e6ea0_Array { bool Unk_Resize(u32 size); };
 Unk_24df3e0_Data_8* Unk_3045e0(s32, u64);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
@@ -85,7 +85,7 @@ extern Unk_2382df8* Unk_24bd028 __attribute__((visibility("hidden")));
 Unk_24df3e0_Data_8* Unk_3990d0(void* a0) {
     Unk_3990d0_Self* self = static_cast<Unk_3990d0_Self*>(a0);
     u32 v0 = self->field_40;
-    if (v0 <= 4 && !Unk_3e6ea0(self->field_28, 5)) {
+    if (v0 <= 4 && !reinterpret_cast<Unk_3e6ea0_Array*>(self->field_28)->Unk_Resize(5)) {
         return nullptr;
     }
     if (self->field_38->field_20 == nullptr) {

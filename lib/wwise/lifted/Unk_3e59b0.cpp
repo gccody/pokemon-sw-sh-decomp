@@ -87,7 +87,7 @@ struct Unk_2385968 {
     virtual void vf2();
     Unk_2385968() {}
 };
-bool Unk_3e6ea0(void*, u32);
+struct Unk_3e6ea0_Array { bool Unk_Resize(u32 size); };
 Unk_24df1b8_Data_8* Unk_3045e0(s32, u64);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
@@ -97,7 +97,7 @@ template <class T0> struct Unk_Registered { static Unk_24df1b8_Data s_list; };
 Unk_24df1b8_Data_8* Unk_3e59b0(Unk_3e4760_Object* a0) {
     Unk_3e59b0_Self* self = reinterpret_cast<Unk_3e59b0_Self*>(a0);
     u32 v0 = self->field_40;
-    if (v0 <= 6 && !Unk_3e6ea0(self->field_28, 7)) {
+    if (v0 <= 6 && !reinterpret_cast<Unk_3e6ea0_Array*>(self->field_28)->Unk_Resize(7)) {
         return nullptr;
     }
     if (self->field_38->field_30 == nullptr) {
