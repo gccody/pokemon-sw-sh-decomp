@@ -29,8 +29,8 @@ PKMN_OFFSET_ASSERT(Unk_59d980, field_90, 0x90);
 f32 Unk_5a9a60_getField8(const Unk_5a9a60*);
 
 // 0x710059d980
-void Unk_59d980_call(const Unk_59d980* self) {
-    Unk_5a9a60_getField8(self->field_90);
+f32 Unk_59d980_call(const Unk_59d980* self) {
+    return Unk_5a9a60_getField8(self->field_90);
 }
 
 struct Unk_59f320;

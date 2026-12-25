@@ -175,7 +175,9 @@ Unk_6ae890_Result* Unk_6ae890(void*);
 u8 Unk_6ae9d0(u64);
 void Unk_6d7610(void*, u64);
 Unk_fe4b80_Local38 Unk_fe9830(void*, u16, u64, bool);
-void Unk_fe6c80(void*, u16, bool);
+struct Unk_fe6c80_Params;
+template <class T>
+void Unk_11f2320(void*, u16, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -286,7 +288,7 @@ void Unk_fe4b80(void* a0) {
             Unk_fe4b80_Self_b0* p18 = l1.field_0;
             Unk_23b8128<Unk_fe8810>* p19 = self->field_a8;
             self->field_b8 = p18;
-            Unk_fe6c80(p19, 0, true);
+            Unk_11f2320<Unk_fe6c80_Params>(p19, 0, true);
             Unk_23b8128<Unk_fe8810>* p20 = self->field_a8;
             p20->field_2c0 = self->field_60;
             Unk_23b8128<Unk_fe8810>* p21 = self->field_a8;
