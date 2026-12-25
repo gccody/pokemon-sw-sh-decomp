@@ -35,13 +35,17 @@ struct Unk_1716c20_block {
         if (tag & 1) {
             return reinterpret_cast<Unk_1716c20_block*>(tag - 1);
         }
-        return reinterpret_cast<Unk_1716c20_block*>(static_cast<u8*>(memory) - sizeof(Unk_1716c20_block));
+        return reinterpret_cast<Unk_1716c20_block*>(static_cast<u8*>(memory) -
+                                                    sizeof(Unk_1716c20_block));
     }
 
-    u8* Unk_data() { return reinterpret_cast<u8*>(reinterpret_cast<uintptr_t>(this) + sizeof(*this) + m_offset); }
+    u8* Unk_data() {
+        return reinterpret_cast<u8*>(reinterpret_cast<uintptr_t>(this) + sizeof(*this) + m_offset);
+    }
     u8* Unk_end() { return Unk_at(m_size); }
     u8* Unk_at(size_t offset) {
-        return reinterpret_cast<u8*>(reinterpret_cast<uintptr_t>(this) + sizeof(*this) + m_offset + offset);
+        return reinterpret_cast<u8*>(reinterpret_cast<uintptr_t>(this) + sizeof(*this) + m_offset +
+                                     offset);
     }
     void Unk_setOffset(u16 offset) {
         m_offset = offset;
@@ -67,8 +71,10 @@ struct Unk_1716c20_list {
         bool operator==(const iterator& other) const { return m_block == other.m_block; }
         bool operator!=(const iterator& other) const { return !(*this == other); }
         iterator& operator++() {
-            Unk_17166a0_arg0* node = reinterpret_cast<Unk_17166a0_arg0*>(m_offset + reinterpret_cast<uintptr_t>(m_block));
-            m_block = reinterpret_cast<Unk_1716c20_block*>(reinterpret_cast<u8*>(node->field_8) - m_offset);
+            Unk_17166a0_arg0* node = reinterpret_cast<Unk_17166a0_arg0*>(
+                m_offset + reinterpret_cast<uintptr_t>(m_block));
+            m_block = reinterpret_cast<Unk_1716c20_block*>(reinterpret_cast<u8*>(node->field_8) -
+                                                           m_offset);
             return *this;
         }
         Unk_1716c20_block& operator*() const { return *m_block; }
@@ -83,8 +89,12 @@ struct Unk_1716c20_list {
     Unk_1716c20_block* Unk_objectOrNull(Unk_17166a0_arg0* node) {
         return node == nullptr ? nullptr : Unk_object(node);
     }
-    Unk_1716c20_block* Unk_front() { return m_count >= 1 ? Unk_objectOrNull(m_head.field_8) : nullptr; }
-    Unk_1716c20_block* Unk_back() { return m_count >= 1 ? Unk_objectOrNull(m_head.field_0) : nullptr; }
+    Unk_1716c20_block* Unk_front() {
+        return m_count >= 1 ? Unk_objectOrNull(m_head.field_8) : nullptr;
+    }
+    Unk_1716c20_block* Unk_back() {
+        return m_count >= 1 ? Unk_objectOrNull(m_head.field_0) : nullptr;
+    }
     Unk_1716c20_block* Unk_prev(Unk_1716c20_block* block) {
         Unk_17166a0_arg0* node = Unk_node(block)->field_0;
         return node == &m_head ? nullptr : Unk_objectBack(node);
