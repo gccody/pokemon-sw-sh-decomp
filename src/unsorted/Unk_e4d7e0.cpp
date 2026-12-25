@@ -20,6 +20,16 @@ struct Unk_e4d7e0_Args {
     float field_18;
 };
 
+// 0x7100dcdd10
+Unk_d2bfc0_Table* Unk_dcdd10(Unk_23e8ee0_View* self, const Unk_e4d7e0_Args& args) {
+    auto place = Unk_d2b260(*self->field_78, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f,
+                            0, 0, args.field_10);
+    auto first = Unk_d2bdf0(*self->field_78, 0);
+    auto second = Unk_d2bdf0(*self->field_78, 1, 0.0f, 0.0f, 0.0f, args.field_18);
+    return self->Get(
+        Unk_d2bfc0(*self->field_78, place, args.field_0, args.field_8, 0, second, false, 0, first));
+}
+
 // 0x7100e4d7e0
 Unk_d2cf90_Table<Unk_d2bfc0_Table>* Unk_e4d7e0(Unk_23e8ee0_View* self,
                                                const Unk_e4d7e0_Args& args) {
