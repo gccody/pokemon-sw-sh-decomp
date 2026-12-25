@@ -113,7 +113,8 @@ u32 Unk_15fcf60(void*, void*);
 Unk_15f99f0_Local68__ Unk_15bde80(u32);
 Unk_15f99f0_Local68_ Unk_15be030();
 u64 Unk_15ea560(void*, u64, u64);
-bool Unk_15fcb00(void*, u32, u32, void*, u64);
+class Unk_2451a60;
+bool Unk_15fcb00(void*, u32, u32, Unk_2451a60*, u64);
 extern u8 Unk_27f3b38;
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;
@@ -186,7 +187,7 @@ void Unk_15f99f0(void* a0, void* a1) {
     Unk_15f99f0_Self_8* p4 = self->field_8;
     u16 v9 = self->field_c0;
     u64 r0 = Unk_15ea560(self->field_10, reinterpret_cast<u64>(&Unk_1f3c0f7), 0);
-    if (Unk_15fcb00(p4, v9, static_cast<u32>(r0), p1_, self->field_328->vf7())) {
+    if (Unk_15fcb00(p4, v9, static_cast<u32>(r0), reinterpret_cast<Unk_2451a60*>(p1_), self->field_328->vf7())) {
         return;
     }
     ++self->field_458;
