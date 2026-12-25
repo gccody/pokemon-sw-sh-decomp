@@ -137,17 +137,19 @@ PKMN_OFFSET_ASSERT(Unk_23cf2b8, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23cf2b8, field_24, 0x24);
 PKMN_OFFSET_ASSERT(Unk_23cf2b8, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_23cf2b8, field_70, 0x70);
-struct Unk_b39de0_Result;
+class Unk_239a418_Allocator;
 struct Unk_New {
-    Unk_b39de0_Result* Unk_b39de0(void*);
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
 };
-struct Unk_b39de0_Result_48 {
+struct Unk_23cf3c0_48 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_b39de0_Result {
+class Unk_23cf3c0 {
+public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -161,7 +163,7 @@ struct Unk_b39de0_Result {
     u8 _8[0x40];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_b39de0_Result, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23cf3c0, field_48, 0x48);
 struct Unk_b40ec0_Self {
     u64 _0[0xe];
     Unk_b40ec0_Self_70* field_70;
@@ -227,22 +229,22 @@ void Unk_b3f840(u64 a0, void* a1) {
 void Unk_b40ec0(void* a0, bool a1, u32 a2, void* a3) {
     Unk_b40ec0_Self* self = static_cast<Unk_b40ec0_Self*>(a0);
     if (!(static_cast<s32>(a2) > 5)) {
-        Unk_b39de0_Result** p0 =
-            &reinterpret_cast<Unk_ItemsAt<Unk_b39de0_Result*, 0x168>*>(self)->Unk_At(
-                static_cast<s32>(a2));
+        Unk_23cf3c0** p0 = &reinterpret_cast<Unk_ItemsAt<Unk_23cf3c0*, 0x168>*>(self)->Unk_At(
+            static_cast<s32>(a2));
         if (*p0 == nullptr) {
             Unk_23cf2b8 l0(*static_cast<const Unk_23cf2b8*>(a3));
             Unk_Share(l0.field_18, self->field_70);
             l0.field_24 = 1;
             l0.field_28 = self->field_a0;
             Unk_Share(l0.field_70, self->field_108);
-            Unk_b39de0_Result* r0 = Unk_New().Unk_b39de0(l0.field_10);
+            Unk_23cf3c0* r0 =
+                Unk_New().Create<Unk_23cf3c0>(static_cast<Unk_239a418_Allocator*>(l0.field_10));
             if (r0 != nullptr) {
-                reinterpret_cast<Unk_b39de0_Result_48*>(&r0->field_48)->vf2();
+                reinterpret_cast<Unk_23cf3c0_48*>(&r0->field_48)->vf2();
             }
-            Unk_b39de0_Result* p5 = *p0;
+            Unk_23cf3c0* p5 = *p0;
             if (p5 != nullptr) {
-                reinterpret_cast<Unk_b39de0_Result_48*>(&p5->field_48)->vf3();
+                reinterpret_cast<Unk_23cf3c0_48*>(&p5->field_48)->vf3();
                 *p0 = nullptr;
             }
             *p0 = r0;

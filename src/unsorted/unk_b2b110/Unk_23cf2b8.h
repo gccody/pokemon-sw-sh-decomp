@@ -23,7 +23,7 @@ class Unk_23cf298 : public Unk_23cf5e8 {
 public:
     ~Unk_23cf298() override {}
 
-    Unk_239a418_Ref2<Unk_239a418> field_18;
+    Unk_239a418_Ref2<Unk_239a418_Handle> field_18;
     s32 field_20 = 0;
     bool field_24 = false;
     bool field_25 = false;

@@ -1,266 +1,17 @@
 // Scope: common
-// An object that owns sixteen others (the class with the vtable at 0x71023d2148): starting and
-// ending them together, telling its owner when it's done with one, and going through them.
-// Placeholder names: rename once the classes are known.
+// An object that owns sixteen others (Unk_23d2148.h): starting and ending them together, telling
+// its owner when it's done with one, and going through them. Placeholder names: rename once the
+// classes are known.
 #include <types.h>
 #include <functional>
 
-#include "gflib3/Unk_LockHandle.h"
+#include "unsorted/unk_b2b110/Unk_23d2148.h"
 
 struct Unk_b60780_Self;
 void Unk_b60780(Unk_b60780_Self* owner,
                 bool start,
                 const Unk_239a418_Ref<Unk_239a418_Handle>& handle,
                 u32 kind);
-
-typedef Unk_239a418_Ref<Unk_239a418_Handle> Unk_23d2148_Handle;
-
-class Unk_23d08c0 : public Unk_239a418 {};
-// Whether a type is Unk_23d08c0's or one derived from it.
-bool Unk_b94160(void* type);
-
-class Unk_23d0eb0 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType();
-
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void* vf19();
-
-    u8 _60[0x10];
-    u32 field_70;
-};
-PKMN_OFFSET_ASSERT(Unk_23d0eb0, field_70, 0x70);
-
-struct Unk_27771d8 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-class Unk_23c1a68 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-        return &type;
-    }
-};
-
-// One of the sixteen.
-class Unk_b7c4f0_Object : public Unk_239a418 {
-public:
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual bool vf17();
-    virtual void vf18();
-    virtual Unk_23d2148_Handle vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual Unk_23d2148_Handle vf26();
-    virtual void vf27();
-    virtual void vf28(Unk_239a418_Ref<Unk_239a418> object);
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31(u64 value, void* object);
-    virtual void vf32();
-    virtual void vf33(u64 value);
-
-    u8 _60[8];
-    u64 field_68;
-};
-PKMN_OFFSET_ASSERT(Unk_b7c4f0_Object, field_68, 0x68);
-
-struct Unk_23d2970 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-struct Unk_2399bf0 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-class Unk_23d2728 : public Unk_b7c4f0_Object {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_23d2970::Unk_GetType());
-        return &type;
-    }
-};
-class Unk_23982a8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-        return &type;
-    }
-};
-class Unk_23f7e30 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-        return &type;
-    }
-};
-
-// The one with an ID, and its two objects.
-void* Unk_b7d410(void* table, u32 id);
-Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_b7c4f0(void* entry);
-Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_b7c540(void* entry);
-void Unk_b7c650(void* entry);
-void Unk_b7c6a0(void* entry);
-
-class Unk_23cfd38 {
-public:
-    void Unk_b49680(Unk_239a418_Ref<Unk_239a418> object);
-    void Unk_b49780(Unk_239a418_Ref<Unk_239a418> object);
-};
-
-class Unk_23d1308 {
-public:
-    ~Unk_23d1308();
-};
-void Unk_b7de60(void* self);
-class Unk_23d1328 {
-public:
-    ~Unk_23d1328() { Unk_b7de60(this); }
-};
-
-// An object with what frees it.
-template <class T>
-struct Unk_23d2148_Owned {
-    void Reset() {
-        T* p = m_ptr;
-        m_ptr = nullptr;
-        if (p != nullptr) {
-            p->~T();
-            m_allocator->vf3(reinterpret_cast<u64>(p), m_size, m_alignment);
-        }
-    }
-
-    T* m_ptr;
-    Unk_239a418_Allocator* m_allocator;
-    u64 m_size;
-    u64 m_alignment;
-};
-
-struct Unk_23d2148_268 {
-    u8 _0[0x58];
-    bool field_58;
-};
-struct Unk_23d2148_270 {
-    u8 _0[0x50];
-    bool field_50;
-};
-struct Unk_23d2148_Entry {
-    u8 _0[3];
-    u8 id;
-    u8 _4[5];
-    bool field_9;
-    u8 _a[2];
-};
-PKMN_SIZE_ASSERT(Unk_23d2148_Entry, 0xc);
-
-class Unk_23d2148 : public Unk_239a418 {
-public:
-    struct Unk_3a4 {
-        u32 state;
-        u32 field_4;
-    };
-
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual Unk_23d2148_Handle vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual Unk_23d2148_Handle vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual Unk_23cfd38* vf45();
-
-    u8 _60[0x10];
-    Unk_23d2148_Handle field_70;
-    u32 field_78;
-    u8 _7c[0x88 - 0x7c];
-    Unk_239a418_Ref<Unk_239a418> field_88;
-    u8 _90[8];
-    u32 field_98;
-    u8 _9c[0xe8 - 0x9c];
-    Unk_23d2148_Handle field_e8;
-    u8 _f0[0x268 - 0xf0];
-    Unk_23d2148_268* field_268;
-    Unk_23d2148_270* field_270;
-    u8 _278[0x10];
-    Unk_23d2148_Owned<Unk_23d1328> field_288;
-    Unk_23d2148_Owned<Unk_23d1308> field_2a8;
-    Unk_23d2148_Handle field_2c8;
-    Unk_23d2148_Handle field_2d0;
-    u8 _2d8[8];
-    Unk_23d2148_Entry field_2e0[16];
-    u8 _3a0[4];
-    Unk_3a4 field_3a4;
-    u8 _3ac[0x5b0 - 0x3ac];
-    u32 field_5b0[16];
-    u8 _5f0[0x18];
-    Unk_23d2148_Handle field_608;
-};
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_268, 0x268);
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_2a8, 0x2a8);
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_2e0, 0x2e0);
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_3a4, 0x3a4);
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_608, 0x608);
 
 void Unk_b3c800(void*);
 void Unk_b3caf0(void*);
@@ -322,14 +73,14 @@ static inline T* Unk_23d2148_Cast(const Unk_23d2148_Handle& h) {
 static inline Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_23d2148_ObjectOf(Unk_23d2148* self, u64 i) {
     if (self->field_270 == nullptr)
         return Unk_239a418_Ref<Unk_b7c4f0_Object>();
-    return Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2e0[i].id));
+    return Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
 }
 static inline void Unk_23d2148_SetObjects(Unk_23d2148* self, Unk_239a418_Ref<Unk_239a418> object) {
     for (int i = 0; i < 16; ++i) {
         if (i == 0)
             continue;
         Unk_239a418_Ref<Unk_b7c4f0_Object> a =
-            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2e0[i].id));
+            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
         if (a.Get() != nullptr)
             a.Get()->vf28(object);
     }
@@ -366,8 +117,8 @@ void Unk_b8e8a0(Unk_23d2148* self) {
         self->field_268->field_58 = false;
     if (self->field_270 != nullptr)
         self->field_270->field_50 = false;
-    self->field_2a8.Reset();
-    self->field_288.Reset();
+    self->field_2a8.reset();
+    self->field_288.reset();
     self->field_268 = nullptr;
     self->field_270 = nullptr;
     if (Unk_23d2148_IsAlive(self->field_2d0))
@@ -390,11 +141,11 @@ bool Unk_b8fa70(Unk_23d2148* self) {
     }
     for (int i = 0; i < 16; ++i) {
         Unk_239a418_Ref<Unk_b7c4f0_Object> a =
-            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2e0[i].id));
+            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
     }
     bool all = true;
     for (int i = 0; i < 16; ++i) {
-        void* e = Unk_b7d410(self->field_270, self->field_2e0[i].id);
+        void* e = Unk_b7d410(self->field_270, self->field_2dc[i].id);
         Unk_239a418_Ref<Unk_b7c4f0_Object> a = Unk_b7c4f0(e);
         Unk_239a418_Ref<Unk_b7c4f0_Object> b = Unk_b7c540(e);
         if (a.Get() != nullptr)
@@ -498,7 +249,7 @@ static inline bool Unk_23d2148_IsReady(u32 state) {
 bool Unk_b93250(Unk_23d2148* self) {
     bool all = true;
     for (u64 i = 0; i < 16; ++i) {
-        void* entry = Unk_b7d410(self->field_270, self->field_2e0[i].id);
+        void* entry = Unk_b7d410(self->field_270, self->field_2dc[i].id);
         Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_b7c4f0(entry);
         if (Unk_23d2148_IsReady(self->field_5b0[i])) {
             {
@@ -520,12 +271,12 @@ bool Unk_b93250(Unk_23d2148* self) {
 // 0x7100b934f0
 void Unk_b934f0(Unk_23d2148* self, bool on) {
     if (on && (self->field_3a4.state == 1 || self->field_3a4.state == 2)) {
-        self->field_2e0[15].field_9 = true;
+        self->field_39d = true;
         return;
     }
     Unk_b8fa70(self);
     for (int i = 0; i < 16; ++i) {
-        void* e = Unk_b7d410(self->field_270, self->field_2e0[i].id);
+        void* e = Unk_b7d410(self->field_270, self->field_2dc[i].id);
         Unk_239a418_Ref<Unk_b7c4f0_Object> a = Unk_b7c4f0(e);
         Unk_239a418_Ref<Unk_b7c4f0_Object> b = Unk_b7c540(e);
         if (on) {
@@ -554,7 +305,7 @@ void Unk_b93690(Unk_23d2148* self, bool keep) {
         return;
     for (int i = 0; i < 15; ++i) {
         Unk_239a418_Ref<Unk_b7c4f0_Object> object =
-            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2e0[i + 1].id));
+            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i + 1].id));
         if (object.Get() != nullptr)
             object.Get()->vf32();
     }
@@ -578,7 +329,7 @@ void Unk_b93880(Unk_23d2148* self, u64 value) {
     Unk_b40de0(self, value);
     for (int i = 0; i < 15; ++i) {
         Unk_239a418_Ref<Unk_b7c4f0_Object> object =
-            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2e0[i + 1].id));
+            Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i + 1].id));
         if (object.Get() != nullptr)
             object.Get()->vf33(value);
     }
@@ -593,5 +344,49 @@ void Unk_b93880(Unk_23d2148* self, u64 value) {
             view.Get()->vf31(object.Get()->field_68,
                              Unk_Lock<Unk_23d0eb0>(self->field_e8.Get()).Get()->vf19());
         }
+    }
+}
+Unk_23d2148_Id* Unk_b364c0(void* self, u32 kind);
+
+static inline bool Unk_b92c00_IsOwn(u32 index) {
+    switch (index & 0x7fffffff) {
+        case 1:
+        case 7:
+        case 12:
+        case 15:
+            return true;
+        default:
+            return false;
+    }
+}
+static inline Unk_23d2148_Id& Unk_b92c00_Source(Unk_23d2148* self, u32 index) {
+    if (Unk_b92c00_IsOwn(index) || Unk_b93880_IsOne(index))
+        return self->field_c8;
+    return *Unk_b364c0(self->field_a0, 0x1f);
+}
+static inline bool Unk_b92c00_IsMissing(u32 state) {
+    return state == 1 || state == 3;
+}
+static inline void Unk_b92c00_Make(Unk_23d2148* self,
+                                   u32 index,
+                                   void* entry,
+                                   const Unk_23d2350_Setup& setup) {
+    const u32& state = self->field_5b0[index];
+    Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_b7c4f0(entry);
+    if (Unk_b92c00_IsMissing(state))
+        Unk_b948f0(self, &self->field_3b0[index], entry, &setup);
+}
+
+// Makes the ones that aren't there yet.
+// 0x7100b92c00
+void Unk_b92c00(Unk_23d2148* self) {
+    for (u32 i = 1; i < 16; ++i) {
+        void* entry = Unk_b7d410(self->field_270, self->field_2dc[i].id);
+        Unk_23d2350_Setup setup;
+        setup.field_0 = self->field_2dc[i].field_0;
+        setup.field_4 = self->field_2dc[i].field_8;
+        setup.field_8 = self->field_1e0[i];
+        setup.field_10 = Unk_b92c00_Source(self, i);
+        Unk_b92c00_Make(self, i, entry, setup);
     }
 }
