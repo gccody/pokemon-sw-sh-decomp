@@ -115,6 +115,19 @@ struct Unk_6b8610_Table {
         }
     }
 
+    // The same with the full case in a function of its own, an instance of Insert.
+    void PushBackInsert(const T& value,
+                        Unk_6b8610_Iter<T> (*insert)(void* table, void* position, u64 count, void* value)) {
+        u64 size = m_size;
+        if (__builtin_expect(size < m_capacity, 1)) {
+            m_allocator.construct(m_data + size, value);
+            ++m_size;
+        } else {
+            Unk_6b8610_Iter<T> end(m_data + size);
+            insert(this, &end, 1, const_cast<T*>(&value));
+        }
+    }
+
     // The same for elements that aren't copied with memmove: the full case ends in
     // a function of its own (src/gflib3/Unk_5ca410.h's Unk_Insert).
     template <class V>
