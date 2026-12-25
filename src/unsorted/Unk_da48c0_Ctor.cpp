@@ -1,6 +1,6 @@
 // Scope: common
 // The constructor of Unk_23eed68 (src/unsorted/Unk_da48c0.cpp has its class): the
-// description's words kept, and an Unk_76f440 made with the allocator it is given.
+// description's words kept, and an Unk_23a7aa8 made with the allocator it is given.
 // Placeholder names: rename once the classes are known.
 #include <stdlib.h>
 #include <string.h>
@@ -46,7 +46,7 @@ struct Unk_23f4e40 : Unk_23f4e40_0, Unk_23f4e40_48, Unk_23f4e40_50 {
     Unk_23f4e40();
     u8 _58[0x30];
 };
-struct Unk_76f440;
+struct Unk_23a7aa8;
 struct Unk_23eed68 : Unk_23f4e40 {
     ~Unk_23eed68();
     Unk_23eed68(void*, u64, u64, void*);
@@ -61,7 +61,7 @@ struct Unk_23eed68 : Unk_23f4e40 {
     u64 field_230;
     u64 field_238;
     u8 _240[0x8];
-    Unk_76f440* field_248;
+    Unk_23a7aa8* field_248;
     u8 _250[0x8];
     u64 field_258;
     u64 field_260;
@@ -91,7 +91,7 @@ PKMN_OFFSET_ASSERT(Unk_23eed68, field_2a8, 0x2a8);
 struct Unk_da48c0_Arg1 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_76f440* vf2(u64, u64);
+    virtual Unk_23a7aa8* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -114,21 +114,21 @@ struct Unk_da48c0_Arg1 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_76f440 {
-    Unk_76f440(Unk_239a418_Allocator*, u32, u32, void*);
+struct Unk_23a7aa8 {
+    Unk_23a7aa8(Unk_239a418_Allocator*, u32, u32, void*);
     u64 _0[0x1];
     Unk_da48c0_Arg1* field_8;
-    Unk_76f440* field_10;
+    Unk_23a7aa8* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_76f440, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_48, 0x48);
 struct Unk_da48c0_Self_248_48 {
     virtual void vf0();
     virtual void vf1();
@@ -227,14 +227,14 @@ Unk_23eed68::Unk_23eed68(void* a0, u64 a1, u64 a2, void* a3) : Unk_23f4e40() {
     field_90 = p4_->field_8;
     field_99 = p4_->field_c;
     Unk_da4ad0(this, p4_->field_10, p0);
-    Unk_76f440* r0;
+    Unk_23a7aa8* r0;
     {
         Unk_2771620_Scope s0(p1_);
         r0 = p1_->vf2(0xb8, 8);
         if (r0 == nullptr) {
             p1_->vf23();
         }
-        new (r0) Unk_76f440(reinterpret_cast<Unk_239a418_Allocator*>(p1_), 0, 0, nullptr);
+        new (r0) Unk_23a7aa8(reinterpret_cast<Unk_239a418_Allocator*>(p1_), 0, 0, nullptr);
         r0->field_8 = p1_;
         r0->field_10 = r0;
         r0->field_18 = 0xb8;
@@ -243,7 +243,7 @@ Unk_23eed68::Unk_23eed68(void* a0, u64 a1, u64 a2, void* a3) : Unk_23f4e40() {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_da48c0_Self_248_48*>(&r0->field_48)->vf2();
     }
-    Unk_76f440* p1 = field_248;
+    Unk_23a7aa8* p1 = field_248;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_da48c0_Self_248_48*>(&p1->field_48)->vf3();
         field_248 = nullptr;
