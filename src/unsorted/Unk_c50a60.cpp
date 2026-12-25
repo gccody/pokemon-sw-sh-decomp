@@ -108,7 +108,8 @@ void* Unk_c50a60(u64 archives, u32 kind) {
     s32 a1 = kind;
     void* result = nullptr;
     if (reinterpret_cast<Unk_Items<Unk_c50a60_S0, 0x58>*>(a0)->Unk_At(a1).field_38 != 0) {
-        Unk_c50a60_S1* p0 = reinterpret_cast<Unk_Items<Unk_c50a60_S2, 0x58>*>(a0)->Unk_At(a1).field_18;
+        Unk_c50a60_S1* p0 =
+            reinterpret_cast<Unk_Items<Unk_c50a60_S2, 0x58>*>(a0)->Unk_At(a1).field_18;
         result = reinterpret_cast<u8*>(p0) + 0x20;
         Unk_c50a60_Load(p0);
     }

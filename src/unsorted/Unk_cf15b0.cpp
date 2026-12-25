@@ -67,7 +67,8 @@ bool Unk_cf15b0(void* a0) {
         Unk_cf15b0_Self_408_0* p1 = *self->field_408;
         if (p1 != nullptr) {
             Unk_cf15b0_Self_408_0_60* p2 = p1->field_60;
-            if (p2 != nullptr && Unk_IsKind(static_cast<Unk_239a418_Type*>(p2->vf0()), Unk_b4a5e0()))
+            if (p2 != nullptr &&
+                Unk_IsKind(static_cast<Unk_239a418_Type*>(p2->vf0()), Unk_b4a5e0()))
                 model = reinterpret_cast<Unk_59b250_Model*>(reinterpret_cast<u64>(p2) - 0x50);
         }
     }

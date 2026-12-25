@@ -96,7 +96,7 @@ PKMN_OFFSET_ASSERT(Unk_1531a40_Local48__0_60, field_48, 0x48);
 Unk_239a418_Ref<Unk_1531a40_Local48__0> Unk_e7eb10(u64, u32);
 void Unk_eb75e0(u64);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 inline void Unk_1531a40_Post(Unk_23f6118* list,
                              u32 index,

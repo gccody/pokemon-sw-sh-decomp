@@ -262,16 +262,10 @@ u8 Unk_2431a38::Unk_134a6d0(u32 index) {
 }
 
 // 0x710134a700: an object read from a slot.
-// NON_MATCHING: block order: the null return is laid out before the read (the
-// original's is after it, `cmp #2; b.hs`). With the read in the `if` and the
-// null return after it, the object is constructed in the return slot (its
-// store moves before vf5, which becomes a tail call); only `return
-// std::move(object)` there gives the original's code, with its compare as
-// `cmp #1; b.hi`.
 Unk_239a418_Ref<Unk_23a7aa8> Unk_2431a38::Unk_134a700(Unk_239a418_Allocator* allocator,
                                                       u32 index,
                                                       u32 slot) {
-    if (index > 1 || slot > 1)
+    if (index > 1 || !(slot <= 1))
         return Unk_239a418_Ref<Unk_23a7aa8>();
     Unk_239a418_Ref<Unk_23a7aa8> object(
         Unk_New().Create<Unk_23a7aa8>(allocator, allocator, 0, 0, nullptr));

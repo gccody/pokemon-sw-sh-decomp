@@ -42,14 +42,18 @@ inline Unk_bc7280* Unk_bceeb0_Object(Unk_bceeb0_Self* self) {
     Unk_239a418_Ref<Unk_23d9690> locked = self->field_90.m_ptr != nullptr
                                               ? Unk_Lock<Unk_23d9690>(self->field_90.m_ptr)
                                               : Unk_239a418_Ref<Unk_23d9690>();
-    return reinterpret_cast<Unk_c0a380_Map*>(&locked.m_ptr->_f8[0])->operator[](self->field_60).m_ptr;
+    return reinterpret_cast<Unk_c0a380_Map*>(&locked.m_ptr->_f8[0])
+        ->operator[](self->field_60)
+        .m_ptr;
 }
 
 // 0x7100bce4c0
 bool Unk_bce4c0(void* a0) {
     Unk_bceeb0_Self* self = static_cast<Unk_bceeb0_Self*>(a0);
-    Unk_239a418_Ref<Unk_bcc2c0_Item> a = Unk_As<Unk_bcc2c0_Item>(Unk_bcc370(Unk_bceeb0_Object(self)));
-    Unk_239a418_Ref<Unk_bcc2c0_Item> b = Unk_As<Unk_bcc2c0_Item>(Unk_bcc4e0(Unk_bceeb0_Object(self)));
+    Unk_239a418_Ref<Unk_bcc2c0_Item> a =
+        Unk_As<Unk_bcc2c0_Item>(Unk_bcc370(Unk_bceeb0_Object(self)));
+    Unk_239a418_Ref<Unk_bcc2c0_Item> b =
+        Unk_As<Unk_bcc2c0_Item>(Unk_bcc4e0(Unk_bceeb0_Object(self)));
     if (a.m_ptr != nullptr && !a.m_ptr->field_a4)
         return false;
     if (b.m_ptr != nullptr && !b.m_ptr->field_a4)
@@ -60,8 +64,10 @@ bool Unk_bce4c0(void* a0) {
 // 0x7100bceeb0
 bool Unk_bceeb0(void* a0) {
     Unk_bceeb0_Self* self = static_cast<Unk_bceeb0_Self*>(a0);
-    Unk_239a418_Ref<Unk_bcc2c0_Item> a = Unk_As<Unk_bcc2c0_Item>(Unk_bcc370(Unk_bceeb0_Object(self)));
-    Unk_239a418_Ref<Unk_bcc2c0_Item> b = Unk_As<Unk_bcc2c0_Item>(Unk_bcc4e0(Unk_bceeb0_Object(self)));
+    Unk_239a418_Ref<Unk_bcc2c0_Item> a =
+        Unk_As<Unk_bcc2c0_Item>(Unk_bcc370(Unk_bceeb0_Object(self)));
+    Unk_239a418_Ref<Unk_bcc2c0_Item> b =
+        Unk_As<Unk_bcc2c0_Item>(Unk_bcc4e0(Unk_bceeb0_Object(self)));
     if (a.m_ptr != nullptr && !a.m_ptr->field_a4)
         return false;
     if (b.m_ptr != nullptr && !b.m_ptr->field_a4)
