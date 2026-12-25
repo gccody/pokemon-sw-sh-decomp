@@ -15,7 +15,7 @@
 class Unk_27e9f48;
 
 void Unk_116c060(void* self, u32 arg);
-void Unk_115ade0(Unk_239a418* self, Unk_239a418_Ref<Unk_27771c8> owner);
+void Unk_115ade0(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner);
 bool Unk_1144730(Unk_239a418_Ref<Unk_239a418> object);
 
 bool Unk_1137490(Unk_1139f10_Self* self, u32 index, bool flag, f32 speed);
@@ -45,8 +45,8 @@ void Unk_1137b30(void* a0, void* a1) {
 void Unk_11378f0(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> owner) {
     Unk_116c060(self->field_370, 2);
     {
-        Unk_239a418* child =
-            reinterpret_cast<Unk_239a418*>(Unk_59bee0(owner.m_ptr, Unk_59bee0_Tag<Unk_27e9f48>()));
+        Unk_27e9f48* child =
+            reinterpret_cast<Unk_27e9f48*>(Unk_59bee0(owner.m_ptr, Unk_59bee0_Tag<Unk_27e9f48>()));
         Unk_115ade0(child, Unk_1139f10_Lock<Unk_27771c8>(self->field_68));
     }
     self->SetState(4);
