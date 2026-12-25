@@ -2,6 +2,7 @@
 // Pia's strings: a string over a buffer of its own (RTTI name unknown: a
 // placeholder after its vtable, 0x71023a2ca8) and common::FixedString<N>
 // (RTTI N2nn3pia6common11FixedStringILj48EEE) with the buffer in the object.
+#include "pia/common/Unk_1653bb0_flags.h"
 #include "pia/common/Unk_165e060.h"
 
 class Unk_23a2c98 {
@@ -10,7 +11,7 @@ public:
     virtual ~Unk_23a2c98() {}
     virtual nn::pia::Unk_165e060 vf2(const Unk_23a2c98* other);  // copies another string
     virtual void vf3();
-    virtual void vf4();
+    virtual void vf4(const nn::pia::Unk_1653bb0_flags&) const;
     virtual nn::pia::Unk_165e060 vf5(const void* text, u32 length, u32 encoding);
 
     char* field_8;  // the text
