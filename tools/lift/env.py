@@ -854,7 +854,8 @@ class Env:
             p.write_bytes(pickle.dumps(reads))
         for a in some:
             if reads[a] is not None:
-                self.inferred[a] = sigs.passed(self.inferred[a], self.calls[a], reads[a])
+                ws = struct.unpack_from(f"<{self.sizes[a] // 4}I", self.img, a)
+                self.inferred[a] = sigs.passed(self.inferred[a], self.calls[a], reads[a], sigs.consumed(ws))
 
     def static_import(self, mangled, calls) -> bool:
         """Whether an SDK's member function is static: no call passes as many arguments as it would take with `this`."""
