@@ -17,10 +17,14 @@ public:
     }
 };
 
+struct Unk_23ef868_Vec {
+    float32x4_t v;
+};
+
 // The stick, of this frame and the one before.
 struct Unk_23ef868_Stick {
-    float32x4_t field_0 = {0.0f, 0.0f, 0.0f, 0.0f};
-    float32x4_t field_10 = {0.0f, 0.0f, 0.0f, 0.0f};
+    Unk_23ef868_Vec field_0 = {{0.0f, 0.0f, 0.0f, 0.0f}};
+    Unk_23ef868_Vec field_10 = {{0.0f, 0.0f, 0.0f, 0.0f}};
     f32 field_20 = 0.0f;  // the lengths
     f32 field_24 = 0.0f;
 };
@@ -40,6 +44,8 @@ public:
     void vf14() override;
     void vf15() override;
     void vf16() override;
+
+    void Unk_Push();
 
     f32 field_78 = 0.4f;
     f32 field_7c = 2.5f;

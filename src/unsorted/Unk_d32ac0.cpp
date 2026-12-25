@@ -69,13 +69,21 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23e9280, field_78, 0x78);
 
+// Allocates a T and constructs it with the allocator current (as
+// src/unsorted/Unk_ecff80.cpp's Unk_ed0030_Make).
+template <class T, class... Args>
+std::unique_ptr<T, Unk_23f4660_Deleter> Unk_d32ac0_Make(Unk_239a418_Allocator* allocator,
+                                                        Args&&... args) {
+    void* p = allocator->vf2(sizeof(T), alignof(T));
+    Unk_2771620_Scope scope(allocator);
+    return std::unique_ptr<T, Unk_23f4660_Deleter>(
+        ::new (p) T(std::forward<Args>(args)...),
+        Unk_23f4660_Deleter{allocator, sizeof(T), alignof(T)});
+}
+
 // 0x7100d32ac0
 Unk_23e9280::Unk_23e9280(void* arg1, void* arg2) {
-    Unk_239a418_Allocator* allocator = Unk_27e06c8->field_68;
-    void* p = allocator->vf2(sizeof(Unk_23e9380), alignof(Unk_23e9380));
-    Unk_2771620_Scope scope(allocator);
-    field_78 = std::unique_ptr<Unk_23e9380, Unk_23f4660_Deleter>(
-        ::new (p) Unk_23e9380(this, *static_cast<const Unk_d32ac0_Arg1*>(arg1),
-                              *static_cast<const Unk_d32ac0_Arg2*>(arg2)),
-        Unk_23f4660_Deleter{allocator, sizeof(Unk_23e9380), alignof(Unk_23e9380)});
+    field_78 = Unk_d32ac0_Make<Unk_23e9380>(Unk_27e06c8->field_68, this,
+                                            *static_cast<const Unk_d32ac0_Arg1*>(arg1),
+                                            *static_cast<const Unk_d32ac0_Arg2*>(arg2));
 }
