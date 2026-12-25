@@ -73,22 +73,37 @@ void Unk_12206b0(const Unk_1220540_Bound* bound, Unk_1220540_Ref<Unk_239a418>** 
     **out = bound->ref;
 }
 
-class Unk_1220540_Callable : public Unk_23d4470_Callable {
+// The callable: four functions, then the storage they work on. Its functions are cleared as one value: with
+// Unk_23d4470_Callable's four stores the storage's address is computed again for the manager's call.
+class Unk_1220540_Callable {
 public:
-    // What it holds goes in first, then its functions.
-    explicit Unk_1220540_Callable(const Unk_1220540_Bound& bound) {
-        new (field_20) Unk_1220540_Bound(bound);
-        field_0 = reinterpret_cast<u64>(&Unk_12206b0);
-        field_8 = reinterpret_cast<void (*)(void*)>(&Unk_1220710_call);
-        field_10 = reinterpret_cast<u64>(&Unk_1220750_call);
-        field_18 = reinterpret_cast<u64>(&Unk_1220770_call);
+    struct Unk_Functions {
+        void (*field_0)(void*, void*);
+        void (*field_8)(void*);
+        void (*field_10)(const void*, void*);
+        void (*field_18)(const void*, void*);
+    };
+
+    explicit Unk_1220540_Callable(const Unk_1220540_Bound& bound) : functions() {
+        ::new (static_cast<void*>(storage)) Unk_1220540_Bound(bound);
+        functions.field_0 = reinterpret_cast<void (*)(void*, void*)>(&Unk_12206b0);
+        functions.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_1220710_call);
+        functions.field_10 = reinterpret_cast<void (*)(const void*, void*)>(&Unk_1220750_call);
+        functions.field_18 = reinterpret_cast<void (*)(const void*, void*)>(&Unk_1220770_call);
     }
+    ~Unk_1220540_Callable() { Unk_Clear(); }
+
+    void Unk_Clear() {
+        if (void (*manager)(void*) = functions.field_8) {
+            functions = {};
+            manager(storage);
+        }
+    }
+
+    Unk_Functions functions;
+    alignas(16) u8 storage[0x60];
 };
 
-// NON_MATCHING: register allocation: the original computes the storage's
-// address (sp + 0x20) on both ways into the callable's construction and keeps
-// it in x23 (sp in x26) for the manager's call; here it's computed again
-// there. Unk_1220790, the same with two references, matches.
 // 0x7101220540
 void Unk_1220540(Unk_1127d00_Owner* owner,
                  u64 hash,
@@ -98,7 +113,7 @@ void Unk_1220540(Unk_1127d00_Owner* owner,
     {
         Unk_1220540_Bound bound{Unk_1220540_Ref<Unk_239a418>(ref)};
         Unk_1220540_Callable callable(bound);
-        owner->Unk_1127d00(hash, callable, arg);
+        owner->Unk_1127d00(hash, reinterpret_cast<Unk_23d4470_Callable&>(callable), arg);
     }
     owner->field_60.Unlock();
 }

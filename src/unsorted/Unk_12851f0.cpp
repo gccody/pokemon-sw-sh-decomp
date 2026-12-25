@@ -834,14 +834,39 @@ void Unk_1287c80(Unk_24284d0* self, const char* name, bool arg2) {
 }
 
 // 0x7101288770
-// NON_MATCHING (and 0x71012889b0): the registers of the hash and of the name
-// (then the owner's object) are the other way round (x19 and x20); the
-// instructions are the same.
+// Lets go of the callable kept under the name's hash: whether there was one.
+// Written out: through Unk_1127d00_Hash the hash and the name change places.
 bool Unk_1288770(Unk_24284d0* self, const char* name) {
-    return Unk_1127d00_Take<25>(self->Unk_126aca0(), name);
+    Unk_126aca0_Result* target = self->Unk_126aca0();
+    u64 hash = 0xcbf29ce484222645;
+    for (u64 i = 0; name[i] != '\0'; ++i)
+        hash = (hash ^ static_cast<u8>(name[i])) * 0x100000001b3;
+    Unk_1127d00_Owner* owner = target->field_60;
+    owner->field_60.Lock();
+    Unk_1127d00_Entry* entry = owner->Unk_1127fc0(hash);
+    if (entry != owner->field_80 + 16) {
+        entry->field_10.~Unk_23d4470_Callable();
+        owner->field_60.Unlock();
+        return true;
+    }
+    owner->field_60.Unlock();
+    return false;
 }
 
 // 0x71012889b0
 bool Unk_12889b0(Unk_24284d0* self, const char* name) {
-    return Unk_1127d00_Take<23>(self->Unk_126aca0(), name);
+    Unk_126aca0_Result* target = self->Unk_126aca0();
+    u64 hash = 0xcbf29ce484222645;
+    for (u64 i = 0; name[i] != '\0'; ++i)
+        hash = (hash ^ static_cast<u8>(name[i])) * 0x100000001b3;
+    Unk_1127d00_Owner* owner = target->field_60;
+    owner->field_60.Lock();
+    Unk_1127d00_Entry* entry = owner->Unk_1127fc0(hash);
+    if (entry != owner->field_80 + 16) {
+        entry->field_10.~Unk_23d4470_Callable();
+        owner->field_60.Unlock();
+        return true;
+    }
+    owner->field_60.Unlock();
+    return false;
 }

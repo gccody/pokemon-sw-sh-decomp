@@ -53,17 +53,18 @@ void Unk_119c5f0_set(const Unk_119c5f0* self, Unk_119c5f0* value);
 void Unk_119c610_set(const Unk_119c610* self, Unk_119c610* value);
 
 // A callable of vf7's: the bound function in its storage, and the four
-// functions that call it, dispose of it and copy it.
-class Unk_241e028_Callable : public Unk_23d4470_Callable {
-public:
-    explicit Unk_241e028_Callable(const Unk_241e028_Bound& bound) {
-        ::new (field_20) Unk_241e028_Bound(bound);
-        field_0 = reinterpret_cast<u64>(&Unk_119c5c0);
-        field_8 = reinterpret_cast<void (*)(void*)>(&Unk_119c5e0_update);
-        field_10 = reinterpret_cast<u64>(&Unk_119c5f0_set);
-        field_18 = reinterpret_cast<u64>(&Unk_119c610_set);
-    }
-};
+// functions that call it, dispose of it and copy it (made as
+// Unk_11631c0_Bind's, src/unsorted/Unk_11631c0.h).
+inline Unk_23d4470_Callable Unk_241e028_Bind(
+    Unk_241e028* object, Unk_1f2da68_Value (Unk_241e028::*function)(const Unk_23c1b18_Context& context)) {
+    Unk_23d4470_Callable callable;
+    ::new (callable.field_20) Unk_241e028_Bound{object, function};
+    callable.field_0 = reinterpret_cast<u64>(&Unk_119c5c0);
+    callable.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_119c5e0_update);
+    callable.field_10 = reinterpret_cast<u64>(&Unk_119c5f0_set);
+    callable.field_18 = reinterpret_cast<u64>(&Unk_119c610_set);
+    return callable;
+}
 
 // 0x710119bb00
 Unk_241e028::Unk_241e028(u8 arg) : Unk_241df40(arg), field_a4(0) {}
@@ -74,23 +75,10 @@ inline void Unk_241e028_Add(Unk_241b640* self, u64 hash, Unk_23d4470_Callable&& 
     Unk_11631c0(self, key, std::move(callable));
 }
 
-// 0x710119bb40: an entry under each of two hashes. One callable for both: the
-// original loads its functions' addresses once, for both entries.
-// NON_MATCHING: register allocation: the original keeps the storage's address
-// in x19 and `this` in x20, the other way round here (as Unk_241e4c8::vf7,
-// src/contents/pokecamp/source/Unk_119ea90.cpp).
+// 0x710119bb40: an entry under each of two hashes.
 void Unk_241e028::vf7() {
-    struct Entry {
-        u64 hash;
-        Unk_1f2da68_Value (Unk_241e028::*function)(const Unk_23c1b18_Context& context);
-    };
-    const Entry entries[] = {
-        {0x16debc0f88d5c007, &Unk_241e028::Unk_119bc50},
-        {0xb64b889ec73aee52, &Unk_241e028::Unk_119bcd0},
-    };
-    for (const Entry& entry : entries)
-        Unk_241e028_Add(this, entry.hash,
-                        Unk_241e028_Callable(Unk_241e028_Bound{this, entry.function}));
+    Unk_241e028_Add(this, 0x16debc0f88d5c007, Unk_241e028_Bind(this, &Unk_241e028::Unk_119bc50));
+    Unk_241e028_Add(this, 0xb64b889ec73aee52, Unk_241e028_Bind(this, &Unk_241e028::Unk_119bcd0));
 }
 
 // 0x710119bc50: once the name is set, keeps where the object is and goes on

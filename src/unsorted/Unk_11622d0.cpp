@@ -72,17 +72,18 @@ void Unk_1162bf0_set(const Unk_1162bf0* self, Unk_1162bf0* value);
 void Unk_1162c10_set(const Unk_1162c10* self, Unk_1162c10* value);
 
 // A callable of vf7's: the bound function in its storage, and the four
-// functions that call it, dispose of it and copy it.
-class Unk_241b570_Callable : public Unk_23d4470_Callable {
-public:
-    explicit Unk_241b570_Callable(const Unk_241b570_Bound& bound) {
-        ::new (field_20) Unk_241b570_Bound(bound);
-        field_0 = reinterpret_cast<u64>(&Unk_1162bc0);
-        field_8 = reinterpret_cast<void (*)(void*)>(&Unk_1162be0_update);
-        field_10 = reinterpret_cast<u64>(&Unk_1162bf0_set);
-        field_18 = reinterpret_cast<u64>(&Unk_1162c10_set);
-    }
-};
+// functions that call it, dispose of it and copy it (made as
+// Unk_11631c0_Bind's, src/unsorted/Unk_11631c0.h).
+inline Unk_23d4470_Callable Unk_241b570_Bind(
+    Unk_241b570* object, Unk_1f2da68_Value (Unk_241b570::*function)(u64 arg)) {
+    Unk_23d4470_Callable callable;
+    ::new (callable.field_20) Unk_241b570_Bound{object, function};
+    callable.field_0 = reinterpret_cast<u64>(&Unk_1162bc0);
+    callable.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_1162be0_update);
+    callable.field_10 = reinterpret_cast<u64>(&Unk_1162bf0_set);
+    callable.field_18 = reinterpret_cast<u64>(&Unk_1162c10_set);
+    return callable;
+}
 
 // Adds an entry under `hash`.
 inline void Unk_241b570_Add(Unk_241b640* self, u64 hash, Unk_23d4470_Callable&& callable) {
@@ -90,24 +91,10 @@ inline void Unk_241b570_Add(Unk_241b640* self, u64 hash, Unk_23d4470_Callable&& 
     Unk_11631c0(self, key, std::move(callable));
 }
 
-// 0x7101161f80: an entry under each of two hashes. One callable for both: the
-// original computes its storage's address once, for both entries (as
-// Unk_241e4c8's vf7, src/contents/pokecamp/source/Unk_119ea90.cpp).
-// NON_MATCHING: register allocation: the original keeps the storage's address
-// in x19 and `this` in x20, the other way round here (two separate calls
-// instead of the loop keep `sp` in a register and add 0x20 at each use).
+// 0x7101161f80: an entry under each of two hashes.
 void Unk_241b570::vf7() {
-    struct Entry {
-        u64 hash;
-        Unk_1f2da68_Value (Unk_241b570::*function)(u64 arg);
-    };
-    const Entry entries[] = {
-        {0x7812cfa83cd0147f, &Unk_241b570::Unk_1162090},
-        {0xcb2087a9d0717484, &Unk_241b570::Unk_11620a0},
-    };
-    for (const Entry& entry : entries)
-        Unk_241b570_Add(this, entry.hash,
-                        Unk_241b570_Callable(Unk_241b570_Bound{this, entry.function}));
+    Unk_241b570_Add(this, 0x7812cfa83cd0147f, Unk_241b570_Bind(this, &Unk_241b570::Unk_1162090));
+    Unk_241b570_Add(this, 0xcb2087a9d0717484, Unk_241b570_Bind(this, &Unk_241b570::Unk_11620a0));
 }
 
 // 0x7101162090
