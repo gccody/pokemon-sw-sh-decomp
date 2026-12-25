@@ -18,24 +18,6 @@ public:
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-// The type between Unk_27effd0's and Unk_23dcb30's (its class isn't known yet).
-struct Unk_27f0240 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
-        return &type;
-    }
-};
-
-// The class of the type 0x71027d9b90 (declared here with only what
-// Unk_23ea698 needs).
-class Unk_23dcb30 : public Unk_27effd0 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27f0240::Unk_GetType());
-        return &type;
-    }
-};
-
 // claims Unk_23ea698
 class Unk_23ea698 : public Unk_23dcb30 {
 public:
@@ -58,13 +40,7 @@ public:
 static_assert(sizeof(Unk_23ea698) == 0x78, "Unk_23ea698");
 
 // 0x7100d4d590
-// NON_MATCHING: store order. The original stores +0x60 (8 bytes), +0x68 (2),
-// +0x6a (1), then +0x70, and the state before the vptrs: here the base's
-// zeroing is merged into one memset placed after the +0x70 store, so +0x70
-// comes first and +0x6a before +0x68, and the state is stored last.
-Unk_23ea698::Unk_23ea698() {
-    field_60 = 0;
-}
+Unk_23ea698::Unk_23ea698() {}
 
 // 0x7100d4d5e0
 void Unk_23ea698::vf12() {

@@ -1,10 +1,8 @@
 #pragma once
 // The base Unk_23ea698 (src/unsorted/Unk_d4d590.cpp) and Unk_23ea798
 // (src/unsorted/Unk_d4db40.cpp) share, named after its type object
-// (0x71027effd0, whose getter 0x7100c657d0 is out of line): both their
-// constructors zero the same fields from +0x60 to +0x78 (and then set the
-// state at +0x60 again, in their own bodies: Unk_23ea798's stores it after
-// its members). Its type's parent is Unk_239a418's.
+// (0x71027effd0, whose getter 0x7100c657d0 is out of line). Its type's parent
+// is Unk_239a418's.
 // Placeholder names: rename once the class is known.
 #include <types.h>
 
@@ -101,13 +99,9 @@ PKMN_OFFSET_ASSERT(Unk_27effd0_Owner, field_7c1, 0x7c1);
 
 class Unk_27effd0 : public Unk_239a418 {
 public:
-    Unk_27effd0()
-        : field_60(0),
-          field_64(0),
-          field_68(false),
-          field_69(false),
-          field_6a(false),
-          field_70(nullptr) {}
+    // field_6a and field_70 are the derived classes' to zero: the original
+    // clears +0x60..+0x6a in one go before it.
+    Unk_27effd0() : field_60(0), field_64(0), field_68(false), field_69(false) {}
 
     static const Unk_239a418_Type* Unk_GetType();
 
@@ -136,3 +130,29 @@ PKMN_OFFSET_ASSERT(Unk_27effd0, field_64, 0x64);
 PKMN_OFFSET_ASSERT(Unk_27effd0, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_27effd0, field_6a, 0x6a);
 PKMN_OFFSET_ASSERT(Unk_27effd0, field_70, 0x70);
+
+// The type between Unk_27effd0's and Unk_23dcb30's (its class isn't known yet).
+struct Unk_27f0240 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
+        return &type;
+    }
+};
+
+// The class of the type 0x71027d9b90 (declared here with only what the
+// controllers on it need).
+class Unk_23dcb30 : public Unk_27effd0 {
+public:
+    Unk_23dcb30() {
+        field_6a = false;
+        field_70 = nullptr;
+        field_60 = 0;
+    }
+
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27f0240::Unk_GetType());
+        return &type;
+    }
+
+    const Unk_239a418_Type* vf_type() override;
+};
