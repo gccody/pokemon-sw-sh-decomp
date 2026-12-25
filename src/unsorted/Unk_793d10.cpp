@@ -53,13 +53,13 @@ bool Unk_793f30(Unk_23a8158* self, const Unk_5cfaf0_Name* name, const Unk_5cfaf0
 
 // Slot 3.
 // 0x7100793fb0
-bool Unk_793fb0(Unk_23a8158* self, u64 name, u32 arg2, f32 arg3) {
+bool Unk_793fb0(Unk_23a8158* self, u64 name, f32 arg2, u32 arg3) {
     if (!self->Unk_HasName())
         return false;
     s64 index = Unk_791a00(Unk_24ba4f0, self, false);
     if (index == -1)
         return false;
-    return Unk_793b20(reinterpret_cast<u64>(Unk_27ce848), name, arg3, index, arg2);
+    return Unk_793b20(reinterpret_cast<u64>(Unk_27ce848), name, arg2, index, arg3);
 }
 
 // Slot 4.

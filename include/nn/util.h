@@ -34,6 +34,7 @@ extern const float CosCoefficients[];
 extern const float FloatQuaternionEpsilon;
 extern const float FloatUlp;
 extern const uint32_t AngleIndexHalfRound;
+extern const uint32_t AngleIndexQuarterRound;
 // 256 samples of a full turn: cos, sin and the differences to the next.
 struct Unk_SinCosSample {
     float field_0;
@@ -42,6 +43,13 @@ struct Unk_SinCosSample {
     float field_c;
 };
 extern const Unk_SinCosSample SinCosSampleTable[];
+// Arc tangents of 0 to 1 in steps of 1/128: the angle, and the difference to
+// the next.
+struct Unk_AtanSample {
+    uint32_t field_0;
+    float field_4;
+};
+extern const Unk_AtanSample AtanSampleTable[];
 }  // namespace detail
 
 class BinaryFileHeader {
