@@ -7,6 +7,7 @@
 #include <new>
 
 struct Unk_12f0100;
+class Unk_23d2148;
 struct Unk_23c1b18;
 struct Unk_59b060;
 struct Unk_8e1ef0_Manager;
@@ -482,7 +483,7 @@ void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 extern u32 Unk_2771620;
 bool Unk_b958b0(void*);
 void Unk_b91750(void*, void*);
-void Unk_b91cd0(void*);
+void Unk_b91cd0(Unk_23d2148*);
 Unk_239a418_Ref<Unk_b95d30_Local38_0> Unk_b33aa0(const Unk_b33500_Self*,
                                                  Unk_239a418_Ref<Unk_239a418>);
 void Unk_ee19e0(void*, u64, f32);
@@ -598,7 +599,7 @@ void Unk_b95620(void* a0) {
     }
     if (__atomic_load_n(&p1->field_54, __ATOMIC_ACQUIRE) != 0) {
         Unk_b95620_S0* p2 = Unk_LockIf<Unk_b95620_S0, Unk_b958b0>(p1);
-        Unk_b91cd0(p2);
+        Unk_b91cd0(reinterpret_cast<Unk_23d2148*>(p2));
         if (p2 != nullptr) {
             reinterpret_cast<Unk_b95620_S1*>(reinterpret_cast<u8*>(p2) + 0x48)->vf3();
         }
