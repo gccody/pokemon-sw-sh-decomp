@@ -6,6 +6,13 @@
 
 
 bool Unk_15bc5d0(const char* a, const char* b);
+// 0x71015b8a10 (lib/nx_middleware/leaf/Unk_15b79f0.cpp): bits 16 to 23 of a result's code
+struct Unk_15b8a10;
+u32 Unk_15b8a10_get(const Unk_15b8a10* self);
+
+inline bool Unk_Is(const Unk_15bbc10& result, u32 code) {
+    return Unk_15bbc70_check(reinterpret_cast<const Unk_15bbc70*>(&result), &code);
+}
 
 // 0x7101585020, 0x7101587030
 template <int Version>
@@ -218,7 +225,7 @@ void Unk_1585020<Version>::Unk_1586270() {
         this->Unk_15cc060(Step(&Unk_1585020::Unk_1586680, ""));
         return;
     }
-    if (Traits::GetMetas(m_client2, &m_context, param, _4c8)) {
+    if (Traits::GetMetas(m_client2, &m_context, param, &m_infos)) {
         Unk_15cbf00(Unk_CallContexts(), m_callId, m_context.m_callId);
         Unk_15ce0f0(reinterpret_cast<u64>(this), 2);
         Unk_15cc0b0(this, &m_context,
@@ -239,6 +246,85 @@ void Unk_1585020<Version>::Unk_1586b50() {
         Complete(m_context.GetResult());
         return;
     }
+    this->Unk_15cc060(Step(&Unk_1585020::Unk_1586680, ""));
+}
+
+// 0x7101586680, 0x7101588690: asks for the next object that's described; the
+// others have no data.
+// NON_MATCHING: the registers that hold the object's description
+template <int Version>
+void Unk_1585020<Version>::Unk_1586680() {
+    if (Unk_Context() == nullptr) {
+        Complete(Unk_15bbc10(0x80010004));
+        return;
+    }
+    if (field_4b8 > field_498.size() || m_objects.size() == field_4bc) {
+        Complete(Unk_15bbc10(0x10001));
+        return;
+    }
+    typename Traits::Info info;
+    bool found = false;
+    for (auto it = m_infos.begin(); it != m_infos.end(); ++it) {
+        if (Traits::GetId(*it) == m_objects.at(field_4bc).m_id) {
+            info = *it;
+            found = true;
+        }
+    }
+    if (!found) {
+        m_cache.Unk_Set10(m_objects.at(field_4bc).field_10);
+        m_listener->vf3(&m_cache, nullptr, m_cache.field_10);
+        if (Unk_Context() == nullptr) {
+            Complete(Unk_15bbc10(0x80010004));
+            return;
+        }
+        field_4bc++;
+    } else {
+        Traits::Tell(m_listener, info, m_objects.at(field_4bc).field_10);
+        if (Unk_Context() == nullptr) {
+            Complete(Unk_15bbc10(0x80010004));
+            return;
+        }
+        delete m_receiver;
+        m_receiver = new typename Traits::Receiver(field_498.at(field_4b8), &m_context, info);
+        typename Traits::GetParam param;
+        Traits::SetId(param, m_objects.at(field_4bc).m_id);
+        if ((m_client->*Traits::GetFunction())(&m_context, param, m_receiver)) {
+            Unk_15cbf00(Unk_CallContexts(), m_callId, m_context.m_callId);
+            Unk_15ce0f0(reinterpret_cast<u64>(this), 2);
+            Unk_15cc0b0(this, &m_context,
+                        reinterpret_cast<u64>(new Step(&Unk_1585020::Unk_1586cb0, "")));
+        } else {
+            Complete(Unk_15bbc10(0x8001000d));
+        }
+    }
+}
+
+// 0x7101586cb0, 0x7101588d50: an object's data has come (or there's none).
+template <int Version>
+void Unk_1585020<Version>::Unk_1586cb0() {
+    if (Unk_Context() == nullptr || m_context.m_state == 4) {
+        Complete(Unk_15bbc10(0x80010004));
+        return;
+    }
+    bool missing = false;
+    if (m_context.m_state != 2) {
+        Unk_15bbc10 result = m_context.GetResult();
+        if (Unk_15b8a10_get(reinterpret_cast<const Unk_15b8a10*>(&result)) != 0x69 ||
+            Unk_Is(result, 0x80690001)) {
+            Complete(result);
+            return;
+        }
+        missing = true;
+    }
+    m_cache.Unk_Set10(m_objects.at(field_4bc).field_10);
+    if (!missing) {
+        m_listener->vf3(&m_cache, *reinterpret_cast<void* const*>(&field_498.at(field_4b8)),
+                        m_cache.field_10);
+        field_4b8++;
+    } else {
+        m_listener->vf3(&m_cache, nullptr, m_cache.field_10);
+    }
+    field_4bc++;
     this->Unk_15cc060(Step(&Unk_1585020::Unk_1586680, ""));
 }
 
