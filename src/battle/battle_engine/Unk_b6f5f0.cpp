@@ -25,7 +25,7 @@ struct Unk_67be60;
 u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 // src/battle/battle_engine/Unk_137b540.cpp: copies a string of u16 units.
-u32 Unk_67be60_call(Unk_67be60* self, u64 value);
+u32 Unk_67be60_call(Unk_67be60* self, const u16* value);
 // src/unsorted/Unk_67c530.cpp: UTF-16 to UTF-8 and back.
 u64 Unk_67c7e0(char* dst, u64 dstSize, const u16* src, u64 srcCount);
 u64 Unk_67c910(u16* dst, u64 dstSize, const char* src, u64 srcSize);
@@ -205,7 +205,7 @@ u32 Unk_b6f8c0::Unk_b6fa70(Unk_67be60* target) const {
     code[3] = 0;
     u16 name[4];
     Unk_67c910(name, 4, code, std::strlen(code));
-    return Unk_67be60_call(target, reinterpret_cast<u64>(name));
+    return Unk_67be60_call(target, reinterpret_cast<const u16*>(name));
 }
 
 // 0x7100b6fad0

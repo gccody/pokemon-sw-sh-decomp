@@ -206,7 +206,7 @@ struct Unk_77e0a0_S0 {
 PKMN_OFFSET_ASSERT(Unk_77e0a0_S0, field_2, 0x2);
 void Unk_770b80(void*, u32, u32);
 u16 Unk_770a50(const void*, u32);
-u64 Unk_67be60_call(Unk_67be60*, u64);
+u64 Unk_67be60_call(Unk_67be60*, const u16*);
 void* Unk_770af0(void*, u32, u32);
 void* Unk_76bb10(void*, u64, u32);
 u32 Unk_772950(void*);
@@ -248,7 +248,7 @@ void* Unk_775090(void* a0, void* a1) {
         } else {
             v2 = reinterpret_cast<u64>(&Unk_2779f38);
         }
-        u64 r0 = Unk_67be60_call(static_cast<Unk_67be60*>(a1), v2);
+        u64 r0 = Unk_67be60_call(static_cast<Unk_67be60*>(a1), reinterpret_cast<const u16*>(v2));
         if (self->field_18 != 0) {
             return reinterpret_cast<void*>(r0);
         }
@@ -309,7 +309,7 @@ void* Unk_7754d0(void* a0, void* a1) {
     } else {
         v2 = reinterpret_cast<u64>(&Unk_2779fd8);
     }
-    u64 r0 = Unk_67be60_call(static_cast<Unk_67be60*>(a1), v2);
+    u64 r0 = Unk_67be60_call(static_cast<Unk_67be60*>(a1), reinterpret_cast<const u16*>(v2));
     if (self->field_18 != 0) {
         return reinterpret_cast<void*>(r0);
     }
@@ -425,7 +425,7 @@ void* Unk_777330(void* a0, void* a1) {
     } else {
         v2 = reinterpret_cast<u64>(&Unk_2779f88);
     }
-    u64 r0 = Unk_67be60_call(static_cast<Unk_67be60*>(a1), v2);
+    u64 r0 = Unk_67be60_call(static_cast<Unk_67be60*>(a1), reinterpret_cast<const u16*>(v2));
     if (self->field_18 != 0) {
         return reinterpret_cast<void*>(r0);
     }

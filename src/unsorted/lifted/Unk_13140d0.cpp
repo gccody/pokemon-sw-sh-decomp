@@ -89,7 +89,7 @@ struct Unk_24ba750_Data_0_10 {
     virtual void vf3(u64, u64, u64);
 };
 u64 Unk_1353b30(u64, u32);
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 void Unk_67be10_call(Unk_67be10*, const Unk_67be10_arg1*);
 void Unk_1318510(void*);
 extern Unk_24ba750_Data_0* Unk_24ba750;
@@ -99,7 +99,7 @@ void Unk_13140d0(void* a0, u32 a1, u64 a2, u32 a3) {
     Unk_13140d0_Self* self = static_cast<Unk_13140d0_Self*>(a0);
     u64 r0 = Unk_1353b30(a2, a3);
     void* p0 = self->field_170;
-    Unk_67be60_call(static_cast<Unk_67be60*>(p0), r0);
+    Unk_67be60_call(static_cast<Unk_67be60*>(p0), reinterpret_cast<const u16*>(r0));
     u32 v0 = self->field_198;
     if (v0 <= a1) {
         return;

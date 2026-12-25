@@ -20,7 +20,7 @@ void Unk_23ca420::Unk_ae1080() {
         case 2:
             if (field_700.field_10 != 0) {
                 Unk_239a418_Ref<Unk_67be60> words(Unk_New().Create<Unk_67be60>(field_8, 0x400));
-                Unk_67be60_call(words.m_ptr, field_700.field_10);
+                Unk_67be60_call(words.m_ptr, reinterpret_cast<const u16*>(field_700.field_10));
                 Unk_ae3230_SetPane(field_b28.m_ptr, Unk_5cfaf0_Name::Hash(field_700.field_8),
                                    field_b30);
                 Unk_1313430(field_b38.m_ptr, 0, reinterpret_cast<u64>(words.m_ptr),
@@ -41,7 +41,8 @@ void Unk_23ca420::Unk_ae1080() {
             break;
         case 1:
             if (field_700.field_30 != 0 && field_700.field_38 != -1 && field_700.field_3a != -1) {
-                Unk_67be60_call(reinterpret_cast<Unk_67be60*>(field_b30.m_ptr), field_700.field_30);
+                Unk_67be60_call(reinterpret_cast<Unk_67be60*>(field_b30.m_ptr),
+                                reinterpret_cast<const u16*>(field_700.field_30));
                 Unk_1314a80(field_b38.m_ptr, 0, *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr),
                             field_700.field_38, field_700.field_3a);
                 Unk_ae3230_SetPane(field_b28.m_ptr, Unk_5cfaf0_Name::Hash(field_700.field_8),
@@ -62,9 +63,10 @@ void Unk_23ca420::Unk_ae1080() {
     for (u32 i = 0; i < 6; ++i) {
         if (field_700.field_90[i] != 999) {
             u8 option = field_700.field_90[i];
-            Unk_67be60_call(reinterpret_cast<Unk_67be60*>(field_908[option].m_ptr),
-                            Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
-                                field_700.field_a8[option].m_ptr)));
+            Unk_67be60_call(
+                reinterpret_cast<Unk_67be60*>(field_908[option].m_ptr),
+                reinterpret_cast<const u16*>(Unk_67bdb0_getField58(
+                    reinterpret_cast<const Unk_67bdb0*>(field_700.field_a8[option].m_ptr))));
             field_ae0[option] = field_908[option].m_ptr;
             field_990[option] = field_700.field_e0[option];
             any = true;

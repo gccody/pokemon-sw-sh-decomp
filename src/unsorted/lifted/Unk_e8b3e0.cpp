@@ -402,7 +402,7 @@ struct Unk_e959f0_Self_10 {
     virtual void vf3(u64, u64, u32);
 };
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 void Unk_1305d30(void*, void*, u32, u32);
 void Unk_e8c910(void*);
 extern u8 Unk_27e08f0 __attribute__((visibility("hidden")));
@@ -490,7 +490,7 @@ void Unk_e91da0(u64) {
 Unk_e91e30_Return Unk_e91e30(void* a0, u64 a1, u32 a2) {
     Unk_e91e30_Self* self = static_cast<Unk_e91e30_Self*>(a0);
     Unk_e91e30_Return result;
-    Unk_67be60_call(static_cast<Unk_67be60*>(self->field_7f0), a1);
+    Unk_67be60_call(static_cast<Unk_67be60*>(self->field_7f0), reinterpret_cast<const u16*>(a1));
     Unk_e91e30_Self_7f8* p0 = self->field_7f8;
     Unk_e91e30_Self_7f8* l0;
     l0 = p0;

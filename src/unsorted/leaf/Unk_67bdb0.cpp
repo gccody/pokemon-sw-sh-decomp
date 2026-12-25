@@ -83,11 +83,11 @@ PKMN_OFFSET_ASSERT(Unk_67be60, field_7c, 0x7c);
 u32 Unk_67c120(u64, u64, u32);
 
 // 0x710067be60
-u32 Unk_67be60_call(Unk_67be60* self, u64 value) {
+u32 Unk_67be60_call(Unk_67be60* self, const u16* value) {
     if (self->field_7c == 0) {
         return 0;
     }
-    u32 r0 = Unk_67c120(self->field_58, value, self->field_78);
+    u32 r0 = Unk_67c120(self->field_58, reinterpret_cast<u64>(value), self->field_78);
     self->field_7a = r0;
     return r0 & 0xffff;
 }

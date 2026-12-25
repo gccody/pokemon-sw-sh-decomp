@@ -238,7 +238,7 @@ struct Unk_f31e80_Local38_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_f31e80_Local38_0, field_48, 0x48);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 u64 Unk_e79ac0(void*, void*);
 void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_f33060(void*, u64, bool, bool, bool);
@@ -298,7 +298,7 @@ void Unk_f313a0(void* a0) {
     }
     Unk_239a418_Ref<Unk_f313a0_Local38_0> p8(
         reinterpret_cast<const Unk_239a418_Ref<Unk_f313a0_Local38_0>&>(p7->field_78));
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p8.m_ptr), reinterpret_cast<u64>(&Unk_1f1ebc4));
+    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p8.m_ptr), reinterpret_cast<const u16*>(&Unk_1f1ebc4));
     void* p9 = p7->field_70;
     Unk_f313a0_Local38_0* p10 = p7->field_78;
     l1 = p10;
@@ -378,7 +378,7 @@ void Unk_f31e80(void* a0) {
     }
     Unk_239a418_Ref<Unk_f31e80_Local38_0> p8(
         reinterpret_cast<const Unk_239a418_Ref<Unk_f31e80_Local38_0>&>(p7->field_78));
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p8.m_ptr), reinterpret_cast<u64>(&Unk_1f1ebc4));
+    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p8.m_ptr), reinterpret_cast<const u16*>(&Unk_1f1ebc4));
     void* p9 = p7->field_70;
     Unk_f31e80_Local38_0* p10 = p7->field_78;
     l1 = p10;

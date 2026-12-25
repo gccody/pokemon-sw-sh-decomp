@@ -55,7 +55,7 @@ PKMN_OFFSET_ASSERT(Unk_67be60, field_78, 0x78);
 
 // Copies a string into it. Its name takes the characters' address as an
 // integer.
-u32 Unk_67be60_call(Unk_67be60* self, u64 value);
+u32 Unk_67be60_call(Unk_67be60* self, const u16* value);
 
 // 0x71008e0670
 bool Unk_8e0670(void* object) {
@@ -279,23 +279,23 @@ void Unk_8e0840(Unk_8e0670_Owner* self, u8 kind, u8 language, Unk_8e0670_Ref<Unk
     u64 index = Unk_8e0840_LanguageIndex(language);
     switch (kind) {
         case 0:
-            Unk_67be60_call(out.m_ptr,
-                            reinterpret_cast<u64>(self->field_180->field_1104[index].field_0));
+            Unk_67be60_call(out.m_ptr, reinterpret_cast<const u16*>(
+                                           self->field_180->field_1104[index].field_0));
             break;
         case 1:
-            Unk_67be60_call(out.m_ptr,
-                            reinterpret_cast<u64>(self->field_180->field_1104[index].field_4a));
+            Unk_67be60_call(out.m_ptr, reinterpret_cast<const u16*>(
+                                           self->field_180->field_1104[index].field_4a));
             break;
         case 2:
             Unk_67be60_call(out.m_ptr,
-                            reinterpret_cast<u64>(self->field_188->field_64[index].field_0));
+                            reinterpret_cast<const u16*>(self->field_188->field_64[index].field_0));
             break;
         case 3:
-            Unk_67be60_call(out.m_ptr,
-                            reinterpret_cast<u64>(self->field_188->field_64[index].field_4a));
+            Unk_67be60_call(
+                out.m_ptr, reinterpret_cast<const u16*>(self->field_188->field_64[index].field_4a));
             break;
         case 4:
-            Unk_67be60_call(out.m_ptr, reinterpret_cast<u64>(self->field_188->field_5f0));
+            Unk_67be60_call(out.m_ptr, reinterpret_cast<const u16*>(self->field_188->field_5f0));
             break;
     }
 }
