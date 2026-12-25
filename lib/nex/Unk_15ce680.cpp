@@ -104,19 +104,6 @@ void Unk_244fb88::Unk_15ce920(void* arg) {
     m_args.pop_back();
 }
 
-// Vtable 0x710244fa00 (lib/nex/Unk_15d48b0.h's Pacer has one at +0x10): its
-// destructor is inline here (Pacer's stores its vtable: the anonymous union
-// keeps clang from skipping that store, as in <nn/nex/RefCountedObject.h>).
-class Unk_244f9f0 : public nn::nex::Unk_15b6dc0_Object {
-public:
-    virtual ~Unk_244f9f0() {}
-
-    union {
-        u8 _8[0x30];
-    };
-};
-PKMN_SIZE_ASSERT(Unk_244f9f0, 0x38);
-
 // A condition variable (as lib/nex/include/nn/nex/Unk_15bbcf0.cpp declares it).
 class Unk_15bbdb0 {
 public:
@@ -147,6 +134,19 @@ public:
 };
 PKMN_SIZE_ASSERT(CriticalSection, 0x48);
 
+// N2nn3nex6ChronoE (lib/nex/Unk_15cc1c0.cpp): its destructor is inline here (Pacer's stores
+// its vtable: the anonymous union keeps clang from skipping that store, as in
+// <nn/nex/RefCountedObject.h>).
+class Chrono : public Unk_15b6dc0_Object {
+public:
+    virtual ~Chrono() {}
+
+    union {
+        u8 _8[0x28];
+    };
+};
+PKMN_SIZE_ASSERT(Chrono, 0x30);
+
 // N2nn3nex5PacerE (lib/nex/Unk_15d48b0.h): a clock, a condition variable and
 // its lock, and the statistics of the waits.
 class Pacer : public RootObject {
@@ -155,7 +155,8 @@ public:
     virtual void vf2();
 
     u64 field_8;
-    Unk_244f9f0 m_clock;
+    Chrono m_clock;
+    u64 field_40;
     Unk_15bbdb0 m_condition;
     CriticalSection m_lock;
     u8 _a0[0x30];
