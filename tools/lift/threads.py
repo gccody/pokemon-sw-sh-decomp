@@ -203,13 +203,47 @@ class Threads:
             ok = [v for v in some if passes(c, v) == was]
             if ok and all(passes(t, v) == want for v in ok):
                 return True
-        return False
+        return self.o["recalled"] and self.recalled(t, want, p, k)
+
+    def recalled(self, t, want, p, k):
+        """The same for a test of a member that is loaded again: by what was last stored there on the way, or by the test of
+        an earlier load of it."""
+        x = self.root(t.a[0])
+        if x.op != "load" or len(x.a) != 1:
+            return False
+        at, size = self.based(x.a[0], x.imm[0]), x.imm[1]
+        b, to = p, k
+        while True:
+            c = self.simple(b) if len(b.succ) == 2 else None
+            y = self.root(c.a[0]) if c is not None else None
+            if y is not None and y.op == "load" and len(y.a) == 1 and y.imm[1] == size and self.based(y.a[0], y.imm[0]) == at:
+                was = b.succ[0] is to
+                some = {0, 1, 2, -1}
+                for z in (c, t):
+                    m = 1 << z.imm[0] if z.op == "bit" else self.resolve(z.a[1]).imm
+                    some |= {m - 1, m, m + 1}
+                ok = [v for v in some if passes(c, v) == was and (size > 1 or 0 <= v < 256)]
+                return bool(ok) and all(passes(t, v) == want for v in ok)
+            for v in reversed(b.ops):
+                if v.op == "store" and len(v.a) == 2 and self.based(v.a[0], v.imm[0]) == at:
+                    z = self.resolve(v.a[1])
+                    return v.imm[1] == size and z.op == "const" and passes(t, z.imm) == want
+                if v.op in ("call", "atomic"):
+                    return False
+            a = self.idom[b]
+            if a is b:
+                return False
+            b, to = a, b if b.pred == [a] else None
 
     def root(self, v):
         v = self.resolve(v)
         while v.op in VIEWS:
             v = self.resolve(v.a[0])
         return v
+
+    def known_above(self, z, above) -> bool:
+        """Whether what z reads through is there in all the ways that the blocks `above` lead to."""
+        return all(y.op in ("const", "got", "addr", "arg", "local") or y.blk in above for y in map(self.resolve, z.a))
 
     def thread_back(self, c, t, want, k, i, invent, others=None) -> bool:
         """A block of its own for c's test t, which every other way into k (or those in `others`) goes through."""
@@ -248,6 +282,9 @@ class Threads:
         m = Block(c.addr + 1)
         x = None if v is None else Val("phi", [v, *values], v.w, None, blk=m)
         memo = {} if v is None else dict.fromkeys([v.n, *halves], x)
+        again = self.root(t.a[0]) if v is None and self.o["recalled"] else None
+        if again is not None and (again.op != "load" or not self.known_above(again, above)):
+            again = None
 
         def moved(z):
             """z, read after m instead of after c; None when it isn't known there."""
@@ -262,6 +299,11 @@ class Threads:
                 out = None if None in a else z if all(p is self.resolve(q) for p, q in zip(a, z.a)) else Val(z.op, a, z.w, z.imm, z.fp, m)
                 if out is not None:
                     out.pc = z.pc
+            elif z is again or again is not None and z.op == "load" and z.blk is c and len(z.a) == 1 and self.known_above(z, above):
+                # it's read again
+                out = Val("load", list(z.a), z.w, z.imm, z.fp, blk=m)
+                out.n, out.pc = max((y.n for y in (*c.ops, *c.phis)), default=t.n) + 0.25 + len(m.ops) / 1024, z.pc
+                m.ops.append(out)
             else:
                 out = None
             memo[z.n] = out
@@ -305,4 +347,9 @@ class Threads:
         low.pred = [m if p is c else p for p in low.pred]
         c.term, c.succ = ("goto",), [m]
         self.f.blocks.append(m)
+        if self.o["recalled"] and not c.ops and not c.phis and len(c.pred) == 1 and m not in (q := c.pred[0]).succ and c not in self.headers:
+            q.succ = [m if s is c else s for s in q.succ]       # straight to the test
+            m.pred[0] = q
+            self.f.blocks.remove(c)
+            self.relocate(c, q)
         return True

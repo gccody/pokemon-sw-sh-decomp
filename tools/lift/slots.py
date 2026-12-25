@@ -10,6 +10,9 @@ WRITES = ("store", "clear", "copy16")
 class Slots:
     """A part of shape.py's `Shaper`."""
 
+    whole = 0                   # the size of the objects made, where it's known
+    beginning: set = set()      # the stores that begin an object though another store's is there
+
     def relive(self, cls, size):
         """Objects of the class `cls` that share their slot with others: each builder begins an object,
         and so does the first plain store after one. What reads the slot belongs to the objects that
@@ -27,6 +30,26 @@ class Slots:
                     starts.add(self.frame(v.sret))
         for at in sorted(x for x in starts if x is not None):
             self.relive_slot(at, size)
+
+    def results_apart(self):
+        """Slots that several calls return an object in, one after the other: an object for each call. Slots of references,
+        strings and hashed names have their own ways."""
+        built, taken = {}, set()
+        for b in self.f.blocks:
+            for v in b.ops:
+                if v.op == "call" and v.sret is not None and (at := self.frame(v.sret)) is not None:
+                    built[at] = built.get(at, 0) + 1
+                if v.op == "call":
+                    taken |= {f for x in (*v.a, v.sret) if x is not None and (f := self.frame(x)) is not None}
+        for at in sorted(at for at, n in built.items() if n > 1 and at not in self.slots and at not in self.labelled):
+            local = next((x for x in self.f.vals() if x.op == "local" and x.imm[0] == at), None)
+            if local is None or local.n in self.strings or local.n in self.hashed_objects or local.n in self.renewed:
+                continue
+            size = min(min((f for f in taken if f > at), default=at + 8) - at, 0x40)
+            self.beginning, self.whole = self.beginnings(at, size), size
+            self.relive_slot(at, size)
+            self.beginning, self.whole = set(), 0
+            self.regains = True
 
     def regained(self):
         """Slots that a heap's scope (SCOPE) has after another object: `heap->`, which is a pointer with a scope
@@ -58,7 +81,7 @@ class Slots:
                 places.setdefault(x.imm[0], []).append(x)
         for xs in places.values():
             for at in xs:
-                if len(xs) < 2 and at.n not in self.renewed or at.n in self.scoped:
+                if len(xs) < 2 and at.n not in self.renewed or at.n in self.scoped or self.o["lived"] and self.is_key(at):
                     continue
                 if at.n in outside:
                     continue
@@ -77,6 +100,11 @@ class Slots:
         return [tuple(self.blocks_of(y, shared) if isinstance(y, list) and all(isinstance(z, tuple) and z and isinstance(
             z[0], str) for z in y) else y for y in s) if s[0] in ("if", "switch", "loop", "while", "dowhile", "scope") else s for s in out]
 
+    def is_key(self, at) -> bool:
+        """Whether it's a key, which keys.py writes where it's passed."""
+        return any(v.op in ("call", "made") and (cal := self.callee_of(v)) is not None and any(
+            p == "const Unk_112dd40&" and self.resolve(x) is at for x, p in zip(v.a[cal.cls is not None and not cal.static:], cal.params)) for v in self.all)
+
     def used_around(self, s, at) -> bool:
         """Whether more than one of the lists in the statement s use the object `at`, or what's around them."""
         lists = [y for y in s if isinstance(y, list)]
@@ -84,8 +112,15 @@ class Slots:
 
     def used_in(self, stmts, at):
         """Which of the statements use the object `at`, as a call's result too."""
+        def inlined(x, depth=0):
+            """Whether an operand reads it: a call whose result is written where it's used is part of the statement."""
+            return x is at or depth < 16 and x.op != "phi" and (x.n not in self.mat or x.op == "call") and any(
+                inlined(y, depth + 1) for y in x.a if y is not None and (y.op != "call" or x.op == "callres"))
+
+        def walk(x):
+            return inlined(x) if isinstance(x, Val) and x.op != "call" and x.n not in self.mat else isinstance(x, (list, tuple)) and any(map(walk, x))
         return [i for i, s in enumerate(stmts) if self.mentions([s], at) or s[0] == "call" and isinstance(s[1], Val)
-                and s[1].sret is not None and self.resolve(s[1].sret) is at]
+                and s[1].sret is not None and self.resolve(s[1].sret) is at or self.o["lived"] and walk(s[2] if s[0] == "set" else s[1:])]
 
     def started(self, v):
         """What the effect v builds, by a constructor too: (its address, its class or None), None for others."""
@@ -108,7 +143,8 @@ class Slots:
                 continue
             t = self.started(v)
             into = self.within(t[0], at, size) if t is not None else None
-            plain = v.op in WRITES and self.within(v.a[0], at, size) is not None and not any(k for _, k in state)
+            plain = v.op in WRITES and self.within(v.a[0], at, size) is not None and (
+                not any(k for _, k in state) or v.n in self.beginning)
             if group is not None:
                 if (into != 0 or len(here) > 1) and not plain and state:
                     for n, _ in state:
@@ -119,6 +155,23 @@ class Slots:
             if into == 0 or plain:
                 state = frozenset({(v.n, plain)})
         return state
+
+    def beginnings(self, at, size):
+        """The first store of each run that writes all of the slot that stores ever write: an object of its own, even
+        where a store wrote the last one."""
+        runs = []
+        for b in self.f.blocks:
+            run = None
+            for v in b.ops:
+                if v.op == "store" and len(v.a) == 2 and (k := self.within(v.a[0], at, size)) is not None \
+                        and self.within(v.a[1], at, size) is None:
+                    if run is None:
+                        runs.append(run := (v.n, set()))
+                    run[1].add(k + v.imm[0])
+                elif any(self.within(x, at, size) is not None for x in (*v.a, v.sret)):
+                    run = None
+        every = set().union(*(ks for _, ks in runs)) if runs else set()
+        return {n for n, ks in runs if ks == every}
 
     def reaching(self, at, size):
         into, outs, work = {self.f.entry: frozenset()}, {}, [self.f.entry]
@@ -182,7 +235,7 @@ class Slots:
                         return x
                     o = fresh.get(rep(n))
                     if o is None:
-                        o = fresh[rep(n)] = Val("local", (), 8, (at, 8), blk=self.f.entry)
+                        o = fresh[rep(n)] = Val("local", (), 8, (at, max(8, self.whole)), blk=self.f.entry)
                         self.renewed.add(o.n)
                     if not k and (y := self.resolve(x)).n in self.strings:      # a string is one still
                         self.strings[o.n] = self.strings[y.n]

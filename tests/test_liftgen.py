@@ -3263,7 +3263,7 @@ def test_two_ways_out_of_a_loop_with_one_value():
              0x91001108, b(-6), 0xAA0903E8, ldr_w(0, 8, 4), RET]
     _, func = lift(words, ["void*", "u32"], {"ended": False})
     assert re.findall(r"return (\w+)\[1\];", func) == ["p2"] and "p3" not in func
-    assert "p3 = p1;" in lift(words, ["void*", "u32"], {"evens": False, "ended": False})[1]
+    assert "p3 = p1;" in lift(words, ["void*", "u32"], {"evens": False, "ended": False, "meeting": False})[1]
 
 
 def named(i, at=0):
@@ -4550,7 +4550,7 @@ def test_result_in_memory_stored_where_paths_meet():
     sr = SimpleNamespace(op="sret", n=1, a=())
     store = SimpleNamespace(op="store", n=2, a=[sr, sr], imm=(0, 8, False))
     other = SimpleNamespace(op="store", n=3, a=[store, sr], imm=(0, 8, False))
-    shaper = SimpleNamespace(f=SimpleNamespace(args={"x8": sr}), builder=lambda v: None, resolve=lambda x: x, frame=lambda *a: None,
+    shaper = SimpleNamespace(o={"finished": False}, f=SimpleNamespace(args={"x8": sr}), builder=lambda v: None, resolve=lambda x: x, frame=lambda *a: None,
                              place=lambda *a: None)
     for v, shared in ((store, False), (other, True)):
         assert Temporaries.shared_tail(shaper, SimpleNamespace(term=("ret", None), pred=[1, 2], ops=[v])) is shared
@@ -4916,7 +4916,7 @@ def test_object_used_around_a_block_has_none_of_its_own():
     def mentions(stmts, at):
         return any(x is at or isinstance(x, (list, tuple)) and mentions(x, at) for x in stmts)
     s = Shaper.__new__(Shaper)
-    s.all, s.renewed, s.scoped, s.mentions, s.resolve = [r, other], {1, 2}, set(), mentions, lambda v: v
+    s.all, s.renewed, s.scoped, s.mentions, s.resolve, s.o = [r, other], {1, 2}, set(), mentions, lambda v: v, {"lived": False}
     inner = [("store", r), ("call", r), ("call", None)]
     tree = [("store", r), ("if", None, inner, [])]
     assert s.blocks_of(tree) == tree
@@ -9413,3 +9413,35 @@ def test_short_literal_told_by_its_hash():
         return env.formats
     assert told(b"ID") == {0x7100000004}
     assert told(b"IE") == set() and told(b"long", b"long") == set()
+
+
+def test_variable_read_after_its_block():
+    from lift.outscoped import outscoped
+    func = """u32 Unk_1000(void* a0) {
+    if (a0 != nullptr) {
+        do {
+            u32 r1 = Unk_2000(a0);
+            u32 r2 = r1;
+        } while (r1 == 0);
+        return r1;
+    }
+    return 0;
+}
+"""
+    made = outscoped(func)
+    assert "        u32 r1;\n        do {\n            r1 = Unk_2000(a0);\n            u32 r2 = r1;\n" in made
+    assert outscoped(made) is None
+
+
+def test_result_built_before_paths_that_meet():
+    # x8 = f(a0); if (a0) a0->field_0 = 0; one return: nothing after the call is about the result
+    from lift.ir import Block
+    d, way, end = Block(ADDR), Block(ADDR + 4), Block(ADDR + 8)
+    way.pred, end.pred = [d], [d, way]
+    sr = SimpleNamespace(op="sret")
+    made = SimpleNamespace(op="call", sret=sr, a=())
+    d.ops = [made]
+    shaper = SimpleNamespace(idom={end: d}, f=SimpleNamespace(blocks=[d, way, end]), resolve=lambda x: x, builder=lambda v: None)
+    assert Temporaries.finished(shaper, end, sr)
+    d.ops, way.ops = [], [made]
+    assert not Temporaries.finished(shaper, end, sr)
