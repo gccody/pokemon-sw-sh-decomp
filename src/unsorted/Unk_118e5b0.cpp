@@ -6,6 +6,8 @@ struct Unk_239a418_Allocator;
 struct Unk_239bd80;
 struct Unk_23c1b18;
 struct Unk_27771c8;
+struct Unk_241cf90;
+struct Unk_68da40;
 template <typename>
 struct Unk_239a418_Ref;
 template <typename>
@@ -98,6 +100,10 @@ template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 void Unk_11b58b0(void*, void*);
+void Unk_11b5b50(void*, void*);
+void Unk_68d630(void*, void*);
+void Unk_68da40_update(const Unk_68da40*, u64);
+void Unk_68d950(void*, bool);
 
 // 0x710118e5b0
 Unk_118e5b0_Return Unk_118e5b0(void* a0, void* a1, void* a2, void* a3) {
@@ -125,5 +131,38 @@ Unk_118e5b0_Return Unk_118e5b0(void* a0, void* a1, void* a2, void* a3) {
                    Unk_239a418_Ref<Unk_23c1b18>(Unk_239a418_Ref<Unk_241f3f0>(r1)));
     }
     Unk_11b58b0(r1, r0);
+    return result;
+}
+
+// 0x710118e6c0
+Unk_118e5b0_Return Unk_118e6c0(void* a0, void* a1, u64 a2, void* a3) {
+    Unk_118e5b0_Self* self = static_cast<Unk_118e5b0_Self*>(a0);
+    Unk_118e5b0_Arg1_0** p1_ = static_cast<Unk_118e5b0_Arg1_0**>(a1);
+    Unk_118e5b0_Arg3* p3_ = static_cast<Unk_118e5b0_Arg3*>(a3);
+    Unk_118e5b0_Return result;
+    new (&result) Unk_118e5b0_Return(Unk_1157620(self->field_58, 3));
+    if (p3_->field_8 == nullptr) {
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+    if (p3_->field_8->field_170 == 0) {
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+    Unk_118e5b0_Return_0* p1 = result.field_0;
+    Unk_241cf90* r0 =
+        Unk_New().Create<Unk_241cf90>(static_cast<Unk_239a418_Allocator*>(p1->field_8));
+    Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p1),
+               Unk_239a418_Ref<Unk_23c1b18>(Unk_239a418_Ref<Unk_241cf90>(r0)));
+    Unk_68d630(r0, p3_);
+    Unk_68da40_update(reinterpret_cast<Unk_68da40*>(r0), a2);
+    Unk_68d950(r0, true);
+    Unk_241f3f0* r1 = Unk_59bee0<Unk_241f3f0>(reinterpret_cast<Unk_27771c8*>(*p1_),
+                                              Unk_59bee0_Tag<Unk_241f3f0>());
+    if (r1 == nullptr) {
+        Unk_118e5b0_Arg1_0* p2 = *p1_;
+        r1 = Unk_New().Create<Unk_241f3f0>(static_cast<Unk_239a418_Allocator*>(p2->field_8));
+        Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p2),
+                   Unk_239a418_Ref<Unk_23c1b18>(Unk_239a418_Ref<Unk_241f3f0>(r1)));
+    }
+    Unk_11b5b50(r1, r0);
     return result;
 }

@@ -112,8 +112,7 @@ bool Unk_113a1c0(const Unk_1139f10_Self* self) {
 void Unk_113a3d0(Unk_1139f10_Self* self,
                  const Unk_239a418_Ref<Unk_239a418>& target,
                  Unk_241c218_Pair id,
-                 bool flag,
-                 u32) {
+                 bool flag) {
     Unk_1160e20(self, id, 0);
     self->field_4f8.Reset();
     self->SetState(2);

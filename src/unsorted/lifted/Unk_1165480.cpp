@@ -226,7 +226,19 @@ u64 GetCurrentThread();
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 Unk_1165480_Self_78* Unk_11685c0(void*, void*, void*);
-void Unk_1168430(u64, void*, u64, u64, u32, void*, void*, void*);
+class Unk_1168430_Group;
+class Unk_1139f10_Self;
+struct Unk_241c218_Pair {
+    u64 field_0;
+    u64 field_8;
+};
+template <class... Rest>
+void Unk_1168430_AddAll(u64,
+                        Unk_239a418_Ref<Unk_1168430_Group>,
+                        Unk_241c218_Pair,
+                        bool,
+                        Unk_1139f10_Self*,
+                        Rest...);
 void Unk_5cf8d0(nn::os::LightEventType*);
 inline Unk_239a418::~Unk_239a418() {
     Unk_1168150_Self_58* p0 = static_cast<Unk_241bdb0*>(this)->field_58;
@@ -282,8 +294,10 @@ void Unk_1165480(void* a0, u64 a1, u64 a2, void* a3, void* a4, void* a5) {
         self->field_78 = nullptr;
     }
     self->field_78 = r1;
-    Unk_239a418_Ref<Unk_1165480_Self_78> l2((r1));
-    Unk_1168430(reinterpret_cast<u64>(self), &l2, a1, a2, 1, a3, a4, a5);
+    Unk_1168430_AddAll(reinterpret_cast<u64>(self),
+                       Unk_239a418_Ref<Unk_1168430_Group>(reinterpret_cast<Unk_1168430_Group*>(r1)),
+                       Unk_241c218_Pair{a1, a2}, true, static_cast<Unk_1139f10_Self*>(a3),
+                       static_cast<Unk_1139f10_Self*>(a4), static_cast<Unk_1139f10_Self*>(a5));
 }
 
 // 0x7101168150
