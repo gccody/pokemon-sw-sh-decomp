@@ -200,9 +200,9 @@ struct Unk_240d0f8 {
 struct Unk_240d0d8 {
     virtual ~Unk_240d0d8();
     Unk_240d0d8() {}
+    void Unk_107b1e0();
 };
 void Unk_15cf190(nn::nex::qBuffer*, u64, u64);
-void Unk_107b1e0(void*);
 void Unk_15bbc30(Unk_15bbc10*, const bool&);
 inline Unk_244bae8_Base::Unk_244bae8_Base() : nn::nex::StepSequenceJob(2, Unk_15c5880_arg()) {
     field_a0 = 0;
@@ -252,7 +252,7 @@ Unk_244bae8::Unk_244bae8() : Unk_244bae8_Base() {
     field_2d8 = 0;
     field_2e0 = 0;
     new (reinterpret_cast<u8*>(this) + 0x1b8) Unk_240d0d8;
-    Unk_107b1e0(field_1b8);
+    reinterpret_cast<Unk_240d0d8*>(field_1b8)->Unk_107b1e0();
     field_2e8 = 0;
     field_2f8 = false;
     new (reinterpret_cast<u8*>(this) + 0x308) Unk_23a2630;

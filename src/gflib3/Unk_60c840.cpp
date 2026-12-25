@@ -28,7 +28,7 @@ struct Unk_6009f0_arg1;
 void Unk_6009f0_call(Unk_6009f0* self, const Unk_6009f0_arg1* value);
 
 // What a node on Unk_2399708 is made for: its event argument at +0x48.
-class Unk_60c650_Object : public Unk_239a418_Base, public Unk_2399708_Arg {};
+class Unk_60c650_Object : public Unk_239a418_Base, public Unk_239a458 {};
 
 // 0x71005d1b50: sets a node's flag 0x10 (+0x130). Its placeholder name takes
 // a struct of its own.
@@ -51,7 +51,7 @@ public:
     using Refs = std::vector<Unk_239a418_Ref<Unk_239a418_Handle>,
                              Unk_239a418_StdAllocator<Unk_239a418_Ref<Unk_239a418_Handle>>>;
 
-    Unk_239c3d0(void* registry, Unk_2399708_Arg* object, s32 part, Refs& refs)
+    Unk_239c3d0(void* registry, Unk_239a458* object, s32 part, Refs& refs)
         : Unk_2399708(registry, object, true), field_2a0(part), field_2a8(&refs) {}
 
     static const Unk_239a418_Type* Unk_GetType() {
