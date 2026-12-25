@@ -1,7 +1,7 @@
 // Scope: common
 //
 // Fills in an information panel from what it shows: its two texts, then each
-// of its lines (src/unsorted/Unk_14cec60.cpp); and shows one of its players,
+// of its lines (Unk_14cec60.cpp); and shows one of its players,
 // whose part's name is made of the panel's own. Placeholder names: rename once
 // the classes are known.
 #include "gflib3/Unk_239a418.h"
@@ -31,7 +31,7 @@ void Unk_14d0480(void* self, u32 arg);
 void Unk_14d0980(void* self, u32 arg);
 void Unk_14d0e80(void* self, u16 arg);
 void Unk_14d1410(void* self, u32 arg1, void* parts);
-void Unk_14d15b0(void* self, u32 index);
+void Unk_14d15b0(u64 self, s32 index);
 void Unk_14d1930(void* self, u64 arg);
 
 namespace {
@@ -162,30 +162,6 @@ inline void Unk_Show(Unk_14ce1f0_Self* self, u32 arg1, const char* name) {
 
 }  // namespace
 
-// 0x71014ce1f0
-void Unk_14ce1f0(void* a0, void* a1) {
-    Unk_14ce1f0_Self* self = static_cast<Unk_14ce1f0_Self*>(a0);
-    Unk_14ce1f0_Arg* arg = static_cast<Unk_14ce1f0_Arg*>(a1);
-    Unk_67bfa0(self->field_17d0);
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(self->field_17d0), reinterpret_cast<u64>(arg));
-    Unk_67bfa0(self->field_17d8);
-    reinterpret_cast<const Unk_b6f8c0*>(arg->field_38)
-        ->Unk_b6fa70(reinterpret_cast<Unk_67be60*>(self->field_17d8));
-    Unk_14cea80(self, Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(self->field_17d0)), arg->field_1a,
-                arg->field_1b);
-    Unk_14cec60(self, arg->field_1c);
-    Unk_14cefc0(self, Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(self->field_17d8)), arg->field_1b3);
-    Unk_14cf290(self, arg->field_25);
-    Unk_14cf610(self, arg->field_170, arg->field_172, arg->field_173);
-    Unk_14cfa60(self, arg->field_20, arg->field_31);
-    Unk_14cff70(self, arg->field_26);
-    Unk_14d0480(self, arg->field_28);
-    Unk_14d0980(self, arg->field_2c);
-    Unk_14d0e80(self, arg->field_22);
-    Unk_Play(self, "pattern_npc", 1.0f);
-    Unk_Play(self, "pattern_prog", 0.0f);
-}
-
 // 0x71014ce4c0
 void Unk_14ce4c0(void* a0, u32 a1) {
     Unk_14ce1f0_Self* self = static_cast<Unk_14ce1f0_Self*>(a0);
@@ -203,7 +179,7 @@ void Unk_14ce6d0(void* a0, u32 a1) {
     Unk_14ce4c0_Text name{};
     strcpy(name.field_0, "T_playername_01");
     Unk_Show(self, item.field_38, name.field_0);
-    Unk_14d15b0(self, a1);
+    Unk_14d15b0(reinterpret_cast<u64>(self), a1);
     Unk_14d1930(self, item.field_48);
     Unk_Play(self, "pattern_npc", 0.0f);
     Unk_Play(self, "pattern_prog", 1.0f);
