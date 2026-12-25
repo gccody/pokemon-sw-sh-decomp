@@ -12,8 +12,11 @@ struct TlsSlot {
 };
 }  // namespace os
 }  // namespace nn
+class Unk_239a418_Allocator;
+struct Unk_ccb8c0_Field78;
+struct Unk_Table;
 struct Unk_23dd2b0 {
-    Unk_23dd2b0(void*, void*, void*);
+    Unk_23dd2b0(Unk_239a418_Allocator*, Unk_ccb8c0_Field78&, const Unk_Table*);
     u64 _0[0x6f];
     u32 field_378;
     u8 _37c[0x2b5];
@@ -319,7 +322,8 @@ void Unk_d5f470(void* a0, void* a1, void* a2, void* a3) {
             p1 = nullptr;
         }
     }
-    new (a0) Unk_23dd2b0(a1, a2, p1);
+    new (a0) Unk_23dd2b0(static_cast<Unk_239a418_Allocator*>(a1),
+                         *static_cast<Unk_ccb8c0_Field78*>(a2), static_cast<const Unk_Table*>(p1));
     new (a0) Unk_23ec6d0;
     static_cast<Unk_23dd2b0*>(a0)->field_660 = 0;
     if (static_cast<Unk_23dd2b0*>(a0)->field_631 == 0 &&

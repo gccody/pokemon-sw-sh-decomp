@@ -569,8 +569,10 @@ void Unk_c799d0(void*, u32);
 void Unk_edb0a0(void*, void*, void*);
 void Unk_edb8e0(u64, u64, u32);
 void Unk_c7a0b0(void*, bool);
-void Unk_c7a1d0(void*, void*);
-void Unk_c7a580(void*, void*);
+struct Unk_c7a1d0_Self;
+struct Unk_c7a1d0_View;
+void Unk_c7a1d0(Unk_c7a1d0_Self*, const Unk_c7a1d0_View*);
+void Unk_c7a580(Unk_c7a1d0_Self*, const Unk_c7a1d0_View*);
 u64 Unk_b8ae40(void*, u64, u64);
 u64 Unk_c7d990(void*, u64, u64);
 void Unk_c6d7a0(u64, u64, u64, u32);
@@ -731,13 +733,14 @@ void Unk_c7b580(void* a0, void* a1) {
         return;
     }
     if (self->field_340 != 0) {
-        Unk_c7a1d0(self, a1);
+        Unk_c7a1d0(reinterpret_cast<Unk_c7a1d0_Self*>(self),
+                   static_cast<const Unk_c7a1d0_View*>(a1));
         return;
     }
     if (self->field_560 == 0) {
         return;
     }
-    Unk_c7a580(self, a1);
+    Unk_c7a580(reinterpret_cast<Unk_c7a1d0_Self*>(self), static_cast<const Unk_c7a1d0_View*>(a1));
 }
 
 // 0x7100c7c070
