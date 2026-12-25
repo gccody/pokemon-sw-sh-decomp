@@ -7,6 +7,7 @@
 #include <algorithm>
 
 #include "Unk_1585020.h"
+#include "Unk_158c550.h"
 
 void Unk_15835b0(void* job, void* result);
 void Unk_1584610(void* job, void* result);
@@ -37,8 +38,6 @@ struct Unk_1583130_Param {
     u32 m_flags;
 };
 PKMN_OFFSET_ASSERT(Unk_1583130_Param, m_flags, 0xc8);
-void Unk_158c8a0(void* to, const Unk_1583130_Param& from);
-void Unk_158c550(void* to, const Unk_1583130_Param& from);
 
 // What the preparing call answers (N2nn3nex27_DDL_DataStoreReqPostInfoV1E for
 // version 0): the object's ID, and where to post it with which headers and form.
@@ -146,7 +145,8 @@ struct Unk_1583130_Traits<0> {
         Unk_244b718* m_request;
     };
     static void Copy(Unk_1583130_Param* to, const Unk_1583130_Param& from) {
-        Unk_158c8a0(to, from);
+        typedef nn::nex::_DDL_DataStorePreparePostParamV1 Class;
+        *reinterpret_cast<Class*>(to) = reinterpret_cast<const Class&>(from);
     }
     static bool Prepare(Unk_1583130_Client* client, nn::nex::ProtocolCallContext* context,
                         const Unk_1583130_Param& param, void* info) {
@@ -173,7 +173,8 @@ struct Unk_1583130_Traits<1> {
         Unk_244b718* m_request;
     };
     static void Copy(Unk_1583130_Param* to, const Unk_1583130_Param& from) {
-        Unk_158c550(to, from);
+        typedef Unk_158c550 Class;
+        *reinterpret_cast<Class*>(to) = reinterpret_cast<const Class&>(from);
     }
     static bool Prepare(Unk_1583130_Client* client, nn::nex::ProtocolCallContext* context,
                         const Unk_1583130_Param& param, void* info) {
@@ -381,3 +382,6 @@ void Unk_1583130<Version>::Unk_1583d60() {
 
 template class Unk_1583130<0>;
 template class Unk_1583130<1>;
+
+// 0x7101593120
+template void std::vector<Unk_240d158, nn::nex::MemAllocator<Unk_240d158>>::assign<Unk_240d158*>(Unk_240d158*, Unk_240d158*);
