@@ -53,7 +53,8 @@ bool Unk_fb6ce0(void* a0) {
             Unk_1500c40(v1);
         }
         self->field_6e0 = true;
-        u64 r0 = Unk_e84310(reinterpret_cast<Unk_23f4760*>(self->field_100), *reinterpret_cast<u64*>(&Unk_1f292a8));
+        u64 r0 = Unk_e84310(reinterpret_cast<Unk_23f4760*>(self->field_100),
+                            *reinterpret_cast<u64*>(&Unk_1f292a8));
         bool v2 = self->field_6e0;
         bool v3 = self->field_6e1;
         s32 v4 = v3 & v2;
@@ -65,35 +66,36 @@ bool Unk_fb6ce0(void* a0) {
     u64 v9;
     bool v10;
     switch (v6) {
-    case 1: {
-        u64 v7 = self->field_2b0;
-        if (v7 != 0) {
-            v8 = v7;
-            v9 = reinterpret_cast<u64>(&Unk_1f29108);
-            v10 = Unk_14ab2b0(v8, v9);
+        case 1: {
+            u64 v7 = self->field_2b0;
+            if (v7 != 0) {
+                v8 = v7;
+                v9 = reinterpret_cast<u64>(&Unk_1f29108);
+                v10 = Unk_14ab2b0(v8, v9);
+                break;
+            }
+            v10 = true;
             break;
         }
-        v10 = true;
-        break;
-    }
-    case 2: {
-        u64 v11 = self->field_2b0;
-        if (v11 != 0) {
-            v8 = v11;
-            v9 = reinterpret_cast<u64>(&Unk_1f290f8);
-            v10 = Unk_14ab2b0(v8, v9);
+        case 2: {
+            u64 v11 = self->field_2b0;
+            if (v11 != 0) {
+                v8 = v11;
+                v9 = reinterpret_cast<u64>(&Unk_1f290f8);
+                v10 = Unk_14ab2b0(v8, v9);
+                break;
+            }
+            v10 = true;
             break;
         }
-        v10 = true;
-        break;
-    }
-    default: {
-        v10 = true;
-        break;
-    }
+        default: {
+            v10 = true;
+            break;
+        }
     }
     if (!v10) {
-        void* r1 = Unk_e84190(reinterpret_cast<Unk_23f4760*>(self->field_100), *reinterpret_cast<u64*>(&Unk_1f29110));
+        void* r1 = Unk_e84190(reinterpret_cast<Unk_23f4760*>(self->field_100),
+                              *reinterpret_cast<u64*>(&Unk_1f29110));
         u64 l0;
         l0 = Unk_14e6d50_split(static_cast<const Unk_14e6d50*>(r1));
         Unk_14e6550(reinterpret_cast<u64>(r1), &l0, true, false);

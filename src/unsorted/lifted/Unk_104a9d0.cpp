@@ -3,9 +3,15 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
 struct Unk_104a9d0_Self_18;
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_length_error() const;
     void* field_0;
     u64 field_8;
@@ -88,6 +94,7 @@ void Unk_104a9d0(void* a0, u64 a1, void* a2, void* a3) {
         if ((a1 & 0x3f) == 0) {
             return;
         }
-        static_cast<u64*>(r0)[a1 >> 6] = (~(static_cast<u64>(-1) >> 64 - v4) & static_cast<u64*>(r0)[a1 >> 6]);
+        static_cast<u64*>(r0)[a1 >> 6] =
+            (~(static_cast<u64>(-1) >> 64 - v4) & static_cast<u64*>(r0)[a1 >> 6]);
     }
 }

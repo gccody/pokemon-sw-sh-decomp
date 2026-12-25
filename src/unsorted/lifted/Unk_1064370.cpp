@@ -4,7 +4,11 @@
 #include <types.h>
 
 struct Unk_10783c0;
-namespace nn { namespace os { struct MutexType; } }
+namespace nn {
+namespace os {
+struct MutexType;
+}
+}  // namespace nn
 struct Unk_1064370_Locale0 {
     bool field_0;
     u8 _1[0xf];
@@ -25,11 +29,19 @@ PKMN_OFFSET_ASSERT(Unk_1064370_Self, field_310, 0x310);
 PKMN_OFFSET_ASSERT(Unk_1064370_Self, field_3f0, 0x3f0);
 PKMN_OFFSET_ASSERT(Unk_1064370_Self, field_400, 0x400);
 PKMN_OFFSET_ASSERT(Unk_1064370_Self, field_560, 0x560);
-namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
+namespace nn {
+namespace os {
+void LockMutex(nn::os::MutexType*);
+}
+}  // namespace nn
 extern "C" void* memcpy(void*, const void*, unsigned long);
 bool Unk_1075f10(void*, void*);
 void Unk_10783c0_call(Unk_10783c0*);
-namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
+namespace nn {
+namespace os {
+void UnlockMutex(nn::os::MutexType*);
+}
+}  // namespace nn
 
 // 0x7101064370
 void Unk_1064370(void* a0, void* a1) {
@@ -47,7 +59,8 @@ void Unk_1064370(void* a0, void* a1) {
             v0 = l0.field_0;
             if (self->field_3f0) {
                 if (v0) {
-                    memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x400), reinterpret_cast<const void*>(l0.field_10), 0xa0);
+                    memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x400),
+                           reinterpret_cast<const void*>(l0.field_10), 0xa0);
                 } else {
                     self->field_3f0 = false;
                 }
@@ -64,8 +77,9 @@ void Unk_1064370(void* a0, void* a1) {
         nn::os::UnlockMutex(static_cast<nn::os::MutexType*>(p0));
         return;
     }
-    label0:;
-    memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x400), reinterpret_cast<const void*>(l0.field_10), 0xa0);
+label0:;
+    memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x400),
+           reinterpret_cast<const void*>(l0.field_10), 0xa0);
     self->field_3f0 = true;
     Unk_10783c0_call(reinterpret_cast<Unk_10783c0*>(reinterpret_cast<u64>(self) + 0x310));
     if (l0.field_0) {

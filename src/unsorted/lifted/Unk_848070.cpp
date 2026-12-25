@@ -43,7 +43,7 @@ void Unk_848070(void* a0) {
         v1 = 1;
     } else {
         if (v0 != 0x378) {
-            label0:;
+        label0:;
             r1 = Unk_82ab40(static_cast<const Unk_23acc98*>(a0), 3, 0);
             v2 = Unk_7eef40_getField70(static_cast<const Unk_7eef40*>(r1));
             if (v2 != 0x379) {
@@ -55,12 +55,16 @@ void Unk_848070(void* a0) {
                 v3 = 1;
             }
             r2 = Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0));
-            Unk_8104d0(static_cast<const Unk_811d90_Self*>(r2), Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r1)), reinterpret_cast<Unk_848070_S0*>(&Unk_1b13130)[v3].field_4, true);
+            Unk_8104d0(static_cast<const Unk_811d90_Self*>(r2),
+                       Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r1)),
+                       reinterpret_cast<Unk_848070_S0*>(&Unk_1b13130)[v3].field_4, true);
             return;
         }
         v1 = 0;
     }
     r3 = Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0));
-    Unk_8104d0(static_cast<const Unk_811d90_Self*>(r3), Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0)), reinterpret_cast<Unk_848070_S1*>(&Unk_1b13130)[v1].field_4, true);
+    Unk_8104d0(static_cast<const Unk_811d90_Self*>(r3),
+               Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0)),
+               reinterpret_cast<Unk_848070_S1*>(&Unk_1b13130)[v1].field_4, true);
     goto label0;
 }

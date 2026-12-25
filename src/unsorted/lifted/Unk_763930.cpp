@@ -25,7 +25,8 @@ void Unk_763930(void* a0, bool a1) {
     u32 r1 = Unk_765520(self);
     bool r2 = Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98));
     u16 v0;
-    if (r2 && Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98)) && static_cast<u8>(Unk_771d70(self->field_98) - 1) <= 1) {
+    if (r2 && Unk_770ce0_check(static_cast<const Unk_770ce0*>(self->field_98)) &&
+        static_cast<u8>(Unk_771d70(self->field_98) - 1) <= 1) {
         v0 = Unk_764540(self);
     } else {
         v0 = Unk_763f00(self);

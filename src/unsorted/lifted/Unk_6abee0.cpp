@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <pia/common/Unk_165e060.h>
 #include <types.h>
 #include <new>
-#include <pia/common/Unk_165e060.h>
 
 struct Unk_23a24f0_Error;
 struct Unk_23a24f0 {
@@ -38,33 +38,42 @@ void Unk_23a24f0::Unk_6abee0(const Unk_23a24f0_Error& a0) {
     v1 = field_90;
     if (v0 != 0) {
         if (v1) {
-            p0 = reinterpret_cast<nn::pia::Unk_165e060*>(reinterpret_cast<void*>(reinterpret_cast<u64>(this) + 0x94));
+            p0 = reinterpret_cast<nn::pia::Unk_165e060*>(
+                reinterpret_cast<void*>(reinterpret_cast<u64>(this) + 0x94));
             nn::pia::Unk_165e060 l0(*p0);
-            nn::pia::Unk_165e060 l1(*reinterpret_cast<nn::pia::Unk_165e060*>(reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_4));
+            nn::pia::Unk_165e060 l1(*reinterpret_cast<nn::pia::Unk_165e060*>(
+                reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_4));
             v2 = l1.m_Value;
             if ((v2 >> 0xd & 0x1f) >= (l0.m_Value >> 0xd & 0x1f)) {
                 goto label0;
             }
         } else {
-            p1 = reinterpret_cast<nn::pia::Unk_165e060*>(reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_4);
+            p1 = reinterpret_cast<nn::pia::Unk_165e060*>(
+                reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_4);
             new (reinterpret_cast<nn::pia::Unk_165e060*>(field_94)) nn::pia::Unk_165e060(*p1);
             field_90 = true;
         }
         nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(field_b0));
         return;
     }
-    label0:;
+label0:;
     if (v1) {
         v3 = reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_0;
         if (field_90) {
-            if (reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_0 != 0) {
-                *p0 = *reinterpret_cast<nn::pia::Unk_165e060*>(reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_4);
+            if (reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_0 !=
+                0) {
+                *p0 = *reinterpret_cast<nn::pia::Unk_165e060*>(
+                    reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))
+                        ->field_4);
             } else {
                 field_90 = false;
             }
         } else {
             if (v3 != 0) {
-                new (reinterpret_cast<nn::pia::Unk_165e060*>(field_94)) nn::pia::Unk_165e060(*reinterpret_cast<nn::pia::Unk_165e060*>(reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))->field_4));
+                new (reinterpret_cast<nn::pia::Unk_165e060*>(field_94))
+                    nn::pia::Unk_165e060(*reinterpret_cast<nn::pia::Unk_165e060*>(
+                        reinterpret_cast<Unk_6abee0_Arg1*>(const_cast<Unk_23a24f0_Error*>(&a0))
+                            ->field_4));
                 field_90 = true;
             }
         }

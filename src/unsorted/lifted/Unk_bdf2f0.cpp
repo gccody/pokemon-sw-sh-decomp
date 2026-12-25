@@ -7,12 +7,34 @@ struct Unk_239a418_Handle;
 struct Unk_239a498;
 struct Unk_23d7360;
 struct Unk_bc7280;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace std { inline namespace __1 { template <typename> struct equal_to; } }
-namespace std { inline namespace __1 { template <typename> struct hash; } }
-namespace std { inline namespace __1 { template <typename, typename> struct pair; } }
-namespace std { inline namespace __1 { template <typename, typename, typename, typename, typename> struct unordered_map; } }
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <typename>
+struct equal_to;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename>
+struct hash;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct pair;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename, typename, typename, typename>
+struct unordered_map;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -51,7 +73,13 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_bc2530_Result_0;
-template <> struct std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc7280>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc7280>>>> {
+template <>
+struct std::__1::unordered_map<
+    s32,
+    Unk_239a418_Ref<Unk_bc7280>,
+    std::__1::hash<s32>,
+    std::__1::equal_to<s32>,
+    Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc7280>>>> {
     Unk_bc2530_Result_0** operator[](const s32&);
 };
 struct Unk_bdf2f0_S1 {
@@ -145,8 +173,10 @@ PKMN_OFFSET_ASSERT(Unk_239a418_Type, field_0, 0x0);
 struct Unk_239bd80 {
     static Unk_239a418_Type* Unk_GetType();
 };
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 
 // 0x7100bdf2f0
 void Unk_bdf2f0(void* a0) {
@@ -154,8 +184,15 @@ void Unk_bdf2f0(void* a0) {
     Unk_bdf2f0_Self_0* p0 = *self;
     Unk_bc2530_Result_0* p1;
     {
-        Unk_239a418_Ref<Unk_23d9690> l0 = p0->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
-        p1 = *reinterpret_cast<std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc7280>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc7280>>>>*>(l0.m_ptr->field_f8)->operator[](*reinterpret_cast<s32*>(p0->field_60));
+        Unk_239a418_Ref<Unk_23d9690> l0 =
+            p0->field_90 != nullptr
+                ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90))
+                : Unk_239a418_Ref<Unk_23d9690>();
+        p1 = *reinterpret_cast<std::__1::unordered_map<
+            s32, Unk_239a418_Ref<Unk_bc7280>, std::__1::hash<s32>, std::__1::equal_to<s32>,
+            Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc7280>>>>*>(
+                  l0.m_ptr->field_f8)
+                  ->operator[](*reinterpret_cast<s32*>(p0->field_60));
     }
     if (p1->field_108 == 0) {
         return;
@@ -192,46 +229,48 @@ void Unk_c1a660(void* a0) {
         Unk_c1a660_Self_88_50* p3;
         Unk_c1a660_S0* p4;
         switch (v0) {
-        case 1: {
-            Unk_c1a660_Self_90* p5 = self->field_90;
-            Unk_239a418_Type* r2 = reinterpret_cast<Unk_c1a660_Self_88_50*>(&p5->field_50)->vf0();
-            Unk_239a418_Type* r3 = Unk_239bd80::Unk_GetType();
-            Unk_239a418_Type* p6 = r2;
-            for (;;) {
-                if (p6 == r3) {
-                    break;
+            case 1: {
+                Unk_c1a660_Self_90* p5 = self->field_90;
+                Unk_239a418_Type* r2 =
+                    reinterpret_cast<Unk_c1a660_Self_88_50*>(&p5->field_50)->vf0();
+                Unk_239a418_Type* r3 = Unk_239bd80::Unk_GetType();
+                Unk_239a418_Type* p6 = r2;
+                for (;;) {
+                    if (p6 == r3) {
+                        break;
+                    }
+                    Unk_239a418_Type* p7 = p6->field_0;
+                    p6 = p7;
                 }
-                Unk_239a418_Type* p7 = p6->field_0;
-                p6 = p7;
+                p3 = reinterpret_cast<Unk_c1a660_Self_88_50*>(&p5->field_50);
+                p4 = reinterpret_cast<Unk_c1a660_S0*>(reinterpret_cast<u64>(p3) - 0x50);
+                break;
             }
-            p3 = reinterpret_cast<Unk_c1a660_Self_88_50*>(&p5->field_50);
-            p4 = reinterpret_cast<Unk_c1a660_S0*>(reinterpret_cast<u64>(p3) - 0x50);
-            break;
-        }
-        default: {
-            p4 = nullptr;
-            break;
-        }
-        case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 5: {
-            Unk_c1a660_Self_88* p0 = self->field_88;
-            Unk_239a418_Type* r0 = reinterpret_cast<Unk_c1a660_Self_88_50*>(&p0->field_50)->vf0();
-            Unk_239a418_Type* r1 = Unk_239bd80::Unk_GetType();
-            Unk_239a418_Type* p1 = r0;
-            for (;;) {
-                if (p1 == r1) {
-                    break;
+            default: {
+                p4 = nullptr;
+                break;
+            }
+            case 0:
+            case 2:
+            case 3:
+            case 4:
+            case 5: {
+                Unk_c1a660_Self_88* p0 = self->field_88;
+                Unk_239a418_Type* r0 =
+                    reinterpret_cast<Unk_c1a660_Self_88_50*>(&p0->field_50)->vf0();
+                Unk_239a418_Type* r1 = Unk_239bd80::Unk_GetType();
+                Unk_239a418_Type* p1 = r0;
+                for (;;) {
+                    if (p1 == r1) {
+                        break;
+                    }
+                    Unk_239a418_Type* p2 = p1->field_0;
+                    p1 = p2;
                 }
-                Unk_239a418_Type* p2 = p1->field_0;
-                p1 = p2;
+                p3 = reinterpret_cast<Unk_c1a660_Self_88_50*>(&p0->field_50);
+                p4 = reinterpret_cast<Unk_c1a660_S0*>(reinterpret_cast<u64>(p3) - 0x50);
+                break;
             }
-            p3 = reinterpret_cast<Unk_c1a660_Self_88_50*>(&p0->field_50);
-            p4 = reinterpret_cast<Unk_c1a660_S0*>(reinterpret_cast<u64>(p3) - 0x50);
-            break;
-        }
         }
         p4->vf13(v0 == 4);
         return;

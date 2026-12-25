@@ -1,19 +1,32 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
 struct Unk_619060_0;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { enum EventClearMode : s32; } }
-namespace nn { namespace os { struct LightEventType; } }
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+enum EventClearMode : s32;
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -51,7 +64,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_236d378 {
     virtual void vf0();
     virtual void vf1();
@@ -131,7 +147,11 @@ PKMN_OFFSET_ASSERT(Unk_652830_Self, field_228, 0x228);
 extern u32 Unk_2771620;
 void Unk_5fc550(void*);
 void Unk_5cf8c0(nn::os::LightEventType*, nn::os::EventClearMode, bool);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 Unk_239a418_Ref<void> Unk_c784d0(void*, u32, u32);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
 inline void* Unk_2771620_Top() {
@@ -169,7 +189,8 @@ Unk_239efa8::Unk_239efa8() : Unk_236d378() {
     field_300 = vdupq_n_f32(0.0f);
     memset(field_2e4, 0, 0x10);
     void* p2 = field_314;
-    Unk_5cf8c0(static_cast<nn::os::LightEventType*>(p2), static_cast<nn::os::EventClearMode>(1), false);
+    Unk_5cf8c0(static_cast<nn::os::LightEventType*>(p2), static_cast<nn::os::EventClearMode>(1),
+               false);
     field_320 = 0;
 }
 
@@ -178,10 +199,15 @@ void Unk_652830(void* a0, u32 a1, bool a2) {
     Unk_652830_Self* self = static_cast<Unk_652830_Self*>(a0);
     u64 v0 = self->field_228;
     Unk_652830_Self_220* p0 = self->field_220;
-    Unk_652830_Self_220* p1 = static_cast<s32>(static_cast<u32>(v0 - reinterpret_cast<u64>(p0) >> 7)) > static_cast<s32>(a1) ? &p0[static_cast<s32>(a1)] : p0;
+    Unk_652830_Self_220* p1 =
+        static_cast<s32>(static_cast<u32>(v0 - reinterpret_cast<u64>(p0) >> 7)) >
+                static_cast<s32>(a1)
+            ? &p0[static_cast<s32>(a1)]
+            : p0;
     u32 v1 = a2;
     p1->field_40 = v1 != 0;
-    if (static_cast<s32>(static_cast<u32>(reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_50) - reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_48))) < 1) {
+    if (static_cast<s32>(static_cast<u32>(reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_50) -
+                                          reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_48))) < 1) {
         return;
     }
     s32 v2 = 0;
@@ -195,5 +221,7 @@ void Unk_652830(void* a0, u32 a1, bool a2) {
         }
         s32 v3 = v2 + 1;
         v2 = v3;
-    } while (v2 < static_cast<s32>(static_cast<u32>(reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_50) - reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_48))));
+    } while (v2 <
+             static_cast<s32>(static_cast<u32>(reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_50) -
+                                               reinterpret_cast<Unk_Stride<0xb0>*>(p1->field_48))));
 }

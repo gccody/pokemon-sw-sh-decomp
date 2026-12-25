@@ -17,7 +17,8 @@ void Unk_813850(void*, u8, u8);
 
 // 0x710082a790
 void Unk_82a790(Unk_23acc78* a0, Unk_23acc98_Result&, const Unk_82a790_Arg& a2) {
-    u32 r0 = Unk_813270_getField4c(static_cast<const Unk_813270*>(*reinterpret_cast<void**>(const_cast<Unk_82a790_Arg*>(&a2))));
+    u32 r0 = Unk_813270_getField4c(static_cast<const Unk_813270*>(
+        *reinterpret_cast<void**>(const_cast<Unk_82a790_Arg*>(&a2))));
     u64 v0 = static_cast<u8>(r0);
     if (!static_cast<u8>(r0)) {
         return;
@@ -25,8 +26,11 @@ void Unk_82a790(Unk_23acc78* a0, Unk_23acc98_Result&, const Unk_82a790_Arg& a2) 
     u32 v1 = 0;
     u32 l0[0x3];
     do {
-        void* r1 = Unk_813110(static_cast<const Unk_813270*>(*reinterpret_cast<void**>(const_cast<Unk_82a790_Arg*>(&a2))), v1);
-        reinterpret_cast<u16*>(l0)[v1] = Unk_8076b0(Unk_82aa10_getField38(reinterpret_cast<const Unk_82aa10*>(a0)), r1, 1);
+        void* r1 = Unk_813110(static_cast<const Unk_813270*>(
+                                  *reinterpret_cast<void**>(const_cast<Unk_82a790_Arg*>(&a2))),
+                              v1);
+        reinterpret_cast<u16*>(l0)[v1] =
+            Unk_8076b0(Unk_82aa10_getField38(reinterpret_cast<const Unk_82aa10*>(a0)), r1, 1);
         u32 v2 = v1 + 1;
         v1 = v2;
     } while (v0 != static_cast<u64>(v1));
@@ -40,7 +44,8 @@ void Unk_82a790(Unk_23acc78* a0, Unk_23acc98_Result&, const Unk_82a790_Arg& a2) 
                 u16 v7 = reinterpret_cast<u16*>(l0)[v3];
                 u16 v8 = reinterpret_cast<u16*>(l0)[v6];
                 if (v7 < v8 || (v7 == v8 && Unk_7f7690(2) != 0)) {
-                    Unk_813850(*reinterpret_cast<void**>(const_cast<Unk_82a790_Arg*>(&a2)), static_cast<u8>(v3), static_cast<u8>(v6));
+                    Unk_813850(*reinterpret_cast<void**>(const_cast<Unk_82a790_Arg*>(&a2)),
+                               static_cast<u8>(v3), static_cast<u8>(v6));
                     reinterpret_cast<u16*>(l0)[v3] = v8;
                     reinterpret_cast<u16*>(l0)[v6] = v7;
                 }

@@ -58,7 +58,8 @@ Unk_119f520_Return Unk_119f520(void* a0, void* a1) {
         Unk_119f520_Local30 l0;
         l0.field_0 = 0x1df5d48aa6b95258;
         l0.field_8 = 0;
-        f32 r1 = Unk_1160e20(static_cast<Unk_239a418*>(r0), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 1);
+        f32 r1 = Unk_1160e20(static_cast<Unk_239a418*>(r0),
+                             *reinterpret_cast<Unk_241c218_Pair*>(&l0), 1);
         v1 = r1;
     } else {
         v1 = v0;

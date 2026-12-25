@@ -32,7 +32,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -126,8 +127,14 @@ void Unk_f90dd0(void* a0) {
         return;
     }
     Unk_f8ae10(self, self->field_1e0->field_640);
-    Unk_f6cc80(self->field_a0, 8, Unk_Temporary(Unk_23d4470_Callable(&Unk_f914f0_update, &Unk_f91500_update, &Unk_f91510_update, &Unk_f91520_update, Unk_Captures<>{})));
-    Unk_f76850(static_cast<Unk_f76850_Self*>(self->field_1f0), Unk_Temporary(Unk_23d4470_Callable(&Unk_f91530, &Unk_f91720_update, &Unk_f91730_set, &Unk_f91740_set, Unk_Captures<Unk_f90dd0_Self*>{self})));
+    Unk_f6cc80(self->field_a0, 8,
+               Unk_Temporary(Unk_23d4470_Callable(&Unk_f914f0_update, &Unk_f91500_update,
+                                                  &Unk_f91510_update, &Unk_f91520_update,
+                                                  Unk_Captures<>{})));
+    Unk_f76850(
+        static_cast<Unk_f76850_Self*>(self->field_1f0),
+        Unk_Temporary(Unk_23d4470_Callable(&Unk_f91530, &Unk_f91720_update, &Unk_f91730_set,
+                                           &Unk_f91740_set, Unk_Captures<Unk_f90dd0_Self*>{self})));
     self->field_1fc = 1;
     self->field_1f8 = 1;
 }

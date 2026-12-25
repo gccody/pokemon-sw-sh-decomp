@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_7c2d80_Main;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -74,7 +75,8 @@ void Unk_8cafb0(u8 a0, u8 a1) {
         void* p1 = Unk_27d17f8.field_0;
         {
             Unk_8cafb0_Local28 l1;
-            Unk_239a418_Ref<void> l0 = Unk_7ccf00(static_cast<const Unk_7c2d80_Main*>(p1), a1, reinterpret_cast<u16*>(&l1));
+            Unk_239a418_Ref<void> l0 = Unk_7ccf00(static_cast<const Unk_7c2d80_Main*>(p1), a1,
+                                                  reinterpret_cast<u16*>(&l1));
             void* p2 = Unk_27d17f8.field_10;
             void* p3 = l0.m_ptr;
             u16 v0 = l1.field_0;

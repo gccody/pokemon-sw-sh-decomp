@@ -4,8 +4,14 @@
 #include <types.h>
 
 struct Unk_12181e0;
-template <typename> struct Unk_2771620_Allocator;
-namespace std { inline namespace __1 { template <typename, typename> struct deque; } }
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct deque;
+}
+}  // namespace std
 struct Unk_239a418_Type;
 struct Unk_12180e0_Self_68_60 {
     virtual Unk_239a418_Type* vf0();
@@ -38,7 +44,8 @@ struct Unk_12180e0_Self_100 {
     virtual void vf2();
     virtual void vf3(u64, u64, u64);
 };
-template <> struct std::__1::deque<Unk_12181e0, Unk_2771620_Allocator<Unk_12181e0>> {
+template <>
+struct std::__1::deque<Unk_12181e0, Unk_2771620_Allocator<Unk_12181e0>> {
     void push_back(const Unk_12181e0&);
 };
 struct Unk_12180e0_Self_68 {
@@ -80,7 +87,9 @@ void Unk_12180e0(void* a0, void* a1, u32 a2) {
     }
     u64 v1 = self->field_f0;
     u64* p3 = self->field_c0;
-    std::__1::deque<Unk_12181e0, Unk_2771620_Allocator<Unk_12181e0>>* p4 = reinterpret_cast<std::__1::deque<Unk_12181e0, Unk_2771620_Allocator<Unk_12181e0>>*>(self->field_b8);
+    std::__1::deque<Unk_12181e0, Unk_2771620_Allocator<Unk_12181e0>>* p4 =
+        reinterpret_cast<std::__1::deque<Unk_12181e0, Unk_2771620_Allocator<Unk_12181e0>>*>(
+            self->field_b8);
     self->field_f0 = v1 + 1;
     --self->field_f8;
     if (v1 + 1 >= 0x54) {

@@ -124,7 +124,8 @@ struct Unk_27d6158_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b8, 0xb8);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_c63670_set(const Unk_c63670*, bool);
 extern const u32 Unk_1f2586c[] __attribute__((visibility("hidden")));
 extern Unk_27d6158_Data_0* Unk_27d6158;
@@ -143,7 +144,8 @@ void Unk_da3ba0(void* a0) {
             void* p4 = &(*p3)->field_50;
             if (Unk_61a530<Unk_23ea168>(static_cast<Unk_239a498*>(p4))) {
                 if (!(*p3)->vf17()) {
-                    Unk_da3ba0_Self_88* p5 = reinterpret_cast<Unk_da3ba0_Self_88*>(reinterpret_cast<u64>(p4) - 0x50);
+                    Unk_da3ba0_Self_88* p5 =
+                        reinterpret_cast<Unk_da3ba0_Self_88*>(reinterpret_cast<u64>(p4) - 0x50);
                     reinterpret_cast<Unk_da3ba0_S0*>(&p5->field_48)->vf2();
                     p6 = p5;
                     break;
