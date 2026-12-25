@@ -153,7 +153,8 @@ PKMN_OFFSET_ASSERT(Unk_3a50a0_Self_8, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_3a50a0_Self_8, field_18, 0x18);
 void Unk_3961e0(void*, u64, u32, u32);
 void Unk_32bda0(void*, void*);
-Unk_3a4140_Result* Unk_3a4140(void*, void*);
+struct Unk_NodeKey;
+Unk_3a4140_Result* Unk_3a4140(void*, const Unk_NodeKey&);
 
 // 0x7100397bc0
 Unk_397bc0_S0* Unk_397bc0(void* a0, u64 a1) {
@@ -242,7 +243,7 @@ void Unk_3a4eb0(void* a0, u32 a1, const Unk_3babc0_Key& a4, f32 a2, f32 a3) {
     u64 v0 = static_cast<u64>(1) << static_cast<u64>(a1);
     Unk_3a4eb0_Self_8* p0 = self->field_8;
     u64 v1 = p0->field_8 & v0;
-    Unk_3a4140_Result* r0 = Unk_3a4140(&p0->field_10, p2_);
+    Unk_3a4140_Result* r0 = Unk_3a4140(&p0->field_10, reinterpret_cast<const Unk_NodeKey&>(*p2_));
     Unk_3a4eb0_Self_8* p1 = self->field_8;
     Unk_3a4140_Result* p2 = &static_cast<Unk_3a4140_Result*>(p1->field_10)[p1->field_18];
     if (v1 != 0) {
@@ -326,7 +327,7 @@ void Unk_3a50a0(void* a0, u32 a1, void* a2, void* a3, f32 a4, f32 a5) {
     u64 v0 = static_cast<u64>(1) << static_cast<u64>(a1);
     Unk_3a50a0_Self_8* p0 = self->field_8;
     u64 v1 = p0->field_8 & v0;
-    Unk_3a4140_Result* r0 = Unk_3a4140(&p0->field_10, p2_);
+    Unk_3a4140_Result* r0 = Unk_3a4140(&p0->field_10, reinterpret_cast<const Unk_NodeKey&>(*p2_));
     Unk_3a50a0_Self_8* p1 = self->field_8;
     Unk_3a4140_Result* p2 = &static_cast<Unk_3a4140_Result*>(p1->field_10)[p1->field_18];
     if (v1 != 0) {
