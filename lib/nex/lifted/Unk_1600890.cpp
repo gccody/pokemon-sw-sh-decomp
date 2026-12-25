@@ -99,7 +99,7 @@ void Unk_15fd920(void*, u32);
 u32* Unk_6a5230(void*);
 class Unk_2451a60;
 Unk_1600890_S2 Unk_15fafa0(void*, Unk_2451a60*);
-void Unk_15fa9f0(void*, void*);
+void Unk_15fa9f0(void*, Unk_2451a60*);
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;
 extern u8 Unk_27f9040;
@@ -162,7 +162,7 @@ void Unk_1600890(void* a0) {
                     new (&l1) Unk_1600890_S2(Unk_15fafa0(self, reinterpret_cast<Unk_2451a60*>(p2)));
                 }
             }
-            Unk_15fa9f0(self->field_8->field_40, self->field_f8);
+            Unk_15fa9f0(self->field_8->field_40, reinterpret_cast<Unk_2451a60*>(self->field_f8));
         }
         return;
     }

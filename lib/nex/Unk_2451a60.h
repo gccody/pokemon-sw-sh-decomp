@@ -21,7 +21,10 @@ public:
 };
 class Unk_24530e8 : public nn::nex::RootObject {
 public:
-    Unk_24530e8() { field_8 = 0; }
+    Unk_24530e8() {
+        field_8 = 0;
+        field_10.field_48 = false;
+    }
     u64 field_8;
     Unk_2453128 field_10;
 };
@@ -34,6 +37,7 @@ public:
     static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
     static void* operator new(size_t size, u32 a1) noexcept { return Unk_15bbf80(size, a1); }
     static void operator delete(void* p) { Unk_15b6e10(p); }
+    void Unk_Set8(u32 value) { field_8 = value; }
 
     u32 field_8;
     u64 field_10;
@@ -49,10 +53,12 @@ inline void Unk_Set(T*& to, T* object) {
     to = object;
 }
 
-// An end of a stream: whose it is, and which one.
+// An end of a stream: whose it is, and which one. (The destructor: with fewer
+// of its members' to call, the packet's would be inline in 0x71015fdf50.)
 struct Unk_2451a00_Port {
     Unk_2451a00_Port() : field_0(0), field_1(0) {}
     Unk_2451a00_Port(u8 a, u8 b) : field_0(a), field_1(b) {}
+    ~Unk_2451a00_Port() {}
 
     u8 field_0;
     u8 field_1;
@@ -77,7 +83,9 @@ public:
     Unk_2451a00()
         : field_10(0), field_18(0), field_20(0), field_28(0), field_30(0), field_38(0), field_40(false), field_60(0), field_98(0), field_a0(0), field_a1{}, field_a4(0), field_a8(0), field_ac(0), field_cc(0), field_d0(0),
           field_138(nullptr), field_1d0(0), field_1d8(0), field_1e0(0), field_1e8(-1) {}
-    ~Unk_2451a00() override;
+    ~Unk_2451a00() override {
+        if (field_138 != nullptr) field_138->Release();
+    }
 
     u64 field_10, field_18, field_20, field_28, field_30, field_38;
     bool field_40;
@@ -111,7 +119,14 @@ public:
     Unk_2451a60(u64 a1, u32 a2, u32 a3, u64 a4, u32 a5) : field_208(0), field_228(0) {
         Unk_Init(a1, a2, a3, a4, a5, a3 & 0x40 ? new Unk_2451b78 : nullptr);
     }
-    ~Unk_2451a60() override;
+    ~Unk_2451a60() override {
+        if (field_1f0 != nullptr) {
+            delete field_1f0;
+            field_1f0 = nullptr;
+        }
+    }
+    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+    static void operator delete(void* p) { Unk_15b6e10(p); }
 
 protected:
     Unk_2451a60() : field_208(0), field_228(0) {}
@@ -134,6 +149,8 @@ protected:
     }
 
 public:
+    u32 Unk_Type() const { return field_60 & 0xf; }
+
     Unk_2451b78* field_1f0;
     u64 field_1f8;
     u32 field_200;
@@ -143,6 +160,18 @@ public:
     u32 field_220;
     u64 field_228;
     u32 field_230;
+};
+
+// The same, null where there's no memory for its object.
+class Unk_2452778 : public Unk_2451a60 {
+public:
+    // 0x71015d9c30
+    Unk_2452778(u64 a1, u32 a2, u32 a3, u64 a4, u32 a5) {
+        Unk_Init(a1, a2, a3, a4, a5, a3 & 0x40 ? new (0u) Unk_2451b78 : nullptr);
+    }
+    ~Unk_2452778() override {}
+    static void* operator new(size_t size, u32 a1) noexcept { return Unk_15bbf80(size, a1); }
+    static void operator delete(void* p) { Unk_15b6e10(p); }
 };
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_1e8, 0x1e8);
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_138, 0x138);

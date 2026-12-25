@@ -726,7 +726,9 @@ void Unk_15d8640(void*);
 void Unk_15efa70(void*, void*, void*, u64, u64, void*);
 void Unk_15b9390(void*);
 void Unk_15b8ec0();
-void Unk_15fda30(void*);
+struct Unk_15fafa0_Self {
+    void Unk_15fda30();
+};
 void Unk_15f7470(void*);
 void Unk_15fde50(void*, void*);
 void Unk_15e9b40(void*);
@@ -967,7 +969,7 @@ void Unk_15fd920(void* a0, u32 a1) {
     if (r0 || self->vf12()) {
         Unk_15b8ec0();
         if (a1 > 9 || (1 << a1 & 0x20c) == 0) {
-            Unk_15fda30(self);
+            reinterpret_cast<Unk_15fafa0_Self*>(self)->Unk_15fda30();
         }
         self->vf22(4);
         Unk_15f7470(self);
