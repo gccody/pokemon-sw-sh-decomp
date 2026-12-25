@@ -13,19 +13,26 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23f43c8.h"
 
+// Whether a type is `kind`, or comes from it.
+static inline bool Unk_b2a070_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
+    for (; type != nullptr; type = type->field_0)
+        if (type == kind)
+            return true;
+    return false;
+}
+
 // The object a handle counts, as a T, or null when there's none or it isn't
 // one: the handle keeps the object's interface at +0x50, which gives its type.
+// The loop is a function of its own: where some functions' blocks go shows it
+// (0x7100b15c60, 0x7100b118c0).
 template <class T>
 static inline T* Unk_b2a070_As(Unk_239a418_Handle* handle) {
     if (handle == nullptr || handle->field_60 == nullptr)
         return nullptr;
     Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
-    const Unk_239a418_Type* type = object->vf_type();
-    const Unk_239a418_Type* kind = T::Unk_GetType();
-    for (; type != nullptr; type = type->field_0)
-        if (type == kind)
-            return static_cast<T*>(object);
-    return nullptr;
+    if (!Unk_b2a070_IsKind(object->vf_type(), T::Unk_GetType()))
+        return nullptr;
+    return static_cast<T*>(object);
 }
 
 // The app's state (src/contents/btl_spot/source/state/Unk_afb530.cpp), as far

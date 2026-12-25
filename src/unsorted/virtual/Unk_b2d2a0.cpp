@@ -5,7 +5,7 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_b2d2b0(void* self);
+bool Unk_b2d2b0(void* self);
 
 class Unk_23cea48 {
 public:

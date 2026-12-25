@@ -18,17 +18,20 @@
 
 // The object a handle counts, as a T, or null when there's none or it isn't
 // one: the handle keeps the object's interface at +0x50, which gives its type.
+static inline bool Unk_b16c90_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
+    for (; type != nullptr; type = type->field_0)
+        if (type == kind)
+            return true;
+    return false;
+}
 template <class T>
 static inline T* Unk_b16c90_As(Unk_239a418_Handle* handle) {
     if (handle == nullptr || handle->field_60 == nullptr)
         return nullptr;
     Unk_239a498* object = reinterpret_cast<Unk_239a498*>(handle->field_60);
-    const Unk_239a418_Type* type = object->vf_type();
-    const Unk_239a418_Type* kind = T::Unk_GetType();
-    for (; type != nullptr; type = type->field_0)
-        if (type == kind)
-            return static_cast<T*>(object);
-    return nullptr;
+    if (!Unk_b16c90_IsKind(object->vf_type(), T::Unk_GetType()))
+        return nullptr;
+    return static_cast<T*>(object);
 }
 
 // A weak reference: what a state keeps of an object, the object's handle.
@@ -332,7 +335,10 @@ struct Unk_1050000_Listener {
     Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
     Unk_23ce028_Base88* m_listener;
 };
-void Unk_1050000(Unk_240b460* self, const Unk_1050000_Listener& listener);
+void Unk_1050000(Unk_240b460* self, Unk_1050000_Listener listener);
+static inline Unk_1050000_Listener Unk_b16c90_ListenerOf(Unk_23ce028* state) {
+    return Unk_1050000_Listener(state->vf2(), state);
+}
 bool Unk_104fb70(Unk_240b460* self);
 
 // What the state's +0xa0 leads to (0x7100afd680 looks it up): what it waits
@@ -575,19 +581,13 @@ u32 Unk_23ce028::vf8() {
         }
         case 9: {
             Unk_240b460* manager = Unk_27f0358;
-            {
-                Unk_1050000_Listener listener(vf2(), this);
-                Unk_1050000(manager, listener);
-            }
+            Unk_1050000(manager, Unk_b16c90_ListenerOf(this));
             field_90 = Unk_104fb70(manager) ? 10 : 0x11;
             return 0;
         }
         case 0xb: {
             Unk_240b460* manager = Unk_27f0358;
-            {
-                Unk_1050000_Listener listener(vf2(), this);
-                Unk_1050000(manager, listener);
-            }
+            Unk_1050000(manager, Unk_b16c90_ListenerOf(this));
             field_90 = Unk_104fb70(manager) ? 0xc : 0x11;
             return 0;
         }
@@ -722,37 +722,6 @@ void Unk_b17ef0(Unk_23ce028* self) {
     if (target == nullptr)
         return;
     Unk_abf400_get(reinterpret_cast<Unk_abf400*>(target));
-}
-
-// NON_MATCHING: the cleanup of `target`. The original keeps whether it made
-// the object in a flag (1 when it did) and releases `target` once; here the
-// flag is inverted and the made path releases it on its own. Everything before
-// is the same.
-// 0x7100b17fd0
-Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
-    if (Unk_23cd4a8* app = Unk_b16c90_App(self)) {
-        if (app->Unk_afb660().Get() != nullptr) {
-            Unk_1052c20_Result data = Unk_1052c20(Unk_27f0358);
-            if (data.m_ptr != nullptr) {
-                Unk_239a418_Ref<Unk_2432540> target = data.m_ptr->field_8;
-                if (Unk_23cd4a8* state = Unk_b16c90_App(self)) {
-                    Unk_abc650* owner = Unk_b16c90_Owner(state);
-                    Unk_2432540* object = target.Get();
-                    if (owner != nullptr && object != nullptr && owner->field_8 != nullptr) {
-                        Unk_239a418_Ref<Unk_67be60> made(
-                            Unk_New().Create<Unk_67be60>(owner->field_8, 0xd));
-                        object->Unk_136b520(made.Get());
-                        *arg1 =
-                            Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(object));
-                        *arg2 =
-                            Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
-                        return made;
-                    }
-                }
-            }
-        }
-    }
-    return Unk_239a418_Ref<Unk_67be60>();
 }
 
 // 0x7100b18230

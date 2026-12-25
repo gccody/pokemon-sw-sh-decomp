@@ -95,7 +95,9 @@ public:
         : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10) {}
 
     // Assigning takes the other's allocator only (0x7100b191f0 empties a vector with one).
-    Unk_2771620_Allocator(const Unk_2771620_Allocator& other) = default;
+    // So does copying, with its last two members new (the vector's constructor 0x7100abe1e0).
+    Unk_2771620_Allocator(const Unk_2771620_Allocator& other)
+        : field_0(other.field_0), field_8(0), field_10(0) {}
     Unk_2771620_Allocator& operator=(const Unk_2771620_Allocator& other) {
         field_0 = other.field_0;
         return *this;

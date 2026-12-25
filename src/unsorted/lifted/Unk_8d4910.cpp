@@ -8,6 +8,7 @@
 
 struct Unk_14abe00_Parts;
 struct Unk_239a418;
+struct Unk_23bc530;
 struct Unk_239a418_Allocator;
 struct Unk_7847d0;
 struct Unk_e83430;
@@ -27,6 +28,33 @@ struct Unk_239a418_Count {
 inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
     return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
 }
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref() : m_ptr(nullptr) {}
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+    }
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr != nullptr)
+            Unk_CountOf(m_ptr)->vf2();
+    }
+    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
+    template <typename U>
+    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Release() {
+        T* ptr = m_ptr;
+        m_ptr = nullptr;
+        return ptr;
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
 template <typename T>
 inline void Unk_RetainFrom(T*& slot, T* const& other) {
     slot = other;
@@ -371,7 +399,7 @@ u32 Unk_7847d0_getField88(const Unk_7847d0*);
 bool Unk_767950(void*, u32);
 bool Unk_8de140(void*, void*, void*, void*);
 extern u32 Unk_2771620;
-void Unk_8dde50(void*, void*);
+void Unk_8dde50(Unk_23bc530*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_8ded40(void*, void*);
 void Unk_8def00(void*, void*);
 void Unk_785960(void*);
@@ -488,9 +516,9 @@ bool Unk_8ddb00(Unk_8ddb00_Self* a0) {
 }
 
 // 0x71008ddec0
-bool Unk_8ddec0(void* a0, void* a1, void* a2) {
-    Unk_8ddec0_Self* self = static_cast<Unk_8ddec0_Self*>(a0);
-    Unk_8ddec0_Arg1_0** p1_ = static_cast<Unk_8ddec0_Arg1_0**>(a1);
+bool Unk_8ddec0(Unk_23bc530* a0, Unk_239a418_Ref<Unk_239a418> a1, void* a2) {
+    Unk_8ddec0_Self* self = reinterpret_cast<Unk_8ddec0_Self*>(a0);
+    Unk_8ddec0_Arg1_0** p1_ = reinterpret_cast<Unk_8ddec0_Arg1_0**>(&a1);
     Unk_8ddec0_Arg2* p2_ = static_cast<Unk_8ddec0_Arg2*>(a2);
     memset(p2_->field_a8, 0, 0x14);
     p2_->field_0 = 0;
@@ -584,18 +612,7 @@ void Unk_8e2f20(void* a0, void* a1, void* a2) {
     ++r1->field_80;
     Unk_23bc530* r2 = new (r0) Unk_23bc530(reinterpret_cast<u64>(p0));
     --r1->field_80;
-    Unk_8e2f20_Arg2_0* p1 = *p2_;
-    Unk_8e2f20_Arg2_0* l0;
-    l0 = p1;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_8e2f20_Arg2_0_48*>(&p1->field_48)->vf2();
-    }
-    Unk_8dde50(r2, &l0);
-    Unk_8e2f20_Arg2_0* p2 = l0;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_8e2f20_Arg2_0_48*>(&p2->field_48)->vf3();
-        l0 = nullptr;
-    }
+    Unk_8dde50(r2, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p2_)));
     Unk_8e2f20_Arg1_0* p3 = *p1_;
     Unk_8e2f20_Arg1_0* l1;
     l1 = p3;

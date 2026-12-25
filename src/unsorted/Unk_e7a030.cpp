@@ -4,6 +4,13 @@
 #include <new>
 
 struct Unk_239a418;
+// Passed by value: its destructor lets go of the object.
+template <class T>
+class Unk_239a418_Ref {
+public:
+    ~Unk_239a418_Ref();
+    T* m_ptr;
+};
 struct Unk_67bdb0;
 namespace nn {
 namespace os {
@@ -210,9 +217,9 @@ extern u32 Unk_2771620;
 
 __attribute__((visibility("hidden"))) bool Unk_e78350(void*, void*, void*, u64);
 // 0x7100e7a030
-u64 Unk_e7a030(void* a0, void* a1) {
-    Unk_e7a030_Self* self = static_cast<Unk_e7a030_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
+u64 Unk_e7a030(u64 a0, Unk_239a418_Ref<Unk_239a418> a1) {
+    Unk_e7a030_Self* self = reinterpret_cast<Unk_e7a030_Self*>(a0);
+    void** p1_ = reinterpret_cast<void**>(&a1);
     Unk_e7a030_Self* p0;
     if (self != nullptr) {
         u32 v0 = self->field_0;
