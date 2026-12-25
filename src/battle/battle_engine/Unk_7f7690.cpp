@@ -118,7 +118,7 @@ bool Unk_7f7b00(u32 arg) {
 }
 
 // 0x71007f7b30
-bool Unk_7f7b30(u32 arg) {
+bool Unk_7f7b30(u16 arg) {
     return Unk_785c80(Unk_27cecf0, arg, 0x12) == 6;
 }
 

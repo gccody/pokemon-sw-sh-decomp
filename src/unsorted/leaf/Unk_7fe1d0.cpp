@@ -56,7 +56,7 @@ PKMN_OFFSET_ASSERT(Unk_7fe210, field_48, 0x48);
 void Unk_8022b0(u64, u8, u32);
 
 // 0x71007fe210
-void Unk_7fe210_call(const Unk_7fe210* self, u32 value, u32 arg2) {
+void Unk_7fe210_call(const Unk_7fe210* self, u8 value, u32 arg2) {
     Unk_8022b0(self->field_48, value, arg2);
 }
 

@@ -199,7 +199,8 @@ struct Unk_84a910_Arg {
     u8 field_15;
     u8 field_16;
     u8 field_17;
-    u16 field_18;
+    u8 field_18;
+    u8 field_19;
     u8 field_1a;
     u8 _1b;
     Unk_23acc98_Message field_1c;
@@ -222,6 +223,7 @@ struct Unk_84a910_Arg {
           field_16(0),
           field_17(0),
           field_18(0),
+          field_19(0),
           field_1a(0) {
         Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_1c));
     }
@@ -730,3 +732,74 @@ struct Unk_8551b0_Arg {
 };
 PKMN_OFFSET_ASSERT(Unk_8551b0_Arg, field_4, 0x4);
 PKMN_SIZE_ASSERT(Unk_8551b0_Arg, 0x28);
+
+// 0x7100857650 (through Unk_81a0a0): a Pokemon and a kind.
+struct Unk_857650_arg2 {
+    u8 field_0;
+    u32 field_4;
+};
+PKMN_SIZE_ASSERT(Unk_857650_arg2, 0x8);
+
+// 0x710084dde0 (through Unk_819b40): how much of its HP the Pokemon field_2
+// gets for field_3, and the message.
+struct Unk_84dde0_Arg {
+    u16 field_0;
+    u8 field_2;
+    u8 field_3;
+    u8 field_4;
+    Unk_840b50_List field_8;
+
+    Unk_84dde0_Arg() : field_0(0), field_2(0x1f), field_3(0x1f), field_4(0) {
+        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_8));
+    }
+};
+PKMN_OFFSET_ASSERT(Unk_84dde0_Arg, field_8, 0x8);
+
+// 0x7100856ad0 (through Unk_81a4a0): a Pokemon, whose ability becomes
+// field_4, and the message.
+struct Unk_856ad0_Arg {
+    u8 field_0;
+    u8 field_1;
+    u32 field_4;
+    u8 field_8;
+    u8 field_9;
+    u8 field_a;
+    u8 field_b;
+    Unk_840b50_List field_c;
+
+    Unk_856ad0_Arg()
+        : field_0(0x1f), field_1(0x1f), field_4(0), field_8(0), field_9(0), field_a(0), field_b(0) {
+        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
+    }
+};
+PKMN_OFFSET_ASSERT(Unk_856ad0_Arg, field_4, 0x4);
+PKMN_OFFSET_ASSERT(Unk_856ad0_Arg, field_c, 0xc);
+
+// 0x7100862a90 (through Unk_819fb0): a Pokemon and the types it gets.
+struct Unk_862a90_Arg {
+    u8 field_0;
+    u8 _1;
+    u16 field_2_0 : 5;
+    u16 field_2_5 : 5;
+    u16 field_2_a : 6;
+    u32 field_4;
+    u16 field_8;
+    u8 field_a;
+    u8 _b;
+    Unk_23acc98_Message field_c;
+
+    Unk_862a90_Arg()
+        : field_0(0x1f),
+          field_2_0(0),
+          field_2_5(0),
+          field_2_a(0),
+          field_4(0),
+          field_8(0),
+          field_a(0) {
+        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
+    }
+};
+PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_4, 0x4);
+PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_a, 0xa);
+PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_c, 0xc);
+PKMN_SIZE_ASSERT(Unk_862a90_Arg, 0x30);

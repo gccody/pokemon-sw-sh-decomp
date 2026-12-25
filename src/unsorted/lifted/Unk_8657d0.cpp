@@ -123,7 +123,7 @@ void Unk_803d60(Unk_840b50_List*, u32);
 void Unk_819b80(const Unk_819600_Self*, const Unk_84d950_Arg&);
 extern const u32 Unk_1f134e0[] __attribute__((visibility("hidden")));
 bool Unk_81abd0(const Unk_819600_Self*, const Unk_8401a0_Arg&);
-u8 Unk_819730(void*, u32);
+u8 Unk_819730(void*, u8);
 bool Unk_819a30(const Unk_819600_Self*, u8);
 bool Unk_81be40(const Unk_819600_Self*);
 bool Unk_7f0670(const Unk_7ee6b0*, u32);
@@ -167,10 +167,9 @@ void Unk_8657d0(void* a0, u8 a1) {
 }
 
 // 0x7100865ef0
-void Unk_865ef0(void* a0, u32 a1) {
+void Unk_865ef0(void* a0, u8 a1) {
     u32 r0 = Unk_819600_call(static_cast<const Unk_819600*>(a0), 2);
-    if (Unk_8197a0_call(static_cast<const Unk_8197a0*>(a0), static_cast<u8>(r0)) !=
-        static_cast<u8>(a1)) {
+    if (Unk_8197a0_call(static_cast<const Unk_8197a0*>(a0), static_cast<u8>(r0)) != a1) {
         return;
     }
     void* r1 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), static_cast<u8>(r0));

@@ -94,7 +94,7 @@ struct Unk_819600_Byte {
 
 // What Unk_819c80 gets back.
 struct Unk_819c80_Out {
-    u8 field_0;
+    bool field_0;
     u8 _1[0xf];
 };
 
@@ -218,7 +218,7 @@ u8 Unk_819ac0(const Unk_819600_Self* self, u8 arg) {
 }
 
 // 0x7100819c80
-u8 Unk_819c80(const Unk_819600_Self* self, const void* arg) {
+bool Unk_819c80(const Unk_819600_Self* self, const void* arg) {
     Unk_819c80_Out result;
     Unk_82c6b0(Unk_8289a0_getFieldb20(static_cast<const Unk_8289a0*>(self->field_20)), &result,
                arg);

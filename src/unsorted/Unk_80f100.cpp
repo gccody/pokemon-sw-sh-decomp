@@ -8,7 +8,7 @@
 struct Unk_7fe210;
 struct Unk_7fe230;
 struct Unk_8022b0_Entry;
-Unk_8022b0_Entry* Unk_7fe210_call(const Unk_7fe210* self, u32 value, u32 arg2);
+Unk_8022b0_Entry* Unk_7fe210_call(const Unk_7fe210* self, u8 value, u32 arg2);
 void* Unk_7fe230_call(const Unk_7fe230* self, u8 value, u32 arg2);
 void* Unk_7fe250_getFielda8(const Unk_7fe250* self);
 

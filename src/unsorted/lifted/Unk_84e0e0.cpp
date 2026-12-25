@@ -11,7 +11,7 @@ struct Unk_80e920_Self;
 struct Unk_811d90_Self;
 struct Unk_82a9c0;
 struct Unk_82a9e0;
-void* Unk_7fe210_call(const Unk_7fe210*, u32, u32);
+void* Unk_7fe210_call(const Unk_7fe210*, u8, u32);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 u32 Unk_802470_getField1c(const Unk_802470*);
 u32* Unk_8024e0_getField10Ptr(Unk_8024e0*);
