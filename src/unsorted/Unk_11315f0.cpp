@@ -3,10 +3,12 @@
 // how, and what's made of it. Placeholder names: rename once the classes are
 // known.
 #include <types.h>
+#include <algorithm>
 #include <utility>
 #include <vector>
 
 #include "contents/pokecamp/source/Unk_1172690.h"
+#include "contents/pokecamp/source/Unk_2419800.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5db1b0.h"
 #include "gflib3/Unk_5e2bc0.h"
@@ -172,13 +174,27 @@ struct Unk_11315f0_Owner {
     u8 _0[0x60];
     Unk_239a498* field_60;
 };
+// How long something made is there: its id, the seconds it's been there and those it has.
+struct Unk_11315f0_Timer {
+    u64 field_0;
+    f32 field_8;
+    f32 field_c;
+};
 struct Unk_11315f0_Self {
+    Unk_11315f0* Find(const u64& id) {
+        auto found = std::find_if(field_a8.begin(), field_a8.end(),
+                                  [&id](const Unk_11315f0& item) { return item.field_0 == id; });
+        return found != field_a8.end() ? &*found : nullptr;
+    }
+
     u8 _0[0x68];
     Unk_11315f0_Owner* field_68;
     u8 _70[0x30];
     u64 field_a0;
     std::vector<Unk_11315f0, Unk_2771620_Allocator<Unk_11315f0>> field_a8;
+    std::vector<Unk_11315f0_Timer, Unk_2771620_Allocator<Unk_11315f0_Timer>> field_d8;
 };
+PKMN_OFFSET_ASSERT(Unk_11315f0_Self, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_11315f0_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_11315f0_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_11315f0_Self, field_a8, 0xa8);
@@ -200,6 +216,15 @@ void Unk_1131b10(Unk_11315f0_Self* self,
     static_cast<Unk_236d3d8&>(item.field_40) = target;
     item.field_270 = done;
     self->field_a8.push_back(item);
+}
+
+// The same with nobody to tell.
+// 0x71011319f0
+void Unk_11319f0(Unk_11315f0_Self* self,
+                 u64 id,
+                 const Unk_11315f0_Name& name,
+                 const Unk_1266a80_Callable& done) {
+    Unk_1131b10(self, id, name, Unk_23c1480(), done);
 }
 
 // 0x71011315f0
@@ -258,6 +283,34 @@ bool Unk_11329e0(void* a0, void* a1) {
         item.field_270.Reset();
     }
     return true;
+}
+
+// The callbacks of an id are told what happened to it: 2 when its time is up
+// (src/unsorted/Unk_1131790.cpp).
+void Unk_1132120(void* self, u64 id, u32 event);
+
+// The update: what's been there for its time goes.
+// 0x7101132560
+void Unk_1132560(Unk_11315f0_Self* self, const Unk_23c1b18_Context& context) {
+    reinterpret_cast<Unk_2419800*>(self)->Unk_2419800::vf15(context);
+    for (u64 i = 0; i < self->field_d8.size(); ++i) {
+        Unk_11315f0_Timer& timer = self->field_d8[i];
+        timer.field_8 +=
+            static_cast<f32>(static_cast<f64>(context.field_0->vf0(1)->field_8) / 1000000000.0);
+        if (timer.field_8 >= timer.field_c) {
+            Unk_11315f0* item = self->Find(timer.field_0);
+            if (item != nullptr && item->field_260 != nullptr) {
+                Unk_68d9f0(item->field_260);
+                Unk_1132120(self, timer.field_0, 2);
+            }
+            if (self->field_d8.size() >= 2) {
+                self->field_d8[i] = self->field_d8.back();
+                self->field_d8.pop_back();
+            } else {
+                self->field_d8.clear();
+            }
+        }
+    }
 }
 
 // 0x7101132b70

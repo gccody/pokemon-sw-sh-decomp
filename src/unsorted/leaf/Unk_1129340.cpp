@@ -85,101 +85,11 @@ u64 Unk_1130380_getField468(const Unk_1130380* self) {
 // 0x71011307e0
 void Unk_11307e0_update() {}
 
-struct Unk_11307f0_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_11307f0_arg1, field_0, 0x0);
-
-struct Unk_11307f0 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_11307f0, field_0, 0x0);
-
-// 0x71011307f0
-void Unk_11307f0_set(const Unk_11307f0* self, Unk_11307f0_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
-struct Unk_1130800_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130800_arg1, field_0, 0x0);
-
-struct Unk_1130800 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130800, field_0, 0x0);
-
-// 0x7101130800
-void Unk_1130800_set(const Unk_1130800* self, Unk_1130800_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
 // 0x7101130830
 void Unk_1130830_update() {}
 
-struct Unk_1130840_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130840_arg1, field_0, 0x0);
-
-struct Unk_1130840 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130840, field_0, 0x0);
-
-// 0x7101130840
-void Unk_1130840_set(const Unk_1130840* self, Unk_1130840_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
-struct Unk_1130850_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130850_arg1, field_0, 0x0);
-
-struct Unk_1130850 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130850, field_0, 0x0);
-
-// 0x7101130850
-void Unk_1130850_set(const Unk_1130850* self, Unk_1130850_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
 // 0x7101130880
 void Unk_1130880_update() {}
-
-struct Unk_1130890_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130890_arg1, field_0, 0x0);
-
-struct Unk_1130890 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1130890, field_0, 0x0);
-
-// 0x7101130890
-void Unk_1130890_set(const Unk_1130890* self, Unk_1130890_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
-struct Unk_11308a0_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_11308a0_arg1, field_0, 0x0);
-
-struct Unk_11308a0 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_11308a0, field_0, 0x0);
-
-// 0x71011308a0
-void Unk_11308a0_set(const Unk_11308a0* self, Unk_11308a0_arg1* value) {
-    value->field_0 = self->field_0;
-}
 
 struct Unk_1130c00 {
     u8 _0[0x88];

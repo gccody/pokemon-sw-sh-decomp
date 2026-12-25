@@ -8,6 +8,7 @@
 // is a constant struct too). Assigning first disposes of the old object, also
 // when there's nothing to copy.
 #include <new>
+#include <utility>
 
 #include <types.h>
 
@@ -24,6 +25,15 @@ struct Unk_c6e010_Three {
     C field_10;
 };
 
+// The four functions for a stored F.
+template <class F>
+struct Unk_c6e010_Functions {
+    static void Call(void* storage) { (*static_cast<F*>(storage))(); }
+    static void Dispose(void* storage) { static_cast<F*>(storage)->~F(); }
+    static void Copy(const void* from, void* to) { ::new (to) F(*static_cast<const F*>(from)); }
+    static void Move(void* from, void* to) { ::new (to) F(std::move(*static_cast<F*>(from))); }
+};
+
 class Unk_c6e010_Callable {
 public:
     struct Unk_Words {
@@ -33,9 +43,20 @@ public:
         // Copies and moves it to another callable's storage.
         void (*field_10)(const void* from, void* to) = nullptr;
         void (*field_18)(void* from, void* to) = nullptr;
+
+        explicit operator bool() const { return field_0 != nullptr; }
     };
 
     Unk_c6e010_Callable() = default;
+    // Of a function object, its functions made here (they are inlined where one
+    // is made and moved into a member: 0x710112fb90).
+    template <class F>
+    static Unk_c6e010_Callable Unk_Of(F object) {
+        using Functions = Unk_c6e010_Functions<F>;
+        return Unk_c6e010_Callable({reinterpret_cast<void*>(&Functions::Call), &Functions::Dispose,
+                                    &Functions::Copy, &Functions::Move},
+                                   object);
+    }
     template <class T>
     Unk_c6e010_Callable(const Unk_Words& words, T object) {
         ::new (static_cast<void*>(field_20)) T(object);
