@@ -146,7 +146,7 @@ void Unk_15ab4f0(void*);
 void Unk_15a5940(void*, void*);
 bool Unk_16c5180_get(const Unk_16c5180*);
 u32 Unk_16c5170_get(const Unk_16c5170*);
-void Unk_16c7d20(void*, f64);
+void Unk_16c7d20(void*);
 void Unk_16c6ac0(void*);
 u32 Unk_172be20(void*);
 void Unk_16f0450(void*);
@@ -199,9 +199,9 @@ nn::pia::Unk_165e060 Unk_16e6e40(void* a0, void* a1, bool a2) {
 
 // 0x71016ef260
 u64 Unk_16ef260(void* a0) {
-    f64 r0 = static_cast<nn::pia::session::MeshLayerController*>(a0)->nn::pia::session::MeshLayerController::vf5();
+    static_cast<nn::pia::session::MeshLayerController*>(a0)->nn::pia::session::MeshLayerController::vf5();
     void* p0 = Unk_27fb310;
-    Unk_16c7d20(p0, r0);
+    Unk_16c7d20(p0);
     void* p1 = Unk_27fb310;
     Unk_16c6ac0(p1);
     Unk_16ef260_Self_2d8* p2 = static_cast<nn::pia::session::MeshLayerController*>(a0)->field_2d8;

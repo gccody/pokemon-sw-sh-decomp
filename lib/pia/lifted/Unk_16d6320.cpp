@@ -113,7 +113,7 @@ void Unk_1655190_update(Unk_1655190*);
 void Unk_165c600_call(Unk_165c600*);
 s64* Unk_165c730();
 void Unk_1716390(void*);
-void Unk_16c7d20(void*, f64);
+void Unk_16c7d20(void*);
 void Unk_16c6ac0(void*);
 extern void* Unk_27fb310;
 
@@ -195,9 +195,9 @@ u64 Unk_16ee550(u64 a0, u8 a1) {
 
 // 0x71016ef230
 void Unk_16ef230(void* a0) {
-    f64 r0 = static_cast<nn::pia::session::MeshLayerController*>(a0)->vf5();
+    static_cast<nn::pia::session::MeshLayerController*>(a0)->vf5();
     void* p0 = Unk_27fb310;
-    Unk_16c7d20(p0, r0);
+    Unk_16c7d20(p0);
     void* p1 = Unk_27fb310;
     Unk_16c6ac0(p1);
 }

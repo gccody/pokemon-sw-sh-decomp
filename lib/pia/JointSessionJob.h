@@ -48,7 +48,8 @@ public:
     u8 _9c[0x4];
     u64 field_a0;
     Unk_JointSessionJobList field_a8;
-    u8 field_c0[0x14];  // the free nodes of field_a8
+    u8 field_c0[0x10];  // the free nodes of field_a8
+    u32 field_d0;       // how many
     s32 field_d4;       // where a node is in what field_a8 holds
     u8 _d8[0x18];
     u32 field_f0;
