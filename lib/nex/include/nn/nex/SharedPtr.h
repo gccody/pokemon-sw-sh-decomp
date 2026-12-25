@@ -45,11 +45,44 @@ inline s32 Decrement(std::atomic<s32>& count) {
     return v - 1;
 }
 
-// N2nn3nex9SharedPtrINS0_6TicketEEE ...: a shared pointer (polymorphic itself).
+// N2nn3nex9SharedPtrINS0_6TicketEEE ...: a shared pointer (polymorphic itself):
+// the counter, which has the object. AddRef and Release aren't the
+// executable's names.
 template <class T>
 class SharedPtr : public RootObject {
 public:
-    ~SharedPtr() override {
+    SharedPtr() : m_counter(nullptr) {}
+    SharedPtr(const SharedPtr& other) : m_counter(nullptr) {
+        if (other.m_counter != nullptr) {
+            m_counter = other.m_counter;
+            AddRef();
+        }
+    }
+    ~SharedPtr() override { Release(); }
+
+    SharedPtr& operator=(const SharedPtr& other) {
+        if (m_counter != other.m_counter) {
+            Release();
+            m_counter = other.m_counter;
+            if (m_counter != nullptr) {
+                AddRef();
+            }
+        }
+        return *this;
+    }
+
+    SharedCounterBase* m_counter;
+
+private:
+    void AddRef() {
+        SharedCounterBase* counter = m_counter;
+        if (counter->m_strong.load() != 0) {
+            s32 count = counter->m_strong.load();
+            while (!counter->m_strong.compare_exchange_weak(count, count + 1)) {
+            }
+        }
+    }
+    void Release() {
         SharedCounterBase* counter = m_counter;
         if (counter != nullptr) {
             if (Decrement(counter->m_strong) == 0) {
@@ -60,10 +93,8 @@ public:
             }
         }
     }
-
-    SharedCounterBase* m_counter;
-    T* m_ptr;
 };
+PKMN_SIZE_ASSERT(SharedPtr<int>, 0x10);
 
 }  // namespace nex
 }  // namespace nn

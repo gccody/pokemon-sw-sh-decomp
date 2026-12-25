@@ -57,16 +57,6 @@ struct Unk_16155b0_T {
     u8 field_6{};
     u8 field_7{};
 };
-struct Unk_16156f0_T {
-    u8 field_0{};
-    u8 field_1{};
-    u8 field_2{};
-    u8 field_3{};
-    u8 field_4{};
-    u8 field_5{};
-    u8 field_6{};
-    u8 field_7{};
-};
 void* Unk_15b9340(size_t);
 void Unk_15b9390(void*);
 
@@ -108,6 +98,3 @@ template void std::vector<Unk_1615470_T, nn::nex::MemAllocator<Unk_1615470_T>>::
 
 // 0x71016155b0
 template void std::vector<Unk_16155b0_T, nn::nex::MemAllocator<Unk_16155b0_T>>::__push_back_slow_path<const Unk_16155b0_T&>(const Unk_16155b0_T&);
-
-// 0x71016156f0
-template void std::vector<Unk_16156f0_T, nn::nex::MemAllocator<Unk_16156f0_T>>::__push_back_slow_path<const Unk_16156f0_T&>(const Unk_16156f0_T&);

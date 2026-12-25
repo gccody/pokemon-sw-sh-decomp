@@ -166,22 +166,3 @@ void Unk_1611600(void* tree, Unk_1611600_Node* node) {
         Unk_15b9390(node);
     }
 }
-
-struct Unk_1611640_Node {
-    Unk_1611640_Node* m_left;
-    Unk_1611640_Node* m_right;
-    Unk_1611640_Node* m_parent;
-    bool m_black;
-    nn::nex::InetAddress m_value;
-};
-PKMN_OFFSET_ASSERT(Unk_1611640_Node, m_value, 0x20);
-
-// 0x7101611640: a tree whose values start with an InetAddress.
-void Unk_1611640(void* tree, Unk_1611640_Node* node) {
-    if (node != nullptr) {
-        Unk_1611640(tree, node->m_left);
-        Unk_1611640(tree, node->m_right);
-        node->m_value.~InetAddress();
-        Unk_15b9390(node);
-    }
-}

@@ -1,5 +1,7 @@
 // Scope: common
 // NEX: opening a connection to a station's address.
+#include "Unk_15f1fc0.h"
+
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/StationURL.h>
 
@@ -98,22 +100,11 @@ bool Unk_1619d20(Unk_1619d20_Self* self, const nn::nex::InetAddress* address) {
     return true;
 }
 
-struct Unk_15f1e40_Key {
-    u32 field_0;
-    u16 field_4;
-};
-
 // 0x71015ea920: the URL's address, as text.
 nn::nex::String Unk_15ea920(nn::nex::StationURL* url);
 u64 Unk_15bca70(const nn::nex::String* self);
-// 0x71015f1fc0: the connection of a key.
-void* Unk_15f1fc0(void* self, void* key);
-
 static inline Unk_1619d20_Self* Unk_Find(void* self, u32 id, u16 type) {
-    Unk_15f1e40_Key key;
-    key.field_0 = id;
-    key.field_4 = type;
-    return static_cast<Unk_1619d20_Self*>(Unk_15f1fc0(self, &key));
+    return static_cast<Unk_1619d20_Self*>(Unk_15f1fc0(self, Unk_15f1fc0_Key(id, type)));
 }
 
 // Opens the connection of a key to a station.
