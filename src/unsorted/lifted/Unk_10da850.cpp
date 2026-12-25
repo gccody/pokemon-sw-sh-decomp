@@ -2,7 +2,9 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+
 #include <new>
+#include "unsorted/net_request/Unk_10a5510.h"
 
 struct Unk_10da850_Self {
     u64 _0[0x5];
@@ -16,11 +18,10 @@ struct Unk_24154a8 {
     virtual void vf1();
     Unk_24154a8() {}
 };
-void Unk_10a5510(u64, void*);
 
 // 0x71010da850
 void Unk_10da850(void* a0) {
     Unk_10da850_Self* self = static_cast<Unk_10da850_Self*>(a0);
     new (self) Unk_24154a8;
-    Unk_10a5510(reinterpret_cast<u64>(self->field_28), self->field_30);
+    reinterpret_cast<Unk_10a5510*>(self->field_28)->~Unk_10a5510();
 }
