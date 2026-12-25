@@ -1053,7 +1053,9 @@ u8 Unk_16a8340_get(const Unk_16a8340* self) {
     return self->field_bc;
 }
 
+// A time. It's passed by address: it has a destructor or a copy constructor.
 struct Unk_16a8350_arg1 {
+    Unk_16a8350_arg1(const Unk_16a8350_arg1& other) : field_0(other.field_0) {}
     u64 field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_16a8350_arg1, field_0, 0x0);
@@ -1067,8 +1069,8 @@ PKMN_OFFSET_ASSERT(Unk_16a8350, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_16a8350, field_e0, 0xe0);
 
 // 0x71016a8350
-void Unk_16a8350_set(Unk_16a8350* self, const Unk_16a8350_arg1* value) {
-    self->field_d8 = value->field_0;
+void Unk_16a8350_set(Unk_16a8350* self, Unk_16a8350_arg1 value) {
+    self->field_d8 = value.field_0;
     self->field_e0 = 1;
 }
 
