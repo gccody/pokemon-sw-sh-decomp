@@ -6,6 +6,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_17e9010_Result;
 template <typename>
 struct Unk_239a418_Ref;
@@ -218,11 +222,14 @@ struct Unk_de8af0_Local48_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_de8af0_Local48 {
-    Unk_de8af0_Local48() {}
-    Unk_de8af0_Local48(const Unk_de8af0_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_de8af0_Local48_0* field_0;
 };
+using Unk_de8af0_Local48 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_de8af0_Local48, field_0, 0x0);
 struct Unk_de8af0_Local48_0 {
     u64 _0[0x9];
@@ -240,7 +247,6 @@ struct Unk_236d618 {
 };
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_9b4f10(const char*);
-Unk_de8af0_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_de8e20(void*, void*);
 namespace nn {
 namespace os {
@@ -285,8 +291,8 @@ void Unk_de8af0(Unk_de8af0_Self* a0, void* a1, bool a2, u64 a3) {
     if (a2) {
         Unk_de8af0_Local48_0* p8;
         {
-            Unk_de8af0_Local48 l1 =
-                Unk_5dd790(Unk_24ba738, 1, l0, 0, p1_, reinterpret_cast<void*>(a3));
+            Unk_de8af0_Local48 l1 = Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, l0, 0, p1_,
+                                                                       reinterpret_cast<void*>(a3));
             Unk_de8af0_Local48_0* p7 = p6->field_8;
             if (p7 != nullptr) {
                 reinterpret_cast<Unk_de8af0_Local48_0_48*>(&p7->field_48)->vf3();
@@ -303,7 +309,8 @@ void Unk_de8af0(Unk_de8af0_Self* a0, void* a1, bool a2, u64 a3) {
             reinterpret_cast<Unk_de8af0_Local48_0_48*>(&p8->field_48)->vf3();
         }
     } else {
-        Unk_Load<true>(p6, Unk_5dd790, Unk_24ba738, 0, l0, 0, p1_, reinterpret_cast<void*>(a3));
+        Unk_Load<true>(p6, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0, l0, 0, p1_,
+                       reinterpret_cast<void*>(a3));
         Unk_de8e20(a0, a0->field_58->field_8->field_190);
     }
 }

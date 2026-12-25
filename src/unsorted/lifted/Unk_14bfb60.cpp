@@ -4,6 +4,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_23a1510;
+
 struct Unk_14abe00_Parts;
 struct Unk_14d3f20;
 struct Unk_14d44d0;
@@ -390,11 +394,14 @@ PKMN_OFFSET_ASSERT(Unk_14ccbd0_Self, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_14ccbd0_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_14ccbd0_Self, field_60, 0x60);
 struct Unk_14d6620_Self_68;
-struct Unk_14d6620_Local38 {
-    Unk_14d6620_Local38() {}
-    Unk_14d6620_Local38(const Unk_14d6620_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_14d6620_Self_68* field_0;
 };
+using Unk_14d6620_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_14d6620_Local38, field_0, 0x0);
 struct Unk_14d6620_Self_68_48 {
     virtual void vf0();
@@ -484,7 +491,6 @@ void Unk_14d44d0_set(const Unk_14d44d0*, bool);
 void Unk_14d3f20_set(const Unk_14d3f20*, bool);
 void Unk_b33760(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>);
 bool Unk_1308340(void*);
-Unk_14d6620_Local38 Unk_c47200(void*, u32, void*, u32, u64, u64);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_5e26a0(Unk_239a418*);
 extern void* Unk_24ba738;
@@ -614,7 +620,7 @@ u64 Unk_14d6620(void* a0, void* a1, bool a2) {
     void* p0 = self->field_60;
     Unk_14d6620_Self_68_48* p3;
     if (a2 & 1) {
-        Unk_14d6620_Local38 l0 = Unk_c47200(Unk_24ba738, 0, a1, 0, v0, 0);
+        Unk_14d6620_Local38 l0 = Unk_239a528_Load<Unk_23a1510>(Unk_24ba738, 0, a1, 0, v0, 0);
         Unk_14d6620_Self_68* p1 = self->field_68;
         u64 v1;
         if (p1 != nullptr) {
@@ -636,7 +642,7 @@ u64 Unk_14d6620(void* a0, void* a1, bool a2) {
         Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p2));
         p3 = reinterpret_cast<Unk_14d6620_Self_68_48*>(&p2->field_48);
     } else {
-        Unk_14d6620_Local38 l1 = Unk_c47200(Unk_24ba738, 1, a1, 0, v0, 0);
+        Unk_14d6620_Local38 l1 = Unk_239a528_Load<Unk_23a1510>(Unk_24ba738, 1, a1, 0, v0, 0);
         Unk_14d6620_Self_68* p4 = self->field_68;
         u64 v2;
         if (p4 != nullptr) {

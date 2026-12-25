@@ -7,6 +7,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_17e9010_Result;
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
@@ -308,10 +312,13 @@ struct Unk_dea190_Local80_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_dea190_Local80 {
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
     Unk_dea190_Local80_0* field_0;
     u8 _8[0x18];
 };
+using Unk_dea190_Local80 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_dea190_Local80, field_0, 0x0);
 struct Unk_New {
     template <class T0, class... T1>
@@ -373,7 +380,6 @@ struct Unk_dea490_Self_58_8_190;
 bool Unk_1308340(void*);
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_e87dd0(const char*);
-Unk_dea190_Local80 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_1307dd0_call(void*, void*, bool);
 namespace nn {
@@ -454,7 +460,7 @@ void Unk_dea190(Unk_dea190_Self* a0) {
     void* p10 = Unk_24ba738;
     Unk_dea190_Local80_0* p12;
     {
-        Unk_dea190_Local80 l1 = Unk_5dd790(p10, 1, l0, 0, p9, nullptr);
+        Unk_dea190_Local80 l1 = Unk_239a528_LoadNamed<Unk_2399fa8>(p10, 1, l0, 0, p9, nullptr);
         Unk_dea190_Local80_0* p11 = p8->field_8;
         if (p11 != nullptr) {
             reinterpret_cast<Unk_dea190_Local80_0_48*>(&p11->field_48)->vf3();

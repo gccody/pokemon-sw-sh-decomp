@@ -4,6 +4,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_1213420;
 struct Unk_1213430;
 struct Unk_239a418;
@@ -139,11 +143,14 @@ struct Unk_Captures<A, B, C, D> {
     D d;
 };
 struct Unk_1211060_Self_2b8;
-struct Unk_1211060_Local38 {
-    Unk_1211060_Local38() {}
-    Unk_1211060_Local38(const Unk_1211060_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_1211060_Self_2b8* field_0;
 };
+using Unk_1211060_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_1211060_Local38, field_0, 0x0);
 struct Unk_1211060_Self_2b8_48 {
     virtual void vf0();
@@ -173,7 +180,6 @@ struct Unk_1211060_Self_2b8 {
 PKMN_OFFSET_ASSERT(Unk_1211060_Self_2b8, field_48, 0x48);
 void* Unk_1133c30_call(u32);
 Unk_23f4660_Name Unk_1306f20(const Unk_5cfad0_Literal&);
-Unk_1211060_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_1211c20(void*) __attribute__((visibility("hidden")));
 void Unk_12121f0_update() __attribute__((visibility("hidden")));
@@ -189,7 +195,8 @@ void Unk_1211060(void* a0) {
     void* p0 = self->field_2b0;
     {
         Unk_23f4660_Name l0 = Unk_1306f20(*reinterpret_cast<Unk_5cfad0_Literal*>(&Unk_2423730));
-        Unk_1211060_Local38 l1 = Unk_5dd790(Unk_24ba738, 1, l0, 0, r0, nullptr);
+        Unk_1211060_Local38 l1 =
+            Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, l0, 0, r0, nullptr);
         Unk_1211060_Self_2b8* p1 = self->field_2b8;
         if (p1 != nullptr) {
             reinterpret_cast<Unk_1211060_Self_2b8_48*>(&p1->field_48)->vf3();

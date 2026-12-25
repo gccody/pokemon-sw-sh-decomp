@@ -3,6 +3,12 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+class Unk_96a5a0_File;
+class Unk_b77710_File;
+
 struct Unk_11069b0_String;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -131,11 +137,14 @@ PKMN_OFFSET_ASSERT(Unk_c860f0_Self, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_c860f0_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_c860f0_Self, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_c860f0_Self, field_150, 0x150);
-struct Unk_c860f0_Local38 {
-    Unk_c860f0_Local38() {}
-    Unk_c860f0_Local38(const Unk_c860f0_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_c860f0_Self_38* field_0;
 };
+using Unk_c860f0_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_c860f0_Local38, field_0, 0x0);
 struct Unk_c860f0_Self_38_48 {
     virtual void vf0();
@@ -170,12 +179,7 @@ PKMN_OFFSET_ASSERT(Unk_c870b0_Self, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_c870b0_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_c870b0_Self, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_c870b0_Self, field_150, 0x150);
-struct Unk_c870b0_Local38 {
-    Unk_c870b0_Local38() {}
-    Unk_c870b0_Local38(const Unk_c870b0_Local38&);
-    Unk_c870b0_Self_38* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_c870b0_Local38, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_c860f0_Local38, field_0, 0x0);
 struct Unk_c870b0_Self_38_48 {
     virtual void vf0();
     virtual void vf1();
@@ -209,11 +213,7 @@ PKMN_OFFSET_ASSERT(Unk_c87af0_Self, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_c87af0_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_c87af0_Self, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_c87af0_Self, field_150, 0x150);
-struct Unk_c87af0_Local38 {
-    Unk_c87af0_Local38() {}
-    Unk_c87af0_Local38(const Unk_c87af0_Local38&);
-    Unk_c87af0_Self_38* field_0;
-};
+using Unk_c87af0_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_c87af0_Local38, field_0, 0x0);
 struct Unk_c87af0_Self_38_48 {
     virtual void vf0();
@@ -267,10 +267,7 @@ struct Unk_c88480_Self_38 {
 };
 PKMN_OFFSET_ASSERT(Unk_c88480_Self_38, field_48, 0x48);
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String&);
-Unk_c860f0_Local38 Unk_96a5a0(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
-Unk_c870b0_Local38 Unk_b77710(void*, u32, void*, u32, u64, u64);
-Unk_c87af0_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 Unk_c88480_Local38 Unk_c745f0(void*, u32, void*, u32, u64, u64);
 
 // 0x7100c860f0
@@ -278,7 +275,7 @@ void Unk_c860f0(void* a0, void* a1, u64 a2) {
     Unk_c860f0_Self* self = static_cast<Unk_c860f0_Self*>(a0);
     self->field_148 = reinterpret_cast<u64>(a1);
     void* p0 = self->field_30;
-    Unk_Load<true>(self->field_30, Unk_96a5a0, Unk_24ba738, 0,
+    Unk_Load<true>(self->field_30, Unk_239a528_Load<Unk_96a5a0_File>, Unk_24ba738, 0,
                    Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))),
                    0, reinterpret_cast<u64>(a1), a2);
     if (self->field_150 == 0) {
@@ -292,7 +289,7 @@ void Unk_c870b0(void* a0, void* a1, u64 a2) {
     Unk_c870b0_Self* self = static_cast<Unk_c870b0_Self*>(a0);
     self->field_148 = reinterpret_cast<u64>(a1);
     void* p0 = self->field_30;
-    Unk_Load<true>(self->field_30, Unk_b77710, Unk_24ba738, 0,
+    Unk_Load<true>(self->field_30, Unk_239a528_Load<Unk_b77710_File>, Unk_24ba738, 0,
                    Unk_AddressOf(Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8))),
                    0, reinterpret_cast<u64>(a1), a2);
     if (self->field_150 == 0) {
@@ -306,7 +303,7 @@ void Unk_c87af0(void* a0, void* a1, void* a2) {
     Unk_c87af0_Self* self = static_cast<Unk_c87af0_Self*>(a0);
     self->field_148 = a1;
     void* p0 = self->field_30;
-    Unk_Load<true>(self->field_30, Unk_5dd790, Unk_24ba738, 0,
+    Unk_Load<true>(self->field_30, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0,
                    Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8)), 0, a1, a2);
     if (self->field_150 == 0) {
         return;

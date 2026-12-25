@@ -28,6 +28,7 @@ PKMN_OFFSET_ASSERT(Unk_14afe60_Local80, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_14afe60_Local80, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_14afe60_Local80, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_14afe60_Local80, field_20, 0x20);
+class Unk_2399fa8;
 struct Unk_239a528 {
     template <class T0, class... T1>
     Unk_239a418_Ref<Unk_239a360> Load(u32,
@@ -307,7 +308,6 @@ void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_14afe60_Local80_ Unk_e884e0(const char*);
 void Unk_14b5b70(u64, u32, u64);
 Unk_14afe60_Local80__ Unk_948390(const char*);
-Unk_239a418_Ref<Unk_239a360> Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 Unk_14afe60_Local80___ Unk_96e0d0(const char*);
 Unk_14afe60_Local88 Unk_14b0b20(Unk_239a418*, void*, void*, void*);
 Unk_14afe60_Local90 Unk_14b0e20(Unk_239a418*, void*, void*, void*);
@@ -404,7 +404,8 @@ u64 Unk_14afe60(void* a0, void* a1) {
     {
         Unk_14afe60_Local80__ l3 = Unk_948390("bin/appli/icon_pokemon/pokecaplist.bin");
         new (&l1) Unk_239a418_Ref<Unk_239a360>(
-            Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l3), 0, a1, nullptr));
+            Unk_24ba738->Load<Unk_2399fa8>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l3), 0,
+                                           static_cast<Unk_239a418_Allocator*>(a1), nullptr));
         Unk_14afe60_Self_18* p8 = self->field_248;
         if (p8 != nullptr) {
             reinterpret_cast<Unk_14afe60_Self_18_48*>(&p8->field_48)->vf3();
@@ -438,7 +439,8 @@ u64 Unk_14afe60(void* a0, void* a1) {
     }
     Unk_14afe60_Local80___ l4 = Unk_96e0d0("bin/appli/live_comm/data_table/live_comm_stamp.prmb");
     new (&l1) Unk_239a418_Ref<Unk_239a360>(
-        Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l4), 0, a1, nullptr));
+        Unk_24ba738->Load<Unk_2399fa8>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l4), 0,
+                                       static_cast<Unk_239a418_Allocator*>(a1), nullptr));
     Unk_14afe60_Self_18* p12 = self->field_358;
     if (p12 != nullptr) {
         reinterpret_cast<Unk_14afe60_Self_18_48*>(&p12->field_48)->vf3();

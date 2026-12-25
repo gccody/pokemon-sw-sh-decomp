@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -100,11 +104,14 @@ inline bool Unk_Load(void* holder,
     return false;
 }
 struct Unk_14bd660_Self_68;
-struct Unk_14bd660_Local38 {
-    Unk_14bd660_Local38() {}
-    Unk_14bd660_Local38(const Unk_14bd660_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_14bd660_Self_68* field_0;
 };
+using Unk_14bd660_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_14bd660_Local38, field_0, 0x0);
 struct Unk_14bd660_Self_68_48 {
     virtual void vf0();
@@ -132,7 +139,6 @@ struct Unk_14bd660_Self_68 {
 };
 PKMN_OFFSET_ASSERT(Unk_14bd660_Self_68, field_48, 0x48);
 Unk_23f4660_Name Unk_149de50(const char*);
-Unk_14bd660_Local38 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern void* Unk_24ba738;
 
 // 0x71014bd660
@@ -141,8 +147,10 @@ void Unk_14bd660(void* a0, bool a1) {
     Unk_23f4660_Name l0 = Unk_149de50("bin/appli/live_comm/data_table/live_comm_player.prmb");
     void* p0 = self->field_58;
     if (a1) {
-        Unk_Load<true>(self->field_60, Unk_5dd790, Unk_24ba738, 0, l0, 0, p0, nullptr);
+        Unk_Load<true>(self->field_60, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0, l0, 0,
+                       p0, nullptr);
     } else {
-        Unk_Load<false>(self->field_60, Unk_5dd790, Unk_24ba738, 1, l0, 0, p0, nullptr);
+        Unk_Load<false>(self->field_60, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1, l0, 0,
+                        p0, nullptr);
     }
 }

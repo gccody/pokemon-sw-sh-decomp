@@ -2,6 +2,10 @@
 #include <types.h>
 #include "unsorted/Unk_236d3d8.h"
 #include "unsorted/Unk_23f4660.h"
+
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_23a1db8;
 void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 void Unk_5e26a0(Unk_239a418* object);
 struct Unk_96e4c0_File : Unk_239a418 {
@@ -14,16 +18,19 @@ struct Unk_5e3870 {
     u64 field_0;
     Unk_239a418_Ref2<Unk_239a418> field_8;
 };
-struct Unk_96e4c0_Local48 {
-    Unk_96e4c0_Local48(const Unk_96e4c0_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_96e4c0_File* field_0;
 };
+using Unk_96e4c0_Local48 = Unk_239a418_Ref<Unk_239a360>;
 Unk_23f4660_Name Unk_96e0d0(const char*);
-Unk_96e4c0_Local48 Unk_96bb80(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 struct Unk_96e4c0_Holder {
     void Load(void* loader, u32 mode, void* name, u32 arg3, u64 heap, u64 arg5) {
-        Unk_96e4c0_Local48 object = Unk_96bb80(loader, mode, name, arg3, heap, arg5);
+        Unk_96e4c0_Local48 object =
+            Unk_239a528_Load<Unk_23a1db8>(loader, mode, name, arg3, heap, arg5);
         if (field_8 != nullptr) {
             static_cast<Unk_239a458*>(field_8)->vf5();
             field_8 = nullptr;
@@ -66,7 +73,8 @@ struct Unk_Stride {
 };
 struct Unk_96e4c0_Self_0 {
     inline void Load(u8 index, void* name, u64 heap, u64 arg5) {
-        const Unk_96e4c0_Local48& o = Unk_96bb80(Unk_24ba738, 0, name, 0, heap, arg5);
+        const Unk_96e4c0_Local48& o =
+            Unk_239a528_Load<Unk_23a1db8>(Unk_24ba738, 0, name, 0, heap, arg5);
         Unk_96e4c0_Holder& holder = field_c00[index].field_130;
         if (holder.field_8 != nullptr) {
             static_cast<Unk_239a458*>(holder.field_8)->vf5();

@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_23f4660_Name;
 struct Unk_5cfad0_Literal;
 struct Unk_239a418_Count {
@@ -124,11 +128,14 @@ PKMN_OFFSET_ASSERT(Unk_dcb150_Local78, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_dcb150_Local78, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_dcb150_Local78, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_dcb150_Local78, field_20, 0x20);
-struct Unk_dcb150_Local48 {
-    Unk_dcb150_Local48() {}
-    Unk_dcb150_Local48(const Unk_dcb150_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_dcb150_Self_538* field_0;
 };
+using Unk_dcb150_Local48 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_dcb150_Local48, field_0, 0x0);
 struct Unk_dcb150_Self_538_48 {
     virtual void vf0();
@@ -170,7 +177,6 @@ struct Unk_24ba608_Data_0 {
 PKMN_OFFSET_ASSERT(Unk_24ba608_Data_0, field_390, 0x390);
 void Unk_dcd930(void*);
 Unk_dcb150_Local78 Unk_1306f20(const Unk_5cfad0_Literal&);
-Unk_dcb150_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_ea7620(void*, void*, void*);
 extern u8 Unk_23f08f0 __attribute__((visibility("hidden")));
 extern void* Unk_24ba738;
@@ -188,7 +194,7 @@ bool Unk_dcb150(void* a0, u32) {
     self->field_420 = 0;
     {
         Unk_dcb150_Local78 l0 = Unk_1306f20(*reinterpret_cast<Unk_5cfad0_Literal*>(&Unk_23f08f0));
-        Unk_Load<false>(self->field_530, Unk_5dd790, Unk_24ba738, 1,
+        Unk_Load<false>(self->field_530, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1,
                         *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, self->field_8, nullptr);
         if (l0.field_18 != 0) {
             Unk_dcb150_Local78_0* p2 = l0.field_0;
@@ -208,7 +214,7 @@ bool Unk_dcb150(void* a0, u32) {
         }
     }
     Unk_dcb150_Local78 l2 = Unk_1306f20(*reinterpret_cast<Unk_5cfad0_Literal*>(&Unk_23f0908));
-    Unk_Load<false>(self->field_640, Unk_5dd790, Unk_24ba738, 1,
+    Unk_Load<false>(self->field_640, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1,
                     *reinterpret_cast<Unk_23f4660_Name*>(&l2), 0, self->field_8, nullptr);
     if (l2.field_18 != 0) {
         Unk_dcb150_Local78_0* p6 = l2.field_0;

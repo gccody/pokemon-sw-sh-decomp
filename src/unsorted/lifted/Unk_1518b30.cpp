@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_239a418;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -64,10 +68,13 @@ PKMN_OFFSET_ASSERT(Unk_1518b30_Local78, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1518b30_Local78, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1518b30_Local78, field_10, 0x10);
 struct Unk_1518b30_Self_68;
-struct Unk_1518b30_Local78_ {
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
     Unk_1518b30_Self_68* field_0;
     u8 _8[0x10];
 };
+using Unk_1518b30_Local78_ = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_1518b30_Local78_, field_0, 0x0);
 struct Unk_1518b30_Self_68_48 {
     virtual void vf0();
@@ -93,7 +100,6 @@ struct Unk_1518b30_Self_68 {
 };
 PKMN_OFFSET_ASSERT(Unk_1518b30_Self_68, field_48, 0x48);
 Unk_23f4660_Name Unk_1306f20(const Unk_5cfad0_Literal&);
-Unk_1518b30_Local78_ Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 
@@ -102,7 +108,8 @@ void Unk_1518b30(void* a0, void* a1) {
     Unk_1518b30_Self* self = static_cast<Unk_1518b30_Self*>(a0);
     Unk_23f4660_Name l1 =
         Unk_1306f20(Unk_5cfad0_Literal("bin/appli/pokedex/bin/encount_priority.prmb"));
-    Unk_1518b30_Local78_ l2 = Unk_5dd790(Unk_24ba738, 1, l1, 0, a1, nullptr);
+    Unk_1518b30_Local78_ l2 =
+        Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, l1, 0, a1, nullptr);
     Unk_1518b30_Self_68* p0 = self->field_68;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_1518b30_Self_68_48*>(&p0->field_48)->vf3();

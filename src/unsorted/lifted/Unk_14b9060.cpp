@@ -4,6 +4,10 @@
 #include <types.h>
 #include "unsorted/Unk_23f4660.h"
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -75,11 +79,14 @@ inline bool Unk_Load(void* holder,
     return false;
 }
 struct Unk_14b9060_Self_18;
-struct Unk_14b9060_Local48 {
-    Unk_14b9060_Local48() {}
-    Unk_14b9060_Local48(const Unk_14b9060_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_14b9060_Self_18* field_0;
 };
+using Unk_14b9060_Local48 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_14b9060_Local48, field_0, 0x0);
 struct Unk_14b9060_Self_18_48 {
     virtual void vf0();
@@ -145,7 +152,6 @@ struct Unk_14b9060_Self_18 {
 PKMN_OFFSET_ASSERT(Unk_14b9060_Self_18, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_14b9060_Self_18, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_14b9060_Self_18, field_190, 0x190);
-Unk_14b9060_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern void* Unk_24ba738;
 
 // 0x71014b9060
@@ -156,7 +162,8 @@ void Unk_14b9060(void* a0, Unk_23f4660_Name a1, Unk_23f4660_Name a2, Unk_23f4660
     if (a4) {
         Unk_14b9060_Self_18* p3;
         {
-            Unk_14b9060_Local48 l0 = Unk_5dd790(Unk_24ba738, 0, a1, 0, p0, nullptr);
+            Unk_14b9060_Local48 l0 =
+                Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 0, a1, 0, p0, nullptr);
             Unk_14b9060_Self_18* p2 = self->field_18;
             if (p2 != nullptr) {
                 reinterpret_cast<Unk_14b9060_Self_18_48*>(&p2->field_48)->vf3();
@@ -176,7 +183,8 @@ void Unk_14b9060(void* a0, Unk_23f4660_Name a1, Unk_23f4660_Name a2, Unk_23f4660
         void* p4 = self->field_8;
         Unk_14b9060_Self_18* p6;
         {
-            Unk_14b9060_Local48 l1 = Unk_5dd790(Unk_24ba738, 0, a2, 0, p4, nullptr);
+            Unk_14b9060_Local48 l1 =
+                Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 0, a2, 0, p4, nullptr);
             Unk_14b9060_Self_18* p5 = self->field_128;
             if (p5 != nullptr) {
                 reinterpret_cast<Unk_14b9060_Self_18_48*>(&p5->field_48)->vf3();
@@ -193,7 +201,8 @@ void Unk_14b9060(void* a0, Unk_23f4660_Name a1, Unk_23f4660_Name a2, Unk_23f4660
             Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p6));
             reinterpret_cast<Unk_14b9060_Self_18_48*>(&p6->field_48)->vf3();
         }
-        Unk_Load<true>(self->field_230, Unk_5dd790, Unk_24ba738, 0, a3, 0, self->field_8, nullptr);
+        Unk_Load<true>(self->field_230, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0, a3, 0,
+                       self->field_8, nullptr);
         if (self->field_350 == 0) {
             Unk_14b9060_Self_18* p9 = self->field_18;
             if (p9 != nullptr) {
@@ -217,7 +226,8 @@ void Unk_14b9060(void* a0, Unk_23f4660_Name a1, Unk_23f4660_Name a2, Unk_23f4660
     } else {
         Unk_14b9060_Self_18* p13;
         {
-            Unk_14b9060_Local48 l3 = Unk_5dd790(Unk_24ba738, 1, a1, 0, p0, nullptr);
+            Unk_14b9060_Local48 l3 =
+                Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, a1, 0, p0, nullptr);
             Unk_14b9060_Self_18* p12 = self->field_18;
             if (p12 != nullptr) {
                 reinterpret_cast<Unk_14b9060_Self_18_48*>(&p12->field_48)->vf3();
@@ -236,7 +246,8 @@ void Unk_14b9060(void* a0, Unk_23f4660_Name a1, Unk_23f4660_Name a2, Unk_23f4660
         void* p14 = self->field_8;
         Unk_14b9060_Self_18* p16;
         {
-            Unk_14b9060_Local48 l4 = Unk_5dd790(Unk_24ba738, 1, a2, 0, p14, nullptr);
+            Unk_14b9060_Local48 l4 =
+                Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, a2, 0, p14, nullptr);
             Unk_14b9060_Self_18* p15 = self->field_128;
             if (p15 != nullptr) {
                 reinterpret_cast<Unk_14b9060_Self_18_48*>(&p15->field_48)->vf3();
@@ -252,6 +263,7 @@ void Unk_14b9060(void* a0, Unk_23f4660_Name a1, Unk_23f4660_Name a2, Unk_23f4660
             }
             reinterpret_cast<Unk_14b9060_Self_18_48*>(&p16->field_48)->vf3();
         }
-        Unk_Load<false>(self->field_230, Unk_5dd790, Unk_24ba738, 1, a3, 0, self->field_8, nullptr);
+        Unk_Load<false>(self->field_230, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1, a3, 0,
+                        self->field_8, nullptr);
     }
 }

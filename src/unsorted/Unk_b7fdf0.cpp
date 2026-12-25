@@ -1,5 +1,9 @@
 // Scope: common
 #include <types.h>
+
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
 struct Unk_23f4660_Name;
 template <typename>
 struct Unk_239a418_Ref;
@@ -143,11 +147,14 @@ PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_f8, 0xf8);
 PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_b7fdf0_Self, field_200, 0x200);
-struct Unk_b7fdf0_Local28_ {
-    Unk_b7fdf0_Local28_() {}
-    Unk_b7fdf0_Local28_(const Unk_b7fdf0_Local28_&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_b7fdf0_Self_f8* field_0;
 };
+using Unk_b7fdf0_Local28_ = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b7fdf0_Local28_, field_0, 0x0);
 struct Unk_b7fdf0_Self_f8_48 {
     virtual void vf0();
@@ -190,7 +197,6 @@ Unk_239a418_Ref<void> Unk_b763b0(void*, void*);
 Unk_239a418_Ref<void> Unk_b76310(void*, void*);
 Unk_23f4660_Name Unk_793480(void*);
 Unk_23f4660_Name Unk_c46830(const char* const&);
-Unk_b7fdf0_Local28_ Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern u8 Unk_1aa9d90 __attribute__((visibility("hidden")));
 extern void* Unk_24ba738;
 template <class T>
@@ -208,7 +214,7 @@ inline Unk_23f4660_Name Unk_b7fdf0_Made(u64 table, u64 name) {
 void Unk_b7fdf0(void* a0) {
     Unk_b7fdf0_Self* self = static_cast<Unk_b7fdf0_Self*>(a0);
     if (self->vf16()) {
-        Unk_Load<false>(self->field_f0, Unk_5dd790, Unk_24ba738, 1,
+        Unk_Load<false>(self->field_f0, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1,
                         Unk_b7fdf0_Made(self->field_88, self->field_90), self->field_200,
                         self->field_98, nullptr);
         self->field_78 = 3;

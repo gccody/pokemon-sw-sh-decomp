@@ -1,7 +1,9 @@
 // Scope: common
 #include <types.h>
+
+#include "unsorted/Unk_239a528_Load.h"
+
 struct Unk_239a418;
-struct Unk_23f4660_Name;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -79,9 +81,11 @@ struct Unk_ea7620_Self {
         return field_50[at];
     }
 };
-Unk_239a418_Ref<Unk_239a418> Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
+class Unk_2399fa8;
+template <>
+class Unk_239a418_Ref<Unk_239a360> : public Unk_239a418_Ref<Unk_239a418> {};
 void Unk_5e2930(Unk_239a418*, void*, u32);
-extern void* Unk_24ba738;
+extern Unk_239a528* Unk_24ba738;
 
 static inline s32 Unk_ea7620_FindEmpty(Unk_ea7620_Self* self) {
     for (u32 i = 0; i < 0x40; ++i) {
@@ -92,8 +96,9 @@ static inline s32 Unk_ea7620_FindEmpty(Unk_ea7620_Self* self) {
     return -1;
 }
 
-static inline Unk_239a418_Ref<Unk_239a418> Unk_ea7620_Load(const Unk_23f4660_Name& name, void* a) {
-    return Unk_5dd790(Unk_24ba738, 1, name, 0, a, nullptr);
+static inline Unk_239a418_Ref<Unk_239a360> Unk_ea7620_Load(const Unk_5e5840_Key& name, void* a) {
+    return Unk_24ba738->Load<Unk_2399fa8>(1, name, 0, static_cast<Unk_239a418_Allocator*>(a),
+                                          nullptr);
 }
 
 // 0x7100ea7620
@@ -117,7 +122,7 @@ s32 Unk_ea7620(void* a0, void* a1, void* a2) {
         item.field_3c = 1;
         u64 at = index;
         self->Unk_At(at).field_8 =
-            Unk_ea7620_Load(*reinterpret_cast<Unk_23f4660_Name*>(item.field_8), a2);
+            Unk_ea7620_Load(*reinterpret_cast<Unk_5e5840_Key*>(item.field_8), a2);
         Unk_239a418* ref = self->Unk_At(at).field_8.m_ptr;
         if (ref != nullptr) {
             Unk_239a418_Count* count = Unk_CountOf(ref);

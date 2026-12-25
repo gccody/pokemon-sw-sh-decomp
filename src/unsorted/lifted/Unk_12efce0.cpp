@@ -4,6 +4,10 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_23f4660_Name;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -197,11 +201,14 @@ struct Unk_12efce0_Local38_0_48 {
     virtual void vf3();
 };
 struct Unk_12efce0_Self_288;
-struct Unk_12efce0_Local38_ {
-    Unk_12efce0_Local38_() {}
-    Unk_12efce0_Local38_(const Unk_12efce0_Local38_&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_12efce0_Self_288* field_0;
 };
+using Unk_12efce0_Local38_ = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_12efce0_Local38_, field_0, 0x0);
 struct Unk_12efce0_Self_288_48 {
     virtual void vf0();
@@ -304,7 +311,6 @@ Unk_12efce0_Local178 Unk_12f4880(void*, void*);
 Unk_12efce0_Local38 Unk_12f4900(void*, void*);
 Unk_12efce0_Local1a8 Unk_793480(void*);
 u32 Unk_5e6280(void*);
-Unk_12efce0_Local38_ Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern const char* Unk_236d888;
 extern void* Unk_24ba738;
 
@@ -381,7 +387,7 @@ u64 Unk_12efce0(void* a0, void* a1, void* a2) {
         }
     }
     if (Unk_5e6280(&l6) == 1) {
-        Unk_Load<false>(self->field_280, Unk_5dd790, Unk_24ba738, 1,
+        Unk_Load<false>(self->field_280, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1,
                         *reinterpret_cast<Unk_23f4660_Name*>(&l6), 0, a2, nullptr);
     }
     if (l6.field_18 != 0) {

@@ -4,6 +4,7 @@
 #include <types.h>
 #include <new>
 
+class Unk_2399fa8;
 struct Unk_239a360;
 struct Unk_239a360_Weak;
 struct Unk_239a418;
@@ -75,12 +76,6 @@ PKMN_OFFSET_ASSERT(Unk_1307de0_Local88_, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1307de0_Local88_, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1307de0_Local88_, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_1307de0_Local88_, field_20, 0x20);
-struct Unk_1307de0_Local58 {
-    Unk_1307de0_Local58() {}
-    Unk_1307de0_Local58(const Unk_1307de0_Local58&);
-    Unk_1307de0_Self_78* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1307de0_Local58, field_0, 0x0);
 struct Unk_1307de0_Self_78_48 {
     virtual void vf0();
     virtual void vf1();
@@ -189,7 +184,6 @@ struct Unk_1307de0_Local88___20 {
 };
 PKMN_OFFSET_ASSERT(Unk_1307de0_Local88___20, field_48, 0x48);
 Unk_1307de0_Local88_ Unk_130b6b0(void*, u32);
-Unk_1307de0_Local58 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_1307de0_Local88__ Unk_130be10(void*, u32);
 void Unk_5e26a0(Unk_239a418*);
@@ -197,14 +191,15 @@ void Unk_1308200(void*);
 extern Unk_239a528* Unk_24ba738;
 template <class T0, class T1, class T2, class T3, class T4>
 inline void Unk_1307de0_Part(T0& p5, T1& l1, T2& p4, T3& self, T4& p7) {
-    Unk_1307de0_Local58 l2 =
-        Unk_5dd790(p5, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l1), 0, p4, nullptr);
+    Unk_239a418_Ref<Unk_239a360> l2 =
+        p5->template Load<Unk_2399fa8>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l1), 0,
+                                       static_cast<Unk_239a418_Allocator*>(p4), nullptr);
     Unk_1307de0_Self_78* p6 = self->field_78;
     if (p6 != nullptr) {
         reinterpret_cast<Unk_1307de0_Self_78_48*>(&p6->field_48)->vf3();
         self->field_78 = nullptr;
     }
-    p7 = l2.field_0;
+    p7 = reinterpret_cast<Unk_1307de0_Self_78*>(l2.m_ptr);
 }
 
 // 0x7101307de0
@@ -308,14 +303,15 @@ void Unk_1307de0(void* a0, void* a1, u32 a2, bool a3) {
         Unk_239a528* p17 = Unk_24ba738;
         Unk_1307de0_Self_78* p19;
         {
-            Unk_1307de0_Local58 l6 =
-                Unk_5dd790(p17, 0, *reinterpret_cast<Unk_23f4660_Name*>(&l5), 0, p16, nullptr);
+            Unk_239a418_Ref<Unk_239a360> l6 =
+                p17->Load<Unk_2399fa8>(0, *reinterpret_cast<Unk_5e5840_Key*>(&l5), 0,
+                                       static_cast<Unk_239a418_Allocator*>(p16), nullptr);
             Unk_1307de0_Self_78* p18 = self->field_78;
             if (p18 != nullptr) {
                 reinterpret_cast<Unk_1307de0_Self_78_48*>(&p18->field_48)->vf3();
                 self->field_78 = nullptr;
             }
-            p19 = l6.field_0;
+            p19 = reinterpret_cast<Unk_1307de0_Self_78*>(l6.m_ptr);
         }
         self->field_78 = p19;
         if (p19 != nullptr) {

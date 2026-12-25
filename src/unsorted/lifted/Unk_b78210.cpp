@@ -5,6 +5,11 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+class Unk_239b5e8;
+
 struct Unk_11069b0_String;
 struct Unk_239a418;
 struct Unk_239a418_Count {
@@ -135,11 +140,14 @@ struct Unk_236d3d8 {
     Unk_Callable field_90;
 };
 struct Unk_b78210_Local38_0;
-struct Unk_b78210_Local38 {
-    Unk_b78210_Local38() {}
-    Unk_b78210_Local38(const Unk_b78210_Local38&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_b78210_Local38_0* field_0;
 };
+using Unk_b78210_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b78210_Local38, field_0, 0x0);
 struct Unk_b78210_Local38_0_48 {
     virtual void vf0();
@@ -223,11 +231,7 @@ struct Unk_b82fb0_Self_68 {
 };
 PKMN_OFFSET_ASSERT(Unk_b82fb0_Self_68, field_48, 0x48);
 struct Unk_b83100_Self_68;
-struct Unk_b83100_Local28 {
-    Unk_b83100_Local28() {}
-    Unk_b83100_Local28(const Unk_b83100_Local28&);
-    Unk_b83100_Self_68* field_0;
-};
+using Unk_b83100_Local28 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b83100_Local28, field_0, 0x0);
 struct Unk_b83100_Self_68_48 {
     virtual void vf0();
@@ -253,10 +257,8 @@ struct Unk_b83100_Self_68 {
 };
 PKMN_OFFSET_ASSERT(Unk_b83100_Self_68, field_48, 0x48);
 Unk_23f4660_Name Unk_c46830(const char* const&);
-Unk_b78210_Local38 Unk_ec20(void*, u32, void*, u32, u64, u64);
 extern void* Unk_24ba738;
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String&);
-Unk_b83100_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern u8 Unk_27d8828 __attribute__((visibility("hidden")));
 
 // 0x7100b78210
@@ -266,7 +268,7 @@ void Unk_b78210(void* a0, u64 a1, u32 a2) {
         return;
     }
     Unk_b78210_Self_98* p0 = self->field_98;
-    Unk_Load<false>(p0, Unk_ec20, Unk_24ba738, 1,
+    Unk_Load<false>(p0, Unk_239a528_Load<Unk_239b5e8>, Unk_24ba738, 1,
                     Unk_AddressOf(Unk_c46830(
                         *const_cast<const char**>(reinterpret_cast<char**>(self->field_88)))),
                     a2, self->field_68, a1);
@@ -283,5 +285,6 @@ Unk_23d1860::~Unk_23d1860() {
 void Unk_b83100(void* a0, void* a1, void* a2) {
     Unk_b83100_Self* self = static_cast<Unk_b83100_Self*>(a0);
     Unk_23f4660_Name l0 = Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(&Unk_27d8828));
-    Unk_Load<true>(self->field_60, Unk_5dd790, Unk_24ba738, 0, l0, 0, a1, a2);
+    Unk_Load<true>(self->field_60, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0, l0, 0, a1,
+                   a2);
 }

@@ -4,17 +4,14 @@
 // Unk_7814e0.h).
 #include "unsorted/unk_761f70/Unk_7814e0.h"
 
+#include "gflib3/Unk_239a360.h"
+#include "unsorted/Unk_239a528_Load.h"
 #include "unsorted/Unk_23f4660.h"
+
+class Unk_2399fa8;
 
 // The name of the data of holder `index` (0x710076cc90, not decompiled).
 Unk_23f4660_Name Unk_76cc90(s32 index);
-// Loads the data `name` names (0x71005dd790, not decompiled).
-Unk_239a418_Ref<Unk_7814e0_Data> Unk_5dd790(void* loader,
-                                            u32 arg1,
-                                            const Unk_23f4660_Name& name,
-                                            u32 arg3,
-                                            void* heap,
-                                            void* arg5);
 // Registers a holder of the object with it (0x71005e2930, not decompiled).
 void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 struct Unk_239a418;
@@ -38,7 +35,8 @@ void Unk_Assign(Unk_239a418_Ref<Unk_7814e0_Data>& to, Unk_239a418_Ref<Unk_7814e0
 // Loads the data `name` names and registers with it: as a holder of it when
 // either callable is set.
 inline void Unk_277a1a0_Entry::Unk_Load(const Unk_23f4660_Name& name, void* heap) {
-    Unk_Assign(field_8, Unk_5dd790(Unk_24ba738, 0, name, 0, heap, nullptr));
+    Unk_Assign(field_8, Unk_239a528_As<Unk_7814e0_Data>(Unk_239a528_LoadNamed<Unk_2399fa8>(
+                            Unk_24ba738, 0, name, 0, heap, nullptr)));
     Unk_239a418_Ref<Unk_7814e0_Data> data(field_8);
     if (data.m_ptr) {
         if (field_10.field_0 || field_90.field_0)
@@ -48,9 +46,6 @@ inline void Unk_277a1a0_Entry::Unk_Load(const Unk_23f4660_Name& name, void* heap
 }
 
 // 0x71007814e0
-// NON_MATCHING: register allocation. The original keeps the object's +0x48
-// interface pointer in x22 and the object in x23 (and drops the copy through
-// the interface pointer); this swaps them and drops it through [object, #0x48].
 void Unk_7814e0(void* heap) {
     for (s32 i = 0; i < 0x31d; ++i)
         Unk_277a1a0[i].Unk_Load(Unk_76cc90(i), heap);

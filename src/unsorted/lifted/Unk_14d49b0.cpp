@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_1106200;
 struct Unk_1106200_arg1;
 struct Unk_239a418_Count {
@@ -102,11 +106,14 @@ inline bool Unk_Load(void* holder,
     return false;
 }
 struct Unk_14d49b0_Self_58;
-struct Unk_14d49b0_Local28 {
-    Unk_14d49b0_Local28() {}
-    Unk_14d49b0_Local28(const Unk_14d49b0_Local28&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_14d49b0_Self_58* field_0;
 };
+using Unk_14d49b0_Local28 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_14d49b0_Local28, field_0, 0x0);
 struct Unk_14d49b0_Self_58_48 {
     virtual void vf0();
@@ -144,7 +151,6 @@ PKMN_OFFSET_ASSERT(Unk_14d49b0_Self_58, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_14d49b0_Self_58, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_14d49b0_Self_58, field_190, 0x190);
 Unk_23f4660_Name Unk_948390(const char*);
-Unk_14d49b0_Local28 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 Unk_14d49b0_Local60 Unk_1106f30(const void*, u64);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
 extern void* Unk_24ba738;
@@ -152,7 +158,7 @@ extern void* Unk_24ba738;
 // 0x71014d49b0
 void Unk_14d49b0(void* a0, void* a1) {
     Unk_14d49b0_Self* self = static_cast<Unk_14d49b0_Self*>(a0);
-    Unk_Load<true>(self->field_50, Unk_5dd790, Unk_24ba738, 0,
+    Unk_Load<true>(self->field_50, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0,
                    Unk_948390("bin/appli/parameter/constant_data.prmb"), 0, a1, nullptr);
     Unk_14d49b0_Self_58* p2 = self->field_58;
     Unk_14d49b0_Local60 l2 = Unk_1106f30(static_cast<const void*>(p2->field_190), p2->field_180);

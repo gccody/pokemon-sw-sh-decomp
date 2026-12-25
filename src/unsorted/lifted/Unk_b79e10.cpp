@@ -3,6 +3,11 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+class Unk_b77710_File;
+
 struct Unk_11069b0_String;
 struct Unk_23f4660_Name;
 struct Unk_239a418_Count {
@@ -125,11 +130,14 @@ PKMN_OFFSET_ASSERT(Unk_b79e10_Localb0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_b79e10_Localb0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_b79e10_Localb0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_b79e10_Localb0, field_20, 0x20);
-struct Unk_b79e10_Local58 {
-    Unk_b79e10_Local58() {}
-    Unk_b79e10_Local58(const Unk_b79e10_Local58&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_b79e10_Local58_0* field_0;
 };
+using Unk_b79e10_Local58 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b79e10_Local58, field_0, 0x0);
 struct Unk_b79e10_Localb0_0_48 {
     virtual void vf0();
@@ -144,10 +152,7 @@ struct Unk_b79e10_Localb0_20_48 {
     virtual u64 vf3();
 };
 struct Unk_b79e10_Local80__0;
-struct Unk_b79e10_Local80_ {
-    Unk_b79e10_Local80__0* field_0;
-    u8 _8[0x18];
-};
+using Unk_b79e10_Local80_ = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_b79e10_Local80_, field_0, 0x0);
 struct Unk_b79e10_Local80__0_48 {
     virtual void vf0();
@@ -217,8 +222,6 @@ struct Unk_b79e10_Self_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_b79e10_Self_8, field_40, 0x40);
 Unk_b79e10_Localb0 Unk_8c2c10(const Unk_11069b0_String&);
-Unk_b79e10_Local58 Unk_b77710(void*, u32, void*, u32, u64, u64);
-Unk_b79e10_Local80_ Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern void* Unk_24ba738;
 
 // 0x7100b79e10
@@ -242,8 +245,8 @@ u64 Unk_b79e10(void* a0) {
             }
             if (*l0.field_8 != 0) {
                 Unk_b79e10_Localb0 l1 = Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(&l0));
-                Unk_Load<true>(p1, Unk_b77710, Unk_24ba738, 0, &l1, self->field_10,
-                               reinterpret_cast<u64>(self->field_18), 0);
+                Unk_Load<true>(p1, Unk_239a528_Load<Unk_b77710_File>, Unk_24ba738, 0, &l1,
+                               self->field_10, reinterpret_cast<u64>(self->field_18), 0);
                 if (l1.field_18 != 0) {
                     Unk_b79e10_Localb0_0* p6 = l1.field_0;
                     if (p6 != nullptr) {
@@ -274,7 +277,7 @@ u64 Unk_b79e10(void* a0) {
     } while (v0 != 0xf8);
     Unk_b79e10_Localb0 l3 =
         Unk_8c2c10(*reinterpret_cast<Unk_11069b0_String*>(self->field_8->field_40));
-    Unk_Load<true>(p0->field_220, Unk_5dd790, Unk_24ba738, 0,
+    Unk_Load<true>(p0->field_220, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 0,
                    *reinterpret_cast<Unk_23f4660_Name*>(&l3), self->field_10, self->field_18,
                    nullptr);
     if (l3.field_18 != 0) {

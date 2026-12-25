@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_239a528_Load.h"
+
+class Unk_2399fa8;
+
 struct Unk_23f4660_Name;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -90,11 +94,14 @@ PKMN_OFFSET_ASSERT(Unk_c55490_Local78, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_c55490_Local78, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_c55490_Local78, field_20, 0x20);
 struct Unk_c55490_Self_a008;
-struct Unk_c55490_Local48 {
-    Unk_c55490_Local48() {}
-    Unk_c55490_Local48(const Unk_c55490_Local48&);
+template <>
+class Unk_239a418_Ref<Unk_239a360> {
+public:
+    Unk_239a418_Ref() {}
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_c55490_Self_a008* field_0;
 };
+using Unk_c55490_Local48 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_c55490_Local48, field_0, 0x0);
 struct Unk_c55490_Self_a008_48 {
     virtual void vf0();
@@ -153,7 +160,6 @@ struct Unk_c55490_Local78_20 {
 PKMN_OFFSET_ASSERT(Unk_c55490_Local78_20, field_48, 0x48);
 void* Unk_c50b30(void*, s32);
 Unk_c55490_Local78 Unk_9569e0(const char*);
-Unk_c55490_Local48 Unk_5dd790(void*, u32, const Unk_23f4660_Name&, u32, void*, void*);
 extern void* Unk_27e06a0;
 extern void* Unk_24ba738;
 
@@ -166,8 +172,8 @@ u64 Unk_c55490(void* a0, void* a1) {
             Unk_9569e0("bin/field/draw_env/lightpreset/fel_900_00_chara.gfbmad");
         Unk_c55490_Self_a008* p1;
         {
-            Unk_c55490_Local48 l1 =
-                Unk_5dd790(Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, a1, r0);
+            Unk_c55490_Local48 l1 = Unk_239a528_LoadNamed<Unk_2399fa8>(
+                Unk_24ba738, 1, *reinterpret_cast<Unk_23f4660_Name*>(&l0), 0, a1, r0);
             Unk_c55490_Self_a008* p0 = self->field_a008;
             if (p0 != nullptr) {
                 reinterpret_cast<Unk_c55490_Self_a008_48*>(&p0->field_48)->vf3();
@@ -201,7 +207,7 @@ u64 Unk_c55490(void* a0, void* a1) {
         }
     }
     Unk_c55490_Local78 l2 = Unk_9569e0("bin/field/draw_env/lightpreset/fel_900_03_chara.gfbmad");
-    Unk_Load<false>(self->field_a110, Unk_5dd790, Unk_24ba738, 1,
+    Unk_Load<false>(self->field_a110, Unk_239a528_LoadNamed<Unk_2399fa8>, Unk_24ba738, 1,
                     *reinterpret_cast<Unk_23f4660_Name*>(&l2), 0, a1, r0);
     if (l2.field_18 != 0) {
         Unk_c55490_Local78_0* p6 = l2.field_0;
