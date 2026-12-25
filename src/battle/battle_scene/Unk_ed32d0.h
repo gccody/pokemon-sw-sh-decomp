@@ -138,6 +138,7 @@ inline Unk_239a418_Ref<Unk_ed32d0_Env> Unk_23c4ef0_Env(Unk_23c4ef0_Owner* owner,
 
 // The factories of the changes made over a number of frames.
 struct Unk_New {
+    Unk_239a418* Unk_a65340(void*, void*, void*, void*, void*, void*);
     Unk_239a418* Unk_a69760(void*, void*, void*, void*, void*, void*);
     Unk_239a418* Unk_a699a0(void*, void*, void*, void*, void*, void*, void*, u64, u64);
     Unk_239a418* Unk_a69c10(void*, void*, void*, void*, void*, void*, void*, u64, u64, u64, u64);
@@ -160,6 +161,8 @@ struct Unk_New {
                             u64,
                             u64);
     Unk_239a418* Unk_a6b7b0(void*, void*, void*, void*, void*, void*, void*);
+    Unk_239a418* Unk_a6acf0(void*, void*, void*, void*, void*, void*);
+    Unk_239a418* Unk_a6af30(void*, void*, void*, void*, void*, void*);
 };
 Unk_239a418* Unk_a6b270(void*, void*, void*, void*, void*, void*);
 Unk_239a418* Unk_a6b520(void*, void*, void*, void*, void*, void*);
