@@ -340,3 +340,87 @@ Unk_165e060 Unk_1741560(void* a0, u64 a1, u32 a2, u8 a3) {
     }
     return Unk_165e060Value<0>();
 }
+
+// Whether the station has the block's part `i`.
+inline bool Unk_Has(const ReliableBroadcastProtocol::Peer* peer, u32 i) {
+    if (i >= peer->field_28.field_0)
+        return false;
+    if (peer->field_28.field_4 > i)
+        return true;
+    const u32 first = peer->field_28.field_4 / 32;
+    const u32 word = i / 32;
+    if (word >= first + 4)
+        return false;
+    return (peer->field_28.field_8[word % 4] & 1 << i) != 0;
+}
+// The message part `i` was last sent with (0xffff: none).
+inline u16 Unk_Sent(const ReliableBroadcastProtocol::Peer* peer, u32 i) {
+    if (peer->field_28.field_4 > i)
+        return 0xffff;
+    const u32 first = peer->field_28.field_4 / 32;
+    const u32 word = i / 32;
+    if (word >= first + 4)
+        return 0xffff;
+    // (the original shifts the bit the wrong way)
+    if (peer->field_28.field_8[word % 4] & (1u >> (i % 32) & 0x1f))
+        return 0xffff;
+    return peer->field_40[i % 128];
+}
+// Whether the station has none of the parts.
+inline bool Unk_None(const ReliableBroadcastProtocol::Parts& parts) {
+    if (parts.field_4 != 0)
+        return false;
+    for (u32 i = 0; i < 4; ++i) {
+        if (parts.field_8[i] != 0)
+            return false;
+    }
+    return true;
+}
+// The part to send to the station next (0xffffffff: none).
+// 0x7101741c20
+u32 Unk_1741c20(void* a0, bool a1, u32 a2) {
+    auto* peer = static_cast<ReliableBroadcastProtocol::Peer*>(a0);
+    const u32 begin = peer->field_28.field_4;
+    const u32 count = peer->field_28.field_0;
+    if (begin >= count)
+        return 0xffffffff;
+    if (Unk_None(peer->field_28) && a2 - peer->field_150 < (a1 ? 16 : 1))
+        return 0xffffffff;
+    const u32 end = count < begin + 0x41 ? count : begin + 0x41;
+    if (peer->field_148 != 0xffff) {
+        for (u32 i = begin; i < end; ++i) {
+            if (Unk_Has(peer, i))
+                continue;
+            const u16 sent = Unk_Sent(peer, i);
+            if (sent == 0xffff || static_cast<s16>(sent - peer->field_148) <= 0)
+                return i;
+        }
+    } else {
+        for (u32 i = begin; i < end; ++i) {
+            if (Unk_Has(peer, i))
+                continue;
+            if (Unk_Sent(peer, i) == 0xffff)
+                return i;
+        }
+    }
+    if (a1)
+        return 0xffffffff;
+    if (a2 - peer->field_150 < 0x40)
+        return 0xffffffff;
+    u32 index = begin;
+    u16 oldest = Unk_Sent(peer, begin);
+    if (oldest == 0xffff)
+        return begin;
+    for (u32 i = begin + 1; i < end; ++i) {
+        if (Unk_Has(peer, i))
+            continue;
+        const u16 sent = Unk_Sent(peer, i);
+        if (sent == 0xffff)
+            return i;
+        if (static_cast<s16>(sent - oldest) < 0) {
+            index = i;
+            oldest = sent;
+        }
+    }
+    return index;
+}

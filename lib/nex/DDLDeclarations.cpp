@@ -7,6 +7,8 @@
 namespace nn {
 namespace nex {
 
+class DynamicRunTimeInterface;
+
 // 0x710162ce30
 DDLDeclarations::DDLDeclarations(bool b) : field_18(b) {
     field_c = 0;
@@ -31,3 +33,16 @@ template class PseudoGlobalVariable<STLExtDDLDeclarations>;
 
 }  // namespace nex
 }  // namespace nn
+
+// 0x71027f9628
+nn::nex::PseudoGlobalVariable<nn::nex::OnlineCoreDDLDeclarations> Unk_27f9628;
+// 0x71027f9680
+nn::nex::PseudoGlobalVariable<nn::nex::STLExtDDLDeclarations> Unk_27f9680;
+// 0x71027f96d8
+nn::nex::PseudoGlobalVariable<nn::nex::DDLDeclarations*> Unk_27f96d8(nullptr);
+// 0x71027f9700
+nn::nex::PseudoGlobalVariable<u32> Unk_27f9700(100);
+// 0x71027f9720
+nn::nex::PseudoGlobalVariable<nn::nex::DynamicRunTimeInterface*> Unk_27f9720(nullptr);
+
+// 0x710162e3d0: _GLOBAL__sub_I_DDLDeclarations.cpp
