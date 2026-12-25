@@ -43,7 +43,11 @@ PKMN_SIZE_ASSERT(Unk_17cc7d0_Arc, 0x14);
 struct Unk_17cd230_Settings {
     u8 _0[0x753];
     u8 follow;  // 0: the particles move with the emitter, 1: not, 2: only with its position
-    u8 _754[0xe4];
+    u8 _754[0x9d];
+    u8 pullInWorld;
+    u8 _7f2[0x26];
+    Unk_17cd230_Vec3 pull;
+    u8 _824[0x14];
     Unk_17cc7d0_Arc arc;
     f32 arcRandom;
     f32 hollow;
@@ -94,7 +98,9 @@ PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, waveOnAlpha, 0x9e4);
 struct Unk_17cd230_Constants {
     u8 _0[0x10];
     s32 count[5];
-    u8 _24[0x6c];
+    u8 _24[0x4c];
+    f32 drag;
+    u8 _74[0x1c];
     Unk_17cd230_Vec2 waveSize;
     Unk_17cd230_Vec2 waveLength;
     Unk_17cd230_Vec2 waveRandom;
@@ -112,6 +118,7 @@ struct Unk_17cd230_Constants {
     f32 turnDrag;
     Unk_17cd230_Vec3 turnSpeedRandom;
 };
+PKMN_OFFSET_ASSERT(Unk_17cd230_Constants, drag, 0x70);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Constants, waveSize, 0x90);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Constants, field_360, 0x360);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Constants, keys, 0x370);
@@ -181,22 +188,55 @@ struct Unk_17ce670_Push {
 };
 PKMN_OFFSET_ASSERT(Unk_17ce670_Push, speedKeys, 0x10);
 
+// Swirls them by a table of directions.
+struct Unk_17d1a00_Swirl {
+    u8 smooth : 1;
+    u8 : 0;
+    u8 randomStart : 1;
+    u8 : 0;
+    u8 inWorld;
+    Unk_17cd230_Vec3 speed;
+    Unk_17cd230_Vec3 strength;
+    f32 scale;
+    f32 random;
+};
+PKMN_SIZE_ASSERT(Unk_17d1a00_Swirl, 0x24);
+
+// Pushes them by random vectors from a table, every few frames.
+struct Unk_17ce920_Shake {
+    Unk_17cd230_Vec3 amount;
+    u32 period;
+    Unk_17cd230_Table amountKeys;
+};
+PKMN_OFFSET_ASSERT(Unk_17ce920_Shake, amountKeys, 0x10);
+
+struct Unk_17d0f70_Noise;
+
 struct Unk_17d6a00_View {
-    u8 _0[0x10];
+    u8 _0[3];
+    u8 anyField;
+    u8 _4[0xc];
     Unk_17cd230_Settings* settings;
     Unk_17cd230_Constants* constants;
-    u8 _20[0x238];
+    u8 _20[0x228];
+    const Unk_17d0f70_Noise* noise;
+    const Unk_17ce920_Shake* shake;
     const Unk_17cd550_Magnet* magnet;
     const Unk_17cd230_Spin* spin;
     const Unk_17cdea0_Plane* plane;
     const Unk_17ce1e0_Goal* goal;
     const Unk_17ce670_Push* push;
+    const Unk_17d1a00_Swirl* swirl;
+    void* own;
 };
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, noise, 0x248);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, magnet, 0x258);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, plane, 0x268);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, goal, 0x270);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, push, 0x278);
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, swirl, 0x280);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, spin, 0x260);
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, own, 0x288);
 
 struct Unk_17cd230_Random {
     f32 x;
@@ -216,10 +256,44 @@ struct Unk_17cd230_Generator {
     // From 0 to 1.
     f32 Unk_Next() { return Unk_NextInt() * (1.0f / 4294967296.0f); }
 
-    u8 _0[4];
+    u16 next;  // in the table of random vectors
+    u8 _2[2];
     u32 state;
 };
 PKMN_OFFSET_ASSERT(Unk_17cd230_Generator, state, 4);
+
+// The arrays of the particles that are being moved.
+struct Unk_17cdea0_State {
+    u8 _0[0x18];
+    const Unk_17cd230_Random* velocity;  // w: each particle's own rate
+    const Unk_17cd230_Random* random;
+    u8 _28[0x18];
+    const Unk_17cd230_Random* rows[3];
+};
+PKMN_SIZE_ASSERT(Unk_17cdea0_State, 0x58);
+PKMN_OFFSET_ASSERT(Unk_17cdea0_State, velocity, 0x18);
+PKMN_OFFSET_ASSERT(Unk_17cdea0_State, rows, 0x40);
+
+// How often a particle has met its plane.
+struct Unk_17cdea0_Hits {
+    s32 _0;
+    s32 count;
+    u8 _8[0x18];
+};
+PKMN_SIZE_ASSERT(Unk_17cdea0_Hits, 0x20);
+
+struct Unk_17cd230_Particles;
+
+// What the emitter's own functions are.
+struct Unk_17ce920_Callbacks {
+    struct Table {
+        u8 _0[0x1200];
+        void (*field_1200)(float32x4_t* position, float32x4_t* velocity, f32* stopped, void* a3,
+                           Unk_17cd230_Particles* particles, const Unk_17cdea0_State* state, void* own, s32 index);
+    };
+    u8 _0[0x20];
+    const Table* table;
+};
 
 // An emitter with its particles' arrays.
 struct Unk_17cd230_Particles {
@@ -227,31 +301,39 @@ struct Unk_17cd230_Particles {
     s32 last;
     u8 _2c[0xc];
     s32 next;
-    u8 _3c[0x10];
+    u8 _3c[8];
+    f32 time;
+    u8 _48[4];
     f32 rate;
-    u8 _50[0x50];
+    u8 _50[0x28];
+    Unk_17ce920_Callbacks* callbacks;
+    u8 _80[0x20];
     Unk_17cd230_Settings* settings;
     Unk_17cd230_Generator generator;
-    u8 _b0[0x140];
-    const Unk_17cd230_Random* random;
-    u8 _1f8[0x18];
-    const Unk_17cd230_Random* rows[3];
+    Unk_17cdea0_Hits* hits;
+    u8 _b8[0x118];
+    Unk_17cdea0_State state;
     u8 _228[0x10];
     Unk_17d6a00_View* view;
     u8 _240[0x100];
     float32x4_t matrix[4];
     float32x4_t rotation[4];
+    u8 _3c0[0x2dc];
+    f32 pull;
 };
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, last, 0x28);
-PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, rows, 0x210);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, hits, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, state, 0x1d0);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, matrix, 0x340);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, rotation, 0x380);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, pull, 0x69c);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, callbacks, 0x78);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, next, 0x38);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, time, 0x44);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, rate, 0x4c);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, generator, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, view, 0x238);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, settings, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_17cd230_Particles, random, 0x1f0);
 
 // The calculator has no members; it's handed on by value.
 struct Unk_17cd230_Calculator {};
