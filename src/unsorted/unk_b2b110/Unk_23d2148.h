@@ -357,7 +357,8 @@ public:
     u8 _3ac[4];
     Unk_23d2148_Owned<Unk_23d2350> field_3b0[16];
     u32 field_5b0[16];
-    u8 _5f0[4];
+    bool field_5f0;
+    u8 _5f1[3];
     bool field_5f4;
     u8 _5f5[5];
     bool field_5fa;
@@ -367,7 +368,10 @@ public:
     Unk_23d2148_Handle field_608;
     u64 field_610;
     bool field_618;
+    u8 _619[0x87];
+    Unk_23d2148_Handle field_6a0;
 };
+PKMN_OFFSET_ASSERT(Unk_23d2148, field_6a0, 0x6a0);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_618, 0x618);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_88, 0x88);
@@ -406,4 +410,33 @@ static inline T* Unk_23d2148_As(Unk_239a498& object) {
     if (!Unk_23d2148_IsKind(object.vf_type(), T::Unk_GetType()))
         return nullptr;
     return &static_cast<T&>(object);
+}
+
+// As Unk_Lock, inline.
+template <class T>
+static inline Unk_239a418_Ref<T> Unk_23d2148_LockIn(const Unk_23d2148_Handle& h) {
+    if (h.Get() == nullptr)
+        return Unk_239a418_Ref<T>();
+    Unk_239a418_Handle* handle = h.Get();
+    s32 count = handle->field_54.load(std::memory_order_relaxed);
+    if (count == 0)
+        return Unk_239a418_Ref<T>();
+    do {
+        if (!Unk_23d2148_IsKind(static_cast<const Unk_239a418_Type*>(handle->field_58),
+                                T::Unk_GetType()))
+            return Unk_239a418_Ref<T>();
+        if (handle->field_54.compare_exchange_weak(count, count + 1, std::memory_order_relaxed)) {
+            Unk_239a418_Ref<T> result;
+            result.m_ptr = static_cast<T*>(reinterpret_cast<Unk_239a498*>(handle->field_60));
+            return result;
+        }
+    } while (count != 0);
+    return Unk_239a418_Ref<T>();
+}
+
+// The object of the sixteen others that is number `i`.
+static inline Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_23d2148_ObjectOf(Unk_23d2148* self, u64 i) {
+    if (self->field_270 == nullptr)
+        return Unk_239a418_Ref<Unk_b7c4f0_Object>();
+    return Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
 }
