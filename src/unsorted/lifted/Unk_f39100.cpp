@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+class Unk_239a418;
 struct Unk_f39100_Local48_0;
 struct Unk_f39100_Local48 {
     Unk_f39100_Local48() {}
@@ -81,7 +82,7 @@ void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_f38cc0(void*, u64, u64, void*, u32);
 
 // 0x7100f39100
-void Unk_f39100(void* a0, void* a1) {
+void Unk_f39100(void* a0, Unk_239a418& a1) {
     Unk_f39100_Self* self = static_cast<Unk_f39100_Self*>(a0);
     Unk_f39100_Local48 l0 = Unk_e7eb10(self->field_60->field_b0, 0);
     Unk_f39100_Local58_0* p0 = l0.field_0->field_60;
@@ -102,7 +103,7 @@ void Unk_f39100(void* a0, void* a1) {
         reinterpret_cast<Unk_f39100_Self_2b0_2e0_48*>(&p3->field_48)->vf2();
     }
     reinterpret_cast<Unk_f39100_Self_2b0_48*>(&p2->field_48)->vf3();
-    Unk_13133a0(p3, 0, a1, 0, 0);
+    Unk_13133a0(p3, 0, &a1, 0, 0);
     Unk_f39100_Local58_0* l1;
     l1 = p0;
     if (p0 != nullptr) {
