@@ -94,4 +94,4 @@ void Unk_24181e0::vf4(bool value) {
 }
 
 // 0x71010ffc00
-Unk_2418100::Unk_2418100(const nn::nex::qVector<Unk_2418100_Id>& ids) : field_18(ids) {}
+Unk_2418100::Unk_2418100(const nn::nex::qVector<u64>& ids) : field_18(ids) {}

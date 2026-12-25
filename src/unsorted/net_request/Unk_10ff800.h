@@ -7,6 +7,8 @@
 // Unk_10ff800.cpp, and what makes them is in Unk_10fb9f0.cpp.
 // Placeholder types: rename and move once the classes are known.
 #include <cstddef>
+#include <new>
+#include <utility>
 #include <vector>
 
 #include "unsorted/net_request/Unk_10ff440.h"
@@ -29,6 +31,11 @@ public:
     MemAllocator(const MemAllocator<U>&) {}
     T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
     void deallocate(T* p, size_t) { Unk_15b9390(reinterpret_cast<u64>(p)); }
+    // A construct() of its own: libc++ then copies the elements one by one.
+    template <class U, class... Args>
+    void construct(U* p, Args&&... args) {
+        ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
+    }
     template <class U>
     bool operator==(const MemAllocator<U>&) const {
         return true;
@@ -67,15 +74,6 @@ public:
 };
 static_assert(sizeof(Unk_24181e0_Item) == 0x60, "Unk_24181e0_Item");
 
-// What Unk_2418100 is made with: 8 bytes, copied one by one (a copy
-// constructor of its own: libc++ would copy trivial ones with memcpy).
-struct Unk_2418100_Id {
-    Unk_2418100_Id(const Unk_2418100_Id& other) : field_0(other.field_0) {}
-
-    u64 field_0;
-};
-static_assert(sizeof(Unk_2418100_Id) == 0x8, "Unk_2418100_Id");
-
 // The manager the steps report to (gflib3's object, with a lock at +0x320),
 // and what they call on it. Its own functions are placeholders; the leaf ones
 // (src/unsorted/leaf/Unk_10faa50.cpp) take a struct of their own.
@@ -84,6 +82,7 @@ public:
     void Unk_10fd870();
     void Unk_10fd940();
     void Unk_10fd9d0();
+    void Unk_10fda60();
 };
 extern Unk_2417dc8* Unk_27e4f70;
 
@@ -102,12 +101,12 @@ PKMN_OFFSET_ASSERT(Unk_24180c8, field_19, 0x19);
 
 class Unk_2418100 : public Unk_2418090 {
 public:
-    explicit Unk_2418100(const nn::nex::qVector<Unk_2418100_Id>& ids);
+    explicit Unk_2418100(const nn::nex::qVector<u64>& ids);
     void vf2(u64 value, const Unk_239a418_Ref<Unk_239a418>& object) override;
     void vf3() override;
     void vf4(bool value) override;
 
-    nn::nex::qVector<Unk_2418100_Id> field_18;
+    nn::nex::qVector<u64> field_18;
     nn::nex::qVector<Unk_24181e0_Item> field_30;
 };
 PKMN_OFFSET_ASSERT(Unk_2418100, field_18, 0x18);
