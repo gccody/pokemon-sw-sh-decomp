@@ -414,7 +414,9 @@ namespace detail {
 }  // namespace nn
 void Unk_106eae0_setField46(Unk_106eae0*, u16);
 u32 Unk_eac210(void*);
-u64 Unk_1064450(void*, void*);
+struct Unk_1063fe0_Self;
+struct Unk_106e890_Value;
+void Unk_1064450(Unk_1063fe0_Self*, const Unk_106e890_Value&);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern void* Unk_24ba5b8;
 
@@ -532,7 +534,7 @@ Unk_239a418_Ref<Unk_239a418> Unk_f0dc70(void* a0, void* a1) {
 }
 
 // 0x7100f18350
-u64 Unk_f18350(void* a0, void* a1) {
+void Unk_f18350(void* a0, void* a1) {
     Unk_f18350_Self* self = static_cast<Unk_f18350_Self*>(a0);
     Unk_f18350_Arg1* p1_ = static_cast<Unk_f18350_Arg1*>(a1);
     Unk_f18350_Local70 l0;
@@ -558,12 +560,9 @@ u64 Unk_f18350(void* a0, void* a1) {
     }
     self->field_b8 = 1;
     void* p1 = Unk_24ba5b8;
-    u64 v0;
     if (p1 != nullptr) {
-        u64 r0 = Unk_1064450(p1, &l0);
-        v0 = r0;
-    } else {
-        v0 = 0;
+        Unk_1064450(static_cast<Unk_1063fe0_Self*>(p1),
+                    reinterpret_cast<const Unk_106e890_Value&>(l0));
     }
     Unk_f18350_Self_58* p2 = self->field_58;
     Unk_f18350_Self_58* p3 = self->field_60;
@@ -581,8 +580,8 @@ u64 Unk_f18350(void* a0, void* a1) {
     }
     self->field_60 = p2;
     if (l0.field_4 == 0) {
-        return v0;
+        return;
     }
     l0.field_4 = 0;
-    return v0;
+    return;
 }
