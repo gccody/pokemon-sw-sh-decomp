@@ -5,9 +5,6 @@
 
 struct Unk_17908d0_Sync;
 struct Unk_1791080_Device;
-struct Unk_5e6720_S0 {
-    u8 _0[0x18];
-};
 struct Unk_23994d8 {
     void vf9();
     u8 _0[0x360];
@@ -120,8 +117,6 @@ struct Unk_5e9830_Self_120 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5e9830_Self_120, field_48, 0x48);
-void Unk_5e6350(void*, u32, u64, void*, void*);
-extern u8 Unk_1f075d0 __attribute__((visibility("hidden")));
 namespace nn {
 namespace os {
 struct MutexType;
@@ -143,15 +138,6 @@ void UnlockMutex(MutexType*);
 void Unk_1790910(Unk_17908d0_Sync*, Unk_1791080_Device*);
 extern u8 Unk_2773708;
 extern u64 Unk_27fc820;
-
-// 0x71005e6720
-Unk_5e6720_S0 Unk_5e6720() {
-    Unk_5e6720_S0 result;
-    u64 l0;
-    l0 = 0;
-    Unk_5e6350(&result, static_cast<u32>(-1), 0, &l0, &Unk_1f075d0);
-    return result;
-}
 
 // 0x71005e7110
 void Unk_5e7110(void* a0) {

@@ -10,14 +10,26 @@
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 struct Unk_ba7530;
 struct Unk_ba75f0;
+struct Unk_ba7610;
 void Unk_ba7530_call(const Unk_ba7530*, u32, void*);
 void Unk_ba75f0_call(const Unk_ba75f0*, u32, u32);
+void Unk_ba7610_call(const Unk_ba7610*, u32, u32);
 void Unk_14ab040(u64, const u64&, bool);
 
 inline void Unk_ba8e00_Show(Unk_23d3130* self, const u64& pane, bool on) {
     Unk_14ab040(
         reinterpret_cast<u64>(Unk_239a418_Ref<Unk_23d3130_Parts>(self->Body()->field_1b0).m_ptr),
         pane, on);
+}
+
+// Hands a pane on with its key.
+inline void Unk_ba86b0_Name(Unk_23d3130* self,
+                            const Unk_23d3240_Parts& parts,
+                            const char* name,
+                            u64 hash) {
+    u64 pane = parts.Pane(name);
+    u64 key = hash;
+    self->Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
 }
 
 // 0x7100ba86b0
@@ -213,4 +225,61 @@ void Unk_baad90(void* a0, u32 a1) {
             self->Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
         } break;
     }
+}
+
+// 0x7100bab070
+void Unk_bab070(void* a0, u32 a1) {
+    Unk_23d3130* self = static_cast<Unk_23d3130*>(a0);
+    Unk_23d3240_Parts parts = Unk_23d3240_Sub(Unk_23d3240_Parts{}, "L_co_top_detail_05");
+    Unk_ba7610_call(reinterpret_cast<const Unk_ba7610*>(self), 0, a1);
+    u64 pane = parts.Pane("T_co_detail_s_01");
+    u64 key = 0xac46789f13aba68a;
+    self->Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
+}
+
+// 0x7100ba9aa0
+// NON_MATCHING: in the switch's two loops over the pane's name the original
+// keeps the hash in x9 and the pointer in x10, here it's the other way round.
+void Unk_ba9aa0(void* a0, u32 a1, void* a2) {
+    Unk_23d3130* self = static_cast<Unk_23d3130*>(a0);
+    Unk_23d3240_Parts parts("L_co_top_detail_01");
+    Unk_e83930(&self->field_100, parts.Anime("detail_switch"), 0.0f);
+    switch (a1) {
+        case 1:
+            Unk_ba86b0_Name(self, parts, "T_co_detail_l_01", 0xac4d649f13b1a33c);
+            break;
+        case 0:
+            Unk_ba86b0_Name(self, parts, "T_co_detail_l_01", 0xac4d679f13b1a855);
+            break;
+    }
+    Unk_ba7530_call(reinterpret_cast<const Unk_ba7530*>(self), 0, a2);
+    {
+        u64 pane = parts.Pane("T_co_detail_l_02");
+        u64 key = 0xac50e89f13b4b95f;
+        self->Unk_ba7840(reinterpret_cast<u64>(&pane), &key);
+    }
+}
+
+// 0x7100bab610
+void Unk_bab610(void* a0) {
+    Unk_23d3130* self = static_cast<Unk_23d3130*>(a0);
+    Unk_23d3240_Parts root{};
+    Unk_23d3240_Parts parts = Unk_23d3240_Sub(root, "L_co_top_detail_00");
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l_00", 0xac4d639f13b1a189);
+    parts = Unk_23d3240_Sub(root, "L_co_top_detail_01");
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l_00", 0xac4d669f13b1a6a2);
+    parts = Unk_23d3240_Sub(root, "L_co_top_detail_02");
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l_00", 0xac50e79f13b4b7ac);
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l_04", 0xac50e99f13b4bb12);
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l_07", 0xac50e99f13b4bb12);
+    parts = Unk_23d3240_Sub(root, "L_co_top_detail_03");
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l_00", 0xac46799f13aba83d);
+    parts = Unk_23d3240_Sub(root, "L_co_top_detail_04");
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l__01", 0xac50e39f13b4b0e0);
+    parts = Unk_23d3240_Sub(root, "L_co_top_detail_05");
+    Unk_ba86b0_Name(self, parts, "T_co_detail_l__01", 0xac46779f13aba4d7);
+    parts = Unk_23d3240_Sub(root, "L_co_top_button_00");
+    Unk_ba86b0_Name(self, parts, "T_00", 0xac50f09f13b4c6f7);
+    Unk_ba86b0_Name(self, root, "T_co_title_00", 0xac4d629f13b19fd6);
+    Unk_ba86b0_Name(self, root, "T_co_top_caution_00", 0xac46769f13aba324);
 }
