@@ -139,6 +139,16 @@ bool Unk_23a3638::Unk_6ba2b0(const u64& peer) {
     return field_18.m_ptr->Unk_6ba3c0(*reply.get(), peer);
 }
 
+// 0x71006b9d40: whether every peer answered and was answered
+bool Unk_6b9d40(u64 a0) {
+    const Unk_23a3638* self = reinterpret_cast<const Unk_23a3638*>(a0);
+    bool synced = self->field_80;
+    return std::all_of(self->field_50.begin(), self->field_50.end(),
+                       [synced](const Unk_23a3638_Peer& peer) {
+                           return synced && peer.field_a && peer.field_8 && peer.field_9;
+                       });
+}
+
 // 0x71006b9f50
 void Unk_23a3638::Unk_6b9f50(const u64& peer) {
     field_20.erase(std::remove(field_20.begin(), field_20.end(), peer), field_20.end());

@@ -39,7 +39,9 @@ void Unk_1787ab0_update(unsigned long);
 struct Unk_1787ac0_Info {
     u32 field_0;
     u32 field_4;
+    u8 _8[0x8];
 };
+PKMN_SIZE_ASSERT(Unk_1787ac0_Info, 0x10);
 void Unk_1787ac0(Unk_1787ac0_Buffer* self, Unk_1791080_Device* device, const Unk_1787ac0_Info* info,
                  Unk_1787ac0_Pool* pool, s64 offset, u64 size);
 void Unk_1787bb0(Unk_1787ac0_Buffer* self, Unk_1791080_Device* device);
@@ -49,30 +51,52 @@ void Unk_1788170(Unk_1787d90_CommandBuffer* self, int topology, int indexFormat,
                  const Unk_178d730_Address* indexBuffer, int indexCount, int baseVertex,
                  int instanceCount, int baseInstance);
 
-// A buffer as these resources store it: 0x48 bytes (Unk_1787a90_set).
-struct Unk_1786f50_Buffer {
-    Unk_1787ac0_Buffer field_0;
-    u8 _40[0x8];
-};
-PKMN_SIZE_ASSERT(Unk_1786f50_Buffer, 0x48);
-
-// The vertex buffers, and the pointers to them.
+// The vertex buffers, the pointers to them, their infos, and where they are in
+// the memory pool.
 struct Unk_1786f50_Vertex {
-    u8 _0[0x20];
-    Unk_1786f50_Buffer* field_20;
+    Unk_1787ac0_Buffer** Unk_Slot(int i) { return field_28 + i; }
+    Unk_1787ac0_Info* Unk_Info(int i) { return &field_30[i]; }
+
+    u8 _0[0x18];
+    Unk_1787ac0_Pool* field_18;
+    Unk_1787ac0_Buffer* field_20;
     Unk_1787ac0_Buffer** field_28;
-    u8 _30[0x1d];
+    Unk_1787ac0_Info* field_30;
+    u8 _38[0x10];
+    u32 field_48;
+    u8 _4c;
     u8 field_4d;
 };
 PKMN_OFFSET_ASSERT(Unk_1786f50_Vertex, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_1786f50_Vertex, field_28, 0x28);
+PKMN_OFFSET_ASSERT(Unk_1786f50_Vertex, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_1786f50_Vertex, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_1786f50_Vertex, field_4d, 0x4d);
+
+// 0x7101786d90
+void Unk_1786d90(void* a0, void* a1) {
+    Unk_1786f50_Vertex* self = static_cast<Unk_1786f50_Vertex*>(a0);
+    Unk_1791080_Device* device = static_cast<Unk_1791080_Device*>(a1);
+    Unk_1787ac0_Pool* pool = self->field_18;
+    s64 offset = self->field_48;
+    int count = self->field_4d;
+    for (size_t i = 0; i < count; ++i) {
+        *self->Unk_Slot(i) = &self->field_20[i];
+        Unk_1787ac0_Info* info = self->Unk_Info(i);
+        Unk_1787ac0_Buffer* buffer = *self->Unk_Slot(i);
+        Unk_1787a90_set(reinterpret_cast<Unk_1787a90*>(buffer));
+        info->field_4 = 4;
+        Unk_1787ac0(buffer, device, info, pool, offset, info->field_0);
+        Unk_1791380(buffer, "g3d_vertex");
+        offset += (static_cast<u64>(info->field_0) + 7) & ~static_cast<u64>(7);
+    }
+}
 
 // 0x7101786f50
 void Unk_1786f50(Unk_1786f50_Vertex* self, Unk_1791080_Device* device) {
     int count = self->field_4d;
     for (int i = 0; i < count; ++i) {
-        self->field_28[i] = &self->field_20[i].field_0;
+        self->field_28[i] = &self->field_20[i];
         Unk_1787ac0_Buffer* buffer = self->field_28[i];
         if (buffer->field_0 != 0) {
             Unk_1787bb0(buffer, device);
