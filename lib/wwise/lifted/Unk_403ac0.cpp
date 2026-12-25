@@ -53,7 +53,7 @@ struct Unk_403ac0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_403ac0_Arg1, field_30, 0x30);
 void Unk_408100(void*, u16, u64, void*);
-void Unk_3cbff0(Unk_2383f80*, u8*, u32, u32, u32, Unk_3dd7b0_Buffer*);
+void Unk_3cbff0(Unk_2383f80*, u8*, u16, u32, u32, Unk_3dd7b0_Buffer*);
 
 // 0x7100403ac0
 void Unk_403ac0(Unk_403ac0_Self* a0, Unk_403ac0_Arg1* a1) {

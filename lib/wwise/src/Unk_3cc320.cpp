@@ -17,8 +17,44 @@ u32 Unk_3cc0e0(Unk_2383f80* self);
 u32 Unk_3cc4d0(Unk_2384080* self);
 u32 Unk_3cc6a0(Unk_2384080* self, Unk_3cc420_Arg* arg, u8 arg2);
 u32 Unk_3cc7b0(Unk_2384080* self, bool* result);
+u32 Unk_3cc970(void* self, u64 data, bool arg2);
 u32 Unk_3ccf50(Unk_2384080* self, u32 position, u32* result);
 u32 Unk_405700(Unk_2384080* self);
+
+// The source, by its later functions.
+struct Unk_3cc7b0_Source {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual u32 vf30(u8* data);
+};
 
 // 0x71003cc320: one loop less
 u32 Unk_3cc320(Unk_2384080* self, bool last) {
@@ -84,6 +120,52 @@ u32 Unk_3cc420(Unk_2384080* self, Unk_3cc420_Arg* arg) {
     if (done)
         return result;
     return Unk_3cc420_Finish(self);
+}
+
+// The data the sound already has in memory, if any.
+static inline bool Unk_3cc7b0_GetData(const Unk_3dd7b0_Ctx* ctx, u8** data, u32* size) {
+    *data = ctx->field_290;
+    *size = ctx->field_298;
+    return *data != nullptr && *size != 0;
+}
+static inline u32 Unk_3cc7b0_Seek(Unk_2384080* self, u32 wanted) {
+    s64 position;
+    if (self->field_58->vf15(wanted, 0, &position) != 1)
+        return 2;
+    self->field_70 = position;
+    self->field_74 = wanted - self->field_70;
+    return 1;
+}
+static inline void Unk_3cc7b0_Consume(Unk_2384080* self, u32 size) {
+    self->field_60 += size;
+    self->field_68 -= size;
+    self->field_6c += size;
+}
+
+// 0x71003cc7b0: starts with the part of the stream that is in memory
+// NON_MATCHING: the original puts the flag in with and + orr, here it's a bfi.
+u32 Unk_3cc7b0(Unk_2384080* self, bool* result) {
+    *result = false;
+    if ((self->field_18->field_1f8[0xc] & 2) && !self->field_18->field_26b_22) {
+        u8* data;
+        *result = Unk_3cc7b0_GetData(self->field_18, &data, &self->field_68);
+        self->field_82_1 = *result;
+        if (*result) {
+            self->field_82_4 = 1;
+            u32 r = reinterpret_cast<Unk_3cc7b0_Source*>(self)->vf30(data);
+            if (r != 1)
+                return r;
+            r = Unk_3cc970(self, reinterpret_cast<u64>(data), true);
+            if (r != 1)
+                return r;
+            if (self->field_80 == 0) {
+                if (Unk_3cc7b0_Seek(self, self->field_68) != 1)
+                    return 2;
+            }
+            Unk_3cc7b0_Consume(self, self->field_30);
+        }
+    }
+    return 1;
 }
 
 // 0x71003cc930

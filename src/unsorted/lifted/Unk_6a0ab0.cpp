@@ -17,7 +17,7 @@ void LockMutex(nn::os::MutexType*);
 f64 Unk_6ac220(void*);
 void Unk_6ae720(void*, f64);
 bool Unk_6ae870_call(const Unk_6ae870*);
-void Unk_6bedb0(void*);
+bool Unk_6bedb0(void*);
 namespace nn {
 namespace os {
 void UnlockMutex(nn::os::MutexType*);

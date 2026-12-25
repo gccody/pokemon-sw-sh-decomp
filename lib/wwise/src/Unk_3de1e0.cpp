@@ -8,6 +8,11 @@ extern int Unk_2381488;
 extern void* _ZTV11Unk_23850d8[];
 extern void* _ZTV11Unk_23851d8[];
 
+extern u32 Unk_2382e78;
+
+void* Unk_3046a0(int poolId, u64 size, u32 alignment);
+void Unk_3dee80(const u8* blocks, s16* samples, u32 count, u32 stride, u32 channels);
+u32 Unk_3cbff0(Unk_2383f80* self, u8* samples, u16 count, u32 rate, u32 config, Unk_3dd7b0_Buffer* buffer);
 u32 Unk_3047c0(int poolId, void* ptr);
 void Unk_3cbca0(Unk_2383f80* self);
 void Unk_3cbcd0(void* self);
@@ -45,8 +50,10 @@ class Unk_23850d8_T : public Unk_2383f80 {
 public:
     u8* field_58;
     u16 field_60;
+    s16* field_68;  // the samples it made last
 };
 PKMN_OFFSET_ASSERT(Unk_23850d8_T, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_23850d8_T, field_68, 0x68);
 
 static inline Unk_3dd7b0_T* Unk_3de1e0_Virtual(void* self) {
     return static_cast<Unk_3dd7b0_T*>(self);
@@ -116,6 +123,28 @@ u32 Unk_3dea90(Unk_23850d8_T* self, u64 arg1, u64 arg2) {
 void Unk_3deab0(Unk_23850d8_T* self) {
     Unk_3de1e0_Virtual(self)->vf3();
     Unk_3cbcd0(self);
+}
+
+// 0x71003deb20: makes the next samples, whole blocks of 64
+void Unk_3deb20(Unk_23850d8_T* self, Unk_3dd7b0_Buffer* buffer) {
+    Unk_3dd7b0_Ctx* ctx = self->field_18;
+    u32 channels = static_cast<u8>(ctx->field_20c);
+    self->field_68 = static_cast<s16*>(Unk_3046a0(Unk_2381488, static_cast<u16>(Unk_2382e78) * channels * sizeof(s16), 16));
+    s16* samples = self->field_68;
+    if (samples == nullptr) {
+        buffer->field_30 = 2;
+        return;
+    }
+    u16 count = buffer->field_10;
+    u32 end = self->field_54 == 1 ? self->field_24 : self->field_38 + 1;
+    if (self->field_28 + count > end)
+        count = end - self->field_28;
+    u16 blocks = count / 64;
+    count = blocks * 64;
+    for (u32 i = 0; i < channels; i++)
+        Unk_3dee80(self->field_58 + i * 0x24, samples + i, blocks, self->field_60, channels);
+    self->field_58 += blocks * self->field_60;
+    Unk_3cbff0(self, reinterpret_cast<u8*>(self->field_68), count, ctx->field_208, ctx->field_20c, buffer);
 }
 
 // 0x71003dec70: back to where it starts; one loop less

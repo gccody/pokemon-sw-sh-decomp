@@ -269,7 +269,7 @@ u64 Unk_3c6870(void* a0, void* a1) {
 }
 
 // 0x71003cbff0
-u64 Unk_3cbff0(Unk_2383f80* a0, u8* a1, u32 a2, u32 a3, u32 a4, Unk_3dd7b0_Buffer* a5) {
+u64 Unk_3cbff0(Unk_2383f80* a0, u8* a1, u16 a2, u32 a3, u32 a4, Unk_3dd7b0_Buffer* a5) {
     Unk_3cbff0_Self* self = reinterpret_cast<Unk_3cbff0_Self*>(a0);
     Unk_3cbff0_Self* p5_ = reinterpret_cast<Unk_3cbff0_Self*>(a5);
     u64 v0;
