@@ -20,6 +20,8 @@ public:
         Dispose field_8;
         Copy field_10;
         Copy field_18;
+
+        explicit operator bool() const { return field_0 != nullptr; }
     };
 
     struct alignas(16) Words {
