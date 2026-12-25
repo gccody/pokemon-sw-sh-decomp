@@ -73,7 +73,6 @@ PKMN_OFFSET_ASSERT(Unk_15bd6f0_Result, field_14, 0x14);
 struct Unk_15bd6f0_S0;
 struct Unk_15bd6f0_S1;
 struct Unk_15bd6f0_Self_0;
-struct Unk_15bd7b0_S0;
 struct nn::nex::StringStream {
     virtual void vf0();
     virtual void vf1();
@@ -198,15 +197,6 @@ void Unk_15bd6f0(void* a0, void* a1, bool a2) {
         return;
     }
     *reinterpret_cast<bool*>(reinterpret_cast<u8*>(reinterpret_cast<Unk_15bd6f0_S1*>(reinterpret_cast<u8*>(self->field_0) + self->field_8)) - 0x1) = false;
-}
-
-// 0x71015bd7b0
-void Unk_15bd7b0(void* a0, void* a1, u64 a2, u32) {
-    void** self = static_cast<void**>(a0);
-    u64 v0 = static_cast<u16>(a2);
-    Unk_15bd7b0_S0* p0 = reinterpret_cast<Unk_15bd7b0_S0*>(static_cast<u8*>(a1) + v0);
-    strncpy(static_cast<char*>(a1), static_cast<const char*>(*self), v0);
-    *reinterpret_cast<bool*>(reinterpret_cast<u8*>(p0) - 0x1) = false;
 }
 
 // 0x71015bd810

@@ -585,18 +585,6 @@ PKMN_OFFSET_ASSERT(Unk_160f5f0_Self_1a8, field_8, 0x8);
 struct nn::nex::Buffer {
     ~Buffer();
 };
-struct Unk_2451b20 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    Unk_2451b20() {}
-};
 struct Unk_160fd80_Self {
     u64 _0[0x4];
     u8 field_20[0x8];
@@ -762,7 +750,6 @@ void Unk_15c4e00(nn::nex::Buffer*, const nn::nex::Buffer&);
 void Unk_160cd50(void*);
 extern u32 Unk_1f3d290;
 extern u32 Unk_1f3d294;
-void Unk_15f6730(void*);
 void Unk_16124b0(u64, void*);
 void Unk_1611ec0(u64, void*);
 void Unk_1611e60(u64, void*);
@@ -1269,18 +1256,6 @@ u32 Unk_160f5f0(void* a0, void* a1, void* a2) {
         return *p0;
     }
     return self->vf8(a1, a2);
-}
-
-// 0x710160fb30
-void Unk_160fb30(void* a0) {
-    new (a0) Unk_2451b20;
-    Unk_15f6730(static_cast<Unk_2451ac8*>(a0)->field_380);
-    Unk_15f6730(static_cast<Unk_2451ac8*>(a0)->field_298);
-    reinterpret_cast<nn::nex::Buffer*>(static_cast<Unk_2451ac8*>(a0)->field_260)->~Buffer();
-    reinterpret_cast<nn::nex::Buffer*>(static_cast<Unk_2451ac8*>(a0)->field_228)->~Buffer();
-    reinterpret_cast<nn::nex::Buffer*>(static_cast<Unk_2451ac8*>(a0)->field_1f0)->~Buffer();
-    static_cast<Unk_2451ac8*>(a0)->~Unk_2451ac8();
-    Unk_15b6e10(a0);
 }
 
 // 0x710160fcb0

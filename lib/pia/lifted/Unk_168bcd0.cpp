@@ -344,12 +344,8 @@ struct Unk_2461018_0 {
 struct Unk_2461018 : Unk_2461018_0 {
     ~Unk_2461018();
 };
-struct Unk_245c008 : Unk_2461018 {
-    ~Unk_245c008();
-};
 void Unk_1655170_update(u64);
 void Unk_1716390(void*);
-void Unk_174ea90_update();
 
 // 0x710168bcd0
 Unk_245a058::~Unk_245a058() {
@@ -417,9 +413,4 @@ Unk_245bda8::~Unk_245bda8() {
         Unk_1716390(p0);
         field_b0 = nullptr;
     }
-}
-
-// 0x71016b3ed0
-Unk_245c008::~Unk_245c008() {
-    Unk_174ea90_update();
 }

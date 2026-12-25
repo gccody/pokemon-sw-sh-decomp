@@ -67,8 +67,6 @@ public:
     Unk_310160_T* vf76(void* a1, void* a2, void* a3, bool a4) override;
 
     // 0x710030f550 (_ZN11Unk_237cbc84vf83Emb)
-    // NON_MATCHING: the compiler folds the thunk's adjustment into the member's offset, the
-    // original keeps the adjusted pointer
     // 0x710030f5b0 (_ZThn248_N11Unk_237cbc84vf83Emb)
     u32 vf83(u64 a1, bool a2) override;
 

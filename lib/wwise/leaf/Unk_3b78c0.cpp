@@ -29,12 +29,13 @@ void Unk_3b79c0_call(void* /*unused*/, u64 value, u32 arg2, u32 arg3) {
 }
 
 extern u64 Unk_24bbbd0;
-u64 Unk_3b54e0(u64);
+struct Unk_3b54e0_Self;
+void* Unk_3b54e0(Unk_3b54e0_Self*, u32, u32);
 
 // 0x71003baa80
-u64 Unk_3baa80_call() {
-    u64 r0 = Unk_3b54e0(Unk_24bbbd0);
-    return r0 == 0 ? 0 : (r0 + 8);
+void* Unk_3baa80_call(void*, u32 group, u32 type) {
+    u8* r0 = static_cast<u8*>(Unk_3b54e0(reinterpret_cast<Unk_3b54e0_Self*>(Unk_24bbbd0), group, type));
+    return r0 == nullptr ? nullptr : (r0 + 8);
 }
 
 struct Unk_3babc0 {

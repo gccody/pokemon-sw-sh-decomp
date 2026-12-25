@@ -33,27 +33,6 @@ struct Unk_244dc08 {
     u32 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_244dc08, field_8, 0x8);
-struct Unk_244f8e8 : Unk_244dc08 {
-    void vf0();
-    Unk_244f8e8(void*);
-    bool field_c;
-    u8 _d[0x3];
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-    u8 field_30;
-    u8 field_31;
-    u8 field_32;
-};
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_31, 0x31);
-PKMN_OFFSET_ASSERT(Unk_244f8e8, field_32, 0x32);
 struct Unk_15c7ff0_Arg1 {
     u64 _0[0x3];
     u64 field_18;
@@ -181,7 +160,6 @@ struct Unk_15d5720_Self {
 PKMN_OFFSET_ASSERT(Unk_15d5720_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_15d5720_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_15d5720_Self, field_20, 0x20);
-void Unk_15c4e00(nn::nex::Buffer*, const nn::nex::Buffer&);
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
 u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
@@ -196,22 +174,6 @@ inline Unk_244dc08::Unk_244dc08() {
 nn::nex::MD5Checksum::MD5Checksum() {
     field_10 = false;
     field_8 = 0;
-}
-
-// 0x71015c7ff0
-Unk_244f8e8::Unk_244f8e8(void* a0) : Unk_244dc08() {
-    Unk_15c7ff0_Arg1* p1_ = static_cast<Unk_15c7ff0_Arg1*>(a0);
-    field_c = false;
-    u64 v0 = p1_->field_20;
-    field_30 = 0;
-    field_20 = v0;
-    field_10 = reinterpret_cast<nn::nex::Buffer*>(this)->Unk_15c7e10(v0);
-    field_18 = p1_->field_18;
-    field_28 = 0;
-    Unk_15c4e00(reinterpret_cast<nn::nex::Buffer*>(this), *reinterpret_cast<nn::nex::Buffer*>(p1_));
-    field_30 = p1_->field_30 & -5;
-    field_31 = p1_->field_31;
-    field_32 = p1_->field_32;
 }
 
 // 0x71015cdfb0

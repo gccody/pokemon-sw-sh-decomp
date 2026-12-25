@@ -23,15 +23,14 @@ extern Unk_Array<void*, Unk_Pool2381488> Unk_24df170;
 extern Unk_24df328_T* Unk_24df328;
 extern Unk_24bbc30_T Unk_24bbc30;
 
-bool Unk_3044e0(void* arg);
+bool Unk_3044e0();
 u32 Unk_35e990(void* arg);
 void Unk_35ef60();
 u32 Unk_367e30();
 void Unk_367eb0();
 void Unk_368870();
 u32 Unk_368900();
-// 0x7100368990 has a parameter in its name that it passes on to
-// 0x71003044e0, which has one in its name and reads none: what is in x0
+// 0x7100368990 has a parameter in its name and reads none: what is in x0
 // when it is called here is what the call before it left there.
 void Unk_368990(void* arg);
 struct Unk_368a60_T;  // Unk_368a60.h: the items of the list
@@ -48,7 +47,7 @@ bool Unk_3c59d0(Unk_24df148_Bus* bus, void* arg1);
 
 // 0x71003c52f0
 u32 Unk_3c52f0(void* arg) {
-    bool ok = Unk_3044e0(arg);
+    bool ok = Unk_3044e0();
     if (Unk_24df328 == nullptr || !ok)
         return 2;
     u32 result = Unk_368900();

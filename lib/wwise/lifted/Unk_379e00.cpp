@@ -3,11 +3,13 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_334be0_T;
 struct Unk_378d40_Array;
-namespace nn { namespace os { struct MutexType; } }
+struct Unk_37af60_Self;
+struct Unk_38acc0_Item;
+struct Unk_PoolDefault;
+template <typename, typename, u32> struct Unk_Array;
 struct Unk_379e00_Self {
-    u8 _0[0x10];
+    u64 _0[0x2];
     void** field_10;
     void* field_18;
     u8 _20[0x8];
@@ -16,15 +18,12 @@ struct Unk_379e00_Self {
 PKMN_OFFSET_ASSERT(Unk_379e00_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_379e00_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_379e00_Self, field_28, 0x28);
-struct Unk_3821b0_Self {
-    u8 _0[0x14];
-    u32 field_14;
-    u8 _18[0x84];
-    u32 field_9c;
+struct Unk_37db10_S0 {
+    u8 _0[0x1];
+    bool field_1;
 };
-PKMN_OFFSET_ASSERT(Unk_3821b0_Self, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_3821b0_Self, field_9c, 0x9c);
-struct Unk_3351b0_Result {
+PKMN_OFFSET_ASSERT(Unk_37db10_S0, field_1, 0x1);
+struct Unk_24bce80_Data_10 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -37,48 +36,33 @@ struct Unk_3351b0_Result {
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual u32 vf39();
-    virtual void vf40();
+    virtual bool vf12();
+    Unk_24bce80_Data_10* field_8;
+    u64 field_10;
 };
-void Unk_38acc0(void*, void*);
+PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_24bce80_Data_10, field_10, 0x10);
+struct Unk_24bce80_Data {
+    u64 _0[0x2];
+    Unk_24bce80_Data_10* field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_24bce80_Data, field_10, 0x10);
+void Unk_38acc0(Unk_Array<Unk_38acc0_Item*, Unk_PoolDefault, 1u>*, Unk_38acc0_Item*);
 void Unk_3790e0(Unk_378d40_Array*);
-u64 Unk_35b5d0(void*);
+void Unk_35b5d0(void*);
 extern void* Unk_24bbbf0;
-void* Unk_3352b0(Unk_334be0_T*, u32);
-namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
-namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
-extern void* Unk_24bbbb8;
-Unk_3351b0_Result* Unk_3351b0(void*, u32, u32);
+extern "C" unsigned long strlen(const char*);
+void* Unk_3045e0(s32, u64);
+extern "C" void* memcpy(void*, const void*, unsigned long);
+void Unk_37af60(Unk_37af60_Self*, u64);
+extern void* Unk_24bcc68;
+extern u8 Unk_2381ce9;
+extern u32 Unk_237e820;
+extern u32 Unk_24bcc70;
+extern Unk_24bce80_Data Unk_24bce80;
 
 // 0x7100379e00
-void* Unk_379e00(void* a0) {
+void Unk_379e00(void* a0) {
     Unk_379e00_Self* self = static_cast<Unk_379e00_Self*>(a0);
     void* p0 = Unk_24bbbf0;
     if (p0 != nullptr) {
@@ -86,55 +70,79 @@ void* Unk_379e00(void* a0) {
         if (p1 != nullptr) {
             void* p2 = *p1;
             if (p2 != nullptr) {
-                Unk_38acc0(p0, p2);
+                Unk_38acc0(static_cast<Unk_Array<Unk_38acc0_Item*, Unk_PoolDefault, 1u>*>(p0), static_cast<Unk_38acc0_Item*>(p2));
             }
         }
     }
     Unk_3790e0(reinterpret_cast<Unk_378d40_Array*>(self->field_28));
     void* p3 = self->field_18;
-    if (p3 != nullptr) {
-        u64 r0 = Unk_35b5d0(p3);
-        self->field_18 = nullptr;
-        return reinterpret_cast<void*>(r0);
-    }
-    return p3;
-}
-
-// 0x71003821b0
-u32 Unk_3821b0(void* a0) {
-    Unk_3821b0_Self* self = static_cast<Unk_3821b0_Self*>(a0);
-    void* p0 = Unk_24bbbb8;
-    u32 v0 = self->field_9c;
-    void* r0 = Unk_3352b0(static_cast<Unk_334be0_T*>(p0), v0 >> 0x11 & 1);
-    nn::os::LockMutex(static_cast<nn::os::MutexType*>(r0));
-    u32 v1 = self->field_14;
-    self->field_14 = v1 + 1;
-    nn::os::UnlockMutex(static_cast<nn::os::MutexType*>(r0));
-    return v1 + 1;
-}
-
-// 0x7100382d00
-u32 Unk_382d00(u32 a0) {
-    void* p0 = Unk_24bbbb8;
-    Unk_3351b0_Result* r0 = Unk_3351b0(p0, a0, 0);
-    if (r0 == nullptr) {
-        return 2;
-    }
-    u32 r1 = r0->vf39();
-    if (r1 != 1) {
-        r0->vf3();
-        return r1;
-    }
-    return r1;
-}
-
-// 0x7100382d80
-void Unk_382d80(u32 a0) {
-    Unk_3351b0_Result* r0 = Unk_3351b0(Unk_24bbbb8, a0, 0);
-    if (r0 == nullptr) {
+    if (p3 == nullptr) {
         return;
     }
-    r0->vf40();
-    r0->vf3();
-    r0->vf3();
+    Unk_35b5d0(p3);
+    self->field_18 = nullptr;
+}
+
+// 0x710037db10
+void Unk_37db10(void* a0) {
+    if (Unk_24bcc68 != nullptr || Unk_2381ce9 != 0) {
+        return;
+    }
+    u64 r0 = strlen(static_cast<const char*>(a0));
+    if (r0 == 0) {
+        return;
+    }
+    void* r1 = Unk_3045e0(Unk_237e820, r0 + 2);
+    Unk_24bcc68 = r1;
+    if (r1 == nullptr) {
+        return;
+    }
+    memcpy(r1, static_cast<const void*>(a0), r0);
+    u32 v0 = static_cast<u32>(r0) - 1;
+    Unk_24bcc70 = v0;
+    u32 v1;
+    if (static_cast<u32>(r0) == 1) {
+        v1 = v0;
+    } else {
+        u32 v2 = v0;
+        do {
+            if (static_cast<u8*>(a0)[v2] == 0x2e) {
+                v1 = v2;
+                break;
+            }
+            u32 v3 = v2 - 1;
+            Unk_24bcc70 = v3;
+            v1 = 0;
+            v2 = v3;
+        } while (v2 != 0);
+    }
+    memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(static_cast<u8*>(Unk_24bcc68) + static_cast<u64>(v1)) + 1), reinterpret_cast<const void*>(static_cast<u8*>(a0) + static_cast<u64>(v1)), r0 - static_cast<u64>(v1));
+    reinterpret_cast<Unk_37db10_S0*>(static_cast<u8*>(Unk_24bcc68) + r0)->field_1 = false;
+    static_cast<u8*>(Unk_24bcc68)[Unk_24bcc70] = 0x30;
+    Unk_24bce80_Data_10* p0 = Unk_24bce80.field_10;
+    Unk_24bce80_Data_10* p1 = p0;
+    for (;;) {
+        if (p1 == nullptr) {
+            break;
+        }
+        u64 v4 = p1->field_10;
+        Unk_24bce80_Data_10** p2 = &Unk_24bce80.field_10;
+        Unk_24bce80_Data_10* p3;
+        do {
+            p3 = *p2;
+            p2 = &p3->field_8;
+        } while (!p3->vf12());
+        if (v4 == p3->field_10) {
+            Unk_37af60(reinterpret_cast<Unk_37af60_Self*>(p1), reinterpret_cast<u64>(a0));
+            Unk_24bce80_Data_10* p4 = p1->field_8;
+            p1 = p4;
+        } else {
+            void* p5 = Unk_24bcc68;
+            u32 v5 = Unk_24bcc70;
+            static_cast<u8*>(p5)[v5] = static_cast<u8*>(p5)[v5] + 1;
+            Unk_37af60(reinterpret_cast<Unk_37af60_Self*>(p1), reinterpret_cast<u64>(Unk_24bcc68));
+            Unk_24bce80_Data_10* p6 = p1->field_8;
+            p1 = p6;
+        }
+    }
 }

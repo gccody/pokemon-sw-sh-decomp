@@ -171,34 +171,8 @@ PKMN_OFFSET_ASSERT(Unk_15eddd0_Self_320, field_50, 0x50);
 struct Unk_15bbdb0 {
     ~Unk_15bbdb0();
 };
-struct Unk_2451ac8 {
-    ~Unk_2451ac8();
-    u8 _0[0x1f0];
-    u8 field_1f0[0x38];
-    u8 field_228[0x38];
-    u8 field_260[0x38];
-    u8 field_298[0xe8];
-    u8 field_380[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_2451ac8, field_1f0, 0x1f0);
-PKMN_OFFSET_ASSERT(Unk_2451ac8, field_228, 0x228);
-PKMN_OFFSET_ASSERT(Unk_2451ac8, field_260, 0x260);
-PKMN_OFFSET_ASSERT(Unk_2451ac8, field_298, 0x298);
-PKMN_OFFSET_ASSERT(Unk_2451ac8, field_380, 0x380);
 struct nn::nex::Buffer {
     ~Buffer();
-};
-struct Unk_2451b20 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    Unk_2451b20() {}
 };
 struct Unk_1610060_Self {
     u8 _0[0x10];
@@ -302,7 +276,6 @@ void Unk_15bbef0_signal(Unk_15bbdb0*);
 void Unk_15ba7a0(nn::nex::ObjectThreadRoot*, s32);
 void Unk_15ee6e0(void*, u16);
 void Unk_15b9390(u64);
-void Unk_15f6730(void*);
 void Unk_16124b0(u64, void*);
 void Unk_1611ec0(u64, void*);
 void Unk_1611e60(u64, void*);
@@ -457,17 +430,6 @@ Unk_2451268::~Unk_2451268() {
         Unk_15b9390(reinterpret_cast<u64>(p16));
         return;
     }
-}
-
-// 0x710160fad0
-void Unk_160fad0(void* a0) {
-    new (a0) Unk_2451b20;
-    Unk_15f6730(static_cast<Unk_2451ac8*>(a0)->field_380);
-    Unk_15f6730(static_cast<Unk_2451ac8*>(a0)->field_298);
-    reinterpret_cast<nn::nex::Buffer*>(static_cast<Unk_2451ac8*>(a0)->field_260)->~Buffer();
-    reinterpret_cast<nn::nex::Buffer*>(static_cast<Unk_2451ac8*>(a0)->field_228)->~Buffer();
-    reinterpret_cast<nn::nex::Buffer*>(static_cast<Unk_2451ac8*>(a0)->field_1f0)->~Buffer();
-    static_cast<Unk_2451ac8*>(a0)->~Unk_2451ac8();
 }
 
 // 0x7101610060

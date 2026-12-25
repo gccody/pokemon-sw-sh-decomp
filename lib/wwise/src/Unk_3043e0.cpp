@@ -38,7 +38,7 @@ u32 Unk_3043e0(int numPools, u32 a1) {
 }
 
 // 0x71003044e0
-bool Unk_3044e0(void*) {
+bool Unk_3044e0() {
     return s_initialized;
 }
 

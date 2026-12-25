@@ -32,20 +32,6 @@ struct Unk_3045e0_Result_10 {
     u8 _8[0x18];
 };
 PKMN_OFFSET_ASSERT(Unk_3045e0_Result_10, field_0, 0x0);
-struct Unk_332f00_Local18 {
-    f32 field_0;
-    f32 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_332f00_Local18, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_332f00_Local18, field_4, 0x4);
-struct Unk_332f00_Arg2 {
-    u64 _0[0x1];
-    u32 field_8;
-    u8 _c[0x4];
-    u16 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_332f00_Arg2, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_332f00_Arg2, field_10, 0x10);
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
 extern "C" unsigned long strlen(const char*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -53,7 +39,6 @@ void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
 void Unk_35ed20(u32, u32, u32, Unk_35f000_Obj* (*)(void*), void* (*)(void*));
 void Unk_3323d0(void (*)(), u32, void*);
-void Unk_3caf60(void*, void*, u64, void*, void*, void*, u16, f32);
 
 // 0x7100330e70
 Unk_3045e0_Result* Unk_330e70(u32 a0, u64 a1) {
@@ -124,18 +109,4 @@ void Unk_332b90(void*, u32 a1, u32 a2, u32 a3, u64 a4, u64 a5) {
 // 0x7100332bd0
 void Unk_332bd0(void*, u64 a1, u32 a2, void* a3) {
     Unk_3323d0(reinterpret_cast<void (*)()>(a1), a2, a3);
-}
-
-// 0x7100332f00
-void Unk_332f00(void*, void* a1, void* a2, void* a3, void* a4, f32 a5, f32 a6) {
-    Unk_332f00_Arg2* p2_ = static_cast<Unk_332f00_Arg2*>(a2);
-    Unk_332f00_Local18 l0;
-    l0.field_0 = a5;
-    l0.field_4 = a6;
-    u16 v0 = p2_->field_10;
-    u32 v1 = p2_->field_8;
-    u32 v2 = v1 >> 0xc;
-    u32 v3 = v2 & -9;
-    u32 v4 = static_cast<u8>(v1 - (v2 - v3 >> 3));
-    Unk_3caf60(a1, p2_, static_cast<u64>((v1 & 0xf00 & 0xfff | (v3 & 0xfffff) << 0xc) & -256 | v4), &l0, a3, a4, v0, 1.0f / static_cast<f32>(v0));
 }

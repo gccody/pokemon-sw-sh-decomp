@@ -7,7 +7,6 @@
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 
-struct Unk_3fcd40;
 namespace nn { namespace os { struct MutexType; } }
 namespace nn { namespace os { struct ThreadType; } }
 struct Unk_Vector { float32x4_t value; };
@@ -322,20 +321,6 @@ PKMN_OFFSET_ASSERT(Unk_3ffa20_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_3ffa20_Arg1, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_3ffa20_Arg1, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_3ffa20_Arg1, field_18, 0x18);
-struct Unk_400c00_Arg1 {
-    u32 _0[0x5];
-    u8 field_14;
-};
-PKMN_OFFSET_ASSERT(Unk_400c00_Arg1, field_14, 0x14);
-struct Unk_400c00_Self {
-    u64 _0[0x5];
-    u8 field_28[0x98];
-    u64 field_c0;
-    bool field_c8;
-};
-PKMN_OFFSET_ASSERT(Unk_400c00_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_400c00_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_400c00_Self, field_c8, 0xc8);
 extern Unk_24df338_Data Unk_24df338;
 void Unk_3047c0(s32, void*);
 extern u32 Unk_2385a38;
@@ -353,8 +338,6 @@ void Unk_3ffaf0(void*);
 namespace nn { namespace os { void SetThreadName(nn::os::ThreadType*, const char*); }}
 namespace nn { namespace os { void SetThreadCoreMask(nn::os::ThreadType*, s32, u64); }}
 namespace nn { namespace os { void StartThread(nn::os::ThreadType*); }}
-void Unk_3fde80(void*, void*, bool);
-void Unk_3fcd40_call(Unk_3fcd40*, u32);
 
 // 0x71003f8200
 u32 Unk_3f8200(u32 a0) {
@@ -563,37 +546,4 @@ u32 Unk_3ffa20(void* a0, void* a1) {
     nn::os::SetThreadCoreMask(reinterpret_cast<nn::os::ThreadType*>(self->field_10), p1_->field_10, p1_->field_18);
     nn::os::StartThread(reinterpret_cast<nn::os::ThreadType*>(self->field_10));
     return self->field_50 == 0 ? 2 : 1;
-}
-
-// 0x7100400c00
-bool Unk_400c00(void* a0, void* a1, u32 a2, bool a3) {
-    Unk_400c00_Self* self = static_cast<Unk_400c00_Self*>(a0);
-    Unk_400c00_Arg1* p1_ = static_cast<Unk_400c00_Arg1*>(a1);
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_28));
-    bool v4;
-    if (p1_ != nullptr) {
-        bool v3;
-        if (a2 == 1 && self->field_c0 != 0) {
-            u8 v0 = p1_->field_14;
-            s32 v1 = v0 & 7;
-            u32 v2 = v1 != 2;
-            if (v1 != 2 && !(a3 & 1)) {
-                p1_->field_14 = v0 & 0xf8 | 3;
-                v3 = v2 != 0;
-            } else {
-                v3 = v2 != 0;
-            }
-        } else {
-            v3 = false;
-        }
-        Unk_3fde80(self, p1_, v3);
-        self->field_c0 = 0;
-        self->field_c8 = false;
-        v4 = true;
-    } else {
-        v4 = false;
-    }
-    Unk_3fcd40_call(reinterpret_cast<Unk_3fcd40*>(self), a2);
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_28));
-    return v4;
 }

@@ -132,12 +132,10 @@ Unk_23837d0_Node* Unk_3351b0(void* self, u32 id, u32 type);
 // 0x7100339930 was named with this type for the node: a cast at the calls.
 struct Unk_23837d0_Child;
 void Unk_339930(void* self, Unk_23837d0_Child* node, void* object, u32 arg3);
-// 0x71003baa80 has the name of a function without parameters (lib/wwise/leaf):
-// the second base's object and its group are passed on to what it calls.
-u64 Unk_3baa80_call();
+// The list of what the group has prepared (lib/wwise/leaf).
+void* Unk_3baa80_call(void* self, u32 group, u32 type);
 static inline Unk_Array<u32>* Unk_23837d0_GetPrepared(void* self, u32 group, u32 type) {
-    return reinterpret_cast<Unk_Array<u32>* (*)(void*, u32, u32)>(Unk_3baa80_call)(self, group,
-                                                                                    type);
+    return static_cast<Unk_Array<u32>*>(Unk_3baa80_call(self, group, type));
 }
 void Unk_3bab30(void* self, u32 group, u32 type);
 
@@ -227,6 +225,7 @@ static inline u32 Unk_23837d0_PrepareSwitch(Unk_23837d0* self, u32 value, bool p
         Unk_23837d0_Nodes* nodes = self->field_100.Exists(value);
         if (nodes != nullptr) {
             if (prepare) {
+                if (nodes->Length() != 0) {
                 for (auto it = nodes->Begin(); it != nodes->End(); ++it) {
                     result = Unk_382d00(*it);
                     if (result != 1) {
@@ -235,9 +234,12 @@ static inline u32 Unk_23837d0_PrepareSwitch(Unk_23837d0* self, u32 value, bool p
                         break;
                     }
                 }
+                }
             } else {
+                if (nodes->Length() != 0) {
                 for (auto it = nodes->Begin(); it != nodes->End(); ++it)
                     Unk_382d80(*it);
+                }
             }
         }
     }
@@ -245,15 +247,11 @@ static inline u32 Unk_23837d0_PrepareSwitch(Unk_23837d0* self, u32 value, bool p
 }
 
 // 0x71003b9d40
-// NON_MATCHING: the original loads the list's items in each branch, after
-// the test of its length; here that load is hoisted above the test of
-// `prepare` with the length's (4 bytes less).
 u32 Unk_3b9d40(Unk_23837d0* self, u32 value, bool prepare) {
     return Unk_23837d0_PrepareSwitch(self, value, prepare);
 }
 
 // 0x71003b9e20: the same through the second base
-// NON_MATCHING: as Unk_3b9d40.
 u32 Unk_3b9e20(u8* self, u32 value, bool prepare) {
     return Unk_23837d0_PrepareSwitch(reinterpret_cast<Unk_23837d0*>(self - 0xe0), value, prepare);
 }
@@ -615,13 +613,13 @@ u32 Unk_3b8370(Unk_23837d0* self, Unk_Array<u32>* list, u32 id) {
     return 1;
 }
 
-u32 Unk_388140(Unk_23837d0* self, u64);
+u32 Unk_388140(Unk_23837d0* self);
 
 // 0x71003baa40
-u32 Unk_3baa40(Unk_23837d0* self, u64 a1) {
+u32 Unk_3baa40(Unk_23837d0* self) {
     if (self->field_9c_29)
         return 1;
-    return Unk_388140(self, a1);
+    return Unk_388140(self);
 }
 
 // The class's vtable is data here: five vptrs point into it (a vptr is an

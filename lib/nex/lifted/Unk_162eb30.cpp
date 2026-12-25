@@ -59,11 +59,6 @@ struct nn::nex::HMACChecksum {
     ~HMACChecksum();
     u64 _0[0x1b];
 };
-struct Unk_244f8e8 {
-    Unk_244f8e8(void*);
-    Unk_244f8e8() {}
-    u64 _0[0x7];
-};
 struct nn::nex::RC4Encryption {
     RC4Encryption();
     u32 vf4(const nn::nex::Buffer&, nn::nex::Buffer*);
@@ -82,7 +77,6 @@ struct nn::nex::Buffer {
 void Unk_162cec0_write(nn::nex::ByteStream*, const nn::nex::String&);
 Unk_15de370_Result* Unk_15de370(void*);
 void Unk_15c8ad0(void*, u64, u64);
-bool Unk_15c47c0(void*, void*);
 
 // 0x710162eb30
 void Unk_162eb30(void*, void* a1, void* a2) {
@@ -106,31 +100,4 @@ void Unk_162eb30(void*, void* a1, void* a2) {
     u64 v4 = r0->field_18;
     Unk_15c8ad0(p1_, v3 + v2, v4);
     reinterpret_cast<nn::nex::Message*>(&l0)->~Message();
-}
-
-// 0x71016312b0
-bool Unk_16312b0(u64, void* a1, void* a2, void* a3) {
-    nn::nex::HMACChecksum l0;
-    bool v2;
-    if (reinterpret_cast<nn::nex::KeyedChecksumAlgorithm*>(&l0)->Unk_15c63b0(*static_cast<nn::nex::Key*>(a3))) {
-        Unk_244f8e8 l1(a1);
-        bool v1;
-        if (Unk_15c47c0(&l0, &l1)) {
-            nn::nex::RC4Encryption l2;
-            bool v0;
-            if (reinterpret_cast<nn::nex::EncryptionAlgorithm*>(&l2)->Unk_15c6bc0(*static_cast<nn::nex::Key*>(a3))) {
-                v0 = (&l2)->nn::nex::RC4Encryption::vf4(*reinterpret_cast<nn::nex::Buffer*>(&l1), static_cast<nn::nex::Buffer*>(a2)) == 0;
-            } else {
-                v0 = false;
-            }
-            v1 = v0;
-        } else {
-            v1 = false;
-        }
-        reinterpret_cast<nn::nex::Buffer*>(&l1)->~Buffer();
-        v2 = v1;
-    } else {
-        v2 = false;
-    }
-    return v2;
 }

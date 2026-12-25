@@ -432,7 +432,8 @@ public:
     inline void Unk_352bd0(f32* out, u32 prop, const Unk_NodeKey* key);
 
     Unk_2382098_38* field_38;
-    u8 _40[0x10];
+    u8 _40[8];
+    void* field_48;
     Unk_2382098_50* field_50;
     Unk_2382098_58* field_58;
     Unk_2382098_60* field_60;

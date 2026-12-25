@@ -2,6 +2,8 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <nn/nex/StationURL.h>
+#include <nn/nex/qList.h>
 #include <new>
 #include <nn/nex/StationURL.h>
 #include <types.h>
@@ -116,7 +118,6 @@ struct Unk_244dbc8 {
     virtual void vf1();
     Unk_244dbc8() {}
 };
-void Unk_1610540(void*, void*);
 void Unk_15c5370(nn::nex::ProtocolCallContext*);
 void Unk_15e5160(void*);
 
@@ -146,7 +147,8 @@ Unk_2450e10::Unk_2450e10(void* a0, void* a1, void* a2) {
     field_128 = 0;
     field_130 = 0;
     field_138 = 0;
-    Unk_1610540(p1, a1);
+    new (p1) std::list<nn::nex::StationURL, nn::nex::MemAllocator<nn::nex::StationURL>>(
+        *static_cast<const std::list<nn::nex::StationURL, nn::nex::MemAllocator<nn::nex::StationURL>>*>(a1));
     new (reinterpret_cast<nn::nex::StationURL*>(field_158)) nn::nex::StationURL(*static_cast<nn::nex::StationURL*>(a2));
     Unk_15c5370(reinterpret_cast<nn::nex::ProtocolCallContext*>(p1_));
     field_a0 = p1_->field_18;

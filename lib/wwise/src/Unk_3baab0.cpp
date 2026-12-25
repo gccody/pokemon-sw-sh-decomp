@@ -19,12 +19,11 @@ struct Unk_3baab0_Group {
 PKMN_OFFSET_ASSERT(Unk_3baab0_Group, field_20, 0x20);
 
 extern u64 Unk_24bbbd0;
-// 0x71003b54e0 has the name of a function with one parameter (lib/wwise/leaf):
-// the group's ID and type are passed on to it.
-u64 Unk_3b54e0(u64 self);
+struct Unk_3b54e0_Self;
+void* Unk_3b54e0(Unk_3b54e0_Self* self, u32 group, u32 type);
 static inline Unk_3baab0_Group* Unk_3baab0_Find(u32 group, u32 type) {
-    return reinterpret_cast<Unk_3baab0_Group* (*)(u64, u32, u32)>(Unk_3b54e0)(Unk_24bbbd0, group,
-                                                                              type);
+    return static_cast<Unk_3baab0_Group*>(
+        Unk_3b54e0(reinterpret_cast<Unk_3b54e0_Self*>(Unk_24bbbd0), group, type));
 }
 
 // 0x71003baab0: into the group's list

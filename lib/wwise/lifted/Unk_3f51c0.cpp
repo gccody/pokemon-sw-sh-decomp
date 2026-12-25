@@ -344,21 +344,6 @@ struct Unk_3fb220_Self {
 PKMN_OFFSET_ASSERT(Unk_3fb220_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_3fb220_Self, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_3fb220_Self, field_69, 0x69);
-struct Unk_3fb2c0_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    u8 _8[0x10];
-    void* field_18;
-    void* field_20;
-    u8 _28[0x40];
-    u8 field_68;
-};
-PKMN_OFFSET_ASSERT(Unk_3fb2c0_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_3fb2c0_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_3fb2c0_Self, field_68, 0x68);
 struct Unk_3fb570_Arg1 {
     u32 field_0;
     u8 _4[0x4];
@@ -522,23 +507,6 @@ PKMN_OFFSET_ASSERT(Unk_3fd090_Self_b0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_3fd090_Self_b0, field_10, 0x10);
 struct Unk_3fd7a0_Self_50;
 struct Unk_3fd7a0_Self_b0;
-struct Unk_3fd7a0_Self {
-    u8 _0[0x28];
-    u8 field_28[0x28];
-    Unk_3fd7a0_Self_50* field_50;
-    u8 _58[0x48];
-    u32 field_a0;
-    u8 _a4[0x4];
-    u64 field_a8;
-    Unk_3fd7a0_Self_b0* field_b0;
-    u8 field_b8;
-};
-PKMN_OFFSET_ASSERT(Unk_3fd7a0_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_3fd7a0_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_3fd7a0_Self, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_3fd7a0_Self, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_3fd7a0_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_3fd7a0_Self, field_b8, 0xb8);
 struct Unk_3fd7a0_Self_b0 {
     Unk_3fd7a0_Self_b0* field_0;
     void* field_8;
@@ -814,7 +782,6 @@ namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 void Unk_3f8790(void*);
 u64 Unk_3f86a0(void*, void*, u32);
-u32 Unk_3f8870(void*, void*);
 void Unk_3fb8f0(void*, u32, u64, u32, u32, s8, void*, f32);
 void Unk_3ffc50(void*);
 void Unk_3ffcb0_call(Unk_3ffcb0*);
@@ -823,7 +790,6 @@ void Unk_3fcb30(void*);
 void Unk_3ffd90(void*);
 void Unk_3fc480(void*);
 void Unk_3fd5f0(void*, void*, void*, bool);
-void Unk_3fe600(void*, void*);
 namespace nn { namespace os { void InitializeMutex(nn::os::MutexType*, bool, s32); }}
 namespace nn { namespace os { void InitializeConditionVariable(nn::os::ConditionVariableType*); }}
 namespace nn { namespace os { void SleepThread(nn::TimeSpan); }}
@@ -1094,31 +1060,6 @@ u32 Unk_3fb220(void* a0, u64 a1, void* a2, void* a3, u32 a4) {
     return r0 == 0 ? 2 : 1;
 }
 
-// 0x71003fb2c0
-u32 Unk_3fb2c0(void* a0) {
-    Unk_3fb2c0_Self* self = static_cast<Unk_3fb2c0_Self*>(a0);
-    void* p0 = self->field_18;
-    if (p0 == nullptr) {
-        return 1;
-    }
-    u8 v0 = self->field_68;
-    if (v0 != 0) {
-        return 1;
-    }
-    void* p1 = self->field_20;
-    u32 r0 = Unk_3f8870(p0, p1);
-    if (r0 == 1) {
-        self->vf4();
-    }
-    void* p2 = self->field_18;
-    if (p2 != nullptr) {
-        Unk_3f8790(p2);
-        self->field_18 = nullptr;
-        return r0;
-    }
-    return r0;
-}
-
 // 0x71003fb570
 void Unk_3fb570(void* a0, void* a1) {
     Unk_3fb570_Self* self = static_cast<Unk_3fb570_Self*>(a0);
@@ -1342,44 +1283,6 @@ bool Unk_3fcff0(void* a0) {
 // 0x71003fd790
 void Unk_3fd790(u64 a0, void* a1, void* a2, u32 a3) {
     Unk_3fd5f0(reinterpret_cast<void*>(a0 - 0x70), a1, a2, a3 & 1);
-}
-
-// 0x71003fd7a0
-u32 Unk_3fd7a0(void* a0) {
-    Unk_3fd7a0_Self* self = static_cast<Unk_3fd7a0_Self*>(a0);
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_28));
-    u32 v0;
-    if (self->field_b8 != 0) {
-        Unk_3fd7a0_Self_50* p0 = self->field_50;
-        Unk_3fd7a0_Self_b0* p1 = self->field_b0;
-        nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(p0->field_1e0));
-        Unk_3fd7a0_Self_b0* p2 = self->field_b0;
-        if (p2 != nullptr) {
-            Unk_3fd7a0_Self_b0* p3 = p2->field_0;
-            if (p3 != nullptr) {
-                self->field_b0 = p3;
-            } else {
-                self->field_b0 = nullptr;
-                self->field_a8 = 0;
-            }
-            --self->field_a0;
-        }
-        Unk_3fd7a0_Self_50* p4 = self->field_50;
-        void* p5 = p1->field_8;
-        p1->field_8 = nullptr;
-        if (p5 != nullptr) {
-            Unk_3fe600(p4->field_2a0, p5);
-        }
-        Unk_3047c0(Unk_2385a38, p1);
-        nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(p0->field_1e0));
-        --self->field_b8;
-        Unk_3fcb30(self);
-        v0 = 1;
-    } else {
-        v0 = 2;
-    }
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_28));
-    return v0;
 }
 
 // 0x71003fd8c0

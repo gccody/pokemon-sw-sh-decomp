@@ -48,28 +48,6 @@ struct Unk_3f78c0_S0 {
     u8 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_3f78c0_S0, field_8, 0x8);
-struct Unk_24df328_Data_0 {
-    u64 _0[0x1];
-    u64 field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_24df328_Data_0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_24df328_Data_0, field_10, 0x10);
-struct Unk_2385a40 {
-    virtual ~Unk_2385a40();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    Unk_2385a40() {}
-};
 struct Unk_401650_Arg1 {
     virtual void vf0();
     virtual void vf1();
@@ -103,12 +81,6 @@ struct Unk_401650_Local40_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_401650_Local40_0, field_8, 0x8);
 extern "C" float powf(float, float);
-bool Unk_3044e0(void*);
-u32 Unk_305450(void*, u32, u32, u32, u32);
-Unk_24df328_Data_0* Unk_3045e0(s32, u64);
-void Unk_305660(s32);
-extern Unk_24df328_Data_0* Unk_24df328;
-extern u32 Unk_2385a38;
 extern bool Unk_24df358 __attribute__((visibility("hidden")));
 u32 Unk_3fb2c0(void*);
 u32 Unk_403820(void*, void*, u64, u64, bool);
@@ -229,39 +201,6 @@ u32 Unk_3f78c0(void* a0, s16 a1, void* a2) {
     Unk_3f78c0_S0* p0 = reinterpret_cast<Unk_3f78c0_S0*>(reinterpret_cast<u8*>(self) + static_cast<u64>(v0 >> 3));
     p0->field_8 = 1 << (v0 & 7) | p0->field_8;
     return 1;
-}
-
-// 0x71003f7e40
-Unk_24df328_Data_0* Unk_3f7e40(u64 a0) {
-    if (!Unk_3044e0(reinterpret_cast<void*>(a0))) {
-        return nullptr;
-    }
-    if (Unk_24df328 != nullptr) {
-        return Unk_24df328;
-    }
-    u32 v0 = Unk_2385a38;
-    Unk_24df358 = false;
-    u32 v1;
-    if (v0 == static_cast<u32>(-1)) {
-        u32 r0 = Unk_305450(nullptr, *reinterpret_cast<u32*>(a0), 0x20, 1, 0);
-        Unk_2385a38 = r0;
-        if (r0 == static_cast<u32>(-1)) {
-            return nullptr;
-        }
-        v1 = r0;
-    } else {
-        v1 = v0;
-    }
-    Unk_24df328_Data_0* r1 = Unk_3045e0(v1, 0x18);
-    if (r1 != nullptr) {
-        r1->field_10 = 0;
-        new (r1) Unk_2385a40;
-        r1->field_8 = 0;
-        Unk_24df328 = r1;
-        return r1;
-    }
-    Unk_305660(Unk_2385a38);
-    return Unk_24df328;
 }
 
 // 0x7100401650
