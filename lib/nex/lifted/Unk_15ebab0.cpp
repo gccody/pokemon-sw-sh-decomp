@@ -644,47 +644,6 @@ struct Unk_15fce10_S1 {
     Unk_15fce10_S2* field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_15fce10_S1, field_10, 0x10);
-struct Unk_2451a60 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_2451a60(u64, u32, u32, u64, u32);
-    Unk_2451a60() {}
-    u32 field_8;
-    u8 field_c;
-    u8 _d[0x33];
-    u8 field_40;
-    u8 _41[0x1f];
-    u8 field_60;
-    u8 _61[0xf];
-    u16 field_70;
-    u8 _72[0x32];
-    u8 field_a4;
-    u8 _a5[0x14b];
-    u64 field_1f0;
-};
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_a4, 0xa4);
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_1f0, 0x1f0);
-struct Unk_15fd760_Local58 {
-    u64 _0[0x3];
-};
-struct Unk_15fd760_Arg1 {
-    u64 _0[0x6];
-    u8 field_30;
-};
-PKMN_OFFSET_ASSERT(Unk_15fd760_Arg1, field_30, 0x30);
-struct Unk_15fd760_Self {
-    u8 _0[0x1eb];
-    u8 field_1eb;
-};
-PKMN_OFFSET_ASSERT(Unk_15fd760_Self, field_1eb, 0x1eb);
-struct Unk_2452778 {
-    Unk_2452778(u64, u32, u32, u64, u32);
-};
 struct Unk_15fde50_S1;
 struct Unk_15fde50_S2 {
     u64 _0[0xf];
@@ -1286,15 +1245,6 @@ PKMN_OFFSET_ASSERT(Unk_1610370_Self_138, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1610370_Self_138, field_c, 0xc);
 struct Unk_1610770_Self_138;
 struct Unk_1610770_Self_1f0;
-struct Unk_1610770_Self {
-    u64 _0[0x27];
-    Unk_1610770_Self_138* field_138;
-    u8 field_140[0xb0];
-    Unk_1610770_Self_1f0* field_1f0;
-};
-PKMN_OFFSET_ASSERT(Unk_1610770_Self, field_138, 0x138);
-PKMN_OFFSET_ASSERT(Unk_1610770_Self, field_140, 0x140);
-PKMN_OFFSET_ASSERT(Unk_1610770_Self, field_1f0, 0x1f0);
 struct Unk_1610770_Self_1f0 {
     virtual void vf0();
     virtual void vf1();
@@ -1700,8 +1650,6 @@ void Unk_160b010(void*);
 void Unk_15f6c50(void*);
 void Unk_1611470(void*, Unk_1611470_Node*);
 void Unk_15d4b50(void*, Unk_15d4b50_Node*);
-Unk_2451a60* Unk_15bbf80(u64, u32);
-Unk_15fd760_Local58 Unk_15fafa0(void*, Unk_2451a60*);
 extern u8 Unk_244fa11;
 extern "C" void* memcpy(void*, const void*, unsigned long);
 u8 Unk_15ea560(void*, u64, u64);
@@ -2199,46 +2147,6 @@ u64 Unk_15fce10(void* a0) {
     return v2;
 }
 
-// 0x71015fd760
-void Unk_15fd760(void* a0, void* a1, u16 a2, u8 a3) {
-    Unk_15fd760_Self* self = static_cast<Unk_15fd760_Self*>(a0);
-    Unk_15fd760_Arg1* p1_ = static_cast<Unk_15fd760_Arg1*>(a1);
-    Unk_2451a60* p0;
-    if (!(p1_->field_30 & 4)) {
-        Unk_2451a60* r0 = static_cast<Unk_2451a60*>(Unk_15b6dc0(0x238));
-        if (r0 != nullptr) {
-            new (r0) Unk_2451a60(reinterpret_cast<u64>(self), 2, 0x2000, reinterpret_cast<u64>(p1_), 0);
-            p0 = r0;
-        } else {
-            p0 = nullptr;
-        }
-    } else {
-        Unk_2451a60* r1 = Unk_15bbf80(0x238, 0);
-        if (r1 == nullptr) {
-            return;
-        }
-        new (r1) Unk_2452778(reinterpret_cast<u64>(self), 2, 0x2000, reinterpret_cast<u64>(p1_), 0);
-        if (r1->field_60 & 0x40 && r1->field_1f0 == 0) {
-            r1->vf1();
-            return;
-        }
-        p0 = r1;
-    }
-    p0->field_40 = self->field_1eb;
-    p0->field_70 = a2;
-    p0->field_a4 = a3;
-    Unk_15fd760_Local58 l0 = Unk_15fafa0(self, p0);
-    u32 v0 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p0->field_8), -1);
-    if (v0 != 0) {
-        return;
-    }
-    if (p0->field_c != 0) {
-        return;
-    }
-    p0->field_c = 1;
-    p0->vf1();
-}
-
 // 0x71015fff90
 u64 Unk_15fff90(void* a0, void* a1) {
     Unk_15fff90_Self* self = static_cast<Unk_15fff90_Self*>(a0);
@@ -2659,29 +2567,6 @@ void Unk_1610370(void* a0) {
         if (v0 == 0 && p0->field_c == 0) {
             p0->field_c = 1;
             p0->vf1();
-        }
-    }
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_140)->~InetAddress();
-    new (self) Unk_244dc08;
-    Unk_15b6e10(self);
-}
-
-// 0x7101610770
-void Unk_1610770(void* a0) {
-    Unk_1610770_Self* self = static_cast<Unk_1610770_Self*>(a0);
-    new (self) Unk_2451a60;
-    Unk_1610770_Self_1f0* p0 = self->field_1f0;
-    if (p0 != nullptr) {
-        p0->vf1();
-        self->field_1f0 = nullptr;
-    }
-    new (self) Unk_2451a00;
-    Unk_1610770_Self_138* p1 = self->field_138;
-    if (p1 != nullptr) {
-        u32 v0 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p1->field_8), -1);
-        if (v0 == 0 && p1->field_c == 0) {
-            p1->field_c = 1;
-            p1->vf1();
         }
     }
     reinterpret_cast<nn::nex::InetAddress*>(self->field_140)->~InetAddress();
