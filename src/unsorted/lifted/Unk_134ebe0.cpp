@@ -58,11 +58,11 @@ template <u32 N>
 struct Unk_Stride {
     u8 _0[N];
 };
-struct Unk_76f440;
+struct Unk_23a7aa8;
 struct Unk_134ebe0_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_76f440* vf2(u64, u64);
+    virtual Unk_23a7aa8* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -85,21 +85,21 @@ struct Unk_134ebe0_Self_8 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_76f440 {
-    Unk_76f440(Unk_239a418_Allocator*, u32, u32, void*);
+struct Unk_23a7aa8 {
+    Unk_23a7aa8(Unk_239a418_Allocator*, u32, u32, void*);
     u64 _0[0x1];
     Unk_134ebe0_Self_8* field_8;
-    Unk_76f440* field_10;
+    Unk_23a7aa8* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_76f440, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_48, 0x48);
 struct Unk_134ebe0_Result_48 {
     virtual void vf0();
     virtual void vf1();
@@ -148,14 +148,14 @@ struct Unk_2771620_Scope {
 void Unk_134ebe0(void* a0) {
     Unk_134ebe0_Self* self = static_cast<Unk_134ebe0_Self*>(a0);
     Unk_134ebe0_Self_8* p0 = self->field_8;
-    Unk_76f440* r0;
+    Unk_23a7aa8* r0;
     {
         Unk_2771620_Scope s0(p0);
         r0 = p0->vf2(0xb8, 8);
         if (r0 == nullptr) {
             p0->vf23();
         }
-        new (r0) Unk_76f440(reinterpret_cast<Unk_239a418_Allocator*>(p0), 0, 0, nullptr);
+        new (r0) Unk_23a7aa8(reinterpret_cast<Unk_239a418_Allocator*>(p0), 0, 0, nullptr);
         r0->field_8 = p0;
         r0->field_10 = r0;
         r0->field_18 = 0xb8;

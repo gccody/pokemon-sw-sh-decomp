@@ -2,19 +2,17 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <memory>
 #include <vector>
 #include "unsorted/Unk_2771620.h"
 
-void Unk_5b5590(u64, void*);
-struct alignas(8) Unk_5b5350_E1 {
-    u8 _0[0x20];
-};
-struct Unk_5b5350_E1_Allocator : Unk_2771620_Allocator<Unk_5b5350_E1> {
-    template <class U>
-    void destroy(U* p) {
-        Unk_5b5590(reinterpret_cast<u64>(this), p);
-    }
-};
+#include "unsorted/Unk_23f4660.h"
+
+class Unk_5b8120;
+using Unk_5b5350_E1 = std::unique_ptr<Unk_5b8120, Unk_23f4660_Deleter>;
+template <>
+template <>
+void Unk_2771620_Allocator<Unk_5b5350_E1>::destroy<Unk_5b5350_E1>(Unk_5b5350_E1*);
 struct Unk_5b5350_Self_40;
 struct Unk_5b5350_Self_60;
 struct Unk_5b5350_Self_80;
@@ -36,7 +34,7 @@ struct Unk_5b57a0 {
     Unk_5b5350_Self_a8* field_a8;
     u8 _b0[0x10];
     union {
-        std::vector<Unk_5b5350_E1, Unk_5b5350_E1_Allocator> field_c0;
+        std::vector<Unk_5b5350_E1, Unk_2771620_Allocator<Unk_5b5350_E1>> field_c0;
     };
     void* field_f0;
     u8 field_f8[0x50];
@@ -120,7 +118,6 @@ struct Unk_5b5350_Self_40 {
 };
 PKMN_OFFSET_ASSERT(Unk_5b5350_Self_40, field_48, 0x48);
 void Unk_5b54c0(void*, void*);
-void Unk_5b5590(u64, void*);
 struct alignas(8) Unk_5b5350_E0 {
     ~Unk_5b5350_E0() {
         Unk_5b5350_Self_90* p8 = reinterpret_cast<Unk_5b5350_Self_90*>(this + 1);

@@ -55,10 +55,6 @@ bool Unk_5b6eb0(void* motion) {
 }
 
 // 0x71005b6f20: the moves' growth (the constructor, 0x71005b57a0, adds them).
-// NON_MATCHING: inlining. The original keeps the element's destroy
-// (0x71005b5590: the move's destructor and its deleter) out of line, here
-// and in the motion object's destructor, and inlines ~__split_buffer; clang
-// inlines the destroy into ~__split_buffer and keeps that out of line.
 template void Unk_5b57a0::Vector<Unk_5b8120>::__push_back_slow_path<Unk_5b57a0::Ptr<Unk_5b8120>>(
     Unk_5b57a0::Ptr<Unk_5b8120>&& move);
 
@@ -66,3 +62,10 @@ template void Unk_5b57a0::Vector<Unk_5b8120>::__push_back_slow_path<Unk_5b57a0::
 // them).
 template void Unk_5b57a0::Vector<Unk_5b57a0>::__push_back_slow_path<Unk_5b57a0::Ptr<Unk_5b57a0>>(
     Unk_5b57a0::Ptr<Unk_5b57a0>&& child);
+
+// 0x71005b5fe0: room for the moves (the constructor).
+template void Unk_5b57a0::Vector<Unk_5b8120>::reserve(size_type);
+
+// 0x71005b5590: a move's destruction, the allocator's.
+template void Unk_2771620_Allocator<Unk_5b57a0::Ptr<Unk_5b8120>>::destroy<
+    Unk_5b57a0::Ptr<Unk_5b8120>>(Unk_5b57a0::Ptr<Unk_5b8120>*);

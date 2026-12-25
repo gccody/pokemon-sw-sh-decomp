@@ -38,49 +38,6 @@ PKMN_OFFSET_ASSERT(Unk_23b7ea8, field_a, 0xa);
 PKMN_OFFSET_ASSERT(Unk_23b7ea8, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_23b7ea8, field_e, 0xe);
 PKMN_OFFSET_ASSERT(Unk_23b7ea8, field_10, 0x10);
-struct Unk_892390_Arg1 {
-    u64 _0[0x1];
-    u16 field_8;
-    u8 field_a;
-    u8 _b[0x1];
-    u16 field_c;
-    u8 field_e;
-    u8 _f[0x1];
-    u8 field_10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_892390_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_892390_Arg1, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_892390_Arg1, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_892390_Arg1, field_e, 0xe);
-PKMN_OFFSET_ASSERT(Unk_892390_Arg1, field_10, 0x10);
-struct Unk_892400_Self {
-    u64 _0[0x1];
-    u16 field_8;
-    u16 field_a;
-    u16 field_c;
-    u16 field_e;
-    u8 field_10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_892400_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_892400_Self, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_892400_Self, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_892400_Self, field_e, 0xe);
-PKMN_OFFSET_ASSERT(Unk_892400_Self, field_10, 0x10);
-struct Unk_892400_Arg1 {
-    u64 _0[0x1];
-    u16 field_8;
-    u8 field_a;
-    u8 _b[0x1];
-    u16 field_c;
-    u8 field_e;
-    u8 _f[0x1];
-    u8 field_10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_892400_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_892400_Arg1, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_892400_Arg1, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_892400_Arg1, field_e, 0xe);
-PKMN_OFFSET_ASSERT(Unk_892400_Arg1, field_10, 0x10);
 struct Unk_892460_Self {
     u64 _0[0x1];
     u16 field_8;
@@ -315,37 +272,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-
-// 0x7100892390
-Unk_23b7ea8::Unk_23b7ea8(void* a0) {
-    Unk_892390_Arg1* p1_ = static_cast<Unk_892390_Arg1*>(a0);
-    u16 v0 = p1_->field_c;
-    u16 v1 = p1_->field_8;
-    u8 v2 = p1_->field_e;
-    u8 v3 = p1_->field_a;
-    void* p0 = p1_->field_10;
-    field_8 = v1;
-    field_e = v2;
-    field_a = v3;
-    field_c = v0;
-    memcpy(field_10, static_cast<const void*>(p0), static_cast<u64>(v0));
-}
-
-// 0x7100892400
-void Unk_892400(Unk_23b7ea8* a0, const Unk_23b7ea8* a1) {
-    Unk_892400_Self* self = reinterpret_cast<Unk_892400_Self*>(a0);
-    Unk_892400_Arg1* p1_ = reinterpret_cast<Unk_892400_Arg1*>(const_cast<Unk_23b7ea8*>(a1));
-    u16 v0 = p1_->field_c;
-    u16 v1 = p1_->field_8;
-    void* p0 = p1_->field_10;
-    u8 v2 = p1_->field_e;
-    u8 v3 = p1_->field_a;
-    self->field_8 = v1;
-    self->field_e = v2;
-    self->field_a = v3;
-    self->field_c = v0;
-    memcpy(self->field_10, static_cast<const void*>(p0), static_cast<u64>(v0));
-}
 
 // 0x7100892460
 void Unk_892460(Unk_23b7ea8* a0, const u8* a1) {

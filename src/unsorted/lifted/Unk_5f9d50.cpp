@@ -11,7 +11,6 @@ struct Unk_1788310_State;
 struct Unk_17883c0_State;
 struct Unk_1789530_Slot;
 struct Unk_1789940_Pool;
-struct Unk_178e4c0;
 struct Unk_178f700_Info;
 struct Unk_178f8d0;
 struct Unk_178f910;
@@ -146,38 +145,6 @@ struct Unk_5f9d50_Self_98 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5f9d50_Self_98, field_48, 0x48);
-struct Unk_5fad50_Self {
-    u64 _0[0x1];
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-    u32 field_30;
-    u8 _34[0x4];
-    u64 field_38;
-    u32 field_40;
-    u8 _44[0xc];
-    u32 field_50;
-    u8 _54[0x4];
-    u8 field_58[0x78];
-    u64 field_d0;
-    u64 field_d8;
-    u32 field_e0;
-};
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_d0, 0xd0);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_d8, 0xd8);
-PKMN_OFFSET_ASSERT(Unk_5fad50_Self, field_e0, 0xe0);
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -187,24 +154,6 @@ struct Unk_236d378 {
     virtual void vf0();
     virtual void vf1();
     Unk_236d378() {}
-};
-struct Unk_239b248_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    u8 _8[0x40];
-};
-struct Unk_239b248_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-};
-struct Unk_239b248 : Unk_239b248_0, Unk_239b248_48 {
-    void vf0();
-    Unk_239b248() {}
 };
 struct Unk_5fe3d0_Result1;
 struct Unk_5fe3d0_Arg1 {
@@ -574,7 +523,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_178e4c0_set(Unk_178e4c0*);
 extern u32 Unk_2771620;
 namespace nn {
 namespace os {
@@ -665,39 +613,6 @@ Unk_239b1f8::~Unk_239b1f8() {
         field_98 = nullptr;
     }
     Unk_1789930_update(reinterpret_cast<u64>(field_50));
-}
-
-// 0x71005fad50
-void Unk_5fad50(void* a0, u32 a1) {
-    Unk_5fad50_Self* self = static_cast<Unk_5fad50_Self*>(a0);
-    self->field_38 = 0;
-    new (self) Unk_236d378;
-    self->field_40 = 0;
-    self->field_30 = 0;
-    self->field_20 = 0;
-    self->field_28 = 0;
-    self->field_10 = 0;
-    self->field_18 = 0;
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v2;
-    if (r0 != nullptr) {
-        u64 v0 = r0->field_80;
-        if (v0 != 0) {
-            u64 v1 = reinterpret_cast<u64*>(reinterpret_cast<u8*>(r0) - 0x8)[v0];
-            v2 = v1;
-        } else {
-            v2 = 0;
-        }
-    } else {
-        v2 = 0;
-    }
-    self->field_50 = 0;
-    self->field_8 = v2;
-    new (self) Unk_239b248;
-    Unk_178e4c0_set(reinterpret_cast<Unk_178e4c0*>(self->field_58));
-    self->field_d0 = static_cast<u64>(-1);
-    self->field_d8 = 0;
-    self->field_e0 = a1;
 }
 
 // 0x71005fe3d0

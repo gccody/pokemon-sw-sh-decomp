@@ -12,13 +12,13 @@
 
 // What 0x710076f440 constructs (game/unk_761f70): the object a list entry is
 // read into.
-class Unk_76f440 : public Unk_239a418 {
+class Unk_23a7aa8 : public Unk_239a418 {
 public:
-    explicit Unk_76f440(Unk_239a418_Allocator* allocator);
+    explicit Unk_23a7aa8(Unk_239a418_Allocator* allocator);
 
     u8 _60[0x58];
 };
-PKMN_SIZE_ASSERT(Unk_76f440, 0xb8);
+PKMN_SIZE_ASSERT(Unk_23a7aa8, 0xb8);
 
 // A job of the table.
 struct Unk_2432938_Job {
@@ -80,7 +80,7 @@ public:
     void Unk_1373760(s32 job, u8 value);
     void Unk_1373770(s32 list, void* const& object);
     bool Unk_13737c0(s32 list, void* const& object);
-    Unk_239a418_Ref<Unk_76f440> Unk_1373860(s32 list, s32 index, Unk_239a418_Allocator* allocator);
+    Unk_239a418_Ref<Unk_23a7aa8> Unk_1373860(s32 list, s32 index, Unk_239a418_Allocator* allocator);
     void Unk_1373970(s32 list, s32 index, void* const& object);
     s32 Unk_13739c0();   // the first empty list, 0 if none is
     bool Unk_1373cb0();  // whether a list is empty

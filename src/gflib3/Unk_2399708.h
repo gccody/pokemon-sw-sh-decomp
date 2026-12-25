@@ -26,6 +26,8 @@ class Unk_2399708 : public Unk_2399590 {
 public:
     // 0x71005d5470 (Unk_5d5470.cpp).
     explicit Unk_2399708(void* registry);
+    // 0x71005d5560.
+    Unk_2399708(void* registry, Unk_2399708_Arg* arg, bool flag);
     // 0x71005d54c0 (Unk_5d5470.cpp).
     Unk_2399708(Unk_2399708_Arg* arg, bool flag);
 
