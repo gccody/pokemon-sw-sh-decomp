@@ -163,7 +163,8 @@ void Unk_3328b0(void (*callback)(void*));
 u32 Unk_31b580(Unk_24bb9a0_T* self, u32 id);
 void Unk_31b860(Unk_24bb9a0_T* self, u32 id);
 void Unk_31b7b0(Unk_24bb9a0_T* self, u32 id, void* data);
-void Unk_30be30(Unk_305720_Ctx* self, u16 a1);
+struct Unk_30be30_Self;
+void Unk_30be30(Unk_30be30_Self* self, u32 a1);
 void Unk_309250(Unk_305720_Obj* self, void* a1, int a2);
 void Unk_309390(Unk_305720_Obj* self, void* a1);
 void Unk_309480(Unk_305720_Obj* self, void* a1, bool a2);
@@ -305,7 +306,7 @@ void Unk_305830() {
             if (o->vf28(data) == 1)
                 Unk_31b7b0(&Unk_24bb9a0, ctx->field_2c, data);
         }
-        Unk_30be30(ctx, Unk_2382e78);
+        Unk_30be30(reinterpret_cast<Unk_30be30_Self*>(ctx), Unk_2382e78);
     }
 }
 
