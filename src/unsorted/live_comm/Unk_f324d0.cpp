@@ -17,9 +17,13 @@ struct Unk_eadcf0;
 struct Unk_eb8ea0;
 struct Unk_24ba5b8;
 struct Unk_f34300_Self;
+struct Unk_1049d00;
+struct Unk_f28570;
+struct Unk_e83430;
 
 extern void* Unk_24ba588;
 extern void* Unk_24ba5b8;
+extern void* Unk_27d92e8;
 
 Unk_f2a0d0_Stamp Unk_f29270(void* view);
 bool Unk_f1a140(Unk_24ba708_Data* data, u32 index);
@@ -48,6 +52,22 @@ void Unk_f33430(void* state, u32, u32);
 u32 Unk_f334f0(Unk_f2a0d0_Stamps* stamps);
 void Unk_f34300(Unk_f34300_Self* data, u64* names, s32 count);
 
+bool Unk_eb6530(void* view);
+bool Unk_eb7790(void* view);
+bool Unk_eba100(void* players);
+void Unk_eb6230(Unk_e807f0* view, u32);
+void Unk_e83430_call(const Unk_e83430* panes, void* name);
+bool Unk_f25020(void* view, u32);
+bool Unk_f26a50(void* view, u32);
+bool Unk_f28290(void* view, u32);
+void Unk_f28570_call(const Unk_f28570* view);
+void Unk_f28d40(Unk_f2a0d0_Stamps* stamps);
+void Unk_f29a20(void* view, u32);
+void Unk_f2a390(void* stamps, u32 kind, u32 mode);
+bool Unk_f344c0();
+bool Unk_1049d00_getField70(const Unk_1049d00* net);
+
+void Unk_f32ce0(void* a0);
 UNK_LOCAL void Unk_f35b60(void*, void*);
 struct Unk_f35c00;
 UNK_LOCAL void Unk_f35c00_call(Unk_f35c00*);
@@ -101,6 +121,213 @@ inline void Unk_f31870_Fail(Unk_f324d0_State* self, const Unk_f324d0_Chosen* cho
     self->field_7c = 0x2d;
 }
 
+// Goes on to where the stamp chosen is used.
+inline void Unk_f31870_Leave(Unk_f324d0_State* self) {
+    self->field_7c = 0x23;
+    Unk_e80580(self->field_88, false, true);
+    Unk_e80580(self->field_90, false, true);
+    self->field_84 = 5;
+    Unk_f324d0_Data(self)->field_60->field_0 = 3;
+}
+
+// What was chosen to do with a stamp.
+// 0x7100f2fdb0
+void Unk_f2fdb0(void* a0) {
+    Unk_f324d0_State* self = static_cast<Unk_f324d0_State*>(a0);
+    const s32 action = self->field_90->field_608;
+    if (action == -1)
+        return;
+    const Unk_f324d0_Chosen* chosen = Unk_f324d0_Data(self)->field_60;
+    switch (action) {
+        case 5:
+            self->field_7c = 1;
+            self->field_90->ShowButtons(true);
+            self->field_90->ShowArrows();
+            Unk_f280f0_set(reinterpret_cast<const Unk_f280f0*>(self->field_90), true);
+            break;
+        case 0:
+            if (Unk_f1a140(Unk_24ba708, chosen->field_8)) {
+                Unk_f31870_Fail(self, chosen);
+            } else if (Unk_f344c0()) {
+                Unk_f33060(self, 0x30b9f9570c93cea1, false, false, true);
+                self->field_7c = 6;
+                self->field_ec = 4;
+                Unk_f33430(self, 0, 1);
+            } else if (self->field_90->field_1a5c) {
+                self->field_7c = 0x1a;
+                u64 names[7] = {0x30b9f7570c93cb3b, 0x30b9f6570c93c988, 0xcbf29ce484222645,
+                                0xcbf29ce484222645, 0xcbf29ce484222645, 0xcbf29ce484222645,
+                                0xcbf29ce484222645};
+                Unk_f324d0_Data(self)->SetChoices(names, 2);
+                Unk_f33060(self, 0xc86aa8c663766d1b, true, false, true);
+            } else {
+                Unk_f324d0_Chosen* taken = Unk_f324d0_Data(self)->field_60;
+                const Unk_f2a0d0_Stamps& stamps = Unk_24ba708->field_108;
+                Unk_f2a0d0_Stamp stamp = stamps.GetShown(taken->field_8);
+                if (Unk_f31870_Keep(Unk_24ba5b8, taken, &stamp.field_58))
+                    Unk_f31870_Leave(self);
+                else
+                    Unk_f31870_Fail(self, taken);
+            }
+            break;
+        default:
+            break;
+    }
+    Unk_e80580(self->field_90, true, true);
+    self->field_90->field_608 = -1;
+}
+
+// 0x7100f2e880
+void Unk_f2e880(void* a0) {
+    Unk_f324d0_State* self = static_cast<Unk_f324d0_State*>(a0);
+    bool ready = !Unk_eb6530(self->field_90);
+    ready &= !Unk_eb6530(self->field_88);
+    ready &= Unk_f28290(self->field_90, self->field_80);
+    ready &= Unk_f25020(self->field_88, self->field_80);
+    ready &= Unk_f26a50(self->field_b8, 1);
+    ready &= !Unk_eb6530(self->field_98);
+    ready &= Unk_f26a50(self->field_b8, 3);
+    ready &= !Unk_eb6530(self->field_a0);
+    ready &= !Unk_eb6530(self->field_b8);
+    ready &= Unk_f26a50(self->field_b8, 0);
+    ready &= Unk_f25020(self->field_88, 0);
+    ready &= Unk_eb7790(self->field_b0);
+    if (!ready)
+        return;
+    const void* net = Unk_27d92e8;
+    if (Unk_f324d0_Data(self)->field_60->IsPicked()) {
+        Unk_f32ce0(self);
+        return;
+    }
+    if (Unk_1049d00_getField70(static_cast<const Unk_1049d00*>(net))) {
+        self->field_7c = 0x29;
+        Unk_f33060(self, 0x9c1700574e39b32f, false, true, true);
+        Unk_f33430(self, 0, 1);
+        return;
+    }
+    if (self->field_c0->field_b40 != nullptr && Unk_eba100(self->field_c0->field_b40)) {
+        self->field_7c = 1;
+        self->field_80 = 0;
+        Unk_ViewE807f0(self->field_88, false);
+        Unk_e80580(self->field_88, true, true);
+        Unk_e80580(self->field_90, true, true);
+        self->field_88->ShowList();
+        Unk_f29990(self->field_90, 0);
+        Unk_f248d0_set(reinterpret_cast<const Unk_f248d0*>(self->field_88), true);
+        Unk_f280f0_set(reinterpret_cast<const Unk_f280f0*>(self->field_90), false);
+        self->field_88->ShowButtons(true);
+        self->field_88->ShowArrows();
+        if (!self->field_88->field_621)
+            Unk_e833a0(&self->field_88->field_100, "anime_L_menu_02_passive");
+    } else {
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_c0), 0);
+        Unk_ViewE807f0(self->field_c0, false);
+        self->field_7c = 0x2e;
+    }
+}
+
+// Counts the stamps there are, for the page that shows them all.
+inline void Unk_f30220_ShowAll(Unk_f2a0d0_Stamps* stamps) {
+    stamps->field_119e8 = 8;
+    stamps->field_119e4 = 0;
+    for (u64 i = 0; i < Unk_f2a0d0_Stamps::kPage; i++)
+        if (!stamps->field_0[0][i].IsEmpty())
+            stamps->field_119e4++;
+}
+
+// Selects the stamps that were marked (as 0x7100f28d40).
+inline void Unk_f30220_SelectMarked(Unk_f2a0d0_Stamps* stamps) {
+    u32 count = 0;
+    for (u64 i = 0; i < Unk_f2a0d0_Stamps::kPage; i++) {
+        const Unk_f2a0d0_Stamp& stamp = stamps->field_0[0][i];
+        if (stamp.field_50 != 0 && !stamp.IsEmpty()) {
+            stamps->field_0[2][count] = stamp;
+            count++;
+        }
+    }
+    stamps->field_119e4 = count;
+    if (count != 0)
+        stamps->field_119e8 = 0;
+}
+
+// The kind of stamps to show was chosen.
+// 0x7100f30220
+void Unk_f30220(void* a0) {
+    Unk_f324d0_State* self = static_cast<Unk_f324d0_State*>(a0);
+    if (!Unk_eb8c60(reinterpret_cast<u64>(self->field_a8)))
+        return;
+    Unk_f2a0d0_Stamps* stamps = &Unk_24ba708->field_108;
+    const u32 answer = Unk_eb8ea0_get(reinterpret_cast<const Unk_eb8ea0*>(self->field_a8));
+    const u32 mode = stamps->field_119e8;
+    bool shown = true;
+    switch (self->field_d0[answer]) {
+        case 0:
+            Unk_f30220_SelectMarked(&Unk_24ba708->field_108);
+            shown = false;
+            break;
+        case 1:
+            Unk_f2a390(stamps, 5, 1);
+            shown = false;
+            break;
+        case 2:
+            Unk_f2a390(stamps, 2, 2);
+            shown = false;
+            break;
+        case 3:
+            Unk_f2a390(stamps, 3, 3);
+            shown = false;
+            break;
+        case 4:
+            Unk_f2a390(stamps, 4, 4);
+            shown = false;
+            break;
+        case 5:
+            Unk_f2a390(stamps, 1, 5);
+            shown = false;
+            break;
+        case 7:
+            Unk_f30220_ShowAll(stamps);
+            break;
+        default:
+            break;
+    }
+    // Shows the stamps of the kind chosen, or says there are none.
+    const auto show = [&](bool shown) {
+        if (stamps->field_119e4 != 0) {
+            if (mode != stamps->field_119e8) {
+                Unk_f29a20(self->field_90, 0);
+                Unk_f28580(self->field_90, -1);
+                self->field_88->ShowArrows();
+                Unk_f28570_call(reinterpret_cast<const Unk_f28570*>(self->field_90));
+                self->field_7c = 0x2f;
+            }
+        } else if (!shown) {
+            Unk_f33060(self, 0xf8877e581d918bda, false, false, false);
+            self->field_7c = 2;
+            if (stamps->field_119e8 == 8)
+                Unk_f30220_ShowAll(stamps);
+            else
+                Unk_f28d40(stamps);
+            return;
+        }
+        if (self->field_7c != 0x2f)
+            self->field_7c = 1;
+        Unk_eb8a30(self->field_a8, 1);
+        self->field_88->ShowButtons(true);
+        Unk_e80580(self->field_88, true, true);
+        if (self->field_80 != 0) {
+            Unk_f29990(self->field_90, 1);
+            Unk_f280f0_set(reinterpret_cast<const Unk_f280f0*>(self->field_90), true);
+        } else {
+            self->field_88->ShowList();
+            Unk_f248d0_set(reinterpret_cast<const Unk_f248d0*>(self->field_88), true);
+        }
+        Unk_ViewE807f0(self->field_88, false);
+    };
+    show(shown);
+    self->field_88->ShowMode();
+}
+
 // 0x7100f31870
 void Unk_f31870(void* a0) {
     Unk_f324d0_State* self = static_cast<Unk_f324d0_State*>(a0);
@@ -119,11 +346,7 @@ void Unk_f31870(void* a0) {
             Unk_f31870_Fail(self, chosen);
             return;
         }
-        self->field_7c = 0x23;
-        Unk_e80580(self->field_88, false, true);
-        Unk_e80580(self->field_90, false, true);
-        self->field_84 = 5;
-        Unk_f324d0_Data(self)->field_60->field_0 = 3;
+        Unk_f31870_Leave(self);
     } else if (answer == 1) {
         self->field_7c = 1;
         Unk_eb8a30(self->field_a8, 1);

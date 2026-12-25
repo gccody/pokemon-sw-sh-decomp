@@ -9,6 +9,7 @@
 
 struct Unk_14aaec0_Parts;
 struct Unk_14e1b40_Self;
+struct Unk_e83430;
 struct Unk_f248d0;
 struct Unk_f280f0;
 
@@ -20,6 +21,7 @@ extern Unk_24ba708_Data* Unk_24ba708;
 
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_e833a0(Unk_23f4760* view, const char* name);
+void Unk_e83430_call(const Unk_e83430* panes, void* name);
 void Unk_e83c60(u64 view, void* found);
 void Unk_14e1b40(Unk_14e1b40_Self* list);
 void Unk_14e6550(u64 list, void* position, bool, bool);
@@ -36,12 +38,15 @@ struct Unk_f345f0_Found {
 
 // The stamp chosen, and its record.
 struct Unk_f324d0_Chosen {
+    // Whether it's a record that was picked (field_4 is 3).
+    bool IsPicked() const { return field_4 == 3 && field_18 != -1 && field_1c != -1; }
+
     u32 field_0;
-    u32 field_4;
+    s32 field_4;
     s32 field_8;
     Unk_239a418_Ref<Unk_239a418> field_10;
-    u32 field_18;
-    u32 field_1c;
+    s32 field_18;
+    s32 field_1c;
     Unk_b2f890_Optional<Unk_b2f890_Message> field_20;
 };
 PKMN_OFFSET_ASSERT(Unk_f324d0_Chosen, field_10, 0x10);
@@ -53,10 +58,24 @@ public:
     static const Unk_239a418_Type* Unk_GetType();
 
     Unk_f324d0_Chosen* field_60;
+    // Shows these names of choices (as 0x7100f34300).
+    void SetChoices(u64* names, s32 count) {
+        field_d0 = true;
+        for (s32 i = 0; i < 7; ++i) {
+            if (i < count) {
+                Unk_67d450(field_110, &names[i], field_d8[i]);
+                field_98[i] = field_d8[i];
+            } else {
+                field_98[i] = nullptr;
+            }
+        }
+    }
+
     u8 _68[0x98 - 0x68];
     Unk_239a418* field_98[7];
     bool field_d0;
-    u8 _d1[0x118 - 0xd1];
+    Unk_239a418* field_d8[7];
+    Unk_239a418* field_110;
     u8 field_118[8];
 };
 PKMN_OFFSET_ASSERT(Unk_23fbb10, field_60, 0x60);
@@ -129,6 +148,14 @@ public:
         Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(field_618));
         Unk_14e1a30(reinterpret_cast<u64>(field_618), false);
     }
+    // Shows the parts of the stamps' mode.
+    void ShowMode() {
+        u64 name = 0xc09cd1f9459eed5a;
+        const u32 mode = Unk_24ba708->field_108.field_119e8;
+        Unk_23f4760* panes = &field_100;
+        Unk_e83430_call(reinterpret_cast<const Unk_e83430*>(panes), &name);
+        Unk_e83930(panes, name, static_cast<f32>(mode != 8));
+    }
     // No new stamps any more.
     void HideNew() {
         if (field_620) {
@@ -177,9 +204,12 @@ public:
         Unk_14e1a00(field_1a78, stamps.field_119e4 != 0);
     }
 
-    u8 _5cc[0x1a58 - 0x5cc];
-    u32 field_1a58;
-    u8 _1a5c[0x1a70 - 0x1a5c];
+    u8 _5cc[0x608 - 0x5cc];
+    // What was chosen to do with the stamp, or -1.
+    s32 field_608;
+    u32 _60c[(0x1a5c - 0x60c) / 4];
+    bool field_1a5c;
+    u8 _1a5d[0x1a70 - 0x1a5d];
     void* field_1a70;
     void* field_1a78;
     void* field_1a80;
@@ -188,7 +218,17 @@ public:
     void* field_1a98;
     void* field_1aa0;
 };
+PKMN_OFFSET_ASSERT(Unk_23fc690, field_608, 0x608);
+PKMN_OFFSET_ASSERT(Unk_23fc690, field_1a5c, 0x1a5c);
 PKMN_OFFSET_ASSERT(Unk_23fc690, field_1a70, 0x1a70);
+
+// The view of the players that a step opens.
+class Unk_f324d0_PlayersView : public Unk_23f4660 {
+public:
+    u8 _5cc[0xb40 - 0x5cc];
+    void* field_b40;
+};
+PKMN_OFFSET_ASSERT(Unk_f324d0_PlayersView, field_b40, 0xb40);
 
 class Unk_f324d0_State : public Unk_23f43c8 {
 public:
@@ -198,12 +238,19 @@ public:
     u32 field_84;
     Unk_23fbd40* field_88;
     Unk_23fc690* field_90;
-    u8 _98[0xa8 - 0x98];
+    Unk_23f4660* field_98;
+    Unk_23f4660* field_a0;
     Unk_23f6218* field_a8;
-    u8 _b0[0xcc - 0xb0];
+    Unk_23f6118* field_b0;
+    Unk_23f4660* field_b8;
+    Unk_f324d0_PlayersView* field_c0;
+    u8 _c8[0xcc - 0xc8];
     u32 field_cc;
     u32 field_d0[7];
+    u32 field_ec;
 };
+PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_cc, 0xcc);
+PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_ec, 0xec);
 PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_7c, 0x7c);
 PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_d0, 0xd0);

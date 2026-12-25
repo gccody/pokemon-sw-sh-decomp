@@ -4,11 +4,13 @@
 // stamp. Placeholder names: rename once the class is known.
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
+#include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_24450e8.h"
 #include "unsorted/Unk_e83e60.h"
 #include "unsorted/Unk_e84250_Node.h"
 #include "unsorted/live_comm/Unk_f36040_List.h"
 #include "unsorted/live_comm/Unk_f38cc0.h"
+#include "unsorted/stamps/Unk_f2a0d0.h"
 
 struct Unk_14aaec0_Parts;
 class Unk_14b2b20_Part;
@@ -103,6 +105,17 @@ PKMN_OFFSET_ASSERT(Unk_f278d0_Choices, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_f278d0_Choices, field_160, 0x160);
 PKMN_OFFSET_ASSERT(Unk_f278d0_Choices, field_490, 0x490);
 
+struct Unk_f278d0_Rows {
+    u64 field_0;
+    u32 field_8;
+};
+
+struct Unk_f278d0_Mark {
+    u8 _0[0x170];
+    bool field_170;
+};
+PKMN_OFFSET_ASSERT(Unk_f278d0_Mark, field_170, 0x170);
+
 struct Unk_f278d0_Self {
     Unk_f278d0_Choices* GetChoices(u64 key) {
         if (field_4c0 == nullptr ||
@@ -124,15 +137,38 @@ struct Unk_f278d0_Self {
     Unk_239a418_Ref<Unk_f38cc0_Parts> field_2b0;
     u8 _2b8[0x4c0 - 0x2b8];
     Unk_24450e8_Panes* field_4c0;
-    u8 _4c8[0x5d8 - 0x4c8];
+    u8 _4c8[0x5cc - 0x4c8];
+    u32 field_5cc;
+    u8 _5d0[0x5d8 - 0x5d0];
     Unk_239a418_Ref<Unk_239a418> field_5d8;
-    u8 _5e0[0x5f0 - 0x5e0];
+    // The rows, the stamp chosen and the player it's from.
+    Unk_f278d0_Rows* field_5e0;
+    u32 field_5e8;
+    u32 field_5ec;
     Unk_f36040_List* field_5f0;
-    u8 _5f8[0x710 - 0x5f8];
+    u8 _5f8[0x690 - 0x5f8];
+    // Told whether the stamp the cursor is on is one that others can have.
+    Unk_add740_Callable field_690;
     // The colours of a choice the cursor is on, and of the others.
     u8 field_710[4];
     u8 field_714[4];
+    u32 field_718[2];
+    u8 _720[0x728 - 0x720];
+    Unk_1106320_Node field_728;
+    u8 _738[0x1a58 - 0x738];
+    // The row the cursor is on.
+    u32 field_1a58;
+    u8 field_1a5c;
+    Unk_f278d0_Mark* field_1a60;
+    bool field_1a68;
 };
+PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_690, 0x690);
+PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_1a58, 0x1a58);
+PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_1a60, 0x1a60);
+PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_1a68, 0x1a68);
+PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_5cc, 0x5cc);
+PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_728, 0x728);
+PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_1a5c, 0x1a5c);
 PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_4c0, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_f278d0_Self, field_5d8, 0x5d8);
@@ -238,4 +274,175 @@ void Unk_f29bf0(void* a0, u64* names) {
     Unk_add740_Callable chosen;
     chosen.Unk_Take(self, Unk_f2c490, Unk_f2c4b0_update, Unk_f2c4c0_set, Unk_f2c4d0_set);
     choices->field_160.Assign(old, chosen);
+}
+
+struct Unk_24ba708_Data {
+    u8 _0[0x108];
+    Unk_f2a0d0_Stamps field_108;
+};
+extern Unk_24ba708_Data* Unk_24ba708;
+
+// The buttons of a row: the choices' panes.
+struct Unk_23fbf78_Button {
+    u64 field_0;
+    u8 _8[0xb8];
+    // The animations of its two marks: the cursor came, the cursor left.
+    u64 field_c0[2];
+    u64 field_d0[2];
+    u8 _e0[0x78];
+};
+PKMN_SIZE_ASSERT(Unk_23fbf78_Button, 0x158);
+extern const Unk_23fbf78_Button Unk_23fbf78[5];
+
+struct Unk_1106200;
+struct Unk_1106200_arg1;
+void Unk_1106200_set(Unk_1106200* node, const Unk_1106200_arg1* other);
+struct Unk_f29ac0_Self;
+void Unk_f29ac0(Unk_f29ac0_Self* self);
+void Unk_f29e50(void* self, u32);
+void Unk_14e39e0(void* choices, u64 pane, u32 count);
+void Unk_1500c40(u64 panes);
+
+u32 Unk_14f1f00(void* list, u32 row);
+struct Unk_e83430;
+void Unk_e83430_call(const Unk_e83430* view, void* name);
+
+inline void Unk_f2a760_Play(Unk_f278d0_Self* self, u64 name) {
+    Unk_e83430_call(reinterpret_cast<const Unk_e83430*>(self->field_100), &name);
+}
+
+// Whether one's own stamp.
+inline bool Unk_f2a760_IsOwn(const Unk_f2a0d0_Stamps& stamps, Unk_f2a0d0_Id owner) {
+    return stamps.field_11940.field_58 == owner;
+}
+
+// Shows whether the stamp the cursor is on can be had from its player.
+// 0x7100f29060
+void Unk_f29060(void* a0) {
+    Unk_f278d0_Self* self = static_cast<Unk_f278d0_Self*>(a0);
+    const Unk_f2a0d0_Stamps& stamps = Unk_24ba708->field_108;
+    const s32 index = stamps.field_119e4 - 1 - self->field_1a58;
+    const Unk_f2a0d0_Stamp stamp = stamps.GetShown(index);
+    const Unk_1106320_Node table = self->field_728.Unk_11063e0("stamp_table");
+    for (u64 i = 0; Unk_1106280(table) > i; i++) {
+        if (table.Unk_1106320(i).Unk_11063e0("stampId").Unk_11065b0(0) == stamp.field_4) {
+            const Unk_1106320_Node row = table.Unk_1106320(static_cast<u32>(i));
+            const bool shared = row.Unk_11063e0("type").Unk_11065b0(0) == 3;
+            const bool own = Unk_f2a760_IsOwn(stamps, stamp.field_58);
+            self->field_1a60->field_170 = shared && !own;
+            return;
+        }
+    }
+}
+
+// The list's cursor moved to a cell: the marks of the one it left and of this one.
+// 0x7100f2a760
+void Unk_f2a760(void* captured, void* cell, u64, void* button) {
+    const u32 at = *static_cast<const u32*>(cell);
+    const u32 chosen = *static_cast<const u32*>(button);
+    Unk_f278d0_Self* self = *static_cast<Unk_f278d0_Self**>(captured);
+    if (self->field_1a68)
+        self->field_1a68 = false;
+    if (self->field_1a58 == at)
+        return;
+    const Unk_f2a0d0_Stamps& stamps = Unk_24ba708->field_108;
+    const u32 left = Unk_14f1f00(self->field_5f0, self->field_1a58);
+    if (left != 0xffffffff) {
+        const s32 index = stamps.field_119e4 - 1 - self->field_1a58;
+        const Unk_f2a0d0_Stamp stamp = stamps.GetShown(index);
+        const u64 names[2] = {Unk_23fbf78[left].field_d0[0], Unk_23fbf78[left].field_d0[1]};
+        Unk_1106320_Node table = self->field_728.Unk_11063e0("stamp_table");
+        Unk_1106320_Node row = table.Unk_1106320(index);
+        for (u64 i = 0; Unk_1106280(table) > i; i++) {
+            if (table.Unk_1106320(i).Unk_11063e0("stampId").Unk_11065b0(0) == stamp.field_4) {
+                const Unk_1106320_Node found = table.Unk_1106320(static_cast<u32>(i));
+                Unk_1106200_set(reinterpret_cast<Unk_1106200*>(&row),
+                                reinterpret_cast<const Unk_1106200_arg1*>(&found));
+                break;
+            }
+        }
+        const Unk_1106320_Node labels = row.Unk_11063e0("tagLabel");
+        const Unk_1106320_Node filters = row.Unk_11063e0("filter");
+        for (u64 i = 0; i < 2; i++) {
+            if (Unk_1106280(labels) > i && filters.Unk_1106320(i).Unk_11065b0(0) != 5)
+                Unk_f2a760_Play(self, names[i]);
+        }
+    }
+    const s32 index = stamps.field_119e4 - 1 - at;
+    const Unk_f2a0d0_Stamp stamp = stamps.GetShown(index);
+    const u64 names[2] = {Unk_23fbf78[chosen].field_c0[0], Unk_23fbf78[chosen].field_c0[1]};
+    Unk_1106320_Node table = self->field_728.Unk_11063e0("stamp_table");
+    Unk_1106320_Node row = table.Unk_1106320(index);
+    for (u64 i = 0; Unk_1106280(table) > i; i++) {
+        if (table.Unk_1106320(i).Unk_11063e0("stampId").Unk_11065b0(0) == stamp.field_4) {
+            const Unk_1106320_Node found = table.Unk_1106320(static_cast<u32>(i));
+            Unk_1106200_set(reinterpret_cast<Unk_1106200*>(&row),
+                            reinterpret_cast<const Unk_1106200_arg1*>(&found));
+            break;
+        }
+    }
+    const Unk_1106320_Node labels = row.Unk_11063e0("tagLabel");
+    const Unk_1106320_Node filters = row.Unk_11063e0("filter");
+    for (u64 i = 0; i < 2; i++) {
+        if (Unk_1106280(labels) > i && filters.Unk_1106320(i).Unk_11065b0(0) != 5)
+            Unk_f2a760_Play(self, names[i]);
+    }
+    const bool shared = row.Unk_11063e0("type").Unk_11065b0(0) == 3;
+    const Unk_f2a0d0_Id owner = stamp.field_58;
+    const bool own = stamps.field_11940.field_58 == owner;
+    self->field_1a60->field_170 = shared && !own;
+    if (self->field_690.field_0.field_0 != nullptr) {
+        bool told = shared;
+        reinterpret_cast<void (*)(void*, bool*)>(self->field_690.field_0.field_0)(
+            self->field_690.field_20, &told);
+    }
+    self->field_1a58 = at;
+}
+
+// A stamp of the list was chosen: the choices of what to do with it, for one that's another
+// player's.
+// 0x7100f2ad70
+void Unk_f2ad70(void* captured, void* cell, u64, void* button) {
+    Unk_f278d0_Self* self = *static_cast<Unk_f278d0_Self**>(captured);
+    if (self->field_5f0->Get()->field_82) {
+        const u32 at = *static_cast<const u32*>(cell);
+        const u32 chosen = *static_cast<const u32*>(button);
+        const Unk_f2a0d0_Stamps& stamps = Unk_24ba708->field_108;
+        const u32 index = stamps.field_119e4 - 1 - at;
+        const Unk_f2a0d0_Stamp stamp = stamps.GetShown(index);
+        const u64 pane = Unk_23fbf78[chosen].field_0;
+        Unk_1106320_Node table = self->field_728.Unk_11063e0("stamp_table");
+        Unk_1106320_Node row = table.Unk_1106320(static_cast<s32>(index));
+        for (u64 i = 0; Unk_1106280(table) > i; i++) {
+            if (table.Unk_1106320(i).Unk_11063e0("stampId").Unk_11065b0(0) == stamp.field_4) {
+                const Unk_1106320_Node found = table.Unk_1106320(static_cast<u32>(i));
+                Unk_1106200_set(reinterpret_cast<Unk_1106200*>(&row),
+                                reinterpret_cast<const Unk_1106200_arg1*>(&found));
+                break;
+            }
+        }
+        if (row.Unk_11063e0("type").Unk_11065b0(0) == 3) {
+            const Unk_f2a0d0_Id owner = stamp.field_58;
+            if (!(stamps.field_11940.field_58 == owner)) {
+                self->field_5e8 = index;
+                self->field_5ec = chosen;
+                self->field_5e0->field_8 = index;
+                self->field_5cc = 2;
+                self->field_1a5c = stamp.field_c;
+                u64 names[7] = {0xcbf29ce484222645, 0xcbf29ce484222645, 0xcbf29ce484222645,
+                                0xcbf29ce484222645, 0xcbf29ce484222645, 0xcbf29ce484222645,
+                                0xcbf29ce484222645};
+                names[0] = 0xd28a57e0f0209ecb;
+                names[1] = 0xd28a5be0f020a597;
+                self->field_718[0] = 0;
+                self->field_718[1] = 5;
+                Unk_f29bf0(self, names);
+                Unk_f29e50(self, 1);
+                Unk_f29ac0(reinterpret_cast<Unk_f29ac0_Self*>(self));
+                Unk_14e39e0(self->GetChoices(0x18cd1891cbc1757a), pane, 2);
+            }
+        }
+    }
+    if (self->field_4c0 != nullptr)
+        Unk_1500c40(reinterpret_cast<u64>(self->field_4c0));
 }
