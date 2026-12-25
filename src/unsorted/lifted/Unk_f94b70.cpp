@@ -130,7 +130,8 @@ Unk_f94b70_Local48 Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100f94b70
 void Unk_f94b70(void* a0) {
@@ -177,7 +178,7 @@ void Unk_f94b70(void* a0) {
     void* p7 = self->field_118->field_100;
     l0.field_0 = reinterpret_cast<Unk_f94b70_Local48_0*>(0xa44a48640f54aee8);
     Unk_e83930(static_cast<Unk_23f4760*>(p7), *reinterpret_cast<u64*>(&l0), 0.0f);
-    Unk_eb6230(self->field_118, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_118), 2);
     if (p2 != nullptr) {
         reinterpret_cast<Unk_f94b70_Local48_0_60_48*>(&p2->field_48)->vf3();
     }

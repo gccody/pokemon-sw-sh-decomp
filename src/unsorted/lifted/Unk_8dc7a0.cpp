@@ -139,7 +139,8 @@ struct Unk_23bc530 {
 };
 void* Unk_8d3e00(void*, void*);
 void Unk_8d4d70(void*, bool);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x71008dc7a0
 void Unk_8dc7a0(void* a0) {
@@ -197,8 +198,8 @@ void Unk_8dc7a0(void* a0) {
     }
     self->field_88 = r3;
     Unk_8d4d70(r3, 1);
-    Unk_eb6230(self->field_78, 2);
-    Unk_eb6230(self->field_80, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80), 3);
 }
 
 // 0x71008ddc70

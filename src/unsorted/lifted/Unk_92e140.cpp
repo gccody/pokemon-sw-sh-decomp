@@ -29,7 +29,8 @@ struct Unk_92e2d0_Self {
     void* field_5d8;
 };
 PKMN_OFFSET_ASSERT(Unk_92e2d0_Self, field_5d8, 0x5d8);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e837c0(Unk_23f4760*, const char*);
 void Unk_14e62c0(u64, const u64&, Unk_14e62c0_Cell*, Unk_14e62c0_Cell*);
 bool Unk_14e6dd0(void*, void*);
@@ -40,13 +41,13 @@ void Unk_14e6510(void*, void*);
 // 0x710092e140
 void Unk_92e140(void* a0) {
     Unk_92e140_Self* self = static_cast<Unk_92e140_Self*>(a0);
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
     Unk_e837c0(reinterpret_cast<Unk_23f4760*>(self->field_100), "anime_out");
 }
 
 // 0x710092e170
 void Unk_92e170(u64 a0) {
-    Unk_eb6230(reinterpret_cast<void*>(a0), 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(reinterpret_cast<void*>(a0)), 3);
     Unk_e837c0(reinterpret_cast<Unk_23f4760*>(reinterpret_cast<Unk_92e170_Self*>(a0)->field_100),
                "anime_in");
 }

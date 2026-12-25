@@ -23,13 +23,13 @@ void Unk_243de40::vf7() {
     Unk_a7bb80_Views* views = Unk_StateViews(this);
     Unk_243d1c8* bg = views->Unk_a7bb80<Unk_243d1c8>("ViewBg");
     field_78 = bg;
-    Unk_eb6230(field_78, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_78), 1);
     Unk_243d958* top = views->Unk_a7bb80<Unk_243d958>("ViewTop");
     field_80 = top;
-    Unk_eb6230(field_80, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 1);
     Unk_243dc10* menu = views->Unk_a7bb80<Unk_243dc10>("ViewTopMenu");
     field_88 = menu;
-    Unk_eb6230(field_88, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 1);
     Unk_23f6118* bar = views->Unk_a7bb80<Unk_23f6118>("CommonOptionBar");
     field_90 = bar;
     Unk_eb77f0(field_90);

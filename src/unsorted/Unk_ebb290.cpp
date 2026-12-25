@@ -1,7 +1,8 @@
 // Scope: common
 #include <types.h>
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 class Unk_23f64b0 {
 public:
@@ -19,7 +20,7 @@ PKMN_OFFSET_ASSERT(Unk_23f64b0, field_b54, 0xb54);
 void Unk_23f64b0::Unk_ebb290(u32 value) {
     if (field_b4c == 2) {
         field_b50 = false;
-        Unk_eb6230(this, value);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(this), value);
     } else {
         field_b50 = true;
         field_b54 = value;

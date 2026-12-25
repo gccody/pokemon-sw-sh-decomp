@@ -96,7 +96,8 @@ struct Unk_1351510_Local48_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2431748 __attribute__((visibility("hidden")));
 namespace nn {
@@ -115,7 +116,7 @@ void Unk_13439d0(void* a0) {
     }
     self->field_5cb = 1;
     if (self->field_5cd != 0) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
         return;
     }
     Unk_13439d0_Local40 l0 = (&Unk_2431748)->Unk_5cfad0();
@@ -125,7 +126,7 @@ void Unk_13439d0(void* a0) {
         reinterpret_cast<Unk_13439d0_Local40_18_48*>(&p0->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 // 0x7101351510

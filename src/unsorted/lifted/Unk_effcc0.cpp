@@ -639,7 +639,7 @@ Unk_136b780_Result* Unk_136b780_getField60Ptr(Unk_136b780*);
 void Unk_b70440(void*, void*, void*);
 void Unk_b6fb60_set(Unk_b6fb60*, const Unk_b6fb60_arg1*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 namespace nn {
 namespace os {
@@ -739,7 +739,7 @@ void Unk_f04c60(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_78 = r1;
-    Unk_eb6230(r1, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_78), true, true);
     l0.field_0 = reinterpret_cast<Unk_f04c60_Self_70*>(0x918ca6a85eaf2748);
     l0.field_8 = reinterpret_cast<u64>("PlayerSelect");
@@ -752,7 +752,7 @@ void Unk_f04c60(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_80 = r2;
-    Unk_eb6230(r2, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r2), 1);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_80), true, true);
 }
 

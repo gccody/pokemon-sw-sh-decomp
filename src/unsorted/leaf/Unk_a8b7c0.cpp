@@ -3,18 +3,19 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100a8b7c0
 void Unk_a8b7c0_call(void* self) {
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100a8b7d0
 void Unk_a8b7d0_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 u32 Unk_eb6530(void*);
@@ -47,18 +48,18 @@ void Unk_a8b810_clearField5cc(Unk_a8b810* self) {
     self->field_5cc = 0;
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100a8c930
 void Unk_a8c930_call(void* self) {
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100a8c940
 void Unk_a8c940_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 u32 Unk_eb6530(void*);
@@ -144,18 +145,18 @@ u32 Unk_a94040_getField614(const Unk_a94040* self) {
     return self->field_614;
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100a96ad0
 void Unk_a96ad0_call(void* self) {
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100a96ae0
 void Unk_a96ae0_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 u32 Unk_eb6530(void*);

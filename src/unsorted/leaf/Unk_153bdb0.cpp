@@ -162,27 +162,28 @@ void Unk_1540800_setField5d8(Unk_1540800* self, u64 value) {
     self->field_5d8 = value;
 }
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7101542ab0
 void Unk_1542ab0_call(void* self) {
-    Unk_eb6230(self, 0);
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7101542ae0
 void Unk_1542ae0_call(void* self) {
-    Unk_eb6230(self, 1);
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7101542b60
 void Unk_1542b60_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 u32 Unk_eb6530(void*);
@@ -193,18 +194,18 @@ u32 Unk_1542b70_call(void* self) {
     return ~r0 & 1;
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7101543510
 void Unk_1543510_call(void* self) {
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7101543520
 void Unk_1543520_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 u32 Unk_eb6530(void*);

@@ -90,7 +90,7 @@ void Unk_f4b580(void*, u32, u64, u64);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, bool, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_f4c940(void*, u32, u64, u64);
 void Unk_f4d7c0(void*);
 bool Unk_f4d880(void*);
@@ -136,9 +136,9 @@ void Unk_f4b510(void* a0, u32 a1) {
         return;
     }
     if (a1 & 1) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     self->field_5cb = 0;
 }
 
@@ -184,9 +184,9 @@ void Unk_f4c8d0(void* a0, u32 a1) {
         return;
     }
     if (a1 & 1) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     self->field_5cb = 0;
 }
 

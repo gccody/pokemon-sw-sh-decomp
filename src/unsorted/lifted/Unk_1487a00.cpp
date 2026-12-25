@@ -241,7 +241,8 @@ PKMN_OFFSET_ASSERT(Unk_1498f60_Result1, field_18, 0x18);
 void Unk_14a42a0(void*);
 void Unk_149af50(void*, void*);
 void Unk_14cc630(u64, u8);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 Unk_d0c0_String Unk_e7eb10(u64, u32);
 namespace nn {
@@ -301,7 +302,7 @@ void Unk_148d8b0(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_78 = r1;
-    Unk_eb6230(r1, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_78), true, true);
     Unk_148d8b0_Self_60_60* p7 = self->field_60->field_60;
     Unk_239a418_Type* r2 = p7->vf0();
@@ -326,7 +327,7 @@ void Unk_148d8b0(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_80 = r3;
-    Unk_eb6230(r3, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r3), 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_80), true, true);
     Unk_148d8b0_Self_60_60* p13 = self->field_60->field_60;
     Unk_239a418_Type* r4 = p13->vf0();

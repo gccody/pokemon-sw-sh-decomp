@@ -358,7 +358,7 @@ void Unk_f29060(void*);
 void Unk_14e1a00(void*, bool);
 extern void* Unk_24ba708;
 void Unk_f248d0_set(const Unk_f248d0*, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_f24f00(void*, u32);
 void Unk_f28270(void*, u32);
 void Unk_e833a0(Unk_23f4760*, const char*);
@@ -409,7 +409,7 @@ void Unk_f2fc10(void* a0) {
     self->field_7c = 0x24;
     Unk_f248d0_set(reinterpret_cast<const Unk_f248d0*>(self->field_88), false);
     Unk_f280f0_set(static_cast<const Unk_f280f0*>(self->field_90), false);
-    Unk_eb6230(self->field_90, self->field_84 != 5 ? 3 : 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90), self->field_84 != 5 ? 3 : 1);
     if (self->field_80 == 0) {
         Unk_f24f00(self->field_88, 1);
         Unk_f28270(self->field_90, 1);
@@ -417,7 +417,7 @@ void Unk_f2fc10(void* a0) {
     if (self->field_84 == 5) {
         return;
     }
-    Unk_eb6230(self->field_88, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_88), 3);
     Unk_f2fc10_Self_88* p0 = self->field_88;
     void* p1;
     if (p0->field_620 != 0) {

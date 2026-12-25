@@ -214,7 +214,8 @@ struct Unk_147fa90_Self_80 {
     Unk_147fa90_Self_80_5e0* field_5e0;
 };
 PKMN_OFFSET_ASSERT(Unk_147fa90_Self_80, field_5e0, 0x5e0);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1476880_call(const Unk_1476880*);
 void Unk_1458470_set(const Unk_1458470*, u32, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
@@ -321,7 +322,7 @@ void Unk_147aaa0(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_80 = r2;
-    Unk_eb6230(r2, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r2), 1);
     l0.field_0 = reinterpret_cast<Unk_147aaa0_Self_70*>(0x33b7687c7a2952e4);
     l0.field_8 = "ViewTopMenu";
     l0.field_10 = 0xb;
@@ -333,7 +334,7 @@ void Unk_147aaa0(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_88 = r3;
-    Unk_eb6230(r3, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r3), 1);
     l0.field_0 = reinterpret_cast<Unk_147aaa0_Self_70*>(0xd8b7a3a2efada2a0);
     l0.field_8 = "ViewList";
     l0.field_10 = 8;
@@ -382,7 +383,7 @@ label0:;
     if (p16 != nullptr) {
         Unk_1458470_set(static_cast<const Unk_1458470*>(p16), v0, v1);
     }
-    Unk_eb6230(self->field_90, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90), 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_90), true, true);
     p17 = self->field_68->field_60;
     r7 = p17->vf0();
@@ -409,7 +410,7 @@ label0:;
     }
     v2 = r9 != 0;
     self->field_98 = r10;
-    Unk_eb6230(r10, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r10), 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_98), v2 != 0, true);
     if (p20 != nullptr) {
         reinterpret_cast<Unk_147aaa0_Self_68_60_28_48*>(&p20->field_48)->vf3();

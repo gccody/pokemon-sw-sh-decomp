@@ -145,7 +145,7 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_f269e0(void*, u32);
 void Unk_f26a70(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -267,7 +267,7 @@ void Unk_f37510(void* a0) {
     }
     Unk_23fd038* p30 = self->field_90;
     self->field_a0 = r7;
-    Unk_eb6230(p30, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p30), 2);
     Unk_23fbe78* p31 = self->field_98;
     Unk_f269e0(p31, 2);
     Unk_23fbe78* p32 = self->field_98;
@@ -304,9 +304,9 @@ void Unk_f37510(void* a0) {
         u8 v1 = p40->field_18;
         if (v1 != 0) {
             Unk_23fbd40* p43 = self->field_88;
-            Unk_eb6230(p43, 0);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p43), 0);
             Unk_23fbd40* p44 = self->field_88;
-            Unk_eb6230(p44, 3);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p44), 3);
             Unk_23fbd40* p45 = self->field_88;
             l0.field_0 = reinterpret_cast<Unk_f37510_Self_70*>(0x40a8bb4b5ca6074e);
             void* p46 = p45->field_2b0;

@@ -44,7 +44,8 @@ void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg);
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 Unk_239a418_Ref<Unk_e71d80_Entry> Unk_e7eb10(u64 self, u32 index);
 bool Unk_105c390(u64 self);
-void Unk_eb6230(void* view, u32 arg);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 u32 Unk_e83430_call(const Unk_e83430* self, void* key);
 void Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 void Unk_e83a40(Unk_23f4760* self);
@@ -266,5 +267,5 @@ void Unk_e725a0(u64 self, bool out) {
     Unk_23f4760* body = &reinterpret_cast<Unk_23f3728*>(self)->field_100;
     Unk_e83a40(body);
     Unk_e837c0(body, out ? "anime_f_out" : "anime_f_in");
-    Unk_eb6230(reinterpret_cast<void*>(self), !out);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(reinterpret_cast<void*>(self)), !out);
 }

@@ -675,7 +675,8 @@ void Unk_152c220_call(void*);
 void Unk_1524840_call(void*);
 void Unk_1531850_call(void*);
 void Unk_eb77f0(u64);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern u8 Unk_1b0a1cf __attribute__((visibility("hidden")));
 extern Unk_5cfad0_Literal Unk_2449250 __attribute__((visibility("hidden")));
@@ -1217,8 +1218,8 @@ u64 Unk_1538550(void* a0) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     if (r0 == 3 || r0 == 0) {
-        Unk_eb6230(r14, 1);
-        Unk_eb6230(self->field_a8, 3);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r14), 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a8), 3);
     }
     new (&l0) Unk_d0c0_String((&Unk_2449250)->Unk_5cfad0());
     Unk_1502120(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));

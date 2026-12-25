@@ -35,7 +35,8 @@ PKMN_OFFSET_ASSERT(Unk_13292a0_Self, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_13292a0_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_13292a0_Self, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_13292a0_Self, field_b0, 0xb0);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e80580(u64, bool, bool);
 
@@ -45,138 +46,168 @@ void Unk_13292a0(void* a0, u32 a1) {
     switch (a1) {
         case 0:
             if (self->field_68 == 1) {
-                Unk_eb6230(self->field_70, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_70),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_68 = 0;
             if (self->field_78 == 1) {
-                Unk_eb6230(self->field_80, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_78 = 0;
             if (self->field_88 == 1) {
-                Unk_eb6230(self->field_90, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_88 = 0;
             if (self->field_98 == 1) {
-                Unk_eb6230(self->field_a0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_98 = 0;
             if (self->field_a8 == 1) {
-                Unk_eb6230(self->field_b0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_b0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_a8 = 0;
             break;
         case 1:
             if (self->field_68 == 0) {
                 Unk_e806b0(static_cast<Unk_23f4660*>(self->field_70), true, true);
-                Unk_eb6230(self->field_70, self->field_60 == 0 ? 0 : 2);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_70),
+                           self->field_60 == 0 ? 0 : 2);
             }
             self->field_68 = 1;
             if (self->field_78 == 1) {
-                Unk_eb6230(self->field_80, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_78 = 0;
             if (self->field_88 == 1) {
-                Unk_eb6230(self->field_90, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_88 = 0;
             if (self->field_98 == 1) {
-                Unk_eb6230(self->field_a0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_98 = 0;
             if (self->field_a8 == 1) {
-                Unk_eb6230(self->field_b0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_b0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_a8 = 0;
             break;
         case 2:
             if (self->field_68 == 1) {
-                Unk_eb6230(self->field_70, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_70),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_68 = 0;
             if (self->field_78 == 0) {
                 Unk_e806b0(static_cast<Unk_23f4660*>(self->field_80), true, true);
-                Unk_eb6230(self->field_80, self->field_60 == 0 ? 0 : 2);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80),
+                           self->field_60 == 0 ? 0 : 2);
             }
             self->field_78 = 1;
             if (self->field_88 == 1) {
-                Unk_eb6230(self->field_90, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_88 = 0;
             if (self->field_98 == 1) {
-                Unk_eb6230(self->field_a0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_98 = 0;
             if (self->field_a8 == 1) {
-                Unk_eb6230(self->field_b0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_b0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_a8 = 0;
             break;
         case 3:
             if (self->field_68 == 1) {
-                Unk_eb6230(self->field_70, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_70),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_68 = 0;
             if (self->field_78 == 1) {
-                Unk_eb6230(self->field_80, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_78 = 0;
             if (self->field_88 == 0) {
                 Unk_e806b0(static_cast<Unk_23f4660*>(self->field_90), true, true);
-                Unk_eb6230(self->field_90, self->field_60 == 0 ? 0 : 2);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90),
+                           self->field_60 == 0 ? 0 : 2);
             }
             self->field_88 = 1;
             if (self->field_98 == 1) {
-                Unk_eb6230(self->field_a0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_98 = 0;
             if (self->field_a8 == 1) {
-                Unk_eb6230(self->field_b0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_b0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_a8 = 0;
             break;
         case 4:
             if (self->field_68 == 1) {
-                Unk_eb6230(self->field_70, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_70),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_68 = 0;
             if (self->field_78 == 1) {
-                Unk_eb6230(self->field_80, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_78 = 0;
             if (self->field_88 == 1) {
-                Unk_eb6230(self->field_90, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_88 = 0;
             if (self->field_98 == 0) {
                 Unk_e806b0(static_cast<Unk_23f4660*>(self->field_a0), true, true);
-                Unk_eb6230(self->field_a0, self->field_60 == 0 ? 0 : 2);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a0),
+                           self->field_60 == 0 ? 0 : 2);
             }
             self->field_98 = 1;
             if (self->field_a8 == 1) {
-                Unk_eb6230(self->field_b0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_b0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_a8 = 0;
             break;
         case 5:
             if (self->field_68 == 1) {
-                Unk_eb6230(self->field_70, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_70),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_68 = 0;
             if (self->field_78 == 1) {
-                Unk_eb6230(self->field_80, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_78 = 0;
             if (self->field_88 == 1) {
-                Unk_eb6230(self->field_90, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_88 = 0;
             if (self->field_98 == 1) {
-                Unk_eb6230(self->field_a0, self->field_60 != 0 ? 3 : 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a0),
+                           self->field_60 != 0 ? 3 : 1);
             }
             self->field_98 = 0;
             if (self->field_a8 == 0) {
                 Unk_e806b0(static_cast<Unk_23f4660*>(self->field_b0), true, true);
-                Unk_eb6230(self->field_b0, self->field_60 == 0 ? 0 : 2);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_b0),
+                           self->field_60 == 0 ? 0 : 2);
             }
             self->field_a8 = 1;
             break;

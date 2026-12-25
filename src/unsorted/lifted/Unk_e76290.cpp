@@ -141,7 +141,8 @@ Unk_239a418_Ref<Unk_e76290_Local48__0> Unk_e7eb10(u64, u32);
 void Unk_13149a0(void*, u32, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100e76290
@@ -185,7 +186,7 @@ void Unk_e76290(void* a0) {
     u64 l1;
     l1 = 0x8fb815a4e5c07f4b;
     Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<u64>(&l1), 0xa);
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
     if (p2 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p2->field_48)->vf3();
     }

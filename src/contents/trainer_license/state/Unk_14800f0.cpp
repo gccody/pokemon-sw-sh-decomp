@@ -27,13 +27,13 @@ void Unk_243f368::vf7() {
     field_78->Unk_145fcc0(2);
     Unk_243d958* top = views->Unk_a7bb80<Unk_243d958>("ViewTop");
     field_88 = top;
-    Unk_eb6230(field_88, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 3);
     Unk_243dc10* menu = views->Unk_a7bb80<Unk_243dc10>("ViewTopMenu");
     field_90 = menu;
-    Unk_eb6230(field_90, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_90), 3);
     Unk_243e520* pass = views->Unk_a7bb80<Unk_243e520>("ViewCardPassMenu");
     field_80 = pass;
-    Unk_eb6230(field_80, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 2);
     Unk_e806b0(field_80, true, true);
     Unk_243d7a0* code = views->Unk_a7bb80<Unk_243d7a0>("ViewCardCode");
     Unk_67bfa0(code->field_600);

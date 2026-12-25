@@ -138,7 +138,8 @@ bool Unk_f9df70(u64, u32);
 void Unk_101d670(void*, void*);
 void Unk_101e420(void*);
 void Unk_f9ea40(void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 void Unk_fa9340_update(Unk_fa9340*, u32, void*, void*, void*);
 
@@ -161,7 +162,7 @@ struct Unk_fa7500_Self {
                                                                   : Unk_239a418_Ref<Unk_2401e68>();
             l0.m_ptr->field_64 = 1;
         }
-        Unk_eb6230(field_340, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_340), 1);
         Unk_eb77f0(field_348);
     }
     void Unk_SetState(u32 state) {
@@ -200,7 +201,7 @@ struct Unk_fad710_Self {
                                                                   : Unk_239a418_Ref<Unk_2401e68>();
             l0.m_ptr->field_64 = result;
         }
-        Unk_eb6230(field_360, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_360), 1);
         Unk_eb77f0(field_368);
     }
     void Unk_SetState(u32 state) {

@@ -269,7 +269,7 @@ void Unk_fb3c00(void*, void*, u64);
 void Unk_fb39c0(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_eb75e0(u64);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb7730(u64);
 
 // 0x7100fb1e20
@@ -362,7 +362,7 @@ void Unk_fb1e20(Unk_fb1e20_Self* a0) {
     }
     u64 v2 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(l3.m_ptr) + 0x228);
     if (static_cast<bool>(static_cast<u8>(v2))) {
-        Unk_eb6230(a0->field_340, static_cast<u32>(v2 >> 0x20));
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(a0->field_340), static_cast<u32>(v2 >> 0x20));
         Unk_eb7730(reinterpret_cast<u64>(a0->field_348));
         l3.m_ptr->field_228 = false;
         a0->field_78 = 0;

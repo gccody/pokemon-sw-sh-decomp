@@ -319,7 +319,8 @@ namespace detail {
 struct Unk_23a0ed0;
 void Unk_67d080(Unk_23a0ed0*, u32, void*);
 void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 extern u8 Unk_1f269b8 __attribute__((visibility("hidden")));
 extern u8 Unk_1f269c0 __attribute__((visibility("hidden")));
 extern u8 Unk_1f269b0 __attribute__((visibility("hidden")));
@@ -538,7 +539,7 @@ label2:;
         reinterpret_cast<Unk_ec6b00_Self_2b0_2e8_48*>(&p3->field_48)->vf3();
     }
     reinterpret_cast<Unk_ec6b00_Self_2b0_48*>(&p2->field_48)->vf3();
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
 // 0x7100ec72e0

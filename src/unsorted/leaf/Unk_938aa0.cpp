@@ -319,11 +319,12 @@ void Unk_93ccb0_call(const Unk_93ccb0* self) {
     }
 }
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x710093d6d0
 void Unk_93d6d0_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 // 0x710093fee0

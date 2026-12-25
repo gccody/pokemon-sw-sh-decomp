@@ -193,7 +193,7 @@ struct Unk_242c9a0 {
 };
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, bool, bool);
@@ -262,7 +262,7 @@ void Unk_12c4990(void* a0) {
             if (p4->field_5cb == 0) {
                 p4->field_5cb = 1;
                 Unk_1502120((&Unk_242ccd0)->Unk_5cfad0());
-                Unk_eb6230(p4, 1);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p4), 1);
             }
             Unk_eb77f0(self->field_80);
             self->field_7c = 0xb;

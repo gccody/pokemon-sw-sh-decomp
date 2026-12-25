@@ -35,7 +35,7 @@ bool Unk_eb6530(void*);
 bool Unk_ea4760(const void*, u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, bool, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100f4e8e0
 bool Unk_f4e8e0(void* a0, void* a1) {
@@ -86,8 +86,8 @@ void Unk_f4eab0(void* a0, u32 a1) {
         return;
     }
     if (a1 & 1) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     self->field_5cb = 0;
 }

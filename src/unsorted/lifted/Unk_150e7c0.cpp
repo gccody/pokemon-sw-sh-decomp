@@ -184,7 +184,7 @@ bool Unk_61a530(Unk_239a498*);
 void Unk_150a390(void*);
 void Unk_150a7b0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb7730(u64);
 void Unk_e83870(Unk_23f4760*, const char*, f32);
 extern Unk_5cfad0_Literal Unk_23f6100;
@@ -250,7 +250,7 @@ void Unk_150e7c0(void* a0) {
     Unk_150a390(self->field_90);
     Unk_150a7b0(self->field_90);
     Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_90), false);
-    Unk_eb6230(self->field_90, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90), 0);
     Unk_eb7730(reinterpret_cast<u64>(self->field_80));
     Unk_e83870(reinterpret_cast<Unk_23f4760*>(self->field_90->field_100),
                "anime_L_status_button_skill_04_switch_wazaoshie", 1.0f);

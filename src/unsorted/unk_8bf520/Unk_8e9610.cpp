@@ -3,8 +3,9 @@
 // their vf7 and vf8, and with their vtables, their D0s and thunks.
 #include "unsorted/unk_8bf520/Unk_8e9610.h"
 
+struct Unk_e807f0;
 // tools/leafgen.py's placeholders.
-void Unk_eb6230(void* view, u32 arg);
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 struct Unk_8e80e0;
 void Unk_8e80e0_call(Unk_8e80e0* self);
 
@@ -14,7 +15,7 @@ void Unk_8e80e0_call(Unk_8e80e0* self);
 void Unk_23bcf90::vf7() {
     field_70 = Unk_d0c0_String("statebattletowershowhelp");
     Unk_8e8f80();
-    Unk_eb6230(field_88.m_ptr, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88.m_ptr), 0);
     Unk_ViewE807f0(static_cast<Unk_23f4660*>(field_88.m_ptr), false);
 }
 

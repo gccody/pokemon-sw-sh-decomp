@@ -23,13 +23,13 @@ void Unk_243fb80::vf7() {
     Unk_a7bb80_Views* views = Unk_StateViews(this);
     Unk_243d1c8* bg = views->Unk_a7bb80<Unk_243d1c8>("ViewBg");
     field_78 = bg;
-    Unk_eb6230(field_78, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_78), 1);
     Unk_243cff8* card = views->Unk_a7bb80<Unk_243cff8>("ViewCard");
     field_80 = card;
-    Unk_eb6230(field_80, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 1);
     Unk_243dd28* info = views->Unk_a7bb80<Unk_243dd28>("ViewCardInfo");
     field_88 = info;
-    Unk_eb6230(field_88, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 1);
     Unk_23f6118* bar = views->Unk_a7bb80<Unk_23f6118>("CommonOptionBar");
     field_90 = bar;
     Unk_eb77f0(field_90);

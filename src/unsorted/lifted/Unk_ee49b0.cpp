@@ -431,7 +431,8 @@ bool Unk_13077f0_check(const Unk_13077f0*, u32);
 void Unk_8f19b0(void*, const u64&, Unk_239a418_Ref<Unk_239a418>, const u64&, u32);
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_e83c60(u64, void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern u8 Unk_1f26a80 __attribute__((visibility("hidden")));
 extern u8 Unk_1f26a88 __attribute__((visibility("hidden")));
@@ -601,7 +602,7 @@ void Unk_eef390(void* a0, u32 a1) {
     Unk_1315b90(p1, 0, 5 - a1, 1, 1, 1);
     Unk_67d450(p4, reinterpret_cast<u64*>(&Unk_1f26ac0), reinterpret_cast<Unk_239a418*>(p2));
     Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<u64>(&Unk_1f26ac8), 0xa);
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
     if (p4 != nullptr) {
         reinterpret_cast<Unk_eef390_Local68_0_60_48*>(&p4->field_48)->vf3();
     }

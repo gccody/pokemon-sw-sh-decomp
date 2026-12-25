@@ -165,7 +165,6 @@ inline T* Unk_Temporary(T&& value) {
     return &value;
 }
 struct Unk_fa9f70_Self_340;
-struct Unk_fa9f70_Self_350;
 struct Unk_fa9f70_Self {
     u64 _0[0xf];
     u32 field_78;
@@ -177,7 +176,7 @@ struct Unk_fa9f70_Self {
     u8 field_a0[0x2a0];
     Unk_fa9f70_Self_340* field_340;
     void* field_348;
-    Unk_fa9f70_Self_350* field_350;
+    Unk_e807f0* field_350;
 };
 PKMN_OFFSET_ASSERT(Unk_fa9f70_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_fa9f70_Self, field_7c, 0x7c);
@@ -187,7 +186,7 @@ PKMN_OFFSET_ASSERT(Unk_fa9f70_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_fa9f70_Self, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_fa9f70_Self, field_348, 0x348);
 PKMN_OFFSET_ASSERT(Unk_fa9f70_Self, field_350, 0x350);
-struct Unk_fa9f70_Self_350 {
+struct Unk_e807f0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -209,7 +208,7 @@ struct Unk_fa9f70_Self_350 {
     u8 _8[0xb38];
     void* field_b40;
 };
-PKMN_OFFSET_ASSERT(Unk_fa9f70_Self_350, field_b40, 0xb40);
+PKMN_OFFSET_ASSERT(Unk_e807f0, field_b40, 0xb40);
 struct Unk_fa9f70_S1 {
     virtual void vf0();
     virtual void vf1();
@@ -285,7 +284,7 @@ void Unk_faadc0_call(const Unk_faadc0*) __attribute__((visibility("hidden")));
 void Unk_faadd0_update() __attribute__((visibility("hidden")));
 void Unk_faade0_set(const Unk_faade0*, Unk_faade0_arg1*) __attribute__((visibility("hidden")));
 void Unk_faadf0_set(const Unk_faadf0*, Unk_faadf0_arg1*) __attribute__((visibility("hidden")));
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_faa400(void*);
 bool Unk_faaa80(void*);
@@ -381,7 +380,7 @@ bool Unk_fa9f70(void* a0) {
                 }
             }
             Unk_eb6230(self->field_350, 0);
-            Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_350), false);
+            Unk_e807f0_call(self->field_350, false);
             v4 = 1;
             v5 = 0;
             goto label1;

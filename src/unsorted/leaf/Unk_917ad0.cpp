@@ -12,11 +12,12 @@ u64 Unk_917ad0_get() {
 
 extern u64 Unk_27d3200 __attribute__((visibility("hidden")));
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100919180
 void Unk_919180_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 // 0x7100919be0

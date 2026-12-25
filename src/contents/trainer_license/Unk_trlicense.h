@@ -7,8 +7,9 @@
 
 #include "contents/common/framework.h"
 
+struct Unk_e807f0;
 // tools/leafgen.py's placeholders, with the objects as void* or u64.
-void Unk_eb6230(void* view, u32 arg);
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 void Unk_14e1a30(u64 self, bool arg);
 void Unk_67bfa0(void* self);
 

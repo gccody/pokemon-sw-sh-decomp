@@ -515,7 +515,7 @@ Unk_14219a0_Local38 Unk_1421a90(void*, void*, void*, void*);
 Unk_1422e70_Self_78* Unk_14233f0(void*, void*);
 void Unk_ebc960(void*, void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -779,7 +779,7 @@ void Unk_1422e70(void* a0) {
             l0.field_0 = 0;
             Unk_ebc960(p8, &l0);
             Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_78), false);
-            Unk_eb6230(self->field_78, 0);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 0);
             return;
         }
     }

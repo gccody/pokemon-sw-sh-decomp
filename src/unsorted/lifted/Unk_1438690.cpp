@@ -65,7 +65,7 @@ void Unk_1432f10(void*, void*);
 void Unk_1432f50(void*, u64);
 u64 Unk_1434630(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1435d50(void*, u32);
 void Unk_eb7730(u64);
 
@@ -103,7 +103,7 @@ void Unk_1438690(void* a0) {
     void* p4 = self->field_78;
     Unk_1432f50(p4, Unk_1434630(p3));
     Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_78), false);
-    Unk_eb6230(self->field_78, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 0);
     if ((static_cast<s64>(p3->field_70 - p3->field_68) >> 3) * 0x82fa0be82fa0be83 >= 2) {
         Unk_1435d50(self, 0);
     }

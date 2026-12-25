@@ -122,7 +122,8 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 extern Unk_5cfad0_Literal Unk_23f6100;
 
@@ -256,7 +257,7 @@ void Unk_f2c560(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_88 = r9;
-    Unk_eb6230(self->field_78, 1);
-    Unk_eb6230(self->field_80, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80), 1);
     Unk_eb77f0(reinterpret_cast<u64>(self->field_90));
 }

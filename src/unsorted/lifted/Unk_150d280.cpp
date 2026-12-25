@@ -121,7 +121,7 @@ u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_7661c0(void*, u8);
 void Unk_766860(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 void Unk_14e1a00(void*, bool);
 void Unk_14e1a30(u64, bool);
@@ -231,7 +231,7 @@ bool Unk_150d280(void* a0) {
             break;
         }
         case 3: {
-            Unk_eb6230(self->field_90, 1);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90), 1);
             Unk_eb77f0(reinterpret_cast<u64>(self->field_80));
             Unk_150d280_Self_90* p10 = self->field_90;
             Unk_14e1a00(p10->field_5d8, false);

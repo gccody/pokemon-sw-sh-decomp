@@ -57,7 +57,8 @@ struct Unk_1449270_Result {
 };
 Unk_1449270_Result* Unk_1449270(u64 view, u32 index);
 void Unk_1448ae0(void* view, u32 arg1);
-void Unk_eb6230(void* view, u32 arg1);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0* view, u32 arg1);
 bool Unk_eb6530(void* view);
 struct Unk_e83430;
 void Unk_e83430_call(const Unk_e83430* self, void* key);
@@ -169,7 +170,7 @@ void Unk_2449a70::vf7() {
     UNK_CHECK(field_88 != nullptr);
     Unk_1545180(this);
     Unk_1448ae0(field_88, 0);
-    Unk_eb6230(field_88, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 2);
     Unk_Play(&field_88->field_100, 0x3b8f5513c2470901);
     Unk_e806b0(field_88, true, true);
     Unk_23f6218* view = Unk_StateViews(this)->Unk_a7bb80<Unk_23f6218>("SystemMessageView");
@@ -265,7 +266,7 @@ u32 Unk_2449a70::vf8() {
         case 11:
             Unk_1542b60_call(field_78);
             Unk_1543520_call(field_80);
-            Unk_eb6230(field_88, 3);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 3);
             field_98 = 12;
             break;
         case 12:

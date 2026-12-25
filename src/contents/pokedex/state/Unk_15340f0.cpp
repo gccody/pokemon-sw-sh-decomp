@@ -25,7 +25,8 @@ public:
 };
 
 void Unk_15318d0_call(void* self);
-void Unk_eb6230(void* view, u32 arg);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 
 class Unk_2448ae8 : public Unk_23f43c8 {
 public:
@@ -47,5 +48,5 @@ void Unk_2448ae8::vf7() {
     field_80 = Unk_StateView<Unk_243c120>(this, "TownmapView");
     UNK_CHECK(field_80 != nullptr);
     field_80->Unk_1449290(true);
-    Unk_eb6230(field_80, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 3);
 }

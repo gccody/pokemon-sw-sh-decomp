@@ -548,7 +548,8 @@ struct Unk_14abe00_Parts;
 void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 void Unk_1341e50(void*);
 void Unk_13421d0(void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2431730 __attribute__((visibility("hidden")));
 bool Unk_14ab2b0(u64, u64);
@@ -686,7 +687,7 @@ bool Unk_1343340(void* a0) {
 void Unk_13437c0(void* a0) {
     Unk_13437c0_Self* self = static_cast<Unk_13437c0_Self*>(a0);
     if (self->field_5cd != 0) {
-        Unk_eb6230(self, 0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
         return;
     }
     Unk_13437c0_Local40 l0 = (&Unk_2431730)->Unk_5cfad0();
@@ -696,7 +697,7 @@ void Unk_13437c0(void* a0) {
         reinterpret_cast<Unk_13437c0_Local40_18_48*>(&p0->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
 // 0x71013438d0

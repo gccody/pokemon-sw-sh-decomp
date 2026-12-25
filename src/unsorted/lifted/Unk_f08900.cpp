@@ -275,7 +275,8 @@ bool Unk_e76980(void*);
 u64 Unk_e76a30(void*, void*);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_f0ca00(void*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 Unk_f16b40_Result* Unk_f0e420();
@@ -354,7 +355,7 @@ void Unk_f08df0(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_78 = r1;
-    Unk_eb6230(r1, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 1);
     l0.field_0 = reinterpret_cast<Unk_f08df0_Self_70*>(0x918ca6a85eaf2748);
     l0.field_8 = reinterpret_cast<u64>("PlayerSelect");
     l0.field_10 = 0xc;
@@ -378,7 +379,7 @@ void Unk_f08df0(void* a0) {
         p9 = p10;
     }
     Unk_f0ca00(r2, p8->field_10);
-    Unk_eb6230(self->field_80, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80), 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_80), true, true);
 }
 

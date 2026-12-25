@@ -48,7 +48,8 @@ void Unk_14486e0(void* map, u32 arg1);
 void Unk_1448760(void* map, u64 place);
 void Unk_14489a0(void* map);
 u64 Unk_1448b70(u64 map, u32 index);
-void Unk_eb6230(void* map, u32 arg1);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0* map, u32 arg1);
 struct Unk_e83430;
 void Unk_e83430_call(const Unk_e83430* self, void* key);
 inline void Unk_Play(const Unk_23f4760* parts, u64 key) {
@@ -117,7 +118,7 @@ void Unk_2448590::vf7() {
     Unk_1446b50(field_88);
     Unk_1446ab0(field_88, false);
     field_88->Unk_1449290(false);
-    Unk_eb6230(field_88, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 2);
     Unk_Play(&field_88->field_100, 0x3b8f5513c2470901);
     Unk_e806b0(field_88, true, true);
     Unk_14486e0(field_88, 0);

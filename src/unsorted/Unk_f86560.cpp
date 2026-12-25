@@ -139,7 +139,8 @@ Unk_239a418_Ref<Unk_f86560_Local48__0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb75e0(u64);
 
 inline void Unk_SetText(Unk_23f6118* self, u32 a0, u32 a1, Unk_239a418_Ref<Unk_239a418> a2) {
@@ -191,7 +192,7 @@ void Unk_f86560(void* a0, u64 a1) {
     }
     void* p4 = self->field_8->field_100;
     Unk_e83930(static_cast<Unk_23f4760*>(p4), 0xa44a48640f54aee8, 0.0f);
-    Unk_eb6230(self->field_8, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_8), 2);
     Unk_239a418_Ref<Unk_f86560_Local48__0_60> p5(
         reinterpret_cast<const Unk_239a418_Ref<Unk_f86560_Local48__0_60>&>(
             Unk_e7eb10(self->field_0->field_b0, 0).m_ptr->field_60));

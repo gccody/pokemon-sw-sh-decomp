@@ -196,7 +196,8 @@ extern u8 Unk_2773708;
 u8 Unk_7690a0_call(const Unk_7690a0*);
 void Unk_1313580(void*, u32, void*);
 void Unk_1313730(void*, u32, u32, void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x710130e1d0
 u32 Unk_130e1d0(u32 a0) {
@@ -347,9 +348,9 @@ void Unk_131db70(void* a0, u32 a1) {
         return;
     }
     if (a1 & 1) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     self->field_5d0 = 0;
 }
 

@@ -166,7 +166,8 @@ extern Unk_27f1ed0_Data_0* Unk_27f1ed0;
 void Unk_e83850_call(const Unk_e83850*, void*);
 void Unk_e83430_call(const Unk_e83430*, void*);
 bool Unk_14ab2b0(u64, u64);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1543060(void*);
 void Unk_1543550(void*, u64, u64);
 void Unk_15432b0(void*);
@@ -273,7 +274,7 @@ void Unk_1542b10(void* a0) {
     u64 l0;
     l0 = 0x3b8f5513c2470901;
     Unk_e83430_call(static_cast<const Unk_e83430*>(p0), &l0);
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
 // 0x7101542b90

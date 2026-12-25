@@ -81,7 +81,8 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100f05970
 void Unk_f05970(void* a0) {
@@ -116,5 +117,5 @@ void Unk_f05970(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_78 = r1;
-    Unk_eb6230(r1, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 0);
 }

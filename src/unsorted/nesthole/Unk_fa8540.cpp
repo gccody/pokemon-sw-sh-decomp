@@ -43,7 +43,8 @@ struct Unk_fa8540 {
 PKMN_OFFSET_ASSERT(Unk_fa8540, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_fa8540, field_8, 0x8);
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 
 // 0x7100fa8540
@@ -81,7 +82,7 @@ void Unk_fa86a0_reset(const Unk_fa8540* self) {
                                                   : Unk_239a418_Ref<Unk_2401e68>();
         object.m_ptr->field_64 = 1;
     }
-    Unk_eb6230(obj->field_340, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(obj->field_340), 1);
     Unk_eb77f0(obj->field_348);
     obj->field_385 = false;
     obj->field_386 = false;

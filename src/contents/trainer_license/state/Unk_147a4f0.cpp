@@ -29,18 +29,18 @@ void Unk_243e978::vf7() {
     field_78->Unk_145fcc0(3);
     Unk_243d958* top = views->Unk_a7bb80<Unk_243d958>("ViewTop");
     field_80 = top;
-    Unk_eb6230(field_80, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 0);
     Unk_e806b0(field_80, true, true);
     Unk_243dc10* menu = views->Unk_a7bb80<Unk_243dc10>("ViewTopMenu");
     field_88 = menu;
-    Unk_eb6230(field_88, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 0);
     Unk_e806b0(field_88, true, true);
     Unk_243e198* list = views->Unk_a7bb80<Unk_243e198>("ViewList");
     field_90 = list;
-    Unk_eb6230(field_90, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_90), 1);
     Unk_243cff8* card = views->Unk_a7bb80<Unk_243cff8>("ViewCard");
     field_98 = card;
-    Unk_eb6230(field_98, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_98), 1);
 }
 
 // 0x710147a8b0

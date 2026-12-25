@@ -367,7 +367,8 @@ struct Unk_c1a740_Self_e0 {
 PKMN_OFFSET_ASSERT(Unk_c1a740_Self_e0, field_48, 0x48);
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e80580(u64, bool, bool);
 void Unk_bbb900(void*, u64);
 void Unk_bbab40(void*, void*);
@@ -452,7 +453,7 @@ void Unk_bbd3f0(void* a0, void* a1, void* a2) {
                 static_cast<u64>(v0) & 0xffffffff | (static_cast<u64>(v1) & 0xffffffff) << 0x20;
         }
     }
-    Unk_eb6230(p0->field_1a0, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
     Unk_bbb900(p0, 1);

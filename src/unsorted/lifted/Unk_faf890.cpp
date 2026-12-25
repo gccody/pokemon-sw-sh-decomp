@@ -106,7 +106,7 @@ PKMN_OFFSET_ASSERT(Unk_fb1b80_Self_0, field_368, 0x368);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 bool Unk_eba100(void*);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_eb77f0(u64);
 
@@ -130,7 +130,7 @@ void Unk_faf890(void* a0) {
                 return;
             }
         }
-        Unk_eb6230(self->field_370, 0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_370), 0);
         Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_370), false);
         self->field_7c = 1;
         return;
@@ -150,7 +150,7 @@ void Unk_fb11a0(void* a0) {
                 : Unk_239a418_Ref<Unk_2401e68>();
         l0.m_ptr->field_64 = 2;
     }
-    Unk_eb6230(p0->field_360, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_360), 1);
     Unk_eb77f0(p0->field_368);
     p0->field_7c = 0xe;
 }
@@ -166,7 +166,7 @@ void Unk_fb1b80(void* a0) {
                 : Unk_239a418_Ref<Unk_2401e68>();
         l0.m_ptr->field_64 = 1;
     }
-    Unk_eb6230(p0->field_360, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_360), 1);
     Unk_eb77f0(p0->field_368);
     p0->field_7c = 0xe;
 }

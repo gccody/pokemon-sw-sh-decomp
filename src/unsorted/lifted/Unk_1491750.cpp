@@ -95,7 +95,8 @@ struct Unk_23f41d0 {
 };
 void Unk_14a1b40(void*);
 void Unk_14a7260(void*, u32, u32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 
 // 0x7101491750
@@ -164,7 +165,7 @@ void Unk_1491750(void* a0) {
     u8 v1 = static_cast<u8*>(p17)[static_cast<u64>(v0) * 0x18];
     Unk_14a7260(r3, 1, v1);
     Unk_2441dc0* p18 = self->field_78;
-    Unk_eb6230(p18, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p18), 2);
     Unk_2441dc0* p19 = self->field_78;
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(p19), true, true);
 }
