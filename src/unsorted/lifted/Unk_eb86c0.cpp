@@ -195,7 +195,7 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-Unk_eb86c0_Local40 Unk_14b3270(void*, u64, u64, void*, u32);
+Unk_eb86c0_Local40 Unk_14b3270(void*, u32, u64, void*, u32);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 extern u32 Unk_2771620;
 extern u8 Unk_1f26798 __attribute__((visibility("hidden")));
@@ -238,7 +238,7 @@ void Unk_23f6328::vf8() {
     Unk_eb86c0_Local38_0* l0;
     l0 = nullptr;
     Unk_eb86c0_Local40 l1 =
-        Unk_14b3270(p2, static_cast<u64>(r2), reinterpret_cast<u64>(field_608), &l0, 0);
+        Unk_14b3270(p2, static_cast<u32>(r2), reinterpret_cast<u64>(field_608), &l0, 0);
     Unk_eb86c0_Local38_0* p3 = l0;
     void* p4 = field_608;
     if (p3 != nullptr) {

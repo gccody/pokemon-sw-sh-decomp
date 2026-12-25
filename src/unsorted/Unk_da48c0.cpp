@@ -3,8 +3,9 @@
 // bytes) by 0x7100da4700: an object of its own (+0x88, made by 0x7100a74910),
 // references and a vector of 4-byte values (+0x2a8). vf_type is its key
 // function, so its vtables, its destructors and their thunks are emitted
-// here. Its maker, its constructor (0x7100da48c0) and slots 8 to 10
-// (0x7100da5010, 0x7100da5130, 0x7100da56d0) aren't decompiled yet.
+// here. Its constructor (0x7100da48c0) is in Unk_da48c0_Ctor.cpp; its maker
+// and slots 8 to 10 (0x7100da5010, 0x7100da5130, 0x7100da56d0) aren't
+// decompiled yet.
 // Placeholder names: rename once the classes are known.
 #include <vector>
 
