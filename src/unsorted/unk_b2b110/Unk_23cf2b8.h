@@ -57,6 +57,7 @@ class Unk_23cf2b8 : public Unk_23cf648 {
 public:
     Unk_23cf2b8() { field_8 = 16; }
     Unk_23cf2b8(const Unk_23cf2b8& other);
+    Unk_23cf2b8& operator=(const Unk_23cf2b8& other);
     ~Unk_23cf2b8() override;
 
     u64 field_30 = Unk_1f23098;

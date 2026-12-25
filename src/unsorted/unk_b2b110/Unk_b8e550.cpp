@@ -50,17 +50,6 @@ static inline Unk_239a418_Ref<Unk_23d08c0> Unk_23d2148_OwnerOf(const Unk_23d2148
 static inline Unk_239a418_Ref<Unk_23d0eb0> Unk_23d2148_Lock(const Unk_23d2148_Handle& h) {
     return h.Get() != nullptr ? Unk_Lock<Unk_23d0eb0>(h.Get()) : Unk_239a418_Ref<Unk_23d0eb0>();
 }
-template <class T>
-static inline T* Unk_23d2148_Cast(const Unk_23d2148_Handle& h) {
-    if (h.Get() == nullptr)
-        return nullptr;
-    Unk_239a498* o = reinterpret_cast<Unk_239a498*>(h.Get()->field_60);
-    if (o == nullptr)
-        return nullptr;
-    if (!Unk_23d2148_IsKind(o->vf_type(), T::Unk_GetType()))
-        return nullptr;
-    return static_cast<T*>(o);
-}
 static inline void Unk_23d2148_SetObjects(Unk_23d2148* self, Unk_239a418_Ref<Unk_239a418> object) {
     for (int i = 0; i < 16; ++i) {
         if (i == 0)
@@ -177,7 +166,7 @@ void Unk_b8ffc0(Unk_23d2148* self, const std::function<void(Unk_23c1a68*, s32)>&
 // 0x7100b90270
 void Unk_b90270(Unk_23d2148* self, const Unk_23d2148_Handle& h) {
     Unk_b3fc60(self, h);
-    Unk_23d2148_SetObjects(self, self->field_88);
+    Unk_23d2148_SetObjects(self, self->field_88.field_0);
 }
 
 // The address of a handle made for a call.
@@ -273,7 +262,7 @@ void Unk_b93690(Unk_23d2148* self, bool keep) {
                              Unk_23d2148_Lock(self->field_608).Get()->field_70);
             self->field_608.Reset();
         }
-        self->field_98 = 0;
+        self->field_88.field_10 = 0;
     }
 }
 
@@ -298,7 +287,7 @@ void Unk_b93880(Unk_23d2148* self, u64 value) {
             if (object.Get() == nullptr)
                 continue;
             Unk_239a418_Ref<Unk_23d2728> view(Unk_23d2148_As<Unk_23d2728>(*object.Get()));
-            view.Get()->vf31(object.Get()->field_68,
+            view.Get()->vf31(reinterpret_cast<u64>(object.Get()->field_68),
                              Unk_Lock<Unk_23d0eb0>(self->field_e8.Get()).Get()->vf19());
         }
     }
@@ -357,7 +346,8 @@ PKMN_OFFSET_ASSERT(Unk_23d1660, field_88, 0x88);
 
 struct Unk_b7bdc0_Self;
 void Unk_b7bdc0(Unk_b7bdc0_Self* self, void* out);
-bool Unk_b659b0(u64 owner, void* handle);
+struct Unk_23d08c0;
+bool Unk_b659b0(Unk_23d08c0* self, Unk_23d2148_Handle handle);
 void Unk_b92ab0(void*);
 void Unk_b92d40(void*);
 bool Unk_b8ee70(Unk_23d2148* self);
@@ -380,9 +370,6 @@ public:
 };
 Unk_b7c4a0_Object* Unk_b7c4a0(void* entry);
 
-static inline bool Unk_b92ec0_Ask(Unk_23d08c0* owner, Unk_23d2148_Handle handle) {
-    return Unk_b659b0(reinterpret_cast<u64>(owner), &handle);
-}
 // Whether what the ones to be made use has nothing left in it.
 static inline bool Unk_b92ec0_AreFree(Unk_23d2148* self) {
     bool all = true;
@@ -409,7 +396,7 @@ void Unk_b92ec0(Unk_23d2148* self, bool start) {
         bool found;
         {
             Unk_239a418_Ref<Unk_23d08c0> owner = Unk_23d2148_OwnerOf(self->field_70);
-            found = Unk_b92ec0_Ask(owner.Get(), self->field_2d0);
+            found = Unk_b659b0(owner.Get(), self->field_2d0);
         }
         if (!found) {
             if (start)
@@ -475,7 +462,7 @@ static inline Unk_23982a8* Unk_b93db0_Find(Unk_23c1a68* object) {
 void Unk_b93db0(Unk_23d2148* self) {
     if (!Unk_23d2148_IsAlive(self->field_608))
         return;
-    if (self->field_98 != 3)
+    if (self->field_88.field_10 != 3)
         return;
     Unk_b40db0(self);
     Unk_23d2148_Handle own = self->vf19();
@@ -513,7 +500,9 @@ struct Unk_New {
 void Unk_5d99d0(Unk_239a418* owner, const Unk_239a418_Ref<Unk_23c1b18>& child);
 void Unk_b36ea0(void* self, void* owner, void* object);
 void Unk_b45be0(Unk_239a418* self, const Unk_23d2148_Handle& handle);
-bool Unk_b3cb20(void* self);
+struct Unk_239a418_Allocator;
+struct Unk_23cf3c0;
+bool Unk_b3cb20(Unk_23cf3c0* self, Unk_239a418_Allocator* allocator);
 
 static inline void Unk_b8eb80_SetHandle(Unk_23d2148* self, Unk_23d2148_Handle handle) {
     Unk_b45be0(self, handle);
@@ -542,12 +531,12 @@ static inline Unk_239a418* Unk_b8eb80_Add(Unk_239a418* owner, Unk_239a418_Alloca
 // wait for.
 // 0x7100b8eb80
 bool Unk_b8eb80(Unk_23d2148* self, Unk_239a418_Allocator* allocator) {
-    if (self->field_94 != 3) {
-        if (self->field_94 == 5)
+    if (self->field_88.field_c != 3) {
+        if (self->field_88.field_c == 5)
             return true;
         return false;
     }
-    if (!Unk_b3cb20(self))
+    if (!Unk_b3cb20(self, allocator))
         return false;
     {
         Unk_239a418_Ref<Unk_23c1a68> owner = Unk_23d2148_LockIn<Unk_23c1a68>(self->field_108);
@@ -635,7 +624,7 @@ void Unk_b8d160(Unk_23d2148* self) {
             break;
         case 2: {
             bool waiting = !Unk_b8d160_AreReady(self);
-            bool unknown = self->field_94 != 3 && self->field_94 != 5;
+            bool unknown = self->field_88.field_c != 3 && self->field_88.field_c != 5;
             if (waiting || unknown)
                 break;
             self->field_3a4.state = 3;

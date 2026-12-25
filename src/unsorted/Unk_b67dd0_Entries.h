@@ -38,9 +38,12 @@ PKMN_OFFSET_ASSERT(Unk_b67dd0_Entries, field_40, 0x40);
 struct Unk_b67dd0_Self {
     u8 _0[8];
     s32 field_8;  // how many entries
-    u8 _c[0x2c];
+    u8 _c[4];
+    void* field_10;  // the handle that an entry nobody has is given
+    u8 _18[0x20];
     Unk_b67dd0_Entries* field_38;
 };
 PKMN_OFFSET_ASSERT(Unk_b67dd0_Self, field_38, 0x38);
 
 extern const s32 Unk_1f234c0;  // no entry's index
+void Unk_b67dd0(Unk_b67dd0_Self* self, s32 index);

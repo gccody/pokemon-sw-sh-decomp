@@ -54,18 +54,23 @@ struct Unk_b8d5a0_Self {
 PKMN_OFFSET_ASSERT(Unk_b8d5a0_Self, field_39c, 0x39c);
 
 void Unk_b8d770(void*, const void*, void*);
-void Unk_b3b9f0(void*, bool, u64);
+class Unk_23cf3c0;
 class Unk_23d2148;
+struct Unk_23cf2b8;
+void Unk_b3b9f0(Unk_23cf3c0* self, bool start, const Unk_23cf2b8* settings);
 void Unk_b92ec0(Unk_23d2148*, bool);
 
 // 0x7100b41000
 Unk_23cf2b8::Unk_23cf2b8(const Unk_23cf2b8& other) = default;
 
+// 0x7100b8e370
+Unk_23cf2b8& Unk_23cf2b8::operator=(const Unk_23cf2b8& other) = default;
+
 // 0x7100b8d5a0
 void Unk_b8d5a0(Unk_b8d5a0_Self* self, const void* a1) {
     Unk_23cf2b8 settings;
     Unk_b8d770(self, a1, &settings);
-    Unk_b3b9f0(self, true, reinterpret_cast<u64>(&settings));
+    Unk_b3b9f0(reinterpret_cast<Unk_23cf3c0*>(self), true, &settings);
     self->field_39c = self->field_7c;
     Unk_b92ec0(reinterpret_cast<Unk_23d2148*>(self), true);
 }
@@ -74,7 +79,7 @@ void Unk_b8d5a0(Unk_b8d5a0_Self* self, const void* a1) {
 void Unk_b8dc00(Unk_b8d5a0_Self* self, const void* a1) {
     Unk_23cf2b8 settings;
     Unk_b8d770(self, a1, &settings);
-    Unk_b3b9f0(self, false, reinterpret_cast<u64>(&settings));
+    Unk_b3b9f0(reinterpret_cast<Unk_23cf3c0*>(self), false, &settings);
     self->field_39c = self->field_7c;
     Unk_b92ec0(reinterpret_cast<Unk_23d2148*>(self), false);
 }

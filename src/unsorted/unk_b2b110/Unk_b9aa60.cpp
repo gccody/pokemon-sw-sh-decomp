@@ -56,7 +56,8 @@ void Unk_ba04d0_set(const Unk_ba04d0*, Unk_ba04d0_arg1*) __attribute__((visibili
 void Unk_ba04e0_set(const Unk_ba04e0*, Unk_ba04e0_arg1*) __attribute__((visibility("hidden")));
 
 bool Unk_b94160(void* type);
-bool Unk_b659b0(u64 owner, void* handle);
+struct Unk_23d08c0;
+bool Unk_b659b0(Unk_23d08c0* self, Unk_23d2148_Handle handle);
 Unk_239a418_Type* Unk_b9f960();
 struct Unk_b60780_Self;
 void Unk_b60780(Unk_b60780_Self* self, bool start, const Unk_23d2148_Handle& handle, u32 value);
@@ -159,9 +160,6 @@ static inline Unk_239a418_Ref<Unk_b9e7a0_Object> Unk_b9e7a0_Lock(const Unk_23d21
     } while (count != 0);
     return Unk_239a418_Ref<Unk_b9e7a0_Object>();
 }
-static inline bool Unk_b9aa60_Ask(Unk_23d08c0* owner, Unk_23d2148_Handle h) {
-    return Unk_b659b0(reinterpret_cast<u64>(owner), &h);
-}
 static inline void Unk_b9e7a0_Tell(Unk_23d08c0* p, Unk_23d2148_Handle h, u32 value) {
     Unk_b60780(reinterpret_cast<Unk_b60780_Self*>(p), false, Unk_23d2148_Handle(h.Get()), value);
 }
@@ -179,7 +177,7 @@ void Unk_b9aa60(Unk_b9aa60_Self* self) {
         return;
     if (!Unk_23d2148_IsAlive(self->field_e8))
         return;
-    if (!Unk_b9aa60_Ask(Unk_b9aa60_LockOwner(self->field_70).Get(), self->field_e8))
+    if (!Unk_b659b0(Unk_b9aa60_LockOwner(self->field_70).Get(), self->field_e8))
         return;
     if (self->field_2d5) {
         Unk_b9aa60_AskParts(self);

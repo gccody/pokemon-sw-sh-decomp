@@ -64,10 +64,10 @@ static inline Unk_239a418_Ref<Unk_23d08c0> Unk_b93a80_LockOwner(const Unk_23d214
 // its own.
 // 0x7100b93a80
 void Unk_b93a80(Unk_23d2148* self, bool start, u64 a2, u64 a3, u64 a4, bool flag) {
-    if (self->field_98 != 0)
+    if (self->field_88.field_10 != 0)
         return;
     self->field_610 = a2;
-    self->field_98 = 1;
+    self->field_88.field_10 = 1;
     const char* path = self->field_b0 == *Unk_b364c0(self->field_a0, 14)
                            ? "p1_base/anime/p1_anim_nx64.gfbanmcfg"
                            : "p2_base/anime/p2_anim_nx64.gfbanmcfg";

@@ -68,10 +68,6 @@ static inline s32 Unk_b92560_FindPart(const std::vector<Unk_b92560_Part>& parts,
     return it == parts.end() ? -1 : static_cast<s32>(std::distance(parts.begin(), it));
 }
 
-// The model object's type (0x710096ccf0).
-struct Unk_239ca40 {
-    static Unk_239a418_Type* Unk_GetType();
-};
 extern template bool Unk_61a530<Unk_239ca40>(Unk_239a498* object);
 u32 Unk_615bd0(void* self, void* name);
 void Unk_615c50(void* self, u32 index, bool value, u32 channel);
