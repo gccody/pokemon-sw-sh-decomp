@@ -105,7 +105,7 @@ struct Unk_239a418 {
     Unk_239a418() {}
     Unk_239a418(const Unk_239a418&);
 };
-void Unk_c445f0(u64, u32, u32);
+void Unk_c445f0(u64, u32, bool);
 extern u64 Unk_24ba638;
 
 // 0x7101507bc0

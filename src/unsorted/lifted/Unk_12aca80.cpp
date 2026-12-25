@@ -61,7 +61,7 @@ void Unk_129ff40(void*);
 void Unk_12ae680(u64, u32);
 void Unk_12a5060(void*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
-u64 Unk_c445f0(u64, u32, u32);
+u64 Unk_c445f0(u64, u32, bool);
 extern Unk_5cfad0_Literal Unk_242be58 __attribute__((visibility("hidden")));
 extern u64 Unk_24ba638;
 
