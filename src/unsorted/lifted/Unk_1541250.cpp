@@ -181,7 +181,7 @@ void Unk_1543ea0(void*);
 void Unk_c43ed0(u64, u32, u32, u32);
 extern u64 Unk_24ba638;
 void Unk_1542ae0_call(void*);
-void Unk_c445f0(u64, u32, u32);
+void Unk_c445f0(u64, u32, bool);
 void Unk_153c320_call(const Unk_153c320*, bool);
 namespace nn {
 namespace diag {

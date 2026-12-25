@@ -247,3 +247,14 @@ void Unk_dcd660() {
     if (Unk_dcaa80().m_ptr != nullptr)
         Unk_dcfc30(reinterpret_cast<u8*>(Unk_dcaa80().m_ptr->field_68) + 0x420);
 }
+
+struct Unk_dcd170_Self;
+u32 Unk_dcd170(Unk_dcd170_Self* self, const u64* from, u64* out, u32 room);
+
+// 0x7100dcd0d0
+u32 Unk_dcd0d0(const u64* from, u64* out, u32 room) {
+    if (Unk_dcaa80().m_ptr == nullptr)
+        return 0;
+    return Unk_dcd170(reinterpret_cast<Unk_dcd170_Self*>(Unk_dcaa80().m_ptr->field_68), from, out,
+                      room);
+}
