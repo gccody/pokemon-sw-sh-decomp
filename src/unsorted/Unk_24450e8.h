@@ -44,6 +44,18 @@ public:
         words[2] = reinterpret_cast<u64>(copy);
         words[3] = reinterpret_cast<u64>(move);
     }
+    // Holds a callable that calls a member function on an object.
+    template <class T, class F, class A, class B, class C, class D>
+    Unk_add740_Callable(T* object, F function, A invoke, B dispose, C copy, D move) : field_0() {
+        *reinterpret_cast<T**>(&field_20) = object;
+        *reinterpret_cast<u64*>(field_20 + 0x8) = reinterpret_cast<u64>(function);
+        *reinterpret_cast<u64*>(field_20 + 0x10) = 0;
+        u64* words = reinterpret_cast<Words*>(this)->field_0;
+        words[0] = reinterpret_cast<u64>(invoke);
+        words[1] = reinterpret_cast<u64>(dispose);
+        words[2] = reinterpret_cast<u64>(copy);
+        words[3] = reinterpret_cast<u64>(move);
+    }
     ~Unk_add740_Callable() { Unk_Drop(field_0.field_8); }
 
     // Holds a copy of the other's instead of its own, which `dispose` disposes of.
