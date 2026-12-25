@@ -7,6 +7,7 @@
 
 #include <types.h>
 
+#include "gflib3/Unk_5ab480.h"
 #include "gflib3/Unk_5ac2f0.h"
 #include "unsorted/Unk_2771620.h"
 
@@ -21,13 +22,13 @@ public:
     Unk_2398480();
     virtual ~Unk_2398480() {}
     virtual void vf2() = 0;
-    virtual void vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg) = 0;
+    virtual void vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg, f32 weight) = 0;
     virtual void vf4(Unk_2398808_Owner* owner, f32 t) = 0;
     virtual void vf5(Unk_2398808_Owner* owner, Unk_596e80* arg) = 0;
 };
 
 u8* Unk_596e80_getFieldc8Ptr(Unk_596e80* self);
-void Unk_59f2f0_call(const Unk_59f2f0* self, void* value);
+void Unk_59f2f0_call(const Unk_59f2f0* self, void* value, f32 weight);
 bool Unk_5971f0(void* self, const u64* key);
 void Unk_615c50(void* self, u32 index, bool value, u32 channel);
 
@@ -62,23 +63,12 @@ struct Unk_2398808_Owner {
 };
 PKMN_OFFSET_ASSERT(Unk_2398808_Owner, field_360, 0x360);
 
-// A blend entry: an index into the blend functions (0x7102398678), its
-// weight and its value.
-struct alignas(4) Unk_5ab480 {
-    u32 field_0;
-    f32 field_4;
-    f32 field_8;
-};
-PKMN_SIZE_ASSERT(Unk_5ab480, 0xc);
-
-extern void (Unk_5ab480::* const Unk_2398678[])(f32 weight, const void* value);
-
 class Unk_2398808 : public Unk_2398480 {
 public:
     explicit Unk_2398808(Unk_2398808_Owner* owner);
     ~Unk_2398808() override;
     void vf2() override;
-    void vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg) override;
+    void vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg, f32 weight) override;
     void vf4(Unk_2398808_Owner* owner, f32 t) override;
     void vf5(Unk_2398808_Owner* owner, Unk_596e80* arg) override;
 
@@ -109,8 +99,8 @@ void Unk_2398808::vf2() {
 }
 
 // 0x71005abc80
-void Unk_2398808::vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg) {
-    Unk_59f2f0_call(arg, &field_8);
+void Unk_2398808::vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg, f32 weight) {
+    Unk_59f2f0_call(arg, &field_8, weight);
 }
 
 // 0x71005abc90

@@ -1087,11 +1087,11 @@ struct Unk_59f2e0 {
 PKMN_OFFSET_ASSERT(Unk_59f2e0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_59f2e0, field_170, 0x170);
 
-void Unk_5a5a90(void*, void*, u64);
+void Unk_5a5a90(void*, void*, u64, f32);
 
 // 0x710059f2e0
-void Unk_59f2e0_call(const Unk_59f2e0* self, void* value) {
-    Unk_5a5a90(self->field_170, value, self->field_0);
+void Unk_59f2e0_call(const Unk_59f2e0* self, void* value, f32 weight) {
+    Unk_5a5a90(self->field_170, value, self->field_0, weight);
 }
 
 struct Unk_59f2f0 {
@@ -1100,11 +1100,11 @@ struct Unk_59f2f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_59f2f0, field_190, 0x190);
 
-void Unk_5a90c0(void*, void*);
+void Unk_5a90c0(void*, void*, f32);
 
 // 0x710059f2f0
-void Unk_59f2f0_call(const Unk_59f2f0* self, void* value) {
-    Unk_5a90c0(self->field_190, value);
+void Unk_59f2f0_call(const Unk_59f2f0* self, void* value, f32 weight) {
+    Unk_5a90c0(self->field_190, value, weight);
 }
 
 struct Unk_59f300 {

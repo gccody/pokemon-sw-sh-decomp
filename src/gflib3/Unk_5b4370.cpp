@@ -33,16 +33,14 @@ void Unk_5b4780(void* weak, bool value) {
 }
 
 // 0x71005b47f0
-// NON_MATCHING: block layout only. The original keeps the store of the empty
-// reference (no handle) apart from the destructor's and shares the `return
-// 0` block with a null lock, tail-duplicating the return; this merges the two
-// stores. The float getter (0x71005b4870), written the same way, matches.
 s32 Unk_5b47f0(const void* weak) {
     const Unk_5b9680_Weak* self = static_cast<const Unk_5b9680_Weak*>(weak);
-    Unk_239a418_Ref<Unk_27715a0> object = self->Lock();
-    if (object.m_ptr == nullptr)
-        return 0;
-    return object.m_ptr->vf11(self->field_c);
+    {
+        Unk_239a418_Ref<Unk_27715a0> object = self->Lock();
+        if (object.m_ptr != nullptr)
+            return object.m_ptr->vf11(self->field_c);
+    }
+    return 0;
 }
 
 // An entry of Unk_2398848's vector at +0xf8 (Unk_2398848_Trigger, src/gflib3/

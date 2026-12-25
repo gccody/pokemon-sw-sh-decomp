@@ -17,26 +17,25 @@ f32 Unk_5b4870(const void* weak) {
 }
 
 // 0x71005b48f0
-// NON_MATCHING: block layout only. The original keeps the store of the empty
-// reference (no handle) apart from the destructor's and shares the `return
-// false` block with a null lock, tail-duplicating the return; this merges the two
-// stores. The float getter (0x71005b4870), written the same way, matches.
 bool Unk_5b48f0(const void* weak) {
     const Unk_5b9680_Weak* self = static_cast<const Unk_5b9680_Weak*>(weak);
-    Unk_239a418_Ref<Unk_27715a0> object = self->Lock();
-    if (object.m_ptr == nullptr)
-        return false;
-    return object.m_ptr->vf21(self->field_c);
+    {
+        Unk_239a418_Ref<Unk_27715a0> object = self->Lock();
+        if (object.m_ptr != nullptr)
+            return object.m_ptr->vf21(self->field_c);
+    }
+    return false;
 }
 
 // 0x71005b4970
-// NON_MATCHING: as 0x71005b48f0's.
 bool Unk_5b4970(const void* weak) {
     const Unk_5b9680_Weak* self = static_cast<const Unk_5b9680_Weak*>(weak);
-    Unk_239a418_Ref<Unk_27715a0> object = self->Lock();
-    if (object.m_ptr == nullptr)
-        return false;
-    return object.m_ptr->vf26(self->field_c);
+    {
+        Unk_239a418_Ref<Unk_27715a0> object = self->Lock();
+        if (object.m_ptr != nullptr)
+            return object.m_ptr->vf26(self->field_c);
+    }
+    return false;
 }
 
 // 0x71005b49f0
@@ -93,21 +92,13 @@ PKMN_OFFSET_ASSERT(Unk_5b5720, field_30, 0x30);
 void Unk_5b6650(Unk_5b57a0* motion, f32 frame);
 
 // 0x71005b4ee0
-// NON_MATCHING: stack slots only. The original puts `to` below the event
-// (sp, then the event at sp+8); here the event is at sp and `to` above it.
-// Both handles are made by 0x71005b9120, which is probably their constructor
-// (it's named as a leaf setter): temporaries made by it may give the
-// original's order.
 void Unk_2398c40::Unk_5b4ee0(f32 frame, Unk_5b4ee0_Callable& callable) {
     Unk_5b57a0* before = Unk_5b64a0(field_1b0.get());
     Unk_5b6650(field_1b0.get(), frame);
     Unk_5b57a0* after = Unk_5b64a0(field_1b0.get());
     if (before != after && callable) {
-        Unk_5b9120 from;
-        Unk_5b9120_setField0(&from, reinterpret_cast<u64>(before));
-        Unk_5b9120 to;
-        Unk_5b9120_setField0(&to, reinterpret_cast<u64>(after));
-        Unk_5b5720 event(from, to, field_68, field_60);
+        const Unk_5b9120 from(before);
+        Unk_5b5720 event(from, Unk_5b9120(after), field_68, field_60);
         callable(&event);
     }
 }
