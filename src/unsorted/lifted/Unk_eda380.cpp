@@ -158,7 +158,7 @@ void Unk_eda7e0_set(const Unk_eda7e0*, Unk_eda7e0_arg1*);
 void Unk_1787f70(Unk_1787d90_CommandBuffer*);
 void Unk_1789270(Unk_1787d90_CommandBuffer*, s32);
 void Unk_1787fd0(Unk_1787d90_CommandBuffer*);
-void Unk_5f7540(void*, u64);
+void Unk_5f7540(u64, u64);
 void Unk_17876c0(Unk_17876c0_Info*);
 u32 Unk_5f8bc0(const Unk_5f8bc0_Self*);
 u32 Unk_5f8c40(const Unk_5f8bc0_Self*);
@@ -204,7 +204,7 @@ void Unk_eda380(void* a0, void* a1) {
         }
         Unk_1787fd0(reinterpret_cast<Unk_1787d90_CommandBuffer*>(p4));
         void* p5 = Unk_24ba120;
-        Unk_5f7540(p5, reinterpret_cast<u64>(self));
+        Unk_5f7540(reinterpret_cast<u64>(p5), reinterpret_cast<u64>(self));
     } else {
         void* p6 = self->field_58;
         Unk_eda380_S1* p7 = &static_cast<Unk_eda380_S1*>(p6)[v1];

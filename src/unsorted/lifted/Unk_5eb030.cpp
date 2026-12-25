@@ -70,7 +70,7 @@ void Unk_5f1b30_set(const Unk_5f1b30*, Unk_5f1b30_arg1*) __attribute__((visibili
 void Unk_1787f70(Unk_1787d90_CommandBuffer*);
 void Unk_1789270(Unk_1787d90_CommandBuffer*, s32);
 void Unk_1787fd0(Unk_1787d90_CommandBuffer*);
-void Unk_5f7540(void*, u64);
+void Unk_5f7540(u64, u64);
 void Unk_5efcd0(void*);
 void Unk_178dfa0(Unk_178dfa0_Queue*, const Unk_1787d90_CommandBuffer*, Unk_178dfa0_Sync*);
 void Unk_5eaa20(void*, void*);
@@ -108,7 +108,7 @@ void Unk_5eb030(void* a0, Unk_2399590_Arg* a1) {
             p1->field_168 = 0;
         }
         Unk_1787fd0(reinterpret_cast<Unk_1787d90_CommandBuffer*>(p1));
-        Unk_5f7540(Unk_24ba120, reinterpret_cast<u64>(p0));
+        Unk_5f7540(reinterpret_cast<u64>(Unk_24ba120), reinterpret_cast<u64>(p0));
     } else {
         Unk_5eb030_S1* p2 = &static_cast<Unk_5eb030_S1*>(p0->field_58)[v1];
         Unk_1787f70(reinterpret_cast<Unk_1787d90_CommandBuffer*>(p2));
