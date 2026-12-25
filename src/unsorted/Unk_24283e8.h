@@ -18,7 +18,14 @@ public:
     u8 _78[0x348];
     // What vf7 makes (a class on Unk_24284d0); vf7 runs it with the object.
     Unk_239a418_Ref<Unk_239a418> field_3c0;
-    u8 _3c8[0x768];
+    u8 _3c8[0x60];
+    // Its "matching_status" view.
+    Unk_239a418_Ref<Unk_239a418> field_428;
+    u8 _430[0x670];
+    bool field_aa0;
+    u8 _aa1[0x8f];
 };
 PKMN_OFFSET_ASSERT(Unk_24283e8, field_3c0, 0x3c0);
+PKMN_OFFSET_ASSERT(Unk_24283e8, field_428, 0x428);
+PKMN_OFFSET_ASSERT(Unk_24283e8, field_aa0, 0xaa0);
 PKMN_SIZE_ASSERT(Unk_24283e8, 0xb30);

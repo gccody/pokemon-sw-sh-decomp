@@ -15,6 +15,8 @@
 // src/unsorted/Unk_24284d0_Make.h). What the callables run is lambdas of the
 // vf7s in the original; here they're functions, most of them in
 // src/unsorted/lifted and src/unsorted/leaf.
+#include "contents/common/framework.h"
+#include "unsorted/Unk_24283e8.h"
 #include "unsorted/Unk_24284d0_Make.h"
 
 // What an object does with a message's name (src/unsorted/Unk_1127d00.h),
@@ -27,21 +29,28 @@ void Unk_1287c80(Unk_24284d0* self, const char* name, bool arg2);
 bool Unk_1288770(Unk_24284d0* self, const char* name);
 bool Unk_12889b0(Unk_24284d0* self, const char* name);
 
-// A reference to a new object of one of the classes: its constructor makes
-// the object on the allocator. One per class that several functions make.
-#define UNK_12851F0_MADE(Name)                           \
-    struct Name : Unk_239a418_Ref<Unk_239a418> {         \
-        explicit Name(Unk_239a418_Allocator* allocator); \
-    }
+struct Unk_126a9b0;
+bool Unk_126a9b0_getFieldaa0(const Unk_126a9b0*);
 
-UNK_12851F0_MADE(Unk_12857e0_Made);  // Unk_242a258
-UNK_12851F0_MADE(Unk_1287000_Made);  // Unk_242a348
-UNK_12851F0_MADE(Unk_1287db0_Made);  // Unk_242a438
-UNK_12851F0_MADE(Unk_1288890_Made);  // Unk_242a528
-UNK_12851F0_MADE(Unk_1288ad0_Made);  // Unk_242a618
-UNK_12851F0_MADE(Unk_128b440_Made);  // Unk_242a7f8
-UNK_12851F0_MADE(Unk_12855a0_Made);  // Unk_242a8e8
-UNK_12851F0_MADE(Unk_12856c0_Made);  // Unk_242a9d8
+// The view of the matching's state (its functions are in
+// src/unsorted/Unk_125ea60.cpp); its getter is out of line.
+class Unk_2428680 : public Unk_23f4660 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
+// The camp's frame: what its states' field_68 refers to. Its getter is out
+// of line (0x710125de00).
+class Unk_2427960 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+
+    Unk_1127d00_Owner* field_60;
+};
+
+// 0x710128c0e0: takes what the owner keeps under `hash` into `out`, with the
+// owner locked; whether there was something.
+bool Unk_128c0e0(Unk_1127d00_Owner* self, u64 hash, Unk_239a418_Ref<Unk_239a418>* out);
 
 namespace {
 
@@ -91,14 +100,8 @@ public:
     Unk_239a418_Ref<Unk_239a418> vf8() override;  // 0x71012862c0
     // 0x7101286500
     void vf11() override { field_78.Reset(); }
-    // 0x7101286520
-    void vf12() override {
-        Unk_Assign(Unk_1266170() ? field_70 : field_78, Unk_1288ad0_Made(field_8));
-    }
-    // 0x7101286590
-    void vf13() override {
-        Unk_Assign(Unk_1266170() ? field_70 : field_78, Unk_1288890_Made(field_8));
-    }
+    void vf12() override;  // 0x7101286520
+    void vf13() override;  // 0x7101286590
 };
 
 // vtable 0x710242a348
@@ -195,10 +198,8 @@ public:
     UNK_12851F0_TYPE()
     void vf7(u64 arg) override;                   // 0x710128c4f0
     Unk_239a418_Ref<Unk_239a418> vf8() override;  // 0x710128c700
-    // 0x710128c8b0
-    void vf12() override { Unk_Assign(field_70, Unk_1288ad0_Made(field_8)); }
-    // 0x710128c900
-    void vf13() override { Unk_Assign(field_70, Unk_1288890_Made(field_8)); }
+    void vf12() override;                         // 0x710128c8b0
+    void vf13() override;                         // 0x710128c900
 };
 
 // vtable 0x710242a9d8
@@ -251,6 +252,43 @@ public:
     void vf13() override { field_78.Reset(); }
 };
 
+// References to a new object of one of the classes, one per class that several
+// functions make: the constructor (defined further down) makes the object on
+// the allocator.
+#define UNK_12851F0_MADE(Name)                           \
+    struct Name : Unk_239a418_Ref<Unk_239a418> {         \
+        explicit Name(Unk_239a418_Allocator* allocator); \
+    }
+
+UNK_12851F0_MADE(Unk_12857e0_Made);  // 0x71012857e0
+UNK_12851F0_MADE(Unk_1287000_Made);  // 0x7101287000
+UNK_12851F0_MADE(Unk_1287db0_Made);  // 0x7101287db0
+UNK_12851F0_MADE(Unk_1288890_Made);  // 0x7101288890
+UNK_12851F0_MADE(Unk_1288ad0_Made);  // 0x7101288ad0
+UNK_12851F0_MADE(Unk_128b440_Made);  // 0x710128b440
+UNK_12851F0_MADE(Unk_12855a0_Made);  // 0x71012855a0
+UNK_12851F0_MADE(Unk_12856c0_Made);  // 0x71012856c0
+
+// 0x7101286520
+void Unk_242a258::vf12() {
+    Unk_Assign(Unk_1266170() ? field_70 : field_78, Unk_1288ad0_Made(field_8));
+}
+
+// 0x7101286590
+void Unk_242a258::vf13() {
+    Unk_Assign(Unk_1266170() ? field_70 : field_78, Unk_1288890_Made(field_8));
+}
+
+// 0x710128c8b0
+void Unk_242a8e8::vf12() {
+    Unk_Assign(field_70, Unk_1288ad0_Made(field_8));
+}
+
+// 0x710128c900
+void Unk_242a8e8::vf13() {
+    Unk_Assign(field_70, Unk_1288890_Made(field_8));
+}
+
 // 0x7101286600
 void Unk_12851f0_Base::vf14() {
     switch (field_3c0) {
@@ -268,9 +306,73 @@ void Unk_12851f0_Base::vf14() {
 
 }  // namespace
 
+// vtable 0x710242a180 (its other functions are in
+// src/unsorted/types/Unk_12859c0.cpp): what holds the first of the objects.
+class Unk_242a170 : public Unk_24283e8 {
+public:
+    ~Unk_242a170() override;
+    const Unk_239a418_Type* vf_type() override;
+    void vf7() override;
+
+    Unk_1127d00_Owner* Unk_GetOwner() {
+        return Unk_DynamicCast<Unk_2427960>(Unk_HandleObject(field_68))->field_60;
+    }
+
+    Unk_239a418_Ref<Unk_239a418> field_b30;
+};
+PKMN_OFFSET_ASSERT(Unk_242a170, field_b30, 0xb30);
+
+// Makes a reference hold `object`: what it held is let go of last.
+inline void Unk_Hold(Unk_239a418_Ref<Unk_239a418>& to, Unk_239a418* object) {
+    Unk_239a418_Ref<Unk_239a418> ref(object);
+    std::swap(to.m_ptr, ref.m_ptr);
+}
+
+// 0x71012851f0
+void Unk_242a170::vf7() {
+    Unk_Hold(field_428, Unk_StateView<Unk_2428680>(this, "matching_status"));
+    Unk_128c0e0(Unk_GetOwner(), 0x6a368cfd19f9e7f9, &field_b30);
+    bool flag = false;
+    if (Unk_1278500(Unk_GetOwner(), 0xb562943c93a7ecfe, reinterpret_cast<u64>(&flag))) {
+        Unk_Assign(field_3c0, Unk_12855a0_Made(field_8));
+        field_aa0 = flag;
+        if (!flag)
+            static_cast<Unk_24284d0*>(field_3c0.m_ptr)->Unk_126ad50(Unk_12856c0_Made(field_8));
+    } else if (Unk_GetOwner()->Unk_Take(0x1e6024bab2bcdbec)) {
+        Unk_Assign(field_3c0, Unk_12857e0_Made(field_8));
+    } else {
+        Unk_Assign(field_3c0, Unk_12856c0_Made(field_8));
+    }
+    static_cast<Unk_24284d0*>(field_3c0.m_ptr)->vf7(reinterpret_cast<u64>(this));
+}
+
+// The constructors of the references, after the first function that makes
+// objects: a class's functions and its type's statics are emitted where the
+// deferred functions first need it, and those are taken in the order of their
+// definitions once something has called them. The statics of the types are laid
+// out in the order of the classes' vtables.
+#define UNK_12851F0_MAKE(Name, Class)            \
+    Name::Name(Unk_239a418_Allocator* allocator) \
+        : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Class>(allocator)) {}
+
+namespace {
+
+UNK_12851F0_MAKE(Unk_12857e0_Made, Unk_242a258)  // 0x71012857e0
+UNK_12851F0_MAKE(Unk_1287000_Made, Unk_242a348)  // 0x7101287000
+UNK_12851F0_MAKE(Unk_1287db0_Made, Unk_242a438)  // 0x7101287db0
+UNK_12851F0_MAKE(Unk_1288890_Made, Unk_242a528)  // 0x7101288890
+UNK_12851F0_MAKE(Unk_1288ad0_Made, Unk_242a618)  // 0x7101288ad0
+UNK_12851F0_MAKE(Unk_128b440_Made, Unk_242a7f8)  // 0x710128b440
+UNK_12851F0_MAKE(Unk_12855a0_Made, Unk_242a8e8)  // 0x71012855a0
+UNK_12851F0_MAKE(Unk_12856c0_Made, Unk_242a9d8)  // 0x71012856c0
+
+}  // namespace
+
 // The vf7s: each sets its object's callables up.
 
-void Unk_1286d20(Unk_24284d0** captured) UNK_HIDDEN;
+namespace {
+void Unk_1286d20(Unk_24284d0** captured);
+}
 UNK_DESTROY(Unk_1286ec0);
 UNK_COPY(Unk_128a2b0);
 UNK_COPY(Unk_128a2c0);
@@ -282,7 +384,9 @@ UNK_CALL(Unk_128a310);
 UNK_DESTROY(Unk_128a320);
 UNK_COPY(Unk_128a330);
 UNK_COPY(Unk_128a340);
-void Unk_128a350(void* captured) UNK_HIDDEN;
+namespace {
+void Unk_128a350(void* captured);
+}
 UNK_DESTROY(Unk_128a3b0);
 UNK_COPY(Unk_128a3c0);
 UNK_COPY(Unk_128a3d0);
@@ -312,7 +416,9 @@ void Unk_242a258::vf7(u64 arg) {
     Unk_126adb0(this, desc);
 }
 
-void Unk_1287bd0(void* captured) UNK_HIDDEN;
+namespace {
+void Unk_1287bd0(void* captured);
+}
 UNK_DESTROY(Unk_1287c70);
 UNK_COPY(Unk_1288750);
 UNK_COPY(Unk_1288760);
@@ -328,7 +434,9 @@ void Unk_242a348::vf7(u64 arg) {
     Unk_126adb0(this, desc);
 }
 
-void Unk_1289690(void* captured) UNK_HIDDEN;
+namespace {
+void Unk_1289690(void* captured);
+}
 UNK_DESTROY(Unk_1289720);
 UNK_COPY(Unk_1289730);
 UNK_COPY(Unk_1289740);
@@ -346,7 +454,9 @@ void Unk_242a528::vf7(u64 arg) {
     Unk_126b5b0().m_ptr->Unk_126d2f0();
 }
 
-void Unk_128a1f0(void* captured) UNK_HIDDEN;
+namespace {
+void Unk_128a1f0(void* captured);
+}
 UNK_DESTROY(Unk_128a280);
 UNK_COPY(Unk_128a290);
 UNK_COPY(Unk_128a2a0);
@@ -413,7 +523,9 @@ void Unk_242a7f8::vf7(u64 arg) {
     Unk_126adb0(this, desc);
 }
 
-void Unk_128ce90(Unk_24284d0** captured) UNK_HIDDEN;
+namespace {
+void Unk_128ce90(Unk_24284d0** captured);
+}
 UNK_DESTROY(Unk_128cf70);
 UNK_COPY(Unk_128cf80);
 UNK_COPY(Unk_128cf90);
@@ -441,7 +553,9 @@ void Unk_242a8e8::vf7(u64 arg) {
     Unk_126adb0(this, desc);
 }
 
-void Unk_128dfa0(Unk_24284d0** captured) UNK_HIDDEN;
+namespace {
+void Unk_128dfa0(Unk_24284d0** captured);
+}
 UNK_DESTROY(Unk_128e240);
 UNK_COPY(Unk_1290c20);
 UNK_COPY(Unk_1290c30);
@@ -453,7 +567,9 @@ UNK_CALL(Unk_1290c80);
 UNK_DESTROY(Unk_1290c90);
 UNK_COPY(Unk_1290ca0);
 UNK_COPY(Unk_1290cb0);
-void Unk_1290cc0(void* captured) UNK_HIDDEN;
+namespace {
+void Unk_1290cc0(void* captured);
+}
 UNK_DESTROY(Unk_1290d20);
 UNK_COPY(Unk_1290d30);
 UNK_COPY(Unk_1290d40);
@@ -477,11 +593,15 @@ void Unk_242a9d8::vf7(u64 arg) {
     Unk_126adb0(this, desc);
 }
 
-void Unk_128ed40(Unk_24284d0** captured) UNK_HIDDEN;
+namespace {
+void Unk_128ed40(Unk_24284d0** captured);
+}
 UNK_DESTROY(Unk_128ef60);
 UNK_COPY(Unk_1290aa0);
 UNK_COPY(Unk_1290ab0);
-void Unk_1290ac0(void* captured) UNK_HIDDEN;
+namespace {
+void Unk_1290ac0(void* captured);
+}
 UNK_DESTROY(Unk_1290bf0);
 UNK_COPY(Unk_1290c00);
 UNK_COPY(Unk_1290c10);
@@ -499,7 +619,9 @@ void Unk_242aac8::vf7(u64 arg) {
     Unk_126adb0(this, desc);
 }
 
-void Unk_128fa10(Unk_24284d0** captured) UNK_HIDDEN;
+namespace {
+void Unk_128fa10(Unk_24284d0** captured);
+}
 UNK_DESTROY(Unk_128fb60);
 UNK_COPY(Unk_1290a80);
 UNK_COPY(Unk_1290a90);
@@ -523,7 +645,9 @@ UNK_CALL(Unk_12909b0);
 UNK_DESTROY(Unk_12909c0);
 UNK_COPY(Unk_12909d0);
 UNK_COPY(Unk_12909e0);
-void Unk_12909f0(void* captured) UNK_HIDDEN;
+namespace {
+void Unk_12909f0(void* captured);
+}
 UNK_DESTROY(Unk_1290a50);
 UNK_COPY(Unk_1290a60);
 UNK_COPY(Unk_1290a70);
@@ -720,8 +844,10 @@ void Unk_242a708::vf13() {
         Unk_126a3e0(reinterpret_cast<void*>(Unk_GetArg(this)));
 }
 
+namespace {
+
 // 0x7101286d20: what a callable of Unk_242a258 runs
-void Unk_1286d20(Unk_24284d0** captured) {
+inline void Unk_1286d20(Unk_24284d0** captured) {
     Unk_12851f0_Base* self = static_cast<Unk_12851f0_Base*>(*captured);
     if (Unk_1269880()) {
         self->Unk_126aca0()->field_60->Unk_Register(0x8c9861444bc53a2d, false);
@@ -732,6 +858,64 @@ void Unk_1286d20(Unk_24284d0** captured) {
         Unk_SetNext(static_cast<Unk_24284d0*>(self->field_70.m_ptr),
                     Unk_12857e0_Made(self->field_8));
     }
+}
+
+// 0x7101287bd0: what the callable of Unk_242a348 runs
+void Unk_1287bd0(void* captured) {
+    Unk_24284d0* self = *static_cast<Unk_24284d0**>(captured);
+    Unk_1287c80(self, "OnMessageClosed", false);
+    if (self->field_78.m_ptr)
+        self->field_70 = self->field_78;
+    else
+        Unk_Assign(self->field_70, Unk_1287db0_Made(self->field_8));
+}
+
+// 0x7101289690: what the callable of Unk_242a528 runs
+void Unk_1289690(void* captured) {
+    Unk_24284d0* self = *static_cast<Unk_24284d0**>(captured);
+    Unk_1287c80(self, "OnMessageClosed", false);
+    if (Unk_126a9b0_getFieldaa0(reinterpret_cast<const Unk_126a9b0*>(Unk_GetArg(self))))
+        Unk_Assign(self->field_70, Unk_1287db0_Made(self->field_8));
+    else
+        Unk_Assign(self->field_70, Unk_12856c0_Made(self->field_8));
+}
+
+// 0x710128a1f0: what the callable of Unk_242a618 runs
+void Unk_128a1f0(void* captured) {
+    Unk_24284d0* self = *static_cast<Unk_24284d0**>(captured);
+    Unk_1287c80(self, "OnMessageClosed", false);
+    if (Unk_126a9b0_getFieldaa0(reinterpret_cast<const Unk_126a9b0*>(Unk_GetArg(self))))
+        Unk_Assign(self->field_70, Unk_1287db0_Made(self->field_8));
+    else
+        Unk_Assign(self->field_70, Unk_12856c0_Made(self->field_8));
+}
+
+// 0x710128a350: what a callable of Unk_242a258 runs
+void Unk_128a350(void* captured) {
+    Unk_24284d0* self = *static_cast<Unk_24284d0**>(captured);
+    Unk_1286ed0(self, "OnQuitSelected", false);
+    Unk_Assign(self->field_70, Unk_1287db0_Made(self->field_8));
+}
+
+// 0x7101290cc0: what a callable of Unk_242a9d8 runs
+void Unk_1290cc0(void* captured) {
+    Unk_24284d0* self = *static_cast<Unk_24284d0**>(captured);
+    Unk_1286ed0(self, "OnQuitSelected", false);
+    Unk_Assign(self->field_70, Unk_1287db0_Made(self->field_8));
+}
+
+// 0x71012909f0: what a callable of Unk_242aca8 runs
+void Unk_12909f0(void* captured) {
+    Unk_24284d0* self = *static_cast<Unk_24284d0**>(captured);
+    Unk_1286ed0(self, "OnQuitSelected", false);
+    Unk_Assign(self->field_70, Unk_1287db0_Made(self->field_8));
+}
+
+// 0x7101290ac0: what a callable of Unk_242aac8 runs
+void Unk_1290ac0(void* captured) {
+    Unk_24284d0* self = *static_cast<Unk_24284d0**>(captured);
+    self->Unk_126aca0()->field_60->Unk_Register(0x44b3013f578e8a70, false);
+    Unk_Assign(self->field_70, Unk_12856c0_Made(self->field_8));
 }
 
 // 0x710128ce90: what a callable of Unk_242a8e8 runs
@@ -746,52 +930,6 @@ void Unk_128ce90(Unk_24284d0** captured) {
         Unk_CopyNext(static_cast<Unk_24284d0*>(self->field_70.m_ptr), self->field_78);
     }
 }
-
-// The constructors that make the classes, in the classes' order: the types'
-// statics are laid out in the order the classes are emitted in (see
-// Unk_127dd90.cpp).
-//
-// NON_MATCHING (the vf_types of Unk_242a348, Unk_242a438, Unk_242a528,
-// Unk_242a618 and Unk_242a708: 0x7101287270, 0x7101288020, 0x7101288d40,
-// 0x71012898a0, 0x710128a690): Unk_242a708 comes with the first vtable (vf14
-// makes it), where the original has it sixth: there the callables Unk_242a258's
-// vf7 stores are lambdas of it, and the constructors below are local to the
-// TU, so vf7 reaches four classes before vf14 does. That needs every callable
-// of the TU in this file. Until then these five getters address their type's
-// static one place off (`add x0, x8, #0x38` for `#0x28`, ...); nothing else
-// in them differs.
-
-// 0x71012857e0
-Unk_12857e0_Made::Unk_12857e0_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a258>(allocator)) {}
-
-// 0x7101287000
-Unk_1287000_Made::Unk_1287000_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a348>(allocator)) {}
-
-// 0x7101287db0
-Unk_1287db0_Made::Unk_1287db0_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a438>(allocator)) {}
-
-// 0x7101288890
-Unk_1288890_Made::Unk_1288890_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a528>(allocator)) {}
-
-// 0x7101288ad0
-Unk_1288ad0_Made::Unk_1288ad0_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a618>(allocator)) {}
-
-// 0x710128b440
-Unk_128b440_Made::Unk_128b440_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a7f8>(allocator)) {}
-
-// 0x71012855a0
-Unk_12855a0_Made::Unk_12855a0_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a8e8>(allocator)) {}
-
-// 0x71012856c0
-Unk_12856c0_Made::Unk_12856c0_Made(Unk_239a418_Allocator* allocator)
-    : Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242a9d8>(allocator)) {}
 
 // 0x710128dfa0: what a callable of Unk_242a9d8 runs.
 // NON_MATCHING: the address of the allocator (self + 8) is kept in a register
@@ -822,6 +960,8 @@ void Unk_128fa10(Unk_24284d0** captured) {
     Unk_Assign(self->field_70,
                Unk_239a418_Ref<Unk_239a418>(Unk_Create<Unk_242aca8>(self->field_8)));
 }
+
+}  // namespace
 
 // 0x7101286ed0
 void Unk_1286ed0(Unk_24284d0* self, const char* name, bool arg2) {
