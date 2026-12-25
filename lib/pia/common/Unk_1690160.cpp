@@ -5,16 +5,22 @@
 #include "pia/common/Unk_165fb10.h"
 #include "pia/common/Unk_168f910.h"
 
-// The object LocalLeaveWithHostMigrationJobNew's owner points to
-// (placeholder): an address at 0x2a0, and what 0x71016953a0 reads another one
-// from.
-struct Unk_16953a0_arg0 {
-    u8 _0[0x2a0];
-    nn::pia::Unk_1652c70 field_2a0;
-};
-PKMN_OFFSET_ASSERT(Unk_16953a0_arg0, field_2a0, 0x2a0);
+// The object LocalLeaveWithHostMigrationJobNew's owner points to: the address
+// at 0x2a0 is its own.
+namespace nn {
+namespace pia {
+namespace local {
+class LocalProtocol {
+public:
+    bool Unk_16953a0(Unk_1652c70* address);  // the next host's
 
-bool Unk_16953a0(Unk_16953a0_arg0* self, nn::pia::Unk_1652c70* address);
+    u8 _0[0x2a0];
+    Unk_1652c70 field_2a0;
+};
+PKMN_OFFSET_ASSERT(LocalProtocol, field_2a0, 0x2a0);
+}  // namespace local
+}  // namespace pia
+}  // namespace nn
 
 // What an address is written into for a log (placeholder, as in
 // lib/pia/common/Unk_16998e0.h with a larger size; Unk_1653bb0_update is
@@ -140,7 +146,7 @@ u8 LocalLeaveWithHostMigrationJobNew::vf6() {
         return 0xfd;
     }
     Unk_1652c70 next;
-    if (!Unk_16953a0(m_Owner->field_18, &next)) {
+    if (!m_Owner->field_18->Unk_16953a0(&next)) {
         return 0xfd;
     }
     if (Unk_1653b50(reinterpret_cast<const Unk_1653890_arg0*>(&next), reinterpret_cast<const Unk_1653890_arg0*>(&own))) {

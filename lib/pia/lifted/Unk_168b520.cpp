@@ -146,7 +146,11 @@ struct Unk_27fa890_Data_0 {
     u64 field_30;
 };
 PKMN_OFFSET_ASSERT(Unk_27fa890_Data_0, field_30, 0x30);
+struct Unk_1694dc0_Local60;
+struct Unk_16951d0_Local60;
 struct nn::pia::local::LocalProtocol {
+    Unk_1694dc0_Local60 Unk_1694ea0(::Unk_1655080* context);
+    Unk_16951d0_Local60 Unk_1693730();
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -733,8 +737,6 @@ void Unk_1697830_set(Unk_1697830*, u64, u32);
 void Unk_1697840(Unk_1697830*, const void*, u16, u32);
 void Unk_1694530(Unk_169a460_arg1*, Unk_1697830*);
 bool Unk_1653890(const Unk_1653890_arg0*);
-Unk_1694dc0_Local60 Unk_1694ea0(void*, void*);
-Unk_16951d0_Local60 Unk_1693730(void*);
 void Unk_171e140(void*, u32);
 void Unk_1656e20(void*, void*, u32, bool);
 void Unk_16571e0(void*, void*, u32, void*, u32);
@@ -981,7 +983,7 @@ void Unk_1694dc0(void* a0, void* a1) {
         return;
     }
     self->field_478 = 3;
-    Unk_1694dc0_Local60 l1 = Unk_1694ea0(self, p0);
+    Unk_1694dc0_Local60 l1 = reinterpret_cast<nn::pia::local::LocalProtocol*>(self)->Unk_1694ea0(reinterpret_cast<Unk_1655080*>(p0));
 }
 
 // 0x71016951d0
@@ -1003,7 +1005,7 @@ void Unk_16951d0(void* a0, void* a1) {
         return;
     }
     self->field_468 = false;
-    Unk_16951d0_Local60 l1 = Unk_1693730(self);
+    Unk_16951d0_Local60 l1 = reinterpret_cast<nn::pia::local::LocalProtocol*>(self)->Unk_1693730();
 }
 
 // 0x7101696ab0

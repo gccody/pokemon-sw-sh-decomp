@@ -28,9 +28,16 @@ struct Unk_1680420_Stations {
     Unk_1680420_Station m_Items[1];
 };
 
-class Unk_1680420 {
+namespace nn {
+namespace pia {
+namespace local {
+class LocalProtocol {
 public:
-    bool Unk_1693ca0(u8 index);
+    bool vf56(u8 index);
+};
+
+class LdnProtocol : public LocalProtocol {
+public:
     bool Unk_1680420_Add(u8 index);
 
     u8 _0[0x308];
@@ -38,12 +45,15 @@ public:
     u8 _310[0x80ac];
     Unk_1680420_Address m_Addresses[8];
 };
-PKMN_OFFSET_ASSERT(Unk_1680420, m_Addresses, 0x83bc);
+PKMN_OFFSET_ASSERT(LdnProtocol, m_Addresses, 0x83bc);
+}  // namespace local
+}  // namespace pia
+}  // namespace nn
 
 // NON_MATCHING: the host goes through w11, in the original through w10.
 // 0x7101680420: keeps a station's address, unless it's there already.
-bool Unk_1680420::Unk_1680420_Add(u8 index) {
-    bool result = Unk_1693ca0(index);
+bool nn::pia::local::LdnProtocol::Unk_1680420_Add(u8 index) {
+    bool result = vf56(index);
     const Unk_1680420_Address& address = m_Stations->m_Items[index].m_Address;
     for (int i = 0; i < 8; ++i) {
         if (m_Addresses[i].m_Id == address.m_Id) {
