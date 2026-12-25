@@ -174,7 +174,8 @@ Unk_a721b0_Local48 Unk_e7ea90(Unk_e7ea90_Self*, const Unk_5cfaf0_Name&, u32);
 void* Unk_e7f7e0_get(const Unk_e7f7e0*);
 void Unk_14bd9b0(void*, u32, u32, u32, void*);
 void Unk_67be60_call(Unk_67be60*, u64);
-void Unk_1314a80(void*, u32, void*, u8, u8);
+struct Unk_239a418;
+void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
@@ -235,7 +236,7 @@ void Unk_a721b0(void* a0, u32 a1, u64, u32 a3) {
     if (p6 != nullptr) {
         reinterpret_cast<Unk_a721b0_Self_2b0_2e0_48*>(&p6->field_48)->vf2();
     }
-    Unk_1314a80(p6, 0, self->field_610, l1.field_31, l1.field_0);
+    Unk_1314a80(p6, 0, *reinterpret_cast<Unk_239a418*>(self->field_610), l1.field_31, l1.field_0);
     if (p6 != nullptr) {
         reinterpret_cast<Unk_a721b0_Self_2b0_2e0_48*>(&p6->field_48)->vf3();
     }

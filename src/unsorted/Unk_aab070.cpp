@@ -70,7 +70,8 @@ Unk_aab070_Local48 Unk_1052c20(Unk_240b460*);
 Unk_1061a40_Return Unk_1061a40(u64, u64);
 void Unk_67be60_call(Unk_67be60*, u64);
 u8 Unk_136b580_getField105(const Unk_136b580*);
-void Unk_1314a80(void*, u32, void*, u8, u8);
+class Unk_239a418;
+void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 u8 Unk_136b590_getField107(const Unk_136b590*);
 extern void* Unk_27f0358;
 extern u64 Unk_27d1048;
@@ -102,7 +103,7 @@ bool Unk_aab070(void* a0, u32 a1) {
             void* p4 = self->field_638;
             u8 r1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(p3));
             Unk_1314a80(
-                p2, a1, p4, r1,
+                p2, a1, *reinterpret_cast<Unk_239a418*>(p4), r1,
                 Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(l0.field_0->field_8)));
             if (!v0) {
                 reinterpret_cast<Unk_aab070_Self_2b0_2e0_48*>(&p2->field_48)->vf3();

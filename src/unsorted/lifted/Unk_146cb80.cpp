@@ -284,7 +284,8 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
-void Unk_1314a80(void*, u32, void*, u8, u8);
+struct Unk_239a418;
+void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 extern u8 Unk_1f358d8 __attribute__((visibility("hidden")));
 extern u8 Unk_1f35900 __attribute__((visibility("hidden")));
 void Unk_14e1a00(void*, bool);
@@ -395,7 +396,8 @@ void Unk_14710b0(void* a0, void* a1, u32 a2, u32 a3) {
     u64 l0;
     l0 = 0xe50559b8d6f52ec3;
     Unk_67d450(static_cast<Unk_239a418*>(p3), &l0, reinterpret_cast<Unk_239a418*>(p2));
-    Unk_1314a80(p1, 0, *p1_, static_cast<u8>(a2), static_cast<u8>(a3));
+    Unk_1314a80(p1, 0, *reinterpret_cast<Unk_239a418*>(*p1_), static_cast<u8>(a2),
+                static_cast<u8>(a3));
     l0 = 0xd36df2b18c96b732;
     Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<u64>(&l0), 0xa);
     if (p2 != nullptr) {

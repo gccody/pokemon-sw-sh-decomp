@@ -1136,7 +1136,8 @@ extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_14ab0c0(u64, u64);
 extern u8 Unk_1b035e4 __attribute__((visibility("hidden")));
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1314a80(void*, u32, void*, u8, u8);
+struct Unk_239a418;
+void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_13142b0(void*, u32, u32);
 void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
@@ -1692,10 +1693,12 @@ void Unk_14d4080(void* a0, u64 a1, u32 a2, u32 a3) {
     }
     Unk_14d4080_Self_2b0_2e0* p3 = p0->field_2e0;
     if (p3 == nullptr) {
-        Unk_1314a80(nullptr, 0, self->field_5e0, static_cast<u8>(a2), static_cast<u8>(a3));
+        Unk_1314a80(nullptr, 0, *reinterpret_cast<Unk_239a418*>(self->field_5e0),
+                    static_cast<u8>(a2), static_cast<u8>(a3));
     } else {
         reinterpret_cast<Unk_14d4080_Self_2b0_2e0_48*>(&p3->field_48)->vf2();
-        Unk_1314a80(p3, 0, self->field_5e0, static_cast<u8>(a2), static_cast<u8>(a3));
+        Unk_1314a80(p3, 0, *reinterpret_cast<Unk_239a418*>(self->field_5e0), static_cast<u8>(a2),
+                    static_cast<u8>(a3));
         reinterpret_cast<Unk_14d4080_Self_2b0_2e0_48*>(&p3->field_48)->vf3();
     }
     l0 = 0x1b2da8d73d9b3214;

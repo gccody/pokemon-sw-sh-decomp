@@ -42,8 +42,8 @@ void Unk_23ca420::Unk_ae1080() {
         case 1:
             if (field_700.field_30 != 0 && field_700.field_38 != -1 && field_700.field_3a != -1) {
                 Unk_67be60_call(reinterpret_cast<Unk_67be60*>(field_b30.m_ptr), field_700.field_30);
-                Unk_1314a80(field_b38.m_ptr, 0, field_b30.m_ptr, field_700.field_38,
-                            field_700.field_3a);
+                Unk_1314a80(field_b38.m_ptr, 0, *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr),
+                            field_700.field_38, field_700.field_3a);
                 Unk_ae3230_SetPane(field_b28.m_ptr, Unk_5cfaf0_Name::Hash(field_700.field_8),
                                    field_b30);
                 Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
