@@ -9,10 +9,10 @@ struct Unk_14bb6b0_Path {
     Unk_14bb6b0_Path() {
         field_0 = 0;
         field_8 = 0xcbf29ce484222645;  // the hash of ""
-        field_28 = 0;
         field_10 = "";
         field_18 = 0;
         field_20 = nullptr;
+        field_28 = 0;
     }
     Unk_14bb6b0_Path(const Unk_14bb6b0_Path& other) {
         field_8 = 0xcbf29ce484222645;  // the hash of ""

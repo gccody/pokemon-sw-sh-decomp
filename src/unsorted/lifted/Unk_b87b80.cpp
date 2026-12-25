@@ -392,9 +392,9 @@ struct Unk_b9f370_Self_8 {
 };
 void Unk_b87be0(void*);
 void Unk_b892f0(void*, u64);
-void Unk_b40070(void*, u32);
+void Unk_b40070(void*, bool);
 void Unk_b90450(void*);
-void Unk_b406e0(void*, u32);
+void Unk_b406e0(void*, bool);
 void Unk_b917a0(void*, void*);
 void Unk_b92ec0(void*, bool);
 void Unk_59b280(u64);
