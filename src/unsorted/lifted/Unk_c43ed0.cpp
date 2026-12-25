@@ -108,7 +108,8 @@ void Unk_14ab0c0(u64, u64);
 void Unk_c49350(void*);
 void Unk_c494b0(void*);
 void Unk_1443380(void*, void*, u64, bool);
-u64 Unk_c49800(void*, u64);
+struct Unk_c49800_Tag {};
+u64 Unk_c49800(Unk_c49800_Tag, u64);
 extern u8 Unk_23dbb00 __attribute__((visibility("hidden")));
 extern u8 Unk_23dbad8 __attribute__((visibility("hidden")));
 extern u8 Unk_23dbaf0 __attribute__((visibility("hidden")));
@@ -169,11 +170,8 @@ void Unk_c48ff0(void* a0) {
             Unk_c48ff0_Self_190* l0;
             l0 = p0;
             if (p0 != nullptr) {
-                Unk_1443380(
-                    p1, &l0,
-                    Unk_c49800(reinterpret_cast<Unk_c48ff0_Self_190_48*>(&p0->field_48)->vf2(),
-                               self->field_5e8),
-                    false);
+                reinterpret_cast<Unk_c48ff0_Self_190_48*>(&p0->field_48)->vf2();
+                Unk_1443380(p1, &l0, Unk_c49800(Unk_c49800_Tag(), self->field_5e8), false);
                 Unk_Release(l0);
                 Unk_14ac3c0(reinterpret_cast<u64>(self->field_190), 1);
                 Unk_14ab0c0(reinterpret_cast<u64>(self->field_190),
@@ -184,7 +182,7 @@ void Unk_c48ff0(void* a0) {
                             reinterpret_cast<u64>(&Unk_23dbad8) + 0x10);
                 return;
             }
-            Unk_1443380(p1, &l0, Unk_c49800(nullptr, self->field_5e8), false);
+            Unk_1443380(p1, &l0, Unk_c49800(Unk_c49800_Tag(), self->field_5e8), false);
             Unk_Release(l0);
             Unk_14ac3c0(reinterpret_cast<u64>(self->field_190), 1);
             Unk_14ab0c0(reinterpret_cast<u64>(self->field_190),
