@@ -660,7 +660,8 @@ struct Unk_85cfe0_Arg {
     u8 field_0;
     u8 _1[3];
     u32 field_4;
-    u8 field_8[0x1e];  // field_26 of them
+    // The first field_26 are set.
+    u8 field_8[0x1e];
     u8 field_26;
     u8 _27;
     u16 field_28;
@@ -772,32 +773,3 @@ struct Unk_856ad0_Arg {
 };
 PKMN_OFFSET_ASSERT(Unk_856ad0_Arg, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_856ad0_Arg, field_c, 0xc);
-
-// 0x7100862a90 (through Unk_819fb0): a Pokemon and the types it gets.
-struct Unk_862a90_Arg {
-    u8 field_0;
-    u8 _1;
-    u16 field_2_0 : 5;
-    u16 field_2_5 : 5;
-    u16 field_2_a : 6;
-    u32 field_4;
-    u16 field_8;
-    u8 field_a;
-    u8 _b;
-    Unk_23acc98_Message field_c;
-
-    Unk_862a90_Arg()
-        : field_0(0x1f),
-          field_2_0(0),
-          field_2_5(0),
-          field_2_a(0),
-          field_4(0),
-          field_8(0),
-          field_a(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_c, 0xc);
-PKMN_SIZE_ASSERT(Unk_862a90_Arg, 0x30);
