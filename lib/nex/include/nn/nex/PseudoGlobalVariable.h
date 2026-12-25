@@ -56,6 +56,14 @@ public:
             vf2();
         }
     }
+    explicit PseudoGlobalVariable(const T& value) : m_default(value) {
+        m_value = m_default;
+        m_instances = nullptr;
+        Unk_15cee20(Unk_27f3828, this);
+        if (Unk_244fbf0 >= 2) {
+            vf2();
+        }
+    }
     ~PseudoGlobalVariable() override {
         Unk_15ceec0(Unk_27f3828, this);
         vf3();
