@@ -127,7 +127,13 @@ struct Unk_9390c0_Local50_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_9390c0_Local50_18, field_48, 0x48);
 Unk_9390c0_Local60 Unk_e7ea90(Unk_e7ea90_Self*, const Unk_5cfaf0_Name&, u32);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_93b600(void*, void*, void*);
@@ -142,9 +148,11 @@ u32 Unk_9390c0(Unk_9390c0_Self* a0) {
     l0.field_0 = 0x821d6d2a779fe786;
     l0.field_8 = "common/btl_app.dat";
     l0.field_10 = 0x12;
-    Unk_9390c0_Local60 l1 = Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(p0), *reinterpret_cast<Unk_5cfaf0_Name*>(&l0), 0xa);
+    Unk_9390c0_Local60 l1 = Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(p0),
+                                       *reinterpret_cast<Unk_5cfaf0_Name*>(&l0), 0xa);
     {
-        Unk_239a418_Ref<Unk_9390c0_Local60_0_60> p1((*reinterpret_cast<Unk_9390c0_Local60_0**>(&l1))->field_60);
+        Unk_239a418_Ref<Unk_9390c0_Local60_0_60> p1(
+            (*reinterpret_cast<Unk_9390c0_Local60_0**>(&l1))->field_60);
         Unk_9390c0_Local60_0* p2 = *reinterpret_cast<Unk_9390c0_Local60_0**>(&l1);
         if (p2 != nullptr) {
             reinterpret_cast<Unk_9390c0_Local60_0_48*>(&p2->field_48)->vf3();
@@ -153,28 +161,29 @@ u32 Unk_9390c0(Unk_9390c0_Self* a0) {
         u32 v0 = a0->field_20;
         void** p3;
         switch (v0) {
-        case 1: {
-            p3 = reinterpret_cast<void**>(a0->field_30);
-            break;
-        }
-        case 2: {
-            p3 = reinterpret_cast<void**>(a0->field_30);
-            break;
-        }
-        case 3: {
-            p3 = reinterpret_cast<void**>(a0->field_30);
-            break;
-        }
-        case 0: {
-            p3 = reinterpret_cast<void**>(a0->field_28);
-            break;
-        }
-        default:
-            nn::diag::detail::AbortImpl("", "", "", 0);
+            case 1: {
+                p3 = reinterpret_cast<void**>(a0->field_30);
+                break;
+            }
+            case 2: {
+                p3 = reinterpret_cast<void**>(a0->field_30);
+                break;
+            }
+            case 3: {
+                p3 = reinterpret_cast<void**>(a0->field_30);
+                break;
+            }
+            case 0: {
+                p3 = reinterpret_cast<void**>(a0->field_28);
+                break;
+            }
+            default:
+                nn::diag::detail::AbortImpl("", "", "", 0);
         }
         void* p4 = a0->field_40;
         void* p5 = *p3;
-        Unk_67d450(reinterpret_cast<Unk_239a418*>(p1.m_ptr), reinterpret_cast<u64*>(&Unk_1f1b7e8), static_cast<Unk_239a418*>(p4));
+        Unk_67d450(reinterpret_cast<Unk_239a418*>(p1.m_ptr), reinterpret_cast<u64*>(&Unk_1f1b7e8),
+                   static_cast<Unk_239a418*>(p4));
         Unk_e807f0_call(static_cast<Unk_e807f0*>(p5), false);
         l1.field_0 = 0;
         l1.field_4 = 0;

@@ -14,46 +14,6 @@ inline u8 Unk_Flag(u32 word) {
     return word >> Shift & Mask;
 }
 template <u32 N> struct Unk_Stride { u8 _0[N]; };
-struct Unk_1603de0_Local68 {
-    u64 _0[0x3];
-};
-struct Unk_1601d60_Result {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual bool vf11();
-    virtual bool vf12();
-    u8 _8[0x8];
-    u8 field_10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1601d60_Result, field_10, 0x10);
-struct Unk_1603de0_Self_10 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual bool vf6(void*, void*, void*, void*);
-};
-struct Unk_1603de0_Self {
-    u64 _0[0x2];
-    Unk_1603de0_Self_10* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_1603de0_Self, field_10, 0x10);
-struct Unk_1603de0_Arg2 {
-    u64 _0[0x3];
-    u64 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_1603de0_Arg2, field_18, 0x18);
 struct Unk_1609fc0_Arg2 {
     u64 _0[0x8];
     u8 field_40;
@@ -196,9 +156,6 @@ struct Unk_2453368 {
     virtual void vf1();
     Unk_2453368() {}
 };
-Unk_1603de0_Local68 Unk_15ea440(void*, u64, u64);
-Unk_1601d60_Result* Unk_1601d60(void*, void*, u32, bool);
-void Unk_15fde50(void*, void*);
 extern u8 Unk_1f3c0f7 __attribute__((visibility("hidden")));
 extern u8 Unk_1f3c138 __attribute__((visibility("hidden")));
 u32* Unk_6a5230(void*);
@@ -229,56 +186,6 @@ inline T* Unk_PseudoGlobal(void* variable) {
         }
     }
     return reinterpret_cast<T*>(static_cast<u8*>(variable) + 0x18);
-}
-
-// 0x7101603de0
-Unk_1601d60_Result* Unk_1603de0(void* a0, void* a1, void* a2, u32 a3, u8 a4, u32 a5) {
-    Unk_1603de0_Local68 l2;
-    Unk_1603de0_Self* self = static_cast<Unk_1603de0_Self*>(a0);
-    Unk_1603de0_Arg2* p2_ = static_cast<Unk_1603de0_Arg2*>(a2);
-    Unk_1601d60_Result* p3;
-    {
-        nn::nex::StationURL l0;
-        u8 v0 = l0.field_68;
-        if (v0 == 0) {
-            Unk_15e9b40(&l0);
-        }
-        void* p0 = l0.m_address;
-        Unk_1618200(p0, a1);
-        l0.field_69 = false;
-        {
-            Unk_1603de0_Local68 l1 = Unk_15ea440(&l0, reinterpret_cast<u64>(&Unk_1f3c0f7), static_cast<u8>(static_cast<u64>(a4)));
-        }
-        {
-            new (&l2) Unk_1603de0_Local68(Unk_15ea440(&l0, reinterpret_cast<u64>(&Unk_1f3c138), static_cast<u64>(a5)));
-        }
-        Unk_1601d60_Result* r0 = Unk_1601d60(self, &l0, a3, false);
-        bool r1 = r0->vf11();
-        if (!r1 || !r0->vf12()) {
-            Unk_1603de0_Self_10* p1 = self->field_10;
-            if (p1 != nullptr) {
-                u64 v1 = p2_->field_18;
-                void* p2 = r0->field_10;
-                bool v2;
-                if (v1 != 0) {
-                    v2 = p1->vf6(self, p2, p2_, r0);
-                } else {
-                    v2 = p1->vf6(self, p2, reinterpret_cast<void*>(0), r0);
-                }
-                if (v2) {
-                    p3 = r0;
-                } else {
-                    Unk_15fde50(self, r0);
-                    p3 = nullptr;
-                }
-            } else {
-                p3 = r0;
-            }
-        } else {
-            p3 = r0;
-        }
-    }
-    return p3;
 }
 
 // 0x7101609fc0

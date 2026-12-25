@@ -147,7 +147,7 @@ inline bool Unk_10fb9f0_Start(Unk_2418090* step,
             return true;
         }
         call->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(call));
+        Unk_15b9390(call);
         step->vf3();
     }
     return false;

@@ -1,18 +1,23 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <memory>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_6a4d30;
 struct Unk_6a4d50;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_10faaa0_Self_58;
 struct Unk_10faaa0_Self_8;
 struct Unk_10faaa0_Freer {
@@ -116,7 +121,11 @@ void Unk_164c460(void*);
 u64 Unk_6a4d30_get(const Unk_6a4d30*);
 void Unk_163ece0(u64, u64);
 u64 Unk_6a4d50_getFieldb0(const Unk_6a4d50*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern void* Unk_2778bf8;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -151,7 +160,8 @@ void Unk_10faaa0(Unk_10faaa0_Self* a0) {
             Unk_2771620_Scope s0(p0);
             Unk_164c460(r0);
         }
-        a0->field_58 = std::unique_ptr<Unk_10faaa0_Self_58, Unk_10faaa0_Freer>(r0, Unk_10faaa0_Freer{p0, 0xb0, 8});
+        a0->field_58 = std::unique_ptr<Unk_10faaa0_Self_58, Unk_10faaa0_Freer>(
+            r0, Unk_10faaa0_Freer{p0, 0xb0, 8});
         Unk_10faaa0_Self_58* p2 = a0->field_58.get();
         if (p2 != nullptr) {
             p2->vf3(Unk_6a4d30_get(static_cast<const Unk_6a4d30*>(Unk_2778bf8)));
@@ -165,8 +175,10 @@ void Unk_10faaa0(Unk_10faaa0_Self* a0) {
             Unk_2771620_Scope s1(p3);
             r2 = new (r1) Unk_2418028(p3, 0x32);
         }
-        a0->field_c8 = std::unique_ptr<Unk_2418028, Unk_10faaa0_Freer1>(r2, Unk_10faaa0_Freer1{p3, 0x50, 8});
-        Unk_163ece0(Unk_6a4d50_getFieldb0(static_cast<const Unk_6a4d50*>(Unk_2778bf8)), reinterpret_cast<u64>(a0->field_c8.get()));
+        a0->field_c8 =
+            std::unique_ptr<Unk_2418028, Unk_10faaa0_Freer1>(r2, Unk_10faaa0_Freer1{p3, 0x50, 8});
+        Unk_163ece0(Unk_6a4d50_getFieldb0(static_cast<const Unk_6a4d50*>(Unk_2778bf8)),
+                    reinterpret_cast<u64>(a0->field_c8.get()));
     }
     a0->field_f9 = false;
 }

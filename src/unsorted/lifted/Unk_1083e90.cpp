@@ -83,8 +83,7 @@ void Unk_1083e90(void* a0, void* a1, void* a2) {
                 } while (p1 != p3);
             }
             static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = p1;
-            Unk_15b9390(
-                static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0);
+            Unk_15b9390(static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0);
             memset(a0, 0, 0x18);
             p5 = nullptr;
         } else {

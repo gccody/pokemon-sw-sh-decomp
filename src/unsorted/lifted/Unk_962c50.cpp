@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -415,7 +416,10 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 // 0x7100962c50
 void Unk_962c50(void* a0, u32 a1) {
     Unk_962c50_Self* self = static_cast<Unk_962c50_Self*>(a0);
-    Unk_239a418_Ref<void> l0 = Unk_e910e0(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90)).m_ptr);
+    Unk_239a418_Ref<void> l0 = Unk_e910e0(
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90))
+            .m_ptr);
     u32 v0;
     if (a1 != 1 && a1 != 2 && a1 != 3 && a1 != 4) {
         if (self->vf326()->field_140 != 0) {
@@ -428,9 +432,23 @@ void Unk_962c50(void* a0, u32 a1) {
         v0 = a1 + 8;
     }
     Unk_e46ba0(l0.m_ptr, v0);
-    Unk_c5ac60(Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>(reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(self->field_1e18->field_3e8)).m_ptr, 0, 1);
-    Unk_c5ac60(Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>(reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(self->field_1e18->field_3e8)).m_ptr, 1, 1);
-    Unk_c5ac60(Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>(reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(self->field_1e18->field_3e8)).m_ptr, 2, 1);
-    Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8> p4(reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(self->field_1e18->field_3e8));
+    Unk_c5ac60(Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(
+                       self->field_1e18->field_3e8))
+                   .m_ptr,
+               0, 1);
+    Unk_c5ac60(Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(
+                       self->field_1e18->field_3e8))
+                   .m_ptr,
+               1, 1);
+    Unk_c5ac60(Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(
+                       self->field_1e18->field_3e8))
+                   .m_ptr,
+               2, 1);
+    Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8> p4(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_962c50_Self_1e18_3e8>&>(
+            self->field_1e18->field_3e8));
     Unk_c5ac60(p4.m_ptr, 3, 1);
 }

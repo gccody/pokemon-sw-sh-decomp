@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_241b710_Self;
 struct Unk_115bfd0_Self {
@@ -79,14 +79,16 @@ void Unk_115bfd0(void* a0) {
     self->field_450 = 0;
     self->field_488 = false;
     self->field_458 = 0x42a00000;
-    float32x4_t v0 = *Unk_112ea00(reinterpret_cast<Unk_241b710_Self*>(self)) + float32x4_t{0.0f, 8e+01f, 0.0f, 0.0f};
+    float32x4_t v0 = *Unk_112ea00(reinterpret_cast<Unk_241b710_Self*>(self)) +
+                     float32x4_t{0.0f, 8e+01f, 0.0f, 0.0f};
     float32x4_t v1 = *Unk_112e830(reinterpret_cast<Unk_241b710_Self*>(self));
     float32x4_t v2 = Unk_Conjugate(v1);
     float32x4_t v3 = Unk_LengthSq(v1);
     float32x4_t v4 = vrecpeq_f32(v3);
     float32x4_t v5 = v4 * vrecpsq_f32(v4, v3);
     float32x4_t v6 = v2 * (v5 * vrecpsq_f32(v5, v3));
-    float32x4_t v7 = Unk_Multiply(float32x4_t{0.0f, 0.0f, 0.0f, 1.0f}, vbslq_f32(vceqq_f32(v3, vdupq_n_f32(0.0f)), v2, v6));
+    float32x4_t v7 = Unk_Multiply(float32x4_t{0.0f, 0.0f, 0.0f, 1.0f},
+                                  vbslq_f32(vceqq_f32(v3, vdupq_n_f32(0.0f)), v2, v6));
     self->field_3f0 = Unk_Rotate(v0 - *Unk_112ea00(reinterpret_cast<Unk_241b710_Self*>(self)), v7);
 }
 
@@ -97,14 +99,16 @@ void Unk_115c230(void* a0) {
     self->field_450 = 0;
     self->field_488 = false;
     self->field_458 = 0x42a00000;
-    float32x4_t v0 = *Unk_112ea00(reinterpret_cast<Unk_241b710_Self*>(self)) + float32x4_t{0.0f, 8e+01f, 0.0f, 0.0f};
+    float32x4_t v0 = *Unk_112ea00(reinterpret_cast<Unk_241b710_Self*>(self)) +
+                     float32x4_t{0.0f, 8e+01f, 0.0f, 0.0f};
     float32x4_t v1 = *Unk_112e830(reinterpret_cast<Unk_241b710_Self*>(self));
     float32x4_t v2 = Unk_Conjugate(v1);
     float32x4_t v3 = Unk_LengthSq(v1);
     float32x4_t v4 = vrecpeq_f32(v3);
     float32x4_t v5 = v4 * vrecpsq_f32(v4, v3);
     float32x4_t v6 = v2 * (v5 * vrecpsq_f32(v5, v3));
-    float32x4_t v7 = Unk_Multiply(float32x4_t{0.0f, 0.0f, 0.0f, 1.0f}, vbslq_f32(vceqq_f32(v3, vdupq_n_f32(0.0f)), v2, v6));
+    float32x4_t v7 = Unk_Multiply(float32x4_t{0.0f, 0.0f, 0.0f, 1.0f},
+                                  vbslq_f32(vceqq_f32(v3, vdupq_n_f32(0.0f)), v2, v6));
     self->field_3f0 = Unk_Rotate(v0 - *Unk_112ea00(reinterpret_cast<Unk_241b710_Self*>(self)), v7);
     u64 v8 = Unk_1f07bd0.field_0;
     u64 v9 = Unk_1f07bd0.field_8;

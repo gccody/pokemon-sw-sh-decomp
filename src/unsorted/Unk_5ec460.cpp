@@ -1,8 +1,8 @@
 // Scope: common
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 struct Unk_17e9010_Result;
 struct Unk_5d1b50;
 struct Unk_5ec9d0;
@@ -10,10 +10,15 @@ struct Unk_5eca20;
 struct Unk_5eca20_arg1;
 struct Unk_5eca30;
 struct Unk_5eca30_arg1;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -88,7 +93,12 @@ struct Unk_Holds<A, B, C> {
     C c;
 };
 template <class... T>
-inline void Unk_Hold(Unk_Callable* self, void* call, void* dispose, void* copy, void* move, T... held) {
+inline void Unk_Hold(Unk_Callable* self,
+                     void* call,
+                     void* dispose,
+                     void* copy,
+                     void* move,
+                     T... held) {
     self->~Unk_Callable();
     new (self->field_20) Unk_Holds<T...>{held...};
     self->field_0 = reinterpret_cast<u64>(call);
@@ -209,7 +219,11 @@ void Unk_5eca10_update();
 void Unk_5eca20_set(const Unk_5eca20*, Unk_5eca20_arg1*);
 void Unk_5eca30_set(const Unk_5eca30*, Unk_5eca30_arg1*);
 void Unk_5d1d30(void*, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -229,7 +243,6 @@ inline Unk_239a910_Base::Unk_239a910_Base() : Unk_2399590() {
     field_290 = 0;
     field_298 = 1;
 }
-
 
 // 0x71005ec460
 Unk_239a910::Unk_239a910(u64 a0) : Unk_239a910_Base() {
@@ -253,7 +266,9 @@ Unk_239a910::Unk_239a910(u64 a0) : Unk_239a910_Base() {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_5ec460_Local38_0_48*>(&r0->field_48)->vf2();
     }
-    Unk_Hold(&r0->field_2a0, reinterpret_cast<void*>(&Unk_5ec9d0_call), reinterpret_cast<void*>(&Unk_5eca10_update), reinterpret_cast<void*>(&Unk_5eca20_set), reinterpret_cast<void*>(&Unk_5eca30_set), this);
+    Unk_Hold(&r0->field_2a0, reinterpret_cast<void*>(&Unk_5ec9d0_call),
+             reinterpret_cast<void*>(&Unk_5eca10_update), reinterpret_cast<void*>(&Unk_5eca20_set),
+             reinterpret_cast<void*>(&Unk_5eca30_set), this);
     r0->field_130 |= 2;
     r0->field_298 = 0;
     Unk_5ec460_Local38_0* l0;

@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_b4c060;
 struct Unk_13c35e0_Local68_0;
@@ -152,7 +152,8 @@ u64 Unk_13c35e0(void* a0, void* a1) {
                 reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf3();
                 Unk_13c35e0_Local68_0* l5;
                 if (p5 != nullptr) {
-                    Unk_13c35e0_Local68_0_48* p6 = reinterpret_cast<Unk_13c35e0_Local68_0_48*>(&p5->field_48);
+                    Unk_13c35e0_Local68_0_48* p6 =
+                        reinterpret_cast<Unk_13c35e0_Local68_0_48*>(&p5->field_48);
                     p6->vf3();
                     l3 = nullptr;
                 }
@@ -182,7 +183,8 @@ u64 Unk_13c35e0(void* a0, void* a1) {
                     reinterpret_cast<Unk_13c35e0_Local68_0_48*>(&p7->field_48)->vf3();
                     l5 = nullptr;
                 }
-                Unk_13c35e0_Self_84* p10 = *reinterpret_cast<Unk_13c35e0_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
+                Unk_13c35e0_Self_84* p10 =
+                    *reinterpret_cast<Unk_13c35e0_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
                 if (p10->field_284 == 1) {
                     l6.field_0 = reinterpret_cast<Unk_13c35e0_Localb0_0*>(0x4c1d933cee18a4ea);
                     l6.field_8 = "LookAtWait";

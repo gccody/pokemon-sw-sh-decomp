@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_106dcb0_Return;
 struct Unk_1076260;
@@ -116,7 +116,8 @@ void Unk_e4d630(Unk_e4d630_Self* a0) {
     Unk_e4f000_Result* r3;
     Unk_e4d630_Local50_0* p7;
     u64 v4;
-    r0 = Unk_c9f940(static_cast<Unk_c9f940_Manager*>(Unk_27d6158), *reinterpret_cast<Unk_c9f940_Tag*>(&l0));
+    r0 = Unk_c9f940(static_cast<Unk_c9f940_Manager*>(Unk_27d6158),
+                    *reinterpret_cast<Unk_c9f940_Tag*>(&l0));
     p0 = a0->field_68;
     p1 = a0->field_70;
     p2 = p0;
@@ -124,13 +125,17 @@ void Unk_e4d630(Unk_e4d630_Self* a0) {
         p3 = a0->field_98;
         p4 = a0->field_a0;
         if (p3 != p4) {
-            if (!Unk_106dd10(*static_cast<Unk_106dcb0_Return*>(Unk_10783f0_getField1e8Ptr(reinterpret_cast<Unk_10783f0*>(p2))), *static_cast<Unk_106dcb0_Return*>(p3))) {
+            if (!Unk_106dd10(*static_cast<Unk_106dcb0_Return*>(
+                                 Unk_10783f0_getField1e8Ptr(reinterpret_cast<Unk_10783f0*>(p2))),
+                             *static_cast<Unk_106dcb0_Return*>(p3))) {
                 p5 = static_cast<u8*>(p3) + 0x28;
                 for (;;) {
                     if (p4 == p5) {
                         break;
                     }
-                    if (Unk_106dd10(*static_cast<Unk_106dcb0_Return*>(Unk_10783f0_getField1e8Ptr(reinterpret_cast<Unk_10783f0*>(p2))), *static_cast<Unk_106dcb0_Return*>(p5))) {
+                    if (Unk_106dd10(*static_cast<Unk_106dcb0_Return*>(Unk_10783f0_getField1e8Ptr(
+                                        reinterpret_cast<Unk_10783f0*>(p2))),
+                                    *static_cast<Unk_106dcb0_Return*>(p5))) {
                         p6 = p5;
                         goto label0;
                     }
@@ -143,18 +148,22 @@ void Unk_e4d630(Unk_e4d630_Self* a0) {
         } else {
             p6 = p4;
         }
-        label0:;
+    label0:;
         if (a0->field_a0 != p6) {
             r1 = Unk_e4cc60(&p2->field_260);
             if (r1 != nullptr) {
                 v0 = r1->field_b0;
                 v1 = v0;
             } else {
-                r2 = Unk_10759a0(Unk_1076260_getField10Ptr(reinterpret_cast<Unk_1076260*>(Unk_1078410_getFielde0Ptr(reinterpret_cast<Unk_1078410*>(p2))->field_10)));
+                r2 = Unk_10759a0(Unk_1076260_getField10Ptr(reinterpret_cast<Unk_1076260*>(
+                    Unk_1078410_getFielde0Ptr(reinterpret_cast<Unk_1078410*>(p2))->field_10)));
                 v1 = r2;
             }
             v2 = r0->field_b0;
-            v3 = vcombine_f32(float32x2_t{vgetq_lane_f32(v2, 0), 0.0f}, float32x2_t{vgetq_lane_f32(v2, 2), 0.0f}) - vcombine_f32(float32x2_t{vgetq_lane_f32(v1, 0), 0.0f}, float32x2_t{vgetq_lane_f32(v1, 2), 0.0f});
+            v3 = vcombine_f32(float32x2_t{vgetq_lane_f32(v2, 0), 0.0f},
+                              float32x2_t{vgetq_lane_f32(v2, 2), 0.0f}) -
+                 vcombine_f32(float32x2_t{vgetq_lane_f32(v1, 0), 0.0f},
+                              float32x2_t{vgetq_lane_f32(v1, 2), 0.0f});
             if (!(Unk_Sum(v3 * v3) > a0->field_5c)) {
                 r3 = Unk_e4f000(a0, p2);
                 if (r3 != nullptr) {

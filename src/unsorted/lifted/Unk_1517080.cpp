@@ -112,7 +112,7 @@ bool Unk_1517080(void* a0) {
                 p3 = p2->field_60;
                 if (p3 == nullptr) {
                     v1 = false;
-                    label0:;
+                label0:;
                     if (!v1) {
                         p4 = nullptr;
                     } else {
@@ -197,7 +197,7 @@ bool Unk_1517080(void* a0) {
         p11 = p10->field_60;
         if (p11 == nullptr) {
             v5 = false;
-            label1:;
+        label1:;
             if (!v5) {
                 p12 = nullptr;
             } else {

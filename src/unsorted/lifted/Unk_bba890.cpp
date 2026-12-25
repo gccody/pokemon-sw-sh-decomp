@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_1311c60;
 struct Unk_239a418;
@@ -12,7 +12,10 @@ struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_Callable {
     ~Unk_Callable() {
         if (void (*dispose)(void*) = field_8) {
@@ -168,18 +171,18 @@ void Unk_bba890(Unk_bba890_Self* a0, u64 a1, u32 a2, void* a3, bool a4, bool a5,
     if (a5) {
         u32 v0;
         switch (a2) {
-        case 1: {
-            v0 = 1;
-            break;
-        }
-        case 2: {
-            v0 = 0;
-            break;
-        }
-        default: {
-            v0 = p2->field_b1 ^ 1;
-            break;
-        }
+            case 1: {
+                v0 = 1;
+                break;
+            }
+            case 2: {
+                v0 = 0;
+                break;
+            }
+            default: {
+                v0 = p2->field_b1 ^ 1;
+                break;
+            }
         }
         l1.field_0 = p2->field_60;
         l1.field_8 = 0;
@@ -193,18 +196,18 @@ void Unk_bba890(Unk_bba890_Self* a0, u64 a1, u32 a2, void* a3, bool a4, bool a5,
     } else {
         u32 v1;
         switch (a2) {
-        case 2: {
-            v1 = 0;
-            break;
-        }
-        default: {
-            v1 = p2->field_b1 ^ 1;
-            break;
-        }
-        case 1: {
-            v1 = 1;
-            break;
-        }
+            case 2: {
+                v1 = 0;
+                break;
+            }
+            default: {
+                v1 = p2->field_b1 ^ 1;
+                break;
+            }
+            case 1: {
+                v1 = 1;
+                break;
+            }
         }
         l1.field_0 = p2->field_60;
         l1.field_8 = 0;
@@ -233,7 +236,8 @@ void Unk_bba890(Unk_bba890_Self* a0, u64 a1, u32 a2, void* a3, bool a4, bool a5,
     u64 v3 = p3_->field_10;
     if (v3 != 0) {
         reinterpret_cast<void (*)(void*, void*)>(v3)(p3_->field_20, a0->field_b0);
-        *reinterpret_cast<Unk_Block<0x20>*>(a0->field_90) = *reinterpret_cast<Unk_Block<0x20>*>(p3_);
+        *reinterpret_cast<Unk_Block<0x20>*>(a0->field_90) =
+            *reinterpret_cast<Unk_Block<0x20>*>(p3_);
     }
     if (!a4) {
         return;

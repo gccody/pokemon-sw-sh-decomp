@@ -4,7 +4,10 @@
 #include <types.h>
 
 struct Unk_137e4a0_Self;
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 // An object with what frees it, three words that are copied whole.
 struct Unk_Owner {
     void* field_0;
@@ -163,7 +166,8 @@ void Unk_137e200(void* a0, void* a1) {
     Unk_137e200_Self_d8* p2 = l0.field_30;
     l0.field_30 = nullptr;
     self->field_d8 = p2;
-    reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(self) + 0xd8)->field_8 = reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(&l0) + 0x30)->field_8;
+    reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(self) + 0xd8)->field_8 =
+        reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(&l0) + 0x30)->field_8;
     Unk_5e65e0(p0);
     Unk_137e4a0(static_cast<Unk_137e4a0_Self*>(self->field_f8));
     Unk_137e690(static_cast<Unk_137e4a0_Self*>(self->field_f8));

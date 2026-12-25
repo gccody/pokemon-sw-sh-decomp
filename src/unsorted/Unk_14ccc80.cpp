@@ -6,9 +6,7 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_12b1550.h"
 
-void Unk_5fc550(void* self);
 void Unk_699f60(void* self, void* other);
-void Unk_611740(void* self, void* other);
 void Unk_682dd0(void* self);
 void Unk_14ab0c0(u64 layout, u64 key);
 void Unk_14ccfd0(void* self, void* request);
@@ -18,19 +16,23 @@ void Unk_14cd230(void* self, void* request);
 extern const u32 Unk_24436e0;
 
 // 0x1f0 bytes: its functions are elsewhere.
-struct alignas(16) Unk_682dd0_Item {
-    Unk_682dd0_Item() { Unk_5fc550(this); }
+struct alignas(16) Unk_611bd0_Fields {
+    Unk_611bd0_Fields();                                      // 0x71005fc550
+    Unk_611bd0_Fields& operator=(Unk_611bd0_Fields&& other);  // 0x7100611740
+
+    u64 field_0[0x3e];
+};
+struct Unk_682dd0_Item : Unk_611bd0_Fields {
+    Unk_682dd0_Item() {}
     ~Unk_682dd0_Item() { Unk_682dd0(this); }
     Unk_682dd0_Item& operator=(const Unk_682dd0_Item& other) {
         Unk_699f60(this, const_cast<Unk_682dd0_Item*>(&other));
         return *this;
     }
     Unk_682dd0_Item& operator=(Unk_682dd0_Item&& other) {
-        Unk_611740(this, &other);
+        Unk_611bd0_Fields::operator=(static_cast<Unk_611bd0_Fields&&>(other));
         return *this;
     }
-
-    u64 field_0[0x3e];
 };
 PKMN_SIZE_ASSERT(Unk_682dd0_Item, 0x1f0);
 

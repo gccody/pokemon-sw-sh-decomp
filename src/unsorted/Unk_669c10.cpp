@@ -1,7 +1,9 @@
 // Scope: common
 #include <types.h>
 struct Unk_667cd0_Self;
-namespace movie { struct Buffer; }
+namespace movie {
+struct Buffer;
+}
 struct movie::Buffer {
     Buffer();
     ~Buffer();

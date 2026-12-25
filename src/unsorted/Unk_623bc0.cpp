@@ -1,7 +1,7 @@
 // Scope: common
+#include <flatbuffers/flatbuffers.h>
 #include <types.h>
 #include <algorithm>
-#include <flatbuffers/flatbuffers.h>
 #include <vector>
 struct Unk_623bc0_Table;
 struct Unk_623bc0_Table_2c;
@@ -10,12 +10,20 @@ struct Unk_623bc0_Table_2c_4 : flatbuffers::Table {
     u8 field_6() const { return GetField<u8>(6, 0); }
 };
 struct Unk_623bc0_Table_2c : flatbuffers::Table {
-    const flatbuffers::Vector<flatbuffers::Offset<Unk_623bc0_Table_2c_4>>* field_4() const { return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_623bc0_Table_2c_4>>*>(4); }
+    const flatbuffers::Vector<flatbuffers::Offset<Unk_623bc0_Table_2c_4>>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_623bc0_Table_2c_4>>*>(
+            4);
+    }
 };
 struct Unk_623bc0_Table : flatbuffers::Table {
-    const Unk_623bc0_Table_2c* field_2c() const { return GetPointer<const Unk_623bc0_Table_2c*>(44); }
+    const Unk_623bc0_Table_2c* field_2c() const {
+        return GetPointer<const Unk_623bc0_Table_2c*>(44);
+    }
 };
-template <u32 Size> struct Unk_Item { u64 _0[Size / 8]; };
+template <u32 Size>
+struct Unk_Item {
+    u64 _0[Size / 8];
+};
 template <typename T, u32 At, typename K>
 struct Unk_KeyIs {
     const K& key;
@@ -54,12 +62,14 @@ PKMN_OFFSET_ASSERT(Unk_623bc0_Self_108, field_0, 0x0);
 inline bool Unk_IsSet(Unk_623bc0_Self* self, u32& cached, const u64& key) {
     if (cached == static_cast<u32>(-1)) {
         s32 index = Unk_KeyedIndex<0x20, 0x0, u64>(&self->field_108, key);
-        cached = index != -1 && index >= 0 && self->field_40->field_2c()->field_4()->Get(index)->field_6() != 0;
+        cached = index != -1 && index >= 0 &&
+                 self->field_40->field_2c()->field_4()->Get(index)->field_6() != 0;
     }
     return cached == 1;
 }
 // 0x7100623bc0
 bool Unk_623bc0(void* a0) {
     Unk_623bc0_Self* self = static_cast<Unk_623bc0_Self*>(a0);
-    return !Unk_IsSet(self, self->field_4b0, 0x958c7285be9e0f19) && !Unk_IsSet(self, self->field_4ac, 0xcd49b0ecb1873739);
+    return !Unk_IsSet(self, self->field_4b0, 0x958c7285be9e0f19) &&
+           !Unk_IsSet(self, self->field_4ac, 0xcd49b0ecb1873739);
 }

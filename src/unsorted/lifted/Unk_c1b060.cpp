@@ -1,18 +1,25 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <types.h>
+#include <new>
 
 struct Unk_1225e60_Self;
 struct Unk_17e9010_Result;
 struct Unk_7c2da0;
-namespace nn { namespace os { struct LightEventType; } }
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -197,11 +204,19 @@ extern u32 Unk_2771620;
 void Unk_13a4980(void*);
 void Unk_7c2da0_set(Unk_7c2da0*);
 Unk_65f110_Result* Unk_65f110();
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_1225e60(Unk_1225e60_Self*, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_2777f60_Data Unk_2777f60;
 extern void* Unk_27ec550;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -251,13 +266,15 @@ Unk_23d9910::Unk_23d9910(void* a0) : Unk_236d378() {
     Unk_65f110_Result* r0 = Unk_65f110();
     u64 r1 = nn::os::GetCurrentThread();
     u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&r0->field_10, &c0, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b0 = __atomic_compare_exchange_n(&r0->field_10, &c0, r1, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b0) {
         bool b1;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(r0->field_4));
             u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&r0->field_10, &c1, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&r0->field_10, &c1, r1, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
     u64 v0 = Unk_2777f60.field_800;
@@ -285,7 +302,10 @@ Unk_23d9910::Unk_23d9910(void* a0) : Unk_236d378() {
     if (!field_464) {
         return;
     }
-    bool v1 = Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90)).m_ptr->field_60;
+    bool v1 =
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90))
+            .m_ptr->field_60;
     if (v1 != 0) {
         return;
     }

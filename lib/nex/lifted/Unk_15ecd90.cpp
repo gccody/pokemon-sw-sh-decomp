@@ -17,7 +17,7 @@ struct Unk_24511e8 : Unk_24511e8_0 {
 PKMN_OFFSET_ASSERT(Unk_24511e8, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_24511e8, field_18, 0x18);
 void Unk_15ece10(void*, u32, u8);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71015ecd90
 Unk_24511e8::~Unk_24511e8() {
@@ -35,5 +35,5 @@ Unk_24511e8::~Unk_24511e8() {
         return;
     }
     field_18 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(p0));
+    Unk_15b9390(p0);
 }

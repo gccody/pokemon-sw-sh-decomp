@@ -1,17 +1,22 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
+#include <string.h>
 #include <types.h>
 #include <memory>
 #include <new>
-#include <stdlib.h>
-#include <string.h>
 
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -133,7 +138,11 @@ PKMN_OFFSET_ASSERT(Unk_7e8a20_Arg1, field_30, 0x30);
 extern u32 Unk_2771620;
 void Unk_7ea5d0(void*);
 void Unk_7ea110(void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -177,7 +186,8 @@ void Unk_7e8a20(Unk_7e8a20_Self* a0, void* a1) {
         Unk_2771620_Scope s0(p0);
         r1 = new (r0) Unk_23ac7a8(p1_->field_0);
     }
-    a0->field_30 = std::unique_ptr<Unk_23ac7a8, Unk_7e8a20_Freer>(r1, Unk_7e8a20_Freer{p0, 0xc10, 8});
+    a0->field_30 =
+        std::unique_ptr<Unk_23ac7a8, Unk_7e8a20_Freer>(r1, Unk_7e8a20_Freer{p0, 0xc10, 8});
     Unk_7e8a20_Self_38* p2 = p1_->field_0;
     void* r2 = p2->vf2(0x410, 8);
     Unk_23ac7c8* r3;
@@ -185,7 +195,8 @@ void Unk_7e8a20(Unk_7e8a20_Self* a0, void* a1) {
         Unk_2771620_Scope s1(p2);
         r3 = new (r2) Unk_23ac7c8(p1_->field_0);
     }
-    a0->field_50 = std::unique_ptr<Unk_23ac7c8, Unk_7e8a20_Freer1>(r3, Unk_7e8a20_Freer1{p2, 0x410, 8});
+    a0->field_50 =
+        std::unique_ptr<Unk_23ac7c8, Unk_7e8a20_Freer1>(r3, Unk_7e8a20_Freer1{p2, 0x410, 8});
     Unk_23ac7c8* p4 = a0->field_50.get();
     memset(a0->field_70, 0, 0xc);
     Unk_7ea5d0(p4);

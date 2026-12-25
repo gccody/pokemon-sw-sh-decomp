@@ -1773,14 +1773,13 @@ static_assert(sizeof(Unk_236d1d8) == 0x110, "Unk_236d1d8");
 
 class Unk_236d308 : public Unk_236d1d8 {};
 
-// 0x71005fc550: constructs a record (src/unsorted/Unk_611bd0.h).
-void Unk_5fc550(void* self);
-
-struct alignas(16) Unk_611bd0_Record {
-    Unk_611bd0_Record() { Unk_5fc550(this); }
+// A record (src/unsorted/Unk_611bd0.h).
+struct alignas(16) Unk_611bd0_Fields {
+    Unk_611bd0_Fields();  // 0x71005fc550
 
     u8 _0[0x1f0];
 };
+struct Unk_611bd0_Record : Unk_611bd0_Fields {};
 
 // Callbacks and a record.
 struct Unk_23d7538_Record {
