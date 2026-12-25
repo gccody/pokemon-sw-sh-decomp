@@ -12,6 +12,7 @@ void* Unk_304840(s32);
 void Unk_3048a0(s32, void*);
 u32 Unk_305660(int poolId);
 void Unk_3ffd90(void*);
+void Unk_3ffdb0(void*);
 
 // The pool of the streaming code (0x7102385a38).
 extern int Unk_2385a38;
@@ -165,12 +166,87 @@ struct Unk_3fe4d0_Item {
 PKMN_OFFSET_ASSERT(Unk_3fe4d0_Item, field_24, 0x24);
 PKMN_SIZE_ASSERT(Unk_3fe4d0_Item, 0x28);
 
+// By file, from the last place in it to the first.
+static s32 Unk_Compare(const Unk_3fe4d0_Item* a, const Unk_3fe4d0_Item* b) {
+    if (static_cast<u32>(a->field_20) < static_cast<u32>(b->field_20)) {
+        return -1;
+    }
+    if (static_cast<u32>(a->field_20) > static_cast<u32>(b->field_20)) {
+        return 1;
+    }
+    if (a->field_0 > b->field_0) {
+        return -1;
+    }
+    if (a->field_0 < b->field_0) {
+        return 1;
+    }
+    if (a->field_8 < b->field_8) {
+        return -1;
+    }
+    if (a->field_8 > b->field_8) {
+        return 1;
+    }
+    return 0;
+}
+
 struct Unk_3fe4d0_List {
     u32 field_0;                // how many
     Unk_3fe4d0_Item* field_8;   // the last one
     Unk_3fe4d0_Item* field_10;  // the first one
 
     Unk_3fe4d0_List() : field_0(0), field_8(nullptr), field_10(nullptr) {}
+
+    // A place in the list: an item and the one before it.
+    struct Unk_Place {
+        Unk_3fe4d0_Item* field_0;
+        Unk_3fe4d0_Item* field_8;
+
+        Unk_Place() {}
+        Unk_Place(Unk_3fe4d0_Item* item, Unk_3fe4d0_Item* before) : field_0(item), field_8(before) {}
+    };
+
+    Unk_Place Unk_Find(Unk_3fe4d0_Item* const& item) const {
+        Unk_Place place(field_10, nullptr);
+        while (place.field_0 != nullptr && place.field_0 != item) {
+            place.field_8 = place.field_0;
+            place.field_0 = place.field_0->field_10;
+        }
+        return place;
+    }
+
+    void Unk_Erase(const Unk_Place& place) {
+        Unk_3fe4d0_Item* next = place.field_0->field_10;
+        if (place.field_0 == field_10) {
+            field_10 = next;
+        } else {
+            place.field_8->field_10 = next;
+        }
+        if (field_8 == place.field_0) {
+            field_8 = place.field_8;
+        }
+        --field_0;
+    }
+
+    void Unk_EraseItem(Unk_3fe4d0_Item* item) {
+        Unk_Place place = Unk_Find(item);
+        if (place.field_0 != nullptr) {
+            Unk_Erase(place);
+        }
+    }
+
+    void Unk_EraseFirst() {
+        if (field_10 == nullptr) {
+            return;
+        }
+        Unk_3fe4d0_Item* next = field_10->field_10;
+        if (next != nullptr) {
+            field_10 = next;
+        } else {
+            field_10 = nullptr;
+            field_8 = nullptr;
+        }
+        --field_0;
+    }
 
     void Unk_EraseAll() {
         field_10 = nullptr;
@@ -199,6 +275,33 @@ struct Unk_2385eb8 {
     void* field_360;
 
     Unk_2385eb8();
+
+    // The place of `item` among the items, sorted.
+    bool Unk_Find(const Unk_3fe4d0_Item* item, u32& index) const {
+        s32 top = 0;
+        s32 bottom = field_28.Length() - 1;
+        do {
+            u32 mid = (bottom - top) / 2 + top;
+            s32 order = Unk_Compare(item, field_28.field_0[mid]);
+            if (order < 0) {
+                bottom = mid - 1;
+            } else if (order > 0) {
+                top = mid + 1;
+            } else {
+                index = mid;
+                return true;
+            }
+        } while (top <= bottom);
+        return false;
+    }
+    void Unk_Forget(Unk_3fe4d0_Item* item) {
+        u32 index;
+        if (Unk_Find(item, index)) {
+            field_28.Erase(index);
+        }
+        item->field_20 = -1;
+    }
+    void Unk_Delete(Unk_3fe4d0_Item* item);
     virtual ~Unk_2385eb8();
 };
 PKMN_OFFSET_ASSERT(Unk_2385eb8, field_28, 0x28);
@@ -416,4 +519,143 @@ void Unk_3ff700(Unk_3fe340_Self* self, u32 level, Unk_3fe340_Block* block) {
         }
     }
     list.Unk_Insert(place, block);
+}
+
+inline void Unk_2385eb8::Unk_Delete(Unk_3fe4d0_Item* item) {
+    field_24 -= item->field_1c;
+    Unk_3ff370(&field_38, item->field_8 - field_38.field_300, item->field_1c);
+    if (item != nullptr) {
+        Unk_3047c0(Unk_2385a38, item);
+    }
+    Unk_3ffd90(field_360);
+}
+
+// An item for `used` bytes: in free memory, or in the place of the items
+// nobody uses.
+// 0x71003fe6d0
+// NON_MATCHING: two constants are hoisted out of the loop in the other order.
+void Unk_3fe6d0(Unk_2385eb8* self, u32 used, u32 align, Unk_3fe4d0_Item*& out) {
+    u32 size = ((used - 1) / align + 1) * align;
+    Unk_3fe4d0_Item* item;
+    do {
+        if (size != 0 && self->field_38.field_310 >= size) {
+            void* data = Unk_3ff210(&self->field_38, size);
+            if (data != nullptr) {
+                item = new (Unk_2385a38) Unk_3fe4d0_Item;
+                if (item != nullptr) {
+                    item->field_18 = used;
+                    item->field_8 = static_cast<u8*>(data);
+                    item->field_10 = nullptr;
+                    item->field_0 = 0;
+                    item->field_24 = 0;
+                    item->field_20 = -1;
+                    item->field_1c = size;
+                    self->field_24 += size;
+                    out = item;
+                    break;
+                }
+                Unk_3ff370(&self->field_38, static_cast<u8*>(data) - self->field_38.field_300, size);
+            }
+        }
+        out = nullptr;
+        out = self->field_8.field_10;
+        if (out == nullptr) {
+            Unk_3ffdb0(self->field_360);
+            return;
+        }
+        self->field_20 -= out->field_18;
+        self->field_8.Unk_EraseFirst();
+        out->field_10 = nullptr;
+        item = out;
+        if (item->field_1c != size) {
+            if (item->field_20 != -1) {
+                self->Unk_Forget(item);
+                item = out;
+            }
+            self->Unk_Delete(item);
+            item = nullptr;
+            out = nullptr;
+        }
+    } while (item == nullptr);
+    ++out->field_24;
+}
+
+static s32 Unk_Compare(const Unk_3fe4d0_Item* item, u32 file, u64 where) {
+    if (static_cast<u32>(item->field_20) > file) {
+        return -1;
+    }
+    if (static_cast<u32>(item->field_20) < file) {
+        return 1;
+    }
+    if (item->field_0 < where) {
+        return -1;
+    }
+    if (item->field_0 > where) {
+        return 1;
+    }
+    return 0;
+}
+
+// The item that has `where` of a file and at least `least` bytes from there:
+// how far into it that is.
+// 0x71003feb10
+// NON_MATCHING: the test of `last` is two branches instead of one.
+u32 Unk_3feb10(Unk_2385eb8* self, u32 file, u64 where, u32 least, u32 align, bool last, u32& size,
+               Unk_3fe4d0_Item*& out) {
+    out = nullptr;
+    if (self->field_28.Length() == 0) {
+        return 0;
+    }
+    s32 top = 0;
+    s32 bottom = self->field_28.Length() - 1;
+    Unk_3fe4d0_Item* item;
+    u32 mid;
+    do {
+        mid = (bottom - top) / 2 + top;
+        item = self->field_28.field_0[mid];
+        s32 order = Unk_Compare(item, file, where);
+        if (order < 0) {
+            bottom = mid - 1;
+        } else if (order > 0) {
+            top = mid + 1;
+        } else {
+            if (size + (item->field_0 - least) >= where) {
+                goto found;
+            }
+            break;
+        }
+    } while (top <= bottom);
+    if (static_cast<u32>(item->field_20) != file || item->field_0 > where ||
+        static_cast<s32>(item->field_0 - least + item->field_18) < static_cast<s32>(where)) {
+        ++mid;
+        if (static_cast<s32>(mid) >= static_cast<s32>(self->field_28.Length())) {
+            return 0;
+        }
+        item = self->field_28.field_0[mid];
+        if (static_cast<u32>(item->field_20) != file || item->field_0 > where ||
+            static_cast<s32>(item->field_0 - least + item->field_18) < static_cast<s32>(where)) {
+            return 0;
+        }
+    }
+found:
+    u32 offset = where - item->field_0;
+    u32 rest = item->field_18 - offset;
+    if (rest > size) {
+        return 0;
+    }
+    if (!(rest == size && last) && rest % align != 0) {
+        return 0;
+    }
+    if (rest >= least && reinterpret_cast<u64>(item->field_8 + offset) % align == 0) {
+        size = rest;
+        if (item->field_24 == 0) {
+            self->field_8.Unk_EraseItem(item);
+            self->field_20 -= item->field_18;
+        }
+        item->field_10 = nullptr;
+        ++item->field_24;
+        out = item;
+        return offset;
+    }
+    return 0;
 }

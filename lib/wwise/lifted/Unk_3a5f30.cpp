@@ -428,8 +428,10 @@ void Unk_34fa00(void*, bool);
 void Unk_38e860(void*);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
-bool Unk_349210(void*, void*);
-extern void* Unk_24bbbe0;
+struct Unk_2383b58;
+struct Unk_3496f0_Prep;
+u32 Unk_349210(Unk_2383b58*, Unk_3496f0_Prep*);
+extern Unk_2383b58* Unk_24bbbe0;
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
 void Unk_3c0fb0(Unk_3c0e30_T*, Unk_3c0e30_Alloc*);
 extern Unk_2380d00_Data Unk_2380d00;
@@ -533,15 +535,15 @@ void Unk_3a7dc0(void* a0, u32 a1, u64 a2, u64 a3, u64 a4) {
 }
 
 // 0x71003a7f50
-bool Unk_3a7f50(void* a0) {
+u32 Unk_3a7f50(void* a0) {
     Unk_3a7f50_Self* self = static_cast<Unk_3a7f50_Self*>(a0);
     if (self->field_8 == 0) {
-        return true;
+        return 1;
     }
     if (self->field_10 != 0) {
-        return true;
+        return 1;
     }
-    return Unk_349210(Unk_24bbbe0, self);
+    return Unk_349210(Unk_24bbbe0, reinterpret_cast<Unk_3496f0_Prep*>(self));
 }
 
 // 0x71003a7fb0

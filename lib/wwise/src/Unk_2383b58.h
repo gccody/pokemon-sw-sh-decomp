@@ -8,6 +8,7 @@
 #include "containers.h"
 #include "hash_list.h"
 #include "list2.h"
+#include "sorted_array.h"
 
 // A lock for a scope.
 struct Unk_2383b58_Lock {
@@ -99,15 +100,23 @@ struct Unk_34aa50_Item;
 struct Unk_34aa50_Policy;
 typedef Unk_HashListBareEx<Unk_34aa50_Key, Unk_34aa50_Item, Unk_34aa50_Policy> Unk_34aa50_Table;
 
+// What a bank says of one of its media.
+struct Unk_237f4b0_Media {
+    u32 field_0;  // its ID, 0 for none
+    u32 field_4;
+    u32 field_8;
+};
+
 // A loaded bank.
 struct Unk_237f4b0 {
     virtual void vf0(bool);
-    u8 field_8;
+    u8 field_8_0 : 1;  // it is going
+    u8 field_8_1 : 1;  // who uses its media is counted
     u8 _9[7];
     Unk_34aa50_Key field_10;
     Unk_237f4b0* field_20;  // next
     void* field_28;
-    void* field_30;
+    Unk_237f4b0_Media* field_30;  // the media it brings
     u64 field_38;
     s32 field_40;  // the pool of field_28
     bool field_44;
@@ -144,10 +153,26 @@ struct Unk_237f4b0 {
 struct Unk_348df0_Media {
     void* field_0;
     u32 field_8;
-    struct Unk_Bank { Unk_237f4b0* field_0; u64 field_8; u64 field_10; };
+    struct Unk_Bank {
+        Unk_237f4b0* field_0;
+        void* field_8;  // where the bank has the data
+        union {
+            s32 field_10;  // and its size
+            u64 field_10_all;
+        };
+
+        Unk_Bank& operator=(const Unk_Bank& other) {
+            field_10_all = other.field_10_all;
+            field_8 = other.field_8;
+            field_0 = other.field_0;
+            return *this;
+        }
+    };
     Unk_Array<Unk_Bank> field_10;
     u32 field_20;  // number of users
     u32 field_24;  // ID
+
+    Unk_348df0_Media() : field_0(nullptr), field_10(), field_20(1) { field_8 = 0; }
 };
 struct Unk_348df0_Node {
     Unk_348df0_Node* field_0;
@@ -173,6 +198,56 @@ struct Unk_348df0_Table : Unk_HashList<Unk_348df0_Node, Unk_348df0_Policy> {
         }
         return nullptr;
     }
+
+    // The media with this ID, made if there is none: null when out of memory.
+    Unk_348df0_Media* Unk_Set(u32 key) {
+        if (HashSize() == 0 || static_cast<f32>(field_18) / static_cast<f32>(HashSize()) > 0.9f)
+            Reserve(HashSize());
+        if (HashSize() == 0)
+            return nullptr;
+        u32 bucket = key % HashSize();
+        for (Unk_348df0_Node* item = field_8.field_0[bucket]; item != nullptr; item = item->field_0) {
+            if (item->field_8 == key)
+                return &item->field_10;
+        }
+        Unk_348df0_Node* item = static_cast<Unk_348df0_Node*>(Unk_3045e0(Unk_237e820, sizeof(Unk_348df0_Node)));
+        if (item == nullptr)
+            return nullptr;
+        item->field_0 = field_8.field_0[bucket];
+        item->field_8 = key;
+        new (&item->field_10, Unk_Placement()) Unk_348df0_Media;
+        field_8.field_0[bucket] = item;
+        ++field_18;
+        return &item->field_10;
+    }
+
+    void Unk_RemoveItem(u32 bucket, Unk_348df0_Node* item, Unk_348df0_Node* prev) {
+        if (prev != nullptr)
+            prev->field_0 = item->field_0;
+        else
+            field_8.field_0[bucket] = item->field_0;
+        item->field_10.field_10.Term();
+        Unk_3047c0(Unk_237e820, item);
+        --field_18;
+    }
+
+    void Unk_UnsetInList(u32 key, u32 bucket) {
+        Unk_348df0_Node* item = field_8.field_0[bucket];
+        Unk_348df0_Node* prev = nullptr;
+        while (item != nullptr) {
+            if (item->field_8 == key)
+                break;
+            prev = item;
+            item = item->field_0;
+        }
+        if (item != nullptr)
+            Unk_RemoveItem(bucket, item, prev);
+    }
+
+    void Unk_Unset(u32 key) {
+        if (HashSize() != 0)
+            Unk_UnsetInList(key, key % HashSize());
+    }
 };
 
 struct Unk_343b50_Policy {
@@ -191,8 +266,20 @@ struct Unk_343b50_Table : Unk_HashListBareEx<Unk_34aa50_Key, Unk_237f4b0, Unk_34
     }
 };
 
-struct Unk_3496f0_Prep { u32 field_0; u32 field_4; u32 field_8; u8 _c[0x14]; };
+// A media to load: they are sorted by where they are in the file.
+struct Unk_3496f0_Prep {
+    u32 field_0;  // its ID
+    u32 field_4;
+    u32 field_8;  // its size
+    u32 field_c;
+    u64 field_10;
+    u64 field_18;
+};
 PKMN_SIZE_ASSERT(Unk_3496f0_Prep, 0x20);
+struct Unk_3496f0_Key {
+    static u32& Get(Unk_3496f0_Prep& prep) { return prep.field_4; }
+};
+typedef Unk_SortedKeyArray<u32, Unk_3496f0_Prep, Unk_3496f0_Key, Unk_PoolDefault, 8> Unk_3496f0_Preps;
 
 void Unk_34d450(void* self, u64 callback, u32 id, u64 object, u32 result, u32 pool, u64 cookie);
 // The bank manager.
@@ -212,7 +299,7 @@ struct Unk_2383b58 {
     Unk_348df0_Table field_68;
     u8 field_88[0x18];  // the banks by ID
     u8 field_a0[0x20];
-    Unk_Array<Unk_3496f0_Prep> field_c0;
+    Unk_3496f0_Preps field_c0;
     bool field_d0;
     u32 field_d4;  // the last result
     u8 field_d8[0x58];  // the users to tell
@@ -272,6 +359,7 @@ u32 Unk_3469b0(void*, void*, u32, bool, bool);
 void Unk_348df0(void*, u32);
 u32 Unk_342ea0(Unk_2383b58*, Unk_2383b58_Item*);
 void Unk_342c00(void*);
+u32 Unk_349210(Unk_2383b58*, Unk_3496f0_Prep*);
 u32 Unk_3496f0(Unk_2383b58*, Unk_3496f0_Prep*);
 
 inline void Unk_2383b58::Unk_Notify(const Unk_2383b58_Data& item, u32 result) {
@@ -305,10 +393,10 @@ inline void Unk_2383b58::Unk_Unprepare(u32 id, bool all) {
 }
 // Loads the data of what was prepared.
 inline u32 Unk_2383b58::Unk_LoadPrepared() {
-    for (Unk_Array<Unk_3496f0_Prep>::Iterator it = field_c0.Begin(); it != field_c0.End(); ++it) {
+    for (Unk_3496f0_Preps::Iterator it = field_c0.Begin(); it != field_c0.End(); ++it) {
         u32 result = Unk_3496f0(this, &*it);
         if (result != 1) {
-            for (Unk_Array<Unk_3496f0_Prep>::Iterator done = field_c0.Begin(); done != it; ++done)
+            for (Unk_3496f0_Preps::Iterator done = field_c0.Begin(); done != it; ++done)
                 Unk_348df0(this, (*done).field_0);
             return result;
         }

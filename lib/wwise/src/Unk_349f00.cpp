@@ -25,8 +25,6 @@ struct Unk_349f00_Policy {
 
 // 0x7100349f00
 template u32 Unk_HashList<Unk_349f00_Item<0x349f00>, Unk_349f00_Policy>::Reserve(u32);
-// 0x710034a2b0
-template u32 Unk_HashList<Unk_349f00_Item<0x34a2b0>, Unk_349f00_Policy>::Reserve(u32);
 
 // An ID and an object.
 struct Unk_34aa50_Key {
