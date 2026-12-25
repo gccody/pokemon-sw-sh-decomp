@@ -120,7 +120,7 @@ void Unk_3d14e0(void* arg, u32* arg1, u32* arg2) {
     Unk_24df148_Bus* self = static_cast<Unk_24df148_Bus*>(arg);
     *arg2 = 0xffffffff;
     *arg1 = 0xffffffff;
-    Unk_37d6b0_T* found = Unk_37d6b0(&self->field_70);
+    Unk_37d6b0_T* found = Unk_37d6b0(self->field_70);
     if (found != nullptr)
         found->vf4(arg1, arg2);
 }
@@ -220,7 +220,7 @@ Unk_24df148_Config Unk_3d2b60(Unk_24df148_Bus* self) {
 u32 Unk_3d2be0(Unk_24df148_Bus* self, u32* arg1, u32* arg2) {
     *arg2 = 0xffffffff;
     *arg1 = 0xffffffff;
-    Unk_37d6b0_T* found = Unk_37d6b0(&self->field_70);
+    Unk_37d6b0_T* found = Unk_37d6b0(self->field_70);
     if (found != nullptr)
         found->vf4(arg1, arg2);
     return 1;
@@ -314,7 +314,7 @@ u32 Unk_3d3170(Unk_24df148_Sub* self, Unk_24df148_Config* result) {
 
 // 0x71003d31f0
 u32 Unk_3d31f0(Unk_24df148_Bus* self, u64 arg1, u64 arg2, u64 arg3) {
-    Unk_37d6b0_T* found = Unk_37d6b0(&self->field_70);
+    Unk_37d6b0_T* found = Unk_37d6b0(self->field_70);
     if (found == nullptr)
         return 2;
     return Unk_37b3e0(found, arg1, arg2, arg3);
@@ -353,7 +353,7 @@ u32 Unk_3d3340(Unk_24df148_Sub* self, Unk_24df148_Config arg1, Unk_24df148_Confi
 
 // 0x71003d3530
 u32 Unk_3d3530(Unk_24df148_Bus* self, f32 arg1, Unk_24df148_Config arg2, f32 arg3, void* arg4) {
-    Unk_37d6b0_T* found = Unk_37d6b0(&self->field_70);
+    Unk_37d6b0_T* found = Unk_37d6b0(self->field_70);
     if (found == nullptr)
         return 2;
     return Unk_3b1200(found, arg1, arg2, arg3, arg4);

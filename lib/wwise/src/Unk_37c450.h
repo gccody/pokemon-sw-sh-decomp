@@ -6,7 +6,13 @@
 #include "Unk_PlacementNew.h"
 
 // The IDs of the listeners an output plays for, sorted.
-struct Unk_24bce98_Set : Unk_AllocArray<u64, Unk_HybridAlloc<u64, 1>> {};
+struct Unk_24bce98_Set : Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>> {
+    u64* Exists(u64 key) const {
+        bool found;
+        u64* item = BinarySearch(key, found);
+        return found ? item : nullptr;
+    }
+};
 PKMN_SIZE_ASSERT(Unk_24bce98_Set, 0x18);
 
 // An output. Its class isn't in the repository yet: only what is used here.
@@ -30,7 +36,7 @@ struct Unk_37c450_Device {
     u64 field_10;  // key
     u32 field_18;  // kind
     u8 _1c[4];
-    u8 field_20[0x18];  // an Unk_24bce98_Set
+    Unk_24bce98_Set field_20;
     u8 _38[0x20];
     u32 field_58;
     u32 field_5c;
@@ -38,10 +44,11 @@ struct Unk_37c450_Device {
     u32 field_120;
     u8 field_124;
     bool field_125;
+    bool field_126;  // plays only for the listeners in field_20
 };
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_125, 0x125);
+PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_126, 0x126);
 
 struct Unk_24bce80_List {
     struct Iterator {
@@ -80,3 +87,5 @@ struct Unk_24bce80_List {
 PKMN_OFFSET_ASSERT(Unk_24bce80_List, field_10, 0x10);
 
 extern Unk_24bce80_List Unk_24bce80;
+// The listeners that play on the main output.
+extern Unk_24bce98_Set Unk_24bce98;

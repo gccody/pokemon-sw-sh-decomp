@@ -385,7 +385,7 @@ void Unk_3888e0(void*, void*, void*, void*);
 void Unk_3c9220(void*);
 bool Unk_351500_get(const Unk_351500*);
 extern Unk_3c90c0_Self* Unk_24df180;
-Unk_37d6b0_Result* Unk_37d6b0(Unk_24df148_Ctx*);
+Unk_37d6b0_Result* Unk_37d6b0(const Unk_24df148_Ctx&);
 void Unk_3c2900(Unk_2383c58_Item*, Unk_23837d0_Object*, Unk_2383c78_Key*, Unk_2383c78_User*, u32);
 void Unk_3e2cc0(void*);
 void Unk_3149f0(void*, void*, void*, void*);
@@ -471,7 +471,7 @@ bool Unk_3d2c30(u64 a0, void* a1, void* a2) {
     void* p0 = reinterpret_cast<void*>(a0 - 0x50);
     *p2_ = static_cast<u32>(-1);
     *p1_ = static_cast<u32>(-1);
-    Unk_37d6b0_Result* r0 = Unk_37d6b0(static_cast<Unk_24df148_Ctx*>(p0));
+    Unk_37d6b0_Result* r0 = Unk_37d6b0(*static_cast<Unk_24df148_Ctx*>(p0));
     if (r0 == nullptr) {
         return true;
     }

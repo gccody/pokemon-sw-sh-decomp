@@ -17,7 +17,7 @@ struct Unk_37d6b0_Result {
     u8 field_3c[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_37d6b0_Result, field_3c, 0x3c);
-Unk_37d6b0_Result* Unk_37d6b0(Unk_24df148_Ctx*);
+Unk_37d6b0_Result* Unk_37d6b0(const Unk_24df148_Ctx&);
 u64 Unk_3ca2e0(void*);
 u64 Unk_3d3f70(void*, u64, u64, u16, void*, u64);
 void Unk_3d0b30(void*, void*, u32);
@@ -30,7 +30,7 @@ u32 Unk_3c73f0(void* a0, u64 a1, u64 a2, void* a3) {
     l0.field_0 = a1;
     l0.field_8 = a2;
     u16 v0 = Unk_2382e78;
-    Unk_37d6b0_Result* r0 = Unk_37d6b0(reinterpret_cast<Unk_24df148_Ctx*>(&l0));
+    Unk_37d6b0_Result* r0 = Unk_37d6b0(*reinterpret_cast<Unk_24df148_Ctx*>(&l0));
     if (r0 == nullptr) {
         return 2;
     }

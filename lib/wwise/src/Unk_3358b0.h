@@ -43,9 +43,11 @@ struct Unk_3358b0_Queue {
     }
 };
 
+struct Unk_3358b0_Action;
+
 // What an action plays (a leaf's type, Unk_341b70.cpp).
 struct Unk_341ca0;
-u32 Unk_341ca0_get(const Unk_341ca0* self);
+bool Unk_341ca0_get(const Unk_341ca0* self);
 
 struct Unk_3358b0_Params {
     u32 field_0;
@@ -61,7 +63,7 @@ struct Unk_3358b0_Obj {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(Unk_3358b0_Action* action);
     virtual void vf9();
     virtual void vf10();
     virtual void vf11(Unk_3358b0_Params* params);
@@ -144,6 +146,8 @@ void Unk_335a60(Unk_3358b0_T* self);
 void Unk_335c40(Unk_3358b0_T* self);
 void Unk_335df0(Unk_3358b0_T* self);
 void Unk_335f00(Unk_3358b0_T* self);
+// Runs the actions that are due.
+void Unk_337f70(Unk_3358b0_T* self);
 u32 Unk_336010(Unk_3358b0_T* self, bool a1);
 // A new message of `a2` bytes; whoever filled it in takes 1 from field_94.
 void* Unk_336100(Unk_3358b0_T* self, u32 a1, u32 a2);

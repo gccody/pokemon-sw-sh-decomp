@@ -239,7 +239,7 @@ struct Unk_37d6b0_T {
 };
 PKMN_OFFSET_ASSERT(Unk_37d6b0_T, field_118, 0x118);
 
-Unk_37d6b0_T* Unk_37d6b0(Unk_24df148_Ctx* ctx);
+Unk_37d6b0_T* Unk_37d6b0(const Unk_24df148_Ctx& ctx);
 void Unk_3d1930(Unk_24df148_Bus* bus);
 void Unk_3d2290(Unk_24df148_Bus* bus, u32 arg1, u32 arg2);
 void Unk_3d4310(void* bus);  // a bus's destructor

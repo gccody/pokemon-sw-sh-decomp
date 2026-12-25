@@ -101,7 +101,7 @@ static inline Unk_3d3850_Vector Unk_3d3850_Cross(const Unk_3d3850_Vector& a,
 u32 Unk_3d3850(Unk_24df148_Bus* self, const Unk_3d3850_Transform& source, f32 center, f32 spread,
                f32 focus, f32* gains, Unk_24df148_Config in, u32 arg4, Unk_24df148_Config out,
                const Unk_3d3850_Vector& place, const f32 (*rotation)[3]) {
-    Unk_37b470_T* tables = reinterpret_cast<Unk_37b470_T*>(Unk_37d6b0(&self->field_70));
+    Unk_37b470_T* tables = reinterpret_cast<Unk_37b470_T*>(Unk_37d6b0(self->field_70));
     if (tables == nullptr)
         return 2;
     if (out.field_0_8 == 1) {
