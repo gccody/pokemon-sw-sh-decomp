@@ -10,7 +10,41 @@
 #include <vector>
 
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_59e880.h"
 #include "unsorted/Unk_d2b260.h"
+
+// Whether something is so on this thread, and setting it (src/gflib3/Unk_65d670.cpp).
+bool Unk_65d830();
+void Unk_65d940(bool);
+
+// What the builder allocates its buffer with (vtable 0x71023e8f48): it keeps the buffer it gave
+// last.
+class Unk_23e8f48 : public flatbuffers::Allocator {
+public:
+    explicit Unk_23e8f48(Unk_239a418_Allocator* allocator)
+        : field_8(allocator), field_10(nullptr, Unk_23f4660_Deleter()) {}
+    ~Unk_23e8f48() override;
+    u8* allocate(size_t size) override;
+    void deallocate(u8* memory, size_t size) override;
+
+    Unk_239a418_Allocator* field_8;
+    std::unique_ptr<u8, Unk_23f4660_Deleter> field_10;
+};
+PKMN_SIZE_ASSERT(Unk_23e8f48, 0x30);
+PKMN_OFFSET_ASSERT(Unk_23e8f48, field_10, 0x10);
+
+// vtable 0x71023e8ee0.
+class Unk_23e8ee0 : public Unk_239a4c0 {
+public:
+    explicit Unk_23e8ee0(void* allocator);
+    ~Unk_23e8ee0() override;
+
+    std::unique_ptr<Unk_23e8f48, Unk_23f4660_Deleter> field_58;
+    std::unique_ptr<flatbuffers::FlatBufferBuilder, Unk_23f4660_Deleter> field_78;
+};
+PKMN_SIZE_ASSERT(Unk_23e8ee0, 0x98);
+PKMN_OFFSET_ASSERT(Unk_23e8ee0, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_23e8ee0, field_78, 0x78);
 
 // 0x7100d250d0
 Unk_d250d0_Table* Unk_d250d0(Unk_23e8ee0_View* self,
@@ -78,3 +112,39 @@ Unk_d2c760_Table* Unk_d2ac00(Unk_23e8ee0_View* self, const Unk_d2ac00_Args& args
     return self->Get(Unk_d2c760(*self->field_78, holder, 0, Unk_d2ac00_kEmpty, Unk_d2ac00_kEmpty, 0,
                                 Unk_d2ac00_kEmpty, args.field_24, false, 0, 0, 0.0f, extra));
 }
+
+// 0x7100d2dcc0
+Unk_23e8ee0::Unk_23e8ee0(void* a0) {
+    Unk_239a418_Allocator* allocator = static_cast<Unk_239a418_Allocator*>(a0);
+    field_58 = Unk_59e880_MakeUnique<Unk_23e8f48>(allocator, allocator);
+    bool before = Unk_65d830();
+    Unk_65d940(false);
+    field_78 =
+        Unk_59e880_MakeUnique<flatbuffers::FlatBufferBuilder>(allocator, 0x800, field_58.get());
+    Unk_65d940(before);
+}
+
+// 0x7100d2df30, 0x7100d2e090
+// thunks: 0x7100d2e0a0, 0x7100d2e0b0
+Unk_23e8ee0::~Unk_23e8ee0() {
+    bool before = Unk_65d830();
+    Unk_65d940(false);
+    field_78->Clear();
+    field_78 = nullptr;
+    Unk_65d940(before);
+    field_58 = nullptr;
+}
+
+// 0x7100d2e0c0, 0x7100d2e100
+Unk_23e8f48::~Unk_23e8f48() {}
+
+// 0x7100d2e150
+u8* Unk_23e8f48::allocate(size_t size) {
+    Unk_239a418_Allocator* allocator = field_8;
+    field_10 = std::unique_ptr<u8, Unk_23f4660_Deleter>(
+        static_cast<u8*>(allocator->vf2(size, 0x10)), Unk_23f4660_Deleter{allocator, size, 0x10});
+    return field_10.get();
+}
+
+// 0x7100d2e1c0
+void Unk_23e8f48::deallocate(u8*, size_t) {}

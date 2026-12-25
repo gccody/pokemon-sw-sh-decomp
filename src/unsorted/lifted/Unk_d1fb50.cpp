@@ -623,46 +623,12 @@ struct Unk_5b9430_Result_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5b9430_Result_18, field_48, 0x48);
-struct Unk_d2e1d0_Arg1_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, u64);
-};
 struct Unk_d2e1d0_Arg1_58;
-struct Unk_d2e1d0_Arg1 {
-    Unk_d2e1d0_Arg1_0* field_0;
-    u8 field_8;
-    u8 _9[0x17];
-    u64 field_20;
-    void* field_28;
-    u8 _30[0x28];
-    Unk_d2e1d0_Arg1_58* field_58;
-};
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Arg1, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Arg1, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Arg1, field_58, 0x58);
-struct Unk_d2e1d0_Self_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, u64, u64);
-};
 struct Unk_d2e1d0_Arg1_58 {
     u64 _0[0x1];
     void* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_d2e1d0_Arg1_58, field_8, 0x8);
-struct Unk_d2e1d0_Self {
-    Unk_d2e1d0_Self_0* field_0;
-    u64 field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_d2e1d0_Self, field_10, 0x10);
 struct Unk_d309f0_Self_70;
 struct Unk_d309f0_Self {
     virtual void vf0();
@@ -801,7 +767,6 @@ extern Unk_27d6158_Data_0* Unk_27d6158;
 Unk_239a418_Ref<Unk_d23a70_Local38_0> Unk_d231e0(void*);
 u64 Unk_59b250(Unk_59b250_Model*);
 Unk_5b9430_Result* Unk_5b9430(const Unk_5b9220_Motion&);
-void Unk_c5f030(u64, void*);
 void operator delete[](void*);
 bool Unk_d30cb0(void*);
 void Unk_d30e70(void*, f32);
@@ -1348,36 +1313,6 @@ bool Unk_d23a70(void* a0, void* a1) {
         }
     }
     return false;
-}
-
-// 0x7100d2e1d0
-void Unk_d2e1d0(void* a0, void* a1) {
-    Unk_d2e1d0_Self* self = static_cast<Unk_d2e1d0_Self*>(a0);
-    Unk_d2e1d0_Arg1* p1_ = static_cast<Unk_d2e1d0_Arg1*>(a1);
-    Unk_d2e1d0_Arg1_58* p0 = p1_->field_58;
-    if (p0 != nullptr) {
-        Unk_c5f030(reinterpret_cast<u64>(p0), p0->field_8);
-        operator delete(p0);
-    }
-    void* p1 = p1_->field_28;
-    if (p1 != nullptr) {
-        Unk_d2e1d0_Arg1_0* p2 = p1_->field_0;
-        if (p2 != nullptr) {
-            p2->vf3(p1, p1_->field_20);
-        } else {
-            operator delete[](p1);
-        }
-    }
-    p1_->field_28 = nullptr;
-    if (p1_->field_8 != 0) {
-        Unk_d2e1d0_Arg1_0* p3 = p1_->field_0;
-        if (p3 != nullptr) {
-            p3->vf1();
-        }
-    }
-    p1_->field_0 = nullptr;
-    p1_->field_8 = 0;
-    self->field_0->vf3(p1_, self->field_8, self->field_10);
 }
 
 // 0x7100d309f0
