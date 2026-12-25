@@ -5,7 +5,6 @@
 #include <types.h>
 
 struct Unk_17e9010_Result;
-struct Unk_6cd9d0;
 template <typename>
 struct Unk_239a418_Ref;
 template <typename>
@@ -61,7 +60,7 @@ struct Unk_239a418_Ref {
 };
 struct Unk_1322aa0_Self_8;
 template <>
-struct std::__1::vector<Unk_6cd9d0, Unk_2771620_Allocator<Unk_6cd9d0>> {
+struct std::__1::vector<u32, Unk_2771620_Allocator<u32>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
     u32* field_0;
@@ -75,7 +74,7 @@ struct Unk_1322aa0_Self {
     u64 _0[0x1];
     Unk_1322aa0_Self_8* field_8;
     u8 _10[0x41b78];
-    std::__1::vector<Unk_6cd9d0, Unk_2771620_Allocator<Unk_6cd9d0>>* field_41b88;
+    std::__1::vector<u32, Unk_2771620_Allocator<u32>>* field_41b88;
     Unk_1322aa0_Self_8* field_41b90;
     u64 field_41b98;
     u64 field_41ba0;
@@ -88,7 +87,7 @@ PKMN_OFFSET_ASSERT(Unk_1322aa0_Self, field_41ba0, 0x41ba0);
 struct Unk_1322aa0_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual std::__1::vector<Unk_6cd9d0, Unk_2771620_Allocator<Unk_6cd9d0>>* vf2(u64, u64);
+    virtual std::__1::vector<u32, Unk_2771620_Allocator<u32>>* vf2(u64, u64);
     virtual void vf3(void*, u64, u64);
 };
 struct Unk_1322aa0_Arg1_0 {
@@ -124,7 +123,7 @@ void Unk_1322aa0(void* a0, void* a1) {
     Unk_1322aa0_Self* self = static_cast<Unk_1322aa0_Self*>(a0);
     Unk_1322aa0_Arg1_0** p1_ = static_cast<Unk_1322aa0_Arg1_0**>(a1);
     Unk_1322aa0_Self_8* p0 = self->field_8;
-    std::__1::vector<Unk_6cd9d0, Unk_2771620_Allocator<Unk_6cd9d0>>* r0 = p0->vf2(0x30, 8);
+    std::__1::vector<u32, Unk_2771620_Allocator<u32>>* r0 = p0->vf2(0x30, 8);
     {
         Unk_2771620_Scope s0(p0);
         r0->field_0 = nullptr;
@@ -134,7 +133,7 @@ void Unk_1322aa0(void* a0, void* a1) {
         r0->field_20 = 0;
         r0->field_28 = 0;
     }
-    std::__1::vector<Unk_6cd9d0, Unk_2771620_Allocator<Unk_6cd9d0>>* p1 = self->field_41b88;
+    std::__1::vector<u32, Unk_2771620_Allocator<u32>>* p1 = self->field_41b88;
     self->field_41b88 = r0;
     if (p1 != nullptr) {
         u32* p2 = p1->field_0;
@@ -161,7 +160,7 @@ void Unk_1322aa0(void* a0, void* a1) {
     do {
         u32 l0;
         l0 = *p6;
-        std::__1::vector<Unk_6cd9d0, Unk_2771620_Allocator<Unk_6cd9d0>>* p7 = *&self->field_41b88;
+        std::__1::vector<u32, Unk_2771620_Allocator<u32>>* p7 = *&self->field_41b88;
         u32* p8 = p7->field_8;
         if (p8 != p7->field_10) {
             {
@@ -170,7 +169,7 @@ void Unk_1322aa0(void* a0, void* a1) {
             }
             ++p7->field_8;
         } else {
-            p7->__push_back_slow_path<const Unk_6cd9d0&>(*reinterpret_cast<Unk_6cd9d0*>(&l0));
+            p7->__push_back_slow_path<const u32&>(*reinterpret_cast<u32*>(&l0));
         }
         p6 = p6 + 1;
     } while (p5 != p6);
