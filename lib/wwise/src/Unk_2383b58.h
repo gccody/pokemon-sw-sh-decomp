@@ -109,17 +109,25 @@ struct Unk_237f4b0_Media {
 
 // A loaded bank.
 struct Unk_237f4b0 {
-    virtual void vf0(bool);
+    virtual void vf0(bool);  // lets go of its data (0x71003421d0)
+    ~Unk_237f4b0() {
+        if (field_78_1) {
+            Unk_3047c0(Unk_237e820, field_30);
+            field_78_1 = 0;
+        }
+        field_30 = nullptr;
+    }
     u8 field_8_0 : 1;  // it is going
     u8 field_8_1 : 1;  // who uses its media is counted
     u8 _9[7];
     Unk_34aa50_Key field_10;
     Unk_237f4b0* field_20;  // next
     void* field_28;
-    Unk_237f4b0_Media* field_30;  // the media it brings
-    u64 field_38;
+    void* field_30;  // the media it brings (Unk_237f4b0_Media)
+    u32 field_38;  // the size of field_28
+    u8 _3c[4];
     s32 field_40;  // the pool of field_28
-    bool field_44;
+    bool field_44;  // that is only for it
     u32 field_48;  // number of field_30
     u64 field_50;
     u64 field_58;
@@ -131,6 +139,9 @@ struct Unk_237f4b0 {
     u8 field_78_2 : 1;
     u32 field_7c;
 
+
+    Unk_237f4b0_Media* Unk_Media() { return static_cast<Unk_237f4b0_Media*>(field_30); }
+    void Unk_FreeData();
 
     // Lets go of the objects, at most 255 under one lock.
     void Unk_FreeObjs() {
@@ -148,6 +159,24 @@ struct Unk_237f4b0 {
         field_60.Term();
     }
 };
+
+int Unk_3045b0(int poolId);
+u32 Unk_3048a0(int poolId, void* ptr);
+u32 Unk_305660(int poolId);
+
+inline void Unk_237f4b0::Unk_FreeData() {
+    if (field_28 != nullptr) {
+        if (Unk_3045b0(field_40) & 8)
+            Unk_3048a0(field_40, field_28);
+        else
+            Unk_3047c0(field_40, field_28);
+        field_28 = nullptr;
+        if (field_44) {
+            Unk_305660(field_40);
+            field_40 = -1;
+        }
+    }
+}
 
 // Sound data that banks bring, in the table by its ID.
 struct Unk_348df0_Media {

@@ -57,7 +57,7 @@ void Unk_342380(void* a0, void* a1) {
         Unk_2383b58_Lock lock(&self->field_48);
         while (bank->field_48 != 0) {
             --bank->field_48;
-            u32 id = bank->field_30[bank->field_48].field_0;
+            u32 id = bank->Unk_Media()[bank->field_48].field_0;
             if (id != 0) {
                 Unk_348df0_Place it = Unk_Find(self->field_68, id);
                 if (it.item != nullptr) {
@@ -82,7 +82,7 @@ void Unk_342790(void* a0, void* a1) {
     {
         Unk_2383b58_Lock lock(&self->field_48);
         for (u32 i = 0; i < bank->field_48; ++i) {
-            u32 id = bank->field_30[i].field_0;
+            u32 id = bank->Unk_Media()[i].field_0;
             if (id != 0) {
                 Unk_348df0_Place it = Unk_Find(self->field_68, id);
                 if (it.item != nullptr)
