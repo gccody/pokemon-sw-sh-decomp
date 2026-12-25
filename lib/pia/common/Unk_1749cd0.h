@@ -11,8 +11,10 @@ namespace pia {
 // (0x7101653860) and a u16. Constructor 0x7101652c70.
 class Unk_1652c70 {
 public:
+    Unk_1652c70();
     virtual ~Unk_1652c70();
 
+    Unk_165e060 Unk_1652de0(u32* address) const;  // the IPv4 address
     Unk_1652c70& operator=(const Unk_1652c70& other);  // copies both fields
 
     u8 field_8[0x10];
@@ -28,6 +30,7 @@ public:
     Unk_165fb30();
     virtual ~Unk_165fb30();
 
+    bool Unk_165fd40(const Unk_165fb30& other) const;   // whether they're the same
     Unk_165e060 Unk_165fd90(const Unk_1652c70& value);  // sets field_8
 
     Unk_1652c70 field_8;
