@@ -726,7 +726,8 @@ struct Unk_14afd70_S0 {
     u8 _4[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_14afd70_S0, field_0, 0x0);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_14a8340(void*, void*, u64, u32);
@@ -780,7 +781,7 @@ void Unk_148f340(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_78 = r1;
-    Unk_eb6230(r1, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 1);
     Unk_148f340_Self_60_60* p7 = self->field_60->field_60;
     Unk_239a418_Type* r2 = p7->vf0();
     Unk_239a418_Type* p8 = Unk_23f41d0::Unk_GetType();
@@ -804,7 +805,7 @@ void Unk_148f340(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_80 = r3;
-    Unk_eb6230(r3, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r3), 1);
     Unk_148f340_Self_60_60* p13 = self->field_60->field_60;
     Unk_239a418_Type* r4 = p13->vf0();
     Unk_239a418_Type* p14 = Unk_23f41d0::Unk_GetType();

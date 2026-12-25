@@ -307,7 +307,7 @@ u64 Unk_14e6540(void*);
 u64 Unk_14e6510(void*, void*);
 Unk_e83e60_Result* Unk_e83e60(Unk_23f4760*, const u64&);
 void Unk_a97450(void*, u64, u64);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_aaf5f0(u32, u32, void*, void*);
 bool Unk_14ab2b0(u64, u64);
 bool Unk_ab2bd0(void*);
@@ -654,14 +654,14 @@ void Unk_a95120(void* a0) {
 
 // 0x7100a96a70
 void Unk_23c81e8::Unk_a96a70() {
-    Unk_eb6230(this, 0);
-    Unk_eb6230(this, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(this), 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(this), 2);
 }
 
 // 0x7100a96aa0
 void Unk_23c81e8::Unk_a96aa0() {
-    Unk_eb6230(this, 1);
-    Unk_eb6230(this, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(this), 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(this), 3);
 }
 
 // 0x7100a97570

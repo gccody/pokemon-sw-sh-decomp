@@ -665,7 +665,8 @@ PKMN_OFFSET_ASSERT(Unk_bf5cd0_Self_0, field_388, 0x388);
 bool Unk_eb8c60(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_eb8a30(void*, u32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e80580(u64, bool, bool);
 void Unk_bbb900(void*, u64);
 void Unk_bbab40(void*, void*);
@@ -766,7 +767,7 @@ void Unk_bbaa90(void* a0) {
 void Unk_bbd550(void* a0) {
     Unk_bbd550_Self_0** self = static_cast<Unk_bbd550_Self_0**>(a0);
     Unk_bbd550_Self_0* p0 = *self;
-    Unk_eb6230(p0->field_1a0, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
     Unk_bbb900(p0, 1);
@@ -780,7 +781,7 @@ void Unk_bbd550(void* a0) {
 void Unk_bbd740(void* a0) {
     Unk_bbd740_Self_0** self = static_cast<Unk_bbd740_Self_0**>(a0);
     Unk_bbd740_Self_0* p0 = *self;
-    Unk_eb6230(p0->field_1a0, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
     Unk_bbb900(p0, 1);
@@ -794,7 +795,7 @@ void Unk_bbd740(void* a0) {
 void Unk_bbfe90(void* a0) {
     Unk_bbfe90_Self_0** self = static_cast<Unk_bbfe90_Self_0**>(a0);
     Unk_bbfe90_Self_0* p0 = *self;
-    Unk_eb6230(p0->field_1a0, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
     Unk_bbe240(p0, 1);
@@ -808,7 +809,7 @@ void Unk_bbfe90(void* a0) {
 void Unk_bc00a0(void* a0) {
     Unk_bc00a0_Self_0** self = static_cast<Unk_bc00a0_Self_0**>(a0);
     Unk_bc00a0_Self_0* p0 = *self;
-    Unk_eb6230(p0->field_1a0, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
     Unk_bbe240(p0, 1);
@@ -822,7 +823,7 @@ void Unk_bc00a0(void* a0) {
 void Unk_bc0290(void* a0) {
     Unk_bc0290_Self_0** self = static_cast<Unk_bc0290_Self_0**>(a0);
     Unk_bc0290_Self_0* p0 = *self;
-    Unk_eb6230(p0->field_1a0, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
     Unk_bbe240(p0, 1);

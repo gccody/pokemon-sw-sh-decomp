@@ -5,11 +5,12 @@
 
 #include "gflib3/Unk_239a418.h"
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x710141be00
 void Unk_141be00_call(void* self) {
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
 u32 Unk_eb6630(void*, u32);
@@ -42,7 +43,7 @@ struct Unk_141be60 {
     u8 field_600;
 };
 PKMN_OFFSET_ASSERT(Unk_141be60, field_600, 0x600);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x710141be60
 void Unk_141be60_update(Unk_141be60* self) {
@@ -50,7 +51,7 @@ void Unk_141be60_update(Unk_141be60* self) {
         return;
     }
     self->field_600 = 1;
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 // 0x710141c3d0

@@ -56,7 +56,8 @@ void Unk_e82ef0(void*, bool);
 void* Unk_eb7070_call(const Unk_eb7070*);
 bool Unk_eb9750(void*);
 void Unk_ebadd0(void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_ec2920(void*, void*, u8, u32, void*, u64);
 Unk_ec6930_Self_5d0* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 u64 Unk_8f3180(void*, void*);
@@ -103,7 +104,7 @@ bool Unk_ebafa0(void* a0) {
         }
         u32 v0 = self->field_b54;
         self->field_b50 = 0;
-        Unk_eb6230(self, v0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), v0);
         return true;
     }
     self->field_b4c = 2;
@@ -113,7 +114,7 @@ bool Unk_ebafa0(void* a0) {
 // 0x7100ec28f0
 void Unk_ec28f0(void* a0, void* a1, u32 a2, u32 a3, void* a4, u64 a5) {
     Unk_ec2920(a0, a1, static_cast<u8>(a2), a3 & 1, a4, a5);
-    Unk_eb6230(a0, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(a0), 2);
 }
 
 // 0x7100ec6930

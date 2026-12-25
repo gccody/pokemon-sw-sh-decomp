@@ -399,7 +399,8 @@ template <class T0>
 bool Unk_61a530(Unk_239a498*);
 bool Unk_eb8e80(u64);
 void Unk_eb8a30(void*, u32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 u32 Unk_1366cd0(Unk_2432458*, s32);
 void Unk_14e0450(void*, u32, bool);
@@ -480,8 +481,8 @@ void Unk_1248600(void* a0) {
     }
     Unk_23a8bd8* r4 = p17->field_4f8->Unk_a7bb80<Unk_23a8bd8>(Unk_5cfaf0_Name("BagViewTop"));
     self->field_80 = r4;
-    Unk_eb6230(self->field_78, 1);
-    Unk_eb6230(self->field_80, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80), 1);
     Unk_1248600_Self_60_60* p21 = self->field_60->field_60;
     Unk_239a418_Type* r5 = p21->vf0();
     Unk_239a418_Type* p22 = Unk_23f41d0::Unk_GetType();

@@ -51,8 +51,9 @@ void Unk_8e85e0(Unk_23bcc08_Closure* closure) {
     Unk_e80580(self, 1, 1);
 }
 
+struct Unk_e807f0;
 // tools/leafgen.py's placeholder.
-void Unk_eb6230(void* view, u32 arg);
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 
 // The state "statebattletowerin" (vtable 0x71023bcd30).
 class Unk_23bcd20 : public Unk_23bcdf0 {
@@ -70,5 +71,5 @@ void Unk_23bcd20::vf7() {
     Unk_8e8f80();
     Unk_23bcb40* app = Unk_DynamicCast<Unk_23bcb40>(Unk_HandleObject(field_68));
     static_cast<Unk_23bcc08*>(field_78.m_ptr)->Unk_8e7080(app->field_60);
-    Unk_eb6230(field_78.m_ptr, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_78.m_ptr), 0);
 }

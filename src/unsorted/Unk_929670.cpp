@@ -390,7 +390,8 @@ PKMN_OFFSET_ASSERT(Unk_929670_Part, field_60, 0x60);
 extern Unk_5cfad0_Literal Unk_23bf410 __attribute__((visibility("hidden")));
 
 void Unk_e83870(Unk_23f4760*, const char*, f32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_9299d0(void*, Unk_929670_Views*, Unk_929670_Member*, void*, u32, bool);
 void Unk_ec4700(void*, u32, void*);
 u64 Unk_929cb0(u32);
@@ -467,5 +468,5 @@ void Unk_929530(Unk_929530_Self* self, Unk_929530_Battle** a1) {
             Unk_929670(&context, 1, battle->vf278(0), true);
         }
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }

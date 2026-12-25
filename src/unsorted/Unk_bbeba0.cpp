@@ -101,7 +101,7 @@ PKMN_OFFSET_ASSERT(Unk_bbeba0_Self, field_1a0, 0x1a0);
 struct Unk_bbeba0_S0 {
     u64 _0[0x1];
 };
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e80580(u64, bool, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -123,10 +123,10 @@ extern void* Unk_2778bf8;
 // 0x7100bbeba0
 void Unk_bbeba0(void* a0) {
     Unk_bbeba0_Self* self = static_cast<Unk_bbeba0_Self*>(a0);
-    Unk_eb6230(self->field_198, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_198), 1);
     self->field_198->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(self->field_198), 0, true);
-    Unk_eb6230(self->field_1a0, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_1a0), 0);
     Unk_e806b0(static_cast<Unk_23f4660*>(self->field_1a0), true, true);
     Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_1a0), false);
     void* p0 = Unk_2778bf8;

@@ -41,7 +41,8 @@ PKMN_OFFSET_ASSERT(Unk_12def10_Self_80, field_640, 0x640);
 PKMN_OFFSET_ASSERT(Unk_12def10_Self_80, field_648, 0x648);
 void Unk_12d1f00(void*, u32, bool);
 void Unk_14e1a00(void*, bool);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x71012def10
 void Unk_12def10(void* a0) {
@@ -69,25 +70,25 @@ void Unk_12def10(void* a0) {
         if (v0 != 2) {
             if (v0 == 0) {
                 void* p9 = self->field_88;
-                Unk_eb6230(p9, 3);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p9), 3);
                 void* p10 = self->field_a0;
-                Unk_eb6230(p10, 2);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p10), 2);
                 return;
             }
             void* p11 = self->field_88;
-            Unk_eb6230(p11, 1);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p11), 1);
             Unk_12def10_Self_80* p12 = self->field_80;
-            Unk_eb6230(p12, 1);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p12), 1);
             return;
         }
         void* p13 = self->field_88;
-        Unk_eb6230(p13, 3);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p13), 3);
         void* p14 = self->field_90;
-        Unk_eb6230(p14, 2);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p14), 2);
         return;
     }
     void* p15 = self->field_88;
-    Unk_eb6230(p15, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p15), 3);
     void* p16 = self->field_98;
-    Unk_eb6230(p16, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p16), 2);
 }

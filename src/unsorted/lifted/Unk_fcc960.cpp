@@ -468,7 +468,8 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_fcd580(void*, u32);
 struct Unk_14e1b40_Self;
 void Unk_14e1b40(Unk_14e1b40_Self*);
@@ -530,10 +531,10 @@ void Unk_fccfe0(void* a0, void* a1) {
 void Unk_fcd090(void* a0) {
     Unk_fcd090_Self* self = static_cast<Unk_fcd090_Self*>(a0);
     if (self->field_5cb != 0) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
         return;
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 // 0x7100fcd0b0

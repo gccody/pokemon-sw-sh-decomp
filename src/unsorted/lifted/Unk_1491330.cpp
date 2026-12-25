@@ -85,7 +85,8 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_14a1b30(void*);
 
 // 0x7101491330
@@ -121,7 +122,7 @@ void Unk_1491330(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_78 = r1;
-    Unk_eb6230(r1, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 3);
     Unk_1491330_Self_60_60* p7 = self->field_60->field_60;
     Unk_239a418_Type* r2 = p7->vf0();
     Unk_239a418_Type* p8 = Unk_23f41d0::Unk_GetType();

@@ -177,7 +177,7 @@ bool Unk_61a530(Unk_239a498*);
 void Unk_150a390(void*);
 void Unk_150a7b0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb7730(u64);
 extern Unk_5cfad0_Literal Unk_23f6100;
 
@@ -241,6 +241,6 @@ void Unk_150cf30(void* a0) {
     Unk_150a390(self->field_90);
     Unk_150a7b0(self->field_90);
     Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_90), false);
-    Unk_eb6230(self->field_90, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90), 0);
     Unk_eb7730(reinterpret_cast<u64>(self->field_80));
 }

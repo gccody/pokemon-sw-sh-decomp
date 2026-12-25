@@ -9,15 +9,16 @@ struct Unk_ace0c0 {
 };
 PKMN_OFFSET_ASSERT(Unk_ace0c0, field_5d8, 0x5d8);
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100ace0c0
 void Unk_ace0c0_call(Unk_ace0c0* self) {
     if (self->field_5d8 != 0) {
-        Unk_eb6230(self, 0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
         return;
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
 struct Unk_ace0e0 {
@@ -26,15 +27,15 @@ struct Unk_ace0e0 {
 };
 PKMN_OFFSET_ASSERT(Unk_ace0e0, field_5d8, 0x5d8);
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100ace0e0
 void Unk_ace0e0_call(Unk_ace0e0* self) {
     if (self->field_5d8 != 0) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
         return;
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 struct Unk_acf300_638 {

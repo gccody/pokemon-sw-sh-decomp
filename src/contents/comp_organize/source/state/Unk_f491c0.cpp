@@ -108,7 +108,8 @@ u32 Unk_e83430_call(const Unk_e83430* self, void* arg);
 u64 Unk_e84310(Unk_23f4760* self, const u64& key);
 Unk_f491c0_Panel* Unk_e840a0(Unk_23f4760* self, const char* name);
 bool Unk_e807d0(Unk_23f4660* view);
-void Unk_eb6230(void* view, u32 arg);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 bool Unk_eb6530(void* view);
 void Unk_14e1a00(void* pane, bool visible);
 void Unk_14e1a30(u64 pane, bool visible);
@@ -231,13 +232,13 @@ void Unk_f497c0(Unk_f491c0_View* self, bool arg) {
     if (self->field_5cb)
         return;
     if (arg) {
-        Unk_eb6230(self, 0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
     } else {
         const Unk_e83430* layout = reinterpret_cast<const Unk_e83430*>(&self->field_100);
         u64 key = 0x3b8f5513c2470901;
         Unk_e83430_call(layout, &key);
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
     self->field_5cb = true;
 }
 
@@ -248,7 +249,7 @@ void Unk_f49830(Unk_f491c0_View* self, bool arg) {
     Unk_f493e0(self, false);
     Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(Unk_e840a0(&self->field_100, "normal_panel")));
     if (arg)
-        Unk_eb6230(self, 1);
-    Unk_eb6230(self, 3);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     self->field_5cb = false;
 }

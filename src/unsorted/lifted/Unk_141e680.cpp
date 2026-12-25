@@ -210,7 +210,8 @@ PKMN_OFFSET_ASSERT(Unk_24399b0, field_700, 0x700);
 PKMN_OFFSET_ASSERT(Unk_24399b0, field_708, 0x708);
 PKMN_OFFSET_ASSERT(Unk_24399b0, field_710, 0x710);
 void Unk_1502120(const Unk_5cfaf0_Name&);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 extern u32 Unk_2771620;
 namespace nn {
 namespace os {
@@ -249,9 +250,9 @@ void Unk_141e680(void* a0) {
     self->field_5e8 = 1;
     Unk_1502120(Unk_5cfad0_Literal("Play_UI_common_menu_close").Unk_5cfad0());
     if (self->field_638 != 0) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
     } else {
-        Unk_eb6230(self, 3);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     }
 }
 

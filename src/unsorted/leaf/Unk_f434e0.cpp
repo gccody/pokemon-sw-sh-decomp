@@ -19,12 +19,13 @@ struct Unk_f43600 {
 };
 PKMN_OFFSET_ASSERT(Unk_f43600, field_5cb, 0x5cb);
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100f43600
 void Unk_f43600_call(Unk_f43600* self, u32 /*unused*/) {
     if (self->field_5cb != 0) {
-        Unk_eb6230(self, 3);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
         self->field_5cb = 0;
     }
 }

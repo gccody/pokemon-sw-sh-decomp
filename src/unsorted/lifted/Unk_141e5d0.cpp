@@ -31,7 +31,8 @@ struct Unk_141e5d0_Local40_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_141e5d0_Local40_18, field_48, 0x48);
 void Unk_1502120(const Unk_5cfaf0_Name&);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 extern Unk_5cfad0_Literal Unk_2439300 __attribute__((visibility("hidden")));
 
 // 0x710141e5d0
@@ -45,8 +46,8 @@ void Unk_141e5d0(void* a0) {
         l0.field_18 = nullptr;
     }
     if (self->field_638 != 0) {
-        Unk_eb6230(self, 0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
         return;
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }

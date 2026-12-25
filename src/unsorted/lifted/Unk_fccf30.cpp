@@ -95,7 +95,8 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_fcd580(void*, u32);
 Unk_e840a0_Result* Unk_e840a0(Unk_23f4760*, const char*);
 
@@ -129,10 +130,10 @@ void Unk_fccf30(void* a0) {
 void Unk_fcd070(void* a0) {
     Unk_fcd070_Self* self = static_cast<Unk_fcd070_Self*>(a0);
     if (self->field_5cb != 0) {
-        Unk_eb6230(self, 0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
         return;
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
 // 0x7100fcee80

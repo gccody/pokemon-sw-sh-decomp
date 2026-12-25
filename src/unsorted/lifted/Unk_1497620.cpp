@@ -101,7 +101,8 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 
 // 0x7101497620
@@ -137,7 +138,7 @@ void Unk_1497620(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_78 = r1;
-    Unk_eb6230(r1, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 1);
     Unk_1497620_Self_60_60* p7 = self->field_60->field_60;
     Unk_239a418_Type* r2 = p7->vf0();
     Unk_239a418_Type* p8 = Unk_23f41d0::Unk_GetType();
@@ -161,7 +162,7 @@ void Unk_1497620(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_80 = r3;
-    Unk_eb6230(r3, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r3), 1);
     Unk_1497620_Self_60_60* p13 = self->field_60->field_60;
     Unk_239a418_Type* r4 = p13->vf0();
     Unk_239a418_Type* p14 = Unk_23f41d0::Unk_GetType();
@@ -185,7 +186,7 @@ void Unk_1497620(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_88 = r5;
-    Unk_eb6230(r5, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r5), 1);
     Unk_1497620_Self_60_60* p19 = self->field_60->field_60;
     Unk_239a418_Type* r6 = p19->vf0();
     Unk_239a418_Type* p20 = Unk_23f41d0::Unk_GetType();
@@ -209,7 +210,7 @@ void Unk_1497620(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_90 = r7;
-    Unk_eb6230(r7, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r7), 1);
     Unk_1497620_Self_60_60* p25 = self->field_60->field_60;
     Unk_239a418_Type* r8 = p25->vf0();
     Unk_239a418_Type* p26 = Unk_23f41d0::Unk_GetType();
@@ -233,7 +234,7 @@ void Unk_1497620(void* a0) {
         l0.field_18 = nullptr;
     }
     self->field_98 = r9;
-    Unk_eb6230(r9, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r9), 1);
     Unk_1497620_Self_60_60* p31 = self->field_60->field_60;
     Unk_239a418_Type* r10 = p31->vf0();
     Unk_239a418_Type* p32 = Unk_23f41d0::Unk_GetType();

@@ -155,18 +155,19 @@ void Unk_ab2040_call(Unk_ab2040* self, u32 value) {
     Unk_ab2050(self, value, self->field_300c >> 0x1a);
 }
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100ab3ab0
 void Unk_ab3ab0_call(void* self) {
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
 }
 
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100ab3ac0
 void Unk_ab3ac0_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 u32 Unk_eb6530(void*);

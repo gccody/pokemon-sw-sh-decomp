@@ -202,7 +202,8 @@ struct Unk_95ae30_Arg1_0 {
     u8 field_60[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_95ae30_Arg1_0, field_60, 0x60);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
 Unk_67bdb0_Result* Unk_67bdb0_getField58(const Unk_67bdb0*);
 u32 Unk_93b7e0(void*, void*, void*);
@@ -226,7 +227,7 @@ void Unk_93b600(void* a0, void* a1, void* a2) {
     if (self->field_689 != 0) {
         return;
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
     u32 r0 = Unk_67bdc0_getField7a(static_cast<const Unk_67bdc0*>(a1));
     bool v6;
     if (r0 != 0) {

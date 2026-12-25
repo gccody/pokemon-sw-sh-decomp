@@ -20,7 +20,8 @@ void Unk_e83850_call(const Unk_e83850*, void*);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
 f32 Unk_e83a20(void*, void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1540930(void*);
 
 // 0x7101540640
@@ -44,7 +45,7 @@ void Unk_1540640(void* a0) {
     Unk_e83930(static_cast<Unk_23f4760*>(p0), *&l0, 2.0f);
     l0 = 0x9add3822ad5ae28f;
     Unk_e83930(static_cast<Unk_23f4760*>(p0), *&l0, 0.0f);
-    Unk_eb6230(self, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
 }
 
 // 0x7101541820

@@ -132,11 +132,12 @@ void Unk_143fce0_setField700(Unk_143fce0* self, u64 value) {
     self->field_700 = value;
 }
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7101442c40
 void Unk_1442c40_call(void* self) {
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
 }
 
 struct Unk_1443160 {

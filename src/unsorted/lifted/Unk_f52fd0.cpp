@@ -16,7 +16,8 @@ u64 Unk_e84310(Unk_23f4760*, const u64&);
 struct Unk_14e1b40_Self;
 void Unk_14e1b40(Unk_14e1b40_Self*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100f52fd0
 void Unk_f52fd0(void* a0, bool a1) {
@@ -28,8 +29,8 @@ void Unk_f52fd0(void* a0, bool a1) {
     Unk_14e1b40(reinterpret_cast<Unk_14e1b40_Self*>(
         Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "normal_panel")));
     if (a1 & 1) {
-        Unk_eb6230(self, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
     }
-    Unk_eb6230(self, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     self->field_5cb = 0;
 }

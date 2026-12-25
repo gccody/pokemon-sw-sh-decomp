@@ -22,11 +22,11 @@ void Unk_243ee70::vf7() {
     Unk_243e198* list = views->Unk_a7bb80<Unk_243e198>("ViewList");
     field_78 = list;
     field_78->Unk_1475b00(0);
-    Unk_eb6230(field_78, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_78), 2);
     Unk_e806b0(field_78, true, true);
     Unk_243dd28* info = views->Unk_a7bb80<Unk_243dd28>("ViewCardInfo");
     field_80 = info;
-    Unk_eb6230(field_80, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 3);
     Unk_239a418_Ref<Unk_243d5a8_70> ref = Unk_AlbumApp(this)->field_70;
     ref.m_ptr->Unk_Call14cc8c0();
 }

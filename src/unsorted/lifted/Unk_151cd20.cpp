@@ -870,7 +870,8 @@ void Unk_14484e0(void*, void*, u16);
 void Unk_14486e0(void*, u32);
 void Unk_1446ab0(void*, bool);
 void Unk_1448ae0(void*, u32);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_14489a0(void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
@@ -1382,8 +1383,8 @@ void Unk_152a140(void* a0) {
         p5 = &self->field_90;
     }
     Unk_1448ae0(*p5, 0);
-    Unk_eb6230(*p5, 0);
-    Unk_eb6230(*p5, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(*p5), 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(*p5), 2);
     Unk_e806b0(static_cast<Unk_23f4660*>(*p5), true, true);
 }
 
@@ -1413,7 +1414,7 @@ void Unk_152ad30(void* a0) {
         Unk_1446ab0(self->field_88, true);
     }
     Unk_1448ae0(self->field_88, 0);
-    Unk_eb6230(self->field_88, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_88), 2);
     void* p5 = self->field_88->field_100;
     u64 l0;
     l0 = 0x3b8f5513c2470901;

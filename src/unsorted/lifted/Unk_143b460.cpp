@@ -368,7 +368,8 @@ PKMN_OFFSET_ASSERT(Unk_144caf0_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_144caf0_Self, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_144caf0_Self, field_88, 0x88);
 void Unk_143aea0(void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_243b630 __attribute__((visibility("hidden")));
@@ -405,8 +406,8 @@ u64 Unk_143b460(void* a0) {
     }
     self->field_70 = l0.field_0;
     Unk_143aea0(self);
-    Unk_eb6230(self->field_78, 1);
-    Unk_eb6230(self->field_80, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80), 1);
     Unk_eb77f0(self->field_88);
     new (&l0) Unk_d0c0_String((&Unk_243b630)->Unk_5cfad0());
     Unk_1502120(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
@@ -571,7 +572,7 @@ bool Unk_144caf0(void* a0) {
         if (Unk_c44310(Unk_24ba638, 1)) {
             Unk_c43ed0(Unk_24ba638, 1, 1, 0);
             Unk_eb7730(reinterpret_cast<u64>(self->field_80));
-            Unk_eb6230(self->field_78, 0);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 0);
             Unk_1447eb0(self->field_78);
             Unk_e806b0(static_cast<Unk_23f4660*>(self->field_78), true, true);
             self->field_88 = 1;

@@ -75,7 +75,8 @@ PKMN_OFFSET_ASSERT(Unk_fb2c50_Self_0, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_fb2c50_Self_0, field_348, 0x348);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 
 // 0x7100fb2b60
@@ -89,7 +90,7 @@ void Unk_fb2b60(void* a0) {
                 : Unk_239a418_Ref<Unk_2401e68>();
         l0.m_ptr->field_64 = 1;
     }
-    Unk_eb6230(p0->field_340, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_340), 1);
     Unk_eb77f0(p0->field_348);
     p0->field_78 = 6;
 }
@@ -105,7 +106,7 @@ void Unk_fb2c50(void* a0) {
                 : Unk_239a418_Ref<Unk_2401e68>();
         l0.m_ptr->field_64 = 1;
     }
-    Unk_eb6230(p0->field_340, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_340), 1);
     Unk_eb77f0(p0->field_348);
     p0->field_78 = 6;
 }

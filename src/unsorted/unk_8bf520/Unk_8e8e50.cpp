@@ -46,7 +46,8 @@ Unk_23f6118* Unk_a7bb80_Views::Unk_a7bb80<Unk_23f6118>(const Unk_5cfaf0_Name& na
 
 // tools/leafgen.py's placeholders.
 bool Unk_eb6530(void* view);
-void Unk_eb6230(void* view, u32 arg);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 u32 Unk_eb7830(void* bar);  // whether the bar is done (src/unsorted/Unk_eb7390.cpp)
 struct Unk_8e6f20;
 void Unk_8e6f20_call(Unk_8e6f20* self);
@@ -89,7 +90,7 @@ void Unk_23bcdf0::Unk_8e8f80() {
 void Unk_23bcec0::vf7() {
     field_70 = Unk_d0c0_String("statebattletowerout");
     Unk_8e8f80();
-    Unk_eb6230(field_78.m_ptr, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_78.m_ptr), 1);
     Unk_8e6f20_call(reinterpret_cast<Unk_8e6f20*>(field_80.m_ptr));
     Unk_eb77f0(static_cast<Unk_23f6118*>(field_90.m_ptr));
 }

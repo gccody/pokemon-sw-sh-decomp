@@ -940,7 +940,8 @@ void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 void* Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
-void* Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void* Unk_eb6230(Unk_e807f0*, u32);
 extern u8 Unk_1f266f0 __attribute__((visibility("hidden")));
 extern u8 Unk_1f266f8 __attribute__((visibility("hidden")));
 bool Unk_14ab2b0(u64, u64);
@@ -1252,7 +1253,7 @@ void* Unk_23f5fa8::Unk_eb5fb0(const Unk_eb5fb0_Params& a0) {
     if (reinterpret_cast<Unk_eb5fb0_Arg1*>(const_cast<Unk_eb5fb0_Params*>(&a0))->field_0 == 2) {
         return p1;
     }
-    return Unk_eb6230(this, 2);
+    return Unk_eb6230(reinterpret_cast<Unk_e807f0*>(this), 2);
 }
 
 // 0x7100eb6630

@@ -73,7 +73,7 @@ Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_132b470_call(const Unk_132b470*, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_132aae0(void*, u32);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x710132a980
 void Unk_132a980(void* a0) {
@@ -126,7 +126,7 @@ void Unk_132a980(void* a0) {
             break;
         case 3: {
             self->field_80 = 1;
-            Unk_eb6230(self->field_2c8, 0);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_2c8), 0);
             Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_2c8), false);
             v2 = false;
             Unk_132b470_call(static_cast<const Unk_132b470*>(self->field_98), v2);

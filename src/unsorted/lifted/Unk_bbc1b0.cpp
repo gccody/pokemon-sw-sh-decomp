@@ -1257,7 +1257,7 @@ struct Unk_c20b00_Self_10 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_c20b00_Self_10, field_48, 0x48);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e80580(u64, bool, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -1382,10 +1382,10 @@ void Unk_c1f910(void*);
 // 0x7100bbc1b0
 void Unk_bbc1b0(void* a0) {
     Unk_bbc1b0_Self* self = static_cast<Unk_bbc1b0_Self*>(a0);
-    Unk_eb6230(self->field_198, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_198), 1);
     self->field_198->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(self->field_198), 0, 1);
-    Unk_eb6230(self->field_1a0, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_1a0), 0);
     Unk_e806b0(static_cast<Unk_23f4660*>(self->field_1a0), true, true);
     Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_1a0), false);
     u64 l0;
@@ -1423,10 +1423,10 @@ void Unk_bbc1b0(void* a0) {
 // 0x7100bbc300
 void Unk_bbc300(void* a0) {
     Unk_bbc300_Self* self = static_cast<Unk_bbc300_Self*>(a0);
-    Unk_eb6230(self->field_198, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_198), 1);
     self->field_198->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(self->field_198), 0, 1);
-    Unk_eb6230(self->field_1a0, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_1a0), 0);
     Unk_e806b0(static_cast<Unk_23f4660*>(self->field_1a0), true, true);
     Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_1a0), false);
     u64 l0;
@@ -1464,10 +1464,10 @@ void Unk_bbc300(void* a0) {
 // 0x7100bbed30
 void Unk_bbed30(void* a0) {
     Unk_bbed30_Self* self = static_cast<Unk_bbed30_Self*>(a0);
-    Unk_eb6230(self->field_198, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_198), 1);
     self->field_198->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(self->field_198), 0, 1);
-    Unk_eb6230(self->field_1a0, 0);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_1a0), 0);
     Unk_e806b0(static_cast<Unk_23f4660*>(self->field_1a0), true, true);
     Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_1a0), false);
     u64 l0;

@@ -31,7 +31,8 @@ struct Unk_14389a0_Self_70 {
 };
 PKMN_OFFSET_ASSERT(Unk_14389a0_Self_70, field_48, 0x48);
 void Unk_14359d0(void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_1435ec0_call(const Unk_1435ec0*);
 void Unk_eb77f0(u64);
 
@@ -46,7 +47,7 @@ void Unk_14389a0(void* a0) {
         self->field_70 = nullptr;
     }
     self->field_70 = l0.field_0;
-    Unk_eb6230(self->field_78, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 1);
     Unk_1435ec0_call(reinterpret_cast<const Unk_1435ec0*>(self));
     Unk_eb77f0(self->field_80);
 }

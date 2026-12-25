@@ -214,7 +214,8 @@ struct Unk_23f41d0 {
 void Unk_14ab040(u64, const u64&, bool);
 void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
 Unk_23bbe68* Unk_8d3e00(void*, void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 extern u8 Unk_1b06a13 __attribute__((visibility("hidden")));
 extern Unk_5cfad0_Literal Unk_23f6100;
@@ -268,11 +269,11 @@ void Unk_8dd840(void* a0) {
     if (p7->field_68 != 0 || v0 == 3) {
         Unk_23bbe68* r1 = p4->Unk_a7bb80<Unk_23bbe68>(Unk_5cfaf0_Name("ViewAllParty"));
         self->field_78 = r1;
-        Unk_eb6230(r1, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r1), 1);
     } else {
         Unk_23bbe68* r2 = Unk_8d3e00(p4, Unk_AddressOf(Unk_5cfaf0_Name("ViewSelect")));
         self->field_80 = r2;
-        Unk_eb6230(r2, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r2), 1);
     }
     Unk_23bbb80* r3 = p4->Unk_a7bb80<Unk_23bbb80>(Unk_5cfaf0_Name("ViewTimer"));
     self->field_88 = r3;
@@ -280,6 +281,6 @@ void Unk_8dd840(void* a0) {
         Unk_5cfaf0_Name l1 = (&Unk_23f6100)->Unk_5cfad0();
         self->field_90 = p4->Unk_a7bb80<Unk_23f6118>(l1);
     }
-    Unk_eb6230(self->field_88, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_88), 1);
     Unk_eb77f0(reinterpret_cast<u64>(self->field_90));
 }

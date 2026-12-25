@@ -473,7 +473,7 @@ struct Unk_24ba5a8_Data_0_90_7b0_80 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90_7b0_80, field_48, 0x48);
-void Unk_eb6230(void*, u32);
+void Unk_eb6230(Unk_e807f0*, u32);
 u32 Unk_f690c0(void*, u32, u64, u64);
 void Unk_f696a0(void*, u32);
 void Unk_f6cfd0(void*, void*);
@@ -489,46 +489,46 @@ void Unk_f663d0(void* a0) {
     Unk_f663d0_Self* self = static_cast<Unk_f663d0_Self*>(a0);
     self->field_60 = 0;
     if (self->field_68 == 1) {
-        Unk_eb6230(self->field_70, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_70), 1);
     }
     self->field_68 = 0;
     if (self->field_78 == 1) {
-        Unk_eb6230(self->field_80, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_80), self->field_60 != 0 ? 3 : 1);
     }
     self->field_78 = 0;
     if (self->field_88 == 1) {
-        Unk_eb6230(self->field_90, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90), self->field_60 != 0 ? 3 : 1);
     }
     self->field_88 = 0;
     if (self->field_98 == 1) {
-        Unk_eb6230(self->field_a0, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_a0), self->field_60 != 0 ? 3 : 1);
     }
     self->field_98 = 0;
     if (self->field_a8 == 1) {
-        Unk_eb6230(self->field_b0, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_b0), self->field_60 != 0 ? 3 : 1);
     }
     self->field_a8 = 0;
     if (self->field_b8 == 1) {
-        Unk_eb6230(self->field_c0, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_c0), self->field_60 != 0 ? 3 : 1);
     }
     self->field_b8 = 0;
     if (self->field_c8 == 1) {
-        Unk_eb6230(self->field_d0, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_d0), self->field_60 != 0 ? 3 : 1);
     }
     self->field_c8 = 0;
     if (self->field_d8 == 1) {
-        Unk_eb6230(self->field_e0, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_e0), self->field_60 != 0 ? 3 : 1);
     }
     self->field_d8 = 0;
     if (self->field_e8 == 1) {
-        Unk_eb6230(self->field_f0, self->field_60 != 0 ? 3 : 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_f0), self->field_60 != 0 ? 3 : 1);
     }
     self->field_e8 = 0;
     if (self->field_f8 != 1) {
         self->field_f8 = 0;
         return;
     }
-    Unk_eb6230(self->field_100, self->field_60 != 0 ? 3 : 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_100), self->field_60 != 0 ? 3 : 1);
     self->field_f8 = 0;
 }
 

@@ -75,7 +75,8 @@ template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 bool Unk_106f3a0_getField20(const Unk_106f3a0*);
 Unk_1078430_Result* Unk_1078430_getField60Ptr(Unk_1078430*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 
 // 0x7100faa400
@@ -106,7 +107,7 @@ void Unk_faa400(void* a0) {
             break;
         case 2:
             Unk_faa400_Lock(static_cast<Unk_239a418_Handle*>(self->field_80)).m_ptr->field_64 = 1;
-            Unk_eb6230(self->field_340, 1);
+            Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_340), 1);
             Unk_eb77f0(self->field_348);
             self->field_7c = 9;
             break;

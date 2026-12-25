@@ -91,7 +91,8 @@ struct Unk_23f41d0 {
 };
 void Unk_152a790_call(void*);
 void Unk_15288a0_call(void*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -185,7 +186,7 @@ void Unk_152fe40(void* a0) {
             }
             self->field_88 = r5;
             if (r5 != nullptr) {
-                Unk_eb6230(r5, 3);
+                Unk_eb6230(reinterpret_cast<Unk_e807f0*>(r5), 3);
                 return;
             }
         }

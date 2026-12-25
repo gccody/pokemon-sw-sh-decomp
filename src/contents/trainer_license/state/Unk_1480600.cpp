@@ -21,9 +21,9 @@ void Unk_243f438::vf7() {
     Unk_a7bb80_Views* views = Unk_StateViews(this);
     Unk_243e520* menu = views->Unk_a7bb80<Unk_243e520>("ViewCardPassMenu");
     field_78 = menu;
-    Unk_eb6230(field_78, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_78), 2);
     Unk_243d7a0* code = views->Unk_a7bb80<Unk_243d7a0>("ViewCardCode");
     field_80 = code;
-    Unk_eb6230(field_80, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 3);
     Unk_67bfa0(field_80->field_600);
 }

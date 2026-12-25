@@ -114,11 +114,12 @@ struct Unk_eef800 {
 };
 PKMN_OFFSET_ASSERT(Unk_eef800, field_0, 0x0);
 
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 
 // 0x7100eef800
 void Unk_eef800_call(const Unk_eef800* self) {
-    Unk_eb6230(self->field_0, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_0), 3);
 }
 
 // 0x7100eef810

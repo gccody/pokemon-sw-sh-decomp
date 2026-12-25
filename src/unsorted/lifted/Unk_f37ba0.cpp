@@ -63,7 +63,8 @@ struct Unk_23fbb10 {
     static Unk_f37ba0_Result* Unk_GetType();
 };
 void Unk_f36020_set(const Unk_f36020*, bool);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_f26620_call(const Unk_f26620*);
 void Unk_f269e0(void*, u32);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
@@ -73,7 +74,7 @@ void Unk_f37ba0(void* a0) {
     Unk_f37ba0_Self* self = static_cast<Unk_f37ba0_Self*>(a0);
     self->field_7c = 3;
     Unk_f36020_set(static_cast<const Unk_f36020*>(self->field_90), false);
-    Unk_eb6230(self->field_90, self->field_80 != 5 ? 3 : 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_90), self->field_80 != 5 ? 3 : 1);
     Unk_f26620_call(reinterpret_cast<const Unk_f26620*>(self->field_88));
     Unk_f269e0(self->field_98, 3);
     Unk_f37ba0_Self_68_60* p0 = self->field_68->field_60;

@@ -205,7 +205,8 @@ template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_f9d320(u64);
 bool Unk_104fb70(Unk_240b460*);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_eb77f0(u64);
 extern void* Unk_27f0358;
 void Unk_fa9870_update(Unk_fa9870*, u32, void*, void*, void*);
@@ -241,7 +242,7 @@ void Unk_fad620(void* a0) {
                     : Unk_239a418_Ref<Unk_2401e68>();
             l1.m_ptr->field_64 = 1;
         }
-        Unk_eb6230(self->field_360, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_360), 1);
         Unk_eb77f0(self->field_368);
         v0 = 0x17;
     }
@@ -272,7 +273,7 @@ void Unk_fad900(void* a0) {
                     : Unk_239a418_Ref<Unk_2401e68>();
             l1.m_ptr->field_64 = 1;
         }
-        Unk_eb6230(self->field_360, 1);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_360), 1);
         Unk_eb77f0(self->field_368);
         v0 = 0x17;
     } else {

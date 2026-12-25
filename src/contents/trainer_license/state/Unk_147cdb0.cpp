@@ -22,12 +22,12 @@ void Unk_243eda0::vf7() {
     Unk_a7bb80_Views* views = Unk_StateViews(this);
     Unk_243d7a0* code = views->Unk_a7bb80<Unk_243d7a0>("ViewCardCode");
     field_80 = code;
-    Unk_eb6230(field_80, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 2);
     field_80->Unk_146b8b0(0);
     Unk_243dd28* info = views->Unk_a7bb80<Unk_243dd28>("ViewCardInfo");
     field_78 = info;
-    Unk_eb6230(field_78, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_78), 3);
     Unk_243cff8* card = views->Unk_a7bb80<Unk_243cff8>("ViewCard");
     field_88 = card;
-    Unk_eb6230(field_88, 3);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_88), 3);
 }

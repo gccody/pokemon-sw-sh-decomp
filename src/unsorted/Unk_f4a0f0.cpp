@@ -5,8 +5,9 @@
 
 struct Unk_e83430;
 
+struct Unk_e807f0;
 // Placeholders: the signatures are what the calls pass.
-void Unk_eb6230(void* view, u32 arg);
+void Unk_eb6230(Unk_e807f0* view, u32 arg);
 u32 Unk_e83430_call(const Unk_e83430* self, void* key);
 void Unk_14ab040(u64 self, const u64& key, bool arg);
 u32 Unk_7c2af0(u8 kind, bool flag);
@@ -42,13 +43,13 @@ void Unk_f4a290(void* self, bool value) {
     if (view->field_5cb)
         return;
     if (value) {
-        Unk_eb6230(self, 0);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 0);
     } else {
         const Unk_e83430* body = reinterpret_cast<const Unk_e83430*>(&view->field_100);
         u64 key = 0x3b8f5513c2470901;
         Unk_e83430_call(body, &key);
     }
-    Unk_eb6230(self, 2);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
     view->field_5cb = true;
 }
 
@@ -58,8 +59,8 @@ void Unk_f4a300(void* self, bool value) {
     if (!view->field_5cb)
         return;
     if (value)
-        Unk_eb6230(self, 1);
-    Unk_eb6230(self, 3);
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 3);
     view->field_5cb = false;
 }
 

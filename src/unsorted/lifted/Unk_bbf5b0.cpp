@@ -177,7 +177,8 @@ struct Unk_23d2f58 {
 };
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
-void Unk_eb6230(void*, u32);
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e80580(u64, bool, bool);
 void Unk_bbe240(void*, u64);
 void Unk_bbab40(void*, void*);
@@ -252,7 +253,7 @@ void Unk_bc0150(void* a0, void* a1) {
         r2->field_e0 = v0;
         r2->field_dc = 1;
     }
-    Unk_eb6230(p0->field_1a0, 1);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
     Unk_bbe240(p0, 1);
