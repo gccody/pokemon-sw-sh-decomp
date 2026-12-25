@@ -6,9 +6,14 @@ namespace nn {
 namespace nex {
 
 // N2nn3nex17SharedCounterBaseE: a SharedPtr's counts and how it disposes of
-// the object (slot 2).
-class SharedCounterBase : public RootObject {
+// the object (slot 2). Its base is RootObject, whose destructor has to be
+// trivial here, as RefCountedObject's (its own D2 is 0x71016224d0).
+class SharedCounterBase : public Unk_15b6dc0_Object {
 public:
+    SharedCounterBase() {
+        m_strong = 1;
+        m_weak = 1;
+    }
     virtual ~SharedCounterBase() {}
     virtual void vf2() = 0;
 
@@ -29,6 +34,7 @@ public:
 template <class T, class U, class D>
 class SharedCounter : public SharedCounterBase {
 public:
+    explicit SharedCounter(U* p, const D& deleter = D()) : m_ptr(p), m_deleter(deleter) {}
     ~SharedCounter() override {}
     void vf2() override { m_deleter(m_ptr); }
 
@@ -52,6 +58,11 @@ template <class T>
 class SharedPtr : public RootObject {
 public:
     SharedPtr() : m_counter(nullptr) {}
+    template <class U>
+    explicit SharedPtr(U* p)
+        : m_counter(new SharedCounter<T, U, SharedPtrDefaultDeleter<T>>(p)) {}
+    template <class U, class D>
+    SharedPtr(U* p, const D& deleter) : m_counter(new SharedCounter<T, U, D>(p, deleter)) {}
     SharedPtr(const SharedPtr& other) : m_counter(nullptr) {
         if (other.m_counter != nullptr) {
             m_counter = other.m_counter;
@@ -70,6 +81,23 @@ public:
         }
         return *this;
     }
+
+    // The object (an inline helper; the names here aren't the executable's).
+    T* Unk_Get() const {
+        return m_counter != nullptr
+                   ? static_cast<SharedCounter<T, T, SharedPtrDefaultDeleter<T>>*>(m_counter)->m_ptr
+                   : nullptr;
+    }
+    // The object of a pointer that has one.
+    T* operator->() const {
+        return static_cast<SharedCounter<T, T, SharedPtrDefaultDeleter<T>>*>(m_counter)->m_ptr;
+    }
+    T& operator*() const { return *operator->(); }
+    bool operator==(const SharedPtr& other) const { return Unk_Get() == other.Unk_Get(); }
+    // Whether it has an object (the "safe bool" idiom: a pointer to an empty member function).
+    typedef void (SharedPtr::*Unk_Bool)() const;
+    void Unk_True() const {}
+    operator Unk_Bool() const { return Unk_Get() != nullptr ? &SharedPtr::Unk_True : nullptr; }
 
     SharedCounterBase* m_counter;
 

@@ -182,10 +182,6 @@ void Unk_161db80_call(const Unk_161db80* self) {
     self->field_b0->field_10->vf6();
 }
 
-// 0x71016224f0
-void Unk_16224f0_update() {
-}
-
 // 0x71016234f0
 void Unk_16234f0_update() {
 }
