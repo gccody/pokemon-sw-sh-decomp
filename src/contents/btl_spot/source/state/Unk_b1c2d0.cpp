@@ -102,6 +102,89 @@ bool Unk_b1c2d0(Unk_23ce160* self) {
     return true;
 }
 
+// What a side's table keeps at +0x60 (src/unsorted/leaf).
+struct Unk_ac1b00;
+u32 Unk_ac1b00_getField60(const Unk_ac1b00* self);
+
+// What gives the server's time: the client a global leads to, and the time as NEX packs it.
+struct Unk_6a4d50;
+extern Unk_6a4d50* Unk_2778bf8;
+u64 Unk_6a4d50_getFieldb0(const Unk_6a4d50* self);
+struct Unk_15b7a70;
+void Unk_15b7a70_set(Unk_15b7a70* self);
+struct Unk_b077d0_Time {
+    Unk_b077d0_Time() { Unk_15b7a70_set(reinterpret_cast<Unk_15b7a70*>(this)); }
+
+    u64 field_0;
+};
+bool Unk_1647e00(u64 client, void* time);
+u64 Unk_15b8140(const Unk_b077d0_Time* time);
+
+// Whether the result is of another season than the one with the id.
+static inline bool Unk_b1c030_Differs(u32 id, const Unk_b077d0_Result& result) {
+    return result.field_0 != id;
+}
+
+// Puts the state's two results in their slots of the saved block: a slot that had another season's
+// starts anew, with the time zone it's in now.
+// 0x7100b1c030
+bool Unk_b1c030(Unk_23ce160* self) {
+    if (!self->field_13e8.m_engaged || !self->field_1c40.m_engaged || !self->field_12d8.m_engaged ||
+        !self->field_1350.m_engaged)
+        return false;
+    Unk_ab97c0* object = Unk_afc380(self);
+    if (object == nullptr)
+        return false;
+    if (Unk_abaf70_getField1910(reinterpret_cast<const Unk_abaf70*>(object)) == nullptr)
+        return false;
+    if (Unk_abaf80_getField1918(reinterpret_cast<const Unk_abaf80*>(object)) == nullptr)
+        return false;
+    Unk_1386a80_Data data = Unk_1386a80_Read();
+    if (Unk_2778bf8 == nullptr)
+        return false;
+    u64 client = Unk_6a4d50_getFieldb0(Unk_2778bf8);
+    if (client == 0)
+        return false;
+    Unk_b077d0_Time now;
+    if (!Unk_1647e00(client, &now))
+        return false;
+    nn::time::CalendarTime calendar;
+    nn::time::CalendarAdditionalInfo info;
+    if (self->field_13e8.m_engaged && self->field_12d8.m_engaged) {
+        if (Unk_b1c030_Differs(data.field_0[0].field_20.field_0, self->field_13e8.m_value)) {
+            nn::time::PosixTime time = {static_cast<int64_t>(Unk_15b8140(&now))};
+            if (!nn::time::ToCalendarTime(&calendar, &info, time).IsSuccess())
+                return false;
+            data.field_0[0].field_8 = info.field_14;
+            data.field_0[0].field_1 = 0;
+            data.field_0[0].field_0 = self->field_12d8.m_value.field_68;
+            data.field_0[0].field_10 = 0;
+            data.field_0[0].field_4 = self->field_12d8.m_value.field_6a;
+        }
+        if (self->field_2498.Get() != nullptr)
+            data.field_0[0].field_c =
+                Unk_ac1b00_getField60(reinterpret_cast<const Unk_ac1b00*>(self->field_2498.Get()));
+        data.field_0[0].field_20 = self->field_13e8.m_value;
+    }
+    if (self->field_1c40.m_engaged && self->field_1350.m_engaged) {
+        if (Unk_b1c030_Differs(data.field_0[1].field_20.field_0, self->field_1c40.m_value)) {
+            nn::time::PosixTime time = {static_cast<int64_t>(Unk_15b8140(&now))};
+            if (!nn::time::ToCalendarTime(&calendar, &info, time).IsSuccess())
+                return false;
+            data.field_0[1].field_8 = info.field_14;
+            data.field_0[1].field_1 = 0;
+            data.field_0[1].field_0 = self->field_1350.m_value.field_68;
+            data.field_0[1].field_10 = 0;
+            data.field_0[1].field_4 = self->field_1350.m_value.field_6a;
+        }
+        if (self->field_24a0.Get() != nullptr)
+            data.field_0[1].field_c =
+                Unk_ac1b00_getField60(reinterpret_cast<const Unk_ac1b00*>(self->field_24a0.Get()));
+        data.field_0[1].field_20 = self->field_1c40.m_value;
+    }
+    return Unk_13868e0(&data);
+}
+
 // The battle spot's state class (src/contents/btl_spot/source/state/
 // Unk_afb530.cpp), as far as it's used here: its type getter, out of line
 // (0x7100ac5b50).
@@ -210,28 +293,36 @@ struct Unk_24ba668_Object {
 PKMN_OFFSET_ASSERT(Unk_24ba668_Object, field_b8, 0xb8);
 extern Unk_24ba668_Object* Unk_24ba668;
 
-// The entry's value when it's for the id, otherwise 0.
-static inline u32 Unk_b1c660_Value(const Unk_1386a80_Entry* entry, u64 id) {
-    return entry->field_4 == static_cast<u32>(id) ? entry->field_0 : 0;
+// The value of the entry of the slot the result names, when that's for the id, otherwise 0.
+static inline u32 Unk_b1c660_Value(const Unk_1386a80_Data& data,
+                                   const Unk_b077d0_Result& result,
+                                   u64 id) {
+    const Unk_1386a80_Entry& entry =
+        result.field_10 == 0 ? data.field_0[0].field_870 : data.field_0[1].field_870;
+    if (entry.field_4 != static_cast<u32>(id))
+        return 0;
+    return entry.field_0;
+}
+
+// A reference of its own to the object's handle.
+static inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_b1c660_Hold(
+    const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
+    Unk_239a418_Ref<Unk_239a418_Handle> copy(handle.Get());
+    return Unk_239a418_Ref<Unk_239a418_Handle>(std::move(copy));
 }
 
 static inline s64 Unk_b1c660_Now() {
     return nn::os::ConvertToTimeSpan(nn::os::GetSystemTick()).field_0;
 }
 
-// NON_MATCHING: two spots. The original doesn't speculate the load of the
-// entry's value (a branch where this has `csel`, though the entry is in the
-// local block either way), and it adds the global's handle reference before
-// storing it into the temporary (here the copy stores first).
 // 0x7100b1c660
 void Unk_b1c660(Unk_23ce160* self, u32 next, u32 done, u32 failed, u64 id) {
     u32 value = 0;
     if (Unk_ab97c0* object = Unk_afc380(self)) {
         Unk_b077d0_Result result = Unk_ab97d0_get(object);
         if (result.field_0 != 0 && result.field_848 == 0x644) {
-            Unk_1386a80_Data data;
-            Unk_1386a80(&data);
-            value = Unk_b1c660_Value(&Unk_1386a80_EntryOf(data, result), id);
+            Unk_1386a80_Data data = Unk_1386a80_Read();
+            value = Unk_b1c660_Value(data, result, id);
         }
     }
     Unk_10d4570_Arg* arg = Unk_afb5f0_getField60(reinterpret_cast<const Unk_afb5f0*>(
@@ -246,6 +337,6 @@ void Unk_b1c660(Unk_23ce160* self, u32 next, u32 done, u32 failed, u64 id) {
                               Unk_b1e8b0_call, Unk_b1e8f0_call, Unk_b1e920_call));
     self->field_78 = Unk_b1c660_Now();
     Unk_11009c0_clearField78(
-        Unk_e71830(Unk_239a418_Ref<Unk_239a418_Handle>(Unk_24ba668->field_b8->m_handle))->field_80);
+        Unk_e71830(Unk_b1c660_Hold(Unk_24ba668->field_b8->m_handle))->field_80);
     self->field_98 = ok ? next : failed;
 }

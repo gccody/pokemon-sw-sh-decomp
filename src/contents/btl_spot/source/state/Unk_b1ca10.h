@@ -82,7 +82,8 @@ struct Unk_23ce160_70 {
     u32 field_54;
     u8 _58[0x10];
     u16 field_68;
-    u8 _6a[6];
+    u16 field_6a;
+    u8 _6c[4];
 };
 PKMN_OFFSET_ASSERT(Unk_23ce160_70, field_4c, 0x4c);
 PKMN_OFFSET_ASSERT(Unk_23ce160_70, field_54, 0x54);
@@ -223,20 +224,12 @@ struct Unk_1386a80_Slot {
     u32 field_14 = 0;
     u32 field_18 = 0;
     u32 field_1c;
-    u64 field_20 = 0;
-    u64 field_28 = 0;
-    u64 field_30 = 0;
-    u64 field_38 = 0;
-    u64 field_40 = 0;
-    u32 field_48 = 1;
-    u32 field_4c = 1;
-    u8 field_50[0x820] = {};
+    Unk_b077d0_Result field_20 = {};
     Unk_1386a80_Entry field_870 = {};
 };
 static_assert(sizeof(Unk_1386a80_Slot) == 0x2b78, "Unk_1386a80_Slot");
 PKMN_OFFSET_ASSERT(Unk_1386a80_Slot, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1386a80_Slot, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_1386a80_Slot, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_1386a80_Slot, field_870, 0x870);
 
 // The battle spot's saved block (0x56f8 bytes, the size 0x7101386a80 reads
@@ -252,6 +245,13 @@ PKMN_OFFSET_ASSERT(Unk_1386a80_Data, field_56f0, 0x56f0);
 void Unk_1386a80(Unk_1386a80_Data* data);
 // 0x71013868e0: writes it.
 bool Unk_13868e0(Unk_1386a80_Data* data);
+
+// The block as it's saved.
+static inline Unk_1386a80_Data Unk_1386a80_Read() {
+    Unk_1386a80_Data data;
+    Unk_1386a80(&data);
+    return data;
+}
 
 // The object the state's app keeps (src/unsorted/unk_ab9140/Unk_ab95a0.cpp):
 // 0x7100afc380 finds it through the state's handle (+0x68).
