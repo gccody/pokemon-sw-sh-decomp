@@ -19,7 +19,8 @@ compiling it with protoc and comparing the descriptor with the original.
 
 `generate` runs protoc 3.0.0 on every committed `.proto` under src/, writing
 the `.pb.cc` and `.pb.h` next to it, and adds the one virtual function Game
-Freak's generator puts in every message class (EXTRA_VIRTUAL). Those aren't committed (src/.gitignore):
+Freak's generator puts in every message class (EXTRA_VIRTUAL) and the headers its
+output includes (EXTRA_INCLUDES). Those aren't committed (src/.gitignore):
 protoc embeds the serialized descriptor, a copy of the game's rodata, in the
 `.pb.cc`. protoc is downloaded from Google's v3.0.0 release into
 toolchain/protoc-3.0.0, checked against SHA256 below. CMakeLists.txt refuses to
@@ -466,6 +467,29 @@ def add_extra_virtual(header: str) -> str:
     return out
 
 
+# The generated code of these directories has constants of a Game Freak header
+# in every TU, each with its own static initialiser: protoc's output includes
+# it. Where isn't known; the insertion point for includes in the .pb.h is one
+# place that gives the original's order (docs/compiler.md, "Generated protobuf
+# messages").
+EXTRA_INCLUDES = {
+    "src/gflnet3/": "gflnet3/src/p2p/Unk_Constants.h",
+    "src/contents/btl_spot/": "contents/btl_spot/source/state/Unk_Timeouts.h",
+    "src/contents/pokecamp/": "contents/pokecamp/include/Unk_Points.h",
+}
+_INCLUDES = "// @@protoc_insertion_point(includes)\n"
+
+
+def add_extra_include(header: str, proto: str) -> str:
+    """The .pb.h of a .proto (its path from the root) with its directory's header."""
+    for prefix, include in EXTRA_INCLUDES.items():
+        if proto.startswith(prefix):
+            if _INCLUDES not in header:
+                raise SystemExit("no includes insertion point in a generated header")
+            return header.replace(_INCLUDES, f'#include "{include}"\n{_INCLUDES}', 1)
+    return header
+
+
 def cmd_generate(args) -> int:
     protos = proto_files()
     if not protos:
@@ -483,7 +507,9 @@ def cmd_generate(args) -> int:
     for p in stale:
         run_protoc(protoc, p, dirs, ["--cpp_out=."])
         h = outputs(p)[1]
-        h.write_text(add_extra_virtual(h.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        text = add_extra_virtual(h.read_text(encoding="utf-8"))
+        text = add_extra_include(text, p.resolve().relative_to(ROOT).as_posix())
+        h.write_text(text, encoding="utf-8", newline="\n")
     print(f"generated {len(stale)} of {len(protos)} .proto files with protoc 3.0.0")
     return 0
 
