@@ -39,7 +39,7 @@ struct Unk_383740_Self {
     virtual void vf31(u32, u32, u64, u64);
     virtual void vf32();
     virtual void vf33();
-    virtual void vf34();
+    virtual void vf34(u32);
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
@@ -53,7 +53,7 @@ struct Unk_383740_Self {
     virtual void vf45();
     virtual void vf46();
     virtual void vf47();
-    virtual void vf48();
+    virtual void vf48(bool);
     virtual void vf49();
     virtual void vf50();
     virtual void vf51();
@@ -68,7 +68,13 @@ struct Unk_383740_Self {
 PKMN_OFFSET_ASSERT(Unk_383740_Self, field_60, 0x60);
 struct Unk_383740_Value {
     u32 field_0;
-    u16 field_4;
+    union {
+        u16 field_4;
+        struct {
+            bool field_4_0;
+            bool field_4_1;
+        };
+    };
     Unk_383740_Value() {
         field_4 = 0;
         field_0 = 0;
@@ -76,18 +82,44 @@ struct Unk_383740_Value {
 };
 struct Unk_383740_Self_60 {
     u32 field_0;
-    u32 field_4;
-    u16 field_8;
-    Unk_383740_Value field_c[0x3];
+    Unk_383740_Value field_4[4];
     u8 field_24;
     Unk_383740_Self_60() : field_24(0) {
-        field_8 = 0;
+        field_4[0].field_4 = 0;
         field_0 = 0;
-        field_4 = 0;
+        field_4[0].field_0 = 0;
     }
 };
+PKMN_OFFSET_ASSERT(Unk_383740_Self_60, field_24, 0x24);
 void* Unk_3045e0(s32, u64);
 extern u32 Unk_237e820;
+
+// 0x7100383640
+u32 Unk_383640(void* a0, u32 a1, bool a2) {
+    Unk_383740_Self* self = static_cast<Unk_383740_Self*>(a0);
+    if (self->field_60 != nullptr) {
+        self->field_60->field_4[a1].field_4_0 = a2;
+    } else if (a2) {
+        self->field_60 = static_cast<Unk_383740_Self_60*>(Unk_3045e0(Unk_237e820, sizeof(Unk_383740_Self_60)));
+        if (self->field_60 != nullptr) {
+            new (self->field_60) Unk_383740_Self_60;
+        }
+        if (self->field_60 == nullptr) {
+            return 0x34;
+        }
+        self->field_60->field_4[a1].field_4_0 = a2;
+    }
+    if (a2) {
+        Unk_383740_Self_60* values = self->field_60;
+        if (values->field_4[a1].field_0 != 0) {
+            values->field_4[a1].field_4_1 = false;
+            values->field_4[a1].field_0 = 0;
+            self->vf48(false);
+            self->vf34(a1);
+        }
+    }
+    return 1;
+}
 
 // 0x7100383740
 u32 Unk_383740(Unk_2382098* a0, u32 a1, u32 a2) {

@@ -183,7 +183,7 @@ extern void* Unk_24bbc10;
 void Unk_390d80(void*, u32, u64, void*);
 bool Unk_3ceca0(void*);
 void Unk_3cb350(void*, void*, void*, void*, void*, u32, void*, f32);
-void Unk_3cb000(void*, void*, void*, void*, void*, f32, u32, void*);
+void Unk_3cb000(void*, void*, void*, void*, void*, f32, u16, void*);
 void Unk_3e26a0(void*, void*, u32);
 void Unk_3c2f40(Unk_2383c58_T*, Unk_3c2490_Pair*, u32);
 

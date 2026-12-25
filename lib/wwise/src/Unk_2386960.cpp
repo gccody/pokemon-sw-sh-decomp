@@ -377,3 +377,37 @@ u32 Unk_405b00(void* a0) {
     }
     return Unk_4062c0(self->field_88.field_10, static_cast<u8>(self->field_88.field_60)) != 0 ? 2 : 1;
 }
+
+u32 Unk_3cc6a0(Unk_2384080* self, Unk_3cc420_Arg* arg, u8 arg2);
+u32 Unk_3cc7b0(Unk_2384080* self, bool* result);
+// What comes after the start of the stream is there.
+static inline u32 Unk_4055c0_Finish(Unk_2384080* self) {
+    u32 result = Unk_405890(self);
+    if (result != 1) return result;
+    return Unk_405700(self);
+}
+
+// 0x71004055c0
+u32 Unk_4055c0(void* a0) {
+    Unk_2386a60_T* self = static_cast<Unk_2386a60_T*>(a0);
+    if (self->field_82_2) return Unk_405700(self);
+    if (self->field_58 != nullptr && self->field_88.field_8 <= 2) return Unk_4055c0_Finish(self);
+    Unk_3cc420_Arg arg;
+    arg.field_0 = 0;
+    arg.field_4 = 0;
+    arg.field_8 = 0;
+    u32 result = Unk_3cc6a0(self, &arg, false);
+    if (result != 1) return result;
+    bool ready;
+    result = Unk_3cc7b0(self, &ready);
+    if (result != 1) return result;
+    result = self->field_58->vf12();
+    if (result != 1) return result;
+    if (!ready) return Unk_4055c0_Finish(self);
+    self->field_28 = 0;
+    self->field_54 = self->field_18 != nullptr ? self->field_18->field_268 : 1;
+    result = Unk_405b00(self);
+    if (result != 1) return result;
+    self->field_88.Unk_Restart(0, self->field_54);
+    return 1;
+}

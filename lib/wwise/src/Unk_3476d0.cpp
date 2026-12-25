@@ -112,3 +112,112 @@ UNK_307430_READ(307430, 30db80, 30dc10)
 UNK_307430_READ(307580, 30ef90, 30f070)
 // 0x71003076d0
 UNK_307430_READ(3076d0, 307b70, 307c30)
+
+// Two more, whose object is initialised again when it's in the index without
+// its children.
+Unk_3476d0_Obj* Unk_3351b0(void* self, u32 id, u32 type);
+extern void* Unk_24bbbb8;
+
+struct Unk_3072a0_Obj : Unk_3476d0_Obj {
+    u8 _18[0xa8];
+    u32 field_c0;
+};
+PKMN_OFFSET_ASSERT(Unk_3072a0_Obj, field_c0, 0xc0);
+Unk_3072a0_Obj* Unk_313360(u32 id);
+u32 Unk_313410(void*, void* source, u32 size, u64 out, bool again);
+bool Unk_314740(void*);
+
+// 0x71003072a0
+u32 Unk_3072a0(void* a0, void* a1, void* a2, u32) {
+    Unk_3476d0_Self* self = static_cast<Unk_3476d0_Self*>(a0);
+    const Unk_3476d0_Data* data = static_cast<const Unk_3476d0_Data*>(a1);
+    u32* source = Unk_34e250(&self->field_8, data->field_1);
+    if (source == nullptr)
+        return 2;
+    u32 id = *source;
+    u32 result = 1;
+    Unk_3072a0_Obj* obj = static_cast<Unk_3072a0_Obj*>(Unk_3351b0(Unk_24bbbb8, id, 0));
+    if (obj != nullptr) {
+        if (obj->field_c0 == 0 || !Unk_314740(obj)) {
+            nn::os::LockMutex(&Unk_24bbc90);
+            result = Unk_313410(obj, source, data->field_1, reinterpret_cast<u64>(a2), true);
+            nn::os::UnlockMutex(&Unk_24bbc90);
+            if (result != 1) {
+                obj->vf3();
+                Unk_34e550_call(reinterpret_cast<Unk_34e550*>(&self->field_8));
+                if (result == 0x5a)
+                    result = 1;
+                return result;
+            }
+        }
+    } else {
+        nn::os::LockMutex(&Unk_24bbc90);
+        obj = Unk_313360(id);
+        if (obj == nullptr) {
+            result = 2;
+        } else {
+            result = Unk_313410(obj, source, data->field_1, reinterpret_cast<u64>(a2), false);
+            if (result != 1)
+                obj->vf3();
+        }
+        nn::os::UnlockMutex(&Unk_24bbc90);
+    }
+    if (result == 1)
+        Unk_347060(self, static_cast<Unk_3476d0_Out*>(a2), obj);
+    Unk_34e550_call(reinterpret_cast<Unk_34e550*>(&self->field_8));
+    return result;
+}
+
+struct Unk_3473b0_Obj : Unk_3476d0_Obj {
+    u8 _18[0xac];
+    u16 field_c4;
+};
+Unk_3473b0_Obj* Unk_3a69c0(u32 id);
+u32 Unk_3a6ea0(void*, u64 source, u32 size, u64 out, bool again);
+
+// 0x71003473b0
+u32 Unk_3473b0(void* a0, void* a1, void* a2, u32) {
+    Unk_3476d0_Self* self = static_cast<Unk_3476d0_Self*>(a0);
+    const Unk_3476d0_Data* data = static_cast<const Unk_3476d0_Data*>(a1);
+    Unk_3476d0_Out* out = static_cast<Unk_3476d0_Out*>(a2);
+    u32* source = Unk_34e250(&self->field_8, data->field_1);
+    if (source == nullptr)
+        return 2;
+    u32 id = *source;
+    u32 result = 1;
+    Unk_3473b0_Obj* obj = static_cast<Unk_3473b0_Obj*>(Unk_3351b0(Unk_24bbbb8, id, 0));
+    if (obj != nullptr) {
+        if ((obj->field_c4 & 0x7c) == 0 || !(obj->field_c4 & 0x80)) {
+            nn::os::LockMutex(&Unk_24bbc90);
+            result = Unk_3a6ea0(obj, reinterpret_cast<u64>(source), data->field_1,
+                                reinterpret_cast<u64>(a2), true);
+            nn::os::UnlockMutex(&Unk_24bbc90);
+            if (result != 1) {
+                obj->vf3();
+                Unk_34e550_call(reinterpret_cast<Unk_34e550*>(&self->field_8));
+                if (result == 0x5a)
+                    result = 1;
+                return result;
+            }
+        }
+    } else {
+        nn::os::LockMutex(&Unk_24bbc90);
+        obj = Unk_3a69c0(id);
+        if (obj == nullptr) {
+            result = 2;
+        } else {
+            result = Unk_3a6ea0(obj, reinterpret_cast<u64>(source), data->field_1,
+                                reinterpret_cast<u64>(a2), false);
+            if (result != 1)
+                obj->vf3();
+        }
+        nn::os::UnlockMutex(&Unk_24bbc90);
+    }
+    if (result == 1) {
+        Unk_3476d0_Obj** slot = out->field_60.AddLast();
+        if (slot != nullptr)
+            *slot = obj;
+    }
+    Unk_34e550_call(reinterpret_cast<Unk_34e550*>(&self->field_8));
+    return result;
+}

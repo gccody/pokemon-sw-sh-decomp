@@ -2,10 +2,19 @@
 #include <types.h>
 
 struct Unk_3872c0_Count {
-    u8 _0[0x94];
-    u16 field_94;
+    u8 _0[8];
+    u32 field_8;
+    void* field_10;
+    u8 _18[0x70];
+    u16 field_88;
+    u16 field_8a;
+    u8 _8c[4];
+    s16 field_90;
+    u8 _92[2];
+    s16 field_94;
     u16 field_96;
 };
+PKMN_OFFSET_ASSERT(Unk_3872c0_Count, field_90, 0x90);
 struct Unk_3872c0_Node {
     virtual void vf0();
     virtual void vf1();
@@ -45,6 +54,7 @@ struct Unk_3872c0_Node {
     virtual void vf35();
     virtual void vf36();
     virtual bool vf37(u16 a1);
+    virtual void vf38(u16 a1);
 };
 struct Unk_3872c0_Self {
     u8 _0[0x70];
@@ -72,4 +82,27 @@ bool Unk_3872c0(Unk_3872c0_Self* self, u16 a1) {
         result &= self->field_78->vf37(a1);
     }
     return result;
+}
+
+void Unk_381f40(void* self);
+// 0x71003873c0: the reverse
+void Unk_3873c0(Unk_3872c0_Self* self, u16 a1) {
+    u32 flags = a1;
+    bool flag = (flags & 1) != 0;
+    Unk_3872c0_Count* count = self->field_70;
+    if (count != nullptr) {
+        --count->field_94;
+        if (flag)
+            --count->field_96;
+        count = self->field_70;
+        if (count->field_90 <= 0 && count->field_94 <= 0 && count->field_88 == 0 && count->field_8a == 0 &&
+            count->field_10 == nullptr && count->field_8 == 0)
+            Unk_381f40(self);
+    }
+    if (flag && self->field_80 != nullptr) {
+        a1 = flags & ~1;
+        self->field_80->vf38(1);
+    }
+    if (self->field_78 != nullptr)
+        self->field_78->vf38(a1);
 }
