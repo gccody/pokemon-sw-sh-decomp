@@ -9,7 +9,7 @@ void Unk_c48ff0(void* self);
 void Unk_c49140(void* self);
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_685b20(u64);
+void Unk_685b20(u64, f32);
 
 class Unk_23db268 {
 public:
@@ -83,7 +83,7 @@ public:
     virtual void vf17();
     virtual u32 vf18();
     virtual void vf19();
-    virtual void vf20();
+    virtual void vf20(f32 a0);
     virtual u8 vf21();
     virtual void vf22();
     u8 _8[0x5c0];
@@ -114,9 +114,9 @@ u32 Unk_23db5a0::vf18() {
 }
 
 // 0x7100c461d0
-void Unk_23db5a0::vf20() {
+void Unk_23db5a0::vf20(f32 a0) {
     if (field_5c8 != 0) {
-        Unk_685b20(field_5c8);
+        Unk_685b20(field_5c8, a0);
     }
 }
 
@@ -227,7 +227,7 @@ public:
     virtual void vf17();
     virtual u32 vf18();
     virtual void vf19();
-    virtual void vf20();
+    virtual void vf20(f32 a0);
     virtual void vf21();
     virtual void vf22();
     u8 _8[0x138];
@@ -268,9 +268,9 @@ u32 Unk_23dbb10::vf18() {
 }
 
 // 0x7100c4bb60
-void Unk_23dbb10::vf20() {
+void Unk_23dbb10::vf20(f32 a0) {
     if (field_358 != 0) {
-        Unk_685b20(field_358);
+        Unk_685b20(field_358, a0);
     }
 }
 
@@ -295,7 +295,7 @@ public:
     virtual void vf17();
     virtual u32 vf18();
     virtual void vf19();
-    virtual void vf20();
+    virtual void vf20(f32 a0);
     virtual void vf21();
     virtual void vf22();
     u8 _8[0x2a0];
@@ -328,9 +328,9 @@ u32 Unk_23dbde0::vf18() {
 }
 
 // 0x7100c4d040
-void Unk_23dbde0::vf20() {
+void Unk_23dbde0::vf20(f32 a0) {
     if (field_2a8 != 0) {
-        Unk_685b20(field_2a8);
+        Unk_685b20(field_2a8, a0);
     }
 }
 
