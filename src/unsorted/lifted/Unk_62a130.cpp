@@ -4,6 +4,7 @@
 #include <types.h>
 #include <vector>
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_62a3a0.h"
 
 struct Unk_62a130_Self_110_m20 {
     virtual void vf0();
@@ -232,7 +233,6 @@ PKMN_OFFSET_ASSERT(Unk_6574b0_Self_1c8, field_48, 0x48);
 struct Unk_62cb80_Item {
     ~Unk_62cb80_Item();
 };
-void Unk_62a3a0(void*);
 struct Unk_657950_Item {
     ~Unk_657950_Item();
     u8 _0[0x240];
@@ -312,7 +312,9 @@ void Unk_62a130(void* a0) {
     reinterpret_cast<std::vector<Unk_62a130_E1, Unk_2771620_Allocator<Unk_62a130_E1>>*>(
         &self->field_b0)
         ->~vector();
-    Unk_62a3a0(self->field_80);
+    reinterpret_cast<std::vector<Unk_62a3a0_Item, Unk_2771620_Allocator<Unk_62a3a0_Item>>*>(
+        &self->field_80)
+        ->~vector();
     reinterpret_cast<std::vector<Unk_62a130_E0, Unk_2771620_Allocator<Unk_62a130_E0>>*>(
         &self->field_50)
         ->~vector();

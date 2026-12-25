@@ -17,6 +17,8 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5cf870.h"
+#include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_59c7d0.h"
 
 class Unk_2399590;
 
@@ -29,32 +31,14 @@ struct Unk_2399590_Arg {
 PKMN_OFFSET_ASSERT(Unk_2399590_Arg, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_2399590_Arg, field_c, 0xc);
 
-// A callable, 0x80 bytes: when it holds one, its manager (+0x8) disposes of
-// the storage (+0x20). Clearing it zeroes the four words first. Its storage
-// is 16-aligned (a vector of them frees with alignment 0x10).
-class Unk_2399590_Callable {
-public:
-    ~Unk_2399590_Callable() {
-        if (void (*manager)(void*) = field_8) {
-            field_18 = 0;
-            field_10 = 0;
-            field_8 = nullptr;
-            field_0 = 0;
-            manager(field_20);
-        }
-    }
-
-    u64 field_0;
-    void (*field_8)(void*);
-    u64 field_10;
-    u64 field_18;
-    alignas(16) u8 field_20[0x60];
-};
+// A callable, 0x80 bytes (a vector of them frees with alignment 0x10).
+using Unk_2399590_Callable = Unk_59c7d0_Callable<0x60>;
 static_assert(sizeof(Unk_2399590_Callable) == 0x80, "Unk_2399590_Callable");
 
 // A light event, finalized when it goes.
 class Unk_2399590_LightEvent {
 public:
+    Unk_2399590_LightEvent() { Unk_5cf8c0(&field_0, nn::os::EventClearMode(1), false); }
     ~Unk_2399590_LightEvent() { Unk_5cf8d0(&field_0); }
 
     nn::os::LightEventType field_0;
@@ -64,6 +48,8 @@ public:
 // and a light event to wait on until it's free (signalled when it is).
 class Unk_2399590_Lock {
 public:
+    Unk_2399590_Lock() : field_10(nullptr) {}
+
     void Lock() {
         nn::os::ThreadType* self = nn::os::GetCurrentThread();
         nn::os::ThreadType* expected = nullptr;
@@ -97,8 +83,17 @@ public:
 static_assert(sizeof(Unk_2399590_Lock) == 0x18, "Unk_2399590_Lock");
 PKMN_OFFSET_ASSERT(Unk_2399590_Lock, field_10, 0x10);
 
-// A list of nodes (its constructor takes the allocator from a global).
+// What the lists of nodes take their allocator from.
+struct Unk_27736e0_Heaps {
+    u8 _0[0x28];
+    Unk_239a418_Allocator* field_28;
+};
+extern Unk_27736e0_Heaps* Unk_27736e0;
+
+// A list of nodes.
 struct Unk_2399590_Nodes {
+    Unk_2399590_Nodes() : field_0(Unk_2771620_Allocator<Unk_2399590*>(Unk_27736e0->field_28)) {}
+
     // Takes `node` out of the list, if it's in it.
     void Erase(Unk_2399590* node) {
         auto it = std::find(field_0.begin(), field_0.end(), node);
@@ -106,25 +101,26 @@ struct Unk_2399590_Nodes {
             field_0.erase(it);
     }
 
-    std::vector<Unk_2399590*, Unk_239a418_StdAllocator<Unk_2399590*>> field_0;
-    u64 field_20;
-    u32 field_28;
+    std::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>> field_0;
 };
 static_assert(sizeof(Unk_2399590_Nodes) == 0x30, "Unk_2399590_Nodes");
 
 // A list of callables and whether it holds any to run (+0x30).
 struct Unk_2399590_Callables {
-    std::vector<Unk_2399590_Callable, Unk_239a418_StdAllocator<Unk_2399590_Callable>> field_0;
-    u64 field_20;
-    u32 field_28;
-    u32 field_2c;
+    Unk_2399590_Callables() : field_30(false) {}
+
+    // 0x71005d2bc0: calls them, and drops those that return true.
+    void Unk_5d2bc0(Unk_2399590_Arg* arg);
+
+    std::vector<Unk_2399590_Callable, Unk_2771620_Allocator<Unk_2399590_Callable>> field_0;
     std::atomic<bool> field_30;
 };
 static_assert(sizeof(Unk_2399590_Callables) == 0x38, "Unk_2399590_Callables");
 
 // Two lists of callables under a lock, and whether they're running (+0x88).
-// Its constructor is 0x71005d14a0.
 struct Unk_2399590_Group {
+    Unk_2399590_Group();  // 0x71005d14a0
+
     // Empties the first list, under the lock, if it holds any.
     void Clear() {
         if (field_0.field_30.load(std::memory_order_acquire)) {
@@ -148,6 +144,10 @@ static_assert(sizeof(Unk_2399590_Group) == 0x90, "Unk_2399590_Group");
 PKMN_OFFSET_ASSERT(Unk_2399590_Group, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_2399590_Group, field_88, 0x88);
 
+// The registry of the nodes (0x7102773640), and what adds a node to it.
+void* Unk_5d42e0_get();
+void Unk_5d4d50(void* registry, u64 node);
+
 // 0x71005d4c20: takes a node out of what it was registered with (the
 // constructor registers it with 0x71005d4d50).
 void Unk_5d4c20(void* self, Unk_2399590* node);
@@ -160,6 +160,9 @@ public:
         return &type;
     }
 
+    // Registered with `registry` (kept at +0x160), or with the registry of the nodes.
+    Unk_2399590();                         // 0x71005d12d0
+    explicit Unk_2399590(void* registry);  // 0x71005d13c0
     ~Unk_2399590() override;
     void vf3() override;
     // Overrides the interfaces' type getter, so it also gets slot 6 of the
