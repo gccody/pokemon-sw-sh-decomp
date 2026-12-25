@@ -592,7 +592,7 @@ s32 Unk_eb92e0(u64, u64);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
 void Unk_11061d0_set(Unk_11061d0*);
 void Unk_67bfa0(void*);
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
@@ -897,7 +897,7 @@ void Unk_ec1a70(void* a0, u32 a1, u64 a2) {
     Unk_ec1a70_Self_200* p4 = self->field_200;
     bool v0;
     if (p4 != nullptr && (p4->field_20 != 0 || p4->field_28 != 0)) {
-        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), reinterpret_cast<u64>(p4->field_2));
+        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), reinterpret_cast<const u16*>(p4->field_2));
         Unk_ec1a70_Self_200* p5 = self->field_200;
         Unk_1314a80(p3, 0, *reinterpret_cast<Unk_239a418*>(p2), p5->field_31, p5->field_0);
         v0 = true;
@@ -907,7 +907,7 @@ void Unk_ec1a70(void* a0, u32 a1, u64 a2) {
     Unk_ec1a70_Self_208* p6 = self->field_208;
     u32 v1;
     if (p6 != nullptr && (p6->field_20 != 0 || p6->field_28 != 0)) {
-        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), reinterpret_cast<u64>(p6->field_2));
+        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), reinterpret_cast<const u16*>(p6->field_2));
         Unk_ec1a70_Self_208* p7 = self->field_208;
         Unk_1314a80(p3, v0, *reinterpret_cast<Unk_239a418*>(p2), p7->field_31, p7->field_0);
         v1 = v0 + 1;
@@ -916,7 +916,7 @@ void Unk_ec1a70(void* a0, u32 a1, u64 a2) {
     }
     Unk_ec1a70_Self_210* p8 = self->field_210;
     if (p8 != nullptr && (p8->field_20 != 0 || p8->field_28 != 0)) {
-        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), reinterpret_cast<u64>(p8->field_2));
+        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), reinterpret_cast<const u16*>(p8->field_2));
         Unk_ec1a70_Self_210* p9 = self->field_210;
         Unk_1314a80(p3, v1, *reinterpret_cast<Unk_239a418*>(p2), p9->field_31, p9->field_0);
     }

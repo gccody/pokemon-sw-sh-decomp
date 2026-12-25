@@ -152,7 +152,7 @@ void Unk_ffa4b0_set(Unk_ffa4b0*, u32, u64);
 void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_17919c0_set(Unk_17919c0*);
 void* Unk_8efdd0(void*, void*);
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 void Unk_f39100(void*, Unk_239a418&);
 void Unk_e80580(u64, bool, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -291,8 +291,7 @@ void Unk_f3a5a0(void* a0) {
                 p14->vf2();
             }
             p12->field_80 = false;
-            Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p13),
-                            reinterpret_cast<u64>(&Unk_1f1ebc4));
+            Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p13), reinterpret_cast<const u16*>(&Unk_1f1ebc4));
             Unk_f39100(self->field_90, *reinterpret_cast<Unk_239a418*>(p13));
             p14->vf3();
             break;

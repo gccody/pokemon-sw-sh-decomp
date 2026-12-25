@@ -87,7 +87,7 @@ bool Unk_1100aa0(void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 s32 Unk_7bf770(void*, bool);
 void Unk_1100ad0(u64, u32);
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 extern u32 Unk_2771620;
 
 // 0x7101048f70
@@ -121,7 +121,7 @@ void Unk_1048f70(void* a0, void* a1) {
         Unk_7bf770(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), true) >= 1) {
         u32 l0[0x7];
         Unk_1100ad0(reinterpret_cast<u64>(l0), static_cast<u8>(r2));
-        Unk_67be60_call(r1, reinterpret_cast<u64>(l0));
+        Unk_67be60_call(r1, reinterpret_cast<const u16*>(l0));
         static_cast<Unk_2432540*>(a1)->Unk_136b500(reinterpret_cast<Unk_67bde0*>(r1));
     }
     if (r1 == nullptr) {

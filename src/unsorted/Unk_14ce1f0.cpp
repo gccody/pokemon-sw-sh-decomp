@@ -16,7 +16,7 @@ public:
 };
 
 // Placeholders: the signatures are what the calls pass.
-void Unk_67be60_call(Unk_67be60* self, u64 arg);
+void Unk_67be60_call(Unk_67be60* self, const u16* arg);
 void Unk_67bfa0(void* self);
 void Unk_14ab0c0(u64 self, u64 key);
 void Unk_14ab440(u64 self, u64 key, f32 frame);

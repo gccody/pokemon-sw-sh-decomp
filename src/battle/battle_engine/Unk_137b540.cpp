@@ -14,7 +14,7 @@ void Unk_136e810(u32 kind, u32 value);
 
 // 0x710067be60 (src/unsorted/leaf/Unk_67bdb0.cpp): copies a string of u16
 // units.
-u32 Unk_67be60_call(Unk_67be60* self, u64 value);
+u32 Unk_67be60_call(Unk_67be60* self, const u16* value);
 
 // The multiplier of each count of bits of the block's field_0 (0 to 8).
 extern const u8 Unk_1f34574[] __attribute__((visibility("hidden")));
@@ -119,7 +119,7 @@ u32 Unk_137ba50(Unk_239a418* self, u32 value) {
 
 // 0x710137bb00
 u32 Unk_2432ba8::Unk_137bb00(Unk_67be60* target) {
-    return Unk_67be60_call(target, reinterpret_cast<u64>(field_60.field_200));
+    return Unk_67be60_call(target, reinterpret_cast<const u16*>(field_60.field_200));
 }
 
 // 0x710137bb10

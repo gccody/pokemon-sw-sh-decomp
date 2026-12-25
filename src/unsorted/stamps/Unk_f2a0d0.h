@@ -65,6 +65,7 @@ struct Unk_f2a0d0_Stamp {
           field_10(0),
           field_14(0xff),
           field_30(0),
+          field_31(0),
           field_50(0),
           field_51(0),
           field_52(0),
@@ -80,7 +81,8 @@ struct Unk_f2a0d0_Stamp {
     u32 field_10;
     u8 field_14;
     u16 field_16[13];
-    u16 field_30;
+    u8 field_30;
+    u8 field_31;
     Unk_f2a0d0_Look field_34;
     u8 field_50;
     u8 field_51;

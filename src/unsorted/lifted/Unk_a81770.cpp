@@ -138,7 +138,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 u64 Unk_e768a0(void*);
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 u64 Unk_1353b30(u64, u32);
 u32 Unk_a94040_getField614(const Unk_a94040*);
 extern Unk_27d7008_Data_0* Unk_27d7008;
@@ -198,9 +198,8 @@ u64 Unk_a81770(void* a0) {
     Unk_23c81e8* p9 = self->field_78;
     Unk_a81770_Self_70* p10 = l0.field_0;
     Unk_67be60_call(
-        reinterpret_cast<Unk_67be60*>(p10),
-        Unk_1353b30(reinterpret_cast<u64>(p8),
-                    Unk_a94040_getField614(reinterpret_cast<const Unk_a94040*>(p9)) - 1));
+        reinterpret_cast<Unk_67be60*>(p10), reinterpret_cast<const u16*>(Unk_1353b30(reinterpret_cast<u64>(p8),
+                    Unk_a94040_getField614(reinterpret_cast<const Unk_a94040*>(p9)) - 1)));
     if (p8 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p8->field_48)->vf3();
     }

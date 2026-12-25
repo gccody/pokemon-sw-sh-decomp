@@ -1,14 +1,18 @@
 #pragma once
 // The stamps' state of live communication (src/unsorted/live_comm/Unk_f324d0.cpp), the views it
 // shows and the app's data. Placeholder names: rename once the classes are known.
+#include <memory>
+
 #include "contents/common/framework.h"
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_add740_Callable.h"
 #include "unsorted/Unk_b2ed40.h"
 #include "unsorted/live_comm/Unk_f38cc0.h"
 #include "unsorted/stamps/Unk_f2a0d0.h"
 
 struct Unk_14aaec0_Parts;
 struct Unk_14e1b40_Self;
+struct Unk_67be60;
 struct Unk_e83430;
 struct Unk_f248d0;
 struct Unk_f280f0;
@@ -16,7 +20,10 @@ struct Unk_f280f0;
 struct Unk_24ba708_Data {
     u8 _0[0x108];
     Unk_f2a0d0_Stamps field_108;
+    u64 _11b10;
+    Unk_67be60* field_11b18;
 };
+PKMN_OFFSET_ASSERT(Unk_24ba708_Data, field_11b18, 0x11b18);
 extern Unk_24ba708_Data* Unk_24ba708;
 
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
@@ -58,6 +65,8 @@ public:
     static const Unk_239a418_Type* Unk_GetType();
 
     Unk_f324d0_Chosen* field_60;
+    // Whether the views open for the first time.
+    bool field_68;
     // Shows these names of choices (as 0x7100f34300).
     void SetChoices(u64* names, s32 count) {
         field_d0 = true;
@@ -71,7 +80,7 @@ public:
         }
     }
 
-    u8 _68[0x98 - 0x68];
+    u8 _69[0x98 - 0x69];
     Unk_239a418* field_98[7];
     bool field_d0;
     Unk_239a418* field_d8[7];
@@ -79,6 +88,7 @@ public:
     u8 field_118[8];
 };
 PKMN_OFFSET_ASSERT(Unk_23fbb10, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_23fbb10, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_23fbb10, field_118, 0x118);
 
 struct Unk_f324d0_Position {
@@ -123,6 +133,11 @@ public:
     Unk_239a418_Ref<Unk_239a418> Texts() const {
         return Unk_239a418_Ref<Unk_f38cc0_Parts>(Parts()).m_ptr->field_2e8;
     }
+    // The same, for one call.
+    Unk_239a418_Ref2<Unk_239a418> TextsOnce() const {
+        return Unk_239a418_Ref2<Unk_239a418>(
+            Unk_239a418_Ref<Unk_f38cc0_Parts>(Parts()).m_ptr->field_2e8);
+    }
 
     // The buttons at the bottom.
     void ShowButtons(bool on) {
@@ -136,6 +151,10 @@ public:
         const Unk_f2a0d0_Stamps& stamps = Unk_24ba708->field_108;
         Unk_14e1a00(field_5e0, stamps.field_119e4 != 0);
         Unk_14e1a00(field_5e8, stamps.field_119e4 != 0);
+    }
+    void HideArrows() {
+        Unk_14e1a00(field_5e0, false);
+        Unk_14e1a00(field_5e8, false);
     }
     void ShowList() {
         field_618->vf10();
@@ -168,7 +187,9 @@ public:
         Unk_14e1a00(field_600, field_620);
     }
 
-    u8 _5cc[0x5e0 - 0x5cc];
+    // What was asked of the state on it, or 0.
+    u32 field_5cc;
+    u8 _5d0[0x5e0 - 0x5d0];
     void* field_5e0;
     void* field_5e8;
     void* field_5f0;
@@ -180,6 +201,7 @@ public:
     bool field_620;
     bool field_621;
 };
+PKMN_OFFSET_ASSERT(Unk_23fbd40, field_5cc, 0x5cc);
 PKMN_OFFSET_ASSERT(Unk_23fbd40, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_23fbd40, field_621, 0x621);
 
@@ -203,13 +225,29 @@ public:
         Unk_14e1a00(field_1a70, stamps.field_119e4 != 0);
         Unk_14e1a00(field_1a78, stamps.field_119e4 != 0);
     }
+    void HideArrows() {
+        Unk_14e1a00(field_1a70, false);
+        Unk_14e1a00(field_1a78, false);
+    }
 
-    u8 _5cc[0x608 - 0x5cc];
+    // What was asked of the state on it, or 0.
+    u32 field_5cc;
+    u8 _5d0[0x608 - 0x5d0];
     // What was chosen to do with the stamp, or -1.
     s32 field_608;
-    u32 _60c[(0x1a5c - 0x60c) / 4];
+    u8 _60c[0x690 - 0x60c];
+    // Told whether the stamp the cursor is on is one that others can have.
+    Unk_add740_Callable field_690;
+    u8 _710[0x740 - 0x710];
+    struct Row {
+        u8 _0[0x3d0];
+    };
+    Row field_740[5];
+    u8 _1a50[0x1a5c - 0x1a50];
     bool field_1a5c;
-    u8 _1a5d[0x1a70 - 0x1a5d];
+    u8 _1a5d[0x1a68 - 0x1a5d];
+    bool field_1a68;
+    u8 _1a69[0x1a70 - 0x1a69];
     void* field_1a70;
     void* field_1a78;
     void* field_1a80;
@@ -218,37 +256,85 @@ public:
     void* field_1a98;
     void* field_1aa0;
 };
+PKMN_OFFSET_ASSERT(Unk_23fc690, field_5cc, 0x5cc);
 PKMN_OFFSET_ASSERT(Unk_23fc690, field_608, 0x608);
+PKMN_OFFSET_ASSERT(Unk_23fc690, field_740, 0x740);
 PKMN_OFFSET_ASSERT(Unk_23fc690, field_1a5c, 0x1a5c);
+PKMN_OFFSET_ASSERT(Unk_23fc690, field_1a68, 0x1a68);
 PKMN_OFFSET_ASSERT(Unk_23fc690, field_1a70, 0x1a70);
 
-// The view of the players that a step opens.
-class Unk_f324d0_PlayersView : public Unk_23f4660 {
+// The tips view, as a step opens it.
+class Unk_f324d0_PlayersView : public Unk_23f64b0 {
 public:
     u8 _5cc[0xb40 - 0x5cc];
     void* field_b40;
 };
 PKMN_OFFSET_ASSERT(Unk_f324d0_PlayersView, field_b40, 0xb40);
 
+// The view behind the others ("LiveCommViewBg"), the icons' ("LiveCommViewIcon") and the battles'
+// ("LiveCommViewBattle").
+class Unk_23fbe78 : public Unk_23f4660 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f4660::Unk_GetType());
+        return &type;
+    }
+};
+class Unk_23fd038 : public Unk_23f4660 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f4660::Unk_GetType());
+        return &type;
+    }
+};
+class Unk_23fd330 : public Unk_23f4660 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f4660::Unk_GetType());
+        return &type;
+    }
+};
+
+// Counts turns down.
+class Unk_13a10f0 {
+public:
+    explicit Unk_13a10f0(u32 field_0);  // 0x71013a10f0
+    ~Unk_13a10f0();                     // 0x71013a1100
+    void Unk_13a1150();
+
+    u32 field_0;
+    u32 field_4;
+    u32 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_13a10f0, 0xc);
+
 class Unk_f324d0_State : public Unk_23f43c8 {
 public:
-    u8 _78[0x4];
+    bool field_78;
     u32 field_7c;
     u32 field_80;
     u32 field_84;
     Unk_23fbd40* field_88;
     Unk_23fc690* field_90;
-    Unk_23f4660* field_98;
-    Unk_23f4660* field_a0;
+    Unk_23fd038* field_98;
+    Unk_23fd330* field_a0;
     Unk_23f6218* field_a8;
     Unk_23f6118* field_b0;
-    Unk_23f4660* field_b8;
+    Unk_23fbe78* field_b8;
     Unk_f324d0_PlayersView* field_c0;
-    u8 _c8[0xcc - 0xc8];
+    u32 field_c8;
+    // Turns until the new stamps are counted again.
     u32 field_cc;
     u32 field_d0[7];
     u32 field_ec;
+    Unk_239a418_Ref<Unk_239a418> field_f0;
+    Unk_239a418_Ref<Unk_239a418> field_f8;
+    // Whether the network can be used, and with what's stored.
+    bool field_100;
+    bool field_101;
+    std::unique_ptr<Unk_13a10f0, Unk_23f4660_Deleter> field_108;
 };
+PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_108, 0x108);
 PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_cc, 0xcc);
 PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_ec, 0xec);
 PKMN_OFFSET_ASSERT(Unk_f324d0_State, field_7c, 0x7c);

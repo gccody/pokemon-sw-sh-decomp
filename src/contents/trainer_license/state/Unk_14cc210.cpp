@@ -13,7 +13,7 @@ void Unk_14ab0c0(u64, u64);
 bool Unk_14ab440(u64, u64, f32);
 void Unk_67bfa0(void*);
 struct Unk_67be60;
-void Unk_67be60_call(Unk_67be60*, u64);
+void Unk_67be60_call(Unk_67be60*, const u16*);
 struct Unk_b6f8c0 {
     void Unk_b6fa70(Unk_67be60*) const;
 };
@@ -186,7 +186,8 @@ void Unk_14ce1f0(void* a0, void* a1) {
     Unk_14cc210_View* view = static_cast<Unk_14cc210_View*>(a0);
     const Unk_14ce1f0_Card* card = static_cast<const Unk_14ce1f0_Card*>(a1);
     Unk_67bfa0(view->field_17d0);
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(view->field_17d0), reinterpret_cast<u64>(card));
+    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(view->field_17d0),
+                    reinterpret_cast<const u16*>(card));
     Unk_67bfa0(view->field_17d8);
     card->field_38.Unk_b6fa70(reinterpret_cast<Unk_67be60*>(view->field_17d8));
     Unk_14cea80(view, Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(view->field_17d0)), card->field_1a,
@@ -212,7 +213,7 @@ void Unk_14d15b0(u64 a0, s32 a1) {
     if (visible) {
         Unk_67bfa0(view->field_17d8);
         Unk_67be60_call(reinterpret_cast<Unk_67be60*>(view->field_17d8),
-                        reinterpret_cast<u64>(entry.field_38.field_6));
+                        reinterpret_cast<const u16*>(entry.field_38.field_6));
         Unk_13133a0(Unk_239a418_Ref2<Unk_239a418>(
                         reinterpret_cast<Unk_14cc210_Parts*>(view->field_78)->field_2e0)
                         .m_ptr,
