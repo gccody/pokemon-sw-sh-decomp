@@ -24,6 +24,17 @@ inline void Unk_Stop(Unk_23f4760* view, u64 key) {
     Unk_e83850_call(reinterpret_cast<const Unk_e83850*>(view), &key);
 }
 
+void Unk_14bccd0(void*, void*, u32, void*);
+inline void Unk_Show(void* target, Unk_5cfaf0_Name name, Unk_242be70_Callable callable) {
+    Unk_14bccd0(target, &name, 0, &callable);
+}
+
+class Unk_12b1d50_View : public Unk_242be70 {
+public:
+    void* field_6e0;
+};
+PKMN_OFFSET_ASSERT(Unk_12b1d50_View, field_6e0, 0x6e0);
+
 // 0x71012b0ec0
 void Unk_12b0ec0(u64 a0, u32 a1) {
     Unk_242be70* self = reinterpret_cast<Unk_242be70*>(a0);
@@ -72,6 +83,23 @@ void Unk_12b1a70(void* a0, u32 a1) {
     Unk_242be70* self = static_cast<Unk_242be70*>(a0);
     Unk_12b1550_Parts parts = Unk_12b1550_Parts{}.Sub(Unk_12b1550_Name("L_icon_%02d", a1));
     Unk_Play(&self->field_100, parts.Anime("effort"));
+}
+
+// 0x71012b1d50
+void Unk_12b1d50(void* a0, void* a1, void* a2, void* a3) {
+    Unk_12b1d50_View* self = static_cast<Unk_12b1d50_View*>(a0);
+    Unk_12b1550_Parts parts{};
+    u64 anime = parts.Anime("text");
+    Unk_e83930(&self->field_100, anime, 1.0f);
+    {
+        u64 pane = parts.Pane("T_title_01");
+        self->Unk_12adfd0(reinterpret_cast<u64>(&pane), static_cast<u64*>(a1), 1);
+    }
+    {
+        u64 pane = parts.Pane("T_title_02");
+        self->Unk_12adfd0(reinterpret_cast<u64>(&pane), static_cast<u64*>(a2), 0);
+    }
+    Unk_Show(self->field_6e0, *static_cast<const Unk_5cfaf0_Name*>(a3), Unk_242be70_Callable());
 }
 
 // 0x71012b2070
