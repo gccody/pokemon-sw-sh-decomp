@@ -156,8 +156,6 @@ void Unk_1716390(void*);
 void Unk_17163e0(void*);
 extern "C" void* memset(void*, int, unsigned long);
 namespace nn { namespace pia { void Unk_167bdf0(); }}
-bool Unk_16524a0_get();
-void Unk_1652a90(s32, u32, const pead::SafeStringBase<char>&);
 namespace nn { namespace pia { nn::pia::Unk_165e060 Unk_165dee0(s32); }}
 extern u8 Unk_27fb0a0 __attribute__((visibility("hidden")));
 inline Unk_2458758_Base::Unk_2458758_Base() {
@@ -267,21 +265,3 @@ Unk_2458758::Unk_2458758() : Unk_2458758_Base() {
     field_8e0 = 0;
 }
 
-// 0x710167bb30
-nn::pia::Unk_165e060 Unk_167bb30() {
-    nn::pia::Unk_167bdf0();
-    if (!Unk_16524a0_get()) {
-        return nn::pia::Unk_165e060Value<0x10c08>();
-    }
-    if (Unk_27fb0a0 == 1) {
-        return nn::pia::Unk_165e060Value<0x10c02>();
-    }
-    {
-        Unk_1652a90(7, 0, pead::SafeStringBase<char>("pia local heap"));
-    }
-    Unk_27fb0a0 = 1;
-    {
-        nn::pia::Unk_165e060 l2 = nn::pia::Unk_165dee0(7);
-    }
-    return nn::pia::Unk_165e060Value<0>();
-}

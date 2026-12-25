@@ -200,3 +200,28 @@ void Unk_15a4be0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) 
 void Unk_15a4930(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
     ReadResult<Unk_23a28c0>(s, context);
 }
+
+struct Unk_15a2fc0;
+
+// 0x71015a2fc0
+void Unk_15a2fc0_read(nn::nex::ByteStream* s, Unk_15a2fc0& v) {
+    List<Unk_23a2990>& list = reinterpret_cast<List<Unk_23a2990>&>(v);
+    list.clear();
+    u32 size;
+    if (!nn::nex::ReadLength(s, size)) {
+        return;
+    }
+    list.reserve(size);
+    for (u32 i = 0; i < size; ++i) {
+        if (s->m_error) {
+            break;
+        }
+        Unk_23a2990 value;
+        Read(s, value);
+        if (s->m_error) {
+            list.clear();
+            break;
+        }
+        list.push_back(value);
+    }
+}

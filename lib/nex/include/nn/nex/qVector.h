@@ -11,6 +11,10 @@ template <class T>
 class qVector : public std::vector<T, MemAllocator<T>> {
 public:
     using std::vector<T, MemAllocator<T>>::vector;
+    qVector() {}
+    // No move of its own: a vector of them copies its elements when it grows (0x71015ada30).
+    qVector(const qVector&) = default;
+    qVector& operator=(const qVector&) = default;
 };
 
 }  // namespace nex

@@ -212,7 +212,6 @@ Station* Unk_16b0630::Unk_16b0c30(u64 id) {
 }
 
 // 0x71016b0cf0
-// NON_MATCHING: the original tests the three parts of the condition in another order (result, then address, then index).
 Station* Unk_16b0630::Unk_16b0cf0(const StationLocation& location) {
     Lock lock(&m_Section);
     u64 id = location.Unk_1749d80();
@@ -220,7 +219,10 @@ Station* Unk_16b0630::Unk_16b0cf0(const StationLocation& location) {
     for (u32 i = 0; i < m_Count; ++i) {
         u64 other = m_Locations[i].Unk_1749d80();
         u32 otherValue = m_Locations[i].Unk_1749d90();
-        if (id == other && otherValue != 0 && value != otherValue) {
+        if (otherValue == 0) {
+            continue;
+        }
+        if (id == other && value != otherValue) {
             return m_Stations[i];
         }
     }

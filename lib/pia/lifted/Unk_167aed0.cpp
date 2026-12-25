@@ -54,18 +54,11 @@ struct Unk_2457a88 {
     virtual void vf5();
     Unk_2457a88() {}
 };
-struct Unk_167bc10_Local30 {
-    Unk_167bc10_Local30() {}
-    Unk_167bc10_Local30(const Unk_167bc10_Local30&);
-    u64 _0[0x2];
-};
 struct Unk_167bc10_Local30_ {
     Unk_167bc10_Local30_() {}
     Unk_167bc10_Local30_(const Unk_167bc10_Local30_&);
     u64 _0[0x2];
 };
-Unk_167bc10_Local30 Unk_167bc70();
-void Unk_1652b20(s32);
 namespace nn { namespace pia { Unk_167bc10_Local30_ Unk_165dfb0(s32); }}
 extern u8 Unk_27fb0a0 __attribute__((visibility("hidden")));
 extern u8 Unk_27fb0a1 __attribute__((visibility("hidden")));
@@ -86,15 +79,3 @@ Unk_2458938::Unk_2458938() : Unk_245fef0() {
     field_30 = 0;
 }
 
-// 0x710167bc10
-void Unk_167bc10() {
-    if (Unk_27fb0a0 != 1) {
-        return;
-    }
-    if (Unk_27fb0a1 == 1) {
-        Unk_167bc10_Local30 l0 = Unk_167bc70();
-    }
-    Unk_1652b20(7);
-    Unk_27fb0a0 = 0;
-    Unk_167bc10_Local30_ l1 = nn::pia::Unk_165dfb0(7);
-}
