@@ -1,8 +1,7 @@
 // Scope: common
 // Lists of items of three words, filled from another list and sorted with a callable, through an
-// iterator class of its own: libc++'s std::sort and four of its nine callers. The other five
-// (145ab10 145ac90 145ae10 145af90 145b110) differ from Unk_145a970 only in what they ask of an
-// item. Placeholder names: rename once the class is known.
+// iterator class of its own: libc++'s std::sort and its nine callers, which differ in what they ask
+// of an item. Placeholder names: rename once the class is known.
 #include <types.h>
 
 #include <algorithm>
@@ -156,9 +155,12 @@ struct Unk_1459ad0_Result {
     u64 _0[0x39];
     u8 _1c8;
     bool field_1c9;
-    u8 _1ca[0x6];
+    u8 _1ca[0x4];
+    u8 field_1ce;
+    u8 _1cf;
 };
 PKMN_OFFSET_ASSERT(Unk_1459ad0_Result, field_1c9, 0x1c9);
+PKMN_OFFSET_ASSERT(Unk_1459ad0_Result, field_1ce, 0x1ce);
 PKMN_SIZE_ASSERT(Unk_1459ad0_Result, 0x1d0);
 Unk_1459ad0_Result Unk_1459ad0(void* self, void* key);
 
@@ -179,7 +181,11 @@ struct Unk_145b7b0_Self {
     Unk_145b7b0_List* field_20;
     Unk_145b7b0_List* field_28;
     Unk_145b7b0_List* field_30;
-    u64 _38[0x5];
+    Unk_145b7b0_List* field_38;
+    Unk_145b7b0_List* field_40;
+    Unk_145b7b0_List* field_48;
+    Unk_145b7b0_List* field_50;
+    Unk_145b7b0_List* field_58;
     Unk_145b7b0_List* field_60;
 
     const Unk_1345c90_Entry& Entry(u16 i) const {
@@ -233,6 +239,91 @@ void Unk_145a970(Unk_145b7b0_Self* self) {
     }
     Unk_145b7b0_ItemIterator first = self->field_30->field_a0.begin(),
                              last = self->field_30->field_a0.end();
+    Unk_145b7b0_Callable less(Unk_145b7b0_Bound{self, &Unk_145b620, 0});
+    Unk_Sort(first, last, less);
+}
+
+// 0x710145ab10
+void Unk_145ab10(u64 a0) {
+    Unk_145b7b0_Self* self = reinterpret_cast<Unk_145b7b0_Self*>(a0);
+    for (u32 i = 0; i < self->field_18->field_a0.Count(); i++) {
+        Unk_145b7b0_Key key = self->field_18->field_a0.KeyAt(i);
+        if (key.field_0 == 1)
+            continue;
+        Unk_1459ad0_Result result = Unk_1459ad0(self, &key);
+        if (result.field_1ce == 1)
+            self->field_38->field_a0.Add(key);
+    }
+    Unk_145b7b0_ItemIterator first = self->field_38->field_a0.begin(),
+                             last = self->field_38->field_a0.end();
+    Unk_145b7b0_Callable less(Unk_145b7b0_Bound{self, &Unk_145b620, 0});
+    Unk_Sort(first, last, less);
+}
+
+// 0x710145ac90
+void Unk_145ac90(u64 a0) {
+    Unk_145b7b0_Self* self = reinterpret_cast<Unk_145b7b0_Self*>(a0);
+    for (u32 i = 0; i < self->field_18->field_a0.Count(); i++) {
+        Unk_145b7b0_Key key = self->field_18->field_a0.KeyAt(i);
+        if (key.field_0 == 1)
+            continue;
+        Unk_1459ad0_Result result = Unk_1459ad0(self, &key);
+        if (result.field_1ce == 2)
+            self->field_40->field_a0.Add(key);
+    }
+    Unk_145b7b0_ItemIterator first = self->field_40->field_a0.begin(),
+                             last = self->field_40->field_a0.end();
+    Unk_145b7b0_Callable less(Unk_145b7b0_Bound{self, &Unk_145b620, 0});
+    Unk_Sort(first, last, less);
+}
+
+// 0x710145ae10
+void Unk_145ae10(u64 a0) {
+    Unk_145b7b0_Self* self = reinterpret_cast<Unk_145b7b0_Self*>(a0);
+    for (u32 i = 0; i < self->field_18->field_a0.Count(); i++) {
+        Unk_145b7b0_Key key = self->field_18->field_a0.KeyAt(i);
+        if (key.field_0 == 1)
+            continue;
+        Unk_1459ad0_Result result = Unk_1459ad0(self, &key);
+        if (result.field_1ce == 0)
+            self->field_48->field_a0.Add(key);
+    }
+    Unk_145b7b0_ItemIterator first = self->field_48->field_a0.begin(),
+                             last = self->field_48->field_a0.end();
+    Unk_145b7b0_Callable less(Unk_145b7b0_Bound{self, &Unk_145b620, 0});
+    Unk_Sort(first, last, less);
+}
+
+// 0x710145af90
+void Unk_145af90(u64 a0) {
+    Unk_145b7b0_Self* self = reinterpret_cast<Unk_145b7b0_Self*>(a0);
+    for (u32 i = 0; i < self->field_18->field_a0.Count(); i++) {
+        Unk_145b7b0_Key key = self->field_18->field_a0.KeyAt(i);
+        if (key.field_0 == 1)
+            continue;
+        Unk_1459ad0_Result result = Unk_1459ad0(self, &key);
+        if (result.field_1ce == 3)
+            self->field_50->field_a0.Add(key);
+    }
+    Unk_145b7b0_ItemIterator first = self->field_50->field_a0.begin(),
+                             last = self->field_50->field_a0.end();
+    Unk_145b7b0_Callable less(Unk_145b7b0_Bound{self, &Unk_145b620, 0});
+    Unk_Sort(first, last, less);
+}
+
+// 0x710145b110
+void Unk_145b110(u64 a0) {
+    Unk_145b7b0_Self* self = reinterpret_cast<Unk_145b7b0_Self*>(a0);
+    for (u32 i = 0; i < self->field_18->field_a0.Count(); i++) {
+        Unk_145b7b0_Key key = self->field_18->field_a0.KeyAt(i);
+        if (key.field_0 == 1)
+            continue;
+        Unk_1459ad0_Result result = Unk_1459ad0(self, &key);
+        if (result.field_1ce == 4)
+            self->field_58->field_a0.Add(key);
+    }
+    Unk_145b7b0_ItemIterator first = self->field_58->field_a0.begin(),
+                             last = self->field_58->field_a0.end();
     Unk_145b7b0_Callable less(Unk_145b7b0_Bound{self, &Unk_145b620, 0});
     Unk_Sort(first, last, less);
 }
