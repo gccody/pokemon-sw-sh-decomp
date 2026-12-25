@@ -1345,9 +1345,12 @@ void Unk_14bbf30(void* a0, void* a1, u32 a2, u32 a3, void* a4) {
 }
 
 // 0x71014bc910
-Unk_14bc910_Local80_20* Unk_14bc910(void* a0, void* a1, u32 a2, void* a3) {
-    Unk_14bc910_Arg1* p1_ = static_cast<Unk_14bc910_Arg1*>(a1);
-    Unk_14bc910_Arg3* p3_ = static_cast<Unk_14bc910_Arg3*>(a3);
+Unk_14bc910_Local80_20* Unk_14bc910(void* a0,
+                                    Unk_11069b0_String a1,
+                                    u32 a2,
+                                    Unk_add740_Callable a3) {
+    Unk_14bc910_Arg1* p1_ = reinterpret_cast<Unk_14bc910_Arg1*>(&a1);
+    Unk_14bc910_Arg3* p3_ = reinterpret_cast<Unk_14bc910_Arg3*>(&a3);
     Unk_14bc910_Local80 l0;
     l0.field_0 = nullptr;
     l0.field_8 = 0xcbf29ce484222645;

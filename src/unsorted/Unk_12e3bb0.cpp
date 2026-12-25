@@ -26,7 +26,7 @@ UNK_LOCAL void Unk_12e4fd0(void*, void*, u64, void*);
 UNK_LOCAL void Unk_12e50e0_update();
 UNK_LOCAL void Unk_12e50f0_set(const Unk_12e50f0*, Unk_12e50f0_arg1*);
 UNK_LOCAL void Unk_12e5100_set(const Unk_12e5100*, Unk_12e5100_arg1*);
-UNK_LOCAL void Unk_12e5110(void*, void*);
+UNK_LOCAL void Unk_12e5110(void*, void*, u64, void*);
 UNK_LOCAL void Unk_12e5440_update();
 UNK_LOCAL void Unk_12e5450_set(const Unk_12e5450*, Unk_12e5450_arg1*);
 UNK_LOCAL void Unk_12e5460_set(const Unk_12e5460*, Unk_12e5460_arg1*);
