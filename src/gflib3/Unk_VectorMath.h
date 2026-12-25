@@ -133,3 +133,78 @@ inline Unk_Rows Unk_RowsOf(float32x4_t q, float32x4_t scale) {
     rows.z = vmulq_f32(rows.z, vdupq_laneq_f32(scale, 2));
     return rows;
 }
+
+// The rows that turn z to `way` with y as close to up as can be; none for no way at all
+// or one straight up.
+inline Unk_Rows Unk_RowsFacing(float32x4_t way) {
+    Unk_Rows rows;
+    rows.x = float32x4_t{1.0f, 0.0f, 0.0f, 0.0f};
+    rows.y = float32x4_t{0.0f, 1.0f, 0.0f, 0.0f};
+    rows.z = float32x4_t{0.0f, 0.0f, 1.0f, 0.0f};
+    float32x4_t front = Unk_Normalize(way);
+    if (Unk_Sum(way * way) != 0.0f) {
+        float32x4_t side = Unk_Cross(float32x4_t{0.0f, 1.0f, 0.0f, 0.0f}, front);
+        float32x4_t right = Unk_Normalize(side);
+        if (Unk_Sum(side * side) != 0.0f) {
+            float32x4_t top = Unk_Cross(front, right);
+            float32x4_t up = Unk_Normalize(top);
+            if (Unk_Sum(top * top) != 0.0f) {
+                rows.x =
+                    vcombine_f32(vget_low_f32(right), float32x2_t{vgetq_lane_f32(right, 2), 0.0f});
+                rows.y = vcombine_f32(vget_low_f32(up), float32x2_t{vgetq_lane_f32(up, 2), 0.0f});
+                rows.z =
+                    vcombine_f32(vget_low_f32(front), float32x2_t{vgetq_lane_f32(front, 2), 0.0f});
+            }
+        }
+    }
+    return rows;
+}
+
+// Each of `rows` turned by `by`.
+inline Unk_Rows Unk_MultiplyRows(const Unk_Rows& rows, const Unk_Rows& by) {
+    Unk_Rows turned;
+    turned.x = vfmaq_laneq_f32(vfmaq_laneq_f32(vmulq_laneq_f32(by.x, rows.x, 0), by.y, rows.x, 1),
+                               by.z, rows.x, 2);
+    turned.y = vfmaq_laneq_f32(vfmaq_laneq_f32(vmulq_laneq_f32(by.x, rows.y, 0), by.y, rows.y, 1),
+                               by.z, rows.y, 2);
+    turned.z = vfmaq_laneq_f32(vfmaq_laneq_f32(vmulq_laneq_f32(by.x, rows.z, 0), by.y, rows.z, 1),
+                               by.z, rows.z, 2);
+    return turned;
+}
+
+// The rotation of a matrix: four candidates, each with one component that can't be
+// zero, and the one whose component is the largest, made a unit again.
+inline float32x4_t Unk_RotationOf(const Unk_Rows& rows) {
+    const float32x4_t signX = {1.0f, -1.0f, -1.0f, 1.0f};
+    const float32x4_t signY = {-1.0f, 1.0f, -1.0f, 1.0f};
+    const float32x4_t signZ = {-1.0f, -1.0f, 1.0f, 1.0f};
+    float32x4_t trace = vmulq_laneq_f32(signX, rows.x, 0);
+    trace = vfmaq_laneq_f32(trace, signY, rows.y, 1);
+    trace = vfmaq_laneq_f32(trace, signZ, rows.z, 2);
+    trace = vaddq_f32(trace, vdupq_n_f32(1.0f));
+    float32x4_t left = vcombine_f32(vext_f32(vget_low_f32(rows.x), vget_low_f32(rows.z), 1),
+                                    float32x2_t{vgetq_lane_f32(rows.y, 2), 0.0f});
+    float32x4_t right = vcombine_f32(vzip1_f32(vget_low_f32(rows.y), vget_high_f32(rows.x)),
+                                     float32x2_t{vgetq_lane_f32(rows.z, 1), 0.0f});
+    float32x4_t sum = vaddq_f32(left, right);
+    float32x4_t difference = vsubq_f32(left, right);
+    float32x4_t byX = Unk_Shuffle<0, 0, 1, 6>(sum, difference);
+    byX = vsetq_lane_f32(vgetq_lane_f32(trace, 0), byX, 0);
+    float32x4_t byY = Unk_Shuffle<0, 0, 2, 5>(sum, difference);
+    byY = vsetq_lane_f32(vgetq_lane_f32(trace, 1), byY, 1);
+    float32x4_t byZ = Unk_Shuffle<1, 2, 0, 4>(sum, difference);
+    byZ = vsetq_lane_f32(vgetq_lane_f32(trace, 2), byZ, 2);
+    float32x4_t byW = Unk_Shuffle<6, 5, 4, 0>(sum, difference);
+    byW = vsetq_lane_f32(vgetq_lane_f32(trace, 3), byW, 3);
+    float32x4_t most = vdupq_laneq_f32(trace, 0);
+    float32x4_t best = byX;
+    uint32x4_t more = vcgeq_f32(vdupq_laneq_f32(trace, 1), most);
+    most = vbslq_f32(more, vdupq_laneq_f32(trace, 1), most);
+    best = vbslq_f32(more, byY, best);
+    more = vcgeq_f32(vdupq_laneq_f32(trace, 2), most);
+    most = vbslq_f32(more, vdupq_laneq_f32(trace, 2), most);
+    best = vbslq_f32(more, byZ, best);
+    more = vcgeq_f32(vdupq_laneq_f32(trace, 3), most);
+    best = vbslq_f32(more, byW, best);
+    return Unk_Normalize(best);
+}
