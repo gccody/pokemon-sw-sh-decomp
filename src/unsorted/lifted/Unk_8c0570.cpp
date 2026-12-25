@@ -69,9 +69,8 @@ u32 Unk_8c0570(void* a0) {
                 static_cast<const Unk_7c2d80_Main*>(p0), static_cast<Unk_7ecc90_Con*>(r3),
                 static_cast<u8>(
                     Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(self->field_20))))));
-        u32 v0 = static_cast<bool>(Unk_7f98e0(reinterpret_cast<const Unk_7f98e0_Arg*>(&l1), r1,
-                                              r2, static_cast<Unk_7ecc90_Con*>(r3),
-                                              &l0));
+        u32 v0 = static_cast<bool>(Unk_7f98e0(reinterpret_cast<const Unk_7f98e0_Arg*>(&l1), r1, r2,
+                                              static_cast<Unk_7ecc90_Con*>(r3), &l0));
         return v0;
     }
     return r0;
