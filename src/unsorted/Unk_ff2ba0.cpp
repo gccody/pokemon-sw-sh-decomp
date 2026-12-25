@@ -83,7 +83,8 @@ PKMN_OFFSET_ASSERT(Unk_ff2ba0_Source, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_ff2ba0_Source, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_ff2ba0_Source, field_1e0, 0x1e0);
 
-void Unk_1063fe0(u64);
+struct Unk_1063fe0_Self;
+void Unk_1063fe0(Unk_1063fe0_Self*);
 Unk_ff2ba0_Source Unk_1064a20(void*);
 void Unk_1061740(u64, void*, u64);
 extern void* Unk_24ba5b8;
@@ -97,7 +98,7 @@ void Unk_ff2ba0(void* a0) {
     if (--self->field_68 != 0)
         return;
     self->field_68 = 0x64;
-    Unk_1063fe0(reinterpret_cast<u64>(Unk_24ba5b8));
+    Unk_1063fe0(static_cast<Unk_1063fe0_Self*>(Unk_24ba5b8));
     Unk_ff2ba0_Source source = Unk_1064a20(Unk_24ba5b8);
     Unk_23a3db8_Optional<Unk_240b178> message =
         Unk_104ba50(reinterpret_cast<const Unk_106c9a0_Source&>(source), 1);

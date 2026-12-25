@@ -68,7 +68,9 @@ u16* Unk_106e2e0(void*);
 u32* Unk_106e2d0_getField4Ptr(Unk_106e2d0*);
 void Unk_ff3730(void*);
 void Unk_106e130_set(Unk_106e130*, const Unk_106e130_arg1*, u16, u32, u16);
-void Unk_1064840(void*, void*);
+struct Unk_1063fe0_Self;
+struct Unk_106e210_Value;
+void Unk_1064840(Unk_1063fe0_Self*, const Unk_106e210_Value&);
 extern void* Unk_24ba5b8;
 
 // 0x7100ff2a00
@@ -104,7 +106,8 @@ void Unk_ff2a00(void* a0) {
             Unk_106e130_set(reinterpret_cast<Unk_106e130*>(&l3),
                             reinterpret_cast<const Unk_106e130_arg1*>(&l4), v2, 0, 0);
         }
-        Unk_1064840(Unk_24ba5b8, &l3);
+        Unk_1064840(static_cast<Unk_1063fe0_Self*>(Unk_24ba5b8),
+                    reinterpret_cast<const Unk_106e210_Value&>(l3));
     }
     if (l1.field_0 != 0) {
         l1.field_0 = 0;

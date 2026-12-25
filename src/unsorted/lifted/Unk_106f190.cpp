@@ -75,10 +75,12 @@ Unk_106f190_S0 Unk_106f190(u64 a0, u64 a1) {
     return result;
 }
 
+struct Unk_106f1c0_Value;
+
 // 0x710106f1c0
-bool Unk_106f1c0(void* a0, void* a1) {
-    Unk_106f1c0_Self* self = static_cast<Unk_106f1c0_Self*>(a0);
-    Unk_106f1c0_Arg1* p1_ = static_cast<Unk_106f1c0_Arg1*>(a1);
+bool Unk_106f1c0(const Unk_106f1c0_Value& a0, const Unk_106f1c0_Value& a1) {
+    const Unk_106f1c0_Self* self = reinterpret_cast<const Unk_106f1c0_Self*>(&a0);
+    const Unk_106f1c0_Arg1* p1_ = reinterpret_cast<const Unk_106f1c0_Arg1*>(&a1);
     if (!Unk_1074f20_check(reinterpret_cast<const Unk_1074f20*>(self),
                            reinterpret_cast<const Unk_1074f20_arg1*>(p1_))) {
         return false;
