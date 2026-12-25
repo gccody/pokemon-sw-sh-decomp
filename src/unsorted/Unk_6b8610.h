@@ -136,12 +136,13 @@ struct Unk_6b8610_Table {
     template <class V>
     __attribute__((always_inline)) T& EmplaceBackWith(V&& value,
                                                       Unk_6b8610_Reallocate* reallocate) {
-        T* pos = m_data + m_size;
         if (__builtin_expect(m_size < m_capacity, 1)) {
+            T* pos = m_data + m_size;
             Construct(pos, static_cast<V&&>(value));
             ++m_size;
             return *pos;
         }
+        T* pos = m_data + m_size;
         ptrdiff_t index = pos - m_data;
         u64 capacity = NextCapacity(1);
         reallocate(this, m_allocator.allocate(capacity), capacity, pos, 1,

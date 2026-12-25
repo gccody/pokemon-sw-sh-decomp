@@ -279,6 +279,14 @@ void Unk_40bb40(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bi
     Unk_40bb40_Start<false, Unk_40bb40_Out>(t, max, a1, a2, scale, b, n);
 }
 
+// 0x710040c570
+// NON_MATCHING: two scratch registers are swapped
+void Unk_40c570(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bits* b, s32 n) {
+    const Unk_40bb40_Scale scale(t->field_10);
+    const s32 max = t->field_1c;
+    Unk_40bb40_Start<true, Unk_40bb40_Out>(t, max, a1, a2, scale, b, n);
+}
+
 // 0x710040b930
 void Unk_40b930(const Unk_40b690_Table* t, s32* const* a1, s32 a2, Unk_40b690_Bits* b, s32 count) {
     const Unk_40b690_Params* q = t->field_10;

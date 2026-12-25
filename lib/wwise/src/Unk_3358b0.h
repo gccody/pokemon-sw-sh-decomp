@@ -129,7 +129,8 @@ PKMN_SIZE_ASSERT(Unk_3358b0_T, 0xb0);
 struct Unk_24bbc30_T {
     u8 _0[0x14];
     u32 field_14;  // size of the message queue
-    u8 _18[0x2d];
+    s32 field_18;  // memory pool of the banks' data
+    u8 _1c[0x29];
     bool field_45;
     void (*field_48)(bool a1, void* a2);  // told when the flagged nodes' state changes
     void* field_50;

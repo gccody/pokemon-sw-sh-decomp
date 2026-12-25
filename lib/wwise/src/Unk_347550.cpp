@@ -229,8 +229,11 @@ UNK_347550_READ(348370)
 struct Unk_24bbbb8_T {
     u8 _0[0x70];
     Unk_347550_Index field_70;
+    u8 _a0[0x8];
+    Unk_347550_Index field_a8;
 };
 PKMN_OFFSET_ASSERT(Unk_24bbbb8_T, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_24bbbb8_T, field_a8, 0xa8);
 extern Unk_24bbbb8_T* Unk_24bbbb8;
 
 Unk_347550_Obj* Unk_3b1950(u32 id);
@@ -248,3 +251,42 @@ u32 Unk_347b20(Unk_347550_Self* self, const Unk_347550_Data* data, Unk_347550_Ou
     return Unk_347550_Read<Unk_347b20_Policy>(self, data, out, nullptr);
 }
 
+
+struct Unk_35f4e0_T;
+Unk_35f4e0_T* Unk_35f690(u32 id);
+u32 Unk_35f870(Unk_35f4e0_T* self, u8* data, u32 size);
+void Unk_35f5d0(Unk_35f4e0_T* self);
+
+// The same with the object created before the lock is taken, and added to
+// its index (0x710035f5d0) once it is initialised.
+// 0x7100347230
+// NON_MATCHING: the registers of the ID and of the pointer to it are swapped
+u32 Unk_347230(Unk_347550_Self* self, const Unk_347550_Data* data, Unk_347550_Out* out) {
+    u32* source = Unk_34e250(&self->field_8, data->field_1);
+    if (source == nullptr)
+        return 2;
+    u32 id = *source;
+    u32 result = 1;
+    Unk_347550_Obj* obj = Unk_24bbbb8->field_a8.GetAndAddRef(id);
+    if (obj == nullptr) {
+        obj = reinterpret_cast<Unk_347550_Obj*>(Unk_35f690(id));
+        if (obj == nullptr) {
+            result = 2;
+        } else {
+            nn::os::LockMutex(&Unk_24bbc90);
+            result = Unk_35f870(reinterpret_cast<Unk_35f4e0_T*>(obj), reinterpret_cast<u8*>(source), data->field_1);
+            if (result != 1)
+                obj->vf3();
+            else
+                Unk_35f5d0(reinterpret_cast<Unk_35f4e0_T*>(obj));
+            nn::os::UnlockMutex(&Unk_24bbc90);
+        }
+    }
+    if (result == 1) {
+        Unk_347550_Obj** slot = out->field_60.AddLast();
+        if (slot != nullptr)
+            *slot = obj;
+    }
+    Unk_34e550_call(reinterpret_cast<Unk_34e550*>(&self->field_8));
+    return result;
+}

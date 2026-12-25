@@ -624,7 +624,7 @@ void Unk_66c2b0(Unk_66efd0*, const Unk_66c2b0_Command*, s32);
 extern u8 Unk_23a0610;
 extern u8 Unk_23a0630;
 void Unk_330d50(u32, u64, u32, u64, u64, u32, u64, u32);
-void Unk_331390(void*, u64, u32, u64, u64, u32, u64, u32);
+void Unk_331390(const char*, u64, u32, u64, u64, u32, u64, u32);
 
 // 0x710065c240
 void Unk_65c240(void* a0) {
@@ -995,5 +995,5 @@ void Unk_679ec0(void*, u32 a1, u64 a2, u32 a3, u64 a4, u64 a5, u64 a6, u64 a7, u
 
 // 0x7100679f20
 void Unk_679f20(void*, void* a1, u64 a2, u32 a3, u64 a4, u64 a5, u64 a6, u64 a7, u32 a8) {
-    Unk_331390(a1, a2, a3, a4, a5, static_cast<u32>(a6), a7, a8);
+    Unk_331390(static_cast<const char*>(a1), a2, a3, a4, a5, static_cast<u32>(a6), a7, a8);
 }

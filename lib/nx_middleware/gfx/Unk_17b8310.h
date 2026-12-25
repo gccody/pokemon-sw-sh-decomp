@@ -12,22 +12,57 @@ struct Unk_1790b60_Texture {
     u8 field_0;
 };
 
+struct Unk_1790b60_Pool;
 struct Unk_1790de0;
 
 void Unk_1790c30(Unk_1790b60_Texture* self, const Unk_1791080_Device* device);
 void Unk_1790de0_set(Unk_1790de0* self, u64 device);
 
-// What a ResourceTextureInfo points at: its texture, its view and its size.
+// A texture file: its header, its data's place in the memory pool and the
+// pool itself.
+struct Unk_17b8310_File {
+    u8 _0[0x10];
+    const u8* field_10;
+    u8 _18[0x10];
+    const Unk_1790b60_Pool* field_28;
+    u32 field_30;
+};
+PKMN_OFFSET_ASSERT(Unk_17b8310_File, field_28, 0x28);
+PKMN_OFFSET_ASSERT(Unk_17b8310_File, field_30, 0x30);
+
+// What a ResourceTextureInfo points at: the texture's info (from +0x10, its
+// width and its height at +0x24), its data's size, its view's format and
+// channel mapping, its file, its texture and its view.
 struct Unk_17b8310_Resource {
-    u8 _0[0x24];
+    u8 _0[0x10];
+    u8 field_10[0x6];
+    u16 field_16;
+    u8 _18[0x4];
+    s32 field_1c;
+    u8 _20[0x4];
     u32 field_24;
     u32 field_28;
-    u8 _2c[0x80 - 0x2c];
+    u8 _2c[0x4];
+    s32 field_30;
+    u8 _34[0x1c];
+    u32 field_50;
+    u8 _54[0x4];
+    u32 field_58;
+    u8 field_5c;
+    u8 _5d[0xb];
+    const Unk_17b8310_File* field_68;
+    const s64* field_70;
+    u8 _78[0x8];
     Unk_1790b60_Texture* field_80;
     Unk_1790de0* field_88;
 };
+PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_16, 0x16);
 PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_24, 0x24);
 PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_28, 0x28);
+PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_17b8310_Resource, field_88, 0x88);
 

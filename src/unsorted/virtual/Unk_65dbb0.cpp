@@ -19,29 +19,29 @@ void Unk_32f6f0(u64);
 void Unk_32fdc0(u64);
 void Unk_32fdd0(u32);
 void Unk_32fe00(u64, u64);
-void Unk_330230(u64, u64, u32, u32, u32);
+void Unk_330230(const char*, u64, u32, u32, bool, f32);
 void Unk_3303e0(u32, u32, u64);
-void Unk_330450(u64, u64, u64);
+void Unk_330450(const char*, const char*, u64);
 void Unk_330630(u32, u64);
-void Unk_3306a0(u64, u64);
+void Unk_3306a0(const char*, u64);
 void Unk_3307c0(u32, u32);
-void Unk_3308e0(u64, u64);
+void Unk_3308e0(const char*, const char*);
 void Unk_330ac0(u64, u64, u32);
 void Unk_331550(u64);
 void Unk_3315d0(u64, u64);
 void Unk_331650(u64);
-void Unk_3316d0(u64, u32, u64);
+void Unk_3316d0(const char*, u32, u32*);
 void Unk_3318d0(u32, u32);
 void Unk_331990(u64, u32, u64);
 void Unk_331a90(u64, u32, u32, u64);
-void Unk_331b60(u64, u64, u64, u32, u64);
+void Unk_331b60(const char*, u64, void*, u32, u32*);
 void Unk_331d30(u32, u64, u64, u32);
 void Unk_331d90(u64, u32, u64, u64, u64);
 void Unk_331e50(u64, u32, u64, u64, u32, u64);
-void Unk_331ef0(u32, u64, u64);
-void Unk_331fd0(u64, u64, u64);
-void Unk_3321b0(u64, u64, u64, u64);
-void Unk_332360(u32, u64, u64, u64);
+void Unk_331ef0(u32, u64, u32*);
+void Unk_331fd0(const char*, u64, u32*);
+void Unk_3321b0(const char*, u64, u64, void*);
+void Unk_332360(u32, u64, u64, void*);
 void Unk_3328c0(u32, u32, u32);
 void Unk_3e3fb0(u64);
 void Unk_3e5810(u64, u64);
@@ -212,7 +212,7 @@ public:
     virtual void vf13(u64 value, u64 arg2, u32 arg3);
     virtual void vf14(u64 value, u32 arg2);
     virtual void vf15(u32 value, u64 arg2, u32 arg3, u32 arg4, bool arg5, f32);
-    virtual void vf16(u64 value, u64 arg2, u32 arg3, u32 arg4, bool arg5);
+    virtual void vf16(u64 value, u64 arg2, u32 arg3, u32 arg4, bool arg5, f32 arg6);
     virtual void vf17(u32 value, u32 arg2, u64 arg3);
     virtual void vf18(u64 value, u64 arg2, u64 arg3);
     virtual void vf19(u32 value, u64 arg2);
@@ -293,8 +293,8 @@ void Unk_23a0a88::vf12(u64 value, u64 arg2) {
 }
 
 // 0x7100679e40
-void Unk_23a0a88::vf16(u64 value, u64 arg2, u32 arg3, u32 arg4, bool arg5) {
-    Unk_330230(value, arg2, arg3, arg4, arg5);
+void Unk_23a0a88::vf16(u64 value, u64 arg2, u32 arg3, u32 arg4, bool arg5, f32 arg6) {
+    Unk_330230(reinterpret_cast<const char*>(value), arg2, arg3, arg4, arg5, arg6);
 }
 
 // 0x7100679e60
@@ -304,7 +304,7 @@ void Unk_23a0a88::vf17(u32 value, u32 arg2, u64 arg3) {
 
 // 0x7100679e70
 void Unk_23a0a88::vf18(u64 value, u64 arg2, u64 arg3) {
-    Unk_330450(value, arg2, arg3);
+    Unk_330450(reinterpret_cast<const char*>(value), reinterpret_cast<const char*>(arg2), arg3);
 }
 
 // 0x7100679e80
@@ -314,7 +314,7 @@ void Unk_23a0a88::vf19(u32 value, u64 arg2) {
 
 // 0x7100679e90
 void Unk_23a0a88::vf20(u64 value, u64 arg2) {
-    Unk_3306a0(value, arg2);
+    Unk_3306a0(reinterpret_cast<const char*>(value), arg2);
 }
 
 // 0x7100679ea0
@@ -324,7 +324,7 @@ void Unk_23a0a88::vf21(u32 value, u32 arg2) {
 
 // 0x7100679eb0
 void Unk_23a0a88::vf22(u64 value, u64 arg2) {
-    Unk_3308e0(value, arg2);
+    Unk_3308e0(reinterpret_cast<const char*>(value), reinterpret_cast<const char*>(arg2));
 }
 
 // 0x7100679f50
@@ -334,7 +334,7 @@ void Unk_23a0a88::vf26(u32 value, u32 arg2, u32 arg3) {
 
 // 0x7100679f60
 void Unk_23a0a88::vf27(u64 value, u32 arg2, u64 arg3) {
-    Unk_3316d0(value, arg2, arg3);
+    Unk_3316d0(reinterpret_cast<const char*>(value), arg2, reinterpret_cast<u32*>(arg3));
 }
 
 // 0x7100679f70
@@ -354,7 +354,8 @@ void Unk_23a0a88::vf30(u64 value, u32 arg2, u32 arg3, u64 arg4) {
 
 // 0x7100679fb0
 void Unk_23a0a88::vf31(u64 value, u64 arg2, u64 arg3, u32 arg4, u64 arg5) {
-    Unk_331b60(value, arg2, arg3, arg4, arg5);
+    Unk_331b60(reinterpret_cast<const char*>(value), arg2, reinterpret_cast<void*>(arg3), arg4,
+               reinterpret_cast<u32*>(arg5));
 }
 
 // 0x7100679fd0
@@ -374,22 +375,22 @@ void Unk_23a0a88::vf34(u64 value, u32 arg2, u64 arg3, u64 arg4, u32 arg5, u64 ar
 
 // 0x710067a030
 void Unk_23a0a88::vf35(u64 value, u64 arg2, u64 arg3) {
-    Unk_331fd0(value, arg2, arg3);
+    Unk_331fd0(reinterpret_cast<const char*>(value), arg2, reinterpret_cast<u32*>(arg3));
 }
 
 // 0x710067a040
 void Unk_23a0a88::vf36(u32 value, u64 arg2, u64 arg3) {
-    Unk_331ef0(value, arg2, arg3);
+    Unk_331ef0(value, arg2, reinterpret_cast<u32*>(arg3));
 }
 
 // 0x710067a050
 void Unk_23a0a88::vf37(u64 value, u64 arg2, u64 arg3, u64 arg4) {
-    Unk_3321b0(value, arg2, arg3, arg4);
+    Unk_3321b0(reinterpret_cast<const char*>(value), arg2, arg3, reinterpret_cast<void*>(arg4));
 }
 
 // 0x710067a070
 void Unk_23a0a88::vf38(u32 value, u64 arg2, u64 arg3, u64 arg4) {
-    Unk_332360(value, arg2, arg3, arg4);
+    Unk_332360(value, arg2, arg3, reinterpret_cast<void*>(arg4));
 }
 
 // 0x710067a090

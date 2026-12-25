@@ -130,6 +130,7 @@ void FinalizeEvent(EventType* event) noexcept;
 void SignalEvent(EventType* event) noexcept;
 void ClearEvent(EventType* event) noexcept;
 bool TryWaitEvent(EventType* event) noexcept;
+void WaitEvent(EventType* event) noexcept;
 
 void InitializeLightEvent(LightEventType* event, bool signaled, EventClearMode clearMode) noexcept;
 void FinalizeLightEvent(LightEventType* event) noexcept;

@@ -53,7 +53,7 @@ struct Unk_6c5860_List {
     u8 _0[0x40];
     Unk_6c5860_Items<Unk_23a3d58_Base> field_40;
 };
-void Unk_6c5910(void*, void*);
+void* Unk_6c5910(void*, void*);
 struct Unk_6c5860_Lock {
     nn::os::MutexType* field_0;
     explicit Unk_6c5860_Lock(void* p) : field_0(static_cast<nn::os::MutexType*>(p)) {
