@@ -40,7 +40,7 @@ bool Unk_82aca0(const Unk_23acc98*, u32);
 void Unk_83d600(void*, void*, void*);
 void* Unk_828e10_getField1460(const Unk_828e10*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
-void Unk_812390(const Unk_811d90_Self*, u8);
+void Unk_812390(const Unk_811d90_Self*, u32);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 
 // 0x710083cba0

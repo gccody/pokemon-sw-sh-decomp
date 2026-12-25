@@ -73,7 +73,7 @@ void Unk_812de0_set(Unk_812de0*);
 Unk_82aa30_Result* Unk_82aa30_call(const Unk_82aa30*);
 
 // 0x710083d7e0
-void Unk_83d7e0(void* a0, u64, void* a2) {
+void Unk_83d7e0(void* a0, void*, void* a2) {
     Unk_83d7e0_Arg2* p2_ = static_cast<Unk_83d7e0_Arg2*>(a2);
     Unk_813130_clearField4e(static_cast<Unk_813130*>(p2_->field_18));
     u32* r0 = Unk_813140(static_cast<Unk_813130*>(p2_->field_18));
