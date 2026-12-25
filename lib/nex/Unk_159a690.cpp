@@ -66,9 +66,6 @@ bool Unk_15cc270(void* self);
 u64 Unk_15cc320(void* self);
 
 namespace nn {
-struct Result {
-    u32 m_value;
-};
 namespace account {
 class AsyncContext {
 public:

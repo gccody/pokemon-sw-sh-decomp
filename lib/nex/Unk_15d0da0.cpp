@@ -121,7 +121,16 @@ u64 Unk_15d13f0(void*, void*, void*);
 void Unk_15d0c60(void*, u32);
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;
-void Unk_15d0500(u64, void*, u32);
+namespace nn {
+namespace nex {
+class Job;
+// N2nn3nex9SchedulerE (lib/nex/Unk_15d48b0.h)
+class Scheduler {
+public:
+    void Unk_15d0500(Job* job, bool front);
+};
+}  // namespace nex
+}  // namespace nn
 extern u8 Unk_244fa11;
 
 // 0x71015d0da0
@@ -385,10 +394,10 @@ void Unk_15d1850(void* a0, void* a1, void* a2, void* a3) {
     if (Unk_244fa11 != 0) {
         reinterpret_cast<Unk_15d1850_Self_c0*>(&self->field_c0)->vf2();
         reinterpret_cast<Unk_15d1850_Self_30*>(&self->field_30)->vf2();
-        Unk_15d0500(reinterpret_cast<u64>(self), p1_, 0);
+        reinterpret_cast<nn::nex::Scheduler*>(self)->Unk_15d0500(reinterpret_cast<nn::nex::Job*>(p1_), false);
         reinterpret_cast<Unk_15d1850_Self_30*>(&self->field_30)->vf4();
         reinterpret_cast<Unk_15d1850_Self_c0*>(&self->field_c0)->vf4();
         return;
     }
-    Unk_15d0500(reinterpret_cast<u64>(self), p1_, 0);
+    reinterpret_cast<nn::nex::Scheduler*>(self)->Unk_15d0500(reinterpret_cast<nn::nex::Job*>(p1_), false);
 }

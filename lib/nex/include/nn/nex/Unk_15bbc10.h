@@ -14,3 +14,12 @@ struct Unk_15bbc10 {
     u32 m_line;
 };
 PKMN_SIZE_ASSERT(Unk_15bbc10, 0x18);
+
+// A result as a condition: a member function pointer (the "safe bool" idiom), null for a failure.
+// 0x71006a5220 is the empty function it points to.
+struct Unk_15bbc10_Bool {
+    void Unk_6a5220() const;
+};
+inline void (Unk_15bbc10_Bool::*Unk_HasSucceeded(const Unk_15bbc10& result))() const {
+    return static_cast<s32>(result.m_code) >= 0 ? &Unk_15bbc10_Bool::Unk_6a5220 : nullptr;
+}

@@ -4,9 +4,8 @@
 // its destructor and what its threads run) and ChecksumAlgorithm's
 // (N2nn3nex17ChecksumAlgorithmE) checksum of one block. The members without a
 // name in the executable are placeholders.
-#include <nn/nex/qVector.h>
-
 #include "Unk_15d4120.h"
+#include "core/Scheduler.h"
 
 // 0x71015ba080: the calling thread's ID.
 u64 Unk_15ba080();
@@ -51,74 +50,11 @@ void ThreadSafeCallPolicy::vf6() {
 namespace nn {
 namespace nex {
 
-// A NEX thread (N2nn3nex16ObjectThreadRootE: the base of the class of vtable
-// 0x7102450888, which WorkerThreads starts).
-class ObjectThreadRoot : public RootObject {};
-
-}  // namespace nex
-}  // namespace nn
-
-// 0x71015ba7a0: waits for the thread to end (-1: without a timeout).
-bool Unk_15ba7a0(nn::nex::ObjectThreadRoot* thread, s32 timeout);
-
-// Holds a critical section for its scope (an inline helper; the name isn't
-// the executable's).
-class Unk_15d4460_Lock {
-public:
-    explicit Unk_15d4460_Lock(nn::nex::CriticalSection* cs) : m_cs(cs) { m_cs->vf2(); }
-    ~Unk_15d4460_Lock() { m_cs->vf4(); }
-
-    void Leave() { m_cs->vf4(); }
-    void Enter() { m_cs->vf2(); }
-
-private:
-    nn::nex::CriticalSection* m_cs;
-};
-
-namespace nn {
-namespace nex {
-
-// N2nn3nex13WorkerThreadsE (its slot 4 is pure).
-class WorkerThreads : public RootObject {
-public:
-    // 0x71015d4460 (D2), 0x71015d4580 (D0: a trap, the class is abstract)
-    ~WorkerThreads() override;
-    // 0x71015d48d0 (lib/nx_middleware/class)
-    virtual void vf2();
-    // 0x71015d48e0 (lib/nx_middleware/class)
-    virtual void vf3();
-    virtual void vf4() = 0;
-
-    // 0x71015d4590: what each thread runs (WorkerThreads gives it to the
-    // thread as a member function pointer): vf4 until the threads stop.
-    void Unk_15d4590();
-
-    CriticalSection m_cs;
-    // 0: running, 1: stopping, 2: stopped
-    u32 m_state;
-    qVector<ObjectThreadRoot*> m_threads;
-};
-PKMN_OFFSET_ASSERT(WorkerThreads, m_state, 0x50);
-PKMN_OFFSET_ASSERT(WorkerThreads, m_threads, 0x58);
-PKMN_SIZE_ASSERT(WorkerThreads, 0x70);
-
 WorkerThreads::~WorkerThreads() {
-    Unk_15d4460_Lock lock(&m_cs);
-    if (m_state != 0) {
-        return;
-    }
-    m_state = 1;
-    lock.Leave();
-    for (u32 i = 0; i < m_threads.size(); i++) {
-        Unk_15ba7a0(m_threads[i], -1);
-        delete m_threads[i];
-    }
-    m_threads.clear();
-    lock.Enter();
-    m_state = 2;
+    Unk_Stop();
 }
 
-void WorkerThreads::Unk_15d4590() {
+void WorkerThreads::Unk_15d4590(int) {
     vf2();
     while (m_state == 0) {
         vf4();

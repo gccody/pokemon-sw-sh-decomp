@@ -13,7 +13,7 @@ struct Unk_15dda70_Self {
     Unk_15bbc10 field_a8;
     u8 _c0[8];
     nn::nex::CriticalSection field_c8;
-    u8 _d0[0x48];
+    u8 _110[8];
     Unk_15dda70_Object* field_118;
 };
 

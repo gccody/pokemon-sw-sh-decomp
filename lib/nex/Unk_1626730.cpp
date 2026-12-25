@@ -18,7 +18,7 @@ struct Unk_1626730_Self {
     u8 _0[0x1a0];
     Unk_15bbc10 field_1a0;
     nn::nex::CriticalSection field_1b8;
-    u8 _1c0[0x58];
+    u8 _200[0x18];
     Unk_1626730_Buffer* field_218;
 };
 inline Unk_Truth Unk_IsSuccess(const Unk_15bbc10& result) {

@@ -17,7 +17,6 @@ void Unk_15e9900(void* self, void* a1);
 struct Unk_15e73c0_Self {
     u8 _0[0x88];
     nn::nex::CriticalSection field_88;
-    u8 _90[0x40];
     std::list<Unk_15e73c0_Key, nn::nex::MemAllocator<Unk_15e73c0_Key>> field_d0;
 };
 inline u16 Unk_GetPort(Unk_15e73c0_Key& key) {

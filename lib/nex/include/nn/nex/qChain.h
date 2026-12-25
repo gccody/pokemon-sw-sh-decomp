@@ -18,11 +18,23 @@ public:
 template <class T, class Policy>
 class qChain : public RootObject {
 public:
+    qChain() : m_first(nullptr), m_last(nullptr), m_end(nullptr), m_count(0) {}
+    ~qChain() override { Unk_RemoveAll(); }
+
+    // Unlinks every element.
+    void Unk_RemoveAll() {
+        for (T element = m_first, end = m_end; end != element;) {
+            T next = Policy::Next(element);
+            Remove(element);
+            element = next;
+        }
+    }
+
     class Iterator {
     public:
         Iterator(T element) : m_element(element) {}
 
-        T operator*() const { return m_element; }
+        const T& operator*() const { return m_element; }
         Iterator& operator++() {
             m_element = Policy::Next(m_element);
             return *this;
@@ -50,13 +62,26 @@ public:
 
     // Puts an element last.
     void Add(T element) {
-        if (m_first == m_end) {
-            m_first = element;
-        } else {
+        if (m_first != m_end) {
             Policy::Next(m_last) = element;
             Policy::Prev(element) = m_last;
+        } else {
+            m_first = element;
         }
         m_last = element;
+        m_count++;
+    }
+
+    // Puts an element first.
+    void AddFirst(T element) {
+        if (m_first != m_end) {
+            Policy::Next(element) = m_first;
+            Policy::Prev(m_first) = element;
+            m_first = element;
+        } else {
+            m_first = element;
+            m_last = element;
+        }
         m_count++;
     }
 

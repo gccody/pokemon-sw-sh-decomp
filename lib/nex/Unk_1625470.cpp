@@ -8,7 +8,7 @@ struct Unk_1625470_Self {
     void* field_190;
     u8 _198[0x20];
     nn::nex::CriticalSection field_1b8;
-    u8 _1c0[0x41];
+    u8 _200[1];
     bool field_201;
 };
 struct Unk_Guard {

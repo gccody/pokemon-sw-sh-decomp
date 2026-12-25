@@ -12,7 +12,6 @@ struct Unk_1626320_Self {
     u8 _198[8];
     Unk_15bbc10 field_1a0;
     nn::nex::CriticalSection field_1b8;
-    u8 _1c0[0x40];
     bool field_200;
 };
 inline Unk_15bbc10 Unk_GetResult(int code) {

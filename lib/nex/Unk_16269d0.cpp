@@ -10,7 +10,6 @@ struct Unk_16269d0_Self {
     u8 _0[0x1a0];
     Unk_15bbc10 field_1a0;
     nn::nex::CriticalSection field_1b8;
-    u8 _1c0[0x40];
     bool field_200;
     u8 _201;
     bool field_202;

@@ -47,7 +47,7 @@ inline Unk_15d1f40_Job*& Unk_15d1f40_Chain::Prev(Unk_15d1f40_Job* e) {
 struct Unk_15d1f40_Self {
     u8 _0[0x78];
     nn::nex::CriticalSection field_78;
-    u8 _80[0xf8];
+    u8 _c0[0xb8];
     Unk_15d1f40_Chain field_178;
 };
 
