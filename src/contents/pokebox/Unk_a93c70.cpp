@@ -226,10 +226,8 @@ void Unk_a93c70(void* a0, u32 a1, bool a2) {
     Unk_SetWallpaper(self, Unk_13546c0(reinterpret_cast<u64>(boxes.m_ptr), a1), false);
 }
 
-// 0x7100a95e60
-// NON_MATCHING: the block for no boxes comes after the return in the original,
-// before the one that stores the cell here.
 // Finds a button of the box by its name.
+// 0x7100a95e60
 void Unk_a95e60(void* a0, u32 a1) {
     Unk_TopView* self = static_cast<Unk_TopView*>(a0);
     const u32 box = Unk_BoxCount();
@@ -240,9 +238,10 @@ void Unk_a95e60(void* a0, u32 a1) {
     else
         snprintf(name, sizeof(name), "button_box_%02d_%02d", box, a1);
     self->field_6c8 = Unk_14e6d50_Pair();
+    Unk_14e6d50_Pair cell;
     const u64 key = Unk_Hash(name);
     const Unk_14e6d50_Pair size = Unk_14e6540(list);
-    Unk_14e6d50_Pair cell = {};
+    cell = {};
     for (s32 y = 0; y < static_cast<s32>(size.field_4); ++y) {
         for (s32 x = 0; x < static_cast<s32>(size.field_0); ++x) {
             cell.field_0 = x;
