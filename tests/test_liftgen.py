@@ -9644,6 +9644,20 @@ def test_member_that_is_a_unique_ptr():
     assert real_owners(decls, text.replace("Unk_5(p1)", "Unk_5(r0)"), 0x7100000001) is None
 
 
+def test_register_that_the_code_itself_uses_is_a_parameter():
+    strh, mov, bl_ = 0x7900_03E1, 0x2A01_03F3, 0x9400_0000         # strh w1, [sp]; mov w19, w1
+    assert sigs.consumed([strh, bl_]) == {1}
+    assert sigs.consumed([mov, bl_]) == set() and sigs.consumed([bl_, strh]) == set()
+    assert sigs.consumed([0x5280_0001, strh]) == set()              # mov w1, #0 before it
+    # `ldr x1, [x8]; add x9, x1, #1`: the caller reads what it passes, so its call doesn't show it
+    ws = [bl_, 0xF940_0101, 0x9100_0429, 0xAA1F_03E2, 0xAA13_03E0, bl_]
+    calls = [(0, *sigs.arguments(ws, 5), None)]
+    assert calls[0][1] == {0: sigs.MOVE_X, 2: sigs.ZERO_X}
+    types = ["void*", "u16", "u64"]
+    assert sigs.passed(types, calls, {0, 1, 2}) == ["void*", sigs.EMPTY, "u64"]
+    assert sigs.passed(types, calls, {0, 1, 2}, {1}) == types
+
+
 def test_struct_copied_whole():
     items = {0: (8, "u64 field_0"), 8: (8, "u64 field_8"), 0x10: (4, "u32 field_10"), 0x18: (8, "void* field_18")}
     decls = SimpleNamespace(structs={"Unk_1_Local60": SimpleNamespace(items=items)}, ext={"Unk_5": "extern Unk_5_Data Unk_5"}, raw={})

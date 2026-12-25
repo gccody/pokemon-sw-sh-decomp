@@ -5460,6 +5460,9 @@ References and what's made to be held by one:
   whose `operator()` destroys the object and frees it. A constructor's own zeros for such a member are left out, since the code
   would share their addresses: they're the pointer's default constructor. 0x710082b0f0, 0x71010dacc0 and 9 more. `"cast"` leaves
   the class as it is.
+- **A register that callers don't seem to pass** (`sigs.consumed`). `id = p->count++` as an argument is `ldr x1 ; add x9, x1, #1`: the
+  caller reads the register itself, so its calls don't count as passing it. What the callee's first instructions store or calculate
+  with is a parameter in any case, and no empty class.
 - **Structs copied whole** (`tools/lift/wholecopies.py`, `{"whole_copies": True}`). An assignment of a struct stays one `memcpy` until
   clang selects instructions, so `ldp`/`stp` pairs of its members come out in an odd order, and what's set next is stored a second time.
   Members that go from one object to the same places of another with no call between are one assignment: `Local l0 = Unk_1f0dde8;`.

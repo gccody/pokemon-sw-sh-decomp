@@ -214,12 +214,26 @@ def lacking(types: list[str], calls) -> set[int]:
     return {r for c in calls for r in regs if c[2] != ANY and r not in c[1]}
 
 
-def passed(types: list[str], calls, reads) -> list[str]:
+def consumed(ws) -> set[int]:
+    """The argument registers whose value the code at the start of a function works with, up to its first call or
+    branch: stores, calculates, compares. One that it only copies may be there to be passed on."""
+    out, gone = set(), set()
+    for w in ws:
+        if call(w) or branch(w):
+            break
+        if w & 0x7FE0FFE0 != 0x2A0003E0:
+            out |= {r for r in read(w) if r < 8} - gone
+        gone |= {r for r, _ in written(w)}
+    return out
+
+
+def passed(types: list[str], calls, reads, own=frozenset()) -> list[str]:
     """`types` without the last ones that neither the code reads (`reads`: its registers) nor every call
-    passes, or no call does. One that comes before another is an empty class."""
+    passes, or no call does. One that comes before another is an empty class. `own`: `consumed`, what is a
+    parameter whatever the calls look like (a caller that reads the value itself doesn't show it)."""
     regs, without = registers(types), lacking(types, calls) - set(reads)
     known = [c for c in calls if c[2] != ANY]           # what no call passes is read to be passed on, as it is
-    without |= {r for r in regs if r and known and all(r not in c[1] for c in known)}
+    without |= {r for r in regs if r and known and r not in own and all(r not in c[1] for c in known)}
     last = max((r for r in regs if r is not None and r not in without), default=-1)
     if len(regs) - regs.count(None) == 8:       # maybe more on the stack
         last = 8
