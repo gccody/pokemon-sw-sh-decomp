@@ -258,7 +258,7 @@ void Unk_16639e0(Unk_16639e0_Self*, const Unk_1652c70&);
 u32 Unk_1667420_get(const Unk_1667420*);  // the session's number
 void* Unk_1667430_get(const Unk_1667430*);  // its description
 void* Unk_1667440_get(const Unk_1667440*);  // the description received
-void Unk_1670a40(void*, void*, u32, u32, u16, u32, u8, void*);
+void Unk_1670a40(void*, void*, u32, u32, u16, u8, u8, void*);
 Unk_165e060 Unk_16710f0(void*);
 void Unk_1671770(void*);
 u32 Unk_1673e80(void*);
@@ -455,8 +455,7 @@ Unk_165e060 Unk_1671350(void* a0) {
 }
 
 // 0x7101671900
-// NON_MATCHING: the end of the last part is computed before the constants of the loop, and the
-// flags of the last call are stored the other way round.
+// NON_MATCHING: the end of the last part is computed before the constants of the loop.
 void Unk_1671900(void* a0, void* a1) {
     auto* self = static_cast<Unk_1671350_Self*>(a0);
     auto* address = static_cast<Unk_165fb30*>(a1);
@@ -481,7 +480,7 @@ void Unk_1671900(void* a0, void* a1) {
     ++self->field_1298;
     FixedString<48> text;
     address->field_8.Unk_1652fe0(&text);
-    Unk_SessionInfo(session)->vf11(Unk_1653bb0_flags(0x100000000));
+    Unk_SessionInfo(session)->vf11(nn::pia::Unk_16b0630_flags(0x100000000));
 }
 
 // 0x7101671cb0
@@ -621,8 +620,7 @@ bool Unk_1672910(void* a0) {
 }
 
 // 0x7101672b20
-// NON_MATCHING: an argument of the first two sends is set later, and the flags of the last call
-// are stored the other way round.
+// NON_MATCHING: an argument of the first two sends is set later.
 void Unk_1672b20(void* a0, void* a1) {
     auto* self = static_cast<Unk_1671350_Self*>(a0);
     auto* address = static_cast<Unk_165fb30*>(a1);
@@ -637,7 +635,7 @@ void Unk_1672b20(void* a0, void* a1) {
     }
     FixedString<48> text;
     address->field_8.Unk_1652fe0(&text);
-    Unk_OwnLocation()->vf4(Unk_1653bb0_flags(0x100000000));
+    Unk_OwnLocation()->vf4(nn::pia::Unk_16b0630_flags(0x100000000));
 }
 
 // 0x7101672eb0
@@ -712,8 +710,6 @@ void Unk_1674350(u64 a0, void* a1, u64 a2) {
 
 // A part of a session's description.
 // 0x71016746c0
-// NON_MATCHING: two registers of the size check are swapped, and two of the arguments are loaded
-// the other way round.
 void Unk_16746c0(void* a0, void* a1, void* a2) {
     auto* self = static_cast<Unk_1671350_Self*>(a0);
     auto* data = static_cast<const Unk_1674350_Data*>(a1);
@@ -721,7 +717,7 @@ void Unk_16746c0(void* a0, void* a1, void* a2) {
     static_cast<const Unk_165fb30*>(a2)->field_8.Unk_1652fe0(&text);
     Unk_24585c8 part;
     const Unk_165e060 result = Unk_16759e0(&part, data->field_0, data->field_8);
-    if (part.field_340 + 0x18 != data->field_8) return;
+    if (data->field_8 != part.field_340 + 0x18) return;
     Unk_1671350_Session* session = Unk_CurrentSession();
     if (Unk_16a6fb0(Unk_27fb2d8)) return;
     Unk_1670a40(self->field_c88, part.field_20, part.field_340, part.field_18, part.field_1c, part.field_1e,

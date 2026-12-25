@@ -11,6 +11,7 @@ namespace nn {
 namespace pia {
 
 struct Unk_1653bb0_flags {
+    Unk_1653bb0_flags() {}
     explicit Unk_1653bb0_flags(u64 flags) {
         field_8 = 0;
         field_0 = flags;
@@ -20,6 +21,14 @@ struct Unk_1653bb0_flags {
     u32 field_8;
 };
 PKMN_SIZE_ASSERT(Unk_1653bb0_flags, 0x10);
+
+// The same, set in the other order.
+struct Unk_16b0630_flags : Unk_1653bb0_flags {
+    explicit Unk_16b0630_flags(u64 flags) {
+        field_0 = flags;
+        field_8 = 0;
+    }
+};
 
 }  // namespace pia
 }  // namespace nn

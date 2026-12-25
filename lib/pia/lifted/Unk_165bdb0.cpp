@@ -532,7 +532,7 @@ bool Unk_166ece0(void* a0, bool a1, u8 a2) {
 }
 
 // 0x7101670a40
-void Unk_1670a40(void* a0, void* a1, u32 a2, u32 a3, u16 a4, u32 a5, u8 a6, void* a7) {
+void Unk_1670a40(void* a0, void* a1, u32 a2, u32 a3, u16 a4, u8 a5, u8 a6, void* a7) {
     Unk_1670a40_Self* self = static_cast<Unk_1670a40_Self*>(a0);
     void* p0 = static_cast<nn::pia::Unk_165fb30*>(a7)->field_8;
     Unk_1670a40_Local70 l0;
@@ -551,7 +551,7 @@ void Unk_1670a40(void* a0, void* a1, u32 a2, u32 a3, u16 a4, u32 a5, u8 a6, void
         self->field_5e7 = a6;
         *reinterpret_cast<nn::pia::Unk_165fb30*>(self->field_5e8) = *static_cast<nn::pia::Unk_165fb30*>(a7);
     }
-    memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(reinterpret_cast<u8*>(self) + static_cast<s64>(static_cast<s32>(self->field_0 * static_cast<u8>(a5)))) + 4), static_cast<const void*>(a1), static_cast<u64>(a2));
+    memcpy(reinterpret_cast<void*>(reinterpret_cast<u64>(reinterpret_cast<u8*>(self) + static_cast<s64>(static_cast<s32>(self->field_0 * a5))) + 4), static_cast<const void*>(a1), static_cast<u64>(a2));
     self->field_5e6 |= 1 << a5;
 }
 
