@@ -310,9 +310,8 @@ template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_e81410>>::__push_back_slow
     Unk_239a418_Ref2<Unk_e81410>>(Unk_239a418_Ref2<Unk_e81410>&&);
 
 // 0x710115eba0
-struct Unk_115eba0 : Unk_239a418 {};
-template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_115eba0>>::__push_back_slow_path<
-    Unk_239a418_Ref2<Unk_115eba0>>(Unk_239a418_Ref2<Unk_115eba0>&&);
+template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_239a418_Handle>>::__push_back_slow_path<
+    Unk_239a418_Ref2<Unk_239a418_Handle>>(Unk_239a418_Ref2<Unk_239a418_Handle>&&);
 
 // 0x71011e0db0
 struct Unk_11e0db0 : Unk_239a418 {};

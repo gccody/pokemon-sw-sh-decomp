@@ -5,9 +5,13 @@
 
 #include <types.h>
 
+#include <nn/os.h>
+
 #include "gflib3/Unk_2399590.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_LockHandle.h"
+#include "gflib3/Unk_New.h"
 #include "unsorted/Unk_23d4470.h"
 #include "unsorted/Unk_2771620.h"
 
@@ -15,18 +19,40 @@
 // them.
 
 struct Unk_1137070;
+struct Unk_11364d0_Self;
+struct Unk_1139f10_Self;
 struct Unk_2419c38;
 struct Unk_bc6eb0;
 struct Unk_bf05e0_Arg {};
 Unk_2419c38* Unk_bf05e0(Unk_bc6eb0* self, const Unk_bf05e0_Arg& arg);
 void Unk_1137070_call(Unk_1137070* self);
+bool Unk_1136390(Unk_11364d0_Self* self);
+bool Unk_1139e90(Unk_1139f10_Self* self);
+void Unk_1137010(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_239a418>& object);
+
+// An id: its first word, the second zero.
+struct Unk_241c218_Pair {
+    u64 field_0;
+    u64 field_8;
+};
+bool Unk_1160e20(Unk_239a418* self, const Unk_241c218_Pair& id, u32 arg);
 
 class Unk_241b378 : public Unk_239a418 {
 public:
     static const Unk_239a418_Type* Unk_GetType();
 };
 extern template Unk_239a418_Ref<Unk_241b378> Unk_Lock<Unk_241b378>(Unk_239a418_Handle*);
-class Unk_27771c8 : public Unk_239a418 {};
+class Unk_27771d8 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+};
+class Unk_27771c8 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
+};
 Unk_239a418_Ref<Unk_27771c8> Unk_115f830(Unk_239a418* self);
 
 using Unk_115ab80_List = std::vector<Unk_239a418_Ref2<Unk_239a418_Handle>,
@@ -34,13 +60,17 @@ using Unk_115ab80_List = std::vector<Unk_239a418_Ref2<Unk_239a418_Handle>,
 
 class Unk_27e9f48 : public Unk_239a418 {
 public:
-    u8 _60[0x2e0];
+    u64 field_60;
+    Unk_239a418_Ref2<Unk_239a418_Handle> field_68;
+    u8 _70[0x2d0];
     Unk_115ab80_List field_340;
     u8 _368[0x370 - 0x340 - sizeof(Unk_115ab80_List)];
     Unk_115ab80_List field_370;
     u8 _398[0x3d0 - 0x370 - sizeof(Unk_115ab80_List)];
     Unk_2399590_Lock field_3d0;
 };
+PKMN_OFFSET_ASSERT(Unk_27e9f48, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_27e9f48, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_27e9f48, field_370, 0x370);
 PKMN_OFFSET_ASSERT(Unk_27e9f48, field_3d0, 0x3d0);
 
@@ -78,6 +108,104 @@ struct Unk_115ab80_Guard {
 inline void Unk_Put(Unk_239a418_Ref2<Unk_239a418_Handle>& to,
                     Unk_239a418_Ref2<Unk_239a418_Handle> from) {
     std::swap(to.m_ptr, from.m_ptr);
+}
+
+// The factory of an Unk_241b378 (0x710115ea70, Unk_New::Create): the object
+// it belongs to and its owner.
+Unk_241b378* Unk_115ea70(void*, void* allocator, void* object, void* owner);
+inline Unk_241b378* Unk_115ade0_Make(Unk_New&& f,
+                                     void* a,
+                                     Unk_239a418_Ref<Unk_27771c8>&& r,
+                                     const Unk_239a418_Ref<Unk_27771c8>& o) {
+    return Unk_115ea70(&f, a, &r, const_cast<Unk_239a418_Ref<Unk_27771c8>*>(&o));
+}
+
+// Unk_LockHandle with the lock inline.
+template <class T>
+inline Unk_239a418_Ref<T> Unk_115ade0_Lock(Unk_239a418_Handle* handle) {
+    if (handle == nullptr)
+        return Unk_239a418_Ref<T>();
+    s32 count = handle->field_54.load(std::memory_order_relaxed);
+    if (count == 0)
+        return Unk_239a418_Ref<T>();
+    do {
+        if (!Unk_IsKind<T>(static_cast<const Unk_239a418_Type*>(handle->field_58)))
+            return Unk_239a418_Ref<T>();
+        if (handle->field_54.compare_exchange_weak(count, count + 1, std::memory_order_relaxed)) {
+            Unk_239a418_Ref<T> result;
+            result.m_ptr = static_cast<T*>(reinterpret_cast<Unk_239a498*>(handle->field_60));
+            return result;
+        }
+    } while (count != 0);
+    return Unk_239a418_Ref<T>();
+}
+
+// The same handle as the other kind of reference.
+inline Unk_239a418_Ref2<Unk_239a418_Handle> Unk_115ade0_Take(
+    Unk_239a418_Ref<Unk_239a418_Handle>&& h) {
+    Unk_239a418_Ref2<Unk_239a418_Handle> r;
+    r.m_ptr = h.Release();
+    return r;
+}
+
+// The owner's part of a type.
+inline Unk_2419c38* Unk_115ade0_Part(Unk_27771c8* owner) {
+    return Unk_bf05e0(reinterpret_cast<Unk_bc6eb0*>(owner), Unk_bf05e0_Arg());
+}
+inline Unk_241c218_Pair Unk_115ade0_Id(u64 value) {
+    Unk_241c218_Pair id;
+    id.field_0 = value;
+    id.field_8 = 0;
+    return id;
+}
+
+// Lets the first object that may go when there are two or more, then drops the
+// handles at +0x370 whose object is gone. With at most one left, a new
+// object is made for the owner. Returns whether it was.
+// 0x710115ade0
+bool Unk_115ade0(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner) {
+    Unk_115ab80_Guard guard(self->field_3d0);
+    Unk_2419c38* part = Unk_115ade0_Part(owner.m_ptr);
+    if (part == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    if (self->field_370.size() >= 2) {
+        for (auto& slot : self->field_370) {
+            {
+                Unk_239a418_Ref<Unk_241b378> object = Unk_LockHandle<Unk_241b378>(slot.m_ptr);
+                if (object.m_ptr != nullptr) {
+                    Unk_2419c38* other = Unk_115ade0_Part(Unk_115f830(object.m_ptr).m_ptr);
+                    if (Unk_1139e90(reinterpret_cast<Unk_1139f10_Self*>(other)) ||
+                        Unk_1136390(reinterpret_cast<Unk_11364d0_Self*>(other)))
+                        continue;
+                    Unk_1137070_call(reinterpret_cast<Unk_1137070*>(other));
+                    Unk_1160e20(reinterpret_cast<Unk_239a418*>(other),
+                                Unk_115ade0_Id(0x5d4ac55afe52e7c7), 0);
+                }
+            }
+            {
+                Unk_239a418_Handle* old = slot.Release();
+                if (old != nullptr)
+                    static_cast<Unk_239a458*>(old)->vf5();
+            }
+            break;
+        }
+    }
+    u64 kept = 0;
+    for (u64 i = 0; i < self->field_370.size(); ++i) {
+        Unk_239a418_Ref2<Unk_239a418_Handle> handle = self->field_370[i];
+        if (handle.m_ptr != nullptr && handle.m_ptr->field_54.load() != 0)
+            Unk_Put(self->field_370[kept++], handle);
+    }
+    while (kept < self->field_370.size())
+        self->field_370.pop_back();
+    if (self->field_370.size() > 1)
+        return false;
+    Unk_239a418_Ref<Unk_241b378> made(Unk_115ade0_Make(
+        Unk_New(), self->field_8, Unk_115ade0_Lock<Unk_27771c8>(self->field_68.m_ptr), owner));
+    self->field_370.push_back(Unk_115ade0_Take(made.m_ptr->vf2()));
+    Unk_1137010(reinterpret_cast<Unk_1139f10_Self*>(part),
+                reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(made));
+    return true;
 }
 
 // Tells the owner's part, then drops the handles at +0x370 whose object is gone.
