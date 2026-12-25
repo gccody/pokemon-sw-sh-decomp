@@ -20,6 +20,11 @@ PKMN_OFFSET_ASSERT(Unk_305720_Ctx, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_305720_Ctx, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_305720_Ctx, field_58, 0x58);
 
+// The class of the contexts (Unk_30bcf0.cpp).
+struct Unk_237c610 {
+    ~Unk_237c610();
+};
+
 struct Unk_305720_Owner {
     virtual void vf0();
     virtual void vf1();
@@ -168,7 +173,6 @@ u32 Unk_30cdd0(void* self, u64 entry, u32 a2, u64 a3);
 void Unk_330840(u32 id, u32 a1, u32 a2, u32 a3);
 void Unk_3e1c80(Unk_3e1c80_T* self, void* a1, bool a2);
 void Unk_30bc20(Unk_305720_Ctx* self, Unk_305720_Obj* obj, void* a2, void* a3, bool a4);
-void Unk_30bcf0(Unk_305720_Ctx* self);
 void Unk_30adf0_set(Unk_30adf0* self, u64 value);
 void Unk_30b000_set(Unk_30b000* self, u32 value);
 u32 Unk_38fae0(void* self, u32 id, void* a2, u32* a3);
@@ -355,7 +359,7 @@ u32 Unk_3069c0(u64, Unk_305720_Obj* obj, Unk_3069c0_Arg* a2, void* a3, bool a4) 
         owner->vf38(1);
     }
     int pool = Unk_237e820;
-    Unk_30bcf0(ctx);
+    reinterpret_cast<Unk_237c610*>(ctx)->~Unk_237c610();
     Unk_3047c0(pool, ctx);
     return 2;
 }
@@ -375,6 +379,6 @@ void Unk_306b40(u64, Unk_305720_Obj* obj) {
             obj->vf22()->vf38(1);
     }
     int pool = Unk_237e820;
-    Unk_30bcf0(ctx);
+    reinterpret_cast<Unk_237c610*>(ctx)->~Unk_237c610();
     Unk_3047c0(pool, ctx);
 }
