@@ -11,13 +11,16 @@
 #include "unsorted/Unk_23ed440.h"
 #include "unsorted/Unk_23f4e40.h"
 #include "unsorted/Unk_8e1ef0.h"
+#include "unsorted/Unk_d0c0.h"
 
-// Unk_23ee6e0 (vtable 0x71023ee6f0), a step on Unk_23f4e40 with two
-// references of its own (+0x88, +0xa0), made by Unk_8e1ef0
+// Makes a step from its three values (0x7100d7edd0).
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_d7edd0(u32, bool, bool);
+
+// Unk_23ee6e0 (vtable 0x71023ee6f0), a step on Unk_23f4e40 with a
+// string and a handle of its own (+0x88, +0xa0), made by Unk_8e1ef0
 // (src/unsorted/spawns/Unk_d99090.cpp). vf_type is its key function, so its
-// vtables, its destructors and their thunks are emitted here. Slot 9
-// (0x7100d991d0) and the member it calls after Unk_d99360 (0x7100d994f0)
-// aren't decompiled yet.
+// vtables, its destructors and their thunks are emitted here. The member
+// slot 9 calls after Unk_d99360 (0x7100d994f0) isn't decompiled yet.
 // claims Unk_23ee6e0
 class Unk_23ee6e0 : public Unk_23f4e40 {
 public:
@@ -33,16 +36,18 @@ public:
     void vf10(Unk_23f4e40_Context* context) override;
 
     void Unk_d99360(bool flag);
+    // Makes a step from a name (0x7100d994f0, not decompiled).
+    Unk_239a418_Ref<Unk_239a418_Handle> Unk_d994f0(const Unk_5cfaf0_Name& name);
 
     // As its factory (0x7100d99cb0) sets them: 0, 1, 1, 1, 0 and 0.
-    Unk_239a418_Ref<Unk_239a418> field_88;
+    Unk_d0c0_String field_88;
     u32 field_90;
-    u8 field_94;
-    u8 field_95;
-    u8 field_96;
-    u8 field_97;
+    bool field_94;
+    bool field_95;
+    bool field_96;
+    bool field_97;
     u8 field_98;
-    Unk_239a418_Ref<Unk_239a418> field_a0;
+    Unk_239a418_Ref<Unk_239a418_Handle> field_a0;
 };
 PKMN_SIZE_ASSERT(Unk_23ee6e0, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_23ee6e0, field_88, 0x88);
@@ -57,6 +62,42 @@ u32 Unk_23ee6e0::vf7(Unk_23f4e40_Context* /*context*/) {
 
 // 0x7100d991c0
 void Unk_23ee6e0::vf8(Unk_23f4e40_Context* /*context*/) {}
+
+inline void Unk_23ee6e0_Make(u32 kind) {
+    Unk_239a418_Ref2<Unk_8e1ef0_Manager> manager = Unk_24ba5a8->field_68;
+    Unk_d7edd0(kind, false, false);
+}
+
+// 0x7100d991d0
+u32 Unk_23ee6e0::vf9(Unk_23f4e40_Context* /*context*/) {
+    switch (field_68) {
+        case 0:
+            if (field_96) {
+                Unk_d99360(field_94);
+                ++field_68;
+                break;
+            }
+            field_68 = 1;
+        case 1:
+            field_a0 = Unk_d994f0(field_88.Unk_5cfaf0());
+            ++field_68;
+        case 2:
+            if (field_a0.m_ptr == nullptr || field_a0.m_ptr->field_54 == 0)
+                ++field_68;
+            break;
+        case 3:
+            if (field_97) {
+                Unk_23ee6e0_Make(field_95 ? 0 : 2);
+                ++field_68;
+                break;
+            }
+            field_68 = 4;
+            return 1;
+        case 4:
+            return 1;
+    }
+    return 0;
+}
 
 // 0x7100d99360: makes an Unk_23ed440 step, and gives it 1 (`flag`) or 2,
 // and field_98.

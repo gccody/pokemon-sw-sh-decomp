@@ -94,8 +94,11 @@ PKMN_OFFSET_ASSERT(Unk_d623c0_Local60_18, field_48, 0x48);
 Unk_239a418_Type* Unk_d626f0();
 void Unk_794040(void*, void*);
 
+// Its first argument is never set by its callers: an empty class by value.
+class Unk_d623c0_Tag {};
+
 // 0x7100d623c0
-void Unk_d623c0(void* a0, void* a1) {
+void Unk_d623c0(Unk_d623c0_Tag, void* a1) {
     Unk_d623c0_Arg1* p1_ = static_cast<Unk_d623c0_Arg1*>(a1);
     if (p1_->field_8 == nullptr) {
         return;
