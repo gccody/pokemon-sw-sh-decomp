@@ -124,7 +124,7 @@ public:
     common::Unk_165bb20_result WaitLeaveMesh();
     common::Unk_165bb20_result CompleteProcess();
     void Unk_1729140(u32 state);  // sets the session's host migration state
-    void Unk_1729160(u32 state, u32 value, const Unk_165e060& result);
+    void Unk_1729160(u32 state, u32 value, Unk_165e060 result);
 
     Unk_1655080* m_Context;
     u32 field_60;  // the state

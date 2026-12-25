@@ -439,8 +439,8 @@ Unk_245f3e8::Unk_245f3e8() : nn::pia::common::StepSequenceJob() {
 }
 
 // 0x7101724c80
-void Unk_1724c80(u64, u32 a1, u32 a2, void* a3) {
-    Unk_172c670(static_cast<Unk_27fc0a8_type*>(Unk_27fc0a8), a1, a2, *static_cast<nn::pia::Unk_165e060*>(a3));
+void Unk_1724c80(u64, u32 a1, u32 a2, nn::pia::Unk_165e060 a3) {
+    Unk_172c670(static_cast<Unk_27fc0a8_type*>(Unk_27fc0a8), a1, a2, a3);
 }
 
 // 0x7101724ce0
