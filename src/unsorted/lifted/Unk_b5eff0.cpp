@@ -1629,7 +1629,8 @@ void Unk_b6c990(void*);
 void Unk_b6cb10(void*);
 void Unk_5cf8d0(nn::os::LightEventType*);
 bool Unk_b659b0(u64, void*);
-void Unk_b60780(void*, bool, void*, u32);
+class Unk_239a418_Handle;
+void Unk_b60780(void*, bool, const Unk_239a418_Ref<Unk_239a418_Handle>&, u32);
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_611220_call(Unk_611220*);
 extern Unk_27d87c0_Data Unk_27d87c0 __attribute__((visibility("hidden")));
@@ -2234,7 +2235,9 @@ void Unk_b63b30(u64 a0, u64 a1, u32 a2) {
                     } else {
                         p3 = r1;
                     }
-                    Unk_b60780(reinterpret_cast<void*>(a0), false, &l1, p3->field_70);
+                    Unk_b60780(reinterpret_cast<void*>(a0), false,
+                               *reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>*>(&l1),
+                               p3->field_70);
                     if (p3 != nullptr) {
                         reinterpret_cast<Unk_27d85b8_Object_48*>(&p3->field_48)->vf3();
                     }
