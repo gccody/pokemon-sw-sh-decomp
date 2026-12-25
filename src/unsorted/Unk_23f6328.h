@@ -26,6 +26,7 @@ public:
 // operator delete) are emitted with its vtable wherever it's destroyed.
 class Unk_236d3f8 {
 public:
+    Unk_236d3f8();
     virtual ~Unk_236d3f8() {}
 
     u64 field_8;

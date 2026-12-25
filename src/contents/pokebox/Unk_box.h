@@ -15,6 +15,7 @@ bool Unk_aab8b0_getField60c(const Unk_aab8b0* self);
 struct Unk_aa89f0;
 void Unk_aa89f0_call(const Unk_aa89f0* self);
 struct Unk_aa3130;
+void Unk_aa3140(u64 self);
 u32 Unk_aa3130_call(const Unk_aa3130* self);
 struct Unk_aa6650;
 bool Unk_aa6650_check(const Unk_aa6650* self);
@@ -70,7 +71,6 @@ public:
     bool Unk_aa9920();
     bool Unk_aa9ba0(u32* state);
     void* Unk_aab510();
-    void Unk_aa3140();
     void Unk_aa4680(u32 arg1, u32 arg2);
     bool Unk_aa6570();
     void Unk_aa6660();
@@ -113,6 +113,7 @@ public:
     u32 Unk_CallAa3130() const {
         return Unk_aa3130_call(reinterpret_cast<const Unk_aa3130*>(this));
     }
+    void Unk_CallAa3140() { Unk_aa3140(reinterpret_cast<u64>(this)); }
     bool Unk_CheckAa6650() const {
         return Unk_aa6650_check(reinterpret_cast<const Unk_aa6650*>(this));
     }

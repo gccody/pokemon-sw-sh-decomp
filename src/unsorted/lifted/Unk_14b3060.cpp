@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "unsorted/Unk_1106320.h"
 
 struct Unk_1106200;
 struct Unk_1106200_arg1;
@@ -929,11 +930,6 @@ struct Unk_14bd810_Self_68 {
 PKMN_OFFSET_ASSERT(Unk_14bd810_Self_68, field_170, 0x170);
 PKMN_OFFSET_ASSERT(Unk_14bd810_Self_68, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_14bd810_Self_68, field_190, 0x190);
-struct Unk_14bd810_S0 {
-    Unk_14bd810_S0() {}
-    Unk_14bd810_S0(const Unk_14bd810_S0&);
-    u8 _0[0x10];
-};
 Unk_685250_Result* Unk_685250_call(const Unk_685250*, u64);
 void Unk_6855a0(void*, u32, const char*, bool);
 void* Unk_685360(void*, const char*);
@@ -958,7 +954,6 @@ void Unk_14ba820(void*, void*, u32, u32, u32, void*);
 void Unk_14bcb60(void*, void*, void*);
 void Unk_14ba4c0(void*);
 void Unk_14bd130(void*, void*, void*);
-Unk_14bd810_S0 Unk_1106f30(const void*, u64);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
 void Unk_14bdd60(void*, void*);
 extern u8 Unk_27f1548 __attribute__((visibility("hidden")));
@@ -1514,8 +1509,8 @@ void Unk_14bcfa0(void* a0) {
 }
 
 // 0x71014bcfd0
-Unk_14bcfd0_Local70_20* Unk_14bcfd0(void* a0, void* a1) {
-    Unk_14bcfd0_Arg1* p1_ = static_cast<Unk_14bcfd0_Arg1*>(a1);
+Unk_14bcfd0_Local70_20* Unk_14bcfd0(void* a0, Unk_11069b0_String a1) {
+    Unk_14bcfd0_Arg1* p1_ = reinterpret_cast<Unk_14bcfd0_Arg1*>(&a1);
     Unk_14bcfd0_Local70 l0;
     l0.field_0 = nullptr;
     l0.field_8 = 0xcbf29ce484222645;
@@ -1672,7 +1667,7 @@ bool Unk_14bd810(void* a0) {
     if (p0->field_170 == 0) {
         return false;
     }
-    Unk_14bd810_S0 l0 = Unk_1106f30(static_cast<const void*>(p0->field_190), p0->field_180);
+    Unk_1106320_Node l0 = Unk_1106f30(static_cast<const void*>(p0->field_190), p0->field_180);
     Unk_1106200_set(reinterpret_cast<Unk_1106200*>(self->field_170),
                     reinterpret_cast<const Unk_1106200_arg1*>(&l0));
     return true;

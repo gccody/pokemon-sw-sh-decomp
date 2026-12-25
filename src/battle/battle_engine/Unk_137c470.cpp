@@ -146,10 +146,15 @@ void Unk_2432c78::Unk_137c9c0(s32 index, u32 bit, bool value) {
         bits = old & ~mask;
 }
 
+static void Unk_BitOn(u8& bits, u32 bit) {
+    bits |= 1 << bit;
+}
+
+static void Unk_BitOff(u8& bits, u32 bit) {
+    bits &= ~(1 << bit);
+}
+
 // 0x710137ca10
-// NON_MATCHING: the original sets the bit with a branch on `value` (tbz,
-// orr/bic), not the csel the inlined 0x710137c9c0 gives (and that 0x710137c9c0
-// itself has); an inline copy of the set code gives the csel too.
 void Unk_2432c78::Unk_137ca10(s32 index, const u64& key, bool value) {
     if (field_60 == nullptr)
         return;
@@ -157,7 +162,13 @@ void Unk_2432c78::Unk_137ca10(s32 index, const u64& key, bool value) {
     Unk_b751c0_Out out;
     if (!Unk_b751c0(field_60, kind, index, key, &out))
         return;
-    Unk_137c9c0(index, out.field_8, value);
+    u32 bit = out.field_8;
+    if (index < 0 || index >= 15 || bit >= 1024)
+        return;
+    if (value)
+        Unk_BitOn(field_68.field_0[index][bit / 8], bit % 8);
+    else
+        Unk_BitOff(field_68.field_0[index][bit / 8], bit % 8);
 }
 
 // 0x710137cb30: whether a bit of the second table is on (it's kept inverted).
@@ -178,6 +189,23 @@ void Unk_2432c78::Unk_137cb80(s32 index, u32 bit, bool value) {
     u64 old = bits;
     u8 mask = 1 << (bit % 8);
     bits = value ? old & ~mask : old | mask;
+}
+
+// 0x710137cbd0
+void Unk_2432c78::Unk_137cbd0(s32 index, const u64& key, bool value) {
+    if (field_60 == nullptr)
+        return;
+    u8 kind = Unk_Kind();
+    Unk_b751c0_Out out;
+    if (!Unk_b751c0(field_60, kind, index, key, &out))
+        return;
+    u32 bit = out.field_8;
+    if (index < 0 || index >= 15 || bit >= 1024)
+        return;
+    if (value)
+        Unk_BitOff(field_68.field_780[index][bit / 8], bit % 8);
+    else
+        Unk_BitOn(field_68.field_780[index][bit / 8], bit % 8);
 }
 
 // 0x7100b4b920, 0x7100b4bf50 (D0), 0x7100b4bed0 and 0x7100b4bfd0 (thunks)
