@@ -246,7 +246,8 @@ void Unk_1350360(u64, u32, u32, void*);
 void Unk_1353110(void*, u32, u32);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_13547b0(void*, u32);
-void Unk_aa6ac0(void*, u32);
+struct Unk_23c81e8;
+void Unk_aa6ac0(Unk_23c81e8*, u32);
 void Unk_aa75c0(void*, u32, bool);
 void Unk_aa76e0(u64, bool);
 void Unk_aa7810(void*, bool);
@@ -570,7 +571,7 @@ void Unk_aa90a0(void* a0) {
     if (Unk_13533f0(p1) != 0) {
         u32 v11 = 0;
         do {
-            Unk_aa6ac0(self, v11);
+            Unk_aa6ac0(reinterpret_cast<Unk_23c81e8*>(self), v11);
             u32 v12 = v11 + 1;
             v11 = v12;
         } while (v11 < Unk_13533f0(p1));

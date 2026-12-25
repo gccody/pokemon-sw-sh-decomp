@@ -1587,7 +1587,7 @@ void Unk_b47a50_call(const Unk_b47a50*, bool, u64, u64, u64, bool);
 void Unk_b47a80_call(const Unk_b47a80*);
 void Unk_b47ac0(void*);
 void Unk_b47fd0(void*, void*);
-Unk_984ba0_Localb8 Unk_9849d0(void*, void*, u32);
+Unk_984ba0_Localb8 Unk_9849d0(Unk_23c4ef0_Poke*, Unk_5cfaf0_Name const&, u32);
 void Unk_981f30(void*, void*, void*);
 void Unk_981ff0(void*, void*, u64);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
@@ -2268,7 +2268,9 @@ void Unk_984ba0(Unk_23c4ef0_Poke* a0,
     if (self->field_4c0 != 2) {
         return;
     }
-    Unk_984ba0_Localb8 l0 = Unk_9849d0(self, const_cast<Unk_5cfaf0_Name*>(&a2), a3);
+    Unk_984ba0_Localb8 l0 = Unk_9849d0(
+        reinterpret_cast<Unk_23c4ef0_Poke*>(self),
+        *reinterpret_cast<const Unk_5cfaf0_Name*>(const_cast<Unk_5cfaf0_Name*>(&a2)), a3);
     Unk_984ba0_Locald8 l1;
     if (l0.field_60 != 0) {
         u64 v0 = Unk_Hash(reinterpret_cast<const char*>(l0.field_40));
