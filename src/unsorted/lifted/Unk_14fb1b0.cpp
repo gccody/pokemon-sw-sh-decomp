@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_239a418_Allocator;
 struct Unk_14fb1b0_Table;
@@ -55,7 +55,8 @@ struct Unk_14f0cb0_Self_698 {
 PKMN_OFFSET_ASSERT(Unk_14f0cb0_Self_698, field_1a0, 0x1a0);
 PKMN_OFFSET_ASSERT(Unk_14f0cb0_Self_698, field_1a4, 0x1a4);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_2445a38 {
     u64 _0[0x9];
