@@ -44,12 +44,16 @@ struct Unk_1679120_Return {
     Unk_1679120_Return() {}
     Unk_1679120_Return(const Unk_1679120_Return&);
 };
+namespace nn { namespace pia { namespace lan {
+struct LanSessionInfoPrivate {
+    Unk_1678cc0_Return vf14(u8*, u32*, u32);
+    Unk_1679120_Return vf15(const u8*, u32);
+};
+} } }
 void Unk_1672890_call(const Unk_1672890*, u32);
 void Unk_16728a0(void*);
 Unk_1664360_Return Unk_1664290(void*, void*, u32, void*);
 void Unk_1749d80_get(const Unk_1749d80*);
-Unk_1678cc0_Return Unk_1678710(void*, void*, void*, u32);
-Unk_1679120_Return Unk_1678cd0(void*, void*, u32);
 
 // 0x710165c5f0
 void Unk_165c5f0(void* a0) {
@@ -122,12 +126,12 @@ void Unk_16786f0(void* a0, void* a1) {
 
 // 0x7101678cc0
 Unk_1678cc0_Return Unk_1678cc0(u64 a0, void* a1, void* a2, u32 a3) {
-    return Unk_1678710(reinterpret_cast<void*>(a0 - 8), a1, a2, a3);
+    return reinterpret_cast<nn::pia::lan::LanSessionInfoPrivate*>(a0 - 8)->vf14(static_cast<u8*>(a1), static_cast<u32*>(a2), a3);
 }
 
 // 0x7101679120
 Unk_1679120_Return Unk_1679120(u64 a0, void* a1, u32 a2) {
-    return Unk_1678cd0(reinterpret_cast<void*>(a0 - 8), a1, a2);
+    return reinterpret_cast<nn::pia::lan::LanSessionInfoPrivate*>(a0 - 8)->vf15(static_cast<const u8*>(a1), a2);
 }
 
 // 0x710167ace0
