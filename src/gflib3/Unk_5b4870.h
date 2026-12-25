@@ -39,12 +39,18 @@ PKMN_SIZE_ASSERT(Unk_5b57a0, 0x150);
 
 // A handle to a motion object (as src/unsorted/Unk_5b89b0.cpp's; its
 // constructor, 0x71005b9120, is out of line).
+struct Unk_5b9120;
+void Unk_5b9120_setField0(Unk_5b9120* self, u64 value);
+
 struct Unk_5b9120 {
+    Unk_5b9120() = default;
+    explicit Unk_5b9120(Unk_5b57a0* motion) {
+        Unk_5b9120_setField0(this, reinterpret_cast<u64>(motion));
+    }
+
     u64 field_0;
 };
 PKMN_SIZE_ASSERT(Unk_5b9120, 0x8);
-
-void Unk_5b9120_setField0(Unk_5b9120* self, u64 value);
 
 // A callable, 0x80 bytes (Unk_2398af8_Callable's shape, src/gflib3/
 // Unk_5b2810.h): four functions, then the storage. The first calls it, with
