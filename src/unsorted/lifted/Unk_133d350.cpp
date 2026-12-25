@@ -569,7 +569,8 @@ bool Unk_762d50_call(const Unk_762d50*);
 bool Unk_767950(void*, u32);
 extern u32 Unk_2771620;
 void Unk_762d40_call(const Unk_762d40*);
-void Unk_1352380(void*);
+struct Unk_1352380_Self;
+void Unk_1352380(Unk_1352380_Self*);
 void Unk_67c120(u64, u64, u32);
 u32 Unk_7c2280();
 u32 Unk_7c2af0(u8, bool);
@@ -971,7 +972,7 @@ void Unk_13506d0(u64 a0, u32 a1, u32 a2, void* a3) {
 // 0x7101352340
 void Unk_1352340(void* a0) {
     Unk_1352340_Self* self = static_cast<Unk_1352340_Self*>(a0);
-    Unk_1352380(self);
+    Unk_1352380(reinterpret_cast<Unk_1352380_Self*>(self));
     self->field_56c = 0x800;
     self->field_56e = false;
     self->vf9();

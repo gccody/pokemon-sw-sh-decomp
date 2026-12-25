@@ -131,8 +131,8 @@ public:
     }
 
     u64 field_8;
-    // whether a job runs (volatile: 0x71015cd070 loads it and drops the value)
-    volatile bool field_10;
+    // whether a job runs
+    bool field_10;
     SchedulerWorkerThread* m_worker;
     Unk_15bbdb0 m_condition;
     NonReentrantableForcedCriticalSection m_waitLock;

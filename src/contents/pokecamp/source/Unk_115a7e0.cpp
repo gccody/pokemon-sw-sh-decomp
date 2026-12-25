@@ -24,16 +24,14 @@ void Unk_1136f70(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_239a418>& obj
 struct Unk_241b378;
 Unk_241b378* Unk_115ea70(void* self, void* allocator, void* owner, void* object);
 
-// What the list's references are to: the objects' handles.
-struct Unk_115eba0 : Unk_239a418 {};
-
 struct Unk_115a7e0_Self {
     u8 _0[0x8];
     Unk_239a418_Allocator* field_8;
     u8 _10[0x58];
     Unk_239a418_Ref<Unk_239a418_Handle> field_68;
     u8 _70[0x2d0];
-    std::vector<Unk_239a418_Ref2<Unk_115eba0>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_115eba0>>>
+    std::vector<Unk_239a418_Ref2<Unk_239a418_Handle>,
+                Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_239a418_Handle>>>
         field_340;
 };
 PKMN_OFFSET_ASSERT(Unk_115a7e0_Self, field_68, 0x68);
@@ -42,15 +40,15 @@ PKMN_OFFSET_ASSERT(Unk_115a7e0_Self, field_340, 0x340);
 namespace {
 
 // Whether the object of a handle is gone.
-inline bool Unk_IsGone(const Unk_239a418_Ref2<Unk_115eba0>& handle) {
-    return handle.m_ptr == nullptr || reinterpret_cast<const Unk_239a418_Handle*>(handle.m_ptr)
-                                              ->field_54.load(std::memory_order_acquire) == 0;
+inline bool Unk_IsGone(const Unk_239a418_Ref2<Unk_239a418_Handle>& handle) {
+    return handle.m_ptr == nullptr || handle.m_ptr->field_54.load(std::memory_order_acquire) == 0;
 }
 
 // A handle, as the list keeps it.
-inline Unk_239a418_Ref2<Unk_115eba0> Unk_Entry(Unk_239a418_Ref<Unk_239a418_Handle>&& handle) {
-    Unk_239a418_Ref2<Unk_115eba0> result;
-    result.m_ptr = reinterpret_cast<Unk_115eba0*>(handle.Release());
+inline Unk_239a418_Ref2<Unk_239a418_Handle> Unk_Entry(
+    Unk_239a418_Ref<Unk_239a418_Handle>&& handle) {
+    Unk_239a418_Ref2<Unk_239a418_Handle> result;
+    result.m_ptr = handle.Release();
     return result;
 }
 
@@ -75,7 +73,7 @@ void Unk_115a7e0(void* camp, Unk_239a418_Ref<Unk_239a418> object) {
     auto& list = self->field_340;
     for (auto& handle : list) {
         if (Unk_IsGone(handle)) {
-            Unk_239a418_Ref2<Unk_115eba0> last = list.back();
+            Unk_239a418_Ref2<Unk_239a418_Handle> last = list.back();
             list.back() = handle;
             handle = last;
         }

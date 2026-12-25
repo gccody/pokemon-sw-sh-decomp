@@ -29,8 +29,8 @@ public:
     size_t m_stackSize;
     bool m_isStarted;
     bool field_51;
-    // Set by the thread (volatile: 0x71015ba7a0 loads it twice with nothing between).
-    volatile bool m_hasEnded;
+    // Set by the thread.
+    bool m_hasEnded;
     s32 field_54;  // the core (0x80000000: the default one)
 };
 PKMN_OFFSET_ASSERT(ObjectThreadRoot, m_data, 0x30);

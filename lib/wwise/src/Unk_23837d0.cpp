@@ -613,15 +613,6 @@ u32 Unk_3b8370(Unk_23837d0* self, Unk_Array<u32>* list, u32 id) {
     return 1;
 }
 
-u32 Unk_388140(Unk_23837d0* self);
-
-// 0x71003baa40
-u32 Unk_3baa40(Unk_23837d0* self) {
-    if (self->field_9c_29)
-        return 1;
-    return Unk_388140(self);
-}
-
 // The class's vtable is data here: five vptrs point into it (a vptr is an
 // address point, two words into its part).
 extern void* Unk_23837d0_Vtable[];

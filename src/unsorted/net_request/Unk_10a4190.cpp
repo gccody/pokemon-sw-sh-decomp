@@ -68,7 +68,8 @@ public:
 PKMN_SIZE_ASSERT(Unk_2410b48, 0x60);
 
 // Sets the string of a key to a number.
-void Unk_15a2b30(void* request, u8 key, u32 value);
+struct Unk_15a2b30_Self;
+void Unk_15a2b30(Unk_15a2b30_Self* request, u8 key, u32 value);
 
 enum Unk_10a5640_T : u32 {};
 void Unk_10a46c0(void* request, void* kinds);
@@ -252,17 +253,23 @@ bool Unk_2410ad8::vf2() {
             Unk_2410b48 request;
             request.field_40 = owner.m_ptr->field_68;
             if (owner.m_ptr->field_6c.m_engaged)
-                Unk_15a2b30(&request, 0, owner.m_ptr->field_6c.m_value);
+                Unk_15a2b30(reinterpret_cast<Unk_15a2b30_Self*>(&request), 0,
+                            owner.m_ptr->field_6c.m_value);
             if (owner.m_ptr->field_74.m_engaged)
-                Unk_15a2b30(&request, 1, owner.m_ptr->field_74.m_value);
+                Unk_15a2b30(reinterpret_cast<Unk_15a2b30_Self*>(&request), 1,
+                            owner.m_ptr->field_74.m_value);
             if (owner.m_ptr->field_7c.m_engaged)
-                Unk_15a2b30(&request, 2, owner.m_ptr->field_7c.m_value);
+                Unk_15a2b30(reinterpret_cast<Unk_15a2b30_Self*>(&request), 2,
+                            owner.m_ptr->field_7c.m_value);
             if (owner.m_ptr->field_84.m_engaged)
-                Unk_15a2b30(&request, 3, owner.m_ptr->field_84.m_value);
+                Unk_15a2b30(reinterpret_cast<Unk_15a2b30_Self*>(&request), 3,
+                            owner.m_ptr->field_84.m_value);
             if (owner.m_ptr->field_8c.m_engaged)
-                Unk_15a2b30(&request, 4, owner.m_ptr->field_8c.m_value);
+                Unk_15a2b30(reinterpret_cast<Unk_15a2b30_Self*>(&request), 4,
+                            owner.m_ptr->field_8c.m_value);
             if (owner.m_ptr->field_94.m_engaged)
-                Unk_15a2b30(&request, 5, owner.m_ptr->field_94.m_value);
+                Unk_15a2b30(reinterpret_cast<Unk_15a2b30_Self*>(&request), 5,
+                            owner.m_ptr->field_94.m_value);
             request.field_10 = Unk_2410b88(owner.m_ptr->field_9c, owner.m_ptr->field_a0);
             Unk_NexVector<Unk_10a5640_T> kinds;
             if (owner.m_ptr->field_68 == 1)
