@@ -6,6 +6,7 @@
 #include <new>
 
 struct Unk_17e9010_Result;
+struct Unk_239a418;
 struct Unk_239a418_Allocator;
 struct Unk_762930;
 struct Unk_762fd0;
@@ -147,7 +148,7 @@ struct Unk_24ba4e0_Data_0_1e8 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1e8, field_48, 0x48);
 extern u32 Unk_2771620;
 void Unk_13038a0(void*, void*);
-u32 Unk_13000b0(u64, void*, u32, u32);
+u32 Unk_13000b0(u64, Unk_239a418_Ref<Unk_239a418>, u32, u32);
 void Unk_769380_call(void*);
 void Unk_7628f0(void*);
 void Unk_76f6c0(void*, void*);
@@ -189,8 +190,8 @@ Unk_1045110_Return Unk_1045110(u64, void* a1, void* a2, void* a3, u32 a4, void* 
     Unk_239a418_Ref<Unk_2432ae0> p1(
         reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8));
     Unk_13038a0(*p3_, p0.m_ptr);
-    u32 r0 =
-        Unk_13000b0(reinterpret_cast<u64>(p1_), Unk_ByValue(Unk_239a418_Ref<void>(*p3_)), a4, 0);
+    u32 r0 = Unk_13000b0(reinterpret_cast<u64>(p1_),
+                         Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p3_)), a4, 0);
     if (p5_ != nullptr) {
         p5_->field_4 = r0;
         p5_->field_0 = 1;
@@ -218,8 +219,9 @@ Unk_1045110_Return Unk_1045110(u64, void* a1, void* a2, void* a3, u32 a4, void* 
     *reinterpret_cast<u64*>(&l0) = 0;
     if (Unk_767eb0(r1, *p2_, &l1, &l0)) {
         Unk_767f90(r1, l1, l0.field_0);
-        u32 r2 = Unk_13000b0(reinterpret_cast<u64>(p1_),
-                             Unk_ByValue(Unk_239a418_Ref<Unk_23a7aa8>(r1)), a4, 0);
+        u32 r2 =
+            Unk_13000b0(reinterpret_cast<u64>(p1_),
+                        Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(r1)), a4, 0);
         if (p5_ != nullptr) {
             p5_->field_c = r2;
             p5_->field_8 = 1;

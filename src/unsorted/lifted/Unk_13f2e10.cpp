@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_239a418;
 struct Unk_239a418_Allocator;
 struct Unk_66efd0;
 template <typename>
@@ -140,7 +141,7 @@ struct Unk_24ba4e0_Data_0_288 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_288, field_48, 0x48);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba560_Data_0* Unk_24ba560;
-void Unk_13000b0(u64, void*, u32, u32);
+u32 Unk_13000b0(u64, Unk_239a418_Ref<Unk_239a418>, u32, u32);
 Unk_13f37e0_Self_84_380* Unk_13f6eb0(void*, void*, void*, void*, void*);
 void Unk_66efd0_update(Unk_66efd0*, u32);
 bool Unk_1345bd0(u64, u32);
@@ -209,7 +210,8 @@ bool Unk_13f37e0(void* a0, void* a1) {
         void* l2;
         u32 l3;
         Unk_239a418_Ref<void> l0 = p1->Unk_134ae00(static_cast<Unk_239a418_Allocator*>(p0), v0);
-        Unk_13000b0(reinterpret_cast<u64>(p0), Unk_ByValue(Unk_239a418_Ref<void>(l0.m_ptr)), 9, 0);
+        Unk_13000b0(reinterpret_cast<u64>(p0),
+                    Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(l0.m_ptr)), 9, 0);
         Unk_13f37e0_Self_84* p2 =
             *reinterpret_cast<Unk_13f37e0_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
         Unk_239a418_Ref<void> l1((l0.m_ptr));

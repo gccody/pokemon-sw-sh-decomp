@@ -235,7 +235,7 @@ struct Unk_24ba4e0_Data_0_1b8 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1b8, field_48, 0x48);
 Unk_f5bfd0_Local38 Unk_10198b0(void*, void*, u64);
-u32 Unk_13000b0(u64, void*, u32, u32);
+u32 Unk_13000b0(u64, Unk_239a418_Ref<Unk_239a418>, u32, u32);
 u32 Unk_763380(void*, u32);
 namespace nn {
 namespace os {
@@ -271,8 +271,9 @@ bool Unk_f5bfd0(void* a0) {
         if (p2 != nullptr) {
             u32 r0;
             {
-                Unk_239a418_Ref<void> l1((p2));
-                r0 = Unk_13000b0(reinterpret_cast<u64>(p1), &l1, 2, Unk_763380(l0.field_0, 7));
+                r0 = Unk_13000b0(reinterpret_cast<u64>(p1),
+                                 Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p2)),
+                                 2, Unk_763380(l0.field_0, 7));
             }
             bool v1;
             if (r0 == 0 || self->field_b8->field_41d == 0) {
