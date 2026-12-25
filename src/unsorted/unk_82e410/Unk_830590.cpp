@@ -75,7 +75,7 @@ void Unk_8306f0(Unk_23acff8* self, void* object, Unk_830590_Value* value, Unk_83
     a.field_0 = object;
     a.field_8 = &block;
     a.field_10 = value;
-    a.field_18 = info;
+    a.field_18 = reinterpret_cast<const Unk_813270*>(info);
     Unk_8308b0(Unk_7e0080_Get1b60(Unk_23acc98_Holder(self)), done, a);
     Unk_812570(Unk_23acc98_Field20(self),
                Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object)), value->field_0);

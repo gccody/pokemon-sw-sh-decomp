@@ -541,7 +541,10 @@ void Unk_808eb0(Unk_804630_Flow* self, const Unk_7ee6b0* poke, bool arg2) {
 }
 
 // 0x7100808f20
-void Unk_808f20(Unk_804630_Flow* self, const Unk_7ee6b0* poke, const Unk_7ee6b0*, const u32* move) {
+void Unk_808f20(Unk_804630_Flow* self,
+                const Unk_7ee6b0* poke,
+                const Unk_813270* /*targets*/,
+                const u32* move) {
     Unk_7e94d0(self->field_10);
     Unk_7e9610(self->field_10, 3, Unk_7ee6b0_getField7d(poke));
     Unk_7e9610(self->field_10, 0x12, *move);

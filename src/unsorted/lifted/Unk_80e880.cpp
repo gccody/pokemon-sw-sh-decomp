@@ -15,7 +15,7 @@ void Unk_816320(u64, u16, ...);
 void Unk_8150c0(u64, u32, ...);
 
 // 0x710080e880
-void Unk_80e880(void* a0, void* a1) {
+void Unk_80e880(void* a0, void* a1, u32 /*move*/) {
     Unk_80e880_Self* self = static_cast<Unk_80e880_Self*>(a0);
     u32 r0 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(a1));
     u8 r1 = Unk_7cb490(static_cast<u8>(r0));
