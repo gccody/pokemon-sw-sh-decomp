@@ -14,11 +14,19 @@
 struct Unk_ccb8c0_Field78;
 struct Unk_Table;
 
+// What an object keeps of its owner's field_78: its first two members.
+struct Unk_23dc940_Owner {
+    void* field_0;
+    void* field_8;
+};
+
 // A member of Unk_23dc940 (vtable 0x71023c1a48): a vector of references. Its
 // destructor is inline: its D2 (0x7100978e00) and D0 (0x7100978eb0) are
 // emitted with its vtable wherever Unk_23dc940's destructor is.
 class Unk_23c1a48 {
 public:
+    // Its memory comes from the allocator, for 32 at first.
+    explicit Unk_23c1a48(Unk_239a418_Allocator* allocator);
     virtual ~Unk_23c1a48() {}
 
     std::vector<Unk_239a418_Ref<Unk_239a418>, Unk_23c1a68_Allocator<Unk_239a418_Ref<Unk_239a418>>>
@@ -30,6 +38,7 @@ static_assert(sizeof(Unk_23c1a48) == 0x38, "Unk_23c1a48");
 // (0x71005c6850, empty; its constructor is 0x71005c6830).
 class Unk_2399140 {
 public:
+    Unk_2399140();
     virtual ~Unk_2399140();
     virtual void vf2();
     virtual void vf3();
@@ -74,7 +83,7 @@ public:
         return &type;
     }
 
-    // 0x7100c622f0 (not decompiled): reads the table too.
+    // 0x7100c622f0 (src/unsorted/Unk_c622f0.cpp): reads the table too.
     Unk_23dc940(Unk_239a418_Allocator* allocator,
                 Unk_ccb8c0_Field78& field_78,
                 const Unk_Table* table);
@@ -138,16 +147,13 @@ public:
     virtual u32 vf46() { return 0; }
 
     u64 field_188;
-    u64 field_190;
-    u64 field_198;
+    Unk_23dc940_Owner field_190;
     u64 field_1a0;
     u64 field_1a8;
-    u64 field_1b0;
-    u64 field_1b8;
-    u64 field_1c0;
-    u64 field_1c8;
-    u64 field_1d0;
-    u64 field_1d8;
+    // From its table: its scale, its rotation (in degrees) and its position.
+    Unk_23c1a68_Vec field_1b0;
+    Unk_23c1a68_Vec field_1c0;
+    Unk_23c1a68_Vec field_1d0;
     u8 field_1e0;
     u8 field_1e1;
     u8 field_1e2;
@@ -182,7 +188,7 @@ public:
     u64 field_350;
     u64 field_358;
     f32 field_360;
-    u32 field_364;
+    f32 field_364;
     u32 field_368;
     u32 field_36c;
     u32 field_370;
