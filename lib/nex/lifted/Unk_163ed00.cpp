@@ -44,37 +44,12 @@ struct Unk_163ed00_S0 {
     Unk_163ed00_S1* field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_163ed00_S0, field_10, 0x10);
-struct Unk_163f9c0_S3 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual u64 vf4();
-};
-struct Unk_163f9c0_S1;
-struct Unk_163f9c0_S0 {
-    u64 _0[0x2];
-    Unk_163f9c0_S1* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_163f9c0_S0, field_10, 0x10);
-struct Unk_163f9c0_S2 {
-    u64 _0[0xf];
-    u64 field_78;
-};
-PKMN_OFFSET_ASSERT(Unk_163f9c0_S2, field_78, 0x78);
-struct Unk_163f9c0_S1 {
-    u64 _0[0x2];
-    Unk_163f9c0_S2* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_163f9c0_S1, field_10, 0x10);
 void Unk_164b920(void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
-void Unk_15ca030(void*, u64, void*, bool);
-void Unk_163fab0() __attribute__((visibility("hidden")));
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
     u8* slot = reinterpret_cast<u8*>(&Unk_27f3770) + N;
@@ -130,26 +105,4 @@ Unk_163ed00_Self_c0* Unk_163ed00(void* a0) {
     }
     self->field_c0 = nullptr;
     return p4;
-}
-
-// 0x710163f9c0
-u64 Unk_163f9c0(void*, void* a1, u64 a2) {
-    u64 l0;
-    l0 = a2;
-    Unk_15ca030(a1, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_163fab0)), &l0, false);
-    Unk_163f9c0_S0* p0 = Unk_GetInstance<Unk_163f9c0_S0, 0x28>();
-    Unk_163f9c0_S2* p3;
-    if (p0 != nullptr) {
-        Unk_163f9c0_S1* p1 = p0->field_10;
-        if (p1 != nullptr) {
-            Unk_163f9c0_S2* p2 = p1->field_10;
-            p3 = p2;
-        } else {
-            p3 = nullptr;
-        }
-    } else {
-        p3 = nullptr;
-    }
-    reinterpret_cast<Unk_163f9c0_S3*>(&p3->field_78)->vf2();
-    return reinterpret_cast<Unk_163f9c0_S3*>(&p3->field_78)->vf4();
 }

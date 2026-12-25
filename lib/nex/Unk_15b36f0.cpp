@@ -26,6 +26,11 @@ Unk_15b2f20* Unk_15b3510(const Unk_244e758* self) {
     return new Unk_244e758;
 }
 
+// 0x71015b3280
+Unk_15b2f20* Unk_15b3280(const Unk_244e598* self) {
+    return new Unk_244e6e8("DynamicGathering");
+}
+
 // 0x71015b3830
 void Unk_15b3830(Unk_15b2f20* self) {
     self->field_c = 0;

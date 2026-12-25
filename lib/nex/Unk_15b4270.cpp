@@ -40,14 +40,6 @@ nn::nex::ClientProtocol* Unk_15b4320(nn::nex::ClientProtocol* self) {
     return client;
 }
 
-// Vtable 0x710244e6f8 (9 slots), derived from "DynamicGathering": its type
-// name is a String member.
-class Unk_244e6e8 : public Unk_244e598 {
-public:
-    nn::nex::String field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_244e6e8, field_a0, 0xa0);
-
 // 0x71015b4490
 nn::nex::String Unk_15b4490(const Unk_244e6e8* self) {
     nn::nex::String name;

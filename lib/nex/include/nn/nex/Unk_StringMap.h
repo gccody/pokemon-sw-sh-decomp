@@ -1,9 +1,9 @@
 #pragma once
 // NEX's maps from strings: libc++'s std::map with NEX's allocator. The value
 // types are read off their nodes.
-#include <map>
 #include <nn/nex/MemAllocator.h>
 #include <nn/nex/String.h>
+#include <map>
 
 // 0x71015bc650: the strings' order.
 bool Unk_15bc650(void* a, void* b);
@@ -24,11 +24,43 @@ void Unk_15beca0_set(Unk_15beca0* self);
 void Unk_15becb0_call(Unk_15becb0* self, void* value);
 void Unk_15becc0(void* self, void* value);
 void Unk_15bee80(void* self);
+struct Unk_15beeb0;
+struct Unk_15beec0;
+struct Unk_15bef10;
+struct Unk_15bef20;
+struct Unk_15bf100;
+struct Unk_15bf100_arg1;
+struct Unk_Value;
+void Unk_15beeb0_set(Unk_15beeb0* self, u64 value);
+void Unk_15beec0_set(Unk_15beec0* self, u64 value);
+void Unk_15bef10_set(Unk_15bef10* self, double value);
+void Unk_15bef20_set(Unk_15bef20* self, bool value);
+void Unk_15bef40(Unk_Value* self, const nn::nex::String& text);
+void Unk_15bf100_set(Unk_15bf100* self, const Unk_15bf100_arg1* value);
 
 // A value of one of several types (placeholder name: its constructor's address).
 class Unk_15beca0_Value {
 public:
     Unk_15beca0_Value() { Unk_15beca0_set(reinterpret_cast<Unk_15beca0*>(this)); }
+    explicit Unk_15beca0_Value(s64 value) {
+        Unk_15beeb0_set(reinterpret_cast<Unk_15beeb0*>(this), value);
+    }
+    explicit Unk_15beca0_Value(u64 value) {
+        Unk_15beec0_set(reinterpret_cast<Unk_15beec0*>(this), value);
+    }
+    explicit Unk_15beca0_Value(double value) {
+        Unk_15bef10_set(reinterpret_cast<Unk_15bef10*>(this), value);
+    }
+    explicit Unk_15beca0_Value(bool value) {
+        Unk_15bef20_set(reinterpret_cast<Unk_15bef20*>(this), value);
+    }
+    explicit Unk_15beca0_Value(const nn::nex::String& text) {
+        Unk_15bef40(reinterpret_cast<Unk_Value*>(this), text);
+    }
+    // From a date.
+    explicit Unk_15beca0_Value(const Unk_15bf100_arg1& value) {
+        Unk_15bf100_set(reinterpret_cast<Unk_15bf100*>(this), &value);
+    }
     Unk_15beca0_Value(const Unk_15beca0_Value& other) {
         Unk_15becb0_call(reinterpret_cast<Unk_15becb0*>(this),
                          const_cast<Unk_15beca0_Value*>(&other));
