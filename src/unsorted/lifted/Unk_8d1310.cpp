@@ -5,7 +5,9 @@
 #include <types.h>
 #include <new>
 
+struct Unk_239a418;
 struct Unk_239a418_Allocator;
+struct Unk_23bc530;
 struct Unk_23f4760;
 struct Unk_7847d0;
 struct Unk_8e0670_Owner;
@@ -613,9 +615,9 @@ bool Unk_8dd7a0(void* a0) {
 }
 
 // 0x71008dde50
-void Unk_8dde50(void* a0, void* a1) {
-    Unk_8dde50_Self* self = static_cast<Unk_8dde50_Self*>(a0);
-    Unk_8dde50_Self_10** p1_ = static_cast<Unk_8dde50_Self_10**>(a1);
+void Unk_8dde50(Unk_23bc530* a0, Unk_239a418_Ref<Unk_239a418> a1) {
+    Unk_8dde50_Self* self = reinterpret_cast<Unk_8dde50_Self*>(a0);
+    Unk_8dde50_Self_10** p1_ = reinterpret_cast<Unk_8dde50_Self_10**>(&a1);
     if (self->field_10 != nullptr) {
         return;
     }

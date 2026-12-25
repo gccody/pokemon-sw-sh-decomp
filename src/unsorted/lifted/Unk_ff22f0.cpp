@@ -5,7 +5,6 @@
 #include <types.h>
 #include <new>
 
-struct Unk_1050000_Listener;
 struct Unk_106e2d0;
 struct Unk_1078440;
 struct Unk_239a418_Allocator;
@@ -43,17 +42,24 @@ struct Unk_ff22f0_Self_58_48 {
     virtual void vf2();
     virtual u64 vf3();
 };
-struct Unk_ff22f0_Local40 {
-    Unk_ff22f0_Self_58* field_0;
-    void* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_ff22f0_Local40, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_ff22f0_Local40, field_8, 0x8);
 struct Unk_ff22f0_Self_58 {
     u8 _0[0x48];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ff22f0_Self_58, field_48, 0x48);
+// Passed by value: its destructor lets go of the handle.
+struct Unk_1050000_Listener {
+    Unk_1050000_Listener(Unk_ff22f0_Self_58* handle, void* listener)
+        : field_0(handle), field_8(listener) {}
+    ~Unk_1050000_Listener() {
+        if (field_0 != nullptr) {
+            reinterpret_cast<Unk_ff22f0_Self_58_48*>(&field_0->field_48)->vf3();
+            field_0 = nullptr;
+        }
+    }
+    Unk_ff22f0_Self_58* field_0;
+    void* field_8;
+};
 struct Unk_ff32c0_Local260 {
     u8 _0[0x10];
     u8 field_10;
@@ -167,7 +173,7 @@ struct Unk_ff3390_Self {
 PKMN_OFFSET_ASSERT(Unk_ff3390_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_ff3390_Self, field_180, 0x180);
 u64 Unk_1064d60(void*);
-void Unk_1050000(Unk_240b460*, const Unk_1050000_Listener&);
+void Unk_1050000(Unk_240b460*, Unk_1050000_Listener);
 extern void* Unk_24ba5b8;
 extern void* Unk_27f0358;
 Unk_ff32c0_Local260 Unk_1064a20(void*);
@@ -181,14 +187,14 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 
 // 0x7100ff22f0
-Unk_ff22f0_Self_58* Unk_ff22f0(void* a0, u32 a1) {
+void Unk_ff22f0(void* a0, u32 a1) {
     Unk_ff22f0_Self* self = static_cast<Unk_ff22f0_Self*>(a0);
     self->field_17d = (a1 & 1) != 0;
     self->field_68 = 0x64;
     self->field_70 = 0x200000008;
     self->field_78 = 0xea89;
     self->field_7c = 0x18;
-    u64 r0 = Unk_1064d60(Unk_24ba5b8);
+    Unk_1064d60(Unk_24ba5b8);
     void* p0 = Unk_27f0358;
     if (p0 != nullptr) {
         Unk_ff22f0_Self_58* p1 = self->field_58;
@@ -197,19 +203,8 @@ Unk_ff22f0_Self_58* Unk_ff22f0(void* a0, u32 a1) {
             reinterpret_cast<Unk_ff22f0_Self_58_48*>(&p1->field_48)->vf2();
             reinterpret_cast<Unk_ff22f0_Self_58_48*>(&p1->field_48)->vf3();
         }
-        Unk_ff22f0_Local40 l0;
-        l0.field_0 = p1;
-        l0.field_8 = self->field_60;
-        Unk_1050000(static_cast<Unk_240b460*>(p0), *reinterpret_cast<Unk_1050000_Listener*>(&l0));
-        Unk_ff22f0_Self_58* p2 = l0.field_0;
-        if (p2 != nullptr) {
-            u64 r1 = reinterpret_cast<Unk_ff22f0_Self_58_48*>(&p2->field_48)->vf3();
-            l0.field_0 = nullptr;
-            return reinterpret_cast<Unk_ff22f0_Self_58*>(r1);
-        }
-        return p2;
+        Unk_1050000(static_cast<Unk_240b460*>(p0), Unk_1050000_Listener(p1, self->field_60));
     }
-    return reinterpret_cast<Unk_ff22f0_Self_58*>(r0);
 }
 
 // 0x7100ff32c0

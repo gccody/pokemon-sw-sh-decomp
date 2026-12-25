@@ -4,7 +4,12 @@
 #include <types.h>
 #include <new>
 
-struct Unk_1050000_Listener;
+// Passed by value: its destructor lets go of the handle.
+struct Unk_1050000_Listener {
+    ~Unk_1050000_Listener();
+    void* field_0;
+    void* field_8;
+};
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -1290,10 +1295,9 @@ Unk_104ffc0_Self_70* Unk_104ffc0(void* a0) {
 }
 
 // 0x7101050000
-Unk_1050000_Self_70* Unk_1050000(Unk_240b460* a0, const Unk_1050000_Listener& a1) {
+Unk_1050000_Self_70* Unk_1050000(Unk_240b460* a0, Unk_1050000_Listener a1) {
     Unk_1050000_Self* self = reinterpret_cast<Unk_1050000_Self*>(a0);
-    Unk_1050000_Self_70* p0 =
-        reinterpret_cast<Unk_1050000_Arg1*>(const_cast<Unk_1050000_Listener*>(&a1))->field_0;
+    Unk_1050000_Self_70* p0 = reinterpret_cast<Unk_1050000_Arg1*>(&a1)->field_0;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_1050000_Self_70_48*>(&p0->field_48)->vf2();
     }
@@ -1306,8 +1310,7 @@ Unk_1050000_Self_70* Unk_1050000(Unk_240b460* a0, const Unk_1050000_Listener& a1
     } else {
         p2 = p1;
     }
-    self->field_78 =
-        reinterpret_cast<Unk_1050000_Arg1*>(const_cast<Unk_1050000_Listener*>(&a1))->field_8;
+    self->field_78 = reinterpret_cast<Unk_1050000_Arg1*>(&a1)->field_8;
     return p2;
 }
 
