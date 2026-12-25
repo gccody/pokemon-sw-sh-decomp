@@ -10,6 +10,7 @@
 extern "C" {
 int curl_easy_setopt(void* handle, int option, ...);
 int curl_easy_perform(void* handle);
+int curl_easy_send(void* handle, const void* data, size_t size, size_t* sent);
 int curl_easy_recv(void* handle, void* data, size_t size, size_t* received);
 }
 
@@ -72,6 +73,10 @@ public:
         return curl_easy_recv(m_curl, out, size, read);
     }
 
+    int Unk_Send(const void* data, size_t size, size_t* sent) {
+        return curl_easy_send(m_curl, data, size, sent);
+    }
+
     void* m_curl;
     s32 field_8;
     u64 field_10;
@@ -108,6 +113,11 @@ PKMN_SIZE_ASSERT(Unk_1628a10_Request, 0x438);
 
 class Unk_1628a10_Self {
 public:
+    // 0x71016280c0
+    Unk_1628a10_Self();
+    // 0x7101628340 (its present name is a function's: Unk_1628340)
+    ~Unk_1628a10_Self();
+
     // 0x7101628a10: starts to connect; whether it could.
     bool Unk_1628a10(const nn::nex::String& url, const nn::nex::String& protocol, u32 a3,
                      const Unk_1628a10_Options& options);
@@ -122,15 +132,23 @@ public:
     nn::nex::String field_30;
     Unk_1628e50_Self* field_58;
     Unk_1628a10_Request* field_60;
-    u8 field_68[0x20];
+    void* field_68;  // wslay's context
+    u64 field_70;
+    u64 field_78;
+    u64 field_80;
     u32 field_88;
-    u8 _8c[0x4d];
+    nn::nex::qVector<u8> field_90;
+    nn::nex::qVector<u8> field_a8;  // still to be sent
+    nn::nex::qVector<u8> field_c0;
+    bool field_d8;
     bool field_d9;
     u8 _da[0x6];
     nn::nex::ObjectThread<Unk_1628a10_Self, void*>* field_e0;
-    nn::nex::CriticalSection field_e8;
+    nn::nex::ForcedCriticalSection field_e8;
 };
 PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_d9, 0xd9);
 PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_e8, 0xe8);
+PKMN_SIZE_ASSERT(Unk_1628a10_Self, 0x130);

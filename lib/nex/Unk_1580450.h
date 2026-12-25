@@ -108,6 +108,7 @@ public:
 
     // 0x71015cbfc0
     StepSequenceJob(u32 type, Unk_15c5880_arg arg);
+    explicit StepSequenceJob(u32 type) : StepSequenceJob(type, Unk_15c5880_arg()) {}
     // 0x71015cc040
     ~StepSequenceJob() override;
     void vf3() override;

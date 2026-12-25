@@ -3,6 +3,7 @@
 // the destructor is in Unk_16d4060.cpp). Placeholder names, but for those from RTTI.
 #include <nn/nex/String.h>
 #include <nn/nex/qList.h>
+#include <nn/nex/Unk_StringMove.h>
 
 #include "../pia/common/Md5Context.h"
 #include "../pia/common/Unk_1652d50.h"
@@ -16,30 +17,6 @@ struct Unk_15b7b20_arg1;
 extern const Unk_15b7b20_arg1* const Unk_27f2a18;
 void Unk_15b7a70_set(Unk_15b7a70* self);
 void Unk_15b7b20_set(Unk_15b7b20* self, const Unk_15b7b20_arg1* value);
-
-template <class T>
-inline void Unk_Swap(T& a, T& b) {
-    T t = a;
-    a = b;
-    b = t;
-}
-template <class T, size_t N>
-inline void Unk_Swap(T (&a)[N], T (&b)[N]) {
-    for (size_t i = 0; i < N; ++i) Unk_Swap(a[i], b[i]);
-}
-// String's move assignment (lib/nex/Unk_15ac280.cpp has the swap out of line).
-inline void Unk_Move(nn::nex::String&& from, nn::nex::String& to) {
-    if (&to == &from) {
-        return;
-    }
-    bool own = to.m_ptr == to.m_buf;
-    bool otherOwn = from.m_ptr == from.m_buf;
-    Unk_Swap(to.m_buf, from.m_buf);
-    Unk_Swap(to.m_ptr, from.m_ptr);
-    Unk_Swap(to.m_capacity, from.m_capacity);
-    if (own) from.m_ptr = from.m_buf;
-    if (otherOwn) to.m_ptr = to.m_buf;
-}
 
 namespace nn {
 namespace nex {

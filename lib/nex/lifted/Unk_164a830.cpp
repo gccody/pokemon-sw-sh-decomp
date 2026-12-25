@@ -50,28 +50,6 @@ struct Unk_2450910 {
 };
 struct Unk_164a830_Self_48;
 struct Unk_164a830_Self_50;
-struct Unk_2455c88 : Unk_2450910 {
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    ~Unk_2455c88();
-    Unk_2455c88(void*);
-    Unk_164a830_Self_48* field_48;
-    Unk_164a830_Self_50* field_50;
-    u64 field_58;
-    u64 field_60;
-    u64 field_68;
-};
-PKMN_OFFSET_ASSERT(Unk_2455c88, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_2455c88, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_2455c88, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_2455c88, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_2455c88, field_68, 0x68);
 struct Unk_164a830_Self_48 {
     u64 _0[0x1];
     u32 field_8;
@@ -108,31 +86,3 @@ struct Unk_2455a80 {
     virtual void vf9();
     Unk_2455a80() {}
 };
-Unk_164a830_Self_50* Unk_15b6dc0(u64);
-void Unk_163a1b0(void*, u32);
-void Unk_162e840();
-
-// 0x710164a830
-Unk_2455c88::Unk_2455c88(void* a0) : Unk_2450910(0xa, 0) {
-    Unk_164a830_Arg1* p1_ = static_cast<Unk_164a830_Arg1*>(a0);
-    new (reinterpret_cast<u8*>(this) + 0x40) Unk_2456418;
-    field_48 = nullptr;
-    Unk_164a830_Self_48* p0 = p1_->field_8;
-    if (p0 != nullptr) {
-        field_48 = p0;
-        if (__atomic_load_n(&p0->field_8, __ATOMIC_ACQUIRE) != 0) {
-            Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p0->field_8), 1);
-        }
-    }
-    Unk_164a830_Self_50* r0 = Unk_15b6dc0(0xb0);
-    if (r0 != nullptr) {
-        Unk_163a1b0(r0, 2);
-        new (r0) Unk_2455a80;
-        new (reinterpret_cast<Unk_2454818*>(r0->field_20)) Unk_2454818(0xb);
-        Unk_162e840();
-    }
-    field_50 = r0;
-    field_58 = 0;
-    field_60 = 0;
-    field_68 = 0;
-}

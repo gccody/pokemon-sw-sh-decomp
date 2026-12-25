@@ -998,12 +998,12 @@ void Unk_15da910(void* a0) {
 }
 
 // 0x71015dd3a0
-void Unk_15dd3a0(void* a0, u32 a1) {
+void Unk_15dd3a0(void* a0, u16 a1) {
     Unk_15dd3a0_Self* self = static_cast<Unk_15dd3a0_Self*>(a0);
     if (self->field_68 == 0) {
         Unk_15e9b40(self);
     }
-    Unk_1618410_call(static_cast<Unk_1618410*>(self->field_8), static_cast<u16>(a1));
+    Unk_1618410_call(static_cast<Unk_1618410*>(self->field_8), a1);
     self->field_69 = false;
 }
 

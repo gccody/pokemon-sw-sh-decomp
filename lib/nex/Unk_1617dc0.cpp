@@ -2,16 +2,9 @@
 // NEX: a request made with the options of the object that asks for it.
 #include <atomic>
 
+#include "socket/Unk_1628a10.h"
+
 #include <nn/nex/String.h>
-
-// The transfer inside a request.
-class Unk_16280c0 {
-public:
-    Unk_16280c0();  // 0x71016280c0
-    ~Unk_16280c0();
-
-    u64 _0[0x26];
-};
 
 class Unk_2453618 : public nn::nex::RootObject {
 public:
@@ -26,7 +19,7 @@ public:
     Unk_2453290() : field_140(""), field_168(false) {}
     ~Unk_2453290() override;
 
-    Unk_16280c0 field_10;
+    Unk_1628a10_Self field_10;  // the web socket client
     nn::nex::String field_140;
     bool field_168;
     nn::nex::String field_170;

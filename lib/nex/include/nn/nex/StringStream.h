@@ -31,3 +31,6 @@ inline nn::nex::StringStream& operator<<(nn::nex::StringStream& stream, const ch
 inline nn::nex::StringStream& operator<<(nn::nex::StringStream& stream, const nn::nex::String& string) {
     return stream.Unk_15bd4f0(string);
 }
+inline nn::nex::StringStream& operator<<(nn::nex::StringStream& stream, int value) {
+    return stream.Unk_15bdc00(value);
+}
