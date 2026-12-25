@@ -42,5 +42,5 @@ struct Unk_24bcb80_T {
 };
 extern Unk_24bcb80_T Unk_24bcb80;
 
-void* Unk_673320(u64 size, u32 align);
+void* Unk_673320(u64 size, u64 align);
 void Unk_6733a0(u64 ptr);
