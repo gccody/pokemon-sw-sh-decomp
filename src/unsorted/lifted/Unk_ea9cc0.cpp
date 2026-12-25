@@ -108,14 +108,15 @@ PKMN_OFFSET_ASSERT(Unk_eac930_Self, field_2d8, 0x2d8);
 PKMN_OFFSET_ASSERT(Unk_eac930_Self, field_2e0, 0x2e0);
 PKMN_OFFSET_ASSERT(Unk_eac930_Self, field_2e8, 0x2e8);
 PKMN_OFFSET_ASSERT(Unk_eac930_Self, field_2f0, 0x2f0);
-struct Unk_eac930_Arg1 {
+class Unk_eac930_Callable {
+public:
     u64 _0[0x2];
     u64 field_10;
     u8 _18[0x8];
     u8 field_20[0x8];
 };
-PKMN_OFFSET_ASSERT(Unk_eac930_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_eac930_Arg1, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_eac930_Callable, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_eac930_Callable, field_20, 0x20);
 struct Unk_eac9f0_Self {
     u64 _0[0x5a];
     u64 field_2d0;
@@ -235,9 +236,9 @@ Unk_eaa470_Self_50* Unk_eaa470(void* a0) {
 }
 
 // 0x7100eac930
-void Unk_eac930(void* a0, void* a1) {
+void Unk_eac930(void* a0, const Unk_eac930_Callable& a1) {
     Unk_eac930_Self* self = static_cast<Unk_eac930_Self*>(a0);
-    Unk_eac930_Arg1* p1_ = static_cast<Unk_eac930_Arg1*>(a1);
+    const Unk_eac930_Callable* p1_ = &a1;
     u64 v0 = self->field_2d8;
     if (v0 != 0) {
         void* p0 = self->field_2f0;
@@ -249,9 +250,9 @@ void Unk_eac930(void* a0, void* a1) {
     }
     u64 v1 = p1_->field_10;
     if (v1 != 0) {
-        reinterpret_cast<void (*)(void*, void*)>(v1)(p1_->field_20, self->field_2f0);
+        reinterpret_cast<void (*)(const void*, void*)>(v1)(p1_->field_20, self->field_2f0);
         *reinterpret_cast<Unk_Block<0x20>*>(&self->field_2d0) =
-            *reinterpret_cast<Unk_Block<0x20>*>(p1_);
+            *reinterpret_cast<const Unk_Block<0x20>*>(p1_);
     }
     nn::oe::EnterExitRequestHandlingSection();
 }
