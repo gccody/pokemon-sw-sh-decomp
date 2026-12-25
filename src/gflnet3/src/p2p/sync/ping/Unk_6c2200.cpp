@@ -94,7 +94,7 @@ extern u64 Unk_24ba170;
 bool Unk_6aed90(u64 object);
 
 // The checksum of the data after it.
-u16 Unk_65c700(u64 data, u64 size);
+u16 Unk_65c700(const void* data, s64 size);
 
 // Writes the id (0x71006c1ce0), a bit at a time.
 void Unk_6c1ce0(const Unk_6c2450_Id& id, Unk_6c2450_Context* context);
@@ -117,7 +117,7 @@ static void Unk_6c2450_WriteChecksum(Unk_6c2450_Context& context, u16 checksum) 
 }
 
 static u16 Unk_6c2450_Checksum(const Unk_23a3d58_Base& data) {
-    return Unk_65c700(reinterpret_cast<u64>(data.vf2() + 2), sizeof(Unk_23a3d58::field_8) - 2);
+    return Unk_65c700(data.vf2() + 2, sizeof(Unk_23a3d58::field_8) - 2);
 }
 
 // NON_MATCHING: the same instructions, but laid out differently: the original

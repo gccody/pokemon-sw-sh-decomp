@@ -462,7 +462,7 @@ bool Unk_767950(void*, u32);
 void Unk_1048de0(void*, void*);
 void Unk_762890(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_65c7c0(void*, u64);
+u16 Unk_65c7c0(const void*, s64);
 
 // 0x71008d1310
 u64 Unk_8d1310(void* a0) {

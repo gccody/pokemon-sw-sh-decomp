@@ -61,7 +61,7 @@ PKMN_OFFSET_ASSERT(Unk_10633b0_Local40, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_10633b0_Local40, field_4, 0x4);
 u64 Unk_6c1f90(void*);
 u16* Unk_6c1ff0(void*);
-u16 Unk_65c700(u64, u64);
+u16 Unk_65c700(const void*, s64);
 bool Unk_6c1cb0(void*, void*);
 void* Unk_6c2000_getField2Ptr(Unk_6c2000*);
 bool Unk_6c1ed0(void*, void*);
@@ -79,7 +79,8 @@ bool Unk_1062cc0(void* a0) {
         l0.field_0 = static_cast<u32>(r0);
         l0.field_4 = static_cast<u32>(r0 >> 0x20);
         u16 v0 = *Unk_6c1ff0(&l0);
-        if (v0 == Unk_65c700(reinterpret_cast<u64>(self->vf2()) + 2, 0x1fe)) {
+        if (v0 == Unk_65c700(reinterpret_cast<const void*>(reinterpret_cast<u64>(self->vf2()) + 2),
+                             0x1fe)) {
             u64 r1 = Unk_6c1f90(self->vf2());
             Unk_1062cc0_Local38 l1;
             l1.field_0 = static_cast<u32>(r1);
@@ -115,7 +116,8 @@ bool Unk_10633b0(void* a0) {
         l0.field_0 = static_cast<u32>(r0);
         l0.field_4 = static_cast<u32>(r0 >> 0x20);
         u16 v0 = *Unk_6c1ff0(&l0);
-        if (v0 == Unk_65c700(reinterpret_cast<u64>(self->vf2()) + 2, 0xc6)) {
+        if (v0 == Unk_65c700(reinterpret_cast<const void*>(reinterpret_cast<u64>(self->vf2()) + 2),
+                             0xc6)) {
             u64 r1 = Unk_6c1f90(self->vf2());
             Unk_10633b0_Local38 l1;
             l1.field_0 = static_cast<u32>(r1);

@@ -37,7 +37,7 @@ extern u8 Unk_2398590;
 extern u8 Unk_23985b8;
 
 // 0x71005a2280
-void Unk_5a2280(void* a0, void* a1, void* a2, f32 a3) {
+void Unk_5a2280(void* a0, void* a1, const void* a2, f32 a3) {
     Unk_5a2280_Arg1* p1_ = static_cast<Unk_5a2280_Arg1*>(a1);
     float32x4_t l0;
     u32 v0;
