@@ -73,11 +73,11 @@ PKMN_OFFSET_ASSERT(Unk_3631e0_Self_30, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_3631e0_Self_30, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_3631e0_Self_30, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_3631e0_Self_30, field_c, 0xc);
-void Unk_3b6b20(u64);
+void Unk_3b6b20(void*);
 
 // 0x710035f4e0
 Unk_2380850::~Unk_2380850() {
-    Unk_3b6b20(reinterpret_cast<u64>(this));
+    Unk_3b6b20(this);
     for (;;) {
         Unk_35f4e0_Self_18* p0 = field_18;
         if (p0 == nullptr) {

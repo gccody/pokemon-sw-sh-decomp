@@ -105,6 +105,9 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
+struct Unk_179ad20_T;
+struct Unk_1791080_Device;
+struct Unk_246a438;
 void Unk_179be50(void*);
 namespace nn {
 namespace os {
@@ -112,7 +115,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 u64 Unk_65d700();
-void Unk_179ad20(void*, void*, u64, void*, u64, u64, u64, f32);
+void Unk_179ad20(Unk_179ad20_T*, Unk_1791080_Device*, u32, void*, size_t, size_t, Unk_246a438*, f32);
 void Unk_179c420(Unk_179c420_Resource*, void (*)(u64*, const void*, void*), void*);
 void Unk_682130(void*, void*, void*);
 void Unk_682210(void*, void*, void*, u64, void*, void*);
@@ -188,7 +191,7 @@ Unk_23a11d8::Unk_23a11d8() : Unk_239a418() {
     field_5e0 = 0;
     field_5e8 = 0;
     field_5f0 = 0x3f800000;
-    Unk_179ad20(field_60, &Unk_2773708, 0x400, nullptr, 0, 0, 0, 0.0f);
+    Unk_179ad20(reinterpret_cast<Unk_179ad20_T*>(field_60), reinterpret_cast<Unk_1791080_Device*>(&Unk_2773708), 0x400, nullptr, 0, 0, nullptr, 0.0f);
     Unk_179c420(reinterpret_cast<Unk_179c420_Resource*>(field_60),
                 reinterpret_cast<void (*)(u64*, const void*, void*)>(&Unk_682130), this);
     Unk_27fd7a0 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_682210));
