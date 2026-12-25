@@ -549,7 +549,7 @@ PKMN_OFFSET_ASSERT(Unk_a69620_Locald0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_a69620_Locald0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_a69620_Locald0, field_20, 0x20);
 struct Unk_23c30b8 {
-    Unk_23c30b8(void*, u32, u32, f32, f32);
+    Unk_23c30b8(void*, f32, f32, u32, u32);
     u64 _0[0x1];
     Unk_a69620_Arg1* field_8;
     Unk_23c30b8* field_10;
@@ -596,7 +596,7 @@ struct Unk_a6a640_Arg1 {
     virtual void vf23();
 };
 struct Unk_23c38a0 {
-    Unk_23c38a0(void*, u32, u32, f32, f32);
+    Unk_23c38a0(void*, f32, f32, u32, u32);
     u64 _0[0x1];
     Unk_a6a640_Arg1* field_8;
     Unk_23c38a0* field_10;
@@ -811,7 +811,7 @@ Unk_23c30b8* Unk_a69620(void*, void* a1, void* a2, void* a3, void* a4, void* a5,
     f32 v5 = *p4_;
     u32 v6 = *p5_;
     u32 v7 = *p6_;
-    new (r1) Unk_23c30b8(&l0, v6, v7, v4, v5);
+    new (r1) Unk_23c30b8(&l0, v4, v5, v6, v7);
     u64 v8 = l0.field_8;
     if (v8 != 0) {
         void* p0 = l0.field_20;
@@ -858,7 +858,7 @@ Unk_23c38a0* Unk_a6a640(void*, void* a1, void* a2, void* a3, void* a4, void* a5,
         f32 v4 = *p4_;
         u32 v5 = *p5_;
         u32 v6 = *p6_;
-        new (r1) Unk_23c38a0(&l0, v5, v6, v3, v4);
+        new (r1) Unk_23c38a0(&l0, v3, v4, v5, v6);
     }
     r1->field_8 = p1_;
     r1->field_10 = r1;

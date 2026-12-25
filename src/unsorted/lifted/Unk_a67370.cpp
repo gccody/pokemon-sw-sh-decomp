@@ -101,7 +101,7 @@ struct Unk_a67370_Local170 {
 PKMN_OFFSET_ASSERT(Unk_a67370_Local170, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_a67370_Local170, field_20, 0x20);
 struct Unk_23c3228 {
-    Unk_23c3228(u64, void*, void*, f32, u32, float32x4_t);
+    Unk_23c3228(u64, void*, void*, f32, float32x4_t, u32);
     u64 _0[0x1];
     Unk_a67370_Arg1* field_8;
     Unk_23c3228* field_10;
@@ -185,7 +185,7 @@ Unk_New::Unk_a67370(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, 
             reinterpret_cast<void (*)(void*, void*)>(v2)(p4_->field_20, l1.field_20);
             *reinterpret_cast<Unk_Block<0x20>*>(&l1) = *reinterpret_cast<Unk_Block<0x20>*>(p4_);
         }
-        new (r0) Unk_23c3228(v0, &l0, &l1, *p5_, *p7_, *p6_);
+        new (r0) Unk_23c3228(v0, &l0, &l1, *p5_, *p6_, *p7_);
         u64 v3 = l1.field_8;
         if (v3 != 0) {
             void* p0 = l1.field_20;
