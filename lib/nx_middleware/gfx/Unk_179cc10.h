@@ -68,3 +68,27 @@ struct Unk_179cc10_List {
     }
 };
 PKMN_SIZE_ASSERT(Unk_179cc10_List, 0x10);
+
+// The list with iterators, which compare through references.
+struct Unk_179cc10_Items : Unk_179cc10_List {
+    struct Iterator {
+        Unk_179cc10_ListNode* field_0;
+
+        bool operator!=(const Iterator& other) const { return field_0 != other.field_0; }
+        Iterator& operator++() {
+            field_0 = field_0->next;
+            return *this;
+        }
+    };
+
+    Iterator begin() { return {root.next}; }
+    Iterator end() { return {&root}; }
+
+    Iterator erase(Iterator at) {
+        Unk_179cc10_ListNode* next = at.field_0->next;
+        if (at != end()) {
+            at.field_0->Unlink(next);
+        }
+        return {next};
+    }
+};
