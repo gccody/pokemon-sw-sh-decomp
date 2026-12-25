@@ -199,3 +199,16 @@ def test_add_extra_virtual_at_each_class_scope():
     assert "namespace_scope" in out and protos.EXTRA_VIRTUAL + "// @@protoc_insertion_point(namespace" not in out
     with pytest.raises(SystemExit):
         protos.add_extra_virtual("// no classes\n")
+
+
+def test_extra_include_goes_before_the_insertion_point():
+    header = "#include <string>\n// @@protoc_insertion_point(includes)\n\nclass A;\n"
+    out = protos.add_extra_include(header, "src/contents/pokecamp/include/protocol_buffers/out/data/a.proto")
+    assert out == ('#include <string>\n#include "contents/pokecamp/include/Unk_Points.h"\n'
+                   "// @@protoc_insertion_point(includes)\n\nclass A;\n")
+    assert protos.add_extra_include(header, "src/battle/b.proto") == header
+
+
+def test_extra_include_needs_the_insertion_point():
+    with pytest.raises(SystemExit):
+        protos.add_extra_include("class A;\n", "src/gflnet3/src/a.proto")

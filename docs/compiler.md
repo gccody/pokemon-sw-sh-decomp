@@ -1846,8 +1846,8 @@ files, built like the runtime (the game's clang 7.0.x and flags, `NDEBUG`).**
 The `.proto` files are in `src/`, reconstructed from the descriptors in
 `main` by `tools/protos.py extract`, and `tools/protos.py generate` regenerates
 their code (`src/**/<name>.pb.cc`, `.pb.h`, not committed). **`check.py`
-reports 2,414 of their functions `OK` in both games.** 24 are `M` (see "What
-doesn't match"), and eight are another TU's copies.
+reports 2,414 of their functions `OK` in both games.** 24 needed headers
+of Game Freak's (see "Constants of Game Freak's headers"), and eight are another TU's copies.
 
 ### The `.proto` files
 
@@ -1969,26 +1969,27 @@ message, which isn't built here.
 Before the generated messages, 12,824 matched and 82 didn't. The 106 are those
 82 and the 24 below.
 
-### What doesn't match
+### Constants of Game Freak's headers
 
-24 functions, all from a Game Freak header that some TUs include before the
-generated code, whose dynamically initialised constants are TU-local statics:
+24 functions (19 static initialisers and 5 `AddDesc`) come from headers that
+some generated TUs include, whose dynamically initialised constants are
+TU-local statics. `tools/protos.py generate` adds the include at the `.pb.h`'s
+insertion point for includes (`EXTRA_INCLUDES`), and all 24 match:
 
-- **gflnet3's 11 `.pb.cc`.** Their static initialisers (`0x71006bd4d0`, ...)
-  first build colour constants (three calls of `0x71017e8f30` with 0x7f/0xff/0
-  components) and then tail-call or inline `protobuf_AddDesc_*`. In the four
-  `*_data_holder` TUs (and `btl_spot_data_holder`'s, below) those statics are
-  also merged with the TU's own (`.L_MergedGlobals`), so `protobuf_AddDesc_*`
-  addresses its `already_here` flag and the oneof-case pointer at other
-  offsets (`+0x33` and `+0x60`, not `+0` and `+0x18`).
-- **pokecamp's 6.** The static initialisers copy a 48-byte constant (three
-  `q` loads) into a TU-local object first.
-- **btl_spot's 2.** The static initialisers store 600,000 and 7,000 (two
-  millisecond timeouts?) three times into a TU-local object first.
+- **gflnet3's 11** (`src/gflnet3/src/p2p/Unk_Constants.h`): three IPv4
+  addresses made with `nn::ldn::MakeIpv4Address` (127.0.0.1, the broadcast and
+  the zero address) and two MAC addresses (6 bytes copied into 8).
+- **pokecamp's 6** (`src/contents/pokecamp/include/Unk_Points.h`): three
+  vectors.
+- **btl_spot's 2** (`src/contents/btl_spot/source/state/Unk_Timeouts.h`):
+  600,000 and 7,000 (milliseconds?), three times, eight bytes each.
 
-That's 19 static initialisers and 5 `AddDesc` functions, `M`. The other 54
-generated TUs have no such statics, and their static initialisers match.
-Matching these needs the header, which isn't known.
+Where the statics are merged with the TU's own (`.L_MergedGlobals`), gflnet3's
+and btl_spot's `already_here` flag is the fourth byte, not the first. So three
+one-byte variables are before it that no instruction uses
+(`src/unsorted/Unk_b0f170_Tags.h`): constants of empty classes with a
+constructor do this, since `llvm.invariant.start` keeps them until the globals
+are merged. The other 54 generated TUs have no such statics.
 
 The merged objects are in `data/data_symbols.csv` as
 `.L_MergedGlobals@<stem>` (`check.py --record-data`). Every reference to one
