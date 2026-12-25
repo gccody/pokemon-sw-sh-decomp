@@ -6,8 +6,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "gflib3/Unk_239a418.h"
 #include "battle/battle_engine/Unk_1379600.h"
+#include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_12adc20.h"
 #include "unsorted/Unk_14bb6b0.h"
 #include "unsorted/Unk_5dd790.h"
@@ -117,7 +117,6 @@ void Unk_14bb6b0(void* path, void* frame, u16 item) {
     *static_cast<u32*>(frame) = 0;
 }
 
-
 // What of a pane an icon writes: where it is and its size.
 struct Unk_14ba820_Vec2 {
     f32 field_0;
@@ -175,7 +174,6 @@ PKMN_OFFSET_ASSERT(Unk_14ba820_Icon, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_14ba820_Icon, field_3c0, 0x3c0);
 PKMN_SIZE_ASSERT(Unk_14ba820_Icon, 0x3e0);
 
-
 struct Unk_14bc1d0_List {
     u64 Unk_Count() const { return field_180 / sizeof(Unk_14bc490_Key); }
 
@@ -197,54 +195,54 @@ struct Unk_24ba588_Type {
 };
 extern Unk_24ba588_Type* Unk_24ba588;
 
-
-// 0x71014bc1d0: finds a Pokemon's picture: the first of its form that's for its sex, or if `kind` is
-// 2 the Gigantamax one, else the last of its form. A key of zeros if there's none.
+// 0x71014bc1d0: finds a Pokemon's picture: the first of its form that's for its sex, or if `kind`
+// is 2 the Gigantamax one, else the last of its form. A key of zeros if there's none.
 //
-// NON_MATCHING: clang makes two loops of the second kind's (sex 2 and the others) as in the original,
-// and also two of the first's, which the original has once.
+// NON_MATCHING: clang makes two loops of the second kind's (sex 2 and the others) as in the
+// original, and also two of the first's, which the original has once.
 void Unk_14bc1d0(void*, u32 species, u32 form, u32 sex, u32 kind, void* a5) {
     Unk_14bc490_Key* key = static_cast<Unk_14bc490_Key*>(a5);
     if (Unk_76bc00(species, form)) {
         Unk_76bc60(species, form);
         u32 number = Unk_76bc80(0x2c);
-        const Unk_14bc1d0_Owner* owner = Unk_239a418_Ref<Unk_14bc1d0_Owner>(Unk_24ba588->field_90).m_ptr;
+        const Unk_14bc1d0_Owner* owner =
+            Unk_239a418_Ref<Unk_14bc1d0_Owner>(Unk_24ba588->field_90).m_ptr;
         const Unk_14bc1d0_List* list = owner->field_a58;
         u64 count = list->Unk_Count();
         const Unk_14bc490_Key* keys = list->field_190;
-        
-u64 i = 0;
-const Unk_14bc490_Key* found = nullptr;
-for (; count > i; ++i) {
-const Unk_14bc490_Key& entry = keys[i];
-if (number != entry.field_0)
-continue;
-if (!(kind == 2 && entry.field_7) && entry.field_2 != static_cast<u16>(form))
-continue;
-switch (entry.field_4) {
-                    case 0:
-                        if (sex > 1)
-                            continue;
-                        break;
-                    case 1:
-                        if (sex != 0)
-                            continue;
-                        break;
-                    case 2:
-                        if (sex != 1)
-                            continue;
-                        break;
-                    case 3:
-                        if (sex != 2)
-                            continue;
-                        break;
-                    default:
+
+        u64 i = 0;
+        const Unk_14bc490_Key* found = nullptr;
+        for (; count > i; ++i) {
+            const Unk_14bc490_Key& entry = keys[i];
+            if (number != entry.field_0)
+                continue;
+            if (!(kind == 2 && entry.field_7) && entry.field_2 != static_cast<u16>(form))
+                continue;
+            switch (entry.field_4) {
+                case 0:
+                    if (sex > 1)
                         continue;
-                }
-found = &entry;
-if (kind != 2 || entry.field_7)
-break;
-}
+                    break;
+                case 1:
+                    if (sex != 0)
+                        continue;
+                    break;
+                case 2:
+                    if (sex != 1)
+                        continue;
+                    break;
+                case 3:
+                    if (sex != 2)
+                        continue;
+                    break;
+                default:
+                    continue;
+            }
+            found = &entry;
+            if (kind != 2 || entry.field_7)
+                break;
+        }
         if (found != nullptr) {
             *key = *found;
             return;
@@ -267,13 +265,14 @@ struct Unk_14bc060_Callable : Unk_242be70_Callable {
         field_0 = nullptr;
         if (other.field_10) {
             reinterpret_cast<void (*)(void*, void*)>(other.field_10)(other.field_20, field_20);
-            *reinterpret_cast<Unk_14bc060_Head*>(this) = reinterpret_cast<const Unk_14bc060_Head&>(other);
+            *reinterpret_cast<Unk_14bc060_Head*>(this) =
+                reinterpret_cast<const Unk_14bc060_Head&>(other);
         }
     }
 };
 
-
-inline void Unk_GetKey(void* self, u32 kind, u32 sex, u32 form, u32 species, bool egg, Unk_14bc490_Key* key) {
+inline void
+Unk_GetKey(void* self, u32 kind, u32 sex, u32 form, u32 species, bool egg, Unk_14bc490_Key* key) {
     if (species - 0x37b < 2 || egg)
         *key = {0, 1};
     else
@@ -286,7 +285,8 @@ void Unk_14bc060(void* a0, void* a1, u32 a2, void* a3) {
     const Unk_12f9ef0_Info* pokemon = static_cast<const Unk_12f9ef0_Info*>(a1);
     Unk_14bb6b0_Path path;
     Unk_14bc490_Key key;
-    Unk_GetKey(self, pokemon->field_14, pokemon->field_8, pokemon->field_4, pokemon->field_0, pokemon->field_d, &key);
+    Unk_GetKey(self, pokemon->field_14, pokemon->field_8, pokemon->field_4, pokemon->field_0,
+               pokemon->field_d, &key);
     Unk_14bc490(&key, &path);
     self->field_3c4 = pokemon->field_14;
     Unk_14bc060_Callable callable(*static_cast<Unk_242be70_Callable*>(a3));
@@ -316,8 +316,8 @@ void Unk_14bc490(void* a0, void* a1) {
             break;
     }
     const char* kind = key->field_7 ? "_g" : "";
-    snprintf(name, sizeof(name), "bin/appli/icon_pokemon/poke_icon_%04d_%02d%c_n%s.bntx", key->field_0,
-             key->field_2, sex, kind);
+    snprintf(name, sizeof(name), "bin/appli/icon_pokemon/poke_icon_%04d_%02d%c_n%s.bntx",
+             key->field_0, key->field_2, sex, kind);
     *path = Unk_f1db30(name);
 }
 
@@ -333,7 +333,8 @@ void Unk_14bc620(void* a0) {
     f32 scale = kind == 0 ? 1.0f : 2.0f;
     pane->Unk_SetScale({scale * self->field_3cc, scale * self->field_3d0});
     f32 y = kind == 0 ? 0.0f : 44.0f;
-    pane->Unk_SetPosition({0.0f * self->field_3cc + self->field_3d4, y * self->field_3d0 + self->field_3d8, 0.0f});
+    pane->Unk_SetPosition(
+        {0.0f * self->field_3cc + self->field_3d4, y * self->field_3d0 + self->field_3d8, 0.0f});
 }
 
 // 0x71014bc7a0: a ribbon's picture.
