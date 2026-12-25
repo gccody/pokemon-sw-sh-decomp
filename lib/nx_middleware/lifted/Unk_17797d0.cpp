@@ -132,7 +132,7 @@ u64 Unk_1787960_call(void*, const Unk_1787960_arg1*);
 Unk_1781520_Result* Unk_1781520(void*, u32, u32, u16);
 bool Unk_1780a10(void*, u32, u16);
 u32 Unk_1780c10(void*, u32, u32, u16);
-f64 Unk_1782cf0(void*, u64, u64, u32, void*, u64);
+f64 Unk_1782cf0(void*, u64, u32, u32, void*, u64);
 void Unk_17792a0_update(void*);
 
 // 0x71017797d0
@@ -225,7 +225,7 @@ void Unk_177d540(void* a0, void* a1, u32 a2) {
 }
 
 // 0x7101782bd0
-f64 Unk_1782bd0(void* a0, u64 a1, u64 a2) {
+f64 Unk_1782bd0(void* a0, u64 a1, u32 a2) {
     Unk_1782bd0_Self* self = static_cast<Unk_1782bd0_Self*>(a0);
     Unk_1782bd0_Local88 l0;
     *reinterpret_cast<Unk_Block<0x68>*>(&l0) = *reinterpret_cast<Unk_Block<0x68>*>(self);
