@@ -59,5 +59,5 @@ static_assert(sizeof(Unk_236d3d8) == 0x110, "Unk_236d3d8");
 
 extern void* Unk_27e0738;
 
-// 0x7100c6e010 (not decompiled): the holder for a name (its hash).
+// 0x7100c6e010 (src/unsorted/Unk_c6e010.cpp): the holder for a name (its hash).
 Unk_23c14c0 Unk_c6e010(void* self, const u64& name, void* arg, bool flag);

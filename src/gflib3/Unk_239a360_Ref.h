@@ -29,6 +29,12 @@ class Unk_239a360;
 class Unk_239a360_Ref {
 public:
     Unk_239a360_Ref() : m_ptr(nullptr) {}
+    Unk_239a360_Ref(const Unk_239a360_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr)
+            static_cast<Unk_239a458*>(Get())->vf4();
+    }
+    Unk_239a360_Ref(Unk_239a360_Ref&& other)
+        : m_ptr(reinterpret_cast<Unk_239a360*>(other.Release())) {}
     ~Unk_239a360_Ref() {
         if (m_ptr) {
             static_cast<Unk_239a458*>(Get())->vf5();
@@ -36,6 +42,23 @@ public:
         }
     }
 
+    // From what loading the file returns.
+    Unk_239a360_Ref& operator=(Unk_239a418_Ref<Unk_239a418>&& file) {
+        if (m_ptr) {
+            static_cast<Unk_239a458*>(Get())->vf5();
+            m_ptr = nullptr;
+        }
+        m_ptr = reinterpret_cast<Unk_239a360*>(file.m_ptr);
+        file.m_ptr = nullptr;
+        return *this;
+    }
+
+    // Gives the object away, still counted.
+    Unk_239a418* Release() {
+        Unk_239a418* object = Get();
+        m_ptr = nullptr;
+        return object;
+    }
     Unk_239a418* Get() const { return reinterpret_cast<Unk_239a418*>(m_ptr); }
     void Swap(Unk_239a360_Ref& other) { std::swap(m_ptr, other.m_ptr); }
 
