@@ -29,7 +29,8 @@ struct Unk_158cb70 {
 PKMN_SIZE_ASSERT(Unk_158cb70, 0x40);
 PKMN_OFFSET_ASSERT(Unk_158cb70, field_28, 0x28);
 
-bool Unk_15724c0(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, bool arg3, void* arg4);
+struct Unk_15724c0_Item;
+bool Unk_15724c0(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<Unk_15724c0_Item>& arg2, bool arg3, void* arg4);
 bool Unk_1576640(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const nn::nex::qVector<Unk_240d0d8>& arg3, const bool& arg4, void* arg5);
 bool Unk_1576a50(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158cb70& arg2, void* arg3);
 bool Unk_1576ca0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158a620& arg2);
@@ -47,7 +48,7 @@ bool Unk_1576930(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::q
 }
 
 // 0x71015769f0: the base at 0x20's entry to the class's 0x71015724c0.
-bool Unk_15769f0(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, bool arg3, void* arg4) {
+bool Unk_15769f0(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<Unk_15724c0_Item>& arg2, bool arg3, void* arg4) {
     return Unk_15724c0(static_cast<u8*>(self) - 0x20, ctx, arg2, arg3, arg4);
 }
 
