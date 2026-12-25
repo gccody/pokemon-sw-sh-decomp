@@ -98,7 +98,8 @@ void SetCpuBoostMode(nn::oe::CpuBoostMode);
 }  // namespace nn
 Unk_239a418_Ref<void> Unk_ee7830(const Unk_ee72b0_Owner*, s32);
 void Unk_601140(Unk_239a418*, bool, u32);
-bool Unk_c45790(void*);
+struct Unk_c45790_Self;
+bool Unk_c45790(Unk_c45790_Self*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x7100c455f0
@@ -158,7 +159,7 @@ void Unk_c455f0(void* a0) {
                 v3 = true;
                 break;
             }
-            v3 = Unk_c45790(self);
+            v3 = Unk_c45790(reinterpret_cast<Unk_c45790_Self*>(self));
             break;
         }
         case 0:

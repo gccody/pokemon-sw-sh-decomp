@@ -151,7 +151,7 @@ struct Unk_23dcdd0 {
     static Unk_239a418_Type* Unk_GetType();
 };
 void Unk_ca28b0(void*, void*, u32, bool, bool, bool, f32);
-void Unk_d21110(void*, u32, u32, u32, u32, f32, f32);
+void Unk_d21110(void*, u32, u32, bool, bool, f32, f32);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
 // 0x7100d20f20

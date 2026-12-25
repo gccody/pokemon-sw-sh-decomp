@@ -1092,47 +1092,13 @@ PKMN_OFFSET_ASSERT(Unk_e4c350_Self, field_45, 0x45);
 PKMN_OFFSET_ASSERT(Unk_e4c350_Self, field_260, 0x260);
 struct Unk_e52d10_Self_8;
 struct Unk_e52d10_Self_20_0;
-struct Unk_e52d10_Self {
-    u64 field_0;
-    Unk_e52d10_Self_8* field_8;
-    Unk_e52d10_Self_8* field_10;
-    u64 field_18;
-    Unk_e52d10_Self_20_0** field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_e52d10_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_e52d10_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_e52d10_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_e52d10_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_e52d10_Self, field_20, 0x20);
-struct Unk_e52d10_Self_8_m8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_e52d10_Self_8 {};
-struct Unk_e52d10_Self_8_m10_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_e52d10_Self_20_0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3(u64, u64, u32);
 };
-struct Unk_e52d10_Self_8_m8 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_e52d10_Self_8_m8, field_48, 0x48);
-struct Unk_e52d10_Self_8_m10 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_e52d10_Self_8_m10, field_48, 0x48);
 bool Unk_e43c70(void*);
 void Unk_e44040_call(const Unk_e44040*);
 void Unk_e43c30(void*);
@@ -1815,65 +1781,4 @@ void Unk_e4c350(void* a0) {
     Unk_e4d480(self);
     Unk_e4d630(reinterpret_cast<Unk_e4d630_Self*>(self));
     Unk_e4c670(self);
-}
-
-// 0x7100e52d10
-void Unk_e52d10(void* a0) {
-    Unk_e52d10_Self* self = static_cast<Unk_e52d10_Self*>(a0);
-    Unk_e52d10_Self_8* p0 = self->field_8;
-    Unk_e52d10_Self_8* p1 = self->field_10;
-    Unk_e52d10_Self_8* p2 = p1;
-    while (p2 != p0) {
-        self->field_10 = reinterpret_cast<Unk_e52d10_Self_8*>(reinterpret_cast<u8*>(p2) - 0x270);
-        Unk_e52d10_Self_8_m8* p3 =
-            *reinterpret_cast<Unk_e52d10_Self_8_m8**>(reinterpret_cast<u8*>(p2) - 0x8);
-        if (p3 != nullptr) {
-            reinterpret_cast<Unk_e52d10_Self_8_m8_48*>(&p3->field_48)->vf3();
-            *reinterpret_cast<Unk_e52d10_Self_8_m8**>(reinterpret_cast<u8*>(p2) - 0x8) = nullptr;
-        }
-        Unk_e52d10_Self_8_m10* p4 =
-            *reinterpret_cast<Unk_e52d10_Self_8_m10**>(reinterpret_cast<u8*>(p2) - 0x10);
-        if (p4 != nullptr) {
-            reinterpret_cast<Unk_e52d10_Self_8_m10_48*>(&p4->field_48)->vf3();
-            *reinterpret_cast<Unk_e52d10_Self_8_m10**>(reinterpret_cast<u8*>(p2) - 0x10) = nullptr;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x90) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x90) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0xe0) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0xe0) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x190) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x190) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x1e0) != 0) {
-            if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x1d8) != 0) {
-                *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x1d8) = 0;
-            }
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x1e0) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x210) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x210) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x224) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x224) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x248) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x248) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x258) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x258) = 0;
-        }
-        if (*reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x260) != 0) {
-            *reinterpret_cast<u8*>(reinterpret_cast<u8*>(p2) - 0x260) = 0;
-        }
-        Unk_e52d10_Self_8* p5 = self->field_10;
-        p2 = p5;
-    }
-    u64 v0 = self->field_0;
-    if (v0 == 0) {
-        return;
-    }
-    Unk_e52d10_Self_20_0* p6 = *self->field_20;
-    p6->vf3(v0, self->field_18 - v0, 0x10);
 }
