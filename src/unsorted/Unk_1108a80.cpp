@@ -3,15 +3,14 @@
 // what the object holds (+0x58), by a table of flags (+0xc0) and by chance.
 // Three more functions of the range (1109320, 11095a0, 11098a0) belong here and
 // don't match yet. Placeholder names: rename once the classes are known.
-#include <flatbuffers/flatbuffers.h>
 #include <time.h>
 #include <types.h>
 
 #include <algorithm>
 
-#include "contents/pokecamp/source/Unk_11364d0.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_Random128.h"
+#include "unsorted/Unk_1108a80.h"
 
 struct Unk_762930;
 struct Unk_763020;
@@ -19,72 +18,6 @@ struct Unk_765ab0;
 struct Unk_767720;
 struct Unk_767870;
 struct Unk_ead0f0_Random;
-
-// A list of indices. The list always has its field: its offset isn't checked.
-struct Unk_1109b30_List : flatbuffers::Table {
-    const flatbuffers::Vector<s32>* field_4() const {
-        const u8* p = reinterpret_cast<const u8*>(this) +
-                      flatbuffers::ReadScalar<flatbuffers::voffset_t>(GetVTable() + 4);
-        return reinterpret_cast<const flatbuffers::Vector<s32>*>(
-            p + flatbuffers::ReadScalar<flatbuffers::uoffset_t>(p));
-    }
-};
-struct Unk_1109b30_Root : flatbuffers::Table {
-    const Unk_1109b30_List* field_4() const { return GetPointer<const Unk_1109b30_List*>(4); }
-};
-
-// A flag for each kind.
-struct Unk_1109c80_Root : flatbuffers::Table {
-    const flatbuffers::Vector<u8>* field_4() const {
-        return GetPointer<const flatbuffers::Vector<u8>*>(4);
-    }
-};
-
-// A resource whose root table is a T.
-template <class T>
-struct Unk_1108a80_Resource : Unk_11364d0_Resource {
-    const T* Root() {
-        Unk_116bb10(this);
-        return reinterpret_cast<const T*>(field_130);
-    }
-};
-
-// A reference to it: none if it isn't loaded.
-template <class T>
-struct Unk_1108a80_ResourceRef {
-    Unk_1108a80_Resource<T>* Get() const { return Unk_116bb10(field_0) ? field_0 : nullptr; }
-
-    Unk_1108a80_Resource<T>* field_0;
-};
-
-struct Unk_1108a80_Self {
-    // Whether the table has the kind; the kinds from 0x55 on, always.
-    bool Has(u32 kind) const {
-        Unk_1108a80_Resource<Unk_1109c80_Root>* resource = field_c0.Get();
-        if (resource == nullptr)
-            return false;
-        if (kind >= 0x55)
-            return true;
-        return resource->Root()->field_4()->Get(kind) != 0;
-    }
-
-    u8 _0[0x54];
-    u8 field_54;
-    void* field_58;
-    Unk_1108a80_ResourceRef<Unk_1109b30_Root> field_60;
-    u8 _68[0x58];
-    Unk_1108a80_ResourceRef<Unk_1109c80_Root> field_c0;
-    u8 _c8[0x5c];
-    u32 field_124;
-    u32 field_128;
-    u32 field_12c;
-};
-PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_54, 0x54);
-PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_124, 0x124);
-PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_12c, 0x12c);
 
 // What an event changes: its amounts, positive or negative.
 struct Unk_1f2b5fc_Entry {
