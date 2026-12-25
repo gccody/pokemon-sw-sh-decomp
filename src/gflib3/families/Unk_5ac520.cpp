@@ -499,14 +499,6 @@ template void Unk_2771620_Vector<Unk_1332690>::__push_back_slow_path<Unk_1332690
 
 // Sixteen-byte elements.
 
-// 0x71005a9500
-struct Unk_5a9500 {
-    u64 field_0;
-    u64 field_8;
-};
-template void Unk_2771620_Vector<Unk_5a9500>::__push_back_slow_path<Unk_5a9500 const&>(
-    Unk_5a9500 const&);
-
 // 0x71005fa710
 struct Unk_5fa710 {
     u64 field_0;

@@ -59,11 +59,12 @@ void Unk_Erase(Unk_5c8400_Array* array, Unk_5c8400_Weak* pos) {
 
 // 0x71005c8400
 void Unk_5c8400(void* a0, void* a1) {
-    Unk_5c8400_Array* array = static_cast<Unk_5c8400_Self*>(a0)->field_a8;
+    Unk_5c8400_Self* self = static_cast<Unk_5c8400_Self*>(a0);
     const Unk_5c8400_Weak& weak = *static_cast<const Unk_5c8400_Weak*>(a1);
-    for (Unk_5c8400_Weak* it = array->m_data; it != array->m_data + array->m_size; ++it) {
+    for (Unk_5c8400_Weak* it = self->field_a8->m_data;
+         it != self->field_a8->m_data + self->field_a8->m_size; ++it) {
         if (Unk_LockWeak<Unk_23991b0>(*it).m_ptr == Unk_LockWeak<Unk_23991b0>(weak).m_ptr) {
-            Unk_Erase(array, it);
+            Unk_Erase(self->field_a8, it);
             return;
         }
     }
@@ -71,11 +72,12 @@ void Unk_5c8400(void* a0, void* a1) {
 
 // 0x71005c86e0
 void Unk_5c86e0(void* a0, void* a1) {
-    Unk_5c8400_Array* array = static_cast<Unk_5c8400_Self*>(a0)->field_e8;
+    Unk_5c8400_Self* self = static_cast<Unk_5c8400_Self*>(a0);
     const Unk_5c8400_Weak& weak = *static_cast<const Unk_5c8400_Weak*>(a1);
-    for (Unk_5c8400_Weak* it = array->m_data; it != array->m_data + array->m_size; ++it) {
+    for (Unk_5c8400_Weak* it = self->field_e8->m_data;
+         it != self->field_e8->m_data + self->field_e8->m_size; ++it) {
         if (Unk_LockWeak<Unk_2399268>(*it).m_ptr == Unk_LockWeak<Unk_2399268>(weak).m_ptr) {
-            Unk_Erase(array, it);
+            Unk_Erase(self->field_e8, it);
             return;
         }
     }
