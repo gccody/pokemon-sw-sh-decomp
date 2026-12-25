@@ -306,7 +306,8 @@ PKMN_OFFSET_ASSERT(Unk_14afe60_Local98_0, field_48, 0x48);
 Unk_14afe60_Local80 Unk_9b2290(const char*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 Unk_14afe60_Local80_ Unk_e884e0(const char*);
-void Unk_14b5b70(u64, u32, u64);
+struct Unk_14b5b70_Self;
+void Unk_14b5b70(Unk_14b5b70_Self*, s32, void*);
 Unk_14afe60_Local80__ Unk_948390(const char*);
 Unk_14afe60_Local80___ Unk_96e0d0(const char*);
 Unk_14afe60_Local88 Unk_14b0b20(Unk_239a418*, void*, void*, void*);
@@ -393,14 +394,14 @@ u64 Unk_14afe60(void* a0, void* a1) {
             l2.field_20 = nullptr;
         }
     }
-    Unk_14b5b70(Unk_24ba628, 0, reinterpret_cast<u64>(a1));
-    Unk_14b5b70(Unk_24ba628, 1, reinterpret_cast<u64>(a1));
-    Unk_14b5b70(Unk_24ba628, 2, reinterpret_cast<u64>(a1));
-    Unk_14b5b70(Unk_24ba628, 3, reinterpret_cast<u64>(a1));
-    Unk_14b5b70(Unk_24ba628, 4, reinterpret_cast<u64>(a1));
-    Unk_14b5b70(Unk_24ba628, 5, reinterpret_cast<u64>(a1));
-    Unk_14b5b70(Unk_24ba628, 6, reinterpret_cast<u64>(a1));
-    Unk_14b5b70(Unk_24ba628, 7, reinterpret_cast<u64>(a1));
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 0, a1);
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 1, a1);
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 2, a1);
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 3, a1);
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 4, a1);
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 5, a1);
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 6, a1);
+    Unk_14b5b70(reinterpret_cast<Unk_14b5b70_Self*>(Unk_24ba628), 7, a1);
     {
         Unk_14afe60_Local80__ l3 = Unk_948390("bin/appli/icon_pokemon/pokecaplist.bin");
         new (&l1) Unk_239a418_Ref<Unk_239a360>(

@@ -738,7 +738,9 @@ void Unk_b758a0(void*, void*);
 void Unk_b76ae0(void*);
 void Unk_b78020(void*, void*);
 void* Unk_b790f0(void*);
-void Unk_b78ed0(void*, void*, u64, void*, u32);
+struct Unk_b79c10_Self;
+struct Unk_b79c10_Paths;
+void Unk_b78ed0(Unk_b79c10_Self*, Unk_b79c10_Paths*, void*, void*, u32);
 extern Unk_24ba760_Data_0* Unk_24ba760;
 void Unk_b78b00(void*, void*);
 bool Unk_7c2db0(void*, u32);
@@ -949,7 +951,9 @@ void Unk_b789e0(void* a0) {
         }
         void* p0 = Unk_24ba760->field_88;
         Unk_b789e0_Self_b0* p1 = self->field_b0;
-        Unk_b78ed0(p1, Unk_b790f0(self), self->field_98, p0, self->field_d4);
+        Unk_b78ed0(reinterpret_cast<Unk_b79c10_Self*>(p1),
+                   reinterpret_cast<Unk_b79c10_Paths*>(Unk_b790f0(self)),
+                   reinterpret_cast<void*>(self->field_98), p0, self->field_d4);
         self->field_78 = 3;
         return;
     }
@@ -998,7 +1002,9 @@ void Unk_b78d80(void* a0, u64 a1, u32 a2) {
     }
     void* p0 = Unk_24ba760->field_88;
     void* p1 = self->field_b0;
-    Unk_b78ed0(p1, Unk_b790f0(self), self->field_98, p0, self->field_d4);
+    Unk_b78ed0(reinterpret_cast<Unk_b79c10_Self*>(p1),
+               reinterpret_cast<Unk_b79c10_Paths*>(Unk_b790f0(self)),
+               reinterpret_cast<void*>(self->field_98), p0, self->field_d4);
     self->field_78 = 3;
 }
 

@@ -18,7 +18,7 @@ struct Unk_eeb410;
 u32 Unk_eeb410_getField0(const Unk_eeb410* self);
 void Unk_eeb2b0(void* a0, u32 a1);
 void Unk_f004f0(void* app);
-void Unk_eff7a0(Unk_23f9b50* data, void* a1);
+void Unk_eff7a0(void*, void*);
 struct Unk_24ba5a8_Data {
     u8 _0[0xd0];
     Unk_eeb410* field_d0;
