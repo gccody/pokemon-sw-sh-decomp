@@ -329,6 +329,9 @@ void Unk_c801c0(void* a0, void* name, f32 value) {
 template Unk_68cd70& Unk_2771620_Map<Unk_5cfaf0_Name, Unk_68cd70>::operator[](
     const Unk_5cfaf0_Name&);
 
+// 0x710068c1d0
+template Unk_68cd70& Unk_2771620_Map<Unk_5cfaf0_Name, Unk_68cd70>::operator[](Unk_5cfaf0_Name&&);
+
 struct Unk_135db30 {
     u32 field_0;
 };

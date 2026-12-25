@@ -16,13 +16,6 @@ namespace os {
 struct LightEventType;
 }
 }  // namespace nn
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -138,11 +131,6 @@ struct Unk_5fda30_Self_190 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5fda30_Self_190, field_48, 0x48);
-struct Unk_17e9010_Result {
-    u64 _0[0x10];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_5fdee0_Result1;
 struct Unk_5fdee0_Arg1 {
     virtual void vf0();
@@ -204,29 +192,6 @@ PKMN_OFFSET_ASSERT(Unk_5fdee0_Result1, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_5fdee0_Result1, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_5fdee0_Result1, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_5fdee0_Result1, field_78, 0x78);
-struct Unk_236d378 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_236d378() {}
-};
-struct Unk_239b6b0_0 {
-    virtual ~Unk_239b6b0_0();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    u8 _8[0x40];
-};
-struct Unk_239b6b0_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-};
-struct Unk_239b6b0 : Unk_239b6b0_0, Unk_239b6b0_48 {
-    ~Unk_239b6b0();
-    Unk_239b6b0() {}
-};
 struct Unk_603250_Self_128_278_48 {
     virtual void vf0();
     virtual void vf1();
@@ -946,12 +911,6 @@ PKMN_OFFSET_ASSERT(Unk_61ee80_Self_58, field_48, 0x48);
 void Unk_5e2750(Unk_239a360_Self*);
 void Unk_5e2830(Unk_239a360_Self*);
 void Unk_5fd790(void*);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-extern u32 Unk_2771620;
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 u32 Unk_606000(void*, void*, void*, void*);
@@ -1058,45 +1017,6 @@ u64 Unk_5fd700(void* a0) {
     u64 v0 = r0 & 0xffffffff;
     Unk_5fd790(self->field_198);
     return v0;
-}
-
-// 0x71005fdee0
-Unk_5fdee0_Result1* Unk_5fdee0(void*, void* a1) {
-    Unk_5fdee0_Arg1* p1_ = static_cast<Unk_5fdee0_Arg1*>(a1);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_5fdee0_Result1* r1 = p1_->vf2(0x80, 8);
-    if (r1 == nullptr) {
-        p1_->vf23();
-        __builtin_trap();
-    }
-    new (r1) Unk_236d378;
-    r1->field_38 = 0;
-    r1->field_40 = 0;
-    r1->field_30 = 0;
-    r1->field_20 = 0;
-    r1->field_28 = 0;
-    r1->field_10 = nullptr;
-    r1->field_18 = 0;
-    nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    r1->field_50 = 0;
-    r1->field_68 = 0;
-    r1->field_70 = 0;
-    r1->field_58 = 0;
-    r1->field_60 = 0;
-    new (r1) Unk_239b6b0;
-    r1->field_10 = r1;
-    r1->field_18 = 0x80;
-    r1->field_78 = 0;
-    r1->field_20 = 8;
-    r1->field_8 = p1_;
-    --r0->field_80;
-    return r1;
 }
 
 // 0x7100603250
