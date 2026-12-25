@@ -16,6 +16,7 @@
 #include <new>
 
 #include <types.h>
+#include <type_traits>
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
@@ -49,7 +50,8 @@ public:
     template <class I, class D, class C, class M, class F>
     Unk_6ce3d0_Callable(I invoke, D dispose, C copy, M move, F&& function)
         : field_0(0), field_8(nullptr), field_10(nullptr), field_18(0) {
-        ::new (static_cast<void*>(field_20)) F(static_cast<F&&>(function));
+        ::new (static_cast<void*>(field_20))
+            typename std::decay<F>::type(static_cast<F&&>(function));
         field_0 = reinterpret_cast<u64>(invoke);
         field_8 = reinterpret_cast<Dispose>(dispose);
         field_10 = reinterpret_cast<Copy>(copy);

@@ -468,7 +468,8 @@ struct Unk_b9e520_Local60_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_b9e520_Local60_0, field_48, 0x48);
 bool Unk_b94160(void*);
-void Unk_b60780(void*, bool, void*, u32);
+class Unk_239a418_Handle;
+void Unk_b60780(void*, bool, const Unk_239a418_Ref<Unk_239a418_Handle>&, u32);
 Unk_239a418_Type* Unk_b9fa90();
 bool Unk_b7f290_check(const Unk_b7f290*, const Unk_b7f290_arg1*);
 Unk_b9cfd0_Local68 Unk_b6a530(void*, u32, u32, u64);
@@ -494,8 +495,9 @@ void Unk_b9a810(void* a0) {
                 p3 = nullptr;
             }
             Unk_b60780(p3, false,
-                       Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_f8>(
-                           Unk_239a418_Ref<Unk_b9a810_Self_f8>(self->field_f8).m_ptr)),
+                       *reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>*>(
+                           Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_f8>(
+                               Unk_239a418_Ref<Unk_b9a810_Self_f8>(self->field_f8).m_ptr))),
                        8);
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_b9a810_S1*>(&p3->field_48)->vf3();
@@ -518,8 +520,9 @@ void Unk_b9a810(void* a0) {
         p8 = nullptr;
     }
     Unk_b60780(p8, false,
-               Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_100>(
-                   Unk_239a418_Ref<Unk_b9a810_Self_100>(self->field_100).m_ptr)),
+               *reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>*>(
+                   Unk_Temporary(Unk_239a418_Ref<Unk_b9a810_Self_100>(
+                       Unk_239a418_Ref<Unk_b9a810_Self_100>(self->field_100).m_ptr))),
                8);
     if (p8 == nullptr) {
         return;
