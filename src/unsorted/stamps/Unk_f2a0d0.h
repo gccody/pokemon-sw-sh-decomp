@@ -26,6 +26,15 @@ PKMN_SIZE_ASSERT(Unk_f2a0d0_Id, 0x28);
 
 // The part of a stamp copied field by field (0x7100f2a0d0, 0x7100f29270).
 struct Unk_f2a0d0_Look {
+    Unk_f2a0d0_Look()
+        : field_0(0),
+          field_4(0),
+          field_8(0),
+          field_c(0),
+          field_d(0),
+          field_10(0),
+          field_14(0),
+          field_18(-1) {}
     Unk_f2a0d0_Look(const Unk_f2a0d0_Look& other)
         : field_0(other.field_0),
           field_4(other.field_4),
@@ -43,16 +52,35 @@ struct Unk_f2a0d0_Look {
     u8 field_d;
     u32 field_10;
     u32 field_14;
-    u32 field_18;
+    s32 field_18;
 };
 PKMN_SIZE_ASSERT(Unk_f2a0d0_Look, 0x1c);
 
 struct Unk_f2a0d0_Stamp {
+    Unk_f2a0d0_Stamp()
+        : field_0(-1),
+          field_4(-1),
+          field_8(0),
+          field_c(0),
+          field_10(0),
+          field_14(0xff),
+          field_30(0),
+          field_50(0),
+          field_51(0),
+          field_52(0),
+          field_53(0) {}
+
     // No stamp has -1 as its id.
     bool IsEmpty() const { return field_4 == -1; }
-    u32 field_0;
+
+    s32 field_0;
     s32 field_4;
-    u16 field_8[21];
+    u32 field_8;
+    u8 field_c;
+    u32 field_10;
+    u8 field_14;
+    u16 field_16[13];
+    u16 field_30;
     Unk_f2a0d0_Look field_34;
     u8 field_50;
     u8 field_51;
@@ -61,6 +89,8 @@ struct Unk_f2a0d0_Stamp {
     Unk_f2a0d0_Id field_58;
     u16 field_80[13];
 };
+PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamp, field_16, 0x16);
+PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamp, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamp, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamp, field_34, 0x34);
 PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamp, field_50, 0x50);
@@ -70,14 +100,20 @@ PKMN_SIZE_ASSERT(Unk_f2a0d0_Stamp, 0xa0);
 struct Unk_f2a0d0_Stamps {
     static const u32 kPage = 50;
 
-    // The page shown: the first, or the third's selection of it.
-    Unk_f2a0d0_Stamp field_0[9][kPage];
+    // The ones there are (0), the new ones (1), the selection shown (2), and
+    // what those three were (3 to 5).
+    Unk_f2a0d0_Stamp field_0[7][kPage];
+    Unk_f2a0d0_Stamp field_dac0[2 * kPage];
     Unk_f2a0d0_Stamp field_11940;
     u32 field_119e0;
     u32 field_119e4;
     u32 field_119e8;
+    u32 field_119ec;
     u64 field_119f0[2];
+    u32 field_11a00;
 };
+PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamps, field_dac0, 0xdac0);
+PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamps, field_11a00, 0x11a00);
 PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamps, field_11940, 0x11940);
 PKMN_OFFSET_ASSERT(Unk_f2a0d0_Stamps, field_119f0, 0x119f0);
 
