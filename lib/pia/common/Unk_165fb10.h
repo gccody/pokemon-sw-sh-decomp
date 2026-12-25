@@ -82,6 +82,13 @@ PKMN_SIZE_ASSERT(SocketStreamBase, 0x18);
 
 }  // namespace common
 
+// What 0x7101652d50 takes: an nn::ldn::Ipv4Address, by value.
+struct Unk_1652d50_Host {
+    Unk_1652d50_Host(u32 value) : m_Value(value) {}
+
+    u32 m_Value;
+};
+
 // A polymorphic 0x20-byte value: 16 bytes compared with memcmp
 // (0x7101653860) and a u16.
 class Unk_1652c70 {
@@ -97,6 +104,7 @@ public:
     u32 Unk_16532e0() const;                             // its serialized size
     Unk_165e060 Unk_1653370(u8* buffer, u32* size, u32 capacity) const;
     Unk_165e060 Unk_1653520(const u8* buffer, u32 size);
+    void Unk_1652d50(Unk_1652d50_Host host);  // sets an IPv4 host
     void Unk_16538d0();  // clears both fields
 
     u8 field_8[0x10];

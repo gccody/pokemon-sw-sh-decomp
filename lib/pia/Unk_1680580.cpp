@@ -36,11 +36,20 @@ PKMN_OFFSET_ASSERT(Unk_1680580_Self, field_310, 0x310);
 PKMN_OFFSET_ASSERT(Unk_1680580_Self, field_468, 0x468);
 PKMN_OFFSET_ASSERT(Unk_1680580_Self, field_83bc, 0x83bc);
 
-bool Unk_1694230(void*, u8);
+namespace nn {
+namespace pia {
+namespace local {
+class LocalProtocol {
+public:
+    bool vf57(u8 index);
+};
+}  // namespace local
+}  // namespace pia
+}  // namespace nn
 
 // 0x7101680580
 bool Unk_1680580(Unk_1680580_Self* self, u8 station) {
-    const bool result = Unk_1694230(self, station);
+    const bool result = reinterpret_cast<nn::pia::local::LocalProtocol*>(self)->vf57(station);
     if (!self->field_468) {
         const u32 address = self->field_310->field_80[station].field_28;
         for (u32 i = 0; i < 8; i++) {

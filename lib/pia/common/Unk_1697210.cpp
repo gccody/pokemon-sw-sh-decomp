@@ -37,7 +37,7 @@ public:
     virtual void vf1();
     virtual nn::pia::Unk_165e060 vf2(u8* buffer, u32* size, u32 capacity);
     virtual nn::pia::Unk_165e060 vf3(const u8* buffer, u32 capacity);
-    virtual u16 vf4();
+    virtual u32 vf4();
 };
 
 // What an update describes (placeholder).

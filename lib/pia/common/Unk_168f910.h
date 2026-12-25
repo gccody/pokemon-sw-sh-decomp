@@ -276,10 +276,16 @@ PKMN_SIZE_ASSERT(BrowseMatchmakeJob, 0x60);
 
 // What LocalLeaveWithHostMigrationJobNew is created with (placeholder): the
 // object at its field_18 has an address at 0x2a0.
-struct Unk_16953a0_arg0;
+namespace nn {
+namespace pia {
+namespace local {
+class LocalProtocol;
+}  // namespace local
+}  // namespace pia
+}  // namespace nn
 struct Unk_16903c0_arg1 {
     u8 _0[0x18];
-    Unk_16953a0_arg0* field_18;
+    nn::pia::local::LocalProtocol* field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_16903c0_arg1, field_18, 0x18);
 

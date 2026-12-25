@@ -654,6 +654,7 @@ struct Unk_1692780_Self_308 {
 };
 struct Unk_1692780_Self_300;
 struct nn::pia::local::LocalProtocol {
+    Unk_168aa00_Local30 Unk_1694ea0(::Unk_1655080* context);
     Unk_1692780_Self_300* Unk_1692780();
     bool Unk_1694a60();
     u8 Unk_16955c0();
@@ -952,7 +953,6 @@ struct Unk_169e430_Local30 {
 PKMN_OFFSET_ASSERT(Unk_169e430_Local30, field_0, 0x0);
 void Unk_1655330_set(Unk_1655330*);
 bool Unk_1694e90_check(const Unk_1694e90*);
-Unk_168aa00_Local30 Unk_1694ea0(void*, void*);
 void Unk_168abb0(void*);
 void Unk_168ab60_call(Unk_168ab60*);
 void Unk_168b670(void*);
@@ -1012,7 +1012,7 @@ u64 Unk_168aa00(void* a0) {
             if (Unk_1694e90_check(reinterpret_cast<const Unk_1694e90*>(p1))) {
                 return 5;
             }
-            Unk_168aa00_Local30 l0 = Unk_1694ea0(self->field_78, self->field_60);
+            Unk_168aa00_Local30 l0 = reinterpret_cast<nn::pia::local::LocalProtocol*>(self->field_78)->Unk_1694ea0(reinterpret_cast<Unk_1655080*>(self->field_60));
             if (l0.field_0 != 0) {
                 return 5;
             }

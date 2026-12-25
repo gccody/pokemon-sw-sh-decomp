@@ -200,7 +200,16 @@ struct Unk_1696bb0_Self {
 PKMN_OFFSET_ASSERT(Unk_1696bb0_Self, field_4e8, 0x4e8);
 PKMN_OFFSET_ASSERT(Unk_1696bb0_Self, field_518, 0x518);
 void Unk_1655290(Unk_1655080*);
-nn::pia::Unk_165e060 Unk_1694ea0(void*, void*);
+namespace nn {
+namespace pia {
+namespace local {
+class LocalProtocol {
+public:
+    Unk_165e060 Unk_1694ea0(::Unk_1655080* context);
+};
+}  // namespace local
+}  // namespace pia
+}  // namespace nn
 void Unk_1655190_update(Unk_1655190*);
 nn::pia::Unk_165e060 Unk_1689b50(void*, void*, u32);
 nn::pia::Unk_165e060 Unk_1689560(void*, void*);
@@ -221,7 +230,7 @@ u32 Unk_168a610(void* a0) {
             return 5;
         }
         p0->Unk_16551b0(nn::pia::Unk_165e060Value<0>());
-        nn::pia::Unk_165e060 l0 = Unk_1694ea0(self->field_60, self->field_58);
+        nn::pia::Unk_165e060 l0 = reinterpret_cast<nn::pia::local::LocalProtocol*>(self->field_60)->Unk_1694ea0(self->field_58);
         if (l0.m_Value != 0) {
             self->field_58->Unk_1655110();
             Unk_1655190_update(reinterpret_cast<Unk_1655190*>(self->field_58));

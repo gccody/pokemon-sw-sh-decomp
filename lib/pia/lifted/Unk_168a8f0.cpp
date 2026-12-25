@@ -244,7 +244,16 @@ void Unk_1716390(void*);
 void Unk_169a6f0_set(Unk_169a6f0*);
 void Unk_16874e0(void*);
 void Unk_168a790(void*);
-nn::pia::Unk_165e060 Unk_1694ea0(void*, void*);
+namespace nn {
+namespace pia {
+namespace local {
+class LocalProtocol {
+public:
+    Unk_165e060 Unk_1694ea0(::Unk_1655080* context);
+};
+}  // namespace local
+}  // namespace pia
+}  // namespace nn
 bool Unk_16a8050(u64);
 void Unk_16a7cd0(void*);
 extern void* Unk_27fb2d8;
@@ -368,7 +377,7 @@ nn::pia::Unk_165e060 Unk_1696cc0(void* a0) {
         self->field_518 = 0;
     }
     self->field_470 = 1;
-    nn::pia::Unk_165e060 l0 = Unk_1694ea0(self, reinterpret_cast<Unk_1655080*>(&self->field_4e8));
+    nn::pia::Unk_165e060 l0 = reinterpret_cast<nn::pia::local::LocalProtocol*>(self)->Unk_1694ea0(reinterpret_cast<Unk_1655080*>(&self->field_4e8));
     if (l0.m_Value == 0) {
         self->field_518 = 5;
         return l0;
