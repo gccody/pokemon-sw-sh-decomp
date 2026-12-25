@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/net_request/Unk_15b9340.h"
+
 struct Unk_15b7a70;
 struct Unk_15b7b20;
 struct Unk_15b7b20_arg1;
@@ -46,7 +48,6 @@ void Unk_15b7a70_set(Unk_15b7a70*);
 void Unk_15cf190(nn::nex::qBuffer*, u64, u64);
 void Unk_15b7b20_set(Unk_15b7b20*, const Unk_15b7b20_arg1*);
 void Unk_15cf460(nn::nex::qBuffer*);
-void Unk_6a8ff0(void*, void*);
 extern void* Unk_27f2a18;
 inline Unk_2410fa8::Unk_2410fa8() {
     field_8 = 1;
@@ -72,8 +73,5 @@ Unk_2410f88::Unk_2410f88() : Unk_2410fa8() {
     field_28 = 0;
     field_30 = 0;
     Unk_15cf460(reinterpret_cast<nn::nex::qBuffer*>(field_38));
-    Unk_6a8ff0(p1, field_78);
-    field_80 = 0;
-    field_70 = &field_78;
-    field_78 = nullptr;
+    static_cast<Unk_NexMap<u8, u32>*>(p1)->clear();
 }

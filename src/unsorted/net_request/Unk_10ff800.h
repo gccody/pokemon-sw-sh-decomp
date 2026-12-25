@@ -6,51 +6,9 @@
 // simple getters are in src/unsorted/leaf/Unk_10ff940.cpp, their functions in
 // Unk_10ff800.cpp, and what makes them is in Unk_10fb9f0.cpp.
 // Placeholder types: rename and move once the classes are known.
-#include <cstddef>
-#include <new>
-#include <utility>
-#include <vector>
 
 #include "unsorted/net_request/Unk_10ff440.h"
-
-void* Unk_15b9340(size_t size);
-void Unk_15b9390(void* p);
-
-namespace nn {
-namespace nex {
-
-// NEX's allocator and vector, as lib/nex/include/nn/nex/qVector.h declares
-// them (src/ doesn't have NEX's include path): the steps' vectors allocate
-// through 0x71015b9340 and free through 0x71015b9390.
-template <class T>
-class MemAllocator {
-public:
-    typedef T value_type;
-    MemAllocator() {}
-    template <class U>
-    MemAllocator(const MemAllocator<U>&) {}
-    T* allocate(size_t n) { return static_cast<T*>(Unk_15b9340(n * sizeof(T))); }
-    void deallocate(T* p, size_t) { Unk_15b9390(p); }
-    // A construct() of its own: libc++ then copies the elements one by one.
-    template <class U, class... Args>
-    void construct(U* p, Args&&... args) {
-        ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
-    }
-    template <class U>
-    bool operator==(const MemAllocator<U>&) const {
-        return true;
-    }
-    template <class U>
-    bool operator!=(const MemAllocator<U>&) const {
-        return false;
-    }
-};
-
-template <class T>
-class qVector : public std::vector<T, MemAllocator<T>> {};
-
-}  // namespace nex
-}  // namespace nn
+#include "unsorted/net_request/Unk_15b9340.h"
 
 // The steps' elements: destroyed through their vtables' slot 0.
 class Unk_2418138_Item {

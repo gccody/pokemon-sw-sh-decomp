@@ -3,7 +3,9 @@
 // types and names. Rename and move once the owning classes are known.
 #include <arm_neon.h>
 #include <types.h>
+
 #include <new>
+#include "unsorted/net_request/Unk_15b9340.h"
 
 struct Unk_15b7a70;
 struct Unk_15b7b20;
@@ -165,7 +167,6 @@ Unk_244d698* Unk_15b6dc0(u64);
 void Unk_15b7a70_set(Unk_15b7a70*);
 void Unk_15cf190(nn::nex::qBuffer*, u64, u64);
 void Unk_15b7b20_set(Unk_15b7b20*, const Unk_15b7b20_arg1*);
-void Unk_6a8ff0(void*, void*);
 void Unk_15cf460(nn::nex::qBuffer*);
 extern void* Unk_27f2a18;
 u32 Unk_6a6120_call(void*);
@@ -200,7 +201,7 @@ bool Unk_6a8810(void* a0, u64 a1) {
                         static_cast<const Unk_15b7b20_arg1*>(p1));
         Unk_15b7b20_set(reinterpret_cast<Unk_15b7b20*>(&r1->field_18),
                         static_cast<const Unk_15b7b20_arg1*>(p1));
-        Unk_6a8ff0(p0, *reinterpret_cast<void**>(reinterpret_cast<u8*>(r1) + 0x28));
+        static_cast<Unk_NexMap<u8, u32>*>(p0)->~Unk_NexMap();
         r1->field_30 = 0;
         r1->field_20 = &r1->field_28;
         *reinterpret_cast<void**>(reinterpret_cast<u8*>(r1) + 0x28) = nullptr;

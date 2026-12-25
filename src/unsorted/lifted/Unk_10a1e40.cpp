@@ -3,6 +3,9 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "contents/btl_spot/source/state/Unk_23a2b20.h"
+#include "unsorted/net_request/Unk_15b9340.h"
+
 struct Unk_239a418_Handle;
 template <typename>
 struct Unk_239a418_Ref;
@@ -77,7 +80,6 @@ PKMN_OFFSET_ASSERT(Unk_10a1ef0_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_10a1ef0_Arg1, field_8, 0x8);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_10a28f0(void*, void*, void*);
 
 // 0x71010a1e40
 void Unk_10a1e40(void* a0, void* a1, u64 a2) {
@@ -90,10 +92,8 @@ void Unk_10a1e40(void* a0, void* a1, u64 a2) {
                     ? Unk_Lock<Unk_240f100>(static_cast<Unk_239a418_Handle*>(self->field_70))
                     : Unk_239a418_Ref<Unk_240f100>();
             Unk_240f100* p0 = l0.m_ptr;
-            if (static_cast<void*>(reinterpret_cast<Unk_10a1e40_Arg1*>(p0->field_80)) != p1_) {
-                Unk_10a28f0(reinterpret_cast<Unk_10a1e40_Arg1*>(p0->field_80), p1_->field_0,
-                            p1_->field_8);
-            }
+            *reinterpret_cast<Unk_NexVector<Unk_23a2b20>*>(p0->field_80) =
+                *reinterpret_cast<const Unk_NexVector<Unk_23a2b20>*>(p1_);
             self->field_68 = 0x101;
         }
         return;
@@ -112,10 +112,8 @@ void Unk_10a1ef0(void* a0, void* a1, u64 a2) {
                     ? Unk_Lock<Unk_240f100>(static_cast<Unk_239a418_Handle*>(self->field_10))
                     : Unk_239a418_Ref<Unk_240f100>();
             Unk_240f100* p0 = l0.m_ptr;
-            if (static_cast<void*>(reinterpret_cast<Unk_10a1ef0_Arg1*>(p0->field_80)) != p1_) {
-                Unk_10a28f0(reinterpret_cast<Unk_10a1ef0_Arg1*>(p0->field_80), p1_->field_0,
-                            p1_->field_8);
-            }
+            *reinterpret_cast<Unk_NexVector<Unk_23a2b20>*>(p0->field_80) =
+                *reinterpret_cast<const Unk_NexVector<Unk_23a2b20>*>(p1_);
             self->field_8 = 0x101;
         }
         return;

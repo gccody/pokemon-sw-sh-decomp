@@ -59,23 +59,8 @@ PKMN_OFFSET_ASSERT(Unk_15a65c0_Arg1, field_18, 0x18);
 struct Unk_244d888 {
     Unk_244d888();
 };
-struct Unk_15ab430_Self {
-    u8 _0[0x20];
-    u8 field_20[0x8];
-    void* field_28;
-    u8 _30[0x8];
-    u8 field_38[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ab430_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_15ab430_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_15ab430_Self, field_38, 0x38);
 struct nn::nex::qBuffer {
     ~qBuffer();
-};
-struct Unk_244ddc8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244ddc8() {}
 };
 namespace nn { namespace os { void DestroySystemEvent(nn::os::SystemEventType*); }}
 void Unk_1638220(nn::nex::ClientProtocol*);
@@ -84,7 +69,6 @@ void Unk_15b6e10(void*);
 void Unk_15bc5d0(const char*, const char*);
 void Unk_15a5a50_write(nn::nex::ByteStream*, const Unk_15a5a50&);
 Unk_244d888* Unk_15b6dc0(u64);
-void Unk_6a8ff0(void*, void*);
 
 // 0x710159c860
 void Unk_159c860(void* a0) {
@@ -130,12 +114,4 @@ Unk_244d888* Unk_15a7970() {
         return r0;
     }
     return r0;
-}
-
-// 0x71015ab430
-void Unk_15ab430(void* a0) {
-    Unk_15ab430_Self* self = static_cast<Unk_15ab430_Self*>(a0);
-    new (self) Unk_244ddc8;
-    reinterpret_cast<nn::nex::qBuffer*>(self->field_38)->~qBuffer();
-    Unk_6a8ff0(self->field_20, self->field_28);
 }
