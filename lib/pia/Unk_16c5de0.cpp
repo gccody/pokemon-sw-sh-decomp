@@ -19,8 +19,8 @@ struct Unk_245d1b8 {
     Unk_245d1b8();
     u8 _0[0x260];
 };
-struct Unk_16d3dc0 {
-    Unk_16d3dc0();
+struct Unk_245cfa8 {
+    Unk_245cfa8();
     u8 _0[0x18d8];
 };
 struct Unk_245e358 {
@@ -92,7 +92,7 @@ struct Unk_16c5de0_Self {
     nn::nex::MatchmakeSession* field_70;
     Unk_16c5de0_78* field_78;
     void* field_80;
-    Unk_16d3dc0* field_88;
+    Unk_245cfa8* field_88;
     Unk_245d1b8* field_90;
     Unk_16c5de0_98* field_98;
     u8 _a0[0x28];
@@ -124,7 +124,7 @@ nn::pia::Unk_165e060 Unk_16c5de0(void* a0) {
     self->field_60 = static_cast<Unk_16c5de0_60*>(Unk_NewCleared(sizeof(Unk_16c5de0_60), 8));
     self->field_68 = nullptr;
     self->field_90 = Unk_New<Unk_245d1b8>();
-    self->field_88 = Unk_New<Unk_16d3dc0>();
+    self->field_88 = Unk_New<Unk_245cfa8>();
     self->field_c8 = Unk_New<Unk_245e358>();
     self->field_168 = Unk_New<Unk_245d158>();
     self->field_218 = Unk_New<Unk_245d248>();

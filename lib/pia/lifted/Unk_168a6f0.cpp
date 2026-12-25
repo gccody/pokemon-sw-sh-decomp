@@ -1862,11 +1862,11 @@ nn::pia::Unk_165e060 Unk_16c0ab0(Unk_16c0ab0_arg0* a0, nn::pia::mesh::MeshPacket
 }
 
 // 0x71016c0d50
-nn::pia::Unk_165e060 Unk_16c0d50(void* a0, u64 a1, void* a2, u64 a3, void* a4, u64 a5, u64 a6) {
+nn::pia::Unk_165e060 Unk_16c0d50(void* a0, void* a1, void* a2, u32 a3, void* a4, u64 a5, u64 a6) {
     Unk_16c0d50_Self* self = static_cast<Unk_16c0d50_Self*>(a0);
     u32 l0;
     l0 = 0;
-    nn::pia::Unk_165e060 l1 = Unk_16c0e00(self, reinterpret_cast<void*>(a1), a2, static_cast<u32>(a3), a5 & 0xffffffff, true, a6, &l0);
+    nn::pia::Unk_165e060 l1 = Unk_16c0e00(self, a1, a2, a3, a5 & 0xffffffff, true, a6, &l0);
     if (l1.m_Value != 0) {
         return l1;
     }

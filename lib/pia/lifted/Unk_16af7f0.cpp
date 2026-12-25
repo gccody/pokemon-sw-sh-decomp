@@ -58,7 +58,7 @@ struct Unk_24570f8 {
 nn::pia::transport::StationManager* Unk_174de50_get(const Unk_174de50*);
 u32 Unk_16a7a50_get(const Unk_16a7a50*);
 void* Unk_16a8380_get(const Unk_16a8380*);
-nn::pia::Unk_165e060 Unk_16c0d50(void*, u64, void*, u64, void*, u64, u64);
+nn::pia::Unk_165e060 Unk_16c0d50(void*, void*, void*, u32, void*, u64, u64);
 extern void* Unk_27fc2d8;
 extern void* Unk_27fb2d8;
 
@@ -76,7 +76,7 @@ bool Unk_16af7f0(void* a0, u64 a1, u64 a2) {
         v0 = false;
     } else {
         void* r1 = Unk_16a8380_get(static_cast<const Unk_16a8380*>(Unk_27fb2d8));
-        *(&l2) = Unk_16c0d50(r1, a2, l0, 2, &l1, self->vf3() & 0xffffffff, a1);
+        *(&l2) = Unk_16c0d50(r1, reinterpret_cast<void*>(a2), l0, 2, &l1, self->vf3() & 0xffffffff, a1);
         v0 = l2.m_Value == 0;
     }
     new (&l1) Unk_24570f8;
