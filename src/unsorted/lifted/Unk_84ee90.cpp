@@ -35,7 +35,7 @@ void Unk_812020(const Unk_811d90_Self*, u8, u32);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 
 // 0x710084ee90
-void Unk_84ee90(void* a0) {
+void Unk_84ee90(void* a0, void*, void*) {
     Unk_84ee90_S0* l1;
     Unk_84ee90_S1 l2;
     Unk_84ee90_S0 l0;

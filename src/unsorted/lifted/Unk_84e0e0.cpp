@@ -23,7 +23,7 @@ void Unk_812890(const Unk_811d90_Self*, u32, u32);
 void Unk_80ee90(const Unk_80e920_Self*, u8, s32);
 
 // 0x710084e0e0
-void Unk_84e0e0(void* a0) {
+void Unk_84e0e0(void* a0, void*, void*) {
     u32 v0 = 0;
     do {
         void* r0 = Unk_7fe210_call(static_cast<const Unk_7fe210*>(

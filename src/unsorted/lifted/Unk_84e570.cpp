@@ -27,7 +27,7 @@ void* Unk_828760_getField680(const Unk_828760*);
 void Unk_82a2a0(Unk_23acc58*, Unk_23acc98_Result&, const Unk_82a2a0_Arg&);
 
 // 0x710084e570
-void Unk_84e570(void* a0) {
+void Unk_84e570(void* a0, void*, void*) {
     Unk_84e570_Local30 l0;
     Unk_84e570_S0 l1;
     if (Unk_80f000(static_cast<const Unk_80e920_Self*>(
