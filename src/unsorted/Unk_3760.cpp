@@ -89,10 +89,10 @@ struct Unk_236d418;
 struct Unk_236d468;
 struct Unk_236d548;
 struct Unk_236d768;
+class Unk_236d328;
 struct Unk_New {
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
-    Unk_24ba608_Data_0* Unk_7860(void*);
     Unk_24ba688_Data_0* Unk_9750(void*);
     Unk_24ba6a8_Data_0* Unk_ac10(void*);
     Unk_24ba6b8_Data_0* Unk_b020(void*);
@@ -970,7 +970,8 @@ void Unk_3760(void* a0) {
     Unk_5cf9c0(static_cast<Unk_7c20_Interface*>(
         p17 == nullptr ? nullptr : static_cast<void*>(p17->field_48)));
     Unk_eac750(Unk_24ba5f8);
-    Unk_24ba608_Data_0* r4 = Unk_New().Unk_7860(p1);
+    Unk_24ba608_Data_0* r4 = reinterpret_cast<Unk_24ba608_Data_0*>(
+        Unk_New().Create<Unk_236d328>(static_cast<Unk_239a418_Allocator*>(p1)));
     Unk_24ba608_Data_0* p18 = Unk_24ba608;
     Unk_24ba608 = r4;
     if (p18 != nullptr) {
