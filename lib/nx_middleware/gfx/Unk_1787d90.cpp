@@ -532,9 +532,9 @@ void Unk_1788f20(Unk_1787d90_CommandBuffer* self, const Unk_1788560_View* view, 
     nvnCommandBufferClearTexture(self->field_b8, texture, textureView, &region, color, 0xf);
 }
 
-// 0x7101789130
+// 0x7101789130: the region isn't used (a caller passes none, 0x71005efcd0).
 void Unk_1789130(Unk_1787d90_CommandBuffer* self, const Unk_1788560_View* view, f32 depth,
-                 int stencil, int mode) {
+                 int stencil, int mode, const int*) {
     void* texture = view->field_8;
     void* textureView = view->field_10;
     nvnCommandBufferSetScissor(self->field_b8, 0, 0, 0x7fffffff, 0x7fffffff);

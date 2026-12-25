@@ -7,6 +7,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_5da0d0.h"
 #include "unsorted/Unk_5faec0.h"
 
 namespace movie {
@@ -90,38 +91,6 @@ struct Unk_5be420_Item {
 // 0x71005be420
 template void std::vector<Unk_5be420_Item, Unk_2771620_Allocator<Unk_5be420_Item>>::
     __emplace_back_slow_path<Unk_5be420_Ptr, u32&>(Unk_5be420_Ptr&&, u32&);
-
-// An object with its own count, and a reference to one.
-struct Unk_5da0d0_Object {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-class Unk_5da0d0_Ref {
-public:
-    Unk_5da0d0_Ref() : m_ptr(nullptr) {}
-    Unk_5da0d0_Ref(const Unk_5da0d0_Ref& other) : m_ptr(other.m_ptr) {
-        if (m_ptr)
-            m_ptr->vf2();
-    }
-    Unk_5da0d0_Ref(Unk_5da0d0_Ref&& other) : m_ptr(other.Unk_Release()) {}
-    ~Unk_5da0d0_Ref() {
-        if (m_ptr) {
-            m_ptr->vf3();
-            m_ptr = nullptr;
-        }
-    }
-
-    Unk_5da0d0_Object* Unk_Release() {
-        Unk_5da0d0_Object* ptr = m_ptr;
-        m_ptr = nullptr;
-        return ptr;
-    }
-
-private:
-    Unk_5da0d0_Object* m_ptr;
-};
 
 // 0x71005d9ec0
 template void std::vector<Unk_5da0d0_Ref, Unk_2771620_Allocator<Unk_5da0d0_Ref>>::

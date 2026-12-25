@@ -3,8 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_1108720;
-struct Unk_1134fa0;
 struct Unk_120d8d0;
 struct Unk_120d8d0_arg1;
 struct Unk_120d8e0;
@@ -130,10 +128,6 @@ void Unk_120d8f0_call(const Unk_120d8f0*) __attribute__((visibility("hidden")));
 void Unk_120d910_update() __attribute__((visibility("hidden")));
 void Unk_120d920_set(const Unk_120d920*, Unk_120d920_arg1*) __attribute__((visibility("hidden")));
 void Unk_120d930_set(const Unk_120d930*, Unk_120d930_arg1*) __attribute__((visibility("hidden")));
-u32 Unk_120e890(void*, void*, void*);
-u32 Unk_1108720_call(const Unk_1108720*);
-void** Unk_1134fa0_getField710Ptr(Unk_1134fa0*);
-u32 Unk_1108a50(void*);
 
 // 0x71012074a0
 void Unk_12074a0(void* a0) {
@@ -226,80 +220,4 @@ void Unk_12074a0(void* a0) {
     }
     self->field_160 = v2;
     self->field_168 = v3;
-}
-
-// 0x710120eb80
-u32 Unk_120eb80(void* a0, void* a1, void* a2, void* a3) {
-    void** self = static_cast<void**>(a0);
-    void** p1_ = static_cast<void**>(a1);
-    void** p2_ = static_cast<void**>(a2);
-    void** p3_ = static_cast<void**>(a3);
-    u32 r0 = Unk_120e890(self, p1_, p2_);
-    void* p0 = *p3_;
-    void* p1 = *p2_;
-    if ((reinterpret_cast<u64>(p0) | reinterpret_cast<u64>(p1)) != 0) {
-        if (p0 == nullptr && p1 != nullptr) {
-            return r0;
-        }
-        if (p0 == nullptr || p1 != nullptr) {
-            u32 r1 = Unk_1108720_call(static_cast<const Unk_1108720*>(
-                *Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p0))));
-            u32 v0 = Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p0))) * r1;
-            u32 r2 = Unk_1108720_call(static_cast<const Unk_1108720*>(
-                *Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p1))));
-            if (v0 <=
-                Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p1))) * r2) {
-                return r0;
-            }
-        }
-    }
-    void* p2 = *p2_;
-    *p2_ = *p3_;
-    *p3_ = p2;
-    void* p3 = *p2_;
-    void* p4 = *p1_;
-    if ((reinterpret_cast<u64>(p3) | reinterpret_cast<u64>(p4)) != 0) {
-        u32 v1 = r0 + 1;
-        if (p3 == nullptr && p4 != nullptr) {
-            return v1;
-        }
-        if (p3 == nullptr || p4 != nullptr) {
-            u32 r3 = Unk_1108720_call(static_cast<const Unk_1108720*>(
-                *Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p3))));
-            u32 v2 = Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p3))) * r3;
-            u32 r4 = Unk_1108720_call(static_cast<const Unk_1108720*>(
-                *Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p4))));
-            if (v2 <=
-                Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p4))) * r4) {
-                return v1;
-            }
-        }
-    }
-    void* p5 = *p1_;
-    *p1_ = *p2_;
-    *p2_ = p5;
-    void* p6 = *p1_;
-    void* p7 = *self;
-    if ((reinterpret_cast<u64>(p6) | reinterpret_cast<u64>(p7)) != 0) {
-        u32 v3 = r0 + 2;
-        if (p6 == nullptr && p7 != nullptr) {
-            return v3;
-        }
-        if (p6 == nullptr || p7 != nullptr) {
-            u32 r5 = Unk_1108720_call(static_cast<const Unk_1108720*>(
-                *Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p6))));
-            u32 v4 = Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p6))) * r5;
-            u32 r6 = Unk_1108720_call(static_cast<const Unk_1108720*>(
-                *Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p7))));
-            if (v4 <=
-                Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(p7))) * r6) {
-                return v3;
-            }
-        }
-    }
-    void* p8 = *self;
-    u32 v5 = r0 + 3;
-    *self = *p1_;
-    *p1_ = p8;
-    return v5;
 }

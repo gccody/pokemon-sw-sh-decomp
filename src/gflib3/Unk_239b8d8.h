@@ -61,7 +61,8 @@ public:
     u64 field_190;
     u64 field_198;
     u64 field_1a0;
-    u64 field_1a8;
+    s32 field_1a8;
+    u32 field_1ac;
     u64 field_1b0;
     f32 field_1b8;
     f32 field_1bc;
