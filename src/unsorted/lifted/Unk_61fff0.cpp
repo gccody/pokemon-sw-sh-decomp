@@ -1614,21 +1614,6 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
     Unk_239a418();
     u8 _58[0x8];
 };
-struct Unk_239f5e8 : Unk_239a418 {
-    virtual void vf6();
-    void vf0();
-    Unk_239f5e8(u32, u32, u64, u64);
-    u32 field_60;
-    u32 field_64;
-    u8 field_68[0xe8];
-    u8 field_150[0x38];
-    u8 field_188[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_239f5e8, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_239f5e8, field_64, 0x64);
-PKMN_OFFSET_ASSERT(Unk_239f5e8, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_239f5e8, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_239f5e8, field_188, 0x188);
 struct nn_hid_VibrationPlayer_0 {
     virtual ~nn_hid_VibrationPlayer_0() {}
     virtual void vf2();
@@ -2685,28 +2670,6 @@ Unk_239eab0::Unk_239eab0(void* a0, void* a1) : Unk_2399bf0(4) {
         field_78 = nullptr;
     }
     field_78 = r0;
-}
-
-// 0x7100658d20
-Unk_239f5e8::Unk_239f5e8(u32 a0, u32 a1, u64 a2, u64 a3) : Unk_239a418() {
-    field_60 = a0;
-    field_64 = a1;
-    new (reinterpret_cast<Unk_239f698*>(field_68)) Unk_239f698();
-    new (reinterpret_cast<nn::hid::VibrationNodeConnection*>(field_150))
-        nn::hid::VibrationNodeConnection();
-    new (reinterpret_cast<nn::hid::VibrationNodeConnection*>(field_188))
-        nn::hid::VibrationNodeConnection();
-    if (field_64 != 2) {
-        reinterpret_cast<nn::hid::VibrationNodeConnection*>(field_150)->Connect(
-            reinterpret_cast<nn::hid::VibrationNode*>(reinterpret_cast<Unk_239f698*>(field_68)),
-            reinterpret_cast<nn::hid::VibrationNode*>(a2));
-        if (field_64 == 1) {
-            return;
-        }
-    }
-    reinterpret_cast<nn::hid::VibrationNodeConnection*>(field_188)->Connect(
-        reinterpret_cast<nn::hid::VibrationNode*>(reinterpret_cast<Unk_239f698*>(field_68)),
-        reinterpret_cast<nn::hid::VibrationNode*>(a3));
 }
 
 // 0x7100658e00
