@@ -81,6 +81,26 @@ static inline bool Unk_17ab4d0_Is(const Unk_17ab4d0_T* self) {
     return a | b;
 }
 
+static inline bool Unk_17ab3f0_C(const Unk_17ab4d0_T* self) {
+    if (!(self->field_58 & 1))
+        return false;
+    return self->field_5a != 0;
+}
+
+// 0x71017ab3f0: the same, or the pane itself is not
+bool Unk_17ab3f0(void* a0) {
+    const Unk_17ab4d0_T* self = static_cast<const Unk_17ab4d0_T*>(a0);
+    bool c = Unk_17ab3f0_C(self);
+    bool b = false;
+    bool a = false;
+    if (self->field_62 & 2) {
+        const Unk_17ab4d0_Material* m = Unk_17ab4d0_Get(self->field_a8);
+        a = Unk_17ab4d0_A(m);
+        b = Unk_17ab4d0_B(m);
+    }
+    return c | (a || b);
+}
+
 // 0x71017ab4d0
 bool Unk_17ab4d0(const Unk_17ab4d0_T* self) {
     return Unk_17ab4d0_Is(self);
