@@ -32,17 +32,23 @@ inline Unk_e84250_Node* Unk_e84250_Find(void* view, u64 name) {
     return Unk_e84250(view, &name);
 }
 
-// A list's.
+// A list's: a callable for each thing that happens to it, and the sound it makes when it scrolls.
 struct Unk_14e6bc0_Node {
     u8 _0[0xb0];
     Unk_add740_Callable field_b0;
     Unk_add740_Callable field_130;
     u8 _1b0[0x228];
     u64 field_3d8;
+    u8 _3e0[0x68];
+    u64 field_448;
+    const char* field_450;
+    u64 field_458;
 };
 PKMN_OFFSET_ASSERT(Unk_14e6bc0_Node, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_14e6bc0_Node, field_130, 0x130);
 PKMN_OFFSET_ASSERT(Unk_14e6bc0_Node, field_3d8, 0x3d8);
+PKMN_OFFSET_ASSERT(Unk_14e6bc0_Node, field_448, 0x448);
+PKMN_OFFSET_ASSERT(Unk_14e6bc0_Node, field_458, 0x458);
 
 // An entry's name, and its second name when it has one.
 struct Unk_14e6bc0_Names {
