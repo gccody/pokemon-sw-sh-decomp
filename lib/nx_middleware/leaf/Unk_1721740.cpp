@@ -1,6 +1,7 @@
 // Scope: common
 // Directly called leaf functions between two static initialisers (one or more
 // TUs). Placeholder types: rename and move once the owning classes are known.
+#include <pia/JointSessionJob.h>
 #include <types.h>
 
 struct Unk_1721740 {
@@ -110,26 +111,14 @@ void Unk_17233a0_set(Unk_17233a0* self, const Unk_17233a0_arg1* value) {
     self->field_e = value->field_e;
 }
 
-struct Unk_17255c0 {
-    u8 _0[0x90];
-    u32 field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_17255c0, field_90, 0x90);
-
 // 0x71017255c0
-bool Unk_17255c0_check(const Unk_17255c0* self) {
-    return self->field_90 >= 9 && self->field_90 <= 0xa;
+bool nn::pia::session::JointSessionJob::Unk_17255c0() const {
+    return field_90 >= 9 && field_90 <= 0xa;
 }
 
-struct Unk_1726360 {
-    u8 _0[0x90];
-    u32 field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_1726360, field_90, 0x90);
-
 // 0x7101726360
-bool Unk_1726360_check(const Unk_1726360* self) {
-    return self->field_90 >= 6 && self->field_90 <= 8;
+bool nn::pia::session::JointSessionJob::Unk_1726360() const {
+    return field_90 >= 6 && field_90 <= 8;
 }
 
 struct Unk_172adc0_68 {

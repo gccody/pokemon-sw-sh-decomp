@@ -2,12 +2,12 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <pia/JointSessionJob.h>
 #include <pia/common/Unk_165e060.h>
 #include <types.h>
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 
-struct Unk_1726360;
 namespace nn { namespace pia { namespace nex { struct NexSessionInfo; } } }
 struct Unk_16f8340_Self {
     u8 _0[0xfb];
@@ -97,7 +97,6 @@ struct Unk_245d868 {
     virtual ~Unk_245d868();
     Unk_245d868() {}
 };
-bool Unk_1726360_check(const Unk_1726360*);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 nn::pia::Unk_165e060 Unk_16e8740(void*, void*);
 void Unk_170d690(void*);
@@ -109,7 +108,7 @@ inline nn_pia_nex_NexSessionInfo_Base::nn_pia_nex_NexSessionInfo_Base() {
 // 0x71016f8340
 void Unk_16f8340(void* a0, u32 a1) {
     Unk_16f8340_Self* self = static_cast<Unk_16f8340_Self*>(a0);
-    bool r0 = Unk_1726360_check(reinterpret_cast<const Unk_1726360*>(self));
+    bool r0 = reinterpret_cast<const nn::pia::session::JointSessionJob*>(self)->Unk_1726360();
     u8 v0 = Unk_27fc0a8->field_162;
     if ((!r0 || reinterpret_cast<u32*>(reinterpret_cast<u8*>(Unk_27fc0a8) + 0x180)[v0 == 0] != a1) && reinterpret_cast<u32*>(reinterpret_cast<u8*>(Unk_27fc0a8) + 0x180)[v0] != a1) {
         return;

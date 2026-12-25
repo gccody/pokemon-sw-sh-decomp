@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <pia/JointSessionJob.h>
 #include <pia/common/Unk_165e060.h>
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
@@ -187,8 +188,8 @@ Unk_245f510::Unk_245f510() : nn::pia::common::StepSequenceJob() {
 }
 
 // 0x7101725e40
-void Unk_1725e40(void* a0) {
-    Unk_1725e40_Self* self = static_cast<Unk_1725e40_Self*>(a0);
+void nn::pia::session::JointSessionJob::Unk_1725e40() {
+    Unk_1725e40_Self* self = reinterpret_cast<Unk_1725e40_Self*>(this);
     self->vf23();
     u32* p0 = self->field_58;
     if (p0 != nullptr) {
