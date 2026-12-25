@@ -256,22 +256,27 @@ Unk_241b710_Self* Unk_241e1f8::Unk_119dbd0() {
     return shape;
 }
 
+// The index of a model's part with the hash, -1 when there's none.
+static inline s32 Unk_119dcf0_FindPart(const Unk_119da60_Camp* camp, u64 model, u64 hash) {
+    const std::vector<Unk_119dcf0_Part>& parts = camp->field_210.field_8->field_290[model].field_d8;
+    auto it = std::find_if(parts.begin(), parts.end(),
+                           [hash](const Unk_119dcf0_Part& part) { return part.field_0 == hash; });
+    return it == parts.end() ? -1 : static_cast<s32>(std::distance(parts.begin(), it));
+}
+
+// The index of the model with the name, -1 when there's none.
+static inline s32 Unk_119dcf0_FindModel(Unk_119da60_Camp* camp, const Unk_5b4150_Name& name) {
+    return Unk_614680(&camp->field_210, name);
+}
+
 // 0x710119dcf0: puts the tent's cloth at `value`.
-// NON_MATCHING: the original keeps two copies of the found part (one for the
-// test against the end, one for its index), with their own moves on each way
-// out of the search; this keeps one.
 bool Unk_241e1f8::Unk_119dcf0(const Unk_241b710_Vec& value) {
     Unk_119da60_Camp* camp = Unk_1130370_getField460(reinterpret_cast<const Unk_1130370*>(this));
     if (camp == nullptr)
         return false;
-    s32 index = Unk_614680(&camp->field_210, Unk_5b4150_Name("unit_obj_tent01_cloth01_01_01_bld"));
-    const std::vector<Unk_119dcf0_Part>& parts = camp->field_210.field_8->field_290[index].field_d8;
-    auto it = std::find_if(parts.begin(), parts.end(), [](const Unk_119dcf0_Part& part) {
-        return part.field_0 == 0x15083c3ab707041d;
-    });
-    Unk_119dcf0_Placement& placement = camp->field_320.at(index);
-    s32 part = it == parts.end() ? -1 : static_cast<s32>(std::distance(parts.begin(), it));
-    placement.field_80.at(part).v = value.v;
+    s32 model = Unk_119dcf0_FindModel(camp, Unk_5b4150_Name("unit_obj_tent01_cloth01_01_01_bld"));
+    s32 part = Unk_119dcf0_FindPart(camp, model, 0x15083c3ab707041d);
+    camp->field_320.at(model).field_80.at(part).v = value.v;
     return true;
 }
 

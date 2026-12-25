@@ -1,6 +1,7 @@
 // Scope: common
 // Script commands for a Pokemon's motion: one starts it, the other tells
-// whether the Pokemon stands still. Placeholder names: rename once the classes are known.
+// whether the Pokemon stands still, a third whether a motion is over. Placeholder names: rename
+// once the classes are known.
 #include <types.h>
 
 #include "field/content/Unk_13f1360.h"
@@ -165,6 +166,7 @@ public:
 struct Unk_13c15e0_Id {
     Unk_13c15e0_Id(Unk_239a418_Ref<Unk_239a418>&& other)
         : m_ptr(static_cast<Unk_239a418_Ref<Unk_239a418>&&>(other)) {}
+    Unk_13c15e0_Id(const Unk_239a418_Ref<Unk_239a418>& other) : m_ptr(other) {}
     Unk_239a418_Ref<Unk_239a418> m_ptr;
 };
 static inline void* Unk_Ptr(const Unk_13c15e0_Id& id) {
@@ -176,6 +178,7 @@ struct Unk_13c15e0_Args {
     s64 field_8;
 };
 
+bool Unk_d237f0(void* id, void* name);
 bool Unk_d24480(void* id);
 bool Unk_d23d00(void* id, u32 arg1);
 Unk_239a418_Ref<Unk_239a418> Unk_13cbc70(void* owner, void* name, void* id);
@@ -204,4 +207,27 @@ u64 Unk_13c15e0(Unk_13c13b0_Script* script, const Unk_13c15e0_Args* args) {
     bool b = object.m_ptr->Unk_Character()->vf63();
     bool c = Unk_d23d00(Unk_Ptr(object.m_ptr->Unk_Character()->vf2()), 0);
     return a && b && !c;
+}
+
+struct Unk_13bfdc0_Args {
+    s64 field_0;
+    s64 field_8;
+    s64 field_10;
+};
+
+static inline Unk_239a418_Ref<Unk_239a418> Unk_13c15e0_Handle(Unk_13c15e0_Object& object) {
+    return object.Unk_Character()->vf2();
+}
+
+// 0x71013bfdc0
+u64 Unk_13bfdc0(Unk_66efd0* script, const Unk_13bfdc0_Args* args) {
+    s64 id = args->field_8;
+    Unk_d0c0_String name = Unk_13b1210(script, args->field_10);
+    Unk_239a418_Ref<Unk_239a418> handle = Unk_13c15e0_Handle(*Unk_13c15e0_Find(id).m_ptr);
+    Unk_239a418_Ref<Unk_239a418> held(handle);
+    Unk_5cfaf0_Name motion = name.Unk_5cfaf0();
+    bool still = false;
+    if (Unk_d237f0(&held, &motion))
+        still = !Unk_d23d00(Unk_Ptr(Unk_13c15e0_Id(handle)), 0);
+    return still;
 }

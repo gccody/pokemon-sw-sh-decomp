@@ -490,7 +490,9 @@ u64 Unk_680c80(void*, void*);
 s32 Unk_680d80(void*, u64);
 bool Unk_680e70(void*, u64);
 void Unk_13c35e0(void*, void*);
-void Unk_13c4400(void*, void*);
+struct Unk_13c4400_Script;
+struct Unk_13c4400_Args;
+u64 Unk_13c4400(Unk_13c4400_Script* script, const Unk_13c4400_Args* args);
 void Unk_13c4930(u64, void*);
 void Unk_66c4e0(void*, u64);
 
@@ -800,7 +802,8 @@ void Unk_13dc8c0(void* a0, void* a1) {
     l0.field_0 = 0;
     l0.field_8 = r0;
     l0.field_10 = static_cast<s64>(r1);
-    Unk_13c4400(p0->field_98, &l0);
+    Unk_13c4400(static_cast<Unk_13c4400_Script*>(static_cast<void*>(p0->field_98)),
+                reinterpret_cast<const Unk_13c4400_Args*>(&l0));
 }
 
 // 0x71013dd5b0
