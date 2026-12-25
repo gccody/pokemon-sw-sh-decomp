@@ -136,8 +136,13 @@ PKMN_OFFSET_ASSERT(Unk_17bcb90_Local38, field_4, 0x4);
 void Unk_1787610(Unk_1787610_Info*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 Unk_17ab140_Vector2 Unk_17ab140(void*);
-void Unk_17bea00(void*, void*, void*, void*, void*, u32);
-void Unk_17bee30(void*, void*, void*, void*, void*, u32);
+struct Unk_17bd080_Window;
+struct Unk_17bd080_Vec2;
+struct Unk_17bd080_Part;
+struct Unk_17bd080_Frame;
+struct Unk_17a7450_arg1;
+void Unk_17bea00(Unk_17bd080_Window*, Unk_17a7450_arg1*, const Unk_17bd080_Vec2*, Unk_17bd080_Part*, const Unk_17bd080_Frame*, u32);
+void Unk_17bee30(Unk_17bd080_Window*, Unk_17a7450_arg1*, const Unk_17bd080_Vec2*, Unk_17bd080_Part*, const Unk_17bd080_Frame*, u32);
 
 // 0x71017a3980
 bool Unk_17a3980(void* a0, void* a1, u64 a2, u32 a3) {
@@ -246,12 +251,12 @@ void Unk_17bcb90(void* a0, void* a1) {
     s8 v2 = self->field_109;
     switch (v2) {
     case 1:
-        Unk_17bea00(self, a1, &l1, self->field_110, &l0, self->field_5a);
+        Unk_17bea00(reinterpret_cast<Unk_17bd080_Window*>(self), static_cast<Unk_17a7450_arg1*>(a1), reinterpret_cast<const Unk_17bd080_Vec2*>(&l1), reinterpret_cast<Unk_17bd080_Part*>(self->field_110), reinterpret_cast<const Unk_17bd080_Frame*>(&l0), self->field_5a);
         return;
     default:
         return;
     case 2:
-        Unk_17bee30(self, a1, &l1, self->field_110, &l0, self->field_5a);
+        Unk_17bee30(reinterpret_cast<Unk_17bd080_Window*>(self), static_cast<Unk_17a7450_arg1*>(a1), reinterpret_cast<const Unk_17bd080_Vec2*>(&l1), reinterpret_cast<Unk_17bd080_Part*>(self->field_110), reinterpret_cast<const Unk_17bd080_Frame*>(&l0), self->field_5a);
         return;
     }
 }
