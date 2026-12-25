@@ -83,7 +83,9 @@ struct Unk_ede370_Self_58 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ede370_Self_58, field_48, 0x48);
-void Unk_ede8e0(void*);
+struct Unk_23f7cf8 {
+    virtual ~Unk_23f7cf8();
+};
 inline Unk_23c1b18::~Unk_23c1b18() {
     Unk_ede370_Self_58* p0 = static_cast<Unk_23f7d18*>(this)->field_58;
     if (p0 == nullptr) {
@@ -103,5 +105,5 @@ inline Unk_2399bf0::~Unk_2399bf0() {
 
 // 0x7100ede370
 Unk_23f7d18::~Unk_23f7d18() {
-    Unk_ede8e0(field_80);
+    reinterpret_cast<Unk_23f7cf8*>(field_80)->Unk_23f7cf8::~Unk_23f7cf8();
 }
