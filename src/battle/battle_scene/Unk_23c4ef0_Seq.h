@@ -67,8 +67,8 @@ inline void Unk_23c4ef0_ReadBool(void* seq, bool* out) {
     Unk_140bd40(seq, out, 1);
 }
 
-// What the view system holds at +0x4a8 and +0x4c8. Its setters are inline:
-// the original loads the object before the value it stores.
+// What the view system holds at +0x4a8 and +0x4c8 (a camera, with Unk_9a71a0's members). Its
+// setters are inline: the original loads the object before the value it stores.
 struct Unk_23c4ef0_Light {
     void SetField_a0(f32 value) { field_a0 = value; }
     void SetField_b0(const Unk_23c4ef0_Vec& value) { field_b0 = value; }
@@ -167,7 +167,7 @@ PKMN_OFFSET_ASSERT(Unk_23c41f8, field_8c, 0x8c);
 // What the view system holds at +0x5c8.
 struct Unk_23c4ef0_Scene {
     void Unk_98a1c0();
-    void Unk_98a1e0(u32 arg1, u32 arg2, s32 arg3);
+    void Unk_98a1e0(u8 arg1, u8 arg2, s32 arg3);
     void Unk_98a230();
     void Unk_98a290(u8 arg1, u32 arg2, bool arg3);
     void Unk_98a8b0();
@@ -204,6 +204,21 @@ void Unk_8ea490(u64 self);
 // where its memory came from (+0x8 ... +0x20), as gflib3's objects do.
 template <class T, class... Args>
 T* Unk_23c4ef0_New(Unk_239a418_Allocator* allocator, Args&&... args) {
+    Unk_2771620_Scope scope(allocator);
+    void* p = allocator->vf2(sizeof(T), alignof(T));
+    if (p == nullptr)
+        allocator->vf23();
+    T* object = ::new (p) T(std::forward<Args>(args)...);
+    object->field_8 = allocator;
+    object->field_10 = reinterpret_cast<u64>(object);
+    object->field_18 = sizeof(T);
+    object->field_20 = alignof(T);
+    return object;
+}
+
+// As Unk_23c4ef0_New, and inline.
+template <class T, class... Args>
+inline T* Unk_23c4ef0_Make(Unk_239a418_Allocator* allocator, Args&&... args) {
     Unk_2771620_Scope scope(allocator);
     void* p = allocator->vf2(sizeof(T), alignof(T));
     if (p == nullptr)

@@ -6,10 +6,22 @@
 #include <types.h>
 
 struct Unk_23c4ef0_Callable {
+    // The functions as one: the assignment knows that they're 16-byte aligned, the constructor
+    // doesn't use it.
     struct alignas(16) Functions {
         u64 words[4];
     };
-    Unk_23c4ef0_Callable(const Unk_23c4ef0_Callable&);
+    struct Words {
+        u64 words[4];
+    };
+    Unk_23c4ef0_Callable(const Unk_23c4ef0_Callable& other)
+        : field_0(0), field_8(nullptr), field_10(0), field_18(0) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+            copy(other.storage, storage);
+            *reinterpret_cast<Words*>(this) = *reinterpret_cast<const Words*>(&other);
+        }
+    }
     template <typename Call, typename Destroy, typename Copy, typename Move, typename T>
     Unk_23c4ef0_Callable(Call call, Destroy destroy, Copy copy, Move move, T&& captures)
         : field_0(0), field_8(nullptr), field_10(0), field_18(0) {

@@ -14,6 +14,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a4c0.h"
+#include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_23f4660.h"
 
 struct Unk_23c4ef0_Light;
@@ -171,7 +172,13 @@ public:
     bool field_4b0;
     u8 _4b1[0x4fc - 0x4b1];
     u8 field_4fc;
+    u8 _4fd[0x510 - 0x4fd];
+    Unk_1106320_Node field_510;
+    u8 _520[0x5c0 - 0x520];
+    Unk_239a418_Ref<Unk_239a418> field_5c0;
 };
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_510, 0x510);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_5c0, 0x5c0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3c0, 0x3c0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3d0, 0x3d0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3f0, 0x3f0);
@@ -553,8 +560,8 @@ public:
     virtual void vf311();
     virtual void vf312();
     virtual void vf313();
-    virtual u32 vf314();
-    virtual u32 vf315();
+    virtual u8 vf314();
+    virtual u8 vf315();
     virtual void vf316();
     virtual void vf317();
     virtual void vf318();
