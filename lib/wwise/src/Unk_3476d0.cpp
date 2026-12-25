@@ -55,8 +55,20 @@ UNK_3476D0_READ(3476d0, 3b89e0, 3b7ed0)
 UNK_3476D0_READ(347840, 363ef0, 363980)
 // 0x71003479b0
 UNK_3476D0_READ(3479b0, 34b010, 34b140)
+struct Unk_34ca60_Self;
+u32 Unk_34c780(Unk_34ca60_Self* self, u8* data, u32 size);
+Unk_3476d0_Obj* Unk_34c610(u32 id);
+
+static inline u32 Unk_348080_Init(Unk_3476d0_Obj* self, u32* source, u32 size) {
+    return Unk_34c780(reinterpret_cast<Unk_34ca60_Self*>(self), reinterpret_cast<u8*>(source), size);
+}
+
 // 0x7100348080
-UNK_3476D0_READ(348080, 34c610, 34c780)
+u32 Unk_348080(Unk_3476d0_Self* self, const Unk_3476d0_Data* data, Unk_3476d0_Out* out,
+               Unk_3476d0_Index* index) {
+    return Unk_3476d0_Read<Unk_34c610, Unk_348080_Init>(self, data, out, index);
+}
+
 // 0x71003484f0
 UNK_3476D0_READ(3484f0, 35c210, 35c490)
 // 0x7100348660
