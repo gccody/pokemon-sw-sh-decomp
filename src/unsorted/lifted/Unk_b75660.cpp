@@ -307,9 +307,13 @@ PKMN_OFFSET_ASSERT(Unk_b79460_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_b79460_Self, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_b79460_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_b79460_Self, field_c8, 0xc8);
-struct Unk_236d3d8 {
-    Unk_236d3d8();
+// 0x770 bytes, seven holders: src/unsorted/Unk_b7a5b0.cpp.
+class Unk_b7a5b0 {
+public:
+    ~Unk_b7a5b0();
 };
+
+struct Unk_236d3d8 {};
 struct Unk_b79460_Self_b8 {
     virtual void vf0();
     virtual void vf1();
@@ -1004,7 +1008,7 @@ void Unk_b79460(void* a0) {
     Unk_236d3d8* p0 = self->field_b0;
     self->field_b0 = nullptr;
     if (p0 != nullptr) {
-        new (p0) Unk_236d3d8();
+        reinterpret_cast<Unk_b7a5b0*>(p0)->~Unk_b7a5b0();
         Unk_b79460_Self_b8* p1 = self->field_b8;
         p1->vf3(p0, self->field_c0, self->field_c8);
     }

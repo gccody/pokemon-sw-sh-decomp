@@ -71,8 +71,13 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
+// 0x770 bytes, seven holders: src/unsorted/Unk_b7a5b0.cpp.
+class Unk_b7a5b0 {
+public:
+    ~Unk_b7a5b0();
+};
+
 struct Unk_236d3d8 {
-    Unk_236d3d8();
     u64 _0[0x23];
     u64 field_118;
     u8 field_120[0x80];
@@ -223,7 +228,7 @@ void Unk_b78b00(void* a0, void* a1) {
     if (p3 == nullptr) {
         p4 = &self->field_b8;
     } else {
-        new (p3) Unk_236d3d8();
+        reinterpret_cast<Unk_b7a5b0*>(p3)->~Unk_b7a5b0();
         self->field_b8->vf3(p3, self->field_c0, self->field_c8);
         p4 = &self->field_b8;
     }
