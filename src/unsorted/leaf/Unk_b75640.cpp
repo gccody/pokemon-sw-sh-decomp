@@ -240,9 +240,6 @@ bool Unk_b7fa70_check(const Unk_b7fa70* self, const Unk_b7fa70_arg1* value) {
     return 0;
 }
 
-// 0x7100b80fd0
-void Unk_b80fd0_update() {}
-
 struct Unk_b80fe0_arg1 {
     u64 field_0;
 };
@@ -253,11 +250,6 @@ struct Unk_b80fe0 {
 };
 PKMN_OFFSET_ASSERT(Unk_b80fe0, field_0, 0x0);
 
-// 0x7100b80fe0
-void Unk_b80fe0_set(const Unk_b80fe0* self, Unk_b80fe0_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
 struct Unk_b80ff0_arg1 {
     u64 field_0;
 };
@@ -267,8 +259,3 @@ struct Unk_b80ff0 {
     u64 field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_b80ff0, field_0, 0x0);
-
-// 0x7100b80ff0
-void Unk_b80ff0_set(const Unk_b80ff0* self, Unk_b80ff0_arg1* value) {
-    value->field_0 = self->field_0;
-}
