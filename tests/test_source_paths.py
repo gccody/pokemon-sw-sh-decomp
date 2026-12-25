@@ -23,6 +23,14 @@ def test_tu_path_matches_the_vendors_absolute_path(tmp_path):
     assert p.compare(tu, tu, ORIGINAL + "PhysX_3.4/Source/PhysX/src/NpActor.cpp") is False
 
 
+def test_a_path_relative_to_the_build_directory_names_the_same_file(tmp_path):
+    p = paths(tmp_path)
+    tu = f"{tmp_path.as_posix()}/lib/physx/PhysX_3.4/Source/PhysX/src/NpScene.cpp"
+    mine = "../../lib/physx/PhysX_3.4/Source/PhysX/src/NpScene.cpp"
+    assert p.compare(tu, mine, ORIGINAL + "PhysX_3.4/Source/PhysX/src/NpScene.cpp") is True
+    assert p.compare(tu, mine, ORIGINAL + "PhysX_3.4/Source/PhysX/src/NpActor.cpp") is False
+
+
 def test_header_paths_resolve_against_the_vendors_work_dir(tmp_path):
     p = paths(tmp_path)
     tu = f"{tmp_path.as_posix()}/lib/physx/PhysX_3.4/Source/PhysX/src/NpScene.cpp"
