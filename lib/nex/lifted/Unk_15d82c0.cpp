@@ -91,6 +91,7 @@ struct Unk_15e3ce0_Self_38 {
 };
 PKMN_OFFSET_ASSERT(Unk_15e3ce0_Self_38, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_15e3ce0_Self_38, field_60, 0x60);
+namespace nn { namespace nex { class StationURL; } }
 struct Unk_15ea920_Return {
     u64 _0[0x1];
     bool field_8;
@@ -303,8 +304,8 @@ Unk_15e3ce0_Return Unk_15e3ce0(void* a0) {
 }
 
 // 0x71015ea920
-Unk_15ea920_Return Unk_15ea920(void* a0) {
-    Unk_15ea920_Self* self = static_cast<Unk_15ea920_Self*>(a0);
+Unk_15ea920_Return Unk_15ea920(nn::nex::StationURL* a0) {
+    Unk_15ea920_Self* self = reinterpret_cast<Unk_15ea920_Self*>(a0);
     Unk_15ea920_Return result;
     nn::nex::String l0;
     Unk_15ea920_Self_38* p0;

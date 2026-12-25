@@ -10,6 +10,8 @@ class String;
 // 0x71015bc1e0: copies at most `length` characters of `str` (all of it for
 // -1) into the string, growing its buffer when needed.
 void Unk_15bc1e0(nn::nex::String* self, const char* str, size_t length);
+// 0x71015bc340: the same from UTF-16 text (`length` counts the bytes in UTF-8).
+void Unk_15bc340(nn::nex::String* self, const char16_t* text, size_t length);
 
 namespace nn {
 namespace nex {
@@ -29,6 +31,12 @@ public:
         m_buf[0] = '\0';
         m_capacity = sizeof(m_buf);
         Unk_15bc1e0(this, text, static_cast<size_t>(-1));
+    }
+    // A copy of UTF-16 text (0x71016c7f40).
+    explicit String(const char16_t* text) : m_ptr(m_buf) {
+        m_buf[0] = '\0';
+        m_capacity = sizeof(m_buf);
+        Unk_15bc340(this, text, static_cast<size_t>(-1));
     }
     // The copies libc++'s vector<String> makes (0x7101598d30) inline it.
     String(const String& other) : String() { Unk_15bc1e0(this, other.m_ptr, static_cast<size_t>(-1)); }
