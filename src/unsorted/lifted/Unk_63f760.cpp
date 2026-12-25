@@ -5,9 +5,8 @@
 #include <types.h>
 #include <vector>
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_611bd0.h"
 
-void Unk_611bd0(void*, void*);
-void Unk_682dd0(void*);
 struct Unk_63f760_T {
     Unk_63f760_T() = default;
     Unk_63f760_T(const Unk_63f760_T& other) {
@@ -16,9 +15,6 @@ struct Unk_63f760_T {
     ~Unk_63f760_T() { Unk_682dd0(this); }
     float32x4_t f0[31];
 };
-void Unk_5fc550(void*);
-void Unk_611bd0(void*, void*);
-void Unk_682dd0(void*);
 struct Unk_63f900_T {
     Unk_63f900_T() { Unk_5fc550(this); }
     Unk_63f900_T(const Unk_63f900_T& other) {

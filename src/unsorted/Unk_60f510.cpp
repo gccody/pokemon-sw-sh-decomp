@@ -18,27 +18,13 @@ template void std::vector<Unk_60fa90_Item, Unk_2771620_Allocator<Unk_60fa90_Item
                                                                  u32&,
                                                                  u32&);
 
-// The record, made with two numbers more.
-struct alignas(16) Unk_611dd0_Item {
-    Unk_611dd0_Item(const Unk_236d1d8& callbacks, u32 a, u32 b, const Unk_5cf0f0_Name& name) {
-        Unk_5fc9d0(this, const_cast<Unk_236d1d8*>(&callbacks), a, b,
-                   const_cast<Unk_5cf0f0_Name*>(&name));
-    }
-    Unk_611dd0_Item(const Unk_611dd0_Item& other) {
-        Unk_611bd0(this, const_cast<Unk_611dd0_Item*>(&other));
-    }
-    ~Unk_611dd0_Item() { Unk_682dd0(this); }
-
-    u8 field_0[0x1f0];
-};
-PKMN_SIZE_ASSERT(Unk_611dd0_Item, 0x1f0);
-
 // 0x7100611dd0
-template void std::vector<Unk_611dd0_Item, Unk_2771620_Allocator<Unk_611dd0_Item>>::
-    __emplace_back_slow_path<Unk_236d1d8&, u32&, u32&, Unk_5cf0f0_Name&>(Unk_236d1d8&,
-                                                                         u32&,
-                                                                         u32&,
-                                                                         Unk_5cf0f0_Name&);
+template void std::vector<Unk_611bd0_Record, Unk_2771620_Allocator<Unk_611bd0_Record>>::
+    __emplace_back_slow_path<const Unk_611bd0_Record&, u32&, u32&, const Unk_5cf0f0_Name&>(
+        const Unk_611bd0_Record&,
+        u32&,
+        u32&,
+        const Unk_5cf0f0_Name&);
 
 struct alignas(16) Unk_61a320_Item {
     Unk_61a320_Item() {}

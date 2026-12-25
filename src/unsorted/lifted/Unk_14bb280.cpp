@@ -121,7 +121,15 @@ struct Unk_14bb280_Local60_18 {
 PKMN_OFFSET_ASSERT(Unk_14bb280_Local60_18, field_48, 0x48);
 extern u32 Unk_2771620;
 void* Unk_5fda10(void*, u32);
-void Unk_5fc600(void*, void*, void*);
+class Unk_236d1d8;
+struct Unk_5cf0f0_Name;
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields(const Unk_236d1d8&, const Unk_5cf0f0_Name&);
+};
+inline void Unk_5fc600(void* self, void* callbacks, void* name) {
+    new (self) Unk_611bd0_Fields(*static_cast<const Unk_236d1d8*>(callbacks),
+                                 *static_cast<const Unk_5cf0f0_Name*>(name));
+}
 void Unk_682dd0(void*);
 u64* Unk_5fd000(u64);
 namespace nn {

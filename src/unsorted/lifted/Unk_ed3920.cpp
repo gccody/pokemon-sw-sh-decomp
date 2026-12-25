@@ -1036,7 +1036,13 @@ void Unk_602710(void*, void*);
 extern u8 Unk_23f78a0;
 Unk_239a418_Ref<void> Unk_ee72b0(const Unk_ee72b0_Owner*);
 Unk_ed6e00_Local230 Unk_6829a0(u64);
-void Unk_611740(void*, void*);
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields& operator=(Unk_611bd0_Fields&&);
+};
+inline void Unk_611740(void* self, void* other) {
+    *static_cast<Unk_611bd0_Fields*>(self) =
+        static_cast<Unk_611bd0_Fields&&>(*static_cast<Unk_611bd0_Fields*>(other));
+}
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
