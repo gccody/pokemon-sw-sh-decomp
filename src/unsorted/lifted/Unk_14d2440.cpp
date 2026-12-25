@@ -361,7 +361,7 @@ void Unk_14d3580(void*);
 extern u32 Unk_2771620;
 Unk_14d6570_Local50 Unk_14b1a10(u64, bool);
 void Unk_14d6620(void*, void*, bool);
-Unk_14d6770_Local50 Unk_14b1a60(u64, bool, u32);
+Unk_14d6770_Local50 Unk_14b1a60(const char*, bool, u32);
 u32 Unk_765520(void*);
 void Unk_14d7670(void*, f32, u32);
 u32 Unk_7651c0(void*);
@@ -472,8 +472,7 @@ u64 Unk_14d6570(void* a0, bool a1) {
 
 // 0x71014d6770
 u64 Unk_14d6770(void* a0, bool a1, u32 a2) {
-    Unk_14d6770_Local50 l0 =
-        Unk_14b1a60(reinterpret_cast<u64>("bin/appli/icon_type/bin/type_dummy.arc"), true, a2);
+    Unk_14d6770_Local50 l0 = Unk_14b1a60("bin/appli/icon_type/bin/type_dummy.arc", true, a2);
     Unk_14d6620(a0, &l0, (a1 & 1) != 0);
     if (l0.field_18 != 0) {
         Unk_14d6770_Local50_0* p0 = l0.field_0;

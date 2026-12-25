@@ -53,7 +53,7 @@ extern template void Unk_14b18e0_Vector::resize(size_t);
 class Unk_23a1510;
 extern void* Unk_24ba5d8;
 u32 Unk_7c2b60(void* language);
-Unk_23f4660_Name Unk_14b1a60(u64 path, bool localized, u32 language);
+Unk_23f4660_Name Unk_14b1a60(const char* path, bool localized, u32 language);
 
 // A file of the list.
 struct Unk_14b1570_Entry : flatbuffers::Table {
@@ -101,8 +101,7 @@ nn::Result Unk_14b1570(Unk_14b1570_Self* self) {
         self->field_1b8[i] = Unk_62b1d0_Item(name);
         Unk_5dd790_Request<Unk_23a1510>(
             self->field_1e8[i],
-            Unk_14b1a60(reinterpret_cast<u64>(name), self->field_1b0->field_c(),
-                        Unk_7c2b60(Unk_24ba5d8)),
+            Unk_14b1a60(name, self->field_1b0->field_c(), Unk_7c2b60(Unk_24ba5d8)),
             self->field_178 ? reinterpret_cast<void*>(self->field_178) : self->field_8);
     }
     return result;
