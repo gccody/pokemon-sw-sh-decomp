@@ -6,6 +6,7 @@
 #include "contents/trainer_license/state/Unk_14aae90.h"
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_6b8610.h"
+#include "unsorted/unk_b2b110/Unk_b6d300_Element.h"
 
 void Unk_6bfc20(void*, void*, u64, void*, u64, void*);
 void Unk_6aff90(void*, void*, u64, void*, u64, void*);
@@ -30,20 +31,6 @@ struct Unk_6afe30_Element {
     u64 field_8;
 };
 PKMN_SIZE_ASSERT(Unk_6afe30_Element, 0x10);
-
-struct Unk_b6d300_Value {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-};
-
-struct Unk_b6d300_Element {
-    u64 field_0;
-    u64 field_8;
-    Unk_239a418_Ref2<Unk_239a418> field_10;
-    Unk_b6d300_Value field_18;
-};
-PKMN_SIZE_ASSERT(Unk_b6d300_Element, 0x28);
 
 // 0x710065a3c0
 Unk_239a418_Ref2<Unk_239a418>& Unk_65a3c0(void* a0, const Unk_239a418_Ref2<Unk_239a418>& a1) {
