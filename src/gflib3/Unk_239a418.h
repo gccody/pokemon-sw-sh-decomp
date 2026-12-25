@@ -285,11 +285,11 @@ class Unk_239a418_Handle : public Unk_239a4c0_Base, public Unk_239a458 {
 public:
     // `owner` is the object's interface at +0x50, kept as what gives its type
     // (its first slot).
-    explicit Unk_239a418_Handle(Unk_239a498* owner)
+    explicit Unk_239a418_Handle(Unk_239a498& owner)
         : field_50(0),
           field_54(0),
           field_58(nullptr),
-          field_60(reinterpret_cast<Unk_239a418_Owner*>(owner)) {}
+          field_60(reinterpret_cast<Unk_239a418_Owner*>(&owner)) {}
     // Out of line (not written here): the vtable isn't emitted with the
     // constructors.
     void vf3() override;
@@ -305,7 +305,13 @@ PKMN_OFFSET_ASSERT(Unk_239a418_Handle, field_54, 0x54);
 PKMN_OFFSET_ASSERT(Unk_239a418_Handle, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_239a418_Handle, field_60, 0x60);
 
-class Unk_239a418 : public Unk_239a418_Base, public Unk_239a458, public Unk_239a498 {
+// Both interfaces come to the object through one class: the constructor stores
+// its vptrs in the order of a class with two bases, the second's address
+// worked out only when it's stored (0x71005e2350, and the copies of it on
+// other interfaces).
+class Unk_239a418_Interfaces : public Unk_239a458, public Unk_239a498 {};
+
+class Unk_239a418 : public Unk_239a418_Base, public Unk_239a418_Interfaces {
 public:
     Unk_239a418();
     ~Unk_239a418() override {}

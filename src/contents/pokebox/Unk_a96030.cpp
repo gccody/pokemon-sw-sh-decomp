@@ -720,14 +720,12 @@ void Unk_23c81e8::Unk_aa50d0(bool value) {
 // test: the callee's parameter is a C++ reference in the original.
 struct Unk_aa4680_Message {
     explicit Unk_aa4680_Message(Unk_239a418* ptr) : m_ptr(ptr) {
-        Unk_239a458& count = *ptr;
         if (ptr)
-            count.vf4();
+            Unk_GetCount().vf4();
     }
-    ~Unk_aa4680_Message() {
-        Unk_239a458& count = *m_ptr;
-        count.vf5();
-    }
+    ~Unk_aa4680_Message() { Unk_GetCount().vf5(); }
+
+    Unk_239a458& Unk_GetCount() { return *m_ptr; }
 
     Unk_239a418* m_ptr;
 };
