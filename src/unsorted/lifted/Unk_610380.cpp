@@ -5,9 +5,8 @@
 #include <types.h>
 #include <vector>
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_611bd0.h"
 
-void Unk_611bd0(void*, void*);
-void Unk_682dd0(void*);
 struct Unk_610380_T {
     Unk_610380_T() = default;
     Unk_610380_T(const Unk_610380_T& other) {

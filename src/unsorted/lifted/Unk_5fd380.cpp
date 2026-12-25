@@ -887,7 +887,12 @@ void Unk_61d660_call(const Unk_61d660*, const Unk_61d660_arg1*)
 void Unk_61d680_update() __attribute__((visibility("hidden")));
 void Unk_61d690_set(const Unk_61d690*, Unk_61d690_arg1*) __attribute__((visibility("hidden")));
 void Unk_61d6a0_set(const Unk_61d6a0*, Unk_61d6a0_arg1*) __attribute__((visibility("hidden")));
-void Unk_5fc550(void*);
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields();
+};
+inline void Unk_5fc550(void* self) {
+    new (self) Unk_611bd0_Fields();
+}
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_61e890_call(Unk_61e890*);
 extern Unk_2777300_Data Unk_2777300;

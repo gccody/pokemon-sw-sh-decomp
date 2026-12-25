@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include "unsorted/Unk_611bd0.h"
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -53,9 +54,6 @@ struct Unk_bf98d0_Part {
 };
 void* Unk_5fda10(void*, u32);
 struct Unk_bf98d0_Item;
-void Unk_5fc600(void*, void*, void*);
-void Unk_611740(void*, void*);
-void Unk_682dd0(void*);
 struct Unk_bf98d0_Item {
     Unk_bf98d0_Item(void* part, const Unk_5cfaf0_Name& name) {
         Unk_5fc600(this, part, const_cast<Unk_5cfaf0_Name*>(&name));

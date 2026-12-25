@@ -361,7 +361,12 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 extern void* Unk_2778af0;
 extern Unk_24ba728_Data_0* Unk_24ba728;
-void Unk_5fc550(void*);
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields();
+};
+inline void Unk_5fc550(void* self) {
+    new (self) Unk_611bd0_Fields();
+}
 void Unk_699740(void*, void*);
 struct Unk_2771620_Scope {
     struct Stack {

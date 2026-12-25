@@ -6,7 +6,6 @@
 #include <types.h>
 #include <new>
 
-struct Unk_17873f0_Info;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -33,46 +32,6 @@ template <typename T>
 inline T* Unk_Temporary(T&& value) {
     return &value;
 }
-struct Unk_5fc550_Self {
-    u64 field_0;
-    const char* field_8;
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    const char* field_28;
-    u64 field_30;
-    u64 field_38;
-    u8 _40[0x8];
-    u64 field_48;
-    u8 field_50[0x80];
-    u8 field_d0[0x80];
-    u8 field_150[0x20];
-    u8 field_170[0x60];
-    u64 field_1d0;
-    u64 field_1d8;
-    u8 field_1e0;
-};
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_d0, 0xd0);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_170, 0x170);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_1d0, 0x1d0);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_1d8, 0x1d8);
-PKMN_OFFSET_ASSERT(Unk_5fc550_Self, field_1e0, 0x1e0);
-struct Unk_236d308 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_236d308() {}
-};
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -271,7 +230,6 @@ PKMN_OFFSET_ASSERT(Unk_614a00_Self, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_614a00_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_614a00_Self, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_614a00_Self, field_c0, 0xc0);
-void Unk_17873f0(Unk_17873f0_Info*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -301,30 +259,6 @@ inline void Unk_60d9a0_Make(Unk_60d9a0_Result1* r1) {
     r1->field_50 = 0;
     new (r1) Unk_239c500;
     memset(r1->field_80, 0, 0x20);
-}
-
-// 0x71005fc550
-void Unk_5fc550(void* a0) {
-    Unk_5fc550_Self* self = static_cast<Unk_5fc550_Self*>(a0);
-    self->field_0 = 0xcbf29ce484222645;
-    self->field_8 = "";
-    self->field_10 = 0;
-    self->field_18 = 0;
-    self->field_30 = 0;
-    self->field_20 = 0xcbf29ce484222645;
-    self->field_28 = "";
-    self->field_38 = 0;
-    memset(self->field_d0, 0, 0x20);
-    memset(self->field_50, 0, 0x20);
-    new (reinterpret_cast<u8*>(self) + 0x40) Unk_236d308;
-    self->field_48 = 0;
-    void* p0 = self->field_170;
-    self->field_1e0 = 1;
-    memset(self->field_150, 0, 0x80);
-    self->field_1d0 = 0;
-    self->field_1d8 = 0xffffffff00000006;
-    Unk_17873f0(static_cast<Unk_17873f0_Info*>(p0));
-    self->field_1e0 = 1;
 }
 
 // 0x710060d9a0

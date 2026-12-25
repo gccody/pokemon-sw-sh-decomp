@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_619060_0;
@@ -145,7 +146,12 @@ struct Unk_652830_Self {
 PKMN_OFFSET_ASSERT(Unk_652830_Self, field_220, 0x220);
 PKMN_OFFSET_ASSERT(Unk_652830_Self, field_228, 0x228);
 extern u32 Unk_2771620;
-void Unk_5fc550(void*);
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields();
+};
+inline void Unk_5fc550(void* self) {
+    new (self) Unk_611bd0_Fields();
+}
 void Unk_5cf8c0(nn::os::LightEventType*, nn::os::EventClearMode, bool);
 namespace nn {
 namespace os {

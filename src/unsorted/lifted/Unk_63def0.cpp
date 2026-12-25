@@ -4,6 +4,7 @@
 #include <string.h>
 #include <types.h>
 #include <new>
+#include "unsorted/Unk_611bd0.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_5e5840_Key;
@@ -294,8 +295,10 @@ struct Unk_64d590_Arg1_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_64d590_Arg1_18, field_48, 0x48);
-struct Unk_64d590_S0 {
-    u64 _0[0x3e];
+union Unk_64d590_S0 {
+    Unk_64d590_S0() {}
+    ~Unk_64d590_S0() {}
+    Unk_611bd0_Fields field_0;
 };
 struct Unk_653e00_Self_200;
 struct Unk_653e00_Self_220;
@@ -391,10 +394,6 @@ struct Unk_239f338 : Unk_239f338_0, Unk_239f338_48, Unk_239f338_50 {
     ~Unk_239f338();
     Unk_239f338() {}
 };
-void Unk_5fc550(void*);
-void Unk_5fc600(void*, void*, void*);
-void Unk_611740(void*, void*);
-void Unk_682dd0(void*);
 void Unk_699f60(void*, void*);
 
 // 0x710063def0
@@ -461,13 +460,15 @@ Unk_239ee90::Unk_239ee90(void* a0, void* a1) : Unk_2399bf0(4) {
     field_78 = r0;
     Unk_64d590_Arg1_88* p3 = p1_->field_88;
     Unk_64d590_S0 l0;
+    Unk_611bd0_Fields* r1 = &l0.field_0;
     if (p3 != nullptr && p3->field_170 != 0) {
-        Unk_5fc600(&l0, p1_->field_80, p1_->field_60);
+        new (r1) Unk_611bd0_Fields(*reinterpret_cast<const Unk_236d1d8*>(p1_->field_80),
+                                   *reinterpret_cast<const Unk_5cf0f0_Name*>(p1_->field_60));
     } else {
-        Unk_5fc550(&l0);
+        new (r1) Unk_611bd0_Fields();
     }
-    Unk_611740(field_80, &l0);
-    Unk_682dd0(&l0);
+    *reinterpret_cast<Unk_611bd0_Fields*>(field_80) = static_cast<Unk_611bd0_Fields&&>(*r1);
+    Unk_682dd0(r1);
     Unk_699f60(field_78->field_b0, field_80);
 }
 

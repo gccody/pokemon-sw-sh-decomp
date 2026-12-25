@@ -347,7 +347,12 @@ PKMN_OFFSET_ASSERT(Unk_65b120_Arg1_0, field_48, 0x48);
 void Unk_5cf8c0(nn::os::LightEventType*, nn::os::EventClearMode, bool);
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
-void Unk_5fc550(void*);
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields();
+};
+inline void Unk_5fc550(void* self) {
+    new (self) Unk_611bd0_Fields();
+}
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

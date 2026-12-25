@@ -366,10 +366,24 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_5fc600(void*, void*, void*);
-void Unk_611740(void*, void*);
+class Unk_236d1d8;
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields(const Unk_236d1d8&, const Unk_5cf0f0_Name&);
+    Unk_611bd0_Fields(const Unk_611bd0_Fields&);
+    Unk_611bd0_Fields& operator=(Unk_611bd0_Fields&&);
+};
+inline void Unk_5fc600(void* self, void* callbacks, void* name) {
+    new (self) Unk_611bd0_Fields(*static_cast<const Unk_236d1d8*>(callbacks),
+                                 *static_cast<const Unk_5cf0f0_Name*>(name));
+}
+inline void Unk_611740(void* self, void* other) {
+    *static_cast<Unk_611bd0_Fields*>(self) =
+        static_cast<Unk_611bd0_Fields&&>(*static_cast<Unk_611bd0_Fields*>(other));
+}
 void Unk_682dd0(void*);
-void Unk_611bd0(void*, void*);
+inline void Unk_611bd0(void* self, void* other) {
+    new (self) Unk_611bd0_Fields(*static_cast<const Unk_611bd0_Fields*>(other));
+}
 u32 Unk_5f8bc0(const Unk_5f8bc0_Self*);
 u32 Unk_5f8c40(const Unk_5f8bc0_Self*);
 struct Unk_2771620_Scope {
