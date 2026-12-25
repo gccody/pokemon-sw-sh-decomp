@@ -1,7 +1,7 @@
 // Scope: common
+#include <flatbuffers/flatbuffers.h>
 #include <types.h>
 #include <algorithm>
-#include <flatbuffers/flatbuffers.h>
 struct Unk_de5e60_Table;
 struct Unk_de5e60_Table_4;
 struct Unk_de5e60_Table_4 : flatbuffers::Table {
@@ -9,7 +9,9 @@ struct Unk_de5e60_Table_4 : flatbuffers::Table {
     u32 field_1a() const { return GetField<u32>(26, 0); }
 };
 struct Unk_de5e60_Table : flatbuffers::Table {
-    const flatbuffers::Vector<flatbuffers::Offset<Unk_de5e60_Table_4>>* field_4() const { return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_de5e60_Table_4>>*>(4); }
+    const flatbuffers::Vector<flatbuffers::Offset<Unk_de5e60_Table_4>>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_de5e60_Table_4>>*>(4);
+    }
 };
 struct Unk_de5e60_Self_68_190;
 struct Unk_de5e60_Self_68 {
@@ -24,8 +26,10 @@ struct Unk_de5e60_Self {
 PKMN_OFFSET_ASSERT(Unk_de5e60_Self, field_68, 0x68);
 
 inline const Unk_de5e60_Table_4* Unk_Find(Unk_de5e60_Self* self, u16 id) {
-    const auto* entries = flatbuffers::GetRoot<Unk_de5e60_Table>(self->field_68->field_190)->field_4();
-    auto it = std::find_if(entries->begin(), entries->end(), [&](const Unk_de5e60_Table_4* x) { return x->field_1a() == id; });
+    const auto* entries =
+        flatbuffers::GetRoot<Unk_de5e60_Table>(self->field_68->field_190)->field_4();
+    auto it = std::find_if(entries->begin(), entries->end(),
+                           [&](const Unk_de5e60_Table_4* x) { return x->field_1a() == id; });
     return it != entries->end() ? *it : nullptr;
 }
 // 0x7100de5e60

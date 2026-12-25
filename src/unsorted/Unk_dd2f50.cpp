@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include "unsorted/Unk_13ca950.h"
 struct Unk_c9f940_Manager;
 struct Unk_c9f940_Tag;
 template <typename>
@@ -132,7 +133,6 @@ struct Unk_dd2f50_S0 {
     u64 _0[0x1];
 };
 Unk_dd2f50_Local48_0_70* Unk_c9f940(Unk_c9f940_Manager*, const Unk_c9f940_Tag&);
-void Unk_13ca950(void*, void*, void*);
 extern void* Unk_27d6158;
 
 inline Unk_dd2f50_Local48_0* Unk_dd2f50_Add(Unk_dd2f50_Local48_0_70* owner) {
@@ -146,7 +146,8 @@ inline Unk_dd2f50_Local48_0* Unk_dd2f50_Add(Unk_dd2f50_Local48_0_70* owner) {
     r1->field_70 = owner;
     r1->vf7();
     void* begin = owner->field_208;
-    Unk_13ca950(&owner->field_208, begin, Unk_ByValue(Unk_239a418_Ref<Unk_dd2f50_Local48_0>(r1)));
+    Unk_13ca950_Insert(&owner->field_208, begin,
+                       Unk_ByValue(Unk_239a418_Ref<Unk_dd2f50_Local48_0>(r1)));
     reinterpret_cast<Unk_dd2f50_Local48_0_48*>(&r1->field_48)->vf3();
     return r1;
 }

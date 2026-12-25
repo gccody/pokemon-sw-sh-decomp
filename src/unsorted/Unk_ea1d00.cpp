@@ -7,7 +7,7 @@
 #include "contents/pokecamp/source/Unk_1159b90.h"
 #include "gflib3/Unk_New.h"
 
-struct Unk_2399708_Arg;
+class Unk_239a458;
 
 // 0x71005d1d30: adds a node to the ones it keeps.
 void Unk_5d1d30(void* self, void* node);
@@ -15,10 +15,7 @@ void Unk_5d1d30(void* self, void* node);
 // gflib3's node with a callable (src/gflib3/Unk_5d7670.cpp).
 class Unk_2399928 : public Unk_2399590 {
 public:
-    Unk_2399928(Unk_2399708_Arg* arg, bool flag);  // 0x71005d7670
-    // The object whose +0x48 interface that is.
-    Unk_2399928(Unk_239a458* owner, bool flag)
-        : Unk_2399928(reinterpret_cast<Unk_2399708_Arg*>(owner), flag) {}
+    Unk_2399928(Unk_239a458* arg, bool flag);  // 0x71005d7670
 
     alignas(16) u8 field_290[0x90];
 };

@@ -160,7 +160,8 @@ bool Unk_7bb9a0(void* a0) {
     Unk_24ba4e0_Data_0* p3 = Unk_24ba4e0;
     void* p4 = reinterpret_cast<void*>(reinterpret_cast<u64>(p0) - 0x50);
     Unk_7bb9a0_Self_68_60_48* p5 = p0->field_48;
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p6(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(p3->field_1d8));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p6(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(p3->field_1d8));
     u32 r2 = Unk_7a7e60_getField120(static_cast<const Unk_7a7e60*>(p4));
     void* r3 = p5->field_10->vf10(p5->field_1c);
     if (Unk_763de0_call(static_cast<const Unk_763de0*>(r3)) == 0xa) {
@@ -196,7 +197,8 @@ bool Unk_7bb9a0(void* a0) {
     } else {
         Unk_763e20(r3, r2);
         self->field_90 = false;
-        if (Unk_1367a30(reinterpret_cast<Unk_239a418*>(p6.m_ptr), 0x469) > r2 && p5->field_2a == 0) {
+        if (Unk_1367a30(reinterpret_cast<Unk_239a418*>(p6.m_ptr), 0x469) > r2 &&
+            p5->field_2a == 0) {
             self->field_90 = true;
         }
         Unk_7a7d00(reinterpret_cast<u64>(p4), 0x469, r3, true);

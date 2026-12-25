@@ -1,20 +1,25 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_b68140_Self;
 struct Unk_b68290_Self;
 struct Unk_b683e0_Self;
 struct Unk_b686b0_Self;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -52,7 +57,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 template <class A>
 struct Unk_Deleter {
     Unk_Deleter& operator=(const Unk_Deleter& other) {
@@ -331,7 +339,11 @@ struct Unk_23d0a98 {
 };
 PKMN_OFFSET_ASSERT(Unk_23d0a98, field_20, 0x20);
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -394,7 +406,8 @@ Unk_b68140_Arg2_0* Unk_b68140(Unk_b68140_Self*, void* a1, void* a2, void* a3) {
         p1->field_10 = v1;
         p1->field_18 = p1_->field_18;
         Unk_Share(p1->field_20, p1_->field_20);
-        *reinterpret_cast<Unk_Block<0x18>*>(p1->field_28) = *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
+        *reinterpret_cast<Unk_Block<0x18>*>(p1->field_28) =
+            *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
         return p1;
     }
     p2_->field_8.field_0 = p3_;
@@ -407,7 +420,8 @@ Unk_b68140_Arg2_0* Unk_b68140(Unk_b68140_Self*, void* a1, void* a2, void* a3) {
     p4->field_10 = v3;
     p4->field_18 = p1_->field_18;
     Unk_Share(p4->field_20, p1_->field_20);
-    *reinterpret_cast<Unk_Block<0x18>*>(p4->field_28) = *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
+    *reinterpret_cast<Unk_Block<0x18>*>(p4->field_28) =
+        *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
     return p4;
 }
 
@@ -439,7 +453,8 @@ Unk_b68290_Arg2_0* Unk_b68290(Unk_b68290_Self*, void* a1, void* a2, void* a3) {
         p1->field_10 = v1;
         p1->field_18 = p1_->field_18;
         Unk_Share(p1->field_20, p1_->field_20);
-        *reinterpret_cast<Unk_Block<0x18>*>(p1->field_28) = *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
+        *reinterpret_cast<Unk_Block<0x18>*>(p1->field_28) =
+            *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
         return p1;
     }
     p2_->field_8.field_0 = p3_;
@@ -452,7 +467,8 @@ Unk_b68290_Arg2_0* Unk_b68290(Unk_b68290_Self*, void* a1, void* a2, void* a3) {
     p4->field_10 = v3;
     p4->field_18 = p1_->field_18;
     Unk_Share(p4->field_20, p1_->field_20);
-    *reinterpret_cast<Unk_Block<0x18>*>(p4->field_28) = *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
+    *reinterpret_cast<Unk_Block<0x18>*>(p4->field_28) =
+        *reinterpret_cast<Unk_Block<0x18>*>(p1_->field_28);
     return p4;
 }
 
@@ -485,7 +501,8 @@ Unk_b683e0_Arg2_0* Unk_b683e0(Unk_b683e0_Self*, void* a1, void* a2, void* a3) {
         p1->field_10 = v1;
         p1->field_18 = p1_->field_18;
         Unk_Share(p1->field_20, p1_->field_20);
-        *reinterpret_cast<Unk_Block<0x20>*>(&p1->field_28) = *reinterpret_cast<Unk_Block<0x20>*>(p1_->field_28);
+        *reinterpret_cast<Unk_Block<0x20>*>(&p1->field_28) =
+            *reinterpret_cast<Unk_Block<0x20>*>(p1_->field_28);
         return p1;
     }
     p2_->field_8.field_0 = p3_;
@@ -498,7 +515,8 @@ Unk_b683e0_Arg2_0* Unk_b683e0(Unk_b683e0_Self*, void* a1, void* a2, void* a3) {
     p4->field_10 = v3;
     p4->field_18 = p1_->field_18;
     Unk_Share(p4->field_20, p1_->field_20);
-    *reinterpret_cast<Unk_Block<0x20>*>(&p4->field_28) = *reinterpret_cast<Unk_Block<0x20>*>(p1_->field_28);
+    *reinterpret_cast<Unk_Block<0x20>*>(&p4->field_28) =
+        *reinterpret_cast<Unk_Block<0x20>*>(p1_->field_28);
     return p4;
 }
 

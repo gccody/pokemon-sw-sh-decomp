@@ -1,19 +1,30 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
 struct Unk_Table;
 struct Unk_c84150;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -82,8 +93,10 @@ struct Unk_c83e50_Local40 {
 };
 PKMN_OFFSET_ASSERT(Unk_c83e50_Local40, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_c83e50_Local40, field_8, 0x8);
-template <> struct std::__1::vector<Unk_c84150, Unk_2771620_Allocator<Unk_c84150>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_c84150, Unk_2771620_Allocator<Unk_c84150>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
 };
 struct Unk_c83e50_Self_10 {
     const Unk_c83e50_Table* field_0;
@@ -93,7 +106,11 @@ struct Unk_c83e50_Self_10 {
 PKMN_OFFSET_ASSERT(Unk_c83e50_Self_10, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_c83e50_Self_10, field_8, 0x8);
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -142,22 +159,22 @@ void Unk_23e15a8::Unk_c83e50(const Unk_Table* a0) {
     u32 v16;
     v0 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_a();
     switch (v0) {
-    case 2: {
-        v1 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_16();
-        v2 = v1;
+        case 2: {
+            v1 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_16();
+            v2 = v1;
         label0:;
-        v3 = v2;
-        break;
-    }
-    case 1: {
-        v4 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_c();
-        v2 = v4;
-        goto label0;
-    }
-    default: {
-        v3 = 0xcbf29ce484222645;
-        break;
-    }
+            v3 = v2;
+            break;
+        }
+        case 1: {
+            v4 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_c();
+            v2 = v4;
+            goto label0;
+        }
+        default: {
+            v3 = 0xcbf29ce484222645;
+            break;
+        }
     }
     if (v3 != 0xcbf29ce484222645) {
         p0 = field_10;
@@ -173,85 +190,89 @@ void Unk_23e15a8::Unk_c83e50(const Unk_Table* a0) {
     }
     v6 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_a();
     switch (v6) {
-    case 2: {
-        v7 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_14();
-        v8 = v7 != 0;
+        case 2: {
+            v7 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_14();
+            v8 = v7 != 0;
         label1:;
-        p2 = field_10;
-        p3 = field_18;
-        if (p2 != p3 && p2->field_8 != v8) {
-            p4 = p2 + 1;
-            for (;;) {
-                if (p3 == p4) {
-                    v9 = v8;
+            p2 = field_10;
+            p3 = field_18;
+            if (p2 != p3 && p2->field_8 != v8) {
+                p4 = p2 + 1;
+                for (;;) {
+                    if (p3 == p4) {
+                        v9 = v8;
                     label2:;
-                    l0.field_0 = reinterpret_cast<const Unk_c83e50_Table*>(a0);
-                    l0.field_8 = v9;
-                    p5 = field_18;
-                    p6 = field_20;
-                    if (p5 != p6) {
-                        v10 = field_28;
-                        {
-                            Unk_2771620_Scope s0(reinterpret_cast<void*>(v10));
-                            p7 = l0.field_0;
-                            v11 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x8);
-                            p5->field_0 = p7;
-                            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p5) + 0x8) = v11;
+                        l0.field_0 = reinterpret_cast<const Unk_c83e50_Table*>(a0);
+                        l0.field_8 = v9;
+                        p5 = field_18;
+                        p6 = field_20;
+                        if (p5 != p6) {
+                            v10 = field_28;
+                            {
+                                Unk_2771620_Scope s0(reinterpret_cast<void*>(v10));
+                                p7 = l0.field_0;
+                                v11 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x8);
+                                p5->field_0 = p7;
+                                *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p5) + 0x8) = v11;
+                            }
+                            p8 = field_18;
+                            field_18 = p8 + 1;
+                            return;
                         }
-                        p8 = field_18;
-                        field_18 = p8 + 1;
+                        reinterpret_cast<
+                            std::__1::vector<Unk_c84150, Unk_2771620_Allocator<Unk_c84150>>*>(
+                            &field_10)
+                            ->__push_back_slow_path<const Unk_c84150&>(
+                                *reinterpret_cast<Unk_c84150*>(&l0));
                         return;
                     }
-                    reinterpret_cast<std::__1::vector<Unk_c84150, Unk_2771620_Allocator<Unk_c84150>>*>(&field_10)->__push_back_slow_path<const Unk_c84150&>(*reinterpret_cast<Unk_c84150*>(&l0));
-                    return;
+                    v12 = p4->field_8;
+                    if (v12 == v8) {
+                        break;
+                    }
+                    p4 = p4 + 1;
                 }
-                v12 = p4->field_8;
-                if (v12 == v8) {
-                    break;
-                }
-                p4 = p4 + 1;
+                p9 = p4;
+            } else {
+                p9 = p2;
             }
-            p9 = p4;
-        } else {
-            p9 = p2;
-        }
-        if (p9 != p3) {
-            return;
-        }
-        v9 = v8;
-        break;
-    }
-    default: {
-        v9 = static_cast<u32>(-1);
-        break;
-    }
-    case 1: {
-        v13 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_10();
-        v14 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_e();
-        switch (v13) {
-        case 0: {
-            v15 = v14 + 1;
-            label3:;
-            v16 = v15;
+            if (p9 != p3) {
+                return;
+            }
+            v9 = v8;
             break;
         }
         default: {
-            v16 = static_cast<u32>(-1);
+            v9 = static_cast<u32>(-1);
             break;
         }
-        case 1:
-        case 2: {
-            v15 = v14;
-            goto label3;
+        case 1: {
+            v13 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_10();
+            v14 = reinterpret_cast<const Unk_c83e50_Table*>(a0)->field_e();
+            switch (v13) {
+                case 0: {
+                    v15 = v14 + 1;
+                label3:;
+                    v16 = v15;
+                    break;
+                }
+                default: {
+                    v16 = static_cast<u32>(-1);
+                    break;
+                }
+                case 1:
+                case 2: {
+                    v15 = v14;
+                    goto label3;
+                }
+            }
+            if (static_cast<s32>(v16) >= 0) {
+                v8 = v16;
+                goto label1;
+            }
+            v9 = v16;
+            break;
         }
-        }
-        if (static_cast<s32>(v16) >= 0) {
-            v8 = v16;
-            goto label1;
-        }
-        v9 = v16;
-        break;
-    }
     }
     goto label2;
 }

@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_239a418;
@@ -11,10 +11,15 @@ struct Unk_5cfaf0_Name;
 struct Unk_e7ea90_Self;
 struct Unk_ebc2f0;
 struct Unk_ebc2f0_arg1;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -192,7 +197,11 @@ void Unk_ebc990(void*, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_ebc2f0_call(const Unk_ebc2f0*, const Unk_ebc2f0_arg1*);
 u64 Unk_ebadd0(void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern u8 Unk_1f267b0 __attribute__((visibility("hidden")));
 struct Unk_2771620_Scope {
     struct Stack {
@@ -221,8 +230,12 @@ void Unk_ebab60(void* a0) {
     l0.field_8 = "common/tips.dat";
     l0.field_10 = 0xf;
     l0.field_18 = nullptr;
-    new (&l1) Unk_ebab60_Local38(Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(p0), *reinterpret_cast<Unk_5cfaf0_Name*>(&l0), 0xa));
-    Unk_Assign(self->field_a28, Unk_239a418_Ref<Unk_ebab60_Self_a28>(reinterpret_cast<const Unk_239a418_Ref<Unk_ebab60_Self_a28>&>(l1.field_0->field_60)));
+    new (&l1) Unk_ebab60_Local38(Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(p0),
+                                            *reinterpret_cast<Unk_5cfaf0_Name*>(&l0), 0xa));
+    Unk_Assign(
+        self->field_a28,
+        Unk_239a418_Ref<Unk_ebab60_Self_a28>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_ebab60_Self_a28>&>(l1.field_0->field_60)));
     Unk_ebab60_Local38_0* p3 = l1.field_0;
     if (p3 != nullptr) {
         reinterpret_cast<Unk_ebab60_Local38_0_48*>(&p3->field_48)->vf3();
@@ -263,13 +276,15 @@ void Unk_ebab60(void* a0) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_ebab60_Local60_0_48*>(&r0->field_48)->vf2();
     }
-    Unk_67d450(reinterpret_cast<Unk_239a418*>(self->field_a28), reinterpret_cast<u64*>(&Unk_1f267b0), reinterpret_cast<Unk_239a418*>(r0));
+    Unk_67d450(reinterpret_cast<Unk_239a418*>(self->field_a28),
+               reinterpret_cast<u64*>(&Unk_1f267b0), reinterpret_cast<Unk_239a418*>(r0));
     Unk_67be60* l2;
     l2 = r0;
     if (r0 != nullptr) {
         reinterpret_cast<Unk_ebab60_Local60_0_48*>(&r0->field_48)->vf2();
     }
-    Unk_ebc2f0_call(reinterpret_cast<const Unk_ebc2f0*>(self), reinterpret_cast<const Unk_ebc2f0_arg1*>(&l2));
+    Unk_ebc2f0_call(reinterpret_cast<const Unk_ebc2f0*>(self),
+                    reinterpret_cast<const Unk_ebc2f0_arg1*>(&l2));
     Unk_67be60* p8 = l2;
     if (p8 != nullptr) {
         reinterpret_cast<Unk_ebab60_Local60_0_48*>(&p8->field_48)->vf3();

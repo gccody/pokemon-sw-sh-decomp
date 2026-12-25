@@ -1,15 +1,20 @@
 // Scope: common
+#include <stdlib.h>
+#include <string.h>
 #include <types.h>
 #include <memory>
 #include <new>
-#include <stdlib.h>
-#include <string.h>
 struct Unk_17e9010_Result;
 struct Unk_239a418_Allocator;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -174,7 +179,11 @@ struct Unk_7ed820_Self_278_8 {
 };
 extern u32 Unk_2771620;
 void Unk_7f3540(void*, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -218,7 +227,8 @@ inline void Unk_7ed820_Freer::operator()(Unk_7ed820_Self_278* ptr) const {
 }
 
 // 0x71007ed820
-Unk_23ac808::Unk_23ac808(Unk_239a418_Allocator* a0, void* a1) : Unk_236d378(), field_50(0), field_60(nullptr) {
+Unk_23ac808::Unk_23ac808(Unk_239a418_Allocator* a0, void* a1)
+    : Unk_236d378(), field_50(0), field_60(nullptr) {
     Unk_7ed820_Arg1* p1_ = reinterpret_cast<Unk_7ed820_Arg1*>(a0);
     field_460 = reinterpret_cast<u64>(a1);
     Unk_23a7aa8* r0;
@@ -248,5 +258,6 @@ Unk_23ac808::Unk_23ac808(Unk_239a418_Allocator* a0, void* a1) : Unk_236d378(), f
         Unk_2771620_Scope s1(p1_);
         Unk_7f3540(r1, p1_);
     }
-    field_278 = std::unique_ptr<Unk_7ed820_Self_278, Unk_7ed820_Freer>(r1, Unk_7ed820_Freer{p1_, 0x48, 8});
+    field_278 =
+        std::unique_ptr<Unk_7ed820_Self_278, Unk_7ed820_Freer>(r1, Unk_7ed820_Freer{p1_, 0x48, 8});
 }

@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_23dc940;
 struct Unk_239a418_Type {
@@ -78,9 +78,9 @@ struct Unk_5cbe20 {
 };
 struct Unk_23991b0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_d0acd0_Self_350;
 struct Unk_decfa0_Owner {
@@ -197,7 +197,9 @@ void Unk_decfa0_Owner::Unk_d0acd0(const float32x4_t& a0) {
     float32x4_t v2 = p2->field_70;
     u32 v3 = p2->field_1b0;
     float32x4_t l0;
-    l0 = Unk_Rotate(*reinterpret_cast<float32x4_t*>(reinterpret_cast<Unk_d0acd0_Arg1*>(const_cast<float32x4_t*>(&a0))), field_a0);
+    l0 = Unk_Rotate(*reinterpret_cast<float32x4_t*>(
+                        reinterpret_cast<Unk_d0acd0_Arg1*>(const_cast<float32x4_t*>(&a0))),
+                    field_a0);
     Unk_c70cc0(reinterpret_cast<Unk_23dc940*>(this), l0, v3, v0);
     p2->field_60 = v1;
     p2->field_1b0 = v3;

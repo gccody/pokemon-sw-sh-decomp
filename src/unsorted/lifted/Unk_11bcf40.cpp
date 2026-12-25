@@ -1,17 +1,28 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_11be150;
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_1061a40_Return {
     u64 field_0;
     u64 field_8;
@@ -108,8 +119,10 @@ struct Unk_11bcf40_Arg2_20_48 {
     virtual void vf2();
     virtual void vf3();
 };
-template <> struct std::__1::vector<Unk_11be150, Unk_2771620_Allocator<Unk_11be150>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_11be150, Unk_2771620_Allocator<Unk_11be150>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
 };
 struct Unk_11bcf40_Self_88 {
     u64 field_0;
@@ -198,7 +211,11 @@ extern u32 Unk_2771620;
 u64 Unk_1061810(u64);
 Unk_1061a40_Return Unk_1061a40(u64, u64);
 void Unk_11bd380(void*, u64);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern u64 Unk_27d1048;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -285,7 +302,10 @@ void Unk_11bcf40(void* a0, u64 a1, void* a2) {
             }
             ++self->field_88;
         } else {
-            reinterpret_cast<std::__1::vector<Unk_11be150, Unk_2771620_Allocator<Unk_11be150>>*>(self->field_80)->__push_back_slow_path<Unk_11be150>(static_cast<Unk_11be150&&>(*reinterpret_cast<Unk_11be150*>(&l0)));
+            reinterpret_cast<std::__1::vector<Unk_11be150, Unk_2771620_Allocator<Unk_11be150>>*>(
+                self->field_80)
+                ->__push_back_slow_path<Unk_11be150>(
+                    static_cast<Unk_11be150&&>(*reinterpret_cast<Unk_11be150*>(&l0)));
         }
         Unk_11bcf40_Arg2_20* p11 = l0.field_38;
         if (p11 != nullptr) {
