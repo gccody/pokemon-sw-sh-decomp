@@ -61,16 +61,6 @@ PKMN_SIZE_ASSERT(Unk_d57580_Part, 0x20);
 
 // A model (0x4c0 bytes) and its parts (+0xd8).
 struct Unk_d57580_Model {
-    // The index of the part with the hash, -1 when there's none.
-    s32 Unk_FindPart(u64 hash) const {
-        auto it =
-            std::find_if(field_d8.begin(), field_d8.end(),
-                         [hash](const Unk_d57580_Part& part) { return part.field_0 == hash; });
-        if (it == field_d8.end())
-            return -1;
-        return static_cast<s32>(it - field_d8.begin());
-    }
-
     u8 _0[0xd8];
     std::vector<Unk_d57580_Part> field_d8;
     u8 _f0[0x4c0 - 0xf0];
@@ -267,9 +257,19 @@ u8 Unk_d56dd0_Object::Unk_d57510() {
     return object->field_6b8;
 }
 
-// NON_MATCHING: scheduling and pairing only: the original materializes the
-// name's hash and characters in two registers and stores them as a pair, and
-// loads the parts' begin and end apart (this pairs them).
+// The index of the model with the name, -1 when there's none.
+static inline s32 Unk_d57580_FindModel(Unk_239ca40* camp, const Unk_5b4150_Name& name) {
+    return Unk_614680(&camp->field_210, name);
+}
+
+// The index of a model's part with the hash, -1 when there's none.
+static inline s32 Unk_d57580_FindPart(const Unk_239ca40* camp, s32 model, u64 hash) {
+    const std::vector<Unk_d57580_Part>& parts = camp->field_210.field_8->field_290[model].field_d8;
+    auto it = std::find_if(parts.begin(), parts.end(),
+                           [hash](const Unk_d57580_Part& part) { return part.field_0 == hash; });
+    return it == parts.end() ? -1 : static_cast<s32>(std::distance(parts.begin(), it));
+}
+
 // 0x7100d57580: puts the cloth of the camp's tent (the object field_400's
 // handle holds) where Unk_d63430 says.
 void Unk_d56dd0_Object::Unk_d57580(u8 arg) {
@@ -277,10 +277,10 @@ void Unk_d56dd0_Object::Unk_d57580(u8 arg) {
     if (field_400.m_ptr != nullptr)
         camp = Unk_DynamicCast<Unk_239ca40>(reinterpret_cast<Unk_239a498*>(
             reinterpret_cast<Unk_239a418_Handle*>(field_400.m_ptr)->field_60));
-    s32 index = Unk_614680(&camp->field_210, Unk_5b4150_Name("unit_obj_tent01_cloth01_01_01_bld"));
+    s32 index = Unk_d57580_FindModel(camp, Unk_5b4150_Name("unit_obj_tent01_cloth01_01_01_bld"));
     if (index < 0)
         return;
-    s32 part = camp->field_210.field_8->field_290[index].Unk_FindPart(0x15083c3ab707041d);
+    s32 part = Unk_d57580_FindPart(camp, index, 0x15083c3ab707041d);
     if (part < 0)
         return;
     float32x4_t value = Unk_d63430(arg);
