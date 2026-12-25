@@ -5,6 +5,7 @@
 #include <types.h>
 
 struct Unk_11691e0;
+struct Unk_1169370;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace std {
@@ -66,7 +67,10 @@ template <>
 struct std::__1::vector<Unk_11691e0, Unk_2771620_Allocator<Unk_11691e0>> {
     void reserve(u64);
 };
-void Unk_1169370(void*, u64);
+template <>
+struct std::__1::vector<Unk_1169370, Unk_2771620_Allocator<Unk_1169370>> {
+    void reserve(u64);
+};
 
 // 0x7101169160
 Unk_241bec8::Unk_241bec8() : Unk_239a418() {
@@ -80,10 +84,14 @@ Unk_241bec8::Unk_241bec8() : Unk_239a418() {
     field_78 = v0;
     field_80 = 0;
     field_88 = 0;
-    memset(field_90, 0, 0x18);
-    void* p1 = field_90;
+    memset(reinterpret_cast<std::__1::vector<Unk_1169370, Unk_2771620_Allocator<Unk_1169370>>*>(
+               field_90),
+           0, 0x18);
+    std::__1::vector<Unk_1169370, Unk_2771620_Allocator<Unk_1169370>>* p1 =
+        reinterpret_cast<std::__1::vector<Unk_1169370, Unk_2771620_Allocator<Unk_1169370>>*>(
+            field_90);
     memset(field_b0, 0, 0xc);
     field_a8 = v0;
     p0->reserve(4);
-    Unk_1169370(p1, 9);
+    p1->reserve(9);
 }

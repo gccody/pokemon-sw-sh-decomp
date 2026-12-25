@@ -5,8 +5,14 @@
 #include <string.h>
 #include <types.h>
 
+struct Unk_17e9010_Result;
 struct Unk_c6fcb0;
 struct Unk_c6fcc0;
+struct Unk_ea2670;
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -14,6 +20,49 @@ struct TlsSlot {
 };
 }  // namespace os
 }  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
+struct Unk_239a418_Count {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
+    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
+}
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref() : m_ptr(nullptr) {}
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+    }
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+    }
+    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
+    template <typename U>
+    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Get() const { return m_ptr; }
+    T* Release() {
+        T* ptr = m_ptr;
+        m_ptr = nullptr;
+        return ptr;
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
 template <u32 N>
 struct alignas(16) Unk_Block16 {
     u64 words[N / 8];
@@ -33,13 +82,11 @@ PKMN_OFFSET_ASSERT(Unk_c6fb00_Localc0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_c6fb00_Localc0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_c6fb00_Localc0, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_c6fb00_Localc0, field_28, 0x28);
-struct Unk_17e9010_Result {
-    u64 _0[0x10];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_c6fb00_Self_8;
-struct Unk_c6fb00_Self {
+template <>
+struct std::__1::vector<Unk_ea2670, Unk_2771620_Allocator<Unk_ea2670>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
     u64 _0[0x1];
     Unk_c6fb00_Self_8* field_8;
     Unk_c6fb00_Self_8* field_10;
@@ -47,10 +94,6 @@ struct Unk_c6fb00_Self {
     u8 _20[0x10];
     u8 field_30;
 };
-PKMN_OFFSET_ASSERT(Unk_c6fb00_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_c6fb00_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_c6fb00_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_c6fb00_Self, field_30, 0x30);
 struct Unk_c6fb00_Arg1 {
     u64 field_0;
     u64 field_8;
@@ -62,6 +105,7 @@ struct alignas(16) Unk_c6fb00_Self_8 {
     u8 field_20[0x60];
 };
 PKMN_OFFSET_ASSERT(Unk_c6fb00_Self_8, field_20, 0x20);
+extern u32 Unk_2771620;
 void Unk_c6fc60(void*) __attribute__((visibility("hidden")));
 void Unk_c6fca0_update() __attribute__((visibility("hidden")));
 void Unk_c6fcb0_set(const Unk_c6fcb0*, Unk_c6fcb0*) __attribute__((visibility("hidden")));
@@ -71,12 +115,24 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_ea2670(void*, void*);
-extern u32 Unk_2771620;
+struct Unk_2771620_Scope {
+    struct Stack {
+        void* items[16];
+        u64 count;
+    };
+    explicit Unk_2771620_Scope(void* allocator)
+        : m_stack(reinterpret_cast<Stack*>(nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620}))) {
+        if (m_stack->count >= 16)
+            abort();
+        m_stack->items[m_stack->count] = allocator;
+        m_stack->count++;
+    }
+    ~Unk_2771620_Scope() { m_stack->count--; }
+    Stack* m_stack;
+};
 
 // 0x7100c6fb00
 void Unk_c6fb00(void* a0, void* a1) {
-    Unk_c6fb00_Self* self = static_cast<Unk_c6fb00_Self*>(a0);
     Unk_c6fb00_Arg1* p1_ = static_cast<Unk_c6fb00_Arg1*>(a1);
     Unk_c6fb00_Localc0 l0;
     void* p0 = &l0.field_20;
@@ -88,41 +144,41 @@ void Unk_c6fb00(void* a0, void* a1) {
     l0.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_c6fca0_update));
     l0.field_10 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_c6fcb0_set));
     l0.field_18 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_c6fcc0_set));
-    Unk_c6fb00_Self_8* p1 = self->field_8;
-    Unk_c6fb00_Self_8* p2 = self->field_10;
-    if (p1 < p2) {
-        u64 v2 = self->field_18;
-        u32 v3 = Unk_2771620;
-        Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{v3});
-        u64 v4 = r0->field_80;
-        if (v4 >= 0x10) {
-            abort();
-        }
-        reinterpret_cast<u64*>(r0)[v4] = v2;
-        u64 v5 = r0->field_80;
-        r0->field_80 = v5 + 1;
-        memset(p1, 0, 0x20);
-        u64 v6 = l0.field_18;
-        if (v6 != 0) {
-            reinterpret_cast<void (*)(void*, void*)>(v6)(p0, p1->field_20);
-            *reinterpret_cast<Unk_Block16<0x20>*>(p1) = *reinterpret_cast<Unk_Block16<0x20>*>(&l0);
-            u64 v7 = l0.field_8;
-            if (v7 != 0) {
-                memset(&l0, 0, 0x20);
-                reinterpret_cast<void (*)(void*)>(v7)(p0);
+    Unk_c6fb00_Self_8* p1 =
+        static_cast<std::__1::vector<Unk_ea2670, Unk_2771620_Allocator<Unk_ea2670>>*>(a0)->field_8;
+    if (p1 < static_cast<std::__1::vector<Unk_ea2670, Unk_2771620_Allocator<Unk_ea2670>>*>(a0)
+                 ->field_10) {
+        {
+            Unk_2771620_Scope s0(reinterpret_cast<void*>(
+                static_cast<std::__1::vector<Unk_ea2670, Unk_2771620_Allocator<Unk_ea2670>>*>(a0)
+                    ->field_18));
+            memset(p1, 0, 0x20);
+            u64 v2 = l0.field_18;
+            if (v2 != 0) {
+                reinterpret_cast<void (*)(void*, void*)>(v2)(p0, p1->field_20);
+                *reinterpret_cast<Unk_Block16<0x20>*>(p1) =
+                    *reinterpret_cast<Unk_Block16<0x20>*>(&l0);
+                u64 v3 = l0.field_8;
+                if (v3 != 0) {
+                    memset(&l0, 0, 0x20);
+                    reinterpret_cast<void (*)(void*)>(v3)(p0);
+                }
             }
         }
-        u64 v8 = r0->field_80;
-        r0->field_80 = v8 - 1;
-        Unk_c6fb00_Self_8* p3 = self->field_8;
-        self->field_8 = p3 + 1;
+        ++static_cast<std::__1::vector<Unk_ea2670, Unk_2771620_Allocator<Unk_ea2670>>*>(a0)
+              ->field_8;
     } else {
-        Unk_ea2670(self, &l0);
+        static_cast<std::__1::vector<Unk_ea2670, Unk_2771620_Allocator<Unk_ea2670>>*>(a0)
+            ->__push_back_slow_path<Unk_ea2670>(
+                static_cast<Unk_ea2670&&>(*reinterpret_cast<Unk_ea2670*>(&l0)));
     }
-    u64 v9 = l0.field_8;
-    if (v9 != 0) {
+    u64 v4 = l0.field_8;
+    if (v4 != 0) {
         memset(&l0, 0, 0x20);
-        reinterpret_cast<void (*)(void*)>(v9)(p0);
+        reinterpret_cast<void (*)(void*)>(v4)(p0);
     }
-    __atomic_store_n(&self->field_30, 1, __ATOMIC_RELEASE);
+    __atomic_store_n(
+        &static_cast<std::__1::vector<Unk_ea2670, Unk_2771620_Allocator<Unk_ea2670>>*>(a0)
+             ->field_30,
+        1, __ATOMIC_RELEASE);
 }

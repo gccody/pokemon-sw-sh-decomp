@@ -26,7 +26,7 @@ struct Unk_12fa7e0_Arg2_0 {
 PKMN_OFFSET_ASSERT(Unk_12fa7e0_Arg2_0, field_48, 0x48);
 u32 Unk_12fa910(void*);
 Unk_12fa7e0_Localb0_ Unk_12fc1f0(void*);
-bool Unk_12fc7b0(void*, void*, u16);
+bool Unk_12fc7b0(void*, void*, u32);
 void Unk_12fd780(void*, void*) __attribute__((visibility("hidden")));
 void Unk_12fd890_update() __attribute__((visibility("hidden")));
 void Unk_12fd8a0_set(const Unk_12fd8a0*, Unk_12fd8a0*) __attribute__((visibility("hidden")));
@@ -86,7 +86,7 @@ inline bool Unk_12fa7e0_Object(void* a0, Unk_12fa7e0_Arg2_0* p0, u32 l0) {
             Unk_12fa7e0_Localb0_ l1 = Unk_12fc1f0(a0);
             Unk_12fa7e0_Arg2_0* l2 = p0;
             reinterpret_cast<Unk_12fa7e0_Arg2_0_48*>(&p0->field_48)->vf2();
-            r1 = Unk_12fc7b0(&l2, &l1, static_cast<u16>(r0));
+            r1 = Unk_12fc7b0(&l2, &l1, r0);
         }
         reinterpret_cast<Unk_12fa7e0_Arg2_0_48*>(&p0->field_48)->vf3();
         reinterpret_cast<Unk_12fa7e0_Arg2_0_48*>(&p0->field_48)->vf3();

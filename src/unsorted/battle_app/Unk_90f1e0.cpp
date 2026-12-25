@@ -26,14 +26,14 @@ static_assert(sizeof(Unk_23bdfd0_Item) == 0x28, "Unk_23bdfd0_Item");
 // An element of the owned array, 0xc0 bytes: a function and an array. Its
 // deleter (0x71008ed390) isn't inlined: the original's copy is an earlier
 // TU's.
-struct Unk_23bdfd0_Entry {
+struct Unk_8ecd50_Item {
     u8 _0[0x10];
     std::function<void()> field_10;
     Unk_131fb20_Array<Unk_23bdfd0_Item> field_40;
     u8 _a0[0x20];
 };
-static_assert(sizeof(Unk_23bdfd0_Entry) == 0xc0, "Unk_23bdfd0_Entry");
-PKMN_OFFSET_ASSERT(Unk_23bdfd0_Entry, field_40, 0x40);
+static_assert(sizeof(Unk_8ecd50_Item) == 0xc0, "Unk_8ecd50_Item");
+PKMN_OFFSET_ASSERT(Unk_8ecd50_Item, field_40, 0x40);
 
 // Its constructor is implicit: the maker value-initializes it, zeroing it
 // before the constructor runs.
@@ -41,7 +41,7 @@ class Unk_23bdfd0 : public Unk_239a4c0 {
 public:
     ~Unk_23bdfd0() override;
 
-    std::unique_ptr<Unk_23bdfd0_Entry[], Unk_23c9470_ArrayDeleter> field_58;
+    std::unique_ptr<Unk_8ecd50_Item[], Unk_23c9470_ArrayDeleter> field_58;
     u32 field_78 = 0;
     u16 field_7c = 0;
     u8 field_7e = 0;

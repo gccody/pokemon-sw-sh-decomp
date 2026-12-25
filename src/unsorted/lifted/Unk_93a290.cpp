@@ -12,7 +12,7 @@ struct Unk_23c0158 {
     ~Unk_23c0158();
 };
 struct Unk_23b9048 {
-    void vf286();
+    void vf286(u32);
     void vf287();
     void vf268();
     void vf270();
@@ -56,8 +56,8 @@ void Unk_93c560(u64 a0) {
 }
 
 // 0x7100950c60
-void Unk_950c60(void* a0) {
-    static_cast<Unk_23b9048*>(a0)->Unk_23b9048::vf286();
+void Unk_950c60(void* a0, u32 a1) {
+    static_cast<Unk_23b9048*>(a0)->Unk_23b9048::vf286(a1);
 }
 
 // 0x7100950c70

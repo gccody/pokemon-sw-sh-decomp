@@ -19,7 +19,7 @@ PKMN_OFFSET_ASSERT(Unk_863990_Arg2, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_863990_Arg2, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_863990_Arg2, field_8, 0x8);
 void* Unk_82aa50_getField48(const Unk_82aa50*);
-bool Unk_82d2e0(void*, u8, u32);
+bool Unk_82d2e0(u64, u8, u32);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_80dd60(void*, const Unk_23acc98_Message*);
 
@@ -27,7 +27,7 @@ void Unk_80dd60(void*, const Unk_23acc98_Message*);
 void Unk_863990(Unk_23b12a0* a0, Unk_23acc98_Result& a1, const Unk_863990_Arg& a2) {
     *reinterpret_cast<bool*>(&a1) = false;
     if (!Unk_82d2e0(
-            Unk_82aa50_getField48(reinterpret_cast<const Unk_82aa50*>(a0)),
+            reinterpret_cast<u64>(Unk_82aa50_getField48(reinterpret_cast<const Unk_82aa50*>(a0))),
             reinterpret_cast<Unk_863990_Arg2*>(const_cast<Unk_863990_Arg*>(&a2))->field_0,
             reinterpret_cast<Unk_863990_Arg2*>(const_cast<Unk_863990_Arg*>(&a2))->field_4)) {
         return;

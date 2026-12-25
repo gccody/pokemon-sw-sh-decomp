@@ -26,7 +26,7 @@ bool Unk_115ba20_getField3b0(const Unk_115ba20* self);
 struct Unk_115b9f0;
 u8* Unk_115b9f0_getField328Ptr(Unk_115b9f0* self);
 
-// Not decompiled yet: 0x710123dad0, of the TU before this one. Keeps a
+// 0x710123dad0, of the TU before this one. Keeps a
 // callable holding `ref` (a copy) under `hash`, with the owner locked.
 void Unk_123dad0(Unk_1127d00_Owner* owner,
                  u64 hash,
@@ -106,7 +106,8 @@ namespace {
 // the reference is.
 template <class Target>
 void Unk_1127d00_Keep(Target* target, u64 hash, const Unk_239a418_Ref<Unk_239a418>& ref) {
-    Unk_123dad0(target->field_60, hash, ref, false);
+    Unk_123dad0(target->field_60, hash, reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(ref),
+                false);
 }
 
 class Unk_1240830_Base : public Unk_2423ec8 {

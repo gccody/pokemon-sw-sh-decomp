@@ -10,7 +10,6 @@ void Unk_7cafe0(u64);
 void Unk_7cb860(u64);
 void Unk_7cb8c0(u64, u32);
 void Unk_7cc170(u64);
-void Unk_7ccf60(u64);
 void Unk_7ccfa0(u64);
 void Unk_7ccfc0(u64);
 void Unk_7d7cd0(u64);
@@ -1224,13 +1223,6 @@ void Unk_23b9048::vf277() {
 void Unk_23b9048::vf278(u32 a1) {
     if (field_58 != 0) {
         Unk_7cb8c0(field_58, a1);
-    }
-}
-
-// 0x71008a9740
-void Unk_23b9048::vf286() {
-    if (field_58 != 0) {
-        Unk_7ccf60(field_58);
     }
 }
 

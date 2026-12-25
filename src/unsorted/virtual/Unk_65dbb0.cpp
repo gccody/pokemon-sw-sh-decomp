@@ -5,7 +5,6 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_3044e0(void* self);
 void Unk_3044f0(void* self);
 void Unk_305c10(void* self);
 void Unk_32efa0(void* self);
@@ -15,15 +14,11 @@ void Unk_32f750(void* self);
 void Unk_305410(u64);
 void Unk_305720(u64);
 void Unk_305c00(u64);
-void Unk_32eec0(u64);
 void Unk_32efb0(u64, u64);
 void Unk_32f6f0(u64);
 void Unk_32fdc0(u64);
 void Unk_32fdd0(u32);
 void Unk_32fe00(u64, u64);
-void Unk_32ff90(u64, u64, u32);
-void Unk_330070(u64, u32);
-void Unk_330140(u32, u64, u32, u32, u32);
 void Unk_330230(u64, u64, u32, u32, u32);
 void Unk_3303e0(u32, u32, u64);
 void Unk_330450(u64, u64, u64);
@@ -32,7 +27,6 @@ void Unk_3306a0(u64, u64);
 void Unk_3307c0(u32, u32);
 void Unk_3308e0(u64, u64);
 void Unk_330ac0(u64, u64, u32);
-void Unk_330b50(u64, u64);
 void Unk_331550(u64);
 void Unk_3315d0(u64, u64);
 void Unk_331650(u64);
@@ -165,11 +159,6 @@ public:
 // 0x7100679cd0, 0x7100679c90
 Unk_23a0a18::~Unk_23a0a18() {}
 
-// 0x7100679ca0
-void Unk_23a0a18::vf2() {
-    Unk_3044e0(this);
-}
-
 // 0x7100679cb0
 void Unk_23a0a18::vf3() {
     Unk_3044f0(this);
@@ -222,7 +211,7 @@ public:
     virtual void vf12(u64 value, u64 arg2);
     virtual void vf13(u64 value, u64 arg2, u32 arg3);
     virtual void vf14(u64 value, u32 arg2);
-    virtual void vf15(u32 value, u64 arg2, u32 arg3, u32 arg4, bool arg5);
+    virtual void vf15(u32 value, u64 arg2, u32 arg3, u32 arg4, bool arg5, f32);
     virtual void vf16(u64 value, u64 arg2, u32 arg3, u32 arg4, bool arg5);
     virtual void vf17(u32 value, u32 arg2, u64 arg3);
     virtual void vf18(u64 value, u64 arg2, u64 arg3);
@@ -247,16 +236,11 @@ public:
     virtual void vf37(u64 value, u64 arg2, u64 arg3, u64 arg4);
     virtual void vf38(u32 value, u64 arg2, u64 arg3, u64 arg4);
     virtual void vf39(u64 value, u64 arg2, u32 arg3);
-    virtual void vf40(u64 value, u64 arg2);
+    virtual void vf40(u64 value, u64 arg2, f32);
 };
 
 // 0x7100679d30, 0x7100679d40
 Unk_23a0a88::~Unk_23a0a88() {}
-
-// 0x7100679d50
-void Unk_23a0a88::vf2(u64 value) {
-    Unk_32eec0(value);
-}
 
 // 0x7100679d60
 void Unk_23a0a88::vf3() {
@@ -306,21 +290,6 @@ void Unk_23a0a88::vf11(u64 value) {
 // 0x7100679df0
 void Unk_23a0a88::vf12(u64 value, u64 arg2) {
     Unk_32fe00(value, arg2);
-}
-
-// 0x7100679e00
-void Unk_23a0a88::vf13(u64 value, u64 arg2, u32 arg3) {
-    Unk_32ff90(value, arg2, arg3);
-}
-
-// 0x7100679e10
-void Unk_23a0a88::vf14(u64 value, u32 arg2) {
-    Unk_330070(value, arg2);
-}
-
-// 0x7100679e20
-void Unk_23a0a88::vf15(u32 value, u64 arg2, u32 arg3, u32 arg4, bool arg5) {
-    Unk_330140(value, arg2, arg3, arg4, arg5);
 }
 
 // 0x7100679e40
@@ -426,11 +395,6 @@ void Unk_23a0a88::vf38(u32 value, u64 arg2, u64 arg3, u64 arg4) {
 // 0x710067a090
 void Unk_23a0a88::vf39(u64 value, u64 arg2, u32 arg3) {
     Unk_330ac0(value, arg2, arg3);
-}
-
-// 0x710067a0a0
-void Unk_23a0a88::vf40(u64 value, u64 arg2) {
-    Unk_330b50(value, arg2);
 }
 
 class Unk_23a0be0 {

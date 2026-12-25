@@ -81,11 +81,12 @@ void Unk_23c4ef0_Scene::Unk_98a630(u64 arg1, bool arg2) {
     Unk_939620_call(Unk_98a420_Sub58(this), arg1, arg2);
 }
 
-void Unk_938fa0(void* self);
+void Unk_938fa0(u64 self);
 
 // 0x710098a670
 void Unk_98a670(u64 scene) {
-    Unk_938fa0(Unk_98a420_Sub58(reinterpret_cast<const Unk_23c4ef0_Scene*>(scene)));
+    Unk_938fa0(
+        reinterpret_cast<u64>(Unk_98a420_Sub58(reinterpret_cast<const Unk_23c4ef0_Scene*>(scene))));
 }
 
 void Unk_939630(void* self, bool arg1);
@@ -103,9 +104,10 @@ void Unk_23c4ef0_Scene::Unk_98a6c0(u64 arg1) {
     Unk_939650_setField38(reinterpret_cast<Unk_939650*>(Unk_98a420_Sub58(this)), arg1);
 }
 
-void Unk_939660(void* self);
+void Unk_939660(u64 self);
 
 // 0x710098a6f0
 void Unk_98a6f0(void* scene) {
-    Unk_939660(Unk_98a420_Sub58(static_cast<const Unk_23c4ef0_Scene*>(scene)));
+    Unk_939660(
+        reinterpret_cast<u64>(Unk_98a420_Sub58(static_cast<const Unk_23c4ef0_Scene*>(scene))));
 }

@@ -21,7 +21,7 @@ struct Unk_82cff0_Entry {
     u32 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_82cff0_Entry, field_8, 0x8);
-Unk_82cff0_Entry* Unk_82cff0(void* self, u8 pokeId, bool arg2);
+Unk_82cff0_Entry* Unk_82cff0(u64 self, u8 pokeId, bool arg2);
 
 struct Unk_87f000_Self {
     u8 _0[0x10];
@@ -42,8 +42,8 @@ void Unk_87f000(void* self, u8 pokeId) {
         return;
     s32 count = Unk_8196a0_call(static_cast<const Unk_8196a0*>(self), 1);
     if (count <= 4) {
-        Unk_82cff0_Entry* entry =
-            Unk_82cff0(static_cast<Unk_87f000_Self*>(self)->field_10, pokeId, true);
+        Unk_82cff0_Entry* entry = Unk_82cff0(
+            reinterpret_cast<u64>(static_cast<Unk_87f000_Self*>(self)->field_10), pokeId, true);
         if (entry == nullptr || entry->field_8 == 3)
             return;
         Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, count + 1);

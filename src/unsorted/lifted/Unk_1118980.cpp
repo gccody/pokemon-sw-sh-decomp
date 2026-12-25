@@ -4,6 +4,9 @@
 #include <string.h>
 #include <types.h>
 
+struct Unk_1398430_Callable;
+template <typename>
+struct Unk_2771620_Allocator;
 namespace nn {
 namespace os {
 enum EventClearMode : s32;
@@ -14,6 +17,12 @@ namespace os {
 struct LightEventType;
 }
 }  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_0 {
     virtual void vf0();
     virtual void vf1();
@@ -84,6 +93,10 @@ struct Unk_1118980_Self_70_48 {
     virtual void vf1();
     virtual void vf2();
 };
+template <>
+struct std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>> {
+    void reserve(u64);
+};
 struct Unk_1118980_Arg1 {
     u64 field_0;
     u64 field_8;
@@ -96,7 +109,6 @@ struct Unk_1118980_Self_70 {
 };
 PKMN_OFFSET_ASSERT(Unk_1118980_Self_70, field_48, 0x48);
 void Unk_5cf8c0(nn::os::LightEventType*, nn::os::EventClearMode, bool);
-void Unk_1398430(void*, u64);
 
 // 0x7101118980
 Unk_2418be8::Unk_2418be8(void* a0, void* a1) : Unk_239a418() {
@@ -111,16 +123,19 @@ Unk_2418be8::Unk_2418be8(void* a0, void* a1) : Unk_239a418() {
     if (p0 != nullptr) {
         reinterpret_cast<Unk_1118980_Self_70_48*>(&p0->field_48)->vf2();
     }
-    void* p1 = &field_88;
+    std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>* p1 =
+        reinterpret_cast<
+            std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>>*>(
+            &field_88);
     field_88 = 0;
     u64 v2 = field_8;
     void* p2 = field_bc;
     field_78 = 0;
     field_80 = false;
-    field_90 = 0;
     field_98 = 0;
-    field_a0 = v2;
     memset(field_a8, 0, 0xc);
+    field_a0 = v2;
+    field_90 = 0;
     Unk_5cf8c0(static_cast<nn::os::LightEventType*>(p2), static_cast<nn::os::EventClearMode>(1),
                false);
     void* p3 = field_d4;
@@ -128,5 +143,5 @@ Unk_2418be8::Unk_2418be8(void* a0, void* a1) : Unk_239a418() {
     Unk_5cf8c0(static_cast<nn::os::LightEventType*>(p3), static_cast<nn::os::EventClearMode>(1),
                false);
     field_e0 = 0;
-    Unk_1398430(p1, 0x10);
+    p1->reserve(0x10);
 }

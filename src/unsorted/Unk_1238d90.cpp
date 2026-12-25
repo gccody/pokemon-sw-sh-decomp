@@ -56,7 +56,7 @@ bool Unk_115ba20_getField3b0(const Unk_115ba20* self);
 struct Unk_115b9f0;
 u8* Unk_115b9f0_getField328Ptr(Unk_115b9f0* self);
 
-// Not decompiled yet: 0x710123dad0. Keeps a callable holding `ref` (a copy)
+// 0x710123dad0: keeps a callable holding `ref` (a copy)
 // under `hash`, with the owner locked.
 void Unk_123dad0(Unk_1127d00_Owner* owner,
                  u64 hash,
@@ -691,7 +691,8 @@ Unk_12164a0_Result* Unk_123da00_Find(Unk_2423d30* owner) {
 // it under `hash`. `target` is read after the reference is.
 template <class Target>
 void Unk_123da00_Keep(Target* target, u64 hash, const Unk_239a418_Ref<Unk_239a418>& ref, bool arg) {
-    Unk_123dad0(target->field_60, hash, ref, arg);
+    Unk_123dad0(target->field_60, hash, reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(ref),
+                arg);
 }
 
 // 0x710123da00: the callable Unk_2425068's vf7 hands out, on

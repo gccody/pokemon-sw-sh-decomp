@@ -57,9 +57,9 @@ struct Unk_23ac7c8 {
 };
 PKMN_OFFSET_ASSERT(Unk_23ac7c8, field_8, 0x8);
 extern "C" void* memset(void*, int, unsigned long);
-void Unk_7e9fe0(void*, void*);
+void Unk_7e9fe0(u64, void*);
 void Unk_7e9e10_setField8(Unk_7e9e10*, u16);
-void Unk_7ea4a0(void*, void*);
+void Unk_7ea4a0(u64, void*);
 void Unk_7ea5d0(void*);
 
 // 0x71007e9940
@@ -89,7 +89,7 @@ Unk_23ac788::Unk_23ac788() {
 // 0x71007e9f70
 Unk_23ac7a8::Unk_23ac7a8(void* a0) {
     memset(field_8, 0, 0xc04);
-    Unk_7e9fe0(this, a0);
+    Unk_7e9fe0(reinterpret_cast<u64>(this), a0);
     field_c08 = 0;
     u64 v0 = 8;
     do {
@@ -103,6 +103,6 @@ Unk_23ac7a8::Unk_23ac7a8(void* a0) {
 // 0x71007ea450
 Unk_23ac7c8::Unk_23ac7c8(void* a0) {
     memset(field_8, 0, 0x404);
-    Unk_7ea4a0(this, a0);
+    Unk_7ea4a0(reinterpret_cast<u64>(this), a0);
     Unk_7ea5d0(this);
 }

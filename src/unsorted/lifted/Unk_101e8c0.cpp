@@ -32,10 +32,9 @@ public:
 };
 
 // 0x710101e8c0
-bool Unk_101e8c0(void* a0, void* a1) {
+bool Unk_101e8c0(void* a0,
+                 const net_contents::nesthole::protocol_buffers::NestholeBattleStart& a1) {
     Unk_24086f8* self = static_cast<Unk_24086f8*>(a0);
     return self->Unk_6b8d70<net_contents::nesthole::protocol_buffers::NestholeAsyncDataHolder>(
-        self->Unk_1020900(
-            *static_cast<net_contents::nesthole::protocol_buffers::NestholeBattleStart*>(a1),
-            self->field_8));
+        self->Unk_1020900(a1, self->field_8));
 }
