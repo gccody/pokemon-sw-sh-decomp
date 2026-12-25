@@ -22,6 +22,9 @@ PKMN_SIZE_ASSERT(Unk_6809a0_Item, 0x50);
 // 0x7100680840 ~ vector<Unk_6809a0_Item, __swap_out
 template void std::vector<Unk_6809a0_Item, Unk_2771620_Allocator<Unk_6809a0_Item>>::
     __push_back_slow_path<Unk_6809a0_Item>(Unk_6809a0_Item&&);
+// 0x71006800a0 ~ vector<Unk_6809a0_Item, ::reserve
+template void std::vector<Unk_6809a0_Item, Unk_2771620_Allocator<Unk_6809a0_Item>>::reserve(
+    size_type);
 
 struct Unk_6903b0_Refs {
     Unk_239a418_Ref2<Unk_239a418> field_0;

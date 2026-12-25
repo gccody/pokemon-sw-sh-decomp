@@ -7,6 +7,7 @@
 #include <new>
 
 struct Unk_17e9010_Result;
+struct Unk_239a418_Allocator;
 struct Unk_770cd0;
 template <typename>
 struct Unk_239a418_Ref;
@@ -106,6 +107,7 @@ struct Unk_23a7938 : Unk_236d378, Unk_23a7938_48 {
     virtual void vf4();
     virtual void vf5();
     void vf0();
+    Unk_23a7938(Unk_239a418_Allocator*, u32, u32, void*);
     Unk_23a7938(void*, void*);
     u32 field_50;
     u8 _54[0x4];
@@ -143,6 +145,7 @@ struct Unk_23a7b18 {
     Unk_23a7b18();
 };
 extern u32 Unk_2771620;
+Unk_7624c0_Local50 Unk_76f910(void*, u32, u16, u64);
 Unk_7624c0_Local50 Unk_76f990(void*, void*);
 void Unk_770cd0_set(Unk_770cd0*, u64, u64);
 void Unk_762410(void*);
@@ -186,6 +189,55 @@ inline Unk_236d378::Unk_236d378() {
     memset(field_10, 0, 0x24);
     void* p0 = Unk_2771620_Top();
     field_8 = p0;
+}
+
+// 0x71007621d0
+Unk_23a7938::Unk_23a7938(Unk_239a418_Allocator* a0, u32 a1, u32 a2, void* a3) : Unk_236d378() {
+    Unk_7624c0_Arg1* p1_ = reinterpret_cast<Unk_7624c0_Arg1*>(a0);
+    field_50 = 0;
+    memset(&field_58, 0, 0x60);
+    Unk_7624c0_Local50 l0 = Unk_76f910(p1_, a1, static_cast<u16>(a2), reinterpret_cast<u64>(a3));
+    u64 v0 = l0.field_0;
+    l0.field_0 = 0;
+    u64 v1 = field_58;
+    field_58 = v0;
+    if (v1 != 0) {
+        field_60.field_0->vf3(v1, field_60.field_8, field_60.field_10);
+        u64 v2 = l0.field_0;
+        field_60 = l0.field_8;
+        l0.field_0 = 0;
+        if (v2 != 0) {
+            l0.field_8.field_0->vf3(v2, l0.field_8.field_8, l0.field_8.field_10);
+        }
+    } else {
+        *reinterpret_cast<Unk_Block<0x18>*>(&field_60.field_0) =
+            *reinterpret_cast<Unk_Block<0x18>*>(&l0.field_8.field_0);
+        l0.field_0 = 0;
+    }
+    void* r0 = p1_->vf2(0x20, 8);
+    Unk_23a7b18* r1;
+    {
+        Unk_2771620_Scope s0(p1_);
+        r1 = new (r0) Unk_23a7b18();
+    }
+    Unk_23a7b18* p1 = field_98;
+    field_98 = r1;
+    if (p1 != nullptr) {
+        p1->vf0();
+        field_a0.field_0->vf3(p1, field_a0.field_8, field_a0.field_10);
+    }
+    field_a0 = Unk_Deleter<Unk_7624c0_Arg1*>{p1_, 0x20, 8};
+    Unk_770cd0_set(reinterpret_cast<Unk_770cd0*>(field_98), field_58, 0);
+    Unk_762410(this);
+    u32 r2 = Unk_771ff0(field_98);
+    u32 r3 = Unk_774690(field_98);
+    if (r2 == 0) {
+        return;
+    }
+    if (Unk_76bc00(r2, r3)) {
+        return;
+    }
+    Unk_777d30(field_98, true);
 }
 
 // 0x71007624c0

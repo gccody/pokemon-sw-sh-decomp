@@ -30,3 +30,7 @@ template void std::vector<Unk_6566b0_Item, Unk_2771620_Allocator<Unk_6566b0_Item
 // 0x7100655b30 ~ vector<Unk_6566b0_Item, ::__construct_at_end
 template void std::vector<Unk_656a10_Item, Unk_2771620_Allocator<Unk_656a10_Item>>::
     __push_back_slow_path<const Unk_656a10_Item&>(const Unk_656a10_Item&);
+
+// 0x7100655110 ~ vector<Unk_6566b0_Item, ::reserve
+template void std::vector<Unk_6566b0_Item, Unk_2771620_Allocator<Unk_6566b0_Item>>::reserve(
+    size_type);
