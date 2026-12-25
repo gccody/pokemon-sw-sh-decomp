@@ -36,7 +36,7 @@ public:
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual bool vf14();
     virtual void vf15();
     virtual void vf16();
     virtual bool vf17();  // gone: skipped when looking objects up

@@ -29,17 +29,27 @@ struct Unk_dee870_Owner {
 };
 PKMN_OFFSET_ASSERT(Unk_dee870_Owner, field_c18, 0xc18);
 
+// Calls the script's function with the object. What calls these three gets their addresses
+// from a type-erased callable (src/unsorted/lifted/Unk_dee680.cpp).
+static inline void Unk_dee870_Call(sol::table& scripts,
+                                   const char* name,
+                                   HaxeSymbolPokemonObject object) {
+    scripts["CLwixWp"][name](object);
+}
+
 // 0x7100dee870
-// NON_MATCHING: a guess at the shape. Its only purpose here is the two sol2 instances it
-// calls (0x7100deea20, the table traversal, and 0x7100dee930, the call), which match. The
-// original reaches the owner through two pointers and the table through one, and it is
-// one of three copies (0x7100df2100, 0x7100df21e0) that differ only in the function name,
-// each next to small functions that look like a type-erased callable's.
 void Unk_dee870(Unk_dee870_Owner** const* owner, sol::table* const* scripts) {
-    HaxeSymbolPokemonObject object = (**owner)->field_c18;
-    const char* name = "SLNoy2O";
-    sol::function function = (**scripts)["CLwixWp"][name];
-    function(object);
+    Unk_dee870_Call(**scripts, "SLNoy2O", (**owner)->field_c18);
+}
+
+// 0x7100df2100
+void Unk_df2100(Unk_dee870_Owner** const* owner, sol::table* const* scripts) {
+    Unk_dee870_Call(**scripts, "SLW05E4", (**owner)->field_c18);
+}
+
+// 0x7100df21e0
+void Unk_df21e0(Unk_dee870_Owner** const* owner, sol::table* const* scripts) {
+    Unk_dee870_Call(**scripts, "SelxSXW", (**owner)->field_c18);
 }
 
 // fromcpp.Log: Print, Assert and AssertMsg do nothing in this build.
@@ -57,15 +67,26 @@ void Unk_df4440(sol::table& table, const char* name, Args&&... args) {
     table.new_usertype<T>(name, std::forward<Args>(args)...);
 }
 
+// Creates the table: an object with a reference to lua (a lambda that captures it?).
+struct Unk_df4370_Binder {
+    // 0x7100df4370
+    template <size_t N>
+    sol::table Unk_df4370(const char (&name)[N]) {
+        auto&& table = field_0.create_named_table(name);
+        return table;
+    }
+
+    sol::state& field_0;
+};
+
 // 0x7100df22f0
-// NON_MATCHING: the original creates "fromcpp" through 0x7100df4370, a separate function
-// that takes the address of a one-pointer object on the caller's stack (a lambda capturing
-// lua by reference?) and returns a copy of the new table, so its frame and the order of
-// the stores that build the argument lists differ. All the calls it makes match.
+// NON_MATCHING: the frame and the order of the stores that build the argument lists differ.
+// All the calls it makes match.
 void Unk_df22f0(sol::state& lua) {
+    Unk_df4370_Binder binder{lua};
     // One key/value pair per line, as sol2 takes them.
     // clang-format off
-    sol::table fromcpp = lua.create_named_table("fromcpp");
+    sol::table fromcpp = binder.Unk_df4370("fromcpp");
     Unk_df4440<HaxeVector2>(fromcpp, "Vector2",
         "X", &HaxeVector2::X,
         "Y", &HaxeVector2::Y,

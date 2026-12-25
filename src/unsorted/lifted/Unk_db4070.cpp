@@ -93,6 +93,7 @@ struct Unk_17e9010_Result {
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_23ef798;
+struct Unk_db4210_Arg;
 struct Unk_24ba560_Data_0_68 {
     virtual void vf0();
     virtual void vf1();
@@ -120,7 +121,7 @@ struct Unk_24ba560_Data_0_68 {
     virtual void vf23();
 };
 struct Unk_23ef798 {
-    Unk_23ef798(void*);
+    Unk_23ef798(const Unk_db4210_Arg&);
     u64 _0[0x1];
     Unk_24ba560_Data_0_68* field_8;
     Unk_23ef798* field_10;
@@ -162,7 +163,7 @@ Unk_239a418_Ref<Unk_239a418_Handle> Unk_db4070(void* a0, void* a1) {
     if (r1 == nullptr) {
         p0->vf23();
     }
-    new (r1) Unk_23ef798(a1);
+    new (r1) Unk_23ef798(*static_cast<const Unk_db4210_Arg*>(a1));
     r1->field_8 = p0;
     r1->field_10 = r1;
     r1->field_18 = 0x120;
