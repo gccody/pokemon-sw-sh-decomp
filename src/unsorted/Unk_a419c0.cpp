@@ -15,21 +15,6 @@ public:
     alignas(16) u8 _80[0x130 - 0x80];
 };
 static_assert(sizeof(Unk_23c4420) == 0x130, "Unk_23c4420");
-// As Unk_23c4ef0_New, and inline.
-template <class T, class... Args>
-inline T* Unk_23c4ef0_Make(Unk_239a418_Allocator* allocator, Args&&... args) {
-    Unk_2771620_Scope scope(allocator);
-    void* p = allocator->vf2(sizeof(T), alignof(T));
-    if (p == nullptr)
-        allocator->vf23();
-    T* object = ::new (p) T(std::forward<Args>(args)...);
-    object->field_8 = allocator;
-    object->field_10 = reinterpret_cast<u64>(object);
-    object->field_18 = sizeof(T);
-    object->field_20 = alignof(T);
-    return object;
-}
-
 // 0x7100a419c0
 void Unk_a419c0(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
     s32 id;

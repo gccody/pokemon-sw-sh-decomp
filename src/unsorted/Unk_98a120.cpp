@@ -91,7 +91,7 @@ void Unk_23c4ef0_Scene::Unk_98a1c0() {
 }
 
 // 0x710098a1e0
-void Unk_23c4ef0_Scene::Unk_98a1e0(u32 arg1, u32 arg2, s32 arg3) {
+void Unk_23c4ef0_Scene::Unk_98a1e0(u8 arg1, u8 arg2, s32 arg3) {
     Unk_8eacf0_call(reinterpret_cast<const Unk_8eacf0*>(Unk_98a120_Sub38(this, 0x370)), arg1, arg2,
                     arg3);
 }
