@@ -231,9 +231,17 @@ def walkfinds(text: str) -> str:
     return text[:start] + HELPER + "\n".join(lines) if made else text
 
 
+def plainfinds(text: str) -> str:
+    """The same with iterators that have no copy constructor of their own: which of the two clang takes a round out for
+    depends on what else the loop does."""
+    found = walkfinds(text)
+    return text if found == text else re.sub(r" +Unk_WalkOver\((?:const Unk_WalkOver& other)?\) : .*\n", "", found)
+
+
 ROOM = re.compile(r"^( *)if \((\S+ < \S+)\) \{\n((?:(?!\1\}).*\n){0,6}?.*Unk_2771620_Scope)", re.M)
 
 
 def rooms(text: str) -> str:
+    """`text` with the test for room in front of what's built at the end of a vector marked as likely."""
     start = text.rfind("\n// 0x71") + 1
     return text[:start] + ROOM.sub(r"\1if (__builtin_expect(\2, 1)) {\n\3", text[start:])

@@ -5082,8 +5082,8 @@ References and what's made to be held by one:
 - **Searches with iterator classes** (`tools/lift/walkfinds.py`, `{"spelled": "walkfinds"}`). The first element is tested in front of the
   loop, which counts the bytes left (`lsl x10, x8, #4 ; sub x10, x10, #0x10 ; cbz x10`): a find over iterators that are classes with a copy
   constructor, from `begin()` to `end()` of a vector that's read in place, and compared with its `end()` again. Pointers in their place,
-  or a place and length read before the call, give a plain loop. `rooms` marks a vector's test for room as likely (`__builtin_expect`):
-  its growth is then behind the function's `ret`.
+  or a place and length read before the call, give a plain loop. `plainfinds` does it with iterators without that constructor, which some
+  need. `rooms` marks a vector's test for room as likely (`__builtin_expect`): its growth is then behind the function's `ret`.
 - **Vector math** (`tools/lift/rotations.py`, `{"math": True}`). Sums of lanes, lengths, normalisation and products of
   quaternions are inline functions in `src/gflib3/Unk_VectorMath.h`: written out, their operations come in the order that
   clang scheduled them in. A normalised vector is computed before the branch that MachineSink moved it past.
