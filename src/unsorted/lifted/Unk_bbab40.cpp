@@ -338,25 +338,6 @@ struct Unk_be8250_Self_0_m20_8;
 struct Unk_be8250_Self_0_m20_10;
 struct Unk_be8250_Self_0_m20_28;
 struct Unk_be8250_Self_0_m20_30;
-struct Unk_be8250_Self_0_m20 {
-    u64 _0[0x1];
-    Unk_be8250_Self_0_m20_8* field_8;
-    Unk_be8250_Self_0_m20_10* field_10;
-    u64 field_18;
-    u64 field_20;
-    Unk_be8250_Self_0_m20_28* field_28;
-    Unk_be8250_Self_0_m20_30* field_30;
-    u64 field_38;
-    u64 field_40;
-};
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self_0_m20, field_40, 0x40);
 struct Unk_be8250_Self_0_m20_28 {
     u64 field_0;
     u64 field_8;
@@ -393,24 +374,8 @@ struct Unk_be8250_Self_0_m20_10 {
     virtual void vf2();
     virtual void vf3(void*, u64, u64);
 };
-struct Unk_be8250_Self_0_m18 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, u64, u64);
-};
 struct Unk_be8250_Self_0;
 struct Unk_be8250_Self_18;
-struct Unk_be8250_Self {
-    Unk_be8250_Self_0* field_0;
-    Unk_be8250_Self_0* field_8;
-    u64 field_10;
-    Unk_be8250_Self_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_be8250_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_be8250_Self, field_18, 0x18);
 struct Unk_be8250_Self_18 {
     virtual void vf0();
     virtual void vf1();
@@ -775,63 +740,6 @@ Unk_bce110_Self_368* Unk_bce110(void* a0, void* a1) {
     }
     self->field_368 = p1;
     return p3;
-}
-
-// 0x7100be8250
-void Unk_be8250(void* a0) {
-    Unk_be8250_Self* self = static_cast<Unk_be8250_Self*>(a0);
-    Unk_be8250_Self_0* p0 = self->field_0;
-    if (p0 == nullptr) {
-        return;
-    }
-    Unk_be8250_Self_0* p1 = self->field_8;
-    if (p1 != p0) {
-        Unk_be8250_Self_0* p2 = p1;
-        Unk_be8250_Self_0* p3 = p1;
-        do {
-            Unk_be8250_Self_0_m20* p4 =
-                *reinterpret_cast<Unk_be8250_Self_0_m20**>(reinterpret_cast<u8*>(p2) - 0x20);
-            *reinterpret_cast<Unk_be8250_Self_0_m20**>(reinterpret_cast<u8*>(p2) - 0x20) = nullptr;
-            if (p4 != nullptr) {
-                Unk_be8250_Self_0_m20_28* p5 = p4->field_28;
-                p4->field_28 = nullptr;
-                if (p5 != nullptr) {
-                    u64 v0 = p5->field_8;
-                    if (v0 != 0) {
-                        void* p6 = p5->field_20;
-                        p5->field_10 = 0;
-                        p5->field_18 = 0;
-                        p5->field_0 = 0;
-                        p5->field_8 = 0;
-                        reinterpret_cast<void (*)(void*)>(v0)(p6);
-                    }
-                    p4->field_30->vf3(p5, p4->field_38, p4->field_40);
-                }
-                Unk_be8250_Self_0_m20_8* p7 = p4->field_8;
-                p4->field_8 = nullptr;
-                if (p7 != nullptr) {
-                    u64 v1 = p7->field_8;
-                    if (v1 != 0) {
-                        void* p8 = p7->field_20;
-                        p7->field_10 = 0;
-                        p7->field_18 = 0;
-                        p7->field_0 = 0;
-                        p7->field_8 = 0;
-                        reinterpret_cast<void (*)(void*)>(v1)(p8);
-                    }
-                    p4->field_10->vf3(p7, p4->field_18, p4->field_20);
-                }
-                (*reinterpret_cast<Unk_be8250_Self_0_m18**>(reinterpret_cast<u8*>(p3) - 0x18))
-                    ->vf3(p4, *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x10),
-                          *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x8));
-            }
-            p3 = reinterpret_cast<Unk_be8250_Self_0*>(reinterpret_cast<u8*>(p2) - 0x20);
-            p2 = reinterpret_cast<Unk_be8250_Self_0*>(reinterpret_cast<u8*>(p2) - 0x20);
-        } while (p0 != p2);
-    }
-    void* p9 = self->field_0;
-    self->field_8 = p0;
-    self->field_18->vf3(p9, self->field_10 - reinterpret_cast<u64>(p9), 8);
 }
 
 // 0x7100c12b60

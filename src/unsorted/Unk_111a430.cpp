@@ -60,24 +60,13 @@ static_assert(__builtin_offsetof(Unk_2399590, field_268) == 0x268, "Unk_2399590:
 struct Unk_5d1b50;
 void Unk_5d1b50_set(Unk_5d1b50* self);
 
-// What Unk_2399708's constructor takes its reference from (its slot 4; see
-// src/gflib3/Unk_5d5470.cpp).
-class Unk_2399708_Arg {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual Unk_239a418_Ref<Unk_239a418_Handle> vf4();
-};
-
 // The abstract node (src/gflib3/Unk_5d7670.cpp), its default constructor and
 // type getter inline here.
 class Unk_2399708 : public Unk_2399590 {
 public:
     Unk_2399708() : field_29c(false) {}
     // 0x71005d54c0 (Unk_5d5470.cpp).
-    Unk_2399708(Unk_2399708_Arg* arg, bool flag);
+    Unk_2399708(Unk_239a458* arg, bool flag);
 
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_2399590::Unk_GetType());
@@ -154,7 +143,7 @@ static_assert(sizeof(Unk_2399928_Callable) == 0x80, "Unk_2399928_Callable");
 class Unk_2399928 : public Unk_2399708 {
 public:
     // 0x71005d7670
-    Unk_2399928(Unk_2399708_Arg* arg, bool flag);
+    Unk_2399928(Unk_239a458* arg, bool flag);
     ~Unk_2399928() override;
 
     const Unk_239a418_Type* vf_type() override;
@@ -168,7 +157,7 @@ static_assert(__builtin_offsetof(Unk_2399928, field_2a0) == 0x2a0, "Unk_2399928:
 // What the node is made with: a gflib3 object whose +0x48 interface gives
 // the reference the node it hangs keeps. It keeps a stack of entries
 // (0x7100672950 gives the top one's state, 0x7100672980 the top one).
-class Unk_672950_Object : public Unk_239a418_Base, public Unk_2399708_Arg {};
+class Unk_672950_Object : public Unk_239a418_Base, public Unk_239a458 {};
 
 s32 Unk_672950(Unk_672950_Object* object);
 void Unk_6729b0(Unk_672950_Object* object);

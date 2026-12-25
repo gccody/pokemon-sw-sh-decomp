@@ -19,6 +19,7 @@
 #include "unsorted/Unk_23f2df0.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_5e7640.h"
 
 // Allocates a T from `allocator` with the allocator current, constructs it and records
 // the allocation in it (Unk_239a418_Base's field_8..field_20), the way an object frees
@@ -1665,86 +1666,391 @@ public:
 };
 static_assert(sizeof(Unk_23d8cf0) == 0x350, "Unk_23d8cf0");
 PKMN_OFFSET_ASSERT(Unk_23d8cf0, field_348, 0x348);
-// Until the switch (0x7100bc27d0) is written, the Creators it calls are instantiated here.
-template struct Unk_bc27d0_Creator<Unk_23d6a30>;  // 0x7100bc8af0
-template struct Unk_bc27d0_Creator<Unk_23d7e00>;  // 0x7100bc8cb0
-template struct Unk_bc27d0_Creator<Unk_23d8e98>;  // 0x7100bc8de0
-template struct Unk_bc27d0_Creator<Unk_23d8db0>;  // 0x7100bc8f40
-template struct Unk_bc27d0_Creator<Unk_23d9048>;  // 0x7100bc9080
-template struct Unk_bc27d0_Creator<Unk_23d7360>;  // 0x7100bc9230
-template struct Unk_bc27d0_Creator<Unk_23d87b8>;  // 0x7100bc9460
-template struct Unk_bc27d0_Creator<Unk_23d8278>;  // 0x7100bc9620
-template struct Unk_bc27d0_Creator<Unk_23d84b8>;  // 0x7100bc9730
-template struct Unk_bc27d0_Creator<Unk_23d86f8>;  // 0x7100bc9840
-template struct Unk_bc27d0_Creator<Unk_23d8638>;  // 0x7100bc9950
-template struct Unk_bc27d0_Creator<Unk_23d43b0>;  // 0x7100bc9a60
-template struct Unk_bc27d0_Creator<Unk_23d7030>;  // 0x7100bca070
-template struct Unk_bc27d0_Creator<Unk_23d45f0>;  // 0x7100bcaaa0
-template struct Unk_bc27d0_Creator<Unk_23d6728>;  // 0x7100bcb1c0
-template struct Unk_bc27d0_Creator<Unk_23d46b0>;  // 0x7100bcb2e0
-template struct Unk_bc27d0_Creator<Unk_23d8338>;  // 0x7100bcb970
-template struct Unk_bc27d0_Creator<Unk_23d4830>;  // 0x7100bcd170
-template struct Unk_bc27d0_Creator<Unk_23d48f0>;  // 0x7100bcd730
-template struct Unk_bc27d0_Creator<Unk_23d83f8>;  // 0x7100bcf620
-template struct Unk_bc27d0_Creator<Unk_23d8578>;  // 0x7100bcf740
-template struct Unk_bc27d0_Creator<Unk_23d6af0>;  // 0x7100bcf850
-template struct Unk_bc27d0_Creator<Unk_23d94f0>;  // 0x7100bcf960
-template struct Unk_bc27d0_Creator<Unk_23d4b50>;  // 0x7100bcfb80
-template struct Unk_bc27d0_Creator<Unk_23d7778>;  // 0x7100bd05a0
-template struct Unk_bc27d0_Creator<Unk_23d4c38>;  // 0x7100bd0770
-template struct Unk_bc27d0_Creator<Unk_23d6bb0>;  // 0x7100bd0a30
-template struct Unk_bc27d0_Creator<Unk_23d8038>;  // 0x7100bd0bb0
-template struct Unk_bc27d0_Creator<Unk_23d4cf8>;  // 0x7100bd0d30
-template struct Unk_bc27d0_Creator<Unk_23d72a0>;  // 0x7100bd11b0
-template struct Unk_bc27d0_Creator<Unk_23d4e78>;  // 0x7100bd1750
-template struct Unk_bc27d0_Creator<Unk_23d4f38>;  // 0x7100bd1db0
-template struct Unk_bc27d0_Creator<Unk_23d6c70>;  // 0x7100bd24a0
-template struct Unk_bc27d0_Creator<Unk_23d81b8>;  // 0x7100bd2630
-template struct Unk_bc27d0_Creator<Unk_23d68b0>;  // 0x7100bd2740
-template struct Unk_bc27d0_Creator<Unk_23d9130>;  // 0x7100bd2850
-template struct Unk_bc27d0_Creator<Unk_23d71e0>;  // 0x7100bd2960
-template struct Unk_bc27d0_Creator<Unk_23d7950>;  // 0x7100bd2aa0
-template struct Unk_bc27d0_Creator<Unk_23d7a10>;  // 0x7100bd2be0
-template struct Unk_bc27d0_Creator<Unk_23d8f80>;  // 0x7100bd2d00
-template struct Unk_bc27d0_Creator<Unk_23d7f78>;  // 0x7100bd2e40
-template struct Unk_bc27d0_Creator<Unk_23d9430>;  // 0x7100bd2f80
-template struct Unk_bc27d0_Creator<Unk_23d92b0>;  // 0x7100bd31a0
-template struct Unk_bc27d0_Creator<Unk_23d4ff8>;  // 0x7100bd32d0
-template struct Unk_bc27d0_Creator<Unk_23d50b8>;  // 0x7100bd3620
-template struct Unk_bc27d0_Creator<Unk_23d5178>;  // 0x7100bd4c40
-template struct Unk_bc27d0_Creator<Unk_23d5238>;  // 0x7100bd5f50
-template struct Unk_bc27d0_Creator<Unk_23d91f0>;  // 0x7100bd6550
-template struct Unk_bc27d0_Creator<Unk_23d80f8>;  // 0x7100bd66c0
-template struct Unk_bc27d0_Creator<Unk_23d6d30>;  // 0x7100bd6830
-template struct Unk_bc27d0_Creator<Unk_23d6970>;  // 0x7100bd6960
-template struct Unk_bc27d0_Creator<Unk_23d75f8>;  // 0x7100bd6aa0
-template struct Unk_bc27d0_Creator<Unk_23d6f70>;  // 0x7100bd6bd0
-template struct Unk_bc27d0_Creator<Unk_23d76b8>;  // 0x7100bd6d00
-template struct Unk_bc27d0_Creator<Unk_23d52f8>;  // 0x7100bd7030
-template struct Unk_bc27d0_Creator<Unk_23d53b8>;  // 0x7100bd77a0
-template struct Unk_bc27d0_Creator<Unk_23d5478>;  // 0x7100bd7cc0
-template struct Unk_bc27d0_Creator<Unk_23d5538>;  // 0x7100bd8320
-template struct Unk_bc27d0_Creator<Unk_23d67f0>;  // 0x7100bd8a40
-template struct Unk_bc27d0_Creator<Unk_23d55f8>;  // 0x7100bd8b70
-template struct Unk_bc27d0_Creator<Unk_23d8950>;  // 0x7100bd9100
-template struct Unk_bc27d0_Creator<Unk_23d56b8>;  // 0x7100bd9210
-template struct Unk_bc27d0_Creator<Unk_23d5778>;  // 0x7100bd9f60
-template struct Unk_bc27d0_Creator<Unk_23d5838>;  // 0x7100bda870
-template struct Unk_bc27d0_Creator<Unk_23d58f8>;  // 0x7100bdb500
-template struct Unk_bc27d0_Creator<Unk_23d59b8>;  // 0x7100bdbe10
-template struct Unk_bc27d0_Creator<Unk_23d5a78>;  // 0x7100bdc7d0
-template struct Unk_bc27d0_Creator<Unk_23d5b38>;  // 0x7100bdd0e0
-template struct Unk_bc27d0_Creator<Unk_23d5bf8>;  // 0x7100bdd630
-template struct Unk_bc27d0_Creator<Unk_23d5cb8>;  // 0x7100bde090
-template struct Unk_bc27d0_Creator<Unk_23d5d78>;  // 0x7100bdedb0
-template struct Unk_bc27d0_Creator<Unk_23d5e38>;  // 0x7100bdf410
-template struct Unk_bc27d0_Creator<Unk_23d61f8>;  // 0x7100be0ca0
-template struct Unk_bc27d0_Creator<Unk_23d6378>;  // 0x7100be14a0
-template struct Unk_bc27d0_Creator<Unk_23d95d0>;  // 0x7100be2090
-template struct Unk_bc27d0_Creator<Unk_23d8a10>;  // 0x7100be21a0
-template struct Unk_bc27d0_Creator<Unk_23d7ad8>;  // 0x7100be22e0
-template struct Unk_bc27d0_Creator<Unk_23d70f0>;  // 0x7100be2420
-template struct Unk_bc27d0_Creator<Unk_23d6438>;  // 0x7100be2640
-template struct Unk_bc27d0_Creator<Unk_23d64f8>;  // 0x7100be3b10
-template struct Unk_bc27d0_Creator<Unk_23d6eb0>;  // 0x7100be4b40
-template struct Unk_bc27d0_Creator<Unk_23d8cf0>;  // 0x7100be4cd0
+
+// Created by 0x7100bca180
+class Unk_23d4530 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d4530) == 0x350, "Unk_23d4530");
+
+// A vector (its value: (0, 0, 0, 1)), copied as two words.
+struct Unk_23d4770_Vector {
+    u64 field_0;
+    u64 field_8;
+};
+extern const Unk_23d4770_Vector Unk_1f07af0;
+
+// Created by 0x7100bcba80
+class Unk_23d4770 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+
+    u32 field_348 = 0;
+    u8 _34c[0x24];
+    Unk_5e7640_String field_370 = Unk_5e7640_String::Empty();
+    u32 field_378 = 0;
+    u64 field_380 = 0;
+    u64 field_388 = 0;
+    u64 field_390 = 0;
+    u64 field_398 = 0;
+    Unk_23d4770_Vector field_3a0 = Unk_1f07af0;
+    u64 field_3b0 = 0;
+};
+static_assert(sizeof(Unk_23d4770) == 0x3c0, "Unk_23d4770");
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_348, 0x348);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_370, 0x370);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_378, 0x378);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_380, 0x380);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_388, 0x388);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_390, 0x390);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_398, 0x398);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_3a0, 0x3a0);
+PKMN_OFFSET_ASSERT(Unk_23d4770, field_3b0, 0x3b0);
+
+// Created by 0x7100bcde40
+class Unk_23d49b0 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+
+    u8 _348[0x20];
+    Unk_5e7640_String field_368 = Unk_5e7640_String::Empty();
+    s32 field_370 = -1;
+};
+static_assert(sizeof(Unk_23d49b0) == 0x380, "Unk_23d49b0");
+PKMN_OFFSET_ASSERT(Unk_23d49b0, field_368, 0x368);
+PKMN_OFFSET_ASSERT(Unk_23d49b0, field_370, 0x370);
+
+// Created by 0x7100bce7e0
+class Unk_23d4a70 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+
+    u8 _348[0x20];
+    Unk_5e7640_String field_368 = Unk_5e7640_String::Empty();
+};
+static_assert(sizeof(Unk_23d4a70) == 0x370, "Unk_23d4a70");
+PKMN_OFFSET_ASSERT(Unk_23d4a70, field_368, 0x368);
+
+// Created by 0x7100bd1340
+class Unk_23d4db8 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d4db8) == 0x350, "Unk_23d4db8");
+
+// Created by 0x7100bd3090
+class Unk_23d9370 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d9370) == 0x350, "Unk_23d9370");
+
+// Unk_236d3d8's shape again (vtables 0x710236d1d8 and 0x710236d308; src/unsorted/Unk_611bd0.h
+// has the two with their destructor).
+class Unk_236d1d8 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+
+    Unk_239a418_Ref<Unk_239a418> field_8;
+    Unk_23d4470_Callable field_10;
+    Unk_23d4470_Callable field_90;
+};
+static_assert(sizeof(Unk_236d1d8) == 0x110, "Unk_236d1d8");
+
+class Unk_236d308 : public Unk_236d1d8 {};
+
+// 0x71005fc550: constructs a record (src/unsorted/Unk_611bd0.h).
+void Unk_5fc550(void* self);
+
+struct alignas(16) Unk_611bd0_Record {
+    Unk_611bd0_Record() { Unk_5fc550(this); }
+
+    u8 _0[0x1f0];
+};
+
+// Callbacks and a record.
+struct Unk_23d7538_Record {
+    Unk_236d308 field_0;
+    Unk_611bd0_Record field_110;
+};
+static_assert(sizeof(Unk_23d7538_Record) == 0x300, "Unk_23d7538_Record");
+
+// Created by 0x7100bd6e20
+class Unk_23d7538 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+
+    u32 field_348 = 0;
+    Unk_23c1480 field_350;
+    Unk_23d7538_Record field_460;
+    Unk_23d7538_Record field_760;
+    Unk_23c1480 field_a60;
+    Unk_23c1440 field_b70;
+    u64 field_c80 = 0;
+};
+static_assert(sizeof(Unk_23d7538) == 0xc90, "Unk_23d7538");
+PKMN_OFFSET_ASSERT(Unk_23d7538, field_348, 0x348);
+PKMN_OFFSET_ASSERT(Unk_23d7538, field_350, 0x350);
+PKMN_OFFSET_ASSERT(Unk_23d7538, field_460, 0x460);
+PKMN_OFFSET_ASSERT(Unk_23d7538, field_760, 0x760);
+PKMN_OFFSET_ASSERT(Unk_23d7538, field_a60, 0xa60);
+PKMN_OFFSET_ASSERT(Unk_23d7538, field_b70, 0xb70);
+PKMN_OFFSET_ASSERT(Unk_23d7538, field_c80, 0xc80);
+
+// Created by 0x7100bdf830
+class Unk_23d5ef8 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d5ef8) == 0x350, "Unk_23d5ef8");
+
+// Created by 0x7100bdfe00
+class Unk_23d5fb8 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d5fb8) == 0x350, "Unk_23d5fb8");
+
+// Created by 0x7100be03d0
+class Unk_23d6078 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d6078) == 0x350, "Unk_23d6078");
+
+// Created by 0x7100be09d0
+class Unk_23d6138 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d6138) == 0x350, "Unk_23d6138");
+
+// Created by 0x7100be11b0
+class Unk_23d62b8 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d62b8) == 0x350, "Unk_23d62b8");
+
+// Created by 0x7100be2540
+class Unk_23d6df0 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+
+    u32 field_348 = 0;
+    u32 field_34c = 0;
+    u8 _350[0x20];
+    Unk_5e7640_String field_370 = Unk_5e7640_String::Empty();
+    u32 field_378 = 0;
+    bool field_37c = false;
+    u8 _37d[0x23];
+    bool field_3a0 = false;
+    u32 field_3a4 = 0;
+    bool field_3a8 = false;
+    u8 _3a9[0x17];
+    bool field_3c0 = false;
+    u32 field_3c4 = 0;
+    u8 _3c8[0x48];
+    u32 field_410 = 0;
+    u64 field_418 = 0;
+    u32 field_420 = 0;
+};
+static_assert(sizeof(Unk_23d6df0) == 0x430, "Unk_23d6df0");
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_348, 0x348);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_34c, 0x34c);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_370, 0x370);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_378, 0x378);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_37c, 0x37c);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_3a0, 0x3a0);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_3a4, 0x3a4);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_3a8, 0x3a8);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_3c0, 0x3c0);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_3c4, 0x3c4);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_410, 0x410);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_418, 0x418);
+PKMN_OFFSET_ASSERT(Unk_23d6df0, field_420, 0x420);
+
+// Created by 0x7100be4de0
+class Unk_23d65b8 : public Unk_23d4470 {
+public:
+    using Unk_23d4470::Unk_23d4470;
+
+    const Unk_239a418_Type* vf_type() override;
+};
+static_assert(sizeof(Unk_23d65b8) == 0x350, "Unk_23d65b8");
+
+// What the owner's commands read their fields from: an object with the owner's handle.
+class Unk_bc27d0_Source {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual Unk_239a418_Ref<Unk_239a418_Handle> vf2();
+
+    u8 _8[0x90];
+    u64 field_98;
+};
+PKMN_OFFSET_ASSERT(Unk_bc27d0_Source, field_98, 0x98);
+
+// The demo player.
+class Unk_bc27d0_Owner : public Unk_239a418 {
+public:
+    Unk_239a418_Ref<Unk_23d4470> Unk_bc27d0(Unk_239a418_Ref<Unk_239a418_Handle>,
+                                            const Unk_23d4470_Desc& desc);
+
+    u8 _60[0x258];
+    Unk_bc27d0_Source* field_2b8;
+};
+PKMN_OFFSET_ASSERT(Unk_bc27d0_Owner, field_2b8, 0x2b8);
+
+// A case of the switch: makes a T and has it read its fields. Written out in each case (a
+// macro here): as a function, the one for Unk_23d6df0, whose Creator is inlined, is too big
+// to be inlined.
+#define UNK_BC27D0_CASE(hash, T)                                                              \
+    case hash: {                                                                              \
+        Unk_239a418_Ref<T> command(Unk_bc27d0_Creator<T>()(field_8, field_2b8->vf2(), desc)); \
+        command.m_ptr->vf7(field_2b8->field_98, desc);                                        \
+        result.m_ptr = command.Release();                                                     \
+        break;                                                                                \
+    }
+
+// 0x7100bc27d0: makes the command a description asks for, and has it read its fields. Its
+// first argument isn't used. The Creators are emitted in the order of the cases, which is
+// theirs here.
+Unk_239a418_Ref<Unk_23d4470> Unk_bc27d0_Owner::Unk_bc27d0(Unk_239a418_Ref<Unk_239a418_Handle>,
+                                                          const Unk_23d4470_Desc& desc) {
+    Unk_239a418_Ref<Unk_23d4470> result;
+    switch (desc.field_0) {
+        UNK_BC27D0_CASE(0xd72313dcea8f6312, Unk_23d6a30)  // 0x7100bc8af0
+        UNK_BC27D0_CASE(0xe1d36aa725f23d19, Unk_23d7e00)  // 0x7100bc8cb0
+        UNK_BC27D0_CASE(0x1e19569da7eac823, Unk_23d8e98)  // 0x7100bc8de0
+        UNK_BC27D0_CASE(0xbd3efb2fda3b8a06, Unk_23d8db0)  // 0x7100bc8f40
+        UNK_BC27D0_CASE(0xeda37dbadd952c54, Unk_23d9048)  // 0x7100bc9080
+        UNK_BC27D0_CASE(0x4c285f103793b30b, Unk_23d7360)  // 0x7100bc9230
+        UNK_BC27D0_CASE(0xf78744ce3ad97ce0, Unk_23d87b8)  // 0x7100bc9460
+        UNK_BC27D0_CASE(0xe7375b751ceca83b, Unk_23d8278)  // 0x7100bc9620
+        UNK_BC27D0_CASE(0x54bad945bc6b9693, Unk_23d84b8)  // 0x7100bc9730
+        UNK_BC27D0_CASE(0x940c3add5239b478, Unk_23d86f8)  // 0x7100bc9840
+        UNK_BC27D0_CASE(0x8df9e5a8df0e4706, Unk_23d8638)  // 0x7100bc9950
+        UNK_BC27D0_CASE(0xca73cce351a9e728, Unk_23d43b0)  // 0x7100bc9a60
+        UNK_BC27D0_CASE(0x406c6c7dbb649ae8, Unk_23d7030)  // 0x7100bca070
+        UNK_BC27D0_CASE(0xc8d0c9aa1964af06, Unk_23d4530)  // 0x7100bca180
+        UNK_BC27D0_CASE(0x81a7916cbc68a487, Unk_23d45f0)  // 0x7100bcaaa0
+        UNK_BC27D0_CASE(0x67b8cdd06d2ec6c1, Unk_23d6728)  // 0x7100bcb1c0
+        UNK_BC27D0_CASE(0x2c19f3517dbe93ee, Unk_23d46b0)  // 0x7100bcb2e0
+        UNK_BC27D0_CASE(0xe3079b3941e544c2, Unk_23d8338)  // 0x7100bcb970
+        UNK_BC27D0_CASE(0xe71175ff88181673, Unk_23d4770)  // 0x7100bcba80
+        UNK_BC27D0_CASE(0x1bd045d7cbfc5e99, Unk_23d4830)  // 0x7100bcd170
+        UNK_BC27D0_CASE(0x97c348bde47b233c, Unk_23d48f0)  // 0x7100bcd730
+        UNK_BC27D0_CASE(0x58b1c312546f66f2, Unk_23d49b0)  // 0x7100bcde40
+        UNK_BC27D0_CASE(0x46ec6a928b00f335, Unk_23d4a70)  // 0x7100bce7e0
+        UNK_BC27D0_CASE(0xc22468c436db13f1, Unk_23d83f8)  // 0x7100bcf620
+        UNK_BC27D0_CASE(0x4c43b60dce5b0cd0, Unk_23d8578)  // 0x7100bcf740
+        UNK_BC27D0_CASE(0x25ce36df9afdb8a4, Unk_23d6af0)  // 0x7100bcf850
+        UNK_BC27D0_CASE(0x698e29d2b1ef26f3, Unk_23d94f0)  // 0x7100bcf960
+        UNK_BC27D0_CASE(0x2e447ecb1d577f6e, Unk_23d4b50)  // 0x7100bcfb80
+        UNK_BC27D0_CASE(0x165f3588ba95ea07, Unk_23d7778)  // 0x7100bd05a0
+        UNK_BC27D0_CASE(0xdb1015efce318ac7, Unk_23d4c38)  // 0x7100bd0770
+        UNK_BC27D0_CASE(0x80bcb397ffc8d8b6, Unk_23d6bb0)  // 0x7100bd0a30
+        UNK_BC27D0_CASE(0xaf8d93f685c2ff1c, Unk_23d8038)  // 0x7100bd0bb0
+        UNK_BC27D0_CASE(0x5c4b5703041308a9, Unk_23d4cf8)  // 0x7100bd0d30
+        UNK_BC27D0_CASE(0xee8dec500dbf01f7, Unk_23d72a0)  // 0x7100bd11b0
+        UNK_BC27D0_CASE(0xc33710a726f7afbf, Unk_23d4db8)  // 0x7100bd1340
+        UNK_BC27D0_CASE(0x590026590767b61c, Unk_23d4e78)  // 0x7100bd1750
+        UNK_BC27D0_CASE(0xb4698fe816d88aa1, Unk_23d4f38)  // 0x7100bd1db0
+        UNK_BC27D0_CASE(0x59d1161f0bed3107, Unk_23d6c70)  // 0x7100bd24a0
+        UNK_BC27D0_CASE(0x1e15848319bb2d97, Unk_23d81b8)  // 0x7100bd2630
+        UNK_BC27D0_CASE(0xbe363c94505edaa8, Unk_23d68b0)  // 0x7100bd2740
+        UNK_BC27D0_CASE(0x5dbb8f8182496856, Unk_23d9130)  // 0x7100bd2850
+        UNK_BC27D0_CASE(0xa4d50d3f564accde, Unk_23d71e0)  // 0x7100bd2960
+        UNK_BC27D0_CASE(0x4a49e6dd6a9d5e7e, Unk_23d7950)  // 0x7100bd2aa0
+        UNK_BC27D0_CASE(0x2a371c45d0149a54, Unk_23d7a10)  // 0x7100bd2be0
+        UNK_BC27D0_CASE(0x4e371497b954f55c, Unk_23d8f80)  // 0x7100bd2d00
+        UNK_BC27D0_CASE(0x151ed45e6dc9d7ea, Unk_23d7f78)  // 0x7100bd2e40
+        UNK_BC27D0_CASE(0x218e2a14a790d265, Unk_23d9430)  // 0x7100bd2f80
+        UNK_BC27D0_CASE(0x2d4f4bc40511b560, Unk_23d9370)  // 0x7100bd3090
+        UNK_BC27D0_CASE(0x812bcf8124b7f398, Unk_23d92b0)  // 0x7100bd31a0
+        UNK_BC27D0_CASE(0x81ac52b1aeae76be, Unk_23d4ff8)  // 0x7100bd32d0
+        UNK_BC27D0_CASE(0x2a951fbbd0ca650f, Unk_23d50b8)  // 0x7100bd3620
+        UNK_BC27D0_CASE(0xd4db6fac083ca701, Unk_23d5178)  // 0x7100bd4c40
+        UNK_BC27D0_CASE(0xfdcc6c1e02af3569, Unk_23d5238)  // 0x7100bd5f50
+        UNK_BC27D0_CASE(0x41867b579e0940a7, Unk_23d91f0)  // 0x7100bd6550
+        UNK_BC27D0_CASE(0xac2b2345046ff628, Unk_23d80f8)  // 0x7100bd66c0
+        UNK_BC27D0_CASE(0xa4cc032d75d8a0e5, Unk_23d6d30)  // 0x7100bd6830
+        UNK_BC27D0_CASE(0xbba17002b6fff8ff, Unk_23d6970)  // 0x7100bd6960
+        UNK_BC27D0_CASE(0x792eff5ea8d6c7ef, Unk_23d75f8)  // 0x7100bd6aa0
+        UNK_BC27D0_CASE(0x19826616f9fb0f17, Unk_23d6f70)  // 0x7100bd6bd0
+        UNK_BC27D0_CASE(0xaa588f0b5c1295e2, Unk_23d76b8)  // 0x7100bd6d00
+        UNK_BC27D0_CASE(0xee85d96d2789708a, Unk_23d7538)  // 0x7100bd6e20
+        UNK_BC27D0_CASE(0xcb36f4dbca0de5e7, Unk_23d52f8)  // 0x7100bd7030
+        UNK_BC27D0_CASE(0xb200ecc99ba75b2d, Unk_23d53b8)  // 0x7100bd77a0
+        UNK_BC27D0_CASE(0x0c9f9a465e724a2c, Unk_23d5478)  // 0x7100bd7cc0
+        UNK_BC27D0_CASE(0xf63d9515ae6a72de, Unk_23d5538)  // 0x7100bd8320
+        UNK_BC27D0_CASE(0xb40d47fe95cf9e80, Unk_23d67f0)  // 0x7100bd8a40
+        UNK_BC27D0_CASE(0x331db44e63027d34, Unk_23d55f8)  // 0x7100bd8b70
+        UNK_BC27D0_CASE(0xccafa23cf0d50718, Unk_23d8950)  // 0x7100bd9100
+        UNK_BC27D0_CASE(0xa0ead94811e29d1c, Unk_23d56b8)  // 0x7100bd9210
+        UNK_BC27D0_CASE(0x6c41b58beecf21a6, Unk_23d5778)  // 0x7100bd9f60
+        UNK_BC27D0_CASE(0x587f190fdef46deb, Unk_23d5838)  // 0x7100bda870
+        UNK_BC27D0_CASE(0xff507c4693926d21, Unk_23d58f8)  // 0x7100bdb500
+        UNK_BC27D0_CASE(0xeccade695441cfdb, Unk_23d59b8)  // 0x7100bdbe10
+        UNK_BC27D0_CASE(0x9b76492f3bf75c09, Unk_23d5a78)  // 0x7100bdc7d0
+        UNK_BC27D0_CASE(0xc519c3b2a5fdf11e, Unk_23d5b38)  // 0x7100bdd0e0
+        UNK_BC27D0_CASE(0x203ecec113ba045d, Unk_23d5bf8)  // 0x7100bdd630
+        UNK_BC27D0_CASE(0x437885422d5d125e, Unk_23d5cb8)  // 0x7100bde090
+        UNK_BC27D0_CASE(0xf27b4f13c1a15675, Unk_23d5d78)  // 0x7100bdedb0
+        UNK_BC27D0_CASE(0xe18a78dd31758c74, Unk_23d5e38)  // 0x7100bdf410
+        UNK_BC27D0_CASE(0x31dbb046f173da3e, Unk_23d5ef8)  // 0x7100bdf830
+        UNK_BC27D0_CASE(0x6b64308c63a10f95, Unk_23d5fb8)  // 0x7100bdfe00
+        UNK_BC27D0_CASE(0x7b1090484f0bc45a, Unk_23d6078)  // 0x7100be03d0
+        UNK_BC27D0_CASE(0xe4b48c00d0e09eac, Unk_23d6138)  // 0x7100be09d0
+        UNK_BC27D0_CASE(0x4ffdd33c6628f5f9, Unk_23d61f8)  // 0x7100be0ca0
+        UNK_BC27D0_CASE(0x8c35259171a23a9b, Unk_23d62b8)  // 0x7100be11b0
+        UNK_BC27D0_CASE(0xd91b91f75db88a6b, Unk_23d6378)  // 0x7100be14a0
+        UNK_BC27D0_CASE(0x476fa46bb2fc99a9, Unk_23d95d0)  // 0x7100be2090
+        UNK_BC27D0_CASE(0x98cd6c2acb959f69, Unk_23d8a10)  // 0x7100be21a0
+        UNK_BC27D0_CASE(0x6c9815b2487063ef, Unk_23d7ad8)  // 0x7100be22e0
+        UNK_BC27D0_CASE(0xd1ee7dd2bf2bd45e, Unk_23d70f0)  // 0x7100be2420
+        UNK_BC27D0_CASE(0x4233553c1bfb4cc7, Unk_23d6df0)  // 0x7100be2540
+        UNK_BC27D0_CASE(0x556245300151680b, Unk_23d6438)  // 0x7100be2640
+        UNK_BC27D0_CASE(0xb292f78b52fa24d3, Unk_23d64f8)  // 0x7100be3b10
+        UNK_BC27D0_CASE(0x73d594b9ae139a56, Unk_23d6eb0)  // 0x7100be4b40
+        UNK_BC27D0_CASE(0x19e64c4c6bd0d0cc, Unk_23d8cf0)  // 0x7100be4cd0
+        UNK_BC27D0_CASE(0xb65f518b3debf713, Unk_23d65b8)  // 0x7100be4de0
+        default: {
+            Unk_239a418_Ref<Unk_23d4470> command(
+                Unk_bc27d0_Creator<Unk_23d4470>()(field_8, field_2b8->vf2(), desc));
+            command.m_ptr->vf7(field_2b8->field_98, desc);
+            return command;
+        }
+    }
+    return result;
+}
+#undef UNK_BC27D0_CASE

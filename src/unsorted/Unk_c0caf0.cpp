@@ -15,9 +15,8 @@ inline const Unk_c0caf0_Slot& Unk_23d9690_Slot(const Unk_23d9690* object, s32 in
 // The command's entry in what its handle locks to, the lock dropped as it
 // returns.
 inline Unk_c0caf0_Entry Unk_c0caf0_GetEntry(const Unk_23d8db0* command) {
-    return Unk_c0caf0_Entry(Unk_23d9690_Slot(
-        Unk_Lock<Unk_23d9690>(reinterpret_cast<Unk_239a418_Handle*>(command->field_90.m_ptr)).m_ptr,
-        command->field_380));
+    return Unk_c0caf0_Entry(
+        Unk_23d9690_Slot(Unk_Lock<Unk_23d9690>(command->field_90.m_ptr).m_ptr, command->field_380));
 }
 
 // 0x7100c0caf0

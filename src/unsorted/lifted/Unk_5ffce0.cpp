@@ -7,7 +7,7 @@
 #include <new>
 
 struct Unk_17e9010_Result;
-struct Unk_2399708_Arg;
+struct Unk_239a458;
 struct Unk_5d1b50;
 struct Unk_600370;
 struct Unk_600370_arg1;
@@ -110,7 +110,7 @@ inline void Unk_Hold(Unk_Callable* self,
 }
 struct Unk_5ffce0_Self_8;
 struct Unk_239ba98 {
-    Unk_239ba98(Unk_2399708_Arg*, bool);
+    Unk_239ba98(Unk_239a458*, bool);
     u64 _0[0x1];
     Unk_5ffce0_Self_8* field_8;
 };
@@ -143,7 +143,7 @@ struct Unk_5ffce0_Self_8 {
     virtual void vf23();
 };
 struct Unk_2399928 {
-    Unk_2399928(Unk_2399708_Arg*, bool);
+    Unk_2399928(Unk_239a458*, bool);
     u64 _0[0x1];
     Unk_5ffce0_Self_8* field_8;
     Unk_2399928* field_10;
@@ -232,7 +232,7 @@ struct Unk_2771620_Scope {
 void Unk_5ffce0(void* a0, u64 a1) {
     void* p0 =
         a1 == 0 ? nullptr : static_cast<void*>(reinterpret_cast<Unk_5ffce0_Arg1*>(a1)->field_48);
-    new (a0) Unk_239ba98(static_cast<Unk_2399708_Arg*>(p0), true);
+    new (a0) Unk_239ba98(static_cast<Unk_239a458*>(p0), true);
     new (a0) Unk_239b9d8;
     Unk_5ffce0_Self_8* p1 = static_cast<Unk_239ba98*>(a0)->field_8;
     Unk_2399928* r0;
@@ -242,7 +242,7 @@ void Unk_5ffce0(void* a0, u64 a1) {
         if (r0 == nullptr) {
             p1->vf23();
         }
-        new (r0) Unk_2399928(static_cast<Unk_2399708_Arg*>(p0), true);
+        new (r0) Unk_2399928(static_cast<Unk_239a458*>(p0), true);
         r0->field_8 = p1;
         r0->field_10 = r0;
         r0->field_18 = 0x320;

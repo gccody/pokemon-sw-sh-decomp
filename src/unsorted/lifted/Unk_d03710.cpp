@@ -5,7 +5,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_2399708_Arg;
+struct Unk_239a458;
 struct Unk_5d1b50;
 struct Unk_d03d70;
 struct Unk_d03e50;
@@ -98,7 +98,7 @@ struct Unk_d03710_Self_8 {
     virtual void vf23();
 };
 struct Unk_2399928 {
-    Unk_2399928(Unk_2399708_Arg*, bool);
+    Unk_2399928(Unk_239a458*, bool);
     u64 _0[0x1];
     Unk_d03710_Self_8* field_8;
     Unk_2399928* field_10;
@@ -259,7 +259,7 @@ bool Unk_d03710(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6
     if (r2 == nullptr) {
         p8->vf23();
     }
-    new (r2) Unk_2399928(reinterpret_cast<Unk_2399708_Arg*>(self->field_48), true);
+    new (r2) Unk_2399928(reinterpret_cast<Unk_239a458*>(self->field_48), true);
     r2->field_8 = p8;
     r2->field_10 = r2;
     r2->field_18 = 0x320;

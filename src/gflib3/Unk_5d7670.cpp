@@ -137,7 +137,7 @@ static_assert(sizeof(Unk_2399928_Callable) == 0x80, "Unk_2399928_Callable");
 
 class Unk_2399928 : public Unk_2399708 {
 public:
-    Unk_2399928(Unk_2399708_Arg* arg, bool flag);
+    Unk_2399928(Unk_239a458* arg, bool flag);
     ~Unk_2399928() override;
 
     // 0x71005d7870 (a type-getter TU's copy).
@@ -150,7 +150,7 @@ static_assert(sizeof(Unk_2399928) == 0x320, "Unk_2399928");
 static_assert(__builtin_offsetof(Unk_2399928, field_2a0) == 0x2a0, "Unk_2399928::field_2a0");
 
 // 0x71005d7670
-Unk_2399928::Unk_2399928(Unk_2399708_Arg* arg, bool flag) : Unk_2399708(arg, flag) {}
+Unk_2399928::Unk_2399928(Unk_239a458* arg, bool flag) : Unk_2399708(arg, flag) {}
 
 // 0x71005d7730: runs the callable, if it holds one.
 void Unk_2399928::vf8(Unk_2399590_Arg* arg) {
