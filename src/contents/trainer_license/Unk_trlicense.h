@@ -173,7 +173,10 @@ public:
     Unk_243d5a8_88* field_88;
     u32 field_90;
     u32 field_94;
+    u8 _98[0x442 - 0x98];
+    u16 field_442;
 };
+static_assert(__builtin_offsetof(Unk_243d5a8, field_442) == 0x442, "Unk_243d5a8::field_442");
 static_assert(__builtin_offsetof(Unk_243d5a8, field_80) == 0x80, "Unk_243d5a8::field_80");
 
 inline Unk_243d5a8* Unk_AlbumApp(Unk_23f43c8* state) {

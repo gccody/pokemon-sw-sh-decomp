@@ -183,7 +183,7 @@ u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 Unk_a86ad0_Local48 Unk_1052c20(Unk_240b460*);
 Unk_1061a40_Return Unk_1061a40(u64, u64);
 bool Unk_105c390(u64);
-void Unk_1345d20(u64, void*, u8, u32);
+void Unk_1345d20(void*, void*, u8, u32);
 void Unk_a77150_setField64(Unk_a77150*, u32);
 namespace nn {
 namespace os {
@@ -338,8 +338,7 @@ bool Unk_a86ad0(void* a0) {
                             if (p7 != nullptr) {
                                 reinterpret_cast<Unk_24ba4e0_Data_0_288_48*>(&p7->field_48)->vf2();
                             }
-                            Unk_1345d20(reinterpret_cast<u64>(p7), l0.field_0->field_10->field_60,
-                                        2, v5);
+                            Unk_1345d20(p7, l0.field_0->field_10->field_60, 2, v5);
                             if (p7 != nullptr) {
                                 reinterpret_cast<Unk_24ba4e0_Data_0_288_48*>(&p7->field_48)->vf3();
                                 v1 = true;

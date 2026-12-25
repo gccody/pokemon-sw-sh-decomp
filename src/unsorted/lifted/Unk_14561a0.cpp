@@ -152,7 +152,7 @@ PKMN_OFFSET_ASSERT(Unk_14561a0_Arg1_70, field_58, 0x58);
 struct Unk_243d2c8 {
     static Unk_239a418_Type* Unk_GetType();
 };
-void Unk_1345d20(u64, void*, u8, u32);
+void Unk_1345d20(void*, void*, u8, u32);
 extern u64 Unk_1b14200;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -184,16 +184,8 @@ Unk_239a418_Ref<Unk_239a418> Unk_14561a0(void* a0, void* a1) {
                     }
                     if (reinterpret_cast<Unk_14561a0_S0*>(reinterpret_cast<u64>(p1) - 0x50)
                             ->field_88 == 1) {
-                        Unk_24ba4e0_Data_0_288* p4 = Unk_24ba4e0->field_288;
-                        if (p4 != nullptr) {
-                            u64 v0 = p4->field_48;
-                            reinterpret_cast<Unk_24ba4e0_Data_0_288_48*>(&p4->field_48)->vf2();
-                        }
-                        Unk_1345d20(reinterpret_cast<u64>(p4), self->field_718->field_60, 0,
-                                    self->field_728);
-                        if (p4 != nullptr) {
-                            reinterpret_cast<Unk_24ba4e0_Data_0_288_48*>(&p4->field_48)->vf3();
-                        }
+                        Unk_239a418_Ref<void> p4(static_cast<void*>(Unk_24ba4e0->field_288));
+                        Unk_1345d20(p4.m_ptr, self->field_718->field_60, 0, self->field_728);
                     }
                     return Unk_e7c160_Next<Unk_243d0f8>(self);
                 }
