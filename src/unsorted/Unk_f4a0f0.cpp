@@ -86,15 +86,15 @@ static inline void Unk_f4a490_Set(Unk_f498d0_Self* view, const u64* value, u8 ki
 }
 
 // 0x7100f4a490
-void Unk_f4a490(void* self, const u64* value, u8 kind) {
-    Unk_f4a490_Set(static_cast<Unk_f498d0_Self*>(self), value, kind);
+void Unk_f4a490(void* self, Unk_239a418_Ref<Unk_239a418> value, u8 kind) {
+    Unk_f4a490_Set(static_cast<Unk_f498d0_Self*>(self), reinterpret_cast<const u64*>(&value), kind);
     Unk_f4a370(self, 0x5fc2087668d4694f, 0x70328e8b668b89b2);
 }
 
 // 0x7100f4a5a0
-void Unk_f4a5a0(void* self, const u64* value, u8 kind) {
+void Unk_f4a5a0(void* self, Unk_239a418_Ref<Unk_239a418> value, u8 kind) {
     Unk_f498d0_Self* view = static_cast<Unk_f498d0_Self*>(self);
-    Unk_f4a490_Set(view, value, kind);
+    Unk_f4a490_Set(view, reinterpret_cast<const u64*>(&value), kind);
     Unk_f4a370(self, 0x5fc2057668d46436, 0x70328f8b668b8b65);
     Unk_f4a0f0_Send(Unk_239a418_Ref<Unk_f498d0_Parts>(view->field_100.field_1b0).m_ptr,
                     0x0562547b25f3d358, 1);
