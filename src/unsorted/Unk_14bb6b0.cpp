@@ -45,6 +45,7 @@ struct Unk_14ba9a0_Heap {
     virtual void* vf2(u64 size, u64 align);
     virtual void vf3(void* data, u64 size, u64 align);
 };
+class Unk_239b5e8;
 struct Unk_14ba9a0_Slot {
     Unk_14ba9a0_Heap* field_0;
     u64 field_8;
@@ -64,13 +65,12 @@ struct Unk_14ba9a0_Slot {
 PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_150, 0x150);
 PKMN_SIZE_ASSERT(Unk_14ba9a0_Slot, 0x160);
-Unk_239a418_Ref<Unk_239a418> Unk_ec20(void* loader, u32, void* path, u32, u64 heap, u64);
 void Unk_682dd0(void* data);
 void Unk_14bb280(void* slot);
 
 // Loads the file at the path into the slot.
 inline void Unk_Load(Unk_14ba9a0_Slot* self, void* path, u64 heap) {
-    self->field_18 = Unk_ec20(Unk_24ba738, 0, path, 0, heap, 0);
+    self->field_18 = Unk_239a528_Load<Unk_239b5e8>(Unk_24ba738, 0, path, 0, heap, 0);
     Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(self->field_18.m_ptr));
     if (file.m_ptr) {
         if (self->field_20.field_0 || self->field_a0.field_0)

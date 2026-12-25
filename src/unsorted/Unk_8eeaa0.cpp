@@ -36,13 +36,22 @@ PKMN_OFFSET_ASSERT(Unk_8eeaa0_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_8eeaa0_Self, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_8eeaa0_Self, field_90, 0x90);
 
-// NON_MATCHING: the first animation's test reads the prefix from the object, not
-// from the prefix's own address.
+// The pane of a part's name.
+static inline u64 Unk_PaneOf(const char* name) {
+    char str[100] = {};
+    snprintf(str, sizeof(str), "pane_%s", name);
+    return Unk_23d3240_Hash(str);
+}
+
 // 0x71008eeaa0
 void Unk_8eeaa0(void* a0, void* parts) {
     Unk_8eeaa0_Self* self = static_cast<Unk_8eeaa0_Self*>(a0);
     self->field_18 = *static_cast<const Unk_23d3240_Parts*>(parts);
-    self->field_80 = self->field_10->Find(self->field_18.PaneOrAll());
+    const char* prefix = self->field_18.field_0.field_0;
+    if (prefix[0] != '\0')
+        self->field_80 = self->field_10->Find(Unk_PaneOf(prefix));
+    else
+        self->field_80 = self->field_10->Find(Unk_PaneOf("all"));
     self->field_88 = self->field_18.Anime("in");
     self->field_90 = self->field_18.Anime("out");
     self->field_80->field_58 &= ~1;
