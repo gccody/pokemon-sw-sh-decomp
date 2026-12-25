@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_1388b10_T;
 struct Unk_24ba4e0_228;
@@ -84,7 +84,8 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100b058d0
 bool Unk_b058d0(void*, u32 a1) {
-    const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>& w0 = reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(Unk_24ba4e0->field_228);
+    const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>& w0 =
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_228>&>(Unk_24ba4e0->field_228);
     if (w0.Get() == nullptr) {
         return false;
     }

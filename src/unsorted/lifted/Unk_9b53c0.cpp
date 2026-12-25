@@ -43,7 +43,9 @@ struct Unk_239a418_Ref {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -120,7 +122,8 @@ void Unk_9b53c0(void* a0, u16 a1) {
             if (v3 == 0xff) {
                 return;
             }
-            Unk_9b53c0_S0* w0 = reinterpret_cast<Unk_ItemsAt<Unk_9b53c0_S0*, 0x548>*>(self)->Unk_At(v3);
+            Unk_9b53c0_S0* w0 =
+                reinterpret_cast<Unk_ItemsAt<Unk_9b53c0_S0*, 0x548>*>(self)->Unk_At(v3);
             if (w0 == nullptr) {
                 return;
             }
@@ -130,7 +133,8 @@ void Unk_9b53c0(void* a0, u16 a1) {
                 u32 v4 = self->field_1738;
                 Unk_9b53c0_S2* p2;
                 if (v4 != 0xff) {
-                    Unk_9b53c0_S2* p1 = reinterpret_cast<Unk_ItemsAt<Unk_9b53c0_S2*, 0x548>*>(self)->Unk_At(v4);
+                    Unk_9b53c0_S2* p1 =
+                        reinterpret_cast<Unk_ItemsAt<Unk_9b53c0_S2*, 0x548>*>(self)->Unk_At(v4);
                     p2 = p1;
                 } else {
                     p2 = nullptr;

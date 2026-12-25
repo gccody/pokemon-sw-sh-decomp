@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
@@ -81,7 +81,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -101,9 +102,9 @@ struct Unk_27d1078 {
 };
 struct Unk_2423578 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     s64 field_48;
     u8 _50[0x40];

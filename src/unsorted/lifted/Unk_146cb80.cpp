@@ -356,7 +356,8 @@ void Unk_1470ef0(void* a0, u16 a1, u8 a2, u8 a3) {
     l0 = 0xe50be6b8d6fa8a08;
     Unk_67d450(static_cast<Unk_239a418*>(p3), &l0, reinterpret_cast<Unk_239a418*>(p2));
     l0 = 0xd36df0b18c96b3cc;
-    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0), reinterpret_cast<Unk_239a418*>(p2), 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0),
+                reinterpret_cast<Unk_239a418*>(p2), 0xa);
     void* p4 = self->field_608;
     l0 = 0xe50be0b8d6fa7fd6;
     Unk_67d450(static_cast<Unk_239a418*>(p4), &l0, reinterpret_cast<Unk_239a418*>(p2));
@@ -422,7 +423,8 @@ void Unk_14711d0(void* a0, u8 a1) {
     l0 = 0xe50be7b8d6fa8bbb;
     Unk_67d450(static_cast<Unk_239a418*>(p2), &l0, reinterpret_cast<Unk_239a418*>(p1));
     l0 = 0xd36deeb18c96b066;
-    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0), reinterpret_cast<Unk_239a418*>(p1), 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0),
+                reinterpret_cast<Unk_239a418*>(p1), 0xa);
     Unk_67d450(
         static_cast<Unk_239a418*>(self->field_608),
         reinterpret_cast<u64*>(reinterpret_cast<u64>(&Unk_1f358d8) + (static_cast<u64>(a1) << 3)),
@@ -451,13 +453,15 @@ void Unk_14712e0(void* a0, u8 a1) {
     l0 = 0xe50becb8d6fa943a;
     Unk_67d450(static_cast<Unk_239a418*>(p2), &l0, reinterpret_cast<Unk_239a418*>(p1));
     l0 = 0xd36decb18c96ad00;
-    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0), reinterpret_cast<Unk_239a418*>(p1), 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0),
+                reinterpret_cast<Unk_239a418*>(p1), 0xa);
     Unk_67d450(
         static_cast<Unk_239a418*>(self->field_608),
         reinterpret_cast<u64*>(reinterpret_cast<u64>(&Unk_1f35900) + (static_cast<u64>(a1) << 3)),
         reinterpret_cast<Unk_239a418*>(p1));
     l0 = 0xd36dedb18c96aeb3;
-    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0), reinterpret_cast<Unk_239a418*>(p1), 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(l0),
+                reinterpret_cast<Unk_239a418*>(p1), 0xa);
     if (p1 != nullptr) {
         reinterpret_cast<Unk_14712e0_Self_2b0_2e8_48*>(&p1->field_48)->vf3();
     }

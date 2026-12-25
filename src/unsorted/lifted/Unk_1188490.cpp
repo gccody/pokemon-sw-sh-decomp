@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_239a418;
 struct Unk_241c218_Pair;
@@ -65,7 +65,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -79,9 +80,9 @@ struct Unk_27771d8 {
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x50];

@@ -1,10 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include "gflib3/Unk_VectorMath.h"
 #include <arm_neon.h>
 #include <string.h>
+#include <types.h>
+#include "gflib3/Unk_VectorMath.h"
 
 struct Unk_1222a40;
 struct Unk_1222a40_arg1;
@@ -15,7 +15,8 @@ struct Unk_122a390;
 struct Unk_122a3b0;
 struct Unk_122a3d0_arg1;
 struct Unk_eeb410;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -273,7 +274,8 @@ void Unk_1222db0(void* a0) {
         reinterpret_cast<Unk_1222a50_Data_48*>(&p5->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_239a418_Ref<void> l1 = Unk_e91100(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(Unk_24ba5a8->field_90).m_ptr);
+    Unk_239a418_Ref<void> l1 =
+        Unk_e91100(Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(Unk_24ba5a8->field_90).m_ptr);
     float32x4_t r2 = Unk_972c70(0.0f, -1.0471976f, 0.0f);
     void* p7 = l1.m_ptr;
     *reinterpret_cast<float32x4_t*>(&l0) = Unk_Rotate(float32x4_t{0.0f, 0.0f, -1.0f, 0.0f}, r2);

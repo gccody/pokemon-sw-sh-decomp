@@ -5,7 +5,8 @@
 
 struct Unk_5cfaf0_Name;
 struct Unk_cfa610_Model;
-template <typename> struct Unk_59bee0_Tag;
+template <typename>
+struct Unk_59bee0_Tag;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -64,7 +65,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -83,7 +85,10 @@ inline void Unk_Share(T*& slot, T* const& other) {
     if (old != nullptr)
         Unk_CountOf(old)->vf3();
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_68d710_Self_248;
 struct Unk_68d710_Self {
     u64 _0[0xd];
@@ -106,9 +111,9 @@ struct Unk_27771d8 {
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -148,7 +153,8 @@ PKMN_OFFSET_ASSERT(Unk_59bee0_Result_350, field_1b8, 0x1b8);
 struct Unk_68d710_S0 {
     u64 _0[0x1];
 };
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 s32 Unk_612ef0(const Unk_cfa610_Model*, const Unk_5cfaf0_Name&);
 
 // 0x710068d710
@@ -176,8 +182,11 @@ void Unk_68d710(void* a0, void* a1) {
             p5 = p4;
         }
         Unk_68d710_S0 l0;
-        Unk_59bee0_Result_350* p6 = Unk_59bee0<Unk_239ca40>(p5, *reinterpret_cast<Unk_59bee0_Tag<Unk_239ca40>*>(&l0))->field_350;
-        s32 r1 = Unk_612ef0(reinterpret_cast<const Unk_cfa610_Model*>(p6), *static_cast<Unk_5cfaf0_Name*>(p3));
+        Unk_59bee0_Result_350* p6 =
+            Unk_59bee0<Unk_239ca40>(p5, *reinterpret_cast<Unk_59bee0_Tag<Unk_239ca40>*>(&l0))
+                ->field_350;
+        s32 r1 = Unk_612ef0(reinterpret_cast<const Unk_cfa610_Model*>(p6),
+                            *static_cast<Unk_5cfaf0_Name*>(p3));
         void* p7;
         if (r1 >= 0) {
             p7 = static_cast<Unk_Stride<0x130>*>(p6->field_1b8) + r1;

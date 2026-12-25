@@ -68,7 +68,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -86,7 +87,8 @@ inline T* Unk_LockKnown(void* ptr) {
         Unk_239a418_Type* kind = GetType();
         while (type != kind)
             type = type->field_0;
-    } while (!__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED));
+    } while (!__atomic_compare_exchange_n(&handle->count, &count, count + 1, true, __ATOMIC_RELAXED,
+                                          __ATOMIC_RELAXED));
     u8* object = handle->object;
     return object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
 }
@@ -105,9 +107,9 @@ struct Unk_27d1078 {
 };
 struct Unk_23a47e8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x11];
@@ -153,9 +155,9 @@ struct Unk_6cf360_Self_8 {
 PKMN_OFFSET_ASSERT(Unk_6cf360_Self_8, field_8, 0x8);
 struct Unk_23a48b0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
+        return &type;
+    }
 };
 
 // 0x71006cf360
@@ -173,81 +175,81 @@ bool Unk_6cf360(void* a0) {
     Unk_23a47e8_Object_48* p8;
     bool v1;
     Unk_6cf360_Self_8* p9;
-    label0:;
+label0:;
     p0 = self->field_38;
     if (p0 != nullptr) {
-        label1:;
+    label1:;
         if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
-            label2:;
+        label2:;
             p1 = Unk_LockKnown<Unk_6cf360_S0, Unk_23a48b0::Unk_GetType>(self->field_38);
             if (p1->field_61 != 0) {
-                label3:;
+            label3:;
                 p2 = self->field_8;
                 p3 = self->field_10;
                 p4 = p2;
                 for (;;) {
-                    label4:;
+                label4:;
                     if (p4 == p3) {
-                        label5:;
+                    label5:;
                         v0 = true;
                         break;
                     }
-                    label6:;
+                label6:;
                     p5 = p4->field_8;
                     if (p5 == nullptr) {
-                        label7:;
+                    label7:;
                         v0 = false;
                         break;
                     }
-                    label8:;
+                label8:;
                     if (__atomic_load_n(&p5->field_54, __ATOMIC_ACQUIRE) == 0) {
-                        label9:;
+                    label9:;
                         v0 = false;
                         break;
                     }
-                    label10:;
+                label10:;
                     p6 = p4->field_8;
                     if (p6 != nullptr) {
-                        label11:;
+                    label11:;
                         p7 = Unk_LockAs<Unk_23a47e8>(p6).Release();
                     } else {
-                        label12:;
+                    label12:;
                         p7 = nullptr;
                     }
-                    label13:;
+                label13:;
                     p8 = reinterpret_cast<Unk_23a47e8_Object_48*>(&p7->field_48);
                     v1 = p7->field_61;
                     if (p7 != nullptr) {
-                        label14:;
+                    label14:;
                         p8->vf3();
                     }
-                    label15:;
+                label15:;
                     if (v1 == 0) {
-                        label16:;
+                    label16:;
                         v0 = false;
                         break;
                     }
-                    label17:;
+                label17:;
                     p9 = p4 + 1;
                     p4 = p9;
                 }
             } else {
-                label18:;
+            label18:;
                 v0 = false;
             }
-            label19:;
+        label19:;
             if (p1 != nullptr) {
-                label20:;
+            label20:;
                 reinterpret_cast<Unk_6cf360_S1*>(reinterpret_cast<u8*>(p1) + 0x48)->vf3();
-                label21:;
+            label21:;
                 return v0;
             }
-            label22:;
+        label22:;
             return v0;
         }
-        label23:;
+    label23:;
         return false;
     }
-    label24:;
+label24:;
     return false;
 }

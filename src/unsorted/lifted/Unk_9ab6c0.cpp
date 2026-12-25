@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_9ab6c0_Arg1 {
     f32 field_0;
@@ -64,7 +64,11 @@ void Unk_9ab6c0(void* a0, void* a1) {
         v3 = v8;
     }
     f32 v10 = vgetq_lane_f32(v3 - v2, 2);
-    f32 r0 = sqrtf(vgetq_lane_f32(v3 - v2, 0) * vgetq_lane_f32(v3 - v2, 0) + v10 * vgetq_lane_f32(v3 - v2, 2));
-    *reinterpret_cast<float32x4_t*>(p1_) = vsetq_lane_f32(Unk_962230(-vgetq_lane_f32(v3 - v2, 1), r0), *reinterpret_cast<float32x4_t*>(p1_), 0);
-    *reinterpret_cast<float32x4_t*>(p1_) = vsetq_lane_f32(Unk_962230(vgetq_lane_f32(v3 - v2, 0), v10), vsetq_lane_f32(p1_->field_0, vdupq_n_f32(0.0f), 0), 1);
+    f32 r0 = sqrtf(vgetq_lane_f32(v3 - v2, 0) * vgetq_lane_f32(v3 - v2, 0) +
+                   v10 * vgetq_lane_f32(v3 - v2, 2));
+    *reinterpret_cast<float32x4_t*>(p1_) = vsetq_lane_f32(
+        Unk_962230(-vgetq_lane_f32(v3 - v2, 1), r0), *reinterpret_cast<float32x4_t*>(p1_), 0);
+    *reinterpret_cast<float32x4_t*>(p1_) =
+        vsetq_lane_f32(Unk_962230(vgetq_lane_f32(v3 - v2, 0), v10),
+                       vsetq_lane_f32(p1_->field_0, vdupq_n_f32(0.0f), 0), 1);
 }

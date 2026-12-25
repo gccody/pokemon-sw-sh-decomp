@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -106,51 +107,51 @@ bool Unk_d943e0(void* a0) {
     }
     v0 = self->field_68;
     switch (v0) {
-    case 0: {
-        p1 = self->field_88;
-        v1 = p1->field_188;
-        if (v1 != 0xcbf29ce484222645) {
-            Unk_1401b20_call(reinterpret_cast<void*>(v1), p1->field_1a0, 0, 0, 0);
-        }
-        ++self->field_68;
-        v2 = false;
-        break;
-    }
-    default: {
-        v2 = true;
-        break;
-    }
-    case 1: {
-        Unk_d94540(self);
-        v3 = self->field_68;
-        self->field_68 = v3 + 1;
-        v4 = v3 + 2;
-        label0:;
-        v5 = Unk_Get(self->field_88->field_504) - 1;
-        if (v5 <= 2) {
-            self->field_68 = v4;
+        case 0: {
+            p1 = self->field_88;
+            v1 = p1->field_188;
+            if (v1 != 0xcbf29ce484222645) {
+                Unk_1401b20_call(reinterpret_cast<void*>(v1), p1->field_1a0, 0, 0, 0);
+            }
+            ++self->field_68;
             v2 = false;
             break;
         }
-        self->field_68 = 4;
-        v2 = false;
-        break;
-    }
-    case 2: {
-        v4 = 3;
-        goto label0;
-    }
-    case 3: {
-        v6 = self->field_90;
-        self->field_90 = v6 + 1;
-        if (v6 > 0xd) {
+        default: {
+            v2 = true;
+            break;
+        }
+        case 1: {
+            Unk_d94540(self);
+            v3 = self->field_68;
+            self->field_68 = v3 + 1;
+            v4 = v3 + 2;
+        label0:;
+            v5 = Unk_Get(self->field_88->field_504) - 1;
+            if (v5 <= 2) {
+                self->field_68 = v4;
+                v2 = false;
+                break;
+            }
             self->field_68 = 4;
             v2 = false;
             break;
         }
-        v2 = false;
-        break;
-    }
+        case 2: {
+            v4 = 3;
+            goto label0;
+        }
+        case 3: {
+            v6 = self->field_90;
+            self->field_90 = v6 + 1;
+            if (v6 > 0xd) {
+                self->field_68 = 4;
+                v2 = false;
+                break;
+            }
+            v2 = false;
+            break;
+        }
     }
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_68_48*>(&p0->field_48)->vf3();

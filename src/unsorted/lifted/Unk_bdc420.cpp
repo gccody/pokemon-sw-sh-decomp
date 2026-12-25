@@ -12,7 +12,8 @@ struct Unk_bdc790_arg1;
 struct Unk_bdc7a0;
 struct Unk_bdc7a0_arg1;
 struct Unk_ede190;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -77,7 +78,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -106,7 +108,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -163,7 +166,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -181,9 +185,9 @@ struct Unk_2399bf0 {
 };
 struct Unk_23f7d18 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -213,7 +217,8 @@ struct Unk_bdc420_Self_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_bdc420_Self_0, field_348, 0x348);
 Unk_239a418_Ref<Unk_bdc420_Local28_0> Unk_be7240(void*);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 Unk_239a418_Ref<Unk_bdc420_Local38_0> Unk_b8c9e0(void*);
 void Unk_ede190_call(const Unk_ede190*, u64, u64);
 void Unk_bdc770_get(const Unk_bdc770*);
@@ -256,7 +261,13 @@ void Unk_bdc420(void* a0) {
                 } else {
                     p6 = p5;
                 }
-                Unk_ede190_call(reinterpret_cast<const Unk_ede190*>(p6), reinterpret_cast<u64>(Unk_AddressOf(reinterpret_cast<Unk_d0c0_String*>(p0->field_348)->Unk_5cfaf0())), reinterpret_cast<u64>(Unk_Temporary(Unk_23d4470_Callable(&Unk_bdc770_get, &Unk_bdc780_update, &Unk_bdc790_set, &Unk_bdc7a0_set, Unk_Captures<Unk_bdc420_Self_0*>{p0}))));
+                Unk_ede190_call(
+                    reinterpret_cast<const Unk_ede190*>(p6),
+                    reinterpret_cast<u64>(Unk_AddressOf(
+                        reinterpret_cast<Unk_d0c0_String*>(p0->field_348)->Unk_5cfaf0())),
+                    reinterpret_cast<u64>(Unk_Temporary(Unk_23d4470_Callable(
+                        &Unk_bdc770_get, &Unk_bdc780_update, &Unk_bdc790_set, &Unk_bdc7a0_set,
+                        Unk_Captures<Unk_bdc420_Self_0*>{p0}))));
                 if (p6 != nullptr) {
                     reinterpret_cast<Unk_23f7d18_Object_48*>(&p6->field_48)->vf3();
                 }

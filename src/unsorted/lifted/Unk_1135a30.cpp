@@ -119,7 +119,13 @@ bool Unk_115f6b0(Unk_239a418*);
 void Unk_1164120_setFieldb8(Unk_1164120*, f32);
 void* Unk_1134c70(Unk_1134c70_Self*, u64);
 s32 Unk_116db10(void*);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_11640e0(Unk_241b710_Self*, u64);
 extern const f32 Unk_1b130e0[] __attribute__((visibility("hidden")));
 extern const u64 Unk_1b161e0[] __attribute__((visibility("hidden")));
@@ -180,11 +186,15 @@ void Unk_1135a30(void* a0) {
             }
         }
     }
-    Unk_1164120_setFieldb8(static_cast<Unk_1164120*>(Unk_1134c70(reinterpret_cast<Unk_1134c70_Self*>(self), 0xf30c61e6459b01fe)), v0);
+    Unk_1164120_setFieldb8(static_cast<Unk_1164120*>(Unk_1134c70(
+                               reinterpret_cast<Unk_1134c70_Self*>(self), 0xf30c61e6459b01fe)),
+                           v0);
     s32 r0 = Unk_116db10(self->field_370);
     if (static_cast<u32>(r0) >= 4) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     u64 v3 = Unk_1b161e0[r0];
-    Unk_11640e0(static_cast<Unk_241b710_Self*>(Unk_1134c70(reinterpret_cast<Unk_1134c70_Self*>(self), 0xdfd58313830a3328)), v3);
+    Unk_11640e0(static_cast<Unk_241b710_Self*>(
+                    Unk_1134c70(reinterpret_cast<Unk_1134c70_Self*>(self), 0xdfd58313830a3328)),
+                v3);
 }

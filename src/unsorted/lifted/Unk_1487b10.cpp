@@ -2268,7 +2268,8 @@ void Unk_14a0cf0(void* a0) {
     Unk_67d450(reinterpret_cast<Unk_239a418*>(p1), reinterpret_cast<u64*>(&l0),
                reinterpret_cast<Unk_239a418*>(p5));
     l0.field_0 = reinterpret_cast<Unk_14a0cf0_Local48_0*>(0xa0085685dde6b228);
-    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p4), reinterpret_cast<const u64&>(l0), reinterpret_cast<Unk_239a418*>(p5), 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p4), reinterpret_cast<const u64&>(l0),
+                reinterpret_cast<Unk_239a418*>(p5), 0xa);
     l0.field_0 = reinterpret_cast<Unk_14a0cf0_Local48_0*>(0x33ff9cc3ec6b519b);
     Unk_67d450(reinterpret_cast<Unk_239a418*>(p1), reinterpret_cast<u64*>(&l0),
                reinterpret_cast<Unk_239a418*>(p5));

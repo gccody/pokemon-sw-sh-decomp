@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 #include <new>
 
 struct Unk_239a498;
@@ -12,7 +12,8 @@ struct Unk_bd9dc0_arg1;
 struct Unk_bd9dd0;
 struct Unk_bd9dd0_arg1;
 struct Unk_ede1e0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -77,7 +78,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -143,7 +145,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -161,9 +164,9 @@ struct Unk_2399bf0 {
 };
 struct Unk_23f7d18 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -228,7 +231,8 @@ struct Unk_bd98c0_Local38_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_bd98c0_Local38_0, field_50, 0x50);
 Unk_239a418_Ref<Unk_bd98c0_Local38_0> Unk_be7240(void*);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 Unk_239a418_Ref<Unk_bd98c0_Local48_0> Unk_b8c9e0(void*);
 void Unk_ede170(void*, void*, void*);
 void Unk_bd9da0(void*);
@@ -274,8 +278,12 @@ void Unk_bd98c0(void* a0) {
                 } else {
                     p6 = p5;
                 }
-                Unk_bd98c0_Local70 l3 = reinterpret_cast<Unk_d0c0_String*>(p0->field_348)->Unk_5cfaf0();
-                Unk_ede170(p6, &l3, Unk_Temporary(Unk_23d4470_Callable(&Unk_bd9da0, &Unk_bd9db0_update, &Unk_bd9dc0_set, &Unk_bd9dd0_set, Unk_Captures<Unk_bd98c0_Self_0*>{p0})));
+                Unk_bd98c0_Local70 l3 =
+                    reinterpret_cast<Unk_d0c0_String*>(p0->field_348)->Unk_5cfaf0();
+                Unk_ede170(p6, &l3,
+                           Unk_Temporary(Unk_23d4470_Callable(
+                               &Unk_bd9da0, &Unk_bd9db0_update, &Unk_bd9dc0_set, &Unk_bd9dd0_set,
+                               Unk_Captures<Unk_bd98c0_Self_0*>{p0})));
                 Unk_bd98c0_Local70_18* p7 = l3.field_18;
                 if (p7 != nullptr) {
                     reinterpret_cast<Unk_bd98c0_Local70_18_48*>(&p7->field_48)->vf3();
@@ -300,7 +308,8 @@ void Unk_bd98c0(void* a0) {
                 } else {
                     p10 = p9;
                 }
-                Unk_bd98c0_Local70 l4 = reinterpret_cast<Unk_d0c0_String*>(p0->field_348)->Unk_5cfaf0();
+                Unk_bd98c0_Local70 l4 =
+                    reinterpret_cast<Unk_d0c0_String*>(p0->field_348)->Unk_5cfaf0();
                 bool r3 = Unk_ede1e0_call(reinterpret_cast<const Unk_ede1e0*>(p10), &l4, &l3);
                 Unk_bd98c0_Local70_18* p11 = l4.field_18;
                 if (p11 != nullptr) {

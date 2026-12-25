@@ -44,7 +44,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -62,7 +65,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -88,9 +92,9 @@ struct Unk_27d1078 {
 };
 struct Unk_2422940 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27d1078::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x38];
@@ -179,27 +183,28 @@ void Unk_11f3c90(void* a0, void* a1) {
     u64 v3;
     u64 v4;
     u64 v5;
-    label0:;
+label0:;
     p0 = self->field_5b8;
     p1 = self->field_5a0;
     if (p0 != nullptr) {
-        label1:;
+    label1:;
         r0 = Unk_LockAs<Unk_2422940>(p0).Release();
         p2 = r0;
     } else {
-        label2:;
+    label2:;
         p2 = nullptr;
     }
-    label3:;
-    label5:;
+label3:;
+label5:;
     *reinterpret_cast<Unk_Block<0x28>*>(&l0) = *reinterpret_cast<Unk_Block<0x28>*>(p2->field_88);
     if (p2 != nullptr) {
         reinterpret_cast<Unk_2422940_Object_48*>(&p2->field_48)->vf3();
     }
-    label6:;
+label6:;
     v4 = p1_->field_0;
     v5 = p1_->field_8;
-    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x1e) = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) + 0xe);
+    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x1e) =
+        *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) + 0xe);
     l0.field_10 = v4;
     l0.field_18 = v5;
     Unk_11f3aa0(p1, &l0);

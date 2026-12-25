@@ -110,7 +110,11 @@ Unk_c21d50_Return Unk_c21d50(u64 a0, u32 a1, void* a2) {
     l0.field_0 = a0;
     Unk_24ba5a8_Data_0* p0 = Unk_24ba5a8;
     l0.field_8 = a1;
-    new (&result) Unk_c21d50_Return(Unk_c21e40(Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>&>(p0->field_68)).m_ptr, &l0));
+    new (&result) Unk_c21d50_Return(Unk_c21e40(
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>&>(p0->field_68))
+            .m_ptr,
+        &l0));
     if (p2_ == nullptr) {
         return result;
     }

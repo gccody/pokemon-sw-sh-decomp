@@ -1,10 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include "gflib3/Unk_VectorMath.h"
 #include <arm_neon.h>
 #include <nn/util.h>
+#include <types.h>
+#include "gflib3/Unk_VectorMath.h"
 
 struct Unk_59d590;
 struct Unk_59d590_arg1;
@@ -72,7 +72,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -95,9 +96,9 @@ struct Unk_27771d8 {
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
     u8 _50[0x50];
@@ -168,15 +169,19 @@ void Unk_59aaa0(void* a0) {
     }
     u64 l0;
     l0 = 8;
-    Unk_59d590_set(static_cast<Unk_59d590*>(self->field_1b0), reinterpret_cast<const Unk_59d590_arg1*>(&l0));
+    Unk_59d590_set(static_cast<Unk_59d590*>(self->field_1b0),
+                   reinterpret_cast<const Unk_59d590_arg1*>(&l0));
     float32x4_t v0 = self->field_420;
     float32x4_t v1 = self->field_430;
-    Unk_65cd50_set(reinterpret_cast<Unk_65cd50*>(&self->field_410), reinterpret_cast<const Unk_65cd50_arg1*>(&Unk_1f07ae0));
+    Unk_65cd50_set(reinterpret_cast<Unk_65cd50*>(&self->field_410),
+                   reinterpret_cast<const Unk_65cd50_arg1*>(&Unk_1f07ae0));
     Unk_59aaa0_Local50 l1;
     l1.field_0 = 0;
     l1.field_8 = 0;
-    Unk_65cd70_set(reinterpret_cast<Unk_65cd70*>(&self->field_410), reinterpret_cast<const Unk_65cd70_arg1*>(&l1));
-    Unk_65cd90_set(reinterpret_cast<Unk_65cd90*>(&self->field_410), reinterpret_cast<const Unk_65cd90_arg1*>(&Unk_1f07ae0));
+    Unk_65cd70_set(reinterpret_cast<Unk_65cd70*>(&self->field_410),
+                   reinterpret_cast<const Unk_65cd70_arg1*>(&l1));
+    Unk_65cd90_set(reinterpret_cast<Unk_65cd90*>(&self->field_410),
+                   reinterpret_cast<const Unk_65cd90_arg1*>(&Unk_1f07ae0));
     Unk_2398c40** p0 = self->field_1d0;
     Unk_2398c40** p1 = self->field_1d8;
     if (p0 != p1) {
@@ -185,11 +190,14 @@ void Unk_59aaa0(void* a0) {
             if ((*p2)->Unk_5b5030(self->field_1b0, self->field_440)) {
                 Unk_59d960_Result* r0 = Unk_59d960(self->field_1b0);
                 *reinterpret_cast<float32x4_t*>(&l1) = self->field_410 + r0->field_0;
-                Unk_65cd50_set(reinterpret_cast<Unk_65cd50*>(&self->field_410), reinterpret_cast<const Unk_65cd50_arg1*>(&l1));
+                Unk_65cd50_set(reinterpret_cast<Unk_65cd50*>(&self->field_410),
+                               reinterpret_cast<const Unk_65cd50_arg1*>(&l1));
                 *reinterpret_cast<float32x4_t*>(&l1) = self->field_420 + r0->field_10;
-                Unk_65cd70_set(reinterpret_cast<Unk_65cd70*>(&self->field_410), reinterpret_cast<const Unk_65cd70_arg1*>(&l1));
+                Unk_65cd70_set(reinterpret_cast<Unk_65cd70*>(&self->field_410),
+                               reinterpret_cast<const Unk_65cd70_arg1*>(&l1));
                 *reinterpret_cast<float32x4_t*>(&l1) = self->field_430 + r0->field_20;
-                Unk_65cd90_set(reinterpret_cast<Unk_65cd90*>(&self->field_410), reinterpret_cast<const Unk_65cd90_arg1*>(&l1));
+                Unk_65cd90_set(reinterpret_cast<Unk_65cd90*>(&self->field_410),
+                               reinterpret_cast<const Unk_65cd90_arg1*>(&l1));
             }
             p2 = p2 + 1;
         } while (p1 != p2);
@@ -199,9 +207,12 @@ void Unk_59aaa0(void* a0) {
     float32x4_t v4 = vrsqrteq_f32(v3);
     float32x4_t v5 = v4 * vrsqrtsq_f32(v4, v4 * v3);
     uint32x4_t v6 = vcgtq_f32(vdupq_n_f32(nn::util::detail::FloatQuaternionEpsilon), v3);
-    *reinterpret_cast<float32x4_t*>(&l1) = vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(v2 * (v5 * vrsqrtsq_f32(v5, v3 * v5))), v6));
-    if (vgetq_lane_f32(vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(v3), v6)), 0) != 0.0f) {
-        Unk_65cd70_set(reinterpret_cast<Unk_65cd70*>(&self->field_410), reinterpret_cast<const Unk_65cd70_arg1*>(&l1));
+    *reinterpret_cast<float32x4_t*>(&l1) = vreinterpretq_f32_u32(
+        vbicq_u32(vreinterpretq_u32_f32(v2 * (v5 * vrsqrtsq_f32(v5, v3 * v5))), v6));
+    if (vgetq_lane_f32(vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(v3), v6)), 0) !=
+        0.0f) {
+        Unk_65cd70_set(reinterpret_cast<Unk_65cd70*>(&self->field_410),
+                       reinterpret_cast<const Unk_65cd70_arg1*>(&l1));
     }
     void* p3 = self->field_68;
     Unk_27771c8* p4;
@@ -223,13 +234,72 @@ void Unk_59aaa0(void* a0) {
         float32x4_t v7 = p4->field_d0;
         f32 v8 = vgetq_lane_f32(v1, 0) * vgetq_lane_f32(v7, 0);
         f32 v9 = vgetq_lane_f32(v1, 1) * vgetq_lane_f32(v7, 1);
-        float32x4_t v11 = vsetq_lane_f32(vgetq_lane_f32(v1, 2) * vgetq_lane_f32(v7, 2), vsetq_lane_f32(v9, vsetq_lane_f32(v8, vdupq_n_f32(0.0f), 0), 1), 2);
+        float32x4_t v11 =
+            vsetq_lane_f32(vgetq_lane_f32(v1, 2) * vgetq_lane_f32(v7, 2),
+                           vsetq_lane_f32(v9, vsetq_lane_f32(v8, vdupq_n_f32(0.0f), 0), 1), 2);
         float32x4_t v10 = p4->field_a0;
         float32x4_t v12 = Unk_Conjugate(v10);
-        uint8x8_t v14 = vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)), vreinterpret_u8_f32(vget_high_f32(v11))}}, uint8x8_t{12, 13, 14, 15, 12, 13, 14, 15});
-        uint8x8_t v13 = vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)), vreinterpret_u8_f32(vget_high_f32(v11))}}, uint8x8_t{8, 9, 10, 11, 0, 1, 2, 3});
-        p4->field_b0 = vreinterpretq_f32_u32(vandq_u32(vreinterpretq_u32_f32(Unk_Multiply(vfmsq_f32(vfmaq_f32(vfmaq_f32(v12 * vcombine_f32(vreinterpret_f32_u8(v14), vreinterpret_f32_u8(v14)), float32x4_t{1.0f, 1.0f, 1.0f, -1.0f}, vcombine_f32(float32x2_t{v8, v9}, vreinterpret_f32_u8(v13)) * vcombine_f32(vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)), vreinterpret_u8_f32(vget_high_f32(v12))}}, uint8x8_t{12, 13, 14, 15, 12, 13, 14, 15})), vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)), vreinterpret_u8_f32(vget_high_f32(v12))}}, uint8x8_t{12, 13, 14, 15, 0, 1, 2, 3})))), float32x4_t{1.0f, 1.0f, 1.0f, -1.0f}, vcombine_f32(vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)), vreinterpret_u8_f32(vget_high_f32(v11))}}, uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11})), float32x2_t{v8, v9}) * vcombine_f32(vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)), vreinterpret_u8_f32(vget_high_f32(v12))}}, uint8x8_t{8, 9, 10, 11, 0, 1, 2, 3})), vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(vcombine_f32(vget_low_f32(v12), vget_low_f32(v12)))), vreinterpret_u8_f32(vget_high_f32(vcombine_f32(vget_low_f32(v12), vget_low_f32(v12))))}}, uint8x8_t{4, 5, 6, 7, 4, 5, 6, 7})))), vcombine_f32(vreinterpret_f32_u8(v13), vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)), vreinterpret_u8_f32(vget_high_f32(v11))}}, uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11}))), vcombine_f32(vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)), vreinterpret_u8_f32(vget_high_f32(v12))}}, uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11})), vreinterpret_f32_u8(vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)), vreinterpret_u8_f32(vget_high_f32(v12))}}, uint8x8_t{0, 1, 2, 3, 8, 9, 10, 11})))), v10)), uint32x4_t{0xffffffff, 0xffffffff, 0xffffffff, 0})) + p4->field_b0;
-        uint8x8_t v15 = vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)), vreinterpret_u8_f32(vget_high_f32(v11))}}, uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11});
+        uint8x8_t v14 = vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)),
+                                              vreinterpret_u8_f32(vget_high_f32(v11))}},
+                                 uint8x8_t{12, 13, 14, 15, 12, 13, 14, 15});
+        uint8x8_t v13 = vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)),
+                                              vreinterpret_u8_f32(vget_high_f32(v11))}},
+                                 uint8x8_t{8, 9, 10, 11, 0, 1, 2, 3});
+        p4->field_b0 =
+            vreinterpretq_f32_u32(vandq_u32(
+                vreinterpretq_u32_f32(Unk_Multiply(
+                    vfmsq_f32(
+                        vfmaq_f32(
+                            vfmaq_f32(
+                                v12 * vcombine_f32(vreinterpret_f32_u8(v14),
+                                                   vreinterpret_f32_u8(v14)),
+                                float32x4_t{1.0f, 1.0f, 1.0f, -1.0f},
+                                vcombine_f32(float32x2_t{v8, v9}, vreinterpret_f32_u8(v13)) *
+                                    vcombine_f32(
+                                        vreinterpret_f32_u8(vtbl2_u8(
+                                            uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)),
+                                                         vreinterpret_u8_f32(vget_high_f32(v12))}},
+                                            uint8x8_t{12, 13, 14, 15, 12, 13, 14, 15})),
+                                        vreinterpret_f32_u8(vtbl2_u8(
+                                            uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)),
+                                                         vreinterpret_u8_f32(vget_high_f32(v12))}},
+                                            uint8x8_t{12, 13, 14, 15, 0, 1, 2, 3})))),
+                            float32x4_t{1.0f, 1.0f, 1.0f, -1.0f},
+                            vcombine_f32(vreinterpret_f32_u8(vtbl2_u8(
+                                             uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)),
+                                                          vreinterpret_u8_f32(vget_high_f32(v11))}},
+                                             uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11})),
+                                         float32x2_t{v8, v9}) *
+                                vcombine_f32(
+                                    vreinterpret_f32_u8(vtbl2_u8(
+                                        uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)),
+                                                     vreinterpret_u8_f32(vget_high_f32(v12))}},
+                                        uint8x8_t{8, 9, 10, 11, 0, 1, 2, 3})),
+                                    vreinterpret_f32_u8(vtbl2_u8(
+                                        uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(vcombine_f32(
+                                                         vget_low_f32(v12), vget_low_f32(v12)))),
+                                                     vreinterpret_u8_f32(vget_high_f32(vcombine_f32(
+                                                         vget_low_f32(v12), vget_low_f32(v12))))}},
+                                        uint8x8_t{4, 5, 6, 7, 4, 5, 6, 7})))),
+                        vcombine_f32(vreinterpret_f32_u8(v13),
+                                     vreinterpret_f32_u8(vtbl2_u8(
+                                         uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)),
+                                                      vreinterpret_u8_f32(vget_high_f32(v11))}},
+                                         uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11}))),
+                        vcombine_f32(vreinterpret_f32_u8(vtbl2_u8(
+                                         uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)),
+                                                      vreinterpret_u8_f32(vget_high_f32(v12))}},
+                                         uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11})),
+                                     vreinterpret_f32_u8(vtbl2_u8(
+                                         uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v12)),
+                                                      vreinterpret_u8_f32(vget_high_f32(v12))}},
+                                         uint8x8_t{0, 1, 2, 3, 8, 9, 10, 11})))),
+                    v10)),
+                uint32x4_t{0xffffffff, 0xffffffff, 0xffffffff, 0})) +
+            p4->field_b0;
+        uint8x8_t v15 = vtbl2_u8(uint8x8x2_t{{vreinterpret_u8_f32(vget_low_f32(v11)),
+                                              vreinterpret_u8_f32(vget_high_f32(v11))}},
+                                 uint8x8_t{4, 5, 6, 7, 8, 9, 10, 11});
         p4->field_c0 = 1;
     } else {
         if (p4 == nullptr) {

@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_1386a80_Data;
 struct Unk_1389190_T;
@@ -160,11 +160,14 @@ bool Unk_b1ab60(void* a0) {
                 }
             }
             u32 v1 = l0.field_2b98;
-            if (v1 != 0 && l0.field_33e0 == 0x644 && *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x2bc4) == 3) {
+            if (v1 != 0 && l0.field_33e0 == 0x644 &&
+                *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x2bc4) == 3) {
                 u32 v2 = l0.field_2bac - 1;
                 if (v2 <= 0x2f) {
-                    Unk_b1ab60_S1* p2 = reinterpret_cast<Unk_b1ab60_S1*>(reinterpret_cast<u8*>(&l1) + static_cast<u64>(v2));
-                    if (p2->field_168 == 1 && p2->field_198 == 1 && p2->field_1c8 == 1 && p2->field_1f8 == 1 && p2->field_228 == 1) {
+                    Unk_b1ab60_S1* p2 = reinterpret_cast<Unk_b1ab60_S1*>(
+                        reinterpret_cast<u8*>(&l1) + static_cast<u64>(v2));
+                    if (p2->field_168 == 1 && p2->field_198 == 1 && p2->field_1c8 == 1 &&
+                        p2->field_1f8 == 1 && p2->field_228 == 1) {
                         self->field_e4 = v1;
                         self->field_e0 = 1;
                         self->field_1294 = l0.field_2b84;
@@ -180,11 +183,14 @@ bool Unk_b1ab60(void* a0) {
         }
     }
     u32 v4 = l0.field_20;
-    if (l0.field_868 == 0x644 && v4 != 0 && *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x4c) == 3) {
+    if (l0.field_868 == 0x644 && v4 != 0 &&
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x4c) == 3) {
         u32 v5 = l0.field_34 - 1;
         if (v5 <= 0x2f) {
-            Unk_b1ab60_S2* p3 = reinterpret_cast<Unk_b1ab60_S2*>(reinterpret_cast<u8*>(&l1) + static_cast<u64>(v5));
-            if (p3->field_34 == 1 && p3->field_64 == 1 && p3->field_94 == 1 && p3->field_c4 == 1 && p3->field_f4 == 1) {
+            Unk_b1ab60_S2* p3 =
+                reinterpret_cast<Unk_b1ab60_S2*>(reinterpret_cast<u8*>(&l1) + static_cast<u64>(v5));
+            if (p3->field_34 == 1 && p3->field_64 == 1 && p3->field_94 == 1 && p3->field_c4 == 1 &&
+                p3->field_f4 == 1) {
                 self->field_dc = v4;
                 self->field_d8 = 1;
                 self->field_128c = l0.field_c;
@@ -202,11 +208,14 @@ bool Unk_b1ab60(void* a0) {
         }
     }
     u32 v7 = l0.field_2b98;
-    if (v7 != 0 && l0.field_33e0 == 0x644 && *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x2bc4) == 3) {
+    if (v7 != 0 && l0.field_33e0 == 0x644 &&
+        *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x2bc4) == 3) {
         u32 v8 = l0.field_2bac - 1;
         if (v8 <= 0x2f) {
-            Unk_b1ab60_S1* p4 = reinterpret_cast<Unk_b1ab60_S1*>(reinterpret_cast<u8*>(&l1) + static_cast<u64>(v8));
-            if (p4->field_168 == 1 && p4->field_198 == 1 && p4->field_1c8 == 1 && p4->field_1f8 == 1 && p4->field_228 == 1) {
+            Unk_b1ab60_S1* p4 =
+                reinterpret_cast<Unk_b1ab60_S1*>(reinterpret_cast<u8*>(&l1) + static_cast<u64>(v8));
+            if (p4->field_168 == 1 && p4->field_198 == 1 && p4->field_1c8 == 1 &&
+                p4->field_1f8 == 1 && p4->field_228 == 1) {
                 self->field_e4 = v7;
                 self->field_e0 = 1;
                 self->field_1294 = l0.field_2b84;

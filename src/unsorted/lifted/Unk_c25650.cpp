@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 #include <new>
 
 struct Unk_b4c070;
@@ -11,7 +11,8 @@ struct Unk_c25ec0;
 struct Unk_c25ec0_arg1;
 struct Unk_c25ef0;
 struct Unk_c25ef0_arg1;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -76,7 +77,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -122,7 +124,8 @@ struct Unk_Captures<A, B, C, D> {
     D d;
 };
 inline bool Unk_IsAlive(void* handle) {
-    return __atomic_load_n(reinterpret_cast<s32*>(static_cast<u8*>(handle) + 0x54), __ATOMIC_ACQUIRE) != 0;
+    return __atomic_load_n(reinterpret_cast<s32*>(static_cast<u8*>(handle) + 0x54),
+                           __ATOMIC_ACQUIRE) != 0;
 }
 inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
@@ -141,7 +144,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -206,9 +210,9 @@ struct Unk_23df930 {
 };
 struct Unk_23e9640 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23df930::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23df930::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -241,18 +245,25 @@ extern Unk_1f07bd0_Data Unk_1f07bd0;
 extern Unk_27d6178_Data_0* Unk_27d6178;
 template <class T0, class T1>
 inline void Unk_c25650_Part(T0& v0, T1& l0) {
-    Unk_239a418_Ref<void> l1 = Unk_b4c070_call(reinterpret_cast<const Unk_b4c070*>(Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>&>(Unk_24ba5a8->field_78)).m_ptr));
+    Unk_239a418_Ref<void> l1 = Unk_b4c070_call(reinterpret_cast<const Unk_b4c070*>(
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_78>&>(Unk_24ba5a8->field_78))
+            .m_ptr));
     Unk_b75230(reinterpret_cast<u64>(l1.m_ptr), v0, &l0);
 }
 
 // 0x7100c25650
 void Unk_c25650(void* a0) {
     Unk_c25650_Self_0** self = static_cast<Unk_c25650_Self_0**>(a0);
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_218> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_218>&>(Unk_24ba4e0->field_218));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_218> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_218>&>(Unk_24ba4e0->field_218));
     u8 v0 = (*self)->field_278->field_58;
     Unk_c258c0(self, false);
     {
-        Unk_23d4470_Callable l0(&Unk_c25d10, &Unk_c25e80_call, &Unk_c25ec0_call, &Unk_c25ef0_set, Unk_Captures<Unk_c25650_Self_0**, Unk_239a418_Ref<Unk_24ba4e0_Data_0_218>>{self, Unk_239a418_Ref<Unk_24ba4e0_Data_0_218>(p0.m_ptr)});
+        Unk_23d4470_Callable l0(
+            &Unk_c25d10, &Unk_c25e80_call, &Unk_c25ec0_call, &Unk_c25ef0_set,
+            Unk_Captures<Unk_c25650_Self_0**, Unk_239a418_Ref<Unk_24ba4e0_Data_0_218>>{
+                self, Unk_239a418_Ref<Unk_24ba4e0_Data_0_218>(p0.m_ptr)});
         Unk_c25650_Part(v0, l0);
     }
 }
@@ -261,7 +272,9 @@ void Unk_c25650(void* a0) {
 void Unk_c27fe0() {
     Unk_d25bd0_Result* r0 = Unk_d25bd0();
     if (r0 != nullptr) {
-        r0->field_b0 = float32x4_t{1.12e+03f, *reinterpret_cast<f32*>(reinterpret_cast<u8*>(r0) + 0xb4), Unk_1b14d88, 0.0f};
+        r0->field_b0 =
+            float32x4_t{1.12e+03f, *reinterpret_cast<f32*>(reinterpret_cast<u8*>(r0) + 0xb4),
+                        Unk_1b14d88, 0.0f};
         u64 v0 = Unk_1f07bd0.field_0;
         u64 v1 = Unk_1f07bd0.field_8;
         r0->field_a0 = v0;
@@ -272,7 +285,8 @@ void Unk_c27fe0() {
     if (p0 == nullptr) {
         return;
     }
-    const Unk_239a418_Ref<Unk_27d6178_Data_0_50>& w1 = reinterpret_cast<const Unk_239a418_Ref<Unk_27d6178_Data_0_50>&>(p0->field_50);
+    const Unk_239a418_Ref<Unk_27d6178_Data_0_50>& w1 =
+        reinterpret_cast<const Unk_239a418_Ref<Unk_27d6178_Data_0_50>&>(p0->field_50);
     if (w1.Get() == nullptr) {
         return;
     }

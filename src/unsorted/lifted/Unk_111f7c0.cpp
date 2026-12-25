@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_11272f0;
 struct Unk_11272f0_arg1;
@@ -11,7 +11,8 @@ struct Unk_1127300_arg1;
 struct Unk_1127310_arg1;
 struct Unk_1127310_arg2;
 struct Unk_SceneRef;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -82,7 +83,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -99,9 +101,9 @@ struct Unk_27e9d10 {
 };
 struct Unk_241c010 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27e9d10::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27e9d10::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -155,7 +157,8 @@ struct Unk_239a418 {
 };
 void Unk_116f8b0(void*);
 Unk_111ea30_Result* Unk_111ea30(void*);
-void Unk_1127310_call(void*, const Unk_1127310_arg1*, const Unk_1127310_arg2*) __attribute__((visibility("hidden")));
+void Unk_1127310_call(void*, const Unk_1127310_arg1*, const Unk_1127310_arg2*)
+    __attribute__((visibility("hidden")));
 void Unk_1127330_update() __attribute__((visibility("hidden")));
 void Unk_1127340_update() __attribute__((visibility("hidden")));
 void Unk_1126cb0(void*, Unk_SceneRef*, Unk_SceneRef*);
@@ -180,7 +183,9 @@ void Unk_111f7c0(void* a0) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_241c010_Object_48*>(&p1->field_48)->vf3();
     }
-    Unk_239a418_Ref<Unk_111ea30_Result_358> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_111ea30_Result_358>&>(Unk_111ea30(a0)->field_358));
+    Unk_239a418_Ref<Unk_111ea30_Result_358> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_111ea30_Result_358>&>(
+            Unk_111ea30(a0)->field_358));
     Unk_111f7c0_Localb0 l1;
     Unk_111f7c0_Local130 l0;
     l0.field_0 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1127310_call));

@@ -660,11 +660,13 @@ void Unk_1341cd0(void* a0, void* a1, void* a2) {
     Unk_1341cd0_Self_610_2e8* p5 = p3->field_2e8;
     if (p5 != nullptr) {
         reinterpret_cast<Unk_1341cd0_Self_610_2e8_48*>(&p5->field_48)->vf2();
-        Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p3), reinterpret_cast<const u64&>(l0), reinterpret_cast<Unk_239a418*>(p5), 0xa);
+        Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p3), reinterpret_cast<const u64&>(l0),
+                    reinterpret_cast<Unk_239a418*>(p5), 0xa);
         reinterpret_cast<Unk_1341cd0_Self_610_2e8_48*>(&p5->field_48)->vf3();
         return;
     }
-    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p3), reinterpret_cast<const u64&>(l0), nullptr, 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p3), reinterpret_cast<const u64&>(l0), nullptr,
+                0xa);
 }
 
 // 0x7101343340

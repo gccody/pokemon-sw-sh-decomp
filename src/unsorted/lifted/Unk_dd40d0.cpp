@@ -6,7 +6,8 @@
 struct Unk_239a498;
 struct Unk_23a8100_Self;
 struct Unk_23e0778;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -56,7 +57,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -89,7 +91,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -183,7 +186,8 @@ struct Unk_24ba4f0_Data_0 {
     u8 field_108[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4f0_Data_0, field_108, 0x108);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_c99b80(void*, f32, f32);
 void Unk_c6ccb0(Unk_23dcdd0*, const u64&, bool, bool, bool);
 Unk_239a418_Ref<Unk_dd40d0_Local60__0> Unk_dcaa80();
@@ -206,9 +210,12 @@ void Unk_dd40d0(void* a0) {
         while (p3 != p2) {
             void* p4 = &(*p3)->field_50;
             if (Unk_61a530<Unk_23e0778>(static_cast<Unk_239a498*>(p4))) {
-                Unk_c99b80(reinterpret_cast<void*>(reinterpret_cast<u64>(p4) - 0x50), static_cast<f32>(self->field_104), self->field_108);
+                Unk_c99b80(reinterpret_cast<void*>(reinterpret_cast<u64>(p4) - 0x50),
+                           static_cast<f32>(self->field_104), self->field_108);
                 {
-                    Unk_239a418_Ref<Unk_dd40d0_Self_70_578> p5(reinterpret_cast<const Unk_239a418_Ref<Unk_dd40d0_Self_70_578>&>(p0->field_578));
+                    Unk_239a418_Ref<Unk_dd40d0_Self_70_578> p5(
+                        reinterpret_cast<const Unk_239a418_Ref<Unk_dd40d0_Self_70_578>&>(
+                            p0->field_578));
                     Unk_23dcdd0* p6;
                     if (p5.m_ptr != nullptr) {
                         Unk_23dcdd0* r0 = Unk_LockAs<Unk_23dcdd0>(p5.m_ptr).Release();
@@ -234,7 +241,8 @@ void Unk_dd40d0(void* a0) {
                     Unk_dd40d0_Local60__0_68* p8 = l1.m_ptr->field_68;
                     p8->field_768 = p8->field_4d0 + p8->field_768;
                 }
-                Unk_794330(reinterpret_cast<Unk_23a8100_Self*>(Unk_24ba4f0->field_108), Unk_AddressOf(Unk_5cfaf0_Name("Play_Prop_Gimmick_Get_Baloon")));
+                Unk_794330(reinterpret_cast<Unk_23a8100_Self*>(Unk_24ba4f0->field_108),
+                           Unk_AddressOf(Unk_5cfaf0_Name("Play_Prop_Gimmick_Get_Baloon")));
                 break;
             }
             p3 = p3 + 1;

@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -45,7 +46,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };
+template <u32 N>
+struct alignas(16) Unk_Block16 {
+    u64 words[N / 8];
+};
 inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -63,7 +67,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -176,7 +181,11 @@ u64 Unk_c3a920(u64 a0, void* a1) {
     Unk_c3a920_Arg1* p1_ = static_cast<Unk_c3a920_Arg1*>(a1);
     u64 l0;
     l0 = a0;
-    Unk_239a418_Ref<void> l1 = Unk_c3ab20(Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>&>(Unk_24ba5a8->field_68)).m_ptr, &l0);
+    Unk_239a418_Ref<void> l1 = Unk_c3ab20(
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_68>&>(Unk_24ba5a8->field_68))
+            .m_ptr,
+        &l0);
     void* p1 = l1.m_ptr;
     Unk_23dae20* p2;
     if (p1 == nullptr) {
@@ -201,7 +210,8 @@ u64 Unk_c3a920(u64 a0, void* a1) {
     p3->field_c8 = p1_->field_38;
     Unk_Share(p3->field_d0, p1_->field_40);
     Unk_23dae20_Object_48* p8 = reinterpret_cast<Unk_23dae20_Object_48*>(&p3->field_48);
-    *reinterpret_cast<Unk_Block16<0x20>*>(p3->field_e0) = *reinterpret_cast<Unk_Block16<0x20>*>(p1_->field_50);
+    *reinterpret_cast<Unk_Block16<0x20>*>(p3->field_e0) =
+        *reinterpret_cast<Unk_Block16<0x20>*>(p1_->field_50);
     p8->vf3();
     return 0;
 }

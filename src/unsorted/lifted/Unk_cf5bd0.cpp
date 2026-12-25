@@ -187,7 +187,7 @@ void Unk_cf5bd0(u64 a0) {
         reinterpret_cast<Unk_cf5bd0_Self_78_78_70_48*>(&p2->field_48)->vf2();
         p2->vf7(0);
         reinterpret_cast<Unk_cf5bd0_Self_78_78_70_48*>(&p2->field_48)->vf3();
-        label0:;
+    label0:;
         p3 = p1->field_80;
         if (p3 != nullptr) {
             reinterpret_cast<Unk_cf5bd0_Self_78_78_80_48*>(&p3->field_48)->vf2();
@@ -214,31 +214,41 @@ void Unk_cf5bd0(u64 a0) {
             reinterpret_cast<Unk_cf5bd0_Self_78_78_68_48*>(&p7->field_48)->vf3();
         }
         if (reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_104 != 0) {
-            v0 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_10c + reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_108;
+            v0 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_10c +
+                 reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_108;
             reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_108 = v0;
-            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_108 = Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_108, 0.0f, 1.0f);
+            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_108 =
+                Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_108, 0.0f, 1.0f);
         }
         if (reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_11c != 0) {
-            v1 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_124 + reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_120;
+            v1 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_124 +
+                 reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_120;
             reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_120 = v1;
-            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_120 = Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_120, 0.0f, 1.0f);
+            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_120 =
+                Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_120, 0.0f, 1.0f);
         }
         if (reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_134 != 0) {
-            v2 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_13c + reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_138;
+            v2 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_13c +
+                 reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_138;
             reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_138 = v2;
-            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_138 = Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_138, 0.0f, 1.0f);
+            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_138 =
+                Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_138, 0.0f, 1.0f);
         }
         if (reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_14c != 0) {
-            v3 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_154 + reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_150;
+            v3 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_154 +
+                 reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_150;
             reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_150 = v3;
-            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_150 = Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_150, 0.0f, 1.0f);
+            reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_150 =
+                Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_150, 0.0f, 1.0f);
         }
         if (reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_164 == 0) {
             return;
         }
-        v4 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_16c + reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_168;
+        v4 = reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_16c +
+             reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_168;
         reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_168 = v4;
-        reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_168 = Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_168, 0.0f, 1.0f);
+        reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_168 =
+            Unk_Bounded(reinterpret_cast<Unk_cf5bd0_Self*>(a0)->field_168, 0.0f, 1.0f);
         return;
     }
     goto label0;

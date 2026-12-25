@@ -1,22 +1,33 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_b4c070;
 struct Unk_ef8740;
 struct Unk_ef9530;
 struct Unk_ef9550;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_ef8740_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_ef8740_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -77,7 +88,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -135,8 +147,10 @@ inline void Unk_Release(T*& slot) {
 }
 struct Unk_ef7f10_Local90_0;
 struct Unk_ef7f10_Self_8;
-template <> struct std::__1::vector<Unk_ef8740, Unk_ef8740_Allocator<Unk_ef8740>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_ef8740, Unk_ef8740_Allocator<Unk_ef8740>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
     Unk_ef7f10_Local90_0* field_0;
     Unk_ef7f10_Local90_0* field_8;
     Unk_ef7f10_Local90_0* field_10;
@@ -147,7 +161,16 @@ template <> struct std::__1::vector<Unk_ef8740, Unk_ef8740_Allocator<Unk_ef8740>
 };
 struct Unk_ef7f10_Local110_28;
 struct Unk_ef7f10_Local110 {
-    Unk_ef7f10_Local110() : field_0(nullptr), field_8(0), field_18(0), field_20(0), field_28(nullptr), field_38(0), field_40(0), field_48(0), field_50(0x3f800000) {}
+    Unk_ef7f10_Local110()
+        : field_0(nullptr),
+          field_8(0),
+          field_18(0),
+          field_20(0),
+          field_28(nullptr),
+          field_38(0),
+          field_40(0),
+          field_48(0),
+          field_50(0x3f800000) {}
     void* field_0;
     u64 field_8;
     Unk_ef7f10_Self_8* field_10;
@@ -263,7 +286,11 @@ void Unk_ef9530_set(const Unk_ef9530*, Unk_ef9530*) __attribute__((visibility("h
 void Unk_ef9550_set(const Unk_ef9550*, Unk_ef9550*) __attribute__((visibility("hidden")));
 Unk_ef7f10_Local58 Unk_b4c070_call(const Unk_b4c070*);
 void Unk_b75230(u64, u8, void*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -337,14 +364,16 @@ void Unk_ef7f10(void* a0) {
                             } else {
                                 v5 = v3 - 1 & v4;
                             }
-                            static_cast<u64*>(p2->field_0)[v5] = reinterpret_cast<u64>(&p2->field_28);
+                            static_cast<u64*>(p2->field_0)[v5] =
+                                reinterpret_cast<u64>(&p2->field_28);
                             l2.field_28 = nullptr;
                             l2.field_48 = 0;
                         }
                     }
                     ++l1.field_8;
                 } else {
-                    (&l1)->__push_back_slow_path<Unk_ef8740>(static_cast<Unk_ef8740&&>(*reinterpret_cast<Unk_ef8740*>(&l2)));
+                    (&l1)->__push_back_slow_path<Unk_ef8740>(
+                        static_cast<Unk_ef8740&&>(*reinterpret_cast<Unk_ef8740*>(&l2)));
                 }
                 Unk_ef7f10_Local110_28* p8 = l2.field_28;
                 Unk_ef7f10_Local110_28* p9 = p8;
@@ -380,7 +409,11 @@ void Unk_ef7f10(void* a0) {
         Unk_ef8310(self, 7, 0x67c6affac77e74ab, l1.field_0 + v9);
     }
     {
-        Unk_23d4470_Callable l3(&Unk_ef9160, &Unk_ef9520_update, &Unk_ef9530_set, &Unk_ef9550_set, Unk_Captures<Unk_ef7f10_Self*, std::__1::vector<Unk_ef8740, Unk_ef8740_Allocator<Unk_ef8740>>*, bool*>{self, &l1, &l0});
+        Unk_23d4470_Callable l3(
+            &Unk_ef9160, &Unk_ef9520_update, &Unk_ef9530_set, &Unk_ef9550_set,
+            Unk_Captures<Unk_ef7f10_Self*,
+                         std::__1::vector<Unk_ef8740, Unk_ef8740_Allocator<Unk_ef8740>>*, bool*>{
+                self, &l1, &l0});
         Unk_24ba5a8_Data_0_78* p16 = Unk_24ba5a8->field_78;
         if (p16 != nullptr) {
             reinterpret_cast<Unk_24ba5a8_Data_0_78_48*>(&p16->field_48)->vf2();

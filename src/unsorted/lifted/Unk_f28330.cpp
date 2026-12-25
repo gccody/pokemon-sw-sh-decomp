@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_14aaec0_Parts;
 struct Unk_14e1b40_Self;
@@ -12,10 +12,15 @@ struct Unk_14f1850;
 struct Unk_17e9010_Result;
 struct Unk_239a418_Allocator;
 struct Unk_23f4760;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -53,7 +58,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_f28330_Self_8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -109,7 +117,12 @@ PKMN_OFFSET_ASSERT(Unk_f28330_Self_8, field_e8, 0xe8);
 PKMN_OFFSET_ASSERT(Unk_f28330_Self_8, field_f0, 0xf0);
 struct Unk_14aad40_Result {
     u64 _0[0xb];
-    union { u8 field_58; struct { u8 field_58_0 : 1, : 7; }; };
+    union {
+        u8 field_58;
+        struct {
+            u8 field_58_0 : 1, : 7;
+        };
+    };
 };
 struct Unk_24ba708_Data_0 {
     u32 _0[0x46bb];
@@ -126,7 +139,11 @@ void Unk_14edac0(void*);
 void Unk_14e1b40(Unk_14e1b40_Self*);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_e833a0(Unk_23f4760*, const char*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_24ba708_Data_0* Unk_24ba708;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -153,7 +170,9 @@ void Unk_f28330(void* a0) {
     Unk_f28330_Self_8* l0;
     l0 = p1;
     Unk_f28330_Local60 l1;
-    Unk_f28330_Self_8* r0 = Unk_149f4e0(&l1, reinterpret_cast<Unk_239a418_Allocator*>(p1), *static_cast<u32*>(p2), *reinterpret_cast<Unk_239a418_Allocator**>(&l0));
+    Unk_f28330_Self_8* r0 =
+        Unk_149f4e0(&l1, reinterpret_cast<Unk_239a418_Allocator*>(p1), *static_cast<u32*>(p2),
+                    *reinterpret_cast<Unk_239a418_Allocator**>(&l0));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_f28330_Self_8_48*>(&r0->field_48)->vf2();
     }
@@ -186,7 +205,8 @@ void Unk_f28330(void* a0) {
                 p4->field_e8 = v6 + 1;
             } else {
                 void* p7 = &p4->field_a0;
-                l0 = reinterpret_cast<Unk_f28330_Self_8*>(static_cast<Unk_Stride<0x8>*>(p4->field_e0) + v3);
+                l0 = reinterpret_cast<Unk_f28330_Self_8*>(
+                    static_cast<Unk_Stride<0x8>*>(p4->field_e0) + v3);
                 new (&l1) Unk_f28330_Local60(Unk_7a4ba0(p7, &l0, 1, &l2));
             }
             Unk_f28330_Self_8* p8 = self->field_600;
@@ -224,7 +244,8 @@ void Unk_f28330(void* a0) {
     l0 = reinterpret_cast<Unk_f28330_Self_8*>(0xead1085e4c3977b1);
     void* p16 = self->field_100;
     void* p17 = self->field_2b0;
-    Unk_14aad40_Result* r1 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p17), *reinterpret_cast<u64*>(&l0));
+    Unk_14aad40_Result* r1 =
+        Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p17), *reinterpret_cast<u64*>(&l0));
     u32 v10 = p0->field_11aec;
     r1->field_58_0 = v10 == 0;
     u32 v11 = p0->field_11aec;

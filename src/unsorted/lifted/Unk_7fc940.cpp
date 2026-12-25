@@ -33,7 +33,9 @@ extern const u8 Unk_1b145e0[] __attribute__((visibility("hidden")));
 // 0x71007fc940
 u8 Unk_7fc940(void* a0) {
     Unk_7fc940_Self* self = static_cast<Unk_7fc940_Self*>(a0);
-    void* r0 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))), 0);
+    void* r0 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(
+                              Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))),
+                          0);
     u32 v0;
     if (r0 == nullptr || self->field_10 == 0 || Unk_7ef2b0_call(r0)) {
         v0 = 0;
@@ -42,7 +44,9 @@ u8 Unk_7fc940(void* a0) {
         f32 r2 = sqrtf(r1);
         v0 = static_cast<u32>(r2 * 1e+02f);
     }
-    void* r3 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))), 1);
+    void* r3 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(
+                              Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))),
+                          1);
     u32 v1;
     if (r3 == nullptr || self->field_11 == 0 || Unk_7ef2b0_call(r3)) {
         v1 = 0;
@@ -51,7 +55,9 @@ u8 Unk_7fc940(void* a0) {
         f32 r5 = sqrtf(r4);
         v1 = static_cast<u32>(r5 * 1e+02f);
     }
-    void* r6 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))), 2);
+    void* r6 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(
+                              Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))),
+                          2);
     u32 v2;
     if (r6 == nullptr || self->field_12 == 0 || Unk_7ef2b0_call(r6)) {
         v2 = 0;
@@ -60,7 +66,9 @@ u8 Unk_7fc940(void* a0) {
         f32 r8 = sqrtf(r7);
         v2 = static_cast<u32>(r8 * 1e+02f);
     }
-    void* r9 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))), 3);
+    void* r9 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(
+                              Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_0))),
+                          3);
     u32 v3;
     if (r9 != nullptr) {
         if (self->field_13 == 0 || Unk_7ef2b0_call(r9)) {

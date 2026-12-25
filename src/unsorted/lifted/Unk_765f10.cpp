@@ -48,7 +48,8 @@ void Unk_765f10(void* a0, void* a1) {
         Unk_23a79a8 l1;
         Unk_76c4a0(&l1, r1, r2);
         u32 r3 = Unk_76c5e0(&l1, 0x31);
-        Unk_7829a0(&l0, r3, static_cast<u16>(Unk_76c5e0(&l1, Unk_76c5e0(&l1, 0x34) != 0 ? 0x33 : 0x32)));
+        Unk_7829a0(&l0, r3,
+                   static_cast<u16>(Unk_76c5e0(&l1, Unk_76c5e0(&l1, 0x34) != 0 ? 0x33 : 0x32)));
     }
     u32 v0 = 0;
     for (;;) {

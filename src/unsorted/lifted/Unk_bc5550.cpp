@@ -11,12 +11,34 @@ struct Unk_619060_0;
 struct Unk_b33500_Self;
 struct Unk_b4c060;
 struct Unk_bc6eb0;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace std { inline namespace __1 { template <typename> struct equal_to; } }
-namespace std { inline namespace __1 { template <typename> struct hash; } }
-namespace std { inline namespace __1 { template <typename, typename> struct pair; } }
-namespace std { inline namespace __1 { template <typename, typename, typename, typename, typename> struct unordered_map; } }
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <typename>
+struct equal_to;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename>
+struct hash;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct pair;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename, typename, typename, typename>
+struct unordered_map;
+}
+}  // namespace std
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -95,7 +117,8 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     do {
         if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
             return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) {
+        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
+                                        __ATOMIC_RELAXED)) {
             Unk_239a418_Ref<T> result;
             u8* object = *reinterpret_cast<u8**>(at + 0x60);
             result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
@@ -180,7 +203,13 @@ struct Unk_bc5550_Self_2b8_120_18_100_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_bc5550_Self_2b8_120_18_100_0, field_48, 0x48);
 struct Unk_bc2290_Result_0;
-template <> struct std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>> {
+template <>
+struct std::__1::unordered_map<
+    s32,
+    Unk_239a418_Ref<Unk_bc6eb0>,
+    std::__1::hash<s32>,
+    std::__1::equal_to<s32>,
+    Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>> {
     Unk_bc2290_Result_0** operator[](const s32&);
 };
 struct Unk_bc2290_Result_0_48 {
@@ -206,18 +235,18 @@ struct Unk_2399bf0 {
 };
 struct Unk_23cf990 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_23cf990, field_48, 0x48);
 struct Unk_23d2390 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23cf990::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23cf990::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -265,15 +294,15 @@ PKMN_OFFSET_ASSERT(Unk_c10870_Self, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_c10870_Self, field_370, 0x370);
 struct Unk_2399d08 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_239ca40 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
+        return &type;
+    }
     u64 _0[0x9];
     u64 field_48;
 };
@@ -300,7 +329,8 @@ void Unk_eb52f0(void*, u32);
 void Unk_64b100(void*, f32);
 Unk_239a418_Ref<void> Unk_be7240(void*);
 Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 Unk_bca4e0_Local28_ Unk_b981b0(void*, void*);
 void Unk_b95620(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -311,8 +341,17 @@ Unk_239a418_Ref<void> Unk_b48550(Unk_23cf990*);
 void Unk_6194a0(Unk_619060_0*, u32);
 template <class T0, class T1>
 inline void Unk_c10870_Part(T0& a0, T1& p1) {
-    Unk_239a418_Ref<Unk_23d9690> l1 = reinterpret_cast<Unk_c10870_Self*>(a0)->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(reinterpret_cast<Unk_c10870_Self*>(a0)->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
-    p1 = Unk_Copied(*reinterpret_cast<std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(l1.m_ptr->field_a0)->operator[](*reinterpret_cast<s32*>(reinterpret_cast<Unk_c10870_Self*>(a0)->field_60)));
+    Unk_239a418_Ref<Unk_23d9690> l1 = reinterpret_cast<Unk_c10870_Self*>(a0)->field_90 != nullptr
+                                          ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(
+                                                reinterpret_cast<Unk_c10870_Self*>(a0)->field_90))
+                                          : Unk_239a418_Ref<Unk_23d9690>();
+    p1 = Unk_Copied(
+        *reinterpret_cast<std::__1::unordered_map<
+             s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>,
+             Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(
+             l1.m_ptr->field_a0)
+             ->operator[](
+                 *reinterpret_cast<s32*>(reinterpret_cast<Unk_c10870_Self*>(a0)->field_60)));
 }
 
 // 0x7100bc5550
@@ -326,7 +365,11 @@ void Unk_bc5550(void* a0, u32 a1) {
             Unk_bc5550_Self_2b8_120_18_100_0** p3 = p2->field_100;
             Unk_bc5550_Self_2b8_120_18_100_0** p4 = p3;
             do {
-                Unk_be55a0(Unk_239a418_Ref<Unk_bc5550_Self_2b8_120_18_100_0>(reinterpret_cast<const Unk_239a418_Ref<Unk_bc5550_Self_2b8_120_18_100_0>&>(*p4)).m_ptr);
+                Unk_be55a0(
+                    Unk_239a418_Ref<Unk_bc5550_Self_2b8_120_18_100_0>(
+                        reinterpret_cast<const Unk_239a418_Ref<Unk_bc5550_Self_2b8_120_18_100_0>&>(
+                            *p4))
+                        .m_ptr);
                 p4 = p4 + 1;
             } while (p4 != &p2->field_100[p2->field_108]);
         }
@@ -337,10 +380,12 @@ void Unk_bc5550(void* a0, u32 a1) {
     u64 v0 = 0;
     Unk_bc5550_Self_2b8* p8 = p7;
     do {
-        Unk_bc5550_S0* p9 = reinterpret_cast<Unk_bc5550_S0**>(reinterpret_cast<u8*>(p8) + 0x160)[v0];
+        Unk_bc5550_S0* p9 =
+            reinterpret_cast<Unk_bc5550_S0**>(reinterpret_cast<u8*>(p8) + 0x160)[v0];
         if (p9 != nullptr) {
             if (__atomic_load_n(&p9->field_54, __ATOMIC_ACQUIRE) != 0) {
-                void* p10 = reinterpret_cast<void**>(reinterpret_cast<u8*>(self->field_2b8) + 0x160)[v0];
+                void* p10 =
+                    reinterpret_cast<void**>(reinterpret_cast<u8*>(self->field_2b8) + 0x160)[v0];
                 Unk_23d9830* p11;
                 if (p10 != nullptr) {
                     Unk_23d9830* r0 = Unk_LockAs<Unk_23d9830>(p10).Release();
@@ -377,15 +422,26 @@ void Unk_bca4e0(void* a0, u32) {
     if (l0.m_ptr == nullptr) {
         return;
     }
-    Unk_239a418_Ref<void> l1 = Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
+    Unk_239a418_Ref<void> l1 =
+        Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
     {
         Unk_239a418_Ref<void> l2((l1.m_ptr));
         Unk_bc2290_Result_0* p1;
         {
-            Unk_239a418_Ref<Unk_23d9690> l3 = p0->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
-            p1 = Unk_Copied(*reinterpret_cast<std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(l3.m_ptr->field_a0)->operator[](*reinterpret_cast<s32*>(p0->field_60)));
+            Unk_239a418_Ref<Unk_23d9690> l3 =
+                p0->field_90 != nullptr
+                    ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90))
+                    : Unk_239a418_Ref<Unk_23d9690>();
+            p1 = Unk_Copied(
+                *reinterpret_cast<std::__1::unordered_map<
+                     s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>,
+                     Unk_2771620_Allocator<
+                         std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(
+                     l3.m_ptr->field_a0)
+                     ->operator[](*reinterpret_cast<s32*>(p0->field_60)));
         }
-        new (&l4) Unk_bca4e0_Local28_(Unk_b981b0(&l2, Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(p1->vf2()))));
+        new (&l4) Unk_bca4e0_Local28_(
+            Unk_b981b0(&l2, Unk_Temporary(Unk_239a418_Ref<Unk_239a418>(p1->vf2()))));
         reinterpret_cast<Unk_bc2290_Result_0_48*>(&p1->field_48)->vf3();
     }
     Unk_bca4e0_Local28__0* p2 = l4.field_0;
@@ -410,20 +466,35 @@ void Unk_bca4e0(void* a0, u32) {
 
 // 0x7100c10870
 void Unk_c10870(u64 a0) {
-    Unk_239a418_Ref<void> l0 = Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
+    Unk_239a418_Ref<void> l0 =
+        Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
     void* p0 = l0.m_ptr;
     Unk_bc2290_Result_0* p1;
     Unk_c10870_Part(a0, p1);
-    Unk_Assign(reinterpret_cast<Unk_c10870_Self*>(a0)->field_370, Unk_b33c60(static_cast<const Unk_b33500_Self*>(p0), Unk_239a418_Ref<Unk_239a418>(p1->vf2())));
+    Unk_Assign(reinterpret_cast<Unk_c10870_Self*>(a0)->field_370,
+               Unk_b33c60(static_cast<const Unk_b33500_Self*>(p0),
+                          Unk_239a418_Ref<Unk_239a418>(p1->vf2())));
     reinterpret_cast<Unk_bc2290_Result_0_48*>(&p1->field_48)->vf3();
     void* p2 = l0.m_ptr;
     Unk_bc2290_Result_0* p3;
     {
-        Unk_239a418_Ref<Unk_23d9690> l2 = reinterpret_cast<Unk_c10870_Self*>(a0)->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(reinterpret_cast<Unk_c10870_Self*>(a0)->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
-        p3 = Unk_Copied(*reinterpret_cast<std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(l2.m_ptr->field_a0)->operator[](*reinterpret_cast<s32*>(reinterpret_cast<Unk_c10870_Self*>(a0)->field_60)));
+        Unk_239a418_Ref<Unk_23d9690> l2 =
+            reinterpret_cast<Unk_c10870_Self*>(a0)->field_90 != nullptr
+                ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(
+                      reinterpret_cast<Unk_c10870_Self*>(a0)->field_90))
+                : Unk_239a418_Ref<Unk_23d9690>();
+        p3 = Unk_Copied(
+            *reinterpret_cast<std::__1::unordered_map<
+                 s32, Unk_239a418_Ref<Unk_bc6eb0>, std::__1::hash<s32>, std::__1::equal_to<s32>,
+                 Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc6eb0>>>>*>(
+                 l2.m_ptr->field_a0)
+                 ->operator[](
+                     *reinterpret_cast<s32*>(reinterpret_cast<Unk_c10870_Self*>(a0)->field_60)));
     }
     {
-        Unk_b33760(static_cast<const Unk_b33500_Self*>(p2), Unk_239a418_Ref<Unk_239a418>(p3->vf2()), Unk_239a418_Ref<Unk_239a418>(Unk_bd74d0(reinterpret_cast<Unk_23d4470*>(a0))->vf2()));
+        Unk_b33760(
+            static_cast<const Unk_b33500_Self*>(p2), Unk_239a418_Ref<Unk_239a418>(p3->vf2()),
+            Unk_239a418_Ref<Unk_239a418>(Unk_bd74d0(reinterpret_cast<Unk_23d4470*>(a0))->vf2()));
     }
     reinterpret_cast<Unk_bc2290_Result_0_48*>(&p3->field_48)->vf3();
     void* p4 = reinterpret_cast<Unk_c10870_Self*>(a0)->field_370;
