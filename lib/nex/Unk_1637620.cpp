@@ -5,19 +5,7 @@
 #include <nn/nex/String.h>
 #include <nn/nex/Unk_15bbc10.h>
 
-// Only what a URL that is read needs: its constructor and destructor aren't
-// inlined here, as nn/nex/StationURL.h has them.
-namespace nn {
-namespace nex {
-class StationURL {
-public:
-    StationURL();
-    ~StationURL();
-    u64 _0[14];
-};
-PKMN_SIZE_ASSERT(StationURL, 0x70);
-}  // namespace nex
-}  // namespace nn
+#include "Unk_24551c8.h"
 
 using nn::nex::Buffer;
 using nn::nex::ByteStream;
@@ -28,53 +16,12 @@ using nn::nex::StationURL;
 using nn::nex::String;
 
 struct Unk_162d5a0;
-struct Unk_15b7a70;
-struct Unk_15b7b20;
-struct Unk_15b7b20_arg1;
-void Unk_15b7a70_set(Unk_15b7a70* self);
-void Unk_15b7b20_set(Unk_15b7b20* self, const Unk_15b7b20_arg1* value);
 void Unk_162d5a0_read(ByteStream* s, Unk_162d5a0& v);
 void Unk_162d000_read(ByteStream* s, String& v);
 void Unk_15bbbe0(Unk_15bbc10* self);
 void Unk_162d130(ByteStream* s, Unk_15bbc10* result);
 void* Unk_15de370(void* stream);  // the stream's Buffer
 bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
-
-// nn::nex::DateTime
-class Unk_1637620_DateTime {
-public:
-    Unk_1637620_DateTime() { Unk_15b7a70_set(reinterpret_cast<Unk_15b7a70*>(this)); }
-    void Unk_Set(const u64& value) {
-        Unk_15b7b20_set(reinterpret_cast<Unk_15b7b20*>(this), reinterpret_cast<const Unk_15b7b20_arg1*>(&value));
-    }
-
-    u64 m_value;
-};
-
-// A DDL structure (its vtable) and the class made of it.
-class Unk_24551c8 : public nn::nex::RootObject {
-public:
-    Unk_24551c8() : m_version(0) {}
-    virtual ~Unk_24551c8();
-
-    u8 m_version;
-    u64 field_10;
-    Buffer field_18;
-    StationURL field_50;
-    Unk_1637620_DateTime field_c0;
-    String field_c8;
-    String field_f0;
-};
-PKMN_OFFSET_ASSERT(Unk_24551c8, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_24551c8, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_24551c8, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_24551c8, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_24551c8, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_24551c8, field_f0, 0xf0);
-class Unk_2455168 : public Unk_24551c8 {
-public:
-    virtual ~Unk_2455168();
-};
 
 // 0x7101638ca0 (D2), 0x7101638d70 (D0)
 inline Unk_24551c8::~Unk_24551c8() {}

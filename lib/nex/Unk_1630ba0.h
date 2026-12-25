@@ -13,6 +13,8 @@ class Key : public RefCountedObject {
 public:
     // 0x71015ce120
     Key();
+    // 0x71015ce160: a key of `size` bytes at `data`.
+    Key(const u8* data, size_t size);
     // 0x71015ce560
     ~Key() override;
     // 0x71015c5ea0

@@ -74,6 +74,24 @@ inline Unk_Instance* GetInstance() {
     return *slot;
 }
 
+// The same for any of the pseudo-singletons.
+template <class T, u32 Id>
+inline T* Unk_GetSingleton() {
+    nn::nex::InstanceControl** slot = &Unk_27f3770.m_singletons[Id];
+    if (Unk_27f3838) {
+        u32 index = *Unk_6a5230(Unk_27f3830);
+        if (index != 0) {
+            nn::nex::qVector<Unk_InstanceEntry*>& threads = *Unk_27f3770.m_threads;
+            if (index >= threads.size()) {
+                Unk_15b8dc0(NEX_INSTANCE_TABLE_H, 71, 0xe0000003, 0);
+                return nullptr;
+            }
+            slot = &threads[index]->m_singletons[Id];
+        }
+    }
+    return reinterpret_cast<T*>(*slot);
+}
+
 // The core's lock, held for the scope.
 class Unk_ScopedCoreLock {
 public:

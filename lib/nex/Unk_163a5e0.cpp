@@ -54,9 +54,19 @@ Unk_163a5e0_Local28 Unk_15bead0(u32);
 void Unk_162e840();
 void Unk_1637280(void*, u16);
 
+namespace nn {
+namespace nex {
+// N2nn3nex20AuthenticationClientE (only its constructor here)
+class AuthenticationClient {
+public:
+    AuthenticationClient();
+};
+}  // namespace nex
+}  // namespace nn
+
 // 0x710163a5e0
-void Unk_163a5e0(void* a0) {
-    Unk_163a5e0_Self* self = static_cast<Unk_163a5e0_Self*>(a0);
+nn::nex::AuthenticationClient::AuthenticationClient() {
+    Unk_163a5e0_Self* self = reinterpret_cast<Unk_163a5e0_Self*>(this);
     Unk_163a1b0(self, 1);
     new (self) Unk_2455498;
     self->field_20 = nullptr;

@@ -8,8 +8,11 @@ public:
     u32 vf4(const Buffer& source, Buffer* result);
     u8 _0[0x298];
 };
+class HMACChecksum {
+public:
+    bool Unk_15c47c0(Buffer* buffer);
+};
 } }
-bool Unk_15c47c0(void*, void*);
 struct Unk_1631190_Self {
     u64 _0;
     nn::nex::RC4Encryption field_8;
@@ -21,5 +24,5 @@ PKMN_OFFSET_ASSERT(Unk_1631190_Self, field_2a0, 0x2a0);
 bool Unk_1631190(void* a0, void* a1, void* a2) {
     Unk_1631190_Self* self = static_cast<Unk_1631190_Self*>(a0);
     nn::nex::Buffer buffer(*static_cast<const nn::nex::Buffer*>(a1));
-    return Unk_15c47c0(self->field_2a0, &buffer) && self->field_8.vf4(buffer, static_cast<nn::nex::Buffer*>(a2)) == 0;
+    return reinterpret_cast<nn::nex::HMACChecksum*>(self->field_2a0)->Unk_15c47c0(&buffer) && self->field_8.vf4(buffer, static_cast<nn::nex::Buffer*>(a2)) == 0;
 }

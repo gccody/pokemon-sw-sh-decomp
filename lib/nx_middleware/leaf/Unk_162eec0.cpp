@@ -151,13 +151,3 @@ void Unk_1634ba0_update() {
 void Unk_1634bb0_update() {
 }
 
-struct Unk_1637270 {
-    u8 _0[0x8];
-    u8 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1637270, field_8, 0x8);
-
-// 0x7101637270
-u8 Unk_1637270_get(const Unk_1637270* self) {
-    return self->field_8;
-}

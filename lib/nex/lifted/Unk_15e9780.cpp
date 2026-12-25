@@ -4,11 +4,11 @@
 #include <types.h>
 #include <new>
 
-namespace nn { namespace nex { struct InetAddress; } }
-struct Unk_24510b0 {
+namespace nn { namespace nex { struct InetAddress; struct StationURL; } }
+struct nn::nex::StationURL {
     virtual void vf0();
     virtual void vf1();
-    Unk_24510b0(void*);
+    explicit StationURL(const char* text);
     nn::nex::InetAddress* field_8;
     u8 _10[0x8];
     void* field_18;
@@ -24,19 +24,19 @@ struct Unk_24510b0 {
     u16 field_68;
     bool field_6a;
 };
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_24510b0, field_6a, 0x6a);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_8, 0x8);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_18, 0x18);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_20, 0x20);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_28, 0x28);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_30, 0x30);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_38, 0x38);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_40, 0x40);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_48, 0x48);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_50, 0x50);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_58, 0x58);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_60, 0x60);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_68, 0x68);
+PKMN_OFFSET_ASSERT(nn::nex::StationURL, field_6a, 0x6a);
 struct nn::nex::InetAddress {
     InetAddress();
 };
@@ -53,7 +53,7 @@ Unk_15b9340_Result* Unk_15b9340(u64);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 
 // 0x71015e9780
-Unk_24510b0::Unk_24510b0(void* a0) {
+nn::nex::StationURL::StationURL(const char* a0) {
     field_20 = 0;
     field_18 = &field_20;
     field_38 = 0;
@@ -80,12 +80,12 @@ Unk_24510b0::Unk_24510b0(void* a0) {
     if (a0 == nullptr) {
         return;
     }
-    u64 r1 = strlen(static_cast<const char*>(a0));
+    u64 r1 = strlen(a0);
     u64 v0 = r1 + 1;
     Unk_15b9340_Result* r2 = Unk_15b9340(r1 + 5);
     r2->field_0 = static_cast<u32>(v0);
     field_60 = r2->field_4;
-    strncpy(reinterpret_cast<char*>(r2->field_4), static_cast<const char*>(a0), v0);
+    strncpy(reinterpret_cast<char*>(r2->field_4), a0, v0);
     static_cast<u8*>(field_60)[r1] = 0;
     field_68 = 0x100;
     field_6a = false;

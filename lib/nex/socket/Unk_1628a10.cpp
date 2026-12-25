@@ -3,6 +3,7 @@
 #include "Unk_1628a10.h"
 
 #include <nn/nex/InstanceTable.h>
+#include <nn/nex/Unk_Url.h>
 
 extern "C" {
 void* curl_easy_init();
@@ -27,30 +28,6 @@ inline int Unk_15bce60(const nn::nex::String& string, const char* text) {
 }
 // 0x71015bcba0: the string's assignment from a text.
 void Unk_15bcba0(void* self, void* text);
-
-// A URL's parts.
-struct Unk_15d65c0;
-void Unk_15d5c80(void* self, void* url);
-void Unk_15d6280(void* self);
-const nn::nex::String* Unk_15d65c0_get(const Unk_15d65c0* self);
-void Unk_15d65f0(void* self, void* scheme);
-class Unk_15d5c80_Url {
-public:
-    explicit Unk_15d5c80_Url(const nn::nex::String& url) {
-        Unk_15d5c80(this, const_cast<nn::nex::String*>(&url));
-    }
-    ~Unk_15d5c80_Url() { Unk_15d6280(this); }
-    const nn::nex::String& Unk_GetScheme() const {
-        return *Unk_15d65c0_get(reinterpret_cast<const Unk_15d65c0*>(this));
-    }
-    void Unk_SetScheme(const nn::nex::String& scheme) {
-        Unk_15d65f0(this, const_cast<nn::nex::String*>(&scheme));
-    }
-    // 0x71015d6310: the whole text.
-    nn::nex::String Unk_15d6310() const;
-
-    u64 _0[0x150 / 8];
-};
 
 struct Unk_162a710_Arg2;
 // 0x710162a710, 0x710162a700: libcurl's callbacks.
@@ -99,7 +76,7 @@ bool Unk_1628a10_Self::Unk_1628a10(const nn::nex::String& url, const nn::nex::St
         return false;
     }
     Unk_162af60_Arg arg = {};
-    if (Unk_162af60(field_68, &arg, reinterpret_cast<u64>(this)) != 0) {
+    if (Unk_162af60(&field_68, &arg, reinterpret_cast<u64>(this)) != 0) {
         return false;
     }
     field_60 = new Unk_1628a10_Request(protocol);
