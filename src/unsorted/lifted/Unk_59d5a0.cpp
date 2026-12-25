@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 namespace nn {
 namespace os {
@@ -299,7 +301,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 u64 Unk_65d700();
 extern u32 Unk_2771620;
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x710059d5a0
 void Unk_59d5a0(void* a0, void* a1) {

@@ -65,6 +65,7 @@ struct Unk_2380db0 {
     virtual void vf3();
     virtual void vf4();
     Unk_2380db0() {}
+    explicit Unk_2380db0(u32 a1);
 };
 void Unk_3047c0(s32, void*);
 void* Unk_3045e0(s32, u64);
@@ -139,12 +140,9 @@ bool Unk_35d150(void* a0, u32 a1, u32 a2) {
     return true;
 }
 
-void Unk_363510(Unk_Indexed* a0, u32 a1) __asm__("_ZN11Unk_2380db0C2Ej");
-
 // 0x7100363510
-void Unk_363510(Unk_Indexed* a0, u32 a1) {
-    Unk_363510_Self* self = reinterpret_cast<Unk_363510_Self*>(a0);
-    new (self) Unk_2380db0;
+Unk_2380db0::Unk_2380db0(u32 a1) {
+    Unk_363510_Self* self = reinterpret_cast<Unk_363510_Self*>(this);
     self->field_10 = a1;
     self->field_14 = 1;
 }

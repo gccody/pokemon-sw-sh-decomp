@@ -72,7 +72,7 @@ public:
     void vf4() override;
     void vf5() override;
 
-    volatile bool field_8;  // the threads that wait stop (0x71015ee0e0)
+    bool field_8;  // the threads that wait stop (0x71015ee0e0)
     u32 m_Context;
     alignas(8) Unk_15edc00_Queue field_10;
     alignas(8) Unk_15edc00_Queue field_f8;
@@ -88,6 +88,8 @@ PKMN_OFFSET_ASSERT(Unk_2451268, field_2d8, 0x2d8);
 PKMN_OFFSET_ASSERT(Unk_2451268, field_320, 0x320);
 
 // 0x71015edb40
+// NON_MATCHING: the original stores the flag at 8 after the vptr, not before it. It matches with the flag
+// `volatile`, but nothing else shows that it is.
 Unk_2451268::Unk_2451268()
     : field_8(false), m_Context(Unk_GetContext()), field_2c8(false), field_320(nullptr) {
     field_10.m_Index = 0;

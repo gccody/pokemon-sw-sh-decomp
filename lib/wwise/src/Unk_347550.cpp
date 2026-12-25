@@ -103,7 +103,7 @@ static inline u32 Unk_347550_Read(Unk_347550_Self* self, const Unk_347550_Data* 
 Unk_347550_Obj* Unk_391800(u32 id, u16 a1);
 u32 Unk_391040(Unk_347550_Obj* self, u32* source, u32 id);
 Unk_347550_Obj* Unk_34d7e0(u32 id);
-Unk_347550_Obj* Unk_36a820(u32 id, bool a1);
+Unk_347550_Obj* Unk_36a820(u32 id, u32 kind);
 
 struct Unk_347f00_Obj {
     virtual void vf0();
@@ -204,14 +204,14 @@ struct Unk_347f00_Policy {
 
 struct Unk_3481f0_Policy {
     static Unk_347550_Index* Index(Unk_347550_Index* index) { return index; }
-    static Unk_347550_Obj* Create(u32 id) { return Unk_36a820(id, false); }
+    static Unk_347550_Obj* Create(u32 id) { return Unk_36a820(id, 0); }
     static u32 Init(Unk_347550_Obj* obj, u32* source, const Unk_347550_Data* data) { return obj->vf5(source, data->field_1); }
     static const bool kPartial = true;
 };
 
 struct Unk_348370_Policy {
     static Unk_347550_Index* Index(Unk_347550_Index* index) { return index; }
-    static Unk_347550_Obj* Create(u32 id) { return Unk_36a820(id, true); }
+    static Unk_347550_Obj* Create(u32 id) { return Unk_36a820(id, 1); }
     static u32 Init(Unk_347550_Obj* obj, u32* source, const Unk_347550_Data* data) { return obj->vf5(source, data->field_1); }
     static const bool kPartial = true;
 };

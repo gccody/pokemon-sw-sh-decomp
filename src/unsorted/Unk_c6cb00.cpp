@@ -168,15 +168,17 @@ struct Unk_c69830_Name {
     Unk_2399470* field_18;
 };
 
-// A temporary's address, for a callee that takes it as untyped.
-template <class T>
-inline void* Unk_c69830_AddressOf(const T& object) {
-    return const_cast<T*>(&object);
+// The name as the type its callees have for it.
+struct Unk_11069b0_String;
+inline const Unk_11069b0_String& Unk_c69830_StringOf(const Unk_c69830_Name& name) {
+    return reinterpret_cast<const Unk_11069b0_String&>(name);
 }
 
 // Load the archive: the first now, the second in the background.
-void Unk_e8f5d0(void* archive, void* path, void* arg);
-void Unk_e97ce0(void* archive, void* path, void* arg);
+struct Unk_e97ce0_Self;
+struct Unk_11069b0_String;
+void Unk_e8f5d0(Unk_e97ce0_Self* archive, const Unk_11069b0_String& path, void* arg);
+void Unk_e97ce0(Unk_e97ce0_Self* archive, const Unk_11069b0_String& path, void* arg);
 
 // 0x7100c69830: loads the object's archive, then its parts (field_390) once
 // it's in; the parts at once if there's none or it's in already.
@@ -209,9 +211,11 @@ void Unk_c69830(Unk_23dcdd0* self, void* a1, bool a2) {
             Unk_c6e010_Words(&Unk_e92940, &Unk_e92a00_update, &Unk_e92a10_set, &Unk_e92a20_set));
         Unk_23f49c8* loading = reinterpret_cast<Unk_23f49c8*>(self->field_3c0.get());
         if (a2)
-            Unk_e8f5d0(loading, Unk_c69830_AddressOf(Unk_c69830_Name(path)), a1);
+            Unk_e8f5d0(reinterpret_cast<Unk_e97ce0_Self*>(loading),
+                       Unk_c69830_StringOf(Unk_c69830_Name(path)), a1);
         else
-            Unk_e97ce0(loading, Unk_c69830_AddressOf(Unk_c69830_Name(path)), a1);
+            Unk_e97ce0(reinterpret_cast<Unk_e97ce0_Self*>(loading),
+                       Unk_c69830_StringOf(Unk_c69830_Name(path)), a1);
         return;
     }
     for (auto& part : self->field_390) {

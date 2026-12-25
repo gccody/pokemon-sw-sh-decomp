@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 namespace nn {
 namespace os {
@@ -458,7 +460,6 @@ namespace os {
 void FinalizeMutex(nn::os::MutexType*);
 }
 }  // namespace nn
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x710112ee50
 Unk_2419800::~Unk_2419800() {

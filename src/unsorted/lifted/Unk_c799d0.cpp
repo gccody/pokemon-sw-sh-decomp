@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
@@ -296,7 +298,6 @@ struct Unk_23de150 {
         return &type;
     }
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x7100c7f570
 void Unk_c7f570(void* a0) {

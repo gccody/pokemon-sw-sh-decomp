@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -35,7 +37,6 @@ struct Unk_Callable {
     alignas(16) u8 field_20[0x60];
 };
 struct Unk_239a418;
-void Unk_5e2bc0(Unk_239a418*, void*);
 struct Unk_Kept {
     ~Unk_Kept() {
         if (m_ptr != nullptr) {

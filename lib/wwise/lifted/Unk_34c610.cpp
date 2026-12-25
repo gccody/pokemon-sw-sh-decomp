@@ -35,6 +35,7 @@ struct Unk_237fb88 {
 struct Unk_34cce0_Self_a8;
 struct Unk_2380db0 {
     Unk_2380db0();
+    explicit Unk_2380db0(u32);
     u8 _0[0x30];
     void* field_30;
     u64 field_38;
@@ -260,7 +261,6 @@ struct Unk_3514e0_Self {
 PKMN_OFFSET_ASSERT(Unk_3514e0_Self, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_3514e0_Self, field_155, 0x155);
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
-void Unk_363510(Unk_Indexed*, u32) __asm__("_ZN11Unk_2380db0C2Ej");
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_34c690(void*);
 extern u32 Unk_237e820;
@@ -279,7 +279,7 @@ u64 Unk_382ce0(void*);
 Unk_3045e0_Result* Unk_34c610(u32 a0) {
     Unk_3045e0_Result* r0 = Unk_3045e0(Unk_237e820, 0xb8);
     if (r0 != nullptr) {
-        Unk_363510(reinterpret_cast<Unk_Indexed*>(r0), a0);
+        new (r0) Unk_2380db0(a0);
         new (r0) Unk_237fb88;
         memset(r0->field_30, 0, 0x70);
         r0->field_a8 = 0;

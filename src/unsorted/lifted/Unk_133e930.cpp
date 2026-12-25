@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_13456e0_T;
 struct Unk_1345820_T;
 struct Unk_1345960_T;
@@ -593,7 +595,6 @@ struct Unk_13546c0_S0 {
     u8 field_570;
 };
 PKMN_OFFSET_ASSERT(Unk_13546c0_S0, field_570, 0x570);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_1340f30(void*, void*, void*);
 void Unk_1341100(void*, void*);
 template <class T0, class... T1>

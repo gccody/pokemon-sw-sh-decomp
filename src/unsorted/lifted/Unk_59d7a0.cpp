@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_2399d08_Fieldc0;
 struct Unk_239a418;
 struct Unk_596d40;
@@ -948,7 +950,6 @@ u64 Unk_65d700();
 extern u32 Unk_2771620;
 void Unk_65ccf0(Unk_2399d08_Fieldc0*);
 void Unk_5aabd0(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_59c570(void*);
 void Unk_5c8f20(u64, void*, void*, void*, u64);
 void Unk_5c6930_getField8(const Unk_5c6930*);

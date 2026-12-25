@@ -27,10 +27,7 @@ static inline void Unk_36a820_Init(Unk_36b350_T* self, u32 id) {
     self->field_70 = 0;
 }
 
-// 0x710036a820: a new object of one of the two kinds, in the index. The
-// function has the name its callers gave it, with a bool; it tells 0, 1 and
-// the rest apart.
-Unk_36b350_T* Unk_36a820(u32 id, u32 kind) __asm__("_Z10Unk_36a820jb");
+// 0x710036a820: a new object of one of the two kinds, in the index.
 Unk_36b350_T* Unk_36a820(u32 id, u32 kind) {
     Unk_36b350_T* self;
     switch (kind) {

@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 namespace nn {
 namespace os {
@@ -211,7 +213,6 @@ u64 GetCurrentThread();
 }  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_1181d00(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 
 // 0x71012118a0

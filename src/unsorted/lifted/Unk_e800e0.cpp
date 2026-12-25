@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 template <u32 N>
 struct Unk_Block {
@@ -381,7 +383,6 @@ PKMN_OFFSET_ASSERT(Unk_e80f60_Self, field_128, 0x128);
 PKMN_OFFSET_ASSERT(Unk_e80f60_Self, field_158, 0x158);
 PKMN_OFFSET_ASSERT(Unk_e80f60_Self, field_188, 0x188);
 void Unk_e812f0(void*, void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 bool Unk_e82740(void*);
 void Unk_5e5560(void*, void*);
 void Unk_e81e60(void*);

@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/registry/Unk_236d228.h"
 
 struct Unk_239a418;
@@ -167,7 +168,6 @@ struct Unk_23daca0 {
     virtual void vf5();
     Unk_23daca0() {}
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern u64 Unk_27e0ff8;
 
 // 0x7100f214a0

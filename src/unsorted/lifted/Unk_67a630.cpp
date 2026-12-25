@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_687ab0;
 template <typename>
 struct Unk_239a418_Ref2;
@@ -660,7 +662,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_67c120(u64, u64, u32);
 extern u32 Unk_2771620;
-void Unk_5e2bc0(Unk_239a418*, void*);
 u32 Unk_684750(void*);
 void Unk_687870(void*, u64, void*);
 struct Unk_17987b0_Self;

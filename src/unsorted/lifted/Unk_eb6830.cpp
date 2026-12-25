@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_11061d0;
 struct Unk_1106200;
 struct Unk_1106200_arg1;
@@ -530,7 +532,6 @@ void Unk_eb8990(Unk_23f6328*, const Unk_eb8930_Params&, const Unk_eb8990_Params&
 void Unk_11061d0_set(Unk_11061d0*);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
 void Unk_e7e5e0(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern "C" void* memset(void*, int, unsigned long);
 bool Unk_1376420(u32, u64);
 void* Unk_105b2c0_get();

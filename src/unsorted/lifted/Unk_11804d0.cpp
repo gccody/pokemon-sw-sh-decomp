@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 namespace nn {
 namespace os {
@@ -970,7 +972,6 @@ struct Unk_23c14c0 {
     virtual void vf1();
     Unk_23c14c0() {}
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_1181a90(void*);
 void Unk_1181d00(void*);
 void Unk_5cf8d0(nn::os::LightEventType*);

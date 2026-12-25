@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_611220;
 namespace nn {
 namespace os {
@@ -1626,7 +1628,6 @@ void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_b6c990(void*);
 void Unk_b6cb10(void*);
 void Unk_5cf8d0(nn::os::LightEventType*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 bool Unk_b659b0(u64, void*);
 void Unk_b60780(void*, bool, void*, u32);
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);

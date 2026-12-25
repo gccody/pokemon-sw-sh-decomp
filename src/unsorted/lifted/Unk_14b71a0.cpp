@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_685250;
 template <typename R, typename... Args>
@@ -162,7 +164,6 @@ void Unk_6856d0(void*, void*, u32, const char*, bool);
 extern u8 Unk_1ac8a33 __attribute__((visibility("hidden")));
 Unk_17ac6a0_Result* Unk_17ac6a0(void*);
 void Unk_682dd0(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x71014b71a0
 void Unk_14b71a0(void* a0) {

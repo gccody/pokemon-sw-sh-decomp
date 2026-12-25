@@ -1,9 +1,13 @@
 #pragma once
-#include "gflib3/Unk_239a418.h"
 
-// Called with an object and a holder of it (a class with two callables and a
-// reference to the object), before the holder lets go of it. Two holder
-// classes pass themselves (Unk_23c14c0 and Unk_23dba98, both 0x110 bytes from
-// their vptr to their second callable's end), and it only stores and
-// compares the pointer: its type is a placeholder.
-void Unk_5e2bc0(Unk_239a418* object, void* holder);
+class Unk_239a418;
+class Unk_239a360_Listener;
+
+// Takes a listener (Unk_5e2700_Task.h) out of the object's lists, before the listener lets go of
+// the object.
+void Unk_5e2bc0(Unk_239a418* object, Unk_239a360_Listener* listener);
+
+// The same for a holder whose class isn't written as a listener yet.
+inline void Unk_5e2bc0(Unk_239a418* object, void* holder) {
+    Unk_5e2bc0(object, static_cast<Unk_239a360_Listener*>(holder));
+}

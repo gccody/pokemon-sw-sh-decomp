@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_cca0a0;
 template <typename>
 struct Unk_239a418_Ref2;
@@ -452,7 +454,6 @@ void Unk_5d2010(void*, u64, u64);
 void Unk_5cf8e0(nn::os::LightEventType*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 Unk_dcf3a0_Result* Unk_dcf3a0(void*, void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_dd79d0(void*, void*);
 
 // 0x7100dcac20

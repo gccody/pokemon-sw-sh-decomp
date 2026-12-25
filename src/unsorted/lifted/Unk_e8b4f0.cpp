@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/registry/Unk_236d228.h"
 
 struct Unk_236d838;
@@ -748,7 +749,6 @@ struct Unk_e99910_Self_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_e99910_Self_0, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_e99910_Self_0, field_68, 0x68);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_e8bfd0(void*);
 void Unk_e8c150(void*);
 void Unk_c4ff70(void*);

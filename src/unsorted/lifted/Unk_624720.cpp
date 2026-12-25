@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 namespace std {
 inline namespace __1 {
@@ -117,7 +119,6 @@ struct Unk_6531d0_Self_18 {
 };
 bool Unk_6240a0(void*);
 void Unk_6105d0(void*, void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_61aa90(u64, void*, void*);
 
 // 0x7100624720

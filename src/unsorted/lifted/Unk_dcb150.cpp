@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_2399fa8;
@@ -19,7 +20,6 @@ inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
     return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
 }
 struct Unk_239a418;
-void Unk_5e2bc0(Unk_239a418*, void*);
 struct Unk_Kept {
     ~Unk_Kept() {
         if (m_ptr != nullptr) {

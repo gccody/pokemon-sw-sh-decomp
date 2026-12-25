@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/registry/Unk_236d228.h"
 
 struct Unk_239a418_Count {
@@ -711,7 +712,6 @@ struct Unk_243a440 {
     virtual void vf10();
     Unk_243a440() {}
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern u64 Unk_27f0770;
 extern u64 Unk_27f07d8;
 extern u64 Unk_27f0810;

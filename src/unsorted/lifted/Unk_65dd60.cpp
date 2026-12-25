@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_1253b10_Manager;
 struct Unk_672c10_Step;
 template <typename>
@@ -635,7 +637,6 @@ void SleepThread(nn::TimeSpan);
 }
 }  // namespace nn
 void Unk_668180(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_178fdb0_update(u64);
 namespace nn {
 namespace os {

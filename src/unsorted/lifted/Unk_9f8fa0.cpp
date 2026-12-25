@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_9a7220;
 struct Unk_9a7230;
@@ -628,7 +630,6 @@ struct Unk_a6af30_Arg2 {
 PKMN_OFFSET_ASSERT(Unk_a6af30_Arg2, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_a6af30_Arg2, field_20, 0x20);
 void Unk_140bb00(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

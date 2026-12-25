@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_7c2d90;
 namespace nn {
 namespace os {
@@ -336,7 +338,6 @@ PKMN_OFFSET_ASSERT(Unk_b7e710_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_b7e710_Self, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_b7e710_Self, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_b7e710_Self, field_50, 0x50);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_7c2d90_set(Unk_7c2d90*, u64);
 namespace nn {

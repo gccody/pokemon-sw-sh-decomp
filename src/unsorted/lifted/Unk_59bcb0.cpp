@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_59f220;
 struct Unk_5a0610_Object;
@@ -312,7 +314,6 @@ struct Unk_5cec80_Self_198 {
     virtual void vf2();
     virtual void vf3(u64, u64, u64);
 };
-void Unk_5e2bc0(Unk_239a418*, void*);
 f32 Unk_5a0870(const Unk_5a0610_Object*);
 u32 Unk_5a07a0_getField0(const Unk_5a07a0*);
 bool Unk_5a08f0_getField18(const Unk_5a08f0*);

@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 struct Unk_27771c8;
 template <typename>
@@ -550,7 +552,6 @@ template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_11e7c50(void*);
 void Unk_11c6060(void*);
-void Unk_5e2bc0(Unk_239a418*, void*);
 
 // 0x71011e6240
 u64 Unk_11e6240(void* a0) {

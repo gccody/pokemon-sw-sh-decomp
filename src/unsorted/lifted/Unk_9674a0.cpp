@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a418;
 namespace nn {
 namespace os {
@@ -960,7 +962,6 @@ struct Unk_984d50_Self_468_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_984d50_Self_468_0, field_48, 0x48);
-void Unk_5e2bc0(Unk_239a418*, void*);
 extern u64 Unk_27d6150;
 namespace nn {
 namespace os {

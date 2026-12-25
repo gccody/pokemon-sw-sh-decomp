@@ -23,6 +23,7 @@
 #include <utility>
 
 #include "gflib3/Unk_5e2700_Task.h"
+#include "gflib3/Unk_5e2bc0.h"
 
 class Unk_239a360;
 
@@ -64,8 +65,3 @@ public:
 
     Unk_239a360* m_ptr;
 };
-
-// Takes the listener out of the object's lists. It has the name its other
-// callers gave it (gflib3/Unk_5e2bc0.h), with a void* for the listener.
-void Unk_5e2bc0(Unk_239a418* object,
-                Unk_239a360_Listener* listener) __asm__("_Z10Unk_5e2bc0P11Unk_239a418Pv");

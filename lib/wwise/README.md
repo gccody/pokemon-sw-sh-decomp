@@ -268,7 +268,7 @@ needed:
   instructions after the member at 0xf0 is constructed (the byte with the
   three flags is loaded before the float constants are stored, in `w9`).
 - The destructor of the member's base is called by the name its row has, a
-  constructor's (`_ZN11Unk_2384190C2Ev`, an asm label on the declaration).
+  constructor's (`_ZN11Unk_2384190C2Ev`), so a placement `new` calls it.
 
 **Seventh batch: the first tree's owner, its objects, lists of values by key**
 (`Unk_36a820.cpp`, `Unk_36fa70.h`, `Unk_396ba0.cpp`, `Unk_3969e0.cpp`,

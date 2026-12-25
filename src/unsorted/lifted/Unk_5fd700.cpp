@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a360_Self;
 struct Unk_239eab0;
 struct Unk_239ee90;
@@ -838,7 +840,6 @@ void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_61c990(void*, void*, void*, void*, u32);
 void Unk_61cb40(void*, void*, void*);
 void Unk_61ca60(void*, void*, void*, u32);
-void Unk_5e2bc0(Unk_239a418*, void*);
 void Unk_682dd0(void*);
 inline Unk_239b398::~Unk_239b398() {
     Unk_5fda30_Self_190* p0 = static_cast<Unk_239b5e8*>(this)->field_190;

@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_17c1ba0_T;
 struct Unk_239a418;
 struct Unk_59b1f0;
@@ -755,7 +757,6 @@ u64 Unk_59b200_call(const Unk_59b200*, u64);
 void Unk_c7b200(u64, void*, u32);
 extern u64 Unk_27e0698;
 void Unk_edb4b0(u64, u64, f32);
-void Unk_5e2bc0(Unk_239a418*, void*);
 Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
 bool Unk_b33510(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
