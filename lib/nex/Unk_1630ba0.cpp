@@ -17,6 +17,7 @@
 #include <nn/nex/Call.h>
 #include <nn/nex/RefCountedObject.h>
 #include <nn/nex/SharedPtr.h>
+#include <nn/nex/Unk_ThreadVariable.h>
 
 #include "Unk_1630ba0.h"
 
@@ -273,21 +274,19 @@ Unk_244f0b0_Time Unk_15b8d60() {
     return time;
 }
 
-// 0x71015be1a0
-void Unk_15be1a0(void* list, const u32* value);
 // Where errors are reported.
 struct Unk_27f35d8_t {
     u8 _0[0x38];
-    u8 m_codes[0x80];
-    u8 m_args[0x10];
+    Unk_ThreadVariable<u32> m_codes;
+    Unk_ThreadVariable<u32> m_args;
 };
 PKMN_OFFSET_ASSERT(Unk_27f35d8_t, m_args, 0xb8);
 extern Unk_27f35d8_t* Unk_27f35d8;
 
 // 0x71015b8dc0: reports an error (the source file and line aren't used).
 void Unk_15b8dc0(const char* file, u32 line, u32 code, u32 arg) {
-    Unk_15be1a0(Unk_27f35d8->m_codes, &code);
-    Unk_15be1a0(Unk_27f35d8->m_args, &arg);
+    Unk_27f35d8->m_codes = code;
+    Unk_27f35d8->m_args = arg;
 }
 
 // 0x71015b8e10: sleeps `ms` milliseconds (0: yields).

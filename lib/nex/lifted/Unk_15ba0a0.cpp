@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <atomic>
+#include <nn/nex/Unk_ThreadVariable.h>
 
 namespace nn { namespace os { struct ThreadType; } }
 template <class T>
@@ -32,7 +33,7 @@ struct Unk_27f35d8_Data_0 {
     u8 field_138[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_27f35d8_Data_0, field_138, 0x138);
-void Unk_15ba200(void*, void*);
+namespace nn { namespace nex { class ObjectThreadRoot; } }
 namespace nn { namespace os { void ChangeThreadPriority(nn::os::ThreadType*, s32); }}
 namespace nn { namespace os { u64 GetThreadId(const nn::os::ThreadType*); }}
 namespace nn { namespace os { void* GetCurrentThread(); }}
@@ -45,7 +46,7 @@ void Unk_15ba0a0(void* a0) {
     Unk_27f35d8_Data_0* p0 = Unk_27f35d8;
     Unk_15ba0a0_Self* l0;
     l0 = self;
-    Unk_15ba200(p0->field_138, &l0);
+    *reinterpret_cast<Unk_ThreadVariable<nn::nex::ObjectThreadRoot*>*>(p0->field_138) = reinterpret_cast<nn::nex::ObjectThreadRoot*&>(l0);
     Unk_15ba0a0_Self* p1 = l0;
     void** p2 = p1->field_30;
     u32 v0 = p1->field_40;

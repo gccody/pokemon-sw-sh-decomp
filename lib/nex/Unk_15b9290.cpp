@@ -10,6 +10,7 @@
 
 #include <nn/nex/qVector.h>
 #include <nn/os.h>
+#include <nn/nex/Unk_ThreadVariable.h>
 
 extern "C" void* malloc(size_t size);
 extern "C" void free(void* p);
@@ -63,13 +64,12 @@ inline void Unk_Free(void* p) {
     }
 }
 
-// 0x71015be1a0
-void Unk_15be1a0(void* list, const u32* value);
 // Where errors are reported, and the core's allocator.
 struct Unk_27f35d8_t {
     u8 _0[0x38];
-    u8 m_codes[0x80];
-    u8 m_args[0x120];
+    Unk_ThreadVariable<u32> m_codes;
+    Unk_ThreadVariable<u32> m_args;
+    u8 _138[0xa0];
     nn::mem::StandardAllocator m_allocator;
 };
 PKMN_OFFSET_ASSERT(Unk_27f35d8_t, m_args, 0xb8);
@@ -77,8 +77,8 @@ PKMN_OFFSET_ASSERT(Unk_27f35d8_t, m_allocator, 0x1d8);
 extern Unk_27f35d8_t* Unk_27f35d8;
 
 inline void Unk_ReportError(u32 code, u32 arg) {
-    Unk_15be1a0(Unk_27f35d8->m_codes, &code);
-    Unk_15be1a0(Unk_27f35d8->m_args, &arg);
+    Unk_27f35d8->m_codes = code;
+    Unk_27f35d8->m_args = arg;
 }
 
 namespace nn {

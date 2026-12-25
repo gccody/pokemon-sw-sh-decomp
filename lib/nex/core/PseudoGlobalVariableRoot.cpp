@@ -13,6 +13,7 @@
 
 #include <nn/nex/PseudoGlobalVariable.h>
 #include <nn/nex/qVector.h>
+#include <nn/nex/Unk_ThreadVariable.h>
 
 #include "PseudoGlobalVariableRootBuffer.h"
 
@@ -22,8 +23,6 @@ extern u32 Unk_27f3820;
 
 extern bool Unk_27f3838;   // more than one instance
 extern void* Unk_27f3830;  // the thread-local key of the instance index
-// 0x71015be1a0: sets the calling thread's value of a thread-local key.
-void Unk_15be1a0(void* key, const u32* value);
 
 namespace nn {
 namespace nex {
@@ -193,7 +192,7 @@ void Unk_15ceec0(void* list, PseudoGlobalVariableRoot* var) {
 void Unk_15cf150(u32 index) {
     if (Unk_27f3838) {
         u32 value = index;
-        Unk_15be1a0(Unk_27f3830, &value);
+        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = value;
     }
 }
 
