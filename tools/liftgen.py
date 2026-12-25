@@ -63,6 +63,7 @@ from lift.nexreads import with_reads  # noqa: E402
 from lift.outcomes import begun, dropped, passed, scoped, with_cases  # noqa: E402
 from lift.env import FP, NODE, Env  # noqa: E402
 from lift.oneexit import oneexit  # noqa: E402
+from lift.outscoped import outscoped  # noqa: E402
 from lift.owned import HELPERS as OWNERS, owned  # noqa: E402
 from lift.fulls import HELPERS as FULLS, PASSED, fulls  # noqa: E402
 from lift.aftercases import after_cases  # noqa: E402
@@ -358,6 +359,12 @@ VARIANTS = [
     {"prebase": True},
     {"turned": False, "undup": False},
     {"jumps": False},
+    {"meeting": False},
+    {"lived": False},
+    {"finished": False},
+    {"onward": False},
+    {"unthread": True},
+    {"unthread": True, "goto": True, "recalled": "all"},
     {"evens": False},
     {"goto": True},
     {"wide": False},
@@ -809,6 +816,7 @@ def lift(addr: int, opts=None):
                 r = (r[0], made[opts["aftercase"] % len(made)]) if "aftercase" in opts else r
                 e.more += [] if "aftercase" in opts else [{"aftercase": i} for i in range(min(len(made), 8))]
             r = with_headers(*r)
+            r = r[0], outscoped(r[1]) or r[1]
             if (made := guarded(r[1])) is not None:
                 r = (r[0], made) if opts.get("guarded") else r
                 e.more += [] if "guarded" in opts else [{"guarded": True}]
@@ -838,6 +846,8 @@ def lift(addr: int, opts=None):
                 opts["dup"] = 60        # a longer shared tail: clang merges the copies
             elif str(x).startswith("latch") and not opts.get("late"):
                 opts["late"] = True     # the loop's variables step after its test
+            elif str(x).startswith("latch") and opts.get("meeting", True):
+                opts["meeting"], opts["late"] = False, False
             elif str(x) == "reference out of its scope" and opts.get("picks", True):
                 opts["picks"] = False   # `x = c ? f() : Ref<T>();` whose ways don't meet before the release
             elif str(x).startswith("a name") and opts.get("names", True):

@@ -233,7 +233,7 @@ class Temporaries:
         sr = self.f.args.get("x8")
         if sr is not None and sr.op == "sret" and len(b.ops) <= 8 and not any(
                 (t := self.builder(v)) is not None and t[0] is sr or v.op == "store" and len(v.a) == 2 and self.resolve(v.a[0]) is sr
-                for v in b.ops):
+                for v in b.ops) and not (self.o["finished"] and self.finished(b, sr)):
             return True             # the result is built before
         built, stored = set(), set()
         for v in b.ops:
@@ -276,6 +276,23 @@ class Temporaries:
                     return True
                 built.add(self.place(v.a[0]))
         return False
+
+    def finished(self, b, sr):
+        """Whether the result sr is built before the paths part that meet in the return block b: what they do is about
+        something else, and the block is the end of the function for all of them."""
+        d = self.idom.get(b)
+        if d is None or d is b:
+            return False
+        between, work = set(), list(b.pred)
+        while work:
+            x = work.pop()
+            if x is not d and x not in between:
+                between.add(x)
+                work += x.pred
+        makes = [x for x in self.f.blocks for v in x.ops if v.sret is not None and self.resolve(v.sret) is sr
+                 or (t := self.builder(v)) is not None and t[0] is sr
+                 or v.op == "store" and len(v.a) == 2 and self.resolve(v.a[0]) is sr]
+        return bool(makes) and not between.intersection(makes)
 
     def after_if(self, b):
         """Whether b only follows an `if` without an `else`: its paths have nothing else of their own. Split, the
@@ -685,6 +702,8 @@ class Temporaries:
         if cal is None:
             return None
         k = i - (cal.cls is not None and not cal.static)
+        if k < 0 and cal.kind is None and self.o["onward"]:
+            return ("ref", cal.cls)         # `f(x).g()`
         if k < 0 or k >= len(cal.params):
             return None
         p = cal.params[k]
@@ -754,6 +773,8 @@ class Temporaries:
             self.relive(PIA_RESULT, KNOWN[PIA_RESULT].size)
             if self.o["regained"]:
                 self.regained()
+            if self.o["lived"]:
+                self.results_apart()
         self.compared()
         self.function_objects()
         for b in self.f.blocks:
@@ -784,9 +805,9 @@ class Temporaries:
         """The effects from m to c that aren't loads, or what else c takes the address of: numbers stored and names."""
         i, j = b.ops.index(m), b.ops.index(c)
         others = {self.resolve(x).n for x in c.a} - {self.resolve(m.a[0]).n if m.a else None} if m.op == "make" and m.imm == REF \
-            or self.constructs(m) == CALLABLE else ()
+            or self.constructs(m) == CALLABLE or m.op == "call" and m.sret is not None and self.o["onward"] else ()
         return [v for v in b.ops[i + 1:j] if v.op != "load" and not (
-            (v.op == "store" and len(v.a) == 2 and not v.imm[0] or v.op == "make" and v.imm == NAME) and
+            (v.op == "store" and len(v.a) == 2 and (not v.imm[0] or self.o["onward"] and m.sret is not None) or v.op == "make" and v.imm == NAME) and
             (x := self.resolve(v.a[0])).op == "local" and x.n in others)]
 
     def reaches(self, b, to, x, u=None):

@@ -141,7 +141,9 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
                   "nulls": True, "pairs": True, "ways": True, "inner": True, "bits": True, "equals": True, "keyed": True, "funcs": True,
                   "late": False, "hoist": True, "byval": False, "divs": True, "webs": True, "rvalues": True, "halves": False, "exits": True,
                   "carried": True, "phis": False, "met": True, "reread": True, "far": True, "members": "kept",
-                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "ambient": True, "emptied": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "waits": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+                  "cases": True, "turned": True, "bottoms": False, "ahead": True, "unless": True, "recursed": True, "hashfinds": True, "vectorfinds": True, "vectorats": True, "bytest": True, "parts": True, "ended": True, "idle": True, "guards": False, "meeting": True, "recalled": True, "onward": True, "lived": True, "finished": True, "second": True, "zeroes": True, "again": "auto", "fresh": True, "recursion": True, "taken": True, "regained": True, "news": True, "downcasts": True, "jumps": True, "current": True, "ambient": True, "emptied": True, "closing": True, "valued": True, "evens": True, "names": True, "strings": True, "nexes": True, "urls": True, "lists": True, "fixed": True, "printouts": True, "topped": True, "closures": True, "temps": False, "chosen": True, "wide": True, "inits": True, "refused": True, "bytewise": True, "corelocks": True, "operands": True, "spans": True, "laid": True, "tables": True, "math": True, "waits": True, "null_second": True, "picks": True, "mut": (), **(opts or {})}
+        if self.o["goto"] and self.o["recalled"] is True:
+            self.o["recalled"] = False          # what clang threaded stays: the `goto`s say it
         self.flips = 0
         self.turns = {}             # negated conditions -> the ones they were, by which small changes know them
         self.carried = {}
@@ -3581,6 +3583,11 @@ class Shaper(Strings, NexStrings, StationUrls, NexLists, FixedStrings, Printouts
             # a check that aborts is written where it is, in the loop
             real = real or [e for e in exits if e.term[0] != "noreturn" or len(e.pred) > 1 or not self.o["aborts"]] or exits
             follow = max(real, key=lambda e: (self.size_of(e), -e.idx))
+            if self.o["meeting"] and len(real) > 1:
+                # ways out that do something each and meet: `if (found) { ...; break; }` in the loop
+                meet = set.intersection(*(self.reach(e, stops, outer) for e in real))
+                if meet and (join := min(meet, key=lambda x: x.idx)) is not follow and join is not h:
+                    follow = join
             while not follow.ops and follow.term[0] == "goto" and follow.succ[0] in exits and not follow.succ[0].phis:
                 follow = follow.succ[0]         # another exit leads there at once
             # exits through edge blocks that meet in one place
