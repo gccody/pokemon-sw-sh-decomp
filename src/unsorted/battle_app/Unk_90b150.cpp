@@ -1,7 +1,8 @@
 // Scope: common
 //
-// What state follows each of an app's states (0x71090b150), by the name of
-// the one before.
+// What state follows each of the battle app's states (0x710090b150), by the
+// name of the one before, and what follows an answer (0x710090cd60).
+#include "battle/battle_logic/source/netwatch/Unk_8a7f30.h"
 #include "battle/battle_logic/source/netwatch/Unk_8a9b50.h"
 #include "contents/common/framework.h"
 #include "unsorted/Unk_5e20.h"
@@ -15,6 +16,8 @@ class Unk_23bec40;
 struct Unk_New {
     template <class T, class... Args>
     T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
+    // One whose class isn't known.
+    void* Unk_915770(void* allocator, void* a, void* b);
 };
 
 // A reference taken over as one to the base.
@@ -40,7 +43,10 @@ public:
 
     u8 _8[0x2c8 - 0x8];
     Unk_90b150_Other* field_2c8;
+    u8 _2d0[0x738 - 0x2d0];
+    void* field_738;
 };
+PKMN_OFFSET_ASSERT(Unk_90b150_App, field_738, 0x738);
 PKMN_OFFSET_ASSERT(Unk_90b150_App, field_2c8, 0x2c8);
 void* Unk_e7c160(void* app);
 inline Unk_239a418_Ref<Unk_239a418> Unk_OtherHandle(Unk_90b150_App* app) {
@@ -64,6 +70,21 @@ template <class T>
 inline Unk_239a418_Ref<Unk_239a418> Unk_Next(Unk_90b150_App* app) {
     return Unk_NextFrom<T>(Unk_e7c160(app), app);
 }
+inline Unk_239a418_Ref<Unk_239a418> Unk_915770_Make(void* allocator,
+                                                    Unk_239a418_Ref<Unk_239a418> a,
+                                                    Unk_239a418_Ref<Unk_239a418> b) {
+    return Unk_239a418_Ref<Unk_239a418>(
+        static_cast<Unk_239a418*>(Unk_New().Unk_915770(allocator, &a, &b)));
+}
+inline Unk_239a418_Ref<Unk_239a418> Unk_915770_From(void* allocator, Unk_90b150_App* app) {
+    Unk_239a418_Ref<Unk_239a418> made =
+        Unk_915770_Make(allocator, app->vf2(), Unk_OtherHandle(app));
+    return static_cast<Unk_239a418_Ref<Unk_239a418>&&>(made);
+}
+inline Unk_239a418_Ref<Unk_239a418> Unk_915770_Next(Unk_90b150_App* app) {
+    return Unk_915770_From(Unk_e7c160(app), app);
+}
+
 // What follows the states that choose for themselves.
 Unk_239a418_Ref<Unk_239a418> Unk_90c5b0(void* app, void* state);
 Unk_239a418_Ref<Unk_239a418> Unk_90be80(void* app, void* state);
@@ -82,15 +103,78 @@ Unk_239a418_Ref<Unk_239a418> Unk_90dbc0(void* app);
 Unk_239a418_Ref<Unk_239a418> Unk_90d840(void* app);
 Unk_239a418_Ref<Unk_239a418> Unk_90dd30(void* app);
 
+struct Unk_23bdd98_A {
+    u32 field_0;
+    u8 _4[0xc];
+};
+struct Unk_23bdd98_B {
+    u32 field_0;
+    u8 field_4;
+    u8 _5[0xb];
+};
+struct Unk_23bdd98_C {
+    u32 field_0;
+    u16 field_4;
+    u8 _6[0xa];
+};
 // What the app's handle holds (its type 0x7100967370).
 class Unk_23bdd98 : public Unk_239a418 {
 public:
     static const Unk_239a418_Type* Unk_GetType();
 
-    u8 _60[0x370 - 0x60];
+    u8 _60[0x70 - 0x60];
+    u64 field_70;
+    u32 field_78;
+    u8 _7c[0xc8 - 0x7c];
+    u32 field_c8;
+    u8 _cc[0x148 - 0xcc];
+    u32 field_148;
+    u32 field_14c;
+    u8 _150[0x370 - 0x150];
     Unk_23b9048* field_370;
+    u8 _378[0x438 - 0x378];
+    Unk_23bdd98_A field_438[2];
+    Unk_23bdd98_B field_458[2];
+    Unk_23bdd98_C field_478[2];
+    u8 _498[0xa90 - 0x498];
+    u32 field_a90;
+    u8 _a94[0xa98 - 0xa94];
+    Unk_8a8030* field_a98;
+    u8 _aa0[0xaa2 - 0xaa0];
+    bool field_aa2;
+
+    // Empties one of the two, by its side: 0 or 2.
+    void Unk_Reset(u8 side) {
+        u64 index;
+        switch (side) {
+            case 0:
+                index = 0;
+                break;
+            case 2:
+                index = 1;
+                break;
+            default:
+                return;
+        }
+        field_438[index].field_0 = 0x1f;
+        field_478[index].field_0 = 0x1f;
+        field_478[index].field_4 = 0;
+        field_458[index].field_0 = 0x1f;
+        field_458[index].field_4 = 0;
+    }
 };
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_c8, 0xc8);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_148, 0x148);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_14c, 0x14c);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_370, 0x370);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_438, 0x438);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_458, 0x458);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_478, 0x478);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_a90, 0xa90);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_a98, 0xa98);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_aa2, 0xaa2);
 
 inline Unk_23bdd98* Unk_Data(Unk_90b150_App* app) {
     Unk_239a418_Ref<Unk_239a418_Handle> handle(
@@ -157,4 +241,89 @@ Unk_239a418_Ref<Unk_239a418> Unk_90b150(Unk_90b150_App* app, Unk_23f43c8* state)
                 return Unk_90dd30(app);
             return Unk_239a418_Ref<Unk_239a418>();
     }
+}
+
+void Unk_8f43e0(void*);
+void Unk_8f4380(void*);
+
+// The state as a T, which it is.
+template <class T>
+inline T* Unk_AsKind(Unk_23f43c8& state) {
+    Unk_239a498& object = state;
+    if (!Unk_61a530<T>(&object))
+        return nullptr;
+    return static_cast<T*>(&object);
+}
+
+// The state with vtable 0x71023bf478, left with an answer.
+class Unk_23bf468 : public Unk_23f43c8 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+
+    void Unk_Set(u32 a, u64 b, u32 c) {
+        field_80 = a;
+        field_90 = c;
+        field_88 = b;
+    }
+
+    u32 field_78;
+    u32 field_7c;
+    u32 field_80;
+    u32 _84;
+    u64 field_88;
+    u32 field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_23bf468, field_7c, 0x7c);
+PKMN_OFFSET_ASSERT(Unk_23bf468, field_90, 0x90);
+extern template bool Unk_61a530<Unk_23bf468>(Unk_239a498* object);
+
+struct Unk_8a8100;
+void Unk_8a8100_set(Unk_8a8100*, bool);
+
+// Which of two sides a position is of: none when it's neither.
+inline u8 Unk_Side(u32 position) {
+    switch (position) {
+        case 0:
+            return 0;
+        case 1:
+            return 2;
+        default:
+            return -1;
+    }
+}
+
+// 0x710090cd60
+Unk_239a418_Ref<Unk_239a418> Unk_90cd60(void* a0, void* a1) {
+    Unk_90b150_App* app = static_cast<Unk_90b150_App*>(a0);
+    Unk_23bdd98* data = Unk_Data(app);
+    UNK_CHECK(data != nullptr);
+    Unk_23bf468* from = Unk_AsKind<Unk_23bf468>(*static_cast<Unk_23f43c8*>(a1));
+    u32 number = data->field_78;
+    switch (from->field_7c) {
+        case 1:
+            if (data->field_c8 == 2) {
+                data->field_a98->Unk_8a8080(0, data->field_148);
+                data->field_a98->Unk_8a8080(1, data->field_14c);
+                data->Unk_Reset(0);
+                data->Unk_Reset(2);
+            } else {
+                data->field_a98->Unk_8a8080(data->field_a90, number);
+                data->Unk_Reset(Unk_Side(data->field_a90));
+            }
+            Unk_8a8100_set(reinterpret_cast<Unk_8a8100*>(data->field_a98), false);
+            break;
+        case 2: {
+            Unk_239a418_Ref<Unk_239a418> made = Unk_915770_Next(app);
+            reinterpret_cast<Unk_23bf468*>(made.m_ptr)->Unk_Set(2, data->field_70, number);
+            Unk_8a8100_set(reinterpret_cast<Unk_8a8100*>(data->field_a98), false);
+            Unk_8f4380(app->field_738);
+            return static_cast<Unk_239a418_Ref<Unk_239a418>&&>(made);
+        }
+        default:
+            Unk_8a8100_set(reinterpret_cast<Unk_8a8100*>(data->field_a98), true);
+            break;
+    }
+    data->field_aa2 = true;
+    Unk_8f43e0(app->field_738);
+    return Unk_Next<Unk_23be6c8>(app);
 }
