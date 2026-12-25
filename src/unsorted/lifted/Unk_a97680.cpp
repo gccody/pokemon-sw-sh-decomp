@@ -71,7 +71,7 @@ struct Unk_a97680_S0 {
 };
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 bool Unk_762d50_call(const Unk_762d50*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 bool Unk_767950(void*, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 u32 Unk_764b40(Unk_239a418*);

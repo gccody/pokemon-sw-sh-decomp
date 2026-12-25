@@ -54,7 +54,7 @@ struct Unk_f4e810_Self_2b0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_f4e810_Self_2b0, field_48, 0x48);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 extern u8 Unk_1f278e0 __attribute__((visibility("hidden")));
 
 // 0x7100f4e810

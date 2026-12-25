@@ -72,7 +72,7 @@ u32 Unk_76bc80(u32);
 u32 Unk_7c2af0(u8, bool);
 void Unk_14d6920(void*, u8, u32, void*, u32, u32);
 void* Unk_8f3180(void*, void*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7101526f10

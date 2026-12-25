@@ -473,7 +473,7 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 Unk_f0dab0_Local50 Unk_e7eb10(u64, u32);
 void Unk_e80580(u64, u32, bool);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_e83430_call(const Unk_e83430*, void*);
 
 // 0x7100f012a0

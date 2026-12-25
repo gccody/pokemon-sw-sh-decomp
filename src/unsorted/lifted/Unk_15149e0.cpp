@@ -256,7 +256,7 @@ void Unk_1514b70(void*);
 void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_1515020(void*, u64, u64);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_14e0450(void*, u32, bool);

@@ -65,7 +65,7 @@ struct Unk_1526270_S0 {
     u64 _0[0x8];
 };
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_14a9cf0(void*, u32, void*, u32, u32);
 void* Unk_8f3180(void*, void*);
 

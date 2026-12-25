@@ -217,7 +217,7 @@ extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_14ba7b0(void*, u64, u64, u32);
 u64 Unk_8f3180(void*, void*);
 void Unk_f4eb20(void*, u64, u64);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

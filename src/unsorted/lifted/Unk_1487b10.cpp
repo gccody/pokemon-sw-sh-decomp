@@ -1881,7 +1881,7 @@ Unk_14a0cf0_Local48 Unk_e7eb10(u64, u32);
 u64 Unk_e7f7c0_get(const Unk_e7f7c0*);
 u32 Unk_137b8b0_getField64(const Unk_137b8b0*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_14ac040(u64, u64, u64, u32);
+void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_e83430_call(const Unk_e83430*, void*);
@@ -2268,8 +2268,7 @@ void Unk_14a0cf0(void* a0) {
     Unk_67d450(reinterpret_cast<Unk_239a418*>(p1), reinterpret_cast<u64*>(&l0),
                reinterpret_cast<Unk_239a418*>(p5));
     l0.field_0 = reinterpret_cast<Unk_14a0cf0_Local48_0*>(0xa0085685dde6b228);
-    Unk_14ac040(reinterpret_cast<u64>(p4), reinterpret_cast<u64>(&l0), reinterpret_cast<u64>(p5),
-                0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p4), reinterpret_cast<const u64&>(l0), reinterpret_cast<Unk_239a418*>(p5), 0xa);
     l0.field_0 = reinterpret_cast<Unk_14a0cf0_Local48_0*>(0x33ff9cc3ec6b519b);
     Unk_67d450(reinterpret_cast<Unk_239a418*>(p1), reinterpret_cast<u64*>(&l0),
                reinterpret_cast<Unk_239a418*>(p5));

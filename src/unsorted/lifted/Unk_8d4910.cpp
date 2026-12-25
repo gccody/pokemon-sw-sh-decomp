@@ -359,7 +359,7 @@ Unk_8d4910_Local58_ Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 bool Unk_eb6530(void*);
 bool Unk_eb7830(void*);
 namespace nn {

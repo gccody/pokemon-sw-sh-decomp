@@ -1254,7 +1254,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1314a80(void*, u32, void*, u8, u8);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_13142b0(void*, u32, u32);
-void Unk_14ac040(u64, u64, u64, u32);
+void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 void Unk_67bfa0(void*);
 void Unk_67be60_call(Unk_67be60*, u64);
 Unk_14d4cf0_Return Unk_ee49b0(void*, bool);
@@ -1903,8 +1903,7 @@ void Unk_14d1930(void* a0, u64 a1) {
         v5 = 0xcbf29ce484222645;
     }
     *reinterpret_cast<u64*>(&l1) = v5;
-    Unk_14ac040(reinterpret_cast<u64>(p1), reinterpret_cast<u64>(&l1), reinterpret_cast<u64>(p0),
-                0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p1), reinterpret_cast<const u64&>(l1), reinterpret_cast<Unk_239a418*>(p0), 0xa);
     if (p0 == nullptr) {
         return;
     }

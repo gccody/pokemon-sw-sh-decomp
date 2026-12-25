@@ -985,7 +985,7 @@ extern u32 Unk_2771620;
 void Unk_14a73b0(void*, u32);
 void Unk_14a7460(void*, u32);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 inline void Unk_149eef0_Make(Unk_2444570* r1) {
     memset(r1, 0, 0xa0);
     new (r1) Unk_2444570();

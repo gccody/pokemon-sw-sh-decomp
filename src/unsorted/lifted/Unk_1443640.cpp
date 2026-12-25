@@ -159,7 +159,7 @@ struct Unk_23daca0 {
     Unk_23daca0() {}
 };
 void Unk_e83430_call(const Unk_e83430*, void*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 extern u8 Unk_1f354c0 __attribute__((visibility("hidden")));
 extern u64 Unk_27f0b08;
 

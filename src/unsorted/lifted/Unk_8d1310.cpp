@@ -454,7 +454,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 bool Unk_eb6530(void*);
 bool Unk_8e0730(Unk_8e0670_Owner*, u8);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);

@@ -276,7 +276,7 @@ Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 extern u8 Unk_1f354b8 __attribute__((visibility("hidden")));
 s16 Unk_1443df0_get(const Unk_1443df0*);
 s16 Unk_1443dd0_get(const Unk_1443dd0*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 extern u8 Unk_1f354c8 __attribute__((visibility("hidden")));
 extern u8 Unk_1f354b0 __attribute__((visibility("hidden")));
 void Unk_1443e10(void*, void*);

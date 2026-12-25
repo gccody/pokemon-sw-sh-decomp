@@ -82,7 +82,7 @@ void Unk_12fa580(void*, void*);
 void Unk_aae190(void*, u32, u32, u32);
 bool Unk_14ab2b0(u64, u64);
 void Unk_14ab0c0(u64, u64);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 
 // 0x7100aaf260
 void Unk_aaf260(void* a0, u32 a1, u32 a2, u32 a3) {
