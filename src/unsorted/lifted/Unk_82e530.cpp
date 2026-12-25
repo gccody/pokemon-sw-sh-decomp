@@ -51,7 +51,7 @@ struct Unk_82e530_S1 {
 u32 Unk_816460(u64, u32);
 void* Unk_82a9d0_getField18(const Unk_82a9d0*);
 bool Unk_82e790(void*, u32);
-void Unk_816680(void*, u32, u16, ...);
+void Unk_816680(void*, u16, u16, ...);
 bool Unk_82e900(void*, u32);
 bool Unk_82ea10(void*, u32, u32);
 void Unk_803c60_set(Unk_803c60*);

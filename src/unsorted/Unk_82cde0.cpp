@@ -24,6 +24,19 @@ struct Unk_82cde0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_82cde0_Self, field_b48, 0xb48);
 
+// 0x710082ccc0
+// The index of an item (their count if it isn't one of them).
+u32 Unk_82ccc0(void* a0, u64 a1) {
+    Unk_82cde0_Self* self = static_cast<Unk_82cde0_Self*>(a0);
+    const Unk_82cde0_Item* item = reinterpret_cast<const Unk_82cde0_Item*>(a1);
+    u64 count = self->field_b48;
+    for (u64 i = 0; i < count; ++i) {
+        if (&self->field_8[i] == item)
+            return i;
+    }
+    return self->field_b48;
+}
+
 // 0x710082cde0
 bool Unk_82cde0(u64 a0) {
     Unk_82cde0_Self* self = reinterpret_cast<Unk_82cde0_Self*>(a0);

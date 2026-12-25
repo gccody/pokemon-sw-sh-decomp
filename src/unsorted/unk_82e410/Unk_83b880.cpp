@@ -13,18 +13,6 @@ struct Unk_83b880_Arg {
     void* field_18;
     void* field_20;
 };
-struct Unk_83ba90_Arg {
-    void* field_0;
-    void* field_8;
-    u16 field_10;
-    s32 field_14;
-    u32 field_18;
-    const Unk_806e40_Arg* field_20;
-    const u32* field_28;
-};
-struct Unk_83ba90_Result {
-    u16 field_0;
-};
 inline u16 Unk_Call_83ba90(Unk_23acc98* self,
                            void* target,
                            const u32* move,

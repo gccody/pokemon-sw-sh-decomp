@@ -37,7 +37,7 @@ u32 Unk_7ffaf0_getField10(const Unk_7ffaf0*);
 bool Unk_84ec00(void*, void*, u32, u32, u8, bool);
 
 // 0x710084eb30
-bool Unk_84eb30(void* a0, void* a1, bool a2) {
+bool Unk_84eb30(void* a0, void* a1, u8 a2) {
     u8 r0 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(a1));
     Unk_84eb30_Local38 l0;
     l0.field_0 = r0;

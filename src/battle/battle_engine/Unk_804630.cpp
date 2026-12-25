@@ -1028,7 +1028,7 @@ bool Unk_80a6c0(Unk_804630_Flow* self,
 }
 
 // 0x710080a7e0
-u32 Unk_80a7e0(Unk_804630_Flow* self, const Unk_7ee6b0* poke) {
+u32 Unk_80a7e0(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u32 /*move*/) {
     Unk_7e94d0(self->field_10);
     Unk_7e9610(self->field_10, 3, Unk_7ee6b0_getField7d(poke));
     Unk_7e9680(self->field_10, 0x5f, 0);

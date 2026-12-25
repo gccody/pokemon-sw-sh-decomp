@@ -10,7 +10,7 @@ struct Unk_7f8df0_Self {
     u32 field_4 : 8, : 24;
 };
 PKMN_OFFSET_ASSERT(Unk_7f8df0_Self, field_0, 0x0);
-u32 Unk_7f9c70(u32, u8, u32, u32);
+u32 Unk_7f9c70(u32, u8, u8, u32);
 
 struct Unk_7f8df0_S {
     u32 field_0;

@@ -26,7 +26,7 @@ u8 Unk_7ca890_get(const Unk_7ca890* self);
 // Its byte, as this TU declares it (used unmasked).
 u32 Unk_7cb420(const Unk_7c2d80_Main* self, Unk_7ecc90_Con* con, u8 pokeId);
 // Returns what the function it calls returns.
-u8 Unk_7cb3b0_call(const Unk_7cb3b0* self, u32 value, u32 arg2);
+u8 Unk_7cb3b0_call(const Unk_7cb3b0* self, u8 value, u32 arg2);
 void Unk_7f8ce0_set(Unk_7f8ce0* self);
 void Unk_7f8cf0_set(Unk_7f8cf0* self, u32 value, u8 arg2);
 void Unk_7f8d00_set(Unk_7f8d00* self, const Unk_7f8d00_arg1* value);

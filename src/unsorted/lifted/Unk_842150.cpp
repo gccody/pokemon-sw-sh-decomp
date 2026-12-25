@@ -52,7 +52,7 @@ bool Unk_80d220(Unk_804630_Flow*, const Unk_7ee6b0*, const u32*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 void Unk_842c20(u64, void*, void*, void*, u8, void*, u32, u64, u64);
 void Unk_842920(u64, void*, void*, void*, u8, void*, u32, u64, u64);
-void Unk_8427b0(u64, void*, void*, void*, Unk_Tag, void*, u32, u64);
+void Unk_8427b0(u64, void*, void*, void*, Unk_Tag, void*, u8, u64);
 bool Unk_80cf50(Unk_804630_Flow*, const Unk_7ee6b0*, bool);
 u32 Unk_813270_getField4c(const Unk_813270*);
 void* Unk_813110(const Unk_813270*, u32);

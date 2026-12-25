@@ -31,7 +31,7 @@ void Unk_831c60(Unk_23ad0d8* self,
         Unk_85cfe0_Arg arg;
         arg.field_0 = Unk_7ee6b0_getField7d(poke);
         arg.field_4 = 3;
-        arg.field_8 = Unk_7ee6b0_getField7d(poke);
+        arg.field_8[0] = Unk_7ee6b0_getField7d(poke);
         arg.field_26 = 1;
         arg.field_2b = 0;
         Unk_819c80_Out out;

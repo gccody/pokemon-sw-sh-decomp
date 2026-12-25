@@ -14,7 +14,7 @@ struct Unk_819c80_Out {
 void Unk_82c6b0(void* self, Unk_819c80_Out* out, const void* in);
 
 inline void Unk_Add(Unk_85cfe0_Arg& arg, u8 pokeId) {
-    reinterpret_cast<u8*>(&arg)[arg.field_26 + 8] = pokeId;
+    arg.field_8[arg.field_26] = pokeId;
     ++arg.field_26;
 }
 

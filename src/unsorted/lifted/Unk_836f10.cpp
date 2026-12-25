@@ -21,7 +21,7 @@ void* Unk_82aa10_getField38(const Unk_82aa10*);
 u32 Unk_837060(void*, void*, u32, u64);
 
 // 0x7100836f10
-u32 Unk_836f10(void* a0, void* a1, void* a2, u32 a3, u64 a4, u32 a5, u8 a6) {
+u32 Unk_836f10(void* a0, void* a1, void* a2, u32 a3, u64 a4, u8 a5, u8 a6) {
     bool r0;
     bool r1;
     bool r2;

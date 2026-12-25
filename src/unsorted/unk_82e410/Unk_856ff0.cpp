@@ -74,7 +74,7 @@ bool Unk_859570(void* self, u8 pokeId, u32 condition, u32 message) {
     arg.field_28 = message;
     arg.field_4 = condition;
     arg.field_26 = 1;
-    arg.field_8 = pokeId;
+    arg.field_8[0] = pokeId;
     bool done = Unk_819c80(Unk_Flow(self), &arg);
     if (done)
         Unk_SetValue(self, 0x50, 1);

@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_Tag {};
 struct Unk_7ee6b0;
 struct Unk_811d90_Self;
 struct Unk_8286b0;
@@ -37,7 +38,7 @@ void* Unk_8286b0_getField520(const Unk_8286b0*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 
 // 0x710083bbf0
-void Unk_83bbf0(void* a0, void* a1, void* a2, void* a3, u64, u32 a5, u32 a6) {
+void Unk_83bbf0(void* a0, void* a1, void* a2, void* a3, Unk_Tag, u32 a5, u32 a6) {
     u32* p3_ = static_cast<u32*>(a3);
     void* l4;
     u32 l3;

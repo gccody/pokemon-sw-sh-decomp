@@ -660,8 +660,7 @@ struct Unk_85cfe0_Arg {
     u8 field_0;
     u8 _1[3];
     u32 field_4;
-    u8 field_8;
-    u8 field_9[0x1d];
+    u8 field_8[0x1e];  // field_26 of them
     u8 field_26;
     u8 _27;
     u16 field_28;
@@ -672,8 +671,7 @@ struct Unk_85cfe0_Arg {
     Unk_85cfe0_Arg()
         : field_0(0x1f),
           field_4(0x2d),
-          field_8(0),
-          field_9(),
+          field_8(),
           field_26(0),
           field_28(0),
           field_2a(0),
