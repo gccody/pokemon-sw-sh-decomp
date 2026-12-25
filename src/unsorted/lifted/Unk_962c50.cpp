@@ -409,7 +409,7 @@ struct Unk_962c50_Result1 {
 };
 PKMN_OFFSET_ASSERT(Unk_962c50_Result1, field_141, 0x141);
 Unk_239a418_Ref<void> Unk_e910e0(void*);
-void Unk_e46ba0(void*, u32);
+void Unk_e46ba0(void*, s32);
 void Unk_c5ac60(void*, u32, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
