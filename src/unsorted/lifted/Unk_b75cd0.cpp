@@ -1075,7 +1075,9 @@ struct Unk_b82d70_Self_10_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_b82d70_Self_10_8, field_48, 0x48);
 void Unk_5e2bc0(Unk_239a418*, void*);
-void Unk_b78ed0(void*, void*, u64, void*, u32);
+struct Unk_b79c10_Self;
+struct Unk_b79c10_Paths;
+void Unk_b78ed0(Unk_b79c10_Self*, Unk_b79c10_Paths*, void*, void*, u32);
 void* Unk_b790f0(void*);
 namespace nn {
 namespace os {
@@ -1262,7 +1264,9 @@ void Unk_b78e10(void* a0, u64 a1, u32 a2) {
     self->field_d4 = a2;
     void* p0 = Unk_24ba760->field_88;
     Unk_b78e10_Self_b0* p1 = self->field_b0;
-    Unk_b78ed0(p1, Unk_b790f0(self), self->field_98, p0, self->field_d4);
+    Unk_b78ed0(reinterpret_cast<Unk_b79c10_Self*>(p1),
+               reinterpret_cast<Unk_b79c10_Paths*>(Unk_b790f0(self)),
+               reinterpret_cast<void*>(self->field_98), p0, self->field_d4);
     for (;;) {
         Unk_b78e10_Self_b0* p2 = self->field_b0;
         Unk_b78e10_Self_b0_118* p3 = p2->field_118;

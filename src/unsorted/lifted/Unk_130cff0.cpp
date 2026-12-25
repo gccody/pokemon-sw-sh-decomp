@@ -387,7 +387,8 @@ struct Unk_131ef40_Self_2b0 {
 };
 PKMN_OFFSET_ASSERT(Unk_131ef40_Self_2b0, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_131ef40_Self_2b0, field_2f0, 0x2f0);
-void Unk_130fd30(void*, u32, u64, u64);
+struct Unk_130fd30_Self;
+void Unk_130fd30(Unk_130fd30_Self*, u32, void*, void*);
 Unk_130cff0_Local60 Unk_130dae0(const char*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
@@ -431,13 +432,13 @@ void Unk_e83930(Unk_23f4760*, const u64&, f32);
 // 0x710130cff0
 u64 Unk_130cff0(void* a0) {
     Unk_130cff0_Self* self = static_cast<Unk_130cff0_Self*>(a0);
-    Unk_130fd30(self->field_270, 0, reinterpret_cast<u64>(self->field_1b8), 0);
-    Unk_130fd30(self->field_3a0, 1, reinterpret_cast<u64>(self->field_1b8), 0);
-    Unk_130fd30(self->field_4d0, 2, reinterpret_cast<u64>(self->field_1b8), 0);
-    Unk_130fd30(self->field_600, 3, reinterpret_cast<u64>(self->field_1b8), 0);
-    Unk_130fd30(self->field_730, 4, reinterpret_cast<u64>(self->field_1b8), 0);
-    Unk_130fd30(self->field_860, 5, reinterpret_cast<u64>(self->field_1b8), 0);
-    Unk_130fd30(self->field_990, 6, reinterpret_cast<u64>(self->field_1b8), 0);
+    Unk_130fd30(reinterpret_cast<Unk_130fd30_Self*>(self->field_270), 0, self->field_1b8, nullptr);
+    Unk_130fd30(reinterpret_cast<Unk_130fd30_Self*>(self->field_3a0), 1, self->field_1b8, nullptr);
+    Unk_130fd30(reinterpret_cast<Unk_130fd30_Self*>(self->field_4d0), 2, self->field_1b8, nullptr);
+    Unk_130fd30(reinterpret_cast<Unk_130fd30_Self*>(self->field_600), 3, self->field_1b8, nullptr);
+    Unk_130fd30(reinterpret_cast<Unk_130fd30_Self*>(self->field_730), 4, self->field_1b8, nullptr);
+    Unk_130fd30(reinterpret_cast<Unk_130fd30_Self*>(self->field_860), 5, self->field_1b8, nullptr);
+    Unk_130fd30(reinterpret_cast<Unk_130fd30_Self*>(self->field_990), 6, self->field_1b8, nullptr);
     Unk_130cff0_Local60 l0 = Unk_130dae0("bin/font/font_data.prmb");
     void* p0 = self->field_1b8;
     void* p1 = Unk_24ba738;

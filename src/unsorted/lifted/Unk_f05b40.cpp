@@ -143,7 +143,8 @@ struct Unk_23f41d0 {
 void Unk_ea0fd0(u64, void*);
 Unk_f05b40_Local28 Unk_ee5100(void*, void*);
 Unk_f05b40_Self_80* Unk_f06560(void*, void*, void*);
-void Unk_f05f70(void*, void*);
+struct Unk_f05f70_Self;
+void Unk_f05f70(Unk_f05f70_Self*, void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x7100f05b40
@@ -217,7 +218,7 @@ u64 Unk_f05b40(void* a0) {
         self->field_80 = nullptr;
     }
     self->field_80 = r2;
-    Unk_f05f70(self, p12);
+    Unk_f05f70(reinterpret_cast<Unk_f05f70_Self*>(self), p12);
     Unk_f05b40_Self_78* p14 = l2;
     if (p14 == nullptr) {
         return 0;

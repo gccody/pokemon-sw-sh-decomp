@@ -18,7 +18,10 @@ class Unk_239a418_Ref<Unk_239a360> : public Unk_239a418_Ref<Unk_239a418> {};
 
 // What is known of the loaded object: its size and its data.
 struct Unk_5dd790_File : Unk_239a418 {
-    u8 _170[0x180 - sizeof(Unk_239a418)];
+    u8 _60[0x170 - sizeof(Unk_239a418)];
+    // Whether it has been loaded.
+    u8 field_170;
+    u8 _171[0xf];
     u64 field_180;
     u8 _188[0x8];
     const void* field_190;
@@ -38,12 +41,12 @@ extern void* Unk_24ba738;
 // it when either callable is set. The reference is to a class of its own:
 // with the type the callees take, clang makes the conversion once and picks
 // other registers (src/unsorted/Unk_ead240.cpp).
-template <class Holder>
+template <class T = Unk_2399fa8, class Holder>
 inline void Unk_5dd790_Load(Holder& holder,
                             const Unk_23f4660_Name& name,
                             void* heap,
                             void* arg = nullptr) {
-    holder.field_8 = Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 0, name, 0, heap, arg);
+    holder.field_8 = Unk_239a528_LoadNamed<T>(Unk_24ba738, 0, name, 0, heap, arg);
     Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(holder.field_8.m_ptr));
     if (file.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)
@@ -57,8 +60,9 @@ template <class T = Unk_2399fa8, class Holder>
 inline void Unk_5dd790_Request(Holder& holder,
                                const Unk_23f4660_Name& name,
                                void* heap,
-                               void* arg = nullptr) {
-    holder.field_8 = Unk_239a528_LoadNamed<T>(Unk_24ba738, 1, name, 0, heap, arg);
+                               void* arg = nullptr,
+                               u32 priority = 0) {
+    holder.field_8 = Unk_239a528_LoadNamed<T>(Unk_24ba738, 1, name, priority, heap, arg);
     Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(holder.field_8.m_ptr));
     if (file.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)
