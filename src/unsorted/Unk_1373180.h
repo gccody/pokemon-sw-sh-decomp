@@ -22,14 +22,14 @@ PKMN_SIZE_ASSERT(Unk_23a7aa8, 0xb8);
 
 // A job of the table.
 struct Unk_2432938_Job {
-    u8 field_0;  // its state
-    u8 field_1;
-    u8 field_2;
-    u64 field_8;   // when it reached state 2
-    u64 field_10;  // when it reached state 4 or 5
-    u8 field_18;
-    bool field_19;
-    u8 _1a[0x16];
+    u8 field_0 = 0;  // its state
+    u8 field_1 = 2;
+    u8 field_2 = 0;
+    u64 field_8 = 0;   // when it reached state 2
+    u64 field_10 = 0;  // when it reached state 4 or 5
+    u8 field_18 = 0;
+    bool field_19 = false;
+    u8 _1a[0x10] = {};
 };
 PKMN_OFFSET_ASSERT(Unk_2432938_Job, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_2432938_Job, field_10, 0x10);
@@ -64,6 +64,20 @@ struct Unk_13735a0_R {
 };
 PKMN_SIZE_ASSERT(Unk_13735a0_R, 0x538);
 
+// The counters, the seeds and a flag.
+struct Unk_2432938_Rest {
+    u32 field_0 = 0;
+    u32 field_4 = 0;
+    u32 field_8 = 0;
+    u64 field_10 = 0;
+    Unk_13735a0_R field_18 = {};
+    u8 field_550 = 0;
+    u8 _551[0x10] = {};
+};
+PKMN_OFFSET_ASSERT(Unk_2432938_Rest, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_2432938_Rest, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_2432938_Rest, field_550, 0x550);
+
 class Unk_2432938 : public Unk_2431de8 {
 public:
     ~Unk_2432938() override;
@@ -71,6 +85,7 @@ public:
     void vf8() override;
     void vf9() override;  // write the blocks and counters
 
+    void Unk_1372a20();  // clear the blocks, seed the lists and write them
     Unk_2432938_List* Unk_13736f0(s32 list);
     void Unk_1373710(s32 job, u8 value);
     void Unk_1373720(s32 job, u64 time);
@@ -97,16 +112,8 @@ public:
 
     Unk_1373320_R field_60;
     Unk_1373460_R field_1fb0;
-    u32 field_52bd0;
-    u32 field_52bd4;
-    u32 field_52bd8;
-    u64 field_52be0;
-    Unk_13735a0_R field_52be8;
-    u8 field_53120;
+    Unk_2432938_Rest field_52bd0;
 };
 PKMN_OFFSET_ASSERT(Unk_2432938, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_2432938, field_1fb0, 0x1fb0);
 PKMN_OFFSET_ASSERT(Unk_2432938, field_52bd0, 0x52bd0);
-PKMN_OFFSET_ASSERT(Unk_2432938, field_52be0, 0x52be0);
-PKMN_OFFSET_ASSERT(Unk_2432938, field_52be8, 0x52be8);
-PKMN_OFFSET_ASSERT(Unk_2432938, field_53120, 0x53120);

@@ -62,30 +62,30 @@ void Unk_2432938::vf9() {
         Unk_24ba4e0_Type* owner = Unk_24ba4e0;
         int which = 0;
         Unk_13471e0_Store* store = Unk_137e480(owner, which);
-        store->Unk_13456e0(Unk_1f34188, field_52be8, sizeof(field_52be8));
+        store->Unk_13456e0(Unk_1f34188, field_52bd0.field_18, sizeof(field_52bd0.field_18));
     }
     {
-        u32 value = field_52bd8;
+        u32 value = field_52bd0.field_8;
         const Unk_24329f0_Key& key = Unk_24329f0[0];
         Unk_1357700(Unk_137e480(Unk_24ba4e0, key.field_0), key.field_4, value);
     }
     {
-        u32 value = field_52bd0;
+        u32 value = field_52bd0.field_0;
         const Unk_24329f0_Key& key = Unk_24329f0[1];
         Unk_1357700(Unk_137e480(Unk_24ba4e0, key.field_0), key.field_4, value);
     }
     {
-        u32 value = field_52bd4;
+        u32 value = field_52bd0.field_4;
         const Unk_24329f0_Key& key = Unk_24329f0[2];
         Unk_1357700(Unk_137e480(Unk_24ba4e0, key.field_0), key.field_4, value);
     }
     {
-        u64 value = field_52be0;
+        u64 value = field_52bd0.field_10;
         const Unk_24329f0_Key& key = Unk_24329f0[3];
         Unk_1375830(Unk_137e480(Unk_24ba4e0, key.field_0), key.field_4, value);
     }
     {
-        u8 value = field_53120;
+        u8 value = field_52bd0.field_550;
         const Unk_24329f0_Key& key = Unk_24329f0[4];
         Unk_1375d90(Unk_137e480(Unk_24ba4e0, key.field_0), key.field_4, value);
     }
