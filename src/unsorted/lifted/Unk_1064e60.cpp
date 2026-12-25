@@ -193,7 +193,9 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_10685b0(void*, void*);
+struct Unk_10783c0_Parts;
+struct Unk_1067fa0_Parts;
+void Unk_10685b0(Unk_10783c0_Parts*, const Unk_1067fa0_Parts&);
 void Unk_10783c0_call(Unk_10783c0*);
 extern u32 Unk_2771620;
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -261,7 +263,8 @@ void Unk_10689c0(void* a0, void* a1, void*, void* a3, u64) {
             *reinterpret_cast<Unk_Block<0x4c>*>(p0->field_b8);
         p3_->field_190 = true;
     }
-    Unk_10685b0(p2, p0);
+    Unk_10685b0(static_cast<Unk_10783c0_Parts*>(static_cast<void*>(p2)),
+                *static_cast<const Unk_1067fa0_Parts*>(static_cast<const void*>(p0)));
     Unk_10783c0_call(reinterpret_cast<Unk_10783c0*>(p3_));
     --r0->field_80;
 }

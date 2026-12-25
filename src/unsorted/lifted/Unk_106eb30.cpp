@@ -3,10 +3,11 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_10783c0.h"
+
 // 0x710106eb30
-bool Unk_106eb30(void* a0) {
-    u8* self = static_cast<u8*>(a0);
-    u8 v0 = *self;
+bool Unk_106eb30(const Unk_106e890_Value& value) {
+    const u8 v0 = value.field_0;
     if (static_cast<u32>(v0 - 0x11) < 0xa) {
         return true;
     }

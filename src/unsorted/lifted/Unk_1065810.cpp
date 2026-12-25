@@ -329,9 +329,11 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_1066ef0(void*, void*);
+struct Unk_10783c0_Parts;
+struct Unk_1066860_Parts;
+void Unk_1066ef0(Unk_10783c0_Parts*, const Unk_1066860_Parts&);
 void Unk_10783c0_call(Unk_10783c0*);
-void Unk_106a930(void*, void*);
+void Unk_106a930(Unk_10783c0_Parts*, const Unk_10783c0_Parts&);
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -474,7 +476,8 @@ void Unk_1067320(void* a0, void* a1, void*, void* a3, u64) {
         memcpy(p3_->field_f0, reinterpret_cast<const void*>(p0->field_d0), 0xa0);
         p3_->field_e0 = true;
     }
-    Unk_1066ef0(p2, p0);
+    Unk_1066ef0(static_cast<Unk_10783c0_Parts*>(static_cast<void*>(p2)),
+                *static_cast<const Unk_1066860_Parts*>(static_cast<const void*>(p0)));
     Unk_10783c0_call(reinterpret_cast<Unk_10783c0*>(p3_));
 }
 
@@ -514,6 +517,7 @@ void Unk_106ade0(void* a0, void* a1, void*, void* a3, u64) {
         memcpy(p3_->field_f0, reinterpret_cast<const void*>(p0->field_e0), 0xa0);
         p3_->field_e0 = true;
     }
-    Unk_106a930(p2, p0);
+    Unk_106a930(static_cast<Unk_10783c0_Parts*>(static_cast<void*>(p2)),
+                *static_cast<const Unk_10783c0_Parts*>(static_cast<const void*>(p0)));
     Unk_10783c0_call(reinterpret_cast<Unk_10783c0*>(p3_));
 }
