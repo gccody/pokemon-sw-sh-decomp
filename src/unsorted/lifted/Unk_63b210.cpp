@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 #include <algorithm>
+#include <new>
 #include <vector>
 
 namespace std {
@@ -53,10 +54,6 @@ template <u32 Size>
 struct Unk_Item {
     u64 _0[Size / 8];
 };
-template <u32 N>
-struct Unk_Stride {
-    u8 _0[N];
-};
 struct Unk_VectorErrors : std::__1::__vector_base_common<true> {
     using std::__1::__vector_base_common<true>::__throw_length_error;
     using std::__1::__vector_base_common<true>::__throw_out_of_range;
@@ -77,8 +74,12 @@ struct Unk_63b210_S0;
 struct Unk_63b210_S1 {
     u64 _0[0x3f];
 };
-void Unk_5fc9d0(void*, void*, u32, u32, void*);
-void Unk_611740(void*, void*);
+struct Unk_5cf0f0_Name;
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields(const Unk_611bd0_Fields&, u32, u32, const Unk_5cf0f0_Name&);
+    Unk_611bd0_Fields& operator=(Unk_611bd0_Fields&&);
+    u64 _0[0x3e];
+};
 void Unk_682dd0(void*);
 
 // 0x710063b210
@@ -102,8 +103,9 @@ void Unk_63b210(void* a0, void* a1, void* a2) {
         if (v2 >= 3) {
             abort();
         }
-        Unk_5fc9d0(reinterpret_cast<Unk_Stride<0x1f0>*>(self->field_20) + v2, p2, 4,
-                   static_cast<u32>(v1), p3);
+        new (reinterpret_cast<Unk_611bd0_Fields*>(self->field_20) + v2)
+            Unk_611bd0_Fields(*static_cast<Unk_611bd0_Fields*>(p2), 4, static_cast<u32>(v1),
+                              *reinterpret_cast<Unk_5cf0f0_Name*>(p3));
         u64 v3 = self->field_5f0;
         self->field_5f0 = v3 + 1;
         v1 = v3 + 1;
@@ -114,7 +116,9 @@ void Unk_63b210(void* a0, void* a1, void* a2) {
              ->at(static_cast<u64>(*p2_)));
     s32 v4 = *p1_;
     Unk_63b210_S1 l0;
-    Unk_5fc9d0(&l0, p4, 4, v4, &Unk_8a9570_Name::Default());
-    Unk_611740(reinterpret_cast<Unk_Stride<0x1f0>*>(q0) + *p1_, &l0);
+    new (&l0) Unk_611bd0_Fields(*reinterpret_cast<Unk_611bd0_Fields*>(p4), 4, v4,
+                                *reinterpret_cast<Unk_5cf0f0_Name*>(&Unk_8a9570_Name::Default()));
+    reinterpret_cast<Unk_611bd0_Fields*>(q0)[*p1_] =
+        static_cast<Unk_611bd0_Fields&&>(*reinterpret_cast<Unk_611bd0_Fields*>(&l0));
     Unk_682dd0(&l0);
 }
