@@ -160,16 +160,32 @@ PKMN_OFFSET_ASSERT(Unk_133ab30_Panel, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_133ab30_Panel, field_e8, 0xe8);
 
 // Set a text of the panel's: the pane's name, the text's buffer and what it says.
-inline void Unk_SetSpecies(Unk_133ab30_View* view, const u64& key, Unk_239a418_Ref2<Unk_239a418> message, u64* buffer, u32 value) {
+inline void Unk_SetSpecies(Unk_133ab30_View* view,
+                           const u64& key,
+                           Unk_239a418_Ref2<Unk_239a418> message,
+                           u64* buffer,
+                           u32 value) {
     Unk_fb6890(view, reinterpret_cast<u64>(&key), &message, buffer, 0, value);
 }
-inline void Unk_SetAbility(Unk_133ab30_View* view, const u64& key, Unk_239a418_Ref2<Unk_239a418> message, u64* buffer, u32 value) {
+inline void Unk_SetAbility(Unk_133ab30_View* view,
+                           const u64& key,
+                           Unk_239a418_Ref2<Unk_239a418> message,
+                           u64* buffer,
+                           u32 value) {
     Unk_133b3a0(view, reinterpret_cast<u64>(&key), &message, buffer, 0, value);
 }
-inline void Unk_SetNature(Unk_133ab30_View* view, const u64& key, Unk_239a418_Ref2<Unk_239a418> message, u64* buffer, u32 value) {
+inline void Unk_SetNature(Unk_133ab30_View* view,
+                          const u64& key,
+                          Unk_239a418_Ref2<Unk_239a418> message,
+                          u64* buffer,
+                          u32 value) {
     Unk_133b4c0(view, reinterpret_cast<u64>(&key), &message, buffer, 0, value);
 }
-inline void Unk_SetItem(Unk_133ab30_View* view, const u64& key, Unk_239a418_Ref2<Unk_239a418> message, u64* buffer, u32 value) {
+inline void Unk_SetItem(Unk_133ab30_View* view,
+                        const u64& key,
+                        Unk_239a418_Ref2<Unk_239a418> message,
+                        u64* buffer,
+                        u32 value) {
     Unk_8d8330(view, reinterpret_cast<u64>(&key), &message, buffer, 0, value, 1);
 }
 
@@ -180,7 +196,8 @@ void Unk_133ab30(void* a0, void* a1) {
     if (self->field_98.m_ptr == nullptr)
         nn::diag::detail::AbortImpl("", "", "", 0);
     Unk_133ab30_View* view = self->field_10;
-    bool visible = pokemon.m_ptr != nullptr && !Unk_762d50_call(reinterpret_cast<Unk_762d50*>(pokemon.m_ptr));
+    bool visible =
+        pokemon.m_ptr != nullptr && !Unk_762d50_call(reinterpret_cast<Unk_762d50*>(pokemon.m_ptr));
     self->field_c8->field_58_0 = visible;
     if (!visible)
         return;
@@ -191,30 +208,41 @@ void Unk_133ab30(void* a0, void* a1) {
         Unk_ShowItem(self->field_90, item, Unk_242be70_Callable());
     u8 type = Unk_768f00(pokemon.m_ptr);
     u8 type2 = Unk_768fa0(pokemon.m_ptr);
-    Unk_14d6920(Unk_239a418_Ref2<Unk_239a418>(view->field_438).m_ptr, type, 1, self->field_d0, 0, 0);
+    Unk_14d6920(Unk_239a418_Ref2<Unk_239a418>(view->field_438).m_ptr, type, 1, self->field_d0, 0,
+                0);
     self->field_d8->field_58_0 = type != type2;
     if (type != type2)
-        Unk_14d6920(Unk_239a418_Ref2<Unk_239a418>(view->field_438).m_ptr, type2, 1, self->field_d8, 0, 0);
+        Unk_14d6920(Unk_239a418_Ref2<Unk_239a418>(view->field_438).m_ptr, type2, 1, self->field_d8,
+                    0, 0);
     Unk_SetSpecies(view, self->field_20.Pane("T_rental_poke_00"),
-               Unk_239a418_Ref2<Unk_239a418>(self->field_98), &self->field_a0,
-               Unk_762930_call(reinterpret_cast<Unk_762930*>(pokemon.m_ptr)));
+                   Unk_239a418_Ref2<Unk_239a418>(self->field_98), &self->field_a0,
+                   Unk_762930_call(reinterpret_cast<Unk_762930*>(pokemon.m_ptr)));
     u32 gender;
-    Unk_e83930(reinterpret_cast<Unk_23f4760*>(view), self->field_20.Anime("L_rental_icon_01_switch"),
-               (gender = Unk_7670a0_call(reinterpret_cast<Unk_7670a0*>(Unk_239a418_Ref2<Unk_239a418>(pokemon).m_ptr))) == 0 ? 0.0f : gender == 1 ? 1.0f : 2.0f);
+    Unk_e83930(
+        reinterpret_cast<Unk_23f4760*>(view), self->field_20.Anime("L_rental_icon_01_switch"),
+        (gender = Unk_7670a0_call(
+             reinterpret_cast<Unk_7670a0*>(Unk_239a418_Ref2<Unk_239a418>(pokemon).m_ptr))) == 0
+            ? 0.0f
+        : gender == 1 ? 1.0f
+                      : 2.0f);
     Unk_SetAbility(view, self->field_20.Pane("T_rental_poke_01"),
-                Unk_239a418_Ref2<Unk_239a418>(self->field_98), &self->field_a8,
-                Unk_764b40(pokemon.m_ptr));
+                   Unk_239a418_Ref2<Unk_239a418>(self->field_98), &self->field_a8,
+                   Unk_764b40(pokemon.m_ptr));
     Unk_SetNature(view, self->field_20.Pane("T_rental_poke_02"),
-                Unk_239a418_Ref2<Unk_239a418>(self->field_98), &self->field_b0,
-                Unk_767160_call(reinterpret_cast<Unk_767160*>(pokemon.m_ptr)));
+                  Unk_239a418_Ref2<Unk_239a418>(self->field_98), &self->field_b0,
+                  Unk_767160_call(reinterpret_cast<Unk_767160*>(pokemon.m_ptr)));
     u64 key = self->field_20.Pane("T_rental_poke_03");
     Unk_14aad40(view->field_1b0, key)->field_58_0 = item != 0;
     if (item != 0)
-        Unk_SetItem(view, key, Unk_239a418_Ref2<Unk_239a418>(self->field_98),
-                   &self->field_b8, Unk_762d70_call(reinterpret_cast<Unk_762d70*>(pokemon.m_ptr)));
-    Unk_13398e0(&self->field_e8[0], Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 0));
-    Unk_13398e0(&self->field_e8[1], Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 1));
-    Unk_13398e0(&self->field_e8[2], Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 2));
-    Unk_13398e0(&self->field_e8[3], Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 3));
+        Unk_SetItem(view, key, Unk_239a418_Ref2<Unk_239a418>(self->field_98), &self->field_b8,
+                    Unk_762d70_call(reinterpret_cast<Unk_762d70*>(pokemon.m_ptr)));
+    Unk_13398e0(&self->field_e8[0],
+                Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 0));
+    Unk_13398e0(&self->field_e8[1],
+                Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 1));
+    Unk_13398e0(&self->field_e8[2],
+                Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 2));
+    Unk_13398e0(&self->field_e8[3],
+                Unk_765dd0_call(reinterpret_cast<Unk_765dd0*>(pokemon.m_ptr), 3));
     Unk_e83c60(reinterpret_cast<u64>(view), self->field_e0);
 }
