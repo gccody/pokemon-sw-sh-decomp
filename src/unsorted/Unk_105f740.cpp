@@ -86,3 +86,26 @@ Unk_105fbf0_Return Unk_105fbf0(void* a0) {
     }
     return Unk_105fbf0_Return(nullptr);
 }
+
+struct Unk_1052ca0_Self {
+    u8 _0[0x128];
+    u64 field_128;
+    u64 field_130;
+    Unk_10786c0_Optional<Unk_105f740_Entry> field_138[8];
+};
+PKMN_OFFSET_ASSERT(Unk_1052ca0_Self, field_128, 0x128);
+PKMN_OFFSET_ASSERT(Unk_1052ca0_Self, field_138, 0x138);
+Unk_105fbf0_Return Unk_105fd40(u64, u64);
+
+// A peer's entry: of its own eight, or of the object it asks.
+// 0x7101052ca0
+Unk_105fbf0_Return Unk_1052ca0(void* a0, u64 peer) {
+    Unk_1052ca0_Self* self = static_cast<Unk_1052ca0_Self*>(a0);
+    for (auto& entry : self->field_138) {
+        if (entry.m_engaged && entry.m_value.field_28 == peer)
+            return Unk_105fbf0_Return(&entry.m_value);
+    }
+    if (self->field_128 != 0)
+        return Unk_105fd40(self->field_128, peer);
+    return Unk_105fbf0_Return(nullptr);
+}

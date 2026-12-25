@@ -201,7 +201,10 @@ struct Unk_23d9978 {
     Unk_23d9978() {}
 };
 extern u32 Unk_2771620;
-void Unk_13a4980(void*);
+struct Unk_13a4f20 {
+    Unk_13a4f20();
+    u64 _0[0x87];
+};
 void Unk_7c2da0_set(Unk_7c2da0*);
 Unk_65f110_Result* Unk_65f110();
 namespace nn {
@@ -244,7 +247,7 @@ inline Unk_236d378::Unk_236d378() {
 
 // 0x7100c1b060
 Unk_23d9910::Unk_23d9910(void* a0) : Unk_236d378() {
-    Unk_13a4980(field_58);
+    ::new (static_cast<void*>(field_58)) Unk_13a4f20();
     field_4a8 = 0;
     field_490 = 0xcbf29ce484222645;
     field_498 = "";

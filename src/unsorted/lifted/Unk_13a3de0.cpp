@@ -309,7 +309,10 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_13a4980(void*);
+struct Unk_13a4f20 {
+    Unk_13a4f20();
+    u64 _0[0x87];
+};
 extern u32 Unk_2771620;
 bool Unk_c1b2c0(Unk_c1b030*);
 void Unk_c1bcb0_call(Unk_c1bcb0*);
@@ -318,7 +321,7 @@ bool Unk_c1bd10(Unk_c1b030*);
 inline void Unk_13a5650_Make(Unk_23f4e40* r1) {
     new (r1) Unk_23f4e40();
     new (r1) Unk_2433de0;
-    Unk_13a4980(r1->field_88);
+    ::new (static_cast<void*>(r1->field_88)) Unk_13a4f20();
     r1->field_4d0 = 0;
     r1->field_4c8 = 0;
     r1->field_4c0 = 0;

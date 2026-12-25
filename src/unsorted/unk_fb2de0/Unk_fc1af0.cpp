@@ -36,3 +36,6 @@ static_assert(__builtin_offsetof(Unk_2402e98, field_460) == 0x460, "Unk_2402e98:
 
 // 0x7100fc1af0, its D0 and thunks for +0x48 and +0x50
 Unk_2402e98::~Unk_2402e98() {}
+
+// 0x7100fc22f0
+Unk_13a4f20& Unk_13a4f20::operator=(Unk_13a4f20&& other) = default;

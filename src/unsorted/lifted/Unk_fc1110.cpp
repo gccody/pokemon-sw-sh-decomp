@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <stdlib.h>
 #include <types.h>
+#include <new>
 
 namespace nn {
 namespace os {
@@ -170,7 +171,10 @@ struct Unk_fc1110_Self_78 {
 };
 PKMN_OFFSET_ASSERT(Unk_fc1110_Self_78, field_48, 0x48);
 void Unk_fc1fc0(void*, void*);
-void Unk_13a4980(void*);
+struct Unk_13a4f20 {
+    Unk_13a4f20();
+    u64 _0[0x87];
+};
 void Unk_fc12e0(void*);
 namespace nn {
 namespace os {
@@ -190,7 +194,7 @@ Unk_2402e98::Unk_2402e98(void* a0) : Unk_23f4e40() {
     u64 v1 = p1_->field_3c8;
     field_458 = p1_->field_3d0;
     field_450 = v1;
-    Unk_13a4980(field_460);
+    ::new (static_cast<void*>(field_460)) Unk_13a4f20();
     field_8a8 = 0;
     field_8a0 = nullptr;
     field_898 = 0;

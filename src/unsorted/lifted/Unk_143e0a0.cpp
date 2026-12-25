@@ -163,7 +163,10 @@ u64 GetCurrentThread();
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_7c2da0_set(Unk_7c2da0*);
-void Unk_13a4980(void*);
+struct Unk_13a4f20 {
+    Unk_13a4f20();
+    u64 _0[0x87];
+};
 void Unk_143e240(void*);
 extern Unk_2777f60_Data Unk_2777f60;
 extern Unk_143e0a0_Self_88* Unk_27f0a98;
@@ -202,7 +205,7 @@ Unk_243ba30::Unk_243ba30() : Unk_23f5318() {
     Unk_27f0a98 = reinterpret_cast<Unk_143e0a0_Self_88*>(field_88);
     field_b0 = nullptr;
     Unk_7c2da0_set(reinterpret_cast<Unk_7c2da0*>(field_b8));
-    Unk_13a4980(field_c8);
+    ::new (static_cast<void*>(field_c8)) Unk_13a4f20();
     field_500 = 0;
     field_508 = 0;
     Unk_143e0a0_Self_8* p0 = field_8;

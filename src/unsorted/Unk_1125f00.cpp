@@ -4,13 +4,13 @@
 #include <utility>
 #include "unsorted/Unk_23f43c8.h"
 #include "unsorted/Unk_2771620.h"
-void Unk_13a4980(void*);
-// What Unk_13a4980 constructs.
-struct Unk_13a4980_Object {
-    Unk_13a4980_Object() { Unk_13a4980(this); }
+// What a menu's Pokemon are described with (src/unsorted/unk_133d350/Unk_13a4f20.h).
+class Unk_13a4f20 {
+public:
+    Unk_13a4f20();
     u64 _0[0x87];
 };
-static_assert(sizeof(Unk_13a4980_Object) == 0x438, "Unk_13a4980_Object");
+static_assert(sizeof(Unk_13a4f20) == 0x438, "Unk_13a4f20");
 class alignas(16) Unk_24241b8_Parent : public Unk_23f43c8 {
 public:
     using Unk_23f43c8::Unk_23f43c8;
@@ -42,7 +42,7 @@ public:
     virtual void vf19() override;
     virtual void vf20() override;
     virtual void vf21() override;
-    Unk_13a4980_Object field_78;
+    Unk_13a4f20 field_78;
     u64 field_4b0 = 0;
     u32 field_4b8 = 0;
     u16 field_4bc = 0x100;
