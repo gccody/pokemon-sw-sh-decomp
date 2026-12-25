@@ -6,7 +6,6 @@
 
 extern "C" {
 void* curl_easy_init();
-int curl_easy_setopt(void* handle, int option, ...);
 }
 
 namespace nn {
@@ -63,6 +62,11 @@ struct Unk_162af60_Arg {
     u64 field_0[8];
 };
 u32 Unk_162af60(void* self, void* a1, u64 a2);
+
+// 0x7101629440: sends the request.
+bool Unk_1629440(void* self);
+// 0x71016296f0: starts with what came after the response.
+u32 Unk_16296f0(void* self, const void* data, u64 size);
 
 extern u32 Unk_24533e8;  // the threads' priority
 extern s32 Unk_24533ec;  // and core
@@ -151,4 +155,82 @@ bool Unk_1628e50_Self::Unk_1628e50(const Unk_1628a10_Options* options) {
     curl_easy_setopt(curl, 20148, Unk_162a700_update);  // CURLOPT_SOCKOPTFUNCTION
     m_curl = curl;
     return true;
+}
+
+// 0x7101629090: up to five servers, each telling the next.
+void Unk_1628a10_Self::Unk_1629090(void*) {
+    for (int i = 0; i < 5; ++i) {
+        if (!field_58->Unk_Connect(field_8)) {
+            break;
+        }
+        if (!Unk_1629440(this)) {
+            break;
+        }
+        char rest[0x1000];
+        memset(rest, 0, sizeof(rest));
+        u64 size = 0;
+        if (Unk_1629530(rest, sizeof(rest), &size)) {
+            Unk_16296f0(this, rest, size);
+            return;
+        }
+        char* url = field_60->field_34;
+        if (strcmp(url, "") == 0) {
+            break;
+        }
+        Unk_15bcba0(&field_8, url);
+        field_60->Unk_Clear();
+    }
+    field_d9 = true;
+    field_0 = 3;
+}
+
+// 0x71015b8e10: sleeps.
+void Unk_15b8e10(u32 milliseconds);
+
+// Compares `n` characters at most (n isn't 0).
+static inline int Unk_Compare(const char* a, const char* b, size_t n) {
+    char x = *a;
+    char y = *b;
+    while (x && --n && y && x == y) {
+        x = *++a;
+        y = *++b;
+    }
+    return x - y;
+}
+// Where `what` starts in the text, or -1.
+static inline s64 Unk_Find(const char* text, const char* what, size_t length, size_t max) {
+    for (size_t i = 0; text[i] != 0 && i < max; ++i) {
+        if (Unk_Compare(text + i, what, length) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// 0x7101629530: up to the empty line, waiting for five seconds at most.
+bool Unk_1628a10_Self::Unk_1629530(char* rest, u64 capacity, u64* size) {
+    u32 waited = 0;
+    u64 length = 0;
+    u64 read = 0;
+    char text[0x1001];
+    for (;;) {
+        int result = field_58->Unk_Receive(text + length, 0x1000 - length, &read);
+        if (result == 0) {
+            if (read == 0) {
+                return false;
+            }
+            length += read;
+            text[length] = '\0';
+            if (Unk_Find(text, "\r\n\r\n", 4, static_cast<size_t>(-1)) >= 0) {
+                return field_60->Unk_16299b0(text, strnlen(text, 0x1000), rest, capacity, size);
+            }
+        } else if (result != 81) {
+            return false;
+        }
+        if (waited >= 5000) {
+            return false;
+        }
+        Unk_15b8e10(16);
+        waited += 16;
+    }
 }
