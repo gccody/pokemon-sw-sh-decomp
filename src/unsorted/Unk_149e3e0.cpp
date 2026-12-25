@@ -1,6 +1,9 @@
 // Scope: common
 #include <types.h>
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_149e3e0_S4 {
     u64 _0[0xb];
     u8 field_58;
@@ -8,7 +11,12 @@ struct Unk_149e3e0_S4 {
 PKMN_OFFSET_ASSERT(Unk_149e3e0_S4, field_58, 0x58);
 struct Unk_149e3e0_S5 {
     u64 _0[0xb];
-    union { u8 field_58; struct { u8 field_58_0 : 1, : 7; }; };
+    union {
+        u8 field_58;
+        struct {
+            u8 field_58_0 : 1, : 7;
+        };
+    };
 };
 struct Unk_149e3e0_Self {
     u64 _0[0x120];
@@ -65,7 +73,8 @@ void Unk_149e3e0(Unk_149e3e0_Self* a0, u32 a1, u64, u32 a3) {
     void* p2 = p1->field_e0;
     u32 v1 = static_cast<Unk_149e3e0_S2*>(p2)[a1].field_0;
     void* p4 = a0->field_908;
-    Unk_149e3e0_S3* p3 = reinterpret_cast<Unk_149e3e0_S3*>(reinterpret_cast<Unk_Stride<0x8>*>(a0) + a3);
+    Unk_149e3e0_S3* p3 =
+        reinterpret_cast<Unk_149e3e0_S3*>(reinterpret_cast<Unk_Stride<0x8>*>(a0) + a3);
     void* p5;
     p5 = p3->field_9d8;
     Unk_1498f60(p4, v0 == 0 ? 0 : v0 != 1 ? 2 : 1, v1, p5, 0);
