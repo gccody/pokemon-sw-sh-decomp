@@ -239,3 +239,11 @@ void Unk_ddb2e0(void* a0) {
     }
     p0->field_68->field_755 = 1;
 }
+
+void Unk_dcfc30(void*);
+
+// 0x7100dcd660
+void Unk_dcd660() {
+    if (Unk_dcaa80().m_ptr != nullptr)
+        Unk_dcfc30(reinterpret_cast<u8*>(Unk_dcaa80().m_ptr->field_68) + 0x420);
+}
