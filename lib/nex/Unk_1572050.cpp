@@ -148,9 +148,11 @@ PKMN_OFFSET_ASSERT(Unk_15b6dc0_Result, field_370, 0x370);
 struct nn::nex::ProtocolCallContext {
     ProtocolCallContext(nn::nex::RefCountedObject*);
 };
-struct Unk_244c558 {
-    Unk_244c558();
+namespace nn { namespace nex {
+struct DataStorePreparePostParamV1 {
+    DataStorePreparePostParamV1();
 };
+} }
 struct Unk_1572050_Arg1 {
     u64 _0[0x3];
     u32 field_18;
@@ -286,7 +288,7 @@ bool Unk_1572050(void* a0, void* a1, u64 a2, u64 a3, u64 a4, u64 a5, bool a6) {
         new (r0) Unk_244ba68();
         nn::nex::ProtocolCallContext* p0 = reinterpret_cast<nn::nex::ProtocolCallContext*>(r0->field_f8);
         new (p0) nn::nex::ProtocolCallContext(nullptr);
-        new (reinterpret_cast<Unk_244c558*>(r0->field_1b8)) Unk_244c558();
+        new (reinterpret_cast<nn::nex::DataStorePreparePostParamV1*>(r0->field_1b8)) nn::nex::DataStorePreparePostParamV1();
         r0->field_2c0 = 0;
         r0->field_2d0 = false;
         new (reinterpret_cast<u8*>(r0) + 0x2d8) Unk_23a2630;

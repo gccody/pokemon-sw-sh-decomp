@@ -57,8 +57,15 @@ class qBuffer : public RefCountedObject {
 public:
     virtual ~qBuffer();
 
+    bool Unk_IsEmpty() const { return field_20 == field_18; }
+    s32 Unk_GetSize() const {
+        return Unk_IsEmpty() ? 0 : static_cast<s32>(field_20 - field_18);
+    }
+
     u8* m_data;
-    u8 _18[0x20];
+    u8* field_18;  // the bytes, up to field_20
+    u8* field_20;
+    u8 _28[0x10];
 };
 PKMN_SIZE_ASSERT(qBuffer, 0x38);
 
