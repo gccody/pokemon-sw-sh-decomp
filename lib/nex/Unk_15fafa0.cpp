@@ -3,6 +3,10 @@
 // NEX: how a connection starts, ends and sends a packet.
 #include "Unk_2451a60.h"
 
+#include <map>
+#include <set>
+
+#include <nn/nex/MemAllocator.h>
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/PseudoGlobalVariable.h>
 #include <nn/nex/Unk_15bbc10.h>
@@ -100,9 +104,26 @@ struct Unk_15fafa0_Payload {
     u8 field_30;
 };
 
+// The packets that wait to be sent again, also by when that is.
+struct Unk_15fa9f0_Self {
+    typedef std::set<Unk_2451a60*, std::less<Unk_2451a60*>, nn::nex::MemAllocator<Unk_2451a60*>> Set;
+    typedef std::multimap<u64, Unk_2451a60*, std::less<u64>, nn::nex::MemAllocator<std::pair<const u64, Unk_2451a60*>>> Map;
+
+    void Unk_15fa9f0(Unk_2451a60* packet);
+
+    u64 field_0;
+    Set field_8;
+    Map field_20;
+    bool field_38;
+};
+PKMN_OFFSET_ASSERT(Unk_15fa9f0_Self, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_15fa9f0_Self, field_38, 0x38);
+
 struct Unk_15fafa0_Transport {
     u64 field_0;
     u32 field_8;
+    u8 _c[0x34];
+    Unk_15fa9f0_Self field_40;
 };
 
 struct Unk_15fc6f0_Packet;
@@ -327,7 +348,6 @@ inline void Unk_SetTimer(Unk_2451b78* timer, T ms) {
 }
 
 bool Unk_15fa390(void* self);
-void Unk_15fa9f0(void* self, Unk_2451a60* packet);
 Unk_15bbc10 Unk_15fafa0(void* self, Unk_2451a60* packet);
 
 // 0x71015f7600
@@ -341,7 +361,7 @@ void Unk_15f7600(void* self_) {
     } else {
         self->field_f8->field_1f0->Unk_Set8(1000);
     }
-    Unk_15fa9f0(reinterpret_cast<u8*>(self->field_8) + 0x40, self->field_f8);
+    self->field_8->field_40.Unk_15fa9f0(self->field_f8);
 }
 
 // 0x71015f9430
@@ -395,7 +415,7 @@ Unk_15bbc10 Unk_15fafa0_Self::Unk_15f9cf0(Unk_15f9430_Callback::Function functio
         Unk_SetTimer(timer, timeout);
     }
     timer->field_8 = 0x10;
-    Unk_15fa9f0(reinterpret_cast<u8*>(field_8) + 0x40, packet);
+    field_8->field_40.Unk_15fa9f0(packet);
     Unk_15bbc10 result = Unk_15fafa0(this, packet);
     bool failed = result == false;
     packet->Release();
@@ -594,4 +614,28 @@ void Unk_15fafa0_Self::Unk_15fdf50(Unk_2451a60* packet) {
         }
     }
     answer->Release();
+}
+
+// 0x71015fa9f0
+void Unk_15fa9f0_Self::Unk_15fa9f0(Unk_2451a60* packet) {
+    Unk_ScopedCoreLock lock;
+    if (field_38 && packet->Unk_Type() <= 3 && packet->Unk_Type() != 2) {
+        packet->field_1f0->field_8 = 1;
+        packet->field_1f0->field_18 = 1;
+    }
+    Unk_2451b78* timer = packet->field_1f0;
+    timer->field_10 = Unk_Plus(Unk_Now(), timer->field_8);
+    packet->AddRef();
+    if (field_8.find(packet) != field_8.end()) {
+        for (Map::iterator it = field_20.begin(); it != field_20.end(); ++it) {
+            if (it->second == packet) {
+                field_20.erase(it);
+                field_8.erase(packet);
+                packet->Release();
+                break;
+            }
+        }
+    }
+    field_8.insert(packet);
+    field_20.insert(std::pair<const u64, Unk_2451a60*>(packet->field_1f0->field_10, packet));
 }

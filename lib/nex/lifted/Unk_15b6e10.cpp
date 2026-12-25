@@ -10,9 +10,6 @@ namespace nn { namespace nex { struct String; } }
 namespace nn { namespace os { struct MutexType; } }
 namespace nn { namespace os { struct ThreadType; } }
 struct Unk_15b6e10_Self;
-struct Unk_244edc8 {
-    ~Unk_244edc8();
-};
 struct Unk_15b7050_Self {
     u64 _0[0x8];
     u64 field_40;
@@ -243,18 +240,6 @@ PKMN_OFFSET_ASSERT(Unk_15c0c80_Self_8, field_8, 0x8);
 struct Unk_15c0c80_Self_10;
 struct Unk_15c0c80_Self_8_0_m8;
 struct Unk_15c0c80_Self_8_0;
-struct Unk_244f5b8 {
-    ~Unk_244f5b8();
-};
-struct Unk_244f608 {
-    ~Unk_244f608();
-};
-struct Unk_15c3980_Arg1 {
-    void* field_0;
-    void* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_15c3980_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_15c3980_Arg1, field_8, 0x8);
 extern "C" void free(void*);
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
 u32* Unk_6a5230(void*);
@@ -275,7 +260,6 @@ extern u8 Unk_27f2ad0;
 namespace nn { namespace os { bool TryLockMutex(nn::os::MutexType*); }}
 void Unk_15c0600(u64, void*);
 namespace nn { namespace os { void FinalizeMutex(nn::os::MutexType*); }}
-void Unk_15c3980(u64, void*);
 
 // 0x71015b6e10
 void Unk_15b6e10(void* a0) {
@@ -289,20 +273,6 @@ void Unk_15b6e10(void* a0) {
         return;
     }
     free(reinterpret_cast<u8*>(self) - 0x10);
-}
-
-// 0x71015b7000
-void Unk_15b7000(void* a0) {
-    static_cast<Unk_244edc8*>(a0)->~Unk_244edc8();
-    if (a0 == nullptr) {
-        return;
-    }
-    u64 v0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(static_cast<Unk_244edc8*>(a0)) - 0x10);
-    if (v0 != 0) {
-        reinterpret_cast<void (*)(void*)>(v0)(static_cast<u8*>(a0) - 0x10);
-        return;
-    }
-    free(static_cast<u8*>(a0) - 0x10);
 }
 
 // 0x71015b7050
@@ -788,48 +758,4 @@ void Unk_15c0c80(void* a0) {
         }
     }
     self->field_8 = nullptr;
-}
-
-// 0x71015c34a0
-void Unk_15c34a0(void* a0) {
-    static_cast<Unk_244f5b8*>(a0)->~Unk_244f5b8();
-    if (a0 == nullptr) {
-        return;
-    }
-    u64 v0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(static_cast<Unk_244f5b8*>(a0)) - 0x10);
-    if (v0 != 0) {
-        reinterpret_cast<void (*)(void*)>(v0)(static_cast<u8*>(a0) - 0x10);
-        return;
-    }
-    free(static_cast<u8*>(a0) - 0x10);
-}
-
-// 0x71015c3610
-void Unk_15c3610(void* a0) {
-    static_cast<Unk_244f608*>(a0)->~Unk_244f608();
-    if (a0 == nullptr) {
-        return;
-    }
-    u64 v0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(static_cast<Unk_244f608*>(a0)) - 0x10);
-    if (v0 != 0) {
-        reinterpret_cast<void (*)(void*)>(v0)(static_cast<u8*>(a0) - 0x10);
-        return;
-    }
-    free(static_cast<u8*>(a0) - 0x10);
-}
-
-// 0x71015c3980
-void Unk_15c3980(u64 a0, void* a1) {
-    Unk_15c3980_Arg1* p1_ = static_cast<Unk_15c3980_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_15c3980(a0, p1_->field_0);
-    Unk_15c3980(a0, p1_->field_8);
-    u64 v0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) - 0x10);
-    if (v0 != 0) {
-        reinterpret_cast<void (*)(void*)>(v0)(reinterpret_cast<u8*>(p1_) - 0x10);
-        return;
-    }
-    free(reinterpret_cast<u8*>(p1_) - 0x10);
 }

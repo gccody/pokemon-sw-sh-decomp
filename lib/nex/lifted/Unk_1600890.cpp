@@ -73,13 +73,18 @@ struct Unk_1600890_S1 {
     u8 _f6[0x52];
 };
 PKMN_OFFSET_ASSERT(Unk_1600890_S1, field_f5, 0xf5);
+class Unk_2451a60;
+struct Unk_15fa9f0_Self {
+    void Unk_15fa9f0(Unk_2451a60*);
+    u64 field_0;
+};
 struct Unk_1600890_Self_8 {
     u64 _0[0x1];
     u32 field_8;
     u8 _c[0x4];
     Unk_1600890_Self_8_10* field_10;
     u8 _18[0x28];
-    u8 field_40[0x8];
+    Unk_15fa9f0_Self field_40;
 };
 PKMN_OFFSET_ASSERT(Unk_1600890_Self_8, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1600890_Self_8, field_10, 0x10);
@@ -99,7 +104,6 @@ void Unk_15fd920(void*, u32);
 u32* Unk_6a5230(void*);
 class Unk_2451a60;
 Unk_1600890_S2 Unk_15fafa0(void*, Unk_2451a60*);
-void Unk_15fa9f0(void*, Unk_2451a60*);
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;
 extern u8 Unk_27f9040;
@@ -162,7 +166,7 @@ void Unk_1600890(void* a0) {
                     new (&l1) Unk_1600890_S2(Unk_15fafa0(self, reinterpret_cast<Unk_2451a60*>(p2)));
                 }
             }
-            Unk_15fa9f0(self->field_8->field_40, reinterpret_cast<Unk_2451a60*>(self->field_f8));
+            self->field_8->field_40.Unk_15fa9f0(reinterpret_cast<Unk_2451a60*>(self->field_f8));
         }
         return;
     }
