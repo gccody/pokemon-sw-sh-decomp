@@ -28,7 +28,7 @@ struct Unk_3f4f10_Array {
     }
     Unk_3f4f10_Item* Unk_Insert(u32);
     Unk_3f4f10_Item* Unk_BinarySearch(u32 key, bool& found) const {
-        s32 top = static_cast<s32>(count) - 1;
+        s32 top = static_cast<s32>(count - 1);
         s32 bottom = 0;
         while (top >= bottom) {
             s32 middle = bottom + (top - bottom) / 2;
