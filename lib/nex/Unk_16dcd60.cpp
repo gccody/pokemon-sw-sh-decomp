@@ -4,8 +4,8 @@
 #include <types.h>
 #include <cstring>
 #include <nn/err.h>
-#include <nn/nex/Unk_StringMap.h>
 #include <pia/common/Unk_165e060.h>
+#include "Unk_15a5390.h"
 
 struct Unk_15bbc10;
 struct Unk_16c6860;
@@ -19,26 +19,13 @@ struct Unk_Code {
     u32 field_0;
     u8 _4[0x14];
 };
-typedef Unk_Map<nn::nex::String, Unk_15beca0_Value> Unk_ValueMap;
-struct Unk_Named {
-    u8 _0[0x10];
-    Unk_ValueMap field_10;
-};
-struct Unk_Session {
-    u64 _0[0x2];
-    u64 field_10;
-    u64 field_18;
-    u8 _20[0x88];
-    const u8* field_a8;
-    const u8* field_b0;
-};
 struct Unk_16dcd60_Self {
     u64 _0;
     u64 field_8;
     bool field_10;
     u8 _11[0x97];
-    Unk_Session* field_a8;
-    struct Unk_Named* field_b0;
+    nn::nex::MatchmakeSession* field_a8;
+    Unk_244dc68* field_b0;
     u8 _b8[0x18];
     struct Unk_244df48* field_d0;
     void* field_d8;
@@ -66,7 +53,6 @@ struct Unk_27fa890_Data_0 {
 };
 extern Unk_27fa890_Data_0* Unk_27fa890;
 extern void* Unk_27fb310;
-void Unk_15a5450(nn::nex::MatchmakeSession*);
 u64 Unk_15b8cf0(const Unk_15bbc10*);
 void Unk_15c90e0(void*);
 void Unk_15c9c60(void*);
@@ -76,10 +62,10 @@ u64 Unk_16c6860_call(const Unk_16c6860*);
 void Unk_15a7310(void*);
 void Unk_15abbf0(Unk_244df48*);
 // At most 32 bytes of the session's data.
-inline nn::pia::Unk_165e060 Unk_CopyBytes(u8* out, const Unk_Session* s) {
+inline nn::pia::Unk_165e060 Unk_CopyBytes(u8* out, const nn::nex::MatchmakeSession* s) {
     memset(out, 0, 0x20);
-    const u8* it = s->field_a8;
-    for (size_t i = 0; it != s->field_b0 && i < 0x20; ++i, ++it) out[i] = *it;
+    nn::nex::qVector<u8>::const_iterator it = s->field_a8.begin();
+    for (size_t i = 0; it != s->field_a8.end() && i < 0x20; ++i, ++it) out[i] = *it;
     return nn::pia::Unk_165e060Value<0>();
 }
 
@@ -112,7 +98,7 @@ case 0x80680018: self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xa475>(
         }
         }
         self->field_2c0 = nullptr;
-        Unk_15a5450(reinterpret_cast<nn::nex::MatchmakeSession*>(self->field_a8));
+        Unk_15a5450(self->field_a8);
         Unk_15c9c60(context);
         return true;
     }
@@ -128,7 +114,7 @@ case 0x80680018: self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xa475>(
         self->field_2c8 = self->field_a8->field_18 == Unk_16c6860_call(static_cast<const Unk_16c6860*>(Unk_27fb310));
         self->field_2c0->Unk_16551b0(nn::pia::Unk_165e060Value<0>());
         self->field_2c0 = nullptr;
-        Unk_15a5450(reinterpret_cast<nn::nex::MatchmakeSession*>(self->field_a8));
+        Unk_15a5450(self->field_a8);
         Unk_15c9c60(context);
         return true;
     }
@@ -137,7 +123,7 @@ case 0x80680018: self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xa475>(
             Unk_15c90e0(context);
             self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xac5a>());
             self->field_2c0 = nullptr;
-            Unk_15a5450(reinterpret_cast<nn::nex::MatchmakeSession*>(self->field_a8));
+            Unk_15a5450(self->field_a8);
             Unk_15c9c60(context);
             return true;
         }
@@ -174,7 +160,7 @@ case 0x80680018: self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xa475>(
         }
         }
         self->field_2c0 = nullptr;
-        Unk_15a5450(reinterpret_cast<nn::nex::MatchmakeSession*>(self->field_a8));
+        Unk_15a5450(self->field_a8);
         Unk_15c9c60(context);
         return true;
     }
@@ -186,7 +172,7 @@ case 0x80680018: self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xa475>(
         self->field_2c8 = self->field_a8->field_18 == Unk_16c6860_call(static_cast<const Unk_16c6860*>(Unk_27fb310));
         self->field_2c0->Unk_16551b0(nn::pia::Unk_165e060Value<0>());
         self->field_2c0 = nullptr;
-        Unk_15a5450(reinterpret_cast<nn::nex::MatchmakeSession*>(self->field_a8));
+        Unk_15a5450(self->field_a8);
         Unk_15c9c60(context);
         return true;
     }
@@ -195,7 +181,7 @@ case 0x80680018: self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xa475>(
             Unk_15c90e0(context);
             self->field_2c0->Unk_1655220(nn::pia::Unk_165e060Value<0xac5a>());
             self->field_2c0 = nullptr;
-            Unk_15a5450(reinterpret_cast<nn::nex::MatchmakeSession*>(self->field_a8));
+            Unk_15a5450(self->field_a8);
             Unk_15c9c60(context);
             return true;
         }

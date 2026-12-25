@@ -424,6 +424,16 @@ template void std::vector<Unk_244cd38, nn::nex::MemAllocator<Unk_244cd38>>::__pu
 // 0x71015999a0
 template void std::vector<Unk_244cb18, nn::nex::MemAllocator<Unk_244cb18>>::__push_back_slow_path(const Unk_244cb18&);
 
+// A list of lists of them (0x7101593a50 reads one).
+// 0x7101594030
+template void std::vector<nn::nex::qVector<Unk_244cb18>, nn::nex::MemAllocator<nn::nex::qVector<Unk_244cb18>>>::__push_back_slow_path(const nn::nex::qVector<Unk_244cb18>&);
+
+// 0x7101593d90
+template void std::vector<nn::nex::qVector<Unk_244cb18>, nn::nex::MemAllocator<nn::nex::qVector<Unk_244cb18>>>::reserve(size_t);
+
+// 0x7101593ea0
+template void std::vector<nn::nex::qVector<Unk_244cb18>, nn::nex::MemAllocator<nn::nex::qVector<Unk_244cb18>>>::__swap_out_circular_buffer(std::__split_buffer<nn::nex::qVector<Unk_244cb18>, nn::nex::MemAllocator<nn::nex::qVector<Unk_244cb18>>&>&);
+
 // 0x7101599840
 template void std::vector<Unk_244cb18, nn::nex::MemAllocator<Unk_244cb18>>::reserve(size_t);
 
