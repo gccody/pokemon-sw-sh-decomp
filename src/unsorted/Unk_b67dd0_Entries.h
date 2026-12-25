@@ -12,7 +12,7 @@ struct Unk_b67dd0_Entry {
 
     void* field_0;
     void* field_8;
-    u8 _10[8];
+    void* field_10;  // the handle it's kept for
     bool field_18;
     s32 field_1c;
     s32 field_20;
