@@ -1,7 +1,9 @@
 // Scope: common
-// nn::nex::String: making room.
+// nn::nex::String: making room, two texts put together, a number read.
 #include <nn/nex/String.h>
+#include <algorithm>
 #include <cstdlib>
+#include <cstring>
 
 extern void* (*Unk_27f2a70)(size_t size);
 extern void (*Unk_27f2a78)(void* p);
@@ -39,8 +41,12 @@ inline void Unk_Copy(char* to, const char* from, size_t size) {
         --size;
     }
 }
-// 0x71015bca80
-void Unk_15bca80(nn::nex::String* self, size_t size) {
+inline void Unk_Duplicate(const char* text, char** out) {
+    size_t size = strlen(text) + 1;
+    *out = Unk_Allocate(size);
+    Unk_Copy(*out, text, size);
+}
+inline void Unk_Reserve(nn::nex::String* self, size_t size) {
     size_t capacity = size + 1;
     if (self->m_capacity >= capacity)
         return;
@@ -51,3 +57,46 @@ void Unk_15bca80(nn::nex::String* self, size_t size) {
     self->m_ptr = data;
     self->m_capacity = capacity;
 }
+
+// 0x71015bca80
+void Unk_15bca80(nn::nex::String* self, size_t size) {
+    Unk_Reserve(self, size);
+}
+
+// The decimal number that a string starts with.
+// 0x71015bd290
+u64 Unk_15bd290(const nn::nex::String& self) {
+    char* text;
+    Unk_Duplicate(self.m_ptr, &text);
+    char* end = nullptr;
+    u64 value = strtoull(text, &end, 10);
+    Unk_Free(text);
+    return value;
+}
+
+// The first `length` characters of a string.
+// 0x71015bc910
+nn::nex::String Unk_15bc910(const nn::nex::String& self, size_t length) {
+    length = std::min(length, strlen(self.m_ptr));
+    nn::nex::String out;
+    Unk_Reserve(&out, length);
+    memcpy(out.m_ptr, self.m_ptr, length);
+    out.m_ptr[length] = '\0';
+    return out;
+}
+
+namespace nn {
+namespace nex {
+
+// 0x71015bd3a0
+String::String(const char* first, size_t firstLength, const char* second, size_t secondLength) : m_ptr(m_buf) {
+    m_buf[0] = '\0';
+    m_capacity = sizeof(m_buf);
+    Unk_Reserve(this, firstLength + secondLength);
+    char* out = m_ptr;
+    strcpy(out, first);
+    strcpy(out + firstLength, second);
+}
+
+}  // namespace nex
+}  // namespace nn

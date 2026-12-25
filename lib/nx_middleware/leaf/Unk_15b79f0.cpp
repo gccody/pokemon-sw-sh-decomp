@@ -425,12 +425,13 @@ struct Unk_15becb0 {
 };
 PKMN_OFFSET_ASSERT(Unk_15becb0, field_8, 0x8);
 
-void Unk_15becc0(void*, void*);
+struct Unk_15becc0_Value;
+Unk_15becc0_Value& Unk_15becc0(Unk_15becc0_Value&, const Unk_15becc0_Value&);
 
 // 0x71015becb0
 void Unk_15becb0_call(Unk_15becb0* self, void* value) {
     self->field_8 = 0;
-    Unk_15becc0(self, value);
+    Unk_15becc0(*reinterpret_cast<Unk_15becc0_Value*>(self), *static_cast<const Unk_15becc0_Value*>(value));
 }
 
 struct Unk_15beeb0 {

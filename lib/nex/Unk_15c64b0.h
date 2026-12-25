@@ -7,7 +7,8 @@
 //
 // The algorithms' constructors and destructors inline Key's (the vtable
 // stores), which lib/nex/Unk_1630ba0.h declares out of line: this header
-// declares it with inline ones instead, and doesn't include that one.
+// declares its constructor inline instead, and doesn't include that one; the
+// files that inline its destructor define it.
 #include <cstring>
 
 #include <nn/nex/ByteStream.h>
@@ -117,7 +118,8 @@ public:
     Key() {}
     // 0x71015ce160: a key of `size` bytes at `data`.
     Key(const u8* data, size_t size);
-    ~Key() override {}
+    // 0x71015ce560 (D2). Defined inline in the files whose functions inline it.
+    ~Key() override;
     Key& operator=(const Key& other) {
         m_data = other.m_data;
         return *this;

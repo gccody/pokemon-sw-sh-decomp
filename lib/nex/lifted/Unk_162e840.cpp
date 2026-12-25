@@ -569,7 +569,9 @@ void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
-bool Unk_16333b0(void*, void*);
+class Unk_2418050;
+struct Unk_16333b0_Self;
+bool Unk_16333b0(Unk_16333b0_Self*, const Unk_2418050&);
 void* Unk_15d2340();
 u32 Unk_15d2c30(void*);
 void Unk_15d2410(void*, u64, u32, u32, u16);
@@ -857,7 +859,7 @@ void Unk_16332b0(void* a0, u64 a1, u32 a2, void* a3) {
     if (self->field_c8 != a2) {
         return;
     }
-    if (!Unk_16333b0(self, p3_)) {
+    if (!Unk_16333b0(reinterpret_cast<Unk_16333b0_Self*>(self), *reinterpret_cast<const Unk_2418050*>(p3_))) {
         return;
     }
     Unk_16332b0_Self_88* p0 = self->field_88;
