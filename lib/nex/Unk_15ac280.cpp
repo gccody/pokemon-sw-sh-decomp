@@ -25,3 +25,17 @@ void nn::nex::String::Unk_15ac280(String& other) {
     if (own) other.m_ptr = other.m_buf;
     if (otherOwn) m_ptr = m_buf;
 }
+
+// 0x71015bc910: the first `length` characters.
+nn::nex::String Unk_15bc910(void* self, u64 length);
+
+// 0x71015d6900: takes the first `position` characters out of the string, which
+// keeps what follows the `skipped` ones after them.
+nn::nex::String Unk_15d6900(nn::nex::String* self, u32 position, u64 skipped) {
+    nn::nex::String left = Unk_15bc910(self, position);
+    nn::nex::String right(self->m_ptr + position + skipped);
+    if (self != &right) {
+        self->Unk_15ac280(right);
+    }
+    return left;
+}
