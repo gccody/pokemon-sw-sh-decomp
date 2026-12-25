@@ -17,7 +17,7 @@ extern void* Unk_27790f0;
 void Unk_6c2fa0(void*, u32);
 
 // 0x7101049ac0
-void Unk_1049ac0_call(void* /*unused*/, u64 value) {
+void Unk_1049ac0_call(void* /*unused*/, u32 value) {
     if (Unk_27790f0 != 0) {
         Unk_6c2fa0(Unk_27790f0, value);
     }
