@@ -36,6 +36,7 @@ public:
     Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb6e0() const;
     void Unk_afb780(const char* name);
     Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb840();
+    Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb8c0();
 };
 
 // A state's app: Unk_23f43c8's +0x68 is its handle.
