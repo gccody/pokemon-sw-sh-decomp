@@ -48,7 +48,9 @@ public:
     u8 _9c[0x4];
     u64 field_a0;
     Unk_JointSessionJobList field_a8;
-    u8 _c0[0x30];
+    u8 field_c0[0x14];  // the free nodes of field_a8
+    s32 field_d4;       // where a node is in what field_a8 holds
+    u8 _d8[0x18];
     u32 field_f0;
     bool field_f4;
     bool field_f5;
@@ -61,8 +63,11 @@ public:
     bool field_fc;
     u8 _fd[0x3];
     nn::pia::Unk_165e060 field_100;
-    u16 field_110;
-    u8 _112[0x16];
+    bool field_110;
+    bool field_111;
+    u8 _112[0x6];
+    u64 field_118;
+    u8 _120[0x8];
     u64 field_128;
 };
 }  // namespace session
@@ -71,6 +76,7 @@ public:
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_30, 0x30);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_58, 0x58);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_fa, 0xfa);
+PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_d4, 0xd4);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_100, 0x100);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_128, 0x128);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_f0, 0xf0);
