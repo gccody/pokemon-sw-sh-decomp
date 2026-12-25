@@ -116,8 +116,9 @@ struct Unk_6b8610_Table {
     }
 
     // The same with the full case in a function of its own, an instance of Insert.
-    void PushBackInsert(const T& value,
-                        Unk_6b8610_Iter<T> (*insert)(void* table, void* position, u64 count, void* value)) {
+    void PushBackInsert(
+        const T& value,
+        Unk_6b8610_Iter<T> (*insert)(void* table, void* position, u64 count, void* value)) {
         u64 size = m_size;
         if (__builtin_expect(size < m_capacity, 1)) {
             m_allocator.construct(m_data + size, value);
