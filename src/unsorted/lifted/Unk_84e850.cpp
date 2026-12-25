@@ -24,7 +24,7 @@ void* Unk_828550_getField280(const Unk_828550*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 
 // 0x710084e850
-void Unk_84e850(void* a0, void* a1) {
+void Unk_84e850(void* a0, void* a1, void*) {
     u8* p1_ = static_cast<u8*>(a1);
     *p1_ = 0;
     u32 r0 = Unk_811560(static_cast<const Unk_811d90_Self*>(

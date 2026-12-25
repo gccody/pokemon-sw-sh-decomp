@@ -49,7 +49,7 @@ void Unk_84cdd0(void*, void*);
 void Unk_84cd00(void*, void*);
 
 // 0x710084c140
-void Unk_84c140(void* a0, void* a1) {
+void Unk_84c140(void* a0, void* a1, void*) {
     u8* p1_ = static_cast<u8*>(a1);
     *p1_ = 0;
     Unk_84c140_Local48 l2;
