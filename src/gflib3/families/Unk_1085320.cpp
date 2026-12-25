@@ -14,6 +14,7 @@
 #include <utility>
 
 #include "gflib3/Unk_New.h"
+#include "nn/account.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_23f4e40.h"
 #include "unsorted/Unk_2771620.h"
@@ -4774,9 +4775,6 @@ extern Unk_6a1f70* Unk_2778c18;
 class Unk_6a1f80_Task {
 public:
     virtual ~Unk_6a1f80_Task();
-
-    u64 field_8;
-    u64 field_10;
 };
 
 u64 Unk_6a1f80(Unk_6a1f70* manager, std::unique_ptr<Unk_6a1f80_Task, Unk_23f4660_Deleter> task);
@@ -4786,6 +4784,9 @@ u64 Unk_6a1f80(Unk_6a1f70* manager, std::unique_ptr<Unk_6a1f80_Task, Unk_23f4660
 template <class Step, class Arg, class Tail>
 class Unk_1054d30_TaskOf : public Unk_6a1f80_Task {
 public:
+    u64 field_8 = 0;
+    u8 field_10 = 0;
+    u32 field_14 = 0;
     Unk_1054d30_Weak<Step> field_18;
     Arg field_28;
     Tail field_30;
@@ -5607,6 +5608,227 @@ class Unk_2417a48 : public Unk_2417a48_Members {
 public:
     ~Unk_2417a48() override;
 };
+
+// A value that may be absent, made and destroyed in place.
+template <class T>
+struct Unk_1058120_Optional {
+    Unk_1058120_Optional() : m_has(false) {}
+    ~Unk_1058120_Optional() { Unk_Reset(); }
+    void Unk_Reset() {
+        if (m_has) {
+            m_value.~T();
+            m_has = false;
+        }
+    }
+    Unk_1058120_Optional& operator=(const Unk_1058120_Optional& other) {
+        if (m_has) {
+            if (other.m_has)
+                m_value = other.m_value;
+            else
+                Unk_Reset();
+        } else if (other.m_has) {
+            new (&m_value) T(other.m_value);
+            m_has = true;
+        }
+        return *this;
+    }
+    Unk_1058120_Optional(const Unk_1058120_Optional& other) : m_has(false) {
+        if (other.m_has) {
+            new (&m_value) T(other.m_value);
+            m_has = true;
+        }
+    }
+    bool m_has;
+    union {
+        T m_value;
+    };
+};
+
+// What the tasks of 0x7101058120, 0x71010cff20 and 0x7101055e60 are given: six
+// entries that may be absent, each with a pair that may be absent.
+struct Unk_1058120_Pair {
+    u32 field_0;
+    u32 field_4;
+};
+
+struct Unk_1058120_Entry {
+    u32 field_0;
+    Unk_1058120_Optional<Unk_1058120_Pair> field_4;
+};
+static_assert(sizeof(Unk_1058120_Entry) == 0x10, "Unk_1058120_Entry");
+
+struct Unk_1058120_Arg {
+    Unk_1085320_Words2 field_0;
+    Unk_1058120_Optional<Unk_1058120_Entry> field_10[6];
+    u32 field_88;
+};
+PKMN_OFFSET_ASSERT(Unk_1058120_Arg, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_1058120_Arg, field_88, 0x88);
+static_assert(sizeof(Unk_1058120_Arg) == 0x90, "Unk_1058120_Arg");
+
+struct Unk_1055e60_Arg {
+    Unk_1058120_Arg field_0;
+    Unk_1085320_Words2 field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_1055e60_Arg, field_90, 0x90);
+
+class Unk_240bb70 {
+public:
+    virtual void vf0();
+};
+
+// The tasks' base, whose argument is too large to be copied in line.
+template <class Arg, class Tail>
+class Unk_1058120_TaskOf
+    : public Unk_1054d30_TaskOf<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>, Arg, Tail> {
+public:
+    // 0x71010560a0, 0x7101058350
+    void Unk_1058350(const Arg& arg) { this->field_28 = arg; }
+};
+
+class Unk_240cc58 : public Unk_1058120_TaskOf<Unk_1058120_Arg, Unk_240bb70> {
+public:
+    ~Unk_240cc58() override;
+};
+
+class Unk_2414a50 : public Unk_1058120_TaskOf<Unk_1058120_Arg, Unk_240bb70> {
+public:
+    ~Unk_2414a50() override;
+};
+
+class Unk_240b880 {
+public:
+    virtual void vf0();
+};
+
+class Unk_240cef8 : public Unk_1058120_TaskOf<Unk_1055e60_Arg, Unk_240b880> {
+public:
+    ~Unk_240cef8() override;
+};
+
+class Unk_240f5b0 {
+public:
+    virtual void vf0();
+};
+
+struct Unk_1099400_Arg {
+    u64 field_0;
+    u64 field_8;
+    u32 field_10 = 2;
+    u32 field_14 = 2;
+    u8 field_18[0x2a9] = {};
+};
+PKMN_OFFSET_ASSERT(Unk_1099400_Arg, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_1099400_Arg, field_18, 0x18);
+
+class Unk_24104b0 : public Unk_1054d30_TaskOf<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>,
+                                              Unk_1099400_Arg,
+                                              Unk_240f5b0> {
+public:
+    ~Unk_24104b0() override;
+
+    Unk_1054d30_Ref<Unk_239a418> field_2f8{};
+    u16 field_300 = 0;
+};
+
+class Unk_2413298 {
+public:
+    virtual void vf0();
+};
+
+class Unk_24136a8 : public Unk_1054d30_TaskOf<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>,
+                                              Unk_1054d30_Ref<Unk_239a418>,
+                                              Unk_2413298> {
+public:
+    ~Unk_24136a8() override;
+
+    nn::account::AsyncNetworkServiceLicenseInfoContext field_38;
+    u64 field_48;
+    u64 field_50;
+};
+
+class Unk_2415ef0 {
+public:
+    virtual void vf0();
+};
+
+class Unk_2415fa8_Side {
+public:
+    virtual void vf0();
+};
+
+class Unk_2415fa8
+    : public Unk_1054d30_TaskOf<Unk_1085320_Step<u64>, Unk_1054d30_Ref<Unk_239a418>, Unk_2415ef0>,
+      public Unk_2415fa8_Side {
+public:
+    ~Unk_2415fa8() override;
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+
+    bool field_40 = false;
+    bool field_41 = false;
+    bool field_42 = false;
+    u32 field_44 = 0;
+    u32 field_48 = 0;
+    u32 field_4c = 0;
+    u32 field_50 = 0;
+    u32 field_54 = 0;
+    u32 field_58 = 0;
+    u32 field_5c = 0;
+};
+
+class Unk_2413e48 {
+public:
+    virtual void vf0();
+};
+
+struct Unk_10c8240_Answer {
+    u32 field_0[0xcc5] = {};
+};
+
+class Unk_24140f8 : public Unk_1054d30_TaskOf<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>,
+                                              Unk_1054d30_Ref<Unk_239a418>,
+                                              Unk_2413e48> {
+public:
+    std::unique_ptr<Unk_239a418, Unk_23f4660_Deleter> field_38;
+    nn::account::AsyncContext field_58;
+    u64 field_68;
+    u64 field_70;
+    Unk_10c8240_Answer field_78;
+    ~Unk_24140f8() override;
+};
+PKMN_OFFSET_ASSERT(Unk_24140f8, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_24140f8, field_78, 0x78);
+
+static_assert(sizeof(Unk_24140f8) == 0x3390, "Unk_24140f8");
+
+class Unk_2418680 {
+public:
+    virtual void vf0();
+};
+
+// Its constructor is in src/unsorted/net_request/Unk_1103590.cpp, with its last members.
+class alignas(16) Unk_24185a0
+    : public Unk_1054d30_TaskOf<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>,
+                                Unk_1054d30_Ref<Unk_239a418>,
+                                Unk_2418680> {
+public:
+    Unk_24185a0();
+    ~Unk_24185a0() override;
+
+    u8 field_38[0x178];
+};
+static_assert(sizeof(Unk_24185a0) == 0x1b0, "Unk_24185a0");
 
 // 0x7101054d30
 u64 Unk_1054d30(Unk_240b658* self, void* arg) {
@@ -6458,6 +6680,130 @@ u64 Unk_10f4080(Unk_2417870* self, void* arg) {
     if (allocator == nullptr)
         return 0;
     auto task = Unk_2771620_MakeUnique<Unk_2417a48>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(self);
+    task->field_28 = *static_cast<const Unk_Ref*>(arg);
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x7101055e60
+u64 Unk_1055e60(void* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_240cef8>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(
+        static_cast<Unk_240b658*>(self));
+    task->Unk_1058350(*static_cast<const Unk_1055e60_Arg*>(arg));
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x7101058120
+u64 Unk_1058120(void* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_240cc58>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(
+        static_cast<Unk_240b658*>(self));
+    task->Unk_1058350(*static_cast<const Unk_1058120_Arg*>(arg));
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x71010cff20
+u64 Unk_10cff20(void* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_2414a50>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(
+        static_cast<Unk_240b658*>(self));
+    task->Unk_1058350(*static_cast<const Unk_1058120_Arg*>(arg));
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x7101099400
+u64 Unk_1099400(void* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_24104b0>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(
+        static_cast<Unk_240b658*>(self));
+    task->field_28 = *static_cast<const Unk_1099400_Arg*>(arg);
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x71010c07c0
+u64 Unk_10c07c0(Unk_2413198* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_24136a8>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(self);
+    task->field_28 = *static_cast<const Unk_Ref*>(arg);
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x71010c8240
+u64 Unk_10c8240(Unk_2413d48* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_24140f8>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(self);
+    task->field_28 = *static_cast<const Unk_Ref*>(arg);
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x71010e2c10
+u64 Unk_10e2c10(Unk_2415df0* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_2415fa8>(allocator);
+    task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<u64>>(self);
+    task->field_28 = *static_cast<const Unk_Ref*>(arg);
+    return Unk_6a1f80(manager, std::move(task));
+}
+
+// 0x71011030b0
+u64 Unk_11030b0(Unk_24184a0* self, void* arg) {
+    Unk_6a1f70* manager = Unk_2778c18;
+    if (manager == nullptr)
+        return 0;
+    Unk_239a418_Allocator* allocator =
+        reinterpret_cast<Unk_239a418_Allocator*>(Unk_6a1f70_getField58(manager));
+    if (allocator == nullptr)
+        return 0;
+    auto task = Unk_2771620_MakeUnique<Unk_24185a0>(allocator);
     task->field_18 = Unk_1054d30_MakeWeak<Unk_1085320_Step<const Unk_1085320_Optional<u32>*>>(self);
     task->field_28 = *static_cast<const Unk_Ref*>(arg);
     return Unk_6a1f80(manager, std::move(task));
