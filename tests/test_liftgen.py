@@ -19,6 +19,7 @@ from lift.equals import equals
 from lift.fors import dos, fors, ranges
 from lift.handles import rejoined
 from lift.oneexit import oneexit
+from lift.blockcopies import constructed
 from lift.bounded import bounded
 from lift.locks import alive
 from lift.owned import owned
@@ -10082,6 +10083,16 @@ def test_value_between_bounds_by_reference():
 def test_bounded_value_read_twice_is_a_reference():
     func, _ = bounded(BOUNDS.replace("l0 = v0;", "self->field_c = v0;"))
     assert "const f32& v0 = Unk_Bounded(a1, 0.0f, 1.0f);" in func
+
+
+def test_block_constructed_where_it_goes():
+    # add x9, x20, #0x184; add x8, x19, #0x194: the address written to is worked out first
+    func = "        *reinterpret_cast<Unk_Block<0x4c>*>(p1->field_194) = *reinterpret_cast<Unk_Block<0x4c>*>(static_cast<u8*>(p0) + 0x184);\n"
+    assert constructed(func) == ("        new (p1->field_194) Unk_Block<0x4c>(*reinterpret_cast<const Unk_Block<0x4c>*>"
+                                 "(static_cast<u8*>(p0) + 0x184));\n")
+    # two blocks in one statement, or of two sizes, stay
+    for func in ("    *reinterpret_cast<Unk_Block<0x4c>*>(a0) = *reinterpret_cast<Unk_Block<0x28>*>(a1);\n", "    l0 = l1;\n"):
+        assert constructed(func) == func
 
 
 def test_choice_of_something_else_than_its_bounds():

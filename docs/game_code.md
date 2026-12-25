@@ -5312,6 +5312,9 @@ References and what's made to be held by one:
   constants stored on the stack, two `csel`s of their addresses and a load are `Unk_Bounded(value, low, high)`, which
   takes and returns `const T&`; written in place, clang picks among the values instead. Assigned back to the value, the result
   is loaded as an integer where it's only stored; read more than once, it's a `const f32&`.
+- **Blocks constructed where they go** (`tools/lift/blockcopies.py`, tried as `{"blockcopies": "made"}`). An assigned
+  `Unk_Block<N>` has the address that it's read from worked out first, `new (to) Unk_Block<N>(*from)` the one that it's
+  written to: `add x9, x20, #0x184; add x8, x19, #0x194` is the value of an optional, copied when that's made.
 - **Numbers compared with a hash** (off with `{"numbered": False}`). What's compared with a constant above 2^40 is a `u64`,
   even where a `void*` parameter takes it. clang takes two pointers to be different more often than not, so with
   pointers the block for the equal case moves to the function's end.
