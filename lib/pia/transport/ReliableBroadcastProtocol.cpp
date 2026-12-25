@@ -1,0 +1,211 @@
+// Scope: common
+// nn::pia::transport::ReliableBroadcastProtocol (RTTI
+// N2nn3pia9transport25ReliableBroadcastProtocolE, vtable 0x71024608a8): sends a
+// large block of data to every station in parts, and receives one. What it does
+// when it starts, when a station comes or goes, and when it's given the memory
+// for a block. Its vtable isn't emitted here: its destructor (0x710173f3e0) is in
+// lib/pia/lifted. Member names are placeholders.
+#include "pia/common/Unk_17484c0.h"
+
+#include <string.h>
+
+using nn::pia::Unk_165e060;
+using nn::pia::Unk_165e060Value;
+
+Unk_165e060 Unk_1741420(void*);
+class Unk_2460778 {
+public:
+    Unk_165e060 vf7(u64 address);
+};
+
+namespace nn {
+namespace pia {
+namespace transport {
+
+class ReliableBroadcastProtocol : public Protocol {
+public:
+    // A block: its sender, size and parts.
+    struct Info {
+        u8 field_0;  // the sender's index (0xfd: none)
+        u32 field_4;  // the block's size
+        u32 field_8;
+        u16 field_c;  // flags
+        u16 field_e;  // the block's number
+        u16 field_10;  // a part's size
+        u32 field_14;  // the parts
+    };
+    // The parts received: all before field_4, and those of the 128 around it
+    // whose bit is set.
+    struct Parts {
+        void Unk_Reset(u32 count) {
+            memset(field_8, 0, sizeof(field_8));
+            field_0 = count;
+            field_4 = 0;
+        }
+
+        u32 field_0;
+        u32 field_4;
+        u32 field_8[4];
+    };
+    struct Peer {
+        void Unk_Start(u16 id, u32 count) {
+            field_144 = 1;
+            field_140 = id;
+            memset(field_28.field_8, 0, sizeof(field_28.field_8));
+            memset(field_40, 0xff, sizeof(field_40));
+            field_28.field_0 = count;
+            field_28.field_4 = 0;
+            field_14c = true;
+            field_14a = 0xffff;
+            field_148 = 0xffff;
+        }
+
+        ReliableBroadcastProtocol* field_0;
+        Info field_8;  // the block it sends
+        u32 field_20;
+        u32 field_24;
+        Parts field_28;  // the parts it has of this station's
+        u16 field_40[128];  // the message each part was last sent with
+        u16 field_140;
+        u32 field_144;
+        u16 field_148;
+        u16 field_14a;
+        bool field_14c;
+        u32 field_150;
+    };
+
+    ~ReliableBroadcastProtocol() override;
+    Unk_165e060 Unk_173f6c0(u64 address);
+    Unk_165e060 vf10(const Unk_173d270_arg1* event) override;
+
+    // Another station: this station has no entry.
+    bool Unk_IsOther(u8 index) const { return index < static_cast<u8>(field_48) && index != field_38; }
+    Peer* Unk_Peer(u8 index) const { return &field_b8[index - (field_38 <= index)]; }
+
+    u32 field_48;  // the stations
+    s32 field_4c;  // the step
+    Info field_50;  // the block sent or received
+    u8* field_68;  // where it goes
+    Parts field_70;
+    u64 field_88;
+    u16 field_90;
+    u8 _92[6];
+    u32 field_98;  // the stations to wait for
+    u32 _9c;
+    u32 field_a0;
+    u16 field_a4;  // the last message's number
+    u32 field_a8;
+    u32 field_ac;
+    u32 field_b0;
+    Peer* field_b8;
+};
+PKMN_OFFSET_ASSERT(ReliableBroadcastProtocol::Peer, field_28, 0x28);
+PKMN_OFFSET_ASSERT(ReliableBroadcastProtocol::Peer, field_144, 0x144);
+PKMN_OFFSET_ASSERT(ReliableBroadcastProtocol::Peer, field_14c, 0x14c);
+PKMN_SIZE_ASSERT(ReliableBroadcastProtocol::Peer, 0x158);
+PKMN_OFFSET_ASSERT(ReliableBroadcastProtocol, field_48, 0x48);
+PKMN_OFFSET_ASSERT(ReliableBroadcastProtocol, field_68, 0x68);
+PKMN_OFFSET_ASSERT(ReliableBroadcastProtocol, field_98, 0x98);
+PKMN_OFFSET_ASSERT(ReliableBroadcastProtocol, field_b8, 0xb8);
+
+// 0x710173f6c0
+Unk_165e060 ReliableBroadcastProtocol::Unk_173f6c0(u64 address) {
+    Unk_165e060 result = reinterpret_cast<Unk_2460778*>(this)->vf7(address);
+    if (result.m_Value != 0) return result;
+    if (field_b8 == nullptr) return Unk_165e060Value<0x10c0c>();
+    const Station* station = Unk_174de50_get(Unk_27fc2d8)->vf11(reinterpret_cast<const Unk_165fb30*>(address));
+    if (station == nullptr || station->field_38 >= static_cast<u8>(field_48)) return Unk_165e060Value<0x10c07>();
+    const u32 others = field_48 - 1;
+    for (u32 i = 0; i < others; ++i) field_b8[i].field_8.field_0 = 0xfd;
+    field_4c = 0x1010000;
+    field_a4 = 0xffff;
+    field_90 = 0;
+    field_a8 = 0xfffffff;
+    field_ac = 0;
+    field_a0 = 0;
+    field_88 = 0;
+    field_68 = nullptr;
+    return Unk_165e060Value<0>();
+}
+
+// 0x7101740e00
+Unk_165e060 ReliableBroadcastProtocol::vf10(const Unk_173d270_arg1* event) {
+    Protocol::vf10(event);
+    Station* station = Unk_174de50_get(Unk_27fc2d8)->vf11(&event->field_8);
+    if (field_38 == 0xfd) return Unk_165e060Value<0>();
+    if (vf12() == station->field_40) return Unk_165e060Value<0>();
+    if (field_4c == 0x10000) return Unk_165e060Value<0x10c08>();
+    const u8 index = station->field_38;
+    if (static_cast<u8>(field_48) <= index || field_38 == index) return Unk_165e060Value<0x10c07>();
+    Peer* peer = Unk_Peer(index);
+    switch (event->field_0) {
+    case 0:
+        peer->field_8.field_0 = index;
+        peer->field_20 = 0;
+        peer->field_24 = 0;
+        peer->field_144 = 0;
+        peer->field_148 = 0xffff;
+        peer->field_14a = 0xffff;
+        peer->field_150 = 0;
+        if (field_4c == 0x2020000 && field_50.field_c & 1) peer->Unk_Start(field_50.field_e, field_50.field_14);
+        break;
+    case 1:
+        peer->field_8.field_0 = 0xfd;
+        break;
+    }
+    return Unk_165e060Value<0>();
+}
+
+}  // namespace transport
+}  // namespace pia
+}  // namespace nn
+
+using nn::pia::transport::ReliableBroadcastProtocol;
+
+// 0x7101741560
+Unk_165e060 Unk_1741560(void* a0, u64 a1, u32 a2, u8 a3) {
+    auto* self = static_cast<ReliableBroadcastProtocol*>(a0);
+    if (self->field_4c == 0x10000) return Unk_165e060Value<0x10c08>();
+    if ((self->field_4c & 0xff0000) == 0x20000) return Unk_165e060Value<0x10c08>();
+    if (!self->Unk_IsOther(a3)) {
+        Unk_1741420(self);
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (a1 == 0) {
+        Unk_1741420(self);
+        return Unk_165e060Value<0x10c07>();
+    }
+    const ReliableBroadcastProtocol::Peer* peer = self->Unk_Peer(a3);
+    if (peer->field_8.field_0 == 0xfd) {
+        self->field_68 = nullptr;
+        self->field_50.field_4 = 0;
+        self->field_70.Unk_Reset(0);
+        self->field_4c = 0x3040003;
+    } else {
+        switch (peer->field_20) {
+        case 0:
+        case 2:
+        case 3:
+            self->field_68 = reinterpret_cast<u8*>(a1);
+            self->field_50.field_4 = a2;
+            self->field_50.field_0 = a3;
+            self->field_70.Unk_Reset(0);
+            self->field_4c = 0x3020001;
+            break;
+        case 1:
+            if (peer->field_8.field_4 > a2) {
+                self->field_68 = nullptr;
+                self->field_50.field_4 = 0;
+                self->field_70.Unk_Reset(0);
+                self->field_4c = 0x3040004;
+            } else {
+                self->field_68 = reinterpret_cast<u8*>(a1);
+                self->field_50 = peer->field_8;
+                self->field_70.Unk_Reset(peer->field_8.field_14);
+                self->field_4c = 0x3020000;
+            }
+            break;
+        }
+    }
+    return Unk_165e060Value<0>();
+}
