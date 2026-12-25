@@ -32,7 +32,7 @@ PKMN_SIZE_ASSERT(Mutex, 0x40);
 
 class Unk_171f4b0_stream {
 public:
-    virtual void vf0(void* to, u32 size);
+    virtual u32 vf0(void* to, u32 size);
     virtual void vf1(const void* from, u32 size);
 };
 
@@ -100,6 +100,80 @@ bool Unk_17203b0_isQuote(const SafeStringBase<char>& text, u32 index) {
 
 // 0x710171e2c0
 TextStreamFormat::TextStreamFormat() : m_Delimiter(" \t\r\n") {}
+
+// The rest of the TU sees pead's names; this one is called by the integers' readers too.
+}  // namespace pead
+
+// 0x710171e480: a word ends at one of the delimiters or, if it starts with a quote, at the next
+// quote that has no backslash in front of it. Leaves out comments: # and //, to the end of the
+// line, and /* */.
+void Unk_171e480(void* self, void* stream) {
+    const pead::TextStreamFormat* format = static_cast<pead::TextStreamFormat*>(self);
+    pead::Unk_171f4b0_stream* source = static_cast<pead::Unk_171f4b0_stream*>(stream);
+    pead::s_Buffer.clear();
+    s32 length = 0;
+    char commentEnd = '\0';
+    bool isQuoted = false;
+    char c;
+    for (u32 size = source->vf0(&c, 1); size != 0; size = source->vf0(&c, 1)) {
+        if (commentEnd != '\0') {
+            if (c != commentEnd) {
+                if (commentEnd == '/') {
+                    commentEnd = '*';
+                }
+                continue;
+            }
+            if (commentEnd == '*') {
+                commentEnd = '/';
+                continue;
+            }
+            commentEnd = '\0';
+            c = format->m_Delimiter[0];
+        }
+        if (isQuoted) {
+            if (c == '"') {
+                if (length < 2 || pead::s_Buffer[length - 1] != '\\') {
+                    return;
+                }
+                pead::s_Buffer.copyAt(length - 1, "\"", 1);
+            } else {
+                pead::s_Buffer.append(c);
+                ++length;
+            }
+        } else {
+            if (length == 0 && c == '"') {
+                isQuoted = true;
+                continue;
+            }
+            if (format->m_Delimiter.include(c) || c == '\0') {
+                if (pead::s_Buffer.buffer()[0] != Unk_1f44105) {
+                    return;
+                }
+                continue;
+            }
+            pead::s_Buffer.append(c);
+            ++length;
+            if (length >= 1 && pead::s_Buffer[length - 1] == '#') {
+                --length;
+                pead::s_Buffer.trim(length);
+                commentEnd = '\n';
+            }
+            if (length >= 2 && pead::s_Buffer[length - 2] == '/' &&
+                pead::s_Buffer[length - 1] == '/') {
+                length -= 2;
+                pead::s_Buffer.trim(length);
+                commentEnd = '\n';
+            } else if (length >= 2 && pead::s_Buffer[length - 2] == '/' &&
+                       pead::s_Buffer[length - 1] == '*') {
+                length -= 2;
+                pead::s_Buffer.trim(length);
+                commentEnd = '*';
+            }
+        }
+    }
+}
+
+namespace pead {
 
 template <typename T>
 void TextStreamFormat::Write(Unk_171f4b0_stream* stream, const char* format, T value) {

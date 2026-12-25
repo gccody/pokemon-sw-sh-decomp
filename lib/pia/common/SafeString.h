@@ -55,7 +55,7 @@ public:
         char* to = buffer();
         s32 length = calcLength();
         if (count >= m_size - at) {
-            count = m_size - at - 1;
+            count = m_size - (at + 1);
         }
         if (count <= 0) {
             return 0;
