@@ -27,16 +27,6 @@ PKMN_OFFSET_ASSERT(Unk_106ea50_Self, field_44, 0x44);
 void Unk_106e510(void*, void*);
 void* Unk_67c120(u64, u64, u32);
 
-// 0x710106e860
-Unk_106e860_S0 Unk_106e860(u64 a0, u64 a1) {
-    Unk_106e860_S0 result;
-    Unk_106e860_Local20 l0;
-    l0.field_0 = a0;
-    l0.field_8 = a1;
-    Unk_106e510(&result, &l0);
-    return result;
-}
-
 // 0x710106ea50
 void* Unk_106ea50(void* a0, u64 a1, u32 a2, u8 a3) {
     Unk_106ea50_Self* self = static_cast<Unk_106ea50_Self*>(a0);
