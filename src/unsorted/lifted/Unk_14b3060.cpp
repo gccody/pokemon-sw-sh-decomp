@@ -5,6 +5,7 @@
 #include <new>
 #include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_1106320.h"
+#include "unsorted/Unk_add740_Callable.h"
 
 struct Unk_1106200;
 struct Unk_1106200_arg1;
@@ -950,7 +951,6 @@ void Unk_14bbbe0(void*, void*, void*, u32);
 void Unk_14bbd10(void*, void*);
 void Unk_14bc060(void*, void*, u32, void*);
 void Unk_14bc7a0(void*, void*, void*);
-class Unk_add740_Callable;
 void Unk_14ba820(void*, void*, u32, u32, u32, const Unk_add740_Callable&);
 void Unk_14bcb60(void*, void*, void*);
 void Unk_14ba4c0(void*);
@@ -1584,9 +1584,12 @@ Unk_14bcfd0_Local70_20* Unk_14bcfd0(void* a0, Unk_11069b0_String a1) {
 }
 
 // 0x71014bd2a0
-Unk_14bd2a0_Local80_20* Unk_14bd2a0(void* a0, void* a1, u32 a2, void* a3) {
-    Unk_14bd2a0_Arg1* p1_ = static_cast<Unk_14bd2a0_Arg1*>(a1);
-    Unk_14bd2a0_Arg3* p3_ = static_cast<Unk_14bd2a0_Arg3*>(a3);
+Unk_14bd2a0_Local80_20* Unk_14bd2a0(void* a0,
+                                    Unk_11069b0_String a1,
+                                    u32 a2,
+                                    Unk_add740_Callable a3) {
+    Unk_14bd2a0_Arg1* p1_ = reinterpret_cast<Unk_14bd2a0_Arg1*>(&a1);
+    Unk_14bd2a0_Arg3* p3_ = reinterpret_cast<Unk_14bd2a0_Arg3*>(&a3);
     Unk_14bd2a0_Local80 l0;
     l0.field_0 = nullptr;
     l0.field_8 = 0xcbf29ce484222645;

@@ -125,111 +125,112 @@ void Unk_c98cc0(void* a0) {
     u32 v1;
     u32 v2;
     Unk_c98cc0_Self_88* p5;
-    label0:;
+label0:;
     if (self->field_1c0) {
-        label1:;
+    label1:;
         p0 = self->field_88;
         p1 = p0->field_408;
         if (p1 != p0->field_410) {
-            label2:;
+        label2:;
             p2 = *p1;
             if (p2 != nullptr) {
-                label3:;
+            label3:;
                 p3 = p2->field_60;
                 if (p3 != nullptr) {
-                    label4:;
+                label4:;
                     r0 = p3->vf0();
                     r1 = Unk_b4a5e0();
-                    label5:;
-                    v0 = Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), static_cast<Unk_239a418_Type*>(r1));
+                label5:;
+                    v0 = Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
+                                    static_cast<Unk_239a418_Type*>(r1));
                 } else {
-                    label6:;
+                label6:;
                     v0 = false;
                 }
             } else {
-                label7:;
+            label7:;
                 v0 = false;
             }
         } else {
-            label8:;
+        label8:;
             v0 = false;
         }
-        label9:;
+    label9:;
         if (!v0) {
-            label10:;
+        label10:;
             p4 = nullptr;
         } else {
-            label11:;
+        label11:;
             p4 = reinterpret_cast<void*>(reinterpret_cast<u64>(p3) - 0x50);
         }
-        label12:;
+    label12:;
         l0 = Unk_59b250(static_cast<Unk_59b250_Model*>(p4));
         v1 = self->field_1c4;
         switch (v1) {
-        case 0: {
+            case 0: {
             label13:;
-            v2 = 1;
+                v2 = 1;
             label14:;
-            self->field_1c4 = v2;
-            return;
-        }
-        case 1:
+                self->field_1c4 = v2;
+                return;
+            }
+            case 1:
             label15:;
-            if (Unk_5b9400(l0)) {
+                if (Unk_5b9400(l0)) {
                 label16:;
-                return;
-            }
+                    return;
+                }
             label17:;
-            ++self->field_1c4;
-        case 2:
+                ++self->field_1c4;
+            case 2:
             label18:;
-            if (Unk_5b93c0(l0) < 1.0f) {
+                if (Unk_5b93c0(l0) < 1.0f) {
                 label19:;
-                return;
-            }
+                    return;
+                }
             label20:;
-            ++self->field_1c4;
-        case 3: {
+                ++self->field_1c4;
+            case 3: {
             label21:;
-            self->field_88->vf48(&Unk_27d9bd0, Unk_1f24fe8);
+                self->field_88->vf48(&Unk_27d9bd0, Unk_1f24fe8);
             label22:;
-            v2 = self->field_1c4 + 1;
-            self->field_1c4 = v2;
-            return;
-        }
-        case 4:
-            label23:;
-            if (Unk_5b9400(l0)) {
-                label24:;
+                v2 = self->field_1c4 + 1;
+                self->field_1c4 = v2;
                 return;
             }
+            case 4:
+            label23:;
+                if (Unk_5b9400(l0)) {
+                label24:;
+                    return;
+                }
             label25:;
-            ++self->field_1c4;
-        case 5:
+                ++self->field_1c4;
+            case 5:
             label26:;
-            self->field_1c0 = false;
-            self->field_1c4 = 0;
+                self->field_1c0 = false;
+                self->field_1c4 = 0;
             label27:;
-            return;
-        default:
+                return;
+            default:
             label28:;
-            return;
+                return;
         }
     }
-    label29:;
+label29:;
     if (self->field_1c4 != 0) {
-        label30:;
+    label30:;
         return;
     }
-    label31:;
+label31:;
     if (!Unk_cf15b0(self->field_88)) {
-        label32:;
+    label32:;
         return;
     }
-    label33:;
+label33:;
     p5 = self->field_88;
     if (p5->field_6ac != 0) {
-        label34:;
+    label34:;
         p5->vf50(&Unk_27dc6f0, 6);
         self->field_88->vf54(&Unk_27dc750);
     }

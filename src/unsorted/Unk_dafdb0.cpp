@@ -115,7 +115,8 @@ void Unk_dafdb0(void* a0) {
             if (p3 != nullptr) {
                 void* r0 = p3->vf0();
                 void* r1 = Unk_b4a5e0();
-                if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), static_cast<Unk_239a418_Type*>(r1))) {
+                if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
+                                static_cast<Unk_239a418_Type*>(r1))) {
                     p4 = nullptr;
                 } else {
                     p4 = reinterpret_cast<void*>(reinterpret_cast<u64>(p3) - 0x50);
@@ -132,28 +133,28 @@ void Unk_dafdb0(void* a0) {
     Unk_5b9220_Motion l0 = Unk_59b250(static_cast<Unk_59b250_Model*>(p4));
     u32 v0 = self->field_f4;
     switch (v0) {
-    case 0:
-        self->field_f4 = 1;
-        break;
-    case 1:
-        if (Unk_5b9400(l0)) {
+        case 0:
+            self->field_f4 = 1;
             break;
-        }
-        ++self->field_f4;
-    case 2:
-        if (Unk_5b93c0(l0) < 1.0f) {
+        case 1:
+            if (Unk_5b9400(l0)) {
+                break;
+            }
+            ++self->field_f4;
+        case 2:
+            if (Unk_5b93c0(l0) < 1.0f) {
+                break;
+            }
+            self->field_88->vf48(&Unk_27d9bd0, Unk_1f24fe8);
+            ++self->field_f4;
             break;
-        }
-        self->field_88->vf48(&Unk_27d9bd0, Unk_1f24fe8);
-        ++self->field_f4;
-        break;
-    case 3:
-        if (Unk_5b9400(l0)) {
+        case 3:
+            if (Unk_5b9400(l0)) {
+                break;
+            }
+            ++self->field_f4;
+        case 4:
+            self->field_f0 = false;
             break;
-        }
-        ++self->field_f4;
-    case 4:
-        self->field_f0 = false;
-        break;
     }
 }
