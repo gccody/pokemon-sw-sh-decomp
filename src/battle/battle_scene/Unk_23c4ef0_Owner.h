@@ -7,11 +7,13 @@
 // functions see this class. Placeholder names: rename once the class is known.
 #include <arm_neon.h>
 
+#include <memory>
 #include <unordered_map>
 
 #include <types.h>
 
 #include "gflib3/Unk_239a4c0.h"
+#include "unsorted/Unk_23f4660.h"
 
 struct Unk_23c4ef0_Light;
 class Unk_5cfaf0_Name;
@@ -51,6 +53,36 @@ struct Unk_23c4ef0_Info {
     u8 _18[0x20 - 0x18];
 };
 static_assert(sizeof(Unk_23c4ef0_Info) == 0x20, "Unk_23c4ef0_Info");
+
+struct Unk_23c4ef0_Joint;
+
+// What a battle position's object is attached to: the object (its handle), a
+// joint of its model and how.
+struct Unk_975390_Attached {
+    Unk_975390_Attached() {}
+
+    Unk_239a418_Ref<Unk_239a418_Handle> field_0;
+    s32 field_8 = 0;
+    const Unk_23c4ef0_Joint* field_10 = nullptr;
+    bool field_18 = false;
+    bool field_19 = false;
+    bool field_1a = false;
+    bool field_1b = false;
+};
+PKMN_OFFSET_ASSERT(Unk_975390_Attached, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_975390_Attached, field_18, 0x18);
+PKMN_SIZE_ASSERT(Unk_975390_Attached, 0x20);
+
+// Frees it, as Unk_23f4660_Deleter does; assigned member by member.
+struct Unk_975390_Deleter : Unk_23f4660_Deleter {
+    Unk_975390_Deleter(const Unk_23f4660_Deleter& other) : Unk_23f4660_Deleter(other) {}
+    Unk_975390_Deleter& operator=(const Unk_975390_Deleter& other) {
+        field_0 = other.field_0;
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        return *this;
+    }
+};
 
 // A battle position's object: a reference held at +0x548 for each one.
 class Unk_23c4ef0_Poke : public Unk_239a418 {
@@ -129,7 +161,8 @@ public:
     Unk_23c4ef0_Float4 field_440;
     u8 _450[0x463 - 0x450];
     bool field_463;
-    u8 _464[0x4a8 - 0x464];
+    u8 _464[0x488 - 0x464];
+    std::unique_ptr<Unk_975390_Attached, Unk_975390_Deleter> field_488;
     Unk_239a418_Ref<Unk_239a418> field_4a8;
     bool field_4b0;
     u8 _4b1[0x4fc - 0x4b1];
@@ -138,6 +171,7 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3c0, 0x3c0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3d0, 0x3d0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3f0, 0x3f0);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_488, 0x488);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_440, 0x440);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_463, 0x463);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4a8, 0x4a8);

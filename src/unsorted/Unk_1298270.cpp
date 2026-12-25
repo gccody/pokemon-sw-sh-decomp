@@ -7,6 +7,14 @@
 
 #include <algorithm>
 
+class Unk_2432938 {
+public:
+    void Unk_1373710(s32 id, u8 state);
+};
+
+// The time now, in seconds.
+s64 Unk_12a3c50();
+
 // 0x7101298270
 void Unk_1298270_Jobs::Unk_1298270(bool sort) {
     Unk_239a418_Ref<Unk_13736e0_Owner> owner = Unk_24ba4e0->field_268;
@@ -26,4 +34,22 @@ void Unk_1298270_Jobs::Unk_1298270(bool sort) {
         });
     }
     field_3dc = count;
+}
+
+// 0x71012996a0 (Shield 0x71012996d0)
+u32 Unk_1298270_Jobs::Unk_12996a0(bool sort) {
+    Unk_239a418_Ref<Unk_13736e0_Owner> owner = Unk_24ba4e0->field_268;
+    s64 now = Unk_12a3c50();
+    s32 count = 0;
+    for (s32 i = 0; i < field_3dc; i++) {
+        const s32& id = field_140[i];
+        const Unk_13736e0_Entry* entry = Unk_13736e0(owner.m_ptr, id);
+        if (entry->field_0 == 2 && now - entry->field_8 >= entry->field_18 * 3600) {
+            reinterpret_cast<Unk_2432938*>(owner.m_ptr)->Unk_1373710(id, 3);
+            count++;
+        }
+    }
+    if (count > 0 && sort)
+        Unk_1298270(true);
+    return count;
 }
