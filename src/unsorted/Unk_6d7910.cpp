@@ -19,6 +19,7 @@ struct Unk_fefcb0_Weak {
 };
 
 extern u64 Unk_24ba170;
+void Unk_6aea40(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
 void Unk_6aeb70(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
 
 struct Unk_6d7910_Node {
@@ -60,6 +61,16 @@ inline Unk_fefcb0_Weak<Unk_23b8fb8> Unk_6d7910_WeakOf(Unk_6d7910_Self* object) {
     return Unk_fefcb0_Weak<Unk_23b8fb8>(object->vf2(), object);
 }
 
+// Starts listening to the peer manager.
+// 0x71006d7840
+void Unk_6d7840(void* a0, u64 a1) {
+    Unk_6d7910_Self* self = static_cast<Unk_6d7910_Self*>(a0);
+    Unk_6aea40(Unk_24ba170, Unk_6d7910_WeakOf(self));
+    self->field_280 = a1;
+    self->field_70 = true;
+}
+
+// Stops listening and clears the map.
 // 0x71006d7910
 void Unk_6d7910(void* a0) {
     Unk_6d7910_Self* self = static_cast<Unk_6d7910_Self*>(a0);
