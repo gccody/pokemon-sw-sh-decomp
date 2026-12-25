@@ -10,12 +10,15 @@
 class Unk_1266a80_Callable {
 public:
     struct Functions {
+        Functions() : field_0(nullptr), field_8(nullptr), field_10(nullptr), field_18(nullptr) {}
+
         void* field_0;
         void (*field_8)(void* storage);
         void (*field_10)(const void* src, void* dst);
         void (*field_18)(void* src, void* dst);
     };
 
+    Unk_1266a80_Callable() {}
     template <class Call, class Dispose, class Copy, class Move, class T>
     Unk_1266a80_Callable(Call call, Dispose dispose, Copy copy, Move move, const T& bound)
         : functions() {
@@ -33,16 +36,17 @@ public:
     }
     ~Unk_1266a80_Callable() { Reset(); }
 
-    Functions functions;
-    alignas(16) u8 storage[0x60];
-
-private:
     void Reset() {
         if (void (*dispose)(void*) = functions.field_8) {
             functions = Functions();
             dispose(storage);
         }
     }
+
+    Functions functions;
+    alignas(16) u8 storage[0x60];
+
+private:
     void Take(const Unk_1266a80_Callable& other) {
         if (void (*copy)(const void*, void*) = other.functions.field_10) {
             copy(other.storage, storage);
