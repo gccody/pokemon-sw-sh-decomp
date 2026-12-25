@@ -54,14 +54,15 @@ public:
     bool field_f5;
     u8 _f6;
     bool field_f7;
-    u8 _f8;
+    bool field_f8;
     bool field_f9;
     bool field_fa;
     bool field_fb;
     bool field_fc;
     u8 _fd[0x3];
     nn::pia::Unk_165e060 field_100;
-    u8 _110[0x18];
+    u16 field_110;
+    u8 _112[0x16];
     u64 field_128;
 };
 }  // namespace session
