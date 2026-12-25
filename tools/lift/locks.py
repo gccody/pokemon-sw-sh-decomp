@@ -12,6 +12,8 @@ reference is found (jump threading), and from the exchange to the rest.
 whose result is the object: null where there is none."""
 from __future__ import annotations
 
+import re
+
 from .ir import OBJECT, Block, Val
 
 # the handle is an object of the caller's own placeholder class: only what the lock reads is named here
@@ -34,6 +36,20 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
     } while (count != 0);
     return Unk_239a418_Ref<T>();
 }"""
+
+# whether the handle still has its object: read as the lock reads the count, or clang computes its address twice
+ALIVE = """inline bool Unk_IsAlive(void* handle) {
+    return __atomic_load_n(reinterpret_cast<s32*>(static_cast<u8*>(handle) + 0x54), __ATOMIC_ACQUIRE) != 0;
+}"""
+
+
+def alive(func: str) -> str:
+    """The text with the test of a handle that's locked behind it as a call: `if (Unk_IsAlive(p0.m_ptr))`."""
+    for h in dict.fromkeys(re.findall(r"\bUnk_LockAs<\w+>\((\w+\.m_ptr)\)", func)):
+        if re.search(rf"\bw{h[1:-6]}\.Get\(\) == nullptr", func):
+            func = re.sub(rf"__atomic_load_n\(&{re.escape(h)}->field_54, __ATOMIC_ACQUIRE\) (!=|==) 0",
+                          lambda m, h=h: f"{'' if m[1] == '!=' else '!'}Unk_IsAlive({h})", func)
+    return func
 
 
 class Locks:
@@ -211,6 +227,7 @@ class Locks:
         c = Val("call", [h], 8, self.env.helper("Unk_LockAs", key.removesuffix("::Unk_GetType")), blk=p)
         c.n, c.pc = first.n, first.pc
         v = Val("callres", [c], 8, "x0", blk=p)
+        v.n = c.n + 0.25        # before all that reads it, even what follows in the same block
         self.taken.add(c.n)
         self.locked[key] = None if getter.op == "getter" else made.imm
         self.f.blocks = [y for y in self.f.blocks if y not in blocks and y is not again]
