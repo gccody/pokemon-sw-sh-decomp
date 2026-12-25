@@ -1,7 +1,7 @@
 // Scope: common
 // Functions that start net requests (what they share:
 // src/unsorted/net_request/Unk_6ce3d0.h), one for each: LeaveSession,
-// BrowseSession, Reconnect. Placeholder names: rename once the classes are
+// BrowseSession, CloseSession, Reconnect. Placeholder names: rename once the classes are
 // known.
 #include "unsorted/net_request/Unk_6ce3d0.h"
 
@@ -36,6 +36,8 @@ struct Unk_1085320_Words2 {
     const u32* field_8;
 };
 u8 Unk_6a0d40();
+
+class Unk_2414608;
 
 class Unk_2414708 : public Unk_239a418 {};
 
@@ -109,6 +111,36 @@ void Unk_10d02b0_call(Unk_10d02b0*);
 struct Unk_10d0310;
 struct Unk_10d0310_arg1;
 void Unk_10d0310_set(Unk_10d0310*, Unk_10d0310_arg1*);
+struct Unk_10d0e10;
+void Unk_10d0e10_call(Unk_10d0e10*);
+struct Unk_10d0e20;
+void Unk_10d0e20_call(Unk_10d0e20*);
+struct Unk_10d0e60;
+struct Unk_10d0e60_arg1;
+void Unk_10d0e60_call(const Unk_10d0e60*, Unk_10d0e60_arg1*);
+struct Unk_10d0e80;
+struct Unk_10d0e80_arg1;
+void Unk_10d0e80_set(Unk_10d0e80*, Unk_10d0e80_arg1*);
+struct Unk_10d0e90;
+void Unk_10d0e90_call(Unk_10d0e90*);
+struct Unk_10d0ea0;
+void Unk_10d0ea0_call(Unk_10d0ea0*);
+struct Unk_10d0ee0;
+struct Unk_10d0ee0_arg1;
+void Unk_10d0ee0_call(const Unk_10d0ee0*, Unk_10d0ee0_arg1*);
+struct Unk_10d0f00;
+struct Unk_10d0f00_arg1;
+void Unk_10d0f00_set(Unk_10d0f00*, Unk_10d0f00_arg1*);
+struct Unk_10d0f10;
+void Unk_10d0f10_call(Unk_10d0f10*);
+struct Unk_10d0f70;
+void Unk_10d0f70_call(Unk_10d0f70*);
+struct Unk_10d0fb0;
+struct Unk_10d0fb0_arg1;
+void Unk_10d0fb0_call(const Unk_10d0fb0*, Unk_10d0fb0_arg1*);
+struct Unk_10d0fd0;
+struct Unk_10d0fd0_arg1;
+void Unk_10d0fd0_set(Unk_10d0fd0*, Unk_10d0fd0_arg1*);
 struct Unk_10d2b80;
 struct Unk_10d2b80_arg1;
 void Unk_10d2b80_call(const Unk_10d2b80*, Unk_10d2b80_arg1*);
@@ -194,6 +226,34 @@ bool Unk_10cd760(void* arg0, const Unk_6ce3d0_Callable& done, const Unk_6ce3d0_C
             .m_ptr
             ->Unk_OnCancelled(Unk_Bind(Unk_10d0250_call, Unk_10d02b0_call, Unk_10d02f0_call,
                                        Unk_10d0310_set, system.m_ptr))
+            .m_ptr->Unk_Start();
+    Unk_LockRef<Unk_2417b28>(system).m_ptr->Unk_Run(Unk_AsOwner(task));
+    return true;
+}
+
+// 0x71010cdf00
+bool Unk_10cdf00(const Unk_6ce3d0_Callable& done, const Unk_6ce3d0_Callable& failed) {
+    Unk_239a418_Ref<Unk_239a418_Handle> system(Unk_24ba668->field_b8->field_58);
+    if (Unk_LockRef<Unk_2417b28>(system).m_ptr->field_60.m_ptr != nullptr)
+        return false;
+    Unk_239a418_Allocator* allocator = Unk_24ba560->field_c8;
+    Unk_239a418_Ref<Unk_240da18> onDone = Unk_107da50(allocator, done);
+    Unk_239a418_Ref<Unk_240da18> onFailed = Unk_107da50(allocator, failed);
+    if (onDone.m_ptr == nullptr)
+        return false;
+    if (onFailed.m_ptr == nullptr)
+        return false;
+    Unk_239a418_Ref<Unk_6ce3d0_Base> task =
+        Unk_OwnerOf(Unk_MakeOwner<Unk_240b8a8>(allocator, "RequestCloseSession")
+                        .m_ptr->Unk_Add<Unk_2414608>())
+            ->Unk_OnDone(Unk_Bind(Unk_10d0e10_call, Unk_10d0e20_call, Unk_10d0e60_call,
+                                  Unk_10d0e80_set, onDone.m_ptr))
+            .m_ptr
+            ->Unk_OnFailed(Unk_Bind(Unk_10d0e90_call, Unk_10d0ea0_call, Unk_10d0ee0_call,
+                                    Unk_10d0f00_set, onFailed.m_ptr))
+            .m_ptr
+            ->Unk_OnCancelled(Unk_Bind(Unk_10d0f10_call, Unk_10d0f70_call, Unk_10d0fb0_call,
+                                       Unk_10d0fd0_set, system.m_ptr))
             .m_ptr->Unk_Start();
     Unk_LockRef<Unk_2417b28>(system).m_ptr->Unk_Run(Unk_AsOwner(task));
     return true;
