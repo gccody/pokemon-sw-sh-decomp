@@ -15,29 +15,6 @@ struct pead::CriticalSection {
     void Unk_1721600();
     ~CriticalSection();
 };
-struct Unk_1716f60_Self_40;
-struct Unk_1716f60_Self {
-    u64 _0[0x7];
-    u64 field_38;
-    Unk_1716f60_Self_40* field_40;
-    u8 _48[0x40];
-    u32 field_88;
-    u8 _8c[0x4];
-    u8 field_90[0x40];
-    u8 field_d0;
-};
-PKMN_OFFSET_ASSERT(Unk_1716f60_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_1716f60_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_1716f60_Self, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_1716f60_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_1716f60_Self, field_d0, 0xd0);
-struct Unk_1716f60_Self_40 {
-    u64 _0[0x12];
-    u8 field_90[0x40];
-    u8 field_d0;
-};
-PKMN_OFFSET_ASSERT(Unk_1716f60_Self_40, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_1716f60_Self_40, field_d0, 0xd0);
 struct pead::Heap {
     ~Heap();
     u64 _0[0x12];
@@ -114,46 +91,9 @@ PKMN_OFFSET_ASSERT(Unk_1719a20_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1719a20_Self, field_5c, 0x5c);
 PKMN_OFFSET_ASSERT(Unk_1719a20_Self, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_1719a20_Self, field_d0, 0xd0);
-u64 Unk_1717020(void*);
-u64 Unk_1717120(void*);
 void Unk_1716680(Unk_17166a0_arg0*, Unk_17166a0_arg0*);
 void Unk_17166a0(Unk_17166a0_arg0*);
 extern pead::CriticalSection Unk_27fba28;
-
-// 0x7101716f60
-u64 Unk_1716f60(void* a0) {
-    Unk_1716f60_Self* self = static_cast<Unk_1716f60_Self*>(a0);
-    if (self->field_40 != nullptr) {
-        pead::CriticalSection* p0;
-        if (!(self->field_d0 & 1)) {
-            p0 = nullptr;
-        } else {
-            reinterpret_cast<pead::CriticalSection*>(self->field_90)->Unk_17215f0();
-            p0 = reinterpret_cast<pead::CriticalSection*>(self->field_90);
-        }
-        Unk_1716f60_Self_40* p1 = self->field_40;
-        if (p1->field_d0 & 1) {
-            reinterpret_cast<pead::CriticalSection*>(p1->field_90)->Unk_17215f0();
-        }
-        u64 v0;
-        if (self->field_88 == 1) {
-            u64 r0 = Unk_1717020(self);
-            v0 = r0;
-        } else {
-            u64 r1 = Unk_1717120(self);
-            v0 = r1;
-        }
-        if (p1->field_d0 & 1) {
-            reinterpret_cast<pead::CriticalSection*>(p1->field_90)->Unk_1721600();
-        }
-        if (p0 == nullptr) {
-            return v0;
-        }
-        p0->Unk_1721600();
-        return v0;
-    }
-    return self->field_38;
-}
 
 // 0x7101719550
 pead::Heap::~Heap() {
