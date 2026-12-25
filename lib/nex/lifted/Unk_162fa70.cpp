@@ -15,7 +15,6 @@ namespace nn { namespace nex { struct Key; } }
 namespace nn { namespace nex { struct ProtocolCallContext; } }
 namespace nn { namespace nex { struct StationURL; } }
 namespace nn { namespace nex { struct String; } }
-namespace nn { namespace nex { struct _DDL_NintendoNotificationEvent; } }
 struct Unk_15b6dc0_Result {
     u64 _0[0x1];
     u16 field_8;
@@ -111,22 +110,6 @@ struct Unk_23a2630 {
     virtual void vf0();
     virtual void vf1();
     Unk_23a2630() {}
-};
-struct Unk_16386f0_Self_20;
-struct nn::nex::_DDL_NintendoNotificationEvent {
-    ~_DDL_NintendoNotificationEvent();
-    u64 _0[0x4];
-    Unk_16386f0_Self_20* field_20;
-};
-PKMN_OFFSET_ASSERT(nn::nex::_DDL_NintendoNotificationEvent, field_20, 0x20);
-struct Unk_16386f0_Self_20 {
-    virtual void vf0();
-    virtual void vf1();
-};
-struct Unk_2454f68 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_2454f68() {}
 };
 struct Unk_16387c0_Self_8;
 struct Unk_16387c0_Self {
@@ -394,16 +377,6 @@ void Unk_1636cb0(void* a0, void* a1, u64 a2) {
 void Unk_1636d00(void* a0) {
     Unk_1636d00_Self* self = static_cast<Unk_1636d00_Self*>(a0);
     strncpy(reinterpret_cast<char*>(&Unk_27f9978), static_cast<const char*>(self->field_18), 0x7f);
-}
-
-// 0x71016386f0
-nn::nex::_DDL_NintendoNotificationEvent::~_DDL_NintendoNotificationEvent() {
-    new (this) Unk_2454f68;
-    Unk_16386f0_Self_20* p0 = field_20;
-    if (p0 == nullptr) {
-        return;
-    }
-    p0->vf1();
 }
 
 // 0x71016387c0
