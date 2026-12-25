@@ -84,6 +84,9 @@ public:
         return &type;
     }
 
+    // 0x7100c692c0: from the allocator, the owner's field_78 and a table
+    // (src/unsorted/Unk_Table.h).
+    Unk_23dcdd0(void* allocator, void* field_78, void* table);
     ~Unk_23dcdd0() override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
     void vf8() override;
