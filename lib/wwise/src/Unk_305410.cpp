@@ -6,8 +6,7 @@
 // 0x7100305410
 u32 Unk_305410(uintptr_t settings) {
     const u32* s = reinterpret_cast<const u32*>(settings);
-    // Unk_3044e0 takes no argument: x0 still holds `settings` when it's called.
-    if (!Unk_3044e0(const_cast<u32*>(s)) && s != nullptr)
+    if (!Unk_3044e0() && s != nullptr)
         return Unk_3043e0(s[0], s[1]);
     return 2;
 }

@@ -1,0 +1,206 @@
+// Scope: common
+// Lifted from the original's instructions by tools/liftgen.py: placeholder
+// types and names. Rename and move once the owning classes are known.
+#include <types.h>
+#include <types.h>
+
+inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
+
+struct Unk_177cd90;
+struct Unk_1781780;
+struct Unk_1789c10_MemoryPool;
+struct Unk_1790b10;
+struct Unk_1790c70;
+struct Unk_246ab18 {
+    virtual ~Unk_246ab18();
+    Unk_246ab18();
+    u64 field_8;
+    u64 field_10;
+    u64 field_18;
+    u64 field_20;
+    u64 field_28;
+    u8 field_30[0x20];
+    void* field_50;
+    void* field_58;
+    void* field_60;
+    void* field_68;
+    void* field_70;
+    void* field_78;
+    u8 field_80[0x1800];
+    u64 field_1880;
+    u8 field_1888[0x320];
+    u32 field_1ba8;
+    u8 _1bac[0x20];
+    u32 field_1bcc;
+    u16 field_1bd0;
+    u8 _1bd2[0x2];
+    u32 field_1bd4;
+    u64 field_1bd8;
+    u64 field_1be0;
+    u64 field_1be8;
+    u64 field_1bf0;
+    u64 field_1bf8;
+    u64 field_1c00;
+    u64 field_1c08;
+    u64 field_1c10;
+    u64 field_1c18;
+    u64 field_1c20;
+    u64 field_1c28;
+    u64 field_1c30;
+    u64 field_1c38;
+    u64 field_1c40;
+    u8 field_1c48;
+    u8 _1c49[0x7];
+    u8 field_1c50[0xd8];
+    u8 field_1d28[0x48];
+    u8 field_1d70[0x120];
+    u64 field_1e90;
+    u64 field_1e98;
+    u8 field_1ea0[0x18];
+    bool field_1eb8;
+    u8 _1eb9[0x7];
+    u64 field_1ec0;
+};
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_28, 0x28);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1880, 0x1880);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1888, 0x1888);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1ba8, 0x1ba8);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1bcc, 0x1bcc);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1bd0, 0x1bd0);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1bd4, 0x1bd4);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1bd8, 0x1bd8);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1be0, 0x1be0);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1be8, 0x1be8);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1bf0, 0x1bf0);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1bf8, 0x1bf8);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c00, 0x1c00);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c08, 0x1c08);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c10, 0x1c10);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c18, 0x1c18);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c20, 0x1c20);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c28, 0x1c28);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c30, 0x1c30);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c38, 0x1c38);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c40, 0x1c40);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c48, 0x1c48);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1c50, 0x1c50);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1d28, 0x1d28);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1d70, 0x1d70);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1e90, 0x1e90);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1e98, 0x1e98);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1ea0, 0x1ea0);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1eb8, 0x1eb8);
+PKMN_OFFSET_ASSERT(Unk_246ab18, field_1ec0, 0x1ec0);
+struct Unk_177e320_Self_80 {
+    Unk_177e320_Self_80* field_0;
+    Unk_177e320_Self_80* field_8;
+    u8 _10[0x8];
+    void* field_18;
+    void* field_20;
+    u8 _28[0x8];
+    void* field_30;
+    void* field_38;
+    u8 _40[0x8];
+    void* field_48;
+    void* field_50;
+    u8 _58[0x8];
+};
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_38, 0x38);
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_177e320_Self_80, field_50, 0x50);
+struct Unk_246a758 {
+    virtual ~Unk_246a758();
+    virtual void vf2();
+    virtual void vf3();
+    Unk_246a758() {}
+};
+struct Unk_246ab48 {
+    virtual ~Unk_246ab48();
+    virtual void vf2();
+    virtual void vf3();
+    Unk_246ab48() {}
+};
+void Unk_1781780_set(Unk_1781780*);
+void Unk_1790b10_set(Unk_1790b10*);
+void Unk_1790c70_set(Unk_1790c70*);
+void Unk_1789be0(Unk_1789c10_MemoryPool*);
+void Unk_177cd90_set(Unk_177cd90*, u64, u16, u16, u16, u8, bool);
+
+// 0x710177e320
+Unk_246ab18::Unk_246ab18() {
+    void* p0 = field_30;
+    field_8 = 0;
+    field_10 = 0;
+    field_18 = 0;
+    field_20 = 0;
+    field_28 = 0;
+    Unk_1781780_set(static_cast<Unk_1781780*>(p0));
+    field_50 = &field_50;
+    field_58 = &field_50;
+    field_60 = &field_60;
+    field_68 = &field_60;
+    field_70 = &field_70;
+    field_78 = &field_70;
+    Unk_177e320_Self_80* p1 = reinterpret_cast<Unk_177e320_Self_80*>(field_80);
+    do {
+        p1->field_0 = p1;
+        p1->field_8 = p1;
+        p1->field_18 = &p1->field_18;
+        p1->field_20 = &p1->field_18;
+        p1->field_30 = &p1->field_30;
+        p1->field_38 = &p1->field_30;
+        p1->field_48 = &p1->field_48;
+        p1->field_50 = &p1->field_48;
+        p1 = p1 + 1;
+    } while (p1 != reinterpret_cast<Unk_177e320_Self_80*>(&field_1880));
+    field_1880 = 0;
+    field_1ba8 = 0;
+    field_1bcc = 0;
+    field_1bd0 = 0;
+    field_1bd4 = 1;
+    field_1bd8 = 0;
+    field_1be0 = 0;
+    field_1be8 = 0;
+    field_1bf0 = 0;
+    field_1bf8 = 0;
+    field_1c00 = 0;
+    field_1c08 = 0;
+    field_1c10 = 0;
+    field_1c18 = 0;
+    field_1c20 = 0;
+    field_1c28 = 0;
+    field_1c30 = 0;
+    field_1c38 = 0;
+    field_1c40 = 0;
+    field_1c48 = 1;
+    Unk_1790b10_set(reinterpret_cast<Unk_1790b10*>(field_1c50));
+    Unk_1790c70_set(reinterpret_cast<Unk_1790c70*>(field_1d28));
+    Unk_1789be0(reinterpret_cast<Unk_1789c10_MemoryPool*>(field_1d70));
+    void* p2 = field_1ea0;
+    field_1e98 = 0;
+    field_1e90 = 0;
+    new (reinterpret_cast<u8*>(this) + 0x1ea0) Unk_246a758;
+    field_1ec0 = static_cast<u64>(-1);
+    Unk_177cd90_set(static_cast<Unk_177cd90*>(p2), 0, 0xc, 0, 0, 0, true);
+    field_1ec0 = static_cast<u64>(-1);
+    field_1eb8 = false;
+    new (reinterpret_cast<u8*>(this) + 0x1ea0) Unk_246ab48;
+    for (u64 i = 0; i < 0x320; ++i) field_1888[i] = 0;
+}

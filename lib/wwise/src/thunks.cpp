@@ -21,7 +21,8 @@ void Unk_316ee0(void* self);
 void Unk_3191e0(void* self);
 struct Unk_237dba8;
 void Unk_31b340(Unk_237dba8* self, void* owner);
-void Unk_34d6a0(void* self);
+struct Unk_34d6a0_Self;
+void Unk_34d6a0(Unk_34d6a0_Self* self, u64);
 void Unk_34fc00(void* self, u32, u64);
 void Unk_34fc50(void* self, u64, u64);
 void Unk_34fdc0(void* self, u32, u64);
@@ -41,7 +42,8 @@ void Unk_38b400(void* self);
 void Unk_38c900(void* self);
 void Unk_38d590(void* self);
 void Unk_38dcd0(void* self);
-void Unk_38ddf0(void* self);
+struct Unk_38ddf0_Self;
+s32 Unk_38ddf0(Unk_38ddf0_Self* self, f32);
 void Unk_3a7f50(void* self);
 void Unk_3b3970(void* self);
 void Unk_3c2c30(void* self);
@@ -198,8 +200,8 @@ void Unk_3a7310(void* self) {
 }
 
 // 0x71003bd690
-void Unk_3bd690(void* self) {
-    Unk_34d6a0(static_cast<u8*>(self) + 0xd8);
+void Unk_3bd690(void* self, u64 arg1) {
+    Unk_34d6a0(reinterpret_cast<Unk_34d6a0_Self*>(static_cast<u8*>(self) + 0xd8), arg1);
 }
 
 // 0x71003cbcd0
@@ -268,8 +270,8 @@ void Unk_3e0550(void* self) {
 }
 
 // 0x71003e0770
-void Unk_3e0770(void* self) {
-    Unk_38ddf0(reinterpret_cast<void**>(self)[3]);
+s32 Unk_3e0770(void* self, f32 arg1) {
+    return Unk_38ddf0(reinterpret_cast<Unk_38ddf0_Self**>(self)[3], arg1);
 }
 
 // 0x71003e1fb0

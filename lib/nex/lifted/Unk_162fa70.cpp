@@ -5,7 +5,6 @@
 #include <new>
 #include <types.h>
 
-struct Unk_15b7a70;
 struct Unk_15d7280;
 struct Unk_15d7310;
 struct Unk_15d7310_arg2;
@@ -102,32 +101,6 @@ struct Unk_1636d00_Self {
     void* field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_1636d00_Self, field_18, 0x18);
-struct Unk_2454a10 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_2454a10(void*, u64);
-    bool field_8;
-    u8 _9[0x7];
-    u8 field_10[0x40];
-    u64 field_50;
-    u8 field_58[0x28];
-    u8 field_80[0x8];
-    u64 field_88;
-    u8 _90[0x8];
-    bool field_98;
-    u8 _99[0xf];
-    void* field_a8;
-    u64 field_b0;
-};
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_2454a10, field_b0, 0xb0);
 struct Unk_244f8e8 {
     Unk_244f8e8(void*);
 };
@@ -268,7 +241,6 @@ void Unk_15d7290(void*, void*, u32);
 void Unk_15d7310_set(Unk_15d7310*, u64, const Unk_15d7310_arg2*);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 extern u8 Unk_27f9978;
-void Unk_15b7a70_set(Unk_15b7a70*);
 void Unk_1638820(u64, void*);
 void Unk_1638870(u64, void*);
 
@@ -422,21 +394,6 @@ void Unk_1636cb0(void* a0, void* a1, u64 a2) {
 void Unk_1636d00(void* a0) {
     Unk_1636d00_Self* self = static_cast<Unk_1636d00_Self*>(a0);
     strncpy(reinterpret_cast<char*>(&Unk_27f9978), static_cast<const char*>(self->field_18), 0x7f);
-}
-
-// 0x7101636d60
-Unk_2454a10::Unk_2454a10(void* a0, u64 a1) {
-    new (reinterpret_cast<Unk_244f8e8*>(field_10)) Unk_244f8e8(a0);
-    nn::nex::Key* p0 = reinterpret_cast<nn::nex::Key*>(field_58);
-    field_50 = a1;
-    new (p0) nn::nex::Key();
-    Unk_15b7a70_set(reinterpret_cast<Unk_15b7a70*>(field_80));
-    field_98 = false;
-    new (reinterpret_cast<u8*>(this) + 0x90) Unk_23a2630;
-    field_88 = 0x100000001;
-    field_a8 = &field_98;
-    field_b0 = 0x10;
-    field_8 = false;
 }
 
 // 0x71016386f0

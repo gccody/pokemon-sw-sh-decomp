@@ -270,7 +270,7 @@ struct Unk_2380d10_T {
 extern Unk_2380d10_T Unk_2380d10;
 
 int Unk_305450(void* a0, u32 size, u32 a2, u32 a3, u32 a4);
-bool Unk_3044e0(void* a0);
+bool Unk_3044e0();
 void Unk_305660(int poolId);
 void Unk_3338a0(void* settings);
 extern "C" void* memcpy(void* dest, const void* src, size_t size);
@@ -289,7 +289,7 @@ u32 Unk_368900() {
 
 // 0x7100368990
 void Unk_368990(void* a0) {
-    if (Unk_3044e0(a0) && Unk_2381488 != -1) {
+    if (Unk_3044e0() && Unk_2381488 != -1) {
         Unk_305660(Unk_2381488);
         Unk_2381488 = -1;
     }

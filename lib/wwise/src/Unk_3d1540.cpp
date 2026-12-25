@@ -29,7 +29,7 @@ u64 Unk_369930_get(const Unk_369930* self);
 void Unk_356bc0(Unk_24df148_Node* self, u32 key, u32* result);
 void Unk_368ee0(u32 arg0, u64 arg1, u32 arg2, void** buffer, u32* size);
 u32 Unk_37b3e0(Unk_37d6b0_T* self, u64 arg1, u64 arg2, u64 arg3);
-void Unk_3ad110(Unk_24df148_Config arg0, Unk_24df148_Config arg1, void* arg2);
+u32 Unk_3ad110(Unk_24df148_Config arg0, Unk_24df148_Config arg1, f32 arg2, void* arg3);
 u32 Unk_3b1200(Unk_37d6b0_T* self, f32 arg1, Unk_24df148_Config arg2, f32 arg3, void* arg4);
 u32 Unk_3c0e30(Unk_3c0e30_T* self, Unk_3c0e30_Alloc* alloc, u32 count);
 void Unk_3c0fb0(Unk_3c0e30_T* self, Unk_3c0e30_Alloc* alloc);
@@ -338,17 +338,17 @@ static inline void Unk_3d32b0_Fix(Unk_24df148_Config& config) {
 
 // 0x71003d32b0
 u32 Unk_3d32b0(Unk_24df148_Bus* self, Unk_24df148_Config arg1, Unk_24df148_Config arg2,
-               void* arg3) {
+               f32 arg3, void* arg4) {
     Unk_3d32b0_Fix(arg1);
     Unk_3d32b0_Fix(arg2);
-    Unk_3ad110(arg1, arg2, arg3);
+    Unk_3ad110(arg1, arg2, arg3, arg4);
     return 1;
 }
 
 // 0x71003d3340
 u32 Unk_3d3340(Unk_24df148_Sub* self, Unk_24df148_Config arg1, Unk_24df148_Config arg2,
-               void* arg3) {
-    return Unk_3d32b0(Unk_24df148_Outer(self), arg1, arg2, arg3);
+               f32 arg3, void* arg4) {
+    return Unk_3d32b0(Unk_24df148_Outer(self), arg1, arg2, arg3, arg4);
 }
 
 // 0x71003d3530

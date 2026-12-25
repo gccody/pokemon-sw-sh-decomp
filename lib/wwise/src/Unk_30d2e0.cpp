@@ -102,7 +102,9 @@ struct Unk_2382488_Base18 {
 class Unk_2382488 : public Unk_2382488_Base0, public Unk_2382488_Base10,
                     public Unk_2382488_Base18 {
 public:
-    u8 _20[0x60];
+    u8 _20[8];
+    void* field_28;
+    u8 _30[0x50];
     f32 field_80;
     f32 field_84;
     f32 field_88;
@@ -194,9 +196,7 @@ public:
         vf13();
     }
     void vf31(void* a1, f32 a2) override;
-    // NON_MATCHING: its thunk 0x710030d630 (the function is the leafgen one):
-    // field_16c is addressed as this - 0x154 here, the original keeps the
-    // adjusted this (sub x8, x0, #0x2c0; ldrh [x8, #0x16c]).
+    // Its thunk 0x710030d630 (the function is the leafgen one)
     void vf32(u32 a1, f32 a2) override {
         if (a1 == 0x36) {
             field_214 = a2;
@@ -209,7 +209,7 @@ public:
 
     void Unk_30d650();
 
-    void Move(s32 delta) {
+    void Unk_Move(s32 delta) {
         field_288 += delta;
         field_264 += delta;
         field_26b_22 = 1;
@@ -230,9 +230,6 @@ void Unk_237c628::vf0(u32 a1, bool a2) {
 }
 
 // 0x710030d370, and its thunk 0x710030d400
-// NON_MATCHING: the thunk 0x710030d400 (the function matches): it addresses
-// the fields from the incoming this (ldur [x8, #-0xac]), the original from
-// the adjusted one (sub x0, x0, #0x2c0; ldr [x0, #0x214]).
 void Unk_237c628::vf28(u32 a1) {
     if (a1 != 0xffffffff) {
         u32 value = Unk_Round(a1 / field_214);
@@ -288,9 +285,9 @@ void Unk_237c628::Unk_30d650() {
         s32 length = Unk_Round(Unk_2382e78 * field_214);
         s32 rest = position % length;
         if (rest > length / 2 || field_264 < rest)
-            Move(length - rest);
+            Unk_Move(length - rest);
         else if (rest > 0)
-            Move(-rest);
+            Unk_Move(-rest);
     }
     field_26b_29 = 1;
 }

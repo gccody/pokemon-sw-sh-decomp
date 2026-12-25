@@ -1,0 +1,139 @@
+// Scope: common
+#include <types.h>
+
+#include <types.h>
+
+void* Unk_15b6dc0(size_t size);
+void Unk_15b6e10(void* p);
+
+void* Unk_15bbf10(size_t size);
+void Unk_15bbf60(void* p);
+
+namespace nn {
+namespace nex {
+
+class RootObject {
+public:
+    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+    static void* operator new(size_t, void* p) noexcept { return p; }
+    static void* operator new[](size_t size) noexcept { return Unk_15bbf10(size); }
+    static void operator delete(void* p) { Unk_15b6e10(p); }
+    static void operator delete(void*, void*) noexcept {}
+    static void operator delete[](void* p) { Unk_15bbf60(p); }
+    virtual ~RootObject() {}
+};
+PKMN_SIZE_ASSERT(RootObject, 0x8);
+
+class Unk_15b6dc0_Object {
+public:
+    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+    static void* operator new(size_t, void* p) noexcept { return p; }
+    static void* operator new[](size_t size) noexcept { return Unk_15bbf10(size); }
+    static void operator delete(void* p) { Unk_15b6e10(p); }
+    static void operator delete(void*, void*) noexcept {}
+};
+
+}
+}
+
+namespace nn {
+namespace nex {
+class String;
+}
+}
+
+void Unk_15bc1e0(nn::nex::String* self, const char* str, size_t length);
+
+namespace nn {
+namespace nex {
+
+class String : public RootObject {
+public:
+    String() : m_ptr(m_buf), m_capacity(sizeof(m_buf)) { m_buf[0] = '\0'; }
+
+    explicit String(const char* text) {
+        m_buf[0] = '\0';
+        m_ptr = m_buf;
+        m_capacity = sizeof(m_buf);
+        Unk_15bc1e0(this, text, static_cast<size_t>(-1));
+    }
+
+    String(const String& other) : String() { Unk_15bc1e0(this, other.m_ptr, static_cast<size_t>(-1)); }
+
+    String(String&& other) noexcept : String() {
+        if (this != &other) {
+            Unk_15ac280(other);
+        }
+    }
+
+    String(const char* first, size_t firstLength, const char* second, size_t secondLength);
+    virtual ~String() { Unk_15bc310(); }
+
+    String& operator=(const String& other);
+
+    void Unk_15ac280(String& other);
+
+    void Unk_15bc310();
+
+    char m_buf[16];
+    char* m_ptr;
+    size_t m_capacity;
+};
+PKMN_SIZE_ASSERT(String, 0x28);
+PKMN_OFFSET_ASSERT(String, m_ptr, 0x18);
+
+}
+}
+#include <pia/common/Unk_165e060.h>
+struct Unk_1655190;
+template <typename T>
+inline T* Unk_Temporary(T&& value) {
+    return &value;
+}
+struct Unk_16e9360_Self {
+    u64 _0[0xb];
+    void* field_58;
+    u8 _60[0x78];
+    void* field_d8;
+    u8 _e0[0x58];
+    u8 field_138[0x8];
+    u8 field_140[0x14];
+    u32 field_154;
+    u8 _158[0x168];
+    u32* field_2c0;
+};
+PKMN_OFFSET_ASSERT(Unk_16e9360_Self, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_16e9360_Self, field_d8, 0xd8);
+PKMN_OFFSET_ASSERT(Unk_16e9360_Self, field_138, 0x138);
+PKMN_OFFSET_ASSERT(Unk_16e9360_Self, field_140, 0x140);
+PKMN_OFFSET_ASSERT(Unk_16e9360_Self, field_154, 0x154);
+PKMN_OFFSET_ASSERT(Unk_16e9360_Self, field_2c0, 0x2c0);
+bool Unk_159f950(void*, void*, void*, void*, void*);
+void Unk_1655190_update(Unk_1655190*);
+
+// 0x71016e9360
+nn::pia::Unk_165e060 Unk_16e9360(void* a0, void* a1) {
+    Unk_16e9360_Self* self = static_cast<Unk_16e9360_Self*>(a0);
+    u32* p1_ = static_cast<u32*>(a1);
+    if (p1_ == nullptr) {
+        return nn::pia::Unk_165e060Value<0x10c07>();
+    }
+    if (*p1_ == 1) {
+        return nn::pia::Unk_165e060Value<0x10c07>();
+    }
+    if (self->field_2c0 != nullptr) {
+        return nn::pia::Unk_165e060Value<0x10c08>();
+    }
+    if (self->field_154 == 1) {
+        return nn::pia::Unk_165e060Value<0x10c08>();
+    }
+    self->field_2c0 = p1_;
+    u8* station = reinterpret_cast<u8*>(&self->field_140);
+    bool r0 = Unk_159f950(self->field_58, station, self->field_d8, self->field_138, Unk_Temporary(nn::nex::String("")));
+    if (r0) {
+        Unk_1655190_update(reinterpret_cast<Unk_1655190*>(self->field_2c0));
+        return nn::pia::Unk_165e060Value<0>();
+    }
+    self->field_2c0 = nullptr;
+    return nn::pia::Unk_165e060Value<0xac5a>();
+}

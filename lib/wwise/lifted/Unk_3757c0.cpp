@@ -335,12 +335,12 @@ Unk_3414e0_Result* Unk_37f220(void* a0, void* a1, u32 a2) {
 }
 
 // 0x7100381030
-void Unk_381030(void* a0, void* a1, u64 a2, u16 a3, bool a4, bool a5) {
+void Unk_381030(void* a0, void* a1, u64 a2, u16 a3, u8 a4, u8 a5) {
     Unk_381030_Self* self = static_cast<Unk_381030_Self*>(a0);
     Unk_381030_Arg1* p1_ = static_cast<Unk_381030_Arg1*>(a1);
-    self->field_5a = a4;
+    self->field_5a = a4 & 1;
     self->field_58 = a3;
-    self->field_5b = a5;
+    self->field_5b = a5 & 1;
     self->field_10 = a2;
     self->field_18 = 0;
     self->field_20 = 0;

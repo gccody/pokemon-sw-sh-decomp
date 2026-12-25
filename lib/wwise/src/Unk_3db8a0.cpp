@@ -160,7 +160,8 @@ PKMN_OFFSET_ASSERT(Unk_2384a98_T, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_2384a98_T, field_a0, 0xa0);
 PKMN_SIZE_ASSERT(Unk_2384a98_T, 0x388);
 
-u64 Unk_38ddf0(void* ctx);
+struct Unk_38ddf0_Self;
+s32 Unk_38ddf0(Unk_38ddf0_Self* ctx, f32);
 
 // The playing context of what is at 0x20 (0x18 into it).
 static inline Unk_3dd7b0_Ctx* Unk_2384a98_Ctx(void* base) {
@@ -216,8 +217,8 @@ s32 Unk_3dc700(Unk_2384a98_T* self) {
 }
 
 // 0x71003dc720
-u64 Unk_3dc720(Unk_2384a98_T* self) {
-    return Unk_38ddf0(Unk_2384a98_Ctx(self->field_20));
+s32 Unk_3dc720(Unk_2384a98_T* self, f32 arg1) {
+    return Unk_38ddf0(reinterpret_cast<Unk_38ddf0_Self*>(Unk_2384a98_Ctx(self->field_20)), arg1);
 }
 
 struct Unk_34fb90;

@@ -392,7 +392,6 @@ bool Unk_351500_get(const Unk_351500*);
 extern Unk_3c90c0_Self* Unk_24df180;
 void Unk_3d3850(void*, void*, f32, f32, u64, u64, f32, u32, u64, void*, u64);
 Unk_37d6b0_Result* Unk_37d6b0(Unk_24df148_Ctx*);
-void Unk_3d33d0(u64, void*, u64, u64, void*, f32);
 void Unk_3c2900(Unk_2383c58_Item*, Unk_23837d0_Object*, Unk_2383c78_Key*, Unk_2383c78_User*, u32);
 void Unk_3e2cc0(void*);
 void Unk_3149f0(void*, void*, void*, void*);
@@ -490,11 +489,6 @@ bool Unk_3d2c30(u64 a0, void* a1, void* a2) {
     }
     r0->vf4(p1_, p2_);
     return true;
-}
-
-// 0x71003d3520
-void Unk_3d3520(u64 a0, void* a1, u64 a2, u64 a3, void* a4, f32 a5) {
-    Unk_3d33d0(a0 - 0xc0, a1, a2 & 0xffffffff, a3 & 0xffffffff, a4, a5);
 }
 
 // 0x71003e1d40

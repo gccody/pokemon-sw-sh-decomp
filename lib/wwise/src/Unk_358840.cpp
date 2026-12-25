@@ -42,7 +42,7 @@ struct Unk_358840_Self {
     // 1, or 2 without memory.
     u32 Copy(const Unk_358840_Self& other);
     void Unk_358a80();
-    bool Unk_359150(f32 gain, Unk_358840_Key key);
+    bool SetGain(f32 gain, Unk_358840_Key key);
     // The item of a key, added when it isn't there.
     Unk_358840_Item* Set(Unk_358840_Key key);
 
@@ -188,7 +188,7 @@ void Unk_358840_Self::Unk_358a80() {
 }
 
 // 0x7100359150
-bool Unk_358840_Self::Unk_359150(f32 gain, Unk_358840_Key key) {
+bool Unk_358840_Self::SetGain(f32 gain, Unk_358840_Key key) {
     Unk_358840_Item* item = Exists(key);
     if (item == nullptr)
         item = Add(key);
@@ -389,7 +389,7 @@ bool Unk_35a8f0(Unk_2385828* self, const Unk_35a8f0_Item* items, const u32& coun
         const f32& gain = items[i].field_c;
         u32 device = items[i].field_8;
         if (device != 0 && gain > 0.0f)
-            ok &= self->field_60.Unk_359150(gain, Unk_358840_Key(items[i].field_0, device));
+            ok &= self->field_60.SetGain(gain, Unk_358840_Key(items[i].field_0, device));
     }
     if (!ok)
         return false;
@@ -400,7 +400,7 @@ bool Unk_35a8f0(Unk_2385828* self, const Unk_35a8f0_Item* items, const u32& coun
 // 0x710035a190
 bool Unk_35a190(Unk_2385828* self, u64 id, f32 gain) {
     self->OwnSends();
-    if (!self->field_20.Unk_359150(gain, Unk_358840_Key(id, 0)))
+    if (!self->field_20.SetGain(gain, Unk_358840_Key(id, 0)))
         return false;
     Unk_35a2f0(self);
     return true;
@@ -420,7 +420,7 @@ bool Unk_35a790(Unk_2385828* self, f32 gain) {
 bool Unk_35a9a0(Unk_2385828* self, u64 id, u32 device, f32 gain) {
     if (!self->OwnOutputs())
         return false;
-    if (!self->field_60.Unk_359150(gain, Unk_358840_Key(id, device)))
+    if (!self->field_60.SetGain(gain, Unk_358840_Key(id, device)))
         return false;
     Unk_35a2f0(self);
     return true;

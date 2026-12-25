@@ -14,7 +14,7 @@ struct Unk_17de2f0_Self {
     void* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_17de2f0_Self, field_98, 0x98);
-void Unk_17d3390(void*, void*, u32);
+void Unk_17d3390(void*, void*);
 void Unk_17ccc10(const char*, ...);
 
 // 0x71017de2f0
@@ -24,7 +24,7 @@ void Unk_17de2f0(void* a0, void* a1, u32 a2) {
     void* p0 = reinterpret_cast<void*>(static_cast<u64*>(self->field_98)[static_cast<s32>(a2)]);
     if (p0 != nullptr) {
         s64 v0 = static_cast<s64>(static_cast<s32>(a2));
-        Unk_17d3390(p0, p1_, a2);
+        Unk_17d3390(p0, p1_);
         s64 v1 = v0 << 3;
         p1_->vf3(*reinterpret_cast<u64*>(static_cast<u8*>(self->field_98) + v1));
         *reinterpret_cast<u64*>(static_cast<u8*>(self->field_98) + v1) = 0;

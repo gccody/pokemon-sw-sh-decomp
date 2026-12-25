@@ -5,7 +5,6 @@
 
 struct Unk_3358b0_T;
 struct Unk_368b00;
-struct Unk_3969e0_Item;
 namespace nn { namespace os { enum EventClearMode : s32; } }
 namespace nn { namespace os { struct EventType; } }
 namespace nn { namespace os { struct MutexType; } }
@@ -49,11 +48,6 @@ struct Unk_3316c0_Arg4 {
 PKMN_OFFSET_ASSERT(Unk_3316c0_Arg4, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_3316c0_Arg4, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_3316c0_Arg4, field_30, 0x30);
-struct Unk_3333d0_Arg1 {
-    u8 _0[0x50];
-    u64 field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_3333d0_Arg1, field_50, 0x50);
 struct Unk_357ea0_Result {
     virtual void vf0(u64, u32, u32, u32, u64);
 };
@@ -210,8 +204,6 @@ extern u64 Unk_24bbd40;
 extern u64 Unk_24bbd48;
 extern u64 Unk_24bbd50;
 void Unk_332940(u32, u64, u32, u32, u32, void*, u32);
-void* Unk_32c040(u64);
-void Unk_32e350(void*, Unk_3969e0_Item*, f32*, f32*);
 extern u64 Unk_24bbc28;
 Unk_357ea0_Result* Unk_357ea0();
 void Unk_358190(void*, f64);
@@ -287,17 +279,6 @@ u64 Unk_332930(u32 a0, u64 a1) {
 // 0x7100332ea0
 void Unk_332ea0(void*, u32 a1, u64 a2, u32 a3, u32 a4, u32 a5, void* a6, u32 a7) {
     Unk_332940(a1, a2, a3, a4, a5, a6, a7);
-}
-
-// 0x71003333d0
-u32 Unk_3333d0(void*, void* a1, void* a2, void* a3) {
-    Unk_3333d0_Arg1* p1_ = static_cast<Unk_3333d0_Arg1*>(a1);
-    void* r0 = Unk_32c040(p1_->field_50);
-    if (r0 == nullptr) {
-        return 2;
-    }
-    Unk_32e350(r0, reinterpret_cast<Unk_3969e0_Item*>(p1_), static_cast<f32*>(a2), static_cast<f32*>(a3));
-    return 1;
 }
 
 // 0x7100333450

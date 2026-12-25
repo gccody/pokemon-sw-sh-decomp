@@ -65,5 +65,5 @@ struct Unk_3043c0;
 void Unk_3043c0_set(Unk_3043c0* self);
 
 u32 Unk_3043e0(int numPools, u32 a1);
-bool Unk_3044e0(void*);
+bool Unk_3044e0();
 u32 Unk_304910(int poolId);

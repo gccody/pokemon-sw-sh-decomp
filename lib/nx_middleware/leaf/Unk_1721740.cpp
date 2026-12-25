@@ -1661,10 +1661,6 @@ u64 Unk_174e350_get(const Unk_174e350* self) {
     return self->field_a8;
 }
 
-// 0x710174ea90
-void Unk_174ea90_update() {
-}
-
 struct Unk_174ebe0 {
     u8 _0[0x18];
     u8 field_18;

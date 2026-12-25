@@ -27,7 +27,8 @@ struct Unk_3969e0_T {
 };
 
 // Two angles of an item as `a2` sees it.
-void Unk_32e350(void* a0, Unk_3969e0_Item* item, f32* a2, f32* a3);
+struct Unk_32e350_Self;
+void Unk_32e350(Unk_32e350_Self* a0, Unk_3969e0_Item* item, f32* a2, f32* a3);
 // Sets the value of a built-in parameter for a key.
 void Unk_39eff0(void* self, u32 parameter, Unk_366f90_Key* key, f32 value);
 
@@ -42,7 +43,7 @@ static inline void Unk_3969e0_Report(Unk_3969e0_Item* items, u32 index, u64 obje
     Unk_3969e0_Item* item = items + index;
     f32 angle1;
     f32 angle2;
-    Unk_32e350(a2, item, &angle1, &angle2);
+    Unk_32e350(static_cast<Unk_32e350_Self*>(a2), item, &angle1, &angle2);
     Unk_39eff0(Unk_24bbbf8, 1, &key, item->field_24);
     Unk_39eff0(Unk_24bbbf8, 2, &key, Unk_3969e0_Degrees(angle1));
     Unk_39eff0(Unk_24bbbf8, 3, &key, Unk_3969e0_Degrees(angle2));
