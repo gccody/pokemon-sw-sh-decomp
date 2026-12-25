@@ -445,7 +445,7 @@ private:
 };
 #include <types.h>
 struct Unk_2418070 {
-    Unk_2418070(void*);
+    Unk_2418070(const Unk_2418070&);
 };
 struct Unk_10fea20_Self_30 {
     Unk_10fea20_Self_30* field_0;
@@ -489,7 +489,7 @@ void Unk_10fea20(void* a0, void* a1) {
     Unk_10fea20_Self_30* r0 = static_cast<Unk_10fea20_Self_30*>(Unk_15b9340(0x88));
     r0->field_0 = nullptr;
     Unk_2418070* p1 = reinterpret_cast<Unk_2418070*>(&r0->field_10);
-    new (p1) Unk_2418070(p1_);
+    new (p1) Unk_2418070(*reinterpret_cast<const Unk_2418070*>(p1_));
     new (reinterpret_cast<u8*>(r0) + 0x10) Unk_2418050;
     r0->field_8 = p0;
     Unk_10fea20_Self_30* p2 = p0->field_0;
