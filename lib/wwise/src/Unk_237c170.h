@@ -104,9 +104,13 @@ struct Unk_NodeId {
 
 // The argument of slot 35.
 struct Unk_NodeArg35 {
-    u8 _0[0x1c];
+    u8 _0[0x18];
+    u16 field_18_0 : 1;
+    u16 field_18_1 : 15;
+    u8 _1a[2];
     bool field_1c;
 };
+PKMN_OFFSET_ASSERT(Unk_NodeArg35, field_1c, 0x1c);
 
 struct Unk_NodeKey;
 
@@ -439,6 +443,8 @@ struct Unk_2381d78_70 {
     s16 field_90;
     u8 _92[2];
     s16 field_94;
+    u8 _96[2];
+    u8 field_98_0 : 1;
 };
 
 // 0xa0 bytes: the root of the nodes.
@@ -529,6 +535,7 @@ public:
     ~Unk_2381d78() override {}
     void Destroy() { Unk_37e0e0(this); }
 
+    u32 vf35(Unk_NodeArg35* a1, bool a2, bool a3) override;
     void vf57(u32 index, Unk_NodeRef57* ref, void* a3) override;
     void vf58(u32 index, u32 key, u32* result) override;
     bool vf61(u32 a1) override;  // 0x710034c040, inline
