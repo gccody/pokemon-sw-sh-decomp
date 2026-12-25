@@ -8,6 +8,10 @@ import types
 from types import SimpleNamespace
 
 import liftgen
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 from lift.distances import distances
 from lift.emit import Decls, Emitter, StructDecl
@@ -10034,6 +10038,8 @@ def test_values_that_a_switch_lists_without_using_them():
     assert unused_ways(text.replace("case 0xb", "case 2").replace("case 8", "case 3")) == [(0, True), (0, False)]
     for other in (text.replace("case 8:", "case Unk_5:"), text.replace("return Unk_2();", "goto L1;\n    L1:"), "{\n    if (v1) {\n    }\n}\n"):
         assert unused_values(other.replace("    L1:", "        L1:")) is None
+    # a result code among the cases: refused without listing what's below it
+    assert unused_values(text.replace("case 0xb:", "case 0x7fffffffffffffff:")) is None
 
 
 def test_numbers_of_a_range():
@@ -10315,3 +10321,12 @@ bool f(Unk_1* self, u64 a1) {
 def test_room_at_the_end_of_a_vector():
     text = "\n// 0x7100000010\nvoid f(Unk_1* self) {\n    if (v0 < self->field_50) {\n        {\n            Unk_2771620_Scope s0(self->field_0);\n            *p0 = 1;\n        }\n    }\n    if (v0 < v1) {\n        g();\n    }\n}\n"
     assert spelled(text, "rooms") == text.replace("(v0 < self->field_50)", "(__builtin_expect(v0 < self->field_50, 1))")
+
+
+def test_a_pass_that_runs_away_is_a_failure_of_its_function():
+    pytest.importorskip("resource")
+    code = ("import sys; sys.path.insert(0, 'tools'); import liftgen; liftgen.limit_memory(1 << 30)\n"
+            "print(liftgen._timed(20, lambda a: bytearray(2 << 30), 5))")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=Path(__file__).parent.parent)
+    if sys.platform.startswith("linux"):
+        assert r.stdout.startswith("(5, (False, -1.0, 'crash: MemoryError"), r.stderr

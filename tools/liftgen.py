@@ -457,8 +457,24 @@ def build_instances(jobs=None, make=True):
                      "heap": model_command("game")}, jobs, make)
 
 
+def limit_memory(size: int):
+    """Let this process and its children each have no more than so many bytes: a pass that runs away on one function then ends with a
+    MemoryError, a failure of that function, and not with the system's killer. Nothing where the system has no such limit (Windows)."""
+    try:
+        import resource
+    except ImportError:
+        return
+    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+    if hard == resource.RLIM_INFINITY or size < hard:
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (size, hard))
+        except (OSError, ValueError):
+            pass        # macOS doesn't have this one
+
+
 def setup():
     global ENV, SYMS, ORIG, ORIG2
+    limit_memory(MEMORY)
     ENV = Env()
     SYMS = check.load_symbol_tables(ENV.rows)
     ORIG = check.Original("sword")
@@ -2514,6 +2530,7 @@ PLAIN = [False]     # destructors as free functions, where their class's others 
 
 
 LIMIT = 300         # seconds one function may take, where the system has alarms
+MEMORY = 5 << 30    # bytes a process may have
 
 
 def _late(*_):
