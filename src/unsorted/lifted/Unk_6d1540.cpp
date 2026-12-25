@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <types.h>
 
-struct Unk_6bb230;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace nn {
@@ -21,7 +20,7 @@ struct vector;
 }
 }  // namespace std
 template <>
-struct std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>> {
+struct std::__1::vector<u64, Unk_2771620_Allocator<u64>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
 };
@@ -102,9 +101,8 @@ bool Unk_6d1540(void* a0, u64 a1) {
         u64* p2 = self->field_78;
         self->field_78 = p2 + 1;
     } else {
-        reinterpret_cast<std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(
-            self->field_70)
-            ->__push_back_slow_path<Unk_6bb230* const&>(*reinterpret_cast<Unk_6bb230* const*>(&l0));
+        reinterpret_cast<std::__1::vector<u64, Unk_2771620_Allocator<u64>>*>(self->field_70)
+            ->__push_back_slow_path<u64 const&>(*reinterpret_cast<u64 const*>(&l0));
     }
     return true;
 }

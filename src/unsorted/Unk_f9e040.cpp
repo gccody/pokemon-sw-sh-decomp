@@ -8,13 +8,12 @@
 
 #include "unsorted/Unk_2771620.h"
 
-struct Unk_6bb230;
-Unk_6bb230* Unk_1061810(u64);
+u64 Unk_1061810(u64);
 extern u64 Unk_27d1048;
 
 struct Unk_f9e040_Self {
     u8 _0[0x70];
-    std::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>* field_70;
+    std::vector<u64, Unk_2771620_Allocator<u64>>* field_70;
     u8 _78[0x94 - 0x78];
     bool field_94;
     u8 _95[2];
@@ -25,7 +24,7 @@ PKMN_OFFSET_ASSERT(Unk_f9e040_Self, field_94, 0x94);
 PKMN_OFFSET_ASSERT(Unk_f9e040_Self, field_97, 0x97);
 
 // 0x7100f9e040
-void Unk_f9e040(void* a0, Unk_6bb230* object) {
+void Unk_f9e040(void* a0, u64 object) {
     Unk_f9e040_Self* self = static_cast<Unk_f9e040_Self*>(a0);
     if (self->field_97)
         return;
@@ -36,7 +35,7 @@ void Unk_f9e040(void* a0, Unk_6bb230* object) {
 
 // The same from the object's second base, at +0x60.
 // 0x7100f9e140
-void Unk_f9e140(void* base, Unk_6bb230* object) {
+void Unk_f9e140(void* base, u64 object) {
     Unk_f9e040_Self* self = reinterpret_cast<Unk_f9e040_Self*>(static_cast<u8*>(base) - 0x60);
     self->field_94 = true;
     Unk_f9e040(self, object);

@@ -117,9 +117,6 @@ static Unk_239a418_Ref<T> Unk_LockOrNone(Unk_239a418_Handle* handle) {
 }
 
 // 0x7100896c70, its thunk from +0x60 0x71008972b0
-// NON_MATCHING: the last allocator pushed is checked with `cmp #0x10 ; b.hs`
-// (here `cmp #0xf ; b.hi`), and push_back's slow path is named as the one for
-// pointers (0x71006bb230, the same code). The thunk matches.
 bool Unk_23b7ee8::vf7() {
     std::vector<u64, Unk_2771620_Allocator<u64>> stations{Unk_2771620_Allocator<u64>(field_80)};
     for (s32 i = 0; i < 5; ++i) {
