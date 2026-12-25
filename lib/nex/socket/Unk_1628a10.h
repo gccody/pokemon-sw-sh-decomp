@@ -3,7 +3,21 @@
 // itself (no RTTI: placeholder names).
 #include <string.h>
 
+#include <algorithm>
+
 #include <types.h>
+
+extern "C" {
+int curl_easy_setopt(void* handle, int option, ...);
+int curl_easy_perform(void* handle);
+int curl_easy_recv(void* handle, void* data, size_t size, size_t* received);
+}
+
+// The bytes received and not read yet.
+struct Unk_15bb700;
+// 0x71015bb7c0, 0x71015bb850: copies the first bytes, drops them.
+void Unk_15bb7c0_peek(const Unk_15bb700* self, void* out, size_t size);
+void Unk_15bb850_skip(Unk_15bb700* self, size_t size);
 
 #include <nn/nex/CriticalSection.h>
 #include <nn/nex/ObjectThread.h>
@@ -41,6 +55,22 @@ public:
 
     // 0x7101628e50: makes the handle; false without memory for it.
     bool Unk_1628e50(const Unk_1628a10_Options* options);
+    bool Unk_Connect(const nn::nex::String& url) {
+        curl_easy_setopt(m_curl, 10002, url.m_ptr);  // CURLOPT_URL
+        curl_easy_setopt(m_curl, 155, 15000);  // CURLOPT_TIMEOUT_MS
+        return curl_easy_perform(m_curl) == 0;
+    }
+    // Those kept first; libcurl's result.
+    int Unk_Receive(char* out, u64 size, u64* read) {
+        if (field_40 != 0) {
+            Unk_15bb700* kept = reinterpret_cast<Unk_15bb700*>(&field_10);
+            *read = std::min(size, field_40);
+            Unk_15bb7c0_peek(kept, out, *read);
+            Unk_15bb850_skip(kept, *read);
+            return 0;
+        }
+        return curl_easy_recv(m_curl, out, size, read);
+    }
 
     void* m_curl;
     s32 field_8;
@@ -58,10 +88,16 @@ PKMN_SIZE_ASSERT(Unk_1628e50_Self, 0x140);
 // The protocol asked for, and where the server sends the client instead.
 struct Unk_1628a10_Request {
     explicit Unk_1628a10_Request(const nn::nex::String& protocol)
-        : field_8(protocol), field_30(0) {
+        : field_8(protocol) {
+        Unk_Clear();
+    }
+    void Unk_Clear() {
+        field_30 = 0;
         memset(field_34, 0, sizeof(field_34));
     }
     static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+    // 0x71016299b0: reads the response's `length` bytes at `text`.
+    bool Unk_16299b0(const char* text, u64 length, char* rest, u64 capacity, u64* size);
 
     u64 field_0;
     nn::nex::String field_8;
@@ -77,6 +113,9 @@ public:
                      const Unk_1628a10_Options& options);
     // 0x7101629090: the thread that connects.
     void Unk_1629090(void*);
+    // 0x7101629530: reads the response; false if it isn't the one expected.
+    // `rest` gets what came after it.
+    bool Unk_1629530(char* rest, u64 capacity, u64* size);
 
     s32 field_0;  // 3: closed
     nn::nex::String field_8;  // the URL
@@ -85,10 +124,13 @@ public:
     Unk_1628a10_Request* field_60;
     u8 field_68[0x20];
     u32 field_88;
-    u8 _8c[0x54];
+    u8 _8c[0x4d];
+    bool field_d9;
+    u8 _da[0x6];
     nn::nex::ObjectThread<Unk_1628a10_Self, void*>* field_e0;
     nn::nex::CriticalSection field_e8;
 };
 PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_d9, 0xd9);
 PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_e8, 0xe8);
