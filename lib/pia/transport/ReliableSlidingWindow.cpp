@@ -243,7 +243,6 @@ bool ReliableSlidingWindow::vf5(Station* station) {
 }
 
 // 0x7101744d50
-// NON_MATCHING: two addresses of the loop are kept in the other order (x13, x15)
 void ReliableSlidingWindow::Unk_1744d50(const MessageHeader& header, u32 index) {
     if (field_30[index].field_17 == 0) {
         return;

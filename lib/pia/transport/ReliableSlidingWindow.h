@@ -153,8 +153,9 @@ public:
 
     // Goes on to the next message in use.
     void Next() {
+        u32& first = m_Head;
         u32 capacity = m_Capacity;
-        u32 head = m_Head;
+        u32 head = first;
         do {
             ++head;
             while (head >= capacity) {
@@ -164,7 +165,7 @@ public:
                 --m_Count;
             }
             if (m_Skipped == 0) {
-                m_Head = head;
+                first = head;
                 m_Skipped = 0;
                 ++m_Sequence;
                 return;
@@ -174,7 +175,7 @@ public:
                 break;
             }
         } while (m_Count == 0 || &m_Items[head] == nullptr || !m_Items[head].m_IsUsed);
-        m_Head = head;
+        first = head;
     }
     // Drops the messages that aren't in use.
     void Drop() {
