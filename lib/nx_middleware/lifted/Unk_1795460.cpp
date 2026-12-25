@@ -384,7 +384,8 @@ void Unk_179ab70(void*, void*, u64, bool);
 bool Unk_1797ed0(void*, void*, void*, void*);
 bool Unk_17980f0(void*, void*, u64, u64);
 bool Unk_1798200(void*, void*, u64, u32, u64, void*);
-u64 Unk_17b3550(void*, void*);
+struct Unk_17b3550_List;
+u64 Unk_17b3550(Unk_17b3550_List*, const char*);
 u64 Unk_17b33d0(void*, void*, bool);
 Unk_17990d0_Result* Unk_17990d0(void*, u64);
 namespace nn { namespace util { void SNPrintf(char*, u64, const char*, ...); }}
@@ -514,7 +515,7 @@ bool Unk_1798f60(Unk_1798f60_Self* a0, void* a1, u64 a2, u32 a3, u64 a4, void* a
 
 // 0x7101799000
 u64 Unk_1799000(Unk_1799000_Self* a0, u64 a1, void* a2) {
-    u64 r0 = Unk_17b3550(a0->field_38, a2);
+    u64 r0 = Unk_17b3550(reinterpret_cast<Unk_17b3550_List*>(a0->field_38), static_cast<const char*>(a2));
     if (r0 != 0) {
         return r0;
     }
@@ -524,7 +525,7 @@ u64 Unk_1799000(Unk_1799000_Self* a0, u64 a1, void* a2) {
         if (&a0->field_8 == &p1->field_0) {
             break;
         }
-        u64 r1 = Unk_17b3550(p1->field_10->field_a0, a2);
+        u64 r1 = Unk_17b3550(reinterpret_cast<Unk_17b3550_List*>(p1->field_10->field_a0), static_cast<const char*>(a2));
         if (r1 != 0) {
             return r1;
         }
