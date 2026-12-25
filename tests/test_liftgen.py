@@ -9658,6 +9658,27 @@ def test_register_that_the_code_itself_uses_is_a_parameter():
     assert sigs.passed(types, calls, {0, 1, 2}, {1}) == types
 
 
+def test_arguments_that_an_inline_function_forwards():
+    from lift.byforward import by_forward
+    decls = SimpleNamespace(bodies={})
+    text = """Unk_1_Return Unk_1(void* a0, u16 a1, u32 a2) {
+    Unk_239a418_Ref<Unk_2> r0(Unk_New().Unk_3(self->field_20, Unk_Temporary(static_cast<u16>(a1)), &l0, Unk_Temporary(static_cast<u64>(a2))));
+    Unk_4* r1 = Unk_New().Unk_5(p0, Unk_Temporary(static_cast<Unk_6*>(self->Unk_7(p0, 1))));
+    Unk_8* r2 = Unk_New().Create<Unk_8>(p0);
+}"""
+    d, new = by_forward(decls, text, 0x7100000001)
+    assert new.split("\n")[1:4] == [
+        "    Unk_239a418_Ref<Unk_2> r0(Unk_1_Forward(self->field_20, a1, &l0, static_cast<u64>(a2)));",
+        "    Unk_4* r1 = Unk_1_Forward1(p0, static_cast<Unk_6*>(self->Unk_7(p0, 1)));",
+        "    Unk_8* r2 = Unk_New().Create<Unk_8>(p0);"]
+    assert d.bodies["Unk_1_Forward"] == """template <class A0, class A1, class A2, class A3>
+inline Unk_239a418_Ref<Unk_2> Unk_1_Forward(A0 v0, A1&& v1, A2 v2, A3&& v3) {
+    return Unk_239a418_Ref<Unk_2>(Unk_New().Unk_3(v0, &v1, v2, &v3));
+}"""
+    assert "inline auto Unk_1_Forward1(A0 v0, A1&& v1) {" in d.bodies["Unk_1_Forward1"] and not decls.bodies
+    assert by_forward(decls, text.replace("Unk_Temporary", "Unk_Other"), 0x7100000001) is None
+
+
 def test_struct_copied_whole():
     items = {0: (8, "u64 field_0"), 8: (8, "u64 field_8"), 0x10: (4, "u32 field_10"), 0x18: (8, "void* field_18")}
     decls = SimpleNamespace(structs={"Unk_1_Local60": SimpleNamespace(items=items)}, ext={"Unk_5": "extern Unk_5_Data Unk_5"}, raw={})
