@@ -238,7 +238,13 @@ struct Unk_1183870_S0 {
     u16 field_4;
 };
 PKMN_OFFSET_ASSERT(Unk_1183870_S0, field_4, 0x4);
-void Unk_13709a0(u64, void*, u64, void*);
+struct Unk_1370f00_Save;
+class Unk_1370f00_Party;
+class Unk_5cfaf0_Name;
+void Unk_13709a0(Unk_1370f00_Save*,
+                 const Unk_5cfaf0_Name&,
+                 u64,
+                 const Unk_239a418_Ref<Unk_1370f00_Party>&);
 void Unk_5e2bc0(Unk_239a418*, void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern "C" unsigned long strlen(const char*);
@@ -260,7 +266,9 @@ Unk_241cd88::~Unk_241cd88() {
             Unk_1183160_Local60 l0 = p1->Unk_5cfaf0();
             {
                 Unk_239a418_Ref<Unk_1183160_Self_180> l1((p3));
-                Unk_13709a0(reinterpret_cast<u64>(p2), &l0, 0, &l1);
+                Unk_13709a0(reinterpret_cast<Unk_1370f00_Save*>(p2),
+                            reinterpret_cast<const Unk_5cfaf0_Name&>(l0), 0,
+                            reinterpret_cast<const Unk_239a418_Ref<Unk_1370f00_Party>&>(l1));
             }
             Unk_1183160_Local60_18* p4 = l0.field_18;
             if (p4 != nullptr) {
@@ -275,7 +283,9 @@ Unk_241cd88::~Unk_241cd88() {
             Unk_1183160_Local60 l2 = p1->Unk_5cfaf0();
             {
                 Unk_239a418_Ref<Unk_1183160_Self_188> l3((p5));
-                Unk_13709a0(reinterpret_cast<u64>(p2), &l2, 0, &l3);
+                Unk_13709a0(reinterpret_cast<Unk_1370f00_Save*>(p2),
+                            reinterpret_cast<const Unk_5cfaf0_Name&>(l2), 0,
+                            reinterpret_cast<const Unk_239a418_Ref<Unk_1370f00_Party>&>(l3));
             }
             Unk_1183160_Local60_18* p6 = l2.field_18;
             if (p6 != nullptr) {
@@ -290,7 +300,9 @@ Unk_241cd88::~Unk_241cd88() {
             Unk_1183160_Local60 l4 = p1->Unk_5cfaf0();
             {
                 Unk_239a418_Ref<Unk_1183160_Self_190> l5((p7));
-                Unk_13709a0(reinterpret_cast<u64>(p2), &l4, 0, &l5);
+                Unk_13709a0(reinterpret_cast<Unk_1370f00_Save*>(p2),
+                            reinterpret_cast<const Unk_5cfaf0_Name&>(l4), 0,
+                            reinterpret_cast<const Unk_239a418_Ref<Unk_1370f00_Party>&>(l5));
             }
             Unk_1183160_Local60_18* p8 = l4.field_18;
             if (p8 != nullptr) {

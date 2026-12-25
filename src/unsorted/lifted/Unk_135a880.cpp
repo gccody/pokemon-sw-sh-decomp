@@ -49,10 +49,6 @@ struct Unk_8a9570_Name : Unk_5cfaf0_Name {
         return s_default;
     }
 };
-template <typename T>
-inline void* Unk_AddressOf(const T& name) {
-    return const_cast<T*>(&name);
-}
 template <u32 N>
 struct Unk_Stride {
     u8 _0[N];
@@ -83,7 +79,8 @@ struct Unk_136fef0_Self {
 PKMN_OFFSET_ASSERT(Unk_136fef0_Self, field_60, 0x60);
 Unk_d0c0_String Unk_135a8e0(void*, u64);
 extern "C" void* memset(void*, int, unsigned long);
-void Unk_1370f00(void*, void*);
+struct Unk_1370f00_Save;
+void Unk_1370f00(Unk_1370f00_Save*, const Unk_5cfaf0_Name&);
 
 // 0x710135a880
 Unk_135a880_Return Unk_135a880(Unk_13ebeb0_Field1b8* a0, s32 a1, s32 a2) {
@@ -95,7 +92,7 @@ Unk_135a880_Return Unk_135a880(Unk_13ebeb0_Field1b8* a0, s32 a1, s32 a2) {
 // 0x710136fef0
 void Unk_136fef0(u64 a0) {
     memset(reinterpret_cast<Unk_136fef0_Self*>(a0)->field_60, 0, 0x6808);
-    Unk_1370f00(reinterpret_cast<void*>(a0),
-                Unk_AddressOf(Unk_5cfaf0_Name(
-                    *reinterpret_cast<const Unk_5cfaf0_Name*>(&Unk_8a9570_Name::Default()))));
+    Unk_1370f00(
+        reinterpret_cast<Unk_1370f00_Save*>(a0),
+        Unk_5cfaf0_Name(*reinterpret_cast<const Unk_5cfaf0_Name*>(&Unk_8a9570_Name::Default())));
 }
