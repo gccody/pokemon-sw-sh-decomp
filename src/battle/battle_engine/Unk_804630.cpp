@@ -2200,10 +2200,16 @@ u8 Unk_8048c0(u8 value) {
     return kind;
 }
 
+// Which of the table's bases a value is counted from.
+inline u64 Unk_804840_Kind(u8 value) {
+    if (value >= 6)
+        return value < 0xc ? 2 : value < 0x12 ? 1 : value < 0x18 ? 3 : value > 0x1d ? 0 : 4;
+    return 0;
+}
+
 // 0x7100804840
-// NON_MATCHING: the range checks stay branches in the original (Unk_8048c0 inlined)
 u8 Unk_804840(u8 value) {
-    u8 base = Unk_1f124f0[Unk_8048c0(value)];
+    u8 base = Unk_1f124f0[Unk_804840_Kind(value)];
     if (value < base)
         return 0;
     return value < base + 6 ? value - base : 0;

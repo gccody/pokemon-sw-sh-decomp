@@ -28,6 +28,17 @@ template size_t Unk_2771620_Map<u64, Unk_5fa4e0_Value>::__table::__erase_unique(
 // 0x7100696c00
 template Unk_2771620_Map<u64, Unk_696c00_Value>::__table::iterator
     Unk_2771620_Map<u64, Unk_696c00_Value>::__table::erase(const_iterator);
+struct Unk_695de0_Self {
+    u8 _0[0x630];
+    Unk_2771620_Map<u64, Unk_696c00_Value> field_630;
+};
+PKMN_OFFSET_ASSERT(Unk_695de0_Self, field_630, 0x630);
+
+// 0x7100695de0: forgets what it has under `key`.
+void Unk_695de0(void* a0, u64 key) {
+    static_cast<Unk_695de0_Self*>(a0)->field_630.erase(key);
+}
+
 // 0x710068d030
 template std::pair<Unk_2771620_Map<Unk_5cfaf0_Name, Unk_68cd70>::__table::iterator, bool>
     Unk_2771620_Map<Unk_5cfaf0_Name, Unk_68cd70>::__table::__node_insert_unique(__node_pointer);

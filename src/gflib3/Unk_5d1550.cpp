@@ -29,6 +29,16 @@ void Unk_2399590::vf3() {
     Unk_5d4c20(field_160, this);
 }
 
+// 0x71005d2760: whether all of its parents have run it, once this one has.
+bool Unk_5d2760(Unk_2399590* node, Unk_2399590_Arg*) {
+    if (node->field_60.field_0.empty())
+        return true;
+    s32 count = node->field_140.load(std::memory_order_relaxed);
+    while (!node->field_140.compare_exchange_weak(count, count + 1, std::memory_order_relaxed)) {
+    }
+    return node->field_60.field_0.size() == static_cast<size_t>(count + 1);
+}
+
 // 0x71005d2800: runs once all of its parents have run it, then its
 // children.
 void Unk_2399590::vf7(Unk_2399590_Arg* arg) {

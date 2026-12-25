@@ -32,6 +32,7 @@ struct Unk_7c6920_Step {
 };
 PKMN_SIZE_ASSERT(Unk_7c6920_Step, 0x10);
 
+extern u8 Unk_23aa570 __attribute__((visibility("hidden")));
 extern u8 Unk_23aa600 __attribute__((visibility("hidden")));
 extern u8 Unk_23aa670 __attribute__((visibility("hidden")));
 
@@ -39,6 +40,26 @@ static inline bool Unk_7c6920_Run(Unk_7c6920_Self* self, const u8& steps, s32 i)
     const Unk_7c6920_Step* p = &reinterpret_cast<const Unk_7c6920_Step*>(&steps)[i];
     return reinterpret_cast<bool (*)(void*, void*)>(p->field_0)(
         reinterpret_cast<u8*>(self) + (p->field_8 >> 1), &self->field_d4);
+}
+
+// 0x71007c6510
+bool Unk_7c6510(void* a0, void* a1) {
+    Unk_7c6920_Self* self = static_cast<Unk_7c6920_Self*>(a0);
+    s32* step = static_cast<s32*>(a1);
+    if (*step == 0) {
+        self->field_d4 = 0;
+        ++*step;
+        return false;
+    }
+    if (static_cast<u32>(*step) <= 8) {
+        if (Unk_7c6920_Run(self, Unk_23aa570, *step)) {
+            self->field_d4 = 0;
+            ++*step;
+            return false;
+        }
+        return false;
+    }
+    return true;
 }
 
 static inline void Unk_7c6920_First(Unk_7c6920_Self* self) {
