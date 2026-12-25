@@ -49,7 +49,15 @@ struct Unk_6b1e20_Owner {
     virtual void vf25();
     virtual void vf26();
     virtual void vf27(nn::pia::Unk_165e060*);
+
+    u8 _8[0x4d8];
+    s32 field_4e0;
+    u32 _4e4;
+    bool field_4e8;
+    s32 field_4ec;
 };
+PKMN_OFFSET_ASSERT(Unk_6b1e20_Owner, field_4e0, 0x4e0);
+PKMN_OFFSET_ASSERT(Unk_6b1e20_Owner, field_4ec, 0x4ec);
 struct Unk_6b1e20_Self {
     u64 _0;
     Unk_6b1e20_Owner* field_8;
@@ -60,7 +68,24 @@ struct Unk_24ba170_Data_0 {
     bool field_218;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba170_Data_0, field_218, 0x218);
+// What a search found.
+struct Unk_6b1e20_Session {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual s32 vf3();
+};
+struct Unk_6b1e20_Browser {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual Unk_6b1e20_Session** vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual u16 vf6();
+};
 nn::pia::Unk_165e060 Unk_172ccd0(void*);
+Unk_6b1e20_Browser* Unk_172b280(void*);
 extern void* Unk_27fc0a8;
 extern Unk_24ba170_Data_0* Unk_24ba170;
 
@@ -87,4 +112,35 @@ u32 Unk_6b1e20(void* a0) {
         }
     }
     return 1;
+}
+
+static inline bool Unk_6b1fa0_Is(bool has, s32 a, s32 b) {
+    return has && b == a;
+}
+// The same, then the index of the session that has the wanted id among those found.
+// 0x71006b1fa0
+u32 Unk_6b1fa0(void* a0) {
+    Unk_6b1e20_Self* self = static_cast<Unk_6b1e20_Self*>(a0);
+    {
+        Unk_6b1e20_Error error = Unk_6b1e20_GetError();
+        if (error.field_0 && (*error).m_Value != 0) {
+            self->field_8->vf27(&*error);
+            return 1;
+        }
+    }
+    if (Unk_27fc0a8 == nullptr)
+        return 0;
+    Unk_6b1e20_Browser* browser = Unk_172b280(Unk_27fc0a8);
+    if (browser == nullptr)
+        return 0;
+    Unk_6b1e20_Session** sessions = Unk_172b280(Unk_27fc0a8)->vf3();
+    Unk_6b1e20_Session** p = sessions;
+    for (u32 i = 0; i < browser->vf6(); ++i, ++p) {
+        s32 id = (*p)->vf3();
+        if (Unk_6b1fa0_Is(self->field_8->field_4e8, self->field_8->field_4ec, id)) {
+            self->field_8->field_4e0 = i;
+            return 1;
+        }
+    }
+    return 0;
 }
