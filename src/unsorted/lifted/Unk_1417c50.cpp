@@ -966,6 +966,20 @@ u64 Unk_1428490(void*, u32 a1) {
     }
     return v5;
 }
+class Unk_23f4760;
+f32 Unk_e83a20(void*, void*);
+void Unk_e83930(Unk_23f4760*, const u64&, f32);
+
+// 0x7101428610
+void Unk_1428610(void* self, u32 a1, f32 a2) {
+    Unk_23f4760* view = reinterpret_cast<Unk_23f4760*>(static_cast<u8*>(self) + 0x100);
+    u64 key = Unk_1428490(self, a1);
+    f32 length = Unk_e83a20(view, &key);
+    f32 frame = length < a2 ? length : a2;
+    frame = frame < 0 ? 0 : frame;
+    key = Unk_1428490(self, a1);
+    Unk_e83930(view, key, frame);
+}
 
 // 0x710142b3f0
 Unk_142b3f0_S0 Unk_142b3f0(void* a0, u64 a1) {
