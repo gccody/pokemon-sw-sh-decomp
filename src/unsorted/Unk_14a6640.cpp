@@ -40,7 +40,8 @@ struct Unk_14a6640_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_14a6640_Self, field_5d0, 0x5d0);
 
-void Unk_14a69e0(void*);
+struct Unk_14a69e0_Self;
+void Unk_14a69e0(Unk_14a69e0_Self*);
 void Unk_14a6f30(void*);
 Unk_239a418* Unk_e84190(Unk_23f4760*, const u64&);
 Unk_239a418* Unk_e84310(Unk_23f4760*, const u64&);
@@ -59,7 +60,7 @@ extern Unk_5cfad0_Literal Unk_2441ec0 __attribute__((visibility("hidden")));
 // 0x71014a6640
 void Unk_14a6640(void* a0) {
     Unk_14a6640_Self* self = static_cast<Unk_14a6640_Self*>(a0);
-    Unk_14a69e0(self);
+    Unk_14a69e0(reinterpret_cast<Unk_14a69e0_Self*>(self));
     Unk_14a6f30(self);
     Unk_23f4760* views = reinterpret_cast<Unk_23f4760*>(self->field_100);
     Unk_24450e8_Assign(self->field_5d0, Unk_e84190(views, 0xa8baa24e3faef6ad));

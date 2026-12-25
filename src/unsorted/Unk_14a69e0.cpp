@@ -41,8 +41,7 @@ struct Unk_1345ca0_Result {
 Unk_1345ca0_Result* Unk_1345ca0_getField60Ptr(Unk_1345ca0*);
 
 // 0x71014a69e0
-void Unk_14a69e0(void* a0) {
-    Unk_14a69e0_Self* self = static_cast<Unk_14a69e0_Self*>(a0);
+void Unk_14a69e0(Unk_14a69e0_Self* self) {
     Unk_236d618 file;
     const Unk_23f4660_Name path =
         Unk_149de50("bin/appli/trlicence/bin/gloss_texture_list_data.prmb");
