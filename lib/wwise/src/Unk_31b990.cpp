@@ -176,13 +176,15 @@ u64 Unk_319150(Unk_319150_T* self, u64 position);
 u64 Unk_30b050(void* self);
 u32 Unk_30b300(Unk_319150_T::Item* self, u32 position, void* a2, f32 a3);
 
-// NON_MATCHING: register allocation: the original computes the address of
-// the state's member at 0x108 where it is used, and the time after the test;
-// here the stack pointer is kept in a register from the start.
-// 0x710031bf30: slot 28
-u32 Unk_31bf30(Unk_31b990_T* self, void* a1) {
+// The place of `time` in the item it is in.
+inline u32 Unk_31bf30_At(Unk_3187b0_T* state, u64 time) {
+    return Unk_319150(&state->field_108, time - Unk_3190a0(state, 0));
+}
+
+template <bool kFirst>
+inline u32 Unk_31bf30_Fill(Unk_31b990_T* self, void* a1) {
     Unk_3187b0_T state;
-    Unk_3187b0(&state, self, true);
+    Unk_3187b0(&state, self, kFirst);
     u32 result;
     Unk_319150_T::Item* item = state.field_108.field_0;
     if (item != nullptr) {
@@ -190,11 +192,21 @@ u32 Unk_31bf30(Unk_31b990_T* self, void* a1) {
         u64 base = Unk_30b050(self);
         u32 offset = 0;
         if (state.field_108.field_0->field_18 != nullptr)
-            offset = Unk_319150(&state.field_108, start - base - Unk_3190a0(&state, 0));
+            offset = Unk_31bf30_At(&state, start - base);
         result = Unk_30b300(item, offset, a1, self->field_60->field_4c);
     } else {
         result = 2;
     }
     Unk_318820_update(&state);
     return result;
+}
+
+// 0x710031bf30: slot 28
+u32 Unk_31bf30(Unk_31b990_T* self, void* a1) {
+    return Unk_31bf30_Fill<true>(self, a1);
+}
+
+// 0x710030ae70
+u32 Unk_30ae70(void* object, void* a1) {
+    return Unk_31bf30_Fill<false>(static_cast<Unk_31b990_T*>(object), a1);
 }

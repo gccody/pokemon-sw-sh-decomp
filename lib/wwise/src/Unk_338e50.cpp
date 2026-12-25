@@ -4,6 +4,7 @@
 // 0x3xx continue something, and 0x1820 is never paused or dropped with others.
 // Placeholder names.
 #include "Unk_33a710.h"
+#include "Unk_3476d0.h"
 
 struct Unk_23837d0_Child;
 typedef Unk_List2Keep<Unk_3358b0_Pending> Unk_33a710_List;
@@ -54,6 +55,186 @@ static inline void Unk_33a710_Delete(Unk_3358b0_Action* action) {
     int pool = Unk_237e820;
     action->vf1();
     Unk_3047c0(pool, action);
+}
+
+bool Unk_338840(void* a0, u32 a1, u32 a2);
+bool Unk_338c90(void* a0, u32 a1, u32 a2);
+bool Unk_338e50(void* a0, u32 a1, u32 a2);
+bool Unk_339930(void* a0, Unk_23837d0_Child* a1, void* a2, u32 a3);
+void Unk_339cd0(void* a0, void* a1, u64 a2, bool a3, u32 a4);
+void Unk_33a0e0(void* a0, void* a1, u64 a2, bool a3, u32 a4);
+bool Unk_33a340(void* a0, void* a1, u64 a2, u32 a3);
+
+// An action of an event.
+struct Unk_338560_Node {
+    u8 _0[0x10];
+    u32 field_10;  // ID
+    u8 _14[4];
+    Unk_338560_Node* field_18;  // the next one
+    u8 _20[0x10];
+    u32 field_30;  // the ID of what it is done to
+    u16 field_34;  // type
+};
+PKMN_OFFSET_ASSERT(Unk_338560_Node, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_338560_Node, field_34, 0x34);
+
+struct Unk_338730_Flags {
+    bool field_0;
+    bool field_1;
+    bool field_2;
+    bool field_3;
+    bool field_4;
+};
+
+// What a node is told to do.
+struct Unk_338730_Message {
+    u32 field_0;
+    u64 field_8;
+    u32 field_10;
+    u32 field_14;
+    u32 field_18;
+    bool field_1c;
+    u8 _1d[3];
+    Unk_338730_Flags field_20;
+    Unk_33e810_Node* field_28;
+};
+struct Unk_338560_Index {
+    u8 _0[0xa8];
+    Unk_3476d0_Index field_a8;
+};
+extern Unk_338560_Index* Unk_24bbbb8;
+
+// An event: the actions it runs.
+struct Unk_338560_Event {
+    u8 _0[0x18];
+    Unk_338560_Node* field_18;
+};
+
+// What to do with the actions of an event, and how.
+struct Unk_338560_Arg {
+    u8 _0[0x14];
+    u32 field_14;
+    u32 field_18;
+    u32 field_1c;
+    u32 field_20;
+};
+
+struct Unk_338560_T {
+    void Unk_338560(Unk_338560_Event* event, Unk_338560_Arg* arg, u64 object);
+    void Unk_338730(Unk_33e810_Node* node, u64 object, u32 what, u32 a4, u32 a5, u32 id);
+};
+
+// Does it to the actions of an event, and of the events they run.
+// 0x7100338560
+void Unk_338560_T::Unk_338560(Unk_338560_Event* event, Unk_338560_Arg* arg, u64 object) {
+    for (Unk_338560_Node* it = event->field_18; it != nullptr; it = it->field_18) {
+        switch (it->field_34) {
+        case 0x403: {
+            Unk_33e810_Node* node = Unk_33e810(reinterpret_cast<Unk_35f4e0_Item*>(it));
+            if (node != nullptr) {
+                Unk_338730(node, object, arg->field_14, arg->field_18, arg->field_1c, arg->field_20);
+                node->vf3();
+            }
+            break;
+        }
+        case 0x2103: {
+            Unk_3476d0_Obj* other = Unk_24bbbb8->field_a8.GetAndAddRef(it->field_30);
+            if (other != nullptr) {
+                Unk_338560(reinterpret_cast<Unk_338560_Event*>(other), arg, object);
+                other->vf3();
+            }
+        }
+        default:
+            switch (arg->field_14) {
+            case 0:
+            case 3:
+                Unk_338840(Unk_24bbbc0, it->field_10, arg->field_20);
+                break;
+            case 1:
+                Unk_338c90(Unk_24bbbc0, it->field_10, arg->field_20);
+                break;
+            case 2:
+                Unk_338e50(Unk_24bbbc0, it->field_10, arg->field_20);
+                break;
+            }
+            break;
+        }
+    }
+}
+
+// Does it to what plays below a node.
+// 0x7100338730
+void Unk_338560_T::Unk_338730(Unk_33e810_Node* node, u64 object, u32 what, u32 a4, u32 a5, u32 id) {
+    if (node == nullptr)
+        return;
+    Unk_338730_Message message;
+    message.field_1c = false;
+    message.field_20 = Unk_338730_Flags();
+    message.field_14 = a4;
+    message.field_18 = a5;
+    message.field_8 = object;
+    message.field_10 = id;
+    message.field_20.field_1 = false;
+    message.field_28 = node;
+    u32 kind;
+    switch (what) {
+    case 0:
+        Unk_339930(Unk_24bbbc0, reinterpret_cast<Unk_23837d0_Child*>(node), reinterpret_cast<void*>(object), id);
+        kind = 0;
+        break;
+    case 1:
+        Unk_339cd0(Unk_24bbbc0, node, object, true, id);
+        kind = 1;
+        break;
+    case 2:
+        Unk_33a0e0(Unk_24bbbc0, node, object, false, id);
+        kind = 2;
+        break;
+    case 3:
+        Unk_33a340(Unk_24bbbc0, node, object, id);
+        kind = 3;
+        break;
+    case 4:
+        kind = 5;
+        break;
+    default:
+        return;
+    }
+    message.field_0 = kind;
+    node->vf19(&message);
+}
+
+// Drops the actions of an object (field_10) and, if given, an ID.
+// 0x7100338840
+bool Unk_338840(void* a0, u32 a1, u32 a2) {
+    Unk_3358b0_T* self = static_cast<Unk_3358b0_T*>(a0);
+    {
+        auto it = self->field_28.BeginEx();
+        while (it != self->field_28.End()) {
+            Unk_3358b0_Action* action = it.item->item.field_8;
+            if (action->field_8->field_10 == a1 && (a2 == 0 || action->field_30 == a2)) {
+                Unk_33a710_Notify(action);
+                it = self->field_28.Erase(it);
+                Unk_33a710_Delete(action);
+            } else {
+                ++it;
+            }
+        }
+    }
+    {
+        auto it = self->field_50.BeginEx();
+        while (it != self->field_50.End()) {
+            Unk_3358b0_Action* action = it.item->item.field_8;
+            if (action->field_8->field_10 == a1 && (a2 == 0 || action->field_30 == a2)) {
+                Unk_33a710_Notify(action);
+                it = self->field_50.Erase(it);
+                Unk_33a710_Delete(action);
+            } else {
+                ++it;
+            }
+        }
+    }
+    return true;
 }
 
 // Continues the paused actions of an object (field_10) and, if given, an ID.
