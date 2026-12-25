@@ -111,6 +111,7 @@ PKMN_OFFSET_ASSERT(NexCreateSessionSetting, field_598, 0x598);
 PKMN_OFFSET_ASSERT(NexCreateSessionSetting, field_638, 0x638);
 PKMN_SIZE_ASSERT(NexCreateSessionSetting, 0x640);
 
+// NON_MATCHING: the same stores, but clang joins two of the last strings' lengths otherwise.
 // 0x71016c41a0
 NexCreateSessionSetting::NexCreateSessionSetting()
     : field_10(0), field_18(false), field_234(0), field_238(0), field_23c(0), field_240(0),
