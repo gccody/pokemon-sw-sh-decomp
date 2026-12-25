@@ -133,31 +133,24 @@ void Unk_15afe30_set(Unk_15afe30* self, const Unk_15afe30_arg1* value) {
     self->field_6a = value->field_6a;
 }
 
-struct Unk_15b05a0_arg1 {
-    u8 _0[0x8];
-    u8 field_8;
-    u8 _9[0x7];
-    u64 field_10;
-    u32 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15b05a0_arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15b05a0_arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15b05a0_arg1, field_18, 0x18);
+// The class src/unsorted/net_request/Unk_23cd468.h has the rest of.
+class Unk_23cd488 {
+public:
+    Unk_23cd488& operator=(const Unk_23cd488& other);
+    virtual ~Unk_23cd488();
 
-struct Unk_15b05a0 {
-    u8 _0[0x8];
-    u8 field_8;
-    u8 _9[0x7];
+    bool field_8;
     u64 field_10;
     u32 field_18;
 };
-PKMN_OFFSET_ASSERT(Unk_15b05a0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15b05a0, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15b05a0, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23cd488, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23cd488, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23cd488, field_18, 0x18);
 
 // 0x71015b05a0
-void Unk_15b05a0_set(Unk_15b05a0* self, const Unk_15b05a0_arg1* value) {
-    self->field_8 = value->field_8;
-    self->field_10 = value->field_10;
-    self->field_18 = value->field_18;
+Unk_23cd488& Unk_23cd488::operator=(const Unk_23cd488& other) {
+    field_8 = other.field_8;
+    field_10 = other.field_10;
+    field_18 = other.field_18;
+    return *this;
 }
