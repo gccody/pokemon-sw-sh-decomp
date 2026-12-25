@@ -10210,3 +10210,108 @@ def test_objects_that_end_with_their_last_use():
     assert spelled(out, "ended") == out         # there's one already
     assert spelled(text.replace("    self->field_c = r0;\n", ""), "ended") == text.replace("    self->field_c = r0;\n", "")
     assert spelled(text.replace("~Unk_1();", ""), "ended") == text.replace("~Unk_1();", "")
+
+
+def test_values_between_the_halves_of_a_condition():
+    head = "\n// 0x7100000010\n"
+    text = head + """void f(Unk_2* self) {
+    u32 v0 = self->field_8;
+    u32 v1 = self->field_c << 1;
+    u32 v2;
+    if (!(v0 & 8) && v1 >= 2) {
+        v2 = v1 * v0;
+    } else {
+        v2 = v0;
+    }
+    g(self, v2);
+}
+"""
+    assert spelled(text.replace("    u32 v2;\n", "").replace("    u32 v0", "    u32 v2;\n    u32 v0"), "inside") == head + """void f(Unk_2* self) {
+    u32 v2;
+    u32 v0 = self->field_8;
+    v2 = v0;
+    if (!(v0 & 8)) {
+        u32 v1 = self->field_c << 1;
+        if (v1 >= 2) {
+            v2 = v1 * v0;
+        }
+    }
+    g(self, v2);
+}
+"""
+    assert spelled(head + """void f(Unk_2* self, u32 a1) {
+    Unk_3* p0 = &self->field_8[a1];
+    if (a1 != 5 && p0->field_4 == 0) {
+        p0->field_0 = 1;
+    } else {
+        g(self);
+    }
+}
+""", "inside") == head + """void f(Unk_2* self, u32 a1) {
+    if (a1 != 5) {
+        Unk_3* p0 = &self->field_8[a1];
+        if (p0->field_4 == 0) {
+            p0->field_0 = 1;
+        } else {
+            g(self);
+        }
+    } else {
+        g(self);
+    }
+}
+"""
+    for cond, more in (("a1 != 5 || p0->field_4 == 0", ""), ("p0 != nullptr && p0->field_4 == 0", ""), ("a1 != 5 && p0->field_4 == 0", "    g(p0);\n")):
+        kept = head + f"void f(Unk_2* self, u32 a1) {{\n    Unk_3* p0 = &self->field_8[a1];\n    if ({cond}) {{\n        p0->field_0 = 1;\n    }}\n{more}}}\n"
+        assert spelled(kept, "inside") == kept
+
+
+def test_searches_with_iterator_classes():
+    head = "\n// 0x7100000010\n"
+    text = head + """bool f(Unk_1* self, u64 a1) {
+    Unk_2* p0 = self->field_20;
+    u64 v0 = self->field_28;
+    Unk_2* p2;
+    if (v0 != 0 && p0->field_0 != a1 && !(p0->field_8 & 1)) {
+        u64 v1 = (v0 << 4) - 0x10;
+        Unk_2* p1 = p0;
+        for (;;) {
+            if (v1 == 0) {
+                return false;
+            }
+            if (p1[1].field_0 == a1 || p1[1].field_8 & 1) {
+                p2 = p1 + 1;
+                break;
+            }
+            v1 = v1 - 0x10;
+            p1 = p1 + 1;
+        }
+    } else {
+        p2 = p0;
+    }
+    if (p2 == &p0[v0]) {
+        return false;
+    }
+    return g(p2);
+}
+"""
+    out = spelled(text, "walkfinds")
+    assert "walkfinds" in spellings(text)
+    assert out[out.rindex("// 0x71"):] == """// 0x7100000010
+bool f(Unk_1* self, u64 a1) {
+    Unk_2* p2;
+    Unk_WalkedOver<Unk_2>& p2_in = reinterpret_cast<Unk_WalkedOver<Unk_2>&>(self->field_20);
+    p2 = Unk_FindWith(p2_in.Unk_Begin(), p2_in.Unk_End(), [&](Unk_2& x) { return x.field_0 == a1 || x.field_8 & 1; }).m_at;
+    if (p2 == p2_in.Unk_End().m_at) {
+        return false;
+    }
+    return g(p2);
+}
+"""
+    for a, b in (("self->field_28", "self->field_30"), ("- 0x10;\n        Unk_2*", "- 8;\n        Unk_2*"), ("    if (p2 == &p0[v0]) {\n        return false;\n    }\n    return g(p2);", "    return true;")):
+        assert a in text
+        assert spelled(text.replace(a, b), "walkfinds") == text.replace(a, b)
+
+
+def test_room_at_the_end_of_a_vector():
+    text = "\n// 0x7100000010\nvoid f(Unk_1* self) {\n    if (v0 < self->field_50) {\n        {\n            Unk_2771620_Scope s0(self->field_0);\n            *p0 = 1;\n        }\n    }\n    if (v0 < v1) {\n        g();\n    }\n}\n"
+    assert spelled(text, "rooms") == text.replace("(v0 < self->field_50)", "(__builtin_expect(v0 < self->field_50, 1))")
