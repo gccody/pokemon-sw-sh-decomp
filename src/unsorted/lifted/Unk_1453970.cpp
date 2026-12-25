@@ -136,6 +136,8 @@ PKMN_OFFSET_ASSERT(Unk_1453e30_Result, field_48, 0x48);
 extern u8 Unk_1f35554 __attribute__((visibility("hidden")));
 
 // 0x7101453970
+// NON_MATCHING: the second comparison of each pair tests a0 before a1; it matches with a u64 a0,
+// which its caller 0x71007d8c00 does not pass.
 u32 Unk_1453970(u32 a0, u32 a1) {
     u64 v0;
     if (static_cast<u32>(a0) == 0x48) {
