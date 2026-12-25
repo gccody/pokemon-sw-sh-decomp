@@ -64,9 +64,13 @@ struct Unk_23d10c8 : Unk_23d0db0 {
     ~Unk_23d10c8();
     static void operator delete(void*) {}
 };
-struct Unk_236d3d8 {
-    Unk_236d3d8();
+// 0x770 bytes, seven holders: src/unsorted/Unk_b7a5b0.cpp.
+class Unk_b7a5b0 {
+public:
+    ~Unk_b7a5b0();
 };
+
+struct Unk_236d3d8 {};
 struct Unk_b79520_Self_b8 {
     virtual void vf0();
     virtual void vf1();
@@ -117,7 +121,7 @@ Unk_23d10c8::~Unk_23d10c8() {
     Unk_236d3d8* p2 = field_b0;
     field_b0 = nullptr;
     if (p2 != nullptr) {
-        new (p2) Unk_236d3d8();
+        reinterpret_cast<Unk_b7a5b0*>(p2)->~Unk_b7a5b0();
         field_b8->vf3(p2, field_c0, field_c8);
     }
 }
