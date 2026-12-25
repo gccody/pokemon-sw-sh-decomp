@@ -3,7 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_1354890;
 struct Unk_137a160;
 struct Unk_153bdb0;
 struct Unk_153bdd0;
@@ -62,30 +61,7 @@ inline void Unk_Retain(T*& slot, T* ptr) {
     if (ptr != nullptr)
         Unk_CountOf(ptr)->vf2();
 }
-struct Unk_24ba5a8_Data_0_90_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_24ba4e0_Data_0_228_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_24ba4e0_Data_0_220_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_24ba5a8_Data_0_90;
-struct Unk_24ba5a8_Data_0 {
-    u64 _0[0x12];
-    Unk_24ba5a8_Data_0_90* field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0, field_90, 0x90);
 struct Unk_2432ae0;
 struct Unk_24ba4e0_Data_0_220;
 struct Unk_24ba4e0_Data_0_228;
@@ -99,11 +75,6 @@ struct Unk_24ba4e0_Data_0 {
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_1f8, 0x1f8);
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_220, 0x220);
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_228, 0x228);
-struct Unk_153c0b0_Self {
-    u64 _0[0xf];
-    void* field_78;
-};
-PKMN_OFFSET_ASSERT(Unk_153c0b0_Self, field_78, 0x78);
 struct Unk_24ba5a8_Data_0_90 {
     u64 _0[0x9];
     u64 field_48;
@@ -190,9 +161,6 @@ PKMN_OFFSET_ASSERT(Unk_153bdb0_Result, field_10, 0x10);
 struct Unk_2449478 {
     static Unk_239a418_Type* Unk_GetType();
 };
-u32 Unk_1354890_getField56e(const Unk_1354890*);
-bool Unk_134f7c0(void*, void*, void*, void*, void*);
-extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 u64 Unk_137a160_getField4be8(const Unk_137a160*);
 void Unk_1448ba0(void*, u64, bool);
@@ -206,44 +174,6 @@ Unk_153bdb0_Result* Unk_153bdb0_getField60(const Unk_153bdb0*);
 bool Unk_c44310(u64, u32);
 void Unk_153bdd0_setField6c(Unk_153bdd0*, u32);
 extern u64 Unk_24ba638;
-
-// 0x710153c0b0
-bool Unk_153c0b0(void* a0, void* a1) {
-    Unk_153c0b0_Self* self = static_cast<Unk_153c0b0_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
-    Unk_24ba5a8_Data_0_90* p0 = Unk_24ba5a8->field_90;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf2();
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf3();
-    }
-    Unk_24ba4e0_Data_0_228* p1 = Unk_24ba4e0->field_228;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf2();
-    }
-    Unk_24ba4e0_Data_0_220* p2 = Unk_24ba4e0->field_220;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_220_48*>(&p2->field_48)->vf2();
-    }
-    u32 r0 = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p1));
-    u32 l1;
-    u32 l0;
-    l0 = 0;
-    l1 = r0;
-    bool r1;
-    {
-        Unk_239a418_Ref<void> l2((*p1_));
-        Unk_239a418_Ref<void> l3((self->field_78));
-        r1 = Unk_134f7c0(p2, &l2, &l3, &l1, &l0);
-    }
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_220_48*>(&p2->field_48)->vf3();
-    }
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf3();
-        return r1;
-    }
-    return r1;
-}
 
 // 0x71015415a0
 Unk_15415a0_Return Unk_15415a0(void* a0) {
