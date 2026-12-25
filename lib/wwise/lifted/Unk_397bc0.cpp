@@ -59,6 +59,7 @@ struct Unk_3a4140_Result_38 {
     virtual void vf1();
     virtual void vf2(u32, f32, f32);
 };
+struct Unk_3babc0_Key;
 struct Unk_3a4eb0_Arg2 {
     u64 field_0;
     u32 field_8;
@@ -234,9 +235,10 @@ u32 Unk_397f50(void* a0, u64 a1, void* a2, u32 a3, u32 a4) {
 }
 
 // 0x71003a4eb0
-void Unk_3a4eb0(void* a0, u32 a1, f32 a2, f32 a3, void* a4) {
+void Unk_3a4eb0(void* a0, u32 a1, const Unk_3babc0_Key& a4, f32 a2, f32 a3) {
     Unk_3a4eb0_Self* self = static_cast<Unk_3a4eb0_Self*>(a0);
-    Unk_3a4eb0_Arg2* p2_ = static_cast<Unk_3a4eb0_Arg2*>(a4);
+    Unk_3a4eb0_Arg2* p2_ =
+        reinterpret_cast<Unk_3a4eb0_Arg2*>(const_cast<Unk_3babc0_Key*>(&a4));
     u64 v0 = static_cast<u64>(1) << static_cast<u64>(a1);
     Unk_3a4eb0_Self_8* p0 = self->field_8;
     u64 v1 = p0->field_8 & v0;
