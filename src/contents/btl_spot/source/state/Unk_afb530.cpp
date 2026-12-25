@@ -55,7 +55,7 @@ u32 Unk_13a1200_getField8(const Unk_13a1200* self);
 // getter (src/unsorted/leaf/Unk_ab97a0.cpp) takes.
 struct Unk_abc650;
 Unk_abc650* Unk_ac4880(void* ref);
-void Unk_abc3e0();
+void Unk_abc3e0(void*);
 void Unk_abc460(Unk_abc650* self, u32 arg);
 u32 Unk_abc650_getField68(const Unk_abc650* self);
 Unk_239a418_Ref<Unk_239a418> Unk_abcbd0(const Unk_abc650* self);
@@ -94,8 +94,8 @@ public:
     // its copy there): the default hash, then the third reference's object.
     void Unk_afb5b0() {
         field_68 = 0xdb3043b95cd0f137;
-        if (Unk_ac4880(&field_80) != nullptr)
-            Unk_abc3e0();
+        if (void* object = Unk_ac4880(&field_80))
+            Unk_abc3e0(object);
     }
 
     void Unk_afb600(const Unk_239a418_Ref<Unk_239a418>& ref);

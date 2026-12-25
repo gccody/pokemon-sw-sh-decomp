@@ -123,7 +123,7 @@ bool Unk_ab16d0(void*, u32, u32, u32);
 u64 Unk_aac6b0_call(void*, u32, u32, u32);
 void Unk_ab0d70(void*, u64, u32, u32, bool);
 void Unk_ab2e90(void*, u32, u32, u32);
-void Unk_ab2a10(void*, bool);
+void Unk_ab2a10(u64, bool);
 Unk_ab1ad0_Result* Unk_ab1ad0_get(const Unk_ab1ad0*);
 void Unk_aa2ca0(void*, u32, u32, bool);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -240,7 +240,7 @@ bool Unk_aa2df0(void* a0) {
             Unk_ab2e90(self->field_5f0, 3, v4, 0);
         }
     }
-    Unk_ab2a10(self->field_5f0, false);
+    Unk_ab2a10(reinterpret_cast<u64>(self->field_5f0), false);
     v8 = Unk_ab1ad0_get(static_cast<const Unk_ab1ad0*>(self->field_5f0))->field_4;
     Unk_aa2ca0(self, static_cast<u8>(v8), v8 >> 0xe & 0x3f, true);
     self->field_624 = -2;
