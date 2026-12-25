@@ -37,7 +37,7 @@ void* Unk_7ef320_getField60(const Unk_7ef320* self);
 u8 Unk_7fc2e0_getField30(const Unk_7fc2e0* self);
 Unk_7ecc90_Con* Unk_7fe1d0_getField8(const Unk_7fe1d0* self);
 const Unk_7ff630_Ids* Unk_7fe360_getField2c8(const Unk_7fe360* self);
-bool Unk_7fc160_check(void* unused, u32 value);
+bool Unk_7fc160_check(u32 unused, u32 value);
 
 u8 Unk_8048c0(u8 pokeId);
 u8 Unk_7fa500(u32 rule, u32 client);
@@ -224,12 +224,8 @@ void Unk_7cc300(const Unk_7c2d80_Main* self, const Unk_7ee6b0* poke, u16 value) 
 }
 
 // 0x71007cc3a0
-// NON_MATCHING: the original passes the rule as 32 bits (`mov w0, w8`):
-// Unk_7fc160_check's placeholder name types its unused first parameter as a
-// pointer, so the value is moved in 64 bits here.
 bool Unk_7cc3a0(const Unk_7c2d80_Main* self) {
-    return Unk_7fc160_check(reinterpret_cast<void*>(static_cast<u64>(self->field_150)),
-                            self->field_88->field_0);
+    return Unk_7fc160_check(self->field_150, self->field_88->field_0);
 }
 
 // 0x71007cc410
