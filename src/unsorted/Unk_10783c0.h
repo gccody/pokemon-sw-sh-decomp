@@ -319,13 +319,6 @@ inline void Unk_10783c0_TakeAll(Unk_10783c0_Parts* self, const Unk_10690e0_Parts
     Unk_10783c0_Take(&self->field_d0, other.field_0);
 }
 
-struct Unk_10783c0_Record_210 {
-    bool field_0 = false;
-    alignas(8) bool field_8 = false;
-    u64 field_10 = 0;
-    u64 field_18 = 0;
-    u32 field_20 = 0;
-};
 struct Unk_10783c0_Record {
     template <class T>
     Unk_10783c0_Record(u32 kind, const T& parts) : field_0{kind} {
@@ -335,10 +328,16 @@ struct Unk_10783c0_Record {
 
     Unk_10783c0_Head field_0;
     alignas(16) Unk_10783c0_Parts field_10;
-    Unk_10783c0_Record_210 field_210;
+    bool field_210 = false;
+    alignas(8) bool field_218 = false;
+    u64 field_220 = 0;
+    u64 field_228 = 0;
+    u32 field_230 = 0;
 };
 PKMN_OFFSET_ASSERT(Unk_10783c0_Record, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_10783c0_Record, field_210, 0x210);
+PKMN_OFFSET_ASSERT(Unk_10783c0_Record, field_218, 0x218);
+PKMN_OFFSET_ASSERT(Unk_10783c0_Record, field_230, 0x230);
 PKMN_SIZE_ASSERT(Unk_10783c0_Record, 0x240);
 
 struct Unk_1063fe0_Self {

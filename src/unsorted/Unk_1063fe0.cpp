@@ -67,3 +67,10 @@ void Unk_1064450(Unk_1063fe0_Self* self, const Unk_106e890_Value& value) {
             Unk_10f78e0_set(reinterpret_cast<Unk_10f78e0*>(object));
     }
 }
+
+// 0x7101064a20
+Unk_10783c0_Record Unk_1064a20(void* a0) {
+    Unk_1063fe0_Self* const self = static_cast<Unk_1063fe0_Self*>(a0);
+    const Unk_1063fe0_Lock lock(&self->field_560);
+    return self->field_310;
+}
