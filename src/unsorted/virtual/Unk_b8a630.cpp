@@ -6,7 +6,8 @@
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_b87470(void*, bool, u64);
-void Unk_b93690(void*, u32);
+class Unk_23d2148;
+void Unk_b93690(Unk_23d2148* self, bool keep);
 void Unk_b9ac60(void*, u32, u64);
 void Unk_b9e7a0(void*, u32);
 
@@ -147,7 +148,7 @@ bool Unk_23d2138::vf14() {
 
 // 0x7100b94130
 void Unk_23d2138::vf32() {
-    Unk_b93690(this, 0);
+    Unk_b93690(reinterpret_cast<Unk_23d2148*>(this), false);
 }
 
 // The base whose D2 the classes below share (virtual/Unk_967110.cpp): its
