@@ -555,8 +555,8 @@ void Unk_1789130(Unk_1787d90_CommandBuffer* self, const Unk_1788560_View* view, 
 }
 
 // 0x7101789250
-void Unk_1789250(Unk_1787d90_CommandBuffer* self, const Unk_17887f0_Texture* dst, int dstArrayIndex,
-                 const void* dstRegion, const Unk_17887f0_Texture* src) {
+void Unk_1789250(Unk_1787d90_CommandBuffer* self, const Unk_17887f0_Texture* dst, int, int,
+                 const Unk_17887f0_Texture* src, const void*) {
     void* srcTexture = src->field_8;
     nvnCommandBufferDownsample(self->field_b8, srcTexture, dst->field_8);
 }
