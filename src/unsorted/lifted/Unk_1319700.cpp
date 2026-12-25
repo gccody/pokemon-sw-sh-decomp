@@ -195,7 +195,7 @@ PKMN_OFFSET_ASSERT(Unk_131d130_Self, field_18b0, 0x18b0);
 PKMN_OFFSET_ASSERT(Unk_131d130_Self, field_18b8, 0x18b8);
 extern u32 Unk_2771620;
 bool Unk_135a1a0(Unk_239a418*, u64);
-u32 Unk_8e04c0(void*, u32);
+u32 Unk_8e04c0(void*, u8);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

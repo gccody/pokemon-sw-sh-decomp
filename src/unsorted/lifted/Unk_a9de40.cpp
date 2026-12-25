@@ -88,7 +88,7 @@ struct Unk_24ba4e0_Data_0_228 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_228, field_48, 0x48);
-void Unk_aa75c0(void*, u32, u32);
+void Unk_aa75c0(void*, u32, bool);
 void Unk_aa76e0(u64, bool);
 void Unk_aa7810(void*, bool);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
@@ -105,7 +105,7 @@ void Unk_a99750(void*, u32, u32, u32, bool, bool);
 // 0x7100a9de40
 Unk_a9de40_Local40_18* Unk_a9de40(void* a0, u32 a1) {
     Unk_a9de40_Self* self = static_cast<Unk_a9de40_Self*>(a0);
-    Unk_aa75c0(self, a1, 0);
+    Unk_aa75c0(self, a1, false);
     Unk_aa76e0(reinterpret_cast<u64>(self), 0);
     self->field_691 = a1;
     Unk_aa7810(self, 1);
@@ -130,7 +130,7 @@ Unk_a9de40_Local40_18* Unk_a9de40(void* a0, u32 a1) {
 // 0x7100aa78d0
 void Unk_aa78d0(void* a0) {
     Unk_aa78d0_Self* self = static_cast<Unk_aa78d0_Self*>(a0);
-    Unk_aa75c0(self, self->field_691, 1);
+    Unk_aa75c0(self, self->field_691, true);
     Unk_aa76e0(reinterpret_cast<u64>(self), 1);
     Unk_aa7810(self, 0);
     void* r0 = Unk_a94d30(self);

@@ -247,7 +247,7 @@ void Unk_1353110(void*, u32, u32);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_13547b0(void*, u32);
 void Unk_aa6ac0(void*, u32);
-void Unk_aa75c0(void*, u32, u32);
+void Unk_aa75c0(void*, u32, bool);
 void Unk_aa76e0(u64, bool);
 void Unk_aa7810(void*, bool);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
@@ -431,7 +431,7 @@ bool Unk_23c81e8::Unk_aa81f0() {
         field_690 = field_692;
         Unk_aa6ac0(this, field_691);
         Unk_aa6ac0(this, field_692);
-        Unk_aa75c0(this, field_691, 1);
+        Unk_aa75c0(this, field_691, true);
         Unk_aa76e0(reinterpret_cast<u64>(this), true);
         Unk_aa7810(this, false);
         *reinterpret_cast<u64*>(&l1) =
