@@ -2113,6 +2113,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 return f"{ty}({self.arg_texts(v, a, cal)})", 16, ty
             if how == "convert":
                 return self.inline(a[0])[0], 16, ty
+            if how == "empty" and "<" in ty:        # (a template's text is there)
+                return f"{ty}()", 16, ty
             if how == "empty":
                 self.empties[ty] = f"struct {ty} {{\n    ~{ty}() {{}}\n}};"
                 return f"{ty}()", 16, ty
