@@ -5460,6 +5460,10 @@ References and what's made to be held by one:
   whose `operator()` destroys the object and frees it. A constructor's own zeros for such a member are left out, since the code
   would share their addresses: they're the pointer's default constructor. 0x710082b0f0, 0x71010dacc0 and 9 more. `"cast"` leaves
   the class as it is.
+- **Arguments that an inline function forwards** (`tools/lift/byforward.py`, `{"by_forward": True}`). A member function of `Unk_New`
+  takes what the constructor gets by reference. Where a parameter is stored as the function begins (`sturh w1 ; strb w8`, before the
+  allocator is loaded), it isn't copied into a temporary: an inline function, a template with `A&&...`, passes the parameters' own
+  addresses on, and returns the counted reference. `Unk_New`'s object then lies before the caller's temporaries in the frame.
 - **A register that callers don't seem to pass** (`sigs.consumed`). `id = p->count++` as an argument is `ldr x1 ; add x9, x1, #1`: the
   caller reads the register itself, so its calls don't count as passing it. What the callee's first instructions store or calculate
   with is a parameter in any case, and no empty class.

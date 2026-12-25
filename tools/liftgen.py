@@ -43,6 +43,7 @@ from common import BASE, ROOT, AreaMap, in_area, read_areas_csv  # noqa: E402
 from lift import arms, arranged, callmembers, edits, fitted, inlineds, inserts, search, unrolled, unrolls  # noqa: E402
 from lift.bytefields import with_setters  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
+from lift.byforward import by_forward  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.thunked import thunked  # noqa: E402
@@ -812,6 +813,9 @@ def lift(addr: int, opts=None):
             if (made := real_owners(*r, addr, opts.get("real_owner") != "cast")) is not None:
                 r = made if opts.get("real_owner") else r
                 e.more += [] if "real_owner" in opts else [{"real_owner": True}, {"real_owner": "cast"}]
+            if (made := by_forward(*r, addr)) is not None:
+                r = made if opts.get("by_forward") else r
+                e.more += [] if "by_forward" in opts else [{"by_forward": True}]
             if (made := {k: x for k, t in r[0].bodies.items() if (x := ascending(t)) != t}) or ascending(r[1]) != r[1]:
                 e.more += [] if "ascending" in opts else [{"ascending": True}, *([{"ascending": "own"}] if made and ascending(r[1]) != r[1] else [])]
                 if opts.get("ascending"):
