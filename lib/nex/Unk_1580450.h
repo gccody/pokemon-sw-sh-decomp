@@ -302,7 +302,7 @@ PKMN_SIZE_ASSERT(Unk_23a2850, 0x20);
 // 0x71023a2830 (D2 0x71006a76f0, D0 0x71006a8470)
 class Unk_23a2830 : public nn::nex::RootObject {
 public:
-    Unk_23a2830() : field_8(0), field_10(0), field_18(0), field_40(0) {}
+    Unk_23a2830() : field_8(0) {}
     ~Unk_23a2830() override {}
     Unk_23a2830& operator=(const Unk_23a2830& other) {
         field_8 = other.field_8;
@@ -330,6 +330,15 @@ PKMN_SIZE_ASSERT(Unk_23a2830, 0x60);
 // 0x71023a2810
 class Unk_23a2810 : public Unk_23a2830 {
 public:
+    Unk_23a2810() {
+        field_10 = 0;
+        field_20.field_8 = 0;
+        field_20.field_10 = 0;
+        field_40 = 0;
+        field_18 = 0;
+        field_20.field_18 = 0xffff;
+        field_48.clear();
+    }
     ~Unk_23a2810() override {}
 };
 

@@ -3,6 +3,13 @@
 // lib/nex/Unk_1575780.cpp has slots of): what lib/nex/Unk_1574810.cpp and
 // lib/nex/Unk_1574820.cpp use of it.
 #include <nn/nex/Call.h>
+#include <nn/nex/Unk_15bbc10.h>
+#include <nn/nex/qVector.h>
+
+struct Unk_1585020_Cache;
+class Unk_1585020_Listener;
+struct Unk_1592a80_T;
+struct Unk_1592d10_T;
 
 // The derived client (vtable 0x710244adf8): slots 9 and 72 are the ones its
 // code calls.
@@ -79,13 +86,36 @@ public:
     virtual void vf68();
     virtual void vf69();
     virtual void vf70();
-    virtual void vf71();
+    virtual u64 vf71();
     virtual bool vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    // an object's data with what was cached of it (lib/nex/Unk_15735d0.cpp)
+    virtual Unk_15bbc10 vf88(nn::nex::ProtocolCallContext* context, const Unk_1585020_Cache* cache,
+                             nn::nex::qVector<Unk_1592d10_T> items, Unk_1585020_Listener* listener,
+                             bool* a5);
+    virtual Unk_15bbc10 vf89(nn::nex::ProtocolCallContext* context, const Unk_1585020_Cache* cache,
+                             nn::nex::qVector<Unk_1592a80_T> items, Unk_1585020_Listener* listener,
+                             bool* a5);
 
     u8 _8[0x8];
     void* field_10;
     u8 _18[0x8];
-    u8 field_20[0xa0];  // what the DataStore jobs get (by address)
+    u8 field_20[0x98];  // what the DataStore jobs get (by address)
+    u8 field_b8[0x8];   // and what those of lib/nex/Unk_1585020.h do
     // the DataStore calls' settings
     u32 field_c0;
     bool field_c4;
@@ -98,6 +128,7 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_244ade8, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_244ade8, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_244ade8, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_244ade8, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_244ade8, field_c4, 0xc4);
 PKMN_OFFSET_ASSERT(Unk_244ade8, field_c8, 0xc8);
