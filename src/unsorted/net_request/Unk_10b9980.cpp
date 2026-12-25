@@ -11,7 +11,7 @@
 // src/unsorted/leaf/Unk_1049aa0.cpp: they tail-call tests, flags.
 bool Unk_1049b00_call(u64 object);
 bool Unk_1049b20_call(u64 object);
-void Unk_1049ac0_call(void* object, u64 value);
+void Unk_1049ac0_call(void* object, u32 value);
 
 extern void* Unk_27d92e8;
 
