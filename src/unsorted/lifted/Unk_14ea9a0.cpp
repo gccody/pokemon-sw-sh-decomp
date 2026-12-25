@@ -2209,22 +2209,6 @@ void Unk_14edf10(void* a0) {
     self->field_6f8 = 0;
 }
 
-// 0x71014ee7d0
-Unk_14ee7d0_Self_720* Unk_14ee7d0(void* a0, void* a1) {
-    Unk_14ee7d0_Self* self = static_cast<Unk_14ee7d0_Self*>(a0);
-    Unk_14ee7d0_Self_720** p1_ = static_cast<Unk_14ee7d0_Self_720**>(a1);
-    Unk_14ee7d0_Self_720* p0 = *p1_;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_14ee7d0_Self_720_48*>(&p0->field_48)->vf2();
-    }
-    Unk_14ee7d0_Self_720* p1 = self->field_720;
-    self->field_720 = p0;
-    if (p1 != nullptr) {
-        return reinterpret_cast<Unk_14ee7d0_Self_720_48*>(&p1->field_48)->vf3();
-    }
-    return p1;
-}
-
 // 0x71014eec00
 void Unk_14eec00(void* a0) {
     Unk_14eec00_Self* self = static_cast<Unk_14eec00_Self*>(a0);
