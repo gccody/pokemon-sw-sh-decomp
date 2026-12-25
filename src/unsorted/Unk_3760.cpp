@@ -85,18 +85,18 @@ struct Unk_24ba6b8_Data_0;
 struct Unk_24ba6c8_Data_0;
 struct Unk_24ba6d8_Data_0;
 struct Unk_24ba708_Data_0;
+struct Unk_236d418;
+struct Unk_236d468;
+struct Unk_236d548;
+struct Unk_236d768;
 struct Unk_New {
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
     Unk_24ba608_Data_0* Unk_7860(void*);
-    Unk_24ba5a8_Data_0* Unk_82a0(void*);
-    Unk_24ba628_Data_0* Unk_8860(void*);
-    Unk_24ba658_Data_0* Unk_9280(void*);
     Unk_24ba688_Data_0* Unk_9750(void*);
     Unk_24ba6a8_Data_0* Unk_ac10(void*);
     Unk_24ba6b8_Data_0* Unk_b020(void*);
     Unk_24ba6c8_Data_0* Unk_b430(void*);
-    Unk_24ba6d8_Data_0* Unk_b840(void*);
     Unk_24ba708_Data_0* Unk_c0f0(void*);
 };
 struct Unk_24ba5c8_Data_0_8;
@@ -985,7 +985,8 @@ void Unk_3760(void* a0) {
     Unk_5cf9c0(static_cast<Unk_7c20_Interface*>(
         p20 == nullptr ? nullptr : static_cast<void*>(p20->field_48)));
     Unk_ea2a00(Unk_24ba608, p1);
-    Unk_24ba5a8_Data_0* r5 = Unk_New().Unk_82a0(p1);
+    Unk_24ba5a8_Data_0* r5 = reinterpret_cast<Unk_24ba5a8_Data_0*>(
+        Unk_New().Create<Unk_236d418>(static_cast<Unk_239a418_Allocator*>(p1)));
     Unk_24ba5a8_Data_0* p21 = Unk_24ba5a8;
     Unk_24ba5a8 = r5;
     if (p21 != nullptr) {
@@ -1014,7 +1015,8 @@ void Unk_3760(void* a0) {
     Unk_23f5bf8* p26 = Unk_24ba618;
     Unk_5cf9c0(static_cast<Unk_7c20_Interface*>(
         p26 == nullptr ? nullptr : static_cast<void*>(p26->field_48)));
-    Unk_24ba628_Data_0* r7 = Unk_New().Unk_8860(p1);
+    Unk_24ba628_Data_0* r7 = reinterpret_cast<Unk_24ba628_Data_0*>(
+        Unk_New().Create<Unk_236d468>(static_cast<Unk_239a418_Allocator*>(p1)));
     Unk_24ba628_Data_0* p27 = Unk_24ba628;
     Unk_24ba628 = r7;
     if (p27 != nullptr) {
@@ -1097,7 +1099,8 @@ void Unk_3760(void* a0) {
     Unk_2418910* p40 = Unk_24ba648;
     Unk_5cf9c0(static_cast<Unk_7c20_Interface*>(
         p40 == nullptr ? nullptr : static_cast<void*>(p40->field_48)));
-    Unk_24ba658_Data_0* r11 = Unk_New().Unk_9280(p1);
+    Unk_24ba658_Data_0* r11 = reinterpret_cast<Unk_24ba658_Data_0*>(
+        Unk_New().Create<Unk_236d548>(static_cast<Unk_239a418_Allocator*>(p1)));
     Unk_24ba658_Data_0* p41 = Unk_24ba658;
     Unk_24ba658 = r11;
     if (p41 != nullptr) {
@@ -1284,7 +1287,8 @@ void Unk_3760(void* a0) {
     Unk_e883b0(p76, p1);
     Unk_e88610_call(reinterpret_cast<const Unk_e88610*>(p76));
     Unk_e88620(p76, reinterpret_cast<u64>(p1));
-    Unk_24ba6d8_Data_0* r22 = Unk_New().Unk_b840(p1);
+    Unk_24ba6d8_Data_0* r22 = reinterpret_cast<Unk_24ba6d8_Data_0*>(
+        Unk_New().Create<Unk_236d768>(static_cast<Unk_239a418_Allocator*>(p1)));
     Unk_24ba6d8_Data_0* p77 = Unk_24ba6d8;
     Unk_24ba6d8 = r22;
     if (p77 != nullptr) {
