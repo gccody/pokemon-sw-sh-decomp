@@ -3,6 +3,7 @@
 #include <types.h>
 #include <new>
 struct Unk_1185f80_T;
+struct Unk_1185dc0;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace nn {
@@ -68,6 +69,10 @@ template <>
 struct std::__1::vector<Unk_1185f80_T, Unk_2771620_Allocator<Unk_1185f80_T>> {
     void reserve(u64);
 };
+template <>
+struct std::__1::vector<Unk_1185dc0, Unk_2771620_Allocator<Unk_1185dc0>> {
+    void reserve(u64);
+};
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -100,7 +105,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_1185dc0(void*, u64);
 extern u32 Unk_2771620;
 
 // 0x7101185ce0
@@ -145,6 +149,7 @@ void Unk_1185ce0(void* a0, u64 a1) {
     self->field_c0 = 0;
     self->field_c8 = 0;
     memset(self->field_d0, 0, 0x20);
-    Unk_1185dc0(p0, 0x20);
+    reinterpret_cast<std::__1::vector<Unk_1185dc0, Unk_2771620_Allocator<Unk_1185dc0>>*>(p0)
+        ->reserve(0x20);
     p1->reserve(8);
 }

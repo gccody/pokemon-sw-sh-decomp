@@ -136,7 +136,7 @@ PKMN_OFFSET_ASSERT(Unk_1453e30_Result, field_48, 0x48);
 extern u8 Unk_1f35554 __attribute__((visibility("hidden")));
 
 // 0x7101453970
-u32 Unk_1453970(u64 a0, u32 a1) {
+u32 Unk_1453970(u32 a0, u32 a1) {
     u64 v0;
     if (static_cast<u32>(a0) == 0x48) {
         if (a1 != 0x49) {

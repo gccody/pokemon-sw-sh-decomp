@@ -39,11 +39,9 @@ public:
 };
 
 // 0x7100feebb0
-bool Unk_feebb0(void* a0, void* a1) {
+bool Unk_feebb0(void* a0, const net_contents::battle::poke_select::protocol_buffers::Datas& a1) {
     Unk_2405fd0* self = static_cast<Unk_2405fd0*>(a0);
     return self->Unk_6b8d70<
         net_contents::battle::poke_select::protocol_buffers::PokeSelectAsyncDataHolder>(
-        self->Unk_fef900(
-            *static_cast<net_contents::battle::poke_select::protocol_buffers::Datas*>(a1),
-            self->field_8));
+        self->Unk_fef900(a1, self->field_8));
 }

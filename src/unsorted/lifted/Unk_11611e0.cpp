@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <types.h>
 
-struct Unk_113e990_Flags;
 struct Unk_13facc0;
 struct Unk_239a418;
 struct Unk_241b640;
@@ -72,41 +71,6 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_1161770_Self_218 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    u8 field_20[0x60];
-};
-PKMN_OFFSET_ASSERT(Unk_1161770_Self_218, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self_218, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self_218, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self_218, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self_218, field_20, 0x20);
-struct Unk_1161770_Self {
-    u64 _0[0x30];
-    u8 field_180[0x90];
-    u8 field_210[0x8];
-    Unk_1161770_Self_218* field_218;
-    Unk_1161770_Self_218* field_220;
-    u64 field_228;
-};
-PKMN_OFFSET_ASSERT(Unk_1161770_Self, field_180, 0x180);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self, field_210, 0x210);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self, field_218, 0x218);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self, field_220, 0x220);
-PKMN_OFFSET_ASSERT(Unk_1161770_Self, field_228, 0x228);
-struct Unk_1161770_Arg1 {
-    u64 field_0;
-    u8 _8[0x8];
-    u64 field_10;
-    u8 _18[0x8];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1161770_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1161770_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_1161770_Arg1, field_20, 0x20);
 struct Unk_1162eb0_Self_98_60 {
     virtual Unk_239a418_Type* vf0();
 };
@@ -162,8 +126,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-bool Unk_113e990(const Unk_113e990_Flags*, s32);
-void Unk_1119870(void*, void*);
 
 // 0x71011611e0
 bool Unk_11611e0(u64 a0) {
@@ -245,46 +207,6 @@ bool Unk_1161430(Unk_239a418* a0, u64 a1) {
     __atomic_exchange_n(&*&self->field_300, 0, __ATOMIC_RELEASE);
     Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(self->field_2f4));
     return v7;
-}
-
-// 0x7101161770
-void Unk_1161770(void* a0, void* a1) {
-    Unk_1161770_Self* self = static_cast<Unk_1161770_Self*>(a0);
-    Unk_1161770_Arg1* p1_ = static_cast<Unk_1161770_Arg1*>(a1);
-    if (Unk_113e990(reinterpret_cast<const Unk_113e990_Flags*>(self->field_180), 0)) {
-        Unk_1161770_Self_218* p0 = self->field_218;
-        Unk_1161770_Self_218* p1 = self->field_220;
-        if (p0 != p1) {
-            u64 v0 = self->field_228;
-            u32 v1 = Unk_2771620;
-            Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{v1});
-            u64 v2 = r0->field_80;
-            if (v2 >= 0x10) {
-                abort();
-            }
-            reinterpret_cast<u64*>(r0)[v2] = v0;
-            u64 v3 = r0->field_80;
-            r0->field_80 = v3 + 1;
-            p0->field_10 = 0;
-            p0->field_18 = 0;
-            p0->field_0 = 0;
-            p0->field_8 = 0;
-            u64 v4 = p1_->field_10;
-            if (v4 != 0) {
-                reinterpret_cast<void (*)(void*, void*)>(v4)(p1_->field_20, p0->field_20);
-                *reinterpret_cast<Unk_Block<0x20>*>(p0) = *reinterpret_cast<Unk_Block<0x20>*>(p1_);
-            }
-            u64 v5 = r0->field_80;
-            r0->field_80 = v5 - 1;
-            Unk_1161770_Self_218* p2 = self->field_218;
-            self->field_218 = p2 + 1;
-            return;
-        }
-        Unk_1119870(self->field_210, p1_);
-        return;
-    }
-    u64 v6 = p1_->field_0;
-    reinterpret_cast<void (*)(void*)>(v6)(p1_->field_20);
 }
 
 // 0x7101162eb0

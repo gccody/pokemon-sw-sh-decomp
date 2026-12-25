@@ -3,6 +3,7 @@
 #include <types.h>
 struct Unk_112e3d0;
 struct Unk_27771c8;
+struct Unk_11f2ec0_Arg;
 template <typename>
 struct Unk_59bee0_Tag;
 struct Unk_2422428_0 {
@@ -46,7 +47,7 @@ struct Unk_2422428_0 {
     virtual void vf38();
     virtual void vf39();
     virtual void vf40();
-    virtual void vf41(void*, u64);
+    virtual void vf41(const Unk_11f2ec0_Arg*, u64);
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -90,7 +91,7 @@ struct Unk_2422428_5a0 {
 struct Unk_2422428_5a8 {
     virtual void vf39();
     virtual void vf5a8_1();
-    virtual void vf41(void*, u64);
+    virtual void vf41(const Unk_11f2ec0_Arg*, u64);
     virtual void vf40();
     virtual void vf5a8_4();
     u8 _5b0[0x30];
@@ -108,7 +109,7 @@ struct Unk_2422428 : Unk_2422428_0,
                      Unk_2422428_5a8,
                      Unk_2422428_5e0,
                      Unk_2422428_5e8 {
-    virtual void vf41(void*, u64);
+    virtual void vf41(const Unk_11f2ec0_Arg*, u64);
     ~Unk_2422428();
 };
 PKMN_OFFSET_ASSERT(Unk_2422428, field_110, 0x110);
@@ -120,7 +121,7 @@ struct Unk_11f2ec0_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_11f2ec0_S0, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_11f2ec0_S0, field_c0, 0xc0);
-struct Unk_11f2ec0_Arg1 {
+struct Unk_11f2ec0_Arg {
     u8 _0[0x11];
     u8 field_11;
     u8 _12[0x2];
@@ -128,10 +129,10 @@ struct Unk_11f2ec0_Arg1 {
     f32 field_18;
     f32 field_1c;
 };
-PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg1, field_11, 0x11);
-PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg1, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg1, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg1, field_1c, 0x1c);
+PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg, field_11, 0x11);
+PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg, field_14, 0x14);
+PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_11f2ec0_Arg, field_1c, 0x1c);
 struct Unk_11f2ec0_S1 {
     u64 _0[0x1];
 };
@@ -160,8 +161,8 @@ struct Unk_Items {
     T items[1];
 };
 // 0x71011f2ec0
-void Unk_2422428::vf41(void* a0, u64 a1) {
-    Unk_11f2ec0_Arg1* p1_ = static_cast<Unk_11f2ec0_Arg1*>(a0);
+// 0x71011f2f90 (its thunk, at +0x5a8)
+void Unk_2422428::vf41(const Unk_11f2ec0_Arg* p1_, u64 a1) {
     s32 r0 = Unk_117a970(field_110, a1);
     if (r0 < 0) {
         return;

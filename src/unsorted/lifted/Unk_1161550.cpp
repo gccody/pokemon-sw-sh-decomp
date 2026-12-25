@@ -121,33 +121,7 @@ struct Unk_1163930_Self_98 {
 };
 PKMN_OFFSET_ASSERT(Unk_1163930_Self_98, field_60, 0x60);
 struct Unk_1163a00_Local18;
-struct Unk_1163a00_Arg1 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_1163a00_Local18 vf2();
-};
-struct Unk_1163a00_Self_98_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_1163a00_Self_98;
-struct Unk_1163a00_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    u8 _8[0x58];
-    u8 field_60[0x38];
-    Unk_1163a00_Self_98* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_1163a00_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_1163a00_Self, field_98, 0x98);
 struct Unk_1163a00_Local18 {
     Unk_1163a00_Local18() {}
     Unk_1163a00_Local18(const Unk_1163a00_Local18&);
@@ -504,7 +478,6 @@ bool Unk_113e9c0_check(const Unk_113e9c0*, const Unk_113e9c0_arg1*);
 void Unk_1161920(void*, u64);
 void Unk_112e920(Unk_239a418*, const Unk_241c218_Pair&);
 void Unk_112e750(Unk_241b710_Self*, const Unk_11364d0_Vector&);
-void Unk_1163a70(void*);
 bool Unk_1144870(void*, u64);
 u64 Unk_1165480(void*, u64, u64, void*, void*, void*);
 bool Unk_1144c30(void*, u64);
@@ -668,21 +641,6 @@ void Unk_1163930(Unk_241b640* a0, const __Float32x4_t& a1) {
     p5 = nullptr;
     Unk_112e750(reinterpret_cast<Unk_241b710_Self*>(p5),
                 *reinterpret_cast<Unk_11364d0_Vector*>(const_cast<__Float32x4_t*>(&a1)));
-}
-
-// 0x7101163a00
-void Unk_1163a00(void* a0, void* a1) {
-    Unk_1163a00_Self* self = static_cast<Unk_1163a00_Self*>(a0);
-    Unk_1163a00_Arg1* p1_ = static_cast<Unk_1163a00_Arg1*>(a1);
-    Unk_1163a00_Local18 l0 = p1_->vf2();
-    Unk_1163a00_Self_98* p0 = self->field_98;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_1163a00_Self_98_48*>(&p0->field_48)->vf3();
-        self->field_98 = nullptr;
-    }
-    self->field_98 = l0.field_0;
-    self->vf7();
-    Unk_1163a70(self->field_60);
 }
 
 // 0x7101164f00

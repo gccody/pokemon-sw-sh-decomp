@@ -64,7 +64,6 @@ struct Unk_67a950_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_67a950_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_67a950_Self, field_4, 0x4);
-struct Unk_67aa60_S0;
 struct Unk_67abd0_Arg2 {
     u32 field_0;
     u32 field_4;
@@ -626,7 +625,6 @@ PKMN_OFFSET_ASSERT(Unk_24ba130_Data_0, field_88, 0x88);
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 extern "C" int strcmp(const char*, const char*);
-u64 Unk_32eec0(u64);
 extern "C" char* strncat(char*, const char*, unsigned long);
 void* Unk_3f83b0_get();
 extern u8 Unk_1aa9d90 __attribute__((visibility("hidden")));
@@ -756,31 +754,6 @@ label12:;
     v10 = reinterpret_cast<Unk_67a950_S1*>(self->field_4)[v7].field_4;
 label13:;
     return v10;
-}
-
-// 0x710067aa60
-u64 Unk_67aa60(u64, void* a1) {
-    u64 r0 = strlen(static_cast<const char*>(a1));
-    u64 v0 = r0 + 1 & 0xffffffff;
-    void* p0 = __builtin_alloca(v0);
-    u64 v1 = v0 - 1 < r0 + 1 ? v0 - 1 : r0 + 1;
-    strncpy(static_cast<char*>(p0), static_cast<const char*>(a1), v1);
-    static_cast<u8*>(p0)[v1] = 0;
-    s64 v2 =
-        static_cast<s64>(static_cast<s32>(static_cast<u32>(strlen(static_cast<const char*>(p0)))));
-    for (;;) {
-        if (v2 < 1) {
-            return Unk_32eec0(reinterpret_cast<u64>(p0));
-        }
-        if (*reinterpret_cast<u8*>(
-                reinterpret_cast<u8*>(reinterpret_cast<Unk_67aa60_S0*>(static_cast<u8*>(p0) + v2)) -
-                0x1) == 0x2e) {
-            break;
-        }
-        v2 = v2 - 1;
-    }
-    static_cast<u8*>(p0)[v2 - 1] = 0;
-    return Unk_32eec0(reinterpret_cast<u64>(p0));
 }
 
 // 0x710067ab00

@@ -5,8 +5,16 @@
 #include <functional>
 #include <new>
 
+struct Unk_13b15e0_Self;
+struct Unk_13b2260_Self;
 struct Unk_13b2320;
 struct Unk_13b2320_arg1;
+namespace std {
+inline namespace __1 {
+template <typename>
+struct function;
+}
+}  // namespace std
 struct Unk_13c87e0_Local38_0;
 struct Unk_13c87e0_Local38 {
     Unk_13c87e0_Local38() {}
@@ -54,10 +62,9 @@ struct __attribute__((visibility("hidden"))) Unk_2435688 {
     Unk_2435688() {}
 };
 Unk_13c87e0_Local38 Unk_13b17e0(void*, void*, void*);
-struct Unk_13b15e0_Self;
 Unk_13c87e0_Local70_ Unk_13b15e0(Unk_13b15e0_Self*, void*, void*);
 void Unk_13b2320_set(Unk_13b2320*, const Unk_13b2320_arg1*);
-void Unk_13b2260(void*, void*);
+void Unk_13b2260(Unk_13b2260_Self*, const std::__1::function<bool(void*)>&);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 
 // 0x71013c87e0
@@ -84,7 +91,8 @@ void Unk_13c87e0(void* a0, void* a1, void* a2, u32 a3) {
     new (&l2) Unk_2435688;
     l2.field_8 = a3;
     l2.field_20 = &l2;
-    Unk_13b2260(p2, &l2);
+    Unk_13b2260(reinterpret_cast<Unk_13b2260_Self*>(p2),
+                *reinterpret_cast<std::__1::function<bool(void*)>*>(&l2));
     reinterpret_cast<std::function<void()>*>(&l2)->~function();
     Unk_13c87e0_Local38_0* p3 = l0.field_0;
     if (p3 == nullptr) {

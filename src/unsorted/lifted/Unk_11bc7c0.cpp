@@ -50,7 +50,7 @@ struct Unk_241fb28 : Unk_239a418, Unk_241fb28_60, Unk_241fb28_68 {
     ~Unk_241fb28();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(u64);
     virtual void vf9();
     static void operator delete(void*) {}
     u8 _70[0x10];

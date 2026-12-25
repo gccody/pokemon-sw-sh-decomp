@@ -10,13 +10,6 @@ namespace os {
 struct LightEventType;
 }
 }  // namespace nn
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 template <u32 N>
 struct Unk_Block {
     u32 words[N / 4];
@@ -115,27 +108,6 @@ struct Unk_695210_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_695210_Self, field_738, 0x738);
 struct Unk_6952c0_Self_748;
-struct Unk_6952c0_Self {
-    u64 _0[0xe8];
-    u8 field_740[0x8];
-    Unk_6952c0_Self_748* field_748;
-    Unk_6952c0_Self_748* field_750;
-    u64 field_758;
-    u8 _760[0x14];
-    u8 field_774[0xc];
-    u64 field_780;
-};
-PKMN_OFFSET_ASSERT(Unk_6952c0_Self, field_740, 0x740);
-PKMN_OFFSET_ASSERT(Unk_6952c0_Self, field_748, 0x748);
-PKMN_OFFSET_ASSERT(Unk_6952c0_Self, field_750, 0x750);
-PKMN_OFFSET_ASSERT(Unk_6952c0_Self, field_758, 0x758);
-PKMN_OFFSET_ASSERT(Unk_6952c0_Self, field_774, 0x774);
-PKMN_OFFSET_ASSERT(Unk_6952c0_Self, field_780, 0x780);
-struct Unk_17e9010_Result {
-    u64 _0[0x10];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_6952c0_Self_748 {
     u64 field_0;
     u64 field_8;
@@ -148,14 +120,6 @@ PKMN_OFFSET_ASSERT(Unk_6952c0_Self_748, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_6952c0_Self_748, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_6952c0_Self_748, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_6952c0_Self_748, field_20, 0x20);
-struct Unk_6952c0_Arg1 {
-    u64 _0[0x2];
-    u64 field_10;
-    u8 _18[0x8];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_6952c0_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_6952c0_Arg1, field_20, 0x20);
 struct Unk_695420_Self {
     u32 _0[0x1dd];
     u8 field_774[0xc];
@@ -174,13 +138,6 @@ void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_17de830(void*, u32);
 void Unk_5d2070(Unk_2399590*, Unk_2399590*, Unk_2399590*);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-void Unk_697090(void*, void*);
-extern u32 Unk_2771620;
 void Unk_17c1080(void*, u32);
 
 // 0x7100687f80
@@ -315,56 +272,6 @@ void Unk_695210(void* a0, void* a1) {
                static_cast<Unk_2399590*>(self->field_738));
     __atomic_exchange_n(&*&p1_->field_158, 0, __ATOMIC_RELEASE);
     Unk_5cf8e0(static_cast<nn::os::LightEventType*>(p0));
-}
-
-// 0x71006952c0
-void Unk_6952c0(void* a0, void* a1) {
-    Unk_6952c0_Self* self = static_cast<Unk_6952c0_Self*>(a0);
-    Unk_6952c0_Arg1* p1_ = static_cast<Unk_6952c0_Arg1*>(a1);
-    u64 r0 = nn::os::GetCurrentThread();
-    u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&self->field_780, &c0, r0, false, __ATOMIC_ACQUIRE,
-                                          __ATOMIC_ACQUIRE);
-    if (!b0) {
-        bool b1;
-        do {
-            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(self->field_774));
-            u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&self->field_780, &c1, r0, false, __ATOMIC_ACQUIRE,
-                                             __ATOMIC_ACQUIRE);
-        } while (!b1);
-    }
-    Unk_6952c0_Self_748* p0 = self->field_748;
-    Unk_6952c0_Self_748* p1 = self->field_750;
-    if (p0 != p1) {
-        u64 v0 = self->field_758;
-        u32 v1 = Unk_2771620;
-        Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{v1});
-        u64 v2 = r1->field_80;
-        if (v2 >= 0x10) {
-            abort();
-        }
-        reinterpret_cast<u64*>(r1)[v2] = v0;
-        u64 v3 = r1->field_80;
-        r1->field_80 = v3 + 1;
-        p0->field_10 = 0;
-        p0->field_18 = 0;
-        p0->field_0 = 0;
-        p0->field_8 = 0;
-        u64 v4 = p1_->field_10;
-        if (v4 != 0) {
-            reinterpret_cast<void (*)(void*, void*)>(v4)(p1_->field_20, p0->field_20);
-            *reinterpret_cast<Unk_Block<0x20>*>(p0) = *reinterpret_cast<Unk_Block<0x20>*>(p1_);
-        }
-        u64 v5 = r1->field_80;
-        r1->field_80 = v5 - 1;
-        Unk_6952c0_Self_748* p2 = self->field_748;
-        self->field_748 = p2 + 1;
-    } else {
-        Unk_697090(self->field_740, p1_);
-    }
-    __atomic_exchange_n(&*&self->field_780, 0, __ATOMIC_RELEASE);
-    Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(self->field_774));
 }
 
 // 0x7100695420

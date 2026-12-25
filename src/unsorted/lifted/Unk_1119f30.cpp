@@ -96,12 +96,6 @@ struct Unk_23f41d0 {
     }
 };
 struct Unk_111b550_Return_0;
-struct Unk_111b550_Return {
-    Unk_111b550_Return() {}
-    Unk_111b550_Return(const Unk_111b550_Return&);
-    Unk_111b550_Return_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_111b550_Return, field_0, 0x0);
 struct Unk_111b550_Return_0 {
     u64 _0[0x10];
     void* field_80;
@@ -109,12 +103,6 @@ struct Unk_111b550_Return_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_111b550_Return_0, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_111b550_Return_0, field_88, 0x88);
-struct Unk_111b550_Self {
-    void* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_111b550_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_111b550_Self, field_8, 0x8);
 struct Unk_111ea30_Local28;
 struct Unk_111ea30_Self_2c8 {
     virtual void vf0();
@@ -169,11 +157,9 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 // 0x710111b770 (src/contents/pokecamp/source/Unk_113e530.h)
-class Unk_2418ee0;
 class Unk_239a418_Allocator;
 template <class T, class... Args>
 Unk_239a418_Ref<T> Unk_113edb0(Unk_239a418_Allocator* allocator, Args&&... args);
-void Unk_111b170(u64, u32, u64, u64);
 
 // 0x7101119f30
 void Unk_1119f30(void* a0) {
@@ -195,42 +181,6 @@ void Unk_1119f30(void* a0) {
         p2 = reinterpret_cast<Unk_1119f30_S0*>(reinterpret_cast<u8*>(p1) - 0x50);
     }
     p2->vf16(self->field_120);
-}
-
-// 0x710111b550
-Unk_111b550_Return Unk_111b550(void* a0, u64 a1) {
-    Unk_111b550_Self* self = static_cast<Unk_111b550_Self*>(a0);
-    Unk_111b550_Return result;
-    if (a1 != 2) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    }
-    Unk_239a418_Ref<Unk_2418ee0> (*make)(Unk_239a418_Allocator*) = Unk_113edb0;
-    new (&result)
-        Unk_111b550_Return(reinterpret_cast<Unk_111b550_Return (*)(void*)>(make)(self->field_0));
-    result.field_0->field_80 = self->field_0;
-    result.field_0->field_88 = self->field_8;
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0, 0, 0x1200000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 1, 1, 0xc80000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 2, 1, 0x2400000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 3, 1, 0x2400000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 4, 1, 0x2400000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 5, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 6, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 7, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 8, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 9, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0xa, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0xb, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0xc, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0xd, 1, 0xe00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0xe, 0, 0x1b00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0xf, 0, 0xa00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0x10, 0, 0x1200000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0x11, 0, 0x2c00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0x14, 0, 0x1480000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0x12, 0, 0xa00000);
-    Unk_111b170(reinterpret_cast<u64>(result.field_0), 0x13, 1, 0x800000);
-    return result;
 }
 
 // 0x710111ea30

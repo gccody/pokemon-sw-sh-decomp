@@ -2654,7 +2654,7 @@ void Unk_967970(void*);
 void Unk_9a59e0(u64, void*);
 Unk_96b030_S0 Unk_1106f30(const void*, u64);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
-u32 Unk_987db0(void*);
+u32 Unk_987db0(u64);
 void Unk_97b620(void*, void*, void*);
 namespace nn {
 namespace diag {
@@ -3190,7 +3190,7 @@ void Unk_976110(void* a0) {
 void Unk_97b8c0(Unk_23c4ef0_Poke* a0, const Unk_23c4088_Arg* a1) {
     Unk_97b8c0_Self* self = reinterpret_cast<Unk_97b8c0_Self*>(a0);
     self->vf47();
-    u32 r0 = Unk_987db0(self->field_3b0->field_3d0);
+    u32 r0 = Unk_987db0(reinterpret_cast<u64>(self->field_3b0->field_3d0));
     self->field_590 = r0;
     if (r0 != 0x10) {
         if (r0 >= 0x10) {

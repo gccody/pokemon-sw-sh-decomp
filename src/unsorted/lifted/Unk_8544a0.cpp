@@ -70,7 +70,7 @@ void* Unk_82aa10_getField38(const Unk_82aa10*);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_8341a0(Unk_23ad258*, Unk_8341a0_Result&, const Unk_8341a0_Arg&);
 void* Unk_828a60_getFieldcc0(const Unk_828a60*);
-void Unk_805000(void*, void*, void*, void*, u32, u32, u32, u32, u8, u8, u64);
+void Unk_805000(void*, void*, void*, void*, u32, u32, bool, bool, bool, u8, u64);
 
 // 0x71008544a0
 void Unk_8544a0(Unk_23ae660* a0, Unk_8544a0_Result& a1, const Unk_8544a0_Arg& a2) {
@@ -122,7 +122,7 @@ void Unk_8544a0(Unk_23ae660* a0, Unk_8544a0_Result& a1, const Unk_8544a0_Arg& a2
                *reinterpret_cast<Unk_8341a0_Result*>(&l2), *reinterpret_cast<Unk_8341a0_Arg*>(&l1));
     u8 v6 = l2.field_0;
     Unk_805000(Unk_82aa10_getField38(reinterpret_cast<const Unk_82aa10*>(a0)), r0, r1, &l0, v5,
-               0x1000, 0,
+               0x1000, false,
                reinterpret_cast<Unk_8544a0_Arg2*>(const_cast<Unk_8544a0_Arg*>(&a2))->field_9 == 0,
-               0, v6, reinterpret_cast<u64>(&a1));
+               false, v6, reinterpret_cast<u64>(&a1));
 }

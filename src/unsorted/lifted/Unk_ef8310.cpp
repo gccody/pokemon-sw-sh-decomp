@@ -7,7 +7,6 @@
 struct Unk_13facc0;
 struct Unk_17e9010_Result;
 struct Unk_eef950_Set;
-struct Unk_ef8ea0;
 template <typename>
 struct Unk_239a418_Ref;
 template <typename>
@@ -23,24 +22,6 @@ namespace std {
 inline namespace __1 {
 template <typename, typename, typename, typename>
 struct __hash_table;
-}
-}  // namespace std
-namespace std {
-inline namespace __1 {
-template <typename, typename>
-struct __hash_value_type;
-}
-}  // namespace std
-namespace std {
-inline namespace __1 {
-template <typename, typename, typename, bool>
-struct __unordered_map_equal;
-}
-}  // namespace std
-namespace std {
-inline namespace __1 {
-template <typename, typename, typename, bool>
-struct __unordered_map_hasher;
 }
 }  // namespace std
 namespace std {
@@ -141,17 +122,8 @@ PKMN_OFFSET_ASSERT(Unk_ef8310_Arg3_28, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_ef8310_Arg3_28, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_ef8310_Arg3_28, field_10, 0x10);
 template <>
-struct std::__1::__hash_table<
-    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-    std::__1::__unordered_map_hasher<u64,
-                                     std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                     std::__1::hash<u64>,
-                                     true>,
-    std::__1::__unordered_map_equal<u64,
-                                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                    std::__1::equal_to<u64>,
-                                    true>,
-    Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>> {
+struct std::__1::
+    __hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>, Unk_2771620_Allocator<u64>> {
     void rehash(u64);
     void* field_0;
     u64 field_8;
@@ -275,13 +247,8 @@ void Unk_ef8310(void* a0, u32 a1, u64 a2, void* a3) {
     if (!Unk_eef950(static_cast<const Unk_eef950_Set*>((*self)->field_60), a1)) {
         return;
     }
-    v0 = static_cast<std::__1::__hash_table<
-        std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-        std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                         std::__1::hash<u64>, true>,
-        std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                        std::__1::equal_to<u64>, true>,
-        Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+    v0 = static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                            Unk_2771620_Allocator<u64>>*>(a3)
              ->field_8;
     if (v0 != 0) {
         v1 = v0 - 1 & v0;
@@ -294,13 +261,8 @@ void Unk_ef8310(void* a0, u32 a1, u64 a2, void* a3) {
         } else {
             v2 = v0 - 1 & a2;
         }
-        p0 = static_cast<std::__1::__hash_table<
-            std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-            std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                             std::__1::hash<u64>, true>,
-            std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                            std::__1::equal_to<u64>, true>,
-            Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+        p0 = static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                                Unk_2771620_Allocator<u64>>*>(a3)
                  ->field_0;
         p1 = reinterpret_cast<Unk_ef8310_S0**>(static_cast<u64*>(p0)[v2]);
         if (p1 != nullptr) {
@@ -421,66 +383,34 @@ void Unk_ef8310(void* a0, u32 a1, u64 a2, void* a3) {
             v7 = v6;
         }
     label1:;
-        r0 = static_cast<std::__1::__hash_table<
-            std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-            std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                             std::__1::hash<u64>, true>,
-            std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                            std::__1::equal_to<u64>, true>,
-            Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+        r0 = static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                                Unk_2771620_Allocator<u64>>*>(a3)
                  ->field_30->vf2(0x18, 8);
         if (r0 == nullptr) {
-            static_cast<std::__1::__hash_table<
-                std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                 std::__1::hash<u64>, true>,
-                std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                std::__1::equal_to<u64>, true>,
-                Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+            static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                               Unk_2771620_Allocator<u64>>*>(a3)
                 ->field_30->vf23();
         }
         {
             Unk_2771620_Scope s1(
-                static_cast<std::__1::__hash_table<
-                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                    std::__1::__unordered_map_hasher<u64,
-                                                     std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                     std::__1::hash<u64>, true>,
-                    std::__1::__unordered_map_equal<u64,
-                                                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                    std::__1::equal_to<u64>, true>,
-                    Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+                static_cast<
+                    std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                           Unk_2771620_Allocator<u64>>*>(a3)
                     ->field_30);
             r0->field_10 = a2;
         }
         r0->field_8 = a2;
         r0->field_0 = nullptr;
-        v12 = static_cast<std::__1::__hash_table<
-            std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-            std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                             std::__1::hash<u64>, true>,
-            std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                            std::__1::equal_to<u64>, true>,
-            Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+        v12 = static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                                 Unk_2771620_Allocator<u64>>*>(a3)
                   ->field_48;
         v13 = static_cast<f32>(v12 + 1);
-        v14 =
-            static_cast<std::__1::__hash_table<
-                std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                 std::__1::hash<u64>, true>,
-                std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                std::__1::equal_to<u64>, true>,
-                Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
-                ->field_50 *
-            static_cast<f32>(v0);
-        v15 = static_cast<std::__1::__hash_table<
-            std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-            std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                             std::__1::hash<u64>, true>,
-            std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                            std::__1::equal_to<u64>, true>,
-            Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+        v14 = static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                                 Unk_2771620_Allocator<u64>>*>(a3)
+                  ->field_50 *
+              static_cast<f32>(v0);
+        v15 = static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                                 Unk_2771620_Allocator<u64>>*>(a3)
                   ->field_50;
         if (!(v14 < v13) && v0 != 0) {
             v16 = v0;
@@ -494,21 +424,11 @@ void Unk_ef8310(void* a0, u32 a1, u64 a2, void* a3) {
             }
             v20 = static_cast<u64>(__builtin_ceilf(v13 / v15));
             v21 = static_cast<u64>(v19) | v18;
-            static_cast<std::__1::__hash_table<
-                std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                 std::__1::hash<u64>, true>,
-                std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                std::__1::equal_to<u64>, true>,
-                Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+            static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                               Unk_2771620_Allocator<u64>>*>(a3)
                 ->rehash(v21 < v20 ? v20 : v21);
             v22 = static_cast<std::__1::__hash_table<
-                std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                 std::__1::hash<u64>, true>,
-                std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                std::__1::equal_to<u64>, true>,
-                Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+                u64, std::__1::hash<u64>, std::__1::equal_to<u64>, Unk_2771620_Allocator<u64>>*>(a3)
                       ->field_8;
             if ((v22 - 1 & v22) != 0) {
                 if (v22 > a2) {
@@ -524,68 +444,35 @@ void Unk_ef8310(void* a0, u32 a1, u64 a2, void* a3) {
             }
         }
         p14 = reinterpret_cast<Unk_ef8310_Arg3_28**>(Unk_Get(static_cast<u64*>(
-            static_cast<std::__1::__hash_table<
-                std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                 std::__1::hash<u64>, true>,
-                std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                std::__1::equal_to<u64>, true>,
-                Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+            static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                               Unk_2771620_Allocator<u64>>*>(a3)
                 ->field_0)[v17]));
         if (p14 != nullptr) {
             r0->field_0 = *p14;
             p15 = p14;
         } else {
             r0->field_0 = static_cast<std::__1::__hash_table<
-                std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                 std::__1::hash<u64>, true>,
-                std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                std::__1::equal_to<u64>, true>,
-                Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+                u64, std::__1::hash<u64>, std::__1::equal_to<u64>, Unk_2771620_Allocator<u64>>*>(a3)
                               ->field_28;
-            static_cast<std::__1::__hash_table<
-                std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                std::__1::__unordered_map_hasher<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                 std::__1::hash<u64>, true>,
-                std::__1::__unordered_map_equal<u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                std::__1::equal_to<u64>, true>,
-                Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+            static_cast<std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                               Unk_2771620_Allocator<u64>>*>(a3)
                 ->field_28 = r0;
             static_cast<u64*>(
-                static_cast<std::__1::__hash_table<
-                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                    std::__1::__unordered_map_hasher<u64,
-                                                     std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                     std::__1::hash<u64>, true>,
-                    std::__1::__unordered_map_equal<u64,
-                                                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                    std::__1::equal_to<u64>, true>,
-                    Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+                static_cast<
+                    std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                           Unk_2771620_Allocator<u64>>*>(a3)
                     ->field_0)[v17] =
                 reinterpret_cast<u64>(
-                    &static_cast<std::__1::__hash_table<
-                         std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                         std::__1::__unordered_map_hasher<
-                             u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>, std::__1::hash<u64>,
-                             true>,
-                         std::__1::__unordered_map_equal<
-                             u64, std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                             std::__1::equal_to<u64>, true>,
-                         Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+                    &static_cast<
+                         std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                                Unk_2771620_Allocator<u64>>*>(a3)
                          ->field_28);
             p16 = r0->field_0;
             if (p16 == nullptr) {
             label2:;
-                ++static_cast<std::__1::__hash_table<
-                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                    std::__1::__unordered_map_hasher<u64,
-                                                     std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                     std::__1::hash<u64>, true>,
-                    std::__1::__unordered_map_equal<u64,
-                                                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                    std::__1::equal_to<u64>, true>,
-                    Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+                ++static_cast<
+                      std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                             Unk_2771620_Allocator<u64>>*>(a3)
                       ->field_48;
                 goto label0;
             }
@@ -600,15 +487,9 @@ void Unk_ef8310(void* a0, u32 a1, u64 a2, void* a3) {
                 v24 = v23 & v16 - 1;
             }
             p15 = &static_cast<Unk_ef8310_Arg3_28**>(
-                static_cast<std::__1::__hash_table<
-                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                    std::__1::__unordered_map_hasher<u64,
-                                                     std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                     std::__1::hash<u64>, true>,
-                    std::__1::__unordered_map_equal<u64,
-                                                    std::__1::__hash_value_type<u64, Unk_ef8ea0>,
-                                                    std::__1::equal_to<u64>, true>,
-                    Unk_2771620_Allocator<std::__1::__hash_value_type<u64, Unk_ef8ea0>>>*>(a3)
+                static_cast<
+                    std::__1::__hash_table<u64, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                                           Unk_2771620_Allocator<u64>>*>(a3)
                     ->field_0)[v24];
         }
         *p15 = r0;

@@ -55,17 +55,16 @@ PKMN_OFFSET_ASSERT(Unk_ffdcc0_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_ffdcc0_Self, field_2a8, 0x2a8);
 
 // 0x7100ffdcc0
-bool Unk_ffdcc0(void* a0, void* a1, u16 a2) {
+bool Unk_ffdcc0(void* a0,
+                const net_contents::battle::nbr::protocol_buffers::ShareRegulation& a1,
+                u16 a2) {
     Unk_ffdcc0_Self* self = static_cast<Unk_ffdcc0_Self*>(a0);
     if (self->field_80 != 0x2)
         return false;
     if (self->field_2a8 == nullptr)
         return false;
     self->field_88 = Unk_6b8ad0_Keep<Unk_6b8ad0_Message<Unk_10056e0_Data>>(
-        self->field_78,
-        self->field_2a8->Unk_1009970(
-            *static_cast<net_contents::battle::nbr::protocol_buffers::ShareRegulation*>(a1),
-            self->field_78));
+        self->field_78, self->field_2a8->Unk_1009970(a1, self->field_78));
     self->field_86 = a2;
     if (self->field_80 != 0x10)
         self->field_80 = 0x3;

@@ -35,7 +35,7 @@ void Unk_95a2a0(void* self, u32 arg1, bool arg2);
 void Unk_948f20(void* self, u32 pos, Unk_23c4ef0_Vec* out1, s32* out2);
 void Unk_95ae30(void* self, const Unk_23f4660_Name* name, bool arg2);
 void Unk_95be10(void* self, const u32* pos, u32 arg2);
-void Unk_97b480(Unk_23c4ef0_Poke* poke, u32 pos, u32 arg2, u32 arg3);
+void Unk_97b480(Unk_23c4ef0_Poke* poke, u32 pos, bool arg2, bool arg3);
 void Unk_97ba90(Unk_23c4ef0_Poke* poke);
 void Unk_983f70(Unk_23c4ef0_Poke* poke);
 void Unk_984250(Unk_23c4ef0_Poke* poke);

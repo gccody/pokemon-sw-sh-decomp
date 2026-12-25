@@ -265,8 +265,6 @@ extern Unk_24ba608_Data_0* Unk_24ba608;
 extern Unk_1f2f690_Data Unk_1f2f690 __attribute__((visibility("hidden")));
 void Unk_ea77b0(void*, u32);
 u32 Unk_ea8c70(const Unk_ea8c70_List*, const u64*);
-void Unk_1231b50(void*);
-extern u64 Unk_27e9fc8;
 Unk_11bd340_Return Unk_11bd340(void*, u64);
 void* Unk_11bd300(void*, u64);
 void Unk_1230660(void*, u64, u64, u64, void*);
@@ -350,44 +348,6 @@ void Unk_122e9a0(u64) {
                                          reinterpret_cast<const u64*>(Unk_1f2f690.field_88)));
     Unk_ea77b0(p0->field_390, Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p0->field_390),
                                          reinterpret_cast<const u64*>(Unk_1f2f690.field_90)));
-}
-
-// 0x7101231510
-Unk_2424628::~Unk_2424628() {
-    Unk_1231510_Self_220* p2 = field_220;
-    field_220 = nullptr;
-    if (p2 != nullptr) {
-        Unk_1231510_Self_220_c8* p3 = reinterpret_cast<Unk_1231510_Self_220_c8*>(&p2->field_c0);
-        if (p2->field_d0 != 0) {
-            Unk_1231510_Self_220_c0* p4 = p2->field_c0;
-            Unk_1231510_Self_220_c8* p5 = p2->field_c8;
-            p5->field_0->field_8 = p4->field_8;
-            p4->field_8->field_0 = p5->field_0;
-            p2->field_d0 = 0;
-            Unk_1231510_Self_220_c8* p6 = p5;
-            while (p6 != p3) {
-                Unk_1231510_Self_220_c8* p7 = p6->field_8;
-                Unk_1231510_Self_220_c8_10* p8 = p6->field_10;
-                if (p8 != nullptr) {
-                    reinterpret_cast<Unk_1231510_Self_220_c8_10_48*>(&p8->field_48)->vf3();
-                    p6->field_10 = nullptr;
-                }
-                p2->field_d8->vf3(p6, 0x18, 8);
-                p6 = p7;
-            }
-        }
-        Unk_1231b50(p2->field_60);
-        Unk_1231b50(p2);
-        field_228->vf3(p2, field_230, field_238);
-    }
-    new (reinterpret_cast<u8*>(this) + 0x68) Unk_2419240;
-    new (reinterpret_cast<u8*>(this) + 0x90) Unk_2419280;
-    Unk_27e9fc8 = 0;
-    if (field_a8 != 0) {
-        field_98->vf23();
-    }
-    reinterpret_cast<Unk_236d228*>(field_90)->~Unk_236d228();
-    new (reinterpret_cast<u8*>(this) + 0x68) Unk_23daca0;
 }
 
 // 0x71012317d0
