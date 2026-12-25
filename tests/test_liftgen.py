@@ -19,6 +19,7 @@ from lift.equals import equals
 from lift.fors import dos, fors, ranges
 from lift.handles import rejoined
 from lift.oneexit import oneexit
+from lift.locks import alive
 from lift.owned import owned
 from lift.fulls import fulls
 from lift.keys import keyed
@@ -1200,6 +1201,32 @@ def test_lock_of_a_weak_reference(helpers):
     assert "Unk_30* r0 = Unk_LockAs<Unk_30>(a0).Release();" in func
     assert "if (r0 == nullptr) {" in func and "r0->field_10 = a1;" in func and "compare_exchange" not in func
     assert "static Unk_239a418_Type* Unk_GetType();" in text and "inline Unk_239a418_Ref<T> Unk_LockAs(void* handle)" in text
+
+
+def test_locked_object_comes_right_after_its_lock(helpers, monkeypatch):
+    # statements are written in the order of their numbers: with a late one, a call put together from both ways (with
+    # the object, with null) came before the object it's given, and the lock was written out again in its arguments
+    from lift.locks import Locks
+    seen, instead = [], Locks.instead
+    monkeypatch.setattr(Locks, "instead", lambda self, obj, v: (seen.append((v.a[0].n, v.n, obj.n)), instead(self, obj, v))[1])
+    words = list(LOCKED)
+    words[11] = bl(11, CALLEE)
+    lift(words, ["void*", "u32"], callees={CALLEE: Sig("Unk_GetType", [], "Unk_30", static=True, types=["Unk_30"])})
+    (call, got, read), = seen
+    assert call < got < call + 1 <= read
+
+
+def test_handle_asked_as_its_lock_reads_it():
+    text = """    if (w1.Get() == nullptr) {
+        return;
+    }
+    Unk_239a418_Ref<X> p1(w1);
+    if (__atomic_load_n(&p1.m_ptr->field_54, __ATOMIC_ACQUIRE) != 0) {
+        Unk_239a418_Ref<Unk_30> r0 = Unk_LockAs<Unk_30>(p1.m_ptr);
+"""
+    assert "    if (Unk_IsAlive(p1.m_ptr)) {\n" in alive(text)
+    assert "    if (!Unk_IsAlive(p1.m_ptr)) {\n" in alive(text.replace("!= 0", "== 0"))
+    assert alive(text.replace("w1.Get()", "p1.m_ptr")) == text.replace("w1.Get()", "p1.m_ptr")
 
 
 def test_new_value_that_overwrites_what_an_exchange_expects():
@@ -9985,3 +10012,18 @@ def test_numbers_of_a_range():
     assert spelled(text, "limits").startswith("    if ((r3 >= 1 && r3 < 3) && x) {\n    v0 = (p0->field_8 < 7 || p0->field_8 >= 10) ? 4 : 5;\n")
     for other in ("if (v12 - (v11 + 8) <= 3)", "x + v1 - 3 < 2", "v1 - 5 < 2.5f", "y - 2 < 200"):
         assert spelled(other, "oneof") == other
+
+
+def test_member_asked_before_its_reference_is_copied():
+    made = "Unk_239a418_Ref<X> p0(w0);"
+    lines = ["X* p0 = self->field_80;", "if (p0 == nullptr) {", "    return;", "}", "u64 v0 = a1->field_8;",
+             "reinterpret_cast<X_48*>(&p0->field_48)->vf2();", "Unk_1(p0, v0);", "Unk_2(p0);",
+             "reinterpret_cast<X_48*>(&p0->field_48)->vf3();"]
+    func, _ = owned(owned_text(*lines))
+    body = [x.strip() for x in func.split("\n")]
+    at = body.index("if (w0.Get() == nullptr) {")
+    assert body[at - 1] == "const Unk_239a418_Ref<X>& w0 = reinterpret_cast<const Unk_239a418_Ref<X>&>(self->field_80);"
+    assert body[at:at + 5] == ["if (w0.Get() == nullptr) {", "return;", "}", "u64 v0 = a1->field_8;", made]
+    # a count behind a test of its own is the copy's
+    lines[5:6] = ["if (p0 != nullptr) {", "    " + lines[5], "}"]
+    assert "w0" not in owned(owned_text(*lines))[0]

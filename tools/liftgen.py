@@ -115,6 +115,7 @@ from lift.tallied import tallied  # noqa: E402
 from lift.throughrefs import through  # noqa: E402
 from lift.lanes import listed  # noqa: E402
 from lift.namedliterals import with_named_literals  # noqa: E402
+from lift.locks import ALIVE, alive  # noqa: E402
 from lift.lowresults import with_low_results  # noqa: E402
 from lift.vectorfinds import with_real_vector  # noqa: E402
 from lift.made import with_made  # noqa: E402
@@ -581,6 +582,7 @@ def lift(addr: int, opts=None):
                 r = with_one_way(*r, opts.get("twins") == "held", e.more if "twins" not in opts else [])
             if opts.get("owned", True):
                 r = with_references(*r, opts.get("owned", True))
+                r = with_handles(*r)
             r = with_lambdas(*r)
             if opts.get("views", True):
                 r = with_lookups(*r)
@@ -999,6 +1001,13 @@ def with_class(decls, func: str):
             del decls.structs[nm]
             decls.types.add(nm)
     return decls, func
+
+
+def with_handles(decls, func: str):
+    """The function with the test of a weak reference's handle written as the lock behind it reads it (lift/locks.py)."""
+    if (new := alive(func)) != func:
+        decls.raw = {"Unk_IsAlive": ALIVE, **decls.raw}
+    return decls, new
 
 
 def with_references(decls, func: str, how):

@@ -51,6 +51,7 @@ struct Unk_239a418_Ref {
     Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
     template <typename U>
     Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Get() const { return m_ptr; }
     T* Release() {
         T* ptr = m_ptr;
         m_ptr = nullptr;

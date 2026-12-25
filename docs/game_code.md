@@ -4326,7 +4326,9 @@ control flow:
   a handle holds, then adds 1 to its count unless that is 0, is `Unk_Lock` of
   `src/gflib3/Unk_Lock.h`: with the kind (`Unk_LockAs`), with a function that
   tells the kind (`Unk_LockIf`), or with no way left that gives null
-  (`Unk_LockKnown`).
+  (`Unk_LockKnown`). A lock's result is numbered right after its call, so that
+  what's put together from both ways comes behind it. A handle whose count at
+  +0x54 is read before the lock was asked by its reference (`Unk_IsAlive`).
 - **Calls split in two** (`splits.py`). LLVM copies a call into both ways out
   of a null check of its argument. Two blocks of which one does with 0 what the
   other does with the pointer are one again, if there's a call in them.
@@ -5304,7 +5306,8 @@ References and what's made to be held by one:
   getter's result (`Ref<Y> p1(Ref<X>(...).m_ptr->field_20)`), or `Unk_ReadWith(Ref<X>(...), member)`. A member that counts the
   new object, stores it and drops the old one is `Unk_Share(slot, p)`; one that drops its own first is
   `Unk_Assign(slot, Ref<X>(...))`. A result's slot that's dropped without being cleared
-  gave its reference away: `Ref<X> r0(static_cast<Ref<X>&&>(f()))`.
+  gave its reference away: `Ref<X> r0(static_cast<Ref<X>&&>(f()))`. A member that's tested before it's counted is asked
+  through its reference first and copied after that: `const Ref<X>& w0 = ...; if (w0.Get() == nullptr) return; Ref<X> p0(w0);`.
 - **Counts at another place** (`tools/lift/behind.py`). In a class with a base before gflib3's object the count isn't
   at +0x48. The lock of a handle says where: it subtracts the interface's place from the interface's address, and the
   count is 8 bytes before that. What such an `Unk_Lock<T>` returned is counted through an overload of `Unk_CountOf` for T.

@@ -413,6 +413,17 @@ class Owned:
                 return None
         return None
 
+    def asked(self, v, rest):
+        """Where v is null and that leaves, and where v's count follows, untested: whoever wrote this asked the
+        member (a weak reference's handle) before copying it, so that the copy has nothing to test. None for another."""
+        for k, x in enumerate(rest[:4]):
+            if tested(v, x, "==") and len(x.arms) == 1 and ends(x.arms[0][1]):
+                n = next((j for j in range(k + 1, min(len(rest), k + 4)) if change(v, rest[j], "vf2")), None)
+                return (k, n) if n is not None and not named(v, rest[k + 1:n]) and not named(v, x.arms[0][1]) else None
+            if named(v, x):
+                return None
+        return None
+
     def shared(self, items, i):
         """`p = E; count p; old = M; M = p; drop old`: a member that shares E's object."""
         m = MADE.match(items[i])
@@ -516,7 +527,10 @@ class Owned:
             return [*items[:i], f"{ty}* {v} = {self.handle(ty, v, e)[1]}.m_ptr;", *rest[:n], *rest[n + 1:]]
         moved = e.endswith(".Release()") or re.match(r"Unk_(Copied|Counted)\(.*\)$", e) is not None
         self.whole = False
+        guard = None
         if not moved:
+            guard = self.asked(v, rest)
+            asked = copied(rest[:guard[1]]) if guard is not None else []
             rest = self.counted(v, rest)
         if rest is None:
             return None
@@ -534,15 +548,27 @@ class Owned:
         if re.search(rf"\b{v} = |&{v}\b(?!->)|= reinterpret_cast<\w+\*>\(&{v}->field_48\);", text(rest)):
             return None
         self.found.add("Unk_239a418_Ref")
+        first = []
+        if guard is not None and len(asked) <= last and text(rest[:len(asked)]) == text(asked):
+            # `const Ref& w0 = E; if (w0.Get() == nullptr) { return; } Ref p0(w0);`: Get() is inlined with the
+            # copy, whose own read of the member clang then sees is the same
+            k = guard[0]
+            w, ref = "w" + v[1:], f"Unk_239a418_Ref<{ty}>"
+            of, e = re.fullmatch(rf"{re.escape(ref)} {v}\((.*)\);", made)[1], w
+            member = of.startswith("reinterpret_cast<const ")
+            first = [f"const {ref}& {w} = {of};" if member else f"{ty}* {w} = {of};", *asked[:k], Node(
+                [(f"if ({w}{'.Get()' if member else ''} == nullptr) {{", asked[k].arms[0][1])], "}"), *asked[k + 1:]]
+            made, temp = f"{ref} {v}({w});", f"{ref}({w})"
+            rest, last = rest[len(asked):], last - len(asked)
 
         def pointer(x):
             return re.sub(rf"\b{v}\b", f"{v}.m_ptr", x) if isinstance(x, str) else Node(
                 [(re.sub(rf"\b{v}\b", f"{v}.m_ptr", h), [pointer(k) for k in kids]) for h, kids in x.arms], re.sub(rf"\b{v}\b", f"{v}.m_ptr", x.end))
         scope, after = rest[:last], rest[last:]
         if named(v, after) or all(isinstance(x, str) and VALUE.match(x) for x in after):
-            return [*items[:i], made, *map(pointer, rest)]
+            return [*items[:i], *first, made, *map(pointer, rest)]
         if len(scope) == 1 and isinstance(scope[0], str) and named(v, scope) == 1 and self.temps:
-            return [*items[:i], *joined(re.sub(rf"\b{v}\b", lambda _: temp + ".m_ptr", scope[0]), after)]
+            return [*items[:i], *first, *joined(re.sub(rf"\b{v}\b", lambda _: temp + ".m_ptr", scope[0]), after)]
         ahead, inside = [], []
         for x in scope:
             if isinstance(x, str) and (d := DECLARED.match(x)) and not x.startswith("return") and named(d[2], after):
@@ -555,7 +581,7 @@ class Owned:
                 return None
             else:
                 inside.append(x)
-        return [*items[:i], *ahead, Node([("{", [made, *map(pointer, inside)])], "}"), *after]
+        return [*items[:i], *first, *ahead, Node([("{", [made, *map(pointer, inside)])], "}"), *after]
 
     def block(self, items):
         i = 0
