@@ -550,13 +550,16 @@ UNK_36FA70_ROOT(Unk_39a100_Root, Unk_2382c60, Unk_3a1830_Value, Unk_2382c60_Item
 // What owns the first tree (0x78 bytes, index 0x188): one of two classes by
 // its kind (vtables 0x7102381690 and 0x71023816f0).
 struct Unk_36a6b0_Item;
+struct Unk_373fd0;
 struct Unk_36b350_T : Unk_Indexed {
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
+    // The object to have for a key, given the one the tree has; whether it is
+    // a new one.
+    virtual Unk_373fd0* vf7(void* object, void* a2, u64 a3, s32 scope, bool* created);
     virtual bool vf8();
     virtual bool vf9(void* a1);
 

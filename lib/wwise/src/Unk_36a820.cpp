@@ -102,6 +102,101 @@ void Unk_36abf0(Unk_36b350_T* self, u32 a1, f32 a2, const Unk_36fa70_Key0& key) 
     Unk_36abf0_Visit(root, Unk_36a620, filter, &arg);
 }
 
+// `key` without what the property 0 says doesn't count (see Unk_36abf0).
+static inline Unk_36fa70_Key0 Unk_36ad60_Cut(const Unk_36fa70_Key0& key, s32 scope) {
+    Unk_36fa70_Key0 filter = key;
+    if (scope >= 1) {
+        filter.field_8.field_8.field_8.field_8.field_8.field_0 = 0;
+        if (key.field_8.field_8.field_8.field_8.field_0 != 0xff)
+            filter.field_8.field_0 = 0;
+        if (scope >= 2) {
+            filter.field_8.field_8.field_8.field_8.field_0 = 0xff;
+            filter.field_8.field_8.field_8.field_0 = 0xff;
+            filter.field_8.field_8.field_0 = 0;
+            filter.field_8.field_0 = 0;
+            if (scope != 2)
+                filter.field_0 = 0;
+        }
+    }
+    return filter;
+}
+
+static inline void Unk_36ad60_ForEach(Unk_36b160_Root& root, const Unk_36fa70_Key0& filter) {
+    Unk_36fa70_Key0 any;
+    root.ForEach(Unk_36a640, filter, any, &any, nullptr, filter.IsAny());
+}
+
+struct Unk_36ad60_Target {
+    u8 _0[8];
+    u64 field_8;
+    u8 _10[4];
+    s32 field_14;  // the least the key is cut by
+};
+PKMN_OFFSET_ASSERT(Unk_36ad60_Target, field_14, 0x14);
+
+struct Unk_379440_T;
+struct Unk_36ad60_Values {
+    Unk_379440_T* field_0;
+    u32 field_8;
+};
+
+struct Unk_374660_Self;
+struct Unk_374660_Arg1;
+struct Unk_378d40_Obj;
+struct Unk_3795c0_Target;
+void Unk_374660(Unk_374660_Self* self, Unk_374660_Arg1* a1);
+Unk_36fa70_Key0 Unk_377500(void* a0);
+u32 Unk_3795c0(Unk_379440_T* self, Unk_378d40_Obj* obj, void** a2, Unk_3795c0_Target* target);
+void Unk_379760(Unk_379440_T* self, u32 value);
+void Unk_379c60(void* a0);
+u32 Unk_3a5660(u32 a0, void* key);
+
+// 0x710036ad60: the object of the tree for a key, a new one when there is
+// none, and what is waiting for its value told of it.
+u32 Unk_36ad60(void* a0, void* a1, void* a2, void* a3, void* a4) {
+    Unk_36b350_T* self = static_cast<Unk_36b350_T*>(a0);
+    Unk_36ad60_Target* target = static_cast<Unk_36ad60_Target*>(a1);
+    Unk_36ad60_Values* values = static_cast<Unk_36ad60_Values*>(a4);
+    bool created = false;
+    s32 scope = target->field_14 > Unk_36abf0_Scope(self) ? target->field_14 : Unk_36abf0_Scope(self);
+    Unk_36fa70_Key0 key = Unk_36ad60_Cut(Unk_377500(a2), scope);
+    Unk_36fa70_Value* value = self->field_38.Set(key);
+    if (value == nullptr)
+        return 2;
+    Unk_373fd0* object = self->vf7(value->field_0, a2, target->field_8, scope, &created);
+    if (object == nullptr) {
+        if (value->field_0 == nullptr)
+            self->field_38.Remove(key);
+        return 2;
+    }
+    if (value->field_0 != object) {
+        object->field_64++;
+        if (value->field_0 != nullptr)
+            static_cast<Unk_373fd0*>(value->field_0)->Release();
+        value->field_0 = object;
+    }
+    if (values != nullptr) {
+        if (values->field_0 == nullptr) {
+            Unk_379c60(values);
+            if (values->field_0 == nullptr)
+                return 2;
+        }
+        u32 result = Unk_3795c0(values->field_0, reinterpret_cast<Unk_378d40_Obj*>(object),
+                                static_cast<void**>(a2), static_cast<Unk_3795c0_Target*>(a1));
+        if (result != 1)
+            return result;
+        if (values->field_8 != static_cast<u32>(-1) && values->field_0 != nullptr)
+            Unk_379760(values->field_0, values->field_8);
+    }
+    if (created) {
+        if (Unk_3a5660(self->field_10, &key) == 1)
+            Unk_374660(static_cast<Unk_374660_Self*>(a3), reinterpret_cast<Unk_374660_Arg1*>(object));
+        else
+            Unk_36ad60_ForEach(self->field_38, key);
+    }
+    return 1;
+}
+
 // Reads a set of properties from a bank's data: the number of them, their
 // IDs, their values. False without memory.
 template <class T>
