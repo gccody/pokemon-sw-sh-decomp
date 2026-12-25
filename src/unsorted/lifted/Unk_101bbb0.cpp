@@ -99,61 +99,6 @@ inline Unk_239a418::~Unk_239a418() {
     static_cast<Unk_24084e8*>(this)->field_58 = nullptr;
 }
 
-// 0x710101bbb0
-void Unk_101bbb0(void* a0, void* a1) {
-    Unk_101bbb0_Self* self = static_cast<Unk_101bbb0_Self*>(a0);
-    Unk_101bbb0_S0 l1;
-    u64 l0;
-    l0 = 0x23d4;
-    Unk_101bbb0_Self_0* r0 = Unk_101c530(&l1, a1, &l0);
-    if (r0 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&r0->field_48)->vf2();
-    }
-    Unk_101bbb0_Self_0* p0 = self->field_0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&p0->field_48)->vf3();
-        self->field_0 = nullptr;
-    }
-    self->field_0 = r0;
-    Unk_138d960(0, r0->field_60);
-    l0 = 0x1241c;
-    Unk_101bbb0_Self_0* r1 = Unk_101c530(&l1, a1, &l0);
-    if (r1 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&r1->field_48)->vf2();
-    }
-    Unk_101bbb0_Self_0* p1 = self->field_8;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&p1->field_48)->vf3();
-        self->field_8 = nullptr;
-    }
-    self->field_8 = r1;
-    Unk_138d960(1, r1->field_60);
-    l0 = 0x426c;
-    Unk_101bbb0_Self_0* r2 = Unk_101c530(&l1, a1, &l0);
-    if (r2 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&r2->field_48)->vf2();
-    }
-    Unk_101bbb0_Self_0* p2 = self->field_10;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&p2->field_48)->vf3();
-        self->field_10 = nullptr;
-    }
-    self->field_10 = r2;
-    Unk_138d960(2, r2->field_60);
-    l0 = 0x116c4;
-    Unk_101bbb0_Self_0* r3 = Unk_101c530(&l1, a1, &l0);
-    if (r3 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&r3->field_48)->vf2();
-    }
-    Unk_101bbb0_Self_0* p3 = self->field_18;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_101bbb0_Self_0_48*>(&p3->field_48)->vf3();
-        self->field_18 = nullptr;
-    }
-    self->field_18 = r3;
-    Unk_138d960(3, r3->field_60);
-}
-
 // 0x710101c050
 Unk_24084e8::~Unk_24084e8() {
     u64 v0 = field_60;

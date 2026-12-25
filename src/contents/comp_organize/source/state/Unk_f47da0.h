@@ -6,55 +6,13 @@
 #include <types.h>
 #include <new>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23f43c8.h"
-
-// A container allocator, 0x18 bytes: allocates through slot 2 of its
-// allocator (slot 23 when that fails) and frees through slot 3, both with an
-// alignment of 1. Copies take only the allocator and zero the other two
-// fields (the bit array's constructor, 0x710104a9d0, and the moves below), and
-// it goes with the container it's moved into.
-template <class T>
-class Unk_f47da0_Allocator {
-public:
-    using value_type = T;
-    using propagate_on_container_move_assignment = std::true_type;
-
-    explicit Unk_f47da0_Allocator(Unk_239a418_Allocator* allocator)
-        : field_0(allocator), field_8(0), field_10(0) {}
-    Unk_f47da0_Allocator(const Unk_f47da0_Allocator& other)
-        : field_0(other.field_0), field_8(0), field_10(0) {}
-    template <class U>
-    Unk_f47da0_Allocator(const Unk_f47da0_Allocator<U>& other)
-        : field_0(other.field_0), field_8(0), field_10(0) {}
-    Unk_f47da0_Allocator& operator=(const Unk_f47da0_Allocator& other) {
-        field_0 = other.field_0;
-        return *this;
-    }
-
-    T* allocate(size_t n) {
-        void* p = field_0->vf2(n * sizeof(T), 1);
-        if (p == nullptr)
-            field_0->vf23();
-        return static_cast<T*>(p);
-    }
-    void deallocate(T* p, size_t n) { field_0->vf3(reinterpret_cast<u64>(p), n * sizeof(T), 1); }
-
-    Unk_239a418_Allocator* field_0;
-    u64 field_8;
-    u32 field_10;
-};
-
-template <class T, class U>
-bool operator==(const Unk_f47da0_Allocator<T>& a, const Unk_f47da0_Allocator<U>& b) {
-    return a.field_0 == b.field_0;
-}
-template <class T, class U>
-bool operator!=(const Unk_f47da0_Allocator<T>& a, const Unk_f47da0_Allocator<U>& b) {
-    return !(a == b);
-}
+#include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_5a1d00.h"
 
 // A value that may be missing: the flag comes first, the value after it (as
 // src/unsorted/net_request/Unk_10786c0.h's).
@@ -109,9 +67,13 @@ u32 Unk_104ab60_getField0(const Unk_104ab60* self);
 class Unk_104a0c0 {
 public:
     Unk_104a0c0(Unk_239a418_Allocator* allocator, u32 field_0, u64 size);
+    Unk_104a0c0(const Unk_104a0c0&) = default;
+    // Not noexcept: a vector of records that grows copies them (0x710101b550).
+    Unk_104a0c0(Unk_104a0c0&& other) : field_0(other.field_0), field_8(std::move(other.field_8)) {}
+    Unk_104a0c0& operator=(Unk_104a0c0&&) = default;
 
     u32 field_0;
-    std::vector<u8, Unk_f47da0_Allocator<u8>> field_8;
+    std::vector<u8, Unk_2771620_Allocator<u8>> field_8;
 };
 static_assert(sizeof(Unk_104a0c0) == 0x38, "Unk_104a0c0");
 PKMN_OFFSET_ASSERT(Unk_104a0c0, field_8, 0x8);
@@ -129,7 +91,7 @@ public:
     u64 field_10;
     u16 field_18;
     Unk_104a0c0 field_20;
-    std::vector<bool, Unk_f47da0_Allocator<bool>> field_58;
+    std::vector<bool, Unk_5a1d00_Allocator<bool>> field_58;
 };
 static_assert(sizeof(Unk_104a480) == 0x88, "Unk_104a480");
 PKMN_OFFSET_ASSERT(Unk_104a480, field_8, 0x8);

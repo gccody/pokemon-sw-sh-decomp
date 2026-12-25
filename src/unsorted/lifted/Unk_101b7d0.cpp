@@ -151,51 +151,6 @@ u64 Unk_101b7d0(Unk_27e0a38* a0) {
     return 0;
 }
 
-// 0x710101c3e0
-Unk_239a418* Unk_New::Unk_101c3e0(void* a0, void* a1, void* a2, void* a3) {
-    Unk_101c3e0_Arg1* p1_ = static_cast<Unk_101c3e0_Arg1*>(a0);
-    void** p2_ = static_cast<void**>(a1);
-    u64* p3_ = static_cast<u64*>(a2);
-    u64* p4_ = static_cast<u64*>(a3);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_239a418* r1 = p1_->vf2(0x80, 8);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    void* p0 = *p2_;
-    u64 v1 = *p3_;
-    u64 v2 = *p4_;
-    new (r1) Unk_239a418();
-    new (r1) Unk_24084e8;
-    Unk_101c3e0_Arg1* p1 = r1->field_8;
-    r1->field_70 = 0;
-    r1->field_78 = 0;
-    r1->field_60 = nullptr;
-    r1->field_68 = nullptr;
-    Unk_239a418* r2 = p1->vf2(v2, static_cast<u64>(8));
-    void* p2 = r1->field_60;
-    r1->field_60 = r2;
-    if (p2 != nullptr) {
-        r1->field_68->vf3(p2, r1->field_70, r1->field_78);
-    }
-    r1->field_68 = p1;
-    r1->field_70 = v2;
-    r1->field_78 = 8;
-    memcpy(r1->field_60, static_cast<const void*>(p0), v1);
-    r1->field_8 = p1_;
-    r1->field_10 = r1;
-    r1->field_18 = 0x80;
-    r1->field_20 = 8;
-    --r0->field_80;
-    return r1;
-}
-
 // 0x710101f2c0
 void Unk_101f2c0(void* a0, void* a1) {
     Unk_101f2c0_Self* self = static_cast<Unk_101f2c0_Self*>(a0);
