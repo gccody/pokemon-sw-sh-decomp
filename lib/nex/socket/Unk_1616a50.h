@@ -185,7 +185,7 @@ PKMN_SIZE_ASSERT(ObjectThreadRoot, 0x58);
 }  // namespace nn
 
 // 0x71015ba370: starts the thread.
-void Unk_15ba370(nn::nex::ObjectThreadRoot* thread, u32 stackSize);
+void Unk_15ba370(nn::nex::ObjectThreadRoot* thread, size_t stackSize);
 // 0x71015ba7a0: waits for the thread to end (-1: without a timeout).
 bool Unk_15ba7a0(nn::nex::ObjectThreadRoot* thread, s32 timeout);
 
