@@ -42,6 +42,25 @@ bool Unk_3044e0() {
     return s_initialized;
 }
 
+u32 Unk_305660(int poolId);
+
+// 0x71003044f0
+void Unk_3044f0(void* /*unused*/) {
+    if (!s_initialized)
+        return;
+    for (int i = 0; i < Unk_24bb970; i++) {
+        Unk_3043e0_Pool* pool = &Unk_24bb978[i];
+        if (pool->field_0 != 0)
+            Unk_305660(i);
+        nn::os::FinalizeMutex(&pool->field_30);
+    }
+    Unk_673360(Unk_24bb978);
+    Unk_24bb970 = 0;
+    Unk_24bb974 = 0;
+    Unk_24bb978 = nullptr;
+    s_initialized = false;
+}
+
 
 
 // 0x71003045b0

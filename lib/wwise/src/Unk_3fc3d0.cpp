@@ -99,7 +99,7 @@ struct Unk_2385cf8_0 {
     virtual u32 vf28(u32* size);
     virtual void vf29() = 0;
     virtual void vf30() = 0;
-    virtual void vf31() = 0;
+    virtual void vf31(u64 position) = 0;
     virtual void vf32() = 0;
     virtual void vf33() = 0;
     u8 _8[0x20];
@@ -200,7 +200,8 @@ struct Unk_2385cf8 : Unk_2385cf8_0, Unk_2385cf8_70 {
     u32 vf13(u32 size) override;
     void vf14() override;
     u32 vf28(u32* size) override;
-    u8 _78[0x14];
+    u64 field_78;
+    u8 _80[0xc];
     u32 field_8c;
     u8 _90[0x4];
     u32 field_94;
@@ -210,6 +211,13 @@ struct Unk_2385cf8 : Unk_2385cf8_0, Unk_2385cf8_70 {
     u8 _b9[0x2];
     u8 field_bb;
 
+    // The view after the ones that are given out.
+    Unk_3fd960_Iterator Unk_Next() {
+        Unk_3fd960_Iterator it = field_a0.Unk_Begin();
+        for (u32 i = 0; i < field_b8; ++i)
+            ++it;
+        return it;
+    }
 };
 PKMN_OFFSET_ASSERT(Unk_2385cf8, field_8c, 0x8c);
 PKMN_OFFSET_ASSERT(Unk_2385cf8, field_bb, 0xbb);
@@ -231,6 +239,45 @@ void Unk_2385cf8::vf14() {
     field_a0.field_8 = nullptr;
     field_a0.field_10 = nullptr;
 }
+void Unk_3fcb30(void* self);
+
+// 0x71003fc480
+void Unk_3fc480(void* a0) {
+    Unk_2385cf8* self = static_cast<Unk_2385cf8*>(a0);
+    self->vf30();
+    if (self->field_a0.field_0 > self->field_b8) {
+        Unk_3fd960_Iterator it = self->Unk_Next();
+        Unk_3fc3d0_Lock lock(&self->field_50->field_1e0);
+        while (it != self->field_a0.Unk_End()) {
+            Unk_3fc3d0_View* view = *it;
+            Unk_3fd960_Iterator next = it;
+            next.field_0 = view->field_0;
+            self->field_a0.Erase(it);
+            it = next;
+            self->field_94 -= view->Size(self->field_8c);
+            self->field_50->Unk_3fd960_Free(view);
+        }
+    }
+    Unk_3fcb30(self);
+}
+
+// 0x71003fd2a0
+void Unk_3fd2a0(void* a0, u64 position) {
+    Unk_2385cf8* self = static_cast<Unk_2385cf8*>(a0);
+    Unk_3fc3d0_Lock lock(&self->field_28);
+    self->field_78 = position;
+    if (self->field_b8 < self->field_a0.field_0) {
+        Unk_3fc3d0_View* view = *self->Unk_Next();
+        if (view->field_8->field_0 + view->field_10 != position) {
+            Unk_3fc480(self);
+            return;
+        }
+    } else {
+        self->vf31(position);
+    }
+    Unk_3fcb30(self);
+}
+
 // 0x71003fdaf0
 // 0x71003fdc40
 u32 Unk_2385cf8::vf28(u32* size) {
