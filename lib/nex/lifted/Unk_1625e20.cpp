@@ -637,12 +637,6 @@ void Unk_162aa80(void* a0) {
     Unk_15b6e10(a0);
 }
 
-// 0x710162ab00
-void Unk_162ab00(void* a0) {
-    static_cast<nn::nex::ObjectThreadRoot*>(a0)->~ObjectThreadRoot();
-    Unk_15b6e10(a0);
-}
-
 // 0x710162af60
 void Unk_162af60(void* a0, void* a1, u64 a2) {
     Unk_162af60_Self_0** self = static_cast<Unk_162af60_Self_0**>(a0);
