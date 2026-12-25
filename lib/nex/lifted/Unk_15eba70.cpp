@@ -871,7 +871,7 @@ Unk_24512a8::~Unk_24512a8() {
         Unk_15ef320_Self_8* p0 = field_8;
         Unk_15ef320_Self_8_10* p1 = p0->field_10;
         if (p1 != nullptr) {
-            field_11 = ~Unk_15ece10(p1->field_f0, static_cast<u8>(p0->field_8), 0xf) & 1;
+            field_11 = ~Unk_15ece10(p1->field_f0, p0->field_8, 0xf) & 1;
         }
         Unk_15d8640(this);
     }
@@ -1171,7 +1171,7 @@ Unk_24519a8::~Unk_24519a8() {
         Unk_160b0f0_Self_18* p0 = field_18;
         Unk_160b0f0_Self_18_c0* p1 = p0->field_c0;
         if (p1 != nullptr) {
-            field_9 = ~Unk_15ece10(p1->field_f0, static_cast<u8>(p0->field_8), 1) & 1;
+            field_9 = ~Unk_15ece10(p1->field_f0, p0->field_8, 1) & 1;
         }
     }
     Unk_160b0f0_Self_10* p2 = field_10;

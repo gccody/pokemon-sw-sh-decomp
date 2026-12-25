@@ -413,7 +413,7 @@ void Unk_15ef3a0(void* a0) {
         Unk_15ef3a0_Self_8* p0 = self->field_8;
         Unk_15ef3a0_Self_8_10* p1 = p0->field_10;
         if (p1 != nullptr) {
-            self->field_11 = ~Unk_15ece10(p1->field_f0, static_cast<u8>(p0->field_8), 0xf) & 1;
+            self->field_11 = ~Unk_15ece10(p1->field_f0, p0->field_8, 0xf) & 1;
         }
         Unk_15d8640(self);
     }
@@ -463,7 +463,7 @@ void Unk_160b190(void* a0) {
         Unk_160b190_Self_18* p0 = self->field_18;
         Unk_160b190_Self_18_c0* p1 = p0->field_c0;
         if (p1 != nullptr) {
-            self->field_9 = ~Unk_15ece10(p1->field_f0, static_cast<u8>(p0->field_8), 1) & 1;
+            self->field_9 = ~Unk_15ece10(p1->field_f0, p0->field_8, 1) & 1;
         }
     }
     Unk_160b190_Self_10* p2 = self->field_10;

@@ -78,7 +78,7 @@ void* Unk_82aa10_getField38(const Unk_82aa10*);
 void Unk_812de0_set(Unk_812de0*);
 Unk_82aa30_Result* Unk_82aa30_call(const Unk_82aa30*);
 void Unk_812eb0_set(Unk_812eb0*);
-u16 Unk_832190(void*, void*, void*, void*, void*, void*, u32, u8);
+u16 Unk_832190(void*, void*, void*, void*, void*, void*, u32, bool);
 void Unk_832870(Unk_23ad158*, Unk_23acc98_Result&, const Unk_832870_Arg&);
 void* Unk_829170_getField1b40(const Unk_829170*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);

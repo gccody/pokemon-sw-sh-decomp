@@ -105,7 +105,10 @@ struct Unk_1683e00_Arg2 {
     u8 field_8[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_1683e00_Arg2, field_8, 0x8);
-nn::pia::Unk_165e060 Unk_1687cf0(void*, void*, u64);
+struct Unk_1655080;
+namespace nn { namespace pia { namespace local { struct LocalBackgroundProcessJob {
+    Unk_165e060 Unk_1687cf0(Unk_1655080*, const void*);
+}; } } }
 extern Unk_27fa8b8_Data Unk_27fa8b8;
 void Unk_165c600_call(Unk_165c600*);
 u64* Unk_165c6b0();
@@ -144,7 +147,7 @@ nn::pia::Unk_165e060 Unk_16836a0(void* a0, void* a1, void* a2) {
         p5 = &self->field_2a0;
         p4->field_378 = v2;
     }
-    nn::pia::Unk_165e060 l0 = Unk_1687cf0(self, a1, reinterpret_cast<u64>(p5));
+    nn::pia::Unk_165e060 l0 = reinterpret_cast<nn::pia::local::LocalBackgroundProcessJob*>(self)->Unk_1687cf0(static_cast<Unk_1655080*>(a1), p5);
     u32 v3 = l0.m_Value;
     if (v3 != 0) {
         return l0;

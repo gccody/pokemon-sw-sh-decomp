@@ -21,7 +21,7 @@ struct Unk_83fef0_Arg2 {
     void* field_0;
     void* field_8;
     Unk_83fef0_Arg2_10* field_10;
-    u8 field_18;
+    bool field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_83fef0_Arg2, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_83fef0_Arg2, field_8, 0x8);
@@ -45,7 +45,7 @@ u64 Unk_83fef0(void* a0, void* a1, void* a2) {
         u32 r0 = Unk_805ee0(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0)), p2_->field_0,
                             p2_->field_8, p2_->field_10->field_e, p2_->field_18);
         u32 v0;
-        if (p2_->field_18 != 0) {
+        if (p2_->field_18) {
             v0 = r0;
         } else {
             u32 r1 = Unk_83fff0(a0, &p1_->field_4, p2_->field_0, p2_->field_8,

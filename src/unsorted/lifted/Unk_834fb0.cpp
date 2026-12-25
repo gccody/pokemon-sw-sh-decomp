@@ -41,7 +41,7 @@ bool Unk_834fb0(void* a0, void* a1, u32 a2, u32 a3, u32 a4) {
                                Unk_8384c0_getField10(static_cast<const Unk_8384c0*>(a1))))))));
     Unk_834fb0_S1 l1;
     u8 r2 =
-        Unk_7f98e0(reinterpret_cast<const Unk_7f98e0_Arg*>(&l0), r0, static_cast<u8>(r1),
+        Unk_7f98e0(reinterpret_cast<const Unk_7f98e0_Arg*>(&l0), r0, r1,
                    static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(
                        Unk_82a9c0_getField10(static_cast<const Unk_82a9c0*>(a0))))),
                    &l1);

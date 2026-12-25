@@ -328,7 +328,7 @@ u64 Unk_7d76a0(void* a0, u32 a1) {
     u32 r0 = Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(self->field_58));
     u32 r1 = Unk_7ca890_get(static_cast<const Unk_7ca890*>(self->field_58));
     Unk_7d76a0_S1 l1;
-    u8 r2 = Unk_7f98e0(reinterpret_cast<const Unk_7f98e0_Arg*>(&l0), r0, static_cast<u8>(r1),
+    u8 r2 = Unk_7f98e0(reinterpret_cast<const Unk_7f98e0_Arg*>(&l0), r0, r1,
                        static_cast<Unk_7ecc90_Con*>(
                            Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_70))),
                        &l1);

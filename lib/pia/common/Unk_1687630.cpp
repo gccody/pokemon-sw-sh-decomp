@@ -43,7 +43,7 @@ Unk_165e060 LocalBackgroundProcessJob::Unk_1687880(Unk_1655080* context) {
 }
 
 // 0x7101687cf0
-Unk_165e060 LocalBackgroundProcessJob::Unk_1687cf0(Unk_1655080* context) {
+Unk_165e060 LocalBackgroundProcessJob::Unk_1687cf0(Unk_1655080* context, const void*) {
     field_68 = Unk_TickAfter(4500);
     Unk_165e060 result = Unk_1687700(this, context, 3);
     if (result.m_Value != 0) {

@@ -167,7 +167,7 @@ public:
     Unk_165e060 Unk_1687580();
     Unk_165e060 Unk_1687630(Unk_1655080* context);  // starts vf11
     Unk_165e060 Unk_1687880(Unk_1655080* context);  // starts vf13
-    Unk_165e060 Unk_1687cf0(Unk_1655080* context);  // starts vf12
+    Unk_165e060 Unk_1687cf0(Unk_1655080* context, const void*);  // starts vf12
 
     Unk_1655080* field_58;
     u32 field_60;
