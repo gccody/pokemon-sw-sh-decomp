@@ -1,7 +1,8 @@
 // Scope: common
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
-static inline u64 Unk_Length(const u8* text) {
+template <typename T>
+static inline u64 Unk_Length(const T* text) {
     if (*text == 0) {
         return 0;
     }
@@ -26,6 +27,13 @@ PKMN_OFFSET_ASSERT(Unk_2457030_Base, field_10, 0x10);
 struct Unk_2457030 : Unk_2457030_Base {
     ~Unk_2457030();
     Unk_2457030(void*);
+    Unk_2457030(const char16_t* text);
+    nn::pia::Unk_165e060 Unk_Set(const char16_t* text) {
+        field_8 = reinterpret_cast<const u8*>(text);
+        field_18 = 2;
+        field_14 = static_cast<u32>(Unk_Length(text) * 2);
+        return nn::pia::Unk_165e060Value<0>();
+    }
     nn::pia::Unk_165e060 Unk_Set(const u8* text) {
         field_8 = text;
         field_18 = 1;
@@ -41,9 +49,12 @@ inline Unk_2457030_Base::Unk_2457030_Base() {
     field_10 = 0;
 }
 
-
-
 // 0x710165bc90
 Unk_2457030::Unk_2457030(void* a0) : Unk_2457030_Base() {
     Unk_Set(static_cast<const u8*>(a0));
+}
+
+// 0x710165bd20
+Unk_2457030::Unk_2457030(const char16_t* text) : Unk_2457030_Base() {
+    Unk_Set(text);
 }

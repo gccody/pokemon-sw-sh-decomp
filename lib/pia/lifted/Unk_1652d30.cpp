@@ -27,7 +27,7 @@ struct nn::pia::Unk_1655c60 {
 namespace nn { namespace os { void FinalizeMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
-void Unk_16573f0(void*, u32);
+void Unk_16573f0(void*, u64);
 namespace nn { namespace crypto { void GenerateCryptographicallyRandomBytes(void*, u64); }}
 namespace nn { namespace os { void GetSystemTick(); }}
 
