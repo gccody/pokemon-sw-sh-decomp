@@ -4,6 +4,13 @@
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_bb0bd0_Allocator.h"
 
+struct Unk_922b80_Entry {
+    s32 field_0;
+    s32 field_4;
+    s32 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_922b80_Entry, 0xc);
+
 struct Unk_a92000_Entry {
     u16 field_0;
     u16 field_2;
@@ -94,6 +101,32 @@ public:
     Unk_a92000_Fields<Unk_a92000_Entry> field_60;
 };
 
+class Unk_23beb30 : public Unk_239a418 {
+public:
+    Unk_23beb30(u32 count, Unk_239a418_Allocator* allocator) : field_60(count, allocator) {}
+    ~Unk_23beb30() override;
+    const Unk_239a418_Type* vf_type() override;
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual u32 vf10();
+
+    Unk_a92000_Fields<Unk_922b80_Entry> field_60;
+};
+
+class Unk_243ce10 : public Unk_239a418 {
+public:
+    Unk_243ce10(u32 count, Unk_239a418_Allocator* allocator) : field_60(count, allocator) {}
+    ~Unk_243ce10() override;
+    const Unk_239a418_Type* vf_type() override;
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual u32 vf10();
+
+    Unk_a92000_Fields<Unk_922b80_Entry> field_60;
+};
+
 // Entries are made from the allocator the object keeps too.
 template <class T, class N>
 static inline T* Unk_a92000_Make(Unk_239a418_Allocator* allocator,
@@ -102,10 +135,25 @@ static inline T* Unk_a92000_Make(Unk_239a418_Allocator* allocator,
     return Unk_New().Create<T>(allocator, count, entries);
 }
 
+// 0x7100922b80
+Unk_23beb30* Unk_922b80(void*,
+                        Unk_239a418_Allocator* allocator,
+                        u8& count,
+                        Unk_239a418_Allocator*& entries) {
+    return Unk_a92000_Make<Unk_23beb30>(allocator, count, entries);
+}
+
 // 0x7100a92000
 Unk_23c80d0* Unk_a92000(void*,
                         Unk_239a418_Allocator* allocator,
                         u32& count,
                         Unk_239a418_Allocator*& entries) {
     return Unk_a92000_Make<Unk_23c80d0>(allocator, count, entries);
+}
+
+// 0x710145d3d0
+Unk_243ce10* Unk_145d3d0(void*, void* allocator, void* count, void* entries) {
+    return Unk_a92000_Make<Unk_243ce10>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                        *static_cast<u16*>(count),
+                                        *static_cast<Unk_239a418_Allocator**>(entries));
 }

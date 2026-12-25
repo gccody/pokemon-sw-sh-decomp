@@ -19,24 +19,16 @@ int ConvertCharacterUtf8ToUtf32(uint32_t* out, const char* utf8) noexcept;
 // _ZN2nn4util8SNPrintfEPcmPKcz
 int SNPrintf(char* buffer, size_t size, const char* format, ...) noexcept;
 
-extern const float FloatPi;  // _ZN2nn4util7FloatPiE
-
-namespace detail {
-// The math constants and the sin/cos sample table of the SDK's inline math
-// functions, imports of `main` (_ZN2nn4util6detail7FloatPiE, ...).
 extern const float FloatPi;
 extern const float FloatPiDivided2;
 extern const float Float2Pi;
 extern const float FloatDegree180;
 extern const float Float1Divided2Pi;
-extern const float Float2Pi;
-extern const float FloatPiDivided2;
-extern const float SinCoefficients[];
-extern const float CosCoefficients[];
 extern const float FloatQuaternionEpsilon;
 extern const float FloatUlp;
-extern const uint32_t AngleIndexHalfRound;
 extern const uint32_t AngleIndexQuarterRound;
+extern const uint32_t AngleIndexHalfRound;
+extern const uint32_t AngleIndexThreeQuarterRound;
 // The coefficients of the polynomials for a sine and a cosine.
 extern const float SinCoefficients[5];
 extern const float CosCoefficients[5];
