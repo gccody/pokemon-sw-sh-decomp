@@ -68,6 +68,7 @@ struct Unk_1734ed0 {
     void Unk_1735470(u64, bool);
     void Unk_1735540(u64, bool);
     bool Unk_17352d0(const u64*, u16) const;
+    bool Unk_17354c0(u64) const;
     void Unk_1735260();
     void Unk_1735510();
     u32 Unk_1735590(u64) const;
@@ -154,7 +155,9 @@ struct Unk_27fc0a8_Data {
     Unk_NexMatchMesh* field_168[2];
     u8 _178[0x8];
     u32 field_180[2];
-    u8 _188[0x8c];
+    u8 _188[0x8];
+    u32 field_190[2];
+    u8 _198[0x7c];
     u32 field_214;
     bool field_218;
 };
@@ -177,6 +180,7 @@ PKMN_OFFSET_ASSERT(Unk_27fa890_Data, field_30, 0x30);
 
 struct Unk_1655080 {
     void Unk_16551b0(nn::pia::Unk_165e060);
+    void Unk_1655220(nn::pia::Unk_165e060);
     bool Unk_IsDone() const { return field_0 == 2 || field_0 == 3 || field_0 == 4; }
     u32 field_0;
     u8 _4[0x24];
@@ -199,7 +203,7 @@ public:
     u64 field_1c0;
     u64 field_1c8;
     u64 field_1d0;
-    u8 _1d8[0x8];
+    u64 field_1d8;
     u64 field_1e0;
     u64 field_1e8;
     u64 field_1f0;
@@ -217,7 +221,7 @@ public:
     u8 _241[0xf];
     bool field_250;
     u8 _251[0xf];
-    bool field_260;
+    u8 field_260;
     u8 field_261;
     bool field_262;
     bool field_263;

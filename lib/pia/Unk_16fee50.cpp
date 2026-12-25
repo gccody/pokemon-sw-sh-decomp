@@ -266,7 +266,8 @@ Unk_JobResult Unk_17000b0(void* a0) {
         return Unk_JobResult(5);
     }
     self->field_262 = false;
-    self->field_110 = 0;
+    self->field_110 = false;
+    self->field_111 = false;
     if (self->field_f5) {
         self->field_230 = 0xf;
         Unk_SetStep(self, &Unk_1700cb0, "NexMatchJointSessionJob::StartCreateNextMesh");
