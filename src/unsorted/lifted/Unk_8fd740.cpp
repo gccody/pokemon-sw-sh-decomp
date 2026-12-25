@@ -327,7 +327,9 @@ void Unk_e83930(Unk_23f4760*, const u64&, f32);
 u8 Unk_7fc2e0_getField30(const Unk_7fc2e0*);
 void* Unk_7fc450(Unk_7fc430_Party*, u8);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-void Unk_8f3e10(void*, void*);
+struct Unk_929530_Slot;
+struct Unk_929670_Member;
+void Unk_8f3e10(Unk_929530_Slot*, Unk_929670_Member*);
 u32 Unk_8ebf50(void*);
 bool Unk_8ebfd0(u32);
 
@@ -376,7 +378,8 @@ void Unk_8fd740(void* a0) {
     l0.field_8 = 0;
     l0.field_0 = p2;
     l0.field_c = 1;
-    Unk_8f3e10(self->field_170, &l0);
+    Unk_8f3e10(reinterpret_cast<Unk_929530_Slot*>(self->field_170),
+               reinterpret_cast<Unk_929670_Member*>(&l0));
     u32 r4 = Unk_8ebf50(p2);
     Unk_8fd740_Self_1c0* p5;
     u32 v3;
