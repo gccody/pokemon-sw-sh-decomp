@@ -330,7 +330,7 @@ namespace detail {
 }  // namespace nn
 Unk_adcc10_Self_5f0* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 Unk_e83d70_Result* Unk_e83d70(Unk_23f4760*, const char*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 extern Unk_5cfad0_Literal Unk_23ca2b0 __attribute__((visibility("hidden")));
 void Unk_eb8a30(void*, u32);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);

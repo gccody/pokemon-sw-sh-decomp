@@ -30,7 +30,7 @@ struct Unk_c2e8d0_Self_5d0 {
 };
 PKMN_OFFSET_ASSERT(Unk_c2e8d0_Self_5d0, field_280, 0x280);
 void Unk_14e1a00(void*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x7100c2e8d0
 void Unk_c2e8d0(void* a0, const bool& a1) {
@@ -45,5 +45,5 @@ void Unk_c2e8d0(void* a0, const bool& a1) {
     }
     Unk_14e1a00(self->field_5f8, (v0 & *p1_ != 0) != 0);
     Unk_14e1a00(self->field_600, (v0 & *p1_ != 0) != 0);
-    Unk_e80580(self->field_660, *p1_, true);
+    Unk_e80580(self->field_660, a1, true);
 }

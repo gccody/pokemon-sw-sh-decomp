@@ -65,7 +65,7 @@ void Unk_1475b70(void*);
 bool Unk_145a220(void*, void*);
 void Unk_1459f50_call(const Unk_1459f50*, void*);
 void Unk_1459e80(void*, void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x710147a0c0
 bool Unk_147a0c0(void* a0) {

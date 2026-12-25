@@ -43,7 +43,7 @@ PKMN_OFFSET_ASSERT(Unk_1433520_Self, field_641, 0x641);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_1432380(void*);
 void Unk_ec5bc0(Unk_ec5bc0_Self*, u8, u8);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x7101432b80
 bool Unk_1432b80(void* a0) {

@@ -178,7 +178,7 @@ extern const u8 Unk_1f27050[] __attribute__((visibility("hidden")));
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba648_Data_0* Unk_24ba648;
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-u64 Unk_e80580(u64, u32, bool);
+u64 Unk_e80580(u64, bool, bool);
 
 // 0x7100f046f0
 void Unk_f046f0(void* a0) {

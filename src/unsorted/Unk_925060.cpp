@@ -2,7 +2,7 @@
 #include <types.h>
 struct Unk_23f4660;
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 static inline void Unk_925060_Do(void* a0) {
     Unk_e806b0(static_cast<Unk_23f4660*>(a0), true, true);

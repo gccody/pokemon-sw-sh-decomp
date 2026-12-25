@@ -17,7 +17,7 @@ void Unk_7a2550(void*, void*, u32);
 void Unk_7a27c0(void*, u32);
 void Unk_7a28c0(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 extern const Unk_1f0e0c8_Data Unk_1f0e0c8 __attribute__((visibility("hidden")));
 
 // 0x71007b8d50

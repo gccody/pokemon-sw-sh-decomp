@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include "../Unk_10fb680.h"
 
 struct Unk_1646c00_Self_e0;
 struct Unk_24558a8_0 {
@@ -79,7 +80,6 @@ struct Unk_1646c00_S1 {
 PKMN_OFFSET_ASSERT(Unk_1646c00_S1, field_10, 0x10);
 u64 Unk_15c5e40(void*, u32);
 void Unk_15c90e0(void*);
-void Unk_10fb680(void*, void*, void*, void*);
 void Unk_1646810(void*, void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
@@ -122,7 +122,7 @@ bool Unk_24558a8::vf17(void* a0, u64 a1) {
                 Unk_15c90e0(field_e8);
                 return true;
             }
-            Unk_10fb680(&field_188, p0, a0, static_cast<u8*>(a0) + a1);
+            Unk_10fb680_Insert(&field_188, p0, a0, static_cast<u8*>(a0) + a1);
         }
         return true;
     }

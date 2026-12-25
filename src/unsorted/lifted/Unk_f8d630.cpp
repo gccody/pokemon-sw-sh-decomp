@@ -70,7 +70,7 @@ namespace detail {
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern u8 Unk_1f1ebc4 __attribute__((visibility("hidden")));
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a30(u64, bool);
 
 // 0x7100f8d630

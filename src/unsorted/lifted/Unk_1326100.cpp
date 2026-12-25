@@ -178,7 +178,7 @@ struct Unk_132b6a0_Self {
 PKMN_OFFSET_ASSERT(Unk_132b6a0_Self, field_5e8, 0x5e8);
 bool Unk_eb6530(void*);
 void Unk_eb6230(void*, u32);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x7101326100
 Unk_1326100_Self_718* Unk_1326100(void* a0, void* a1, void* a2) {

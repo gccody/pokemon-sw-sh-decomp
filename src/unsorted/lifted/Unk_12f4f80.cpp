@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "unsorted/Unk_12f5400.h"
 
 struct Unk_239a418;
 struct Unk_12f4f80_Self_58;
@@ -374,7 +375,6 @@ struct Unk_236d3d8 {
     Unk_236d3d8() {}
 };
 void Unk_5e2bc0(Unk_239a418*, void*);
-void Unk_12f5400(void*);
 void Unk_629ef0(void*);
 
 // 0x71012f4f80
@@ -456,7 +456,7 @@ u64 Unk_12f4f80(void* a0) {
         reinterpret_cast<Unk_12f4f80_Self_168_48*>(&p10->field_48)->vf3();
         self->field_168 = nullptr;
     }
-    Unk_12f5400(self->field_128);
+    Unk_12f5400_Destroy(self->field_128);
     Unk_629ef0(self->field_f8);
     Unk_629ef0(self->field_c8);
     Unk_12f4f80_Self_b8* p11 = self->field_b8;

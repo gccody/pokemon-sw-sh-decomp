@@ -276,7 +276,7 @@ struct Unk_1472250_Self_0 {
 PKMN_OFFSET_ASSERT(Unk_1472250_Self_0, field_600, 0x600);
 PKMN_OFFSET_ASSERT(Unk_1472250_Self_0, field_61c, 0x61c);
 void Unk_14e1a30(u64, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 struct Unk_14e1b40_Self;
 void Unk_14e1b40(Unk_14e1b40_Self*);

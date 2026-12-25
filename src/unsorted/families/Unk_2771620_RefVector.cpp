@@ -20,7 +20,6 @@ class Unk_6071a0 : public Unk_239a418 {};
 class Unk_b86950 : public Unk_239a418 {};
 class Unk_c68b30 : public Unk_239a418 {};
 class Unk_1159160 : public Unk_239a418 {};
-class Unk_13caf80 : public Unk_239a418 {};
 class Unk_13fb250 : public Unk_239a418 {};
 
 // 0x710059c030
@@ -41,12 +40,6 @@ Unk_2771620_RefVector<Unk_c68b30>::__swap_out_circular_buffer(
     Unk_239a418_Ref2<Unk_c68b30>*);
 // 0x7101159160
 template void Unk_2771620_RefVector<Unk_1159160>::__append(size_t);
-// 0x71013caf80
-template Unk_239a418_Ref2<Unk_13caf80>*
-Unk_2771620_RefVector<Unk_13caf80>::__swap_out_circular_buffer(
-    std::__split_buffer<Unk_239a418_Ref2<Unk_13caf80>,
-                        Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_13caf80>>&>&,
-    Unk_239a418_Ref2<Unk_13caf80>*);
 // 0x71013fb250
 template Unk_239a418_Ref2<Unk_13fb250>*
 Unk_2771620_RefVector<Unk_13fb250>::__swap_out_circular_buffer(

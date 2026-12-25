@@ -14,7 +14,7 @@ struct Unk_14eebe0;
 struct Unk_14f1840;
 struct Unk_14f1850;
 void* Unk_e84250(void*, void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
 u32 Unk_14eebd0_get(const Unk_14eebd0*);
 void Unk_14f1870(void*, void*);

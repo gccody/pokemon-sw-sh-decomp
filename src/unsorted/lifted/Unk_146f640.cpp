@@ -192,7 +192,7 @@ struct Unk_23f41d0 {
 void Unk_1345d00_setField228(Unk_1345d00*, u64);
 Unk_239a418_Ref<Unk_146f640_Local78__0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;

@@ -433,7 +433,7 @@ void Unk_12bd0b0(void*, u32, u32);
 void Unk_12beb20(void*, u32);
 bool Unk_14ab2b0(u64, u64);
 bool Unk_eb7790(void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_12c78d0(void*);
 void Unk_12c79e0(void*);
 void Unk_12c7d60(void*);

@@ -212,7 +212,7 @@ PKMN_OFFSET_ASSERT(Unk_fb0f70_S0, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_fb0f70_S0, field_68, 0x68);
 void Unk_fa8c20(void*, void*);
 bool Unk_faaa80(void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x7100faee60
 Unk_24028d0::Unk_24028d0(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_239a418> a1)

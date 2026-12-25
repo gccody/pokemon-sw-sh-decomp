@@ -180,7 +180,7 @@ s32 Unk_762db0(void*, u32);
 void Unk_e833a0(Unk_23f4760*, const char*);
 extern u8 Unk_23c81b8 __attribute__((visibility("hidden")));
 extern void* Unk_236d888;
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 u64 Unk_14e6510(void*, void*);
 void Unk_14e2410(Unk_24446c0_View*);
 void* Unk_e83e60(Unk_23f4760*, const u64&);

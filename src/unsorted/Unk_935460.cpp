@@ -47,7 +47,7 @@ void Unk_936640_update() __attribute__((visibility("hidden")));
 void Unk_936650_set(const Unk_936650*, Unk_936650*) __attribute__((visibility("hidden")));
 void Unk_936660_set(const Unk_936660*, Unk_936660*) __attribute__((visibility("hidden")));
 void Unk_e83540(Unk_23f4760*, const u64&, const Unk_23d4470_Callable&);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 extern u8 Unk_1f1b580 __attribute__((visibility("hidden")));
 extern u8 Unk_1f1b578 __attribute__((visibility("hidden")));
 extern u8 Unk_1f1b588 __attribute__((visibility("hidden")));

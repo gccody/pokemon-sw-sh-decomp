@@ -85,12 +85,13 @@ void Unk_e82ef0(void*, bool);
 void* Unk_e81640();
 
 // 0x7100e80580
-void Unk_e80580(u64 a0, u32 a1, bool a2) {
-    Unk_e82ef0(reinterpret_cast<Unk_e80580_Self*>(a0)->field_100, a1);
+void Unk_e80580(u64 a0, bool a1, bool a2) {
+    Unk_e80580_Self* self = reinterpret_cast<Unk_e80580_Self*>(a0);
+    Unk_e82ef0(self->field_100, a1);
     if (!a2) {
         return;
     }
-    Unk_e80580_Result* r0 = reinterpret_cast<Unk_e80580_Self*>(a0)->field_5a0->vf2();
+    Unk_e80580_Result* r0 = self->field_5a0->vf2();
     Unk_e80580_Result_0_0** p0 = r0->field_0;
     Unk_e80580_Result_0_0** p1 = r0->field_8;
     Unk_e80580_Result_0_0** p2 = p0;
@@ -101,30 +102,30 @@ void Unk_e80580(u64 a0, u32 a1, bool a2) {
         Unk_239a418_Ref<Unk_e80580_Result_0_0> p3(*p2);
         if (p3.m_ptr != nullptr) {
             Unk_e80580_Result_0_0_60* p4 = p3.m_ptr->field_60;
-            u64 v1;
-            bool v2;
+            void* p6;
+            bool v0;
             if (p4 != nullptr) {
                 void* r1 = p4->vf0();
                 void* r2 = Unk_e81640();
                 if (r1 != nullptr) {
-                    u64 v0;
+                    void* p5;
                     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1),
                                     static_cast<Unk_239a418_Type*>(r2))) {
-                        v0 = 0;
+                        p5 = nullptr;
                     } else {
-                        v0 = reinterpret_cast<u64>(p4) - 0x50;
+                        p5 = reinterpret_cast<void*>(reinterpret_cast<u64>(p4) - 0x50);
                     }
-                    v1 = v0;
-                    v2 = a1;
+                    p6 = p5;
+                    v0 = a1;
                 } else {
-                    v1 = 0;
-                    v2 = a1;
+                    p6 = nullptr;
+                    v0 = a1;
                 }
             } else {
-                v1 = 0;
-                v2 = a1;
+                p6 = nullptr;
+                v0 = a1;
             }
-            Unk_e80580(v1, v2, true);
+            Unk_e80580(reinterpret_cast<u64>(p6), v0, true);
             p2 = p2 + 1;
         } else {
             Unk_e80580(0, a1, true);

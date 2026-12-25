@@ -24,7 +24,7 @@ struct Unk_f8d470_Self_5d8 {
 };
 void Unk_f677c0(Unk_27e15e0*, u32);
 void Unk_14eead0(void*, u32, u32);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a30(u64, bool);
 void Unk_e80810(u64);
 

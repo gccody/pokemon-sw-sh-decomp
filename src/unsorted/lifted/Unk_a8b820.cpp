@@ -491,7 +491,7 @@ void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 void Unk_e837c0(Unk_23f4760*, const char*);
 void Unk_e833a0(Unk_23f4760*, const char*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 extern u8 Unk_1f1f378;
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_a8e6d0(void*, u32, u64, u64);

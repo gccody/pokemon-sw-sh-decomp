@@ -47,7 +47,7 @@ struct Unk_23fbb10 {
     static Unk_239a418_Type* Unk_GetType();
 };
 bool Unk_eb6530(void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_f365f0(void*);
 void Unk_f36020_set(const Unk_f36020*, bool);
 void Unk_f37ba0(void*);

@@ -200,7 +200,7 @@ bool Unk_685a50(void*, u32);
 bool Unk_685c60(u64, u32);
 void Unk_1307dd0_call(void*, void*, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-u64 Unk_e80580(u64, u32, bool);
+u64 Unk_e80580(u64, bool, bool);
 
 // 0x7100c46710
 bool Unk_c46710(void* a0) {

@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include "unsorted/Unk_13ca950.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_New {
@@ -41,7 +42,6 @@ struct Unk_c9cdd0_Arg1_0 {
 PKMN_OFFSET_ASSERT(Unk_c9cdd0_Arg1_0, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_c9cdd0_Arg1_0, field_1f8, 0x1f8);
 PKMN_OFFSET_ASSERT(Unk_c9cdd0_Arg1_0, field_208, 0x208);
-void Unk_13ca950(void*, void*, void*);
 void Unk_ca2940(void*, void*, void*, u32, bool, bool, bool);
 
 // 0x7100c9cdd0
@@ -64,7 +64,7 @@ void Unk_c9cdd0(void*, void* a1, void* a2) {
         if (r0 != nullptr) {
             reinterpret_cast<Unk_c9cdd0_Local48_0_48*>(&r0->field_48)->vf2();
         }
-        Unk_13ca950(&p0->field_208, p2, &l1);
+        Unk_13ca950_Insert(&p0->field_208, p2, &l1);
         Unk_23e0cb0* p3 = l1;
         if (p3 != nullptr) {
             reinterpret_cast<Unk_c9cdd0_Local48_0_48*>(&p3->field_48)->vf3();

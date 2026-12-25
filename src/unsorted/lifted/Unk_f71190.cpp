@@ -11,7 +11,7 @@ struct Unk_27e15e0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27e15e0, field_638, 0x638);
 PKMN_OFFSET_ASSERT(Unk_27e15e0, field_640, 0x640);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a30(u64, bool);
 
 // 0x7100f71190

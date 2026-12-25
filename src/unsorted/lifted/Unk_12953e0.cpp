@@ -63,7 +63,7 @@ struct Unk_2427960 {
     static Unk_12953e0_Result* Unk_GetType();
 };
 bool Unk_e807d0(Unk_23f4660*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 namespace nn {
 namespace os {
 u64 GetCurrentThread();

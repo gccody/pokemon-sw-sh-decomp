@@ -666,7 +666,7 @@ bool Unk_eb8c60(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_eb8a30(void*, u32);
 void Unk_eb6230(void*, u32);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_bbb900(void*, u64);
 void Unk_bbab40(void*, void*);
 void Unk_bbe240(void*, u64);

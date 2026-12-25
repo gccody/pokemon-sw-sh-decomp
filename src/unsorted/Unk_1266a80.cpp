@@ -16,7 +16,7 @@ void Unk_1128e40(void* name);
 void Unk_1256b60(void* view);
 void Unk_14e1a30(u64 a0, bool a1);
 void Unk_794330(Unk_23a8100_Self* self, const void* name);
-void Unk_e80580(u64 view, u32 a1, bool a2);
+void Unk_e80580(u64 view, bool a1, bool a2);
 void Unk_e806b0(Unk_23f4660* view, bool a1, bool a2);
 void Unk_e833a0(Unk_23f4760* layout, const char* name);
 void Unk_e83450(void* layout, void* name, void* callable);

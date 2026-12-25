@@ -121,7 +121,7 @@ bool Unk_12c64b0(void*, u32);
 void Unk_12b8440(void*);
 void Unk_eb8a30(void*, u32);
 void Unk_12bd120(void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_12beb20(void*, u32);
 
 // 0x71012c4ea0

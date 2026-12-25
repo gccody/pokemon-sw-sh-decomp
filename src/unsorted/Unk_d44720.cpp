@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include "unsorted/Unk_13ca950.h"
 struct Unk_239a498;
 struct Unk_23ea498;
 template <typename>
@@ -101,7 +102,6 @@ struct Unk_d44720_S0 {
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 Unk_d44720_Local40_0* Unk_d4a550(void*, void*, void*);
-void Unk_13ca950(void*, void*, void*);
 
 // 0x7100d44720
 void Unk_d44720(Unk_d44720_Self* self, void* a1) {
@@ -121,7 +121,7 @@ void Unk_d44720(Unk_d44720_Self* self, void* a1) {
     Unk_d44720_Self_208_0** p5 = self->field_208.begin;
     {
         Unk_239a418_Ref<Unk_d44720_Local40_0> l1((r0));
-        Unk_13ca950(&self->field_208, p5, &l1);
+        Unk_13ca950_Insert(&self->field_208, p5, &l1);
     }
     reinterpret_cast<Unk_d44720_Local40_0_48*>(&r0->field_48)->vf3();
 }

@@ -42,7 +42,7 @@ struct Unk_23fd658 {
 };
 u32 Unk_f531c0_getField5cc(const Unk_f531c0*);
 void Unk_f3d800_setField6c(Unk_f3d800*, u32);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_f52fd0(void*, bool);
 Unk_f3d7e0_Result* Unk_f3d7e0_getField60(const Unk_f3d7e0*);
 void Unk_f53060_call(void*, bool);

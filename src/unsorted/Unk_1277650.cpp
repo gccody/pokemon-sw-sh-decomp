@@ -156,7 +156,7 @@ void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_125b350(void*, u32);
 bool Unk_1128340(u64);
 bool Unk_e807d0(Unk_23f4660*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 bool Unk_1278500(void*, u64, u64);
 void Unk_1278660(const bool*, bool**);
 void Unk_1278670_update();

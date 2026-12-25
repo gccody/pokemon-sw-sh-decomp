@@ -69,7 +69,7 @@ struct Unk_91b4b0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_91b4b0_Self, field_5d0, 0x5d0);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 struct Unk_239a418;
 void Unk_91b610(Unk_239a418*, bool);
 void Unk_91b7c0(Unk_239a418*, bool);

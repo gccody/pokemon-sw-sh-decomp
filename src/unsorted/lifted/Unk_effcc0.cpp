@@ -664,7 +664,7 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_e82ef0(void*, bool);
 bool Unk_ea4760(const void*, u64);
 void Unk_e833a0(Unk_23f4760*, const char*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 bool Unk_767950(void*, u32);
 void Unk_f12790(void*);

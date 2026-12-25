@@ -188,7 +188,7 @@ void Unk_14e1a00(void*, bool);
 struct Unk_14e1b40_Self;
 void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_14e1a30(u64, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 u32 Unk_14eebd0_get(const Unk_14eebd0*);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);

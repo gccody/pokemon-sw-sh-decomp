@@ -329,7 +329,7 @@ struct Unk_243d5a8 {
 extern u32 Unk_2771620;
 Unk_1479040_Locala8_ Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 bool Unk_eb8e80(u64);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);

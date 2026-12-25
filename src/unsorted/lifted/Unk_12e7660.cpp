@@ -55,7 +55,7 @@ void Unk_12e7a50(void*);
 void Unk_12e7cd0(void*);
 void Unk_12e7f00(void*);
 bool Unk_eb8e80(u64);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 bool Unk_12ef540(void*);
 void Unk_12d1f00(void*, u32, bool);

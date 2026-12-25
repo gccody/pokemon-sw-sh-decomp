@@ -26,7 +26,7 @@ struct Unk_e84250_Result {
     virtual void vf10();
 };
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
 Unk_e84250_Result* Unk_e84250(void*, void*);
