@@ -155,7 +155,6 @@ struct Unk_15fafa0_Call {
 
     u64 field_0;
     nn::nex::CriticalSection field_8;
-    u8 _10[0x40];
     Unk_15bbc10 field_50;
 };
 PKMN_OFFSET_ASSERT(Unk_15fafa0_Call, field_50, 0x50);

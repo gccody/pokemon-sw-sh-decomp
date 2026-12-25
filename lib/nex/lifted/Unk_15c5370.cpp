@@ -117,9 +117,15 @@ struct Unk_15cafb0_S1 {
     void* field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_15cafb0_S1, field_10, 0x10);
-struct Unk_244fa18 {
-    Unk_244fa18();
+namespace nn {
+namespace nex {
+// N2nn3nex4CoreE (lib/nex/core/Core.cpp)
+class Core {
+public:
+    Core();
 };
+}  // namespace nex
+}  // namespace nn
 struct Unk_15cd770_S2 {
     u64 _0[0x1];
     u32 field_8;
@@ -328,7 +334,7 @@ void Unk_15b9390(void*);
 bool Unk_15cb8d0(void*, void*);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 void Unk_15bfdb0();
-Unk_244fa18* Unk_15b6dc0(u64);
+nn::nex::Core* Unk_15b6dc0(u64);
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 extern Unk_27f3840_Data Unk_27f3840;
 void Unk_15bffa0();
@@ -476,9 +482,9 @@ void Unk_15cd770() {
     Unk_15bfdb0();
     Unk_15cd770_S0* p0 = Unk_GetInstance<Unk_15cd770_S0, 0x28>();
     if (p0 == nullptr || p0->field_10 == 0) {
-        Unk_244fa18* r0 = Unk_15b6dc0(0xc0);
+        nn::nex::Core* r0 = Unk_15b6dc0(0xc0);
         if (r0 != nullptr) {
-            new (r0) Unk_244fa18();
+            new (r0) nn::nex::Core();
         }
     } else {
         Unk_15cd770_S1* p1 = Unk_GetInstance<Unk_15cd770_S1, 0x28>();

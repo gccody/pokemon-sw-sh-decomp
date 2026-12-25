@@ -215,9 +215,6 @@ struct Unk_15ccdf0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_15ccdf0_Self, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_15ccdf0_Self, field_3c, 0x3c);
-struct Unk_244fa18 {
-    ~Unk_244fa18();
-};
 struct Unk_15cdbc0_Self_78 {
     virtual void vf0();
     virtual void vf1();
@@ -244,9 +241,6 @@ struct Unk_15ce0f0_Self {
 PKMN_OFFSET_ASSERT(Unk_15ce0f0_Self, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_15ce0f0_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_15ce0f0_Self, field_40, 0x40);
-struct Unk_244fc88 {
-    ~Unk_244fc88();
-};
 struct Unk_15d06f0_Self {
     u64 _0[0x4];
     u8 field_20[0x1b0];
@@ -337,7 +331,16 @@ struct nn::nex::ObjectThreadRoot {
 };
 void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
-void Unk_15d0500(u64, void*, u32);
+namespace nn {
+namespace nex {
+class Job;
+// N2nn3nex9SchedulerE (lib/nex/Unk_15d48b0.h)
+class Scheduler {
+public:
+    void Unk_15d0500(Job* job, bool front);
+};
+}  // namespace nex
+}  // namespace nn
 extern u8 Unk_244fa11;
 nn::nex::Buffer* Unk_15b6dc0(u64);
 extern Unk_244f000_Data Unk_244f000 __attribute__((visibility("hidden")));
@@ -404,12 +407,12 @@ void Unk_15c5460(Unk_Core* a0, nn::nex::Job* a1, bool a2) {
     if (Unk_244fa11 != 0) {
         reinterpret_cast<Unk_15c5460_Self_c0*>(&self->field_c0)->vf2();
         reinterpret_cast<Unk_15c5460_Self_30*>(&self->field_30)->vf2();
-        Unk_15d0500(reinterpret_cast<u64>(self), a1, a2 & 1);
+        reinterpret_cast<nn::nex::Scheduler*>(self)->Unk_15d0500(reinterpret_cast<nn::nex::Job*>(a1), a2);
         reinterpret_cast<Unk_15c5460_Self_30*>(&self->field_30)->vf4();
         reinterpret_cast<Unk_15c5460_Self_c0*>(&self->field_c0)->vf4();
         return;
     }
-    Unk_15d0500(reinterpret_cast<u64>(self), a1, a2 & 1);
+    reinterpret_cast<nn::nex::Scheduler*>(self)->Unk_15d0500(reinterpret_cast<nn::nex::Job*>(a1), a2);
 }
 
 // 0x71015c5ee0
@@ -618,12 +621,6 @@ u32 Unk_15ccdf0(void* a0) {
     return self->field_38;
 }
 
-// 0x71015cd740
-void Unk_15cd740(void* a0) {
-    static_cast<Unk_244fa18*>(a0)->~Unk_244fa18();
-    Unk_15b6e10(a0);
-}
-
 // 0x71015cdbc0
 void Unk_15cdbc0(void* a0) {
     Unk_15cdbc0_Self* self = static_cast<Unk_15cdbc0_Self*>(a0);
@@ -644,12 +641,6 @@ void Unk_15ce0f0(u64 a0, u32 a1) {
         return;
     }
     reinterpret_cast<void (*)(u64, void*)>(v0)(a0, reinterpret_cast<Unk_15ce0f0_Self*>(a0)->field_30);
-}
-
-// 0x71015d0320
-void Unk_15d0320(void* a0) {
-    static_cast<Unk_244fc88*>(a0)->~Unk_244fc88();
-    Unk_15b6e10(a0);
 }
 
 // 0x71015d06f0
@@ -746,8 +737,3 @@ void Unk_15d4ee0(void* a0) {
     Unk_15b6e10(self);
 }
 
-// 0x71015d57f0
-void Unk_15d57f0(void* a0) {
-    static_cast<nn::nex::ObjectThreadRoot*>(a0)->~ObjectThreadRoot();
-    Unk_15b6e10(a0);
-}

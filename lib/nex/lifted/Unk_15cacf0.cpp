@@ -153,7 +153,16 @@ struct Unk_24506a8 {
 Unk_15cacf0_Self_80* Unk_15b6dc0(u64);
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
 void Unk_15cb140_call(void*);
-void Unk_15d0500(u64, void*, u32);
+namespace nn {
+namespace nex {
+class Job;
+// N2nn3nex9SchedulerE (lib/nex/Unk_15d48b0.h)
+class Scheduler {
+public:
+    void Unk_15d0500(Job* job, bool front);
+};
+}  // namespace nex
+}  // namespace nn
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern Unk_27f3710_Data Unk_27f3710;
@@ -242,7 +251,7 @@ void Unk_15cacf0(void* a0) {
         reinterpret_cast<Unk_15cacf0_S3*>(&p4->field_c0)->vf2();
         reinterpret_cast<Unk_15cacf0_S4*>(&p4->field_30)->vf2();
     }
-    Unk_15d0500(reinterpret_cast<u64>(p4), p5, 0);
+    reinterpret_cast<nn::nex::Scheduler*>(p4)->Unk_15d0500(reinterpret_cast<nn::nex::Job*>(p5), false);
     if (v0 != 0) {
         reinterpret_cast<Unk_15cacf0_S4*>(&p4->field_30)->vf4();
         reinterpret_cast<Unk_15cacf0_S3*>(&p4->field_c0)->vf4();

@@ -12,6 +12,7 @@
 
 #include <atomic>
 
+#include <nn/nex/ObjectThread.h>
 #include <nn/nex/PseudoGlobalVariable.h>
 #include <nn/nex/String.h>
 
@@ -164,31 +165,6 @@ inline SendMultiParameter& Unk_1616a50_GetParameter() {
     return Unk_27f91a8.m_value;
 }
 
-namespace nn {
-namespace nex {
-
-// A NEX thread: N2nn3nex16ObjectThreadRootE (vtable 0x710244ef18, derived
-// from N2nn3nex10RootObjectE).
-class ObjectThreadRoot : public RootObject {
-public:
-    // 0x71015b9ef0
-    ObjectThreadRoot(const String& name, u32 priority);
-    // 0x71015c03c0 (D2), 0x71015ba070 (D0)
-    ~ObjectThreadRoot() override;
-
-    u8 _8[0x4c];
-    s32 field_54;  // the core
-};
-PKMN_SIZE_ASSERT(ObjectThreadRoot, 0x58);
-
-}  // namespace nex
-}  // namespace nn
-
-// 0x71015ba370: starts the thread.
-void Unk_15ba370(nn::nex::ObjectThreadRoot* thread, size_t stackSize);
-// 0x71015ba7a0: waits for the thread to end (-1: without a timeout).
-bool Unk_15ba7a0(nn::nex::ObjectThreadRoot* thread, s32 timeout);
-
 // 0x71024533e8, 0x71024533ec: the priority and the core of the threads the
 // sockets connect in (0x80000000: the default core).
 extern u32 Unk_24533e8;
@@ -196,18 +172,6 @@ extern s32 Unk_24533ec;
 
 namespace nn {
 namespace nex {
-
-// N2nn3nex12ObjectThreadI...E: a thread that calls a member function.
-template <class T, class A>
-class ObjectThread : public ObjectThreadRoot {
-public:
-    ObjectThread(const String& name, u32 priority)
-        : ObjectThreadRoot(name, priority), m_function(nullptr), m_object(nullptr) {}
-
-    void (T::*m_function)(A);
-    T* m_object;
-    A m_arg;
-};
 
 // N2nn3nex12SocketDriver6SocketE (its slots 0, 1, 3-7, 10 and 14 are pure).
 class SocketDriver {

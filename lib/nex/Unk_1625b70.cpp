@@ -16,7 +16,7 @@ struct Unk_1625b70_Self {
     u8 _0[0x50];
     nn::nex::StringStream field_50;
     nn::nex::CriticalSection field_1b8;
-    u8 _1c0[0x60];
+    u8 _200[0x20];
     u64 field_220;
 };
 

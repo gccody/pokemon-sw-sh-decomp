@@ -16,7 +16,6 @@ void Unk_15e70a0(void* self, void* a1);
 struct Unk_15e6fd0_80 {
     u64 field_0;
     nn::nex::CriticalSection field_88;
-    u8 _90[0x40];
     std::list<Unk_15e6fd0_Key> field_d0;
 
     void Add(Unk_15e6fd0_Key* key);

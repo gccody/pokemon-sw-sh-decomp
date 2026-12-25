@@ -3,12 +3,12 @@
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/qChain.h>
 
-#include "Unk_15d48b0.h"
+#include "core/Scheduler.h"
 
 struct Unk_15d0120_Self {
     u8 _0[0x78];
     nn::nex::CriticalSection field_78;
-    u8 _80[0xf0];
+    u8 _c0[0xb0];
     nn::nex::qChain<nn::nex::Job*, nn::nex::DefaultChainPolicy<nn::nex::Job*>> field_170;
 };
 PKMN_OFFSET_ASSERT(Unk_15d0120_Self, field_78, 0x78);

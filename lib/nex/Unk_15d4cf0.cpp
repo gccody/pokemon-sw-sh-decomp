@@ -4,7 +4,7 @@
 // MethodCallJob<CallContextRegister, int, PeriodicJob> (RTTI
 // N2nn3nex13MethodCallJobINS0_19CallContextRegisterEiNS0_11PeriodicJobEEE,
 // declared by lib/nx_middleware/class: written here as free functions over its
-// layout), and the destroy function of a tree.
+// layout).
 #include <map>
 
 #include <nn/nex/InstanceTable.h>
@@ -12,7 +12,7 @@
 #include <nn/nex/qList.h>
 #include <nn/nex/qVector.h>
 
-#include "Unk_15d48b0.h"
+#include "core/Scheduler.h"
 
 // 0x71015d0da0
 void Unk_15d0da0(void* self, u32 arg1, u32 arg2);
@@ -28,22 +28,6 @@ void Scheduler::SchedulerWorkerThread::vf4() {
 
 }  // namespace nex
 }  // namespace nn
-
-// The node of a std::map-style tree of trivially destroyed values (libc++'s
-// __tree_node); the tree isn't known.
-struct Unk_15d4d20_Node {
-    Unk_15d4d20_Node* m_left;
-    Unk_15d4d20_Node* m_right;
-};
-
-// 0x71015d4d20: frees a subtree with NEX's allocator.
-void Unk_15d4d20(void* tree, Unk_15d4d20_Node* node) {
-    if (node != nullptr) {
-        Unk_15d4d20(tree, node->m_left);
-        Unk_15d4d20(tree, node->m_right);
-        Unk_15b9390(node);
-    }
-}
 
 namespace nn {
 namespace nex {
@@ -144,7 +128,6 @@ public:
 
     T m_default;
     CriticalSection m_cs;
-    u8 _38[0x40];
     std::map<u64, T, std::less<u64>, MemAllocator<std::pair<const u64, T>>> m_values;
 };
 PKMN_OFFSET_ASSERT(ThreadVariable<qList<SecurityContext>>, m_default, 0x18);
@@ -169,68 +152,15 @@ template class ThreadVariable<qList<SecurityContext>>;
 namespace nn {
 namespace nex {
 
-// N2nn3nex18DefaultChainPolicyIPNS0_3JobEEE (a template argument of qChain's
-// RTTI): an element's links.
-template <class T>
-class DefaultChainPolicy {
-public:
-    static T& Next(T element) { return element->m_chainNext; }
-    static T& Prev(T element) { return element->m_chainPrev; }
-};
-
-// N2nn3nex6qChainIPNS0_3JobENS0_18DefaultChainPolicyIS3_EEEE: an intrusive
-// list, linked through its elements.
-template <class T, class Policy>
-class qChain : public RootObject {
-public:
-    // 0x71015d0280 (D2, another unit's), 0x71015d5010 (D0)
-    ~qChain() override {
-        for (T element = m_first, end = m_end; end != element;) {
-            T next = Policy::Next(element);
-            Remove(element);
-            element = next;
-        }
-    }
-
-    void Remove(T element) {
-        T next = Policy::Next(element);
-        T prev = Policy::Prev(element);
-        if (prev != nullptr) {
-            Policy::Next(prev) = next;
-        }
-        Policy::Prev(element) = nullptr;
-        if (next != nullptr) {
-            Policy::Prev(next) = prev;
-        }
-        Policy::Next(element) = nullptr;
-        if (m_first == element) {
-            m_first = next;
-        }
-        if (m_last == element) {
-            m_last = prev;
-        }
-        m_count--;
-    }
-
-    T m_first;
-    T m_last;
-    T m_end;
-    size_t m_count;
-};
-using Unk_JobChain = qChain<Job*, DefaultChainPolicy<Job*>>;
-PKMN_SIZE_ASSERT(Unk_JobChain, 0x28);
-
+// 0x71015d0280 (D2, another unit's), 0x71015d5010 (D0)
 template class qChain<Job*, DefaultChainPolicy<Job*>>;
 
 }  // namespace nex
 }  // namespace nn
 
-// What 0x71015cd070 keeps pointers to.
-struct Unk_15d50b0;
-
-// 0x71015d50b0: libc++'s slow path of push_back (a reallocation).
-template void std::vector<Unk_15d50b0*, nn::nex::MemAllocator<Unk_15d50b0*>>::__push_back_slow_path<
-    Unk_15d50b0* const&>(Unk_15d50b0* const& value);
+// 0x71015d50b0: libc++'s slow path of push_back (a reallocation), as Scheduler's 0x71015cd070 uses it.
+template void std::vector<nn::nex::Job*, nn::nex::MemAllocator<nn::nex::Job*>>::__push_back_slow_path<
+    nn::nex::Job* const&>(nn::nex::Job* const& value);
 
 namespace nn {
 namespace nex {

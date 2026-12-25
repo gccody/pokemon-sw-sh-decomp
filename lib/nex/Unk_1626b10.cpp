@@ -13,7 +13,7 @@ struct Unk_1626b10_Self {
     u8 _0[0x50];
     u8 field_50[0x168];
     nn::nex::CriticalSection field_1b8;
-    u8 _1c0[0x60];
+    u8 _200[0x20];
     void* field_220;  // the form's first part
     void* field_228;  // and the last one
     u8 _230[8];
