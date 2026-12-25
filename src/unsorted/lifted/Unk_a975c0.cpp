@@ -102,7 +102,8 @@ void Unk_a9cb40(void*, void*);
 void Unk_a9c4c0(void*, void*);
 void Unk_a9d070(void*, void*);
 u32 Unk_1353ec0(u64, u32);
-void Unk_ab2a90(void*, u32, u32, bool);
+struct Unk_ab2a90_Self;
+void Unk_ab2a90(Unk_ab2a90_Self*, u32, u32, bool);
 void Unk_1354050(u64, u32, u32);
 void Unk_ab2040_call(Unk_ab2040*, u32);
 void Unk_ab18f0(void*, bool);
@@ -163,7 +164,7 @@ void Unk_aa2ca0(void* a0, u32 a1, u32 a2, bool a3) {
     bool v2;
     if (self->field_614 == a1) {
         u32 v1 = Unk_1353ec0(reinterpret_cast<u64>(p1.m_ptr), v0) - 1;
-        Unk_ab2a90(self->field_5f0, 1, a2, false);
+        Unk_ab2a90(reinterpret_cast<Unk_ab2a90_Self*>(self->field_5f0), 1, a2, false);
         Unk_1354050(reinterpret_cast<u64>(p1.m_ptr), v0, a2);
         if (v1 > a2) {
             Unk_ab2040_call(static_cast<Unk_ab2040*>(self->field_5f0), a2);

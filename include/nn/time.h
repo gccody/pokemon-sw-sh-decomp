@@ -53,5 +53,10 @@ public:
     static Result GetCurrentTime(PosixTime* outValue) noexcept;
 };
 
+class StandardNetworkSystemClock {
+public:
+    static Result GetCurrentTime(PosixTime* outValue) noexcept;
+};
+
 }  // namespace time
 }  // namespace nn

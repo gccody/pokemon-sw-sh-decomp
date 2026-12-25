@@ -343,3 +343,15 @@ bool Unk_b806a0(void* a0) {
     } while (v1 != 0x40);
     return v2;
 }
+struct Unk_b7bdc0_Self;
+void Unk_b7bdc0(Unk_b7bdc0_Self*, void*);
+
+// 0x7100b7bb40
+void Unk_b7bb40(void* a0, void* a1, void* a2, void* a3) {
+    void** p1_ = static_cast<void**>(a1);
+    {
+        Unk_239a418_Ref<void> l0((*p1_));
+        Unk_b7bbd0(a0, &l0, a2);
+    }
+    Unk_b7bdc0(static_cast<Unk_b7bdc0_Self*>(a0), a3);
+}
