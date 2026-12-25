@@ -1,17 +1,22 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_770cd0;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -49,7 +54,10 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 template <class A>
 struct Unk_Deleter {
     Unk_Deleter& operator=(const Unk_Deleter& other) {
@@ -142,7 +150,11 @@ u32 Unk_771ff0(void*);
 u32 Unk_774690(void*);
 bool Unk_76bc00(u32, u32);
 void Unk_777d30(void*, bool);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -195,7 +207,8 @@ Unk_23a7938::Unk_23a7938(void* a0, void* a1) : Unk_236d378() {
             l0.field_8.field_0->vf3(v2, l0.field_8.field_8, l0.field_8.field_10);
         }
     } else {
-        *reinterpret_cast<Unk_Block<0x18>*>(&field_60.field_0) = *reinterpret_cast<Unk_Block<0x18>*>(&l0.field_8.field_0);
+        *reinterpret_cast<Unk_Block<0x18>*>(&field_60.field_0) =
+            *reinterpret_cast<Unk_Block<0x18>*>(&l0.field_8.field_0);
         l0.field_0 = 0;
     }
     void* r0 = p1_->vf2(0x20, 8);

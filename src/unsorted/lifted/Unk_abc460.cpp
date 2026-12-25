@@ -130,70 +130,70 @@ void Unk_abc460(Unk_abc650* a0, u32 a1) {
     Unk_abc460_Self_a0* p3;
     Unk_abc460_Self_a8* p5;
     switch (a1) {
-    case 0: {
-        Unk_abc460_Self_98* p1 = self->field_98;
-        self->field_98 = nullptr;
-        if (p1 != nullptr) {
-            reinterpret_cast<Unk_abc460_Self_98_48*>(&p1->field_48)->vf3();
+        case 0: {
+            Unk_abc460_Self_98* p1 = self->field_98;
+            self->field_98 = nullptr;
+            if (p1 != nullptr) {
+                reinterpret_cast<Unk_abc460_Self_98_48*>(&p1->field_48)->vf3();
+            }
+            Unk_abc460_Self_a0* p2 = self->field_a0;
+            self->field_a0 = nullptr;
+            p3 = p2;
+            if (p3 != nullptr) {
+                reinterpret_cast<Unk_abc460_Self_a0_48*>(&p3->field_48)->vf3();
+            }
+            Unk_abc460_Self_a8* p4 = self->field_a8;
+            self->field_a8 = nullptr;
+            p5 = p4;
+            break;
         }
-        Unk_abc460_Self_a0* p2 = self->field_a0;
-        self->field_a0 = nullptr;
-        p3 = p2;
-        if (p3 != nullptr) {
-            reinterpret_cast<Unk_abc460_Self_a0_48*>(&p3->field_48)->vf3();
+        case 1: {
+            Unk_abc460_Part(self, p0, l0);
+            Unk_abc460_Self_a0* p7 = self->field_a0;
+            self->field_a0 = nullptr;
+            p3 = p7;
+            if (p3 != nullptr) {
+                reinterpret_cast<Unk_abc460_Self_a0_48*>(&p3->field_48)->vf3();
+            }
+            Unk_abc460_Self_a8* p8 = self->field_a8;
+            self->field_a8 = nullptr;
+            p5 = p8;
+            break;
         }
-        Unk_abc460_Self_a8* p4 = self->field_a8;
-        self->field_a8 = nullptr;
-        p5 = p4;
-        break;
-    }
-    case 1: {
-        Unk_abc460_Part(self, p0, l0);
-        Unk_abc460_Self_a0* p7 = self->field_a0;
-        self->field_a0 = nullptr;
-        p3 = p7;
-        if (p3 != nullptr) {
-            reinterpret_cast<Unk_abc460_Self_a0_48*>(&p3->field_48)->vf3();
+        default: {
+            p5 = nullptr;
+            break;
         }
-        Unk_abc460_Self_a8* p8 = self->field_a8;
-        self->field_a8 = nullptr;
-        p5 = p8;
-        break;
-    }
-    default: {
-        p5 = nullptr;
-        break;
-    }
-    case 2: {
-        Unk_abc460_Self_98* p9 = self->field_98;
-        self->field_98 = nullptr;
-        if (p9 != nullptr) {
-            reinterpret_cast<Unk_abc460_Self_98_48*>(&p9->field_48)->vf3();
+        case 2: {
+            Unk_abc460_Self_98* p9 = self->field_98;
+            self->field_98 = nullptr;
+            if (p9 != nullptr) {
+                reinterpret_cast<Unk_abc460_Self_98_48*>(&p9->field_48)->vf3();
+            }
+            Unk_abc460_Part1(self, p0, l0);
+            p3 = nullptr;
+            if (p3 != nullptr) {
+                reinterpret_cast<Unk_abc460_Self_a0_48*>(&p3->field_48)->vf3();
+            }
+            Unk_abc460_Self_a8* p11 = self->field_a8;
+            self->field_a8 = nullptr;
+            p5 = p11;
+            break;
         }
-        Unk_abc460_Part1(self, p0, l0);
-        p3 = nullptr;
-        if (p3 != nullptr) {
-            reinterpret_cast<Unk_abc460_Self_a0_48*>(&p3->field_48)->vf3();
+        case 3: {
+            Unk_abc460_Self_98* p12 = self->field_98;
+            self->field_98 = nullptr;
+            if (p12 != nullptr) {
+                reinterpret_cast<Unk_abc460_Self_98_48*>(&p12->field_48)->vf3();
+            }
+            Unk_abc460_Self_a0* p13 = self->field_a0;
+            self->field_a0 = nullptr;
+            if (p13 != nullptr) {
+                reinterpret_cast<Unk_abc460_Self_a0_48*>(&p13->field_48)->vf3();
+            }
+            Unk_abc460_Part2(self, p0, l0);
+            return;
         }
-        Unk_abc460_Self_a8* p11 = self->field_a8;
-        self->field_a8 = nullptr;
-        p5 = p11;
-        break;
-    }
-    case 3: {
-        Unk_abc460_Self_98* p12 = self->field_98;
-        self->field_98 = nullptr;
-        if (p12 != nullptr) {
-            reinterpret_cast<Unk_abc460_Self_98_48*>(&p12->field_48)->vf3();
-        }
-        Unk_abc460_Self_a0* p13 = self->field_a0;
-        self->field_a0 = nullptr;
-        if (p13 != nullptr) {
-            reinterpret_cast<Unk_abc460_Self_a0_48*>(&p13->field_48)->vf3();
-        }
-        Unk_abc460_Part2(self, p0, l0);
-        return;
-    }
     }
     if (p5 == nullptr) {
         return;

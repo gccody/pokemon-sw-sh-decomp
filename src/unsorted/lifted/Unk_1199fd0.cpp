@@ -1,10 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include "gflib3/Unk_VectorMath.h"
 #include <arm_neon.h>
+#include <types.h>
 #include <new>
+#include "gflib3/Unk_VectorMath.h"
 
 struct Unk_1139f10_Self;
 struct Unk_1165dc0;
@@ -15,7 +15,8 @@ struct Unk_119ba10_arg1;
 struct Unk_119ba20;
 struct Unk_119ba20_arg1;
 struct Unk_241b640;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -76,7 +77,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -175,7 +177,10 @@ u64 Unk_1165dc0_get(const Unk_1165dc0*);
 u64 Unk_1167c40_getField60(const Unk_1167c40*);
 template <class T0>
 inline void Unk_1199fd0_Part(T0& p0) {
-    Unk_1167780(p0->field_58, p0->field_60, Unk_Temporary(Unk_23d4470_Callable(&Unk_119b9f0, &Unk_119ba00_update, &Unk_119ba10_set, &Unk_119ba20_set, Unk_Captures<u32>{0})));
+    Unk_1167780(
+        p0->field_58, p0->field_60,
+        Unk_Temporary(Unk_23d4470_Callable(&Unk_119b9f0, &Unk_119ba00_update, &Unk_119ba10_set,
+                                           &Unk_119ba20_set, Unk_Captures<u32>{0})));
 }
 
 // 0x7101199fd0
@@ -183,7 +188,8 @@ Unk_1199fd0_Return Unk_1199fd0(void* a0) {
     Unk_1199fd0_Self* self = static_cast<Unk_1199fd0_Self*>(a0);
     Unk_11611d0(reinterpret_cast<u64>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))), true);
     Unk_1199fd0_Localb0 l1;
-    Unk_239a418_Ref<Unk_1199fd0_Localb8_0> l0 = Unk_113a4d0(static_cast<const Unk_1139f10_Self*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))));
+    Unk_239a418_Ref<Unk_1199fd0_Localb8_0> l0 = Unk_113a4d0(
+        static_cast<const Unk_1139f10_Self*>(Unk_1197110(reinterpret_cast<Unk_241b640*>(self))));
     Unk_1199fd0_Localb8_0* p0 = l0.m_ptr;
     if (p0 != nullptr) {
         Unk_1199fd0_Part(p0);
@@ -196,8 +202,12 @@ Unk_1199fd0_Return Unk_1199fd0(void* a0) {
         float32x4_t l3;
         Unk_1166030(&l2, &l3, &l1);
         float32x4_t v2 = Unk_Normalize(Unk_Cross(l3 - l2, float32x4_t{0.0f, 1.0f, 0.0f, 0.0f}));
-        f32 v3 = static_cast<f32>(Unk_1165dc0_get(reinterpret_cast<const Unk_1165dc0*>(l0.m_ptr)) - 1) * 1.5e+02f;
-        f32 v4 = static_cast<f32>(Unk_1167c40_getField60(reinterpret_cast<const Unk_1167c40*>(l0.m_ptr))) * 1.5e+02f;
+        f32 v3 =
+            static_cast<f32>(Unk_1165dc0_get(reinterpret_cast<const Unk_1165dc0*>(l0.m_ptr)) - 1) *
+            1.5e+02f;
+        f32 v4 = static_cast<f32>(
+                     Unk_1167c40_getField60(reinterpret_cast<const Unk_1167c40*>(l0.m_ptr))) *
+                 1.5e+02f;
         float32x4_t v5 = v2 * vdupq_n_f32(v4 + v4 - v3);
         self->field_b0 = l2 + v5;
         float32x4_t v6 = l3;

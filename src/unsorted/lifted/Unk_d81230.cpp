@@ -1,14 +1,15 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_13bd600_Vector;
 struct Unk_239a418_Allocator;
 struct Unk_239a498;
 struct Unk_23ea168;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -77,7 +78,8 @@ struct Unk_d81230_S1 {
 PKMN_OFFSET_ASSERT(Unk_d81230_S1, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_d81230_S1, field_c0, 0xc0);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_d81230_Local60_0_48 {
     virtual void vf0();
@@ -150,7 +152,8 @@ struct Unk_d81230_S0 {
     float32x4_t field_b0;
 };
 PKMN_OFFSET_ASSERT(Unk_d81230_S0, field_b0, 0xb0);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 f32 Unk_990590(f32, f32);
 float32x4_t Unk_9733f0(const Unk_13bd600_Vector&);
 bool Unk_d42e80_call(void*);
@@ -193,7 +196,9 @@ void Unk_d81230(void* a0, void* a1, void* a2) {
         float32x4_t v3 = p5->field_b0;
         p5->field_b0 = v3 - v1;
         p5->field_c0 = 1;
-        v4 = vgetq_lane_f32(Unk_9733f0(*reinterpret_cast<Unk_13bd600_Vector*>(reinterpret_cast<u8*>(p5) + 0xa0)), 1);
+        v4 = vgetq_lane_f32(
+            Unk_9733f0(*reinterpret_cast<Unk_13bd600_Vector*>(reinterpret_cast<u8*>(p5) + 0xa0)),
+            1);
         v5 = v3;
     } else {
         v4 = r0;
@@ -202,8 +207,10 @@ void Unk_d81230(void* a0, void* a1, void* a2) {
     f32 v7;
     u32 v8;
     float32x4_t v9;
-    if (self->field_138 == 6 && Unk_d42e80_call(reinterpret_cast<void*>(reinterpret_cast<u8*>(p4) - 0x50))) {
-        float32x4_t v6 = reinterpret_cast<Unk_d81230_S2*>(reinterpret_cast<u8*>(p4) - 0x50)->field_b0;
+    if (self->field_138 == 6 &&
+        Unk_d42e80_call(reinterpret_cast<void*>(reinterpret_cast<u8*>(p4) - 0x50))) {
+        float32x4_t v6 =
+            reinterpret_cast<Unk_d81230_S2*>(reinterpret_cast<u8*>(p4) - 0x50)->field_b0;
         v7 = 0.0f;
         v8 = 2;
         v9 = v6;
@@ -216,7 +223,8 @@ void Unk_d81230(void* a0, void* a1, void* a2) {
     u32 v12;
     float32x4_t v13;
     if (*p2_ == 0 && self->field_138 == 4) {
-        float32x4_t v10 = reinterpret_cast<Unk_d81230_S3*>(reinterpret_cast<u8*>(p4) - 0x50)->field_b0;
+        float32x4_t v10 =
+            reinterpret_cast<Unk_d81230_S3*>(reinterpret_cast<u8*>(p4) - 0x50)->field_b0;
         v11 = 0.0f;
         v12 = 2;
         v13 = v10;

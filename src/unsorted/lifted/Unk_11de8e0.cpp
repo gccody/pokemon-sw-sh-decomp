@@ -5,11 +5,14 @@
 
 struct Unk_112e3d0;
 struct Unk_27771c8;
-template <typename> struct Unk_59bee0_Tag;
+template <typename>
+struct Unk_59bee0_Tag;
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -78,7 +81,8 @@ struct Unk_11de8e0_S1 {
     u64 _0[0x1];
 };
 void Unk_112e3e0(void*, bool);
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void* Unk_11c9710(void*, void*);
 bool Unk_112e3d0_getField75(const Unk_112e3d0*);
 
@@ -91,8 +95,11 @@ void Unk_11de8e0(void* a0) {
     Unk_11de8e0_S1 l1;
     u64 l2;
     if (p1 != nullptr) {
-        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p1), *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)), false);
-        void* r0 = Unk_11c9710(reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
+        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p1),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)),
+                    false);
+        void* r0 = Unk_11c9710(
+            reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
         if (self->field_3c0 == 0 && Unk_112e3d0_getField75(static_cast<const Unk_112e3d0*>(r0))) {
             Unk_112e3e0(r0, false);
             u64 v0 = self->field_520;
@@ -104,8 +111,11 @@ void Unk_11de8e0(void* a0) {
     }
     void* p2 = self->field_448;
     if (p2 != nullptr) {
-        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p2), *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)), false);
-        void* r1 = Unk_11c9710(reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
+        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p2),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)),
+                    false);
+        void* r1 = Unk_11c9710(
+            reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
         if (self->field_3c0 == 1 && Unk_112e3d0_getField75(static_cast<const Unk_112e3d0*>(r1))) {
             Unk_112e3e0(r1, false);
             u64 v1 = self->field_520;
@@ -117,8 +127,11 @@ void Unk_11de8e0(void* a0) {
     }
     void* p3 = self->field_450;
     if (p3 != nullptr) {
-        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p3), *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)), false);
-        void* r2 = Unk_11c9710(reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
+        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p3),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)),
+                    false);
+        void* r2 = Unk_11c9710(
+            reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
         if (self->field_3c0 == 2 && Unk_112e3d0_getField75(static_cast<const Unk_112e3d0*>(r2))) {
             Unk_112e3e0(r2, false);
             u64 v2 = self->field_520;
@@ -130,8 +143,11 @@ void Unk_11de8e0(void* a0) {
     }
     void* p4 = self->field_458;
     if (p4 != nullptr) {
-        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p4), *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)), false);
-        void* r3 = Unk_11c9710(reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
+        Unk_112e3e0(Unk_59bee0<Unk_2420fb0>(static_cast<Unk_27771c8*>(p4),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_2420fb0>*>(&l0)),
+                    false);
+        void* r3 = Unk_11c9710(
+            reinterpret_cast<Unk_ItemsAt<void*, 0x440>*>(self)->Unk_At(self->field_3c0), &l1);
         if (self->field_3c0 == 3 && Unk_112e3d0_getField75(static_cast<const Unk_112e3d0*>(r3))) {
             Unk_112e3e0(r3, false);
             u64 v3 = self->field_520;

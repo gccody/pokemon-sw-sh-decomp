@@ -1,27 +1,59 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_13a2bb0;
-template <typename> struct Unk_2771620_Allocator;
-namespace std { inline namespace __1 { template <typename> struct equal_to; } }
-namespace std { inline namespace __1 { template <typename> struct hash; } }
-namespace std { inline namespace __1 { template <typename, typename> struct pair; } }
-namespace std { inline namespace __1 { template <typename, typename, typename, typename, typename> struct unordered_map; } }
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <typename>
+struct equal_to;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename>
+struct hash;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct pair;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename, typename, typename, typename>
+struct unordered_map;
+}
+}  // namespace std
 struct Unk_13a2370_Table;
 struct Unk_13a2370_Table_4;
 struct Unk_13a2370_Table_4 : flatbuffers::Table {
     u64 field_4() const { return GetField<u64>(4, 0); }
-    const flatbuffers::Vector<u8>* field_6() const { return GetPointer<const flatbuffers::Vector<u8>*>(6); }
-    const flatbuffers::Vector<u8>* field_8() const { return GetPointer<const flatbuffers::Vector<u8>*>(8); }
+    const flatbuffers::Vector<u8>* field_6() const {
+        return GetPointer<const flatbuffers::Vector<u8>*>(6);
+    }
+    const flatbuffers::Vector<u8>* field_8() const {
+        return GetPointer<const flatbuffers::Vector<u8>*>(8);
+    }
 };
 struct Unk_13a2370_Table : flatbuffers::Table {
-    const flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>* field_4() const { return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>*>(4); }
+    const flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>*>(4);
+    }
 };
 struct Unk_13a25b0_Result;
-template <> struct std::__1::unordered_map<u64, Unk_13a2bb0, std::__1::hash<u64>, std::__1::equal_to<u64>, Unk_2771620_Allocator<std::__1::pair<const u64, Unk_13a2bb0>>> {
+template <>
+struct std::__1::unordered_map<u64,
+                               Unk_13a2bb0,
+                               std::__1::hash<u64>,
+                               std::__1::equal_to<u64>,
+                               Unk_2771620_Allocator<std::__1::pair<const u64, Unk_13a2bb0>>> {
     Unk_13a25b0_Result* operator[](u64&&);
 };
 struct Unk_13a25b0_Result_18;
@@ -100,8 +132,10 @@ void Unk_13a2370(void* a0) {
     if (p0 != nullptr) {
         Unk_13a2370_Self_60_8* p1 = p0->field_8;
         if (p1 != nullptr && p1->field_170 != 0) {
-            const flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>* p2 = flatbuffers::GetRoot<Unk_13a2370_Table>(p1->field_190)->field_4();
-            flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>::const_iterator v0 = p2->begin();
+            const flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>* p2 =
+                flatbuffers::GetRoot<Unk_13a2370_Table>(p1->field_190)->field_4();
+            flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>::const_iterator v0 =
+                p2->begin();
             flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>::const_iterator v1 = v0;
             while (v1 != p2->end()) {
                 const Unk_13a2370_Table_4* p3 = *v1;
@@ -147,7 +181,10 @@ void Unk_13a2370(void* a0) {
                 }
                 u64 l0;
                 l0 = p3->field_4();
-                Unk_13a25b0_Result* r2 = reinterpret_cast<std::__1::unordered_map<u64, Unk_13a2bb0, std::__1::hash<u64>, std::__1::equal_to<u64>, Unk_2771620_Allocator<std::__1::pair<const u64, Unk_13a2bb0>>>*>(self->field_80)->operator[](static_cast<u64&&>(l0));
+                Unk_13a25b0_Result* r2 = reinterpret_cast<std::__1::unordered_map<
+                    u64, Unk_13a2bb0, std::__1::hash<u64>, std::__1::equal_to<u64>,
+                    Unk_2771620_Allocator<std::__1::pair<const u64, Unk_13a2bb0>>>*>(self->field_80)
+                                             ->operator[](static_cast<u64&&>(l0));
                 r2->field_0 = v7;
                 r2->field_8 = p5;
                 r2->field_10 = r0;
@@ -164,7 +201,8 @@ void Unk_13a2370(void* a0) {
                 if (p11 != nullptr) {
                     reinterpret_cast<Unk_13a25b0_Result_38_48*>(&p11->field_48)->vf3();
                 }
-                flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>::const_iterator v14 = v1 + 1;
+                flatbuffers::Vector<flatbuffers::Offset<Unk_13a2370_Table_4>>::const_iterator v14 =
+                    v1 + 1;
                 v1 = v14;
             }
         }

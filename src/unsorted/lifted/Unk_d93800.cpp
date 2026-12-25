@@ -5,7 +5,8 @@
 #include <new>
 
 struct Unk_5cfaf0_Name;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -142,89 +143,89 @@ void Unk_d93800(void* a0, void* a1) {
     Unk_d93800_Self* self = static_cast<Unk_d93800_Self*>(a0);
     u32 v0;
     switch (self->field_98) {
-    case 3: {
-        void* p0 = &self->field_170;
-        self->field_170 = 0;
-        self->field_18c = static_cast<u32>(-1);
-        Unk_7bc650(a1, p0);
-        v0 = 3;
-        self->field_9c = v0;
-        break;
-    }
-    case 4: {
-        Unk_12c90f0(a1);
-        v0 = 4;
-        self->field_9c = v0;
-        break;
-    }
-    case 5: {
-        self->field_168->field_54 = 2;
-        self->field_168->field_58 = 1;
-        Unk_13441d0(a1, Unk_ByValue(Unk_239a418_Ref<Unk_d93800_Self_168>(self->field_168)));
-        v0 = 5;
-        self->field_9c = v0;
-        break;
-    }
-    case 6: {
-        v0 = 6;
-        self->field_9c = v0;
-        break;
-    }
-    case 7: {
-        Unk_f5a860(a1);
-        v0 = 7;
-        self->field_9c = v0;
-        break;
-    }
-    case 8:
-        if (Unk_27e0708->field_47 != 0) {
-            Unk_b2b110(a1);
-        } else {
-            Unk_d7c910(Unk_24ba560->field_68);
+        case 3: {
+            void* p0 = &self->field_170;
+            self->field_170 = 0;
+            self->field_18c = static_cast<u32>(-1);
+            Unk_7bc650(a1, p0);
+            v0 = 3;
+            self->field_9c = v0;
+            break;
         }
-        self->field_9c = 8;
-        {
-            Unk_d93800_Locale0_ l0 = (&Unk_23ee240)->Unk_5cfad0();
-            Unk_1502120(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
-            Unk_d93800_Locale0__18* p1 = l0.field_18;
-            if (p1 == nullptr) {
-                break;
+        case 4: {
+            Unk_12c90f0(a1);
+            v0 = 4;
+            self->field_9c = v0;
+            break;
+        }
+        case 5: {
+            self->field_168->field_54 = 2;
+            self->field_168->field_58 = 1;
+            Unk_13441d0(a1, Unk_ByValue(Unk_239a418_Ref<Unk_d93800_Self_168>(self->field_168)));
+            v0 = 5;
+            self->field_9c = v0;
+            break;
+        }
+        case 6: {
+            v0 = 6;
+            self->field_9c = v0;
+            break;
+        }
+        case 7: {
+            Unk_f5a860(a1);
+            v0 = 7;
+            self->field_9c = v0;
+            break;
+        }
+        case 8:
+            if (Unk_27e0708->field_47 != 0) {
+                Unk_b2b110(a1);
+            } else {
+                Unk_d7c910(Unk_24ba560->field_68);
             }
-            reinterpret_cast<Unk_d93800_Locale0__18_48*>(&p1->field_48)->vf3();
-            l0.field_18 = nullptr;
+            self->field_9c = 8;
+            {
+                Unk_d93800_Locale0_ l0 = (&Unk_23ee240)->Unk_5cfad0();
+                Unk_1502120(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
+                Unk_d93800_Locale0__18* p1 = l0.field_18;
+                if (p1 == nullptr) {
+                    break;
+                }
+                reinterpret_cast<Unk_d93800_Locale0__18_48*>(&p1->field_48)->vf3();
+                l0.field_18 = nullptr;
+            }
+            break;
+        case 9: {
+            Unk_144a090(a1, reinterpret_cast<u64>(self->field_c0));
+            v0 = 9;
+            self->field_9c = v0;
+            break;
         }
-        break;
-    case 9: {
-        Unk_144a090(a1, reinterpret_cast<u64>(self->field_c0));
-        v0 = 9;
-        self->field_9c = v0;
-        break;
-    }
-    case 0xa: {
-        Unk_d93800_Locale0 l1;
-        l1.field_0 = false;
-        l1.field_4 = 0;
-        new (reinterpret_cast<Unk_c60e50*>(l1.field_10)) Unk_c60e50();
-        memcpy(self->field_270, reinterpret_cast<const void*>(&l1), 0xa0);
-        Unk_151a7d0(a1, reinterpret_cast<u64>(self->field_270), true);
-        v0 = 0xa;
-        self->field_9c = v0;
-        break;
-    }
-    case 0xb: {
-        Unk_1460c50(a1);
-        v0 = 0xb;
-        self->field_9c = v0;
-        break;
-    }
-    case 0xc: {
-        Unk_140c790(a1);
-        v0 = 0xc;
-        self->field_9c = v0;
-        break;
-    }
-    case 0xd:
-        Unk_150f460(a1);
-        return;
+        case 0xa: {
+            Unk_d93800_Locale0 l1;
+            l1.field_0 = false;
+            l1.field_4 = 0;
+            new (reinterpret_cast<Unk_c60e50*>(l1.field_10)) Unk_c60e50();
+            memcpy(self->field_270, reinterpret_cast<const void*>(&l1), 0xa0);
+            Unk_151a7d0(a1, reinterpret_cast<u64>(self->field_270), true);
+            v0 = 0xa;
+            self->field_9c = v0;
+            break;
+        }
+        case 0xb: {
+            Unk_1460c50(a1);
+            v0 = 0xb;
+            self->field_9c = v0;
+            break;
+        }
+        case 0xc: {
+            Unk_140c790(a1);
+            v0 = 0xc;
+            self->field_9c = v0;
+            break;
+        }
+        case 0xd:
+            Unk_150f460(a1);
+            return;
     }
 }

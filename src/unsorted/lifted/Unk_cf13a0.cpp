@@ -145,7 +145,8 @@ void Unk_cf13a0(void* a0, f32 a1, f32 a2, u32 a3, u32 a4) {
                     l0.field_8 = "eye_move_u";
                     l0.field_10 = 0xa;
                     l0.field_18 = nullptr;
-                    u64 r1 = Unk_59b100_call(static_cast<const Unk_59b100*>(p3), reinterpret_cast<u64>(&l0));
+                    u64 r1 = Unk_59b100_call(static_cast<const Unk_59b100*>(p3),
+                                             reinterpret_cast<u64>(&l0));
                     Unk_cf13a0_Local70_18* p4 = l0.field_18;
                     if (p4 != nullptr) {
                         reinterpret_cast<Unk_cf13a0_Local70_18_48*>(&p4->field_48)->vf3();

@@ -1,11 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <flatbuffers/flatbuffers.h>
-#include <new>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_239a418;
 struct Unk_239a418_Type {
@@ -83,10 +82,15 @@ struct Unk_c9f140_Table_10_4 : flatbuffers::Table {
     const flatbuffers::String* field_4() const { return GetPointer<const flatbuffers::String*>(4); }
 };
 struct Unk_c9f140_Table_10 : flatbuffers::Table {
-    const flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>* field_4() const { return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>*>(4); }
+    const flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>*>(
+            4);
+    }
 };
 struct Unk_c9f140_Table : flatbuffers::Table {
-    const Unk_c9f140_Table_10* field_10() const { return GetPointer<const Unk_c9f140_Table_10*>(16); }
+    const Unk_c9f140_Table_10* field_10() const {
+        return GetPointer<const Unk_c9f140_Table_10*>(16);
+    }
 };
 struct Unk_c9f140_Self_70_408_0_60 {
     virtual Unk_239a418_Type* vf0();
@@ -163,7 +167,8 @@ bool Unk_c9f140(void* a0, void* a1) {
         Unk_c9f140_Self_70_408_0* p2 = *p1;
         if (p2 != nullptr) {
             Unk_c9f140_Self_70_408_0_60* p3 = p2->field_60;
-            if (p3 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p3->vf0()), static_cast<Unk_239a418_Type*>(Unk_b4a5e0()))) {
+            if (p3 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p3->vf0()),
+                                             static_cast<Unk_239a418_Type*>(Unk_b4a5e0()))) {
                 p4 = nullptr;
             } else {
                 p4 = reinterpret_cast<void*>(reinterpret_cast<u64>(p3) - 0x50);
@@ -192,8 +197,10 @@ bool Unk_c9f140(void* a0, void* a1) {
     if (p7 != nullptr && p7 != nullptr) {
         const flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>* p8 = p7->field_4();
         u64 v0 = *p1_;
-        flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>::const_iterator v1 = p8->begin();
-        flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>::const_iterator v2 = p8->end();
+        flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>::const_iterator v1 =
+            p8->begin();
+        flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>::const_iterator v2 =
+            p8->end();
         flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>::const_iterator v3 = v1;
         for (;;) {
             if (v3 == v2) {
@@ -205,7 +212,8 @@ bool Unk_c9f140(void* a0, void* a1) {
                 v4 = true;
                 break;
             }
-            flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>::const_iterator v5 = v3 + 1;
+            flatbuffers::Vector<flatbuffers::Offset<Unk_c9f140_Table_10_4>>::const_iterator v5 =
+                v3 + 1;
             v3 = v5;
         }
     } else {

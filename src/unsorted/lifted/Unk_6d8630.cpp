@@ -77,7 +77,7 @@ u64 Unk_6d8630(void* a0, const u64& a1) {
         } else {
             v3 = v1;
         }
-        label0:;
+    label0:;
         p0 = self->field_0;
         p1 = reinterpret_cast<Unk_6d8630_Self_60**>(static_cast<u64*>(p0)[v3]);
         if (p1 == nullptr) {
@@ -160,7 +160,7 @@ u64 Unk_6d8630(void* a0, const u64& a1) {
                 v9 = v8 & v0 - 1;
             }
             if (v9 == v7) {
-                label1:;
+            label1:;
                 p11 = p4->field_0;
                 if (p11 != nullptr) {
                     v10 = p11->field_8;

@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_115ba20;
 struct Unk_11f65b0_Bound;
@@ -10,7 +10,8 @@ struct Unk_11f65e0;
 struct Unk_11f6600;
 struct Unk_ea3d20;
 struct Unk_ea5dd0;
-template <typename> struct Unk_59bee0_Tag;
+template <typename>
+struct Unk_59bee0_Tag;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -107,16 +108,17 @@ struct Unk_27771d8 {
 };
 struct Unk_27771c8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
+        return &type;
+    }
 };
 void* Unk_ea3d20_getField160Ptr(Unk_ea3d20*);
 void Unk_ea5dd0_call(const Unk_ea5dd0*, u64);
 Unk_11f2870_Local28 Unk_11f2be0();
 bool Unk_115ba20_getField3b0(const Unk_115ba20*);
 void Unk_112e3e0(void*, bool);
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_11daf60(void*);
 void Unk_11ddd40(void*, void*);
 void Unk_11f65b0_call(Unk_11f65b0_Bound*, u64);
@@ -139,9 +141,15 @@ void Unk_11f2870(void* a0) {
         l0.field_0 = nullptr;
     }
     if (r1) {
-        Unk_112e3e0(Unk_59bee0<Unk_2420468>(static_cast<Unk_27771c8*>(self->field_460), *reinterpret_cast<Unk_59bee0_Tag<Unk_2420468>*>(&l0)), true);
-        Unk_112e3e0(Unk_59bee0<Unk_2421a40>(static_cast<Unk_27771c8*>(self->field_468), *reinterpret_cast<Unk_59bee0_Tag<Unk_2421a40>*>(&l0)), true);
-        Unk_112e3e0(Unk_59bee0<Unk_24202e0>(static_cast<Unk_27771c8*>(self->field_468), *reinterpret_cast<Unk_59bee0_Tag<Unk_24202e0>*>(&l0)), true);
+        Unk_112e3e0(Unk_59bee0<Unk_2420468>(static_cast<Unk_27771c8*>(self->field_460),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_2420468>*>(&l0)),
+                    true);
+        Unk_112e3e0(Unk_59bee0<Unk_2421a40>(static_cast<Unk_27771c8*>(self->field_468),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_2421a40>*>(&l0)),
+                    true);
+        Unk_112e3e0(Unk_59bee0<Unk_24202e0>(static_cast<Unk_27771c8*>(self->field_468),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_24202e0>*>(&l0)),
+                    true);
         Unk_11f2870_Self_68* p1 = self->field_68;
         void* p3;
         if (p1 != nullptr) {
@@ -159,7 +167,8 @@ void Unk_11f2870(void* a0) {
         } else {
             p3 = nullptr;
         }
-        Unk_11daf60(Unk_59bee0<Unk_24214e0>(static_cast<Unk_27771c8*>(p3), *reinterpret_cast<Unk_59bee0_Tag<Unk_24214e0>*>(&l0)));
+        Unk_11daf60(Unk_59bee0<Unk_24214e0>(static_cast<Unk_27771c8*>(p3),
+                                            *reinterpret_cast<Unk_59bee0_Tag<Unk_24214e0>*>(&l0)));
     }
     Unk_11f2870_Local48 l1;
     l1.field_0 = 0x3d911cf069964b05;

@@ -157,21 +157,21 @@ bool Unk_12e7850(void* a0) {
     u32 v3 = p6->field_650;
     bool v4;
     switch (v3) {
-    case 2: {
-        v4 = true;
-        break;
-    }
-    case 3: {
-        Unk_12e7850_Self_80_5e8* p7 = p6->field_5e8;
-        if (p7->field_15 != 0 && !Unk_12d3d90(p7)) {
-            v4 = p6->field_5e8->field_0 != 1;
+        case 2: {
+            v4 = true;
             break;
         }
-    }
-    default: {
-        v4 = false;
-        break;
-    }
+        case 3: {
+            Unk_12e7850_Self_80_5e8* p7 = p6->field_5e8;
+            if (p7->field_15 != 0 && !Unk_12d3d90(p7)) {
+                v4 = p6->field_5e8->field_0 != 1;
+                break;
+            }
+        }
+        default: {
+            v4 = false;
+            break;
+        }
     }
     Unk_14e1a00(p6->field_630, v4);
     Unk_e80580(reinterpret_cast<u64>(self->field_88), 1, true);

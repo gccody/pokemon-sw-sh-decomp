@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -84,15 +85,15 @@ struct Unk_d665e0_Local28_0 {
 PKMN_OFFSET_ASSERT(Unk_d665e0_Local28_0, field_58, 0x58);
 struct Unk_27d93e8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(&Unk_239a418_RootType());
-    return &type;
-}
+        static Unk_239a418_Type type(&Unk_239a418_RootType());
+        return &type;
+    }
 };
 struct Unk_27d93d8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27d93e8::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27d93e8::Unk_GetType());
+        return &type;
+    }
 };
 bool Unk_c44310(u64, u32);
 Unk_239a418_Ref<Unk_d665e0_Local28_0> Unk_c443f0(u64, u32);
@@ -105,42 +106,43 @@ void Unk_d665e0(void* a0) {
     Unk_d665e0_Self* self = static_cast<Unk_d665e0_Self*>(a0);
     u32 v0 = self->field_1a0;
     switch (v0) {
-    case 0:
-        if (!Unk_c44310(Unk_24ba638, 0)) {
-            break;
-        }
-        ++self->field_1a0;
-    case 1:
-        Unk_d665e0_S0* p1;
-        {
-            Unk_239a418_Ref<Unk_d665e0_Local28_0> l0 = Unk_c443f0(Unk_24ba638, 3);
-            Unk_d665e0_Local28_0_58* p0 = reinterpret_cast<Unk_d665e0_Local28_0_58*>(&l0.m_ptr->field_58);
-            void* r0 = p0->vf0();
-            if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_27d93d8::Unk_GetType())) {
-                p1 = nullptr;
-            } else {
-                p1 = reinterpret_cast<Unk_d665e0_S0*>(reinterpret_cast<u8*>(p0) - 0x58);
+        case 0:
+            if (!Unk_c44310(Unk_24ba638, 0)) {
+                break;
             }
-        }
-        if (p1 != nullptr) {
-            p1->field_5f0 = self->field_198;
-            if (self->field_180 != 0) {
-                p1->field_4b8 = 2;
-            } else {
-                if (p1->field_4b8 != 1) {
-                    p1->field_4b8 = 0;
+            ++self->field_1a0;
+        case 1:
+            Unk_d665e0_S0* p1;
+            {
+                Unk_239a418_Ref<Unk_d665e0_Local28_0> l0 = Unk_c443f0(Unk_24ba638, 3);
+                Unk_d665e0_Local28_0_58* p0 =
+                    reinterpret_cast<Unk_d665e0_Local28_0_58*>(&l0.m_ptr->field_58);
+                void* r0 = p0->vf0();
+                if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_27d93d8::Unk_GetType())) {
+                    p1 = nullptr;
+                } else {
+                    p1 = reinterpret_cast<Unk_d665e0_S0*>(reinterpret_cast<u8*>(p0) - 0x58);
                 }
             }
-        }
-        ++self->field_1a0;
-    case 2:
-        Unk_c44410(Unk_24ba638, 3, 1, 0, 0, 2, false, true);
-        ++self->field_1a0;
-    case 3:
-        if (!Unk_c44210(Unk_24ba638, 3)) {
+            if (p1 != nullptr) {
+                p1->field_5f0 = self->field_198;
+                if (self->field_180 != 0) {
+                    p1->field_4b8 = 2;
+                } else {
+                    if (p1->field_4b8 != 1) {
+                        p1->field_4b8 = 0;
+                    }
+                }
+            }
+            ++self->field_1a0;
+        case 2:
+            Unk_c44410(Unk_24ba638, 3, 1, 0, 0, 2, false, true);
+            ++self->field_1a0;
+        case 3:
+            if (!Unk_c44210(Unk_24ba638, 3)) {
+                break;
+            }
+            ++self->field_1a0;
             break;
-        }
-        ++self->field_1a0;
-        break;
     }
 }

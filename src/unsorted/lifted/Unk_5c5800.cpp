@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <flatbuffers/flatbuffers.h>
+#include <types.h>
 
 struct Unk_5c5800_Table;
 struct Unk_5c5800_Table : flatbuffers::Table {

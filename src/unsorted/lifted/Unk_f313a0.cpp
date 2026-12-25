@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_239a418;
 struct Unk_67be60;
@@ -269,10 +269,12 @@ void Unk_f313a0(void* a0) {
         p2 = nullptr;
     }
     p2->field_d0 = 1;
-    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), reinterpret_cast<u64*>(&l0), static_cast<Unk_239a418*>(p2->field_d8));
+    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), reinterpret_cast<u64*>(&l0),
+               static_cast<Unk_239a418*>(p2->field_d8));
     void* p3 = &l0.field_8;
     p2->field_98 = p2->field_d8;
-    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), static_cast<u64*>(p3), static_cast<Unk_239a418*>(p2->field_e0));
+    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), static_cast<u64*>(p3),
+               static_cast<Unk_239a418*>(p2->field_e0));
     void* p4 = p2->field_e0;
     memset(p2->field_a8, 0, 0x28);
     p2->field_a0 = p4;
@@ -294,7 +296,8 @@ void Unk_f313a0(void* a0) {
     } else {
         p7 = nullptr;
     }
-    Unk_239a418_Ref<Unk_f313a0_Local38_0> p8(reinterpret_cast<const Unk_239a418_Ref<Unk_f313a0_Local38_0>&>(p7->field_78));
+    Unk_239a418_Ref<Unk_f313a0_Local38_0> p8(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_f313a0_Local38_0>&>(p7->field_78));
     Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p8.m_ptr), reinterpret_cast<u64>(&Unk_1f1ebc4));
     void* p9 = p7->field_70;
     Unk_f313a0_Local38_0* p10 = p7->field_78;
@@ -346,10 +349,12 @@ void Unk_f31e80(void* a0) {
         p2 = nullptr;
     }
     p2->field_d0 = 1;
-    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), reinterpret_cast<u64*>(&l0), static_cast<Unk_239a418*>(p2->field_d8));
+    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), reinterpret_cast<u64*>(&l0),
+               static_cast<Unk_239a418*>(p2->field_d8));
     void* p3 = &l0.field_8;
     p2->field_98 = p2->field_d8;
-    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), static_cast<u64*>(p3), static_cast<Unk_239a418*>(p2->field_e0));
+    Unk_67d450(static_cast<Unk_239a418*>(p2->field_110), static_cast<u64*>(p3),
+               static_cast<Unk_239a418*>(p2->field_e0));
     void* p4 = p2->field_e0;
     memset(p2->field_a8, 0, 0x28);
     p2->field_a0 = p4;
@@ -371,7 +376,8 @@ void Unk_f31e80(void* a0) {
     } else {
         p7 = nullptr;
     }
-    Unk_239a418_Ref<Unk_f31e80_Local38_0> p8(reinterpret_cast<const Unk_239a418_Ref<Unk_f31e80_Local38_0>&>(p7->field_78));
+    Unk_239a418_Ref<Unk_f31e80_Local38_0> p8(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_f31e80_Local38_0>&>(p7->field_78));
     Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p8.m_ptr), reinterpret_cast<u64>(&Unk_1f1ebc4));
     void* p9 = p7->field_70;
     Unk_f31e80_Local38_0* p10 = p7->field_78;

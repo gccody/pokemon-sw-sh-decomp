@@ -118,9 +118,11 @@ void Unk_141e320(void* a0) {
     u32 v1 = self->field_61c;
     u64 v2 = Unk_27cecf0;
     Unk_141e320_Self_630* p1 = self->field_630;
-    Unk_239a418_Ref<Unk_141e320_Self_630_2e8> p2(reinterpret_cast<const Unk_239a418_Ref<Unk_141e320_Self_630_2e8>&>(p1->field_2e8));
+    Unk_239a418_Ref<Unk_141e320_Self_630_2e8> p2(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_141e320_Self_630_2e8>&>(p1->field_2e8));
     Unk_24ba4e0_Data_0* p3 = Unk_24ba4e0;
-    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p4(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(p3->field_1d8));
+    Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8> p4(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1d8>&>(p3->field_1d8));
     Unk_141e320_Self_5d0* p5 = self->field_5d0;
     u32 v3 = p5->field_60;
     u64 l0;
@@ -128,7 +130,8 @@ void Unk_141e320(void* a0) {
         if (Unk_1367890(p4.m_ptr, r0, 1)) {
             void* p6 = self->field_610;
             l0 = 0x3c9653776269ebfa;
-            Unk_67d450(static_cast<Unk_239a418*>(p6), &l0, reinterpret_cast<Unk_239a418*>(p2.m_ptr));
+            Unk_67d450(static_cast<Unk_239a418*>(p6), &l0,
+                       reinterpret_cast<Unk_239a418*>(p2.m_ptr));
             u64 v4 = Unk_1f35060[v1];
             l0 = v4;
             Unk_141e320_Self_630* p7 = self->field_630;
@@ -140,17 +143,23 @@ void Unk_141e320(void* a0) {
     u32 v5 = p8->field_64;
     u32 r1 = Unk_785c80(v2, r0, v5 == 1 ? 3 : v5 == 2 ? 2 : 1);
     Unk_141e320_Self_630* p9 = self->field_630;
-    Unk_1315b90(Unk_239a418_Ref<Unk_141e320_Self_630_2e0>(reinterpret_cast<const Unk_239a418_Ref<Unk_141e320_Self_630_2e0>&>(p9->field_2e0)).m_ptr, 0, r1, 7, 0, 1);
+    Unk_1315b90(
+        Unk_239a418_Ref<Unk_141e320_Self_630_2e0>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_141e320_Self_630_2e0>&>(p9->field_2e0))
+            .m_ptr,
+        0, r1, 7, 0, 1);
     Unk_141e320_Self_5d0* p11 = self->field_5d0;
     u32 v6 = p11->field_64;
     if (v6 != 1) {
         void* p12 = self->field_610;
         if (v6 == 2) {
             l0 = 0x9c757eed1afbaa01;
-            Unk_67d450(static_cast<Unk_239a418*>(p12), &l0, reinterpret_cast<Unk_239a418*>(p2.m_ptr));
+            Unk_67d450(static_cast<Unk_239a418*>(p12), &l0,
+                       reinterpret_cast<Unk_239a418*>(p2.m_ptr));
         } else {
             l0 = 0xb34796e0fe35ab34;
-            Unk_67d450(static_cast<Unk_239a418*>(p12), &l0, reinterpret_cast<Unk_239a418*>(p2.m_ptr));
+            Unk_67d450(static_cast<Unk_239a418*>(p12), &l0,
+                       reinterpret_cast<Unk_239a418*>(p2.m_ptr));
         }
     } else {
         void* p13 = self->field_610;

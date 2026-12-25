@@ -7,11 +7,16 @@ struct Unk_23c4ef0_Poke;
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_95be10_Self {
     u32 _0[0x5c9];
     u32 field_1724;
@@ -219,7 +224,8 @@ void Unk_95be10(void* a0, const u32* a1, u32 a2) {
             if (v3 == 0xff) {
                 p1 = nullptr;
             } else {
-                Unk_95be10_S0* p2 = reinterpret_cast<Unk_ItemsAt<Unk_95be10_S0*, 0x548>*>(self)->Unk_At(v3);
+                Unk_95be10_S0* p2 =
+                    reinterpret_cast<Unk_ItemsAt<Unk_95be10_S0*, 0x548>*>(self)->Unk_At(v3);
                 if (p2 != nullptr) {
                     reinterpret_cast<Unk_95be10_S1*>(&p2->field_48)->vf2();
                     p1 = p2;
@@ -234,7 +240,8 @@ void Unk_95be10(void* a0, const u32* a1, u32 a2) {
                 if (v4 == 0xff) {
                     p3 = nullptr;
                 } else {
-                    Unk_95be10_S2* p4 = reinterpret_cast<Unk_ItemsAt<Unk_95be10_S2*, 0x548>*>(self)->Unk_At(v4);
+                    Unk_95be10_S2* p4 =
+                        reinterpret_cast<Unk_ItemsAt<Unk_95be10_S2*, 0x548>*>(self)->Unk_At(v4);
                     if (p4 != nullptr) {
                         reinterpret_cast<Unk_95be10_S3*>(&p4->field_48)->vf2();
                         p3 = p4;
@@ -261,7 +268,8 @@ void Unk_95be10(void* a0, const u32* a1, u32 a2) {
             bool v13;
             if (v7) {
                 u32 v8 = *p0;
-                Unk_95be10_S4* p5 = reinterpret_cast<Unk_95be10_S4*>(reinterpret_cast<Unk_Stride<0x4>*>(self) + v2);
+                Unk_95be10_S4* p5 =
+                    reinterpret_cast<Unk_95be10_S4*>(reinterpret_cast<Unk_Stride<0x4>*>(self) + v2);
                 p5->field_1704 = v8;
                 u32 v9 = *p0;
                 p5->field_16fc = v9;
@@ -269,7 +277,8 @@ void Unk_95be10(void* a0, const u32* a1, u32 a2) {
                 Unk_95be10_S5* p7;
                 v12 = v2 + 1;
                 if (v10 != 0xff) {
-                    Unk_95be10_S5* p6 = reinterpret_cast<Unk_ItemsAt<Unk_95be10_S5*, 0x548>*>(self)->Unk_At(v10);
+                    Unk_95be10_S5* p6 =
+                        reinterpret_cast<Unk_ItemsAt<Unk_95be10_S5*, 0x548>*>(self)->Unk_At(v10);
                     p7 = p6;
                 } else {
                     p7 = nullptr;

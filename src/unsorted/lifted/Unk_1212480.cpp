@@ -10,7 +10,8 @@ struct Unk_239a418_Allocator;
 struct Unk_5cfad0_Literal;
 struct Unk_5e5840_Key;
 struct Unk_b77710_File;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_1212480_Local80_0;
 struct Unk_1212480_Local80_20;
 struct Unk_1212480_Local80 {
@@ -27,10 +28,17 @@ PKMN_OFFSET_ASSERT(Unk_1212480_Local80, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1212480_Local80, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_1212480_Local80, field_20, 0x20);
 struct Unk_239a528 {
-    template <class T0, class... T1> Unk_239a418_Ref<Unk_239a360> Load(u32, const Unk_5e5840_Key&, s32, Unk_239a418_Allocator*, const Unk_239a360_Weak*, T1&&...);
+    template <class T0, class... T1>
+    Unk_239a418_Ref<Unk_239a360> Load(u32,
+                                      const Unk_5e5840_Key&,
+                                      s32,
+                                      Unk_239a418_Allocator*,
+                                      const Unk_239a360_Weak*,
+                                      T1&&...);
 };
 struct Unk_1212480_Self_18;
-template <> struct Unk_239a418_Ref<Unk_239a360> {
+template <>
+struct Unk_239a418_Ref<Unk_239a360> {
     Unk_239a418_Ref() {}
     Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_1212480_Self_18* m_ptr;
@@ -132,7 +140,10 @@ void Unk_1212480(void* a0, void* a1, void* a2) {
                     Unk_1212480_Local80 l1 = Unk_1306f20(*static_cast<Unk_5cfad0_Literal*>(a1));
                     void* p3 = self->field_0;
                     Unk_239a528* p4 = Unk_24ba738;
-                    Unk_239a418_Ref<Unk_239a360> l2 = p4->Load<Unk_b77710_File>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l1), 0, static_cast<Unk_239a418_Allocator*>(p3), reinterpret_cast<const Unk_239a360_Weak*>(&l0));
+                    Unk_239a418_Ref<Unk_239a360> l2 =
+                        p4->Load<Unk_b77710_File>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l1), 0,
+                                                  static_cast<Unk_239a418_Allocator*>(p3),
+                                                  reinterpret_cast<const Unk_239a360_Weak*>(&l0));
                     Unk_1212480_Self_18* p5 = self->field_18;
                     if (p5 != nullptr) {
                         reinterpret_cast<Unk_1212480_Self_18_48*>(&p5->field_48)->vf3();
@@ -179,7 +190,9 @@ void Unk_1212480(void* a0, void* a1, void* a2) {
         Unk_1212480_Local80 l3 = Unk_1306f20(*static_cast<Unk_5cfad0_Literal*>(a1));
         void* p10 = self->field_0;
         Unk_239a528* p11 = Unk_24ba738;
-        Unk_239a418_Ref<Unk_239a360> l4 = p11->Load<Unk_b77710_File>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l3), 0, static_cast<Unk_239a418_Allocator*>(p10), nullptr);
+        Unk_239a418_Ref<Unk_239a360> l4 =
+            p11->Load<Unk_b77710_File>(1, *reinterpret_cast<Unk_5e5840_Key*>(&l3), 0,
+                                       static_cast<Unk_239a418_Allocator*>(p10), nullptr);
         Unk_1212480_Self_18* p12 = self->field_18;
         if (p12 != nullptr) {
             reinterpret_cast<Unk_1212480_Self_18_48*>(&p12->field_48)->vf3();

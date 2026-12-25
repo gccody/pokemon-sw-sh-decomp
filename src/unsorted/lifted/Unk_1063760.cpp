@@ -12,7 +12,10 @@ struct Unk_1078500_arg1;
 struct Unk_1078510;
 struct Unk_1078510_arg1;
 struct Unk_1078520;
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
 struct Unk_1063760_Local1a0 {
     bool field_0;
     u8 _1[0x3];
@@ -104,17 +107,20 @@ void Unk_1063760(void* a0, void* a1) {
     }
     l0.field_b0 = false;
     if (v1 != 0) {
-        *reinterpret_cast<Unk_Block<0x4c>*>(l0.field_b4) = *reinterpret_cast<Unk_Block<0x4c>*>(p1_->field_b4);
+        *reinterpret_cast<Unk_Block<0x4c>*>(l0.field_b4) =
+            *reinterpret_cast<Unk_Block<0x4c>*>(p1_->field_b4);
         l0.field_b0 = true;
     }
     l0.field_100 = false;
     if (v2 != 0) {
-        *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x104) = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) + 0x104);
+        *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x104) =
+            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) + 0x104);
         l0.field_100 = true;
     }
     l0.field_110 = false;
     if (v3 != 0) {
-        *reinterpret_cast<Unk_Block<0x28>*>(l0.field_118) = *reinterpret_cast<Unk_Block<0x28>*>(p1_->field_118);
+        *reinterpret_cast<Unk_Block<0x28>*>(l0.field_118) =
+            *reinterpret_cast<Unk_Block<0x28>*>(p1_->field_118);
         l0.field_110 = true;
     }
     new (&l1) Unk_1063760_Local58(Unk_10634c0(a0, 2, &l0));
@@ -144,12 +150,14 @@ void Unk_1063760(void* a0, void* a1) {
         Unk_1063760_Local1a8 l2;
         l2.field_0 = 1;
         l2.field_4 = r1;
-        Unk_1078500_set(static_cast<Unk_1078500*>(p0), reinterpret_cast<const Unk_1078500_arg1*>(&l2));
+        Unk_1078500_set(static_cast<Unk_1078500*>(p0),
+                        reinterpret_cast<const Unk_1078500_arg1*>(&l2));
         void* p1 = l1.field_0;
         u16 r2 = Unk_106b6a0_getField4(reinterpret_cast<const Unk_106b6a0*>(l0.field_4));
         l2.field_0 = 1;
         l2.field_2 = r2;
-        Unk_1078510_set(static_cast<Unk_1078510*>(p1), reinterpret_cast<const Unk_1078510_arg1*>(&l2));
+        Unk_1078510_set(static_cast<Unk_1078510*>(p1),
+                        reinterpret_cast<const Unk_1078510_arg1*>(&l2));
         if (l0.field_0) {
             l0.field_0 = false;
         }
