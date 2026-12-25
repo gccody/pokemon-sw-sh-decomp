@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_e4afa0_Item;
 struct Unk_e4b0e0;
 struct Unk_e4b290;
 struct Unk_e4b440;
@@ -202,6 +203,10 @@ PKMN_OFFSET_ASSERT(Unk_23f2048, field_258, 0x258);
 PKMN_OFFSET_ASSERT(Unk_23f2048, field_260, 0x260);
 PKMN_OFFSET_ASSERT(Unk_23f2048, field_268, 0x268);
 template <>
+struct std::__1::vector<Unk_e4afa0_Item, Unk_2771620_Allocator<Unk_e4afa0_Item>> {
+    void reserve(u64);
+};
+template <>
 struct std::__1::vector<Unk_239a418_Ref2<Unk_e4b0e0>,
                         Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_e4b0e0>>> {
     void reserve(u64);
@@ -243,7 +248,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 u64 Unk_65d700();
 void Unk_e4ae20(void*, u64);
-void Unk_e4afa0(void*, u64);
 void Unk_e4b7a0(void*, void*);
 namespace nn {
 namespace os {
@@ -514,7 +518,9 @@ Unk_23f2048::Unk_23f2048() : Unk_236d378() {
     field_258 = 0;
     field_250 = 0;
     Unk_e4ae20(&field_68, 0x100);
-    Unk_e4afa0(&field_c8, 0x100);
+    reinterpret_cast<std::__1::vector<Unk_e4afa0_Item, Unk_2771620_Allocator<Unk_e4afa0_Item>>*>(
+        &field_c8)
+        ->reserve(0x100);
     reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_e4b0e0>,
                                       Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_e4b0e0>>>*>(
         &field_f8)

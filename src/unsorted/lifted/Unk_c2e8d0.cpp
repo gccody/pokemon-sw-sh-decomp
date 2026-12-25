@@ -33,9 +33,9 @@ void Unk_14e1a00(void*, bool);
 void Unk_e80580(u64, u32, bool);
 
 // 0x7100c2e8d0
-void Unk_c2e8d0(void* a0, void* a1) {
+void Unk_c2e8d0(void* a0, const bool& a1) {
     Unk_c2e8d0_Self* self = static_cast<Unk_c2e8d0_Self*>(a0);
-    u8* p1_ = static_cast<u8*>(a1);
+    const u8* p1_ = reinterpret_cast<const u8*>(&a1);
     Unk_c2e8d0_Self_5d0_280* p0 = self->field_5d0->field_280;
     bool v0;
     if (p0->field_0 == 2) {

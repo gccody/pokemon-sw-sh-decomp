@@ -12,10 +12,6 @@
 #include "gflib3/Unk_5db1b0.h"
 #include "unsorted/Unk_b94360.h"
 
-struct Unk_2399d08 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-
 // The kinds: only their types are known here.
 struct Unk_23dc388 {
     static const Unk_239a418_Type* Unk_GetType() {
@@ -26,12 +22,6 @@ struct Unk_23dc388 {
 struct Unk_239f010 {
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23a19c8 {
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
         return &type;
     }
 };
@@ -91,14 +81,8 @@ template std::vector<Unk_b94360_Ptr>::iterator std::remove_if(std::vector<Unk_b9
 template std::vector<Unk_b94360_Ptr>::iterator std::remove_if(std::vector<Unk_b94360_Ptr>::iterator,
                                                               std::vector<Unk_b94360_Ptr>::iterator,
                                                               Unk_c52310_IsKind<Unk_239f010>);
-// 0x7100e4a940
-template std::vector<Unk_b94360_Ptr>::iterator std::remove_if(std::vector<Unk_b94360_Ptr>::iterator,
-                                                              std::vector<Unk_b94360_Ptr>::iterator,
-                                                              Unk_c52310_IsKind<Unk_23a19c8>);
 
 // 0x7100c52310
 template void Unk_c52310<Unk_23dc388>(void*, void*);
 // 0x7100c52780
 template void Unk_c52310<Unk_239f010>(void*, void*);
-// 0x7100e4a650
-template void Unk_c52310<Unk_23a19c8>(void*, void*);

@@ -27,6 +27,8 @@ bool Unk_b33510(const Unk_b33500_Self* self, Unk_239a418_Ref<Unk_239a418> ref);
 // What it gives is a handle's reference.
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_b33c60(const Unk_b33500_Self* self,
                                                Unk_239a418_Ref<Unk_239a418> ref);
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_b33a30(const Unk_b33500_Self* self,
+                                               Unk_239a418_Ref<Unk_239a418> ref);
 void Unk_b46b30(void* self, u32 a1);
 
 // The type 0x7102777228: its getter is out of line.
@@ -36,6 +38,15 @@ struct Unk_2399bf0 {
 
 // The type 0x71027d6950.
 class Unk_23cf990 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
+};
+
+// The type 0x71027d6980.
+class Unk_23982a8 : public Unk_239a418 {
 public:
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
@@ -106,4 +117,19 @@ bool Unk_c35470(void* a0) {
         return false;
     Unk_b46b30(Unk_c350d0(self, 2).m_ptr, 1);
     return true;
+}
+
+// 0x7100c35d10
+Unk_239a418_Ref<Unk_23982a8> Unk_c35d10(void* a0, u32 a1) {
+    Unk_c34fc0_Self* self = static_cast<Unk_c34fc0_Self*>(a0);
+    Unk_239a418_Ref<Unk_b33500_Self> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
+    switch (a1) {
+        case 1:
+            return Unk_LockRef<Unk_23982a8>(
+                Unk_b33a30(system.m_ptr, Unk_TakeRef(self->field_f0->vf2())));
+        case 2:
+            return Unk_LockRef<Unk_23982a8>(
+                Unk_b33a30(system.m_ptr, Unk_TakeRef(self->field_f8->vf2())));
+    }
+    return Unk_239a418_Ref<Unk_23982a8>();
 }
