@@ -21,7 +21,7 @@ class Unk_23a2c98 {
 public:
     Unk_23a2c98() : field_18(0) {}
     virtual ~Unk_23a2c98() {}
-    virtual void vf2();
+    virtual nn::pia::Unk_165e060 vf2(const Unk_23a2c98* other);  // copies another string
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();

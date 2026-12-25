@@ -18,9 +18,9 @@ struct Unk_245aa88;
 struct Unk_245f6a8;
 
 // What vf73 creates: 0x7220 bytes, built by 0x710167d6d0 from Unk_27fb2a8.
-class Unk_167d6d0 {
+class Unk_2458fe8 {
 public:
-    explicit Unk_167d6d0(void* arg);
+    explicit Unk_2458fe8(void* arg);
 
     u8 _0[0x7220];
 };
@@ -137,7 +137,7 @@ public:
     u64 vf63();
     void vf71();
     session::SessionInfoList<LdnSessionInfo>* vf72(u16 capacity);
-    Unk_167d6d0* vf73();
+    Unk_2458fe8* vf73();
     Unk_245f6a8* vf74();
     void vf77(Unk_168e800_arg1* object);
 };
@@ -187,9 +187,9 @@ nn::pia::local::LdnNetworkFactory::vf72(u16 capacity) {
 }
 
 // 0x710167cb60
-Unk_167d6d0* nn::pia::local::LdnNetworkFactory::vf73() {
+Unk_2458fe8* nn::pia::local::LdnNetworkFactory::vf73() {
     void* arg = Unk_27fb2a8;
-    return new (Unk_1652bd0()) Unk_167d6d0(arg);
+    return new (Unk_1652bd0()) Unk_2458fe8(arg);
 }
 
 // 0x710167cbf0
