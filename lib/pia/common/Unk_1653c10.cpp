@@ -66,7 +66,7 @@ Unk_165e060 FixedString<N>::vf5(const void* text, u32 length, u32 encoding) {
 template Unk_165e060 FixedString<48>::vf5(const void* text, u32 length, u32 encoding);
 
 // 0x71016676f0
-template Unk_165e060 FixedString<20>::vf5(const void* text, u32 length, u32 encoding);
+template Unk_165e060 FixedString<10>::vf5(const void* text, u32 length, u32 encoding);
 
 // 0x71016869b0
 template Unk_165e060 FixedString<32>::vf5(const void* text, u32 length, u32 encoding);
